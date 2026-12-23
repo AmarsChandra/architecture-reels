@@ -92,9 +92,10 @@ export function jinMao(kit, parent, [x, z], H) {
   for (let i = 0; i < tiers; i++) {
     const h = (shaftH / tiers) * (1.25 - i * 0.04);
     const c = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.9, r, h, 8), m); c.rotation.y = Math.PI / 8; c.position.y = y + h / 2; c.castShadow = c.receiveShadow = true; g.add(c);
-    y += h; r *= 0.93;
+    const lip = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.02, r * 1.02, 0.9, 8), kit.mat(0x6f6a5c)); lip.rotation.y = Math.PI / 8; lip.position.y = y + h - 0.45; g.add(lip);
+    y += h; r *= 0.955;
   }
-  const crown = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.3, r, H * 0.1, 8), m); crown.position.y = y + H * 0.05; crown.castShadow = true; g.add(crown);
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.45, r, H * 0.1, 8), m); crown.position.y = y + H * 0.05; crown.castShadow = true; g.add(crown);
   const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 1.2, H * 0.12, 8), kit.mat(0xd8dde2, { metalness: 0.5, roughness: 0.3 })); sp.position.y = y + H * 0.1 + H * 0.06; g.add(sp);
   return g;
 }

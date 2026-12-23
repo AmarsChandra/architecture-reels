@@ -1,0 +1,21 @@
+{
+ "building": "Elbphilharmonie",
+ "city": "Hamburg",
+ "architect": "Herzog & de Meuron",
+ "year": 2017,
+ "facts": [
+  {"claim": "Built on top of the brick Kaispeicher A warehouse on the Elbe; only the exterior brick shell of the old warehouse survived, the inside was rebuilt", "source": "https://www.goethe.de/ins/in/en/cul/fok/rhr/20940121.html"},
+  {"claim": "Kaispeicher A is a Hamburg harbour landmark; the new glass body sits on top of the old warehouse", "source": "https://www.herzogdemeuron.com/projects/230-elbphilharmonie-hamburg/"},
+  {"claim": "Kaispeicher A originally stood on a wooden pile foundation; additional reinforced concrete piles were driven to carry the new load", "source": "https://www.dlubal.com/en/news-and-events/news/blog/000156"},
+  {"claim": "Glass structure rises to a height of 110 metres (110 m)", "source": "https://www.elbphilharmonie.de/en/elbphilharmonie-building"},
+  {"claim": "Wave-shaped roofline of the glass crown", "source": "https://www.herzogdemeuron.com/projects/230-elbphilharmonie-hamburg/"},
+  {"claim": "Facade of about 1,100 (1100) individual curved glass panels, each printed with grey and reflective chrome dots for solar control and privacy", "source": "https://epub.sub.uni-hamburg.de/epub/volltexte/2017/63282/pdf/broschuere_elbphilharmonie_hamburg_eng.pdf"},
+  {"claim": "Public Plaza between the old warehouse and the new glass body at 37 metres (37 m) above ground", "source": "https://www.elbphilharmonie.de/en/elbphilharmonie-building"},
+  {"claim": "The Tube: an 82 metre (82 m) curved escalator, the longest curved escalator in Europe; because of its curve you cannot see from one end to the other", "source": "https://www.elbphilharmonie.de/en/elbphilharmonie-building"},
+  {"claim": "Grand Hall rests on 362 spring packages (groups of springs), isolating it from the rest of the building", "source": "https://www.elbphilharmonie.de/en/elbphilharmonie-building"},
+  {"claim": "Spring isolation keeps low-frequency sound from ship horns and harbour noise out of the hall", "source": "https://gerb.com/?p=79180"},
+  {"claim": "The 'White Skin': about 10,000 (10000) gypsum fibre panels, each individually milled, lining walls and ceiling of the Grand Hall, designed with acoustician Yasuhisa Toyota", "source": "https://www.elbphilharmonie.de/en/elbphilharmonie-building"},
+  {"claim": "Grand Hall seats 2,100 (2100) in vineyard terraces around a central stage; no listener sits more than 30 metres (30 m) from the conductor", "source": "https://www.elbphilharmonie.de/en/the-halls"},
+  {"claim": "Opened January 2017; cost rose from an initial 77 million euros public share to about 866 million euros (not used in script)", "source": "https://en.wikipedia.org/wiki/Elbphilharmonie"}
+ ]
+}

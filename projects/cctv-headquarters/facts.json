@@ -1,0 +1,21 @@
+{
+ "building": "CCTV Headquarters",
+ "city": "Beijing",
+ "architect": "OMA (Rem Koolhaas, Ole Scheeren); structure by Arup",
+ "year": 2012,
+ "facts": [
+  {"claim": "Instead of a conventional tower, a loop: two leaning towers joined by a base (podium) and by a cantilevered 'overhang' at the top; circulation runs up one tower, across the overhang and down the other", "source": "https://www.architecturalrecord.com/articles/8103-china-central-television-headquarters"},
+  {"claim": "The single loop connects CCTV's news, broadcasting, administration and program production departments", "source": "https://bdcnetwork.com/thrown-loop-china"},
+  {"claim": "Each tower slopes 6 degrees on both the X and Y axes", "source": "https://www.architecturalrecord.com/articles/8103-china-central-television-headquarters"},
+  {"claim": "The overhang cantilevers 75 m", "source": "https://newatlas.com/cctv-headquarters-defy-gravity/22615"},
+  {"claim": "Overhang joins the towers about 36 storeys up, creating a 75-metre overhang", "source": "https://www.enr.com/articles/13282-looping-leaning-tube-in-beijing-is-an-antidote-to-the-skyscraper"},
+  {"claim": "Height 234 m", "source": "https://www.skyscrapercenter.com/building/cctv-headquarters/1068"},
+  {"claim": "Two leaning towers 234 m and 194 m tall; Beijing is in a highly seismic area", "source": "https://www.istructe.org/structural-awards/projects/2013/china-central-television-new-headquarters/"},
+  {"claim": "External diagrid (X-bracing) doubled around heavily loaded zones and halved around lightly loaded zones; pattern expressed on the facade with OMA; density tuned so the structure is not too stiff, to limit seismic loads", "source": "https://bdcnetwork.com/thrown-loop-china"},
+  {"claim": "Performance-based seismic design: no damage at a 50-year earthquake, repairable at 475-year, severe damage but no collapse at a 2,500-year return-period earthquake", "source": "https://www.arup.com/-/media/arup/files/publications/t/the_arup_journal_issue_2_2005_comp.pdf"},
+  {"claim": "The two towers were built separately and their overhang halves cantilevered out temporarily until joined", "source": "https://www.arup.com/-/media/arup/files/publications/t/the_arup_journal_issue_2_2005_comp.pdf"},
+  {"claim": "The towers were connected on 26 December 2007 (the day after Christmas), early on a cold winter morning, so both towers were at a uniform temperature and uneven sun exposure would not lock stresses into the structure", "source": "https://www.arup.com/projects/china-central-television-headquarters/ ; https://www.worldconstructionnetwork.com/projects/cctv"},
+  {"claim": "A public loop route through the building ends in an observation area in the overhang, with views straight down to the plaza through three circular 'windows' in the floor", "source": "https://www.architecturalrecord.com/articles/8103-china-central-television-headquarters"},
+  {"claim": "Locals nickname the building 'big pants'", "source": "https://www.dezeen.com/2022/05/12/cctv-headquarters-oma-deconstructivism/"}
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "building": "56 Leonard Street",
+ "city": "New York (Tribeca)",
+ "architect": "Herzog & de Meuron (design); Goldstein, Hill & West (architect of record); WSP Cantor Seinuk (structure); developer Alexico Group",
+ "year": 2017,
+ "facts": [
+  {
+   "claim": "56 Leonard Street is a residential tower in Tribeca, nicknamed the 'Jenga' building, with 145 condominium residences",
+   "source": "https://en.wikipedia.org/wiki/56_Leonard_Street"
+  },
+  {
+   "claim": "57 stories (CTBUH / Architectural Record count); architectural height about 250 m (821 ft); highest occupied floor about 243 m (796 ft)",
+   "source": "https://skyscrapercenter.com/building/56-leonard-street/844"
+  },
+  {
+   "claim": "Architectural Record describes it as a 57-story tower: an assembly of glass-enclosed volumes and cantilevering terraces, with the most dramatic projections near the top",
+   "source": "https://www.architecturalrecord.com/articles/12677-leonard-street-by-herzog-de-meuron"
+  },
+  {
+   "claim": "Problem: a standard tower stacks identical floors. Solution: Herzog & de Meuron describe the tower as 'houses stacked in the sky', built up from individual rooms treated as 'pixels' and grouped floor by floor, so each floor plate is one of a kind",
+   "source": "https://architizer.com/projects/56-leonard-st"
+  },
+  {
+   "claim": "Developer claim: each of the 145 residences has its own unique floor plan",
+   "source": "https://www.cityrealty.com/nyc/tribeca/56-leonard-street/review/44351"
+  },
+  {
+   "claim": "The tower is a staggered series of irregular boxes with cantilevers ranging from 10 ft to 25 ft; every floorplate has to support itself",
+   "source": "https://www.wsp.com/en-us/projects/56-leonard"
+  },
+  {
+   "claim": "Slabs of the top stories cantilever as much as 25 feet",
+   "source": "https://old.skyscraper.org/EXHIBITIONS/SKY_HIGH/56leonard.php"
+  },
+  {
+   "claim": "The architects say the cantilevers express the apartments and their outdoor spaces rather than trying to defy gravity",
+   "source": "https://www.architecturalrecord.com/articles/12677-leonard-street-by-herzog-de-meuron"
+  },
+  {
+   "claim": "Every unit has a projecting balcony, and no balcony lines up with the ones above or below",
+   "source": "https://www.architecturalrecord.com/articles/12677-leonard-street-by-herzog-de-meuron"
+  },
+  {
+   "claim": "Structure: cast-in-place reinforced concrete flat-plate floors on reinforced concrete columns and shear walls",
+   "source": "https://old.skyscraper.org/EXHIBITIONS/SKY_HIGH/56leonard.php"
+  },
+  {
+   "claim": "Problem: because the floors shift, columns do not line up from level to level. Solution: practically all columns are relocated from floor to floor with a 'walking columns' system of 1- to 3-story walls that transfer the load",
+   "source": "https://www.dbmvircon.com/?p=1351"
+  },
+  {
+   "claim": "The transfer walls create extra lateral forces that are picked up by the concrete shear-wall core",
+   "source": "https://structuremag.org/?p=10039"
+  },
+  {
+   "claim": "A 20-ft cantilever to the west and a 15-ft cantilever to the south above the fifth floor were built over occupied New York Law School buildings",
+   "source": "https://enr.com/articles/42784-residentialhospitality-best-project-56-leonard"
+  },
+  {
+   "claim": "Anish Kapoor's mirrored sculpture sits at the base, wedged beneath the tower's cantilevered overhang so it seems to prop up the building; 48 ft long, 19 ft tall, 40 tons; completed January 2023; Kapoor's first permanent public work in New York",
+   "source": "https://www.smithsonianmag.com/smart-news/anish-kapoor-manhattan-mini-bean-is-finally-complete-180981580/"
+  },
+  {
+   "claim": "Sculpture is wedged under the building, compared with the freestanding Cloud Gate in Chicago (98 tons)",
+   "source": "https://www.dezeen.com/2023/02/23/anish-kapoor-sculpture-new-york-56-leonard-iwan-baan/"
+  },
+  {
+   "claim": "Residences priced from about US$3.5 million to US$50 million at launch",
+   "source": "https://en.wikipedia.org/wiki/56_Leonard_Street"
+  }
+ ]
+}

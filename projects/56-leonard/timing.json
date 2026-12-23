@@ -1,0 +1,125 @@
+{
+ "duration": 80.235,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.785,
+   "text": "Your client wants a Tribeca skyscraper where every one of its one hundred and forty five homes feels unique."
+  },
+  {
+   "i": 1,
+   "t0": 5.905,
+   "t1": 10.303,
+   "text": "So you start simple, with a glass box that stacks the same floor fifty seven times."
+  },
+  {
+   "i": 2,
+   "t0": 10.423,
+   "t1": 11.3,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 11.42,
+   "t1": 15.421,
+   "text": "A buyer paying millions gets the exact same apartment as the guy upstairs."
+  },
+  {
+   "i": 4,
+   "t0": 15.541,
+   "t1": 16.318,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 5,
+   "t0": 16.438,
+   "t1": 21.215,
+   "text": "You treat every room like a pixel, and group the pixels into a different house on every floor."
+  },
+  {
+   "i": 6,
+   "t0": 21.335,
+   "t1": 25.347,
+   "text": "Then you shove each floor out in its own direction, so no two levels look alike."
+  },
+  {
+   "i": 7,
+   "t0": 25.467,
+   "t1": 28.51,
+   "text": "Near the top, some floors hang out as far as twenty five feet."
+  },
+  {
+   "i": 8,
+   "t0": 28.63,
+   "t1": 32.22,
+   "text": "Trouble is, once the floors shift, the columns inside stop lining up."
+  },
+  {
+   "i": 9,
+   "t0": 32.34,
+   "t1": 33.049,
+   "text": "Easy fix."
+  },
+  {
+   "i": 10,
+   "t0": 33.169,
+   "t1": 39.491,
+   "text": "You let the columns walk, with concrete walls one to three storeys tall that pass the weight sideways to the next column down."
+  },
+  {
+   "i": 11,
+   "t0": 39.611,
+   "t1": 44.983,
+   "text": "But every sideways step shoves the tower, so a stiff concrete core of shear walls catches those forces."
+  },
+  {
+   "i": 12,
+   "t0": 45.103,
+   "t1": 46.048,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 13,
+   "t0": 46.168,
+   "t1": 50.908,
+   "text": "Every home gets its own balcony, and not one of them lines up with the one above or below."
+  },
+  {
+   "i": 14,
+   "t0": 51.028,
+   "t1": 55.11,
+   "text": "Down low, the tower even reaches twenty feet out over the law school next door."
+  },
+  {
+   "i": 15,
+   "t0": 55.23,
+   "t1": 60.89,
+   "text": "Gus the pigeon tries to drop onto the balcony below his, and falls three floors, because it isn't there."
+  },
+  {
+   "i": 16,
+   "t0": 61.01,
+   "t1": 68.101,
+   "text": "For the grand finale, you squeeze a forty ton mirror bean by Anish Kapoor under the corner, so it looks like it holds the whole tower up."
+  },
+  {
+   "i": 17,
+   "t0": 68.221,
+   "t1": 73.893,
+   "text": "Stack it all eight hundred and twenty one feet into the sky, and Tribeca gets its very own Jenga tower."
+  },
+  {
+   "i": 18,
+   "t0": 74.013,
+   "t1": 77.536,
+   "text": "And that, my friend, is how you design 56 Leonard in New York."
+  },
+  {
+   "i": 19,
+   "t0": 77.656,
+   "t1": 79.415,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

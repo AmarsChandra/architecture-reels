@@ -407,12 +407,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: low and fast down Xinyi Road in the rain, scooters streaming, palms whipping, toward the empty lot
   fl(0, (t, u) => { const x = lerp(-470, -150, ease.cruise(u)); return { pos: [x, 3.4 + 4 * u, 69 - 4 * u], look: [x + 60, 4 + 8 * u, 68 - 4 * u] }; });
   // S1 the glass stick shoots up; camera climbs with its top
-  fl(T0(1), (t, u) => { const h = Math.max(20, NAIVE_H * growK(t)), a = -0.5 + 0.55 * u, R = 175 - 30 * u; return { pos: [Math.sin(a) * R, h * 0.62 + 14, Math.cos(a) * R], look: [0, h * 0.66, 0] }; });
+  fl(T0(1), (t, u) => { const h = Math.max(20, NAIVE_H * growK(t)), a = 0.15 + 0.45 * u, R = 175 - 30 * u; return { pos: [Math.sin(a) * R, Math.max(105, h * 0.62 + 40), Math.cos(a) * R], look: [0, h * 0.62, 0] }; });
   // S2 push down the shaft to the base; S3 pull back and up as the fault cracks open (with shake)
   fl(T0(2), (t, u) => {
     if (t < T0(3)) { const k = prog(t, T0(2), D(2) + 0.12, ease.in); return { pos: [lerp(70, 40, k), lerp(220, 14, k), lerp(110, 70, k)], look: [lerp(0, -10, k), lerp(200, 8, k), 0] }; }
     const k = prog(t, T0(3), D(3) + 0.12, ease.inOut), s = shake(t, t >= tFault ? 1.4 * (1 - 0.5 * k) : 0);
-    return { pos: [lerp(30, -40, k) + s[0], lerp(16, 330, k) + s[1], lerp(80, 170, k)], look: [lerp(-30, -105, k), lerp(8, 0, k) + s[2], lerp(30, 0, k)] };
+    return { pos: [lerp(24, -40, k) + s[0], lerp(16, 330, ease.out(k)) + s[1], lerp(64, 170, k)], look: [lerp(-30, -105, k), lerp(8, 0, k) + s[2], lerp(30, 0, k)] };
   });
   // S4 underground section: piles drive down; camera sinks with the tips
   fl(T0(4), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-34, 18, u), lerp(-14, -50, k), lerp(92, 82, u)], look: [lerp(-4, 4, u), lerp(-20, -52, k), ZC] }; });

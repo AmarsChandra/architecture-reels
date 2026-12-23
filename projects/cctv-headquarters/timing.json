@@ -1,0 +1,131 @@
+{
+ "duration": 80.033,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.052,
+   "text": "Your client is a TV network that wants every department under one roof, in earthquake country."
+  },
+  {
+   "i": 1,
+   "t0": 5.172,
+   "t1": 9.395,
+   "text": "So you start simple: one tall tower, news at the bottom, editing way up top."
+  },
+  {
+   "i": 2,
+   "t0": 9.515,
+   "t1": 10.392,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.512,
+   "t1": 14.041,
+   "text": "A tower stacks people like a ladder, and the bottom never meets the top."
+  },
+  {
+   "i": 4,
+   "t0": 14.161,
+   "t1": 14.938,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 5,
+   "t0": 15.058,
+   "t1": 19.495,
+   "text": "You fold it into a loop: two leaning towers, joined at the bottom, and again at the top."
+  },
+  {
+   "i": 6,
+   "t0": 19.615,
+   "t1": 22.743,
+   "text": "Each tower leans six degrees, in two directions at once."
+  },
+  {
+   "i": 7,
+   "t0": 22.863,
+   "t1": 26.91,
+   "text": "Now the top corner reaches out seventy five meters, with nothing underneath."
+  },
+  {
+   "i": 8,
+   "t0": 27.03,
+   "t1": 32.311,
+   "text": "Trouble is, Beijing sits in a highly seismic zone, and a heavy arm in the sky loves to swing."
+  },
+  {
+   "i": 9,
+   "t0": 32.431,
+   "t1": 33.14,
+   "text": "Easy fix."
+  },
+  {
+   "i": 10,
+   "t0": 33.26,
+   "t1": 38.372,
+   "text": "You wrap the loop in a steel net of diagonals, doubled where forces are big, halved where they're small."
+  },
+  {
+   "i": 11,
+   "t0": 38.492,
+   "t1": 43.079,
+   "text": "So the facade is a force map, checked against a once in two thousand five hundred years quake."
+  },
+  {
+   "i": 12,
+   "t0": 43.199,
+   "t1": 46.291,
+   "text": "But the towers are built separately, and steel grows in the sun."
+  },
+  {
+   "i": 13,
+   "t0": 46.411,
+   "t1": 50.19,
+   "text": "Join them while one side is warmer, and the bridge fights itself forever."
+  },
+  {
+   "i": 14,
+   "t0": 50.31,
+   "t1": 55.762,
+   "text": "So you wait for a cold winter morning, when both towers match, and close the gap the day after Christmas."
+  },
+  {
+   "i": 15,
+   "t0": 55.882,
+   "t1": 56.827,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 16,
+   "t0": 56.947,
+   "t1": 61.958,
+   "text": "Visitors walk their own loop to the overhang, where three glass windows in the floor look straight down."
+  },
+  {
+   "i": 17,
+   "t0": 62.078,
+   "t1": 66.745,
+   "text": "Locals call it Big Pants, so Gus the pigeon flies right through the legs, just to check."
+  },
+  {
+   "i": 18,
+   "t0": 66.865,
+   "t1": 73.303,
+   "text": "For the grand finale, news, production and offices share one continuous loop, two hundred and thirty four meters tall."
+  },
+  {
+   "i": 19,
+   "t0": 73.423,
+   "t1": 77.335,
+   "text": "And that, my friend, is how you design CCTV Headquarters in Beijing."
+  },
+  {
+   "i": 20,
+   "t0": 77.455,
+   "t1": 79.213,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

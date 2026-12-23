@@ -11,8 +11,14 @@ chk("black_start" not in bd,"no black segments")
 lo=subprocess.run(["ffmpeg","-hide_banner","-i",v,"-af","ebur128=peak=true","-vn","-f","null","-"],capture_output=True,text=True).stderr
 I=float(re.findall(r"I:\s+(-?[\d.]+) LUFS",lo)[-1]);pk=float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS",lo)[-1])
 chk(-17<=I<=-12,f"loudness {I} LUFS in -17..-12");chk(pk<=-1.0,f"true peak {pk} dBFS <= -1")
-facts=json.dumps(json.load(open(f"{p}/facts.json")))
-nums=sorted({re.sub(r"\D","",w["w"]) for w in json.load(open(f"{p}/words.json")) if re.search(r"\d",w["w"])})
+facts=re.sub(r"(?<=\d),(?=\d{3})","",json.dumps(json.load(open(f"{p}/facts.json"),),ensure_ascii=False))
+# glue Whisper fragments ("440" ",000", "20" ".5") back together, then keep decimals: 20.5 stays 20.5, not 205
+ws=[];
+for w in json.load(open(f"{p}/words.json")):
+    t=w["w"]
+    if ws and re.match(r"[.,]\d",t) and re.search(r"\d$",ws[-1]): ws[-1]+=t
+    else: ws.append(t)
+nums=sorted({re.sub(r"[^\d.]","",t.replace(",","")).strip(".") for t in ws if re.search(r"\d",t)})
 missing=[n for n in nums if n not in facts]
 chk(not missing,f"every spoken number is in facts.json {nums}"+(f" missing {missing}" if missing else ""))
 # retention proxy: on-screen motion (top performers of the reference account: ~5.2 mean, ~2% dead seconds)

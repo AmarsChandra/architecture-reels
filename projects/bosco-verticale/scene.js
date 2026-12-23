@@ -143,17 +143,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const a = windA(t) * (0.35 + ff) * (0.55 + 0.45 * Math.sin(t * 3.1 + b.ph)) * (b.ti === 0 && b.f > 24 ? 1.4 : 1);
     return { e, k, g, u, y, tu, s, a, zOut: b.T.h + BD * e };
   };
+  const closeUp = t => (t >= T0(7) && t < T0(9)) || (t >= T0(12) && t < T0(14)) || (t >= T0(17) && t < T0(18));
   let colState = -1;
   const updBalc = t => {
     const kc = colK(t), kb = colBack(t), ckey = Math.round((kc * 100 + kb) * 50);
     const doCol = ckey !== colState; colState = ckey;
     balc.forEach((b, i) => {
       const p = pose(b, t), hide = i === heroIdx || p.e < 0.001;
+      if (!hide && closeUp(t) && b.ti === 0 && b.face === 0 && (b.f === 3 || b.f === 4 || (b.f === 5 && b.slot === 1))) p.g = 0;
       if (hide) { drape.setMatrixAt(i, ZERO); slabs.setMatrixAt(i, ZERO); planters.setMatrixAt(i, ZERO); trunks.setMatrixAt(i, ZERO); crowns.setMatrixAt(i, ZERO); shrubs.setMatrixAt(2 * i, ZERO); shrubs.setMatrixAt(2 * i + 1, ZERO); return; }
       dummy.rotation.set(0, b.th, 0);
       dummy.position.copy(toW(b, p.u, p.y, b.T.h + BD * p.e / 2)); dummy.scale.set(1, 1, Math.max(0.001, BD * p.e)); dummy.updateMatrix(); slabs.setMatrixAt(i, dummy.matrix);
       dummy.position.copy(toW(b, p.u, p.y + 0.45, p.zOut - 0.6)); dummy.scale.set(1, Math.max(0.001, p.e), 1); dummy.updateMatrix(); planters.setMatrixAt(i, dummy.matrix);
-      dummy.position.copy(toW(b, p.u, p.y + 0.55, p.zOut + 0.05)); dummy.scale.set(Math.max(0.001, p.g * 4.1), Math.max(0.001, p.g * 0.85), 0.45); dummy.updateMatrix(); drape.setMatrixAt(i, p.g < 0.001 ? ZERO : dummy.matrix);
+      dummy.position.copy(toW(b, p.u, p.y + 0.55, p.zOut + 0.05)); dummy.scale.set(Math.max(0.001, p.g * 3.7), Math.max(0.001, p.g * 0.7), 0.4); dummy.updateMatrix(); drape.setMatrixAt(i, p.g < 0.001 ? ZERO : dummy.matrix);
       const base = toW(b, p.tu, p.y + 1.55, p.zOut - 0.6);
       if (p.g < 0.001) { trunks.setMatrixAt(i, ZERO); crowns.setMatrixAt(i, ZERO); shrubs.setMatrixAt(2 * i, ZERO); shrubs.setMatrixAt(2 * i + 1, ZERO); }
       else {
@@ -209,6 +211,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cage = new THREE.Group(); cage.position.set(0, 1.0, BD - 0.6); hero.add(cage);
   for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; kit.rod(cage, [Math.cos(a) * 0.85, 0, Math.sin(a) * 0.5], [Math.cos(a) * 0.5, 1.4, Math.sin(a) * 0.35], 0.05, 0x8e959c, { metalness: 0.6, roughness: 0.4 }); }
   for (const [y, r] of [[0.05, 0.85], [0.7, 0.7], [1.35, 0.52]]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.05, 6, 20), kit.mat(0x8e959c, { metalness: 0.6, roughness: 0.4 })); ring.rotation.x = Math.PI / 2; ring.scale.y = 0.6; ring.position.y = y; cage.add(ring); }
+  const restG = new THREE.Group(); restG.position.x = 1.5; hero.add(restG); [rootBall, ...straps, ...cables, cage].forEach(o => restG.add(o));
   // irrigation (S17): drip line, sensor, drops
   const pipeMat = kit.mat(0x3a8fd6, { unique: true, emissive: 0x3a8fd6, emissiveIntensity: 0.25 });
   const drip = kit.rod(hero, [-4.1, 1.62, BD - 0.95], [4.1, 1.62, BD - 0.95], 0.08, 0, { material: pipeMat });
@@ -224,7 +227,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const branches = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(f => kit.rod(scene, [-9, f * FH + 1.7, 13.4], [-9, f * FH + 1.7, 15.6], 0.11, 0, { material: pipeMat }));
   const tank = kit.box(scene, [7, 3, 5], 0x3a8fd6, [-24, 0, 22]);       // grey-water tank at the base
   const lblTank = kit.label(scene, 'RECYCLED WATER', [-17, 9, 24], 2.6);
-  const lblSensor = kit.label(scene, 'SENSORS', [0, 0, 0], 0.8);
+  const lblSensor = kit.label(scene, 'SENSORS', [0, 0, 0], 0.8, { depthTest: false });
 
   const heroPose = t => { const p = pose(HB, t); return p; };
   const heroW = (t, lx, ly, lz) => { const p = heroPose(t); return toW(HB, p.u + lx, p.y + ly, TA.h + lz); };
@@ -282,12 +285,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblSmog = kit.label(scene, 'SMOG', [0, 0, 0], 3.6, { color: '#ffffff' });
   const lblShade = kit.label(scene, 'NO SUN', [0, 0, 0], 1.9);
   const lblSky = kit.label(scene, 'SUN FOR EVERY TREE', [0, 0, 0], 2.4, { color: '#ffd35a' });
-  const lblHeavy = kit.label(scene, 'HEAVY', [0, 0, 0], 1.6);
-  const lbl1m = kit.label(scene, '> 1 m deep', [0, 0, 0], 0.9, { color: '#ffd35a' });
-  const lblMax = kit.label(scene, 'BUILT FOR THE HEAVIEST', [0, 0, 0], 1.2);
+  const lblHeavy = kit.label(scene, 'HEAVY', [0, 0, 0], 1.6, { depthTest: false });
+  const lbl1m = kit.label(scene, '> 1 m deep', [0, 0, 0], 0.9, { color: '#ffd35a', depthTest: false });
+  const lblMax = kit.label(scene, 'BUILT FOR THE HEAVIEST', [0, 0, 0], 1.2, { depthTest: false });
   const lblWind = kit.label(scene, 'WIND', [0, 0, 0], 4.5);
-  const lblCable = kit.label(scene, 'SAFETY CABLES', [0, 0, 0], 0.9);
-  const lblCage = kit.label(scene, 'STEEL CAGE', [0, 0, 0], 0.9);
+  const lblCable = kit.label(scene, 'SAFETY CABLES', [0, 0, 0], 0.7, { depthTest: false });
+  const lblCage = kit.label(scene, 'STEEL CAGE', [0, 0, 0], 0.7, { depthTest: false });
   const lblEver = kit.label(scene, 'EVERGREEN', [-20, 64, 22], 7);
   const lblDec = kit.label(scene, 'DECIDUOUS', [22, 50, -20], 7, { color: '#ffd35a' });
   const lblTrees = kit.label(scene, '800 trees', [26, 128, 10], 10);
@@ -337,7 +340,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       hero.rotation.x = sag;
       hTree.scale.setScalar(Math.max(0.001, p.g * lerp(0.62, 1.4, p.k)));
       hTree.position.x = 1.5 * p.k; hTree.rotation.z = -p.a; hTree.children[0].scale.set(1, 1.5, 1); hCrown.position.y = 2.4; hCrown.scale.set(1.55, 1.15, 1.55);
-      hShrubs.forEach(m => m.scale.setScalar(Math.max(0.001, p.g * 1.35))); hDrape.scale.set(Math.max(0.001, p.g * 4.1), Math.max(0.001, p.g * 0.85), 0.45); hDrape.visible = !(t >= T0(8) && t < T0(9));
+      hShrubs.forEach(m => m.scale.setScalar(Math.max(0.001, p.g * 1.35))); hDrape.scale.set(Math.max(0.001, p.g * 3.7), Math.max(0.001, p.g * 0.7), 0.4); hDrape.visible = !(t >= T0(8) && t < T0(9)) && !(t >= T0(12) && t < T0(14)) && !(t >= T0(17) && t < T0(18));
       arrows.forEach((g, n) => { const k = prog(t, T0(7) + 0.2 + n * 0.12, 0.4, ease.back); g.visible = t >= T0(7) && t < T0(8) + 0.5 && k > 0.01; g.scale.setScalar(Math.max(0.001, k)); g.position.y = 6.2 + Math.abs(Math.sin(t * 6 + n)) * 0.4; });
       const xray = t >= T0(8) && t < T0(9);
       hPlMat.opacity = xray ? lerp(1, 0.25, prog(t, T0(8), 0.5)) : 1; hPlMat.depthWrite = !xray;
@@ -369,8 +372,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       lblHeavy.position.copy(heroW(t, 0, 7.8, BD - 0.6)); showPop(lblHeavy, t, at(/^heavy/i, T0(7), T0(7) + 1), T0(8));
       lbl1m.position.copy(heroW(t, 4.55, 2.2, BD + 0.6)); showPop(lbl1m, t, at(/^meter/i, T0(8), T0(8) + 1.4), T0(9));
       lblMax.position.copy(heroW(t, 0, -1.4, BD + 0.4)); showPop(lblMax, t, at(/^heaviest/i, T0(8), T0(8) + 4), T0(9));
-      lblCable.position.copy(heroW(t, -2.6, 4.0, BD - 0.2)); showPop(lblCable, t, tCab + 0.5, T0(14));
-      lblCage.position.copy(heroW(t, 2.1, 0.5, BD + 0.3)); showPop(lblCage, t, tCage + 0.3, T0(14));
+      lblCable.position.copy(heroW(t, -3.0, 4.3, BD + 0.4)); showPop(lblCable, t, tCab + 0.5, T0(14));
+      lblCage.position.copy(heroW(t, 1.5, -0.6, BD + 0.6)); showPop(lblCage, t, tCage + 0.3, T0(14));
     }
 
     // S5 shade / S6 sun rays on the south face of tower A
@@ -465,7 +468,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       });
     }
     // S20-21 titles, Gus on the roof edge of tower A
-    showPop(title, t, T0(20) + 0.4, T0(21) + 0.3); showPop(sub, t, T0(20) + 0.9, T0(21) + 0.3);
+    showPop(title, t, T0(20) + 0.4, T0(20) + 2.9); showPop(sub, t, T0(20) + 0.9, T0(20) + 2.9);
     {
       const top = V3(TA.cx + 5, TA.H + 0.25, TA.cz + TA.h - 0.6);
       const gk = prog(t, T0(20) + 1.4, 1.5, ease.out);
@@ -487,17 +490,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(4), from: { pos: [34, 6, 46], look: [0, 12, 12] }, to: { pos: [48, 82, 62], look: [0, 70, 6] }, ease: ease.inOut, drift: 0.12 })          // S4 balconies roll up the tower
     .add({ t0: T0(5), from: { pos: [-1, 22, 30], look: [-6, 38, 15] }, to: { pos: [4, 26, 27], look: [-5, 40, 15] }, push: 0.06, drift: 0.18 })             // S5 under stacked balconies
     .add({ t0: T0(6), from: { pos: [-28, 34, 66], look: [-2, 44, 10] }, to: { pos: [22, 48, 64], look: [0, 46, 10] }, drift: 0.1 })                         // S6 zigzag
-    .add({ t0: T0(7), from: { pos: hw(tH, 8, 5, 14), look: hw(tH, 0, 2.5, BD - 0.6) }, to: { pos: hw(tH, 6, 3.4, 10.5), look: hw(tH, 0, 1.6, BD - 0.6) }, push: 0.08, drift: 0.2 })   // S7-8 hero balcony
+    .follow(T0(7), (t, u) => { const k = ease.cruise(u), a = lerp(0.95, -0.95, k), r = lerp(13, 8, k); return { pos: hw(tH, Math.sin(a) * r, lerp(6, 2.6, k) + Math.sin(u * 11) * 0.35, BD - 0.6 + Math.cos(a) * r), look: hw(tH, lerp(0, 1.5, k), lerp(2.6, 1.2, k), BD - 0.6) }; })   // S7-8 hero balcony
     .add({ t0: T0(9), from: { pos: [30, 96, 40], look: [0, 96, 14] }, to: { pos: [14, 104, 34], look: [-2, 100, 14] }, drift: 0.25 })                      // S9-10 windy top
     .add({ t0: T0(11), from: { pos: [LX + 22, 4, 26], look: [LX, 4, 3] }, to: { pos: [LX + 13, 6.5, 17], look: [LX - 1, 5, 2] }, drift: 0.3 })                // S11 hurricane lab
-    .add({ t0: T0(12), from: { pos: hw(tH, 6, 3.6, 11.5), look: hw(tH, 0, 2.0, BD - 0.6) }, to: { pos: hw(tH, -5, 3.9, 11), look: hw(tH, 0, 2.2, BD - 0.6) }, push: 0.1, drift: 0.15 })   // S12-13 restraints
+    .follow(T0(12), (t, u) => { const k = ease.inOut(u), a = lerp(0.95, -0.45, k), r = lerp(11, 8.5, k); return { pos: hw(tH, 1.5 + Math.sin(a) * r, lerp(4.6, 3.4, k), BD - 0.6 + Math.cos(a) * r), look: hw(tH, 1.5, lerp(2.4, 1.6, k), BD - 0.6) }; })   // S12-13 restraints
     .add({ t0: T0(14), orbit: { center: [0, 0, 0], radius: 95, radius2: 80, height: 62, height2: 58, a0: -0.6, a1: 1.9, lookY: 56 }, push: 0 })             // S14 species by side
     .follow(T0(15), (t, u) => { const g = gards[1], y = gardY(g, t); return { pos: [g.u + 7 - u * 3, y + 3.5, TA.h + 13], look: [g.u, y + 0.5, TA.h + 3] }; })     // S15-16 abseil
     .add({ t0: T0(17), from: { pos: hw(tH, 8, 4.5, 14), look: hw(tH, -2.5, 1.2, BD - 0.6) }, to: { pos: hw(tH, -6, 3.0, 13), look: hw(tH, -2.5, 1.8, BD - 0.6) }, push: 0.06, drift: 0.12 })   // S17 irrigation
     .follow(T0(18), (t, u) => { const c = gusCrown(tLand); return { pos: [c.x + 6 - u * 4, c.y + 1.6 - u * 0.6, c.z + 8.5 - u * 1.5], look: [c.x - u * 1.2, c.y + 0.3, c.z] }; })  // S18 Gus gag
     .add({ t0: T0(19), orbit: { center: [26, 0, -18], radius: 185, radius2: 150, height: 90, height2: 70, a0: 0.2, a1: 1.3, lookY: 72 }, push: 0 })          // S19 finale numbers
     .follow(T0(20), (t, u) => {                                                                                                                                 // S20-21 golden hero -> Gus
-      const top = V3(TA.cx + 5, TA.H + 1, TA.cz + TA.h - 0.6), k = ease.inOut(clamp((u - 0.38) / 0.5));
+      const top = V3(TA.cx + 5, TA.H + 1, TA.cz + TA.h - 0.6), k = ease.inOut(clamp((u - 0.48) / 0.5));
       const a = 0.9 - u * 1.0, far = V3(26 + Math.sin(a) * 175, 70 - u * 6, -18 + Math.cos(a) * 175);
       const near = V3(top.x + Math.sin(a + 0.3) * 6.5, top.y + 2.2, top.z + Math.cos(a + 0.3) * 6.5);
       const lk = V3(26, 82, -18).lerp(top, k);

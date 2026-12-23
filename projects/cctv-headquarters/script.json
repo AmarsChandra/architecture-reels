@@ -1,0 +1,90 @@
+{
+ "slug": "cctv-headquarters",
+ "title": "How CCTV Headquarters was designed",
+ "sentences": [
+  {
+   "text": "Your client is a TV network that wants every department under one roof, in earthquake country.",
+   "visual": "low fly through Beijing CBD streets, cars, crowds, empty site with TV camera crew"
+  },
+  {
+   "text": "So you start simple: one tall tower, news at the bottom, editing way up top.",
+   "visual": "plain tower shoots up, floor labels NEWS bottom / EDIT top"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on tower, punch"
+  },
+  {
+   "text": "A tower stacks people like a ladder, and the bottom never meets the top.",
+   "visual": "x-ray: elevator car shuttling, people stuck on far apart floors, bubble"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "tower splits in two"
+  },
+  {
+   "text": "You fold it into a loop: two leaning towers, joined at the bottom, and again at the top.",
+   "visual": "two leaning towers rise from a podium, bridge forms at top"
+  },
+  {
+   "text": "Each tower leans six degrees, in two directions at once.",
+   "visual": "angle arc label 6 deg on a tower edge"
+  },
+  {
+   "text": "Now the top corner reaches out seventy five meters, with nothing underneath.",
+   "visual": "overhang grows out, 75 m dimension line, people below look up"
+  },
+  {
+   "text": "Trouble is, Beijing sits in a highly seismic zone, and a heavy arm in the sky loves to swing.",
+   "visual": "ground shakes, overhang wobbles, red warning"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on facade"
+  },
+  {
+   "text": "You wrap the loop in a steel net of diagonals, doubled where forces are big, halved where they're small.",
+   "visual": "diagrid draws on, dense at corners, sparse at top"
+  },
+  {
+   "text": "So the facade is a force map, checked against a once in two thousand five hundred years quake.",
+   "visual": "orbit, label 2500 yr quake, shake test"
+  },
+  {
+   "text": "But the towers are built separately, and steel grows in the sun.",
+   "visual": "two half-arms cantilever toward each other, sun warms one side red"
+  },
+  {
+   "text": "Join them while one side is warmer, and the bridge fights itself forever.",
+   "visual": "gap closes, red stress flash"
+  },
+  {
+   "text": "So you wait for a cold winter morning, when both towers match, and close the gap the day after Christmas.",
+   "visual": "dawn light, thermometers equal, final beam drops in, ding"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly through the overhang"
+  },
+  {
+   "text": "Visitors walk their own loop to the overhang, where three glass windows in the floor look straight down.",
+   "visual": "visitors walking, three glass discs in the floor, view down to the plaza"
+  },
+  {
+   "text": "Locals call it Big Pants, so Gus the pigeon flies right through the legs, just to check.",
+   "visual": "Gus flies through the hole in the loop, bubble"
+  },
+  {
+   "text": "For the grand finale, news, production and offices share one continuous loop, two hundred and thirty four meters tall.",
+   "visual": "light chases around the loop, label 234 m"
+  },
+  {
+   "text": "And that, my friend, is how you design CCTV Headquarters in Beijing.",
+   "visual": "golden hour hero orbit, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the overhang edge"
+  }
+ ]
+}
