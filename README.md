@@ -11,6 +11,16 @@ python3 make.py habitat-67 --handle @you   # adds the corner watermark
 ```
 Output: `out/<slug>.mp4` (1080×1080, 30 fps, −15 LUFS) and `out/<slug>.post.txt` (caption + hashtags).
 
+## Batch rendering
+
+Append jobs to `queue.txt` (`<slug> <from-stage>`, e.g. `markthal render`) and start workers. One render uses about 1.2 cores, so run about cores−1 workers (3 on a 4-core box):
+
+```bash
+for i in 1 2 3; do setsid nohup python3 tools/render_queue.py > /dev/null 2>&1 & done
+```
+
+Workers claim jobs with lock files, log per job to `projects/<slug>/make.log`, and summarise PASS/FAIL lines in `queue.log`. To re-run a finished job, add a tag so the line is new: `markthal render #2`.
+
 ## A project = 3 files in `projects/<slug>/`
 | File | What | Who writes it |
 |---|---|---|
@@ -83,4 +93,4 @@ curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-fil
 
 faster-whisper downloads its `small.en` model from Hugging Face on first run (then `make.py` runs with `HF_HUB_OFFLINE=1`).
 
-Not in git (regenerable): `node_modules/`, the TTS model files, rendered videos (`out/*.mp4`, `projects/*/video.mp4`), audio (`*.wav`) and framing stills. Rebuild any video with `python3 make.py <slug> --from voice`.
+Finished videos are committed in `out/`. Not in git (regenerable): `node_modules/`, the TTS model files, intermediate renders (`projects/*/video.mp4`), audio (`*.wav`) and framing stills. Rebuild any video with `python3 make.py <slug> --from voice`.
