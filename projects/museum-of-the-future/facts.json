@@ -1,0 +1,54 @@
+{
+ "building": "Museum of the Future",
+ "city": "Dubai",
+ "architect": "Killa Design (Shaun Killa); structural engineer Buro Happold",
+ "year": 2022,
+ "facts": [
+  {
+   "claim": "The museum stands beside Sheikh Zayed Road in Dubai and opened on 22 February 2022",
+   "source": "https://www.dezeen.com/2022/02/22/museum-of-the-future-killa-design-dubai/"
+  },
+  {
+   "solution": "Torus form",
+   "claim": "The torus-shaped building is 77 metres high and supported by a steel structure",
+   "source": "https://www.dezeen.com/2022/02/22/museum-of-the-future-killa-design-dubai/"
+  },
+  {
+   "claim": "The design consists of three elements: the hill, the structure and the void; the void represents the unwritten future into which humanity can symbolically look",
+   "source": "https://www.dezeen.com/2022/02/22/museum-of-the-future-killa-design-dubai/"
+  },
+  {
+   "problem": "A doubly curved torus has nowhere for columns",
+   "solution": "Diagrid",
+   "claim": "Buro Happold's structural solution is a lattice of 2,400 diagonally intersecting steel members wrapped around the torus; the building has no internal columns",
+   "source": "https://www.burohappold.com/news/the-museum-of-the-future-dubai-officially-opens/"
+  },
+  {
+   "solution": "Growth algorithm",
+   "claim": "Buro Happold wrote a customised growth algorithm to find the best arrangement of the steel diagrid",
+   "source": "https://www.burohappold.com/news/the-museum-of-the-future-dubai-officially-opens/"
+  },
+  {
+   "problem": "Every piece of the curved skin is different",
+   "solution": "Robot-made panels",
+   "claim": "The facade has 1,024 calligraphy panels manufactured by robots; each panel on the organic surface is unique",
+   "source": "https://mediaoffice.ae/en/news/2020/october/03-10/mbr-place-the-last-piece-of-the-future-museum-facade"
+  },
+  {
+   "claim": "The 1,024 panels were chosen to represent a kilobyte (1,024 bytes/characters)",
+   "source": "https://www.designboom.com/architecture/museum-future-dubai-killa-design-nears-completion-united-arab-emirates-uae-04-07-2021/"
+  },
+  {
+   "claim": "The windows are shaped as Arabic calligraphy (Thuluth script) quoting Sheikh Mohammed bin Rashid Al Maktoum, ruler of Dubai, about the future",
+   "source": "https://gulfnews.com/uae/what-is-written-in-arabic-on-the-exterior-of-dubais-museum-of-the-future-1.85947359"
+  },
+  {
+   "claim": "The calligraphy windows are outlined by 14 km of LED facade lighting",
+   "source": "https://gulfnews.com/uae/watch-innovation-behind-14km-long-facade-lighting-at-dubais-museum-of-the-future-1.86039716"
+  },
+  {
+   "claim": "Seven-storey, pillarless structure with about 30,000 square metres of floor area",
+   "source": "https://amp.cnn.com/cnn/travel/article/museum-of-the-future-dubai"
+  }
+ ]
+}
