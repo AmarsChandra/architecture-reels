@@ -6,3 +6,4 @@
 - the-shard — 73.2 s — QA PASS (motion 8.47, hook 8.94, dead 1.4%, clipped 1 s) — known issues: one frame near 0:08 is a close grey box wall
 - sharp-centre-for-design — 69.5 s — QA PASS (motion 5.19, hook 5.57, dead 0.0%, clipped 0 s) — known issues: brief foreground occlusion by a wall (~0:06) and a park tree (~0:36)
 - hemisferic — 67.8 s — QA PASS (motion 7.08, hook 18.83, dead 0.0%, clipped 0 s) — known issues: green lawn wedge briefly in foreground at ~0:44
+- community-bookshelf — 68.4 s — QA PASS (motion 6.39, hook 9.43, dead 0.0%, clipped 0 s) — known issues: none seen; spines carry generic title blocks rather than real book titles

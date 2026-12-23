@@ -1,0 +1,39 @@
+{
+ "building": "Community Bookshelf (Central Library parking garage)",
+ "city": "Kansas City",
+ "architect": "Dimensional Innovations, for the Kansas City Public Library",
+ "year": 2004,
+ "facts": [
+  {
+   "claim": "The Central Library opened in April 2004 in a former bank building downtown; its parking garage facade is the Community Bookshelf",
+   "source": "https://en.wikipedia.org/wiki/Kansas_City_Public_Library"
+  },
+  {
+   "problem": "A parking garage is a plain concrete box",
+   "solution": "Dress it as a giant bookshelf",
+   "claim": "The book spines measure approximately 25 feet by 9 feet and are made of signboard mylar",
+   "source": "https://kclibrary.org/community-bookshelf"
+  },
+  {
+   "claim": "Twenty-two oversized book bindings printed on 3M Scotchprint wrap the aluminum substructure on the exterior of the garage",
+   "source": "https://theclio.com/entry/10913/tour/1"
+  },
+  {
+   "claim": "The 22 titles were suggested by Kansas City readers and then selected by the Kansas City Public Library Board of Trustees",
+   "source": "https://en.wikipedia.org/wiki/Kansas_City_Public_Library"
+  },
+  {
+   "claim": "The designer's case study gives the spines' height as nearly 26 feet tall",
+   "source": "https://dimin.com/work/kansas-city-public-central-library-community-bookshelf"
+  },
+  {
+   "claim": "The bookshelf has become one of the city's most photographed landmarks",
+   "source": "https://www.atlasobscura.com/places/kansas-city-library-s-giant-bookshelf"
+  }
+ ],
+ "numbers": {
+  "22": "book spines",
+  "25": "spine height in feet",
+  "9": "spine width in feet"
+ }
+}
