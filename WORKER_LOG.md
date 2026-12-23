@@ -1,0 +1,1 @@
+- capital-gate | 75.8s | QA PASS (motion 5.57, hook 5.04, 0 clipped) | load arrows in the core-bend shot pass close to camera

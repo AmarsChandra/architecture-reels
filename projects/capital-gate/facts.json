@@ -1,0 +1,57 @@
+{
+ "building": "Capital Gate",
+ "city": "Abu Dhabi",
+ "architect": "RMJM (architect), for ADNEC (Abu Dhabi National Exhibitions Company)",
+ "year": 2011,
+ "facts": [
+  {
+   "claim": "Capital Gate stands next to the ADNEC exhibition centre and is owned and developed by ADNEC",
+   "source": "https://www.hospitalitynet.org/news/4054263.html"
+  },
+  {
+   "claim": "The tower is about 160 m tall with 35 floors; designed by RMJM, completed 2011",
+   "source": "https://en.wikipedia.org/wiki/Capital_Gate"
+  },
+  {
+   "problem": "A plain tower would not stand out",
+   "solution": "Lean it",
+   "claim": "Capital Gate leans 18 degrees westwards, more than four times the lean of the Leaning Tower of Pisa",
+   "source": "https://www.khaleejtimes.com/uae/adnecs-capital-gate-achieves-guinness-record"
+  },
+  {
+   "problem": "Overturning forces from the lean",
+   "solution": "Deep piles",
+   "claim": "490 foundation piles were driven 20 to 30 metres underground to support the structure and counter the stresses of the lean",
+   "source": "https://www.trimble.com/blog/construction/en-US/article/capital-gate-tower"
+  },
+  {
+   "problem": "Weight of the leaning floors bends the core",
+   "solution": "Pre-cambered core",
+   "claim": "World's first known use of a pre-cambered core: built with a slight opposite lean so that the weight of floors and diagrid pulled it straight; the core contains more than 15,000 cubic metres of concrete reinforced with 10,000 tons of steel",
+   "source": "https://about.jstor.org/blog/capital-gate-the-leaning-tower-of-abu-dhabi/"
+  },
+  {
+   "solution": "External diagrid",
+   "claim": "Two diagrid systems: an external diagrid defining the tower's shape and an internal diagrid linked to the core by eight pin-jointed members",
+   "source": "https://www.trimble.com/blog/construction/en-US/article/capital-gate-tower"
+  },
+  {
+   "problem": "Desert sun heats the glass",
+   "solution": "The Splash",
+   "claim": "The stainless steel 'splash' descends from the 19th floor and cuts out more than 30 percent of solar heat before it reaches the building",
+   "source": "https://www.gkdmetalfabrics.com/the-furthest-leaning-tower-uses-custom-gkd-mesh-for-solar-shading/"
+  },
+  {
+   "claim": "The splash facade blocks about 30% of solar heat, lowering the air conditioning load",
+   "source": "https://archello.com/project/the-capital-gate-adnec"
+  },
+  {
+   "claim": "The hotel occupies floors 18 to 33; on the 19th floor is the highest suspended pool in Abu Dhabi",
+   "source": "https://www.hospitalitynet.org/announcement/41001865.html"
+  },
+  {
+   "claim": "Guinness World Records recognised Capital Gate in June 2010 as the world's farthest manmade leaning building",
+   "source": "https://amp.cnn.com/cnn/travel/article/capital-gate-abu-dhabi"
+  }
+ ]
+}
