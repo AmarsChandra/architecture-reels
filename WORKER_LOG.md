@@ -7,3 +7,4 @@
 - sharp-centre-for-design — 69.5 s — QA PASS (motion 5.19, hook 5.57, dead 0.0%, clipped 0 s) — known issues: brief foreground occlusion by a wall (~0:06) and a park tree (~0:36)
 - hemisferic — 67.8 s — QA PASS (motion 7.08, hook 18.83, dead 0.0%, clipped 0 s) — known issues: green lawn wedge briefly in foreground at ~0:44
 - community-bookshelf — 68.4 s — QA PASS (motion 6.39, hook 9.43, dead 0.0%, clipped 0 s) — known issues: none seen; spines carry generic title blocks rather than real book titles
+- absolute-towers — 69.7 s — QA PASS (motion 7.72, hook 7.27, dead 0.0%, clipped 2 s) — known issues: same building as absolute-world on reels-factory (added later, while this was in progress); brief wall/close-crop frames at ~0:45 and ~0:52

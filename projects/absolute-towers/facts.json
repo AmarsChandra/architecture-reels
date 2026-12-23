@@ -1,0 +1,46 @@
+{
+ "building": "Absolute Towers",
+ "city": "Mississauga",
+ "architect": "MAD Architects (Ma Yansong) with Burka Varacalli Architects",
+ "year": 2012,
+ "facts": [
+  {
+   "claim": "Absolute World is a condominium complex in Mississauga, Ontario; in 2004 an international design competition for the fourth tower was won by Ma Yansong of MAD; the towers are known locally as the Marilyn Monroe towers for their curvy shape",
+   "source": "https://en.wikipedia.org/wiki/Absolute_World"
+  },
+  {
+   "claim": "Tower A: 56 stories, height 170 m; Tower B: 50 stories, height 150 m",
+   "source": "https://architizer.com/projects/absolute-towers"
+  },
+  {
+   "problem": "Another tall box would disappear among the others",
+   "solution": "Rotate every floor",
+   "claim": "Every storey is incrementally rotated on oval-shaped floors",
+   "source": "https://www.dezeen.com/2012/12/12/absolute-towers-by-mad/"
+  },
+  {
+   "claim": "The larger of the two towers twists 209 degrees from the base to the top",
+   "source": "https://archello.com/project/absolute-towers"
+  },
+  {
+   "problem": "Sun on the glass heats the apartments",
+   "solution": "Wrap-around balconies that shade",
+   "claim": "The balconies cantilever in this structural system, giving them their fluid form, and the recession shades each apartment",
+   "source": "https://www.e-architect.com/articles/absolute-world-towers-in-mississauga"
+  },
+  {
+   "claim": "The balconies wrap around the outside of the towers",
+   "source": "https://creators.vice.com/en/article/d7xbk7/mad-architects-think-outside-the-box-with-these-curvaceous-organic-looking-skyscrapers"
+  },
+  {
+   "claim": "The towers were awarded Best Tall Building in the Americas by the Council on Tall Buildings and Urban Habitat in 2012",
+   "source": "https://www.e-architect.com/articles/absolute-world-towers-in-mississauga"
+  }
+ ],
+ "numbers": {
+  "56": "storeys of Tower A",
+  "170": "height of Tower A in metres",
+  "209": "total twist of the taller tower in degrees",
+  "50": "storeys of Tower B"
+ }
+}
