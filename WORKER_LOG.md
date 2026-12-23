@@ -12,3 +12,4 @@
 - falkirk-wheel | 80.3s | QA PASS (motion 4.79) | arms read edge-on in a few orbit frames; S3 tree in foreground
 - elephant-building | 70.0s | QA PASS (motion 7.60) | facade window texture dense in wide shots
 - piano-house | 63.7s | QA PASS (motion 4.96) | close lid shot in S6 is mostly black
+- hundertwasserhaus | 64.4s | QA PASS (motion 6.23) | none
