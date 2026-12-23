@@ -1,0 +1,65 @@
+{
+ "building": "Taipei 101",
+ "city": "Taipei",
+ "architect": "C.Y. Lee & Partners; structural engineers Evergreen Consulting Engineering with Thornton Tomasetti",
+ "year": 2004,
+ "facts": [
+  {
+   "claim": "Height 508 m; on completion in 2004 it was the world's tallest building; 101 floors above ground (hence the name)",
+   "source": "https://www.designingbuildings.co.uk/wiki/Taipei_101"
+  },
+  {
+   "claim": "Site is in a high typhoon zone and an earthquake region; the tower stands about 660 feet from a major fault line, in a region with dozens of tremors a year",
+   "source": "https://www.bdcnetwork.com/home/article/55144136/over-the-top"
+  },
+  {
+   "claim": "Derived: 660 feet is about 200 metres (two hundred metres)",
+   "source": "derived from 660 ft x 0.3048",
+   "derived": true
+  },
+  {
+   "claim": "Foundation: 380 concrete-filled piles driven 80 m into the ground, up to 30 m into bedrock, each 1.5 m in diameter",
+   "source": "https://www.phase-trans.msm.cam.ac.uk/2005/t101/t101.html"
+  },
+  {
+   "claim": "Structure: 16 steel box columns in the core plus eight perimeter super-columns (mega-columns), two on each side, linked by outrigger and belt trusses; super-columns about 2.4 m x 3.0 m at the base, infilled with 10,000 psi concrete up to level 62",
+   "source": "https://www.structuremag.org/article/dynamic-loading-solutions-in-taipei-101/"
+  },
+  {
+   "claim": "Wind tunnel tests: with square corners the tower's accelerations exceeded comfort criteria; saw-tooth / double-step notched corners dramatically reduced crosswind excitation",
+   "source": "https://www.structuremag.org/article/dynamic-loading-solutions-in-taipei-101/"
+  },
+  {
+   "claim": "The sawtooth (notched) corners reduced sway by approximately 25% (about a quarter)",
+   "source": "https://old.skyscraper.org/EXHIBITIONS/TEN_TOPS/taipei101.php"
+  },
+  {
+   "claim": "Early wind tests showed vibrations 30-40% more than recommended, so a tuned mass damper was added",
+   "source": "https://www.bdcnetwork.com/home/article/55144136/over-the-top"
+  },
+  {
+   "claim": "Tuned mass damper: a 660-tonne steel pendulum ball hung from the 92nd floor, between floors 87 and 92; the largest tuned mass damper (Guinness); visible to visitors",
+   "source": "https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper"
+  },
+  {
+   "claim": "The ball is 5.5 m across, made of 41 welded steel plates about 12.5 cm thick, and hangs from 92 steel cables",
+   "source": "https://ca.news.yahoo.com/660-ton-pendulum-protects-taiwans-180430672.html"
+  },
+  {
+   "claim": "The damper can move up to 1.5 m; its largest recorded swing was 1 m (one metre), during Typhoon Soudelor in August 2015",
+   "source": "https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper"
+  },
+  {
+   "claim": "Form: eight stacked segments of eight floors each, recalling a pagoda and bamboo; eight is associated with prosperity and in Chinese sounds like 'wealth'; segments flare outward about 7 degrees",
+   "source": "https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/taipei-101"
+  },
+  {
+   "claim": "Ruyi patterns, traditional symbols of protection and good fortune, appear several times on the outside of the structure; large coin-shaped discs are also on the facade",
+   "source": "https://wikiwand.com/en/articles/Taipei_101"
+  },
+  {
+   "claim": "Toshiba elevators travel 1,010 m per minute, carrying passengers from the 5th floor to the 89th floor observatory in about 37 seconds; first elevator with atmospheric pressure control to protect ears",
+   "source": "https://japantimes.co.jp/news/2004/12/17/business/toshiba-gives-tallest-building-fastest-lift"
+  }
+ ]
+}

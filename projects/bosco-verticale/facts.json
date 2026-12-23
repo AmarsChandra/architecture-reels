@@ -1,0 +1,65 @@
+{
+ "building": "Bosco Verticale (Vertical Forest)",
+ "city": "Milan",
+ "architect": "Stefano Boeri / Boeri Studio (Boeri, Barreca, La Varra); structure by Arup; botanist Laura Gatti",
+ "year": 2014,
+ "facts": [
+  {
+   "claim": "Problem: dense Milan has little room for urban forest and suffers smog. Solution: a 'house for trees' - two residential towers in Porta Nuova that carry a forest on their facades",
+   "source": "https://www.stefanoboeriarchitetti.net/en/project/vertical-forest/"
+  },
+  {
+   "claim": "Two towers, 80 m and 112 m high (80) (112)",
+   "source": "https://www.archdaily.com/777498/bosco-verticale-stefano-boeri-architetti"
+  },
+  {
+   "claim": "About 800 trees (800) (480 large and medium, 300 small), 5,000 shrubs (5000) and 15,000 perennials and climbing plants (15000)",
+   "source": "https://www.dezeen.com/2025/01/20/bosco-verticale-stefano-boeri-21st-century-architecture/"
+  },
+  {
+   "claim": "Equivalent of 20,000 m2 (2 hectares) of forest and undergrowth concentrated on about 1,500 m2 of urban surface; 'two hectares' is the derived conversion of 20,000 m2",
+   "source": "https://www.archdaily.com/777498/bosco-verticale-stefano-boeri-architetti",
+   "derived": true
+  },
+  {
+   "claim": "Problem: the plants need room. Solution: deep cantilevered terraces, just over three metres deep (3.35 m reported), carry the planters",
+   "source": "https://aiph.org/green-city/guidelines/case-studies/bosco-verticale-milan-2/"
+  },
+  {
+   "claim": "Problem: a balcony directly above shades the plant below. Solution: balconies are staggered/alternated floor to floor so trees get light and room to grow to double height",
+   "source": "https://illustrarch.com/famous-buildings/120754-bosco-verticale-milan-vertical-forest.html"
+  },
+  {
+   "claim": "Problem: soil and tree load on the balconies. Solution: Arup's biggest challenge was the planting loads; tree containers about 1.1 m deep inside; each terrace designed for the load of its deepest container; soil mix balanced between root anchorage and weight on the pre-stressed concrete balconies",
+   "source": "https://aiph.org/wp-content/uploads/2020/12/AIPH_Case-Studies_Bosco-Verticale_FINAL.pdf"
+  },
+  {
+   "claim": "The trees generate the most significant part of the load not so much in terms of weight as in terms of wind force (CTBUH)",
+   "source": "https://illustrarch.com/famous-buildings/120754-bosco-verticale-milan-vertical-forest.html"
+  },
+  {
+   "claim": "Problem: trees in high wind. Solution: full-scale trees tested at Florida International University's Wall of Wind hurricane-testing facility at up to 67 m/s, about 150 mph (150); plus a 1:100 wind tunnel study at Politecnico di Milano",
+   "source": "https://aiph.org/green-city/guidelines/case-studies/bosco-verticale-milan-2/"
+  },
+  {
+   "claim": "Restraints: root balls strapped with belts to a steel net, steel safety cables to catch a trunk; on the windiest, highest spots a steel cage around the root ball prevents overturning",
+   "source": "https://www.arup.com/projects/bosco-verticale"
+  },
+  {
+   "claim": "Species chosen by exposure: evergreens on the southwest side, deciduous trees on the northeast side (botanist Laura Gatti); trees pre-grown in a nursery to adapt",
+   "source": "https://aiph.org/wp-content/uploads/2020/12/AIPH_Case-Studies_Bosco-Verticale_FINAL.pdf"
+  },
+  {
+   "claim": "Problem: pruning trees on a skyscraper facade. Solution: 'flying gardeners' (arborist-climbers) abseil from the roof every three months to prune, floor by floor",
+   "source": "https://domusweb.it/en/video/2015/10/09/the_flying_gardeners.html"
+  },
+  {
+   "claim": "Irrigation is centralised and remotely monitored, watering only as needed; water largely drawn from filtered effluent (grey water) of the towers",
+   "source": "https://www.stefanoboeriarchitetti.net/en/project/vertical-forest/"
+  },
+  {
+   "claim": "More than 20 bird species (20) have nested in the towers; initial estimate 1,600 birds and butterflies",
+   "source": "https://gbdmagazine.com/?p=18042"
+  }
+ ]
+}

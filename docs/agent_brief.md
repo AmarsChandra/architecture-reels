@@ -1,0 +1,50 @@
+# Brief for a building agent (fill in BUILDING and SLUG)
+
+You are building one reel project in an existing video factory at /home/user/reels-factory. Building: **BUILDING**. Slug: `SLUG`.
+
+## Context
+The factory makes 60–80 s square "you are the architect" explainer reels in low-poly 3D: fast TTS voiceover, 1–3 word captions, the building revealed only at the end. Read these first, closely:
+- `README.md`: pipeline, retention rules, how to make the next video.
+- Example projects (copy their structure: world setup, per-sentence beats via `T0(i)`, Director shot list, punches, sfx): `projects/habitat-67/` (reference), `projects/morpheus-hotel/`, `projects/the-interlace/`, `projects/copenhill/`, `projects/louvre-pyramid/`. Their `lib.js` files have helpers you may copy.
+- `engine/kit.js`, `engine/anim.js`, `engine/style.js`: parts, camera, house style.
+
+## Your job
+Create `projects/SLUG/` with `facts.json`, `script.json`, `scene.js` (+ optional `lib.js`) and get it to a preview that passes the motion targets. **Do NOT run the final 1080p render or `make.py`.** The coordinator renders.
+
+1. **Research** (WebSearch; WebFetch is mostly blocked): 8–12 real design problem→solution pairs with sources, plus numbers. Write `facts.json` in Habitat's shape. Every number you will speak must appear there; mark derived comparisons `"derived": true`. Leave out anything uncertain.
+2. **Script** (`script.json`): 230–290 words, 16–22 sentences, each with a `visual`. Aim for 72–80 s of voice.
+   - Hook: sentence 1 states the brief or constraint in second person, ≤ 20 words.
+   - Naive version first, then 4+ problem beats using our vocabulary: "Small problem.", "Trouble is,", "But", "Here's the twist.", "Easy fix.", "Now the fun part.", "For the grand finale,".
+   - Exactly one gag with our mascot **Gus the pigeon**.
+   - Second-to-last sentence: "And that, my friend, is how you design <Name> in <City>."
+   - Last sentence: "Follow, and Gus picks the next building."
+   - Write it originally, from your own research and angle. Do not copy or paraphrase any other creator's scripts.
+   - Never use: "Being the clever one you are", "Congratulations", "you've just designed", "Timmy", "take it up a notch", "to top it all off", "no problem for you".
+   - Write numbers as words. Must pass `python3 -I tools/lint_script.py projects/SLUG`.
+3. **Voice and captions**: `cd /home/user/reels-factory && HF_HUB_OFFLINE=1 python3 -I tools/voice.py projects/SLUG am_michael 1.25 && python3 -I tools/captions.py projects/SLUG`
+4. **Scene** (`scene.js`): same signature as the examples, `export default async function build({ THREE, kit, anim, style, stage, timing, words })` returning `{ director, update, sfx }`.
+   - Build it procedurally with real context: the city, people, vehicles.
+   - One visual action per sentence; the Gus gag uses `kit.pigeon`; golden-hour reveal (`setGolden`) with a title label.
+   - Retention rules:
+     - the camera always moves, close to detailed things;
+     - 13–17 shots, hard cuts on sentence starts;
+     - a strong moving hook in the first 3 s;
+     - animated props;
+     - `dir.punch()` on punchlines and numbers;
+     - a moving last shot.
+   - Use `kit.isClear()` so close shots aren't blocked.
+   - Labels and bubbles must stay inside the frame and readable. The engine slides overlays back in, but oversized or detached labels are your problem; `render.js` warns about clipping.
+   - Don't edit `engine/`, `tools/` or other projects. Don't import across projects. Prefix shared-scratchpad files with `SLUG-`.
+5. **Check**
+   - Framing stills: `node tools/render.js SLUG --stills <times> --size 540`. Tile them with ffmpeg and look with Read; fix anything off-screen, blocked, tiny or unreadable.
+   - Motion preview: `node tools/render.js SLUG --size 360 --out /tmp/claude-0/s/133926855684/scratchpad/prev-SLUG.mp4`, then `python3 -I tools/preview_qa.py SLUG <that file>`.
+   - Targets: mean ≥ 4.5, dead ≤ 6%, first 3 s ≥ 5.0 (the 1080 render measures lower than 360 previews), no sentence flagged, no clip warnings.
+   - At most 3 preview rounds, and only one render at a time.
+
+## Report back (concise)
+Report:
+- slug and duration;
+- final preview stats;
+- a one-paragraph story summary;
+- known visual issues;
+- confirmation that lint passes and that no shared files were touched.

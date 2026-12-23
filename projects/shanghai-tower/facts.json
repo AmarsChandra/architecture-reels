@@ -1,0 +1,24 @@
+{
+ "building": "Shanghai Tower",
+ "city": "Shanghai",
+ "architect": "Gensler (design architect); Thornton Tomasetti (structural engineer); Tongji Architectural Design Group (local design institute)",
+ "year": 2015,
+ "facts": [
+  {"claim": "Height 632 m (2,073 ft); tallest building in China; 128 floors above ground; topped out 3 August 2013, completed/opened 2015", "source": "https://www.designingbuildings.co.uk/wiki/Shanghai_Tower"},
+  {"claim": "Stands in Lujiazui next to Jin Mao Tower (421 m) and the Shanghai World Financial Center (492 m), forming the world's first adjacent grouping of three supertall buildings", "source": "https://www.mingtiandi.com/real-estate/design-and-construction/shanghais-three-lujiazui-amigos-jinmao-tower-swfc-and-the-shanghai-tower"},
+  {"claim": "Site is on a river delta with soft, clay-heavy soil, in an earthquake zone", "source": "https://www.popsci.com/technology/article/2013-02/how-build-2073-foot-skyscraper/"},
+  {"claim": "980 foundation piles driven as deep as 282 ft (about 86 m)", "source": "https://www.popsci.com/technology/article/2013-02/how-build-2073-foot-skyscraper/"},
+  {"claim": "980 piles to a depth of 85 m; mat foundation poured with 60,000 m3 of concrete over 63 hours using 450 mixer trucks", "source": "https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/shanghai-tower"},
+  {"claim": "6 m deep mat foundation poured with 61,000 cubic metres of concrete in a continuous 63-hour pour (6 metres thick, 63 hours)", "source": "https://www.designingbuildings.co.uk/wiki/Shanghai_Tower"},
+  {"claim": "Mat is about 96 m on a side and 6 m deep; ENR reports 60 hours of continuous casting (we use the 63-hour figure cited by ICE and Designing Buildings)", "source": "https://enr.com/articles/451-sheer-innovation?page=3"},
+  {"claim": "The tower twists 120 degrees as it rises, after wind-tunnel testing of geometries; it has a rounded, tapered, asymmetric profile", "source": "https://www.architecturalrecord.com/articles/10084-shanghai-tower"},
+  {"claim": "The form reduces building wind loads by 24 percent (vs a standard rectangular tower), giving a lighter structure and about $58 million in material savings", "source": "https://www.thorntontomasetti.com/project/shanghai-tower"},
+  {"claim": "Organised as nine cylindrical buildings (zones) stacked one atop the other, each 12 to 15 floors, each with its own atrium sky garden and a sky lobby with food and beverage and conference rooms", "source": "https://www.designboom.com/architecture/shanghai-tower-china-tallest-building-skyscraper-gensler-01-15-2017/"},
+  {"claim": "Double-skin facade: inner glass layer encloses the stacked zones; the space between the two layers is over 10 metres wide in places and forms atrium 'community squares'; the cavity acts as a climatic buffer", "source": "https://global.ctbuh.org/resources/papers/2421-Gu%20paper.pdf"},
+  {"claim": "Outer curtain wall is hung from the mechanical floors and stabilised by hoop rings and radial struts; supports let the outer curtain wall move independently of the building; sliding joints at strut ends", "source": "https://www.architecturalrecord.com/articles/10084-shanghai-tower"},
+  {"claim": "More than 20000 curtain wall panels (20,000) in more than 7000 different shapes (7,000)", "source": "https://www.architecturalrecord.com/articles/7890-shanghai-tower"},
+  {"claim": "Eddy-current tuned mass damper of about 1000 tonnes (1,000 t) on the 125th floor, using magnets and copper plates to resist sway", "source": "https://escholarship.org/uc/item/5542m75s"},
+  {"claim": "Elevators: Mitsubishi Electric unit reaches 20.5 m/s (1,230 m/min); three Guinness records including fastest elevator in 2016; regular rides about 18 m/s", "source": "https://mitsubishielectric.com/news/2016/0510.html"},
+  {"claim": "High-speed elevator takes visitors to the observation deck in about 55 seconds", "source": "https://www.archdaily.com/879757/which-building-has-the-worlds-fastest-moving-elevator"}
+ ]
+}

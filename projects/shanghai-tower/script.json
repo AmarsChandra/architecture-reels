@@ -1,0 +1,90 @@
+{
+ "slug": "shanghai-tower",
+ "title": "How Shanghai Tower was designed",
+ "sentences": [
+  {
+   "text": "Your client wants China's tallest tower, squeezed in next to two other supertalls, on soft Shanghai clay.",
+   "visual": "low fast fly through Lujiazui traffic past the bases of Jin Mao and the bottle-opener tower to an empty lot"
+  },
+  {
+   "text": "So you start simple, with one plain glass box, six hundred and thirty two metres tall.",
+   "visual": "box shoots up past both neighbours, label 632 m"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push down to the base, ground wobbles"
+  },
+  {
+   "text": "Clay this soft would let a heavy tower sink like a spoon in pudding.",
+   "visual": "cut-away: soft clay layers, box sinks, warning"
+  },
+  {
+   "text": "So you drill nine hundred and eighty piles, about eighty six metres deep.",
+   "visual": "cut-away: rows of piles drive down, label 980 piles / 86 m"
+  },
+  {
+   "text": "Then you pour a concrete mat six metres thick, nonstop, for sixty three hours.",
+   "visual": "mixer trucks queue, concrete fills the mat, clock label 63 h"
+  },
+  {
+   "text": "Trouble is, typhoon winds slam into those flat faces and shove the whole tower around.",
+   "visual": "wind streaks hit the box, tower sways, office worker bubble"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "close on a sharp corner"
+  },
+  {
+   "text": "You round the corners, taper the top, and twist the whole thing a hundred and twenty degrees.",
+   "visual": "box morphs: rounded triangle plan, taper, twist, label 120°"
+  },
+  {
+   "text": "Now the wind slides around it, and the wind load drops by twenty four percent.",
+   "visual": "streaks curve around, sway shrinks, label -24%"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly up close to the facade"
+  },
+  {
+   "text": "Inside, you stack nine neighbourhoods of twelve to fifteen floors, each with its own sky lobby.",
+   "visual": "x-ray: nine drum zones light up one by one, counter 1-9"
+  },
+  {
+   "text": "Then you wrap it all in a second glass skin, more than ten metres out in places.",
+   "visual": "outer twisting skin wraps over inner drums, gap label 10 m"
+  },
+  {
+   "text": "That gap becomes giant garden atriums in the sky, with trees and benches.",
+   "visual": "inside the atrium: trees, people walking, city through the glass"
+  },
+  {
+   "text": "But that outer skin has to move with the wind and the heat.",
+   "visual": "skin panels flex, warning"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on ring"
+  },
+  {
+   "text": "You hang it from steel rings at the mechanical floors, braced by struts that can slide.",
+   "visual": "rings and radial struts glow, strut ends slide, skin flexes safely"
+  },
+  {
+   "text": "Gus the pigeon sneaks into the gap between the skins, and declares the sky garden his private penthouse.",
+   "visual": "Gus lands on atrium tree, person bubble"
+  },
+  {
+   "text": "For the grand finale, your elevators shoot visitors up to the observation deck in about fifty five seconds.",
+   "visual": "x-ray: elevator car races up shaft past the zones, label 55 s"
+  },
+  {
+   "text": "And that, my friend, is how you design Shanghai Tower in Shanghai.",
+   "visual": "golden hour hero shot of the three towers, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus at the crown, camera orbits"
+  }
+ ]
+}

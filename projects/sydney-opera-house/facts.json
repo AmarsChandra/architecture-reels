@@ -1,0 +1,69 @@
+{
+ "building": "Sydney Opera House",
+ "city": "Sydney",
+ "architect": "Jørn Utzon",
+ "year": 1973,
+ "facts": [
+  {
+   "claim": "Site is Bennelong Point, a headland in Sydney Harbour with water on three sides, viewed from every angle; Utzon's entry stood out for using that setting",
+   "source": "https://artsandculture.google.com/story/CwWBZPmFcy4qKg"
+  },
+  {
+   "claim": "International design competition, winner announced 29 January 1957; Utzon's entry (no. 218) chosen from 233 entries from 32 countries",
+   "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+  },
+  {
+   "claim": "Brief called for two performance halls (a large hall and a small hall)",
+   "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+  },
+  {
+   "claim": "The building sits on a broad stone-clad podium/platform inspired by Mayan temple platforms Utzon saw in Mexico (e.g. Chichen Itza); the podium holds the stage machinery and backstage areas, approached by a monumental staircase",
+   "source": "https://artsandculture.google.com/exhibit/UwLCl921UgJqLA"
+  },
+  {
+   "claim": "Competition sketches showed free-form shells with no defined geometry; nobody knew how to build them; years of attempts at parabolic/elliptical geometries failed, until the spherical solution in 1961",
+   "source": "https://sydneyoperahouse.com/our-story/the-spherical-solution"
+  },
+  {
+   "claim": "Free-form shells would each need unique formwork; the spherical solution let every rib share the same curvature so segments could be cast in common, repeating moulds",
+   "source": "https://www.arup.com/projects/sydney-opera-house"
+  },
+  {
+   "claim": "Every shell is a section cut from the surface of one sphere with a radius of 75 m (246 ft)",
+   "source": "https://royalsoc.org.au/wp-content/uploads/2024/09/106_12_lewis.pdf"
+  },
+  {
+   "claim": "Roof made of 2,194 precast concrete sections (i.e. over 2,000 pieces) weighing up to 15 tonnes each, lifted into place by crane",
+   "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+  },
+  {
+   "claim": "Roof covered with 1,056,006 tiles",
+   "source": "https://sydneyoperahouse.com/our-story/sydney-opera-house-facts.html"
+  },
+  {
+   "claim": "Tiles made in Sweden by Höganäs AB; glossy white and matte cream tiles laid in a chevron pattern",
+   "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+  },
+  {
+   "claim": "Tiles are self-cleaning: dirt is washed away by each passing rain storm",
+   "source": "https://cleantechnica.com/2017/02/02/story-sydney-opera-house/"
+  },
+  {
+   "claim": "Opened by Queen Elizabeth II on 20 October 1973, ten (10) years later than originally planned",
+   "source": "https://nma.gov.au/defining-moments/resources/sydney-opera-house"
+  },
+  {
+   "claim": "Original cost estimate A$7 million; final cost A$102 million (more than 14 times the first estimate), largely paid for by a state lottery",
+   "source": "https://www.guinnessworldrecords.com/world-records/382062-largest-proportional-increase-in-cost-for-a-building-project"
+  },
+  {
+   "claim": "Derived: 102 / 7 = 14.6, i.e. more than fourteen times the first budget",
+   "source": "derived from A$7M estimate and A$102M final cost",
+   "derived": true
+  },
+  {
+   "claim": "Inscribed as a UNESCO World Heritage Site in 2007",
+   "source": "https://whc.unesco.org/en/list/166/"
+  }
+ ]
+}

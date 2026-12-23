@@ -1,0 +1,26 @@
+{
+ "slug": "taipei-101",
+ "title": "How Taipei 101 was designed",
+ "sentences": [
+  {"text": "Your client wants the tallest building on Earth, in a city that gets hammered by typhoons and earthquakes.", "visual": "low fast fly over Taipei streets, scooters streaming, palm trees whipping, an empty lot ahead"},
+  {"text": "So you start simple, with one smooth glass stick, five hundred and eight metres tall.", "visual": "plain glass shaft shoots up floor by floor, label 508 m"},
+  {"text": "Small problem.", "visual": "fast push down to the ground at the base"},
+  {"text": "A fault line runs about two hundred metres from your site.", "visual": "the ground cracks open in a red line near the lot, city shakes, label 200 m"},
+  {"text": "So you sink three hundred and eighty piles, eighty metres into the ground.", "visual": "cut-away: piles drive down into soil and bedrock, label 380 PILES / 80 m"},
+  {"text": "Then you hold everything up with eight giant mega columns, two on every side, stuffed with concrete.", "visual": "x-ray tower: eight thick columns rise, concrete fills them, outrigger trusses link to the core"},
+  {"text": "Trouble is, typhoon winds grab those sharp square corners and shake the top harder than people can stand.", "visual": "wind streaks hit the corners, tower top sways, office worker spills coffee"},
+  {"text": "Easy fix.", "visual": "close on a sharp corner"},
+  {"text": "You notch every corner into little steps, and the sway drops by about a quarter.", "visual": "corners step inward, wind streaks break up, sway shrinks, label -25%"},
+  {"text": "But the top still rocks.", "visual": "camera rises to the top, tower still rocking gently"},
+  {"text": "Here's the twist.", "visual": "camera flies inside the top floors"},
+  {"text": "You hang a six hundred and sixty tonne steel ball near the top, so when the tower leans one way, the ball swings the other.", "visual": "giant gold ball on cables swings opposite to the tower lean, label 660 t"},
+  {"text": "Its biggest swing so far was one metre, during a typhoon in twenty fifteen.", "visual": "storm outside, ball swings wide, tourists watching, label 1 m"},
+  {"text": "Now the fun part.", "visual": "fast fly up the facade"},
+  {"text": "You stack the tower in eight blocks of eight floors, like a pagoda or a stalk of bamboo, because eight sounds like wealth.", "visual": "shaft splits into eight flaring segments that stack up one by one, counter 1 to 8"},
+  {"text": "Then you add ruyi, an old good luck symbol, to the outside.", "visual": "ruyi cloud shapes and coin discs pop onto the facade"},
+  {"text": "Gus the pigeon moves onto the damper ball, and now every typhoon is his personal theme park ride.", "visual": "Gus lands on the swinging ball, rides it, bubble WHEEE"},
+  {"text": "For the grand finale, your elevators shoot visitors to the eighty ninth floor in thirty seven seconds, and even adjust the air pressure for their ears.", "visual": "x-ray elevator shaft, car races up, floor counter, label 37 s"},
+  {"text": "And that, my friend, is how you design Taipei 101 in Taipei.", "visual": "golden-hour hero shot of the tower over the city and mountains, title label"},
+  {"text": "Follow, and Gus picks the next building.", "visual": "Gus on the spire, camera orbits"}
+ ]
+}

@@ -73,6 +73,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblMud = kit.label(scene, 'SOFT MUD', [-25, -34, ZF + 16], 8, { color: '#ffd9b0', depthTest: false });
   const lblRock = kit.label(scene, 'FIRM GROUND', [-25, -68, ZF + 16], 7, { depthTest: false });
   const lblSink = kit.label(scene, 'SINKING!', [12, 22, 30], 10, { color: '#ff5a3c', stroke: '#ffffff' });
+  lblSink.material.depthTest = false;
   const cracksG = new THREE.Group(); scene.add(cracksG);
   for (let n = 0; n < 26; n++) { const c = kit.box(cracksG, [4 + r() * 8, 0.25, 0.6], 0x4a3f36, [-100 + r() * 200, 0.02, 22 + r() * 24]); c.rotation.y = (r() - 0.5) * 2.2; c.userData.d = r(); }
   const piles = [];
@@ -313,7 +314,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S8 lean marker
     const lm = t >= T0(8) + 1.2 && t < T0(9);
     leanLine.visible = lm; kit.growRod(leanLine2, lm ? prog(t, T0(8) + 1.2, 0.6) : 0); leanLine2.visible = lm;
-    showPop(lbl26, t, T0(8) + 1.8, T0(9)); showPop(lblAtrium, t, T0(8) + 2.8, T0(9));
+    showPop(lbl26, t, T0(8) + 1.8, T0(8) + 2.8); showPop(lblAtrium, t, T0(8) + 2.8, T0(9));
     // S9-S10 props, crane, warning
     cr.group.visible = t >= T0(9) && t < T0(11);
     if (cr.group.visible) { const sw = Math.sin(t * 0.9) * 10; cr.aim(TX[0] + sw, 40 + 30 * prog(t, T0(9), D(9) + D(10)), -30); }

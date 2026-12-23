@@ -1,0 +1,137 @@
+{
+ "duration": 80.836,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 3.748,
+   "text": "Milan asks you to plant a whole forest in the city, with no land left."
+  },
+  {
+   "i": 1,
+   "t0": 3.869,
+   "t1": 7.808,
+   "text": "So you start simple: two glass towers, eighty and one hundred twelve meters tall."
+  },
+  {
+   "i": 2,
+   "t0": 7.928,
+   "t1": 8.805,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 8.925,
+   "t1": 12.257,
+   "text": "Glass bakes in the summer sun, and the street below is full of smog."
+  },
+  {
+   "i": 4,
+   "t0": 12.377,
+   "t1": 15.893,
+   "text": "So you wrap every floor in deep balconies and fill them with trees."
+  },
+  {
+   "i": 5,
+   "t0": 16.013,
+   "t1": 20.283,
+   "text": "Trouble is, each balcony sits right above the next, so lower trees live in shade."
+  },
+  {
+   "i": 6,
+   "t0": 20.403,
+   "t1": 24.227,
+   "text": "So you stagger them left and right, and every tree gets its own slice of sky."
+  },
+  {
+   "i": 7,
+   "t0": 24.347,
+   "t1": 26.859,
+   "text": "But trees are heavy, and wet soil is even heavier."
+  },
+  {
+   "i": 8,
+   "t0": 26.979,
+   "t1": 32.306,
+   "text": "So big trees get concrete planters over a meter deep, and every balcony is built for the heaviest one."
+  },
+  {
+   "i": 9,
+   "t0": 32.426,
+   "t1": 33.203,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 10,
+   "t0": 33.323,
+   "t1": 35.342,
+   "text": "The real danger isn't weight, it's wind."
+  },
+  {
+   "i": 11,
+   "t0": 35.462,
+   "t1": 40.374,
+   "text": "So you blast real trees in a Florida hurricane lab at one hundred fifty miles an hour."
+  },
+  {
+   "i": 12,
+   "t0": 40.494,
+   "t1": 41.204,
+   "text": "Easy fix."
+  },
+  {
+   "i": 13,
+   "t0": 41.324,
+   "t1": 46.695,
+   "text": "You strap root balls down, tie trunks with steel safety cables, and cage the windiest trees."
+  },
+  {
+   "i": 14,
+   "t0": 46.815,
+   "t1": 52.07,
+   "text": "Then you pick trees per side: evergreens facing the southwest sun, leaf droppers on the northeast."
+  },
+  {
+   "i": 15,
+   "t0": 52.19,
+   "t1": 53.136,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 16,
+   "t0": 53.256,
+   "t1": 57.489,
+   "text": "Every three months, flying gardeners abseil down from the roof to prune the forest."
+  },
+  {
+   "i": 17,
+   "t0": 57.609,
+   "t1": 62.32,
+   "text": "Sensors water each planter only when needed, mostly with the towers' own filtered water."
+  },
+  {
+   "i": 18,
+   "t0": 62.44,
+   "t1": 67.024,
+   "text": "Gus the pigeon expects free real estate, but twenty bird species already moved in."
+  },
+  {
+   "i": 19,
+   "t0": 67.144,
+   "t1": 74.622,
+   "text": "For the grand finale, eight hundred trees, five thousand shrubs and fifteen thousand plants: two hectares of forest, stacked into the sky."
+  },
+  {
+   "i": 20,
+   "t0": 74.742,
+   "t1": 78.138,
+   "text": "And that, my friend, is how you design Bosco Verticale in Milan."
+  },
+  {
+   "i": 21,
+   "t0": 78.258,
+   "t1": 80.016,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}
