@@ -1,0 +1,22 @@
+{
+ "building": "Torre Agbar (now Torre Glòries)",
+ "city": "Barcelona",
+ "architect": "Ateliers Jean Nouvel with b720 Fermín Vázquez Arquitectos",
+ "year": 2005,
+ "facts": [
+  {"claim": "Built as the headquarters of Aigües de Barcelona / Agbar, the Barcelona water company; next to Plaça de les Glòries on Avinguda Diagonal; opened June 2005, officially opened 16 September 2005", "source": "https://en.wikipedia.org/wiki/Torre_Gl%C3%B2ries"},
+  {"claim": "Nouvel said the form evokes a geyser rising into the air (water shooting from the ground, fitting a water company), and also drew on the peaks of Montserrat", "source": "https://patrimoni.gencat.cat/en/node/1350"},
+  {"claim": "Height about 144 m (144.4 m; some sources give 142 m); 38 storeys including 4 underground", "source": "https://www.skyscrapercenter.com/building/torre-agbar/4193"},
+  {"claim": "Load-bearing reinforced concrete outer wall punctuated by about 4,500 window openings in an irregular arrangement (Building magazine: about 4,400 opening windows); wall tapers from 50 to 30 cm thick", "source": "https://detail.de/de_en/torre-agbar-in-barcelona-14840"},
+  {"claim": "Loads carried by an off-centre concrete core and the perimeter wall, so office floors have no intermediate columns; off-centre core gives large continuous floor areas", "source": "https://detail.de/de_en/torre-agbar-in-barcelona-14840"},
+  {"claim": "Concrete shell clad in coloured (lacquered) aluminium panels in 25 colours", "source": "https://www.glassonweb.com/article/agbar-tower"},
+  {"claim": "Colours run from warm tones at the bottom (earth, reds) to cooler tones (blues) towards the top", "source": "https://casestudies.uli.org/wp-content/uploads/2016/06/Agbar-Tower.pdf"},
+  {"claim": "Outer skin of more than 59,600 glass louvres, set at varying angles to deflect direct sunlight, in front of the coloured panels with an 800 mm air gap", "source": "https://casestudies.uli.org/wp-content/uploads/2016/06/Agbar-Tower.pdf"},
+  {"claim": "Spoken as 'nearly sixty thousand louvres': 59,600+ rounded to 60,000", "source": "derived from the ULI figure of more than 59,600 louvres", "derived": true},
+  {"claim": "Temperature sensors on the facade regulate the opening and closing of the window blinds, reducing air-conditioning energy", "source": "https://en.wikipedia.org/wiki/Torre_Gl%C3%B2ries"},
+  {"claim": "4,500 LED lighting devices (RGB) on the facade, designed with artist Yann Kersalé, can produce 16,000,000 (16 million) colours", "source": "https://www.barcelonaturisme.com/wv3/en/page/412/torre-agbar.html"},
+  {"claim": "LED fixture count corroborated: 4,500 RGB fixtures installed", "source": "https://www.ledsmagazine.com/content/leds/en/articles/2006/02/lightled-brightens-the-agbar-tower-in-barcelona.html"},
+  {"claim": "Topped by a glazed dome; the top six floors are cantilevered post-tensioned slabs", "source": "https://inspiration.detail.de/torre-agbar-in-barcelona-103620.html"},
+  {"claim": "Locals nickname it 'el supositori' (the suppository)", "source": "https://theculturetrip.com/europe/spain/articles/a-brief-history-of-barcelonas-agbar-tower"}
+ ]
+}

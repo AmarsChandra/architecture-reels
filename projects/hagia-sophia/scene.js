@@ -268,10 +268,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- S17-S18: minarets, counters, tourists ----------------
   const minarets = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([sx, sz]) => { const g = minaret(scene, kit, 58); g.position.set(sx * (2 * R + 12), 0, sz * (R + 24)); return g; });
-  const lblBig = kit.label(scene, 'BIGGEST CATHEDRAL', [0, DY + H2 + 29, 0], 7);
-  const lbl1000 = liveLabel(scene, [0, DY + H2 + 11, 0], 7, { maxChars: 10 });
-  const lbl4 = kit.label(scene, '4 MINARETS', [0, DY + H2 + 14, 0], 7);
-  const lbl1500 = kit.label(scene, '~1500 YEARS', [0, DY + H2 + 14, 0], 7);
+  const lblBig = kit.label(scene, 'BIGGEST CATHEDRAL', [0, DY + H2 + 40, 0], 11);
+  const lbl1000 = liveLabel(scene, [0, DY + H2 + 16, 0], 10, { maxChars: 10 });
+  const lbl4 = kit.label(scene, '4 MINARETS', [0, DY + H2 + 16, 0], 10);
+  const lbl1500 = kit.label(scene, '~1500 YEARS', [0, DY + H2 + 16, 0], 10);
   const tourists = [], rP = rng(12);
   for (let n = 0; n < 120; n++) tourists.push({ p: kit.person(scene, [0, 0, 0]), x: -PZ.x + 8 + rP() * (2 * PZ.x - 16), z: R + 36 + rP() * 18, a: rP() * 6.28, sp: 0.6 + rP() * 0.8 });
 
@@ -452,29 +452,29 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const lk = V3(x + 40, 3, SZ).lerp(V3(0, 30, 0), w);
     return { pos, look: [lk.x, lk.y, lk.z] };
   });
-  dir.add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 100, radius2: 78, height: 22, height2: 52, a0: 0.75, a1: -0.15, lookY: 26 }, push: 0 })                     // S1 hall + dome drop
-    .follow(T0(2), (t, u) => { const s = shake(t, 0.25); return { pos: [R + 22 - u * 6 + s[0], BY + 14 - u * 3 + s[1], R + 26 - u * 8], look: [R * 0.6, BY, R * 0.6] }; })    // S2 push in on a corner
-    .follow(T0(3), (t, u) => { const a = lerp(0.35, 1.25, u); return { pos: [Math.sin(a) * 30, BY + 34 - u * 6, Math.cos(a) * 30], look: [0, BY, 0] }; })                // S3 top-down on the gaps
-    .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 72, radius2: 56, height: 12, height2: 46, a0: 2.2, a1: 0.9, lookY: 26 }, push: 0 })                             // S4 piers, arches, pendentives
-    .add({ t0: T0(5), from: { pos: [48, DY + 4, 52], look: [0, DY, 0] }, to: { pos: [30, DY + 14, 40], look: [0, DY + 2, 0] }, drift: 0.3 })                                 // S5 ring + dome
-    .follow(T0(6), (t, u) => { const a = lerp(-0.4, 0.6, u), r = lerp(60, 44, u), sk = inS(t, 6) ? 0.5 * prog(t, T0(6) + 0.3, 0.6) : 0.25, s = shake(t, sk); return { pos: [Math.sin(a) * r + s[0], DY - 4 + u * 4 + s[1], Math.cos(a) * r + s[2]], look: [0, DY - 6, 0] }; })   // S6-S7 push
-    .add({ t0: T0(8), orbit: { center: [0, 0, 0], radius: 120, radius2: 92, height: 30, height2: 48, a0: 1.05, a1: 0.25, lookY: 22 }, push: 0 })                         // S8 half domes, buttresses
+  dir.add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 92, radius2: 70, height: 16, height2: 46, a0: 1.0, a1: -0.9, lookY: 28 }, push: 0 })                     // S1 hall + dome drop
+    .follow(T0(2), (t, u) => { const s = shake(t, 0.5); return { pos: [R + 30 - u * 16 + s[0], BY + 16 - u * 6 + s[1], R + 18 - u * 4], look: [R * 0.6, BY, R * 0.6] }; })    // S2 push in on a corner
+    .follow(T0(3), (t, u) => { const a = lerp(0.1, 1.7, u); return { pos: [Math.sin(a) * 32, BY + 32 - u * 6, Math.cos(a) * 32], look: [0, BY, 0] }; })                // S3 top-down on the gaps
+    .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 70, radius2: 52, height: 10, height2: 44, a0: 2.7, a1: 0.5, lookY: 26 }, push: 0 })                             // S4 piers, arches, pendentives
+    .add({ t0: T0(5), orbit: { center: [0, DY, 0], radius: 52, radius2: 38, height: 0, height2: 10, a0: 1.6, a1: -0.3, lookY: 1 }, push: 0 })                                 // S5 ring + dome
+    .follow(T0(6), (t, u) => { const a = lerp(-0.9, 0.9, u), r = lerp(58, 42, u), sk = inS(t, 6) ? 0.7 * prog(t, T0(6) + 0.3, 0.6) : 0.25, s = shake(t, sk); return { pos: [Math.sin(a) * r + s[0], DY - 4 + u * 4 + s[1], Math.cos(a) * r + s[2]], look: [0, DY - 6, 0] }; })   // S6-S7 push
+    .add({ t0: T0(8), orbit: { center: [0, 0, 0], radius: 112, radius2: 86, height: 22, height2: 42, a0: 1.7, a1: -0.3, lookY: 24 }, push: 0 })                         // S8 half domes, buttresses
     .follow(T0(9), (t, u) => {                                                                                                                                             // S9-S10 rise to the window ring, circle it
-      const k9 = clamp((t - T0(9)) / (T0(10) - T0(9) + 0.6)), a = lerp(0.75, 0.1, ease.inOut(clamp((t - T0(9)) / (T0(11) - T0(9))))) ;
-      const r = lerp(48, 30, ease.out(k9)), y = lerp(14, DY + 3, ease.out(k9));
+      const k9 = clamp((t - T0(9)) / (T0(10) - T0(9) + 0.6)), a = lerp(0.8, -0.7, ease.inOut(clamp((t - T0(9)) / (T0(11) - T0(9))))) ;
+      const r = lerp(62, 30, ease.out(k9)), y = lerp(30, DY + 3, ease.out(k9));
       return { pos: [Math.sin(a) * r, y + 2 * ease.out(k9), Math.cos(a) * r], look: [0, lerp(AY, BY + 4, ease.out(k9)), 0] };
     })
-    .follow(T0(11), (t, u) => { const a = lerp(0.55, 0.05, u), r = lerp(44, 30, u); return { pos: [Math.sin(a) * r, lerp(DY - 2, DY + 4, u), Math.cos(a) * r], look: [0, lerp(DY + 3, DY + 16, ease.inOut(u)), 0] }; })   // S11 golden chain: tilt up from the glowing ring
-    .follow(T0(12), (t, u) => { const sk = 0.15 + 0.6 * prog(t, T0(12) + 0.3, 1.0), s = shake(t, sk); const a = lerp(0.9, 0.5, u); return { pos: [Math.sin(a) * lerp(64, 52, u) + s[0], lerp(DY + 6, DY + 12, u) + s[1], Math.cos(a) * lerp(64, 52, u) + s[2]], look: [0, DY - 4, 0] }; })   // S12 collapse
-    .add({ t0: T0(13), orbit: { center: [0, 0, 0], radius: 62, radius2: 50, height: 40, height2: 58, a0: -0.6, a1: 0.5, lookY: DY + 4 }, push: 0 })                       // S13 rebuilt dome
+    .follow(T0(11), (t, u) => { const a = lerp(1.0, -0.9, u), r = lerp(44, 34, u); return { pos: [Math.sin(a) * r, lerp(DY - 7, DY - 1, u), Math.cos(a) * r], look: [0, lerp(DY + 2, DY + 11, ease.inOut(u)), 0] }; })   // S11 golden chain: tilt up from the glowing ring
+    .follow(T0(12), (t, u) => { const sk = 0.3 + 0.8 * prog(t, T0(12) + 0.3, 1.0), s = shake(t, sk); const a = lerp(1.5, 0.1, u); return { pos: [Math.sin(a) * lerp(64, 52, u) + s[0], lerp(DY + 6, DY + 12, u) + s[1], Math.cos(a) * lerp(64, 52, u) + s[2]], look: [0, DY - 4, 0] }; })   // S12 collapse
+    .add({ t0: T0(13), orbit: { center: [0, 0, 0], radius: 60, radius2: 46, height: 36, height2: 56, a0: -1.3, a1: 0.6, lookY: DY + 4 }, push: 0 })                       // S13 rebuilt dome
     .follow(T0(14), (t, u) => {                                                                                                                                            // S14-S15 masons' wall
       const k = clamp((t - T0(14)) / (T1(15) - T0(14)));
       const x = lerp(WX - 6, WX + NB * BL + 4, ease.inOut(k));
       return { pos: [x, lerp(2.5, 8, k), WZ + lerp(5, 15, ease.inOut(k))], look: [lerp(x + 5, WX + NB * BL / 2, k), lerp(2.5, 4.5, k), WZ] };
     })
-    .follow(T0(16), (t, u) => { const n = V3(Math.sin(gb), 0, Math.cos(gb)), side = V3(Math.cos(gb), 0, -Math.sin(gb)); const p = GW.clone().addScaledVector(n, lerp(15, 8, u)).addScaledVector(side, lerp(9, 5, u)); p.y = GW.y + lerp(7, 4, u); const lk = GW.clone().addScaledVector(n, 1.2); lk.y = lerp(GW.y + 1, BY + 0.8, prog(t, tBonk(), 0.8)); return { pos: [p.x, p.y, p.z], look: [lk.x, lk.y, lk.z] }; })   // S16 Gus
-    .add({ t0: T0(17), from: { pos: [-150, 34, 150], look: [0, 30, 0] }, to: { pos: [-75, 62, 110], look: [0, 36, 0] }, drift: 0.2 })                                      // S17 rooftops, biggest
-    .add({ t0: T0(18), orbit: { center: [0, 0, 0], radius: 118, radius2: 92, height: 10, height2: 34, a0: -0.25, a1: 0.65, lookY: 32 }, push: 0 })                        // S18 minarets, tourists
+    .follow(T0(16), (t, u) => { const n = V3(Math.sin(gb), 0, Math.cos(gb)), side = V3(Math.cos(gb), 0, -Math.sin(gb)); const p = GW.clone().addScaledVector(n, lerp(17, 9, u)).addScaledVector(side, lerp(15, -7, u)); p.y = GW.y + lerp(8, 4, u); const lk = GW.clone().addScaledVector(n, 1.2); lk.y = lerp(GW.y + 1, BY + 0.8, prog(t, tBonk(), 0.8)); return { pos: [p.x, p.y, p.z], look: [lk.x, lk.y, lk.z] }; })   // S16 Gus
+    .add({ t0: T0(17), from: { pos: [-175, 28, 175], look: [0, 30, 0] }, to: { pos: [-40, 52, 140], look: [0, 38, 0] }, drift: 0.6 })                                      // S17 rooftops, biggest
+    .add({ t0: T0(18), orbit: { center: [0, 0, 0], radius: 108, radius2: 82, height: 8, height2: 30, a0: -0.9, a1: 1.0, lookY: 32 }, push: 0 })                        // S18 minarets, tourists
     .add({ t0: T0(19), from: { pos: [95, 22, 150], look: [0, 40, 0] }, to: { pos: [9, DY + H2 + 6, 14], look: [0, DY + H2 + 1.5, 0] }, ease: ease.inOut, push: 0, drift: 0.3 }); // S19-S20 hero -> Gus
   function tBonk() { return T0(16) + 2.1; }
 

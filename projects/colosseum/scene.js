@@ -459,15 +459,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const nbp = bays[numerals.find(o => o.txt === 'XXIII').k];
   const g = gusSpot;
   dir.add({ t0: 0, from: { pos: [-42, 5, 137], look: [-14, 1.5, 96] }, to: { pos: [26, 5.5, 138], look: [42, 1.5, 92] }, ease: ease.linear, push: 0, drift: 0.12 })
-    .add({ t0: T0(1), from: { pos: [-150, 55, 165], look: [0, 0, 0] }, to: { pos: [-80, 20, 105], look: [0, 6, 0] }, drift: 0.45 })
-    .add({ t0: T0(2), from: { pos: [12, 20, B + 12], look: [2, 14.5, B - 3.5] }, to: { pos: [26, 9, B + 44], look: [0, 4, B + 8] }, push: 0, drift: 0.25 })
+    .add({ t0: T0(1), from: { pos: [-150, 55, 165], look: [0, 0, 0] }, to: { pos: [-72, 28, 92], look: [0, 4, 0] }, drift: 0.6 })
+    .add({ t0: T0(2), from: { pos: [20, 25, B + 18], look: [2, 14.5, B - 3.5] }, to: { pos: [26, 9, B + 44], look: [0, 4, B + 8] }, push: 0, drift: 0.25 })
     .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 165, radius2: 140, height: 12, height2: 26, a0: 0.55, a1: -0.35, lookY: 9 }, push: 0 })
     .add({ t0: T0(5), from: { pos: [nbp.x - 34, 3, nbp.z + 14], look: [nbp.x - 18, 5, nbp.z] }, to: { pos: [nbp.x + 6, 6, nbp.z + 13], look: [nbp.x, 8.5, nbp.z] }, push: 0.05, drift: 0.1 })
     .add({ t0: T0(6), from: { pos: [70, 3, 92], look: [40, 5, 66] }, to: { pos: [-10, 2.5, 96], look: [-40, 5, 70] }, ease: ease.linear, push: 0, drift: 0.1 })
     .add({ t0: T0(7), from: { pos: [150, 50, 120], look: [45, -8, 45] }, to: { pos: [80, 16, 92], look: [35, -8, 45] }, drift: 0.6 })
     .add({ t0: T0(8), from: { pos: [36, 5, B + 26], look: [8, 9, B] }, to: { pos: [60, 40, B + 70], look: [4, 32, B - 6] }, push: 0.05, drift: 0.2 })
     .add({ t0: T0(9), from: { pos: [YX + 16, 2.5, YZ + 12], look: [YX, 4, YZ] }, to: { pos: [YX - 2, 7, YZ + 10], look: [YX, 4.5, YZ] }, push: 0.05, drift: 0.8 })
-    .add({ t0: T0(11), from: { pos: [YX + 7, 6, YZ + 10], look: [YX, 4, YZ] }, to: { pos: [YX + 26, 26, YZ + 58], look: [10, 20, B] }, ease: ease.inOut, push: 0, drift: 0.15 })
+    .add({ t0: T0(11), from: { pos: [YX + 7, 6, YZ + 10], look: [YX, 4, YZ] }, to: { pos: [YX + 26, 26, YZ + 58], look: [10, 20, B] }, push: 0, drift: 0.3 })
     .add({ t0: T0(12), orbit: { center: [0, 0, 0], radius: 66, radius2: 56, height: 44, height2: 49, a0: 0.75, a1: -0.85, lookY: 28 }, push: 0 })
     .add({ t0: T0(14), from: { pos: [-10, 38, 24], look: [0, 0, 0] }, to: { pos: [14, 3, 18], look: [30, -4, 0] }, push: 0, drift: 0.5 })
     .add({ t0: T0(16), from: { pos: [-30, 3.5, 17], look: [0, 0, 0] }, to: { pos: [14, 5, 19], look: [-2, 1, 0] }, push: 0.05, drift: 0.2 })

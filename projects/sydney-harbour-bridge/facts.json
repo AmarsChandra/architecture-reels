@@ -1,0 +1,81 @@
+{
+ "building": "Sydney Harbour Bridge",
+ "city": "Sydney",
+ "architect": "John Bradfield (NSW chief engineer); design and construction by Dorman, Long & Co (Ralph Freeman, consulting engineer)",
+ "year": 1932,
+ "facts": [
+  {
+   "claim": "Links the Sydney CBD (Dawes Point) to the North Shore (Milsons Point), carrying road and rail across the harbour",
+   "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+  },
+  {
+   "claim": "Ships pass underneath: clearance below the deck at mid-span is about 49 m",
+   "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+  },
+  {
+   "claim": "A cantilever was buildable but put its balancing back spans (and cost) over foreshores; an arch put all of its structure over the water, and was more rigid for the heavy loads",
+   "source": "https://heritage.engineersaustralia.org.au/wiki/Place:The_arch_becomes_an_option."
+  },
+  {
+   "claim": "Main arch span 503 m; top of the arch 134 m above water",
+   "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+  },
+  {
+   "claim": "Falsework across the harbour was very difficult if not impossible (water depth, shipping kept open); the two half arches were built out from each shore",
+   "source": "https://heritage.engineersaustralia.org.au/wiki/Place:Closing_the_Arch"
+  },
+  {
+   "claim": "Each half arch was held back by 128 steel wire-rope cables anchored in U-shaped tunnels dug into the rock behind each shore",
+   "source": "https://heritage.engineersaustralia.org.au/wiki/Place:The_Erection_Cables"
+  },
+  {
+   "claim": "Creeper cranes travelled along the top chords of each half arch, lifting the next members into place (rated about 120 tons)",
+   "source": "https://heritage.engineersaustralia.org.au/wiki/Place:The_Creeper_Cranes."
+  },
+  {
+   "claim": "The arch was closed by easing out the cables so the halves met; joined 19 August 1930, after which the arch was self-supporting and the cables were removed",
+   "source": "https://www.nma.gov.au/defining-moments/resources/sydney-harbour-bridge-opens"
+  },
+  {
+   "claim": "The arch may rise or fall about 18 cm with heating and cooling",
+   "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+  },
+  {
+   "claim": "Two-hinged arch: the arch trusses rest on four bearings with large steel pins, which take the full thrust once the cables are released",
+   "source": "https://heritage.engineersaustralia.org.au/wiki/Place:Fabricating_and_Transporting_the_Bearings"
+  },
+  {
+   "claim": "Deck (road and rail) is hung from the arch by vertical hangers, built out after the arch closed",
+   "source": "https://www.austehc.unimelb.edu.au/tia/426.html"
+  },
+  {
+   "claim": "Deck width 48.8 m (about 49 m); world's widest long-span bridge until 2012",
+   "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+  },
+  {
+   "claim": "Load tested in early 1932 with 96 steam locomotives placed end to end across the rail tracks (some sources say 92)",
+   "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+  },
+  {
+   "claim": "About six million (6,000,000) rivets and about 52,800 tonnes of steel",
+   "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+  },
+  {
+   "claim": "Four 89 m concrete pylons faced with Moruya granite; the pylons themselves have no structural purpose (the abutments beneath carry the arch)",
+   "source": "https://structurae.net/en/structures/sydney-harbour-bridge"
+  },
+  {
+   "claim": "272,000 litres of paint for the initial three coats; Sydney Harbour Bridge Grey",
+   "source": "https://www.nsw.gov.au/ministerial-releases/four-shades-of-grey-painting-blitz-on-sydney-harbour-bridge-ahead-of-100th-anniversary"
+  },
+  {
+   "claim": "Opened 19 March 1932",
+   "source": "https://www.nma.gov.au/defining-moments/resources/sydney-harbour-bridge-opens"
+  },
+  {
+   "claim": "Derived: one half arch spans about half of 503 m, roughly 250 m, before the halves meet",
+   "source": "derived from the 503 m span",
+   "derived": true
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "duration": 79.254,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.102,
+   "text": "You're designing a headquarters for Barcelona's water company, and the Spanish sun is going to roast it."
+  },
+  {
+   "i": 1,
+   "t0": 5.222,
+   "t1": 8.716,
+   "text": "So you start simple, with a shiny glass box like every other tower."
+  },
+  {
+   "i": 2,
+   "t0": 8.836,
+   "t1": 9.713,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 9.833,
+   "t1": 14.464,
+   "text": "All that glass turns the offices into a greenhouse, and the cooling bill goes through the roof."
+  },
+  {
+   "i": 4,
+   "t0": 14.584,
+   "t1": 19.89,
+   "text": "So you flip it, and build a thick concrete wall with four thousand five hundred small windows punched in."
+  },
+  {
+   "i": 5,
+   "t0": 20.01,
+   "t1": 20.787,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 6,
+   "t0": 20.907,
+   "t1": 25.291,
+   "text": "Your client sells water, so you round the box into a bullet that shoots up like a geyser."
+  },
+  {
+   "i": 7,
+   "t0": 25.411,
+   "t1": 30.18,
+   "text": "Trouble is, a tower this tall normally needs a forest of columns inside every floor."
+  },
+  {
+   "i": 8,
+   "t0": 30.3,
+   "t1": 31.009,
+   "text": "Easy fix."
+  },
+  {
+   "i": 9,
+   "t0": 31.129,
+   "t1": 37.441,
+   "text": "You push the concrete core off to one side and let the thick outer wall carry the load, so every floor stays open."
+  },
+  {
+   "i": 10,
+   "t0": 37.561,
+   "t1": 39.706,
+   "text": "But a grey concrete bullet looks like a bunker."
+  },
+  {
+   "i": 11,
+   "t0": 39.826,
+   "t1": 45.126,
+   "text": "So you clad the wall in twenty five colours, warm reds at the bottom fading to cool blues at the top."
+  },
+  {
+   "i": 12,
+   "t0": 45.246,
+   "t1": 49.764,
+   "text": "Then you wrap it in nearly sixty thousand tilted glass louvers that bounce the sun away."
+  },
+  {
+   "i": 13,
+   "t0": 49.884,
+   "t1": 54.229,
+   "text": "Sensors outside read the temperature and open or close the blinds by themselves."
+  },
+  {
+   "i": 14,
+   "t0": 54.349,
+   "t1": 55.294,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 15,
+   "t0": 55.414,
+   "t1": 61.255,
+   "text": "You hide four thousand five hundred LED lights in the facade, so at night it glows in sixteen million colours."
+  },
+  {
+   "i": 16,
+   "t0": 61.375,
+   "t1": 66.254,
+   "text": "Gus the pigeon tries to land on the louvers, but they're so slippery he slides all the way down."
+  },
+  {
+   "i": 17,
+   "t0": 66.374,
+   "t1": 72.872,
+   "text": "For the grand finale, you cap it with a glass dome a hundred and forty four metres up, and locals nickname it the suppository."
+  },
+  {
+   "i": 18,
+   "t0": 72.992,
+   "t1": 76.556,
+   "text": "And that, my friend, is how you design Torre Agbar in Barcelona."
+  },
+  {
+   "i": 19,
+   "t0": 76.676,
+   "t1": 78.434,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

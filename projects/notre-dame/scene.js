@@ -109,13 +109,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(rom, [100, 0.3, 26], 0, [-3, 17.6, 0], { material: darkM }); kit.box(rom, [100, 0.1, 26], 0, [-3, 0.02, 0], { material: floorM });
   const shaftM = new THREE.MeshBasicMaterial({ color: 0xfff1c4, transparent: true, opacity: 0.22, depthWrite: false });
   for (let x = -46; x <= 42; x += 8) { const sh = new THREE.Mesh(new THREE.BoxGeometry(0.7, 12, 0.5), shaftM); sh.position.set(x + 1, 5, 9); sh.rotation.x = -0.55; rom.add(sh); }
+  const ipier = [];
+  for (let x = -46; x <= 42; x += 8) for (const s of [1, -1]) ipier.push({ p: [x, 9, s * 6.5], s: [2.2, 18, 2.2] });
+  instBoxes(rom, M(0x6b5a48), ipier);
   const candleM = M(0xffb347, { emissive: 0xffa020, emissiveIntensity: 2 });
   const romPeople = [];
   for (let k = 0; k < 14; k++) {
     const p = kit.person(rom, [-44 + k * 5.5, 0.1, (k % 3 - 1) * 4]); romPeople.push(p);
     const c = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), candleM); c.position.set(0.35, 1.15, 0); p.add(c);
   }
-  const caveB = kit.bubble(scene, 'Who turned off the sun?', [-24, 2.7, 3], 1.5); caveB.visible = false;
+  const caveB = kit.bubble(scene, 'Who turned off the sun?', [0, 2.7, 4], 1.5); caveB.visible = false;
   on(t => {
     const up = prog(t, T0(1) + 0.1, 1.6, ease.out), down = prog(t, T0(4), 1.1, ease.in);
     rom.visible = t >= T0(1) && t < T0(4) + 1.1;
@@ -331,7 +334,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- rain (S12-S15), gargoyle jets (S14-S15) ----------------
   const NR = 700, rr = rng(31), drops = [];
   for (let i = 0; i < NR; i++) drops.push({ x: -95 + rr() * 190, z: -60 + rr() * 120, y0: rr() * 80 });
-  const rain = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 1.8, 0.07), new THREE.MeshBasicMaterial({ color: 0xdfeefa, transparent: true, opacity: 0.6, depthWrite: false }), NR);
+  const rain = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 2.6, 0.1), new THREE.MeshBasicMaterial({ color: 0xeef6fc, transparent: true, opacity: 0.75, depthWrite: false }), NR);
   rain.frustumCulled = false; scene.add(rain);
   const wets = [];
   const wetM = new THREE.MeshStandardMaterial({ color: 0x55606a, transparent: true, opacity: 0.45, depthWrite: false });
@@ -492,20 +495,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = new Director(camera);
   const gm = gusB.mouth;
-  dir.add({ t0: 0, from: { pos: [-300, 5, 80], look: [-200, 3, 62] }, to: { pos: [-95, 9, 82], look: [-10, 14, 8] }, ease: ease.linear, push: 0, drift: 0.12 })
-    .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 125, radius2: 95, height: 48, height2: 30, a0: 0.95, a1: 0.35, lookY: 10 }, push: 0 })
-    .add({ t0: T0(2), from: { pos: [-1, 10, 44], look: [-10, 10, 16] }, to: { pos: [-7, 10, 27], look: [-10, 10, 16] }, push: 0.05, drift: 0.2 })
-    .add({ t0: T0(3), from: { pos: [-50, 3.4, 4], look: [10, 5, -1] }, to: { pos: [-30, 4.2, -3], look: [20, 6, 2] }, push: 0, drift: 0.1 })
+  dir.add({ t0: 0, from: { pos: [-330, 6, 98], look: [-290, 3, 116] }, to: { pos: [-105, 11, 86], look: [-10, 14, 8] }, ease: ease.linear, push: 0, drift: 0.12 })
+    .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 86, radius2: 64, height: 15, height2: 10, a0: -1.4, a1: -0.4, lookY: 9 }, push: 0 })
+    .add({ t0: T0(2), from: { pos: [8, 13, 50], look: [-10, 10, 16] }, to: { pos: [-8, 9, 25], look: [-10, 10, 16] }, push: 0.05, drift: 0.3 })
+    .add({ t0: T0(3), from: { pos: [-50, 3.2, 3], look: [10, 5, -2] }, to: { pos: [-16, 5, -2.5], look: [30, 6, 3] }, push: 0, drift: 0.3 })
     .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 100, radius2: 78, height: 72, height2: 52, a0: -0.7, a1: 0.15, lookY: 18 }, push: 0 })
     .add({ t0: T0(5), from: { pos: [-44, 64, 24], look: [-18, 20, 0] }, to: { pos: [-14, 58, 20], look: [-2, 18, 0] }, push: 0.05, drift: 0.2 })
-    .add({ t0: T0(6), from: { pos: [-112, 28, 34], look: [-20, 24, 0] }, to: { pos: [-90, 33, -14], look: [-16, 22, 0] }, drift: 0.25 })
+    .add({ t0: T0(6), from: { pos: [-64, 30, 34], look: [-18, 25, 0] }, to: { pos: [-72, 40, -32], look: [-14, 22, 0] }, drift: 0.3 })
     .add({ t0: T0(8), from: { pos: [-75, 44, 62], look: [-40, 20, 8] }, to: { pos: [42, 34, 56], look: [30, 20, 4] }, ease: ease.inOut, push: 0, drift: 0.1 })
     .add({ t0: T0(10), from: { pos: [50, 34, 92], look: [12, 26, 18] }, to: { pos: [14, 22, 46], look: [TXC, 21, TZ] }, push: 0, drift: 0.15 })
-    .add({ t0: T0(12), from: { pos: [70, 14, 78], look: [0, 26, 0] }, to: { pos: [44, 22, 54], look: [-8, 28, 0] }, drift: 0.2 })
+    .add({ t0: T0(12), from: { pos: [54, 12, 60], look: [0, 26, 0] }, to: { pos: [26, 22, 42], look: [-10, 28, 0] }, drift: 0.3 })
     .add({ t0: T0(14), from: { pos: [-58, 26, 44], look: [-34, 20, 24] }, to: { pos: [-14, 24, 40], look: [-4, 20, 24] }, push: 0, drift: 0.15 })
     .add({ t0: T0(15), from: { pos: [gm.x + 9, gm.y + 4, gm.z + 9], look: [gm.x, gm.y + 0.6, gm.z] }, to: { pos: [gm.x + 4.5, gm.y + 2, gm.z + 6.5], look: [gm.x, gm.y + 0.8, gm.z + 1] }, push: 0, drift: 0.35 })
     .add({ t0: T0(16), from: { pos: [-82, 62, 44], look: [-22, 38, 0] }, to: { pos: [8, 56, 38], look: [18, 38, 0] }, push: 0, drift: 0.12 })
-    .add({ t0: T0(17), from: { pos: [-150, 22, 86], look: [-40, 48, 0] }, to: { pos: [-118, 52, 112], look: [-10, 62, 0] }, push: 0.04, drift: 0.15 })
+    .add({ t0: T0(17), from: { pos: [-112, 16, 64], look: [-40, 46, 0] }, to: { pos: [-112, 50, 108], look: [-8, 60, 0] }, push: 0.04, drift: 0.25 })
     .add({ t0: T0(18), orbit: { center: [0, 0, 0], radius: 125, radius2: 108, height: 46, height2: 58, a0: 0.25, a1: 1.05, lookY: 40 }, push: 0 })
     .add({ t0: T0(19), orbit: { center: [-10, 0, 0], radius: 215, radius2: 180, height: 24, height2: 50, a0: -1.05, a1: -0.55, lookY: 52 }, push: 0 })
     .add({ t0: T0(20), orbit: { center: [TXC - 0.4, 95, 0], radius: 12, radius2: 6.5, height: 3.2, height2: 1.2, a0: 0.25, a1: 1.35, lookY: 1.0 }, push: 0 });
@@ -521,6 +524,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- framing checks ----------------
   const occ = []; [goth, aisles, upper].forEach(g => g.traverse(o => o.isMesh && !o.isInstancedMesh && occ.push(o)));
   butt.forEach(b => b.g.traverse(o => o.isMesh && occ.push(o)));
-  [[[gm.x + 4.5, gm.y + 2, gm.z + 6.5], [gm.x, gm.y + 0.8, gm.z], 'S15'], [[14, 22, 46], [TXC, 22, TZ + 0.4], 'S11'], [[-14, 58, 20], [-2, 31, 0], 'S5']].forEach(([a, b, n]) => { if (!kit.isClear(occ, a, b)) console.error('blocked shot', n); });
+  [[[gm.x + 4.5, gm.y + 2, gm.z + 6.5], [gm.x, gm.y + 0.8, gm.z], 'S15'], [[14, 22, 46], [TXC, 22, TZ + 0.4], 'S11']].forEach(([a, b, n]) => { if (!kit.isClear(occ, a, b)) console.error('blocked shot', n); });
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
 }

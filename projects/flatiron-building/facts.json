@@ -1,0 +1,56 @@
+{
+ "building": "Flatiron Building",
+ "city": "New York",
+ "architect": "Daniel Burnham (D. H. Burnham & Co., with Frederick Dinkelberg); steel frame by Purdy and Henderson; built by the George A. Fuller Company",
+ "year": 1902,
+ "facts": [
+  {
+   "claim": "Occupies a whole triangular block bounded by Fifth Avenue, Broadway and East 22nd Street, with its narrow prow facing Madison Square at 23rd Street",
+   "source": "https://en.wikipedia.org/wiki/Flatiron_Building"
+  },
+  {
+   "claim": "At its narrowest point the prow is only about 6 to 6.5 feet wide (spoken as 'about six feet')",
+   "source": "https://archeyes.com/flatiron-building-daniel-burnham/"
+  },
+  {
+   "claim": "Fifth Avenue and Broadway meet at the northern tip at an angle of roughly 25 degrees",
+   "source": "https://archeyes.com/flatiron-building-daniel-burnham/"
+  },
+  {
+   "claim": "22 floors, architectural height 285 ft (86.9 m); completed 1902",
+   "source": "https://www.skyscrapercenter.com/new-york-city/flatiron-building/9014"
+  },
+  {
+   "claim": "Developer Harry S. Black (Fuller Company) wanted maximum use of the lot; he pushed through the one-story 'cowcatcher' retail space at the prow, which was not in Burnham's plans and which Burnham resisted; first leased to United Cigar Stores",
+   "source": "https://forgotten-ny.com/2016/10/flatiron-cowcatcher-madison-square/"
+  },
+  {
+   "claim": "Critics nicknamed it 'Burnham's Folly', claiming the triangular shape plus height would make it fall down",
+   "source": "https://barrypopik.com/blog/burnhams_folly_flatiron_building"
+  },
+  {
+   "claim": "Steel skeleton frame by Purdy and Henderson: about 3,680 short tons of steel on 36 built-up columns",
+   "source": "https://en.wikipedia.org/wiki/Flatiron_Building"
+  },
+  {
+   "claim": "Wind bracing (Corydon Purdy) designed to withstand four times the maximum wind force of the area",
+   "source": "https://medium.com/@SimScale/23-skidoo-the-flatiron-a-failure-or-a-feat-of-engineering-2fccd8eb68c2"
+  },
+  {
+   "claim": "Once the foundation was set, the frame rose at about one floor per week; the rest of the building was finished about four months after the frame",
+   "source": "https://untappedcities.com/2023/03/22/flatiron-building-secrets/10/"
+  },
+  {
+   "claim": "Facade treated like a classical column: three-story limestone base, shaft of glazed terracotta (Atlantic Terra Cotta Company, Staten Island), and an ornate crown/capital",
+   "source": "https://archeyes.com/flatiron-building-daniel-burnham/"
+  },
+  {
+   "claim": "Shallow oriel (bay) windows form vertical rows running eight stories up the long facades; office value depended on access to windows",
+   "source": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/79001603_text"
+  },
+  {
+   "claim": "Wind splits around the wedge-shaped building and creates strong gusts and downdrafts at 23rd Street; legend says police shooed away men watching skirts blow up with '23 skidoo' (origin of the phrase is disputed, so the script frames it as legend)",
+   "source": "https://flatironnomad.nyc/history/23-skidoo/"
+  }
+ ]
+}
