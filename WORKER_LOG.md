@@ -10,3 +10,4 @@
 - absolute-towers — 69.7 s — QA PASS (motion 7.72, hook 7.27, dead 0.0%, clipped 2 s) — known issues: same building as absolute-world on reels-factory (added later, while this was in progress); brief wall/close-crop frames at ~0:45 and ~0:52
 - elephant-tower — 67.8s audio (~68.6 s) — QA PASS (motion 8.30, hook 5.08, dead 0%, clipped 0 s) — known issues: some sprites (TAIL/EARS) partly hidden behind body in a few frames
 - NOTE: elephant-tower duplicates elephant-building (Bangkok) committed earlier on claude/reels-worker-b; keep whichever is better
+- selfridges-birmingham — 73.9 s — QA PASS (motion 9.35, hook 6.76, dead 0%, clipped 1 s [29]) — known issues: none major; re-rendered to move camera out of car park
