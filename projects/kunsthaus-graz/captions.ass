@@ -1,0 +1,109 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Graz wants a
+Dialogue: 0,0:00:00.70,0:00:01.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Modern art museum
+Dialogue: 0,0:00:01.58,0:00:02.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In its old
+Dialogue: 0,0:00:02.08,0:00:02.97,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Town
+Dialogue: 0,0:00:03.00,0:00:03.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Surrounded by a
+Dialogue: 0,0:00:03.66,0:00:04.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sea of red
+Dialogue: 0,0:00:04.34,0:00:05.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tiled roofs
+Dialogue: 0,0:00:05.38,0:00:05.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.78,0:00:06.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.44,0:00:07.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A polite little
+Dialogue: 0,0:00:07.18,0:00:07.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Box that blends
+Dialogue: 0,0:00:07.94,0:00:08.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right in
+Dialogue: 0,0:00:08.92,0:00:09.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.74,0:00:10.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A polite box
+Dialogue: 0,0:00:10.48,0:00:11.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is the last
+Dialogue: 0,0:00:11.02,0:00:12.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thing anyone would
+Dialogue: 0,0:00:12.06,0:00:12.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cross the river
+Dialogue: 0,0:00:12.64,0:00:13.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To see
+Dialogue: 0,0:00:13.26,0:00:13.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you go
+Dialogue: 0,0:00:13.66,0:00:14.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The other way
+Dialogue: 0,0:00:14.36,0:00:15.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And drop a
+Dialogue: 0,0:00:15.16,0:00:15.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Big blue blob
+Dialogue: 0,0:00:15.94,0:00:16.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right on the
+Dialogue: 0,0:00:16.62,0:00:17.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Riverbank
+Dialogue: 0,0:00:17.26,0:00:17.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The locals call
+Dialogue: 0,0:00:17.88,0:00:18.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It a hippo
+Dialogue: 0,0:00:18.70,0:00:19.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A sea slug
+Dialogue: 0,0:00:19.36,0:00:20.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Or a whale
+Dialogue: 0,0:00:20.28,0:00:20.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But you call
+Dialogue: 0,0:00:20.84,0:00:21.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It a friendly
+Dialogue: 0,0:00:21.32,0:00:22.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Alien
+Dialogue: 0,0:00:22.06,0:00:22.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:22.86,0:00:23.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A blob has
+Dialogue: 0,0:00:23.48,0:00:24.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No straight walls
+Dialogue: 0,0:00:24.30,0:00:24.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To hang art
+Dialogue: 0,0:00:24.92,0:00:25.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On
+Dialogue: 0,0:00:25.22,0:00:26.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And no normal
+Dialogue: 0,0:00:26.10,0:00:26.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Windows
+Dialogue: 0,0:00:26.72,0:00:27.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you give
+Dialogue: 0,0:00:27.22,0:00:28.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It nozzles that
+Dialogue: 0,0:00:28.04,0:00:28.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Poke out of
+Dialogue: 0,0:00:28.56,0:00:29.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The roof like
+Dialogue: 0,0:00:29.06,0:00:30.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tentacles and pull
+Dialogue: 0,0:00:30.34,0:00:31.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Daylight down into
+Dialogue: 0,0:00:31.28,0:00:32.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The galleries
+Dialogue: 0,0:00:32.18,0:00:32.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the skin
+Dialogue: 0,0:00:32.52,0:00:33.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is a shell
+Dialogue: 0,0:00:33.06,0:00:33.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of curved blue
+Dialogue: 0,0:00:33.86,0:00:34.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Acrylic panels
+Dialogue: 0,0:00:34.96,0:00:35.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wrapped tight around
+Dialogue: 0,0:00:35.86,0:00:36.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The bulge
+Dialogue: 0,0:00:36.64,0:00:37.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But here's the
+Dialogue: 0,0:00:37.14,0:00:37.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Twist
+Dialogue: 0,0:00:37.74,0:00:38.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You turn that
+Dialogue: 0,0:00:38.18,0:00:38.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Skin into a
+Dialogue: 0,0:00:38.90,0:00:39.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant screen
+Dialogue: 0,0:00:39.76,0:00:40.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Behind the acrylic
+Dialogue: 0,0:00:40.40,0:00:42.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hide 930 round
+Dialogue: 0,0:00:42.16,0:00:43.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fluorescent lamps
+Dialogue: 0,0:00:43.46,0:00:44.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Spread across 900
+Dialogue: 0,0:00:44.76,0:00:45.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Square metres
+Dialogue: 0,0:00:45.84,0:00:46.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each lamp acts
+Dialogue: 0,0:00:46.60,0:00:47.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}As one pixel
+Dialogue: 0,0:00:47.84,0:00:48.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the facade
+Dialogue: 0,0:00:48.36,0:00:49.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shows pictures and
+Dialogue: 0,0:00:49.36,0:00:50.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Words at 56
+Dialogue: 0,0:00:50.34,0:00:51.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}By 25 pixels
+Dialogue: 0,0:00:51.66,0:00:52.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:52.18,0:00:52.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:52.82,0:00:53.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus lands on
+Dialogue: 0,0:00:53.38,0:00:54.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The roof
+Dialogue: 0,0:00:54.14,0:00:54.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The screen spells
+Dialogue: 0,0:00:54.88,0:00:55.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out his name
+Dialogue: 0,0:00:55.52,0:00:56.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And he decides
+Dialogue: 0,0:00:56.24,0:00:57.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}He is famous
+Dialogue: 0,0:00:57.26,0:00:57.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:00:57.70,0:00:58.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:00:58.10,0:00:58.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You add the
+Dialogue: 0,0:00:58.98,0:00:59.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Needle
+Dialogue: 0,0:00:59.66,0:01:00.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A long glass
+Dialogue: 0,0:01:00.38,0:01:01.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Deck sticking out
+Dialogue: 0,0:01:01.14,0:01:01.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the top
+Dialogue: 0,0:01:01.54,0:01:02.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And staring at
+Dialogue: 0,0:01:02.18,0:01:02.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The old town
+Dialogue: 0,0:01:02.98,0:01:03.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It opens in
+Dialogue: 0,0:01:03.56,0:01:04.73,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}2003
+Dialogue: 0,0:01:04.84,0:01:05.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The year Graz
+Dialogue: 0,0:01:05.40,0:01:06.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is a European
+Dialogue: 0,0:01:06.12,0:01:07.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Capital of Culture
+Dialogue: 0,0:01:07.38,0:01:07.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:07.64,0:01:08.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:08.44,0:01:08.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:08.96,0:01:10.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Kunsthaus
+Dialogue: 0,0:01:10.00,0:01:11.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Graz in Austria
+Dialogue: 0,0:01:11.18,0:01:11.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:11.18,0:01:11.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:11.92,0:01:12.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

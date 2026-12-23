@@ -1,0 +1,13 @@
+{
+ "building": "Kunsthaus Graz",
+ "city": "Graz, Austria",
+ "architect": "Peter Cook and Colin Fournier (spacelab); BIX facade by realities:united",
+ "year": 2003,
+ "facts": [
+  {"claim": "Contemporary art museum beside the river Mur in Graz's historic centre; designed by Peter Cook and Colin Fournier, who coined the nickname 'Friendly Alien'; also called a baby hippo, sea slug, porcupine and whale", "source": "https://en.wikipedia.org/wiki/Kunsthaus_Graz"},
+  {"claim": "Built for 2003, when Graz was European Capital of Culture; opened 27 September 2003", "source": "https://www.designingbuildings.co.uk/wiki/Kunsthaus_Graz"},
+  {"claim": "Blue acrylic skin; roof 'nozzles' bring daylight into the upper gallery; a glass viewing platform called 'the Needle' projects from the top", "source": "https://archeyes.com/kunsthaus-graz-by-peter-cook-and-colin-fournier-contemporary-art-museum-in-austria/"},
+  {"claim": "BIX media facade: a matrix of 930 circular fluorescent tubes integrated into 900 square metres of the acrylic facade (museum gives 926)", "source": "https://www.moma.org/interactives/exhibitions/2011/talktome/objects/133767/"},
+  {"claim": "Each lamp is a 40 W circular tube dimmable from 0 to 100%; the facade shows images and lettering at 56 x 25 pixels", "source": "https://www.museum-joanneum.at/en/kunsthaus-graz/discover/bix-medienfassade"}
+ ]
+}
