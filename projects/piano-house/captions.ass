@@ -1,0 +1,104 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A Chinese city
+Dialogue: 0,0:00:00.72,0:00:01.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Builds a brand
+Dialogue: 0,0:00:01.40,0:00:02.45,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}New district
+Dialogue: 0,0:00:02.48,0:00:02.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And it needs
+Dialogue: 0,0:00:02.84,0:00:03.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A showroom that
+Dialogue: 0,0:00:03.56,0:00:04.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Makes people stop
+Dialogue: 0,0:00:04.48,0:00:05.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And stare
+Dialogue: 0,0:00:05.26,0:00:05.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.66,0:00:06.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.24,0:00:07.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A glass box
+Dialogue: 0,0:00:07.02,0:00:07.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Full of city
+Dialogue: 0,0:00:07.58,0:00:08.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Plans
+Dialogue: 0,0:00:08.28,0:00:09.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.22,0:00:10.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nobody drives across
+Dialogue: 0,0:00:10.24,0:00:11.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Town to look
+Dialogue: 0,0:00:11.04,0:00:11.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At a glass
+Dialogue: 0,0:00:11.44,0:00:11.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Box
+Dialogue: 0,0:00:11.96,0:00:12.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you hand
+Dialogue: 0,0:00:12.48,0:00:13.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The job to
+Dialogue: 0,0:00:13.10,0:00:14.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Architecture students
+Dialogue: 0,0:00:14.04,0:00:14.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And they go
+Dialogue: 0,0:00:14.62,0:00:15.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Big
+Dialogue: 0,0:00:15.22,0:00:16.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A grand piano
+Dialogue: 0,0:00:16.34,0:00:17.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}50 times bigger
+Dialogue: 0,0:00:17.20,0:00:17.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Than the real
+Dialogue: 0,0:00:17.64,0:00:18.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thing
+Dialogue: 0,0:00:18.08,0:00:18.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The black lid
+Dialogue: 0,0:00:18.66,0:00:19.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Becomes the roof
+Dialogue: 0,0:00:19.78,0:00:20.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the black
+Dialogue: 0,0:00:20.34,0:00:21.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And white keys
+Dialogue: 0,0:00:21.04,0:00:21.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wrap around the
+Dialogue: 0,0:00:21.78,0:00:22.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walls
+Dialogue: 0,0:00:22.44,0:00:23.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:23.20,0:00:23.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A piano has
+Dialogue: 0,0:00:23.82,0:00:24.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No front door
+Dialogue: 0,0:00:24.52,0:00:25.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And no way
+Dialogue: 0,0:00:25.16,0:00:25.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Upstairs
+Dialogue: 0,0:00:25.86,0:00:26.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Put a staircase
+Dialogue: 0,0:00:26.34,0:00:26.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inside
+Dialogue: 0,0:00:26.88,0:00:27.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And you ruin
+Dialogue: 0,0:00:27.70,0:00:28.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The shape
+Dialogue: 0,0:00:28.12,0:00:28.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you build
+Dialogue: 0,0:00:28.64,0:00:29.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant glass
+Dialogue: 0,0:00:29.42,0:00:30.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Violin
+Dialogue: 0,0:00:30.34,0:00:30.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the stairs
+Dialogue: 0,0:00:30.86,0:00:31.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Go in there
+Dialogue: 0,0:00:31.48,0:00:32.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Instead
+Dialogue: 0,0:00:32.12,0:00:32.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The violin is
+Dialogue: 0,0:00:32.80,0:00:33.75,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The entrance
+Dialogue: 0,0:00:33.90,0:00:34.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Escalators and stairs
+Dialogue: 0,0:00:34.94,0:00:35.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Carry you up
+Dialogue: 0,0:00:35.64,0:00:36.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And into the
+Dialogue: 0,0:00:36.06,0:00:36.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Piano
+Dialogue: 0,0:00:36.60,0:00:36.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But there's a
+Dialogue: 0,0:00:36.98,0:00:37.67,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Catch
+Dialogue: 0,0:00:37.70,0:00:38.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A violin lying
+Dialogue: 0,0:00:38.46,0:00:39.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Flat on the
+Dialogue: 0,0:00:39.06,0:00:39.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ground would hog
+Dialogue: 0,0:00:39.76,0:00:40.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole plaza
+Dialogue: 0,0:00:40.78,0:00:41.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So it leans
+Dialogue: 0,0:00:41.20,0:00:42.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Against the piano
+Dialogue: 0,0:00:42.42,0:00:43.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like somebody just
+Dialogue: 0,0:00:43.26,0:00:43.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Put it down
+Dialogue: 0,0:00:43.76,0:00:44.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For a break
+Dialogue: 0,0:00:44.62,0:00:45.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:45.08,0:00:45.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:45.76,0:00:46.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus tries to
+Dialogue: 0,0:00:46.24,0:00:46.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Play a tune
+Dialogue: 0,0:00:46.72,0:00:47.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the keys
+Dialogue: 0,0:00:47.58,0:00:48.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The keys are
+Dialogue: 0,0:00:48.12,0:00:48.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part of the
+Dialogue: 0,0:00:48.54,0:00:49.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walls
+Dialogue: 0,0:00:49.34,0:00:49.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They do not
+Dialogue: 0,0:00:49.76,0:00:50.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Move
+Dialogue: 0,0:00:50.10,0:00:50.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus gets
+Dialogue: 0,0:00:50.82,0:00:51.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A headache
+Dialogue: 0,0:00:51.46,0:00:51.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:00:51.90,0:00:52.75,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:00:52.78,0:00:53.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It opens in
+Dialogue: 0,0:00:53.50,0:00:54.65,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}2007
+Dialogue: 0,0:00:54.74,0:00:55.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the instruments
+Dialogue: 0,0:00:55.42,0:00:56.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Show off plans
+Dialogue: 0,0:00:56.28,0:00:56.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the whole
+Dialogue: 0,0:00:56.90,0:00:57.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}New city
+Dialogue: 0,0:00:57.38,0:00:57.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:00:57.92,0:00:58.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:00:58.50,0:00:59.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:00:59.20,0:00:59.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Piano
+Dialogue: 0,0:00:59.96,0:01:01.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}House in Huainan
+Dialogue: 0,0:01:01.14,0:01:01.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:01.30,0:01:02.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:02.04,0:01:03.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building
