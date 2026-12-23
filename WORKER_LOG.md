@@ -3,3 +3,4 @@
 - atomium | 72.9s | QA PASS | none known; 18 M label sits close to caption briefly
 - cube-houses | 67.5s | QA PASS | Gus small in roof-slide and end shots
 - krzywy-domek | 68.9s | QA PASS (motion 5.22, hook 10.8) | Gus small in last shot
+- cn-tower | 75.7s | QA PASS (motion 4.72) | glass-floor beat shown from below; end title small

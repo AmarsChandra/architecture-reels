@@ -1,0 +1,19 @@
+{
+ "building": "CN Tower",
+ "city": "Toronto",
+ "architect": "John Andrews Architects with WZMH Architects; Canadian National",
+ "year": 1976,
+ "facts": [
+  {"problem": "New downtown skyscrapers were blocking and scattering broadcast signals", "claim": "Toronto's growing skyline of tall buildings caused poor radio and TV reception; the tower was built primarily as a communications tower to solve this", "source": "https://en.wikipedia.org/wiki/CN_Tower"},
+  {"claim": "Height 553.3 m (1,815 ft); opened 26 June 1976; construction began 6 February 1973", "source": "https://en.wikipedia.org/wiki/CN_Tower"},
+  {"claim": "World's tallest free-standing structure for 32 years, until 2007", "source": "https://en.wikipedia.org/wiki/CN_Tower"},
+  {"solution": "Slipform concrete", "claim": "Concrete was poured into a slipform that climbed about 20 feet (6 metres) per day between June 1973 and February 1974", "source": "https://dozr.com/blog/building-the-cn-tower"},
+  {"claim": "The construction employed 1,537 workers (more than 1,500), working 24 hours a day", "source": "https://en.wikipedia.org/wiki/CN_Tower"},
+  {"solution": "Helicopter-lifted antenna", "claim": "The 102 m antenna was lifted in 36 sections by a Sikorsky S-64 Skycrane helicopter named Olga in 1975, taking three and a half weeks", "source": "https://yourspacehamilton.ca/wiki/neighbourhoods/cn-tower/"},
+  {"claim": "Glass floor in the main pod, with a drop of 342 m", "source": "https://www.cntower.ca/inspiring-by-day-stellar-by-night"},
+  {"claim": "EdgeWalk: a 1.5 m wide ledge encircling the main pod, 356 m above the ground, where visitors walk hands-free while harnessed", "source": "https://thecanadianencyclopedia.ca/en/article/cn-tower"},
+  {"claim": "The revolving 360 Restaurant completes a full revolution every 72 minutes", "source": "https://en.wikipedia.org/wiki/CN_Tower"},
+  {"claim": "Struck by lightning an average of 75 times per year; long copper strips running down the tower to grounding rods protect it", "source": "https://en.wikipedia.org/wiki/CN_Tower"},
+  {"claim": "SkyPod observation deck at 447 m", "source": "https://www.aol.com/cn-tower-fast-facts-170305447.html"}
+ ]
+}
