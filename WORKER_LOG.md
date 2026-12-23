@@ -2,3 +2,4 @@
 - museum-of-the-future | 72.7s | QA PASS (motion ~6, hook 13.8, 1 s clipped) | fly-through-the-hole shot shows mostly city; ring is a simplified even torus
 - jewel-changi-airport — 71.5 s — QA PASS (motion 9.52, hook 11.17, dead 0%, clipped 0) — known issues: waterfall is a stylised scrolling cylinder; interior shots are bright/washed by the glass
 - gardens-by-the-bay-supertrees — 68.3 s — QA PASS (motion 8.24, hook 8.12, dead 0%, clipped 1 s) — known issues: opening frame partly blocked by a promenade tree; '25 m' label briefly sits under the caption
+- kingdom-centre — 69.9 s — QA PASS (motion 6.98, hook 17.50, dead 0%, clipped 1 s) — known issues: Gus follow-cam passes close to the arch rim for a moment; arch/occupied-floor split simplified

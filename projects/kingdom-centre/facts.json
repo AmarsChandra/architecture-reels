@@ -1,0 +1,57 @@
+{
+ "building": "Kingdom Centre",
+ "city": "Riyadh",
+ "architect": "Ellerbe Becket with Omrania and Associates, for Kingdom Holding",
+ "year": 2002,
+ "facts": [
+  {
+   "claim": "Kingdom Centre is a 99-story, 302.3 m (992 ft) skyscraper in the al-Olaya district of Riyadh, completed in 2002",
+   "source": "https://en.wikipedia.org/wiki/Kingdom_Centre"
+  },
+  {
+   "claim": "Designed by Ellerbe Becket with Omrania and Associates as a landmark for the city",
+   "source": "https://omrania.com/project/kingdom-center/"
+  },
+  {
+   "problem": "City rules limit occupied floors",
+   "solution": "Hollow arch top",
+   "claim": "Riyadh building codes prohibit occupied floors above a certain height, leading to the building's unusual design: an elliptical tower topped by an open inverted arch",
+   "source": "https://skyscraperpage.com/b38"
+  },
+  {
+   "claim": "The upper section of the tower is an inverted parabolic arch spanned by a glass skybridge housing a public observation deck",
+   "source": "https://en.wikipedia.org/wiki/Kingdom_Centre"
+  },
+  {
+   "problem": "Empty top wastes the view",
+   "solution": "Sky bridge",
+   "claim": "The Sky Bridge on top of the 300-metre tower is 65 metres long and weighs about 300 tons",
+   "source": "https://arabnews.com/node/1832556"
+  },
+  {
+   "claim": "The Sky Bridge is a 65-meter steel structure weighing approximately 300 tons",
+   "source": "https://visitsaudi.com/en/riyadh/attractions/sky-bridge-at-kingdom-center"
+  },
+  {
+   "problem": "Visitors need to get to the top",
+   "solution": "Very fast lifts",
+   "claim": "High-speed lifts travel at 180 km/h to the 99th-floor Sky Bridge",
+   "source": "https://www.lonelyplanet.com/saudi-arabia/riyadh/attractions/kingdom-centre/a/poi-sig/423853/361148"
+  },
+  {
+   "claim": "The tower is particularly conspicuous at night, when the upper sweep is lit with constantly changing coloured lights",
+   "source": "https://www.lonelyplanet.com/points-of-interest/kingdom-centre/423853"
+  },
+  {
+   "claim": "The lower part houses offices, a hotel and apartments, with a shopping mall at the base",
+   "source": "https://www.radissonhotels.com/en-us/destination/saudi-arabia/riyadh/kingdom-centre-tower"
+  }
+ ],
+ "numbers": {
+  "302": "height in metres (302.3 m)",
+  "99": "storeys; Sky Bridge on the 99th floor",
+  "65": "Sky Bridge length in metres",
+  "300": "Sky Bridge weight in tons (about 300)",
+  "180": "lift speed in km/h"
+ }
+}
