@@ -1,0 +1,26 @@
+{
+ "slug": "atomium",
+ "title": "How the Atomium was designed",
+ "sentences": [
+  {"text": "Your brief for the World's Fair: build a crystal of iron, blown up a hundred and sixty five billion times.", "visual": "fair crowds on the plaza, a tiny glinting iron crystal zooms up and swells huge, 165,000,000,000× label"},
+  {"text": "So you start with the textbook model: eight atoms on the corners of a cube, and one in the middle.", "visual": "eight spheres pop onto cube corners, one in the center, rods link them, cube sits flat on the ground"},
+  {"text": "Small problem.", "visual": "Gus lands on the flat boring cube, shrugs"},
+  {"text": "Sitting flat, it looks like a crate of bowling balls.", "visual": "flat cube from low angle, crate outline flashes around it, 'Meh' bubble"},
+  {"text": "So you tip it onto one corner, with the long diagonal pointing straight at the sky.", "visual": "cube rotates up onto one corner, vertical diagonal glows"},
+  {"text": "Each atom becomes a steel ball eighteen metres wide, a hundred and two metres tall overall.", "visual": "spheres swell to full size, 18 M dimension on one, 102 M height line"},
+  {"text": "Trouble is, a cube balanced on one corner really wants to fall over.", "visual": "structure wobbles on its single point, red ! warning"},
+  {"text": "Easy fix.", "visual": "three bipods slam down from the lower spheres"},
+  {"text": "Three pairs of legs prop up the lower balls, and carry the stairs for visitors.", "visual": "bipods grow to the ground, stairs inside, people climbing"},
+  {"text": "Then the bonds become twenty tubes, each three metres wide, so people can walk inside the molecule.", "visual": "x-ray a tube, people walking inside, 20 TUBES and 3 M labels"},
+  {"text": "But how do crowds reach the top?", "visual": "crowd at the base looks up, '?' bubble"},
+  {"text": "Here's the twist.", "visual": "camera snaps to the vertical central tube"},
+  {"text": "The vertical tube hides a lift, the fastest in Europe at five metres a second.", "visual": "x-ray of central tube, lift cab shoots up, 5 M/S label"},
+  {"text": "The slanted tubes get escalators, and the longest runs thirty five metres.", "visual": "slanted tube x-ray, escalator steps moving, 35 M label"},
+  {"text": "Now the fun part.", "visual": "top sphere windows light up, restaurant tables inside"},
+  {"text": "Up top you put a restaurant, and Gus spends lunch fighting his own reflection in the shiny ball.", "visual": "Gus pecks at the mirror sphere, reflection pigeon pecks back, feathers fly"},
+  {"text": "All this steel weighs two thousand four hundred tonnes, and it was only meant to last for the fair.", "visual": "2,400 T label, calendar pages flip, crane waits to demolish"},
+  {"text": "For the grand finale, Brussels refuses to let it go, and swaps the tired aluminium skin for gleaming stainless steel.", "visual": "dull grey triangles flip one by one into bright mirror steel panels"},
+  {"text": "And that, my friend, is how you design the Atomium in Brussels.", "visual": "golden hour orbit, title label ATOMIUM"},
+  {"text": "Follow, and Gus picks the next building.", "visual": "Gus perched on top sphere, Next? bubble, camera orbits"}
+ ]
+}

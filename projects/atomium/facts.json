@@ -1,0 +1,21 @@
+{
+ "building": "Atomium",
+ "city": "Brussels",
+ "architect": "André Waterkeyn (engineer), André and Jean Polak (architects)",
+ "year": 1958,
+ "facts": [
+  {"claim": "Created by engineer André Waterkeyn for the 1958 Brussels World's Fair (Expo 58)", "source": "https://atomium.be/the_atomium_in_figures"},
+  {"claim": "Represents the unit cell of an iron crystal (body-centred cube: 8 corner atoms + 1 central atom = 9 spheres), magnified 165 billion times", "source": "https://en.wikipedia.org/wiki/Atomium"},
+  {"claim": "Nine spheres, each 18 m in diameter", "source": "https://atomium.be/the_atomium_in_figures"},
+  {"claim": "Height 102 m", "source": "https://atomium.be/the_atomium_in_figures"},
+  {"claim": "The spheres are linked by 20 tubes; tube diameter 3.3 m (often rounded to 3 m)", "source": "https://atomium.be/the_atomium_in_figures"},
+  {"problem": "A cube standing on one corner is unstable", "solution": "Three peripheral bipods stabilise the structure, carry the three lower spheres and hold the visitor stairways", "claim": "The structure is stabilised by three peripheral supports (bipods) which also support the three lower spheres and the stairways", "source": "https://journals.ub.uni-heidelberg.de/index.php/icomoshefte/article/view/75097/68770"},
+  {"problem": "Getting visitors 102 m up", "solution": "Lift in the vertical central tube", "claim": "The central tube contains the elevator, the fastest in Europe at the time at 5 m/s", "source": "https://en.wikipedia.org/wiki/Atomium"},
+  {"problem": "Moving crowds between spheres along slanted tubes", "solution": "Escalators inside the tubes", "claim": "The longest escalator measures 35 m and was among the longest in Europe", "source": "https://en.wikipedia.org/wiki/Atomium"},
+  {"claim": "Weight 2,400 tonnes when built in 1958; 2,500 after the 2006 restoration", "source": "https://atomium.be/the_atomium_in_figures"},
+  {"claim": "Only six spheres are open to the public: the base, three lower spheres, the central sphere and the top sphere", "source": "https://skypoint.com/members/jkm/atomium/atomium_2.html"},
+  {"claim": "The top sphere holds a restaurant with a panoramic view of Brussels", "source": "https://www.brussels.be/atomium"},
+  {"claim": "It was not expected to survive beyond Expo 58 but was kept", "source": "https://atomium.be/restoration_of_the_atomium"},
+  {"problem": "Ageing aluminium skin", "solution": "Restoration 2004-2006 replaced the aluminium cladding with stainless steel triangles", "claim": "Restoration 2004-2006, reopened 18 February 2006; aluminium cladding replaced with stainless steel", "source": "https://atomium.be/restoration_of_the_atomium"}
+ ]
+}
