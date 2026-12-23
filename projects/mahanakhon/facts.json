@@ -1,0 +1,22 @@
+{
+ "building": "MahaNakhon (King Power Mahanakhon)",
+ "city": "Bangkok",
+ "architect": "Ole Scheeren (designed at OMA, completed by Buro Ole Scheeren); developer PACE Development; structure: Arup to schematic design, then local Thai engineers; Bouygues Thai built it",
+ "year": 2016,
+ "facts": [
+  {"claim": "Site of over 9 rai (3.6 acres) in Bangkok's central business district (Silom/Sathorn), directly beside Chong Nonsi BTS Skytrain station", "source": "https://en.wikipedia.org/wiki/King_Power_Mahanakhon"},
+  {"claim": "Height 314.2 m (1,031 ft), 77 storeys (Wikipedia infobox counts 78 floors)", "source": "https://www.designingbuildings.co.uk/wiki/MahaNakhon,_Bangkok"},
+  {"claim": "Recognised by CTBUH as the tallest building in Thailand on 4 May 2016, displacing Baiyoke Tower II (tallest 1997-2016); later overtaken by Magnolias Waterfront Residences (2018)", "source": "https://en.wikipedia.org/wiki/King_Power_Mahanakhon"},
+  {"claim": "A three-dimensional ribbon of cuboid 'architectural pixels' is carved into the tower and spirals up its full height, revealing the building's inner life", "source": "https://www.dezeen.com/2016/02/26/mahanakhon-ole-scheeren-skyscraper-bangkok-china-pixelated/"},
+  {"claim": "The carved pixels become terraces and balconies; Scheeren: people in the tropics live in a fluid condition between interior and exterior spaces", "source": "https://www.dezeen.com/2016/02/26/mahanakhon-ole-scheeren-skyscraper-bangkok-china-pixelated/"},
+  {"claim": "Pixels arranged to maximise unobstructed views over the city and the Chao Phraya River", "source": "https://www.designboom.com/architecture/mahanakhon-skyscraper-ole-scheeren-thailands-tallest-building-bangkok-09-01-2016/"},
+  {"claim": "The pixelation means about 30% of the tower's floor plates are in cantilever", "source": "https://www.skyscrapercenter.com/building/mahanakhon/8725"},
+  {"claim": "The main structure and lift core is wrapped by a series of mega columns, connected at several transfer floors", "source": "https://www.skyscrapercenter.com/building/mahanakhon/8725"},
+  {"claim": "Arup adjusted the form to maximise use of locally available concrete while keeping the cantilevers", "source": "https://www.arup.com/projects/mahanakhon"},
+  {"claim": "Foundations for Bangkok's soft soils: 129 piles drilled 65 m deep, capped by an 8.75 m thick mat foundation", "source": "https://www.skyscrapercenter.com/building/mahanakhon/8725"},
+  {"claim": "Derived comparison: 65 m piles / ~3.2 m per storey = deeper than a 20 storey building is tall", "source": "derived from the 65 m pile depth and a typical ~3.2 m storey height", "derived": true},
+  {"claim": "Derived: 8.75 m mat = almost nine metres thick", "source": "derived from the 8.75 m mat thickness", "derived": true},
+  {"claim": "MahaNakhon SkyWalk: glass tray of 63 square metres at 310 m above ground on the 78th floor; The Peak viewpoint at 314 m", "source": "https://kingpowermahanakhon.co.th/skywalk/"},
+  {"claim": "Base: a free-standing seven-storey retail building ('the Cube') and an outdoor plaza (MahaNakhon Square) connecting the tower to Chong Nonsi station", "source": "https://en.wikipedia.org/wiki/King_Power_Mahanakhon"}
+ ]
+}

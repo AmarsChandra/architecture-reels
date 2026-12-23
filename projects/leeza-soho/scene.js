@@ -33,6 +33,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // pit under the plot (seen when the lid goes x-ray)
   const earth = 0x9b7b5a, pit = new THREE.Group(); scene.add(pit);
   kit.box(pit, [2 * PL, 1, 2 * PL], 0x8a6c4e, [0, -33, 0]);
+  const piles = [];
+  for (let u = -PL + 2.5; u < PL; u += 5) for (const [x, z] of [[u, -PL + 0.8], [u, PL - 0.8], [-PL + 0.8, u], [PL - 0.8, u]]) piles.push({ p: [x, -32.5, z], s: [1.6, 32.4, 1.6] });
+  inst(pit, new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), kit.mat(0x7a7268), piles);
+  for (let y = -28; y < 0; y += 6) for (const [w, d, x, z] of [[2 * PL, 1.2, 0, -PL + 1.6], [2 * PL, 1.2, 0, PL - 1.6], [1.2, 2 * PL, -PL + 1.6, 0], [1.2, 2 * PL, PL - 1.6, 0]]) kit.box(pit, [w, 0.8, d], 0xc9a227, [x, y, z]);
   for (const [w, d, x, z] of [[2 * PL, 1, 0, -PL], [2 * PL, 1, 0, PL], [1, 2 * PL, -PL, 0], [1, 2 * PL, PL, 0]]) kit.box(pit, [w, 32.5, d], earth, [x, -32.5, z]);
 
   // roads
@@ -47,7 +51,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // Lize district neighbours + construction
   const nb = new THREE.Group(); scene.add(nb);
   for (const [x, z, w, d, h, c] of [[-190, -150, 40, 34, 150, 0x7f9db6], [-150, -210, 30, 30, 112, 0xc8cdd2], [180, -160, 46, 30, 132, 0x8aa6bd], [210, -90, 26, 26, 96, 0xd8d2c6],
-    [-200, 30, 34, 44, 88, 0xbfc6cc], [175, 40, 30, 30, 72, 0xd0c8ba], [-40, -200, 60, 34, 64, 0xc9c1b2], [60, -190, 34, 34, 120, 0x93abc0], [-30, 190, 70, 34, 52, 0xd4cdbf], [90, 200, 36, 36, 104, 0x8fa8bd]]) {
+    [175, 40, 30, 30, 72, 0xd0c8ba], [-40, -200, 60, 34, 64, 0xc9c1b2], [60, -190, 34, 34, 120, 0x93abc0], [-30, 190, 70, 34, 52, 0xd4cdbf], [90, 200, 36, 36, 104, 0x8fa8bd]]) {
     kit.box(nb, [w, h, d], c, [x, 0, z]);
     for (let y = 8; y < h - 2; y += 8) kit.box(nb, [w + 0.4, 0.8, d + 0.4], 0xe9ecef, [x, y, z]);
   }
@@ -81,6 +85,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (const z of [-6.5, 6.5]) kit.box(tunG, [230, 8, 0.8], 0xcfcac0, [0, -15, z]);
   const glowMat = mk(0xff8a3d, { emissive: 0xff6b2e, emissiveIntensity: 0.9 });
   for (const z of [-6.5, 6.5]) kit.box(tunG, [230, 0.5, 0.9], 0, [0, -7.2, z], { material: glowMat });
+  const ribs = [];
+  for (let x = -114; x <= 114; x += 4) { for (const z of [-6.0, 6.0]) ribs.push({ p: [x, -15, z], s: [0.7, 8, 0.4] }); }
+  inst(tunG, new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), kit.mat(0x6d6a64), ribs);
+  const sleepers = []; for (let x = -114; x <= 114; x += 2) sleepers.push({ p: [x, -15.4, 0], s: [0.5, 0.25, 4.2] });
+  inst(tunG, new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), kit.mat(0x5a4a3c), sleepers);
+  for (const z of [-1.5, 1.5]) kit.box(tunG, [230, 0.25, 0.25], 0x9aa3ad, [0, -15.15, z]);
+  const lamps = []; for (let x = -112; x <= 112; x += 8) for (const z of [-5.4, 5.4]) lamps.push({ p: [x, -9.5, z], s: [1.6, 0.4, 0.4] });
+  inst(tunG, new THREE.BoxGeometry(1, 1, 1), mk(0xfff2c0, { emissive: 0xffe08a, emissiveIntensity: 1 }), lamps, false);
   const train = new THREE.Group(); tunG.add(train);
   for (let k = 0; k < 5; k++) {
     kit.box(train, [15, 3.4, 3.2], 0xf4f2ed, [k * 16, -15, 0]);
@@ -246,12 +258,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- labels ----------------
   const lab = (txt, p, h, o = {}, parent = scene) => { const s = kit.label(parent, txt, p, h, { depthTest: false, ...o }); s.visible = false; return s; };
   const lTun = lab('SUBWAY TUNNEL', [0, 0, 0], 2.6, { color: '#ffb07a' });
-  const warns = [[-12, 60], [0, 110], [12, 80]].map(([x, y]) => lab('!', [x, y, 0], 9, { color: '#ff4a2e', stroke: '#ffffff' }, colG));
+  const warns = [[-12, 60], [0, 110], [12, 80]].map(([x, y]) => lab('!', [x, y, 0], 18, { color: '#ff4a2e', stroke: '#ffffff' }, colG));
   const lHalves = lab('TWO HALVES', [0, 0, 0], 2.6);
   const lSkin = lab('ONE GLASS SKIN', [0, 0, 0], 2.6);
   const l194 = lab('194 m', [0, 0, 0], 5, { color: '#ffd84a' });
   const lTall = lab("WORLD'S TALLEST ATRIUM", [0, 0, 0], 1.9);
-  const brLab = bridges.map(b => lab(String(b.L), [-(xEnd(b.f) + 9), 3, 0], 16, { color: '#ffd84a' }, floors[b.f].fg));
+  const brLab = bridges.map(b => lab(String(b.L), [-(xEnd(b.f) + 9), b.L === 45 ? -9 : 3, 0], 16, { color: '#ffd84a' }, floors[b.f].fg));
   const l45 = lab('45°', [0, 0, 0], 5, { color: '#ffd84a' });
   const lRoad = lab('LIZE ROAD', [-70, 3, RZ], 16);
   const lTunG = lab('TUNNEL', along(-95, 0, 3), 16, { color: '#ffb07a' });
@@ -432,16 +444,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera));
   const orbitPos = (c, r, h, a) => [c[0] + Math.sin(a) * r, c[1] + h, c[2] + Math.cos(a) * r];
   // S0 hook: fast low slide alongside the x-rayed tunnel, train racing underneath, Lize Road behind
-  dir.follow(0, (t, u) => ({ pos: along(lerp(-95, 25, u), 20, lerp(11, 8, u)), look: along(lerp(-45, 75, u), -2, -9) }))
+  dir.follow(0, (t, u) => ({ pos: along(lerp(-100, 35, u), 10, lerp(5, 3.5, u)), look: along(lerp(-60, 75, u), -1, -11) }))
     // S1 the fat block slams down
-    .add({ t0: T0(1), from: { pos: [150, 14, 170], look: [0, 80, 0] }, to: { pos: [120, 22, 150], look: [0, 74, 0] }, push: 0.06, drift: 0.2 })
+    .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 175, radius2: 150, height: 10, height2: 40, a0: 1.25, a1: 0.45, lookY: 78 }, push: 0, drift: 0 })
     // S2 whip down the face
     .add({ t0: T0(2), from: { pos: [48, 175, 62], look: [14, 165, 10] }, to: { pos: [44, 16, 58], look: [10, 10, 10] }, ease: ease.linear, push: 0, drift: 0.2 })
     // S3 x-ray: columns over the tunnel fall in
     .follow(T0(3), (t, u) => ({ pos: along(lerp(-50, 15, u), 175, lerp(55, 40, u)), look: along(lerp(-10, 5, u), 0, lerp(55, 45, u)) }))
     // S4-S5 whip round the corner, watch the split from along the slot
     .follow(T0(4), t => {
-      const a = lerp(-Math.PI / 4 + 1.5, -Math.PI / 4 - 0.4, ease.out(clamp((t - T0(4)) / (D(4) + 1.2)))) - 0.15 * clamp((t - T0(5)) / D(5));
+      const a = lerp(-Math.PI / 4 + 1.5, -Math.PI / 4 - 0.3, ease.out(clamp((t - T0(4)) / (D(4) + 1.2)))) - 0.15 * clamp((t - T0(5)) / D(5));
       const k = ease.smooth(clamp((t - T0(4)) / (D(4) + 2)));
       return { pos: orbitPos([0, 0, 0], lerp(110, 215, k), lerp(30, 70, k), a), look: [0, lerp(60, 92, k), 0] };
     })
@@ -452,7 +464,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S8 rocket up the atrium
     .follow(T0(8), (t, u) => { const y = lerp(6, 160, ease.cruise(u)), r = rotFinal(-1), rr = ROT0; return { pos: toW(-12, y, 0, rr), look: toW(16, y + 40, 0, rr) }; })
     // S9-S10 halves wobble, then the bridges lock them
-    .add({ t0: T0(9), orbit: { center: [0, 0, 0], radius: 250, radius2: 225, height: 95, height2: 110, a0: -Math.PI / 4 - 0.42, a1: -Math.PI / 4 + 0.22, lookY: 100 }, push: 0, drift: 0 })
+    .add({ t0: T0(9), orbit: { center: [0, 0, 0], radius: 200, radius2: 190, height: 70, height2: 130, a0: -Math.PI / 4 - 0.6, a1: -Math.PI / 4 + 0.45, lookY: 130 }, push: 0, drift: 0 })
     // S11 whip up to the top
     .add({ t0: T0(11), from: { pos: [-130, 70, 170], look: [0, 90, 0] }, to: { pos: [-40, 280, 200], look: [0, 150, 0] }, ease: ease.linear, push: 0, drift: 0 })
     // S12 the twist
@@ -480,7 +492,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(19), (t, u) => {
       const u1 = (T0(20) - T0(19)) / (timing.duration - T0(19));
       const k = u < u1 ? 0.12 * u / u1 : 0.12 + 0.88 * ease.out((u - u1) / (1 - u1));
-      const c = [lerp(0, GUSR[0], k), lerp(95, GUSR[1], k), lerp(0, GUSR[2], k)];
+      const c = [lerp(0, GUSR[0], k), lerp(95, GUSR[1], Math.min(1, k * 1.6)), lerp(0, GUSR[2], k)];
       const r = lerp(280, 11, k), h = lerp(20, 3.2, k), a = lerp(-0.2, 1.1, u);
       return { pos: orbitPos(c, r, h, a), look: [c[0], c[1] + lerp(0, 1, k), c[2]] };
     });

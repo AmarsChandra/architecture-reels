@@ -1,0 +1,22 @@
+{
+ "building": "Steinway Tower (111 West 57th Street)",
+ "city": "New York",
+ "architect": "SHoP Architects (structure: WSP; developer: JDS Development)",
+ "year": 2021,
+ "facts": [
+  {"claim": "Tower lot on West 57th Street (Billionaires' Row), south of Central Park; tower about 60 ft (18 m) wide", "source": "https://science.howstuffworks.com/engineering/architecture/steinway-tower-news.htm"},
+  {"claim": "Height 1,428 ft (435 m), 84 floors", "source": "https://www.wikipedia.com/wiki/Steinway_Tower"},
+  {"claim": "Width-to-height ratio of 1 to 24 (AP gives about 23.5 to 1); described as the world's skinniest skyscraper", "source": "https://www.architecturalrecord.com/articles/15106-a-cliff-dwellers-guide-to-tall-skinny-buildings"},
+  {"claim": "World's skinniest / most slender skyscraper (AP coverage)", "source": "https://www.nbcnewyork.com/news/local/a-look-at-the-worlds-skinniest-skyscraper-nycs-steinway-tower/3829303/"},
+  {"claim": "Steinway Hall, designed by Warren & Wetmore, completed 1925; facade landmarked 2001, interior rotunda 2013", "source": "https://www.wikipedia.com/wiki/Steinway_Tower"},
+  {"claim": "Tower built using Steinway Hall's air rights; JDS bought the hall in 2013 and restored it as part of the project", "source": "https://www.cityrealty.com/nyc/market-insight/features/future-nyc/the-lustrous-history-steinway-hall-see-progress-supertall-annex-111-west-57th/17861"},
+  {"claim": "Robust core plus two shear walls running the full height of the east and west elevations; glass stripes on those facades are decorative over the concrete walls", "source": "https://buildingsdb.com/NY/new-york/111-west-57th-street/"},
+  {"claim": "Concrete up to 14,000 psi (14,000 pounds per square inch), described as the highest-strength concrete in the world", "source": "https://www.constructionspecifier.com/shop-architects-designed-nyc-skyscraper-tops-out/"},
+  {"claim": "Mechanical penthouse houses an 800-ton (short tons) tuned mass damper to reduce movement and vibration; other sources give ~730-860 metric tonnes", "source": "https://www.wikipedia.com/wiki/Steinway_Tower"},
+  {"claim": "Damper sits above the highest occupied concrete floor, below the steel crown/finial", "source": "https://www.architecturalrecord.com/articles/15106-a-cliff-dwellers-guide-to-tall-skinny-buildings"},
+  {"claim": "East/west facades: glazed terracotta pilasters with curving bronze filigree between them; profiles stacked into an involuted pattern 'like a softly breaking wave' that creates a moire", "source": "https://shoparc.com/?p=223"},
+  {"claim": "Terracotta supplied by NBK; facade consultant BuroHappold", "source": "https://www.wikipedia.com/wiki/Steinway_Tower"},
+  {"claim": "Stepped setbacks thin out the south side toward the top while the north face is flat and vertical", "source": "https://www.bisnow.com/news/new-york/mixed-use/inside-the-supertalls-111-west-57th-street-67035"},
+  {"claim": "Apartments each span at least an entire floor; 46 residences in the tower (60 total incl. Steinway Hall)", "source": "https://cityrealty.com/nyc/market-insight/features/future-nyc/reaching-into-heavens-111-west-57th-street-tops-out-28th-tallest-building-earth/36841"}
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "duration": 75.805,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.082,
+   "text": "Your city is a suburb full of identical glass boxes, and it wants you to design its landmark."
+  },
+  {
+   "i": 1,
+   "t0": 5.202,
+   "t1": 9.967,
+   "text": "So you start simple, with a tall rectangular tower, fifty six floors of straight lines."
+  },
+  {
+   "i": 2,
+   "t0": 10.087,
+   "t1": 10.964,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 11.084,
+   "t1": 15.07,
+   "text": "All those vertical lines make it look exactly like the boxes next door."
+  },
+  {
+   "i": 4,
+   "t0": 15.19,
+   "t1": 17.155,
+   "text": "So you delete the vertical lines entirely."
+  },
+  {
+   "i": 5,
+   "t0": 17.275,
+   "t1": 21.101,
+   "text": "Every floor becomes a soft oval, wrapped in one continuous balcony."
+  },
+  {
+   "i": 6,
+   "t0": 21.221,
+   "t1": 21.998,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 7,
+   "t0": 22.118,
+   "t1": 28.966,
+   "text": "You rotate each oval a little, between one and eight degrees per floor, until the top has turned two hundred and nine degrees."
+  },
+  {
+   "i": 8,
+   "t0": 29.086,
+   "t1": 33.327,
+   "text": "The curves look so much like a body that locals call it the Marilyn Monroe tower."
+  },
+  {
+   "i": 9,
+   "t0": 33.447,
+   "t1": 39.37,
+   "text": "Trouble is, when every floor is rotated, no two floor plates are the same, so the walls can't just stack."
+  },
+  {
+   "i": 10,
+   "t0": 39.49,
+   "t1": 40.2,
+   "text": "Easy fix."
+  },
+  {
+   "i": 11,
+   "t0": 40.32,
+   "t1": 47.112,
+   "text": "You use a grid of concrete walls that stretch and shrink on each floor to follow the curve, and check the load on every single piece."
+  },
+  {
+   "i": 12,
+   "t0": 47.232,
+   "t1": 49.339,
+   "text": "But all that glass faces the hot summer sun."
+  },
+  {
+   "i": 13,
+   "t0": 49.459,
+   "t1": 54.516,
+   "text": "So the balconies double as sunshades, blocking the high summer sun but letting the low winter sun in."
+  },
+  {
+   "i": 14,
+   "t0": 54.636,
+   "t1": 55.581,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 15,
+   "t0": 55.701,
+   "t1": 59.786,
+   "text": "You give it a slightly shorter sister, fifty floors tall, twisting right beside it."
+  },
+  {
+   "i": 16,
+   "t0": 59.906,
+   "t1": 64.244,
+   "text": "Gus the pigeon walks the balcony looking for a corner to nest in, and he's still walking."
+  },
+  {
+   "i": 17,
+   "t0": 64.364,
+   "t1": 69.476,
+   "text": "For the grand finale, it beats more than three hundred towers to win best new skyscraper in the world."
+  },
+  {
+   "i": 18,
+   "t0": 69.596,
+   "t1": 73.107,
+   "text": "And that, my friend, is how you design Absolute World in Mississauga."
+  },
+  {
+   "i": 19,
+   "t0": 73.227,
+   "t1": 74.985,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

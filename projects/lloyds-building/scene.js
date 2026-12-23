@@ -402,7 +402,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const F = FIN, f1 = F[0], f2 = F[SW], PY = swapPod.userData.home.y + 2;
   const at = (f, o, y, s = 0) => [f.x + f.out.x * o + f.side.x * s, y, f.z + f.out.z * o + f.side.z * s];
   dir.follow(0, (t, u) => ({ pos: [lerp(-78, -12, u), lerp(3.4, 11, u), lerp(-61, -44, u)], look: [lerp(-36, 0, u), lerp(2.5, 3, u), lerp(-46, -6, u)] }))                     // S0 down Leadenhall St to the traders
-    .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 125, radius2: 105, height: 62, height2: 82, a0: Math.PI - 0.45, a1: Math.PI + 0.35, lookY: 26 }, push: 0 })    // S1 tower rises
+    .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 120, radius2: 78, height: 62, height2: 66, a0: Math.PI - 0.7, a1: Math.PI + 0.5, lookY: 26 }, ease: ease.linear, push: 0 })    // S1 tower rises
     .add({ t0: T0(2), from: { pos: [-30, 50, -50], look: [-12, 40, -4] }, to: { pos: [6, 46, -50], look: [16, 36, -4] }, ease: ease.linear, push: 0, drift: 0 })                              // S2 push in
     .add({ t0: T0(3), from: { pos: [-38, 30, -40], look: [0, 1, -2] }, to: { pos: [-12, 16, -32], look: [2, 1, 0] }, drift: 0.4 })                                                // S3 cutaway
     .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 118, radius2: 132, height: 62, height2: 88, a0: Math.PI - 0.5, a1: Math.PI + 0.55, lookY: 32 }, push: 0 })  // S4-5 core out, towers up
