@@ -1,0 +1,131 @@
+{
+ "duration": 75.776,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 3.591,
+   "text": "Your boss wants a concert hall where the crowd forgets it's even in a building."
+  },
+  {
+   "i": 1,
+   "t0": 3.711,
+   "t1": 7.686,
+   "text": "So you start with a normal arena: a box, a stage, and one flat screen."
+  },
+  {
+   "i": 2,
+   "t0": 7.806,
+   "t1": 8.683,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 8.803,
+   "t1": 11.742,
+   "text": "From the back row, that screen looks about as big as your phone."
+  },
+  {
+   "i": 4,
+   "t0": 11.862,
+   "t1": 16.201,
+   "text": "So you curve the screen up, over and behind the crowd, until the whole room is a ball."
+  },
+  {
+   "i": 5,
+   "t0": 16.321,
+   "t1": 21.397,
+   "text": "Now the picture covers one hundred sixty thousand square feet, sixteen thousand pixels across."
+  },
+  {
+   "i": 6,
+   "t0": 21.517,
+   "t1": 25.556,
+   "text": "Trouble is, in a room made of screen, there's nowhere left to hang the speakers."
+  },
+  {
+   "i": 7,
+   "t0": 25.676,
+   "t1": 26.453,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 8,
+   "t0": 26.573,
+   "t1": 32.029,
+   "text": "You make the screen see-through to sound, and hide one hundred sixty seven thousand speaker drivers behind it."
+  },
+  {
+   "i": 9,
+   "t0": 32.149,
+   "t1": 35.862,
+   "text": "They steer sound like flashlights, aimed at as few as six seats at a time."
+  },
+  {
+   "i": 10,
+   "t0": 35.982,
+   "t1": 39.145,
+   "text": "But with normal seating, half the crowd would be staring at the floor."
+  },
+  {
+   "i": 11,
+   "t0": 39.265,
+   "t1": 39.974,
+   "text": "Easy fix."
+  },
+  {
+   "i": 12,
+   "t0": 40.094,
+   "t1": 45.287,
+   "text": "You tilt the bowl super steep, so all seventeen thousand six hundred seats lean back into the picture."
+  },
+  {
+   "i": 13,
+   "t0": 45.407,
+   "t1": 50.257,
+   "text": "Ten thousand of them even rumble with the show, which Gus the pigeon discovers the hard way."
+  },
+  {
+   "i": 14,
+   "t0": 50.377,
+   "t1": 53.179,
+   "text": "Trouble is, a roof this wide wants to sag in the middle."
+  },
+  {
+   "i": 15,
+   "t0": 53.299,
+   "t1": 58.237,
+   "text": "So a crane lifts a one hundred seventy ton steel ring to the top, and the whole frame leans on it."
+  },
+  {
+   "i": 16,
+   "t0": 58.357,
+   "t1": 59.302,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 17,
+   "t0": 59.422,
+   "t1": 63.585,
+   "text": "Outside, a separate steel skeleton holds one point two million LED pucks."
+  },
+  {
+   "i": 18,
+   "t0": 63.705,
+   "t1": 69.761,
+   "text": "For the grand finale, you switch them on, and a three hundred sixty six foot eyeball stares down the Las Vegas Strip."
+  },
+  {
+   "i": 19,
+   "t0": 69.881,
+   "t1": 73.078,
+   "text": "And that, my friend, is how you design the Sphere in Las Vegas."
+  },
+  {
+   "i": 20,
+   "t0": 73.198,
+   "t1": 74.956,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

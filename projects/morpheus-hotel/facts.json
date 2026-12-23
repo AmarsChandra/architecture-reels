@@ -1,0 +1,65 @@
+{
+ "building": "Morpheus Hotel (City of Dreams)",
+ "city": "Cotai, Macau",
+ "architect": "Zaha Hadid Architects; structural engineer BuroHappold; main contractor Dragages Macau; client Melco Resorts",
+ "year": 2018,
+ "facts": [
+  {
+   "claim": "Brief: ZHA was commissioned in 2012 to design the hotel on foundations left from an abandoned condominium/serviced-apartment tower; the design was treated as an extrusion of that existing footprint, with the foundations amended and extended along the perimeter",
+   "source": "https://www.bdcnetwork.com/building-sector-reports/hotel-facilities/news/55161829/zaha-hadid-architects-designed-morpheus-hotel-includes-worlds-first-free-form-high-rise-exoskeleton"
+  },
+  {
+   "claim": "The hotel is about 160 m (160 metres) tall",
+   "source": "https://archello.com/project/morpheus-2"
+  },
+  {
+   "claim": "The underlying diagram is a pair of towers connected at the ground and roof levels, with two circulation cores that join at the podium, separate, then merge again at the roof",
+   "source": "https://www.dezeen.com/2018/06/15/zaha-hadid-architects-morpheus-hotel-in-macau-architecture/"
+  },
+  {
+   "claim": "A central atrium runs the height of the hotel between the two towers; the lower floors contain a 40 m high atrium",
+   "source": "https://www.e-architect.com/macau/morpheus-hotel-city-of-dreams-resort-in-macau"
+  },
+  {
+   "claim": "The atrium is traversed by external voids (three openings) that connect the north and south facades, opening the interior to city views",
+   "source": "https://www.realcommercial.com.au/news/zaha-hadid-designed-macau-hotel-has-three-giant-holes-in-it"
+  },
+  {
+   "claim": "Bridges between the voids hold the hotel's restaurants, bars and guest lounges",
+   "source": "https://www.bdcnetwork.com/building-sector-reports/hotel-facilities/news/55161829/zaha-hadid-architects-designed-morpheus-hotel-includes-worlds-first-free-form-high-rise-exoskeleton"
+  },
+  {
+   "claim": "The free-form steel exoskeleton carries the structure on the outside, so interiors are free of supporting walls or columns; its pattern becomes less dense as it climbs the facade",
+   "source": "https://www.bdcnetwork.com/building-sector-reports/hotel-facilities/news/55161829/zaha-hadid-architects-designed-morpheus-hotel-includes-worlds-first-free-form-high-rise-exoskeleton"
+  },
+  {
+   "claim": "About 28000 tonnes (28,000 t) of structural steel; fabricators completed it in under 18 months",
+   "source": "https://lifestyle.inquirer.net/?p=297918"
+  },
+  {
+   "claim": "The exoskeleton has 1200 exo nodes and 1300 bolted steel connections; BuroHappold built parametric (computational) tools to analyse and design the structure and designed the connections itself",
+   "source": "https://www.burohappold.com/projects/morpheus/"
+  },
+  {
+   "claim": "12 glass elevators (twelve lifts), six on either side of the atrium, give sightlines through the hotel as guests travel",
+   "source": "https://www.designboom.com/architecture/zaha-hadid-morpheus-hotel-city-dreams-resort-macau-china-06-14-2018/"
+  },
+  {
+   "claim": "The facade uses 24577 glass panels and the exoskeleton is clad in about 57000 m2 of off-white aluminium panels",
+   "source": "https://www.cibsejournal.com/case-studies/engineering-facades-at-zaha-hadids-morpheus-hotel/"
+  },
+  {
+   "claim": "Amenities include a rooftop pool (semi-enclosed, at the roof where the towers rejoin) and spa",
+   "source": "https://wallpaper.com/architecture/morpheus-hotel-zaha-hadid-architects-macau"
+  },
+  {
+   "claim": "770 guest rooms, suites and sky villas; opened June 2018 at City of Dreams, Cotai",
+   "source": "https://mymodernmet.com/morpheus-hotel-zaha-hadid-architects/"
+  },
+  {
+   "claim": "Derived: one exoskeleton node per joint of the triangulated grid (1200 nodes => roughly 1200 joints shown)",
+   "source": "derived from the BuroHappold node count",
+   "derived": true
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "one-vanderbilt",
+ "title": "How One Vanderbilt was designed",
+ "sentences": [
+  {"text": "Your client wants a supertall tower on one Manhattan block, glued to the busiest train station in town.", "visual": "low fast fly down 42nd Street between towers, yellow cabs streaming, the empty lot beside Grand Central"},
+  {"text": "So you start simple, with one fat glass box that fills the whole lot.", "visual": "plain glass box rises floor by floor on the lot"},
+  {"text": "Small problem.", "visual": "fast push in on the box roof edge"},
+  {"text": "The zoning rules only let you build half that much.", "visual": "top half of the box turns red and fades away, label 1/2"},
+  {"text": "Here's the twist.", "visual": "camera whips down past the street into the ground"},
+  {"text": "The city will let you double it, if you fix the crowded subway underneath.", "visual": "cut-away: crowded subway platform under the street, trains moving, the box grows back"},
+  {"text": "So you spend two hundred and twenty million dollars on new stairs, exits and a bigger mezzanine.", "visual": "new stairs pop in, crowd flows out, label $220M"},
+  {"text": "Trouble is, your fat box now hides Grand Central's famous corner from the street.", "visual": "street-level view: Grand Central's cornice hidden behind the box"},
+  {"text": "Easy fix.", "visual": "close on the base corner"},
+  {"text": "You slice the base at an angle, and the terminal shows its face again for the first time in nearly a hundred years.", "visual": "angled cut slides out of the base corner, Grand Central's corner revealed, label 100 YEARS"},
+  {"text": "But a plain box this tall would wall off the sky over Forty Second Street.", "visual": "dark shadow sweeps across the street, people look up"},
+  {"text": "So you split it into four glass volumes that lock together and taper as they climb, all the way to four hundred and twenty seven metres.", "visual": "box splits into four interlocking volumes that slide and taper, spire grows, Chrysler Building beside, label 427 m"},
+  {"text": "Now the fun part.", "visual": "fast fly up the facade"},
+  {"text": "Between the floors you hang pearly terracotta tiles, a nod to the tiled vaults inside Grand Central.", "visual": "terracotta spandrel bands snap onto the facade floor by floor"},
+  {"text": "Down below, you pour the foundation right on top of live train tunnels, nonstop, for nineteen hours.", "visual": "cut-away under the tower: trains run through tunnels while concrete fills the mat, label 19 HRS"},
+  {"text": "Gus the pigeon lands in the wet concrete, so now his footprints hold up a skyscraper.", "visual": "Gus lands on the wet mat, leaves footprints, worker with angry bubble"},
+  {"text": "For the grand finale, you line the top floors with mirrors, and hang glass ledges three hundred and twenty four metres above Madison Avenue.", "visual": "glass boxes slide out of the top, people step onto them, label 324 m"},
+  {"text": "And that, my friend, is how you design One Vanderbilt in New York.", "visual": "golden-hour hero shot with Grand Central and the Chrysler Building, title label"},
+  {"text": "Follow, and Gus picks the next building.", "visual": "Gus on the spire, camera orbits"}
+ ]
+}

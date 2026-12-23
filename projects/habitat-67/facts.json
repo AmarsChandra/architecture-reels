@@ -1,0 +1,57 @@
+{
+ "building": "Habitat 67",
+ "city": "Montreal",
+ "architect": "Moshe Safdie",
+ "year": 1967,
+ "facts": [
+  {
+   "claim": "Began as Safdie's 1961 McGill thesis 'A Case for City Living'",
+   "source": "https://cac.mcgill.ca/moshesafdie/habitat/original.htm"
+  },
+  {
+   "claim": "Built on MacKay Pier (Cit\u00e9 du Havre) in the St. Lawrence River for Expo 67",
+   "source": "https://cac.mcgill.ca/moshesafdie/habitat/Matrix-Description.htm"
+  },
+  {
+   "claim": "354 prefabricated concrete modules",
+   "source": "https://en.wikipedia.org/wiki/Habitat_67"
+  },
+  {
+   "claim": "Each module about 12 x 5.3 x 3 m, up to 90 tons",
+   "source": "https://cac.mcgill.ca/moshesafdie/habitat/Matrix-Module.htm"
+  },
+  {
+   "claim": "Modules made in a plant beside the site, lifted by crane",
+   "source": "https://www.designingbuildings.co.uk/wiki/Habitat_67"
+  },
+  {
+   "claim": "Units tied together by post-tensioning rods, cables and welding into a continuous structure",
+   "source": "https://cac.mcgill.ca/moshesafdie/habitat/Matrix-Assemblage.htm"
+  },
+  {
+   "claim": "Roof of the unit below serves as a garden/terrace; 'For everyone a garden'",
+   "source": "https://thecanadianencyclopedia.ca/en/article/habitat-67"
+  },
+  {
+   "claim": "Elevated pedestrian streets; elevators stop every fourth level",
+   "source": "https://cac.mcgill.ca/moshesafdie/habitat/Matrix-Assemblage.htm"
+  },
+  {
+   "claim": "Modules arranged in 16 different configurations",
+   "source": "https://cac.mcgill.ca/moshesafdie/habitat/Matrix-Module.htm"
+  },
+  {
+   "claim": "158 apartments built (original scheme ~1,000 units)",
+   "source": "https://thecanadianencyclopedia.ca/en/article/habitat-67"
+  },
+  {
+   "claim": "12 floors",
+   "source": "https://en.wikipedia.org/wiki/Habitat_67"
+  },
+  {
+   "claim": "Derived comparison: 90 t / ~1.8-1.9 t per average passenger car = about 50 cars",
+   "source": "derived from the 90 t module weight; average new US car ~1.9 t (EPA Automotive Trends Report)",
+   "derived": true
+  }
+ ]
+}

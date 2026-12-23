@@ -1,0 +1,65 @@
+{
+ "building": "The Interlace",
+ "city": "Singapore",
+ "architect": "OMA / Ole Scheeren (later Buro Ole Scheeren)",
+ "year": 2013,
+ "facts": [
+  {
+   "claim": "1040 apartments (1,040 units) in the complex",
+   "source": "https://www.designboom.com/architecture/oma-ole-scheeren-the-interlace-singapore-06-27-2014/"
+  },
+  {
+   "claim": "31 apartment blocks, each 6 storeys tall and 70 metres long, stacked in hexagonal arrangements",
+   "source": "https://www.metalocus.es/en/news/interlace-oma-ctbuh-award-2014"
+  },
+  {
+   "claim": "Blocks stacked in twos, threes and fours, forming three peaks of 24 storeys",
+   "source": "https://www.dezeen.com/2013/10/14/the-interlace-by-oma-and-ole-scheeren-nears-completion/"
+  },
+  {
+   "claim": "The blocks wrap around 8 large open, permeable courtyards",
+   "source": "https://www.architectmagazine.com/project-gallery/the-interlace_o/"
+  },
+  {
+   "claim": "Site of about 8 hectares (20 acres) at Depot Road / Alexandra Road; about 170,000 m2 of floor area",
+   "source": "https://en.wikipedia.org/wiki/The_Interlace"
+  },
+  {
+   "claim": "Conceived as an alternative to Singapore's standard isolated vertical apartment towers: the towers are tipped on their sides and interlocked",
+   "source": "https://www.capitaland.com/en/find-a-property/global-property-listing/residential/the-interlace.html"
+  },
+  {
+   "claim": "Main structural challenge: long-span transfer structures carrying six-storey blocks across two cores; post-tensioned concrete box-girder transfer decks built with a bridge-style double (balanced) cantilever method so each casting stage was self-supporting",
+   "source": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/20140609001/annexe_b_-_fact_sheets_on_winning_projects_-_final.pdf"
+  },
+  {
+   "claim": "Sun, wind and micro-climate studies shaped the massing; water bodies placed in wind corridors for evaporative cooling of outdoor areas",
+   "source": "https://archello.com/project/the-interlace"
+  },
+  {
+   "claim": "The stacked massing shades the courtyards so they stay usable year-round; core lobbies are naturally lit and ventilated",
+   "source": "https://archello.com/project/the-interlace"
+  },
+  {
+   "claim": "Rooftops of the blocks become elevated roof terraces and sky gardens, public and private",
+   "source": "https://www.dezeen.com/2015/11/06/ole-scheeren-the-interlace-vertical-village-singapore-building-of-the-year-2015-world-architecture-festival-2015/"
+  },
+  {
+   "claim": "Green space (ground foliage plus roof gardens and terraces) equals 112% of the site area",
+   "source": "https://www.nparks.gov.sg/-/media/cuge/ebook/citygreen/cg12/cg12_the_interlace.pdf"
+  },
+  {
+   "claim": "Named World Building of the Year 2015 at the World Architecture Festival",
+   "source": "https://www.archdaily.com/776709/oma-and-ole-scheerens-interlace-named-world-building-of-the-year-2015"
+  },
+  {
+   "claim": "Developer CapitaLand / Hotel Properties (Ankerite); completed 2013 on the site of the former Gillman Heights condominium",
+   "source": "https://sg.finance.yahoo.com/news/interlace-ageing-flats-world-building-010000983.html"
+  },
+  {
+   "claim": "Derived: 4 stacked blocks x 6 storeys = 24 storeys at the peaks",
+   "source": "derived from the 6-storey block height and the 24-storey peaks",
+   "derived": true
+  }
+ ]
+}

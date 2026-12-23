@@ -1,0 +1,131 @@
+{
+ "duration": 79.057,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.807,
+   "text": "Your client wants a skyscraper on a scrap of land, squeezed between the ramps of a busy bridge."
+  },
+  {
+   "i": 1,
+   "t0": 4.927,
+   "t1": 8.888,
+   "text": "So you start simple, with a normal rectangular tower that fills the whole lot."
+  },
+  {
+   "i": 2,
+   "t0": 9.008,
+   "t1": 9.886,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.006,
+   "t1": 13.281,
+   "text": "The city says nothing can be built within thirty metres of the bridge."
+  },
+  {
+   "i": 4,
+   "t0": 13.401,
+   "t1": 16.701,
+   "text": "So you slice that part off, and what's left is a skinny triangle."
+  },
+  {
+   "i": 5,
+   "t0": 16.821,
+   "t1": 21.684,
+   "text": "Trouble is, once you squeeze in the elevators and stairs, there's barely room for a kitchen."
+  },
+  {
+   "i": 6,
+   "t0": 21.804,
+   "t1": 22.581,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 7,
+   "t0": 22.701,
+   "t1": 25.12,
+   "text": "That rule only counts for the first thirty metres of height."
+  },
+  {
+   "i": 8,
+   "t0": 25.24,
+   "t1": 31.664,
+   "text": "So above that line, every floor reaches a little further out over the bridge, until the triangle turns into a rectangle."
+  },
+  {
+   "i": 9,
+   "t0": 31.784,
+   "t1": 35.199,
+   "text": "The top floors end up about twice the size of the bottom ones."
+  },
+  {
+   "i": 10,
+   "t0": 35.319,
+   "t1": 39.333,
+   "text": "From the street, it looks like the whole tower is twisting, but it's really just growing."
+  },
+  {
+   "i": 11,
+   "t0": 39.453,
+   "t1": 43.662,
+   "text": "But all those floors hanging out over the edge want to tip the tower toward the bridge."
+  },
+  {
+   "i": 12,
+   "t0": 43.782,
+   "t1": 44.491,
+   "text": "Easy fix."
+  },
+  {
+   "i": 13,
+   "t0": 44.611,
+   "t1": 50.921,
+   "text": "You tie every slab back to the core with tensioned steel, and lean the whole tower slightly the other way, so it settles straight."
+  },
+  {
+   "i": 14,
+   "t0": 51.041,
+   "t1": 51.986,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 15,
+   "t0": 52.106,
+   "t1": 57.103,
+   "text": "You stack box balconies up the sides like half-open drawers, so the facade looks pixelated."
+  },
+  {
+   "i": 16,
+   "t0": 57.223,
+   "t1": 61.879,
+   "text": "Then you fill the scraps under the bridge with three little triangle buildings for shops and offices."
+  },
+  {
+   "i": 17,
+   "t0": 61.999,
+   "t1": 68.303,
+   "text": "A giant chandelier hangs under the bridge, and Gus the pigeon takes it as his new perch, right before it starts spinning."
+  },
+  {
+   "i": 18,
+   "t0": 68.423,
+   "t1": 72.821,
+   "text": "For the grand finale, it opens in twenty twenty as the new gateway into downtown."
+  },
+  {
+   "i": 19,
+   "t0": 72.941,
+   "t1": 76.359,
+   "text": "And that, my friend, is how you design Vancouver House in Vancouver."
+  },
+  {
+   "i": 20,
+   "t0": 76.479,
+   "t1": 78.237,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

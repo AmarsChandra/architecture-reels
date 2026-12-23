@@ -1,0 +1,131 @@
+{
+ "duration": 80.004,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.984,
+   "text": "Your client wants a luxury hotel, but it has to sit on the foundations of an abandoned tower."
+  },
+  {
+   "i": 1,
+   "t0": 5.104,
+   "t1": 9.57,
+   "text": "So you start simple, and push the old footprint straight up, one hundred sixty metres."
+  },
+  {
+   "i": 2,
+   "t0": 9.69,
+   "t1": 10.567,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.687,
+   "t1": 13.996,
+   "text": "Rooms buried in the middle get no windows, no light and no view."
+  },
+  {
+   "i": 4,
+   "t0": 14.116,
+   "t1": 14.825,
+   "text": "Easy fix."
+  },
+  {
+   "i": 5,
+   "t0": 14.945,
+   "t1": 19.453,
+   "text": "You split it into two towers, joined at the ground and the roof, with an atrium between them."
+  },
+  {
+   "i": 6,
+   "t0": 19.573,
+   "t1": 24.209,
+   "text": "Trouble is, that atrium is a sealed canyon, and nobody inside can see the city."
+  },
+  {
+   "i": 7,
+   "t0": 24.329,
+   "t1": 29.338,
+   "text": "So you carve three huge, melting holes straight through, opening the atrium to both sides."
+  },
+  {
+   "i": 8,
+   "t0": 29.458,
+   "t1": 33.407,
+   "text": "Then you string bridges across the holes and fill them with restaurants and bars."
+  },
+  {
+   "i": 9,
+   "t0": 33.527,
+   "t1": 36.827,
+   "text": "But carving holes cuts straight through the columns holding everything up."
+  },
+  {
+   "i": 10,
+   "t0": 36.947,
+   "t1": 37.724,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 11,
+   "t0": 37.844,
+   "t1": 42.562,
+   "text": "You move the structure outside, wrapping the building in a steel exoskeleton of triangles."
+  },
+  {
+   "i": 12,
+   "t0": 42.682,
+   "t1": 47.812,
+   "text": "It takes twenty eight thousand tonnes of steel, and not a single column is left inside the rooms."
+  },
+  {
+   "i": 13,
+   "t0": 47.932,
+   "t1": 48.877,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 14,
+   "t0": 48.997,
+   "t1": 54.563,
+   "text": "Every hole bends differently, so a computer works out twelve hundred steel nodes, one for every joint."
+  },
+  {
+   "i": 15,
+   "t0": 54.683,
+   "t1": 58.28,
+   "text": "Inside, twelve glass lifts race up the atrium, six on each side."
+  },
+  {
+   "i": 16,
+   "t0": 58.4,
+   "t1": 63.521,
+   "text": "Gus the pigeon tries to race one, smacks into the glass, and loses to a lift full of tourists."
+  },
+  {
+   "i": 17,
+   "t0": 63.641,
+   "t1": 68.134,
+   "text": "For the grand finale, you drop a pool on the roof, right where the two towers join again."
+  },
+  {
+   "i": 18,
+   "t0": 68.254,
+   "t1": 73.715,
+   "text": "It opens in twenty eighteen, with seven hundred seventy rooms on somebody else's old foundations."
+  },
+  {
+   "i": 19,
+   "t0": 73.835,
+   "t1": 77.306,
+   "text": "And that, my friend, is how you design the Morpheus Hotel in Macau."
+  },
+  {
+   "i": 20,
+   "t0": 77.426,
+   "t1": 79.184,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "building": "Gateshead Millennium Bridge",
+ "city": "Newcastle-Gateshead",
+ "architect": "Wilkinson Eyre Architects with Gifford (engineers)",
+ "year": 2001,
+ "facts": [
+  {
+   "claim": "Pedestrian and cycle bridge across the River Tyne between Gateshead and Newcastle Quayside; it must still let river traffic (ships) pass",
+   "source": "https://research.ncl.ac.uk/northerninnovation/exhibits/gatesheadmillenniumbridge"
+  },
+  {
+   "claim": "Total length 126 m; main span 105 m",
+   "source": "https://structurae.net/en/structures/gateshead-millennium-bridge"
+  },
+  {
+   "claim": "Tilted open, the bridge gives about 25 m clearance for shipping, matching the clearance of the neighbouring Tyne Bridge",
+   "source": "https://sitelines.newcastle.gov.uk/SMR/10865"
+  },
+  {
+   "claim": "Arch and deck rotate together as a single structure on pivots; as the arch lowers the deck rises (the 'blinking eye')",
+   "source": "https://en.wikipedia.org/wiki/Gateshead_Millennium_Bridge"
+  },
+  {
+   "claim": "The arches rotate 40 degrees, tilting the pedestrian side upward so river traffic can pass underneath",
+   "source": "https://research.ncl.ac.uk/northerninnovation/exhibits/gatesheadmillenniumbridge"
+  },
+  {
+   "claim": "Six hydraulic rams (three on each side) tilt the whole 850,000 kg (850 tonne) bridge; each ram driven by a 55 kW electric motor",
+   "source": "https://en.wikipedia.org/wiki/Gateshead_Millennium_Bridge"
+  },
+  {
+   "claim": "A full opening takes about 4 minutes (Gateshead Council gives about 4.5 minutes)",
+   "source": "https://en.wikipedia.org/wiki/Gateshead_Millennium_Bridge"
+  },
+  {
+   "claim": "Arch and pathway counterbalance each other, keeping electricity use per tilt to a minimum; each opening costs £3.96 (April 2017), earlier quoted as £3.60",
+   "source": "https://en.wikipedia.org/wiki/Gateshead_Millennium_Bridge"
+  },
+  {
+   "claim": "Derived: £3.96 per opening = under £4 of electricity per tilt",
+   "source": "derived from the £3.96 per-opening cost (Wikipedia, April 2017)",
+   "derived": true
+  },
+  {
+   "claim": "Deck is hung from the arch by 18 suspension cables",
+   "source": "https://content.time.com/time/specials/packages/article/0,28804,1936165_1936240,00.html"
+  },
+  {
+   "claim": "Self-cleaning: each time it tilts, litter rolls to bespoke traps at each end",
+   "source": "https://www.dezeen.com/2015/12/07/a-z-advent-calendar-gateshead-millennium-bridge-wilkinson-eyre-architects/"
+  },
+  {
+   "claim": "Finished bridge built at Wallsend, carried 6 miles up the river in one piece by Asian Hercules II, Europe's largest floating crane, and lifted into place on 20 November 2000",
+   "source": "https://www.gateshead.gov.uk/article/4601/Bridge-delivery-and-opening"
+  },
+  {
+   "claim": "Top of the arch is 50 m above the River Tyne in its normal state; a parabolic arc",
+   "source": "https://www.dezeen.com/2015/12/07/a-z-advent-calendar-gateshead-millennium-bridge-wilkinson-eyre-architects/"
+  },
+  {
+   "claim": "First tilted on 28 June 2001 in front of 36,000 onlookers; opened in 2001; Guinness World Records lists it as the first tilting bridge",
+   "source": "https://www.guinnessworldrecords.com/world-records/113229-first-tilting-bridge"
+  },
+  {
+   "claim": "Pedestrian deck sits higher than the cycleway; used by pedestrians and cyclists",
+   "source": "https://en.wikipedia.org/wiki/Gateshead_Millennium_Bridge"
+  },
+  {
+   "claim": "Cost about £22 million to build",
+   "source": "https://co-curate.ncl.ac.uk/gateshead-millennium-bridge"
+  }
+ ]
+}

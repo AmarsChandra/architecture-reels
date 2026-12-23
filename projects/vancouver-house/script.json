@@ -1,0 +1,90 @@
+{
+ "slug": "vancouver-house",
+ "title": "How Vancouver House was designed",
+ "sentences": [
+  {
+   "text": "Your client wants a skyscraper on a scrap of land, squeezed between the ramps of a busy bridge.",
+   "visual": "low fast fly under the Granville Bridge deck, cars on ramps, the empty wedge of land between them"
+  },
+  {
+   "text": "So you start simple, with a normal rectangular tower that fills the whole lot.",
+   "visual": "plain rectangular box tower drops in floor by floor beside the bridge"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the box tower edge right against the bridge deck, cars rushing past"
+  },
+  {
+   "text": "The city says nothing can be built within thirty metres of the bridge.",
+   "visual": "red setback zone grows out from the bridge, label 30 m, tower edge glows red"
+  },
+  {
+   "text": "So you slice that part off, and what's left is a skinny triangle.",
+   "visual": "red zone slices the tower; the cut half falls away, a thin triangle remains"
+  },
+  {
+   "text": "Trouble is, once you squeeze in the elevators and stairs, there's barely room for a kitchen.",
+   "visual": "top-down x-ray of the triangular floor: core box fills most of it, a tiny person squeezed in a corner"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "camera whips up the side of the skinny triangle tower"
+  },
+  {
+   "text": "That rule only counts for the first thirty metres of height.",
+   "visual": "red zone becomes a 30 m tall box; a height line and label 30 m above it"
+  },
+  {
+   "text": "So above that line, every floor reaches a little further out over the bridge, until the triangle turns into a rectangle.",
+   "visual": "floor slabs above 30 m morph one by one from triangle to rectangle, growing out over the bridge"
+  },
+  {
+   "text": "The top floors end up about twice the size of the bottom ones.",
+   "visual": "top slab vs bottom slab highlighted, label 2x AREA"
+  },
+  {
+   "text": "From the street, it looks like the whole tower is twisting, but it's really just growing.",
+   "visual": "orbit low around the finished massing, the silhouette appears to twist"
+  },
+  {
+   "text": "But all those floors hanging out over the edge want to tip the tower toward the bridge.",
+   "visual": "tower tilts toward the bridge, warning marks, load arrows"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on the base and core"
+  },
+  {
+   "text": "You tie every slab back to the core with tensioned steel, and lean the whole tower slightly the other way, so it settles straight.",
+   "visual": "x-ray: core glows, red tendons tie the slabs back, tower leans away then settles upright, green check"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fast fly up the stepped east face"
+  },
+  {
+   "text": "You stack box balconies up the sides like half-open drawers, so the facade looks pixelated.",
+   "visual": "balcony boxes slide out of the facade like drawers, people step out onto them"
+  },
+  {
+   "text": "Then you fill the scraps under the bridge with three little triangle buildings for shops and offices.",
+   "visual": "three low triangular buildings pop up between the ramps, crowd walks in, label 3"
+  },
+  {
+   "text": "A giant chandelier hangs under the bridge, and Gus the pigeon takes it as his new perch, right before it starts spinning.",
+   "visual": "Gus lands on the chandelier under the deck, it spins, Gus whirls around, bubble"
+  },
+  {
+   "text": "For the grand finale, it opens in twenty twenty as the new gateway into downtown.",
+   "visual": "cars stream over the bridge past the tower, label 2020"
+  },
+  {
+   "text": "And that, my friend, is how you design Vancouver House in Vancouver.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the roof of the tower, camera orbits"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "building": "Vancouver House",
+ "city": "Vancouver",
+ "architect": "Bjarke Ingels Group (BIG) with DIALOG; developer Westbank",
+ "year": 2020,
+ "facts": [
+  {
+   "claim": "Site is made of leftover triangular slices of land where the Granville Street Bridge forks into ramps at its north end",
+   "source": "https://www.structuremag.org/article/vancouver-house/"
+  },
+  {
+   "claim": "The city required a 30 m setback from the bridge",
+   "source": "https://world-architects.com/de/architecture-news/number/from-triangle-to-rectangle"
+  },
+  {
+   "claim": "The 30 m bridge setback applied only up to a height of 30 m; above that the building could expand outwards",
+   "source": "https://archello.com/it/news/bigs-iconic-vancouver-skyscraper-twists-and-turns-around-the-regulations"
+  },
+  {
+   "claim": "The setback left only a small triangular floor plate at the base; after elevators and stairs there was little usable area left",
+   "source": "https://issuu.com/iqbusinessmedia/docs/ca_20nov_2020_20de/s/11249211"
+  },
+  {
+   "claim": "Above the triangular base the floors corbel out from the triangle's hypotenuse until the plan becomes a rectangle, doubling the floor area of the upper levels",
+   "source": "https://www.architecturalrecord.com/articles/15095-vancouver-house-by-bjarke-ingels-group"
+  },
+  {
+   "claim": "Ingels: the building is not twisting but expanding from a triangle to a rectangle, which creates the illusion of a twist",
+   "source": "https://www.structuremag.org/article/vancouver-house/"
+  },
+  {
+   "claim": "Wide upper floors transfer their loads back to the columns and an offset concrete core; post-tensioning counters the lean and the floors' tendency to twist",
+   "source": "https://www.post-tensioning.org/Portals/13/Files/PDFs/Publications/Reprints/2020_December/PJ2020_V16_N2_Vancouver_House.pdf"
+  },
+  {
+   "claim": "Tower was deliberately built slightly out of plumb (cambered) so it settles upright as the concrete creeps",
+   "source": "https://glotmansimpson.com/project/vancouver-house/"
+  },
+  {
+   "claim": "East and west facades carry box-shaped anodised aluminium balconies, a 'drawer-like' honeycomb/pixelated texture",
+   "source": "https://www.dezeen.com/2022/11/14/vancouver-house-skyscraper-big-canada/"
+  },
+  {
+   "claim": "Three (3) smaller triangular buildings for shops, work and leisure sit around and under the bridge, with public space under the deck",
+   "source": "https://dialogdesign.ca/projects/vancouver-house"
+  },
+  {
+   "claim": "Rodney Graham's Spinning Chandelier hangs from the underside of the Granville Bridge as the project's public art; unveiled in 2019",
+   "source": "https://dailyhive.com/vancouver/spinning-chandelier-vancouver-house-public-art"
+  },
+  {
+   "claim": "Completed in spring 2020",
+   "source": "https://westbankcorp.com/work/vancouver-house"
+  },
+  {
+   "claim": "Described as a landmark at Vancouver's gateway, beside the Granville Bridge entry to downtown",
+   "source": "https://archello.com/project/vancouver-house"
+  },
+  {
+   "claim": "Derived: upper floors about twice (2x) the area of the base floors, from the 'doubling the floor area' description",
+   "source": "derived from Architectural Record's 'doubling the floor area of the upper levels'",
+   "derived": true
+  }
+ ]
+}

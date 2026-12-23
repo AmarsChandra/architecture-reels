@@ -1,0 +1,90 @@
+{
+ "slug": "the-sphere",
+ "title": "How the Sphere in Las Vegas was designed",
+ "sentences": [
+  {
+   "text": "Your boss wants a concert hall where the crowd forgets it's even in a building.",
+   "visual": "night-ish Strip, crowd streams toward empty lot, camera skims fast past people and cars"
+  },
+  {
+   "text": "So you start with a normal arena: a box, a stage, and one flat screen.",
+   "visual": "box arena rises from the lot; cutaway shows stage and flat screen"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push from back row toward tiny screen"
+  },
+  {
+   "text": "From the back row, that screen looks about as big as your phone.",
+   "visual": "back-row person, phone-sized screen, bubble 'Huh?'"
+  },
+  {
+   "text": "So you curve the screen up, over and behind the crowd, until the whole room is a ball.",
+   "visual": "box melts away, dome screen panels tile in rings over the seats"
+  },
+  {
+   "text": "Now the picture covers one hundred sixty thousand square feet, sixteen thousand pixels across.",
+   "visual": "inside dome, animated imagery on screen, labels 160,000 ft\u00b2 and 16K"
+  },
+  {
+   "text": "Trouble is, in a room made of screen, there's nowhere left to hang the speakers.",
+   "visual": "speaker boxes dangle in front of screen, red !"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "screen goes see-through"
+  },
+  {
+   "text": "You make the screen see-through to sound, and hide one hundred sixty seven thousand speaker drivers behind it.",
+   "visual": "x-ray: grid of speaker dots behind screen pulsing, label 167,000"
+  },
+  {
+   "text": "They steer sound like flashlights, aimed at as few as six seats at a time.",
+   "visual": "sound beam cone sweeps across seats, lights up a group of six"
+  },
+  {
+   "text": "But with normal seating, half the crowd would be staring at the floor.",
+   "visual": "flat seating, people facing forward, picture overhead unseen"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "seating tilts"
+  },
+  {
+   "text": "You tilt the bowl super steep, so all seventeen thousand six hundred seats lean back into the picture.",
+   "visual": "steep bowl rises tier by tier, crowd fills, label 17,600"
+  },
+  {
+   "text": "Ten thousand of them even rumble with the show, which Gus the pigeon discovers the hard way.",
+   "visual": "Gus lands on a seat, seat shakes, Gus launched into the air, bubble"
+  },
+  {
+   "text": "Trouble is, a roof this wide wants to sag in the middle.",
+   "visual": "dome roof trusses sag, warning"
+  },
+  {
+   "text": "So a crane lifts a one hundred seventy ton steel ring to the top, and the whole frame leans on it.",
+   "visual": "crane hoists ring to apex, trusses spring up, label 170 t"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly around plain grey dome"
+  },
+  {
+   "text": "Outside, a separate steel skeleton holds one point two million LED pucks.",
+   "visual": "triangle diagrid grows around dome with gap, pucks light up in rings, label 1.2 million"
+  },
+  {
+   "text": "For the grand finale, you switch them on, and a three hundred sixty six foot eyeball stares down the Las Vegas Strip.",
+   "visual": "night: exosphere becomes eyeball that looks around, cars on Strip"
+  },
+  {
+   "text": "And that, my friend, is how you design the Sphere in Las Vegas.",
+   "visual": "night hero orbit, title label SPHERE"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on top of the dome"
+  }
+ ]
+}

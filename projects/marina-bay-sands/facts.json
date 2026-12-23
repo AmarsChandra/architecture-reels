@@ -1,0 +1,73 @@
+{
+ "building": "Marina Bay Sands",
+ "city": "Singapore",
+ "architect": "Moshe Safdie (engineer: Arup)",
+ "year": 2010,
+ "facts": [
+  {
+   "claim": "Site is reclaimed land: sand infill over deep soft marine clay, which made excavation and foundations difficult",
+   "source": "https://www.structuremag.org/wp-content/uploads/2014/08/F-MarinaBaySands-Aug111.pdf"
+  },
+  {
+   "claim": "Three 55-storey hotel towers (3 towers, 55 storeys each); a single mass on such a prominent bay site would have been monolithic and wall-like",
+   "source": "https://global.ctbuh.org/resources/papers/download/26-case-study-marina-bay-sands-singapore.pdf"
+  },
+  {
+   "claim": "The voids between the three towers frame views to downtown Singapore and let sunlight and views pass through",
+   "source": "https://www.architectmagazine.com/?p=120880"
+  },
+  {
+   "claim": "Each tower stands on two legs; the inclined leg leans inward by up to 26 degrees to open a vast atrium at ground level",
+   "source": "https://illustrarch.com/articles/74103-marina-bay-sands.html"
+  },
+  {
+   "claim": "During construction temporary steel legs/struts crisscrossed the atrium to hold the leaning legs; they were removed once large trusses linking the two legs were installed at the 23rd floor (level 23)",
+   "source": "https://www.architectmagazine.com/?p=120880"
+  },
+  {
+   "claim": "The base slab is post-tensioned to resist the horizontal thrust of the inclined legs",
+   "source": "https://www.structuremag.org/wp-content/uploads/2014/08/F-MarinaBaySands-Aug111.pdf"
+  },
+  {
+   "claim": "Sands SkyPark is about 340 m long, about 200 m above ground, carrying roughly 7,000 tonnes of steel",
+   "source": "https://global.ctbuh.org/resources/papers/download/26-case-study-marina-bay-sands-singapore.pdf"
+  },
+  {
+   "claim": "SkyPark steel hull prefabricated in 14 sections and hoisted up the towers with hydraulic strand jacks on temporary frames",
+   "source": "https://wireropeexchange.com/taking-parks-to-new-heights-the-singapore-skypark/"
+  },
+  {
+   "claim": "SkyPark cantilevers about 67 m (66.5 m per Dezeen) beyond the north tower; described by Arup as the world's longest public cantilever",
+   "source": "https://www.dezeen.com/2024/02/08/skyscrapers-cantilevers-roundups/"
+  },
+  {
+   "claim": "Large tuned mass dampers in the belly of the SkyPark act like shock absorbers against wind and footfall vibration",
+   "source": "https://www.arup.com/projects/marina-bay-sands-integrated-resort/"
+  },
+  {
+   "claim": "SkyPark connects the towers while allowing the natural and individual movement of each tower",
+   "source": "https://www.arup.com/projects/marina-bay-sands-integrated-resort/"
+  },
+  {
+   "claim": "Infinity pool is 150 m long (official site), split into 3 pool shells over 4 movement joints with up to 500 mm total range of motion",
+   "source": "https://www.marinabaysands.com/sands-skypark/infinity-pool.html"
+  },
+  {
+   "claim": "Custom jack legs at more than 500 points under the pool allow re-levelling as each tower settles at a different rate; keeps the infinity edge level to within 4 mm (four millimetres)",
+   "source": "https://www.engineering.com/marina-bay-sands-unique-design-an-engineering-marvel/"
+  },
+  {
+   "claim": "ArtScience Museum's lotus-like dish roof collects rainwater and drains it through an oculus as a 35 m waterfall into a reflecting pool; the water is recycled for the building",
+   "source": "https://www.marinabaysands.com/guides/around-mbs/marina-bay-sands-architecture.html"
+  },
+  {
+   "claim": "Officially opened 23 June 2010",
+   "source": "https://www.marinabaysands.com/sands-skypark/infinity-pool.html"
+  },
+  {
+   "claim": "Derived comparison: the 340 m SkyPark is longer than the Eiffel Tower is tall (about 330 m)",
+   "source": "derived from 340 m SkyPark length and the Eiffel Tower's ~330 m height",
+   "derived": true
+  }
+ ]
+}

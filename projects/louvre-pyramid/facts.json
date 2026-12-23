@@ -1,0 +1,77 @@
+{
+ "building": "Louvre Pyramid",
+ "city": "Paris",
+ "architect": "I. M. Pei (structure: Rice Francis Ritchie / RFR)",
+ "year": 1989,
+ "facts": [
+  {
+   "claim": "Before the Grand Louvre, the U-shaped palace had small entrances, a different entrance for each wing, and a layout so confusing visitors struggled to find the way in or out; by the 1980s the entrances could not handle the crowds",
+   "source": "https://www.parisinsidersguide.com/louvre-pyramid.html"
+  },
+  {
+   "claim": "The Ministry of Finance occupied the Richelieu wing; in September 1981 Mitterrand announced moving it out and dedicating the whole palace to the museum (Grand Louvre plan)",
+   "source": "https://www.wikipedia.org/wiki/Grand_Louvre"
+  },
+  {
+   "claim": "Pei's solution: dig out the central courtyard (Cour Napoleon) for a large underground hall (Hall Napoleon) linking the museum's three wings, with a glass pyramid above as the new single entrance bringing light down",
+   "source": "https://www.louvre.fr/en/explore/the-palace/a-pyramid-for-a-symbol"
+  },
+  {
+   "claim": "Pei wanted the pyramid's glass sides absolutely transparent so the palace's historic facades could be admired from inside and outside the pyramid",
+   "source": "https://louvre.fr/en/explore/visitor-trails/the-louvre-s-masterpieces/a-transparent-controversy"
+  },
+  {
+   "claim": "Height about 21.6 m (21.64 m), base about 35 m (35.42 m) per side",
+   "source": "https://structurae.net/structures/louvre-pyramid"
+  },
+  {
+   "claim": "673 glass panes: 603 rhombus (diamond) shaped and 70 triangular",
+   "source": "https://www.euronews.com/2023/08/10/culture-re-view-is-the-louvres-famous-pyramid-a-symbol-of-the-occult"
+  },
+  {
+   "claim": "Debunked myth: the pyramid does NOT have 666 panes; the number appeared in an early brochure and was popularised by The Da Vinci Code (2003); the Louvre gives 673",
+   "source": "https://www.euronews.com/2023/08/10/culture-re-view-is-the-louvres-famous-pyramid-a-symbol-of-the-occult"
+  },
+  {
+   "claim": "Saint-Gobain developed an ultra-clear laminated glass with the iron oxides removed (no green tint); perfecting it took about two years and a custom furnace",
+   "source": "https://theconstructor.org/architecture/louvre-gigantic-glass-pyramid/81743/"
+  },
+  {
+   "claim": "The glass is carried by a lattice of slender steel struts pretensioned by thin rods and cables (engineers RFR / Peter Rice); steel structure weighs 95 tonnes, glazed aluminium frame 105 tonnes",
+   "source": "https://www.studiomatrx.org/architecture-canon/louvre-pyramid"
+  },
+  {
+   "claim": "Weight split confirmed: 95-tonne steel structure, 105-tonne aluminium frame",
+   "source": "https://boutique.louvre.fr/en/products/400748-the-louvre-pyramid/"
+  },
+  {
+   "claim": "Public controversy: up to 90 per cent of Parisians were said to be against the project at one point; critics called it an eyesore and a 'gadget'",
+   "source": "https://www.scmp.com/news/world/europe/article/2090450/life-pei-creator-famous-louvre-pyramid-paris-was-savaged-then"
+  },
+  {
+   "claim": "Inaugurated by President Francois Mitterrand on 4 March 1989",
+   "source": "https://www.thejakartapost.com/life/2019/03/29/from-outrage-to-icon-paris-marks-30-years-of-louvres-pyramid"
+  },
+  {
+   "claim": "Surrounded by three smaller pyramids that bring light into the entrances of the three wings, and by fountains with large flat triangular basins whose shapes echo the pyramid",
+   "source": "https://aviewoncities.com/paris/louvre-pyramid"
+  },
+  {
+   "claim": "The Inverted Pyramid is a skylight in the underground Carrousel du Louvre, pointing down, guiding visitors toward the museum entrance; its tip hangs 1.4 m above the floor",
+   "source": "https://en.wikipedia.org/wiki/Louvre_Inverted_Pyramid"
+  },
+  {
+   "claim": "The pyramid entrance was originally designed for 4.5 million visitors per year (4500000)",
+   "source": "https://presse.louvre.fr/?p=4462"
+  },
+  {
+   "claim": "The Louvre welcomed 8.7 million visitors in 2024 (8700000), almost double the design figure",
+   "source": "https://presse.louvre.fr/8-7-million-visitors-to-the-louvre-in-2024"
+  },
+  {
+   "claim": "Derived: 8.7 million / 4.5 million = about 1.9x, i.e. almost double",
+   "source": "derived from the two figures above",
+   "derived": true
+  }
+ ]
+}

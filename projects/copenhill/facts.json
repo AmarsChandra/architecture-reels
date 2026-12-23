@@ -1,0 +1,64 @@
+{
+ "building": "CopenHill (Amager Bakke)",
+ "city": "Copenhagen",
+ "architect": "BIG (Bjarke Ingels Group)",
+ "year": 2019,
+ "facts": [
+  {
+   "claim": "Problem: a waste-to-energy plant is usually a closed box nobody visits. Solution: BIG made it a public 'hedonistic sustainability' destination topped with a ski slope, hiking trail and climbing wall",
+   "source": "https://www.architectmagazine.com/project-gallery/copenhill_o/"
+  },
+  {
+   "claim": "Replaces the adjacent 50-year-old waste-to-energy plant; operated by Amager Ressourcecenter (ARC); sits on an industrial waterfront in Copenhagen",
+   "source": "https://www.architectmagazine.com/project-gallery/copenhill_o/"
+  },
+  {
+   "claim": "Problem: how to shape a hill. Solution: the plant's machinery is placed in order of height, and that ordering of the internal volumes creates the sloping roof",
+   "source": "https://world-architects.com/en/projects/view/copenhill"
+  },
+  {
+   "claim": "Roof/park rises to 85 m at its peak (85)",
+   "source": "https://www.thisiscolossal.com/2020/02/copenhill-snow-free-ski-center/"
+  },
+  {
+   "claim": "Ski slope about 450 m long (450), surface is Neveplast, a synthetic bristle mat in five shades of green, skiable year-round without snow",
+   "source": "https://blooloop.com/news/swedice-copenhill-copenhagen/"
+  },
+  {
+   "claim": "Ski slope opened to the public on 4 October 2019",
+   "source": "https://www.afar.com/magazine/bjarke-ingels-groups-copenhill-power-plant-topped-with-a-ski-slope-is-now-open"
+  },
+  {
+   "claim": "Problem: getting skiers back up. Solution: lifts (one platter lift plus magic carpets) and a glass elevator with views into the 24-hour waste incineration process",
+   "source": "https://www.freeride.com/ski-resorts/copenhill/ ; https://www.lonelyplanet.com/articles/copenhagen-ski-slope-power-plant"
+  },
+  {
+   "claim": "490 m tree-lined hiking and running trail (490) in a rooftop park designed with Danish landscape architects SLA, running along both sides of the ski track",
+   "source": "https://www.ferrovial.com/blog/en/2024/02/skiing-on-a-waste-plant-copenhills/"
+  },
+  {
+   "claim": "85 m climbing wall (85) on the longest vertical facade, the tallest artificial climbing wall in the world, built by Walltopia; the facade bricks and openings act as holds and obstacles",
+   "source": "https://www.designboom.com/architecture/world-tallest-walltopia-climbing-wall-big-copenhill-copenhagen-07-06-2020/"
+  },
+  {
+   "claim": "Facade of aluminium boxes 1.2 m tall and 3.3 m wide (digits 12, 33) stacked and overlapping like giant bricks; glazing between the bricks brings daylight into the plant's interior",
+   "source": "https://www.speira.com/publications/case-studies/case-study-amager-bakke/"
+  },
+  {
+   "claim": "Steam-ring chimney: in 2015 BIG ran a Kickstarter for a prototype chimney that would puff one steam ring for each ton of CO2 emitted (rings about 25 m across); it was a proposal, not part of the opened building",
+   "source": "https://www.dezeen.com/2015/08/17/big-bjarke-ingels-launches-kickstarter-campaign-crowdfunding-smoke-ring-blowing-chimney-amager-bakke-energy-plant-copenhagen/"
+  },
+  {
+   "claim": "Chimney about 124 m tall at the peak of the sloping roof (124)",
+   "source": "https://www.dezeen.com/2015/08/17/big-bjarke-ingels-launches-kickstarter-campaign-crowdfunding-smoke-ring-blowing-chimney-amager-bakke-energy-plant-copenhagen/"
+  },
+  {
+   "claim": "Converts 440,000 tons of waste a year (440000) into electricity and district heating for 150,000 homes (150000)",
+   "source": "https://world-architects.com/en/projects/view/copenhill"
+  },
+  {
+   "claim": "Each tonne of waste yields 2.7 MWh of district heating and 0.8 MWh of electricity",
+   "source": "https://ramboll.com/amager-bakke"
+  }
+ ]
+}

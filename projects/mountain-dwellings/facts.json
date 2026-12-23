@@ -1,0 +1,21 @@
+{
+ "building": "Mountain Dwellings (Bjerget)",
+ "city": "Copenhagen (Ørestad)",
+ "architect": "BIG (Bjarke Ingels Group), with JDS",
+ "year": 2008,
+ "facts": [
+  {"claim": "The brief/program was two-thirds parking (2/3) and one-third living (1/3): twice as much parking as housing", "source": "https://arch2o.com/?p=276677"},
+  {"claim": "The bottom two thirds of the building volume is a garage, on top of which 80 terrace apartments sit", "source": "https://www.miele.com/en/project-business/5025.htm"},
+  {"claim": "80 apartments on a sloping hillside above a multi-storey car park with room for 480 cars", "source": "https://www.dezeen.com/?p=9663"},
+  {"claim": "Instead of a parking block next to a housing block, the parking and the apartments are terraced into one artificial hillside; the garage slopes up underneath the homes", "source": "https://archidose.blogspot.com/2008/10/mountain-dwellings.html"},
+  {"claim": "80 dwellings spread over a 10-storey building", "source": "https://worldarchitecture.org/architecture-projects/phhm/mtn-project-pages.html"},
+  {"claim": "Each apartment has a roof garden: a terrace and a garden on the roof of the apartment below, with planter railings along the edge that block views into the neighbours below", "source": "https://www.world-architects.com/fr/architecture-news/reviews/mountain-dwellings"},
+  {"claim": "A watering system collects rainwater in a cistern and automatically waters the roof gardens in dry periods", "source": "https://en.wikipedia.org/wiki/Mountain_Dwellings"},
+  {"claim": "Garage ceiling is as high as 16 m in places, a cathedral-like space", "source": "https://en.wikipedia.org/wiki/Mountain_Dwellings"},
+  {"claim": "Garage ceilings painted in a colour scheme (after Verner Panton) running from green for the earth through yellow, orange, hot pink, purple to bright blue for the sky; colours help residents find their way", "source": "https://en.wikipedia.org/wiki/Mountain_Dwellings"},
+  {"claim": "A Swiss-made, ski-lift-style inclined elevator runs along the garage's inner walls up to the residential hallways", "source": "https://www.e-architect.com/copenhagen/vm-mountain-dwellings"},
+  {"claim": "North and west facades of the garage are perforated aluminium plates that let air and light in; the holes form a huge photorealistic image of Mount Everest / Himalayan peaks", "source": "https://www.e-architect.com/copenhagen/vm-mountain-dwellings"},
+  {"claim": "Completed 2008; won the 2008 World Architecture Festival award for Best Residential Building", "source": "https://www.dezeen.com/?p=9663"},
+  {"claim": "Derived: 480 parking spaces / 80 apartments = 6 spaces per apartment (some spaces also serve the neighbouring VM Houses)", "source": "derived from 480 spaces and 80 apartments (Dezeen); Archilovers notes the spaces also serve the VM Houses", "derived": true}
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "building": "Turning Torso",
+ "city": "Malmö",
+ "architect": "Santiago Calatrava",
+ "year": 2005,
+ "facts": [
+  {
+   "claim": "Inspired by Calatrava's marble sculpture 'Twisting Torso', based on a twisting human body; HSB Malmö MD Johnny Örbäck saw it in a 1999 brochure and asked Calatrava for a residential tower",
+   "source": "https://hsb.se/malmo/om-boende/hyreslagenhet/turning-torso--malmos-landmarke/in-english"
+  },
+  {
+   "claim": "Client: HSB Malmö (housing cooperative)",
+   "source": "https://structurae.net/en/structures/turning-torso"
+  },
+  {
+   "claim": "190 m tall, 54 storeys, 147 apartments",
+   "source": "https://www.skyscrapercenter.com/malmo/turning-torso/1979"
+  },
+  {
+   "claim": "Nine pentagonal cube-like segments of five storeys each",
+   "source": "https://www.designingbuildings.co.uk/wiki/Turning_Torso"
+  },
+  {
+   "claim": "Top segment twisted 90 degrees clockwise relative to the ground floor (about 1.6 degrees per floor)",
+   "source": "https://www.designingbuildings.co.uk/wiki/Turning_Torso"
+  },
+  {
+   "claim": "Main load-bearing element is a circular reinforced concrete core at the rotation centre; inner diameter 10.6 m, walls 2.5 m thick at the base tapering to 0.4 m at the top",
+   "source": "https://www.archiweb.cz/en/b/turning-torso"
+  },
+  {
+   "claim": "Floors are cantilevered conical slabs carrying loads to the core",
+   "source": "https://www.designingbuildings.co.uk/wiki/Turning_Torso"
+  },
+  {
+   "claim": "Wind analysis showed the top could move up to 3 ft in the most severe storm; ground-anchored pins and the steel structure reduced it to under 1 foot (max ~30 cm)",
+   "source": "https://openlab.citytech.cuny.edu/abstractions/?p=763"
+  },
+  {
+   "claim": "External steel exoskeleton (spine) on the outside, rotating with the tower, stiffens the core",
+   "source": "https://openlab.citytech.cuny.edu/abstractions/?p=763"
+  },
+  {
+   "claim": "Foundation: cylindrical box 30 m diameter and 15 m deep, 7 m slab resting on limestone bedrock",
+   "source": "https://www.archiweb.cz/en/b/turning-torso"
+  },
+  {
+   "claim": "Guinness: first twisted skyscraper; opened 27 August 2005, construction started 2001",
+   "source": "https://www.guinnessworldrecords.com/world-records/109082-first-twisted-skyscraper"
+  },
+  {
+   "claim": "Cost rose from a budgeted 800 million kronor to about 1.8 billion kronor",
+   "source": "https://www.svt.se/nyheter/inrikes/turning-torso-ett-dyrbart-konstverk-i-stal-och-betong"
+  },
+  {
+   "claim": "Derived: 90 degrees spread over 9 cubes = 10 degrees of turn per cube",
+   "source": "derived from the 90 degree twist and 9 segments",
+   "derived": true
+  }
+ ]
+}

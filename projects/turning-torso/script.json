@@ -1,0 +1,94 @@
+{
+ "slug": "turning-torso",
+ "title": "How Turning Torso was designed",
+ "sentences": [
+  {
+   "text": "Your client saw a marble sculpture of a twisting body, and wants you to turn it into a skyscraper.",
+   "visual": "marble twisting sculpture on plinth spins, client points at it, waterfront Malmö"
+  },
+  {
+   "text": "So you start simple, with nine boxy cubes stacked straight up, one hundred and ninety metres tall.",
+   "visual": "nine cubes drop in one by one, height label 190 m"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the plain stack"
+  },
+  {
+   "text": "It looks exactly like every other tower on the waterfront.",
+   "visual": "identical boring towers pop up around it, bubble 'Yawn'"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "cubes hover apart"
+  },
+  {
+   "text": "You rotate every floor a little, until the top cube is turned ninety degrees from the bottom one.",
+   "visual": "cubes rotate progressively, 90° label"
+  },
+  {
+   "text": "Trouble is, now the floors don't line up, so straight columns have nowhere to go.",
+   "visual": "x-ray red columns poke out of the floors, warning"
+  },
+  {
+   "text": "So you skip the columns and run one giant concrete tube up the middle, like a spine.",
+   "visual": "core cylinder grows inside the translucent tower"
+  },
+  {
+   "text": "Every floor hangs off that tube, like branches off a tree trunk.",
+   "visual": "floor slabs fan out from the core one by one"
+  },
+  {
+   "text": "But the tower stands right by the sea, and the wind there is brutal.",
+   "visual": "wind streaks blow across, waves, trees bend"
+  },
+  {
+   "text": "Early tests showed the top could swing about three feet in a big storm.",
+   "visual": "tower sways, 3 ft label at top"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on the base"
+  },
+  {
+   "text": "You wrap a steel exoskeleton around the outside, twisting with the tower, and pin it deep into the ground.",
+   "visual": "steel spine members grow up one side, pins drive into ground"
+  },
+  {
+   "text": "Now the top moves less than a foot, even in the worst storm.",
+   "visual": "sway shrinks, green check"
+  },
+  {
+   "text": "But all that weight has to go somewhere.",
+   "visual": "camera dives toward the ground, cracks"
+  },
+  {
+   "text": "So the whole thing sits on a concrete can fifteen metres deep, resting on solid limestone.",
+   "visual": "cut-away ground: cylinder foundation on limestone, 15 m label"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly up past balconies"
+  },
+  {
+   "text": "You fill it with fifty four floors and one hundred and forty seven homes, every one with a view of the sea.",
+   "visual": "windows light up, people on balconies, 147 counter"
+  },
+  {
+   "text": "Gus the pigeon follows the twist all the way to the top, and lands completely dizzy.",
+   "visual": "Gus spirals up the tower, lands, dizzy bubble"
+  },
+  {
+   "text": "For the grand finale, it opens in two thousand five as the first twisting skyscraper in the world.",
+   "visual": "orbit, label 'WORLD FIRST'"
+  },
+  {
+   "text": "And that, my friend, is how you design Turning Torso in Malmö.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on top of the tower"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "building": "One Vanderbilt",
+ "city": "New York",
+ "architect": "Kohn Pedersen Fox (KPF); developer SL Green; SUMMIT interiors by Snøhetta",
+ "year": 2020,
+ "facts": [
+  {
+   "claim": "Site is the block bounded by Madison and Vanderbilt Avenues and 42nd/43rd Streets, directly west of Grand Central Terminal; the tower sits directly above a web of railroad tunnels",
+   "source": "https://aecom.com/blog/?p=5685"
+  },
+  {
+   "claim": "Under existing zoning (no special permits) the site was limited to 15.0 FAR; the new Grand Central Public Realm Improvement Bonus allowed up to 30.0 FAR in exchange for transit and public-space improvements",
+   "source": "https://www.nyc.gov/assets/planning/download/pdf/applicants/env-review/vanderbilt/00_feis.pdf"
+  },
+  {
+   "claim": "Derived: base zoning (15.0 FAR) is half of the approved 30.0 FAR, i.e. the bonus doubled the allowed size",
+   "source": "derived from the 15.0 and 30.0 FAR figures in the FEIS",
+   "derived": true
+  },
+  {
+   "claim": "SL Green agreed to fund about $220 million (220 million dollars) of transit improvements at Grand Central",
+   "source": "https://www.nyc.gov/office-of-the-mayor/news/827-16/mayor-de-blasio-sl-green-local-officials-break-ground-new-office-tower-220-million-in"
+  },
+  {
+   "claim": "Improvements: new staircases and exits on the 4/5/6 (Lexington Avenue line) platforms, removal of column encasements, a reconfigured mezzanine with 37% more circulation space; about two-thirds of the money went to the Lexington line; opened Dec 10, 2020",
+   "source": "https://www.metro-magazine.com/news/stantec-designed-nyc-transit-improvements-open-for-public-use"
+  },
+  {
+   "claim": "A 14,000 sq ft pedestrian plaza on Vanderbilt Avenue between Grand Central and One Vanderbilt, plus a 4,000 sq ft ground-floor waiting area for rail passengers",
+   "source": "https://www.amny.com/news/grand-central-terminal-rezoning-clears-major-hurdle-skyscraper-developer-agrees-to-invest-in-infras-1.10388743"
+  },
+  {
+   "claim": "A series of angled cuts at the base reveals the Vanderbilt corner of Grand Central's cornice, a view blocked for nearly 100 years (about a hundred years)",
+   "source": "https://www.kpf.com/project/one-vanderbilt"
+  },
+  {
+   "claim": "The tower is composed of four interlocking, tapering volumes that spiral toward the sky, in proportion with the nearby Chrysler and Empire State Buildings; its cut-away form and steep taper give a net increase in sky exposure at street level",
+   "source": "https://www.kpf.com/project/urban-impact-analysis"
+  },
+  {
+   "claim": "The lit structural tracery of the crown reinterprets the diagonals of the Chrysler Building",
+   "source": "https://www.kpf.com/project/one-vanderbilt"
+  },
+  {
+   "claim": "Height to spire 1,401 ft (427 m); roof 1,301 ft (397 m)",
+   "source": "https://archello.com/news/one-vanderbilt-reaches-its-1401-foot-peak"
+  },
+  {
+   "claim": "Facade of tall vision glass with ventilated spandrel panels clad in terracotta tiles (Boston Valley Terra Cotta); pearl-toned 'scoop' tiles echo Guastavino's terracotta tile vaults at Grand Central",
+   "source": "https://www.permasteelisagroup.com/project/one-vanderbilt/"
+  },
+  {
+   "claim": "The mat foundation was poured continuously over 19 hours (8,438 tons of concrete), the largest continuous pour in Manhattan's history, February 2017",
+   "source": "https://aecom.com/press-releases/aecom-tishman-delivers-ahead-of-schedule-and-under-budget-completion-of-one-vanderbilt/"
+  },
+  {
+   "claim": "SUMMIT One Vanderbilt observation deck: mirrors throughout the rooms multiply the skyline; 'Levitation' glass ledges cantilever off the building 1,063 ft (1063 ft, 324 m) above Madison Avenue",
+   "source": "https://summitov.com/edge-of-the-sky/"
+  },
+  {
+   "claim": "Each Levitation glass box is about 5.3 m high, 3.7 m wide and 1.55 m deep",
+   "source": "https://glassonweb.com/article/structural-glass-assembly-with-novel-mortise-and-tenon-joint"
+  },
+  {
+   "claim": "Opened in September 2020 as the tallest office tower in Midtown Manhattan",
+   "source": "https://www.kpf.com/news/one-vanderbilt-opens-in-midtown"
+  }
+ ]
+}

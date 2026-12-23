@@ -1,0 +1,90 @@
+{
+ "slug": "atlantis-the-royal",
+ "title": "How Atlantis The Royal was designed",
+ "sentences": [
+  {
+   "text": "Your client wants a hotel plus homes on a palm-shaped island in Dubai, and every room needs a view.",
+   "visual": "fast low fly along the Palm fronds, boats, villas, crescent; people on beach"
+  },
+  {
+   "text": "So you start simple, with one long flat slab stretching half a kilometre along the beach.",
+   "visual": "long flat slab rises along the crescent, length label 500 m"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on slab, Gus perched on the roof edge gets blown off"
+  },
+  {
+   "text": "A wall that size catches the sea wind like a giant sail.",
+   "visual": "wind streaks hit slab face, slab wobbles, sail bubble"
+  },
+  {
+   "text": "So you chop it into blocks, and stack them like a toy tower that's been knocked slightly crooked.",
+   "visual": "slab splits into blocks, blocks shift and rotate into offset jenga stack"
+  },
+  {
+   "text": "Every offset breaks up the wind, and the gaps let you see straight through the building to the sea.",
+   "visual": "wind streaks split around blocks; camera looks through the gaps to the sea"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "blocks hover apart in the middle"
+  },
+  {
+   "text": "You split the stack into two towers, one for the hotel and one for the homes.",
+   "visual": "stack separates into two towers, labels HOTEL / HOMES"
+  },
+  {
+   "text": "Trouble is, that leaves a giant hole right in the middle of your building.",
+   "visual": "camera flies through the gap between towers, red outline of hole"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on podium roof"
+  },
+  {
+   "text": "You build a steel bridge down on the podium, then jack the whole thing up into the sky.",
+   "visual": "steel bridge truss on podium, cables, lifts up between towers"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly along the bridge top"
+  },
+  {
+   "text": "On the twenty second floor, you run a ninety metre infinity pool right across that bridge.",
+   "visual": "pool fills along bridge, swimmers, label 90 m"
+  },
+  {
+   "text": "Gus the pigeon tries a cannonball into the sky pool, and gets escorted out by a lifeguard.",
+   "visual": "Gus dives into pool, splash, lifeguard with bubble"
+  },
+  {
+   "text": "But a building this long normally needs expansion joints, gaps that let it stretch in the heat.",
+   "visual": "heat shimmer, tower stretches, red joint cuts appear through blocks"
+  },
+  {
+   "text": "Those gaps would slice through the rooms, so the engineers make the whole frame move as one piece.",
+   "visual": "x-ray: joints close up, continuous red frame glows through all blocks"
+  },
+  {
+   "text": "And salty sea air eats everything, so you pick materials that won't corrode.",
+   "visual": "spray particles from sea hit facade, shield label"
+  },
+  {
+   "text": "For the grand finale, you carve terraces into the block tops, and give forty four suites a private pool.",
+   "visual": "terraces with trees pop on block tops, 44 small blue pools pop in, counter"
+  },
+  {
+   "text": "The finished tower stands one hundred and seventy eight metres tall, on the outer crescent of the Palm.",
+   "visual": "pull back to Palm island, height bar 178 m"
+  },
+  {
+   "text": "And that, my friend, is how you design Atlantis The Royal in Dubai.",
+   "visual": "golden hour hero orbit, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on sky bridge railing"
+  }
+ ]
+}

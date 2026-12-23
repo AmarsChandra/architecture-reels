@@ -1,0 +1,57 @@
+{
+ "building": "Sphere",
+ "city": "Las Vegas",
+ "architect": "Populous (architect); Severud Associates (structure); Arup (acoustics and AV)",
+ "year": 2023,
+ "facts": [
+  {
+   "claim": "Sphere is 366 feet (112 m) tall and 516 feet (157 m) wide; described as the world's largest spherical structure",
+   "source": "https://www.equipmentworld.com/business/article/15543248/msg-sphere-in-las-vegas-sets-world-record"
+  },
+  {
+   "claim": "The Exosphere is about 580,000 square feet of programmable LED, made of about 1.2 million (1,200,000) LED pucks spaced 8 inches apart, each with 48 diodes",
+   "source": "https://news.pollstar.com/2023/07/21/all-of-the-fully-programmable-lights-how-the-sphere-is-lighting-up-the-strip/"
+  },
+  {
+   "claim": "The LED exterior is attached to a steel diagrid that stands as a completely independent structure from the main building (geodesic grid of interlocking triangles)",
+   "source": "https://populous.com/project/sphere"
+  },
+  {
+   "claim": "First exterior light show on July 4, 2023 included an eyeball, a pumpkin and other displays",
+   "source": "https://www.designboom.com/architecture/gigantic-led-sphere-las-vegas-skyline-07-06-2023/"
+  },
+  {
+   "claim": "Interior LED screen of about 160,000 square feet wraps up, over and around the audience at 16K resolution (16,000 x 16,000 pixels)",
+   "source": "https://lasvegasweekly.com/news/2023/sep/28/sphere-specs-a-look-at-the-state-of-the-art-tech"
+  },
+  {
+   "claim": "Sphere Immersive Sound by Holoplot: about 1,600 permanent plus 300 mobile X1 modules, 167,000 individually amplified loudspeaker drivers, hidden behind the acoustically transparent LED screen (no delay speakers allowed)",
+   "source": "https://www.holoplot.com/case-studies/msg-sphere-case-study"
+  },
+  {
+   "claim": "3D audio beamforming steers sound to targeted areas; can target as few as 6 seats or a whole block",
+   "source": "https://www.mixonline.com/live-sound/live-gear/hear-the-sphere-vegas-immersive-sound"
+  },
+  {
+   "claim": "Seating bowl rake is significantly steeper than a standard arena, shortening the distance between audience and screen; seated capacity 17,600 (20,000 standing)",
+   "source": "https://neon.reviewjournal.com/entertainment/the-sphere-everything-you-need-to-know"
+  },
+  {
+   "claim": "10,000 of the seats have haptic (vibrating) technology",
+   "source": "https://lasvegasweekly.com/news/2023/sep/28/sphere-specs-a-look-at-the-state-of-the-art-tech"
+  },
+  {
+   "claim": "A 170-ton steel compression ring, the heaviest lift of the project, was placed at the apex of the dome in February 2021; it works with a steel tension ring to hold the domed roof frame in place",
+   "source": "https://enr.com/articles/51302-massive-crane-places-170-ton-compression-ring-at-16b-msg-sphere-project-in-vegas"
+  },
+  {
+   "claim": "Cost about $2.3 billion; opened September 2023",
+   "source": "https://www.npr.org/2023/07/06/1186261201/sphere-las-vegas-venue"
+  },
+  {
+   "claim": "Derived comparison: from the back row of a conventional arena, an end-wall screen subtends roughly the angle of a phone held at arm's length",
+   "source": "derived, illustrative comparison (no number spoken)",
+   "derived": true
+  }
+ ]
+}
