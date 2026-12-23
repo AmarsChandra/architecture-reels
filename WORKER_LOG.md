@@ -5,3 +5,4 @@
 - krzywy-domek | 68.9s | QA PASS (motion 5.22, hook 10.8) | Gus small in last shot
 - cn-tower | 75.7s | QA PASS (motion 4.72) | glass-floor beat shown from below; end title small
 - space-needle | 68.3s | QA PASS (motion 4.76) | none major; saucer small in a few wide shots
+- community-bookshelf | 68.2s | QA PASS (motion 7.03) | CONCRETE label briefly near captions in layers shot
