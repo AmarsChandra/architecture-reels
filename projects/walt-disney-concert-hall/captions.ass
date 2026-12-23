@@ -1,0 +1,110 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walt Disney's widow
+Dialogue: 0,0:00:00.80,0:00:01.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hands you 50
+Dialogue: 0,0:00:01.90,0:00:03.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Million dollars for
+Dialogue: 0,0:00:03.06,0:00:03.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The best sounding
+Dialogue: 0,0:00:03.76,0:00:04.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Concert hall in
+Dialogue: 0,0:00:04.66,0:00:05.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Los Angeles
+Dialogue: 0,0:00:05.70,0:00:06.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:06.04,0:00:06.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.82,0:00:07.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A shoebox
+Dialogue: 0,0:00:07.32,0:00:08.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Orchestra at one
+Dialogue: 0,0:00:08.16,0:00:08.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}End
+Dialogue: 0,0:00:08.44,0:00:09.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Seats in long
+Dialogue: 0,0:00:09.20,0:00:10.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rows
+Dialogue: 0,0:00:10.00,0:00:10.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.92,0:00:11.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From the back
+Dialogue: 0,0:00:11.30,0:00:11.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Row
+Dialogue: 0,0:00:11.78,0:00:12.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The violins look
+Dialogue: 0,0:00:12.52,0:00:13.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like ants
+Dialogue: 0,0:00:13.38,0:00:13.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the sound
+Dialogue: 0,0:00:13.88,0:00:14.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Arrives tired
+Dialogue: 0,0:00:14.96,0:00:15.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you put
+Dialogue: 0,0:00:15.26,0:00:16.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The orchestra in
+Dialogue: 0,0:00:16.00,0:00:16.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The middle and
+Dialogue: 0,0:00:16.58,0:00:18.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wrap 2,265 seats
+Dialogue: 0,0:00:18.78,0:00:19.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around it
+Dialogue: 0,0:00:19.56,0:00:20.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like vineyard terraces
+Dialogue: 0,0:00:20.92,0:00:21.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:21.82,0:00:22.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You line the
+Dialogue: 0,0:00:22.20,0:00:22.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Room with Douglas
+Dialogue: 0,0:00:22.92,0:00:23.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fir
+Dialogue: 0,0:00:23.54,0:00:24.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bent into giant
+Dialogue: 0,0:00:24.52,0:00:25.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pillows that bounce
+Dialogue: 0,0:00:25.44,0:00:26.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sound onto every
+Dialogue: 0,0:00:26.32,0:00:26.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Seat
+Dialogue: 0,0:00:26.62,0:00:27.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then you test
+Dialogue: 0,0:00:27.14,0:00:27.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A one tenth
+Dialogue: 0,0:00:27.76,0:00:28.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Scale model before
+Dialogue: 0,0:00:28.96,0:00:30.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Anyone pours concrete
+Dialogue: 0,0:00:30.52,0:00:31.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:31.28,0:00:31.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From the street
+Dialogue: 0,0:00:31.74,0:00:32.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your perfect room
+Dialogue: 0,0:00:32.52,0:00:33.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is just a
+Dialogue: 0,0:00:33.10,0:00:34.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Big beige box
+Dialogue: 0,0:00:34.26,0:00:34.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you wrap
+Dialogue: 0,0:00:34.62,0:00:35.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It in huge
+Dialogue: 0,0:00:35.12,0:00:36.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Curved sails
+Dialogue: 0,0:00:36.16,0:00:37.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Planned in stone
+Dialogue: 0,0:00:37.18,0:00:37.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But stone gets
+Dialogue: 0,0:00:37.74,0:00:38.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Expensive
+Dialogue: 0,0:00:38.64,0:00:39.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the sails
+Dialogue: 0,0:00:39.24,0:00:40.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Turn into shiny
+Dialogue: 0,0:00:40.16,0:00:41.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stainless steel
+Dialogue: 0,0:00:41.16,0:00:41.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No software can
+Dialogue: 0,0:00:41.98,0:00:43.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Draw these curves
+Dialogue: 0,0:00:43.06,0:00:43.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you borrow
+Dialogue: 0,0:00:43.76,0:00:44.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One built for
+Dialogue: 0,0:00:44.56,0:00:45.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}French fighter jets
+Dialogue: 0,0:00:45.68,0:00:46.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But a few
+Dialogue: 0,0:00:46.02,0:00:47.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Polished panels curve
+Dialogue: 0,0:00:47.10,0:00:47.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a giant
+Dialogue: 0,0:00:47.80,0:00:48.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mirror
+Dialogue: 0,0:00:48.24,0:00:49.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They beam sunlight
+Dialogue: 0,0:00:49.00,0:00:50.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into nearby condos
+Dialogue: 0,0:00:50.58,0:00:51.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the sidewalk
+Dialogue: 0,0:00:51.26,0:00:53.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hits 138 degrees
+Dialogue: 0,0:00:53.20,0:00:53.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:53.70,0:00:54.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You sand those
+Dialogue: 0,0:00:54.62,0:00:55.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Panels dull
+Dialogue: 0,0:00:55.74,0:00:56.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the death
+Dialogue: 0,0:00:56.08,0:00:57.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ray switches off
+Dialogue: 0,0:00:57.22,0:00:57.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:57.70,0:00:58.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:58.24,0:00:58.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The organ gets
+Dialogue: 0,0:00:58.90,0:01:00.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Over 6,000 pipes
+Dialogue: 0,0:01:00.52,0:01:00.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the front
+Dialogue: 0,0:01:00.98,0:01:01.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ones splay out
+Dialogue: 0,0:01:01.76,0:01:03.07,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like French fries
+Dialogue: 0,0:01:03.10,0:01:03.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:01:03.58,0:01:04.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tries to nest
+Dialogue: 0,0:01:04.30,0:01:05.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the fries
+Dialogue: 0,0:01:05.30,0:01:05.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the first
+Dialogue: 0,0:01:05.80,0:01:06.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chord blows him
+Dialogue: 0,0:01:06.66,0:01:07.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Straight out
+Dialogue: 0,0:01:07.28,0:01:07.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:07.70,0:01:08.53,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:08.68,0:01:09.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You smash 200
+Dialogue: 0,0:01:09.58,0:01:10.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Delft vases into
+Dialogue: 0,0:01:10.62,0:01:11.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A rose fountain
+Dialogue: 0,0:01:11.42,0:01:12.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For Lillian Disney
+Dialogue: 0,0:01:12.36,0:01:12.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:12.88,0:01:13.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:13.60,0:01:14.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.18,0:01:15.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Walt Disney
+Dialogue: 0,0:01:15.20,0:01:16.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Concert Hall in
+Dialogue: 0,0:01:16.02,0:01:17.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Los Angeles
+Dialogue: 0,0:01:17.04,0:01:17.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:17.22,0:01:17.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.96,0:01:18.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

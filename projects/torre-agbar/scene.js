@@ -216,7 +216,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const heat = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.7, 0), kit.mat(0xff8a3d, { unique: true, emissive: 0xff6a1a, emissiveIntensity: 0.9, transparent: true, opacity: 0.85 }), 70); scene.add(heat);
   const heatP = [...Array(70)].map(() => ({ x: (rC() - 0.5) * 36, z: (rC() - 0.5) * 30, ph: rC(), v: 2 + rC() * 3 }));
-  const hot = kit.bubble(scene, 'So hot!', [0, 0, 0], 3.2); hot.visible = false;
+  const hot = kit.bubble(scene, 'So hot!', [0, 0, 0], 4.6); hot.visible = false;
   const lblBill = kit.label(scene, '€€€', [0, HT + 9, 0], 6, { color: '#ffd34d' }); lblBill.visible = false;
 
   const FY = 58;
@@ -262,7 +262,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // labels and props for the middle beats
   const lbl4500 = kit.label(scene, '4,500 WINDOWS', [0, 0, 0], 6); lbl4500.visible = false;
-  const bunker = kit.bubble(scene, 'Bunker?', [0, 0, 0], 9); bunker.visible = false;
+  const bunker = kit.bubble(scene, 'Bunker?', [0, 0, 0], 7); const shrugger = kit.person(scene, [-12, 0.08, 47], 1.3); bunker.visible = false;
   const lbl25 = kit.label(scene, '25 COLOURS', [0, 0, 0], 12); lbl25.visible = false;
   const lbl60 = kit.label(scene, '≈ 60,000 LOUVERS', [0, 0, 0], 4.5); lbl60.visible = false;
   // thermometer sensor
@@ -276,7 +276,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl16 = kit.label(scene, '16 MILLION COLOURS', [0, HT + 12, 0], 12); lbl16.visible = false;
 
   // Gus + splash
-  const gus = kit.pigeon(scene, 2.2); gus.visible = false;
+  const gus = kit.pigeon(scene, 3.0); gus.visible = false;
   const whoa = kit.bubble(scene, 'Whoa!', [0, 0, 0], 3.4); whoa.visible = false;
   const splash = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.6, 0), kit.mat(0xe8f8ff, { unique: true, emissive: 0xbfe8ff, emissiveIntensity: 0.3 }), 40); scene.add(splash);
   const spP = [...Array(40)].map(() => ({ a: rG() * Math.PI * 2, v: 4 + rG() * 6, u: 7 + rG() * 6 }));
@@ -286,10 +286,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const HX = -60, HZ = 30;
   const hRod = kit.rod(scene, [HX, 0, HZ], [HX, HT, HZ], 1.0, P.accent, { unique: true }); hRod.visible = false;
   const hCap = kit.box(scene, [12, 1.0, 1.0], P.accent, [HX, HT, HZ]); hCap.visible = false;
-  const lbl144 = kit.label(scene, '144 m', [HX - 4, HT + 12, HZ], 14); lbl144.visible = false;
-  const supo = kit.bubble(scene, 'El supositori!', [0, 0, 0], 9); supo.visible = false;
-  const title = kit.label(scene, 'TORRE AGBAR', [0, HT + 46, 0], 24); title.visible = false;
-  const sub = kit.label(scene, 'Barcelona · 2005', [0, HT + 15, 0], 10); sub.visible = false;
+  const lbl144 = kit.label(scene, '144 m', [HX - 4, HT + 9, HZ], 13); lbl144.visible = false;
+  const supo = kit.bubble(scene, 'El supositori!', [0, 0, 0], 13); const local = kit.person(scene, [-52, 0.08, 46], 1.6); supo.visible = false;
+  const title = kit.label(scene, 'TORRE AGBAR', [0, HT + 52, 0], 28); title.visible = false;
+  const sub = kit.label(scene, 'Barcelona · 2005', [0, HT + 17, 0], 13); sub.visible = false;
 
   // ---------------- night sky ----------------
   const skyTex = (top, hor) => {
@@ -397,7 +397,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     lblBill.position.set(0, HT + 8 + prog(t, T0(3) + 2.6, 1.6) * 5, 0); showPop(lblBill, t, at(/^roof/i, T0(3), T0(3) + 3.6) - 0.3, T0(4));
 
     // S4 label
-    lbl4500.position.set(8, 92, 24); showPop(lbl4500, t, tWin, T0(5));
+    lbl4500.position.set(0, 96, 24); showPop(lbl4500, t, tWin, T0(5));
 
     // S6 geyser (and a small bubbling fountain before it)
     geyser.visible = t < T1(6) + 3.5;
@@ -440,7 +440,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const [x, z] = ringPt(o.u0 + o.v * t); o.p.position.set(x + o.lat * 0.3, 0.08 + Math.abs(Math.sin(t * 7 + n)) * 0.07, z + o.lat * 0.3);
       o.p.rotation.z = t >= T0(10) && t < T0(11) ? Math.sin(t * 6 + n) * 0.15 : 0;
     });
-    const bp = plazaPeople[0].p.position; bunker.position.set(bp.x, 2.6, bp.z); showPop(bunker, t, T0(10) + 0.3, T0(11) + 0.6);
+    bunker.position.set(shrugger.position.x, 2.4, shrugger.position.z); shrugger.rotation.z = t >= T0(10) && t < T0(11) + 0.6 ? Math.sin(t * 7) * 0.18 : 0; showPop(bunker, t, T0(10) + 0.3, T0(11) + 0.6);
     lbl25.position.set(0, 72, 26); showPop(lbl25, t, t25, T0(12));
 
     // S12 bouncing sun
@@ -452,7 +452,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       aimRod(m, B, B.clone().add(new THREE.Vector3(-(C.x - B.x), C.y - B.y, (C.z - B.z) * 0.3)), bK);
     });
     if (t >= T0(4) && !(t >= T0(12) && t < T0(13))) rays.forEach(m => (m.visible = false));
-    { const lk = path(P12, clamp((t - T0(12)) / D(12))).look; lbl60.position.set(lk[0] - 2, lk[1] + 8, lk[2] + 14); } showPop(lbl60, t, t60, T0(13));
+    { const lk = path(P12, clamp((t - T0(12)) / D(12))).look; lbl60.position.set(lk[0] - 2, lk[1] + 4, lk[2] + 14); } showPop(lbl60, t, t60, T0(13));
 
     // S13 thermometer
     TH.visible = t >= T0(13) && t < T0(14);
@@ -487,7 +487,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const hk = prog(t, t144 - 0.7, 1.2, ease.out), hOn = t >= T0(17) && t < T0(18);
     kit.growRod(hRod, hOn ? hk : 0); hRod.visible = hOn && hk > 0.01; hCap.visible = hOn && hk > 0.98;
     showPop(lbl144, t, t144 + 0.3, T0(18));
-    const sp = plazaPeople[5].p.position; supo.position.set(sp.x, 2.4, sp.z); showPop(supo, t, tNick, T0(18));
+    supo.position.set(local.position.x, 2.6, local.position.z); local.rotation.z = t >= tNick ? Math.sin(t * 8) * 0.15 : 0; showPop(supo, t, tNick, T0(18));
 
     // titles
     showPop(title, t, T0(18) + 0.5, T0(19));
@@ -498,21 +498,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera));
   dir.follow(0, (t, u) => {                                               // S0 hook: low and fast down the Diagonal
-    const s = lerp(-470, -150, u), y = lerp(3.2, 26, u * u * u), off = lerp(-8, -30, u * u);
+    const s = lerp(-480, -150, u), y = lerp(3.0, 50, Math.pow(u, 2.2)), off = -7.8;
     const [x, , z] = avPt(s, off, y);
-    const ahead = avPt(s + 120, -6, 4);
-    const lk = [lerp(ahead[0], -10, u * u), lerp(5, 40, u * u), lerp(ahead[2], 10, u * u)];
+    const ahead = avPt(s + 120, -6, 4), w = Math.pow(u, 2.5);
+    const lk = [lerp(ahead[0], 0, w), lerp(4, 8, w), lerp(ahead[2], 0, w)];
     return { pos: [x, y, z], look: lk };
   });
   dir.add({ t0: T0(1), from: { pos: [-62, 3, 66], look: [0, 50, 0] }, to: { pos: [-52, 6, 56], look: [0, 105, 0] }, fov: 62, push: 0.05 })
-    .add({ t0: T0(2), from: { pos: [70, 46, 92], look: [0, 70, RZ] }, to: { pos: [36, 64, 52], look: [0, 80, RZ] }, push: 0.05, drift: 0.2 })
-    .add({ t0: T0(3), from: { pos: [64, OY + 22, 58], look: [0, OY + 2, 0] }, to: { pos: [40, OY + 12, 44], look: [0, OY + 3, 0] }, drift: 0.35, push: 0.05 })
+    .add({ t0: T0(2), from: { pos: [78, 40, 100], look: [0, 70, RZ] }, to: { pos: [30, 66, 46], look: [0, 82, RZ] }, push: 0.05, drift: 0.35 })
+    .add({ t0: T0(3), from: { pos: [70, OY + 26, 50], look: [0, OY + 2, 0] }, to: { pos: [34, OY + 10, 46], look: [0, OY + 3, 0] }, drift: 0.6, push: 0.08 })
     .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 70, radius2: 105, height: 28, height2: 95, a0: -0.25, a1: -1.25, lookY: 55 }, push: 0 });
   dir.follow(T0(5), (t, u) => path([
     [[RX + 12, 14, RZ + 16], [RX - 2, 24, RZ - 2]],
     [[RX + 10, 26, RZ + 26], [0, 40, 0]],
-    [[-80, 34, 140], [-14, 60, 8]],
-    [[-140, 40, 190], [-12, 72, 0]],
+    [[-80, 34, 140], [-24, 58, 12]],
+    [[-140, 40, 190], [-22, 68, 8]],
   ], u < 0.2 ? u * 1.4 : 0.28 + (u - 0.2) * 0.9));
   dir.add({ t0: T0(7), from: { pos: [30, FY + 18, 34], look: [0, FY, 0] }, to: { pos: [20, FY + 9, 24], look: [-2, FY + 1, 0] }, drift: 0.45, push: 0 });
   dir.follow(T0(8), (t, u) => path([
@@ -522,23 +522,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   ], u));
   dir.add({ t0: T0(10), orbit: { center: [0, 0, 0], radius: 120, radius2: 140, height: 12, height2: 70, a0: -0.55, a1: 0.35, lookY: 48 }, push: 0, fov: 54 });
   dir.follow(T0(12), (t, u) => path(P12, u));
-  dir.add({ t0: T0(13), from: { pos: [26, 6, 60], look: [4, 9, 22] }, to: { pos: [-4, 9, 52], look: [2, 13, 20] }, push: 0.05, drift: 0.3 });
+  dir.add({ t0: T0(13), from: { pos: [26, 9, 56], look: [5, 10, 26] }, to: { pos: [-4, 12, 45], look: [7, 12, 28] }, push: 0.05, drift: 0.3 });
   dir.follow(T0(14), (t, u) => path([
     [[30, 36, 44], [0, 44, 0]],
     [[20, 20, 90], [0, 60, 0]],
-    [[-40, 6, 160], [0, 75, 0]],
-    [[-70, 10, 190], [0, 80, 0]],
+    [[-30, 22, 150], [0, 72, 0]],
+    [[-60, 42, 185], [0, 80, 0]],
   ], u));
   dir.follow(T0(16), (t, u) => {
     const g = gus.position, a = GA, out = new THREE.Vector3(Math.cos(a), 0, -Math.sin(a)), side = new THREE.Vector3(-out.z, 0, out.x);
     const yc = Math.max(8, g.y);
-    const p = new THREE.Vector3(0, 0, 0).addScaledVector(out, 42 + RX - 4 * u).addScaledVector(side, lerp(-14, 10, u)); p.y = yc + 5;
+    const p = new THREE.Vector3(0, 0, 0).addScaledVector(out, 30 + RX - 4 * u).addScaledVector(side, lerp(-14, 10, u)); p.y = yc + 5;
     const lk = new THREE.Vector3(g.x, yc - 1, g.z);
     return { pos: p.toArray(), look: lk.toArray() };
   });
-  dir.add({ t0: T0(17), from: { pos: [-215, 14, 200], look: [-24, 62, 18] }, to: { pos: [-180, 34, 165], look: [-24, 74, 18] }, fov: 55, drift: 0.2 })
-    .add({ t0: T0(18), from: { pos: [-250, 22, 250], look: [0, 100, 0] }, to: { pos: [-190, 58, 186], look: [0, 112, 0] }, drift: 0.35, push: 0.06 })
-    .add({ t0: T0(19), from: { pos: [34, HT + 12, 40], look: [0, HT + 2, 0] }, to: { pos: [14, HT + 6, 18], look: [0, HT + 2.5, 0] }, drift: 0.6, push: 0 });
+  dir.add({ t0: T0(17), from: { pos: [-205, 44, 190], look: [-28, 70, 22] }, to: { pos: [-170, 52, 150], look: [-28, 80, 22] }, fov: 55, drift: 0.2 })
+    .add({ t0: T0(18), from: { pos: [-215, 30, 205], look: [0, 112, 0] }, to: { pos: [-135, 66, 150], look: [0, 118, 0] }, drift: 0.35, push: 0.06 })
+    .add({ t0: T0(19), orbit: { center: [0, HT, 0], radius: 44, radius2: 17, height: 16, height2: 5, a0: -1.4, a1: 0.5, lookY: 3 }, push: 0, drift: 0 });
 
   // punch-zooms on the punchlines and the numbers
   dir.punch([T0(2), tWin, T0(5), at(/^geyser/i, T0(6)), T0(8), t25, t60, T0(14), tLed, t16, tSlide, t144, tNick, T0(18) + 0.5]
@@ -556,7 +556,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // framing check: are the close shots blocked by the city?
   const occ = []; cityG.traverse(o => o.isMesh && occ.push(o));
   const check = (name, tt, target) => { dir.apply(tt); scene.updateMatrixWorld(true); if (!kit.isClear(occ, camera.position.toArray(), target, 1.0)) console.error(`BLOCKED: ${name} @${tt.toFixed(1)}`); };
-  [[0.5, avPt(-300, 0, 4)], [T0(0) + 4.5, [0, 30, 0]], [T0(17) + 2, [0, 80, 0]], [T0(18) + 2, [0, 110, 0]], [T0(10) + 1, [0, 48, 0]], [T0(14) + 3, [0, 75, 0]]].forEach(([tt, tg]) => check('shot', tt, tg));
+  [[0.5, avPt(-300, 0, 4)], [T0(0) + 4.5, [0, 30, 0]], [T0(17) + 2, [-28, 66, 22]], [T0(17) + 0.2, [-52, 8, 46]], [T0(18) + 2, [0, 110, 0]], [T0(10) + 1, [0, 48, 0]], [T0(14) + 3, [0, 75, 0]], [T1(15) - 0.3, [0, 80, 0]], [T0(15) + 3, [0, 70, 0]]].forEach(([tt, tg]) => check('shot', tt, tg));
   console.error(`agbar: ${NWIN} windows, ${LV.length} louvres, ${columns.length} columns`);
 
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };

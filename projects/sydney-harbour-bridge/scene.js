@@ -49,7 +49,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const addBoat = (g, x, v, z0, range = 700) => { boats.push({ g, x, v, z0, range }); return g; };
   const hero = ferry(kit, scene);                                         // hook ferry (S0)
   [[-70, 7, 0], [55, -6, 200], [-15, 8, 420], [75, 6, 90], [30, -7, 520]].forEach(([x, v, z0]) => addBoat(ferry(kit, scene), x, v, z0));
-  [[0xffffff, -60, 4, 60], [0xe86a5c, 40, -3.5, 300], [0x4f8fd6, -25, 3, 500], [0xf2c14e, 65, -4, 150], [0xffffff, 20, 3.8, 380], [0x6cc3a0, -80, -3, 640], [0xffffff, 80, 4.5, 30]]
+  [[0xffffff, -60, 4, 60], [0xe86a5c, 40, -3.5, 300], [0x4f8fd6, -25, 3, 500], [0xf2c14e, 65, -4, 150], [0xffffff, 20, 3.8, 380], [0x6cc3a0, -80, -3, 640], [0xffffff, 80, 4.5, 30], [0xe86a5c, -34, -8, 330], [0x4f8fd6, -57, -6, 312]]
     .forEach(([c, x, v, z0]) => addBoat(sailboat(kit, scene, c), x, v, z0));
   on(t => boats.forEach(b => { const z = -350 + (((b.z0 + b.v * t) % b.range) + b.range) % b.range; b.g.position.set(b.x, 0, z); b.g.rotation.y = b.v > 0 ? -Math.PI / 2 : Math.PI / 2; }));
   const heroZ = t => -62 + 9.5 * t, HX = -46;
@@ -68,7 +68,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let i = 0; i < 12; i++) { const g = new THREE.Group(); g.position.set(-82 + i * 15, 0, 0); scene.add(g); kit.box(g, [3, 9.6, 5], 0xcfc8bb, [0, -1.6, 0]); piers.push(g); }
   const flat = new THREE.Group(); flat.position.set(-94, 0, 0); scene.add(flat);
   kit.box(flat, [188, 1.2, 6], 0xb8bec4, [94, 8, 0]); kit.box(flat, [188, 0.6, 0.3], 0xe9e5dc, [94, 9.2, 2.9]);
-  const flatCars = []; for (let n = 0; n < 10; n++) { const c = miniCar(kit, flat, P.cars[n % 7]); c.position.set(10 + n * 17, 9.2, n % 2 ? 1.2 : -1.2); flatCars.push(c); }
+  const flatCars = []; for (let n = 0; n < 22; n++) { const c = miniCar(kit, flat, P.cars[n % 7]); c.position.set(10 + n * 8, 9.2, n % 2 ? 1.2 : -1.2); flatCars.push(c); }
   const ship = liner(kit, scene); ship.rotation.y = -Math.PI / 2; const SHX = 10;
   const xMark = L('X', [4, 18, 0], 11, { color: '#ff4a2e', stroke: '#ffffff' });
   const honk = B('HONK!', [0, 0, 0], 5);
@@ -302,7 +302,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     piers.forEach((g, i) => { const k = prog(t, T0(1) + 0.2 + i * 0.13, 0.4, ease.back); g.visible = t >= T0(1) && t < T0(5); g.scale.y = Math.max(0.01, k); g.position.y = -14 * sink; });
     const slide = prog(t, T0(1) + 1.4, 1.5, ease.out);
     flat.visible = t >= T0(1) + 1.4 && t < T0(5); flat.scale.x = Math.max(0.01, slide); flat.position.y = -14 * sink;
-    flatCars.forEach((c, n) => { c.visible = slide > 0.95; c.position.x = 4 + (((n * 17 + (t - T0(1)) * 14 * (n % 2 ? 1 : -1)) % 180) + 180) % 180; });
+    flatCars.forEach((c, n) => { c.visible = slide > 0.95; c.position.x = 4 + (((n * 8.3 + (t - T0(1)) * 22 * (n % 2 ? 1 : -1)) % 180) + 180) % 180; });
 
     // S2-S4 liner
     ship.visible = t >= T0(2) - 0.4 && t < T0(5);
@@ -330,7 +330,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const gapA = 0.03 * (1 - prog(t, T0(10) + 0.4, tClose - T0(10) - 0.4, ease.inOut));
     const breathe = t >= T0(11) && t < T0(12) ? Math.sin((t - T0(11)) * 4.2) * prog(t, T0(11) + 0.2, 0.6) * (1 - prog(t, T1(11) - 0.5, 0.5)) : 0;
     arch.scale.y = 1 + 0.045 * breathe;
-    const rock = t >= T0(12) && t < T0(13) ? Math.sin((t - T0(12)) * 3.4) * 0.02 * prog(t, T0(12) + 0.3, 0.5) : 0;
+    const rock = t >= T0(12) && t < T0(13) ? Math.sin((t - T0(12)) * 4.4) * 0.03 * prog(t, T0(12) + 0.3, 0.5) : 0;
     halves.forEach(h => {
       h.g.rotation.z = -h.s * (gapA + rock);
       h.members.forEach(({ j, m }) => growSeg(m, j >= 14 ? (t >= tClose - 0.05 ? prog(t, tClose - 0.05, 0.25) : 0) : clamp(n - j)));
@@ -415,17 +415,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const fp = V3(-XB + 11 * dLen, 0, 0);       // approx crane spot in S8
   dir
     // S0 hook: orbit a ferry close over the chop, gulls wheeling
-    .follow(0, (t, u) => { const z = heroZ(t), a = lerp(0.9, -0.5, u), r = lerp(17, 13, u); return { pos: [HX + Math.sin(a) * r, lerp(4.5, 6, u), z + Math.cos(a) * r], look: [HX + 2, 1.6, z + 2] }; })
+    .follow(0, (t, u) => { const z = heroZ(t), a = lerp(1.35, -1.1, u), r = lerp(14, 11, u); return { pos: [HX + Math.sin(a) * r, lerp(3.6, 5.5, u), z + Math.cos(a) * r], look: [HX + 1, 1.4, z + 1.5] }; })
     // S1 piers pop across
     .add({ t0: T0(1), from: { pos: [-118, 22, -62], look: [-40, 6, 0] }, to: { pos: [-48, 16, -52], look: [10, 6, 0] }, drift: 0.2 })
     // S2-S3 the liner meets the piers
-    .follow(T0(2), (t, u) => { const z = ship.position.z; return { pos: [lerp(46, 64, u), lerp(9, 20, u), z + lerp(52, 58, u)], look: [lerp(14, 0, u), lerp(8, 9, u), z + lerp(30, 36, u)] }; })
+    .follow(T0(2), (t, u) => { const z = ship.position.z; return { pos: [lerp(40, 56, u), lerp(10, 22, u), z + lerp(44, 64, u)], look: [lerp(14, 0, u), 8, z + lerp(30, 46, u)] }; })
     // S4 leap the gap
-    .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 165, radius2: 125, height: 16, height2: 30, a0: -0.6, a1: 0.2, lookY: 32 }, push: 0 })
+    .add({ t0: T0(4), from: { pos: [32, 6, 48], look: [6, 16, -20] }, to: { pos: [38, 9, 72], look: [0, 22, 10] }, push: 0, drift: 0.2, ease: ease.linear })
     // S5 falsework
     .add({ t0: T0(5), from: { pos: [12, 10, -40], look: [-30, 16, -4] }, to: { pos: [-4, 7, -32], look: [-30, 10, -4] }, drift: 0.25 })
     // S6 easy fix: rock tunnels
-    .add({ t0: T0(6), from: { pos: [-132, 12, 30], look: [-150, 3, 6] }, to: { pos: [-140, 9, 22], look: [-150, 3, 5] }, push: 0.05, drift: 0.3 })
+    .add({ t0: T0(6), from: { pos: [-122, 15, 38], look: [-150, 4, 6] }, to: { pos: [-139, 7, 17], look: [-150, 5, 4] }, push: 0.05, drift: 0.5, ease: ease.linear })
     // S7 half arches grow out
     .add({ t0: T0(7), from: { pos: [-175, 14, 62], look: [-110, 18, 0] }, to: { pos: [-70, 52, 118], look: [-10, 26, 0] }, drift: 0.2 })
     // S8 creeper crane
@@ -435,7 +435,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S11 sun: arch breathes
     .add({ t0: T0(11), orbit: { center: [0, 0, 0], radius: 112, radius2: 88, height: 14, height2: 26, a0: 0.6, a1: 0.05, lookY: 34 }, push: 0 })
     // S12 the pin
-    .add({ t0: T0(12), from: { pos: [-80, 11, 28], look: [-98, 7, TZ] }, to: { pos: [-88, 8, 20], look: [-98, 6, TZ] }, push: 0, drift: 0.35 })
+    .add({ t0: T0(12), from: { pos: [-72, 15, 34], look: [-98, 8, TZ] }, to: { pos: [-90, 7, 17], look: [-98, 6, TZ] }, push: 0, drift: 0.6 })
     // S13-S14 fly under the arch, deck builds
     .add({ t0: T0(13), from: { pos: [-75, 9, 34], look: [-20, 30, 0] }, to: { pos: [14, 30, 44], look: [-14, 22, 0] }, drift: 0.15 })
     // S15 locomotives roll on

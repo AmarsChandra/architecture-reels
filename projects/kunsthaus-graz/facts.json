@@ -1,0 +1,69 @@
+{
+ "building": "Kunsthaus Graz",
+ "city": "Graz",
+ "architect": "Peter Cook and Colin Fournier",
+ "year": 2003,
+ "facts": [
+  {
+   "claim": "Graz was European Capital of Culture in 2003; the Kunsthaus was built for it and opened on 27 September 2003",
+   "source": "https://en.wikipedia.org/wiki/Kunsthaus_Graz"
+  },
+  {
+   "claim": "Europe-wide competition (1999) won by Peter Cook and Colin Fournier to revitalise the Eisernes Haus and extend it into a Kunsthaus; construction began autumn 2001",
+   "source": "https://www.graztourismus.at/en/sightseeing-culture/sights/kunsthaus-graz_shg_1462"
+  },
+  {
+   "claim": "Site on the right bank of the Mur (Lend/Gries), opposite the Old Town, chosen to link the two halves of the city and revive a neglected district",
+   "source": "https://www.museum-joanneum.at/en/kunsthaus-graz/discover/architecture/historykunsthausgraz"
+  },
+  {
+   "claim": "Graz Old Town is a UNESCO World Heritage Site (since 1999), known for its red-tiled rooftops",
+   "source": "https://service.graztourismus.at/en/sightseeing-culture/sights/city-of-design"
+  },
+  {
+   "claim": "Bubble spans about 60 m; building height about 23 m",
+   "source": "https://www.museum-joanneum.at/fileadmin/user_upload/PRESSE/14_Kunsthaus_Graz/Diverses/EN_KH_Architecture.pdf"
+  },
+  {
+   "claim": "Eisernes Haus (Iron House), completed 1848 by Josef Benedict Withalm, one of the earliest cast-iron constructions in Europe; integrated into the Kunsthaus",
+   "source": "https://en.wikipedia.org/wiki/Eisernes_Haus,_Graz"
+  },
+  {
+   "claim": "16 nozzles (light inlets): 15 face north for indirect daylight that avoids direct sun harming the art; 1 faces east toward the Clock Tower (Schlossberg)",
+   "source": "https://www.museum-joanneum.at/en/kunsthaus-graz/discover/architecture/building"
+  },
+  {
+   "claim": "Skin of 1,288 (1288) blue acrylic glass panels, each made individually, on a steel frame",
+   "source": "https://www.museum-joanneum.at/fileadmin/user_upload/PRESSE/14_Kunsthaus_Graz/Diverses/EN_KH_Architecture.pdf"
+  },
+  {
+   "claim": "BIX media facade (realities:united, 2003): more than 900 circular fluorescent lamps under the acrylic skin on the east side (926 per the museum, 930 per other sources), about 900 m2, 45 m x 20 m",
+   "source": "https://www.museum-joanneum.at/en/kunsthaus-graz/discover/bix-medienfassade"
+  },
+  {
+   "claim": "BIX displays animations, images and lettering at a resolution of 56 x 25 pixels",
+   "source": "https://www.museum-joanneum.at/en/kunsthaus-graz/discover/bix-medienfassade"
+  },
+  {
+   "claim": "Two travelators (moving walkways), each approx. 30 m long, lead up into the bubble",
+   "source": "https://www.museum-joanneum.at/en/kunsthaus-graz/discover/architecture/building"
+  },
+  {
+   "claim": "The Needle: glass viewing platform about 40 m x 4 m, about 24 m above ground, fixed to the steel structure only at its centre",
+   "source": "https://www.museum-joanneum.at/en/kunsthaus-graz/discover/architecture/building"
+  },
+  {
+   "claim": "'Friendly Alien' nickname was coined by its architects Peter Cook and Colin Fournier",
+   "source": "https://www.ucl.ac.uk/research-innovation/case-studies/2014/dec/friendly-alien-regenerates-city"
+  },
+  {
+   "claim": "Usable floor area 11,100 m2; exhibition space 2,500 m2; cost about EUR 40 million (not spoken)",
+   "source": "https://www.ucl.ac.uk/bartlett/research-projects/2004/jan/kunsthaus-graz"
+  },
+  {
+   "claim": "Gag/framing comparisons (box looking like a parking garage; Gus as a pixel) are jokes, not claims",
+   "source": "script humour",
+   "derived": true
+  }
+ ]
+}
