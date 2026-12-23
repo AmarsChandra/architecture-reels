@@ -22,11 +22,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.plane(scene, [22, 1600], 0x55595f, [s * ROAD, 0.09, 0]);
     for (let x = -780; x < 780; x += 14) { kit.plane(scene, [6, 0.6], 0xf2efe6, [x, 0.12, s * ROAD]); kit.plane(scene, [0.6, 6], 0xf2efe6, [s * ROAD, 0.12, x]); }
   }
+  // street lamps along the north ring road (parallax for the hook)
+  for (let x = 100; x < 420; x += 16) for (const z of [ROAD - 12.5, ROAD + 12.5]) {
+    kit.rod(scene, [x, 0, z], [x, 7, z], 0.18, 0x4a4f55);
+    kit.box(scene, [2.2, 0.35, 0.5], 0x4a4f55, [x, 7, z + (z < ROAD ? 0.9 : -0.9)]);
+  }
   const cityG = new THREE.Group(); scene.add(cityG);
   kit.city(cityG, [-640, -640, 640, -165], { seed: 21, minH: 15, maxH: 150, cell: 32, fill: 0.85 });
   kit.city(cityG, [-640, 165, 640, 640], { seed: 22, minH: 15, maxH: 150, cell: 32, fill: 0.85 });
   kit.city(cityG, [-640, -165, -165, 165], { seed: 23, minH: 15, maxH: 130, cell: 32, fill: 0.85 });
   kit.city(cityG, [165, -165, 640, 165], { seed: 24, minH: 15, maxH: 130, cell: 32, fill: 0.85 });
+  // keep the ring roads clear of filler blocks
+  cityG.children.slice().forEach(g => g.children.slice().forEach(m => {
+    const b = new THREE.Box3().setFromObject(m);
+    const hit = r => (b.min.z < r + 14 && b.max.z > r - 14) || (b.min.x < r + 14 && b.max.x > r - 14);
+    if (hit(ROAD) || hit(-ROAD)) g.remove(m);
+  }));
   // a few taller CBD towers in the distance
   for (const [x, z, h] of [[-330, -260, 300], [-420, -120, 210], [260, -380, 240], [-200, 380, 190]]) {
     kit.box(cityG, [44, h, 44], 0x9fb1c2, [x, 0, z], { roughness: 0.35 });
@@ -38,7 +49,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // traffic
   const cars = [], rC = rng(9);
-  for (let n = 0; n < 56; n++) {
+  for (let n = 0; n < 170; n++) {
     const road = n % 4, lane = (n >> 2) % 2 ? 1 : -1;
     const c = kit.car(scene, [0, 0, 0], P.cars[n % P.cars.length]);
     cars.push({ c, road, lane, u0: rC() * 1200, v: (12 + rC() * 8) * lane });
@@ -62,7 +73,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }));
 
   // TV crew on the empty site (hook)
-  const crew = new THREE.Group(); scene.add(crew);
+  const crew = new THREE.Group(); crew.position.set(70, 0, 76); scene.add(crew);
+  // satellite TV van
+  const van = new THREE.Group(); van.position.set(12, 0, 30); van.rotation.y = 0.6; crew.add(van);
+  kit.box(van, [7.5, 3.2, 2.6], 0xf4f4f2, [0, 0.5, 0]); kit.box(van, [2.2, 2.2, 2.5], 0xf4f4f2, [4.6, 0.5, 0]);
+  kit.box(van, [2.25, 1.0, 2.55], 0x2d3a46, [4.7, 1.6, 0]); kit.box(van, [7.6, 0.5, 2.65], 0xe8402f, [0, 2.0, 0]);
+  for (const [dx, dz] of [[2.8, 1.3], [-2.8, 1.3], [2.8, -1.3], [-2.8, -1.3], [4.6, 1.3], [4.6, -1.3]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.3, 10), kit.mat(0x222222)); w.rotation.x = Math.PI / 2; w.position.set(dx, 0.5, dz); van.add(w); }
+  const dish = new THREE.Mesh(new THREE.SphereGeometry(1.8, 16, 8, 0, Math.PI * 2, 0, Math.PI / 3), kit.mat(0xe9edf0)); dish.position.set(-1.5, 4.3, 0); van.add(dish);
+  kit.rod(van, [-1.5, 3.7, 0], [-1.5, 4.4, 0], 0.15, 0x888888);
   const cam1 = tvCamera(crew, kit, [32, 0, 32], Math.PI * 0.75);
   const cam2 = tvCamera(crew, kit, [44, 0, 22], Math.PI * 0.9);
   const crewP = [kit.person(crew, [33.5, 0, 33.5], 1.2), kit.person(crew, [45.5, 0, 23], 1.2), kit.person(crew, [22, 0, 18], 1.2)];
@@ -70,7 +88,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const boom = kit.box(crew, [3, 0.4, 0.4], 0x333333, [23.5, 4, 18]);
   const lamp = kit.box(crew, [1.6, 1.2, 1.2], 0xfff3c4, [28, 3.5, 14], { emissive: 0xffe08a, emissiveIntensity: 0.8 });
   kit.rod(crew, [28, 0, 14], [28, 3.5, 14], 0.07, 0x333333);
-  const lblHQ = kit.bubble(scene, 'One HQ. All of it.', [24, 7, 22], 3.4);
+  const lblHQ = kit.bubble(scene, 'One HQ. All of it.', [70 + 32, 4, 76 + 33], 2.6);
 
   // ---------------- the naive tower ----------------
   const NT = new THREE.Group(); NT.position.set(-10, 0, -10); scene.add(NT);
@@ -80,10 +98,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let y = 4; y < 232; y += 7) kit.box(ntBands, [50.4, 2.2, 50.4], 0x5d7891, [0, y, 0], { roughness: 0.3 });
   const ntIn = new THREE.Group(); NT.add(ntIn); ntIn.visible = false;
   kit.box(ntIn, [5, 234, 5], 0x8a8f96, [0, 0, 0]);
-  const lift = kit.box(ntIn, [6, 5, 6], 0xffc94a, [0, 0, 0], { unique: true, emissive: 0xffa400, emissiveIntensity: 0.7 });
-  for (const y of [0, 220]) { kit.box(ntIn, [48, 0.8, 48], 0x8a8f96, [0, y, 0]); for (let n = 0; n < 8; n++) kit.person(ntIn, [-18 + n * 5, y + 0.8, 14 - (n % 2) * 6], 2.4); }
+  const lift = kit.box(ntIn, [9, 8, 9], 0xffc94a, [0, 0, 0], { unique: true, emissive: 0xffa400, emissiveIntensity: 0.7 });
+  for (const y of [40, 180]) { kit.box(ntIn, [48, 0.8, 48], 0x8a8f96, [0, y, 0]); for (let n = 0; n < 8; n++) kit.person(ntIn, [-18 + n * 5, y + 0.8, 14 - (n % 2) * 6], 4); }
   const lblNews = kit.label(scene, 'NEWS', [22, 14, 22], 10), lblEdit = kit.label(scene, 'EDITING', [22, 222, 22], 10);
-  const bubLo = kit.bubble(scene, 'Anyone up there?', [10, 22, 22], 9), bubHi = kit.bubble(scene, 'Who are you?', [10, 238, 22], 9);
+  const bubLo = kit.bubble(scene, 'Anyone up there?', [16, 50, 16], 13), bubHi = kit.bubble(scene, 'Who are you?', [16, 190, 16], 13);
 
   // ---------------- the loop ----------------
   const bld = new THREE.Group(); scene.add(bld);
@@ -139,12 +157,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lookers = []; for (let n = 0; n < 16; n++) lookers.push(kit.person(scene, [70 + (n % 4) * 3.5, 0, 62 + Math.floor(n / 4) * 3.2], 1.4));
   const bubLook = kit.bubble(scene, 'Nothing under it?!', [74, 6, 66], 3);
   // S8 quake
-  const warn = kit.label(scene, '!', [c + 10, TOP + 24, c + 10], 30, { color: '#ff4a2e', stroke: '#ffffff' });
-  const lblSeis = kit.label(scene, 'SEISMIC ZONE', [-10, 16, 95], 16, { color: '#ffd9cf' });
+  const warn = kit.label(scene, '!', [c + 45, 205, c + 45], 26, { color: '#ff4a2e', stroke: '#ffffff' });
+  const lblSeis = kit.label(scene, 'SEISMIC ZONE', [40, 40, 70], 13, { color: '#ffd9cf' });
   // S10 labels
   const lblDbl = kit.label(scene, 'DOUBLED', [62, 150, -10], 10, { color: '#ffb4a8' });
   const lblHalf = kit.label(scene, 'HALVED', [c + 14, TOP + 12, c + 12], 10, { color: '#bfe6ff' });
-  const lbl2500 = kit.label(scene, '2,500-YEAR QUAKE', [-7, TOP + 40, -7], 24);
+  const lbl2500 = kit.label(scene, '2,500-YEAR QUAKE', [-7, TOP + 18, -7], 22);
   // S12-S14: sun, thermometers, stress
   const sunG = new THREE.Group(); sunG.position.set(150, 330, -60); scene.add(sunG);
   const sunBall = new THREE.Mesh(new THREE.SphereGeometry(16, 20, 14), kit.mat(0xffd34a, { emissive: 0xffb000, emissiveIntensity: 1.2 })); sunG.add(sunBall);
@@ -162,13 +180,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const segL = []; let totL = 0; for (let i = 0; i < path.length - 1; i++) { const l = path[i].distanceTo(path[i + 1]); segL.push(l); totL += l; }
   const along = s => { s = ((s % totL) + totL) % totL; for (let i = 0; i < segL.length; i++) { if (s <= segL[i]) return path[i].clone().lerp(path[i + 1], s / segL[i]); s -= segL[i]; } return path[0].clone(); };
   const dotMat = kit.mat(0xffd34a, { unique: true, emissive: 0xffb000, emissiveIntensity: 1.4 });
-  const dots = []; for (let n = 0; n < 60; n++) { const m = new THREE.Mesh(new THREE.SphereGeometry(3.2, 10, 8), dotMat); scene.add(m); dots.push(m); }
-  const lblLoopNews = kit.label(scene, 'NEWS', [70, 90, -70], 13), lblLoopProd = kit.label(scene, 'PRODUCTION', [-40, 70, -96], 13), lblLoopOff = kit.label(scene, 'OFFICES', [-80, 120, 60], 13);
+  const dots = []; for (let n = 0; n < 60; n++) { const m = new THREE.Mesh(new THREE.SphereGeometry(5, 10, 8), dotMat); scene.add(m); dots.push(m); }
+  const lblLoopNews = kit.label(scene, 'NEWS', [80, 110, -60], 22, { depthTest: false }), lblLoopProd = kit.label(scene, 'PRODUCTION', [-20, 70, -90], 22, { depthTest: false }), lblLoopOff = kit.label(scene, 'OFFICES', [-70, 150, 70], 22, { depthTest: false });
   const h234 = kit.rod(scene, [c + 30, 0, c + 30], [c + 30, TOP, c + 30], 0.9, 0, { material: dimMat });
   const lbl234 = kit.label(scene, '234 m', [c + 34, 118, c + 34], 18);
   // Gus + titles
   const gus = kit.pigeon(scene, 3.2);
-  const bubGus = kit.bubble(scene, 'Nice pants!', [0, 0, 0], 3.2);
+  const bubGus = kit.bubble(scene, 'Nice pants!', [0, 0, 0], 3.6);
   const lblPants = kit.label(scene, '"BIG PANTS"', [-7, TOP + 26, -7], 22, { color: '#ffe08a' });
   const title = kit.label(scene, 'CCTV HEADQUARTERS', [-7, TOP + 62, -7], 26);
   const sub = kit.label(scene, 'Beijing · 2012', [-7, TOP + 36, -7], 14);
@@ -183,7 +201,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const loopStart = T0(5);
   let heatK = -1;
   const setHeat = k => { k = Math.round(k * 20) / 20; if (k === heatK) return; heatK = k; ALL.forEach(s => s.setHeat(k)); };
-  const xray = (s, k) => { s.bodyMat.transparent = k > 0; s.bodyMat.opacity = 1 - 0.78 * k; s.bodyMat.depthWrite = k < 0.5; };
+  const xray = (s, k) => { const tr = k > 0; if (s.bodyMat.transparent !== tr) { s.bodyMat.transparent = tr; s.bodyMat.needsUpdate = true; } s.bodyMat.opacity = 1 - 0.8 * k; s.bodyMat.depthWrite = k < 0.5; };
   const defaultSun = new THREE.Color(0xfff6e8), coldSun = new THREE.Color(0xa9c6ff);
 
   // ---------------- timeline ----------------
@@ -206,8 +224,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     NT.visible = t >= T0(1) && ntDrop < 0.999;
     NT.scale.y = Math.max(0.001, ntRise * (1 - ntDrop));
     const ntx = t >= T0(3) && t < T0(4) ? prog(t, T0(3), 0.4) : 0;
-    ntMat.opacity = 1 - 0.75 * ntx; ntMat.depthWrite = ntx < 0.5; ntBands.visible = ntx < 0.5; ntIn.visible = ntx > 0.3;
-    lift.position.y = 2 + (0.5 - 0.5 * Math.cos((t - T0(3)) * 2.4)) * 220;
+    ntMat.opacity = 1 - 0.62 * ntx; ntMat.color.setHex(ntx > 0.3 ? 0x3d5a78 : 0xb7c3cf); ntMat.depthWrite = ntx < 0.5; ntBands.visible = ntx < 0.5; ntIn.visible = ntx > 0.3;
+    lift.position.y = 41 + (0.5 - 0.5 * Math.cos((t - T0(3)) * 2.4)) * 139;
     show(lblNews, t, T0(1) + 1.6, T0(3)); show(lblEdit, t, T0(1) + 2.4, T0(3));
     show(bubLo, t, T0(3) + 0.6, T0(4)); show(bubHi, t, T0(3) + 1.8, T0(4));
 
@@ -239,7 +257,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // ground shake: cars & people hop
     if (quake > 0.05) cars.forEach((k, n) => (k.c.position.y = 0.1 + Math.abs(Math.sin(t * 30 + n)) * 0.6 * quake));
     show(warn, t, T0(8) + 0.5, T0(9)); show(lblSeis, t, T0(8) + 1.0, T0(9));
-    if (warn.visible) warn.position.y = TOP + 24 + Math.sin(t * 12) * 2;
+    if (warn.visible) warn.position.y = 205 + Math.sin(t * 12) * 2;
 
     // S6 lean
     const leanOn = t >= T0(6) && t < T0(7);
@@ -284,13 +302,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     onDisc.forEach((p, n) => { p.rotation.y = t * 0.5 + n; p.position.y = 1.2 + Math.abs(Math.sin(t * 3 + n)) * 0.2; });
     glassMat.emissiveIntensity = 0.4 + 0.3 * Math.sin(t * 4);
     const cw = segs.corner.g.matrixWorld;
-    wow.position.set(c - 8 + 1.2, YT + 6, c - 6 + 0.6); show(wow, t, T0(16) + 2.4, T0(17));
-    lblGlass.position.set(c + 4, YT + 10, c + 2); show(lblGlass, t, T0(16) + 1.0, T0(17));
+    wow.position.set(c - 8 + 1.2, YT + 6, c - 6 + 0.6); show(wow, t, T0(16) + 2.5, T0(17));
+    lblGlass.position.set(c + 4, YT + 10, c + 2); show(lblGlass, t, T0(16) + 0.4, T0(16) + 2.3);
 
     // S17 Gus flies through the legs
     let gusOn = false;
     const gs = prog(t, T0(17) - 0.1, D(17) + 0.1, ease.linear);
-    const gStart = V3(150, 95, 150), gEnd = V3(-150, 105, -150);
+    const gStart = V3(110, 95, 110), gEnd = V3(-55, 100, -55);
     if (t >= T0(17) - 0.1 && t < T0(18)) {
       gusOn = true; const p = gStart.clone().lerp(gEnd, gs); p.y += Math.sin(gs * Math.PI * 3) * 4;
       gus.position.copy(p); gus.rotation.set(0, Math.PI * 0.75, 0); gus.userData.flap(t, true);
@@ -310,29 +328,29 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.growRod(h234, chase ? prog(t, T0(18) + 3.0, 1.0, ease.out) : 0); show(lbl234, t, at(/^234/, T0(18)) ?? T0(18) + 4, T0(19));
 
     // S19-S20 titles
-    show(title, t, T0(19) + 0.6, 1e9); show(sub, t, T0(19) + 1.1, 1e9);
-    bubNext.position.copy(gus.position).add(V3(-1, 6, 0)); show(bubNext, t, T0(20) + 0.6, 1e9);
+    show(title, t, T0(19) + 0.6, T0(20) - 0.2); show(sub, t, T0(19) + 1.1, T0(20) - 0.2);
+    bubNext.position.copy(gus.position).add(V3(-1, 4.5, 0)); show(bubNext, t, T0(20) + 0.6, 1e9);
   });
 
   // ---------------- camera ----------------
   const dir = new Director(camera);
-  const gusAt = u => V3(150, 95, 150).lerp(V3(-150, 105, -150), u);
-  dir.add({ t0: 0, from: { pos: [205, 3.5, 158], look: [150, 3, 130] }, to: { pos: [70, 7, 76], look: [30, 3, 26] }, ease: ease.linear, push: 0, drift: 0.25 })
+  const gusAt = u => V3(110, 95, 110).lerp(V3(-55, 100, -55), u);
+  dir.add({ t0: 0, from: { pos: [330, 1.6, 140], look: [260, 2.4, 134] }, to: { pos: [128, 3.0, 138], look: [102, 2.5, 108] }, ease: ease.linear, push: 0, drift: 0.15 })
     .add({ t0: T0(1), from: { pos: [170, 25, 190], look: [-10, 60, -10] }, to: { pos: [130, 130, 160], look: [-10, 150, -10] } })
     .add({ t0: T0(2), from: { pos: [62, 110, 66], look: [-10, 115, -10] }, to: { pos: [44, 118, 48], look: [-10, 120, -10] }, push: 0.05 })
-    .add({ t0: T0(3), from: { pos: [95, 20, 95], look: [-10, 30, -10] }, to: { pos: [90, 215, 90], look: [-10, 220, -10] }, ease: ease.inOut, drift: 0.3 })
-    .add({ t0: T0(4), orbit: { center: [-7, 0, -7], radius: 330, radius2: 300, height: 70, height2: 150, a0: 0.55, a1: -0.25, lookY: 110 }, push: 0 })
-    .add({ t0: T0(6), from: { pos: [175, 20, -175], look: [62, 70, -78] }, to: { pos: [140, 70, -150], look: [58, 115, -72] } })
-    .add({ t0: T0(7), from: { pos: [118, 5, 108], look: [40, 120, 20] }, to: { pos: [96, 4, 88], look: [38, 160, 20] }, drift: 0.25 })
-    .add({ t0: T0(8), from: { pos: [260, 80, 210], look: [-7, 110, -7] }, to: { pos: [210, 110, 250], look: [-7, 120, -7] } })
+    .add({ t0: T0(3), from: { pos: [95, 30, 105], look: [-10, 60, -10] }, to: { pos: [105, 170, 85], look: [-10, 160, -10] }, drift: 0.7 })
+    .add({ t0: T0(4), orbit: { center: [-7, 0, -7], radius: 250, radius2: 225, height: 50, height2: 140, a0: 0.75, a1: -0.45, lookY: 110 }, push: 0 })
+    .add({ t0: T0(6), from: { pos: [150, 8, -150], look: [58, 80, -72] }, to: { pos: [100, 60, -128], look: [52, 125, -68] }, drift: 0.4 })
+    .add({ t0: T0(7), from: { pos: [94, 4.5, 84], look: [74, 3, 66] }, to: { pos: [66, 26, 74], look: [30, 160, 0] }, ease: ease.inOut, push: 0, drift: 0.3 })
+    .add({ t0: T0(8), from: { pos: [140, 30, 125], look: [-7, 115, -7] }, to: { pos: [95, 95, 140], look: [0, 150, 0] }, drift: 0.4 })
     .add({ t0: T0(9), from: { pos: [140, 115, 70], look: [40, 160, -15] }, to: { pos: [88, 180, 32], look: [33, 175, -10] }, drift: 0.3 })
     .add({ t0: T0(11), orbit: { center: [-7, 0, -7], radius: 300, radius2: 270, height: 90, height2: 150, a0: -0.2, a1: 0.9, lookY: 125 }, push: 0 })
     .add({ t0: T0(12), from: { pos: [190, 290, 190], look: [5, 200, 5] }, to: { pos: [150, 265, 150], look: [10, 205, 10] }, drift: 0.2 })
     .add({ t0: T0(14), from: { pos: [130, 225, 150], look: [25, 225, 25] }, to: { pos: [98, 245, 112], look: [28, 222, 28] } })
-    .add({ t0: T0(15), from: { pos: [130, 120, 135], look: [c, YT, c] }, to: { pos: [c + 14, YT + 14, c + 16], look: [c - 2, YT, c - 1] }, ease: ease.inOut, push: 0, drift: 0.25 })
-    .add({ t0: T0(17), from: { pos: gusAt(0).add(V3(16, 8, 4)).toArray(), look: gusAt(0.25).toArray() }, to: { pos: gusAt(0.82).add(V3(14, 8, 2)).toArray(), look: gusAt(1.05).toArray() }, ease: ease.linear, push: 0, drift: 0 })
-    .add({ t0: T0(18), orbit: { center: [-7, 0, -7], radius: 340, radius2: 310, height: 120, height2: 70, a0: 1.0, a1: 2.0, lookY: 115 }, push: 0 })
-    .add({ t0: T0(19), from: { pos: [340, 150, 250], look: [-7, 170, -7] }, to: { pos: [c + 30, TOP + 14, c + 34], look: [c + 12, TOP + 3, c + 14] }, ease: ease.inOut, push: 0, drift: 0.3 });
+    .add({ t0: T0(15), from: { pos: [110, 215, 118], look: [c, YT, c] }, to: { pos: [c + 12, YT + 11, c + 14], look: [c - 3, YT, c - 2] }, ease: ease.inOut, push: 0, drift: 0.7 })
+    .add({ t0: T0(17), from: { pos: gusAt(0).add(V3(12, 4, 6)).toArray(), look: gusAt(0.25).toArray() }, to: { pos: gusAt(0.85).add(V3(9, 3, 5)).toArray(), look: gusAt(1.05).toArray() }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: T0(18), orbit: { center: [-7, 0, -7], radius: 330, radius2: 300, height: 210, height2: 170, a0: 1.0, a1: 1.8, lookY: 110 }, push: 0 })
+    .add({ t0: T0(19), from: { pos: [340, 150, 250], look: [-7, 170, -7] }, to: { pos: [c + 34, TOP + 15, c + 38], look: [c + 12, TOP + 4, c + 14] }, ease: ease.inOut, push: 0, drift: 0.3 });
 
   dir.punch([T0(2), T0(4), at(/^six/i, T0(6)), at(/^75|seventy/i, T0(7)), T0(9), at(/doubled/i, T0(10)), at(/^2/, T0(11) + 1), at(/christmas/i, T0(14)), T0(15), at(/pants/i, T0(17)), at(/^234/, T0(18)), T0(19) + 0.6]
     .filter(x => x != null).map(t => ({ t, amount: 6 })));
@@ -350,7 +368,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (!kit.isClear(occ, camera.position.toArray(), target, 2)) console.error(`BLOCKED: ${name} @${tt.toFixed(1)}`);
   };
   check('lean', T0(6) + 1, [62, 90, -78]); check('75', T0(7) + 2, [c + 21, YT - 2, 20]); check('grid', T0(10) + 2, [40, 165, -20]);
-  check('join', T0(14) + 2, [25, 225, 25]); check('gus', T0(17) + 2, gusAt(0.5).toArray());
+  check('join', T0(14) + 2, [c + 20, TOP, c + 20]); check('gus', T0(17) + 2, gusAt(0.5).toArray());
   console.error(`cctv: rods ${ALL.map(s => s.rods.length).join('/')}`);
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
 }

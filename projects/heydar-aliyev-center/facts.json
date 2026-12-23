@@ -1,0 +1,93 @@
+{
+ "building": "Heydar Aliyev Center",
+ "city": "Baku",
+ "architect": "Zaha Hadid Architects (Zaha Hadid, Patrik Schumacher; project designer Saffet Kaya Bekiroglu)",
+ "year": 2012,
+ "facts": [
+  {
+   "claim": "In 2007 Zaha Hadid Architects was appointed design architect of the Center after a competition",
+   "source": "https://www.zha.com/projects/architecture/heydar-aliyev-centre"
+  },
+  {
+   "claim": "Programme: a 1,000-seat auditorium, conference centre, library and museum (tripartite programme of museum, library and conference center); some sources give 967 seats for the auditorium",
+   "source": "https://www.architectmagazine.com/design/buildings/heydar-aliyev-cultural-center-designed-by-zaha-hadid-architects_o"
+  },
+  {
+   "claim": "The 1,000-seat auditorium is lined with pleated oak paneling",
+   "source": "https://www.architecturalrecord.com/features/2013/1311-Heydar-Aliyev-Culture.asp"
+  },
+  {
+   "claim": "The design breaks from the rigid and often monumental Soviet architecture that is prevalent in Baku",
+   "source": "https://www.zha.com/projects/architecture/heydar-aliyev-centre"
+  },
+  {
+   "claim": "All functions of the Center, together with entrances, are represented by folds in a single continuous surface; the fluid volume folds up from the landscape",
+   "source": "https://www.dezeen.com/2013/11/14/zaha-hadid-heydar-aliyev-centre-baku/"
+  },
+  {
+   "claim": "The design establishes a continuous, fluid relationship between its surrounding plaza and the building's interior; undulations, bifurcations and folds modify the plaza surface into an architectural landscape",
+   "source": "https://www.archdaily.com/448774/heydar-aliyev-center-zaha-hadid-architects"
+  },
+  {
+   "claim": "Nary a right angle in sight: the complex challenges notions of geometry and gravity",
+   "source": "https://www.architectmagazine.com/government-projects/heydar-aliyev-cultural-center.aspx"
+  },
+  {
+   "claim": "A topographic drop once split the site in two; a precisely terraced landscape creates connections and avoids additional excavation and landfill, turning a site disadvantage into a key design feature",
+   "source": "https://domusweb.it/en/architecture/2013/11/15/heydar_aliyev_center.html"
+  },
+  {
+   "claim": "Site area 111,292 m2; total floor area 101,801 m2",
+   "source": "https://divisare.com/projects/244590-zaha-hadid-architects-helene-binet-hufton-crow-heydar-aliyev-center"
+  },
+  {
+   "claim": "Structure: two collaborating systems, a concrete structure combined with a space frame; the surface geometry led to curved 'boot columns' on the west and tapering 'dovetail' cantilever beams on the east supporting the envelope",
+   "source": "https://www.zha.com/projects/architecture/heydar-aliyev-centre"
+  },
+  {
+   "claim": "To achieve large column-free spaces, vertical structural elements are absorbed by the envelope and curtain wall system",
+   "source": "https://www.zha.com/projects/architecture/heydar-aliyev-centre"
+  },
+  {
+   "claim": "The space frame enabled construction of a free-form structure and saved significant time; it is a MERO-TSK spherical-node tubular space frame",
+   "source": "https://riunet.upv.es/bitstream/10251/7071/1/PAP_SANCHEZ_1263.pdf"
+  },
+  {
+   "claim": "Space frame: museum 12,569 members and 3,266 nodes; auditorium 17,269 members and 4,513 nodes",
+   "source": "https://www.competitionline.com/de/news/preisgruppe/32557"
+  },
+  {
+   "claim": "Derived: 12,569 + 17,269 = 29,838 members in the museum and auditorium space frames, i.e. almost 30,000",
+   "source": "derived from competitionline member counts",
+   "derived": true
+  },
+  {
+   "claim": "Total surface space frame area approx. 33,000 m2; inner skin surface area over 22,000 m2",
+   "source": "https://www.competitionline.com/de/news/preisgruppe/53460"
+  },
+  {
+   "claim": "Cladding: 13,000 unique glass-fibre reinforced polyester (GFRP) panels covering about 40,000 m2, plus 3,150 glass-fibre reinforced concrete (GFRC) panels covering 10,000 m2; GFRC on the lower sections, lighter GFRP on the roof",
+   "source": "https://www.dezeen.com/2013/11/14/zaha-hadid-heydar-aliyev-centre-baku/"
+  },
+  {
+   "claim": "The white solid skin is an open-joint rain-screen cladding on a secondary steel substructure fixed to the space frame; a steady, invisible transition between the skin and the plaza",
+   "source": "https://wernersobek.com/focus/hac"
+  },
+  {
+   "claim": "The substructure incorporates a flexible relationship between the rigid grid of the space frame and the free-form exterior cladding seams",
+   "source": "https://www.zha.com/projects/architecture/heydar-aliyev-centre"
+  },
+  {
+   "claim": "Numerous studies of the surface geometry rationalised the panels while keeping continuity across building and landscape; the architects compare the surface to music and the seams between panels to its rhythm",
+   "source": "https://divisare.com/projects/244590-zaha-hadid-architects-helene-binet-hufton-crow-heydar-aliyev-center"
+  },
+  {
+   "claim": "Soft opening 10 May 2012",
+   "source": "https://wikipedia.com/wiki/Heydar_Aliyev_Center"
+  },
+  {
+   "claim": "Won the Design Museum's Design of the Year 2014; the first architectural project to win the overall award, and Hadid the first woman to win the top prize",
+   "source": "https://bdcnetwork.com/zaha-hadids-flowing-heydar-aliyev-center-named-design-year-2014"
+  }
+ ]
+}

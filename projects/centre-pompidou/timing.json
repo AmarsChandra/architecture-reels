@@ -1,0 +1,131 @@
+{
+ "duration": 80.879,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.671,
+   "text": "You're asked to drop a giant culture centre into old Paris, with floors you can rearrange any way you like."
+  },
+  {
+   "i": 1,
+   "t0": 5.791,
+   "t1": 10.674,
+   "text": "Six hundred and eighty one teams enter the competition, and most of them fill the whole plot."
+  },
+  {
+   "i": 2,
+   "t0": 10.794,
+   "t1": 13.934,
+   "text": "So you start simple, with one big box covering the whole site."
+  },
+  {
+   "i": 3,
+   "t0": 14.054,
+   "t1": 14.931,
+   "text": "Small problem."
+  },
+  {
+   "i": 4,
+   "t0": 15.051,
+   "t1": 19.296,
+   "text": "Inside, columns, ducts, pipes and lift shafts are everywhere, so nothing can move."
+  },
+  {
+   "i": 5,
+   "t0": 19.416,
+   "t1": 20.193,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 6,
+   "t0": 20.313,
+   "t1": 25.251,
+   "text": "You turn the building inside out, and hang every pipe, duct, lift and escalator on the outside."
+  },
+  {
+   "i": 7,
+   "t0": 25.371,
+   "t1": 30.21,
+   "text": "Now each floor is one clear room, forty eight metres wide, with no columns in the way."
+  },
+  {
+   "i": 8,
+   "t0": 30.33,
+   "t1": 33.076,
+   "text": "Trouble is, a beam that long wants to sag in the middle."
+  },
+  {
+   "i": 9,
+   "t0": 33.196,
+   "t1": 33.906,
+   "text": "Easy fix."
+  },
+  {
+   "i": 10,
+   "t0": 34.026,
+   "t1": 39.285,
+   "text": "On every column you hang a gerberette, a cast steel bracket eight metres long and weighing ten tonnes."
+  },
+  {
+   "i": 11,
+   "t0": 39.405,
+   "t1": 44.882,
+   "text": "The beam pushes down the inner end, a rod ties down the outer end, and it balances like a seesaw."
+  },
+  {
+   "i": 12,
+   "t0": 45.002,
+   "t1": 48.568,
+   "text": "Repeat that one hundred and sixty eight times, and the frame stands up."
+  },
+  {
+   "i": 13,
+   "t0": 48.688,
+   "t1": 51.115,
+   "text": "But now the outside looks like a tangle of tubes."
+  },
+  {
+   "i": 14,
+   "t0": 51.235,
+   "t1": 57.175,
+   "text": "So you colour code them: blue for air, green for water, yellow for electricity, and red for moving people."
+  },
+  {
+   "i": 15,
+   "t0": 57.295,
+   "t1": 61.954,
+   "text": "Gus the pigeon mistakes the green water pipe for a fountain, and pecks it until it pecks back."
+  },
+  {
+   "i": 16,
+   "t0": 62.074,
+   "t1": 63.019,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 17,
+   "t0": 63.139,
+   "t1": 68.646,
+   "text": "You run the escalators up the front in a glass tube, zigzagging to the roof, so the ride becomes the view."
+  },
+  {
+   "i": 18,
+   "t0": 68.766,
+   "t1": 74.58,
+   "text": "For the grand finale, you squeeze it onto half the site, and give the other half to Paris as a sloping public square."
+  },
+  {
+   "i": 19,
+   "t0": 74.7,
+   "t1": 78.181,
+   "text": "And that, my friend, is how you design the Centre Pompidou in Paris."
+  },
+  {
+   "i": 20,
+   "t0": 78.301,
+   "t1": 80.059,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

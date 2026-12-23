@@ -1,0 +1,73 @@
+{
+ "building": "Millau Viaduct",
+ "city": "Millau",
+ "architect": "Michel Virlogeux (engineer) with Foster + Partners",
+ "year": 2004,
+ "facts": [
+  {
+   "claim": "Before the viaduct, summer holiday traffic on the Paris-Spain route (A75) jammed in the Tarn valley through the town of Millau; tailbacks reportedly reached about 20 km",
+   "source": "https://www.aol.com/world-tallest-bridge-changed-map-093109959.html"
+  },
+  {
+   "claim": "The viaduct bypasses the town, crossing the Tarn valley; total length 2,460 m (2460 m) over eight spans: two side spans of 204 m and six inner spans of 342 m",
+   "source": "https://structurae.net/en/structures/millau-viaduct"
+  },
+  {
+   "claim": "The deck rises about 270 m above the River Tarn",
+   "source": "https://en.wikipedia.org/wiki/Millau_Viaduct"
+  },
+  {
+   "claim": "Seven concrete piers; the tallest, pier P2, is about 245 m high",
+   "source": "https://www.afgc.asso.fr/app/uploads/2018/05/Servant.pdf"
+  },
+  {
+   "claim": "Highest mast top stands 343 m above the ground, 19 m higher than the Eiffel Tower",
+   "source": "https://www.aljazeera.com/news/2004/12/18/chirac-opens-worlds-highest-bridge"
+  },
+  {
+   "claim": "The top 90 m of each pier shaft is split into two thinner legs, giving the deck the horizontal flexibility to follow its thermal expansion and contraction (up to about 600 mm at the ends)",
+   "source": "https://www.afgc.asso.fr/app/uploads/2018/05/Servant.pdf"
+  },
+  {
+   "claim": "The steel deck (about 36,000 tonnes) was launched horizontally from both ends of the valley toward the middle, over the concrete piers and seven temporary steel support towers",
+   "source": "https://www.roadsbridges.com/head-and-shoulders-above-clouds"
+  },
+  {
+   "claim": "Hydraulic launchers on the piers and temporary towers pushed the deck about 600 mm per cycle, controlled from a central control room; GPS was used to monitor the deck geometry during launching",
+   "source": "https://www.constructionequipmentguide.com/millau-viaduct-rises-to-a-record-height/5308?markdown=1"
+  },
+  {
+   "claim": "Tallest temporary support tower about 173 m",
+   "source": "https://www.roadsbridges.com/head-and-shoulders-above-clouds"
+  },
+  {
+   "claim": "Deck launch completed (two halves joined) on 28 May 2004",
+   "source": "https://structurae.net/en/structures/millau-viaduct"
+  },
+  {
+   "claim": "Deck is curved in plan with a radius of 20,000 m (20 km) and has a constant slope of 3.025% (about 3 percent), so drivers see where they are going instead of feeling they are flying into the void",
+   "source": "https://structurae.net/en/structures/millau-viaduct"
+  },
+  {
+   "claim": "Transparent wind screens about 3 m (10 ft) tall line the deck edges to shelter vehicles from crosswinds",
+   "source": "https://siteselection.com/ssinsider/snapshot/sf050103.htm"
+  },
+  {
+   "claim": "The side screens reduce the effect of the wind on vehicles by about 50% (half)",
+   "source": "https://structurae.net/en/structures/millau-viaduct"
+  },
+  {
+   "claim": "Seven masts, each about 87 m tall, each with eleven pairs of stay cables; 154 stay cables in total",
+   "source": "https://www.afgc.asso.fr/app/uploads/2009/12/08-Haubans-viaduc-de-Millau.pdf"
+  },
+  {
+   "claim": "7 masts x 11 pairs x 2 = 154 cables",
+   "derived": true,
+   "source": "https://www.afgc.asso.fr/app/uploads/2009/12/08-Haubans-viaduc-de-Millau.pdf"
+  },
+  {
+   "claim": "Inaugurated 14 December 2004, opened to traffic 16 December 2004",
+   "source": "https://en.wikipedia.org/wiki/Millau_Viaduct"
+  }
+ ]
+}

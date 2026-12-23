@@ -1,0 +1,112 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every summer
+Dialogue: 0,0:00:00.92,0:00:02.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Holiday traffic chokes
+Dialogue: 0,0:00:02.00,0:00:02.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The little town
+Dialogue: 0,0:00:02.62,0:00:03.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of Millau
+Dialogue: 0,0:00:03.54,0:00:03.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And you must
+Dialogue: 0,0:00:03.96,0:00:04.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Send it over
+Dialogue: 0,0:00:04.58,0:00:05.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant valley
+Dialogue: 0,0:00:05.56,0:00:06.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:06.00,0:00:06.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.80,0:00:07.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A road that
+Dialogue: 0,0:00:07.50,0:00:08.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Zigzags down one
+Dialogue: 0,0:00:08.48,0:00:09.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Side and back
+Dialogue: 0,0:00:09.20,0:00:10.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up the other
+Dialogue: 0,0:00:10.06,0:00:10.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.90,0:00:11.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That's the same
+Dialogue: 0,0:00:11.42,0:00:12.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}20-kilometer traffic
+Dialogue: 0,0:00:12.60,0:00:13.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Jam
+Dialogue: 0,0:00:13.24,0:00:14.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just with nicer
+Dialogue: 0,0:00:14.04,0:00:14.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Views
+Dialogue: 0,0:00:14.66,0:00:15.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you jump
+Dialogue: 0,0:00:15.10,0:00:16.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole valley
+Dialogue: 0,0:00:16.22,0:00:18.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}2,460 meters long
+Dialogue: 0,0:00:18.94,0:00:20.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}270 meters up
+Dialogue: 0,0:00:20.64,0:00:21.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:21.46,0:00:22.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your tallest pier
+Dialogue: 0,0:00:22.22,0:00:23.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now stands 245
+Dialogue: 0,0:00:23.50,0:00:24.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters high
+Dialogue: 0,0:00:24.96,0:00:25.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:25.96,0:00:26.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steel grows in
+Dialogue: 0,0:00:26.68,0:00:27.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The summer heat
+Dialogue: 0,0:00:27.20,0:00:27.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the deck
+Dialogue: 0,0:00:27.96,0:00:28.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Keeps shoving the
+Dialogue: 0,0:00:28.70,0:00:29.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tops of your
+Dialogue: 0,0:00:29.18,0:00:30.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stiff piers
+Dialogue: 0,0:00:30.06,0:00:30.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:30.88,0:00:31.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You split the
+Dialogue: 0,0:00:31.26,0:00:32.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top 90 meters
+Dialogue: 0,0:00:32.14,0:00:32.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of every pier
+Dialogue: 0,0:00:32.86,0:00:33.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into two thinner
+Dialogue: 0,0:00:33.62,0:00:34.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Legs
+Dialogue: 0,0:00:34.24,0:00:34.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So they flex
+Dialogue: 0,0:00:34.92,0:00:35.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Instead of crack
+Dialogue: 0,0:00:35.94,0:00:36.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But how do
+Dialogue: 0,0:00:36.24,0:00:36.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You lift a
+Dialogue: 0,0:00:36.80,0:00:38.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}36,000-ton deck this
+Dialogue: 0,0:00:38.48,0:00:38.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}High?
+Dialogue: 0,0:00:38.88,0:00:39.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You don't
+Dialogue: 0,0:00:39.46,0:00:39.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You build it
+Dialogue: 0,0:00:39.86,0:00:40.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On both hilltops
+Dialogue: 0,0:00:40.72,0:00:41.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And push it
+Dialogue: 0,0:00:41.32,0:00:42.21,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sideways
+Dialogue: 0,0:00:42.36,0:00:43.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}600 millimeters at
+Dialogue: 0,0:00:43.40,0:00:44.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A time
+Dialogue: 0,0:00:44.16,0:00:44.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hydraulic launchers
+Dialogue: 0,0:00:44.76,0:00:45.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the piers
+Dialogue: 0,0:00:45.38,0:00:46.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And seven temporary
+Dialogue: 0,0:00:46.36,0:00:47.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Towers inch it
+Dialogue: 0,0:00:47.24,0:00:47.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Forward
+Dialogue: 0,0:00:47.98,0:00:49.41,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Guided by GPS
+Dialogue: 0,0:00:49.48,0:00:49.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:49.96,0:00:50.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:50.50,0:00:52.01,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In May 2004
+Dialogue: 0,0:00:52.02,0:00:52.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The two halves
+Dialogue: 0,0:00:52.52,0:00:53.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meet in the
+Dialogue: 0,0:00:53.10,0:00:53.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sky
+Dialogue: 0,0:00:53.48,0:00:54.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So drivers don't
+Dialogue: 0,0:00:54.32,0:00:55.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Feel they're flying
+Dialogue: 0,0:00:55.08,0:00:55.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Off a cliff
+Dialogue: 0,0:00:55.62,0:00:56.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You give the
+Dialogue: 0,0:00:56.48,0:00:57.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Road a gentle
+Dialogue: 0,0:00:57.12,0:00:58.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Curve and slope
+Dialogue: 0,0:00:58.26,0:00:58.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up here
+Dialogue: 0,0:00:58.64,0:00:59.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The crosswind can
+Dialogue: 0,0:00:59.30,0:01:00.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shove a truck
+Dialogue: 0,0:01:00.14,0:01:00.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you add
+Dialogue: 0,0:01:00.80,0:01:02.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}3-meter windscreens
+Dialogue: 0,0:01:02.04,0:01:02.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That cut it
+Dialogue: 0,0:01:02.50,0:01:03.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In half
+Dialogue: 0,0:01:03.20,0:01:03.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus tried surfing
+Dialogue: 0,0:01:03.92,0:01:04.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That wind across
+Dialogue: 0,0:01:04.62,0:01:05.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The valley
+Dialogue: 0,0:01:05.12,0:01:06.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And bounced straight
+Dialogue: 0,0:01:06.30,0:01:07.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Off the glass
+Dialogue: 0,0:01:07.22,0:01:07.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:07.64,0:01:08.51,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:08.66,0:01:09.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Seven masts rise
+Dialogue: 0,0:01:09.58,0:01:10.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With 11 pairs
+Dialogue: 0,0:01:10.52,0:01:11.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of cables each
+Dialogue: 0,0:01:11.72,0:01:12.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the tallest
+Dialogue: 0,0:01:12.30,0:01:13.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tip beats the
+Dialogue: 0,0:01:13.12,0:01:13.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eiffel Tower
+Dialogue: 0,0:01:13.74,0:01:14.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:14.28,0:01:14.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:14.92,0:01:15.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:15.58,0:01:16.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Millau
+Dialogue: 0,0:01:16.38,0:01:17.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Viaduct in southern
+Dialogue: 0,0:01:17.30,0:01:18.13,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}France
+Dialogue: 0,0:01:18.18,0:01:18.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:18.40,0:01:18.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:18.94,0:01:19.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

@@ -1,0 +1,131 @@
+{
+ "duration": 80.573,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.434,
+   "text": "Every summer, holiday traffic chokes the little town of Millau, and you must send it over a giant valley."
+  },
+  {
+   "i": 1,
+   "t0": 5.554,
+   "t1": 9.766,
+   "text": "So you start simple: a road that zigzags down one side and back up the other."
+  },
+  {
+   "i": 2,
+   "t0": 9.886,
+   "t1": 10.764,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.884,
+   "t1": 14.53,
+   "text": "That's the same twenty kilometre traffic jam, just with nicer views."
+  },
+  {
+   "i": 4,
+   "t0": 14.65,
+   "t1": 20.444,
+   "text": "So you jump the whole valley: two thousand four hundred and sixty metres long, two hundred and seventy metres up."
+  },
+  {
+   "i": 5,
+   "t0": 20.564,
+   "t1": 24.834,
+   "text": "Trouble is, your tallest pier now stands two hundred and forty five metres high."
+  },
+  {
+   "i": 6,
+   "t0": 24.954,
+   "t1": 25.731,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 7,
+   "t0": 25.851,
+   "t1": 29.88,
+   "text": "Steel grows in the summer heat, so the deck keeps shoving the tops of your stiff piers."
+  },
+  {
+   "i": 8,
+   "t0": 30.0,
+   "t1": 30.709,
+   "text": "Easy fix."
+  },
+  {
+   "i": 9,
+   "t0": 30.829,
+   "t1": 35.758,
+   "text": "You split the top ninety metres of every pier into two thinner legs, so they flex instead of crack."
+  },
+  {
+   "i": 10,
+   "t0": 35.878,
+   "t1": 38.746,
+   "text": "But how do you lift a thirty six thousand tonne deck this high?"
+  },
+  {
+   "i": 11,
+   "t0": 38.866,
+   "t1": 43.824,
+   "text": "You don't: you build it on both hilltops and push it sideways, six hundred millimetres at a time."
+  },
+  {
+   "i": 12,
+   "t0": 43.944,
+   "t1": 49.33,
+   "text": "Hydraulic launchers on the piers and seven temporary towers inch it forward, guided by GPS."
+  },
+  {
+   "i": 13,
+   "t0": 49.45,
+   "t1": 50.395,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 14,
+   "t0": 50.515,
+   "t1": 53.435,
+   "text": "In May two thousand four, the two halves meet in the sky."
+  },
+  {
+   "i": 15,
+   "t0": 53.555,
+   "t1": 58.019,
+   "text": "So drivers don't feel they're flying off a cliff, you give the road a gentle curve and slope."
+  },
+  {
+   "i": 16,
+   "t0": 58.139,
+   "t1": 62.953,
+   "text": "Up here, the crosswind can shove a truck, so you add three metre wind screens that cut it in half."
+  },
+  {
+   "i": 17,
+   "t0": 63.073,
+   "t1": 67.106,
+   "text": "Gus tried surfing that wind across the valley, and bounced straight off the glass."
+  },
+  {
+   "i": 18,
+   "t0": 67.226,
+   "t1": 73.835,
+   "text": "For the grand finale, seven masts rise with eleven pairs of cables each, and the tallest tip beats the Eiffel Tower."
+  },
+  {
+   "i": 19,
+   "t0": 73.955,
+   "t1": 77.875,
+   "text": "And that, my friend, is how you design the Millau Viaduct in southern France."
+  },
+  {
+   "i": 20,
+   "t0": 77.995,
+   "t1": 79.753,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "duration": 79.552,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.629,
+   "text": "You need an office tower on a cramped City of London corner, and the street below must stay calm."
+  },
+  {
+   "i": 1,
+   "t0": 4.749,
+   "t1": 7.226,
+   "text": "So you start simple, with one tall glass box."
+  },
+  {
+   "i": 2,
+   "t0": 7.346,
+   "t1": 8.223,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 8.343,
+   "t1": 12.611,
+   "text": "A flat-fronted tower shoves about two thirds of the wind straight down onto the pavement."
+  },
+  {
+   "i": 4,
+   "t0": 12.731,
+   "t1": 16.456,
+   "text": "Hats fly, umbrellas flip, and nobody wants to stand in your plaza."
+  },
+  {
+   "i": 5,
+   "t0": 16.576,
+   "t1": 22.286,
+   "text": "So you round the box into a cylinder, bulge the middle, and taper both ends, so the wind slides around it."
+  },
+  {
+   "i": 6,
+   "t0": 22.406,
+   "t1": 26.67,
+   "text": "Trouble is, office workers hate columns, and a curvy shell is hard to hold up."
+  },
+  {
+   "i": 7,
+   "t0": 26.79,
+   "t1": 27.499,
+   "text": "Easy fix."
+  },
+  {
+   "i": 8,
+   "t0": 27.619,
+   "t1": 33.001,
+   "text": "You wrap it in a diamond grid of steel, so the skin carries the load and every floor stays column free."
+  },
+  {
+   "i": 9,
+   "t0": 33.12,
+   "t1": 33.897,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 10,
+   "t0": 34.017,
+   "t1": 40.125,
+   "text": "You cut six triangles out of every floor, and turn each floor five degrees, so the gaps spiral up the tower."
+  },
+  {
+   "i": 11,
+   "t0": 40.245,
+   "t1": 45.874,
+   "text": "Those spiral light wells pull in daylight and fresh air, aiming to use half the energy of a normal tower."
+  },
+  {
+   "i": 12,
+   "t0": 45.994,
+   "t1": 49.292,
+   "text": "From outside, the spirals show up as those famous dark stripes."
+  },
+  {
+   "i": 13,
+   "t0": 49.412,
+   "t1": 52.147,
+   "text": "But curved glass on a tower this big costs a fortune."
+  },
+  {
+   "i": 14,
+   "t0": 52.267,
+   "t1": 58.619,
+   "text": "So every panel is a flat triangle or diamond, and the only curved piece of glass is the lens right at the top."
+  },
+  {
+   "i": 15,
+   "t0": 58.739,
+   "t1": 59.684,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 16,
+   "t0": 59.804,
+   "t1": 64.17,
+   "text": "Under that lens you put a bar with a three hundred and sixty degree view over London."
+  },
+  {
+   "i": 17,
+   "t0": 64.29,
+   "t1": 68.501,
+   "text": "Gus the pigeon spots the bar, but the glass is so clean he flies straight into it."
+  },
+  {
+   "i": 18,
+   "t0": 68.621,
+   "t1": 73.814,
+   "text": "For the grand finale, you take it to a hundred and eighty metres, and London names it after a pickle."
+  },
+  {
+   "i": 19,
+   "t0": 73.934,
+   "t1": 76.854,
+   "text": "And that, my friend, is how you design the Gherkin in London."
+  },
+  {
+   "i": 20,
+   "t0": 76.974,
+   "t1": 78.732,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

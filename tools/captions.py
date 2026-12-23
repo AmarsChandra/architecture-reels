@@ -24,6 +24,46 @@ for op,i1,i2,j1,j2 in difflib.SequenceMatcher(None,a,b,autojunk=False).get_opcod
     elif op=="delete":
         t=W[-1]["e"] if W else 0.0
         W+=[{"s":t,"e":t+0.05,"w":S[i1+k]} for k in range(i2-i1)]
+# --- number words -> digits ("five hundred and eight" -> "508"); keeps small lone numbers and ordinals as words ---
+_U={w:i for i,w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+_T={w:10*(i+2) for i,w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split())}
+_M={"hundred":100,"thousand":1000,"million":1000000}
+_ORD=set("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth thirtieth fortieth fiftieth sixtieth seventieth eightieth ninetieth hundredth thousandth".split())
+def _core(t): return re.sub(r"[^a-z\-]","",t.lower())
+def _isnum(t): return all(p in _U or p in _T or p in _M for p in _core(t).split("-")) and _core(t)!=""
+def _val(toks):
+    total=cur=0
+    for t in toks:
+        for p in _core(t).split("-"):
+            if p in _U: cur+=_U[p]
+            elif p in _T: cur+=_T[p]
+            elif p=="hundred": cur=max(cur,1)*100
+            else: total+=max(cur,1)*_M[p]; cur=0
+    return total+cur
+def numwords(items,get,make):
+    """items: list of tokens; get(item)->text; make(first_item,last_item,text)->new item"""
+    out=[];i=0
+    while i<len(items):
+        # "600" "and" "one" -> 601 (Whisper mixing digits and words)
+        if re.fullmatch(r"\d+00",get(items[i])) and i+2<len(items) and _core(get(items[i+1]))=="and" and _isnum(get(items[i+2])):
+            j=i+2
+            while j<len(items) and _isnum(get(items[j])) and not re.search(r"[.,!?;:]$",get(items[j-1])) : j+=1
+            v=int(get(items[i]))+_val([get(x) for x in items[i+2:j]]); tail=re.search(r"[^\w]*$",get(items[j-1])).group(0)
+            out.append(make(items[i],items[j-1],f"{v:,}"+tail)); i=j; continue
+        if _isnum(get(items[i])) and _core(get(items[i])) not in _M:
+            j=i+1
+            while j<len(items) and not re.search(r"[.,!?;:]$",get(items[j-1])) and (_isnum(get(items[j])) or (_core(get(items[j]))=="and" and j+1<len(items) and _isnum(get(items[j+1])) and _core(get(items[j-1])) in ("hundred","thousand","million"))): j+=1
+            while j>i+1 and _core(get(items[j-1]))=="and": j-=1
+            seq=items[i:j];v=_val([get(x) for x in seq if _core(get(x))!="and"])
+            if j<len(items) and _core(get(seq[-1])) in _M and re.fullmatch(r"\d{1,3}(,\d{3})*[.,!?;:]?",get(items[j])):
+                v+=int(re.sub(r"\D","",get(items[j])));seq=items[i:j+1];j+=1   # "one million," + "56,006"
+            nxt=_core(get(items[j])) if j<len(items) else ""
+            if (len(seq)>1 or v>=10) and nxt not in _ORD and not any(_core(get(x)).split("-")[-1] in _ORD for x in seq):
+                tail=re.search(r"[^\w]*$",get(seq[-1])).group(0)
+                out.append(make(seq[0],seq[-1],f"{v:,}"+tail));i=j;continue
+        out.append(items[i]);i+=1
+    return out
+W=numwords(W,lambda w:w["w"],lambda a,b,t:{"s":a["s"],"e":b["e"],"w":t})
 chunks=[];cur=[]
 for i,w in enumerate(W):
     cur.append(w);txt=w["w"]

@@ -1,0 +1,25 @@
+{
+ "building": "Beijing National Stadium (Bird's Nest)",
+ "city": "Beijing",
+ "architect": "Herzog & de Meuron with ArupSport and China Architecture Design & Research Group",
+ "year": 2008,
+ "facts": [
+  {"claim": "Main stadium of the 2008 Summer Olympics; hosted the 2008 opening ceremony", "source": "https://en.wikipedia.org/wiki/Beijing_National_Stadium"},
+  {"claim": "Olympic capacity 91,000, including about 11,000 temporary seats; about 80,000 after the Games", "source": "https://en.wikipedia.org/wiki/Beijing_National_Stadium"},
+  {"claim": "Pattern of the interwoven steel inspired by Chinese 'crazed' (crackle-glaze) pottery; popularly called the bird's nest", "source": "https://www.arup.com/projects/chinese-national-stadium/"},
+  {"claim": "Design team began by studying Chinese ceramics; two structures: a red concrete seating bowl and a steel frame around it", "source": "https://architecturalrecord.com/articles/8109-national-stadium"},
+  {"claim": "Twenty-four trussed columns rise from the base ellipse and support trussed portal frames spanning the stadium; secondary 'random-looking' steel blends them into the weave", "source": "https://www.slideshare.net/slideshow/structure-of-national-stadium-bejing/120720153"},
+  {"claim": "Steel lattice is the structure and the facade at once (structure, facade and roof are one)", "source": "https://illustrarch.com/famous-buildings/120700-beijing-national-stadium.html"},
+  {"claim": "Originally designed with a retractable roof; in June 2004 the moving roof was omitted as a cost-saving measure", "source": "https://arup.com/globalassets/downloads/arup-journal/the-arup-journal-2009-issue-1.pdf"},
+  {"claim": "Dropping the roof allowed a larger opening above the pitch and reduced the steel used (about 45,000 to 42,000 tons)", "source": "https://www.tekla.com/resources/steel/olympic-stadium-birds-nest"},
+  {"claim": "Retractable roof and 9,000 seats cut; budget brought to $290 million from $500 million", "source": "https://en.wikipedia.org/wiki/Beijing_National_Stadium"},
+  {"claim": "About 42,000 tons of steel (Guinness: 38,101 metric tonnes = 42,000 short tons)", "source": "https://www.guinnessworldrecords.com/world-records/92895-largest-steel-structure"},
+  {"claim": "333 m long, 294 m wide, 69 m high", "source": "https://www.vinci-construction-projets.com/en/realisations/beijing-olympic-stadium/"},
+  {"claim": "Gaps filled with inflated translucent ETFE cushions for weather and wind protection", "source": "https://illustrarch.com/famous-buildings/120700-beijing-national-stadium.html"},
+  {"claim": "White translucent PTFE membrane hung under the roof as an acoustic ceiling", "source": "https://covid-19.chinadaily.com.cn/yuanda/2008-07/31/content_6894357_2.htm"},
+  {"claim": "Concrete bowl and steel frame are two independent structures about 50 feet apart", "source": "https://dome.mit.edu/handle/1721.3/85113"},
+  {"claim": "Roof separated from the seating bowl to make it earthquake resistant; stiff short-span bowl and flexible long-span roof respond differently", "source": "https://www.worldconstructionnetwork.com/projects/national_stadium"},
+  {"claim": "In 2022 it became the first venue to host opening ceremonies of both a Summer and a Winter Olympics", "source": "https://olympics.com/en/news/the-bird-s-nest"},
+  {"claim": "Derived: 38,101 t of steel / about 7,300 t of iron in the Eiffel Tower = about five Eiffel Towers", "source": "derived from Guinness figure and the Eiffel Tower's ~7,300 t metal structure (toureiffel.paris)", "derived": true}
+ ]
+}

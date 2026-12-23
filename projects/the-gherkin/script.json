@@ -1,0 +1,23 @@
+{"slug":"the-gherkin","title":"How the Gherkin was designed","sentences":[
+ {"text":"You need an office tower on a cramped City of London corner, and the street below must stay calm.","visual":"low fast fly through City street, buses and cabs, empty plaza site"},
+ {"text":"So you start simple, with one tall glass box.","visual":"glass box tower rises from the site"},
+ {"text":"Small problem.","visual":"push in at the base, wind streaks appear"},
+ {"text":"A flat-fronted tower shoves about two thirds of the wind straight down onto the pavement.","visual":"wind streaks hit the face and dive down to street, label 2/3"},
+ {"text":"Hats fly, umbrellas flip, and nobody wants to stand in your plaza.","visual":"pedestrians blown, hats fly, umbrellas invert"},
+ {"text":"So you round the box into a cylinder, bulge the middle, and taper both ends, so the wind slides around it.","visual":"box morphs to round bulging tapered form, wind streaks wrap around"},
+ {"text":"Trouble is, office workers hate columns, and a curvy shell is hard to hold up.","visual":"cutaway floor fills with a forest of columns, grumpy worker"},
+ {"text":"Easy fix.","visual":"close on facade"},
+ {"text":"You wrap it in a diamond grid of steel, so the skin carries the load and every floor stays column free.","visual":"diagrid ribbons grow up the tower, columns drop away, label COLUMN-FREE"},
+ {"text":"Here's the twist.","visual":"floor plates hover in a stack"},
+ {"text":"You cut six triangles out of every floor, and turn each floor five degrees, so the gaps spiral up the tower.","visual":"notched floors rotate one by one, gaps form spirals"},
+ {"text":"Those spiral light wells pull in daylight and fresh air, aiming to use half the energy of a normal tower.","visual":"air particles spiral up the wells, label HALF THE ENERGY"},
+ {"text":"From outside, the spirals show up as those famous dark stripes.","visual":"orbit, dark spiral bands fade onto the glass"},
+ {"text":"But curved glass on a tower this big costs a fortune.","visual":"crane lifts a big curved pane, pound signs"},
+ {"text":"So every panel is a flat triangle or diamond, and the only curved piece of glass is the lens right at the top.","visual":"curved pane snaps into flat facets, camera rises to glowing lens"},
+ {"text":"Now the fun part.","visual":"fly up to the dome"},
+ {"text":"Under that lens you put a bar with a three hundred and sixty degree view over London.","visual":"inside dome, bar ring with people, camera spins 360, label 360"},
+ {"text":"Gus the pigeon spots the bar, but the glass is so clean he flies straight into it.","visual":"Gus flies at the lens, bonk, stars, people laugh"},
+ {"text":"For the grand finale, you take it to a hundred and eighty metres, and London names it after a pickle.","visual":"height line grows to 180 m, giant pickle pops up beside"},
+ {"text":"And that, my friend, is how you design the Gherkin in London.","visual":"golden hour hero shot, title"},
+ {"text":"Follow, and Gus picks the next building.","visual":"Gus on top of the lens, moving camera"}
+]}

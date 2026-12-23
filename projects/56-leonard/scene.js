@@ -172,7 +172,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const coreMat = kit.mat(0x9da3a8, { unique: true, emissive: 0x5aa0ff, emissiveIntensity: 0 });
   for (const [x, z, w, d] of [[0, -3, 6.8, 0.8], [0, 3, 6.8, 0.8], [-3, 0, 0.8, 6], [3, 0, 0.8, 6]]) kit.box(core, [w, TOP, d], 0, [x, 0, z], { material: coreMat });
   const arrows = walls.filter((w, n) => n % 9 === 4).slice(0, 9).map(w => {
-    const a = arrow(kit, scene, 0xe8402f, 4); const [dx, dz] = w.userData.dir; a.rotation.y = Math.atan2(-dz, dx); a.visible = false; a.userData = w.userData; return a; });
+    const a = arrow(kit, scene, 0xe8402f, 4); a.scale.setScalar(1.5); const [dx, dz] = w.userData.dir; a.rotation.y = Math.atan2(-dz, dx); a.visible = false; a.userData = w.userData; return a; });
 
   // ---- balconies ----
   const LG = 30, LG0 = 27;           // Gus: floor 30 -> drops to floor 27 (south face, centre)
@@ -252,8 +252,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl25 = kit.label(scene, '25 FT', [cantX, Y(52) - 4.6, (r51[3] + r52[3]) / 2 + 1], 3.2);
   [dimRod, ...dimEnds, lbl25].forEach(o => (o.visible = false));
   const warnL = [[48, 3], [44, 2], [50, 0]].map(([L, i]) => { const [x, z] = colPos(fin[L], i); const w = kit.label(scene, '!', [x, Y(L) + H + 0.2, z + 1.5], 3, { color: '#ff4a2e', stroke: '#ffffff' }); w.visible = false; return w; });
-  const lblWalk = kit.label(scene, 'WALKING COLUMNS', [0, Y(52), 18], 4); lblWalk.visible = false;
-  const lblCore = kit.label(scene, 'SHEAR-WALL CORE', [0, Y(44), 16], 4.4); lblCore.visible = false;
+  const lblWalk = kit.label(scene, 'WALKING COLUMNS', [0, Y(52), 18], 4, { depthTest: false }); lblWalk.visible = false;
+  const lblCore = kit.label(scene, 'SHEAR-WALL CORE', [0, Y(44), 16], 4.4, { depthTest: false }); lblCore.visible = false;
   const lsDim = kit.rod(scene, [-13, Y(5) - 1.2, 16], [-19, Y(5) - 1.2, 16], 0.16, 0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.6 });
   const lbl20 = kit.label(scene, '20 FT', [-16, Y(5) - 3.0, 18], 3.0);
   [lsDim, lbl20].forEach(o => (o.visible = false));
@@ -264,6 +264,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const r56 = fin[56], gTop = [(r56[0] + r56[2]) / 2 + 3, TOP + 0.4, (r56[1] + r56[3]) / 2 + 4];
   const nextB = kit.bubble(scene, 'Next?', [gTop[0] + 1.5, gTop[1] + 2.4, gTop[2] + 0.5], 1.8); nextB.visible = false;
 
+  const yc = L => Y(L) + H / 2;
   // ---------------- helpers ----------------
   const pop = (o, t, t0, dur = 0.45) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));
   const vis = (o, t, a, b) => (o.visible = t >= a && t < b);
@@ -321,7 +322,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const per = paths.length / 2;
     paths.forEach((p, n) => { const kk = n % per; kit.growRod(p, xr > 0.3 && t >= T0(10) ? clamp((t - (T0(10) + 1.0 + kk * (D(10) - 2.0) / per)) / ((D(10) - 2.0) / per)) : 0); });
     pathMat.emissiveIntensity = 0.8 + 0.6 * Math.sin(t * 7);
-    showPop(lblWalk, t, T0(10) + 0.5, T0(11));
+    showPop(lblWalk, t, T0(10) + 0.5, T0(11)); lblWalk.position.y = lerp(yc(53), yc(41), ease.cruise(clamp((t - T0(10)) / D(10))));
     core.visible = t >= T0(11) && t < T0(12); core.scale.y = Math.max(0.01, prog(t, T0(11) + 0.8, 1.6, ease.out));
     coreMat.emissiveIntensity = t > T0(11) + 2.4 ? 0.35 + 0.35 * Math.sin((t - T0(11)) * 6) : 0;
     arrows.forEach((a, n) => { a.visible = t >= T0(11) + 0.2 + n * 0.12 && t < T0(12); const [dx, dz] = a.userData.dir, m = a.userData.mid, s = 2.0 + Math.abs(Math.sin(t * 5 + n)) * 1.6; a.position.set(m[0] + dx * s, m[1], m[2] + dz * s); });
@@ -368,14 +369,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S17-S19
     showPop(lbl821, t, at(/^821/, T0(17), T0(17) + 2.5), T0(18));
-    showPop(title, t, T0(18) + 0.6, T0(19)); showPop(sub, t, T0(18) + 1.1, T0(19));
+    showPop(title, t, T0(18) + 0.6, T0(18) + D(18) * 0.72); showPop(sub, t, T0(18) + 1.1, T0(18) + D(18) * 0.72);
     showPop(nextB, t, T0(19) + 0.6, 1e9);
   });
 
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera));
-  const yc = L => Y(L) + H / 2;
-  const gb = gusB.p, gb0 = gusB0.p, gyM = (Y(LG) + Y(LG0)) / 2;
+    const gb = gusB.p, gb0 = gusB0.p, gyM = (Y(LG) + Y(LG0)) / 2;
   dir.follow(0, (t, u) => ({ pos: [lerp(150, 30, ease.cruise(u)), lerp(3.2, 12, u * u), lerp(25, 44, u)], look: [lerp(90, 0, ease.cruise(u)), lerp(3, 11, u), lerp(24, 2, u)] }))
     .add({ t0: T0(1), from: { pos: [70, 25, 85], look: [0, 40, 0] }, to: { pos: [150, 130, 190], look: [0, 185, 0] }, push: 0, drift: 0.35 })
     .add({ t0: T0(2), from: { pos: [42, yc(36), 58], look: [0, yc(34), 8] }, to: { pos: [16, yc(35), 26], look: [0, yc(34), 8] }, push: 0.05, drift: 0.25 })
@@ -383,10 +383,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(4), from: { pos: [150, 70, 150], look: [0, 100, 0] }, to: { pos: [110, 110, 120], look: [0, 140, 0] }, push: 0.05 })
     .add({ t0: T0(5), orbit: { center: [0, 0, 0], radius: 70, radius2: 52, height: 62, height2: 44, a0: 0.9, a1: -0.6, lookY: 36 }, push: 0 })
     .add({ t0: T0(6), orbit: { center: [0, 0, 0], radius: 120, radius2: 82, height: 150, height2: 205, a0: 0.75, a1: -0.7, lookY: 170 }, push: 0 })
-    .add({ t0: T0(7), from: { pos: [cantX + 16, Y(52) - 14, r52[3] + 22], look: [cantX, Y(52) - 2, r52[3] - 2] }, to: { pos: [cantX + 8, Y(52) - 9, r52[3] + 12], look: [cantX, Y(52) - 1, r52[3] - 3] }, push: 0.05, drift: 0.25 })
-    .add({ t0: T0(8), from: { pos: [48, yc(52), 52], look: [0, yc(49), 3] }, to: { pos: [26, yc(48), 30], look: [0, yc(47), 3] }, push: 0.05 })
+    .add({ t0: T0(7), from: { pos: [cantX + 16, Y(52) - 14, r52[3] + 22], look: [cantX, Y(52) - 2, r52[3] - 2] }, to: { pos: [cantX + 8, Y(52) - 9, r52[3] + 12], look: [cantX, Y(52) - 1, r52[3] - 3] }, push: 0.05, drift: 0.5 })
+    .add({ t0: T0(8), from: { pos: [50, yc(53), 50], look: [0, yc(49), 3] }, to: { pos: [18, yc(46), 24], look: [0, yc(46), 3] }, push: 0.05, drift: 0.45 })
     .add({ t0: T0(10), from: { pos: [24, yc(55) + 4, 34], look: [0, yc(53), 4] }, to: { pos: [26, yc(42), 36], look: [0, yc(41), 4] }, push: 0, drift: 0.2 })
-    .add({ t0: T0(11), orbit: { center: [0, Y(38), 0], radius: 62, radius2: 46, height: 30, height2: 18, a0: 0.4, a1: -0.7, lookY: 16 }, push: 0 })
+    .add({ t0: T0(11), orbit: { center: [0, Y(38), 0], radius: 58, radius2: 40, height: 30, height2: 14, a0: 0.5, a1: -1.3, lookY: 16 }, push: 0 })
     .follow(T0(12), (t, u) => { const y = lerp(10, Y(50), ease.inOut(u)); return { pos: [24 + 8 * Math.sin(u * 3), y + 4, 34 - 6 * u], look: [0, y + 10, 6] }; })
     .add({ t0: T0(14), from: { pos: [-78, 15, 25], look: [-17, 22, -2] }, to: { pos: [-52, 19, 24], look: [-16, 23, 0] }, push: 0.05, drift: 0.3 })
     .add({ t0: T0(15), from: { pos: [gb[0] + 15, Y(LG) + 4, gb[1] + 20], look: [gb[0], Y(LG) + 1, gb[1] + 1] }, to: { pos: [gb[0] + 12, gyM + 1, gb0[1] + 17], look: [gb0[0], Y(LG0) + 2, gb0[1] + 1] }, push: 0.05, drift: 0.2, ease: ease.inOut })

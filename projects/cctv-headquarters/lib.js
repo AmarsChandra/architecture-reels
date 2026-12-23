@@ -4,6 +4,21 @@ import * as THREE from 'three';
 
 const UP = new THREE.Vector3(0, 1, 0);
 
+// dark glass with floor lines + mullions (gives the big faces some detail)
+let _fc = null;
+function facadeTexture(color, ru, rv) {
+  if (!_fc) {
+    const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, 64, 64);
+    g.fillStyle = '#d5dde6'; g.fillRect(0, 30, 64, 16);
+    g.fillStyle = '#9aa6b2'; g.fillRect(0, 0, 64, 6); g.fillRect(0, 0, 5, 64);
+    _fc = c;
+  }
+  const t = new THREE.CanvasTexture(_fc); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
+  t.repeat.set(ru, rv); t.anisotropy = 4;
+  return t;
+}
+
 // A segment: group holding a body box (local origin at the base/start) plus an instanced diagrid.
 // size [w, h, d]; the body spans x in [-w/2,w/2], y in [0,h], z in [-d/2,d/2] (or z in [0,d] if zStart).
 // shear [kx, kz]: world x += kx*y, z += kz*y (applied via the group's matrix, so growth keeps the lean).
@@ -11,6 +26,7 @@ export function segment(parent, kit, { size, pos, color, frame = 0xd9dde1, shear
   const [w, h, d] = size;
   const g = new THREE.Group(); parent.add(g);
   const bodyMat = kit.mat(color, { unique: true, roughness: 0.45, metalness: 0.15 });
+  bodyMat.map = facadeTexture(color, Math.max(w, d) / 3.2, h / 4.5); if (w < 60 && d < 60 && h < 80) bodyMat.map.repeat.set(w / 3.2, h / 4.5);
   const geo = new THREE.BoxGeometry(w, h, d);
   geo.translate(xStart ? w / 2 : 0, h / 2, zStart ? d / 2 : 0);
   const body = new THREE.Mesh(geo, bodyMat); body.castShadow = body.receiveShadow = true; g.add(body);

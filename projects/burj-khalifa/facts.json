@@ -1,0 +1,89 @@
+{
+ "building": "Burj Khalifa",
+ "city": "Dubai",
+ "architect": "Skidmore, Owings & Merrill (Adrian Smith, design; William F. Baker, structural engineering)",
+ "year": 2010,
+ "facts": [
+  {
+   "claim": "Height 828 m (2,716.5 ft), more than 160 storeys (commonly given as 163 floors); tallest building in the world; opened 2010",
+   "source": "https://burjkhalifa.ae/en/the-tower/facts-figures"
+  },
+  {
+   "claim": "Height 828 m, 163 floors; opened 4 January 2010",
+   "source": "https://www.skyscrapercenter.com/building/burj-khalifa/3"
+  },
+  {
+   "claim": "Ground: medium dense to very loose silty sand over weak to moderately weak calcarenite and very weak calcareous sandstone; groundwater table high, about 2 m (2 metres) below the surface, and very corrosive",
+   "source": "https://scholarsmine.mst.edu/icchge/6icchge/session_01/14"
+  },
+  {
+   "claim": "Pile-supported raft: tower piles 1.5 m diameter (one and a half metres), about 47.45 m long, socketed into weak rock and used as settlement reducers; raft 3.7 m thick; design concern was cyclic degradation of skin friction along the piles (friction piles)",
+   "source": "https://scholarsmine.mst.edu/icchge/6icchge/session_01/14"
+  },
+  {
+   "claim": "Foundation extends about 50 metres underground, anchored by 192 piles",
+   "source": "https://www.khaleejtimes.com/burj-khalifa.html"
+  },
+  {
+   "claim": "3.7 m (3.7 metres) thick raft supported by 192 bored cast-in-place piles 1.5 m in diameter",
+   "source": "https://global.ctbuh.org/resources/papers/download/1326-engineering-the-worlds-tallest-burj-bubai.pdf"
+  },
+  {
+   "claim": "Y-shaped (three-winged) plan; footprint inspired by the desert flower Hymenocallis (spider lily); the Y plan reduces wind forces and enhances constructability",
+   "source": "https://www.som.com/projects/burj-khalifa/"
+  },
+  {
+   "claim": "Buttressed core: a six-sided (hexagonal) central core buttressed by three wings, each wing buttressing the other two; the central core resists torsion while the wings provide shear resistance and stiffness (described by Baker as like a tripod / Gothic buttress)",
+   "source": "https://global.ctbuh.org/resources/papers/download/1326-engineering-the-worlds-tallest-burj-bubai.pdf"
+  },
+  {
+   "claim": "Setbacks occur at each tier in a spiral stepping pattern up the building; the stepping and shaping disrupt ('confuse') the wind: because each new tier presents a different shape, the wind vortices never get organised",
+   "source": "https://global.ctbuh.org/resources/papers/download/1326-engineering-the-worlds-tallest-burj-bubai.pdf"
+  },
+  {
+   "claim": "Irwin: tiering strategy backed by wind tunnel tests; wind 'becomes confused' and vortices lose coherence",
+   "source": "https://physicstoday.aip.org/quick-study/vortices-and-tall-buildings-a-recipe-for-resonance"
+  },
+  {
+   "claim": "Over 40 wind tunnel tests were conducted",
+   "source": "https://continuingeducation.bnpmedia.com/courses/areditorial/beyond-limits/1"
+  },
+  {
+   "claim": "World record concrete pumping height of 601 m (601 metres) achieved on 8 November 2007 (later raised to 606 m in 2008); i.e. just over 600 metres",
+   "source": "https://pumpsandsystems.com/concrete-pumps-reach-record-breaking-heights-burj-khalifa"
+  },
+  {
+   "claim": "Ice was added to the concrete mix and it was poured only at night, to take advantage of cooler air and higher humidity; concrete was not allowed to heat up too much",
+   "source": "https://www.hochtief.com/activities/selected-projects/burj-khalifa-dubai-united-arab-emirates"
+  },
+  {
+   "claim": "Concrete chilled in the plant with shards of ice",
+   "source": "https://www.putzmeister.com/web/turk/success-story-detail/-/asset_publisher/burj-khalifa-dubai-united-arab-emirates"
+  },
+  {
+   "claim": "Condensate collection system provides about 15 million gallons (15000000 gallons) of supplemental water per year, equal to about 20 Olympic-sized swimming pools; used to irrigate the park at the base",
+   "source": "https://www.som.com/news/cutting-edge-cooling-system-irrigates-burj-gardens/"
+  },
+  {
+   "claim": "Spire built inside the building and jacked to its full height of over 200 metres (200 m) using a hydraulic pump",
+   "source": "https://www.burjkhalifa.ae/en/the-tower/structures/"
+  },
+  {
+   "claim": "Central pinnacle pipe weighing 350 tonnes jacked into place with a strand jack system",
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa"
+  },
+  {
+   "claim": "Window cleaning uses building maintenance units (gondola cradles) on the facade; a full clean takes about three months (3 months) with a team of about 36 cleaners",
+   "source": "https://thenationalnews.com/arts-culture/television/richard-hammond-s-big-did-you-know-burj-khalifa-takes-120-window-cleaners-three-months-to-wash-1.994587"
+  },
+  {
+   "claim": "Full clean of the facade takes about two to three months; machines manned by 36 men",
+   "source": "https://gulfnews.com/business/property/tall-order-for-burj-khalifa-cleaning-crew-1.561803"
+  },
+  {
+   "claim": "Three wings (3 wings), one central hexagonal core: 3 + 1 elements",
+   "source": "https://www.som.com/projects/burj-khalifa/",
+   "derived": true
+  }
+ ]
+}

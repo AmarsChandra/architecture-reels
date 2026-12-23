@@ -21,17 +21,15 @@ Dialogue: 0,0:00:05.44,0:00:05.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fs
 Dialogue: 0,0:00:05.80,0:00:06.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
 Dialogue: 0,0:00:06.44,0:00:07.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With one smooth
 Dialogue: 0,0:00:07.14,0:00:08.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glass stick
-Dialogue: 0,0:00:08.20,0:00:08.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Five hundred and
-Dialogue: 0,0:00:08.90,0:00:10.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eight metres tall
+Dialogue: 0,0:00:08.20,0:00:10.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}508 metres tall
 Dialogue: 0,0:00:10.12,0:00:10.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
 Dialogue: 0,0:00:10.86,0:00:11.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A fault line
-Dialogue: 0,0:00:11.56,0:00:12.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Runs about two
-Dialogue: 0,0:00:12.34,0:00:13.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hundred metres from
-Dialogue: 0,0:00:13.22,0:00:13.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your site
+Dialogue: 0,0:00:11.56,0:00:12.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Runs about 200
+Dialogue: 0,0:00:12.64,0:00:13.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Metres from your
+Dialogue: 0,0:00:13.38,0:00:13.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Site
 Dialogue: 0,0:00:13.78,0:00:14.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you sink
-Dialogue: 0,0:00:14.18,0:00:15.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Three hundred and
-Dialogue: 0,0:00:15.04,0:00:16.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eighty piles
-Dialogue: 0,0:00:16.04,0:00:16.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eighty metres into
+Dialogue: 0,0:00:14.18,0:00:16.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}380 piles
+Dialogue: 0,0:00:16.04,0:00:16.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}80 metres into
 Dialogue: 0,0:00:16.76,0:00:17.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The ground
 Dialogue: 0,0:00:17.38,0:00:17.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then you hold
 Dialogue: 0,0:00:17.86,0:00:18.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Everything up with
@@ -58,8 +56,7 @@ Dialogue: 0,0:00:33.74,0:00:34.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fs
 Dialogue: 0,0:00:34.14,0:00:35.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still rocks
 Dialogue: 0,0:00:35.08,0:00:36.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
 Dialogue: 0,0:00:36.02,0:00:36.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You hang a
-Dialogue: 0,0:00:36.34,0:00:37.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Six hundred and
-Dialogue: 0,0:00:37.10,0:00:37.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sixty tonne steel
+Dialogue: 0,0:00:36.34,0:00:37.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}660 tonne steel
 Dialogue: 0,0:00:37.96,0:00:38.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ball near the
 Dialogue: 0,0:00:38.68,0:00:39.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top
 Dialogue: 0,0:00:39.32,0:00:39.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So when the
@@ -100,8 +97,7 @@ Dialogue: 0,0:01:03.56,0:01:04.45,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fs
 Dialogue: 0,0:01:04.52,0:01:05.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your elevators shoot
 Dialogue: 0,0:01:05.48,0:01:06.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Visitors to the
 Dialogue: 0,0:01:06.26,0:01:07.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eighty ninth floor
-Dialogue: 0,0:01:07.10,0:01:07.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In thirty seven
-Dialogue: 0,0:01:07.98,0:01:08.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Seconds
+Dialogue: 0,0:01:07.10,0:01:08.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 37 seconds
 Dialogue: 0,0:01:08.72,0:01:09.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And even adjust
 Dialogue: 0,0:01:09.54,0:01:10.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The air pressure
 Dialogue: 0,0:01:10.20,0:01:11.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For their ears

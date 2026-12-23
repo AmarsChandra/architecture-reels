@@ -293,10 +293,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblCage = kit.label(scene, 'STEEL CAGE', [0, 0, 0], 0.7, { depthTest: false });
   const lblEver = kit.label(scene, 'EVERGREEN', [-20, 64, 22], 7);
   const lblDec = kit.label(scene, 'DECIDUOUS', [22, 50, -20], 7, { color: '#ffd35a' });
-  const lblTrees = kit.label(scene, '800 trees', [26, 128, 10], 10);
-  const lblShrubs = kit.label(scene, '5,000 shrubs', [26, 116, 10], 8);
-  const lblPlants = kit.label(scene, '15,000 plants', [26, 105, 10], 8);
-  const lblHa = kit.label(scene, '= 2 hectares of forest', [26, 92, 10], 7, { color: '#b9f08c' });
+  const lblTrees = kit.label(scene, '800 trees', [26, 130, 10], 13);
+  const lblShrubs = kit.label(scene, '5,000 shrubs', [26, 116, 10], 11);
+  const lblPlants = kit.label(scene, '15,000 plants', [26, 103, 10], 11);
+  const lblHa = kit.label(scene, '= 2 hectares of forest', [26, 90, 10], 10, { color: '#b9f08c' });
   const title = kit.label(scene, 'BOSCO VERTICALE', [26, 140, 10], 14);
   const sub = kit.label(scene, 'Milan · 2014', [26, 129, 10], 7);
   const gusTop = kit.pigeon(scene, 1.4); gusTop.visible = false;
@@ -497,7 +497,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(14), orbit: { center: [0, 0, 0], radius: 95, radius2: 80, height: 62, height2: 58, a0: -0.6, a1: 1.9, lookY: 56 }, push: 0 })             // S14 species by side
     .follow(T0(15), (t, u) => { const g = gards[1], y = gardY(g, t); return { pos: [g.u + 7 - u * 3, y + 3.5, TA.h + 13], look: [g.u, y + 0.5, TA.h + 3] }; })     // S15-16 abseil
     .add({ t0: T0(17), from: { pos: hw(tH, 8, 4.5, 14), look: hw(tH, -2.5, 1.2, BD - 0.6) }, to: { pos: hw(tH, -6, 3.0, 13), look: hw(tH, -2.5, 1.8, BD - 0.6) }, push: 0.06, drift: 0.12 })   // S17 irrigation
-    .follow(T0(18), (t, u) => { const c = gusCrown(tLand); return { pos: [c.x + 6 - u * 4, c.y + 1.6 - u * 0.6, c.z + 8.5 - u * 1.5], look: [c.x - u * 1.2, c.y + 0.3, c.z] }; })  // S18 Gus gag
+    .follow(T0(18), (t, u) => { const c = gusCrown(tLand); return { pos: [c.x + 7 - u * 5, c.y + 2.4 - u * 0.6, c.z + 10.5 - u * 1.5], look: [c.x - u * 2.2, c.y + 1.2, c.z] }; })  // S18 Gus gag
     .add({ t0: T0(19), orbit: { center: [26, 0, -18], radius: 185, radius2: 150, height: 90, height2: 70, a0: 0.2, a1: 1.3, lookY: 72 }, push: 0 })          // S19 finale numbers
     .follow(T0(20), (t, u) => {                                                                                                                                 // S20-21 golden hero -> Gus
       const top = V3(TA.cx + 5, TA.H + 1, TA.cz + TA.h - 0.6), k = ease.inOut(clamp((u - 0.48) / 0.5));

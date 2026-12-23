@@ -1,0 +1,20 @@
+{
+ "building": "30 St Mary Axe (The Gherkin)",
+ "city": "London",
+ "architect": "Foster + Partners (structural engineer Arup)",
+ "year": 2004,
+ "facts": [
+  {"claim": "Built on the cramped site of the Baltic Exchange in the City of London, damaged by an IRA bomb in 1992; completed 2004", "source": "https://en.wikipedia.org/wiki/30_St_Mary_Axe"},
+  {"claim": "Height about 180 m (179.8 m architectural)", "source": "https://www.skyscrapercenter.com/building/30-st-mary-axe/2369"},
+  {"claim": "A designer's comment: in a flat-fronted building about two-thirds of the wind is directed down towards the pavement, where it buffets passers-by; a cylindrical form lets wind flow smoothly round either side (secondary source quoting the design team)", "source": "https://www.masterclass.com/articles/the-gherkin-architectural-guide"},
+  {"claim": "Aerodynamic form: tapered profile lets wind wrap around the tower, reduces wind loads; wind tunnel tests showed no undesirable eddy currents; tapering at ground level makes room for a public plaza", "source": "https://bdt.degruyter.com/?p=19321"},
+  {"claim": "Diagonal steel diagrid follows the curve of the building, keeps it stable and maximises column-free office space", "source": "https://www.arup.com/projects/30-st-mary-axe"},
+  {"claim": "Six spiralling light wells bring daylight down onto the floors and are an integral part of the natural ventilation strategy", "source": "https://www.arup.com/projects/30-st-mary-axe"},
+  {"claim": "Floor plates rotate about 5 degrees per floor relative to the one below, so the six triangular openings step up the building as spirals", "source": "https://users.metu.edu.tr/archstr/BS536/documents/Projects/30%20St%20Mary%20Axe%20-%20Abbas%20Riazibeidokhti.pdf"},
+  {"claim": "Designed to use 50% less energy than a traditional prestige office building (Foster + Partners design target; Swiss Re later called 40-50% savings over-ambitious) - spoken as 'aiming to use half the energy'", "source": "https://www.building.co.uk/30-st-mary-axe-a-gherkin-to-suit-all-tastes/3111783.article"},
+  {"claim": "The spiralling light wells read on the facade as dark spiral bands of tinted glazing", "source": "https://en.wikipedia.org/wiki/30_St_Mary_Axe"},
+  {"claim": "Despite its curved shape, the only curved piece of glass is the lens at the very top; the rest of the cladding is flat triangular and diamond panels", "source": "https://www.cityoflondon.gov.uk/things-to-do/architecture/modern-architecture/30-st-mary-axe-the-gherkin"},
+  {"claim": "The glass dome at the top holds a two-level restaurant and bar with 360-degree views across London", "source": "https://www.timeout.com/london/bars-and-pubs/iris-at-the-gherkin"},
+  {"claim": "Nicknamed 'the Gherkin' for its shape", "source": "https://en.wikipedia.org/wiki/30_St_Mary_Axe"}
+ ]
+}

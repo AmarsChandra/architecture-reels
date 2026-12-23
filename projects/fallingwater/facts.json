@@ -1,0 +1,21 @@
+{
+ "building": "Fallingwater",
+ "city": "Mill Run, Pennsylvania",
+ "architect": "Frank Lloyd Wright",
+ "year": 1937,
+ "facts": [
+  {"claim": "Weekend house for Pittsburgh department-store owner Edgar J. Kaufmann and family, on Bear Run in the woods at Mill Run, Pennsylvania; designed 1935, built 1936-1939 (main house 1937, guest house 1939)", "source": "https://en.wikipedia.org/wiki/Fallingwater"},
+  {"claim": "Kaufmann expected a house with a view of the falls; on seeing the design he said he thought Wright would place the house near the waterfall, not over it. Wright wanted the family to live with the waterfall", "source": "https://edsitement.neh.gov/closer-readings/fallingwater-frank-lloyd-wrights-powerful-union-architecture-and-nature"},
+  {"claim": "House anchored on the boulders/ledge beside the falls with reinforced-concrete terraces cantilevered over Bear Run", "source": "https://fallingwater.org/history/the-kaufmanns-fallingwater/designing-fallingwater"},
+  {"claim": "Main living-room terrace cantilever measured at its 15-foot edge (Robert Silman Associates, 1995)", "source": "https://www.engr.psu.edu/ae/thesis/failures/MKP/failures/failures.wikispaces.com/Fallingwater.html"},
+  {"claim": "A boulder that was on the site before construction rises through the living-room floor and forms the hearth", "source": "https://www.wikipedia.com/wiki/Fallingwater"},
+  {"claim": "A hatch in the living-room floor opens onto stairs that lead down to the stream", "source": "https://www.wikipedia.com/wiki/Fallingwater"},
+  {"claim": "Kaufmann had consulting engineers (Metzger-Richardson) review the cantilevers; they and contractor Walter Hall argued for more reinforcing steel; Wright refused, but roughly twice the specified steel was installed anyway (sources differ on whether contractor or engineers did it)", "source": "https://acsa-arch.org/proceedings/Technology Proceedings/ACSA.Tech.1999/ACSA.Tech.1999.41.pdf"},
+  {"claim": "Builders put in twice as much reinforcing steel as Wright specified, yet the terraces sagged", "source": "https://finehomebuilding.com/?p=18187"},
+  {"claim": "When the first-floor formwork came off, the cantilever moved down 1.75 inches", "source": "https://www.engr.psu.edu/ae/thesis/failures/MKP/failures/failures.wikispaces.com/Fallingwater.html"},
+  {"claim": "By 1995 the living-room terrace had deflected about 7 inches", "source": "https://fallingwater.org/preservation-history/"},
+  {"claim": "Repair: three of the four main beams under the living room were post-tensioned with steel cables tightened by hydraulic jacks; structural work completed March 11, 2002; further sagging stopped (about 1/100 inch of movement in the following decade)", "source": "https://fallingwater.org/history/preservationcollections/preservation-history/"},
+  {"claim": "Corner windows: glass meets glass with no corner mullion; when the casements open outward the corner disappears", "source": "https://iconichouses.org/specials/fallingwater"},
+  {"claim": "Walls of local Pottsville sandstone from a nearby quarry, laid in a rough, shifting pattern that mimics the rock ledges along Bear Run", "source": "https://fallingwater.org/history/the-kaufmanns-fallingwater/designing-fallingwater"}
+ ]
+}
