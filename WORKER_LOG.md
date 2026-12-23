@@ -13,3 +13,4 @@
 - elephant-building | 70.0s | QA PASS (motion 7.60) | facade window texture dense in wide shots
 - piano-house | 63.7s | QA PASS (motion 4.96) | close lid shot in S6 is mostly black
 - hundertwasserhaus | 64.4s | QA PASS (motion 6.23) | none
+- big-duck | 63.8s | QA PASS (motion 5.17) | minor: DUCKS sign sits behind a caption for ~1 s

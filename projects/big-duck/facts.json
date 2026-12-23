@@ -1,0 +1,12 @@
+{
+ "building": "The Big Duck",
+ "city": "Flanders, Long Island, New York, USA",
+ "architect": "Built for duck farmer Martin Maurer",
+ "year": 1931,
+ "facts": [
+  {"claim": "Duck farmer Martin Maurer had the duck-shaped shop built in 1930-31 in Riverhead to sell ducks and eggs; it was moved to Flanders in 1937", "source": "https://en.wikipedia.org/wiki/Big_Duck"},
+  {"claim": "About 20 feet tall and 30 feet long", "source": "https://abc7.com/videoClip/12291969/"},
+  {"claim": "The duck's red eyes are taillights from a Ford Model T", "source": "https://abc7.com/amp/videoClip/12291969/"},
+  {"claim": "Its legacy gave architecture the term 'duck' for a building shaped like its product", "source": "https://www.cbsnews.com/newyork/news/big-duck-the-dig"}
+ ]
+}
