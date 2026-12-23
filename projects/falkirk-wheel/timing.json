@@ -1,0 +1,131 @@
+{
+ "duration": 80.321,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.782,
+   "text": "Scotland wants to reconnect two canals, but one sits 24 metres higher than the other."
+  },
+  {
+   "i": 1,
+   "t0": 4.902,
+   "t1": 9.373,
+   "text": "So you start simple: a staircase of locks, the way canals have always climbed hills."
+  },
+  {
+   "i": 2,
+   "t0": 9.493,
+   "t1": 10.37,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.49,
+   "t1": 14.242,
+   "text": "Locks are slow, and every trip pours away thousands of tonnes of water."
+  },
+  {
+   "i": 4,
+   "t0": 14.362,
+   "t1": 17.677,
+   "text": "So you go a little bit mad and build a giant spinning wheel instead."
+  },
+  {
+   "i": 5,
+   "t0": 17.797,
+   "t1": 21.81,
+   "text": "Two arms, each holding a water-filled bathtub for boats called a gondola."
+  },
+  {
+   "i": 6,
+   "t0": 21.93,
+   "t1": 26.166,
+   "text": "Boats float into the bottom one, and the whole wheel rotates to lift them to the top."
+  },
+  {
+   "i": 7,
+   "t0": 26.286,
+   "t1": 29.917,
+   "text": "Trouble is, each full gondola weighs about 250 tonnes."
+  },
+  {
+   "i": 8,
+   "t0": 30.037,
+   "t1": 32.283,
+   "text": "Spinning that sounds like it needs a power station."
+  },
+  {
+   "i": 9,
+   "t0": 32.403,
+   "t1": 33.18,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 10,
+   "t0": 33.3,
+   "t1": 38.846,
+   "text": "Archimedes worked this out in ancient Greece: a floating boat pushes out exactly its own weight in water."
+  },
+  {
+   "i": 11,
+   "t0": 38.967,
+   "t1": 44.169,
+   "text": "So both gondolas always weigh the same, boat or no boat, and the wheel stays perfectly balanced."
+  },
+  {
+   "i": 12,
+   "t0": 44.289,
+   "t1": 49.898,
+   "text": "One half turn uses about 1.5 kilowatt hours, roughly what it takes to boil eight kettles."
+  },
+  {
+   "i": 13,
+   "t0": 50.018,
+   "t1": 54.297,
+   "text": "But the gondolas must stay level as the wheel turns, or the boats would tip right out."
+  },
+  {
+   "i": 14,
+   "t0": 54.417,
+   "t1": 58.954,
+   "text": "So gears inside the arms turn them back, keeping every boat flat the whole way round."
+  },
+  {
+   "i": 15,
+   "t0": 59.074,
+   "t1": 60.019,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 16,
+   "t0": 60.139,
+   "t1": 65.294,
+   "text": "Gus paddles into a gondola, rides the wheel to the top, and immediately demands another go."
+  },
+  {
+   "i": 17,
+   "t0": 65.414,
+   "t1": 69.931,
+   "text": "For the grand finale, boats at the top sail straight along an aqueduct and into a tunnel."
+  },
+  {
+   "i": 18,
+   "t0": 70.051,
+   "t1": 74.087,
+   "text": "It opens in 2002, the only rotating boat lift in the world."
+  },
+  {
+   "i": 19,
+   "t0": 74.207,
+   "t1": 77.623,
+   "text": "And that, my friend, is how you design the Falkirk Wheel in Scotland."
+  },
+  {
+   "i": 20,
+   "t0": 77.743,
+   "t1": 79.501,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

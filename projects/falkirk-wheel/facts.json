@@ -1,0 +1,15 @@
+{
+ "building": "Falkirk Wheel",
+ "city": "Falkirk, Scotland",
+ "architect": "RMJM (Tony Kettle); engineers Butterley Engineering / Arup / Tony Gee",
+ "year": 2002,
+ "facts": [
+  {"claim": "Rotating boat lift linking the Forth and Clyde Canal with the Union Canal, the only rotating boat lift in the world; opened 24 May 2002", "source": "https://www.lindahall.org/about/news/scientist-of-the-day/the-falkirk-wheel"},
+  {"claim": "It lifts boats 24 metres between the two canals", "source": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/falkirk-wheel"},
+  {"claim": "The old route needed a flight of 11 locks using about 3,500 tonnes of water per run", "source": "https://interestingengineering.com/culture/coming-full-circle-the-falkirk-wheel"},
+  {"claim": "Each gondola carries about 250 tonnes of water and boats", "source": "https://odysseytraveller.com/articles/falkirk-wheel"},
+  {"problem": "Turning hundreds of tonnes", "solution": "Archimedes' principle keeps the gondolas balanced", "claim": "Floating boats displace their own weight of water, so both gondolas always weigh the same", "source": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/falkirk-wheel"},
+  {"claim": "A half turn uses about 1.5 kWh, roughly enough to boil six to eight kettles", "source": "https://www.theregister.com/offbeat/2013/08/27/meet-the-worlds-one-of-a-kind-enormo-barge-bowling-bridge-of-falkirk/264217"},
+  {"claim": "Gears keep the gondolas level as the wheel turns; at the top boats cross an aqueduct and enter the Roughcastle tunnel", "source": "https://practical.engineering/blog/2025/11/17/the-hidden-engineering-behind-the-falkirk-wheel"}
+ ]
+}
