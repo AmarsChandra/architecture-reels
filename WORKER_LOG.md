@@ -8,3 +8,4 @@
 - community-bookshelf | 68.2s | QA PASS (motion 7.03) | CONCRETE label briefly near captions in layers shot
 - longaberger-basket | 72.7s | QA PASS (motion 5.09) | basket briefly above frame during the S2 drop-in
 - kunsthaus-graz | 73.6s | QA PASS (motion 6.34) | camera grazes a roof for ~1s in S1; Needle glass hard to read
+- robot-building | 69.5s | QA PASS (motion 4.39) | none major; Gus small in S12 stare shot
