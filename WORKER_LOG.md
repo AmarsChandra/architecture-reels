@@ -4,3 +4,4 @@
 - gardens-by-the-bay-supertrees — 68.3 s — QA PASS (motion 8.24, hook 8.12, dead 0%, clipped 1 s) — known issues: opening frame partly blocked by a promenade tree; '25 m' label briefly sits under the caption
 - kingdom-centre — 69.9 s — QA PASS (motion 6.98, hook 17.50, dead 0%, clipped 1 s) — known issues: Gus follow-cam passes close to the arch rim for a moment; arch/occupied-floor split simplified
 - the-shard — 73.2 s — QA PASS (motion 8.47, hook 8.94, dead 1.4%, clipped 1 s) — known issues: one frame near 0:08 is a close grey box wall
+- sharp-centre-for-design — 69.5 s — QA PASS (motion 5.19, hook 5.57, dead 0.0%, clipped 0 s) — known issues: brief foreground occlusion by a wall (~0:06) and a park tree (~0:36)

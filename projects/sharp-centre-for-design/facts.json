@@ -1,0 +1,46 @@
+{
+ "building": "Sharp Centre for Design",
+ "city": "Toronto",
+ "architect": "Alsop Architects with Robbie/Young + Wright, for OCAD University",
+ "year": 2004,
+ "facts": [
+  {
+   "claim": "Completed in 2004, designed by Alsop Architects in collaboration with the Toronto firm Robbie/Young + Wright; it houses art studios, lecture theatres, exhibit spaces and faculty offices",
+   "source": "https://www.archiseek.com/?p=9370"
+  },
+  {
+   "claim": "The building is located directly in front of Grange Park and acts as a backdrop to the green space",
+   "source": "https://www.meer.com/en/92602-the-iconic-form-of-torontos-ocad-university"
+  },
+  {
+   "problem": "No room left on the campus",
+   "solution": "Lift the building into the air",
+   "claim": "A rectangular structure 26 m above the ground, supported by twelve brightly coloured steel columns, sitting directly over the oldest building on the campus",
+   "source": "https://www.designingbuildings.co.uk/wiki/The_Sharp_Centre_for_Design"
+  },
+  {
+   "claim": "The tabletop box is 84 metres long, 31 metres wide and 9 metres high",
+   "source": "https://mathtourist.blogspot.com/2011/07/box-on-stilts.html"
+  },
+  {
+   "problem": "Long legs can buckle",
+   "solution": "Slanted legs",
+   "claim": "The twelve stilts look like pencils; each is about 100 feet long and about eight feet in diameter, and they are slanted to reduce compression buckling",
+   "source": "https://homepages.bluffton.edu/~Sullivanm/canada/toronto/sharp/alsop.html"
+  },
+  {
+   "claim": "The exterior is a black and white pixellated, Tetris-like pattern painted onto corrugated metal cladding",
+   "source": "https://www.studiointernational.com/will-alsop-sharp-center"
+  },
+  {
+   "claim": "The building won a number of awards, including an RIBA international award in 2004",
+   "source": "https://www.designingbuildings.co.uk/wiki/The_Sharp_Centre_for_Design"
+  }
+ ],
+ "numbers": {
+  "26": "height of the box above the ground in metres",
+  "84": "length of the box in metres",
+  "31": "width of the box in metres",
+  "12": "steel legs"
+ }
+}
