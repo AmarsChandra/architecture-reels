@@ -1,0 +1,47 @@
+{
+ "building": "Elephant Tower",
+ "city": "Bangkok",
+ "architect": "Ong-art Satrabhandhu with engineer Arun Chaiseri",
+ "year": 1997,
+ "facts": [
+  {
+   "claim": "The Elephant Tower (Chang Building) in Chatuchak, northern Bangkok, was completed in 1997; it is 102 m tall with 32 floors",
+   "source": "https://www.skyscrapercenter.com/building/elephant-tower/13946"
+  },
+  {
+   "problem": "A big mixed-use complex on a long, narrow strip of land",
+   "solution": "Three separate towers",
+   "claim": "Arun Chaiseri faced the challenge of building a large mixed-use complex on a long, narrow stretch of land; the original concept was three separate towers",
+   "source": "https://www.nationthailand.com/life/40055052"
+  },
+  {
+   "problem": "Three separate towers",
+   "solution": "Join them across the top",
+   "claim": "The building is made of three towers (A, B and C) joined across the top by a horizontal band of residential suites",
+   "source": "https://en.wikipedia.org/wiki/Elephant_Building"
+  },
+  {
+   "claim": "The elephant shape was proposed by Thai national artist Ong-art Satrabhandhu after a family member remarked on the resemblance; the elephant is Thailand's national symbol",
+   "source": "https://www.nationthailand.com/life/40055052"
+  },
+  {
+   "claim": "The towers form the elephant's legs and trunk, and further details depict ears, eyes, tusks and even a tail on the back",
+   "source": "https://www.nationthailand.com/life/40055052"
+  },
+  {
+   "claim": "It is filled with offices, residential suites and a shopping plaza",
+   "source": "https://www.nationthailand.com/life/40055052"
+  },
+  {
+   "claim": "In 2011 CNNGo ranked it number four of the 20 World's Iconic Skyscrapers",
+   "source": "https://en.wikipedia.org/wiki/Elephant_Building"
+  }
+ ],
+ "numbers": {
+  "3": "towers",
+  "32": "floors",
+  "102": "height in metres",
+  "20": "CNNGo list of iconic skyscrapers",
+  "4": "rank on the CNNGo list"
+ }
+}
