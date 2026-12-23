@@ -1,0 +1,45 @@
+{
+ "building": "L'Hemisf\u00e8ric",
+ "city": "Valencia",
+ "architect": "Santiago Calatrava",
+ "year": 1998,
+ "facts": [
+  {
+   "claim": "The City of Arts and Sciences is built in the former bed of the Turia river, which was diverted and turned into a park",
+   "source": "https://en.wikipedia.org/wiki/City_of_Arts_and_Sciences"
+  },
+  {
+   "claim": "L'Hemisf\u00e8ric opened on 16 April 1998 as the first building open to the public in the City of Arts and Sciences; it houses an IMAX cinema, a planetarium and a laserium",
+   "source": "https://www.comunitatvalenciana.com/en/valencia/valencia/leisure-parks/hemisferic"
+  },
+  {
+   "problem": "A plain dome is dull",
+   "solution": "Shape the building like an eye",
+   "claim": "Conceived as a great human eye, open to the world, above a 24,000 m2 lake",
+   "source": "https://www.comunitatvalenciana.com/en/valencia/valencia/leisure-parks/hemisferic"
+  },
+  {
+   "claim": "The building is over 100 metres long and 26 metres high",
+   "source": "https://audiala.com/en/spain/valencia/lhemisferic"
+  },
+  {
+   "claim": "The pupil is the hemispherical dome of the IMAX theatre, which is transformed into a globe through its reflection in the pool",
+   "source": "https://www.calatrava.com/projects/ciudad-de-las-artes-y-de-las-ciencias-valencia.html"
+  },
+  {
+   "problem": "An eye that never closes",
+   "solution": "A moving eyelid",
+   "claim": "The concrete socket of the eye incorporates an eyelid of articulated metal slats, which can be raised to permit views across the pool",
+   "source": "https://www.calatrava.com/projects/ciudad-de-las-artes-y-de-las-ciencias-valencia.html"
+  },
+  {
+   "claim": "The projection screen covers 900 square metres",
+   "source": "https://www.timeout.com/es/valencia/que-hacer/hemisferic"
+  }
+ ],
+ "numbers": {
+  "100": "length of the building in metres (over 100 m)",
+  "24000": "area of the pool in square metres",
+  "900": "projection screen area in square metres"
+ }
+}
