@@ -1,0 +1,27 @@
+{
+ "slug": "cube-houses",
+ "title": "How the Cube Houses were designed",
+ "sentences": [
+  {"text": "Rotterdam hands you a strange brief: build homes on a bridge, right over a busy road.", "visual": "low fly along a busy road, cars and trams stream past, Blaak station, empty gap over the road"},
+  {"text": "So you start simple, with a plain slab of flats spanning the traffic.", "visual": "a grey slab block rises over the road on stilts"},
+  {"text": "Small problem.", "visual": "the street under the slab goes dark"},
+  {"text": "It's a dark tunnel underneath, and a wall right through the middle of town.", "visual": "pedestrians walk into the shadow tunnel, 'Gloomy...' bubble, slab casts big shadow"},
+  {"text": "So you think like a forest instead, and every home becomes a tree.", "visual": "slab bursts into pieces, a tree pops up, the camera flies past"},
+  {"text": "The trunk is a hexagonal concrete pillar.", "visual": "a hexagonal pillar rises from the bridge deck"},
+  {"text": "And the crown is a cube, tipped onto its corner, with every face leaning at fifty four point seven degrees.", "visual": "a cube drops on top, rotates onto its corner, diagonal glows, 54.7° angle arc label"},
+  {"text": "Then you plant thirty eight of them in a row, plus two super cubes, all across the bridge.", "visual": "cubes pop in one after another along the bridge, 38 counter, two big cubes at the end"},
+  {"text": "Now light pours between the trunks, and people stroll underneath.", "visual": "sunlight between the pillars, people walk under the cubes, cafe tables"},
+  {"text": "Trouble is, every wall and every window in your living room leans.", "visual": "x-ray into a cube: tilted walls and windows, a resident tilts their head"},
+  {"text": "Here's the twist.", "visual": "camera dives into a cube"},
+  {"text": "Inside, you stack three floors: a living room, bedrooms, and a tiny pyramid on top.", "visual": "cube cutaway: three floor plates slide in, 3 FLOORS label, little top room"},
+  {"text": "That's about a hundred square metres per home.", "visual": "floors light up, 100 M² label"},
+  {"text": "But roughly a quarter of it sits under ceilings too low to stand.", "visual": "red zones light up at the floor edges, person bumps head, 1/4 label"},
+  {"text": "Easy fix.", "visual": "furniture pops in"},
+  {"text": "You build furniture that fits the slant, and turn one cube into a show home.", "visual": "slanted bookcase and sofa slide in, SHOW HOME sign, visitors queue"},
+  {"text": "Now the fun part.", "visual": "Gus circles above the forest of cubes"},
+  {"text": "Gus tries to land on a roof, and slides right off the slope.", "visual": "Gus lands on a cube top, slides down the face and tumbles off, feathers"},
+  {"text": "For the grand finale, the biggest cube becomes a hostel, so anyone can sleep sideways for a night.", "visual": "super cube lights up, backpackers walk in, HOSTEL sign, windows glow"},
+  {"text": "And that, my friend, is how you design the Cube Houses in Rotterdam.", "visual": "golden hour fly-along over the cube forest above the road, title"},
+  {"text": "Follow, and Gus picks the next building.", "visual": "Gus on a cube tip, Next? bubble"}
+ ]
+}
