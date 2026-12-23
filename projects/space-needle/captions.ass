@@ -1,0 +1,98 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Seattle wants a
+Dialogue: 0,0:00:00.80,0:00:01.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Landmark for its
+Dialogue: 0,0:00:01.54,0:00:02.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}World's Fair
+Dialogue: 0,0:00:02.64,0:00:03.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And all you've
+Dialogue: 0,0:00:03.16,0:00:03.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Got is a
+Dialogue: 0,0:00:03.64,0:00:04.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Balloon doodled on
+Dialogue: 0,0:00:04.58,0:00:05.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A napkin
+Dialogue: 0,0:00:05.24,0:00:05.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.66,0:00:06.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.32,0:00:07.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant balloon
+Dialogue: 0,0:00:07.22,0:00:07.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tied to the
+Dialogue: 0,0:00:07.86,0:00:08.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ground
+Dialogue: 0,0:00:08.62,0:00:09.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.48,0:00:10.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Seattle gets wind
+Dialogue: 0,0:00:10.36,0:00:11.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And earthquakes
+Dialogue: 0,0:00:11.34,0:00:11.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a balloon
+Dialogue: 0,0:00:11.90,0:00:12.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just wobbles away
+Dialogue: 0,0:00:12.96,0:00:13.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you swap
+Dialogue: 0,0:00:13.56,0:00:14.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The balloon for
+Dialogue: 0,0:00:14.28,0:00:14.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A saucer on
+Dialogue: 0,0:00:14.94,0:00:16.47,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slender steel legs
+Dialogue: 0,0:00:16.78,0:00:17.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}605 feet up
+Dialogue: 0,0:00:17.98,0:00:18.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:18.74,0:00:19.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A saucer on
+Dialogue: 0,0:00:19.28,0:00:20.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stilts is top
+Dialogue: 0,0:00:20.00,0:00:20.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Heavy
+Dialogue: 0,0:00:20.52,0:00:21.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:21.28,0:00:21.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You bury the
+Dialogue: 0,0:00:21.84,0:00:22.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Real weight
+Dialogue: 0,0:00:22.76,0:00:23.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A concrete foundation
+Dialogue: 0,0:00:23.78,0:00:24.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}30 feet deep
+Dialogue: 0,0:00:24.80,0:00:26.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And 120 feet
+Dialogue: 0,0:00:26.16,0:00:26.99,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across
+Dialogue: 0,0:00:27.78,0:00:28.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}467 trucks pour
+Dialogue: 0,0:00:28.94,0:00:29.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It in 12
+Dialogue: 0,0:00:29.48,0:00:30.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hours straight
+Dialogue: 0,0:00:30.22,0:00:31.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then 72 bolts
+Dialogue: 0,0:00:31.46,0:00:32.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each 30 feet
+Dialogue: 0,0:00:32.08,0:00:32.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Long
+Dialogue: 0,0:00:32.60,0:00:33.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Clamp the legs
+Dialogue: 0,0:00:33.14,0:00:33.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down
+Dialogue: 0,0:00:33.70,0:00:34.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:34.46,0:00:35.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The base is
+Dialogue: 0,0:00:35.04,0:00:36.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So heavy that
+Dialogue: 0,0:00:36.04,0:00:36.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole thing's
+Dialogue: 0,0:00:36.72,0:00:37.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Centre of gravity
+Dialogue: 0,0:00:37.48,0:00:38.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sits just five
+Dialogue: 0,0:00:38.62,0:00:39.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Feet above the
+Dialogue: 0,0:00:39.20,0:00:39.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ground
+Dialogue: 0,0:00:39.68,0:00:40.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now it shrugs
+Dialogue: 0,0:00:40.30,0:00:41.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Off 200 mile
+Dialogue: 0,0:00:41.28,0:00:42.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}An hour winds
+Dialogue: 0,0:00:42.24,0:00:42.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a magnitude
+Dialogue: 0,0:00:42.98,0:00:44.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}9.1 quake
+Dialogue: 0,0:00:44.46,0:00:44.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But the crowds
+Dialogue: 0,0:00:44.94,0:00:45.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still need to
+Dialogue: 0,0:00:45.62,0:00:46.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Get up there
+Dialogue: 0,0:00:46.34,0:00:46.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you add
+Dialogue: 0,0:00:46.74,0:00:47.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fast lifts that
+Dialogue: 0,0:00:47.64,0:00:48.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reach the top
+Dialogue: 0,0:00:48.24,0:00:49.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 41 seconds
+Dialogue: 0,0:00:49.40,0:00:49.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:49.92,0:00:50.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:50.46,0:00:50.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up top
+Dialogue: 0,0:00:50.88,0:00:51.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You add the
+Dialogue: 0,0:00:51.42,0:00:52.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}World's first revolving
+Dialogue: 0,0:00:52.48,0:00:53.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glass floor
+Dialogue: 0,0:00:53.22,0:00:54.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus lies
+Dialogue: 0,0:00:54.24,0:00:54.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On it
+Dialogue: 0,0:00:54.98,0:00:55.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Watching the city
+Dialogue: 0,0:00:55.62,0:00:56.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Spin below him
+Dialogue: 0,0:00:56.66,0:00:57.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:00:57.02,0:00:57.85,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:00:57.96,0:00:58.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You finish the
+Dialogue: 0,0:00:58.40,0:00:59.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Whole thing in
+Dialogue: 0,0:00:59.02,0:01:00.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 400 days
+Dialogue: 0,0:01:00.58,0:01:01.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right on time
+Dialogue: 0,0:01:01.24,0:01:02.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For opening day
+Dialogue: 0,0:01:02.28,0:01:02.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:02.62,0:01:03.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:03.36,0:01:03.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:03.88,0:01:04.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Space
+Dialogue: 0,0:01:04.60,0:01:05.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Needle in Seattle
+Dialogue: 0,0:01:05.78,0:01:06.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:06.14,0:01:06.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:06.68,0:01:07.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

@@ -1,0 +1,19 @@
+{
+ "building": "Space Needle",
+ "city": "Seattle",
+ "architect": "John Graham & Company (Edward E. Carlson concept sketch; Victor Steinbrueck, John Graham Jr.)",
+ "year": 1962,
+ "facts": [
+  {"claim": "Built for the 1962 Seattle World's Fair (Century 21 Exposition); opened April 21, 1962, the first day of the fair", "source": "https://www.spaceneedle.com/history"},
+  {"claim": "The concept began as a 1959 doodle by fair chairman Edward Carlson (on a napkin / placemat); early ideas resembled a tethered balloon", "source": "https://www.historylink.org/file/1424"},
+  {"claim": "Height 605 feet (184 m)", "source": "https://www.spaceneedle.com/facts-1"},
+  {"claim": "Completed in about 400 days", "source": "https://www.designingbuildings.co.uk/wiki/Space_Needle"},
+  {"problem": "A tall, top-heavy tower on a small footprint in a seismic, windy region", "solution": "A huge, heavy buried foundation", "claim": "The foundation is 30 feet (9.1 m) deep and 120 feet (37 m) across, 5,850 tons of concrete and steel", "source": "https://en.wikipedia.org/wiki/Space_Needle"},
+  {"claim": "467 concrete trucks poured 2,800 cubic yards of concrete in 12 straight hours, the largest continuous pour attempted in the West at the time", "source": "https://asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/issues/magazine-issue/article/2024/07/engineers-and-steel-took-seattles-space-needle-skyward"},
+  {"claim": "Because the foundation weighs about as much as the tower, the centre of gravity sits about five feet above the ground", "source": "https://theclio.com/entry/18568"},
+  {"claim": "The tower is bolted to its foundation with 72 bolts, each 30 feet long", "source": "https://savingplaces.org/stories/the-space-needle-by-the-numbers"},
+  {"claim": "Built to withstand winds up to 200 mph and earthquakes up to magnitude 9.1", "source": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/space-needle"},
+  {"claim": "Elevators travel at about 10 mph, reaching the top in 41 seconds (official site: 43 seconds at 800 ft/min)", "source": "https://en.wikipedia.org/wiki/Space_Needle"},
+  {"claim": "In 2018 it installed The Loupe, the world's first revolving glass floor, as part of a $100 million renovation (Century Project) by Olson Kundig", "source": "https://www.spaceneedle.com/facts-1"}
+ ]
+}
