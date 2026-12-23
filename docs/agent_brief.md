@@ -34,6 +34,7 @@ Create `projects/SLUG/` with `facts.json`, `script.json`, `scene.js` (+ optional
      - a moving last shot.
    - Use `kit.isClear()` so close shots aren't blocked.
    - Labels and bubbles must stay inside the frame and readable. The engine slides overlays back in, but oversized or detached labels are your problem; `render.js` warns about clipping.
+   - Labels must never be hidden behind geometry or overlap each other. After building the scene, run `scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; })` so labels draw on top, and give any two labels that are visible at the same time at least one label-height of vertical gap. Check every label moment in your stills.
    - Don't edit `engine/`, `tools/` or other projects. Don't import across projects. Prefix shared-scratchpad files with `SLUG-`.
 5. **Check**
    - Framing stills: `node tools/render.js SLUG --stills <times> --size 540`. Tile them with ffmpeg and look with Read; fix anything off-screen, blocked, tiny or unreadable.

@@ -1,0 +1,64 @@
+{
+ "building": "Leaning Tower of Pisa (Torre di Pisa, campanile of Pisa Cathedral)",
+ "city": "Pisa",
+ "architect": "Attributed to Bonanno Pisano / Diotisalvi (1173); continued by Giovanni di Simone (1272); bell chamber by Tommaso di Andrea Pisano (1372). Stabilisation 1990-2001: international committee incl. John Burland",
+ "year": 1173,
+ "facts": [
+  {
+   "claim": "Free-standing marble bell tower (campanile) of Pisa Cathedral in the Piazza dei Miracoli; construction began in 1173; 8 storeys in total (ground floor, 6 loggia floors, bell chamber)",
+   "source": "https://wikipedia.com/wiki/Tower_of_Pisa"
+  },
+  {
+   "claim": "Built on weak, silty alluvial soil (clay, sand, silt) of a former estuary; foundation only about 3 m deep",
+   "source": "https://www.history.com/articles/why-does-the-leaning-tower-of-pisa-lean"
+  },
+  {
+   "claim": "When the third storey was finished (about 1178, five years in) the foundation settled unevenly and the tower began to tilt south",
+   "source": "https://www.history.com/articles/why-does-the-leaning-tower-of-pisa-lean"
+  },
+  {
+   "claim": "Wars (with Genoa and others) halted construction for almost a century; the delay let the underlying soil consolidate and gain strength, which very likely prevented collapse",
+   "source": "https://www.history.com/articles/why-does-the-leaning-tower-of-pisa-lean"
+  },
+  {
+   "claim": "Work resumed in 1272 under Giovanni di Simone; to compensate for the tilt the upper floors were built with one side taller than the other, so the tower is curved (banana shape); the added weight caused further sinking",
+   "source": "https://wikipedia.com/wiki/Tower_of_Pisa"
+  },
+  {
+   "claim": "Bell chamber added in 1372; 7 bells, one for each note of the musical major scale",
+   "source": "https://wikipedia.com/wiki/Tower_of_Pisa"
+  },
+  {
+   "claim": "Height 55.86 m on the low side and 56.67 m on the high side; weight estimated at about 14,500 tonnes",
+   "source": "https://wikipedia.com/wiki/Tower_of_Pisa"
+  },
+  {
+   "claim": "By 1990 the tilt had reached 5.5 degrees; the tower was closed to the public in 1990 to stop it collapsing",
+   "source": "https://wikipedia.com/wiki/Tower_of_Pisa"
+  },
+  {
+   "claim": "From 1993 a removable concrete ring was built around the base and about 600 tonnes of lead ingots were placed on the north side as a counterweight",
+   "source": "https://ingenia.org.uk/articles/the-stabilisation-of-the-leaning-tower-of-pisa/"
+  },
+  {
+   "claim": "Final fix (1999-2001): soil under-excavation, small amounts of soil drilled out from beneath the north (high) side through inclined boreholes so the north side settled and the tower rotated back",
+   "source": "https://www.pbs.org/wgbh/nova/pisa/interventions2.html"
+  },
+  {
+   "claim": "When all was done the tower had straightened about 40 cm, to the same inclination it had in 1810",
+   "source": "https://www.scientificamerican.com/article/leaning-tower-of-pisa-corrects-itself-a-little/"
+  },
+  {
+   "claim": "Burland: reducing the inclination by about half a degree would add at least 300 years to the life of the tower",
+   "source": "https://www.pbs.org/wgbh/nova/pisa/today.html"
+  },
+  {
+   "claim": "Tilt after the works about 3.97 degrees; the tower reopened to the public in December 2001",
+   "source": "https://wikipedia.com/wiki/Tower_of_Pisa"
+  },
+  {
+   "claim": "The tower has survived undamaged at least 4 strong earthquakes since 1280; the soft soil that makes it lean also stops it resonating with the ground motion (dynamic soil-structure interaction)",
+   "source": "https://www.bristol.ac.uk/news/2018/may/tower-of-pisa.html"
+  }
+ ]
+}

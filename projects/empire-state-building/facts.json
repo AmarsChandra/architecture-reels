@@ -1,0 +1,64 @@
+{
+ "building": "Empire State Building",
+ "city": "New York",
+ "architect": "Shreve, Lamb & Harmon (William F. Lamb, chief designer)",
+ "year": 1931,
+ "facts": [
+  {
+   "claim": "Built on the site of the original Waldorf-Astoria Hotel on Fifth Avenue at 34th Street, then the world's largest hotel with 1,300 rooms, which was demolished for the tower",
+   "source": "https://www.enr.com/articles/60722-the-race-into-the-sky-that-built-the-empire-state-building"
+  },
+  {
+   "claim": "The owners wanted the building ready by May 1, 1931, the date New York commercial leases started (May 1 and October 1 were the lease start days)",
+   "source": "https://www.history.com/articles/empire-state-building-construction"
+  },
+  {
+   "claim": "William Lamb produced the design drawings in about two weeks (2 weeks)",
+   "source": "https://www.smithsonianmag.com/smithsonian-institution/history-birthday-card-180957195/"
+  },
+  {
+   "claim": "Elevators, stairs, plumbing and mail chutes sit in a central core surrounded by rentable space no more than 28 feet (28 ft) deep from window to corridor, so every office gets daylight",
+   "source": "https://www.thehistoryofart.org/architecture/landmarks/empire-state-building/"
+  },
+  {
+   "claim": "Setbacks coincide with the tops of elevator shafts: as low-rise elevator banks end, the core shrinks and the floor plate steps in, keeping interior space at most 28 feet deep; the stepped profile also satisfies the 1916 zoning law",
+   "source": "https://en.wikipedia.org/wiki/Empire_State_Building"
+  },
+  {
+   "claim": "About 6,500 windows (official count 6,514), set in Indiana limestone",
+   "source": "https://www.esbnyc.com/about/facts-figures"
+  },
+  {
+   "claim": "Windows set flush with the limestone face, joined by chrome-nickel steel mullions and cast aluminum spandrels, eliminating costly dressing of the stone around each window and letting prefabricated window units speed construction",
+   "source": "https://www.architechgallery.com/essay/empire_state.htm"
+  },
+  {
+   "claim": "No storage space on site: materials ordered about two floors at a time and delivered just in time; a narrow-gauge railway with carts moved bricks and materials to hoists and across upper floors",
+   "source": "https://blog.bluebeam.com/empire-state-building-construction"
+  },
+  {
+   "claim": "Cafes and concession stands on several unfinished floors so workers did not descend to street level for lunch",
+   "source": "https://blog.bluebeam.com/empire-state-building-construction"
+  },
+  {
+   "claim": "Steel frame rose an average of four and a half (4.5) stories a week",
+   "source": "https://www.enr.com/articles/60722-the-race-into-the-sky-that-built-the-empire-state-building"
+  },
+  {
+   "claim": "Built in 410 days from start of construction to completion (finished April 1931, opened May 1, 1931)",
+   "source": "https://www.history.com/news/10-surprising-facts-about-the-empire-state-building"
+  },
+  {
+   "claim": "200-foot metal mooring mast for airships designed by Shreve, Lamb & Harmon; its top (102nd floor) is 1,250 feet (1250 ft) above the street",
+   "source": "https://old.skyscraper.org/EXHIBITIONS/TEN_TOPS/esbmooringmast.php"
+  },
+  {
+   "claim": "Constant gusty winds at the top made mooring impossible: the Navy dirigible Los Angeles could not get close enough in 1930, a small blimp tied up only briefly in 1931, and the mast never served airships",
+   "source": "https://www.smithsonianmag.com/history/docking-on-the-empire-state-building-12525534/"
+  },
+  {
+   "claim": "102 floors, 1,454 ft to antenna tip, 73 elevators",
+   "source": "https://www.esbnyc.com/about/facts-figures"
+  }
+ ]
+}

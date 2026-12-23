@@ -20,12 +20,13 @@ export const roofGeo = (() => {
 
 // ---------- parametric titanium forms ----------
 // Returns fn(u, v) -> THREE.Vector3 in local coords (u around 0..1, v up 0..1). Top closes to a point.
-export function blobFn({ W, H, D, lean = 0, leanZ = 0, twist = 0, ph = 0, ph2 = 0, lobe = 0.18, pow = 2.4 }) {
+export function blobFn({ W, H, D, lean = 0, leanZ = 0, twist = 0, ph = 0, ph2 = 0, lobe = 0.18, pow = 2.4, fat = 0.35, tilt = 0, sq = 1 }) {
   return (u, v) => {
     const th = u * Math.PI * 2 + twist * v;
-    const prof = Math.pow(Math.max(0, 1 - Math.pow(v, pow)), 0.5) * (0.86 + 0.22 * Math.sin(Math.PI * v * 0.95 + ph));
+    const prof = Math.pow(Math.max(0, 1 - Math.pow(v, pow)), fat) * (0.86 + 0.22 * Math.sin(Math.PI * v * 0.95 + ph));
     const R = prof * (1 + lobe * Math.sin(2 * th + ph2 + 2.2 * v) + lobe * 0.5 * Math.sin(3 * th - ph + 1.4 * v));
-    return new THREE.Vector3(Math.cos(th) * R * W / 2 + lean * W * v * v, v * H, Math.sin(th) * R * D / 2 + leanZ * D * v * v);
+    const cs = Math.cos(th), sn = Math.sin(th), x = Math.sign(cs) * Math.pow(Math.abs(cs), sq) * R * W / 2, z = Math.sign(sn) * Math.pow(Math.abs(sn), sq) * R * D / 2;
+    return new THREE.Vector3(x + lean * W * v * v, v * H * (1 + tilt * x / W), z + leanZ * D * v * v);
   };
 }
 // Indexed grid surface from fn(u,v); nu around, nv up.

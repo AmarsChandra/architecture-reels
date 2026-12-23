@@ -199,6 +199,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const title = kit.label(scene, 'HEYDAR ALIYEV CENTER', [0, 84, 0], 17); const sub2 = kit.label(scene, 'Baku · 2012', [0, 70, 0], 10);
   const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 2.6);
   [title, sub2, nextB].forEach(o => (o.visible = false));
+  scene.traverse(o => { if (o.isSprite && o.renderOrder === 10 && o.material) o.material.depthTest = false; });
   const crest = shellPoint(-42, 0.72);
   [title, sub2].forEach(o => (o.userData.aspect = o.scale.x / o.scale.y));
 
@@ -316,7 +317,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const edgeP = grid.P[roofEdge.i][roofEdge.j];
     vis(lblPanels, t, T0(13) + 0.3, T0(15));
     if (lblPanels.visible) { lblPanels.userData.set(Math.round(13000 * clamp((t - T0(13) - 0.3) / Math.max(0.5, w13 + 0.6 - T0(13) - 0.3))).toLocaleString('en-US') + ' PANELS'); pop(lblPanels, t, T0(13) + 0.3); lblPanels.position.set(-30, 64, -34); }
-    lblUnique.position.set(-32, 56, -38); showPop(lblUnique, t, T0(14) + 2.4, T0(15));
+    lblUnique.position.set(-32, 48, -38); showPop(lblUnique, t, T0(14) + 2.4, T0(15));
     fly.visible = t >= T0(13) && t < T0(15);
     if (fly.visible) {
       for (let n = 0; n < flyN; n++) {

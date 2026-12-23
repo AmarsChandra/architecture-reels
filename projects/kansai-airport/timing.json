@@ -1,130 +1,130 @@
 {
- "duration": 84.178,
+ "duration": 78.859,
  "sentences": [
   {
    "i": 0,
    "t0": 0.0,
-   "t1": 4.832,
-   "text": "You need a giant airport for Osaka that runs all night, without waking up a single neighbor."
+   "t1": 4.63,
+   "text": "You need a giant airport for Osaka that runs all night without waking a single neighbor."
   },
   {
    "i": 1,
-   "t0": 4.952,
-   "t1": 8.505,
-   "text": "So you start simple, with a runway and a terminal right next to the city."
+   "t0": 4.75,
+   "t1": 7.434,
+   "text": "So you start simple: a runway right next to the city."
   },
   {
    "i": 2,
-   "t0": 8.625,
-   "t1": 9.502,
+   "t0": 7.554,
+   "t1": 8.432,
    "text": "Small problem."
   },
   {
    "i": 3,
-   "t0": 9.622,
-   "t1": 12.359,
+   "t0": 8.552,
+   "t1": 11.288,
    "text": "Every takeoff rattles thousands of bedroom windows."
   },
   {
    "i": 4,
-   "t0": 12.479,
-   "t1": 15.991,
-   "text": "So you pack up the whole airport and move it five kilometers out to sea."
+   "t0": 11.408,
+   "t1": 14.027,
+   "text": "So you move the whole airport five kilometers out to sea."
   },
   {
    "i": 5,
-   "t0": 16.111,
-   "t1": 21.036,
-   "text": "Trouble is, the water is eighteen meters deep, and the seabed is soft clay, like wet toothpaste."
+   "t0": 14.147,
+   "t1": 18.599,
+   "text": "Trouble is, the water is eighteen meters deep, over soft clay like wet toothpaste."
   },
   {
    "i": 6,
-   "t0": 21.156,
-   "t1": 21.865,
+   "t0": 18.72,
+   "t1": 19.429,
    "text": "Easy fix."
   },
   {
    "i": 7,
-   "t0": 21.985,
-   "t1": 28.308,
-   "text": "You punch sand drains into the clay to squeeze the water out, then dump rock until a four kilometer island rises."
+   "t0": 19.549,
+   "t1": 24.793,
+   "text": "You punch sand drains into the clay to squeeze out the water, then dump rock until an island rises."
   },
   {
    "i": 8,
-   "t0": 28.428,
-   "t1": 29.205,
+   "t0": 24.913,
+   "t1": 25.69,
    "text": "Here's the twist."
   },
   {
    "i": 9,
-   "t0": 29.325,
-   "t1": 33.56,
+   "t0": 25.81,
+   "t1": 30.044,
    "text": "The island keeps sinking, more than thirteen meters since the first load of fill went in."
   },
   {
    "i": 10,
-   "t0": 33.68,
-   "t1": 36.91,
+   "t0": 30.164,
+   "t1": 33.395,
    "text": "And it doesn't sink evenly, so a stiff building on top would snap."
   },
   {
    "i": 11,
-   "t0": 37.031,
-   "t1": 42.124,
+   "t0": 33.515,
+   "t1": 38.609,
    "text": "So you stand the terminal on about nine hundred columns, each one sitting on a hydraulic jack."
   },
   {
    "i": 12,
-   "t0": 42.244,
-   "t1": 46.149,
+   "t0": 38.729,
+   "t1": 42.634,
    "text": "When one corner drops, you jack it back up and slide a steel plate underneath."
   },
   {
    "i": 13,
-   "t0": 46.269,
-   "t1": 47.215,
+   "t0": 42.754,
+   "t1": 43.699,
    "text": "Now the fun part."
   },
   {
    "i": 14,
-   "t0": 47.335,
-   "t1": 55.882,
-   "text": "You stretch the terminal one point seven kilometers long, and curve the roof like a wave, so air flows from the city side to the runway side with no ducts."
+   "t0": 43.819,
+   "t1": 51.941,
+   "text": "You stretch the terminal one point seven kilometers, and curve the roof like a wave, so air flows from city side to runway side with no ducts."
   },
   {
    "i": 15,
-   "t0": 56.002,
-   "t1": 61.278,
+   "t0": 52.061,
+   "t1": 57.338,
    "text": "Then you cover it in eighty two thousand stainless steel panels, every single one exactly the same."
   },
   {
    "i": 16,
-   "t0": 61.398,
-   "t1": 65.938,
-   "text": "Gus the pigeon tries to find his favorite panel, and gives up after the first few hundred."
+   "t0": 57.458,
+   "t1": 61.219,
+   "text": "Gus the pigeon hunts for his favorite panel, and gives up after a few hundred."
   },
   {
    "i": 17,
-   "t0": 66.058,
-   "t1": 71.4,
-   "text": "But the sea is still coming, so you keep raising the seawall, for over one hundred fifty million dollars."
+   "t0": 61.339,
+   "t1": 66.531,
+   "text": "But the sea keeps coming, so you keep raising the seawall, for over one hundred fifty million dollars."
   },
   {
    "i": 18,
-   "t0": 71.52,
-   "t1": 77.894,
-   "text": "For the grand finale, a huge earthquake hits nearby in nineteen ninety five, and your island airport rides it out."
+   "t0": 66.651,
+   "t1": 72.575,
+   "text": "For the grand finale, in nineteen ninety five a huge earthquake hits nearby, and your island rides it out."
   },
   {
    "i": 19,
-   "t0": 78.014,
-   "t1": 81.48,
+   "t0": 72.695,
+   "t1": 76.161,
    "text": "And that, my friend, is how you design Kansai Airport in Osaka."
   },
   {
    "i": 20,
-   "t0": 81.6,
-   "t1": 83.358,
+   "t0": 76.281,
+   "t1": 78.039,
    "text": "Follow, and Gus picks the next building."
   }
  ]

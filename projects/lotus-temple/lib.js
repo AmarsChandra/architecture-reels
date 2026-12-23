@@ -5,10 +5,14 @@ export const P = 4;   // podium top (m)
 
 // Petal rings. Local frame of one petal: +x = radial (outward), +y = up, +z = tangential.
 // spine(u) -> [r, y] (u: 0 base .. 1 tip), width(u) -> metres, bulge: outward belly as a fraction of width.
+const taper = (W, k = 1.2) => u => W * Math.pow(1 - u, k) * (0.8 + u);   // widest low down, sharp point at the tip
 export const RINGS = {
-  inner: { n: 9, off: 0, spine: u => [17 - 15.5 * Math.pow(u, 1.25) + 3.2 * Math.sin(Math.PI * u), P + 34 * u], width: u => 13.5 * Math.pow(Math.sin(Math.PI * (0.24 + 0.76 * u)), 0.75), bulge: 0.22 },
-  middle: { n: 9, off: 20, spine: u => [25 - 10 * Math.pow(u, 1.3) + 4 * Math.sin(Math.PI * u), P + 22 * u], width: u => 16.5 * Math.pow(Math.sin(Math.PI * (0.2 + 0.8 * u)), 0.75), bulge: 0.22 },
-  entrance: { n: 9, off: 20, spine: u => [31 + 11 * u * u, P + 13 * Math.sin(u * Math.PI / 2)], width: u => 17 * Math.pow(Math.sin(Math.PI * (0.18 + 0.82 * u)), 0.7), bulge: 0.2 },
+  // inner: tall, slender, leaning in; tips stop short around the glass crown
+  inner: { n: 9, off: 0, spine: u => [17 - 13 * Math.pow(u, 1.4) + 2 * Math.sin(Math.PI * u), P + 34 * u], width: taper(15.5), bulge: 0.08 },
+  // middle: lower pointed petals leaning in over the outer hall
+  middle: { n: 9, off: 20, spine: u => [25 - 10 * Math.pow(u, 1.3) + 2.5 * Math.sin(Math.PI * u), P + 22 * u], width: taper(20), bulge: 0.08 },
+  // entrance: pointed leaves flaring outward and up over each door
+  entrance: { n: 9, off: 20, spine: u => [31 + 13 * Math.pow(u, 1.5), P + 14 * Math.pow(u, 0.8)], width: taper(18, 1.1), bulge: 0.07 },
 };
 
 export function petalPoint(def, u, v) {
@@ -65,9 +69,9 @@ export function leafShape(L, W) {
 }
 
 // canvas textures: marble panel joints for the petals, mowing stripes for the lawn
-export function panelTexture(nx = 6, ny = 10) {
+export function panelTexture(nx = 3, ny = 5) {
   const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
-  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 512, 512); g.strokeStyle = '#bdb6ab'; g.lineWidth = 4;
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 512, 512); g.strokeStyle = '#e2ded7'; g.lineWidth = 2;
   for (let i = 0; i <= ny; i++) { const y = i * 512 / ny; g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
   for (let i = 0; i < ny; i++) for (let j = 0; j <= nx; j++) { const x = (j + (i % 2) * 0.5) * 512 / nx, y = i * 512 / ny; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 512 / ny); g.stroke(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;

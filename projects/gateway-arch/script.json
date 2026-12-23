@@ -1,0 +1,23 @@
+{"slug":"gateway-arch","title":"How the Gateway Arch was designed","sentences":[
+ {"text":"You need one monument for the whole westward expansion, right on the Mississippi riverfront in Saint Louis.","visual":"river, riverboat, riverfront crowd, empty plaza waiting"},
+ {"text":"So you start simple, with a round stone arch, like the Romans.","visual":"semicircle of stone blocks stacks up"},
+ {"text":"Small problem.","visual":"push in, crack appears at the crown"},
+ {"text":"Build it that tall and the feet kick out while the top sags.","visual":"legs splay, crown drops, red thrust arrows outward"},
+ {"text":"Easy fix.","visual":"two posts appear"},
+ {"text":"Hang a heavy chain between two posts, then flip its shape upside down.","visual":"chain sags between posts, then flips upward"},
+ {"text":"That curve is a weighted catenary, and it sends the force straight down the legs into the ground.","visual":"arrows flow along the arch into the foundations"},
+ {"text":"Now stretch it to six hundred and thirty feet tall, and exactly as wide.","visual":"arch grows, two dimension lines 630 FT"},
+ {"text":"Trouble is, that much arch catches wind like a sail.","visual":"wind streaks, trees bend, arch strains"},
+ {"text":"So each leg is a triangle, fifty four feet wide at the base, shrinking to seventeen at the top.","visual":"cut section: triangle at foot and at top with labels"},
+ {"text":"Inside, two steel skins, with concrete poured between them up to three hundred feet.","visual":"x-ray: two skins, concrete fill rising"},
+ {"text":"Now the fun part: elevators can't climb a curve, so you build tiny five seat pods that tilt like a Ferris wheel.","visual":"tram pods ride up the curved leg, rotating to stay level"},
+ {"text":"But how do you build a curve with no scaffolding?","visual":"arch vanishes, two short leg stumps"},
+ {"text":"Stack one hundred and forty two sections, lifted by cranes that crawl up the legs themselves.","visual":"creeper cranes climb, sections stack"},
+ {"text":"Here's the twist.","visual":"legs lean toward each other"},
+ {"text":"Both legs must meet in midair within a sixty fourth of an inch.","visual":"close on the gap at the top, tiny label"},
+ {"text":"For the grand finale, the sun bends the south leg out of line, so firefighters hose it down to shrink it back.","visual":"sun glare, fire truck sprays water up the leg"},
+ {"text":"Gus the pigeon parks in the gap and volunteers to be the last piece.","visual":"Gus sits in the gap at the top, bubble"},
+ {"text":"Instead, jacks push the legs six feet apart, and the real last piece slides in.","visual":"legs spread, final section drops in, flash"},
+ {"text":"And that, my friend, is how you design the Gateway Arch in Saint Louis.","visual":"golden hour hero shot, title label"},
+ {"text":"Follow, and Gus picks the next building.","visual":"Gus on top of the arch"}
+]}

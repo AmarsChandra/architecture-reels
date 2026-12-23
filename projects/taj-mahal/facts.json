@@ -1,0 +1,24 @@
+{
+ "building": "Taj Mahal",
+ "city": "Agra",
+ "architect": "Ustad Ahmad Lahauri (attributed), for Emperor Shah Jahan",
+ "year": 1648,
+ "facts": [
+  {"claim": "Commissioned by Shah Jahan as a tomb for his wife Mumtaz Mahal, who died in 1631 giving birth to their 14th child; construction began in 1632", "source": "https://www.history.com/articles/taj-mahal"},
+  {"claim": "Mausoleum completed in 1648; work on the wider complex continued until about 1653", "source": "https://whc.unesco.org/en/list/252/"},
+  {"claim": "Built on the south bank of the Yamuna river in Agra", "source": "https://whc.unesco.org/en/list/252/"},
+  {"claim": "The main mausoleum stands on a foundation of 42 wells supported by sal wood structures (ASI official, quoted in press); well-foundation method: deep wells filled with rocks and mortar, capped with wooden box-like structures (Prof. S.C. Handa, quoted in Hindustan Times 2018)", "source": "https://www.pressreader.com/india/hindustan-times-ranchi/20181206/281844349711597"},
+  {"claim": "The mausoleum stands on a square marble plinth about 6 m high with sides of about 95.5 m", "source": "https://www.newworldencyclopedia.org/entry/Taj_Mahal"},
+  {"claim": "Finial tops out about 73 m above ground level; outer shell described as nearly 200 feet high", "source": "https://tajmahal.gov.in/the-taj-exteriors.aspx"},
+  {"claim": "Onion-shaped marble dome about 23 m high on a 12 m drum, topped by a 9.6 m gilded finial", "source": "https://webcf.waybackmachine.org/web/20220307221526/https://en.wikipedia.org/wiki/Taj_Mahal"},
+  {"claim": "Double dome: the inner dome keeps the interior space in proportion while the outer dome gives the building height matching its mass; the interior dome is about a third the height of the outer skin", "source": "https://www.designingbuildings.co.uk/wiki/Taj_Mahal"},
+  {"claim": "Four minarets, each more than 40 m tall, at the corners of the plinth", "source": "https://webcf.waybackmachine.org/web/20220307221526/https://en.wikipedia.org/wiki/Taj_Mahal"},
+  {"claim": "Minarets lean slightly outward so that if one collapsed (e.g. in an earthquake) it would fall away from the tomb", "source": "https://www.smithsonianmag.com/travel/eight-secrets-taj-mahal-180962168/"},
+  {"claim": "Complex set around a 300 m square charbagh (Mughal garden) divided into four parts by raised walkways and water channels", "source": "https://webcf.waybackmachine.org/web/20220307221526/https://en.wikipedia.org/wiki/Taj_Mahal"},
+  {"claim": "A red sandstone mosque on the west is mirrored by an identical jawab (assembly hall) on the east built only to balance the composition; its tank is a counter-image without function", "source": "https://tajmahal.gov.in/outlying-building.aspx"},
+  {"claim": "More than 20,000 workers and 1,000 elephants, per French gem merchant Jean-Baptiste Tavernier's 1676 account (figures not independently verified)", "source": "https://www.nationalgeographic.com/history/history-magazine/article/a-husbands-love-built-the-taj-mahal-but-cost-him-an-empire"},
+  {"claim": "White marble quarried at Makrana in Rajasthan, moved by carts drawn by bullocks or buffaloes", "source": "https://cahc.jainuniversity.ac.in/assets/ijhs/Vol44_4_3_RBalasubramaniam.pdf"},
+  {"claim": "Pietra dura (parchin kari) inlay of semi-precious stones from across Asia: jade from Kashgar, turquoise from Tibet, lapis lazuli from Afghanistan, rubies from Sri Lanka", "source": "https://madhulikaliddle.com/2013/05/09/the-stones-that-make-the-taj/"},
+  {"claim": "Calligraphy panels higher up use slightly larger script so the letters look even from below", "source": "https://tajmahal.gov.in/calligraphy.aspx"}
+ ]
+}

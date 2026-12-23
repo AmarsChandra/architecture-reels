@@ -1,0 +1,65 @@
+{
+ "building": "Hoover Dam",
+ "city": "Black Canyon of the Colorado River (Nevada-Arizona border, near Boulder City)",
+ "architect": "U.S. Bureau of Reclamation (engineers incl. John L. Savage); architectural styling by Gordon B. Kaufmann; built by Six Companies Inc.",
+ "year": 1936,
+ "facts": [
+  {
+   "claim": "Concrete arch-gravity dam in Black Canyon of the Colorado River; height 726.4 ft (726 ft) from foundation rock to the crest roadway",
+   "source": "https://www.usbr.gov/lc/hooverdam/faqs/damfaqs.html"
+  },
+  {
+   "claim": "Arch-gravity design: the water load is carried by gravity action and by horizontal arch action; the upstream-curving arch transmits the water's force into the canyon rock walls (abutments)",
+   "source": "https://structurae.net/en/structures/hoover-dam"
+  },
+  {
+   "claim": "Maximum water pressure at the base of the dam: 45,000 pounds per square foot",
+   "source": "https://www.usbr.gov/lc/hooverdam/faqs/damfaqs.html"
+  },
+  {
+   "claim": "Dam is 660 ft thick at the base and 45 ft thick at the crest; crest length 1,244 ft",
+   "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/hoover-dam"
+  },
+  {
+   "claim": "River diverted around the site through 4 diversion tunnels (2 on the Nevada side, 2 on the Arizona side), excavated to 56 ft diameter and lined with 3 ft of concrete (50 ft finished); upper and lower cofferdams kept the site dry; first diversion November 14, 1932",
+   "source": "https://www.usbr.gov/lc/hooverdam/History/essays/tunnels.html"
+  },
+  {
+   "claim": "High scalers, suspended by ropes, pried and drilled loose rock off the canyon walls with steel bars and jackhammers before construction",
+   "source": "https://www.usbr.gov/lc/hooverdam/History/essays/hscaler.html"
+  },
+  {
+   "claim": "Employment peaked at 5,251 workers (July 1934); Six Companies and the government built Boulder City from 1931 to house the workforce",
+   "source": "https://www.history.com/articles/7-things-you-might-not-know-about-the-hoover-dam"
+  },
+  {
+   "claim": "Spoken as over five thousand workers (more than 5,000 = 5000+): derived from the 5,251 peak",
+   "source": "derived from the 5,251 peak employment figure above",
+   "derived": true
+  },
+  {
+   "claim": "Reclamation engineers calculated that if the dam were poured in one continuous pour, the concrete would have taken 125 years to cool to ambient temperature",
+   "source": "https://www.usbr.gov/lc/hooverdam/History/essays/concrete.html"
+  },
+  {
+   "claim": "Instead it was built as a series of trapezoidal columns/blocks (an estimated 215 blocks), poured in 5 ft (five foot) lifts, at most 5 ft per block in 72 hours; joints later grouted to make it monolithic",
+   "source": "https://www.nps.gov/articles/nevada-and-arizona-hoover-dam.htm"
+  },
+  {
+   "claim": "More than 582 miles of 1-inch steel pipe were embedded in the concrete; river water, then ice-cold water from a refrigeration plant (1,000 tons of ice per day), was circulated through it; cooling completed March 1935",
+   "source": "https://www.usbr.gov/lc/hooverdam/faqs/damfaqs.html"
+  },
+  {
+   "claim": "Two spillways (Nevada and Arizona); each can discharge 200,000 cubic feet per second (400,000 cfs combined)",
+   "source": "https://www.usbr.gov/lc/hooverdam/History/essays/spillways.html"
+  },
+  {
+   "claim": "Four intake towers stand in Lake Mead upstream of the dam; clocks on the Nevada and Arizona towers show the two states' times (Pacific vs. Mountain; they differ by an hour when Nevada is on daylight saving time, since Arizona does not observe it)",
+   "source": "https://www.nps.gov/articles/nevada-and-arizona-hoover-dam.htm"
+  },
+  {
+   "claim": "Constructed 1931-1936",
+   "source": "https://www.usgs.gov/media/images/hoover-dam-intake-towers"
+  }
+ ]
+}

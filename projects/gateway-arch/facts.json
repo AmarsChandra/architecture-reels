@@ -1,0 +1,60 @@
+{
+ "building": "Gateway Arch",
+ "city": "St. Louis",
+ "architect": "Eero Saarinen (structural engineer Hannskarl Bandel)",
+ "year": 1965,
+ "facts": [
+  {
+   "claim": "Saarinen's arch won the 1947-48 Jefferson National Expansion Memorial competition, a memorial to Jefferson, the Louisiana Purchase and westward expansion, on the St. Louis riverfront of the Mississippi",
+   "source": "https://www.nps.gov/jeff/planyourvisit/architect.htm"
+  },
+  {
+   "claim": "Shape is an inverted weighted catenary, the shape of a heavy chain hanging freely between two supports; the thrust passes down through the legs into the foundations",
+   "source": "https://www.nps.gov/jeff/planyourvisit/architecture.htm"
+  },
+  {
+   "claim": "630 ft tall and 630 ft wide between the outer faces of the legs at ground level",
+   "source": "https://www.nps.gov/jeff/planyourvisit/gateway-arch-fact-sheet.htm"
+  },
+  {
+   "claim": "Leg cross-section is an equilateral triangle, 54 ft per side at the base tapering to 17 ft per side at the top",
+   "source": "https://www.nps.gov/jeff/planyourvisit/gateway-arch-fact-sheet.htm"
+  },
+  {
+   "claim": "Double-walled legs: outer skin 1/4 inch Type 304 stainless steel, inner skin carbon steel; space between filled with reinforced concrete up to the 300 ft mark, steel stiffeners above",
+   "source": "https://www.nps.gov/jeff/planyourvisit/materials-and-techniques.htm"
+  },
+  {
+   "claim": "Designed to deflect 18 inches in a 150 mph wind",
+   "source": "https://www.nps.gov/jeff/planyourvisit/gateway-arch-fact-sheet.htm"
+  },
+  {
+   "claim": "Built from 142 triangular sections, lifted by creeper derricks that climbed tracks on the legs themselves",
+   "source": "https://www.nps.gov/jeff/planyourvisit/creeper-derricks.htm"
+  },
+  {
+   "claim": "The legs had to meet at the top with a tolerance of 1/64 inch (a 64th of an inch, about 0.4 mm)",
+   "source": "https://theclio.com/entry/20281"
+  },
+  {
+   "claim": "A stabilizing (scissors) truss held the legs at about 530 ft until the top was closed",
+   "source": "https://www.nps.gov/jeff/planyourvisit/stabilizing-truss.htm"
+  },
+  {
+   "claim": "On topping-out day the sun expanded the south leg; the St. Louis Fire Department sprayed it with water to cool it, and hydraulic jacks spread the legs about 6 ft apart so the final section could be inserted",
+   "source": "https://www.designingbuildings.co.uk/wiki/Gateway_Arch"
+  },
+  {
+   "claim": "Final section placed October 28, 1965",
+   "source": "https://www.nps.gov/jeff/learn/historyculture/the-gateway-arch-celebrates-50th-year-of-completion.htm"
+  },
+  {
+   "claim": "A standard elevator could not climb the curved, narrowing legs; Dick Bowser designed a tram of 8 capsules per leg, 5 seats each, that pivot to keep riders upright",
+   "source": "https://www.nps.gov/jeff/planyourvisit/tram-system.htm"
+  },
+  {
+   "claim": "Observation area at the top has 16 windows per side, each about 7 x 27 inches",
+   "source": "https://www.nps.gov/jeff/planyourvisit/gateway-arch-fact-sheet.htm"
+  }
+ ]
+}

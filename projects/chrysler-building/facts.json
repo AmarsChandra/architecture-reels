@@ -1,0 +1,61 @@
+{
+ "building": "Chrysler Building",
+ "city": "New York",
+ "architect": "William Van Alen",
+ "year": 1930,
+ "facts": [
+  {
+   "claim": "Commissioned by car maker Walter P. Chrysler, who bought the project from developer William H. Reynolds in 1928 and paid for it personally rather than with company money",
+   "source": "https://www.designingbuildings.co.uk/wiki/Chrysler_Building"
+  },
+  {
+   "claim": "Site on Lexington Avenue at 42nd Street in Midtown Manhattan, on land owned by Cooper Union",
+   "source": "https://www.designingbuildings.co.uk/wiki/Chrysler_Building"
+  },
+  {
+   "claim": "Height and legally mandated setbacks shaped Van Alen's stepped massing (New York zoning required towers to step back as they rise)",
+   "source": "https://smarthistory.org/?p=16908"
+  },
+  {
+   "claim": "Race for world's tallest with 40 Wall Street (Bank of Manhattan Trust), designed by H. Craig Severance, Van Alen's former partner; 40 Wall Street topped out at 927 feet",
+   "source": "https://skyscraper.org/tallest-towers/?p=121"
+  },
+  {
+   "claim": "A spire about 185 feet long, weighing 27 tons, was assembled in secret in sections inside the crown and fire shaft, hidden from the rival",
+   "source": "https://old.skyscraper.org/EXHIBITIONS/TEN_TOPS/chrysler.php"
+  },
+  {
+   "claim": "On October 23, 1929 the spire was hoisted out through the top of the crown and riveted in place in about 90 minutes",
+   "source": "https://autos.yahoo.com/blogs/motoramic/oct-23-chrysler-building-deploys-spire-date-1929-131250319.html"
+  },
+  {
+   "claim": "Final height 1,046 feet (319 m), 77 floors",
+   "source": "https://www.skyscrapercenter.com/building/chrysler-building/422"
+  },
+  {
+   "claim": "First man-made structure taller than 1,000 feet (1000 ft), surpassing the Eiffel Tower; tallest building in the world for about 11 months until the Empire State Building",
+   "source": "https://interactive.wttw.com/node/754"
+  },
+  {
+   "claim": "Corners of the 31st floor carry giant replicas of 1929 Chrysler radiator caps, above a brick frieze of hubcaps and fenders",
+   "source": "https://www.untappedcities.com/car-parts-chrysler-building-facade/"
+  },
+  {
+   "claim": "Steel eagle-head gargoyles, modeled on Chrysler hood ornaments, project from the corners of the 61st floor",
+   "source": "https://www.untappedcities.com/car-parts-chrysler-building-facade/"
+  },
+  {
+   "claim": "Crown, spire and ornaments clad in Nirosta, an 18-8 stainless steel developed by Krupp in Germany; terraced crown with triangular windows in a sunburst pattern",
+   "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/chrysler.html"
+  },
+  {
+   "claim": "Built at an average of four floors (4 floors) per week; 3,826,000 bricks laid by hand and 391,881 rivets",
+   "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/chrysler.html"
+  },
+  {
+   "claim": "Derived: 3,826,000 bricks rounded to 'nearly four million' (4,000,000)",
+   "source": "derived from the 3,826,000 brick count (PBS Building Big)",
+   "derived": true
+  }
+ ]
+}

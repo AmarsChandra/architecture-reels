@@ -1,0 +1,27 @@
+{
+ "slug": "tower-of-pisa",
+ "title": "How the Leaning Tower of Pisa was designed",
+ "sentences": [
+  {"text": "The city of Pisa wants a marble bell tower eight storeys tall, and you must build it on soft mud.", "visual": "fast low fly over the Piazza dei Miracoli: cathedral, tourists, cars, the empty spot by the cathedral with wet mud"},
+  {"text": "So you start simple, with a ring of columns on a foundation just three metres deep.", "visual": "cut-away: shallow foundation ring drops into the mud, three floors of arcades rise, 3 m label"},
+  {"text": "Small problem.", "visual": "push in on the half tower, it creaks"},
+  {"text": "By floor three, the mud on the south side squashes, and the whole thing starts to lean.", "visual": "x-ray soil, south side sinks, tower tilts, tilt arrow"},
+  {"text": "Then a war breaks out, and nobody touches it for almost a century.", "visual": "soldiers march past, crane stops, grass grows on the stump, year counter spins"},
+  {"text": "Here's the twist.", "visual": "fast push into the ground"},
+  {"text": "That pause saved it, because the mud had time to squeeze out its water and harden.", "visual": "x-ray soil: water droplets rise out, soil darkens and compacts"},
+  {"text": "Trouble is, it still leans, so you build the new floors taller on the low side.", "visual": "wedge-shaped floors stack up, taller on the south side"},
+  {"text": "Now your tower is shaped like a banana, and the extra weight just tips it further.", "visual": "side profile: banana curve highlighted, tilt grows"},
+  {"text": "Then you crown it with a bell chamber, seven bells, and call it done.", "visual": "bell chamber drops on top, seven bells swing"},
+  {"text": "But by nineteen ninety, it leans five and a half degrees, and gets worse every year.", "visual": "orbit, 5.5 degree label, plumb line from the top"},
+  {"text": "So the city locks the doors, and the tourists get kicked out.", "visual": "gate slams, crowd streams out, bubble"},
+  {"text": "Easy fix.", "visual": "close on the north base"},
+  {"text": "First you stack six hundred tonnes of lead on the north side, like sitting on a seesaw.", "visual": "lead ingots stack on a ring at the north base, 600 t label"},
+  {"text": "Now the fun part.", "visual": "dive under the ground"},
+  {"text": "You drill under the high side and pull out tiny bits of soil, so it slowly sinks back toward you.", "visual": "x-ray: drills slide under the north side, soil comes out, tower rotates back"},
+  {"text": "The top swings back about forty centimetres, right where it leaned in eighteen ten.", "visual": "top of the tower moves, 40 cm arrow, 1810 label"},
+  {"text": "Gus the pigeon perches on the north side to help, and takes all the credit.", "visual": "Gus lands on the north balcony, puffs his chest, bubble"},
+  {"text": "For the grand finale, the same soft mud saves it in earthquakes, because the tower can't shake in rhythm with the ground.", "visual": "ground shakes, houses wobble, the tower stays calm"},
+  {"text": "And that, my friend, is how you design the Leaning Tower of Pisa in Pisa.", "visual": "golden hour hero shot, tourists doing the holding-up pose, title label"},
+  {"text": "Follow, and Gus picks the next building.", "visual": "Gus on the bell chamber, camera rises past"}
+ ]
+}

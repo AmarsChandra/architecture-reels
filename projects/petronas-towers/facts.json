@@ -1,0 +1,24 @@
+{
+ "building": "Petronas Towers",
+ "city": "Kuala Lumpur",
+ "architect": "Cesar Pelli",
+ "year": 1998,
+ "facts": [
+  {"claim": "Built on the former Selangor Turf Club racecourse; races ran there until 1992", "source": "https://hype.my/curious-to-know-what-occupied-the-land-before-the-petronas-twin-towers-was-built/"},
+  {"claim": "Part of Prime Minister Mahathir's Wawasan 2020 vision; Pelli drew on Islamic culture, Kuala Lumpur's climate and Malaysian craft", "source": "https://ww3.rics.org/uk/en/modus/built-environment/urbanisation/buildings-that-elevated-cities--petronas-towers-.html"},
+  {"claim": "88-storey towers, 451.9 m (452 m) tall; tallest buildings in the world from 1998 to 2004", "source": "https://en.wikipedia.org/wiki/Petronas_Towers"},
+  {"claim": "Boreholes showed the original location sat at a buried cliff edge: half decayed (karstic, cavity-filled) limestone, half soft rock", "source": "https://core.ac.uk/download/229078336.pdf"},
+  {"claim": "The whole site was shifted 61 m (200 ft) so the towers rest entirely on the soft rock", "source": "https://en.wikipedia.org/wiki/Petronas_Towers"},
+  {"claim": "Each tower stands on 104 bored friction piles (reported 60-114 m long) under a concrete raft", "source": "https://www.xatakaon.com/megastructures/the-worlds-deepest-building-foundations-reach-depths-of-400-feet-and-support-two-mega-towers"},
+  {"claim": "Each raft (about 13,200 m3 of concrete) was poured continuously for 54 hours", "source": "https://en.wikipedia.org/wiki/Petronas_Towers"},
+  {"claim": "High-strength reinforced concrete chosen over steel, partly because importing steel was expensive", "source": "https://users.metu.edu.tr/archstr/BS536/documents/Projects/Petronas%20Towers%20-%20Bugra%20Tetik.pdf"},
+  {"claim": "Each tower has sixteen (16) cylindrical high-strength concrete perimeter columns linked by a ring beam, around a concrete core", "source": "https://users.metu.edu.tr/archstr/BS536/documents/Projects/Petronas%20Towers%20-%20Bugra%20Tetik.pdf"},
+  {"claim": "Floor plan based on the Rub el Hizb: two overlapping squares, one rotated 45 degrees, forming an eight-pointed star", "source": "https://en.wikipedia.org/wiki/Rub_el_Hizb"},
+  {"claim": "Eight semicircular lobes fill the star's inner corners (sixteen-sided plan), added to meet office floor-space needs", "source": "https://www.archdaily.com/105895/ad-classics-petronas-towers-cesar-pelli"},
+  {"claim": "Tower 1 built by Japan's Hazama Corporation; Tower 2 by Korea's Samsung E&C with Kukdong, in competition with each other", "source": "https://news.samsungcnt.com/en/?p=3077"},
+  {"claim": "Skybridge at levels 41 and 42, 170 m above ground, 58.4 m long, about 750 tonnes", "source": "https://www.guinnessworldrecords.com/world-records/113245-highest-sky-bridge"},
+  {"claim": "Skybridge is not rigidly fixed: carried by a two-hinge arch on spherical bearings (springing from level 29) with sliding end bearings so it can move as the towers sway", "source": "https://illumin.usc.edu/the-petronas-towers/"},
+  {"claim": "April 1996 CTBUH ruled the spires count toward height; Petronas (452 m) beat the Sears Tower (442 m roof) by 9.7 m", "source": "https://archinect.com/news/article/150134732/the-petronas-vs-sears-tower-controversy-revisited"},
+  {"claim": "Derived comparison: a 9.7 m margin is under 10 m", "source": "derived from the 9.7 m CTBUH margin", "derived": true}
+ ]
+}

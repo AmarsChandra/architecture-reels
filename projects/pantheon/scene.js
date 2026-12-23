@@ -172,8 +172,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     m.position.set((R + WT / 2) * Math.sin(a), H / 2, (R + WT / 2) * Math.cos(a)); m.rotation.y = a; xray.add(m); piers.push(m);
   }
   const rod6 = kit.rod(scene, [R * Math.sin(0.55), 12, R * Math.cos(0.55)], [RO * Math.sin(0.55), 12, RO * Math.cos(0.55)], 0.35, 0xe8402f);
-  const lbl6 = kit.label(scene, '6 m THICK', [(RO + 4) * Math.sin(0.55), 18, (RO + 4) * Math.cos(0.55)], 3.6);
-  const lbl8 = kit.label(scene, '8 PIERS', [0, TOP + 8, 0], 5);
+  const lbl6 = kit.label(scene, '6 m THICK', [(RO + 4) * Math.sin(0.55), 18, (RO + 4) * Math.cos(0.55)], 2.6);
+  const lbl8 = kit.label(scene, '8 PIERS', [0, 4, 0], 5);
   // pushing arrows (S3)
   const arrowMat = kit.mat(0xe8402f, { unique: true, emissive: 0xe8402f, emissiveIntensity: 0.3 });
   const arrows = [];
@@ -242,7 +242,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblPumice = kit.label(scene, 'LIGHT PUMICE', [0, TOP + 7, 6], 4.4);
   const rod8 = kit.rod(scene, [-OCR, TOP + 1.6, 0], [OCR, TOP + 1.6, 0], 0.22, 0xe8402f);
   const lbl8m = kit.label(scene, '≈ 8 m', [0, TOP + 5.5, 0], 3.6);
-  const lblHole = kit.label(scene, 'OPEN SKY', [0, TOP + 9, 0], 3);
+  const lblHole = kit.label(scene, 'OPEN SKY', [0, TOP - 8, 0], 3);
 
   // ---------------- interior life: visitors, sunbeam, rain, drains ----------------
   const visitors = [], rI = rng(31);
@@ -278,9 +278,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // Gus + the show-off bubble
   const gus = kit.pigeon(scene, 1.6); gus.visible = false;
-  const showP = visitors.reduce((b, p) => (p.position.distanceTo(V3(4, 0, 10)) < b.position.distanceTo(V3(4, 0, 10)) ? p : b), visitors[0]);
-  const showOff = kit.bubble(scene, 'Show-off!', [0, 0, 0], 1.5);
-  const next = kit.bubble(scene, 'Next?', [0, 0, 0], 1.3);
+  const showP = visitors.reduce((b, p) => (p.position.distanceTo(V3(-4, 0, 3)) < b.position.distanceTo(V3(-4, 0, 3)) ? p : b), visitors[0]);
+  const showOff = kit.bubble(scene, 'Show-off!', [0, 0, 0], 1.1);
+  const next = kit.bubble(scene, 'Next?', [0, 0, 0], 1.7);
 
   // ---------------- portico (S18): 16 granite columns, block, pediment ----------------
   const portico = new THREE.Group(); scene.add(portico);
@@ -310,12 +310,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const roofTiles = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: 15.2, bevelEnabled: false }), kit.mat(0x8f969c)); roofTiles.position.set(0, 17.55, 33.1); roofTiles.scale.set(1.01, 1.0, 1); roof.add(roofTiles);
   pedi.position.z = 33.3;
   const lbl16 = kit.label(scene, '16 FROM EGYPT', [0, 30, 46], 4.6);
-  const lbl60 = kit.label(scene, '≈ 60 t EACH', [14, 11, 52], 2.4);
+  const lbl60 = kit.label(scene, '≈ 60 t EACH', [12, 17, 50], 1.8);
 
   // ---------------- finale labels ----------------
   const lblBig = kit.label(scene, 'STILL THE BIGGEST', [0, TOP + 20, 0], 15);
-  const title = kit.label(scene, 'PANTHEON', [0, TOP + 24, 8], 13);
-  const sub = kit.label(scene, 'Rome · c. 126 AD', [0, TOP + 12, 8], 5.5);
+  const title = kit.label(scene, 'PANTHEON', [0, TOP + 24, 8], 9);
+  const sub = kit.label(scene, 'Rome · c. 126 AD', [0, TOP + 7, 8], 5);
 
   hide(lblNoCol, lbl6, lbl8, rod6, lblPush, lblHeavy, lblStone, lblPumice, rod8, lbl8m, lblHole, lbl140, lblDrains, ugh, rodW, rodH, lbl43w, lbl43h, lblBday, showOff, next, lbl16, lbl60, lblBig, title, sub);
 
@@ -378,8 +378,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     glowMat.emissiveIntensity = 0.5 + 0.8 * Math.max(0, Math.sin((t - T0(4)) * 5));
     piers.forEach((m, k) => { const p = prog(t, T0(4) + 1.8 + k * 0.12, 0.35, ease.back); m.scale.set(1, Math.max(0.01, p), 1); m.position.y = H / 2 * Math.max(0.01, p); });
     pierMat.emissiveIntensity = 0.3 + 0.6 * Math.max(0, Math.sin((t - T0(4)) * 6));
-    vis(rod6, t, T0(4) + 0.5, T0(5)); vis(lbl6, t, T0(4) + 0.6, T0(5)); if (lbl6.visible) pop(lbl6, t, T0(4) + 0.6);
-    const t8 = atw(4, /^eight/) ?? T0(4) + 3; vis(lbl8, t, t8, T0(5)); if (lbl8.visible) pop(lbl8, t, t8);
+    const t8 = atw(4, /^eight/) ?? T0(4) + 3;
+    vis(rod6, t, T0(4) + 0.5, t8); vis(lbl6, t, T0(4) + 0.6, t8); if (lbl6.visible) pop(lbl6, t, T0(4) + 0.6); vis(lbl8, t, t8, T0(5)); if (lbl8.visible) pop(lbl8, t, t8);
 
     // S5 too heavy label; S6 band recipe
     vis(lblHeavy, t, T0(5) + 0.4, T0(6)); if (lblHeavy.visible) pop(lblHeavy, t, T0(5) + 0.4);
@@ -531,5 +531,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const occEarly = occ.filter(o => !porticoSet.has(o));
   [[[0.39 * 70, 22, 0.92 * 70], [10, 14, 26], 'S3'], [[-0.48 * 86, 14, 0.88 * 86], [-12, 14, 24], 'S2'], [[40, 6, 84], [0, 9, 49], 'S18'], [[34, 7, 118], [0, 20, 50], 'S20'], [[-130, 72, 200], [0, TOP + 5, 0], 'S19'], [[-30, 13, 122], [0, 10, 52], 'S0 end']]
     .forEach(([a, b, n]) => { if (!kit.isClear(['S18', 'S19', 'S20'].includes(n) ? occ : occEarly, a, b)) console.error('blocked shot', n); });
+  // labels and bubbles always draw on top of geometry (coordinator rule)
+  scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
 }

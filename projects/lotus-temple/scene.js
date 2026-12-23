@@ -91,7 +91,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const geo = petalGeo(def);
     for (let k = 0; k < def.n; k++) {
       const deg = def.off + k * 40;
-      const m = new THREE.MeshStandardMaterial({ color: PINK.clone(), map: panelTex, roughness: 0.75, side: THREE.DoubleSide, flatShading: true, clippingPlanes: [clip], clipShadows: true, transparent: false });
+      const m = new THREE.MeshStandardMaterial({ color: PINK.clone(), map: panelTex, roughness: 0.55, side: THREE.DoubleSide, flatShading: true, clippingPlanes: [clip], clipShadows: true, transparent: false });
       const yaw = new THREE.Group(); yaw.rotation.y = yawOf(deg); scene.add(yaw);
       const base = def.spine(0)[0];
       const piv = new THREE.Group(); piv.position.set(base, P, 0); yaw.add(piv);       // pivot at the petal foot
@@ -138,7 +138,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let i = -3; i <= 3; i++) { kit.box(scene, [36, 0.05, 0.15], 0, [DP.x, 0.62, DP.z + i * 5], { material: gridM }); kit.box(scene, [0.15, 0.05, 36], 0, [DP.x + i * 5, 0.62, DP.z], { material: gridM }); }
   const demoDef = RINGS.middle;
   const demoMat = new THREE.MeshStandardMaterial({ color: 0xf3c3cc, map: panelTex, roughness: 0.7, side: THREE.DoubleSide, flatShading: true, transparent: true, opacity: 1 });
-  const demo = new THREE.Group(); demo.position.copy(DP); scene.add(demo);
+  const demo = new THREE.Group(); demo.position.copy(DP); demo.rotation.y = -Math.PI / 2; scene.add(demo);
   const demoMesh = new THREE.Mesh(petalGeo(demoDef, 22, 12), demoMat); demoMesh.castShadow = true;
   demoMesh.position.set(-25 * 0.6, -P * 0.6, 0); demoMesh.scale.setScalar(0.6); demo.add(demoMesh);
   // the petal re-centred: its foot at the pad centre
@@ -148,9 +148,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const primGeos = [new THREE.SphereGeometry(2.2, 14, 10), new THREE.CylinderGeometry(1.7, 1.7, 4.5, 14), new THREE.ConeGeometry(2, 4.5, 14), new THREE.TorusGeometry(2, 0.7, 8, 18)];
   for (let n = 0; n < 8; n++) {
     const u = 0.1 + n * 0.11, v = n % 2 ? 0.35 : -0.35, p = petalPoint(demoDef, u, v).multiplyScalar(0.6);
-    const target = V3(DP.x + p.x - 25 * 0.6, p.y - P * 0.6 + 0.2, DP.z + p.z);
-    const m = new THREE.Mesh(primGeos[n % 4], kit.mat(primCols[n], { unique: true, transparent: true, opacity: 0.92 })); m.castShadow = true; scene.add(m);
-    prims.push({ m, target, from: V3(DP.x + (n % 2 ? 40 : -40), 30 + n * 3, DP.z + (n % 3 - 1) * 30) });
+    const target = V3(p.x - 25 * 0.6 + 1.2, p.y - P * 0.6 + 0.2, p.z);
+    const m = new THREE.Mesh(primGeos[n % 4], kit.mat(primCols[n], { unique: true, transparent: true, opacity: 0.92 })); m.castShadow = true; demo.add(m);
+    prims.push({ m, target, from: V3((n % 3 - 1) * 30, 30 + n * 3, n % 2 ? 40 : -40) });
   }
   const lblEq = kit.label(scene, 'x² + y² + z² = r²', [DP.x - 4, 22, DP.z], 4);
 
@@ -391,7 +391,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(12), orbit: { center: [0, 0, 0], radius: 64, radius2: 50, height: 20, height2: 34, a0: -0.8, a1: 1.0, lookY: 16 }, push: 0 })                                                // S12 marble
     .add({ t0: T0(13), orbit: { center: [0, 0, 0], radius: 12, radius2: 8, height: P + 3.2, height2: P + 2.4, a0: 0.2, a1: 2.0, lookY: P + 3 }, push: 0, drift: 0 })                           // S13 dark inside
     .add({ t0: T0(14), from: { pos: [9, P + 2.2, 6], look: [-6, P + 6, -4] }, to: { pos: [3, P + 2, 2], look: [0, P + 34, -0.5] }, ease: ease.inOut, push: 0, drift: 0.9 })                  // S14 tilt up to the skylight
-    .add({ t0: T0(15), orbit: { center: [0, 0, 0], radius: 78, radius2: 60, height: 9, height2: 6, a0: -1.6, a1: 0.8, lookY: 8 }, push: 0 })                                                 // S15-16 low over the pools
+    .add({ t0: T0(15), orbit: { center: [0, 0, 0], radius: 92, radius2: 70, height: 9, height2: 7, a0: -3.2, a1: 1.3, lookY: 12 }, ease: k => 0.55 * k + 0.45 * ease.out(k), push: 0 })                                                 // S15-16 low over the pools
     .add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 72, radius2: 62, height: 26, height2: 42, a0: 0.0, a1: 1.5, lookY: 20 }, push: 0 })                                                 // S17 chimney airflow
     .add({ t0: T0(18), from: { pos: [GP.x + 16, 9, GP.z + 26], look: [GP.x, 1.5, GP.z + 2] }, to: { pos: [GP.x + 7, 3.5, GP.z + 14], look: [GP.x + 2, 1.8, GP.z + 3] }, push: 0, drift: 0.9 }) // S18 Gus
     .add({ t0: T0(19), orbit: { center: [0, 0, 0], radius: 95, radius2: 70, height: 44, height2: 28, a0: -0.8, a1: 0.9, lookY: 18 }, push: 0 })                                               // S19 finale crowds
@@ -408,5 +408,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   sfx.push({ t: T0(4) + 0.8, type: 'thud' }, { t: T0(9), type: 'ding' }, { t: T0(14) + 0.6, type: 'ding' }, { t: T0(18) + 1.2, type: 'thud' }, { t: T0(18) + 2.4, type: 'pop' });
 
   console.error(`lotus: ${petals.length} petals, ${ribs.length} ribs, ${tiles.length} tiles`);
+  scene.traverse(o => { if (o.isSprite && o.renderOrder === 10 && o.material) o.material.depthTest = false; });
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
 }

@@ -428,11 +428,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pins = [
     [plotQ, 0, 0.62, 0.08], [count681, 0, 0.66, 0.13], [stuckB, -0.55, 0.25, 0.08], [sadB, 0.15, 0.45, 0.08],
     [lbl48, 0, 0.6, 0.1], [noCol, 0, 0.42, 0.065], [sagLbl, 0, 0.62, 0.1], [lbl8, -0.45, 0.62, 0.08], [lbl10, 0.1, 0.42, 0.075],
-    [seesawLbl, 0, 0.66, 0.09], [count168, 0, 0.66, 0.13], [refB, -0.7, 0.3, 0.08], [whatB, -0.25, 0.55, 0.08],
-    [lblColors[0], -0.55, 0.66, 0.08], [lblColors[1], 0.35, 0.66, 0.08], [lblColors[2], -0.55, 0.48, 0.08], [lblColors[3], 0.35, 0.48, 0.08],
+    [seesawLbl, 0, 0.66, 0.09], [count168, 0, 0.66, 0.13], [refB, -0.6, 0.3, 0.1], [whatB, -0.25, 0.55, 0.08],
+    [lblColors[0], -0.5, 0.68, 0.11], [lblColors[1], 0.4, 0.68, 0.11], [lblColors[2], -0.5, 0.42, 0.11], [lblColors[3], 0.4, 0.42, 0.11],
     [lblView, 0, 0.66, 0.07], [halfLbl, 0, 0.66, 0.09], [title, 0, 0.7, 0.09], [sub, 0, 0.55, 0.055],
   ];
-  pins.forEach(([o]) => { o.material.depthTest = false; o.renderOrder = 12; });
+  pins.forEach(([o]) => { o.material.depthTest = false; o.material.depthWrite = false; o.renderOrder = 999; });
   on(t => {
     dir.apply(t); camera.updateMatrixWorld();
     camera.getWorldDirection(_f); _r.setFromMatrixColumn(camera.matrixWorld, 0); _u.setFromMatrixColumn(camera.matrixWorld, 1);

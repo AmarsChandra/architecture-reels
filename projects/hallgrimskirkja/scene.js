@@ -276,7 +276,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const bigTop = new THREE.Vector3(IX + big.g.position.x, 7 + 2.5 + big.h, IZ + OZ);
   const cnt = liveLabel(scene, [IX, 32 - 4, IZ + OZ - 4], 5.5, { maxChars: 6, color: '#ffcf3d' }); cnt.visible = false;
   const lblOrg = kit.label(scene, '15 m · 25 t', [IX, 32 - 9.5, IZ + OZ - 4], 3.6); lblOrg.visible = false;
-  const toot = kit.bubble(scene, 'TOOOT!', [bigTop.x + 4.5, bigTop.y + 0.8, bigTop.z - 2], 2.2); toot.visible = false;
+  const toot = kit.bubble(scene, 'TOOOT!', [bigTop.x + 4.5, bigTop.y + 3.2, bigTop.z - 2], 2.2); toot.visible = false;
   const feathers = []; for (let n = 0; n < 18; n++) { const f = kit.box(scene, [0.5, 0.05, 0.25], 0x9aa1ab, [0, 0, 0], { center: true }); f.visible = false; feathers.push(f); }
 
   // ---------------- Gus ----------------
@@ -462,5 +462,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   chk('S2', [7, HY + 19.5, 16], [0, HY + 18, 6.2]);
   chk('S19', [Math.sin(0.4) * 12, TOPY + 4, -4.5 + Math.cos(0.4) * 12], [0, TOPY + 0.9, -4.5]);
   console.error(`hallgrimskirkja: ${houses.length} houses, ${CH.cols.length} columns, ${pipes.length} pipes`);
+  scene.traverse(o => { if (o.isSprite && o.renderOrder === 10 && o.material) o.material.depthTest = false; });
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
 }
