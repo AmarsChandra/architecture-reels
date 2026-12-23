@@ -1,0 +1,66 @@
+{
+ "building": "The Shard",
+ "city": "London",
+ "architect": "Renzo Piano Building Workshop, for Sellar Property Group",
+ "year": 2012,
+ "facts": [
+  {
+   "claim": "The Shard stands beside London Bridge station in Southwark; it is 309.6 m (1,016 ft) tall with 95 storeys",
+   "source": "https://the-shard.com/about"
+  },
+  {
+   "claim": "Developer Irvine Sellar met Renzo Piano for lunch in Berlin in 2000, where Piano sketched the tower",
+   "source": "https://the-shard.com/about/vision"
+  },
+  {
+   "problem": "A huge block would loom over historic London",
+   "solution": "Taper it into a spire",
+   "claim": "Piano's design drew on the railway lines, London church spires as painted by Canaletto, and the masts of sailing ships; it rises as a spire-like form from the Thames",
+   "source": "https://www.london-tickets.co.uk/the-shard/architecture/"
+  },
+  {
+   "claim": "English Heritage objected that the tower would be like a shard of glass through the heart of historic London, and the name stuck",
+   "source": "https://en.wikipedia.org/wiki/The_Shard"
+  },
+  {
+   "claim": "The tower is clad in 11,000 glass panes, about 56,000 square metres of glass",
+   "source": "https://londonpass.com/en/things-to-do/facts-about-the-shard"
+  },
+  {
+   "claim": "Piano's extra white glass gives the tower a lightness and a sensitivity to the changing sky around it",
+   "source": "https://the-shard.com/about/vision"
+  },
+  {
+   "problem": "A glass tower overheats in the sun",
+   "solution": "Double skin with blinds",
+   "claim": "The facade is a ventilated double-skin facade incorporating solar-sensitive blinds, protected behind an outer layer of glass",
+   "source": "https://www.designingbuildings.co.uk/wiki/The_Shard"
+  },
+  {
+   "claim": "Opening vents in the gaps or fractures between the shards provide natural ventilation to winter gardens",
+   "source": "https://archello.com/project/the-shard-london-bridge-tower"
+  },
+  {
+   "problem": "Digging deep basements first would take too long",
+   "solution": "Top-down construction",
+   "claim": "Top-down construction let the first 23 storeys of the core rise before the basement was fully excavated, with plunge columns holding the core while digging continued below",
+   "source": "https://ingenia.org.uk/articles/building-the-shard/"
+  },
+  {
+   "claim": "The steel spire was assembled from about 100 crane lifts, and 516 glass panes were added to create the fractured top",
+   "source": "https://ribaj.com/buildings/database-the-shard-london"
+  },
+  {
+   "claim": "The observation deck is 244 m above ground",
+   "source": "https://en.wikipedia.org/wiki/The_Shard"
+  }
+ ],
+ "numbers": {
+  "310": "height in metres (309.6 m)",
+  "95": "storeys",
+  "11000": "glass panes",
+  "23": "core storeys built before the basement was finished",
+  "100": "crane lifts for the spire",
+  "244": "observation deck height in metres"
+ }
+}
