@@ -65,7 +65,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (let y = 3; y < d.s[1] - 1; y += 3.4) kit.box(gq, [d.s[0] + 0.3, 1.2, d.s[2] + 0.3], 0x5d6b78, [0, y, 0]);
     gq.visible = false; return gq;
   });
-  const lblDig = kit.label(scene, 'DIG, DIG, DIG', [95, LOW_Y + 26, 95], 8); lblDig.visible = false;
+  const lblDig = kit.label(scene, 'DIG, DIG, DIG', [98, LOW_Y + 17, 92], 5.5); lblDig.visible = false;
   const pit = kit.box(scene, [44, 0.2, 30], 0x8a6a4a, [62, 0.02, 42]); pit.visible = false;
   const pile = new THREE.Mesh(new THREE.ConeGeometry(14, 10, 9), kit.mat(0x8a6a4a)); pile.position.set(128, LOW_Y + 5, 112); pile.castShadow = true; scene.add(pile); pile.visible = false;
   const trucks = []; for (let n = 0; n < 8; n++) trucks.push(truck(kit, scene, [0xf2b632, 0xe86a5c, 0xf2b632, 0x4f8fd6][n % 4]));
@@ -200,6 +200,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 2.6);
   [title, sub2, nextB].forEach(o => (o.visible = false));
   const crest = shellPoint(-42, 0.72);
+  [title, sub2].forEach(o => (o.userData.aspect = o.scale.x / o.scale.y));
 
   // ---------------- helpers ----------------
   const pop = (o, t, t0, dur = 0.45) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));
@@ -256,7 +257,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     tiles.visible = t >= T0(4) && rise < 0.35;
     if (tiles.visible) {
       tileXZ.forEach(([x, z], n) => {
-        const j = t >= T0(5) ? Math.max(0, Math.sin(t * 14 + n * 1.7)) * 0.5 * prog(t, T0(5), 0.4) : 0;
+        const j = t >= T0(5) ? Math.max(0, Math.sin(t * 14 + n * 1.7)) * 1.3 * prog(t, T0(5), 0.3) : 0;
         const lift = t >= T0(6) ? rise * 6 * Math.max(0, 1 - (z - 30) / 30) : 0;
         E.set(j * 0.3 * Math.sin(n), 0, j * 0.3 * Math.cos(n)); Q.setFromEuler(E);
         PV.set(x, 0.15 + j + lift, z); M4.compose(PV, Q, SC); tiles.setMatrixAt(n, M4);
@@ -378,6 +379,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S19-S21 finale
     tro.visible = t >= T0(19) && t < T0(20); if (tro.visible) { kit.popScale(tro, prog(t, T0(19) + 0.5, 0.6, ease.back)); tro.rotation.y = t * 1.5; }
     showPop(lblDOY, t, T0(19) + 1.2, T0(20));
+    if (t >= T0(20)) {                       // title rides above the crest, sized to the camera distance so it stays in frame
+      const u = clamp((t - T0(20)) / (timing.duration - T0(20))), d = lerp(V3(120, 30, 210).distanceTo(crest), 16, ease.inOut(u));
+      title.userData.baseScale.set(title.userData.aspect * 0.08 * d, 0.08 * d, 1); sub2.userData.baseScale.set(sub2.userData.aspect * 0.05 * d, 0.05 * d, 1);
+      title.position.copy(crest).add(V3(0, 0.17 * d, 0)); sub2.position.copy(crest).add(V3(0, 0.11 * d, 0));
+    }
     showPop(title, t, T0(20) + 0.4, T0(21) + 0.2); showPop(sub2, t, T0(20) + 0.9, T0(21) + 0.2);
     nextB.position.copy(crest).add(V3(0.5, 4.2, 0)); showPop(nextB, t, T0(21) + 0.3, 1e9);
   });
@@ -390,7 +396,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(1), from: { pos: [-100, 6, 52], look: [-50, 14, 0] }, to: { pos: [40, 10, 88], look: [30, 12, 30] }, ease: ease.linear, push: 0, drift: 0.25 })                               // S1 boxes drop
     .add({ t0: T0(2), from: { pos: [22, 2, 104], look: [86, LOW_Y + 2, 80] }, to: { pos: [44, 0, 112], look: [104, LOW_Y + 2, 88] }, drift: 0.35 })                            // S2-S3 cliff, trucks
     .add({ t0: T0(4), orbit: { center: [0, -8, 110], radius: 75, radius2: 55, height: 16, height2: 12, a0: 0.9, a1: 0.1, lookY: 0 }, push: 0 })                                  // S4 terraces
-    .add({ t0: T0(5), from: { pos: [8, 3, 52], look: [-6, 0.4, 34] }, to: { pos: [62, 40, 150], look: [0, 18, 0] }, ease: ease.inOut, push: 0, drift: 0.3 })                  // S5-S6 tiles -> wave rises
+    .add({ t0: T0(5), from: { pos: [34, 2.2, 64], look: [-4, 0.5, 38] }, to: { pos: [62, 40, 150], look: [0, 18, 0] }, ease: ease.cruise, push: 0, drift: 0.9 })                  // S5-S6 tiles -> wave rises
     .add({ t0: T0(7), orbit: { center: [0, 0, 0], radius: 120, radius2: 100, height: 60, height2: 46, a0: -0.5, a1: 0.25, lookY: 12 }, push: 0 })                               // S7 x-ray
     .add({ t0: T0(8), from: { pos: [-110, 18, 90], look: [-20, 26, 0] }, to: { pos: [-80, 30, 70], look: [-10, 30, -4] }, drift: 0.4 })                                      // S8-S9 wobble, fade
     .add({ t0: T0(10), orbit: { center: [0, 0, -4], radius: 85, radius2: 62, height: 30, height2: 44, a0: 0.6, a1: -0.3, lookY: 16 }, push: 0 })                               // S10 cores + frame

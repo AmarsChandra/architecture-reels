@@ -1,0 +1,61 @@
+{
+ "building": "Pantheon",
+ "city": "Rome",
+ "architect": "Unknown (built under Emperor Hadrian; sometimes attributed to Apollodorus of Damascus)",
+ "year": 126,
+ "facts": [
+  {
+   "claim": "Rebuilt under Hadrian c. 118-128 AD (dedicated c. 126) as a temple to all the gods; kept Agrippa's original inscription",
+   "source": "https://www.worldhistory.org/Pantheon/"
+  },
+  {
+   "claim": "Problem: a wide masonry dome pushes outward on its supports. Solution: rotunda walls about 6 m (20 ft) thick, hollowed by a network of voids and brick relieving arches that channel the load onto 8 piers",
+   "source": "https://www.archdaily.com/802201/ad-classics-roman-pantheon-emperor-hadrian"
+  },
+  {
+   "claim": "Problem: dome weight. Solution: concrete aggregate graded by height, heavy travertine at the base, then tufa and brick/tile, light pumice/scoria near the top",
+   "source": "https://www.designingbuildings.co.uk/wiki/Pantheon"
+  },
+  {
+   "claim": "Dome thickness tapers from about 6.4 m at the base to about 1.2 m at the oculus",
+   "source": "https://www.designingbuildings.co.uk/wiki/Pantheon"
+  },
+  {
+   "claim": "140 coffers in five rings of 28 lighten the dome",
+   "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/pantheon.html"
+  },
+  {
+   "claim": "Oculus open to the sky at the crown, about 8 m wide (sources give 7.8-9 m; PBS 27 ft = 8.2 m); it is the only source of natural light inside apart from the door",
+   "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/pantheon.html"
+  },
+  {
+   "claim": "Rain through the oculus runs off a slightly convex/sloped floor into drain holes",
+   "source": "https://ohiostate.pressbooks.pub/exploringarchitectureandlandscape/chapter/chapter-1/"
+  },
+  {
+   "claim": "Interior height equals the dome diameter, about 43.3 m (sources 43.2-43.4 m), so a sphere fits exactly inside",
+   "source": "https://www.archdaily.com/802201/ad-classics-roman-pantheon-emperor-hadrian"
+  },
+  {
+   "claim": "On 21 April (Rome's founding day) the midday sunbeam through the oculus lights the entrance doorway",
+   "source": "https://www.history.com/articles/pantheon-sundial"
+  },
+  {
+   "claim": "Portico of 16 monolithic granite columns (8 in front, two groups of 4 behind) quarried in Egypt (Mons Claudianus, Aswan)",
+   "source": "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  },
+  {
+   "claim": "Each portico column about 11.8 m (39 ft) tall, 1.5 m (5 ft) diameter, about 60 tons, brought from Egypt by barge",
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_monoliths"
+  },
+  {
+   "claim": "Still the world's largest unreinforced concrete dome, nearly 1,900 years later",
+   "source": "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  },
+  {
+   "claim": "Derived: c. 126 AD to 2026 = about 1900 years",
+   "source": "derived from the c. 126 AD dedication date",
+   "derived": true
+  }
+ ]
+}

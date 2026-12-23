@@ -276,7 +276,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 1.3); gus.visible = false;
-  const coo = kit.bubble(scene, 'Coo?!', [0, 0, 0], 1.8); coo.visible = false;
+  const coo = kit.bubble(scene, 'Coo?!', [0, 0, 0], 1.5); coo.visible = false; coo.material.depthTest = false; coo.renderOrder = 12;
   const drops = []; for (let k = 0; k < 18; k++) drops.push(kit.box(scene, [0.18, 0.18, 0.18], 0x8fd3ff, [0, 0, 0], { unique: true, emissive: 0x8fd3ff, emissiveIntensity: 0.6 }));
   const GZ = 12.8, GP = V3(OX + 1.2, 3 + 0.55, GZ);              // on top of the horizontal green pipe
   const next = kit.bubble(scene, 'Next?', [0, 0, 0], 2.2); next.visible = false;
@@ -408,10 +408,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     let gOn = false;
     if (inS(t, 15)) {
       gOn = true; const tl = T0(15) + 0.8, tsq = T0(15) + D(15) * 0.62;
-      if (t < tl) { const k = prog(t, T0(15), 0.8, ease.out); gus.position.copy(GP.clone().add(V3(lerp(8, 0, k), lerp(9, 0, k), lerp(-6, 0, k)))); gus.rotation.set(0, Math.PI, 0); gus.userData.flap(t, true); }
-      else if (t < tsq) { gus.position.copy(GP); gus.rotation.set(0, Math.PI, -Math.max(0, Math.sin(t * 16)) * 0.55); gus.userData.flap(t, false); }
-      else { const k = prog(t, tsq, 0.9, ease.out); gus.position.copy(GP.clone().add(V3(lerp(0, 3, k), Math.sin(k * Math.PI) * 2.5 + k * 1.2, 0))); gus.rotation.set(0, Math.PI, 0.5 * k); gus.userData.flap(t, true); }
-      drops.forEach((m, n) => { const u = (t - tsq + n * 0.04) / 0.7; m.visible = u > 0 && u < 1.6; if (!m.visible) return; const a = (n / 18 - 0.5) * 1.2; m.position.set(GP.x + 0.4 + u * 3.4 * Math.cos(a) * 0.6, GP.y + 0.1 + Math.sin(Math.min(1, u) * Math.PI * 0.8) * 2.6, GP.z - 0.6 + Math.sin(a) * u * 1.5); });
+      if (t < tl) { const k = prog(t, T0(15), 0.8, ease.out); gus.position.copy(GP.clone().add(V3(lerp(8, 0, k), lerp(9, 0, k), lerp(-6, 0, k)))); gus.rotation.set(0, Math.PI / 2, 0); gus.userData.flap(t, true); }
+      else if (t < tsq) { gus.position.copy(GP); gus.rotation.set(0, Math.PI / 2, -Math.max(0, Math.sin(t * 16)) * 0.55); gus.userData.flap(t, false); }
+      else { const k = prog(t, tsq, 0.9, ease.out); gus.position.copy(GP.clone().add(V3(0, Math.sin(k * Math.PI) * 0.7, lerp(0, 2.2, k)))); gus.rotation.set(0, Math.PI / 2, 0.5 * Math.sin(k * Math.PI)); gus.userData.flap(t, true); }
+      drops.forEach((m, n) => { const u = (t - tsq + n * 0.04) / 0.7; m.visible = u > 0 && u < 1.6; if (!m.visible) return; const a = (n / 18 - 0.5) * 1.2; m.position.set(GP.x + Math.sin(a) * u * 1.2, GP.y + 0.1 + Math.sin(Math.min(1, u) * Math.PI * 0.8) * 1.8, GP.z - 0.9 + u * 2.4 * Math.cos(a)); });
     } else drops.forEach(m => (m.visible = false));
     if (t >= T0(20)) { gOn = true; const k = prog(t, T0(20), 1.1, ease.out); gus.position.copy(GT.clone().add(V3(lerp(-10, 0, k), lerp(8, 0, k), lerp(-8, 0, k)))); gus.rotation.set(0, Math.PI / 2 + 0.3 + (k > 0.98 ? Math.sin(t * 2) * 0.2 : 0), 0); gus.userData.flap(t, k < 0.98); }
     gus.visible = gOn;
@@ -443,7 +443,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       o.position.copy(camera.position).addScaledVector(_f, d).addScaledVector(_r, sx * d * tn).addScaledVector(_u, sy * d * tn);
     });
     // bubbles that follow Gus
-    coo.position.copy(gus.position).add(V3(0, 1.9, 0)); next.position.copy(gus.position).add(V3(0, 1.9, 0));
+    coo.position.copy(gus.position).add(V3(0, 1.6, -0.6)); next.position.copy(gus.position).add(V3(0, 1.9, 0));
   });
 
   // ---------------- camera ----------------
@@ -461,7 +461,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(12), orbit: { center: [0, 14, 0], radius: 150, radius2: 125, height: 60, height2: 45, a0: 2.5, a1: 1.7, lookY: 8 }, push: 0 })                                    // S12 frame builds, 168
     .add({ t0: T0(13), from: { pos: [47, 2.4, -50], look: [33, 20, -12] }, to: { pos: [46, 3.2, -22], look: [32, 22, 10] }, push: 0.04, drift: 0.12 })                                // S13 tangle of tubes
     .add({ t0: T0(14), from: { pos: [52, 15, -40], look: [32, 17, -10] }, to: { pos: [52, 21, 6], look: [32, 21, 30] }, ease: ease.linear, push: 0, drift: 0 })                       // S14 colour code
-    .add({ t0: T0(15), from: { pos: [OX + 7, 4.6, GZ - 6], look: [OX + 1.4, 4.2, GZ] }, to: { pos: [OX + 7.5, 4.7, GZ + 5], look: [OX + 1.4, 4.3, GZ] }, push: 0.05, drift: 0.1 }) // S15 Gus
+    .add({ t0: T0(15), from: { pos: [OX + 9, 3.5, GZ - 7.5], look: [OX + 1.4, 4.5, GZ] }, to: { pos: [OX + 9.5, 3.6, GZ + 6.5], look: [OX + 1.4, 4.6, GZ] }, push: 0.05, drift: 0.1 }) // S15 Gus
     .add({ t0: T0(16), from: { pos: [-52, 2, -80], look: [-34, 6, -60] }, to: { pos: [-56, 30, -45], look: [-34, 28, -20] }, ease: ease.linear, push: 0, drift: 0 });                // S16 fly up the facade
   dir.follow(T0(17), (t, u) => {                                                                                                                                                    // S17 ride the Chenille
     const d = 4 + u * escL * 0.55, p = alongPath(EP, d - 3), ahead = alongPath(EP, d + 9);
@@ -480,6 +480,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // visibility checks for close shots
   scene.updateMatrixWorld(true);
   const occ = []; bld.traverse(o => o.isMesh && o !== glassMesh && o.material !== glassMat && o.material !== tubeMat && occ.push(o));
-  [[[OX + 7, 4.6, GZ - 6], [OX + 1.4, 4.2, GZ], 'S15'], [[OX + 7.5, 4.7, GZ + 5], [OX + 1.4, 4.3, GZ], 'S15b'], [[52, 15, -40], [32, 17, -10], 'S14'], [[-118, 14, -44], [RX, 14, 0], 'S8']].forEach(([a, b, n]) => { if (!kit.isClear(occ, a, b)) console.error('blocked shot', n); });
+  [[[OX + 9, 3.5, GZ - 7.5], [OX + 1.4, 4.5, GZ], 'S15'], [[OX + 9.5, 3.6, GZ + 6.5], [OX + 1.4, 4.6, GZ], 'S15b'], [[52, 15, -40], [32, 17, -10], 'S14'], [[-118, 14, -44], [RX, 14, 0], 'S8']].forEach(([a, b, n]) => { if (!kit.isClear(occ, a, b)) console.error('blocked shot', n); });
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
 }

@@ -1,0 +1,68 @@
+{
+ "building": "Kansai International Airport",
+ "city": "Osaka",
+ "architect": "Renzo Piano Building Workshop (terminal); Ove Arup & Partners (engineering)",
+ "year": 1994,
+ "facts": [
+  {
+   "claim": "Built on an artificial island in Osaka Bay about 5 km off the Honshu coast so it can operate 24 hours a day without disturbing Osaka residents (noise problems at the inland Itami airport)",
+   "source": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/kansai-airport"
+  },
+  {
+   "claim": "Island built in water about 18 m deep (18-20 m) over soft alluvial clay seabed",
+   "source": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/kansai-airport"
+  },
+  {
+   "claim": "Island about 4 km long and 2.5 km wide; first island about 510 hectares",
+   "source": "https://en.wikipedia.org/wiki/Kansai_International_Airport"
+  },
+  {
+   "claim": "Vertical sand drains were driven into the clay to squeeze water out and speed consolidation before fill was placed (sources give 1 million to 2.2 million drains, so no count is spoken)",
+   "source": "https://www.smithsonianmag.com/air-space-magazine/how-to-save-a-sinking-airport-180968985/"
+  },
+  {
+   "claim": "First island has settled an average of 13.66 m since land reclamation began (operator Kansai Airports figure); settlement continues but is slowing",
+   "source": "https://www.scmp.com/week-asia/lifestyle-culture/article/3314436/japans-sinking-airport-how-much-lower-can-kansai-international-go"
+  },
+  {
+   "claim": "Settlement is uneven because the clay layers compress differently across the site, which risked distorting the terminal",
+   "source": "https://www.smithsonianmag.com/air-space-magazine/how-to-save-a-sinking-airport-180968985/"
+  },
+  {
+   "claim": "About 900 terminal columns sit on hydraulic jacks; when unequal settlement tilts the building a column is lifted and a steel plate inserted beneath it",
+   "source": "https://www.kansai-airport.or.jp/en/sdgs/2"
+  },
+  {
+   "claim": "Passenger terminal is 1.7 km long (about 1.1 miles), long described as the longest airport terminal in the world; Piano resisted official proposals to shorten it",
+   "source": "https://en.wikipedia.org/wiki/Kansai_International_Airport"
+  },
+  {
+   "claim": "Roof cross-section shaped (with Arup's Peter Rice and Tom Barker) to carry conditioned air from the landside to the airside without closed ducts, guided by open blade-like deflectors",
+   "source": "https://www.rpbw.com/project/kansai-international-airport-terminal"
+  },
+  {
+   "claim": "Roof clad in 82,000 identical stainless steel panels, made possible by a toroidal roof geometry",
+   "source": "https://www.rpbw.com/project/kansai-international-airport-terminal"
+  },
+  {
+   "claim": "RPBW won the international competition in 1988; the plan resembles a glider; the terminal opened in 1994",
+   "source": "https://fondazionerenzopiano.org/en/project/kansai-international-airport-passenger-terminal-building/"
+  },
+  {
+   "claim": "More than US$150 million (150,000,000 dollars) spent raising the sea walls around the airport",
+   "source": "https://www.scmp.com/week-asia/lifestyle-culture/article/3314436/japans-sinking-airport-how-much-lower-can-kansai-international-go"
+  },
+  {
+   "claim": "Survived the January 1995 Kobe (Great Hanshin) earthquake largely undamaged, mainly thanks to sliding joints in many of its structures",
+   "source": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/kansai-airport"
+  },
+  {
+   "claim": "Named one of ten ASCE 'Civil Engineering Monuments of the Millennium' in 2001",
+   "source": "https://japantimes.co.jp/news/2001/03/10/national/kansai-airport-honored-by-asce"
+  },
+  {
+   "claim": "Connected to the mainland by the Sky Gate Bridge, about 3.75 km long",
+   "source": "https://www.intrans.iastate.edu/news/transportation-feats-of-the-world-journeys-from-the-kansai-airport"
+  }
+ ]
+}

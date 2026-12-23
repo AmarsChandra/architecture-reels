@@ -1,0 +1,64 @@
+{
+ "building": "Guggenheim Museum Bilbao",
+ "city": "Bilbao",
+ "architect": "Frank Gehry",
+ "year": 1997,
+ "facts": [
+  {
+   "claim": "In 1991 the Basque government proposed a Guggenheim museum for Bilbao's dilapidated port area, once the city's main source of income; Gehry won the commission in 1991",
+   "source": "https://en.wikipedia.org/wiki/Guggenheim_Museum_Bilbao ; https://www.aisc.org/globalassets/modern-steel/archives/1998/07/1998v07_steel_flower.pdf"
+  },
+  {
+   "claim": "Site on the Nervion riverbank formerly occupied by industrial, shipbuilding and steel infrastructure; the La Salve road bridge crosses the site",
+   "source": "https://www.designingbuildings.co.uk/wiki/Guggenheim_Museum,_Bilbao"
+  },
+  {
+   "claim": "19 galleries: 10 follow a classic orthogonal plan (limestone outside), 9 are organic forms clad in titanium; 11,000 m2 of exhibition space",
+   "source": "https://www.archdaily.com/422470/ad-classics-the-guggenheim-museum-bilbao-frank-gehry"
+  },
+  {
+   "claim": "Base clad in beige limestone from the Huescar quarries near Granada; large glass curtain walls light the atrium",
+   "source": "https://www.archdaily.com/422470/ad-classics-the-guggenheim-museum-bilbao-frank-gehry"
+  },
+  {
+   "claim": "Central atrium topped by a large skylight shaped like a metal flower",
+   "source": "https://en.wikipedia.org/wiki/Guggenheim_Museum_Bilbao"
+  },
+  {
+   "claim": "Largest gallery is about 130 m long and 30 m wide, column-free; it runs beneath the La Salve bridge and ends in a tower on the far side",
+   "source": "https://en.wikipedia.org/wiki/Guggenheim_Museum_Bilbao ; https://en.wikipedia.org/wiki/La_Salve"
+  },
+  {
+   "claim": "Curves designed with CATIA, software developed for the aerospace industry (originally for military aircraft at Dassault)",
+   "source": "https://www.designingbuildings.co.uk/wiki/Guggenheim ; https://www.3ds.com/insights/product-and-systems-engineering/frank-gehry-and-digital-breakthrough-made-guggenheim-bilbao-possible/"
+  },
+  {
+   "claim": "Gehry's physical models were digitised by dragging the probe of a mechanical arm over their edges into the computer (Rick Smith)",
+   "source": "https://metropolismag.com/programs/rick-smith-joins-frank-gehry-1991/"
+  },
+  {
+   "claim": "No two steel components or joints are the same; each component received its own barcode; on-site cutting and welding was eliminated",
+   "source": "https://www.ferrovial.com/blog/en/2017/10/guggenheim-museum-construction/"
+  },
+  {
+   "claim": "About 33,000 titanium panels clad the curves",
+   "source": "https://www.permasteelisagroup.com/historic-project/guggenheim-museum/ ; https://en.wikipedia.org/wiki/Guggenheim_Museum_Bilbao"
+  },
+  {
+   "claim": "Titanium panels are 0.38 mm thick (i.e. thinner than half a millimetre)",
+   "source": "https://www.archdaily.com/881663/the-unexpected-low-tech-solutions-that-made-the-guggenheim-bilbao-possible"
+  },
+  {
+   "claim": "At the time titanium was cheaper than stainless steel, Gehry's second choice",
+   "source": "https://www.designingbuildings.co.uk/wiki/Guggenheim_Museum,_Bilbao"
+  },
+  {
+   "claim": "Opened in October 1997, on time and on budget, at about $89 million ($89,000,000)",
+   "source": "https://en.wikipedia.org/wiki/Guggenheim_Museum_Bilbao"
+  },
+  {
+   "claim": "About 4 million (4,000,000) visitors in its first three years",
+   "source": "https://www.lonelyplanet.com/articles/bilbao-art-guggenheim"
+  }
+ ]
+}

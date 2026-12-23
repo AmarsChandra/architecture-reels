@@ -1,0 +1,131 @@
+{
+ "duration": 79.393,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.885,
+   "text": "Your city's shipyards are dead, and you get one museum to drag the whole world back to Bilbao."
+  },
+  {
+   "i": 1,
+   "t0": 5.005,
+   "t1": 9.641,
+   "text": "Your plot is a rusty old port on the river, with a highway bridge slicing right across it."
+  },
+  {
+   "i": 2,
+   "t0": 9.761,
+   "t1": 12.577,
+   "text": "So you start simple, with a tidy stack of stone boxes."
+  },
+  {
+   "i": 3,
+   "t0": 12.697,
+   "t1": 13.574,
+   "text": "Small problem."
+  },
+  {
+   "i": 4,
+   "t0": 13.694,
+   "t1": 16.253,
+   "text": "Nobody flies across an ocean to look at a box."
+  },
+  {
+   "i": 5,
+   "t0": 16.373,
+   "t1": 17.15,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 6,
+   "t0": 17.27,
+   "t1": 22.796,
+   "text": "You keep ten calm stone galleries for the paintings, and let nine wild curvy ones burst out around them."
+  },
+  {
+   "i": 7,
+   "t0": 22.916,
+   "t1": 26.102,
+   "text": "In the middle, a glass atrium blooms open like a metal flower."
+  },
+  {
+   "i": 8,
+   "t0": 26.222,
+   "t1": 27.664,
+   "text": "But that bridge is still in the way."
+  },
+  {
+   "i": 9,
+   "t0": 27.784,
+   "t1": 28.493,
+   "text": "Easy fix."
+  },
+  {
+   "i": 10,
+   "t0": 28.613,
+   "t1": 36.253,
+   "text": "You slide your biggest gallery right underneath it, one hundred and thirty metres long with no columns, and end it with a tower on the far side."
+  },
+  {
+   "i": 11,
+   "t0": 36.373,
+   "t1": 40.025,
+   "text": "Trouble is, nobody can build curves this wild from paper drawings."
+  },
+  {
+   "i": 12,
+   "t0": 40.145,
+   "t1": 45.376,
+   "text": "So you borrow software made for fighter jets, and trace your paper models into it with a robotic arm."
+  },
+  {
+   "i": 13,
+   "t0": 45.496,
+   "t1": 51.879,
+   "text": "Every steel piece in the frame comes out different, so each one gets its own barcode and nobody cuts anything on site."
+  },
+  {
+   "i": 14,
+   "t0": 51.999,
+   "t1": 52.944,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 15,
+   "t0": 53.064,
+   "t1": 58.316,
+   "text": "You wrap the curves in thirty three thousand titanium panels, each one thinner than half a millimetre."
+  },
+  {
+   "i": 16,
+   "t0": 58.436,
+   "t1": 61.774,
+   "text": "And at the time, titanium was actually cheaper than stainless steel."
+  },
+  {
+   "i": 17,
+   "t0": 61.894,
+   "t1": 66.257,
+   "text": "Gus the pigeon tries to land on the shiny new roof, and skates straight into the river."
+  },
+  {
+   "i": 18,
+   "t0": 66.377,
+   "t1": 72.797,
+   "text": "For the grand finale, it opens in nineteen ninety seven, on time and on budget, for eighty nine million dollars."
+  },
+  {
+   "i": 19,
+   "t0": 72.917,
+   "t1": 76.695,
+   "text": "And that, my friend, is how you design the Guggenheim Museum in Bilbao."
+  },
+  {
+   "i": 20,
+   "t0": 76.814,
+   "t1": 78.573,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

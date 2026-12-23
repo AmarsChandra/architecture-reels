@@ -1,0 +1,74 @@
+{
+ "building": "Dancing House (Tančící dům, 'Ginger and Fred'), Nationale-Nederlanden building",
+ "city": "Prague",
+ "architect": "Vlado Milunić with Frank Gehry",
+ "year": 1996,
+ "facts": [
+  {
+   "claim": "Site on the Rašín Embankment by the Vltava; the house that stood there was destroyed by an American bomb during the bombing of Prague on 14 February 1945 (nineteen forty five)",
+   "source": "https://en.wikipedia.org/wiki/Dancing_House"
+  },
+  {
+   "claim": "The plot stayed vacant until it was bought in 1992 by the Dutch insurer Nationale-Nederlanden",
+   "source": "https://www.prague.eu/en/object/places/1643/dancing-house-tancici-dum"
+  },
+  {
+   "claim": "Derived: 1945 to 1992 is 47 years, i.e. the corner sat empty for decades",
+   "source": "https://en.wikipedia.org/wiki/Dancing_House",
+   "derived": true
+  },
+  {
+   "claim": "The plot next door belonged to Vaclav Havel's family; Milunić conceived a project for the site in 1986 and discussed it with Havel",
+   "source": "https://en.wikipedia.org/wiki/Dancing_House"
+  },
+  {
+   "claim": "Milunić's first choice of collaborator, Jean Nouvel, declined because of the small square footage of the site",
+   "source": "https://en.wikipedia.org/wiki/Dancing_House"
+  },
+  {
+   "claim": "Nationale-Nederlanden chose Milunić's project and invited Frank Gehry to cooperate; they began developing it at a first meeting in Geneva in 1992",
+   "source": "https://www.prague.eu/en/object/places/1643/dancing-house-tancici-dum"
+  },
+  {
+   "claim": "Milunić's concept was two parts, static and dynamic ('yin and yang'): a solid tower and a glass tower",
+   "source": "https://en.wikipedia.org/wiki/Dancing_House"
+  },
+  {
+   "claim": "Gehry originally called the house 'Fred and Ginger' after Fred Astaire and Ginger Rogers; the rock/concrete tower is Fred, the glass tower is Ginger",
+   "source": "https://en.wikipedia.org/wiki/Dancing_House"
+  },
+  {
+   "claim": "The glass tower narrows (pinches in) about halfway up and rests on a cluster of curved, leaning pillars that double as the entrance",
+   "source": "https://www.masterclass.com/articles/dancing-house-architecture-explained"
+  },
+  {
+   "claim": "The building is the same height as its two nineteenth-century neighbours but has two more floors; the windows are deliberately not aligned so it does not visibly read as two storeys taller",
+   "source": "https://en.wikipedia.org/wiki/Dancing_House"
+  },
+  {
+   "claim": "Windows on the concrete side sit in a non-linear pattern, with panes projecting out from the facade",
+   "source": "https://www.masterclass.com/articles/dancing-house-architecture-explained"
+  },
+  {
+   "claim": "The 'dancing' shape is supported by 99 (ninety nine) concrete panels, each a different shape and dimension",
+   "source": "https://archiweb.cz/en/n/home/tancici-dum-je-jednou-z-mala-odvaznych-modernitancici-dum-je-jednou-z-mala-och-staveb-v-praze"
+  },
+  {
+   "claim": "Fred is topped by a twisted structure of metal mesh nicknamed 'Medusa', made of stainless steel mesh, open at the top, about 7 m (seven metres) in diameter",
+   "source": "https://psn.cz/en/dancing-house"
+  },
+  {
+   "claim": "Nine floors above ground plus two underground floors",
+   "source": "https://en.wikipedia.org/wiki/Dancing_House"
+  },
+  {
+   "claim": "Built 1992-1996; officially opened in 1996 (nineteen ninety six)",
+   "source": "https://www.prague.eu/en/object/places/1643/dancing-house-tancici-dum"
+  },
+  {
+   "claim": "Won Time magazine's design award in 1997",
+   "source": "https://en.wikipedia.org/wiki/Dancing_House"
+  }
+ ],
+ "notes": "Direct page fetches were blocked in the research session; claims were checked via search-result excerpts. The 99-panel count is secondary (Wikipedia, Archiweb, Permasteelisa). The window-alignment rationale carries a 'clarification needed' tag on Wikipedia. A claim that Ginger's waist was narrowed after neighbours complained about views (psn.cz) could not be corroborated and is not used."
+}

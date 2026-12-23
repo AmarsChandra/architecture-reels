@@ -1,0 +1,65 @@
+{
+ "building": "Hallgrímskirkja",
+ "city": "Reykjavík",
+ "architect": "Guðjón Samúelsson",
+ "year": 1986,
+ "facts": [
+  {
+   "claim": "Commissioned in 1937 and designed by state architect Guðjón Samúelsson",
+   "source": "https://en.wikipedia.org/wiki/Hallgr%C3%ADmskirkja"
+  },
+  {
+   "claim": "Stands on the Skólavörðuholt hill in central Reykjavík and is visible throughout the city",
+   "source": "https://en.wikipedia.org/wiki/Hallgr%C3%ADmskirkja"
+  },
+  {
+   "claim": "Design said to resemble Iceland's landscape, in particular columnar basalt formations such as those at Svartifoss; hexagonal basalt formed by cooling lava",
+   "source": "https://guidetoiceland.is/connect-with-travel-bloggers/10064/a-closer-look-at-hallgrimskirkja-iceland-s-basalt-inspired-church"
+  },
+  {
+   "claim": "Tower 74.5 m tall (Frommer's rounds to about 75 m); tallest and largest church in Iceland",
+   "source": "https://www.frommers.com/destinations/reykjavik/attractions/hallgrmskirkja-hallgrms-church/"
+  },
+  {
+   "claim": "Construction started in 1945 and ended in 1986; consecrated 26 October 1986",
+   "source": "https://en.wikipedia.org/wiki/Hallgr%C3%ADmskirkja"
+  },
+  {
+   "claim": "Derived: 1986 - 1945 = 41 years of construction",
+   "source": "derived from the 1945-1986 construction span (Wikipedia)",
+   "derived": true
+  },
+  {
+   "claim": "Guðjón Samúelsson died in 1950 and never saw the church completed",
+   "source": "https://www.lonelyplanet.com/pois/426241"
+  },
+  {
+   "claim": "Steeple built 1961-1973; frost and weather damage visible in the spire and steeple pillars by 1983",
+   "source": "https://verkis.com/projects/buildings/hallgrimskirkja-church-steeple/"
+  },
+  {
+   "claim": "2008-era steeple repair: 150 mm of the exterior removed and re-cemented, with a new plaster coating to protect inner layers from water and frost damage",
+   "source": "https://verkis.com/projects/buildings/hallgrimskirkja-church-steeple/"
+  },
+  {
+   "claim": "Klais organ (Bonn), inaugurated 1992: 5275 pipes, 72 stops, four manuals, 15 metres high, weighs 25 tons; largest pipes 10 meters long",
+   "source": "https://hallgrimskirkja.is/en/music/the-organs"
+  },
+  {
+   "claim": "Elevator up the steeple to a viewing platform over the city",
+   "source": "https://www.frommers.com/destinations/reykjavik/attractions/hallgrmskirkja-hallgrms-church/"
+  },
+  {
+   "claim": "Carillon of 29 bells in the tower; the three largest are named after Hallgrímur, his wife and their daughter",
+   "source": "https://en.wikipedia.org/wiki/Hallgr%C3%ADmskirkja"
+  },
+  {
+   "claim": "Statue of Leif Erikson by Alexander Stirling Calder, a gift from the United States for the 1930 Althing millennium, unveiled on the hill 17 July 1932, before the church was built; stands in front of the church",
+   "source": "https://en.wikipedia.org/wiki/Statue_of_Leif_Erikson_(Reykjav%C3%ADk)"
+  },
+  {
+   "claim": "Named after poet and cleric Hallgrímur Pétursson (1614-1674), author of the Passion Hymns",
+   "source": "https://aleteia.org/2019/02/15/icelands-tallest-church-is-named-for-a-composer"
+  }
+ ]
+}

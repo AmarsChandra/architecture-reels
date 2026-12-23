@@ -106,7 +106,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // falling leaves drifting through the clearing (animated props everywhere)
   const leafGeo = new THREE.PlaneGeometry(0.3, 0.2), leaves = [];
   const leafMats = [0xe8a33a, 0xd9682e, 0xc8b440, 0x8fbf5a].map(c => new THREE.MeshStandardMaterial({ color: c, side: THREE.DoubleSide, roughness: 0.8 }));
-  for (let i = 0; i < 160; i++) { const m = new THREE.Mesh(leafGeo, leafMats[i % 4]); m.userData = { x: -24 + rF() * 40, z: -22 + rF() * 46, y0: rF() * 18, v: 0.5 + rF() * 0.6, ph: rF() * 6.3 }; scene.add(m); leaves.push(m); }
+  for (let i = 0; i < 320; i++) { const m = new THREE.Mesh(leafGeo, leafMats[i % 4]); m.userData = { x: -26 + rF() * 56, z: -26 + rF() * 70, y0: rF() * 18, v: 0.5 + rF() * 0.6, ph: rF() * 6.3 }; scene.add(m); leaves.push(m); }
   on(t => leaves.forEach(m => { const u = m.userData, y = 16 - ((u.y0 + t * u.v) % 20); m.position.set(u.x + Math.sin(t * 0.9 + u.ph) * 1.2, y, u.z + Math.cos(t * 0.7 + u.ph) * 0.8); m.rotation.set(t * 2 + u.ph, t * 1.3, u.ph); }));
 
   // ---------------- road, bridge, car ----------------
@@ -412,19 +412,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   orbit(T0(1), [CAB.x, CAB.y, CAB.z], 18, 12, 5, 2.2, 0.95, -0.55, 1.5, { drift: 0 });
   shot(T0(2), cabL(3.5, 2.8, -11), cabL(0, 1.6, 0), cabL(0.3, 1.9, -3.6), cabL(0, 1.6, 0), { push: 0.05, drift: 0.5 });
   shot(T0(3), cabL(-0.5, 1.75, 1.9), cabL(0.6, 1.5, -12), cabL(0.3, 1.7, 0.9), cabL(0.2, 1.5, -12), { push: 0.0, drift: 0.04 });
-  orbit(T0(4), [-4, 8, -7], 44, 19, -4, 3, 0.95, 0.15, 0.5);
-  shot(T0(6), [6, 1.7, 4], [-4, 0.8, -10], [-1.5, 1.6, -5.5], [-6, 0.6, -15], { push: 0.02, drift: 0.35 });
+  orbit(T0(4), [-4, 8, -7], 40, 18, -4, 3, 1.05, -0.2, 0.5, { ease: ease.linear });
+  shot(T0(6), [7, 1.8, 5.5], [-4, 0.8, -10], [-2.5, 1.6, -7], [-6, 0.6, -15], { push: 0.02, drift: 0.7 });
   orbit(T0(7), [-3, 3, -5], 27, 15, 6, 1.5, 1.15, 0.3, 0.5);
-  orbit(T0(8), [-11.6, 4.2, -11], 7.5, 4.6, 4.6, 2.3, 0.55, 1.65, 0.1);
+  orbit(T0(8), [-11.6, 4.2, -11], 8, 4.4, 4.6, 2.3, 0.3, 1.95, 0.1, { ease: ease.linear });
   shot(T0(9), [17, 4.6, 1.5], [8, 2.8, -4], [11, 7.5, 10], [-1, 3.3, -0.5], { drift: 0.5 });
-  shot(T0(10), [21, 6.5, -4], [-1, 3.0, -0.5], [12, 4.0, 4.5], [-1, 2.9, -0.5], { push: 0.05, drift: 0.4 });
-  orbit(T0(11), [-3, 2.6, -0.5], 14, 8, -1.2, -0.7, 0.95, -0.3, 0.1);
-  shot(T0(13), [15, 15, 9], [-6, 10, -8], [-4.3, 11.4, -5.3], [-8.2, 10.9, -9.2], { ease: ease.inOut, push: 0.05, drift: 0.6 });
-  orbit(T0(15), [5, 1.5, -6.3], 9.5, 6, 4, 1.6, 1.3, 0.3, 0.2);
+  shot(T0(10), [21, 6.5, -4], [-1, 3.0, -0.5], [12, 4.0, 4.5], [-1, 2.9, -0.5], { push: 0.1, drift: 0.8 });
+  orbit(T0(11), [-3, 2.6, -0.5], 14, 8, -1.2, -0.7, 1.2, -0.6, 0.1, { ease: ease.linear });
+  shot(T0(13), [15, 15, 9], [-6, 10, -8], [-4.3, 11.4, -5.3], [-8.2, 10.9, -9.2], { ease: ease.linear, push: 0.05, drift: 0.7 });
+  orbit(T0(15), [5, 1.5, -6.3], 9.5, 6, 4, 1.6, 1.5, -0.1, 0.2, { ease: ease.linear });
   shot(T0(16), [8, 2.8, 3], [6.5, 0.3, -4], [8.5, -1.0, 8.5], [6.2, -4.2, 1.8], { push: 0.03, drift: 0.15 });
-  shot(T0(17), [3, 18, -38], [-20, 6, -18], [-8, 10, -27], [-19, 7, -16], { drift: 0.5 });
-  shot(T0(18), [34, -1.5, 42], [-3, 5, -6], [14, 1, 17], [-3, 7, -6], { push: 0, drift: 0.5 });
-  orbit(T0(19), perch0.toArray(), 7.5, 4.6, 1.2, 0.5, 0.15, 1.25, 0.3);
+  shot(T0(17), [10, 21, -46], [-20, 6, -18], [-2, 13, -35], [-20, 7, -18], { drift: 0.7 });
+  shot(T0(18), [38, -1.5, 46], [-3, 5, -6], [13, 1, 16], [-3, 7, -6], { push: 0, drift: 0.8 });
+  orbit(T0(19), perch0.toArray(), 8, 4.5, 1.4, 0.5, -0.25, 1.5, 0.3, { ease: ease.linear });
 
   // forest: keep trees off every camera path (sampled), so close shots are never blocked
   const camPts = [];

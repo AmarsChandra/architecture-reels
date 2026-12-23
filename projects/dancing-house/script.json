@@ -1,0 +1,27 @@
+{
+ "slug": "dancing-house",
+ "title": "How the Dancing House was designed",
+ "sentences": [
+  {"text": "You get a bombed-out gap on Prague's riverbank, squeezed between two grand old apartment houses.", "visual": "fast low dolly along the embankment past a tram, cars and walkers, straight into the empty gap between neighbours, label BOMB GAP"},
+  {"text": "An American bomb wiped out the house here in nineteen forty five, and the corner sat empty for decades.", "visual": "flashback: old house stands in the gap, bomb drops, house collapses into rubble, label 1945, weeds grow"},
+  {"text": "So you start simple, with a polite box that copies the neighbours.", "visual": "a beige box with neat rows of windows and a pitched roof rises in the gap"},
+  {"text": "Small problem.", "visual": "push in on the dull box, passers-by yawn"},
+  {"text": "The plot is so tiny that Jean Nouvel turns the job down.", "visual": "plot outline glows red, a tiny architect walks away with bubble 'Too small!'"},
+  {"text": "So the bank calls in Frank Gehry, and you split the box in two.", "visual": "box slices down the middle and the halves slide apart"},
+  {"text": "Here's the twist.", "visual": "the two halves spin like dancers"},
+  {"text": "One half stands solid in concrete, the other leans in, all glass, like a couple dancing.", "visual": "left half morphs into a round concrete tower, right half into a leaning glass tower, they sway"},
+  {"text": "You name them Fred and Ginger.", "visual": "labels FRED and GINGER pop over each tower"},
+  {"text": "But a leaning glass tower needs legs, so you stand Ginger on tilted pillars and pinch her waist halfway up.", "visual": "tilted pillars grow under the glass tower, its middle pinches in, people walk through the entrance under it"},
+  {"text": "Trouble is, you squeeze in two more floors than the neighbours, at the same height.", "visual": "x-ray: floor slabs in neighbour vs Dancing House, label +2 floors, same-height line"},
+  {"text": "Line up the windows, and everyone counts the extra floors.", "visual": "neat rows of windows light up row by row, a passer-by counts with a bubble"},
+  {"text": "Easy fix.", "visual": "close on the window grid"},
+  {"text": "You scatter the windows in a wobbly pattern and pop the glass out of the wall, so nobody can count anything.", "visual": "windows slide to random heights and push out of the facade"},
+  {"text": "Now the fun part.", "visual": "fast fly along the wavy facade"},
+  {"text": "That wavy skin takes ninety nine concrete panels, and every single one has a different shape.", "visual": "panels pop onto the facade one by one in different shades, counter to 99"},
+  {"text": "For the grand finale, you crown Fred with a twisted steel mesh head, seven metres wide, called Medusa.", "visual": "steel mesh crown spirals up on top of Fred, label 7 m"},
+  {"text": "Gus the pigeon thinks it's the fanciest nest in town, moves in, and drops straight through the open top.", "visual": "Gus lands on the Medusa, hops in, falls through the open mesh, bubble"},
+  {"text": "It opens in nineteen ninety six, and the old bomb gap finally gets to dance.", "visual": "trams and crowds pass, towers sway, label 1996"},
+  {"text": "And that, my friend, is how you design the Dancing House in Prague.", "visual": "golden-hour hero orbit with the river and castle behind, title label"},
+  {"text": "Follow, and Gus picks the next building.", "visual": "Gus perched on the Medusa rim, camera keeps orbiting"}
+ ]
+}

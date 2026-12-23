@@ -1,0 +1,77 @@
+{
+ "building": "Sagrada Família (Basílica de la Sagrada Família)",
+ "city": "Barcelona",
+ "architect": "Antoni Gaudí (from 1883), after Francisco de Paula del Villar",
+ "year": "1882-2026 (exterior of the central tower completed February 2026; interiors due by 2028)",
+ "facts": [
+  {
+   "claim": "Construction began on 19 March 1882 to a neo-Gothic design by Francisco de Paula del Villar; Gaudí took over in 1883, aged 31",
+   "source": "https://sagradafamilia.org/en/history-of-the-temple"
+  },
+  {
+   "claim": "Del Villar's project was neo-Gothic: ogival (pointed) windows, buttresses, flying buttresses and a pointed bell tower",
+   "source": "https://blog.sagradafamilia.org/en/what-would-the-sagrada-familia-be-like-if-gaudi/"
+  },
+  {
+   "claim": "Gaudí referred to Gothic flying buttresses as 'crutches' (Mark Burry, former executive architect)",
+   "source": "https://www.dezeen.com/2026/06/09/the-sagrada-familia-antoni-gaudi/"
+  },
+  {
+   "claim": "Gaudí's hanging models: ropes/chains weighted with small lead-shot sacks hang in tension; viewed upside down (via mirrors) they give compression-only arches and vaults. Developed for the Colònia Güell crypt, the testbed for the Sagrada Família",
+   "source": "https://www.dezeen.com/2026/06/16/colonia-guell-hanging-models-gaudi-centenary/"
+  },
+  {
+   "claim": "A catenary arch supports its own weight, unlike arches that need massive walls or flying buttresses",
+   "source": "https://en.wikipedia.org/wiki/Funicular_curve"
+  },
+  {
+   "claim": "Inclined, tree-like branching columns and hyperboloid vaults remove the need for flying buttresses; columns branch from knot-shaped capitals into the vaults to create a forest",
+   "source": "https://sagradafamilia.org/documents/20142/1000561/Booklet_09.pdf/283a74b1-9c07-cedb-6211-cf3cb4db7aad"
+  },
+  {
+   "claim": "Vaults built from ruled surfaces (hyperboloids, hyperbolic paraboloids, helicoids); hyperboloid openings bring daylight from upper windows into the nave",
+   "source": "https://www.dezeen.com/2026/06/09/the-sagrada-familia-antoni-gaudi/"
+  },
+  {
+   "claim": "An expiatory temple funded entirely by private donations since its inception, with many delays from lack of funding",
+   "source": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
+  },
+  {
+   "claim": "Gaudí died in 1926 after being hit by a tram; Domènec Sugrañes took over",
+   "source": "https://monocle.com/design/architecture/sagrada-familia-completion-barcelona/"
+  },
+  {
+   "claim": "In July 1936 (Spanish Civil War) the crypt and workshop were set on fire; plans and photographs burnt and the plaster models smashed; later reassembled from fragments",
+   "source": "https://sagradafamilia.org/en/history-of-the-temple"
+  },
+  {
+   "claim": "Derived: 1936 fire - 1926 death = 10 years later",
+   "source": "derived from the 1926 and 1936 dates above",
+   "derived": true
+  },
+  {
+   "claim": "Towers built from prefabricated prestressed stone panels: steel cables/rods run through the stone, panels craned in and fit 'like Lego blocks'; prestress cut the tower weight by a factor of two (half)",
+   "source": "https://www.arup.com/projects/sagrada-familia/"
+  },
+  {
+   "claim": "Tensioned-stone building system combining stone and steel cables",
+   "source": "https://www.nationalgeographic.com/culture/article/sagrada-familia-barcelona-tower-complete"
+  },
+  {
+   "claim": "18 towers: 12 apostles, 4 evangelists, the Virgin Mary and Jesus Christ (the tallest)",
+   "source": "https://www.idealista.com/en/news/lifestyle-in-spain/2026/11/16/921622-over-170-metres-tall-this-is-the-tallest-building-in-all-of-barcelona"
+  },
+  {
+   "claim": "Tower of Jesus Christ reached its final height of 172.5 m (172 and a half metres) when the upper arm of the cross was installed on 20 February 2026",
+   "source": "https://www.catalannews.com/society-science/item/sagrada-familia-reaches-1725-metres"
+  },
+  {
+   "claim": "172.5 m keeps the tower just below Montjuïc hill (about 173-177 m; sources differ), following Gaudí's wish not to surpass God's creation, nature",
+   "source": "https://www.catalannews.com/life-style/item/sagrada-familia-tallest-building-barcelona-31-july-2025-155-meters"
+  },
+  {
+   "claim": "Mary tower about 138 m, evangelist towers about 135 m; apostle towers about 98-112 m (used only for visual proportions, not spoken)",
+   "source": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
+  }
+ ]
+}

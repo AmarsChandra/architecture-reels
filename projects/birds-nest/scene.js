@@ -341,7 +341,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const rainOn = (t >= T0(3) && t < T0(4)) || (t >= T0(13) && t < T0(15));
     rainMesh.visible = rainOn; splash.forEach(s => (s.visible = rainOn));
     if (rainOn) {
-      if (t < T0(4)) { rainC.set(fp.x, 0, fp.z - 40); placeRain(t, () => 0.4); }
+      if (t < T0(4)) { rainC.set(fp.x, 0, fp.z + 12); placeRain(t, () => 0.4); }
       else {
         const rc = skin(Math.PI / 2, 1.45); rainC.set(rc.x, rc.y, rc.z);
         placeRain(t, (x, z) => {
@@ -359,7 +359,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.set(lerp(-60, 60, k), 52 + Math.sin(k * 6) * 3, fp.z + 12); gus.rotation.y = 0; gus.userData.flap(t, true);
     } else if (t >= T0(16) && t < T0(17)) {
       gusOn = true; const k = prog(t, T0(16), 1.5, ease.out);
-      gus.position.set(gp.x + lerp(-40, 0, k), gp.y + lerp(26, 0, k), gp.z + lerp(30, 0, k)); gus.rotation.y = 0.2 + (k > 0.98 ? Math.sin(t * 3) * 0.2 : 0); gus.userData.flap(t, k < 0.98);
+      gus.position.set(gp.x + lerp(45, 0, k), gp.y + lerp(26, 0, k), gp.z + lerp(-12, 0, k)); gus.rotation.y = 0.2 + (k > 0.98 ? Math.sin(t * 3) * 0.2 : 0); gus.userData.flap(t, k < 0.98);
       if (t > T0(16) + 2.4) gus.position.y += 2.4 * prog(t, T0(16) + 2.4, 0.4);
     } else if (t >= T0(20) + 0.3) {
       gusOn = true; const k = prog(t, T0(20) + 0.3, 1.8, ease.out);

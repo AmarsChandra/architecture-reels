@@ -181,7 +181,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const along = s => { s = ((s % totL) + totL) % totL; for (let i = 0; i < segL.length; i++) { if (s <= segL[i]) return path[i].clone().lerp(path[i + 1], s / segL[i]); s -= segL[i]; } return path[0].clone(); };
   const dotMat = kit.mat(0xffd34a, { unique: true, emissive: 0xffb000, emissiveIntensity: 1.4 });
   const dots = []; for (let n = 0; n < 60; n++) { const m = new THREE.Mesh(new THREE.SphereGeometry(5, 10, 8), dotMat); scene.add(m); dots.push(m); }
-  const lblLoopNews = kit.label(scene, 'NEWS', [80, 110, -60], 22, { depthTest: false }), lblLoopProd = kit.label(scene, 'PRODUCTION', [-20, 70, -90], 22, { depthTest: false }), lblLoopOff = kit.label(scene, 'OFFICES', [-70, 150, 70], 22, { depthTest: false });
+  const lblLoopNews = kit.label(scene, 'NEWS', [80, 110, -60], 22, { depthTest: false }), lblLoopProd = kit.label(scene, 'PRODUCTION', [-20, 38, -90], 22, { depthTest: false }), lblLoopOff = kit.label(scene, 'OFFICES', [-70, 150, 70], 22, { depthTest: false });
   const h234 = kit.rod(scene, [c + 30, 0, c + 30], [c + 30, TOP, c + 30], 0.9, 0, { material: dimMat });
   const lbl234 = kit.label(scene, '234 m', [c + 34, 118, c + 34], 18);
   // Gus + titles
@@ -292,7 +292,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     thA.visible = thB.visible = thOn;
     thA.userData.setLevel(t < T0(14) ? 0.95 : lerp(0.95, 0.35, prog(t, T0(14) + 0.2, 1.2)));
     thB.userData.setLevel(t < T0(14) ? 0.45 : lerp(0.45, 0.35, prog(t, T0(14) + 0.2, 1.2)));
-    show(lblSame, t, T0(14) + 1.4, T0(15)); show(lblDate, t, T0(14) + 3.7, T0(15));
+    show(lblSame, t, T0(14) + 1.4, T0(14) + 3.6); show(lblDate, t, T0(14) + 3.7, T0(15));
 
     // S15-S16 public loop + glass floor (x-ray the overhang)
     const xk = t >= T0(15) && t < T0(17) ? prog(t, T0(15) + 0.2, 0.6) : 0;
