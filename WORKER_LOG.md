@@ -1,2 +1,3 @@
 - capital-gate | 75.8s | QA PASS (motion 5.57, hook 5.04, 0 clipped) | load arrows in the core-bend shot pass close to camera
 - museum-of-the-future | 72.7s | QA PASS (motion ~6, hook 13.8, 1 s clipped) | fly-through-the-hole shot shows mostly city; ring is a simplified even torus
+- jewel-changi-airport — 71.5 s — QA PASS (motion 9.52, hook 11.17, dead 0%, clipped 0) — known issues: waterfall is a stylised scrolling cylinder; interior shots are bright/washed by the glass
