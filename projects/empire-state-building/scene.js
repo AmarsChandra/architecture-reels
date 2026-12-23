@@ -307,7 +307,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- airship + wind + Gus (S15-S18) ----------------
   const ship = airship(kit, scene, 60); ship.visible = false;
-  const lbl1250 = kit.label(scene, '1,250 FT', [-16, MAST_TIP + 4, 0], 6.5); lbl1250.visible = false;
+  const lbl1250 = kit.label(scene, '1,250 FT', [0, MAST_TIP + 7, 0], 5.5); lbl1250.visible = false;
   const streaks = [], rWd = rng(21);
   const streakMat = kit.mat(0xffffff, { transparent: true, opacity: 0.7, unique: true });
   for (let n = 0; n < 26; n++) { const m = new THREE.Mesh(new THREE.BoxGeometry(7, 0.12, 0.12), streakMat); scene.add(m); streaks.push({ m, y: MAST_TIP - 14 + rWd() * 22, z: -14 + rWd() * 28, ph: rWd() * 80, v: 45 + rWd() * 25 }); m.visible = false; }
@@ -477,9 +477,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       ship.rotation.set(t >= T0(16) ? Math.sin(t * 5) * 0.14 * (1 - gone * 0.5) : Math.sin(t * 1.1) * 0.02, Math.PI + gone * 0.6, t >= T0(16) ? Math.sin(t * 3.3) * 0.12 : 0);
     }
     vis(lbl1250, t, w1250 - 0.1, T0(16)); if (lbl1250.visible) pop(lbl1250, t, w1250 - 0.1);
-    const windOn = t >= T0(16) && t < T0(17);
+    const windOn = t >= T0(15) + 1 && t < T0(17);
     const gust = 1 + 1.6 * prog(t, wBlown - 0.4, 0.5);
-    streaks.forEach(s => { s.m.visible = windOn; s.m.position.set(-60 + wrap(s.ph + t * s.v * gust, [0, 140]), s.y + Math.sin(t * 2 + s.ph) * 0.8, s.z); s.m.scale.x = gust; });
+    streaks.forEach((s, n) => { s.m.visible = windOn && (t >= T0(16) || n % 2 === 0); s.m.position.set(-60 + wrap(s.ph + t * s.v * gust, [0, 140]), s.y + Math.sin(t * 2 + s.ph) * 0.8, s.z); s.m.scale.x = gust; });
     let gOn = false;
     if (t >= T0(16) && t < T0(17)) {
       gOn = true;
@@ -519,7 +519,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S3 x-ray: dark middles
   mv(T0(3), [78, 82, 100], [0, 62, 0], [52, 70, 70], [0, 62, 0], { push: 0.04 });
   // S4 core + 28 ft ring
-  mv(T0(4), [44, 74, 92], [0, 55, 5], [22, 60, 52], [0, 51, 16], { push: 0.05, drift: 0.2 });
+  mv(T0(4), [66, 86, 112], [0, 58, 5], [20, 58, 50], [0, 51, 16], { push: 0.05, drift: 0.4 });
   // S5-S6 push into the core, then orbit as banks end and the tower steps in
   dir.add({ t0: T0(5), orbit: { center: [0, 0, 0], radius: 70, radius2: 205, height: 150, height2: 115, a0: 0.5, a1: -0.7, lookY: 112 }, push: 0, ease: ease.out });
   // S7 studio
@@ -542,7 +542,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S14 time-lapse orbit
   dir.add({ t0: T0(14), orbit: { center: [0, 0, 0], radius: 250, radius2: 215, height: 70, height2: 105, a0: -1.0, a1: -0.35, lookY: 110 }, push: 0 });
   // S15 mast + airship
-  mv(T0(15), [-64, 188, 84], [24, 200, 0], [-44, 200, 62], [22, 203, 0], { push: 0.04, drift: 0.15 });
+  mv(T0(15), [-34, 120, 36], [0, 170, 0], [-44, 196, 58], [14, 205, 0], { ease: ease.linear, push: 0, drift: 0.35 });
   // S16 the gust
   mv(T0(16), [-24, 211, 28], [5, 204, 0], [-14, 207, 19], [8, 205, 0], { push: 0.02, drift: 0.2 });
   // S17 golden reveal

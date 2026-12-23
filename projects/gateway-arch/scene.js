@@ -123,7 +123,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let k = 0; k < 24; k++) { const m = new THREE.Mesh(tubeGeo(S300 * k / 24, S300 * (k + 1) / 24, 0.86, 2), concMat); m.position.x = W; legL.add(m); m.visible = false; concSegs.push(m); }
   const ring300 = sectionOutline(legL, kit, S300, 0xffd35a, 0.35, 1.06); ring300.position.x = W; ring300.visible = false;
   const p300 = frame(S300).P;
-  const lbl300 = kit.label(scene, 'CONCRETE TO 300 FT', [p300.x + 26, 96, 6], 3.4); lbl300.visible = false;
+  const lbl300 = kit.label(scene, 'CONCRETE TO 300 FT', [p300.x + 20, 64, 8], 3.2); lbl300.visible = false;
 
   // chain + posts (S4-S5), in archG local coords
   const posts = [];
@@ -231,8 +231,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gus = kit.pigeon(scene, 1.5); gus.visible = false;
   const fitB = kit.bubble(scene, 'I fit!', [0, 0, 0], 2.4); fitB.visible = false;
   const shoo = kit.bubble(scene, 'Shoo!', [0, 0, 0], 2.4); shoo.visible = false;
-  const title = kit.label(scene, 'GATEWAY ARCH', [0, 262, 0], 30); title.visible = false;
-  const sub = kit.label(scene, 'St. Louis · 1965', [0, 210, 0], 14); sub.visible = false;
+  const title = kit.label(scene, 'GATEWAY ARCH', [0, 212, 0], 26); title.visible = false;
+  const sub = kit.label(scene, 'St. Louis · 1965', [0, 180, 0], 13); sub.visible = false;
   const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 2.2); nextB.visible = false;
 
   // ---------------- helpers ----------------
@@ -339,7 +339,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     inner.visible = t >= T0(10) + 0.3 && t < T0(11);
     concSegs.forEach((m, k) => (m.visible = t >= T0(10) + 0.5 + k * 0.07 && t < T0(11)));
     ring300.visible = t >= T0(10) + 2.2 && t < T0(11);
-    showPop(lbl300, t, T0(10) + 2.3, T0(11));
+    showPop(lbl300, t, T0(10) + 2.0, T0(10) + 3.45);
 
     // S11 tram
     tram.visible = t >= T0(11) && t < T0(12);

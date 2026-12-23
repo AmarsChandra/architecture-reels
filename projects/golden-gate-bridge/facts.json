@@ -1,0 +1,112 @@
+{
+ "building": "Golden Gate Bridge",
+ "city": "San Francisco",
+ "architect": "Joseph Strauss (chief engineer), Irving Morrow (consulting architect), Charles Ellis and Leon Moisseiff (design engineering)",
+ "year": 1937,
+ "facts": [
+  {
+   "claim": "The Golden Gate strait connecting San Francisco Bay and the Pacific is about one mile (1.6 km) wide",
+   "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
+  },
+  {
+   "claim": "Ferries were the only crossing to Marin; winter gales often cancelled them and the crossing could take up to an hour each way",
+   "source": "https://www.pbs.org/wgbh/americanexperience/features/goldengate-urban/"
+  },
+  {
+   "problem": "Piers in the strait would obstruct shipping",
+   "claim": "The US Navy / War Department feared the bridge could block shipping and the entrance to a main harbor",
+   "source": "https://www.pbs.org/wgbh/americanexperience/features/goldengate-opposition"
+  },
+  {
+   "solution": "One clear main span",
+   "claim": "Main span between towers 4,200 ft (1,280 m); world's longest span when it opened in 1937",
+   "source": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/"
+  },
+  {
+   "claim": "Clearance above mean higher high water 220 ft (67 m)",
+   "source": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/"
+  },
+  {
+   "problem": "South tower in open water",
+   "claim": "The south tower sits more than 1,100 ft from the San Francisco shore, reached by a temporary trestle; divers worked up to about 100-110 ft down",
+   "source": "https://www.goldengate.org/exhibits/working-under-water/"
+  },
+  {
+   "claim": "Tidal currents at the Golden Gate range from 4.5 to 7.5 knots",
+   "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
+  },
+  {
+   "solution": "Fender 'bathtub'",
+   "claim": "A concrete fender wall was built around the south tower site, the enclosed water pumped out, and the pier built in the dry ('a bathtub for the south tower')",
+   "source": "https://goldengate.org/exhibits/a-bathtub-for-the-south-tower"
+  },
+  {
+   "claim": "Towers rise 746 ft (227 m) above the water; tallest bridge towers in the world until 1993",
+   "source": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/"
+  },
+  {
+   "claim": "Consulting architect Irving Morrow designed the tower shapes, lighting and Art Deco details",
+   "source": "https://www.history.com/articles/golden-gate-bridge-surprising-facts"
+  },
+  {
+   "solution": "Two spun main cables",
+   "claim": "Each main cable contains 27,572 galvanized steel wires (0.192 in); cable diameter 36 3/8 in",
+   "source": "https://goldengate.org/exhibits/cross-section-of-a-main-cable"
+  },
+  {
+   "claim": "Total length of wire in both main cables is 80,000 miles (129,000 km)",
+   "source": "https://goldengate.org/exhibits/cross-section-of-a-main-cable"
+  },
+  {
+   "claim": "Spinning of the main cables was completed in 6 months and 9 days",
+   "source": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/"
+  },
+  {
+   "claim": "Derived comparison: 80,000 miles / Earth's equatorial circumference 24,901 miles = about 3.2, i.e. more than three times around the Earth",
+   "source": "derived from the 80,000-mile wire figure; Earth circumference 24,901 miles (NASA Earth fact sheet)",
+   "derived": true
+  },
+  {
+   "problem": "Wind",
+   "solution": "Let the suspended deck move",
+   "claim": "The roadway deck is designed to move sideways up to 27 ft 8 in (8.4 m) in strong wind",
+   "source": "https://www.goldengate.org/exhibits/resisting-the-twisting/"
+  },
+  {
+   "claim": "Spoken as 'more than twenty seven feet', a rounding-down of 27 ft 8 in",
+   "source": "derived from 27 ft 8 in",
+   "derived": true
+  },
+  {
+   "problem": "Twisting in storms",
+   "solution": "Lower lateral bracing",
+   "claim": "A December 1, 1951 storm closed the bridge for about three hours; lower lateral bracing added in 1954 (work 1953-54) increased wind stability by 35 percent",
+   "source": "https://www.goldengate.org/bridge/bridge-maintenance/major-bridge-improvements/"
+  },
+  {
+   "problem": "Deadly high work",
+   "solution": "Safety net under the deck, mandatory hard hats",
+   "claim": "A safety net strung under the deck saved 19 workers, who called themselves the Halfway to Hell Club; Strauss made hard hats mandatory",
+   "source": "https://www.history.com/articles/6-things-you-may-not-know-about-the-golden-gate-bridge"
+  },
+  {
+   "claim": "11 men died during construction, 10 of them on February 17, 1937 when a scaffold fell through the net",
+   "source": "https://www.history.com/articles/golden-gate-bridge-surprising-facts"
+  },
+  {
+   "problem": "Color",
+   "solution": "International Orange",
+   "claim": "The Navy proposed black and yellow stripes for visibility; Irving Morrow argued to keep the orange primer colour (International Orange), which complements the hills and stays visible in fog",
+   "source": "https://www.history.com/articles/6-things-you-may-not-know-about-the-golden-gate-bridge"
+  },
+  {
+   "claim": "International Orange began as the primer coat on the steel",
+   "source": "https://www.npr.org/2011/04/26/135150942/the-golden-gate-bridges-accidental-color"
+  },
+  {
+   "claim": "Opened to pedestrians on May 27, 1937 (crowd estimates vary from about 180,000 to 200,000)",
+   "source": "https://time.com/4789090/golden-gate-bridge-construction/"
+  }
+ ],
+ "notes": "goldengate.org could not be fetched from this session; official-stat claims were confirmed via search-result excerpts of the official pages. Deaths are reported as 11 across sources; crowd sizes vary and are not spoken."
+}

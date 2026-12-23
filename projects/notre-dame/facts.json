@@ -1,0 +1,61 @@
+{
+ "building": "Notre-Dame de Paris",
+ "city": "Paris",
+ "architect": "Bishop Maurice de Sully (patron); masters incl. Jean de Chelles, Pierre de Montreuil, Jean Ravy; spire by Eugene Viollet-le-Duc",
+ "year": 1163,
+ "facts": [
+  {
+   "claim": "Construction began in 1163, on the Ile de la Cite, an island in the Seine",
+   "source": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"
+  },
+  {
+   "claim": "Problem: Romanesque barrel/groin vaults load the whole length of thick walls, leaving little room for windows. Solution: pointed arches and rib vaults gather the load onto discrete piers, freeing wall area for glass",
+   "source": "https://en.wikipedia.org/wiki/Flying_buttress"
+  },
+  {
+   "claim": "Problem: rib vaults still push outward (lateral thrust) on the high walls. Solution: flying buttresses carry the thrust over the aisles to outer piers, so nave walls can be thin with tall windows",
+   "source": "https://en.wikipedia.org/wiki/Flying_buttress"
+  },
+  {
+   "claim": "Notre-Dame was among the earliest buildings to use flying buttresses systematically, around 1180",
+   "source": "https://smarthistory.org/notre-dame-fire"
+  },
+  {
+   "claim": "Jean Ravy began the 15-metre flying buttresses of the choir",
+   "source": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"
+  },
+  {
+   "claim": "North and south (transept) rose windows are 13.10 m in diameter (often given as about 13 m / 12.9 m)",
+   "source": "https://www.friendsofnotredamedeparis.org/cathedral/architecture/layout/ (citing notredamedeparis.fr layout page: 13.10 m)"
+  },
+  {
+   "claim": "Problem: rainwater on the walls. Solution: a drainage system ending in long gargoyles projects rainwater far from the walls",
+   "source": "https://www.pbs.org/wnet/secrets/why-notre-dames-gargoyles-are-more-art-opijcz/5018 ; official site notredamedeparis.fr/en/?p=3426"
+  },
+  {
+   "claim": "The 13th-century oak roof frame was nicknamed 'the forest'; an estimated 800 to 1,000 (1000) oaks were used, each large beam from a different tree",
+   "source": "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/2025-01/010092189.pdf ; https://arxiv.org/pdf/2005.12584"
+  },
+  {
+   "claim": "The two west towers are 69 m tall",
+   "source": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"
+  },
+  {
+   "claim": "Viollet-le-Duc's spire (completed 1859) of oak covered in lead was 96 m high",
+   "source": "https://en.wikipedia.org/wiki/Spire_of_Notre-Dame_de_Paris"
+  },
+  {
+   "claim": "Fire of 15 April 2019 destroyed the spire and most of the roof",
+   "source": "https://en.wikipedia.org/wiki/Notre-Dame_fire"
+  },
+  {
+   "claim": "Roof frame rebuilt in oak (about 1,300 oaks selected), with traditional hand-axe carpentry; cathedral reopened 7 December 2024, about five years after the fire",
+   "source": "https://www.theartnewspaper.com/2024/12/02/green-wood-axes-and-oaks-how-ancient-skills-helped-to-raise-notre-dames-new-roof ; https://www.pbs.org/newshour/world/photos-an-archbishops-knock-heralds-notre-dames-reopening-as-world-leaders-look-on"
+  },
+  {
+   "claim": "Derived: April 2019 to December 2024 = 5 years 8 months, spoken as 'five years later'",
+   "source": "derived from the fire and reopening dates",
+   "derived": true
+  }
+ ]
+}

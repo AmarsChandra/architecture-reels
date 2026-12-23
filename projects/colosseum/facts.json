@@ -1,0 +1,64 @@
+{
+ "building": "Colosseum (Flavian Amphitheatre)",
+ "city": "Rome",
+ "architect": "Commissioned by Emperor Vespasian; completed under Titus and Domitian",
+ "year": 80,
+ "facts": [
+  {
+   "claim": "Built on the site of the artificial lake of Nero's Domus Aurea; the lake was drained/filled and the land reused for the amphitheatre, symbolically returning it to the people",
+   "source": "https://www.worldhistory.org/Colosseum/"
+  },
+  {
+   "claim": "Commissioned by Vespasian (construction began c. AD 70-72), dedicated by Titus in AD 80",
+   "source": "https://www.history.com/articles/colosseum"
+  },
+  {
+   "claim": "Capacity about 50,000 spectators (estimates range 50,000-80,000)",
+   "source": "https://www.history.com/articles/colosseum"
+  },
+  {
+   "claim": "About 80 entrance arches at ground level; 76 numbered for the public, the other 4 reserved",
+   "source": "https://romewise.com/colosseum/interesting-facts-about-the-colosseum-you-may-not-know/"
+  },
+  {
+   "claim": "Spectators held numbered tokens (tesserae); red-painted numerals over the arches were found during the 2015 restoration, guiding people to their entrance, stairway and seat",
+   "source": "https://www.ancient-origins.net/node/2614"
+  },
+  {
+   "claim": "Problem: marshy former lake-bed ground; solution: a massive elliptical concrete ring foundation dug down to the clay bed (reported depth varies by source, so no number is spoken)",
+   "source": "https://the-colosseum.net/wp/en/foundations/"
+  },
+  {
+   "claim": "Four storeys, about 48 m tall (sources range 45-50 m); outer footprint about 189 x 156 m",
+   "source": "https://www.worldhistory.org/Colosseum/"
+  },
+  {
+   "claim": "Each storey uses a different order: Tuscan/Doric engaged columns at ground level, Ionic on the second, Corinthian on the third, Corinthian pilasters on the attic",
+   "source": "https://www.worldhistory.org/Colosseum/"
+  },
+  {
+   "claim": "Travertine blocks were laid without mortar and held together by iron clamps, about 300 tonnes of iron in total",
+   "source": "https://www.ancient-origins.net/artifacts-ancient-technology/roman-colosseum-architecture-0017405"
+  },
+  {
+   "claim": "The pockmark holes in the walls are where the iron clamps were later pried out and melted down for reuse",
+   "source": "https://www.walksofitaly.com/blog/art-culture/what-is-the-colosseum-made-of"
+  },
+  {
+   "claim": "Velarium: retractable canvas awning shading the seats, rigged on about 240 wooden masts set in corbels/sockets on the attic (corbels still visible); operated by sailors from the Roman fleet at Misenum",
+   "source": "https://en.wikipedia.org/wiki/Velarium"
+  },
+  {
+   "claim": "Hypogeum: underground tunnels and cages beneath the arena floor; 28 elevators, needing a team of 224 people to operate all at once, lifted animals and scenery into the arena",
+   "source": "https://colosseo.it/en/opere/elevators-and-platforms-or-the-machinery-behind-the-show/"
+  },
+  {
+   "claim": "The arena floor was wooden and covered in sand; 'arena' comes from the Latin harena, sand",
+   "source": "https://archaeology.org/issues/online/features/the-roman-arena/"
+  },
+  {
+   "claim": "Titus inaugurated the Colosseum in AD 80 with 100 days of games",
+   "source": "https://www.history.com/articles/colosseum"
+  }
+ ]
+}

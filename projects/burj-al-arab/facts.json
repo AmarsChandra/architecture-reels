@@ -1,0 +1,56 @@
+{
+ "building": "Burj Al Arab",
+ "city": "Dubai",
+ "architect": "Tom Wright (Atkins)",
+ "year": 1999,
+ "facts": [
+  {
+   "claim": "Commissioned by the ruler of Dubai as an iconic landmark for the city; designed by Tom Wright of Atkins",
+   "source": "https://en.wikipedia.org/wiki/Tom_Wright_(architect)"
+  },
+  {
+   "claim": "Shaped to resemble the sail of a dhow, a traditional Arabian sailing vessel; two wings spread in a V around a central 'mast'",
+   "source": "https://en.wikipedia.org/wiki/Burj_Al_Arab"
+  },
+  {
+   "claim": "Built on an artificial island of reclaimed land 280 m offshore from Jumeirah Beach, linked by a curving private bridge",
+   "source": "https://en.wikipedia.org/wiki/Burj_Al_Arab"
+  },
+  {
+   "claim": "Reclaiming the island took about 3 years; the building itself took less than 3 years (some sources say 2 years for the island)",
+   "source": "https://www.khaleejtimes.com/lifestyle/burj-al-arab-restoration-10-lesser-known-facts"
+  },
+  {
+   "claim": "Island edges armoured with precast hollow concrete 'shed' armour units over rock that dissipate wave energy; island designed against a 100-year storm",
+   "source": "https://www.aisc.org/globalassets/modern-steel/archives/2000/08/2000v08_uae_landmark.pdf"
+  },
+  {
+   "claim": "No bedrock: 230 concrete piles, 40 m long, held in place by the friction of the sand and silt along their length",
+   "source": "https://en.wikipedia.org/wiki/Burj_Al_Arab"
+  },
+  {
+   "claim": "Atrium between the wings is about 180 m tall (180.5 m, 285,000 m3), one of the tallest hotel atriums in the world",
+   "source": "https://www.designingbuildings.co.uk/wiki/Burj_al_Arab,_Dubai"
+  },
+  {
+   "claim": "Front of the atrium closed by a double-skin screen of 1 mm Teflon (PTFE) coated woven glass fibre fabric: diffuse white light by day, lit with colour-changing lights at night",
+   "source": "https://stylepark.com/en/hightex/ptfe-coated-glass-fabric-burj-al-arab"
+  },
+  {
+   "claim": "Al Muntaha restaurant sits about 200 m above the sea, supported by a cantilever extending 27 m from either side of the mast",
+   "source": "https://www.designingbuildings.co.uk/wiki/Burj_al_Arab,_Dubai"
+  },
+  {
+   "claim": "Helipad near the top (about 210 m); Roger Federer and Andre Agassi played an exhibition tennis match on it on 22 February 2005",
+   "source": "https://www.atptour.com/es/news/atp50-agassi-federer-heliport-court"
+  },
+  {
+   "claim": "Height 321 m; opened 1 December 1999; 202 two-storey suites",
+   "source": "https://www.skyscrapercenter.com/building/burj-al-arab/402"
+  },
+  {
+   "claim": "CTBUH 2013 vanity height study: about 39% of the height is non-occupiable spire (not spoken)",
+   "source": "https://www.dezeen.com/?p=353775"
+  }
+ ]
+}

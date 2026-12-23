@@ -13,11 +13,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   scene.fog.near = 300; scene.fog.far = 760;
 
   // ---------------- canyon ----------------
-  const ROCK = [0xb8734a, 0xa9653f, 0xc4855a, 0x9c5d3c, 0xbf7b52];
+  const ROCK = [0xc98a5c, 0x8f4f30, 0xd9a070, 0xa35a36, 0x7a4128, 0xbf7b52];
   const rockMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, transparent: true, opacity: 1 });
   const layerTop = y => -6 + 8 * Math.ceil((y + 6) / 8 - 1e-6);
   const faceZ = y => hw(layerTop(Math.max(-5.9, y)));
-  const rr = rng(36), rocks = [], chunks = [];
+  const rr = rng(36), rocks = [], chunks = [], rocksP = [], chunksP = [];
   for (let y0 = -6; y0 < RIM; y0 += 8) {
     const top = y0 + 8;
     for (let x = -768; x < 768; x += 24) {
@@ -29,18 +29,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         if (inSpill) zin = Math.max(zin, SPILL.zOut);
         const depth = top >= RIM ? 230 : 30;
         const c = top >= RIM ? 0xc99566 : ROCK[Math.floor(rr() * ROCK.length)];
-        rocks.push({ p: [x + 12, y0 + 4, s * (zin + depth / 2)], s: [24.2, 8, depth], c });
+        (s > 0 ? rocksP : rocks).push({ p: [x + 12, y0 + 4, s * (zin + depth / 2)], s: [24.2, 8, depth], c });
         // chunks on the ledge of the layer below (terrace texture)
         if (top < RIM && !inSpill) for (let q = 0; q < 2; q++) {
           const w = 2 + rr() * 4;
-          chunks.push({ p: [x + rr() * 24, top + w * 0.3, s * (zin - 2.5 - rr() * 2)], s: [w, w * 0.7, w * 0.8], r: rr() * 3, c: ROCK[Math.floor(rr() * ROCK.length)] });
+          (s > 0 ? chunksP : chunks).push({ p: [x + rr() * 24, top + w * 0.3, s * (zin - 2.5 - rr() * 2)], s: [w, w * 0.7, w * 0.8], r: rr() * 3, c: ROCK[Math.floor(rr() * ROCK.length)] });
         }
       }
     }
   }
-  const rockMesh = instBoxes(scene, rockMat, rocks);
-  const chunkMesh = instBoxes(scene, rockMat, chunks, false);
-  for (const s of [-1, 1]) kit.plane(scene, [3000, 1400], 0xd3a774, [0, RIM - 0.25, s * (125 + 700)]);
+  const rockMesh = instBoxes(scene, rockMat, rocks), rockMeshP = instBoxes(scene, rockMat, rocksP);
+  const chunkMesh = instBoxes(scene, rockMat, chunks, false), chunkMeshP = instBoxes(scene, rockMat, chunksP, false);
+  const azRoad = [];
+  const plateaus = [-1, 1].map(s => kit.plane(scene, [3000, 1400], 0xd3a774, [0, RIM - 0.25, s * (125 + 700)]));
+  kit.plane(scene, [1700, 420], 0xa8704a, [0, -0.3, 250]);                 // canyon floor under the Arizona wall (seen when it is cut away)
   kit.box(scene, [1700, 6, 90], 0x9c7a5a, [0, -6, 0]);                    // riverbed (top at y = 0)
 
   // water
@@ -48,7 +50,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const riverPlane = (x0, x1) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, 76), waterMat); m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, RW, 0); m.receiveShadow = true; scene.add(m); return m; };
   const riverUp = riverPlane(-850, -130), riverMid = riverPlane(-130, 130), riverDown = riverPlane(130, 850);
   // reservoir: strip whose downstream edge follows the dam's upstream face
-  const resMat = new THREE.MeshStandardMaterial({ color: 0x5aa3c6, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 1, side: THREE.DoubleSide });
+  const resMat = new THREE.MeshStandardMaterial({ color: 0x3f8ab4, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 1, side: THREE.DoubleSide });
   const NZ = 40, ZW = 89.5, resPos = new Float32Array((NZ + 1) * 2 * 3), resIdx = [];
   for (let i = 0; i < NZ; i++) { const a = i * 2; resIdx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
   const resGeo = new THREE.BufferGeometry(); resGeo.setAttribute('position', new THREE.BufferAttribute(resPos, 3)); resGeo.setIndex(resIdx);
@@ -71,7 +73,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   // ripples drifting on the reservoir
   const ripMat = kit.mat(0xe6f6ff, { roughness: 0.5 }), ripples = [];
-  for (let n = 0; n < 160; n++) { const m = kit.box(scene, [3 + rF() * 5, 0.12, 0.6 + rF() * 0.6], 0, [0, 0, 0], { material: ripMat }); m.castShadow = false; ripples.push({ m, x0: rF() * 420, z: (rF() - 0.5) * 170, v: 4 + rF() * 6 }); }
+  for (let n = 0; n < 320; n++) { const m = kit.box(scene, [3 + rF() * 6, 0.12, 0.7 + rF() * 0.8], 0, [0, 0, 0], { material: ripMat }); m.castShadow = false; ripples.push({ m, x0: rF() * 420, z: (rF() - 0.5) * 170, v: 4 + rF() * 6 }); }
   // rafts (hook) and debris
   const rafts = [];
   for (let n = 0; n < 6; n++) {
@@ -201,7 +203,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // rim roads with trucks hauling to the dam
   const rimTrucks = [];
   for (const s of [-1, 1]) {
-    kit.box(scene, [1000, 0.2, 8], 0x55524d, [0, RIM, s * 135]);
+    const road = kit.box(scene, [1000, 0.2, 8], 0x55524d, [0, RIM, s * 135]); if (s > 0) azRoad.push(road);
     for (let n = 0; n < 7; n++) { const c = kit.car(scene, [0, RIM + 0.2, 0], P.cars[(n + 2) % P.cars.length], 0); c.scale.setScalar(1.5); rimTrucks.push({ c, s, x0: n * 140, v: s * (12 + n % 3 * 3) }); }
   }
 
@@ -307,7 +309,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl45 = L('45 FT', [4, H + 12, 0], 14);
   const lbl660 = L('660 FT', [50, 16, 0], 14);
   const lblTun = L('4 TUNNELS · 56 FT', [0, 52, 0], 15);
-  const lblHS = L('HIGH SCALERS', [24, 102, faceZ(102) - 10], 3.4);
+  const lblHS = L('HIGH SCALERS', [28, 97, faceZ(97) - 12], 2.6);
   const lblTown = L('BOULDER CITY', [TC.x, RIM + 36, TC.z], 13);
   const lbl125 = L('125 YEARS TO COOL', [40, H + 24, 0], 12, { color: '#ffd09a' });
   const lbl215 = L('≈ 215 BLOCKS', [40, H + 28, 0], 13);
@@ -424,8 +426,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     lakeArrows.forEach((a, n) => { const on = t >= T0(6) && t < T0(7); a.visible = on; if (on) { a.userData.setK(prog(t, T0(6) + n * 0.08, 0.6, ease.out)); a.position.x = -34 + Math.sin(t * 6 + n) * 0.8; } });
 
     // diversion S8
-    const xr = t >= T0(8) && t < T0(9) ? prog(t, T0(8), 0.5) * (1 - prog(t, T1(8) - 0.15, 0.25)) : t >= T0(4) && t < T0(5) ? prog(t, T0(4), 0.4) * (1 - prog(t, T1(4) - 0.1, 0.2)) : 0;
-    rockMat.opacity = 1 - (t < T0(5) ? 0.9 : 0.72) * xr; rockMat.depthWrite = xr < 0.4; if (rockMat.transparent !== xr > 0) { rockMat.transparent = xr > 0; rockMat.needsUpdate = true; }
+    const xr = t >= T0(8) && t < T0(9) ? prog(t, T0(8), 0.5) * (1 - prog(t, T1(8) - 0.15, 0.25)) : 0;
+    const cut = t >= T0(4) && t < T0(5);
+    rockMeshP.visible = chunkMeshP.visible = plateaus[1].visible = !cut; spill.visible = !cut; azRoad.forEach(r => (r.visible = !cut)); rimTrucks.forEach(r => { if (r.s > 0) r.c.visible = !cut; });
+    rockMat.opacity = 1 - 0.72 * xr; rockMat.depthWrite = xr < 0.4; if (rockMat.transparent !== xr > 0) { rockMat.transparent = xr > 0; rockMat.needsUpdate = true; }
     const tunOn = t >= T0(8) && t < T0(9);
     tunnels.forEach((g, n) => { g.visible = tunOn; g.children.forEach(r => kit.growRod(r, tunOn ? prog(t, T0(8) + 0.4 + n * 0.25, 0.9, ease.out) : 0)); });
     flowBits.forEach(f => { f.m.visible = tunOn && t > T0(8) + 1.5; if (f.m.visible) { const u = (f.u0 + (t - T0(8)) * 0.35) % 1; f.m.position.copy(along(f.pts, u)); f.m.lookAt(along(f.pts, Math.min(1, u + 0.01))); f.m.rotateY(Math.PI / 2); } });
@@ -451,7 +455,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const top = V3(s.x, RIM + 0.3, faceZ(RIM - 1) - 0.4), bot = V3(x, y + 1.6, z);
       s.rope.position.copy(top); s.rope.quaternion.setFromUnitVectors(V3(0, 1, 0), bot.clone().sub(top).normalize()); s.rope.scale.y = top.distanceTo(bot);
     });
-    showLbl(lblHS, t, T0(11) + 0.3, T0(12));
+    showLbl(lblHS, t, T0(11) + 0.3, T0(11) + 1.9);
     crew.forEach((p, n) => { p.visible = t >= T0(9) && t < T0(17); const x0 = p.userData.x0 ?? (p.userData.x0 = p.position.x); p.position.x = -70 + ((x0 + 70 + t * (1.5 + (n % 4) * 0.4)) % 180); });
 
     // Boulder City S12
@@ -508,7 +512,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else if (t >= T0(19) + 0.4) {
       gusOn = true; const k = prog(t, T0(19) + 0.4, 1.6, ease.out), tp = towerPos[0];
       gus.position.set(tp[0] + lerp(-40, 0, k), H + 13 + lerp(30, 0, k), tp[1] + lerp(30, 0, k));
-      gus.rotation.y = -Math.PI / 2 + Math.sin(t * 2) * 0.25 * (k > 0.98); gus.userData.flap(t, k < 0.98);
+      gus.rotation.y = Math.PI + Math.sin(t * 2.5) * 0.35 * (k > 0.98); gus.userData.flap(t, k < 0.98);
     }
     gus.visible = gusOn;
     vis(bubWhich, t, T0(17) + 1.8, T0(17) + 4.0); if (bubWhich.visible) pop(bubWhich, t, T0(17) + 1.8);
@@ -522,24 +526,24 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- camera ----------------
   const dir = new Director(camera, { push: 0.2, drift: 0.3 });
-  dir.add({ t0: 0, from: { pos: [-440, 7, -21], look: [-380, 6, -12] }, to: { pos: [-140, 15, 6], look: [0, 64, 0] }, ease: ease.linear, push: 0, drift: 0 })         // S0 hook: skim the river past the wall, tilt up to the ghost dam
+  dir.add({ t0: 0, from: { pos: [-470, 6, -23], look: [-400, 6, -14] }, to: { pos: [-140, 15, 6], look: [0, 64, 0] }, ease: ease.linear, push: 0, drift: 0 })         // S0 hook: skim the river past the wall, tilt up to the ghost dam
     .add({ t0: T0(1), from: { pos: [250, 185, 110], look: [-20, 40, 0] }, to: { pos: [170, 150, -70], look: [-25, 45, 0] } })                                           // S1 wall rises
-    .add({ t0: T0(2), from: { pos: [-70, 90, -68], look: [0, 82, 0] }, to: { pos: [-95, 88, 45], look: [-6, 45, 0] } })                                                 // S2-3 cracks, pressure
-    .add({ t0: T0(4), from: { pos: [170, 48, 250], look: [50, 56, 0] }, to: { pos: [-30, 92, 225], look: [40, 58, 0] } })                                               // S4 wedge (x-ray side view)
+    .add({ t0: T0(2), from: { pos: [-50, 92, -72], look: [0, 82, 0] }, to: { pos: [-90, 88, 62], look: [-6, 45, 0] } })                                                 // S2-3 cracks, pressure
+    .add({ t0: T0(4), from: { pos: [-30, 116, 150], look: [10, 98, 0] }, to: { pos: [120, 38, 165], look: [60, 22, 0] }, ease: ease.linear, drift: 0.3, push: 0.1 })                                               // S4 wedge (x-ray side view)
     .add({ t0: T0(5), orbit: { center: [20, 0, 0], radius: 90, radius2: 45, height: 250, height2: 215, a0: 2.5, a1: 0.7, lookY: 45 }, push: 0 })                       // S5-6 arch (top-down)
     .add({ t0: T0(7), from: { pos: [-120, 9, -18], look: [0, 6, 4] }, to: { pos: [70, 15, 12], look: [200, 7, 0] }, push: 0, drift: 0.2 })                              // S7 river rushing
-    .add({ t0: T0(8), orbit: { center: [0, 0, 0], radius: 210, radius2: 130, height: 250, height2: 200, a0: 1.0, a1: 0.1, lookY: 5 }, push: 0 })                         // S8 tunnels (x-ray)
-    .add({ t0: T0(9), from: { pos: [-45, 64, 22], look: [-15, 74, 66] }, to: { pos: [55, 74, 32], look: [65, 80, 70] } })                                               // S9-10 loose rock
+    .add({ t0: T0(8), orbit: { center: [0, 0, 0], radius: 210, radius2: 130, height: 250, height2: 195, a0: 1.3, a1: -0.2, lookY: 5 }, push: 0 })                         // S8 tunnels (x-ray)
+    .add({ t0: T0(9), from: { pos: [-70, 64, 24], look: [-40, 74, 66] }, to: { pos: [70, 74, 32], look: [80, 80, 70] } })                                               // S9-10 loose rock
     .add({ t0: T0(11), from: { pos: [60, 96, 62], look: [40, 94, 86] }, to: { pos: [5, 101, 68], look: [15, 93, 87] } })                                                // S11 high scalers
     .add({ t0: T0(12), orbit: { center: [TC.x, RIM, TC.z], radius: 120, radius2: 75, height: 72, height2: 38, a0: 0.8, a1: -0.6, lookY: 0 }, push: 0 })                 // S12 Boulder City
     .add({ t0: T0(13), from: { pos: [240, 78, 50], look: [38, 52, 0] }, to: { pos: [130, 62, -45], look: [38, 60, 0] } })                                               // S13-14 hot monolith
     .add({ t0: T0(15), orbit: { center: [30, 0, 0], radius: 190, radius2: 150, height: 116, height2: 92, a0: 1.0, a1: 2.0, lookY: 48 }, push: 0 })                     // S15 blocks
     .add({ t0: T0(16), from: { pos: [175, 95, -70], look: [34, 56, 0] }, to: { pos: [120, 70, 45], look: [32, 54, 0] } })                                              // S16 pipes (x-ray)
-    .add({ t0: T0(17), orbit: { center: [-185, 101.5, 0], radius: 17, radius2: 13, height: 4.5, height2: 3.2, a0: -1.97, a1: -1.17, lookY: 2.5 }, push: 0, drift: 0 })  // S17 Gus + clocks
+    .add({ t0: T0(17), orbit: { center: [-185, 101.5, 0], radius: 17, radius2: 12, height: 3.6, height2: 2.6, a0: -2.25, a1: -0.95, lookY: 2.6 }, push: 0, drift: 0 })  // S17 Gus + clocks
     .add({ t0: T0(18), from: { pos: [8, 152, -98], look: [-80, 80, -104] }, to: { pos: [-62, 142, -96], look: [-150, 78, -104] } })                                    // S18 spillways
     .add({ t0: T0(19), from: { pos: [395, 66, 2], look: [0, 78, 0] }, to: { pos: [175, 128, 42], look: [0, 96, 0] }, ease: ease.inOut, push: 0, drift: 0.3 })           // S19 reveal
-    .add({ t0: T0(20), orbit: { center: [towerPos[0][0], H + 12, towerPos[0][1]], radius: 30, radius2: 16, height: 6, height2: 11, a0: -0.4, a1: -2.6, lookY: 3 }, push: 0 }); // S20 Gus on the tower
-  dir.punch([T0(2), T0(5), T0(10), T0(13), w726, w45k, w660, w56, w125, w215, w582, w200, T0(17) + 1.8, T0(19) + 0.6].filter(x => x != null).map(t => ({ t, amount: 6 })));
+    .add({ t0: T0(20), orbit: { center: [towerPos[0][0], H + 12, towerPos[0][1]], radius: 20, radius2: 12, height: 3, height2: 7, a0: -2.4, a1: -0.75, lookY: 2.5 }, push: 0 }); // S20 Gus on the tower
+  dir.punch([0.35, 1.7, T0(2), T0(5), T0(10), T0(13), w726, w45k, w660, w56, w125, w215, w582, w200, T0(17) + 1.8, T0(19) + 0.6, T0(20) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));

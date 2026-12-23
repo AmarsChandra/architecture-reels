@@ -1,0 +1,70 @@
+{
+ "building": "Hagia Sophia",
+ "city": "Istanbul (Constantinople)",
+ "architect": "Anthemius of Tralles and Isidore of Miletus (dome rebuilt by Isidore the Younger)",
+ "year": 537,
+ "facts": [
+  {
+   "claim": "Commissioned by Emperor Justinian I; built 532-537 AD (begun 23 Feb 532, dedicated 27 Dec 537), i.e. in under six years",
+   "source": "https://www.worldhistory.org/Hagia_Sophia/"
+  },
+  {
+   "claim": "Held the title of the world's largest cathedral for nearly a thousand years, until Seville Cathedral was completed in 1520",
+   "source": "https://en.wikipedia.org/wiki/Hagia_Sophia"
+  },
+  {
+   "claim": "Problem: setting a circular dome on a square base. Solution: four massive piers, four arches between them, and the gaps filled with curved triangular pendentives that form the dome's circular base",
+   "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/hagia_sophia.html"
+  },
+  {
+   "claim": "Central dome about 31 m (102 ft) in diameter; crown about 55 m (180 ft) above the floor",
+   "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/hagia_sophia.html"
+  },
+  {
+   "claim": "Problem: the dome's outward thrust. Solution: two semi-domes brace it to the east and west; massive buttresses/arches carry it north and south",
+   "source": "https://www.worldhistory.org/Hagia_Sophia/"
+  },
+  {
+   "claim": "Forty windows set at the dome's base make the dome appear to float over the church",
+   "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/hagia_sophia.html"
+  },
+  {
+   "claim": "Procopius wrote that the dome seemed not founded on masonry but suspended from heaven by a golden chain",
+   "source": "https://smarthistory.org/hagia-sophia-istanbul/"
+  },
+  {
+   "claim": "The dome has 40 ribs between the windows",
+   "source": "https://projects.mcah.columbia.edu/medieval-architecture/htm/or/ma_or_discuss_hs_dome.htm"
+  },
+  {
+   "claim": "After earthquakes in 553 and 557 the first dome collapsed on 7 May 558",
+   "source": "https://projects.mcah.columbia.edu/medieval-architecture/htm/or/ma_or_gloss_collapse.htm"
+  },
+  {
+   "claim": "Derived: 558 - 537 = 21 years, i.e. about 20 years after completion",
+   "source": "derived from the 537 completion and 558 collapse dates above",
+   "derived": true
+  },
+  {
+   "claim": "Isidore the Younger rebuilt the dome with a higher crown (steeper profile) to reduce its lateral thrust; finished 562 (sources disagree on how much higher, so no number is spoken)",
+   "source": "https://en.wikipedia.org/wiki/Isidore_the_Younger"
+  },
+  {
+   "claim": "Masons used very thick mortar joints, sometimes thicker than the bricks; the strong mortar makes the masonry behave more like reinforced concrete and the light, flexible structure helps it withstand shaking",
+   "source": "https://doi.org/10.1038/443390a"
+  },
+  {
+   "claim": "After the Ottoman conquest of 1453 it became an imperial mosque, and four large minarets were added",
+   "source": "https://www.worldhistory.org/Hagia_Sophia/"
+  },
+  {
+   "claim": "Mimar Sinan later added large buttresses to ease the dome's outward thrust",
+   "source": "https://www.trtworld.com/article/12871143"
+  },
+  {
+   "claim": "Derived: 2026 - 537 = 1489 years, i.e. almost 1500 years",
+   "source": "derived from the 537 completion date",
+   "derived": true
+  }
+ ]
+}
