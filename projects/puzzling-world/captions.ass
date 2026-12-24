@@ -1,0 +1,113 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.07,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In New Zealand
+Dialogue: 0,0:00:01.10,0:00:01.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A man who
+Dialogue: 0,0:00:01.54,0:00:02.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Loves puzzles wants
+Dialogue: 0,0:00:02.42,0:00:03.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A building that
+Dialogue: 0,0:00:03.06,0:00:03.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Makes your brain
+Dialogue: 0,0:00:03.70,0:00:04.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hurt
+Dialogue: 0,0:00:04.22,0:00:04.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:04.60,0:00:05.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:05.30,0:00:05.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A normal tower
+Dialogue: 0,0:00:05.98,0:00:06.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a clock
+Dialogue: 0,0:00:06.46,0:00:06.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On top
+Dialogue: 0,0:00:06.98,0:00:08.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Standing nice and
+Dialogue: 0,0:00:08.00,0:00:08.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Straight
+Dialogue: 0,0:00:08.52,0:00:09.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.42,0:00:10.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A straight tower
+Dialogue: 0,0:00:10.06,0:00:10.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is the least
+Dialogue: 0,0:00:10.62,0:00:11.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Puzzling thing in
+Dialogue: 0,0:00:11.42,0:00:11.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The world
+Dialogue: 0,0:00:11.80,0:00:12.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And tourists just
+Dialogue: 0,0:00:12.88,0:00:13.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walk past
+Dialogue: 0,0:00:13.78,0:00:14.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you tip
+Dialogue: 0,0:00:14.08,0:00:14.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It over
+Dialogue: 0,0:00:14.86,0:00:15.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole tower
+Dialogue: 0,0:00:15.52,0:00:16.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Leans at 53
+Dialogue: 0,0:00:16.50,0:00:17.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Degrees
+Dialogue: 0,0:00:17.26,0:00:17.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Balanced on a
+Dialogue: 0,0:00:17.90,0:00:18.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Single corner
+Dialogue: 0,0:00:18.68,0:00:19.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That is way
+Dialogue: 0,0:00:19.08,0:00:19.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}More than the
+Dialogue: 0,0:00:19.60,0:00:20.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Famous tower in
+Dialogue: 0,0:00:20.44,0:00:21.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pisa
+Dialogue: 0,0:00:21.14,0:00:22.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Which leans only
+Dialogue: 0,0:00:22.04,0:00:23.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 4 degrees
+Dialogue: 0,0:00:23.36,0:00:24.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:24.18,0:00:25.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A tower standing
+Dialogue: 0,0:00:25.04,0:00:25.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On one corner
+Dialogue: 0,0:00:25.86,0:00:26.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Looks like it
+Dialogue: 0,0:00:26.36,0:00:26.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wants to fall
+Dialogue: 0,0:00:26.88,0:00:27.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Flat on its
+Dialogue: 0,0:00:27.50,0:00:27.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Face
+Dialogue: 0,0:00:27.78,0:00:28.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So it is
+Dialogue: 0,0:00:28.38,0:00:29.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Designed to lean
+Dialogue: 0,0:00:29.08,0:00:29.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From day one
+Dialogue: 0,0:00:29.84,0:00:30.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With its weight
+Dialogue: 0,0:00:30.64,0:00:31.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Balanced so it
+Dialogue: 0,0:00:31.44,0:00:32.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Never tips over
+Dialogue: 0,0:00:32.50,0:00:32.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the clock
+Dialogue: 0,0:00:32.86,0:00:33.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On top was
+Dialogue: 0,0:00:33.52,0:00:34.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Started at the
+Dialogue: 0,0:00:34.08,0:00:34.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Millennium
+Dialogue: 0,0:00:34.40,0:00:35.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And it ticks
+Dialogue: 0,0:00:35.30,0:00:36.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Backwards
+Dialogue: 0,0:00:36.14,0:00:36.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Next door
+Dialogue: 0,0:00:36.76,0:00:37.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Tilted House
+Dialogue: 0,0:00:37.38,0:00:37.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is built on
+Dialogue: 0,0:00:37.94,0:00:38.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A 15 degree
+Dialogue: 0,0:00:38.56,0:00:39.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slope
+Dialogue: 0,0:00:39.22,0:00:40.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But everything inside
+Dialogue: 0,0:00:40.48,0:00:41.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stands upright
+Dialogue: 0,0:00:41.46,0:00:42.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your eyes say
+Dialogue: 0,0:00:42.08,0:00:42.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The floor is
+Dialogue: 0,0:00:42.60,0:00:42.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Flat
+Dialogue: 0,0:00:42.94,0:00:43.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So your body
+Dialogue: 0,0:00:43.66,0:00:43.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Leans
+Dialogue: 0,0:00:43.98,0:00:45.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And water seems
+Dialogue: 0,0:00:45.06,0:00:46.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To run uphill
+Dialogue: 0,0:00:46.02,0:00:46.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But your balance
+Dialogue: 0,0:00:46.64,0:00:47.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Goes haywire in
+Dialogue: 0,0:00:47.52,0:00:47.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}There
+Dialogue: 0,0:00:47.78,0:00:48.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And visitors stagger
+Dialogue: 0,0:00:48.94,0:00:49.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around like they
+Dialogue: 0,0:00:49.70,0:00:50.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Are on a
+Dialogue: 0,0:00:50.12,0:00:50.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ship
+Dialogue: 0,0:00:50.44,0:00:51.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It all began
+Dialogue: 0,0:00:51.14,0:00:52.71,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1973
+Dialogue: 0,0:00:52.80,0:00:53.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a wooden
+Dialogue: 0,0:00:53.40,0:00:54.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Maze built in
+Dialogue: 0,0:00:54.26,0:00:54.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just six weeks
+Dialogue: 0,0:00:54.94,0:00:55.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:55.72,0:00:56.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:56.40,0:00:56.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus tries to
+Dialogue: 0,0:00:56.92,0:00:57.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Land on the
+Dialogue: 0,0:00:57.44,0:00:58.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tower
+Dialogue: 0,0:00:58.14,0:00:59.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slides right down
+Dialogue: 0,0:00:59.04,0:00:59.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The slope
+Dialogue: 0,0:00:59.48,0:01:00.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And gets lost
+Dialogue: 0,0:01:00.42,0:01:01.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the maze
+Dialogue: 0,0:01:01.34,0:01:01.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:01.74,0:01:02.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:02.30,0:01:02.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The tower glows
+Dialogue: 0,0:01:02.92,0:01:03.85,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At sunset
+Dialogue: 0,0:01:03.92,0:01:04.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still leaning
+Dialogue: 0,0:01:04.50,0:01:05.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still not falling
+Dialogue: 0,0:01:05.46,0:01:05.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:05.78,0:01:06.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:06.44,0:01:07.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:07.06,0:01:08.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Puzzling World
+Dialogue: 0,0:01:08.10,0:01:09.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In New Zealand
+Dialogue: 0,0:01:09.16,0:01:09.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:09.22,0:01:09.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:09.96,0:01:10.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

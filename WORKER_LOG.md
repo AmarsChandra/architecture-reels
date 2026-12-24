@@ -23,3 +23,4 @@
 - watts-towers | 85.7s | QA PASS (motion 6.91) | none
 - ryugyong-hotel | 70.3s | QA PASS (motion 4.63) | lobby night shot is intentionally dark
 - tianzi-hotel | 73.6s | QA PASS (motion 4.81) | none
+- puzzling-world | 71.6s | QA PASS (motion 4.18) | none major; small building nameplate labels
