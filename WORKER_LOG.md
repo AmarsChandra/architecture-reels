@@ -40,3 +40,4 @@
 - rietveld-schroder-house | 71.9s | QA PASS (motion 4.03) | motion 4.03 just above bar; APPROVED stamp overlaps sign top
 - oslo-opera-house | 72.7s | QA PASS (motion 4.05) | motion 4.05 near bar; fireworks small; chandelier shot fills frame
 - tokyo-skytree | 69.6s | QA PASS (motion 4.48) | lattice is a wireframe texture; night sky has no stars
+- unisphere | 69.7s | QA PASS (motion 7.04) | continents are blocky lat-lon patches
