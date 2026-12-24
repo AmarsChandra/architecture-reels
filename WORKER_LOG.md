@@ -36,3 +36,4 @@
 - guggenheim-new-york: 76.6 s, QA PASS (motion 12.45, hook 15.43, clipped 1 s); known: dome close-up near 42 s is mostly white sky
 - casa-mila: 69.1 s, QA PASS (motion 6.21, hook 10.36, clipped 0 s); stylised wavy facade, iron balconies as scribbles
 - atlantis-condominium: 70.0 s, QA PASS (motion 5.48, hook 7.62, clipped 1 s); GIANT WALL label briefly overlaps caption at ~36 s
+- cathedral-of-brasilia: 75.1 s, QA PASS (motion 5.22, hook 5.67, clipped 1 s); stylised Peretti glass
