@@ -51,7 +51,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     spires.push(g);
   }
   { const g = new THREE.Group(); g.position.set(-150, 0, -520); scene.add(g); kit.box(g, [60, 30, 40], 0xe8e2d4, [0, 0, 0]); const d = new THREE.Mesh(new THREE.SphereGeometry(16, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), kit.mat(0xb8c0c2)); d.position.y = 38; g.add(d); kit.box(g, [24, 8, 24], 0xe8e2d4, [0, 30, 0]); }
-  const sadBub = kit.bubble(scene, 'Who stole our sun?', [-10, 125, -440], 16); sadBub.visible = false;
+  const sadBub = kit.bubble(scene, 'Who stole our sun?', [-10, 150, -440], 6); sadBub.visible = false; sadBub.traverse(o => { if (o.material) o.material.depthTest = false; }); sadBub.renderOrder = 12;
   // railway + station
   const TZ = [55, 63, 71, 79, 87];
   TZ.forEach(z => { kit.box(scene, [2000, 0.25, 4], 0x6b625a, [0, 0, z]); for (const d of [-0.75, 0.75]) kit.box(scene, [2000, 0.2, 0.15], 0xb0b4b8, [0, 0.25, z + d]); });
@@ -228,7 +228,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     show(lbl95, t, at(/^95|ninety/, T0(1)) ?? T0(1) + 2, T0(2));
 
     // S3 shadow + sad faces
-    show(sadBub, t, T0(3) + 1.2, T0(4));
+    show(sadBub, t, T0(3) + 1.2, T0(4) - 0.6);
     // S4 shimmer
     facMat.emissive.setHex(0xffffff);
     let fE = t >= T0(4) && t < T0(5) ? 0.04 + 0.04 * Math.sin((t - T0(4)) * 14) : 0;
