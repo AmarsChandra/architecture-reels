@@ -1,0 +1,95 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.01,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Taipei
+Dialogue: 0,0:00:01.02,0:00:01.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A developer wants
+Dialogue: 0,0:00:01.68,0:00:02.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Luxury flats in
+Dialogue: 0,0:00:02.76,0:00:03.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One of the
+Dialogue: 0,0:00:03.08,0:00:03.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Most crowded
+Dialogue: 0,0:00:03.90,0:00:04.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Polluted corners of
+Dialogue: 0,0:00:04.82,0:00:05.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The city
+Dialogue: 0,0:00:05.42,0:00:06.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The normal move
+Dialogue: 0,0:00:06.00,0:00:06.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is a straight
+Dialogue: 0,0:00:06.60,0:00:07.75,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glass tower
+Dialogue: 0,0:00:07.76,0:00:08.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every floor stacked
+Dialogue: 0,0:00:08.64,0:00:09.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Exactly on top
+Dialogue: 0,0:00:09.64,0:00:10.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the last
+Dialogue: 0,0:00:10.12,0:00:10.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One
+Dialogue: 0,0:00:10.52,0:00:11.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:11.18,0:00:12.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A straight tower
+Dialogue: 0,0:00:12.06,0:00:13.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Means every balcony
+Dialogue: 0,0:00:13.20,0:00:14.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sits right in
+Dialogue: 0,0:00:14.00,0:00:14.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The shade of
+Dialogue: 0,0:00:14.50,0:00:14.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The one above
+Dialogue: 0,0:00:14.96,0:00:15.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It
+Dialogue: 0,0:00:15.24,0:00:15.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the air
+Dialogue: 0,0:00:15.58,0:00:16.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down here is
+Dialogue: 0,0:00:16.22,0:00:16.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thick with traffic
+Dialogue: 0,0:00:16.98,0:00:17.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fumes
+Dialogue: 0,0:00:17.62,0:00:18.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the trick
+Dialogue: 0,0:00:18.60,0:00:19.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Vincent Callebaut
+Dialogue: 0,0:00:19.14,0:00:19.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Twists the whole
+Dialogue: 0,0:00:19.94,0:00:20.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tower like a
+Dialogue: 0,0:00:20.50,0:00:21.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Strand of DNA
+Dialogue: 0,0:00:21.62,0:00:22.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each floor turns
+Dialogue: 0,0:00:22.38,0:00:24.09,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}4.5 degrees
+Dialogue: 0,0:00:24.10,0:00:24.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Until the top
+Dialogue: 0,0:00:24.70,0:00:25.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Has spun a
+Dialogue: 0,0:00:25.28,0:00:26.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Full 90 degrees
+Dialogue: 0,0:00:26.58,0:00:27.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now every balcony
+Dialogue: 0,0:00:27.46,0:00:28.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pokes out past
+Dialogue: 0,0:00:28.18,0:00:28.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The one above
+Dialogue: 0,0:00:28.74,0:00:29.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It
+Dialogue: 0,0:00:29.00,0:00:29.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into the sun
+Dialogue: 0,0:00:29.82,0:00:30.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the rain
+Dialogue: 0,0:00:30.76,0:00:31.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:31.12,0:00:31.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:31.74,0:00:32.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}He fills those
+Dialogue: 0,0:00:32.24,0:00:33.73,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Balconies with plants
+Dialogue: 0,0:00:33.78,0:00:35.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 23,000 of
+Dialogue: 0,0:00:35.00,0:00:35.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Them
+Dialogue: 0,0:00:35.38,0:00:35.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:35.82,0:00:36.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trees are heavy
+Dialogue: 0,0:00:36.62,0:00:37.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And they need
+Dialogue: 0,0:00:37.38,0:00:38.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water up in
+Dialogue: 0,0:00:38.02,0:00:38.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sky
+Dialogue: 0,0:00:38.64,0:00:39.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So every balcony
+Dialogue: 0,0:00:39.34,0:00:39.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is built as
+Dialogue: 0,0:00:39.92,0:00:40.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A deep planter
+Dialogue: 0,0:00:40.60,0:00:40.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Box
+Dialogue: 0,0:00:40.90,0:00:42.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Carrying soil
+Dialogue: 0,0:00:42.26,0:00:43.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Roots and all
+Dialogue: 0,0:00:43.08,0:00:43.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But what about
+Dialogue: 0,0:00:43.52,0:00:44.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The smog?
+Dialogue: 0,0:00:44.24,0:00:44.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}All that green
+Dialogue: 0,0:00:44.90,0:00:45.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is estimated to
+Dialogue: 0,0:00:45.96,0:00:46.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Soak up around
+Dialogue: 0,0:00:46.64,0:00:48.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}130 tons of
+Dialogue: 0,0:00:48.26,0:00:49.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Carbon dioxide every
+Dialogue: 0,0:00:49.52,0:00:50.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Year
+Dialogue: 0,0:00:50.04,0:00:50.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grand finale
+Dialogue: 0,0:00:50.82,0:00:52.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}21 floors
+Dialogue: 0,0:00:52.12,0:00:52.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Spun into a
+Dialogue: 0,0:00:52.82,0:00:53.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Vertical forest
+Dialogue: 0,0:00:53.64,0:00:54.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right next door
+Dialogue: 0,0:00:54.76,0:00:55.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To the city's
+Dialogue: 0,0:00:55.34,0:00:56.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tallest skyscraper
+Dialogue: 0,0:00:56.58,0:00:57.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus finally found
+Dialogue: 0,0:00:57.36,0:00:58.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A skyscraper with
+Dialogue: 0,0:00:58.26,0:00:58.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A decent tree
+Dialogue: 0,0:00:58.94,0:00:59.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To sleep in
+Dialogue: 0,0:00:59.92,0:01:00.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Way up above
+Dialogue: 0,0:01:00.54,0:01:01.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The traffic
+Dialogue: 0,0:01:01.20,0:01:01.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That is the
+Dialogue: 0,0:01:01.56,0:01:02.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Agora Garden Tower
+Dialogue: 0,0:01:02.96,0:01:03.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The twisted forest
+Dialogue: 0,0:01:03.72,0:01:04.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of Taipei

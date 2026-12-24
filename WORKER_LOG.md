@@ -51,3 +51,4 @@
 - big-chicken: 65.8 s, QA PASS (motion 4.31, hook 4.05, clipped 0 s). Known issues: ROLLING EYES and MOVING BEAK labels overlap in one frame; the plane in the pilots shot is small and reads poorly; hook motion is just over the bar.
 - hemeroscopium-house: 76.5 s, QA PASS (motion 4.75, hook 6.47, clipped 0 s). Known issues: Gus is mostly hidden behind the granite block in his shot; beam number labels 1-7 bunch together; stack is a stylised spiral, not the exact real arrangement.
 - corporativo-calakmul: 73.4 s, QA PASS (motion 5.61, hook 6.19, clipped 1 s); render #2 sequenced WHITE CUBE/ROUND HOLE, stacked EARTH/SKY and pulled the glass-box cameras back. Known issues: EARTH label sits just above frame in one shot; drum close-ups are busy.
+- agora-garden-tower: 65.4 s, QA PASS (motion 7.16, hook 7.72, clipped 0 s). Known issues: outro title drifts above frame at the very end (subtitle stays); 90° and 4.5° PER FLOOR labels sit close; Gus close-up is mostly planters.
