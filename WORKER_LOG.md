@@ -21,3 +21,4 @@
 - teapot-dome-service-station | 69.4s | QA PASS (motion 5.24) | foreground tree partly covers two orbit frames
 - nautilus-house | 67.9s | QA PASS (motion 5.02) | none
 - watts-towers | 85.7s | QA PASS (motion 6.91) | none
+- ryugyong-hotel | 70.3s | QA PASS (motion 4.63) | lobby night shot is intentionally dark
