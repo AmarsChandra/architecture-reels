@@ -1,0 +1,117 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your city wants
+Dialogue: 0,0:00:00.58,0:00:01.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A library
+Dialogue: 0,0:00:01.46,0:00:02.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A gallery and
+Dialogue: 0,0:00:02.20,0:00:02.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A film center
+Dialogue: 0,0:00:02.80,0:00:03.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In one glass
+Dialogue: 0,0:00:03.54,0:00:03.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Box
+Dialogue: 0,0:00:03.96,0:00:05.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In earthquake country
+Dialogue: 0,0:00:05.50,0:00:05.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.90,0:00:06.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.60,0:00:07.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A 50 meter
+Dialogue: 0,0:00:07.24,0:00:08.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Square block with
+Dialogue: 0,0:00:08.12,0:00:08.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A forest of
+Dialogue: 0,0:00:08.78,0:00:09.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Columns
+Dialogue: 0,0:00:09.58,0:00:10.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.44,0:00:11.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every floor is
+Dialogue: 0,0:00:11.18,0:00:11.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A maze of
+Dialogue: 0,0:00:11.72,0:00:12.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Columns
+Dialogue: 0,0:00:12.54,0:00:13.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And every room
+Dialogue: 0,0:00:13.20,0:00:13.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is stuck doing
+Dialogue: 0,0:00:13.86,0:00:15.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One job forever
+Dialogue: 0,0:00:15.08,0:00:15.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:15.98,0:00:16.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You throw the
+Dialogue: 0,0:00:16.32,0:00:17.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Columns away and
+Dialogue: 0,0:00:17.20,0:00:18.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grow 13 hollow
+Dialogue: 0,0:00:18.14,0:00:19.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tubes instead
+Dialogue: 0,0:00:19.34,0:00:20.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like seaweed swaying
+Dialogue: 0,0:00:20.52,0:00:21.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In water
+Dialogue: 0,0:00:21.10,0:00:21.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each tube is
+Dialogue: 0,0:00:21.68,0:00:22.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A woven net
+Dialogue: 0,0:00:22.26,0:00:23.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of steel pipes
+Dialogue: 0,0:00:23.32,0:00:24.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Skinny here and
+Dialogue: 0,0:00:24.02,0:00:24.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fat there
+Dialogue: 0,0:00:24.70,0:00:25.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:25.44,0:00:26.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The floors now
+Dialogue: 0,0:00:26.16,0:00:26.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cross big gaps
+Dialogue: 0,0:00:26.98,0:00:27.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Between tubes
+Dialogue: 0,0:00:27.94,0:00:28.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With no beams
+Dialogue: 0,0:00:28.72,0:00:29.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Underneath
+Dialogue: 0,0:00:29.14,0:00:30.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:30.30,0:00:30.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You build every
+Dialogue: 0,0:00:30.86,0:00:31.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Floor as a
+Dialogue: 0,0:00:31.60,0:00:33.21,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steel honeycomb sandwich
+Dialogue: 0,0:00:33.28,0:00:34.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just 40 centimeters
+Dialogue: 0,0:00:34.16,0:00:34.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thick
+Dialogue: 0,0:00:34.94,0:00:35.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Filled with lightweight
+Dialogue: 0,0:00:35.82,0:00:36.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Concrete
+Dialogue: 0,0:00:36.64,0:00:37.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:37.04,0:00:37.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:37.60,0:00:38.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The tubes aren't
+Dialogue: 0,0:00:38.14,0:00:39.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just structure
+Dialogue: 0,0:00:39.14,0:00:40.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They carry elevators
+Dialogue: 0,0:00:40.48,0:00:41.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stairs
+Dialogue: 0,0:00:41.10,0:00:41.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cables
+Dialogue: 0,0:00:41.50,0:00:42.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And daylight from
+Dialogue: 0,0:00:42.08,0:00:42.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The roof
+Dialogue: 0,0:00:42.78,0:00:43.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:00:43.30,0:00:44.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Builds a cozy
+Dialogue: 0,0:00:44.12,0:00:44.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nest on top
+Dialogue: 0,0:00:44.80,0:00:45.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of an elevator
+Dialogue: 0,0:00:45.78,0:00:46.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And immediately goes
+Dialogue: 0,0:00:46.72,0:00:47.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For a ride
+Dialogue: 0,0:00:47.48,0:00:47.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But this is
+Dialogue: 0,0:00:47.90,0:00:48.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Japan
+Dialogue: 0,0:00:48.58,0:00:49.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Japan shakes
+Dialogue: 0,0:00:49.58,0:00:50.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the four
+Dialogue: 0,0:00:50.02,0:00:50.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Corner tubes become
+Dialogue: 0,0:00:50.98,0:00:52.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stiff braced towers
+Dialogue: 0,0:00:52.02,0:00:53.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That fight sideways
+Dialogue: 0,0:00:53.08,0:00:53.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shaking
+Dialogue: 0,0:00:53.86,0:00:54.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}While the other
+Dialogue: 0,0:00:54.40,0:00:55.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nine just hold
+Dialogue: 0,0:00:55.20,0:00:55.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Floors
+Dialogue: 0,0:00:55.94,0:00:56.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the basement
+Dialogue: 0,0:00:56.40,0:00:57.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is cut loose
+Dialogue: 0,0:00:57.14,0:00:57.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From the tower
+Dialogue: 0,0:00:57.78,0:00:58.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Above
+Dialogue: 0,0:00:58.44,0:00:59.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the joint
+Dialogue: 0,0:00:59.10,0:00:59.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Between them can
+Dialogue: 0,0:00:59.80,0:01:00.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Soak up a
+Dialogue: 0,0:01:00.36,0:01:01.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Quake's energy
+Dialogue: 0,0:01:01.30,0:01:02.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 2011
+Dialogue: 0,0:01:02.38,0:01:03.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A huge earthquake
+Dialogue: 0,0:01:03.34,0:01:04.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rattled Sendai
+Dialogue: 0,0:01:04.60,0:01:05.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the tubes
+Dialogue: 0,0:01:05.10,0:01:05.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Flexed
+Dialogue: 0,0:01:05.68,0:01:06.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Held
+Dialogue: 0,0:01:06.10,0:01:06.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And kept it
+Dialogue: 0,0:01:06.52,0:01:07.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Standing
+Dialogue: 0,0:01:07.06,0:01:07.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:07.46,0:01:08.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:08.30,0:01:08.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You wrap the
+Dialogue: 0,0:01:08.82,0:01:09.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Avenue side in
+Dialogue: 0,0:01:09.64,0:01:10.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A double skin
+Dialogue: 0,0:01:10.26,0:01:11.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of glass
+Dialogue: 0,0:01:11.02,0:01:11.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the floors
+Dialogue: 0,0:01:11.74,0:01:12.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Float behind the
+Dialogue: 0,0:01:12.58,0:01:12.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trees
+Dialogue: 0,0:01:12.88,0:01:13.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:13.42,0:01:14.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:14.24,0:01:14.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.74,0:01:16.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Sendai Mediatheque
+Dialogue: 0,0:01:16.18,0:01:16.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Sendai
+Dialogue: 0,0:01:16.88,0:01:17.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:17.10,0:01:17.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.84,0:01:18.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

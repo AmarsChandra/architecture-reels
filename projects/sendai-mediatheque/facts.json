@@ -1,0 +1,64 @@
+{
+ "building": "Sendai Mediatheque",
+ "city": "Sendai",
+ "architect": "Toyo Ito & Associates (structure: Mutsuro Sasaki / Sasaki Structural Consultants)",
+ "year": 2001,
+ "facts": [
+  {
+   "claim": "Problem: the city brief combined a library, an art gallery, an audio-visual/film centre and civic facilities in one building. Solution: open, free-plan floors that can host different uses",
+   "source": "https://en.wikipedia.org/wiki/Sendai_Mediatheque ; https://www.archdaily.com/118627/ad-classics-sendai-mediatheque-toyo-ito"
+  },
+  {
+   "claim": "Ito won the city's open competition in March 1995 out of 235 proposals; construction December 1997 to August 2000; opened January 2001",
+   "source": "https://www.archdaily.com/118627/ad-classics-sendai-mediatheque-toyo-ito ; https://bdt.degruyter.com/?p=18929"
+  },
+  {
+   "claim": "Almost square plan, about 50 m on each side (50); glass skin on three sides",
+   "source": "https://structurae.net/en/literature/journal-article/sendai-mediatheque-japan ; https://bdt.degruyter.com/?p=18929"
+  },
+  {
+   "claim": "Sits flush on Jozenji-dori, a main avenue famous for its rows of zelkova trees",
+   "source": "https://www.archdaily.com/118627/ad-classics-sendai-mediatheque-toyo-ito"
+  },
+  {
+   "claim": "Problem: a conventional column grid fixes the plan. Solution: three elements only, tubes, plates and skin; 13 (13) tree-like hollow lattice tubes vertically penetrate the floor plates; Ito's competition image was seaweed swaying in water",
+   "source": "https://bdt.degruyter.com/?p=18929 ; https://www.acsa-arch.org/proceedings/Annual%20Meeting%20Proceedings/ACSA.AM.90/ACSA.AM.90.30.pdf ; https://www.moma.org/collection/works/1034"
+  },
+  {
+   "claim": "Tubes are lattices of thick-walled steel pipes (about 139.8-241.8 mm outside diameter); tube dimensions vary from floor to floor, giving each level its own character",
+   "source": "https://en.wikipedia.org/wiki/Sendai_Mediatheque ; https://www.scribd.com/doc/194287394/mediatheque-cok-iyi-kaynak"
+  },
+  {
+   "claim": "Seven floors above ground (and two basements)",
+   "source": "https://structurae.net/en/literature/journal-article/sendai-mediatheque-japan"
+  },
+  {
+   "claim": "Problem: plates must span between irregularly spaced tubes without beams. Solution: steel honeycomb sandwich slabs (steel plates with steel ribs between them) infilled with lightweight concrete, about 400 mm deep (40 cm, 40)",
+   "source": "https://www.archdaily.com/118627/ad-classics-sendai-mediatheque-toyo-ito ; https://en.wikipedia.org/wiki/Sendai_Mediatheque ; https://www.architecturalrecord.com/articles/6705-mutsuro-sasaki"
+  },
+  {
+   "claim": "Tubes also house vertical circulation (elevators, stairs), ducts and wiring, ventilation, and bring daylight down into the interior",
+   "source": "https://bdt.degruyter.com/?p=18929 ; https://www.archdaily.com/118627/ad-classics-sendai-mediatheque-toyo-ito"
+  },
+  {
+   "claim": "Problem: earthquakes. Solution: the 4 corner tubes are 3D braced lattices that carry gravity loads and resist horizontal seismic forces; the other 9 tubes carry gravity loads only",
+   "source": "https://bdt.degruyter.com/?p=18929 ; https://www.scribd.com/doc/194287394/mediatheque-cok-iyi-kaynak"
+  },
+  {
+   "claim": "Energy-absorbing mechanism in the basement: the underground structure is structurally disconnected from the upper tube structure",
+   "source": "https://umdb.um.u-tokyo.ac.jp/DPastExh/Publish_db/1997VA/english/virtual/01.html ; https://structurae.net/en/literature/journal-article/sendai-mediatheque-japan"
+  },
+  {
+   "claim": "The street (Jozenji-dori) facade is a double-glazed skin that is part of the climate-control system",
+   "source": "https://www.archdaily.com/118627/ad-classics-sendai-mediatheque-toyo-ito ; https://bdt.degruyter.com/?p=18929"
+  },
+  {
+   "claim": "In the March 2011 (2011) Tohoku earthquake the structure performed well with little structural damage; damage was mainly to suspended ceilings and secondary elements; by late May 2011 it was open except the top floor",
+   "source": "https://www.architecturalrecord.com/blogs/1-off-the-record/post/1889-update-on-ito-s-mediatheque-in-sendai ; https://www.architecturalrecord.com/blogs/1-off-the-record/post/1920-sendai-update ; https://en.wikipedia.org/wiki/Sendai_Mediatheque"
+  },
+  {
+   "claim": "Tube sections were prefabricated by Kawasaki Heavy Industries and welded by hand on site, with shipyard welders employed (not spoken: secondary source only)",
+   "source": "https://www.scribd.com/doc/194287394/mediatheque-cok-iyi-kaynak"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "building": "Olympic Stadium Montreal (Montreal Tower)",
+ "city": "Montreal",
+ "architect": "Roger Taillibert",
+ "year": 1976,
+ "facts": [
+  {"claim": "Stadium built for the 1976 Summer Olympics; it opened for the Games without its tower or roof finished", "source": "https://www.espn.com/mlb/s/2003/0422/1542317.html"},
+  {"claim": "Problem: an open bowl in a Montreal winter. Solution intended from the start: a retractable roof, opened and closed by cables hung from an adjacent tower, folding up like a giant umbrella", "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/olympic_stadium.html"},
+  {"claim": "The Montreal Tower leans at 45 degrees and is the tallest inclined tower in the world", "source": "https://www.guinnessworldrecords.com/world-records/tallest-manmade-leaning-tower"},
+  {"claim": "Tower height above ground 165 m", "source": "https://parcolympique.qc.ca/en/about-the-olympic-park/montreal-an-olympic-city/data-and-statistics/"},
+  {"claim": "Mass of the tower 166,000 t", "source": "https://parcolympique.qc.ca/en/about-the-olympic-park/montreal-an-olympic-city/data-and-statistics/"},
+  {"claim": "The tower is incorporated into the north base of the stadium", "source": "https://www.thecanadianencyclopedia.ca/en/article/montreal-olympic-stadium"},
+  {"claim": "Kevlar roof raised and lowered by 26 cables suspended from the tower", "source": "https://www.sbp.de/en/project/montreal-olympic-stadium-roof/"},
+  {"claim": "Problem: finishing the tower in concrete would have made it too heavy. Solution (1986): the upper part switched to steel; concrete up to about 92 m, steel above", "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/olympic_stadium.html ; https://parcolympique.qc.ca/en/the-olympic-park/montreal-ville-olympique/the-construction"},
+  {"claim": "Tower and observatory completed 1987", "source": "https://parcolympique.qc.ca/en/the-olympic-park/montreal-ville-olympique/the-construction"},
+  {"claim": "Problem: getting visitors up a leaning tower. Solution: a funicular on a 266 m rail along the back of the tower; a hydraulic system keeps the cabin horizontal during the two-minute ride", "source": "https://parcolympique.qc.ca/en/the-park/the-montreal-tower/ ; https://parcolympique.qc.ca/en/about-the-olympic-park/montreal-an-olympic-city/data-and-statistics/"},
+  {"claim": "Kevlar roof completed in 1987", "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/olympic_stadium.html"},
+  {"claim": "Derived: roof planned for the 1976 Games, completed 1987 = about 11 years late", "source": "derived from 1976 and 1987", "derived": true},
+  {"claim": "The Kevlar roof tore repeatedly (including tornado damage in 1991) and was removed in 1998, replaced by a fixed roof", "source": "https://www.espn.com/mlb/s/2003/0422/1542317.html ; https://www.cbc.ca/1.4397761"},
+  {"claim": "Stadium debt finally paid off in November 2006, 30 years after the Games, largely via a tobacco tax; nickname 'the Big Owe'", "source": "https://www.cbc.ca/news/canada/montreal/quebec-s-big-owe-stadium-debt-is-over-1.602530"},
+  {"claim": "New 3,300-tonne steel roof lift began 16 November 2026 on six lifting towers; it will hang largely from the tower via new cables; project budget $870 million", "source": "https://www.ctvnews.ca/montreal/article/montreals-olympic-stadium-roof-repair-enters-next-phase/ ; https://globalnews.ca/news/10894997/new-roof-olympic-stadium-870-million"}
+ ]
+}

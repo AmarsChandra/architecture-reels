@@ -1,0 +1,70 @@
+{
+ "building": "Galaxy SOHO",
+ "city": "Beijing",
+ "architect": "Zaha Hadid Architects (Zaha Hadid, Patrik Schumacher) with BIAD",
+ "client": "SOHO China",
+ "year": 2012,
+ "facts": [
+  {
+   "claim": "Site at Chaoyangmen, on the East Second Ring Road in central Beijing; early name Chaoyangmen SOHO III",
+   "source": "https://www.designboom.com/architecture/zaha-hadid-galaxy-soho-chaoyangmen-soho-now-under-construction"
+  },
+  {
+   "claim": "Gross floor area 332,857 m2 (often rounded to about 330,000 m2) on a 46,965 m2 plot",
+   "source": "https://www.zaha-hadid.com/architecture/galaxy-soho/"
+  },
+  {
+   "claim": "About 330,000 m2 total floor area",
+   "source": "https://www.designbuild-network.com/projects/galaxy-soho-complex-beijing-china/"
+  },
+  {
+   "claim": "Derived: 332,857 / 46,965 = 7.1, so the floor area is about seven times the plot area",
+   "source": "derived from ZHA project data (GFA 332,857 m2, plot 46,965 m2)",
+   "derived": true
+  },
+  {
+   "claim": "Four towers (four main domed volumes), 15 floors above ground: 3 retail floors + 12 office floors",
+   "source": "https://www.zaha-hadid.com/architecture/galaxy-soho/"
+  },
+  {
+   "claim": "Volumes set apart, fused or linked by stretched (and winding) bridges",
+   "source": "https://www.dezeen.com/2012/10/29/galaxy-soho-by-zaha-hadid-architects/"
+  },
+  {
+   "claim": "Interior courts reflect traditional Chinese architecture, where courtyards create an internal world of continuous open spaces",
+   "source": "https://www.archdaily.com/287571/galaxy-soho-zaha-hadid-architects"
+  },
+  {
+   "claim": "Volumes adapt to each other in all directions: a panoramic architecture without corners or abrupt transitions",
+   "source": "https://www.domusweb.it/en/news/2012/10/30/zaha-hadid-galaxy-soho.html"
+  },
+  {
+   "claim": "Facade of flowing bands of white aluminium and glass (RIBA jury)",
+   "source": "https://www.zaha-hadid.com/architecture/galaxy-soho/"
+  },
+  {
+   "claim": "Lower three levels retail and entertainment, offices above, top levels bars, restaurants and cafes with views over the city",
+   "source": "https://www.dezeen.com/2012/10/29/galaxy-soho-by-zaha-hadid-architects/"
+  },
+  {
+   "claim": "Parking for 1,275 cars on basement levels B2 and B3 (B1 is retail)",
+   "source": "https://www.zaha-hadid.com/architecture/galaxy-soho/"
+  },
+  {
+   "claim": "Maximum height 67 m",
+   "source": "https://www.zaha-hadid.com/architecture/galaxy-soho/"
+  },
+  {
+   "claim": "Construction 2009-2012; completed and opened 2012",
+   "source": "https://www.archdaily.com/287571/galaxy-soho-zaha-hadid-architects"
+  },
+  {
+   "claim": "LEED Silver, in part thanks to natural daylighting and a tight envelope",
+   "source": "https://inhabitat.com/zaha-hadids-light-filled-leed-silver-galaxy-soho-opens-in-beijing/"
+  },
+  {
+   "claim": "Received a RIBA International Award and was shortlisted for the 2013 Lubetkin Prize; criticised by the Beijing Cultural Heritage Protection Center over loss of old hutong fabric (not used in script)",
+   "source": "https://www.dezeen.com/2013/08/03/zaha-hadid-galaxy-soho-riba-award-lubetkin-prize-chinese-heritage/"
+  }
+ ]
+}

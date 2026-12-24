@@ -311,9 +311,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 1.5); gus.visible = false;
-  const birdsB = kit.bubble(scene, 'Bird books?', [0, 0, 0], 2.4); birdsB.visible = false;
+  const birdsB = kit.bubble(scene, 'Bird books?', [0, 0, 0], 1.8); birdsB.visible = false;
   const zzzB = kit.bubble(scene, 'Zzz…', [0, 0, 0], 2.4); zzzB.visible = false;
-  const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 2.6); nextB.visible = false;
+  const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 2.0); nextB.visible = false;
   const stars = []; for (let n = 0; n < 4; n++) { const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.28), kit.mat(0xffd23a, { unique: true, emissive: 0xffb000, emissiveIntensity: 1 })); scene.add(m); m.visible = false; stars.push(m); }
   // Gus's stretch of aisle: a straight inner segment of the spiral
   const gSeg = Math.min(spPts.length - 2, 9);
@@ -462,7 +462,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     gus.visible = gOn;
     birdsB.position.copy(gus.position).add(V3(0, 3.2, 0)); vis(birdsB, t, g0 + 0.3, g0 + gWalk + 0.2); if (birdsB.visible) pop(birdsB, t, g0 + 0.3);
     zzzB.position.copy(gNap).add(V3(0, 2.6, 0)); vis(zzzB, t, g0 + gWalk + gDizzy + 0.5, T0(17)); if (zzzB.visible) { pop(zzzB, t, g0 + gWalk + gDizzy + 0.5); zzzB.position.y += Math.sin(t * 3) * 0.2; }
-    nextB.position.copy(gRoof).add(V3(0.6, 2.6, 0.4)); vis(nextB, t, T0(20) + 1.4, 1e9); if (nextB.visible) pop(nextB, t, T0(20) + 1.4);
+    nextB.position.copy(gRoof).add(V3(0.5, 2.3, 0.3)); vis(nextB, t, T0(20) + 1.4, 1e9); if (nextB.visible) pop(nextB, t, T0(20) + 1.4);
 
     // S17-S18 doors + streams
     const dOn = t >= T0(17);
@@ -482,7 +482,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // titles
     vis(title, t, T0(19) + 0.5, 1e9); if (title.visible) pop(title, t, T0(19) + 0.5);
-    vis(sub, t, T0(19) + 1.0, 1e9); if (sub.visible) pop(sub, t, T0(19) + 1.0);
+    vis(sub, t, T0(19) + 1.0, T0(20) + 1.25); if (sub.visible) pop(sub, t, T0(19) + 1.0);
   });
 
   // ---------------- screen-pinned overlays: [sprite, sx, sy, frac of frame height] ----------------
@@ -516,10 +516,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const LRc = [0, 17, 0];
   dir.add({ t0: 0, from: { pos: [AVE4 + 5, 3.0, 78], look: [-10, 7, 12] }, to: { pos: [-36, 9, 36], look: [0, 4, -6] }, ease: ease.linear, push: 0, drift: 0 })                       // S0 hook: down 4th Ave, books raining
     .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 120, radius2: 95, height: 22, height2: 48, a0: -0.9, a1: -0.35, lookY: 26 }, push: 0 })                                         // S1-S2 eleven floors stack
-    .add({ t0: T0(3), from: { pos: [-46, 13.5, 26], look: [-8, 11.5, 4] }, to: { pos: [-37, 12.8, 12], look: [-2, 11.5, -4] }, push: 0, drift: 0.12 })                                         // S3 x-ray into floor 3
+    .add({ t0: T0(3), from: { pos: [-44, 13.5, 30], look: [-8, 11.5, 12] }, to: { pos: [-36, 12.6, -8], look: [-2, 11.5, -22] }, push: 0, drift: 0.12 })                                         // S3 x-ray into floor 3
     .add({ t0: T0(4), from: { pos: [-95, 6, 85], look: [0, 6, 0] }, to: { pos: [-110, 62, 95], look: [0, 46, 0] }, ease: ease.inOut, push: 0, drift: 0.25 })                               // S4-S5 platforms appear bottom to top
     .add({ t0: T0(6), from: { pos: [95, 34, 80], look: [0, 22, 0] }, to: { pos: [52, 19, 34], look: [0, 16, -2] }, push: 0, drift: 0.2 })                                                // S6 slide + living room
-    .add({ t0: T0(7), from: { pos: [-82, 12, 84], look: [-36, 27, 24] }, to: { pos: [-76, 17, 62], look: [-36, 29, 22] }, push: 0, drift: 0.1 })                                         // S7 under the cantilever
+    .add({ t0: T0(7), from: { pos: [-96, 6, 96], look: [-40, 26, 26] }, to: { pos: [-68, 22, 50], look: [-38, 30, 22] }, push: 0, drift: 0.35 })                                         // S7 under the cantilever
     .add({ t0: T0(8), from: { pos: [-120, 26, 120], look: [0, 26, 0] }, to: { pos: [-95, 30, 92], look: [0, 28, 0] }, push: 0, drift: 0.2 });                                            // S8-S9 earthquake
   dir.follow(T0(10), (t, u) => { const fy = lerp(4, netMax, ease.inOut(u)), a = 0.55 + u * 0.45;                                                                                    // S10 ride the net up the corner
     return { pos: [-34 - Math.cos(a) * 50, fy + 9, 30 + Math.sin(a) * 50], look: [-30, fy, 26] }; });
@@ -534,8 +534,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [g.x + off.x, Math.max(g.y, gA.y) + 4.2, g.z + off.z], look: [g.x, g.y + 1.0, g.z] }; });
   dir.add({ t0: T0(17), orbit: { center: [0, 4, 0], radius: 96, radius2: 86, height: 10, height2: 24, a0: -1.0, a1: 0.95, lookY: 6 }, push: 0 })                                            // S17 the two doors on the slope
     .add({ t0: T0(18), orbit: { center: [10, GH, 0], radius: 100, radius2: 82, height: 40, height2: 30, a0: 1.75, a1: 1.05, lookY: 6 }, push: 0 })                                       // S18 crowds stream in
-    .add({ t0: T0(19), from: { pos: [-130, 6, 110], look: [-6, 28, 4] }, to: { pos: [-72, 46, 66], look: [-12, 44, 10] }, ease: ease.inOut, push: 0, drift: 0.3 })                      // S19 golden reveal
-    .add({ t0: T0(20), from: { pos: [-58, 72, 66], look: [gRoof.x, gRoof.y + 1, gRoof.z] }, to: { pos: [-25.5, 61.6, 28.5], look: [gRoof.x, gRoof.y + 1, gRoof.z] }, push: 0, drift: 0.35 });  // S20 Gus on the roof
+    ;
+  {                                                                                                                                                                                // S19-S20 one golden move: street level up to Gus on the roof
+    const PC = new THREE.CatmullRomCurve3([V3(-130, 6, 110), V3(-86, 34, 80), V3(-52, 64, 54), V3(-30, 63, 33)]);
+    const LC = new THREE.CatmullRomCurve3([V3(-6, 28, 4), V3(-10, 40, 8), V3(-16, 54, 18), V3(gRoof.x, gRoof.y + 1, gRoof.z)]);
+    dir.follow(T0(19), (t, u) => { const k = 0.3 * u + 0.7 * ease.inOut(u); return { pos: PC.getPoint(k).toArray(), look: LC.getPoint(k).toArray() }; });
+  }
 
   dir.punch([T0(2), T0(5), T0(9), T0(14), at(/^(eleven|11)/, T0(1)), at(/^(fifty|52)/, T0(7)), at(/^(ten|10)/, T0(11)), at(/^(two|2)/, T0(18) + 1.5), T0(16) + D(16) * 0.75, T0(19) + 0.5]
     .filter(x => x != null).map(t => ({ t, amount: 6 })));
