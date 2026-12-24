@@ -1,0 +1,119 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You need a
+Dialogue: 0,0:00:00.32,0:00:01.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Monument almost 40
+Dialogue: 0,0:00:01.54,0:00:02.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters tall
+Dialogue: 0,0:00:02.66,0:00:03.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And all you
+Dialogue: 0,0:00:03.10,0:00:03.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Get is a
+Dialogue: 0,0:00:03.68,0:00:04.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sandstone cliff
+Dialogue: 0,0:00:04.44,0:00:05.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.08,0:00:05.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:05.90,0:00:06.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stacking stone blocks
+Dialogue: 0,0:00:06.92,0:00:07.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Against the rock
+Dialogue: 0,0:00:07.62,0:00:08.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a normal
+Dialogue: 0,0:00:08.34,0:00:09.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Temple
+Dialogue: 0,0:00:09.14,0:00:09.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.92,0:00:10.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every block has
+Dialogue: 0,0:00:10.58,0:00:11.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To squeeze through
+Dialogue: 0,0:00:11.36,0:00:12.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A winding canyon
+Dialogue: 0,0:00:12.34,0:00:13.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That's barely three
+Dialogue: 0,0:00:13.52,0:00:14.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Metres wide
+Dialogue: 0,0:00:14.36,0:00:15.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:15.18,0:00:15.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You don't build
+Dialogue: 0,0:00:15.62,0:00:16.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}This facade at
+Dialogue: 0,0:00:16.30,0:00:16.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}All
+Dialogue: 0,0:00:16.86,0:00:17.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You carve it
+Dialogue: 0,0:00:17.36,0:00:18.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Straight out of
+Dialogue: 0,0:00:18.04,0:00:18.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The cliff
+Dialogue: 0,0:00:18.62,0:00:19.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:19.36,0:00:19.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You can't glue
+Dialogue: 0,0:00:19.86,0:00:20.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stone back on
+Dialogue: 0,0:00:20.84,0:00:21.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So one bad
+Dialogue: 0,0:00:21.60,0:00:22.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chisel hit stays
+Dialogue: 0,0:00:22.46,0:00:23.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Forever
+Dialogue: 0,0:00:23.10,0:00:23.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:23.90,0:00:24.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You start at
+Dialogue: 0,0:00:24.32,0:00:24.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The very top
+Dialogue: 0,0:00:24.90,0:00:26.15,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And work downward
+Dialogue: 0,0:00:26.16,0:00:27.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ledge by ledge
+Dialogue: 0,0:00:27.16,0:00:28.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The uncut rock
+Dialogue: 0,0:00:28.00,0:00:28.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Below you becomes
+Dialogue: 0,0:00:28.66,0:00:29.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your floor
+Dialogue: 0,0:00:29.20,0:00:30.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the cliff
+Dialogue: 0,0:00:30.06,0:00:31.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Itself is your
+Dialogue: 0,0:00:31.04,0:00:32.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Work platform
+Dialogue: 0,0:00:32.10,0:00:32.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Columns
+Dialogue: 0,0:00:32.50,0:00:33.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Capitals and statues
+Dialogue: 0,0:00:33.38,0:00:34.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Appear one storey
+Dialogue: 0,0:00:34.24,0:00:35.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At a time
+Dialogue: 0,0:00:35.16,0:00:36.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top to bottom
+Dialogue: 0,0:00:36.06,0:00:36.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But this desert
+Dialogue: 0,0:00:36.68,0:00:37.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gets about six
+Dialogue: 0,0:00:37.50,0:00:38.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inches of rain
+Dialogue: 0,0:00:38.18,0:00:38.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A year
+Dialogue: 0,0:00:38.86,0:00:39.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Often all at
+Dialogue: 0,0:00:39.48,0:00:40.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Once
+Dialogue: 0,0:00:40.00,0:00:40.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One flash flood
+Dialogue: 0,0:00:40.80,0:00:41.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Would roar down
+Dialogue: 0,0:00:41.50,0:00:42.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The canyon and
+Dialogue: 0,0:00:42.38,0:00:43.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bury your doorstep
+Dialogue: 0,0:00:43.18,0:00:43.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In mud
+Dialogue: 0,0:00:43.78,0:00:44.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you dam
+Dialogue: 0,0:00:44.24,0:00:45.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The canyon mouth
+Dialogue: 0,0:00:45.12,0:00:46.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And cut an
+Dialogue: 0,0:00:46.02,0:00:47.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}88 meter tunnel
+Dialogue: 0,0:00:47.12,0:00:47.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To send the
+Dialogue: 0,0:00:47.70,0:00:48.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Flood around the
+Dialogue: 0,0:00:48.36,0:00:48.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mountain
+Dialogue: 0,0:00:48.82,0:00:49.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:49.32,0:00:49.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:49.80,0:00:50.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You cut channels
+Dialogue: 0,0:00:50.56,0:00:51.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Along the canyon
+Dialogue: 0,0:00:51.36,0:00:51.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walls
+Dialogue: 0,0:00:51.82,0:00:52.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With clay pipes
+Dialogue: 0,0:00:52.90,0:00:53.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bringing spring water
+Dialogue: 0,0:00:53.78,0:00:55.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To 20,000 people
+Dialogue: 0,0:00:55.28,0:00:55.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:00:55.80,0:00:56.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stops for a
+Dialogue: 0,0:00:56.52,0:00:56.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sip
+Dialogue: 0,0:00:56.72,0:00:57.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the current
+Dialogue: 0,0:00:57.58,0:00:58.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Carries him all
+Dialogue: 0,0:00:58.40,0:00:58.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The way to
+Dialogue: 0,0:00:58.90,0:00:59.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Town
+Dialogue: 0,0:00:59.38,0:00:59.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:00:59.76,0:01:00.57,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:00.58,0:01:01.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You hide it
+Dialogue: 0,0:01:01.10,0:01:01.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At the end
+Dialogue: 0,0:01:01.48,0:01:02.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of that dark
+Dialogue: 0,0:01:02.06,0:01:02.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Canyon
+Dialogue: 0,0:01:02.80,0:01:03.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So visitors see
+Dialogue: 0,0:01:03.58,0:01:04.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Only a sliver
+Dialogue: 0,0:01:04.48,0:01:05.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of pink stone
+Dialogue: 0,0:01:05.34,0:01:06.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Until the walls
+Dialogue: 0,0:01:06.28,0:01:07.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Open
+Dialogue: 0,0:01:07.04,0:01:07.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Legend says the
+Dialogue: 0,0:01:07.64,0:01:08.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Urn on top
+Dialogue: 0,0:01:08.20,0:01:09.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hides treasure
+Dialogue: 0,0:01:09.20,0:01:09.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But it's solid
+Dialogue: 0,0:01:09.90,0:01:10.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rock
+Dialogue: 0,0:01:10.32,0:01:11.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Carved for what
+Dialogue: 0,0:01:11.34,0:01:11.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Was likely a
+Dialogue: 0,0:01:11.98,0:01:12.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Royal tomb
+Dialogue: 0,0:01:12.78,0:01:13.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:13.14,0:01:13.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:13.74,0:01:14.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.40,0:01:15.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Treasury
+Dialogue: 0,0:01:15.16,0:01:16.09,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Petra
+Dialogue: 0,0:01:16.18,0:01:16.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:16.18,0:01:16.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:16.90,0:01:17.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

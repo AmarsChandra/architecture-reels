@@ -2,6 +2,8 @@
 
 You are building one reel project in an existing video factory at /home/user/reels-factory. Building: **BUILDING**. Slug: `SLUG`.
 
+**First, check for duplicates:** if `buildings/` already has this same building under another name (e.g. `casa-mila` vs `la-pedrera`), stop immediately and report that instead of building it.
+
 ## Context
 The factory makes 60–80 s square "you are the architect" explainer reels in low-poly 3D: fast TTS voiceover, 1–3 word captions, the building revealed only at the end. Read these first, closely:
 - `docs/how-it-works.md`: pipeline, retention rules, how to make the next video.

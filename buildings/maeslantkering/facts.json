@@ -1,0 +1,57 @@
+{
+ "building": "Maeslantkering (Maeslant storm surge barrier)",
+ "city": "Rotterdam (Hoek van Holland)",
+ "architect": "Rijkswaterstaat; built by the BMK consortium",
+ "year": 1997,
+ "facts": [
+  {
+   "claim": "Sits on the Nieuwe Waterweg, the waterway linking the Port of Rotterdam (described as Europe's largest port) with the North Sea; protects Rotterdam from storm surges",
+   "source": "https://gizmodo.com/these-gargantuan-gates-keep-europes-largest-port-from-d-1450873029"
+  },
+  {
+   "claim": "A movable barrier was chosen so the waterway to the port stays open to shipping; it is only closed for storm surges",
+   "source": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier"
+  },
+  {
+   "claim": "When closed the barrier spans the full 360 m width of the waterway",
+   "source": "https://structurae.net/en/structures/maeslant-barrier"
+  },
+  {
+   "claim": "Two gates, each 210 m wide, 22 m high and 15 m deep",
+   "source": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier"
+  },
+  {
+   "claim": "Each gate is held by steel truss arms 237 m long; about 6,800 tonnes per arm",
+   "source": "https://en.wikipedia.org/wiki/Maeslantkering"
+  },
+  {
+   "claim": "Derived comparison: 237 m arm vs a ~105 m football pitch = longer than two football fields",
+   "source": "derived from the 237 m arm length; FIFA recommended pitch length 105 m",
+   "derived": true
+  },
+  {
+   "claim": "Each arm pivots on a ball-and-socket joint 10 m in diameter weighing 680 tons, among the largest in the world",
+   "source": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier"
+  },
+  {
+   "claim": "Gates are stored in dry docks on both banks; to close, the docks are filled with water, the gates float and are moved by 'locomobiles' to the middle of the river",
+   "source": "https://en.wikipedia.org/wiki/Maeslantkering"
+  },
+  {
+   "claim": "Gates are hollow; when the gap is about 1.5 m, water is let into the hollows so they sink to a sill on the bottom of the waterway",
+   "source": "https://en.wikipedia.org/wiki/Maeslantkering"
+  },
+  {
+   "claim": "If the gates stay shut long and the Rhine rises behind them, the hollows are partly emptied so the gates float and excess river water runs out to sea, then they are submerged again",
+   "source": "https://en.wikipedia.org/wiki/Maeslantkering"
+  },
+  {
+   "claim": "Closes fully automatically, with no human intervention, when the computer system (BOS) predicts a water level above 3 m above NAP (roughly normal sea level) at Rotterdam",
+   "source": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier"
+  },
+  {
+   "claim": "Built 1991-1997 in dry docks; first closed for a storm surge on 8 November 2007",
+   "source": "https://apm.org.uk/about-us/50-projects/construction-and-infrastructure/maeslantkering"
+  }
+ ]
+}

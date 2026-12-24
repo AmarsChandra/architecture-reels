@@ -1,0 +1,125 @@
+{
+ "duration": 79.561,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.634,
+   "text": "Paris wants a tower three hundred metres tall for the World's Fair, and you get about two years."
+  },
+  {
+   "i": 1,
+   "t0": 4.754,
+   "t1": 7.394,
+   "text": "So you start simple, with one giant stone column."
+  },
+  {
+   "i": 2,
+   "t0": 7.514,
+   "t1": 8.391,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 8.511,
+   "t1": 13.182,
+   "text": "Solid stone that tall weighs a fortune, and its flat sides catch the wind like a sail."
+  },
+  {
+   "i": 4,
+   "t0": 13.302,
+   "t1": 18.105,
+   "text": "So you switch to iron, and skip the walls entirely, just an open lattice of thin bars."
+  },
+  {
+   "i": 5,
+   "t0": 18.225,
+   "t1": 21.8,
+   "text": "Now the wind slips straight through the holes instead of shoving the whole tower."
+  },
+  {
+   "i": 6,
+   "t0": 21.92,
+   "t1": 22.697,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 7,
+   "t0": 22.817,
+   "t1": 27.087,
+   "text": "You split it into four legs, and curve them so their shape follows the push of the wind."
+  },
+  {
+   "i": 8,
+   "t0": 27.207,
+   "t1": 31.354,
+   "text": "Trouble is, that's eighteen thousand iron parts and two and a half million rivets."
+  },
+  {
+   "i": 9,
+   "t0": 31.474,
+   "t1": 32.183,
+   "text": "Easy fix."
+  },
+  {
+   "i": 10,
+   "t0": 32.303,
+   "t1": 39.048,
+   "text": "Every part is drawn, cut and drilled in a factory outside Paris, and two thirds of the rivets go in before it ever leaves."
+  },
+  {
+   "i": 11,
+   "t0": 39.168,
+   "t1": 43.87,
+   "text": "But four leaning legs have to meet perfectly at the first floor, or the beams simply won't fit."
+  },
+  {
+   "i": 12,
+   "t0": 43.99,
+   "t1": 50.3,
+   "text": "So each leg sits on sand boxes and hydraulic jacks, nudging the iron until it lines up within one millimetre."
+  },
+  {
+   "i": 13,
+   "t0": 50.42,
+   "t1": 51.365,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 14,
+   "t0": 51.485,
+   "t1": 57.4,
+   "text": "Cranes ride up the legs on the same rails the elevators will use later, so the tower basically climbs itself."
+  },
+  {
+   "i": 15,
+   "t0": 57.52,
+   "t1": 62.517,
+   "text": "In the summer sun the iron expands, so Gus naps on the top and wakes up taller than he went to sleep."
+  },
+  {
+   "i": 16,
+   "t0": 62.637,
+   "t1": 68.135,
+   "text": "For the grand finale, Eiffel only gets a twenty year permit, then the whole thing is supposed to come down."
+  },
+  {
+   "i": 17,
+   "t0": 68.255,
+   "t1": 73.339,
+   "text": "So you hang radio antennas from the top, and suddenly the army needs it way too much to scrap it."
+  },
+  {
+   "i": 18,
+   "t0": 73.459,
+   "t1": 76.863,
+   "text": "And that, my friend, is how you design the Eiffel Tower in Paris."
+  },
+  {
+   "i": 19,
+   "t0": 76.983,
+   "t1": 78.741,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

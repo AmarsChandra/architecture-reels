@@ -1,6 +1,6 @@
 // Gol Gumbaz — scene + shot list. One block per script sentence (T0(i) = start of sentence i).
 import { HI, HO, CH, SY, RI, RO, RH, TR, TS, PL, instBoxes, archRingGeo, squareRingGeo, cornerGapGeo, domeShell, tower,
-  cityBlocks, rickshaw, bus, arcGeo } from './lib.js';
+  cityBlocks, rickshaw, bus, arcGeo, blockTex, cofferTex, tileTex, ribTex } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, renderer, setGolden } = stage;
@@ -97,6 +97,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const mon = new THREE.Group(); mon.position.y = PL; scene.add(mon);
 
   const wallMat = cmat(0x9d9384), wallDark = cmat(0x5f564c), wallLite = cmat(0xc4b9a6);
+  const tex = (m, t, rx, ry) => { const tt = t.clone(); tt.needsUpdate = true; tt.repeat.set(rx, ry); m.map = tt; m.needsUpdate = true; return m; };
+  const BT = blockTex(7);
+  tex(wallMat, BT, 5, 4); tex(wallLite, blockTex(11, 2, 6), 4, 1);
   const walls = [];
   for (const [ax, s] of [['x', 1], ['x', -1], ['z', 1], ['z', -1]]) {
     const piv = new THREE.Group(); mon.add(piv);
@@ -118,10 +121,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     walls.push({ piv, ax, s });
   }
 
+  const hallFloor = new THREE.Mesh(new THREE.PlaneGeometry(2 * HI, 2 * HI), kit.mat(0xffffff, { unique: true }));
+  hallFloor.rotation.x = -Math.PI / 2; hallFloor.position.y = 0.04; hallFloor.receiveShadow = true; mon.add(hallFloor);
+  { const t = tileTex(); t.repeat.set(12, 12); hallFloor.material.map = t; }
   // eight intersecting arches: two squares rotated against each other, feet on the walls
   const aw = HI * Math.tan(Math.PI / 8);
   const V = [[aw, HI], [HI, aw], [HI, -aw], [aw, -HI], [-aw, -HI], [-HI, -aw], [-HI, aw], [-aw, HI]].map(([x, z]) => V3(x, 0, z));
-  const archMat = cmat(0xb7a78c), pierMat = cmat(0xa89a82);
+  const archMat = tex(cmat(0xb7a78c), blockTex(3, 2, 8), 0.12, 0.25), pierMat = tex(cmat(0xa89a82), BT, 1, 3);
   const arches = [], floorLines = [];
   const lineMat = kit.mat(0xffc23a, { unique: true, emissive: 0xffa400, emissiveIntensity: 0.9 });
   for (let k = 0; k < 8; k++) {
@@ -137,10 +143,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const piers = V.map(p => { const d = p.clone().setY(0).normalize(); const b = kit.box(mon, [2.4, SY, 2.4], 0, [p.x - Math.sign(p.x) * (Math.abs(p.x) > HI - 0.1 ? 1.2 : 0), 0, p.z - Math.sign(p.z) * (Math.abs(p.z) > HI - 0.1 ? 1.2 : 0)], { material: pierMat }); return b; });
 
   // pendentive masses (corners filled), platform slab, glowing ring
-  const pendMat = cmat(0xc9b99c, { emissive: 0xff9a2a, emissiveIntensity: 0 });
+  const pendMat = tex(cmat(0xc9b99c, { emissive: 0xff9a2a, emissiveIntensity: 0 }), BT, 0.12, 0.12);
   const pend = new THREE.Group(); pend.position.y = CH - 1.6; mon.add(pend);
   mesh(pend, squareRingGeo(HI, RH, 7.6), pendMat, [0, -7.6, 0]);
-  const plat = mesh(mon, squareRingGeo(HI + 0.01, RH, 1.6), cmat(0xd8ccb4), [0, CH - 1.6, 0]);
+  const plat = mesh(mon, squareRingGeo(HI + 0.01, RH, 1.6), tex(cmat(0xd8ccb4), blockTex(5, 2, 8), 0.1, 0.5), [0, CH - 1.6, 0]);
   const ringMat = kit.mat(0xffd27a, { unique: true, emissive: 0xffb43a, emissiveIntensity: 0 });
   ringMat.clippingPlanes = [secPlane];
   const ring = mesh(mon, new THREE.TorusGeometry(RH + 0.2, 0.45, 6, 72), ringMat, [0, CH + 0.1, 0], false); ring.rotation.x = Math.PI / 2;
@@ -155,7 +161,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 12; n++) galPeople.push({ p: kit.person(mon, [0, 0, 0]), a0: Math.PI / 2 + 0.45 + n * 0.2, v: (n % 2 ? 1 : -1) * 0.02, r: 16.6 + (n % 3) * 0.55 });
 
   // dome
-  const domeOut = cmat(0xe2ddd2), domeIn = cmat(0xcfc4b0), domeCut = cmat(0xb59f80);
+  const domeOut = tex(cmat(0xe2ddd2), ribTex(), 32, 6), domeIn = tex(cmat(0xd8cdb8), cofferTex(), 28, 7), domeCut = cmat(0xb59f80);
   domeOut.transparent = true; domeIn.transparent = true; domeCut.transparent = true;
   const dome = new THREE.Group(); dome.position.y = CH; mon.add(dome);
   domeShell(dome, RO, RI, domeOut, domeIn, domeCut);
@@ -224,12 +230,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const up = V3(0, 1, 0);
   const aim = (g, p, d) => { g.position.copy(p); g.quaternion.setFromUnitVectors(up, d.clone().normalize()); };
   const outA = [[1, 0], [-1, 0], [0.7, -0.7], [-0.7, -0.7]].map(([x, z]) => ({ g: mkArrow(arrowMat), p: V3(x * (RO - 1), CH + 5, z * (RO - 1)), d: V3(x, 0, z) }));
-  const inA = [[1, -1], [-1, -1]].map(([x, z]) => ({ g: mkArrow(inMat, 5), p: V3(x * 19, CH + 6, z * 19), d: V3(-x, -1.1, -z) }))
-    .concat([[1, 0], [-1, 0]].map(([x]) => ({ g: mkArrow(inMat, 5), p: V3(x * 20, CH + 7, -3), d: V3(-x, -0.9, 0) })));
+  const inA = [[1, -1], [-1, -1]].map(([x, z]) => ({ g: mkArrow(inMat, 6), p: V3(x * 14.5, 22, z * 14.5), d: V3(-x, -0.9, -z) }))
+    .concat([[1, 0], [-1, 0]].map(([x]) => ({ g: mkArrow(inMat, 6), p: V3(x * 17.5, 22, -4), d: V3(-x, -0.7, 0) })));
 
   // sound ripples (whisper beat + Gus beat)
-  const pulseMat = new THREE.MeshBasicMaterial({ color: 0x7fe0ff, transparent: true, opacity: 0.9, fog: false, depthWrite: false });
-  const mkPulse = () => { const g = new THREE.Group(); mon.add(g); for (const [r, dy] of [[RI - 0.4, 1.2], [RI - 0.5, 2.6], [RI - 0.7, 4.0]]) { const m = new THREE.Mesh(arcGeo(r, 0.22, 0.42), pulseMat); m.rotation.x = -Math.PI / 2; m.position.y = CH + dy; g.add(m); } return g; };
+  const pulseMat = new THREE.MeshBasicMaterial({ color: 0x5ff0ff, transparent: true, opacity: 0.95, fog: false, depthWrite: false });
+  const mkPulse = () => { const g = new THREE.Group(); g.position.y = CH; mon.add(g); for (const [r, dy] of [[RI - 0.4, 1.2], [RI - 0.5, 2.6], [RI - 0.7, 4.0]]) { const m = new THREE.Mesh(arcGeo(r, 0.45, 0.42), pulseMat); m.rotation.x = -Math.PI / 2; m.position.y = dy; m.renderOrder = 5; g.add(m); } return g; };
   const pulses = [0, 1, 2, 3].map(mkPulse);
   const setPulse = (g, a, k) => { g.visible = k > 0.02; g.rotation.y = a - Math.PI / 2 - 0.21; g.scale.set(1, Math.max(0.05, k), 1); };
 
@@ -253,7 +259,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl44 = L('44 m', [0, Y(CH + 8), 0], 6);
   const lblThick = L('3.5 m THICK', [0, Y(CH + RO + 6), 0], 5.2);
   const lblPush = L('PUSH!', [0, Y(CH + RO + 7), 0], 7, red);
-  const lblLean = L('WEIGHT LEANS IN', [-8, Y(CH + 10), -14], 3.4, { color: '#bfe3ff', stroke: '#0b2a4a' });
+  const lblLean = L('WEIGHT LEANS IN', [0, Y(CH + 9), -12], 4, { color: '#bfe3ff', stroke: '#0b2a4a' });
   const lbl7 = L('7 STOREYS', [HO, Y(7 * TS + 9), HO], 5);
   const lblGal = L('WHISPERING GALLERY', [0, Y(CH + 7.5), -13], 3.4);
   const bPsst = B('psst…', [speaker.position.x, Y(CH + 3.3), speaker.position.z], 2.6);
@@ -262,9 +268,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const bCoo = [B('coo.', [GP.x + 0.6, GP.y + 2.0, GP.z], 1.5), B('COO!', [GP.x + 0.6, GP.y + 2.0, GP.z], 1.7), B('COO!!', [GP.x + 0.6, GP.y + 2.0, GP.z], 1.9), B('…coo?', [GP.x + 0.6, GP.y + 2.0, GP.z], 1.6)];
   const lbl1700 = L('≈ 1,700 m²', [0, Y(26), 0], 5.5);
   const lblCourts = L('6+ TENNIS COURTS', [0, Y(14), 0], 4.4);
-  const lblTomb = L('MAUSOLEUM', [0, Y(9.5), 0], 3);
-  const title = L('GOL GUMBAZ', [0, Y(CH + RO + 16), 0], 10);
-  const sub = L('Bijapur · India', [0, Y(CH + RO + 6.5), 0], 4.6);
+  const lblTomb = L('MAUSOLEUM', [0, Y(7), 0], 1.9);
+  const title = L('GOL GUMBAZ', [0, Y(CH + RO + 18), 0], 13);
+  const sub = L('Bijapur · India', [0, Y(CH + RO + 6.5), 0], 6.5);
   const bNext = B('Next?', [0, 0, 0], 1.6);
 
   // ---------------- timeline ----------------
@@ -298,15 +304,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const spread = t >= T0(8) && t < T0(10) + 1.2 ? 0.04 * prog(t, T0(8) + 0.4, 1.2, ease.out) * (1 - prog(t, T0(10) + 0.2, 1.0)) : 0;
     dome.scale.set(1 + spread, 1 - spread * 1.5, 1 + spread);
     const xr = t >= T0(3) && t < T0(4) ? prog(t, T0(3), 0.5) : 0;
-    for (const m of [domeOut, domeIn, domeCut]) { m.opacity = 1 - 0.75 * xr; m.depthWrite = xr < 0.5; }
+    for (const m of [domeOut, domeIn, domeCut]) { m.opacity = 1 - 0.75 * xr; m.depthWrite = xr < 0.5; m.transparent = xr > 0; }
     gaps.forEach(g => { g.visible = t >= T0(3) + 0.3 && t < T0(4) + 0.3; });
     gapMat.emissiveIntensity = 0.6 + 0.6 * Math.abs(Math.sin(t * 6));
     vis(lblGap, t, T0(3) + 0.8, T0(4)); if (lblGap.visible) pop(lblGap, t, T0(3) + 0.8);
 
     // S5 arches: floor squares drawn, then arches rise one by one
-    floorLines.forEach((ln, k) => { const ta = T0(5) + 0.1 + (k % 2) * 0.9 + Math.floor(k / 2) * 0.12; ln.visible = t >= ta && t < T0(7); ln.scale.x = Math.max(0.001, prog(t, ta, 0.5, ease.out)); });
-    arches.forEach((a, k) => { const ta = T0(5) + 1.4 + k * 0.28; const s = prog(t, ta, 0.6, ease.back); a.visible = t >= ta; a.scale.set(1, Math.max(0.001, s), 1); });
-    piers.forEach((p, k) => { const ta = T0(5) + 1.2 + k * 0.14; p.visible = t >= ta; p.scale.y = Math.max(0.001, prog(t, ta, 0.5, ease.out)); });
+    floorLines.forEach((ln, k) => { const ta = T0(4) + 0.15 + (k % 2) * 0.5 + Math.floor(k / 2) * 0.08; ln.visible = t >= ta && t < T0(7); ln.scale.x = Math.max(0.001, prog(t, ta, 0.5, ease.out)); });
+    arches.forEach((a, k) => { const ta = T0(5) + 0.5 + k * 0.3; const s = prog(t, ta, 0.6, ease.back); a.visible = t >= ta; a.scale.set(1, Math.max(0.001, s), 1); });
+    piers.forEach((p, k) => { const ta = T0(5) + 0.3 + k * 0.14; p.visible = t >= ta; p.scale.y = Math.max(0.001, prog(t, ta, 0.5, ease.out)); });
     lineMat.emissiveIntensity = 0.6 + 0.4 * Math.sin(t * 8);
     vis(lbl8, t, T0(5) + 2.6, T0(6)); if (lbl8.visible) pop(lbl8, t, T0(5) + 2.6);
 
@@ -355,7 +361,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= tw0 && t < T0(15)) {
       const k = (t - tw0) / pass, leg = Math.floor(k), f = k - leg;
       const a = leg % 2 === 0 ? lerp(aS, aL, f) : lerp(aL, aS, f);
-      setPulse(pulses[pi++], a, Math.max(0.15, 1 - leg * 0.17));
+      setPulse(pulses[pi++], a, Math.max(0.3, 1 - leg * 0.12));
       if (f > 0.25) setPulse(pulses[pi++], leg % 2 === 0 ? lerp(aS, aL, f - 0.25) : lerp(aL, aS, f - 0.25), Math.max(0.1, 0.6 - leg * 0.12));
     }
     vis(bPsst, t, T0(14) + 0.4, T0(14) + 2.2); if (bPsst.visible) pop(bPsst, t, T0(14) + 0.4);
@@ -413,22 +419,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const clear = (pos, look) => { const p = [...pos]; for (let k = 0; k < 12 && !kit.isClear(occ, p, look, 3); k++) p[1] += 3; return p; };
 
   const c = { x: 0, z: 0 };
-  dir.add({ t0: 0, from: { pos: [-118, 3.2, 104], look: [-78, 2.6, 99] }, to: { pos: [-34, 9, 93], look: [0, Y(24), 0] }, ease: ease.linear, push: 0, drift: 0.2 })                  // S0 hook street
-    .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 98, radius2: 80, height: 26, height2: 44, a0: 0.95, a1: 0.35, lookY: Y(24) }, push: 0 })                                          // S1 build
+  dir.add({ t0: 0, from: { pos: [-118, 3.2, 104], look: [-78, 2.6, 99] }, to: { pos: [-26, 30, 86], look: [0, Y(22), 0] }, ease: ease.linear, push: 0, drift: 0.2 })                  // S0 hook street
+    .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 92, radius2: 66, height: 22, height2: 46, a0: 1.25, a1: 0.05, lookY: Y(24) }, push: 0 })                                          // S1 build
     .add({ t0: T0(2), from: { pos: [44, Y(CH + 16), 46], look: [14, Y(CH), 14] }, to: { pos: [10, Y(CH + 46), 30], look: [3, Y(CH - 2), 3] }, push: 0.05 })                              // S2-S3 gaps
-    .add({ t0: T0(4), from: { pos: [10, Y(5), 30], look: [-12, Y(13), -14] }, to: { pos: [0, Y(28), 56], look: [0, Y(17), -6] }, push: 0, drift: 0.25 })                                    // S4-S5 arches
-    .add({ t0: T0(6), from: { pos: [24, Y(20), 30], look: [-6, Y(27), -8] }, to: { pos: [6, Y(40), 28], look: [0, Y(30), -6] }, push: 0.05 })                                              // S6 pendentives
-    .add({ t0: T0(7), from: { pos: [-34, Y(36), 84], look: [0, Y(44), 0] }, to: { pos: [26, Y(42), 72], look: [0, Y(46), 0] }, push: 0.06 })                                              // S7 dome size
-    .add({ t0: T0(8), from: { pos: [66, Y(22), 70], look: [0, Y(28), 0] }, to: { pos: [44, Y(34), 56], look: [0, Y(30), 0] }, drift: 0.3 })                                                 // S8 push
-    .add({ t0: T0(9), from: { pos: [-2, Y(25), 12], look: [-15, Y(29), -15] }, to: { pos: [10, Y(22), 34], look: [-5, Y(30), -10] }, push: 0 })                                             // S9-S10 lean in
+    .add({ t0: T0(4), from: { pos: [-4, Y(30), 40], look: [0, Y(1), -4] }, to: { pos: [20, Y(20), 36], look: [0, Y(13), -6] }, push: 0.1, drift: 0.6 })                                    // S4-S5 arches
+    .add({ t0: T0(6), from: { pos: [24, Y(20), 30], look: [-6, Y(27), -8] }, to: { pos: [-10, Y(40), 22], look: [0, Y(30), -6] }, push: 0.1, drift: 0.6 })                                              // S6 pendentives
+    .add({ t0: T0(7), from: { pos: [-34, Y(36), 84], look: [0, Y(44), 0] }, to: { pos: [30, Y(40), 60], look: [0, Y(46), 0] }, push: 0.1, drift: 0.4 })                                              // S7 dome size
+    .add({ t0: T0(8), from: { pos: [66, Y(22), 70], look: [0, Y(28), 0] }, to: { pos: [26, Y(36), 50], look: [0, Y(30), 0] }, push: 0.12, drift: 0.7 })                                                 // S8 push
+    .add({ t0: T0(9), from: { pos: [-8, Y(16), 34], look: [-8, Y(29), -12] }, to: { pos: [16, Y(22), 40], look: [0, Y(28), -8] }, push: 0.1, drift: 0.6 })                                             // S9-S10 lean in
     .add({ t0: T0(11), from: { pos: clear([58, Y(8), 62], [HO, Y(18), HO]), look: [HO, Y(18), HO] }, to: { pos: clear([42, Y(44), 52], [HO, Y(38), HO]), look: [HO, Y(38), HO] }, push: 0.05 }) // S11 towers
-    .add({ t0: T0(12), from: { pos: [0, Y(8), 32], look: [0, Y(28), -10] }, to: { pos: [6, Y(CH + 6), 12], look: [-3, Y(CH + 1.5), -14] }, push: 0, drift: 0.2 })                           // S12-S13 up to gallery
-    .add({ t0: T0(14), from: { pos: [-7, Y(CH + 14), 32], look: [0, Y(CH + 1), -8] }, to: { pos: [7, Y(CH + 9), 24], look: [0, Y(CH + 1), -8] }, push: 0 })                                  // S14 whisper
-    .add({ t0: T0(15), from: { pos: [GP.x + 6, GP.y + 3.6, GP.z + 10], look: [GP.x, GP.y + 1.2, GP.z] }, to: { pos: [GP.x + 2, GP.y + 1.8, GP.z + 5.5], look: [GP.x, GP.y + 1.2, GP.z] }, push: 0, drift: 0.3 }) // S15 Gus
-    .add({ t0: T0(16), from: { pos: [0, Y(64), 50], look: [0, Y(0), -2] }, to: { pos: [22, Y(48), 40], look: [0, Y(0), 0] }, push: 0.04 })                                                  // S16 courts
-    .add({ t0: T0(17), orbit: { center: [0, Y(0), 0], radius: 23, radius2: 16, height: 5, height2: 9, a0: -0.55, a1: 0.5, lookY: 2.5 }, push: 0 })                                          // S17 tomb
-    .add({ t0: T0(18), from: { pos: clear([-118, Y(26), 124], [0, Y(44), 0]), look: [0, Y(44), 0] }, to: { pos: clear([-66, Y(46), 78], [0, Y(50), 0]), look: [0, Y(50), 0] }, ease: ease.inOut, push: 0 }) // S18 hero
-    .add({ t0: T0(19), from: { pos: [15, Y(CH + FIN + 4), 19], look: [0, Y(CH + FIN), 0] }, to: { pos: [5, Y(CH + FIN + 1.5), 8], look: [0, Y(CH + FIN + 0.8), 0] }, push: 0, drift: 0.5 }); // S19 Gus on top
+    .add({ t0: T0(12), from: { pos: [0, Y(8), 32], look: [0, Y(28), -10] }, to: { pos: [8, Y(CH + 6), 10], look: [-3, Y(CH + 1.5), -14] }, push: 0.1, drift: 0.7 })                           // S12-S13 up to gallery
+    .add({ t0: T0(14), from: { pos: [-6, Y(CH + 18), 26], look: [0, Y(CH + 1), -9] }, to: { pos: [8, Y(CH + 11), 16], look: [0, Y(CH + 1), -9] }, push: 0.1, drift: 0.55 })                                  // S14 whisper
+    .add({ t0: T0(15), from: { pos: [GP.x + 6, GP.y + 3.6, GP.z + 10], look: [GP.x, GP.y + 1.2, GP.z] }, to: { pos: [GP.x + 2, GP.y + 1.8, GP.z + 5.5], look: [GP.x, GP.y + 1.2, GP.z] }, push: 0.05, drift: 0.6 }) // S15 Gus
+    .add({ t0: T0(16), from: { pos: [0, Y(64), 50], look: [0, Y(0), -2] }, to: { pos: [26, Y(44), 34], look: [0, Y(0), 0] }, push: 0.1, drift: 0.5 })                                                  // S16 courts
+    .add({ t0: T0(17), orbit: { center: [0, Y(0), 0], radius: 22, radius2: 15, height: 4, height2: 10, a0: -0.95, a1: 0.95, lookY: 2.5 }, push: 0 })                                          // S17 tomb
+    .add({ t0: T0(18), from: { pos: clear([-104, Y(24), 112], [0, Y(46), 0]), look: [0, Y(46), 0] }, to: { pos: clear([-58, Y(40), 72], [0, Y(52), 0]), look: [0, Y(52), 0] }, ease: ease.inOut, push: 0 }) // S18 hero
+    .add({ t0: T0(19), from: { pos: [15, Y(CH + FIN + 4), 19], look: [0, Y(CH + FIN), 0] }, to: { pos: [5, Y(CH + FIN + 1.5), 8], look: [0, Y(CH + FIN + 0.8), 0] }, push: 0.1, drift: 1.1 }); // S19 Gus on top
 
   const punches = [T0(2), T0(4), T0(9), T0(12), atw(7, /^44|^forty/), atw(7, /^three/), atw(5, /^eight/), atw(11, /^seven/), atw(16, /^1|^seventeen/), atw(16, /^six/), T0(15) + 1.6, T0(15) + 2.7, T0(18) + 0.5];
   dir.punch(punches.filter(x => x != null).map(t => ({ t, amount: 6 })));

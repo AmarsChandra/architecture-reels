@@ -1,0 +1,23 @@
+{"slug":"forbidden-city","title":"How the Forbidden City was designed","sentences":[
+ {"text":"Your job: build a giant wooden hall in Beijing, in earthquake country, and make it last for centuries.","visual":"Beijing street, cars, crowd; ground jolts, plaza cracks; empty site"},
+ {"text":"So you start simple, with stiff posts dug into the ground and beams nailed on top.","visual":"naive post-and-beam frame pops up, nails hammered in"},
+ {"text":"Small problem.","visual":"ground starts trembling, Gus flies past"},
+ {"text":"In a big quake, a stiff frame can't bend, so the joints snap and the whole thing comes down.","visual":"naive frame shakes, beams fall"},
+ {"text":"So you skip the nails completely.","visual":"nails fly out, label 0 NAILS"},
+ {"text":"Every beam locks into the next with carved wooden joints, like a giant puzzle.","visual":"tenon slides into mortise, beams lock"},
+ {"text":"Here's the twist.","visual":"close on column foot"},
+ {"text":"You don't anchor the columns at all, you just stand them on flat stone bases, so in a quake they can rock instead of snap.","visual":"column lowered onto stone base, then rocks/slides on it"},
+ {"text":"Trouble is, that heavy roof still has to land on the columns somehow.","visual":"roof hovering above columns, down arrows"},
+ {"text":"Easy fix.","visual":"close on column top"},
+ {"text":"You stack interlocking wooden brackets called dougong, six hundred and fifty sets of them.","visual":"bracket sets stack up along the eave, label 650"},
+ {"text":"When the ground shakes, they squeeze and twist, soaking it up like springs.","visual":"brackets flex while ground shakes"},
+ {"text":"But wood hates water, and Beijing summers bring huge storms.","visual":"dark clouds, rain starts"},
+ {"text":"So you lift the hall onto a three tier marble terrace, eight metres tall.","visual":"terrace rises under the hall, label 8 m"},
+ {"text":"Now the fun part.","visual":"fly along terrace edge past dragon heads"},
+ {"text":"Around the terraces sit one thousand one hundred and forty two stone dragon heads, and every single one is a drain.","visual":"dragon spouts gush water, label 1,142"},
+ {"text":"Then you tilt the whole courtyard gently south, so the rain runs into a river and out to the moat.","visual":"water flows across courtyard into river and moat"},
+ {"text":"Gus the pigeon finds the comfiest dragon for a nap, right before the next downpour.","visual":"Gus settles in a spout, water blasts him out"},
+ {"text":"For the grand finale, golden roof tiles, ten little guardians on every corner, and a palace that has shrugged off over two hundred major earthquakes.","visual":"double roof drops on, figurines pop, final shake, hall stands, golden hour"},
+ {"text":"And that, my friend, is how you design the Forbidden City's Hall of Supreme Harmony in Beijing.","visual":"golden hour hero shot, title"},
+ {"text":"Follow, and Gus picks the next building.","visual":"Gus on roof ridge"}
+]}

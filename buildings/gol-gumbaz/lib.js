@@ -139,3 +139,49 @@ export function bus(parent, kit, color = 0xe86a5c) {
 
 // thin "sound ripple" arc on the gallery: torus segment around the y axis
 export function arcGeo(r, tube, len, seg = 20) { return new THREE.TorusGeometry(r, tube, 6, seg, len); }
+
+// ---------- canvas textures (detail = motion): stone courses, coffered dome, floor tiles ----------
+function canvasTex(draw, w = 256, h = 256) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+}
+// ashlar courses: rows of blocks with dark joints and light/dark blocks
+export function blockTex(seed = 1, rows = 8, cols = 4) {
+  let s = seed; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  return canvasTex((g, w, h) => {
+    g.fillStyle = '#4a4036'; g.fillRect(0, 0, w, h);
+    const bh = h / rows;
+    for (let y = 0; y < rows; y++) {
+      const off = (y % 2) * 0.5, bw = w / cols;
+      for (let x = -1; x <= cols; x++) {
+        const v = 175 + Math.floor(r() * 80);
+        g.fillStyle = `rgb(${v},${v - 6},${v - 16})`;
+        g.fillRect((x + off) * bw + 3, y * bh + 3, bw - 6, bh - 6);
+      }
+    }
+  });
+}
+// coffered dome interior: ribs + rings
+export function cofferTex() {
+  return canvasTex((g, w, h) => {
+    g.fillStyle = '#efe6d4'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#8a7558'; g.fillRect(24, 24, w - 48, h - 48);
+    g.fillStyle = '#c9b48f'; g.fillRect(56, 56, w - 112, h - 112);
+    g.fillStyle = '#5f4e3a'; g.fillRect(0, 0, w, 10); g.fillRect(0, 0, 10, h);
+  });
+}
+// floor tiles: two-tone diagonal checker with a border line
+export function tileTex() {
+  return canvasTex((g, w, h) => {
+    g.fillStyle = '#e8dcc4'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#9c8466'; g.fillRect(0, 0, w / 2, h / 2); g.fillRect(w / 2, h / 2, w / 2, h / 2);
+    g.strokeStyle = '#5f4e3a'; g.lineWidth = 6; g.strokeRect(0, 0, w, h);
+  });
+}
+// subtle exterior dome ribs
+export function ribTex() {
+  return canvasTex((g, w, h) => {
+    g.fillStyle = '#f2eee6'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#c9c2b4'; g.fillRect(0, 0, 10, h); g.fillRect(0, 0, w, 6);
+  });
+}

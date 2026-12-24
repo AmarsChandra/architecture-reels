@@ -1,0 +1,24 @@
+{
+ "building": "Eiffel Tower",
+ "city": "Paris",
+ "architect": "Gustave Eiffel (engineers Maurice Koechlin and Emile Nouguier, architect Stephen Sauvestre)",
+ "year": 1889,
+ "facts": [
+  {"claim": "The 1886 competition for the 1889 Exposition Universelle asked entrants to study an iron tower on the Champ-de-Mars with a square base 125 m across and 300 m tall", "source": "https://toureiffel.paris/en/the-monument/history"},
+  {"claim": "Construction began in January 1887 and the tower was finished on 31 March 1889 for the World's Fair: two years, two months and five days", "source": "https://toureiffel.paris/en/the-monument/history ; https://www.france.fr/en/article/9-anecdotes-revealing-all-you-need-to-know-about-the-eiffel-tower/"},
+  {"claim": "A rival entry, Jules Bourdais' Sun Tower, was a masonry (stone) tower; Eiffel's was iron", "source": "https://www.archdaily.com/67788"},
+  {"claim": "The curvature of the uprights was mathematically determined to offer the most efficient wind resistance; Eiffel said the legs were shaped by the wind's action", "source": "https://toureiffel.paris/en/the-monument/history ; https://plus.maths.org/content/shaped-wind"},
+  {"claim": "Open iron lattice structure: wind passes through it rather than acting on solid walls", "source": "https://www.ce.jhu.edu/perspectives/studies/Eiffel Tower Files/ET_Geometry.htm"},
+  {"claim": "7,300 tonnes of iron", "source": "https://toureiffel.paris/en/the-monument/history"},
+  {"claim": "18,038 metallic parts (about 18,000)", "source": "https://toureiffel.paris/en/the-monument/history ; https://www.toureiffel.paris/en/news/130-years/how-did-they-build-tower-so-quickly"},
+  {"claim": "2,500,000 rivets; only a third were inserted on site, i.e. two thirds went in at the factory", "source": "https://toureiffel.paris/en/the-monument/history"},
+  {"claim": "Parts were traced, cut and drilled in the Eiffel workshops at Levallois-Perret, just outside Paris; about 5,300 workshop drawings", "source": "https://www.toureiffel.paris/en/news/130-years/how-did-they-build-tower-so-quickly ; https://artsandculture.google.com/exhibit/AQIqOkVv"},
+  {"claim": "Four legs on separate foundations; the two Seine-side legs used compressed-air caissons to dig below water level", "source": "https://www.toureiffel.paris/en/news/history-and-culture/foundations-and-basements-eiffel-tower"},
+  {"claim": "Sand boxes and hydraulic jacks (later replaced by permanent wedges) let the girders be positioned to an accuracy of one millimetre where the four legs joined at the first floor", "source": "https://toureiffel.paris/en/the-monument/history ; https://www.gracesguide.co.uk/Eiffel_Tower"},
+  {"claim": "First floor completed 1 April 1888", "source": "https://toureiffel.paris/en/the-monument/history"},
+  {"claim": "Above the first level, 'creeper' steam cranes climbed up inside the legs on the runners later used by the elevators", "source": "https://theconstructor.org/case-study/eiffel-tower-construction-features/75182/ ; https://toureiffel.paris/en/the-monument/history"},
+  {"claim": "Iron expands in summer heat, so the tower gets taller and leans slightly away from the sun (magnitude varies by source: official site says a few millimetres; other outlets 12-15 cm, so no number is spoken)", "source": "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size ; https://www.snexplores.org/article/fun-facts-about-eiffel-tower"},
+  {"claim": "Eiffel only had a 20-year permit for the land; the tower's use as a giant radio antenna (military wireless telegraphy) saved it from demolition", "source": "https://www.toureiffel.paris/en/news/130-years/how-did-radio-save-tower ; https://www.history.com/articles/eiffel-tower-survival"},
+  {"claim": "Tallest structure in the world until the Chrysler Building (1930)", "source": "https://www.history.com/articles/eiffel-tower"}
+ ]
+}

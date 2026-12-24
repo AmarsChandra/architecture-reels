@@ -326,7 +326,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const flee = prog(t, T0(10) + 0.5, 1.4, ease.in);
       bg.m.visible = t >= T0(8) + 0.3 && t < T1(10) && flee < 0.98;
       if (!bg.m.visible) return;
-      const u = ((t * 0.35 + bg.ph) % 1), z = lerp(7.2, 1.0, u) + flee * 5;
+      const u = ((t * 0.6 + bg.ph) % 1), z = lerp(7.2, 1.0, u) + flee * 5;
       bg.m.position.set(bg.b.x + (bg.side ? 0.26 : -0.26) + flee * (bg.side ? 2 : -2), bg.b.y - 0.1 + Math.sin(t * 9 + bg.ph) * 0.05 - flee * 2, z);
       bg.m.rotation.y = bg.side ? Math.PI / 2 : -Math.PI / 2;
     });
@@ -375,12 +375,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     let gOn = false;
     if (t >= T0(14) - 0.1 && t < T0(15)) {
       gOn = true; const k = prog(t, T0(14) - 0.1, 1.3, ease.out);
-      gus.position.set(lerp(24, 12.5, k), lerp(60, GUSP.b[1] + 0.02, k), lerp(16, 7.15, k)); gus.rotation.y = 2.4 + (k > 0.98 ? Math.sin(t * 2.5) * 0.3 : 0); gus.userData.flap(t, k < 0.98);
+      gus.position.set(lerp(24, 12.5, k), lerp(60, GUSP.b[1] + 0.02, k), lerp(16, 7.15, k)); gus.rotation.y = -0.85 + (k > 0.98 ? Math.sin(t * 2.5) * 0.3 : 0); gus.userData.flap(t, k < 0.98);
       // the pole barely notices
       GUSP.m.rotation.z = 0;
     } else if (t >= T0(19) + 0.6) {
       gOn = true; const k = prog(t, T0(19) + 0.6, 1.5, ease.out);
-      gus.position.set(lerp(30, gusRoof.x, k), lerp(78, gusRoof.y, k), lerp(26, gusRoof.z, k)); gus.rotation.y = 2.2 + (k > 0.98 ? Math.sin(t * 2) * 0.25 : 0); gus.userData.flap(t, k < 0.98);
+      gus.position.set(lerp(30, gusRoof.x, k), lerp(78, gusRoof.y, k), lerp(26, gusRoof.z, k)); gus.rotation.y = -0.9 + (k > 0.98 ? Math.sin(t * 2) * 0.3 : 0); gus.userData.flap(t, k < 0.98);
     }
     gus.visible = gOn;
     show(lblLoad, t, T0(14) + 1.6, T0(15));
@@ -431,11 +431,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(1), orbit: { center: [0, 30, 4], radius: 95, radius2: 78, height: 6, height2: 20, a0: 0.75, a1: -0.15, lookY: 6 }, push: 0 })                          // S1 stilts rise
     .add({ t0: T0(2), from: { pos: [16, 48, 30], look: [0, 44, 7] }, to: { pos: [-6, 12, 40], look: [0, 30, 6] }, ease: ease.inOut, push: 0, drift: 0.2 })                 // S2-3 wobble + scree
     .add({ t0: T0(4), from: { pos: [8, 32, 40], look: [0, 40, 0] }, to: { pos: [4, 55, 30], look: [0, 54, 0] }, ease: ease.linear, push: 0 })                              // S4 twist
-    .add({ t0: T0(5), from: { pos: [15, 54, 15], look: [0, 49.6, 1] }, to: { pos: [9, 51.5, 9.5], look: [0, 49.7, 0.5] }, push: 0.05 })                                   // S5 x-ray, one beam
-    .add({ t0: T0(6), from: { pos: [-20, 56, 15], look: [-4, 49.5, 1] }, to: { pos: [15, 54, 13], look: [3, 49.5, 1] }, push: 0.05, drift: 0.1 })                        // S6 holes + beams
+    .add({ t0: T0(5), from: { pos: [19, 56, 18], look: [0, 49.6, 1] }, to: { pos: [8, 51, 8.5], look: [0, 49.7, 0.5] }, push: 0.05, drift: 0.25 })                                   // S5 x-ray, one beam
+    .add({ t0: T0(6), from: { pos: [-20, 56, 15], look: [-4, 49.5, 1] }, to: { pos: [15, 54, 13], look: [3, 49.5, 1] }, push: 0.08, drift: 0.3 })                        // S6 holes + beams
     .add({ t0: T0(7), orbit: { center: [0, 52, 2], radius: 46, radius2: 38, height: 4, height2: 10, a0: -0.85, a1: 0.55, lookY: 3 }, push: 0 })                           // S7 27 beams + halls drop
-    .add({ t0: T0(8), from: { pos: [6, 46.6, 13.5], look: [0, 49.6, 6] }, to: { pos: [-4, 47.4, 11.5], look: [0, 49.7, 6.2] }, push: 0.06, drift: 0.12 })                // S8-10 rot, oil
-    .add({ t0: T0(11), from: { pos: [-34, 55, 13], look: [-20, 50.5, 1.5] }, to: { pos: [-28, 53, 10], look: [-17, 50, 2] }, push: 0.05 })                               // S11 visitors
+    .add({ t0: T0(8), from: { pos: [8, 46.2, 14.5], look: [0, 49.6, 6] }, to: { pos: [-5.5, 47.6, 10.8], look: [0, 49.7, 6.2] }, push: 0.06, drift: 0.3 })                // S8-10 rot, oil
+    .add({ t0: T0(11), from: { pos: [-40, 58, 17], look: [-20, 50.5, 1.5] }, to: { pos: [-27, 52.5, 9], look: [-17, 50, 2] }, push: 0.05, drift: 0.3 })                               // S11 visitors
     .add({ t0: T0(12), from: { pos: [12, 34, 22], look: [0, 46, 4] }, to: { pos: [-8, 37, 19], look: [0, 47, 4] }, push: 0.05 })                                         // S12 poles grow
     .add({ t0: T0(13), from: { pos: [28, 46, 18], look: [0, 50, 0] }, to: { pos: [20, 50, 12], look: [-2, 52, -0.5] }, push: 0.05 })                                       // S13 load into rock
     .add({ t0: T0(14), from: { pos: [24, 56, 20], look: [12.5, 51.5, 7] }, to: { pos: [16.5, 53, 12.5], look: [12.5, 52.2, 7.1] }, push: 0.03, drift: 0.25 })              // S14 Gus
@@ -443,7 +443,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(17), from: { pos: [30, 4, 36], look: [16, 22, 6] }, to: { pos: [24, 55, 24], look: [-2, 52, 4] }, ease: ease.inOut, push: 0, drift: 0.15 })             // S17 height + walkways
     .add({ t0: T0(18), from: { pos: [-22, 55, 15], look: [-10, 53, 3] }, to: { pos: [16, 56, 14], look: [6, 53.5, 3] }, push: 0, drift: 0.08 })                           // S18 lanterns
     .add({ t0: T0(19), from: { pos: [75, 30, 140], look: [0, 60, 0] }, to: { pos: [34, 58, 76], look: [0, 70, 0] }, ease: ease.inOut, push: 0, drift: 0.12 })              // S19 hero
-    .add({ t0: T0(20), from: { pos: [18, 70, 13], look: [g.x, g.y + 0.9, g.z] }, to: { pos: [13.6, 68.8, 7], look: [g.x, g.y + 0.8, g.z] }, push: 0, drift: 0.35 });       // S20 Gus on the roof
+    .add({ t0: T0(20), from: { pos: [-8, 62, 24], look: [g.x - 2, g.y - 1.5, g.z] }, to: { pos: [17, 69.6, 9.5], look: [g.x, g.y + 0.8, g.z] }, ease: ease.linear, push: 0, drift: 0.3 });       // S20 Gus on the roof
 
   const W = words || [];
   const at = re => (W.find(w => re.test(w.w)) || {}).s;

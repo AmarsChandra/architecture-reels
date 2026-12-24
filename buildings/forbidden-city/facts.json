@@ -1,0 +1,60 @@
+{
+ "building": "Hall of Supreme Harmony (Taihedian), Forbidden City",
+ "city": "Beijing",
+ "architect": "Ming imperial builders (palace built 1406-1420; hall last rebuilt 1695-1697)",
+ "year": 1420,
+ "facts": [
+  {
+   "claim": "Problem: Beijing sits in an earthquake zone; the Forbidden City has survived more than 200 major earthquakes in its roughly 600-year history, including the 1976 Tangshan quake (magnitude 7.8)",
+   "source": "https://www.xinhuanet.com/english/2017-08/03/c_136495692.htm"
+  },
+  {
+   "claim": "About 200 devastating earthquakes survived (corroborating report)",
+   "source": "https://en.people.cn/n3/2017/0727/c90000-9247511.html"
+  },
+  {
+   "claim": "Solution: the wooden buildings are joined by mortise-and-tenon joints without any nails, steel plates or bolts; the joints consume seismic energy when the structure deforms",
+   "source": "https://openaccess.library.uitm.edu.my/find/Record/doaj-art-70dffaaa352e418e9e1747d253a5424b/Description"
+  },
+  {
+   "claim": "Built to withstand earthquakes without using a single nail",
+   "source": "https://www.scmp.com/news/china/article/2184030/china-built-forbidden-city-withstand-earthquakes-without-using-single"
+  },
+  {
+   "claim": "Solution: columns are supported without fasteners on stone bases (cornerstones); in a shake-table test of a scale model the columns were freestanding, and the bases shifted while the wooden structure stayed stable; at very strong shaking the columns started to move but did not crack",
+   "source": "https://en.wikipedia.org/wiki/Dougong ; https://www.chinadaily.com.cn/a/201708/11/WS59bb62e5a310d4d9ab7e3d5c_5.html ; https://inhabitat.com/?p=966610"
+  },
+  {
+   "claim": "Solution: dougong bracket sets carry the roof load down to the columns and dissipate seismic energy through friction, compression and rotation, held together only by friction fit and the weight of the roof; compared to car shock absorbers",
+   "source": "https://en.wikipedia.org/wiki/Dougong ; https://www.chinadaily.com.cn/a/201708/11/WS59bb62e5a310d4d9ab7e3d5c_5.html"
+  },
+  {
+   "claim": "About 650 sets of dougong sit beneath the eaves of the Hall of Supreme Harmony, transferring the roof's load to the columns",
+   "source": "https://www.chinadaily.com.cn/a/202311/28/WS65652f02a31090682a5f04d7_3.html"
+  },
+  {
+   "claim": "The Hall of Supreme Harmony: about 64 m long, 37 m deep, about 35 m tall, area about 2,377 m2; eleven bays wide; 72 pillars in six rows support the roof",
+   "source": "https://en.wikipedia.org/wiki/Hall_of_Supreme_Harmony ; https://www.travelchinaguide.com/attraction/beijing/forbidden/supreme.htm"
+  },
+  {
+   "claim": "Problem/solution: the hall stands on a three-tier white marble terrace about 8 m high, surrounded by marble railings, lifting it above the courtyard",
+   "source": "https://www.travelchinaguide.com/attraction/beijing/forbidden/supreme.htm"
+  },
+  {
+   "claim": "Solution: a total of 1,142 stone dragon-head spouts in the base platforms of the three main halls drain rainwater away and prevent water accumulating around the halls",
+   "source": "https://news.cgtn.com/news/2023-08-05/Ancient-drainage-system-at-Palace-Museum-still-functional-today-1m1l15PyKNG/index.html ; https://artsandculture.google.com/asset/dragon-spouts-chishou-lit-“chi-dragon-head”/EQGQEralFufHfQ"
+  },
+  {
+   "claim": "Solution: the palace grounds slope gently from high in the north to low in the south (about 1.22 m fall), and sideways away from the central axis; water collects in ditches, flows to the Inner Golden Water River and out through the southeast corner into the moat",
+   "source": "https://www.travelchinaguide.com/attraction/beijing/forbidden-city/drainage-system.htm ; https://www.chinadaily.com.cn/china/2016-07/22/content_26183948.htm"
+  },
+  {
+   "claim": "The drainage system has kept the complex flood-free during most rainstorms since construction (not literally never)",
+   "source": "https://news.cgtn.com/news/2024-08-01/Ancient-drainage-system-keeps-Palace-Museum-flood-free-1vI8aZmIrIc/share_amp.html"
+  },
+  {
+   "claim": "Double-eaved hip roof (highest rank) covered in yellow glazed tiles; ten figurines on each roof corner, more than on any other ancient building",
+   "source": "https://artsandculture.google.com/asset/ten-figurines-on-the-roof-corners-of-the-hall-of-supreme-harmony-1/RAFZz6I55XDbqA"
+  }
+ ]
+}

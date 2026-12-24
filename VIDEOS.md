@@ -1,6 +1,6 @@
 # All videos
 
-192 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+197 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -18,6 +18,7 @@
 | [Atomium](videos/atomium.mp4) | Brussels | 1958 | 73 s | [source](buildings/atomium/) |
 | [Bahrain World Trade Center](videos/bahrain-world-trade-center.mp4) | Manama | 2008 | 76 s | [source](buildings/bahrain-world-trade-center/) |
 | [Bank of Georgia Headquarters (former Ministry of Highway Construction)](videos/bank-of-georgia.mp4) | Tbilisi, Georgia | 1975 | 74 s | [source](buildings/bank-of-georgia/) |
+| [Beijing Daxing International Airport](videos/daxing-airport.mp4) | Beijing | 2019 | 80 s | [source](buildings/daxing-airport/) |
 | [Beijing National Aquatics Center (Water Cube)](videos/water-cube.mp4) | Beijing | 2008 | 78 s | [source](buildings/water-cube/) |
 | [Beijing National Stadium (Bird's Nest)](videos/birds-nest.mp4) | Beijing | 2008 | 80 s | [source](buildings/birds-nest/) |
 | [The Big Chicken](videos/big-chicken.mp4) | Marietta, Georgia, USA | 1963 | 66 s | [source](buildings/big-chicken/) |
@@ -75,6 +76,7 @@
 | [Haines Shoe House](videos/haines-shoe-house.mp4) | Hellam Township, York County, Pennsylvania, USA | 1948 | 64 s | [source](buildings/haines-shoe-house/) |
 | [Hallgrímskirkja](videos/hallgrimskirkja.mp4) | Reykjavík | 1986 | 80 s | [source](buildings/hallgrimskirkja/) |
 | [Hang Nga Guesthouse (Crazy House)](videos/crazy-house.mp4) | Da Lat, Vietnam | 1990 | 68 s | [source](buildings/crazy-house/) |
+| [Hanging Temple (Xuankong Temple)](videos/hanging-temple.mp4) | Hunyuan County, Datong, Shanxi | 491 | 74 s | [source](buildings/hanging-temple/) |
 | [Harbin Opera House](videos/harbin-opera-house.mp4) | Harbin | 2015 | 74 s | [source](buildings/harbin-opera-house/) |
 | [Harpa Concert Hall and Conference Centre](videos/harpa-concert-hall.mp4) | Reykjavik, Iceland | 2011 | 81 s | [source](buildings/harpa-concert-hall/) |
 | [Hearst Tower](videos/hearst-tower.mp4) | New York | 2006 | 79 s | [source](buildings/hearst-tower/) |
@@ -87,6 +89,7 @@
 | [Inntel Hotel Amsterdam-Zaandam](videos/inntel-hotel-zaandam.mp4) | Zaandam, Netherlands | 2010 | 69 s | [source](buildings/inntel-hotel-zaandam/) |
 | [The Interlace](videos/the-interlace.mp4) | Singapore | 2013 | 78 s | [source](buildings/the-interlace/) |
 | [Jean-Marie Tjibaou Cultural Centre](videos/tjibaou-cultural-centre.mp4) | Nouméa, New Caledonia | 1998 | 79 s | [source](buildings/tjibaou-cultural-centre/) |
+| [Jeddah Tower (formerly Kingdom Tower)](videos/jeddah-tower.mp4) | Jeddah | under construction; completion targeted for 2028 | 80 s | [source](buildings/jeddah-tower/) |
 | [Jewel Changi Airport](videos/jewel-changi-airport.mp4) | Singapore | 2019 | 71 s | [source](buildings/jewel-changi-airport/) |
 | [Kansai International Airport](videos/kansai-airport.mp4) | Osaka | 1994 | 79 s | [source](buildings/kansai-airport/) |
 | [Kingdom Centre](videos/kingdom-centre.mp4) | Riyadh | 2002 | 70 s | [source](buildings/kingdom-centre/) |
@@ -161,6 +164,7 @@
 | [Sharp Centre for Design](videos/sharp-centre-for-design.mp4) | Toronto | 2004 | 70 s | [source](buildings/sharp-centre-for-design/) |
 | [Shell Service Station](videos/shell-service-station.mp4) | Winston-Salem, North Carolina, USA | 1930 | 72 s | [source](buildings/shell-service-station/) |
 | [Shukhov Radio Tower (Shabolovka Tower)](videos/shukhov-tower.mp4) | Moscow | 1922 | 77 s | [source](buildings/shukhov-tower/) |
+| [Sky Pool, Embassy Gardens](videos/sky-pool.mp4) | London | 2021 | 79 s | [source](buildings/sky-pool/) |
 | [Solomon R. Guggenheim Museum](videos/guggenheim-new-york.mp4) | New York City, USA | 1959 | 77 s | [source](buildings/guggenheim-new-york/) |
 | [Space Needle](videos/space-needle.mp4) | Seattle | 1962 | 68 s | [source](buildings/space-needle/) |
 | [Sphere](videos/the-sphere.mp4) | Las Vegas | 2023 | 76 s | [source](buildings/the-sphere/) |
@@ -196,3 +200,4 @@
 | [Winchester Mystery House](videos/winchester-mystery-house.mp4) | San Jose, California, USA | 1886 | 72 s | [source](buildings/winchester-mystery-house/) |
 | [Xanadu House (Kissimmee)](videos/xanadu-house.mp4) | Kissimmee, Florida, USA | 1983 | 71 s | [source](buildings/xanadu-house/) |
 | [Zeitz MOCAA (Zeitz Museum of Contemporary Art Africa)](videos/zeitz-mocaa.mp4) | Cape Town | 2017 | 79 s | [source](buildings/zeitz-mocaa/) |
+| [Zhangjiajie Grand Canyon Glass Bridge](videos/zhangjiajie-glass-bridge.mp4) | Zhangjiajie (Hunan, China) | 2016 | 79 s | [source](buildings/zhangjiajie-glass-bridge/) |

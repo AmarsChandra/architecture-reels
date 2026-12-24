@@ -1,0 +1,56 @@
+{
+ "building": "Al-Khazneh (the Treasury)",
+ "city": "Petra",
+ "architect": "Nabataean stone carvers (unknown)",
+ "year": "early 1st century AD (likely reign of Aretas IV; not directly dated)",
+ "facts": [
+  {
+   "claim": "Facade is about 39.5-39.6 m high (almost 40 m) and about 25-28 m wide",
+   "source": "https://pdtra.gov.jo/EN/ListDetails/Historical_Location/1234/2"
+  },
+  {
+   "claim": "Facade measured 24.9 m wide x 38.77 m high to the top of the urn",
+   "source": "https://dome.mit.edu/handle/1721.3/73429"
+  },
+  {
+   "claim": "Cut directly from the pink sandstone cliff face rather than built from blocks",
+   "source": "https://courses.lumenlearning.com/suny-arthistory1/chapter/petra-rock-cut-facades"
+  },
+  {
+   "claim": "Rock-cut facades were carved from the top down, starting from a blank face, ledge by ledge, with carvers standing on rock-cut platforms they then cut away",
+   "source": "https://www.asme.org/topics-resources/content/engineering-behind-a-world-wonder"
+  },
+  {
+   "claim": "Facade has columns with Corinthian-style capitals and carved figures; a central tholos topped by an urn",
+   "source": "https://www.wikipedia.com/wiki/Khazneh"
+  },
+  {
+   "claim": "Legend says a pharaoh's treasure was hidden in the urn (hence 'Treasury'); the urn is solid sandstone",
+   "source": "https://www.wikipedia.com/wiki/Khazneh"
+  },
+  {
+   "claim": "Likely built as a mausoleum (royal tomb), probably under King Aretas IV, early 1st century AD",
+   "source": "https://www.wikipedia.com/wiki/Khazneh"
+  },
+  {
+   "claim": "The Siq is a winding canyon about 1.2 km long, 3 to 12 m wide, with walls up to about 80 m high; it opens directly onto the Treasury",
+   "source": "https://pdtra.gov.jo/Pages/viewpage?pageID=107"
+  },
+  {
+   "claim": "Petra receives only about 6 inches of rain per year; Nabataean system included canals, tunnel, reservoirs, cisterns, piping and flood-control dams",
+   "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/petra"
+  },
+  {
+   "claim": "A dam at the Siq entrance (Bab as-Siq) diverted Wadi Musa floodwater through an 88 m rock-cut tunnel (Al-Mudhlim) around the mountain, away from the Siq",
+   "source": "https://visitpetra.jo/en/Location/101"
+  },
+  {
+   "claim": "Flood diversion kept silt-laden floodwater away from the monuments; Siq water channel/pipeline fed by the Ain Mousa spring, with terracotta pipes along the wall",
+   "source": "https://www.mdpi.com/2073-4441/12/12/3498"
+  },
+  {
+   "claim": "Petra's population peaked at about 20,000 people",
+   "source": "https://www.amnh.org/explore/ology/archaeology/the-ancient-city-of-petra2"
+  }
+ ]
+}

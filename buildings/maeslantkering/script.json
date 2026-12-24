@@ -1,0 +1,90 @@
+{
+ "slug": "maeslantkering",
+ "title": "How the Maeslantkering was designed",
+ "sentences": [
+  {
+   "text": "Your job: shield Rotterdam from North Sea storms, without blocking the river into Europe's biggest port.",
+   "visual": "low fast fly along the river mouth, container ships and tugs streaming past, waves"
+  },
+  {
+   "text": "So you start simple, with a solid dam straight across the river.",
+   "visual": "concrete dam rises across the channel"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on a container ship heading for the dam"
+  },
+  {
+   "text": "A dam would lock every container ship out of the port.",
+   "visual": "ships pile up in a queue at the dam, honk bubble"
+  },
+  {
+   "text": "So you keep the river open, and plan a gate that only shuts for storms.",
+   "visual": "dam sinks away, ships flow again, storm clouds on horizon"
+  },
+  {
+   "text": "Trouble is, the river here is three hundred and sixty meters wide.",
+   "visual": "red dimension line spans the river, label 360 m"
+  },
+  {
+   "text": "So you split it into two curved gates, each two hundred and ten meters long and twenty two meters tall.",
+   "visual": "two curved white gates pop up in the river, labels 210 m and 22 m"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "gates lift off the water"
+  },
+  {
+   "text": "When it's calm, the gates hide in dry docks on each bank, so ships sail straight past.",
+   "visual": "gates swing back into docks on both banks, ship sails through the open channel"
+  },
+  {
+   "text": "Each gate swings on a steel arm two hundred and thirty seven meters long, longer than two football fields.",
+   "visual": "fly along the giant truss arm, two football pitches drawn beside it"
+  },
+  {
+   "text": "But a gate that big has to swing sideways, and also rise and sink.",
+   "visual": "gate rocks up and down, warning sign at the arm's tip"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "push in on the arm's end"
+  },
+  {
+   "text": "You end each arm in a giant steel ball joint, ten meters wide and six hundred and eighty tons.",
+   "visual": "x-ray: huge ball in socket glows, rotates; label 10 m and 680 t"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "storm sky darkens, waves grow"
+  },
+  {
+   "text": "When a storm comes, you flood the docks, the hollow gates float out, and they meet in the middle.",
+   "visual": "water pours into docks, gates float and swing out, meet in mid river"
+  },
+  {
+   "text": "Then you fill them with water, and they sink onto the riverbed like a wall.",
+   "visual": "x-ray: gates fill with blue water and sink, surge waves hit"
+  },
+  {
+   "text": "And if the river backs up behind them, the gates float up to let it drain out to sea.",
+   "visual": "gates rise a little, river water spills under them seaward"
+  },
+  {
+   "text": "Gus the pigeon naps on a gate in the dock, wakes up mid river, and acts like he planned it.",
+   "visual": "Gus asleep on gate (Zzz), gate floats out, Gus wakes surrounded by waves, salutes"
+  },
+  {
+   "text": "For the grand finale, no human pushes the button: a computer closes the barrier when it predicts water three meters above normal.",
+   "visual": "control room with screens, water level graph crosses 3 m line, button presses itself"
+  },
+  {
+   "text": "And that, my friend, is how you design the Maeslantkering in Rotterdam.",
+   "visual": "golden hour hero shot of open gates in docks, ship passing, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on top of the ball joint, camera rises"
+  }
+ ]
+}
