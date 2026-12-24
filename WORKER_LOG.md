@@ -32,3 +32,4 @@
 - tower-bridge | 69.2s | QA PASS (motion 4.30) | castle-wall opener is very close-up; glass-floor shot is simplified
 - wat-rong-khun | 68.0s | QA PASS (motion 4.57) | S6 opens on empty grass before the bridge pops; WC sign small
 - saint-basils-cathedral | 69.8s | QA PASS (motion 4.53) | ninth chapel is subtle; architect refusal shot uses a generic figure
+- sanzhi-ufo-houses | 81.7s | QA PASS (motion 4.09) | motion just over threshold (4.09); palm leaf briefly crosses S4 opener
