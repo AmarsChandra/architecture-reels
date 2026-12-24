@@ -18,3 +18,5 @@
 - inntel-hotel-zaandam — 69.1 s — QA PASS (motion 10.18, hook 13.83, clipped 0) — known issues: none (first QA failed only because facts spelled 40 as a word; fixed)
 - the-shard (fix) — 73.2 s — QA PASS (motion 8.25, hook 8.94, clipped 0) — fixed: 'Who stole our sun?' bubble ran off the frame; now smaller, higher, drawn on top and hidden before the camera reaches it
 - dragon-bridge — 66.1 s — QA PASS (motion 7.25, hook 7.36, clipped 1 s) — known issues: none major
+- lotus-building — 68.2 s — QA PASS (motion 6.34, hook 5.77, clipped 2 s) — known issues: interior shot is stylised
+- bank-of-georgia — 73.9 s — QA PASS (motion 8.11, hook 7.97, clipped 0 s) — known issues: none major
