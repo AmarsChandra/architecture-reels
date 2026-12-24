@@ -12,3 +12,4 @@
 - NOTE: elephant-tower duplicates elephant-building (Bangkok) committed earlier on claude/reels-worker-b; keep whichever is better
 - selfridges-birmingham — 73.9 s — QA PASS (motion 9.35, hook 6.76, dead 0%, clipped 1 s [29]) — known issues: none major; re-rendered to move camera out of car park
 - big-duck — 67.2 s — QA PASS (motion 5.63, hook 6.91, dead 0%, clipped 0 s) — known issues: DUPLICATE of big-duck pushed on claude/reels-worker-b at 22:55 (mine was already rendering); same slug, keep one
+- waldspirale — 67.9 s — QA PASS (motion 12.85, hook 12.97, clipped 0) — known issues: none; started before the A–M split, no other worker has it
