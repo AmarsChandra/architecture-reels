@@ -1,0 +1,61 @@
+{
+ "building": "Shukhov Radio Tower (Shabolovka Tower)",
+ "city": "Moscow",
+ "architect": "Vladimir Shukhov (engineer)",
+ "year": 1922,
+ "facts": [
+  {
+   "claim": "Built 1920-1922 on Shabolovka Street in Moscow as a radio broadcasting tower, designed by engineer Vladimir Shukhov",
+   "source": "https://en.wikipedia.org/wiki/Shukhov_Tower"
+  },
+  {
+   "claim": "Problem: metal shortage after World War I and the Civil War; the initial project had to be rejected. Solution: a much lighter, shorter tower using 240 tons of steel allocated from military stocks",
+   "source": "https://en.wikipedia.org/wiki/Shukhov_Tower"
+  },
+  {
+   "claim": "Shukhov's first design (February 1919): 350 m tall, nine hyperboloid sections, about 2,200 tons; built version has six sections",
+   "source": "https://en.wikipedia.org/wiki/Shukhov_Tower"
+  },
+  {
+   "claim": "For comparison the Eiffel Tower weighs about 7,300 tons (sources range 7,000-10,000 t; Wikipedia's comparison uses 7,300)",
+   "source": "https://en.wikipedia.org/wiki/Shukhov_Tower"
+  },
+  {
+   "claim": "Height: 160 m to the tip (structure about 148.5-150 m in other sources)",
+   "source": "https://en.wikipedia.org/wiki/Shukhov_Tower; https://structurae.net/en/structures/shukhov-tower"
+  },
+  {
+   "claim": "Six stacked sections, each an independent hyperboloid resting on the larger one below, each about 25 m high",
+   "source": "https://en.wikipedia.org/wiki/Shukhov_Tower"
+  },
+  {
+   "claim": "Hyperboloid principle: a doubly ruled surface, so a curved lattice can be built entirely from straight members (Shukhov patent granted 12 March 1899: load-bearing structure of crossing straight beams, tubes or angle profiles)",
+   "source": "https://en.wikipedia.org/wiki/Hyperboloid_structure"
+  },
+  {
+   "claim": "Problem: wind on a tall tower. Solution: the open steel lattice shell experiences minimum wind load; the lightness improves wind performance",
+   "source": "https://en.wikipedia.org/wiki/Hyperboloid_structure; https://phys.org/news/2011-09-eiffel-tower.pdf"
+  },
+  {
+   "claim": "Problem: no cranes or scaffolding. Solution: telescopic assembly; sections built at ground level (inside the tower) and raised one after another with winches",
+   "source": "https://en.wikipedia.org/wiki/Shukhov_Tower; https://meduza.io/en/feature/2026/09/30/moscow-is-about-to-restore-its-landmark-1922-shukhov-radio-tower-by-dismantling-it-and-replacing-almost-all-of-its-original-steel"
+  },
+  {
+   "claim": "Five wooden winches did the lifting and were moved up to the upper sections as work progressed",
+   "source": "https://en.wikipedia.org/wiki/Shukhov_Tower"
+  },
+  {
+   "claim": "Sixth section installed and secured on 14 February 1922",
+   "source": "https://en.wikipedia.org/wiki/Shukhov_Tower"
+  },
+  {
+   "claim": "Preservation: the corroded tower needs restoration; specialists debate how to renew worn elements while keeping original metal (damaged elements that lost cross-section must be replaced; a 2026 plan reportedly replaces almost all original steel)",
+   "source": "https://www.e3s-conferences.org/articles/e3sconf/abs/2023/47/e3sconf_form2023_02028/e3sconf_form2023_02028.html; https://www.wmf.org/project/shukhov-tower; https://meduza.io/en/feature/2026/09/30/moscow-is-about-to-restore-its-landmark-1922-shukhov-radio-tower-by-dismantling-it-and-replacing-almost-all-of-its-original-steel"
+  },
+  {
+   "claim": "Derived comparison: 240 t / 7,300 t = about 3%, 'a fraction of the Eiffel Tower's metal'",
+   "source": "derived from the 240 t and 7,300 t figures above",
+   "derived": true
+  }
+ ]
+}

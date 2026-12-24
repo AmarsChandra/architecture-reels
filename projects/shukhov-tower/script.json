@@ -1,0 +1,94 @@
+{
+ "slug": "shukhov-tower",
+ "title": "How the Shukhov Tower was designed",
+ "sentences": [
+  {
+   "text": "You need a radio tower in Moscow, as tall as possible, and the city has almost no steel.",
+   "visual": "Moscow street at dawn, empty radio yard, steel pile tiny, crowd and trams"
+  },
+  {
+   "text": "So you start simple, and copy the Eiffel Tower.",
+   "visual": "heavy four-legged iron tower rises from the yard"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "Gus lands on the heavy tower, it creaks"
+  },
+  {
+   "text": "The Eiffel Tower ate seven thousand three hundred tonnes of iron, and you get two hundred and forty.",
+   "visual": "huge iron pile vs tiny steel pile, labels 7,300 t and 240 t"
+  },
+  {
+   "text": "So you ditch the heavy legs, and grab straight steel bars.",
+   "visual": "heavy tower sinks away, straight bars drop in"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "bars stand vertical in a ring"
+  },
+  {
+   "text": "Stand them in a circle, twist the top ring, and the straight bars pull into a curved waist.",
+   "visual": "top ring rotates, bars lean, waist forms"
+  },
+  {
+   "text": "That's a hyperboloid, and a second set leaning the other way locks it stiff.",
+   "visual": "second family of bars appears crossing, rings snap on, label HYPERBOLOID"
+  },
+  {
+   "text": "But tall towers have to fight the wind.",
+   "visual": "wind arrows push at a solid tube, it wobbles"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on the lattice"
+  },
+  {
+   "text": "Your mesh is mostly holes, so the wind slips right through.",
+   "visual": "wind streaks pass through the lattice"
+  },
+  {
+   "text": "Now you stack them, each about twenty five metres tall, skinnier as you go.",
+   "visual": "sections stack up, label 25 m"
+  },
+  {
+   "text": "Your first sketch had nine, reaching three hundred and fifty metres, but the steel only covers six.",
+   "visual": "ghost nine-stack 350 m, ghost top fades, six remain"
+  },
+  {
+   "text": "Trouble is, you have no giant cranes, or even scaffolding.",
+   "visual": "crane appears with red X"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "inside the base looking up"
+  },
+  {
+   "text": "You build each section on the ground, inside the one below, then winch it up like a telescope.",
+   "visual": "section rises through the inside of the tower"
+  },
+  {
+   "text": "Five wooden winches do the lifting, climbing higher every time.",
+   "visual": "five winches turning, cables taut"
+  },
+  {
+   "text": "Gus the pigeon hitches a ride on every lift, and still tells everyone he built it.",
+   "visual": "Gus riding the rising section, bubble 'I built this'"
+  },
+  {
+   "text": "It reaches one hundred and sixty metres, with a fraction of the Eiffel Tower's metal.",
+   "visual": "full tower orbit, label 160 m"
+  },
+  {
+   "text": "For the grand finale, it has to survive a century of rust, so engineers now argue over how to swap bars without losing the original.",
+   "visual": "rusty bars glow, a few swapped for new ones"
+  },
+  {
+   "text": "And that, my friend, is how you design the Shukhov Tower in Moscow.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the top ring"
+  }
+ ]
+}

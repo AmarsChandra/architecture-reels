@@ -1,0 +1,61 @@
+{
+ "building": "Tianjin Binhai Library",
+ "city": "Tianjin",
+ "architect": "MVRDV with the Tianjin Urban Planning and Design Institute (TUPDI)",
+ "year": 2017,
+ "facts": [
+  {
+   "claim": "Co-designed by MVRDV and the architecture branch of the Tianjin Urban Planning and Design Institute; opened in 2017 in Tianjin's Binhai New Area",
+   "source": "https://regional.chinadaily.com.cn/tianjin/binhain/2019-07/31/c_429670.htm"
+  },
+  {
+   "claim": "One of the five central buildings of the new Binhai Cultural Center",
+   "source": "https://www.dezeen.com/2017/11/04/mvrdv-tianjin-binhai-public-library-giant-eye-china-winy-maas/"
+  },
+  {
+   "claim": "Took about 3 years from first sketch to opening (MVRDV: designed and built in a record time of three years)",
+   "source": "https://mvrdv.com/projects/246/tianjin-binhai-library"
+  },
+  {
+   "claim": "Holds up to 1.2 million books",
+   "source": "https://www.designboom.com/architecture/mvrdv-tianjin-binhai-library-china-11-02-2017/"
+  },
+  {
+   "claim": "33,700 m2 of floor area on 5 levels",
+   "source": "https://mvrdv.com/projects/246/tianjin-binhai-library"
+  },
+  {
+   "claim": "An oval opening punched through the building is propped open by 'the Eye', a luminous/mirrored sphere containing an auditorium",
+   "source": "https://mvrdv.com/projects/246/tianjin-binhai-library"
+  },
+  {
+   "claim": "Terraced bookshelves contour the curved atrium around the sphere and act as stairs and seating",
+   "source": "https://www.designboom.com/architecture/mvrdv-tianjin-binhai-library-china-11-02-2017/"
+  },
+  {
+   "claim": "The stepped shelves continue on the exterior: each level doubles as a louvre wrapping the glass facade, shading it from sun glare",
+   "source": "https://www.designboom.com/architecture/mvrdv-tianjin-binhai-library-china-11-02-2017/"
+  },
+  {
+   "claim": "Ground floor holds easy-access reading areas for children and the elderly plus the auditorium; reading rooms above; offices, meeting, computer and audio rooms and two rooftop patios on top",
+   "source": "https://www.dezeen.com/2016/06/23/tianjin-binhai-library-mvrdv-china-eye-shaped-nears-completion/"
+  },
+  {
+   "claim": "Because of the tight schedule, the upper-level rooms that would have given access to the top shelves were dropped (locally, against MVRDV's wishes)",
+   "source": "https://www.scmp.com/news/china/society/article/2122089/futuristic-chinese-library-defends-use-fake-books"
+  },
+  {
+   "claim": "The unreachable upper shelves are faced with perforated aluminium plates printed with images of books",
+   "source": "https://hongkongfp.com/2017/11/18/pictures-chinas-futuristic-library-fiction-books/"
+  },
+  {
+   "claim": "About 10,000 visitors a day in the first week after opening (up to 18,000 on some weekends)",
+   "source": "https://www.cnn.com/travel/article/tianjin-china-library"
+  }
+ ],
+ "left_out": [
+  "Auditorium seat count: sources disagree (110 vs 82)",
+  "Sphere diameter: no reliable source found",
+  "Exact opening date: sources say October/November 2017, not confirmed"
+ ]
+}

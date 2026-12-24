@@ -1,0 +1,111 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You get three
+Dialogue: 0,0:00:00.48,0:00:01.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Years to build
+Dialogue: 0,0:00:01.16,0:00:01.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A library for
+Dialogue: 0,0:00:01.92,0:00:02.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Over a million
+Dialogue: 0,0:00:02.58,0:00:03.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Books
+Dialogue: 0,0:00:03.34,0:00:03.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In a brand
+Dialogue: 0,0:00:03.82,0:00:04.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}New district of
+Dialogue: 0,0:00:04.64,0:00:04.99,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tianjin
+Dialogue: 0,0:00:04.99,0:00:05.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.66,0:00:06.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.38,0:00:06.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a big
+Dialogue: 0,0:00:06.76,0:00:07.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glass box full
+Dialogue: 0,0:00:07.62,0:00:08.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of rows and
+Dialogue: 0,0:00:08.36,0:00:09.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rows of metal
+Dialogue: 0,0:00:09.08,0:00:09.91,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stacks
+Dialogue: 0,0:00:09.92,0:00:10.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.72,0:00:11.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It looks like
+Dialogue: 0,0:00:11.20,0:00:12.15,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A warehouse
+Dialogue: 0,0:00:12.16,0:00:13.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And nobody crosses
+Dialogue: 0,0:00:13.00,0:00:13.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Town to take
+Dialogue: 0,0:00:13.72,0:00:14.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A selfie in
+Dialogue: 0,0:00:14.34,0:00:15.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A warehouse
+Dialogue: 0,0:00:15.12,0:00:16.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:16.06,0:00:16.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You punch an
+Dialogue: 0,0:00:16.44,0:00:17.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Oval hole straight
+Dialogue: 0,0:00:17.42,0:00:17.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Through the middle
+Dialogue: 0,0:00:17.94,0:00:18.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the box
+Dialogue: 0,0:00:18.76,0:00:19.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a giant
+Dialogue: 0,0:00:19.44,0:00:19.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eye
+Dialogue: 0,0:00:19.96,0:00:20.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then you drop
+Dialogue: 0,0:00:20.40,0:00:21.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A glowing ball
+Dialogue: 0,0:00:21.24,0:00:21.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into the hole
+Dialogue: 0,0:00:21.82,0:00:22.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}As the pupil
+Dialogue: 0,0:00:22.74,0:00:23.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And hide an
+Dialogue: 0,0:00:23.40,0:00:24.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Auditorium inside
+Dialogue: 0,0:00:24.38,0:00:24.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It
+Dialogue: 0,0:00:24.74,0:00:25.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:25.62,0:00:26.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1.2 million books
+Dialogue: 0,0:00:26.76,0:00:27.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still need somewhere
+Dialogue: 0,0:00:27.60,0:00:28.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To live
+Dialogue: 0,0:00:28.06,0:00:28.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the shelves
+Dialogue: 0,0:00:28.74,0:00:30.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Become the walls
+Dialogue: 0,0:00:30.02,0:00:30.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stepping up in
+Dialogue: 0,0:00:30.60,0:00:31.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}White waves around
+Dialogue: 0,0:00:31.40,0:00:32.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The eye
+Dialogue: 0,0:00:32.26,0:00:33.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Five levels high
+Dialogue: 0,0:00:33.36,0:00:34.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But stepped shelves
+Dialogue: 0,0:00:34.02,0:00:34.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Are basically a
+Dialogue: 0,0:00:34.94,0:00:36.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant staircase
+Dialogue: 0,0:00:36.02,0:00:36.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:36.82,0:00:37.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You let people
+Dialogue: 0,0:00:37.34,0:00:38.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Climb them
+Dialogue: 0,0:00:38.14,0:00:38.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So every shelf
+Dialogue: 0,0:00:38.92,0:00:39.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is also a
+Dialogue: 0,0:00:39.56,0:00:40.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Step
+Dialogue: 0,0:00:40.16,0:00:40.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A bench and
+Dialogue: 0,0:00:40.80,0:00:41.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A cozy reading
+Dialogue: 0,0:00:41.54,0:00:42.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Spot
+Dialogue: 0,0:00:42.10,0:00:42.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:42.54,0:00:43.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:43.12,0:00:43.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The shelves keep
+Dialogue: 0,0:00:43.72,0:00:44.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Going right through
+Dialogue: 0,0:00:44.56,0:00:45.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The glass and
+Dialogue: 0,0:00:45.20,0:00:45.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wrap the whole
+Dialogue: 0,0:00:45.80,0:00:47.39,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Outside as sunshades
+Dialogue: 0,0:00:47.40,0:00:47.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the harsh
+Dialogue: 0,0:00:47.90,0:00:49.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glare stays out
+Dialogue: 0,0:00:49.04,0:00:49.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:49.56,0:00:50.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To hit the
+Dialogue: 0,0:00:50.00,0:00:50.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Deadline
+Dialogue: 0,0:00:50.82,0:00:51.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The rooms that
+Dialogue: 0,0:00:51.42,0:00:51.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Were meant to
+Dialogue: 0,0:00:51.84,0:00:52.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reach the highest
+Dialogue: 0,0:00:52.54,0:00:53.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shelves get cut
+Dialogue: 0,0:00:53.62,0:00:54.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So up there
+Dialogue: 0,0:00:54.40,0:00:54.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The books are
+Dialogue: 0,0:00:54.82,0:00:55.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just pictures printed
+Dialogue: 0,0:00:55.68,0:00:56.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On aluminum panels
+Dialogue: 0,0:00:56.84,0:00:57.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:00:57.74,0:00:58.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Flies up to
+Dialogue: 0,0:00:58.38,0:00:59.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Borrow one anyway
+Dialogue: 0,0:00:59.74,0:01:00.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And pecks a
+Dialogue: 0,0:01:00.26,0:01:01.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Very flat book
+Dialogue: 0,0:01:01.20,0:01:01.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:01.60,0:01:02.45,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:02.60,0:01:03.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 10,000 visitors
+Dialogue: 0,0:01:03.78,0:01:04.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A day pour
+Dialogue: 0,0:01:04.42,0:01:05.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In during the
+Dialogue: 0,0:01:05.04,0:01:06.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Very first week
+Dialogue: 0,0:01:06.16,0:01:06.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just to stand
+Dialogue: 0,0:01:06.90,0:01:07.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inside the eye
+Dialogue: 0,0:01:07.96,0:01:08.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:08.26,0:01:08.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:08.92,0:01:09.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:09.54,0:01:10.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Tianjin Binhai
+Dialogue: 0,0:01:10.86,0:01:12.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Library in Tianjin
+Dialogue: 0,0:01:12.12,0:01:12.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:12.32,0:01:13.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:13.06,0:01:14.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

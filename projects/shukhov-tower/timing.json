@@ -1,0 +1,137 @@
+{
+ "duration": 77.335,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.005,
+   "text": "You need a radio tower in Moscow, as tall as possible, and the city has almost no steel."
+  },
+  {
+   "i": 1,
+   "t0": 5.125,
+   "t1": 7.471,
+   "text": "So you start simple, and copy the Eiffel Tower."
+  },
+  {
+   "i": 2,
+   "t0": 7.591,
+   "t1": 8.468,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 8.588,
+   "t1": 13.725,
+   "text": "The Eiffel Tower ate seven thousand three hundred tonnes of iron, and you get two hundred and forty."
+  },
+  {
+   "i": 4,
+   "t0": 13.845,
+   "t1": 16.719,
+   "text": "So you ditch the heavy legs, and grab straight steel bars."
+  },
+  {
+   "i": 5,
+   "t0": 16.839,
+   "t1": 17.616,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 6,
+   "t0": 17.736,
+   "t1": 22.451,
+   "text": "Stand them in a circle, twist the top ring, and the straight bars pull into a curved waist."
+  },
+  {
+   "i": 7,
+   "t0": 22.571,
+   "t1": 26.359,
+   "text": "That's a hyperboloid, and a second set leaning the other way locks it stiff."
+  },
+  {
+   "i": 8,
+   "t0": 26.479,
+   "t1": 28.28,
+   "text": "But tall towers have to fight the wind."
+  },
+  {
+   "i": 9,
+   "t0": 28.4,
+   "t1": 29.11,
+   "text": "Easy fix."
+  },
+  {
+   "i": 10,
+   "t0": 29.23,
+   "t1": 32.165,
+   "text": "Your mesh is mostly holes, so the wind slips right through."
+  },
+  {
+   "i": 11,
+   "t0": 32.285,
+   "t1": 36.167,
+   "text": "Now you stack them, each about twenty five metres tall, skinnier as you go."
+  },
+  {
+   "i": 12,
+   "t0": 36.287,
+   "t1": 41.688,
+   "text": "Your first sketch had nine, reaching three hundred and fifty metres, but the steel only covers six."
+  },
+  {
+   "i": 13,
+   "t0": 41.808,
+   "t1": 45.038,
+   "text": "Trouble is, you have no giant cranes, or even scaffolding."
+  },
+  {
+   "i": 14,
+   "t0": 45.158,
+   "t1": 46.104,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 15,
+   "t0": 46.224,
+   "t1": 51.059,
+   "text": "You build each section on the ground, inside the one below, then winch it up like a telescope."
+  },
+  {
+   "i": 16,
+   "t0": 51.179,
+   "t1": 54.47,
+   "text": "Five wooden winches do the lifting, climbing higher every time."
+  },
+  {
+   "i": 17,
+   "t0": 54.59,
+   "t1": 58.803,
+   "text": "Gus the pigeon hitches a ride on every lift, and still tells everyone he built it."
+  },
+  {
+   "i": 18,
+   "t0": 58.923,
+   "t1": 63.361,
+   "text": "It reaches one hundred and sixty metres, with a fraction of the Eiffel Tower's metal."
+  },
+  {
+   "i": 19,
+   "t0": 63.481,
+   "t1": 71.094,
+   "text": "For the grand finale, it has to survive a century of rust, so engineers now argue over how to swap bars without losing the original."
+  },
+  {
+   "i": 20,
+   "t0": 71.214,
+   "t1": 74.637,
+   "text": "And that, my friend, is how you design the Shukhov Tower in Moscow."
+  },
+  {
+   "i": 21,
+   "t0": 74.757,
+   "t1": 76.515,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

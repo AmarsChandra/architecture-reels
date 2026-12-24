@@ -203,7 +203,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const mkPanel = parent => { const g = new THREE.Group(); const a = new THREE.Mesh(panelGeo, panelMat); const b = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.22, 4, 3), frameMat); b.rotation.z = Math.PI / 2; a.rotation.z = Math.PI / 2; g.add(a, b); a.castShadow = true; parent.add(g); return g; };
   const line = []; for (let n = 0; n < 8; n++) line.push(mkPanel(fac));
   const facWorkers = kit.crowd(fac, 10, [-26, 3, 26, 9], 0, 9);
-  const lblFac = kit.label(scene, 'FACTORY-MADE UNITS', [FX, 19, FZZ], 4.5);
+  const lblFac = kit.label(scene, 'FACTORY-MADE UNITS', [FX - 4, 17, FZZ], 3.1);
   const crn = kit.crane(scene, [-112, 34], 74, 56);
   const hangPanel = mkPanel(scene);
   const PT = domePt(1.05, -0.95, 0.6), PN = domePt(1.05, -0.95, 7);
@@ -319,7 +319,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S16 factory + crane
     line.forEach((pn, n) => { const u = ((t - T0(16)) * 0.32 + n / 8) % 1; pn.position.set(lerp(-30, 36, (u + 1) % 1), 2.4, 0); pn.rotation.y = 0; pn.visible = t >= T0(15); });
     facWorkers.forEach((p, n) => (p.position.x = -26 + ((n * 7 + t * 2) % 52)));
-    if (t >= T0(16) + 0.4 && t < T0(17)) { lblFac.visible = true; pop(lblFac, t, T0(16) + 0.4); }
+    if (t >= T0(16) + 0.4 && t < T0(16) + 1.8) { lblFac.visible = true; pop(lblFac, t, T0(16) + 0.4); }
     crn.group.visible = t >= T0(15) && t < T0(19);
     const hp = prog(t, T0(16) + 0.6, D(16) - 0.4, ease.inOut);
     const A = new THREE.Vector3(FX + 34, 2.4, FZZ), Bp = new THREE.Vector3(-95, 62, 40);
@@ -359,12 +359,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(1), from: { pos: [190, 40, 230], look: [0, 70, -10] }, to: { pos: [150, 120, 200], look: [0, 110, -10] } })
     .add({ t0: T0(2) - 0.35, from: { pos: [44, ROOF + 18, TZ + 46], look: [6, ROOF + 1, TZ + 6] }, to: { pos: [22, ROOF + 7, TZ + 24], look: [6, ROOF + 1, TZ + 6] }, push: 0.05 })
     .add({ t0: T0(3), from: { pos: [BX + 12, by(PZ + 12) + 2.4, PZ + 12], look: [BX - 25, 45, 0] }, to: { pos: [BX + 11.5, by(PZ + 7) + 2.3, PZ + 7], look: [BX - 40, 50, 0] }, push: 0, drift: 0 })
-    .add({ t0: T0(4), from: { pos: [-75, 178, 250], look: [-45, 196, 10] }, to: { pos: [-48, 215, 205], look: [-30, 205, 0] }, drift: 0.25 })
-    .add({ t0: T0(6), from: { pos: [100, 192, 100], look: [32, yt - 2, FZ] }, to: { pos: [72, yt + 6, 62], look: [30, yt - 1, FZ] }, drift: 0.2 })
+    .add({ t0: T0(4), from: { pos: [-175, 235, 165], look: [-70, 178, 40] }, to: { pos: [-20, 222, 150], look: [-25, 192, 0] }, drift: 0.3, push: 0.05 })
+    .add({ t0: T0(6), from: { pos: [112, 196, 74], look: [32, yt - 2, FZ] }, to: { pos: [58, yt + 8, 44], look: [30, yt - 1, FZ] }, drift: 0.4 })
     .add({ t0: T0(7), from: { pos: [92, yt - 18, 64], look: [36, yt + 2, FZ] }, to: { pos: [64, yt - 6, 42], look: [36, yt + 2, FZ] }, drift: 0.25 })
-    .add({ t0: T0(8), from: { pos: [115, 140, 125], look: [20, 170, TZ] }, to: { pos: [70, 190, 85], look: [10, 185, TZ] }, drift: 0.3 })
+    .add({ t0: T0(8), orbit: { center: [0, 0, TZ], radius: 100, radius2: 72, height: 140, height2: 205, a0: 1.0, a1: -0.25, lookY: 175 }, push: 0, drift: 0 })
     .add({ t0: T0(10), from: { pos: [150, 10, 150], look: [10, 60, TZ] }, to: { pos: [205, 230, 215], look: [10, 215, TZ] }, ease: ease.inOut, push: 0.04 })
-    .add({ t0: T0(11), from: { pos: [160, 120, 210], look: [0, 60, 0] }, to: { pos: [95, 24, 130], look: [0, 22, DZ] }, ease: ease.inOut })
+    .add({ t0: T0(11), from: { pos: [95, 150, 120], look: [0, 125, TZ] }, to: { pos: [92, 24, 128], look: [0, 22, DZ] }, ease: ease.cruise, drift: 0.3 })
     .add({ t0: T0(13), from: { pos: [-125, 32, 140], look: [0, 22, DZ] }, to: { pos: [-82, 16, 104], look: [0, 22, DZ] }, drift: 0.3 })
     .add({ t0: T0(14), orbit: { center: [0, 0, DZ], radius: 118, radius2: 92, height: 58, height2: 34, a0: -0.7, a1: 0.45, lookY: 22 }, push: 0 })
     .add({ t0: T0(15), from: { pos: [-82, 24, 98], look: [-30, 26, 48] }, to: { pos: [44, 30, 98], look: [14, 28, 50] }, push: 0, drift: 0.06 })
@@ -376,7 +376,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(18), orbit: { center: [0, 0, DZ], radius: 104, radius2: 78, height: 42, height2: 16, a0: 1.0, a1: -0.45, lookY: 24 }, push: 0 });
   dir.follow(T0(19), (t) => {
     const a = prog(t, T0(19), D(19) + 0.12, ease.cruise), b = prog(t, T0(20) - 0.1, T1(20) + 0.7 - T0(20), ease.inOut);
-    const p0 = new THREE.Vector3(250, 60, 380).lerp(new THREE.Vector3(205, 95, 315), a), l0 = new THREE.Vector3(0, 150, TZ);
+    const p0 = new THREE.Vector3(300, 45, 390).lerp(new THREE.Vector3(185, 110, 290), a), l0 = new THREE.Vector3(0, 150, TZ);
     const p1 = new THREE.Vector3(GT.x + 11, GT.y + 5, GT.z + 14), l1 = new THREE.Vector3(GT.x, GT.y + 2.5, GT.z);
     // gentle orbit on the final approach so the last shot keeps moving
     const pos = p0.lerp(p1, b); const ang = 0.5 * b; const rel = pos.clone().sub(GT); rel.applyAxisAngle(new THREE.Vector3(0, 1, 0), ang * (1 - b) + 0.25 * Math.max(0, (t - T0(20)) / 2));

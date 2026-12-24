@@ -77,8 +77,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const sleeveMat = new THREE.MeshStandardMaterial({ color: 0x9aa0a6, roughness: 0.85, side: THREE.DoubleSide });
   const sleeveM = new THREE.InstancedMesh(new THREE.CylinderGeometry(R - 0.42, R - 0.42, RH, 16, 1, true), sleeveMat, N * NR);
   sleeveM.receiveShadow = true; silo.add(sleeveM);
-  const cBase = new THREE.Color(0xdcd5c8), cMark = new THREE.Color(0xf07a5a);
-  for (let n = 0; n < N * NR; n++) ringM.setColorAt(n, cBase);
+  const cBaseA = new THREE.Color(0xe2dbcf), cBaseB = new THREE.Color(0xb9b0a1), cMark = new THREE.Color(0xf07a5a);
+  const cBaseOf = k => (k % 2 ? cBaseB : cBaseA);
+  for (let n = 0; n < N * NR; n++) ringM.setColorAt(n, cBaseOf(n % NR));
   // polished rims at the cut edges
   const rims = [];
   tubes.forEach((tb, i) => { for (let k = 0; k < NR; k++) {
@@ -124,6 +125,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(shell, [0.6, SH, SD], 0, [-SW / 2, 0, 0], { material: shellMat });
   for (let n = 0; n < COLS; n++) { const x = (n - (COLS - 1) / 2) * PITCH; kit.box(shell, [1.4, SH, 0.9], 0, [x, 0, SD / 2 + 0.3], { material: shellMat }); }
   for (let n = 0; n < ROWS; n++) { const z = (n - (ROWS - 1) / 2) * PITCH; kit.box(shell, [0.9, SH, 1.4], 0, [SW / 2 + 0.3, 0, z], { material: shellMat }); kit.box(shell, [0.9, SH, 1.4], 0, [-SW / 2 - 0.3, 0, z], { material: shellMat }); }
+  // slit windows and horizontal bands on the shell (detail)
+  const slits = [];
+  for (let y = 3; y < SH - 3; y += 4.2) {
+    for (let n = 0; n < COLS - 1; n++) { const x = (n - (COLS - 2) / 2) * PITCH; slits.push({ p: [x, y, SD / 2 + 0.35], s: [1.6, 2.4, 0.2] }); }
+    for (let n = 0; n < ROWS - 1; n++) { const z = (n - (ROWS - 2) / 2) * PITCH; slits.push({ p: [SW / 2 + 0.35, y, z], s: [0.2, 2.4, 1.6] }); slits.push({ p: [-SW / 2 - 0.35, y, z], s: [0.2, 2.4, 1.6] }); }
+  }
+  const slitMat = kit.mat(0x3f4851, { unique: true, transparent: true });
+  const slitM = instBoxes(shell, slitMat, slits, false);
+  for (const y of [8.5, 17, 25.5]) { kit.box(shell, [SW + 0.8, 0.5, 0.4], 0, [0, y, SD / 2 + 0.4], { material: shellMat }); }
   // cornice band round the top (a frame, not a lid)
   for (const [w, d, x, z] of [[SW + 1.2, 1.2, 0, SD / 2], [SW + 1.2, 1.2, 0, -SD / 2], [1.2, SD, SW / 2, 0], [1.2, SD, -SW / 2, 0]]) kit.box(shell, [w, 1.4, d], 0, [x, SH - 0.7, z], { material: shellMat });
   const paintings = [], FR = [[-12.5, 9, 7, 5.5], [-1.5, 19.5, 8, 6], [10, 8.5, 6.5, 5], [13.5, 22, 5.5, 4.5], [1.5, 6.5, 5, 3.8]];
@@ -199,9 +209,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblKm = kit.label(scene, '\u2248 1 km of cuts', [0, H + 10, 0], 4.2); lblKm.visible = false;
   const lblHotel = kit.label(scene, '6-FLOOR HOTEL', [0, TW.h + 7, -26], 7); lblHotel.visible = false;
   const lbl1924 = kit.label(scene, '1924', [0, TW.h + 20, -26], 14); lbl1924.visible = false;
-  const lblTall = kit.label(scene, "SOUTH AFRICA'S TALLEST", [0, TW.h + 3.6, -26], 6); lblTall.visible = false;
+  const lblTall = kit.label(scene, "SOUTH AFRICA'S TALLEST", [0, TW.h + 1.5, -26], 7.5); lblTall.visible = false;
   const title = kit.label(scene, 'ZEITZ MOCAA', [0, TW.h + 19, -20], 13); title.visible = false;
-  const sub = kit.label(scene, 'Cape Town \u00b7 2017', [0, TW.h + 4, -20], 5.5); sub.visible = false;
+  const sub = kit.label(scene, 'Cape Town \u00b7 2017', [0, TW.h + 2, -20], 7); sub.visible = false;
 
   // ---------------- timeline ----------------
   const tGus2 = T0(2) - 0.25, F2 = paintings[1];
@@ -213,7 +223,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // shell: solid until S3, fades away, returns for the finale
     const shellA = t < T0(16) ? 1 - prog(t, T0(3) + 0.1, 0.8) : prog(t, T0(16), 0.8);
-    shell.visible = shellA > 0.01; shellMat.opacity = shellA; shellMat.transparent = shellA < 0.999; shellMat.depthWrite = shellA > 0.5;
+    shell.visible = shellA > 0.01; shellMat.opacity = shellA; slitMat.opacity = shellA; slitMat.transparent = shellA < 0.999; shellMat.transparent = shellA < 0.999; shellMat.depthWrite = shellA > 0.5;
     // paintings S1-S2
     paintings.forEach((p, n) => {
       const on = t >= T0(1) + 0.3 + n * 0.45 && t < T0(3) + 0.4;
@@ -242,7 +252,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         if (removed[i][k]) {
           const ct = cutT(y);
           if (t >= ct) { const q = prog(t, ct, 0.35, ease.in); s *= 1 - q; sl *= 1 - q; dy = -q * 1.5; }
-          const c = t < ct ? cBase.clone().lerp(cMark, mark * (0.75 + 0.25 * Math.sin(t * 8 + k * 0.4))) : cBase;
+          const c = t < ct ? cBaseOf(k).clone().lerp(cMark, mark * (0.75 + 0.25 * Math.sin(t * 8 + k * 0.4))) : cBaseOf(k);
           ringM.setColorAt(idx, c);
         }
         dummy.position.set(tb.x, y + dy, tb.z); dummy.rotation.set(0, 0, 0);
@@ -289,7 +299,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
 
     // S8 wobble: the whole stack shakes while the warning shows
-    const wob = t >= T0(8) && t < T0(9) + 0.3 ? Math.sin((t - T0(8)) * 9) * 0.012 * prog(t, T0(8) + 0.4, 0.5) * (1 - prog(t, T0(9), 0.3)) : 0;
+    const wob = t >= T0(8) && t < T0(9) + 0.3 ? Math.sin((t - T0(8)) * 9) * 0.02 * prog(t, T0(8) + 0.4, 0.5) * (1 - prog(t, T0(9), 0.3)) : 0;
     silo.rotation.z = wob; silo.rotation.x = wob * 0.6;
 
     // S10 saw ring sweeping down through the kernel
@@ -324,7 +334,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S17 1924 + steamship
     steam.visible = t >= T0(17) - 0.05 && t < T0(18);
-    if (steam.visible) { steam.position.set(-52 + (t - T0(17)) * 7, 0, 72); puffs.forEach((p, n) => { const u = ((t - T0(17)) * 0.8 + n / 8) % 1; p.position.set(-3 - u * 10 + (n % 2) * 6, 11 + u * 9, 0); p.scale.setScalar(0.8 + u * 2.4); p.material.opacity = 0.7 * (1 - u); }); }
+    if (steam.visible) { steam.position.set(-12 + (t - T0(17)) * 7, 0, 62); puffs.forEach((p, n) => { const u = ((t - T0(17)) * 0.8 + n / 8) % 1; p.position.set(-3 - u * 10 + (n % 2) * 6, 11 + u * 9, 0); p.scale.setScalar(0.6 + u * 1.6); p.material.opacity = 0.55 * (1 - u); }); }
     vis(lbl1924, t, T0(17) + 0.3, T0(18)); if (lbl1924.visible) pop(lbl1924, t, T0(17) + 0.3);
     vis(lblTall, t, T0(17) + 1.2, T0(18)); if (lblTall.visible) pop(lblTall, t, T0(17) + 1.2);
 
@@ -368,20 +378,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: 0, from: { pos: [150, 3.2, 47], look: [118, 3.5, 40] }, to: { pos: [42, 9, 48], look: [0, 16, 10] }, ease: ease.linear, push: 0, drift: 0.12 })
     .add({ t0: T0(1), from: { pos: [-38, 6, 66], look: [0, 15, 18] }, to: { pos: [14, 5, 52], look: [0, 16, 18] }, drift: 0.2 })
     .add({ t0: tGus2, from: { pos: [12, 25, 40], look: [F2.x, F2.y + F2.h - 1, SD / 2] }, to: { pos: [2, 22, 31], look: [F2.x, F2.y + F2.h - 1, SD / 2] }, push: 0.05, drift: 0.25 })
-    .add({ t0: T0(3), orbit: { center: [0, 0, 0], radius: 68, radius2: 50, height: 46, height2: 30, a0: 0.75, a1: -0.15, lookY: 14 }, push: 0 })
-    .add({ t0: T0(4), from: { pos: [66, 26, 54], look: [0, 20, 0] }, to: { pos: [46, 22, 42], look: [0, 25, 0] }, drift: 0.35 })
-    .add({ t0: T0(5), from: { pos: [24, 34, 30], look: [0, 6, 0] }, to: { pos: [12, 20, 17], look: [-2, 7, -1] }, push: 0.04, drift: 0.3 })
+    .add({ t0: T0(3), orbit: { center: [0, 0, 0], radius: 62, radius2: 40, height: 44, height2: 26, a0: 1.0, a1: -0.6, lookY: 14 }, push: 0 })
+    .add({ t0: T0(4), from: { pos: [72, 28, 58], look: [0, 20, 0] }, to: { pos: [36, 20, 34], look: [0, 25, 0] }, drift: 0.6 })
+    .add({ t0: T0(5), from: { pos: [30, 36, 34], look: [0, 6, 0] }, to: { pos: [9, 17, 13], look: [-2, 7, -1] }, push: 0.04, drift: 0.6 })
     .add({ t0: T0(6), from: { pos: [8, H + 22, 22], look: [0, H + 13, 0] }, to: { pos: [52, 40, 56], look: [0, 16, 0] }, push: 0.04, drift: 0.3 })
-    .add({ t0: T0(8), from: { pos: [tW.x + 9, H + 7, tW.z + 11], look: [tW.x, H, tW.z] }, to: { pos: [tW.x + 3.6, H + 2.6, tW.z + 4.6], look: [tW.x, H - 0.5, tW.z] }, push: 0, drift: 0.25 })
-    .add({ t0: T0(9), from: { pos: [30, H + 20, 30], look: [0, H - 6, 0] }, to: { pos: [26, H + 12, 34], look: [0, 14, 0] }, push: 0.05, drift: 0.3 })
+    .add({ t0: T0(8), from: { pos: [tW.x + 15, H + 11, tW.z + 17], look: [tW.x, H, tW.z] }, to: { pos: [tW.x + 3.4, H + 2.6, tW.z + 4.4], look: [tW.x, H - 0.5, tW.z] }, push: 0, drift: 0.7 })
+    .add({ t0: T0(9), from: { pos: [42, H + 26, 38], look: [0, H - 6, 0] }, to: { pos: [17, H + 8, 25], look: [0, 12, 0] }, push: 0.05, drift: 0.6 })
     .add({ t0: T0(11), from: { pos: [-12, H + 26, 15], look: [0, 14, 0] }, to: { pos: [-5, H + 14, 8], look: [0, 8, -1] }, push: 0, drift: 0.45 })
     .add({ t0: T0(12), from: { pos: [5, H + 32, 16], look: [0, H - 4, 0] }, to: { pos: [2.5, 9, 3.5], look: [-2, H, -3] }, ease: ease.inOut, push: 0, drift: 0.4 })
     .add({ t0: T0(14), from: { pos: [30, 41, 6], look: [0, 44, -20] }, to: { pos: [12, 46, -5], look: [0, 45, -20] }, drift: 0.25 })
     .add({ t0: T0(15), from: { pos: [gp.x + 10, gp.y + 3, gp.z + 17], look: [gp.x - 1, gp.y, gp.z] }, to: { pos: [gp.x + 5, gp.y + 1.5, gp.z + 9.5], look: [gp.x - 1.5, gp.y - 0.5, gp.z] }, push: 0, drift: 0.2 })
-    .add({ t0: T0(16), orbit: { center: [0, 0, -12], radius: 82, radius2: 62, height: 26, height2: 44, a0: 0.95, a1: 0.25, lookY: 40 }, push: 0 })
-    .add({ t0: T0(17), from: { pos: [-58, 6, 108], look: [0, 42, -15] }, to: { pos: [-30, 10, 92], look: [0, 46, -15] }, drift: 0.2 })
-    .add({ t0: T0(18), from: { pos: [-92, 20, 102], look: [0, 50, -15] }, to: { pos: [-56, 32, 70], look: [0, 54, -15] }, drift: 0.25 })
-    .add({ t0: T0(19), orbit: { center: [3, TW.h, -21.2], radius: 15, radius2: 9, height: 7, height2: 3, a0: 0.2, a1: 1.3, lookY: 1.4 }, push: 0 });
+    .add({ t0: T0(16), orbit: { center: [0, 0, -12], radius: 62, radius2: 46, height: 18, height2: 46, a0: 1.35, a1: -0.25, lookY: 40 }, push: 0 })
+    .add({ t0: T0(17), from: { pos: [-72, 5, 112], look: [0, 42, -15] }, to: { pos: [-22, 14, 80], look: [0, 46, -15] }, drift: 0.45 })
+    .add({ t0: T0(18), from: { pos: [-105, 14, 110], look: [0, 50, -15] }, to: { pos: [-48, 38, 58], look: [0, 54, -15] }, drift: 0.55 })
+    .add({ t0: T0(19), orbit: { center: [3, TW.h, -21.2], radius: 14, radius2: 7, height: 7, height2: 2.5, a0: 0.0, a1: 2.0, lookY: 1.4 }, push: 0 });
 
   // punch-zooms on punchlines and numbers
   const W = words || [];

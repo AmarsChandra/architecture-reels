@@ -1,0 +1,22 @@
+{
+ "building": "Kuwait Towers",
+ "city": "Kuwait City",
+ "architect": "Malene Bjørn with Sune Lindström (VBB, Sweden)",
+ "year": 1979,
+ "facts": [
+  {"claim": "Kuwait relies on desalinated seawater; first desalination plant commissioned in the early 1950s (sources give 1951 or 1953)", "source": "https://kuwaittimes.com/article/30803/lifestyle/how-kuwait-quenched-its-thirst/"},
+  {"claim": "In 1965 the government commissioned Swedish engineers VBB to plan the city's water-supply system; VBB's Sune Lindström built 31 'mushroom' water towers in five groups", "source": "https://en.wikipedia.org/wiki/Kuwait_Water_Towers"},
+  {"claim": "The Emir wanted a more striking design for the sixth site, on the seafront; out of 10 designs, 3 were presented to the Emir, who chose the one built", "source": "https://en.wikipedia.org/wiki/Kuwait_Towers"},
+  {"claim": "Designed by Danish architect Malene Bjørn (with Sune Lindström) as part of VBB's water distribution project", "source": "https://the.akdn/en/architecture/project/water-towers"},
+  {"claim": "Main tower is 187 m tall, a hollow reinforced-concrete shaft carrying two spheres", "source": "https://structurae.net/structures/kuwait-towers"},
+  {"claim": "Main tower's lower sphere: bottom half is a water tank of about 4,500 cubic metres, upper half a restaurant", "source": "https://structurae.net/structures/kuwait-towers"},
+  {"claim": "Main tower's upper sphere sits about 123 m up and rotates a full turn every 30 minutes (viewing sphere / cafe)", "source": "https://en.wikipedia.org/wiki/Kuwait_Towers"},
+  {"claim": "Second tower is about 147 m tall and its single sphere is a water tank", "source": "https://gulfnews.com/world/gulf/kuwait/kuwait-towers-a-symbol-of-independence-and-sovereignty-1.76529512"},
+  {"claim": "The two water-holding towers store about 9,000 cubic metres altogether", "source": "https://en.wikipedia.org/wiki/Kuwait_Towers"},
+  {"claim": "The third, smallest tower has no sphere; it houses the electrical equipment that floodlights the two larger towers", "source": "https://e-architect.com/kuwait/kuwait-towers"},
+  {"claim": "About 41,000 enamelled steel discs in eight shades of blue, green and gray cover the spheres, arranged in spirals and recalling the tiled domes of historic mosques (other sources say 50,000-55,000)", "source": "https://en.wikipedia.org/wiki/Kuwait_Towers"},
+  {"claim": "Won the Aga Khan Award for Architecture in the 1978-1980 cycle (with the Kuwait Water Towers)", "source": "https://www.akdn.org/architecture/project/water-towers"},
+  {"claim": "Derived comparison: 9,000 m3 / 2,500 m3 per Olympic pool (50 x 25 x 2 m) = about 3.6, 'almost four Olympic pools'", "source": "derived from the 9,000 m3 total; Olympic pool minimum volume 2,500 m3", "derived": true},
+  {"claim": "Derived: a 30-minute rotation is about 12 degrees per minute", "source": "derived from the 30-minute rotation", "derived": true}
+ ]
+}
