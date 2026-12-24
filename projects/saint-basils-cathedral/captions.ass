@@ -1,0 +1,101 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.23,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1555
+Dialogue: 0,0:00:02.36,0:00:02.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A tsar wants
+Dialogue: 0,0:00:02.92,0:00:03.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A church in
+Dialogue: 0,0:00:03.50,0:00:04.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Moscow to celebrate
+Dialogue: 0,0:00:04.56,0:00:05.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A huge victory
+Dialogue: 0,0:00:05.72,0:00:06.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:06.10,0:00:06.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.90,0:00:07.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One tall stone
+Dialogue: 0,0:00:07.58,0:00:08.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Church with a
+Dialogue: 0,0:00:08.22,0:00:09.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Single tower
+Dialogue: 0,0:00:09.30,0:00:10.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.16,0:00:10.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The battles were
+Dialogue: 0,0:00:10.68,0:00:11.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Won on lots
+Dialogue: 0,0:00:11.40,0:00:12.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of different holy
+Dialogue: 0,0:00:12.14,0:00:12.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Days
+Dialogue: 0,0:00:12.96,0:00:13.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And one church
+Dialogue: 0,0:00:13.60,0:00:14.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Can only honour
+Dialogue: 0,0:00:14.48,0:00:15.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One of them
+Dialogue: 0,0:00:15.04,0:00:15.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the builders
+Dialogue: 0,0:00:15.40,0:00:16.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Put eight chapels
+Dialogue: 0,0:00:16.34,0:00:16.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In a ring
+Dialogue: 0,0:00:16.78,0:00:17.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around one central
+Dialogue: 0,0:00:17.66,0:00:18.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tower
+Dialogue: 0,0:00:18.40,0:00:19.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}All sharing the
+Dialogue: 0,0:00:19.10,0:00:19.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Same base
+Dialogue: 0,0:00:19.90,0:00:20.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each chapel gets
+Dialogue: 0,0:00:20.68,0:00:21.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Its own onion
+Dialogue: 0,0:00:21.46,0:00:22.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Dome
+Dialogue: 0,0:00:22.28,0:00:22.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Twisted
+Dialogue: 0,0:00:22.86,0:00:23.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Striped
+Dialogue: 0,0:00:23.28,0:00:23.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And spiky like
+Dialogue: 0,0:00:23.92,0:00:25.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A pine cone
+Dialogue: 0,0:00:25.04,0:00:25.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So no two
+Dialogue: 0,0:00:25.50,0:00:26.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Look alike
+Dialogue: 0,0:00:26.20,0:00:26.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Later
+Dialogue: 0,0:00:26.54,0:00:27.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A ninth chapel
+Dialogue: 0,0:00:27.22,0:00:27.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is squeezed onto
+Dialogue: 0,0:00:27.94,0:00:28.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The side
+Dialogue: 0,0:00:28.56,0:00:29.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:29.04,0:00:29.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:29.38,0:00:30.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The domes start
+Dialogue: 0,0:00:30.28,0:00:31.29,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out plain
+Dialogue: 0,0:00:31.38,0:00:32.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But about 200
+Dialogue: 0,0:00:32.04,0:00:32.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Years later they
+Dialogue: 0,0:00:32.84,0:00:33.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Get painted in
+Dialogue: 0,0:00:33.64,0:00:35.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wild bright colours
+Dialogue: 0,0:00:35.14,0:00:35.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:35.94,0:00:37.89,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1812
+Dialogue: 0,0:00:37.94,0:00:38.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Retreating soldiers
+Dialogue: 0,0:00:38.82,0:00:39.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Try to blow
+Dialogue: 0,0:00:39.46,0:00:40.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole thing
+Dialogue: 0,0:00:40.00,0:00:40.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up
+Dialogue: 0,0:00:40.38,0:00:41.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Legend says a
+Dialogue: 0,0:00:41.32,0:00:42.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sudden rainstorm puts
+Dialogue: 0,0:00:42.50,0:00:43.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out the fuses
+Dialogue: 0,0:00:43.16,0:00:44.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just in time
+Dialogue: 0,0:00:44.20,0:00:44.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But in the
+Dialogue: 0,0:00:44.46,0:00:46.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1930s
+Dialogue: 0,0:00:46.24,0:00:46.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Officials want it
+Dialogue: 0,0:00:46.82,0:00:47.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gone to make
+Dialogue: 0,0:00:47.36,0:00:48.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}More room for
+Dialogue: 0,0:00:48.14,0:00:48.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Parades
+Dialogue: 0,0:00:48.86,0:00:50.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}An architect bravely
+Dialogue: 0,0:00:50.00,0:00:50.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Refuses to help
+Dialogue: 0,0:00:50.86,0:00:51.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Knock it down
+Dialogue: 0,0:00:51.78,0:00:52.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And in the
+Dialogue: 0,0:00:52.22,0:00:52.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}End the church
+Dialogue: 0,0:00:52.80,0:00:53.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Survives
+Dialogue: 0,0:00:53.68,0:00:54.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Today it is
+Dialogue: 0,0:00:54.20,0:00:54.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A museum
+Dialogue: 0,0:00:54.72,0:00:55.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Packed with visitors
+Dialogue: 0,0:00:55.86,0:00:57.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And probably the
+Dialogue: 0,0:00:57.00,0:00:57.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Most famous picture
+Dialogue: 0,0:00:57.98,0:00:58.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of all of
+Dialogue: 0,0:00:58.52,0:00:58.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Moscow
+Dialogue: 0,0:00:58.86,0:00:59.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:00:59.54,0:01:00.43,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:00.52,0:01:01.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every dome glows
+Dialogue: 0,0:01:01.30,0:01:02.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At sunset like
+Dialogue: 0,0:01:02.02,0:01:02.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A box of
+Dialogue: 0,0:01:02.52,0:01:03.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Candy
+Dialogue: 0,0:01:03.14,0:01:04.39,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Saint Basil's Cathedral
+Dialogue: 0,0:01:04.40,0:01:05.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Moscow
+Dialogue: 0,0:01:05.02,0:01:05.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Russia
+Dialogue: 0,0:01:05.68,0:01:06.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design by Barma
+Dialogue: 0,0:01:06.58,0:01:07.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Postnik
+Dialogue: 0,0:01:07.36,0:01:07.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:07.50,0:01:08.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:08.20,0:01:09.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building
