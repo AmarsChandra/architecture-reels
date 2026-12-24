@@ -1,0 +1,108 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.39,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1930
+Dialogue: 0,0:00:01.48,0:00:02.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A small oil
+Dialogue: 0,0:00:02.22,0:00:03.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Company wants every
+Dialogue: 0,0:00:03.20,0:00:04.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Driver in town
+Dialogue: 0,0:00:04.02,0:00:04.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To notice its
+Dialogue: 0,0:00:04.92,0:00:06.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gas stations
+Dialogue: 0,0:00:06.00,0:00:06.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:06.42,0:00:07.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:07.08,0:00:07.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A little square
+Dialogue: 0,0:00:07.68,0:00:08.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Office
+Dialogue: 0,0:00:08.04,0:00:08.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a pump
+Dialogue: 0,0:00:08.52,0:00:09.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out front
+Dialogue: 0,0:00:09.26,0:00:10.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.16,0:00:11.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every gas station
+Dialogue: 0,0:00:11.06,0:00:12.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Looks exactly the
+Dialogue: 0,0:00:12.04,0:00:12.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Same
+Dialogue: 0,0:00:12.42,0:00:13.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And drivers just
+Dialogue: 0,0:00:13.56,0:00:14.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pick the nearest
+Dialogue: 0,0:00:14.24,0:00:14.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One
+Dialogue: 0,0:00:14.68,0:00:15.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you look
+Dialogue: 0,0:00:15.02,0:00:15.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At your own
+Dialogue: 0,0:00:15.46,0:00:16.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Logo
+Dialogue: 0,0:00:16.16,0:00:16.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A big yellow
+Dialogue: 0,0:00:16.80,0:00:17.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Scallop shell
+Dialogue: 0,0:00:17.50,0:00:18.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And build that
+Dialogue: 0,0:00:18.20,0:00:18.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Instead
+Dialogue: 0,0:00:18.78,0:00:19.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}First comes the
+Dialogue: 0,0:00:19.40,0:00:20.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Plain box office
+Dialogue: 0,0:00:20.72,0:00:21.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then a curved
+Dialogue: 0,0:00:21.30,0:00:22.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wire frame wraps
+Dialogue: 0,0:00:22.38,0:00:22.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around it like
+Dialogue: 0,0:00:22.96,0:00:23.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A cage
+Dialogue: 0,0:00:23.84,0:00:24.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:24.64,0:00:25.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A wire cage
+Dialogue: 0,0:00:25.20,0:00:25.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Does not keep
+Dialogue: 0,0:00:25.76,0:00:26.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out the rain
+Dialogue: 0,0:00:26.42,0:00:26.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the frame
+Dialogue: 0,0:00:26.86,0:00:27.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gets a thick
+Dialogue: 0,0:00:27.40,0:00:27.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Skin
+Dialogue: 0,0:00:27.76,0:00:29.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Smoothed and shaped
+Dialogue: 0,0:00:29.02,0:00:30.09,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into ribs
+Dialogue: 0,0:00:30.12,0:00:30.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then painted bright
+Dialogue: 0,0:00:30.88,0:00:31.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Yellow
+Dialogue: 0,0:00:31.50,0:00:31.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The ribs fan
+Dialogue: 0,0:00:31.98,0:00:32.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out from the
+Dialogue: 0,0:00:32.48,0:00:33.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bottom
+Dialogue: 0,0:00:33.10,0:00:33.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just like the
+Dialogue: 0,0:00:33.68,0:00:34.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Real shell on
+Dialogue: 0,0:00:34.42,0:00:35.31,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sign
+Dialogue: 0,0:00:35.34,0:00:35.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drivers love it
+Dialogue: 0,0:00:35.86,0:00:36.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the company
+Dialogue: 0,0:00:36.66,0:00:37.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Builds at least
+Dialogue: 0,0:00:37.30,0:00:37.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eight of them
+Dialogue: 0,0:00:37.88,0:00:39.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around Winston-Salem
+Dialogue: 0,0:00:39.24,0:00:39.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But one by
+Dialogue: 0,0:00:39.64,0:00:40.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One
+Dialogue: 0,0:00:40.14,0:00:40.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The shells get
+Dialogue: 0,0:00:40.72,0:00:41.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Knocked down
+Dialogue: 0,0:00:41.44,0:00:42.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Until only a
+Dialogue: 0,0:00:42.40,0:00:43.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Single one is
+Dialogue: 0,0:00:43.04,0:00:43.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Left
+Dialogue: 0,0:00:43.60,0:00:44.91,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1976
+Dialogue: 0,0:00:45.24,0:00:45.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It becomes the
+Dialogue: 0,0:00:45.94,0:00:47.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}First single gas
+Dialogue: 0,0:00:47.00,0:00:47.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Station on the
+Dialogue: 0,0:00:47.86,0:00:48.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}National Register
+Dialogue: 0,0:00:48.60,0:00:49.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of Historic Places
+Dialogue: 0,0:00:49.78,0:00:50.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then a 50,000
+Dialogue: 0,0:00:50.78,0:00:51.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Campaign restores
+Dialogue: 0,0:00:51.80,0:00:52.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The shell
+Dialogue: 0,0:00:52.32,0:00:53.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With old style
+Dialogue: 0,0:00:53.56,0:00:54.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pumps and lamp
+Dialogue: 0,0:00:54.36,0:00:55.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Posts out front
+Dialogue: 0,0:00:55.26,0:00:55.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:55.90,0:00:56.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:56.58,0:00:57.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus pulls up
+Dialogue: 0,0:00:57.06,0:00:57.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For a fill
+Dialogue: 0,0:00:57.58,0:00:58.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And tries to
+Dialogue: 0,0:00:58.52,0:00:59.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crack the shell
+Dialogue: 0,0:00:59.14,0:00:59.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Open like a
+Dialogue: 0,0:00:59.80,0:01:00.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant clam
+Dialogue: 0,0:01:00.62,0:01:01.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:01.02,0:01:01.87,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:01.92,0:01:02.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The shell glows
+Dialogue: 0,0:01:02.54,0:01:03.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Yellow at sunset
+Dialogue: 0,0:01:03.36,0:01:04.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On its quiet
+Dialogue: 0,0:01:04.02,0:01:04.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Street corner
+Dialogue: 0,0:01:04.92,0:01:05.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:05.16,0:01:06.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:06.04,0:01:06.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:06.56,0:01:07.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Shell
+Dialogue: 0,0:01:07.26,0:01:08.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Service Station in
+Dialogue: 0,0:01:08.30,0:01:09.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Winston-Salem
+Dialogue: 0,0:01:09.32,0:01:09.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:09.36,0:01:10.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:10.12,0:01:11.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building
