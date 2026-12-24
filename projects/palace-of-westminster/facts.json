@@ -1,0 +1,16 @@
+{
+ "building": "Palace of Westminster",
+ "city": "London, United Kingdom",
+ "architect": "Charles Barry, with Augustus Pugin",
+ "year": 1859,
+ "facts": [
+  {"claim": "On 16 October 1834 a fire destroyed most of the old Palace of Westminster", "source": "https://en.wikipedia.org/wiki/Burning_of_Parliament"},
+  {"claim": "Charles Barry won the rebuild with a Perpendicular Gothic design; Augustus Pugin designed the clock tower", "source": "https://www.ebsco.com/research-starters/history/british-houses-parliament-are-rebuilt"},
+  {"claim": "The clock tower (Elizabeth Tower) stands more than 96 metres tall", "source": "https://www.visitlondon.com/things-to-do/sightseeing/tourist-attraction/big-ben"},
+  {"claim": "The first Great Bell, nicknamed Big Ben, cracked during testing in 1857", "source": "https://www.history.com/articles/how-did-big-ben-get-its-name"},
+  {"claim": "It was recast in 1858 at the Whitechapel Bell Foundry, 2.5 tons lighter", "source": "https://www.history.com/articles/how-did-big-ben-get-its-name"},
+  {"claim": "In 1859 the new bell cracked too, blamed on a hammer far heavier than the maximum specified; it was given a lighter hammer and rotated so the hammer strikes a different spot", "source": "https://en.wikipedia.org/wiki/Big_Ben"},
+  {"claim": "The crack was never repaired and gives the bell its distinctive sound", "source": "https://en.wikipedia.org/wiki/Big_Ben"},
+  {"claim": "The Great Clock is fine-tuned by adding or removing old pennies on the pendulum; each penny changes the clock's speed by 0.4 seconds per day (less than half a second)", "source": "https://www.parliament.uk/business/news/news-by-year/2015/august/great-clock-adjustments"}
+ ]
+}
