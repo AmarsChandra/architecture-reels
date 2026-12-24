@@ -39,3 +39,4 @@
 - cathedral-of-brasilia: 75.1 s, QA PASS (motion 5.22, hook 5.67, clipped 1 s); stylised Peretti glass
 - museum-of-pop-culture: 72.5 s, QA PASS (motion 4.95, hook 4.38, clipped 0 s); stylised blobs, Space Needle/monorail context
 - bubble-palace: 71.2 s, QA PASS (motion 7.52, hook 8.70, clipped 2 s); stylised terrain, bubbles simplified
+- grande-arche: 71.9 s, QA PASS (motion 7.97, hook 8.92, clipped 1 s); towers fade when they block the arch; early shots show La Défense towers before the arch appears
