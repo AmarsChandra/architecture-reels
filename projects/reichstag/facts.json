@@ -1,0 +1,17 @@
+{
+ "building": "Reichstag",
+ "city": "Berlin, Germany",
+ "architect": "Paul Wallot (1894); Norman Foster (1999 rebuild)",
+ "year": 1999,
+ "facts": [
+  {"claim": "The Reichstag building was built from 1884 to 1894 to plans by Paul Wallot, crowned with a dome", "source": "https://www.berlin.de/en/attractions-and-sights/3560965-3104052-reichstag.en.html"},
+  {"claim": "The Reichstag fire of February 27, 1933 gutted the plenary chamber; war, neglect and post-war rebuilding destroyed the original dome", "source": "https://daily.jstor.org/the-reichstag-building-rises/"},
+  {"claim": "The building was restored in a modernized form, without its dome, in the 1960s", "source": "https://www.designingbuildings.co.uk/wiki/Reichstag_building"},
+  {"claim": "In 1995 Christo and Jeanne-Claude wrapped the Reichstag in silvery fabric; about five million (5,000,000) people came to see it", "source": "https://www.cbsnews.com/news/reichstag-rich-in-history"},
+  {"claim": "Norman Foster rebuilt the Reichstag from 1995 to 1999 for the parliament of reunified Germany, keeping traces of the fire, war and graffiti visible", "source": "https://www.bundestag.de/parlament/geschichte/schauplaetze/plenarbereich_reichstagsgebaeude"},
+  {"claim": "The Bundestag received the keys to the rebuilt building on 19 April 1999, with a new glass dome", "source": "https://www.bundestag.de/parlament/geschichte/schauplaetze/plenarbereich_reichstagsgebaeude"},
+  {"claim": "An inverted cone of mirrored panels at the dome's centre reflects daylight down into the debating chamber and helps ventilate the building", "source": "https://www.archdaily.com/775601"},
+  {"claim": "A large sun shield tracks the sun electronically to block direct sunlight and glare", "source": "https://en.wikipedia.org/wiki/Reichstag_dome"},
+  {"claim": "Spiralling ramps let visitors walk above the chamber, symbolizing the people above the government", "source": "https://en.wikipedia.org/wiki/Reichstag_dome"}
+ ]
+}

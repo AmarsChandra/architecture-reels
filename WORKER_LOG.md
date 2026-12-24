@@ -48,3 +48,4 @@
 - parthenon | 70.4s | QA PASS (motion 4.03) | refinements are deliberately exaggerated (labelled on screen)
 - royal-albert-hall | 70.6s | QA PASS (motion 9.84) | Interior is simplified; mushroom count shown schematically
 - washington-monument | 75.7s | QA PASS (motion 4.05) | Some labels sit off-centre in wide shots; motion just above threshold (4.05)
+- reichstag | 83.7s | QA PASS (motion 8.88) | Gus is partly out of frame while he circles the cone; graffiti is placeholder Cyrillic
