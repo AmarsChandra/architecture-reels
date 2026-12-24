@@ -27,3 +27,4 @@
 - milwaukee-art-museum — 67.6 s — QA PASS (motion 5.75, hook 5.10, clipped 0 s) — known issues: Windhover Hall simplified to a ribbed glass tent
 - montreal-biosphere: 71.9 s, QA PASS (motion 9.77, hook 7.01, clipped 0 s); known: foreground trees briefly block a couple of shots
 - casa-batllo: 67.2 s, QA PASS on render #2 (motion 7.87, hook 28.54, clipped 0 s); #1 failed on clipped labels, fixed by moving/shrinking 4 labels
+- ark-encounter: 73.0 s, QA PASS (motion 6.09, hook 5.15, clipped 3 s at limit: '100' label at 15-16 s, medal at 51 s); some close hull shots in the finale
