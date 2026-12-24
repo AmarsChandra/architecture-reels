@@ -11,3 +11,4 @@
 - elephant-tower — 67.8s audio (~68.6 s) — QA PASS (motion 8.30, hook 5.08, dead 0%, clipped 0 s) — known issues: some sprites (TAIL/EARS) partly hidden behind body in a few frames
 - NOTE: elephant-tower duplicates elephant-building (Bangkok) committed earlier on claude/reels-worker-b; keep whichever is better
 - selfridges-birmingham — 73.9 s — QA PASS (motion 9.35, hook 6.76, dead 0%, clipped 1 s [29]) — known issues: none major; re-rendered to move camera out of car park
+- big-duck — 67.2 s — QA PASS (motion 5.63, hook 6.91, dead 0%, clipped 0 s) — known issues: DUPLICATE of big-duck pushed on claude/reels-worker-b at 22:55 (mine was already rendering); same slug, keep one
