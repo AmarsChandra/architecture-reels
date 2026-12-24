@@ -46,3 +46,4 @@
 - pickle-barrel-house | 66.6s | QA PASS (motion 5.02) | move shot briefly passes behind woodland trees
 - ronchamp-chapel | 69.7s | QA PASS (motion 4.82) | 1950 label sits close to the NEW! text on the blueprint board
 - parthenon | 70.4s | QA PASS (motion 4.03) | refinements are deliberately exaggerated (labelled on screen)
+- royal-albert-hall | 70.6s | QA PASS (motion 9.84) | Interior is simplified; mushroom count shown schematically
