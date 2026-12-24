@@ -1,0 +1,119 @@
+{
+ "duration": 78.064,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 3.894,
+   "text": "The Pope wants the biggest church in the world, right on top of Saint Peter's tomb."
+  },
+  {
+   "i": 1,
+   "t0": 4.014,
+   "t1": 7.968,
+   "text": "So you start simple: a giant cross-shaped church with a huge dome in the middle."
+  },
+  {
+   "i": 2,
+   "t0": 8.088,
+   "t1": 13.685,
+   "text": "Construction starts in 1506, and the lead architect keeps changing for decades."
+  },
+  {
+   "i": 3,
+   "t0": 13.805,
+   "t1": 14.682,
+   "text": "Small problem."
+  },
+  {
+   "i": 4,
+   "t0": 14.802,
+   "t1": 19.157,
+   "text": "A dome this big pushes outward on its walls, like a heavy lid trying to split a pot."
+  },
+  {
+   "i": 5,
+   "t0": 19.277,
+   "t1": 23.231,
+   "text": "It's forty two meters across, and solid stone that wide could crush itself."
+  },
+  {
+   "i": 6,
+   "t0": 23.351,
+   "t1": 27.918,
+   "text": "So Michelangelo designs a double dome: two thinner shells instead of one fat one."
+  },
+  {
+   "i": 7,
+   "t0": 28.038,
+   "t1": 32.031,
+   "text": "And iron chains get wrapped around the base, like a belt holding in a big belly."
+  },
+  {
+   "i": 8,
+   "t0": 32.151,
+   "t1": 35.649,
+   "text": "But here's the catch: Michelangelo dies before his dome is built."
+  },
+  {
+   "i": 9,
+   "t0": 35.769,
+   "t1": 39.764,
+   "text": "So Giacomo della Porta takes over and makes the dome taller and pointier."
+  },
+  {
+   "i": 10,
+   "t0": 39.884,
+   "t1": 45.584,
+   "text": "The dome is finished in 1590, rising 138 meters above the street."
+  },
+  {
+   "i": 11,
+   "t0": 45.704,
+   "t1": 50.099,
+   "text": "Trouble is, by the 1700s, cracks start creeping across the dome."
+  },
+  {
+   "i": 12,
+   "t0": 50.219,
+   "t1": 56.214,
+   "text": "In 1743, a scientist works out the math, and new iron rings get wrapped around it."
+  },
+  {
+   "i": 13,
+   "t0": 56.334,
+   "t1": 57.279,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 14,
+   "t0": 57.399,
+   "t1": 59.642,
+   "text": "Gus flies up to the lantern on top of the dome."
+  },
+  {
+   "i": 15,
+   "t0": 59.762,
+   "t1": 64.049,
+   "text": "He tries to hug the dome like those iron rings, but his wings are way too short."
+  },
+  {
+   "i": 16,
+   "t0": 64.169,
+   "t1": 71.626,
+   "text": "For the grand finale, the whole basilica is finally done in 1626, a hundred and twenty years after it started."
+  },
+  {
+   "i": 17,
+   "t0": 71.746,
+   "t1": 75.366,
+   "text": "And that, my friend, is how you design Saint Peter's Basilica in Rome."
+  },
+  {
+   "i": 18,
+   "t0": 75.486,
+   "t1": 77.244,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}
