@@ -1,0 +1,119 @@
+{
+ "duration": 67.597,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.431,
+   "text": "Your city wants a new entrance for its art museum, right on the shore of a giant lake."
+  },
+  {
+   "i": 1,
+   "t0": 4.551,
+   "t1": 7.192,
+   "text": "So you start simple, with a glass hall and a flat roof."
+  },
+  {
+   "i": 2,
+   "t0": 7.312,
+   "t1": 8.189,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 8.309,
+   "t1": 13.377,
+   "text": "A glass hall next to the water gets blasted by sunshine all day, and paintings hate sunshine."
+  },
+  {
+   "i": 4,
+   "t0": 13.497,
+   "t1": 14.274,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 5,
+   "t0": 14.394,
+   "t1": 15.641,
+   "text": "You give the building wings."
+  },
+  {
+   "i": 6,
+   "t0": 15.761,
+   "t1": 21.385,
+   "text": "A giant sunshade made of seventy-two steel fins sits on the roof, folded up like a bird at rest."
+  },
+  {
+   "i": 7,
+   "t0": 21.505,
+   "t1": 26.933,
+   "text": "Every morning the wings open up to two hundred and seventeen feet wide, and shade the glass hall below."
+  },
+  {
+   "i": 8,
+   "t0": 27.053,
+   "t1": 30.997,
+   "text": "Trouble is, the whole thing weighs ninety tons, and the lake is really windy."
+  },
+  {
+   "i": 9,
+   "t0": 31.117,
+   "t1": 31.826,
+   "text": "Easy fix."
+  },
+  {
+   "i": 10,
+   "t0": 31.946,
+   "t1": 38.713,
+   "text": "Sensors on the fins feel the wind, and if gusts go past twenty-three miles an hour, the wings close all by themselves."
+  },
+  {
+   "i": 11,
+   "t0": 38.833,
+   "t1": 39.778,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 12,
+   "t0": 39.898,
+   "t1": 42.572,
+   "text": "Every day at noon, the wings flap, just for the show."
+  },
+  {
+   "i": 13,
+   "t0": 42.692,
+   "t1": 48.208,
+   "text": "But a bird also needs a neck, so a long bridge with a tall leaning mast reaches out toward the city."
+  },
+  {
+   "i": 14,
+   "t0": 48.328,
+   "t1": 52.991,
+   "text": "It opens in 2001, and the giant bird becomes the city's favourite postcard."
+  },
+  {
+   "i": 15,
+   "t0": 53.111,
+   "t1": 56.845,
+   "text": "Gus tries to hitch a ride on the tip of a wing, right as it starts to flap."
+  },
+  {
+   "i": 16,
+   "t0": 56.965,
+   "t1": 61.512,
+   "text": "For the grand finale, every evening the giant bird folds its wings and goes to sleep."
+  },
+  {
+   "i": 17,
+   "t0": 61.632,
+   "t1": 64.899,
+   "text": "And that, my friend, is how you design the Milwaukee Art Museum."
+  },
+  {
+   "i": 18,
+   "t0": 65.019,
+   "t1": 66.777,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

@@ -23,3 +23,5 @@
 - icehotel — 70.9 s — QA PASS (motion 7.89, hook 17.49, clipped 2 s) — known issues: art suites are abstract
 - eden-project — 68.2 s — QA PASS (motion 10.49, hook 6.01, clipped 2 s) — known issues: Gus bubble grazes right edge briefly
 - crazy-house — 68.0 s — QA PASS (motion 7.97, hook 10.16, clipped 0 s) — known issues: none major
+- marina-city — 68.1 s — QA PASS (motion 8.09, hook 5.72, clipped 1 s) — known issues: stunt car is small in frame
+- milwaukee-art-museum — 67.6 s — QA PASS (motion 5.75, hook 5.10, clipped 0 s) — known issues: Windhover Hall simplified to a ribbed glass tent
