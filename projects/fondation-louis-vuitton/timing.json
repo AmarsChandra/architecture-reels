@@ -1,5 +1,5 @@
 {
- "duration": 81.262,
+ "duration": 80.6,
  "sentences": [
   {
    "i": 0,
@@ -58,73 +58,73 @@
   {
    "i": 9,
    "t0": 33.851,
-   "t1": 38.126,
-   "text": "Bending each one in its own steel mould would cost a fortune and leave the glass weak."
+   "t1": 38.026,
+   "text": "Bending each one in its own steel mould costs a fortune and leaves the glass weak."
   },
   {
    "i": 10,
-   "t0": 38.246,
-   "t1": 38.955,
+   "t0": 38.146,
+   "t1": 38.855,
    "text": "Easy fix."
   },
   {
    "i": 11,
-   "t0": 39.075,
-   "t1": 43.677,
+   "t0": 38.975,
+   "t1": 43.577,
    "text": "You build a new oven that rolls hot glass into a curve and blasts it with air to toughen it."
   },
   {
    "i": 12,
-   "t0": 43.797,
-   "t1": 47.639,
+   "t0": 43.697,
+   "t1": 47.539,
    "text": "Then software finds the closest curve the oven can make for every panel."
   },
   {
    "i": 13,
-   "t0": 47.759,
-   "t1": 50.67,
+   "t0": 47.659,
+   "t1": 50.57,
    "text": "But glass in the sun turns the galleries into an oven too."
   },
   {
    "i": 14,
-   "t0": 50.79,
-   "t1": 54.787,
+   "t0": 50.69,
+   "t1": 54.686,
    "text": "So you print tiny white dots on the glass, and the sails turn soft and misty."
   },
   {
    "i": 15,
-   "t0": 54.907,
-   "t1": 55.852,
+   "t0": 54.806,
+   "t1": 55.752,
    "text": "Now the fun part."
   },
   {
    "i": 16,
-   "t0": 55.972,
-   "t1": 62.544,
-   "text": "You clad the icebergs in nineteen thousand white concrete panels, and hold the sails up on steel and timber tripods."
+   "t0": 55.872,
+   "t1": 62.146,
+   "text": "You clad the icebergs in nineteen thousand white concrete panels, and prop the sails on steel and timber tripods."
   },
   {
    "i": 17,
-   "t0": 62.664,
-   "t1": 67.543,
+   "t0": 62.266,
+   "t1": 67.145,
    "text": "Gus the pigeon spots his reflection in a sail, and spends all afternoon losing the argument."
   },
   {
    "i": 18,
-   "t0": 67.663,
-   "t1": 74.465,
-   "text": "For the grand finale, you float it all on a brand new water garden, and after fifty five years, it goes to the city of Paris."
+   "t0": 67.265,
+   "t1": 73.803,
+   "text": "For the grand finale, you float it all on a new water garden, and after fifty five years, it goes to the city of Paris."
   },
   {
    "i": 19,
-   "t0": 74.585,
-   "t1": 78.564,
+   "t0": 73.923,
+   "t1": 77.902,
    "text": "And that, my friend, is how you design the Fondation Louis Vuitton in Paris."
   },
   {
    "i": 20,
-   "t0": 78.684,
-   "t1": 80.442,
+   "t0": 78.022,
+   "t1": 79.78,
    "text": "Follow, and Gus picks the next building."
   }
  ]
