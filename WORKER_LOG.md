@@ -47,3 +47,4 @@
 - metropol-parasol: 64.3 s, QA PASS (motion 5.04, hook 5.13, clipped 2 s); render #2 moved plaza/vault/ficus labels. Known issues: MARKET label briefly sits behind a caption; CATHEDRAL VAULTS and FICUS TREES labels close together.
 - la-muralla-roja: 74.5 s, QA PASS (motion 4.61, hook 6.33, clipped 0 s). Known issues: overhead courtyard shots read as abstract colour blocks; ROOF POOL and SAUNA labels sit close.
 - dr-chau-chak-wing-building: 65.2 s, QA PASS (motion 7.13, hook 10.02, clipped 2 s); render #2 separated 20 MILLION / 2014 labels and moved IDEAS GROW. Known issues: IDEAS GROW still near the right edge; a foreground tree intrudes on the brick-wall shots.
+- harpa-concert-hall: 81.0 s, QA PASS (motion 5.51, hook 7.03, clipped 1 s); render #2 sequenced 2009/BACK ON, GLASS BRICKS/OLAFUR ELIASSON and OPENS 2011/TOP PRIZE labels. Known issues: 12 SIDES and BASALT labels touch in one frame; Gus close-up is mostly facade.
