@@ -1,0 +1,17 @@
+{
+ "building": "Montreal Biosphere (US Pavilion, Expo 67)",
+ "city": "Montreal, Quebec, Canada",
+ "architect": "R. Buckminster Fuller with Shoji Sadao",
+ "year": 1967,
+ "facts": [
+  {"claim": "The dome was the United States pavilion at Expo 67 in Montreal", "source": "https://www.thecanadianencyclopedia.ca/en/article/montreal-biosphere"},
+  {"claim": "Designed by Buckminster Fuller (with Shoji Sadao); a geodesic dome 76 m wide and 62 m tall", "source": "https://www.thecanadianencyclopedia.ca/en/article/montreal-biosphere"},
+  {"claim": "A steel truss skeleton wrapped in a transparent acrylic skin", "source": "https://en.wikipedia.org/wiki/Montreal_Biosphere"},
+  {"claim": "The Expo Minirail ran straight through the middle of the dome", "source": "https://en.wikipedia.org/wiki/Montreal_Biosphere"},
+  {"claim": "Visitors rode a 41 m escalator, reported as the longest unsupported escalator in the world", "source": "https://en.wikipedia.org/wiki/Montreal_Biosphere"},
+  {"claim": "The pavilion drew over 9 million (9000000) visitors during Expo 67", "source": "https://www.ebsco.com/research-starters/history/expo-67-features-innovative-architecture"},
+  {"claim": "On 20 May 1976 a fire sparked during welding work burned away the entire acrylic skin within about half an hour; the steel frame survived", "source": "https://espacepourlavie.ca/en/history-biosphere"},
+  {"claim": "The site was closed to the public for many years after the fire", "source": "https://www.atlasobscura.com/places/biosphere-of-montreal"},
+  {"claim": "It reopened as the Biosphere, an environment museum, inside the bare steel frame", "source": "https://espacepourlavie.ca/en/history-biosphere"}
+ ]
+}
