@@ -1,0 +1,60 @@
+{
+ "building": "Willis Tower (formerly Sears Tower)",
+ "city": "Chicago",
+ "architect": "Skidmore, Owings & Merrill: Bruce Graham (design), Fazlur Khan (structural engineer)",
+ "year": 1973,
+ "facts": [
+  {
+   "claim": "Sears, Roebuck & Co. commissioned the tower; it opened in 1973 as the world's tallest building and held the title for about 25 years, until the Petronas Towers",
+   "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/sears_tower.html"
+  },
+  {
+   "claim": "108 stories; roof height about 1,450 ft (442 m)",
+   "source": "https://en.wikipedia.org/wiki/Willis_Tower"
+  },
+  {
+   "claim": "Height was set as tall as the FAA would allow; one foot taller would have forced the area's minimum safe altitude up",
+   "source": "https://en.wikipedia.org/wiki/Willis_Tower"
+  },
+  {
+   "claim": "Problem: wind on a supertall. Solution: Khan's tube concept puts the lateral strength in closely spaced perimeter columns so the facade acts as a stiff hollow tube",
+   "source": "https://chipublib.org/technology-that-changed-chicago-fazlur-khan-and-tubular-designs-for-skyscrapers"
+  },
+  {
+   "claim": "First building to use the bundled-tube system: nine square framed tubes in a 3x3 grid, each tube 75 ft on a side, 225 ft overall; the tubes brace one another",
+   "source": "https://www.aisc.org/modernsteel/news/2023/may/a-pioneer-in-bundled-tube-design-iconic-willis-tower-turns-50/"
+  },
+  {
+   "claim": "Graham is said to have explained the bundled tube by holding a handful of cigarettes in his fist at different heights, over lunch (oral history / anecdote)",
+   "source": "https://www.architectmagazine.com/design/bruce-graham-som-designer-of-hancock-and-willis-towers-dies-at-84_o"
+  },
+  {
+   "claim": "All nine tubes rise to floor 50, where the NW and SE tubes end; the NE and SW tubes end at floor 66; the N, E and S tubes end at floor 90; the west and centre tubes continue to the top",
+   "source": "https://structurae.net/en/structures/willis-tower"
+  },
+  {
+   "claim": "Problem: Sears wanted big floors but rental tenants wanted smaller floors; some upper floors were given smaller footprints to attract lessees",
+   "source": "https://en.wikipedia.org/wiki/Willis_Tower"
+  },
+  {
+   "claim": "The variations in tube height disrupt the force of the wind on the tower",
+   "source": "https://www.architecture.org/online-resources/buildings-of-chicago/willis-tower"
+  },
+  {
+   "claim": "The top sways about six inches on a typical day; it can sway up to about three feet in strong winds",
+   "source": "https://smithsonianmag.com/videos/why-doesnt-the-willis-tower-topple-over"
+  },
+  {
+   "claim": "Steel frame prefabricated in sections and bolted together on site; erectors put up about two floors a week; about 76,000 tons of steel",
+   "source": "https://www.aisc.org/modernsteel/news/2023/may/a-pioneer-in-bundled-tube-design-iconic-willis-tower-turns-50/"
+  },
+  {
+   "claim": "The Ledge: four glass boxes on the Skydeck (103rd floor), about 1,353 ft up, projecting about 4.3 ft (over four feet) out from the west face; opened July 2009",
+   "source": "https://theskydeck.com/experience/the-ledge/"
+  },
+  {
+   "claim": "Each Ledge box is made of three layers of half-inch glass laminated into one unit; the boxes retract into the building for cleaning",
+   "source": "https://theskydeck.com/for-kids/fun-facts/"
+  }
+ ]
+}

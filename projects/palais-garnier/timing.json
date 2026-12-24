@@ -1,0 +1,131 @@
+{
+ "duration": 79.732,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.061,
+   "text": "You're building Paris an opera house, for an emperor who just survived three bombs outside the old one."
+  },
+  {
+   "i": 1,
+   "t0": 5.181,
+   "t1": 10.422,
+   "text": "You're thirty five, nobody knows you, and you just beat one hundred and seventy rival architects."
+  },
+  {
+   "i": 2,
+   "t0": 10.542,
+   "t1": 14.946,
+   "text": "So you start simple, and drop a big stone box at the end of a brand new boulevard."
+  },
+  {
+   "i": 3,
+   "t0": 15.066,
+   "t1": 15.944,
+   "text": "Small problem."
+  },
+  {
+   "i": 4,
+   "t0": 16.064,
+   "t1": 20.033,
+   "text": "You dig the basement, hit groundwater, and the hole fills up like a bathtub."
+  },
+  {
+   "i": 5,
+   "t0": 20.153,
+   "t1": 23.883,
+   "text": "Steam pumps run day and night for months, and the water just keeps coming back."
+  },
+  {
+   "i": 6,
+   "t0": 24.003,
+   "t1": 24.78,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 7,
+   "t0": 24.9,
+   "t1": 29.886,
+   "text": "You stop fighting it, and build a concrete tank that holds the water and pushes back on the walls."
+  },
+  {
+   "i": 8,
+   "t0": 30.006,
+   "t1": 35.32,
+   "text": "Today that underground lake is a fire reserve, and firefighters practise swimming in it, in the dark."
+  },
+  {
+   "i": 9,
+   "t0": 35.44,
+   "t1": 39.294,
+   "text": "Trouble is, the emperor still has to step out of his carriage on a crowded street."
+  },
+  {
+   "i": 10,
+   "t0": 39.414,
+   "t1": 40.123,
+   "text": "Easy fix."
+  },
+  {
+   "i": 11,
+   "t0": 40.243,
+   "t1": 45.382,
+   "text": "You give him his own pavilion on the side, with a double ramp, so his carriage drives straight inside."
+  },
+  {
+   "i": 12,
+   "t0": 45.502,
+   "t1": 46.447,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 13,
+   "t0": 46.567,
+   "t1": 50.463,
+   "text": "In Paris, people come to the opera to be seen, not just to hear the music."
+  },
+  {
+   "i": 14,
+   "t0": 50.583,
+   "t1": 55.623,
+   "text": "So the heart of the building is a marble staircase thirty metres tall, basically a giant catwalk."
+  },
+  {
+   "i": 15,
+   "t0": 55.743,
+   "t1": 59.785,
+   "text": "Gus the pigeon tries to make a grand entrance too, but there's a strict dress code."
+  },
+  {
+   "i": 16,
+   "t0": 59.905,
+   "t1": 66.357,
+   "text": "For the grand finale, you crown the stage roof with Apollo raising a golden lyre, which doubles as a lightning rod."
+  },
+  {
+   "i": 17,
+   "t0": 66.477,
+   "t1": 70.989,
+   "text": "But then a war topples the empire, and the emperor dies two years before opening night."
+  },
+  {
+   "i": 18,
+   "t0": 71.109,
+   "t1": 73.404,
+   "text": "So his private ramp? He never once used it."
+  },
+  {
+   "i": 19,
+   "t0": 73.524,
+   "t1": 77.034,
+   "text": "And that, my friend, is how you design the Palais Garnier in Paris."
+  },
+  {
+   "i": 20,
+   "t0": 77.154,
+   "t1": 78.912,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

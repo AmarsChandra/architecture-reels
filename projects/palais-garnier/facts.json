@@ -1,0 +1,70 @@
+{
+ "building": "Palais Garnier (Paris Opera House)",
+ "city": "Paris",
+ "architect": "Charles Garnier",
+ "year": 1875,
+ "facts": [
+  {
+   "claim": "On 14 January 1858 Orsini's group threw three bombs at Napoleon III's carriage outside the old opera house on rue Le Peletier; the emperor survived",
+   "source": "https://en.wikipedia.org/wiki/Orsini_affair"
+  },
+  {
+   "claim": "171 architects entered the 1861 design competition; the unknown Charles Garnier, then 35, won it on 30 May 1861",
+   "source": "https://www.operadeparis.fr/en/magazine/350-years/case/1314-the-palais-garnier-or-the-new-opera"
+  },
+  {
+   "claim": "Derived: 171 entries minus Garnier's own = 170 rival entrants",
+   "source": "derived from the 171 entries above",
+   "derived": true
+  },
+  {
+   "claim": "Napoleon III wanted a direct route (Avenue de l'Opera) from the Tuileries to the new opera; the opera stands at the end of this new avenue",
+   "source": "https://www.wikipedia.com/wiki/Avenue_de_l%27Opera"
+  },
+  {
+   "claim": "Digging the foundations (1862) hit high groundwater; wells and steam pumps ran around the clock for months (accounts range from seven to nine months) and could not dry the site",
+   "source": "https://atlasobscura.com/places/the-water-tank-beneath-palais-garnier"
+  },
+  {
+   "claim": "Garnier built a large concrete cistern (cuve) under the building that relieves groundwater pressure on the basement walls and serves as a water reserve in case of fire",
+   "source": "https://bonjourparis.com/history/underneath-palais-garnier-opera-house/"
+  },
+  {
+   "claim": "The cistern (the 'underground lake') is closed to the public; Paris firefighters use it to train swimming in the dark",
+   "source": "https://atlasobscura.com/places/the-water-tank-beneath-palais-garnier"
+  },
+  {
+   "claim": "The Pavillon de l'Empereur on the west side has a double ramp giving the emperor secure, direct carriage access into the building; it was prompted by the 1858 attack",
+   "source": "https://visitingparisbyyourself.com/lieux/garnier-opera-a-napoleon-iii-marvel-construction-and-history"
+  },
+  {
+   "claim": "A matching pavilion on the east side gave subscribers (abonnes) direct access from their carriages",
+   "source": "https://en.wikipedia.com/wiki/Garnier_Opera"
+  },
+  {
+   "claim": "The Grand Staircase is built of marble in two flights and is 30 metres high; the building was a place to see and be seen",
+   "source": "https://www.whitman.edu/theatre/theatretour/paris%20opera/paris.opera.description.htm"
+  },
+  {
+   "claim": "Aime Millet's Apollo raising his lyre crowns the gable above the stage; the group also acts as a lightning rod",
+   "source": "https://aviewoncities.com/paris/opera-garnier"
+  },
+  {
+   "claim": "The Second Empire fell in 1870 during the Franco-Prussian War; Napoleon III died in exile at Chislehurst on 9 January 1873",
+   "source": "https://www.historytoday.com/node/51726"
+  },
+  {
+   "claim": "The Palais Garnier was inaugurated on 5 January 1875 under President Mac Mahon: the Republic completed a project begun under the Empire",
+   "source": "https://www.operadeparis.fr/en/magazine/350-years/case/1314-the-palais-garnier-or-the-new-opera"
+  },
+  {
+   "claim": "Derived: emperor died January 1873, opening January 1875 = 2 years before opening night; so Napoleon III never used his pavilion ramp",
+   "source": "derived from the 1873 and 1875 dates above",
+   "derived": true
+  },
+  {
+   "claim": "Construction used an iron framework alongside traditional masonry",
+   "source": "https://structurae.net/en/structures/opera-de-paris"
+  }
+ ]
+}

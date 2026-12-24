@@ -1,0 +1,25 @@
+{
+ "building": "Statue of Liberty (Liberty Enlightening the World)",
+ "city": "New York",
+ "architect": "Frédéric-Auguste Bartholdi (sculptor), Gustave Eiffel (structural engineer)",
+ "year": 1886,
+ "facts": [
+  {"claim": "Statue (base to torch) is 151 feet 1 inch (46.05 m) tall", "source": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm"},
+  {"claim": "Stands on Liberty Island (then Bedloe's Island) in New York Harbor", "source": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm"},
+  {"claim": "Problem: stone, marble or cast bronze would have been too heavy and too costly for a statue that size; solution: hammered thin copper (repoussé)", "source": "https://www.nps.gov/museum/exhibits/statue_liberty/constructing_liberty.html"},
+  {"claim": "Copper sheets hand-hammered (repoussé) over wooden molds taken from full-size plaster models", "source": "https://www.nps.gov/museum/exhibits/statue_liberty/constructing_liberty.html"},
+  {"claim": "About 300 copper sheets, each about 3/32 inch (about 2.4 mm) thick", "source": "https://copper.org/education/liberty/liberty_design3.php"},
+  {"claim": "Derived comparison: 3/32 in = about 2.4 mm, thinner than two stacked US pennies (1.52 mm each = 3.04 mm)", "source": "derived from 3/32 in skin; US Mint penny thickness 1.52 mm (https://www.usmint.gov/learn/coins-and-medals/circulating-coins/penny)", "derived": true},
+  {"claim": "Problem: a skin that thin cannot support itself; solution: Gustave Eiffel designed an internal iron skeleton", "source": "https://www.nps.gov/stli/learn/historyculture/alexandre-gustave-eiffel.htm"},
+  {"claim": "Four huge iron posts form a central pylon carrying the weight of the structure; pylon height given as 92 to 97 feet depending on source (so 'over 90 feet')", "source": "https://www.nps.gov/museum/exhibits/statue_liberty/constructing_liberty.html", "derived": true},
+  {"claim": "Problem: copper expands, contracts and moves in wind; solution: a flexible skeletal system, each skin section supported independently, armature bars act like springs", "source": "https://www.nps.gov/stli/learn/historyculture/alexandre-gustave-eiffel.htm"},
+  {"claim": "Skin attached to the armature through about 1,500 U-shaped copper saddles", "source": "https://copper.org/education/liberty/liberty_design3.php"},
+  {"claim": "1,500 U-shaped copper saddles flush-riveted to the copper envelope (independent confirmation)", "source": "https://www.enr.com/articles/63103-from-the-archives-july-5-1984"},
+  {"claim": "In winds of 50 mph the statue sways about 3 inches (torch 5 to 6 inches, sources disagree; torch figure not used)", "source": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm"},
+  {"claim": "Disassembled into about 350 pieces packed in 214 crates and shipped on the French navy transport Isère, arriving June 1885", "source": "https://www.smithsonianmag.com/smart-news/statue-liberty-arrived-350-pieces-180955920/"},
+  {"claim": "214 crates (Library of Congress)", "source": "https://blogs.loc.gov/loc/2017/06/this-day-in-history-statue-of-liberty/"},
+  {"claim": "Problem: copper touching iron in salty damp air causes galvanic corrosion; shellac-coated asbestos insulation was placed between them", "source": "https://www.nist.gov/nist-time-capsule/fixed-life-nist-help/statue-liberty-still-stands-tall-thanks-science"},
+  {"claim": "1986 restoration replaced the iron armature bars with Teflon-isolated stainless steel", "source": "https://www.enr.com/articles/63103-from-the-archives-july-5-1984"},
+  {"claim": "Copper reacting with air and sea spray formed a green patina (brochantite/atacamite) that protects the metal beneath; fully green within a few decades of 1886 (1906 per ACS, ~1920 per History.com)", "source": "https://www.acs.org/pressroom/reactions/library/the-statue-of-libertys-true-colors.html"}
+ ]
+}
