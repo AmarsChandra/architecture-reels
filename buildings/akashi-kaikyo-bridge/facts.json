@@ -1,0 +1,24 @@
+{
+ "building": "Akashi Kaikyo Bridge",
+ "city": "Kobe",
+ "architect": "Honshu-Shikoku Bridge Authority (engineering design)",
+ "year": 1998,
+ "facts": [
+  {"claim": "Suspension bridge across the Akashi Strait linking Kobe on Honshu with Iwaya on Awaji Island; opened 5 April 1998", "source": "https://en.wikipedia.org/wiki/Akashi_Kaikyo_Bridge"},
+  {"claim": "Central span 1,991 m, the longest suspension bridge span in the world at opening", "source": "https://www.guinnessworldrecords.com/world-records/73393-longest-bridge-span-suspension-bridge"},
+  {"claim": "Total length 3,911 m", "source": "https://www.roadsbridges.com/akashi-kaikyo-bridge"},
+  {"claim": "Akashi Strait is a busy shipping lane with about 1,400 ships navigating it per day", "source": "https://proceedings-mexico2011.piarc.org/ressources/files/6/0108-en.pdf"},
+  {"claim": "Tidal currents in the strait up to 4.5 m/s", "source": "https://www.roadsbridges.com/akashi-kaikyo-bridge"},
+  {"claim": "Tower foundations: laying-down caisson method; seabed excavated, double-walled cylindrical steel caisson (80 m outer diameter, 65 m high) towed out, sunk on the prepared seabed and filled with underwater anti-washout concrete", "source": "https://www.iaarc.org/publications/fulltext/Automation_and_robotics_of_underwater_concreting_in_huge_scale_Steel_caisson,_the_main_tower_foun.PDF"},
+  {"claim": "Main towers about 282.8 m tall (rounded: 283 m)", "source": "https://structurae.net/en/structures/akashi-kaikyo-bridge"},
+  {"claim": "First stage of cable erection: a 10 mm poly-aramid pilot rope carried across the strait/over the tower tops by helicopter, a first for a major suspension bridge; it was used to haul further ropes and suspend the catwalks", "source": "https://webarchive.library.unt.edu/eot2008/20080917133359/http://www.tfhrc.gov/pubrds/julaug98/worlds.htm"},
+  {"claim": "Main cables: prefabricated parallel-wire strands, 290 strands per cable, 127 wires of 5.23 mm each", "source": "https://www.roadsbridges.com/akashi-kaikyo-bridge"},
+  {"claim": "About 300,000 km of steel wire in the cables", "source": "https://structurae.net/en/structures/akashi-kaikyo-bridge"},
+  {"claim": "Derived: 300,000 km / 40,075 km (Earth's equatorial circumference) = about 7.5, i.e. more than 7 times around the Earth", "source": "derived from the 300,000 km wire figure", "derived": true},
+  {"claim": "Superstructure designed/tested for wind speeds up to 80 m/s", "source": "https://www.roadsbridges.com/akashi-kaikyo-bridge"},
+  {"claim": "Stiffening girder is a steel truss (high torsional stiffness); flutter countered with open gratings in the deck and a central vertical stabilizer under the deck, verified on a 1/100 full-bridge wind-tunnel model", "source": "https://proceedings-mexico2011.piarc.org/ressources/files/6/0108-en.pdf"},
+  {"claim": "20 tuned mass dampers in each tower to counter wind-induced (and earthquake) vibration", "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/akashi_kaikyo.html"},
+  {"claim": "Designed for an earthquake of magnitude 8.5 (epicentre 150 km away)", "source": "https://www.roadsbridges.com/akashi-kaikyo-bridge"},
+  {"claim": "The 17 January 1995 Great Hanshin earthquake moved the towers (then the only structures standing) apart; the central span grew by about 1 m (1,990 m planned, 1,991 m final) and the design was adjusted", "source": "https://en.wikipedia.org/wiki/Akashi_Kaikyo_Bridge"}
+ ]
+}

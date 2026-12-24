@@ -1,6 +1,6 @@
 # All videos
 
-197 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+200 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -11,6 +11,7 @@
 | [Absolute Towers](videos/absolute-towers.mp4) | Mississauga | 2012 | 70 s | [source](buildings/absolute-towers/) |
 | [Agora Garden (Tao Zhu Yin Yuan)](videos/agora-garden-tower.mp4) | Xinyi District, Taipei, Taiwan | 2018 | 65 s | [source](buildings/agora-garden-tower/) |
 | [Al Bahr Towers (Al Bahar Towers)](videos/al-bahr-towers.mp4) | Abu Dhabi, UAE | 2012 | 67 s | [source](buildings/al-bahr-towers/) |
+| [Al-Khazneh (the Treasury)](videos/petra-treasury.mp4) | Petra | early 1st century AD (likely reign of Aretas IV; not directly dated) | 79 s | [source](buildings/petra-treasury/) |
 | [Aldar Headquarters](videos/aldar-headquarters.mp4) | Abu Dhabi, UAE | 2010 | 65 s | [source](buildings/aldar-headquarters/) |
 | [Ark Encounter](videos/ark-encounter.mp4) | Williamstown, Kentucky, USA | 2016 | 73 s | [source](buildings/ark-encounter/) |
 | [The Atlantis Condominium](videos/atlantis-condominium.mp4) | Miami, Florida, USA | 1982 | 70 s | [source](buildings/atlantis-condominium/) |
@@ -53,6 +54,7 @@
 | [Dragon Bridge (Cau Rong)](videos/dragon-bridge.mp4) | Da Nang, Vietnam | 2013 | 66 s | [source](buildings/dragon-bridge/) |
 | [Dubai Frame](videos/dubai-frame.mp4) | Dubai | 2018 | 76 s | [source](buildings/dubai-frame/) |
 | [The Eden Project (Biomes)](videos/eden-project.mp4) | St Austell, Cornwall, UK | 2001 | 68 s | [source](buildings/eden-project/) |
+| [Eiffel Tower](videos/eiffel-tower.mp4) | Paris | 1889 | 80 s | [source](buildings/eiffel-tower/) |
 | [Elbphilharmonie](videos/elbphilharmonie.mp4) | Hamburg | 2017 | 80 s | [source](buildings/elbphilharmonie/) |
 | [Elephant Building (Chang Building)](videos/elephant-building.mp4) | Bangkok, Thailand | 1997 | 70 s | [source](buildings/elephant-building/) |
 | [Elephant Tower](videos/elephant-tower.mp4) | Bangkok | 1997 | 69 s | [source](buildings/elephant-tower/) |
@@ -67,6 +69,7 @@
 | [Gate of the Orient (Gate to the East)](videos/gate-of-the-orient.mp4) | Suzhou, China | 2016 | 66 s | [source](buildings/gate-of-the-orient/) |
 | [Gateshead Millennium Bridge](videos/gateshead-millennium-bridge.mp4) | Newcastle-Gateshead | 2001 | 80 s | [source](buildings/gateshead-millennium-bridge/) |
 | [Gateway Arch](videos/gateway-arch.mp4) | St. Louis | 1965 | 77 s | [source](buildings/gateway-arch/) |
+| [Gol Gumbaz](videos/gol-gumbaz.mp4) | Bijapur (Vijayapura), Karnataka, India | c. 1626-1656 | 80 s | [source](buildings/gol-gumbaz/) |
 | [Golden Gate Bridge](videos/golden-gate-bridge.mp4) | San Francisco | 1937 | 79 s | [source](buildings/golden-gate-bridge/) |
 | [Grand Lisboa](videos/grand-lisboa.mp4) | Macau | 2008 | 79 s | [source](buildings/grand-lisboa/) |
 | [Guangzhou Circle](videos/guangzhou-circle.mp4) | Guangzhou | 2013 | 80 s | [source](buildings/guangzhou-circle/) |

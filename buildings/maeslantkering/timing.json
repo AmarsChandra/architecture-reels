@@ -1,0 +1,131 @@
+{
+ "duration": 77.854,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.706,
+   "text": "Your job: shield Rotterdam from North Sea storms, without blocking the river into Europe's biggest port."
+  },
+  {
+   "i": 1,
+   "t0": 5.826,
+   "t1": 8.922,
+   "text": "So you start simple, with a solid dam straight across the river."
+  },
+  {
+   "i": 2,
+   "t0": 9.042,
+   "t1": 9.919,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.039,
+   "t1": 12.514,
+   "text": "A dam would lock every container ship out of the port."
+  },
+  {
+   "i": 4,
+   "t0": 12.634,
+   "t1": 16.387,
+   "text": "So you keep the river open, and plan a gate that only shuts for storms."
+  },
+  {
+   "i": 5,
+   "t0": 16.507,
+   "t1": 19.912,
+   "text": "Trouble is, the river here is three hundred and sixty meters wide."
+  },
+  {
+   "i": 6,
+   "t0": 20.032,
+   "t1": 25.245,
+   "text": "So you split it into two curved gates, each two hundred and ten meters long and twenty two meters tall."
+  },
+  {
+   "i": 7,
+   "t0": 25.365,
+   "t1": 26.142,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 8,
+   "t0": 26.262,
+   "t1": 30.718,
+   "text": "When it's calm, the gates hide in dry docks on each bank, so ships sail straight past."
+  },
+  {
+   "i": 9,
+   "t0": 30.838,
+   "t1": 36.388,
+   "text": "Each gate swings on a steel arm two hundred and thirty seven meters long, longer than two football fields."
+  },
+  {
+   "i": 10,
+   "t0": 36.508,
+   "t1": 40.145,
+   "text": "But a gate that big has to swing sideways, and also rise and sink."
+  },
+  {
+   "i": 11,
+   "t0": 40.265,
+   "t1": 40.975,
+   "text": "Easy fix."
+  },
+  {
+   "i": 12,
+   "t0": 41.095,
+   "t1": 46.411,
+   "text": "You end each arm in a giant steel ball joint, ten meters wide and six hundred and eighty tons."
+  },
+  {
+   "i": 13,
+   "t0": 46.531,
+   "t1": 47.476,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 14,
+   "t0": 47.596,
+   "t1": 52.096,
+   "text": "When a storm comes, you flood the docks, the hollow gates float out, and they meet in the middle."
+  },
+  {
+   "i": 15,
+   "t0": 52.216,
+   "t1": 55.669,
+   "text": "Then you fill them with water, and they sink onto the riverbed like a wall."
+  },
+  {
+   "i": 16,
+   "t0": 55.789,
+   "t1": 59.855,
+   "text": "And if the river backs up behind them, the gates float up to let it drain out to sea."
+  },
+  {
+   "i": 17,
+   "t0": 59.975,
+   "t1": 64.639,
+   "text": "Gus the pigeon naps on a gate in the dock, wakes up mid river, and acts like he planned it."
+  },
+  {
+   "i": 18,
+   "t0": 64.759,
+   "t1": 71.572,
+   "text": "For the grand finale, no human pushes the button: a computer closes the barrier when it predicts water three meters above normal."
+  },
+  {
+   "i": 19,
+   "t0": 71.692,
+   "t1": 75.156,
+   "text": "And that, my friend, is how you design the Maeslantkering in Rotterdam."
+  },
+  {
+   "i": 20,
+   "t0": 75.276,
+   "t1": 77.034,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}
