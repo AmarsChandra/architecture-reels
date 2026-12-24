@@ -40,3 +40,4 @@
 - museum-of-pop-culture: 72.5 s, QA PASS (motion 4.95, hook 4.38, clipped 0 s); stylised blobs, Space Needle/monorail context
 - bubble-palace: 71.2 s, QA PASS (motion 7.52, hook 8.70, clipped 2 s); stylised terrain, bubbles simplified
 - grande-arche: 71.9 s, QA PASS (motion 7.97, hook 8.92, clipped 1 s); towers fade when they block the arch; early shots show La Défense towers before the arch appears
+- binoculars-building: 67.4 s, QA PASS (motion 4.95, hook 5.69, clipped 0 s); render #2 reframed S10 (was mostly sky). Known issues: none major.
