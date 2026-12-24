@@ -18,3 +18,4 @@
 - upside-down-house | 71.8s | QA PASS (motion 5.03) | none
 - casa-do-penedo | 65.1s | QA PASS (motion 4.21) | none
 - nakagin-capsule-tower | 73.7s | QA PASS (motion 5.60) | none
+- teapot-dome-service-station | 69.4s | QA PASS (motion 5.24) | foreground tree partly covers two orbit frames
