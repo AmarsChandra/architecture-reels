@@ -14,3 +14,4 @@
 - big-duck — 67.2 s — QA PASS (motion 5.63, hook 6.91, dead 0%, clipped 0 s) — known issues: DUPLICATE of big-duck pushed on claude/reels-worker-b at 22:55 (mine was already rendering); same slug, keep one
 - waldspirale — 67.9 s — QA PASS (motion 12.85, hook 12.97, clipped 0) — known issues: none; started before the A–M split, no other worker has it
 - lucy-the-elephant — 68.7 s — QA PASS (motion 5.13, hook 5.23, clipped 0) — known issues: none (finale labels merged into one to stop overlap)
+- oriental-pearl-tower — 73.3 s — QA PASS (motion 6.16, hook 9.79, clipped 1 s) — known issues: none; opening re-shot and lawn z-fight fixed; started before the A–M split, no other worker has it

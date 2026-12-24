@@ -1,0 +1,50 @@
+{
+ "building": "Oriental Pearl Tower",
+ "city": "Shanghai",
+ "architect": "East China Architectural Design Institute (Jiang Huancheng); Shanghai Modern Architectural Design",
+ "year": 1994,
+ "facts": [
+  {
+   "claim": "The Oriental Pearl Radio & TV Tower in Lujiazui, Shanghai, was built from 1991 to 1994; it is 468 m tall including its antenna, and was the tallest structure in China from 1994 until the Shanghai World Financial Center was completed in 2007",
+   "source": "https://en.wikipedia.org/wiki/Oriental_Pearl_Tower"
+  },
+  {
+   "claim": "The tower features eleven spheres and is supported by three enormous columns",
+   "source": "https://www.otis.com/en/au/our-company/global-projects/project-showcase/oriental-pearl-tower"
+  },
+  {
+   "problem": "One thin mast cannot carry giant spheres",
+   "solution": "Three hollow columns",
+   "claim": "The trunk is three hollow columns 9 m in diameter, which suspend the three main steel spheres at heights of 112 m, 295 m and 350 m",
+   "source": "https://www.e-architect.com/shanghai/oriental-pearl-tower"
+  },
+  {
+   "claim": "The two largest spheres are 50 m (lower) and 45 m (upper) in diameter",
+   "source": "https://en.wikipedia.org/wiki/Oriental_Pearl_Tower"
+  },
+  {
+   "problem": "Twelve competing designs",
+   "solution": "A design the jury connected with a famous poem",
+   "claim": "In September 1988, 12 designs were evaluated and the 'Oriental Pearl' design from East China Architectural Design Institute was chosen; it reminded the chief of the jury of a line in Bai Juyi's Tang poem Pipa Xing about pearls of all sizes dropping onto a jade plate",
+   "source": "https://www.trip.com/blog/oriental-pearl-radio-television-tower-facts-and-tips"
+  },
+  {
+   "claim": "The top floor is at 351 m, and a 137 m antenna brings the total to 468 m",
+   "source": "https://en.wikipedia.org/wiki/Oriental_Pearl_Tower"
+  },
+  {
+   "claim": "Several observation levels, including the highest one, have panoramic glass floors",
+   "source": "https://en.wikipedia.org/wiki/Oriental_Pearl_Tower"
+  }
+ ],
+ "numbers": {
+  "11": "spheres",
+  "3": "columns",
+  "9": "column diameter in metres",
+  "50": "diameter of the lower big sphere in metres",
+  "45": "diameter of the upper big sphere in metres",
+  "12": "designs in the competition",
+  "468": "total height in metres",
+  "13": "years as the tallest structure in China (1994-2007)"
+ }
+}
