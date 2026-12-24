@@ -1,0 +1,131 @@
+{
+ "duration": 79.74,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.075,
+   "text": "Your client wants Korea's first supertall in Seoul, beside a lake, a theme park and an air base."
+  },
+  {
+   "i": 1,
+   "t0": 5.195,
+   "t1": 9.859,
+   "text": "So you start simple: one plain glass box, five hundred and fifty five metres tall."
+  },
+  {
+   "i": 2,
+   "t0": 9.979,
+   "t1": 10.856,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.976,
+   "t1": 15.385,
+   "text": "The air base runway points almost straight at your tower, and the generals are not amused."
+  },
+  {
+   "i": 4,
+   "t0": 15.505,
+   "t1": 16.215,
+   "text": "Easy fix."
+  },
+  {
+   "i": 5,
+   "t0": 16.335,
+   "t1": 19.642,
+   "text": "Your client pays to rotate the entire runway by three degrees."
+  },
+  {
+   "i": 6,
+   "t0": 19.762,
+   "t1": 24.096,
+   "text": "Trouble is, a tower this big weighs about seven hundred and fifty thousand tons."
+  },
+  {
+   "i": 7,
+   "t0": 24.216,
+   "t1": 30.305,
+   "text": "So you dig down to rock and pour a concrete mat six and a half metres thick, nonstop, for about thirty hours."
+  },
+  {
+   "i": 8,
+   "t0": 30.425,
+   "t1": 33.722,
+   "text": "But typhoon winds and earthquakes try to shove the whole thing sideways."
+  },
+  {
+   "i": 9,
+   "t0": 33.842,
+   "t1": 38.79,
+   "text": "So you tie a concrete core to eight giant columns with steel trusses, so they fight back as one."
+  },
+  {
+   "i": 10,
+   "t0": 38.91,
+   "t1": 39.687,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 11,
+   "t0": 39.807,
+   "t1": 45.174,
+   "text": "A box is boring, so you taper it like a Korean calligraphy brush, with curves from old porcelain."
+  },
+  {
+   "i": 12,
+   "t0": 45.294,
+   "t1": 51.783,
+   "text": "And the taper earns its keep: offices in the wide bottom, then homes, then a hotel, and the skinny top is all view."
+  },
+  {
+   "i": 13,
+   "t0": 51.903,
+   "t1": 55.756,
+   "text": "Then you slice one seam up the whole facade, pointing at the old centre of Seoul."
+  },
+  {
+   "i": 14,
+   "t0": 55.876,
+   "t1": 59.66,
+   "text": "On top, you add an open steel lantern, lifted in twenty ton pieces."
+  },
+  {
+   "i": 15,
+   "t0": 59.78,
+   "t1": 60.725,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 16,
+   "t0": 60.845,
+   "t1": 65.689,
+   "text": "On floor one hundred and eighteen, you lay a glass floor four hundred and seventy eight metres up."
+  },
+  {
+   "i": 17,
+   "t0": 65.809,
+   "t1": 69.067,
+   "text": "Gus the pigeon, who flies for a living, refuses to step on it."
+  },
+  {
+   "i": 18,
+   "t0": 69.187,
+   "t1": 73.6,
+   "text": "For the grand finale, a double-deck elevator shoots you up there at ten metres per second."
+  },
+  {
+   "i": 19,
+   "t0": 73.72,
+   "t1": 77.042,
+   "text": "And that, my friend, is how you design Lotte World Tower in Seoul."
+  },
+  {
+   "i": 20,
+   "t0": 77.162,
+   "t1": 78.92,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

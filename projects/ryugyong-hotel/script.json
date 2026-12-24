@@ -1,0 +1,86 @@
+{
+ "slug": "ryugyong-hotel",
+ "title": "How the Ryugyong Hotel was designed",
+ "sentences": [
+  {
+   "text": "Your client wants the tallest hotel on Earth, one hundred and five floors, in the middle of Pyongyang.",
+   "visual": "fast low fly along a busy avenue with cars, buses and people to an empty lot, label 105 FLOORS"
+  },
+  {
+   "text": "So you start simple, with one skinny tower, three hundred and thirty metres tall.",
+   "visual": "thin tower shoots up, label 330 m"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push up the tower, it wobbles"
+  },
+  {
+   "text": "A thin stick catches wind like a sail, and the top starts whipping around.",
+   "visual": "wind streaks hit the stick, top sways wildly, bubble"
+  },
+  {
+   "text": "So you split the tower into three wings, each about one hundred metres long and eighteen metres wide.",
+   "visual": "top-down: three wings slide out from the centre, labels 100 m and 18 m"
+  },
+  {
+   "text": "You set them a hundred and twenty degrees apart, like a tripod, so each wing is braced by the other two.",
+   "visual": "close on the Y plan, red brace arrows, label 120 degrees"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "close on the sharp tip of one wing"
+  },
+  {
+   "text": "Every wing leans inward at seventy five degrees, so all three meet at one sharp peak.",
+   "visual": "wings rise as stepped slopes and converge, label 75 degrees"
+  },
+  {
+   "text": "Now the base is wide and heavy, the top is light, and you've got a giant concrete pyramid.",
+   "visual": "orbit the grey concrete pyramid, weight arrows at the base"
+  },
+  {
+   "text": "Trouble is, a pyramid ends in a point, and nobody can sleep on a point.",
+   "visual": "close on the needle tip, tiny bed balancing on it"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "cone drops down onto the peak"
+  },
+  {
+   "text": "You crown the peak with a cone forty metres wide, holding eight floors meant to slowly spin.",
+   "visual": "cone drops on, its floors rotate, diners at tables, label 40 m"
+  },
+  {
+   "text": "But in nineteen ninety two, with the concrete shell topped out, construction stops.",
+   "visual": "crane freezes, workers leave, label 1992"
+  },
+  {
+   "text": "For sixteen years it stands bare and windowless.",
+   "visual": "bare grey pyramid, dark empty window holes, traffic below, label 16 YEARS"
+  },
+  {
+   "text": "Gus the pigeon books the penthouse, and for years he is the only guest who ever checks in.",
+   "visual": "Gus flies into the cone, bubble"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "glass panels start flying onto the shell"
+  },
+  {
+   "text": "In two thousand eight, crews wrap the concrete in glass, and by two thousand eleven the outside shines.",
+   "visual": "glass panels climb the wings, labels 2008 and 2011"
+  },
+  {
+   "text": "For the grand finale, you wire over one hundred thousand LEDs across the glass, turning one face into a giant screen.",
+   "visual": "dusk, LED patterns ripple up the facade, label 100,000 LEDs"
+  },
+  {
+   "text": "And that, my friend, is how you design the Ryugyong Hotel in Pyongyang.",
+   "visual": "golden hour hero shot, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on top of the cone, camera orbits"
+  }
+ ]
+}

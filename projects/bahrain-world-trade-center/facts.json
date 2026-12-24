@@ -1,0 +1,56 @@
+{
+ "building": "Bahrain World Trade Center",
+ "city": "Manama",
+ "architect": "Atkins (design director Shaun Killa); bridge/turbine assemblies engineered by Ramboll Denmark with turbine maker Norwin",
+ "year": 2008,
+ "facts": [
+  {
+   "claim": "Brief: two office towers on the Manama waterfront that integrate large wind turbines into the building (first large-scale integration of wind turbines in a building)",
+   "source": "https://structurae.net/en/structures/bahrain-world-trade-center"
+  },
+  {
+   "claim": "The site faces north, the direction from which wind blows in over the Persian Gulf; on arrival the architect noted a strong, clean, uninterrupted wind",
+   "source": "https://www.building.co.uk/news/turbines-turn-at-worlds-first-wind-powered-commercial-building/3110721.article"
+  },
+  {
+   "claim": "Problem: a conventional building ignores the onshore breeze. Solution inspired by traditional Arabian wind towers (barjeel) that harness the onshore breeze, and by the architect's sailing background (20-25 years of sailing)",
+   "source": "https://enr.com/articles/7181-sailing-background-leads-to-two-towers-with-turbines"
+  },
+  {
+   "claim": "Two sail-shaped office towers, 50 storeys, tapering to 240 m",
+   "source": "https://www.otis.com/hr/hr/projects/case-studies/Bahrain-World-Trade-Center/"
+  },
+  {
+   "claim": "CFD and wind-tunnel tests led to elliptical, tapered sail plans that funnel the onshore wind between the towers and create negative pressure behind, accelerating the wind through the gap",
+   "source": "https://gulfconstructiononline.com/Article/7209/Atkins_puts_smart_design_into_BWTC"
+  },
+  {
+   "claim": "Three skybridges link the towers, each carrying a horizontal-axis wind turbine 29 m in diameter",
+   "source": "https://en.wikipedia.org/wiki/Bahrain_World_Trade_Center"
+  },
+  {
+   "claim": "Each turbine rated 225 kW (675 kW total); one ENR article says 275 kW, likely a typo",
+   "source": "https://en.wikipedia.org/wiki/Bahrain_World_Trade_Center"
+  },
+  {
+   "claim": "Turbines are fixed (cannot yaw to face the wind); the tower shape directs the wind onto them",
+   "source": "https://www.theengineer.co.uk/articles/the-skys-the-limit"
+  },
+  {
+   "claim": "Problem: wind speed increases with height. Solution: the towers taper as they rise, reducing the funnel effect higher up and evening out wind speed across the three turbines",
+   "source": "https://enr.com/articles/7181-sailing-background-leads-to-two-towers-with-turbines"
+  },
+  {
+   "claim": "Problem: vibration from the turbines, among the most serious problems for the team. Solution: rubber bearings at the bridge ends",
+   "source": "https://enr.com/articles/7181-sailing-background-leads-to-two-towers-with-turbines"
+  },
+  {
+   "claim": "Projected yield 1,100-1,300 MWh per year, about 11-15% of the towers' electricity consumption",
+   "source": "https://www.building.co.uk/news/turbines-turn-at-worlds-first-wind-powered-commercial-building/3110721.article"
+  },
+  {
+   "claim": "Turbines inaugurated in 2008",
+   "source": "https://gulfnews.com/business/property/worlds-first-integrated-wind-turbines-inaugurated-in-bahrain-1.96973"
+  }
+ ]
+}

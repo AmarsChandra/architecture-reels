@@ -1,0 +1,74 @@
+{
+ "building": "Vessel",
+ "city": "New York",
+ "architect": "Heatherwick Studio (Thomas Heatherwick); structural engineers Thornton Tomasetti (engineer of record) and AKT II (design engineer)",
+ "year": 2019,
+ "facts": [
+  {
+   "claim": "Centrepiece of the Public Square and Gardens at Hudson Yards; conceived as a public landmark meant to be climbed, not just looked at",
+   "source": "https://heatherwick.com/projects/objects/vessel/"
+  },
+  {
+   "claim": "Hudson Yards public square is part of more than 5 acres of new public space and gardens",
+   "source": "https://www.dwell.com/article/a-new-kind-of-public-landmark-new-yorks-interactive-centerpiece-by-heatherwick-studio-32d28cf0"
+  },
+  {
+   "claim": "Design inspired by Indian stepwells (deep cisterns reached by stairs crisscrossing their walls)",
+   "source": "https://www.detail.de/de_de/stepwell-and-maze-like-stairways-in-manhattan-vessel-by-heatherwick-studio-33998"
+  },
+  {
+   "claim": "About 150 ft (46 m) tall, 16 storeys",
+   "source": "https://en.wikipedia.org/wiki/Vessel_(structure)"
+  },
+  {
+   "claim": "Widens from about 50 ft (15 m) across at the base to about 150 ft (46 m) at the top",
+   "source": "https://www.architecturalrecord.com/articles/13967-vessel-has-landed-heatherwicks-sculptural-structure-opens-at-hudson-yards"
+  },
+  {
+   "claim": "154 interconnected flights of stairs and 80 landings",
+   "source": "https://www.thorntontomasetti.com/project/vessel"
+  },
+  {
+   "claim": "Almost 2,500 steps (sources give 2,400 to 2,500; Heatherwick cites 2,465). Spoken only as 'almost two thousand five hundred'",
+   "source": "https://en.wikipedia.org/wiki/Vessel_(structure)"
+  },
+  {
+   "claim": "Hudson Yards is built on a platform over a working rail yard; the Eastern Rail Yard platform spans 30 active train tracks",
+   "source": "https://www.hudsonyardsnewyork.com/sites/default/files/2019-03/Understanding%20The%20Platform.pdf"
+  },
+  {
+   "claim": "Structure designed as an interconnecting series of 'dog-bone' pieces: transportable, thin-walled, lightweight monocoque steel modules",
+   "source": "https://www.thorntontomasetti.com/project/vessel"
+  },
+  {
+   "claim": "Steel pieces prefabricated by Cimolai in Monfalcone, Italy, then shipped to New York and assembled on site",
+   "source": "https://www.cimolai.com/en/projects/hudson-yards-vessel/"
+  },
+  {
+   "claim": "Pieces crossed the Atlantic in 6 shipments, about 15 days at sea",
+   "source": "https://www.iitaly.org/printpdf/55119"
+  },
+  {
+   "claim": "Architect wanted copper's warm colour without its weathering; cladding is stainless steel coloured copper by physical vapour deposition (PVD)",
+   "source": "https://www.architecturalrecord.com/articles/13967-vessel-has-landed-heatherwicks-sculptural-structure-opens-at-hudson-yards ; https://www.akt-uk.com/latest/vessel-story-within/"
+  },
+  {
+   "claim": "Wheelchair accessible via a curving elevator that rides up the structure",
+   "source": "https://en.wikipedia.org/wiki/Vessel_(structure)"
+  },
+  {
+   "claim": "Views across the Hudson River and Manhattan from the landings",
+   "source": "https://www.detail.de/de_de/stepwell-and-maze-like-stairways-in-manhattan-vessel-by-heatherwick-studio-33998"
+  },
+  {
+   "claim": "Opened to the public on March 15, 2019",
+   "source": "https://en.wikipedia.org/wiki/Vessel_(structure)"
+  },
+  {
+   "claim": "Derived: 2,500 steps / 154 flights = about 16 steps per flight (not spoken)",
+   "source": "derived from the step and flight counts above",
+   "derived": true
+  }
+ ],
+ "notes": "Piece count differs between sources (75, 80, 86, 103), weight only known as a pre-construction 600 t estimate, and the cladding is described both as PVD-coated stainless and as cupronickel; none of these are spoken. Script avoids the site's closure history by design."
+}

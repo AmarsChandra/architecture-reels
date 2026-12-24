@@ -1,0 +1,26 @@
+{
+ "building": "Lotte World Tower",
+ "city": "Seoul",
+ "architect": "Kohn Pedersen Fox (design architect); Leslie E. Robertson Associates (structural engineer); Lotte Engineering & Construction (builder)",
+ "year": 2017,
+ "facts": [
+  {"claim": "Height 555 m, 123 storeys; the first supertall building in South Korea", "source": "https://www.structuremag.org/article/structural-innovations-of-lotte-world-tower/"},
+  {"claim": "Site in Jamsil, Songpa-gu, Seoul, beside Seokchon Lake and the Lotte World theme park, a few kilometres from Seoul Air Base (Seongnam)", "source": "https://en.wikipedia.org/wiki/Lotte_World_Tower"},
+  {"claim": "The Air Force objected on flight-safety grounds; the 2009 approval came with Seoul Air Base's east runway being turned by about 3 degrees (three degrees), with Lotte paying the full cost (around 100 billion won)", "source": "https://www.koreajoongangdaily.com/korea/government-gives-green-light-to-lotte-skyscraper/11213291"},
+  {"claim": "The air force changed the direction of the base's east runway by about three degrees", "source": "https://en.wikipedia.org/wiki/Seoul_Air_Base"},
+  {"claim": "Tower weight about 750,000 tons, carried by a 72 m x 72 m x 6.5 m reinforced concrete mat (six and a half metres thick) on rock, locally reinforced with piles", "source": "https://lwt.co.kr/en/facility/story-tower.do"},
+  {"claim": "Mat foundation cast in a single continuous placement of about 30 hours (volume reported as 31,203 m3)", "source": "https://www.designbuild-network.com/projects/lotte-world-tower-seoul/"},
+  {"claim": "Engineers worried about heat of hydration during the huge continuous mat pour", "source": "https://www.enr.com/articles/153-lotte-korea-s-first-supertower-is-an-all-in-the-family-affair?page=3"},
+  {"claim": "Lateral system: central reinforced concrete core, 8 (eight) concrete mega-columns, steel outriggers and belt trusses tying the perimeter mega-columns to the core", "source": "https://structurae.net/en/literature/conference-paper/structural-design-of-lotte-jamsil-super-tall-building"},
+  {"claim": "Designed for wind speeds up to 80 m/s and an earthquake of magnitude 9", "source": "https://en.wikipedia.org/wiki/Lotte_World_Tower"},
+  {"claim": "Form inspired by historic Korean ceramics, porcelain and calligraphy; gently tapering form evocative of a Korean calligraphy brush", "source": "https://www.enr.com/articles/153-lotte-korea-s-first-supertower-is-an-all-in-the-family-affair"},
+  {"claim": "Taper is functional: floor plates shrink as the program shifts up the height of the building (offices, then residences, then hotel)", "source": "https://old.skyscraper.org/EXHIBITIONS/SUPERTALL/lotte.php"},
+  {"claim": "Program stack: offices on lower floors (14-38), officetels 42-71, Signiel Seoul hotel 76-101, Seoul Sky observatory on the top seven floors", "source": "https://en.wikipedia.org/wiki/Lotte_World_Tower"},
+  {"claim": "A single seam tracks up the height of the tower and points towards the historic centre of Seoul", "source": "https://www.kpf.com/projects/lotte-world-tower"},
+  {"claim": "Top is a steel diagrid 'Lantern', completed March 2016; its steel pieces are 12 m long and weigh 20 tons each (twenty ton)", "source": "https://en.wikipedia.org/wiki/Lotte_World_Tower"},
+  {"claim": "Sky Deck on floor 118 (one hundred and eighteen) has a glass floor 478 m above ground: Guinness record for the highest glass-floor observation deck", "source": "https://www.guinnessworldrecords.com/world-records/456735-highest-glass-floor-observation-deck/"},
+  {"claim": "Sky Shuttle double-deck elevator: Guinness fastest double-deck elevator at 10 m/s (600 m/min)", "source": "https://www.otis.com/en/uk/our-company/global-projects/project-showcase/lotte-world-tower"},
+  {"claim": "The Sky Shuttle reaches the 118th floor in about 60 seconds (about one minute)", "source": "https://thetowerinfo.com/visit-lotte-world-tower-observation-deck"},
+  {"claim": "Five refuge floors and 19 evacuation elevators", "source": "https://lwt.co.kr/en/facility/story-tower.do"}
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "building": "Ryugyong Hotel",
+ "city": "Pyongyang",
+ "architect": "Baikdoosan Architects & Engineers",
+ "year": 1987,
+ "facts": [
+  {"claim": "Planned as the world's tallest hotel; construction started 28 August 1987, targeting a 1989 opening", "source": "https://en.wikipedia.org/wiki/Ryugyong_Hotel"},
+  {"claim": "105 floors above ground", "source": "https://www.skyscrapercenter.com/building/ryugyong-hotel/377"},
+  {"claim": "Height 330 m", "source": "https://www.skyscrapercenter.com/building/ryugyong-hotel/377"},
+  {"claim": "Three wings, each about 100 m long and 18 m wide", "source": "https://en.wikipedia.org/wiki/Ryugyong_Hotel"},
+  {"claim": "The wings slope at 75 degrees and meet at a common pinnacle, giving a pyramid form", "source": "https://en.wikipedia.org/wiki/Ryugyong_Hotel"},
+  {"claim": "Three equal wings in a Y plan are spaced 360/3 = 120 degrees apart", "source": "derived from the three-wing Y plan", "derived": true},
+  {"claim": "Reinforced concrete structure", "source": "https://structurae.net/en/structures/ryugyong-hotel"},
+  {"claim": "Truncated cone about 40 m wide at the top, with eight floors intended to rotate and six static floors above", "source": "https://www.worldconstructionnetwork.com/projects/ryugyong-hotel"},
+  {"claim": "Plans included revolving restaurants", "source": "https://uk.style.yahoo.com/haunting-tale-north-koreas-hotel-154700217.html"},
+  {"claim": "Work halted in 1992 after the structure was topped out, without windows or interior fittings", "source": "https://en.wikipedia.org/wiki/Ryugyong_Hotel"},
+  {"claim": "Building stood unfinished for 16 years (1992 to 2008)", "source": "https://www.koreatimes.co.kr/amp/opinion/20080609/egypt-to-resurrect-pyongyangs-phantom-pyramid"},
+  {"claim": "Work resumed in April 2008 (Orascom); glass panels and telecom antennas installed; exterior completed July 2011", "source": "https://www.huffingtonpost.com/2011/07/14/north-koreas-ryugyong-hot_n_892540.html"},
+  {"claim": "In 2018 an LED display of more than 100,000 LEDs was added; the main show runs on the front face and the cone at the top is lit too", "source": "https://www.washingtontimes.com/news/2018/dec/29/worlds-tallest-empty-hotel-lit-up-with-n-korean-pr/"}
+ ]
+}

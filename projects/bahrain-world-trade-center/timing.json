@@ -1,0 +1,119 @@
+{
+ "duration": 76.513,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.001,
+   "text": "The client wants two office towers on the Bahrain coast, and they should make some of their own electricity."
+  },
+  {
+   "i": 1,
+   "t0": 5.121,
+   "t1": 9.631,
+   "text": "So you start simple, with two plain glass boxes standing side by side by the sea."
+  },
+  {
+   "i": 2,
+   "t0": 9.751,
+   "t1": 10.628,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.748,
+   "t1": 15.479,
+   "text": "Every day a steady breeze blows in off the Gulf, and your boxes just let it slide past."
+  },
+  {
+   "i": 4,
+   "t0": 15.599,
+   "t1": 16.376,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 5,
+   "t0": 16.496,
+   "t1": 21.03,
+   "text": "Old Gulf houses had wind towers to catch that breeze, so your towers should catch it too."
+  },
+  {
+   "i": 6,
+   "t0": 21.15,
+   "t1": 27.468,
+   "text": "You bend each tower into a giant sail, fifty floors and two hundred forty meters tall, and aim the gap at the sea."
+  },
+  {
+   "i": 7,
+   "t0": 27.588,
+   "t1": 31.606,
+   "text": "The curved walls squeeze the wind into the gap, so it speeds up as it rushes through."
+  },
+  {
+   "i": 8,
+   "t0": 31.726,
+   "t1": 32.671,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 9,
+   "t0": 32.791,
+   "t1": 38.066,
+   "text": "You hang three bridges across the gap, and bolt a wind turbine twenty nine meters wide onto each one."
+  },
+  {
+   "i": 10,
+   "t0": 38.186,
+   "t1": 43.214,
+   "text": "Trouble is, wind gets stronger the higher you go, so the top turbine would hog all the work."
+  },
+  {
+   "i": 11,
+   "t0": 43.334,
+   "t1": 44.043,
+   "text": "Easy fix."
+  },
+  {
+   "i": 12,
+   "t0": 44.163,
+   "t1": 49.486,
+   "text": "You taper the towers as they rise, so the funnel squeezes less exactly where the wind is already strong."
+  },
+  {
+   "i": 13,
+   "t0": 49.606,
+   "t1": 53.753,
+   "text": "But spinning blades shake their bridge, and nobody wants an office that hums all day."
+  },
+  {
+   "i": 14,
+   "t0": 53.873,
+   "t1": 57.85,
+   "text": "So each bridge rests on rubber bearings at both ends, which soak up the shaking."
+  },
+  {
+   "i": 15,
+   "t0": 57.97,
+   "t1": 62.426,
+   "text": "Gus the pigeon picks a blade for his afternoon nap, and wakes up very, very dizzy."
+  },
+  {
+   "i": 16,
+   "t0": 62.546,
+   "t1": 69.581,
+   "text": "For the grand finale, the three turbines make up to thirteen hundred megawatt hours a year, up to fifteen percent of the towers' power."
+  },
+  {
+   "i": 17,
+   "t0": 69.701,
+   "t1": 73.815,
+   "text": "And that, my friend, is how you design the Bahrain World Trade Center in Manama."
+  },
+  {
+   "i": 18,
+   "t0": 73.935,
+   "t1": 75.693,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

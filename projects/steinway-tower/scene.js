@@ -207,7 +207,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblLand = L('LANDMARK · 1925', [-29, 21.5, -10], 3.2);
   const lblAir = L('AIR RIGHTS', [-29, 158, -28], 12);
   const lblPsi = L('14,000 PSI', [4, 12, 4], 3.4);
-  const lbl800 = L('800 T', [0, 0, 0], 7); crown.add(lbl800); lbl800.position.set(0, 37, 0);
+  const lbl800 = L('800 T', [0, 0, 0], 5.5); crown.add(lbl800); lbl800.position.set(0, 25, 0);
   const title = L('STEINWAY TOWER', [-120, 330, -14], 34);
   const sub = L('New York', [-120, 280, -14], 22);
 
@@ -348,7 +348,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     housingMat.opacity = 1 - 0.78 * xr; housingMat.depthWrite = xr < 0.5; louvers.forEach(l => { l.material.opacity = 1 - 0.85 * xr; l.material.depthWrite = xr < 0.5; });
     damper.visible = xr > 0.05;
     damper.position.set(clamp(swayNow * 420 + (t < T0(14) ? 2.4 * Math.sin((t - T0(12)) * 2.6) : 0), -3.6, 3.6), 0, 0);
-    showPop(lbl800, t, at(/800/, T0(13)) ?? T0(13) + 1.0, T0(14));
+    showPop(lbl800, t, at(/800/, T0(13)) ?? T0(13) + 1.0, T1(13) - 0.9);
 
     // S16 Gus slides down the bronze lace
     let gusOn = false;
@@ -368,7 +368,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const cz = (ZN + topZ) / 2;
       gus.position.set(lerp(40, 4.5, k), ROOF + 32 + lerp(25, 0, k), cz + lerp(30, 2.5, k)); gus.rotation.set(0, 0.6 + Math.sin(t * 2) * 0.2 * (k > 0.98), 0);
       gus.userData.flap(t, k < 0.98);
-      next.position.set(gus.position.x + 1.2, gus.position.y + 3.8, gus.position.z + 1);
+      next.position.set(gus.position.x + 1.2, gus.position.y + 4.8, gus.position.z + 1);
     }
     gus.visible = gusOn;
     showPop(next, t, T0(19) + 1.2, 1e9);
@@ -392,18 +392,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(1), from: { pos: [70, 115, 150], look: [0, 70, -50] }, to: { pos: [140, 210, 215], look: [0, 125, -50] }, drift: 0.3 })
     .add({ t0: T0(2), from: { pos: [-70, 4, 11], look: [-36, 12, -12] }, to: { pos: [-18, 3.2, 11], look: [-30, 16, -12] }, push: 0.04, drift: 0.08 })
     .add({ t0: T0(4), from: { pos: [-95, 95, 70], look: [-25, 95, -30] }, to: { pos: [85, 250, 150], look: [0, 230, -38] }, drift: 0.25 })
-    .add({ t0: T0(6), from: { pos: [38, 64, 34], look: [0, 84, -14] }, to: { pos: [70, 410, 80], look: [0, 445, -38] }, ease: ease.inOut, push: 0, drift: 0.2 })
+    .add({ t0: T0(6), from: { pos: [22, 30, 9], look: [0, 90, -38] }, to: { pos: [34, 400, 9], look: [0, 445, -38] }, ease: ease.inOut, push: 0, drift: 0.2 })
     .add({ t0: T0(7), orbit: { center: [0, 0, cz], radius: 380, radius2: 560, height: 110, height2: 240, a0: 0.55, a1: 0.15, lookY: 220 }, push: 0 })
     .add({ t0: T0(8), from: { pos: [85, 395, 55], look: [0, 375, cz] }, to: { pos: [48, 410, 28], look: [0, 395, cz] }, drift: 0.25 })
-    .add({ t0: T0(9), from: { pos: [95, 40, 70], look: [0, 80, cz] }, to: { pos: [120, 320, 95], look: [0, 330, cz] }, ease: ease.inOut, push: 0, drift: 0.25 })
+    .add({ t0: T0(9), from: { pos: [40, 26, 9], look: [0, 80, cz] }, to: { pos: [60, 320, 9], look: [0, 330, cz] }, ease: ease.inOut, push: 0, drift: 0.25 })
     .add({ t0: T0(10), from: { pos: [42, 4.5, 10.5], look: [4, 6, -4] }, to: { pos: [26, 6, 10.5], look: [0, 55, -30] }, ease: ease.inOut, push: 0, drift: 0.12 })
     .add({ t0: T0(11), from: { pos: [3.8, PY + 2.0, -30.5], look: [0.5, PY + 1.3, -42] }, to: { pos: [1.6, PY + 1.6, -35.5], look: [0.8, PY + 1.3, -41] }, push: 0, drift: 0.3 })
-    .add({ t0: T0(12), from: { pos: [44, ROOF + 30, 8], look: [0, ROOF + 20, cz] }, to: { pos: [24, ROOF + 24, -14], look: [0, ROOF + 19, cz] }, drift: 0.5 })
+    .add({ t0: T0(12), from: { pos: [40, ROOF + 52, 6], look: [0, ROOF + 15, cz] }, to: { pos: [19, ROOF + 37, -21], look: [0, ROOF + 15, cz] }, ease: ease.linear, drift: 0.8 })
     .add({ t0: T0(14), from: { pos: [30, 50, -16], look: [9, 54, -40] }, to: { pos: [40, 300, -8], look: [9, 315, -40] }, ease: ease.inOut, push: 0, drift: 0.12 })
     .add({ t0: T0(16), from: { pos: [31, 31 * FH - 1, -21], look: [10, 31 * FH - 6, -40] }, to: { pos: [27, 31 * FH - 6, -25], look: [10, 31 * FH - 8.5, -40] }, push: 0, drift: 0.15 })
     .add({ t0: T0(17), orbit: { center: [0, 0, cz], radius: 330, radius2: 260, height: 200, height2: 300, a0: 1.95, a1: 1.3, lookY: 260 }, push: 0 })
     .add({ t0: T0(18), from: { pos: heroA, look: [0, 200, cz] }, to: { pos: heroB, look: [0, 225, cz] }, ease: ease.inOut, push: 0, drift: 0.2 })
-    .add({ t0: T0(19), orbit: { center: [0, ROOF + 32, -58], radius: 30, radius2: 20, height: 6, height2: 10, a0: 0.2, a1: 2.0, lookY: 3 }, push: 0 });
+    .add({ t0: T0(19), orbit: { center: [4.5, ROOF + 32, -56], radius: 22, radius2: 14, height: 15, height2: 10, a0: 0.2, a1: 2.4, lookY: 1.5 }, push: 0 });
   const pn = [T0(2), T0(4), T0(8), T0(12), T0(14), at(/^60/), at(/428/), at(/^24/), at(/^14/), at(/^800/), T0(18) + 0.6].filter(x => x != null);
   dir.punch(pn.map(t => ({ t, amount: 6 })));
 
