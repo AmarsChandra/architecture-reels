@@ -1,0 +1,104 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A TV network
+Dialogue: 0,0:00:00.82,0:00:01.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wants a new
+Dialogue: 0,0:00:01.40,0:00:02.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Headquarters on a
+Dialogue: 0,0:00:02.22,0:00:03.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Man-made island in
+Dialogue: 0,0:00:03.36,0:00:04.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tokyo Bay
+Dialogue: 0,0:00:04.50,0:00:04.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And it wants
+Dialogue: 0,0:00:04.94,0:00:05.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To be noticed
+Dialogue: 0,0:00:05.90,0:00:06.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The usual move
+Dialogue: 0,0:00:06.46,0:00:07.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is a shiny
+Dialogue: 0,0:00:07.16,0:00:08.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glass tower with
+Dialogue: 0,0:00:08.30,0:00:08.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The company logo
+Dialogue: 0,0:00:08.98,0:00:10.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stuck on top
+Dialogue: 0,0:00:10.16,0:00:10.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.90,0:00:11.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From a ferry
+Dialogue: 0,0:00:11.28,0:00:11.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out on the
+Dialogue: 0,0:00:11.76,0:00:12.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bay
+Dialogue: 0,0:00:12.34,0:00:13.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every glass tower
+Dialogue: 0,0:00:13.24,0:00:14.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Looks exactly the
+Dialogue: 0,0:00:14.16,0:00:14.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Same
+Dialogue: 0,0:00:14.62,0:00:15.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the trick
+Dialogue: 0,0:00:15.56,0:00:16.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Kenzo Tange builds
+Dialogue: 0,0:00:16.38,0:00:17.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Two big blocks
+Dialogue: 0,0:00:17.30,0:00:18.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And ties them
+Dialogue: 0,0:00:18.08,0:00:18.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Together with a
+Dialogue: 0,0:00:18.84,0:00:19.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant grid of
+Dialogue: 0,0:00:19.52,0:00:20.73,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sky corridors
+Dialogue: 0,0:00:20.80,0:00:21.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like an empty
+Dialogue: 0,0:00:21.44,0:00:22.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bookshelf
+Dialogue: 0,0:00:22.00,0:00:22.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then
+Dialogue: 0,0:00:22.16,0:00:22.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right in the
+Dialogue: 0,0:00:22.60,0:00:22.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Middle of the
+Dialogue: 0,0:00:22.98,0:00:23.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grid
+Dialogue: 0,0:00:23.52,0:00:24.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}He hangs a
+Dialogue: 0,0:00:24.08,0:00:25.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ball 32 meters
+Dialogue: 0,0:00:25.08,0:00:25.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wide
+Dialogue: 0,0:00:25.54,0:00:26.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:26.56,0:00:27.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That ball weighs
+Dialogue: 0,0:00:27.26,0:00:27.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Over a thousand
+Dialogue: 0,0:00:27.94,0:00:28.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tons
+Dialogue: 0,0:00:28.70,0:00:29.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So it sits
+Dialogue: 0,0:00:29.00,0:00:29.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In a steel
+Dialogue: 0,0:00:29.56,0:00:30.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cradle
+Dialogue: 0,0:00:30.32,0:00:30.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gripped by the
+Dialogue: 0,0:00:30.98,0:00:31.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Corridors on every
+Dialogue: 0,0:00:31.90,0:00:32.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Side
+Dialogue: 0,0:00:32.64,0:00:33.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Way up on
+Dialogue: 0,0:00:33.16,0:00:34.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The 25th floor
+Dialogue: 0,0:00:34.34,0:00:34.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But what is
+Dialogue: 0,0:00:34.66,0:00:35.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant ball
+Dialogue: 0,0:00:35.36,0:00:36.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Actually for?
+Dialogue: 0,0:00:36.32,0:00:37.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's an observation
+Dialogue: 0,0:00:37.02,0:00:38.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Deck called Hachitama
+Dialogue: 0,0:00:38.80,0:00:40.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a 270-degree
+Dialogue: 0,0:00:40.26,0:00:41.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}View across the
+Dialogue: 0,0:00:41.16,0:00:41.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bay
+Dialogue: 0,0:00:41.56,0:00:42.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:42.06,0:00:42.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:42.62,0:00:43.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole ball
+Dialogue: 0,0:00:43.14,0:00:43.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is wrapped in
+Dialogue: 0,0:00:43.88,0:00:45.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}3,200 titanium panels
+Dialogue: 0,0:00:45.98,0:00:46.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So it shines
+Dialogue: 0,0:00:46.68,0:00:47.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a mirror
+Dialogue: 0,0:00:47.36,0:00:48.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the sun
+Dialogue: 0,0:00:48.06,0:00:48.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And from the
+Dialogue: 0,0:00:48.44,0:00:49.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ferry
+Dialogue: 0,0:00:49.12,0:00:49.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nobody can mistake
+Dialogue: 0,0:00:49.92,0:00:50.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It for any
+Dialogue: 0,0:00:50.48,0:00:51.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Other building
+Dialogue: 0,0:00:51.00,0:00:51.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's finished in
+Dialogue: 0,0:00:51.76,0:00:53.03,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1996
+Dialogue: 0,0:00:53.26,0:00:53.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the ball
+Dialogue: 0,0:00:53.86,0:00:54.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Becomes the symbol
+Dialogue: 0,0:00:54.78,0:00:55.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the whole
+Dialogue: 0,0:00:55.40,0:00:56.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Island
+Dialogue: 0,0:00:56.06,0:00:56.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus flies straight
+Dialogue: 0,0:00:56.70,0:00:57.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Through the grid
+Dialogue: 0,0:00:57.30,0:00:58.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And lands right
+Dialogue: 0,0:00:58.32,0:00:58.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On top of
+Dialogue: 0,0:00:58.86,0:00:59.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The ball
+Dialogue: 0,0:00:59.46,0:01:00.39,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grand finale
+Dialogue: 0,0:01:00.48,0:01:01.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The towers light
+Dialogue: 0,0:01:01.20,0:01:01.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up at night
+Dialogue: 0,0:01:01.90,0:01:02.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the ball
+Dialogue: 0,0:01:02.38,0:01:03.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glows over the
+Dialogue: 0,0:01:03.12,0:01:03.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water like a
+Dialogue: 0,0:01:03.70,0:01:04.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Moon
+Dialogue: 0,0:01:04.14,0:01:04.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That's how the
+Dialogue: 0,0:01:04.56,0:01:05.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fuji TV Building
+Dialogue: 0,0:01:05.68,0:01:06.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Was designed
+Dialogue: 0,0:01:06.56,0:01:07.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Which building should
+Dialogue: 0,0:01:07.24,0:01:08.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus roll over
+Dialogue: 0,0:01:08.10,0:01:08.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To next?

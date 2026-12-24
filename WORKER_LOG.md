@@ -32,3 +32,5 @@
 - big-pineapple: 71.8 s, QA PASS (motion 6.56, hook 8.07, clipped 1 s); known: 'OPENED 1971' and 'AUSTRALIAN BIG THING' labels briefly overlap (~47 s)
 - chemosphere: 80.1 s, QA PASS on render #2 (motion 5.24, hook 6.14, clipped 0 s); #2 fixed a tree filling the column shot and a muddled interior shot; known: hillside-only frames for ~3 s before the column rises (~21 s)
 - hotel-marques-de-riscal: 68.1 s, QA PASS (motion 6.04, hook 11.86, clipped 0 s); known: opening winery shots plain, ribbons are stylised flat strips
+- fuji-tv-building: 69.4 s, QA PASS on render #2 (motion 6.92, hook 5.75, clipped 0 s); #2 fixed label positions; known: opening bay shots plain, one close facade frame near 36 s
+- guggenheim-new-york: 76.6 s, QA PASS (motion 12.45, hook 15.43, clipped 1 s); known: dome close-up near 42 s is mostly white sky
