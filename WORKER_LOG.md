@@ -30,3 +30,4 @@
 - ark-encounter: 73.0 s, QA PASS (motion 6.09, hook 5.15, clipped 3 s at limit: '100' label at 15-16 s, medal at 51 s); some close hull shots in the finale
 - dog-bark-park-inn: 63.6 s, QA PASS (motion 5.33, hook 7.74, clipped 1 s); known: workshop wall briefly blocks the Toby shot (~22 s)
 - big-pineapple: 71.8 s, QA PASS (motion 6.56, hook 8.07, clipped 1 s); known: 'OPENED 1971' and 'AUSTRALIAN BIG THING' labels briefly overlap (~47 s)
+- chemosphere: 80.1 s, QA PASS on render #2 (motion 5.24, hook 6.14, clipped 0 s); #2 fixed a tree filling the column shot and a muddled interior shot; known: hillside-only frames for ~3 s before the column rises (~21 s)
