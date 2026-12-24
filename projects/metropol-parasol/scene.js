@@ -447,7 +447,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(12), orbit: { center: [2, 0, 0], radius: 120, radius2: 100, height: 46, height2: 40, a0: 0.35, a1: -0.25, lookY: 20 }, push: 0 })
     // S13-S14 the joint, then pull back to the canopy being coated
     .add({ t0: T0(13), from: { pos: [J.x + 6.5, J.y + 3.4, J.z + 6.5], look: [J.x, J.y + 0.8, J.z] }, to: { pos: [J.x + 3.6, J.y + 2.4, J.z + 4.2], look: [J.x, J.y + 0.8, J.z] }, push: 0, drift: 0.5 })
-    .add({ t0: T0(14), from: { pos: [J.x + 4.5, J.y + 3, J.z + 4.5], look: [J.x, J.y + 1, J.z] }, to: { pos: [J.x + 38, 34, J.z - 38], look: [10, 14, 0] }, ease: ease.inOut, push: 0, drift: 0.1 })
+    .add({ t0: T0(14), from: { pos: [J.x + 4.5, J.y + 3, J.z + 4.5], look: [J.x, J.y + 1, J.z] }, to: { pos: [J.x + 38, 34, J.z - 38], look: [10, 14, 0] }, ease: ease.cruise, push: 0, drift: 0.25 })
     // S15-S16 ride the lift up, then along the roof walkway
     .follow(T0(15), (t, u) => {
       const k = prog(t, T0(15), 2.4, ease.cruise), cy = k * (shTop + 0.2), ca = 0.9 + clamp((t - T0(15)) / (T0(16) + 1.4 - T0(15))) * 1.6;

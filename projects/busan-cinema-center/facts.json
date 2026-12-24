@@ -1,0 +1,66 @@
+{
+ "building": "Busan Cinema Center",
+ "city": "Busan",
+ "architect": "Coop Himmelb(l)au (Wolf D. Prix)",
+ "year": 2011,
+ "facts": [
+  {
+   "claim": "Main venue and home of the Busan International Film Festival (BIFF); opened 29 September 2011 after a three-year construction project",
+   "source": "https://www.world-architects.com/en/projects/view/busan-cinema-center ; https://www.busan.go.kr/eng/bsnews01/796529"
+  },
+  {
+   "claim": "Coop Himmelb(l)au won first prize in the design competition in November 2005",
+   "source": "https://www.world-architects.com/en/projects/view/busan-cinema-center ; https://archiweb.cz/en/n/foreign/busan-cinema-center-od-coop-himmelb-l-au"
+  },
+  {
+   "claim": "A 4,000-seat outdoor cinema sits between the two halves of the building, under the roofs",
+   "source": "https://www.dezeen.com/2012/09/18/busan-cinema-centre-by-coop-himmelblau/ ; https://culture.pl/en/place/busan-cinema-center"
+  },
+  {
+   "claim": "The Big Roof cantilevers 85 m column-free over the plaza",
+   "source": "https://coop-himmelblau.at/projects/busan-cinema-center-busan-international-film-festival/ ; https://www.archdaily.com/347512/busan-cinema-center-coop-himmelblau"
+  },
+  {
+   "claim": "Guinness World Records: longest cantilever roof (85 m from a single cone-shaped support)",
+   "source": "https://www.guinnessworldrecords.com/world-records/longest-cantilever-roof"
+  },
+  {
+   "claim": "Big Roof about 163 m long x 60 m wide, weighing 6,376 metric tons",
+   "source": "https://www.guinnessworldrecords.com/world-records/longest-cantilever-roof ; https://www.trimble.com/en/blog/construction/article/busan-cinema-center-has-the-longest-cantilever-roof-in-the-world"
+  },
+  {
+   "claim": "Derived: 6,376 t is over 6,000 tons",
+   "source": "derived from the 6,376 t roof weight",
+   "derived": true
+  },
+  {
+   "claim": "The Double Cone, a steel lattice shell on concrete walls, is the only vertical support of the Big Roof, acting as both column and the key lateral bracing element",
+   "source": "https://www.bollinger-grohmann.com/en.projects.cinema-complex.html"
+  },
+  {
+   "claim": "Engineers set a precise camber in the cantilever to offset its deflection under self-weight",
+   "source": "https://tekla.com/resources/steel/busan-cinema-center-has-the-longest-cantilever-roof-in-the-world"
+  },
+  {
+   "claim": "The 85 m cantilever roof truss was assembled on the ground and lifted into position with hydraulic jacks (lift-up method; contractor's account)",
+   "source": "https://offshore-energy.biz/?p=99063"
+  },
+  {
+   "claim": "Roof ceilings clad with 23,910 (Big Roof) and 18,690 (Small Roof) LED lights",
+   "source": "https://en.wikipedia.org/wiki/Busan_Cinema_Center ; https://www.dezeen.com/2012/09/18/busan-cinema-centre-by-coop-himmelblau/"
+  },
+  {
+   "claim": "Derived: 23,910 + 18,690 = 42,600 LEDs, i.e. over 42,000",
+   "source": "derived from the two LED counts above",
+   "derived": true
+  },
+  {
+   "claim": "A ramp spirals around the funnel-like Double Cone, forming the red carpet route; the cone marks the Red Carpet Zone and VIP entrance during the festival",
+   "source": "https://www.dezeen.com/2012/09/18/busan-cinema-centre-by-coop-himmelblau/ ; https://www.world-architects.com/en/projects/view/busan-cinema-center"
+  },
+  {
+   "claim": "The main building (Cine Mountain) holds three cinemas and the Haneulyeon performing arts theatre (about 841 seats)",
+   "source": "https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_1_1_1.jsp?cid=2503886"
+  }
+ ]
+}

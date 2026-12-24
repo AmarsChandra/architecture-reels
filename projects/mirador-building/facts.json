@@ -1,0 +1,60 @@
+{
+ "building": "Mirador Building (Edificio Mirador)",
+ "city": "Madrid",
+ "architect": "MVRDV with Blanca Lleó",
+ "year": 2005,
+ "facts": [
+  {
+   "claim": "Residential building in the PAU de Sanchinarro (Hortaleza district) on Madrid's northern edge, by MVRDV with Blanca Lleó; designed/built 2001-2005, construction Nov 2002 - Jun 2005",
+   "source": "https://w3.esmadrid.com/en/node/3272 ; https://www.e-architect.com/madrid/mirador-sanchinarro"
+  },
+  {
+   "claim": "156 social / affordable housing units (variants: 155 on esmadrid, 157 in Heckmann's entry); 18,300 m2; client EMV, Ayuntamiento de Madrid",
+   "source": "https://www.bauwelt.de/dl/795032/10810757_2f94c3683c.pdf ; https://admin.arquitecturaviva.com/works/edificio-mirador-madrid-10"
+  },
+  {
+   "claim": "21 floors, 63.4 m (208 ft) tall",
+   "source": "https://www.skyscrapercenter.com/building/mirador-building/23200"
+  },
+  {
+   "claim": "Surrounding Sanchinarro parcels are closed (perimeter/courtyard) blocks of 6 floors; the Mirador parcel rises to 21 floors",
+   "source": "https://www.ecured.cu/Mirador_(edificio)"
+  },
+  {
+   "claim": "Concept: the usual Spanish courtyard block turned on its side; the central courtyard moved from the ground into the air as a large raised space; counterpoint to the uniformity of the surrounding housing blocks",
+   "source": "https://metropolismag.com/programs/building-block/ ; https://mvrdv.com/projects/135/mirador"
+  },
+  {
+   "claim": "Sky plaza (communal garden / 'mirador') about 40 m above the ground (Atlas Obscura: opening about 131 ft up)",
+   "source": "https://www.designingbuildings.co.uk/wiki/Edificio_Mirador ; https://www.atlasobscura.com/places/edificio-mirador"
+  },
+  {
+   "claim": "The sky plaza's shared garden doubles as a lookout towards the Guadarrama mountains",
+   "source": "https://w3.esmadrid.com/en/node/3272"
+  },
+  {
+   "claim": "A collection of mini neighbourhoods stacked vertically around a semi-public sky plaza; 9 building sections, each with a different type of compact housing to mix social groups and lifestyles",
+   "source": "https://mvrdv.com/projects/135/mirador ; https://bdt.degruyter.com/?p=19512"
+  },
+  {
+   "claim": "Neighbourhoods are marked by different facade materials: concrete, natural stone and tiles (three sections each)",
+   "source": "https://www.bauwelt.de/dl/795032/10810757_2f94c3683c.pdf"
+  },
+  {
+   "claim": "Up to the 10th floor: single-level through and corner units; higher levels almost exclusively 2- to 3-storey maisonettes",
+   "source": "https://bdt.degruyter.com/?p=19512"
+  },
+  {
+   "claim": "Circulation (stairs, corridors, access zones between the blocks) is coloured red/orange and conceived as vertical streets and alleyways",
+   "source": "https://archidose.blogspot.com/2005/03/mirador.html ; https://aplust.net/blog/mvrdv__blanca_lle_mirador_building_circulations/"
+  },
+  {
+   "claim": "Superimposed double staircase: exterior and interior stairs alternate within one shared stair shaft, cutting cost and saving space on a limited budget",
+   "source": "https://bdt.degruyter.com/?p=19512"
+  },
+  {
+   "claim": "Awarded in 2006 by the Municipality of Madrid as best new housing building of 2005",
+   "source": "https://mvrdv.com/projects/135/mirador"
+  }
+ ]
+}
