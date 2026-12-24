@@ -35,3 +35,4 @@
 - sanzhi-ufo-houses | 81.7s | QA PASS (motion 4.09) | motion just over threshold (4.09); palm leaf briefly crosses S4 opener
 - neuschwanstein-castle | 75.8s | QA PASS (motion 5.46) | lake shot is plain water; x-ray fade on 'now the fun part' looks murky
 - unite-d-habitation | 71.8s | QA PASS (motion 5.08) | duplex interior is a simple cutaway; families shot frames the town more than the block
+- temple-of-heaven | 66.2s | QA PASS (motion 5.85) | pillar-meaning shot is a top-down diagram; locals in park are small
