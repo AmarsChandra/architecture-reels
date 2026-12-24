@@ -1,0 +1,94 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A business school
+Dialogue: 0,0:00:00.68,0:00:01.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Sydney wants
+Dialogue: 0,0:00:01.78,0:00:02.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A new home
+Dialogue: 0,0:00:02.42,0:00:03.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That feels nothing
+Dialogue: 0,0:00:03.18,0:00:03.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a boring
+Dialogue: 0,0:00:03.82,0:00:04.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Office
+Dialogue: 0,0:00:04.56,0:00:05.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The normal move
+Dialogue: 0,0:00:05.14,0:00:05.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is a neat
+Dialogue: 0,0:00:05.68,0:00:06.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Brick block with
+Dialogue: 0,0:00:06.70,0:00:07.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Straight walls and
+Dialogue: 0,0:00:07.60,0:00:08.89,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rows of windows
+Dialogue: 0,0:00:08.90,0:00:09.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.74,0:00:10.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Frank Gehry thinks
+Dialogue: 0,0:00:10.42,0:00:11.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ideas grow like
+Dialogue: 0,0:00:11.48,0:00:11.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A tree
+Dialogue: 0,0:00:11.88,0:00:12.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a stiff
+Dialogue: 0,0:00:12.68,0:00:13.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Box doesn't grow
+Dialogue: 0,0:00:13.52,0:00:14.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Anything at all
+Dialogue: 0,0:00:14.48,0:00:15.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the trick
+Dialogue: 0,0:00:15.40,0:00:16.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gehry designs a
+Dialogue: 0,0:00:16.18,0:00:17.07,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Treehouse
+Dialogue: 0,0:00:17.08,0:00:17.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A solid trunk
+Dialogue: 0,0:00:17.88,0:00:18.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the middle
+Dialogue: 0,0:00:18.42,0:00:19.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With branches of
+Dialogue: 0,0:00:19.40,0:00:20.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rooms reaching out
+Dialogue: 0,0:00:20.38,0:00:20.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around it
+Dialogue: 0,0:00:20.94,0:00:21.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then he wraps
+Dialogue: 0,0:00:21.36,0:00:22.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The outside in
+Dialogue: 0,0:00:22.18,0:00:23.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Brick that ripples
+Dialogue: 0,0:00:23.06,0:00:23.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And sags like
+Dialogue: 0,0:00:23.96,0:00:24.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A crumpled paper
+Dialogue: 0,0:00:24.72,0:00:25.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bag
+Dialogue: 0,0:00:25.26,0:00:25.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:25.96,0:00:26.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bricks are flat
+Dialogue: 0,0:00:26.60,0:00:27.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And stiff
+Dialogue: 0,0:00:27.08,0:00:27.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And they really
+Dialogue: 0,0:00:27.88,0:00:28.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Don't like to
+Dialogue: 0,0:00:28.48,0:00:28.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bend
+Dialogue: 0,0:00:28.72,0:00:29.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the bricks
+Dialogue: 0,0:00:29.30,0:00:30.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Get special shapes
+Dialogue: 0,0:00:30.34,0:00:31.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And each one
+Dialogue: 0,0:00:31.14,0:00:31.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is tied to
+Dialogue: 0,0:00:31.70,0:00:32.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A hidden panel
+Dialogue: 0,0:00:32.40,0:00:33.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Behind it
+Dialogue: 0,0:00:33.26,0:00:33.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Letting the wall
+Dialogue: 0,0:00:33.92,0:00:35.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bulge without falling
+Dialogue: 0,0:00:35.30,0:00:35.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But what about
+Dialogue: 0,0:00:35.68,0:00:36.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inside?
+Dialogue: 0,0:00:36.44,0:00:37.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Two oval classrooms
+Dialogue: 0,0:00:37.42,0:00:38.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Are built from
+Dialogue: 0,0:00:38.04,0:00:39.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Huge laminated timber
+Dialogue: 0,0:00:39.44,0:00:40.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Beams
+Dialogue: 0,0:00:40.22,0:00:41.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like rooms carved
+Dialogue: 0,0:00:41.20,0:00:41.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inside a tree
+Dialogue: 0,0:00:41.94,0:00:42.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trunk
+Dialogue: 0,0:00:42.14,0:00:42.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a shiny
+Dialogue: 0,0:00:42.74,0:00:44.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stainless steel staircase
+Dialogue: 0,0:00:44.04,0:00:44.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Twists up through
+Dialogue: 0,0:00:44.98,0:00:45.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The lobby like
+Dialogue: 0,0:00:45.62,0:00:46.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A sculpture
+Dialogue: 0,0:00:46.44,0:00:46.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:46.84,0:00:47.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:47.50,0:00:48.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}People take one
+Dialogue: 0,0:00:48.32,0:00:48.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Look and call
+Dialogue: 0,0:00:48.88,0:00:49.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It a squashed
+Dialogue: 0,0:00:49.46,0:00:50.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Brown paper bag
+Dialogue: 0,0:00:50.58,0:00:51.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus checks the
+Dialogue: 0,0:00:51.12,0:00:51.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant bag for
+Dialogue: 0,0:00:51.88,0:00:52.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A sandwich
+Dialogue: 0,0:00:52.64,0:00:53.65,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grand finale
+Dialogue: 0,0:00:53.68,0:00:54.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finished in 2014
+Dialogue: 0,0:00:54.64,0:00:55.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And paid for
+Dialogue: 0,0:00:55.62,0:00:56.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a 20
+Dialogue: 0,0:00:56.18,0:00:57.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Million dollar gift
+Dialogue: 0,0:00:57.10,0:00:58.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's Gehry's first
+Dialogue: 0,0:00:58.38,0:00:59.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Building in Australia
+Dialogue: 0,0:00:59.80,0:01:00.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That's how the
+Dialogue: 0,0:01:00.10,0:01:01.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Dr Chau Chak
+Dialogue: 0,0:01:01.06,0:01:01.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wing Building was
+Dialogue: 0,0:01:01.92,0:01:02.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Designed
+Dialogue: 0,0:01:02.58,0:01:03.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Which building should
+Dialogue: 0,0:01:03.18,0:01:04.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus unpack next?

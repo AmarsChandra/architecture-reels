@@ -46,3 +46,4 @@
 - al-bahr-towers: 67.4 s, QA PASS (motion 5.58, hook 6.01, clipped 0 s); render #2 separated A/C MAX and PER TOWER labels. Known issues: final Gus close-up is mostly wall.
 - metropol-parasol: 64.3 s, QA PASS (motion 5.04, hook 5.13, clipped 2 s); render #2 moved plaza/vault/ficus labels. Known issues: MARKET label briefly sits behind a caption; CATHEDRAL VAULTS and FICUS TREES labels close together.
 - la-muralla-roja: 74.5 s, QA PASS (motion 4.61, hook 6.33, clipped 0 s). Known issues: overhead courtyard shots read as abstract colour blocks; ROOF POOL and SAUNA labels sit close.
+- dr-chau-chak-wing-building: 65.2 s, QA PASS (motion 7.13, hook 10.02, clipped 2 s); render #2 separated 20 MILLION / 2014 labels and moved IDEAS GROW. Known issues: IDEAS GROW still near the right edge; a foreground tree intrudes on the brick-wall shots.

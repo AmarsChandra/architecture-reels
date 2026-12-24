@@ -1,0 +1,107 @@
+{
+ "duration": 65.022,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.35,
+   "text": "A business school in Sydney wants a new home that feels nothing like a boring office."
+  },
+  {
+   "i": 1,
+   "t0": 4.47,
+   "t1": 8.545,
+   "text": "The normal move is a neat brick block with straight walls and rows of windows."
+  },
+  {
+   "i": 2,
+   "t0": 8.665,
+   "t1": 9.542,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 9.662,
+   "t1": 14.316,
+   "text": "Frank Gehry thinks ideas grow like a tree, and a stiff box doesn't grow anything at all."
+  },
+  {
+   "i": 4,
+   "t0": 14.436,
+   "t1": 15.154,
+   "text": "Here's the trick."
+  },
+  {
+   "i": 5,
+   "t0": 15.274,
+   "t1": 20.826,
+   "text": "Gehry designs a treehouse: a solid trunk in the middle, with branches of rooms reaching out around it."
+  },
+  {
+   "i": 6,
+   "t0": 20.946,
+   "t1": 25.016,
+   "text": "Then he wraps the outside in brick that ripples and sags like a crumpled paper bag."
+  },
+  {
+   "i": 7,
+   "t0": 25.136,
+   "t1": 28.767,
+   "text": "Trouble is, bricks are flat and stiff, and they really don't like to bend."
+  },
+  {
+   "i": 8,
+   "t0": 28.887,
+   "t1": 35.102,
+   "text": "So the bricks get special shapes, and each one is tied to a hidden panel behind it, letting the wall bulge without falling."
+  },
+  {
+   "i": 9,
+   "t0": 35.222,
+   "t1": 36.276,
+   "text": "But what about inside?"
+  },
+  {
+   "i": 10,
+   "t0": 36.396,
+   "t1": 42.15,
+   "text": "Two oval classrooms are built from huge laminated timber beams, like rooms carved inside a tree trunk."
+  },
+  {
+   "i": 11,
+   "t0": 42.27,
+   "t1": 46.234,
+   "text": "And a shiny stainless steel staircase twists up through the lobby like a sculpture."
+  },
+  {
+   "i": 12,
+   "t0": 46.354,
+   "t1": 50.35,
+   "text": "Now the fun part: people take one look and call it a squashed brown paper bag."
+  },
+  {
+   "i": 13,
+   "t0": 50.47,
+   "t1": 52.381,
+   "text": "Gus checks the giant bag for a sandwich."
+  },
+  {
+   "i": 14,
+   "t0": 52.501,
+   "t1": 59.593,
+   "text": "Grand finale: finished in twenty fourteen and paid for with a twenty million dollar gift, it's Gehry's first building in Australia."
+  },
+  {
+   "i": 15,
+   "t0": 59.713,
+   "t1": 62.412,
+   "text": "That's how the Dr Chau Chak Wing Building was designed."
+  },
+  {
+   "i": 16,
+   "t0": 62.532,
+   "t1": 64.202,
+   "text": "Which building should Gus unpack next?"
+  }
+ ]
+}
