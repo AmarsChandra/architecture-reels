@@ -1,0 +1,22 @@
+{
+ "building": "Grand Lisboa",
+ "city": "Macau",
+ "architect": "Dennis Lau & Ng Chun Man Architects & Engineers (DLN)",
+ "year": 2008,
+ "facts": [
+  {"claim": "Designed by Hong Kong architects Dennis Lau & Ng Chun Man Architects & Engineers", "source": "https://www.skyscrapercenter.com/macau/grand-lisboa/789"},
+  {"claim": "Height 258 m, 48 floors above ground (CTBUH figure; other sources give 228 m to 261 m and 44 to 54 floors)", "source": "https://www.skyscrapercenter.com/macau/grand-lisboa/789"},
+  {"claim": "Tallest building in Macau", "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Macau"},
+  {"claim": "Located in the heart of Macau's central business district, at the northern end of the Macau-Taipa bridge", "source": "https://www.heintges.com/featured-projects/grand-lisboa-hotel-%26-casino"},
+  {"claim": "The tower's plumes evoke a blossoming lotus, the official emblem of the Macau SAR (shown on its flag)", "source": "https://macaulifestyle.com/culture/architecture/grand-lisboa-macau-the-glass-lotus-hotel/"},
+  {"claim": "Multi-level long spans of overhanging floors on two sides of the tower create the lotus-leaf form; elliptical podium", "source": "https://www.skyscrapercenter.com/macau/grand-lisboa/789"},
+  {"claim": "The upper structure cantilevers over 20 m on each side (AECOM, structural engineer)", "source": "https://aecom.com/projects/grand-lisboa/"},
+  {"claim": "Podium covered by a thin elliptical shell braced by a skeletal design; structure meets Macau's seismic code", "source": "https://aecom.com/projects/grand-lisboa/"},
+  {"claim": "Podium is a dome-shaped structure about 8 storeys tall", "source": "https://macaulifestyle.com/culture/architecture/grand-lisboa-macau-the-glass-lotus-hotel/"},
+  {"claim": "Podium dome glazing includes multiples of 5,600 unique glass sizes", "source": "https://www.heintges.com/featured-projects/grand-lisboa-hotel-%26-casino"},
+  {"claim": "Unitized curtain wall: units assembled and quality-checked in a factory, then installed on site", "source": "https://www.heintges.com/featured-projects/grand-lisboa-hotel-%26-casino"},
+  {"claim": "Programmable LED fixtures concealed in the glass joints turn the curved podium into a 16,000-colour video screen", "source": "https://www.heintges.com/featured-projects/grand-lisboa-hotel-%26-casino"},
+  {"claim": "Casino and restaurants opened February 2007; hotel opened December 2008", "source": "https://www.grandlisboa.com/en/about-us"},
+  {"claim": "Derived comparison: a 20 m overhang is about 1.7 standard 12 m city buses, i.e. more than one and a half buses", "source": "derived from the 20 m cantilever (AECOM) and a standard 12 m single-deck city bus", "derived": true}
+ ]
+}

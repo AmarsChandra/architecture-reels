@@ -1,0 +1,21 @@
+{
+ "building": "Zeitz MOCAA (Zeitz Museum of Contemporary Art Africa)",
+ "city": "Cape Town",
+ "architect": "Heatherwick Studio (Thomas Heatherwick)",
+ "year": 2017,
+ "facts": [
+  {"claim": "Museum converted from the disused Grain Silo complex at the V&A Waterfront, Cape Town; opened 22 September 2017", "source": "https://en.wikipedia.org/wiki/Zeitz_Museum_of_Contemporary_Art_Africa"},
+  {"claim": "Original grain silo built in 1924 with labour from Breakwater Prison; it was South Africa's tallest building at the time", "source": "https://mg.co.za/?p=532674"},
+  {"claim": "The silo complex is a grading tower plus 42 cylindrical concrete tubes (bins), packed together with no usable floors", "source": "https://heatherwick.com/projects/buildings/zeitz-mocaa/"},
+  {"claim": "Each tube about 5.5 m in diameter, walls cast 170 mm thick", "source": "https://ribaj.com/products/zeitz-mocaa-cape-town-thomas-heatherwick"},
+  {"claim": "About 80 gallery spaces over nine floors (6,000 sq m of exhibition space)", "source": "https://www.architecturalrecord.com/articles/13122-zeitz-mocaa-by-heatherwick-studio"},
+  {"claim": "Central atrium carved out of the tubes; its shape is based on a single grain of corn that was scanned and scaled up", "source": "https://www.architecturalrecord.com/articles/13122-zeitz-mocaa-by-heatherwick-studio"},
+  {"claim": "Before cutting, the tubes were re-sleeved with a new layer of reinforced concrete to strengthen the remaining structure, more than doubling their thickness", "source": "https://www.arup.com/projects/grain-silo-complex/ ; https://metropolismag.com/projects/zeitz-mocaa-heatherwick-studio/"},
+  {"claim": "Cuts made by hand with power cutters and diamond rope saws; about 1 km of concrete was cut", "source": "https://www.ajbuildingslibrary.co.uk/projects/display/id/7999 ; https://www.theb1m.com/video/breaking-down-silos-building-the-museum-of-contemporary-art-africa"},
+  {"claim": "Cut edges of the concrete polished to a mirror-like finish, contrasting with the rough original surfaces", "source": "https://architizer.com/projects/zeitz-mocaa/"},
+  {"claim": "Each carved tube is capped with laminated glass that brings daylight into the cathedral-like atrium", "source": "https://architizer.com/projects/zeitz-mocaa/"},
+  {"claim": "Pillowed, faceted glazing panels inserted into the upper (grading tower) floors bulge outward as if inflated; inspired by Venetian lamps blown through chicken wire", "source": "https://heatherwick.com/projects/buildings/zeitz-mocaa/"},
+  {"claim": "One tube holds a spiral staircase; two others hold glass lifts", "source": "https://metropolismag.com/projects/zeitz-mocaa-heatherwick-studio/"},
+  {"claim": "The Silo Hotel occupies six floors above the museum, at the top of the tower", "source": "https://www.architectmagazine.com/project-gallery/zeitz-museum-of-contemporary-art-africa-mocaa_1_o/"}
+ ]
+}
