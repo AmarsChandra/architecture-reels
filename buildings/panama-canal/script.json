@@ -1,0 +1,86 @@
+{
+ "slug": "panama-canal",
+ "title": "How the Panama Canal was designed",
+ "sentences": [
+  {
+   "text": "Your job: get giant ships across Panama, where a jungle mountain ridge runs down the middle.",
+   "visual": "low fast chase alongside a cargo ship hull, jungle ridge looming ahead"
+  },
+  {
+   "text": "So you start simple: one long ditch at sea level, straight through the mountains.",
+   "visual": "trench carves through the ridge, excavators and dump trains, sea water flows in"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the trench wall, cracks appear"
+  },
+  {
+   "text": "The soggy hillsides keep sliding in, and the wild Chagres River floods it every rainy season.",
+   "visual": "landslide pours into the trench, brown river flood surges through"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "camera rises up the ridge"
+  },
+  {
+   "text": "Instead of digging the ships down, you lift them up.",
+   "visual": "a ship rises on a column of water"
+  },
+  {
+   "text": "You dam the river, making a lake twenty six meters above the sea, the biggest man made lake of its time.",
+   "visual": "earth dam rises, lake water floods the valley, label 26 m"
+  },
+  {
+   "text": "Ships can now cross on the lake, but still need a way up and down.",
+   "visual": "ship on lake, ocean far below, height gap with arrow"
+  },
+  {
+   "text": "So you build locks, concrete boxes with gates stacked like stairs, three steps from each ocean.",
+   "visual": "flight of three lock chambers pops up stepping from sea to lake"
+  },
+  {
+   "text": "Trouble is, every chamber is three hundred and five meters long, and must fill and drain for every ship.",
+   "visual": "fly along chamber, dimension line 305 m, water level going up and down"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "push in on valve in the lock wall"
+  },
+  {
+   "text": "The lake sits above the locks, so you open valves and gravity pours water through tunnels in the walls, no pumps needed.",
+   "visual": "x-ray of lock wall: culverts glow, water flows from lake into chamber, ship rises"
+  },
+  {
+   "text": "But the water behind each gate pushes with crushing force.",
+   "visual": "gate strains, warning sign, water pressure arrows"
+  },
+  {
+   "text": "So each gate is two hollow steel leaves that close in a V pointing uphill, and the water presses them tighter.",
+   "visual": "mitre gate leaves swing shut into a V, arrows press them together"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "low along the lock wall rails"
+  },
+  {
+   "text": "Big ships squeeze in with just sixty centimeters to spare, so electric locomotives called mules keep them centered with cables.",
+   "visual": "mules roll along the walls with taut cables to ship, label 60 cm gap"
+  },
+  {
+   "text": "Gus the pigeon grabs a cable, pulls with all his might, and takes full credit when the ship moves.",
+   "visual": "Gus tugs a rope at the bow, ship moves (its own engine), Gus proud bubble"
+  },
+  {
+   "text": "For the grand finale, the newer locks get side basins that catch water going down and reuse up to sixty percent.",
+   "visual": "new lock with three stepped side basins, water flows out and back in, label 60%"
+  },
+  {
+   "text": "And that, my friend, is how you design the Panama Canal in Panama.",
+   "visual": "golden hour hero shot over the lock flight with ship climbing, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on top of a mule, camera rises"
+  }
+ ]
+}

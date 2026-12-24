@@ -1,0 +1,125 @@
+{
+ "duration": 80.632,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.218,
+   "text": "Your job: get giant ships across Panama, where a jungle mountain ridge runs down the middle."
+  },
+  {
+   "i": 1,
+   "t0": 5.338,
+   "t1": 9.103,
+   "text": "So you start simple: one long ditch at sea level, straight through the mountains."
+  },
+  {
+   "i": 2,
+   "t0": 9.223,
+   "t1": 10.1,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.22,
+   "t1": 15.249,
+   "text": "The soggy hillsides keep sliding in, and the wild Chagres River floods it every rainy season."
+  },
+  {
+   "i": 4,
+   "t0": 15.369,
+   "t1": 16.145,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 5,
+   "t0": 16.265,
+   "t1": 18.602,
+   "text": "Instead of digging the ships down, you lift them up."
+  },
+  {
+   "i": 6,
+   "t0": 18.723,
+   "t1": 24.251,
+   "text": "You dam the river, making a lake twenty six meters above the sea, the biggest man made lake of its time."
+  },
+  {
+   "i": 7,
+   "t0": 24.371,
+   "t1": 27.653,
+   "text": "Ships can now cross on the lake, but still need a way up and down."
+  },
+  {
+   "i": 8,
+   "t0": 27.773,
+   "t1": 32.901,
+   "text": "So you build locks, concrete boxes with gates stacked like stairs, three steps from each ocean."
+  },
+  {
+   "i": 9,
+   "t0": 33.021,
+   "t1": 38.713,
+   "text": "Trouble is, every chamber is three hundred and five meters long, and must fill and drain for every ship."
+  },
+  {
+   "i": 10,
+   "t0": 38.833,
+   "t1": 39.542,
+   "text": "Easy fix."
+  },
+  {
+   "i": 11,
+   "t0": 39.662,
+   "t1": 46.11,
+   "text": "The lake sits above the locks, so you open valves and gravity pours water through tunnels in the walls, no pumps needed."
+  },
+  {
+   "i": 12,
+   "t0": 46.23,
+   "t1": 49.062,
+   "text": "But the water behind each gate pushes with crushing force."
+  },
+  {
+   "i": 13,
+   "t0": 49.182,
+   "t1": 54.971,
+   "text": "So each gate is two hollow steel leaves that close in a V pointing uphill, and the water presses them tighter."
+  },
+  {
+   "i": 14,
+   "t0": 55.091,
+   "t1": 56.036,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 15,
+   "t0": 56.156,
+   "t1": 62.79,
+   "text": "Big ships squeeze in with just sixty centimeters to spare, so electric locomotives called mules keep them centered with cables."
+  },
+  {
+   "i": 16,
+   "t0": 62.91,
+   "t1": 67.963,
+   "text": "Gus the pigeon grabs a cable, pulls with all his might, and takes full credit when the ship moves."
+  },
+  {
+   "i": 17,
+   "t0": 68.083,
+   "t1": 74.27,
+   "text": "For the grand finale, the newer locks get side basins that catch water going down and reuse up to sixty percent."
+  },
+  {
+   "i": 18,
+   "t0": 74.39,
+   "t1": 77.934,
+   "text": "And that, my friend, is how you design the Panama Canal in Panama."
+  },
+  {
+   "i": 19,
+   "t0": 78.054,
+   "t1": 79.812,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

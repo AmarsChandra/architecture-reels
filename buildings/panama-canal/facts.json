@@ -1,0 +1,68 @@
+{
+ "building": "Panama Canal (locks)",
+ "city": "Panama",
+ "architect": "Isthmian Canal Commission (chief engineers John F. Stevens, George W. Goethals)",
+ "year": 1914,
+ "facts": [
+  {
+   "claim": "The French sea-level canal attempt failed; casualties and delays from unpredictable landslides in the Culebra Cut; the French company switched to a lock design in 1887",
+   "source": "https://www.history.com/articles/panama-canal"
+  },
+  {
+   "claim": "A sea-level canal would have required diverting the Chagres River, whose floods would endanger shipping; Stevens persuaded Roosevelt to back a lock canal",
+   "source": "https://www.neh.gov/humanities/2011/januaryfebruary/feature/digging-across-panama"
+  },
+  {
+   "claim": "Gatun Dam, an earthen dam across the Chagres River, was the largest earth dam in the world when completed; it formed Gatun Lake (spillway gates closed 27 June 1913)",
+   "source": "https://en.wikipedia.org/wiki/Gatun_Lake"
+  },
+  {
+   "claim": "Gatun Lake was the largest artificial lake in the world when it was created",
+   "source": "https://en.wikipedia.org/wiki/Gatun_Lake"
+  },
+  {
+   "claim": "Gatun Lake sits about 26 m (85 ft) above sea level; the locks lift ships up to it",
+   "source": "https://en.wikipedia.org/wiki/Panama_Canal_locks"
+  },
+  {
+   "claim": "Ships are lifted in three steps on each side: Gatun Locks (three chambers) on the Atlantic; Pedro Miguel (one) plus Miraflores (two) on the Pacific",
+   "source": "https://en.wikipedia.org/wiki/Panama_Canal_locks"
+  },
+  {
+   "claim": "Lock chambers are 110 ft (33.5 m) wide with 1,000 ft (305 m) usable length, built in pairs",
+   "source": "https://en.wikipedia.org/wiki/Panama_Canal_locks"
+  },
+  {
+   "claim": "No pumps are used: water flows by gravity from Gatun Lake through culverts in the walls (main culverts 18 ft / 5.5 m diameter) and cross culverts under the chamber floor, controlled by valves",
+   "source": "https://pancanal.com/en/design-of-the-locks/"
+  },
+  {
+   "claim": "The original gates are mitre gates: two leaves, each 65 ft wide, closing in a V pointing upstream, so the higher water pushes them together more tightly",
+   "source": "https://en.wikipedia.org/wiki/Panama_Canal_locks"
+  },
+  {
+   "claim": "The steel gates are hollow, built of watertight compartments like a ship, so they are buoyant when the locks are filled",
+   "source": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks"
+  },
+  {
+   "claim": "Ships move under their own engines; electric locomotives ('mules') on the lock walls hold them centered with cables; the biggest ships may have as little as 60 cm (2 ft) of water on either side and use eight mules",
+   "source": "https://en.wikipedia.org/wiki/Panama_Canal_locks"
+  },
+  {
+   "claim": "The 2016 expansion (Neopanamax) locks use rolling gates and tugboats instead of mules; each chamber has three water-saving basins (nine per lock complex) that fill and empty by gravity",
+   "source": "https://ingenia.org.uk/articles/unlocking-panamas-potential/"
+  },
+  {
+   "claim": "The water-saving basins reuse up to 60% of the water needed for each lockage",
+   "source": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand"
+  },
+  {
+   "claim": "Neopanamax lock chambers are 55 m wide",
+   "source": "https://intechopen.com/chapters/56005"
+  },
+  {
+   "claim": "Canal length about 82 km (51 mi) between the Atlantic and Pacific",
+   "source": "https://en.wikipedia.org/wiki/Panama_Canal"
+  }
+ ]
+}

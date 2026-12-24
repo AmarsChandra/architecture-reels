@@ -182,7 +182,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wind = []; const rW = rng(12);
   for (let n = 0; n < 70; n++) { const m = kit.box(scene, [0.14, 0.14, 7 + rW() * 7], 0xffffff, [0, 0, 0], { emissive: 0xffffff, emissiveIntensity: 0.5 }); m.castShadow = false; wind.push({ m, x: -90 + rW() * 150, y: DB - 3 + rW() * 14, o: rW() * 300, v: 60 + rW() * 30 }); }
   const lbl80ms = L('80 M/S WINDS', [12, DY + 12, 0], 5);
-  const lblTruss = L('OPEN TRUSS + FIN', [-6, DY + 4, 0], 3.4);
+  const lblTruss = L('OPEN TRUSS + FIN', [4, DY + 1.5, 0], 3.0);
   const lbl20 = L('20 DAMPERS PER TOWER', [SX, TH + 4.5, 0], 2.8);
 
   // quake flashback (S15-S17)
@@ -226,7 +226,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(17) && t < T0(18)) return prog(t, T0(17) + 0.3 + sg.fly * 2.2, 0.5, ease.out);
     return prog(t, T0(12) + sg.appear, 0.35, ease.out);
   };
-  const flutterAmp = t => t < T0(12) ? 0 : t < T0(13) + 0.2 ? 0.32 * prog(t, T0(12) + 0.6, 1.4) : 0;
+  const flutterAmp = t => t < T0(12) ? 0 : t < T0(13) + 0.2 ? 0.42 * prog(t, T0(12) + 0.3, 1.2) : 0;
   const isTruss = (sg, t) => t >= T0(13) + sg.swapAt;
   const segRot = (sg, t) => { if (Math.abs(sg.xc) >= XT || isTruss(sg, t)) return 0; return flutterAmp(t) * Math.sin(t * 4.2 - sg.xc * 0.035) * Math.cos(Math.PI * sg.xc / (2 * XT)); };
   const wheelP = (w, t) => { const x = lerp(-330, 330, 0.5 - 0.5 * Math.cos((t - T0(11)) * 0.35 + w.ph * 6 + 2.4)); return V3(x, cableY(x) + 1.2, w.s * CZ); };
@@ -416,16 +416,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera, { push: 0.15, drift: 0.3 }));
   dir.shake = t => { const q = quake(t); return q ? [Math.sin(t * 53) * 0.9 * q, Math.sin(t * 61 + 1) * 0.7 * q, Math.sin(t * 47 + 2) * 0.9 * q] : [0, 0, 0]; };
   dir.follow(0, (t, u) => { const f = ferryAt(t), a = lerp(-0.1, 1.6, u), r = lerp(15, 11, u); return { pos: [f.x + Math.cos(a) * r, 3.2 + 1.6 * u, f.z + Math.sin(a) * r], look: [f.x - 1, 2.2, f.z] }; })
-    .follow(T0(1), (t, u) => { const x = lerp(-340, -110, u); return { pos: [x, 9 + 2 * u, 20 - 4 * u], look: [x + 36, 3, -2] }; })
-    .follow(T0(2), (t, u) => { const z = heroZ(t), a = lerp(-0.7, 0.75, u), r = lerp(27, 21, u); return { pos: [SHIP_X + Math.cos(a) * r, lerp(9, 13, u), z + Math.sin(a) * r], look: [SHIP_X - 2, 6, z + 18] }; })
+    .follow(T0(1), (t, u) => { const x = lerp(-340, -70, u); return { pos: [x, 9 + 2 * u, 20 - 4 * u], look: [x + 36, 3, -2] }; })
+    .follow(T0(3), (t, u) => { const z = heroZ(t), a = lerp(-0.7, 0.75, u), r = lerp(27, 21, u); return { pos: [SHIP_X + Math.cos(a) * r, lerp(9, 13, u), z + Math.sin(a) * r], look: [SHIP_X - 2, 6, z + 18] }; })
     .follow(T0(4), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-222, -150, k), lerp(5, 36, k), lerp(24, 80, k)], look: [lerp(-199, -20, k), lerp(2.5 + (TH - 2.5) * towerK(t) * 0.7, 30, k), 0] }; })
     .follow(T0(5), (t, u) => { const a = lerp(-0.3, 2.0, u), r = lerp(17, 12, u); return { pos: [SX + Math.cos(a) * r, lerp(3.5, 5, u), Math.sin(a) * r], look: [SX, 0.5, 0] }; })
     .follow(T0(6), (t, u) => { const c = caissons[0].g.position, a = lerp(0.3, 3.9, u), r = lerp(27, 17, u), h = lerp(15, 9, u); return { pos: [c.x + Math.sin(a) * r, h, c.z + Math.cos(a) * r], look: [c.x, -5, c.z] }; })
     .follow(T0(8), (t, u) => { const top = 2.5 + (TH - 2.5) * towerK(t), a = lerp(0.1, 2.0, u), r = lerp(30, 24, u); return { pos: [SX + Math.sin(a) * r, Math.max(5, top - 4), Math.cos(a) * r], look: [SX, top + 3, 0] }; })
     .follow(T0(10), (t, u) => { const h = heliP(t); const a = lerp(2.7, 1.0, u); return { pos: [h.x + Math.cos(a) * 21, h.y + 3, h.z + Math.sin(a) * 21], look: [h.x + 2, h.y - 3, h.z] }; })
     .follow(T0(11), (t, u) => { const w = wheelP(wheels[1], t), a = lerp(-1.5, 0.9, u), r = lerp(11, 8.5, u); return { pos: [w.x + Math.sin(a) * r, w.y + 4, w.z + Math.cos(a) * r], look: [w.x + 2, w.y - 1, w.z] }; })
-    .add({ t0: T0(12), from: { pos: [-62, 26, 36], look: [-10, DY, 0] }, to: { pos: [-20, 22, 30], look: [30, DY, 0] }, drift: 0.45 })
-    .add({ t0: T0(13), from: { pos: [-90, 7, 15], look: [-45, DB, 0] }, to: { pos: [-38, 9, 13], look: [10, DB, 0] }, drift: 0.15, push: 0 })
+    .follow(T0(12), (t, u) => { if (t < T0(13)) { const k = prog(t, T0(12), D(12) + 0.12, ease.linear); return { pos: [lerp(-56, -26, k), lerp(23, 21, k), lerp(26, 22, k)], look: [lerp(-14, 16, k), DY, 0] }; } const k = prog(t, T0(13), T0(14) - T0(13), ease.cruise); return { pos: [lerp(-26, -22, k), lerp(21, 8, k), lerp(22, 13, k)], look: [lerp(16, 24, k), lerp(DY, DB, k), 0] }; })
     .add({ t0: T0(14), from: { pos: [SX + 34, 36, 14], look: [SX, 41, 0] }, to: { pos: [SX + 26, 46, -10], look: [SX, 45, 0] }, drift: 0.2, push: 0.05 })
     .add({ t0: T0(15), from: { pos: [-268, 12, 72], look: [-175, 28, 0] }, to: { pos: [-248, 22, 58], look: [-150, 27, 0] }, drift: 0.6, push: 0.1 })
     .follow(T0(17), (t, u) => { const x = lerp(-150, -40, u); return { pos: [x, DY + 9 - 3 * u, 16], look: [x + 30, DY, 0] }; })

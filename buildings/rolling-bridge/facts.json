@@ -1,0 +1,57 @@
+{
+ "building": "The Rolling Bridge",
+ "city": "London (Paddington Basin)",
+ "architect": "Heatherwick Studio, with SKM Anthony Hunts (structural engineers)",
+ "year": 2004,
+ "facts": [
+  {
+   "claim": "Pedestrian footbridge across an inlet of the Grand Union Canal at Paddington Basin, giving workers and residents an access route; it must open to let moored boats into the inlet",
+   "source": "https://en.wikipedia.org/wiki/The_Rolling_Bridge"
+  },
+  {
+   "claim": "Heatherwick Studio was commissioned in 2002 as part of the Paddington Basin redevelopment; completed 2004 (some sources say 2005)",
+   "source": "https://heatherwick.com/project/rolling-bridge/"
+  },
+  {
+   "claim": "Length about 12 m (Heatherwick: 12 m; Dezeen: 12.1 m; Guinness: 12.9 m extended)",
+   "source": "https://www.dezeen.com/2015/12/18/dezeen-a-z-advent-calendar-rolling-bridge-thomas-heatherwick-london/"
+  },
+  {
+   "claim": "Most opening bridges are a single rigid element that breaks open and lifts (or swings) out of the way; the studio wanted a bridge that gets out of the way by changing shape instead",
+   "source": "https://architectuul.com/architecture/rolling-bridge"
+  },
+  {
+   "claim": "Alternatives the studio could have used: a swing bridge, a lifting bridge or a rigid retractable bridge",
+   "source": "https://atlasobscura.com/places/rolling-bridge"
+  },
+  {
+   "claim": "Eight triangular steel sections, hinged at walkway level, with timber decking",
+   "source": "https://en.wikipedia.org/wiki/The_Rolling_Bridge"
+  },
+  {
+   "claim": "Hydraulic rams are integrated into the handrail between each section; they lift the joints in the handrail so the whole structure folds",
+   "source": "https://www.dezeen.com/2015/12/18/dezeen-a-z-advent-calendar-rolling-bridge-thomas-heatherwick-london/"
+  },
+  {
+   "claim": "Fourteen hydraulic rams on the bridge (e-architect: '14 on bridge, 15 underground' cylinders), powered from an underground machinery chamber",
+   "source": "https://www.e-architect.com/london/rolling-bridge"
+  },
+  {
+   "claim": "It curls until its two ends join, forming an octagon that sits on one bank, about half the width of the waterway at that point",
+   "source": "https://en.wikipedia.org/wiki/The_Rolling_Bridge"
+  },
+  {
+   "claim": "It used to be rolled up every Friday around midday (noon); the hydraulics have reportedly not worked since at least 2021",
+   "source": "https://en.wikipedia.org/wiki/The_Rolling_Bridge"
+  },
+  {
+   "claim": "Guinness World Records lists it as the first curling bridge",
+   "source": "https://guinnessworldrecords.com/world-records/113225-first-curling-bridge"
+  },
+  {
+   "claim": "Derived: the curled octagon of a 12 m deck (eight sides of about 1.5 m) is roughly 3.6 m across",
+   "source": "derived from 12 m length / 8 sections; regular octagon width = side x 2.414",
+   "derived": true
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "slug": "rolling-bridge",
+ "title": "How the Rolling Bridge was designed",
+ "sentences": [
+  {
+   "text": "You need a footbridge across a London canal inlet, but boats still have to get in.",
+   "visual": "low over the canal, a narrowboat chugs toward the inlet, office workers on both banks"
+  },
+  {
+   "text": "So you start simple, with one flat steel deck, twelve metres long.",
+   "visual": "flat deck slides across the inlet, 12 m dimension line"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on a narrowboat nosing up to the deck"
+  },
+  {
+   "text": "The first boat arrives, and your bridge is sitting right in its way.",
+   "visual": "boat bonks into the deck, honk bubble, people stop"
+  },
+  {
+   "text": "Most opening bridges just lift up, or swing aside, as one rigid slab.",
+   "visual": "deck tilts up like a drawbridge, then swings round"
+  },
+  {
+   "text": "Trouble is, that giant slab towers over a tiny basin, and the bridge basically breaks in half to open.",
+   "visual": "lifted slab looms over the small basin, crack flash, worried people"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "slab drops back flat"
+  },
+  {
+   "text": "Instead of breaking it, you chop the deck into eight triangular steel sections, hinged at the walkway.",
+   "visual": "deck splits into 8 sections with glowing hinges, 8 label"
+  },
+  {
+   "text": "But hinges alone give you a floppy bridge that sags straight into the canal.",
+   "visual": "middle joints droop toward the water, splash"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on the handrail"
+  },
+  {
+   "text": "You hide fourteen hydraulic rams in the handrail, between every section.",
+   "visual": "rams light up one after another along the handrail, 14 label"
+  },
+  {
+   "text": "When the rams push, they lift the handrail joints, and the deck starts to fold.",
+   "visual": "close on a ram extending, joint lifts, first section rises"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "low angle, bridge begins curling"
+  },
+  {
+   "text": "The bridge keeps curling, section by section, until both ends meet in a perfect octagon on one bank.",
+   "visual": "full curl into an octagon, OCTAGON label"
+  },
+  {
+   "text": "Rolled up, it's only about half the width of the inlet, so the boat glides straight in.",
+   "visual": "boat glides past the octagon, half width marker"
+  },
+  {
+   "text": "Gus the pigeon was sunbathing on the deck, and got rolled up like a pigeon burrito.",
+   "visual": "Gus napping on deck, curl wraps him inside the octagon, Hey bubble"
+  },
+  {
+   "text": "The pumps live in a hidden chamber underground, so the bank stays clean.",
+   "visual": "x-ray cut under the bank: pump room, oil pipes to the bridge"
+  },
+  {
+   "text": "For the grand finale, it opens in two thousand four as the world's first curling bridge, and for years, crowds gather every Friday at noon to watch it roll.",
+   "visual": "crowds on both banks, bridge unrolls flat, 2004 / WORLD'S FIRST / FRIDAY 12:00 labels"
+  },
+  {
+   "text": "And that, my friend, is how you design the Rolling Bridge in London.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus pops out of the octagon"
+  }
+ ]
+}

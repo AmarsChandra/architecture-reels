@@ -1,0 +1,64 @@
+{
+ "building": "Salginatobel Bridge",
+ "city": "Schiers",
+ "architect": "Robert Maillart (engineer), with contractor Florian Prader; falsework by Richard Coray",
+ "year": 1930,
+ "facts": [
+  {
+   "claim": "Core of the mountain road linking Schiers and the village of Schuders, Prattigau, Graubunden, Switzerland; crosses the Salgina ravine at a height of over 90 m",
+   "source": "https://www.graubuenden.ch/de/ausflugsziele/salginatobelbruecke-weltmonument"
+  },
+  {
+   "claim": "Tender issued summer 1928; the canton received 19 projects; Maillart's design (with contractor Florian Prader) was the least expensive of the 19 entries",
+   "source": "https://en.wikipedia.org/wiki/Salginatobel_Bridge ; https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/salginatobel-bridge"
+  },
+  {
+   "claim": "Three-hinged reinforced-concrete hollow box arch; arch span about 90 m (90.04 m); total length 132.3 m; arch rise about 13 m",
+   "source": "https://www.salginatobelbridge.com/s/English_Flyer.pdf ; https://structurae.net/structures/salginatobel-bridge"
+  },
+  {
+   "claim": "Arch ring and deck are joined by longitudinal concrete side walls, giving a hollow-box cross-section over the central part of the arch",
+   "source": "https://en.wikipedia.org/wiki/Salginatobel_Bridge"
+  },
+  {
+   "claim": "Maillart's design method used graphically controlled parabolas and minimised bending moments in the arch (shape follows the forces; slim at the hinges, deep where bending is greatest)",
+   "source": "https://infoscience.epfl.ch/record/218819 (Fivet & Zastavni 2012, Robert Maillart's key methods from the Salginatobel bridge design process)"
+  },
+  {
+   "claim": "Arch slab about 0.20 m thick at the crown (0.20 x 3.80 m) and 0.40 x 6.00 m at the support hinges",
+   "source": "https://www.salginatobelbridge.com/s/English_Flyer.pdf"
+  },
+  {
+   "claim": "Roadway about 3.5 m wide",
+   "source": "https://en.wikipedia.org/wiki/Salginatobel_Bridge"
+  },
+  {
+   "claim": "Hinges let the arch move with temperature changes and the mountain without building up stresses",
+   "source": "https://www.slideshare.net/slideshow/rishi-parmar-salginatobel-bridge/13891010 (secondary)"
+  },
+  {
+   "claim": "Timber falsework (centring) built by Graubunden carpenter Richard Coray in late summer 1929; cast in situ on falsework; ASCE notes a new method of staged-arch construction",
+   "source": "https://en.wikipedia.org/wiki/Salginatobel_Bridge ; https://salginatobelbridge.com/scaffolding-constructor ; https://structurae.net/structures/salginatobel-bridge"
+  },
+  {
+   "claim": "Ravine rock walls carry the arch thrust directly, so no stone abutments were needed",
+   "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/salginatobel-bridge"
+  },
+  {
+   "claim": "Maillart increasingly avoided covering structure with stone; the concrete is left exposed",
+   "source": "https://static.artmuseum.princeton.edu/SwissLegacy/engineers_3.html"
+  },
+  {
+   "claim": "Built 1929-1930, officially opened August 1930",
+   "source": "https://en.wikipedia.org/wiki/Salginatobel_Bridge"
+  },
+  {
+   "claim": "Designated by ASCE in 1991 an International Historic Civil Engineering Landmark ('world monument'), the 13th such structure and the first concrete bridge so designated",
+   "source": "https://en.wikipedia.org/wiki/Salginatobel_Bridge ; https://www.graubuenden.ch/de/ausflugsziele/salginatobelbruecke-weltmonument"
+  },
+  {
+   "claim": "Its predecessor in form, Maillart's Tavanasa bridge, was destroyed by an avalanche in 1927",
+   "source": "https://en.wikipedia.org/wiki/Salginatobel_Bridge"
+  }
+ ]
+}

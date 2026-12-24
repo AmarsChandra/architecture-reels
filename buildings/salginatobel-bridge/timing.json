@@ -1,0 +1,131 @@
+{
+ "duration": 79.897,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.758,
+   "text": "Your job: put a road bridge across an Alpine gorge ninety metres deep, and the cheapest bid wins."
+  },
+  {
+   "i": 1,
+   "t0": 5.878,
+   "t1": 9.094,
+   "text": "So you start simple, with a massive stone arch, like the Romans."
+  },
+  {
+   "i": 2,
+   "t0": 9.214,
+   "t1": 10.091,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.211,
+   "t1": 12.594,
+   "text": "Hauling all that stone up a mountain costs a fortune."
+  },
+  {
+   "i": 4,
+   "t0": 12.714,
+   "t1": 17.614,
+   "text": "So you switch to reinforced concrete, and let the gorge's rock walls push back on the arch."
+  },
+  {
+   "i": 5,
+   "t0": 17.734,
+   "t1": 23.052,
+   "text": "Trouble is, a stiff Alpine arch shrinks every winter and stretches every summer, until it cracks."
+  },
+  {
+   "i": 6,
+   "t0": 23.172,
+   "t1": 23.881,
+   "text": "Easy fix."
+  },
+  {
+   "i": 7,
+   "t0": 24.001,
+   "t1": 28.583,
+   "text": "You add three hinges, at both ends and the top, so the arch can flex without breaking."
+  },
+  {
+   "i": 8,
+   "t0": 28.703,
+   "t1": 29.48,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 9,
+   "t0": 29.6,
+   "t1": 31.847,
+   "text": "You don't make the arch the same thickness everywhere."
+  },
+  {
+   "i": 10,
+   "t0": 31.967,
+   "t1": 36.201,
+   "text": "At the hinges, where the forces are small, the slab slims to just twenty centimetres."
+  },
+  {
+   "i": 11,
+   "t0": 36.321,
+   "t1": 41.744,
+   "text": "Where the bending is biggest, it grows deep walls into a hollow box, so the shape follows the forces."
+  },
+  {
+   "i": 12,
+   "t0": 41.864,
+   "t1": 44.412,
+   "text": "But wet concrete can't hold itself up over thin air."
+  },
+  {
+   "i": 13,
+   "t0": 44.532,
+   "t1": 50.244,
+   "text": "So local carpenter Richard Coray first builds a whole timber arch across the gorge, just to pour onto."
+  },
+  {
+   "i": 14,
+   "t0": 50.364,
+   "t1": 51.309,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 15,
+   "t0": 51.429,
+   "t1": 56.39,
+   "text": "You pour the concrete onto the timber, and once the arch stands on its own, the timber comes down."
+  },
+  {
+   "i": 16,
+   "t0": 56.51,
+   "t1": 61.128,
+   "text": "Gus the pigeon nested in that timber all summer, and now watches his house get carted off."
+  },
+  {
+   "i": 17,
+   "t0": 61.248,
+   "t1": 66.964,
+   "text": "For the grand finale, you skip the stone cladding and leave the concrete bare, so everyone sees how it works."
+  },
+  {
+   "i": 18,
+   "t0": 67.084,
+   "t1": 73.03,
+   "text": "Yours was the cheapest of nineteen entries, and in nineteen ninety one, engineers named it a world monument."
+  },
+  {
+   "i": 19,
+   "t0": 73.15,
+   "t1": 77.199,
+   "text": "And that, my friend, is how you design the Salginatobel Bridge in Schiers."
+  },
+  {
+   "i": 20,
+   "t0": 77.319,
+   "t1": 79.077,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

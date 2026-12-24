@@ -1,0 +1,65 @@
+{
+ "building": "Øresund Bridge (Øresund Fixed Link: bridge, Peberholm island and Drogden tunnel)",
+ "city": "Copenhagen (Denmark) - Malmö (Sweden)",
+ "architect": "Georg Rotne (architect); ISC / Ove Arup / COWI / Gimsing & Madsen (engineering); built by Sundlink and Øresund Tunnel Contractors",
+ "year": 2000,
+ "facts": [
+  {
+   "claim": "Opened 1 July 2000, linking Denmark (Copenhagen) and Sweden (Malmö) by road and rail across the Øresund strait",
+   "source": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge"
+  },
+  {
+   "claim": "The link is bridge + artificial island + tunnel; the tunnel section was chosen so it would not interfere with air traffic at Copenhagen Airport (Kastrup) and would keep a clear shipping channel (Drogden); a tall bridge there was not an option",
+   "source": "https://www.oresundsbron.com/en/about-oresundsbron/about-us/facts-about-oresundsbron/the-oresund-tunnel ; https://en.wikipedia.org/wiki/%C3%98resund_Bridge"
+  },
+  {
+   "claim": "Cable-stayed high bridge main span 490 m over the Flinte channel (Wikipedia gives 491 m)",
+   "source": "https://www.oresundsbron.com/about-oresundsbron/about-us/facts-about-oresundsbron/bridge-pylons-and-cable-stays ; https://structurae.net/en/structures/oresund-bridge"
+  },
+  {
+   "claim": "Pylons 203.5 m tall, spoken as 204 m (Wikipedia: 204 m)",
+   "source": "https://www.oresundsbron.com/about-oresundsbron/about-us/facts-about-oresundsbron/bridge-pylons-and-cable-stays"
+  },
+  {
+   "claim": "Vertical clearance for ships under the main span: 57 m",
+   "source": "https://group.skanska.com/projects/57321/Oresund-Bridge/additionalinformation"
+  },
+  {
+   "claim": "Bridge length 7,845 m",
+   "source": "https://oresundsbron.com/en/info/a-bridge-at-one-sea"
+  },
+  {
+   "claim": "Two-level bridge: motorway on the upper deck, two railway tracks on the lower deck",
+   "source": "https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/oresund-bridge ; https://group.skanska.com/projects/57321/Oresund-Bridge/additionalinformation"
+  },
+  {
+   "claim": "Approach-bridge girders (140 m spans) prefabricated on land and placed whole by the floating heavy-lift crane Svanen; its capacity allowed spans to grow from the planned 120 m to about 140 m (Wikipedia: 141 m); 42 spans of 140 m per the Dragados fabrication paper",
+   "source": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge ; https://structurae.net/en/literature/journal-article/fabricacion-de-tableros-para-el-puente-de-oresund-entre-dinamarca-y-suecia ; https://www.cranestodaymagazine.com/analysis/the-million-tonne-lifts/"
+  },
+  {
+   "claim": "Peberholm: artificial island 4,055 m long (about 4 km), built from Swedish rock and soil dredged during construction; the transition between tunnel and bridge; now a nature reserve",
+   "source": "https://data.oresundsbron.com/cms/download/Peberholm_UK.pdf ; https://en.wikipedia.org/wiki/Peberholm"
+  },
+  {
+   "claim": "Tunnel 4,050 m long (about 4 km, incl. portals); immersed part about 3.5 km",
+   "source": "https://oresundsbron.com/en/info/a-bridge-at-one-sea ; https://boskalis.com/about-us/projects/tunnel-construction-oresund-denmark-sweden"
+  },
+  {
+   "claim": "Immersed tunnel made of 20 prefabricated concrete elements, each 176 m long (about 40 m wide, 9 m high)",
+   "source": "https://www.oresundsbron.com/en/about-oresundsbron/about-us/facts-about-oresundsbron/the-oresund-tunnel ; https://www.ramboll.com/projects/transport/oresund-fixed-link-strengthening-the-ties"
+  },
+  {
+   "claim": "Each element weighs about 55,000-57,000 t; spoken as 'over 50,000 tons' (50000 is a rounded-down lower bound)",
+   "source": "https://www.worldconstructionnetwork.com/?p=122406 ; https://tunnelsandtunnelling.com/?p=9159",
+   "derived": true
+  },
+  {
+   "claim": "Elements cast in a purpose-built casting factory/dock on land north of the site; the basin was flooded so the element floated, then it was towed out and immersed into a trench dredged in the seabed",
+   "source": "https://www.worldconstructionnetwork.com/?p=122406 ; https://boskalis.com/about-us/projects/tunnel-construction-oresund-denmark-sweden"
+  },
+  {
+   "claim": "Tunnel cross-section: two road tubes, two railway tubes and a central service/escape gallery",
+   "source": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge ; https://www.oresundsbron.com/en/about-oresundsbron/about-us/facts-about-oresundsbron/the-oresund-tunnel"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "slug": "pont-du-gard",
+ "title": "How the Pont du Gard was designed",
+ "sentences": [
+  {
+   "text": "Your job: bring water to a Roman city fifty kilometres away, using only gravity.",
+   "visual": "fast low dolly through a dry Roman town, crowd with jugs at an empty fountain, label 50 km"
+  },
+  {
+   "text": "So you start simple: a stone channel sloping from a spring in the hills down to the city.",
+   "visual": "terrain model: blue channel grows from spring to city, water pulses flow"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "punch in on the spring pool"
+  },
+  {
+   "text": "The spring sits barely above the city, so the channel drops just twenty five centimetres per kilometre.",
+   "visual": "low along the channel, water crawling, label 25 cm per km"
+  },
+  {
+   "text": "So your surveyors snake it around every hill, mostly underground.",
+   "visual": "channel bends into a winding route and sinks, surveyors with poles"
+  },
+  {
+   "text": "Trouble is, a river valley gets in the way, almost fifty metres deep.",
+   "visual": "channel ends at a cliff edge over the Gardon gorge, label 49 m"
+  },
+  {
+   "text": "But one row of arches that tall would be skinny and wobbly.",
+   "visual": "single tall skinny arcade rises, wobbles red"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "empty valley, camera swings"
+  },
+  {
+   "text": "You stack three tiers: six big arches, then eleven, then forty seven little ones on top.",
+   "visual": "tiers rise one by one, counters 6, 11, 47"
+  },
+  {
+   "text": "The widest spans almost twenty five metres, right over the river.",
+   "visual": "low over the river, dimension line 25 m, boat passes"
+  },
+  {
+   "text": "Trouble is, some blocks weigh up to six tonnes, about as much as an elephant.",
+   "visual": "ox cart with huge block, elephant beside, label 6 t"
+  },
+  {
+   "text": "So you lift them with cranes powered by men walking in giant wheels.",
+   "visual": "treadwheel crane turns, workers walk inside, block rises"
+  },
+  {
+   "text": "And you skip the mortar: each stone is cut so precisely its own weight holds it.",
+   "visual": "blocks drop snugly into a course, label NO MORTAR"
+  },
+  {
+   "text": "But an arch can't stand up until its very last stone is in.",
+   "visual": "half-built arch stones sag and tip"
+  },
+  {
+   "text": "Easy fix. A wooden frame holds the wedge shaped stones until the keystone locks them.",
+   "visual": "timber centring, voussoirs placed, keystone drops, frame lowers"
+  },
+  {
+   "text": "Then you leave stones sticking out of the walls, to hold up the scaffolding.",
+   "visual": "protruding stones glow, scaffold poles rest on them"
+  },
+  {
+   "text": "Gus the pigeon decides those are perches, and moves in his whole family.",
+   "visual": "Gus lands on a protruding stone, more pigeons land on the others, bubble"
+  },
+  {
+   "text": "Now the fun part: the channel on top is sealed with olive oil, lime, pork fat and fig juice.",
+   "visual": "cutaway of the channel, coloured sealing layers appear with labels, water flows"
+  },
+  {
+   "text": "For the grand finale, limestone in the water coats the channel in crusts up to twenty eight centimetres thick.",
+   "visual": "channel cross-section, white crust bands grow inward, water narrows, label 28 cm"
+  },
+  {
+   "text": "And that, my friend, is how you design the Pont du Gard in southern France.",
+   "visual": "golden-hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the top tier, Next? bubble, camera moves"
+  }
+ ]
+}

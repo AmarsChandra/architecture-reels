@@ -1,0 +1,69 @@
+{
+ "building": "Pont du Gard",
+ "city": "Vers-Pont-du-Gard, near Nîmes (southern France)",
+ "architect": "Roman engineers (unknown)",
+ "year": "c. 40-60 AD (reign of Claudius; older dating c. 19 BC)",
+ "facts": [
+  {
+   "claim": "Bridge carried the Roman aqueduct supplying Nemausus (Nîmes); the aqueduct is about 50 km long, flowing by gravity alone",
+   "source": "https://smarthistory.org/?p=63414"
+  },
+  {
+   "claim": "Average descent of about 25 cm per kilometre over the 50 km route, one of the lowest gradients achieved at the time",
+   "source": "https://pontdugard.fr/en/discover/monument"
+  },
+  {
+   "claim": "Source (Fontaine d'Eure) is only slightly higher than the distribution basin in Nîmes (Wikipedia/Livius give 17 m; other figures ~12.6 m) - so we do NOT speak a total drop number",
+   "source": "https://livius.org/articles/place/pont-du-gard"
+  },
+  {
+   "claim": "Route is nearly 50 km because it winds around valleys and hills (the garrigues) to keep a small, steady fall; most of it runs in a buried channel",
+   "source": "https://www.avignon-et-provence.com/en/monuments/pont-gard-aqueduct"
+  },
+  {
+   "claim": "Bridge crosses the Gardon river valley; height about 48.8 m (official site 48.77 m) - spoken as 'almost fifty metres'",
+   "source": "https://www.lonelyplanet.com/points-of-interest/pont-du-gard/1230157"
+  },
+  {
+   "claim": "Three tiers of arches: 6 on the lower tier (22 m high, 6 m thick), 11 on the middle tier (20 m), 47 originally on the upper tier (35 survive, 7 m high)",
+   "source": "https://structurae.net/en/structures/pont-du-gard"
+  },
+  {
+   "claim": "Largest arch spans about 24.5 m (24.52 m), spoken as 'almost twenty five metres'",
+   "source": "https://www.universalis.fr/encyclopedie/aqueducs-antiquite/2-les-ouvrages-d-art-de-l-opus-arcuatum-aux-grands-ponts/"
+  },
+  {
+   "claim": "Heaviest stone blocks weigh up to about 6 tonnes",
+   "source": "https://www.worldhistory.org/image/125"
+  },
+  {
+   "claim": "Derived comparison: 6 t is roughly the weight of one adult African elephant (~6 t)",
+   "source": "derived from the 6 t block weight; adult male African elephant typically 5-6+ t (Smithsonian National Zoo)",
+   "derived": true
+  },
+  {
+   "claim": "Blocks lifted with human-powered treadwheel cranes (men walking inside a large wheel driving a winch)",
+   "source": "https://www.jlconline.com/tools/hand-tools/journeymans-journey_o/?o=1"
+  },
+  {
+   "claim": "Main bridge stones laid dry, without mortar, cut precisely to fit",
+   "source": "https://smarthistory.org/?p=63414"
+  },
+  {
+   "claim": "Arches built from wedge-shaped voussoirs on timber centring; an arch only stands once the keystone is placed",
+   "source": "https://happypontist.blogspot.com/2014/11/french-bridges-7-pont-du-gard.html"
+  },
+  {
+   "claim": "Projecting stones left on the faces supported the scaffolding and frames during construction (and later maintenance)",
+   "source": "https://smarthistory.org/?p=63414"
+  },
+  {
+   "claim": "Water channel (about 1.8 m high, 1.2 m wide) on top: concrete floor covered with stucco of pottery/tile shards, coated with olive oil and maltha (slaked lime, pork grease, unripe fig juice)",
+   "source": "https://en.wikipedia.org/wiki/Pont_du_Gard"
+  },
+  {
+   "claim": "Calcium-rich spring water left limescale (carbonate) deposits on the channel walls, reducing flow; measured deposits 22-28 cm thick",
+   "source": "https://link.springer.com/10.1038/s41598-019-41620-4"
+  }
+ ]
+}

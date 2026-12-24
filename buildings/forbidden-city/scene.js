@@ -253,7 +253,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gD = V3(gusD.x, gusD.y, gusD.z + TER.z);                 // world position (terrace up)
 
   // ---------------- labels ----------------
-  const L = (txt, p, h, o) => { const s = kit.label(Wd, txt, p, h, o); s.visible = false; return s; };
+  const L = (txt, p, h, o) => { const s = kit.label(scene, txt, p, h, o); s.visible = false; return s; };
   const red = { color: '#ff5a3c', stroke: '#ffffff' };
   const lblBeijing = L('BEIJING', [0, 42, 304], 9);
   const lblQuake = L('QUAKE ZONE', [0, 42, 304], 9, red);
@@ -262,14 +262,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblNails = L('0 NAILS', [0, 11, 0], 4.2, red);
   const hx = heroCol.userData.x, hz = heroCol.userData.z;
   const lblJoint = L('WOOD JOINTS', [hx + 2.5, HALL.beamY + 3.2, hz + 1.5], 1.4);
-  const lblLoose = L('NOT ANCHORED', [hx + 0.2, 3.0, hz + 1.2], 0.6);
+  const lblLoose = L('NOT ANCHORED', [hx + 0.2, 2.2, hz + 1.2], 0.5);
   const lblRoof = L('HEAVY ROOF', [0, 57, 0], 8);
   const lbl650 = L('650 SETS', [9, 9.8, HALL.D / 2 + 6.5], 1.1);
-  const lblAbs = L('SHOCK ABSORBERS', [3, 10.5, HALL.D / 2 + 8], 1.5);
+  const lblAbs = L('SHOCK ABSORBERS', [1, 10.2, HALL.D / 2 + 8], 0.8);
   const lbl8 = L('8 m', [-63, 11, TER.z + 47], 3.2, { color: '#ffffff', stroke: 'rgba(0,0,0,0.6)' });
   const lbl1142 = L('1,142', [-22, 6.8, TER.z + 50], 2.2);
   const lblSouth = L('TILTED SOUTH', [0, 22, 120], 14);
-  const lblMoat = L('TO THE MOAT', [175, 18, 262], 11);
+  const lblMoat = L('TO THE MOAT', [45, 24, 225], 9);
   const zzz = kit.bubble(Wd, 'Zzz', [0, 0, 0], 1.1); zzz.visible = false;
   const brr = kit.bubble(Wd, 'Brr!', [0, 0, 0], 1.3); brr.visible = false;
   const lblFig = L('10 GUARDIANS', [0, 0, 0], 2.6);
@@ -347,7 +347,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (b.userData.ax === 'x') b.position.x += (1 - k) * (b.userData.hero ? 5 : 6); else b.position.z += (1 - k) * 6;
     });
     vis(lblJoint, t, T0(5) + 2.3, T0(6)); if (lblJoint.visible) pop(lblJoint, t, T0(5) + 2.3);
-    mortise.visible = t < T0(5) + 2.5;
+    mortise.visible = t > T0(5) + 0.8 && t < T0(5) + 2.5;
 
     // S6-S7: hero column lifts off its stone, sits back down; then the quake rocks it
     const lift = t >= T0(6) && t < T0(7) + 1.2 ? Math.sin(Math.PI * clamp((t - T0(6)) / (T0(7) + 1.2 - T0(6)))) * 1.6 : 0;
@@ -356,7 +356,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     cols.forEach(c => { c.position.x = c.userData.x + slide; c.rotation.z = -Math.atan2(sway, HALL.colH); c.position.y = HALL.baseH + (c === heroCol ? lift : 0); });
     mortise.position.x = hx + 0.55 + slide;
     top.position.x = slide + sway; top.position.y = 0;
-    vis(lblLoose, t, T0(7) + 0.4, T0(8)); if (lblLoose.visible) pop(lblLoose, t, T0(7) + 0.4);
+    vis(lblLoose, t, T0(7) + 0.4, T0(7) + 2.4); if (lblLoose.visible) pop(lblLoose, t, T0(7) + 0.4);
 
     // S8-S10 roof hovers, brackets pop in, roof lands
     const roofOn = t >= T0(8);
@@ -374,7 +374,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     lowBr.update(brFn(true)); upBr.update(brFn(false));
     lbl650.position.x = lerp(-30, 26, clamp((t - T0(9)) / (T0(11) - T0(9)))) - 3;
     vis(lbl650, t, t650 - 0.05, T0(11)); if (lbl650.visible) pop(lbl650, t, t650 - 0.05);
-    vis(lblAbs, t, T0(11) + 0.5, T0(12)); if (lblAbs.visible) pop(lblAbs, t, T0(11) + 0.5);
+    vis(lblAbs, t, T0(11) + 0.5, T0(12) - 0.7); if (lblAbs.visible) pop(lblAbs, t, T0(11) + 0.5);
 
     // S12 storm
     const rainK = t < T0(12) ? 0 : t < T0(17) ? 1 : t < T0(17) + 2.3 ? 0.12 : t < T0(18) ? 1 : 1 - prog(t, T0(18) - 0.2, 0.9);
