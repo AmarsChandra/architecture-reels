@@ -1,0 +1,61 @@
+{
+ "building": "Beijing Daxing International Airport",
+ "city": "Beijing",
+ "architect": "Zaha Hadid Architects with ADP Ingenierie (terminal); BIAD; Arup (engineering)",
+ "year": 2019,
+ "facts": [
+  {
+   "claim": "Opened in September 2019; designed for 72 million passengers a year by 2025 (eventually 100 million)",
+   "source": "https://www.airport-technology.com/projects/beijing-daxing-international-airport-china/"
+  },
+  {
+   "claim": "Radial plan: five aircraft piers radiate directly from a central court where passenger services are located (the 'starfish')",
+   "source": "https://www.archinect.com/news/article/150161496/zaha-hadid-architects-starfish-shaped-beijing-daxing-international-airport-is-inaugurated"
+  },
+  {
+   "claim": "Farthest boarding gate is about 600 m from the terminal centre",
+   "source": "https://www.businesstraveller.com/features/phoenix-rising-beijings-new-daxing-international-airport/"
+  },
+  {
+   "claim": "Farthest gates reachable on foot in less than 8 minutes (architects' claim)",
+   "source": "https://www.archdaily.com/925536/beijing-daxing-international-airport-zaha-hadid-architects"
+  },
+  {
+   "claim": "79 gates with airbridges connect directly to the terminal",
+   "source": "https://www.afar.com/magazine/beijings-massive-new-daxing-airport-is-open"
+  },
+  {
+   "claim": "Central atrium roof supported by 8 C-shaped columns combined with the roof structure, spans up to about 100 m",
+   "source": "https://www.architecturalrecord.com/articles/14154-beijing-daxing-international-airport-by-zaha-hadid-architects ; https://structurae.net/en/literature/conference-paper/long-span-structure-design-of-beijing-daxing-international-airport-terminal-building ; https://airport-world.com/?p=1027305"
+  },
+  {
+   "claim": "Skylights atop each pillar (C-column) bring daylight into the interior; roof also has linear skylights",
+   "source": "https://www.architecturalrecord.com/articles/14154-beijing-daxing-international-airport-by-zaha-hadid-architects"
+  },
+  {
+   "claim": "Instead of separate domestic and international terminals, processing levels are stacked: two departure levels and two arrival levels in one building (described as the first large terminal with a double-layer departure floor)",
+   "source": "https://www.businesstraveller.com/features/phoenix-rising-beijings-new-daxing-international-airport/ ; https://www.arteliagroup.com/?p=26215"
+  },
+  {
+   "claim": "Underground railway station beneath the terminal (high-speed rail, Daxing Airport Express and other lines)",
+   "source": "https://en.wikipedia.org/wiki/Daxing_Jichang_(Daxing_Airport)_station ; https://www.railwaygazette.com/54703.article"
+  },
+  {
+   "claim": "Daxing Airport Express trains have a design top speed of 160 km/h; Caoqiao to the airport takes 19 minutes",
+   "source": "https://www.chinadaily.com.cn/a/201907/04/WS5d1d3b11a3105895c2e7b894.html"
+  },
+  {
+   "claim": "Roof covers over 350,000 m2, a steel grid with more than 170,000 steel members, supported by C-shaped columns",
+   "source": "https://www.arup.com/projects/beijing-daxing-international-airport/"
+  },
+  {
+   "claim": "Terminal floor area about 700,000 m2, the world's largest single-building terminal at opening",
+   "source": "https://www.scmp.com/print/magazines/style/leisure/article/3025055/5-things-we-know-about-beijing-daxing-international-airport"
+  },
+  {
+   "claim": "Derived comparison: 350,000 m2 / ~7,140 m2 per FIFA-size soccer pitch (105 x 68 m) = about 49, i.e. about fifty soccer fields",
+   "source": "derived from the 350,000 m2 roof area; FIFA recommended pitch 105 x 68 m",
+   "derived": true
+  }
+ ]
+}

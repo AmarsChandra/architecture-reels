@@ -551,7 +551,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0: gallop with the hunt along the forest ride
   dir.follow(0, (t, u) => { const p = huntPos(t); return { pos: [p.x - 16 + 7 * u, 3.4 - 0.6 * u, 160.5], look: [p.x - 3, 1.6, 149] }; })
     .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 95, radius2: 64, height: 5, height2: 22, a0: -1.25, a1: -0.4, lookY: 10 }, push: 0, drift: 0 })
-    .add({ t0: T0(2), from: { pos: [-80, 34, 74], look: [TX, 15, TZ] }, to: { pos: [-34, 12, 35], look: [TX, 9.5, TZ] }, push: 0.06, drift: 0.05, ease: ease.linear })
+    .add({ t0: T0(2), from: { pos: [-80, 34, 74], look: [TX, 15, TZ] }, to: { pos: [-34, 12, 35], look: [TX, 9.5, TZ] }, push: 0.06, drift: 0.05 })
     .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 64, radius2: 42, height: 54, height2: 36, a0: -0.75, a1: 0.6, lookY: 0 }, push: 0, drift: 0 })
     .add({ t0: T0(5), orbit: { center: [0, 0, 0], radius: 100, radius2: 74, height: 26, height2: 42, a0: 0.15, a1: 1.15, lookY: 11 }, push: 0 })
     .add({ t0: T0(6), from: { pos: [52, 40, 46], look: [0, 10, 0] }, to: { pos: [15, 12, 13], look: [0, 15, 0] }, push: 0.04, drift: 0.2 });

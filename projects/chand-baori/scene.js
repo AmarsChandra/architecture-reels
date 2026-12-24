@@ -173,10 +173,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rays = new THREE.Group(); sunG.add(rays);
   for (let n = 0; n < 12; n++) { const r = new THREE.Mesh(new THREE.BoxGeometry(1.4, 7, 0.4), new THREE.MeshBasicMaterial({ color: 0xffb43a, fog: false })); const a = n / 12 * Math.PI * 2; r.position.set(Math.cos(a) * 14, Math.sin(a) * 14, 0); r.rotation.z = a - Math.PI / 2; rays.add(r); }
   sunG.lookAt(-25, 3, 25); sunG.visible = false;
-  const lblEvap = kit.label(scene, 'EVAPORATION', [0, 7.5, 0], 2.4); lblEvap.visible = false;
+  const lblEvap = kit.label(scene, 'EVAPORATION', [0, 5.2, 0], 1.8); lblEvap.visible = false;
 
   // water-table label + arrow (S5)
-  const lblWT = kit.label(scene, 'WATER TABLE', [0, 0, 0], 1.9); lblWT.visible = false;
+  const lblWT = kit.label(scene, 'WATER TABLE', [0, 0, 0], 1.25); lblWT.visible = false;
   const arrow = new THREE.Group(); scene.add(arrow);
   const arM = kit.mat(0xe8402f, { unique: true, emissive: 0xe8402f, emissiveIntensity: 0.4 });
   const arC = new THREE.Mesh(new THREE.ConeGeometry(0.9, 1.4, 12), arM); arC.rotation.x = Math.PI; arC.position.y = 0.7; arrow.add(arC);
@@ -193,7 +193,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let i = 0; i < ropePts.length - 1; i++) { ropeSegs.push(kit.rod(scene, ropePts[i].toArray(), ropePts[i + 1].toArray(), 0.11, 0, { material: ropeMat })); ropeLen.push(ropeLen[i] + ropePts[i].distanceTo(ropePts[i + 1])); }
   ropeSegs.forEach(r => (r.visible = false));
   const bucket = kit.box(scene, [0.6, 0.6, 0.6], 0x7a6a5a, [0, 0, 0], { center: true }); bucket.visible = false;
-  const nope = kit.bubble(scene, 'Nope.', [VX - 0.3, 2.2, VZ], 1.0); nope.visible = false;
+  const nope = kit.bubble(scene, 'Nope.', [VX - 0.3, 2.2, VZ], 1.1); nope.visible = false;
   const ropeAt = L => { for (let i = 0; i < ropeSegs.length; i++) if (L <= ropeLen[i + 1]) return { i, k: (L - ropeLen[i]) / (ropeLen[i + 1] - ropeLen[i]) }; return { i: ropeSegs.length - 1, k: 1 }; };
 
   // villager walking down the south steps with the waterline (S9)
@@ -270,26 +270,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // Gus
   const gus = kit.pigeon(scene, 0.45); gus.visible = false;
   const gusFinal = kit.pigeon(scene, 0.9); gusFinal.visible = false;
-  const wings = kit.bubble(scene, '…wings!', [0, 0, 0], 0.75); wings.visible = false;
-  const next = kit.bubble(scene, 'Next?', [0, 0, 0], 1.1); next.visible = false;
-  // Gus's hop path: down two flights of the east wall, levels 2 and 3
-  const hops = [];
-  {
-    const k = 2, a = nearestApex('E', k, 3);
-    hops.push(new THREE.Vector3(sOf(k) + 0.45, -k * LH, apexes['E' + k][a] + 1.0), new THREE.Vector3(sOf(k) + 0.3, -k * LH, apexes['E' + k][a] + 0.2));
-    for (let j = 0; j < NS; j++) hops.push(stepTopFor('E', k, a, -1, j));
-    const zEnd = hops[hops.length - 1].z, k2 = 3, a2 = nearestApex('E', k2, zEnd - 1.5), xL = sOf(k2) + 0.22;
-    hops.push(new THREE.Vector3(xL, -(k + 1) * LH, zEnd - 0.4));
-    const z2 = apexes['E' + k2][a2]; const nW = Math.max(1, Math.round(Math.abs(z2 - zEnd) / 0.5));
-    for (let q = 1; q <= nW; q++) hops.push(new THREE.Vector3(xL, -(k + 1) * LH, lerp(zEnd - 0.4, z2 + 0.1, q / nW)));
-    for (let j = 0; j < NS; j++) hops.push(stepTopFor('E', k2, a2, -1, j));
-  }
-  const HOP = 0.125, G0 = T0(16) + 0.15, GFLY = Math.max(G0 + hops.length * HOP + 0.35, T1(16) - 1.25);
-  const gusAt = t => {          // {pos (with hop arc), base (smooth), dir}
-    const f = clamp((t - G0) / HOP, 0, hops.length - 1), i = Math.min(hops.length - 2, Math.floor(f)), k = f - i;
-    const a = hops[i], b = hops[i + 1], base = a.clone().lerp(b, k), pos = base.clone(); pos.y += Math.sin(k * Math.PI) * 0.28;
-    return { pos, base, dir: b.clone().sub(a) };
-  };
+  const ugh = kit.bubble(scene, 'Ugh.', [0, 0, 0], 0.55); ugh.visible = false;
+  const next = kit.bubble(scene, 'Next?', [0, 0, 0], 1.5); next.visible = false;
+  // Gus counts the steps from a landing on the east wall (level 3 ledge), loses count, starts over
+  const GP = new THREE.Vector3(sOf(3) + 0.25, -3 * LH, apexes.E2[nearestApex('E', 2, 0)] + 0.6);
+  const gCount = liveLabel(scene, [GP.x, GP.y + 1.15, GP.z], 0.42, { maxChars: 7, color: '#ffe08a' }); gCount.visible = false;
+  const C0 = T0(16) + 0.3, CEND = T0(16) + 0.6 * D(16), UGH = CEND + 0.55, RESET = UGH + 0.95;
 
   // titles / HUD
   const hud = [];
@@ -297,6 +283,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl13 = H(kit.label(scene, '13 LEVELS', [0, 0, 0], 1.25), 0, 0.66);
   const cnt = H(liveLabel(scene, [0, 0, 0], 1.25, { maxChars: 15 }), 0, -0.66);
   const lblCool = H(kit.label(scene, '5–6 °C COOLER', [0, 0, 0], 1.15, { color: '#bfe8ff' }), 0, 0.66);
+  H(lblWT, 0, 0.66);
   const lblYears = H(kit.label(scene, '1,000+ YEARS', [0, 0, 0], 1.25), 0, 0.66);
   const title = H(kit.label(scene, 'CHAND BAORI', [0, 0, 0], 1.6), 0, 0.68);
   const sub = H(kit.label(scene, 'Abhaneri · Rajasthan', [0, 0, 0], 0.75), 0, 0.38);
@@ -330,10 +317,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     pondFolk.forEach((p, n) => { p.visible = t >= T0(1) && t < T0(4); p.position.y = Math.abs(Math.sin(t * 6 + n)) * 0.08; p.rotation.y = Math.sin(t * 2 + n) * 0.6 + (n === 2 ? Math.PI : 0); });
     sunG.visible = t >= T0(2) && t < T0(4); rays.rotation.z = t * 0.8; sunG.scale.setScalar(1 + 0.05 * Math.sin(t * 6));
     puffs.forEach(m => {
-      const u = m.userData, life = ((t - T0(3)) * 0.55 + u.ph) % 1;
-      m.visible = t >= T0(3) && t < T0(4); if (!m.visible) return;
+      const u = m.userData, life = ((t - T0(2)) * 0.55 + u.ph) % 1;
+      m.visible = t >= T0(2) && t < T0(4); if (!m.visible) return;
       const r = Math.sqrt(fill) * 0.95;
-      m.position.set(u.x * r, 0.3 + life * 9, u.z * r); m.scale.setScalar(0.4 + life * 1.6);
+      m.position.set(u.x * r, 0.3 + life * 7, u.z * r); m.scale.setScalar(0.25 + life * 0.8);
     });
     puffMat.opacity = 0.7;
     vis(lblEvap, t, T0(3) + 0.7, T0(4)); if (lblEvap.visible) pop(lblEvap, t, T0(3) + 0.7);
@@ -350,12 +337,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S5 water table label + arrow
     const wtOn = t >= T0(5) && t < T0(6);
-    vis(lblWT, t, T0(5) + 0.4, T0(6)); if (lblWT.visible) { pop(lblWT, t, T0(5) + 0.4); lblWT.position.set(-1.5, (wy ?? -14) + 2.6, -2); }
-    arrow.visible = wtOn; arrow.position.set(4.2, (wy ?? -14) + 1.2 - ((t * 1.6) % 1) * 0.6, -2);
+    vis(lblWT, t, T0(5) + 0.4, T0(6)); if (lblWT.visible) pop(lblWT, t, T0(5) + 0.4);
+    arrow.visible = wtOn; arrow.position.set(1.5, (wy ?? -14) + 1.2 - ((t * 1.6) % 1) * 0.6, -2);
 
     // S6 rope and bucket
     const ropeOn = t >= T0(6) && t < T0(7);
-    villager.visible = ropeOn || (t >= T0(5) && t < T0(6));
+    villager.visible = ropeOn;
     villager.rotation.x = ropeOn ? 0.12 + Math.sin(t * 3) * 0.04 : 0;
     const L = ropeOn ? lerp(1.2, ropeLen[ropeLen.length - 1] * 0.86, prog(t, T0(6) + 0.2, D(6) - 0.4, ease.inOut)) : 0;
     const ra = ropeAt(L);
@@ -400,7 +387,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       fill13.rotation.y = -Math.PI / 2;
       const dip = prog(t, T1(13) - 1.6, 0.5) * (1 - prog(t, T1(13) - 0.7, 0.5));
       fill13.rotation.z = -0.35 * dip; fill13.userData.pot.position.set(0.5 * dip, 1.85 - 1.2 * dip, 0);
-      splash.visible = dip > 0.3; splash.position.set(p.x + 0.6, (wy ?? -5.2) + 0.03, p.z); splash.scale.setScalar(1 + ((t * 2) % 1) * 1.5);
+      splash.visible = dip > 0.3; splash.position.set(p.x + 0.6, (wy ?? -5.2) + 0.03, p.z); splash.scale.setScalar(0.8 + ((t * 2) % 1) * 1.0);
     } else splash.visible = false;
 
     // S14-S15 the cool bottom
@@ -412,19 +399,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     liq.scale.y = lerp(1.9, 0.8, cool01); liqMat.color.setHex(0xe8402f).lerp(new THREE.Color(0x3b8fe0), cool01); liqMat.emissive.copy(liqMat.color);
     vis(lblCool, t, T0(15) + 0.6, T0(16)); if (lblCool.visible) pop(lblCool, t, T0(15) + 0.6);
 
-    // S16 Gus hops down every step, then flies
+    // S16 Gus counts every step, loses track, starts over from one
     gus.visible = t >= T0(16) && t < T0(17);
     if (gus.visible) {
-      if (t < GFLY) {
-        const g = gusAt(t); gus.position.copy(g.pos); gus.rotation.y = Math.atan2(-g.dir.z, g.dir.x); gus.userData.flap(t, false);
-        gus.rotation.z = t > G0 + hops.length * HOP ? 0.25 * Math.sin((t - G0) * 3) : 0;
-      } else {
-        const end = hops[hops.length - 1], k = prog(t, GFLY, T1(16) - GFLY + 0.1, ease.in);
-        gus.position.set(end.x - 2 * k, end.y + 12 * k, end.z - 3 * k); gus.rotation.y = Math.PI * 0.75; gus.rotation.z = 0.5 * k; gus.userData.flap(t, true);
-      }
+      const counting = t < CEND;
+      gus.position.copy(GP); gus.position.y += counting ? Math.abs(Math.sin(t * 16)) * 0.05 : 0;
+      gus.rotation.y = counting ? Math.PI / 2 + 1.0 * Math.sin((t - C0) * 4.5) : t < RESET ? Math.PI : Math.PI / 2 + 0.6 * Math.sin((t - RESET) * 3);
+      gus.rotation.z = counting ? 0.18 * Math.sin(t * 16) : t < RESET ? -0.25 : 0.1 * Math.sin(t * 10);
+      gus.userData.flap(t, t >= CEND && t < UGH);
     }
-    const gpos = gus.position;
-    vis(wings, t, GFLY - 0.55, T0(17)); if (wings.visible) { pop(wings, t, GFLY - 0.55); wings.position.set(gpos.x - 0.3, gpos.y + 0.9, gpos.z + 0.2); }
+    gCount.visible = gus.visible && t >= C0 && !(t >= UGH && t < RESET);
+    if (gCount.visible) {
+      if (t < CEND) { const k = (t - C0) / (CEND - C0); gCount.userData.set(Math.max(1, Math.floor(1 + 1733 * k * k)).toLocaleString('en-US')); }
+      else if (t < UGH) gCount.userData.set('…?');
+      else gCount.userData.set('1…');
+      pop(gCount, t, t < UGH ? C0 : RESET, 0.35);
+    }
+    vis(ugh, t, UGH, RESET); if (ugh.visible) { pop(ugh, t, UGH); ugh.position.set(GP.x, GP.y + 0.75, GP.z - 0.2); }
 
     // S17 galleries + pilgrims to the temple
     pav.visible = t >= T0(17);
@@ -452,25 +443,28 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera, { push: 0.18, drift: 0.35 }), (t, cam) => hud.forEach(h => h.s.visible && hudPlace(h.s, cam, h.ox, h.oy, h.D)));
   dir.add({ t0: 0, from: { pos: [-132, 3.0, 69.5], look: [-120, 2, 57] }, to: { pos: [-70, 4.5, 69.5], look: [-56, 2, 55] }, ease: ease.linear, push: 0, drift: 0.15 })
-    .add({ t0: T0(1), from: { pos: [34, 13, 42], look: [0, 2, 0] }, to: { pos: [20, 7, 25], look: [-1, 1, 0] } })
-    .add({ t0: T0(2), from: { pos: [-36, 5, 34], look: [0, 3, 0] }, to: { pos: [-13, 2.2, 13], look: [2, 2.5, -2] }, push: 0.05, drift: 0.5 })
-    .add({ t0: T0(4), orbit: { center: [0, -6, 0], radius: 34, radius2: 22, height: 24, height2: 12, a0: -1.3, a1: 0.5, lookY: -3 }, push: 0 })
-    .add({ t0: T0(5), from: { pos: [6, 3, 22], look: [0, -14, -3] }, to: { pos: [-4, -1, 15], look: [0, -16.5, -3] } })
-    .add({ t0: T0(6), from: { pos: [VX + 5, 3.8, A + 6.5], look: [VX, -1.5, A - 3] }, to: { pos: [VX + 3.6, 3.4, A + 4.6], look: [VX - 0.2, -1.2, A - 2.2] }, push: 0.04, drift: 0.2 })
-    .add({ t0: T0(7), from: { pos: [8.5, -0.8, 9], look: [16, -2.6, 0] }, to: { pos: [3.5, -8.5, 8], look: [13, -12, -2] }, drift: 0.3, ease: ease.linear })
+    .add({ t0: T0(1), from: { pos: [40, 16, 48], look: [0, 2, 0] }, to: { pos: [14, 5, 18], look: [-1, 1, 0] }, drift: 0.5 })
+    .add({ t0: T0(2), orbit: { center: [0, 0, 0], radius: 19, radius2: 10, height: 5, height2: 2.4, a0: -0.1, a1: -1.4, lookY: 3 }, push: 0, drift: 0.2, ease: ease.linear })
+    .add({ t0: T0(4), orbit: { center: [0, -6, 0], radius: 32, radius2: 22, height: 22, height2: 11, a0: -1.7, a1: 0.9, lookY: -3 }, push: 0 })
+    .add({ t0: T0(5), from: { pos: [6, 3, 22], look: [0, -14, -3] }, to: { pos: [-4, -1, 15], look: [0, -16.5, -3] }, drift: 0.16, push: 0.14 })
+    .follow(T0(6), (t, u) => {
+      const b = bucket.visible ? bucket.position : new THREE.Vector3(VX, 0, A), k = prog(u, 0.62, 0.38, ease.inOut);
+      const pos = [lerp(b.x + 3.2, VX + 3, k), lerp(b.y + 2.4, 0.3, k), lerp(b.z - 4.2, A - 6.5, k)];
+      return { pos, look: [lerp(b.x, VX, k), lerp(b.y, 1.3, k), lerp(b.z, A, k)] };
+    })
+    .add({ t0: T0(7), from: { pos: [10, 1.5, 12.5], look: [16, -2.6, 0] }, to: { pos: [3.5, -8.5, 8], look: [13, -12, -2] }, drift: 0.3, ease: ease.linear })
     .add({ t0: T0(9), from: { pos: [-6, -5, -6], look: [-1, -14, 8] }, to: { pos: [-1, -11.5, 0], look: [1, -17.5, 6] }, push: 0.05, drift: 0.5 })
-    .add({ t0: T0(10), orbit: { center: [0, -8, 0], radius: 40, radius2: 30, height: 30, height2: 16, a0: 1.2, a1: -0.6, lookY: 0 }, push: 0 })
+    .add({ t0: T0(10), orbit: { center: [0, -8, 0], radius: 40, radius2: 30, height: 30, height2: 16, a0: 1.5, a1: -0.9, lookY: 0 }, push: 0 })
     .add({ t0: T0(11), from: { pos: [-12, 2, 15], look: [4, -10, -6] }, to: { pos: [-8.5, 0.2, 10.5], look: [2, -7, -6] } })
-    .add({ t0: T0(12), from: { pos: [-4, -1.8, 9.5], look: [-14, -4.8, 1.5] }, to: { pos: [-10, -3.4, 4.5], look: [-14.3, -4.9, 0.5] }, push: 0.05, drift: 0.6 })
+    .add({ t0: T0(12), from: { pos: [-12.0, -2.1, 9.5], look: [-14.5, -4.0, 7.9] }, to: { pos: [-12.1, -2.5, -9], look: [-14.5, -4.4, -10.6] }, push: 0, drift: 0.12, ease: ease.linear })
     .follow(T0(14), (t, u) => {
       if (u < 0.3) { const k = ease.inOut(u / 0.3); return { pos: [0, lerp(4, -13, k), lerp(16, 5.5, k)], look: [0, lerp(-14, -17, k), lerp(0, -6, k)] }; }
       const k = (u - 0.3) / 0.7, a = 2.3 * k;
       return { pos: [lerp(5.5, 3.5, k) * Math.sin(a), lerp(-13, -14.2, k), lerp(5.5, 3.5, k) * Math.cos(a)], look: [-6 * Math.sin(a), -17, -6 * Math.cos(a)] };
     })
     .follow(T0(16), (t, u) => {
-      if (t < GFLY) { const g = gusAt(t).base; return { pos: [g.x - 3.4, g.y + 1.3, g.z + 2.6 - u * 0.6], look: [g.x, g.y + 0.25, g.z - 0.4] }; }
-      const end = hops[hops.length - 1], g = gusAt(GFLY - 0.01).base, k = prog(t, GFLY, T1(16) - GFLY + 0.2, ease.inOut);
-      return { pos: [g.x - 3.4 - 1.5 * k, g.y + 1.3 + 1.5 * k, g.z + 2.0 + 2 * k], look: [gus.position.x, gus.position.y + 0.3, gus.position.z] };
+      const ph = lerp(-0.85, 0.85, u), r = lerp(3.4, 2.5, u);
+      return { pos: [GP.x - r * Math.cos(ph), GP.y + lerp(1.3, 0.8, u), GP.z + r * Math.sin(ph)], look: [GP.x + 0.2, GP.y + 0.55, GP.z] };
     })
     .add({ t0: T0(17), from: { pos: [0, -12, 4], look: [0, -7, -12] }, to: { pos: [14, 13, 28], look: [42, 6, -4] }, push: 0, drift: 0.1 })
     .add({ t0: T0(18), orbit: { center: [0, -8, 0], radius: 54, radius2: 42, height: 40, height2: 28, a0: -2.1, a1: -1.3, lookY: 0 }, push: 0 })
@@ -479,11 +473,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // punch-zooms on punchlines and numbers
   const W = words || [];
   const at = re => (W.find(w => re.test(w.w)) || {}).s;
-  dir.punch([T0(2), T0(7), at(/^13$/), at(/^3$/), T0(12), T0(14), at(/^five$/i), GFLY - 0.5, at(/^1$/), T0(19) + 0.6].filter(x => x != null).map(t => ({ t, amount: 6 })));
+  dir.punch([T0(2), T0(7), at(/^13$/), at(/^3$/), T0(12), T0(14), at(/^five$/i), UGH, at(/^1$/), T0(19) + 0.6].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
-  [T0(3) + 0.7, T0(5) + 0.4, T0(6) + 2.2, T0(10) + 0.5, T0(10) + 1.2, T0(15) + 0.6, GFLY - 0.55, T0(17) + 0.6, T0(17) + 4.4, T0(18) + 0.6, T0(19) + 0.6, T0(20) + 0.3].forEach(t => sfx.push({ t, type: 'pop' }));
+  [T0(3) + 0.7, T0(5) + 0.4, T0(6) + 2.2, T0(10) + 0.5, T0(10) + 1.2, T0(15) + 0.6, C0, UGH, RESET, T0(17) + 0.6, T0(17) + 4.4, T0(18) + 0.6, T0(19) + 0.6, T0(20) + 0.3].forEach(t => sfx.push({ t, type: 'pop' }));
   for (let k = 0; k < NL; k += 3) sfx.push({ t: T0(4) + 0.25 + k * 0.27, type: 'thud' });
   sfx.push({ t: T0(7) + 0.1, type: 'ding' }, { t: T1(10) - 0.4, type: 'ding' }, { t: T1(13) - 1.3, type: 'ding' });
 

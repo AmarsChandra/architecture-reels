@@ -1,0 +1,26 @@
+{
+ "building": "Jeddah Tower (formerly Kingdom Tower)",
+ "city": "Jeddah",
+ "architect": "Adrian Smith + Gordon Gill Architecture (design); Thornton Tomasetti (structure); Langan (geotechnical, pile design); RWDI (wind)",
+ "year": "under construction; completion targeted for 2028",
+ "status_note": "UNDER CONSTRUCTION. Began 2013, paused in 2018 at about 63 floors, officially restarted with a concrete pour in January 2025. Reported past the 100th floor in 2026 (Dezeen, April 2026; Thornton Tomasetti, June 2026: nearing the 104th floor); later reports range up to about 120 floors / 482 m (Nov 2026), unconfirmed against a primary source. Target completion 2028 (some reports: late 2028). The script only says 'past one hundred floors' and 'aiming for 2028'.",
+ "facts": [
+  {"claim": "Planned height of about 1,000 m (commonly given as 1,008 m); would be the first building to pass 1 km (1000 m)", "source": "https://smithgill.com/work/jeddah_tower/ ; https://www.skyscrapercenter.com/building/jeddah-tower/"},
+  {"claim": "Located in Jeddah on the Red Sea coast", "source": "https://smithgill.com/work/jeddah_tower/"},
+  {"claim": "Three-petal (Y/tripod) footprint; wings 120 degrees apart; three legs give redundancy", "source": "https://www.dezeen.com/?p=143202 ; https://cdn.shopify.com/s/files/1/0551/4300/6301/files/JEDDAH-1.pdf"},
+  {"claim": "Central core braced by 2-foot-thick concrete walls lining the corridors in each of the three wings (tripodal structure)", "source": "https://www.architectmagazine.com/?p=95665"},
+  {"claim": "Structure: all concrete walls connected with link beams, no columns, no outriggers, flat plate floors", "source": "https://concrete.org/portals/0/files/pdf/webinars/ws_F19_Sinn.pdf"},
+  {"claim": "Tapering wings make the shape more aerodynamic and reduce structural loading from wind vortex shedding", "source": "https://www.dezeen.com/?p=143202 ; https://www.designboom.com/architecture/adrian-smith-gordon-gill-kingdom-tower/"},
+  {"claim": "Facade continuously sloped, changing wind dynamics at every floor; each successive floor plate shrinks 4 to 8 inches (about 10 to 20 cm)", "source": "https://www.architectmagazine.com/?p=95665"},
+  {"claim": "Extensively wind-tunnel tested by RWDI, including aeroelastic tests; mesoscale modelling for upper-level winds", "source": "https://enr.com/articles/39426-rwdi-takes-wind-engineering-to-new-heights"},
+  {"claim": "Ground below the foundation: about 40 to 50 m of coralline limestone (comparable to medium-dense sand), then a mudstone/gravel layer, then sandstone", "source": "https://enr.com/articles/38660-poeppel-designs-worlds-trickiest-supertall-skyscraper-foundation"},
+  {"claim": "About 270 bored piles, 1.5 and 1.8 m diameter; longer piles at the centre, some as long as 105 m; large pile count due to the softness of the coral limestone", "source": "https://enr.com/articles/38660-poeppel-designs-worlds-trickiest-supertall-skyscraper-foundation ; https://www.langan.com/portfolio/jeddah-tower"},
+  {"claim": "Piled raft 4.5 to 5 m thick (5 m under the wing tips)", "source": "https://saudigazette.com.sa/article/82048"},
+  {"claim": "Piles and raft protected against corrosion of the steel reinforcement by cathodic protection, a constant electric current", "source": "https://saudigazette.com.sa/article/82048"},
+  {"claim": "When the project began, pumps could not deliver concrete to about 1 km in one go; a booster pump would have been needed at around 600 to 700 m", "source": "https://www.gdnonline.com/Details/1414570/Jeddah-Tower-on-track-for-two-major-milestones"},
+  {"claim": "New high-capacity pumping system planned to deliver concrete to the full height without booster pumping (plan, not yet confirmed as achieved)", "source": "https://tradearabia.com/News/490747/Jeddah-Tower-Engineering-the-extreme"},
+  {"claim": "Sky terrace about 30 m in diameter at level 157 (design)", "source": "https://elevatorworld.com/article/the-elevator-designs-of-jeddah-tower"},
+  {"claim": "Construction passed the 100th floor in 2026", "source": "https://www.dezeen.com/2026/04/23/jeddah-tower-100th-floor-construction-photos-saudi-arabia/ ; https://www.thorntontomasetti.com/news/jeddah-tower-construction-milestone-featured-newsweek"},
+  {"claim": "Construction officially restarted January 2025; completion targeted for 2028", "source": "https://www.dezeen.com/2025/01/29/jeddah-tower-construction-restarts/ ; https://www.zawya.com/en/projects/construction/kingdom-holding-confirms-resumption-of-construction-on-1000m-jeddah-tower-inqd5gqm"}
+ ]
+}

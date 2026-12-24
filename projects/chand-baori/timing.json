@@ -1,5 +1,5 @@
 {
- "duration": 78.635,
+ "duration": 78.968,
  "sentences": [
   {
    "i": 0,
@@ -100,31 +100,31 @@
   {
    "i": 16,
    "t0": 56.802,
-   "t1": 61.687,
-   "text": "Gus the pigeon hops down every single step, one by one, then remembers he can fly."
+   "t1": 62.02,
+   "text": "Gus the pigeon tries to count every step, loses track somewhere in the middle, and starts over from one."
   },
   {
    "i": 17,
-   "t0": 61.807,
-   "t1": 68.897,
+   "t0": 62.14,
+   "t1": 69.23,
    "text": "For the grand finale, later builders add pillared galleries on the fourth side, where pilgrims washed before visiting the temple next door."
   },
   {
    "i": 18,
-   "t0": 69.017,
-   "t1": 72.431,
+   "t0": 69.35,
+   "t1": 72.764,
    "text": "More than a thousand years later, it still fills up every monsoon."
   },
   {
    "i": 19,
-   "t0": 72.551,
-   "t1": 75.937,
+   "t0": 72.884,
+   "t1": 76.27,
    "text": "And that, my friend, is how you design Chand Baori in Abhaneri."
   },
   {
    "i": 20,
-   "t0": 76.057,
-   "t1": 77.815,
+   "t0": 76.39,
+   "t1": 78.148,
    "text": "Follow, and Gus picks the next building."
   }
  ]

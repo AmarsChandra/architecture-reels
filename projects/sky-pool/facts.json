@@ -1,0 +1,22 @@
+{
+ "building": "Sky Pool, Embassy Gardens",
+ "city": "London",
+ "architect": "HAL Architects (Hal Currey); structural engineer Eckersley O'Callaghan with Arup; acrylic by Reynolds Polymer Technology",
+ "year": 2021,
+ "facts": [
+  {"claim": "Transparent pool bridging two residential blocks at Embassy Gardens, Nine Elms (Battersea), next to the US Embassy; opened 2021", "source": "https://www.dezeen.com/2021/06/04/transparent-swimming-pool-battersea-london-hal-sky-pool/"},
+  {"claim": "The pool sits 35 m above the ground (about 115 ft)", "source": "https://www.dezeen.com/2021/06/04/transparent-swimming-pool-battersea-london-hal-sky-pool/"},
+  {"claim": "Overall pool length 25 m including stainless steel 'tubs' at either end that hold the steps", "source": "https://www.stirworld.com/see-features-sky-pool-floats-against-london-skies-as-an-unmatched-swim-experience-in-clear-acrylic"},
+  {"claim": "The acrylic structure has a clear span of 15 m between the buildings (ENR gives about 14 m)", "source": "https://www.leisureopportunities.co.uk/news/Hal-Architects-designed-Sky-Pool-opens-in-Londons-Embassy-Gardens/347890"},
+  {"claim": "Designers first looked at steel and glass; Eckersley O'Callaghan suggested acrylic instead of glass", "source": "https://www.enr.com/articles/51693-london-swimming-pool-doubles-as-skybridge"},
+  {"claim": "Side walls 180 mm (18 cm) thick acrylic, base 356-360 mm (about 36 cm, 14 in) thick", "source": "https://www.leisureopportunities.co.uk/news/Hal-Architects-designed-Sky-Pool-opens-in-Londons-Embassy-Gardens/347890"},
+  {"claim": "Cast acrylic U-form built in separate sections joined with transparent bonded joints into one monolithic piece", "source": "https://www.istructe.org/structural-awards/projects/2022/sky-pool/"},
+  {"claim": "Fabricated by Reynolds Polymer in Grand Junction, Colorado; trucked to Galveston, Texas; shipped across the Atlantic to Antwerp, then the Port of Tilbury, then Nine Elms", "source": "https://www.newswire.ca/news-releases/reynolds-polymer-makes-the-world-s-first-floating-pool-865043760.html"},
+  {"claim": "The pool structure weighs 50 tonnes", "source": "https://www.attractionsmanagement.com/attractions-news/Hal-Architects-designed-Sky-Pool-opens-in-Londons-Embassy-Gardens/347890"},
+  {"claim": "Lifted into place in a single lift by a large mobile crane (September 2020); less than 25 mm available for adjustment", "source": "https://newatlas.com/architecture/sky-pool-london/"},
+  {"claim": "The towers sway differently in wind and settle at different rates; locking them together would create large stresses", "source": "https://www.ballymoregroup.com/feature/buildings-move-all-buildings-do"},
+  {"claim": "Whole structure sits on 10 bridge bearings on the concrete towers; sliding and rotating bearings let pool and towers move relative to each other (wind, thermal expansion)", "source": "https://www.enr.com/articles/51693-london-swimming-pool-doubles-as-skybridge"},
+  {"claim": "Holds 148,000 litres of water, about 150 tonnes, 1.2 m deep, in 3.2 m high walls", "source": "https://www.ballymoregroup.com/news/world-first-sky-pool-at-embassy-gardens"},
+  {"claim": "Derived comparison: about 150 t of water / 50 t pool = water weighs about three times the pool", "source": "derived from the 150 t water and 50 t structure figures above", "derived": true}
+ ]
+}

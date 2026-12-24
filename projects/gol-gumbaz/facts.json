@@ -1,0 +1,57 @@
+{
+ "building": "Gol Gumbaz",
+ "city": "Bijapur (Vijayapura), Karnataka, India",
+ "architect": "Attributed to Yaqut of Dabul",
+ "year": "c. 1626-1656",
+ "facts": [
+  {
+   "claim": "Mausoleum of Muhammad (Mohammed) Adil Shah, sultan of the Adil Shahi dynasty of Bijapur (r. 1627-1656); construction may have halted at his death in 1656",
+   "source": "https://www.archnet.org/sites/3995 ; https://en.wikipedia.org/wiki/Gol_Gumbaz"
+  },
+  {
+   "claim": "A huge cubic hall, about 135 ft (about 41 m) square inside, one single chamber with no internal columns or pillars; the basic massing is a cube with four walls",
+   "source": "https://www.archnet.org/sites/3995 ; https://en.wikipedia.org/wiki/Gol_Gumbaz"
+  },
+  {
+   "claim": "Floor area about 1,700 m2 (18,000-18,225 sq ft), one of the largest single-chamber spaces in the world, bigger than the Pantheon's",
+   "source": "https://en.wikipedia.org/wiki/Gol_Gumbaz ; https://www.archnet.org/sites/3995"
+  },
+  {
+   "claim": "Dome external diameter nearly 44 m (forty four metres); largest dome in the Islamic world when built",
+   "source": "https://en.wikipedia.org/wiki/Gol_Gumbaz"
+  },
+  {
+   "claim": "Dome shell reaches about 12 ft (3.5 m, three and a half metres) thick; brick laid in thick layers of lime mortar",
+   "source": "https://www.archnet.org/sites/3995 ; https://en.wikipedia.org/wiki/History_of_South_Asian_domes"
+  },
+  {
+   "claim": "Placing a round dome on a square plan leaves four corners unsupported; the transition from square to circle is made by pendentives",
+   "source": "https://www.archnet.org/sites/3995"
+  },
+  {
+   "claim": "Dome carried by eight intersecting arches formed by two squares rotated against each other, creating interlocking pendentives; this system is virtually unknown outside Bijapur",
+   "source": "https://www.slideshare.net/teenashyjan/provincial-style-golgumbaz ; https://en.wikipedia.org/wiki/Gol_Gumbaz"
+  },
+  {
+   "claim": "The intersecting arches of the pendentives form a mass of masonry whose weight acts inward, counteracting the outward (lateral) thrust of the dome; part of the dome's weight falls on the intersecting arches, which neutralize exterior forces",
+   "source": "Fergusson, History of Indian and Eastern Architecture (1910), vol. 2: https://digi.ub.uni-heidelberg.de/diglit/fergusson1910bd2/0310/text_ocr ; https://www.archnet.org/sites/3995"
+  },
+  {
+   "claim": "At each of the four corners stands a dome-capped octagonal (eight sided) tower seven storeys high with a staircase inside",
+   "source": "https://en.wikipedia.org/wiki/Gol_Gumbaz ; https://www.slideshare.net/shivanshusingh32/gol-gumbaz-225648130"
+  },
+  {
+   "claim": "The dome is set back on the pendentive platform, leaving a gallery around its base that projects about 11 ft (about 3.4-3.5 m)",
+   "source": "https://www.archnet.org/sites/3995"
+  },
+  {
+   "claim": "Whispering gallery: a whisper or soft sound against the wall is heard clearly on the opposite side, and sounds echo and repeat several times (sources give different counts, e.g. 10-11 times; count not used)",
+   "source": "https://incredibleindia.gov.in/en/karnataka/vijayapura/gol-gumbaz ; https://www.atlasobscura.com/places/gol-gumbaz"
+  },
+  {
+   "claim": "Derived comparison: 1,700 m2 / 260.9 m2 per doubles tennis court (23.77 x 10.97 m) = about 6.5, i.e. more than six tennis courts",
+   "source": "derived from the 1,700 m2 floor area and ITF court dimensions (23.77 m x 10.97 m)",
+   "derived": true
+  }
+ ]
+}
