@@ -1,0 +1,119 @@
+{
+ "duration": 72.542,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.599,
+   "text": "A billionaire who loves rock music wants a museum for it, right next to the Space Needle."
+  },
+  {
+   "i": 1,
+   "t0": 4.719,
+   "t1": 8.587,
+   "text": "The safe choice is a tidy box with a big sign and some posters inside."
+  },
+  {
+   "i": 2,
+   "t0": 8.707,
+   "t1": 9.584,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 9.704,
+   "t1": 14.052,
+   "text": "Rock and roll is loud, messy and wild, and a tidy box feels like a bank."
+  },
+  {
+   "i": 4,
+   "t0": 14.172,
+   "t1": 14.891,
+   "text": "Here's the trick."
+  },
+  {
+   "i": 5,
+   "t0": 15.011,
+   "t1": 20.987,
+   "text": "Frank Gehry buys a pile of electric guitars, chops them into pieces, and uses the chunks as his model."
+  },
+  {
+   "i": 6,
+   "t0": 21.107,
+   "t1": 26.018,
+   "text": "The result looks like a smashed guitar, a cluster of shiny blobs with no straight walls at all."
+  },
+  {
+   "i": 7,
+   "t0": 26.138,
+   "t1": 29.184,
+   "text": "Trouble is, nobody can draw shapes this crazy by hand."
+  },
+  {
+   "i": 8,
+   "t0": 29.304,
+   "t1": 34.716,
+   "text": "So the team uses aircraft design software to model every curve, and computers guide the steel cutting."
+  },
+  {
+   "i": 9,
+   "t0": 34.836,
+   "t1": 38.851,
+   "text": "Curved steel ribs hold up the blobs from inside, like the bones of a whale."
+  },
+  {
+   "i": 10,
+   "t0": 38.971,
+   "t1": 40.006,
+   "text": "But what do you wrap it in?"
+  },
+  {
+   "i": 11,
+   "t0": 40.126,
+   "t1": 45.866,
+   "text": "About three thousand panels made of twenty-one thousand metal shingles, each one shaped to fit its own spot."
+  },
+  {
+   "i": 12,
+   "t0": 45.986,
+   "t1": 50.534,
+   "text": "Every blob gets its own loud color, so it shimmers and changes as the sun moves."
+  },
+  {
+   "i": 13,
+   "t0": 50.654,
+   "t1": 54.275,
+   "text": "Now the fun part: the monorail drives straight through the middle of the building."
+  },
+  {
+   "i": 14,
+   "t0": 54.395,
+   "t1": 59.055,
+   "text": "It opens in 2000, and some critics hate the colors, which kind of proves the point."
+  },
+  {
+   "i": 15,
+   "t0": 59.175,
+   "t1": 61.139,
+   "text": "Gus rides the monorail on the roof."
+  },
+  {
+   "i": 16,
+   "t0": 61.259,
+   "t1": 67.233,
+   "text": "Grand finale: a box would have been polite, but a smashed guitar gives rock music a home as loud as the songs."
+  },
+  {
+   "i": 17,
+   "t0": 67.353,
+   "t1": 69.761,
+   "text": "That's how the Museum of Pop Culture was designed."
+  },
+  {
+   "i": 18,
+   "t0": 69.881,
+   "t1": 71.722,
+   "text": "Which building should Gus rock out on next?"
+  }
+ ]
+}

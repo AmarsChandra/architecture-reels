@@ -37,3 +37,4 @@
 - casa-mila: 69.1 s, QA PASS (motion 6.21, hook 10.36, clipped 0 s); stylised wavy facade, iron balconies as scribbles
 - atlantis-condominium: 70.0 s, QA PASS (motion 5.48, hook 7.62, clipped 1 s); GIANT WALL label briefly overlaps caption at ~36 s
 - cathedral-of-brasilia: 75.1 s, QA PASS (motion 5.22, hook 5.67, clipped 1 s); stylised Peretti glass
+- museum-of-pop-culture: 72.5 s, QA PASS (motion 4.95, hook 4.38, clipped 0 s); stylised blobs, Space Needle/monorail context
