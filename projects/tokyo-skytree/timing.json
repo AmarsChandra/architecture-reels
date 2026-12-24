@@ -1,0 +1,107 @@
+{
+ "duration": 69.614,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 6.106,
+   "text": "In 2008, Tokyo starts building a new TV tower, because skyscrapers keep blocking the signals."
+  },
+  {
+   "i": 1,
+   "t0": 6.226,
+   "t1": 10.634,
+   "text": "So you start simple: a tower with wide legs, like the classic red tower downtown."
+  },
+  {
+   "i": 2,
+   "t0": 10.754,
+   "t1": 11.631,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 11.751,
+   "t1": 17.581,
+   "text": "The new tower has to reach 634 meters, but the building site is just a narrow strip of land."
+  },
+  {
+   "i": 4,
+   "t0": 17.701,
+   "t1": 22.947,
+   "text": "With wide legs like the old tower, the base would need to be 181 meters across."
+  },
+  {
+   "i": 5,
+   "t0": 23.067,
+   "t1": 26.696,
+   "text": "So the base becomes a triangle, about 68 meters on each side."
+  },
+  {
+   "i": 6,
+   "t0": 26.816,
+   "t1": 30.19,
+   "text": "And as it rises, the triangle slowly rounds off into a circle."
+  },
+  {
+   "i": 7,
+   "t0": 30.31,
+   "t1": 35.237,
+   "text": "But here's the catch: Tokyo gets big earthquakes, and a skinny tower this tall can sway a lot."
+  },
+  {
+   "i": 8,
+   "t0": 35.357,
+   "t1": 36.302,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 9,
+   "t0": 36.422,
+   "t1": 40.791,
+   "text": "Inside runs a separate concrete column, like the center pillar of an old pagoda."
+  },
+  {
+   "i": 10,
+   "t0": 40.911,
+   "t1": 44.811,
+   "text": "During a quake, it sways out of step with the steel tower and calms the shaking."
+  },
+  {
+   "i": 11,
+   "t0": 44.931,
+   "t1": 50.15,
+   "text": "Even the height is a pun: 6, 3, 4 can be read as Musashi, the old name of this region."
+  },
+  {
+   "i": 12,
+   "t0": 50.27,
+   "t1": 56.117,
+   "text": "The tower opens in May 2012, with decks at 350 and 450 meters."
+  },
+  {
+   "i": 13,
+   "t0": 56.237,
+   "t1": 59.641,
+   "text": "At night, its lights switch between pale blue and purple every other day."
+  },
+  {
+   "i": 14,
+   "t0": 59.761,
+   "t1": 64.744,
+   "text": "And for the grand finale, every 30 minutes a shooting star of light races across the tower."
+  },
+  {
+   "i": 15,
+   "t0": 64.864,
+   "t1": 66.916,
+   "text": "This is the Tokyo Skytree, in Japan."
+  },
+  {
+   "i": 16,
+   "t0": 67.036,
+   "t1": 68.794,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}
