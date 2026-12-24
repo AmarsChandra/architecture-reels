@@ -1,0 +1,112 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You're building a
+Dialogue: 0,0:00:00.56,0:00:01.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}City of London
+Dialogue: 0,0:00:01.22,0:00:02.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Office tower
+Dialogue: 0,0:00:02.30,0:00:02.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And your client
+Dialogue: 0,0:00:02.94,0:00:03.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wants every floor
+Dialogue: 0,0:00:03.90,0:00:04.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Earning top rent
+Dialogue: 0,0:00:04.92,0:00:05.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.32,0:00:05.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:05.70,0:00:06.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a straight
+Dialogue: 0,0:00:06.36,0:00:07.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glass box
+Dialogue: 0,0:00:07.54,0:00:08.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:08.32,0:00:08.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In London
+Dialogue: 0,0:00:08.94,0:00:09.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Higher floors earn
+Dialogue: 0,0:00:09.72,0:00:10.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Higher rent
+Dialogue: 0,0:00:10.66,0:00:11.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But your box
+Dialogue: 0,0:00:11.32,0:00:12.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Puts just as
+Dialogue: 0,0:00:12.06,0:00:12.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Much space down
+Dialogue: 0,0:00:12.90,0:00:13.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Low
+Dialogue: 0,0:00:13.44,0:00:13.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you flip
+Dialogue: 0,0:00:13.86,0:00:14.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The logic
+Dialogue: 0,0:00:14.46,0:00:15.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And make the
+Dialogue: 0,0:00:15.22,0:00:16.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tower get fatter
+Dialogue: 0,0:00:16.00,0:00:16.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}As it climbs
+Dialogue: 0,0:00:16.92,0:00:17.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The top floors
+Dialogue: 0,0:00:17.62,0:00:18.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}End up about
+Dialogue: 0,0:00:18.24,0:00:19.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Twice the size
+Dialogue: 0,0:00:19.32,0:00:19.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the bottom
+Dialogue: 0,0:00:19.86,0:00:20.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ones
+Dialogue: 0,0:00:20.54,0:00:21.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:21.36,0:00:21.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your site is
+Dialogue: 0,0:00:21.92,0:00:22.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Outside the City's
+Dialogue: 0,0:00:22.86,0:00:23.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tower cluster
+Dialogue: 0,0:00:23.70,0:00:24.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So planners want
+Dialogue: 0,0:00:24.60,0:00:25.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Something back
+Dialogue: 0,0:00:25.32,0:00:26.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:26.12,0:00:26.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You crown it
+Dialogue: 0,0:00:26.66,0:00:27.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a free
+Dialogue: 0,0:00:27.14,0:00:28.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Public garden on
+Dialogue: 0,0:00:28.10,0:00:28.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The top three
+Dialogue: 0,0:00:28.70,0:00:29.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Floors
+Dialogue: 0,0:00:29.14,0:00:30.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And 10 million
+Dialogue: 0,0:00:30.18,0:00:31.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Visitors ride up
+Dialogue: 0,0:00:31.46,0:00:32.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:32.32,0:00:32.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your curved south
+Dialogue: 0,0:00:32.88,0:00:33.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Face works like
+Dialogue: 0,0:00:33.82,0:00:34.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant magnifying
+Dialogue: 0,0:00:34.98,0:00:35.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glass
+Dialogue: 0,0:00:35.68,0:00:36.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On sunny days
+Dialogue: 0,0:00:36.52,0:00:37.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It focuses a
+Dialogue: 0,0:00:37.18,0:00:37.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Beam onto the
+Dialogue: 0,0:00:37.82,0:00:38.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Street that hits
+Dialogue: 0,0:00:38.62,0:00:39.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}91 degrees
+Dialogue: 0,0:00:39.98,0:00:40.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It melts parts
+Dialogue: 0,0:00:40.60,0:00:41.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of a parked
+Dialogue: 0,0:00:41.12,0:00:42.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Jaguar
+Dialogue: 0,0:00:42.22,0:00:42.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the developers
+Dialogue: 0,0:00:42.76,0:00:44.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pay a 946
+Dialogue: 0,0:00:44.60,0:00:45.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pound repair bill
+Dialogue: 0,0:00:45.78,0:00:46.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:00:46.28,0:00:47.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sunbathes in the
+Dialogue: 0,0:00:47.16,0:00:47.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Beam
+Dialogue: 0,0:00:47.72,0:00:48.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And leaves with
+Dialogue: 0,0:00:48.38,0:00:49.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A smoking tail
+Dialogue: 0,0:00:49.12,0:00:49.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you bolt
+Dialogue: 0,0:00:49.66,0:00:50.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On a sunshade
+Dialogue: 0,0:00:50.42,0:00:51.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of horizontal aluminium
+Dialogue: 0,0:00:51.68,0:00:52.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fins for under
+Dialogue: 0,0:00:52.90,0:00:54.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}10 million pounds
+Dialogue: 0,0:00:54.12,0:00:54.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But that fat
+Dialogue: 0,0:00:54.68,0:00:55.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top also shoves
+Dialogue: 0,0:00:55.82,0:00:56.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wind straight down
+Dialogue: 0,0:00:56.84,0:00:57.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Onto the pavement
+Dialogue: 0,0:00:57.48,0:00:57.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the City
+Dialogue: 0,0:00:57.98,0:00:58.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now makes new
+Dialogue: 0,0:00:58.78,0:00:59.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Towers prove their
+Dialogue: 0,0:00:59.62,0:01:00.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wind is safe
+Dialogue: 0,0:01:00.38,0:01:01.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Before they're built
+Dialogue: 0,0:01:01.52,0:01:01.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:01:01.90,0:01:02.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:01:02.48,0:01:03.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Under the glass
+Dialogue: 0,0:01:03.28,0:01:03.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You plant terraced
+Dialogue: 0,0:01:03.94,0:01:04.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gardens and a
+Dialogue: 0,0:01:04.58,0:01:04.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bar
+Dialogue: 0,0:01:04.84,0:01:05.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With London at
+Dialogue: 0,0:01:05.86,0:01:06.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your feet
+Dialogue: 0,0:01:06.36,0:01:06.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:06.78,0:01:07.61,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:07.66,0:01:08.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You stop at
+Dialogue: 0,0:01:08.18,0:01:09.91,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}160 meters
+Dialogue: 0,0:01:09.98,0:01:10.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And London names
+Dialogue: 0,0:01:10.70,0:01:11.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It after a
+Dialogue: 0,0:01:11.36,0:01:12.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walkie talkie
+Dialogue: 0,0:01:12.14,0:01:12.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:12.48,0:01:13.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:13.10,0:01:13.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:13.74,0:01:14.57,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Walkie
+Dialogue: 0,0:01:14.57,0:01:15.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Talkie in London
+Dialogue: 0,0:01:15.54,0:01:15.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:15.68,0:01:16.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:16.42,0:01:17.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

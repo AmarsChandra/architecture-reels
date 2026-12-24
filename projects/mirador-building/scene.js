@@ -175,6 +175,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   railF.castShadow = railB.castShadow = false;
   for (const [x, z] of [[-6.5, -6], [6.5, -6], [-6.5, 6], [6.5, 5.5]]) kit.tree(plaza, [x, HY0 + 0.4, z], 1.15);
   for (const x of [-5, 5]) kit.box(plaza, [2.4, 0.5, 0.7], 0x9a7b58, [x, HY0 + 0.4, -1.5]);
+  { const rt = rng(39), tA = [], tB = [];
+    for (let n = 0; n < 420; n++) { const x = (rt() - 0.5) * 17, z = (rt() - 0.5) * 17; if (Math.abs(x) < 2.6) continue; (n % 2 ? tA : tB).push({ s: [0.25 + rt() * 0.3, 0.2 + rt() * 0.35, 0.25 + rt() * 0.3], p: [x, HY0 + 0.45, z] }); }
+    mesh(plaza, mergeBoxes(tA), kit.mat(0x5f9e47), false); mesh(plaza, mergeBoxes(tB), kit.mat(0xa6d67c), false);
+    const fl = []; for (let z = -8; z <= 8; z += 1.2) for (const x of [-1.6, 0, 1.6]) fl.push({ s: [1.0, 0.06, 0.5], p: [x + (z % 2.4 ? 0.3 : -0.3), HY0 + 0.43, z] });
+    mesh(plaza, mergeBoxes(fl), kit.mat(0xcdbd98), false); }
   const strollers = [];
   for (let n = 0; n < 5; n++) strollers.push({ p: kit.person(plaza, [0, 0, 0]), r: 3 + (n % 3) * 1.6, a0: n * 1.3, v: (n % 2 ? 1 : -1) * 0.35 });
   on(t => strollers.forEach((o, n) => { const a = o.a0 + o.v * t; o.p.position.set(Math.cos(a) * o.r * 1.4, HY0 + 0.4 + Math.abs(Math.sin(t * 7 + n)) * 0.08, Math.sin(a) * o.r); }));
@@ -289,7 +294,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     pivot.visible = t >= T0(1) && t < T0(9);
     const rise = prog(t, T0(1) + 0.3, 1.8, ease.out);
     const stand = prog(t, T0(5) + 0.25, 2.0, ease.in);
-    const shud = t >= T0(4) && t < T0(5) + 0.25 ? Math.sin(t * 40) * 0.012 : 0;
+    const shud = t >= T0(4) && t < T0(5) + 0.25 ? Math.sin(t * 40) * 0.03 : 0;
     pivot.rotation.x = Math.PI / 2 * (1 - stand) + shud;
     pivot.position.y = lerp(-BD - 1, 0, rise);
     const upright = stand >= 0.999;
@@ -325,6 +330,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const dx = b.c.x * 0.28, dy = (b.c.y - 31) * 0.22, dz = [5, -3, 3, -5, 4, -2, 2, -4, 6][n];
       b.g.position.set(b.home.x + dx * apart, dy * apart, b.home.z + dz * apart);
       b.g.rotation.y = Math.sin(n * 1.7) * 0.12 * apart;
+      if (t >= T0(9) && t < T0(10) + 0.2) b.g.position.y += Math.abs(Math.sin(t * 14 + n)) * 0.9;
     });
     const t9 = at(/^nine/, T0(10), T0(10) + 1.2);
     vis(lbl9, t, t9, T0(11)); if (lbl9.visible) pop(lbl9, t, t9);
@@ -370,7 +376,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       else { const u = Math.min(1, (t - tHit) / 1.2); bp = G.clone().lerp(new THREE.Vector3(-3, HY0 + 0.68, 6), u); bp.y += Math.abs(Math.sin(u * Math.PI * 2)) * 0.9; }
       ball.position.copy(bp); ball.rotation.x = t * 9;
       kids[0].position.x = -4.5 + Math.sin(t * 3) * 0.2; kids[1].position.x = 4.5 + Math.sin(t * 3 + 1) * 0.2;
-      kids[2].position.x = 0.5 + Math.sin(t * 4) * 0.8;
+      kids[2].position.x = 0.5 + Math.sin(t * 4) * 2.2; kids[2].position.z = -5.5 + Math.cos(t * 3) * 1.2;
     }
     // Gus: gag (S16) and the final perch (S19)
     let gusOn = false;
@@ -420,18 +426,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = new Director(camera);
   dir.add({ t0: 0, from: { pos: [-190, 4.5, 85.5], look: [-150, 5, 70] }, to: { pos: [-58, 6, 86], look: [-5, 10, 40] }, ease: ease.linear, push: 0, drift: 0.12 })
     .add({ t0: T0(1), orbit: { center: [0, 0, 40], radius: 125, radius2: 72, height: 62, height2: 34, a0: 0.95, a1: 0.25, lookY: 6 }, push: 0 })
-    .add({ t0: T0(3), from: { pos: [5, 52, 66], look: [0, 0, 54] }, to: { pos: [3.5, 9, 59.2], look: [-2, 1.6, 52.5] }, ease: ease.out, push: 0, drift: 0.15 })
-    .add({ t0: T0(4), from: { pos: [64, 26, 100], look: [0, 12, 40] }, to: { pos: [72, 48, 66], look: [0, 32, 4] }, push: 0.04, drift: 0.25 })
+    .add({ t0: T0(3), from: { pos: [5, 52, 66], look: [0, 0, 54] }, to: { pos: [3.5, 9, 59.2], look: [-2, 1.6, 52.5] }, ease: ease.linear, push: 0, drift: 0.3 })
+    .add({ t0: T0(4), from: { pos: [34, 10, 98], look: [0, 8, 48] }, to: { pos: [74, 50, 64], look: [0, 32, 4] }, ease: ease.linear, push: 0.04, drift: 0.3 })
     .add({ t0: T0(6), from: { pos: [-66, 18, 80], look: [-6, 28, 0] }, to: { pos: [-30, 40, 44], look: [0, 42, 0] }, push: 0.05, drift: 0.2 })
     .add({ t0: T0(7), from: { pos: [1, 44.5, 34], look: [0, 43, -60] }, to: { pos: [0, 42.6, -11], look: [0, 75, -600] }, ease: ease.linear, push: 0, drift: 0 })
     .add({ t0: T0(8), from: { pos: [-34, 34, 70], look: [0, 28, 9] }, to: { pos: [2, 2.7, 39], look: [0, 3.2, 24] }, ease: ease.out, push: 0, drift: 0.12 })
-    .add({ t0: T0(9), orbit: { center: [0, 0, 0], radius: 118, radius2: 92, height: 26, height2: 46, a0: -0.55, a1: 0.45, lookY: 32 }, push: 0 })
+    .add({ t0: T0(9), orbit: { center: [0, 0, 0], radius: 64, radius2: 94, height: 14, height2: 46, a0: -1.1, a1: 0.45, lookY: 30 }, ease: ease.linear, push: 0 })
     .add({ t0: T0(11), from: { pos: [34, 10, 62], look: [0, 18, 0] }, to: { pos: [-26, 52, 58], look: [0, 46, 0] }, push: 0, drift: 0.12 })
     .add({ t0: T0(12), from: { pos: [18, 1.6, 32], look: [6, 3, 16] }, to: { pos: [14, 1.9, 28], look: [4, 8, 11] }, push: 0, drift: 0.25 })
     .add({ t0: T0(13), from: { pos: [34, 6, 46], look: [0, 14, 9] }, to: { pos: [20, 38, 36], look: [0, 40, 9] }, push: 0.05, drift: 0.2 })
     .add({ t0: T0(14), from: { pos: [1.5, 4, 22], look: [0, 12, 9] }, to: { pos: [2, 30, 19], look: [0, 42, 9] }, ease: ease.linear, push: 0, drift: 0.15 })
     .add({ t0: T0(15), from: { pos: [SX + 17, 5, SZ + 15], look: [SX, 9, SZ] }, to: { pos: [SX - 9, 24, SZ + 15], look: [SX, 17, SZ] }, push: 0, drift: 0.3 })
-    .add({ t0: T0(16), from: { pos: [6, 44.5, 19], look: [0, HY0 + 1.2, 0] }, to: { pos: [2.6, 41.5, 7.6], look: [0.4, HY0 + 0.9, 0] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(16), from: { pos: [12, 47, 22], look: [0, HY0 + 1.2, 0] }, to: { pos: [2.6, 41.5, 7.6], look: [0.4, HY0 + 0.9, 0] }, ease: ease.linear, push: 0, drift: 0.55 })
     .add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 150, radius2: 112, height: 36, height2: 62, a0: 0.75, a1: -0.25, lookY: 46 }, push: 0 })
     .add({ t0: T0(18), from: { pos: [-150, 26, 175], look: [0, 40, 0] }, to: { pos: [-62, 44, 98], look: [0, 50, 0] }, ease: ease.inOut, push: 0, drift: 0.25 })
     .add({ t0: T0(19), from: { pos: [24, 72, 36], look: [8, 64, 8] }, to: { pos: [14, 67, 18], look: [8, 64, 8] }, push: 0, drift: 0.35 });

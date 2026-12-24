@@ -1,0 +1,23 @@
+{
+ "building": "20 Fenchurch Street (the Walkie-Talkie)",
+ "city": "London",
+ "architect": "Rafael Viñoly Architects (developers Land Securities and Canary Wharf Group)",
+ "year": 2014,
+ "facts": [
+  {"claim": "Office tower in the City of London designed by Rafael Viñoly; nicknamed the 'Walkie-Talkie' for its shape", "source": "https://www.cityoflondon.gov.uk/things-to-do/architecture/modern-architecture/20-fenchurch-street"},
+  {"claim": "Roof height about 160 m (525 ft)", "source": "https://www.skyscrapercenter.com/building/20-fenchurch-street/3350"},
+  {"claim": "Top-heavy shape: the floor plates are enlarged towards the top, adding floor area to the valuable upper storeys where rents are higher", "source": "https://www.vinoly.com/wp-content/uploads/2016/04/2016_0601_RVA_20Fenchurch_FINALv2_UPDATED.pdf"},
+  {"claim": "Floor plates range from about 14,000 to 28,000 sq ft, the larger plates on the higher floors (e.g. a 32nd-floor space of 28,911 sq ft)", "source": "https://search.savills.com/property-detail/gb0029l98296"},
+  {"claim": "Derived: 28,000 / 14,000 sq ft = top floors about twice the size of the smallest floors (spoken as 'about twice the size')", "source": "derived from the 14,000-28,000 sq ft floor-plate range above", "derived": true},
+  {"claim": "The tower was allowed outside the City's central cluster of tall buildings because it promised a free public garden at the top", "source": "https://www.building.co.uk/news/walkie-talkie-skygarden-opens-to-public/5073073.article"},
+  {"claim": "The Sky Garden occupies the top three floors (35-37) under a glass dome; opened January 2015; free to visit with booking", "source": "https://www.dezeen.com/?p=626553"},
+  {"claim": "The Sky Garden has had more than 10 million visitors (10,000,000)", "source": "https://www.ianvisits.co.uk/articles/the-sky-garden-tops-10-million-visitors-61923/"},
+  {"claim": "In 2013 the concave curvature of the south elevation focused reflected sunlight onto the street below (Eastcheap)", "source": "https://www.architecturalrecord.com/articles/3265-the-walkie-scorchie-cools-off"},
+  {"claim": "Spot temperatures at street level of about 91 °C (91.3 °C) were measured in the reflected beam on Eastcheap", "source": "https://vitruvius.com.br/revistas/read/drops/14.072/4861/en"},
+  {"claim": "The beam melted parts of a parked Jaguar XJ (panels and wing mirror); the developers paid for the £946 repair", "source": "https://www.cityam.com/exclusive-walkie-scorchie-melted-my-jag/"},
+  {"claim": "Fix: in 2014 a permanent sunshade of horizontal aluminium fins was approved to absorb and diffuse sunlight, costing less than £10m (10,000,000 pounds)", "source": "https://www.enr.com/articles/524-spending-millions-to-fix-walkie-talkie-glaring-error"},
+  {"claim": "After completion, businesses and residents complained of strong downdraughts at street level around the tower; reports said gusts could push people into the road and knock over signs", "source": "https://www.dezeen.com/2015/07/23/walkie-talkie-skyscraper-rafael-vinoly-blamed-powerful-downdraught-london/"},
+  {"claim": "Response: the City of London now demands independent verification of developers' wind assessments and wind testing at the earliest design stage (2019 guidance)", "source": "https://www.building.co.uk/news/walkie-talkie-wind-complaints-prompt-city-clampdown/5076359.article"},
+  {"claim": "The building won the Carbuncle Cup for the UK's worst new building in 2015", "source": "https://www.npr.org/sections/thetwo-way/2015/09/02/436953192/-walkie-talkie-tower-roasts-competition-for-uk-s-worst-building"}
+ ]
+}

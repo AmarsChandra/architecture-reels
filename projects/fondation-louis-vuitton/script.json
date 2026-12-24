@@ -1,0 +1,90 @@
+{
+ "slug": "fondation-louis-vuitton",
+ "title": "How the Fondation Louis Vuitton was designed",
+ "sentences": [
+  {
+   "text": "Your plot sits in a Paris park, and any solid building there can only be two storeys tall.",
+   "visual": "fast low dolly through the park trees past joggers and a kid's train toward an old low bowling alley, label 2 FLOORS MAX"
+  },
+  {
+   "text": "So you start simple, with a low white box in the trees.",
+   "visual": "bowling alley sinks, plain white box slides up in its footprint"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the dull box, Gus lands on its roof"
+  },
+  {
+   "text": "You need eleven galleries and a three hundred and fifty seat theatre, and they don't fit.",
+   "visual": "x-ray box: gallery rooms and theatre seats pop in and overflow, labels 11 and 350"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "height gauge: solid stops at 2 floors, glass zone above glows"
+  },
+  {
+   "text": "The rule only limits solid building, so anything higher just has to be glass.",
+   "visual": "gauge label SOLID vs GLASS, glass zone tints blue"
+  },
+  {
+   "text": "You break the box into white blocks called icebergs, and stack them like ice.",
+   "visual": "box splits into white blocks that tumble and stack into the iceberg cluster"
+  },
+  {
+   "text": "Then you wrap them in twelve giant glass sails, like a ship gliding through the garden.",
+   "visual": "twelve curved glass sails swing up around the icebergs, counter 12"
+  },
+  {
+   "text": "Trouble is, every sail curves differently, so you need three thousand five hundred and eighty four glass panels, all different.",
+   "visual": "close on a sail, panels flash one by one, counter 3,584"
+  },
+  {
+   "text": "Bending each one in its own steel mould would cost a fortune and leave the glass weak.",
+   "visual": "row of steel moulds with price tags, a panel cracks"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on an oven door opening"
+  },
+  {
+   "text": "You build a new oven that rolls hot glass into a curve and blasts it with air to toughen it.",
+   "visual": "glowing glass sheet rolls along rollers, bends into a curve, air jets"
+  },
+  {
+   "text": "Then software finds the closest curve the oven can make for every panel.",
+   "visual": "wireframe cylinders snap to each sail panel"
+  },
+  {
+   "text": "But glass in the sun turns the galleries into an oven too.",
+   "visual": "sun beams hit the sails, people inside fan themselves, thermometer"
+  },
+  {
+   "text": "So you print tiny white dots on the glass, and the sails turn soft and misty.",
+   "visual": "white dot pattern sweeps across the sails, beams soften"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly close past the iceberg walls"
+  },
+  {
+   "text": "You clad the icebergs in nineteen thousand white concrete panels, and hold the sails up on steel and timber tripods.",
+   "visual": "white panels tile onto the icebergs with counter 19,000, timber and steel tripods grow under the sails"
+  },
+  {
+   "text": "Gus the pigeon spots his reflection in a sail, and spends all afternoon losing the argument.",
+   "visual": "Gus faces a mirror Gus in the glass, angry bubbles"
+  },
+  {
+   "text": "For the grand finale, you float it all on a brand new water garden, and after fifty five years, it goes to the city of Paris.",
+   "visual": "water floods the basin and cascades down steps, label 55 YEARS"
+  },
+  {
+   "text": "And that, my friend, is how you design the Fondation Louis Vuitton in Paris.",
+   "visual": "golden-hour hero orbit over the water, sails glowing, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on top of a sail, camera keeps moving"
+  }
+ ]
+}

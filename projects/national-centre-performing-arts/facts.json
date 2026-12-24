@@ -1,0 +1,61 @@
+{
+ "building": "National Centre for the Performing Arts (\"The Egg\")",
+ "city": "Beijing",
+ "architect": "Paul Andreu (ADPi)",
+ "year": 2007,
+ "facts": [
+  {
+   "claim": "Sits just west of Tiananmen Square beside the Great Hall of the People; Beijing planning rules meant it could not be taller than the Great Hall (about 46 m), so functions were pushed underground",
+   "source": "https://en.wikipedia.org/wiki/National_Centre_for_the_Performing_Arts_(China)"
+  },
+  {
+   "claim": "Three main halls (opera hall, music/concert hall, theatre) under one roof",
+   "source": "https://en.wikipedia.org/wiki/National_Centre_for_the_Performing_Arts_(China)"
+  },
+  {
+   "claim": "About 60% of the building area is underground; it extends about ten storeys below ground, deepest point under the opera stage",
+   "source": "https://en.wikipedia.org/wiki/National_Centre_for_the_Performing_Arts_(China)"
+  },
+  {
+   "claim": "Water table about 18.5 m below grade, so the contractor had to build a diaphragm wall",
+   "source": "https://www.enr.com/articles/29770-beijing-146-s-national-grand-theatretransforms-the-cityscape"
+  },
+  {
+   "claim": "Concrete cut-off wall poured from the groundwater level down to a clay layer about 60 m underground, instead of continuous dewatering that would cause settlement",
+   "source": "https://en.wikipedia.org/wiki/National_Centre_for_the_Performing_Arts_(China)"
+  },
+  {
+   "claim": "Ellipsoid shell measures 212 m by 144 m and about 46.7 m high (tallest theatre and opera dome)",
+   "source": "https://www.guinnessworldrecords.com/world-records/404490-tallest-theatre-and-opera-dome"
+  },
+  {
+   "claim": "The steel dome has no interior columns supporting it",
+   "source": "https://www.lfspaceframe.com/news/there-are-no-column-supports-in-the-steel-frame-structure-of-the-national-theater-how-did-that-happen"
+  },
+  {
+   "claim": "Shell clad in more than 18,000 titanium plates plus more than 1,000 sheets of ultra-white glass",
+   "source": "https://en.wikipedia.org/wiki/National_Centre_for_the_Performing_Arts_(China)"
+  },
+  {
+   "claim": "A glass band splits the titanium shell north-south, widening from top to bottom",
+   "source": "https://arquitecturaviva.com/works/gran-teatro-nacional-pekin-"
+  },
+  {
+   "claim": "Building surrounded by an artificial lake; all entrances and channels are below the water surface",
+   "source": "https://english.visitbeijing.com.cn/article/47OOqMUkdz5"
+  },
+  {
+   "claim": "Visitors enter the halls through an 80 m long underwater passage",
+   "source": "https://toto.com.cn/en/company/case/public/list/guojiadajuyuan.html"
+  },
+  {
+   "claim": "Lake (about 35,000 m2 landscape pool) does not freeze in winter: a ground-source heat pump / groundwater circulation system keeps it above zero",
+   "source": "https://www.cecep.cn/encecep/bus/ments/nser/ean/2023/6/I1113838678829957120.html"
+  },
+  {
+   "claim": "Derived comparison: 212 m shell length / ~105 m football pitch = about two football pitches",
+   "source": "derived from the 212 m shell length (Guinness) and a standard 105 m FIFA pitch length",
+   "derived": true
+  }
+ ]
+}

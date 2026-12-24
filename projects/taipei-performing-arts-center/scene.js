@@ -136,6 +136,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cubeBox = kit.box(cube, [2 * CH, CHT, 2 * CH], 0, [0, 0, 0], { material: cubeMat, center: true });
   const roof = kit.box(cube, [2 * CH + 0.6, 0.8, 2 * CH + 0.6], 0, [0, CHT / 2, 0], { material: kit.mat(0xb9c1c8), center: true });
 
+  const pl = [];
+  for (let f = 0; f < 4; f++) {
+    const ang = f * Math.PI / 2, nx = Math.sin(ang), nz = Math.cos(ang), tx = Math.cos(ang), tz = -Math.sin(ang);
+    for (let q = -CH + 3.5; q < CH; q += 3.5) pl.push({ p: [nx * (CH + 0.1) + tx * q, 0, nz * (CH + 0.1) + tz * q], s: [0.3, CHT, 0.3], r: ang });
+    for (let y = -CHT / 2 + 3.5; y < CHT / 2; y += 3.5) pl.push({ p: [nx * (CH + 0.1), y, nz * (CH + 0.1)], s: [2 * CH, 0.3, 0.3], r: ang });
+    for (let q = -CH + 7; q < CH; q += 7) for (let y = -CHT / 2 + 5; y < CHT / 2; y += 7) pl.push({ p: [nx * (CH + 0.15) + tx * q, y, nz * (CH + 0.15) + tz * q], s: [3.6, 1.6, 0.3], r: ang });
+  }
+  const cubeLines = instBoxes(cube, kit.mat(0x8f9aa4, { unique: true }), pl, false);
   // three theaters: final docked positions (local) and naive positions
   const TH = [
     { name: 'grand', size: [30, 26, 34], fin: V3(CH + 15, 21, 0), naive: V3(-46, 13, 26), mat: grandMat },
@@ -411,7 +419,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     skinMat.emissiveIntensity = 0.05 + 1.5 * night * skinK + 0.35 * gk;
 
     // ---- inside: loop + visitors + portals (S15); super theater (S17) ----
-    inner.visible = cut15 > 0 || cut17 > 0; roof.visible = !inner.visible;
+    inner.visible = cut15 > 0 || cut17 > 0; roof.visible = !inner.visible; cubeLines.visible = cubeMat.opacity > 0.9;
     const lk = prog(t, T0(15) + 0.2, 2.2, ease.out);
     loopSegs.forEach((m, n) => { m.visible = cut15 > 0 && lk * loopSegs.length > n; });
     visitors.forEach((v, n) => { const d = v.d0 + v.v * (t - T0(15)) * 2.2; const pp = alongPath(loopPts, ((d % LOOPL) + LOOPL) % LOOPL); v.p.position.set(pp.x + v.off * 0.3, pp.y + 0.2 + Math.abs(Math.sin(t * 7 + n)) * 0.08, pp.z + v.off * 0.3); v.p.visible = cut15 > 0 && t > T0(15) + 0.6 + n * 0.03; });
@@ -492,20 +500,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const LY = LIFT;
   dir.add({ t0: 0, from: { pos: [1.5, 3.4, 168], look: [0, 3.6, 120] }, to: { pos: [0, 6, 66], look: [0, 9, 0] }, ease: ease.linear, push: 0, drift: 0 })                         // S0 hook: down the market lane to the empty plot
     .add({ t0: T0(1), from: { pos: [96, 46, 118], look: [0, 12, 10] }, to: { pos: [64, 26, 96], look: [0, 14, 10] }, push: 0.05, drift: 0.25 })                                      // S1 three theaters slam down
-    .add({ t0: T0(2) - 0.3, from: { pos: [24, 50, 30], look: [0, 41, 2] }, to: { pos: [7, 43.5, 10], look: [0, 41, 2] }, push: 0, drift: 0.3 })                                     // S2 Gus on the fly tower
-    .add({ t0: T0(3), from: { pos: [-70, 72, -118], look: [0, 6, -4] }, to: { pos: [-30, 50, -100], look: [4, 8, -8] }, push: 0.04, drift: 0.2 })                                 // S3 docks + trucks
-    .add({ t0: T0(4), orbit: { center: [0, 0, 5], radius: 125, radius2: 92, height: 48, height2: 52, a0: 0.55, a1: -0.55, lookY: 20 }, push: 0 })                                  // S4-S5 merge into the cube
-    .add({ t0: T0(6), from: { pos: [48, 30, 122], look: [0, 22, 5] }, to: { pos: [26, 26, 96], look: [0, 22, 5] }, push: 0.03, drift: 0.25 })                                        // S6 seats
+    .add({ t0: T0(2) - 0.3, orbit: { center: [0, 40, 2], radius: 16, radius2: 7, height: 9, height2: 3, a0: 1.6, a1: 0.1, lookY: 1.2 }, push: 0 })                                     // S2 Gus on the fly tower
+    .add({ t0: T0(3), orbit: { center: [0, 0, -8], radius: 92, radius2: 66, height: 46, height2: 30, a0: Math.PI + 1.0, a1: Math.PI - 0.55, lookY: 10 }, push: 0 })                                 // S3 docks + trucks
+    .add({ t0: T0(4), orbit: { center: [0, 0, 5], radius: 105, radius2: 78, height: 44, height2: 50, a0: 0.95, a1: -0.95, lookY: 20 }, push: 0 })                                  // S4-S5 merge into the cube
+    .add({ t0: T0(6), orbit: { center: [0, 0, 5], radius: 92, radius2: 72, height: 30, height2: 24, a0: -0.35, a1: 0.55, lookY: 22 }, push: 0 })                                        // S6 seats
     .add({ t0: T0(7), from: { pos: [44, 4, 74], look: [0, 5, 22] }, to: { pos: [16, 3.2, 52], look: [-14, 6, 18] }, push: 0, drift: 0.2 })                                         // S7 crowd floods in
     .add({ t0: T0(8), from: { pos: [92, 7, 88], look: [0, 14, 0] }, to: { pos: [62, 3.5, 58], look: [0, 16, 0] }, push: 0.03, drift: 0.25 })                                          // S8-S9 lift
-    .add({ t0: T0(10), from: { pos: [12, 8, 86], look: [0, 30, 30] }, to: { pos: [38, 50, 82], look: [0, LY + 24, 30] }, push: 0, drift: 0.2 })                                      // S10-S11 fly up, the ball
+    .add({ t0: T0(10), from: { pos: [10, 2.6, 46], look: [0, 12, 0] }, to: { pos: [40, 50, 84], look: [0, LY + 24, 30] }, push: 0, drift: 0.25 })                                      // S10-S11 fly up, the ball
     .add({ t0: T0(12), from: { pos: [-70, 10, 90], look: [0, 26, 22] }, to: { pos: [-46, 20, 74], look: [0, 30, 22] }, push: 0.04, drift: 0.2 })                                      // S12 shake
     .add({ t0: T0(13), orbit: { center: [0, 0, 8], radius: 98, radius2: 76, height: 40, height2: 58, a0: -0.75, a1: 0.25, lookY: 34 }, push: 0 })                                   // S13 x-ray bracing
     .add({ t0: T0(14), from: { pos: [-40, 6, -60], look: [-8, 40, -12] }, to: { pos: [-20, 30, -62], look: [0, 44, -10] }, push: 0, drift: 0.25 });                                     // S14 glass + night
   dir.add({ t0: T0(15), orbit: { center: [0, LY, 0], radius: 64, radius2: 46, height: 40, height2: 24, a0: 2.75, a1: 3.85, lookY: 20 }, push: 0 });                       // S15 cutaway: the loop
-  dir.add({ t0: T0(16), from: { pos: [SET.x + 3, 13, 26], look: [SET.x, 7, -22] }, to: { pos: [SET.x + 5, 5.5, -1], look: [SET.x, 3, -20] }, push: 0, drift: 0.2 })              // S16 Gus on stage
+  dir.add({ t0: T0(16), from: { pos: [SET.x + 3, 12.5, 25], look: [SET.x, 7, -22] }, to: { pos: [SET.x + 6, 5.5, -2], look: [SET.x, 3, -20] }, push: 0, drift: 0.45 })              // S16 Gus on stage
     .add({ t0: T0(17), orbit: { center: [0, 0, -4], radius: 84, radius2: 62, height: 70, height2: 52, a0: 2.55, a1: 3.45, lookY: 20 }, push: 0 })                                  // S17 super theater
-    .add({ t0: T0(18), from: { pos: [30, 5, 104], look: [0, 34, 10] }, to: { pos: [9, LY + SPH.c.y + SPH.r + 4.5, SPH.c.z + 10], look: [0, LY + SPH.c.y + SPH.r + 0.6, SPH.c.z] }, ease: ease.inOut, push: 0, drift: 0.35 }); // S18-S19 golden reveal -> Gus
+    .add({ t0: T0(18), from: { pos: [30, 5, 104], look: [0, 34, 10] }, to: { pos: [9, LY + SPH.c.y + SPH.r + 4.5, SPH.c.z + 10], look: [0, LY + SPH.c.y + SPH.r + 0.6, SPH.c.z] }, push: 0, drift: 0.35 }); // S18-S19 golden reveal -> Gus
 
   // ---------------- screen-pinned overlays ----------------
   const pins = [
@@ -517,7 +525,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     [bBravo, -0.8, 0.42, 0.085], [bEncore, -0.1, 0.0, 0.085],
     [lblSuper, 0, 0.74, 0.09],
     [title1, 0, 0.78, 0.075], [title2, 0, 0.48, 0.075], [sub, 0, 0.18, 0.05],
-    [bNext, 0.05, -0.15, 0.08],
+    [bNext, 0.2, 0.1, 0.07],
   ];
   on(makePinner(THREE, camera, dir, pins));
 

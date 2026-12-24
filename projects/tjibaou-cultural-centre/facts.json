@@ -1,0 +1,69 @@
+{
+ "building": "Jean-Marie Tjibaou Cultural Centre",
+ "city": "Nouméa, New Caledonia",
+ "architect": "Renzo Piano Building Workshop",
+ "year": 1998,
+ "facts": [
+  {
+   "claim": "Sits on the narrow Tina Peninsula, about 8 ha, between a lagoon and the Pacific Ocean, along a ridge",
+   "source": "https://www.fondazionerenzopiano.org/en/project/centre-culturel-jean-marie-tjibaou/"
+  },
+  {
+   "claim": "Renzo Piano won the design competition in 1991; built 1993-1998; inaugurated 4 May 1998",
+   "source": "https://en.wikipedia.org/wiki/Jean-Marie_Tjibaou_Cultural_Centre"
+  },
+  {
+   "claim": "10 'cases' patterned on the traditional Kanak great hut (grande case, the chief's hut), grouped in 3 villages",
+   "source": "https://recollections.nma.gov.au/issues/vol_1_no_1/papers/contested_sites"
+  },
+  {
+   "claim": "The cases range from 20 to 28 metres in height",
+   "source": "https://www.rpbw.com/project/jean-marie-tjibaou-cultural-center"
+  },
+  {
+   "claim": "Cases are linked by a curved spine / footpath about 250 m long on the ridge, echoing the central-axis layout of Kanak settlements",
+   "source": "https://www.archdaily.com/600641/ad-classics-centre-culturel-jean-marie-tjibaou-renzo-piano"
+  },
+  {
+   "claim": "Anthropologist Alban Bensa worked closely with Renzo Piano throughout the project",
+   "source": "https://press.anu.edu.au/downloads/press/p12791/pdf/8_Murphy.pdf"
+  },
+  {
+   "claim": "Subtropical sun and heat shaped the design; a passive ventilation system avoids mechanical air conditioning",
+   "source": "https://www.rpbw.com/project/jean-marie-tjibaou-cultural-center"
+  },
+  {
+   "claim": "Double skin: curved outer ribs/slats direct air currents; the inner skin has louvres at the base and below the roof so air flows up between the layers",
+   "source": "https://arch2o.com/jean-marie-tjibaou-cultural-center-renzo-piano-building-workshop/"
+  },
+  {
+   "claim": "Louvres open in light winds for fresh air and close when wind speeds pick up",
+   "source": "https://www.archdaily.com/600641/ad-classics-centre-culturel-jean-marie-tjibaou-renzo-piano"
+  },
+  {
+   "claim": "Ventilation tested on scale models in a wind tunnel and with computer models from slight breezes to cyclone-strength winds; built to be stable in violent winds",
+   "source": "https://www.fondazionerenzopiano.org/media/project_document_en/5aec2a9e4da47757685879.pdf"
+  },
+  {
+   "claim": "Ribs are laminated iroko, chosen for durability and termite resistance; Piano expected them to weather to the pale silvery grey of local palm trunks",
+   "source": "https://www.archdaily.com/600641/ad-classics-centre-culturel-jean-marie-tjibaou-renzo-piano"
+  },
+  {
+   "claim": "Iroko ribs are linked by horizontal stainless steel tubes and diagonal stainless steel rod ties",
+   "source": "https://www.archdaily.com/600641/ad-classics-centre-culturel-jean-marie-tjibaou-renzo-piano"
+  },
+  {
+   "claim": "Wind through the slats of the open outer carapace gives the huts a voice; the building 'sings with the wind'",
+   "source": "https://www.atlasobscura.com/places/jean-marie-tjibaou-cultural-center"
+  },
+  {
+   "claim": "The Kanak Path: a landscaped trail of plants from across New Caledonia that tells the story of the first man, Téâ Kanaké",
+   "source": "https://www.newcaledonia.travel/destination/noumea/tjibaou-cultural-centre/"
+  },
+  {
+   "claim": "Derived: the tallest case at 28 m is roughly as tall as a nine-storey building (about 3 m per storey)",
+   "source": "derived from the 28 m height",
+   "derived": true
+  }
+ ]
+}
