@@ -26,3 +26,4 @@
 - puzzling-world | 71.6s | QA PASS (motion 4.18) | none major; small building nameplate labels
 - xanadu-house | 70.8s | QA PASS (motion 4.45) | minor: palm leaf crosses one S12 frame; Gus balloon ride is small in frame
 - wigwam-motel | 66.5s | QA PASS (motion 6.01) | minor: roadside sign briefly blocks the start of S1 and the right edge of the title frame
+- villa-savoye | 67.2s | QA PASS (motion 4.31) | minor: five-points list labels are small; hay downstairs mostly out of frame
