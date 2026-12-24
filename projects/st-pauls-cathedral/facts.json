@@ -1,0 +1,18 @@
+{
+ "building": "St Paul's Cathedral",
+ "city": "London, England",
+ "architect": "Sir Christopher Wren",
+ "year": 1710,
+ "facts": [
+  {"claim": "Old St Paul's Cathedral was destroyed in the Great Fire of London in 1666", "source": "https://www.stpauls.co.uk/our-timeline"},
+  {"claim": "Wren's ambitious domed 'Great Model' design was rejected by the cathedral clergy as too unusual", "source": "https://www.historyhit.com/a-phoenix-rising-from-the-ashes-how-did-christopher-wren-build-st-pauls/"},
+  {"claim": "The approved 1675 'Warrant' design had a spire, but the king's warrant allowed Wren to make variations as building progressed, and he transformed it into the domed design", "source": "https://www.historyhit.com/a-phoenix-rising-from-the-ashes-how-did-christopher-wren-build-st-pauls/"},
+  {"claim": "The dome is supported on eight (8) piers rather than the usual four", "source": "https://www.historyhit.com/locations/st-pauls-cathedral/"},
+  {"claim": "The dome is really three (3) structures: a low inner dome seen from inside, a hidden brick cone, and a tall outer dome; the inner dome had to look right from inside while the outer dome dominates the skyline", "source": "https://www.historyhit.com/locations/st-pauls-cathedral/"},
+  {"claim": "The brick cone supports the heavy stone lantern, while the outer dome is a timber frame covered in lead", "source": "https://www.designingbuildings.co.uk/wiki/St_Pauls_Cathedral"},
+  {"claim": "Construction took 35 years, from 1675 to 1710, when Wren's son placed the final stone", "source": "https://www.historyhit.com/locations/st-pauls-cathedral/"},
+  {"claim": "During the Blitz in 1940 London was heavily bombed; on 29 December 1940 the famous 'St Paul's Survives' photograph showed the dome rising through the smoke and became a symbol of hope", "source": "https://londonmuseum.org.uk/collections/london-stories/a-history-of-st-pauls-cathedral"},
+  {"claim": "Volunteers of the St Paul's Watch patrolled the roofs during the Blitz, putting out incendiary (fire) bombs", "source": "https://www.stpauls.co.uk/our-timeline"},
+  {"claim": "At 111 metres high, St Paul's was the tallest building in London from 1710 to 1963", "source": "https://www.historyhit.com/locations/st-pauls-cathedral/"}
+ ]
+}
