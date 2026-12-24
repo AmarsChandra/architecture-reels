@@ -1,0 +1,104 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.35,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Mexico City
+Dialogue: 0,0:00:01.44,0:00:01.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A company wants
+Dialogue: 0,0:00:01.96,0:00:02.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A new office
+Dialogue: 0,0:00:02.64,0:00:03.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tower on land
+Dialogue: 0,0:00:03.46,0:00:04.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That used to
+Dialogue: 0,0:00:04.08,0:00:04.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Be a giant
+Dialogue: 0,0:00:04.66,0:00:05.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Junkyard
+Dialogue: 0,0:00:05.38,0:00:05.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The normal move
+Dialogue: 0,0:00:05.94,0:00:06.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is a glass
+Dialogue: 0,0:00:06.48,0:00:07.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Box
+Dialogue: 0,0:00:07.26,0:00:08.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The same shiny
+Dialogue: 0,0:00:08.06,0:00:09.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rectangle as every
+Dialogue: 0,0:00:09.08,0:00:09.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Other office in
+Dialogue: 0,0:00:09.84,0:00:10.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Town
+Dialogue: 0,0:00:10.50,0:00:11.47,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:11.48,0:00:11.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Santa Fe is
+Dialogue: 0,0:00:11.98,0:00:12.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Filling up with
+Dialogue: 0,0:00:12.64,0:00:13.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glass boxes
+Dialogue: 0,0:00:13.42,0:00:14.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And nobody can
+Dialogue: 0,0:00:14.56,0:00:15.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tell which one
+Dialogue: 0,0:00:15.20,0:00:15.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is which
+Dialogue: 0,0:00:15.84,0:00:16.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the trick
+Dialogue: 0,0:00:16.70,0:00:17.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Agustín Hernández
+Dialogue: 0,0:00:17.48,0:00:18.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Builds a giant
+Dialogue: 0,0:00:18.38,0:00:19.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}White concrete cube
+Dialogue: 0,0:00:19.44,0:00:20.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a huge
+Dialogue: 0,0:00:20.20,0:00:21.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Round hole punched
+Dialogue: 0,0:00:21.44,0:00:22.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right through the
+Dialogue: 0,0:00:22.24,0:00:22.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Front
+Dialogue: 0,0:00:22.72,0:00:23.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inside the hole
+Dialogue: 0,0:00:23.22,0:00:23.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sits a mirrored
+Dialogue: 0,0:00:23.86,0:00:24.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glass drum of
+Dialogue: 0,0:00:24.64,0:00:25.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Offices
+Dialogue: 0,0:00:25.30,0:00:26.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a globe
+Dialogue: 0,0:00:26.00,0:00:26.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trapped in a
+Dialogue: 0,0:00:26.60,0:00:27.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Box
+Dialogue: 0,0:00:27.18,0:00:27.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:27.70,0:00:28.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:28.24,0:00:28.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The square stands
+Dialogue: 0,0:00:28.88,0:00:29.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the earth
+Dialogue: 0,0:00:29.46,0:00:30.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the circle
+Dialogue: 0,0:00:30.04,0:00:31.17,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the sky
+Dialogue: 0,0:00:31.56,0:00:32.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ideas borrowed from
+Dialogue: 0,0:00:32.32,0:00:33.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The ancient Maya
+Dialogue: 0,0:00:33.34,0:00:34.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's even named
+Dialogue: 0,0:00:34.00,0:00:35.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}After Calakmul
+Dialogue: 0,0:00:35.14,0:00:35.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A lost Maya
+Dialogue: 0,0:00:35.90,0:00:36.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}City hidden deep
+Dialogue: 0,0:00:36.72,0:00:37.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the jungle
+Dialogue: 0,0:00:37.58,0:00:38.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:38.44,0:00:39.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The locals take
+Dialogue: 0,0:00:39.08,0:00:39.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One look and
+Dialogue: 0,0:00:39.70,0:00:40.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}See something else
+Dialogue: 0,0:00:40.36,0:00:41.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Entirely
+Dialogue: 0,0:00:41.12,0:00:41.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A white box
+Dialogue: 0,0:00:41.72,0:00:42.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a round
+Dialogue: 0,0:00:42.32,0:00:43.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glass door on
+Dialogue: 0,0:00:43.10,0:00:43.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The front is
+Dialogue: 0,0:00:43.84,0:00:44.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A washing machine
+Dialogue: 0,0:00:44.76,0:00:45.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So everyone calls
+Dialogue: 0,0:00:45.60,0:00:46.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It La Lavadora
+Dialogue: 0,0:00:46.76,0:00:47.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The washing machine
+Dialogue: 0,0:00:47.66,0:00:48.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of Santa Fe
+Dialogue: 0,0:00:48.56,0:00:48.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But what about
+Dialogue: 0,0:00:48.98,0:00:49.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The laundry?
+Dialogue: 0,0:00:49.84,0:00:50.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nine floors of
+Dialogue: 0,0:00:50.54,0:00:51.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Office workers tumble
+Dialogue: 0,0:00:51.66,0:00:52.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around inside the
+Dialogue: 0,0:00:52.72,0:00:53.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drum
+Dialogue: 0,0:00:53.34,0:00:53.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At least in
+Dialogue: 0,0:00:53.90,0:00:55.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Everyone's imagination
+Dialogue: 0,0:00:55.36,0:00:55.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's finished in
+Dialogue: 0,0:00:55.94,0:00:57.09,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1997
+Dialogue: 0,0:00:57.14,0:00:57.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right next to
+Dialogue: 0,0:00:57.90,0:00:58.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A pyramid shaped
+Dialogue: 0,0:00:58.70,0:00:59.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sister building
+Dialogue: 0,0:00:59.86,0:01:00.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grand finale
+Dialogue: 0,0:01:00.72,0:01:00.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Earth
+Dialogue: 0,0:01:00.94,0:01:01.69,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sky
+Dialogue: 0,0:01:01.74,0:01:02.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And quite possibly
+Dialogue: 0,0:01:02.42,0:01:03.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The cleanest office
+Dialogue: 0,0:01:03.24,0:01:04.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Mexico City
+Dialogue: 0,0:01:04.48,0:01:05.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus keeps waiting
+Dialogue: 0,0:01:05.10,0:01:05.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the door
+Dialogue: 0,0:01:05.72,0:01:06.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To pop open
+Dialogue: 0,0:01:06.48,0:01:07.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So he can
+Dialogue: 0,0:01:07.00,0:01:08.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grab his socks
+Dialogue: 0,0:01:08.08,0:01:08.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That is Corporativo
+Dialogue: 0,0:01:08.92,0:01:09.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Calakmul
+Dialogue: 0,0:01:09.84,0:01:10.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The washing machine
+Dialogue: 0,0:01:10.70,0:01:11.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That honours a
+Dialogue: 0,0:01:11.36,0:01:12.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lost Maya city
