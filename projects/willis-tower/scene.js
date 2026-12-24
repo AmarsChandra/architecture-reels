@@ -59,7 +59,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let k = 0; k < 18; k++) kit.tree(scene, [-28 + (k % 6) * 11 + rT() * 2, 0.3, k < 6 ? 28 : k < 12 ? -28 : (rT() < 0.5 ? -1 : 1) * 28], 1.2 + rT() * 0.6);
 
   // ---------------- the Loop (instanced blocks with window bands) ----------------
-  const cityA = [], cityB = [], cityC = [], cityG = [], rC = rng(1973);
+  const cityA = [], cityB = [], cityC = [], cityG = [], parks = [], rC = rng(1973);
   const ax = [-760, ...AVES, 760], sz = [-760, ...STREETS, 760];
   for (let i = 0; i < ax.length - 1; i++) for (let j = 0; j < sz.length - 1; j++) {
     let bx0 = ax[i] + SW / 2 + 5, bx1 = ax[i + 1] - SW / 2 - 5; const bz0 = sz[j] + SW / 2 + 5, bz1 = sz[j + 1] - SW / 2 - 5;
@@ -73,7 +73,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const dist = Math.hypot(cx, cz);
         let h = dist < 220 ? 14 + Math.pow(rC(), 1.6) * 52 : 18 + Math.pow(rC(), 1.8) * 120;
         if (cx < RX0 && dist < 330) h = Math.min(h, 34);                                // west of the river: hero views stay open
-        if (Math.abs(cx) < 40 && cz > 40 && cz < 120) h = Math.min(h, 9);              // south block: hook shot looks across it
+        if (Math.abs(cx) < 40 && cz > 40 && cz < 120) { parks.push([cx, cz, w, dd]); continue; }   // south block: a park, the hook looks across it
         if (cx > 40 && cx < 200 && cz > -130 && cz < 150) h = Math.min(h, 44);         // east x-ray shot
         if (dist < 70) h = Math.min(h, 30);
         const col = rC(); (col < 0.4 ? cityA : col < 0.75 ? cityB : cityC).push({ p: [cx, h / 2, cz], s: [w - 1, h, dd - 1] });
@@ -84,6 +84,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
   }
   const cityGrp = new THREE.Group(); scene.add(cityGrp);
+  parks.forEach(([cx, cz, w, d], n) => { kit.box(scene, [w - 1, 0.3, d - 1], 0x9ccf7a, [cx, 0, cz]); for (let k = 0; k < 6; k++) kit.tree(scene, [cx - w / 3 + (k % 3) * w / 3, 0.3, cz - d / 4 + Math.floor(k / 3) * d / 2], 1.4 + ((n + k) % 3) * 0.4); });
   const cityMeshes = [instBoxes(cityGrp, kit.mat(0xd7cbb5), cityA), instBoxes(cityGrp, kit.mat(0xa9b4bf), cityB), instBoxes(cityGrp, kit.mat(0x9a6e58), cityC)];
   instBoxes(cityGrp, kit.mat(0x46596d, { roughness: 0.35 }), cityG, false);
   // rooftop water tanks
@@ -207,7 +208,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let k = 0; k < 6; k++) kit.box(slabA, [10, 1.1, 1.4], 0x8a6a4a, [-10 + (k % 2) * 20, 0.8, -12 + Math.floor(k / 2) * 12]);
   kit.box(slabB, [36, 0.8, 36], 0xe9e4da, [0, 0, 0]);
   const renter = kit.person(slabB, [6, 0.8, 4], 1.1); kit.person(slabB, [-8, 0.8, -6], 1.1);
-  const lblSears = kit.label(scene, 'SEARS', [0, 0, 0], 6), bubBig = kit.bubble(scene, 'Too big!', [0, 0, 0], 5);
+  const lblSears = kit.label(scene, 'SEARS', [0, 0, 0], 6), bubBig = kit.bubble(scene, 'Too big!', [0, 0, 0], 8);
 
   // construction kit (S15): steel band above the clipped skin + crane + workers
   const steel = new THREE.Group(); towerRoot.add(steel);
@@ -231,7 +232,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hats = workers.map(w => kit.box(w.p, [0.5, 0.18, 0.5], 0xf2c14e, [0, 1.72, 0]));
 
   // ---------------- wind streaks ----------------
-  const NW = 340, windMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75 });
+  const NW = 340, windMat = new THREE.MeshBasicMaterial({ color: 0x3f9ee0, transparent: true, opacity: 0.85 });
   const wind = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), windMat, NW); wind.frustumCulled = false; scene.add(wind);
   const rWd = rng(404), streaks = [];
   for (let n = 0; n < NW; n++) {
@@ -239,8 +240,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     streaks.push({ y: low ? 2 + rWd() * 22 : 20 + rWd() * 230, z: low ? -60 + rWd() * 240 : -80 + rWd() * 160, v: 70 + rWd() * 50, ph: rWd() * 600, L: 5 + rWd() * 7, sw: rWd() * 6 });
   }
   const wd = new THREE.Object3D();
-  let windK = 0;
+  const windAt = t => (t < T1(0) ? 1 : 0) + (t >= T0(2) && t < T0(4) ? 1 : 0) + (t >= T0(13) && t < T0(15) ? (t < T0(14) ? 1 : 0.5) : 0);
   on(t => {
+    const windK = windAt(t);
     if (windK <= 0) { wind.count = 0; return; }
     wind.count = Math.floor(NW * windK);
     for (let n = 0; n < wind.count; n++) {
@@ -250,7 +252,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const z = s.z + Math.sign(s.z || 1) * 16 * near * inside + Math.sin((x - 18) * 0.14 + s.sw) * 7 * after * inside;
       const y = s.y + Math.cos((x - 18) * 0.14 + s.sw) * 5 * after * inside;
       wd.position.set(x, y, z); wd.rotation.set(0, -Math.atan(Math.cos((x - 18) * 0.14 + s.sw) * 0.9 * after * inside), 0);
-      wd.scale.set(s.L, 0.22, 0.22); wd.updateMatrix(); wind.setMatrixAt(n, wd.matrix);
+      wd.scale.set(s.L, 0.6, 0.6); wd.updateMatrix(); wind.setMatrixAt(n, wd.matrix);
     }
     wind.instanceMatrix.needsUpdate = true;
   });
@@ -273,16 +275,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- Gus ----------------
   const gusW = new THREE.Group(); scene.add(gusW);
-  const gus = kit.pigeon(gusW, 0.55);
+  const gus = kit.pigeon(gusW, 0.8);
   const bubStairs = kit.bubble(scene, 'Stairs?', [0, 0, 0], 1.0);
 
   // ---------------- labels ----------------
   const L = (txt, h, o) => { const s = kit.label(scene, txt, [0, 0, 0], h, o); s.visible = false; return s; };
-  const lblTall = L('TALLEST ON EARTH', 6), lblWindy = L('WINDY CITY', 6), lbl108 = L('108 FLOORS', 8);
+  const lblTall = L('TALLEST ON EARTH', 10), lblWindy = L('WINDY CITY', 9), lbl108 = L('108 FLOORS', 8);
   const lblTube = L('ONE TUBE', 10), lbl9 = L('9 TUBES', 9), lbl75 = L('75 FT', 6);
-  const lbl50 = L('FLOOR 50', 8), lbl66 = L('FLOOR 66', 8), lbl90 = L('FLOOR 90', 8);
-  const lbl6 = L('6 IN', 5), lbl3ft = L('3 FT', 5), lblWeek = L('2 FLOORS / WEEK', 6), lbl1450 = L('1,450 FT', 8), lbl25 = L('25 YEARS #1', 6);
-  const lbl1353 = L('1,353 FT', 2.2), title = L('WILLIS TOWER', 18), sub = L('Chicago · 1973', 8);
+  const lbl50 = L('FLOOR 50', 11), lbl66 = L('FLOOR 66', 11), lbl90 = L('FLOOR 90', 11);
+  const lbl6 = L('6 IN', 12), lbl3ft = L('3 FT', 12), lblWeek = L('2 FLOORS / WEEK', 6), lbl1450 = L('1,450 FT', 13), lbl25 = L('25 YEARS #1', 11);
+  const lbl1353 = L('1,353 FT', 3), title = L('WILLIS TOWER', 16), sub = L('Chicago · 1973', 9);
   const dim75 = kit.rod(scene, [-6, 0, 0], [6, 0, 0], 0.25, 0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.6 }); dim75.visible = false;
   [lblSears, bubBig, bubStairs].forEach(o => (o.visible = false));
 
@@ -308,7 +310,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     setGolden(prog(t, T0(20) - 0.3, 1.6));
 
     // wind amount per beat
-    windK = (t < T1(0) ? 1 : 0) + (t >= T0(2) && t < T0(4) ? 1 : 0) + (t >= T0(13) && t < T0(15) ? (t < T0(14) ? 1 : 0.5) : 0);
 
     // lot / fence before the tower exists
     lotDirt.visible = fence.visible = t < T0(1) + 1.2;
@@ -330,7 +331,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const f = tb.edgeMid ? 1.8 * flexEnv * Math.sin((t - T0(6)) * 9) : 0;
       tb.g.position.set(tb.i * (TW + gap) + tb.i * f, 0, tb.j * (TW + gap) + tb.j * f);
       tb.cap.position.y = top + 0.3;
-      tb.skinMat.opacity = xr ? 0.22 : 1; tb.skinMat.depthWrite = !xr; tb.skinMat.transparent = xr;
+      tb.skinMat.opacity = xr ? 0.22 : 1; tb.skinMat.depthWrite = !xr;
       tb.extM.visible = t >= T0(5) && t < T0(7) || (t >= T0(9) && t < T0(10));
       tb.intM.visible = t >= T0(9) && t < T0(10);
       tb.extMat.color.setHex(tb.edgeMid && flexEnv > 0 ? 0xff2d2d : 0xff7a2e);
@@ -343,8 +344,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     antennas.forEach((a, n) => { const k = prog(t, T0(16) + 0.6 + n * 0.3, 1.0, ease.out); a.visible = t >= T0(16) && k > 0.01; a.scale.y = Math.max(0.01, k); });
 
     // labels: hook
-    lblTall.position.set(0, 26, 0); vis(lblTall, t, 0.5, 2.5); if (lblTall.visible) pop(lblTall, t, 0.5);
-    lblWindy.position.set(0, 26, 0); vis(lblWindy, t, 2.5, T1(0) + 0.1); if (lblWindy.visible) pop(lblWindy, t, 2.5);
+    lblTall.position.set(0, 20, 0); vis(lblTall, t, 0.5, 2.5); if (lblTall.visible) pop(lblTall, t, 0.5);
+    lblWindy.position.set(0, 20, 0); vis(lblWindy, t, 2.5, T1(0) + 0.1); if (lblWindy.visible) pop(lblWindy, t, 2.5);
     lbl108.position.set(0, Math.min(riseH(t), HT) + 12, 0); vis(lbl108, t, w108, T0(2)); if (lbl108.visible) pop(lbl108, t, w108);
     lblTube.position.set(-30, 120, 30); vis(lblTube, t, T0(5) + 2.4, T0(6)); if (lblTube.visible) pop(lblTube, t, T0(5) + 2.4);
     lbl9.position.set(0, 236, 0); vis(lbl9, t, T0(9) + 0.3, w75 - 0.05); if (lbl9.visible) pop(lbl9, t, T0(9) + 0.3);
@@ -359,13 +360,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     bubBig.position.set(56 * sb + 6, 99.5, 4); vis(bubBig, t, T0(10) + 2.4, T0(11)); if (bubBig.visible) pop(bubBig, t, T0(10) + 2.4);
 
     // S12 chop labels (only the newest is shown)
-    lbl50.position.set(-26, 104, -26); vis(lbl50, t, c50, c66); if (lbl50.visible) pop(lbl50, t, c50);
-    lbl66.position.set(26, 136, -26); vis(lbl66, t, c66, c90); if (lbl66.visible) pop(lbl66, t, c66);
-    lbl90.position.set(4, 186, -26); vis(lbl90, t, c90, T0(13)); if (lbl90.visible) pop(lbl90, t, c90);
+    lbl50.position.set(-20, 110, -24); vis(lbl50, t, c50, c66); if (lbl50.visible) pop(lbl50, t, c50);
+    lbl66.position.set(24, 142, -24); vis(lbl66, t, c66, c90); if (lbl66.visible) pop(lbl66, t, c66);
+    lbl90.position.set(6, 190, -24); vis(lbl90, t, c90, T0(13)); if (lbl90.visible) pop(lbl90, t, c90);
 
     // S14 sway labels
-    lbl6.position.set(-6, HT + 14, 0); vis(lbl6, t, w6, w3 - 0.1); if (lbl6.visible) pop(lbl6, t, w6);
-    lbl3ft.position.set(-6, HT + 14, 0); vis(lbl3ft, t, w3 - 0.1, T0(15)); if (lbl3ft.visible) pop(lbl3ft, t, w3 - 0.1);
+    lbl6.position.set(-6, HT + 11, 0); vis(lbl6, t, w6, w3 - 0.1); if (lbl6.visible) pop(lbl6, t, w6);
+    lbl3ft.position.set(-6, HT + 11, 0); vis(lbl3ft, t, w3 - 0.1, T0(15)); if (lbl3ft.visible) pop(lbl3ft, t, w3 - 0.1);
 
     // S15 construction
     const con = t >= T0(15) && t < T0(16), yb = buildY(t);
@@ -402,7 +403,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gusW.rotation.y = Math.PI; gus.rotation.z = -0.55 * prog(t, T0(19) + 1.7, 0.4) + 0.2 * prog(t, T0(19) + 2.8, 0.3);
       gus.userData.flap(t, false);
     } else if (t >= T0(20)) {
-      gOn = true; const k = prog(t, T0(20) + 0.2, D(20) + 1.0, ease.inOut), a = antennas[0];
+      gOn = true; const k = prog(t, T0(20) + 0.2, D(20) + 0.6, ease.inOut), a = antennas[0];
       const p0 = new THREE.Vector3(LX - 1.8, LEDGE_Y + 0.1, ledges[2].userData.z), p1 = new THREE.Vector3(a.position.x, HT + 0.3 + a.userData.h + 3.1, 0);
       const p = p0.clone().lerp(p1, k); p.y += Math.sin(k * Math.PI) * 12;
       gusW.position.copy(p); gusW.rotation.y = -0.6 + Math.sin(t * 2) * 0.2 * (k >= 1); gus.rotation.z = 0; gus.userData.flap(t, k < 0.99);
@@ -420,15 +421,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     F.group.position.y = 3.05 + Math.sin(t * 3) * 0.03;
 
     // titles
-    title.position.set(0, HT + 70, 0); vis(title, t, T0(20) + 0.5, T0(21)); if (title.visible) pop(title, t, T0(20) + 0.5);
-    sub.position.set(0, HT + 52, 0); vis(sub, t, T0(20) + 1.0, T0(21)); if (sub.visible) pop(sub, t, T0(20) + 1.0);
+    title.position.set(0, 212, 0); vis(title, t, T0(20) + 0.5, T0(21)); if (title.visible) pop(title, t, T0(20) + 0.5);
+    sub.position.set(0, 186, 0); vis(sub, t, T0(20) + 1.0, T0(21)); if (sub.visible) pop(sub, t, T0(20) + 1.0);
   });
 
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera));
   const V3 = (...a) => new THREE.Vector3(...a);
   // S0 hook: low fast run north up Wacker Drive beside the river, wind streaks, the empty lot ahead
-  dir.add({ t0: 0, from: { pos: [-54, 4, 175], look: [-38, 5, 110] }, to: { pos: [-36, 20, 62], look: [0, 18, 0] }, ease: ease.linear, push: 0, drift: 0.25 });
+  dir.add({ t0: 0, from: { pos: [-54, 5, 172], look: [-36, 6, 108] }, to: { pos: [-42, 30, 56], look: [0, 6, 0] }, ease: ease.linear, push: 0, drift: 0.25 });
   // S1 the box shoots up; camera rides the top
   dir.follow(T0(1), (t, u) => {
     const h = Math.max(riseH(t), 6), a = 0.55 + u * 0.7, R = 62 - u * 8;
@@ -447,9 +448,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S10 x-ray from the east: floor plates slide out
   dir.add({ t0: T0(10), from: { pos: [160, 88, 112], look: [34, 72, 0] }, to: { pos: [118, 82, 72], look: [40, 76, 0] }, push: 0, drift: 0.35 });
   // S11-S12 climb the corner as the tubes stop
-  const climbKeys = [[T0(11), 70], [c50, 128], [c66, 156], [c90, 202], [T1(12) + 0.2, 250]];
+  const climbKeys = [[T0(11), 80], [c50, 122], [c66, 152], [c90, 196], [T1(12) + 0.2, 242]];
   const climbY = t => { for (let k = 1; k < climbKeys.length; k++) if (t < climbKeys[k][0]) return lerp(climbKeys[k - 1][1], climbKeys[k][1], (t - climbKeys[k - 1][0]) / (climbKeys[k][0] - climbKeys[k - 1][0])); return climbKeys[climbKeys.length - 1][1]; };
-  dir.follow(T0(11), (t, u) => { const y = climbY(t), a = 2.05 + u * 0.75, R = 92 - u * 14; return { pos: [Math.sin(a) * R, y, Math.cos(a) * R], look: [0, y - 22, 0] }; });
+  dir.follow(T0(11), (t, u) => { const y = climbY(t), a = 2.0 + u * 0.8, R = 150 - u * 25; return { pos: [Math.sin(a) * R, y, Math.cos(a) * R], look: [0, y - 26, 0] }; });
   // S13 wind swirls off the steps
   dir.add({ t0: T0(13), orbit: { center: [0, 0, 0], radius: 160, radius2: 130, height: 250, height2: 215, a0: -1.75, a1: -0.7, lookY: 125 }, push: 0 });
   // S14 the top sways
@@ -461,15 +462,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 the Ledge slides out
   dir.add({ t0: T0(17), from: { pos: [-78, 232, 58], look: [-18, 207, 0] }, to: { pos: [-34, 212, 20], look: [-20, 207.5, 0] }, push: 0, drift: 0.3 });
   // S18 looking down past the glass floor
-  dir.add({ t0: T0(18), from: { pos: [-28, 216, 9], look: [-22, 204, 1] }, to: { pos: [-26, 213.5, 5], look: [-34, 170, -4] }, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(18), from: { pos: [-27.5, 214.5, 7.5], look: [-20.5, 205.5, 0.5] }, to: { pos: [-25.5, 212.5, 4.5], look: [-27, 188, -2] }, push: 0, drift: 0.25 });
   // S19 Gus on the glass
-  dir.add({ t0: T0(19), from: { pos: [-27, 209.5, 7.5], look: [-19.4, 207, 1.2] }, to: { pos: [-24.5, 208, 5], look: [-19.8, 206.8, 1.2] }, push: 0, drift: 0.35 });
+  dir.add({ t0: T0(19), from: { pos: [-25.5, 209.2, 6.2], look: [-19.4, 207.2, 1.2] }, to: { pos: [-23.2, 208.2, 4.2], look: [-19.8, 207, 1.2] }, push: 0, drift: 0.35 });
   // S20-S21 golden hero orbit, then push in to Gus on the antenna
-  const heroE = u => (u < 0.62 ? 0.3 * (u / 0.62) : 0.3 + 0.7 * ease.inOut((u - 0.62) / 0.38));
-  dir.follow(T0(20), (t, u) => {
-    const k = heroE(u), a = lerp(-1.35, -0.75, u), R = lerp(250, 22, k), cy = lerp(150, HT + 44, k);
-    const tgt = V3(lerp(0, antennas[0].position.x, k), lerp(170, HT + 44, k), 0);
-    return { pos: [tgt.x + Math.sin(a) * R, cy + lerp(10, 4, k), tgt.z + Math.cos(a) * R], look: [tgt.x, tgt.y, tgt.z] };
+  const heroAt = t => { const k = prog(t, T0(20), D(20) + 0.12, ease.linear), a = lerp(-1.85, -0.75, k);
+    const R = lerp(150, 112, k), y = lerp(150, 196, k);
+    return { pos: [Math.sin(a) * R, y, Math.cos(a) * R], look: [0, lerp(168, 182, k), 0] }; };
+  dir.follow(T0(20), t => {
+    const h = heroAt(Math.min(t, T0(21)));
+    if (t < T0(21)) return h;
+    const k = prog(t, T0(21), D(21) + 0.6, ease.out), ax = antennas[0].position.x, gy = HT + 0.3 + antennas[0].userData.h + 3;
+    const a = -0.75 + (t - T0(21)) * 0.35, close = [ax + Math.sin(a) * 16, gy + 3, Math.cos(a) * 16];
+    return { pos: h.pos.map((v, n) => lerp(v, close[n], k)), look: h.look.map((v, n) => lerp(v, [ax, gy, 0][n], k)) };
   });
 
   dir.punch([T0(2), T0(4), T0(7), w108, w75, c50, c66, c90, w1450, w1353, T0(19) + 2.2, T0(20) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
