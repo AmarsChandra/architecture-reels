@@ -1,0 +1,17 @@
+{
+ "building": "Washington Monument",
+ "city": "Washington, D.C., USA",
+ "architect": "Robert Mills (design); completed by the U.S. Army Corps of Engineers under Thomas Lincoln Casey",
+ "year": 1884,
+ "facts": [
+  {"claim": "The cornerstone was laid on July 4, 1848", "source": "https://www.nps.gov/wamo/learn/historyculture/monumentconstruction.htm"},
+  {"claim": "Robert Mills's design included a colonnade around the base; to save money the society dropped the colonnade", "source": "https://www.nps.gov/wamo/learn/historyculture/index.htm"},
+  {"claim": "Funds ran out in 1854 and work stopped with the shaft at about 150 feet (NPS: 152 feet)", "source": "https://www.history.com/news/5-things-you-might-not-know-about-the-washington-monument"},
+  {"claim": "Work was suspended from 1854 to 1877 and resumed under the Army Corps of Engineers in 1879", "source": "https://en.wikipedia.org/wiki/Washington_Monument"},
+  {"claim": "A difference in shading is visible about 150 feet (27%) up, where construction resumed with marble from a different source", "source": "https://en.wikipedia.org/wiki/Washington_Monument"},
+  {"claim": "Memorial stones from states and private organizations line the interior stairwell", "source": "https://www.nps.gov/wamo/learn/historyculture/index.htm"},
+  {"claim": "The capstone and its aluminum tip were set on December 6, 1884; the tip weighs 100 ounces", "source": "https://www.nps.gov/articles/000/wamocap.htm"},
+  {"claim": "Completed at 555 feet 5-1/8 inches, it was the tallest structure in the world", "source": "https://www.nps.gov/wamo/learn/historyculture/index.htm"},
+  {"claim": "The monument was dedicated on February 21, 1885", "source": "https://www.nps.gov/wamo/learn/historyculture/index.htm"}
+ ]
+}
