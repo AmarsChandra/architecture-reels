@@ -1,0 +1,101 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1645
+Dialogue: 0,0:00:02.28,0:00:03.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tibet's leader starts
+Dialogue: 0,0:00:03.16,0:00:03.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Building a palace
+Dialogue: 0,0:00:03.92,0:00:04.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On a hill
+Dialogue: 0,0:00:04.44,0:00:05.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Lhasa
+Dialogue: 0,0:00:05.60,0:00:07.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 3,700 meters
+Dialogue: 0,0:00:07.46,0:00:07.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up
+Dialogue: 0,0:00:07.94,0:00:08.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:08.34,0:00:09.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:09.14,0:00:09.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A plain stone
+Dialogue: 0,0:00:09.84,0:00:10.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fort sitting right
+Dialogue: 0,0:00:10.68,0:00:11.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On top of
+Dialogue: 0,0:00:11.20,0:00:12.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The rocky hill
+Dialogue: 0,0:00:12.04,0:00:12.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a big
+Dialogue: 0,0:00:12.40,0:00:13.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Box
+Dialogue: 0,0:00:13.12,0:00:14.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:14.04,0:00:14.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The hill is
+Dialogue: 0,0:00:14.48,0:00:15.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Really steep and
+Dialogue: 0,0:00:15.30,0:00:15.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lumpy
+Dialogue: 0,0:00:15.94,0:00:16.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And this part
+Dialogue: 0,0:00:16.44,0:00:16.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the world
+Dialogue: 0,0:00:16.88,0:00:17.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gets earthquakes
+Dialogue: 0,0:00:17.94,0:00:18.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the walls
+Dialogue: 0,0:00:18.46,0:00:19.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lean inward as
+Dialogue: 0,0:00:19.32,0:00:20.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They rise
+Dialogue: 0,0:00:20.24,0:00:20.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And at the
+Dialogue: 0,0:00:20.64,0:00:21.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bottom they are
+Dialogue: 0,0:00:21.26,0:00:22.71,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}5 meters thick
+Dialogue: 0,0:00:22.72,0:00:23.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Copper is even
+Dialogue: 0,0:00:23.20,0:00:23.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Poured into the
+Dialogue: 0,0:00:23.92,0:00:25.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Foundations to help
+Dialogue: 0,0:00:25.18,0:00:26.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hold everything steady
+Dialogue: 0,0:00:26.36,0:00:27.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In just 3
+Dialogue: 0,0:00:27.04,0:00:27.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Years
+Dialogue: 0,0:00:27.62,0:00:28.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The White Palace
+Dialogue: 0,0:00:28.24,0:00:28.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is done
+Dialogue: 0,0:00:28.98,0:00:29.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For living and
+Dialogue: 0,0:00:29.74,0:00:30.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Running the government
+Dialogue: 0,0:00:30.68,0:00:31.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But here's the
+Dialogue: 0,0:00:31.12,0:00:31.81,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Catch
+Dialogue: 0,0:00:31.88,0:00:32.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The grand Red
+Dialogue: 0,0:00:32.54,0:00:33.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Palace in the
+Dialogue: 0,0:00:33.20,0:00:33.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Middle is still
+Dialogue: 0,0:00:33.92,0:00:35.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Unfinished when the
+Dialogue: 0,0:00:35.00,0:00:35.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Leader dies in
+Dialogue: 0,0:00:35.82,0:00:37.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1682
+Dialogue: 0,0:00:37.80,0:00:38.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:38.28,0:00:38.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:38.82,0:00:39.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}His death is
+Dialogue: 0,0:00:39.38,0:00:40.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Kept secret for
+Dialogue: 0,0:00:40.22,0:00:40.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Years
+Dialogue: 0,0:00:40.70,0:00:41.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the builders
+Dialogue: 0,0:00:41.44,0:00:42.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just keep on
+Dialogue: 0,0:00:42.16,0:00:42.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Working
+Dialogue: 0,0:00:42.70,0:00:43.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Red Palace
+Dialogue: 0,0:00:43.24,0:00:43.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is finished in
+Dialogue: 0,0:00:43.98,0:00:46.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1694
+Dialogue: 0,0:00:46.04,0:00:46.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Packed with prayer
+Dialogue: 0,0:00:46.78,0:00:47.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Halls and golden
+Dialogue: 0,0:00:47.64,0:00:48.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tombs
+Dialogue: 0,0:00:48.36,0:00:48.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}All together
+Dialogue: 0,0:00:48.98,0:00:49.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It stacks up
+Dialogue: 0,0:00:49.64,0:00:50.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}13 stories and
+Dialogue: 0,0:00:50.78,0:00:51.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hides more than
+Dialogue: 0,0:00:51.50,0:00:52.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1,000 rooms
+Dialogue: 0,0:00:52.46,0:00:53.85,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inside
+Dialogue: 0,0:00:53.94,0:00:54.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thousands of shrines
+Dialogue: 0,0:00:54.88,0:00:55.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And statues fill
+Dialogue: 0,0:00:55.70,0:00:56.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The halls
+Dialogue: 0,0:00:56.48,0:00:57.67,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1994
+Dialogue: 0,0:00:58.10,0:00:58.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It joins the
+Dialogue: 0,0:00:58.70,0:00:59.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}World heritage list
+Dialogue: 0,0:00:59.98,0:01:01.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Protected for everyone
+Dialogue: 0,0:01:01.34,0:01:01.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:01.74,0:01:02.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:02.48,0:01:03.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sun sets
+Dialogue: 0,0:01:03.48,0:01:03.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the white
+Dialogue: 0,0:01:03.82,0:01:04.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walls and red
+Dialogue: 0,0:01:04.52,0:01:05.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Center glow above
+Dialogue: 0,0:01:05.36,0:01:06.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The city
+Dialogue: 0,0:01:06.16,0:01:07.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With golden roofs
+Dialogue: 0,0:01:07.12,0:01:08.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shining on top
+Dialogue: 0,0:01:08.28,0:01:08.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}This is the
+Dialogue: 0,0:01:08.62,0:01:09.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Potala Palace
+Dialogue: 0,0:01:09.32,0:01:10.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Lhasa
+Dialogue: 0,0:01:10.22,0:01:10.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tibet
+Dialogue: 0,0:01:10.40,0:01:11.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:11.10,0:01:11.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:11.60,0:01:12.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

@@ -42,3 +42,4 @@
 - tokyo-skytree | 69.6s | QA PASS (motion 4.48) | lattice is a wireframe texture; night sky has no stars
 - unisphere | 69.7s | QA PASS (motion 7.04) | continents are blocky lat-lon patches
 - ponte-vecchio | 75.4s | QA PASS (motion 4.43) | render #2 fixed street-level cameras; tower shot is busy; flood shots plain
+- potala-palace | 73.2s | QA PASS (motion 4.49) | some early fort shots sit close to foreground boulders
