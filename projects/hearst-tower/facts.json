@@ -1,0 +1,60 @@
+{
+ "building": "Hearst Tower",
+ "city": "New York",
+ "architect": "Foster + Partners (Norman Foster); structure by WSP Cantor Seinuk",
+ "year": 2006,
+ "facts": [
+  {
+   "claim": "Sits at 300 West 57th Street / 959 Eighth Avenue, Midtown Manhattan, near Columbus Circle",
+   "source": "https://en.wikipedia.org/wiki/Hearst_Tower_(Manhattan)"
+  },
+  {
+   "claim": "The base is the six-storey cast-stone Hearst Magazine Building by Joseph Urban, completed in 1928",
+   "source": "https://www.archdaily.com/204701/flashback-hearst-tower-foster-and-partners"
+  },
+  {
+   "claim": "The 1928 base was intended for a skyscraper that was never built because of the Great Depression",
+   "source": "https://dac.dk/en/magazine/places/hearst-tower-609"
+  },
+  {
+   "claim": "The base is a designated New York City landmark; its facade was retained on its exterior faces while the interior was demolished",
+   "source": "https://www.bdcnetwork.com/home/article/55143895/building-on-tradition"
+  },
+  {
+   "claim": "The tower is joined to the old facade at the seventh level by a horizontal glass skylight spanning about 40 ft",
+   "source": "https://www.aisc.org/globalassets/modern-steel/archives/2007/04/2007v04_something_old.pdf"
+  },
+  {
+   "claim": "New tower of 46 storeys, about 182 m (597 ft) tall (some sources give 42 or 44 storeys; 46 is WSP's figure)",
+   "source": "https://www.wsp.com/en-us/projects/hearst-tower-new-york"
+  },
+  {
+   "claim": "Diagrid of triangulated steel frames, each triangle four storeys high",
+   "source": "https://dac.dk/en/magazine/places/hearst-tower-609"
+  },
+  {
+   "claim": "The diagrid needed 10,480 tons of structural steel, about 20% less than a conventional frame, a saving of some 2,000 tons",
+   "source": "https://www.bdcnetwork.com/home/article/55143895/building-on-tradition"
+  },
+  {
+   "claim": "About 85% of the structural steel came from recycled material",
+   "source": "https://constructalia.arcelormittal.com/en/67/89/133/language/IT"
+  },
+  {
+   "claim": "Rainwater from the roof is stored in a 14,000-gallon basement tank and used for cooling, irrigation and the Icefall",
+   "source": "https://www.sherwin-williams.com/architects-specifiers-designers/education/project-profiles/sw-article-pro-towerpower"
+  },
+  {
+   "claim": "Icefall: a three-storey glass water feature, fed by rainwater, cools the atrium in summer and humidifies it in winter; the entrance escalators run through it",
+   "source": "https://siny.org/?p=20"
+  },
+  {
+   "claim": "First new occupied office building in New York City to earn LEED Gold (2006); later LEED Platinum for operations",
+   "source": "https://trellis.net/article/hearst-tower-nyc-perkinswill-atlanta-earn-top-leed-ratings/"
+  },
+  {
+   "claim": "Atrium about 95 ft tall inside the old shell, from ground to the start of offices at the 10th floor",
+   "source": "https://www.wsp.com/en-us/projects/hearst-tower-new-york"
+  }
+ ]
+}

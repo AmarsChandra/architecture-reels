@@ -1,0 +1,25 @@
+{
+ "building": "Rolex Learning Center",
+ "city": "Lausanne",
+ "architect": "SANAA (Kazuyo Sejima, Ryue Nishizawa)",
+ "year": 2010,
+ "facts": [
+  {"claim": "Library and learning hub of EPFL (Swiss Federal Institute of Technology, Lausanne), inaugurated 22 February 2010", "source": "https://www.wikiwand.com/en/articles/Rolex_Learning_Center"},
+  {"claim": "Conceived as one single, fluid open space on one storey, with almost no traditional partitions, so students and researchers from all disciplines mingle", "source": "https://architectuul.com/architecture/rolex-learning-center"},
+  {"claim": "Footprint 166.5 m x 121.5 m (about 20,000 m2)", "source": "https://www.wikiwand.com/en/articles/Rolex_Learning_Center"},
+  {"claim": "Derived comparison: 166.5 m is more than one and a half football pitches (FIFA standard pitch 105 m; 1.5 x 105 = 157.5 m)", "source": "derived from the 166.5 m length and the 105 m FIFA standard pitch length", "derived": true},
+  {"claim": "Instead of steps, stairs or walls, the undulating floor forms hills, valleys and plateaus that separate work areas and create quiet zones", "source": "https://architectuul.com/architecture/rolex-learning-center"},
+  {"claim": "Glazed patios (holes through the building) bring daylight into all parts of the one-storey building and act as social spaces", "source": "https://www.swissinfo.ch/eng/sci-tech/futuristic-student-centre-opens-doors/8323180"},
+  {"claim": "The building lifts up along its sides, creating openness underneath that invites people to walk under it to one main entrance at the centre", "source": "https://www.designboom.com/architecture/sanaa-rolex-learning-center/"},
+  {"claim": "Structure: two 3-D concrete shells resting on 11 arches (4 arches 30-40 m long under the small shell, 7 arches 55-90 m long under the large one)", "source": "https://arqa.com/english-es/architecture-es/rolex-learning-center-in-lausanne-switzerland.html"},
+  {"claim": "Shell shapes were found with engineers by computer simulation to minimise bending stresses", "source": "https://www.designboom.com/architecture/sanaa-rolex-learning-center/"},
+  {"claim": "The arches are tied by underground pre-stressed cables (supplier Freyssinet)", "source": "https://arqa.com/english-es/architecture-es/rolex-learning-center-in-lausanne-switzerland.html"},
+  {"claim": "Roof is a steel grid resting on slender columns fixed to the shell, following the floor's undulation", "source": "https://www.bollinger-grohmann.com/en.projects.epfl-rolex-learning-center.html"},
+  {"claim": "Inclined elevators: glass boxes adapted from standard lifts carry people with reduced mobility up the slopes; ramps and a lift platform also used", "source": "https://architectuul.com/architecture/rolex-learning-center"},
+  {"claim": "Library of about 500,000 volumes (half a million books)", "source": "https://www.wikiwand.com/en/articles/Rolex_Learning_Center"},
+  {"claim": "860 student workplaces", "source": "https://www.wikiwand.com/en/articles/Rolex_Learning_Center"},
+  {"claim": "Upper levels look out over the campus, Lake Geneva and the Alps", "source": "https://www.designboom.com/architecture/sanaa-rolex-learning-center/"},
+  {"claim": "Construction lasted 30 months", "source": "https://www.swissinfo.ch/eng/futuristic-learning/8315358"}
+ ],
+ "not_used_conflicting": "Patio count (14 vs 5), formwork count (1,400 vs 4,000), cost (CHF 100M vs 110M), cable count (70, single source) left out of the script."
+}
