@@ -1,0 +1,16 @@
+{
+ "building": "The Eden Project (Biomes)",
+ "city": "St Austell, Cornwall, UK",
+ "architect": "Nicholas Grimshaw & Partners, with MERO (steel structure)",
+ "year": 2001,
+ "facts": [
+  {"claim": "The Eden Project is located in a reclaimed china-clay pit that was in use for over 160 years", "source": "https://en.wikipedia.org/wiki/Eden_Project"},
+  {"claim": "Grimshaw's first design, based on the Eurostar terminal at Waterloo, was unable to cope with the shifting shape of the clay pit", "source": "https://ingenia.org.uk/articles/how-an-eden-was-created-in-cornwall/"},
+  {"claim": "Thinking about the pit's uneven and shifting ground, he came up with the idea of soap bubbles, as they adapt to any surface they settle on", "source": "https://ingenia.org.uk/articles/how-an-eden-was-created-in-cornwall/"},
+  {"claim": "The biomes consist of hundreds of hexagonal and pentagonal inflated ETFE cells (air pillows) supported by steel framing", "source": "https://en.wikipedia.org/wiki/Eden_Project"},
+  {"claim": "The largest biome is 240 m long, 55 m high and 110 m wide", "source": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/eden-project"},
+  {"claim": "A record-breaking 230 miles of metal scaffolding was used to build the biomes", "source": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/eden-project"},
+  {"claim": "The biomes were completed and the project opened in 2001 (March/April 2001)", "source": "https://en.wikipedia.org/wiki/Eden_Project"},
+  {"claim": "The Rainforest Biome houses a humid tropical rainforest with plants from around the world", "source": "https://en.wikipedia.org/wiki/Eden_Project"}
+ ]
+}

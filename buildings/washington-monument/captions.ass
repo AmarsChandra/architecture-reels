@@ -1,0 +1,105 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}America wants a
+Dialogue: 0,0:00:00.80,0:00:01.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Monument to George
+Dialogue: 0,0:00:01.62,0:00:02.69,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Washington
+Dialogue: 0,0:00:02.70,0:00:03.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So tall the
+Dialogue: 0,0:00:03.20,0:00:04.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Whole capital can
+Dialogue: 0,0:00:04.02,0:00:04.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}See it
+Dialogue: 0,0:00:04.56,0:00:04.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:04.94,0:00:05.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:05.76,0:00:06.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant marble
+Dialogue: 0,0:00:06.46,0:00:07.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Obelisk
+Dialogue: 0,0:00:07.08,0:00:07.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wrapped in a
+Dialogue: 0,0:00:07.76,0:00:08.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fancy ring of
+Dialogue: 0,0:00:08.42,0:00:09.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Columns
+Dialogue: 0,0:00:09.20,0:00:10.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.12,0:00:11.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Those columns cost
+Dialogue: 0,0:00:11.04,0:00:11.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A fortune
+Dialogue: 0,0:00:11.72,0:00:12.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So they get
+Dialogue: 0,0:00:12.18,0:00:12.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cut
+Dialogue: 0,0:00:12.80,0:00:13.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And it's just
+Dialogue: 0,0:00:13.24,0:00:14.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The obelisk
+Dialogue: 0,0:00:14.22,0:00:14.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Work starts on
+Dialogue: 0,0:00:14.88,0:00:16.05,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}July 4
+Dialogue: 0,0:00:16.12,0:00:17.83,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1848
+Dialogue: 0,0:00:17.98,0:00:18.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the stone
+Dialogue: 0,0:00:18.50,0:00:19.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tower climbs about
+Dialogue: 0,0:00:19.46,0:00:20.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}150 feet
+Dialogue: 0,0:00:20.78,0:00:21.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But here's the
+Dialogue: 0,0:00:21.20,0:00:21.95,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Catch
+Dialogue: 0,0:00:21.98,0:00:24.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1854 the
+Dialogue: 0,0:00:24.06,0:00:25.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Money runs out
+Dialogue: 0,0:00:25.02,0:00:25.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And construction just
+Dialogue: 0,0:00:25.94,0:00:26.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stops
+Dialogue: 0,0:00:26.58,0:00:27.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For years and
+Dialogue: 0,0:00:27.20,0:00:27.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Years
+Dialogue: 0,0:00:27.90,0:00:28.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant unfinished
+Dialogue: 0,0:00:28.88,0:00:29.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stump just sits
+Dialogue: 0,0:00:29.66,0:00:30.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}There in the
+Dialogue: 0,0:00:30.20,0:00:31.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Middle of town
+Dialogue: 0,0:00:31.14,0:00:31.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:31.68,0:00:32.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}When work finally
+Dialogue: 0,0:00:32.54,0:00:33.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Restarts
+Dialogue: 0,0:00:33.50,0:00:34.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The new marble
+Dialogue: 0,0:00:34.04,0:00:35.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Doesn't quite match
+Dialogue: 0,0:00:35.00,0:00:35.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The old
+Dialogue: 0,0:00:35.72,0:00:36.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the monument
+Dialogue: 0,0:00:36.26,0:00:37.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gets a stripe
+Dialogue: 0,0:00:37.26,0:00:37.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a clear
+Dialogue: 0,0:00:37.78,0:00:38.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Color change partway
+Dialogue: 0,0:00:38.88,0:00:39.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up
+Dialogue: 0,0:00:39.22,0:00:39.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inside
+Dialogue: 0,0:00:39.74,0:00:40.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The stairwell gets
+Dialogue: 0,0:00:40.38,0:00:41.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lined with memorial
+Dialogue: 0,0:00:41.34,0:00:42.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stones
+Dialogue: 0,0:00:42.24,0:00:42.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sent in from
+Dialogue: 0,0:00:42.88,0:00:43.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}States and groups
+Dialogue: 0,0:00:43.94,0:00:44.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then on December
+Dialogue: 0,0:00:44.50,0:00:45.37,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}6
+Dialogue: 0,0:00:45.76,0:00:47.25,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1884
+Dialogue: 0,0:00:47.28,0:00:47.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A little pyramid
+Dialogue: 0,0:00:47.94,0:00:48.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of aluminum
+Dialogue: 0,0:00:48.82,0:00:49.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 100 ounces
+Dialogue: 0,0:00:49.98,0:00:50.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Goes on top
+Dialogue: 0,0:00:50.96,0:00:51.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It tops out
+Dialogue: 0,0:00:51.52,0:00:53.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At 555 feet
+Dialogue: 0,0:00:53.38,0:00:54.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The tallest structure
+Dialogue: 0,0:00:54.16,0:00:55.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the world
+Dialogue: 0,0:00:55.04,0:00:55.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:55.56,0:00:56.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:56.14,0:00:56.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus flies all
+Dialogue: 0,0:00:56.86,0:00:57.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The way up
+Dialogue: 0,0:00:57.30,0:00:57.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To touch the
+Dialogue: 0,0:00:57.94,0:00:58.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shiny tip
+Dialogue: 0,0:00:58.46,0:00:59.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}He sees his
+Dialogue: 0,0:00:59.08,0:00:59.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reflection in the
+Dialogue: 0,0:00:59.94,0:01:00.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Aluminum
+Dialogue: 0,0:01:00.70,0:01:01.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And starts a
+Dialogue: 0,0:01:01.32,0:01:02.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Staring contest with
+Dialogue: 0,0:01:02.34,0:01:02.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Himself
+Dialogue: 0,0:01:02.94,0:01:03.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:03.34,0:01:04.19,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:04.28,0:01:05.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's dedicated in
+Dialogue: 0,0:01:05.12,0:01:06.77,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1885
+Dialogue: 0,0:01:07.34,0:01:08.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still wearing that
+Dialogue: 0,0:01:08.08,0:01:08.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stripe that tells
+Dialogue: 0,0:01:08.82,0:01:09.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole story
+Dialogue: 0,0:01:09.84,0:01:10.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:10.18,0:01:10.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:10.88,0:01:11.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:11.46,0:01:12.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Washington
+Dialogue: 0,0:01:12.40,0:01:13.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Monument
+Dialogue: 0,0:01:13.28,0:01:13.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:13.50,0:01:14.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:14.02,0:01:15.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

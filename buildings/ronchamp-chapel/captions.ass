@@ -1,0 +1,101 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.29,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1944
+Dialogue: 0,0:00:01.58,0:00:02.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A hilltop chapel
+Dialogue: 0,0:00:02.50,0:00:03.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In eastern France
+Dialogue: 0,0:00:03.46,0:00:04.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gets wrecked during
+Dialogue: 0,0:00:04.42,0:00:05.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The war
+Dialogue: 0,0:00:05.04,0:00:05.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.42,0:00:06.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.24,0:00:06.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rebuild the old
+Dialogue: 0,0:00:06.82,0:00:07.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chapel
+Dialogue: 0,0:00:07.18,0:00:07.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a pointy
+Dialogue: 0,0:00:07.94,0:00:08.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Roof and straight
+Dialogue: 0,0:00:08.54,0:00:09.35,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walls
+Dialogue: 0,0:00:09.38,0:00:10.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.20,0:00:11.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On pilgrimage days
+Dialogue: 0,0:00:11.54,0:00:12.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Huge crowds climb
+Dialogue: 0,0:00:12.54,0:00:13.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}This hill
+Dialogue: 0,0:00:13.42,0:00:14.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Far more than
+Dialogue: 0,0:00:14.02,0:00:14.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A small chapel
+Dialogue: 0,0:00:14.74,0:00:15.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Can hold
+Dialogue: 0,0:00:15.54,0:00:16.83,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1950
+Dialogue: 0,0:00:16.94,0:00:17.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The church asks
+Dialogue: 0,0:00:17.74,0:00:18.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Le Corbusier to
+Dialogue: 0,0:00:18.60,0:00:19.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design something totally
+Dialogue: 0,0:00:19.68,0:00:20.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}New
+Dialogue: 0,0:00:20.14,0:00:20.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}He reuses stones
+Dialogue: 0,0:00:20.98,0:00:21.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From the wrecked
+Dialogue: 0,0:00:21.52,0:00:22.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chapel
+Dialogue: 0,0:00:22.28,0:00:23.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hiding them inside
+Dialogue: 0,0:00:23.16,0:00:24.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thick curving walls
+Dialogue: 0,0:00:24.52,0:00:25.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The roof swoops
+Dialogue: 0,0:00:25.12,0:00:25.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up like a
+Dialogue: 0,0:00:25.62,0:00:26.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant shell
+Dialogue: 0,0:00:26.62,0:00:27.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inspired by a
+Dialogue: 0,0:00:27.48,0:00:28.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crab shell he
+Dialogue: 0,0:00:28.14,0:00:28.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Picked up on
+Dialogue: 0,0:00:28.62,0:00:28.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A beach
+Dialogue: 0,0:00:28.92,0:00:29.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But here's the
+Dialogue: 0,0:00:29.66,0:00:30.37,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Catch
+Dialogue: 0,0:00:30.38,0:00:31.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A concrete roof
+Dialogue: 0,0:00:31.24,0:00:31.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That heavy could
+Dialogue: 0,0:00:31.90,0:00:32.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crush the walls
+Dialogue: 0,0:00:32.58,0:00:33.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And leave it
+Dialogue: 0,0:00:33.10,0:00:33.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Dark inside
+Dialogue: 0,0:00:33.90,0:00:34.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:34.40,0:00:34.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:34.94,0:00:35.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The roof sits
+Dialogue: 0,0:00:35.42,0:00:36.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On hidden columns
+Dialogue: 0,0:00:36.72,0:00:37.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Leaving a thin
+Dialogue: 0,0:00:37.38,0:00:37.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gap
+Dialogue: 0,0:00:37.98,0:00:38.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So a strip
+Dialogue: 0,0:00:38.42,0:00:39.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of light glows
+Dialogue: 0,0:00:39.16,0:00:39.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right under it
+Dialogue: 0,0:00:39.96,0:00:40.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The south wall
+Dialogue: 0,0:00:40.52,0:00:41.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gets punched with
+Dialogue: 0,0:00:41.32,0:00:42.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Deep windows of
+Dialogue: 0,0:00:42.16,0:00:43.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Colored glass
+Dialogue: 0,0:00:43.12,0:00:44.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}All different sizes
+Dialogue: 0,0:00:44.30,0:00:44.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And for the
+Dialogue: 0,0:00:44.58,0:00:45.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Big crowds
+Dialogue: 0,0:00:45.48,0:00:46.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}There's an outdoor
+Dialogue: 0,0:00:46.22,0:00:46.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Altar
+Dialogue: 0,0:00:46.94,0:00:47.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So services can
+Dialogue: 0,0:00:47.88,0:00:48.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Happen out on
+Dialogue: 0,0:00:48.46,0:00:49.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The grass
+Dialogue: 0,0:00:49.20,0:00:49.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rain slides off
+Dialogue: 0,0:00:49.94,0:00:50.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The roof through
+Dialogue: 0,0:00:50.46,0:00:51.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A big spout
+Dialogue: 0,0:00:51.38,0:00:52.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Splashing into a
+Dialogue: 0,0:00:52.18,0:00:53.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pool below
+Dialogue: 0,0:00:53.02,0:00:53.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It opens in
+Dialogue: 0,0:00:53.72,0:00:54.99,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1955
+Dialogue: 0,0:00:55.44,0:00:56.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And in 2016
+Dialogue: 0,0:00:56.90,0:00:57.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It joins the
+Dialogue: 0,0:00:57.76,0:00:59.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}World heritage list
+Dialogue: 0,0:00:59.02,0:00:59.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:00:59.36,0:01:00.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:00.02,0:01:00.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sun sets
+Dialogue: 0,0:01:00.88,0:01:01.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The colored windows
+Dialogue: 0,0:01:01.64,0:01:02.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glow
+Dialogue: 0,0:01:02.28,0:01:02.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the white
+Dialogue: 0,0:01:02.72,0:01:03.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walls turn gold
+Dialogue: 0,0:01:03.68,0:01:04.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the hill
+Dialogue: 0,0:01:04.42,0:01:05.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}This is Notre-Dame
+Dialogue: 0,0:01:05.10,0:01:05.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Du Haut
+Dialogue: 0,0:01:05.52,0:01:06.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Ronchamp
+Dialogue: 0,0:01:06.60,0:01:07.19,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}France
+Dialogue: 0,0:01:07.28,0:01:07.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:07.28,0:01:08.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:08.02,0:01:09.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

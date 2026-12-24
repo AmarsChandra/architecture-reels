@@ -1,0 +1,19 @@
+{
+ "building": "Tokyo Skytree",
+ "city": "Tokyo, Japan",
+ "architect": "Nikken Sekkei",
+ "year": 2012,
+ "facts": [
+  {"claim": "Groundbreaking ceremony held on 14 July 2008", "source": "https://en.wikipedia.org/wiki/Tokyo_Skytree"},
+  {"claim": "A new tower was needed because Tokyo Tower, surrounded by high-rise buildings, was not tall enough for complete digital broadcast coverage", "source": "https://en.wikipedia.org/wiki/Tokyo_Skytree"},
+  {"claim": "Final height is 634 m, reached on 18 March 2011", "source": "https://en.wikipedia.org/wiki/Tokyo_Skytree"},
+  {"claim": "To match Tokyo Tower's height-to-base ratio, the 634 m tower would need a base 181 m wide; the narrow site did not allow it", "source": "https://www.nippon.com/en/views/b01101"},
+  {"claim": "The base is an equilateral triangle about 68 m per side, gradually becoming a circle as the tower rises", "source": "https://www.nippon.com/en/views/b01101"},
+  {"claim": "A reinforced concrete central column (shinbashira), inspired by pagoda design, sways out of phase with the steel tower to counteract earthquake shaking", "source": "https://www.tokyoupdates.metro.tokyo.lg.jp/en/post-1153"},
+  {"claim": "The height 634 reads as 6 (mu), 3 (sa), 4 (shi): Musashi, an old name for the region", "source": "https://en.wikipedia.org/wiki/Tokyo_Skytree"},
+  {"claim": "Opened on 22 May 2012", "source": "https://en.wikipedia.org/wiki/Tokyo_Skytree"},
+  {"claim": "Observation decks at 350 m (Tembo Deck) and 450 m (Tembo Galleria)", "source": "https://www.nippon.com/en/guide-to-japan/gu9002189/"},
+  {"claim": "Two lighting patterns (light blue Iki and purple Miyabi) alternate every other day", "source": "https://en.wikipedia.org/wiki/Tokyo_Skytree"},
+  {"claim": "LED lighting creates a shooting star effect once every 30 minutes", "source": "https://www.nippon.com/en/articles/-/12382"}
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "slug": "gol-gumbaz",
+ "title": "How Gol Gumbaz was designed",
+ "sentences": [
+  {
+   "text": "Your job: roof a giant square hall in Bijapur with one dome, and no columns inside.",
+   "visual": "fast low fly through a busy Bijapur street, rickshaws and people, empty plot with a ghost dome"
+  },
+  {
+   "text": "So you start simple: four thick walls, and a round dome dropped on top.",
+   "visual": "cube walls rise, dome drops onto the square"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the corner where the dome overhangs"
+  },
+  {
+   "text": "A circle on a square leaves four empty corners, with nothing under the dome.",
+   "visual": "top-down x-ray, four red corner gaps glow, 'THIN AIR' label"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on an inside corner of the hall"
+  },
+  {
+   "text": "You throw eight giant arches across the hall, from two squares twisted against each other.",
+   "visual": "two rotated squares drawn on the floor, eight arches grow from them"
+  },
+  {
+   "text": "Where they cross, they fill the corners with chunky shelves called pendentives, and the square becomes a ring.",
+   "visual": "pendentive masses fill in, glowing ring forms on top"
+  },
+  {
+   "text": "Trouble is, this dome is forty four metres across and about three and a half metres thick.",
+   "visual": "dome lowers onto ring, span rod 44 m and thickness label"
+  },
+  {
+   "text": "But a dome that heavy wants to spread out and shove the walls over.",
+   "visual": "red arrows push outward, walls tilt"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "close on the pendentive mass"
+  },
+  {
+   "text": "You pile up the masonry so its weight leans inward, pushing right back against the dome.",
+   "visual": "x-ray: heavy pendentives glow, arrows point inward, walls straighten"
+  },
+  {
+   "text": "Then you brace every corner with an eight sided tower, seven storeys tall, with a staircase inside.",
+   "visual": "four octagonal towers rise storey by storey, cut-away staircase"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly up toward the base of the dome"
+  },
+  {
+   "text": "The dome sits back from the edge, leaving a ledge that becomes a gallery all the way around.",
+   "visual": "gallery ring with railing appears, visitors walk around it"
+  },
+  {
+   "text": "Whisper against the wall, and someone on the far side hears you, then the echo repeats several times.",
+   "visual": "sound ripples travel around the gallery to a listener, rings repeat"
+  },
+  {
+   "text": "Gus the pigeon tries one quiet coo, and gets heckled by his own echo over and over.",
+   "visual": "Gus on the gallery rail, 'coo' bubbles bounce back around him"
+  },
+  {
+   "text": "For the grand finale, the floor below covers about seventeen hundred square metres, more than six tennis courts, with nothing holding up the middle.",
+   "visual": "floor x-ray: six tennis courts slide in, open hall, no columns"
+  },
+  {
+   "text": "It was built as the mausoleum of sultan Muhammad Adil Shah, and it's still one of the biggest domes on Earth.",
+   "visual": "quiet orbit of the tomb platform inside, then outside"
+  },
+  {
+   "text": "And that, my friend, is how you design Gol Gumbaz in Bijapur.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the top of the dome"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "slug": "falkirk-wheel",
+ "title": "How the Falkirk Wheel was designed",
+ "sentences": [
+  {
+   "text": "Scotland wants to reconnect two canals, but one sits 24 metres higher than the other.",
+   "visual": "two canals at different heights with a gap between, a boat stops at the edge"
+  },
+  {
+   "text": "So you start simple: a staircase of locks, the way canals have always climbed hills.",
+   "visual": "a flight of locks steps up the hillside"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "a boat waits in a lock"
+  },
+  {
+   "text": "Locks are slow, and every trip pours away thousands of tonnes of water.",
+   "visual": "water gushes out of lock gates, clock spins"
+  },
+  {
+   "text": "So you go a little bit mad and build a giant spinning wheel instead.",
+   "visual": "locks vanish, a huge steel wheel rises"
+  },
+  {
+   "text": "Two arms, each holding a water-filled bathtub for boats called a gondola.",
+   "visual": "gondolas fill with water"
+  },
+  {
+   "text": "Boats float into the bottom one, and the whole wheel rotates to lift them to the top.",
+   "visual": "boat sails in, wheel turns, boat rises"
+  },
+  {
+   "text": "Trouble is, each full gondola weighs about 250 tonnes.",
+   "visual": "weight label, wheel strains"
+  },
+  {
+   "text": "Spinning that sounds like it needs a power station.",
+   "visual": "power station with smoke appears, red X"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "close on a boat in a gondola"
+  },
+  {
+   "text": "Archimedes worked this out in ancient Greece: a floating boat pushes out exactly its own weight in water.",
+   "visual": "boat enters, water spills over, scales"
+  },
+  {
+   "text": "So both gondolas always weigh the same, boat or no boat, and the wheel stays perfectly balanced.",
+   "visual": "balance scale with two gondolas level"
+  },
+  {
+   "text": "One half turn uses about 1.5 kilowatt hours, roughly what it takes to boil eight kettles.",
+   "visual": "eight kettles steam in a row"
+  },
+  {
+   "text": "But the gondolas must stay level as the wheel turns, or the boats would tip right out.",
+   "visual": "a gondola tilts, boat slides"
+  },
+  {
+   "text": "So gears inside the arms turn them back, keeping every boat flat the whole way round.",
+   "visual": "cutaway gears spin, gondolas stay level"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "Gus floats in"
+  },
+  {
+   "text": "Gus paddles into a gondola, rides the wheel to the top, and immediately demands another go.",
+   "visual": "Gus on a tiny boat rides up"
+  },
+  {
+   "text": "For the grand finale, boats at the top sail straight along an aqueduct and into a tunnel.",
+   "visual": "boat crosses the aqueduct into the tunnel"
+  },
+  {
+   "text": "It opens in 2002, the only rotating boat lift in the world.",
+   "visual": "crowds, golden light"
+  },
+  {
+   "text": "And that, my friend, is how you design the Falkirk Wheel in Scotland.",
+   "visual": "reveal title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the wheel arm with Next bubble"
+  }
+ ]
+}

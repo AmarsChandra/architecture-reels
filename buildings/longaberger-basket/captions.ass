@@ -1,0 +1,103 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your boss runs
+Dialogue: 0,0:00:00.68,0:00:01.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A basket company
+Dialogue: 0,0:00:01.54,0:00:02.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And he wants
+Dialogue: 0,0:00:02.34,0:00:03.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A headquarters that
+Dialogue: 0,0:00:03.24,0:00:04.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Looks exactly like
+Dialogue: 0,0:00:04.24,0:00:05.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}His best-selling basket
+Dialogue: 0,0:00:05.66,0:00:06.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Not inspired by
+Dialogue: 0,0:00:06.42,0:00:06.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It
+Dialogue: 0,0:00:06.80,0:00:07.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The basket itself
+Dialogue: 0,0:00:07.60,0:00:08.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just bigger
+Dialogue: 0,0:00:08.48,0:00:08.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you take
+Dialogue: 0,0:00:08.80,0:00:09.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Medium Market
+Dialogue: 0,0:00:09.58,0:00:10.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Basket and scale
+Dialogue: 0,0:00:10.72,0:00:11.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It up 160
+Dialogue: 0,0:00:11.68,0:00:12.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Times
+Dialogue: 0,0:00:12.54,0:00:13.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That gives you
+Dialogue: 0,0:00:13.04,0:00:14.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Seven stories and
+Dialogue: 0,0:00:14.26,0:00:16.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}180,000 square feet
+Dialogue: 0,0:00:16.22,0:00:16.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of offices
+Dialogue: 0,0:00:16.92,0:00:17.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:17.80,0:00:18.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A real basket
+Dialogue: 0,0:00:18.46,0:00:19.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is woven from
+Dialogue: 0,0:00:19.20,0:00:20.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thin strips of
+Dialogue: 0,0:00:20.00,0:00:20.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Maple
+Dialogue: 0,0:00:20.54,0:00:21.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You cannot weave
+Dialogue: 0,0:00:21.16,0:00:22.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}An office building
+Dialogue: 0,0:00:22.08,0:00:22.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you build
+Dialogue: 0,0:00:22.54,0:00:23.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A normal steel
+Dialogue: 0,0:00:23.40,0:00:23.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Frame
+Dialogue: 0,0:00:23.78,0:00:24.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And wrap it
+Dialogue: 0,0:00:24.64,0:00:25.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In panels painted
+Dialogue: 0,0:00:25.46,0:00:26.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To look like
+Dialogue: 0,0:00:26.10,0:00:26.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Woven wood
+Dialogue: 0,0:00:26.84,0:00:27.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the walls
+Dialogue: 0,0:00:27.28,0:00:28.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lean outward
+Dialogue: 0,0:00:28.28,0:00:28.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wider at the
+Dialogue: 0,0:00:28.90,0:00:29.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top
+Dialogue: 0,0:00:29.14,0:00:29.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just like the
+Dialogue: 0,0:00:29.98,0:00:30.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Real thing
+Dialogue: 0,0:00:30.96,0:00:31.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:31.66,0:00:32.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The handles
+Dialogue: 0,0:00:32.44,0:00:33.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A basket needs
+Dialogue: 0,0:00:33.04,0:00:33.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Two big handles
+Dialogue: 0,0:00:33.96,0:00:34.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And these weigh
+Dialogue: 0,0:00:34.92,0:00:36.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 150 tons
+Dialogue: 0,0:00:36.62,0:00:37.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You plant them
+Dialogue: 0,0:00:37.04,0:00:37.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the walls
+Dialogue: 0,0:00:37.58,0:00:38.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And arch them
+Dialogue: 0,0:00:38.48,0:00:39.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Over the roof
+Dialogue: 0,0:00:39.26,0:00:39.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But the roof
+Dialogue: 0,0:00:39.70,0:00:40.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is a glass
+Dialogue: 0,0:00:40.26,0:00:41.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Skylight over a
+Dialogue: 0,0:00:41.28,0:00:42.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Huge atrium
+Dialogue: 0,0:00:42.06,0:00:42.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In winter
+Dialogue: 0,0:00:42.56,0:00:43.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ice could form
+Dialogue: 0,0:00:43.10,0:00:44.25,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the handles
+Dialogue: 0,0:00:44.26,0:00:44.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slide off
+Dialogue: 0,0:00:44.66,0:00:45.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And smash straight
+Dialogue: 0,0:00:45.46,0:00:46.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Through the glass
+Dialogue: 0,0:00:46.40,0:00:46.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you heat
+Dialogue: 0,0:00:46.78,0:00:47.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The handles
+Dialogue: 0,0:00:47.30,0:00:48.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the ice
+Dialogue: 0,0:00:48.16,0:00:48.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Never gets a
+Dialogue: 0,0:00:48.86,0:00:49.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chance
+Dialogue: 0,0:00:49.54,0:00:50.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus finds the
+Dialogue: 0,0:00:50.12,0:00:50.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Warmest perch in
+Dialogue: 0,0:00:50.92,0:00:52.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ohio and refuses
+Dialogue: 0,0:00:52.14,0:00:52.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To leave
+Dialogue: 0,0:00:52.84,0:00:53.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole thing
+Dialogue: 0,0:00:53.36,0:00:54.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Opens in 1997
+Dialogue: 0,0:00:54.80,0:00:56.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At around 30
+Dialogue: 0,0:00:56.56,0:00:57.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Million dollars
+Dialogue: 0,0:00:57.48,0:00:58.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Years later the
+Dialogue: 0,0:00:58.22,0:00:59.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Company moves out
+Dialogue: 0,0:00:59.12,0:00:59.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the basket
+Dialogue: 0,0:00:59.94,0:01:00.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sells for about
+Dialogue: 0,0:01:00.80,0:01:02.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1.2 million dollars
+Dialogue: 0,0:01:02.46,0:01:03.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Today it still
+Dialogue: 0,0:01:03.20,0:01:03.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sits by the
+Dialogue: 0,0:01:03.84,0:01:04.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Road
+Dialogue: 0,0:01:04.40,0:01:05.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Waiting for someone
+Dialogue: 0,0:01:05.22,0:01:05.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To fill it
+Dialogue: 0,0:01:05.74,0:01:06.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:06.16,0:01:06.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:06.96,0:01:07.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:07.48,0:01:08.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Longaberger
+Dialogue: 0,0:01:08.68,0:01:09.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Basket Building in
+Dialogue: 0,0:01:09.54,0:01:10.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ohio
+Dialogue: 0,0:01:10.38,0:01:10.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:10.38,0:01:11.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:11.10,0:01:12.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

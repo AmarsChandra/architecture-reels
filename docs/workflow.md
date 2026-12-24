@@ -62,7 +62,7 @@ Everything below runs headless in a cloud container: Linux, ffmpeg, headless Chr
 
 ```
 topics.csv → [1 Pick] → [2 Research] → [3 Script] → [4 Voice] → [5 Timing] → [6 Storyboard]
-          → [7 Scene code] → [8 Render] → [9 Captions+Mix] → [10 QA] → out/<slug>.mp4 + post.txt
+          → [7 Scene code] → [8 Render] → [9 Captions+Mix] → [10 QA] → videos/<slug>.mp4 + caption.txt
 ```
 
 ### Stage 1: Topic selection (automatic)
@@ -137,7 +137,7 @@ Automatic checks:
 
 I also look at a contact sheet of the video, the same way I inspected this account, and re-render any shot where the object is off-screen or the camera clips through it.
 
-Output: `out/<slug>.mp4`, `post.txt` (caption + hashtags) and `sources.md`.
+Output: `videos/<slug>.mp4`, `videos/<slug>.caption.txt` (caption + hashtags) and `sources.md`.
 
 **Throughput:** about 15–25 minutes of compute per video, most of it rendering. Several videos can run in parallel overnight. Producing a week of daily posts in one batch is realistic.
 

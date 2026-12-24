@@ -1,0 +1,16 @@
+{
+ "building": "Parthenon",
+ "city": "Athens, Greece",
+ "architect": "Ictinus and Callicrates, with sculptor Phidias",
+ "year": -447,
+ "facts": [
+  {"claim": "Construction began in 447 BC; the building was completed in 438 BC, with decoration continuing to 432 BC", "source": "https://www.worldhistory.org/parthenon/"},
+  {"claim": "Architects Ictinus and Callicrates designed it; the sculptor Phidias directed the sculpture", "source": "https://www.history.com/articles/parthenon"},
+  {"claim": "An octostyle Doric temple: 8 columns across each end", "source": "https://en.wikipedia.org/wiki/Parthenon"},
+  {"claim": "The stylobate (the floor platform) curves deliberately upward toward the middle, traditionally explained as keeping it from looking saggy", "source": "https://www.smithsonianmag.com/smart-news/centuries-ago-an-architect-characterized-the-parthenons-curves-as-a-clever-optical-illusion-now-a-mathematician-begs-to-differ-180989520/"},
+  {"claim": "The columns bulge slightly (entasis), about 1 inch at mid-height; the corner columns are wider, traditionally to offset looking thinner against the bright sky", "source": "https://www.smithsonianmag.com/smart-news/centuries-ago-an-architect-characterized-the-parthenons-curves-as-a-clever-optical-illusion-now-a-mathematician-begs-to-differ-180989520/"},
+  {"claim": "The columns lean inward; extended, the end columns would meet several kilometres above the building", "source": "https://www.irishtimes.com/news/science/optical-refinements-at-the-parthenon-1.3531800"},
+  {"claim": "It housed Phidias's gold-and-ivory statue of Athena Parthenos, thought to be about 12 meters tall", "source": "https://www.worldhistory.org/parthenon/"},
+  {"claim": "In 1687 a Venetian bombardment ignited an Ottoman gunpowder store inside, blowing out the middle of the building", "source": "https://www.history.com/articles/parthenon"}
+ ]
+}

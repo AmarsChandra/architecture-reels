@@ -1,0 +1,104 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your city turned
+Dialogue: 0,0:00:00.72,0:00:01.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}An old riverbed
+Dialogue: 0,0:00:01.64,0:00:02.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into a park
+Dialogue: 0,0:00:02.30,0:00:03.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And wants a
+Dialogue: 0,0:00:03.16,0:00:04.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant dome cinema
+Dialogue: 0,0:00:04.00,0:00:04.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To show the
+Dialogue: 0,0:00:04.62,0:00:05.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Night sky
+Dialogue: 0,0:00:05.44,0:00:05.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.82,0:00:06.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.48,0:00:06.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a big
+Dialogue: 0,0:00:06.96,0:00:07.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Round dome sitting
+Dialogue: 0,0:00:07.80,0:00:08.91,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the grass
+Dialogue: 0,0:00:08.94,0:00:09.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.76,0:00:10.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A plain dome
+Dialogue: 0,0:00:10.40,0:00:11.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just looks like
+Dialogue: 0,0:00:11.26,0:00:12.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant golf
+Dialogue: 0,0:00:12.02,0:00:13.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ball somebody forgot
+Dialogue: 0,0:00:13.26,0:00:14.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the park
+Dialogue: 0,0:00:14.06,0:00:15.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:15.00,0:00:15.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You wrap the
+Dialogue: 0,0:00:15.38,0:00:15.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Dome in a
+Dialogue: 0,0:00:15.88,0:00:16.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Long shell
+Dialogue: 0,0:00:16.78,0:00:17.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Over 100 meters
+Dialogue: 0,0:00:17.60,0:00:18.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Long
+Dialogue: 0,0:00:18.24,0:00:18.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shaped like an
+Dialogue: 0,0:00:18.94,0:00:19.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eye
+Dialogue: 0,0:00:19.34,0:00:20.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The dome becomes
+Dialogue: 0,0:00:20.10,0:00:20.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The pupil
+Dialogue: 0,0:00:20.88,0:00:21.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Peeking out from
+Dialogue: 0,0:00:21.64,0:00:22.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inside the socket
+Dialogue: 0,0:00:22.74,0:00:23.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:23.18,0:00:23.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sitting on the
+Dialogue: 0,0:00:23.76,0:00:24.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grass
+Dialogue: 0,0:00:24.40,0:00:24.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It looks like
+Dialogue: 0,0:00:24.90,0:00:25.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Half an eye
+Dialogue: 0,0:00:25.54,0:00:26.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a sleepy
+Dialogue: 0,0:00:26.04,0:00:26.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One
+Dialogue: 0,0:00:26.42,0:00:26.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:26.90,0:00:27.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You float the
+Dialogue: 0,0:00:27.76,0:00:28.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Whole thing on
+Dialogue: 0,0:00:28.38,0:00:29.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A shallow pool
+Dialogue: 0,0:00:29.54,0:00:30.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}24,000 square metres
+Dialogue: 0,0:00:30.98,0:00:31.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of water
+Dialogue: 0,0:00:31.70,0:00:32.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the dome's
+Dialogue: 0,0:00:32.24,0:00:33.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reflection turns it
+Dialogue: 0,0:00:33.10,0:00:33.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into a full
+Dialogue: 0,0:00:33.58,0:00:34.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Round eyeball
+Dialogue: 0,0:00:34.76,0:00:35.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wide awake
+Dialogue: 0,0:00:35.54,0:00:35.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But an eye
+Dialogue: 0,0:00:35.98,0:00:36.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That never blinks
+Dialogue: 0,0:00:36.78,0:00:37.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is honestly a
+Dialogue: 0,0:00:37.78,0:00:38.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Little creepy
+Dialogue: 0,0:00:38.48,0:00:38.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you give
+Dialogue: 0,0:00:38.86,0:00:39.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It an eyelid
+Dialogue: 0,0:00:39.86,0:00:40.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A row of
+Dialogue: 0,0:00:40.32,0:00:41.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Metal slats that
+Dialogue: 0,0:00:41.24,0:00:41.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fold up to
+Dialogue: 0,0:00:41.84,0:00:42.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Open and drop
+Dialogue: 0,0:00:42.60,0:00:43.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down to close
+Dialogue: 0,0:00:43.72,0:00:44.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:44.18,0:00:44.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:44.68,0:00:45.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But a dome
+Dialogue: 0,0:00:45.14,0:00:45.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cinema needs a
+Dialogue: 0,0:00:45.90,0:00:47.03,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Huge screen
+Dialogue: 0,0:00:47.06,0:00:47.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So inside the
+Dialogue: 0,0:00:47.84,0:00:48.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pupil you curve
+Dialogue: 0,0:00:48.52,0:00:49.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}900 square metres
+Dialogue: 0,0:00:49.82,0:00:50.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of screen over
+Dialogue: 0,0:00:50.50,0:00:51.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The seats
+Dialogue: 0,0:00:51.22,0:00:52.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For films and
+Dialogue: 0,0:00:52.12,0:00:52.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A planetarium
+Dialogue: 0,0:00:52.82,0:00:53.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus starts a
+Dialogue: 0,0:00:53.60,0:00:54.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Staring contest with
+Dialogue: 0,0:00:54.54,0:00:54.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The building
+Dialogue: 0,0:00:54.96,0:00:56.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And loses when
+Dialogue: 0,0:00:56.04,0:00:56.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The eyelid winks
+Dialogue: 0,0:00:56.78,0:00:57.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At him
+Dialogue: 0,0:00:57.20,0:00:57.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:00:57.58,0:00:58.41,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:00:58.50,0:00:58.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It was the
+Dialogue: 0,0:00:58.80,0:00:59.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Very first building
+Dialogue: 0,0:00:59.60,0:01:00.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To open in
+Dialogue: 0,0:01:00.34,0:01:01.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole science
+Dialogue: 0,0:01:01.04,0:01:01.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Park
+Dialogue: 0,0:01:01.66,0:01:01.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:01.94,0:01:02.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:02.50,0:01:03.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:03.22,0:01:04.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design L'Hemisferic
+Dialogue: 0,0:01:04.36,0:01:05.31,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Valencia
+Dialogue: 0,0:01:05.40,0:01:05.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:05.42,0:01:06.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:06.18,0:01:07.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

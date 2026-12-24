@@ -1,0 +1,99 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Vienna wants new
+Dialogue: 0,0:00:00.72,0:00:01.93,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Council flats
+Dialogue: 0,0:00:02.00,0:00:02.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And it hires
+Dialogue: 0,0:00:02.40,0:00:03.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A painter who
+Dialogue: 0,0:00:03.14,0:00:04.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Absolutely hates straight
+Dialogue: 0,0:00:04.30,0:00:05.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lines
+Dialogue: 0,0:00:05.06,0:00:05.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.42,0:00:06.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.10,0:00:06.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A neat grey
+Dialogue: 0,0:00:06.78,0:00:07.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Block
+Dialogue: 0,0:00:07.42,0:00:08.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every window lined
+Dialogue: 0,0:00:08.24,0:00:09.51,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up like soldiers
+Dialogue: 0,0:00:09.62,0:00:10.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.44,0:00:11.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The painter thinks
+Dialogue: 0,0:00:11.02,0:00:11.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Straight lines are
+Dialogue: 0,0:00:11.96,0:00:12.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Boring
+Dialogue: 0,0:00:12.54,0:00:13.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the grid
+Dialogue: 0,0:00:13.06,0:00:13.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Has to go
+Dialogue: 0,0:00:13.84,0:00:14.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So every window
+Dialogue: 0,0:00:14.60,0:00:15.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gets a different
+Dialogue: 0,0:00:15.24,0:00:16.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Size
+Dialogue: 0,0:00:16.04,0:00:16.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A different shape
+Dialogue: 0,0:00:16.66,0:00:17.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a different
+Dialogue: 0,0:00:17.22,0:00:17.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Frame
+Dialogue: 0,0:00:17.72,0:00:18.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then the walls
+Dialogue: 0,0:00:18.18,0:00:19.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Get painted in
+Dialogue: 0,0:00:19.14,0:00:20.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Big bright patches
+Dialogue: 0,0:00:20.12,0:00:20.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of colour
+Dialogue: 0,0:00:20.88,0:00:21.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:21.68,0:00:22.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A new block
+Dialogue: 0,0:00:22.16,0:00:22.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Takes away the
+Dialogue: 0,0:00:22.82,0:00:23.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ground the plants
+Dialogue: 0,0:00:23.48,0:00:24.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Used to live
+Dialogue: 0,0:00:24.02,0:00:24.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On
+Dialogue: 0,0:00:24.40,0:00:24.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you give
+Dialogue: 0,0:00:24.76,0:00:25.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It back
+Dialogue: 0,0:00:25.52,0:00:26.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Soil on the
+Dialogue: 0,0:00:26.20,0:00:27.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Roofs and terraces
+Dialogue: 0,0:00:27.24,0:00:28.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And about 250
+Dialogue: 0,0:00:28.24,0:00:29.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trees and bushes
+Dialogue: 0,0:00:29.22,0:00:30.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Some trees even
+Dialogue: 0,0:00:30.40,0:00:31.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grow straight out
+Dialogue: 0,0:00:31.16,0:00:32.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the windows
+Dialogue: 0,0:00:32.14,0:00:33.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like tree tenants
+Dialogue: 0,0:00:33.06,0:00:33.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But a perfectly
+Dialogue: 0,0:00:33.60,0:00:34.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Flat floor is
+Dialogue: 0,0:00:34.68,0:00:35.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just another straight
+Dialogue: 0,0:00:35.60,0:00:36.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Line
+Dialogue: 0,0:00:36.18,0:00:36.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the floors
+Dialogue: 0,0:00:36.62,0:00:37.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Go up and
+Dialogue: 0,0:00:37.26,0:00:37.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down
+Dialogue: 0,0:00:37.86,0:00:38.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like walking across
+Dialogue: 0,0:00:38.70,0:00:39.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A gentle hill
+Dialogue: 0,0:00:39.78,0:00:40.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:40.16,0:00:40.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:40.70,0:00:41.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On top
+Dialogue: 0,0:00:41.32,0:00:42.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You add golden
+Dialogue: 0,0:00:42.02,0:00:43.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Onion domes
+Dialogue: 0,0:00:43.12,0:00:43.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just because they
+Dialogue: 0,0:00:43.82,0:00:44.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Look happy
+Dialogue: 0,0:00:44.60,0:00:45.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus tries to
+Dialogue: 0,0:00:45.14,0:00:45.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walk across the
+Dialogue: 0,0:00:45.80,0:00:46.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wavy floor
+Dialogue: 0,0:00:46.76,0:00:47.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And it does
+Dialogue: 0,0:00:47.14,0:00:48.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Not go well
+Dialogue: 0,0:00:48.00,0:00:48.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}He rolls straight
+Dialogue: 0,0:00:48.60,0:00:49.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out onto a
+Dialogue: 0,0:00:49.14,0:00:49.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Terrace and lands
+Dialogue: 0,0:00:49.82,0:00:50.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right in a
+Dialogue: 0,0:00:50.36,0:00:50.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tree
+Dialogue: 0,0:00:50.98,0:00:51.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Upside down
+Dialogue: 0,0:00:51.84,0:00:52.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:00:52.26,0:00:53.09,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:00:53.10,0:00:53.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It opens in
+Dialogue: 0,0:00:53.86,0:00:55.03,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1985
+Dialogue: 0,0:00:55.40,0:00:56.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And crowds come
+Dialogue: 0,0:00:56.24,0:00:56.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just to stare
+Dialogue: 0,0:00:56.90,0:00:57.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At a block
+Dialogue: 0,0:00:57.34,0:00:57.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of flats
+Dialogue: 0,0:00:57.80,0:00:58.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:00:58.48,0:00:59.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:00:59.10,0:00:59.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:00:59.78,0:01:01.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Hundertwasserhaus
+Dialogue: 0,0:01:01.12,0:01:01.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Vienna
+Dialogue: 0,0:01:01.94,0:01:02.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:02.22,0:01:02.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:02.74,0:01:03.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

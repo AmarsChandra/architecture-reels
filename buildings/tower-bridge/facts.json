@@ -1,0 +1,36 @@
+{
+ "building": "Tower Bridge",
+ "city": "London, United Kingdom",
+ "architect": "Horace Jones (architect) with John Wolfe Barry (engineer)",
+ "year": 1894,
+ "facts": [
+  {
+   "claim": "In the 1880s East London needed a new river crossing, but a fixed low bridge would block tall-masted ships sailing up to the busy Pool of London docks",
+   "source": "https://en.wikipedia.org/wiki/Tower_Bridge"
+  },
+  {
+   "claim": "Built 1886-1894 to designs by City architect Horace Jones, with engineer John Wolfe Barry; opened on 30 June 1894",
+   "source": "https://www.londonmuseum.org.uk/collections/london-stories/tower-bridge/"
+  },
+  {
+   "claim": "It is a combined bascule and suspension bridge: two (2) road decks (bascules) swing up to let ships through, between two (2) towers",
+   "source": "https://en.wikipedia.org/wiki/Tower_Bridge"
+  },
+  {
+   "claim": "The bascules were lifted by hydraulic machinery powered by steam engines, with the energy stored in six huge accumulators",
+   "source": "https://www.towerbridge.org.uk/stories/how-did-the-engine-rooms-work"
+  },
+  {
+   "claim": "High-level walkways let pedestrians cross while the bridge was raised, but few people used the stairs and they closed in 1910; they reopened in 1982",
+   "source": "https://www.towerbridge.org.uk/discover/history"
+  },
+  {
+   "claim": "In 1952 bus driver Albert Gunter was crossing in a number 78 bus when the bridge began to open; he accelerated and jumped the gap",
+   "source": "https://www.londonxlondon.com/24-tower-bridge-facts/"
+  },
+  {
+   "claim": "Glass floors were added to the high-level walkways in 2014",
+   "source": "https://www.towerbridge.org.uk/stories/top-facts-of-tower-bridge"
+  }
+ ]
+}

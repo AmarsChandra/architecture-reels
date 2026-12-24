@@ -1,0 +1,98 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A developer in
+Dialogue: 0,0:00:00.76,0:00:01.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Suzhou wants a
+Dialogue: 0,0:00:01.76,0:00:03.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Skyscraper that marks
+Dialogue: 0,0:00:03.02,0:00:03.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The end of
+Dialogue: 0,0:00:03.62,0:00:04.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The old city's
+Dialogue: 0,0:00:04.30,0:00:05.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Main street
+Dialogue: 0,0:00:05.02,0:00:05.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The normal move
+Dialogue: 0,0:00:05.64,0:00:06.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is one big
+Dialogue: 0,0:00:06.42,0:00:07.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tower standing right
+Dialogue: 0,0:00:07.62,0:00:08.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At the end
+Dialogue: 0,0:00:08.04,0:00:08.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the road
+Dialogue: 0,0:00:08.96,0:00:09.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.74,0:00:10.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A tower there
+Dialogue: 0,0:00:10.40,0:00:11.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Would block the
+Dialogue: 0,0:00:11.00,0:00:11.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Long view down
+Dialogue: 0,0:00:11.74,0:00:12.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The ancient street
+Dialogue: 0,0:00:12.52,0:00:13.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}All the way
+Dialogue: 0,0:00:13.42,0:00:14.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out to Jinji
+Dialogue: 0,0:00:14.18,0:00:14.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lake
+Dialogue: 0,0:00:14.76,0:00:15.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a wall
+Dialogue: 0,0:00:15.34,0:00:15.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At the end
+Dialogue: 0,0:00:15.86,0:00:16.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of a hallway
+Dialogue: 0,0:00:16.64,0:00:17.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the trick
+Dialogue: 0,0:00:17.62,0:00:18.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}RMJM splits the
+Dialogue: 0,0:00:18.80,0:00:19.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tower into two
+Dialogue: 0,0:00:19.52,0:00:20.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Legs and leaves
+Dialogue: 0,0:00:20.28,0:00:21.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant gap
+Dialogue: 0,0:00:21.00,0:00:21.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the middle
+Dialogue: 0,0:00:21.68,0:00:22.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the old
+Dialogue: 0,0:00:22.36,0:00:23.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Street runs straight
+Dialogue: 0,0:00:23.30,0:00:23.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Through
+Dialogue: 0,0:00:23.84,0:00:24.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's shaped like
+Dialogue: 0,0:00:24.40,0:00:25.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The classic garden
+Dialogue: 0,0:00:25.16,0:00:26.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gates and city
+Dialogue: 0,0:00:26.26,0:00:26.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gates of old
+Dialogue: 0,0:00:26.90,0:00:27.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}China
+Dialogue: 0,0:00:27.28,0:00:28.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:28.32,0:00:29.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Two skinny towers
+Dialogue: 0,0:00:29.20,0:00:29.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That tall would
+Dialogue: 0,0:00:29.86,0:00:30.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wobble on their
+Dialogue: 0,0:00:30.50,0:00:30.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Own
+Dialogue: 0,0:00:30.96,0:00:31.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So they lean
+Dialogue: 0,0:00:31.32,0:00:31.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In and lock
+Dialogue: 0,0:00:31.94,0:00:32.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Together at the
+Dialogue: 0,0:00:32.54,0:00:33.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top
+Dialogue: 0,0:00:33.08,0:00:34.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a Suzhou-style
+Dialogue: 0,0:00:34.02,0:00:34.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Garden on the
+Dialogue: 0,0:00:34.78,0:00:35.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Highest floor
+Dialogue: 0,0:00:35.68,0:00:36.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But what about
+Dialogue: 0,0:00:36.00,0:00:36.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The trains?
+Dialogue: 0,0:00:36.86,0:00:37.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A busy subway
+Dialogue: 0,0:00:37.48,0:00:39.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Interchange runs underneath
+Dialogue: 0,0:00:39.18,0:00:39.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the building
+Dialogue: 0,0:00:39.80,0:00:40.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sits right on
+Dialogue: 0,0:00:40.60,0:00:41.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top and swallows
+Dialogue: 0,0:00:41.50,0:00:42.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The station
+Dialogue: 0,0:00:42.40,0:00:42.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inside the two
+Dialogue: 0,0:00:42.84,0:00:43.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Legs there are
+Dialogue: 0,0:00:43.44,0:00:44.23,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Offices
+Dialogue: 0,0:00:44.26,0:00:45.27,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A hotel
+Dialogue: 0,0:00:45.28,0:00:46.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shopping malls and
+Dialogue: 0,0:00:46.00,0:00:46.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Apartments
+Dialogue: 0,0:00:46.48,0:00:47.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stacked high above
+Dialogue: 0,0:00:47.68,0:00:48.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The trains
+Dialogue: 0,0:00:48.52,0:00:49.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:49.02,0:00:49.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:49.70,0:00:50.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The internet takes
+Dialogue: 0,0:00:50.48,0:00:51.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One look and
+Dialogue: 0,0:00:51.26,0:00:51.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Decides it's a
+Dialogue: 0,0:00:51.96,0:00:52.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant pair of
+Dialogue: 0,0:00:52.74,0:00:53.43,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trousers
+Dialogue: 0,0:00:53.46,0:00:54.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus checks the
+Dialogue: 0,0:00:54.06,0:00:54.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pockets
+Dialogue: 0,0:00:54.42,0:00:55.75,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grand finale
+Dialogue: 0,0:00:55.82,0:00:57.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 990 feet
+Dialogue: 0,0:00:57.30,0:00:58.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tall and finished
+Dialogue: 0,0:00:58.04,0:00:59.23,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 2016
+Dialogue: 0,0:00:59.42,0:01:00.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The gate stands
+Dialogue: 0,0:01:00.04,0:01:00.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Over the lake
+Dialogue: 0,0:01:00.60,0:01:01.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every night
+Dialogue: 0,0:01:01.40,0:01:01.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That's how the
+Dialogue: 0,0:01:01.72,0:01:02.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gate of the
+Dialogue: 0,0:01:02.28,0:01:03.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Orient was designed
+Dialogue: 0,0:01:03.52,0:01:04.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Which building should
+Dialogue: 0,0:01:04.18,0:01:04.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus try on
+Dialogue: 0,0:01:04.84,0:01:05.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Next?

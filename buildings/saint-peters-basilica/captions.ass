@@ -1,0 +1,104 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Pope wants
+Dialogue: 0,0:00:00.56,0:00:01.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The biggest church
+Dialogue: 0,0:00:01.30,0:00:02.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the world
+Dialogue: 0,0:00:02.30,0:00:02.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right on top
+Dialogue: 0,0:00:02.80,0:00:03.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of Saint Peter's
+Dialogue: 0,0:00:03.64,0:00:04.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tomb
+Dialogue: 0,0:00:04.06,0:00:04.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:04.48,0:00:05.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:05.22,0:00:06.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant cross-shaped
+Dialogue: 0,0:00:06.20,0:00:06.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Church with a
+Dialogue: 0,0:00:06.90,0:00:07.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Huge dome in
+Dialogue: 0,0:00:07.62,0:00:08.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The middle
+Dialogue: 0,0:00:08.38,0:00:08.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Construction starts
+Dialogue: 0,0:00:08.92,0:00:11.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1506
+Dialogue: 0,0:00:11.12,0:00:11.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the lead
+Dialogue: 0,0:00:11.54,0:00:12.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Architect keeps changing
+Dialogue: 0,0:00:12.84,0:00:13.93,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For decades
+Dialogue: 0,0:00:13.96,0:00:14.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:14.80,0:00:15.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A dome this
+Dialogue: 0,0:00:15.40,0:00:16.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Big pushes outward
+Dialogue: 0,0:00:16.34,0:00:17.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On its walls
+Dialogue: 0,0:00:17.38,0:00:17.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a heavy
+Dialogue: 0,0:00:17.90,0:00:18.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lid trying to
+Dialogue: 0,0:00:18.62,0:00:19.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Split a pot
+Dialogue: 0,0:00:19.30,0:00:20.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's 42 meters
+Dialogue: 0,0:00:20.04,0:00:20.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across
+Dialogue: 0,0:00:20.92,0:00:21.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And solid stone
+Dialogue: 0,0:00:21.80,0:00:22.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That wide could
+Dialogue: 0,0:00:22.64,0:00:23.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crush itself
+Dialogue: 0,0:00:23.36,0:00:24.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So Michelangelo designs
+Dialogue: 0,0:00:24.64,0:00:25.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A double dome
+Dialogue: 0,0:00:25.92,0:00:26.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Two thinner shells
+Dialogue: 0,0:00:26.72,0:00:27.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Instead of one
+Dialogue: 0,0:00:27.42,0:00:27.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fat one
+Dialogue: 0,0:00:27.92,0:00:28.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And iron chains
+Dialogue: 0,0:00:28.80,0:00:29.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Get wrapped around
+Dialogue: 0,0:00:29.62,0:00:30.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The base
+Dialogue: 0,0:00:30.48,0:00:30.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a belt
+Dialogue: 0,0:00:30.88,0:00:31.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Holding in a
+Dialogue: 0,0:00:31.54,0:00:32.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Big belly
+Dialogue: 0,0:00:32.16,0:00:32.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But here's the
+Dialogue: 0,0:00:32.62,0:00:33.37,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Catch
+Dialogue: 0,0:00:33.40,0:00:34.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Michelangelo dies
+Dialogue: 0,0:00:34.42,0:00:35.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Before his dome
+Dialogue: 0,0:00:35.18,0:00:35.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is built
+Dialogue: 0,0:00:35.82,0:00:36.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So Giacomo della
+Dialogue: 0,0:00:36.84,0:00:37.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Porta takes over
+Dialogue: 0,0:00:37.72,0:00:38.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And makes the
+Dialogue: 0,0:00:38.42,0:00:39.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Dome taller and
+Dialogue: 0,0:00:39.24,0:00:39.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pointier
+Dialogue: 0,0:00:39.88,0:00:40.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The dome is
+Dialogue: 0,0:00:40.46,0:00:43.17,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finished in 1590
+Dialogue: 0,0:00:43.28,0:00:44.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rising 138 meters
+Dialogue: 0,0:00:44.80,0:00:45.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Above the street
+Dialogue: 0,0:00:45.86,0:00:46.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:46.50,0:00:47.97,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}By the 1700
+Dialogue: 0,0:00:48.52,0:00:49.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cracks start creeping
+Dialogue: 0,0:00:49.24,0:00:50.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across the dome
+Dialogue: 0,0:00:50.20,0:00:52.31,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1743
+Dialogue: 0,0:00:52.34,0:00:53.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A scientist works
+Dialogue: 0,0:00:53.20,0:00:54.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out the math
+Dialogue: 0,0:00:54.14,0:00:54.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And new iron
+Dialogue: 0,0:00:54.90,0:00:55.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rings get wrapped
+Dialogue: 0,0:00:55.74,0:00:56.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around it
+Dialogue: 0,0:00:56.24,0:00:56.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:56.84,0:00:57.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:57.52,0:00:58.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus flies up
+Dialogue: 0,0:00:58.10,0:00:58.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To the lantern
+Dialogue: 0,0:00:58.62,0:00:59.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On top of
+Dialogue: 0,0:00:59.30,0:00:59.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The dome
+Dialogue: 0,0:00:59.76,0:01:00.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}He tries to
+Dialogue: 0,0:01:00.26,0:01:00.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hug the dome
+Dialogue: 0,0:01:00.84,0:01:01.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like those iron
+Dialogue: 0,0:01:01.64,0:01:02.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rings
+Dialogue: 0,0:01:02.32,0:01:03.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But his wings
+Dialogue: 0,0:01:03.04,0:01:03.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Are way too
+Dialogue: 0,0:01:03.70,0:01:04.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Short
+Dialogue: 0,0:01:04.18,0:01:04.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:04.58,0:01:05.45,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:05.50,0:01:06.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole basilica
+Dialogue: 0,0:01:06.28,0:01:07.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is finally done
+Dialogue: 0,0:01:07.16,0:01:09.53,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1626
+Dialogue: 0,0:01:10.08,0:01:11.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}120 years after
+Dialogue: 0,0:01:11.04,0:01:11.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It started
+Dialogue: 0,0:01:11.76,0:01:12.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:12.08,0:01:12.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:12.74,0:01:13.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:13.34,0:01:14.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Saint Peter's
+Dialogue: 0,0:01:14.50,0:01:15.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Basilica in Rome
+Dialogue: 0,0:01:15.66,0:01:15.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:15.68,0:01:16.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:16.44,0:01:17.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

@@ -1,0 +1,36 @@
+{
+ "building": "Solomon R. Guggenheim Museum",
+ "city": "New York City, USA",
+ "architect": "Frank Lloyd Wright",
+ "year": 1959,
+ "facts": [
+  {
+   "claim": "Commissioned in 1943, the building took 15 years to design and build and was completed in 1959",
+   "source": "https://www.dezeen.com/2017/06/09/solomon-r-guggenheim-museum-frank-lloyd-wright-new-york-city/"
+  },
+  {
+   "claim": "Wright died six (6) months before the museum opened",
+   "source": "https://www.dezeen.com/2017/06/09/solomon-r-guggenheim-museum-frank-lloyd-wright-new-york-city/"
+  },
+  {
+   "claim": "A six-story (6) helical ramp extends along the perimeter around an open rotunda under a central skylight",
+   "source": "https://architizer.com/projects/guggenheim-museum-nyc"
+  },
+  {
+   "claim": "Wright wanted visitors to ride the elevator to the top of the spiral ramp and leisurely walk down past the art",
+   "source": "https://www.guggenheim.org/wp-content/uploads/2025/01/guggenheim-visitor-brochure-map-20250113.pdf"
+  },
+  {
+   "claim": "An open letter signed by 21 artists urged that the spiral ramp design be reconsidered, complaining the sloping ramp gives no level base for paintings",
+   "source": "https://time.com/archive/6827877/art-last-monument"
+  },
+  {
+   "claim": "Continuous strips of lay lights run along the top of each ramp as a second light source for artworks",
+   "source": "https://artsandculture.google.com/story/wAUxLGZeShvfKw"
+  },
+  {
+   "claim": "The museum stands on Fifth Avenue across from Central Park, at 1071 Fifth Avenue",
+   "source": "https://www.guggenheim.org/wp-content/uploads/2025/01/guggenheim-visitor-brochure-map-20250113.pdf"
+  }
+ ]
+}

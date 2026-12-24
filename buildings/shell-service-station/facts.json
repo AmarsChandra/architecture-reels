@@ -1,0 +1,13 @@
+{
+ "building": "Shell Service Station",
+ "city": "Winston-Salem, North Carolina, USA",
+ "architect": "Quality Oil Company (builder: Frank L. Blum Co.)",
+ "year": 1930,
+ "facts": [
+  {"claim": "Built in 1930 by the Quality Oil Company, the local Shell distributor (founded 1929), to promote its stations", "source": "https://en.wikipedia.org/wiki/Shell_Service_Station_(Winston-Salem,_North_Carolina)"},
+  {"claim": "The design was modelled on the Shell Oil scallop-shell logo of the time; it was built by boxing in the office and then adding a wire frame in a shell shape around it, then covering it", "source": "https://www.dncr.nc.gov/blog/2016/05/13/its-shell-building"},
+  {"claim": "At least eight shell stations were built in the Winston-Salem area; this is the only one remaining", "source": "https://en.wikipedia.org/wiki/Shell_Service_Station_(Winston-Salem,_North_Carolina)"},
+  {"claim": "Listed on the National Register of Historic Places in 1976, the first single filling station to be listed", "source": "https://www.atlasobscura.com/places/the-last-shell-oil-clamshell-station-2-winston-salem-north-carolina"},
+  {"claim": "A $50,000 campaign stabilised and restored the station; Quality Oil donated restored gas pumps and replica lamp posts", "source": "https://www.dncr.nc.gov/blog/2016/05/13/its-shell-building"}
+ ]
+}

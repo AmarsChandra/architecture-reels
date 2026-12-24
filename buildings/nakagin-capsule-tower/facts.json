@@ -1,0 +1,13 @@
+{
+ "building": "Nakagin Capsule Tower",
+ "city": "Ginza, Tokyo, Japan",
+ "architect": "Kisho Kurokawa",
+ "year": 1972,
+ "facts": [
+  {"claim": "Completed in 1972 in Ginza, Tokyo; designed by Kisho Kurokawa, a leading figure of the Metabolist movement", "source": "https://en.wikipedia.org/wiki/Nakagin_Capsule_Tower"},
+  {"claim": "Two interconnected concrete towers with 140 prefabricated steel capsules bolted on", "source": "https://www.dezeen.com/2022/04/12/nakagin-capsule-tower-demolition/"},
+  {"claim": "Capsules were meant to be replaced over time, but were stacked so that one could not be removed without removing those above; none was ever replaced", "source": "https://en.wikipedia.org/wiki/Nakagin_Capsule_Tower"},
+  {"claim": "Each capsule had a round window and built-in furniture, appliances and a small bathroom unit", "source": "https://en.wikipedia.org/wiki/Nakagin_Capsule_Tower"},
+  {"claim": "Demolished in 2022; a number of capsules were preserved and sent to museums, including MoMA", "source": "https://www.dezeen.com/2025/07/10/moma-nakagin-capsule-new-york/"}
+ ]
+}

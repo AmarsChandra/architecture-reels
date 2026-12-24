@@ -1,0 +1,27 @@
+{
+ "slug": "capital-gate",
+ "title": "How Capital Gate was designed",
+ "sentences": [
+  {"text": "Your client runs an exhibition centre in Abu Dhabi, and wants a tower nobody will ever forget.", "visual": "fly low over the exhibition halls with crowds and cars, client mannequin with bubble 'Make it iconic!'"},
+  {"text": "So you start simple, with a straight glass tower, one hundred and sixty metres tall.", "visual": "a straight glass box tower slams up floor by floor, 160 m dimension line"},
+  {"text": "Small problem.", "visual": "close on the plain tower"},
+  {"text": "The city is already full of straight glass towers, and nobody looks twice.", "visual": "identical glass towers pop up all around, Yawn bubble"},
+  {"text": "Here's the twist.", "visual": "tower floors hover apart"},
+  {"text": "You tip it eighteen degrees to the west, more than four times the lean of Pisa.", "visual": "upper floors slide west one by one into a lean, 18 degree label, small Pisa model beside it"},
+  {"text": "Trouble is, a tower that leans really wants to fall over.", "visual": "tower wobbles and tilts further, red warning signs"},
+  {"text": "So you pin it down with four hundred and ninety piles, driven up to thirty metres into the ground.", "visual": "cut-away ground, piles hammer down under the tower, 490 PILES and 30 m labels"},
+  {"text": "But all that weight still drags on the tower, and the concrete core starts to bend.", "visual": "x-ray: core glows, bends west under load arrows"},
+  {"text": "Easy fix.", "visual": "core snaps back"},
+  {"text": "You build the core leaning the wrong way on purpose, so every new floor pulls it a little straighter.", "visual": "core starts tilted east, floors stack on and it rotates to vertical"},
+  {"text": "That core swallows fifteen thousand cubic metres of concrete and ten thousand tonnes of steel.", "visual": "concrete trucks pour into the core, labels 15,000 m3 and 10,000 t"},
+  {"text": "Then you wrap the outside in a net of steel diamonds, which holds the leaning floors in shape.", "visual": "diagrid lines draw themselves across the facade"},
+  {"text": "But the desert sun turns all that glass into an oven.", "visual": "harsh sun, heat waves, tower glows orange, sweating person"},
+  {"text": "So a giant steel splash pours down from the nineteenth floor and blocks about thirty percent of the heat.", "visual": "curving silver wave sweeps down the south face, sun rays bounce off, -30% HEAT label"},
+  {"text": "Now the fun part.", "visual": "camera rises up to the hotel floors"},
+  {"text": "You put a hotel up top, with a swimming pool hanging out on the nineteenth floor.", "visual": "hotel floors light up, pool deck slides out on the splash with swimmers"},
+  {"text": "Gus lands on the leaning roof, slides all the way down, and splashes straight into the pool.", "visual": "Gus lands on the sloped roof, slides down the facade and splashes into the pool, 'Wheee!' bubble"},
+  {"text": "For the grand finale, Guinness names it the farthest leaning building ever made by humans.", "visual": "record badge pops above the tower, FARTHEST LEANING label"},
+  {"text": "And that, my friend, is how you design Capital Gate in Abu Dhabi.", "visual": "golden hour fly-around, title label"},
+  {"text": "Follow, and Gus picks the next building.", "visual": "Gus at the pool edge, Next? bubble, camera orbits"}
+ ]
+}

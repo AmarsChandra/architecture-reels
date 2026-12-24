@@ -1,0 +1,118 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A young engineer
+Dialogue: 0,0:00:00.70,0:00:01.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wants a house
+Dialogue: 0,0:00:01.32,0:00:01.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the Hollywood
+Dialogue: 0,0:00:01.90,0:00:02.69,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hills
+Dialogue: 0,0:00:02.82,0:00:03.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But he can
+Dialogue: 0,0:00:03.08,0:00:04.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Only afford a
+Dialogue: 0,0:00:04.02,0:00:05.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lot nobody wants
+Dialogue: 0,0:00:05.44,0:00:05.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The usual way
+Dialogue: 0,0:00:05.92,0:00:06.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To build on
+Dialogue: 0,0:00:06.48,0:00:06.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A hill is
+Dialogue: 0,0:00:06.94,0:00:07.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To carve out
+Dialogue: 0,0:00:07.52,0:00:08.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A flat pad
+Dialogue: 0,0:00:08.66,0:00:10.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pour retaining walls
+Dialogue: 0,0:00:10.04,0:00:10.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And stack the
+Dialogue: 0,0:00:10.72,0:00:11.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}House on top
+Dialogue: 0,0:00:11.76,0:00:12.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:12.52,0:00:13.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}This lot is
+Dialogue: 0,0:00:13.04,0:00:14.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A 45 degree
+Dialogue: 0,0:00:14.04,0:00:14.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slope
+Dialogue: 0,0:00:14.84,0:00:15.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Basically a cliff
+Dialogue: 0,0:00:15.58,0:00:16.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With an address
+Dialogue: 0,0:00:16.46,0:00:17.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}All those walls
+Dialogue: 0,0:00:17.16,0:00:17.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Would cost more
+Dialogue: 0,0:00:17.88,0:00:18.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Than the house
+Dialogue: 0,0:00:18.34,0:00:19.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Itself
+Dialogue: 0,0:00:19.02,0:00:20.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the trick
+Dialogue: 0,0:00:20.00,0:00:20.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}John Lautner skips
+Dialogue: 0,0:00:20.72,0:00:21.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The hill completely
+Dialogue: 0,0:00:21.48,0:00:22.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And plants one
+Dialogue: 0,0:00:22.28,0:00:23.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Concrete column
+Dialogue: 0,0:00:23.58,0:00:24.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 30 feet
+Dialogue: 0,0:00:24.44,0:00:24.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tall
+Dialogue: 0,0:00:24.92,0:00:25.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then he balances
+Dialogue: 0,0:00:25.50,0:00:26.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole house
+Dialogue: 0,0:00:26.20,0:00:26.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On top
+Dialogue: 0,0:00:26.74,0:00:27.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}An octagon with
+Dialogue: 0,0:00:27.94,0:00:29.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eight sides
+Dialogue: 0,0:00:29.12,0:00:29.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a flying
+Dialogue: 0,0:00:29.64,0:00:30.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Saucer on a
+Dialogue: 0,0:00:30.32,0:00:30.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stick
+Dialogue: 0,0:00:30.84,0:00:31.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:31.54,0:00:31.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A house on
+Dialogue: 0,0:00:31.94,0:00:32.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A pole wants
+Dialogue: 0,0:00:32.52,0:00:33.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To tip over
+Dialogue: 0,0:00:33.32,0:00:33.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the column
+Dialogue: 0,0:00:33.78,0:00:34.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sits on a
+Dialogue: 0,0:00:34.38,0:00:35.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Buried concrete foundation
+Dialogue: 0,0:00:35.64,0:00:36.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 19 feet
+Dialogue: 0,0:00:36.66,0:00:37.57,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across
+Dialogue: 0,0:00:37.58,0:00:38.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Locked deep into
+Dialogue: 0,0:00:38.42,0:00:39.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The hillside
+Dialogue: 0,0:00:39.32,0:00:39.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steel arms spread
+Dialogue: 0,0:00:39.98,0:00:40.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out from the
+Dialogue: 0,0:00:40.50,0:00:40.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top of the
+Dialogue: 0,0:00:40.88,0:00:41.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Column to hold
+Dialogue: 0,0:00:41.92,0:00:42.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The floor like
+Dialogue: 0,0:00:42.58,0:00:43.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Spokes on a
+Dialogue: 0,0:00:43.26,0:00:43.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wheel
+Dialogue: 0,0:00:43.66,0:00:44.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But how do
+Dialogue: 0,0:00:44.04,0:00:44.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You get up
+Dialogue: 0,0:00:44.44,0:00:44.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}There?
+Dialogue: 0,0:00:44.92,0:00:45.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No stairs up
+Dialogue: 0,0:00:45.50,0:00:46.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A cliff
+Dialogue: 0,0:00:46.16,0:00:46.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So he gives
+Dialogue: 0,0:00:46.66,0:00:47.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The house its
+Dialogue: 0,0:00:47.26,0:00:48.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Own little funicular
+Dialogue: 0,0:00:48.68,0:00:49.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A tiny cable
+Dialogue: 0,0:00:49.52,0:00:50.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Car that climbs
+Dialogue: 0,0:00:50.38,0:00:51.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The slope
+Dialogue: 0,0:00:51.06,0:00:51.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:51.52,0:00:52.31,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:52.60,0:00:53.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Windows wrap all
+Dialogue: 0,0:00:53.20,0:00:53.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The way around
+Dialogue: 0,0:00:53.90,0:00:54.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the living
+Dialogue: 0,0:00:54.62,0:00:55.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Room looks out
+Dialogue: 0,0:00:55.38,0:00:55.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Over the whole
+Dialogue: 0,0:00:55.86,0:00:56.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}City
+Dialogue: 0,0:00:56.18,0:00:57.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A company called
+Dialogue: 0,0:00:57.10,0:00:58.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chem Seal supplies
+Dialogue: 0,0:00:58.08,0:00:59.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The fancy resin
+Dialogue: 0,0:00:59.00,0:00:59.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Coatings
+Dialogue: 0,0:00:59.72,0:01:00.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that is
+Dialogue: 0,0:01:00.34,0:01:01.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Where the nickname
+Dialogue: 0,0:01:01.00,0:01:01.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Comes from
+Dialogue: 0,0:01:01.76,0:01:02.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's finished in
+Dialogue: 0,0:01:02.34,0:01:03.55,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1960
+Dialogue: 0,0:01:03.98,0:01:04.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And an encyclopedia
+Dialogue: 0,0:01:04.84,0:01:05.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Calls it the
+Dialogue: 0,0:01:05.66,0:01:06.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Most modern home
+Dialogue: 0,0:01:06.66,0:01:07.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the world
+Dialogue: 0,0:01:07.60,0:01:08.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus gets the
+Dialogue: 0,0:01:08.02,0:01:08.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Best perch in
+Dialogue: 0,0:01:08.68,0:01:09.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Los Angeles
+Dialogue: 0,0:01:09.70,0:01:10.65,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grand finale
+Dialogue: 0,0:01:10.74,0:01:11.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A flat-pad mansion
+Dialogue: 0,0:01:11.76,0:01:12.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Would have eaten
+Dialogue: 0,0:01:12.24,0:01:12.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The hill
+Dialogue: 0,0:01:12.88,0:01:13.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But one column
+Dialogue: 0,0:01:13.66,0:01:14.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a saucer
+Dialogue: 0,0:01:14.28,0:01:14.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Let the cliff
+Dialogue: 0,0:01:14.76,0:01:15.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stay a cliff
+Dialogue: 0,0:01:15.64,0:01:16.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That's how the
+Dialogue: 0,0:01:16.04,0:01:17.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chemosphere was designed
+Dialogue: 0,0:01:17.52,0:01:18.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Which building should
+Dialogue: 0,0:01:18.22,0:01:18.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus perch on
+Dialogue: 0,0:01:18.88,0:01:19.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Next?

@@ -1,0 +1,25 @@
+{
+ "slug": "museum-of-pop-culture",
+ "title": "How the Museum of Pop Culture was designed",
+ "sentences": [
+  {"text": "A billionaire who loves rock music wants a museum for it, right next to the Space Needle.", "visual": "site"},
+  {"text": "The safe choice is a tidy box with a big sign and some posters inside.", "visual": "box"},
+  {"text": "Small problem.", "visual": "thud"},
+  {"text": "Rock and roll is loud, messy and wild, and a tidy box feels like a bank.", "visual": "bank"},
+  {"text": "Here's the trick.", "visual": "whoosh"},
+  {"text": "Frank Gehry buys a pile of electric guitars, chops them into pieces, and uses the chunks as his model.", "visual": "guitars"},
+  {"text": "The result looks like a smashed guitar, a cluster of shiny blobs with no straight walls at all.", "visual": "blob"},
+  {"text": "Trouble is, nobody can draw shapes this crazy by hand.", "visual": "drawings"},
+  {"text": "So the team uses aircraft design software to model every curve, and computers guide the steel cutting.", "visual": "computer"},
+  {"text": "Curved steel ribs hold up the blobs from inside, like the bones of a whale.", "visual": "ribs"},
+  {"text": "But what do you wrap it in?", "visual": "question"},
+  {"text": "About three thousand panels made of twenty-one thousand metal shingles, each one shaped to fit its own spot.", "visual": "shingles"},
+  {"text": "Every blob gets its own loud color, so it shimmers and changes as the sun moves.", "visual": "colors"},
+  {"text": "Now the fun part: the monorail drives straight through the middle of the building.", "visual": "monorail"},
+  {"text": "It opens in 2000, and some critics hate the colors, which kind of proves the point.", "visual": "2000"},
+  {"text": "Gus rides the monorail on the roof.", "visual": "gus"},
+  {"text": "Grand finale: a box would have been polite, but a smashed guitar gives rock music a home as loud as the songs.", "visual": "finale"},
+  {"text": "That's how the Museum of Pop Culture was designed.", "visual": "title"},
+  {"text": "Which building should Gus rock out on next?", "visual": "next"}
+ ]
+}

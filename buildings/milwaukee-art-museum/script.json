@@ -1,0 +1,82 @@
+{
+ "slug": "milwaukee-art-museum",
+ "title": "How the Milwaukee Art Museum was designed",
+ "sentences": [
+  {
+   "text": "Your city wants a new entrance for its art museum, right on the shore of a giant lake.",
+   "visual": "lakeshore, client bubble"
+  },
+  {
+   "text": "So you start simple, with a glass hall and a flat roof.",
+   "visual": "glass box"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "thud"
+  },
+  {
+   "text": "A glass hall next to the water gets blasted by sunshine all day, and paintings hate sunshine.",
+   "visual": "sun rays, painting fades, OUCH"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "whoosh"
+  },
+  {
+   "text": "You give the building wings.",
+   "visual": "wings appear folded"
+  },
+  {
+   "text": "A giant sunshade made of seventy-two steel fins sits on the roof, folded up like a bird at rest.",
+   "visual": "72 FINS"
+  },
+  {
+   "text": "Every morning the wings open up to two hundred and seventeen feet wide, and shade the glass hall below.",
+   "visual": "wings open, 217 FT"
+  },
+  {
+   "text": "Trouble is, the whole thing weighs ninety tons, and the lake is really windy.",
+   "visual": "90 TONS, wind lines"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "ding"
+  },
+  {
+   "text": "Sensors on the fins feel the wind, and if gusts go past twenty-three miles an hour, the wings close all by themselves.",
+   "visual": "wind gust, wings fold, 23 MPH"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "whoosh"
+  },
+  {
+   "text": "Every day at noon, the wings flap, just for the show.",
+   "visual": "flap"
+  },
+  {
+   "text": "But a bird also needs a neck, so a long bridge with a tall leaning mast reaches out toward the city.",
+   "visual": "bridge with mast"
+  },
+  {
+   "text": "It opens in 2001, and the giant bird becomes the city's favourite postcard.",
+   "visual": "OPENED 2001, crowds"
+  },
+  {
+   "text": "Gus tries to hitch a ride on the tip of a wing, right as it starts to flap.",
+   "visual": "Gus on wing tip, flung"
+  },
+  {
+   "text": "For the grand finale, every evening the giant bird folds its wings and goes to sleep.",
+   "visual": "dusk, wings fold, medal"
+  },
+  {
+   "text": "And that, my friend, is how you design the Milwaukee Art Museum.",
+   "visual": "title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on mast: Next?"
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "duration": 67.172,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.781,
+   "text": "A flashy ad agency in Los Angeles wants a headquarters that people will never forget."
+  },
+  {
+   "i": 1,
+   "t0": 4.901,
+   "t1": 8.52,
+   "text": "The normal move is a neat office block with a big logo over the door."
+  },
+  {
+   "i": 2,
+   "t0": 8.64,
+   "t1": 9.518,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 9.637,
+   "t1": 15.679,
+   "text": "Frank Gehry has a white building on one side and a forest of columns on the other, and a big empty gap in the middle."
+  },
+  {
+   "i": 4,
+   "t0": 15.799,
+   "t1": 16.517,
+   "text": "Here's the trick."
+  },
+  {
+   "i": 5,
+   "t0": 16.637,
+   "t1": 22.664,
+   "text": "The story goes that he grabs a little model of binoculars made by his artist friends and plops it right into the gap."
+  },
+  {
+   "i": 6,
+   "t0": 22.784,
+   "t1": 28.595,
+   "text": "Claes Oldenburg and Coosje van Bruggen turn it into giant binoculars, about forty-five feet tall."
+  },
+  {
+   "i": 7,
+   "t0": 28.715,
+   "t1": 31.448,
+   "text": "Trouble is, a sculpture that big has to earn its spot."
+  },
+  {
+   "i": 8,
+   "t0": 31.568,
+   "t1": 36.355,
+   "text": "So cars drive right between the two lenses into the garage, and people walk in the same way."
+  },
+  {
+   "i": 9,
+   "t0": 36.475,
+   "t1": 41.064,
+   "text": "And inside the barrels there are two meeting rooms, with skylights where the eyepieces would be."
+  },
+  {
+   "i": 10,
+   "t0": 41.184,
+   "t1": 42.923,
+   "text": "But what about the hot California sun?"
+  },
+  {
+   "i": 11,
+   "t0": 43.043,
+   "t1": 48.982,
+   "text": "Next door, the forest of tilted columns shades the windows of the offices like a grove of metal trees."
+  },
+  {
+   "i": 12,
+   "t0": 49.102,
+   "t1": 54.363,
+   "text": "Now the fun part: years later, Google moves in and keeps the binoculars exactly where they are."
+  },
+  {
+   "i": 13,
+   "t0": 54.483,
+   "t1": 56.125,
+   "text": "Gus peeks through the giant lenses."
+  },
+  {
+   "i": 14,
+   "t0": 56.245,
+   "t1": 62.241,
+   "text": "Grand finale: a plain box would have been forgotten, but a pair of binoculars makes the whole street look back at you."
+  },
+  {
+   "i": 15,
+   "t0": 62.361,
+   "t1": 64.562,
+   "text": "That's how the Binoculars Building was designed."
+  },
+  {
+   "i": 16,
+   "t0": 64.682,
+   "t1": 66.352,
+   "text": "Which building should Gus spy on next?"
+  }
+ ]
+}

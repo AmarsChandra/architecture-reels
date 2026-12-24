@@ -1,0 +1,108 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your client is
+Dialogue: 0,0:00:00.62,0:00:01.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A Long Island
+Dialogue: 0,0:00:01.38,0:00:02.45,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Duck farmer
+Dialogue: 0,0:00:02.48,0:00:02.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And he needs
+Dialogue: 0,0:00:02.90,0:00:03.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drivers on the
+Dialogue: 0,0:00:03.62,0:00:04.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Highway to stop
+Dialogue: 0,0:00:04.44,0:00:05.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And buy ducks
+Dialogue: 0,0:00:05.50,0:00:05.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.88,0:00:06.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.54,0:00:06.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a little
+Dialogue: 0,0:00:06.96,0:00:08.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Roadside shed and
+Dialogue: 0,0:00:08.08,0:00:08.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A sign that
+Dialogue: 0,0:00:08.60,0:00:09.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Says ducks for
+Dialogue: 0,0:00:09.30,0:00:10.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sale
+Dialogue: 0,0:00:10.02,0:00:10.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.82,0:00:11.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cars fly past
+Dialogue: 0,0:00:11.64,0:00:12.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At full speed
+Dialogue: 0,0:00:12.68,0:00:13.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And nobody even
+Dialogue: 0,0:00:13.50,0:00:14.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reads the sign
+Dialogue: 0,0:00:14.40,0:00:15.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:15.26,0:00:15.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You make the
+Dialogue: 0,0:00:15.60,0:00:16.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Whole shop the
+Dialogue: 0,0:00:16.26,0:00:16.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sign
+Dialogue: 0,0:00:16.88,0:00:17.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant white
+Dialogue: 0,0:00:17.56,0:00:18.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Duck
+Dialogue: 0,0:00:18.26,0:00:19.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}20 feet tall
+Dialogue: 0,0:00:19.02,0:00:19.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And 30 feet
+Dialogue: 0,0:00:19.76,0:00:20.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Long
+Dialogue: 0,0:00:20.34,0:00:21.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:21.24,0:00:21.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nobody has ever
+Dialogue: 0,0:00:21.98,0:00:22.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Built a giant
+Dialogue: 0,0:00:22.66,0:00:23.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Duck before
+Dialogue: 0,0:00:23.46,0:00:24.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:24.28,0:00:24.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You hire two
+Dialogue: 0,0:00:24.86,0:00:25.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Brothers who build
+Dialogue: 0,0:00:25.58,0:00:26.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stage sets for
+Dialogue: 0,0:00:26.44,0:00:27.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}New York theatres
+Dialogue: 0,0:00:27.50,0:00:28.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And they frame
+Dialogue: 0,0:00:28.20,0:00:28.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The body in
+Dialogue: 0,0:00:28.84,0:00:29.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wood
+Dialogue: 0,0:00:29.10,0:00:29.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But planks alone
+Dialogue: 0,0:00:29.96,0:00:30.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Can't make smooth
+Dialogue: 0,0:00:30.78,0:00:31.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Duck curves
+Dialogue: 0,0:00:31.88,0:00:32.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you wrap
+Dialogue: 0,0:00:32.30,0:00:32.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The frame in
+Dialogue: 0,0:00:32.90,0:00:33.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wire mesh and
+Dialogue: 0,0:00:33.88,0:00:34.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Add four coats
+Dialogue: 0,0:00:34.70,0:00:35.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of cement
+Dialogue: 0,0:00:35.30,0:00:35.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To get the
+Dialogue: 0,0:00:35.62,0:00:36.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shape right
+Dialogue: 0,0:00:36.50,0:00:37.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The builders copied
+Dialogue: 0,0:00:37.32,0:00:37.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A real live
+Dialogue: 0,0:00:37.98,0:00:38.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Duck
+Dialogue: 0,0:00:38.30,0:00:38.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a cooked
+Dialogue: 0,0:00:38.78,0:00:39.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chicken
+Dialogue: 0,0:00:39.48,0:00:39.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:39.88,0:00:40.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:40.44,0:00:41.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the eyes
+Dialogue: 0,0:00:41.38,0:00:41.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You pop in
+Dialogue: 0,0:00:41.80,0:00:42.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A pair of
+Dialogue: 0,0:00:42.16,0:00:42.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tail lights from
+Dialogue: 0,0:00:42.86,0:00:43.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}An old Ford
+Dialogue: 0,0:00:43.48,0:00:44.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Car
+Dialogue: 0,0:00:44.00,0:00:44.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But a duck
+Dialogue: 0,0:00:44.38,0:00:45.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Billboard alone won't
+Dialogue: 0,0:00:45.36,0:00:46.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pay the bills
+Dialogue: 0,0:00:46.14,0:00:47.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So inside it's
+Dialogue: 0,0:00:47.26,0:00:47.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A real shop
+Dialogue: 0,0:00:47.96,0:00:48.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Selling ducks and
+Dialogue: 0,0:00:48.82,0:00:49.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eggs
+Dialogue: 0,0:00:49.48,0:00:49.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus walks in
+Dialogue: 0,0:00:49.92,0:00:50.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To buy a
+Dialogue: 0,0:00:50.32,0:00:50.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Snack
+Dialogue: 0,0:00:50.92,0:00:51.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reads the price
+Dialogue: 0,0:00:51.60,0:00:51.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}List
+Dialogue: 0,0:00:51.84,0:00:52.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And leaves very
+Dialogue: 0,0:00:52.96,0:00:53.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Very quickly
+Dialogue: 0,0:00:53.60,0:00:54.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:00:54.02,0:00:54.91,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:00:55.02,0:00:55.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Architects named a
+Dialogue: 0,0:00:55.90,0:00:56.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Whole type of
+Dialogue: 0,0:00:56.56,0:00:57.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Building after it
+Dialogue: 0,0:00:57.66,0:00:58.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And any building
+Dialogue: 0,0:00:58.40,0:00:59.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shaped like what
+Dialogue: 0,0:00:59.18,0:00:59.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It sells is
+Dialogue: 0,0:00:59.86,0:01:00.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now called a
+Dialogue: 0,0:01:00.64,0:01:01.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Duck
+Dialogue: 0,0:01:01.12,0:01:01.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:01.40,0:01:02.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:02.02,0:01:02.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:02.68,0:01:03.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Big
+Dialogue: 0,0:01:03.34,0:01:04.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Duck on Long
+Dialogue: 0,0:01:04.00,0:01:04.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Island
+Dialogue: 0,0:01:04.76,0:01:05.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:05.00,0:01:05.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:05.52,0:01:06.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

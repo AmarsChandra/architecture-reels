@@ -1,0 +1,103 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Expo 67 is
+Dialogue: 0,0:00:01.24,0:00:02.69,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Coming to Montreal
+Dialogue: 0,0:00:02.82,0:00:03.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And America wants
+Dialogue: 0,0:00:03.48,0:00:04.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A pavilion that
+Dialogue: 0,0:00:04.28,0:00:05.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nobody will ever
+Dialogue: 0,0:00:05.20,0:00:05.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Forget
+Dialogue: 0,0:00:05.76,0:00:06.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The usual move
+Dialogue: 0,0:00:06.32,0:00:06.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is a big
+Dialogue: 0,0:00:06.92,0:00:07.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Box stuffed with
+Dialogue: 0,0:00:07.78,0:00:08.67,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Exhibits
+Dialogue: 0,0:00:08.74,0:00:09.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.48,0:00:10.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A plain box
+Dialogue: 0,0:00:10.14,0:00:10.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Can't show off
+Dialogue: 0,0:00:10.88,0:00:11.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The future
+Dialogue: 0,0:00:11.78,0:00:12.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And every country
+Dialogue: 0,0:00:12.46,0:00:13.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At this fair
+Dialogue: 0,0:00:13.14,0:00:13.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is trying to
+Dialogue: 0,0:00:13.70,0:00:14.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Look like tomorrow
+Dialogue: 0,0:00:14.64,0:00:15.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:15.54,0:00:16.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You call Buckminster
+Dialogue: 0,0:00:16.30,0:00:16.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fuller
+Dialogue: 0,0:00:16.62,0:00:17.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The king of
+Dialogue: 0,0:00:17.50,0:00:18.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The geodesic dome
+Dialogue: 0,0:00:18.68,0:00:19.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}He builds a
+Dialogue: 0,0:00:19.14,0:00:19.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant ball from
+Dialogue: 0,0:00:19.94,0:00:20.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A lattice of
+Dialogue: 0,0:00:20.50,0:00:21.89,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steel triangles
+Dialogue: 0,0:00:21.96,0:00:23.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}76 meters wide
+Dialogue: 0,0:00:23.22,0:00:24.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And 62 meters
+Dialogue: 0,0:00:24.40,0:00:24.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tall
+Dialogue: 0,0:00:24.90,0:00:25.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then he wraps
+Dialogue: 0,0:00:25.32,0:00:25.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It in a
+Dialogue: 0,0:00:25.70,0:00:26.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Clear acrylic skin
+Dialogue: 0,0:00:26.96,0:00:27.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the whole
+Dialogue: 0,0:00:27.54,0:00:28.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thing glows like
+Dialogue: 0,0:00:28.36,0:00:29.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A soap bubble
+Dialogue: 0,0:00:29.00,0:00:29.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A little train
+Dialogue: 0,0:00:29.72,0:00:30.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Runs straight through
+Dialogue: 0,0:00:30.62,0:00:31.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The middle of
+Dialogue: 0,0:00:31.04,0:00:31.85,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The dome
+Dialogue: 0,0:00:31.92,0:00:32.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a giant
+Dialogue: 0,0:00:32.36,0:00:33.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Escalator carries
+Dialogue: 0,0:00:33.26,0:00:34.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Visitors high inside
+Dialogue: 0,0:00:34.64,0:00:35.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's a smash
+Dialogue: 0,0:00:35.10,0:00:35.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hit
+Dialogue: 0,0:00:35.62,0:00:36.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With over 9,000,000
+Dialogue: 0,0:00:36.54,0:00:37.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Visitors
+Dialogue: 0,0:00:37.38,0:00:38.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:38.06,0:00:39.51,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1976
+Dialogue: 0,0:00:39.82,0:00:40.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Workers are welding
+Dialogue: 0,0:00:40.60,0:00:41.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the dome
+Dialogue: 0,0:00:41.52,0:00:42.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A spark catches
+Dialogue: 0,0:00:42.16,0:00:43.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The acrylic skin
+Dialogue: 0,0:00:43.50,0:00:43.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And in about
+Dialogue: 0,0:00:43.88,0:00:44.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Half an hour
+Dialogue: 0,0:00:44.56,0:00:45.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole bubble
+Dialogue: 0,0:00:45.16,0:00:45.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Burns away
+Dialogue: 0,0:00:45.96,0:00:46.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But the steel
+Dialogue: 0,0:00:46.42,0:00:47.77,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Skeleton survives
+Dialogue: 0,0:00:47.86,0:00:48.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Standing there like
+Dialogue: 0,0:00:48.60,0:00:49.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant empty
+Dialogue: 0,0:00:49.44,0:00:50.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Birdcage
+Dialogue: 0,0:00:50.26,0:00:50.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For years
+Dialogue: 0,0:00:50.88,0:00:51.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nobody is allowed
+Dialogue: 0,0:00:51.64,0:00:52.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inside
+Dialogue: 0,0:00:52.26,0:00:52.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:52.80,0:00:53.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:53.32,0:00:53.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It comes back
+Dialogue: 0,0:00:53.92,0:00:54.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}As a museum
+Dialogue: 0,0:00:54.56,0:00:55.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About the environment
+Dialogue: 0,0:00:55.94,0:00:56.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Built right inside
+Dialogue: 0,0:00:56.98,0:00:57.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The bare frame
+Dialogue: 0,0:00:57.72,0:00:58.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus flies straight
+Dialogue: 0,0:00:58.66,0:00:59.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Through the gaps
+Dialogue: 0,0:00:59.60,0:01:00.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Because there's no
+Dialogue: 0,0:01:00.36,0:01:01.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glass left to
+Dialogue: 0,0:01:01.12,0:01:01.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bonk into
+Dialogue: 0,0:01:01.78,0:01:02.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:02.22,0:01:02.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:02.92,0:01:03.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The empty dome
+Dialogue: 0,0:01:03.56,0:01:04.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glows at night
+Dialogue: 0,0:01:04.62,0:01:05.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A bubble with
+Dialogue: 0,0:01:05.20,0:01:05.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No bubble
+Dialogue: 0,0:01:05.92,0:01:06.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:06.24,0:01:06.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:06.80,0:01:07.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:07.48,0:01:08.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Montreal
+Dialogue: 0,0:01:08.44,0:01:09.53,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Biosphere
+Dialogue: 0,0:01:09.54,0:01:09.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:09.78,0:01:10.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:10.32,0:01:11.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

@@ -1,0 +1,107 @@
+{
+ "duration": 69.2,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 6.093,
+   "text": "In the 1880s, London needs a new bridge across the busy Thames, right next to the Tower."
+  },
+  {
+   "i": 1,
+   "t0": 6.213,
+   "t1": 9.532,
+   "text": "So you start simple: a low, flat bridge straight across the water."
+  },
+  {
+   "i": 2,
+   "t0": 9.652,
+   "t1": 10.529,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.649,
+   "t1": 15.673,
+   "text": "Tall sailing ships need to reach the docks upstream, and a low bridge would block every mast."
+  },
+  {
+   "i": 4,
+   "t0": 15.793,
+   "t1": 19.031,
+   "text": "So the middle of the road splits in two and swings up into the sky."
+  },
+  {
+   "i": 5,
+   "t0": 19.151,
+   "t1": 22.99,
+   "text": "But a bare steel bridge would look odd beside the old stone castle next door."
+  },
+  {
+   "i": 6,
+   "t0": 23.11,
+   "t1": 27.574,
+   "text": "So two tall towers hold the weight, with steel frames hidden inside a stone costume."
+  },
+  {
+   "i": 7,
+   "t0": 27.694,
+   "t1": 33.586,
+   "text": "Lifting all that road takes huge power, so steam engines pump water into giant tanks, ready to push."
+  },
+  {
+   "i": 8,
+   "t0": 33.706,
+   "t1": 34.651,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 9,
+   "t0": 34.771,
+   "t1": 38.357,
+   "text": "Way up top, walkways let people cross even while the road is open."
+  },
+  {
+   "i": 10,
+   "t0": 38.477,
+   "t1": 44.469,
+   "text": "Trouble is, almost nobody wants to climb all those stairs, so in 1910 the walkways close."
+  },
+  {
+   "i": 11,
+   "t0": 44.589,
+   "t1": 49.077,
+   "text": "Then in 1952, the bridge starts opening with a red bus still on it."
+  },
+  {
+   "i": 12,
+   "t0": 49.197,
+   "t1": 53.114,
+   "text": "The driver hits the gas and jumps the gap, and lands safely on the other side."
+  },
+  {
+   "i": 13,
+   "t0": 53.234,
+   "t1": 58.471,
+   "text": "Today the walkways are open again, with glass floors, so you can watch the boats far below your feet."
+  },
+  {
+   "i": 14,
+   "t0": 58.59,
+   "t1": 63.248,
+   "text": "For the grand finale, the bascules rise at sunset, and a tall ship sails right through."
+  },
+  {
+   "i": 15,
+   "t0": 63.368,
+   "t1": 66.501,
+   "text": "Tower Bridge, London, England, design by Horace Jones."
+  },
+  {
+   "i": 16,
+   "t0": 66.621,
+   "t1": 68.379,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

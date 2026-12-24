@@ -1,0 +1,25 @@
+{
+ "slug": "palace-of-westminster",
+ "title": "How the Palace of Westminster was designed",
+ "sentences": [
+  {"text": "In 1834, a fire burns down most of Parliament, and London needs a new one fast.", "visual": "old palace in flames by the Thames, Gus on a lamp"},
+  {"text": "So you start simple: a long Gothic palace stretched along the River Thames.", "visual": "long palace rises with pinnacles"},
+  {"text": "Small problem.", "visual": "push in"},
+  {"text": "Lawmakers want a giant clock that the whole city can see and hear.", "visual": "people look around, clock icon ?"},
+  {"text": "So you add a skinny Gothic clock tower, more than ninety six meters tall.", "visual": "tower rises, 96 M bar"},
+  {"text": "Then you hang a huge bell inside, and everyone calls it Big Ben.", "visual": "cutaway belfry, bell lifted in"},
+  {"text": "But here's the catch: the first bell cracks while it's being tested, in 1857.", "visual": "1857, test frame, crack"},
+  {"text": "So you melt it down and cast a lighter one in 1858.", "visual": "furnace, new bell, 1858"},
+  {"text": "Trouble is, in 1859, the new bell cracks too, because the hammer is way too heavy.", "visual": "giant hammer, 1859, crack"},
+  {"text": "So you swap in a lighter hammer and turn the bell, so it strikes a fresh spot.", "visual": "small hammer, bell rotates"},
+  {"text": "That crack is still there, and it's part of why the bell sounds the way it does.", "visual": "sound waves wobble"},
+  {"text": "Now the clock itself has to keep perfect time.", "visual": "clock face close, hands sweep"},
+  {"text": "So the keepers stack old pennies on the pendulum, and each penny nudges the time by less than half a second a day.", "visual": "pendulum swings, pennies stack"},
+  {"text": "Now the fun part.", "visual": "zoom to Gus"},
+  {"text": "Gus lands on the pendulum to help keep time.", "visual": "Gus rides the pendulum"},
+  {"text": "Turns out a pigeon weighs way more than a penny, and the whole clock starts racing.", "visual": "hands spin fast, Gus dizzy"},
+  {"text": "For the grand finale, the clock faces glow over the Thames at night, still tuned with a stack of old pennies.", "visual": "night, lit clock faces, reflections"},
+  {"text": "And that, my friend, is how you design the Palace of Westminster in London.", "visual": "title at golden hour"},
+  {"text": "Follow, and Gus picks the next building.", "visual": "Gus on the spire, Next?"}
+ ]
+}

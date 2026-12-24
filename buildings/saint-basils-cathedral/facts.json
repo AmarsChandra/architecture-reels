@@ -1,0 +1,15 @@
+{
+ "building": "Saint Basil's Cathedral (Cathedral of the Intercession on the Moat)",
+ "city": "Moscow, Russia",
+ "architect": "Traditionally credited to Barma and Postnik Yakovlev",
+ "year": 1561,
+ "facts": [
+  {"claim": "Built 1555-1561 on the orders of Ivan the Terrible to commemorate the capture of Kazan in 1552", "source": "https://en.wikipedia.org/wiki/Saint_Basil%27s_Cathedral"},
+  {"claim": "The original design has 8 (eight) chapels arranged in a ring around a central tower church, on one common base; several chapels are dedicated to feast days on which battles of the Kazan campaign were won", "source": "https://en.wikipedia.org/wiki/Saint_Basil%27s_Cathedral"},
+  {"claim": "A ninth (9th) chapel, dedicated to Saint Basil, was added later on the side", "source": "https://www.mentalfloss.com/article/76266/12-facts-about-saint-basils-cathedral"},
+  {"claim": "The bright colourful exterior was not added until about 200 years after the building was completed", "source": "https://www.mentalfloss.com/article/76266/12-facts-about-saint-basils-cathedral"},
+  {"claim": "In 1812 Napoleon's retreating troops tried to blow it up; local legend says a sudden rainstorm put out the fuses", "source": "https://www.historyhit.com/locations/st-basils-cathedral/"},
+  {"claim": "In the 1930s Soviet planners proposed removing it to clear space for parades on Red Square; architect Pyotr Baranovsky refused to help demolish it", "source": "https://www.rbth.com/history/326919-st-basil-cathedral-architect-stalin"},
+  {"claim": "The building has been a museum since 1928", "source": "https://en.wikipedia.org/wiki/Saint_Basil%27s_Cathedral"}
+ ]
+}

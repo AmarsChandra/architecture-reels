@@ -1,0 +1,198 @@
+# All videos
+
+192 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+
+| Building | Where | Year | Length | Files |
+|---|---|---|---|---|
+| [20 Fenchurch Street (the Walkie-Talkie)](videos/walkie-talkie.mp4) | London | 2014 | 78 s | [source](buildings/walkie-talkie/) |
+| [30 St Mary Axe (The Gherkin)](videos/the-gherkin.mp4) | London | 2004 | 80 s | [source](buildings/the-gherkin/) |
+| [56 Leonard Street](videos/56-leonard.mp4) | New York (Tribeca) | 2017 | 80 s | [source](buildings/56-leonard/) |
+| [8 House (8Tallet)](videos/8-house.mp4) | Copenhagen | 2010 | 79 s | [source](buildings/8-house/) |
+| [Absolute Towers](videos/absolute-towers.mp4) | Mississauga | 2012 | 70 s | [source](buildings/absolute-towers/) |
+| [Agora Garden (Tao Zhu Yin Yuan)](videos/agora-garden-tower.mp4) | Xinyi District, Taipei, Taiwan | 2018 | 65 s | [source](buildings/agora-garden-tower/) |
+| [Al Bahr Towers (Al Bahar Towers)](videos/al-bahr-towers.mp4) | Abu Dhabi, UAE | 2012 | 67 s | [source](buildings/al-bahr-towers/) |
+| [Aldar Headquarters](videos/aldar-headquarters.mp4) | Abu Dhabi, UAE | 2010 | 65 s | [source](buildings/aldar-headquarters/) |
+| [Ark Encounter](videos/ark-encounter.mp4) | Williamstown, Kentucky, USA | 2016 | 73 s | [source](buildings/ark-encounter/) |
+| [The Atlantis Condominium](videos/atlantis-condominium.mp4) | Miami, Florida, USA | 1982 | 70 s | [source](buildings/atlantis-condominium/) |
+| [Atlantis The Royal](videos/atlantis-the-royal.mp4) | Dubai | 2023 | 78 s | [source](buildings/atlantis-the-royal/) |
+| [Atomium](videos/atomium.mp4) | Brussels | 1958 | 73 s | [source](buildings/atomium/) |
+| [Bahrain World Trade Center](videos/bahrain-world-trade-center.mp4) | Manama | 2008 | 76 s | [source](buildings/bahrain-world-trade-center/) |
+| [Bank of Georgia Headquarters (former Ministry of Highway Construction)](videos/bank-of-georgia.mp4) | Tbilisi, Georgia | 1975 | 74 s | [source](buildings/bank-of-georgia/) |
+| [Beijing National Aquatics Center (Water Cube)](videos/water-cube.mp4) | Beijing | 2008 | 78 s | [source](buildings/water-cube/) |
+| [Beijing National Stadium (Bird's Nest)](videos/birds-nest.mp4) | Beijing | 2008 | 80 s | [source](buildings/birds-nest/) |
+| [The Big Chicken](videos/big-chicken.mp4) | Marietta, Georgia, USA | 1963 | 66 s | [source](buildings/big-chicken/) |
+| [The Big Duck](videos/big-duck.mp4) | Flanders, Long Island, New York | 1931 | 64 s | [source](buildings/big-duck/) |
+| [The Big Pineapple (former Sunshine Plantation)](videos/big-pineapple.mp4) | Woombye, Queensland, Australia | 1971 | 72 s | [source](buildings/big-pineapple/) |
+| [Binoculars Building (Chiat/Day Building)](videos/binoculars-building.mp4) | 340 Main Street, Venice, Los Angeles, California, USA | 1991 | 67 s | [source](buildings/binoculars-building/) |
+| [Bosco Verticale (Vertical Forest)](videos/bosco-verticale.mp4) | Milan | 2014 | 81 s | [source](buildings/bosco-verticale/) |
+| [Bosjes Chapel](videos/bosjes-chapel.mp4) | Bosjes Farm, Witzenberg district, Western Cape, South Africa | 2016 | 77 s | [source](buildings/bosjes-chapel/) |
+| [Burj Al Arab](videos/burj-al-arab.mp4) | Dubai | 1999 | 79 s | [source](buildings/burj-al-arab/) |
+| [Burj Khalifa](videos/burj-khalifa.mp4) | Dubai | 2010 | 79 s | [source](buildings/burj-khalifa/) |
+| [Busan Cinema Center](videos/busan-cinema-center.mp4) | Busan | 2011 | 77 s | [source](buildings/busan-cinema-center/) |
+| [Capital Gate](videos/capital-gate.mp4) | Abu Dhabi | 2011 | 76 s | [source](buildings/capital-gate/) |
+| [Casa Batlló](videos/casa-batllo.mp4) | Barcelona, Spain | 1906 | 67 s | [source](buildings/casa-batllo/) |
+| [Casa do Penedo (Stone House)](videos/casa-do-penedo.mp4) | Fafe / Celorico de Basto, northern Portugal | 1974 | 65 s | [source](buildings/casa-do-penedo/) |
+| [Casa Milà (La Pedrera)](videos/casa-mila.mp4) | Barcelona, Spain | 1912 | 69 s | [source](buildings/casa-mila/) |
+| [Cathedral of Brasília (Metropolitan Cathedral of Our Lady of Aparecida)](videos/cathedral-of-brasilia.mp4) | Brasília, Brazil | 1970 | 75 s | [source](buildings/cathedral-of-brasilia/) |
+| [CCTV Headquarters](videos/cctv-headquarters.mp4) | Beijing | 2012 | 80 s | [source](buildings/cctv-headquarters/) |
+| [Centre Pompidou](videos/centre-pompidou.mp4) | Paris | 1977 | 81 s | [source](buildings/centre-pompidou/) |
+| [Chand Baori](videos/chand-baori.mp4) | Abhaneri (Dausa district, Rajasthan, India) | 8th-9th century CE (estimated from style and the neighbouring Harshat Mata Temple) | 79 s | [source](buildings/chand-baori/) |
+| [Chateau de Chambord](videos/chateau-de-chambord.mp4) | Chambord, Loire Valley (Loir-et-Cher), France | 1519 | 80 s | [source](buildings/chateau-de-chambord/) |
+| [Chemosphere (Malin House)](videos/chemosphere.mp4) | Los Angeles, California, USA | 1960 | 80 s | [source](buildings/chemosphere/) |
+| [Chrysler Building](videos/chrysler-building.mp4) | New York | 1930 | 79 s | [source](buildings/chrysler-building/) |
+| [CN Tower](videos/cn-tower.mp4) | Toronto | 1976 | 76 s | [source](buildings/cn-tower/) |
+| [Colosseum (Flavian Amphitheatre)](videos/colosseum.mp4) | Rome | 80 | 78 s | [source](buildings/colosseum/) |
+| [Community Bookshelf (Central Library parking garage)](videos/community-bookshelf.mp4) | Kansas City | 2004 | 68 s | [source](buildings/community-bookshelf/) |
+| [CopenHill (Amager Bakke)](videos/copenhill.mp4) | Copenhagen | 2019 | 79 s | [source](buildings/copenhill/) |
+| [Corporativo Calakmul (La Lavadora)](videos/corporativo-calakmul.mp4) | Santa Fe, Mexico City, Mexico | 1997 | 73 s | [source](buildings/corporativo-calakmul/) |
+| [Cube Houses (Kubuswoningen, Blaakse Bos)](videos/cube-houses.mp4) | Rotterdam | 1984 | 68 s | [source](buildings/cube-houses/) |
+| [Dancing House (Tančící dům, 'Ginger and Fred'), Nationale-Nederlanden building](videos/dancing-house.mp4) | Prague | 1996 | 76 s | [source](buildings/dancing-house/) |
+| [Dog Bark Park Inn (Sweet Willy)](videos/dog-bark-park-inn.mp4) | Cottonwood, Idaho, USA | 2003 | 64 s | [source](buildings/dog-bark-park-inn/) |
+| [Dr Chau Chak Wing Building (UTS Business School)](videos/dr-chau-chak-wing-building.mp4) | Sydney, Australia | 2014 | 65 s | [source](buildings/dr-chau-chak-wing-building/) |
+| [Dragon Bridge (Cau Rong)](videos/dragon-bridge.mp4) | Da Nang, Vietnam | 2013 | 66 s | [source](buildings/dragon-bridge/) |
+| [Dubai Frame](videos/dubai-frame.mp4) | Dubai | 2018 | 76 s | [source](buildings/dubai-frame/) |
+| [The Eden Project (Biomes)](videos/eden-project.mp4) | St Austell, Cornwall, UK | 2001 | 68 s | [source](buildings/eden-project/) |
+| [Elbphilharmonie](videos/elbphilharmonie.mp4) | Hamburg | 2017 | 80 s | [source](buildings/elbphilharmonie/) |
+| [Elephant Building (Chang Building)](videos/elephant-building.mp4) | Bangkok, Thailand | 1997 | 70 s | [source](buildings/elephant-building/) |
+| [Elephant Tower](videos/elephant-tower.mp4) | Bangkok | 1997 | 69 s | [source](buildings/elephant-tower/) |
+| [Empire State Building](videos/empire-state-building.mp4) | New York | 1931 | 80 s | [source](buildings/empire-state-building/) |
+| [Falkirk Wheel](videos/falkirk-wheel.mp4) | Falkirk, Scotland | 2002 | 80 s | [source](buildings/falkirk-wheel/) |
+| [Fallingwater](videos/fallingwater.mp4) | Mill Run, Pennsylvania | 1937 | 79 s | [source](buildings/fallingwater/) |
+| [Flatiron Building](videos/flatiron-building.mp4) | New York | 1902 | 78 s | [source](buildings/flatiron-building/) |
+| [Fondation Louis Vuitton](videos/fondation-louis-vuitton.mp4) | Paris | 2014 | 81 s | [source](buildings/fondation-louis-vuitton/) |
+| [Fuji Television Headquarters (Fuji Broadcasting Center)](videos/fuji-tv-building.mp4) | Odaiba, Tokyo, Japan | 1996 | 69 s | [source](buildings/fuji-tv-building/) |
+| [Galaxy SOHO](videos/galaxy-soho.mp4) | Beijing | 2012 | 79 s | [source](buildings/galaxy-soho/) |
+| [Gardens by the Bay Supertrees](videos/gardens-by-the-bay-supertrees.mp4) | Singapore | 2012 | 68 s | [source](buildings/gardens-by-the-bay-supertrees/) |
+| [Gate of the Orient (Gate to the East)](videos/gate-of-the-orient.mp4) | Suzhou, China | 2016 | 66 s | [source](buildings/gate-of-the-orient/) |
+| [Gateshead Millennium Bridge](videos/gateshead-millennium-bridge.mp4) | Newcastle-Gateshead | 2001 | 80 s | [source](buildings/gateshead-millennium-bridge/) |
+| [Gateway Arch](videos/gateway-arch.mp4) | St. Louis | 1965 | 77 s | [source](buildings/gateway-arch/) |
+| [Golden Gate Bridge](videos/golden-gate-bridge.mp4) | San Francisco | 1937 | 79 s | [source](buildings/golden-gate-bridge/) |
+| [Grand Lisboa](videos/grand-lisboa.mp4) | Macau | 2008 | 79 s | [source](buildings/grand-lisboa/) |
+| [Guangzhou Circle](videos/guangzhou-circle.mp4) | Guangzhou | 2013 | 80 s | [source](buildings/guangzhou-circle/) |
+| [Guggenheim Museum Bilbao](videos/guggenheim-bilbao.mp4) | Bilbao | 1997 | 79 s | [source](buildings/guggenheim-bilbao/) |
+| [Habitat 67](videos/habitat-67.mp4) | Montreal | 1967 | 72 s | [source](buildings/habitat-67/) |
+| [Hagia Sophia](videos/hagia-sophia.mp4) | Istanbul (Constantinople) | 537 | 81 s | [source](buildings/hagia-sophia/) |
+| [Haines Shoe House](videos/haines-shoe-house.mp4) | Hellam Township, York County, Pennsylvania, USA | 1948 | 64 s | [source](buildings/haines-shoe-house/) |
+| [Hallgrímskirkja](videos/hallgrimskirkja.mp4) | Reykjavík | 1986 | 80 s | [source](buildings/hallgrimskirkja/) |
+| [Hang Nga Guesthouse (Crazy House)](videos/crazy-house.mp4) | Da Lat, Vietnam | 1990 | 68 s | [source](buildings/crazy-house/) |
+| [Harbin Opera House](videos/harbin-opera-house.mp4) | Harbin | 2015 | 74 s | [source](buildings/harbin-opera-house/) |
+| [Harpa Concert Hall and Conference Centre](videos/harpa-concert-hall.mp4) | Reykjavik, Iceland | 2011 | 81 s | [source](buildings/harpa-concert-hall/) |
+| [Hearst Tower](videos/hearst-tower.mp4) | New York | 2006 | 79 s | [source](buildings/hearst-tower/) |
+| [Hemeroscopium House](videos/hemeroscopium-house.mp4) | Las Rozas, Madrid, Spain | 2008 | 76 s | [source](buildings/hemeroscopium-house/) |
+| [Heydar Aliyev Center](videos/heydar-aliyev-center.mp4) | Baku | 2012 | 78 s | [source](buildings/heydar-aliyev-center/) |
+| [Hoover Dam](videos/hoover-dam.mp4) | Black Canyon of the Colorado River (Nevada-Arizona border, near Boulder City) | 1936 | 79 s | [source](buildings/hoover-dam/) |
+| [Hotel Marqués de Riscal](videos/hotel-marques-de-riscal.mp4) | Elciego, Álava, Spain | 2006 | 68 s | [source](buildings/hotel-marques-de-riscal/) |
+| [Hundertwasserhaus](videos/hundertwasserhaus.mp4) | Vienna, Austria | 1985 | 64 s | [source](buildings/hundertwasserhaus/) |
+| [ICEHOTEL](videos/icehotel.mp4) | Jukkasjärvi, Swedish Lapland, Sweden | 1989 | 71 s | [source](buildings/icehotel/) |
+| [Inntel Hotel Amsterdam-Zaandam](videos/inntel-hotel-zaandam.mp4) | Zaandam, Netherlands | 2010 | 69 s | [source](buildings/inntel-hotel-zaandam/) |
+| [The Interlace](videos/the-interlace.mp4) | Singapore | 2013 | 78 s | [source](buildings/the-interlace/) |
+| [Jean-Marie Tjibaou Cultural Centre](videos/tjibaou-cultural-centre.mp4) | Nouméa, New Caledonia | 1998 | 79 s | [source](buildings/tjibaou-cultural-centre/) |
+| [Jewel Changi Airport](videos/jewel-changi-airport.mp4) | Singapore | 2019 | 71 s | [source](buildings/jewel-changi-airport/) |
+| [Kansai International Airport](videos/kansai-airport.mp4) | Osaka | 1994 | 79 s | [source](buildings/kansai-airport/) |
+| [Kingdom Centre](videos/kingdom-centre.mp4) | Riyadh | 2002 | 70 s | [source](buildings/kingdom-centre/) |
+| [Krzywy Domek (Crooked House)](videos/krzywy-domek.mp4) | Sopot | 2004 | 69 s | [source](buildings/krzywy-domek/) |
+| [Kunsthaus Graz](videos/kunsthaus-graz.mp4) | Graz | 2003 | 81 s | [source](buildings/kunsthaus-graz/) |
+| [Kuwait Towers](videos/kuwait-towers.mp4) | Kuwait City | 1979 | 80 s | [source](buildings/kuwait-towers/) |
+| [L'Hemisfèric](videos/hemisferic.mp4) | Valencia | 1998 | 68 s | [source](buildings/hemisferic/) |
+| [La Grande Arche de la Défense](videos/grande-arche.mp4) | Puteaux (La Défense), near Paris, France | 1989 | 72 s | [source](buildings/grande-arche/) |
+| [La Muralla Roja](videos/la-muralla-roja.mp4) | Manzanera, Calpe, Spain | 1973 | 74 s | [source](buildings/la-muralla-roja/) |
+| [Leaning Tower of Pisa (Torre di Pisa, campanile of Pisa Cathedral)](videos/tower-of-pisa.mp4) | Pisa | 1173 | 75 s | [source](buildings/tower-of-pisa/) |
+| [Leeza SOHO](videos/leeza-soho.mp4) | Beijing | 2019 | 78 s | [source](buildings/leeza-soho/) |
+| [LEGO House](videos/lego-house.mp4) | Billund | 2017 | 80 s | [source](buildings/lego-house/) |
+| [Lloyd's Building](videos/lloyds-building.mp4) | London | 1986 | 79 s | [source](buildings/lloyds-building/) |
+| [Longaberger Basket Building](videos/longaberger-basket.mp4) | Newark, Ohio | 1997 | 73 s | [source](buildings/longaberger-basket/) |
+| [Lotte World Tower](videos/lotte-world-tower.mp4) | Seoul | 2017 | 80 s | [source](buildings/lotte-world-tower/) |
+| [The Lotus Building](videos/lotus-building.mp4) | Wujin, Changzhou, China | 2013 | 68 s | [source](buildings/lotus-building/) |
+| [Lotus Temple (Baha'i House of Worship)](videos/lotus-temple.mp4) | New Delhi | 1986 | 79 s | [source](buildings/lotus-temple/) |
+| [Louvre Pyramid](videos/louvre-pyramid.mp4) | Paris | 1989 | 80 s | [source](buildings/louvre-pyramid/) |
+| [Lucy the Elephant](videos/lucy-the-elephant.mp4) | Margate City, New Jersey | 1881 | 69 s | [source](buildings/lucy-the-elephant/) |
+| [MahaNakhon (King Power Mahanakhon)](videos/mahanakhon.mp4) | Bangkok | 2016 | 75 s | [source](buildings/mahanakhon/) |
+| [Marina Bay Sands](videos/marina-bay-sands.mp4) | Singapore | 2010 | 80 s | [source](buildings/marina-bay-sands/) |
+| [Marina City](videos/marina-city.mp4) | Chicago, Illinois, USA | 1968 | 68 s | [source](buildings/marina-city/) |
+| [Markthal](videos/markthal.mp4) | Rotterdam | 2014 | 78 s | [source](buildings/markthal/) |
+| [Metropol Parasol (Las Setas)](videos/metropol-parasol.mp4) | Seville | 2011 | 80 s | [source](buildings/metropol-parasol/) |
+| [Millau Viaduct](videos/millau-viaduct.mp4) | Millau | 2004 | 81 s | [source](buildings/millau-viaduct/) |
+| [Milwaukee Art Museum, Quadracci Pavilion](videos/milwaukee-art-museum.mp4) | Milwaukee, Wisconsin, USA | 2001 | 68 s | [source](buildings/milwaukee-art-museum/) |
+| [Mirador Building (Edificio Mirador)](videos/mirador-building.mp4) | Madrid | 2005 | 80 s | [source](buildings/mirador-building/) |
+| [Montreal Biosphere (US Pavilion, Expo 67)](videos/montreal-biosphere.mp4) | Montreal, Quebec, Canada | 1967 | 72 s | [source](buildings/montreal-biosphere/) |
+| [Morpheus Hotel (City of Dreams)](videos/morpheus-hotel.mp4) | Cotai, Macau | 2018 | 80 s | [source](buildings/morpheus-hotel/) |
+| [Mountain Dwellings (Bjerget)](videos/mountain-dwellings.mp4) | Copenhagen (Ørestad) | 2008 | 78 s | [source](buildings/mountain-dwellings/) |
+| [Museum of Pop Culture (MoPOP, formerly Experience Music Project)](videos/museum-of-pop-culture.mp4) | Seattle, Washington, USA | 2000 | 73 s | [source](buildings/museum-of-pop-culture/) |
+| [Museum of the Future](videos/museum-of-the-future.mp4) | Dubai | 2022 | 73 s | [source](buildings/museum-of-the-future/) |
+| [Nakagin Capsule Tower](videos/nakagin-capsule-tower.mp4) | Ginza, Tokyo, Japan | 1972 | 74 s | [source](buildings/nakagin-capsule-tower/) |
+| [National Centre for the Performing Arts ("The Egg")](videos/national-centre-performing-arts.mp4) | Beijing | 2007 | 80 s | [source](buildings/national-centre-performing-arts/) |
+| [Nautilus House](videos/nautilus-house.mp4) | Naucalpan, near Mexico City, Mexico | 2006 | 68 s | [source](buildings/nautilus-house/) |
+| [Neuschwanstein Castle](videos/neuschwanstein-castle.mp4) | Schwangau, Bavaria, Germany | 1869 | 76 s | [source](buildings/neuschwanstein-castle/) |
+| [Ningbo History Museum](videos/ningbo-history-museum.mp4) | Ningbo | 2008 | 77 s | [source](buildings/ningbo-history-museum/) |
+| [Notre-Dame de Paris](videos/notre-dame.mp4) | Paris | 1163 | 80 s | [source](buildings/notre-dame/) |
+| [Notre-Dame du Haut (Ronchamp Chapel)](videos/ronchamp-chapel.mp4) | Ronchamp, France | 1955 | 70 s | [source](buildings/ronchamp-chapel/) |
+| [Olympic Stadium Montreal (Montreal Tower)](videos/montreal-olympic-tower.mp4) | Montreal | 1976 | 80 s | [source](buildings/montreal-olympic-tower/) |
+| [One Vanderbilt](videos/one-vanderbilt.mp4) | New York | 2020 | 76 s | [source](buildings/one-vanderbilt/) |
+| [Oriental Pearl Tower](videos/oriental-pearl-tower.mp4) | Shanghai | 1994 | 73 s | [source](buildings/oriental-pearl-tower/) |
+| [Oslo Opera House](videos/oslo-opera-house.mp4) | Oslo, Norway | 2008 | 73 s | [source](buildings/oslo-opera-house/) |
+| [Palace of Westminster](videos/palace-of-westminster.mp4) | London, United Kingdom | 1859 | 73 s | [source](buildings/palace-of-westminster/) |
+| [Palais Bulles (Bubble Palace)](videos/bubble-palace.mp4) | Théoule-sur-Mer, near Cannes, France | 1989 | 71 s | [source](buildings/bubble-palace/) |
+| [Palais Garnier (Paris Opera House)](videos/palais-garnier.mp4) | Paris | 1875 | 80 s | [source](buildings/palais-garnier/) |
+| [Pantheon](videos/pantheon.mp4) | Rome | 126 | 77 s | [source](buildings/pantheon/) |
+| [Parthenon](videos/parthenon.mp4) | Athens, Greece | -447 | 70 s | [source](buildings/parthenon/) |
+| [Petronas Towers](videos/petronas-towers.mp4) | Kuala Lumpur | 1998 | 80 s | [source](buildings/petronas-towers/) |
+| [Phaeno Science Center](videos/phaeno-science-center.mp4) | Wolfsburg | 2005 | 75 s | [source](buildings/phaeno-science-center/) |
+| [Piano House (Piano and Violin Building)](videos/piano-house.mp4) | Huainan, Anhui, China | 2007 | 64 s | [source](buildings/piano-house/) |
+| [Pickle Barrel House](videos/pickle-barrel-house.mp4) | Grand Marais, Michigan, USA | 1926 | 67 s | [source](buildings/pickle-barrel-house/) |
+| [Ponte Vecchio](videos/ponte-vecchio.mp4) | Florence, Italy | 1345 | 75 s | [source](buildings/ponte-vecchio/) |
+| [Potala Palace](videos/potala-palace.mp4) | Lhasa, Tibet | 1694 | 73 s | [source](buildings/potala-palace/) |
+| [Puzzling World (Leaning Tower of Wanaka)](videos/puzzling-world.mp4) | Wanaka, New Zealand | 1999 | 72 s | [source](buildings/puzzling-world/) |
+| [Raffles City Chongqing](videos/raffles-city-chongqing.mp4) | Chongqing | 2019 | 78 s | [source](buildings/raffles-city-chongqing/) |
+| [Reichstag](videos/reichstag.mp4) | Berlin, Germany | 1999 | 84 s | [source](buildings/reichstag/) |
+| [Rietveld Schröder House](videos/rietveld-schroder-house.mp4) | Utrecht, the Netherlands | 1924 | 72 s | [source](buildings/rietveld-schroder-house/) |
+| [Robot Building (Bank of Asia headquarters, now UOB)](videos/robot-building.mp4) | Bangkok, Thailand | 1986 | 69 s | [source](buildings/robot-building/) |
+| [Rolex Learning Center](videos/rolex-learning-center.mp4) | Lausanne | 2010 | 80 s | [source](buildings/rolex-learning-center/) |
+| [Royal Albert Hall](videos/royal-albert-hall.mp4) | London, United Kingdom | 1871 | 71 s | [source](buildings/royal-albert-hall/) |
+| [Ryugyong Hotel](videos/ryugyong-hotel.mp4) | Pyongyang | 1987 | 76 s | [source](buildings/ryugyong-hotel/) |
+| [Sagrada Família (Basílica de la Sagrada Família)](videos/sagrada-familia.mp4) | Barcelona | 1882-2026 (exterior of the central tower completed February 2026; interiors due by 2028) | 80 s | [source](buildings/sagrada-familia/) |
+| [Saint Basil's Cathedral (Cathedral of the Intercession on the Moat)](videos/saint-basils-cathedral.mp4) | Moscow, Russia | 1561 | 70 s | [source](buildings/saint-basils-cathedral/) |
+| [Saint Peter's Basilica](videos/saint-peters-basilica.mp4) | Vatican City, Rome | 1626 | 78 s | [source](buildings/saint-peters-basilica/) |
+| [Sanzhi UFO houses](videos/sanzhi-ufo-houses.mp4) | Sanzhi, New Taipei, Taiwan | 1978 | 82 s | [source](buildings/sanzhi-ufo-houses/) |
+| [Seattle Central Library](videos/seattle-central-library.mp4) | Seattle | 2004 | 79 s | [source](buildings/seattle-central-library/) |
+| [Selfridges Birmingham](videos/selfridges-birmingham.mp4) | Birmingham | 2003 | 74 s | [source](buildings/selfridges-birmingham/) |
+| [Sendai Mediatheque](videos/sendai-mediatheque.mp4) | Sendai | 2001 | 79 s | [source](buildings/sendai-mediatheque/) |
+| [Shanghai Tower](videos/shanghai-tower.mp4) | Shanghai | 2015 | 78 s | [source](buildings/shanghai-tower/) |
+| [The Shard](videos/the-shard.mp4) | London | 2012 | 73 s | [source](buildings/the-shard/) |
+| [Sharp Centre for Design](videos/sharp-centre-for-design.mp4) | Toronto | 2004 | 70 s | [source](buildings/sharp-centre-for-design/) |
+| [Shell Service Station](videos/shell-service-station.mp4) | Winston-Salem, North Carolina, USA | 1930 | 72 s | [source](buildings/shell-service-station/) |
+| [Shukhov Radio Tower (Shabolovka Tower)](videos/shukhov-tower.mp4) | Moscow | 1922 | 77 s | [source](buildings/shukhov-tower/) |
+| [Solomon R. Guggenheim Museum](videos/guggenheim-new-york.mp4) | New York City, USA | 1959 | 77 s | [source](buildings/guggenheim-new-york/) |
+| [Space Needle](videos/space-needle.mp4) | Seattle | 1962 | 68 s | [source](buildings/space-needle/) |
+| [Sphere](videos/the-sphere.mp4) | Las Vegas | 2023 | 76 s | [source](buildings/the-sphere/) |
+| [St Paul's Cathedral](videos/st-pauls-cathedral.mp4) | London, England | 1710 | 77 s | [source](buildings/st-pauls-cathedral/) |
+| [Statue of Liberty (Liberty Enlightening the World)](videos/statue-of-liberty.mp4) | New York | 1886 | 78 s | [source](buildings/statue-of-liberty/) |
+| [Steinway Tower (111 West 57th Street)](videos/steinway-tower.mp4) | New York | 2021 | 77 s | [source](buildings/steinway-tower/) |
+| [Sydney Harbour Bridge](videos/sydney-harbour-bridge.mp4) | Sydney | 1932 | 78 s | [source](buildings/sydney-harbour-bridge/) |
+| [Sydney Opera House](videos/sydney-opera-house.mp4) | Sydney | 1973 | 80 s | [source](buildings/sydney-opera-house/) |
+| [Taipei 101](videos/taipei-101.mp4) | Taipei | 2004 | 78 s | [source](buildings/taipei-101/) |
+| [Taipei Performing Arts Center](videos/taipei-performing-arts-center.mp4) | Taipei | 2022 | 79 s | [source](buildings/taipei-performing-arts-center/) |
+| [Taj Mahal](videos/taj-mahal.mp4) | Agra | 1648 | 79 s | [source](buildings/taj-mahal/) |
+| [Teapot Dome Service Station](videos/teapot-dome-service-station.mp4) | Zillah, Washington, USA | 1922 | 69 s | [source](buildings/teapot-dome-service-station/) |
+| [Temple of Heaven (Hall of Prayer for Good Harvests)](videos/temple-of-heaven.mp4) | Beijing, China | 1420 | 66 s | [source](buildings/temple-of-heaven/) |
+| [Tianjin Binhai Library](videos/tianjin-binhai-library.mp4) | Tianjin | 2017 | 75 s | [source](buildings/tianjin-binhai-library/) |
+| [Tianzi Hotel](videos/tianzi-hotel.mp4) | Langfang (Yanjiao area), Hebei, China | 2000 | 74 s | [source](buildings/tianzi-hotel/) |
+| [Tokyo Skytree](videos/tokyo-skytree.mp4) | Tokyo, Japan | 2012 | 70 s | [source](buildings/tokyo-skytree/) |
+| [Torre Agbar (now Torre Glòries)](videos/torre-agbar.mp4) | Barcelona | 2005 | 79 s | [source](buildings/torre-agbar/) |
+| [Tower Bridge](videos/tower-bridge.mp4) | London, United Kingdom | 1894 | 69 s | [source](buildings/tower-bridge/) |
+| [Turning Torso](videos/turning-torso.mp4) | Malmö | 2005 | 78 s | [source](buildings/turning-torso/) |
+| [Unisphere](videos/unisphere.mp4) | Queens, New York, USA | 1964 | 70 s | [source](buildings/unisphere/) |
+| [Unité d'Habitation (Cité Radieuse)](videos/unite-d-habitation.mp4) | Marseille, France | 1952 | 72 s | [source](buildings/unite-d-habitation/) |
+| [Upside Down House (Die Welt steht Kopf)](videos/upside-down-house.mp4) | Trassenheide, Usedom, Germany | 2008 | 72 s | [source](buildings/upside-down-house/) |
+| [Vancouver House](videos/vancouver-house.mp4) | Vancouver | 2020 | 79 s | [source](buildings/vancouver-house/) |
+| [Vessel](videos/the-vessel.mp4) | New York | 2019 | 80 s | [source](buildings/the-vessel/) |
+| [Villa Savoye](videos/villa-savoye.mp4) | Poissy, near Paris, France | 1931 | 67 s | [source](buildings/villa-savoye/) |
+| [Waldspirale](videos/waldspirale.mp4) | Darmstadt | 2000 | 68 s | [source](buildings/waldspirale/) |
+| [Walt Disney Concert Hall](videos/walt-disney-concert-hall.mp4) | Los Angeles | 2003 | 80 s | [source](buildings/walt-disney-concert-hall/) |
+| [Washington Monument](videos/washington-monument.mp4) | Washington, D.C., USA | 1884 | 76 s | [source](buildings/washington-monument/) |
+| [Wat Rong Khun (the White Temple)](videos/wat-rong-khun.mp4) | Chiang Rai, Thailand | 1997 | 68 s | [source](buildings/wat-rong-khun/) |
+| [Watts Towers](videos/watts-towers.mp4) | Watts, Los Angeles, USA | 1921 | 86 s | [source](buildings/watts-towers/) |
+| [Wigwam Motel (Wigwam Village No. 6)](videos/wigwam-motel.mp4) | Holbrook, Arizona, USA | 1950 | 66 s | [source](buildings/wigwam-motel/) |
+| [Willis Tower (formerly Sears Tower)](videos/willis-tower.mp4) | Chicago | 1973 | 81 s | [source](buildings/willis-tower/) |
+| [Winchester Mystery House](videos/winchester-mystery-house.mp4) | San Jose, California, USA | 1886 | 72 s | [source](buildings/winchester-mystery-house/) |
+| [Xanadu House (Kissimmee)](videos/xanadu-house.mp4) | Kissimmee, Florida, USA | 1983 | 71 s | [source](buildings/xanadu-house/) |
+| [Zeitz MOCAA (Zeitz Museum of Contemporary Art Africa)](videos/zeitz-mocaa.mp4) | Cape Town | 2017 | 79 s | [source](buildings/zeitz-mocaa/) |

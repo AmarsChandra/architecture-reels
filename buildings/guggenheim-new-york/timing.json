@@ -1,0 +1,125 @@
+{
+ "duration": 76.584,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.24,
+   "text": "A rich art collector in New York wants a museum that's as wild as the paintings hanging inside it."
+  },
+  {
+   "i": 1,
+   "t0": 5.36,
+   "t1": 10.107,
+   "text": "The usual museum is a big stone box, with room after room after room of paintings."
+  },
+  {
+   "i": 2,
+   "t0": 10.227,
+   "t1": 11.105,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 11.225,
+   "t1": 15.44,
+   "text": "Visitors get lost in the maze, their feet hurt, and half the art never gets seen."
+  },
+  {
+   "i": 4,
+   "t0": 15.56,
+   "t1": 16.279,
+   "text": "Here's the trick."
+  },
+  {
+   "i": 5,
+   "t0": 16.399,
+   "t1": 22.68,
+   "text": "Frank Lloyd Wright turns the whole museum into one giant spiral ramp, coiling up six floors around an empty middle."
+  },
+  {
+   "i": 6,
+   "t0": 22.8,
+   "t1": 27.234,
+   "text": "And it gets wider as it climbs, like a wedding cake that somebody flipped upside down."
+  },
+  {
+   "i": 7,
+   "t0": 27.354,
+   "t1": 33.952,
+   "text": "You ride the elevator to the very top, then just stroll downhill past every painting, with no stairs and no dead ends."
+  },
+  {
+   "i": 8,
+   "t0": 34.072,
+   "t1": 36.476,
+   "text": "Trouble is, the walls curve and the floor slopes."
+  },
+  {
+   "i": 9,
+   "t0": 36.596,
+   "t1": 40.754,
+   "text": "Twenty-one artists sign a letter complaining that their flat paintings will look crooked."
+  },
+  {
+   "i": 10,
+   "t0": 40.874,
+   "t1": 45.349,
+   "text": "So Wright adds strips of light along the top of every ramp, to keep each painting glowing."
+  },
+  {
+   "i": 11,
+   "t0": 45.469,
+   "t1": 46.959,
+   "text": "But how does any light reach the middle?"
+  },
+  {
+   "i": 12,
+   "t0": 47.079,
+   "t1": 51.496,
+   "text": "A huge glass skylight caps the top, so sunshine pours straight down the spiral."
+  },
+  {
+   "i": 13,
+   "t0": 51.616,
+   "t1": 52.561,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 14,
+   "t0": 52.681,
+   "t1": 57.074,
+   "text": "The design takes fifteen years, and it finally opens in 1959."
+  },
+  {
+   "i": 15,
+   "t0": 57.194,
+   "t1": 61.974,
+   "text": "Sadly, Wright dies six months before the doors open, so he never sees the crowds pour in."
+  },
+  {
+   "i": 16,
+   "t0": 62.094,
+   "t1": 65.264,
+   "text": "Gus rides the ramp all the way down, without flapping once."
+  },
+  {
+   "i": 17,
+   "t0": 65.384,
+   "t1": 71.353,
+   "text": "Grand finale: the spiral glows white on Fifth Avenue, curling up between all those boxy apartments."
+  },
+  {
+   "i": 18,
+   "t0": 71.473,
+   "t1": 73.706,
+   "text": "That's how the Guggenheim New York was designed."
+  },
+  {
+   "i": 19,
+   "t0": 73.826,
+   "t1": 75.764,
+   "text": "Which building should Gus spiral into next?"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "building": "Jewel Changi Airport",
+ "city": "Singapore",
+ "architect": "Safdie Architects; roof engineering BuroHappold; waterfall WET; landscape PWP",
+ "year": 2019,
+ "facts": [
+  {
+   "claim": "Jewel was built on the site of Terminal 1's former open-air car park, construction starting in 2014",
+   "source": "https://en.wikipedia.org/wiki/Jewel_Changi_Airport"
+  },
+  {
+   "solution": "Torus glass roof",
+   "claim": "The doughnut-shaped roof forms a continuous gridshell spanning more than 200 m at its widest point",
+   "source": "https://www.burohappold.com/projects/jewel-changi-airport/"
+  },
+  {
+   "problem": "A huge roof would need many columns",
+   "solution": "Gridshell on a ring beam and tree columns",
+   "claim": "The gridshell roof is supported on a perimeter ring beam and 14 tubular steel tree-like columns",
+   "source": "https://www.structuremag.org/article/engineering-an-icon/"
+  },
+  {
+   "claim": "The roof is made up of 9,304 dimensionally unique triangular glass panels",
+   "source": "https://www.burohappold.com/projects/jewel-changi-airport/"
+  },
+  {
+   "problem": "A hole in the roof lets in Singapore's rain",
+   "solution": "The Rain Vortex",
+   "claim": "Recirculated rainwater is pumped to the roof and freefalls through a round oculus as the Rain Vortex, the world's tallest indoor waterfall at 40 metres",
+   "source": "https://www.dezeen.com/2019/03/12/moshe-safdie-worlds-tallest-indoor-waterfall-changi-airport/"
+  },
+  {
+   "claim": "The waterfall flows at up to 37,850 litres (10,000 gallons) per minute",
+   "source": "https://www.dezeen.com/2019/03/12/moshe-safdie-worlds-tallest-indoor-waterfall-changi-airport/"
+  },
+  {
+   "claim": "The Shiseido Forest Valley garden around the waterfall holds over 2,000 trees and 100,000 shrubs",
+   "source": "https://www.sg101.gov.sg/resources/connexionsg/jewelchangiairportanditsrainvortex/"
+  },
+  {
+   "claim": "Canopy Park's bouncing net is 250 metres long, suspended up to 8 metres above the park; the walking net is 50 m long and 25 m above ground",
+   "source": "https://www.businesstraveller.com/business-travel/2019/06/10/new-facilities-open-at-jewel-changi-airport/"
+  },
+  {
+   "claim": "The Skytrain linking Terminals 2 and 3 runs through the complex and passengers can see the Rain Vortex from the train",
+   "source": "https://www.jewelchangiairport.com/en/faqs.html"
+  }
+ ]
+}

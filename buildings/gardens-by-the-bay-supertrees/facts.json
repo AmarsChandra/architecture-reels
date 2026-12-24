@@ -1,0 +1,48 @@
+{
+ "building": "Gardens by the Bay Supertrees",
+ "city": "Singapore",
+ "architect": "Grant Associates (landscape), Wilkinson Eyre (conservatories), Atelier Ten (environmental engineering)",
+ "year": 2012,
+ "facts": [
+  {
+   "claim": "The conservatory complex comprises two cooled glass conservatories, the Flower Dome and the Cloud Forest, on Marina Bay",
+   "source": "https://www.gardensbythebay.com.sg/sustainability"
+  },
+  {
+   "problem": "Cooling huge glass domes in the tropics uses a lot of energy",
+   "solution": "Biomass boiler on tree trimmings",
+   "claim": "The energy centre fires a 7.2MW biomass boiler on horticultural waste, largely from urban street tree pruning throughout Singapore",
+   "source": "https://www.ingenia.org.uk/articles/singapores-supertrees"
+  },
+  {
+   "claim": "Air in the Flower Dome is dehumidified by liquid desiccant before cooling; the desiccant is regenerated using waste heat from burning the biomass",
+   "source": "https://www.atelierten.com/articles/in-depth-gardens-by-the-bay/"
+  },
+  {
+   "problem": "The boiler's exhaust needs tall chimneys",
+   "solution": "Chimneys dressed as Supertrees",
+   "claim": "The boiler's exhaust needed a high release point, so the team devised the plant-covered Supertrees around the chimney flues; some Supertrees also serve as air exhaust receptacles for the conservatories",
+   "source": "https://www.ingenia.org.uk/articles/singapores-supertrees"
+  },
+  {
+   "claim": "There are 18 Supertrees, ranging from 25 metres to 50 metres tall",
+   "source": "https://en.wikipedia.org/wiki/Gardens_by_the_Bay"
+  },
+  {
+   "claim": "The Supertrees are concrete-cored, steel-clad structures carrying over 200 species of bromeliads, orchids, ferns and tropical flowering climbers",
+   "source": "https://www.ingenia.org.uk/articles/singapores-supertrees"
+  },
+  {
+   "claim": "7 of the Supertrees are designed to harvest solar energy with photovoltaic cells",
+   "source": "https://www.sg101.gov.sg/learn/resources/til-supertrees-in-singapore"
+  },
+  {
+   "claim": "The OCBC Skyway is a 128-metre-long aerial walkway connecting two 42-metre Supertrees, 22 metres above the ground",
+   "source": "https://www.sg101.gov.sg/learn/resources/til-supertrees-in-singapore"
+  },
+  {
+   "claim": "Every evening the Supertree Grove comes alive with the Garden Rhapsody light and sound show",
+   "source": "https://www.gardensbythebay.com.sg/supertreegrove"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A famous old
+Dialogue: 0,0:00:00.70,0:00:01.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Winery in Spain
+Dialogue: 0,0:00:01.64,0:00:02.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wants a hotel
+Dialogue: 0,0:00:02.64,0:00:03.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That pulls visitors
+Dialogue: 0,0:00:03.46,0:00:04.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To its sleepy
+Dialogue: 0,0:00:04.34,0:00:05.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Vineyard village
+Dialogue: 0,0:00:05.46,0:00:06.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The usual move
+Dialogue: 0,0:00:06.06,0:00:06.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is a nice
+Dialogue: 0,0:00:06.72,0:00:08.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stone guesthouse that
+Dialogue: 0,0:00:08.10,0:00:08.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Blends in with
+Dialogue: 0,0:00:08.78,0:00:09.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The old village
+Dialogue: 0,0:00:09.46,0:00:10.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around it
+Dialogue: 0,0:00:10.22,0:00:11.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:11.10,0:00:11.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A polite stone
+Dialogue: 0,0:00:11.80,0:00:13.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hotel never makes
+Dialogue: 0,0:00:13.08,0:00:14.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Anyone fly halfway
+Dialogue: 0,0:00:14.26,0:00:15.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across the world
+Dialogue: 0,0:00:15.06,0:00:16.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just to visit
+Dialogue: 0,0:00:16.00,0:00:17.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the trick
+Dialogue: 0,0:00:17.00,0:00:17.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Frank Gehry stacks
+Dialogue: 0,0:00:17.70,0:00:18.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up simple stone
+Dialogue: 0,0:00:18.64,0:00:19.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Boxes
+Dialogue: 0,0:00:19.32,0:00:20.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then throws giant
+Dialogue: 0,0:00:20.46,0:00:21.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ribbons of titanium
+Dialogue: 0,0:00:21.40,0:00:22.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right over the
+Dialogue: 0,0:00:22.34,0:00:22.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top
+Dialogue: 0,0:00:22.62,0:00:23.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a party
+Dialogue: 0,0:00:23.54,0:00:24.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just exploded
+Dialogue: 0,0:00:24.52,0:00:25.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And every color
+Dialogue: 0,0:00:25.10,0:00:25.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Comes from a
+Dialogue: 0,0:00:25.68,0:00:26.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bottle of wine
+Dialogue: 0,0:00:26.82,0:00:27.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pink for the
+Dialogue: 0,0:00:27.42,0:00:27.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wine
+Dialogue: 0,0:00:27.96,0:00:28.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gold for the
+Dialogue: 0,0:00:28.54,0:00:28.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Netting
+Dialogue: 0,0:00:28.84,0:00:29.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And silver for
+Dialogue: 0,0:00:29.64,0:00:30.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The cap
+Dialogue: 0,0:00:30.28,0:00:30.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:30.98,0:00:31.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The ground underneath
+Dialogue: 0,0:00:31.72,0:00:32.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is full of
+Dialogue: 0,0:00:32.36,0:00:33.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Old wine cellars
+Dialogue: 0,0:00:33.60,0:00:34.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Heavy cranes could
+Dialogue: 0,0:00:34.26,0:00:35.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crush them
+Dialogue: 0,0:00:35.04,0:00:35.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the builders
+Dialogue: 0,0:00:35.62,0:00:36.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Put it all
+Dialogue: 0,0:00:36.12,0:00:36.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Together with light
+Dialogue: 0,0:00:36.92,0:00:38.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Scaffolding instead
+Dialogue: 0,0:00:38.26,0:00:38.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But where do
+Dialogue: 0,0:00:38.50,0:00:39.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The guests actually
+Dialogue: 0,0:00:39.40,0:00:39.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sleep?
+Dialogue: 0,0:00:39.90,0:00:40.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tucked under the
+Dialogue: 0,0:00:40.32,0:00:41.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Swooping metal are
+Dialogue: 0,0:00:41.14,0:00:42.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}43 rooms
+Dialogue: 0,0:00:42.56,0:00:43.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Including 11 suites
+Dialogue: 0,0:00:43.98,0:00:44.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:44.48,0:00:45.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:45.02,0:00:45.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The hotel is
+Dialogue: 0,0:00:45.66,0:00:46.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Only 25 meters
+Dialogue: 0,0:00:46.78,0:00:47.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}High
+Dialogue: 0,0:00:47.56,0:00:48.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But from the
+Dialogue: 0,0:00:48.06,0:00:48.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Vineyards it pops
+Dialogue: 0,0:00:48.76,0:00:49.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up like a
+Dialogue: 0,0:00:49.30,0:00:50.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crazy party hat
+Dialogue: 0,0:00:50.48,0:00:51.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It opens in
+Dialogue: 0,0:00:51.08,0:00:52.21,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}2006
+Dialogue: 0,0:00:52.28,0:00:53.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And suddenly a
+Dialogue: 0,0:00:53.06,0:00:53.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tiny wine village
+Dialogue: 0,0:00:53.92,0:00:54.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is on everyone's
+Dialogue: 0,0:00:54.90,0:00:55.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Travel list
+Dialogue: 0,0:00:55.74,0:00:56.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus finds the
+Dialogue: 0,0:00:56.30,0:00:57.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shiniest ribbon and
+Dialogue: 0,0:00:57.44,0:00:58.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slides right down
+Dialogue: 0,0:00:58.40,0:00:58.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It
+Dialogue: 0,0:00:58.58,0:00:59.69,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grand finale
+Dialogue: 0,0:00:59.86,0:01:00.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sun sets
+Dialogue: 0,0:01:00.30,0:01:01.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Over the vines
+Dialogue: 0,0:01:01.14,0:01:01.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the ribbons
+Dialogue: 0,0:01:01.60,0:01:02.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glow pink and
+Dialogue: 0,0:01:02.38,0:01:03.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gold
+Dialogue: 0,0:01:03.00,0:01:03.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That's how the
+Dialogue: 0,0:01:03.36,0:01:04.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hotel Marques de
+Dialogue: 0,0:01:04.22,0:01:05.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Riscal was designed
+Dialogue: 0,0:01:05.48,0:01:06.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Which building should
+Dialogue: 0,0:01:06.10,0:01:06.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus slide down
+Dialogue: 0,0:01:06.86,0:01:07.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Next?

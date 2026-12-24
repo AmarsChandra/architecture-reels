@@ -1,0 +1,42 @@
+{
+ "building": "Waldspirale",
+ "city": "Darmstadt",
+ "architect": "Friedensreich Hundertwasser (design), Heinz M. Springmann (architect)",
+ "year": 2000,
+ "facts": [
+  {
+   "claim": "The Waldspirale ('forest spiral') in Darmstadt was designed by Friedensreich Hundertwasser, planned and implemented by architect Heinz M. Springmann, and completed in 2000; it holds 105 apartments",
+   "source": "https://en.wikipedia.org/wiki/Waldspirale"
+  },
+  {
+   "problem": "A plain box is all straight lines",
+   "solution": "Curves everywhere",
+   "claim": "Rounded corners in the apartments reflect Hundertwasser's dogma 'gegen die gerade Linie' (against the straight line)",
+   "source": "https://en.wikipedia.org/wiki/Waldspirale"
+  },
+  {
+   "claim": "The building is U-shaped, and its diagonal roof rises like a ramp along the U-form from two to twelve storeys",
+   "source": "https://www.designingbuildings.co.uk/wiki/Waldspirale"
+  },
+  {
+   "problem": "A huge sloping roof",
+   "solution": "Plant it as a forest",
+   "claim": "The diagonal roof is planted with grass, shrubs, flowers and trees, and trees grow out from the windows",
+   "source": "https://www.designingbuildings.co.uk/wiki/Waldspirale"
+  },
+  {
+   "claim": "The Waldspirale has over 1,000 windows and no two are the same; door and window handles also vary from apartment to apartment",
+   "source": "https://www.designingbuildings.co.uk/wiki/Waldspirale"
+  },
+  {
+   "claim": "The roof is crowned with gilded onion domes, and the building has colourful ceramic columns",
+   "source": "https://www.designingbuildings.co.uk/wiki/Waldspirale"
+  }
+ ],
+ "numbers": {
+  "2": "lowest end of the roof ramp, in storeys",
+  "12": "highest point, in storeys",
+  "1000": "windows (over)",
+  "105": "apartments"
+ }
+}

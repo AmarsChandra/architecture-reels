@@ -1,0 +1,26 @@
+{
+ "slug": "cn-tower",
+ "title": "How the CN Tower was designed",
+ "sentences": [
+  {"text": "Toronto's new skyscrapers are bouncing TV signals all over town, and your job is to fix the reception.", "visual": "fly through downtown towers, zig-zag signal waves bounce off glass towers, a TV in a window turns to static"},
+  {"text": "So you start simple: a steel mast on top of the tallest building.", "visual": "a skinny red mast pops up on a skyscraper roof, waves still bounce"},
+  {"text": "Small problem.", "visual": "a taller tower rises next door and blocks the mast"},
+  {"text": "Every new tower blocks it again, so you need something taller than anything they'll ever build.", "visual": "towers keep popping up around, the mast gets buried, red X"},
+  {"text": "You pick a giant concrete stalk, and pour it with a slipform that climbs about six metres a day.", "visual": "Y-shaped concrete shaft climbs with a slipform ring and workers on top, 6 M / DAY label"},
+  {"text": "More than fifteen hundred workers keep it climbing around the clock.", "visual": "night falls and comes back as the shaft rises, worker crowds, day-night cycle"},
+  {"text": "Trouble is, your antenna has to sit on top, and no crane reaches that high.", "visual": "crane on top tries to lift antenna, cable too short, red X"},
+  {"text": "Easy fix.", "visual": "helicopter thunders in"},
+  {"text": "A heavy-lift helicopter named Olga flies it up in thirty six pieces.", "visual": "Skycrane helicopter carries antenna segments one by one, stacks them on top, 36 PIECES label"},
+  {"text": "That brings you to five hundred and fifty three metres, the tallest free-standing structure on Earth for thirty two years.", "visual": "full tower reveal from below, 553 M label, height bar beside other towers"},
+  {"text": "But nobody pays to look at an antenna.", "visual": "empty pod, tumbleweed Gus"},
+  {"text": "Here's the twist.", "visual": "camera snaps to the pod"},
+  {"text": "Halfway up, you hang a fat pod with a restaurant that spins once every seventy two minutes.", "visual": "pod ring turns, tables slide by, 72 MIN label"},
+  {"text": "Then you cut a hole in the floor and fill it with glass, three hundred and forty two metres above the street.", "visual": "floor tiles vanish into glass, view straight down, 342 M label"},
+  {"text": "Now the fun part.", "visual": "people step out of a door on the outside of the pod"},
+  {"text": "On EdgeWalk, people stroll around a ledge one and a half metres wide, outside, three hundred and fifty six metres up.", "visual": "harnessed walkers circle the ledge on rails, 356 M and 1.5 M labels"},
+  {"text": "Gus lands beside them, no harness, and looks very smug.", "visual": "Gus lands on the ledge rail, puffs chest, 'Amateurs.' bubble"},
+  {"text": "For the grand finale, lightning hits it about seventy five times a year, and copper strips carry every bolt safely to the ground.", "visual": "storm, lightning bolts strike the antenna, copper strips glow down the shaft, 75 × / YEAR label"},
+  {"text": "And that, my friend, is how you design the CN Tower in Toronto.", "visual": "golden hour orbit around the tower over the lake, title"},
+  {"text": "Follow, and Gus picks the next building.", "visual": "Gus on the antenna tip, Next? bubble"}
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "building": "Casa Milà (La Pedrera)",
+ "city": "Barcelona, Spain",
+ "architect": "Antoni Gaudí",
+ "year": 1912,
+ "facts": [
+  {"claim": "Gaudí's last civil work, started in 1906 and finished in 1912, on Passeig de Gràcia", "source": "https://www.lapedrera.com/en/casa-mila/architecture/"},
+  {"claim": "The building is supported by columns; there is not a single load-bearing wall in the whole building, allowing free floor plans", "source": "https://www.lapedrera.com/en/casa-mila/architecture/"},
+  {"claim": "The undulating stone facade and wrought iron balconies", "source": "https://patrimoni.gencat.cat/en/collection/la-pedrera"},
+  {"claim": "Two (2) large courtyards were built primarily to bring light and ventilation to every room", "source": "https://www.lapedrera.com/en/casa-mila/fun-facts/innovations-courtyards/"},
+  {"claim": "A ramp provides access to the garages located in the Passeig de Gràcia courtyard", "source": "https://www.lapedrera.com/en/casa-mila/fun-facts/innovations-courtyards/"},
+  {"claim": "The roof is known for its sculptured chimneys and air vents, often likened to helmeted warriors", "source": "https://www.lapedrera.com/en/casa-mila/architecture/"},
+  {"claim": "La Pedrera means 'the stone quarry', a nickname first used in mockery", "source": "https://www.masterclass.com/articles/casa-mila-history-and-design-by-gaudi-explained"},
+  {"claim": "Declared a UNESCO World Heritage Site in 1984", "source": "https://patrimoni.gencat.cat/en/collection/la-pedrera"}
+ ]
+}

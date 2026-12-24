@@ -1,0 +1,15 @@
+{
+ "building": "Milwaukee Art Museum, Quadracci Pavilion",
+ "city": "Milwaukee, Wisconsin, USA",
+ "architect": "Santiago Calatrava",
+ "year": 2001,
+ "facts": [
+  {"claim": "The Quadracci Pavilion sits on the shore of Lake Michigan", "source": "https://mam.org/info/calatrava.php"},
+  {"claim": "The wings are a moveable sunscreen (Burke Brise Soleil) with a 217-foot wingspan, made of 72 steel fins from 26 to 105 feet long", "source": "https://mam.org/visit/burke-brise-soleil/"},
+  {"claim": "The entire structure weighs 90 tons", "source": "https://mam.org/visit/burke-brise-soleil/"},
+  {"claim": "Sensors monitor wind and the wings close automatically when gusts exceed 23 mph", "source": "https://dome.mit.edu/handle/1721.3/98667"},
+  {"claim": "The wings unfold when the Museum opens, flap at noon, and fold in the evening", "source": "https://mam.org/info/pressroom/?p=1919"},
+  {"claim": "The pavilion was dedicated in October 2001", "source": "https://urbanmilwaukee.com/pressrelease/milwaukee-art-museum-commemorates-20th-anniversary-of-iconic-santiago-calatrava-designed-quadracci-pavilion/"},
+  {"claim": "A cable-stayed pedestrian bridge with a tall angled mast links the pavilion to downtown", "source": "https://en.wikipedia.org/wiki/Milwaukee_Art_Museum"}
+ ]
+}

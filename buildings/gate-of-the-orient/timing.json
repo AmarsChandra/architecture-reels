@@ -1,0 +1,107 @@
+{
+ "duration": 66.021,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.825,
+   "text": "A developer in Suzhou wants a skyscraper that marks the end of the old city's main street."
+  },
+  {
+   "i": 1,
+   "t0": 4.945,
+   "t1": 8.628,
+   "text": "The normal move is one big tower standing right at the end of the road."
+  },
+  {
+   "i": 2,
+   "t0": 8.748,
+   "t1": 9.625,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 9.745,
+   "t1": 16.484,
+   "text": "A tower there would block the long view down the ancient street, all the way out to Jinji Lake, like a wall at the end of a hallway."
+  },
+  {
+   "i": 4,
+   "t0": 16.604,
+   "t1": 17.322,
+   "text": "Here's the trick."
+  },
+  {
+   "i": 5,
+   "t0": 17.442,
+   "t1": 23.679,
+   "text": "RMJM splits the tower into two legs and leaves a giant gap in the middle, so the old street runs straight through."
+  },
+  {
+   "i": 6,
+   "t0": 23.799,
+   "t1": 27.348,
+   "text": "It's shaped like the classic garden gates and city gates of old China."
+  },
+  {
+   "i": 7,
+   "t0": 27.468,
+   "t1": 30.756,
+   "text": "Trouble is, two skinny towers that tall would wobble on their own."
+  },
+  {
+   "i": 8,
+   "t0": 30.876,
+   "t1": 35.474,
+   "text": "So they lean in and lock together at the top, with a Suzhou-style garden on the highest floor."
+  },
+  {
+   "i": 9,
+   "t0": 35.594,
+   "t1": 36.69,
+   "text": "But what about the trains?"
+  },
+  {
+   "i": 10,
+   "t0": 36.81,
+   "t1": 42.079,
+   "text": "A busy subway interchange runs underneath, so the building sits right on top and swallows the station."
+  },
+  {
+   "i": 11,
+   "t0": 42.199,
+   "t1": 48.378,
+   "text": "Inside the two legs there are offices, a hotel, shopping malls and apartments, stacked high above the trains."
+  },
+  {
+   "i": 12,
+   "t0": 48.498,
+   "t1": 53.256,
+   "text": "Now the fun part: the internet takes one look and decides it's a giant pair of trousers."
+  },
+  {
+   "i": 13,
+   "t0": 53.376,
+   "t1": 54.523,
+   "text": "Gus checks the pockets."
+  },
+  {
+   "i": 14,
+   "t0": 54.643,
+   "t1": 61.183,
+   "text": "Grand finale: about nine hundred ninety feet tall and finished in twenty sixteen, the gate stands over the lake every night."
+  },
+  {
+   "i": 15,
+   "t0": 61.303,
+   "t1": 63.362,
+   "text": "That's how the Gate of the Orient was designed."
+  },
+  {
+   "i": 16,
+   "t0": 63.482,
+   "t1": 65.201,
+   "text": "Which building should Gus try on next?"
+  }
+ ]
+}

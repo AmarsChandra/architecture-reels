@@ -1,0 +1,23 @@
+{
+ "slug": "tokyo-skytree",
+ "title": "Tokyo Skytree",
+ "sentences": [
+  {"text": "In 2008, Tokyo starts building a new TV tower, because skyscrapers keep blocking the signals.", "visual": "Gus on antenna, signals bounce"},
+  {"text": "So you start simple: a tower with wide legs, like the classic red tower downtown.", "visual": "wide-leg tower"},
+  {"text": "Small problem.", "visual": "close"},
+  {"text": "The new tower has to reach 634 meters, but the building site is just a narrow strip of land.", "visual": "tower stretches, site outline"},
+  {"text": "With wide legs like the old tower, the base would need to be 181 meters across.", "visual": "legs spill over"},
+  {"text": "So the base becomes a triangle, about 68 meters on each side.", "visual": "triangle base"},
+  {"text": "And as it rises, the triangle slowly rounds off into a circle.", "visual": "cross sections"},
+  {"text": "But here's the catch: Tokyo gets big earthquakes, and a skinny tower this tall can sway a lot.", "visual": "shake, sway"},
+  {"text": "Now the fun part.", "visual": "pull out"},
+  {"text": "Inside runs a separate concrete column, like the center pillar of an old pagoda.", "visual": "cutaway column"},
+  {"text": "During a quake, it sways out of step with the steel tower and calms the shaking.", "visual": "counter sway"},
+  {"text": "Even the height is a pun: 6, 3, 4 can be read as Musashi, the old name of this region.", "visual": "634 digits"},
+  {"text": "The tower opens in May 2012, with decks at 350 and 450 meters.", "visual": "decks, crowds"},
+  {"text": "At night, its lights switch between pale blue and purple every other day.", "visual": "night colours"},
+  {"text": "And for the grand finale, every 30 minutes a shooting star of light races across the tower.", "visual": "shooting star"},
+  {"text": "This is the Tokyo Skytree, in Japan.", "visual": "title"},
+  {"text": "Follow, and Gus picks the next building.", "visual": "Gus on deck"}
+ ]
+}

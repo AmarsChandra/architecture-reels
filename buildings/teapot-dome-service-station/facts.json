@@ -1,0 +1,14 @@
+{
+ "building": "Teapot Dome Service Station",
+ "city": "Zillah, Washington, USA",
+ "architect": "Jack Ainsworth",
+ "year": 1922,
+ "facts": [
+  {"claim": "Built in 1922 by Jack Ainsworth as a joke about the Teapot Dome scandal of the Harding administration", "source": "https://en.wikipedia.org/wiki/Teapot_Dome_Service_Station"},
+  {"claim": "The Teapot Dome scandal concerned the leasing of government oil reserves, including the Teapot Dome oil field in Wyoming; Interior Secretary Albert Fall went to prison", "source": "https://historylink.org/file/10371"},
+  {"claim": "A circular frame building with a conical roof, a sheet metal handle and a concrete spout, painted white with a red lid", "source": "https://npgallery.nps.gov/AssetDetail/NRIS/85001943"},
+  {"claim": "Tourists posed for photos and bought postcards of the station", "source": "https://historylink.org/file/10371"},
+  {"claim": "Closed as a gas station in 2006, bought by the city and rehabilitated", "source": "https://www.cityofzillah.us/zillah_teapot.php"},
+  {"claim": "Listed on the National Register of Historic Places", "source": "https://npgallery.nps.gov/AssetDetail/NRIS/85001943"}
+ ]
+}

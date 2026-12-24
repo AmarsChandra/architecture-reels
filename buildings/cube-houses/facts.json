@@ -1,0 +1,19 @@
+{
+ "building": "Cube Houses (Kubuswoningen, Blaakse Bos)",
+ "city": "Rotterdam",
+ "architect": "Piet Blom",
+ "year": 1984,
+ "facts": [
+  {"problem": "The city wanted housing built as a bridge over a road", "claim": "The city of Rotterdam asked Blom to design a housing complex as a bridge over a road; the houses stand above street level on a pedestrian bridge near Blaak station", "source": "https://atlasobscura.com/places/cube-house"},
+  {"claim": "Blom based the plan on his earlier cube houses in Helmond and presented it in 1977; construction 1982-1984", "source": "https://www.masterclass.com/articles/cube-house-architecture-guide"},
+  {"solution": "Each house is an abstract tree; the complex is a forest", "claim": "Blom conceived each dwelling as an abstract tree and the whole complex as a forest (the 'Blaakse Bos')", "source": "https://www.metalocus.es/en/news/residential-urban-forest-heart-rotterdam-kubuswoningen-piet-blom"},
+  {"claim": "Each house sits on a hexagonal concrete pylon meant to mimic a tree trunk", "source": "https://en.wikipedia.org/wiki/Cube_house"},
+  {"claim": "Each cube is tilted so that its space diagonal stands vertical; its faces then sit at about 54.7 degrees to the ground", "source": "https://www.studiomatrx.org/guides/cube-houses-architecture"},
+  {"claim": "54.7 degrees is the geometric angle between a cube face and the horizontal when the cube stands on a vertex (arctan of the square root of 2)", "derived": true, "source": "https://www.studiomatrx.org/guides/cube-houses-architecture"},
+  {"claim": "The complex consists of 38 small cubes and two larger 'super cubes', all attached to each other", "source": "https://www.archdaily.com/32157/rotterdam-cube-houses-become-new-stayokay-hostel"},
+  {"claim": "The largest cube contains the Stayokay hostel; another non-residential cube houses a museum (Kijk-Kubus show home)", "source": "https://www.archdaily.com/32157/rotterdam-cube-houses-become-new-stayokay-hostel"},
+  {"problem": "Slanted walls and windows", "claim": "Every wall and window leans; furniture is custom-built to fit the slanted walls (Kijk-Kubus show home)", "source": "https://www.stayokay.com/en/tips/checking-out-cube-houses"},
+  {"claim": "Each house has about 100 m2 (100-106 m2) of floor space on three levels: living floor, sleeping floor and a small top room", "source": "https://www.studiomatrx.org/guides/cube-houses-architecture"},
+  {"claim": "Roughly a quarter of the floor area is effectively unusable because of the splayed walls and low, leaning ceilings", "source": "https://www.studiomatrx.org/guides/cube-houses-architecture"}
+ ]
+}

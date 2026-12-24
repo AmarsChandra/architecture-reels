@@ -1,0 +1,119 @@
+{
+ "duration": 73.435,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 6.273,
+   "text": "In 1834, a fire burns down most of Parliament, and London needs a new one fast."
+  },
+  {
+   "i": 1,
+   "t0": 6.393,
+   "t1": 10.216,
+   "text": "So you start simple: a long Gothic palace stretched along the River Thames."
+  },
+  {
+   "i": 2,
+   "t0": 10.336,
+   "t1": 11.214,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 11.334,
+   "t1": 14.545,
+   "text": "Lawmakers want a giant clock that the whole city can see and hear."
+  },
+  {
+   "i": 4,
+   "t0": 14.665,
+   "t1": 18.368,
+   "text": "So you add a skinny Gothic clock tower, more than ninety six meters tall."
+  },
+  {
+   "i": 5,
+   "t0": 18.488,
+   "t1": 21.896,
+   "text": "Then you hang a huge bell inside, and everyone calls it Big Ben."
+  },
+  {
+   "i": 6,
+   "t0": 22.017,
+   "t1": 27.344,
+   "text": "But here's the catch: the first bell cracks while it's being tested, in 1857."
+  },
+  {
+   "i": 7,
+   "t0": 27.464,
+   "t1": 31.628,
+   "text": "So you melt it down and cast a lighter one in 1858."
+  },
+  {
+   "i": 8,
+   "t0": 31.748,
+   "t1": 37.867,
+   "text": "Trouble is, in 1859, the new bell cracks too, because the hammer is way too heavy."
+  },
+  {
+   "i": 9,
+   "t0": 37.987,
+   "t1": 41.646,
+   "text": "So you swap in a lighter hammer and turn the bell, so it strikes a fresh spot."
+  },
+  {
+   "i": 10,
+   "t0": 41.766,
+   "t1": 45.46,
+   "text": "That crack is still there, and it's part of why the bell sounds the way it does."
+  },
+  {
+   "i": 11,
+   "t0": 45.58,
+   "t1": 47.849,
+   "text": "Now the clock itself has to keep perfect time."
+  },
+  {
+   "i": 12,
+   "t0": 47.969,
+   "t1": 53.706,
+   "text": "So the keepers stack old pennies on the pendulum, and each penny nudges the time by less than half a second a day."
+  },
+  {
+   "i": 13,
+   "t0": 53.826,
+   "t1": 54.771,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 14,
+   "t0": 54.891,
+   "t1": 57.144,
+   "text": "Gus lands on the pendulum to help keep time."
+  },
+  {
+   "i": 15,
+   "t0": 57.264,
+   "t1": 61.211,
+   "text": "Turns out a pigeon weighs way more than a penny, and the whole clock starts racing."
+  },
+  {
+   "i": 16,
+   "t0": 61.331,
+   "t1": 66.926,
+   "text": "For the grand finale, the clock faces glow over the Thames at night, still tuned with a stack of old pennies."
+  },
+  {
+   "i": 17,
+   "t0": 67.046,
+   "t1": 70.737,
+   "text": "And that, my friend, is how you design the Palace of Westminster in London."
+  },
+  {
+   "i": 18,
+   "t0": 70.857,
+   "t1": 72.615,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

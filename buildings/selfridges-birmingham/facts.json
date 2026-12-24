@@ -1,0 +1,49 @@
+{
+ "building": "Selfridges Birmingham",
+ "city": "Birmingham",
+ "architect": "Future Systems (Jan Kaplicky and Amanda Levete), engineered by Arup",
+ "year": 2003,
+ "facts": [
+  {
+   "claim": "The store was completed in 2003 as part of the Bullring redevelopment, designed by Future Systems, the firm of Jan Kaplicky and Amanda Levete",
+   "source": "https://en.wikipedia.org/wiki/Selfridges_Building,_Birmingham"
+  },
+  {
+   "problem": "A glass box makes it hard to light the goods",
+   "solution": "Close the walls into a solid blob",
+   "claim": "Future Systems first wanted a transparent building, but Selfridges rejected it because it would make lighting the merchandise more complicated",
+   "source": "https://www.building.co.uk/focus/dressed-to-thrill/1026513.article"
+  },
+  {
+   "problem": "Free-form walls are expensive",
+   "solution": "Sprayed concrete over a steel frame",
+   "claim": "Arup chose sprayed concrete over a steel frame because it allowed a free-form facade at roughly the cost of a standard cladding system",
+   "source": "https://www.arup.com/projects/selfridges-birmingham"
+  },
+  {
+   "problem": "A plain blob looks dull",
+   "solution": "Deep blue background",
+   "claim": "The background was chosen to be a very rich deep blue, the same colour as an Yves Klein painting",
+   "source": "https://www.building.co.uk/focus/dressed-to-thrill/1026513.article"
+  },
+  {
+   "claim": "The facade is covered in 15,000 anodised aluminium discs mounted on a blue background",
+   "source": "https://www.e-architect.com/birmingham/selfridges-birmingham-store"
+  },
+  {
+   "claim": "The cladding supplier had to source and recondition a machine used for polishing car hubcaps to burnish the discs to a mirror finish before anodising",
+   "source": "https://www.building.co.uk/focus/dressed-to-thrill/1026513.article"
+  },
+  {
+   "claim": "A sculpted steel box-girder footbridge, curved in plan and elevation, links the store to the multi-storey car park across Park Street",
+   "source": "https://www.arup.com/projects/selfridges-birmingham"
+  },
+  {
+   "claim": "The building won a RIBA Award for Architecture in 2004",
+   "source": "https://www.e-architect.com/birmingham/selfridges-birmingham-store"
+  }
+ ],
+ "numbers": {
+  "15000": "aluminium discs on the facade"
+ }
+}

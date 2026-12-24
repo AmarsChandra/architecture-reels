@@ -1,0 +1,16 @@
+{
+ "building": "Villa Savoye",
+ "city": "Poissy, near Paris, France",
+ "architect": "Le Corbusier and Pierre Jeanneret",
+ "year": 1931,
+ "facts": [
+  {"claim": "Pierre and Eugenie Savoye commissioned a weekend country house in Poissy, outside Paris, in 1928; it was completed in 1931", "source": "https://en.wikipedia.org/wiki/Villa_Savoye"},
+  {"claim": "The house sums up Le Corbusier's Five Points (5 points) of architecture: pilotis, roof garden, free plan, horizontal ribbon windows and free facade", "source": "https://en.wikipedia.org/wiki/Le_Corbusier%27s_Five_Points_of_Architecture"},
+  {"claim": "The main floor is raised on pilotis so a car can drive underneath; the curved ground-floor glass wall follows the turning circle of a late-1920s car, letting the chauffeur drop people at the door and loop round to the garage", "source": "https://www.dezeen.com/2016/09/14/le-corbusier-villa-savoye-modernist-architecture-poissy-france/"},
+  {"claim": "A ramp runs up through the middle of the house, from the ground floor to the main floor and the roof garden", "source": "https://www.moma.org/momaorg/shared/pdfs/moma_learning/docs/CL_3.pdf"},
+  {"claim": "The flat roof leaked, and the Savoye family complained repeatedly about water coming in and about the heating", "source": "https://www.iconeye.com/architecture/villa-savoye-le-corbusier-exemplary-modernist-building"},
+  {"claim": "During World War II the house was occupied and used to store hay", "source": "https://en.wikipedia.org/wiki/Villa_Savoye"},
+  {"claim": "In 1958 the town of Poissy took over the house and planned to demolish it for a school; a campaign by architects saved it and it became a historic monument in 1965", "source": "https://www.iconeye.com/architecture/villa-savoye-le-corbusier-exemplary-modernist-building"},
+  {"claim": "In 2016 it was listed by UNESCO as part of The Architectural Work of Le Corbusier, a group of 17 sites", "source": "https://www.culture.gouv.fr/en/Regions/Drac-Ile-de-France/News/Headline/Visit-of-the-exceptional-architectural-work-of-Le-Corbusier-in-Ile-de-France"}
+ ]
+}

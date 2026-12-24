@@ -1,0 +1,15 @@
+{
+ "building": "Royal Albert Hall",
+ "city": "London, United Kingdom",
+ "architect": "Captain Francis Fowke and Major-General Henry Y. D. Scott",
+ "year": 1871,
+ "facts": [
+  {"claim": "Built in memory of Prince Albert, the hall was opened by Queen Victoria on 29 March 1871", "source": "https://www.designingbuildings.co.uk/wiki/Royal_Albert_Hall"},
+  {"claim": "Designed by Royal Engineers Captain Francis Fowke and Major-General Henry Y. D. Scott; an elliptical brick building inspired by Roman amphitheatres", "source": "https://en.wikipedia.org/wiki/Royal_Albert_Hall"},
+  {"claim": "Its glass and wrought-iron dome reaches 41 m (135 ft) and weighs 800 tons", "source": "https://www.designingbuildings.co.uk/wiki/Royal_Albert_Hall"},
+  {"claim": "Poor acoustics showed from the start, with a reverberation time of 11 seconds in some parts of the hall; the joke went that it was the only place a composer could hear his work twice", "source": "https://www.designingbuildings.co.uk/wiki/Royal_Albert_Hall"},
+  {"claim": "A canvas awning was first hung below the dome; in 1949 it was replaced by fluted aluminium panels below the glazed roof", "source": "https://www.designingbuildings.co.uk/wiki/Royal_Albert_Hall"},
+  {"claim": "In 1969, 135 large fibreglass acoustic diffusing discs ('mushrooms') were installed, and the acoustics improved noticeably", "source": "https://www.designingbuildings.co.uk/wiki/Royal_Albert_Hall"},
+  {"claim": "After acoustic testing in 2001, 50 mushrooms were removed and the remaining 85 were reconfigured", "source": "https://www.designingbuildings.co.uk/wiki/Royal_Albert_Hall"}
+ ]
+}

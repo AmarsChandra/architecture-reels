@@ -1,0 +1,46 @@
+{
+ "building": "The Big Duck",
+ "city": "Flanders, Long Island, New York",
+ "architect": "George Reeve with William and Samuel Collins, for duck farmer Martin Maurer",
+ "year": 1931,
+ "facts": [
+  {
+   "claim": "Duck farmer Martin Maurer had the Big Duck built in 1930-1931 in Riverhead, Long Island, as a shop to sell ducks and duck eggs; the area was the centre of Long Island's duck-farming industry",
+   "source": "https://en.wikipedia.org/wiki/Big_Duck"
+  },
+  {
+   "claim": "It is a ferrocement building in the shape of a Pekin duck, about 20 feet tall and 30 feet long",
+   "source": "https://www.27east.com/arts/thats-a-big-duck-the-story-of-long-islands-duck-farming-industry-and-the-iconic-structure-it-inspired-1561811"
+  },
+  {
+   "problem": "Nobody knew how to build a giant duck",
+   "solution": "Hire theatre set designers",
+   "claim": "Maurer hired carpenter George Reeve along with brothers William and Samuel Collins, who worked in New York theatres as set and prop designers; the Collins brothers built a wooden framework",
+   "source": "https://openlab.citytech.cuny.edu/the-buzz/the-big-duck-part-two"
+  },
+  {
+   "problem": "Wood alone cannot make smooth curves",
+   "solution": "Wire mesh and cement over the frame",
+   "claim": "After the wooden framework was complete, wire mesh was added and masons Smith & Yeager finished it with four coats of cement",
+   "source": "https://openlab.citytech.cuny.edu/the-buzz/the-big-duck-part-two"
+  },
+  {
+   "claim": "The design was based on a live duck and a cooked chicken carcass, and the eyes are Ford Model T tail lights",
+   "source": "https://openlab.citytech.cuny.edu/the-buzz/the-big-duck-part-two"
+  },
+  {
+   "claim": "The wooden frame created a functional interior; the building opened for business in June 1931",
+   "source": "https://openlab.citytech.cuny.edu/the-buzz/the-big-duck-part-two"
+  },
+  {
+   "claim": "Robert Venturi and Denise Scott Brown (Learning from Las Vegas) coined the term 'duck' for buildings whose architecture is subordinate to an overall symbolic form, contrasting it with the 'decorated shed'",
+   "source": "https://www.designingbuildings.co.uk/wiki/Big_Duck"
+  }
+ ],
+ "numbers": {
+  "20": "height in feet",
+  "30": "length in feet",
+  "4": "coats of cement",
+  "2": "Collins brothers, theatre set designers"
+ }
+}

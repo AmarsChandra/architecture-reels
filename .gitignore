@@ -1,0 +1,15 @@
+# Regenerable or local-only files
+factory/node_modules/
+factory/assets/tts/
+buildings/*/*.wav
+buildings/*/video.mp4
+buildings/*/stills/
+buildings/*/clipped.json
+buildings/*/make.log
+videos/.*.tmp.mp4
+__pycache__/
+# Render-queue state
+queue.txt
+queue.done
+queue.log
+queue.locks/

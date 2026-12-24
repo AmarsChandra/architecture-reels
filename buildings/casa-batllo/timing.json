@@ -1,0 +1,119 @@
+{
+ "duration": 67.226,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.161,
+   "text": "A rich family buys a boring apartment block in Barcelona, and wants it to be the talk of the town."
+  },
+  {
+   "i": 1,
+   "t0": 5.281,
+   "t1": 7.795,
+   "text": "The easy answer is to knock it down and start over."
+  },
+  {
+   "i": 2,
+   "t0": 7.915,
+   "t1": 8.792,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 8.912,
+   "t1": 14.1,
+   "text": "Your architect, Antoni Gaud\u00ed, refuses, and decides to remodel the old building instead."
+  },
+  {
+   "i": 4,
+   "t0": 14.22,
+   "t1": 14.997,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 5,
+   "t0": 15.117,
+   "t1": 18.112,
+   "text": "Instead of hiding the old walls, you turn them into a creature."
+  },
+  {
+   "i": 6,
+   "t0": 18.232,
+   "t1": 22.574,
+   "text": "The columns at the bottom become giant bones, and the balconies turn into masks."
+  },
+  {
+   "i": 7,
+   "t0": 22.694,
+   "t1": 27.624,
+   "text": "Then you cover the whole front in broken glass and tiles, blue and green, like a sparkling sea."
+  },
+  {
+   "i": 8,
+   "t0": 27.744,
+   "t1": 32.824,
+   "text": "Trouble is, the middle of the building is a dark hole, and the flats at the bottom get almost no light."
+  },
+  {
+   "i": 9,
+   "t0": 32.944,
+   "t1": 33.654,
+   "text": "Easy fix."
+  },
+  {
+   "i": 10,
+   "t0": 33.773,
+   "t1": 38.656,
+   "text": "You make the light well bigger, and paint it with tiles that are dark blue at the top and pale at the bottom."
+  },
+  {
+   "i": 11,
+   "t0": 38.776,
+   "t1": 42.52,
+   "text": "Down low, the windows get bigger too, so every floor gets the same light."
+  },
+  {
+   "i": 12,
+   "t0": 42.64,
+   "t1": 43.585,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 13,
+   "t0": 43.705,
+   "t1": 47.149,
+   "text": "The roof becomes the back of a dragon, with shiny scales and a spine."
+  },
+  {
+   "i": 14,
+   "t0": 47.269,
+   "t1": 52.168,
+   "text": "But every dragon story needs a hero, so a tower with a cross pokes in like a knight's lance."
+  },
+  {
+   "i": 15,
+   "t0": 52.288,
+   "t1": 55.783,
+   "text": "Gus lands on the dragon's back, and slides right down the scales."
+  },
+  {
+   "i": 16,
+   "t0": 55.903,
+   "t1": 61.681,
+   "text": "For the grand finale, it gets listed by UNESCO in 2005, next to Gaud\u00ed's other wonders."
+  },
+  {
+   "i": 17,
+   "t0": 61.801,
+   "t1": 64.528,
+   "text": "And that, my friend, is how you design Casa Batllo."
+  },
+  {
+   "i": 18,
+   "t0": 64.648,
+   "t1": 66.406,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

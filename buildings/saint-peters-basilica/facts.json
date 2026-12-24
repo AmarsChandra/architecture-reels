@@ -1,0 +1,13 @@
+{
+ "building": "Saint Peter's Basilica",
+ "city": "Vatican City, Rome",
+ "architect": "Bramante, Michelangelo, Giacomo della Porta, Carlo Maderno and others",
+ "year": 1626,
+ "facts": [
+  {"claim": "New St. Peter's Basilica was built from 1506 to 1626 (120 years), over the traditional tomb of Saint Peter", "source": "https://smarthistory.org/st-peters-basilica"},
+  {"claim": "Michelangelo designed the dome as a double shell braced with iron chains; after his death Giacomo della Porta and Domenico Fontana built it with a steeper, taller profile", "source": "https://en.wikipedia.org/wiki/History_of_Italian_Renaissance_domes"},
+  {"claim": "The dome's vault was completed in May 1590 and the lantern in November 1593", "source": "https://www.vatican.va/content/vatican/pl/ra/cupolone-lanterna.html"},
+  {"claim": "The dome is 138 feet (42 m) in diameter and rises 452 feet (138 m) above the street", "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/st_peters_basilica.html"},
+  {"claim": "Cracks appeared in the dome in the 1700s; in 1743 Giovanni Poleni analysed them and new iron rings were added to hold the dome together", "source": "https://theamericanscholar.org/chain-gang/"}
+ ]
+}

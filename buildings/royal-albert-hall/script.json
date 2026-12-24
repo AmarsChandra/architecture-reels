@@ -1,0 +1,24 @@
+{
+ "slug": "royal-albert-hall",
+ "title": "How the Royal Albert Hall was designed",
+ "sentences": [
+  {"text": "Queen Victoria wants a giant concert hall named after her late husband, Prince Albert.", "visual": "Kensington street, Gus on a lamp post, crown icon"},
+  {"text": "So you start simple: a huge oval of red brick, like a Roman arena.", "visual": "brick ellipse rises in rings"},
+  {"text": "Then you top it with a dome of glass and iron, forty one meters tall.", "visual": "iron ribs and glass dome, 41 M bar"},
+  {"text": "Small problem.", "visual": "push in"},
+  {"text": "Sound hits that curved dome and bounces right back down, again and again.", "visual": "cutaway, sound rings bounce off dome"},
+  {"text": "In some seats, a single note keeps ringing for eleven seconds.", "visual": "11 SECONDS timer"},
+  {"text": "It opens in 1871, and people joke it's the only place you hear every concert twice.", "visual": "1871 label, x2 label"},
+  {"text": "So you hang a giant canvas sheet under the dome to catch the sound.", "visual": "canvas awning drops"},
+  {"text": "But here's the catch: the echo is still there, just a bit quieter.", "visual": "rings still bounce, smaller"},
+  {"text": "In 1949, metal panels replace the canvas, and that only helps a little.", "visual": "1949, aluminium panels"},
+  {"text": "Then in 1969, you hang one hundred thirty five giant fibreglass mushrooms from the ceiling.", "visual": "mushroom discs drop in, 135 counter"},
+  {"text": "Each one scatters the sound in a different direction, so the echo finally dies.", "visual": "rings shatter into scattered lines"},
+  {"text": "Now the fun part.", "visual": "zoom to Gus"},
+  {"text": "Gus flies up and perches right on top of a mushroom.", "visual": "Gus lands on a disc"},
+  {"text": "He coos once, and for the first time in history, nobody hears it twice.", "visual": "COO bubble, no echo, Gus disappointed"},
+  {"text": "For the grand finale, in 2001, fifty mushrooms come down, and the other eighty five get rearranged for even better sound.", "visual": "50 discs fly away, 85 rearrange"},
+  {"text": "And that, my friend, is how you design the Royal Albert Hall in London.", "visual": "title at golden hour"},
+  {"text": "Follow, and Gus picks the next building.", "visual": "Gus on the dome, Next?"}
+ ]
+}

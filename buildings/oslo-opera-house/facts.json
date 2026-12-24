@@ -1,0 +1,20 @@
+{
+ "building": "Oslo Opera House",
+ "city": "Oslo, Norway",
+ "architect": "Snøhetta",
+ "year": 2008,
+ "facts": [
+  {"claim": "Snøhetta won the competition to design the Oslo Opera House in 2000", "source": "https://www.dezeen.com/2008/04/09/opera-house-oslo-by-snohetta-2/"},
+  {"claim": "Located in the Bjørvika neighbourhood of central Oslo, at the head of the Oslofjord, on the harbour", "source": "https://en.wikipedia.org/wiki/Oslo_Opera_House"},
+  {"claim": "The sloping roof is a public plaza that anyone can walk on, rising straight from the water", "source": "https://www.visitnorway.com/places-to-go/eastern-norway/oslo/oslo-opera-house/"},
+  {"claim": "Angled exterior surfaces are covered with white Carrara marble (La Facciata) from Italy and white granite", "source": "https://en.wikipedia.org/wiki/Oslo_Opera_House"},
+  {"claim": "A total of 36,000 marble and granite slabs were laid on the roof and plaza", "source": "https://dok.statsbygg.no/wp-content/uploads/2023/10/nyOperaEngelsk.pdf"},
+  {"claim": "The roof surface was designed by three (3) artists: Kristian Blystad, Kalle Grude and Jorunn Sannes", "source": "https://en.wikipedia.org/wiki/Oslo_Opera_House"},
+  {"claim": "Interior walls, floors and balcony fronts are oak; the main auditorium seats 1,364", "source": "https://en.wikipedia.org/wiki/Oslo_Opera_House"},
+  {"claim": "The oval chandelier in the main hall has 5,800 handmade crystals", "source": "https://en.wikipedia.org/wiki/Oslo_Opera_House"},
+  {"claim": "The roof was first opened to residents in 2007; the official opening was in April 2008", "source": "https://www.dezeen.com/2025/01/13/oslo-opera-house-snohetta-21st-century-architecture/"},
+  {"claim": "In 2010 the glass and steel sculpture She Lies, based on a painting of broken sea ice, was installed in the fjord beside the opera house, appearing to float", "source": "https://en.wikipedia.org/wiki/She_Lies"},
+  {"claim": "From afar the building looks like a marble-and-glass iceberg floating in the harbour", "source": "https://architecturalrecord.com/articles/8122-the-national-opera-house"},
+  {"claim": "The stage tower is clad in aluminium", "source": "https://en.wikipedia.org/wiki/Oslo_Opera_House"}
+ ]
+}

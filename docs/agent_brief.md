@@ -4,12 +4,12 @@ You are building one reel project in an existing video factory at /home/user/ree
 
 ## Context
 The factory makes 60–80 s square "you are the architect" explainer reels in low-poly 3D: fast TTS voiceover, 1–3 word captions, the building revealed only at the end. Read these first, closely:
-- `README.md`: pipeline, retention rules, how to make the next video.
-- Example projects (copy their structure: world setup, per-sentence beats via `T0(i)`, Director shot list, punches, sfx): `projects/habitat-67/` (reference), `projects/morpheus-hotel/`, `projects/the-interlace/`, `projects/copenhill/`, `projects/louvre-pyramid/`. Their `lib.js` files have helpers you may copy.
-- `engine/kit.js`, `engine/anim.js`, `engine/style.js`: parts, camera, house style.
+- `docs/how-it-works.md`: pipeline, retention rules, how to make the next video.
+- Example projects (copy their structure: world setup, per-sentence beats via `T0(i)`, Director shot list, punches, sfx): `buildings/habitat-67/` (reference), `buildings/morpheus-hotel/`, `buildings/the-interlace/`, `buildings/copenhill/`, `buildings/louvre-pyramid/`. Their `lib.js` files have helpers you may copy.
+- `factory/engine/kit.js`, `factory/engine/anim.js`, `factory/engine/style.js`: parts, camera, house style.
 
 ## Your job
-Create `projects/SLUG/` with `facts.json`, `script.json`, `scene.js` (+ optional `lib.js`) and get it to a preview that passes the motion targets. **Do NOT run the final 1080p render or `make.py`.** The coordinator renders.
+Create `buildings/SLUG/` with `facts.json`, `script.json`, `scene.js` (+ optional `lib.js`) and get it to a preview that passes the motion targets. **Do NOT run the final 1080p render or `factory/make.py`.** The coordinator renders.
 
 1. **Research** (WebSearch; WebFetch is mostly blocked): 8–12 real design problem→solution pairs with sources, plus numbers. Write `facts.json` in Habitat's shape. Every number you will speak must appear there; mark derived comparisons `"derived": true`. Leave out anything uncertain.
 2. **Script** (`script.json`): 230–290 words, 16–22 sentences, each with a `visual`. Aim for 72–80 s of voice.
@@ -20,8 +20,8 @@ Create `projects/SLUG/` with `facts.json`, `script.json`, `scene.js` (+ optional
    - Last sentence: "Follow, and Gus picks the next building."
    - Write it originally, from your own research and angle. Do not copy or paraphrase any other creator's scripts.
    - Never use: "Being the clever one you are", "Congratulations", "you've just designed", "Timmy", "take it up a notch", "to top it all off", "no problem for you".
-   - Write numbers as words. Must pass `python3 -I tools/lint_script.py projects/SLUG`.
-3. **Voice and captions**: `cd /home/user/reels-factory && HF_HUB_OFFLINE=1 python3 -I tools/voice.py projects/SLUG am_michael 1.25 && python3 -I tools/captions.py projects/SLUG`
+   - Write numbers as words. Must pass `python3 -I factory/tools/lint_script.py buildings/SLUG`.
+3. **Voice and captions**: `cd /home/user/reels-factory && HF_HUB_OFFLINE=1 python3 -I factory/tools/voice.py buildings/SLUG am_michael 1.25 && python3 -I factory/tools/captions.py buildings/SLUG`
 4. **Scene** (`scene.js`): same signature as the examples, `export default async function build({ THREE, kit, anim, style, stage, timing, words })` returning `{ director, update, sfx }`.
    - Build it procedurally with real context: the city, people, vehicles.
    - One visual action per sentence; the Gus gag uses `kit.pigeon`; golden-hour reveal (`setGolden`) with a title label.
@@ -35,10 +35,10 @@ Create `projects/SLUG/` with `facts.json`, `script.json`, `scene.js` (+ optional
    - Use `kit.isClear()` so close shots aren't blocked.
    - Labels and bubbles must stay inside the frame and readable. The engine slides overlays back in, but oversized or detached labels are your problem; `render.js` warns about clipping.
    - Labels must never be hidden behind geometry or overlap each other. After building the scene, run `scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; })` so labels draw on top, and give any two labels that are visible at the same time at least one label-height of vertical gap. Check every label moment in your stills.
-   - Don't edit `engine/`, `tools/` or other projects. Don't import across projects. Prefix shared-scratchpad files with `SLUG-`.
+   - Don't edit `factory/` or other projects. Don't import across projects. Prefix shared-scratchpad files with `SLUG-`.
 5. **Check**
-   - Framing stills: `node tools/render.js SLUG --stills <times> --size 540`. Tile them with ffmpeg and look with Read; fix anything off-screen, blocked, tiny or unreadable.
-   - Motion preview: `node tools/render.js SLUG --size 360 --out /tmp/claude-0/s/133926855684/scratchpad/prev-SLUG.mp4`, then `python3 -I tools/preview_qa.py SLUG <that file>`.
+   - Framing stills: `node factory/tools/render.js SLUG --stills <times> --size 540`. Tile them with ffmpeg and look with Read; fix anything off-screen, blocked, tiny or unreadable.
+   - Motion preview: `node factory/tools/render.js SLUG --size 360 --out /tmp/claude-0/s/133926855684/scratchpad/prev-SLUG.mp4`, then `python3 -I factory/tools/preview_qa.py SLUG <that file>`.
    - Targets: mean ≥ 4.5, dead ≤ 6%, first 3 s ≥ 5.0 (the 1080 render measures lower than 360 previews), no sentence flagged, no clip warnings.
    - At most 3 preview rounds, and only one render at a time.
 

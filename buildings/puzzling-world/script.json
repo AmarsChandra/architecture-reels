@@ -1,0 +1,78 @@
+{
+ "slug": "puzzling-world",
+ "title": "How Puzzling World was designed",
+ "sentences": [
+  {
+   "text": "In New Zealand, a man who loves puzzles wants a building that makes your brain hurt.",
+   "visual": "Gus on maze wall, lake and mountains"
+  },
+  {
+   "text": "So you start simple: a normal tower with a clock on top, standing nice and straight.",
+   "visual": "straight tower pops up"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in"
+  },
+  {
+   "text": "A straight tower is the least puzzling thing in the world, and tourists just walk past.",
+   "visual": "tourists walk past, yawn"
+  },
+  {
+   "text": "So you tip it over: the whole tower leans at 53 degrees, balanced on a single corner.",
+   "visual": "tower tips to 53 degrees, protractor"
+  },
+  {
+   "text": "That is way more than the famous tower in Pisa, which leans only about 4 degrees.",
+   "visual": "ghost Pisa tower beside it"
+  },
+  {
+   "text": "Trouble is, a tower standing on one corner looks like it wants to fall flat on its face.",
+   "visual": "tower wobbles, people duck"
+  },
+  {
+   "text": "So it is designed to lean from day one, with its weight balanced so it never tips over.",
+   "visual": "weight arrows, steady"
+  },
+  {
+   "text": "And the clock on top was started at the millennium, and it ticks backwards.",
+   "visual": "clock hands spin backwards"
+  },
+  {
+   "text": "Next door, the Tilted House is built on a 15 degree slope, but everything inside stands upright.",
+   "visual": "tilted house cutaway"
+  },
+  {
+   "text": "Your eyes say the floor is flat, so your body leans, and water seems to run uphill.",
+   "visual": "ball rolls uphill, water flows up"
+  },
+  {
+   "text": "But your balance goes haywire in there, and visitors stagger around like they are on a ship.",
+   "visual": "people stagger"
+  },
+  {
+   "text": "It all began in 1973, with a wooden maze built in just six weeks.",
+   "visual": "maze grows from ground"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "Gus flies in"
+  },
+  {
+   "text": "Gus tries to land on the tower, slides right down the slope, and gets lost in the maze.",
+   "visual": "Gus slides, maze"
+  },
+  {
+   "text": "For the grand finale, the tower glows at sunset, still leaning, still not falling.",
+   "visual": "sunset orbit"
+  },
+  {
+   "text": "And that, my friend, is how you design Puzzling World in New Zealand.",
+   "visual": "title card"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus outro"
+  }
+ ]
+}

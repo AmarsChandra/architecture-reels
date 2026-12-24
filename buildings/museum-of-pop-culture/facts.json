@@ -1,0 +1,52 @@
+{
+ "building": "Museum of Pop Culture (MoPOP, formerly Experience Music Project)",
+ "city": "Seattle, Washington, USA",
+ "architect": "Frank Gehry",
+ "year": 2000,
+ "facts": [
+  {
+   "claim": "Founded by Microsoft co-founder Paul Allen; opened in 2000 as the Experience Music Project, renamed Museum of Pop Culture in 2016",
+   "source": "https://en.wikipedia.org/wiki/Museum_of_Pop_Culture"
+  },
+  {
+   "claim": "Frank Gehry bought several electric guitars, cut them up and used the pieces as building blocks for an early model",
+   "source": "https://mopop.org/building"
+  },
+  {
+   "claim": "The building resembles a smashed electric guitar; locals call it the Blob",
+   "source": "https://www.atlasobscura.com/places/museum-of-pop-culture"
+  },
+  {
+   "claim": "The exterior is about three thousand (3000) panels made of about twenty-one thousand (21000) individually shaped stainless steel and painted aluminum shingles",
+   "source": "https://mopop.org/building"
+  },
+  {
+   "claim": "The structure uses about 280 curved steel ribs",
+   "source": "https://www.dwell.com/article/frank-gehry-buildings-7d915bdf/6248266008622514176"
+  },
+  {
+   "claim": "The shapes were only buildable with 3-D modeling software (CATIA) and computer-aided robotic steel fabrication",
+   "source": "https://sah-archipedia.org/node/79330"
+  },
+  {
+   "claim": "The building is about 140,000 square feet",
+   "source": "https://www.atlasobscura.com/places/museum-of-pop-culture"
+  },
+  {
+   "claim": "The Seattle Center Monorail runs through the building",
+   "source": "https://en.wikipedia.org/wiki/Museum_of_Pop_Culture"
+  },
+  {
+   "claim": "Its loud competing colors drew criticism",
+   "source": "https://en.wikipedia.org/wiki/Museum_of_Pop_Culture"
+  },
+  {
+   "claim": "CATIA was originally developed by Dassault for aircraft design",
+   "source": "https://en.wikipedia.org/wiki/CATIA"
+  },
+  {
+   "claim": "The museum is at Seattle Center, next to the Space Needle",
+   "source": "https://en.wikipedia.org/wiki/Museum_of_Pop_Culture"
+  }
+ ]
+}

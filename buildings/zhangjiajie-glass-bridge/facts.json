@@ -1,0 +1,69 @@
+{
+ "building": "Zhangjiajie Grand Canyon Glass Bridge",
+ "city": "Zhangjiajie (Hunan, China)",
+ "architect": "Haim Dotan (structural engineering: BRDI, China Railway Major Bridge Reconnaissance & Design Institute)",
+ "year": 2016,
+ "facts": [
+  {
+   "claim": "Glass-bottom suspension footbridge over the Zhangjiajie Grand Canyon, Hunan; opened August 2016; designed by Israeli architect Haim Dotan",
+   "source": "https://en.wikipedia.org/wiki/Zhangjiajie_Glass_Bridge"
+  },
+  {
+   "claim": "Hangs about 300 m above the canyon floor; 430 m between the suspension towers (deck about 375-385 m long); 6 m wide",
+   "source": "https://www.dezeen.com/2016/08/25/zhangjiajie-grand-canyon-glass-bridge-haim-dotan-walkway-china/"
+  },
+  {
+   "claim": "Earth-anchored suspension system with a 430 m main cable span; two side steel beams carry the glass deck, with hanging side stay cables",
+   "source": "https://routesroadsmag.piarc.org/en/Routes-Roads-Magazine-Issue-374-Innovative-Techniques/4685,Routes-Roads-Magazine-374-Features-Zhangjiajie-Grand-Canyon-Glass-Bottom-Suspension-Bridge"
+  },
+  {
+   "claim": "Design intent: out of respect for nature the bridge had to 'disappear', a thin white bridge vanishing into the clouds and fog",
+   "source": "https://www.timesofisrael.com/china-opens-worlds-greatest-israeli-made-glass-bridge/"
+  },
+  {
+   "claim": "Deck panels are 3 x 4 m laminated glass, 50 mm thick: three layers of 16 mm low-iron glass with two SentryGlas (Trosifol) interlayers",
+   "source": "https://www.glassonline.com/zhangjiajie-glassbridge-uses-sentryglas-from-trosifol/"
+  },
+  {
+   "claim": "Laminated interlayers hold broken glass together so the remaining layers keep carrying load after one layer cracks",
+   "source": "https://www.zhengkecn.com/news/news_312823/glass_bridges_make_brittle_materials_less_fragile_.html"
+  },
+  {
+   "claim": "June 2016 public tests: volunteers struck a panel 154 times with sledgehammers, then a Volvo XC90 SUV (about 2 tonnes) carrying 10 people was driven across the cracked glass",
+   "source": "https://www.globaltimes.cn/content/990832.shtml"
+  },
+  {
+   "claim": "Two-tonne Volvo XC90 SUV driven over the glass bridge to prove safety",
+   "source": "https://www.autoblog.com/2016/06/28/volvo-suv-drives-across-glass-bridge-to-prove-safety/"
+  },
+  {
+   "claim": "Per the architect's paper: a 3 x 4 m panel deflects 2.16 cm under 20 tons and was tested under extreme loads of 40 tons",
+   "source": "https://glassonweb.com/news/incredible-zhangjiajie-glass-bridge-china"
+  },
+  {
+   "claim": "Derived comparison: 40 t test load / about 2 t per SUV = about 20 SUVs",
+   "source": "derived from the 40 t panel test and the 2 t Volvo XC90 above",
+   "derived": true
+  },
+  {
+   "claim": "Wind tests ran for six months (6 months) at Hunan University's wind laboratory in Changsha, at wind speeds up to 56 m/s = 201.6 km/h (over 200 km/h), checking flutter and pedestrian vibration",
+   "source": "https://glassonweb.com/news/incredible-zhangjiajie-glass-bridge-china"
+  },
+  {
+   "claim": "Glass handrails were considered but rejected because of high wind forces and the cost of the suspension cable system; a waving handrail was used instead",
+   "source": "https://www.dezeen.com/2016/08/25/zhangjiajie-grand-canyon-glass-bridge-haim-dotan-walkway-china/"
+  },
+  {
+   "claim": "Tuned mass dampers (TMDs) are used to reduce pedestrian-induced vibration on the bridge",
+   "source": "https://ascelibrary.com/doi/10.1061/%28ASCE%29BE.1943-5592.0001788"
+  },
+  {
+   "claim": "Designed for up to 800 people on the bridge at once (8,000 visitors per day cap)",
+   "source": "https://www.smithsonianmag.com/smart-news/gulp-worlds-highest-longest-glass-bridge-opens-china-180960215/"
+  },
+  {
+   "claim": "Glass is iron-free, 100% clear (ultra-clear low-iron) glass",
+   "source": "https://glassonweb.com/news/incredible-zhangjiajie-glass-bridge-china"
+  }
+ ]
+}

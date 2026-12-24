@@ -1,0 +1,23 @@
+{
+ "slug": "unisphere",
+ "title": "Unisphere",
+ "sentences": [
+  {"text": "In 1964, New York throws a giant world's fair, and the fair needs one big symbol.", "visual": "Gus on a lamp, fair crowds"},
+  {"text": "The theme is peace through understanding, so the symbol should be the whole planet.", "visual": "Earth icon"},
+  {"text": "So you start simple: a solid ball, right where the old fair's famous sphere once stood.", "visual": "solid ball"},
+  {"text": "Small problem.", "visual": "close ball"},
+  {"text": "A solid ball this size would look heavy and blocky, and nobody could see through it.", "visual": "ball sinks, shadow"},
+  {"text": "So it becomes an open steel globe, 140 feet tall, made of thin lines of latitude and longitude.", "visual": "wire grid"},
+  {"text": "The continents are steel plates, bolted onto that open grid.", "visual": "continents pop"},
+  {"text": "But here's the catch: a globe this huge sits on a base only 20 feet tall, and it looks clunky.", "visual": "base"},
+  {"text": "Now the fun part.", "visual": "pull out"},
+  {"text": "Fountains spray all around the base, so the whole Earth seems to float above the water.", "visual": "fountains"},
+  {"text": "Three rings circle the globe, said to trace the orbits of early space missions.", "visual": "rings and satellites"},
+  {"text": "A steel company builds the whole thing for free, in exchange for its name on fair ads.", "visual": "ads"},
+  {"text": "The fair closes, but the globe stays, and in 1995 it becomes an official city landmark.", "visual": "landmark badge"},
+  {"text": "Its fountains go dry for years, until they splash back to life in 2010.", "visual": "fountains return"},
+  {"text": "For the grand finale, the sun sets, the fountains roar, and the steel world glows gold over the park.", "visual": "sunset orbit"},
+  {"text": "This is the Unisphere, in Queens, New York.", "visual": "title"},
+  {"text": "Follow, and Gus picks the next building.", "visual": "Gus on ring"}
+ ]
+}
