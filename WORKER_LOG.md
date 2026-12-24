@@ -43,3 +43,4 @@
 - binoculars-building: 67.4 s, QA PASS (motion 4.95, hook 5.69, clipped 0 s); render #2 reframed S10 (was mostly sky). Known issues: none major.
 - gate-of-the-orient: 66.2 s, QA PASS (motion 5.59, hook 7.47, clipped 0 s); render #2 fixed JINJI LAKE / VIEW BLOCKED overlap. Known issues: 990 FT and FINISHED 2016 labels touch in one close shot.
 - aldar-headquarters: 65.5 s, QA PASS (motion 5.11, hook 7.30, clipped 0 s); render #2 fixed title/subtitle overlap. Known issues: none major.
+- al-bahr-towers: 67.4 s, QA PASS (motion 5.58, hook 6.01, clipped 0 s); render #2 separated A/C MAX and PER TOWER labels. Known issues: final Gus close-up is mostly wall.
