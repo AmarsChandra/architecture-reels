@@ -28,3 +28,4 @@
 - wigwam-motel | 66.5s | QA PASS (motion 6.01) | minor: roadside sign briefly blocks the start of S1 and the right edge of the title frame
 - villa-savoye | 67.2s | QA PASS (motion 4.31) | minor: five-points list labels are small; hay downstairs mostly out of frame
 - shell-service-station | 71.7s | QA PASS (motion 5.74) | re-voiced with the campaign amount written in words (TTS misread the figure); minor: pump occludes one S7 frame
+- winchester-mystery-house | 72.4s | QA PASS (motion 4.96) | tower-fall moment in quake shot is brief; door-to-nowhere close-up a bit cramped
