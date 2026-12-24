@@ -1,0 +1,17 @@
+{
+ "building": "Ponte Vecchio",
+ "city": "Florence, Italy",
+ "architect": "attributed to Taddeo Gaddi / Neri di Fioravante",
+ "year": 1345,
+ "facts": [
+  {"claim": "The earlier bridge across the Arno was swept away by the flood of November 1333", "source": "https://smarthistory.org/ponte-vecchio-florence"},
+  {"claim": "The current stone bridge was rebuilt by 1345, with wide segmental arches", "source": "https://en.wikipedia.org/wiki/Ponte_Vecchio"},
+  {"claim": "Shops have been built along both sides of the bridge since the beginning; butchers dominated the shops for a long time", "source": "https://en.wikipedia.org/wiki/Ponte_Vecchio"},
+  {"claim": "In 1565 Cosimo I de' Medici commissioned Vasari to build a private elevated corridor over the shops, linking Palazzo Vecchio and Palazzo Pitti", "source": "https://en.wikipedia.org/wiki/Ponte_Vecchio"},
+  {"claim": "In 1593 Grand Duke Ferdinando I, bothered by the stench, banned butchers from the bridge and only goldsmiths and jewellers were allowed", "source": "https://en.wikipedia.org/wiki/Ponte_Vecchio"},
+  {"claim": "The Mannelli family refused to demolish their tower, so the corridor was built around it", "source": "https://en.wikipedia.org/wiki/Ponte_Vecchio"},
+  {"claim": "On 4 August 1944 retreating German forces destroyed all the other bridges in Florence but not the Ponte Vecchio", "source": "https://en.wikipedia.org/wiki/Ponte_Vecchio"},
+  {"claim": "Access was blocked by destroying the buildings at both ends of the bridge; they were later rebuilt", "source": "https://en.wikipedia.org/wiki/Ponte_Vecchio"},
+  {"claim": "The bridge was damaged in the 1966 flood but survived", "source": "https://theculturetrip.com/europe/italy/articles/history-of-ponte-vecchio-in-60-seconds"}
+ ]
+}

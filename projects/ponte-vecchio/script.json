@@ -1,0 +1,23 @@
+{
+ "slug": "ponte-vecchio",
+ "title": "Ponte Vecchio",
+ "sentences": [
+  {"text": "In 1333, a monster flood smashes the bridge across the river in Florence.", "visual": "Gus on a lamp post, flood wave"},
+  {"text": "So you start simple: a new stone bridge with fat arches, built strong enough for the next flood.", "visual": "bridge pops"},
+  {"text": "Small problem.", "visual": "close"},
+  {"text": "The city is crowded, and everyone wants a shop right in the middle of town.", "visual": "crowd squeeze"},
+  {"text": "So the shops move onto the bridge itself, lining both sides like a tiny street over the water.", "visual": "shops pop on"},
+  {"text": "By 1345 it is finished, and it fills up with butchers selling meat all day long.", "visual": "butcher signs"},
+  {"text": "But here's the catch: in 1565, the ruling family builds a private corridor running right over the shops.", "visual": "corridor slides"},
+  {"text": "Now the fun part.", "visual": "pull out"},
+  {"text": "The duke walking up there can smell the meat drifting up from below, and he hates it.", "visual": "stink clouds"},
+  {"text": "So in 1593, the butchers get kicked out, and only goldsmiths and jewelers may move in.", "visual": "gold glows"},
+  {"text": "And one family refuses to tear down their tower, so the corridor just bends around it.", "visual": "corridor wraps tower"},
+  {"text": "In 1944, retreating troops blow up every other bridge in the city.", "visual": "explosions"},
+  {"text": "This one survives, but the buildings at both ends get blasted to block the way.", "visual": "rubble ends"},
+  {"text": "Then in 1966 another huge flood hits, and the old bridge still holds on.", "visual": "flood rises"},
+  {"text": "For the grand finale, the sun goes down, the jewelry windows light up, and the whole bridge glows over the river.", "visual": "sunset orbit"},
+  {"text": "This is the Ponte Vecchio, in Florence, Italy.", "visual": "title"},
+  {"text": "Follow, and Gus picks the next building.", "visual": "Gus on corridor roof"}
+ ]
+}

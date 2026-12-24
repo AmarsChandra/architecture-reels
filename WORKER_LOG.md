@@ -41,3 +41,4 @@
 - oslo-opera-house | 72.7s | QA PASS (motion 4.05) | motion 4.05 near bar; fireworks small; chandelier shot fills frame
 - tokyo-skytree | 69.6s | QA PASS (motion 4.48) | lattice is a wireframe texture; night sky has no stars
 - unisphere | 69.7s | QA PASS (motion 7.04) | continents are blocky lat-lon patches
+- ponte-vecchio | 75.4s | QA PASS (motion 4.43) | render #2 fixed street-level cameras; tower shot is busy; flood shots plain
