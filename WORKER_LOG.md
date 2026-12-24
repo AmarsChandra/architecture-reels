@@ -30,3 +30,4 @@
 - shell-service-station | 71.7s | QA PASS (motion 5.74) | re-voiced with the campaign amount written in words (TTS misread the figure); minor: pump occludes one S7 frame
 - winchester-mystery-house | 72.4s | QA PASS (motion 4.96) | tower-fall moment in quake shot is brief; door-to-nowhere close-up a bit cramped
 - tower-bridge | 69.2s | QA PASS (motion 4.30) | castle-wall opener is very close-up; glass-floor shot is simplified
+- wat-rong-khun | 68.0s | QA PASS (motion 4.57) | S6 opens on empty grass before the bridge pops; WC sign small
