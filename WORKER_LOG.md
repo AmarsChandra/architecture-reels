@@ -15,3 +15,4 @@
 - waldspirale — 67.9 s — QA PASS (motion 12.85, hook 12.97, clipped 0) — known issues: none; started before the A–M split, no other worker has it
 - lucy-the-elephant — 68.7 s — QA PASS (motion 5.13, hook 5.23, clipped 0) — known issues: none (finale labels merged into one to stop overlap)
 - oriental-pearl-tower — 73.3 s — QA PASS (motion 6.16, hook 9.79, clipped 1 s) — known issues: none; opening re-shot and lawn z-fight fixed; started before the A–M split, no other worker has it
+- inntel-hotel-zaandam — 69.1 s — QA PASS (motion 10.18, hook 13.83, clipped 0) — known issues: none (first QA failed only because facts spelled 40 as a word; fixed)
