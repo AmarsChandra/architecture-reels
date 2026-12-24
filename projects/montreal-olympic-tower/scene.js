@@ -201,7 +201,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // Gus + bubbles
   const gus = kit.pigeon(scene, 3.2); gus.visible = false;
   const grump = kit.bubble(scene, 'Not another roof!', [0, 0, 0], 5); grump.visible = false;
-  const next = kit.bubble(scene, 'Next?', [0, 0, 0], 4); next.visible = false;
+  const next = kit.bubble(scene, 'Next?', [0, 0, 0], 5.5); next.visible = false;
   const brr = kit.bubble(scene, 'Brrr!', [0, 0, 0], 3); brr.visible = false;
   const shivers = kit.crowd(scene, 40, [-40, -20, 40, 20], 0, 44); shivers.forEach(p => { p.visible = false; p.scale.setScalar(1.5); });
 
@@ -372,8 +372,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(17), from: { pos: [tip.x + 40, tip.y + 2, 30], look: [tip.x, tip.y - 4, 0] }, to: { pos: [tip.x + 8, tip.y + 6, 17], look: [tip.x, tip.y + 2.5, 0] }, push: 0, drift: 0.8 })
     .add({ t0: T0(18), from: { pos: [CX + 34, 9, CZ + 40], look: [CX, 6, CZ] }, to: { pos: [CX + 14, 18, CZ + 28], look: [CX, 10, CZ] }, drift: 0.35 })
     .add({ t0: T0(19), orbit: { center: [0, 0, 0], radius: 150, radius2: 115, height: 55, height2: 85, a0: 2.2, a1: 1.5, lookY: 38 }, push: 0 })
-    .add({ t0: T0(20), from: { pos: [235, 40, 120], look: [-30, 125, 0] }, to: { pos: [140, 70, 200], look: [-30, 130, 0] }, push: 0, drift: 0.3 })
-    .add({ t0: T0(21), from: { pos: [tip.x + 30, tip.y - 6, 40], look: [tip.x, tip.y + 2, 0] }, to: { pos: [tip.x + 10, tip.y + 8, 14], look: [tip.x, tip.y + 3, 0] }, push: 0, drift: 0.9 });
+    .add({ t0: T0(20), orbit: { center: [-30, 0, 0], radius: 215, radius2: 175, height: 30, height2: 75, a0: 0.25, a1: 1.05, lookY: 128 }, push: 0, drift: 0 })
+    .add({ t0: T0(21), from: { pos: [tip.x + 42, tip.y - 16, 44], look: [tip.x, tip.y, 0] }, to: { pos: [tip.x + 9, tip.y + 7, 13], look: [tip.x, tip.y + 3, 0] }, push: 0, drift: 1.2 });
 
   const nums = [[/^(forty|45)/i, T0(5)], [/^(twenty|26)/i, T0(6)], [/^(one|166)/i, T0(8)], [/^(ninety|92)/i, T0(11)], [/^(two|266)/i, T0(13)], [/^(one|165)/i, T0(14) + 1], [/^(nineteen|1976)/i, T0(15)], [/^(nineteen|1987)/i, T0(16)], [/^(thirty|30)/i, T0(18)], [/^(three|3)/i, T0(19)]];
   dir.punch([T0(2), T0(4), T0(7), T0(10), T0(12), ...nums.map(([re, a]) => at(re, a)), T0(20) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
