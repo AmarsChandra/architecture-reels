@@ -1,0 +1,13 @@
+{
+ "building": "Xanadu House (Kissimmee)",
+ "city": "Kissimmee, Florida, USA",
+ "architect": "Roy Mason, Bob Masters",
+ "year": 1983,
+ "facts": [
+  {"claim": "The Xanadu Houses were experimental 'homes of the future' by architect Roy Mason and builder Bob Masters, who met in 1980; the first opened in Wisconsin Dells in 1979 and the Kissimmee, Florida house opened to visitors in 1983", "source": "https://en.wikipedia.org/wiki/Xanadu_Houses"},
+  {"claim": "The houses were built by inflating large balloons and spraying them with polyurethane foam, which hardened into the shell", "source": "https://en.wikipedia.org/wiki/Xanadu_Houses"},
+  {"claim": "The Kissimmee house used an automated system controlled by Commodore microcomputers", "source": "https://en.wikipedia.org/wiki/Xanadu_Houses"},
+  {"claim": "At its peak in the mid-1980s, more than 1,000 people visited the Kissimmee attraction every day", "source": "https://en.wikipedia.org/wiki/Xanadu_Houses"},
+  {"claim": "The Kissimmee house closed in 1996, sat abandoned for years, and was demolished in October 2005, the last of the Xanadu houses", "source": "https://en.wikipedia.org/wiki/Xanadu_Houses"}
+ ]
+}
