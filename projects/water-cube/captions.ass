@@ -1,0 +1,113 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You need an
+Dialogue: 0,0:00:00.40,0:00:01.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Olympic pool hall
+Dialogue: 0,0:00:01.32,0:00:02.41,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For Beijing
+Dialogue: 0,0:00:02.58,0:00:03.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right beside a
+Dialogue: 0,0:00:03.20,0:00:04.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant round stadium
+Dialogue: 0,0:00:04.64,0:00:04.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And it should
+Dialogue: 0,0:00:04.96,0:00:06.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Look like water
+Dialogue: 0,0:00:06.10,0:00:06.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:06.46,0:00:06.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.86,0:00:07.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a plain
+Dialogue: 0,0:00:07.54,0:00:08.39,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Box
+Dialogue: 0,0:00:08.78,0:00:10.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}177 meters wide
+Dialogue: 0,0:00:10.26,0:00:11.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And 31 tall
+Dialogue: 0,0:00:11.56,0:00:11.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The square is
+Dialogue: 0,0:00:11.94,0:00:12.87,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On purpose
+Dialogue: 0,0:00:12.92,0:00:14.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Chinese tradition
+Dialogue: 0,0:00:14.26,0:00:14.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Heaven is round
+Dialogue: 0,0:00:14.98,0:00:15.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And earth is
+Dialogue: 0,0:00:15.54,0:00:16.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Square
+Dialogue: 0,0:00:16.30,0:00:17.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:17.04,0:00:17.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A plain box
+Dialogue: 0,0:00:17.70,0:00:18.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Looks like a
+Dialogue: 0,0:00:18.24,0:00:18.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Warehouse
+Dialogue: 0,0:00:18.98,0:00:19.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Not water
+Dialogue: 0,0:00:19.76,0:00:20.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:20.68,0:00:21.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You fill the
+Dialogue: 0,0:00:21.06,0:00:22.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Box with foam
+Dialogue: 0,0:00:22.20,0:00:22.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A soap bubble
+Dialogue: 0,0:00:22.90,0:00:23.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pattern found by
+Dialogue: 0,0:00:23.78,0:00:24.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Two physicists in
+Dialogue: 0,0:00:24.74,0:00:25.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Dublin
+Dialogue: 0,0:00:25.18,0:00:25.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then you slice
+Dialogue: 0,0:00:25.64,0:00:26.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It at an
+Dialogue: 0,0:00:26.06,0:00:26.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Angle
+Dialogue: 0,0:00:26.58,0:00:27.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the walls
+Dialogue: 0,0:00:27.22,0:00:27.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Look random
+Dialogue: 0,0:00:27.90,0:00:28.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:28.58,0:00:29.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bubbles pop
+Dialogue: 0,0:00:29.58,0:00:30.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So every edge
+Dialogue: 0,0:00:30.24,0:00:31.45,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Becomes steel
+Dialogue: 0,0:00:31.46,0:00:32.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}22,000 tubes and
+Dialogue: 0,0:00:32.76,0:00:34.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}12,000 nodes
+Dialogue: 0,0:00:34.12,0:00:34.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With no up
+Dialogue: 0,0:00:34.58,0:00:35.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Or down
+Dialogue: 0,0:00:35.22,0:00:35.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The frame copes
+Dialogue: 0,0:00:35.94,0:00:37.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Well with earthquakes
+Dialogue: 0,0:00:37.00,0:00:37.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But glass would
+Dialogue: 0,0:00:37.52,0:00:37.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Be heavy
+Dialogue: 0,0:00:37.88,0:00:38.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a pool
+Dialogue: 0,0:00:38.60,0:00:39.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Needs heat all
+Dialogue: 0,0:00:39.40,0:00:39.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Year
+Dialogue: 0,0:00:39.88,0:00:40.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:40.68,0:00:41.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You wrap it
+Dialogue: 0,0:00:41.14,0:00:41.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In thousands of
+Dialogue: 0,0:00:41.88,0:00:43.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Air pillows weighing
+Dialogue: 0,0:00:43.00,0:00:43.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 1 %
+Dialogue: 0,0:00:43.88,0:00:44.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of glass
+Dialogue: 0,0:00:44.66,0:00:45.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sunlight pours in
+Dialogue: 0,0:00:45.70,0:00:46.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the box
+Dialogue: 0,0:00:46.28,0:00:46.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Works like a
+Dialogue: 0,0:00:46.88,0:00:47.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Greenhouse
+Dialogue: 0,0:00:47.68,0:00:48.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Warming the pools
+Dialogue: 0,0:00:48.70,0:00:49.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But pool chemicals
+Dialogue: 0,0:00:49.48,0:00:50.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Would eat that
+Dialogue: 0,0:00:50.06,0:00:50.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steel alive
+Dialogue: 0,0:00:50.94,0:00:51.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you use
+Dialogue: 0,0:00:51.42,0:00:52.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Two layers of
+Dialogue: 0,0:00:52.04,0:00:52.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pillows
+Dialogue: 0,0:00:52.48,0:00:53.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And hide the
+Dialogue: 0,0:00:53.32,0:00:53.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Frame in the
+Dialogue: 0,0:00:53.84,0:00:54.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gap between
+Dialogue: 0,0:00:54.56,0:00:55.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:55.10,0:00:55.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:55.62,0:00:56.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The pool is
+Dialogue: 0,0:00:56.16,0:00:56.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Three metres deep
+Dialogue: 0,0:00:56.96,0:00:58.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With gutters that
+Dialogue: 0,0:00:58.02,0:00:58.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Swallow waves
+Dialogue: 0,0:00:58.86,0:01:00.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And swimmers smash
+Dialogue: 0,0:01:00.06,0:01:01.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}25 world records
+Dialogue: 0,0:01:01.80,0:01:02.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:01:02.24,0:01:03.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tries to land
+Dialogue: 0,0:01:03.02,0:01:03.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On a bubble
+Dialogue: 0,0:01:03.90,0:01:04.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bounces off
+Dialogue: 0,0:01:04.52,0:01:05.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And belly flops
+Dialogue: 0,0:01:05.64,0:01:06.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into lane four
+Dialogue: 0,0:01:06.56,0:01:07.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:07.00,0:01:07.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:07.90,0:01:08.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}14 years later
+Dialogue: 0,0:01:08.82,0:01:09.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You lay ice
+Dialogue: 0,0:01:09.44,0:01:10.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Over the pool
+Dialogue: 0,0:01:10.06,0:01:10.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And it becomes
+Dialogue: 0,0:01:10.96,0:01:11.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Ice Cube
+Dialogue: 0,0:01:11.68,0:01:12.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For curling
+Dialogue: 0,0:01:12.44,0:01:12.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:12.80,0:01:13.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:13.46,0:01:14.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.08,0:01:14.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Water
+Dialogue: 0,0:01:14.74,0:01:16.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cube in Beijing
+Dialogue: 0,0:01:16.04,0:01:16.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:16.08,0:01:16.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:16.82,0:01:17.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

@@ -1,0 +1,69 @@
+{
+ "building": "Beijing National Aquatics Center (Water Cube)",
+ "city": "Beijing",
+ "architect": "PTW Architects, China State Construction Engineering Corporation (CSCEC) and Arup",
+ "year": 2008,
+ "facts": [
+  {
+   "claim": "Brief: the swimming venue for the 2008 Beijing Olympics on the Olympic Green, beside the National Stadium (Bird's Nest); design by a PTW / CSCEC / Arup consortium from a 2003 competition; the concept was a building that evokes water",
+   "source": "https://www.arup.com/projects/chinese-national-aquatics-center"
+  },
+  {
+   "claim": "The building is a box 177 m x 177 m in plan and 31 m tall (wall cavity 3.6 m deep, roof cavity 7.2 m deep)",
+   "source": "https://e-architect.com/beijing/watercube-beijing"
+  },
+  {
+   "claim": "The square form is widely explained by the traditional Chinese idea 'round heaven, square earth' (tian yuan di fang), pairing with the round Bird's Nest; the Chinese partners favoured a square, the Sydney team proposed covering it in bubbles to suggest water (widely repeated interpretation, not a formal design statement)",
+   "source": "https://www.chinadaily.com.cn/life/2008-08/29/content_11569491.htm"
+  },
+  {
+   "claim": "The structure is based on the Weaire-Phelan foam, found in 1993 by physicists Denis Weaire and Robert Phelan of Trinity College Dublin, which beat Kelvin's foam",
+   "source": "https://www.tcd.ie/news_events/articles/trinity-inspired-water-cube-shines-at-the-olympic-games/"
+  },
+  {
+   "claim": "Arup's Tristram Carfrae sliced the foam at an angle (rotated section) so the facade pattern looks organic and random while using a limited set of repeating cell shapes",
+   "source": "https://www.sciencenews.org/article/building-bubbles"
+  },
+  {
+   "claim": "A space frame assembled on site from 22,000 steel tubes welded to 12,000 nodes holds the cells; the frame 'has no up or down, left or right', which suits a high-seismic zone such as Beijing",
+   "source": "https://www.architecturalrecord.com/articles/8111-national-swimming-center"
+  },
+  {
+   "claim": "Arup chose simple circular tubes welded to spherical nodes to simplify fabrication",
+   "source": "https://ingenia.org.uk/articles/box-of-bubbles/"
+  },
+  {
+   "claim": "Skin of thousands of inflated ETFE cushions (Architectural Record: about 4,000; other sources: about 3,000), pressure kept up by fans/ventilators; ETFE weighs about 1% of glass and insulates better",
+   "source": "https://www.arup.com/projects/chinese-national-aquatics-center"
+  },
+  {
+   "claim": "An insulated greenhouse approach: pools need heating most of the year, so the ETFE skin lets sunlight in and solar heat trapped in the cavity is used to warm the pools and the interior",
+   "source": "https://www.buffalo.edu/news/releases/2008/08/9561.html"
+  },
+  {
+   "claim": "Pool chemicals (and outside pollution) are corrosive, so the steel frame sits inside a cavity formed between two layers of ETFE cushions",
+   "source": "https://www.architecturalrecord.com/projects/portfolio/archives/0807nationalswimming-1.asp"
+  },
+  {
+   "claim": "The competition pool is about 3 m deep, with perforated gutters that absorb waves and wave-damping lane lines",
+   "source": "https://www.npr.org/2008/08/10/93478073/chinas-olympic-swimming-pool-redefining-fast"
+  },
+  {
+   "claim": "25 world records were set in the Water Cube at the 2008 Games (many in LZR Racer suits)",
+   "source": "https://en.wikipedia.org/wiki/Swimming_at_the_2008_Summer_Olympics"
+  },
+  {
+   "claim": "About 17,000 seats during the Olympics (6,000 permanent, 11,000 temporary)",
+   "source": "https://structurae.net/en/structures/beijing-national-aquatics-center"
+  },
+  {
+   "claim": "For the 2022 Winter Olympics the venue became the 'Ice Cube': a removable ice rink built on top of the pool gave four curling sheets; it can be converted back to a pool within 20 days",
+   "source": "https://olympics.com/ioc/news/beijing-2022-competition-opens-with-mixed-curling-in-a-legacy-venue"
+  },
+  {
+   "claim": "Derived: 2022 Winter Games minus 2008 Summer Games = 14 years later",
+   "source": "derived from the 2008 and 2022 Olympic dates above",
+   "derived": true
+  }
+ ]
+}

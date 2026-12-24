@@ -1,0 +1,57 @@
+{
+ "building": "Taipei Performing Arts Center",
+ "city": "Taipei",
+ "architect": "OMA (Rem Koolhaas, David Gianotten); structure and fire engineering: Arup",
+ "year": 2022,
+ "facts": [
+  {
+   "claim": "Brief: a performing arts center on the former Shilin Night Market site next to today's Shilin Night Market, Taiwan's largest and most popular; address No. 1 Jiantan Rd, Shilin, by Jiantan MRT station",
+   "source": "https://www.taipeitimes.com/News/taiwan/archives/2012/02/17/2003525697"
+  },
+  {
+   "claim": "Three theaters: a 1,500-seat Grand Theater, an 800-seat spherical Globe Playhouse and an 800-seat Blue Box (two 800-seat playhouses)",
+   "source": "https://www.dezeen.com/2022/08/08/oma-opens-taipei-performing-arts-center-in-taiwan/"
+  },
+  {
+   "claim": "Derived: 1,500 + 800 + 800 = 3,100 seats, i.e. more than 3,000 seats across three theaters",
+   "source": "derived from the seat counts above",
+   "derived": true
+  },
+  {
+   "claim": "OMA inverts the theater typology: the three theaters plug into a central cube that holds the stages, backstages and support spaces, combined into a single efficient whole",
+   "source": "https://archello.com/news/oma-inverts-theater-typology-by-plugging-three-cantilevered-theaters-into-a-central-cube"
+  },
+  {
+   "claim": "The central cube is elevated from the ground to create a landscaped plaza that leads to the Public Loop; the theater is lifted over the bustling night market",
+   "source": "https://www.archpaper.com/2022/05/oma-taipei-performing-arts-center-lifts-theater-over-bustling-night-market/"
+  },
+  {
+   "claim": "The Globe Playhouse is a sphere that hovers over the plaza, visually fixed to the corrugated glass wall of the cube; the intersection of cube and sphere forms its proscenium",
+   "source": "https://archello.com/news/oma-inverts-theater-typology-by-plugging-three-cantilevered-theaters-into-a-central-cube"
+  },
+  {
+   "claim": "Taipei has high seismicity; Arup used the faces of the central cube as the primary bracing structure, and a 3D steel structure links the Globe Playhouse's inner and outer shells",
+   "source": "https://www.arup.com/projects/taipei-performing-arts-centre/"
+  },
+  {
+   "claim": "The central cube is clad in corrugated glass and is illuminated",
+   "source": "https://hospitalitydesign.com/news/retail-commercial/taipei-performing-arts-center/"
+  },
+  {
+   "claim": "A Public Loop runs through the production infrastructure normally hidden backstage, with portal windows into the theaters and technical spaces; the public can enter without a ticket",
+   "source": "https://www.architecturalrecord.com/articles/15951-at-omas-taipei-performing-arts-center-building-as-public-performance"
+  },
+  {
+   "claim": "The Grand Theater and the Blue Box sit opposite each other on the same level and can be joined into one venue called the Super Theater",
+   "source": "https://www.arup.com/projects/taipei-performing-arts-centre/"
+  },
+  {
+   "claim": "Performance-based fire analysis showed safe evacuation in any theater configuration without fire shutters around the central stage area",
+   "source": "https://www.arup.com/projects/taipei-performing-arts-centre/"
+  },
+  {
+   "claim": "OMA won the commission in 2009; construction began February 2012; main contractor went bankrupt in November 2016; opened 7 August 2022, nine years later than planned",
+   "source": "https://www.dezeen.com/2022/08/08/oma-opens-taipei-performing-arts-center-in-taiwan/"
+  }
+ ]
+}
