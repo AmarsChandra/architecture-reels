@@ -1,0 +1,63 @@
+{
+ "building": "Therme Vals",
+ "city": "Vals",
+ "country": "Switzerland",
+ "architect": "Peter Zumthor",
+ "year": 1996,
+ "facts": [
+  {
+   "claim": "Thermal baths built over the only thermal springs in the canton of Graubuenden, set into the slope behind the hotel in the Alpine village of Vals; completed 1996",
+   "source": "https://en.wikipedia.org/wiki/Therme_Vals",
+   "value": 1996
+  },
+  {
+   "claim": "Problem: a spa that should not dominate the valley. Solution: the baths are dug into the hillside under a grass roof, so from above the building all but disappears into the meadow",
+   "source": "https://architectuul.com/architecture/thermal-baths-vals"
+  },
+  {
+   "claim": "Grass-topped roofs read as part of the Swiss meadow slope",
+   "source": "https://www.press.uchicago.edu/ucp/books/book/distributed/P/bo5388840.html"
+  },
+  {
+   "claim": "Walls faced with local Valser quartzite (a quartz-rich gneiss) quarried close to the village",
+   "source": "https://www.metalocus.es/en/news/a-place-leave-time-suspension-thermal-baths-vals-peter-zumthor"
+  },
+  {
+   "claim": "About 60,000 slabs of locally quarried stone used in the building",
+   "source": "https://content.time.com/time/photogallery/0,29307,1890768_1867635,00.html",
+   "value": 60000
+  },
+  {
+   "claim": "Stone laid in courses of three different heights: 3.1, 4.7 and 6.3 cm (supplier description; the script only says 'three different heights')",
+   "source": "https://design.h5mag.com/design_build_review_aug18/truffer_ag_company_insight",
+   "value": 3
+  },
+  {
+   "claim": "Hybrid 'Vals composite masonry': continuous construction of stone slab layers with a load-bearing reinforced concrete core, insulation behind, stone as the outer facing; not pure masonry",
+   "source": "https://www.studiomatrx.org/guides/therme-vals"
+  },
+  {
+   "claim": "The bath is made up of 15 different table-like units about 5 m high, each carrying a cantilevered concrete roof plate",
+   "source": "https://archello.com/project/therme-vals",
+   "value": 15
+  },
+  {
+   "claim": "The roof plates of the units do not join; the 8 cm gaps between them are covered by glass to keep water out",
+   "source": "https://archello.com/project/therme-vals",
+   "value": 8
+  },
+  {
+   "claim": "Daylight enters not through windows in the walls but as thin blades of light dropping from the gaps in the ceiling",
+   "source": "https://www.studiomatrx.org/guides/therme-vals"
+  },
+  {
+   "claim": "Spring water emerges at about 30 degrees C",
+   "source": "https://www.myswitzerland.com/en/experiences/7132-therme/",
+   "value": 30
+  },
+  {
+   "claim": "Hot and cold pools: a fire bath and an ice bath alongside the indoor (32 C) and outdoor pools (temperatures from a single listing, not spoken)",
+   "source": "https://www.badi-info.ch/a/vals-therme.html"
+  }
+ ]
+}

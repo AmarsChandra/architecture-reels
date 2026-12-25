@@ -1,0 +1,98 @@
+{
+ "slug": "marmaray-tunnel",
+ "title": "How the Marmaray Tunnel was designed",
+ "sentences": [
+  {
+   "text": "Your job: run trains from Europe to Asia, under the Bosphorus.",
+   "say": "Your job: run trains from Europe to Asia, under the Boss-for-us.",
+   "visual": "low fast fly past ships on the strait, train racing to the shore, Europe and Asia banks"
+  },
+  {
+   "text": "So you start simple, with a low bridge across the water.",
+   "visual": "bridge piers pop up across the strait, deck slides on, train rolls on"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "giant tanker bow looms toward the bridge"
+  },
+  {
+   "text": "Nearly fifty thousand ships a year squeeze through, and your bridge blocks them.",
+   "visual": "queue of ships piles up honking, bridge crumbles away"
+  },
+  {
+   "text": "So you go under, and here's the twist: you don't dig this part, you build it.",
+   "visual": "camera dives under water, empty trench outline glows on the seabed"
+  },
+  {
+   "text": "In a dry dock down the coast, you cast giant steel and concrete boxes.",
+   "visual": "dry dock, workers, cranes, steel shells fill with concrete"
+  },
+  {
+   "text": "The biggest is one hundred and thirty five metres long, about eighteen thousand tonnes.",
+   "visual": "pass along a segment, labels 135 m and 18,000 t"
+  },
+  {
+   "text": "Then you flood the dock and float them out like ships.",
+   "visual": "water pours into the dock, segment rises, tugs tow it out"
+  },
+  {
+   "text": "Trouble is, the Bosphorus is two rivers stacked on top of each other.",
+   "say": "Trouble is, the Boss-for-us is two rivers stacked on top of each other.",
+   "visual": "cutaway: surface current streaks one way, deep current the other way"
+  },
+  {
+   "text": "Fresher water rushes south on top, saltier water creeps north underneath.",
+   "visual": "particles stream in two layers, fish swept along, labels FRESH and SALTY"
+  },
+  {
+   "text": "So a catamaran rig on up to thirteen anchors lowers each one into a dredged trench.",
+   "visual": "twin-hull rig with anchor lines fanning out, segment sinks through the layers into the trench"
+  },
+  {
+   "text": "Eleven segments go down, one by one, about sixty metres deep, among the deepest anywhere.",
+   "visual": "segments line up in the trench, counter 11, depth gauge 60 m"
+  },
+  {
+   "text": "But just sixteen kilometres away runs a major earthquake fault line.",
+   "visual": "fault line glows red on the sea floor, ground shakes"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "push in on the tube end"
+  },
+  {
+   "text": "Where the tube meets the bored tunnels, you fit flexible rubber joints, so it bends instead of snapping.",
+   "visual": "x-ray: joints with orange rubber rings flex as the ground shakes"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "spinning cutter heads under the shore"
+  },
+  {
+   "text": "Boring machines chew nearly ten kilometres of tunnel under the shores to meet it.",
+   "visual": "two tunnel boring machines grinding through ground toward the tube, rings appearing behind"
+  },
+  {
+   "text": "Digging Yenikapı station, crews uncover an old harbour with thirty seven shipwrecks.",
+   "say": "Digging Yeh-nee-kah-puh station, crews uncover an old harbour with thirty seven shipwrecks.",
+   "visual": "excavation pit with wooden ship hulls, archaeologists brushing"
+  },
+  {
+   "text": "Gus the pigeon boards in Europe, hops off in Asia minutes later, and demands a passport stamp.",
+   "visual": "Gus on the platform holding a tiny passport, bubble STAMP?"
+  },
+  {
+   "text": "For the grand finale, in two thousand thirteen, trains finally roll from Europe to Asia under the sea.",
+   "visual": "cutaway: train speeds through the lit tube, ships overhead"
+  },
+  {
+   "text": "And that, my friend, is how you design the Marmaray Tunnel in Istanbul.",
+   "say": "And that, my friend, is how you design the Mar-mah-rye Tunnel in Istanbul.",
+   "visual": "golden hour cutaway, title label MARMARAY"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus perched on a passing ship's mast above the tunnel"
+  }
+ ]
+}

@@ -55,7 +55,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const xw = N.x - 80 + (t - T0(2)) * 45, dz = Math.abs(z - N.z);
     return 2.4 * Math.exp(-((x - xw) ** 2) / 70) * Math.exp(-(dz * dz) / 9000);
   };
-  const seaA = t => (t < T0(2) ? 1.15 : t < T0(4) ? 1.15 : 0.95);
+  const seaA = t => (t < T0(1) ? 1.4 : t < T0(4) ? 1.15 : 0.95);
   const surf = (x, z, t) => waveH(x, z, t) * seaA(t) + ridge(x, z, t);
   const fx = spray(kit, scene, rng, 1100);
 
@@ -96,7 +96,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const b = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.1, 2.4, 10), fm(kit, c)); b.position.y = 0.6; b.castShadow = true; g.add(b);
     const tp = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.6, 8), fm(kit, c)); tp.position.y = 2.6; g.add(tp);
     kit.box(g, [1.9, 0.3, 1.9], 0, [0, -0.2, 0], { material: fm(kit, 0xf4f1ea) });
-    buoys.push({ g, x: -150 + n * 17, z: n % 2 ? 61 : 64 }); }
+    buoys.push({ g, x: -160 + n * 15, z: n % 2 ? 64 : 67.5 }); }
   const wb = workBoat(kit, scene, 3);
   const NB = V(N.x + 9, 0, N.z - 7);
 
@@ -368,7 +368,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera));
   const add = (a, b) => [a.x + b[0], (a.y || 0) + b[1], a.z + b[2]];
   // S0-S1: hook skim over the waves into the wall site
-  const hP0 = [-168, 3.2, 71], hP1 = add(N, [-40, 5.5, -32]);
+  const hP0 = [-178, 2.3, 73.5], hP1 = add(N, [-40, 5.5, -32]);
   const th1 = Math.atan2(-40, -32), th2 = -3.1;
   dir.follow(0, (t) => {
     if (t < T0(1)) {
@@ -392,8 +392,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S8-S9: flood, float, tow out (follow the fort)
   dir.follow(T0(8), (t, u) => {
     const fs = fortState(t), p = fs.p, k = ease.cruise(u);
-    const off = V(lerp(24, 42, k), lerp(8, 18, k), lerp(22, -8, k));
-    return { pos: [p.x + off.x, p.y + 3.5 + off.y, p.z + off.z], look: [p.x - 2, p.y + 12, p.z + 10] };
+    const off = V(lerp(24, 42, k), lerp(14, 18, k), lerp(22, -8, k));
+    const whip = 1.1 * (1 - ease.out(clamp((t - T0(8)) / 1.3))); off.applyAxisAngle(V(0, 1, 0), whip);
+    return { pos: [p.x + off.x, p.y + 3.5 + off.y, p.z + off.z], look: (() => { const L = V(p.x - 2, p.y + 12, p.z + 10).lerp(V(0, -4, SHORE - 14), 1 - ease.inOut(clamp((t - T0(9) + 0.1) / 0.9))); return [L.x, L.y, L.z]; })() };
   });
   // S10: close orbit as it tips and settles
   dir.add({ t0: T0(10), orbit: { center: [N.x, 2, N.z], radius: 66, radius2: 52, height: 9, height2: 13, a0: 2.62, a1: 3.12, lookY: 7 }, push: 0 });

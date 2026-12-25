@@ -150,17 +150,21 @@ export function thermometer(kit, parent, [x, y, z], h = 4) {
   return g;
 }
 
-// dust motes that always float around a moving anchor point (keeps every shot alive)
+// dust motes fixed in the world (wrapped into a box around an anchor that follows the camera), so they
+// parallax past the lens as the camera moves; half dark ochre, half bright, for contrast on pale rock
 export function dustCloud(parent, n = 220, seed = 3) {
   let s = seed; const R = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xfff1d6, transparent: true, opacity: 0.85 }), n);
+  const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff }), n);
   m.frustumCulled = false; parent.add(m);
-  const P = []; for (let i = 0; i < n; i++) P.push({ a: R(), b: R(), c: R(), sp: 0.3 + R(), sz: 0.05 + R() * 0.1 });
+  const P = []; for (let i = 0; i < n; i++) P.push({ a: R(), b: R(), c: R(), sp: 0.3 + R(), sz: 0.06 + R() * 0.1 });
+  const ca = new THREE.Color(0x8a5232), cb = new THREE.Color(0xfff4e0);
+  P.forEach((p, i) => m.setColorAt(i, i % 2 ? ca : cb)); m.instanceColor.needsUpdate = true;
   const o = new THREE.Object3D();
+  const wrap = (v, c, L) => c + ((((v - c) / L + 0.5) % 1 + 1) % 1 - 0.5) * L;
   m.userData.update = (t, c, size = 14, scale = 1) => {
     P.forEach((p, i) => {
-      const fx = ((p.a + t * 0.02 * p.sp) % 1 - 0.5) * size, fy = ((p.b + t * 0.035 * p.sp) % 1 - 0.5) * size * 0.6, fz = (p.c - 0.5) * size;
-      o.position.set(c.x + fx + Math.sin(t * p.sp + i) * 0.3, c.y + fy, c.z + fz);
+      const wx = p.a * 97 + Math.sin(t * p.sp + i) * 0.4 + t * 0.6, wy = p.b * 61 + t * 0.25 * p.sp, wz = p.c * 89 + Math.cos(t * p.sp * 0.7 + i) * 0.4;
+      o.position.set(wrap(wx, c.x, size), wrap(wy, c.y, size * 0.7), wrap(wz, c.z, size));
       o.rotation.set(t * p.sp, t * 0.7, 0); o.scale.setScalar(p.sz * scale); o.updateMatrix(); m.setMatrixAt(i, o.matrix);
     });
     m.instanceMatrix.needsUpdate = true;

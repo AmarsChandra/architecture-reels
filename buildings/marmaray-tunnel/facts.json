@@ -1,0 +1,100 @@
+{
+ "building": "Marmaray Tunnel (Bosphorus immersed tube crossing)",
+ "city": "Istanbul",
+ "architect": "Engineering: Taisei-Gama-Nurol joint venture; immersed tube design with Arup and others",
+ "year": 2013,
+ "facts": [
+  {
+   "claim": "Marmaray connects the European and Asian sides of Istanbul by rail under the Bosphorus strait",
+   "source": "https://www.railway-technology.com/projects/marmaray/"
+  },
+  {
+   "claim": "48,329 ships transited the Bosphorus (Istanbul Strait) in 2012, per Turkish ministry figures",
+   "source": "https://blackseanews.net/en/read/54752",
+   "value": 48329
+  },
+  {
+   "claim": "Spoken as 'nearly fifty thousand ships a year': 48,329 rounded up to 50,000",
+   "source": "derived from the 2012 transit count above",
+   "value": 50000,
+   "derived": true
+  },
+  {
+   "claim": "The Bosphorus has a two-layer exchange: less saline Black Sea water flows south at the surface, denser saltier water of Mediterranean origin flows north beneath it",
+   "source": "https://tos.org/oceanography/article/the-bosporus-strait-a-special-place-in-the-history-ofoceanography"
+  },
+  {
+   "claim": "Immersed tube elements were cast in two specially excavated dry docks at Tuzla, about 30 km along the coast, each holding two elements at a time; docks were flooded and the elements towed out",
+   "source": "https://tunnelsandtunnelling.com/?p=5874"
+  },
+  {
+   "claim": "Base steel structure built in the dry docks, then floated to a pier for construction of the upper concrete part (steel-shell plus concrete elements)",
+   "source": "https://nurol.com.tr/dergi/world-of-nurol-magazine-24/files/basic-html/page30.html"
+  },
+  {
+   "claim": "Immersed tube made of 11 elements, total about 1,387 m (about 1.4 km): eight about 135 m, two 98.5 m, one 110 m",
+   "source": "https://cases.ita-aites.org/search-the-database/project/162-marmaray-bosphorus-tunnel",
+   "value": 11
+  },
+  {
+   "claim": "Longest elements about 135 m long, 15.3 m wide, 8.6 m high, weighing about 18,000 tonnes",
+   "source": "https://www.imeche.org/news/news-article/building-turkey's-mega-tunnel",
+   "value": 135
+  },
+  {
+   "claim": "Element weight up to 18,000 tonnes (sources range 14,000 to 19,000 t)",
+   "source": "https://www.worldconstructionnetwork.com/?p=121193",
+   "value": 18000
+  },
+  {
+   "claim": "Elements placed by a purpose-built rigid catamaran immersion rig with up to 13 anchors; positioned parallel to the strong surface current, rotated for placement when deeper",
+   "source": "https://cases.ita-aites.org/search-the-database/project/162-marmaray-bosphorus-tunnel",
+   "value": 13
+  },
+  {
+   "claim": "Elements sunk into a trench dredged in the seabed; a subsea grader prepared the foundation layer",
+   "source": "https://tunnelbuilder.com/News/Bosphorus-Tunnel-Reaches-Major-Milestone.aspx"
+  },
+  {
+   "claim": "Deepest point about 60 m below sea level, described as the deepest immersed tube tunnel in the world (other sources: 56.1 m to 58 m)",
+   "source": "https://en.wikipedia.org/wiki/Marmaray",
+   "value": 60
+  },
+  {
+   "claim": "Spoken as 'about sixty metres': source figures range 56.1 to 60 m, rounded to 60",
+   "source": "derived from the depth figures above",
+   "value": 60,
+   "derived": true
+  },
+  {
+   "claim": "The North Anatolian Fault in the Sea of Marmara lies about 16 km from the tunnel; design earthquake magnitude 7.5",
+   "source": "https://www.eaee.org/Media/Default/2ECCES/2ecces_eaee/1532.pdf",
+   "value": 16
+  },
+  {
+   "claim": "Seismic joints (flexible segments) are installed in the bored TBM tunnel sections on both European and Asian sides where they connect toward the immersed tube; each is two omega-shaped rubber gasket rings between steel segmental linings",
+   "source": "https://www.eaee.org/Media/Default/2ECCES/2ecces_eaee/1532.pdf"
+  },
+  {
+   "claim": "Bosphorus crossing: 13.6 km total, of which 9.8 km bored (TBM) tunnel, 2.4 km cut-and-cover, 1.4 km immersed tube",
+   "source": "https://www.railway-technology.com/projects/marmaray/",
+   "value": 9.8
+  },
+  {
+   "claim": "Spoken as 'nearly ten kilometres' of bored tunnel: 9.8 km rounded to 10",
+   "source": "derived from the 9.8 km bored tunnel length",
+   "value": 10,
+   "derived": true
+  },
+  {
+   "claim": "Excavation for the Yenikapı station uncovered the Theodosian Harbour with 37 Byzantine shipwrecks (5th-11th centuries)",
+   "source": "https://en.unesco.org/silkroad/silk-road-themes/underwater-heritage/yenikapi-byzantine-harbor-and-wrecks",
+   "value": 37
+  },
+  {
+   "claim": "Marmaray opened to passengers on 29 October 2013",
+   "source": "https://aa.com.tr/en/turkey/turkeys-marmaray-opens-in-istanbul/208260",
+   "value": 2013
+  }
+ ]
+}

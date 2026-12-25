@@ -515,7 +515,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S5 dry dock: cells pop in
     .add({ t0: T0(5), orbit: { center: [0, 0, 0], radius: 175, radius2: 115, height: 85, height2: 50, a0: 1.5, a1: -0.2, lookY: 5 }, push: 0 })
     // S6 from the town street: legs outgrow the skyscraper
-    .add({ t0: T0(6), from: { pos: [-470, 22, 300], look: [-120, 120, -40] }, to: { pos: [-300, 34, 150], look: [-60, 200, -20] }, ease: ease.linear, push: 0, drift: 0.5 })
+    .add({ t0: T0(6), from: { pos: [-540, 15, 340], look: [-130, 95, -40] }, to: { pos: [-270, 24, 120], look: [-60, 170, -20] }, ease: ease.linear, push: 0, drift: 0.8 })
     // S7-S8 close on the climbing slipform rig
     .follow(T0(7), (t, u) => { const y = PIT - SKIRT + shaftH; const a = 1.6 + u * 3.4; return { pos: [SK.x + Math.cos(a) * 26, y + 9 - 3 * u, SK.z + Math.sin(a) * 26], look: [SK.x, y - 2, SK.z] }; })
     // S9 wide: the giant towers over the town
@@ -535,7 +535,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S18 cutaway height comparison
     .add({ t0: T0(18), from: { pos: [-260, -40, 700], look: [0, -75, 0] }, to: { pos: [230, -90, 600], look: [0, -70, 0] }, ease: ease.linear, push: 0, drift: 0 })
     // S19 golden hero orbit
-    .add({ t0: T0(19), orbit: { center: [0, 0, 0], radius: 300, radius2: 210, height: 45, height2: 95, a0: 1.4, a1: -0.2, lookY: 55 }, ease: ease.linear, push: 0 })
+    .add({ t0: T0(19), orbit: { center: [0, 0, 0], radius: 230, radius2: 160, height: 28, height2: 70, a0: 1.6, a1: -0.5, lookY: 45 }, ease: ease.linear, push: 0 })
     // S20 Gus lands on the mast top
     .follow(T0(20), (t, u) => { const top = V3(-30, -339 + SHAFT_TOP + 12.6 + mastH, -30); const a = 0.3 + u * 2.4; return { pos: [top.x + Math.cos(a) * lerp(20, 9, u), top.y + lerp(7, 2.5, u), top.z + Math.sin(a) * lerp(20, 9, u)], look: [top.x, top.y + 0.5, top.z] }; })
     .add({ t0: timing.duration + 0.05, from: { pos: [0, 50, 0], look: [0, 0, 0] }, to: { pos: [0, 50, 0], look: [0, 0, 0] } });

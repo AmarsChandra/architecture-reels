@@ -1,0 +1,64 @@
+{
+ "building": "Citicorp Center (601 Lexington Avenue)",
+ "city": "New York",
+ "architect": "Hugh Stubbins (architect); William LeMessurier (structural engineer)",
+ "year": 1977,
+ "facts": [
+  {
+   "claim": "A church occupied the northwest corner of the block; it agreed to sell only if a new church building was built on the same corner, free of the tower and with no columns through it",
+   "source": "https://en.wikipedia.org/wiki/Citigroup_Center ; https://www.engr.psu.edu/ae/thesis/failures/MKP/failures/failures.wikispaces.com/Citicorp_Center.html"
+  },
+  {
+   "claim": "The tower stands on four 'stilt' supercolumns placed at the centre of each side rather than at the corners",
+   "source": "https://en.wikipedia.org/wiki/Citicorp_Center_engineering_crisis ; https://www.pbs.org/wgbh/buildingbig/wonder/structure/citicorp.html"
+  },
+  {
+   "claim": "4 columns; each column about 24 ft square, centred beneath one facade",
+   "source": "https://www1.nyc.gov/assets/lpc/downloads/pdf/proposed_landmarks/Citicorp%20601%20Lexington%20Ave%20FINAL%20160509.pdf"
+  },
+  {
+   "claim": "59 storeys, about 915 ft tall; the bottom 9 storeys are open stilts (about 114 ft / 35 m high)",
+   "source": "https://en.wikipedia.org/wiki/Citigroup_Center ; https://www.engr.psu.edu/ae/thesis/failures/MKP/failures/failures.wikispaces.com/Citicorp_Center.html"
+  },
+  {
+   "claim": "The corner cantilevers 72 ft (22 m) over the new corner building",
+   "source": "https://www.engr.psu.edu/ae/thesis/failures/MKP/failures/failures.wikispaces.com/Citicorp_Center.html"
+  },
+  {
+   "claim": "Loads are carried down to the four columns by stacked inverted-chevron diagonal braces on each face, spanning eight-storey units",
+   "source": "https://www.archdaily.com/564014/ad-classics-citigroup-center-hugh-stubbins-william-le-messurier"
+  },
+  {
+   "claim": "Tuned mass damper near the top: a concrete block about 29 ft square and 8 ft thick, weighing 400 tons (about 350 metric tonnes), floated on pressurized oil bearings to counter sway; first tuned mass damper in a US skyscraper",
+   "source": "https://99percentinvisible.org/episode/structural-integrity/transcript ; https://www.pbs.org/wgbh/buildingbig/wonder/structure/citicorp.html"
+  },
+  {
+   "claim": "Building dedicated October 12, 1977",
+   "source": "https://en.wikipedia.org/wiki/Citigroup_Center"
+  },
+  {
+   "claim": "In June 1978 a student's thesis question about the stilts prompted the engineer to check quartering (diagonal) winds, which his original calculations had not covered",
+   "source": "https://en.wikipedia.org/wiki/Citicorp_Center_engineering_crisis ; https://people.duke.edu/~hpgavin/cee421/citicorp1.htm"
+  },
+  {
+   "claim": "The original welded joints had been changed to bolted joints to save money; quartering winds raised wind loads 40 percent and the load at some bolted joints by 160 percent",
+   "source": "https://en.wikipedia.org/wiki/Citicorp_Center_engineering_crisis ; https://people.duke.edu/~hpgavin/cee421/citicorp1.htm"
+  },
+  {
+   "claim": "With the damper not working (e.g. a power failure), a storm strong enough to topple the tower was estimated to hit New York on average once every 16 years",
+   "source": "https://people.duke.edu/~hpgavin/cee421/citicorp1.htm ; https://99percentinvisible.org/episode/structural-integrity/transcript"
+  },
+  {
+   "claim": "Welders worked at night, in secret, welding heavy steel plates over the bolted joints, quitting at daybreak while the building stayed in normal use by day",
+   "source": "https://www.nist.gov/blogs/taking-measure/blown-away-revisiting-famous-engineering-case ; https://people.duke.edu/~hpgavin/cee421/citicorp1.htm"
+  },
+  {
+   "claim": "About September 1, 1978 Hurricane Ella was off Cape Hatteras heading for New York with the repairs about half done; it turned east out to sea",
+   "source": "https://people.duke.edu/~hpgavin/cee421/citicorp1.htm ; https://en.wikipedia.org/wiki/Citicorp_Center_engineering_crisis"
+  },
+  {
+   "claim": "Nobody was hurt; the building still stands, renamed 601 Lexington Avenue",
+   "source": "https://en.wikipedia.org/wiki/Citigroup_Center"
+  }
+ ]
+}

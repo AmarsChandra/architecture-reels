@@ -1,0 +1,91 @@
+{
+ "slug": "citicorp-center",
+ "title": "How Citicorp Center was designed",
+ "sentences": [
+  {
+   "text": "You need a Manhattan skyscraper, but a church owns the corner and wants a new building right there.",
+   "visual": "low fast fly down Lexington Avenue, cabs streaming, crowd, empty block with a small corner building marked"
+  },
+  {
+   "text": "So you start simple, with a column at every corner.",
+   "visual": "plain tower slams up on four corner columns"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push to the corner column"
+  },
+  {
+   "text": "One of those columns lands right where the new corner building goes.",
+   "visual": "corner column crushes the ghost of the corner building, red X"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "tower lifts off, columns vanish"
+  },
+  {
+   "text": "You move the four columns to the middle of each side, and lift the tower nine stories into the air.",
+   "visual": "four mid-side columns slide in, tower rises on stilts, label 9 STORIES"
+  },
+  {
+   "text": "The corner now hangs seventy two feet out, with room underneath for their building.",
+   "visual": "low under the cantilever, small corner building rises beneath it, label 72 FT"
+  },
+  {
+   "text": "But with no corner columns, the weight needs a new way down.",
+   "visual": "x-ray: red load arrows drop from corner floors with nowhere to go"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on facade"
+  },
+  {
+   "text": "You wrap the tower in giant upside down chevrons that funnel the load into those four columns.",
+   "visual": "chevron braces draw on each face, load pulses flow down to the mid-side columns"
+  },
+  {
+   "text": "Trouble is, a steel tower this light sways in the wind.",
+   "visual": "wind streaks, tower sways, office worker wobbles"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly up to the crown"
+  },
+  {
+   "text": "Near the roof, you float a four hundred ton concrete block on oil, and it slides against the sway.",
+   "visual": "cutaway crown: concrete block on oil slides opposite the sway, label 400 t"
+  },
+  {
+   "text": "In nineteen seventy eight, a student's question makes engineer William LeMessurier check diagonal winds.",
+   "say": "In nineteen seventy eight, a student's question makes engineer William Luh-MEZH-ur-ee-ay check diagonal winds.",
+   "visual": "wind arrows swing to hit the corner diagonally, question mark bubble"
+  },
+  {
+   "text": "Those winds put up to one hundred and sixty percent more load on key joints, which were bolted, not welded.",
+   "visual": "close on a chevron joint, bolts rattle, label +160%"
+  },
+  {
+   "text": "If the damper lost power, a storm that could topple it hits New York about once every sixteen years.",
+   "visual": "lights go out, damper freezes, tower leans with storm, label 1 IN 16 YEARS"
+  },
+  {
+   "text": "So every night, welders secretly cover the joints with steel plates, and leave before the office workers arrive.",
+   "visual": "night: welding sparks at joints, sun rises, workers stream in"
+  },
+  {
+   "text": "Gus the pigeon volunteers as lookout, and coos so loud he nearly blows the secret.",
+   "visual": "Gus on a ledge by sparks, bubble COO!, guard looks up"
+  },
+  {
+   "text": "For the grand finale, a hurricane heads for New York with the job half done, then swerves out to sea.",
+   "visual": "storm spiral approaches over ocean, turns away"
+  },
+  {
+   "text": "And that, my friend, is how you design Citicorp Center in New York.",
+   "visual": "golden-hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the slanted crown, camera orbits"
+  }
+ ]
+}

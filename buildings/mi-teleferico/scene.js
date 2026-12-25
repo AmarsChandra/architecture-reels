@@ -132,7 +132,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   LINES.forEach(L => L.sup.forEach(s => blockers.push([s.p.x, s.p.z, s.st ? 19 : 3.2])));
   roadPts.forEach(p => blockers.push([p[0], p[2], 5.5]));
   const nearRoad = (x, z, r) => blockers.some(([bx, bz, br]) => Math.abs(bx - x) < br + r && Math.abs(bz - z) < br + r && Math.hypot(bx - x, bz - z) < br + r);
-  const tramClear = (x, z) => Math.abs(x - TRAM_X) < 4.2 && z < TRAM_Z0 + 8 && z > TRAM_Z1 - 8;
+  const tramClear = (x, z, hw = 0) => Math.abs(x - TRAM_X) < 2.2 + hw && z < TRAM_Z0 + 8 && z > TRAM_Z1 - 8;
   const r = rng(2014), houseList = [];
   const brick = [0xb5523b, 0xc0623f, 0xa84a36, 0xc97a52, 0xd08a5e, 0xb86448, 0xe0c9a6, 0xd9d2c4, 0x9fb6c8, 0xe7b75a];
   const CELL = 8.5;
@@ -141,7 +141,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const centre = floor && x > -90 && x < 230 && z > 70 && z < 290;
     if (r() > (plateau ? 0.62 : centre ? 0.8 : 0.78)) continue;
     const w = 4 + r() * 3, d = 4 + r() * 3, cx = x + (r() - 0.5) * 2, cz = z + (r() - 0.5) * 2;
-    if (nearRoad(cx, cz, w * 0.6) || tramClear(cx, cz)) continue;
+    if (nearRoad(cx, cz, w * 0.6) || tramClear(cx, cz, Math.max(w, d) * 0.72)) continue;
     let h = plateau ? 3 + r() * 4 : centre ? (r() < 0.25 ? 14 + Math.pow(r(), 1.6) * 34 : 6 + r() * 8) : 3.5 + r() * 6;
     const ys = [H(cx - w / 2, cz - d / 2), H(cx + w / 2, cz - d / 2), H(cx - w / 2, cz + d / 2), H(cx + w / 2, cz + d / 2)];
     const y0 = Math.min(...ys) - 1.5, top = Math.max(...ys) + h;
@@ -447,7 +447,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   // S5: tram slips back down
   dir.follow(T0(5), (t, u) => {
-    const p = tramPath.at(tramS(t)); return { pos: [p.x + 17 - 5 * u, p.y + 7 + 3 * u, p.z + 6 + 8 * u], look: [p.x, p.y + 3.5, p.z - 6] };
+    const p = tramPath.at(tramS(t)); return { pos: [p.x + 17 - 5 * u, p.y + 7 + 3 * u, p.z + 6 + 8 * u], look: [p.x - 3, p.y + 6, p.z - 9] };
   });
   // S6-S7: look up the wall, towers rise and the cable strings
   dir.add({ t0: T0(6), from: { pos: [100, 32, 66], look: [40, 50, -40] }, to: { pos: [118, 68, 0], look: [40, 120, -210] }, drift: 0.2, push: 0.08 });
@@ -510,7 +510,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (let i = 0; i < houseList.length; i++) {
       const hs = houseList[i];
       if (Math.abs(hs.p[0] - c.x) > 30 || Math.abs(hs.p[2] - c.z) > 30) continue;
-      const hx = hs.s[0] / 2 + 1.6, hy = hs.s[1] / 2 + 1.6, hz = hs.s[2] / 2 + 1.6;
+      const hx = hs.s[0] / 2 + 3.5, hy = hs.s[1] / 2 + 3.5, hz = hs.s[2] / 2 + 3.5;
       if (pts.some(q => Math.abs(q.x - hs.p[0]) < hx && Math.abs(q.y - hs.p[1]) < hy && Math.abs(q.z - hs.p[2]) < hz)) {
         hidden.push(i); setInst(houses, i, [0, -999, 0], [0.001, 0.001, 0.001]);
         const j = tankOf.get(i); if (j != null) setInst(tanks, j, [0, -999, 0], [0.001, 0.001, 0.001]);
