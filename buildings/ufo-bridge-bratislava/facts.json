@@ -55,6 +55,12 @@
   {
    "claim": "Built 1967-1972, opened August 1972",
    "source": "https://en.wikipedia.org/wiki/Most_SNP"
+  },
+  {
+   "claim": "Pylon height spoken as about 85 m (84.6 m rounded)",
+   "value": 85,
+   "derived": true,
+   "source": "https://structurae.net/en/structures/new-bridge"
   }
  ],
  "caveats": [

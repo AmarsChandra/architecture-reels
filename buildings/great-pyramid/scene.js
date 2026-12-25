@@ -452,7 +452,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(18), (t, u) => { const h = Math.max(4, casH(t)), zf = CA * (1 - h / CH); return { pos: [70 - 45 * u, h + 12, zf + 48 - 8 * u], look: [20, h, zf] }; });
   dir.add({ t0: T0(19), orbit: { center: [0, 0, 0], radius: 205, radius2: 135, height: 12, height2: 160, a0: 1.55, a1: -0.25, lookY: 75 }, push: 0, drift: 0 });
   dir.follow(T0(20), (t, u) => {
-    const A1 = V(280, 14, 230), A2 = V(30, 48, 270), lookA = V(20, 75, 0);
+    const A1 = V(270, 7, 175), A2 = V(-20, 42, 245), lookA = V(20, 72, 0);
     const pA = A1.clone().lerp(A2, ease.cruise(clamp((t - T0(20)) / D(20))));
     if (t < T0(21)) return { pos: pA.toArray(), look: lookA.toArray() };
     const k = ease.inOut(prog(t, T0(21), 1.2)), a = 0.0 + 2.4 * clamp((t - T0(21)) / (END - T0(21)));

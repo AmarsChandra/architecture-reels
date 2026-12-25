@@ -276,7 +276,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const wedge = new THREE.Mesh(wedgeGeo, new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
   scene.add(wedge);
-  const fans = []; for (let i = 0; i < 14; i++) { const s = SL0 + 0.08 + (i % 7) * 0.05, d = (Math.floor(i / 7) - 0.5) * 0.035 + (i % 3 - 1) * 0.008; const p = bowlPt(s, cA + d, seatY(s)); fans.push(kit.person(scene, [p.x, p.y, p.z], 1.1)); }
+  const fans = []; for (let i = 0; i < 14; i++) { const s = SL0 + 0.06 + (i % 7) * 0.016, d = (Math.floor(i / 7) - 0.5) * 0.035 + (i % 3 - 1) * 0.008; const p = bowlPt(s, cA + d, seatY(s)); fans.push(kit.person(scene, [p.x, p.y, p.z], 1.1)); }
 
   // ---------------- helpers ----------------
   const pop = (o, t, t0, dur = 0.4) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));
@@ -336,7 +336,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     wedge.material.opacity = t >= T0(3) && t < T0(4) ? 0.45 * prog(t, T0(3) + 0.4, 0.6) : 0;
     fans.forEach((p, i) => { p.visible = t >= T0(2) && t < T0(4) + 0.5; const y0 = p.userData.y0 ?? (p.userData.y0 = p.position.y); p.position.y = y0 + Math.abs(Math.sin(t * 5 + i)) * 0.25; });
     { const p = bowlPt(SL0 + 0.18, cA - 0.012, seatY(SL0 + 0.18) + 3.2); cantSee.position.copy(p); }
-    cantSee.visible = t >= T0(3) + 1.0 && t < T0(4); if (cantSee.visible) pop(cantSee, t, T0(3) + 1.0);
+    showHud(cantSee, t, T0(3) + 1.0, T0(4), -0.5, 0.45, 11);
 
     // construction (S9-S14)
     SEC.visible = skyCrane.group.visible = dangler.visible = rope.visible = t >= T0(9) && t < T0(10);

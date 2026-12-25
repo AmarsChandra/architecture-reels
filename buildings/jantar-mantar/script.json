@@ -1,0 +1,86 @@
+{
+ "slug": "jantar-mantar",
+ "title": "How Jantar Mantar was designed",
+ "sentences": [
+  {
+   "text": "You need to read the sun's clock to the second, in seventeen twenties Jaipur, with no telescope.",
+   "visual": "busy Jaipur street, rickshaws and people, sun disc sweeps, empty walled courtyard"
+  },
+  {
+   "text": "So you start simple, with a brass sundial small enough to hold.",
+   "visual": "small brass dial on a stand in the courtyard, astronomer beside it, shadow ticking"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in close on the tiny dial"
+  },
+  {
+   "text": "On a dial that small, a minute of shadow barely moves, and the brass wears loose.",
+   "visual": "macro on dial, shadow barely moving, pointer wobbles, label 1 MIN?"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "dial starts to grow"
+  },
+  {
+   "text": "Instead of a better instrument, you build a bigger one, the size of a building.",
+   "visual": "dial balloons into a giant masonry triangle, people tiny beside it"
+  },
+  {
+   "text": "The pointer becomes a stone triangle about twenty seven metres tall, roughly nine storeys.",
+   "visual": "camera tilts up the gnomon, 27 m label, ghost 9-storey building beside it"
+  },
+  {
+   "text": "Trouble is, a sundial only keeps perfect time if its pointer runs parallel to Earth's axis.",
+   "visual": "glowing axis line, tilted pointer misaligned, warning"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on the slope edge"
+  },
+  {
+   "text": "You tilt the long edge at twenty seven degrees, Jaipur's latitude, so it aims at the celestial pole.",
+   "visual": "angle arc 27 degrees, beam shoots from edge to a star in the sky"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly along the side of the gnomon"
+  },
+  {
+   "text": "On each side you curve a giant quarter circle, west for mornings, east for afternoons.",
+   "visual": "two quadrant arcs rise from the ground on either side, labels WEST AM / EAST PM"
+  },
+  {
+   "text": "The scale is so huge the shadow crawls a millimetre a second, so you read the time to about two seconds.",
+   "visual": "low close shot of shadow edge sliding over tick marks, 2 s label"
+  },
+  {
+   "text": "But brass that big was beyond any workshop, so you build in stone and lime plaster, carving the scales into the surface.",
+   "visual": "workers lay stone blocks, plaster face, grooves get carved"
+  },
+  {
+   "text": "For the grand finale, you sink two stone bowls you can climb inside, each an upside down map of the sky.",
+   "visual": "hemispherical bowls with grid lines, people climbing in"
+  },
+  {
+   "text": "A ring strung across the top drops a dot of shadow onto the map, right where the sun sits.",
+   "visual": "crosswire ring above bowl, shadow dot moving across grid"
+  },
+  {
+   "text": "Gus the pigeon naps on the tip of the pointer, and the city's best clock now just shows a pigeon.",
+   "visual": "Gus lands on top of gnomon, pigeon-shaped shadow on the quadrant, Hey bubble from astronomer"
+  },
+  {
+   "text": "Nineteen instruments later, the whole courtyard is one machine for measuring the sky.",
+   "visual": "wide orbit of the full observatory with all instruments popping up"
+  },
+  {
+   "text": "And that, my friend, is how you design Jantar Mantar in Jaipur.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on gnomon tip, camera moving"
+  }
+ ]
+}

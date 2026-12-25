@@ -1,0 +1,125 @@
+{
+ "duration": 79.689,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.105,
+   "text": "You need to read the sun's clock to the second, in seventeen twenties Jaipur, with no telescope."
+  },
+  {
+   "i": 1,
+   "t0": 5.225,
+   "t1": 8.467,
+   "text": "So you start simple, with a brass sundial small enough to hold."
+  },
+  {
+   "i": 2,
+   "t0": 8.587,
+   "t1": 9.464,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 9.584,
+   "t1": 13.695,
+   "text": "On a dial that small, a minute of shadow barely moves, and the brass wears loose."
+  },
+  {
+   "i": 4,
+   "t0": 13.815,
+   "t1": 14.592,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 5,
+   "t0": 14.712,
+   "t1": 18.496,
+   "text": "Instead of a better instrument, you build a bigger one, the size of a building."
+  },
+  {
+   "i": 6,
+   "t0": 18.616,
+   "t1": 23.498,
+   "text": "The pointer becomes a stone triangle about twenty seven metres tall, roughly nine storeys."
+  },
+  {
+   "i": 7,
+   "t0": 23.618,
+   "t1": 28.747,
+   "text": "Trouble is, a sundial only keeps perfect time if its pointer runs parallel to Earth's axis."
+  },
+  {
+   "i": 8,
+   "t0": 28.867,
+   "t1": 29.577,
+   "text": "Easy fix."
+  },
+  {
+   "i": 9,
+   "t0": 29.697,
+   "t1": 35.213,
+   "text": "You tilt the long edge at twenty seven degrees, Jaipur's latitude, so it aims at the celestial pole."
+  },
+  {
+   "i": 10,
+   "t0": 35.333,
+   "t1": 36.278,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 11,
+   "t0": 36.398,
+   "t1": 41.158,
+   "text": "On each side you curve a giant quarter circle, west for mornings, east for afternoons."
+  },
+  {
+   "i": 12,
+   "t0": 41.278,
+   "t1": 46.761,
+   "text": "The scale is so huge the shadow crawls a millimetre a second, so you read the time to about two seconds."
+  },
+  {
+   "i": 13,
+   "t0": 46.881,
+   "t1": 53.433,
+   "text": "But brass that big was beyond any workshop, so you build in stone and lime plaster, carving the scales into the surface."
+  },
+  {
+   "i": 14,
+   "t0": 53.553,
+   "t1": 59.424,
+   "text": "For the grand finale, you sink two stone bowls you can climb inside, each an upside down map of the sky."
+  },
+  {
+   "i": 15,
+   "t0": 59.544,
+   "t1": 64.155,
+   "text": "A ring strung across the top drops a dot of shadow onto the map, right where the sun sits."
+  },
+  {
+   "i": 16,
+   "t0": 64.275,
+   "t1": 68.988,
+   "text": "Gus the pigeon naps on the tip of the pointer, and the city's best clock now just shows a pigeon."
+  },
+  {
+   "i": 17,
+   "t0": 69.108,
+   "t1": 73.479,
+   "text": "Nineteen instruments later, the whole courtyard is one machine for measuring the sky."
+  },
+  {
+   "i": 18,
+   "t0": 73.599,
+   "t1": 76.991,
+   "text": "And that, my friend, is how you design Jantar Mantar in Jaipur."
+  },
+  {
+   "i": 19,
+   "t0": 77.111,
+   "t1": 78.869,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}
