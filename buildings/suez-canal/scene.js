@@ -98,7 +98,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- cross-section diagram (S8-S10) ----------------
   const DZ = -1500, dia = new THREE.Group(); dia.position.set(0, 0, DZ); scene.add(dia);
-  kit.box(dia, [520, 1, 240], 0xe6e0d2, [0, -22, -40]);                              // table
+  kit.box(dia, [520, 1, 240], 0xdccfae, [0, -22, -40]);                              // table
   kit.box(dia, [160, 6, 6], 0xc9a46c, [0, -14, -3]);                                 // bed below channel
   kit.box(dia, [160, 14, 8], SAND, [0, -14, -10]);                                   // far bank
   for (const [y, c] of [[-13.2, 0xb48a55], [-11, 0xc9a46c]]) kit.box(dia, [160.2, 0.8, 0.1], c, [0, y, 0.02]);
@@ -112,8 +112,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dashMat = kit.mat(0xffffff, { unique: true, emissive: 0xffffff, emissiveIntensity: 0.4 });
   const dashes = []; for (let x = -138; x <= 138; x += 6) dashes.push(kit.box(dia, [3.6, 0.5, 0.5], 0, [x, WL + 0.4, 0.6], { material: dashMat }));
   const dShips = [0, 1].map(n => { const s = steamer(kit, dia, 0x2b2b2b, n ? 0x2f6fd0 : 0xe8402f); s.scale.setScalar(0.45); return s; });
-  const lblNoLocks = kit.label(scene, 'NO LOCKS', [0, 24, DZ], 11); lblNoLocks.visible = false;
-  const lblSame = kit.label(scene, 'SAME LEVEL', [0, -32, DZ + 2], 8, { color: '#ffffff' }); lblSame.visible = false;
+  // detail: strata blocks with seams, sea chop, pebbles
+  { const rs = rng(9), cols = [0xc9a46c, 0xb48a55, 0xd8b680, 0xa57d4c];
+    for (const [y0, h] of [[-14, 2], [-12, 2.2], [-9.8, 1.8]]) for (let x = -80; x < 80;) { const w = Math.min(80 - x, 5 + rs() * 12); kit.box(dia, [w - 0.15, h - 0.1, 0.3], cols[Math.floor(rs() * 4)], [x + w / 2, y0, 0.05]); x += w; }
+    for (let n = 0; n < 40; n++) { const x = -78 + rs() * 156; const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5 + rs() * 0.9, 0), kit.mat([0x8f8a4a, 0xa39a6a, 0x9b8a6b][n % 3])); m.position.set(x, 0.3, -7 - rs() * 6); m.castShadow = true; dia.add(m); } }
+  { const rs = rng(12), gm = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), 420), o = new THREE.Object3D(), c = new THREE.Color();
+    for (let n = 0; n < 420; n++) { const s = 0.3 + rs() * rs() * 1.4; o.position.set(-170 + rs() * 340, -21, 2 + rs() * 60); o.scale.set(s * (1 + rs()), s * 0.6, s); o.rotation.y = rs() * 6; o.updateMatrix(); gm.setMatrixAt(n, o.matrix); gm.setColorAt(n, c.setHex([0xb7a98a, 0x9b8a6b, 0x8f8a4a, 0xc9b994][n % 4])); }
+    gm.castShadow = gm.receiveShadow = true; dia.add(gm); }
+  const chop = []; { const rs = rng(10); for (let n = 0; n < 50; n++) { const m = kit.box(dia, [2 + rs() * 2, 0.5, 1.2], 0x8fd0ee, [0, 0, 0], { center: true }); chop.push({ m, x: (n % 2 ? 1 : -1) * (84 + rs() * 52), z: -rs() * 13, ph: rs() * 6 }); } }
   const lblTide = kit.label(scene, '≈ 2 m TIDE', [104, 18, DZ], 7); lblTide.visible = false;
 
   // ---------------- Bitter Lakes (S11) ----------------
@@ -158,6 +164,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hud164 = mkHud('164 km', 0.12, 0.72);
   const title = mkHud('SUEZ CANAL', 0.13, 0.76);
   const sub = mkHud('Egypt · 1869', 0.065, 0.36);
+  const lblNoLocks = mkHud('NO LOCKS', 0.11, 0.72);
+  const lblSame = mkHud('SAME LEVEL', 0.075, -0.66);
 
   // ---------------- helpers ----------------
   const pop = (o, t, t0, dur = 0.45) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));
@@ -224,7 +232,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     { const d = waterGuy, p = d.p.position; bubWater.position.set(p.x - 0.5, p.y + 2.6, p.z); }
     showPop(bubWater, t, T0(3) + 0.5, T0(4));
     // fresh-water canal grows from the Nile
-    const fk = prog(t, T0(4) + 0.25, D(4) + D(5) - 0.3, ease.inOut);
+    const fk = prog(t, T0(4) + 0.25, D(4) + D(5) - 0.3, ease.cruise);
     fresh.forEach(f => (f.m.visible = t >= T0(4) && f.u <= fk));
     palms.forEach(({ p, u }) => { const ta = T0(4) + 0.25 + 0.1; const k = t < T0(4) ? 0 : clamp((fk - u) * 12); p.visible = k > 0.01; if (p.visible) kit.popScale(p, ease.back(k) * 1); if (p.userData.crown) p.userData.crown.rotation.y = Math.sin(t * 1.3 + u * 20) * 0.08; });
     // S6 sand drift
@@ -253,6 +261,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     dSea.forEach((m, n) => { const top = n ? seaTop(1) : WL; m.scale.y = top + 16; m.position.y = -16 + m.scale.y / 2; });
     dSegs.forEach(s => { const A = tideD * 1.8 * clamp((s.x + 85) / 165); const top = WL + A * Math.sin((t - T0(10)) * 4.2 - (78 - s.x) * 0.02); s.m.scale.y = top + 8; s.m.position.y = -8 + s.m.scale.y / 2; });
     dShips.forEach((s, n) => { s.position.set(n ? 60 - (t - T0(8)) * 9 : -70 + (t - T0(8)) * 9, WL + (n && tideD ? 1.6 * Math.sin((t - T0(10)) * 4.2 - 0.3) : 0), -3); s.rotation.y = n ? Math.PI : 0; s.userData.anim(t); });
+    chop.forEach(c => { c.m.position.set(c.x + Math.sin(t * 1.5 + c.ph) * 1.5, (c.x > 0 ? seaTop(1) : WL) + 0.1 + 0.3 * Math.sin(t * 4 + c.ph), c.z); c.m.visible = t >= T0(8) && t < T0(11); });
     showPop(lblNoLocks, t, T0(9) + 0.2, T0(10));
     showPop(lblSame, t, T0(9) + 1.6, T0(10));
     showPop(lblTide, t, T0(10) + 0.4, T0(11));
@@ -342,34 +351,36 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera));
   // S0 hook: low and fast over the dunes past the caravan, rising to see the route
   dir.follow(0, (t, u) => {
-    const zc = 196 - t * 2.6, x = lerp(-34, -12, u), z = zc + lerp(18, -14, u), y = Math.max(H(x, z), H(x + 3, z), H(x, z - 3)) + lerp(3.2, 9, ease.in(u));
-    return { pos: [x, y, z], look: [-2, H(-2, zc) + 5.2, zc - 6] };
+    const zc = 196 - t * 2.6, z = zc + lerp(36, -8, u), x = lerp(-10.5, -8.5, u);
+    const y = Math.max(H(x, z), H(x, z - 4), H(x + 3, z)) + 3.0 + 3 * ease.in(u);
+    return { pos: [x, y, z], look: [-1, H(-1, zc) + 3.6, z - 14] };
   });
   // S1 sea pours in: chase the water front
   dir.follow(T0(1), (t, u) => { const f = lerp(XN - 20, XS + 20, prog(t, T0(1) + 0.15, D(1) - 0.2, ease.inOut)); return { pos: [f - 46, 24, 46], look: [f + 18, -3, 0] }; });
-  dir.add({ t0: T0(2), from: { pos: [138, 34, -96], look: [62, -4, -6] }, to: { pos: [92, 10, -46], look: [55, -4, 0] }, push: 0.06, drift: 0.25 });
+  dir.add({ t0: T0(2), from: { pos: [34, -4.2, -15], look: [50, -6.5, 0] }, to: { pos: [62, -4.2, -15], look: [78, -6.5, 0] }, ease: ease.linear, push: 0, drift: 0.2 });
+  dir.add({ t0: T0(3), from: { pos: [150, 40, -110], look: [60, -4, -6] }, to: { pos: [86, 7, -34], look: [58, -5, 2] }, ease: ease.linear, push: 0.06, drift: 0.5 });
   // S4-S5 follow the fresh-water canal front
   dir.follow(T0(4), (t, u) => {
-    const k = prog(t, T0(4) + 0.25, D(4) + D(5) - 0.3, ease.inOut), [x, z, h] = polyAt(FRESH, Math.max(0.005, k));
+    const k = prog(t, T0(4) + 0.25, D(4) + D(5) - 0.3, ease.cruise), [x, z, h] = polyAt(FRESH, Math.max(0.005, k));
     const fx = Math.cos(h), fz = -Math.sin(h);
     const cx = x - fx * 15 + fz * 8, cz = z - fz * 15 - fx * 8;
     return { pos: [cx, Math.max(H(cx, cz), 0) + 6.5, cz], look: [x + fx * 12, 0.5, z + fz * 12] };
   });
-  dir.add({ t0: T0(6), from: { pos: [104, -2.5, 10], look: [40, -6, -2] }, to: { pos: [74, 1, -12], look: [30, -5, 4] }, push: 0.05, drift: 0.2 });
-  dir.add({ t0: T0(7), from: { pos: [-222, 16, -44], look: [-262, 5, 0] }, to: { pos: [-258, 10, -36], look: [-282, 6, 4] }, push: 0.05, drift: 0.3 });
-  // S8-S9 swoop onto the cross-section
-  dir.add({ t0: T0(8), from: { pos: [-120, 46, DZ + 95], look: [-45, -6, DZ] }, to: { pos: [34, 5, DZ + 74], look: [26, -6, DZ] }, ease: ease.cruise, push: 0, drift: 0.15 });
-  dir.add({ t0: T0(10), from: { pos: [128, 7, DZ + 46], look: [86, -4, DZ] }, to: { pos: [104, 2, DZ + 36], look: [66, -3, DZ] }, push: 0.05, drift: 0.3 });
-  dir.add({ t0: T0(11), from: { pos: [436, 16, 34], look: [300, -2, 0] }, to: { pos: [372, 30, 58], look: [215, 0, -6] }, push: 0.05, drift: 0.15 });
-  dir.add({ t0: T0(12), from: { pos: [-376, 17, -112], look: [-418, 2, -70] }, to: { pos: [-468, 15, -98], look: [-498, -2, -40] }, push: 0.04, drift: 0.2 });
-  dir.add({ t0: T0(14), from: { pos: [-300, 14, -50], look: [-352, -2, 0] }, to: { pos: [-292, 6, -40], look: [-322, -3, -6] }, push: 0.05, drift: 0.25 });
-  // S15 ride with Gus
+  dir.add({ t0: T0(6), from: { pos: [104, -2.5, 10], look: [40, -6, -2] }, to: { pos: [74, 1, -12], look: [30, -5, 4] }, push: 0.05, drift: 0.3 });
+  dir.add({ t0: T0(7), from: { pos: [-222, 16, -44], look: [-262, 5, 0] }, to: { pos: [-258, 10, -36], look: [-282, 6, 4] }, push: 0.05, drift: 0.4 });
+  // S8-S9 track along the cross-section
+  dir.add({ t0: T0(8), from: { pos: [-118, 14, DZ + 30], look: [-92, -6, DZ] }, to: { pos: [58, 2, DZ + 26], look: [84, -6, DZ] }, ease: ease.linear, push: 0, drift: 0.1 });
+  dir.add({ t0: T0(10), from: { pos: [146, 3, DZ + 26], look: [100, -3, DZ] }, to: { pos: [86, 6, DZ + 18], look: [70, -4, DZ] }, ease: ease.linear, push: 0.05, drift: 0.5 });
+  dir.add({ t0: T0(11), from: { pos: [432, 8, 40], look: [380, -2, 0] }, to: { pos: [322, 12, 42], look: [230, -2, -4] }, ease: ease.linear, push: 0.03, drift: 0.15 });
+  dir.add({ t0: T0(12), from: { pos: [-386, 7, -106], look: [-405, 1, -76] }, to: { pos: [-470, 12, -92], look: [-500, -2, -40] }, ease: ease.linear, push: 0.04, drift: 0.45 });
+  dir.add({ t0: T0(14), from: { pos: [-280, 12, -44], look: [-345, -2, 0] }, to: { pos: [-318, 5, -34], look: [-330, -3, -6] }, push: 0.05, drift: 0.5 });
+  // S15 ride with Gus (slow orbit around him while the ship races down the canal)
   dir.follow(T0(15), (t, u) => {
-    const s = steamers[0]; const p = s.userData.mastTop.clone().applyMatrix4(s.matrixWorld);
-    return { pos: [p.x - 12 + 3 * u, p.y + 1.2, p.z + 7], look: [p.x + 1, p.y - 2.2, p.z] };
+    const s = steamers[0]; const p = s.userData.mastTop.clone().applyMatrix4(s.matrixWorld); const a = lerp(0.45, 1.35, u);
+    return { pos: [p.x - 12 * Math.cos(a), p.y + 1.2, p.z + 12 * Math.sin(a)], look: [p.x, p.y - 1.0, p.z] };
   });
-  dir.add({ t0: T0(16), from: { pos: [40, 26, 64], look: [90, 0, 0] }, to: { pos: [120, 30, 92], look: [170, 0, 10] }, push: 0.03, drift: 0.12 });
-  dir.add({ t0: T0(17), from: { pos: [-120, 58, -170], look: [-220, -2, -50] }, to: { pos: [-210, 36, -150], look: [-270, -2, -40] }, push: 0.04, drift: 0.2 });
+  dir.add({ t0: T0(16), from: { pos: [30, 20, 50], look: [90, 0, 0] }, to: { pos: [130, 26, 80], look: [175, 0, 10] }, ease: ease.linear, push: 0.03, drift: 0.25 });
+  dir.add({ t0: T0(17), from: { pos: [-120, 40, -150], look: [-220, -2, -50] }, to: { pos: [-230, 26, -130], look: [-280, -2, -40] }, ease: ease.linear, push: 0.04, drift: 0.3 });
   dir.add({ t0: T0(18), from: { pos: [-320, 70, 120], look: [-170, 0, 0] }, to: { pos: [-150, 24, 56], look: [-176, 4, 0] }, ease: ease.inOut, push: 0, drift: 0.2 });
   dir.follow(T0(19), (t, u) => {
     const s = south[0]; const p = s.userData.bowTop.clone().applyMatrix4(s.matrixWorld);

@@ -374,9 +374,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return g;
   };
   const hD = houseAt(FX - 34, FZ, false), hP = houseAt(FX + 34, FZ, true);
+  houseAt(FX - 58, FZ - 6, true); houseAt(FX + 58, FZ - 4, false); houseAt(FX, FZ - 16, false);
+  { const F = []; for (let x = FX - 80; x < FX + 80; x += 2.5) for (const z of [FZ + 9, FZ + 30]) F.push({ p: [x, 0.6, z], s: [0.25, 1.2, 0.25] }, { p: [x + 1.25, 0.9, z], s: [2.5, 0.18, 0.12] });
+    instBoxes(scene, M(0x8a6440), F); const rr = rng(77); for (let k = 0; k < 26; k++) kit.tree(scene, [FX - 75 + rr() * 150, 0, FZ + 33 + rr() * 14], 1.1 + rr() * 0.8); }
+  const fieldWalk = []; for (let n = 0; n < 16; n++) fieldWalk.push({ p: kit.person(scene, [0, 0, 0]), z: FZ + 11 + (n % 4) * 4.5, v: (n % 2 ? 1 : -1) * (1.3 + (n % 3) * 0.3), o: n * 17 });
+  on(t => fieldWalk.forEach((w, n) => w.p.position.set(FX - 75 + (((w.o + w.v * t) % 150) + 150) % 150, Math.abs(Math.sin(t * 7 + n)) * 0.1, w.z)));
   const pplF = kit.crowd(scene, 14, [FX - 60, FZ - 22, FX + 60, FZ - 10], 0, 9);
-  const lblD = kit.label(scene, 'DARMSTADT · 1814', [FX - 34, 23, FZ], 3.0); lblD.visible = false;
-  const lblP = kit.label(scene, 'PARIS', [FX + 34, 23, FZ], 3.0); lblP.visible = false;
+  const lblD = kit.label(scene, 'DARMSTADT · 1814', [FX - 34, 19.6, FZ], 2.2); lblD.visible = false;
+  const lblP = kit.label(scene, 'PARIS', [FX + 34, 19.6, FZ], 2.2); lblP.visible = false;
   const PLAN = V3(FX, 0, FZ + 18);
   const viewers = [kit.person(scene, [PLAN.x - 2.3, 0, PLAN.z + 1.2]), kit.person(scene, [PLAN.x + 2.4, 0, PLAN.z + 0.8])];
   const dimLine = kit.rod(scene, [PLAN.x + 1.4, 0, PLAN.z + 0.1], [PLAN.x + 1.4, PH, PLAN.z + 0.1], 0.05, 0xff6b3d);
@@ -564,13 +569,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const hx = k ? hP.position.x : hD.position.x, d0 = k ? at(/Paris/, T0(10), T0(10) + 3.6) : T0(10) + 0.2;
         const kk = prog(t, d0, 0.7, ease.back);
         g.visible = t >= d0;
-        pos = V3(hx, 9.5 + kk * 1.4, FZ + 4.8); sc2 = 2.6 * kk; ry = 0; rz = s * 0.12;
+        pos = V3(hx, 9.5 + kk * 1.4, FZ + 4.8); sc2 = 1.45 * kk; ry = 0; rz = s * 0.12;
       } else {                                        // fly together and stand up, full size
         const kk = prog(t, T0(11) + 0.05, 1.0, ease.inOut);
         const hx = k ? hP.position.x : hD.position.x;
         const a = V3(hx, 11.4, FZ + 4.8), b = V3(PLAN.x, 0, PLAN.z);
         pos = a.clone().lerp(b, kk); pos.y += Math.sin(kk * Math.PI) * 8;
-        sc2 = lerp(2.6, 1, kk); rz = s * 0.12 * (1 - kk);
+        sc2 = lerp(1.45, 1, kk); rz = s * 0.12 * (1 - kk);
         const join = prog(t, T0(11) + 0.9, 0.3, ease.back);
         pos.x += s * 0.6 * (1 - join);
       }
@@ -662,14 +667,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(5), from: { pos: [CH.x - 9, 3.2, CH.z + 9], look: [CH.x + 2, 2.2, CH.z - 2] }, to: { pos: [CH.x - 34, 10, CH.z + 46], look: [TWX, 30, TWZ] }, ease: ease.inOut, drift: 0.15 })
     .add({ t0: T0(7), orbit: { center: [TWX, STUMP, TWZ], radius: 95, radius2: 30, height: 30, height2: 10, a0: -0.2, a1: 1.5, lookY: 6 }, push: 0 })
     .add({ t0: T0(9), from: { pos: [PT.x + 5, 6, PT.z + 7], look: [PT.x, 1.2, PT.z + 1] }, to: { pos: [PT.x + 18, 9, PT.z + 22], look: [PT.x - 2, 12, PT.z - 4] }, drift: 0.2 })
-    .add({ t0: T0(10), from: { pos: [hD.position.x - 18, 15, FZ + 40], look: [hD.position.x + 2, 9, FZ] }, to: { pos: [hP.position.x + 14, 15, FZ + 40], look: [hP.position.x - 2, 9, FZ] }, ease: k => 0.15 * k + 0.85 * ease.smooth(clamp((k - 0.4) / 0.42)), push: 0.05, drift: 0.1 })
-    .add({ t0: T0(11), from: { pos: [PLAN.x + 10, 7, PLAN.z + 18], look: [PLAN.x, 5, PLAN.z] }, to: { pos: [PLAN.x + 2.5, 2.2, PLAN.z + 6.5], look: [PLAN.x, 2.6, PLAN.z] }, ease: ease.inOut, drift: 0.3 })
+    .add({ t0: T0(10), from: { pos: [hD.position.x - 14, 9, FZ + 26], look: [hD.position.x + 2, 10.5, FZ] }, to: { pos: [hP.position.x + 12, 9, FZ + 26], look: [hP.position.x - 2, 10.5, FZ] }, ease: k => 0.3 * k + 0.7 * ease.smooth(clamp((k - 0.4) / 0.42)), push: 0.05, drift: 0.3 })
+    .add({ t0: T0(11), orbit: { center: [PLAN.x, 0, PLAN.z], radius: 16, radius2: 7, height: 7, height2: 2.2, a0: -0.9, a1: 0.5, lookY: 2.6 }, push: 0 })
     .add({ t0: T0(13), from: { pos: [-40, 22, 130], look: [-20, 22, 0] }, to: { pos: [-45, 50, 98], look: [-20, 30, 0] }, drift: 0.3 })
     .add({ t0: T0(14), from: { pos: [HP.x - 11, 3.6, HP.z + 8], look: [HP.x + 2, 2.4, HP.z - 1] }, to: { pos: [HP.x - 9, 4.2, HP.z + 11], look: [EN.x - 2, 4, EN.z] }, drift: 0.15 })
     .add({ t0: T0(16), from: { pos: [EN.x - 4, 7, EN.z + 18], look: [EN.x - 6, 6, EN.z] }, to: { pos: [-30, 88, 42], look: [-5, 50, 0] }, ease: ease.inOut, drift: 0.15 })
     .add({ t0: T0(17), from: { pos: [nw0.x + 13, nw0.y + 3, nw0.z + 15], look: [nw0.x, nw0.y - 2.5, nw0.z] }, to: { pos: [nw0.x + 7, nw0.y + 2.5, nw0.z + 10], look: [nw0.x, nw0.y - 1.6, nw0.z] }, push: 0, drift: 0.3 })
-    .add({ t0: T0(18), from: { pos: [TWX - 90, 40, 150], look: [TWX, 60, 0] }, to: { pos: [TWX - 130, 70, 200], look: [TWX, 115, 0] }, ease: ease.inOut, push: 0, drift: 0.2 })
-    .add({ t0: T0(19), orbit: { center: [-20, 0, 0], radius: 250, radius2: 200, height: 120, height2: 90, a0: 0.9, a1: 0.3, lookY: 105 }, push: 0 })
+    .add({ t0: T0(18), from: { pos: [TWX - 40, 40, 75], look: [TWX, 55, TWZ] }, to: { pos: [TWX - 75, 125, 100], look: [TWX, 128, 0] }, ease: ease.inOut, push: 0, drift: 0.2 })
+    .add({ t0: T0(19), orbit: { center: [TWX + 10, 0, 0], radius: 165, radius2: 140, height: 110, height2: 85, a0: 1.1, a1: -0.15, lookY: 105 }, push: 0 })
     .add({ t0: T0(20), from: { pos: [RIVER_X + 150, 45, -250], look: [-20, 70, 0] }, to: { pos: [RIVER_X + 40, 70, -170], look: [-30, 80, 0] }, ease: ease.linear, push: 0.1, drift: 0.25 })
     .add({ t0: T0(21), orbit: { center: [TWX, 140, TWZ], radius: 40, radius2: 24, height: 22, height2: 12, a0: 0.9, a1: 2.2, lookY: 11 }, push: 0 });
 
