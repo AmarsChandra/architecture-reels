@@ -203,7 +203,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cwRoad = kit.box(scene, [CW - 2, 0.15, LAND - CZ0], 0x4b4f55, [0, 6, (CZ0 + LAND) / 2]);
   causeway.visible = cwRoad.visible = false;
   const cwCars = []; for (let n = 0; n < 30; n++) cwCars.push({ c: kit.car(scene, [0, 0, 0], P.cars[n % 7], 0), lane: n % 2, z0: n * 14.5 });
-  const lbl1879 = kit.label(scene, '1879', [0, 17, 215], 10); lbl1879.visible = false;
+  const lbl1879 = kit.label(scene, '1879', [0, 16, 215], 7); lbl1879.visible = false;
   const rM = rng(31), mounds = [];
   for (let n = 0; n < 60; n++) {
     const z = CZ0 + 10 + rM() * (LAND - CZ0 - 40), x = (rM() < 0.5 ? -1 : 1) * (CW / 2 + 4 + rM() * 70);
@@ -384,7 +384,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const cwH = t < T0(17) ? prog(t, T0(16) + 0.1, 0.8, ease.out) : 1 - sink;
     causeway.scale.y = Math.max(0.001, cwH); causeway.position.y = 3 * cwH; cwRoad.position.y = 6 * cwH;
     cwCars.forEach((o, n) => { const on = cwOn && cwH > 0.95; o.c.visible = on; const L = LAND - CZ0 - 20; const z = CZ0 + 10 + (((o.z0 + (o.lane ? -1 : 1) * (t - T0(16)) * 30) % L) + L) % L; o.c.position.set(o.lane ? -2.4 : 2.4, 6.1, z); o.c.rotation.y = o.lane ? Math.PI / 2 : -Math.PI / 2; });
-    vis(lbl1879, t, T0(16) + 0.4, T0(17)); if (lbl1879.visible) pop(lbl1879, t, T0(16) + 0.4);
+    lbl1879.position.set(0, 16, camera.position.z - 72); vis(lbl1879, t, T0(16) + 0.4, T0(17)); if (lbl1879.visible) pop(lbl1879, t, T0(16) + 0.4);
     const silt = t < T0(16) ? 0 : t < T0(17) ? prog(t, T0(16) + 1.6, D(16) - 1.6, ease.out) : t < T0(18) ? 1 - 0.55 * prog(t, T0(17) + 0.5, D(17) - 0.5) : 0.45 * (1 - prog(t, T0(18) + 1.0, D(18) - 1.2, ease.inOut));
     mounds.forEach(o => { const k = clamp(silt * 1.3 - o.d * 0.5); o.m.visible = k > 0.01 && t < T0(19); o.m.scale.set(o.s[0] * k, o.s[1] * k, o.s[2] * k); });
     const bOn = t >= T0(17);

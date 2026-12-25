@@ -23,7 +23,7 @@
    "visual": "giant solid white block drops over the shoebox"
   },
   {
-   "text": "You take one solid block, push the shoebox right through it, and carve everything else out of what's left.",
+   "text": "You take one solid block, push the shoebox through it, and carve everything else out of what's left.",
    "visual": "x-ray block: shoebox slides through, foyers and stair holes light up as cavities"
   },
   {
@@ -43,11 +43,11 @@
    "visual": "close on a facet edge"
   },
   {
-   "text": "The faceted skin carries the load, forty centimetres of concrete, braced by the hall's own walls, a full metre thick.",
+   "text": "The faceted skin carries the load, forty centimetres of concrete, braced by the hall's own metre thick walls.",
    "visual": "x-ray: shell edges glow red, hall walls glow, 40 cm and 1 m labels"
   },
   {
-   "text": "But a sealed box means the audience never sees the city it's playing to.",
+   "text": "But a sealed box means the audience never sees the city.",
    "visual": "inside hall, solid end wall, sad audience"
   },
   {
