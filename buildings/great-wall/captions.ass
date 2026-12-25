@@ -1,0 +1,116 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your client wants
+Dialogue: 0,0:00:00.64,0:00:01.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One wall across
+Dialogue: 0,0:00:01.56,0:00:02.59,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mountains
+Dialogue: 0,0:00:02.60,0:00:03.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Deserts and plains
+Dialogue: 0,0:00:03.74,0:00:04.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Built from whatever's
+Dialogue: 0,0:00:04.72,0:00:05.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lying around
+Dialogue: 0,0:00:05.70,0:00:06.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:06.12,0:00:06.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.70,0:00:07.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One ruler-straight
+Dialogue: 0,0:00:07.52,0:00:08.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Brick wall
+Dialogue: 0,0:00:08.44,0:00:09.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.24,0:00:09.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The desert has
+Dialogue: 0,0:00:09.88,0:00:10.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No stone
+Dialogue: 0,0:00:10.84,0:00:11.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And hauling bricks
+Dialogue: 0,0:00:11.56,0:00:12.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}There takes forever
+Dialogue: 0,0:00:12.66,0:00:13.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you use
+Dialogue: 0,0:00:13.12,0:00:14.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The dirt itself
+Dialogue: 0,0:00:14.18,0:00:15.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pounding earth into
+Dialogue: 0,0:00:15.06,0:00:15.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wooden forms
+Dialogue: 0,0:00:15.82,0:00:16.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Layer by layer
+Dialogue: 0,0:00:16.78,0:00:17.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Between layers go
+Dialogue: 0,0:00:17.54,0:00:18.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bundles of reeds
+Dialogue: 0,0:00:18.54,0:00:19.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And twigs
+Dialogue: 0,0:00:19.34,0:00:19.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So it all
+Dialogue: 0,0:00:19.86,0:00:20.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Knits together
+Dialogue: 0,0:00:20.72,0:00:21.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:21.16,0:00:22.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the mountains
+Dialogue: 0,0:00:22.16,0:00:22.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A straight wall
+Dialogue: 0,0:00:22.94,0:00:24.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Dips into valleys
+Dialogue: 0,0:00:24.18,0:00:24.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Where anyone uphill
+Dialogue: 0,0:00:24.96,0:00:26.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sees right over
+Dialogue: 0,0:00:26.06,0:00:26.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:26.54,0:00:27.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You bend the
+Dialogue: 0,0:00:27.30,0:00:27.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wall onto the
+Dialogue: 0,0:00:27.90,0:00:28.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ridgeline
+Dialogue: 0,0:00:28.60,0:00:29.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So cliffs do
+Dialogue: 0,0:00:29.30,0:00:30.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Half the work
+Dialogue: 0,0:00:30.14,0:00:31.09,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:31.20,0:00:31.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the steepest
+Dialogue: 0,0:00:31.78,0:00:32.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Peaks you build
+Dialogue: 0,0:00:32.44,0:00:33.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It lower
+Dialogue: 0,0:00:33.14,0:00:33.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Because the mountain
+Dialogue: 0,0:00:33.82,0:00:34.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is the wall
+Dialogue: 0,0:00:34.72,0:00:35.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up here it's
+Dialogue: 0,0:00:35.16,0:00:35.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stone and fired
+Dialogue: 0,0:00:35.88,0:00:36.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Brick
+Dialogue: 0,0:00:36.62,0:00:37.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wide enough for
+Dialogue: 0,0:00:37.22,0:00:38.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}10 soldiers side
+Dialogue: 0,0:00:38.22,0:00:38.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}By side
+Dialogue: 0,0:00:38.92,0:00:39.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every brick gets
+Dialogue: 0,0:00:39.60,0:00:40.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stamped with where
+Dialogue: 0,0:00:40.26,0:00:41.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It was made
+Dialogue: 0,0:00:41.08,0:00:41.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So if one
+Dialogue: 0,0:00:41.62,0:00:42.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cracks
+Dialogue: 0,0:00:42.30,0:00:42.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You know who
+Dialogue: 0,0:00:42.74,0:00:43.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To blame
+Dialogue: 0,0:00:43.36,0:00:43.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But bricks need
+Dialogue: 0,0:00:43.96,0:00:44.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glue
+Dialogue: 0,0:00:44.62,0:00:45.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you stir
+Dialogue: 0,0:00:45.12,0:00:46.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sticky rice soup
+Dialogue: 0,0:00:46.00,0:00:46.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into the mortar
+Dialogue: 0,0:00:46.88,0:00:47.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Making it stronger
+Dialogue: 0,0:00:47.58,0:00:48.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And more waterproof
+Dialogue: 0,0:00:48.84,0:00:49.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And stone spouts
+Dialogue: 0,0:00:49.50,0:00:50.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shoot rainwater off
+Dialogue: 0,0:00:50.42,0:00:51.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The side
+Dialogue: 0,0:00:51.08,0:00:51.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:51.58,0:00:52.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:52.10,0:00:52.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You put watchtowers
+Dialogue: 0,0:00:52.78,0:00:53.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On high points
+Dialogue: 0,0:00:53.90,0:00:54.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each in sight
+Dialogue: 0,0:00:54.52,0:00:54.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the next
+Dialogue: 0,0:00:54.98,0:00:55.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Spot raiders
+Dialogue: 0,0:00:55.94,0:00:56.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And they burn
+Dialogue: 0,0:00:56.42,0:00:57.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wolf dung by
+Dialogue: 0,0:00:57.14,0:00:57.87,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Day
+Dialogue: 0,0:00:57.98,0:00:58.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fire by night
+Dialogue: 0,0:00:58.88,0:00:59.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the warning
+Dialogue: 0,0:00:59.32,0:01:00.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hops tower to
+Dialogue: 0,0:01:00.12,0:01:00.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tower
+Dialogue: 0,0:01:00.74,0:01:01.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus offers to
+Dialogue: 0,0:01:01.40,0:01:02.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fly the message
+Dialogue: 0,0:01:02.10,0:01:02.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Himself
+Dialogue: 0,0:01:02.92,0:01:03.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then naps on
+Dialogue: 0,0:01:03.66,0:01:04.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The beacon as
+Dialogue: 0,0:01:04.22,0:01:04.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They light it
+Dialogue: 0,0:01:04.90,0:01:05.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:05.32,0:01:06.21,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:06.32,0:01:06.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Repeat all that
+Dialogue: 0,0:01:06.92,0:01:08.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across over 21,000
+Dialogue: 0,0:01:08.48,0:01:09.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Kilometers of walls
+Dialogue: 0,0:01:09.66,0:01:10.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And no
+Dialogue: 0,0:01:10.08,0:01:10.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You can't see
+Dialogue: 0,0:01:10.56,0:01:11.57,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It from space
+Dialogue: 0,0:01:11.76,0:01:12.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}China's first astronaut
+Dialogue: 0,0:01:12.80,0:01:13.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Couldn't
+Dialogue: 0,0:01:13.38,0:01:13.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:13.70,0:01:14.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:14.42,0:01:14.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.96,0:01:15.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Great
+Dialogue: 0,0:01:15.68,0:01:16.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wall in Beijing
+Dialogue: 0,0:01:16.80,0:01:17.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:17.02,0:01:17.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.74,0:01:18.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

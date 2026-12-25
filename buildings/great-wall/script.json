@@ -1,0 +1,94 @@
+{
+ "slug": "great-wall",
+ "title": "How the Great Wall was designed",
+ "sentences": [
+  {
+   "text": "Your client wants one wall across mountains, deserts and plains, built from whatever's lying around.",
+   "visual": "fast low fly along a wall line drawing itself across desert, plain and mountains"
+  },
+  {
+   "text": "So you start simple: one ruler-straight brick wall.",
+   "visual": "straight brick wall extrudes across terrain, plunging through valleys"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "straight wall ends at the desert edge, empty brick carts"
+  },
+  {
+   "text": "The desert has no stone, and hauling bricks there takes forever.",
+   "visual": "cart convoy crawling across sand dunes, sweating workers"
+  },
+  {
+   "text": "So you use the dirt itself, pounding earth into wooden forms, layer by layer.",
+   "visual": "wooden formwork, workers bouncing rammers, earth layer rises"
+  },
+  {
+   "text": "Between layers go bundles of reeds and twigs, so it all knits together.",
+   "visual": "x-ray cut: striped earth with reed layers sliding in"
+  },
+  {
+   "text": "Trouble is, in the mountains, a straight wall dips into valleys, where anyone uphill sees right over.",
+   "visual": "straight wall in a valley, people on the slope peering over"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "wall lifts off the valley floor"
+  },
+  {
+   "text": "You bend the wall onto the ridgeline, so cliffs do half the work.",
+   "visual": "wall snakes up and settles along the ridge crest"
+  },
+  {
+   "text": "Here's the twist: on the steepest peaks you build it lower, because the mountain is the wall.",
+   "visual": "wall height shrinks on steep stretches, tall on the pass"
+  },
+  {
+   "text": "Up here it's stone and fired brick, wide enough for ten soldiers side by side.",
+   "visual": "bricks stack course by course, ten soldiers march abreast"
+  },
+  {
+   "text": "Every brick gets stamped with where it was made, so if one cracks, you know who to blame.",
+   "visual": "close brick with stamp, cracked brick, finger-pointing bubble"
+  },
+  {
+   "text": "But bricks need glue, so you stir sticky rice soup into the mortar, making it stronger and more waterproof.",
+   "visual": "steaming cauldron, mortar joints glow between bricks"
+  },
+  {
+   "text": "And stone spouts shoot rainwater off the side.",
+   "visual": "rain, water streams out of spouts along the wall"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "watchtowers pop up along the ridge"
+  },
+  {
+   "text": "You put watchtowers on high points, each in sight of the next.",
+   "visual": "sight lines link tower to tower"
+  },
+  {
+   "text": "Spot raiders, and they burn wolf dung by day, fire by night, and the warning hops tower to tower.",
+   "visual": "smoke columns race tower to tower down the line"
+  },
+  {
+   "text": "Gus offers to fly the message himself, then naps on the beacon as they light it.",
+   "visual": "Gus asleep on beacon, smoke erupts, Gus coughs"
+  },
+  {
+   "text": "For the grand finale, repeat all that across over twenty one thousand kilometres of walls.",
+   "visual": "huge pull-back over endless wall, counter 21,196 km"
+  },
+  {
+   "text": "And no, you can't see it from space; China's first astronaut couldn't.",
+   "visual": "camera rises high, wall becomes a hairline, myth busted stamp"
+  },
+  {
+   "text": "And that, my friend, is how you design the Great Wall in Beijing.",
+   "visual": "golden hour hero shot of Badaling, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on top of a watchtower"
+  }
+ ]
+}

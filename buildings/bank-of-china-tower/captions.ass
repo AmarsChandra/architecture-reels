@@ -1,0 +1,112 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your client wants
+Dialogue: 0,0:00:00.62,0:00:01.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The tallest tower
+Dialogue: 0,0:00:01.38,0:00:02.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Asia
+Dialogue: 0,0:00:02.20,0:00:02.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On a tiny
+Dialogue: 0,0:00:02.76,0:00:03.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steep plot
+Dialogue: 0,0:00:03.48,0:00:04.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In typhoon country
+Dialogue: 0,0:00:04.88,0:00:05.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.26,0:00:05.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:05.98,0:00:06.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a big
+Dialogue: 0,0:00:06.38,0:00:07.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Square box held
+Dialogue: 0,0:00:07.30,0:00:07.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up by a
+Dialogue: 0,0:00:07.80,0:00:08.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Forest of steel
+Dialogue: 0,0:00:08.54,0:00:09.51,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Columns
+Dialogue: 0,0:00:09.56,0:00:10.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.38,0:00:11.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hong Kong's typhoon
+Dialogue: 0,0:00:11.38,0:00:12.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wind loads are
+Dialogue: 0,0:00:12.08,0:00:13.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About twice Chicago's
+Dialogue: 0,0:00:13.56,0:00:14.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So your box
+Dialogue: 0,0:00:14.26,0:00:14.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Would need a
+Dialogue: 0,0:00:14.84,0:00:15.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mountain of steel
+Dialogue: 0,0:00:15.78,0:00:16.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:16.72,0:00:17.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You slice the
+Dialogue: 0,0:00:17.20,0:00:17.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Square corner to
+Dialogue: 0,0:00:17.90,0:00:18.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Corner
+Dialogue: 0,0:00:18.48,0:00:19.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into four triangles
+Dialogue: 0,0:00:19.96,0:00:20.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then each triangle
+Dialogue: 0,0:00:20.72,0:00:21.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grows into its
+Dialogue: 0,0:00:21.50,0:00:22.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Own glass shaft
+Dialogue: 0,0:00:22.76,0:00:23.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a stalk
+Dialogue: 0,0:00:23.28,0:00:24.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of bamboo
+Dialogue: 0,0:00:24.04,0:00:25.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One shaft stops
+Dialogue: 0,0:00:25.18,0:00:25.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then the next
+Dialogue: 0,0:00:25.88,0:00:26.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then the next
+Dialogue: 0,0:00:26.62,0:00:27.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Until a single
+Dialogue: 0,0:00:27.30,0:00:28.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Triangle climbs to
+Dialogue: 0,0:00:28.46,0:00:28.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The top
+Dialogue: 0,0:00:28.78,0:00:29.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:29.78,0:00:30.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every floor still
+Dialogue: 0,0:00:30.66,0:00:32.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wants columns everywhere
+Dialogue: 0,0:00:32.26,0:00:32.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the wind
+Dialogue: 0,0:00:32.76,0:00:33.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wants to bend
+Dialogue: 0,0:00:33.36,0:00:34.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole thing
+Dialogue: 0,0:00:34.14,0:00:34.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:34.98,0:00:35.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You wrap every
+Dialogue: 0,0:00:35.52,0:00:36.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Face in giant
+Dialogue: 0,0:00:36.36,0:00:37.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Diagonal braces
+Dialogue: 0,0:00:37.72,0:00:38.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So weight and
+Dialogue: 0,0:00:38.42,0:00:39.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wind flow down
+Dialogue: 0,0:00:39.32,0:00:40.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To just four
+Dialogue: 0,0:00:40.00,0:00:41.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Corner columns
+Dialogue: 0,0:00:41.10,0:00:42.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Those triangles are
+Dialogue: 0,0:00:42.04,0:00:42.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stiff
+Dialogue: 0,0:00:42.66,0:00:43.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the frame
+Dialogue: 0,0:00:43.24,0:00:44.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Uses roughly half
+Dialogue: 0,0:00:44.18,0:00:44.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The steel of
+Dialogue: 0,0:00:44.86,0:00:45.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A normal tower
+Dialogue: 0,0:00:45.60,0:00:46.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That tall
+Dialogue: 0,0:00:46.26,0:00:46.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But the plot
+Dialogue: 0,0:00:46.66,0:00:47.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is a steep
+Dialogue: 0,0:00:47.16,0:00:48.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slope boxed in
+Dialogue: 0,0:00:48.06,0:00:48.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}By roads and
+Dialogue: 0,0:00:48.78,0:00:49.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ramps
+Dialogue: 0,0:00:49.08,0:00:49.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you turn
+Dialogue: 0,0:00:49.70,0:00:50.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The slope into
+Dialogue: 0,0:00:50.28,0:00:51.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stepped waterfalls
+Dialogue: 0,0:00:51.18,0:00:52.19,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And pools
+Dialogue: 0,0:00:52.20,0:00:53.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Behind granite walls
+Dialogue: 0,0:00:53.34,0:00:54.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That block the
+Dialogue: 0,0:00:54.00,0:00:54.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Traffic
+Dialogue: 0,0:00:54.36,0:00:55.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:55.02,0:00:55.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:55.68,0:00:56.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inside
+Dialogue: 0,0:00:56.22,0:00:57.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A 15-story atrium
+Dialogue: 0,0:00:57.38,0:00:58.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pours daylight down
+Dialogue: 0,0:00:58.60,0:00:59.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into the banking
+Dialogue: 0,0:00:59.18,0:00:59.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hall
+Dialogue: 0,0:00:59.74,0:01:00.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:01:00.20,0:01:00.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lands on a
+Dialogue: 0,0:01:00.86,0:01:01.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant X
+Dialogue: 0,0:01:01.72,0:01:02.47,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slips
+Dialogue: 0,0:01:02.52,0:01:03.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And rides the
+Dialogue: 0,0:01:03.12,0:01:04.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Diagonal all the
+Dialogue: 0,0:01:04.08,0:01:04.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Way down like
+Dialogue: 0,0:01:04.76,0:01:05.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A slide
+Dialogue: 0,0:01:05.34,0:01:05.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:05.82,0:01:06.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:06.66,0:01:07.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It rises 350
+Dialogue: 0,0:01:07.88,0:01:09.09,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters
+Dialogue: 0,0:01:09.18,0:01:10.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And in 1990
+Dialogue: 0,0:01:10.32,0:01:10.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's the tallest
+Dialogue: 0,0:01:10.84,0:01:11.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Building in Asia
+Dialogue: 0,0:01:11.90,0:01:12.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:12.24,0:01:12.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:12.86,0:01:13.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:13.50,0:01:14.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Bank
+Dialogue: 0,0:01:14.18,0:01:14.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of China Tower
+Dialogue: 0,0:01:14.88,0:01:15.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Hong Kong
+Dialogue: 0,0:01:15.78,0:01:16.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:16.16,0:01:16.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:16.72,0:01:17.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

@@ -1,0 +1,125 @@
+{
+ "duration": 78.344,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.684,
+   "text": "Your client wants the tallest tower in Asia, on a tiny, steep plot, in typhoon country."
+  },
+  {
+   "i": 1,
+   "t0": 4.804,
+   "t1": 9.194,
+   "text": "So you start simple, with a big square box held up by a forest of steel columns."
+  },
+  {
+   "i": 2,
+   "t0": 9.314,
+   "t1": 10.192,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.312,
+   "t1": 15.633,
+   "text": "Hong Kong's typhoon wind loads are about twice Chicago's, so your box would need a mountain of steel."
+  },
+  {
+   "i": 4,
+   "t0": 15.753,
+   "t1": 16.53,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 5,
+   "t0": 16.65,
+   "t1": 19.849,
+   "text": "You slice the square corner to corner, into four triangles."
+  },
+  {
+   "i": 6,
+   "t0": 19.969,
+   "t1": 23.898,
+   "text": "Then each triangle grows into its own glass shaft, like a stalk of bamboo."
+  },
+  {
+   "i": 7,
+   "t0": 24.018,
+   "t1": 28.787,
+   "text": "One shaft stops, then the next, then the next, until a single triangle climbs to the top."
+  },
+  {
+   "i": 8,
+   "t0": 28.907,
+   "t1": 33.97,
+   "text": "Trouble is, every floor still wants columns everywhere, and the wind wants to bend the whole thing."
+  },
+  {
+   "i": 9,
+   "t0": 34.09,
+   "t1": 34.799,
+   "text": "Easy fix."
+  },
+  {
+   "i": 10,
+   "t0": 34.919,
+   "t1": 40.978,
+   "text": "You wrap every face in giant diagonal braces, so weight and wind flow down to just four corner columns."
+  },
+  {
+   "i": 11,
+   "t0": 41.098,
+   "t1": 46.14,
+   "text": "Those triangles are stiff, so the frame uses roughly half the steel of a normal tower that tall."
+  },
+  {
+   "i": 12,
+   "t0": 46.26,
+   "t1": 49.213,
+   "text": "But the plot is a steep slope boxed in by roads and ramps."
+  },
+  {
+   "i": 13,
+   "t0": 49.333,
+   "t1": 54.369,
+   "text": "So you turn the slope into stepped waterfalls and pools, behind granite walls that block the traffic."
+  },
+  {
+   "i": 14,
+   "t0": 54.489,
+   "t1": 55.434,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 15,
+   "t0": 55.554,
+   "t1": 59.494,
+   "text": "Inside, a fifteen story atrium pours daylight down into the banking hall."
+  },
+  {
+   "i": 16,
+   "t0": 59.614,
+   "t1": 65.242,
+   "text": "Gus the pigeon lands on a giant X, slips, and rides the diagonal all the way down like a slide."
+  },
+  {
+   "i": 17,
+   "t0": 65.362,
+   "t1": 71.787,
+   "text": "For the grand finale, it rises three hundred and fifteen meters, and in nineteen ninety it's the tallest building in Asia."
+  },
+  {
+   "i": 18,
+   "t0": 71.907,
+   "t1": 75.646,
+   "text": "And that, my friend, is how you design the Bank of China Tower in Hong Kong."
+  },
+  {
+   "i": 19,
+   "t0": 75.766,
+   "t1": 77.524,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

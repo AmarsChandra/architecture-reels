@@ -1,0 +1,70 @@
+{
+ "building": "El Castillo (Temple of Kukulcan), Chichen Itza",
+ "city": "Chichen Itza, Yucatan, Mexico",
+ "architect": "Maya builders of Chichen Itza (unknown)",
+ "year": "final stage about 900-1000 AD",
+ "facts": [
+  {
+   "claim": "Problem: a tall pile of loose stone can't be climbed or kept stable. Solution: a stepped pyramid of nine square terraces (platforms) stacked one on top of another, each smaller than the one below",
+   "source": "https://www.wikipedia.org/wiki/El_Castillo,_Chichen_Itza"
+  },
+  {
+   "claim": "Nine levels/terraces, split by the stairways into 18 terrace sections, often linked to the 18 months of the Haab calendar",
+   "source": "https://www.lonelyplanet.com/points-of-interest/el-castillo/501668"
+  },
+  {
+   "claim": "Four stairways, one on each side, each with about 91 steps",
+   "source": "https://annex.exploratorium.edu/ancientobs/chichen/HTML/castillo.html"
+  },
+  {
+   "claim": "4 x 91 = 364 steps",
+   "derived": true,
+   "source": "https://www.livescience.com/23262-chichen-itza.html"
+  },
+  {
+   "claim": "Counting the top platform as a final step gives 365, the number of days in the solar (Haab) year",
+   "source": "https://multiverse.ssl.berkeley.edu/Calendar-in-the-Sky/Articles/the-descent-of-kukulkan"
+  },
+  {
+   "claim": "Height about 24 m without the temple, about 30 m including the temple on top; base about 55.3 m square",
+   "source": "https://www.wikipedia.org/wiki/El_Castillo,_Chichen_Itza"
+  },
+  {
+   "claim": "The pyramid is dedicated to Kukulcan, the feathered serpent deity; a small temple stands on the top platform",
+   "source": "https://www.wikipedia.org/wiki/El_Castillo,_Chichen_Itza"
+  },
+  {
+   "claim": "Equinox effect: at the spring and autumn equinoxes the late-afternoon sun strikes the stepped corner of the terraces and casts interlocking triangles of light and shadow on the balustrade of the north stairway, which descend and join a carved stone serpent head at the base",
+   "source": "https://earthobservatory.nasa.gov/images/5349/chichen-itza"
+  },
+  {
+   "claim": "The light pattern is usually counted as seven triangles; the effect is visible for about a week around each equinox (whether it was intended is debated)",
+   "source": "https://annex.exploratorium.edu/ancientobs/chichen/HTML/castillo.html"
+  },
+  {
+   "claim": "A handclap at the base of the stairway returns a chirped echo that resembles a bird call (often compared to the quetzal); first described by acoustician David Lubman in 1998 and analysed by Nico Declercq et al. (JASA 2004), who treat the steps as a diffraction grating for sound",
+   "source": "https://www.nature.com/news/2004/041213/full/news041213-5.html"
+  },
+  {
+   "claim": "Nested construction: the visible pyramid was built over an earlier, intact pyramid; a tunnel dug in 1931 reached the inner pyramid and its temple was reached in 1935; inside were a Chac Mool and a red jaguar throne",
+   "source": "https://isprs-archives.copernicus.org/articles/XLVIII-M-9-2025/1303/2025/isprs-archives-XLVIII-M-9-2025-1303-2025.pdf"
+  },
+  {
+   "claim": "Northern Yucatan is a limestone plain with no rivers or streams; rain sinks through the porous limestone into underground rivers, reached through sinkholes called cenotes",
+   "source": "https://www.wikipedia.org/wiki/Cenote"
+  },
+  {
+   "claim": "The Sacred Cenote is linked to the main plaza around El Castillo by a raised stone causeway (sacbe) about 300 m long",
+   "source": "https://www.wikipedia.org/wiki/Sacbe"
+  },
+  {
+   "claim": "A 2015 resistivity survey found a water-filled cavity (cenote) about 20 m deep beneath El Castillo",
+   "source": "https://www.cbsnews.com/news/experts-say-original-pyramid-found-at-mayan-ruins-in-mexico"
+  },
+  {
+   "claim": "Chichen Itza became a UNESCO World Heritage Site in 1988 and was voted one of the New Seven Wonders in 2007",
+   "source": "https://www.history.com/topics/ancient-history/chichen-itza"
+  }
+ ],
+ "sourcing_notes": "Step counts vary slightly by source (eroded south side; one page says 99). Triangle count (seven) and intent of the equinox and echo effects are debated; script avoids claiming intent. Sacred Cenote diameter not reliable; not used."
+}

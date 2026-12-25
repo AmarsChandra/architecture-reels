@@ -1,0 +1,94 @@
+{
+ "slug": "chichen-itza",
+ "title": "How El Castillo at Chichen Itza was designed",
+ "sentences": [
+  {
+   "text": "You're building a Maya city in the jungle, and it needs a pyramid that doubles as a calendar.",
+   "visual": "fast low fly over the busy market plaza toward the empty centre, jungle all round, crowd and porters moving"
+  },
+  {
+   "text": "So you start simple, and pile up one giant smooth heap of stone.",
+   "visual": "workers tip baskets, a smooth stone mound swells up in the plaza"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push on the mound, stones start rolling"
+  },
+  {
+   "text": "Loose rubble slides, and nobody can climb it.",
+   "visual": "stones tumble down the mound, a climber slides back down, bubble"
+  },
+  {
+   "text": "So you stack it into nine square terraces, each one smaller than the one below.",
+   "visual": "mound vanishes, nine terraces stack up one by one, counter 1..9"
+  },
+  {
+   "text": "Then you add four stairways, one on every side, each with ninety one steps.",
+   "visual": "four stairways grow up the faces, steps tick in, 91 label"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "fast push up the north stair"
+  },
+  {
+   "text": "Four times ninety one is three hundred sixty four, plus the top platform makes three hundred sixty five, one per day.",
+   "visual": "counter runs up the stairs 0 -> 364, top platform glows, 365 label"
+  },
+  {
+   "text": "Up there sits a small temple to Kukulcan, the feathered serpent.",
+   "visual": "temple drops onto the top platform, close orbit"
+  },
+  {
+   "text": "Trouble is, the ground here is porous limestone, with not a single river.",
+   "visual": "rain falls on the plaza, cut-away shows water sinking into the ground, people with empty jars"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "quick move down to a hole in the ground"
+  },
+  {
+   "text": "So you use giant sinkholes called cenotes, linked by a stone road three hundred metres long.",
+   "visual": "cenote pool, walkers with jars stream along the white causeway, 300 m label"
+  },
+  {
+   "text": "But there's already an older pyramid sitting in the way.",
+   "visual": "smaller old pyramid in the plaza, crowds"
+  },
+  {
+   "text": "So you don't knock it down, you build right over it, like a nesting doll.",
+   "visual": "outer pyramid closes around the inner one, x-ray"
+  },
+  {
+   "text": "Archaeologists only found it in nineteen thirty one, by digging a tunnel.",
+   "visual": "x-ray cut-away, tunnel bores in with an explorer and lamp, inner temple revealed, 1931 label"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "low fast move to the base of the north stair"
+  },
+  {
+   "text": "Clap in front of the stairs, and the steps bounce back an echo that chirps like a bird.",
+   "visual": "tourist claps, sound rings ripple up the steps and come back, CHIRP bubble"
+  },
+  {
+   "text": "Gus the pigeon hears the chirp, and spends the whole afternoon flirting with a staircase.",
+   "visual": "Gus lands, bows and puffs at the stairs, hearts, bubble"
+  },
+  {
+   "text": "For the grand finale, at each equinox, the setting sun catches the corners of the terraces.",
+   "visual": "sun drops low, golden light, shadow edge sweeps the north stair"
+  },
+  {
+   "text": "Triangles of light slither down the north stairway, and join a carved serpent head at the bottom.",
+   "visual": "lit triangles appear top to bottom along the balustrade, serpent head glows, crowd watching"
+  },
+  {
+   "text": "And that, my friend, is how you design El Castillo in Chichen Itza.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on top of the temple, still looking for his chirping date"
+  }
+ ]
+}

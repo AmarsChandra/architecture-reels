@@ -435,18 +435,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(17) && t < T0(18)) {
       gOn = true;
       if (t < tOpen + 0.35) { gus.position.set(3, 97 + 11 * openK(7), zG); gus.rotation.set(0, Math.PI / 2 + 0.6, 0); gus.userData.flap(t, false); gus.position.y += Math.sin(t * 3) * 0.05; }
-      else { const u = t - tOpen - 0.35; const d = Math.min(SL, 22 * u + 18 * u * u); gus.position.set(4 + d * Math.cos(SA), 87.6 - d * Math.sin(SA) + Math.abs(Math.sin(u * 7)) * 1.2, zG + Math.sin(u * 5) * 0.8); gus.rotation.set(u * 9, 0, u * 6); gus.userData.flap(t, true); }
+      else { const u = t - tOpen - 0.35; const d = Math.min(SL, 10 * u + 6 * u * u); gus.position.set(4 + d * Math.cos(SA), 87.6 - d * Math.sin(SA) + Math.abs(Math.sin(u * 7)) * 1.2, zG + Math.sin(u * 5) * 0.8); gus.rotation.set(u * 9, 0, u * 6); gus.userData.flap(t, true); }
     } else if (t >= T0(19) + 1.2) {
       gOn = true; const k = prog(t, T0(19) + 1.2, 1.8, ease.out);
       gus.position.set(lerp(40, 8.4, k), H + 0.3 + lerp(26, 0, k), lerp(-36, 0, k)); gus.rotation.set(0, Math.PI * 0.9 + Math.sin(t * 2) * 0.15 * (k > 0.98), 0); gus.userData.flap(t, k < 0.98);
     }
     gus.visible = gOn;
     vis(bubZ, t, T0(17) + 0.3, tOpen); if (bubZ.visible) pop(bubZ, t, T0(17) + 0.3);
-    vis(bubAh, t, tOpen + 0.4, T0(18)); if (bubAh.visible) { bubAh.position.set(gus.position.x - 0.5, gus.position.y + 2.6, gus.position.z + 0.6); pop(bubAh, t, tOpen + 0.4); }
+    vis(bubAh, t, tOpen + 0.4, T0(18)); if (bubAh.visible) { bubAh.position.set(gus.position.x - 0.5, gus.position.y + 3.4, gus.position.z + 0.6); pop(bubAh, t, tOpen + 0.4); }
 
     // labels
     const lk = lookAt(t);
-    lblCh.position.set(lk.x, lk.y + 62, lk.z); lblWk.position.set(lk.x, lk.y + 14, lk.z); lblEf.position.set(lk.x, lk.y + 36, lk.z);
+    lblCh.position.set(lk.x, lk.y + 62, lk.z); lblWk.position.set(lk.x, lk.y + 24, lk.z); lblEf.position.set(lk.x, lk.y + 48, lk.z);
+    if (t >= T0(18)) { lblQ.position.set(lk.x, lk.y + 30, lk.z); lblIg.position.set(lk.x, lk.y - 24, lk.z); }
     showLbl(lblBR, t, wBR, T0(1)); showLbl(lblPY, t, wPY, T0(1));
     showLbl(lblCh, t, w2, T0(5));
     showLbl(lbl50, t, w50, T0(6));
@@ -486,7 +487,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(14), from: { pos: [150, 32, -78], look: [86, 14, -30] }, to: { pos: [150, 42, 62], look: [86, 16, 28] }, push: 0.06 })                 // S14 turbines
     .add({ t0: T0(15), from: { pos: [PX + 30, PY + 2.5, PZ + 9], look: [PX + 8, PY - 0.3, PZ] }, to: { pos: [PX + 24, PY + 1.2, PZ + 8], look: [PX + 12, PY - 0.3, PZ] }, push: 0.05, drift: 0.15 }) // S15 bus
     .add({ t0: T0(16), from: { pos: [118, 50, -166], look: [165, GT + 2, -192] }, to: { pos: [225, 74, -150], look: [300, GT + 6, -290] }, push: 0.05 })          // S16 Eiffel field
-    .add({ t0: T0(17), from: { pos: [13, 101.5, zg + 8], look: [3, 97.6, zg] }, to: { pos: [34, 98, zg + 13], look: [22, 87, zg] }, ease: ease.inOut, push: 0.03, drift: 0.1 }) // S17 Gus nap
+    .add({ t0: T0(17), from: { pos: [14, 104, zg + 5], look: [3, 97.4, zg] }, to: { pos: [27, 103, zg + 5.5], look: [16, 89.5, zg] }, push: 0.03, drift: 0.1 }) // S17 Gus nap
     .add({ t0: T0(18), from: { pos: [100, 100, -64], look: [40, 74, -130] }, to: { pos: [205, 88, -45], look: [185, 40, -130] } })                           // S18 spillway
     .add({ t0: T0(19), from: { pos: [330, 80, 150], look: [36, 70, 0] }, to: { pos: [22, H + 5, 13], look: [8.4, H + 1.4, 0] }, ease: ease.inOut, push: 0, drift: 0.3 }); // S19-S20 hero + Gus
   dir.punch([0.4, T0(2), wBR, w2, w90, w50, w58, tBlast, w196, wThird, w8, T0(11), T0(13), w20, w700, wBus, w40k, w380, tOpen, w14, w62, w40x, T0(19) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));

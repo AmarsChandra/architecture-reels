@@ -1,6 +1,6 @@
 # All videos
 
-216 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+218 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -97,6 +97,7 @@
 | [ICEHOTEL](videos/icehotel.mp4) | Jukkasjärvi, Swedish Lapland, Sweden | 1989 | 71 s | [source](buildings/icehotel/) |
 | [Inntel Hotel Amsterdam-Zaandam](videos/inntel-hotel-zaandam.mp4) | Zaandam, Netherlands | 2010 | 69 s | [source](buildings/inntel-hotel-zaandam/) |
 | [The Interlace](videos/the-interlace.mp4) | Singapore | 2013 | 78 s | [source](buildings/the-interlace/) |
+| [Itaipu Dam](videos/itaipu-dam.mp4) | Foz do Iguaçu (Brazil) / Hernandarias (Paraguay), on the Paraná River | 1984 | 80 s | [source](buildings/itaipu-dam/) |
 | [Jean-Marie Tjibaou Cultural Centre](videos/tjibaou-cultural-centre.mp4) | Nouméa, New Caledonia | 1998 | 79 s | [source](buildings/tjibaou-cultural-centre/) |
 | [Jeddah Tower (formerly Kingdom Tower)](videos/jeddah-tower.mp4) | Jeddah | under construction; completion targeted for 2028 | 80 s | [source](buildings/jeddah-tower/) |
 | [Jewel Changi Airport](videos/jewel-changi-airport.mp4) | Singapore | 2019 | 71 s | [source](buildings/jewel-changi-airport/) |
@@ -145,6 +146,7 @@
 | [One Vanderbilt](videos/one-vanderbilt.mp4) | New York | 2020 | 76 s | [source](buildings/one-vanderbilt/) |
 | [Oriental Pearl Tower](videos/oriental-pearl-tower.mp4) | Shanghai | 1994 | 73 s | [source](buildings/oriental-pearl-tower/) |
 | [Oslo Opera House](videos/oslo-opera-house.mp4) | Oslo, Norway | 2008 | 73 s | [source](buildings/oslo-opera-house/) |
+| [Palace of Versailles (fountains and the Machine de Marly)](videos/versailles.mp4) | Versailles (near Paris) | 1684 | 78 s | [source](buildings/versailles/) |
 | [Palace of Westminster](videos/palace-of-westminster.mp4) | London, United Kingdom | 1859 | 73 s | [source](buildings/palace-of-westminster/) |
 | [Palais Bulles (Bubble Palace)](videos/bubble-palace.mp4) | Théoule-sur-Mer, near Cannes, France | 1989 | 71 s | [source](buildings/bubble-palace/) |
 | [Palais Garnier (Paris Opera House)](videos/palais-garnier.mp4) | Paris | 1875 | 80 s | [source](buildings/palais-garnier/) |

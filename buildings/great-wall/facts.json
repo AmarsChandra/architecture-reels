@@ -1,0 +1,21 @@
+{
+ "building": "Great Wall of China (Ming wall at Badaling)",
+ "city": "Beijing (Yanqing District)",
+ "architect": "Ming dynasty builders (Badaling section built 1505, Hongzhi reign; restored under Jiajing and Wanli)",
+ "year": 1505,
+ "facts": [
+  {"claim": "Badaling section built in 1505 (18th year of Hongzhi, Ming dynasty), on Jundu Mountain in Yanqing District, Beijing, guarding the Juyongguan Pass", "source": "https://en.wikipedia.org/wiki/Badaling"},
+  {"claim": "2012 State Administration of Cultural Heritage survey: all Great Wall sections from all dynasties total 21,196 km (more than twenty one thousand kilometres; 21000 rounded down)", "source": "https://www.livescience.com/20840-great-wall-china-long-thought.html"},
+  {"claim": "Ming-era wall alone measured at about 8,850 km in an earlier survey", "source": "https://www.livescience.com/20840-great-wall-china-long-thought.html"},
+  {"claim": "Early (Han-era) desert wall in Gansu and Xinjiang built from local materials: rammed earth (gravel-mixed) layered with fascines of common reed and wood/twig bundles; reeds harvested 132-116 BCE", "source": "https://www.nature.com/articles/s41598-022-27071-4"},
+  {"claim": "Rammed earth: damp earth pounded in layers inside wooden formwork", "source": "https://en.wikipedia.org/wiki/Rammed_earth"},
+  {"claim": "Most Ming sections run along mountain ridges because the sheer ridge adds defensive value; walls on dangerous mountain tops were made low and simple, walls on plains and passes high", "source": "https://www.globalsecurity.org/military/world/china/great-wall-ming.htm"},
+  {"claim": "Ming wall uses kiln-fired bricks and stone; bricks heavily used in the Ming era", "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China"},
+  {"claim": "Badaling: top width about 4.5-5.8 m, base 6.5-7.5 m, height 6-9 m; wide enough for five horses or ten (10) soldiers side by side", "source": "https://www.travelchinaguide.com/china_great_wall/scene/beijing/badaling-facts.htm"},
+  {"claim": "Ming Great Wall bricks were inscribed with production place, kiln and responsible officials/makers so faulty bricks could be traced (e.g. Simatai bricks 'Made in Ningxia, fifth year of Wanli')", "source": "https://artsandculture.google.com/story/XQWhK0k_ZKq6Ug"},
+  {"claim": "Sticky rice-lime mortar: amylopectin from sticky rice controls calcium carbonate crystal growth giving a compact structure, better mechanical strength and stability; mortar stronger and more water resistant; used on city walls and the Great Wall", "source": "https://pubs.acs.org/doi/10.1021/ar9001944 ; https://www.nationalgeographic.com/history/article/100608-sticky-rice-mortar-china-science"},
+  {"claim": "Drainage: walkway paving sloped so water runs to drainage holes/troughs and out through spouts projecting from the wall", "source": "https://artsandculture.google.com/story/HwUhhf2W1RxBlQ"},
+  {"claim": "Beacon/watch towers within sight of each other; smoke by day (burning wolf dung, 'lang yan' = wolf smoke) and fire by night to pass warnings along the line", "source": "https://www.travelchinaguide.com/china_great_wall/construction/tower/"},
+  {"claim": "Great Wall generally not visible to the unaided eye from low Earth orbit; China's first astronaut Yang Liwei (2003) said he did not see it", "source": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf ; https://www.aljazeera.com/news/2003/10/17/chinas-spaceman-shatters-a-myth"}
+ ]
+}

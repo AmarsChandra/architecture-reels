@@ -58,7 +58,7 @@ export function buildPalace(parent, kit, blocks) {
 }
 
 // ---------- water jets ----------
-const jetGeo = new THREE.CylinderGeometry(0.12, 0.3, 1, 8); jetGeo.translate(0, 0.5, 0);
+const jetGeo = new THREE.CylinderGeometry(0.22, 0.42, 1, 8); jetGeo.translate(0, 0.5, 0);
 const capGeo = new THREE.IcosahedronGeometry(1, 0);
 export const jetMat = new THREE.MeshStandardMaterial({ color: 0xeef9ff, emissive: 0x9fd6ee, emissiveIntensity: 0.35, roughness: 0.2, transparent: true, opacity: 0.85 });
 export function makeJet(parent, [x, y, z], h = 6, r = 1) {

@@ -72,8 +72,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.box(poolG, [32, 0.9, 1.2], 0xeadfc6, [cx, 0, cz - 8]); kit.box(poolG, [32, 0.9, 1.2], 0xeadfc6, [cx, 0, cz + 8]);
     kit.box(poolG, [1.2, 0.9, 17], 0xeadfc6, [cx - 16, 0, cz]); kit.box(poolG, [1.2, 0.9, 17], 0xeadfc6, [cx + 16, 0, cz]);
     const w = kit.plane(poolG, [31, 15], P.water, [cx, 0.6, cz]); w.material = kit.mat(0x6fb3d2, { roughness: 0.25, metalness: 0.1 });
-    for (let k = -3; k <= 3; k++) for (const dz of [-8, 8]) { kit.box(poolG, [0.8, 1.4, 0.8], 0x4a4436, [cx + k * 4.4, 0.9, cz + dz]); kit.box(poolG, [0.5, 0.5, 0.5], 0x4a4436, [cx + k * 4.4, 2.3, cz + dz]); }
-    pools.push(addF('pool', 26, [-8, 0, 8].map(dx => makeJet(poolG, [cx + dx, 0.6, cz], dx === 0 ? 7 : 5, 1))));
+    for (let k = -3; k <= 3; k += 2) for (const dz of [-8]) { kit.box(poolG, [0.8, 1.4, 0.8], 0x4a4436, [cx + k * 4.4, 0.9, cz + dz]); kit.box(poolG, [0.5, 0.5, 0.5], 0x4a4436, [cx + k * 4.4, 2.3, cz + dz]); }
+    pools.push(addF('pool', 26, [-8, 0, 8].map(dx => makeJet(poolG, [cx + dx, 0.6, cz], dx === 0 ? 12 : 9, 1.6))));
   }
   // Latona fountain (tiered)
   const latG = gg(80);
@@ -82,8 +82,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const latTop = 5.6;
   kit.box(latG, [1.6, 2.0, 1.6], 0xf4f1ea, [0, latTop, 80]); const latHead = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), whiteM); latHead.position.set(0, latTop + 2.5, 80); latG.add(latHead);
   const latJets = [];
-  for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; latJets.push(makeJet(latG, [Math.cos(a) * 11.5, 0.9, 80 + Math.sin(a) * 11.5], 4.5, 0.7)); }
-  for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + 0.2; latJets.push(makeJet(latG, [Math.cos(a) * 7.2, 2.2, 80 + Math.sin(a) * 7.2], 3.5, 0.6)); kit.box(latG, [0.9, 0.7, 0.9], 0xd9b04c, [Math.cos(a) * 8.1, 2.2, 80 + Math.sin(a) * 8.1], { metalness: 0.5, roughness: 0.35 }); }
+  for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; latJets.push(makeJet(latG, [Math.cos(a) * 11.5, 0.9, 80 + Math.sin(a) * 11.5], 6.5, 1.1)); }
+  for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + 0.2; latJets.push(makeJet(latG, [Math.cos(a) * 7.2, 2.2, 80 + Math.sin(a) * 7.2], 5, 1.0)); kit.box(latG, [0.9, 0.7, 0.9], 0xd9b04c, [Math.cos(a) * 8.1, 2.2, 80 + Math.sin(a) * 8.1], { metalness: 0.5, roughness: 0.35 }); }
   addF('latona', 80, latJets);
   // parterres with hedge embroidery
   const partG = gg(70);
@@ -124,8 +124,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.box(c, [4.4, 2.2, 3.2], 0xe0b445, [0, 0, -0.5], { metalness: 0.5, roughness: 0.35 });
     kit.box(c, [1, 2.6, 1], 0xe0b445, [0, 2.2, -0.5], { metalness: 0.5, roughness: 0.35 });
   }
-  const apoJets = [makeJet(apoG, [0, 0.9, 211], 16, 1.5)];
-  for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; apoJets.push(makeJet(apoG, [Math.cos(a) * 20, 0.9, 215 + Math.sin(a) * 13], 6, 0.8)); }
+  const apoJets = [makeJet(apoG, [0, 0.9, 211], 26, 2.6)];
+  for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; apoJets.push(makeJet(apoG, [Math.cos(a) * 20, 0.9, 215 + Math.sin(a) * 13], 10, 1.4)); }
   addF('apollo', 215, apoJets);
   const canalG = gg(260);
   kit.box(canalG, [64, 0.6, 700], 0xeadfc6, [0, -0.5, 600]);
@@ -145,9 +145,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     basin(allee, kit, [x, 0, z], 1.4, { rim: 0xeadfc6 });
     const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 1.4, 8), bronzeM); ped.position.set(x, 1.3, z); ped.castShadow = true; allee.add(ped);
     const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.4, 0.4, 12), goldM); bowl.position.set(x, 2.1, z); allee.add(bowl);
-    const j = makeJet(allee, [x, 2.2, z], 2.6, 0.55); j.z = z; j.x = x; alJets.push(j);
+    const j = makeJet(allee, [x, 2.2, z], 3.2, 0.8); j.z = z; j.x = x; alJets.push(j);
   }
-  for (const sx of [-1, 1]) for (let z = 24; z <= 104; z += 5.5) kit.box(allee, [1.2, 2.6, 4.2], 0x3f7a3a, [AX + sx * 7.5, 0, z]);
+  for (const sx of [-1, 1]) for (let z = 24; z <= 104; z += 5.5) kit.box(allee, [1.2, 1.4, 4.2], 0x3f7a3a, [AX + sx * 8.5, 0, z]);
   allJets.push(...alJets);
 
   // ---- extra jets (the king keeps adding fountains) ----
@@ -161,10 +161,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     spots.filter(([x, z]) => !(x < -60 && x > -110 && z < 110)).forEach(([x, z]) => {
       const X = x + (r() - 0.5) * 4, Z = z + (r() - 0.5) * 4;
       const d = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 0.5, 12), stoneM); d.position.set(X, 0.25, Z); extraG.add(d);
-      const j = makeJet(extraG, [X, 0.5, Z], 3 + r() * 4, 0.6); j.disc = d; j.rank = r(); extraJets.push(j);
+      const j = makeJet(extraG, [X, 0.5, Z], 6 + r() * 5, 1.4); j.disc = d; j.rank = r(); extraJets.push(j);
     });
   }
   allJets.push(...extraJets);
+  const lbl1600 = liveLabel(scene, [0, 62, 95], 14, { maxChars: 10 }); lbl1600.visible = false;
 
   // ---- people: king, courtiers, fountain keepers ----
   const king = figure(scene, kit, [-4, 0, 14], { coat: 0x2b3f93, wig: 0x3b2516, scale: 1.25, hat: true, gold: true });
@@ -172,12 +173,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const courtiers = [];
   { const r = rng(33);
     for (let n = 0; n < 34; n++) { const p = figure(scene, kit, [0, 0, 0], { coat: coats[n % coats.length], wig: [0x5a3d26, 0xe8e0cc, 0x2a1d12][n % 3] });
-      courtiers.push({ p, x0: -40 + r() * 80, z0: 8 + r() * 22, v: (r() - 0.5) * 2.4, ph: r() * 6 }); } }
+      courtiers.push({ p, x0: -40 + r() * 80, z0: 3 + r() * 7, v: (r() - 0.5) * 2.4, ph: r() * 6 }); } }
   const followers = [];
   for (let n = 0; n < 6; n++) followers.push(figure(scene, kit, [0, 0, 0], { coat: coats[(n + 2) % coats.length], wig: 0xe8e0cc }));
   const keepers = [], whistles = [];
   for (const z of [32, 46, 62, 78, 94]) { const k = figure(scene, kit, [AX - 5.4, 0, z], { coat: 0x4c6b4a, wig: 0x6b4a32, hat: true }); keepers.push(k);
     const w = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 6), goldM); w.rotation.z = Math.PI / 2; w.position.set(0.32, 1.62, 0); k.add(w); whistles.push(w); }
+  const sadC = figure(scene, kit, [35, 0, 22], { coat: 0xb5523b, wig: 0xe8e0cc }); sadC.rotation.y = -2.2;
   const kingBubble = kit.bubble(scene, 'Fountains!', [0, 0, 0], 1.6);
   const dryBubble = kit.bubble(scene, 'Dry?!', [0, 0, 0], 1.6);
   const tweets = keepers.map(k => kit.bubble(scene, 'TWEET!', [k.position.x, 2.6, k.position.z], 1.3));
@@ -193,8 +195,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pondRim = new THREE.Mesh(new THREE.CylinderGeometry(46, 46, 0.15, 40), M(0x8b7a5c)); pondRim.scale.set(1, 1, 0.7); pondRim.position.set(-420, 0.02, 40); RZ.add(pondRim);
   const ditches = [];
   for (let k = 0; k < 6; k++) {
-    const a = Math.PI * (0.65 + k * 0.17), len = 170;
-    const m = new THREE.Mesh(new THREE.BoxGeometry(1, 0.3, 4).translate(0.5, 0, 0), M(0x5aa6cc, { emissive: 0x2a6a8a, emissiveIntensity: 0.4 }));
+    const a = Math.PI * (1.05 + k * 0.14), len = 130;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(1, 0.4, 6).translate(0.5, 0, 0), M(0x5aa6cc, { emissive: 0x2a6a8a, emissiveIntensity: 0.4 }));
     const sx = -420 + Math.cos(a) * 44, sz = 40 - Math.sin(a) * 30;
     m.position.set(sx + Math.cos(a) * len, 0.2, sz - Math.sin(a) * len);
     m.rotation.y = Math.atan2(-(sz - m.position.z), sx - m.position.x);       // local +x points to the pond
@@ -209,11 +211,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.rod(RZ, [-336, 1, -40], [-400, 1, 18], 0.6, 0x3e4247);
   const horse = new THREE.Group(); pumpH.add(horse); kit.box(horse, [2.4, 1.2, 0.8], 0x6b4a32, [0, 1.1, 0]); kit.box(horse, [0.6, 1.0, 0.6], 0x6b4a32, [1.4, 1.8, 0]);
   for (const [dx, dz] of [[0.9, 0.25], [-0.9, 0.25], [0.9, -0.25], [-0.9, -0.25]]) kit.box(horse, [0.2, 1.1, 0.2], 0x5a3a22, [dx, 0, dz]);
-  const cloud = new THREE.Group(); cloud.position.set(-420, 55, 30); RZ.add(cloud);
+  const cloud = new THREE.Group(); cloud.position.set(-440, 80, 0); RZ.add(cloud);
   { const r = rng(3); for (let k = 0; k < 14; k++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(8 + r() * 6, 1), M(0x9aa3ad)); m.position.set((r() - 0.5) * 70, (r() - 0.5) * 8, (r() - 0.5) * 40); cloud.add(m); } }
   const rainN = 260, rain = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 3, 0.15), M(0xbfd8ea), rainN); RZ.add(rain);
   const rainSeed = Array.from({ length: rainN }, (_, i) => { const r = rng(100 + i); return [(r() - 0.5) * 80, r(), (r() - 0.5) * 50]; });
-  const lblRes = kit.label(scene, 'RESERVOIR', [RX, 20, RZz], 6); lblRes.visible = false;
+  const lblRes = kit.label(scene, 'RESERVOIR', [RX, 30, RZz], 11); lblRes.visible = false;
 
   // ======================= MARLY (the Seine, 14 wheels, pumps up the hill, aqueduct) =======================
   const MX = 1500, mar = new THREE.Group(); mar.position.set(MX, 0, 0); scene.add(mar);
@@ -291,13 +293,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const aqFlow = [];
   for (let k = 0; k < 30; k++) aqFlow.push(kit.box(mar, [2.5, 0.3, 1.2], 0xe8f4fa, [0, TOPY + AQH + 0.4, AQZ]));
-  const DX = -175;
-  const dim = kit.rod(mar, [DX, -1.5, 60], [DX, TOPY + AQH, 60], 0.6, 0xff6b3d, { emissive: 0xff6b3d, emissiveIntensity: 0.4 });
-  const dimTop = kit.box(mar, [10, 0.8, 0.8], 0xff6b3d, [DX, TOPY + AQH, 60], { center: true }), dimBot = kit.box(mar, [10, 0.8, 0.8], 0xff6b3d, [DX, -1.5, 60], { center: true });
-  const dimTopLine = kit.rod(mar, [DX, TOPY + AQH, 60], [-40, TOPY + AQH, AQZ], 0.25, 0xff6b3d);
-  const lbl162 = kit.label(mar, '162 m', [DX - 4, 100, 60], 16); lbl162.visible = false;
+  const DX = -135;
+  const dim = kit.rod(mar, [DX, -1.5, 30], [DX, TOPY + AQH, 30], 0.6, 0xff6b3d, { emissive: 0xff6b3d, emissiveIntensity: 0.4 });
+  const dimTop = kit.box(mar, [10, 0.8, 0.8], 0xff6b3d, [DX, TOPY + AQH, 30], { center: true }), dimBot = kit.box(mar, [10, 0.8, 0.8], 0xff6b3d, [DX, -1.5, 30], { center: true });
+  const dimTopLine = kit.rod(mar, [DX, TOPY + AQH, 30], [-40, TOPY + AQH, AQZ], 0.25, 0xff6b3d);
+  const lbl162 = kit.label(mar, '162 m', [DX - 18, 95, 30], 22); lbl162.visible = false;
   const lblWheels = liveLabel(mar, [0, 24, WZ], 6, { maxChars: 9 }); lblWheels.visible = false;
-  const lblPumps = kit.label(mar, '≈ 250 PUMPS', [0, yS(-90) + 16, -90], 9); lblPumps.visible = false;
+  const lblPumps = kit.label(mar, '≈ 250 PUMPS', [0, yS(-150) + 14, -150], 10); lblPumps.visible = false;
   const lblArches = liveLabel(mar, [0, TOPY + AQH + 10, AQZ], 9, { maxChars: 10 }); lblArches.visible = false;
   const clank = kit.bubble(mar, 'CLANK!', [-10, 13, WZ + 4], 2.4), squeak = kit.bubble(mar, 'SQUEAK!', [12, 17, WZ + 4], 2.4), roar = kit.bubble(mar, 'BANG!', [-24, 17, WZ + 4], 2.2);
   [clank, squeak, roar].forEach(b => (b.visible = false));
@@ -309,11 +311,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let x = -HL / 2; x < HL / 2; x += 1.5) for (let z = -HW / 2; z < HW / 2; z += 1.5) ((Math.round(x / 1.5) + Math.round(z / 1.5)) % 2 ? floor : floor2).push({ p: [x + 0.75, 0.05, z + 0.75], s: [1.48, 0.1, 1.48] });
   instBoxes(hall, M(0xa8743f), floor, false); instBoxes(hall, M(0x8a5a2e), floor2, false);
   const wallM = M(0xf0e2c4), marbleM = M(0x9b4a3c, { roughness: 0.4 }), giltM = M(0xe0b445, { metalness: 0.6, roughness: 0.3, emissive: 0x6a4a10, emissiveIntensity: 0.3 });
-  const vault = new THREE.Mesh(new THREE.CylinderGeometry(HW / 2, HW / 2, HL, 24, 1, true, Math.PI / 2, Math.PI), M(0xe8c87a, { emissive: 0x6a5020, emissiveIntensity: 0.35 }));
-  vault.material.side = THREE.DoubleSide; vault.rotation.z = Math.PI / 2; vault.position.y = HH - 2; hall.add(vault);
+  kit.box(hall, [HL, 0.4, HW + 1], 0, [0, HH - 1.2, 0], { material: M(0xe8c87a, { emissive: 0x6a5020, emissiveIntensity: 0.45 }) });
+  for (let k = 0; k < 9; k++) kit.box(hall, [5, 0.2, 6], 0, [-HL / 2 + (k + 0.5) * HL / 9, HH - 1.35, 0], { material: M(0x8fb0d0, { emissive: 0x405870, emissiveIntensity: 0.4 }) });
   for (const sz of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(HL, HH - 2, 0.4), wallM); w.position.set(0, (HH - 2) / 2, sz * (HW / 2 + 0.2)); hall.add(w); kit.box(hall, [HL, 0.8, 1.0], 0xe0b445, [0, HH - 2.8, sz * (HW / 2 - 0.2)], { metalness: 0.6, roughness: 0.3 }); }
   for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.4, HH, HW), wallM); w.position.set(sx * HL / 2, HH / 2, 0); hall.add(w); }
-  const panes = [], paneM = M(0xdbe6ee, { metalness: 0.35, roughness: 0.12, emissive: 0x7f95a8, emissiveIntensity: 0.45 });
+  const panes = [], paneM = M(0xeef6fc, { metalness: 0.2, roughness: 0.1, emissive: 0xa8c4dc, emissiveIntensity: 0.7 });
   const winM = M(0xcfe8f8, { emissive: 0xbfe0f8, emissiveIntensity: 0.9 });
   const archX = k => -HL / 2 + (k + 0.5) * (HL / 17);
   for (let k = 0; k < 17; k++) {
@@ -336,13 +338,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hallPeople = [];
   for (let n = 0; n < 14; n++) hallPeople.push({ p: figure(hall, kit, [0, 0, 0], { coat: coats[n % coats.length], wig: [0x5a3d26, 0xe8e0cc][n % 2] }), x0: -30 + n * 4.7, z: n % 2 ? 2.2 : -1.5, v: (n % 3 ? 1 : -1) * (0.9 + (n % 4) * 0.2) });
   hall.traverse(o => { if (o.isMesh || o.isInstancedMesh) { o.castShadow = false; o.receiveShadow = false; } });
-  const lbl357 = liveLabel(hall, [10, 10.4, -2.5], 1.6, { maxChars: 11 }); lbl357.visible = false;
+  const lbl357 = liveLabel(hall, [0, 9.6, -3.2], 1.5, { maxChars: 11 }); lbl357.visible = false;
 
   // ======================= fountain levels + spray =======================
   const spray = makeSpray(scene, [...pools.flatMap(f => f.jets), ...latJets, ...apoJets, ...alJets], 6);
   const kingZ = t => 20 + Math.max(0, t - T0(13)) * 3.2;
   const gusJet = alJets.find(j => j.x > AX && Math.abs(j.z - 40.5) < 1);
-  const KEEPER_GUS = keepers[1];
+  const KEEPER_GUS = keepers[0];
   const flick = (t, ph) => 0.7 + 0.3 * Math.sin(t * 31 + ph * 7) * Math.sin(t * 13 + ph);
   function mainLevel(z, t, ph) {
     if (t < T0(1)) return 0;
@@ -371,11 +373,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       setJet(j, L, t);
     });
     spray(t);
+    lbl1600.visible = t >= T0(5) + 0.3 && t < T0(6);
+    if (lbl1600.visible) { const n = Math.round(1600 * prog(t, T0(5) + 0.3, 3.6, ease.linear)); lbl1600.userData.set(`${n.toLocaleString('en-US')} JETS`); kit.popScale(lbl1600, 1); }
   });
 
   // ======================= timeline =======================
   const focusSun = (x, z) => { sun.target.position.set(x, 0, z); sun.position.set(x + 120, 200, z + 140); };
-  const gus = kit.pigeon(scene, 1.0); gus.visible = false;
+  const gus = kit.pigeon(scene, 0.8); gus.visible = false;
   const inMarly = t => t >= T0(6) && t < T0(13);
   const tmp = new THREE.Object3D();
   on(t => {
@@ -398,7 +402,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     else { king.visible = t >= T0(18) && t < T0(19); king.position.set(0, 0, 10 + prog(t, T0(18), 4) * 4); king.rotation.y = -Math.PI / 2; king.userData.walk(t, t < T0(18) + 4); }
     followers.forEach((f, n) => { f.visible = t >= T0(13) && t < T0(16); f.position.set(AX + (n % 2 ? 1.3 : -1.3), 0, kingZ(t) - 2.5 - Math.floor(n / 2) * 2); f.rotation.y = -Math.PI / 2; f.userData.walk(t + n, true); });
     kingBubble.position.set(-4, 3.2, 14); vis(kingBubble, t, 0.6, T0(1)); if (kingBubble.visible) pop(kingBubble, t, 0.6);
-    dryBubble.position.set(12, 2.9, 14); vis(dryBubble, t, T0(3) + 0.3, T0(4)); if (dryBubble.visible) pop(dryBubble, t, T0(3) + 0.3);
+    dryBubble.position.set(35, 3.3, 22); sadC.visible = t < T0(4); vis(dryBubble, t, T0(3) + 0.3, T0(4)); if (dryBubble.visible) pop(dryBubble, t, T0(3) + 0.3);
     const kz = kingZ(t);
     keepers.forEach((k, n) => {
       k.visible = t >= T0(13) && t < T0(16); k.rotation.y = k.position.z > kz ? -0.6 : 0.6;
@@ -412,7 +416,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // reservoir zone (S4)
     const s4 = t >= T0(4) - 0.1 && t < T0(5) + 0.2;
     cloud.visible = s4; rain.visible = s4;
-    if (s4) { rainSeed.forEach(([x, ph, z], i) => { const y = 50 - (((t * 1.6 + ph) % 1) * 50); tmp.position.set(-420 + x, y, 30 + z); tmp.updateMatrix(); rain.setMatrixAt(i, tmp.matrix); }); rain.instanceMatrix.needsUpdate = true; }
+    if (s4) { rainSeed.forEach(([x, ph, z], i) => { const y = 72 - (((t * 1.6 + ph) % 1) * 72); tmp.position.set(-430 + x, y, 20 + z); tmp.updateMatrix(); rain.setMatrixAt(i, tmp.matrix); }); rain.instanceMatrix.needsUpdate = true; }
     ditches.forEach((m, k) => { const g = t < T0(4) ? 0 : prog(t, T0(4) + 0.6 + k * 0.15, 1.2, ease.out); m.scale.x = Math.max(0.01, g * m.userData.len); m.visible = g > 0.01; });
     const pf = t < T0(4) ? 0.25 : 0.25 + 0.75 * prog(t, T0(4) + 0.8, 1.6, ease.out); pondW.scale.set(44 * pf, 1, 30 * pf);
     beam.rotation.z = Math.sin(t * 5) * 0.25; horse.position.set(Math.cos(t * 1.5) * 9, 0, Math.sin(t * 1.5) * 9); horse.rotation.y = -t * 1.5;
@@ -439,10 +443,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.growRod(dim, dimOn ? dk : 0); dimTop.visible = dimBot.visible = dimOn && dk > 0.98; kit.growRod(dimTopLine, dimOn && dk > 0.98 ? 1 : 0);
     const a162 = at(/^162/) ?? T0(7) + 1.8;
     vis(lbl162, t, a162 - 0.1, T0(8)); if (lbl162.visible) pop(lbl162, t, a162 - 0.1);
-    lblWheels.visible = t >= T0(9) + 0.15 && t < T0(10);
-    if (lblWheels.visible) { lblWheels.userData.set(`× ${nOn}`); lblWheels.position.set(wx(Math.max(0, nOn - 1)), 24, WZ); kit.popScale(lblWheels, 1 + 0.12 * Math.max(0, 1 - ((t - wheelOn(nOn - 1)) / 0.2))); }
+    lblWheels.visible = t >= T0(9) + 0.6 && t < T0(10);
+    if (lblWheels.visible) { lblWheels.userData.set(`× ${nOn}`); lblWheels.position.set(wx(Math.max(0, nOn - 1)), 20, WZ); kit.popScale(lblWheels, 1 + 0.12 * Math.max(0, 1 - ((t - wheelOn(nOn - 1)) / 0.2))); }
     const a250 = at(/^250/) ?? T0(10) + 0.6;
-    vis(lblPumps, t, a250 - 0.1, a250 + 3.2); if (lblPumps.visible) pop(lblPumps, t, a250 - 0.1);
+    vis(lblPumps, t, a250 - 0.1, a250 + 2.2); if (lblPumps.visible) pop(lblPumps, t, a250 - 0.1);
     lblArches.visible = t >= T0(11) + 0.3 && t < T0(12);
     if (lblArches.visible) { lblArches.userData.set(`${nArch} ARCHES`); lblArches.position.set(AQX0 + Math.max(1, nArch) * span - 20, TOPY + AQH + 14, AQZ); kit.popScale(lblArches, 1); }
     [[clank, 0.3], [squeak, 1.1], [roar, 2.0]].forEach(([b, d]) => { vis(b, t, T0(12) + d, T0(13)); if (b.visible) pop(b, t, T0(12) + d, 0.3); });
@@ -456,61 +460,58 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     chand.forEach((g, k) => { g.rotation.z = Math.sin(t * 1.3 + k) * 0.03; g.rotation.y = t * 0.2; });
     hallPeople.forEach(h => { const x = -32 + (((h.x0 + 32 + h.v * t) % 64) + 64) % 64; h.p.position.set(x, 0, h.z); h.p.rotation.y = h.v > 0 ? 0 : Math.PI; h.p.userData.walk(t + h.x0, true); });
     lbl357.visible = hallOn && t >= T0(17) + 0.2;
-    if (lbl357.visible) { lbl357.userData.set(`${nPane} MIRRORS`); kit.popScale(lbl357, 1); }
+    if (lbl357.visible) { lbl357.userData.set(`${nPane} MIRRORS`); lbl357.position.set(lerp(-34, 16, clamp((t - T0(16)) / (T0(18) - T0(16)))) + 7, 7.4, -3.4); kit.popScale(lbl357, 1); }
 
     // Gus
     let gOn = false;
     if (t >= T0(2) && t < T0(4)) {
       gOn = true; const k = prog(t, T0(2), 1.0, ease.out);
-      gus.position.set(24 + lerp(14, 6, k), lerp(12, 0.9, k), lerp(46, 34.2, k)); gus.rotation.y = Math.PI * 0.75 + (k > 0.98 ? Math.sin(t * 3) * 0.3 : 0); gus.userData.flap(t, k < 0.98); gus.rotation.z = 0;
+      gus.position.set(lerp(40, 30, k), lerp(10, 0.9, k), lerp(44, 34.2, k)); gus.rotation.y = Math.PI * 0.75 + (k > 0.98 ? Math.sin(t * 3) * 0.3 : 0); gus.userData.flap(t, k < 0.98); gus.rotation.z = 0;
     } else if (t >= T0(15) && t < T0(16)) {
       gOn = true; const k = prog(t, T0(15), 1.1, ease.out), J = gusJet.g.position;
-      gus.position.set(J.x + lerp(9, 1.15, k), lerp(9, 2.2, k), J.z + lerp(6, 0.2, k)); gus.rotation.y = Math.PI;
+      gus.position.set(J.x + lerp(9, 0.85, k), lerp(9, 2.3, k), J.z + lerp(6, 0, k)); gus.rotation.y = Math.PI;
       const drink = t > T0(15) + 1.3 && t < T0(15) + 2.6; gus.rotation.z = drink ? -0.35 - 0.1 * Math.sin(t * 12) : 0; gus.userData.flap(t, k < 0.98);
       if (t > T0(15) + 3.0) gus.rotation.y = Math.PI + Math.sin(t * 6) * 0.3;
-    } else if (t >= T0(19) + 1.4) {
-      gOn = true; const k = prog(t, T0(19) + 1.4, 1.6, ease.out);
+    } else if (t >= T0(20) - 0.5) {
+      gOn = true; const k = prog(t, T0(20) - 0.5, 1.2, ease.out);
       gus.position.set(lerp(-14, 0, k), lerp(22, latTop + 3.05, k), 80 + lerp(16, 0, k)); gus.rotation.y = -Math.PI / 2 + 0.4 + Math.sin(t * 2) * 0.2 * (k > 0.98); gus.userData.flap(t, k < 0.98); gus.rotation.z = 0;
     }
     gus.visible = gOn;
-    if (t >= T0(15) && t < T0(16)) { const J = gusJet.g.position; gusQ.position.set(J.x + 1.0, 3.9, J.z + 0.3); }
+    if (t >= T0(15) && t < T0(16)) { const J = gusJet.g.position; gusQ.position.set(J.x + 1.2, 4.3, J.z); }
     vis(gusQ, t, T0(15) + 3.0, T0(16)); if (gusQ.visible) pop(gusQ, t, T0(15) + 3.0);
   });
 
   // titles
-  const title = kit.label(scene, 'VERSAILLES', [0, 56, 10], 15); title.visible = false;
-  const sub = kit.label(scene, 'Fountains fed by the Seine', [0, 45, 10], 5.5); sub.visible = false;
-  const next = kit.bubble(scene, 'Next?', [0.8, latTop + 4.6, 80.3], 1.3); next.visible = false;
+  const title = kit.label(scene, 'VERSAILLES', [0, 92, 30], 30); title.visible = false;
+  const sub = kit.label(scene, 'Fountains fed by the Seine', [0, 68, 30], 14); sub.visible = false;
+  const next = kit.bubble(scene, 'Next?', [0.6, latTop + 4.4, 80.3], 1.1); next.visible = false;
   on(t => {
-    vis(title, t, T0(19) + 0.5, T0(19) + 3.2); if (title.visible) pop(title, t, T0(19) + 0.5);
-    vis(sub, t, T0(19) + 1.0, T0(19) + 3.2); if (sub.visible) pop(sub, t, T0(19) + 1.0);
-    vis(next, t, T0(20) + 0.5, 1e9); if (next.visible) pop(next, t, T0(20) + 0.5);
+    vis(title, t, T0(19) + 0.5, T0(20)); if (title.visible) pop(title, t, T0(19) + 0.5);
+    vis(sub, t, T0(19) + 1.0, T0(20)); if (sub.visible) pop(sub, t, T0(19) + 1.0);
+    vis(next, t, T0(20) + 0.8, 1e9); if (next.visible) pop(next, t, T0(20) + 0.8);
   });
 
   // ======================= camera =======================
   const dir = withFollow(new Director(camera));
   const MM = (x, y, z) => [MX + x, y, z], HH_ = (x, y, z) => [HX + x, y, z];
   const J = gusJet.g.position;
-  dir.add({ t0: 0, from: { pos: [64, 6.5, 36], look: [22, 7, 2] }, to: { pos: [-22, 3.4, 28], look: [-4, 2.6, 13] }, ease: ease.linear, push: 0, drift: 0.2 })
+  dir.add({ t0: 0, from: { pos: [40, 2.4, 24], look: [14, 2.2, 8] }, to: { pos: [-15, 2.0, 21], look: [-4, 1.6, 13] }, ease: ease.linear, push: 0, drift: 0.4 })
     .add({ t0: T0(1), orbit: { center: [0, 0, 110], radius: 230, radius2: 175, height: 115, height2: 72, a0: 0.55, a1: -0.15, lookY: 0 }, push: 0 })
-    .add({ t0: T0(2), from: { pos: [44, 5.5, 54], look: [26, 2, 30] }, to: { pos: [33, 2.6, 43], look: [24, 1.8, 30] }, push: 0, drift: 0.3 })
-    .add({ t0: T0(4), from: { pos: [-500, 48, 140], look: [-390, 6, 10] }, to: { pos: [-330, 26, 70], look: [-270, 5, -50] }, push: 0, drift: 0.2 })
-    .add({ t0: T0(5), orbit: { center: [0, 0, 105], radius: 150, radius2: 118, height: 90, height2: 70, a0: -0.95, a1: -0.25, lookY: 0 }, push: 0 })
-    .add({ t0: T0(6), from: { pos: MM(30, 2.5, 115), look: MM(0, 1, 70) }, to: { pos: MM(-40, 90, 330), look: MM(-40, 55, -120) }, ease: ease.inOut, push: 0, drift: 0.1 })
+    .add({ t0: T0(2), from: { pos: [50, 9, 58], look: [27, 1, 28] }, to: { pos: [34, 4, 41], look: [27, 1, 29] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(4), from: { pos: [-480, 26, 110], look: [-420, 2, 30] }, to: { pos: [-352, 16, 0], look: [-280, 5, -55] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(5), orbit: { center: [0, 0, 90], radius: 120, radius2: 100, height: 115, height2: 90, a0: -0.7, a1: -0.15, lookY: 0 }, push: 0 })
+    .add({ t0: T0(6), from: { pos: MM(30, 2.5, 115), look: MM(0, 1, 70) }, to: { pos: MM(-70, 38, 300), look: MM(-50, 62, -120) }, ease: ease.inOut, push: 0, drift: 0.1 })
     .add({ t0: T0(8), from: { pos: MM(-138, 6, 84), look: MM(-102, 5, 52) }, to: { pos: MM(70, 10, 86), look: MM(92, 6, 52) }, push: 0, drift: 0.05 })
     .add({ t0: T0(10), from: { pos: MM(-30, 12, 30), look: MM(2, yS(-70), -70) }, to: { pos: MM(-34, yS(-160) + 14, -160), look: MM(4, yS(-260), -260) }, push: 0, drift: 0.05 })
     .add({ t0: T0(11), from: { pos: MM(-200, TOPY + 30, -230), look: MM(-110, TOPY + 15, AQZ) }, to: { pos: MM(60, TOPY + 34, -222), look: MM(130, TOPY + 14, AQZ) }, push: 0, drift: 0.05 })
     .add({ t0: T0(12), from: { pos: MM(-22, 3.5, 82), look: MM(-6, 7, 52) }, to: { pos: MM(20, 7, 76), look: MM(8, 9, 52) }, push: 0, drift: 0.1 })
-    .follow(T0(13), (t, u) => {
-      const kz = kingZ(t), kp = V3(AX, 1.6, kz + 5), kp0 = V3(AX - 5.4, 1.6, 32);
-      const k = prog(t, T0(14), 1.0);
-      const look = kp0.clone().lerp(kp, k);
-      return { pos: [lerp(-79.5, -75, k), lerp(2.2, 4.4, k), lerp(37, kz + 15, k)], look: look.toArray() };
-    })
-    .add({ t0: T0(15), from: { pos: [J.x + 9, 3.0, J.z + 7], look: [J.x - 1, 1.6, J.z] }, to: { pos: [J.x + 5, 2.4, J.z + 4.2], look: [J.x - 1.5, 2.2, J.z] }, push: 0, drift: 0.25 })
-    .add({ t0: T0(16), from: { pos: HH_(-33, 3.4, 3), look: HH_(-5, 5, -3) }, to: { pos: HH_(14, 4.2, 2.6), look: HH_(34, 5.6, -3.5) }, push: 0, drift: 0 })
-    .add({ t0: T0(18), from: { pos: [9, 9, 4], look: [-1, 2, 40] }, to: { pos: [4, 24, 34], look: [0, 0, 190] }, push: 0, drift: 0.1 })
-    .add({ t0: T0(19), from: { pos: [-150, 45, 300], look: [0, 22, 40] }, to: { pos: [7, latTop + 5, 92], look: [0, latTop + 3, 80] }, ease: ease.inOut, push: 0, drift: 0.25 });
+    .add({ t0: T0(13), from: { pos: [AX - 6.6, 2.1, 37.5], look: [AX - 5.4, 1.7, 32] }, to: { pos: [AX - 6.9, 2.0, 36], look: [AX - 5.2, 1.7, 31] }, push: 0, drift: 0.2 })
+    .follow(T0(14), (t, u) => { const kz = kingZ(t); return { pos: [AX + 0.4 + Math.sin(u * Math.PI) * 1.6, 3.4 + u * 0.8, kz + 13 - u * 6], look: [AX, 1.4, kz + 1] }; })
+    .add({ t0: T0(15), from: { pos: [J.x + 3.8, 3.9, J.z + 5.4], look: [J.x - 0.6, 2.4, J.z - 2] }, to: { pos: [J.x + 1.7, 2.8, J.z + 3.0], look: [J.x - 0.4, 2.5, J.z - 1.5] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(16), from: { pos: HH_(-34, 3.6, 3.6), look: HH_(-20, 4.6, -5.2) }, to: { pos: HH_(16, 4.0, 3.4), look: HH_(30, 4.8, -5.2) }, push: 0, drift: 0 })
+    .add({ t0: T0(18), from: { pos: [7, 3.6, 4], look: [0, 2.6, 50] }, to: { pos: [4, 8, 56], look: [0, 3, 170] }, push: 0, drift: 0.1 })
+    .add({ t0: T0(19), from: { pos: [-150, 75, 340], look: [0, 22, 30] }, to: { pos: [-70, 55, 250], look: [0, 22, 30] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(20), from: { pos: [5.5, 10.8, 89], look: [0, 8.0, 80] }, to: { pos: [3.5, 10.2, 86.5], look: [0, 8.1, 80] }, push: 0, drift: 0.4 });
   const a162w = at(/^162/), a250w = at(/^250/);
   dir.punch([T0(2), T0(6), T0(13), T0(16), at(/^1,?600/) ?? at(/^1$/), a162w, at(/^14/), a250w, at(/^36/), at(/^357/), T0(15) + 2.5, T0(19) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
@@ -525,7 +526,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // visibility checks for close shots
   scene.updateMatrixWorld(true);
   const occ = []; [palace.group, allee].forEach(g => g.traverse(o => (o.isMesh || o.isInstancedMesh) && occ.push(o)));
-  [[[J.x + 5, 2.4, J.z + 4.2], [J.x, 1.2, J.z], 'S15'], [[33, 2.6, 43], [24, 1.6, 34], 'S2'], [[-22, 3.4, 28], [-4, 2, 14], 'S0']].forEach(([a, b, n]) => { if (!kit.isClear(occ, a, b, 0.5)) console.error('blocked shot', n); });
+  [[[J.x + 2.0, 2.9, J.z + 3.4], [J.x + 0.8, 2.6, J.z], 'S15'], [[33, 2.6, 43], [24, 1.6, 34], 'S2'], [[-22, 3.4, 28], [-4, 2, 14], 'S0']].forEach(([a, b, n]) => { if (!kit.isClear(occ, a, b, 0.5)) console.error('blocked shot', n); });
   console.error(`versailles: ${allJets.length} jets, ${extraJets.length} extra, ${panes.length} panes`);
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
 }

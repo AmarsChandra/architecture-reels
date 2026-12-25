@@ -146,6 +146,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const poolWaterMat = M(0x4f9fc4, { roughness: 0.15, metalness: 0.2 });
   const poolWater = box(myr, [PX1 - PX0, 1, PZ1 - PZ0], poolWaterMat, [MX, 0.2, (PZ0 + PZ1) / 2]); poolWater.visible = false; poolWater.castShadow = false;
   const mirror = new Reflector(new THREE.PlaneGeometry(PX1 - PX0, PZ1 - PZ0), { textureWidth: 640, textureHeight: 640, color: 0x9ab8c4, clipBias: 0.003 });
+  { const ob = mirror.onBeforeRender; const hid = []; mirror.onBeforeRender = function (...a) { scene.traverseVisible(o => { if (o.isSprite) { hid.push(o); o.visible = false; } }); ob.apply(this, a); hid.forEach(o => (o.visible = true)); hid.length = 0; }; }
   mirror.rotation.x = -Math.PI / 2; mirror.position.set(MX, 0.87, (PZ0 + PZ1) / 2); myr.add(mirror); mirror.visible = false;
   const hedges = [-24.45, -15.55].map(x => box(myr, [1.1, 1.2, 31], M(0x3f7236), [x, 1, 1]));
   const arcN = new THREE.Mesh(arcadeGeo(23, 7, 7, 2.5, 5.2, 1.2), mCream); arcN.position.set(MX, 1, 20.6); arcN.castShadow = true; myr.add(arcN);
@@ -332,9 +333,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl5k = kit.label(scene, '5,000+ CELLS', W(SIS.cx, 9.2, SIS.cz), 1.3);
   const title = kit.label(scene, 'ALHAMBRA', W(MX + 10, 92, 10), 40);
   const sub = kit.label(scene, 'Granada · Spain', W(MX + 10, 64, 10), 15);
-  const bThirst = kit.bubble(scene, 'Water?', W(MX - 1.5, 2.4, -6), 1.6);
+  const bThirst = kit.bubble(scene, 'Water?', W(MX - 1.5, 3.2, -6), 1.6);
   const bAgain = kit.bubble(scene, 'Uphill again?!', [0, 0, 0], 1.5);
-  const bHot = kit.bubble(scene, 'So hot!', W(halls[1].cx - 2, 3.2, halls[1].cz + 2), 4.5);
+  const bHot = kit.bubble(scene, 'So hot!', W(halls[1].cx - 2, 3.2, halls[1].cz + 2), 4.0);
   const bPfft = kit.bubble(scene, 'Pfft!', [0, 0, 0], 0.9);
   const bNext = kit.bubble(scene, 'Next?', W(MX + 1, 31.5, 30), 4);
   const allLabels = [lbl6, lblAce, lbl34, lbl45, lbl12, lbl124, lbl5k, title, sub, bThirst, bAgain, bHot, bPfft, bNext];
@@ -400,7 +401,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const fd = t < front0 ? -1 : PL * prog(t, front0, front1 - front0, ease.linear);
     segs.forEach(sg => { const k = clamp((fd - sg.s0) / sg.len); sg.w.visible = k > 0.001; sg.w.scale.z = Math.max(0.001, k * sg.len); });
     const fp = alongPath(path, fd); front.visible = t >= front0 && t < T1(7); front.position.copy(fp).add(V(0, 0.3, 0)); front.scale.set(1 + 0.25 * Math.sin(t * 20), 0.7, 1);
-    lblAce.visible = t >= T0(7) + 0.4 && t < T0(8); if (lblAce.visible) { pop(lblAce, t, T0(7) + 0.4); lblAce.position.copy(fp).add(V(-6, 7, 0)); }
+    lblAce.visible = t >= T0(7) + 0.4 && t < T0(8); if (lblAce.visible) pop(lblAce, t, T0(7) + 0.4);
 
     // S8 noria: wheel turns, donkey circles, pots pour into the albercón, gardens grow
     nor.wheel.rotation.x = -t * 0.7; nor.gear.rotation.y = t * 0.45;
@@ -443,7 +444,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S15 lions bounce, columns rise one by one with a counter
     lions.forEach((L, k) => { const b = prog(t, t12 - 0.3 + k * 0.08, 0.35, ease.linear); L.scale.setScalar(1 + 0.35 * Math.sin(b * Math.PI)); });
-    show(lbl12, t, t12, t124 - 0.1, 0.4);
+    show(lbl12, t, t12, t124 - 0.5, 0.4);
     const colK = n => prog(t, t124 - 0.6 + n * 0.022, 0.3, ease.out);
     columns.forEach((c, n) => { const k = t >= T0(15) ? colK(n) : 0; c.visible = k > 0.001 || t >= T0(16); c.scale.set(1, Math.max(0.001, t >= T0(16) ? 1 : k), 1); });
     const nCols = columns.filter((c, n) => colK(n) > 0.5).length;
@@ -520,18 +521,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S7 chase the water front
   dir.follow(T0(7), (t, u) => {
     const fd = PL * prog(t, front0, front1 - front0, ease.linear), p = alongPath(path, fd), ahead = alongPath(path, fd + 40);
-    return { pos: [p.x + 16, p.y + 9, p.z + 14], look: [ahead.x, ahead.y - 1, ahead.z] };
+    const lift = 12 * clamp((175 - p.x) / 40);
+    return { pos: [p.x + 16, p.y + 9 + lift, p.z + 14], look: [ahead.x, ahead.y - 1, ahead.z] };
   });
   // S8 noria orbit
   dir.add({ t0: T0(8), orbit: { center: [NX, NY + 3, NZ - 4], radius: 20, radius2: 13, height: 7, height2: 4, a0: 0.9, a1: 2.0, lookY: 1 }, push: 0 });
   // S9-S10 over the wall into the Court of the Myrtles, pool fills
   dir.add({ t0: T0(9), from: { pos: Wv(-80, 45, 70), look: Wv(MX, 0, 0) }, to: { pos: Wv(MX + 6, 10, -14), look: Wv(MX - 1, 1, 8) }, ease: ease.inOut, push: 0, drift: 0.15 });
   // S11 low over the mirror pool towards Comares
-  dir.add({ t0: T0(11), from: { pos: Wv(MX + 1.5, 2.6, -16), look: Wv(MX, 1, 14) }, to: { pos: Wv(MX - 1, 2.2, -7), look: Wv(MX, 3, 18) }, push: 0, drift: 0.1 });
+  dir.add({ t0: T0(11), from: { pos: Wv(MX + 2.2, 3.0, -16.5), look: Wv(MX, 1, 14) }, to: { pos: Wv(MX - 1.5, 1.8, 3), look: Wv(MX, 4, 20) }, push: 0, drift: 0.3 });
   // S12 heat: cutaway over the Lions halls
-  dir.add({ t0: T0(12), from: { pos: Wv(48, 52, -42), look: Wv(25, 0, -3) }, to: { pos: Wv(36, 40, -30), look: Wv(25, 0, 0) }, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(12), from: { pos: Wv(58, 54, -52), look: Wv(25, 0, -6) }, to: { pos: Wv(31, 28, -27), look: Wv(25, 0, 1) }, push: 0, drift: 0.55 });
   // S13-S14 channels fill
-  dir.add({ t0: T0(13), orbit: { center: [LC.x, Y, LC.z], radius: 30, radius2: 21, height: 32, height2: 22, a0: 1.05, a1: 1.95, lookY: 0 }, push: 0 });
+  dir.add({ t0: T0(13), from: { pos: Wv(62, 30, -5), look: Wv(25, 0, -5) }, to: { pos: Wv(37, 9, -5), look: Wv(25, 0.5, -5) }, ease: ease.linear, push: 0, drift: 0.3 });
+  dir.add({ t0: T0(14), orbit: { center: [LC.x, Y, LC.z], radius: 16, radius2: 13, height: 12, height2: 14, a0: 1.5, a1: 2.45, lookY: 0 }, push: 0 });
   // S15 lions + columns
   dir.add({ t0: T0(15), orbit: { center: [LC.x, Y, LC.z], radius: 9, radius2: 15, height: 2.6, height2: 6.5, a0: 2.2, a1: 1.1, lookY: 1.8 }, push: 0 });
   // S16 Gus at the lion
@@ -548,6 +551,25 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19-S20 golden reveal from the Albaicin, pushing in on Gus atop Comares
   dir.add({ t0: T0(19), from: { pos: [-150, 150, 360], look: [-10, Y + 25, 0] }, to: { pos: [MX - 9, Y + 32, 46], look: [MX, Y + 28, 30] }, ease: ease.inOut, push: 0, drift: 0.25 });
 
+  // HUD labels: pinned to fixed screen spots, clear of the caption band (42-58 % of frame height)
+  const hud = [[lblAce, 0, 0.62, 30], [lbl5k, 0, 0.6, 6], [title, 0, 0.66, 60], [sub, 0, 0.36, 60], [lbl34, 0, 0.62, 12], [lbl45, 0.45, 0.68, 12], [bHot, 0.15, -0.62, 30]];
+  const _f = new THREE.Vector3(), _r = new THREE.Vector3(), _u = new THREE.Vector3();
+  const applyBase = dir.apply.bind(dir);
+  dir.apply = t => {
+    const i = applyBase(t);
+    camera.updateMatrixWorld(); camera.getWorldDirection(_f);
+    _r.setFromMatrixColumn(camera.matrixWorld, 0); _u.setFromMatrixColumn(camera.matrixWorld, 1);
+    for (const [o, fx, fy, d] of hud) {
+      if (!o.visible) continue;
+      const half = d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      o.position.copy(camera.position).addScaledVector(_f, d).addScaledVector(_r, fx * half).addScaledVector(_u, fy * half);
+      const bs = o.userData.baseScale, k = o.scale.x / bs.x, h = o.userData.hudH || (o.userData.hudH = bs.y);
+      // keep a fixed on-screen size: label height = hudFrac of the frame
+      const want = o.userData.hudFrac * 2 * half; o.scale.set(bs.x / bs.y * want * k, want * k, 1);
+    }
+    return i;
+  };
+  lblAce.userData.hudFrac = 0.09; lbl5k.userData.hudFrac = 0.075; title.userData.hudFrac = 0.13; sub.userData.hudFrac = 0.055; lbl34.userData.hudFrac = 0.1; lbl45.userData.hudFrac = 0.09; bHot.userData.hudFrac = 0.1;
   dir.punch([T0(2), T0(5), T0(13), tSix, t34, t45, t12, t124, t5k, gusT + 1.6, T0(19) + 0.6].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // sound cues

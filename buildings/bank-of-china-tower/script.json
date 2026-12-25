@@ -1,0 +1,86 @@
+{
+ "slug": "bank-of-china-tower",
+ "title": "How the Bank of China Tower was designed",
+ "sentences": [
+  {
+   "text": "Your client wants the tallest tower in Asia, on a tiny, steep plot, in typhoon country.",
+   "visual": "fast fly over Hong Kong harbour and Central, ferries, traffic, empty sloping plot, typhoon wind streaks"
+  },
+  {
+   "text": "So you start simple, with a big square box held up by a forest of steel columns.",
+   "visual": "plain square box rises, x-ray forest of columns inside"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "wind streaks hit the box, it sways"
+  },
+  {
+   "text": "Hong Kong's typhoon wind loads are about twice Chicago's, so your box would need a mountain of steel.",
+   "visual": "two wind arrows, HK twice Chicago, pile of steel beams heaps up beside the box"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "box fades to its square footprint"
+  },
+  {
+   "text": "You slice the square corner to corner, into four triangles.",
+   "visual": "top-down: two diagonal cuts, four triangles separate"
+  },
+  {
+   "text": "Then each triangle grows into its own glass shaft, like a stalk of bamboo.",
+   "visual": "four triangular prisms extrude upward, bamboo stalk beside"
+  },
+  {
+   "text": "One shaft stops, then the next, then the next, until a single triangle climbs to the top.",
+   "visual": "camera rises up the tower as shafts end one by one, last shaft reaches top"
+  },
+  {
+   "text": "Trouble is, every floor still wants columns everywhere, and the wind wants to bend the whole thing.",
+   "visual": "x-ray: columns crowd the floors, tower bends in wind"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on facade corner"
+  },
+  {
+   "text": "You wrap every face in giant diagonal braces, so weight and wind flow down to just four corner columns.",
+   "visual": "giant X braces draw onto the facade, red load arrows run down to four corner columns, inner columns vanish"
+  },
+  {
+   "text": "Those triangles are stiff, so the frame uses roughly half the steel of a normal tower that tall.",
+   "visual": "steel pile halves, label about half the steel"
+  },
+  {
+   "text": "But the plot is a steep slope boxed in by roads and ramps.",
+   "visual": "street level: sloping site, roads and flyover ramps with cars"
+  },
+  {
+   "text": "So you turn the slope into stepped waterfalls and pools, behind granite walls that block the traffic.",
+   "visual": "stepped pools fill with water, granite walls rise, people stroll"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly up into the lobby"
+  },
+  {
+   "text": "Inside, a fifteen story atrium pours daylight down into the banking hall.",
+   "visual": "cutaway atrium, light beam down to banking hall with people, label 15 floors"
+  },
+  {
+   "text": "Gus the pigeon lands on a giant X, slips, and rides the diagonal all the way down like a slide.",
+   "visual": "Gus lands on a brace, slides down diagonal, dizzy bubble"
+  },
+  {
+   "text": "For the grand finale, it rises three hundred and fifteen meters, and in nineteen ninety it's the tallest building in Asia.",
+   "visual": "tower with masts, height label 315 m, label 1990"
+  },
+  {
+   "text": "And that, my friend, is how you design the Bank of China Tower in Hong Kong.",
+   "visual": "golden hour hero shot over harbour, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the mast tip, camera orbits"
+  }
+ ]
+}
