@@ -1,0 +1,65 @@
+{
+ "building": "Derinkuyu Underground City",
+ "city": "Derinkuyu, Cappadocia (Nevsehir Province, Turkey)",
+ "architect": "Unknown; carved and enlarged by generations of local inhabitants over many centuries",
+ "year": "Origins uncertain (Phrygian period, c. 8th-7th century BCE, is often proposed); greatly expanded in the Byzantine era; rediscovered 1963, opened to visitors 1969",
+ "facts": [
+  {
+   "claim": "Carved into volcanic tuff, a rock soft enough to carve with hand tools that hardens on exposure to air (widely repeated in popular sources; no primary geology test found)",
+   "source": "https://en.wikipedia.org/wiki/Rock-cut_architecture_of_Cappadocia ; https://nuvomagazine.com/magazine/autumn-2012/the-cave-cities-of-cappadocia"
+  },
+  {
+   "claim": "Reaches a depth of approximately 85 m (most consistent figure across sources)",
+   "source": "https://en.wikipedia.org/wiki/Derinkuyu_underground_city ; https://www.history.com/articles/derinkuyu-turkey-underground-city"
+  },
+  {
+   "claim": "Number of levels is contested: 18 is the popular figure, cautious sources say at least 8; about 8 levels open to visitors (NOT spoken)",
+   "source": "https://www.historyhit.com/locations/derinkuyu-underground-city/ ; https://www.wikiwand.com/en/Derinkuyu_underground_city"
+  },
+  {
+   "claim": "Large enough to shelter as many as 20,000 people with their livestock and food stores (an estimate, not a census; spoken only as 'thousands')",
+   "source": "https://en.wikipedia.org/wiki/Derinkuyu_underground_city"
+  },
+  {
+   "claim": "More than 50 ventilation shafts carry fresh air from the surface (other sources claim far more small shafts)",
+   "source": "https://www.history.com/articles/derinkuyu-turkey-underground-city ; https://bigthink.com/strange-maps/derinkuyu-underground-city/"
+  },
+  {
+   "claim": "A 55 m ventilation shaft appears to have also been used as a well; some shafts went deep enough to double as wells, supplying water to people above and below",
+   "source": "https://en.wikipedia.org/wiki/Derinkuyu_underground_city ; https://bigthink.com/strange-maps/derinkuyu-underground-city/"
+  },
+  {
+   "claim": "Temperature stays steady year-round (quoted values vary from about 13 C to 16-18 C, so no number is spoken)",
+   "source": "https://www.dailysabah.com/turkiye/castle-caves-in-turkiyes-cappadocia-offer-escape-to-tourists-from-heat/news ; https://satyori.com/ancient-sites/derinkuyu-underground-cities-cappadocia/"
+  },
+  {
+   "claim": "Stables on the upper levels, along with wine presses, storage rooms and a chapel deeper down",
+   "source": "https://www.frommers.com/destinations/cappadocia-and-the-interior/attractions/derinkuyu-underground-city ; https://www.historyhit.com/locations/derinkuyu-underground-city/"
+  },
+  {
+   "claim": "Could be closed from the inside with large rolling stone doors; each floor could be closed off separately; the doors could not be moved from outside",
+   "source": "https://en.wikipedia.org/wiki/Derinkuyu_underground_city ; https://www.history.com/articles/derinkuyu-turkey-underground-city"
+  },
+  {
+   "claim": "Rolling stone doors about 1 to 1.5 m in diameter, weighing up to about 500 kg (half a ton); other sources say up to 1,000 lb (~450 kg)",
+   "source": "https://en.wikipedia.org/wiki/Derinkuyu_underground_city ; https://mymodernmet.com/derinkuyu-underground-city/2/"
+  },
+  {
+   "claim": "Connected to the Kaymakli underground city by a tunnel about 8-9 km long (believed; not fully explored)",
+   "source": "https://en.wikipedia.org/wiki/Derinkuyu_underground_city"
+  },
+  {
+   "claim": "Rediscovered in 1963 when a local resident renovating his house found a room behind a wall; opened to the public in 1969",
+   "source": "https://en.wikipedia.org/wiki/Derinkuyu_underground_city ; https://www.engineersireland.ie/Engineers-Journal/Civil/worlds-largest-underground-city-at-derinkuyu-shows-off-genius-of-ancient-urban-planning"
+  },
+  {
+   "claim": "Used as a refuge during raids, notably in the Byzantine era (Arab-Byzantine wars)",
+   "source": "https://en.wikipedia.org/wiki/Derinkuyu_underground_city"
+  },
+  {
+   "claim": "Derived comparison: 85 m / ~3.4 m per storey = about 25 storeys",
+   "source": "derived from the 85 m depth and a typical ~3.3-3.5 m floor-to-floor height",
+   "derived": true
+  }
+ ]
+}

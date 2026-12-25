@@ -1,0 +1,56 @@
+{
+ "building": "Cliff Palace",
+ "city": "Mesa Verde National Park, Colorado",
+ "architect": "Ancestral Pueblo builders",
+ "year": "about 1190-1270s",
+ "facts": [
+  {
+   "claim": "Cliff Palace contained about 150 rooms and 23 kivas and housed approximately 100 people (NPS 'recent studies' figure; some newer NPS pages say 21 kivas)",
+   "source": "https://www.nps.gov/meve/learn/historyculture/cliff_palace.htm"
+  },
+  {
+   "claim": "Cliff Palace is the largest cliff dwelling in North America",
+   "source": "https://www.nps.gov/meve/learn/historyculture/cliff_dwellings_home.htm"
+  },
+  {
+   "claim": "Built by Ancestral Pueblo people; tree-ring dates put construction and refurbishing at about 1190-1260 (NPS brochure: 1209 to the early 1270s), i.e. the 1200s",
+   "source": "https://www.npshistory.com/publications/meve/brochures/cliff-palace-3.pdf"
+  },
+  {
+   "claim": "Mesa Verde has no streams or rivers on the mesa; seep springs were the only regular water source and most cliff dwellings were built near them",
+   "source": "https://home.nps.gov/meve/learn/historyculture/cp_cliff_palace_fewkes.htm"
+  },
+  {
+   "claim": "Rain and snowmelt soak into the porous Cliff House sandstone until they reach impermeable shale, then move sideways and emerge at the cliff face as seep springs; the same seepage and freeze-thaw carve the alcoves",
+   "source": "https://www.nps.gov/meve/learn/nature/seeps-springs-alcoves.htm"
+  },
+  {
+   "claim": "South-facing alcove/overhang sites block the high summer sun but let the low winter sun reach and warm the walls (passive solar); orientation varied by site (e.g. Balcony House faces northeast)",
+   "source": "https://taylorandfrancis.com/knowledge/Engineering_and_technology/Civil%2c_environmental_and_geotechnical_engineering/Cliff_dwelling"
+  },
+  {
+   "claim": "Thick stone walls store the day's heat and release it at night (thermal mass); stated as general passive-solar principle, not a measured Cliff Palace figure",
+   "source": "https://greenpassivesolar.com/2010/04/mesa-verde-cliff-dwellings/"
+  },
+  {
+   "claim": "Sandstone blocks were shaped by chipping and pecking with harder river-bed stones used as hammerstones",
+   "source": "https://www.nps.gov/meve/learn/education/artifactgallery_cliffpalace.htm"
+  },
+  {
+   "claim": "Blocks set in mortar of local soil, water and ash; small stone chinking pressed into the joints added stability",
+   "source": "https://www.nps.gov/meve/learn/education/artifactgallery_cliffpalace.htm"
+  },
+  {
+   "claim": "Kivas are round, partly subterranean rooms; their timber-and-mud roofs were built level with the surrounding floor and formed part of the plaza/courtyard",
+   "source": "https://nps.gov/parkhistory/online_books/bae51/sec8a.htm"
+  },
+  {
+   "claim": "Hand-and-toe-hold trails carved into the sandstone and wooden ladders connected mesa-top fields to the alcove villages and canyons",
+   "source": "https://home.nps.gov/podcasts/podcasts-mtl-audiotour.htm"
+  },
+  {
+   "claim": "Mesa Verde National Park (est. 1906) protects about 600 cliff dwellings; Cliff Palace was named by Richard Wetherill, who with Charles Mason came upon it in 1888",
+   "source": "https://home.nps.gov/meve/learn/historyculture/stories.htm"
+  }
+ ]
+}

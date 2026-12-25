@@ -1,6 +1,6 @@
 # All videos
 
-228 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+229 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -201,6 +201,7 @@
 | [Statue of Liberty (Liberty Enlightening the World)](videos/statue-of-liberty.mp4) | New York | 1886 | 78 s | [source](buildings/statue-of-liberty/) |
 | [Steinway Tower (111 West 57th Street)](videos/steinway-tower.mp4) | New York | 2021 | 77 s | [source](buildings/steinway-tower/) |
 | [Stonehenge](videos/stonehenge.mp4) | Wiltshire (Salisbury Plain, near Amesbury) | sarsen circle and trilithons c. 2500 BC (c. 2600-2400 BC) | 81 s | [source](buildings/stonehenge/) |
+| [Suez Canal](videos/suez-canal.mp4) | Egypt | 1869 | 81 s | [source](buildings/suez-canal/) |
 | [Sydney Harbour Bridge](videos/sydney-harbour-bridge.mp4) | Sydney | 1932 | 78 s | [source](buildings/sydney-harbour-bridge/) |
 | [Sydney Opera House](videos/sydney-opera-house.mp4) | Sydney | 1973 | 80 s | [source](buildings/sydney-opera-house/) |
 | [Taipei 101](videos/taipei-101.mp4) | Taipei | 2004 | 78 s | [source](buildings/taipei-101/) |

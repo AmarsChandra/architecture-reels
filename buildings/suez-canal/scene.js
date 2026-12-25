@@ -1,5 +1,5 @@
 // Suez Canal — scene + shot list. One block per script sentence (T0(i) = start of sentence i).
-import { H, WL, XN, XS, LAKES, lakeE, inLake, SIDE, FRESH, polyAt, polyDist, canalDepth, terrain, withFollow, palm, camel, tent, steamer, dredger, containerShip, scatter, FLATS } from './lib.js';
+import { H, WL, XN, XS, LAKES, lakeE, inLake, SIDE, FRESH, polyAt, polyDist, canalDepth, terrain, withFollow, palm, camel, tent, bird, steamer, dredger, containerShip, scatter, FLATS } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, setGolden } = stage;
@@ -34,6 +34,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // lakes (dry basins until flooded)
   const lakeW = LAKES.map(L => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 56), waterMat); m.rotation.x = -Math.PI / 2; m.scale.set(L.rx * 1.14, L.rz * 1.14, 1); m.position.set(L.cx, WL, L.cz); m.receiveShadow = true; scene.add(m); return m; });
 
+  // denser scrub on the banks south of the Bitter Lakes (S11 low pass)
+  scatter(scene, 1100, rng, (x, z, y) => y > -0.2 && Math.abs(z) > 27 && polyDist(FRESH, x, z) > 5 && !(x > 374 && z > 74) && x < XS - 12, [270, -70, 445, 70], 91);
+  const foamMat = kit.mat(0xffffff, { unique: true, emissive: 0xffffff, emissiveIntensity: 0.35 });
+  const foam = LAKES.map(L => { const m = new THREE.Mesh(new THREE.RingGeometry(0.93, 1.0, 64), foamMat); m.rotation.x = -Math.PI / 2; m.position.y = WL + 0.12; m.visible = false; scene.add(m); return m; });
+  // S10/S11 extra life: sea birds, camels on the bank
+  const rB = rng(55);
+  const birdsD = [], birdsW = [];
+  for (let n = 0; n < 9; n++) birdsD.push({ b: bird(kit, scene, 1.4), x0: 120 + n * 9 + rB() * 6, y: 2 + rB() * 6, z: -2 + rB() * 10, v: 14 + rB() * 8, ph: rB() * 6 });
+  for (let n = 0; n < 12; n++) birdsW.push(n % 2 ? { b: bird(kit, scene, 1.8), x0: 380 + n * 6 + rB() * 6, y: 7 + rB() * 8, z: 10 + rB() * 20, v: -(8 + rB() * 5), ph: rB() * 6 } : { b: bird(kit, scene, 1.8), x0: 280 + n * 9 + rB() * 6, y: 5 + rB() * 9, z: 14 + rB() * 22, v: 9 + rB() * 6, ph: rB() * 6 });
+  const bankCamels = [0, 1, 2, 3, 4].map(n => ({ c: camel(kit, scene, n % 2 ? 0xc79a5e : 0xb3864f), x0: 392 - n * 7, z: 44 + (n % 2) * 2.5 }));
   // 2015 side lane: covered until S17
   let aS = 7; while (canalDepth(aS, 8, 7, 20) > -WL) aS += 0.1;
   const side = [];
@@ -94,7 +104,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- dredgers (S7) ----------------
   const dredgers = [[-330, 1], [-268, -1], [-206, 1]].map(([x, sd]) => { const d = dredger(kit, scene, 30, sd); d.position.set(x, WL, -sd * 4); return { d, x, sd }; });
   const mounds = dredgers.map(({ x, sd }) => { const m = new THREE.Mesh(new THREE.ConeGeometry(9, 5, 7), kit.mat(0xd2b47c)); m.position.set(x + 3, 0, sd * 31); m.castShadow = m.receiveShadow = true; scene.add(m); return m; });
-  const lbl60 = kit.label(scene, '60 m CHUTES', [-268, 26, 0], 6); lbl60.visible = false;
 
   // ---------------- cross-section diagram (S8-S10) ----------------
   const DZ = -1500, dia = new THREE.Group(); dia.position.set(0, 0, DZ); scene.add(dia);
@@ -120,7 +129,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (let n = 0; n < 420; n++) { const s = 0.3 + rs() * rs() * 1.4; o.position.set(-170 + rs() * 340, -21, 2 + rs() * 60); o.scale.set(s * (1 + rs()), s * 0.6, s); o.rotation.y = rs() * 6; o.updateMatrix(); gm.setMatrixAt(n, o.matrix); gm.setColorAt(n, c.setHex([0xb7a98a, 0x9b8a6b, 0x8f8a4a, 0xc9b994][n % 4])); }
     gm.castShadow = gm.receiveShadow = true; dia.add(gm); }
   const chop = []; { const rs = rng(10); for (let n = 0; n < 50; n++) { const m = kit.box(dia, [2 + rs() * 2, 0.5, 1.2], 0x8fd0ee, [0, 0, 0], { center: true }); chop.push({ m, x: (n % 2 ? 1 : -1) * (84 + rs() * 52), z: -rs() * 13, ph: rs() * 6 }); } }
-  const lblTide = kit.label(scene, '≈ 2 m TIDE', [104, 18, DZ], 7); lblTide.visible = false;
 
   // ---------------- Bitter Lakes (S11) ----------------
   const lblLakes = kit.label(scene, 'BITTER LAKES', [205, 44, -10], 20); lblLakes.visible = false;
@@ -151,7 +159,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hulls = [0x2f4f6f, 0x7a2f2f, 0x2f5f4a, 0x3a3f47, 0x4a3f6f, 0x2f4f6f, 0x6f4a2f, 0x2f5f6f, 0x5a5f2f];
   const boxes = hulls.map((c, n) => { const s = containerShip(kit, scene, 58, 9.5, c, 100 + n, rng); s.visible = false; return s; });
   const south = boxes.slice(0, 5), north = boxes.slice(5, 9);
-  const lblConvoy = kit.label(scene, 'ONE-WAY CONVOY', [0, 0, 0], 8); lblConvoy.visible = false;
   const lbl35 = kit.label(scene, '35 km NEW LANE', [-250, 34, -72], 10); lbl35.visible = false;
 
   // ---------------- Gus + titles ----------------
@@ -165,6 +172,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const title = mkHud('SUEZ CANAL', 0.13, 0.76);
   const sub = mkHud('Egypt · 1869', 0.065, 0.36);
   const lblNoLocks = mkHud('NO LOCKS', 0.11, 0.72);
+  const lblTide = mkHud('≈ 2 m TIDE', 0.1, 0.72);
+  const lbl60 = mkHud('60 m CHUTES', 0.1, 0.72);
+  const lblConvoy = mkHud('ONE-WAY CONVOY', 0.1, 0.72);
   const lblSame = mkHud('SAME LEVEL', 0.075, -0.66);
 
   // ---------------- helpers ----------------
@@ -205,8 +215,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     lakeW.forEach((m, n) => {
       const L = LAKES[n]; let k = 0;
       if (t >= T0(1) && t < T0(2)) k = clamp((front - (L.cx - L.rx)) / (2 * L.rx));
-      else if (t >= T0(11)) k = n === 0 ? 1 : prog(t, T0(11) + 0.2 + (n - 1) * 0.5, 1.8, ease.out);
-      m.visible = k > 0.001; m.position.y = lerp(-L.d + 0.4, WL, k);
+      else if (t >= T0(11)) k = n === 0 ? 1 : prog(t, T0(11) + (n === 2 ? 0.2 : 1.6), n === 2 ? 2.4 : 3.6, ease.inOut);
+      const grow = t >= T0(11) && n > 0;
+      m.visible = k > 0.001;
+      if (grow) { const ex = L.cx + L.rx * 1.05; m.position.set(lerp(ex, L.cx, k), WL - 0.04, L.cz); const sc = Math.max(0.02, k); m.scale.set(L.rx * 1.14 * sc, L.rz * 1.14 * sc, 1); }
+      else { m.position.set(L.cx, lerp(-L.d + 0.4, WL, k), L.cz); m.scale.set(L.rx * 1.14, L.rz * 1.14, 1); }
+      const f = foam[n]; f.visible = grow && k > 0.01 && k < 0.995; if (f.visible) { f.position.x = m.position.x; f.position.z = m.position.z; f.scale.set(m.scale.x, m.scale.y, 1); }
     });
     // side lane
     const sk = prog(t, T0(17) + 0.2, 2.2, ease.inOut);
@@ -268,6 +282,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // --- S11 ---
     showPop(lblLakes, t, T0(11) + 0.6, T0(12));
+    birdsD.forEach(({ b, x0, y, z, v, ph }) => { b.visible = t >= T0(10) && t < T0(11); if (!b.visible) return; b.position.set(x0 - (t - T0(10)) * v, y + Math.sin(t * 2 + ph) * 0.8, DZ + z); b.rotation.y = Math.PI; b.userData.flap(t + ph); });
+    birdsW.forEach(({ b, x0, y, z, v, ph }) => { b.visible = tideOn; if (!b.visible) return; b.position.set(x0 + (t - T0(11)) * v, y + Math.sin(t * 2 + ph), z); b.rotation.y = (v < 0 ? Math.PI : 0) + 0.1 * Math.sin(t + ph); b.userData.flap(t + ph); });
+    bankCamels.forEach(({ c, x0, z }, n) => { c.visible = tideOn; if (!tideOn) return; const x = x0 - (t - T0(11)) * 2.4; c.position.set(x, H(x, z) - 0.05, z); c.rotation.y = Math.PI; c.userData.walk(t, n); });
     red.position.y = WL + (tideOn ? 1.3 * Math.sin((t - T0(11)) * 3.2) : 0);
 
     // --- S12-S13 Port Said blocks ---
@@ -291,6 +308,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     steamers.forEach((s, n) => {
       if (t >= T0(14) && t < T0(15)) { s.visible = true; shipAt(s, -395 + n * 42 + (t - T0(14)) * 7, n === 1 ? -6 : 4); }
       else if (n === 0 && t >= T0(15) && t < T0(16)) { s.visible = true; const k = prog(t, T0(15), D(15) * 0.86, ease.inOut); shipAt(s, lerp(-380, 500, k), 0); }
+      else if (n === 1 && tideOn) { s.visible = true; shipAt(s, 330 + (t - T0(11)) * 12, 7); }
       else s.visible = false;
       if (s.visible) s.userData.anim(t + n);
     });
@@ -304,7 +322,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (conv) {
       south.forEach((s, n) => shipAt(s, 70 + (t - T0(16)) * 9 - n * 72, 0));
       north.forEach((s, n) => shipAt(s, 140 + n * 30, 22 + (n % 2) * 6, Math.PI + 0.25 + Math.sin(t * 0.5 + n) * 0.03));
-      lblConvoy.position.set(10 + (t - T0(16)) * 9, 34, 0);
     }
     showPop(lblConvoy, t, T0(16) + 0.4, T0(17));
     if (t >= T0(17) && t < T0(18)) {
@@ -370,8 +387,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(7), from: { pos: [-222, 16, -44], look: [-262, 5, 0] }, to: { pos: [-258, 10, -36], look: [-282, 6, 4] }, push: 0.05, drift: 0.4 });
   // S8-S9 track along the cross-section
   dir.add({ t0: T0(8), from: { pos: [-118, 14, DZ + 30], look: [-92, -6, DZ] }, to: { pos: [58, 2, DZ + 26], look: [84, -6, DZ] }, ease: ease.linear, push: 0, drift: 0.1 });
-  dir.add({ t0: T0(10), from: { pos: [146, 3, DZ + 26], look: [100, -3, DZ] }, to: { pos: [86, 6, DZ + 18], look: [70, -4, DZ] }, ease: ease.linear, push: 0.05, drift: 0.5 });
-  dir.add({ t0: T0(11), from: { pos: [432, 8, 40], look: [380, -2, 0] }, to: { pos: [322, 12, 42], look: [230, -2, -4] }, ease: ease.linear, push: 0.03, drift: 0.15 });
+  dir.add({ t0: T0(10), from: { pos: [56, 6.5, DZ + 9], look: [92, -1, DZ - 8] }, to: { pos: [124, 5, DZ + 11], look: [150, -2, DZ - 6] }, ease: ease.linear, push: 0, drift: 0.15 });
+  dir.add({ t0: T0(11), from: { pos: [428, 3.8, 37], look: [390, 0, 22] }, to: { pos: [302, 6.5, 45], look: [232, -2, 16] }, ease: ease.linear, push: 0.03, drift: 0.12 });
   dir.add({ t0: T0(12), from: { pos: [-386, 7, -106], look: [-405, 1, -76] }, to: { pos: [-470, 12, -92], look: [-500, -2, -40] }, ease: ease.linear, push: 0.04, drift: 0.45 });
   dir.add({ t0: T0(14), from: { pos: [-280, 12, -44], look: [-345, -2, 0] }, to: { pos: [-318, 5, -34], look: [-330, -3, -6] }, push: 0.05, drift: 0.5 });
   // S15 ride with Gus (slow orbit around him while the ship races down the canal)

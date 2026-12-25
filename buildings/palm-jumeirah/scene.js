@@ -44,7 +44,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // beach crowd (both sides of where the trunk lands)
   const beachFolk = [];
   const rB = rng(12);
-  for (let n = 0; n < 110; n++) { const side = n % 2 ? 1 : -1; const p = kit.person(scene, [side * (24 + rB() * 110), 1, SHORE + 6 + rB() * 30]); beachFolk.push({ p, x0: p.position.x, ph: rB() * 6, v: (rB() - 0.5) * 2.4 }); }
+  for (let n = 0; n < 170; n++) { const side = n % 2 ? 1 : -1; const p = kit.person(scene, [side * (24 + rB() * 110), 1, SHORE + 6 + rB() * 30]); beachFolk.push({ p, x0: p.position.x, ph: rB() * 6, v: (rB() - 0.5) * 2.4 }); }
+  { const tw = [], rW = rng(8); for (let n = 0; n < 160; n++) { const side = n % 2 ? 1 : -1; tw.push({ p: [side * (22 + rW() * 120), 1.02, SHORE + 5 + rW() * 34], s: [1.2, 0.05, 2.2], r: rW() * 3, c: [0xe86a5c, 0x4f8fd6, 0xf2c14e, 0x6cc3a0, 0xffffff, 0x9b7fd1][n % 6] }); } inst(scene, ub, kit.mat(0xffffff), tw, false); }
   const umb = [];
   for (let n = 0; n < 22; n++) { const side = n % 2 ? 1 : -1, x = side * (30 + (n * 9.7) % 100), z = SHORE + 10 + (n * 7.3) % 22;
     kit.rod(scene, [x, 1, z], [x, 4, z], 0.08, 0xdddddd); const c = new THREE.Mesh(new THREE.ConeGeometry(2.2, 0.9, 8), flatMat(kit, [0xe86a5c, 0x4f8fd6, 0xf2c14e, 0xffffff][n % 4])); c.position.set(x, 4.2, z); c.castShadow = true; scene.add(c); umb.push(c); }
@@ -100,11 +101,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wallMat = kit.mat(0x2f6f9c, { unique: true }), wallMat2 = kit.mat(0x3a82b2, { unique: true });
   for (const [sz, p, m] of [[[80, 40, 1], [0, 0, -30], wallMat], [[1, 40, 80], [-30, 0, 0], wallMat2], [[1, 40, 80], [30, 0, 0], wallMat2], [[80, 40, 1], [0, 0, 40], wallMat]]) { const w = kit.box(tank, sz, 0, p, { material: m }); w.castShadow = false; }
   const grains = [], rG = rng(77);
-  const gGeo = new THREE.IcosahedronGeometry(0.62, 1);
-  for (let lay = 0; lay < 5; lay++) { const n = [26, 18, 11, 6, 2][lay], rr = [3.4, 2.6, 1.8, 1.0, 0.4][lay];
+  const gGeo = new THREE.IcosahedronGeometry(1.0, 1);
+  for (let lay = 0; lay < 5; lay++) { const n = [20, 13, 8, 4, 1][lay], rr = [4.6, 3.4, 2.3, 1.2, 0][lay];
     for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + lay; const r0 = rr * (0.6 + rG() * 0.45);
       const m = new THREE.Mesh(gGeo, flatMat(kit, [0xe39a52, 0xd98d48, 0xeaa863, 0xcf8442][k % 4])); m.castShadow = true; tank.add(m);
-      grains.push({ m, p0: V3(Math.cos(a) * r0, 1.1 + lay * 1.0, Math.sin(a) * r0), a: a + (rG() - 0.5) * 0.6, d: 4 + rG() * 10 + lay * 2, dl: rG() * 0.8 }); } }
+      grains.push({ m, p0: V3(Math.cos(a) * r0, 2.0 + lay * 1.6, Math.sin(a) * r0), a: a + (rG() - 0.5) * 0.6, d: 3 + rG() * 7 + lay * 1.5, dl: rG() * 0.8 }); } }
   const bubbles = [];
   for (let k = 0; k < 30; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.18, 6, 4), kit.mat(0xeaf6ff, { unique: true, transparent: true, opacity: 0.8 })); tank.add(m); bubbles.push({ m, x: (rG() - 0.5) * 36, z: -20 + rG() * 30, ph: rG(), v: 1.5 + rG() * 1.5 }); }
   const streaks = [];
@@ -113,6 +114,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- dredgers ----------------
   const D4 = dredger(kit, scene, 0xd8473a);                 // S4 hero, sea sand
   const wake4 = []; for (let k = 0; k < 8; k++) { const m = kit.box(scene, [6, 0.08, 4 + k * 0.8], 0xffffff, [0, 0.05, 0]); m.castShadow = false; wake4.push(m); }
+  const wakeS = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.1, 0.5), kit.mat(0xffffff), 70); wakeS.castShadow = false; scene.add(wakeS);
   const D0 = dredger(kit, scene, 0x2f6fb0); D0.rotation.y = -Math.PI / 2;    // builds the trunk, bow toward +z
   const fShips = fronds.map((f, n) => { const sh = dredger(kit, scene, [0xd8473a, 0x2f6fb0, 0xe0a030, 0x3a9a6a][n % 4]); sh.rotation.y = phiOf(f.s) + Math.PI; sh.visible = false; return sh; });
   const allShips = [D0, ...fShips];
@@ -159,7 +161,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(cr, [8, 1.4, 1.6], 0x2d3238, [0, 0, -2.4]); kit.box(cr, [8, 1.4, 1.6], 0x2d3238, [0, 0, 2.4]);
   kit.box(cr, [6, 2.6, 5], 0xf2b632, [0, 1.4, 0]); kit.box(cr, [2.2, 2.4, 2], 0xf2b632, [2, 4, 1.6]);
   // jib points toward the lagoon (local -z after rotation = toward the island centre)
-  const jibTipL = V3(0, 22, -13);
+  const jibTipL = V3(0, 20, 7.7);
   kit.rod(cr, [0, 3.4, 0], [jibTipL.x, jibTipL.y, jibTipL.z], 0.45, 0xf2b632);
   kit.rod(cr, [-0.8, 3.4, 0.6], [jibTipL.x, jibTipL.y, jibTipL.z], 0.15, 0xf2b632);
   const crCable = kit.rod(scene, [0, 0, 0], [0, 1, 0], 0.07, 0x222222);
@@ -177,17 +179,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let k = 0; k <= 60; k++) { const p = cp(-TH + 2 * TH * k / 60, R - 7); k ? lagShape.lineTo(p.x, -p.z) : lagShape.moveTo(p.x, -p.z); }
   lagShape.closePath();
   const lagGeo = new THREE.ShapeGeometry(lagShape, 4); lagGeo.rotateX(-Math.PI / 2);
-  const lagMat = kit.mat(0x6f8f3a, { unique: true, transparent: true, opacity: 0 }); lagMat.depthWrite = false;
+  const lagMat = kit.mat(P.water, { unique: true, roughness: 0.35, metalness: 0.1 }); const cSea = new THREE.Color(P.water), cMurk = new THREE.Color(0x7f9a48);
   const lagoon = new THREE.Mesh(lagGeo, lagMat); lagoon.position.y = 0.08; lagoon.receiveShadow = true; scene.add(lagoon);
   const inLagoon = (x, z) => Math.hypot(x, z - CZ) < R - 10 && z < 40;
   const algL = [], rA = rng(9);
   for (let k = 0; k < 900 && algL.length < 260; k++) { const x = (rA() - 0.5) * 460, z = CZ - 230 + rA() * 300; if (!inLagoon(x, z)) continue; algL.push({ x, z, s: 1.5 + rA() * 4, ph: rA() * 6 }); }
   const algae = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 0.12, 7), flatMat(kit, 0x4f7d2a), algL.length); algae.receiveShadow = true; scene.add(algae);
-  const flow = new THREE.InstancedMesh(new THREE.BoxGeometry(5, 0.12, 0.5), kit.mat(0xffffff, { unique: true, emissive: 0xffffff, emissiveIntensity: 0.4 }), 80); flow.castShadow = false; scene.add(flow);
-  const flowJ = []; for (let k = 0; k < 80; k++) flowJ.push([(rS() - 0.5) * 22, rS()]);
+  const flow = new THREE.InstancedMesh(new THREE.BoxGeometry(5, 0.12, 0.5), kit.mat(0xffffff, { unique: true, emissive: 0xffffff, emissiveIntensity: 0.4 }), 160); flow.castShadow = false; scene.add(flow);
+  const flowJ = []; for (let k = 0; k < 160; k++) flowJ.push([(rS() - 0.5) * 22, rS()]);
   // ambient wave streaks over the open sea
   const foamL = []; const rF = rng(21);
-  for (let k = 0; k < 340; k++) foamL.push({ x: (rF() - 0.5) * 1100, z0: rF() * 820, l: 4 + rF() * 7 });
+  for (let k = 0; k < 1100; k++) foamL.push({ x: (rF() - 0.5) * 1100, z0: rF() * 820, l: 4 + rF() * 7 });
   const foam = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.08, 0.45), kit.mat(0xf2fbff), foamL.length); foam.castShadow = false; scene.add(foam);
 
   // ---------------- S14-S16: vibro-compaction rigs on right frond 3 ----------------
@@ -210,11 +212,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gus = kit.pigeon(scene, 1.6); gus.visible = false;
   const feathers = []; for (let k = 0; k < 16; k++) { const m = kit.box(scene, [0.5, 0.05, 0.22], k % 2 ? 0xffffff : 0x8d95a3, [0, 0, 0]); m.castShadow = false; feathers.push({ m, a: k * 2.39, v: 2 + (k % 5) * 0.8, up: 2.5 + (k % 4) * 0.9 }); }
   const bubBzz = kit.bubble(scene, 'Bzzzzz!', [0, 0, 0], 2.4);
-  const bubEw = kit.bubble(scene, 'Ew!', [0, 0, 0], 2.4);
+  const bubEw = kit.bubble(scene, 'Ew!', [0, 0, 0], 4.5);
   const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 2.4);
   [bubBzz, bubEw, bubNext].forEach(b => (b.visible = false));
   // swimmers on right frond 1 (stagnant beat)
-  const swimFolk = [0, 1, 2, 3].map(k => kit.person(FR(1, 1).g, [58 + k * 5, 2, -6.4]));
+  const swimFolk = [0, 1, 2, 3].map(k => kit.person(FR(1, 1).g, [28 + k * 5, 2, -6.4]));
   swimFolk.forEach(p => (p.visible = false));
 
   // ---------------- finale: villas, pools, palms, trunk blocks, cars, lagoon boats ----------------
@@ -266,7 +268,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     [pins.t7, at(/^7$/, T0(10), T0(10) + 4.4), T0(11), TOP, 0.075],
     [pins.gps, at(/^logged/, T0(11), T0(11) + 2.2), at(/^checked/, T0(11), T0(11) + 3.4) - 0.05, TOP, 0.08],
     [pins.dive, at(/^checked/, T0(11), T0(11) + 3.4), T0(12), TOP, 0.08],
-    [pins.stag, at(/^stagnant/, T0(12), T0(12) + 2.9), T0(13), TOP, 0.085],
+    [pins.stag, at(/^stagnant/, T0(12), T0(12) + 2.9), T0(13), -0.7, 0.085],
     [pins.gap, at(/^100$/, T0(13), T0(13) + 1.8), at(/^roughly/, T0(13), T0(13) + 4.5) - 0.05, TOP, 0.08],
     [pins.weeks, at(/^roughly/, T0(13), T0(13) + 4.5), T0(14), TOP, 0.065],
     [pins.m12, at(/^12$/, T0(15), T0(15) + 3.5), at(/^200$/, T0(15), T0(15) + 5) - 0.05, TOP, 0.085],
@@ -296,6 +298,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const stagK = t => (t < T0(12) ? 0 : prog(t, T0(12) + 0.2, 2.2) * (1 - prog(t, T0(13) + 1.4, 3.2)));
   const villaK = (n, t) => prog(t, T0(17) + 0.15 + (n % 8) * 0.22 + (n >> 3) * 0.08, 0.6, ease.back);
 
+  const vt = villaSets.find(v => v.f.i === 4 && v.f.s === 1), tpL = vt.tipPalm, tipP = fw(4, 1, tpL[0], tpL[2], 2 + tpL[3] + 0.1);
   let dir;
   // ---------------- timeline ----------------
   on(t => {
@@ -335,7 +338,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // ---- S3 macro grains roll apart
     const slump = prog(t, T0(3) + 1.2, D(3) - 1.3, ease.out);
     grains.forEach(g => { const k = clamp(slump * 1.3 - g.dl * 0.3); const r = g.d * k;
-      g.m.position.set(g.p0.x + Math.cos(g.a) * r, lerp(g.p0.y, 1.1, ease.inOut(clamp(k * 1.6))) + Math.abs(Math.sin(k * 9)) * 0.3 * (1 - k), g.p0.z + Math.sin(g.a) * r);
+      g.m.position.set(g.p0.x + Math.cos(g.a) * r, lerp(g.p0.y, 2.0, ease.inOut(clamp(k * 1.6))) + Math.abs(Math.sin(k * 9)) * 0.3 * (1 - k), g.p0.z + Math.sin(g.a) * r);
       g.m.rotation.set(k * 9 + g.a, k * 4, k * 7); });
     bubbles.forEach(b => { const f = ((t * 0.25 * b.v + b.ph) % 1); b.m.position.set(b.x + Math.sin(t * 3 + b.ph * 9) * 0.3, 1 + f * 16, b.z); });
     streaks.forEach(s => s.m.position.set(-26 + ((s.ph + t * s.v) % 52), s.y, s.z));
@@ -344,7 +347,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     D4.visible = between(t, T0(4) - 0.05, T0(6));
     const d4x = -40 + (t - T0(4)) * 9;
     D4.position.set(d4x, Math.sin(t * 1.3) * 0.15, -420); D4.rotation.z = Math.sin(t * 1.1) * 0.015;
-    D4.userData.load.scale.y = 1 + 4 * prog(t, T0(4) + 0.4, D(4)); D4.userData.load.position.y = 1.7 + 0.5 * prog(t, T0(4) + 0.4, D(4));
+    { const sy = 1 + 2.2 * prog(t, T0(4) + 0.4, D(4)); D4.userData.load.scale.y = sy; D4.userData.load.position.y = 2.2 + 0.3 * sy; }
+    for (let j = 0; j < 70; j++) { if (!D4.visible) { hideInst(wakeS, j); continue; } const f = ((t * 0.45 + j / 70 * 3.7) % 1), side = j % 2 ? 1 : -1;
+      _m.compose(_p.set(d4x + 18 - f * 70, 0.06, -420 + side * (4.8 + f * 14 + (j % 5) * 0.6)), _q.setFromEuler(_e.set(0, -side * 0.25, 0)), _s.set(1 + f * 1.5, 1, 1)); wakeS.setMatrixAt(j, _m); }
+    wakeS.instanceMatrix.needsUpdate = true;
     wake4.forEach((m, k) => { m.visible = D4.visible; m.position.set(d4x - 22 - k * 6, 0.05, -420); m.scale.z = 1 + 0.1 * Math.sin(t * 4 + k); });
 
     // ---- S5-S7 rainbowing: trunk then fronds
@@ -411,13 +417,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // ---- S12-S13 stagnant lagoon, gaps flush it
     const sk = stagK(t);
-    lagMat.opacity = 0.75 * sk; lagoon.visible = sk > 0.01;
+    lagMat.color.copy(cSea).lerp(cMurk, sk); lagoon.visible = sk > 0.01;
     algL.forEach((a, k) => { const s = a.s * clamp(sk * 1.6 - (k % 7) * 0.07); if (s < 0.05) { hideInst(algae, k); return; }
-      _m.compose(_p.set(a.x + Math.sin(t + a.ph) * 0.6, 0.12, a.z), _q.identity(), _s.set(s, 1, s * 0.8)); algae.setMatrixAt(k, _m); });
+      _m.compose(_p.set(a.x + Math.sin(t * 1.7 + a.ph) * 1.6, 0.12, a.z + Math.cos(t * 1.3 + a.ph) * 1.2), _q.setFromEuler(_e.set(0, t * 0.8 + a.ph, 0)), _s.set(s * (1 + 0.15 * Math.sin(t * 3 + a.ph)), 1, s * 0.8)); algae.setMatrixAt(k, _m); });
     algae.instanceMatrix.needsUpdate = true; algae.visible = sk > 0.01;
     swimFolk.forEach((p, k) => { p.visible = between(t, T0(12), T0(13)); p.position.y = 2 + Math.abs(Math.sin(t * 6 + k)) * 0.15; p.rotation.y = Math.sin(t * 2 + k) * 0.5; });
     const flowOn = between(t, T0(13) + 0.6, T0(14));
-    for (let k = 0; k < 80; k++) {
+    for (let k = 0; k < 160; k++) {
       if (!flowOn) { hideInst(flow, k); continue; }
       const g = GAPS[k % 2], J = flowJ[k], f = ((t - T0(13)) * 0.55 + J[1]) % 1;
       const p = cp(g + J[0] / R * (0.4 + f), lerp(R + 45, R - 70, f), 0.25);
@@ -469,10 +475,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       feathers.forEach((fe2, j) => { const f = clamp((t - T0(16) - 1.8) / 2.2); fe2.m.visible = f > 0 && f < 1; if (!fe2.m.visible) return;
         fe2.m.position.set(head.x + Math.cos(fe2.a) * fe2.v * f * 2, head.y + 1 + fe2.up * f - 4 * f * f, head.z + Math.sin(fe2.a) * fe2.v * f * 2); fe2.m.rotation.set(f * 9 + j, f * 5, f * 7); });
     } else feathers.forEach(fe2 => (fe2.m.visible = false));
-    const vt = villaSets.find(v => v.f.i === 4 && v.f.s === 1), tpL = vt.tipPalm, tipP = fw(4, 1, tpL[0], tpL[2], 2 + tpL[3] + 0.1);
     if (t >= T0(19) - 0.2) {
       gus.visible = true; const k = prog(t, T0(19) - 0.2, 1.3, ease.out);
-      gus.position.set(tipP.x + lerp(-30, 0, k), tipP.y + lerp(16, 0, k), tipP.z + lerp(22, 0, k)); gus.rotation.y = 0.9 + Math.sin(t * 2) * 0.15 * (k > 0.98); gus.userData.flap(t, k < 0.98);
+      gus.position.set(tipP.x + lerp(-30, 0, k), tipP.y + 0.5 + lerp(16, 0, k), tipP.z + lerp(22, 0, k)); gus.rotation.y = 0.9 + Math.sin(t * 2) * 0.15 * (k > 0.98); gus.userData.flap(t, k < 0.98);
     }
 
     // ---- overlays: placed after this frame's camera is set; kept out of the caption band
@@ -490,7 +495,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     beams.instanceMatrix.needsUpdate = true;
     pinPlan.forEach(([s, a, b, ny, frac]) => { s.visible = t >= a && t < b; if (s.visible) hud(camera, s, 0, ny, frac * Math.max(0.001, popK(t, a))); });
     // bubbles
-    const ewP = fw(1, 1, 63, -6.4, 5.2); bubEw.position.copy(ewP); showPop(bubEw, t, T0(12) + 1.2, T0(13));
+    const ewP = fw(1, 1, 36, -6.4, 5.2); bubEw.position.copy(ewP); showPop(bubEw, t, T0(12) + 1.2, T0(13));
     if (gus.visible) { bubBzz.position.set(gus.position.x - 0.5, gus.position.y + 2.6, gus.position.z); bubNext.position.set(gus.position.x - 0.4, gus.position.y + 2.4, gus.position.z); }
     showPop(bubBzz, t, T0(16) + 1.9, T0(17)); showPop(bubNext, t, T0(19) + 0.8, 1e9);
     [bubBzz, bubEw, bubNext].forEach(b => { if (b.visible) { b.updateMatrixWorld(); bandGuard(camera, b); } });
@@ -504,20 +509,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gapP = cp(GAPS[1], R);
   dir
     // S0 hook: skim over the beach crowd and out to sea while the blueprint palm draws itself
-    .follow(0, (t, u) => ({ pos: mv([-58, 4.5, SHORE + 34], [-10, 95, 150], u, k => k * k * 0.6 + 0.4 * k), look: mv([-30, 2, SHORE - 20], [0, 0, -90], u, ease.inOut) }))
+    .follow(0, (t, u) => { const a = clamp(t / 2.9), x = lerp(-150, -30, a), b = prog(t, 2.0, D(0) - 1.9, ease.inOut);
+      const p0 = [x, 5 + a * 2, SHORE + 46], l0 = [x + 10, 1.2, SHORE + 2], p1 = [-10, 95, 150], l1 = [0, 0, -90];
+      return { pos: p0.map((v, i) => lerp(v, p1[i], b)), look: l0.map((v, i) => lerp(v, l1[i], b)) }; })
     // S1-S2 trucks tip desert sand, then push in on the mound
-    .follow(T0(1), (t, u) => ({ pos: mv([NX + 34, 9, SHORE + 26], [NX + 14, 5, SHORE - 18], u), look: mv([NX + 2, 2.5, SHORE + 2], [NX - 2, 1.5, SHORE - 8], u) }))
+    .follow(T0(1), (t, u) => ({ pos: mv([NX + 34, 9, SHORE + 26], [NX + 22, 7, SHORE - 32], u), look: mv([NX + 2, 2.5, SHORE + 2], [NX, 2, SHORE - 6], u) }))
     // S3 macro tank
-    .add({ t0: T0(3), orbit: { center: [MX, 0, MZ], radius: 15, radius2: 10.5, height: 6, height2: 4.2, a0: 0.7, a1: -0.25, lookY: 1.8 }, push: 0 })
+    .add({ t0: T0(3), orbit: { center: [MX, 0, MZ], radius: 17, radius2: 13, height: 7.5, height2: 5, a0: 0.7, a1: -0.25, lookY: 3.0 }, push: 0 })
     // S4 ride beside the sea-sand dredger
-    .follow(T0(4), (t, u) => { const x = -40 + (t - T0(4)) * 9; return { pos: [x + lerp(-16, 24, ease.cruise(u)), lerp(10, 7, u), -420 + lerp(30, 24, u)], look: [x + 2, 2, -420] }; })
+    .follow(T0(4), (t, u) => { const x = -40 + (t - T0(4)) * 9, k = ease.cruise(u); return { pos: [x + lerp(36, -34, k), lerp(4, 8, k), -420 + lerp(11, 15, k)], look: [x + lerp(14, -12, k), 2.5, -420] }; })
     // S5-S6 close on the bow nozzle, then pull wide as the rainbow builds the trunk
-    .follow(T0(5), (t, u) => { const z = D0.position.z, b = prog(t, T0(6) - 0.1, 1.6, ease.inOut);
-      return { pos: [lerp(9, 48, b), lerp(8, 26, b), z + lerp(28, 46, b) + (t - T0(5)) * 0.8], look: [0, lerp(6, 4, b), z + lerp(18, 32, b)] }; })
+    .follow(T0(5), (t, u) => { const z = D0.position.z, b = prog(t, T0(6) - 0.1, 0.9, ease.inOut), s5 = clamp((t - T0(5)) / (D(5) + 0.2)), k6 = ease.cruise(clamp((t - T0(6)) / D(6)));
+      const p0 = [lerp(14, -7, s5), 8, z + 30], l0 = [0, 5.5, z + 18], p1 = [lerp(-34, 30, k6), lerp(12, 18, k6), z + 60], l1 = [0, 6, z + 30];
+      return { pos: p0.map((v, i) => lerp(v, p1[i], b)), look: l0.map((v, i) => lerp(v, l1[i], b)) }; })
     // S7 wide: satellites aim the ships, sixteen fronds grow
-    .add({ t0: T0(7), orbit: { center: [0, 0, -50], radius: 330, radius2: 285, height: 210, height2: 175, a0: 0.75, a1: 0.45, lookY: -10 }, push: 0, drift: 0 })
+    .follow(T0(7), (t, u) => ({ pos: mv([210, 85, 50], [-130, 72, -10], u, k => 0.5 * k + 0.5 * ease.smooth(k)), look: mv([60, 0, -60], [-70, 0, -100], u, k => 0.5 * k + 0.5 * ease.smooth(k)) }))
     // S8 waves chew a frond tip
-    .follow(T0(8), (t, u) => ({ pos: mv([tE.x + dEc[0] * 26 + nE[0] * 34, 9, tE.z + dEc[2] * 26 + nE[2] * 34], [tE.x + dEc[0] * 8 + nE[0] * 20, 4.5, tE.z + dEc[2] * 8 + nE[2] * 20], u),
+    .follow(T0(8), (t, u) => ({ pos: mv([tE.x + dEc[0] * 20 + nE[0] * 42, 22, tE.z + dEc[2] * 20 + nE[2] * 42], [tE.x + dEc[0] * 6 + nE[0] * 26, 12, tE.z + dEc[2] * 6 + nE[2] * 26], u),
       look: mv([tE.x + dEc[0] * 6, 1, tE.z + dEc[2] * 6], [tE.x, 1.5, tE.z], u) }))
     // S9-S10 follow the rock front around the crescent, then rise to see it whole
     .follow(T0(9), (t, u) => {
@@ -527,13 +535,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       return { pos: fly.map((v, i) => lerp(v, hi[i], b)), look: arr(lk).map((v, i) => lerp(v, hl[i], b)) };
     })
     // S11 crane sets a boulder, diver checks it
-    .add({ t0: T0(11), orbit: { center: [boulderRest.x, 0, boulderRest.z], radius: 24, radius2: 16, height: 10, height2: 6, a0: -THC + Math.PI + 0.9, a1: -THC + Math.PI + 0.35, lookY: 3 }, push: 0 })
+    .add({ t0: T0(11), orbit: { center: [boulderRest.x, 0, boulderRest.z], radius: 20, radius2: 12, height: 9, height2: 5, a0: -THC + 1.3, a1: -THC - 0.35, lookY: 3 }, push: 0 })
     // S12 stagnant lagoon beside the beach
-    .follow(T0(12), (t, u) => ({ pos: arr(fw(1, 1, lerp(102, 82, ease.cruise(u)), -15, lerp(8, 5.5, u))), look: arr(fw(1, 1, lerp(70, 60, u), -5, 2.5)) }))
+    .follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: arr(fw(1, 1, lerp(150, 54, k), lerp(-14, -10.5, k), lerp(3.2, 3.8, k))), look: arr(fw(1, 1, lerp(110, 22, k), -5, 1.6)) }; })
     // S13 the gaps open and the tide flushes through
-    .follow(T0(13), (t, u) => ({ pos: arr(cp(GAPS[1] + lerp(0.2, 0.06, ease.cruise(u)), lerp(R + 70, R + 34, ease.cruise(u)), lerp(52, 30, u))), look: arr(cp(GAPS[1], R - 25, 0)) }))
+    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: arr(cp(GAPS[1] + lerp(0.1, -0.01, k), lerp(R + 70, R - 60, k), lerp(20, 12, k))), look: arr(cp(GAPS[1] + lerp(0.0, -0.03, k), lerp(R - 10, R - 120, k), 0)) }; })
     // S14-S15 compaction rigs roll in and shake the sand
-    .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: arr(fw(3, 1, lerp(8, 92, k), lerp(13, 19, k), lerp(5, 12, k))), look: arr(fw(3, 1, lerp(30, 104, k), 0, lerp(4, 6, k))) }; })
+    .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: arr(fw(3, 1, lerp(8, 92, k), 11.5, lerp(5, 12, k))), look: arr(fw(3, 1, lerp(30, 104, k), 0, lerp(4, 6, k))) }; })
     // S16 Gus naps on a probe
     .follow(T0(16), (t, u) => { RF.g.updateMatrixWorld(true); const h = rigs[1].localToWorld(V3(4.2, 16.5, 0)); const a = lerp(1.2, 0.35, ease.cruise(u)) + A, r = lerp(13, 7.5, ease.inOut(u));
       return { pos: [h.x + Math.sin(a) * r, h.y + lerp(4, 1.2, u), h.z + Math.cos(a) * r], look: [h.x, h.y - lerp(1.0, 0.3, u), h.z] }; })
@@ -542,7 +550,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S18 golden-hour crane-out to the whole palm
     .add({ t0: T0(18), from: { pos: arr(fw(4, 1, 70, -12, 9)), look: arr(fw(4, 1, 40, 0, 3)) }, to: { pos: [330, 260, 250], look: [0, 0, -70] }, ease: ease.inOut, push: 0, drift: 0.2 })
     // S19 Gus on the frond-tip palm
-    .add({ t0: T0(19), orbit: { center: [tipP.x, tipP.y - 1, tipP.z], radius: 15, radius2: 9, height: 4, height2: 2.2, a0: A + 0.9, a1: A - 0.2, lookY: 0.6 }, push: 0 });
+    .add({ t0: T0(19), orbit: { center: [tipP.x, tipP.y - 1, tipP.z], radius: 15, radius2: 9.5, height: 6, height2: 3.6, a0: A + 0.9, a1: A - 0.2, lookY: 1.4 }, push: 0 });
 
   // punch-zooms on punchlines and numbers
   dir.punch([T0(2), T0(5), T0(9), T0(14), at(/^94$/, T0(4)), at(/^16$/, T0(7)), at(/^11$/, T0(10)), at(/^7$/, T0(10)), at(/^100$/, T0(13)), at(/^12$/, T0(15)), at(/^200$/, T0(15)), at(/^70$/, T0(17)), T0(18) + 0.6]
@@ -555,6 +563,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   [0, 1, 2].forEach(k => sfx.push({ t: T0(1) + 1.2 + k * 0.35, type: 'thud' }));
   sfx.push({ t: T0(11) + 1.9, type: 'thud' }, { t: T0(13) + 0.6, type: 'ding' }, { t: T0(16) + 1.7, type: 'thud' }, { t: T0(18) + 0.6, type: 'ding' });
 
+  // dynamic instanced meshes: their bounding spheres go stale, so never frustum-cull them
+  scene.traverse(o => { if (o.isInstancedMesh) o.frustumCulled = false; });
   // labels and bubbles draw on top
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
 

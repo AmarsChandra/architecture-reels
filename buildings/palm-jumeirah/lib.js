@@ -76,7 +76,7 @@ export function dredger(kit, parent, hullColor = 0xd8473a) {
   const bow = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.5, 3.2, 3, 1), hull); bow.rotation.y = Math.PI / 6; bow.scale.set(1.2, 1, 1); bow.position.set(17, 0.2, 0); bow.castShadow = true; g.add(bow);
   kit.box(g, [34.4, 0.6, 9.2], 0, [0, 1.6, 0], { material: white });
   kit.box(g, [16, 1.2, 7], 0, [1, 1.6, 0], { material: deck });                        // hopper rim
-  const load = kit.box(g, [15, 0.6, 6], 0, [1, 1.7, 0], { material: flatMat(kit, 0xe8d6a8) });
+  const load = kit.box(g, [15, 0.6, 6], 0, [1, 2.2, 0], { material: flatMat(kit, 0xe8d6a8) });
   kit.box(g, [7, 5, 8], 0, [-12.5, 1.8, 0], { material: white });                        // bridge
   kit.box(g, [7.4, 1.0, 8.4], 0, [-12.5, 5.6, 0], { material: dark });                    // windows
   kit.box(g, [5, 0.6, 9.6], 0, [-12.5, 6.8, 0], { material: white });

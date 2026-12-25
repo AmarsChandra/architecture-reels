@@ -158,13 +158,13 @@ export function tent(kit, parent, [x, y, z], color = 0xf4efe2, s = 1) {
   return g;
 }
 // instanced desert scrub + rocks for texture (static)
-export function scatter(parent, n, rng, okFn) {
-  const r = rng(77), geo = new THREE.IcosahedronGeometry(1, 0);
+export function scatter(parent, n, rng, okFn, [bx0, bz0, bx1, bz1] = [-620, -330, 620, 350], seed = 77) {
+  const r = rng(seed), geo = new THREE.IcosahedronGeometry(1, 0);
   const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: 0.95, flatShading: true }), n);
   const o = new THREE.Object3D(), c = new THREE.Color(), pal = [0x8f8a4a, 0x7a7a44, 0xa39a6a, 0x9b8a6b, 0x6f6a3c];
   let i = 0;
   for (let a = 0; a < n * 6 && i < n; a++) {
-    const x = -620 + r() * 1240, z = -330 + r() * 680, y = H(x, z);
+    const x = bx0 + r() * (bx1 - bx0), z = bz0 + r() * (bz1 - bz0), y = H(x, z);
     if (!okFn(x, z, y)) continue;
     const s = 0.4 + r() * r() * 1.6;
     o.position.set(x, y + s * 0.3, z); o.scale.set(s * (1 + r()), s * (0.5 + r() * 0.5), s * (1 + r())); o.rotation.set(0, r() * 6, 0); o.updateMatrix();
@@ -262,4 +262,15 @@ export function containerShip(kit, parent, len, W, hullColor, seed, rng) {
   kit.box(g, [2.7, 0.9, 2.7], 0xe8402f, [bx - 3.5, 17.6, 0]);
   g.userData.bowTop = new THREE.Vector3(len / 2 - 2, 2.3, 0);
   parent.add(g); return g;
+}
+
+// small white sea bird, faces +x. userData.flap(t)
+export function bird(kit, parent, s = 1.6) {
+  const g = new THREE.Group();
+  kit.box(g, [1.2, 0.35, 0.4], 0xf4f1ea, [0, 0, 0], { center: true });
+  kit.box(g, [0.3, 0.2, 0.2], 0xf2b632, [0.7, 0.05, 0], { center: true });
+  const wings = [-1, 1].map(sd => { const piv = new THREE.Group(); piv.position.set(0, 0.1, sd * 0.2); g.add(piv); kit.box(piv, [0.6, 0.08, 1.4], 0xdfe3e6, [0, 0, sd * 0.7], { center: true }); piv.userData.sd = sd; return piv; });
+  g.scale.setScalar(s); parent.add(g);
+  g.userData.flap = t => wings.forEach(w => (w.rotation.x = Math.sin(t * 11) * 0.8 * w.userData.sd));
+  return g;
 }
