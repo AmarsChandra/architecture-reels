@@ -59,6 +59,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const rr = rng(55), rl = []; for (let i = 0; i < 900; i++) { const x = WEST + rr() * (EAST - WEST), z = -300 + rr() * 600; if (Math.abs(z) < 14) continue; rl.push({ s: [1 + rr() * 3, 0.6 + rr() * 1.4, 1 + rr() * 3], p: [x, -12, z], c: [0x56705f, 0x8a9a7a, 0x6d7f6a][i % 3], ry: rr() * 3 }); }
     colorMesh(seabed, rl); }
   seabed.visible = false;
+  const xfloor = new THREE.Group(); scene.add(xfloor);
+  { const m = new THREE.Mesh(new THREE.PlaneGeometry(EAST - WEST, 900), kit.mat(0x2a4552)); m.rotation.x = -Math.PI / 2; m.position.set((EAST + WEST) / 2, -34, 0); m.receiveShadow = true; xfloor.add(m);
+    const rr = rng(77), L = []; for (let i = 0; i < 1400; i++) { const x = WEST + rr() * (EAST - WEST), z = -440 + rr() * 880, sz = 1.5 + rr() * 4; L.push({ s: [sz, 0.8 + rr() * 2, sz], p: [x, -34, z], c: [0x3d6270, 0x58808a, 0x1f3640, 0x6f8a72][i % 4], ry: rr() * 3 }); }
+    colorMesh(xfloor, L); }
+  xfloor.visible = false;
+  const waterDay = new THREE.Color(P.water), waterDeep = new THREE.Color(0x1c5a86);
 
   // ---------------- land ----------------
   const landMat = kit.mat(0xd8cfb8);
@@ -322,8 +328,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     else { scene.background = baseBg; scene.fog.color.copy(dayHor).lerp(goldHor, gk); scene.fog.near = 380; scene.fog.far = 1800; }
     if (gk === 0) hemi.intensity = inTun ? 1.1 : 1.5;
     sun.intensity = inTun ? 1.2 : 2.6;
-    waterMat.opacity = xrClay || xrQ ? 0.35 : xr6 ? 0.3 : xr19 ? 0.3 : 1; waterMat.depthWrite = !(xrClay || xrQ || xr6 || xr19);
+    waterMat.opacity = xrClay || xrQ ? 0.35 : xr6 ? 0.5 : xr19 ? 0.45 : 1; waterMat.depthWrite = !(xrClay || xrQ || xr6 || xr19);
     seabed.visible = xrClay || xrQ; if (!xrQ) seabed.position.set(0, 0, 0);
+    xfloor.visible = xr6 || xr19;
+    waterMat.color.copy(xr6 || xr19 ? waterDeep : waterDay);
     const tunOn = xr6 || xr19 || t >= T1(6) && t < T0(7);
     tubes.forEach(m => (m.visible = (xr6 && t > T_TUN0) || xr19)); tubeDive.visible = tubes[0].visible;
     setTubes(xr19 ? WEST : tunFront(t), PORTAL - 58);
@@ -496,7 +504,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S4-S5 low dolly along the deck as the west half sinks away; keep the east half in view
   dir.follow(T0(4), (t, u) => { const x = lerp(700, 450, ease.out(u)), k = sm((u - 0.45) / 0.55); return { pos: [x, lerp(10.5, 42, u), lerp(-10, -75, u)], look: [lerp(x - 70, x + 170, k), lerp(7, 4, u), lerp(0, 10, u)] }; });
   // S6 tunnel grows west from the new island
-  dir.follow(T0(6), (t, u) => { const f = t < T_TUN0 ? PORTAL + 60 : tunFront(t); return { pos: [f + 70, lerp(26, 36, u), 80], look: [f + 20, -18, 0] }; });
+  dir.follow(T0(6), (t, u) => ({ pos: [lerp(420, 120, u), lerp(30, 62, u), lerp(75, 125, u)], look: [lerp(250, -260, u), lerp(-6, -22, u), 0] }));
   // S7 x-ray: the island sinks into soft clay
   dir.follow(T0(7), orb(() => [UM.cx, -18, 0], 135, 110, 14, 9, Math.PI + 0.35, Math.PI - 0.1, 0, ease.linear));
   // S8-S9 the barge rams sand columns

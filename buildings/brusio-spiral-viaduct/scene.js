@@ -1,7 +1,7 @@
 // Brusio Spiral Viaduct — scene + shot list. One block per script sentence (T0(i) = start of sentence i).
 // World: a valley falling toward +x. The real line comes in from the village (west), crosses at C on the viaduct,
 // circles 310 degrees, dives under the viaduct's first arch and leaves east. A separate "pass" diorama sits at PX.
-import { withFollow, placeHud, avoidBand, checkLabels, terrain, inst } from './lib.js';
+import { withFollow, placeHud, avoidBand, checkLabels, terrain, inst, prism } from './lib.js';
 const LABELCHECK = false;
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
@@ -43,7 +43,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   samp.filter(s => s.u < uV0 - 12 || s.u > uV1 + 12).forEach(s => { const r = [1, s.x, s.z]; for (let i = 0; i < 3; i++) { Bv[i] += r[i] * (s.y - 0.6); for (let j = 0; j < 3; j++) A[i][j] += r[i] * r[j]; } });
   const det3 = m => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
   const dA = det3(A), cf = [0, 1, 2].map(k => det3(A.map((row, i) => row.map((v, j) => (j === k ? Bv[i] : v)))) / dA);
-  const plane = (x, z) => cf[0] + cf[1] * x + cf[2] * z;
+  // valley profile: a flat basin around the loop, steeper toward the village (west) and toward Italy (east)
+  const plane = (x, z) => 6 - 0.2 * (x - 90 * Math.tanh(x / 90));
+  const slope = x => -0.2 * (1 - 1 / Math.cosh(x / 90) ** 2);
   const nz = (x, z) => Math.sin(x * 0.031 + z * 0.017) * 0.6 + Math.sin(x * 0.013 - z * 0.029) * 0.9 + Math.sin(x * 0.071 + z * 0.053) * 0.35;
   const ZR = ZN - 52, ZRD = ZN - 32;                         // river, road
   const MN = 112, MS = ZN - 80;                              // mountain feet (north / south)
@@ -60,10 +62,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     let y = base(x, z);
     let best = null, bd = 1e9;
     for (const s of offS) { const d = (s.x - x) ** 2 + (s.z - z) ** 2; if (d < bd) { bd = d; best = s; } }
-    const d = Math.sqrt(bd), yt = best.y - 0.55;
-    const wf = 3 + Math.abs(yt - y) * 1.5, w = 1 - smooth(0, 1, (d - 4.5) / wf);
-    y = lerp(y, yt, d < 4.5 ? 1 : w);
-    for (const s of zoneS) { const dd = Math.hypot(s.x - x, s.z - z); if (dd < 8) y = Math.min(y, s.y - 4 - (8 - dd) * 0.2); }
+    const d = Math.sqrt(bd), yt = best.y - 0.7;
+    const wf = 3 + Math.abs(yt - y) * 1.5, w = 1 - smooth(0, 1, (d - 6) / wf);
+    y = lerp(y, yt, d < 6 ? 1 : w);
+    for (const s of zoneS) { const dd = Math.hypot(s.x - x, s.z - z); if (dd < 40) y = Math.min(y, s.y - 4.5 + Math.max(0, dd - 5) * 0.7); }
+    for (const s of offS) { const dd = Math.hypot(s.x - x, s.z - z); if (dd < 40) y = Math.min(y, s.y - 0.7 + Math.max(0, dd - 6.5) * 0.7); }   // cuttings: never above a track bed
     return y;
   }
   const cols = { g1: new THREE.Color(0x8cc16b), g2: new THREE.Color(0x7db55f), rock: new THREE.Color(0x8f8a84), rock2: new THREE.Color(0xa59f97), snow: new THREE.Color(0xf4f6f8), water: new THREE.Color(0x5fa6c9), road: new THREE.Color(0x6d6f73), bed: new THREE.Color(0xa89b86) };
@@ -71,6 +74,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (Math.abs(z - ZR) < 6 && y < plane(x, z) - 0.6) c.copy(cols.water);
     else if (Math.abs(z - ZRD) < 3.2 && Math.abs(x) < 900) c.copy(cols.road);
     else if (y > plane(x, z) + 150) c.copy(cols.snow);
+    else if (sl > 1.05 && y < plane(x, z) + 40) c.set(0xb3a58f);
     else if (sl > 1.05) c.copy(cols.rock);
     else if (sl > 0.75 && y > plane(x, z) + 30) c.copy(cols.rock2);
     else c.copy((Math.floor(x / 21) + Math.floor(z / 15)) % 2 ? cols.g1 : cols.g2);
@@ -83,7 +87,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   terrB.visible = false;
   // river surface + foam flecks (motion on the valley floor)
   const river = []; const foamM = kit.mat(0xe8f4fa);
-  for (let x = -700; x < 700; x += 20) { const m = kit.box(scene, [21, 0.1, 9], 0, [x + 10, plane(x + 10, ZR) - 1.7, ZR], { material: kit.mat(0x6fb3d2, { roughness: 0.3 }) }); m.rotation.z = Math.atan(cf[1]); m.castShadow = false; river.push(m); }
+  for (let x = -700; x < 700; x += 20) { const m = kit.box(scene, [21, 0.1, 9], 0, [x + 10, plane(x + 10, ZR) - 1.7, ZR], { material: kit.mat(0x6fb3d2, { roughness: 0.3 }) }); m.rotation.z = Math.atan(slope(x + 10)); m.castShadow = false; river.push(m); }
   const foam = []; for (let i = 0; i < 70; i++) { const m = kit.box(scene, [2.2, 0.12, 0.5], 0, [0, 0, 0], { material: foamM }); m.castShadow = false; foam.push({ m, x0: -700 + i * 20, dz: ((i * 37) % 7) - 3 }); }
   on(t => foam.forEach(f => { const x = -700 + (((f.x0 + 700) + t * 9) % 1400); f.m.position.set(x, plane(x, ZR) - 1.55, ZR + f.dz); }));
 
@@ -199,8 +203,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const g = new THREE.Group(); g.position.set(x, y - 0.5, z); g.rotation.y = ry; scene.add(g);
     kit.box(g, [w, h + 0.5, d], c, [0, 0, 0]);
     for (let yy = 1.6; yy < h; yy += 2.6) for (let xx = -w / 2 + 1.2; xx < w / 2 - 0.6; xx += 2.2) kit.box(g, [0.9, 1.0, d + 0.08], 0x3b4652, [xx + 0.45, yy, 0], { roughness: 0.3 });
-    const rf = new THREE.Mesh(new THREE.CylinderGeometry(0.01, d * 0.62, w + 0.6, 4, 1), (x * 7 + z) % 2 > 0 ? roofM : roofM2);
-    rf.rotation.z = Math.PI / 2; rf.rotation.x = Math.PI / 4; rf.scale.set(1, 1, 0.55); rf.position.y = h + 0.5 + d * 0.22; rf.castShadow = true; g.add(rf);
+    const rf = prism(g, [[-d / 2 - 0.6, 0], [d / 2 + 0.6, 0], [0, d * 0.42]], w + 0.8, Math.abs(Math.round(x * 7 + z)) % 2 ? roofM : roofM2);
+    rf.rotation.y = Math.PI / 2; rf.position.y = h + 0.5;
     occupied.push([x, z, Math.max(w, d) / 2]);
     return g;
   };
@@ -214,7 +218,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // church (tower + nave)
   const CH = [START.x + 70, ZN + 34];
   { const y = base(CH[0], CH[1]) - 0.5, g = new THREE.Group(); g.position.set(CH[0], y, CH[1]); scene.add(g);
-    kit.box(g, [18, 9, 10], 0xf4efe6, [0, 0, 0]); const rf = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 7.4, 18.6, 4, 1), roofM2); rf.rotation.z = Math.PI / 2; rf.rotation.x = Math.PI / 4; rf.scale.set(1, 1, 0.6); rf.position.y = 10.5; g.add(rf);
+    kit.box(g, [18, 9, 10], 0xf4efe6, [0, 0, 0]); const rf = prism(g, [[-5.8, 0], [5.8, 0], [0, 4.5]], 18.8, roofM2); rf.rotation.y = Math.PI / 2; rf.position.y = 9;
     kit.box(g, [4.5, 24, 4.5], 0xf4efe6, [11, 0, 0]); kit.box(g, [4.6, 2, 4.6], 0x3b4652, [11, 18, 0]);
     const sp = new THREE.Mesh(new THREE.ConeGeometry(3.4, 8, 4), roofM2); sp.position.set(11, 28, 0); sp.rotation.y = Math.PI / 4; sp.castShadow = true; g.add(sp);
     occupied.push([CH[0] + 4, CH[1], 14]); }
@@ -223,7 +227,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const nx = stP.hz, nzz = -stP.hx, yaw = Math.atan2(-stP.hz, stP.hx);
     const g = new THREE.Group(); g.position.set(stP.x + nx * 6, stP.y - 0.6, stP.z + nzz * 6); g.rotation.y = yaw; scene.add(g);
     kit.box(g, [40, 0.9, 4], 0xd9d4cb, [0, 0, 0]); kit.box(g, [12, 5, 6], 0xe8d6b8, [0, 0.9, 4.5]);
-    const rf = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 4.6, 13, 4, 1), roofM); rf.rotation.z = Math.PI / 2; rf.rotation.x = Math.PI / 4; rf.scale.set(1, 1, 0.5); rf.position.set(0, 7.2, 4.5); g.add(rf); }
+    const rf = prism(g, [[-3.6, 0], [3.6, 0], [0, 2.6]], 13, roofM); rf.rotation.y = Math.PI / 2; rf.position.set(0, 5.9, 4.5); }
   // people: villagers walking, spectators at a viewpoint south of the loop
   const walkers = []; const rp = rng(4);
   for (let i = 0; i < 40; i++) { const x = VX0 - 40 + rp() * 150, z = ZRD + (rp() < 0.5 ? -4.6 : 4.6) + (rp() - 0.5); const p = kit.person(scene, [x, base(x, z), z]); walkers.push({ p, x0: x, z, v: (rp() < 0.5 ? -1 : 1) * (1 + rp()) }); }
@@ -236,14 +240,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // cars on the valley road
   const cars = [];
   for (let i = 0; i < 14; i++) { const c = kit.car(scene, [0, 0, 0], style.PALETTE.cars[i % 7], 0); cars.push({ c, x0: i * 101, v: i % 2 ? 13 : -11, lane: i % 2 ? -1.5 : 1.5 }); }
-  on(t => cars.forEach(o => { const x = -700 + (((o.x0 + o.v * t) % 1400) + 1400) % 1400, z = ZRD + o.lane; o.c.position.set(x, base(x, z) - 0.05, z); o.c.rotation.set(0, o.v > 0 ? 0 : Math.PI, (o.v > 0 ? 1 : -1) * Math.atan(cf[1])); }));
+  on(t => cars.forEach(o => { const x = -700 + (((o.x0 + o.v * t) % 1400) + 1400) % 1400, z = ZRD + o.lane; o.c.position.set(x, base(x, z) - 0.05, z); o.c.rotation.set(0, o.v > 0 ? 0 : Math.PI, (o.v > 0 ? 1 : -1) * Math.atan(slope(x))); }));
   // trees (instanced)
+  const a5 = P(uV0 + 5.5 * SPL), corridor = (x, z) => { const L2 = a5.x * a5.x + a5.z * a5.z, k = clamp((x * a5.x + z * a5.z) / L2); return Math.hypot(x - a5.x * k, z - a5.z * k); };
   const tr = rng(33), crowns = [], trunks = [];
   for (let n = 0; n < 9000 && crowns.length < 1300; n++) {
     const x = -700 + tr() * 1400, z = MS - 120 + tr() * (MN - MS + 230);
     const inLoop = Math.hypot(x, z) < R - 9;
+    if (Math.hypot(x - 0.423 * 32, z - (zC - 0.906 * 32)) < 22) continue;
     if (!inLoop && !freeAt(x, z, 1.5)) continue;
-    if (inLoop && (tr() < 0.55 || Math.hypot(x - 0, z - 0) < 14)) continue;
+    if (inLoop && (tr() < 0.55 || Math.hypot(x - 0, z - 0) < 14 || corridor(x, z) < 22)) continue;
     const y = base(x, z), sl = Math.abs(base(x + 3, z) - y) / 3 + Math.abs(base(x, z + 3) - y) / 3;
     if (sl > 1.1 || y > plane(x, z) + 140) continue;
     if (Math.abs(x) < 330 && z > MS && z < MN && !inLoop && tr() < 0.6) continue;   // keep the valley floor open-ish
@@ -295,22 +301,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const l = x - PX, d = z - zc(x), ad = Math.abs(d);
     let y = yt(clamp(x, PX - 330, PX + 440)) - 0.55;
     y += Math.max(0, ad - 6) * 0.28 + nz(x * 2, z * 2) * Math.min(1, Math.max(0, ad - 6) / 10) * 3;
-    y += 160 * smooth(110, 260, ad) * (0.7 + 0.3 * Math.sin(x * 0.02 + Math.sign(d)));
-    for (const [px, pz, h, r] of [[PX - 150, 210, 160, 60], [PX + 60, -230, 190, 70], [PX + 230, 200, 150, 55], [PX - 260, -190, 140, 60]]) y += h * Math.exp(-((x - px) ** 2 + (z - pz) ** 2) / (2 * r * r));
+    y += 160 * smooth(110, 260, ad) * (0.7 + 0.3 * Math.sin(x * 0.02 + Math.sign(d))) * (d > 0 ? 1 - smooth(-40, 120, l) : 1);
+    for (const [px, pz, h, r] of [[PX - 150, 210, 160, 60], [PX + 60, -230, 190, 70], [PX - 260, -190, 140, 60]]) y += h * Math.exp(-((x - px) ** 2 + (z - pz) ** 2) / (2 * r * r));
     for (const [lx, lz, rx, rz] of [[PX - 130, 62, 70, 30], [PX + 40, -70, 50, 26]]) { const q = ((x - lx) / rx) ** 2 + ((z - lz) / rz) ** 2; if (q < 1.4) y = lerp(y, yTop - 6, smooth(1.4, 0.9, q)); }
-    if (l > 150) y -= (l - 150) * 0.5 * smooth(-10, 60, d) * smooth(150, 260, x - PX);   // the land falls away toward Italy
+    if (l > -20) y -= Math.min(380, (l + 20) * 1.0) * smooth(-2, 40, d);   // the land falls away toward Italy
     return y;
   }
   const pcol = (c, y, sl, x, z) => {
-    for (const [lx, lz, rx, rz] of [[PX - 130, 62, 70, 30], [PX + 40, -70, 50, 26]]) if (((x - lx) / rx) ** 2 + ((z - lz) / rz) ** 2 < 0.95) { c.set(0x5c9fc4); return; }
+    for (const [lx, lz, rx, rz] of [[PX - 130, 62, 70, 30], [PX + 40, -70, 50, 26]]) if (((x - lx) / rx) ** 2 + ((z - lz) / rz) ** 2 < 0.95 && y < yTop - 3) { c.set(0x5c9fc4); return; }
     if (Math.abs(z - zc(x)) < 3.5 && x < PX + 440) c.copy(cols.bed);
-    else if (y > yTop + 50 || (y > yTop + 15 && sl < 0.6)) c.copy(cols.snow);
+    else if (y > yTop + 70) c.copy(cols.snow);
     else if (sl > 0.9) c.copy(cols.rock);
     else c.set((Math.floor(x / 19) + Math.floor(z / 13)) % 2 ? 0x9cb878 : 0x8daa6c);
   };
   terrain(scene, [PX - 600, -560, PX + 700, 560], 8, Hp, pcol);
   const passTrack = buildTrack(Q, 0, 760);
   const passWater = []; for (const [lx, lz, rx, rz] of [[PX - 130, 62, 70, 30], [PX + 40, -70, 50, 26]]) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 28), kit.mat(0x6fb3d2, { roughness: 0.25 })); m.rotation.x = -Math.PI / 2; m.scale.set(rx * 0.97, rz * 0.97, 1); m.position.set(lx, yTop - 4.2, lz); scene.add(m); passWater.push(m); }
+  { const rt = rng(77); for (let i = 0; i < 40; i++) { const x = PX + 330 + rt() * 160, z = 150 + rt() * 140, y = Hp(x, z); if (Math.abs(Hp(x + 6, z) - y) > 4) continue; kit.box(scene, [8 + rt() * 6, 5 + rt() * 5, 7 + rt() * 4], [0xf0e6d2, 0xe3cfae, 0xdcd3c3][i % 3], [x, y - 0.5, z]); } }   // the town far below
   const hikers = kit.crowd(scene, 14, [PX - 30, 14, PX + 30, 22], 0, 8);
   hikers.forEach(h => (h.position.y = Hp(h.position.x, h.position.z)));
   { const g = new THREE.Group(); const x = PX - 20, z = zc(x) - 12; g.position.set(x, Hp(x, z) - 0.5, z); scene.add(g); kit.box(g, [16, 7, 9], 0x9a8f80, [0, 0, 0]); kit.box(g, [16.4, 0.6, 9.4], 0x6b6f75, [0, 7, 0]); }
@@ -341,11 +348,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   hud('UNESCO WORLD HERITAGE', 0, 0.72, 0.075, T0(18) + 0.2, T0(19));
   hud('2008', 0, -0.7, BIG, t2008, T0(19));
   hud('BRUSIO SPIRAL VIADUCT', 0, 0.74, 0.075, T0(19) + 0.5, END + 1);
-  hud('Bernina line · Switzerland · 1908', 0, 0.5, 0.045, T0(19) + 1.0, END + 1);
+  hud('Bernina line · Switzerland · 1908', 0, 0.5, 0.045, T0(19) + 1.0, T0(20));
   const lblBrusio = kit.label(scene, 'BRUSIO', [START.x + 75, base(START.x + 75, ZN + 34) + 40, ZN + 34], 14); lblBrusio.name = 'brusio'; lblBrusio.visible = false;
   const warn = kit.label(scene, '!', [0, 0, 0], 7, { color: '#ff4a2e', stroke: '#ffffff' }); warn.name = 'warn'; warn.visible = false;
-  const bOne = kit.bubble(scene, 'One!', [0, 0, 0], 1.6); bOne.name = 'one'; bOne.visible = false;
-  const bTwo = kit.bubble(scene, 'Two!?', [0, 0, 0], 1.6); bTwo.name = 'two'; bTwo.visible = false;
+  const bOne = kit.bubble(scene, 'One!', [0, 0, 0], 2.6); bOne.name = 'one'; bOne.visible = false;
+  const bTwo = kit.bubble(scene, 'Two!?', [0, 0, 0], 2.6); bTwo.name = 'two'; bTwo.visible = false;
   const bNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1.6); bNext.name = 'next'; bNext.visible = false;
 
   // ---------------- helpers ----------------
@@ -353,7 +360,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const vis = (o, t, a, b) => (o.visible = t >= a && t < b);
   const side = (u, off, up = 0) => { const p = P(u); return [p.x + p.hz * off, p.y + up, p.z - p.hx * off]; };   // +off = right of travel (outside of the loop)
   const pC = P(uUp), pL = P(uLow);
-  const GUSU = uUp + 3.5, gusSeat = () => { const s = side(GUSU, 2.35, -0.6 + 1.0); return V3(s[0], s[1], s[2]); };
+  const GUSU = uUp + 0.5, gusSeat = () => { const s = side(GUSU, 2.35, -0.6 + 1.0); return V3(s[0], s[1], s[2]); };
 
   // train paths over time
   const uNaive = t => {
@@ -373,7 +380,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return uUp - 40 + 11 * (t - T0(19));
   };
   const uB2 = t => t < T0(19) ? uB - 50 + 12 * (t - T0(18)) : uB - 90 + 10 * (t - T0(19));
-  const uPass = t => t < T0(17) ? 230 + 14 * (t - T0(16)) : 320 + 16 * (t - T0(17));
+  const uPass = t => t < T0(17) ? 230 + 14 * (t - T0(16)) : 345 + 17 * (t - T0(17));
 
   // ---------------- timeline ----------------
   on(t => {
@@ -444,7 +451,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.copy(a.lerp(b, k)); gus.rotation.set(0, Math.PI + (t > T0(3) ? Math.sin(t * 9) * 0.35 : 0), t > T0(3) ? Math.sin(t * 13) * 0.12 : 0);
       gus.userData.flap(t, k < 0.98 || t > T0(3) + 0.2);
     } else if (t >= T0(15) && t < T0(16)) {       // the count
-      gOn = true; gus.scale.setScalar(1.3); const s = gusSeat(); gus.position.copy(s);
+      gOn = true; gus.scale.setScalar(1.8); const s = gusSeat(); gus.position.copy(s);
       const k = (t - T0(15)) / D(15), look = k < 0.42 ? 0.0 : -0.9;
       gus.rotation.set(0, Math.atan2(pC.hx, pC.hz) + look + Math.sin(t * 7) * 0.15, k > 0.42 ? -0.25 : 0);
       gus.position.y += Math.abs(Math.sin(t * 10)) * 0.08; gus.userData.flap(t, (k > 0.2 && k < 0.3) || (k > 0.7 && k < 0.8));
@@ -454,31 +461,32 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     gus.visible = gOn;
     const gp = gus.position;
-    bOne.position.set(gp.x, gp.y + 2.0, gp.z); vis(bOne, t, T0(15) + 0.25 * D(15), T0(15) + 0.62 * D(15)); if (bOne.visible) pop(bOne, t, T0(15) + 0.25 * D(15));
-    bTwo.position.set(gp.x, gp.y + 2.0, gp.z); vis(bTwo, t, T0(15) + 0.72 * D(15), T0(16)); if (bTwo.visible) pop(bTwo, t, T0(15) + 0.72 * D(15));
+    bOne.position.set(gp.x, gp.y + 2.6, gp.z); vis(bOne, t, T0(15) + 0.25 * D(15), T0(15) + 0.62 * D(15)); if (bOne.visible) pop(bOne, t, T0(15) + 0.25 * D(15));
+    bTwo.position.set(gp.x, gp.y + 2.6, gp.z); vis(bTwo, t, T0(15) + 0.72 * D(15), T0(16)); if (bTwo.visible) pop(bTwo, t, T0(15) + 0.72 * D(15));
     bNext.position.set(gp.x, gp.y + 2.0, gp.z); vis(bNext, t, T0(20) + 1.0, 1e9); if (bNext.visible) pop(bNext, t, T0(20) + 1.0);
   });
 
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera, { push: 0.12, drift: 0.18 }));
   const NT = t => N(uNaive(t));
+  const camGround = (x, z) => (Math.abs(x) < 320 && z > MS && z < MN ? berm(x, z) : base(x, z));
   const trainPos = (fn, u) => fn(u - CAR * 0.6);
   // S0 hook: low chase beside the rushing train through the village
-  dir.follow(0, (t, u) => { const p = N(uNaive(t) - 8); return { pos: [p.x + lerp(10, 2, u), p.y + lerp(2.2, 3.4, u), p.z + lerp(6.5, 7.5, u)], look: [p.x + 14, p.y + 1.6, p.z - 0.5] }; });
+  dir.follow(0, (t, u) => { const h = uNaive(t), p = N(h - lerp(30, 14, u)), q = N(h - 3); return { pos: [p.x, p.y + lerp(2.0, 3.2, u), p.z + lerp(5.8, 7.2, u)], look: [q.x, q.y + 2.2, q.z] }; });
   // S1 aerial: track unrolls down the valley
   dir.follow(T0(1), (t, u) => { const p = NT(t); return { pos: [p.x - 40 + 40 * u, p.y + 38 - 6 * u, p.z + 62 - 8 * u], look: [p.x + 60 + 40 * u, p.y - 4, p.z] }; });
   // S2-S3: Gus lands, wheels slide
   dir.follow(T0(2), (t, u) => { const p = N(uNaive(t) - 6); const k = smooth(0.12, 0.45, u); return { pos: [p.x + lerp(9, 5.5, k), p.y + lerp(7.5, 1.4, k), p.z + lerp(10, 5.8, k)], look: [p.x - 1, p.y + lerp(3.5, 0.8, k), p.z] }; });
   // S4: gradient triangle
-  dir.add({ t0: T0(4), from: { pos: [TRX + 10, trY + 6, TRZ - 62], look: [TRX + 60, trY - 4, TRZ] }, to: { pos: [TRX + 75, trY + 2, TRZ - 48], look: [TRX + 85, trY - 5, TRZ] }, drift: 0.12 });
+  dir.add({ t0: T0(4), from: { pos: [TRX + 30, trY + 4, TRZ - 45], look: [TRX + 60, trY - 3, TRZ] }, to: { pos: [TRX + 88, trY + 1, TRZ - 30], look: [TRX + 96, trY - 4, TRZ] }, drift: 0.12 });
   // S5: switchbacks from above
-  dir.add({ t0: T0(5), from: { pos: [zx0 - 60, 160, ZN - 210], look: [zx0 + 120, 0, ZN + 60] }, to: { pos: [zx0 + 40, 130, ZN - 190], look: [zx0 + 160, 0, ZN + 60] }, drift: 0.1 });
+  dir.add({ t0: T0(5), from: { pos: [zx0 - 70, 175, ZN - 150], look: [zx0 + 120, 0, ZN + 60] }, to: { pos: [zx0 + 30, 140, ZN - 140], look: [zx0 + 160, 0, ZN + 60] }, drift: 0.1 });
   // S6: the village of Brusio squeezed by the valley walls
   dir.add({ t0: T0(6), from: { pos: [START.x - 70, base(START.x, ZN) + 45, ZN - 95], look: [START.x + 90, base(START.x, ZN) + 8, ZN + 30] }, to: { pos: [START.x + 20, base(START.x, ZN) + 30, ZN - 80], look: [START.x + 120, base(START.x, ZN) + 4, ZN + 40] }, drift: 0.15 });
   // S7-S8: the line curls into a loop (aerial orbit)
   dir.add({ t0: T0(7), orbit: { center: [0, Y0 - 25, -25], radius: 210, radius2: 165, height: 150, height2: 120, a0: -0.25, a1: 0.55, lookY: 0 }, push: 0 });
   // S9: chase the train round the curve and under its own track
-  dir.follow(T0(9), (t, u) => { const h = uReal(t), p = P(h - 34), q = P(h + 6); return { pos: [p.x + (p.hz) * lerp(14, 9, u), p.y + lerp(8, 5, u), p.z - p.hx * lerp(14, 9, u)], look: [q.x, q.y + 2, q.z] }; });
+  dir.follow(T0(9), (t, u) => { const h = uReal(t), p = P(h - 34), q = P(h + 6); const x = p.x - p.hz * lerp(12, 8, u), z = p.z + p.hx * lerp(12, 8, u); return { pos: [x, Math.max(p.y + lerp(9, 6, u), camGround(x, z) + 4), z], look: [q.x, q.y + 2, q.z] }; });
   // S10-S11: close on the floating upper track
   dir.add({ t0: T0(10), from: { pos: side(uUp - 20, 22, -6), look: side(uUp + 6, 0, -2) }, to: { pos: side(uUp + 20, 16, -10), look: side(uUp + 8, 0, -3) }, push: 0.05, drift: 0.12 });
   // S12: the arches rise one by one
@@ -486,18 +494,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S13-S14: fly through arch 5, then rise over the loop as the lap lights up
   { const s = spans[5], c = V3(s.mid.x, s.ybot + 1.6 + 4.2, s.mid.z), nx = s.mid.hz, nzz = -s.mid.hx;
     dir.follow(T0(13), (t, u) => {
-      const k1 = smooth(0, 0.3, u), k2 = smooth(0.25, 1, u);
-      const a = V3(c.x + nx * 30, c.y + 0.5, c.z + nzz * 30), b = V3(c.x - nx * 30, c.y + 3, c.z - nzz * 30), top = V3(-60, Y0 + 110, -150);
-      const pos = a.clone().lerp(b, k1).lerp(top, k2), look = V3(c.x - nx * 60, c.y, c.z - nzz * 60).lerp(V3(0, Y0 - 25, 0), k2);
+      const k1 = smooth(0, 0.17, u), k2 = smooth(0.1, 0.36, u);
+      const a = V3(c.x + nx * 30, c.y + 0.5, c.z + nzz * 30), b = V3(c.x - nx * 30, c.y + 3, c.z - nzz * 30), top = V3(-40, Y0 + 85, -170);
+      const hp = P(uReal(t) - 10), pos = a.clone().lerp(b, k1).lerp(top, k2), look = V3(c.x - nx * 60, c.y, c.z - nzz * 60).lerp(V3(hp.x, hp.y, hp.z), smooth(0.08, 0.3, u)).lerp(V3(0, Y0 - 25, 0), smooth(0.55, 0.95, u));
       return { pos: pos.toArray(), look: look.toArray() }; }); }
   // S15: Gus counts trains — start close on Gus, pull back to frame the arch below
   dir.follow(T0(15), (t, u) => { const g = gusSeat(), k = smooth(0.35, 0.7, u); const o = V3(pC.hz, 0, -pC.hx);
-    const near = g.clone().addScaledVector(o, 9).add(V3(-pC.hx * 3, 1.5, -pC.hz * 3)), far = g.clone().addScaledVector(o, 34).add(V3(-pC.hx * 10, -10, -pC.hz * 10));
-    const pos = near.lerp(far, k), look = g.clone().add(V3(0, 1, 0)).lerp(V3(pL.x, (pL.y + g.y) / 2 - 2, pL.z), k);
+    const near = g.clone().addScaledVector(o, 9).add(V3(-pC.hx * 3, 1.5, -pC.hz * 3)), far = g.clone().addScaledVector(o, 40).add(V3(-pC.hx * 6, -8, -pC.hz * 6));
+    const pos = near.lerp(far, k), look = g.clone().add(V3(0, 1, 0)).lerp(V3(pL.x, g.y - 8, pL.z), k);
     return { pos: pos.toArray(), look: look.toArray() }; });
   // S16: over the open pass; S17: down toward Italy
-  dir.follow(T0(16), (t, u) => { const p = Q(uPass(t)); return { pos: [p.x - 50 + 30 * u, p.y + 30 - 6 * u, p.z + 75 - 25 * u], look: [p.x + 10, p.y + 2, p.z] }; });
-  dir.follow(T0(17), (t, u) => { const p = Q(uPass(t)); return { pos: [p.x - 30 + 20 * u, p.y + 14 + 50 * u, p.z - 40 - 60 * u], look: [p.x + 30 + 120 * u, p.y - 40 * u, p.z + 40 * u] }; });
+  dir.follow(T0(16), (t, u) => { const p = Q(uPass(t)); return { pos: [p.x - 40 + 34 * u, p.y + 16 - 4 * u, p.z - 48 + 14 * u], look: [p.x - 8, p.y + 1, p.z + 20] }; });
+  dir.follow(T0(17), (t, u) => { const p = Q(uPass(t)); return { pos: [p.x - 30 + 20 * u, p.y + 22 + 40 * u, p.z - 38 - 20 * u], look: [p.x + 90 + 60 * u, p.y - 40 - 80 * u, p.z + 90 + 40 * u] }; });
   // S18: UNESCO orbit around the loop with two trains
   dir.add({ t0: T0(18), orbit: { center: [10, Y0 - 22, -20], radius: 150, radius2: 120, height: 55, height2: 45, a0: 2.6, a1: 1.7, lookY: 0 }, push: 0 });
   // S19: golden hero sweep

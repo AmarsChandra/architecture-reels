@@ -77,6 +77,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 26; n++) hkBumps.push([-480 + rH() * 960, -300 + rH() * 560, 50 + rH() * 120, 50 + rH() * 70]);
   const hkH = (x, z) => { let h = 0; hkBumps.forEach(([bx, bz, bh, br]) => (h = Math.max(h, bump(x, z, bx, bz, bh, br)))); return h * clamp((330 - z) / 90) + 4 + 6 * Math.sin(x * 0.03) * Math.cos(z * 0.04); };
   terrain(THREE, scene, [1000, 700], [70, 50], hkH, { pos: [KX, 0, HZ], top: 170 });
+  { const rT = rng(5); let n = 0;
+    for (let k = 0; k < 3000 && n < 420; k++) { const x = -480 + rT() * 960, z = -330 + rT() * 640, h = hkH(x, z); if (h < 12) continue; kit.tree(scene, [KX + x, h - 0.5, HZ + z], 5 + rT() * 4); n++; } }
   // dream airport slab: two halves hinged at the middle
   const dream = new THREE.Group(); scene.add(dream);
   const halves = [-1, 1].map(s => {
@@ -92,7 +94,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hY = (wx, wz) => hkH(wx - KX, wz - HZ);
   const dreamY = hkH(40, -40) + 6;
   const lblBang = kit.label(scene, '!', [0, 0, 0], 20, { color: '#ff4a2e', stroke: '#ffffff' }); lblBang.visible = false;
-  const lblNoFlat = kit.label(scene, 'NO FLAT LAND', [KX - 150, 180, HZ + 28], 14); lblNoFlat.visible = false;
+  const lblNoFlat = kit.label(scene, 'NO FLAT LAND', [KX - 170, 150, HZ + 10], 12); lblNoFlat.visible = false;
 
   // =====================================================================
   // C. CHEK LAP KOK — island at the origin, Lantau to the south (+z)
@@ -106,6 +108,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const isl = terrain(THREE, scene, [330, 170], [56, 30], islandH, { top: 75 });
   const islandMat = isl.material;
   const peaks = [[-70, -8, 70], [30, 18, 56], [98, -22, 42], [-128, 26, 30]];
+  const islTrees = []; const rI = rng(42);
+  for (let n = 0; n < 900 && islTrees.length < 170; n++) {
+    const x = -150 + rI() * 300, z = -72 + rI() * 144, b = islandH(x, z);
+    if (b < 4) continue;
+    const tr = kit.tree(scene, [x, b, z], 3 + rI() * 2.5); tr.rotation.y = rI() * 6; islTrees.push({ tr, x, z, b });
+  }
+  const islK = (mt, x) => prog(mt, T0(6) + 1.0 + ((x + 140) / 260) * 2.6, 1.4, ease.inOut);
+  const flatY = (b, k) => (b > 6 ? lerp(b, 6 + (b - 6) * 0.04, k) : b);
+  // construction kit on the growing platform (S11-S12): compaction stripes, sand piles, dump trucks
+  const cons = new THREE.Group(); scene.add(cons);
+  for (let x = -290; x < 290; x += 16) kit.box(cons, [7, 0.25, 250], 0xd6c595, [x, 5.8, 0]);
+  const rC = rng(8), piles = [];
+  for (let n = 0; n < 40; n++) { const m = new THREE.Mesh(new THREE.ConeGeometry(6 + rC() * 6, 6 + rC() * 5, 6), kit.mat(0xcdb57d)); m.position.set(-270 + rC() * 540, 8, (rC() < 0.5 ? -1 : 1) * (80 + rC() * 40)); m.castShadow = true; cons.add(m); piles.push(m); }
+  const trucks = [];
+  for (let n = 0; n < 26; n++) { const g = new THREE.Group(); cons.add(g); kit.box(g, [3, 3, 3], 0xf2b632, [3, 0, 0]); kit.box(g, [6, 2.6, 3.2], 0x8a7a5a, [-1.5, 0.4, 0]); kit.box(g, [6, 0.8, 3.2], 0x333333, [0, -0.6, 0]); trucks.push({ g, z: -110 + (n % 13) * 18, v: (n % 2 ? 1 : -1) * (14 + n % 3 * 4), x0: n * 47 }); }
   // Lantau + Tung Chung town (context)
   terrain(THREE, scene, [1700, 800], [80, 40], (x, z) => {
     let h = 0; [[-500, 250, 210, 150], [-150, 200, 160, 140], [250, 260, 190, 160], [600, 200, 150, 130], [0, 380, 230, 200]].forEach(([bx, bz, bh, br]) => (h = Math.max(h, bump(x, z, bx, bz, bh, br))));
@@ -153,6 +170,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.box(g, [560, 0.3, 11], 0x3a3f45, [280, 0, 0]);
     for (let x = 12; x < 550; x += 18) kit.box(g, [9, 0.35, 0.8], 0xffffff, [x, 0.01, 0]);
     for (const e of [6, 552]) for (let k = -4; k <= 4; k++) kit.box(g, [6, 0.36, 0.7], 0xffffff, [e, 0.01, k * 1.15]);
+    for (let x = 4; x < 560; x += 9) for (const e of [-6.2, 6.2]) kit.box(g, [0.7, 0.7, 0.7], 0xffe08a, [x, 0, e], { emissive: 0xffc040, emissiveIntensity: 0.6 });
     rwys.push(g);
     kit.box(apt, [560, 0.2, 6], 0x6b7076, [0, G, z * 0.78]);
   }
@@ -221,7 +239,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const patch = new THREE.Group(); patch.position.set(SP.x, G, SP.z); scene.add(patch);
   kit.box(patch, [50, 6, 50], 0xb9b2a4, [0, -6, 0]); kit.box(scene, [52, 0.4, 52], 0x3a2f28, [SP.x, G - 6.2, SP.z]);
   for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { kit.box(patch, [0.6, 3, 0.6], 0xffffff, [i * 16, 0, j * 16]); kit.box(patch, [0.9, 0.9, 0.9], 0xe8402f, [i * 16, 3, j * 16], { unique: true, emissive: 0xff2a00, emissiveIntensity: 0 }); }
-  const refLine = kit.rod(apt, [SP.x - 32, G + 3.4, SP.z + 16], [SP.x + 32, G + 3.4, SP.z + 16], 0.15, 0xff3a2a, { emissive: 0xff2a00, emissiveIntensity: 0.8 });
+  const refLine = kit.rod(apt, [SP.x - 32, G + 3.7, SP.z + 26], [SP.x + 32, G + 3.7, SP.z + 26], 0.15, 0xff3a2a, { emissive: 0xff2a00, emissiveIntensity: 0.8 });
   const surveyor = kit.person(apt, [SP.x - 30, G, SP.z + 22], 1.2);
   kit.rod(apt, [SP.x - 28, G, SP.z + 22], [SP.x - 28, G + 2.4, SP.z + 22], 0.12, 0xf2b632);
   kit.box(apt, [0.8, 0.6, 0.6], 0x333333, [SP.x - 28, G + 2.4, SP.z + 22]);
@@ -282,8 +300,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl1998 = kit.label(scene, 'OPENS 1998', [BX, 108, BZ], 22); lbl1998.visible = false;
 
   // titles
-  const title = kit.label(scene, 'CHEK LAP KOK', [TX, 100, 0], 40); title.visible = false;
-  const sub = kit.label(scene, 'Hong Kong · 1998', [TX, 72, 0], 17); sub.visible = false;
+  const title = kit.label(scene, 'CHEK LAP KOK', [TX, 122, 0], 40); title.visible = false;
+  const sub = kit.label(scene, 'Hong Kong · 1998', [TX, 99, 0], 17); sub.visible = false;
   const next = kit.bubble(scene, 'Next?', [0, 0, 0], 3); next.visible = false;
   const roofTop = new THREE.Vector3(TX + 18, G + 12 + VW / 2 * 0.42, -TD / 2 + VW / 2 + 4 * VW);
 
@@ -320,10 +338,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     isl.visible = t < T0(13) + 0.5;
     const mt = clamp(t, T0(6), T0(6) + 6);
     if (mt !== isl.userData.lastMt) isl.userData.lastMt = mt, isl.userData.morph((b, x, z) => {
-      const k = prog(mt, T0(6) + 1.0 + ((x + 140) / 260) * 2.6, 1.4, ease.inOut);
-      return b > 6 ? lerp(b, 6 + (b - 6) * 0.04, k) : b;
+      return flatY(b, islK(mt, x));
     });
     islandMat.color.set(0xffffff).lerp(new THREE.Color(0xe8d9b4), prog(t, T0(6) + 1, 3.5));
+    islTrees.forEach(o => { const k = islK(mt, o.x); o.tr.position.y = flatY(o.b, k); o.tr.visible = t < T0(13) && !(o.b > 16 && k > 0.25); });
+    cons.visible = t >= T0(11) && t < T0(13);
+    const grT = prog(t, T0(11) + 0.2, T1(12) - T0(11) - 0.6, ease.inOut), pk2 = lerp(0.5, 1, grT), pz2 = lerp(0.52, 1, grT);
+    trucks.forEach(o => { const span = 560 * pk2; const x = -span / 2 + ((((o.x0 + o.v * t) % span) + span) % span); o.g.position.set(x, G + 0.6, o.z * pz2); o.g.rotation.y = o.v > 0 ? 0 : Math.PI; });
     blasts.forEach(b => {
       const tb = blastT(b), k = clamp((t - tb) / 1.6);
       b.g.visible = t >= tb && k < 1;
@@ -403,7 +424,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // ---- settlement ----
     const sk = prog(t, T0(16) + 0.6, D(16) - 0.8, ease.inOut);
-    patch.position.y = G + 0.05 - 3.6 * sk;
+    patch.position.y = G + 3.6 - 3.5 * sk;
     patch.children.filter(o => o.material && o.material.emissive && o.material.emissiveIntensity !== undefined && o.geometry.parameters.width === 0.9)
       .forEach((m, n) => (m.material.emissiveIntensity = t >= T0(16) ? 0.5 + 0.5 * Math.sin(t * 8 + n) : 0));
     vis(lblSink, t, T0(16) + 0.8, T0(17)); if (lblSink.visible) pop(lblSink, t, T0(16) + 0.8);
@@ -424,8 +445,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     vis(lbl1998, t, t98, T0(19)); if (lbl1998.visible) pop(lbl1998, t, t98);
 
     // ---- finale ----
-    vis(title, t, T0(19) + 0.5, T0(20) + 0.6); if (title.visible) pop(title, t, T0(19) + 0.5);
-    vis(sub, t, T0(19) + 1.0, T0(20) + 0.6); if (sub.visible) pop(sub, t, T0(19) + 1.0);
+    vis(title, t, T0(19) + 0.5, T0(20)); if (title.visible) pop(title, t, T0(19) + 0.5);
+    vis(sub, t, T0(19) + 1.0, T0(20)); if (sub.visible) pop(sub, t, T0(19) + 1.0);
     if (t >= T0(19) + 0.4) {
       const k = prog(t, T0(19) + 0.4, 1.8, ease.out);
       gus.position.set(roofTop.x + lerp(-50, 0, k), roofTop.y + lerp(40, 0, k), roofTop.z + lerp(40, 0, k));
@@ -448,31 +469,32 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S4 fly over the hills
     .add({ t0: T0(4), from: { pos: [KX - 420, 230, HZ - 260], look: [KX - 100, 60, HZ + 80] }, to: { pos: [KX - 120, 170, HZ + 60], look: [KX + 160, 20, HZ + 360] }, push: 0, drift: 0.2 })
     // S5-S6 close over the peaks of the hilly island, blasts
-    .add({ t0: T0(5), from: { pos: [-190, 46, 120], look: [-40, 36, 0] }, to: { pos: [60, 70, 150], look: [10, 12, 0] }, push: 0.04, drift: 0.25 })
+    .add({ t0: T0(5), from: { pos: [-215, 44, 95], look: [-90, 44, 0] }, to: { pos: [95, 46, 125], look: [40, 10, 0] }, push: 0.04, drift: 0.4 })
     // S7 empty-sea outline -> pan to the flattened mountain
-    .add({ t0: T0(7), from: { pos: [470, 150, -330], look: [260, 0, -110] }, to: { pos: [330, 120, -300], look: [-20, 0, 0] }, push: 0.05 })
+    .add({ t0: T0(7), from: { pos: [335, 13, -165], look: [200, 2, -132] }, to: { pos: [175, 30, -160], look: [-30, 10, 0] }, push: 0, drift: 0.2 })
     // S8 cutaway: rock sinks into mud
-    .add({ t0: T0(8), from: { pos: [DX + 85, DY + 26, 125], look: [DX, DY - 8, 0] }, to: { pos: [DX + 38, DY + 6, 92], look: [DX - 10, DY - 12, 0] }, push: 0.04 })
+    .add({ t0: T0(8), orbit: { center: [DX, DY - 12, 0], radius: 125, radius2: 92, height: 34, height2: 0, a0: 0.95, a1: -0.75, lookY: 0 }, push: 0, drift: 0 })
     // S9-S10 dredger sucks out the mud, sand comes in
-    .add({ t0: T0(9), from: { pos: [DX - 100, DY + 30, 110], look: [DX - 10, DY - 10, 0] }, to: { pos: [DX - 20, DY - 30, 92], look: [DX + 5, DY - 30, 0] }, push: 0.04 })
+
     // S11 dredger fleet rainbowing sand
-    .add({ t0: T0(11), from: { pos: [380, 26, 120], look: [300, 10, 60] }, to: { pos: [240, 40, 230], look: [120, 6, 120] }, push: 0.04, drift: 0.3 })
+    .add({ t0: T0(11), from: { pos: [300, 14, 150], look: [215, 8, 115] }, to: { pos: [150, 24, 225], look: [30, 6, 140] }, push: 0, drift: 0.4 })
     // S12 the platform grows (high orbit)
-    .add({ t0: T0(12), orbit: { center: [0, 0, 0], radius: 420, radius2: 360, height: 300, height2: 240, a0: 0.9, a1: 0.25, lookY: 0 }, push: 0 })
+    .add({ t0: T0(12), orbit: { center: [0, 0, 0], radius: 290, radius2: 220, height: 150, height2: 95, a0: 1.25, a1: 0.05, lookY: 0 }, push: 0 })
     // S13 low along the new runway while it paints on
-    .add({ t0: T0(13), from: { pos: [-260, G + 9, 122], look: [-120, G + 2, 100] }, to: { pos: [-40, G + 12, 124], look: [120, G + 2, 100] }, push: 0, drift: 0.1 })
+    .add({ t0: T0(13), from: { pos: [-275, G + 3.2, 107], look: [-200, G + 1, 100] }, to: { pos: [-110, G + 4.5, 108], look: [-20, G + 1, 100] }, ease: ease.linear, push: 0, drift: 0.05 })
     // S14 terminal vaults
     .add({ t0: T0(14), from: { pos: [TX - 120, 70, 150], look: [TX, 18, 0] }, to: { pos: [TX + 70, 46, 110], look: [TX + 20, 16, -10] }, push: 0.05, drift: 0.2 })
     // S15 Gus at the gate
-    .add({ t0: T0(15), from: { pos: [gusGate.x + 22, G + 9, 70], look: [gusGate.x, G + 2, 34] }, to: { pos: [gusGate.x + 8, G + 4, MZ + 17], look: [gusGate.x, G + 2.2, MZ + 6] }, push: 0, drift: 0.25 })
+    .add({ t0: T0(15), orbit: { center: [gusGate.x, G, MZ + 16], radius: 30, radius2: 15, height: 11, height2: 4.5, a0: 1.5, a1: 0.45, lookY: 2 }, push: 0, drift: 0 })
     // S16 settlement patch
-    .add({ t0: T0(16), from: { pos: [SP.x + 52, G + 22, SP.z + 58], look: [SP.x, G - 2, SP.z] }, to: { pos: [SP.x + 26, G + 9, SP.z + 40], look: [SP.x - 4, G - 3, SP.z] }, push: 0.03, drift: 0.3 })
+    .add({ t0: T0(16), orbit: { center: [SP.x, G, SP.z], radius: 66, radius2: 38, height: 28, height2: 11, a0: 0.2, a1: 1.35, lookY: -2 }, push: 0, drift: 0 })
     // S17 satellite over the island
     .follow(T0(17), (t, u) => { const sx = lerp(-260, 260, u); return { pos: [sx + 55 - 20 * u, 285, 95 - 10 * u], look: [sx - 20, 175, -40] }; })
     // S18 follow the train across the bridge
     .follow(T0(18), (t, u) => { const tx = BX - 200 + (t - T0(18)) * 34; return { pos: [tx + 40 - 30 * u, 34 + 16 * u, BZ + 62 - 10 * u], look: [tx - 10, 22, BZ] }; })
     // S19-S20 golden hero, ending on Gus on the vault roof
-    .add({ t0: T0(19), from: { pos: [380, 130, 330], look: [0, 20, 0] }, to: { pos: [roofTop.x + 16, roofTop.y + 7, roofTop.z + 22], look: [roofTop.x, roofTop.y + 1.5, roofTop.z] }, ease: ease.inOut, push: 0, drift: 0.3 });
+    .add({ t0: T0(19), from: { pos: [380, 120, 330], look: [0, 30, 0] }, to: { pos: [170, 70, 200], look: [TX, 50, 0] }, push: 0, drift: 0.25 })
+    .add({ t0: T0(20), from: { pos: [roofTop.x + 34, roofTop.y + 16, roofTop.z + 36], look: [roofTop.x, roofTop.y + 1.5, roofTop.z] }, to: { pos: [roofTop.x + 11, roofTop.y + 5, roofTop.z + 14], look: [roofTop.x, roofTop.y + 1.8, roofTop.z] }, ease: ease.linear, push: 0, drift: 0.4 })
 
   dir.punch([T0(3), T0(5), T0(9), T0(13), at(/^47/), at(/^120/), at(/^half/i), at(/^four/i, T0(12)), at(/^1250|^1,250/), at(/^36/), at(/^40/), at(/1998/), T0(19) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
