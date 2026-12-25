@@ -1,0 +1,67 @@
+{
+ "building": "Magdeburg Water Bridge",
+ "city": "Magdeburg (Hohenwarthe), Germany",
+ "architect": "Wasserstraßen- und Schifffahrtsverwaltung des Bundes (Verkehrsprojekt Deutsche Einheit Nr. 17)",
+ "year": 2003,
+ "facts": [
+  {
+   "claim": "Problem: the Mittelland Canal and the Elbe-Havel Canal end on opposite sides of the Elbe at different levels. Before 2003 ships descended from the Mittelland Canal through the Rothensee boat lift into the Elbe, sailed along the river and re-entered the Elbe-Havel Canal through Niegripp lock: a 12 km detour",
+   "source": "https://en.wikipedia.org/wiki/Magdeburg_Water_Bridge"
+  },
+  {
+   "claim": "Rothensee boat lift (opened 30 October 1938 together with Niegripp lock) overcomes a normal level difference of 16 m (11 to 18 m depending on the Elbe); trough 85 m long",
+   "source": "https://en.wikipedia.org/wiki/Rothensee_boat_lift"
+  },
+  {
+   "claim": "Problem: low water on the Elbe often stopped fully laden canal barges from crossing, forcing time-consuming unloading of cargo",
+   "source": "https://en.wikipedia.org/wiki/Magdeburg_Water_Bridge"
+  },
+  {
+   "claim": "Solution: a steel canal bridge (trough bridge) carries the Mittelland Canal over the Elbe; total length 918 m (690 m over land, 228 m over the river)",
+   "source": "https://www.guinnessworldrecords.com/world-records/113237-longest-canal-bridge"
+  },
+  {
+   "claim": "Trough: usable width 32 m (34 m overall), water depth 4.25 m; spoken as 'thirty two meters wide' and 'more than four meters deep'",
+   "source": "https://structurae.net/en/structures/magdeburg-canal-bridge"
+  },
+  {
+   "claim": "About 130,000 cubic metres of water were drained from the trough bridge for its 2025 inspection (about 130,000 t of water, at 1 t per cubic metre)",
+   "source": "https://www.volksstimme.de/sachsen-anhalt/trogbrucke-bei-magdeburg-wird-auf-herz-und-nieren-gepruft-4031947"
+  },
+  {
+   "claim": "Derived: 130,000 m3 of water x 1 t/m3 = about 130,000 tonnes of water held on the bridge",
+   "source": "derived from the 130,000 m3 drained volume (Volksstimme) and the density of water",
+   "derived": true
+  },
+  {
+   "claim": "Built with 24,000 tonnes of steel and 68,000 cubic metres of concrete; opened 10 October 2003",
+   "source": "https://www.guinnessworldrecords.com/world-records/113237-longest-canal-bridge"
+  },
+  {
+   "claim": "Problem: piers in the river would narrow the Elbe shipping lane. Solution: the river bridge is a three-span continuous steel girder 57.1 + 106.2 + 57.1 m (spoken as 106 m) leaving a 90 m navigation channel on the Elbe; the foreland bridge has 16 spans of 42.85 m",
+   "source": "https://structurae.net/de/bauwerke/20010460"
+  },
+  {
+   "claim": "Main river span 106 m",
+   "source": "https://structurae.net/en/structures/magdeburg-canal-bridge"
+  },
+  {
+   "claim": "Hohenwarthe double lock at the east end of the bridge lowers ships from the Mittelland Canal to the Elbe-Havel Canal; lift 18.55 to 19.05 m, chambers 190 m long and 2 x 12.5 m wide, built as a water-saving lock",
+   "source": "https://structurae.net/structures/hohenwarthe-lock"
+  },
+  {
+   "claim": "Rounded: Hohenwarthe lock drops ships about 19 m (18.55 to 19.05 m)",
+   "source": "rounded from https://structurae.net/structures/hohenwarthe-lock",
+   "derived": true,
+   "value": 19
+  },
+  {
+   "claim": "History: construction of the original canal bridge began in 1934, work stopped in 1942 and the unfinished remains were demolished in 1996; the new bridge was built from 1998 and opened in 2003",
+   "source": "https://www.travelbook.de/attraktionen/trogbruecke-magdeburg-deutschland-hat-die-laengste-kanalbruecke-der-welt"
+  },
+  {
+   "claim": "Completion of the Elbe crossing came after a 60-year delay",
+   "source": "https://en.wikipedia.org/wiki/Rothensee_boat_lift"
+  }
+ ]
+}

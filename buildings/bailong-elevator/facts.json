@@ -1,0 +1,78 @@
+{
+ "building": "Bailong Elevator",
+ "city": "Zhangjiajie",
+ "architect": "Weifang Rangger Elevator Co. (equipment design and manufacture) for a British/Chinese joint venture",
+ "year": 2002,
+ "facts": [
+  {
+   "claim": "Bailong ('Hundred Dragons') Elevator, Wulingyuan / Zhangjiajie National Forest Park, Hunan; built on a quartzite sandstone cliff; Guinness World Records: tallest outdoor elevator, 326 m",
+   "value": 326,
+   "source": "https://www.guinnessworldrecords.com/world-records/106876-tallest-outdoor-elevator"
+  },
+  {
+   "claim": "Hook: cliff 'about three hundred metres' high, rounded down from the 326 m lift height",
+   "value": 300,
+   "derived": true,
+   "source": "derived from the 326 m Guinness height"
+  },
+  {
+   "claim": "Built to carry visitors from Shuiraosimen up to the Yuanjiajie scenic area, more than 350 m above, instead of climbing on foot",
+   "source": "https://elevatorworld.com/?p=34263"
+  },
+  {
+   "claim": "A vertical shaft and technical tunnels were first excavated inside the mountain; the lower 154 m of the run is a shaft inside the rock",
+   "value": 154,
+   "source": "https://www.advantour.com/china/zhangjiajie/bailong-elevator.htm"
+  },
+  {
+   "claim": "Upper part is an exposed steel load-bearing framework with car guide rails assembled on the cliff surface, about 172 m (Guinness: upper 171.4 m above ground)",
+   "value": 172,
+   "source": "https://www.advantour.com/china/zhangjiajie/bailong-elevator.htm ; https://www.guinnessworldrecords.com/news/2015/7/breathtaking-cliff-face-elevator-in-china-recognised-as-worlds-tallest-outdoor-l-387951"
+  },
+  {
+   "claim": "Check: 154 m in rock + 172 m steel frame = 326 m total",
+   "derived": true,
+   "source": "derived from the two figures above"
+  },
+  {
+   "claim": "Steel skeleton anchored directly into the rock with bolted connections, avoiding large concrete foundations and spreading load into the rock",
+   "source": "https://www.wermac.org/civil_eng/bailong.html"
+  },
+  {
+   "claim": "Three double-deck glass elevator cars run side by side",
+   "value": 3,
+   "source": "https://www.guinnessworldrecords.com/news/2015/7/breathtaking-cliff-face-elevator-in-china-recognised-as-worlds-tallest-outdoor-l-387951"
+  },
+  {
+   "claim": "Each car carries up to 50 people; rated load 4,900 kg per car",
+   "value": 50,
+   "source": "https://atlasobscura.com/places/bailong-elevator ; https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/bailong-elevator.htm"
+  },
+  {
+   "claim": "Rated load 4,900 kg spoken as 'nearly five tonnes'",
+   "value": 5,
+   "derived": true,
+   "source": "derived: 4,900 kg ~ 5 t"
+  },
+  {
+   "claim": "With all three cars running the elevator serves about 4,000 visitors per hour (one way)",
+   "value": 4000,
+   "source": "https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/bailong-elevator.htm"
+  },
+  {
+   "claim": "After a 2015 speed upgrade a one-way ascent takes 1 minute 32 seconds (= 92 s); rated speed earlier cited as 3 m/s with a 1:58 ride",
+   "value": 92,
+   "derived": true,
+   "source": "https://atlasobscura.com/places/bailong-elevator ; https://www.guinnessworldrecords.com/news/2015/7/breathtaking-cliff-face-elevator-in-china-recognised-as-worlds-tallest-outdoor-l-387951"
+  },
+  {
+   "claim": "Drives use fail-safe spring-applied electromagnetic safety brakes (ROBA-diskstop), three brakes per drive, applied when de-energised; protect against overspeed of the ascending car",
+   "value": 3,
+   "source": "https://www.mayr.com/ja/news/magazine/bailong-elevator"
+  },
+  {
+   "claim": "Installation began in late 1999; opened to the public in 2002; recognised by Guinness on 16 July 2015",
+   "source": "https://elevatorworld.com/?p=34263 ; https://www.guinnessworldrecords.com/news/2015/7/breathtaking-cliff-face-elevator-in-china-recognised-as-worlds-tallest-outdoor-l-387951"
+  }
+ ]
+}

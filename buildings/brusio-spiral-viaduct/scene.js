@@ -261,8 +261,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   inst(scene, kit.mat(0x8a6a4a), trunks, new THREE.CylinderGeometry(0.25, 0.3, 1.2, 5));
   // catenary poles along the real line (the Bernina line is electric)
   const poleList = [];
-  for (let u = 6; u < UEND; u += 24) { const p = P(u), nx = p.hz, nzz = -p.hx, inZone = u > uV0 && u < uV1; const off = 2.6; poleList.push({ u, p: [p.x + nx * off, p.y + (inZone ? 2.9 : 2.9) - 0.6, p.z + nzz * off], s: [0.22, inZone ? 7 : 7, 0.22] }); }
+  for (let u = 6; u < UEND; u += 24) { if (Math.abs(u - uUp) < 14) continue; const p = P(u), nx = p.hz, nzz = -p.hx, inZone = u > uV0 && u < uV1; const off = 2.6; poleList.push({ u, p: [p.x + nx * off, p.y + (inZone ? 2.9 : 2.9) - 0.6, p.z + nzz * off], s: [0.22, inZone ? 7 : 7, 0.22] }); }
   const poles = inst(scene, kit.mat(0x6f757c), poleList, boxG); poles.visible = false;
+  const nPoleList = []; for (let u = 4; u < NL; u += 14) { const p = N(u); nPoleList.push({ p: [p.x, p.y + 2.9, ZN - 2.7], s: [0.22, 7, 0.22] }, { p: [p.x, p.y + 6.2, ZN - 1.4], s: [0.12, 0.12, 2.6] }); }
+  const nPoles = inst(scene, kit.mat(0x6f757c), nPoleList, boxG);
 
   // ---------------- props for single beats ----------------
   // sparks (S3)
@@ -316,6 +318,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   };
   terrain(scene, [PX - 600, -560, PX + 700, 560], 8, Hp, pcol);
   const passTrack = buildTrack(Q, 0, 760);
+  { const pl = []; for (let u = 4; u < 760; u += 14) { const p = Q(u); pl.push({ p: [p.x - p.hz * 2.8, p.y + 2.9, p.z + p.hx * 2.8], s: [0.22, 7, 0.22] }); } inst(scene, kit.mat(0x6f757c), pl, boxG);
+    const rr = rng(51), rocks = []; for (let n = 0; n < 900; n++) { const x = PX - 450 + rr() * 900, z = -260 + rr() * 520; const d = Math.abs(z - zc(x)); if (d < 12) continue; const sc = 0.4 + rr() * rr() * 2.6; rocks.push({ p: [x, Hp(x, z) + sc * 0.3, z], s: [sc * 1.3, sc, sc], r: rr() * 3, rx: rr() }); }
+    inst(scene, kit.mat(0x9a948c), rocks, new THREE.IcosahedronGeometry(1, 0)); }
   const passWater = []; for (const [lx, lz, rx, rz] of [[PX - 130, 62, 70, 30], [PX + 40, -70, 50, 26]]) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 28), kit.mat(0x6fb3d2, { roughness: 0.25 })); m.rotation.x = -Math.PI / 2; m.scale.set(rx * 0.97, rz * 0.97, 1); m.position.set(lx, yTop - 4.2, lz); scene.add(m); passWater.push(m); }
   { const rt = rng(77); for (let i = 0; i < 40; i++) { const x = PX + 330 + rt() * 160, z = 150 + rt() * 140, y = Hp(x, z); if (Math.abs(Hp(x + 6, z) - y) > 4) continue; kit.box(scene, [8 + rt() * 6, 5 + rt() * 5, 7 + rt() * 4], [0xf0e6d2, 0xe3cfae, 0xdcd3c3][i % 3], [x, y - 0.5, z]); } }   // the town far below
   const hikers = kit.crowd(scene, 14, [PX - 30, 14, PX + 30, 22], 0, 8);
@@ -341,6 +346,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   hud('RADIUS 70 m', 0, 0.72, MID, t70, T0(13));
   hud('+400 m OF TRACK', 0, 0.72, MID, t400, T0(15));
   hud('≈ 30 m OF HEIGHT', 0, -0.7, MID, t30, T0(15));
+  hud('!', 0.1, -0.62, 0.16, T0(10) + 0.8, T0(12), { color: '#ff4a2e', stroke: '#ffffff' });
   hud('1908', 0, 0.72, BIG, t1908, T0(17));
   hud('NO TUNNEL', 0, -0.7, MID, tTun, T0(17));
   hud('2,253 m', 0, 0.72, BIG, t2253, T0(18));
@@ -351,8 +357,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   hud('Bernina line · Switzerland · 1908', 0, 0.5, 0.045, T0(19) + 1.0, T0(20));
   const lblBrusio = kit.label(scene, 'BRUSIO', [START.x + 75, base(START.x + 75, ZN + 34) + 40, ZN + 34], 14); lblBrusio.name = 'brusio'; lblBrusio.visible = false;
   const warn = kit.label(scene, '!', [0, 0, 0], 7, { color: '#ff4a2e', stroke: '#ffffff' }); warn.name = 'warn'; warn.visible = false;
-  const bOne = kit.bubble(scene, 'One!', [0, 0, 0], 2.6); bOne.name = 'one'; bOne.visible = false;
-  const bTwo = kit.bubble(scene, 'Two!?', [0, 0, 0], 2.6); bTwo.name = 'two'; bTwo.visible = false;
+  const bOne = kit.bubble(scene, 'One!', [0, 0, 0], 2.2); bOne.name = 'one'; bOne.visible = false;
+  const bTwo = kit.bubble(scene, 'Two!?', [0, 0, 0], 2.2); bTwo.name = 'two'; bTwo.visible = false;
   const bNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1.6); bNext.name = 'next'; bNext.visible = false;
 
   // ---------------- helpers ----------------
@@ -387,7 +393,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     setGolden(prog(t, T0(19) - 0.3, 1.6));
     const real = t >= T0(7);
     terrA.visible = !real; terrB.visible = real;
-    naiveTrack.visible = !real;
+    naiveTrack.visible = !real; nPoles.visible = !real;
     naiveTrack.userData.grow(t < T0(1) ? 0.42 : lerp(0.42, 1, prog(t, T0(1), D(1), ease.inOut)));
     [trackOff1, trackZone, trackOff2].forEach(g => (g.visible = real));
     if (real) growReal(prog(t, T0(7) + 0.1, D(7) + D(8) - 0.5, ease.inOut));
@@ -426,7 +432,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // ghost switchbacks S5-S6
     zig.forEach((o, i) => kit.growRod(o, t >= T0(5) && t < T0(7) ? prog(t, T0(5) + 0.15 + i * 0.28, 0.45, ease.out) : 0));
     ghostM.emissiveIntensity = 0.4 + 0.4 * Math.max(0, Math.sin(t * 10));
-    crossX.forEach((l, i) => { vis(l, t, T0(6) + 0.3 + i * 0.3, T0(7)); if (l.visible) pop(l, t, T0(6) + 0.3 + i * 0.3); });
+    crossX.forEach(l => (l.visible = false));
     vis(lblBrusio, t, T0(6) + 1.1, T0(7)); if (lblBrusio.visible) pop(lblBrusio, t, T0(6) + 1.1);
 
     // viaduct spans rise one by one in S12
@@ -435,7 +441,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       s.g.visible = k > 0.001; s.g.scale.set(1, Math.max(0.001, k), 1);
     });
     // warning on the floating track
-    { const s = side(uUp + 10, 0, 6); warn.position.set(s[0], s[1] + Math.sin(t * 6) * 0.4, s[2]); vis(warn, t, T0(10) + 0.8, T0(12)); if (warn.visible) pop(warn, t, T0(10) + 0.8); }
+    warn.visible = false;
     // radius rod S12
     kit.growRod(rad, t >= t70 - 0.1 && t < T0(13) ? prog(t, t70 - 0.1, 0.6, ease.out) : 0); hub.visible = rad.visible;
     // lap tracer S14
@@ -472,25 +478,26 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const camGround = (x, z) => (Math.abs(x) < 320 && z > MS && z < MN ? berm(x, z) : base(x, z));
   const trainPos = (fn, u) => fn(u - CAR * 0.6);
   // S0 hook: low chase beside the rushing train through the village
-  dir.follow(0, (t, u) => { const h = uNaive(t), p = N(h - lerp(30, 14, u)), q = N(h - 3); return { pos: [p.x, p.y + lerp(2.0, 3.2, u), p.z + lerp(5.8, 7.2, u)], look: [q.x, q.y + 2.2, q.z] }; });
+  dir.follow(0, (t, u) => { const cx = START.x + 66 - 12 * t, g = N(cx - START.x), tl = N(uNaive(t) - 3 * (CAR + GAP) + 6), k = smooth(0.28, 0.62, u);
+    const look = V3(cx - 30, g.y + 2.4, ZN - 1).lerp(V3(tl.x, tl.y + 2, tl.z), k); return { pos: [cx, g.y + 2.4, ZN + 5.0], look: look.toArray() }; });
   // S1 aerial: track unrolls down the valley
   dir.follow(T0(1), (t, u) => { const p = NT(t); return { pos: [p.x - 40 + 40 * u, p.y + 38 - 6 * u, p.z + 62 - 8 * u], look: [p.x + 60 + 40 * u, p.y - 4, p.z] }; });
   // S2-S3: Gus lands, wheels slide
   dir.follow(T0(2), (t, u) => { const p = N(uNaive(t) - 6); const k = smooth(0.12, 0.45, u); return { pos: [p.x + lerp(9, 5.5, k), p.y + lerp(7.5, 1.4, k), p.z + lerp(10, 5.8, k)], look: [p.x - 1, p.y + lerp(3.5, 0.8, k), p.z] }; });
   // S4: gradient triangle
-  dir.add({ t0: T0(4), from: { pos: [TRX + 30, trY + 4, TRZ - 45], look: [TRX + 60, trY - 3, TRZ] }, to: { pos: [TRX + 88, trY + 1, TRZ - 30], look: [TRX + 96, trY - 4, TRZ] }, drift: 0.12 });
+  dir.add({ t0: T0(4), from: { pos: [TRX - 8, trY - 3, TRZ - 28], look: [TRX + 22, trY - 2, TRZ] }, to: { pos: [TRX + 92, trY + 1, TRZ - 24], look: [TRX + 101, trY - 4, TRZ] }, ease: ease.linear, push: 0, drift: 0.12 });
   // S5: switchbacks from above
   dir.add({ t0: T0(5), from: { pos: [zx0 - 70, 175, ZN - 150], look: [zx0 + 120, 0, ZN + 60] }, to: { pos: [zx0 + 30, 140, ZN - 140], look: [zx0 + 160, 0, ZN + 60] }, drift: 0.1 });
   // S6: the village of Brusio squeezed by the valley walls
   dir.add({ t0: T0(6), from: { pos: [START.x - 70, base(START.x, ZN) + 45, ZN - 95], look: [START.x + 90, base(START.x, ZN) + 8, ZN + 30] }, to: { pos: [START.x + 20, base(START.x, ZN) + 30, ZN - 80], look: [START.x + 120, base(START.x, ZN) + 4, ZN + 40] }, drift: 0.15 });
   // S7-S8: the line curls into a loop (aerial orbit)
-  dir.add({ t0: T0(7), orbit: { center: [0, Y0 - 25, -25], radius: 210, radius2: 165, height: 150, height2: 120, a0: -0.25, a1: 0.55, lookY: 0 }, push: 0 });
+  dir.add({ t0: T0(7), orbit: { center: [0, Y0 - 25, -25], radius: 175, radius2: 120, height: 125, height2: 80, a0: -0.35, a1: 1.05, lookY: 0 }, push: 0 });
   // S9: chase the train round the curve and under its own track
   dir.follow(T0(9), (t, u) => { const h = uReal(t), p = P(h - 34), q = P(h + 6); const x = p.x - p.hz * lerp(12, 8, u), z = p.z + p.hx * lerp(12, 8, u); return { pos: [x, Math.max(p.y + lerp(9, 6, u), camGround(x, z) + 4), z], look: [q.x, q.y + 2, q.z] }; });
   // S10-S11: close on the floating upper track
   dir.add({ t0: T0(10), from: { pos: side(uUp - 20, 22, -6), look: side(uUp + 6, 0, -2) }, to: { pos: side(uUp + 20, 16, -10), look: side(uUp + 8, 0, -3) }, push: 0.05, drift: 0.12 });
   // S12: the arches rise one by one
-  { const m = P(uUp + 45); dir.add({ t0: T0(12), from: { pos: [m.x + 28, m.y + 4, m.z - 85], look: [m.x - 6, m.y - 10, m.z] }, to: { pos: [m.x + 70, m.y + 20, m.z - 60], look: [m.x - 15, m.y - 8, m.z + 15] }, drift: 0.1 }); }
+  { const m = P(uUp + 45); dir.add({ t0: T0(12), from: { pos: [m.x - 25, m.y - 4, m.z - 62], look: [m.x - 6, m.y - 10, m.z] }, to: { pos: [m.x + 62, m.y + 12, m.z - 46], look: [m.x - 12, m.y - 8, m.z + 12] }, ease: ease.linear, push: 0.08, drift: 0.1 }); }
   // S13-S14: fly through arch 5, then rise over the loop as the lap lights up
   { const s = spans[5], c = V3(s.mid.x, s.ybot + 1.6 + 4.2, s.mid.z), nx = s.mid.hz, nzz = -s.mid.hx;
     dir.follow(T0(13), (t, u) => {
@@ -501,17 +508,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S15: Gus counts trains — start close on Gus, pull back to frame the arch below
   dir.follow(T0(15), (t, u) => { const g = gusSeat(), k = smooth(0.35, 0.7, u); const o = V3(pC.hz, 0, -pC.hx);
     const near = g.clone().addScaledVector(o, 9).add(V3(-pC.hx * 3, 1.5, -pC.hz * 3)), far = g.clone().addScaledVector(o, 40).add(V3(-pC.hx * 6, -8, -pC.hz * 6));
-    const pos = near.lerp(far, k), look = g.clone().add(V3(0, 1, 0)).lerp(V3(pL.x, g.y - 8, pL.z), k);
+    const pos = near.lerp(far, k), look = g.clone().add(V3(0, 1.9, 0)).lerp(V3(pL.x, g.y - 8, pL.z), k);
     return { pos: pos.toArray(), look: look.toArray() }; });
   // S16: over the open pass; S17: down toward Italy
-  dir.follow(T0(16), (t, u) => { const p = Q(uPass(t)); return { pos: [p.x - 40 + 34 * u, p.y + 16 - 4 * u, p.z - 48 + 14 * u], look: [p.x - 8, p.y + 1, p.z + 20] }; });
-  dir.follow(T0(17), (t, u) => { const p = Q(uPass(t)); return { pos: [p.x - 30 + 20 * u, p.y + 22 + 40 * u, p.z - 38 - 20 * u], look: [p.x + 90 + 60 * u, p.y - 40 - 80 * u, p.z + 90 + 40 * u] }; });
+  dir.follow(T0(16), (t, u) => { const tt = t - T0(16), c = Q(uPass(T0(16)) + 60 - 10 * tt), h = Q(uPass(t) - 3 * (CAR + GAP) + 8), k = smooth(0.3, 0.6, u);
+    const pos = V3(c.x, c.y + 2.6 + 4 * u, c.z - 6.5), look = V3(c.x - 30, c.y + 2.5, c.z + 1).lerp(V3(h.x, h.y + 2, h.z), k); return { pos: pos.toArray(), look: look.toArray() }; });
+  dir.follow(T0(17), (t, u) => { const p = Q(uPass(t)), k = smooth(0, 1, u);
+    const pos = V3(p.x + 12, p.y + 4, p.z - 9).lerp(V3(p.x - 45, p.y + 75, p.z - 60), k), look = V3(p.x - 4, p.y + 1.5, p.z).lerp(V3(p.x + 150, p.y - 120, p.z + 120), smooth(0.1, 0.9, u)); return { pos: pos.toArray(), look: look.toArray() }; });
   // S18: UNESCO orbit around the loop with two trains
   dir.add({ t0: T0(18), orbit: { center: [10, Y0 - 22, -20], radius: 150, radius2: 120, height: 55, height2: 45, a0: 2.6, a1: 1.7, lookY: 0 }, push: 0 });
   // S19: golden hero sweep
-  dir.add({ t0: T0(19), from: { pos: [140, Y0 + 30, -190], look: [0, Y0 - 15, -40] }, to: { pos: [70, Y0 + 2, -125], look: [pC.x, pC.y - 6, pC.z] }, ease: ease.inOut, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(19), from: { pos: [175, Y0 + 42, -215], look: [0, Y0 - 15, -40] }, to: { pos: [52, Y0 - 4, -110], look: [pC.x, pC.y - 6, pC.z] }, ease: ease.linear, push: 0, drift: 0.35 });
   // S20: Gus lands on the parapet as the train loops
-  dir.follow(T0(20), (t, u) => { const g = gus.position, o = V3(pC.hz, 0, -pC.hx); return { pos: [g.x + o.x * lerp(16, 10, u) - pC.hx * 6, g.y + lerp(4, 2.5, u), g.z + o.z * lerp(16, 10, u) - pC.hz * 6], look: [g.x, g.y + 1.2, g.z] }; });
+  dir.follow(T0(20), (t, u) => { const g = gus.position, o = V3(pC.hz, 0, -pC.hx).applyAxisAngle(V3(0, 1, 0), lerp(-0.9, 0.5, u)); const r = lerp(16, 9, u); return { pos: [g.x + o.x * r, g.y + lerp(4, 2.2, u), g.z + o.z * r], look: [g.x, g.y + 1.4, g.z] }; });
 
   dir.punch([T0(2), t7, t100, T0(7), T0(11), t9, t10, t70, t400, t30, T0(15) + 0.25 * D(15), T0(15) + 0.72 * D(15), t1908, t2253, t1800, t2008, T0(19) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
@@ -537,7 +546,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
   HUD.forEach(h => h.t0 < END && sfx.push({ t: h.t0, type: 'pop' }));
   spans.forEach((s, i) => sfx.push({ t: T0(12) + 0.15 + i * 0.32 + 0.3, type: 'thud' }));
-  sfx.push({ t: T0(10) + 0.8, type: 'ding' }, { t: T0(15) + 0.25 * D(15), type: 'pop' }, { t: T0(15) + 0.72 * D(15), type: 'pop' }, { t: T0(20) + 1.0, type: 'pop' }, { t: T0(6) + 1.1, type: 'pop' });
+  sfx.push({ t: T0(6) + 0.5, type: 'ding' }, { t: T0(10) + 0.8, type: 'ding' }, { t: T0(15) + 0.25 * D(15), type: 'pop' }, { t: T0(15) + 0.72 * D(15), type: 'pop' }, { t: T0(20) + 1.0, type: 'pop' }, { t: T0(6) + 1.1, type: 'pop' });
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
   const update = t => updaters.forEach(f => f(t));

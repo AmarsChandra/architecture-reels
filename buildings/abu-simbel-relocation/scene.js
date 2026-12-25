@@ -250,6 +250,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 14, 1, 10, 1, true), shaftMat); shaft.geometry.translate(0, 0.5, 0); scene.add(shaft); shaft.visible = false; shaft.renderOrder = 5;
   const sunDisk = new THREE.Mesh(new THREE.SphereGeometry(34, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffd27a, fog: false })); scene.add(sunDisk); sunDisk.visible = false;
 
+  const motes = []; for (let k = 0; k < 40; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), new THREE.MeshBasicMaterial({ color: 0xfff2b0, fog: false })); m.visible = false; m.renderOrder = 7; scene.add(m); motes.push({ m, ph: k / 40, j: [(rF() - 0.5) * 1.6, (rF() - 0.5) * 1.6] }); }
   // Gus + gag bubbles
   const gus = kit.pigeon(scene, 1.6); gus.visible = false;
 
@@ -258,12 +259,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const L = (text, pos, h, opts) => { const s = kit.label(scene, text, pos, h, opts); s.userData.anchor = V3(...pos); s.visible = false; guarded.push(s); return s; };
   const B = (text, pos, h) => { const s = kit.bubble(scene, text, pos, h); s.userData.anchor = V3(...pos); s.visible = false; guarded.push(s); return s; };
   const lblYears = L('3,000+ YEARS AGO', [GX, 44, 0], 5.2);
-  const lblRock = L('ONE SOLID ROCK', [GX + 25, 46, -20], 9);
-  const lblDam = L('PLAN A: DAM', [0, 34, DAMZ], 11);
+  const lblRock = L('ONE SOLID ROCK', [GX + 25, 44, -20], 6);
+  const lblDam = L('PLAN A: DAM', [-10, 30, DAMZ], 6);
   const lblPump = L('PUMP FOREVER', [20, 15, DAMZ - 4], 3.6);
   const lblJack = L('PLAN B: JACKS', [GX, 52, 2], 7);
   const warn = L('!', [GX + 14, 40, 6], 8, { color: '#ff4a2e', stroke: '#ffffff' });
-  const lblCount = liveLabel(scene, [0, 0, 0], 6, { maxChars: 12 }); lblCount.userData.anchor = V3(GX + 14, 37, 6); lblCount.visible = false; guarded.push(lblCount);
+  const lblCount = liveLabel(scene, [0, 0, 0], 4.2, { maxChars: 12 }); lblCount.userData.anchor = V3(GX + 14, 37, 6); lblCount.visible = false; guarded.push(lblCount);
   const lblTon = L('20–30 t EACH', [GX + 14, 29, 10], 4.4);
   const lblHand = L('HAND SAWS', [GX + HEAD.x, 22.5, 2], 2.2);
   const lblCrumb = L('CRUMBLY!', [YARD.x, 4.2, YARD.z], 1.0);
@@ -423,20 +424,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       d.ribs.forEach((r, n) => { r.visible = t >= T0(17) + 0.1; r.scale.setScalar(Math.max(0.01, clamp(domeK * 1.4 - n * 0.04))); });
       d.shell.visible = t >= T0(17) + 0.9; d.shell.scale.set(1, Math.max(0.01, prog(t, T0(17) + 0.9, 0.8, ease.out)), 1);
     });
-    hill.visible = t >= T0(17) + 1.6; if (hill.visible) setHill(t >= T0(18) ? 1 : hillK);
+    hill.visible = t >= T0(17) + 1.6 && !(t >= T0(18) && t < T0(20)); if (hill.visible) setHill(t >= T0(18) ? 1 : hillK);
     show(lblNo, t, T0(16) + 0.5, T0(17)); show(lblDome, t, T0(17) + 0.5, T0(18));
 
     // S18–S19 sunrise beam to the back wall (x-ray through the hill)
     const sx = t >= T0(18) && t < T0(20);
     newHalls.visible = sx; sunDisk.visible = t >= T0(18) - 0.1; shaft.visible = sx; beam.visible = sx;
-    setT(domeMat, sx, sx ? 0.2 : 1); setT(hillMat, sx, sx ? 0.07 : 1); setT(ribMat, sx, sx ? 0.3 : 1);
-    setT(vMat, sx || xr > 0, sx ? 0.45 : 1 - 0.6 * xr);
+    setT(domeMat, sx, sx ? 0.25 : 1); setT(ribMat, sx, sx ? 0.3 : 1);
+    setT(vMat, xr > 0, 1 - 0.6 * xr);
     sunDisk.position.set(SUNP.x, lerp(70, 120, prog(t, T0(18), 2.5, ease.out)), SUNP.z);
     const door = V3(GX, 68.5, -205);
+    if (!sx) motes.forEach(o => (o.m.visible = false));
     if (sx) {
       shaft.position.copy(door); const dv = sunDisk.position.clone().sub(door); shaft.scale.set(1, dv.length(), 1); shaft.quaternion.setFromUnitVectors(V3(0, 1, 0), dv.normalize());
       const bk = prog(t, T0(18) + 0.8, 2.6, ease.inOut); beam.position.copy(door); beam.scale.set(1, 1, Math.max(0.01, bk * 57));
       beamMat.opacity = 0.75 + 0.2 * Math.sin(t * 7);
+      motes.forEach(o => { const u = (t * 0.9 + o.ph) % 1, zz = lerp(-120, -205 - bk * 57, u); o.m.visible = true; o.m.position.set(GX + o.j[0], lerp(lerp(70, 100, 0), 68.5, 0) + o.j[1] + (zz > -205 ? (zz + 205) * 0.05 : 0), zz); });
       backWall.material.emissiveIntensity = bk > 0.98 ? 1.2 + 0.4 * Math.sin(t * 8) : 0;
     }
     show(lblWall, t, T0(18) + 3.3, T0(19));
@@ -465,7 +468,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S3 x-ray: the temple is hollowed out of solid rock
   dir.add({ t0: T0(3), orbit: { center: [GX + 20, 0, -25], radius: 88, radius2: 66, height: 56, height2: 44, a0: 1.0, a1: -0.2, lookY: 8 }, push: 0, drift: 0.1 });
   // S4 the dam rises around the temples
-  shot(T0(4), [-75, 14, 92], [-25, 7, 40], [55, 12, 80], [30, 7, 40], { ease: ease.linear, push: 0.05, drift: 0.15 });
+  shot(T0(4), [-72, 30, 88], [-22, 10, 18], [52, 26, 80], [28, 10, 18], { ease: ease.linear, push: 0.05, drift: 0.15 });
   // S5 leaks + pumps (low, inside the dam)
   shot(T0(5), [-30, 6, 14], [-10, 7, DAMZ], [22, 5, 18], [30, 7, DAMZ], { push: 0.05, drift: 0.15 });
   // S6–S7 jacks lift the whole temple, then it cracks
@@ -483,9 +486,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S16–S17 the new site from behind: no cliff, then domes + hill
   dir.add({ t0: T0(16), orbit: { center: [GX + 25, 65, -225], radius: 74, radius2: 60, height: 30, height2: 26, a0: Math.PI - 1.1, a1: Math.PI + 0.7, lookY: 12 }, push: 0, drift: 0.1 });
   // S18–S19 sunrise beam: from the lake into the halls
-  dir.follow(T0(18), (t, u) => { const k = 0.35 * u + 0.65 * ease.inOut(u); return { pos: [lerp(GX + 60, GX + 18, k), lerp(78, 71, k), lerp(-185, -246, k)], look: [GX, lerp(69, 68, k), lerp(-212, -256, k)] }; });
+  dir.follow(T0(18), (t, u) => { const k = 0.45 * u + 0.55 * ease.inOut(u); return { pos: [lerp(GX + 46, GX + 20, k), lerp(104, 96, k), lerp(-160, -228, k)], look: [GX, lerp(70, 67, k), lerp(-222, -254, k)] }; });
   // S20 golden reveal
-  dir.add({ t0: T0(20), orbit: { center: [GX + 32, 65, -215], radius: 118, radius2: 84, height: 34, height2: 24, a0: 0.95, a1: -0.55, lookY: 16 }, push: 0, drift: 0.1 });
+  dir.add({ t0: T0(20), orbit: { center: [GX + 32, 65, -215], radius: 96, radius2: 70, height: 26, height2: 17, a0: 1.15, a1: -0.85, lookY: 14 }, push: 0, drift: 0.1 });
   // S21 Gus on top of the artificial hill
   dir.follow(T0(21), (t, u) => { const p = [GX, 65 + 27 + 7, -236]; const a = lerp(-0.6, 1.6, u), r = lerp(13, 7.5, u); return { pos: [p[0] + Math.sin(a) * r, p[1] + 4 - u * 2, p[2] + Math.cos(a) * r], look: [p[0], p[1] + 1.5, p[2]] }; });
 
