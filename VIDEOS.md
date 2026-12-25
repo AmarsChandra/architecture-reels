@@ -1,6 +1,6 @@
 # All videos
 
-250 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+252 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -182,6 +182,7 @@
 | [Phaeno Science Center](videos/phaeno-science-center.mp4) | Wolfsburg | 2005 | 75 s | [source](buildings/phaeno-science-center/) |
 | [Piano House (Piano and Violin Building)](videos/piano-house.mp4) | Huainan, Anhui, China | 2007 | 64 s | [source](buildings/piano-house/) |
 | [Pickle Barrel House](videos/pickle-barrel-house.mp4) | Grand Marais, Michigan, USA | 1926 | 67 s | [source](buildings/pickle-barrel-house/) |
+| [Pilatus Railway (Pilatusbahn)](videos/pilatus-railway.mp4) | Alpnachstad to Pilatus Kulm, near Lucerne, Switzerland | 1889 | 81 s | [source](buildings/pilatus-railway/) |
 | [Pont du Gard](videos/pont-du-gard.mp4) | Vers-Pont-du-Gard, near Nîmes (southern France) | c. 40-60 AD (reign of Claudius; older dating c. 19 BC) | 80 s | [source](buildings/pont-du-gard/) |
 | [Ponte Vecchio](videos/ponte-vecchio.mp4) | Florence, Italy | 1345 | 75 s | [source](buildings/ponte-vecchio/) |
 | [Potala Palace](videos/potala-palace.mp4) | Lhasa, Tibet | 1694 | 73 s | [source](buildings/potala-palace/) |
@@ -221,6 +222,7 @@
 | [Svalbard Global Seed Vault](videos/svalbard-seed-vault.mp4) | Longyearbyen | 2008 | 80 s | [source](buildings/svalbard-seed-vault/) |
 | [Sydney Harbour Bridge](videos/sydney-harbour-bridge.mp4) | Sydney | 1932 | 78 s | [source](buildings/sydney-harbour-bridge/) |
 | [Sydney Opera House](videos/sydney-opera-house.mp4) | Sydney | 1973 | 80 s | [source](buildings/sydney-opera-house/) |
+| [Tacoma Narrows Bridge](videos/tacoma-narrows-bridge.mp4) | Tacoma | 1940 | 78 s | [source](buildings/tacoma-narrows-bridge/) |
 | [Taipei 101](videos/taipei-101.mp4) | Taipei | 2004 | 78 s | [source](buildings/taipei-101/) |
 | [Taipei Performing Arts Center](videos/taipei-performing-arts-center.mp4) | Taipei | 2022 | 79 s | [source](buildings/taipei-performing-arts-center/) |
 | [Taj Mahal](videos/taj-mahal.mp4) | Agra | 1648 | 79 s | [source](buildings/taj-mahal/) |

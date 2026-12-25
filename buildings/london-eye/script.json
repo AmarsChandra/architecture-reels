@@ -1,0 +1,90 @@
+{
+ "slug": "london-eye",
+ "title": "How the London Eye was designed",
+ "sentences": [
+  {
+   "text": "You must build a giant observation wheel on the Thames, with no supports in the river.",
+   "visual": "fly low along the river past boats toward the empty riverbank site"
+  },
+  {
+   "text": "So you start with a classic Ferris wheel, propped up by an A-frame on each side.",
+   "visual": "classic wheel rises with two A-frames, one standing in the water"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the river-side legs, red warning"
+  },
+  {
+   "text": "That second frame stands right in the river, exactly where the boats go.",
+   "visual": "tour boat steers at the leg, stops, NO SUPPORTS IN RIVER label"
+  },
+  {
+   "text": "So you delete that side, and hold the wheel from the bank with one leaning A-frame.",
+   "visual": "river frame drops away, single leaning A-frame on the bank"
+  },
+  {
+   "text": "Trouble is, the whole thing now wants to tip forward into the water.",
+   "visual": "wheel and frame lean toward the river, wobble, warning"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on the concrete anchor block behind the frame"
+  },
+  {
+   "text": "You tie the frame back to a second foundation with backstay cables, like guy ropes.",
+   "visual": "red backstay cables grow from frame head to anchor, wheel straightens"
+  },
+  {
+   "text": "But a wheel this big, made of solid steel girders, would be crazy heavy.",
+   "visual": "rim fills with chunky girders, frame legs sag, TOO HEAVY"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "girders vanish, bare rim and hub"
+  },
+  {
+   "text": "You build it like a bicycle wheel, with sixty four thin cables pulled tight from hub to rim.",
+   "visual": "spokes shoot out from hub to rim, bicycle wheel prop, label 64 CABLES"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "barges carrying rim segments up the river"
+  },
+  {
+   "text": "Barges bring the pieces, and you assemble the rim lying flat on platforms in the river.",
+   "visual": "rim segments placed on piled platforms in the river, flat"
+  },
+  {
+   "text": "In nineteen ninety nine, giant jacks pull it up two degrees an hour, pause at sixty five degrees for a week, then stand it upright.",
+   "visual": "rim rotates up from flat, angle counter, pause, then vertical"
+  },
+  {
+   "text": "For the grand finale, thirty two glass capsules go on the outside of the rim, and motors keep each one level.",
+   "visual": "capsules pop onto rim, wheel turns, capsules stay level, label 32"
+  },
+  {
+   "text": "No spokes in the way, so every capsule gets a clear view of the city.",
+   "visual": "camera rides with a capsule, city and river below"
+  },
+  {
+   "text": "It crawls at twenty six centimetres a second, so people just step aboard while it moves.",
+   "visual": "boarding pier, people walk into a slowly moving capsule, label 26 cm/s"
+  },
+  {
+   "text": "Gus the pigeon wants capsule thirteen, but the numbers skip thirteen, so he rides on the roof instead.",
+   "visual": "Gus flies along capsules 11, 12, 14, lands on roof of 12, bubble"
+  },
+  {
+   "text": "It opens in two thousand, one hundred and thirty five metres tall, hanging over the Thames.",
+   "visual": "golden hour, wheel turning, overhang over boats"
+  },
+  {
+   "text": "And that, my friend, is how you design the London Eye in London.",
+   "visual": "hero shot, title LONDON EYE"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on capsule roof, wheel turning"
+  }
+ ]
+}

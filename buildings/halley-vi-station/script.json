@@ -1,0 +1,91 @@
+{
+ "slug": "halley-vi-station",
+ "title": "How Halley VI Station was designed",
+ "sentences": [
+  {
+   "text": "You need a science base on a floating ice shelf in Antarctica, where snow never melts.",
+   "visual": "low fast flight over blowing snow on cracked ice shelf to the sea edge, wind streaks"
+  },
+  {
+   "text": "So you start simple: a few cozy huts right on the ice.",
+   "visual": "orange huts drop onto snow, crew walking, flags flapping"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on huts, snow starts drifting up"
+  },
+  {
+   "text": "Over a metre of snow piles up every year, and the first four stations here were crushed by it.",
+   "visual": "timelapse: drifts rise over huts, roofs buckle, year counter"
+  },
+  {
+   "text": "So you lift the next one onto steel stilts.",
+   "visual": "building on stilts rises, crane-like reveal"
+  },
+  {
+   "text": "Trouble is, the snow keeps rising, and your stilts slowly disappear.",
+   "visual": "snow surface climbs up the stilts"
+  },
+  {
+   "text": "But worse, the shelf creeps toward the sea, and one day it cracks, with you on the wrong side.",
+   "visual": "crack zigzags open across ice, stilts building on the seaward side"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "close on a hydraulic leg with a ski foot"
+  },
+  {
+   "text": "You build a train instead: eight modules, each standing on its own hydraulic legs.",
+   "visual": "eight modules pop in in a line, legs extend"
+  },
+  {
+   "text": "Every year each leg lifts, the crew packs snow under its foot, and the module climbs higher.",
+   "visual": "close: leg lifts, workers shovel snow under ski, module rises"
+  },
+  {
+   "text": "Easy fix for the cracks, too: every leg stands on a giant ski.",
+   "visual": "close on ski feet, label SKIS"
+  },
+  {
+   "text": "Unhook the modules, and bulldozers tow the station somewhere safer.",
+   "visual": "bulldozer pulls module on skis, snow spray"
+  },
+  {
+   "text": "In twenty twelve, as the station started work, an old chasm nearby woke up and began to grow.",
+   "visual": "chasm widens near the station, label 2012"
+  },
+  {
+   "text": "So in twenty sixteen, crews towed all eight modules twenty three kilometres inland.",
+   "visual": "top-down map trail, modules convoy, counter 23 km"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly along the reassembled train"
+  },
+  {
+   "text": "Seven blue modules hold labs and bedrooms, and the big red one in the middle is the social hub.",
+   "visual": "red central module, x-ray: climbing wall, table, people"
+  },
+  {
+   "text": "That matters, because for over three months the sun never rises, and it can hit minus fifty five.",
+   "visual": "night falls, aurora, lit windows, blowing snow, thermometer -55"
+  },
+  {
+   "text": "Gus the pigeon flew all the way down to join the crew, and the penguins still refuse to believe he's a bird.",
+   "visual": "Gus among emperor penguins, bubble 'A bird? Prove it.'"
+  },
+  {
+   "text": "For the grand finale, the station can move again whenever the ice says so.",
+   "visual": "convoy orbit, modules sliding"
+  },
+  {
+   "text": "And that, my friend, is how you design Halley VI Station in Antarctica.",
+   "say": "And that, my friend, is how you design Hally Six Station in Antarctica.",
+   "visual": "golden hour hero shot, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the red module roof"
+  }
+ ]
+}

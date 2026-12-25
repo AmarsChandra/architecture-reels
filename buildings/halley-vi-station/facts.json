@@ -1,0 +1,25 @@
+{
+ "building": "Halley VI Research Station",
+ "city": "Brunt Ice Shelf, Antarctica",
+ "architect": "Hugh Broughton Architects with AECOM, for the British Antarctic Survey",
+ "year": 2012,
+ "facts": [
+  {"claim": "Halley stations sit on the Brunt Ice Shelf, a floating ice shelf about 150 m thick", "source": "https://nora.nerc.ac.uk/id/eprint/537130/"},
+  {"claim": "Roughly 1-2 m of snow accumulates at Halley each year (about 1.2 m per BAS/CEDA catalogue)", "source": "https://catalogue.ceda.ac.uk/uuid/49a5ed1757c144c98d531f865e785220/"},
+  {"claim": "Five earlier Halley stations (I-V) since 1956; the first four were crushed/buried by snow (Halley III buried 12-15 m down)", "source": "https://en.wikipedia.org/wiki/Halley_Research_Station"},
+  {"claim": "Halley V's main building stood on legs/stilts raised to counter snow, but it ended up on the wrong side of a crack in the shelf and was abandoned", "source": "https://inverse.com/article/15277-antarctica-swallowed-five-british-research-stations-but-it-won-t-get-halley-vi"},
+  {"claim": "The ice shelf flows toward the sea, hundreds of metres per year (360-850 m/yr)", "source": "https://catalogue.ceda.ac.uk/uuid/49a5ed1757c144c98d531f865e785220/"},
+  {"claim": "Halley VI is a string of 8 modules jacked up on hydraulic legs to stay above the snow, with giant skis on the bottom of the legs", "source": "https://www.esa.int/ESA_Multimedia/Images/2015/03/Halley_VI"},
+  {"claim": "Hydraulic cylinders lift each leg in turn and a snow platform is built beneath the ski foot, so modules climb above the accumulating snow", "source": "https://www.flowtech.co.uk/knowledge-hub/case-studies/halley-vi"},
+  {"claim": "Modules can be separated, towed across the ice shelf by bulldozer, then reconnected at a new site; first relocatable research station", "source": "https://www.esa.int/ESA_Multimedia/Images/2015/02/Halley_VI"},
+  {"claim": "Seven blue modules (bedrooms, labs, offices, energy) and a central two-storey red social module with dining, bar and climbing wall", "source": "https://www.dezeen.com/2013/02/06/halley-vi-worlds-first-mobile-research-centre-opens-in-antarctica/"},
+  {"claim": "Station operational in 2012 (official opening 5 February 2013)", "source": "https://phys.org/news/2013-02-station-antarctic-ice.html"},
+  {"claim": "Chasm 1, dormant for about 30-35 years, began to grow in 2012", "source": "https://blogs.egu.eu/divisions/cr/2016/12/16/image-of-the-week-allez-halley/"},
+  {"claim": "Relocation began December 2016; all 8 modules moved 23 km inland of the chasm, completed February 2017 (13 weeks)", "source": "https://www.dezeen.com/2016/12/13/halley-vi-antarctic-research-station-towed-inland-escape-dangerous-crack-brunt-ice-shelf/"},
+  {"claim": "Relocation complete by 14 February 2017", "source": "https://scar.org/?p=3414"},
+  {"claim": "Sun does not rise for 105 days in winter (29 April - 13 August), i.e. over three months", "source": "https://wikishire.co.uk/wiki/Halley_Research_Station"},
+  {"claim": "Extreme lows around -55 C (record about -54.4 C); typical winter below -20 C", "source": "https://wikiwand.com/en/Halley_Station"},
+  {"claim": "Spoken rounded value: minus 55 degrees (record -54.4 C rounded)", "value": 55, "derived": true, "source": "derived from the -54.4 C record low / commonly cited -55 C"},
+  {"claim": "Emperor penguin colony at Halley Bay on the Brunt Ice Shelf", "source": "https://en.wikipedia.org/wiki/Halley_Research_Station"}
+ ]
+}

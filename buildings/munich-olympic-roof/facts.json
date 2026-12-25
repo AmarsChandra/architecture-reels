@@ -1,0 +1,86 @@
+{
+ "building": "Munich Olympic Park roof (Olympiadach)",
+ "city": "Munich",
+ "architect": "Behnisch & Partner with Frei Otto; engineers Leonhardt und Andrä (Jörg Schlaich and team)",
+ "year": 1972,
+ "facts": [
+  {
+   "claim": "Built for the 1972 Summer Olympics in Munich; one tent-like transparent roof spans the three main venues: the Olympic Stadium, the Olympic Hall (arena) and the swimming hall",
+   "value": 1972,
+   "source": "https://dpma.de/english/our_office/publications/background/olympia1972/index.html ; https://olympiapark.muenchen.de/en/olympiapark/zeltdach.html"
+  },
+  {
+   "claim": "Covered roof surface 74,800 m² (Olympiapark's own page gives about 78,000 m²; most engineering sources give 74,800)",
+   "value": 74800,
+   "source": "https://tensinet.com/index.php/projects-database/projects/3779 ; https://www.architecturelab.net/olympiastadion-munich-olympic-stadium-behnisch-and-partners-frei-otto/"
+  },
+  {
+   "claim": "Spoken rounding: 74,800 m² is 'nearly 75000 square metres'",
+   "value": 75000,
+   "derived": true,
+   "source": "derived from 74,800 m²"
+  },
+  {
+   "claim": "Derived comparison: 74,800 m² / 7,140 m² (105 x 68 m football pitch) = 10.5, i.e. more than 10 football pitches",
+   "value": 10,
+   "derived": true,
+   "source": "derived from 74,800 m² and the FIFA-recommended 105 x 68 m pitch"
+  },
+  {
+   "claim": "The steel cable net is suspended from pylons and supports ranging from 51 to 80 metres in height; the tallest masts reach 80 m",
+   "value": 80,
+   "source": "https://olympiapark.muenchen.de/en/olympiapark/zeltdach.html"
+  },
+  {
+   "claim": "Twelve main pylons (tilted steel tube masts) carry the roof; cast steel joints and steel tube masts",
+   "value": 12,
+   "source": "https://www.olympiapark.de/en/Tours - Sightseeing/Guided Tours/The Architec-Tour ; https://structurae.net/structures/roof-over-the-buildings-of-the-olympic-park ; https://www.sbp.de/en/project/roof-for-munich-olympic-stadium-1972/"
+  },
+  {
+   "claim": "The roof is a series of saddle-shaped (anticlastic, prestressed) cable-net surfaces framed by edge cables and suspended from masts; curving in two opposite directions keeps the net taut",
+   "source": "https://tensinet.com/index.php/projects-database/projects/3779 ; https://www.dlubal.com/en/news-and-events/news/blog/000207"
+  },
+  {
+   "claim": "Edge cables are locked-coil ropes (e.g. 81 mm); where forces were higher several ropes were coupled together; main cables are tied back to the ground by tension (ground anchor) foundations",
+   "source": "https://tensinet.com/index.php/projects-database/projects/3779 ; https://www.scribd.com/document/372051271/OlympicStadium-pdf"
+  },
+  {
+   "claim": "Cable net mesh width 75 x 75 cm",
+   "value": 75,
+   "source": "https://www.sbp.de/en/project/roof-for-munich-olympic-stadium-1972/"
+  },
+  {
+   "claim": "Covered with acrylic glass (Plexiglas) panels 2.9 x 2.9 m, 4 mm thick, bolted to the net nodes and resting on neoprene so they can 'float' as the net angles shift",
+   "value": 2.9,
+   "source": "https://tensinet.com/index.php/projects-database/projects/3779 ; https://www.sbp.de/en/project/roof-for-munich-olympic-stadium-1972/"
+  },
+  {
+   "claim": "Spoken rounding: 2.9 m panels are 'roughly 3 metres square'",
+   "value": 3,
+   "derived": true,
+   "source": "derived from 2.9 x 2.9 m"
+  },
+  {
+   "claim": "About 8000 acrylic panels (ArchDaily: 'eight thousand Plexiglass panels'; Olympiapark Architec-Tour: 8,300)",
+   "value": 8000,
+   "derived": true,
+   "source": "https://www.archdaily.com/109136/ad-classics-munich-olympic-stadium-frei-otto-gunther-behnisch ; https://www.olympiapark.de/en/Tours - Sightseeing/Guided Tours/The Architec-Tour"
+  },
+  {
+   "claim": "Frei Otto developed such roof shapes by dipping wire frames into soap solution; the soap film settles into the minimal surface. Soap-film experiments informed the curvature of the Munich cable nets",
+   "source": "https://page.mi.fu-berlin.de/polthier/booklet/architecture.html ; https://www.designingbuildings.co.uk/wiki/Frei_Otto"
+  },
+  {
+   "claim": "Otto's Institute for Lightweight Structures (Stuttgart) built form-finding models (1:200) and steel-wire measuring models (1:125, ~24 mm mesh); the wire intersection points were measured by hand and by close-range photogrammetry",
+   "source": "https://architectus.pwr.edu.pl/files/numery/80_04.pdf ; https://goobi.tib.eu/viewer/fulltext/1066493502/139"
+  },
+  {
+   "claim": "Klaus Linkwitz and John Argyris developed new computer methods to calculate the exact net geometry and cable cutting lengths; one program was finished in May 1970 and used at once for the stadium",
+   "source": "https://architectus.pwr.edu.pl/files/numery/80_04.pdf ; https://www.research-collection.ethz.ch/server/api/core/bitstreams/533d1d16-7048-4228-b9dc-987109a26c83/content"
+  },
+  {
+   "claim": "Cable nets were assembled on the ground and then lifted into position; the roof was completed on 21 April 1972",
+   "source": "https://tensinet.com/index.php/projects-database/projects/3779 ; https://www.dlubal.com/en/news-and-events/news/blog/000207"
+  }
+ ]
+}

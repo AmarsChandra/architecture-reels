@@ -1,0 +1,131 @@
+{
+ "duration": 79.076,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.594,
+   "text": "You need a science base on a floating ice shelf in Antarctica, where snow never melts."
+  },
+  {
+   "i": 1,
+   "t0": 4.714,
+   "t1": 7.634,
+   "text": "So you start simple: a few cozy huts right on the ice."
+  },
+  {
+   "i": 2,
+   "t0": 7.754,
+   "t1": 8.632,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 8.752,
+   "t1": 13.512,
+   "text": "Over a metre of snow piles up every year, and the first four stations here were crushed by it."
+  },
+  {
+   "i": 4,
+   "t0": 13.632,
+   "t1": 15.623,
+   "text": "So you lift the next one onto steel stilts."
+  },
+  {
+   "i": 5,
+   "t0": 15.743,
+   "t1": 18.992,
+   "text": "Trouble is, the snow keeps rising, and your stilts slowly disappear."
+  },
+  {
+   "i": 6,
+   "t0": 19.112,
+   "t1": 23.526,
+   "text": "But worse, the shelf creeps toward the sea, and one day it cracks, with you on the wrong side."
+  },
+  {
+   "i": 7,
+   "t0": 23.646,
+   "t1": 24.423,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 8,
+   "t0": 24.543,
+   "t1": 29.112,
+   "text": "You build a train instead: eight modules, each standing on its own hydraulic legs."
+  },
+  {
+   "i": 9,
+   "t0": 29.232,
+   "t1": 34.167,
+   "text": "Every year each leg lifts, the crew packs snow under its foot, and the module climbs higher."
+  },
+  {
+   "i": 10,
+   "t0": 34.287,
+   "t1": 37.794,
+   "text": "Easy fix for the cracks, too: every leg stands on a giant ski."
+  },
+  {
+   "i": 11,
+   "t0": 37.914,
+   "t1": 41.389,
+   "text": "Unhook the modules, and bulldozers tow the station somewhere safer."
+  },
+  {
+   "i": 12,
+   "t0": 41.509,
+   "t1": 46.622,
+   "text": "In twenty twelve, as the station started work, an old chasm nearby woke up and began to grow."
+  },
+  {
+   "i": 13,
+   "t0": 46.742,
+   "t1": 51.135,
+   "text": "So in twenty sixteen, crews towed all eight modules twenty three kilometres inland."
+  },
+  {
+   "i": 14,
+   "t0": 51.255,
+   "t1": 52.2,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 15,
+   "t0": 52.32,
+   "t1": 57.445,
+   "text": "Seven blue modules hold labs and bedrooms, and the big red one in the middle is the social hub."
+  },
+  {
+   "i": 16,
+   "t0": 57.565,
+   "t1": 62.911,
+   "text": "That matters, because for over three months the sun never rises, and it can hit minus fifty five."
+  },
+  {
+   "i": 17,
+   "t0": 63.031,
+   "t1": 68.66,
+   "text": "Gus the pigeon flew all the way down to join the crew, and the penguins still refuse to believe he's a bird."
+  },
+  {
+   "i": 18,
+   "t0": 68.781,
+   "t1": 72.517,
+   "text": "For the grand finale, the station can move again whenever the ice says so."
+  },
+  {
+   "i": 19,
+   "t0": 72.637,
+   "t1": 76.378,
+   "text": "And that, my friend, is how you design Halley VI Station in Antarctica."
+  },
+  {
+   "i": 20,
+   "t0": 76.498,
+   "t1": 78.256,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

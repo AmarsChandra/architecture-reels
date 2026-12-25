@@ -1,0 +1,63 @@
+{
+ "building": "London Eye",
+ "city": "London",
+ "architect": "Marks Barfield Architects (structural engineering: Arup)",
+ "year": 2000,
+ "facts": [
+  {
+   "claim": "Height 135 m (443 ft)",
+   "value": 135,
+   "source": "https://www.londoneye.com/our-company/blog/london-eye-facts/"
+  },
+  {
+   "claim": "32 passenger capsules, numbered 1 to 33 with number 13 skipped for luck; up to 25 people per capsule",
+   "value": 32,
+   "source": "https://www.londoneye.com/our-company/blog/london-eye-facts/"
+  },
+  {
+   "claim": "A capsule travels at about 26 cm per second (about 0.9 km/h); one full rotation takes about 30 minutes",
+   "value": 26,
+   "source": "https://www.londoneye.com/media/q2nlmboz/le_presspack_aw_03.pdf"
+  },
+  {
+   "claim": "One rotation (a 'flight') takes about 30 minutes",
+   "value": 30,
+   "source": "https://en.wikipedia.org/wiki/London_Eye"
+  },
+  {
+   "claim": "The wheel normally does not stop for boarding; passengers step on while it moves (it is stopped for disabled or elderly passengers)",
+   "source": "https://en.wikipedia.org/wiki/London_Eye"
+  },
+  {
+   "claim": "Cantilevered wheel supported by an A-frame on one side only, overhanging the river",
+   "source": "https://en.wikipedia.org/wiki/London_Eye"
+  },
+  {
+   "claim": "Rim, hub and spindle carried on an inclined A-frame stabilised back to a second foundation by backstay cables",
+   "source": "https://www.londoneye.com/our-company/blog/how-the-london-eye-was-built/"
+  },
+  {
+   "claim": "Rim supported by tensioned steel cables like a bicycle wheel; 64 spoke cables between hub and rim",
+   "value": 64,
+   "source": "https://structurae.net/en/structures/london-eye"
+  },
+  {
+   "claim": "Parts were shipped up the Thames on barges and the rim was assembled lying flat on temporary platforms in the river",
+   "source": "https://en.wikipedia.org/wiki/London_Eye"
+  },
+  {
+   "claim": "In October 1999 strand jacks raised the rim at 2 degrees per hour until it reached 65 degrees, then it was left there for a week before the second phase of the lift brought it upright",
+   "value": [1999, 2, 65],
+   "source": "https://en.wikipedia.org/wiki/London_Eye"
+  },
+  {
+   "claim": "Capsules are attached to the external circumference of the rim and motor-rotated so they stay level, giving unobstructed views",
+   "source": "https://www.arup.com/projects/the-london-eye"
+  },
+  {
+   "claim": "Ceremonially opened 31 December 1999; first paying public passengers 9 March 2000",
+   "value": 2000,
+   "source": "https://www.londoneye.com/about-us/history/"
+  }
+ ]
+}

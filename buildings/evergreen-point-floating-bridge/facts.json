@@ -1,0 +1,24 @@
+{
+ "building": "Evergreen Point Floating Bridge (SR 520)",
+ "city": "Seattle",
+ "architect": "Washington State Department of Transportation (WSDOT); design-build by Kiewit/General/Manson",
+ "year": 2016,
+ "facts": [
+  {"claim": "Lake Washington is more than 200 feet deep at the bridge site, with a soft sediment layer up to 200 feet thick and little bearing capacity, making conventional foundations expensive", "value": 200, "source": "https://onlinepubs.trb.org/Onlinepubs/trnews/trnews151-001.pdf"},
+  {"claim": "Long-span fixed alternatives (suspension bridge) would need very tall towers; floating bridges are estimated to cost several times less than long-span fixed bridges, tubes or tunnels at such sites", "source": "https://onlinepubs.trb.org/Onlinepubs/trnews/trnews151-001.pdf"},
+  {"claim": "The bridge is supported and stabilized by 77 concrete pontoons", "value": 77, "source": "https://wsdot.wa.gov/construction-planning/search-projects/sr-520-pontoon-construction-project"},
+  {"claim": "21 longitudinal pontoons joined end to end, each 360 ft long, 75 ft wide, nearly 30 ft tall and weighing 11,000 tons; smaller supplemental stability pontoons flank them", "value": [21, 360, 75, 11000], "source": "https://wsdot.wa.gov/construction-planning/search-projects/sr-520-pontoon-construction-project"},
+  {"claim": "Pontoons were cast in casting basins (Aberdeen and Tacoma); each cycle the basin was flooded and the pontoons floated out and towed by tugs to Lake Washington", "source": "https://wsdot.wa.gov/construction-planning/search-projects/sr-520-pontoon-construction-project"},
+  {"claim": "Pontoons from Aberdeen were towed via the Pacific coast and Strait of Juan de Fuca, then through the Hiram M. Chittenden (Ballard) Locks, whose 80 ft opening limited the 75 ft pontoon width: about 5 ft of leeway", "value": [80, 75], "source": "https://www.knkx.org/other-news/2012-04-25/pontoons-taking-shape-creating-jobs-in-aberdeen"},
+  {"claim": "Derived: 80 ft lock opening - 75 ft pontoon width = 5 ft to spare", "value": 5, "derived": true, "source": "derived from the two numbers above"},
+  {"claim": "58 anchors hold the pontoons to the lake bed (fluke anchors in soft soil, plus gravity and drilled-shaft anchors)", "value": 58, "source": "https://www.haleyaldrich.com/projects/geotechnical-ingenuity-and-site-specific-anchor-design-overcome-challenges-to-build-worlds-longest-floating-bridge/"},
+  {"claim": "Anchor cables are 3.125 in in diameter with about 60 tons of pre-tension", "value": 3.125, "source": "https://www.structuremag.org/wp-content/uploads/2016/09/F-FloatingBridge-Oct16-1.pdf"},
+  {"claim": "Derived: 3.125 in cables spoken as 'about three inches thick'", "value": 3, "derived": true, "source": "rounded from 3.125 in (STRUCTURE magazine)"},
+  {"claim": "The roadway is elevated about 20 ft above the pontoons, keeping traffic clear of waves and allowing maintenance beneath; designed for sustained winds of about 89 mph", "value": [20, 89], "source": "https://www.enr.com/blogs/15-evergreen/post/39205-worlds-longest-floating-bridge-partially-opens"},
+  {"claim": "Raised high-rise approach at the east end gives boats a 70 ft navigation clearance (raised spans at the ends of the floating section let boats pass)", "value": 70, "source": "https://mynorthwest.com/local/boat-traffic-rerouted-with-new-520-bridge-span/15294"},
+  {"claim": "Pontoons are divided into many watertight cells with electronic leak sensors that send alarms to WSDOT offices", "source": "https://portal.djc.com/special/520Bridge/520Bridge.pdf"},
+  {"claim": "On November 25, 1990 part of the old I-90 Lacey V. Murrow floating bridge sank in a storm during renovation after pontoons took on water; no one was injured", "value": 1990, "source": "https://www.history.com/this-day-in-history/november-25/lacey-v-murrow-memorial-bridge-sinks-to-the-bottom-of-lake-washington"},
+  {"claim": "Opened to traffic in April 2016; at 7,710 ft (2,350 m) it is the longest floating bridge in the world (Guinness)", "value": [2016, 7710], "source": "https://www.wsp.com/en-us/projects/sr520-evergreen-point-floating-bridge"},
+  {"claim": "Derived: 7,710 ft / 5,280 = 1.46 mi, spoken as 'almost a mile and a half'", "value": 1.5, "derived": true, "source": "derived from 7,710 ft"}
+ ]
+}

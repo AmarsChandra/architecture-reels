@@ -552,7 +552,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [hx - 45 + k * 15, -12 + k * 6, 78 + k * 30], look: [hx + 20, -36, -20] };
   });
   // 6 weir close-up
-  dir.add({ t0: T0(9), from: { pos: [-104, 15, 16], look: [-140, 1, -24] }, to: { pos: [-124, 6, 0], look: [-137, 0, -24] }, drift: 0.35, push: 0.05 });
+  dir.follow(T0(9), (t, u) => { const k = ease.inOut(clamp((u - 0.55) / 0.45)); return { pos: [lerp(-147.5, -121, k), lerp(5.6, 13, k) + Math.sin(t * 2.2) * 0.25, lerp(-120, -48, Math.min(u, 0.62) / 0.62) + k * 48], look: [lerp(-139, -129, k), lerp(0.5, -1, k), lerp(-24, -25, k)] }; });
   // 7 x-ray silo, descending
   dir.add({ t0: T0(10), from: { pos: [-95, 0, 44], look: [-115, -12, -22] }, to: { pos: [-128, -56, 38], look: [-115, -52, -22] }, ease: ease.inOut, push: 0.05 });
   // 8 inside the tunnel
@@ -572,7 +572,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // 15 the swimming pool
   dir.add({ t0: T0(19), orbit: { center: [POOL.x, 0, POOL.z], radius: 26, radius2: 19, height: 11, height2: 6, a0: -0.7, a1: 0.5, lookY: 0 }, push: 0 });
   // 16 golden reveal: the whole cutaway, then in to Gus on silo 1
-  dir.add({ t0: T0(20), from: { pos: [-30, 0, 250], look: [100, -34, -30] }, to: { pos: [s1.x + 9, 5, SZ + SR + 14], look: [s1.x, 2.6, SZ + SR] }, ease: ease.inOut, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(20), from: { pos: [0, -6, 165], look: [85, -34, -30] }, to: { pos: [s1.x + 9, 5, SZ + SR + 14], look: [s1.x, 2.6, SZ + SR] }, ease: ease.inOut, push: 0, drift: 0.25 });
 
   const at = (re, from = 0) => wordAt(re, from);
   dir.punch([T0(3), T0(6), T0(7), n30, n70, n63, n50, T0(13), n177, n59, n500, n200, T0(19) + 1.0, T0(20) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
