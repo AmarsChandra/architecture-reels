@@ -1,0 +1,24 @@
+{
+ "building": "Sainte-Chapelle",
+ "city": "Paris",
+ "architect": "unknown master mason (traditional attribution to Pierre de Montreuil is disputed)",
+ "year": 1248,
+ "facts": [
+  {"claim": "Royal chapel inside the palace on the Ile de la Cite; consecrated 26 April 1248, built in roughly seven years (c. 1242-1248)", "source": "https://www.paristickets.com/sainte-chapelle/facts/"},
+  {"claim": "Built to house royal relics, including the Crown of Thorns", "source": "https://www.thecollector.com/sainte-chapelle/"},
+  {"claim": "Two levels: a low lower chapel (vault about 6.6 m) and a tall upper chapel (vault about 20.5 m)", "source": "https://structurae.net/en/structures/sainte-chapelle"},
+  {"claim": "Lower chapel is too low for a single vault, so its space is divided by slim columns that carry the vault and help take its thrust", "source": "https://history.hanover.edu/courses/art/chaplc.html"},
+  {"claim": "Upper chapel is a single vessel with no aisles; its walls, about 20 m high under the vault, appear to be made almost entirely of glass", "source": "https://www.paristickets.com/sainte-chapelle/architecture"},
+  {"claim": "The weight of the stone vault is carried down to slender buttresses on the outside, between the windows; the exterior has no flying buttresses", "source": "https://smarthistory.org/?p=19915"},
+  {"claim": "Iron rods act like a girdle around the building to counter the outward thrust of the vault", "source": "https://smarthistory.org/?p=19915"},
+  {"claim": "Iron tie-bars and chains are embedded in the masonry, hidden, holding the piers against spreading like a concealed corset", "source": "https://www.studiomatrx.org/architecture-canon/sainte-chapelle"},
+  {"claim": "Restoration work found iron tie-bars embedded within the original masonry; slim iron armature bars hold the glass panels", "source": "https://historyrise.com/article/the-architectural-innovations-of-the-saint-chapelle-in-gothic-design/"},
+  {"claim": "The iron also braces the large areas of glass against wind pressure", "source": "https://www.studiomatrx.org/architecture-canon/sainte-chapelle"},
+  {"claim": "15 stained-glass windows, each about 15 m tall (nave windows 15.35 m x 4.70 m)", "source": "https://www.monuments-nationaux.fr/var/cmn_inter/storage/original/application/24d86744a29372f7ba68fca11da3480a.pdf"},
+  {"claim": "More than 600 m2 of stained glass (sources give 618, 640 and 670 m2)", "source": "https://structurae.net/en/structures/sainte-chapelle"},
+  {"claim": "The windows show 1,113 scenes (more than 1000)", "source": "https://www.sortiraparis.com/en/what-to-visit-in-paris/history-heritage/articles/83804-la-sainte-chapelle-and-its-1113-stained-glass-windows-a-true-gothic-jewel-in-paris"},
+  {"claim": "Exterior about 36 m long, 17 m wide, 42.5 m high without the spire", "source": "https://www.paristickets.com/sainte-chapelle/architecture"},
+  {"claim": "Present spire (1853, 19th-century reconstruction) reaches about 75 m above street level", "source": "https://www.paristickets.com/sainte-chapelle/facts/"},
+  {"claim": "Restored 1841-1867 by Duban, Lassus and Viollet-le-Duc", "source": "https://victorianweb.org/art/architecture/gothic/16.html"}
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "duration": 80.014,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.99,
+   "text": "You need the tallest offices in the City of London, right behind Saint Paul's Cathedral as seen from Fleet Street."
+  },
+  {
+   "i": 1,
+   "t0": 6.11,
+   "t1": 8.599,
+   "text": "So you start simple, with one big glass box."
+  },
+  {
+   "i": 2,
+   "t0": 8.719,
+   "t1": 9.596,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 9.716,
+   "t1": 14.312,
+   "text": "From Fleet Street, your box pokes up right behind the dome, and that view is protected."
+  },
+  {
+   "i": 4,
+   "t0": 14.432,
+   "t1": 18.319,
+   "text": "So you slice the box on a slant, leaning back so the top stays out of the view."
+  },
+  {
+   "i": 5,
+   "t0": 18.439,
+   "t1": 22.161,
+   "text": "One long sloping face, and suddenly it looks like a giant cheese grater."
+  },
+  {
+   "i": 6,
+   "t0": 22.281,
+   "t1": 28.59,
+   "text": "Trouble is, that lopsided shape makes the tower creep north as it rises, up to a hundred and sixty millimetres."
+  },
+  {
+   "i": 7,
+   "t0": 28.71,
+   "t1": 29.419,
+   "text": "Easy fix."
+  },
+  {
+   "i": 8,
+   "t0": 29.539,
+   "t1": 34.673,
+   "text": "You skip the usual concrete core and wrap the whole thing in a braced steel cage called a megaframe."
+  },
+  {
+   "i": 9,
+   "t0": 34.793,
+   "t1": 39.391,
+   "text": "Its beams meet at giant nodes every seven floors, each weighing up to twenty tons."
+  },
+  {
+   "i": 10,
+   "t0": 39.511,
+   "t1": 43.926,
+   "text": "At each one, builders tweak packing plates in the braces to pull the tower back upright."
+  },
+  {
+   "i": 11,
+   "t0": 44.046,
+   "t1": 45.813,
+   "text": "But the lifts still need somewhere to go."
+  },
+  {
+   "i": 12,
+   "t0": 45.933,
+   "t1": 46.71,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 13,
+   "t0": 46.83,
+   "t1": 51.719,
+   "text": "You move them into a separate tower on the north side, with twenty glass lifts racing up the outside."
+  },
+  {
+   "i": 14,
+   "t0": 51.839,
+   "t1": 52.784,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 15,
+   "t0": 52.904,
+   "t1": 57.919,
+   "text": "The site is too tight to store anything, so eighty five percent of the building is made in factories."
+  },
+  {
+   "i": 16,
+   "t0": 58.039,
+   "t1": 63.386,
+   "text": "Whole floors arrive as giant tables, columns attached, and cranes bolt them together like a kit."
+  },
+  {
+   "i": 17,
+   "t0": 63.506,
+   "t1": 66.907,
+   "text": "Gus the pigeon hears the nickname, and turns up with a block of cheddar."
+  },
+  {
+   "i": 18,
+   "t0": 67.027,
+   "t1": 73.679,
+   "text": "For the grand finale, you leave the bottom open as a public space seven storeys tall, with escalators rising out of it."
+  },
+  {
+   "i": 19,
+   "t0": 73.799,
+   "t1": 77.316,
+   "text": "And that, my friend, is how you design the Leadenhall Building in London."
+  },
+  {
+   "i": 20,
+   "t0": 77.436,
+   "t1": 79.194,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

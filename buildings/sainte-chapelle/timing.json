@@ -1,0 +1,131 @@
+{
+ "duration": 79.379,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.387,
+   "text": "You must build a chapel in the heart of Paris whose walls are almost entirely glass."
+  },
+  {
+   "i": 1,
+   "t0": 4.507,
+   "t1": 8.147,
+   "text": "So you start simple: a tall stone box, with a few windows punched in it."
+  },
+  {
+   "i": 2,
+   "t0": 8.267,
+   "t1": 9.145,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 9.264,
+   "t1": 13.707,
+   "text": "In a normal wall, the stone holds up the roof, so every window you cut weakens it."
+  },
+  {
+   "i": 4,
+   "t0": 13.827,
+   "t1": 18.595,
+   "text": "So you gather all the weight into a few thin stone piers, and cut away everything between them."
+  },
+  {
+   "i": 5,
+   "t0": 18.715,
+   "t1": 23.315,
+   "text": "Trouble is, the stone vault on top doesn't just push down, it shoves the piers outward."
+  },
+  {
+   "i": 6,
+   "t0": 23.435,
+   "t1": 24.144,
+   "text": "Easy fix."
+  },
+  {
+   "i": 7,
+   "t0": 24.264,
+   "t1": 28.518,
+   "text": "Outside each pier, you stand a slender buttress, a stone fin leaning into the push."
+  },
+  {
+   "i": 8,
+   "t0": 28.638,
+   "t1": 29.415,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 9,
+   "t0": 29.535,
+   "t1": 33.896,
+   "text": "Hidden in the stone, you run iron rods and chains around the building, like a belt."
+  },
+  {
+   "i": 10,
+   "t0": 34.016,
+   "t1": 39.117,
+   "text": "The iron ties the thin piers into one cage, so the glass between them carries no load at all."
+  },
+  {
+   "i": 11,
+   "t0": 39.237,
+   "t1": 40.182,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 12,
+   "t0": 40.302,
+   "t1": 44.777,
+   "text": "Fill every gap with stained glass: fifteen windows, each about fifteen metres tall."
+  },
+  {
+   "i": 13,
+   "t0": 44.897,
+   "t1": 47.315,
+   "text": "But glass that tall would bow in the wind like a sail."
+  },
+  {
+   "i": 14,
+   "t0": 47.435,
+   "t1": 52.316,
+   "text": "So you set an iron grid across each window that grips the panels and hands the wind to the stone."
+  },
+  {
+   "i": 15,
+   "t0": 52.436,
+   "t1": 56.259,
+   "text": "That's over six hundred square metres of glass, with more than a thousand scenes."
+  },
+  {
+   "i": 16,
+   "t0": 56.379,
+   "t1": 61.781,
+   "text": "Gus the pigeon tries to perch on the wall, but there's barely any wall left, so he skids down the glass."
+  },
+  {
+   "i": 17,
+   "t0": 61.901,
+   "t1": 68.29,
+   "text": "For the grand finale, you lift the glass room onto a squat lower chapel, and crown it with a spire seventy five metres up."
+  },
+  {
+   "i": 18,
+   "t0": 68.41,
+   "t1": 73.28,
+   "text": "Finished in about seven years, it was consecrated in twelve forty eight to hold royal relics."
+  },
+  {
+   "i": 19,
+   "t0": 73.4,
+   "t1": 76.68,
+   "text": "And that, my friend, is how you design Sainte Chapelle in Paris."
+  },
+  {
+   "i": 20,
+   "t0": 76.8,
+   "t1": 78.559,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

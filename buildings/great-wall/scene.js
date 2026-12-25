@@ -35,6 +35,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // desert / plain props along the hook corridor
   const rocks = [], shrubs = [];
   for (let n = 0; n < 380; n++) { const x = -820 + r() * 360, z = (r() - 0.5) * 120; rocks.push({ p: [x, G(x, z) + 0.2, z], s: [0.6 + r() * 1.8, 0.4 + r() * 1.0, 0.6 + r() * 1.6], r: r() * 6 }); }
+  const r2 = rng(77);   // extra rocks along the S2-S3 desert camera path
+  for (let n = 0; n < 160; n++) { const x = -530 + r2() * 85, z = -8 + r2() * 30; if (Math.abs(z - 15) < 4) continue; rocks.push({ p: [x, G(x, z) + 0.15, z], s: [0.5 + r2() * 1.4, 0.3 + r2() * 0.8, 0.5 + r2() * 1.2], r: r2() * 6 }); }
   inst(scene, M.rock, rocks, new THREE.IcosahedronGeometry(1, 0));
   for (let n = 0; n < 220; n++) { const x = -800 + r() * 500, z = (r() - 0.5) * 140; if (Math.abs(z) < 4) continue; const s = 0.6 + r() * 0.9 + (x > -470 ? 0.8 : 0); shrubs.push({ p: [x, G(x, z) + s * 0.8, z], s: [s * 1.4, s, s * 1.4], r: r() * 6 }); }
   inst(scene, M.scrub, shrubs, new THREE.IcosahedronGeometry(1, 0));
@@ -392,13 +394,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1 the naive straight wall rising across the range
     .add({ t0: T0(1), from: { pos: [-150, 110, -240], look: [20, 25, 0] }, to: { pos: [-60, 85, -200], look: [60, 30, 0] }, drift: 0.2 })
   // S2-S3 the wall ends at the desert, brick carts crawling
-    .add({ t0: T0(2), from: { pos: [-456, 3.2, 3], look: [-484, 2.0, 15] }, to: { pos: [-512, 3.4, 5], look: [-522, 2, 16] }, ease: ease.linear, push: 0.05, drift: 0.5 })
+    .add({ t0: T0(2), from: { pos: [-456, 2.6, 2], look: [-484, 1.8, 15] }, to: { pos: [-514, 3.2, 4], look: [-524, 2, 16] }, ease: ease.linear, push: 0.05, drift: 0.5 })
   // S4 rammed earth formwork
     .add({ t0: T0(4), from: { pos: [RX + 16, 7, -15], look: [RX, 2, 0] }, to: { pos: [RX + 4, 8.5, -11], look: [RX - 2, 3, 0] }, drift: 0.3 })
   // S5 reeds sliding into the layers (side view)
     .add({ t0: T0(5), from: { pos: [RX - 22, 8, 15], look: [RX - 3, 3, 0] }, to: { pos: [RX - 6, 6.5, 12], look: [RX + 2, 3.5, 0] }, push: 0.05 })
   // S6 straight wall down in a valley, people peering over from the slope
-    .add({ t0: T0(6), from: { pos: [VX - 38, 18, -9], look: [VX - 14, 24, 20] }, to: { pos: [VX + 6, 19, -9], look: [VX + 8, 26, 22] }, ease: ease.linear, push: 0, drift: 0.2 })
+    .add({ t0: T0(6), from: { pos: [VX - 52, 18, -9], look: [VX - 22, 24, 20] }, to: { pos: [VX + 18, 19, -9], look: [VX + 14, 26, 22] }, ease: ease.linear, push: 0, drift: 0.2 })
   // S7-S8 lift and bend onto the ridge (wide orbit)
     .add({ t0: T0(7), orbit: { center: [40, 20, 0], radius: 230, radius2: 180, height: 150, height2: 115, a0: Math.PI + 0.7, a1: Math.PI - 0.35, lookY: 20 }, push: 0 })
   // S9 heights vary: along the ridge over steep peaks

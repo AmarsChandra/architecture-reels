@@ -1,0 +1,22 @@
+{
+ "building": "The Leadenhall Building (122 Leadenhall Street, 'the Cheesegrater')",
+ "city": "London",
+ "architect": "Rogers Stirk Harbour + Partners (Graham Stirk); structural and services engineer Arup; contractor Laing O'Rourke",
+ "year": 2014,
+ "facts": [
+  {"claim": "About 224-225 m tall; the highest offices in the City of London at completion", "source": "https://www.arup.com/news-and-events/the-leadenhall-building-reaches-practical-completion"},
+  {"claim": "The tapering, leaning profile was designed so the tower does not obscure the protected view of St Paul's Cathedral, in particular from Fleet Street", "source": "https://www.cityoflondon.gov.uk/things-to-do/architecture/modern-architecture/leadenhall-building"},
+  {"claim": "The wedge shape gave rise to the nickname 'the Cheesegrater' (attributed to City planning officer Peter Rees; attribution disputed)", "source": "https://www.designingbuildings.co.uk/wiki/Leadenhall_building"},
+  {"claim": "Because of its shape the building has an inherent tendency to lean north by as much as 160 mm at the top during construction", "source": "https://www.building.co.uk/technical-case-studies/the-cheesegrater-one-for-heavy-metal-fans/5059954.article"},
+  {"claim": "Lean corrected by 'active alignment': packing pieces in the flank diagonal braces were added or removed at each megaframe stage to pull the building back south", "source": "https://www.istructe.org/journal/volumes/volume-96-(2018)/issue-4/structural-engineering-of-the-leadenhall-building/"},
+  {"claim": "No conventional central core; stability comes from an external braced steel 'megaframe' around the perimeter", "source": "https://www.arup.com/projects/the-leadenhall-building/"},
+  {"claim": "Megaframe columns and floor beams meet at nodes every seven levels", "source": "https://www.building.co.uk/technical-case-studies/the-cheesegrater-one-for-heavy-metal-fans/5059954.article"},
+  {"claim": "Megaframe nodes weigh up to 20 tonnes each (early design material said up to 30 t; we use the as-built 20 t)", "source": "https://www.building.co.uk/technical-case-studies/the-cheesegrater-one-for-heavy-metal-fans/5059954.article"},
+  {"claim": "Lifts, goods lifts, risers, plant and toilets are in a separate, non-structural north core tower", "source": "https://www.designingbuildings.co.uk/wiki/Leadenhall_building"},
+  {"claim": "20 scenic (glass) lifts, visible within the external steel frame of the north core", "source": "https://www.arup.com/services/buildings/vertical-transportation-design"},
+  {"claim": "Tight site with no space for storage, so components arrived prefabricated; 85% of the finished building was prefabricated off-site (Laing O'Rourke says more than 80%)", "source": "https://www.arup.com/projects/the-leadenhall-building/"},
+  {"claim": "Floors were prefabricated as large 'table' units (floor plate with columns attached) lifted into place by tower cranes", "source": "https://www.building.co.uk/technical-case-studies/the-cheesegrater-one-for-heavy-metal-fans/5059954.article"},
+  {"claim": "Lower levels left open as a seven-storey landscaped public galleria (about 28-30 m high) with escalators up to the lobbies", "source": "https://www.designbuild-network.com/projects/the-leadenhall-building-london-uk/"},
+  {"claim": "About 18,000 tonnes of steel in total (not spoken)", "source": "https://www.newsteelconstruction.com/wp/project-of-the-year-the-leadenhall-building-london/"}
+ ]
+}

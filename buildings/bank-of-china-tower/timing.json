@@ -1,5 +1,5 @@
 {
- "duration": 78.344,
+ "duration": 78.114,
  "sentences": [
   {
    "i": 0,
@@ -106,19 +106,19 @@
   {
    "i": 17,
    "t0": 65.362,
-   "t1": 71.787,
-   "text": "For the grand finale, it rises three hundred and fifteen meters, and in nineteen ninety it's the tallest building in Asia."
+   "t1": 71.557,
+   "text": "For the grand finale, it rises three hundred fifteen meters, and in nineteen ninety it's the tallest building in Asia."
   },
   {
    "i": 18,
-   "t0": 71.907,
-   "t1": 75.646,
+   "t0": 71.677,
+   "t1": 75.416,
    "text": "And that, my friend, is how you design the Bank of China Tower in Hong Kong."
   },
   {
    "i": 19,
-   "t0": 75.766,
-   "t1": 77.524,
+   "t0": 75.536,
+   "t1": 77.294,
    "text": "Follow, and Gus picks the next building."
   }
  ]
