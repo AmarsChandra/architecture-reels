@@ -1,6 +1,6 @@
 # All videos
 
-281 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+282 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -56,6 +56,7 @@
 | [Chateau de Chambord](videos/chateau-de-chambord.mp4) | Chambord, Loire Valley (Loir-et-Cher), France | 1519 | 80 s | [source](buildings/chateau-de-chambord/) |
 | [Chemosphere (Malin House)](videos/chemosphere.mp4) | Los Angeles, California, USA | 1960 | 80 s | [source](buildings/chemosphere/) |
 | [Chrysler Building](videos/chrysler-building.mp4) | New York | 1930 | 79 s | [source](buildings/chrysler-building/) |
+| [Citicorp Center (601 Lexington Avenue)](videos/citicorp-center.mp4) | New York | 1977 | 80 s | [source](buildings/citicorp-center/) |
 | [Cliff Palace](videos/cliff-palace-mesa-verde.mp4) | Mesa Verde National Park, Colorado | about 1190-1270s | 79 s | [source](buildings/cliff-palace-mesa-verde/) |
 | [CN Tower](videos/cn-tower.mp4) | Toronto | 1976 | 76 s | [source](buildings/cn-tower/) |
 | [Cologne Cathedral](videos/cologne-cathedral.mp4) | Cologne | 1880 | 78 s | [source](buildings/cologne-cathedral/) |

@@ -222,16 +222,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const _o = new THREE.Object3D();
   const setHill = k => { hillList.forEach((h, i) => { const s = clamp((k * 1.25 - h.ord) * 4); _o.position.set(h.p[0], h.p[1] - (1 - s) * 4, h.p[2]); _o.rotation.set(0, h.r, 0); _o.scale.set(h.s[0] * s + 1e-3, h.s[1] * s + 1e-3, h.s[2] * s + 1e-3); _o.updateMatrix(); hill.setMatrixAt(i, _o.matrix); }); hill.instanceMatrix.needsUpdate = true; };
   const newHalls = new THREE.Group(); scene.add(newHalls); newHalls.visible = false;
-  const nHallMat = kit.mat(0x3a2418, { unique: true, emissive: 0x6a3a1a, emissiveIntensity: 0.3, transparent: true, opacity: 0.85 });
+  const nHallMat = kit.mat(0x3a2418, { unique: true, emissive: 0x6a3a1a, emissiveIntensity: 0.3, transparent: true, opacity: 0.45 }); nHallMat.depthWrite = false;
   kit.box(newHalls, [16, 10, 34], 0, [GX, 65, -227], { material: nHallMat });
   kit.box(newHalls, [9, 7, 14], 0, [GX, 65, -250], { material: nHallMat });
   for (let k = 0; k < 4; k++) for (const s of [-1, 1]) kit.box(newHalls, [1.6, 10, 1.6], 0xd9a466, [GX + s * 4.4, 65, -215 - k * 7]);
   const backWall = kit.box(newHalls, [5, 5, 0.6], 0, [GX, 65, -262.5], { material: kit.mat(0xd9a466, { unique: true, emissive: 0xffd060, emissiveIntensity: 0 }) });
-  const beamMat = new THREE.MeshBasicMaterial({ color: 0xffe9a0, transparent: true, opacity: 0.85, fog: false });
-  const beam = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 1), beamMat); beam.geometry.translate(0, 0, -0.5); scene.add(beam); beam.visible = false;
+  const beamMat = new THREE.MeshBasicMaterial({ color: 0xffd24a, transparent: true, opacity: 0.9, fog: false });
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.2, 1), beamMat); beam.geometry.translate(0, 0, -0.5); scene.add(beam); beam.visible = false; beam.renderOrder = 6;
   const shaftMat = new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.25, fog: false, depthWrite: false });
   const SUNP = V3(GX, 120, 700);
-  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 14, 1, 10, 1, true), shaftMat); shaft.geometry.translate(0, 0.5, 0); scene.add(shaft); shaft.visible = false;
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 14, 1, 10, 1, true), shaftMat); shaft.geometry.translate(0, 0.5, 0); scene.add(shaft); shaft.visible = false; shaft.renderOrder = 5;
   const sunDisk = new THREE.Mesh(new THREE.SphereGeometry(34, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffd27a, fog: false })); scene.add(sunDisk); sunDisk.visible = false;
 
   // Gus + gag bubbles
@@ -257,7 +257,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl200 = L('200 m BACK', [GX - 30, 82, -100], 14);
   const lblNo = L('NO CLIFF?', [GX + 30, 112, -215], 7);
   const lblDome = L('CONCRETE DOMES', [GX + 30, 112, -232], 7);
-  const lblWall = L('BACK WALL', [GX, 74, -262], 2.6);
+  const lblWall = L('BACK WALL', [GX, 74, -262], 4);
   const lblDate = liveLabel(scene, [0, 0, 0], 2.8, { maxChars: 8 }); lblDate.userData.anchor = V3(GX, 77, -258); lblDate.visible = false; guarded.push(lblDate);
   const lblDay = L('+1 DAY', [GX, 70.5, -258], 2.2, { color: '#ffd34a' });
   const title = kit.label(scene, 'ABU SIMBEL', [0, 0, 0], 2.2); title.userData.hud = [0, 0.7, 20]; title.visible = false; guarded.unshift(title);
@@ -321,7 +321,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S3 x-ray
     const xr = t >= T0(3) && t < T0(4) ? prog(t, T0(3), 0.6) : 0;
     setT(rockMat, xr > 0, 1 - 0.8 * xr); setT(rockMatDig, xr > 0, 1 - 0.8 * xr);
-    oldHalls.visible = xr > 0.2; hallMat.emissiveIntensity = 0.9 * xr * (0.8 + 0.2 * Math.sin(t * 6));
+    oldHalls.visible = xr > 0.2; hallMat.emissiveIntensity = 1.8 * xr * (0.8 + 0.2 * Math.sin(t * 6));
     // excavation: rock above/behind the temples is removed once the cutting starts
     cliffDig.visible = bDig.visible = t < T0(8);
 
@@ -408,7 +408,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S18–S19 sunrise beam to the back wall (x-ray through the hill)
     const sx = t >= T0(18) && t < T0(20);
     newHalls.visible = sx; sunDisk.visible = t >= T0(18) - 0.1; shaft.visible = sx; beam.visible = sx;
-    setT(domeMat, sx, sx ? 0.18 : 1); setT(hillMat, sx, sx ? 0.15 : 1); setT(ribMat, sx, sx ? 0.3 : 1);
+    setT(domeMat, sx, sx ? 0.2 : 1); setT(hillMat, sx, sx ? 0.07 : 1); setT(ribMat, sx, sx ? 0.3 : 1);
     setT(vMat, sx || xr > 0, sx ? 0.45 : 1 - 0.6 * xr);
     sunDisk.position.set(SUNP.x, lerp(70, 120, prog(t, T0(18), 2.5, ease.out)), SUNP.z);
     const door = V3(GX, 68.5, -205);
@@ -433,10 +433,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   scene.updateMatrixWorld(true);
   const occ = [cliffKeep, cliffDig, GT.mesh, ST.mesh];
   const clear = (pos, look) => { const p = [...pos]; for (let k = 0; k < 12 && !kit.isClear(occ, p, look, 1); k++) p[1] += 2.5; if (p[1] !== pos[1]) console.error('camera raised', pos.map(Math.round).join(','), '->', p[1].toFixed(1)); return p; };
-  const shot = (t0, from, fl, to, tl, o = {}) => dir.add({ t0, from: { pos: clear(from, fl), look: fl }, to: { pos: clear(to, tl), look: tl }, ...o });
+  const shot = (t0, from, fl, to, tl, o = {}) => dir.add({ t0, from: { pos: o.raw ? from : clear(from, fl), look: fl }, to: { pos: o.raw ? to : clear(to, tl), look: tl }, ...o });
   const cx2 = GX - 6.2;
   // S0 hook: fast low fly along the colossi, water creeping up
-  shot(0, [GX + 112, 7, 30], [GX + 70, 13, 0], [GX - 20, 9, 30], [GX - 58, 14, 9], { ease: ease.linear, push: 0.04, drift: 0.12 });
+  shot(0, [GX + 50, 8, 31], [GX + 14, 14, 0], [GX - 34, 10, 26], [GX - 4, 15, 0], { ease: ease.linear, push: 0.05, drift: 0.1, raw: true });
   // S1 carving the facade out of the cliff
   shot(T0(1), [GX + 44, 24, 72], [GX, 16, 0], [GX + 14, 19, 40], [GX - 4, 15, 0], { push: 0.08, drift: 0.2 });
   // S2 Gus lands on a colossus' crown
@@ -458,11 +458,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S13 Gus vs the block
   dir.add({ t0: T0(13), orbit: { center: [YARD.x, blockTop, YARD.z], radius: 6, radius2: 3.8, height: 1.8, height2: 1.0, a0: -0.5, a1: 0.5, lookY: 0.5 }, push: 0 });
   // S14–S15 the blocks fly up and back
-  shot(T0(14), [GX + 150, 40, 40], [GX - 5, 30, -30], [GX + 190, 95, -60], [GX - 10, 62, -120], { ease: ease.inOut, push: 0.06, drift: 0.12 });
+  shot(T0(14), [GX + 105, 52, 10], [GX, 32, -30], [GX + 100, 86, -125], [GX, 80, -175], { ease: ease.inOut, push: 0.05, drift: 0.1, raw: true });
   // S16–S17 the new site from behind: no cliff, then domes + hill
   dir.add({ t0: T0(16), orbit: { center: [GX + 25, 65, -225], radius: 92, radius2: 78, height: 44, height2: 34, a0: Math.PI - 0.75, a1: Math.PI + 0.35, lookY: 12 }, push: 0 });
   // S18–S19 sunrise beam: from the lake into the halls
-  dir.follow(T0(18), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(GX + 46, GX + 12, k), lerp(72, 76, k), lerp(-150, -238, k)], look: [lerp(GX, GX, k), lerp(70, 69, k), lerp(-215, -262, k)] }; });
+  dir.follow(T0(18), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(GX + 72, GX + 26, k), lerp(76, 72, k), lerp(-192, -240, k)], look: [GX, lerp(69, 68, k), lerp(-212, -256, k)] }; });
   // S20 golden reveal
   dir.add({ t0: T0(20), orbit: { center: [GX + 32, 65, -215], radius: 150, radius2: 112, height: 48, height2: 32, a0: 0.6, a1: -0.25, lookY: 16 }, push: 0 });
   // S21 Gus on top of the artificial hill

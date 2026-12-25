@@ -411,14 +411,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const barCh = bar(26, [[6.35, 'land'], [37.9, 'sea'], [6.2, 'land']]);          // 50.45 km total (land split approx.)
   const barSe = bar(-26, [[13.55, 'land'], [23.3, 'sea'], [17.0, 'land']]);       // 53.85 km total
   const trainB1 = mkBullet(bars, 3, 0.45), trainB2 = mkBullet(bars, 3, 0.45);
-  const bClouds = []; for (let n = 0; n < 14; n++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(14 + (n % 4) * 5, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true })); m.scale.set(2, 0.6, 1.2); m.userData = { x0: -300 + n * 50, y: (n % 3 - 1) * 70 + (n % 2) * 20, z: -160 - (n % 5) * 30 }; bars.add(m); bClouds.push(m); }
+  const bClouds = []; for (let n = 0; n < 24; n++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(10 + (n % 4) * 4, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true })); m.scale.set(2, 0.6, 1.2); m.userData = { x0: -360 + n * 30, y: (n % 3 - 1) * 62 + (n % 2) * 14, z: -70 - (n % 5) * 25 }; bars.add(m); bClouds.push(m); }
   const glowSe = new THREE.Mesh(new THREE.BoxGeometry(53.85 * 4 + 4, 11, 11), new THREE.MeshBasicMaterial({ color: 0xffe14a, transparent: true, opacity: 0.0, depthWrite: false })); glowSe.position.set(BL + 53.85 * 2, -26, 0); bars.add(glowSe);
 
   // =====================================================================================
   // labels + bubbles
   // =====================================================================================
   const lbl1954 = kit.label(scene, '1954', [0, 0, 0], 9);
-  const lblLeak = kit.label(scene, 'LEAKS!', [-20, 16, 0], 10, { color: '#ffe14a' });
+  const lblLeak = kit.label(scene, 'LEAKS!', [-20, 16, 0], 0.85, { color: '#ffe14a' });
   const lbl100 = kit.label(scene, '100 m', [0, 0, 0], 5.5);
   const lbl240 = kit.label(scene, '240 m', [0, 0, 0], 5.5, { color: '#ffe14a' });
   const lblQ = kit.label(int, '?', [FACE - 1, 7.0, 0], 2.4, { color: '#ffe14a' });
@@ -526,7 +526,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         _o.scale.setScalar(0.7 * (1 - ph * 0.5)); _o.updateMatrix(); spray.setMatrixAt(si, _o.matrix);
       }
     }
-    showPop(lblLeak, t, T0(4) + 1.2, T0(5));
 
     // --- S6 dims ---
     dim100.visible = t >= t100 - 0.1 && inS(t, 6); dim240.visible = t >= t240 - 0.1 && inS(t, 6);
@@ -588,9 +587,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // --- S16 bars ---
     bars.visible = inS(t, 16);
     if (bars.visible) {
-      const pB = (cars, b, off) => { const L = b.x1 - BL, hx = BL + wrap(off + t * 30, 0, L + 40) - 10; cars.forEach((c, i) => { const x = hx - i * 25.2 * 0.45 - 6; c.visible = x > BL - 4 && x < b.x1 + 4; c.position.set(x, b.y + 4.0, 0); c.rotation.set(0, 0, 0); }); };
+      const pB = (cars, b, off) => { const L = b.x1 - BL, hx = BL + wrap(off + t * 70, 0, L + 40) - 10; cars.forEach((c, i) => { const x = hx - i * 25.2 * 0.45 - 6; c.visible = x > BL - 4 && x < b.x1 + 4; c.position.set(x, b.y + 4.0, 0); c.rotation.set(0, 0, 0); }); };
       pB(trainB1, barCh, 0); pB(trainB2, barSe, 90);
-      bClouds.forEach(c => { const u = c.userData; c.position.set(wrap(u.x0 - t * 9, -320, 320), u.y, u.z); });
+      bClouds.forEach(c => { const u = c.userData; c.position.set(wrap(u.x0 - t * 34, -360, 360), u.y, u.z); });
       const seaCh = barCh.segs[1].m.material; seaCh.emissiveIntensity = t >= t38 ? 0.25 + 0.35 * Math.max(0, Math.sin((t - t38) * 6)) : 0.15;
       glowSe.material.opacity = t >= tLonger - 0.3 ? 0.3 * prog(t, tLonger - 0.3, 0.4) * (0.7 + 0.3 * Math.sin(t * 8)) : 0;
     }
@@ -688,15 +687,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // C: naive tube grows (front view of the cut)
   dir.follow(T0(2), (t, u) => { const fx = lerp(PH, PK, prog(t, T0(2) + 0.1, D(2) * 0.9, ease.inOut)); const cx = clamp(fx, -230, 160) * 0.75 + lerp(-60, 40, u) * 0.25; return { pos: [cx - 40 + 20 * u, 2 - 6 * u, 96 - 16 * u], look: [cx + 8, -22, ZT] }; });
   // D: cracks + leaks
-  dir.add({ t0: T0(3), from: { pos: [36, -2, 70], look: [-20, -26, ZT] }, to: { pos: [-6, -20, 34], look: [-18, -30, ZT] }, push: 0.05, drift: 0.45 });
+  dir.add({ t0: T0(3), from: { pos: [-95, -8, 34], look: [-70, -24, ZT] }, to: { pos: [30, -18, 26], look: [52, -27, ZT] }, ease: ease.linear, push: 0.05, drift: 0.3 });
   // E: go deep, dims
-  dir.add({ t0: T0(5), from: { pos: [XD + 60, 6, 88], look: [XD, -24, ZT] }, to: { pos: [XD + 26, -40, 60], look: [XD + 2, -40, ZT] }, push: 0.04, drift: 0.35 });
+  dir.add({ t0: T0(5), from: { pos: [XD + 70, 2, 40], look: [XD + 30, -22, ZT] }, to: { pos: [XD - 30, -44, 46], look: [XD + 4, -40, ZT] }, ease: ease.linear, push: 0.04, drift: 0.3 });
   // F: work face (INT)
   dir.add({ t0: T0(7), from: { pos: [FACE - 40, 3.6, IZ + 2.6], look: [FACE, 3.4, IZ] }, to: { pos: [FACE - 22, 2.9, IZ + 1.6], look: [FACE, 3.6, IZ - 0.4] }, push: 0, drift: 0.12 });
   // G: pilot tunnel + drills
   dir.follow(T0(8), (t, u) => { const xp = pilotX(t), lx = lerp(xp - 1, -52, prog(t, T0(9) - 0.4, 1.0, ease.inOut)); return { pos: [lx - 12 + 6 * u, tyP(xp) + 8 - 2 * u, 26 - 3 * u], look: [lx + 4, tyP(xp) + 3, ZT] }; });
   // H: grout halo
-  dir.add({ t0: T0(10), from: { pos: [-18, DEEP + 14, 42], look: [-52, DEEP + 1, ZT] }, to: { pos: [-70, DEEP + 7, 30], look: [-48, DEEP, ZT] }, push: 0.04, drift: 0.3 });
+  dir.add({ t0: T0(10), from: { pos: [-14, DEEP + 12, 28], look: [-44, DEEP + 1, ZT] }, to: { pos: [-84, DEEP + 5, 24], look: [-54, DEEP, ZT] }, ease: ease.linear, push: 0.04, drift: 0.3 });
   // I: flood (INT) — handheld, retreating
   dir.follow(T0(12), (t, u) => { const sh = Math.sin(t * 23) * 0.07 + Math.sin(t * 37) * 0.05; return { pos: [FACE - 20 - 14 * u + sh, 3.0 + sh, IZ + 3.6 - 0.4 * u], look: [FACE, 2.8 + sh * 2, IZ - 0.8] }; });
   // J: both shores dig toward each other, push to the breakthrough
@@ -709,7 +708,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: close.pos.map((v, i) => lerp(v, wide.pos[i], e)), look: close.look.map((v, i) => lerp(v, wide.look[i], e)) };
   });
   // L: comparison bars
-  dir.add({ t0: T0(16), from: { pos: [BX - 140, BY + 6, BZ + 118], look: [BX - 40, BY, BZ] }, to: { pos: [BX + 40, BY - 4, BZ + 132], look: [BX + 10, BY, BZ] }, push: 0, drift: 0.2 });
+  dir.add({ t0: T0(16), from: { pos: [BX - 190, BY + 8, BZ + 100], look: [BX - 70, BY, BZ] }, to: { pos: [BX + 90, BY - 6, BZ + 112], look: [BX + 40, BY, BZ] }, ease: ease.linear, push: 0, drift: 0.25 });
   // M: undersea stations sweep
   dir.follow(T0(17), (t, u) => { const x = stX(t); return { pos: [x - 22 + 6 * Math.sin(u * 3), ty(x) + 11, 36], look: [x + 2, ty(x) + 1, ZT] }; });
   // N: Gus on the platform (INT)
@@ -717,9 +716,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // O: dual gauge (INT), low by the rails
   dir.add({ t0: T0(19), from: { pos: [40, 1.1, IZ + 3.0], look: [5, 0.6, IZ - 0.4] }, to: { pos: [12, 0.8, IZ + 2.8], look: [-20, 0.7, IZ - 0.4] }, push: 0, drift: 0.1 });
   // P: golden hero cutaway
-  dir.add({ t0: T0(20), from: { pos: [-280, 40, 320], look: [-60, -30, ZT] }, to: { pos: [60, 12, 250], look: [30, -36, ZT] }, push: 0, drift: 0.3 });
+  dir.add({ t0: T0(20), from: { pos: [-230, 10, 190], look: [-80, -36, ZT] }, to: { pos: [70, -6, 170], look: [30, -42, ZT] }, ease: ease.linear, push: 0, drift: 0.3 });
   // Q: Gus on the portal, bullet train dives in
-  dir.add({ t0: T0(21), orbit: { center: [PH, GH + 15.5, ZT + 4], radius: 22, radius2: 15, height: 5, height2: 3, a0: 0.5, a1: -0.7, lookY: 0 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(21), orbit: { center: [PH, GH + 15.5, ZT + 4], radius: 15, radius2: 10, height: 6, height2: 2.5, a0: 1.0, a1: -1.2, lookY: 0 }, push: 0, drift: 0 });
 
   // rain follows the camera; HUD labels
   const tanH = () => Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
@@ -738,11 +737,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     // 1954 above the ferry
     const f2 = F2.position; lbl1954.position.set(f2.x - 4, f2.y + 17, f2.z); showPop(lbl1954, t, t1954, T0(2));
+    if (inS(t, 4) && t >= T0(4) + 1.2) { pop(lblLeak, t, T0(4) + 1.2); hud(lblLeak, 0.62); } else lblLeak.visible = false;
     if (inS(t, 14) && t >= t1971 - 0.2 && t < tTouch + 0.9) { pop(lblYear, t, t1971 - 0.2); hud(lblYear, 0.68); } else lblYear.visible = false;
     if (inS(t, 19) && t >= t2016 - 0.2) { pop(lblDual, t, t2016 - 0.2); hud(lblDual, 0.68); } else lblDual.visible = false;
     if (inS(t, 20) && t >= T0(20) + 0.5) { pop(title, t, T0(20) + 0.5); pop(sub, t, T0(20) + 1.0); hud(title, 0.72); hud(sub, 0.5); } else { title.visible = false; sub.visible = false; }
   });
-  dir.after(bandGuard(camera, allLabels.filter(l => ![title, sub, lblYear, lblDual].includes(l)), 0.2));
+  dir.after(bandGuard(camera, allLabels.filter(l => ![title, sub, lblYear, lblDual, lblLeak].includes(l)), 0.2));
 
   // keep close shots clear: check the Gus platform shot and the work-face shot
   scene.updateMatrixWorld(true);

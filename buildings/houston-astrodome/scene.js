@@ -239,7 +239,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     [L('≈ 4,600 SKYLIGHTS', 4), T0(10) + 3.0, T0(11), 0, 0.72, 0.1],
     [B("Where'd it go?!"), T0(11) + 2.4, T0(12), 0, 0.7, 0.13],
     [L('PAINTED OVER', 4), T0(13) + 0.3, T0(14), 0, 0.72, 0.1],
-    [L('NO SUN = NO GRASS', 4, { color: '#ffd9a0' }), T0(14) + 1.6, T0(15), 0, 0.72, 0.09],
+    [L('NO SUN = NO GRASS', 4, { color: '#ffd9a0', stroke: '#5a3410' }), T0(14) + 1.6, T0(15), 0, 0.72, 0.09],
     [L('ARTIFICIAL TURF', 4), T0(15) + 1.2, T0(16), 0, 0.72, 0.1],
     [L('6,000+ TONS OF COOLING', 4, { color: '#ffffff', stroke: '#1f6fa8' }), T0(17) + 0.4, T0(18), 0, 0.72, 0.085],
     [L('2.5 MILLION CU FT / MIN', 4, { color: '#ffffff', stroke: '#1f6fa8' }), T0(17) + 3.0, T0(18), 0, -0.7, 0.085],
@@ -411,8 +411,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(10), from: { pos: [-6, 6, 46], look: [0, 60, -20] }, to: { pos: [6, 10, 22], look: [0, 60, -45] }, push: 0, drift: 0.35 })
     .follow(T0(11), (t, u) => { const b = ball.position, f = fielder.position; const w = clamp((t - T0(11) - 0.3) / 1.0); const look = f.clone().add(V3(0, 1.4, 0)).lerp(b, 0.55 * clamp(w * (1 - clamp((t - T0(11) - 2.4) / 0.6)))); return { pos: [lerp(7, 3, u), lerp(1.0, 1.6, u), lerp(-61, -57, u)], look: look.toArray() }; })
     .follow(T0(12), (t, u) => { const p = painters[2].position; const a = lerp(0.5, -0.3, u); return { pos: [p.x + 20 * Math.cos(a + 0.8), p.y + lerp(12, 8, u), p.z + 20 * Math.sin(a + 0.8)], look: [p.x * 0.8, p.y - 1, p.z * 0.8] }; })
-    .add({ t0: T0(14), from: { pos: [-34, 2.6, 18], look: [0, 0.5, -30] }, to: { pos: [14, 2.0, -18], look: [30, 0.5, -50] }, push: 0, drift: 0.1 })
-    .follow(T0(15), (t, u) => { const z = roll.position.z; return { pos: [lerp(22, 10, u), lerp(5, 7, u), z - 16], look: [0, 1, z + 4] }; })
+    .add({ t0: T0(14), from: { pos: [-34, 5, 18], look: [0, 11, -40] }, to: { pos: [14, 4, -18], look: [30, 11, -60] }, push: 0, drift: 0.1 })
+    .follow(T0(15), (t, u) => {
+      // stay over the field: side-on to the roll, then rise and pull back to a wide view of the turf inside the bowl
+      const z = roll.position.z, k = ease.inOut(u);
+      const pos = V3(lerp(30, 40, k), lerp(7, 44, k), lerp(30, -20, k));
+      const rr = Math.hypot(pos.x, pos.z); if (rr > 55) { pos.x *= 55 / rr; pos.z *= 55 / rr; }   // guard: never into the bowl
+      const look = V3(0, 1, z).lerp(V3(-8, 0, 5), k);
+      return { pos: pos.toArray(), look: look.toArray() };
+    })
     .follow(T0(16), (t, u) => { const k = ease.inOut(clamp((t - T0(16)) / (D(16) + 1.6))); const a = lerp(0.2, -0.35, u); const p = V3(150, lerp(13, 150, k), 100).lerp(V3(Math.cos(a) * 250, 150, Math.sin(a) * 250 + 40), k); const l = V3(134, 5, 73).lerp(V3(0, 20, 0), k); return { pos: p.toArray(), look: l.toArray() }; })
     .follow(T0(18), (t, u) => { const p = perch.clone().addScaledVector(ventIn, lerp(13, 9, u)).addScaledVector(side, lerp(-5, 3, u)); p.y = BOWL.y1 + lerp(5, 3.5, u); const l = perch.clone().add(V3(0, 1.6, 0)); return { pos: p.toArray(), look: l.toArray() }; })
     .add({ t0: T0(19), orbit: { center: [0, 0, 0], radius: 250, radius2: 195, height: 22, height2: 60, a0: 1.5, a1: 0.1, lookY: 58 }, push: 0 })

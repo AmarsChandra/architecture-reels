@@ -518,7 +518,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19 high flyover of the whole route, tunnel glowing
   dir.follow(T0(19), (t, u) => { const x = lerp(-900, 260, u); return { pos: [x, lerp(115, 140, u), -240], look: [x + 240, -10, 0] }; });
   // S20 golden hero over Umihotaru and the bridge
-  dir.follow(T0(20), orb(() => [335, 6, 0], 112, 84, 34, 22, 3.45, 2.55, 6, ease.linear));
+  dir.follow(T0(20), (t, u) => ({ pos: [lerp(540, 405, u), lerp(15, 21, u), lerp(-13, -30, u)], look: [lerp(310, 285, u), lerp(7, 9, u), lerp(4, 12, u)] }));
   // S21 Gus lands on the view deck railing
   dir.follow(T0(21), orb(() => PT, 18, 12, 5, 2.5, 3.9, 3.0, 1, ease.linear));
 
