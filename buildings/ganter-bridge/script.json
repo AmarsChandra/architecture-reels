@@ -1,0 +1,87 @@
+{
+ "slug": "ganter-bridge",
+ "title": "How the Ganter Bridge was designed",
+ "sentences": [
+  {
+   "text": "Your job: carry a pass road across a deep Alpine valley, on a curve, over hillsides that won't sit still.",
+   "visual": "dive down a snowy valley, cars on hairpin road stop at a cliff edge"
+  },
+  {
+   "text": "So you start simple, with a classic cable-stayed bridge and a fan of thin steel cables.",
+   "visual": "towers shoot up, cable fan grows out to the deck"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on bare cables, snow blowing"
+  },
+  {
+   "text": "Up here, snow and meltwater attack bare steel, and those cables hold up the whole road.",
+   "visual": "close on cables, rust spreads red, snowfall"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "slide along a cable"
+  },
+  {
+   "text": "You bury every cable inside a thin concrete wall, turning the stays into solid sails.",
+   "visual": "concrete walls grow around the cable fan"
+  },
+  {
+   "text": "Trouble is, the valley isn't straight, and neither is the road.",
+   "visual": "top view, straight deck misses the road ends"
+  },
+  {
+   "text": "So you keep the main span dead straight between the towers, and bend the rest on two hundred metre curves.",
+   "visual": "deck bends into an S, label R 200 m"
+  },
+  {
+   "text": "That straight middle stretches one hundred and seventy four metres.",
+   "visual": "fly along main span, label 174 m"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "low shot at a southern pier foot"
+  },
+  {
+   "text": "The south slope is slowly creeping downhill, and it drags every pier standing on it.",
+   "visual": "ground slides, piers tilt, red arrows"
+  },
+  {
+   "text": "So the northern piers get locked into solid rock, while the southern piers stand on sliding bearings.",
+   "visual": "rock anchors glow north, bearing plates slide south"
+  },
+  {
+   "text": "By two thousand six, they had drifted one hundred and five millimetres, and the bridge needed a full repair.",
+   "visual": "surveyors with tripods and laser lines, label 105 mm, crews on pier"
+  },
+  {
+   "text": "But the tallest tower rises one hundred and fifty metres off the valley floor, so scaffolding is out.",
+   "visual": "tilt up the giant tower, tiny people"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "form traveller at a pier top"
+  },
+  {
+   "text": "You grow the deck outward from each pier, one segment at a time, both ways, so it stays balanced.",
+   "visual": "balanced cantilever arms grow both ways"
+  },
+  {
+   "text": "Gus the pigeon lands on the tip of one arm, and the whole crew glares at him for wrecking the balance.",
+   "visual": "Gus lands on the cantilever tip, arm dips, worker bubble"
+  },
+  {
+   "text": "For the grand finale, the arms meet over the valley, and traffic rolls through the concrete sails.",
+   "visual": "arms close, cars and a postbus drive across"
+  },
+  {
+   "text": "And that, my friend, is how you design the Ganter Bridge in Ried-Brig.",
+   "say": "And that, my friend, is how you design the Gahn-ter Bridge in Reed-Brigg.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on top of a sail wall, camera keeps moving"
+  }
+ ]
+}

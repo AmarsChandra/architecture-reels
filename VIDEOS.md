@@ -1,6 +1,6 @@
 # All videos
 
-286 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+287 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -119,6 +119,7 @@
 | [Heart of School, Green School Bali](videos/green-school-bali.mp4) | Bali (Sibang Kaja, Badung), Indonesia | 2008 | 79 s | [source](buildings/green-school-bali/) |
 | [Hemeroscopium House](videos/hemeroscopium-house.mp4) | Las Rozas, Madrid, Spain | 2008 | 76 s | [source](buildings/hemeroscopium-house/) |
 | [Heydar Aliyev Center](videos/heydar-aliyev-center.mp4) | Baku | 2012 | 78 s | [source](buildings/heydar-aliyev-center/) |
+| [Hong Kong International Airport at Chek Lap Kok](videos/chek-lap-kok-airport.mp4) | Hong Kong | 1998 | 80 s | [source](buildings/chek-lap-kok-airport/) |
 | [Hong Kong–Zhuhai–Macau Bridge](videos/hong-kong-zhuhai-macau-bridge.mp4) | Pearl River Delta (Lingdingyang waters of the Pearl River Estuary) | 2018 | 79 s | [source](buildings/hong-kong-zhuhai-macau-bridge/) |
 | [Hoover Dam](videos/hoover-dam.mp4) | Black Canyon of the Colorado River (Nevada-Arizona border, near Boulder City) | 1936 | 79 s | [source](buildings/hoover-dam/) |
 | [Hotel Marqués de Riscal](videos/hotel-marques-de-riscal.mp4) | Elciego, Álava, Spain | 2006 | 68 s | [source](buildings/hotel-marques-de-riscal/) |

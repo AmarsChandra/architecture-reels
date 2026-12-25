@@ -39,7 +39,9 @@ export function bandGuard(scene, camera, lo = 0.40, hi = 0.60) {
         const cy = v.copy(wp).sub(camera.position).dot(up) / half;              // NDC y of anchor
         const h = ws.y / half, b = cy - o.center.y * h, tp = b + h;            // NDC extent
         if (tp < yBot || b > yTop) return;
-        const dy = (b + tp) / 2 >= 0 ? (yTop + 0.02 - b) : (yBot - 0.02 - tp);   // push fully above or below
+        let dy = (b + tp) / 2 >= 0 ? (yTop + 0.02 - b) : (yBot - 0.02 - tp);   // push fully above or below
+        if (tp + dy > 0.9) dy = yBot - 0.02 - tp;                               // no room above: go below
+        if (b + dy < -0.9) dy = yTop + 0.02 - b;
         moved.push([o, o.position.clone()]);
         const off = up.clone().multiplyScalar(dy * half);
         if (o.parent && o.parent !== scene) {
@@ -53,6 +55,16 @@ export function bandGuard(scene, camera, lo = 0.40, hi = 0.60) {
 }
 
 // ---------- vessels ----------
+// corrugated container material (vertical ribs) — cached per colour
+const _rib = new Map();
+function ribbed(color) {
+  if (_rib.has(color)) return _rib.get(color);
+  const c = document.createElement('canvas'); c.width = 64; c.height = 8; const g = c.getContext('2d');
+  const col = new THREE.Color(color), dark = col.clone().multiplyScalar(0.62);
+  for (let i = 0; i < 8; i++) { g.fillStyle = '#' + (i % 2 ? dark : col).getHexString(); g.fillRect(i * 8, 0, 8, 8); }
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(2, 1);
+  const m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 }); _rib.set(color, m); return m;
+}
 // Motor cargo barge along +x, origin at waterline centre.
 export function barge(kit, parent, { len = 60, W = 9, hull = 0x2f4a6b, cargo = 0xc96f3a, containers = true } = {}) {
   const g = new THREE.Group();
@@ -64,7 +76,7 @@ export function barge(kit, parent, { len = 60, W = 9, hull = 0x2f4a6b, cargo = 0
   const boxes = [];
   if (containers) {
     for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) {
-      const c = kit.box(g, [6, 2.6, 3.6], cols[(i * 2 + j * 3) % cols.length], [-len * 0.25 + i * 6.6, 2.0, (j - 0.5) * 3.9]);
+      const c = kit.box(g, [6, 2.6, 3.6], 0, [-len * 0.25 + i * 6.6, 2.0, (j - 0.5) * 3.9], { material: ribbed(cols[(i * 2 + j * 3) % cols.length]) });
       boxes.push(c);
     }
   } else {
@@ -93,4 +105,24 @@ export function boat(kit, parent, color = 0xffffff, len = 16) {
   kit.box(g, [len * 0.6, 0.3, 4.0], 0xe86a5c, [-len * 0.08, 2.9, 0]);
   const wake = kit.box(g, [len * 1.2, 0.05, 3.2], 0xe8f4fa, [-len * 1.0, -0.05, 0]); wake.castShadow = false;
   parent.add(g); return g;
+}
+
+// ---------- wave water (adapted from canal-du-midi/lib.js) ----------
+// Flat-shaded plane whose vertices bob; origin = centre of the plane, y = mean level.
+export function waveWater(parent, color, [w, d], [sx, sz], amp = 0.35, opts = {}) {
+  const geo = new THREE.PlaneGeometry(w, d, sx, sz); geo.rotateX(-Math.PI / 2);
+  const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.05, flatShading: true });
+  const m = new THREE.Mesh(geo, mat); m.receiveShadow = true; m.frustumCulled = false; parent.add(m);
+  const p = geo.attributes.position, base = Float32Array.from(p.array);
+  let last = -1;
+  m.userData.update = t => {
+    if (!m.visible || t === last) return; last = t;
+    const ox = m.position.x, oz = m.position.z, sx2 = m.scale.x;
+    for (let i = 0; i < p.count; i++) {
+      const x = base[i * 3] * sx2 + ox, z = base[i * 3 + 2] + oz;
+      p.array[i * 3 + 1] = amp * (Math.sin(x * 0.19 + t * 2.3) * 0.5 + Math.sin(z * 0.23 - t * 1.9) * 0.35 + Math.sin((x - z) * 0.41 + t * 3.1) * 0.3);
+    }
+    p.needsUpdate = true; geo.computeVertexNormals();
+  };
+  return m;
 }

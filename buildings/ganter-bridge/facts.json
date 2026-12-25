@@ -1,0 +1,22 @@
+{
+ "building": "Ganter Bridge",
+ "city": "Ried-Brig",
+ "architect": "Christian Menn (engineer)",
+ "year": 1980,
+ "facts": [
+  {"claim": "Reinforced concrete road bridge on the Simplon Pass road (National Road 9) in Ried-Brig, canton of Valais, about 10 km south of Brig", "source": "https://en.wikipedia.org/wiki/Ganter_Bridge"},
+  {"claim": "Designed by Swiss engineer Christian Menn; built 1976 to 1980, completed 18 December 1980", "source": "https://structurae.net/en/structures/ganter-bridge"},
+  {"claim": "Problem: bare prestressed stay cables exposed to Alpine weather would corrode. Solution: triangular concrete walls above the roadway encase the stays into 'sails' that protect them from corrosion; first bridge of its type to do this", "source": "https://en.wikipedia.org/wiki/Ganter_Bridge"},
+  {"claim": "Hybrid of a cable-stayed bridge and a prestressed cantilever hollow-box girder bridge (often called extradosed)", "source": "https://en.wikipedia.org/wiki/Ganter_Bridge"},
+  {"claim": "Main span 174 m, between the two towers, is straight", "value": 174, "source": "https://en.wikipedia.org/wiki/Ganter_Bridge"},
+  {"claim": "Problem: the road must follow a curving valley. Solution: the remaining spans lie on curves with a radius of 200 m, giving an S-shaped deck", "value": 200, "source": "https://en.wikipedia.org/wiki/Ganter_Bridge"},
+  {"claim": "Total length 678 m, eight spans; jointless, longitudinally and transversely prestressed eight-span frame", "value": 678, "source": "https://structurae.net/en/structures/ganter-bridge"},
+  {"claim": "Maximum tower (pylon P3) height 150 m", "value": 150, "source": "https://en.wikipedia.org/wiki/Ganter_Bridge"},
+  {"claim": "Problem: the south (left) valley slope creeps. Solution: piers P1-P3 are restrained in rock on the other side; footings of piers P4-P7 sit on sliding/pot bearings to compensate for the creep, and are regularly monitored", "source": "https://structurae.net/en/structures/ganter-bridge"},
+  {"claim": "An extensive monitoring system with a geodetic triangulation network around the piers", "source": "https://www.baublatt.ch/file/1925/BB_2320_Ganterbruecke_0001.pdf"},
+  {"claim": "By 2006 the south-side piers had shifted 105 mm southward; complete rehabilitation 2006 to 2008", "value": 105, "year": 2006, "source": "https://en.wikipedia.org/wiki/Ganter_Bridge"},
+  {"claim": "Deck built with the balanced cantilever method after the piers were complete", "source": "https://structurae.net/en/structures/ganter-bridge"},
+  {"claim": "Longest span in Switzerland from 1980 until the Poya bridge opened in 2014", "source": "https://de.wikipedia.org/wiki/Ganterbr%C3%BCcke"},
+  {"claim": "Derived: 2014 - 1980 = 34 years as Switzerland's longest span", "value": 34, "derived": true, "source": "derived from 1980 opening and 2014 Poya bridge opening"}
+ ]
+}
