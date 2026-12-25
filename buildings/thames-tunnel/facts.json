@@ -1,0 +1,26 @@
+{
+ "building": "Thames Tunnel",
+ "city": "London",
+ "architect": "Marc Isambard Brunel (assistant/resident engineer: Isambard Kingdom Brunel)",
+ "year": 1843,
+ "facts": [
+  {"claim": "First tunnel known to have been constructed under a navigable river; runs between Rotherhithe and Wapping", "source": "https://www.guinnessworldrecords.com/world-records/113231-first-tunnel-under-a-navigable-waterway"},
+  {"claim": "Earlier attempt by the Thames Archway Company (Vazie, then Trevithick, 1807-1808) flooded and was abandoned", "source": "https://www.guinnessworldrecords.com/world-records/113231-first-tunnel-under-a-navigable-waterway"},
+  {"claim": "Tunnel driven through soft, waterlogged clay, silt and gravel beneath the riverbed", "source": "https://www.londonmuseum.org.uk/collections/london-stories/thames-tunnel-marc-brunels-engineering-marvel/"},
+  {"claim": "Tunnelling shield patented by Marc Brunel (with Lord Cochrane) in January 1818", "source": "https://www.rmg.co.uk/stories/blog/library-archive/musing-on-mollusc-brunels-inspiration-thames-tunnel"},
+  {"claim": "Shield of 12 cast-iron frames side by side, built at Henry Maudslay's works in Lambeth", "value": 12, "source": "https://www.smithsonianmag.com/history/the-epic-struggle-to-tunnel-under-the-thames-14638810/"},
+  {"claim": "The frames held 36 cells on three levels, one miner per cell", "value": 36, "source": "https://www.smithsonianmag.com/history/the-epic-struggle-to-tunnel-under-the-thames-14638810/"},
+  {"claim": "Each miner faced a wall of removable boards (poling boards), took out one board at a time, dug about four inches (4 in) and replaced it", "value": 4, "source": "https://www.smithsonianmag.com/history/the-epic-struggle-to-tunnel-under-the-thames-14638810/"},
+  {"claim": "Screw jacks pushed the shield forward a few inches at a time; bricklayers built the brick lining directly behind it", "source": "https://en.wikipedia.org/wiki/Tunnelling_shield"},
+  {"claim": "Isambard Kingdom Brunel, about 20, worked on the tunnel as assistant / resident engineer", "source": "https://www.londonmuseum.org.uk/collections/london-stories/thames-tunnel-marc-brunels-engineering-marvel/"},
+  {"claim": "The river broke into the tunnel on 18 May 1827; the breach was plugged by dropping bags of clay into the river from above, then the tunnel was pumped out", "source": "https://www.ssgreatbritain.org/?p=4806"},
+  {"claim": "A banquet was held inside the partly built tunnel on 10 November 1827, with the Coldstream Guards band, to reassure investors", "source": "https://artuk.org/discover/artworks/banquet-in-the-thames-tunnel-53285"},
+  {"claim": "A worse flood on 12 January 1828 halted work; the face was walled off behind the shield in August 1828 and work did not resume for years (until 1835-36)", "source": "https://www.rmg.co.uk/collections/objects/rmgc-object-138257"},
+  {"claim": "Work restarted with a new, improved shield and the tunnel was completed", "source": "https://www.londonmuseum.org.uk/collections/london-stories/thames-tunnel-marc-brunels-engineering-marvel/"},
+  {"claim": "Opened to pedestrians on 25 March 1843", "value": 1843, "source": "https://www.guinnessworldrecords.com/world-records/113231-first-tunnel-under-a-navigable-waterway"},
+  {"claim": "Visitors paid a penny (1 penny) toll each to walk through", "source": "https://imeche.org/news/news-article/170-years-of-the-thames-tunnel"},
+  {"claim": "Total visitors reached one million (1,000,000) by the following July", "value": 1000000, "source": "https://tfl.gov.uk/cdn/static/cms/documents/research-guide-the-thames-tunnel.pdf"},
+  {"claim": "Bought by the East London Railway in 1865; first train ran through on 7 December 1869", "value": 1869, "source": "https://tfl.gov.uk/cdn/static/cms/documents/research-guide-the-thames-tunnel.pdf"},
+  {"claim": "Still in rail use today as part of the London Overground (Windrush line)", "source": "https://www.londonmuseum.org.uk/collections/london-stories/thames-tunnel-marc-brunels-engineering-marvel/"}
+ ]
+}

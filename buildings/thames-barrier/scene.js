@@ -42,6 +42,29 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(scene, [1300 - 16, 0.4, 524], 0xc9b48a, [(1300 - 16) / 2 + 16, BED - 0.45, 0]);
   kit.box(scene, [34, 2.5, 524], 0xb9b3a8, [0, BED - 8, 0]);                 // sill floor
   for (const sx of [-1, 1]) kit.box(scene, [3.6, 3.2, 524], 0xb9b3a8, [sx * 15.2, BED - 5.5, 0]);   // sill walls
+  { const rS = rng(31), stoneMat = kit.mat(0x9c8a6a);
+    const sg = new THREE.IcosahedronGeometry(1, 0);
+    const im = new THREE.InstancedMesh(sg, stoneMat, 700), o = new THREE.Object3D();
+    for (let n = 0; n < 700; n++) { const sx = rS() < 0.5 ? -1 : 1; o.position.set(sx * (18 + rS() * 140), BED - 0.3, -258 + rS() * 516); o.scale.set(0.6 + rS() * 1.8, 0.4 + rS() * 0.8, 0.6 + rS() * 1.8); o.rotation.y = rS() * 3; o.updateMatrix(); im.setMatrixAt(n, o.matrix); }
+    scene.add(im); }
+  // underwater life for the x-ray shots: drifting silt and small fish schools
+  const silt = new THREE.InstancedMesh(new THREE.BoxGeometry(0.45, 0.45, 0.45), new THREE.MeshBasicMaterial({ color: 0xf4efe0, fog: false }), 900);
+  silt.frustumCulled = false; scene.add(silt);
+  const rSi = rng(77), siltS = Array.from({ length: 900 }, () => [rSi() * 160 - 80, BED + 0.5 + rSi() * 9, -170 + rSi() * 240, rSi() * 6.28, 2 + rSi() * 3]);
+  const fishMat = kit.mat(0xf08a3c), fishMat2 = kit.mat(0x5d6d7e), fish = [];
+  for (let n = 0; n < 70; n++) { const f = new THREE.Group(); scene.add(f);
+    kit.box(f, [1.8, 0.7, 0.5], 0, [0, 0, 0], { material: n % 3 ? fishMat : fishMat2, center: true });
+    const tl = kit.box(f, [0.6, 0.8, 0.15], 0, [-1.1, 0, 0], { material: n % 3 ? fishMat : fishMat2, center: true }); tl.rotation.y = 0.5;
+    fish.push({ f, x0: rSi() * 200, y: BED + 1.5 + rSi() * 7, z: -150 + rSi() * 200, v: (n % 2 ? 1 : -1) * (6 + rSi() * 5), ph: rSi() * 6 }); }
+  const _o = new THREE.Object3D();
+  on(t => {
+    const show = water.material.opacity < 0.75;
+    silt.visible = show; fish.forEach(F => (F.f.visible = show));
+    if (!show) return;
+    siltS.forEach(([x, y, z, ph, v], n) => { _o.position.set(-80 + (((x + 80 + v * t) % 160) + 160) % 160, y + Math.sin(t * 1.3 + ph) * 0.8, z + Math.cos(t * 0.9 + ph) * 1.2); _o.rotation.set(t + ph, t * 0.7, 0); _o.updateMatrix(); silt.setMatrixAt(n, _o.matrix); });
+    silt.instanceMatrix.needsUpdate = true;
+    fish.forEach(F => { const x = -100 + (((F.x0 + F.v * t) % 200) + 200) % 200; F.f.position.set(x, F.y + Math.sin(t * 2 + F.ph) * 0.6, F.z + Math.sin(t * 1.5 + F.ph) * 2); F.f.rotation.y = F.v > 0 ? 0 : Math.PI; F.f.rotation.z = Math.sin(t * 9 + F.ph) * 0.15; });
+  });
   const wheel = new THREE.Mesh(new THREE.TorusGeometry(13, 0.35, 8, 64), kit.mat(0xffd23a, { unique: true, emissive: 0xffb000, emissiveIntensity: 0.8, transparent: true }));
   wheel.position.set(0, BED + 13 * Math.cos(0.873), -66 - 0.4); scene.add(wheel);
 
@@ -116,7 +139,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const storyShip = k => mkShip(k + 5);
   const H0 = storyShip(0);                 // S0 hook ship next to the camera
   const A = storyShip(1), B = storyShip(2), C = storyShip(3), Dd = storyShip(4), E = storyShip(5);   // S3-S5 queue
-  const X = storyShip(6);                  // S10 ship sails over the hidden gate
+  const X = storyShip(6);
+  const H1 = tug(kit, scene, 0xe86a5c);                  // S10 ship sails over the hidden gate
   const gatesBusy = t => (t >= T0(11) && t < T0(15)) || t >= T0(16);
 
   // ---------------- S6 dimension ----------------
@@ -194,6 +218,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gus = kit.pigeon(scene, 2.2);
   const gusRide = kit.pigeon(gates[5], 2.2); gusRide.rotation.z = Math.PI; gusRide.position.set(0, -13.05, 4); gusRide.rotation.y = Math.PI / 2;
   const whee = kit.bubble(scene, 'Wheee…', [0, 0, 0], 4.2);
+  const next = kit.bubble(scene, 'Next?', [0, 0, 0], 3.4);
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
 
@@ -243,11 +268,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     else if (t >= T0(11) && t < T0(11) + 0.8) xr = 1 - prog(t, T0(11), 0.8);
     else if (t >= T0(12) && t < T0(13)) xr = prog(t, T0(12) + 0.2, 0.6);
     else if (t >= T0(13) && t < T0(15)) xr = 0.5;
+    xr = Math.min(xr, 0.85);
     water.material.opacity = 1 - 0.7 * xr;
 
     // S0-S1 surge
     surge.visible = t < T0(2);
-    surge.position.x = t < T0(1) ? 60 - 35 * t : lerp(-200, -520, prog(t, T0(1), D(1) + 0.4, ease.linear));
+    surge.position.x = t < T0(1) ? 80 - 25 * t : lerp(-200, -520, prog(t, T0(1), D(1) + 0.4, ease.linear));
     const fl = prog(t, T0(1) + 1.0, 2.6, ease.out);
     flood.visible = t >= T0(1) + 0.9 && t < T0(2); flood.position.y = lerp(LAND - 0.5, LAND + 2.4, fl);
     runners.forEach((p, n) => { p.visible = t >= T0(1) && t < T0(2); p.position.z = BANK + 44 + (n % 5) * 2 + Math.max(0, t - T0(1)) * (3 + (n % 3)); p.position.y = LAND + Math.abs(Math.sin(t * 10 + n)) * 0.25; });
@@ -262,7 +288,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       s.g.position.set(x, Math.sin(t * 1.6 + s.z) * 0.4, s.z); s.g.rotation.y = s.v > 0 ? 0 : Math.PI; s.g.rotation.x = Math.sin(t * 1.3 + s.z) * 0.03;
       s.g.visible = (t < T0(2) || t >= T0(6)) && !(Math.abs(x) < 60 && gatesBusy(t)) && !(t >= T0(8) && t < T0(11) && Math.abs(x) < 90);
     });
-    H0.visible = t < T0(1); { const hx = -170 - 9 * t, d = hx - surge.position.x, hh = d < -7 ? 0 : d < 0 ? 13 * (d + 7) / 7 : Math.max(0, 13 * (1 - d / 60));
+    H1.visible = t < T0(1); H1.position.set(-292 - 9 * t, Math.sin(t * 2) * 0.3, open[4].zc - 2); H1.rotation.y = Math.PI;
+    H0.visible = t < T0(1); { const hx = -197 - 9 * t, d = hx - surge.position.x, hh = d < -7 ? 0 : d < 0 ? 13 * (d + 7) / 7 : Math.max(0, 13 * (1 - d / 60));
       H0.position.set(hx, hh * 0.8, open[4].zc); H0.rotation.y = Math.PI; H0.rotation.z = d > -7 && d < 0 ? -0.25 : d >= 0 && d < 60 ? 0.12 : 0; }
     const queue = (sh, z, stop, arrive, resume, v, head) => {
       sh.visible = t >= T0(2) && t < T0(6); sh.rotation.y = head > 0 ? 0 : Math.PI;
@@ -330,6 +357,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // screen-anchored labels (titles, numbers) — keep clear of the caption band (ny -0.16..0.16)
     if (dir) dir.apply(t);
+    next.visible = false;
+    if (t >= T0(21) + 0.3) { camera.updateMatrixWorld(); const cr = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+      next.position.copy(gus.position).addScaledVector(cr, 2.6).add(new THREE.Vector3(0, -1.2, 0)); pop(next, t, T0(21) + 0.3); }
     for (const [s, a, b, nx, ny, h] of hudList) {
       if (t < a || t >= b) { s.visible = false; continue; }
       placeHud(camera, s, nx, ny, h, prog(t, a, 0.4, ease.back));
@@ -351,36 +381,36 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   hud(sub, T0(20) + 1.0, 1e9, 0.47, 0.06);
 
   // ---------------- camera ----------------
-  dir = withFollow(new Director(camera, { push: 0.22, drift: 0.45 }));
+  dir = withFollow(new Director(camera, { push: 0.25, drift: 0.6 }));
   const z4 = G4.zc, z5 = G5.zc;
   // S0 hook: low fast run up the river into the storm, surge wave coming
-  dir.follow(0, (t, u) => { const x = -250 + 20 * t; return { pos: [x, 6 + Math.sin(t * 1.7) * 0.8, z4 - 22], look: [x + 60, 5.5, z4 - 2] }; })
+  dir.follow(0, (t, u) => { const x = -250 + 34 * t; return { pos: [x, 9 + Math.sin(t * 1.7) * 0.8, z4 - 15], look: [x + 45, 6, z4 + 4] }; })
     // S1 flooded riverside street
     .add({ t0: T0(1), from: { pos: [-300, 24, BANK - 50], look: [-345, 4, BANK + 40] }, to: { pos: [-372, 13, BANK - 18], look: [-355, 5, BANK + 46] } })
     // S2 the wall rises
     .add({ t0: T0(2), from: { pos: [-110, 28, -210], look: [0, 4, -130] }, to: { pos: [-85, 20, 60], look: [0, 4, 130] } })
     // S3-S4 ship heads for the wall, queue builds up
-    .add({ t0: T0(3), from: { pos: [150, 16, z5 + 60], look: [80, 8, z5] }, to: { pos: [30, 34, z5 + 110], look: [110, 4, -10] }, drift: 0.5 })
+    .add({ t0: T0(3), from: { pos: [20, 12, 78], look: [60, 6, 35] }, to: { pos: [200, 22, 78], look: [175, 6, 0] }, ease: ease.linear, push: 0.05, drift: 0.2 })
     // S5 wall sinks, ships move again
-    .add({ t0: T0(5), from: { pos: [90, 9, -80], look: [70, 5, 0] }, to: { pos: [-30, 11, -80], look: [-40, 4, 20] }, push: 0.05 })
+    .add({ t0: T0(5), from: { pos: [110, 8, -62], look: [80, 5, 0] }, to: { pos: [-50, 10, -62], look: [-60, 4, 20] }, ease: ease.linear, push: 0.05, drift: 0.2 })
     // S6 520 m
     .follow(T0(6), (t, u) => { const k = prog(t, T0(6) + 0.1, D(6) - 0.5, ease.inOut), z = -BANK + 2 * BANK * k; return { pos: [-42, 15, Math.max(-245, z - 40)], look: [0, 7, z + 12] }; })
     // S7 piers pop one by one
     .add({ t0: T0(7), from: { pos: [-75, 30, -300], look: [0, 3, -215] }, to: { pos: [-70, 26, 210], look: [0, 3, 280] }, push: 0, drift: 0.05, ease: ease.linear })
     // S8-S9 x-ray: gate lying in its sill
-    .add({ t0: T0(8), from: { pos: [-30, 10, -116], look: [0, -8, -64] }, to: { pos: [-9, 3, -98], look: [0, -7, -58] }, push: 0.05, drift: 0.25 })
+    .add({ t0: T0(8), from: { pos: [-62, 9, -112], look: [-8, -8, -64] }, to: { pos: [48, 5, -100], look: [8, -7, -58] }, push: 0.1, drift: 0.1, ease: ease.linear })
     // S10 ship glides over the gate
-    .follow(T0(10), (t, u) => { const x = X.position.x; return { pos: [x + 30 - 50 * u, 40, z4 - 52], look: [lerp(14, -14, u), -6, z4] }; })
+    .follow(T0(10), (t, u) => { const x = X.position.x; return { pos: [x + 40 - 80 * u, 28, z4 - 40], look: [lerp(20, -20, u), -6, z4] }; })
     // S11 gates rotate up
-    .add({ t0: T0(11), from: { pos: [46, 14, -150], look: [0, 2, -100] }, to: { pos: [42, 13, 10], look: [0, 2, 50] }, push: 0, drift: 0.1 })
+    .add({ t0: T0(11), from: { pos: [38, 10, -175], look: [0, 2, -125] }, to: { pos: [34, 10, 40], look: [0, 2, 80] }, push: 0, drift: 0.1, ease: ease.linear })
     // S12 20 m / 3000 t (x-ray)
-    .add({ t0: T0(12), from: { pos: [-62, 1, z4 - 50], look: [0, -2, z4 - 22] }, to: { pos: [-46, 7, z4 + 18], look: [0, -1, z4 - 4] }, drift: 0.1 })
+    .add({ t0: T0(12), from: { pos: [-50, 2, -110], look: [0, -2, -75] }, to: { pos: [-40, 8, 20], look: [0, -1, -15] }, drift: 0.1, ease: ease.linear })
     // S13-S14 arms and rams on pier 4
-    .add({ t0: T0(13), from: { pos: [-56, 22, -50], look: [-8, 4, -5] }, to: { pos: [-18, 6, -24], look: [-2, 2, -5] }, drift: 0.55 })
+    .add({ t0: T0(13), orbit: { center: [0, 4, -8], radius: 44, radius2: 34, height: 18, height2: 12, a0: -2.95, a1: -1.95, lookY: 0 }, push: 0 })
     // S15 shells pop along the piers
     .add({ t0: T0(15), from: { pos: [-48, 40, -200], look: [0, 12, -150] }, to: { pos: [-46, 30, 170], look: [0, 12, 220] }, push: 0, drift: 0.05, ease: ease.linear })
     // S16-S17 gate 5 turns all the way over
-    .add({ t0: T0(16), orbit: { center: [0, 2, z5], radius: 58, radius2: 44, height: 14, height2: 19, a0: -2.3, a1: -0.85, lookY: 4 }, push: 0 })
+    .add({ t0: T0(16), orbit: { center: [0, 2, z5], radius: 50, radius2: 36, height: 12, height2: 18, a0: -2.4, a1: -0.85, lookY: 4 }, push: 0 })
     // S18 Gus rides the gate
     .follow(T0(18), (t, u) => {
       const a = gates[5].rotation.z, y0 = gates[5].position.y;
@@ -391,7 +421,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S19 finale ripple
     .add({ t0: T0(19), from: { pos: [-80, 30, -250], look: [0, 4, -150] }, to: { pos: [-70, 26, 130], look: [0, 4, 210] }, push: 0, drift: 0.1 })
     // S20-S21 golden hero, ending close on the centre pier with Gus
-    .add({ t0: T0(20), from: { pos: [-140, 18, -170], look: [0, 10, -60] }, to: { pos: [-28, 40, 26], look: [8, 33, 0] }, ease: ease.inOut, push: 0, drift: 0.3 });
+    .add({ t0: T0(20), from: { pos: [-140, 18, -170], look: [0, 10, -60] }, to: { pos: [-28, 40, 26], look: [8, 36, 0] }, ease: ease.inOut, push: 0, drift: 0.3 });
 
   const W = words || [];
   const at = re => (W.find(w => re.test(w.w)) || {}).s;
@@ -400,7 +430,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
   for (const [s, a] of hudList.map(h => [h[0], h[1]])) if (a < 1e8) sfx.push({ t: a, type: 'pop' });
-  sfx.push({ t: T0(2) + 1.4, type: 'thud' }, { t: T0(4) + 0.5, type: 'pop' }, { t: T0(13), type: 'ding' }, { t: T0(11) + 2.6, type: 'thud' }, { t: T0(18) + 1.2, type: 'pop' });
+  sfx.push({ t: T0(2) + 1.4, type: 'thud' }, { t: T0(4) + 0.5, type: 'pop' }, { t: T0(13), type: 'ding' }, { t: T0(11) + 2.6, type: 'thud' }, { t: T0(18) + 1.2, type: 'pop' }, { t: T0(21) + 0.3, type: 'pop' });
 
   console.error(`thames-barrier: ${piers.length} piers, ${RISING.length} rising + ${RADIAL.length} radial gates`);
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };

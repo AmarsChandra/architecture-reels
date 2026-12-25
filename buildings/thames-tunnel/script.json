@@ -1,0 +1,96 @@
+{
+ "slug": "thames-tunnel",
+ "title": "How the Thames Tunnel was designed",
+ "sentences": [
+  {
+   "text": "You need the first tunnel ever dug under a busy river, through mud so soft it swallows tunnels.",
+   "visual": "sailing ships glide past on the Thames, camera dives down the cutaway to an old timber driftway caving in"
+  },
+  {
+   "text": "So you start simple, and just dig a hole straight under the water.",
+   "visual": "miners with lanterns and shovels dig an unlined hole, dirt flies"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in, the roof sags and starts dripping"
+  },
+  {
+   "text": "The riverbed is soggy clay and silt, and the last crew to try this got flooded out.",
+   "visual": "water bursts through the roof, the hole fills, label SOFT CLAY + SILT"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "cast iron frames slam down into the empty bore one by one"
+  },
+  {
+   "text": "You build a giant cast iron shield, twelve frames side by side, split into thirty six little cells.",
+   "visual": "orbit the shield, frames light up, labels 12 FRAMES and 36 CELLS"
+  },
+  {
+   "text": "One miner stands in each cell, facing a wall of wooden boards.",
+   "visual": "front x-ray of the face: 36 miners with flickering lanterns behind boards"
+  },
+  {
+   "text": "He pulls out one board, digs about four inches, and slots it back in.",
+   "visual": "close on one cell: a board slides out, clay chunks fly, board slots back, label 4 IN"
+  },
+  {
+   "text": "Then jacks shove the whole shield forward, and bricklayers line the tunnel right behind it.",
+   "visual": "side cutaway tracking the shield as it creeps forward, brick arches grow behind it"
+  },
+  {
+   "text": "Your son Isambard runs the site as assistant engineer.",
+   "visual": "young engineer in a top hat walks the new arches with a lantern, label",
+   "say": "Your son, Izzambard, runs the site as assistant engineer."
+  },
+  {
+   "text": "Trouble is, the river finds a weak spot in the roof, and floods the whole tunnel.",
+   "visual": "roof cracks, water jet bursts in, water surges toward camera, workers run"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "surface: whirlpool over the breach, boats row in"
+  },
+  {
+   "text": "From boats up top, you dump bag after bag of clay into the river to plug the hole.",
+   "visual": "sacks splash and sink through the water, pile up on the riverbed over the hole"
+  },
+  {
+   "text": "Then you pump it dry and throw a banquet inside, just to prove it's safe.",
+   "visual": "water drains, long table with red cloth, candles, guests, band in red coats"
+  },
+  {
+   "text": "Gus the pigeon crashes the party, and flies off with a whole bread roll.",
+   "visual": "Gus swoops along the table, grabs a roll, guest bubble Hey!"
+  },
+  {
+   "text": "But another flood stops everything, and the tunnel sits bricked up for years.",
+   "visual": "water bursts again, then a brick wall rises across the tunnel, dust, label WORK STOPS"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "the wall bursts open, bricks fly"
+  },
+  {
+   "text": "With a new, stronger shield, the miners push on until they finally reach the far bank.",
+   "visual": "side cutaway: shield races across under the river, arches grow, reaches the north shaft"
+  },
+  {
+   "text": "In eighteen forty three it opens, and about a million people stroll through by July, at a penny each.",
+   "visual": "twin arches full of strolling people, gas lamps, stalls; labels 1843, 1,000,000, 1 PENNY"
+  },
+  {
+   "text": "For the grand finale, trains take over in eighteen sixty nine, and they still rumble through today.",
+   "visual": "steam train then modern train rush through the arches, label 1869"
+  },
+  {
+   "text": "And that, my friend, is how you design the Thames Tunnel in London.",
+   "visual": "golden-hour cutaway: river with ships above, train in the tunnel below, title label",
+   "say": "And that, my friend, is how you design the Tems Tunnel in London."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the shaft rim with his bread roll, ships passing"
+  }
+ ]
+}

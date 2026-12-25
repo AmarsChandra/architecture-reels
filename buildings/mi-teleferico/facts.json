@@ -1,0 +1,75 @@
+{
+ "building": "Mi Teleferico (urban cable-car network)",
+ "city": "La Paz and El Alto, Bolivia",
+ "architect": "Urban ropeway network; detachable gondola lines built by an Austrian ropeway maker (Doppelmayr)",
+ "year": 2014,
+ "facts": [
+  {
+   "claim": "La Paz lies in a canyon cut by the Choqueyapu River; El Alto spreads across the Altiplano plateau above and west of the canyon",
+   "source": "https://www.wikiwand.com/en/articles/La_Paz"
+  },
+  {
+   "claim": "El Alto has an average elevation of about 4,000 m; La Paz's representative elevation is about 3,640 m",
+   "value": 4000,
+   "source": "https://wikiwand.com/EN/El_Alto"
+  },
+  {
+   "claim": "Red Line (Linea Roja), the first line, opened May 2014 and climbs a vertical rise of 412 m between the city centre and El Alto (inclined length 2,349 m, 3,000 passengers per hour per direction)",
+   "value": 412,
+   "source": "https://doppelmayr.com/fi/tuotteet/viitteet/10-mgd-linea-roja"
+  },
+  {
+   "claim": "Spoken as 'about four hundred metres above it': 412 m Red Line rise (and ~3,640 m vs ~4,000 m city elevations) rounded to 400",
+   "value": 400,
+   "derived": true,
+   "source": "https://doppelmayr.com/fi/tuotteet/viitteet/10-mgd-linea-roja"
+  },
+  {
+   "claim": "Before the cable car, travel between La Paz and El Alto meant crowded, winding streets served by buses and minibuses that often got stuck in traffic",
+   "source": "https://www.npr.org/sections/parallels/2014/10/22/358046982/high-in-the-andes-bolivias-gondolas-in-the-sky-ease-congestion"
+  },
+  {
+   "claim": "The lines are monocable detachable gondola lifts (10-MGD) with 10-passenger cabins",
+   "value": 10,
+   "source": "https://newsroom.doppelmayr.com/en/doppelmayr/news/the-worlds-biggest-urban-ropeway-networks-enters-its-second-phase-news"
+  },
+  {
+   "claim": "Line speed 5 m/s (Red, Yellow, Green and Blue lines)",
+   "value": 5,
+   "source": "https://doppelmayr.com/pt/produtos/referencias/10-mgd-linea-azul"
+  },
+  {
+   "claim": "Detachable gondolas: cabins detach from the constantly moving haul rope in stations, slow down for boarding, then re-attach and accelerate back to line speed",
+   "source": "https://en.wikipedia.org/wiki/Gondola_lift"
+  },
+  {
+   "claim": "Support masts up to 65 m high had to be placed so they neither stand in the street nor require houses to be demolished",
+   "value": 65,
+   "source": "https://rohde-schwarz.com/ae/_256963.html"
+  },
+  {
+   "claim": "Network of 10 colour-named lines (Red, Yellow, Green, Blue, White, Orange, Light Blue, Purple, Brown, Silver) with a total length of about 33 km",
+   "value": 33,
+   "source": "https://lapaz.doppelmayr.com/en"
+  },
+  {
+   "claim": "Guinness World Records: largest public transit cable car network; 10 lines, 33 km total track length (as of the Silver Line opening, 9 March 2019)",
+   "source": "https://www.guinnessworldrecords.com/world-records/451860-largest-public-transit-cable-car-network"
+  },
+  {
+   "claim": "Ride between La Paz and El Alto takes about 10 minutes by cable car versus about half an hour by minibus",
+   "value": 10,
+   "source": "https://www.npr.org/sections/parallels/2014/10/22/358046982/high-in-the-andes-bolivias-gondolas-in-the-sky-ease-congestion"
+  },
+  {
+   "claim": "Described as the world's highest urban cable car network; Red Line upper station about 4,095 m; stations around 4,000 m",
+   "value": 4000,
+   "derived": true,
+   "source": "https://rohde-schwarz.com/ae/_256963.html"
+  },
+  {
+   "claim": "Built by Austrian ropeway manufacturer Doppelmayr",
+   "source": "https://newsroom.doppelmayr.com/en/doppelmayr/news/the-worlds-biggest-urban-ropeway-networks-enters-its-second-phase-news"
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "duration": 78.857,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.007,
+   "text": "You need to connect a city in a deep canyon to another city about four hundred metres above it."
+  },
+  {
+   "i": 1,
+   "t0": 5.127,
+   "t1": 8.243,
+   "text": "Down here is La Paz, and up on the plateau sits El Alto."
+  },
+  {
+   "i": 2,
+   "t0": 8.363,
+   "t1": 9.861,
+   "text": "So you start simple, with roads."
+  },
+  {
+   "i": 3,
+   "t0": 9.981,
+   "t1": 10.858,
+   "text": "Small problem."
+  },
+  {
+   "i": 4,
+   "t0": 10.978,
+   "t1": 16.006,
+   "text": "The slope is so steep the roads zigzag back and forth, and every bend is jammed with minibuses."
+  },
+  {
+   "i": 5,
+   "t0": 16.126,
+   "t1": 19.256,
+   "text": "Trouble is, a subway or tram can't climb a wall like this."
+  },
+  {
+   "i": 6,
+   "t0": 19.376,
+   "t1": 20.153,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 7,
+   "t0": 20.273,
+   "t1": 23.538,
+   "text": "You stop fighting the slope, and run your metro through the air instead."
+  },
+  {
+   "i": 8,
+   "t0": 23.658,
+   "t1": 29.1,
+   "text": "Austrian-built cabins hang from one steel cable that never stops moving, at five metres per second."
+  },
+  {
+   "i": 9,
+   "t0": 29.22,
+   "t1": 31.699,
+   "text": "But how do you climb aboard something that never stops?"
+  },
+  {
+   "i": 10,
+   "t0": 31.819,
+   "t1": 32.528,
+   "text": "Easy fix."
+  },
+  {
+   "i": 11,
+   "t0": 32.648,
+   "t1": 39.232,
+   "text": "In the station, each cabin unclips, slows to a crawl so ten people can step in, then clips back on and speeds away."
+  },
+  {
+   "i": 12,
+   "t0": 39.352,
+   "t1": 42.815,
+   "text": "Trouble is, there's no empty land for towers in a city this packed."
+  },
+  {
+   "i": 13,
+   "t0": 42.935,
+   "t1": 47.913,
+   "text": "So you squeeze them onto hillsides and between houses, with masts up to sixty five metres tall."
+  },
+  {
+   "i": 14,
+   "t0": 48.033,
+   "t1": 48.978,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 15,
+   "t0": 49.098,
+   "t1": 54.825,
+   "text": "One line becomes ten, each named after a colour, forming a network about thirty three kilometres long."
+  },
+  {
+   "i": 16,
+   "t0": 54.945,
+   "t1": 59.625,
+   "text": "The ride down from El Alto takes about ten minutes, instead of half an hour by minibus."
+  },
+  {
+   "i": 17,
+   "t0": 59.745,
+   "t1": 64.863,
+   "text": "Gus the pigeon tries to sneak a free ride on a cabin roof, and gets scraped off at the station door."
+  },
+  {
+   "i": 18,
+   "t0": 64.983,
+   "t1": 72.212,
+   "text": "For the grand finale, it's the world's largest urban cable car network, and one of the highest, at about four thousand metres."
+  },
+  {
+   "i": 19,
+   "t0": 72.332,
+   "t1": 76.159,
+   "text": "And that, my friend, is how you design Mi Teleferico in La Paz."
+  },
+  {
+   "i": 20,
+   "t0": 76.279,
+   "t1": 78.037,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

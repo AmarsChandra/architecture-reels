@@ -1,0 +1,87 @@
+{
+ "slug": "raising-of-chicago",
+ "title": "How the raising of Chicago was designed",
+ "sentences": [
+  {
+   "text": "You have to fix a city built on a swamp, barely above Lake Michigan, where every street is mud.",
+   "visual": "low fast dolly along a muddy street: wagon stuck, horses, people on plank sidewalks, lake at the end"
+  },
+  {
+   "text": "So you start simple, and dig sewers under the streets.",
+   "visual": "trench opens in the street, pipe lowers into it"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on trench filling with brown water, Gus lands on pipe"
+  },
+  {
+   "text": "The ground is so flat, the sewage has nowhere to fall, so it just sits there, and sickness spreads.",
+   "visual": "cross view: pipe level with the lake, brown water sloshing, NO SLOPE label"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "pipes drop from the sky onto the old street"
+  },
+  {
+   "text": "Your engineer, Ellis Chesbrough, lays the pipes on top of the old streets, then buries them in dirt.",
+   "say": "Your engineer, Ellis Chezbro, lays the pipes on top of the old streets, then buries them in dirt.",
+   "visual": "pipes settle on street, dirt fill rises over them"
+  },
+  {
+   "text": "The new streets end up four to fourteen feet higher than the old ones.",
+   "visual": "street-level shot as fill rises past camera, label +4 to 14 FT"
+  },
+  {
+   "text": "Trouble is, every front door on the block is now stuck below the road.",
+   "visual": "door sunk below the new street, person peering down, bubble"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "jacks pop in under a brick building one by one"
+  },
+  {
+   "text": "Crews slide hundreds of screw jacks underneath, and on a signal, every man gives his jacks a turn at once.",
+   "visual": "close on jack handles turning in unison, workers circling, building creeps up"
+  },
+  {
+   "text": "The first big brick one weighs seven hundred and fifty tons, and two hundred jacks lift it over six feet.",
+   "visual": "building rises to street level, new foundation grows, labels 750 TONS / 200 JACKS"
+  },
+  {
+   "text": "But until everyone catches up, sidewalks jump up and down, so you climb steps two or three times per block.",
+   "visual": "tracking a walker up and down staggered sidewalks with steps"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly along a long row of shops sitting on jacks"
+  },
+  {
+   "text": "On Lake Street, six hundred men turn six thousand jacks and lift a row of shops three hundred and twenty feet long, while customers keep shopping.",
+   "visual": "whole row rises, shoppers walk in and out, labels 600 MEN / 6,000 JACKS / 320 FT"
+  },
+  {
+   "text": "George Pullman, later famous for sleeping cars, helps raise the Tremont House hotel, guests and all.",
+   "visual": "big hotel rising, guests waving from windows, Pullman in top hat, label"
+  },
+  {
+   "text": "Gus the pigeon grabs a jack handle to help, and just spins in circles.",
+   "visual": "Gus clinging to a turning jack handle, spinning, worker shrugs"
+  },
+  {
+   "text": "For the grand finale, cheap wooden houses skip the jacks and just roll away on logs, shops still open.",
+   "visual": "wooden house on log rollers pulled by horses, shopkeeper in doorway"
+  },
+  {
+   "text": "It takes over twenty years, but the city finally drains.",
+   "visual": "aerial time-lapse: all buildings level with the streets, water flowing out to the lake"
+  },
+  {
+   "text": "And that, my friend, is how you design the raising of Chicago in Illinois.",
+   "visual": "golden hour hero shot of the raised Lake Street and Tremont House, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the hotel roof, camera orbits"
+  }
+ ]
+}

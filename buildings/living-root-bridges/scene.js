@@ -73,6 +73,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // rain
   const rainFx = rain(scene, 1100, 7);
+  const rainNear = rain(scene, 500, 19); rainNear.mesh.scale.set(0.3, 1, 0.3);
 
   // ---------------- the rubber fig ----------------
   const FX = -20.5;
@@ -367,17 +368,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // rain follows the camera
     const amt = t < T0(5) ? 1 : t < T0(16) ? 0.6 : t < T0(19) ? 0.35 : 0.3 * (1 - prog(t, T0(20) - 0.5, 1.2));
     rainFx.update(t, camera.position.x, camera.position.y, camera.position.z, amt);
+    rainNear.update(t * 1.2, camera.position.x / 0.3, camera.position.y, camera.position.z / 0.3, t < T0(5) ? 1 : 0);
   });
 
   // ---------------- camera ----------------
   dir = new Director(camera);
   const gp = [X2(0.35), DY2(0.35) + 1.25, 1.5];
-  dir.add({ t0: 0, from: { pos: [3, 2.2, 62], look: [-2, 6, 0] }, to: { pos: [-2, 7.5, 16], look: [-10, 9, 0] }, ease: ease.linear, push: 0, drift: 0.25 })
+  dir.add({ t0: 0, from: { pos: [4, 2.4, 74], look: [0, 4, 40] }, to: { pos: [-3, 7.8, 14], look: [-11, 9, 0] }, ease: ease.linear, push: 0, drift: -0.7 })
     .add({ t0: T0(1), from: { pos: [GX + 11, 9, GZ + 15], look: [GX, 11, GZ] }, to: { pos: [GX + 13, 15, GZ + 17], look: [GX, 14.5, GZ] }, push: 0.05 })
     .add({ t0: T0(2), orbit: { center: [0, 7, 0], radius: 26, radius2: 6, height: 9, height2: 2.2, a0: 0.95, a1: 0.3, lookY: 0.2 }, push: 0 })
     .add({ t0: T0(4), from: { pos: [7, 10, 22], look: [0, 6.5, 0] }, to: { pos: [3, 7.5, 15], look: [0, 5.5, 4] }, push: 0.05 })
     .add({ t0: T0(5), from: { pos: [-4, 26, 22], look: [FX, 23, 0] }, to: { pos: [-8, 11, 17], look: [FX, 12, 0] }, ease: ease.inOut, push: 0 })
-    .add({ t0: T0(7), from: { pos: [-9, 10.5, 12], look: [-14.6, 9.5, 6] }, to: { pos: [-10.6, 8.6, 9.6], look: [-14.6, 8.2, 6] }, push: 0.04 })
+    .add({ t0: T0(7), orbit: { center: [-14.5, 8.4, 6], radius: 7, radius2: 4.2, height: 3.2, height2: 1.2, a0: 1.3, a1: 0.1, lookY: 0.4 }, push: 0 })
     .add({ t0: T0(8), from: { pos: [-1, 11, 13], look: [-10.5, 7, 0] }, to: { pos: [2, 6, 8], look: [-10, 5.5, 0] } })
     .add({ t0: T0(9), from: { pos: [-11, 10, 9], look: [-16.5, 7.5, 2] }, to: { pos: [1, 12.5, 21], look: [0, 6.5, 0] }, ease: ease.inOut, push: 0 })
     .add({ t0: T0(11), from: { pos: [-10, 4.5, 8], look: [-5, 6, 0] }, to: { pos: [14, 7.5, 8], look: [15, 6.5, 0] }, ease: ease.inOut, push: 0, drift: 0.1 })
@@ -385,9 +387,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(13), from: { pos: [-13.5, 10.2, 3.2], look: [-5, 8, 0] }, to: { pos: [5, 10, 5.5], look: [9, 7.6, 0] }, push: 0, drift: 0.15 })
     .add({ t0: T0(15), from: { pos: [-7, 12.5, 6], look: [-3, 7.2, 0] }, to: { pos: [5, 10.5, 5], look: [6, 7, 0] }, push: 0, drift: 0.12 })
     .add({ t0: T0(16), orbit: { center: [-2, 8, 0], radius: 34, radius2: 26, height: 14, height2: 7, a0: -0.7, a1: 0.75, lookY: 0.8 }, push: 0 })
-    .add({ t0: T0(17), from: { pos: [-5.5, 10.5, 10.5], look: [-11.2, 8.2, 2.4] }, to: { pos: [-8, 9.6, 7.6], look: [-11.2, 8.4, 2.4] }, push: 0.04, drift: 0.2 })
-    .add({ t0: T0(18), from: { pos: [6, 5.5, 11], look: [0, 7, 0] }, to: { pos: [-5, 8.5, 8], look: [1, 7.4, 0] }, push: 0, drift: 0.15 })
-    .add({ t0: T0(19), from: { pos: [6, 7, 32], look: [0, 10.5, 0] }, to: { pos: [16, 13, 24], look: [1, 11, 0] }, push: 0.05 })
+    .add({ t0: T0(17), from: { pos: [-3.5, 11, 12.5], look: [-11.2, 8.2, 2.4] }, to: { pos: [-8.6, 9.5, 7.0], look: [-11.2, 8.4, 2.4] }, push: 0.04, drift: 0.35 })
+    .add({ t0: T0(18), from: { pos: [9, 5, 11], look: [1, 7, 0] }, to: { pos: [-6, 8.5, 7], look: [0, 7.4, 0] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(19), from: { pos: [-8, 8, 22], look: [0, 10.5, 0] }, to: { pos: [15, 14, 15], look: [2, 11, 0] }, push: 0.05, drift: 0.35 })
     .add({ t0: T0(20), from: { pos: [-26, 11, 34], look: [0, 11, 0] }, to: { pos: [gp[0] + 4.5, gp[1] + 0.6, gp[2] + 5], look: [gp[0], gp[1] - 0.6, gp[2]] }, ease: ease.inOut, push: 0, drift: 0.3 });
 
   // hide jungle trees/palms that block any shot (sample every shot's camera path)

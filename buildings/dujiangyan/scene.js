@@ -509,8 +509,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [-29 + 2 * Math.sin(u * 7), 3.0 + 1.5 * u + 0.4 * Math.sin(u * 13), z], look: [lerp(-22, 30, sst((u - 0.6) / 0.4)), lerp(0.5, -1, u), z + 50] };
   });
   dir.add({ t0: T0(1), from: { pos: [40, 9, -52], look: [6, 0, -82] }, to: { pos: [-26, 6, -60], look: [-6, 0, -84] }, drift: 0.35 })
-    .add({ t0: T0(2), from: { pos: [44, 16, -170], look: [0, 0, -105] }, to: { pos: [14, 8, -102], look: [-4, 2, -84] }, drift: 0.45 })
-    .add({ t0: T0(4), from: { pos: [-30, 12, -64], look: [0, -1, -8] }, to: { pos: [17, 8, -30], look: [2, -1, 40] }, drift: 0.2, push: 0.05 })
+    .add({ t0: T0(2), from: { pos: [44, 16, -170], look: [0, 0, -105] }, to: { pos: [10, 6, -96], look: [-4, 2, -84] }, ease: ease.linear, drift: 0.5 })
+    .add({ t0: T0(4), from: { pos: [-27, 5, -58], look: [0, -1, -8] }, to: { pos: [17, 8, -30], look: [2, -1, 40] }, ease: k => 0.6 * k + 0.4 * (1 - Math.pow(1 - k, 2)), drift: 0.5, push: 0.08 })
     .add({ t0: T0(6), orbit: { center: [0, -1, -6], radius: 42, radius2: 26, height: 12, height2: 7, a0: 2.55, a1: 3.75, lookY: 0 }, push: 0, drift: 0 })
     .add({ t0: T0(7), from: { pos: [22, 5, 20], look: [70, 1, 50] }, to: { pos: [26, 6, 110], look: [80, 1, 130] }, drift: 0.2 })
     .add({ t0: T0(8), from: { pos: [-60, 16, 92], look: [2, -1, 132] }, to: { pos: [-38, 10, 178], look: [0, -1, 146] }, drift: 0.3 })

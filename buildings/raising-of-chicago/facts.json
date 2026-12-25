@@ -1,0 +1,23 @@
+{
+ "building": "The raising of Chicago",
+ "city": "Chicago, Illinois",
+ "architect": "Ellis S. Chesbrough (sewer plan); building raisers incl. Ely, Smith & Pullman",
+ "year": "1856-1860s",
+ "facts": [
+  {"claim": "Chicago was built on low, swampy ground only a few feet above the level of Lake Michigan; streets turned to mud", "source": "https://wbez.org/stories/raising-chicago/aae67013-459b-424d-850e-8d9cb6dcadbf"},
+  {"claim": "Problem: the city was too flat and low for sewers to drain by gravity; poor drainage was linked to disease outbreaks", "source": "https://interactive.wttw.com/node/31148"},
+  {"claim": "Solution (Chesbrough, 1856): lay sewer pipes on the existing streets, cover them with fill and build new, higher streets on top", "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/notable-civil-engineers/ellis-sylvester-chesbrough"},
+  {"claim": "Ordinances of 1855-1856 raised the street grade by between 4 and 14 feet", "value": [4, 14], "source": "https://wgntv.com/news/ask-wgn/chicagos-sunken-homes-are-remnants-of-a-bold-effort-to-raise-the-city-out-of-the-mud/amp/"},
+  {"claim": "Problem: existing buildings were left below the new street grade. Solution: owners had buildings lifted on jackscrews and new foundations built beneath", "source": "https://en.wikipedia.org/wiki/Raising_of_Chicago"},
+  {"claim": "Jackscrews were turned a little at a time by crews on a signal, all together (Tremont House: each man gave his jackscrews a half turn on signal)", "source": "https://classicchicagomagazine.com/?p=61737"},
+  {"claim": "January 1858: first masonry building raised, a four-storey brick building at Randolph and Dearborn, about 70 ft long and 750 tons, lifted on 200 jackscrews by 6 ft 2 in", "value": {"tons": 750, "jackscrews": 200, "lift_ft": 6.17}, "source": "https://en.wikipedia.org/wiki/Raising_of_Chicago"},
+  {"claim": "Spoken as 'over six feet' (6 ft 2 in rounded down)", "value": 6, "derived": true, "source": "derived from the 6 ft 2 in lift above"},
+  {"claim": "Until all sidewalks were raised to grade, pedestrians had to go up and down stairs (four to half a dozen steps) two or three times in passing a single block (Chicago Tribune recollection)", "value": [2, 3], "source": "https://www.futilitycloset.com/2012/09/22/big-shoulders/"},
+  {"claim": "1860: half a block on Lake Street between Clark and LaSalle, a row of brick and stone buildings about 320 ft long, raised by about 600 men using 6,000 jackscrews while businesses stayed open", "value": {"length_ft": 320, "men": 600, "jackscrews": 6000}, "source": "https://wbez.org/stories/raising-chicago/aae67013-459b-424d-850e-8d9cb6dcadbf"},
+  {"claim": "1861: the brick Tremont House hotel at Lake and Dearborn was raised by Ely, Smith and Pullman while guests stayed in their rooms", "source": "https://www.wttw.com/node/107"},
+  {"claim": "George Pullman made his early reputation raising buildings in Chicago before becoming famous for the Pullman sleeping car", "source": "https://www.nps.gov/pull/learn/historyculture/a-brief-overview-of-the-pullman-story.htm"},
+  {"claim": "Many wooden buildings were not worth raising; owners demolished them or put them on rollers and moved them to the outskirts, with business continuing during the move", "source": "https://en.wikipedia.org/wiki/Raising_of_Chicago"},
+  {"claim": "The raising took more than 20 years to complete", "value": 20, "source": "https://wgntv.com/news/ask-wgn/chicagos-sunken-homes-are-remnants-of-a-bold-effort-to-raise-the-city-out-of-the-mud/amp/"},
+  {"claim": "Hundreds of jackscrews were used per building (200 on the first masonry building; thousands on larger jobs)", "derived": true, "source": "derived from the 200 / 6,000 jackscrew figures above"}
+ ]
+}

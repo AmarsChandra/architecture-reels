@@ -1,0 +1,92 @@
+{
+ "slug": "iron-bridge",
+ "title": "How the Iron Bridge was designed",
+ "sentences": [
+  {
+   "text": "Your job: bridge the Severn Gorge in England without blocking a single barge on the river below.",
+   "visual": "fast low skim along the river past sailing barges and wooded banks"
+  },
+  {
+   "text": "So you start the classic way, with a chunky stone bridge on piers across the water.",
+   "visual": "stone arches on three piers rise across the river"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "barge sail jams against a pier, push in"
+  },
+  {
+   "text": "Every pier blocks the barges, and in a flood, the river scours around it and rips it out.",
+   "visual": "water rises, chop, pier tilts and topples"
+  },
+  {
+   "text": "So you jump the whole river in one arch, about thirty metres wide.",
+   "visual": "stone bridge vanishes, a single arch outline grows across, label 30 m"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "cut to ironworks up the valley, furnace glow"
+  },
+  {
+   "text": "Your builder, Abraham Darby the third, makes iron just up the valley, so the arch is cast iron.",
+   "visual": "Darby figure at furnace, molten glow, iron ribs flash in"
+  },
+  {
+   "text": "Nobody has ever built a major bridge out of it.",
+   "visual": "orbit the empty gorge with ghost arch, question mark"
+  },
+  {
+   "text": "But nobody knows how to join big iron parts yet.",
+   "visual": "two iron members float apart, red warning"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on the pieces"
+  },
+  {
+   "text": "You treat the iron like timber, with dovetails, mortise and tenon joints, and wedges.",
+   "visual": "joint demo: dovetail slides in, tenon pushes through mortise, labels",
+   "say": "You treat the iron like timber, with dovetails, mor-tiss and tenon joints, and wedges."
+  },
+  {
+   "text": "Almost no bolts: parts slot through each other, and hammered wedges lock them tight.",
+   "visual": "wedge hammered down into the tenon, hammer swings"
+  },
+  {
+   "text": "Trouble is, it takes around eight hundred castings and three hundred and seventy eight tons of iron.",
+   "visual": "exploded bridge parts fly together, counters 800 and 378 t"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "timber scaffold in the river"
+  },
+  {
+   "text": "Giant half ribs swing up from a timber scaffold in the river, and the frame rises in a few months.",
+   "visual": "half ribs hoisted up from barges, meet at the crown, barges keep passing"
+  },
+  {
+   "text": "Gus the pigeon tries to wiggle a wedge loose with his beak, and it doesn't budge.",
+   "visual": "Gus tugs a wedge on the rail, strains, falls back, bubble"
+  },
+  {
+   "text": "But the valley sides keep creeping toward the river, squeezing your arch from both ends.",
+   "visual": "banks slide inward, arrows, arch flashes red"
+  },
+  {
+   "text": "So in nineteen seventy three, engineers lay a concrete strut across the riverbed to hold the banks apart.",
+   "visual": "x-ray water, concrete strut grows between abutments, label 1973"
+  },
+  {
+   "text": "For the grand finale: in seventeen ninety five, a monster flood wrecks bridges along the Severn, but yours stands.",
+   "visual": "flood rises, a wooden bridge downstream breaks apart, iron bridge stands"
+  },
+  {
+   "text": "And that, my friend, is how you design the Iron Bridge in Coalbrookdale.",
+   "visual": "golden hour hero shot, title label",
+   "say": "And that, my friend, is how you design the Iron Bridge in Coal-brook-dale."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the bridge rail, camera rises"
+  }
+ ]
+}

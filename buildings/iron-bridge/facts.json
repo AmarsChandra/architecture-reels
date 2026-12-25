@@ -1,0 +1,76 @@
+{
+ "building": "The Iron Bridge",
+ "city": "Coalbrookdale / Ironbridge Gorge, Shropshire",
+ "architect": "Thomas Farnolls Pritchard (design); Abraham Darby III (ironmaster and builder); joints detailed by Thomas Gregory",
+ "year": 1779,
+ "facts": [
+  {
+   "claim": "Problem: the Severn Gorge carried busy river (barge/trow) traffic and has steep sides, so the bridge should ideally be a single span, high enough for tall vessels to pass underneath",
+   "source": "https://en.wikipedia.org/wiki/The_Iron_Bridge"
+  },
+  {
+   "claim": "Central piers were avoided because they hindered navigation and caused instability by attracting water scouring",
+   "source": "https://historicengland.org.uk/listing/the-list/list-entry/1015325"
+  },
+  {
+   "claim": "Single span of 100 ft 6 in (30.63 m); English Heritage gives a single span of 30 metres with five main semicircular ribs",
+   "value": 30.63,
+   "source": "https://www.english-heritage.org.uk/visit/places/iron-bridge/history"
+  },
+  {
+   "claim": "Spoken as 'about thirty metres' (rounded from 30.6 m)",
+   "value": 30,
+   "derived": true,
+   "source": "derived from the 30.63 m span (Wikipedia / English Heritage)"
+  },
+  {
+   "claim": "First major bridge in the world made of cast iron; ribs raised in summer 1779, first spanned the river on 2 July 1779, opened to traffic 1 January 1781",
+   "value": 1779,
+   "source": "https://en.wikipedia.org/wiki/The_Iron_Bridge"
+  },
+  {
+   "claim": "Built by ironmaster Abraham Darby III of Coalbrookdale after designer Thomas Farnolls Pritchard died in 1777",
+   "source": "https://www.lindahall.org/abraham-darby-iii/"
+  },
+  {
+   "claim": "Joints copied woodworking: mortise and tenon, blind dovetails, wedges; detailed by Coalbrookdale patternmaker Thomas Gregory. Iron wedges make the joints solid where one member passes through another; bolts were used only at a few places such as the half-rib junction at the crown",
+   "source": "https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/iron-bridge"
+  },
+  {
+   "claim": "Grace's Guide: more than 800 castings of 12 basic types (other sources count about 1,700 components when small parts are included)",
+   "value": 800,
+   "source": "https://www.gracesguide.co.uk/Iron_Bridge"
+  },
+  {
+   "claim": "Total iron used: 378 tons (378 long tons 10 cwt, about 384 tonnes); Grace's Guide gives 379 tons",
+   "value": 378,
+   "source": "https://www.english-heritage.org.uk/visit/places/iron-bridge/history"
+  },
+  {
+   "claim": "Each of the five ribs was cast as two halves; the heaviest castings weigh about 5.5 tons",
+   "source": "https://en.wikipedia.org/wiki/The_Iron_Bridge"
+  },
+  {
+   "claim": "Erection: a 1779 watercolour by Elias Martin shows a wooden scaffold of poles in the river used to raise the half-ribs; Darby's accounts list scaffold poles, timber and rope. PBS: the main parts were put together in about three months without obstructing boats on the river",
+   "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/iron.html"
+  },
+  {
+   "claim": "Ground movement: the sides of the gorge moved toward the river, pushing the abutments inward; repairs began within a few years (1780s-90s) and the trustees considered an underwater strut as early as 1801",
+   "source": "https://www.designingbuildings.co.uk/wiki/Repairing_the_Iron_Bridge"
+  },
+  {
+   "claim": "In 1973 a reinforced concrete strut was built across the bed of the river to brace the two abutments apart (foundation repairs 1972-75)",
+   "value": 1973,
+   "source": "https://www.english-heritage.org.uk/visit/places/iron-bridge/history"
+  },
+  {
+   "claim": "Great flood of February 1795: the Iron Bridge was the only bridge on the River Severn to survive undamaged; other Severn bridges were destroyed",
+   "value": 1795,
+   "source": "https://www.shropshirestar.com/news/nostalgia/2020/03/04/iron-bridge-braved-the-storm-of-great-1795-flood/"
+  },
+  {
+   "claim": "English Heritage conservation 2017-2018/19 (about 3.6 million pounds) repaired cracks caused by original stresses and ground movement",
+   "source": "https://www.english-heritage.org.uk/about-us/search-news/the-iron-bridge-saved"
+  }
+ ]
+}

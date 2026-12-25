@@ -1,0 +1,93 @@
+{
+ "slug": "qinghai-tibet-railway",
+ "title": "How the Qinghai Tibet Railway was engineered",
+ "sentences": [
+  {
+   "text": "You have to lay a railway over five hundred and fifty kilometres of frozen ground, four thousand metres up.",
+   "visual": "fast low dolly along a train racing over the frozen plateau, snowy peaks, label 550 KM FROZEN"
+  },
+  {
+   "text": "So you start simple: pile up a dirt embankment and lay the tracks on top.",
+   "visual": "dirt embankment grows, rails and sleepers pop on"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the track, sun blazing"
+  },
+  {
+   "text": "Every summer, the top layer of frozen ground thaws into mush, and your tracks sink and buckle.",
+   "visual": "cutaway: ice layer turns to brown mush, embankment sags, rails buckle"
+  },
+  {
+   "text": "Worse, the fresh embankment soaks up sun, so the thaw creeps deeper.",
+   "visual": "heat glow on the slope, thaw line pushes down"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "snap reset, ground refreezes blue"
+  },
+  {
+   "text": "You stop fighting the thaw, and start keeping the ground frozen all year.",
+   "visual": "frozen blue ground under a fresh embankment, snowflakes"
+  },
+  {
+   "text": "Easy fix: rows of sealed steel pipes, about seven and a half metres long, filled with ammonia.",
+   "visual": "rows of thermosyphons rise out of the ground along both shoulders"
+  },
+  {
+   "text": "In winter, the ammonia boils underground, rises, and dumps that heat into the freezing air.",
+   "visual": "x-ray pipe: bubbles rise, fins glow, heat leaves the top, ground turns bluer"
+  },
+  {
+   "text": "In summer it simply switches off, so the cold stays locked in the ground.",
+   "visual": "summer sun, pipe goes still, OFF label, blue ground stays"
+  },
+  {
+   "text": "But on about sixty percent of the frozen stretch, you build the embankment from crushed rock, so cold winter air sinks through the gaps.",
+   "visual": "rocks rain into the embankment, blue air arrows sink between them"
+  },
+  {
+   "text": "Elsewhere, you run ventilation ducts through the embankment, and prop sunshades over the slopes.",
+   "visual": "ducts slide through embankment with air puffs, sunshade panels flip up"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly along the line toward a long viaduct"
+  },
+  {
+   "text": "Where the ground is worst, you skip the embankment and build bridges, one almost twelve kilometres long.",
+   "visual": "viaduct piers march into distance, train crossing, label 11.7 KM"
+  },
+  {
+   "text": "Then you leave thirty three wildlife passages, so Tibetan antelope can still migrate across.",
+   "visual": "antelope herd runs under the bridge, label 33 PASSAGES"
+  },
+  {
+   "text": "Gus tries one too, and the whole herd makes him wait his turn.",
+   "visual": "Gus walks toward the underpass, antelope stream past, bubble 'After you...'"
+  },
+  {
+   "text": "Trouble is, your passengers can barely breathe up here, so you pump extra oxygen into every carriage.",
+   "visual": "x-ray carriage: passengers seated, blue oxygen puffs from vents"
+  },
+  {
+   "text": "You bore the Fenghuoshan tunnel through frozen rock, four thousand nine hundred and five metres up.",
+   "say": "You bore the Fung-hwaw-shahn tunnel through frozen rock, four thousand nine hundred and five metres up.",
+   "visual": "train dives into a tunnel portal in a frosty mountain, label 4,905 M"
+  },
+  {
+   "text": "For the grand finale, you crest Tanggula Pass, five thousand and seventy two metres, the line's highest point.",
+   "say": "For the grand finale, you crest Tahng-goo-lah Pass, five thousand and seventy two metres, the line's highest point.",
+   "visual": "train climbs to the pass, summit marker, label 5,072 M"
+  },
+  {
+   "text": "And that, my friend, is how you design the Qinghai Tibet Railway on the Tibetan Plateau.",
+   "say": "And that, my friend, is how you design the Ching-high Tibet Railway on the Tibetan Plateau.",
+   "visual": "golden hour hero shot along the line with thermosyphon rows, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus rides the train roof"
+  }
+ ]
+}
