@@ -1,0 +1,114 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.95,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your job
+Dialogue: 0,0:00:00.98,0:00:01.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stop a mountain
+Dialogue: 0,0:00:01.64,0:00:02.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}River from drowning
+Dialogue: 0,0:00:02.54,0:00:03.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The farms in
+Dialogue: 0,0:00:03.28,0:00:04.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Summer and starving
+Dialogue: 0,0:00:04.30,0:00:05.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Them in winter
+Dialogue: 0,0:00:05.24,0:00:06.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's 256 BC
+Dialogue: 0,0:00:06.86,0:00:07.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:07.42,0:00:08.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:08.16,0:00:08.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A big wall
+Dialogue: 0,0:00:08.80,0:00:09.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Straight across the
+Dialogue: 0,0:00:09.66,0:00:10.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}River
+Dialogue: 0,0:00:10.20,0:00:11.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:11.02,0:00:11.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}This river is
+Dialogue: 0,0:00:11.70,0:00:12.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Full of gravel
+Dialogue: 0,0:00:12.68,0:00:13.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So your lake
+Dialogue: 0,0:00:13.26,0:00:14.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fills with rubble
+Dialogue: 0,0:00:14.10,0:00:14.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the flood
+Dialogue: 0,0:00:14.80,0:00:15.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pours over the
+Dialogue: 0,0:00:15.44,0:00:15.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top
+Dialogue: 0,0:00:15.82,0:00:16.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:16.64,0:00:17.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You don't block
+Dialogue: 0,0:00:17.14,0:00:17.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The river
+Dialogue: 0,0:00:17.92,0:00:18.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You split it
+Dialogue: 0,0:00:18.42,0:00:19.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a levee
+Dialogue: 0,0:00:19.06,0:00:19.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shaped like a
+Dialogue: 0,0:00:19.60,0:00:20.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fish's mouth
+Dialogue: 0,0:00:20.42,0:00:21.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Its curve sends
+Dialogue: 0,0:00:21.10,0:00:22.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}60 % inner
+Dialogue: 0,0:00:22.12,0:00:22.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}When the river
+Dialogue: 0,0:00:22.62,0:00:23.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Runs low
+Dialogue: 0,0:00:23.60,0:00:24.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But only 40
+Dialogue: 0,0:00:24.42,0:00:25.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}% in floods
+Dialogue: 0,0:00:25.62,0:00:26.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:26.46,0:00:27.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A big flood
+Dialogue: 0,0:00:27.06,0:00:27.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still dumps too
+Dialogue: 0,0:00:27.86,0:00:28.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Much water into
+Dialogue: 0,0:00:28.58,0:00:29.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The inner channel
+Dialogue: 0,0:00:29.24,0:00:29.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you add
+Dialogue: 0,0:00:29.86,0:00:30.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Flying Sand
+Dialogue: 0,0:00:30.72,0:00:31.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Weir
+Dialogue: 0,0:00:31.36,0:00:32.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A 200 meter
+Dialogue: 0,0:00:32.12,0:00:32.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gap that spills
+Dialogue: 0,0:00:32.94,0:00:33.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The extra back
+Dialogue: 0,0:00:33.80,0:00:34.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Outside
+Dialogue: 0,0:00:34.42,0:00:35.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The swirling current
+Dialogue: 0,0:00:35.28,0:00:36.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Flings the gravel
+Dialogue: 0,0:00:36.12,0:00:36.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Over it too
+Dialogue: 0,0:00:36.90,0:00:37.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But a mountain
+Dialogue: 0,0:00:37.40,0:00:38.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stands between the
+Dialogue: 0,0:00:38.30,0:00:39.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inner channel and
+Dialogue: 0,0:00:39.06,0:00:39.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The plain
+Dialogue: 0,0:00:39.62,0:00:40.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With no explosives
+Dialogue: 0,0:00:40.92,0:00:41.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You heat the
+Dialogue: 0,0:00:41.40,0:00:42.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rock with fire
+Dialogue: 0,0:00:42.50,0:00:43.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then douse it
+Dialogue: 0,0:00:43.16,0:00:43.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With cold water
+Dialogue: 0,0:00:43.98,0:00:45.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Until it cracks
+Dialogue: 0,0:00:45.00,0:00:45.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Keep going
+Dialogue: 0,0:00:45.48,0:00:45.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And you get
+Dialogue: 0,0:00:45.92,0:00:47.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Bottle-Neck Channel
+Dialogue: 0,0:00:47.30,0:00:48.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 20 meters
+Dialogue: 0,0:00:48.20,0:00:48.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wide
+Dialogue: 0,0:00:48.90,0:00:49.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Which chokes off
+Dialogue: 0,0:00:49.60,0:00:50.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Extra floodwater
+Dialogue: 0,0:00:50.72,0:00:51.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:51.20,0:00:51.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:51.76,0:00:52.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The levees are
+Dialogue: 0,0:00:52.28,0:00:53.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Built from bamboo
+Dialogue: 0,0:00:53.04,0:00:54.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Baskets stuffed with
+Dialogue: 0,0:00:54.02,0:00:55.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}River stones
+Dialogue: 0,0:00:55.00,0:00:55.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Called zhulong
+Dialogue: 0,0:00:55.88,0:00:56.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They're cheap
+Dialogue: 0,0:00:56.34,0:00:56.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And when one
+Dialogue: 0,0:00:56.84,0:00:57.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wears out
+Dialogue: 0,0:00:57.68,0:00:58.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You weave a
+Dialogue: 0,0:00:58.06,0:00:58.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}New one
+Dialogue: 0,0:00:58.36,0:00:59.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:00:59.08,0:00:59.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Perches on a
+Dialogue: 0,0:00:59.76,0:01:00.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Basket
+Dialogue: 0,0:01:00.12,0:01:01.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And gets rolled
+Dialogue: 0,0:01:01.20,0:01:01.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Straight into the
+Dialogue: 0,0:01:01.96,0:01:02.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}River
+Dialogue: 0,0:01:02.38,0:01:02.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:02.76,0:01:03.67,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:03.74,0:01:04.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every winter crews
+Dialogue: 0,0:01:04.54,0:01:05.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Dredge the riverbed
+Dialogue: 0,0:01:05.46,0:01:06.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Deep and keep
+Dialogue: 0,0:01:06.22,0:01:07.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The weir low
+Dialogue: 0,0:01:07.16,0:01:07.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Li Bing's system
+Dialogue: 0,0:01:07.76,0:01:08.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is over 2,000
+Dialogue: 0,0:01:08.88,0:01:09.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Years old
+Dialogue: 0,0:01:09.44,0:01:10.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And still waters
+Dialogue: 0,0:01:10.56,0:01:13.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 670,000 hectares
+Dialogue: 0,0:01:13.14,0:01:13.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:13.46,0:01:14.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:14.12,0:01:14.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.72,0:01:16.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Dujiangyan
+Dialogue: 0,0:01:16.00,0:01:16.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Sichuan
+Dialogue: 0,0:01:16.84,0:01:16.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:16.94,0:01:17.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.68,0:01:18.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

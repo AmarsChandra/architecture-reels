@@ -1,0 +1,95 @@
+{
+ "slug": "shibam",
+ "title": "How Shibam's mud towers were designed",
+ "sentences": [
+  {
+   "text": "You need high-rises in the desert, but all you've got is mud, straw, and sunshine.",
+   "visual": "fast low fly over a desert valley, bricks drying in rows, workers shaping mud, palm trees"
+  },
+  {
+   "text": "So you stack sun-dried mud bricks into one tall, straight tower.",
+   "visual": "straight tower stacks up brick course by brick course"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the bottom of the tower, cracks appear"
+  },
+  {
+   "text": "Every brick up top presses on the bricks below, until the bottom ones crumble.",
+   "visual": "red load arrows push down, base bricks crumble, dust bursts"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on the base"
+  },
+  {
+   "text": "You make the walls thick at the base and thin at the top, so the tower gets lighter as it climbs.",
+   "visual": "x-ray section: walls taper, labels THICK / THIN"
+  },
+  {
+   "text": "Trouble is, your city sits beside a dry riverbed that turns into a flood when it rains.",
+   "visual": "dry wadi fills with brown water rushing toward the tower"
+  },
+  {
+   "text": "So every tower stands on hard stone foundations, on raised ground above the valley.",
+   "visual": "stone plinth rises out of the ground, city lifts onto a spur, flood rushes past"
+  },
+  {
+   "text": "But mud still melts in the rain.",
+   "visual": "rain streaks, mud streaks run down the walls"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "camera tilts up to the top floors"
+  },
+  {
+   "text": "The upper floors and roofs get a coat of white lime plaster that sheds the water.",
+   "visual": "white plaster creeps down over the upper floors, rain beads off"
+  },
+  {
+   "text": "And the lower walls get fresh mud, again and again, forever.",
+   "visual": "workers on ropes slap mud on the lower walls, fresh patches darken"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly up over the valley, raiders on camels on the horizon"
+  },
+  {
+   "text": "Raiders roam the desert, so you pack about five hundred towers shoulder to shoulder, inside one fortified wall.",
+   "visual": "towers pop up packed tight, city wall with bastions rises around them, counter 500"
+  },
+  {
+   "text": "Ground floors get almost no windows, just grain and goats, with families high above.",
+   "visual": "x-ray of a tower: goats and grain sacks at bottom, family upstairs"
+  },
+  {
+   "text": "Neighbours even link towers with little bridges, so you never touch the street.",
+   "visual": "plank bridges slide out between towers, people walk across"
+  },
+  {
+   "text": "Gus the pigeon lands on a freshly plastered roof, and stamps footprints across all of it.",
+   "visual": "Gus hops across white roof leaving a trail of grey footprints, plasterer with angry bubble"
+  },
+  {
+   "text": "For the grand finale, a huge flood in fifteen thirty two wrecks the old town, and builders put it back, tower by tower.",
+   "visual": "flood wave hits, towers drop, then rebuild one by one, label 1532"
+  },
+  {
+   "text": "Those towers rise seven or eight storeys, some over thirty metres, and most are about five hundred years old.",
+   "visual": "height bar 30 m beside the tallest tower, label 500 YEARS"
+  },
+  {
+   "text": "In nineteen eighty two, the walled city became a UNESCO World Heritage Site.",
+   "visual": "aerial over the city wall, label UNESCO 1982"
+  },
+  {
+   "text": "And that, my friend, is how you design Shibam in Yemen.",
+   "say": "And that, my friend, is how you design shih-baam in Yemen.",
+   "visual": "golden-hour hero shot over the packed towers, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the tallest roof, Next? bubble"
+  }
+ ]
+}

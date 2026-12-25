@@ -1,0 +1,85 @@
+{
+ "building": "Old Walled City of Shibam",
+ "city": "Shibam, Wadi Hadhramaut, Yemen",
+ "architect": "Vernacular (traditional Hadhrami mud-brick builders)",
+ "year": 1532,
+ "facts": [
+  {
+   "claim": "Shibam is a walled city of mud-brick tower houses in Wadi Hadhramaut; UNESCO describes dwellings up to seven storeys high",
+   "value": 7,
+   "source": "https://whc.unesco.org/en/list/192"
+  },
+  {
+   "claim": "About 500 of the houses are tower blocks rising 5 to 11 storeys, each floor with one or two rooms; some are over 30 m (98 ft) high",
+   "value": 500,
+   "source": "https://en.wikipedia.org/wiki/Shibam"
+  },
+  {
+   "claim": "Spoken: 'seven or eight storeys' - within the UNESCO (up to seven) and Wikipedia (5-11) ranges; tallest tower reported at eight storeys and 30 m",
+   "value": 8,
+   "derived": true,
+   "source": "https://en.wikipedia.org/wiki/Shibam ; https://whc.unesco.org/en/list/192"
+  },
+  {
+   "claim": "Spoken: 'some over thirty metres' (30 m)",
+   "value": 30,
+   "source": "https://en.wikipedia.org/wiki/Shibam"
+  },
+  {
+   "claim": "Bricks were made from local soil, hay/straw and water, shaped and dried in the sun for days",
+   "source": "https://www.nationalgeographic.com/travel/article/shibam-mud-skyscraper-yemen"
+  },
+  {
+   "claim": "Problem: load on the base of a tall earth tower. Solution: walls are thick at the base and taper toward the top, lightening the upper sections and reducing the load on the base (sources give roughly 1-1.2 m at the base to 0.3-0.4 m at the top; not spoken)",
+   "source": "https://www.archdaily.com/771154/the-manhattan-of-the-desert-shibam-yemens-ancient-skyscraper-city"
+  },
+  {
+   "claim": "Problem: floods in the wadi. Solution: the city is perched on a rocky spur above the flood wadi, and the houses use stone in their foundations against flood damage",
+   "source": "https://fr.unesco.org/silkroad/node/573"
+  },
+  {
+   "claim": "In Wadi Hadramout the desert stone is so hard that its traditional use is largely confined to foundations; mud brick is used above",
+   "source": "https://built-heritage.springeropen.com/articles/10.1186/s43238-021-00044-8"
+  },
+  {
+   "claim": "Problem: rain erodes earth walls. Solution: lime plaster (fired in kilns) protects earth towers in heavy rain; walls plastered with brown earth below and light lime on the upper storeys and terraces",
+   "source": "https://whc.unesco.org/en/list/192"
+  },
+  {
+   "claim": "Roof terraces waterproofed with ramad, a plaster of lime, wood ash and sand",
+   "source": "https://eartharchitecture.org/?cat=47"
+  },
+  {
+   "claim": "Maintenance: fresh layers of mud are applied to the walls regularly to replace sections eroded by wind and rain",
+   "source": "https://www.nationalgeographic.com/travel/article/shibam-mud-skyscraper-yemen"
+  },
+  {
+   "claim": "Problem: raids. Solution: dense layout of contiguous tower houses inside a fortified outer wall, a response to the need for refuge and protection (Bedouin attacks)",
+   "source": "https://whc.unesco.org/en/list/192"
+  },
+  {
+   "claim": "Ground floors have almost no windows and were used for livestock and grain; families lived on the floors above",
+   "source": "https://www.nationalgeographic.com/travel/article/shibam-mud-skyscraper-yemen"
+  },
+  {
+   "claim": "Bridges and doors between neighbouring towers gave a way of escape / movement without going down to the street",
+   "source": "https://www.nationalgeographic.com/travel/article/shibam-mud-skyscraper-yemen"
+  },
+  {
+   "claim": "The present city superseded an earlier settlement that was partly destroyed by a massive flood in 1532-3; most houses date from the 16th century (earlier flood also in 1298)",
+   "value": 1532,
+   "source": "https://whc.unesco.org/en/list/192"
+  },
+  {
+   "claim": "Spoken: towers 'about five hundred years old' - derived from the 16th-century rebuilding after the 1532-3 flood (2026 - 1533 = 493, rounded to 500)",
+   "value": 500,
+   "derived": true,
+   "source": "derived from https://whc.unesco.org/en/list/192"
+  },
+  {
+   "claim": "Old Walled City of Shibam inscribed on the UNESCO World Heritage List in 1982",
+   "value": 1982,
+   "source": "https://whc.unesco.org/en/list/192"
+  }
+ ]
+}

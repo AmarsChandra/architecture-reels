@@ -1,0 +1,93 @@
+{
+ "slug": "dujiangyan",
+ "title": "How Dujiangyan was designed",
+ "sentences": [
+  {
+   "text": "Your job: stop a mountain river from drowning the farms in summer and starving them in winter.",
+   "visual": "fast low chase down a roaring braided river out of the mountains, flooded fields and farmers"
+  },
+  {
+   "text": "It's two hundred fifty six BC, so you start simple: a big wall straight across the river.",
+   "visual": "stone dam rises across the river, label 256 BC"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the dam, gravel piling up behind it"
+  },
+  {
+   "text": "This river is full of gravel, so your lake fills with rubble and the flood pours over the top.",
+   "visual": "reservoir fills with gravel, water overtops the dam, warning"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "dam sinks away, river flows free again"
+  },
+  {
+   "text": "You don't block the river, you split it with a levee shaped like a fish's mouth.",
+   "visual": "Fish Mouth levee grows from the water, river splits into inner and outer channels"
+  },
+  {
+   "text": "Its curve sends sixty percent inner when the river runs low, but only forty percent in floods.",
+   "visual": "split arrows; water level low then high, labels 60% / 40%"
+  },
+  {
+   "text": "Trouble is, a big flood still dumps too much water into the inner channel.",
+   "visual": "inner channel swells, warning"
+  },
+  {
+   "text": "So you add the Flying Sand Weir, a two hundred meter gap that spills the extra back outside.",
+   "visual": "low weir appears, water spills sideways over it, label 200 m"
+  },
+  {
+   "text": "The swirling current flings the gravel over it too.",
+   "visual": "rocks tumble over the weir into the outer river"
+  },
+  {
+   "text": "But a mountain stands between the inner channel and the plain.",
+   "visual": "camera rises to a rocky ridge blocking the channel"
+  },
+  {
+   "text": "With no explosives, you heat the rock with fire, then douse it with cold water until it cracks.",
+   "visual": "fires on the rock, water splash, cracks, chunks fall"
+  },
+  {
+   "text": "Keep going, and you get the Bottle-Neck Channel, about twenty meters wide, which chokes off extra floodwater.",
+   "visual": "narrow cut through the ridge, water rushes through, label 20 m"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly low over the levee"
+  },
+  {
+   "text": "The levees are built from bamboo baskets stuffed with river stones, called zhulong.",
+   "say": "The levees are built from bamboo baskets stuffed with river stones, called joo-loong.",
+   "visual": "workers weave long baskets, roll them into place, stones pour in"
+  },
+  {
+   "text": "They're cheap, and when one wears out, you weave a new one.",
+   "visual": "worn basket swapped for a fresh one"
+  },
+  {
+   "text": "Gus the pigeon perches on a basket, and gets rolled straight into the river.",
+   "visual": "Gus lands on a rolling basket, tumbles into the water, splash"
+  },
+  {
+   "text": "For the grand finale, every winter crews dredge the riverbed deep and keep the weir low.",
+   "visual": "river drained, crews dig gravel into carts"
+  },
+  {
+   "text": "Li Bing's system is over two thousand years old, and still waters about six hundred seventy thousand hectares.",
+   "say": "Lee Bing's system is over two thousand years old, and still waters about six hundred seventy thousand hectares.",
+   "visual": "water flows out into a patchwork of green fields to the horizon"
+  },
+  {
+   "text": "And that, my friend, is how you design Dujiangyan in Sichuan.",
+   "say": "And that, my friend, is how you design Doo-jyahng-yen in Sich-wahn.",
+   "visual": "golden hour hero shot over the fish mouth split, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on top of a basket at the fish mouth, camera rises"
+  }
+ ]
+}

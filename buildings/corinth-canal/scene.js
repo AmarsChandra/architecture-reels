@@ -146,8 +146,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const LX = -40;
   const slide = [];
   for (let k = 0; k < 60; k++) {
-    const big = k < 40, y0 = big ? 12 + r() * 58 : 40 + r() * 30, x0 = LX - 18 + r() * 36;
-    const m = bigRock(kit, scene, big ? 1.6 + r() * 2.6 : 0.6 + r() * 0.6, [0xc8aa78, 0xd6bd8a, 0xbfa06c][k % 3]);
+    const big = k < 40, y0 = big ? 12 + r() * 58 : 30 + r() * 40, x0 = LX - 18 + r() * 36;
+    const m = bigRock(kit, scene, big ? 1.6 + r() * 2.6 : 0.9 + r() * 0.9, [0xc8aa78, 0xd6bd8a, 0xbfa06c][k % 3]);
     const z0 = HB + (y0 - BED) / SLOPE + 0.6;
     slide.push({ m, p0: V3(x0, y0, z0), p1: V3(LX - 16 + r() * 32, -2 + r() * 5 * (big ? 1 : 0.4), -8 + r() * 18), t: big ? T0(14) + 0.5 + r() * 2.2 : T0(13) + 0.1 + r() * 1.2, rot: r() * 6 });
     m.position.copy(slide[k].p0); m.visible = false;
@@ -338,7 +338,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     showPop(h11, t, t11, T0(12) + 1.8); showPop(h1893, t, t1893, T0(13));
 
     // bridges exist from the modern era (S13+)
-    hi.visible = t >= T0(13);
+    hi.visible = t >= T0(13); subs.forEach(o => (o.g.visible = t >= T0(13)));
     hiCars.forEach(o => { if (o.c) { const dz = ((o.k * 17 + t * 14 * (o.k % 2 ? 1 : -1)) % 96 + 96) % 96 - 48; o.c.position.z = dz; } else o.train.position.z = ((t * 18) % 160) - 110; });
 
     // S13-S14 landslide
@@ -431,20 +431,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S8 chase the digging front
   dir.follow(T0(8), (t, u) => {
     const f = clamp((t - digT0) / (digDur * 0.95)) * (2 * XC + 20) - XC - 10;
-    return { pos: [f - 50, 92 - 8 * u, -62], look: [f + 10, 10, 0] };
+    const cx = f - 62, cz = -16; return { pos: [cx, Math.max(ridge(cx, 0), ridge(f, 0), 0) + 52 - 8 * u, cz], look: [f + 6, Math.max(ridge(f, 0), 0) * 0.45, 0] };
   });
   // S9-S10 the wall, down in the cut
-  dir.add({ t0: T0(9), from: { pos: [WX - 95, 6, -4], look: [WX + 5, 35, 13] }, to: { pos: [WX - 40, 16, -1], look: [WX + 5, 38, 14] }, ease: ease.linear, push: 0, drift: 0.06 });
+  dir.add({ t0: T0(9), from: { pos: [WX - 125, 5, -4], look: [WX + 5, 35, 13] }, to: { pos: [WX - 40, 16, -1], look: [WX + 5, 38, 14] }, ease: ease.linear, push: 0, drift: 0.06 });
   // S11 skim the water toward the dims
   dir.add({ t0: T0(11), from: { pos: [DXd - 130, 3.5, -8], look: [DXd - 40, 6, 4] }, to: { pos: [DXd - 24, 2.4, -6], look: [DXd + 4, -1, 1] }, ease: ease.linear, push: 0, drift: 0.12 });
   // S12 alongside the first steamer
   dir.follow(T0(12), (t, u) => { const sx = -150 + 10 * (t - T0(12)); return { pos: [sx + 30 - 24 * u, 4.5 + 1.5 * u, -11.6], look: [sx + 2 - 8 * u, 3 + 3 * u, 0] }; });
   // S13-S14 the landslide
-  dir.add({ t0: T0(13), from: { pos: [LX - 20, 6, -8], look: [LX, 40, 24] }, to: { pos: [LX - 85, 10, -6], look: [LX - 4, 10, 6] }, ease: ease.linear, push: 0, drift: 0.12 });
+  dir.add({ t0: T0(13), from: { pos: [LX - 75, 3, -7], look: [LX - 10, 40, 22] }, to: { pos: [LX - 28, 12, -5], look: [LX, 46, 24] }, ease: ease.linear, push: 0, drift: 0.1 });
+  dir.add({ t0: T0(14), from: { pos: [LX - 24, 7, -8], look: [LX, 30, 20] }, to: { pos: [LX - 88, 10, -6], look: [LX - 4, 6, 6] }, ease: ease.linear, push: 0, drift: 0.12 });
   // S15 rope crews on the south wall
   dir.add({ t0: T0(15), from: { pos: [RX + 34, 7, 6], look: [RX + 6, 28, -18] }, to: { pos: [RX + 4, 13, 5], look: [RX - 10, 34, -20] }, ease: ease.linear, push: 0, drift: 0.1 });
   // S16-S17 the submersible bridge sinks, the yacht sails over
-  dir.add({ t0: T0(16), orbit: { center: [BX, 0, 0], radius: 48, radius2: 22, height: 22, height2: 5, a0: 1.9, a1: 0.35, lookY: -1 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(16), orbit: { center: [BX, 0, 0], radius: 40, radius2: 17, height: 20, height2: 4.5, a0: 0.6, a1: 2.6, lookY: -1 }, push: 0, drift: 0 });
   // S18 Gus gag
   dir.add({ t0: T0(18), orbit: { center: [BX, 0, 2], radius: 11, radius2: 7, height: 6, height2: 2.4, a0: 2.2, a1: 0.9, lookY: 1.4 }, push: 0 });
   // S19 tug + cruise ship between the walls
@@ -453,7 +454,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(20), from: { pos: [BX + 90, 110, 30], look: [BX - 200, 20, 0] }, to: { pos: [BX + 16, 7, 11], look: [BX + 2, 3, 1] }, ease: ease.inOut, push: 0, drift: 0.3 });
 
   // checks: close shots must not be blocked by the terrain
-  [[[WX - 95, 6, -4], [WX + 5, 35, 13]], [[LX - 20, 6, -8], [LX, 40, 24]], [[RX + 34, 7, 6], [RX + 6, 28, -18]], [[BX + 7.5, 5, 21], [BX, -1, 0]], [[BX + 16, 7, 11], [BX + 2, 3, 1]]]
+  [[[WX - 125, 5, -4], [WX + 5, 35, 13]], [[LX - 75, 3, -7], [LX - 10, 40, 22]], [[RX + 34, 7, 6], [RX + 6, 28, -18]], [[BX + 8.8, 4.5, -14.6], [BX, -1, 0]], [[BX + 16, 7, 11], [BX + 2, 3, 1]]]
     .forEach(([a, b], n) => { if (!clear(a, b)) console.error('corinth: blocked shot check', n); });
 
   // band keeper + HUD labels: runs after the camera is placed

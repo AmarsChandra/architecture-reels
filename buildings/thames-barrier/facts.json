@@ -1,0 +1,100 @@
+{
+ "building": "Thames Barrier",
+ "city": "London",
+ "architect": "Rendel, Palmer and Tritton (engineers); Greater London Council",
+ "year": 1982,
+ "facts": [
+  {
+   "claim": "The Thames is tidal through London; storm surges from the North Sea can travel up the Thames estuary towards the city",
+   "source": "https://www.gov.uk/guidance/the-thames-barrier"
+  },
+  {
+   "claim": "The North Sea flood of 1953 (a tidal surge) flooded the Thames estuary and led to the Waverley Committee and ultimately the barrier",
+   "source": "https://en.wikipedia.org/wiki/Thames_Barrier",
+   "value": 1953
+  },
+  {
+   "claim": "The barrier spans 520 metres across the Thames near Woolwich",
+   "source": "https://www.gov.uk/guidance/the-thames-barrier",
+   "value": 520
+  },
+  {
+   "claim": "It has 10 steel gates",
+   "source": "https://www.gov.uk/guidance/the-thames-barrier",
+   "value": 10
+  },
+  {
+   "claim": "The lifting machinery sits on nine concrete piers",
+   "source": "https://www.theregister.com/2015/07/14/geeks_guide_thames_barrier/?page=5",
+   "value": 9
+  },
+  {
+   "claim": "Six of the gates are rising sector gates that lie flat in curved concrete sills on the riverbed when open, so ships pass over them; the other four are radial gates near the banks",
+   "source": "https://en.wikipedia.org/wiki/Thames_Barrier"
+  },
+  {
+   "claim": "To close, the gates are rotated up 90 degrees into the defence position",
+   "source": "https://www.gov.uk/government/news/thames-barrier-annual-closure-sunday-27-september",
+   "value": 90
+  },
+  {
+   "claim": "The four main gates are each 61 m wide and about 20 m (20.1 m) high, as tall as a five-storey building",
+   "source": "https://en.wikipedia.org/wiki/Thames_Barrier",
+   "value": 20
+  },
+  {
+   "claim": "Four of the gates are the main (largest) rising sector gates spanning the central navigation openings",
+   "source": "https://en.wikipedia.org/wiki/Thames_Barrier",
+   "value": 4
+  },
+  {
+   "claim": "Each main gate weighs 3,300 tonnes (gov.uk) or 3,700 tonnes (Wikipedia, ICE); sources differ",
+   "source": "https://www.gov.uk/guidance/the-thames-barrier ; https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/thames-barrier"
+  },
+  {
+   "claim": "Spoken as 'over three thousand tonnes': rounded down from the lowest published figure of 3,300 t",
+   "source": "derived from the 3,300 t (gov.uk) / 3,700 t (Wikipedia, ICE) gate weights",
+   "value": 3000,
+   "derived": true
+  },
+  {
+   "claim": "A connecting link between a rocking beam and the gate arm transfers the hydraulic movement that rotates each gate; the machinery is housed on the piers",
+   "source": "https://www.waterpowermagazine.com/analysis/turning-back-the-tide-4158514/"
+  },
+  {
+   "claim": "The pier roofs that shelter the machinery are timber structures clad in stainless steel plates, shaped like billowing sails",
+   "source": "https://evolution.skf.com/dry-downtown/ ; https://www.theregister.com/2015/07/14/geeks_guide_thames_barrier/?page=5"
+  },
+  {
+   "claim": "For maintenance, a gate is rotated a further 90 degrees beyond the defence position, to 180 degrees, lifting it out of the water for inspection",
+   "source": "https://www.contractsfinder.service.gov.uk/Notice/Attachment/489009b5-6c4b-4486-8040-598729a82e68 ; https://en.wikipedia.org/wiki/Thames_Barrier",
+   "value": 180
+  },
+  {
+   "claim": "The barrier became operational in 1982 (official opening 8 May 1984)",
+   "source": "https://www.gov.uk/guidance/the-thames-barrier",
+   "value": 1982
+  },
+  {
+   "claim": "Closed 221 times for flood defence since 1982, as at 17 November 2025",
+   "source": "https://www.gov.uk/guidance/the-thames-barrier",
+   "value": 221
+  },
+  {
+   "claim": "Spoken as 'over two hundred times': rounded down from 221 closures",
+   "source": "derived from the 221 closures (gov.uk, Nov 2025)",
+   "value": 200,
+   "derived": true
+  },
+  {
+   "claim": "The barrier is operated once a month for maintenance and testing, with one full test closure over high tide each year",
+   "source": "https://www.gov.uk/guidance/the-thames-barrier",
+   "value": 1
+  },
+  {
+   "claim": "Winter 2013/14: closed 50 times, the most in a single season",
+   "source": "https://www.carbonbrief.org/thames-barriers-extraordinary-year-prompts-government-to-reconsider-long-term-flood-plans",
+   "value": 50
+  }
+ ]
+}

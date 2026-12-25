@@ -1,0 +1,70 @@
+{
+ "building": "Dujiangyan Irrigation System",
+ "city": "Dujiangyan, Sichuan (near Chengdu)",
+ "architect": "Li Bing (Qin governor of Shu)",
+ "year": -256,
+ "facts": [
+  {
+   "claim": "Works begun around 256 BC by Li Bing, Qin governor of Shu, at the point where the Min River leaves the mountains for the Chengdu Plain",
+   "value": 256,
+   "source": "https://whc.unesco.org/en/list/1001"
+  },
+  {
+   "claim": "Problem: the Min River flooded the Chengdu Plain in the summer melt/monsoon and ran low in winter; Li Bing chose to divert rather than dam it, keeping the river open",
+   "source": "https://en.wikipedia.org/wiki/Dujiangyan"
+  },
+  {
+   "claim": "The Min River carries heavy loads of gravel and silt from the mountains, so a blocking structure would trap sediment",
+   "source": "https://en.wikipedia.org/wiki/Dujiangyan"
+  },
+  {
+   "claim": "Fish Mouth levee (Yuzui), named for its conical head, splits the Min into an inner river (for irrigation) and an outer river (main flow)",
+   "source": "https://en.wikipedia.org/wiki/Dujiangyan"
+  },
+  {
+   "claim": "In the dry season about 60% of the flow goes to the inner river and 40% to the outer; in flood season the inner share drops to about 40% (the outer takes about 60%)",
+   "value": [60, 40],
+   "source": "https://www.sixthtone.com/news/1008097"
+  },
+  {
+   "claim": "Flying Sand Weir (Feishayan): a roughly 200 m wide opening between inner and outer rivers that spills excess water to the outer river; the swirling flow also carries sand and gravel over it",
+   "value": 200,
+   "source": "https://en.wikipedia.org/wiki/Dujiangyan"
+  },
+  {
+   "claim": "Bottle-Neck Channel (Baopingkou) cut through Mount Yulei by heating the rock with fire and dousing it with cold water so it cracked; the cut is about 20 m wide (sources vary between about 17 and 20 m) and it limits how much water can enter the inner river",
+   "value": 20,
+   "source": "https://en.wikipedia.org/wiki/Dujiangyan"
+  },
+  {
+   "claim": "Levees built from zhulong: long sausage-shaped woven bamboo baskets filled with river stones, held by wooden tripods (macha); modern concrete has since replaced the original baskets",
+   "source": "https://en.wikipedia.org/wiki/Dujiangyan"
+  },
+  {
+   "claim": "Yearly dry-season maintenance: dredge the riverbed deep and keep the weir low; gravel is dug out of the inlet each winter and spring",
+   "source": "https://rksi.adb.org/publications/applying-ancient-wisdom-to-disaster-risk-mitigation/"
+  },
+  {
+   "claim": "The system currently irrigates 668,700 hectares across 34 counties",
+   "value": 668700,
+   "source": "https://whc.unesco.org/en/list/1001"
+  },
+  {
+   "claim": "Derived rounding: 668,700 ha spoken as about 670,000 (six hundred seventy thousand) hectares",
+   "value": 670000,
+   "derived": true,
+   "source": "rounded from UNESCO figure 668,700 ha"
+  },
+  {
+   "claim": "Derived: 256 BC to 2026 AD is about 2,282 years, spoken as 'over two thousand years'",
+   "value": [2282, 2000],
+   "derived": true,
+   "source": "arithmetic from the 256 BC start date"
+  },
+  {
+   "claim": "Inscribed on the UNESCO World Heritage List in 2000 with Mount Qingcheng",
+   "value": 2000,
+   "source": "https://whc.unesco.org/en/list/1001"
+  }
+ ]
+}

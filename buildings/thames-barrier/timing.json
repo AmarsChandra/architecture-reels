@@ -1,0 +1,137 @@
+{
+ "duration": 79.731,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.045,
+   "text": "London sits on a tidal river, and your job is to stop a North Sea storm surge flooding it."
+  },
+  {
+   "i": 1,
+   "t0": 5.165,
+   "t1": 9.559,
+   "text": "In nineteen fifty three, a surge like that pushed up the estuary and flooded the riverside."
+  },
+  {
+   "i": 2,
+   "t0": 9.679,
+   "t1": 12.996,
+   "text": "So you start simple: one big concrete wall from bank to bank."
+  },
+  {
+   "i": 3,
+   "t0": 13.116,
+   "t1": 13.994,
+   "text": "Small problem."
+  },
+  {
+   "i": 4,
+   "t0": 14.114,
+   "t1": 17.696,
+   "text": "London is a working port, and a wall would trap every ship behind it."
+  },
+  {
+   "i": 5,
+   "t0": 17.816,
+   "t1": 21.3,
+   "text": "So the river must stay open, and close only when a surge is coming."
+  },
+  {
+   "i": 6,
+   "t0": 21.42,
+   "t1": 24.703,
+   "text": "Trouble is, the river here is five hundred and twenty meters wide."
+  },
+  {
+   "i": 7,
+   "t0": 24.823,
+   "t1": 29.073,
+   "text": "So you split it with nine concrete piers into ten openings, each with its own gate."
+  },
+  {
+   "i": 8,
+   "t0": 29.193,
+   "t1": 29.97,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 9,
+   "t0": 30.09,
+   "t1": 35.389,
+   "text": "The big gates are steel slices of a giant wheel, lying flat in concrete sills on the riverbed."
+  },
+  {
+   "i": 10,
+   "t0": 35.509,
+   "t1": 38.191,
+   "text": "Ships sail right over them, and never even notice."
+  },
+  {
+   "i": 11,
+   "t0": 38.311,
+   "t1": 43.037,
+   "text": "When a surge is coming, each gate rotates up ninety degrees, and suddenly it's a wall."
+  },
+  {
+   "i": 12,
+   "t0": 43.157,
+   "t1": 48.021,
+   "text": "But the four main gates are twenty meters tall, and each one weighs over three thousand tonnes."
+  },
+  {
+   "i": 13,
+   "t0": 48.141,
+   "t1": 48.85,
+   "text": "Easy fix."
+  },
+  {
+   "i": 14,
+   "t0": 48.97,
+   "t1": 53.308,
+   "text": "Every pier gets hydraulic arms that rock each gate around its pivot, like a lever."
+  },
+  {
+   "i": 15,
+   "t0": 53.428,
+   "t1": 58.187,
+   "text": "And to protect all that machinery, you roof the piers with curved shells clad in stainless steel."
+  },
+  {
+   "i": 16,
+   "t0": 58.307,
+   "t1": 59.252,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 17,
+   "t0": 59.372,
+   "t1": 63.576,
+   "text": "For maintenance, a gate keeps turning all the way over, and lifts right out of the water."
+  },
+  {
+   "i": 18,
+   "t0": 63.696,
+   "t1": 68.825,
+   "text": "Gus the pigeon hops on for the monthly test, and gets the slowest roller coaster ride in London."
+  },
+  {
+   "i": 19,
+   "t0": 68.945,
+   "t1": 73.742,
+   "text": "For the grand finale, since nineteen eighty two it has shut out the sea over two hundred times."
+  },
+  {
+   "i": 20,
+   "t0": 73.862,
+   "t1": 77.032,
+   "text": "And that, my friend, is how you design the Thames Barrier in London."
+  },
+  {
+   "i": 21,
+   "t0": 77.153,
+   "t1": 78.911,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

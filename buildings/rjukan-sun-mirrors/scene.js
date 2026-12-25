@@ -368,7 +368,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: p.toArray(), look: l.toArray() }; });
   dir.follow(T0(9), (t, u) => { const h = helis[0].group.position, l = h.clone().lerp(V3(MIR.x, MIR.y + 4, MIR.z), clamp((u - 0.45) * 1.4)); return { pos: [h.x + 26 - 6 * u, h.y + 7, h.z + 30 - 6 * u], look: [l.x, l.y - 4, l.z] }; });
   dir.add({ t0: T0(10), from: { pos: [300, 110, -10], look: [10, 100, -80] }, to: { pos: [SLOTS[1] + 9, MIR.y + 8, MIR.z + 13], look: [m1.x, m1.y + 1, m1.z] }, ease: ease.inOut, push: 0, drift: 0.15 })
-    .add({ t0: T0(12), orbit: { center: [m1.x, m1.y - 1, m1.z], radius: 13, radius2: 9, height: 6, height2: 3, a0: 0.5, a1: 2.0, lookY: 0.5 }, push: 0 })
+    .add({ t0: T0(12), orbit: { center: [m1.x, m1.y - 1, m1.z], radius: 12, radius2: 8, height: 9, height2: 3, a0: 2.8, a1: 0.4, lookY: 0.5 }, push: 0, ease: ease.linear })
     .add({ t0: T0(14), from: { pos: [64, MIR.y + 7, MIR.z + 22], look: [44, MIR.y + 2, MIR.z - 3] }, to: { pos: [34, MIR.y + 4.5, MIR.z + 12], look: [44, MIR.y + 3, MIR.z - 5] }, push: 0, drift: 0.2 })
     .add({ t0: T0(15), from: { pos: [-10, MIR.y + 8, MIR.z + 24], look: [SLOTS[1], MIR.y + 5, MIR.z] }, to: { pos: [44, MIR.y + 9, MIR.z + 20], look: [SLOTS[1], MIR.y + 5, MIR.z] }, push: 0.15, drift: 0.1 })
     .add({ t0: T0(17), from: { pos: [MIR.x - 2, MIR.y + 52, MIR.z - 18], look: [MIR.x - 4, MIR.y, MIR.z + 30] }, to: { pos: [8, 60, -45], look: [0, 0, 6] }, ease: ease.inOut, push: 0, drift: 0.1 })

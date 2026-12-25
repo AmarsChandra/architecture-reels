@@ -1,0 +1,68 @@
+{
+ "building": "Living root bridges (Jingkieng Jri)",
+ "city": "Meghalaya, India (East Khasi Hills, e.g. Nongriat near Sohra/Cherrapunji)",
+ "architect": "Khasi and Jaintia communities, grown over generations",
+ "year": null,
+ "facts": [
+  {
+   "claim": "Setting: Mawsynram, Meghalaya, is reported as the wettest place on Earth with an average annual rainfall of about 11,872 mm; nearby Sohra (Cherrapunji) averages about 11,777 mm",
+   "source": "https://en.wikipedia.com/wiki/Mawsynram ; https://www.worldatlas.com/articles/the-ten-wettest-places-in-the-world.html"
+  },
+  {
+   "claim": "Derived: 11,872 mm = 11.872 m, spoken as 'nearly twelve metres of rain a year' (12)",
+   "value": 12,
+   "source": "derived from the Mawsynram annual average above",
+   "derived": true
+  },
+  {
+   "claim": "Problem: modern wood or steel bridges rot quickly into disrepair in the humid hills of Meghalaya; heavy monsoon rain swells rivers and washes conventional bridges away",
+   "source": "https://outofedenwalk.nationalgeographic.org/articles/2019-11-bridges-memory ; https://www.undp.org/stories/conserving-living-root-bridges-meghalaya"
+  },
+  {
+   "claim": "Solution: bridges are grown from the aerial roots of the rubber fig, Ficus elastica, a hemiepiphyte that produces abundant aerial roots",
+   "source": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6706416/"
+  },
+  {
+   "claim": "Guiding: young, pliable aerial roots are placed in hollowed trunks of the areca (betel nut) palm, Areca catechu, supported by bamboo scaffolding; the trunks guide and protect the roots and give them nutrients as they decay",
+   "source": "https://india.mongabay.com/2024/11/rooted-in-tradition-nature-based-architecture-bridges-generations/ ; https://en.wikipedia.com/wiki/Living_root_bridge"
+  },
+  {
+   "claim": "When the roots reach the far bank they are allowed to take root in the soil there",
+   "source": "https://en.wikipedia.com/wiki/Living_root_bridge"
+  },
+  {
+   "claim": "Fusion: aerial roots of F. elastica anastomose and form inosculations (natural grafts), making a mechanically stable network",
+   "source": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6706416/"
+  },
+  {
+   "claim": "Walkway: stones, timber planks, leaves and soil are added in stages to fill gaps; sticks and stones are used to stabilize the growing bridge",
+   "source": "https://india.mongabay.com/2024/11/rooted-in-tradition-nature-based-architecture-bridges-generations/ ; https://en.wikipedia.com/wiki/Living_root_bridge"
+  },
+  {
+   "claim": "Time: over the course of 15 to 30 years the Khasi thread the roots across a temporary bamboo scaffold (other sources give up to 15 years, 15-25 years, or 20-25 years)",
+   "source": "https://outofedenwalk.nationalgeographic.org/articles/2019-11-bridges-memory ; https://www.undp.org/stories/conserving-living-root-bridges-meghalaya"
+  },
+  {
+   "claim": "Strength over time: the roots respond to mechanical loading with secondary growth, so the bridges strengthen themselves over time",
+   "source": "https://www.tum.de/en/news-and-events/all-news/press-releases/details/35782 ; https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6706416/"
+  },
+  {
+   "claim": "Living root bridges are reported to last centuries (500-600 years quoted) and grow stronger with age",
+   "source": "https://outofedenwalk.nationalgeographic.org/articles/2019-11-bridges-memory"
+  },
+  {
+   "claim": "Scale: around 100 known living root bridges in 72 villages of the East Khasi Hills and West Jaintia Hills (UNESCO tentative list 'Jingkieng Jri', 2022)",
+   "value": 100,
+   "source": "https://www.deccanherald.com/india/the-living-root-bridge-of-meghalaya-in-unescos-tentative-list-for-world-heritage-site-1096176.html ; https://whc.unesco.org/en/tentativelists/6606/"
+  },
+  {
+   "claim": "A TUM survey (2015-2017) geo-located about 75 living root bridges; the longest reported is about 53 m (52.7 m)",
+   "source": "https://india.mongabay.com/2024/11/rooted-in-tradition-nature-based-architecture-bridges-generations/"
+  },
+  {
+   "claim": "The 'Double Decker' root bridge of Nongriat has two decks, one above the other, and is estimated to be about 200 years old (estimates range 180-250)",
+   "value": 200,
+   "source": "https://en.wikipedia.com/wiki/Living_root_bridge ; https://www.smithsonianmag.com/travel/in-one-of-the-wettest-places-on-the-planet-indigenous-people-build-bridges-and-ladders-out-of-living-tree-roots-180988405/"
+  }
+ ]
+}

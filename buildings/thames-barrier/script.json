@@ -1,0 +1,95 @@
+{
+ "slug": "thames-barrier",
+ "title": "How the Thames Barrier was designed",
+ "sentences": [
+  {
+   "text": "London sits on a tidal river, and your job is to stop a North Sea storm surge flooding it.",
+   "visual": "low fast fly up the river past ships, a surge wave rolls in from the sea"
+  },
+  {
+   "text": "In nineteen fifty three, a surge like that pushed up the estuary and flooded the riverside.",
+   "visual": "water spills over the bank into a street of houses, label 1953"
+  },
+  {
+   "text": "So you start simple: one big concrete wall from bank to bank.",
+   "visual": "concrete wall rises across the river"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on a cargo ship heading for the wall"
+  },
+  {
+   "text": "London is a working port, and a wall would trap every ship behind it.",
+   "visual": "ships pile up behind the wall, honk bubble"
+  },
+  {
+   "text": "So the river must stay open, and close only when a surge is coming.",
+   "visual": "wall sinks away, ships flow again"
+  },
+  {
+   "text": "Trouble is, the river here is five hundred and twenty meters wide.",
+   "visual": "red dimension line across the river, label 520 m"
+  },
+  {
+   "text": "So you split it with nine concrete piers into ten openings, each with its own gate.",
+   "visual": "piers pop up one by one, label 9 piers 10 gates"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "water turns see-through"
+  },
+  {
+   "text": "The big gates are steel slices of a giant wheel, lying flat in concrete sills on the riverbed.",
+   "visual": "x-ray: curved gate lying in its sill under the water"
+  },
+  {
+   "text": "Ships sail right over them, and never even notice.",
+   "visual": "ship glides over the hidden gate"
+  },
+  {
+   "text": "When a surge is coming, each gate rotates up ninety degrees, and suddenly it's a wall.",
+   "visual": "gate rotates up out of the water, label 90 degrees"
+  },
+  {
+   "text": "But the four main gates are twenty meters tall, and each one weighs over three thousand tonnes.",
+   "visual": "person next to a main gate, labels 20 m and 3000 t"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "push in on a pier"
+  },
+  {
+   "text": "Every pier gets hydraulic arms that rock each gate around its pivot, like a lever.",
+   "visual": "arms and rams push, gate turns"
+  },
+  {
+   "text": "And to protect all that machinery, you roof the piers with curved shells clad in stainless steel.",
+   "visual": "shiny steel shells pop onto the piers"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "gate keeps turning"
+  },
+  {
+   "text": "For maintenance, a gate keeps turning all the way over, and lifts right out of the water.",
+   "visual": "gate rotates to 180 degrees, out of water, workers on it, label 180"
+  },
+  {
+   "text": "Gus the pigeon hops on for the monthly test, and gets the slowest roller coaster ride in London.",
+   "visual": "Gus rides a rotating gate, bubble Wheee"
+  },
+  {
+   "text": "For the grand finale, since nineteen eighty two it has shut out the sea over two hundred times.",
+   "visual": "all gates rise in a ripple, counter 200+"
+  },
+  {
+   "text": "And that, my friend, is how you design the Thames Barrier in London.",
+   "say": "And that, my friend, is how you design the Temz Barrier in London.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus lands on a steel shell"
+  }
+ ]
+}
