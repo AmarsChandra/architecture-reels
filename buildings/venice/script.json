@@ -1,0 +1,90 @@
+{
+ "slug": "venice",
+ "title": "How Venice was designed",
+ "sentences": [
+  {
+   "text": "You need to build a whole stone city, but your only land is soft mud in a shallow lagoon.",
+   "visual": "boats glide over a muddy lagoon, fishermen on mudflats, camera skims past reeds"
+  },
+  {
+   "text": "So you start simple, and plonk a brick house straight onto the mud.",
+   "visual": "brick house drops onto mudflat"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in, house wobbles"
+  },
+  {
+   "text": "Lagoon mud is basically pudding, so your house sinks, tilts and cracks.",
+   "visual": "house sinks and tilts into mud, crack lines, bubble 'Glub'"
+  },
+  {
+   "text": "But dig down far enough, and you hit a tough layer of packed clay the locals call caranto.",
+   "visual": "cutaway: water, soft mud, firm clay layer glows, label CARANTO"
+  },
+  {
+   "text": "So you cut whole forests of oak and larch, and hammer tree trunks through the mud until they bite into it.",
+   "visual": "log rafts arrive, pile driver hammers trunks down through cutaway"
+  },
+  {
+   "text": "You pack them tight, about nine per square metre, working in a spiral from the edge to the middle.",
+   "visual": "top-down spiral of pile heads filling in, label 9 per m2"
+  },
+  {
+   "text": "Trouble is, wood rots.",
+   "visual": "log on the bank grows mushrooms and crumbles"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "water and mud rise over the pile field"
+  },
+  {
+   "text": "You keep every pile soaked and buried, with almost no oxygen, so wood-eating fungi can barely get to work.",
+   "visual": "cutaway: O2 bubbles bounce off the mud, piles stay fresh, label NO OXYGEN"
+  },
+  {
+   "text": "Over the centuries, minerals soak into the wood, and it gets harder, not softer.",
+   "visual": "piles shift from brown to stony grey"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly low over the pile heads"
+  },
+  {
+   "text": "On top of the piles you lay thick wooden planks, then a layer of white Istrian stone.",
+   "visual": "planks slide across, white stone blocks drop on top"
+  },
+  {
+   "text": "That stone is so dense that salty water can't creep up into the brick walls you stack above it.",
+   "visual": "blue damp creeps up, stops at white stone, brick walls rise"
+  },
+  {
+   "text": "But a city needs streets, and you're totally out of land.",
+   "visual": "many islands of houses packed tight, people stuck at the edges"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "push in on a gap of water"
+  },
+  {
+   "text": "The water is the street, so boats carry the goods, and the tide flushes the dirty water out to sea.",
+   "visual": "gondolas and barges sail canals, tide arrows flow out"
+  },
+  {
+   "text": "Gus the pigeon lands on a gondola, and demands a free serenade.",
+   "visual": "Gus lands on gondola prow, gondolier bubble 'Ten euros'"
+  },
+  {
+   "text": "For the grand finale, you repeat it across one hundred and eighteen islands, with the Rialto Bridge alone on roughly twelve thousand piles, and the domed Salute on about a million.",
+   "visual": "city fills in, stone bridge with piles counter 12,000, dome with counter 1,000,000"
+  },
+  {
+   "text": "And that, my friend, is how you design Venice in Italy.",
+   "visual": "golden hour hero shot along the Grand Canal, title VENICE"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the dome, camera rises"
+  }
+ ]
+}

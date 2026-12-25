@@ -1,6 +1,6 @@
 # All videos
 
-229 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+231 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -51,6 +51,7 @@
 | [Chemosphere (Malin House)](videos/chemosphere.mp4) | Los Angeles, California, USA | 1960 | 80 s | [source](buildings/chemosphere/) |
 | [Chrysler Building](videos/chrysler-building.mp4) | New York | 1930 | 79 s | [source](buildings/chrysler-building/) |
 | [CN Tower](videos/cn-tower.mp4) | Toronto | 1976 | 76 s | [source](buildings/cn-tower/) |
+| [Cologne Cathedral](videos/cologne-cathedral.mp4) | Cologne | 1880 | 78 s | [source](buildings/cologne-cathedral/) |
 | [Colosseum (Flavian Amphitheatre)](videos/colosseum.mp4) | Rome | 80 | 78 s | [source](buildings/colosseum/) |
 | [Community Bookshelf (Central Library parking garage)](videos/community-bookshelf.mp4) | Kansas City | 2004 | 68 s | [source](buildings/community-bookshelf/) |
 | [CopenHill (Amager Bakke)](videos/copenhill.mp4) | Copenhagen | 2019 | 79 s | [source](buildings/copenhill/) |
@@ -159,6 +160,7 @@
 | [Palace of Westminster](videos/palace-of-westminster.mp4) | London, United Kingdom | 1859 | 73 s | [source](buildings/palace-of-westminster/) |
 | [Palais Bulles (Bubble Palace)](videos/bubble-palace.mp4) | Théoule-sur-Mer, near Cannes, France | 1989 | 71 s | [source](buildings/bubble-palace/) |
 | [Palais Garnier (Paris Opera House)](videos/palais-garnier.mp4) | Paris | 1875 | 80 s | [source](buildings/palais-garnier/) |
+| [Palm Jumeirah](videos/palm-jumeirah.mp4) | Dubai | 2001 | 78 s | [source](buildings/palm-jumeirah/) |
 | [Panama Canal (locks)](videos/panama-canal.mp4) | Panama | 1914 | 81 s | [source](buildings/panama-canal/) |
 | [Pantheon](videos/pantheon.mp4) | Rome | 126 | 77 s | [source](buildings/pantheon/) |
 | [Parthenon](videos/parthenon.mp4) | Athens, Greece | -447 | 70 s | [source](buildings/parthenon/) |

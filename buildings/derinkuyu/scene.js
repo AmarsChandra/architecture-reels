@@ -211,14 +211,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cart = donkeyCart(kit, village); cart.position.set(0, 0, -40);
   // hill + fortress
   const hill = new THREE.Mesh(new THREE.ConeGeometry(42, 14, 11), kit.mat(0xd7bd92)); hill.position.set(-60, 7, -140); hill.receiveShadow = hill.castShadow = true; scene.add(hill);
-  const fort = new THREE.Group(); fort.position.set(-60, 12.5, -140); scene.add(fort);
+  const fort = new THREE.Group(); fort.position.set(-60, 9, -140); scene.add(fort);
   const FC = 0xc8b08a;
   for (const [w, d, x, z] of [[26, 1.6, 0, 12], [26, 1.6, 0, -12], [1.6, 26, 12, 0], [1.6, 26, -12, 0]]) kit.box(fort, [w, 7, d], FC, [x, 0, z]);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) { kit.box(fort, [4.5, 10, 4.5], 0xbfa47c, [12 * sx, 0, 12 * sz]); for (let q = 0; q < 3; q++) kit.box(fort, [1, 1, 1], 0xbfa47c, [12 * sx + (q - 1) * 1.6, 10, 12 * sz + 2]); }
   kit.box(fort, [9, 13, 9], 0xd6c09a, [0, 0, 0]);
+  kit.box(fort, [27, 7, 27], 0xc2a780, [0, -7, 0]);
   for (let q = 0; q < 8; q++) kit.box(fort, [1.2, 1.2, 1.2], 0xd6c09a, [-3.6 + (q % 4) * 2.4, 13, q < 4 ? -4 : 4]);
   const flag = kit.box(fort, [3, 1.8, 0.1], P.accent, [1.5, 15, 0]); kit.box(fort, [0.15, 4, 0.15], 0x5a3a28, [0, 13, 0]);
   fort.visible = false;
+  for (const [ax, az, rot] of [[0, 12.9, 0], [0, -12.9, 0], [12.9, 0, 1], [-12.9, 0, 1]]) for (let q = -4; q <= 4; q++) { const b = kit.box(fort, [0.5, 1.4, 0.3], 0x4a3628, [ax + (rot ? 0 : q * 2.4), 3.2 + (q % 2) * 1.6, az + (rot ? q * 2.4 : 0)]); if (rot) b.rotation.y = Math.PI / 2; }
+  for (let q = 0; q < 6; q++) for (const sx of [-1, 1]) kit.box(fort, [0.8, 0.9, 0.8], FC, [-10 + q * 4, 7, 12.6 * sx]);
+  const guards = []; for (let n = 0; n < 10; n++) guards.push(kit.person(fort, [0, 7, 0], 1));
+  const rampFolk = []; for (let n = 0; n < 6; n++) rampFolk.push(kit.person(scene, [0, 0, 0.7]));
   const arrow = new THREE.Group(); scene.add(arrow); arrow.position.set(-60, 52, -140);
   const arrowMat = kit.mat(0xff4a2e, { emissive: 0xff4a2e, emissiveIntensity: 0.35 });
   const ah = new THREE.Mesh(new THREE.ConeGeometry(5, 8, 4), arrowMat); ah.rotation.x = Math.PI; arrow.add(ah);
@@ -282,7 +287,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const w85 = wordAt(/^85|^eighty/i, T0(7)) ?? T0(7) + 2.2, w50 = wordAt(/^50|^fifty/i, T0(11)) ?? T0(11) + 1.0;
   const wWell = wordAt(/^well/i, T0(12)) ?? T1(12) - 0.6, wKm = wordAt(/^eight/i, T0(18)) ?? T0(18) + 2.0;
   H('!', 2.4, TOP, T0(2) + 0.1, T0(3), { color: '#ff4a2e', stroke: '#ffffff' });
-  H('EASY TO SPOT', 1.3, TOP, T0(3) + 0.3, T0(4));
+  H('EASY TO SPOT', 1.3, BOTTOM, T0(3) + 0.3, T0(4));
   H('DIG DOWN', 1.4, TOP, T0(5) + 0.5, T0(6));
   H('TUFF', 1.6, TOP, T0(6) + 0.3, T0(7));
   H('HARDENS IN AIR', 1.15, BOTTOM, digRoom.hardenAt, T0(7));
@@ -460,10 +465,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // fortress: rises (S1), arrow (S3), sinks (S4)
     fort.visible = t >= T0(1) && t < T0(5);
     const fr = prog(t, T0(1) + 0.15, 1.8, ease.out), fs = prog(t, T0(4) + 0.05, 0.75, ease.in);
-    fort.scale.y = Math.max(0.001, fr); fort.position.y = 12.5 - fs * 26;
+    fort.scale.y = Math.max(0.001, fr); fort.position.y = 9 - fs * 30;
     flag.rotation.y = Math.sin(t * 5) * 0.3;
+    guards.forEach((g, n) => { const u = ((n / 10 + t * 0.06) % 1) * 4, side = Math.floor(u), f = (u % 1) * 22 - 11; const xz = [[f, 12], [12, -f], [-f, -12], [-12, f]][side]; g.position.set(xz[0], 7, xz[1]); g.scale.y = 1 / Math.max(0.05, fort.scale.y); });
+    rampFolk.forEach((p, n) => { const k = ((t - T0(5)) * 0.22 + n / 6) % 1; p.visible = t >= T0(5) + 0.9 && t < T0(6) + 0.5; p.position.set(lerp(-62, -42, k), lerp(0.6, y0 + 0.75, clamp((lerp(-62, -42, k) + 58) / 14.4)), 0.7 + (n % 2) * 0.5); if (lerp(-62, -42, k) < -58) p.position.y = 0; });
     arrow.visible = t >= T0(3) + 0.2 && t < T0(4) + 0.3;
-    if (arrow.visible) { const k = popK(t, T0(3) + 0.2, 0.5); arrow.scale.setScalar(Math.max(0.001, k)); arrow.position.y = 50 + Math.abs(Math.sin(t * 6)) * 5; arrow.rotation.y = t * 2; }
+    if (arrow.visible) { const k = popK(t, T0(3) + 0.2, 0.5); arrow.scale.setScalar(Math.max(0.001, k)); arrow.position.y = 28 + Math.abs(Math.sin(t * 6)) * 4; arrow.rotation.y = t * 2; }
 
     // depth ruler (S7-S8) and tower (S8)
     const rk2 = prog(t, T0(7) + 0.2, w85 - T0(7) + 0.4, ease.inOut);
@@ -483,17 +490,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: skim low down the village street, sheep crossing, villagers close by
   dir.add({ t0: 0, from: { pos: [-56, 2.6, -36.5], look: [-38, 1.6, -45] }, to: { pos: [-14, 3.2, -37.5], look: [4, 1.4, -46] }, ease: ease.linear, push: 0, drift: 0.25 })
   // S1 fortress rises on the hill
-    .add({ t0: T0(1), from: { pos: [-12, 16, -70], look: [-60, 20, -140] }, to: { pos: [-28, 22, -92], look: [-60, 20, -140] }, drift: 0.4 })
+    .add({ t0: T0(1), from: { pos: [14, 9, -40], look: [-56, 17, -140] }, to: { pos: [-40, 9.5, -42], look: [-62, 17, -140] }, ease: ease.linear, push: 0.1, drift: 0 })
   // S2-S4 close on fortress, pull out wide, it sinks
-    .add({ t0: T0(2), from: { pos: [-42, 30, -110], look: [-60, 24, -140] }, to: { pos: [10, 50, -30], look: [-60, 20, -140] }, ease: ease.inOut, push: 0, drift: 0.35 })
+    .add({ t0: T0(2), orbit: { center: [-60, 14, -140], radius: 27, radius2: 32, height: 6, height2: 10, a0: 1.1, a1: -1.4, lookY: 6 }, ease: ease.linear, push: 0, drift: 0 })
   // S5 over the edge and down the cut face: dig down
-    .add({ t0: T0(5), from: { pos: [-20, 6, 26], look: [-34, 0, -20] }, to: { pos: [-26, -3.5, 17], look: [-37, -6.5, -3] }, ease: ease.inOut, push: 0.05, drift: 0.2 })
+    .add({ t0: T0(5), from: { pos: [-74, 1.5, 11], look: [-56, -2, -3] }, to: { pos: [-26, -4.5, 12], look: [-35, -6.5, -3] }, ease: ease.linear, push: 0.05, drift: 0 })
   // S6 close on the diggers
-    .add({ t0: T0(6), from: { pos: [-21, -5.2, 7.5], look: [-15, -6.6, -3] }, to: { pos: [-8, -5.8, 5.5], look: [-11, -6.8, -3] }, push: 0, drift: 0.15 })
+    .add({ t0: T0(6), from: { pos: [-24, -5.0, 8], look: [-16, -6.6, -3] }, to: { pos: [-5, -6.0, 5.5], look: [-11, -6.8, -3] }, push: 0, drift: 0.25 })
   // S7 tilt down the levels as they appear
     .add({ t0: T0(7), from: { pos: [-6, -4, 42], look: [4, -14, 0] }, to: { pos: [22, -60, 62], look: [10, -66, 0] }, ease: ease.inOut, push: 0.05, drift: 0.25 })
   // S8 tower beside the cutaway
-    .add({ t0: T0(8), from: { pos: [130, -18, 120], look: [44, -44, 0] }, to: { pos: [96, -52, 92], look: [48, -44, 0] }, push: 0.05, drift: 0.3 })
+    .add({ t0: T0(8), from: { pos: [140, -8, 105], look: [44, -40, 0] }, to: { pos: [70, -66, 70], look: [52, -48, 0] }, ease: ease.linear, push: 0.05, drift: 0.3 })
   // S9 crowded rooms, haze
     .add({ t0: T0(9), from: { pos: [-32, -38, 15], look: [-24, -44, -3] }, to: { pos: [20, -45, 13], look: [28, -48, -3] }, push: 0, drift: 0.15 })
   // S10-S11 caps pop on the surface, then descend with the shafts
@@ -501,7 +508,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S12 follow the bucket down the well
   dir.follow(T0(12), (t, u) => { const y = bucket.position.y; return { pos: [WELLX + 6.5 + Math.sin(u * 3) * 1.5, y + 2.6, 9 - u * 2], look: [WELLX, y - 1.2, 0] }; });
   // S13 two thermometers: surface vs underground
-  dir.add({ t0: T0(13), from: { pos: [24, 0, 32], look: [7, -3.5, -2] }, to: { pos: [-6, -2, 28], look: [5, -4, -2] }, push: 0.05, drift: 0.2 })
+  dir.add({ t0: T0(13), from: { pos: [34, 1, 27], look: [9, -3.5, -2] }, to: { pos: [-14, -3, 22], look: [3, -4.5, -2] }, ease: ease.linear, push: 0.05, drift: 0.2 })
   // S14 sheep down the entrance ramp into the stables
     .add({ t0: T0(14), from: { pos: [-64, 3, 15], look: [-52, -2, 0] }, to: { pos: [-38, -4.5, 12], look: [-36, -6.5, -2] }, push: 0, drift: 0.15 });
   // S15-S16 dive along level 0 to the door, then watch the wheel roll shut
@@ -513,14 +520,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: p, look: l };
   });
   // S17 Gus
-  dir.add({ t0: T0(17), from: { pos: [-45.5, y0 + 1.6, 4.4], look: [-41, y0 + 0.6, -1] }, to: { pos: [-42.6, y0 + 1.0, 2.6], look: [-40.8, y0 + 0.5, -1] }, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(17), from: { pos: [-50, y0 + 2.6, 6.5], look: [-42, y0 + 0.6, -1] }, to: { pos: [-38.6, y0 + 1.1, 3.0], look: [-40.9, y0 + 0.5, -1] }, ease: ease.linear, push: 0, drift: 0.45 });
   // S18 race along the tunnel to the second city
   dir.follow(T0(18), (t, u) => {
     const fx = tunnel.x0 + (tunnel.k ?? 0) * (tunnel.x1 - tunnel.x0), e = prog(t, T1(18) - 1.6, 1.4, ease.inOut);
     return { pos: [lerp(fx - 8, CX + 20, e), lerp(yF(3) + 2.6, -20, e), lerp(15, 58, e)], look: [lerp(fx - 5, CX + 26, e), lerp(yF(3) + 0.6, -26, e), lerp(-3, 0, e)] };
   });
   // S19 the 1963 wall
-  dir.add({ t0: T0(19), from: { pos: [18, 1.5, 12], look: [25, -2, -3] }, to: { pos: [27, -1.4, 6.5], look: [27, -2.6, -3] }, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(19), from: { pos: [8, 3, 15], look: [22, -1.5, -3] }, to: { pos: [31, -1.6, 6.5], look: [27, -2.6, -3] }, ease: ease.linear, push: 0, drift: 0.3 });
   // S20-S21 golden reveal: wide cutaway, then sweep up to Gus on a shaft cap
   dir.follow(T0(20), t => {
     const c = shafts[2].cap.position;

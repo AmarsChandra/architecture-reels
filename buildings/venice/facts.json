@@ -1,0 +1,60 @@
+{
+ "building": "Venice (the city on wooden piles)",
+ "city": "Venice",
+ "architect": "Generations of Venetian builders",
+ "year": "c. 5th-17th century",
+ "facts": [
+  {
+   "claim": "Venice spreads over some 118 islands in a shallow lagoon",
+   "source": "https://www.britannica.com/place/Venice"
+  },
+  {
+   "claim": "About 150 canals, mostly very narrow, crossed by some 400 bridges",
+   "source": "https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/venice"
+  },
+  {
+   "claim": "The lagoon bed is soft silt and clay; piles were driven down to a denser, compacted clay layer called caranto",
+   "source": "https://www.idealista.it/en/news/lifestyle-in-italy/2025/03/25/214370-how-venice-was-built-the-italian-masterpiece-of-lagoon-engineering"
+  },
+  {
+   "claim": "Piles are mostly oak, larch and alder (also elm), whole tree trunks",
+   "source": "https://repository.tudelft.nl/record/uuid:7633623f-2be7-4152-b309-21e7d371166f"
+  },
+  {
+   "claim": "Piles were driven from the outer edge inward in a spiral, roughly 9 per square metre (popular/secondary sources; some estimates lower)",
+   "source": "https://engineeringrome.org/in-the-beginning-was-a-marsh-the-history-of-venices-foundation-and-materials/"
+  },
+  {
+   "claim": "Permanently waterlogged, low-oxygen mud slows decay by inhibiting wood-eating fungi (bacteria can still degrade wood slowly, so it is slowed, not stopped)",
+   "source": "https://www.britannica.com/place/Venice ; https://repository.tudelft.nl/record/uuid:7633623f-2be7-4152-b309-21e7d371166f"
+  },
+  {
+   "claim": "Over centuries the waterlogged wood has been hardened by minerals, making it more rigid (Britannica; 'petrified' is a popular simplification)",
+   "source": "https://www.britannica.com/place/Venice ; https://www.bbc.com/future (Anna Bressanin, 'The ancient forest that supports Venice', 2025)"
+  },
+  {
+   "claim": "Piles were capped with horizontal wooden planks (a platform), then blocks of Istrian stone, then brick walls",
+   "source": "https://www.visititaly.eu/places-and-tours/how-venice-was-built"
+  },
+  {
+   "claim": "Istrian stone, a dense low-absorption limestone, was used in foundations up to the high-water mark so water would not wick up into the brick",
+   "source": "https://engineeringrome.org/in-the-beginning-was-a-marsh-the-history-of-venices-foundation-and-materials/ ; https://en.wikipedia.org/wiki/Istrian_stone"
+  },
+  {
+   "claim": "Canals serve as streets for boats and as drains; the tides carry waste out of the canals into the lagoon and sea",
+   "source": "https://europeforvisitors.com/venice/articles/canals-of-venice-water-quality-and-maintenance.htm ; https://historywalksvenice.com/?p=18822"
+  },
+  {
+   "claim": "The Rialto Bridge (stone, completed 1591) is said to rest on about 12,000 wooden piles (some sources say 14,000; count is from popular sources)",
+   "source": "https://aviewoncities.com/venice/rialto-bridge ; https://www.italia.it/en/veneto/venice/rialto-bridge"
+  },
+  {
+   "claim": "The domed Salute building on the Grand Canal stands on about 1,000,000 piles (a 17th-century account gives 1,106,657)",
+   "source": "https://canadianconsultingengineer.com/features/venice ; https://en.wikipedia.org/wiki/Santa_Maria_della_Salute"
+  },
+  {
+   "claim": "Timber came from the forests of the eastern Alps (Cadore), floated down the Piave as rafts to the lagoon",
+   "source": "https://1600.venezia.it/en/node/698"
+  }
+ ]
+}

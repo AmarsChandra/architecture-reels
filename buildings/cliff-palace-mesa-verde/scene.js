@@ -34,6 +34,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (Math.hypot(x, z + 61) < 26 || segDist(x, z) < 4.5 || (x > 48 && x < 125 && z > -48)) continue;
     kit.tree(x < 0 ? treesL : treesR, [x, TOP, z], 1.1 + r() * 1.1);
   }
+  for (let n = 0; n < 260; n++) {                                                           // dense scrub right beside the hook flight path
+    const k = r(), side = (r() < 0.5 ? -1 : 1) * (5 + r() * 16), ux = hookB[0] - hookA[0], uz = hookB[1] - hookA[1], L = Math.hypot(ux, uz);
+    const x = hookA[0] + ux * (k * 1.15 - 0.05) - uz / L * side, z = hookA[1] + uz * (k * 1.15 - 0.05) + ux / L * side;
+    if (Math.hypot(x, z + 61) < 26) continue;
+    if (r() < 0.7) kit.tree(treesL, [x, TOP, z], 0.7 + r() * 0.9); else kit.box(treesL, [1 + r() * 2, 0.6 + r(), 1 + r() * 2], 0xc7a070, [x, TOP, z]);
+  }
   for (let n = 0; n < 90; n++) { const x = -300 + r() * 600, z = 20 + r() * 150; if (Math.abs(z - 120) < 10) continue; kit.tree(scene, [x, 0, z], 1.5 + r() * 1.5); }
   for (let n = 0; n < 60; n++) kit.tree(scene, [-300 + r() * 600, 55, 180 + r() * 120], 1.3 + r());
   // corn fields on the mesa top above the trail
@@ -126,8 +132,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // stone-shaping corner (left end of the alcove): worker, hammerstone, chips, a wall going up
   const WK = V3(-44.5, F + 0.15, -4.6);
-  const worker = kit.person(scene, [WK.x + 1.6, WK.y, WK.z + 1.4]); worker.rotation.y = -2.4; worker.visible = false;
-  const hammer = new THREE.Mesh(new THREE.DodecahedronGeometry(0.2, 0), kit.mat(0x5d6470)); scene.add(hammer); hammer.visible = false;
+  const worker = kit.person(scene, [WK.x + 0.2, WK.y, WK.z + 0.35]); worker.rotation.y = -2.4; worker.visible = false;
+  const hammer = new THREE.Mesh(new THREE.DodecahedronGeometry(0.26, 0), kit.mat(0x5d6470)); scene.add(hammer); hammer.visible = false;
   const blockMat = kit.mat(0xdcb07a);
   const workBlock = kit.box(scene, [0.75, 0.32, 0.42], 0, [WK.x + 0.9, WK.y, WK.z + 0.9], { material: blockMat }); workBlock.visible = false;
   const chips = [...Array(14)].map(() => { const m = kit.box(scene, [0.09, 0.06, 0.07], 0xe8c08f, [0, 0, 0]); m.castShadow = false; m.visible = false; return m; });
@@ -162,8 +168,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   scene.add(camera);                                                                       // HUD labels ride with the camera
   const hud = (text, y, h, o = {}) => { const s = kit.label(camera, text, [0, y, -20], h, o); s.visible = false; return s; };
   const lblHot = hud('NO RIVER · NO SHADE', 6.6, 1.15);
-  const lblSummer = hud('SUMMER: HIGH SUN = SHADE', 6.8, 1.05, { color: '#ffd34d' });
-  const lblWinter = hud('WINTER: LOW SUN = WARM', 6.8, 1.05, { color: '#ffb46b' });
+  const lblSummer = hud('SUMMER: HIGH SUN = SHADE', -6.6, 1.05, { color: '#ffd34d' });
+  const lblWinter = hud('WINTER: LOW SUN = WARM', -6.6, 1.05, { color: '#ffb46b' });
   const lblNight = hud('NIGHT: WALLS GIVE HEAT BACK', 6.8, 1.0, { color: '#ffb46b' });
   const lblNoStream = hud('NO STREAMS UP HERE', 6.6, 1.2);
   const lblSeep = hud('SEEP SPRING', 7.0, 1.3, { color: '#9fd3ff' });
@@ -173,8 +179,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl23 = hud('23 KIVAS', 6.6, 1.5, { color: '#ffd34d' });
   const lblRoofs = hud('ROOF = COURTYARD', 4.7, 0.95);
   const lblTrail = hud('TOE-HOLD TRAIL', 6.6, 1.3);
-  const title = hud('CLIFF PALACE', 6.9, 1.6);
-  const sub = hud('Mesa Verde, Colorado', 5.0, 0.85);
+  const title = hud('CLIFF PALACE', 7.4, 1.6);
+  const sub = hud('Mesa Verde, Colorado', 5.6, 0.85);
   const gusBub = kit.bubble(scene, 'Not till spring!', [gp.x - 0.2, gp.y + 1.15, gp.z], 1.0); gusBub.visible = false;
   const nextBub = kit.bubble(scene, 'Next?', [towerTop.x - 0.2, towerTop.y + 1.6, towerTop.z + 0.5], 1.3); nextBub.visible = false;
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
@@ -239,8 +245,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // hook: water carriers on the mesa top
     carriers.forEach(({ p, n }) => {
       p.visible = t < T0(4);
-      const u = loop(n * 9 + t * (1.4 + (n % 3) * 0.2), 0, 120), side = n % 2 ? 2.6 : -2.6;
-      const x = lerp(hookA[0], hookB[0], u / 120) + side * 0.6 + (n % 4 - 1.5) * 9, z = lerp(hookA[1], hookB[1], u / 120) - side;
+      const u = loop(n * 9 + t * (1.4 + (n % 3) * 0.2), 0, 120), side = (n % 2 ? 1 : -1) * (6 + (n % 4) * 5);
+      const x = lerp(hookA[0], hookB[0], u / 120) + side * 0.4, z = lerp(hookA[1], hookB[1], u / 120) - side;
       p.position.set(x, TOP + Math.abs(Math.sin(t * 7 + n)) * 0.1, z); p.rotation.y = -0.4;
     });
 
@@ -265,13 +271,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const glowNight = night ? 0.45 + 0.15 * Math.sin(t * 3) : 0;
     const glowWinter = inS(t, 7) ? 0.32 * prog(t, T0(7) + 1.0, 1.5) : 0;
     roomMats.forEach(m => { m.emissive.set(0xff7a2a); m.emissiveIntensity = Math.max(glowNight, glowWinter); });
-    gusMat.emissive.set(0xff7a2a); gusMat.emissiveIntensity = inS(t, 16) ? 0.35 + 0.15 * Math.sin(t * 4) : Math.max(glowNight, glowWinter);
+    gusMat.emissive.set(0xff7a2a); gusMat.emissiveIntensity = inS(t, 16) ? 0.6 + 0.2 * Math.sin(t * 4) : Math.max(glowNight, glowWinter);
 
     // S2-S3 heat shimmer on the mesa village, then a snow squall; S8 heat from the alcove walls
     heat.forEach((h, n) => {
-      const hot = (inS(t, 2, 3) && t < tWinterWord) || night;
+      const gw = inS(t, 16) && n < 16, hot = (inS(t, 2, 3) && t < tWinterWord) || night || gw;
       h.visible = hot; if (!hot) return;
-      const base = night ? firstRooms[n % firstRooms.length].final : firstRooms[n % firstRooms.length].mesa;
+      const base = gw ? V3(gusRoom.x - 1.4 + (n % 4) * 0.9, F - 2.2 + (n % 3) * 0.8, gusRoom.z - 0.2) : night ? firstRooms[n % firstRooms.length].final : firstRooms[n % firstRooms.length].mesa;
       const u = ((t * 0.8 + n * 0.37) % 1);
       h.position.set(base.x + Math.sin(t * 5 + n) * 0.4 + ((n * 7) % 3 - 1), base.y + 2.6 + u * 3.2, base.z + (night ? 1.9 : 0));
       h.scale.set(1, 1 - u * 0.6, 1); h.rotation.z = Math.sin(t * 6 + n) * 0.4;
@@ -302,7 +308,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S6-S7 sun disc + rays
     const sumOn = inS(t, 6), winOn = inS(t, 7);
     sunDisc.visible = sumOn || winOn;
-    if (sunDisc.visible) { sunDisc.position.set(1, F + 8, -8).addScaledVector(sdir, 34); halo.scale.setScalar(1 + 0.12 * Math.sin(t * 6)); }
+    if (sunDisc.visible) { sunDisc.position.set(1, F + 8, -8).addScaledVector(sdir, 26); halo.scale.setScalar(1 + 0.12 * Math.sin(t * 6)); }
     raysSummer.forEach((m, n) => { const k = sumOn ? prog(t, T0(6) + 0.4 + n * 0.06, 0.6, ease.out) : 0; m.visible = k > 0; m.scale.y = Math.max(0.01, m.userData.len * k); });
     raysWinter.forEach((m, n) => { const k = winOn ? prog(t, T0(7) + 1.2 + n * 0.08, 0.7, ease.out) : 0; m.visible = k > 0; m.scale.y = Math.max(0.01, m.userData.len * k); });
     rayMat.opacity = 0.65 + 0.2 * Math.sin(t * 8);
@@ -330,7 +336,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const work = inS(t, 12, 14);
     [worker, hammer, workBlock, ...riverStones].forEach(o => (o.visible = work));
     const tap = (t * 3.2) % 1;
-    hammer.position.set(WK.x + 1.05, WK.y + 0.45 + Math.abs(Math.sin(t * 3.2 * Math.PI)) * 0.9, WK.z + 1.05);
+    hammer.position.set(WK.x + 0.75, WK.y + 0.5 + Math.abs(Math.sin(t * 3.2 * Math.PI)) * 0.9, WK.z + 0.75);
     worker.rotation.x = Math.sin(t * 3.2 * Math.PI * 2) * 0.08;
     chips.forEach((c, n) => { c.visible = work && t < T0(13) + 2.2; if (!c.visible) return; const u = (tap + n / chips.length * 0.3) % 1; c.position.set(WK.x + 0.9 + Math.cos(n * 2.4) * u * 1.4, WK.y + 0.35 + u * 1.2 - u * u * 1.8, WK.z + 0.9 + Math.sin(n * 2.4) * u * 1.4); });
     wallBlocks.forEach(w => { const t0 = T0(12) + 0.3 + w.n * 0.2; w.b.visible = w.mo.visible = t >= t0 && t < T0(15); if (w.b.visible) { const k = prog(t, t0, 0.35, ease.out); w.b.position.y = WK.y + 0.04 + Math.floor(w.n / 4) * 0.36 + (1 - k) * 1.5; } });
@@ -381,7 +387,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     showPop(gusBub, t, T0(16) + 1.9, T0(17));
     showPop(lblTrail, t, T0(17) + 1.6, T0(18));
     showPop(title, t, T0(19) + 0.6, 1e9);
-    showPop(sub, t, T0(19) + 1.1, 1e9);
+    showPop(sub, t, T0(19) + 1.1, T0(20));
     showPop(nextBub, t, T0(20) + 1.1, 1e9);
   });
 
@@ -392,12 +398,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(1), orbit: { center: [0, TOP, -61], radius: 52, radius2: 36, height: 22, height2: 12, a0: 0.75, a1: -0.25, lookY: 1 }, push: 0 })                                                                    // S1 mesa village
     .add({ t0: T0(2), from: { pos: [24, TOP + 7, -36], look: [0, TOP + 1.5, -60] }, to: { pos: [9, TOP + 3.2, -45], look: [-3, TOP + 1.8, -60] }, push: 0.05, drift: 0.3 })                                       // S2-S3 heat, then snow
     .add({ t0: T0(4), from: { pos: [0, TOP + 24, -52], look: [0, TOP, 6] }, to: { pos: [26, 42, 86], look: [0, 41, -10] }, ease: ease.inOut, push: 0, drift: 0.12 })                                               // S4-S5 dive off the edge
-    .add({ t0: T0(6), from: { pos: [60, 49, 12], look: [0, 44, -8] }, to: { pos: [47, 45, 7], look: [0, 43, -9] }, push: 0.02, drift: 0.1 })                                                                        // S6 section, summer
-    .add({ t0: T0(7), from: { pos: [54, 37, 26], look: [0, 40, -8] }, to: { pos: [42, 40, 9], look: [0, 39, -11] }, push: 0.02, drift: 0.1 })                                                                       // S7 section, winter
-    .add({ t0: T0(8), from: { pos: [-24, F + 7, 17], look: [-10, F + 2.5, -10] }, to: { pos: [10, F + 5, 13], look: [2, F + 2.5, -12] }, drift: 0.2 })                                                                // S8 night glow
-    .add({ t0: T0(9), from: { pos: [5, F + 4.5, -9], look: [14, F - 14, 30] }, to: { pos: [8, F + 3.6, -6], look: [16, F - 16, 30] }, push: 0.04, drift: 0.25 })                                                       // S9 dry canyon
+    .add({ t0: T0(6), from: { pos: [64, 47, 2], look: [0, 44, -6] }, to: { pos: [50, 45, -3], look: [0, 43, -7] }, push: 0.02, drift: 0.1 })                                                                        // S6 section, summer
+    .add({ t0: T0(7), from: { pos: [58, 38, 14], look: [0, 41, -7] }, to: { pos: [46, 41, 1], look: [0, 40, -9] }, push: 0.02, drift: 0.1 })                                                                       // S7 section, winter
+    .add({ t0: T0(8), from: { pos: [-28, F + 10, 24], look: [-8, F + 3, -12] }, to: { pos: [12, F + 8, 19], look: [2, F + 3, -14] }, drift: 0.2 })                                                                // S8 night glow
+    .add({ t0: T0(9), from: { pos: [5, F + 5.5, -8], look: [12, F - 7, 20] }, to: { pos: [7, F + 4.2, -5.5], look: [13, F - 8, 20] }, push: 0.04, drift: 0.25 })                                                       // S9 dry canyon
     .add({ t0: T0(10), from: { pos: [52, 47, -14], look: [0, 44, -28] }, to: { pos: [34, 40, -16], look: [0, 38, -26] }, push: 0.03, drift: 0.12 })                                                                // S10-S11 seep x-ray
-    .add({ t0: T0(12), from: { pos: [-38.5, F + 2.6, 1.5], look: [WK.x + 0.4, F + 0.9, WK.z] }, to: { pos: [-41.5, F + 1.6, -1.0], look: [WK.x, F + 1.0, WK.z - 0.4] }, drift: 0.35 })                              // S12-S13 pecking
+    .add({ t0: T0(12), from: { pos: [-40.0, F + 2.0, 1.9], look: [WK.x + 0.6, F + 0.8, WK.z + 0.2] }, to: { pos: [-41.8, F + 1.5, -0.4], look: [WK.x + 0.5, F + 0.9, WK.z - 0.1] }, drift: 0.35 })                              // S12-S13 pecking
     .add({ t0: T0(14), from: { pos: [-52, 44, 66], look: [-6, 38, -10] }, to: { pos: [30, 41, 56], look: [4, 37, -10] }, push: 0.06 })                                                                              // S14 stacking
     .add({ t0: T0(15), from: { pos: [-32, F + 13, 15], look: [-20, F, -5] }, to: { pos: [14, F + 9, 11], look: [12, F, -6] }, drift: 0.15 })                                                                         // S15 kivas
     .add({ t0: T0(16), from: { pos: [g.x + 6, g.y + 0.6, g.z + 9], look: [g.x, g.y - 1.1, g.z] }, to: { pos: [g.x + 2.6, g.y + 0.2, g.z + 5.2], look: [g.x, g.y - 1.0, g.z] }, push: 0.03, drift: 0.3 })           // S16 Gus gag
