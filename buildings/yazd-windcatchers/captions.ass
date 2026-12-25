@@ -1,0 +1,115 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You live in
+Dialogue: 0,0:00:00.34,0:00:01.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A desert city
+Dialogue: 0,0:00:01.02,0:00:01.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Where summer days
+Dialogue: 0,0:00:01.72,0:00:03.17,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pass 40 degrees
+Dialogue: 0,0:00:03.24,0:00:04.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And electricity is
+Dialogue: 0,0:00:04.16,0:00:05.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Centuries away
+Dialogue: 0,0:00:05.14,0:00:05.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you build
+Dialogue: 0,0:00:05.48,0:00:06.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A simple mud
+Dialogue: 0,0:00:06.16,0:00:07.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}House and throw
+Dialogue: 0,0:00:07.16,0:00:08.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every window wide
+Dialogue: 0,0:00:08.18,0:00:08.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Open
+Dialogue: 0,0:00:08.84,0:00:09.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.68,0:00:10.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down at street
+Dialogue: 0,0:00:10.24,0:00:10.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Level
+Dialogue: 0,0:00:10.82,0:00:11.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The wind is
+Dialogue: 0,0:00:11.30,0:00:11.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hot and full
+Dialogue: 0,0:00:11.96,0:00:12.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of dust
+Dialogue: 0,0:00:12.74,0:00:13.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you basically
+Dialogue: 0,0:00:13.44,0:00:14.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Invite the oven
+Dialogue: 0,0:00:14.36,0:00:14.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inside
+Dialogue: 0,0:00:14.98,0:00:15.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:15.86,0:00:16.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up above the
+Dialogue: 0,0:00:16.30,0:00:16.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Roofs
+Dialogue: 0,0:00:16.76,0:00:17.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The breeze is
+Dialogue: 0,0:00:17.38,0:00:18.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Faster and cleaner
+Dialogue: 0,0:00:18.60,0:00:19.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you build
+Dialogue: 0,0:00:19.18,0:00:19.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A tall tower
+Dialogue: 0,0:00:19.82,0:00:20.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To reach it
+Dialogue: 0,0:00:20.66,0:00:21.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slots at the
+Dialogue: 0,0:00:21.06,0:00:21.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top catch the
+Dialogue: 0,0:00:21.74,0:00:22.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wind and push
+Dialogue: 0,0:00:22.58,0:00:23.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It straight down
+Dialogue: 0,0:00:23.28,0:00:24.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into your rooms
+Dialogue: 0,0:00:24.22,0:00:25.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On still days
+Dialogue: 0,0:00:25.22,0:00:25.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The same tower
+Dialogue: 0,0:00:25.94,0:00:26.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Works like a
+Dialogue: 0,0:00:26.52,0:00:27.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chimney
+Dialogue: 0,0:00:27.14,0:00:27.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Because hot air
+Dialogue: 0,0:00:27.98,0:00:28.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rises and escapes
+Dialogue: 0,0:00:28.98,0:00:29.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out the top
+Dialogue: 0,0:00:29.54,0:00:30.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:30.50,0:00:31.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Moving hot air
+Dialogue: 0,0:00:31.14,0:00:31.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around is still
+Dialogue: 0,0:00:31.74,0:00:32.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hot air
+Dialogue: 0,0:00:32.54,0:00:33.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:33.18,0:00:33.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You dig a
+Dialogue: 0,0:00:33.84,0:00:34.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Qanat
+Dialogue: 0,0:00:34.26,0:00:35.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}An underground channel
+Dialogue: 0,0:00:35.28,0:00:36.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That carries cool
+Dialogue: 0,0:00:36.16,0:00:37.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Groundwater from the
+Dialogue: 0,0:00:37.06,0:00:38.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hills right beneath
+Dialogue: 0,0:00:38.12,0:00:38.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your house
+Dialogue: 0,0:00:38.94,0:00:39.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The tower's air
+Dialogue: 0,0:00:39.62,0:00:40.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sweeps over a
+Dialogue: 0,0:00:40.38,0:00:41.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pool fed by
+Dialogue: 0,0:00:41.08,0:00:42.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That water
+Dialogue: 0,0:00:42.00,0:00:43.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And evaporation chills
+Dialogue: 0,0:00:43.08,0:00:43.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It before it
+Dialogue: 0,0:00:43.66,0:00:44.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reaches you
+Dialogue: 0,0:00:44.28,0:00:45.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But outside
+Dialogue: 0,0:00:45.02,0:00:45.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sun still
+Dialogue: 0,0:00:45.50,0:00:46.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bakes every street
+Dialogue: 0,0:00:46.50,0:00:46.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the whole
+Dialogue: 0,0:00:46.94,0:00:47.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}City is built
+Dialogue: 0,0:00:47.52,0:00:48.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From thick mud
+Dialogue: 0,0:00:48.26,0:00:48.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Brick
+Dialogue: 0,0:00:48.84,0:00:50.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With narrow alleys
+Dialogue: 0,0:00:50.04,0:00:50.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Many roofed over
+Dialogue: 0,0:00:50.88,0:00:51.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That stay in
+Dialogue: 0,0:00:51.50,0:00:52.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shade
+Dialogue: 0,0:00:52.00,0:00:52.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:52.50,0:00:53.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:53.12,0:00:53.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:00:53.62,0:00:54.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finds the coolest
+Dialogue: 0,0:00:54.46,0:00:55.61,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Seat in town
+Dialogue: 0,0:00:55.64,0:00:56.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right in a
+Dialogue: 0,0:00:56.12,0:00:56.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tower slot
+Dialogue: 0,0:00:56.96,0:00:57.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And gets blasted
+Dialogue: 0,0:00:57.80,0:00:58.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down the shaft
+Dialogue: 0,0:00:58.46,0:00:59.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:00:59.18,0:01:00.05,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:00.14,0:01:00.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You freeze shallow
+Dialogue: 0,0:01:00.80,0:01:01.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pools on winter
+Dialogue: 0,0:01:01.58,0:01:02.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nights and store
+Dialogue: 0,0:01:02.52,0:01:03.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The ice all
+Dialogue: 0,0:01:03.20,0:01:04.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Summer inside a
+Dialogue: 0,0:01:04.18,0:01:05.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant mud dome
+Dialogue: 0,0:01:05.22,0:01:06.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your tallest windcatcher
+Dialogue: 0,0:01:06.48,0:01:07.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At Dolatabad Garden
+Dialogue: 0,0:01:07.70,0:01:08.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rises over 33
+Dialogue: 0,0:01:08.88,0:01:09.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters
+Dialogue: 0,0:01:09.70,0:01:10.95,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And in 2017
+Dialogue: 0,0:01:11.06,0:01:11.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The old city
+Dialogue: 0,0:01:11.56,0:01:12.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Became a UNESCO
+Dialogue: 0,0:01:12.56,0:01:13.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}World Heritage Site
+Dialogue: 0,0:01:13.84,0:01:14.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:14.14,0:01:14.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:14.70,0:01:15.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:15.38,0:01:16.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Yazd
+Dialogue: 0,0:01:16.30,0:01:17.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Windcatchers in Iran
+Dialogue: 0,0:01:17.62,0:01:17.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:17.64,0:01:18.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:18.38,0:01:19.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

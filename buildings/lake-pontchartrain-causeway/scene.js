@@ -390,9 +390,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const tip = crane9.tip(); const hy = up === null ? DECK + 12 : DECK + up + 2.2;
       hook9.position.set(tip.x, hy, tip.z); rope9.position.copy(tip); rope9.quaternion.setFromUnitVectors(V3(0, 1, 0), V3(0, -1, 0)); rope9.scale.y = Math.max(0.1, tip.y - hy);
       supply.position.set(bx_ + 6, waveY(bx_, -20, t, waveA) * 0.3 - 0.4, -20); tug2.position.set(bx_ + 30, -0.2, -20);
-      workers9.forEach((p, n) => { p.position.set(sx(8 + Math.max(0, k - 1)) + 4 - n * 1.6, DECK + Math.abs(Math.sin(t * 7 + n)) * 0.15, -2 + (n % 3) * 1.8); });
+      workers9.forEach((p, n) => { p.position.set(sx(7 + B1.spanT.slice(8, 8 + N9).filter(x => t >= x).length) + 4 - n * 1.6, DECK + Math.abs(Math.sin(t * 7 + n)) * 0.15, -2 + (n % 3) * 1.8); });
     }
-    const nSpans = Math.round(lerp(0, 2243, prog(t, T0(9) + 0.6, (t1956 - 0.4) - (T0(9) + 0.6), ease.in)));
+    const nSpans = Math.round(lerp(9, 2243, prog(t, T0(9) + 0.6, (t1956 - 0.4) - (T0(9) + 0.6), ease.in)));
     cnt.userData.set(`${nSpans.toLocaleString('en-US')} SPANS`);
 
     // traffic

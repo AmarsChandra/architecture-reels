@@ -1,0 +1,72 @@
+{
+ "building": "Windcatchers of Yazd",
+ "city": "Yazd, Iran",
+ "architect": "Vernacular (traditional builders of Yazd)",
+ "year": 2017,
+ "facts": [
+  {
+   "claim": "Yazd is a hot desert city; the daily maximum reaches or exceeds 40 °C on about 35 days a year, with low humidity",
+   "source": "https://en.wikipedia.org/wiki/Yazd"
+  },
+  {
+   "claim": "Spoken: summer days 'pass forty degrees' (40 °C), rounded threshold from the climate data above",
+   "value": 40,
+   "derived": true,
+   "source": "derived from the Yazd climate figures (days at or above 40 °C)"
+  },
+  {
+   "claim": "Badgirs (wind-shafts) act as natural air conditioners; Yazd is nicknamed the City of Windcatchers",
+   "source": "https://en.wikipedia.org/wiki/Yazd"
+  },
+  {
+   "claim": "Problem: air near the ground in the desert is hot and dusty. Solution: a tall tower reaches higher winds, which blow stronger and cooler and are usually less dusty",
+   "source": "https://en.wikipedia.org/wiki/Windcatcher"
+  },
+  {
+   "claim": "Openings at the top catch the breeze and the wind pressure drives air down the shaft into the house; wind pressure generally dominates when the windcatcher works well",
+   "source": "https://en.wikipedia.org/wiki/Windcatcher"
+  },
+  {
+   "claim": "Problem: no wind. Solution: stack effect - hot, less dense air rises and escapes out the top via the tower; taller windcatchers have a stronger stack effect",
+   "source": "https://en.wikipedia.org/wiki/Windcatcher"
+  },
+  {
+   "claim": "Problem: moving hot air is still hot. Solution: combined with a qanat or pool, air comes into contact with cool earth and water and is cooled (evaporative cooling) before entering rooms",
+   "source": "https://makezine.com/article/science/heirloom-technology-yazds-windcatchers/"
+  },
+  {
+   "claim": "Qanats are underground channels that bring groundwater from the water table; Yazd has one of the largest qanat networks in the world",
+   "source": "https://en.wikipedia.org/wiki/Yazd"
+  },
+  {
+   "claim": "At Dowlatabad Garden, the air blowing in from the windcatcher is cooled over the fountain/pool beneath it before reaching the halls",
+   "source": "https://en.wikipedia.org/wiki/Dowlatabad_Garden"
+  },
+  {
+   "claim": "Problem: the sun bakes the whole city. Solution: buildings of clay, mud-brick and adobe insulate against the heat; the old town is a maze of narrow streets and roofed alleyways",
+   "source": "https://www.al-monitor.com/originals/2023/07/irans-ancient-wind-catchers-beat-heat-naturally"
+  },
+  {
+   "claim": "Yakhchal: shallow ice pools (30-50 cm deep) freeze on cold winter nights, shaded by a tall east-west wall; ice is stored in a thick-walled domed chamber, partly below ground",
+   "source": "https://en.wikipedia.org/wiki/Yakhch%C4%81l"
+  },
+  {
+   "claim": "The windcatcher of Dowlatabad Garden in Yazd is about 33.8 m tall (Iranica: 33.35 m above the pavilion roof), the tallest adobe windcatcher in the world",
+   "source": "https://en.wikipedia.org/wiki/Dowlatabad_Garden"
+  },
+  {
+   "claim": "Spoken: 'over thirty three metres' - true for both the 33.8 m and 33.35 m measurements",
+   "value": 33,
+   "derived": true,
+   "source": "derived from the Dowlatabad windcatcher height (33.35-33.8 m)"
+  },
+  {
+   "claim": "Dowlatabad Garden was commissioned around 1750 by Mohammad Taqi Khan Bafghi",
+   "source": "https://en.wikipedia.org/wiki/Dowlatabad_Garden"
+  },
+  {
+   "claim": "The Historic City of Yazd was inscribed on the UNESCO World Heritage List in 2017 (41st session, Krakow), Iran's first historic city on the list",
+   "source": "https://whc.unesco.org/en/list/1544"
+  }
+ ]
+}

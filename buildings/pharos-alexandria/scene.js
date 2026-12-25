@@ -225,7 +225,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dgm = new THREE.Group(); scene.add(dgm); dgm.visible = false;
   const R = 420, aF = -0.22, hF = 6, hT = 70, a1 = 0.32, a2 = 0.62;
   const P = (a, h = 0) => V(DG.x + (R + h) * Math.sin(a), -R + (R + h) * Math.cos(a), 0);
-  { const g = new THREE.CylinderGeometry(R, R, 60, 220, 1); g.rotateX(Math.PI / 2); const m = new THREE.Mesh(g, [fm(kit, 0x2c8db6), fm(kit, 0x1d5f80), fm(kit, 0x1d5f80)]); m.position.set(DG.x, -R, 0); m.receiveShadow = true; dgm.add(m); }
+  { const g = new THREE.CylinderGeometry(R, R, 60, 220, 1); g.rotateX(Math.PI / 2); const ct = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); const r = rng(4);
+      for (let i = 0; i < 64; i++) { x.fillStyle = ['#1d5f80', '#22688a', '#185574', '#2a7396'][i % 4]; x.fillRect(0, i * 8, 512, 8); }
+      for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(${r() < 0.5 ? '200,235,250' : '10,40,60'},${0.25 + r() * 0.4})`; x.beginPath(); x.arc(r() * 512, r() * 512, 1.5 + r() * 5, 0, 7); x.fill(); }
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(6, 6); return tx; })();
+    const capM = new THREE.MeshStandardMaterial({ map: ct, roughness: 0.8 });
+    const m = new THREE.Mesh(g, [fm(kit, 0x2c8db6), capM, capM]); m.position.set(DG.x, -R, 0); m.receiveShadow = true; dgm.add(m); }
   for (let a = aF - 0.2; a <= aF + 0.035; a += 0.012) { const b = kit.box(dgm, [6, 3, 58], 0, [0, 0, 0], { material: sand }); b.position.copy(P(a, -0.6)); b.rotation.z = -a; }
   { const rH = rng(3); for (let n = 0; n < 26; n++) { const a = aF - 0.19 + rH() * 0.15, z = -24 + rH() * 40; const h = kit.box(dgm, [6, 4 + rH() * 4, 6], 0, [0, 0, 0], { material: fm(kit, 0xe8d3a8) }); h.position.copy(P(a, 1)).setZ(z); h.rotation.z = -a; } }
   const dFire = fire(kit, dgm, 3.2); dFire.position.copy(P(aF, 0.8)); dFire.rotation.z = -aF;
@@ -240,8 +245,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const line1 = kit.rod(dgm, S1p.toArray(), E1.toArray(), 1.0, 0, { material: lineMat }); line1.position.z = 8;
   const S2p = P(aF, hT + 4), E2 = tangentLine(S2p, hT + 4, a2 + 0.1);
   const line2 = kit.rod(dgm, S2p.toArray(), E2.toArray(), 1.0, 0, { material: fm(kit, 0x3ad46a, { emissive: 0x20b040, emissiveIntensity: 0.5 }) }); line2.position.z = 8;
-  const caps = new THREE.InstancedMesh(new THREE.BoxGeometry(5, 0.6, 1.6), fm(kit, 0xeaf6fb), 260); dgm.add(caps); caps.frustumCulled = false;
-  const capData = []; { const rC = rng(13); for (let n = 0; n < 260; n++) capData.push([-0.55 + rC() * 1.4, -28 + rC() * 56, 0.004 + rC() * 0.01, rC() * 6]); }
+  const caps = new THREE.InstancedMesh(new THREE.BoxGeometry(7, 0.9, 2.4), fm(kit, 0xeaf6fb), 600); dgm.add(caps); caps.frustumCulled = false;
+  const capData = []; { const rC = rng(13); for (let n = 0; n < 600; n++) capData.push([-0.55 + rC() * 1.4, -29 + rC() * 58, 0.01 + rC() * 0.02, rC() * 6]); }
+  { const rC = rng(91); for (let n = 0; n < 26; n++) { const g = new THREE.Group(); g.position.set(DG.x - 200 + rC() * 500, 40 + rC() * 110, -160 + rC() * 200); dgm.add(g);
+      for (let q = 0; q < 3; q++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), cloudMat); m.scale.set(14 + rC() * 14, 6 + rC() * 5, 10 + rC() * 10); m.position.set((q - 1) * 16, rC() * 5, rC() * 8); g.add(m); } } }
 
   // ---------------- ships, boats, gulls ----------------
   const hookW = new THREE.Group(); scene.add(hookW); hookW.rotation.y = -Math.PI / 2;
@@ -251,6 +258,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const harbourShips = [];
   for (let n = 0; n < 6; n++) { const w = new THREE.Group(); scene.add(w); merchantShip(kit, w, [0x6b4426, 0x5a3a22, 0x7a4e2c][n % 3], [0xf2e6c8, 0xe8c9a0, 0xf6efe0][n % 3]); harbourShips.push({ w, n }); }
   const rowers = []; for (let n = 0; n < 5; n++) rowers.push(rowBoat(kit, scene, 3));
+  const hookGulls = [];
+  for (let n = 0; n < 10; n++) { const g = new THREE.Group(); scene.add(g); kit.box(g, [0.9, 0.25, 0.25], 0, [0, 0, 0], { material: fm(kit, 0xf4f4f0), center: true }); const wings = []; for (const s of [1, -1]) { const p = new THREE.Group(); g.add(p); kit.box(p, [0.5, 0.06, 1.1], 0, [0, 0, 0.55 * s], { material: fm(kit, 0xdfe3e6), center: true }); p.userData.s = s; wings.push(p); } g.scale.setScalar(1.4); hookGulls.push({ g, wings, n }); }
   const gulls = [];
   for (let n = 0; n < 16; n++) {
     const g = new THREE.Group(); scene.add(g);
@@ -299,6 +308,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- other bursts ----------------
   const tHitShip = 3.4;
   for (let tt = 0.2; tt < T0(2); tt += 0.55) { const r = reefRocks[Math.floor(tt * 7) % reefRocks.length].position; burst(spray, tt, [r.x, 0.4, r.z], [0, 1, 0.1], 16, 8, { spread: 0.9, life: 1.2, size: 1.0 }); }
+  for (let tt = 0; tt < tHitShip; tt += 0.18) burst(spray, tt, [HX + (tt * 10 % 2 < 1 ? 2.5 : -2.5), 0.4, 100 + 14 * tt + 13], [(tt * 10 % 2 < 1 ? 0.6 : -0.6), 0.9, 0.5], 14, 7, { spread: 0.8, life: 1.0, size: 0.9 });
   burst(spray, tHitShip, [HX, 0.5, RZ - 2], [0, 1, -0.3], 90, 13, { spread: 1.1, life: 1.8, size: 1.5 });
   burst(spray, tHitShip + 0.1, [HX + 3, 0.5, RZ + 2], [0.3, 1, 0], 50, 10, { spread: 1.0, life: 1.6, size: 1.3 });
   for (let tt = T0(1); tt < T0(3); tt += 0.3) burst(smoke, tt, [BF.x, BF.y + 2.5, BF.z], [0.15, 1, 0], 4, 3, { spread: 0.6, life: 2.4, size: 2.2, grow: true });
@@ -360,7 +370,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // sea follows the camera
     const cp = camera.position;
     sea.visible = m === 'world'; farSea.visible = m === 'world';
-    if (sea.visible) sea.userData.update(t, cp.x, cp.z, 0, inS(t, 0) ? 0.75 : 0.55);
+    if (sea.visible) sea.userData.update(t, cp.x, cp.z, 0, inS(t, 0) ? 1.05 : 0.55);
     dgm.visible = m === 'dgm'; uw.visible = m === 'uw'; seabed.visible = m === 'uw';
 
     // particles
@@ -383,6 +393,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       else { const zz = -60 - (n - 3) * 70, x = 380 - (((n * 150 + t * 8) % 700) + 700) % 700; w.position.set(x, Math.sin(t * 1.3 + n) * 0.3, zz); w.rotation.y = Math.PI; }
     });
     rowers.forEach((b, n) => { const x = -200 + (((n * 97 + t * 4) % 420) + 420) % 420; b.position.set(x, 0.1, 85 + n * 26); b.rotation.y = 0; animRow(b, t + n); });
+    hookGulls.forEach(({ g, wings, n }) => { g.visible = t < T0(1); const a = t * (0.9 + (n % 3) * 0.2) + n * 0.63, r = 8 + (n % 4) * 3; g.position.set(hookW.position.x + Math.cos(a) * r, 9 + (n % 5) * 2.2 + Math.sin(t * 2 + n) * 1.2, hookW.position.z + Math.sin(a) * r); g.rotation.y = -a; wings.forEach(w => (w.rotation.x = Math.sin(t * 10 + n) * 0.7 * w.userData.s)); });
     gulls.forEach(g => { const a = t * g.w + g.ph; g.g.position.set(Math.cos(a) * g.r, g.h + Math.sin(t * 0.9 + g.ph) * 3, Math.sin(a) * g.r); g.g.rotation.y = -a; g.wings.forEach(w => (w.rotation.x = Math.sin(t * 9 + g.ph) * 0.6 * w.userData.s)); g.g.visible = m === 'world' && t > T0(6); });
 
     // bonfire + beach people
@@ -401,7 +412,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       kit.growRod(line2, prog(t, T0(5) + 1.9, 1.8, ease.out));
       [dShip1, dShip2].forEach((w, n) => { const a = n ? a2 : a1; w.position.copy(P(a, 0.4 + Math.sin(t * 1.5 + n) * 0.5)); w.rotation.z = -a + Math.sin(t * 1.1 + n) * 0.03; });
       const d = new THREE.Object3D();
-      capData.forEach(([a0, z, sp, ph], i) => { const a = -0.55 + ((a0 + 0.55 + t * sp) % 1.4); d.position.copy(P(a, 0.2)).setZ(z); d.rotation.set(0, 0, -a); const s = 0.6 + 0.5 * Math.sin(t * 3 + ph); d.scale.set(s, 1, 1); d.updateMatrix(); caps.setMatrixAt(i, d.matrix); });
+      capData.forEach(([a0, z, sp, ph], i) => { const a = -0.55 + ((a0 + 0.55 + t * sp) % 1.4); d.position.copy(P(a, 0.2)).setZ(z); d.rotation.set(0, 0, -a); const s = 0.5 + 0.6 * Math.abs(Math.sin(t * 4 + ph)); d.scale.set(s, 1, s); d.updateMatrix(); caps.setMatrixAt(i, d.matrix); });
       caps.instanceMatrix.needsUpdate = true;
     }
 
@@ -508,21 +519,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera, { push: 0.16, drift: 0.35 }));
   // A · S0: low fast skim over the swell behind a merchant ship that hits a hidden reef
-  dir.follow(0, (t, u) => { const z = 46 + t * 13.6, k = ease.inOut(clamp((t - 2.6) / 2.5));
-    return { pos: [HX - lerp(22, 15, u), 3.4 + Math.sin(t * 1.6) * 0.35 + 3 * u, z], look: [HX + lerp(2, 0, k), lerp(4, 5, k), lerp(z + 60, RZ, k)] }; });
+  dir.follow(0, (t, u) => { const sp = hookW.position, a = lerp(-0.45, -2.85, u), r = lerp(16, 25, u), h = lerp(2.2, 7.5, u) + Math.sin(t * 1.6) * 0.3;
+    return { pos: [sp.x + Math.sin(a) * r, h, sp.z + Math.cos(a) * r], look: [sp.x, lerp(5, 4, u), sp.z + lerp(0, 6, u)] }; });
   // B · S1: orbit the beach bonfire
   dir.add({ t0: T0(1), orbit: { center: [BF.x, BF.y, BF.z], radius: 15, radius2: 10, height: 3.5, height2: 6, a0: 2.4, a1: 3.7, lookY: 2.2 }, push: 0, drift: 0 });
   // C · S2: from a ship far out: where is it?
-  dir.add({ t0: T0(2), from: { pos: [BF.x + 15, 7.5, -322], look: [BF.x + 12, 3, BF.z] }, to: { pos: [BF.x + 16.5, 6.8, -316], look: [BF.x + 8, 2.4, BF.z] }, push: 0, drift: 0 });
+  dir.add({ t0: T0(2), from: { pos: [BF.x + 21, 7.2, -323], look: [BF.x + 16, 3, BF.z] }, to: { pos: [BF.x + 22.5, 6.6, -317], look: [BF.x + 10, 2.4, BF.z] }, push: 0, drift: 0 });
   // D · S3–S4: curvature diagram, fire → ship, then back to the fire for "easy fix"
   dir.follow(T0(3), (t, u) => {
     const f = P(aF, 6), sh = P(a1, 10);
-    if (t < T0(4)) { const k = ease.cruise(clamp((t - T0(3)) / D(3))); const c = f.clone().lerp(sh, k); return { pos: [c.x - 30 + 40 * k, c.y + 30 + 40 * k, 120 + 140 * k], look: [c.x + 10, c.y - 4, 0] }; }
-    const k = clamp((t - T0(4)) / (T0(5) - T0(4))); return { pos: [lerp(sh.x + 10, f.x + 30, k), lerp(sh.y + 70, f.y + 40, k), lerp(260, 140, k)], look: [lerp(sh.x, f.x, k), lerp(sh.y, f.y + 10, k), 0] };
+    if (t < T0(4)) { const k = ease.cruise(clamp((t - T0(3)) / D(3))); const c = f.clone().lerp(sh, k); return { pos: [c.x - 35 + 45 * k, c.y + 16 + 44 * k, 55 + 175 * k], look: [c.x + 10, c.y - 4, 0] }; }
+    const k = clamp((t - T0(4)) / (T0(5) - T0(4))); return { pos: [lerp(sh.x + 10, f.x + 30, k), lerp(sh.y + 60, f.y + 30, k), lerp(230, 90, k)], look: [lerp(sh.x, f.x, k), lerp(sh.y, f.y + 10, k), 0] };
   });
   // E · S5: the pillar rises; sweep along the new sightline to the far ship
   dir.follow(T0(5), (t, u) => { const k = ease.cruise(u), f = P(aF, 40), sh = P(a2, 10); const c = f.clone().lerp(sh, ease.inOut(clamp((t - T0(5) - 1.2) / (D(5) - 1.2))));
-    return { pos: [c.x - 40 + 30 * k, c.y + 30, lerp(170, 250, k)], look: [c.x, c.y - 5, 0] }; });
+    return { pos: [c.x - 40 + 30 * k, c.y + 24, lerp(95, 220, k)], look: [c.x, c.y - 5, 0] }; });
   // F · S6: low aerial over the city roofs to the island tip
   dir.add({ t0: T0(6), from: { pos: [300, 48, 420], look: [120, 10, 200] }, to: { pos: [95, 40, 150], look: [0, 8, 0] }, push: 0, drift: 0.2 });
   // G · S7–S8: close on the footprint, tiers drop in, pull back
@@ -534,7 +545,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // I · S10: fuel at the base, tilt up to the fire
   dir.follow(T0(10), (t, u) => { const k = ease.inOut(clamp(u * 1.15)); return { pos: [lerp(30, 24, u), lerp(8, 10, u), lerp(52, 44, u)], look: [lerp(8, 0, k), lerp(6, Y2c + 2, k), lerp(22, 0, k)] }; });
   // J · S11: x-ray orbit, donkeys on the ramp
-  dir.add({ t0: T0(11), orbit: { center: [0, 0, 0], radius: 62, radius2: 48, height: 20, height2: 46, a0: 0.25, a1: 1.15, lookY: 30 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(11), orbit: { center: [0, 0, 0], radius: 60, radius2: 46, height: 18, height2: 46, a0: 0.0, a1: 1.7, lookY: 30 }, push: 0, drift: 0 });
   // K · S12: follow Gus up the tower
   dir.follow(T0(12), (t, u) => { const k = prog(t, T0(12), 2.15, ease.inOut), p = gusCurve.getPointAt(k);
     const rad = V(p.x, 0, p.z); const rl = rad.length(); if (rl > 0.01) rad.multiplyScalar(1 / rl); else rad.set(0.7, 0, 0.7);
@@ -548,13 +559,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t < T0(16)) { const k = ease.cruise(clamp((t - T0(15)) / D(15))); return { pos: [lerp(30, 44, k) + s, lerp(6, 9, k) + s * 0.5, lerp(46, 40, k)], look: [0, lerp(30, 45, k), 0] }; }
     const k = ease.cruise(clamp((t - T0(16)) / D(16))); return { pos: [lerp(90, 150, k), lerp(12, 22, k), lerp(110, 95, k)], look: [lerp(15, 45, k), lerp(52, 20, k), lerp(0, 5, k)] }; });
   // N · S17: Qaitbay rises on the same spot
-  dir.add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 120, radius2: 82, height: 42, height2: 24, a0: 1.0, a1: 0.1, lookY: 12 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 100, radius2: 66, height: 40, height2: 20, a0: 1.2, a1: -0.5, lookY: 12 }, push: 0, drift: 0 });
   // O · S18: underwater glide over the blocks
   dir.add({ t0: T0(18), from: { pos: [UW.x - 26, UW.y + 6, UW.z + 18], look: [UW.x - 4, UW.y + 1.5, UW.z + 2] }, to: { pos: [UW.x + 6, UW.y + 5, UW.z + 12], look: [UW.x + 14, UW.y + 2, UW.z - 6] }, push: 0, drift: 0.3 });
   // P · S19: golden-hour hero from the sea
   dir.follow(T0(19), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(150, 62, k), lerp(5, 46, k), lerp(-175, -66, k)], look: [0, lerp(42, 74, k), 0] }; });
   // Q · S20: Gus lands beside the fire
-  dir.add({ t0: T0(20), from: { pos: [19, Y3 + 5, 21], look: [3.5, Y3 + 0.8, 3.5] }, to: { pos: [11, Y3 + 3.6, 12], look: [3.5, Y3 + 1.2, 3.5] }, push: 0.08, drift: 0.6 });
+  dir.add({ t0: T0(20), orbit: { center: [4.1, Y3, 4.1], radius: 11, radius2: 6.5, height: 4, height2: 2.2, a0: 0.1, a1: 1.7, lookY: 1.1 }, push: 0, drift: 0 });
 
   // HUD placement + caption-band guard for bubbles (after the camera is set)
   const _f = new THREE.Vector3(), _r = new THREE.Vector3(), _u = new THREE.Vector3();
