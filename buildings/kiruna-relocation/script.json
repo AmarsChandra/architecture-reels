@@ -1,0 +1,90 @@
+{
+ "slug": "kiruna-relocation",
+ "title": "How Kiruna moved a whole town",
+ "sentences": [
+  {
+   "text": "Your Arctic town sits on top of an iron mine, and the mine keeps digging toward your houses.",
+   "visual": "fly low over snowy wooden town, mine headframe and ore trains behind, cars and people moving"
+  },
+  {
+   "text": "Ore gets blasted more than a kilometre underground, and the rock above caves in to fill the hole.",
+   "visual": "cross-section cut: tilted ore body, levels, rock blocks falling into the void, label > 1 km"
+  },
+  {
+   "text": "Trouble is, that collapse creeps sideways, so the ground cracks and sinks toward the town centre.",
+   "visual": "cracks race across the street toward houses, ground sinks, houses tilt"
+  },
+  {
+   "text": "So you try the obvious fix, and just stop mining.",
+   "visual": "ore train halts, headframe wheel stops, lights go out"
+  },
+  {
+   "text": "But the mine is the reason the town exists, so everyone would leave anyway.",
+   "visual": "people with suitcases walk out, shops shutter"
+  },
+  {
+   "text": "Plan B, you prop the ground up with giant pillars.",
+   "visual": "cross-section: concrete pillars shoot up into the caving void"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "pillars buckle"
+  },
+  {
+   "text": "You'd be holding up a falling mountain of rock, forever.",
+   "visual": "pillars crumble under falling blocks"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "whole town glows, arrow appears pointing east"
+  },
+  {
+   "text": "If the ground won't stay put, the town moves instead, about three kilometres east.",
+   "visual": "map view, dashed route east, label 3 km"
+  },
+  {
+   "text": "You start with a brand new city centre, built from scratch on solid ground.",
+   "visual": "new blocks rise with cranes, city hall appears"
+  },
+  {
+   "text": "Then you jack the wooden houses up, slide huge trailers underneath, and drive them to new streets.",
+   "visual": "red wooden house lifted onto trailer, driven along road"
+  },
+  {
+   "text": "Gus the pigeon hitches a ride on the chimney and starts shouting directions.",
+   "visual": "Gus on moving house roof, bubble 'LEFT!'"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "giant wooden church with tall roof revealed close"
+  },
+  {
+   "text": "The old wooden church is forty metres wide and weighs about six hundred and seventy tonnes.",
+   "visual": "church dimension rods, label 670 t"
+  },
+  {
+   "text": "So engineers jack it up and slide in two remote controlled transporters, twenty eight axle lines each.",
+   "visual": "church rises on jacks, SPMT trains roll under, wheels close"
+  },
+  {
+   "text": "For the grand finale, the whole church rolls five kilometres through town in one piece.",
+   "visual": "church convoy on road, crowd lining route, label 5 km"
+  },
+  {
+   "text": "It crawls at half a kilometre an hour, ten times slower than walking, so the trip takes two days.",
+   "visual": "walker overtakes church, day/night flicker, label 2 days"
+  },
+  {
+   "text": "Over a century old, it now stands on its new site, fully intact.",
+   "visual": "church settles on new foundation in new town"
+  },
+  {
+   "text": "And that, my friend, is how you design the Kiruna relocation in Sweden.",
+   "visual": "golden hour hero orbit of new town and church, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on church roof"
+  }
+ ]
+}

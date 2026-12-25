@@ -1,0 +1,95 @@
+{
+ "slug": "tacoma-narrows-bridge",
+ "title": "How the Tacoma Narrows Bridge was designed",
+ "sentences": [
+  {
+   "text": "It's nineteen forty, and you must hang a cheap, elegant road across a windy strait in Washington.",
+   "visual": "low fast fly over choppy strait between wooded shores, ferry and cars queued, wind streaks"
+  },
+  {
+   "text": "So you go slim: two lanes, twenty eight hundred feet of span, and a deck just eight feet deep.",
+   "visual": "towers rise, cables drape, ribbon-thin deck slides across; 2,800 FT and 8 FT labels"
+  },
+  {
+   "text": "Solid steel plates replace a deep truss, saving a fortune.",
+   "visual": "close along the deck edge: solid plate girder, coins/money label, cars driving"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in along the deck as it begins to ripple"
+  },
+  {
+   "text": "The span is three hundred and fifty times the girder depth, so the deck bends like a ruler.",
+   "visual": "side diagram: 350 : 1 label, deck flexes up and down"
+  },
+  {
+   "text": "On windy days, the road rolls in waves, and the crew nicknames it Galloping Gertie.",
+   "visual": "cars ride up and down a travelling wave, GALLOPING GERTIE label",
+   "say": "On windy days, the road rolls in waves, and the crew nicknames it Galloping Gurtee."
+  },
+  {
+   "text": "Trouble is, on November seventh, a forty mile an hour wind arrives.",
+   "visual": "wind streaks thicken over the strait, 40 MPH label, flags snap"
+  },
+  {
+   "text": "The deck starts twisting, one edge rising twenty eight feet above the other.",
+   "visual": "close side view: deck rolls about its axis, lamp posts tilt, 28 FT label"
+  },
+  {
+   "text": "No people were killed, but the center span tears loose and falls into the water.",
+   "visual": "centre span segments snap off and fall, big splash"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "empty towers with dangling hangers"
+  },
+  {
+   "text": "The wind wasn't just pushing.",
+   "visual": "cross-section of the old deck in wind, streamlines"
+  },
+  {
+   "text": "Each twist tilts the girders into the wind, which shoves harder, so every swing grows.",
+   "visual": "cross-section rotates with curved twisting arrows growing, FLUTTER label"
+  },
+  {
+   "text": "A fifty four foot wind tunnel model shows the same flutter.",
+   "visual": "wind tunnel with fan spinning and model bridge twisting inside, 54 FT MODEL label"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "new towers on the old piers"
+  },
+  {
+   "text": "In nineteen fifty, the new bridge gets an open truss thirty three feet deep, so wind blows through.",
+   "visual": "deep open truss deck slides across, wind streaks pass through the gaps, 33 FT label"
+  },
+  {
+   "text": "That's four times deeper, braced top and bottom so the deck can't twist.",
+   "visual": "x bracing grows top and bottom, 4x label, deck stays still in wind"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "traffic flows across the stiff bridge"
+  },
+  {
+   "text": "In two thousand seven, a twin opens right beside it, with the same deep truss.",
+   "visual": "second bridge rises beside the first, cars on both"
+  },
+  {
+   "text": "Gus shows up to surf the famous waves, but the deck refuses to budge.",
+   "visual": "Gus lands on the truss rail, spreads wings, nothing moves, bubble 'Boring!'"
+  },
+  {
+   "text": "For the grand finale, later bridges swap trusses for wing-shaped steel boxes, starting with Britain's Severn Bridge.",
+   "visual": "box deck cross-section with smooth streamlines flowing around it, WING-SHAPED BOX label"
+  },
+  {
+   "text": "And that, my friend, is how you design the Tacoma Narrows Bridge in Tacoma.",
+   "visual": "golden hour fly past along the twin bridges, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the tower top, Next? bubble, camera orbits"
+  }
+ ]
+}

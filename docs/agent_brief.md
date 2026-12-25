@@ -17,6 +17,7 @@ Create `buildings/SLUG/` with `facts.json`, `script.json`, `scene.js` (+ optiona
 2. **Script** (`script.json`): 230–290 words, 16–22 sentences, each with a `visual`. Aim for 72–80 s of voice.
    - Hook: sentence 1 states the brief or constraint in second person, ≤ 20 words.
    - Naive version first, then 4+ problem beats using our vocabulary: "Small problem.", "Trouble is,", "But", "Here's the twist.", "Easy fix.", "Now the fun part.", "For the grand finale,".
+   - If the voice mispronounces a foreign or unusual word, add a "say" field to that sentence in script.json with a phonetic respelling (e.g. "kuh-naht" for qanat). voice.py speaks "say"; captions still show "text".
    - Exactly one gag with our mascot **Gus the pigeon**.
    - Second-to-last sentence: "And that, my friend, is how you design <Name> in <City>."
    - Last sentence: "Follow, and Gus picks the next building."

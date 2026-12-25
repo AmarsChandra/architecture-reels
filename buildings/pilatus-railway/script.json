@@ -1,0 +1,92 @@
+{
+ "slug": "pilatus-railway",
+ "title": "How the Pilatus Railway was designed",
+ "sentences": [
+  {
+   "text": "You must run a train up a Swiss mountain, on track as steep as forty eight percent.",
+   "visual": "lake shore station, people, train at the foot of a huge steep slope, label 48%"
+  },
+  {
+   "text": "So you start simple, with normal wheels on normal rails.",
+   "visual": "plain rails climb the slope, little car starts up"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "close on wheels, Gus lands on the car roof"
+  },
+  {
+   "text": "Steel on steel barely grips, so on that slope the wheels just spin and slide back down.",
+   "visual": "wheels spin, sparks, car slides back"
+  },
+  {
+   "text": "So you add a toothed rail in the middle, with a cogwheel that climbs it like a ladder.",
+   "visual": "vertical-tooth rack appears, cog engages, car climbs"
+  },
+  {
+   "text": "Trouble is, at forty eight percent, the cog pushes so hard it can ride up out of the teeth.",
+   "visual": "close on cog lifting out of rack, warning"
+  },
+  {
+   "text": "One slip, and your passengers get a very fast trip back to the lake.",
+   "visual": "car rolls back down, people bubbles"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "rack rotates onto its side"
+  },
+  {
+   "text": "Engineer Eduard Locher turns the rack on its side, with teeth sticking out left and right.",
+   "say": "Engineer Ed-wahrd Lokker turns the rack on its side, with teeth sticking out left and right.",
+   "visual": "close on double-sided horizontal rack, label LOCHER RACK"
+  },
+  {
+   "text": "Two flat cogwheels grip it from both sides, so the push goes sideways and they can't climb out.",
+   "visual": "two horizontal cogs spin and clamp the rack, car climbs steadily"
+  },
+  {
+   "text": "But with a rack sticking out sideways, normal track switches won't work.",
+   "visual": "junction where the rack blocks a normal switch, red X"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on junction"
+  },
+  {
+   "text": "You slide whole pieces of track sideways on a traverser, or flip them over on a rotating drum.",
+   "visual": "traverser deck slides the car to the passing track; rotating drum flips a straight track over to a curved one"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly up the slope"
+  },
+  {
+   "text": "On that slope, a normal carriage would dump every passenger into a pile at the back.",
+   "visual": "flat-floored car tilts, people slide to back"
+  },
+  {
+   "text": "So you build the cars like a staircase, each compartment a step higher, so the seats stay level.",
+   "visual": "stepped slanted car, level seats with people"
+  },
+  {
+   "text": "Gus the pigeon parks on the rack to grab a crumb, and two cogwheels shove him off from both sides.",
+   "visual": "Gus on rack pecking, car approaches, cogs bump him, he flutters off, bubble"
+  },
+  {
+   "text": "The line opens in eighteen eighty nine, with steam cars climbing about four point six kilometres of track.",
+   "visual": "steam car puffs up the long line, label 1889, 4.6 km"
+  },
+  {
+   "text": "For the grand finale, in nineteen thirty seven the line goes electric, climbing more than sixteen hundred metres in about half an hour.",
+   "visual": "overhead wires appear, red electric car climbs, label 1937, height bar 1,635 m"
+  },
+  {
+   "text": "And that, my friend, is how you design the Pilatus Railway in Switzerland.",
+   "say": "And that, my friend, is how you design the Pih-lah-tuss Railway in Switzerland.",
+   "visual": "golden hour hero shot of the mountain and the train, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus flies up to the summit station next to the train"
+  }
+ ]
+}

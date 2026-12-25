@@ -1,0 +1,24 @@
+{
+ "building": "Metropolitan Area Outer Underground Discharge Channel (G-Cans)",
+ "city": "Kasukabe, Saitama (Greater Tokyo)",
+ "architect": "MLIT Kanto Regional Development Bureau, Edogawa River Office (owner/operator)",
+ "year": 2006,
+ "facts": [
+  {"claim": "Problem: the Nakagawa/Ayase basin is a low, dish-shaped area ringed by the Tone, Edo and Arakawa rivers; water collects there and the rivers have gentle slopes, so it drains slowly to the sea", "source": "https://www.ktr.mlit.go.jp/edogawa/edogawa00576.html"},
+  {"claim": "Problem: rapid urbanisation paved the basin, so rain runs straight into the small rivers and floods them", "source": "https://www.ktr.mlit.go.jp/edogawa/edogawa00576.html"},
+  {"claim": "Solution: an underground river that diverts flood water from small and medium rivers (incl. the Nakagawa) to the larger Edo River", "source": "https://www.ktr.mlit.go.jp/edogawa/edogawa00576.html"},
+  {"claim": "Water is taken in from 5 rivers/channels: Nakagawa, Kuramatsu, Otoshi-Furutone, No.18 channel and Komatsu (Koumatsu) river", "value": 5, "source": "https://www.ktr.mlit.go.jp/edogawa/edogawa00354.html"},
+  {"claim": "Intake by overflow levee (etsuryu-tei): a section of bank built lower on purpose; when the river rises above it, water spills into the intake by gravity, past screens that stop debris", "source": "https://www.ktr.mlit.go.jp/edogawa/edogawa00354.html"},
+  {"claim": "Five vertical shafts, each about 70 m deep with an inner diameter of about 30 m", "value": [5, 70, 30], "source": "https://www.ktr.mlit.go.jp/edogawa/edogawa00354.html"},
+  {"claim": "Shafts 3 and 5 use drop-shaft (vortex along the wall) design to soften the fall", "source": "https://www.ktr.mlit.go.jp/edogawa/edogawa00354.html"},
+  {"claim": "Tunnel 6.3 km long, about 50 m underground, inner diameter 10 m, under National Route 16", "value": [6.3, 50, 10], "source": "https://www.nippon.com/ja/views/b06302/"},
+  {"claim": "Pressure-adjusting (surge) tank weakens the force of the incoming water; 22 m underground, 177 m long, 78 m wide, 18 m high", "value": [177, 78, 18, 22], "source": "https://www.ktr.mlit.go.jp/edogawa/edogawa00353.html"},
+  {"claim": "59 pillars, each 7 m deep, 2 m wide, 18 m tall, about 500 tonnes; they hold the ceiling and counter buoyancy because the tank sits below a high groundwater table", "value": [59, 500], "source": "https://www.ktr.mlit.go.jp/edogawa/edogawa00353.html"},
+  {"claim": "Showa drainage pump station: 4 pumps of 50 m3/s each, 200 m3/s total, driven by gas turbines adapted from aircraft engines (14,000 hp), lift height 14 m, discharging into the Edo River", "value": [4, 50, 200, 14000], "source": "https://www.ktr.mlit.go.jp/edogawa/edogawa00352.html"},
+  {"claim": "200 m3/s at full power is about one 25 m elementary-school swimming pool per second (MLIT's own comparison)", "value": 200, "source": "https://www.ktr.mlit.go.jp/edogawa/edogawa00352.html"},
+  {"claim": "Works started March 1993, partial operation June 2002, full operation June 2006; cost about 230 billion yen", "value": [1993, 2002, 2006], "source": "https://www.ktr.mlit.go.jp/ktr_content/content/000053312.pdf"},
+  {"claim": "Derived/rounded: shaft depth spoken as 'about seventy' metres (official: approx. 70 m; excavation up to 76.5 m)", "value": 70, "derived": true, "source": "derived from https://www.ktr.mlit.go.jp/edogawa/edogawa00354.html"},
+  {"claim": "Derived/rounded: pillar weight spoken as 'around five hundred' tonnes (official: approx. 500 t)", "value": 500, "derived": true, "source": "derived from https://www.ktr.mlit.go.jp/edogawa/edogawa00353.html"},
+  {"claim": "Derived/rounded: shaft width spoken as 'thirty metres' (official: inner diameter approx. 30 m)", "value": 30, "derived": true, "source": "derived from https://www.ktr.mlit.go.jp/edogawa/edogawa00354.html"}
+ ]
+}

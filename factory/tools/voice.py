@@ -9,7 +9,7 @@ s=json.load(open(f"{p}/script.json"))["sentences"]
 GAP,LEAD,TAIL=0.12,0.0,0.7
 out=[np.zeros(int(24000*LEAD),np.float32)];timing=[];t=LEAD
 for i,x in enumerate(s):
-    a,sr=k.create(x["text"],voice=voice,speed=speed,lang="en-us")
+    a,sr=k.create(x.get("say",x["text"]),voice=voice,speed=speed,lang="en-us")
     e=np.abs(a)>0.01;idx=np.where(e)[0];a=a[max(0,idx[0]-240):idx[-1]+480]
     timing.append({"i":i,"t0":round(t,3),"t1":round(t+len(a)/sr,3),"text":x["text"]})
     out+= [a,np.zeros(int(sr*GAP),np.float32)];t+=len(a)/sr+GAP

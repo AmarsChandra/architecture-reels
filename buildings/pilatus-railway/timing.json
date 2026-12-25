@@ -1,0 +1,131 @@
+{
+ "duration": 79.905,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 3.924,
+   "text": "You must run a train up a Swiss mountain, on track as steep as forty eight percent."
+  },
+  {
+   "i": 1,
+   "t0": 4.044,
+   "t1": 7.072,
+   "text": "So you start simple, with normal wheels on normal rails."
+  },
+  {
+   "i": 2,
+   "t0": 7.192,
+   "t1": 8.069,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 8.189,
+   "t1": 12.687,
+   "text": "Steel on steel barely grips, so on that slope the wheels just spin and slide back down."
+  },
+  {
+   "i": 4,
+   "t0": 12.807,
+   "t1": 16.794,
+   "text": "So you add a toothed rail in the middle, with a cogwheel that climbs it like a ladder."
+  },
+  {
+   "i": 5,
+   "t0": 16.914,
+   "t1": 21.79,
+   "text": "Trouble is, at forty eight percent, the cog pushes so hard it can ride up out of the teeth."
+  },
+  {
+   "i": 6,
+   "t0": 21.91,
+   "t1": 25.329,
+   "text": "One slip, and your passengers get a very fast trip back to the lake."
+  },
+  {
+   "i": 7,
+   "t0": 25.449,
+   "t1": 26.226,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 8,
+   "t0": 26.346,
+   "t1": 30.899,
+   "text": "Engineer Eduard Locher turns the rack on its side, with teeth sticking out left and right."
+  },
+  {
+   "i": 9,
+   "t0": 31.019,
+   "t1": 35.695,
+   "text": "Two flat cogwheels grip it from both sides, so the push goes sideways and they can't climb out."
+  },
+  {
+   "i": 10,
+   "t0": 35.815,
+   "t1": 39.42,
+   "text": "But with a rack sticking out sideways, normal track switches won't work."
+  },
+  {
+   "i": 11,
+   "t0": 39.54,
+   "t1": 40.249,
+   "text": "Easy fix."
+  },
+  {
+   "i": 12,
+   "t0": 40.369,
+   "t1": 44.819,
+   "text": "You slide whole pieces of track sideways on a traverser, or spin them on a turntable."
+  },
+  {
+   "i": 13,
+   "t0": 44.939,
+   "t1": 45.884,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 14,
+   "t0": 46.004,
+   "t1": 50.119,
+   "text": "On that slope, a normal carriage would dump every passenger into a pile at the back."
+  },
+  {
+   "i": 15,
+   "t0": 50.239,
+   "t1": 55.117,
+   "text": "So you build the cars like a staircase, each compartment a step higher, so the seats stay level."
+  },
+  {
+   "i": 16,
+   "t0": 55.237,
+   "t1": 60.215,
+   "text": "Gus the pigeon parks on the rack to grab a crumb, and two cogwheels shove him off from both sides."
+  },
+  {
+   "i": 17,
+   "t0": 60.335,
+   "t1": 65.926,
+   "text": "The line opens in eighteen eighty nine, with steam cars climbing about four point six kilometres of track."
+  },
+  {
+   "i": 18,
+   "t0": 66.046,
+   "t1": 73.423,
+   "text": "For the grand finale, in nineteen thirty seven the line goes electric, climbing more than sixteen hundred metres in about half an hour."
+  },
+  {
+   "i": 19,
+   "t0": 73.543,
+   "t1": 77.207,
+   "text": "And that, my friend, is how you design the Pilatus Railway in Switzerland."
+  },
+  {
+   "i": 20,
+   "t0": 77.327,
+   "t1": 79.085,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

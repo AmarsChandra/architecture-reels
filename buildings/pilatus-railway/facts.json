@@ -1,0 +1,68 @@
+{
+ "building": "Pilatus Railway (Pilatusbahn)",
+ "city": "Alpnachstad to Pilatus Kulm, near Lucerne, Switzerland",
+ "architect": "Eduard Locher (engineer)",
+ "year": 1889,
+ "facts": [
+  {
+   "claim": "Steepest rack (cogwheel) railway in the world, maximum gradient 48% (480 per mille), average about 35%",
+   "source": "https://www.asme.org/about-asme/engineering-history/landmarks/220-pilatusbahn"
+  },
+  {
+   "claim": "Line length 4,618 m (about 4.6 km; ASME gives 4.62 km)",
+   "source": "https://pilatus.ch/en/discover/cogwheel-railway/technical-details"
+  },
+  {
+   "claim": "Spoken as 'about four point six kilometres': 4,618 m rounded to 4.6 km",
+   "value": 4.6,
+   "source": "derived from the 4,618 m line length",
+   "derived": true
+  },
+  {
+   "claim": "Height difference 1,635 m, from Alpnachstad (about 440 m) to Pilatus Kulm (2,073 m)",
+   "source": "https://pilatus.ch/en/discover/cogwheel-railway/technical-details"
+  },
+  {
+   "claim": "Spoken as 'more than sixteen hundred metres': 1,635 m is more than 1600 m",
+   "value": 1600,
+   "source": "derived from the 1,635 m height difference",
+   "derived": true
+  },
+  {
+   "claim": "Ordinary rack systems of the time risked the cogwheel climbing (riding) up out of the rack on the steepest grades; the Abt system was limited to about 1 in 4 (25%)",
+   "source": "https://www.asme.org/wwwasmeorg/media/ResourceFiles/AboutASME/Who We Are/Engineering History/Landmarks/220-Pilatusbahn-1882.pdf"
+  },
+  {
+   "claim": "Eduard Locher turned the rack on its side: a central rack with horizontal teeth on both sides, engaged by two horizontal cogwheels on vertical shafts, which cannot climb out and also keep the car centred on the track",
+   "source": "https://en.wikipedia.org/wiki/Eduard_Locher"
+  },
+  {
+   "claim": "The Locher rack is used on no other public railway",
+   "source": "https://en.wikipedia.org/wiki/Pilatus_Railway"
+  },
+  {
+   "claim": "No conventional points or switches on the line; tracks are changed with rotating track turners (turntables) and sliding traversers",
+   "source": "https://en.wikipedia.org/wiki/Pilatus_Railway"
+  },
+  {
+   "claim": "Railcars built with inclined passenger compartments to match the grade, so passengers sit comfortably on a gradient as steep as 1 in 2",
+   "source": "https://www.loco-info.com/view.aspx?id=13121; https://wondersofworldengineering.com/pilatus-railway.html"
+  },
+  {
+   "claim": "Construction began in 1886 (March/April); the line opened on 4 June 1889 with steam railcars combining engine, boiler and passenger compartment on one chassis",
+   "source": "https://www.asme.org/about-asme/engineering-history/landmarks/220-pilatusbahn"
+  },
+  {
+   "claim": "Electrified in 1937 (15 May 1937), steam railcars replaced by electric railcars on 1,550 V DC overhead power",
+   "source": "https://www.asme.org/about-asme/engineering-history/landmarks/220-pilatusbahn"
+  },
+  {
+   "claim": "Trip from Alpnachstad to Pilatus Kulm takes around 30 minutes (spoken as 'about half an hour')",
+   "source": "https://pilatus.ch/en/discover/cogwheel-railway"
+  },
+  {
+   "claim": "800 mm gauge; crossing point at intermediate station Aemsigen",
+   "source": "https://www.railwaygazette.com/passenger/2021/02/16/steepest-rack-railway-launches-modernisation-programme/"
+  }
+ ]
+}

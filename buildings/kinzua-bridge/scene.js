@@ -435,14 +435,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [a.x + n.x * side - d.x * 10, a.y + 5 - u, a.z + n.z * side - d.z * 10], look: [a.x + d.x * 8, a.y + 1.5, a.z + d.z * 8] };
   });
   dir.add({ t0: T0(4), from: { pos: [-44, 8, -30], look: [-20, 7, 0] }, to: { pos: [0, 14, -27], look: [-20, 10, 0] }, drift: 0.2 });
-  dir.add({ t0: T0(6), from: { pos: [-272, 55, -78], look: [-205, 48, 0] }, to: { pos: [110, 80, -96], look: [175, 52, 0] }, push: 0.05, drift: 0.1, ease: ease.linear });
+  dir.add({ t0: T0(6), from: { pos: [-250, 100, -72], look: [-185, 55, 0] }, to: { pos: [110, 80, -96], look: [175, 52, 0] }, push: 0.05, drift: 0.1, ease: ease.linear });
   dir.add({ t0: T0(7), from: { pos: [-6, DECK - 2, -46], look: [6, DECK - 5, 0] }, to: { pos: [8, DECK + 1, -36], look: [10, DECK - 9, 0] }, push: 0.05, drift: 0.25 });
   dir.follow(T0(8), (t, u) => {
     const hx = lerp(-300, 150, prog(t, T0(8), D(8) + 0.2, ease.linear));
     return { pos: [hx - 22 + u * 8, DECK + 6 - u * 3, -20 + u * 3], look: [hx - 6, DECK - 3, 0] };
   });
   dir.add({ t0: T0(9), from: { pos: [-88, DECK - 26, -34], look: [-55, DECK + 1, 0] }, to: { pos: [-62, DECK - 20, -28], look: [-35, DECK + 2, 0] }, push: 0, drift: 0.2 });
-  dir.follow(T0(10), (t, u) => { const x = steelFront(t); return { pos: [x - 42, 54 - u * 8, -46], look: [x + 4, 46, 0] }; });
+  dir.follow(T0(10), (t, u) => { const x = steelFront(t); const my = (DECK + ground(x + 4, 0)) / 2; return { pos: [x - 40, my + 8 - u * 6, -24], look: [x + 4, my, 0] }; });
   { const w = tw[7], [lx, lz] = w.legs[0]; dir.add({ t0: T0(11), orbit: { center: [TX[7] + lx, w.base, lz], radius: 10, radius2: 6.5, height: 3.5, height2: 2.2, a0: 2.4, a1: 3.7, lookY: 0.6 }, push: 0 }); }
   dir.add({ t0: T0(12), from: { pos: [-262, DECK + 2.6, -7], look: [-160, DECK + 1, 0] }, to: { pos: [-212, DECK + 4.5, -9], look: [-100, DECK - 2, 0] }, push: 0, drift: 0.12 });
   dir.add({ t0: T0(13), from: { pos: [-150, 72, -112], look: [-40, 48, 30] }, to: { pos: [-20, 72, -132], look: [90, 44, 30] }, push: 0.06, drift: 0.12, ease: ease.linear });
@@ -455,7 +455,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       return { pos: near.map((v, j) => lerp(v, far[j], k)), look: lN.map((v, j) => lerp(v, lF[j], k)) };
     });
   }
-  dir.add({ t0: T0(17), orbit: { center: [gSpot.x, gSpot.y, gSpot.z], radius: 5.0, radius2: 4.0, height: 0.9, height2: 0.75, a0: Math.PI - 0.95, a1: Math.PI - 0.25, lookY: -0.3 }, push: 0 });
+  dir.add({ t0: T0(17), orbit: { center: [gSpot.x, gSpot.y, gSpot.z], radius: 5.0, radius2: 4.0, height: 0.9, height2: 0.75, a0: Math.PI - 1.25, a1: Math.PI - 0.15, lookY: -0.3 }, push: 0 });
   dir.add({ t0: T0(18), from: { pos: [-288, DECK + 5, -22], look: [-232, DECK, 0] }, to: { pos: [-186, DECK + 3, -15], look: [-140, DECK, 0] }, push: 0, drift: 0.1 });
   dir.follow(T0(19), (t, u) => {
     const x = lerp(-236, GX + 0.5, ease.inOut(clamp(u / 0.8)));

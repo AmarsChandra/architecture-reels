@@ -1,0 +1,74 @@
+{
+ "building": "Kiruna relocation",
+ "city": "Kiruna, Sweden",
+ "architect": "Town relocation (new centre around Kristallen city hall by Henning Larsen); Kiruna Church by Gustaf Wickman",
+ "year": 2025,
+ "facts": [
+  {
+   "claim": "Kiirunavaara iron-ore body is more than 4 km long and dips about 55-60 degrees east, toward and under the town",
+   "source": "https://papers.acg.uwa.edu.au/d/2205_53_Sjoberg/53_Sjoberg.pdf"
+  },
+  {
+   "claim": "Mined by sublevel caving: the hangingwall rock deliberately caves in to fill the voids left by ore extraction, causing fracturing and ground deformation that has progressed east toward the city",
+   "source": "https://papers.acg.uwa.edu.au/d/1704_25_Sjoberg/25_Sjoberg.pdf"
+  },
+  {
+   "claim": "Main haulage level is Level 1365, roughly 1,100 m below the ground surface, i.e. more than a kilometre underground",
+   "source": "https://lkab.com/en/news/the-future-of-sublevel-caving-is-being-assessed/"
+  },
+  {
+   "claim": "As early as 2004 the mine operator warned subsidence would form surface cracks and damage the town's buildings and infrastructure; relocation expected to be complete around 2035",
+   "source": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/moving-the-city-of-kiruna"
+  },
+  {
+   "claim": "The mine's expansion pushed its western border underneath the town, leading to cracked foundations; the town exists because of the mine (founded around it c. 1900)",
+   "source": "https://www.autodesk.com/design-make/articles/kiruna-relocation"
+  },
+  {
+   "claim": "The new town centre is being built about 3 km east of the old one",
+   "value": 3,
+   "source": "https://www.dezeen.com/2018/11/22/kiruna-town-hall-henning-larsen-sweden-artic-circle/"
+  },
+  {
+   "claim": "About 3,000 homes and around 6,000 people need to move",
+   "source": "https://www.smithsonianmag.com/travel/instead-being-swallowed-mine-swedish-arctic-town-moving-180955314/"
+  },
+  {
+   "claim": "New city hall 'Kristallen' (Henning Larsen) was the first building of the new centre, opened November 2018",
+   "source": "https://henninglarsen.com/projects/kiruna-city-hall"
+  },
+  {
+   "claim": "Historic wooden houses (e.g. Gustaf Wickman's 'Yellow Row', Hjalmar Lundbohmsgarden) lifted onto trailers and driven to new sites from 2019; contractor lists 12 iconic wooden houses",
+   "source": "https://www.volvotrucks.com/en-en/news-stories/stories/2019/nov/the-assignment-kiruna.html"
+  },
+  {
+   "claim": "Kiruna Church built 1909-1912 to Gustaf Wickman's design; about 40 x 40 x 37 m; over a hundred years old when moved",
+   "source": "https://en.wikipedia.org/wiki/Kiruna_Church"
+  },
+  {
+   "claim": "Church weight 672 tonnes (Wikipedia 672.4 t; Dezeen 672 t; Construction Index 'about 670 tonnes'; Mammoet-sourced reports give 713 t). Spoken as 'about six hundred and seventy tonnes'",
+   "value": 670,
+   "derived": true,
+   "source": "https://www.dezeen.com/2025/08/20/kiruna-church-relocation-sweden/"
+  },
+  {
+   "claim": "Mammoet jacked the church up 1.3 m onto steel beams and moved it on two trains of 28 SPMT axle lines",
+   "value": 28,
+   "source": "https://www.mammoet.com/news/mammoet-successfully-relocates-kiruna-church/"
+  },
+  {
+   "claim": "Moved in one piece about 5 km at about 0.5 km/h over two days, 19-20 August 2025",
+   "source": "https://newatlas.com/architecture/kiruna-church-relocation-sweden"
+  },
+  {
+   "claim": "Derived comparison: typical walking pace ~5 km/h vs the church's 0.5 km/h = about 10 times slower than walking",
+   "value": 10,
+   "source": "derived from 0.5 km/h (New Atlas) and a typical ~5 km/h walking speed",
+   "derived": true
+  },
+  {
+   "claim": "The church's separate belfry (about 90-99 t) was moved a few days later",
+   "source": "https://www.themover.co.uk/news/2025/09/22/mammoet-safely-relocates-historic-church"
+  }
+ ]
+}

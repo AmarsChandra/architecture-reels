@@ -1,0 +1,81 @@
+{
+ "building": "Tacoma Narrows Bridge",
+ "city": "Tacoma",
+ "architect": "Washington State Toll Bridge Authority (1940 bridge: Leon Moisseiff, consulting engineer)",
+ "year": 1940,
+ "facts": [
+  {
+   "claim": "The first Tacoma Narrows Bridge opened to traffic on July 1, 1940, across the Tacoma Narrows of Puget Sound, Washington State",
+   "value": 1940,
+   "source": "https://wsdot.wa.gov/tnbhistory/1940-bridge.htm"
+  },
+  {
+   "claim": "1940 bridge center span 2,800 ft (2800 feet), a two-lane roadway",
+   "value": 2800,
+   "source": "https://wsdot.wa.gov/tnbhistory/1940-bridge.htm"
+  },
+  {
+   "claim": "Stiffened by two solid steel plate girders only 8 ft deep (Eldridge's earlier design used 25 ft deep trusses); shallow girders were chosen to save money",
+   "value": 8,
+   "source": "https://wsdot.wa.gov/tnbhistory/bridges-failure.htm ; https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/tacoma-narrows-bridges"
+  },
+  {
+   "claim": "Girder depth to center span ratio 1:350 (the span is 350 times the girder depth); width to span ratio 1:72, narrowest of its time",
+   "value": 350,
+   "source": "https://wsdot.wa.gov/tnbhistory/bridges-failure.htm"
+  },
+  {
+   "claim": "From construction on, the deck moved vertically in windy conditions, so workers nicknamed it Galloping Gertie",
+   "source": "https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_(1940)"
+  },
+  {
+   "claim": "Collapsed on the morning of November 7, 1940, in winds of about 40 mph (64 km/h); WSDOT records 42 mph measured near the east end",
+   "value": 40,
+   "source": "https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_(1940) ; https://wsdot.wa.gov/tnbhistory/collapse.htm"
+  },
+  {
+   "claim": "On the day of the collapse the motion changed from vertical waves to torsional twisting; the roadway tilted up to 28 feet on one side then the other",
+   "value": 28,
+   "source": "https://wsdot.wa.gov/tnbhistory/collapse.htm"
+  },
+  {
+   "claim": "No people died in the collapse",
+   "source": "https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_(1940)"
+  },
+  {
+   "claim": "Cause: excessive flexibility and susceptibility to aerodynamic forces; torsional (aeroelastic) flutter. The solid girders caught the wind; perforated girders would have let it pass",
+   "source": "https://wsdot.wa.gov/tnbhistory/bridges-failure.htm ; https://historylink.org/file/5048"
+  },
+  {
+   "claim": "Prof. F. B. Farquharson (University of Washington) built a 1:200 scale model of the whole bridge, 54 ft long, plus a 1:20 deck section model, for wind tunnel tests",
+   "value": 54,
+   "source": "https://lib.uw.edu/specialcollections/collections/exhibits/tnb/reconstruction/"
+  },
+  {
+   "claim": "The replacement bridge opened October 14, 1950, with 33 ft deep open steel Warren stiffening trusses and double (top and bottom) lateral bracing for torsional rigidity; depth to span ratio 1:85",
+   "value": 33,
+   "source": "https://wsdot.wa.gov/tnbhistory/bridges-aftermath.htm ; https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_(1950)"
+  },
+  {
+   "claim": "1950 replacement opened in 1950",
+   "value": 1950,
+   "source": "https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_(1950)"
+  },
+  {
+   "claim": "Derived: 33 ft truss / 8 ft girder = 4.1, about four times deeper",
+   "value": 4,
+   "source": "derived from the 33 ft and 8 ft depths",
+   "derived": true
+  },
+  {
+   "claim": "A parallel (eastbound) suspension bridge with a stiffening truss opened beside the 1950 bridge on July 16, 2007 (ceremony July 15, 2007)",
+   "value": 2007,
+   "source": "https://wsdot.wa.gov/tnbhistory/tale-of-three-bridges-2007.htm ; https://www.parsons.com/project/tacoma-narrows-bridge-pierce-county-wa/"
+  },
+  {
+   "claim": "The Severn Bridge (UK, opened 1966) was the first suspension bridge with an aerodynamically shaped (aerofoil) steel box deck, developed through wind tunnel tests; the form became standard for long spans",
+   "value": 1966,
+   "source": "https://historicengland.org.uk/listing/the-list/list-entry/1119760 ; https://gracesguide.co.uk/Severn_Bridge"
+  }
+ ]
+}

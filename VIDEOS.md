@@ -1,6 +1,6 @@
 # All videos
 
-246 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+248 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -131,6 +131,7 @@
 | [Leaning Tower of Pisa (Torre di Pisa, campanile of Pisa Cathedral)](videos/tower-of-pisa.mp4) | Pisa | 1173 | 75 s | [source](buildings/tower-of-pisa/) |
 | [Leeza SOHO](videos/leeza-soho.mp4) | Beijing | 2019 | 78 s | [source](buildings/leeza-soho/) |
 | [LEGO House](videos/lego-house.mp4) | Billund | 2017 | 80 s | [source](buildings/lego-house/) |
+| [Lighthouse of Alexandria (Pharos)](videos/pharos-alexandria.mp4) | Alexandria | 280 | 80 s | [source](buildings/pharos-alexandria/) |
 | [Lloyd's Building](videos/lloyds-building.mp4) | London | 1986 | 79 s | [source](buildings/lloyds-building/) |
 | [Longaberger Basket Building](videos/longaberger-basket.mp4) | Newark, Ohio | 1997 | 73 s | [source](buildings/longaberger-basket/) |
 | [Lotte World Tower](videos/lotte-world-tower.mp4) | Seoul | 2017 | 80 s | [source](buildings/lotte-world-tower/) |
@@ -246,6 +247,7 @@
 | [Wigwam Motel (Wigwam Village No. 6)](videos/wigwam-motel.mp4) | Holbrook, Arizona, USA | 1950 | 66 s | [source](buildings/wigwam-motel/) |
 | [Willis Tower (formerly Sears Tower)](videos/willis-tower.mp4) | Chicago | 1973 | 81 s | [source](buildings/willis-tower/) |
 | [Winchester Mystery House](videos/winchester-mystery-house.mp4) | San Jose, California, USA | 1886 | 72 s | [source](buildings/winchester-mystery-house/) |
+| [Windcatchers of Yazd](videos/yazd-windcatchers.mp4) | Yazd, Iran | 2017 | 80 s | [source](buildings/yazd-windcatchers/) |
 | [Xanadu House (Kissimmee)](videos/xanadu-house.mp4) | Kissimmee, Florida, USA | 1983 | 71 s | [source](buildings/xanadu-house/) |
 | [Zeitz MOCAA (Zeitz Museum of Contemporary Art Africa)](videos/zeitz-mocaa.mp4) | Cape Town | 2017 | 79 s | [source](buildings/zeitz-mocaa/) |
 | [Zhangjiajie Grand Canyon Glass Bridge](videos/zhangjiajie-glass-bridge.mp4) | Zhangjiajie (Hunan, China) | 2016 | 79 s | [source](buildings/zhangjiajie-glass-bridge/) |
