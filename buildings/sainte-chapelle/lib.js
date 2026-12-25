@@ -115,12 +115,13 @@ export function checkLabels(THREE, scene, camera, update, director, t0, t1, step
     scene.traverseVisible(o => {
       if (!o.isSprite || o.renderOrder !== 10) return;
       const wp = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld);
-      const d = wp.clone().sub(camera.position).dot(f); if (d <= camera.near) return;
+      const d = wp.clone().sub(camera.position).dot(f); if (d <= camera.near) { add(`behind:${o.name || '?'}`, t); return; }
       v.copy(wp).project(camera); sc.setFromMatrixScale(o.matrixWorld);
       const th = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const hN = sc.y / (d * th), wN = sc.x / (d * th);
       const b = v.y - o.center.y * hN, tp = v.y + (1 - o.center.y) * hN, l = v.x - o.center.x * wN, rr = v.x + (1 - o.center.x) * wN;
-      if (rr < -1 || l > 1 || tp < -1 || b > 1) return;
+      if (rr < -1 || l > 1 || tp < -1 || b > 1) { add(`offscreen:${o.name || '?'}`, t); return; }
+      if (tp > 1 || b < -1 || l < -1 || rr > 1) add(`edge:${o.name || '?'}`, t);
       const name = o.name || '?';
       if (b < 0.16 && tp > -0.16) add(`band:${name}`, t);
       boxes.push({ name, b, tp, l, rr, h: hN });

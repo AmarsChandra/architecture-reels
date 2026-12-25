@@ -1,0 +1,90 @@
+{
+ "slug": "brooklyn-bridge",
+ "title": "How the Brooklyn Bridge was designed",
+ "sentences": [
+  {
+   "text": "You must link Manhattan and Brooklyn across the East River, without blocking a single tall ship.",
+   "visual": "low fly along the busy East River: tall sailing ships, ferries packed with people, both city shores"
+  },
+  {
+   "text": "So you start simple, with a row of stone arches marching straight across the water.",
+   "visual": "stone piers and arches pop up one after another across the river"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "tall ship sails toward the arches"
+  },
+  {
+   "text": "Those ships have towering masts, and your arches just slammed the door on them.",
+   "visual": "ship stops at the arches, masts too tall, red X, captain bubble"
+  },
+  {
+   "text": "So you leap the river in one span, almost sixteen hundred feet long, one hundred and thirty five feet up.",
+   "visual": "arches sink, deck line jumps shore to shore, 1,600 FT and 135 FT labels, ship passes under"
+  },
+  {
+   "text": "Trouble is, those towers need solid ground, and the riverbed is deep, soft mud.",
+   "visual": "cutaway of the river: water, thick brown mud layer, rock far below"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "giant timber box hangs over the river"
+  },
+  {
+   "text": "You build a giant timber box, flip it upside down, and sink it onto the riverbed.",
+   "visual": "timber caisson flips over and lowers into the water onto the mud"
+  },
+  {
+   "text": "Compressed air keeps the water out, crews dig the mud from inside, and stacked stone pushes the box down.",
+   "visual": "cutaway caisson: air bubbles, workers digging inside, stone courses stack on the roof, box sinks"
+  },
+  {
+   "text": "On the Manhattan side, you stop at seventy eight feet, on packed sand, because the squeezed air made crews sick.",
+   "visual": "depth gauge to 78 FT, caisson settles on sand, concrete fills it"
+  },
+  {
+   "text": "But a road can't just float between two towers.",
+   "visual": "granite gothic towers rise, empty gap between them"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "spinning wheel on a rope at the tower top"
+  },
+  {
+   "text": "You spin four main cables right in place, with wheels shuttling across the river, wire after wire.",
+   "visual": "travelling wheels shuttle over the towers, four cables thicken"
+  },
+  {
+   "text": "Each finished cable packs more than five thousand steel wires.",
+   "visual": "close on cable end, wire bundle grows, 5,000+ WIRES label"
+  },
+  {
+   "text": "But a long, light deck can twist and bounce in the wind.",
+   "visual": "deck hangs from vertical suspenders, wind streaks, deck wobbles"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly along the deck under the cables"
+  },
+  {
+   "text": "Beside the vertical suspenders, you add diagonal stays fanning from the towers, so the deck stiffens and every load gets a backup path.",
+   "visual": "diagonal stays grow out from the towers forming the web, deck stops wobbling"
+  },
+  {
+   "text": "Gus thinks you built the world's biggest birdcage, and spends all afternoon looking for the door.",
+   "visual": "Gus flies in and out of the cable web, bubble 'Exit?'"
+  },
+  {
+   "text": "For the grand finale, to prove it's safe, twenty one circus elephants march across.",
+   "visual": "line of elephants walks across the deck, crowd cheers, 21 ELEPHANTS label"
+  },
+  {
+   "text": "And that, my friend, is how you design the Brooklyn Bridge in New York.",
+   "visual": "golden hour fly past along the bridge, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the tower top, Next? bubble"
+  }
+ ]
+}

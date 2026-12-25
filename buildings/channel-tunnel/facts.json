@@ -1,0 +1,25 @@
+{
+ "building": "Channel Tunnel",
+ "city": "Folkestone (UK) to Coquelles near Calais (France)",
+ "architect": "Transmanche Link (TML) contractor consortium; owner Eurotunnel",
+ "year": 1994,
+ "facts": [
+  {"claim": "Total length about 50.45 km (50 km), of which 37.9 km is under the sea", "source": "https://en.wikipedia.org/wiki/Channel_Tunnel"},
+  {"claim": "Overall link is a 50 km tunnel; three parallel tunnels run about 39 km under the sea", "source": "https://www.robbinstbm.com/projects/the-channel-tunnel/"},
+  {"claim": "Most of the tunnel runs in the Chalk Marl (West Melbury Marly Chalk), chosen as the most favourable tunnelling medium", "source": "https://www.geolsoc.org.uk/GeositesChannelTunnel"},
+  {"claim": "Ordinary chalk lets water through its cracks; the marl layer mixes clay with chalk and is nearly impermeable, yet relatively easy to dig", "source": "https://kentdowns.org.uk/activities/the-channel-tunnel/ ; https://www.earthmagazine.org/article/benchmarks-february-12-1986-france-and-uk-sign-treaty-canterbury-paving-way-chunnel/"},
+  {"claim": "The layers dip and the tunnel weaves within the marl, roughly 25-40 m below the seabed; French drives probed ahead for marl samples", "source": "https://wol.jw.org/en/wol/d/r1/lp-e/101994486 ; https://wiki.openstreetmap.org/wiki/Channel_Tunnel"},
+  {"claim": "Chalk on the French side is more faulted and wet, so earth pressure balance (closed-face) TBMs were used there", "source": "https://www.robbinstbm.com/projects/the-channel-tunnel/"},
+  {"claim": "Three tunnels: two 7.6 m rail tunnels about 30 m apart and a 4.8 m service tunnel between them", "source": "https://illumin.usc.edu/?p=2753 ; https://www.railway-technology.com/projects/channel-tunnel/"},
+  {"claim": "Cross passages link the rail tunnels to the service tunnel every 375 m, for maintenance and evacuation", "source": "https://wiki.openstreetmap.org/wiki/Channel_Tunnel"},
+  {"claim": "2 m piston relief ducts connect the two rail tunnels every 250 m, arching over the service tunnel", "source": "https://wiki.openstreetmap.org/wiki/Channel_Tunnel"},
+  {"claim": "11 tunnel boring machines: 5 from France, 6 from the UK; guided by a laser guidance system", "source": "https://www.robbinstbm.com/projects/the-channel-tunnel/ ; https://wol.jw.org/en/wol/d/r1/lp-e/101994486"},
+  {"claim": "Service tunnel breakthrough 1 December 1990; alignment error about 358 mm (about 35 cm) horizontally", "source": "https://www.history.com/this-day-in-history/chunnel-makes-breakthrough ; https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/the-channel-tunnel"},
+  {"claim": "The British TBM was turned aside (steered down) and buried in place; the French TBM was dismantled", "source": "https://www.robbinstbm.com/projects/the-channel-tunnel/ ; https://illumin.usc.edu/?p=2753"},
+  {"claim": "Two undersea crossover caverns let trains switch tunnels, dividing each running tunnel into three sections so one can close for maintenance; UK cavern was the largest undersea cavern of its time", "source": "https://www.geolsoc.org.uk/GeositesChannelTunnel ; https://wiki.openstreetmap.org/wiki/Channel_Tunnel"},
+  {"claim": "About 4.9 million cubic metres of chalk marl spoil built Samphire Hoe, new land at the foot of Shakespeare Cliff", "source": "https://en.wikipedia.org/wiki/Samphire_Hoe ; https://www.samphirehoe.com/about-samphire-hoe/creation/"},
+  {"claim": "Derived: 4.9 million m3 spoken as 'nearly five million' (5000000) cubic metres", "source": "rounded from the 4.9 million m3 Samphire Hoe figure", "derived": true},
+  {"claim": "Derived: 358 mm horizontal error spoken as 'about thirty five centimetres' (35 cm)", "source": "rounded from the 358 mm ICE figure", "derived": true},
+  {"claim": "Opened 6 May 1994; about 13,000 workers built it", "source": "https://www.eurostar.com/uk-en/travel-info/the-channel-tunnel"}
+ ]
+}

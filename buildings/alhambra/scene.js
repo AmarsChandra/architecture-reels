@@ -250,7 +250,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const m = planeAt(lio, 2.0, 1.9, laceMat[(panels.length + row) % 3], [x, 2.6 + row * 2.0, 5.47], Math.PI); m.visible = false; panels.push(m);
   }
   panels.sort((a, b) => a.position.x - b.position.x || a.position.y - b.position.y);
-  const mould = box(lio, [2.1, 2.0, 0.7], M(0x8a5e3a), [0, 0, 0]); mould.visible = false;
+  // mould: a wooden tray with a raised star pattern on its face (+z faces the wall)
+  const mould = new THREE.Group(); lio.add(mould); mould.visible = false;
+  { const wood = M(0x8a5e3a), dk = M(0x5e3e22);
+    kit.box(mould, [2.1, 2.0, 0.12], 0, [0, -1.0, 0], { material: wood });
+    for (const [w, h, x, y] of [[2.1, 0.14, 0, 0.93], [2.1, 0.14, 0, -1.07], [0.14, 2.0, 1.0, -1.0], [0.14, 2.0, -1.0, -1.0]]) kit.box(mould, [w, h, 0.32], 0, [x, y, 0.1], { material: dk });
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.75), new THREE.MeshStandardMaterial({ map: laceTexture(0, '#a87a4c', '#4e3018'), roughness: 0.9 }));
+    face.position.z = 0.065; mould.add(face);
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const b = kit.box(mould, [0.22, 0.22, 0.14], 0, [i * 0.55, j * 0.55 - 0.11, 0.12], { material: dk }); b.rotation.z = Math.PI / 4; }
+    const handle = kit.box(mould, [0.9, 0.18, 0.3], 0, [0, -0.09, -0.25], { material: dk }); }
   // filler between the courts
   box(lio, [6, 9, 12], mCream, [5, 0, 12]); box(lio, [6.6, 2, 12.6], mRoof, [5, 9, 12]);
   box(lio, [12, 9, 12], mCream, [44, 0, 12]); box(lio, [12.6, 2, 12.6], mRoof, [44, 9, 12]);
@@ -472,7 +480,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const pT0 = T0(17) + 0.3, pDur = D(17) - 0.6, pN = panels.length;
     panels.forEach((p, n) => { const ta = pT0 + n / pN * pDur; const show_ = t >= ta || t >= T0(18); p.visible = show_ && t >= pT0 - 0.01; if (p.visible && t < T0(18)) { const k = prog(t, ta, 0.25, ease.back); p.scale.set(Math.max(0.01, k), Math.max(0.01, k), 1); } else p.scale.set(1, 1, 1); });
     mould.visible = t >= pT0 && t < T0(18);
-    if (mould.visible) { const idx = Math.min(pN - 1, Math.floor((t - pT0) / pDur * pN)), p = panels[idx], ph = ((t - pT0) / pDur * pN) % 1; mould.position.set(p.position.x, p.position.y - 1.0, 5.47 - 0.35 - 0.9 * Math.sin(ph * Math.PI)); }
+    if (mould.visible) {
+      const f = (t - pT0) / pDur * pN, idx = Math.min(pN - 1, Math.floor(f)), p = panels[idx], ph = f % 1;
+      // press flat against the panel for the first 30 % of each step, then lift up and away (face tilted to camera) so the panel shows
+      const lift = ease.inOut(clamp((ph - 0.3) / 0.4)), press = ph < 0.3 ? Math.sin(ph / 0.3 * Math.PI) : 0;
+      mould.position.set(p.position.x + 0.9 * lift, p.position.y + 2.6 * lift, 5.47 - 0.2 - 0.25 * (1 - press) - 0.9 * lift);
+      mould.rotation.set(2.2 * lift, 0, 0);
+    }
 
     // S18 muqarnas dome assembles tier by tier
     const dT0 = T0(18) + 0.1, dDur = D(18) - 1.0, cells = dome.userData.cells;
@@ -544,7 +558,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 slide along the gallery wall as the plaster goes on
   dir.follow(T0(17), (t, u) => {
     const pT0 = T0(17) + 0.3, pDur = D(17) - 0.6, mx = lerp(9.3, 40.5, clamp((t - pT0) / pDur));
-    return { pos: Wv(mx - 6.5, 3.2 + 0.4 * Math.sin(u * 3), 3.0), look: Wv(mx - 1.6, 3.5, 5.5) };
+    // establishing move: from the open court (wall, arcade, floor, people) dolly into the gallery, then track the stamping
+    const gp = V(Math.max(13, mx - 5.5), 3.2 + 0.4 * Math.sin(u * 3), 3.0), gl = V(Math.max(17.5, mx - 0.8), 3.5, 5.5);
+    const k = ease.inOut(clamp((t - T0(17)) / 1.9));
+    const pos = V(lerp(19, gp.x, k), lerp(4.6, gp.y, k), lerp(-8.5, gp.z, k)), look = V(lerp(15, gl.x, k), lerp(3.2, gl.y, k), lerp(5.5, gl.z, k));
+    return { pos: Wv(pos.x, pos.y, pos.z), look: Wv(look.x, look.y, look.z) };
   });
   // S18 look up into the dome, turning
   dir.add({ t0: T0(18), orbit: { center: [SIS.cx, Y, SIS.cz], radius: 2.4, radius2: 1.4, height: 1.6, height2: 2.4, a0: 0, a1: 2.4, lookY: 16 }, push: 0, fov: 72 });

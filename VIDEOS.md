@@ -1,6 +1,6 @@
 # All videos
 
-220 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+222 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -14,11 +14,13 @@
 | [Al Bahr Towers (Al Bahar Towers)](videos/al-bahr-towers.mp4) | Abu Dhabi, UAE | 2012 | 67 s | [source](buildings/al-bahr-towers/) |
 | [Al-Khazneh (the Treasury)](videos/petra-treasury.mp4) | Petra | early 1st century AD (likely reign of Aretas IV; not directly dated) | 79 s | [source](buildings/petra-treasury/) |
 | [Aldar Headquarters](videos/aldar-headquarters.mp4) | Abu Dhabi, UAE | 2010 | 65 s | [source](buildings/aldar-headquarters/) |
+| [Alhambra](videos/alhambra.mp4) | Granada | 1238 | 80 s | [source](buildings/alhambra/) |
 | [Ark Encounter](videos/ark-encounter.mp4) | Williamstown, Kentucky, USA | 2016 | 73 s | [source](buildings/ark-encounter/) |
 | [The Atlantis Condominium](videos/atlantis-condominium.mp4) | Miami, Florida, USA | 1982 | 70 s | [source](buildings/atlantis-condominium/) |
 | [Atlantis The Royal](videos/atlantis-the-royal.mp4) | Dubai | 2023 | 78 s | [source](buildings/atlantis-the-royal/) |
 | [Atomium](videos/atomium.mp4) | Brussels | 1958 | 73 s | [source](buildings/atomium/) |
 | [Bahrain World Trade Center](videos/bahrain-world-trade-center.mp4) | Manama | 2008 | 76 s | [source](buildings/bahrain-world-trade-center/) |
+| [Bank of China Tower](videos/bank-of-china-tower.mp4) | Hong Kong | 1990 | 78 s | [source](buildings/bank-of-china-tower/) |
 | [Bank of Georgia Headquarters (former Ministry of Highway Construction)](videos/bank-of-georgia.mp4) | Tbilisi, Georgia | 1975 | 74 s | [source](buildings/bank-of-georgia/) |
 | [Beijing Daxing International Airport](videos/daxing-airport.mp4) | Beijing | 2019 | 80 s | [source](buildings/daxing-airport/) |
 | [Beijing National Aquatics Center (Water Cube)](videos/water-cube.mp4) | Beijing | 2008 | 78 s | [source](buildings/water-cube/) |

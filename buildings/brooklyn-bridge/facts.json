@@ -1,0 +1,65 @@
+{
+ "building": "Brooklyn Bridge",
+ "city": "New York",
+ "architect": "John A. Roebling (design); Washington Roebling and Emily Warren Roebling (construction)",
+ "year": 1883,
+ "facts": [
+  {
+   "claim": "First fixed crossing of the East River, linking Manhattan and Brooklyn; opened May 24, 1883",
+   "source": "https://en.wikipedia.org/wiki/Brooklyn_Bridge"
+  },
+  {
+   "claim": "Problem: the East River was a busy shipping channel for tall-masted vessels, so the crossing had to leave high clearance; a warehouse owner even sued that topmasts would not fit, and the Supreme Court found the bridge did not unduly restrict navigation",
+   "source": "https://www.nbcnewyork.com/new-york-city/ships-have-been-hitting-the-brooklyn-bridge-for-nearly-150-years/6272815/"
+  },
+  {
+   "claim": "Main span 1,595.5 ft (486.3 m) between the towers, i.e. almost 1,600 ft; longest suspension bridge in the world when it opened",
+   "source": "https://en.wikipedia.org/wiki/Brooklyn_Bridge"
+  },
+  {
+   "claim": "Nominal clearance under the middle of the span: 135 ft above mean high water (later charts list less, about 127 ft)",
+   "source": "https://www.nbcnewyork.com/new-york-city/ships-have-been-hitting-the-brooklyn-bridge-for-nearly-150-years/6272815/"
+  },
+  {
+   "claim": "Towers stand on pneumatic caissons: huge timber boxes open at the bottom, set on the riverbed; compressed air held the water back while men excavated inside, and stone laid on top drove them down; then the chambers were filled with concrete",
+   "source": "https://www.structuremag.org/article/brooklyn-bridge-part-2/"
+  },
+  {
+   "claim": "Caisson footprint roughly 102 x 168-172 ft; timber roof 15 ft thick (Brooklyn) and 22 ft thick (Manhattan)",
+   "source": "https://www.structuremag.org/article/the-brooklyn-bridge-masonry-1860-2019/"
+  },
+  {
+   "claim": "Brooklyn caisson reached about 44.5 ft; Manhattan caisson stopped at 78.5 ft (about 78 ft) on firm sand rather than bedrock, partly because of the risk of caisson disease (decompression sickness)",
+   "source": "https://en.wikipedia.org/wiki/Brooklyn_Bridge"
+  },
+  {
+   "claim": "Granite and limestone masonry towers with pointed Gothic arches",
+   "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/brooklyn-bridge"
+  },
+  {
+   "claim": "Four main cables, spun in place 1877-1878: travelling wheels carried wires across the river between the anchorages over the towers, and crews regulated them and bound them into 19 strands; finished diameter 15.75 in",
+   "source": "https://www.aisc.org/globalassets/modern-steel/archives/2011/06/2011v06_brooklyn_bridge.pdf"
+  },
+  {
+   "claim": "Each main cable contains 5,282 (Wikipedia/Structurae) or 5,434 (AISC Modern Steel Construction) parallel galvanized steel wires; either way, more than 5,000 wires per cable",
+   "source": "https://www.aisc.org/globalassets/modern-steel/archives/2011/06/2011v06_brooklyn_bridge.pdf",
+   "derived": true
+  },
+  {
+   "claim": "First use of galvanized steel wire in cable construction",
+   "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/brooklyn-bridge"
+  },
+  {
+   "claim": "Roebling believed a heavy, stiff deck stabilizes a suspension bridge; diagonal stays added to the vertical suspenders give stiffness and check wind-driven motion; 1/4 to 1/3 of the load was assigned to the stays, the rest to the cables (a second load path)",
+   "source": "https://www.ce.jhu.edu/perspectives/handouts_unprotected/buonopaneCambridge2006.pdf"
+  },
+  {
+   "claim": "Truss/stay system designed to be six to eight times as strong as Roebling thought necessary",
+   "source": "https://structurae.net/structures/brooklyn-bridge"
+  },
+  {
+   "claim": "On May 17, 1884, P. T. Barnum led 21 elephants (including Jumbo) and a group of camels across the bridge to show the public it was safe",
+   "source": "https://www.history.com/articles/brooklyn-bridge-elephant-procession-p-t-barnum-jumbo-1884"
+  }
+ ]
+}
