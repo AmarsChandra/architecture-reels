@@ -1,6 +1,6 @@
 # All videos
 
-204 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+208 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -142,6 +142,7 @@
 | [Palace of Westminster](videos/palace-of-westminster.mp4) | London, United Kingdom | 1859 | 73 s | [source](buildings/palace-of-westminster/) |
 | [Palais Bulles (Bubble Palace)](videos/bubble-palace.mp4) | Théoule-sur-Mer, near Cannes, France | 1989 | 71 s | [source](buildings/bubble-palace/) |
 | [Palais Garnier (Paris Opera House)](videos/palais-garnier.mp4) | Paris | 1875 | 80 s | [source](buildings/palais-garnier/) |
+| [Panama Canal (locks)](videos/panama-canal.mp4) | Panama | 1914 | 81 s | [source](buildings/panama-canal/) |
 | [Pantheon](videos/pantheon.mp4) | Rome | 126 | 77 s | [source](buildings/pantheon/) |
 | [Parthenon](videos/parthenon.mp4) | Athens, Greece | -447 | 70 s | [source](buildings/parthenon/) |
 | [Petronas Towers](videos/petronas-towers.mp4) | Kuala Lumpur | 1998 | 80 s | [source](buildings/petronas-towers/) |
@@ -157,11 +158,13 @@
 | [Rietveld Schröder House](videos/rietveld-schroder-house.mp4) | Utrecht, the Netherlands | 1924 | 72 s | [source](buildings/rietveld-schroder-house/) |
 | [Robot Building (Bank of Asia headquarters, now UOB)](videos/robot-building.mp4) | Bangkok, Thailand | 1986 | 69 s | [source](buildings/robot-building/) |
 | [Rolex Learning Center](videos/rolex-learning-center.mp4) | Lausanne | 2010 | 80 s | [source](buildings/rolex-learning-center/) |
+| [The Rolling Bridge](videos/rolling-bridge.mp4) | London (Paddington Basin) | 2004 | 75 s | [source](buildings/rolling-bridge/) |
 | [Royal Albert Hall](videos/royal-albert-hall.mp4) | London, United Kingdom | 1871 | 71 s | [source](buildings/royal-albert-hall/) |
 | [Ryugyong Hotel](videos/ryugyong-hotel.mp4) | Pyongyang | 1987 | 76 s | [source](buildings/ryugyong-hotel/) |
 | [Sagrada Família (Basílica de la Sagrada Família)](videos/sagrada-familia.mp4) | Barcelona | 1882-2026 (exterior of the central tower completed February 2026; interiors due by 2028) | 80 s | [source](buildings/sagrada-familia/) |
 | [Saint Basil's Cathedral (Cathedral of the Intercession on the Moat)](videos/saint-basils-cathedral.mp4) | Moscow, Russia | 1561 | 70 s | [source](buildings/saint-basils-cathedral/) |
 | [Saint Peter's Basilica](videos/saint-peters-basilica.mp4) | Vatican City, Rome | 1626 | 78 s | [source](buildings/saint-peters-basilica/) |
+| [Salginatobel Bridge](videos/salginatobel-bridge.mp4) | Schiers | 1930 | 80 s | [source](buildings/salginatobel-bridge/) |
 | [Sanzhi UFO houses](videos/sanzhi-ufo-houses.mp4) | Sanzhi, New Taipei, Taiwan | 1978 | 82 s | [source](buildings/sanzhi-ufo-houses/) |
 | [Seattle Central Library](videos/seattle-central-library.mp4) | Seattle | 2004 | 79 s | [source](buildings/seattle-central-library/) |
 | [Selfridges Birmingham](videos/selfridges-birmingham.mp4) | Birmingham | 2003 | 74 s | [source](buildings/selfridges-birmingham/) |
@@ -208,3 +211,4 @@
 | [Xanadu House (Kissimmee)](videos/xanadu-house.mp4) | Kissimmee, Florida, USA | 1983 | 71 s | [source](buildings/xanadu-house/) |
 | [Zeitz MOCAA (Zeitz Museum of Contemporary Art Africa)](videos/zeitz-mocaa.mp4) | Cape Town | 2017 | 79 s | [source](buildings/zeitz-mocaa/) |
 | [Zhangjiajie Grand Canyon Glass Bridge](videos/zhangjiajie-glass-bridge.mp4) | Zhangjiajie (Hunan, China) | 2016 | 79 s | [source](buildings/zhangjiajie-glass-bridge/) |
+| [Øresund Bridge (Øresund Fixed Link: bridge, Peberholm island and Drogden tunnel)](videos/oresund-bridge.mp4) | Copenhagen (Denmark) - Malmö (Sweden) | 2000 | 80 s | [source](buildings/oresund-bridge/) |

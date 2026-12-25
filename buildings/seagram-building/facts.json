@@ -1,0 +1,56 @@
+{
+ "building": "Seagram Building",
+ "city": "New York",
+ "architect": "Ludwig Mies van der Rohe, with Philip Johnson",
+ "year": 1958,
+ "facts": [
+  {
+   "claim": "New York's 1916 Zoning Resolution required setbacks as buildings rose, producing stepped 'wedding cake' towers; it governed skyscraper form until the 1961 revision",
+   "source": "https://en.wikipedia.org/wiki/1916_Zoning_Resolution"
+  },
+  {
+   "claim": "Under the 1916 rules, once a tower covered no more than 25% (a quarter) of its lot it could rise to unlimited height",
+   "source": "https://www.nyc.gov/assets/planning/download/pdf/about/city-planning-history/1916_zoning_resolution.pdf"
+  },
+  {
+   "claim": "Mies set the tower back about 100 feet (a hundred feet) from Park Avenue, creating an open plaza; sources give 90-100 ft",
+   "source": "https://www.archdaily.com/59412/ad-classics-seagram-building-mies-van-der-rohe"
+  },
+  {
+   "claim": "The tower rises as a straight shaft with no setbacks: 38 (thirty eight) stories, 515 ft",
+   "source": "https://en.wikipedia.org/wiki/Seagram_Building"
+  },
+  {
+   "claim": "The plaza is paved in pink granite with two fountains on Park Avenue; the plaza takes up nearly half of the property",
+   "source": "https://tclf.org/landscapes/seagram-building-and-plaza"
+  },
+  {
+   "claim": "Building codes required the structural steel to be covered in concrete or other fire-resistant material, hiding the frame Mies wanted to show",
+   "source": "https://www.designingbuildings.co.uk/wiki/Seagram_Building"
+  },
+  {
+   "claim": "Non-structural bronze I-beams run vertically like mullions up the facade to express the hidden structure",
+   "source": "https://archeyes.com/the-seagram-building-mies-van-der-rohe/"
+  },
+  {
+   "claim": "About 1,500 tons (fifteen hundred tons) of bronze used on the building; glass tinted to match the bronze",
+   "source": "https://www.designingbuildings.co.uk/wiki/Seagram_Building"
+  },
+  {
+   "claim": "Window blinds limited to three positions: fully open, half open, fully closed, so the facade looks uniform",
+   "source": "https://www.designingbuildings.co.uk/wiki/Seagram_Building"
+  },
+  {
+   "claim": "William H. Whyte's Street Life Project studied the plaza as one of the most popular in the city; Philip Johnson recalled Mies was surprised to see people sitting on the ledges",
+   "source": "https://www.pps.org/article/sitwalls"
+  },
+  {
+   "claim": "The 1961 Zoning Resolution offered floor-area bonuses for privately owned public plazas, modeled on the Seagram plaza",
+   "source": "https://skyscraper.org/the-invention-of-park-avenue/?p=321"
+  },
+  {
+   "claim": "Luminous perimeter ceilings designed with lighting designer Richard Kelly make the tower a 'tower of light' at night",
+   "source": "https://richardkellygrant.org/exhibit/seagram-building/"
+  }
+ ]
+}

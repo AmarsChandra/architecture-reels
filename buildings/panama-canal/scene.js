@@ -26,16 +26,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const GAPZ = 235;
 
   // ---------------- sea (global) ----------------
-  kit.water(scene, [9000, 9000], [0, 0, 0]);
+  kit.water(scene, [4335, 9000], [X0 - 4335 / 2, 0, 0]);           // west of the locks only (x-ray shows the dry lock footings)
 
   // =====================================================================
   // SET A: the naive ditch
   // =====================================================================
   const A = new THREE.Group(); A.position.z = AZ; scene.add(A);
+  kit.water(A, [6000, 1800], [0, 0, 0]);
   const stA = { front: -9999, slide: 0 };
   const hA0 = (x, z) => {
     const land = sstep((430 - Math.abs(x)) / 150);
-    const ridge = 78 * Math.exp(-Math.pow(x / 210, 2)) * (0.75 + 0.35 * vnoise(z / 140, 3.3));
+    const ridge = 105 * Math.exp(-Math.pow(x / 210, 2)) * (0.75 + 0.35 * vnoise(z / 140, 3.3));
     const hills = 16 * fbm(x / 70, z / 70) + 8;
     return lerp(-16, 3 + ridge + Math.max(-4, hills) * (0.4 + 0.6 * Math.exp(-Math.pow(x / 300, 2))), land);
   };
@@ -45,7 +46,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const h0 = hA0(x, z);
     const f = sstep((stA.front - x) / 24) * trenchMask(z);
     let h = h0 > -12 ? lerp(h0, -12, f) : h0;
-    if (stA.slide > 0) h += stA.slide * slideBump(x, z) * Math.max(0, h0 + 12) * 0.55 * (0.8 + 0.2 * vnoise(x / 9, z / 9));
+    if (stA.slide > 0) h += stA.slide * slideBump(x, z) * Math.max(0, h0 + 12) * 0.35 * (0.8 + 0.2 * vnoise(x / 9, z / 9));
     return h;
   };
   const colTerrain = (x, z, y, c, mud) => {
@@ -68,7 +69,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const seaA = waveWater(A, P.water, [1000, 520], [130, 70], (x, z, t) => 0.25 + 0.7 * (Math.sin(x * 0.11 + t * 3.1 + z * 0.05) * 0.5 + Math.sin(z * 0.19 - t * 2.6 + x * 0.04) * 0.35 + Math.sin((x - z) * 0.27 + t * 4.4) * 0.25));
   seaA.position.set(-950, 0, 0);
   // steam shovels at the dig front + dump train
-  const shovels = [[0, -10], [6, 10], [-14, 0], [-30, -6]].map(([dx, dz]) => ({ g: shovel(kit, A, [0x3a3f47, 0x4d5560][(dx + 30) % 2]), dx, dz }));
+  const shovels = [[0, -30], [6, 30], [-16, -34], [-24, 33]].map(([dx, dz]) => ({ g: shovel(kit, A, [0x3a3f47, 0x4d5560][(dx + 30) % 2]), dx, dz }));
+  shovels.forEach(s => s.g.scale.setScalar(2.2));
   const train = []; for (let n = 0; n < 7; n++) { const g = new THREE.Group(); A.add(g); kit.box(g, [7, 1.6, 3], n ? 0x6b4a32 : 0x2b2b2b, [0, 0.6, 0]); if (n) kit.box(g, [6, 1.4, 2.6], 0x9c7a55, [0, 2.2, 0]); else kit.box(g, [3, 3, 2.6], 0x2b2b2b, [-1.5, 2.2, 0]); train.push(g); }
   const workersA = kit.crowd(A, 40, [-30, -30, 30, 30], 0, 4);
   // landslide rocks
@@ -135,8 +137,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dimRodMat = kit.mat(0xff4a2e, { unique: true, emissive: 0xff4a2e, emissiveIntensity: 0.4 });
   const dim26 = movRod(scene, dimRodMat, 0.8), dim26a = movRod(scene, dimRodMat, 0.8), dim26b = movRod(scene, dimRodMat, 0.8);
   [dim26, dim26a, dim26b].forEach(r => (r.visible = false));
-  const lbl26 = kit.label(scene, '26 m', [120, 22, GAPZ - 60], 11); lbl26.visible = false;
-  const lblRecord = kit.label(scene, 'RECORD LAKE', [330, 54, 130], 12); lblRecord.visible = false;
+  const lbl26 = kit.label(scene, '26 m', [134, 37, GAPZ + 45], 9); lbl26.visible = false;
+  const lblRecord = kit.label(scene, 'RECORD LAKE', [240, 52, 190], 16); lblRecord.visible = false;
 
   // ---------- lock flight (set B) ----------
   const locks = new THREE.Group(); scene.add(locks);
@@ -167,7 +169,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 30; n++) { const k = n % 3, x = X0 + k * L + 8 + ((n * 37) % 90), z = [-48, 0, 48][(n * 7) % 3] + ((n * 13) % 5) - 2; wallPeople.push({ p: kit.person(locks, [x, topK(k), z]), x0: x, v: (n % 2 ? 1 : -1) * (0.6 + (n % 4) * 0.25) , k }); }
   // chamber water (per lane, per chamber) + sea approach water is the global sea
   const chW = LANES.map(zc => [0, 1, 2].map(k => {
-    const m = kit.box(locks, [L, 1, 2 * HW], 0, [X0 + k * L + L / 2, 0, zc], { material: kit.mat(P.water, { roughness: 0.3, metalness: 0.1, unique: true }) });
+    const m = kit.box(locks, [L, 1, 2 * HW], 0, [X0 + k * L + L / 2, 0, zc], { material: kit.mat(P.water, { roughness: 0.3, metalness: 0.1, unique: true, transparent: true }) });
     m.castShadow = false; m.geometry.translate(0, 0.5, 0); m.position.y = 0; return m;
   }));
   const setLevel = (lane, k, y) => { const m = chW[lane][k], f = floorK(k); m.position.y = f; m.scale.y = Math.max(0.01, y - f); };
@@ -190,13 +192,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const arrowMat = kit.mat(0xff4a2e, { unique: true, emissive: 0xff4a2e, emissiveIntensity: 0.5 });
   const arrows = [-8, 0, 8].map(dz => { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.ConeGeometry(2.2, 5, 10), arrowMat); c.rotation.z = Math.PI / 2; c.position.x = -2.5; const r = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 7, 8), arrowMat); r.rotation.z = Math.PI / 2; r.position.x = 3.5; g.add(c, r); g.userData.dz = dz; scene.add(g); g.visible = false; return g; });
   const warn = kit.label(scene, '!', [X0 + 2 * L - 6, topK(2) + 12, LANES[0]], 12, { color: '#ff4a2e', stroke: '#ffffff' }); warn.visible = false;
-  const lblSeal = kit.label(scene, 'WATER SEALS IT', [X0 + 2 * L + 6, topK(2) + 16, LANES[0]], 6); lblSeal.visible = false;
+  const lblSeal = kit.label(scene, 'WATER SEALS IT', [X0 + 2 * L + 6, topK(2) + 9, LANES[0]], 4.5); lblSeal.visible = false;
   // valve + culverts (x-ray beat)
   const valveX = X0 + L + 70, valveZ = -4;
   kit.box(locks, [6, 3.2, 5], 0x7d848b, [valveX, topK(1), valveZ]);
   const wheel = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.35, 8, 18), kit.mat(0xe8402f)); wheel.position.set(valveX, topK(1) + 5, valveZ - 2.8); locks.add(wheel);
   const spokes = new THREE.Group(); wheel.add(spokes); for (let a = 0; a < 3; a++) { const sp = kit.box(spokes, [3.6, 0.3, 0.3], 0xe8402f, [0, 0, 0], { center: true }); sp.rotation.z = a * Math.PI / 3; }
-  const culMat = kit.mat(0x46d4ff, { unique: true, emissive: 0x2fb6ff, emissiveIntensity: 0.0, transparent: true, opacity: 0.9 });
+  const culMat = kit.mat(0x46d4ff, { unique: true, emissive: 0x2fb6ff, emissiveIntensity: 0.8 });
   const culverts = [];
   for (const z of [-4.5, -43]) culverts.push(kit.rod(scene, [XE + 70, floorK(1) + 2, z], [X0 + L + 4, floorK(1) + 2, z], 2.4, 0, { material: culMat }));
   for (let x = X0 + L + 10; x < X0 + 2 * L; x += 14) culverts.push(kit.rod(scene, [x, floorK(1) - 0.5, -6], [x, floorK(1) - 0.5, -36], 1.1, 0, { material: culMat }));
@@ -208,7 +210,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dim305 = kit.rod(scene, [X0, topK(0) + 1.5, -44], [X0 + L, topK(0) + 1.5, -44], 0.7, 0, { material: dimRodMat }); dim305.visible = false;
   const dimEnds = [X0, X0 + L].map(x => { const m = kit.box(scene, [0.8, 5, 0.8], 0, [x, topK(0) - 1, -44], { material: dimRodMat }); m.visible = false; return m; });
   const lbl305 = kit.label(scene, '305 m', [X0 + L / 2, topK(0) + 8, -44], 6); lbl305.visible = false;
-  const stepLbls = [0, 1, 2].map(k => { const s = kit.label(scene, String(k + 1), [X0 + k * L + L / 2, topK(k) + 22, 0], 16); s.visible = false; return s; });
+  const stepLbls = [0, 1, 2].map(k => { const s = kit.label(scene, String(k + 1), [X0 + k * L + L / 2, topK(k) + 22, 0], 24); s.visible = false; return s; });
 
   // ships in the locks
   const shipA0 = ship(kit, scene, 92, 22, 0x7a2f2f, 11, rng); shipA0.position.set(X0 + L / 2, 0, LANES[0]);
@@ -220,6 +222,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // the sea lift column (S5)
   const colMat = kit.mat(0x5fb0d8, { unique: true, transparent: true, opacity: 0.75, roughness: 0.3 });
   const column = kit.box(scene, [120, 1, 44], 0, [-700, -2, -140], { material: colMat }); column.geometry.translate(0, 0.5, 0); column.position.y = -2; column.visible = false;
+  const seaB = waveWater(scene, P.water, [700, 600], [110, 90], (x, z, t) => 0.3 + 0.8 * (Math.sin(x * 0.12 + t * 3.0 + z * 0.05) * 0.5 + Math.sin(z * 0.2 - t * 2.4 + x * 0.04) * 0.35 + Math.sin((x - z) * 0.3 + t * 4.2) * 0.25));
+  seaB.position.set(-800, 0, -140); seaB.visible = false;
   const upArrow = new THREE.Group(); { const c = new THREE.Mesh(new THREE.ConeGeometry(6, 10, 12), arrowMat); c.position.y = 16; const r = new THREE.Mesh(new THREE.CylinderGeometry(2, 2, 14, 10), arrowMat); r.position.y = 6; upArrow.add(c, r); } scene.add(upArrow); upArrow.visible = false;
   const nowWhat = kit.bubble(scene, 'Now what?', [0, 0, 0], 6); nowWhat.visible = false;
   // mules for lane B (4 per wall: 2 bow, 2 stern)
@@ -240,7 +244,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.box(C, [LC, top + 14, 14], 0, [xa + LC / 2, -14, ZC - HWC - 7], { material: wallMatC });
     // three basins per chamber, terraced
     for (let j = 0; j < 3; j++) {
-      const bx = xa + 8 + j * 39 + 18, bf = k * STEP + (j + 0.2) * STEP / 3 - 2;
+      const bx = xa + 8 + j * 39 + 18, bf = k * STEP + (j + 0.4) * STEP / 3;
       kit.box(C, [38, bf + 14, 48], 0, [bx, -14, ZC - HWC - 14 - 24], { material: wallMatC });
       const pool = kit.box(C, [34, 1, 42], 0x55a8cc, [bx, bf, ZC - HWC - 14 - 24], { roughness: 0.3, unique: true }); pool.geometry.translate(0, 0.5, 0);
       kit.box(C, [38, 3.5, 2], 0xd0cbc2, [bx, bf, ZC - HWC - 14 - 1]);
@@ -307,7 +311,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       shipA.position.set(sx, t < T0(2) ? 0.25 + Math.sin(t * 1.7) * 0.35 : 0, 0); shipA.rotation.z = t < T0(2) ? Math.sin(t * 1.3) * 0.015 : 0;
       shipA.visible = !(t >= T0(1) && t < T0(2));
       const fr = stA.front;
-      shovels.forEach((s, n) => { s.g.visible = t >= T0(1) && t < T0(3) + 3; const fx = t < T0(2) ? fr : 440; s.g.position.set(fx - 14 + s.dx, -12, s.dz); s.g.rotation.y = 0; s.g.userData.dig(t + n); });
+      shovels.forEach((s, n) => { s.g.visible = t >= T0(1) && t < T0(3) + 3; const fx = t < T0(2) ? fr : 440; s.g.position.set(fx - 14 + s.dx, hA0(fx - 14 + s.dx, s.dz) - 1, s.dz); s.g.rotation.y = -Math.sign(s.dz) * 1.2; s.g.userData.dig(t + n); });
       train.forEach((g, n) => { g.visible = t >= T0(1) && t < T0(2); const x = (t < T0(2) ? fr : 440) - 60 - n * 8 - 18 * ((t * 2) % 1); g.position.set(x, hA0(x, 44) > 0 ? -12 : -12, 26); });
       workersA.forEach((p, n) => { p.visible = t >= T0(1) && t < T0(2); const x0 = p.userData.x0 ?? (p.userData.x0 = p.position.x); p.position.set(fr - 50 + x0, -12, p.position.z); p.position.y = -12 + Math.abs(Math.sin(t * 8 + n)) * 0.15; });
       // rocks tumble down the ditch walls into the trench
@@ -334,7 +338,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // 26 m dimension
     const dimOn = t >= T0(6) + 1.5 && t < T0(7);
     if (dimOn) {
-      const k = prog(t, T0(6) + 1.5, 0.8), x = 140, z = GAPZ - 60;
+      const k = prog(t, T0(6) + 1.5, 0.8), x = 140, z = GAPZ + 45;
       setRod(dim26, [x, 0.5, z], [x, LAKE, z], k); setRod(dim26a, [x - 6, 0.5, z], [x + 6, 0.5, z]); setRod(dim26b, [x - 6, LAKE, z], [x + 6, LAKE, z], k > 0.98 ? 1 : 0.001);
     } else [dim26, dim26a, dim26b].forEach(r => (r.visible = false));
     const w26 = at(/^26/) ?? T0(6) + 2.2;
@@ -357,7 +361,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       a.visible = arrOn; if (!arrOn) return;
       const gx = X0 + 2 * L, closed = t < T0(13) ? 0 : gK;
       const dz = a.userData.dz, xv = t < T0(13) ? gx + 10 : gx + HW * Math.tan(ALPHA) * (1 - Math.abs(dz) / HW) + 9;
-      a.position.set(xv + 2 * Math.abs(Math.sin(t * 6 + n)), LAKE - 3, LANES[0] + dz);
+      a.position.set(xv + 2 * Math.abs(Math.sin(t * 6 + n)), LAKE + 3, LANES[0] + dz);
       kit.popScale(a, t < T0(13) ? prog(t, T0(12) + 0.4 + n * 0.15, 0.4, ease.back) : prog(t, T0(13) + 2.2 + n * 0.12, 0.4, ease.back));
       if (t >= T0(13) && closed < 0.98) a.visible = false;
     });
@@ -369,7 +373,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // valve + culverts + x-ray
     wheel.rotation.z = t >= T0(10) && t < T0(12) ? (t - T0(10)) * 3 : 0;
     const xr = t >= T0(11) && t < T0(12) ? prog(t, T0(11) + 0.2, 0.6) : 0;
-    wallMat.opacity = 1 - 0.72 * xr; wallMat.depthWrite = xr < 0.5; wallMat.transparent = xr > 0;
+    wallMat.opacity = 1 - 0.75 * xr; wallMat.depthWrite = xr < 0.5;
+    const wm = chW[0][1].material; wm.transparent = true; wm.opacity = 1 - 0.5 * xr; wm.depthWrite = xr < 0.5;
     culverts.forEach(c => (c.visible = xr > 0.3)); culMat.emissiveIntensity = 0.6 + 0.5 * Math.sin(t * 8);
     flowIM.visible = xr > 0.3;
     if (flowIM.visible) {
@@ -395,6 +400,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const lift = prog(t, T0(5) + 0.1, D(5) - 0.1, ease.inOut);
     column.visible = colOn && lift > 0.01; column.scale.y = Math.max(0.01, LAKE * lift + 2);
     shipSea.visible = colOn; shipSea.position.set(-700, 0.3 + LAKE * lift + Math.sin(t * 1.6) * 0.3, -140);
+    seaB.visible = colOn; if (colOn) seaB.userData.update(t);
     upArrow.visible = colOn && t > T0(5); upArrow.position.set(-700, LAKE * lift + 26, -165); upArrow.rotation.y = t;
     // lake ship (S7)
     shipLake.visible = t >= T0(6) && t < T0(8);
@@ -434,7 +440,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     showPop(lbl60p, t, atLast(/^60/) ?? T0(17) + 4.4, T0(18));
 
     // titles
-    showPop(title, t, T0(18) + 0.6, T0(19) + 0.2); showPop(sub, t, T0(18) + 1.1, T0(19) + 0.2);
+    showPop(title, t, T0(18) + 0.6, T0(19) - 0.3); showPop(sub, t, T0(18) + 1.1, T0(19) - 0.3);
 
     // Gus: S16 tows the ship (rope from beak to bow), S19 lands on a mule
     let gOn = false;
@@ -464,23 +470,24 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera, { push: 0.15, drift: 0.3 }));
   const a = (x, y, z) => [x, y, z + AZ];
   // S0: hook — slide along the hull of a ship heading for the jungle ridge
-  dir.follow(0, (t, u) => { const sx = shipAX(t), rx = lerp(-60, 58, u); return { pos: a(sx + rx, lerp(5, 9, u), 24), look: a(sx + rx + 70, 9, 2) }; });
+  dir.follow(0, (t, u) => { const sx = shipAX(t), rx = lerp(-95, 38, u); return { pos: a(sx + rx, lerp(6, 12, u) + Math.sin(t * 2.2) * 0.8, lerp(17, 20, u)), look: a(sx + rx + 60, lerp(10, 22, u), -6) }; });
   // S1: fly along the dig front
-  dir.follow(T0(1), (t, u) => { const f = frontA(t); return { pos: a(f - 110, 95 - 20 * u, 100 - 20 * u), look: a(f + 10, -2, 0) }; });
+  const ridgeY = x => 3 + 105 * Math.exp(-Math.pow(x / 210, 2)) + 30;
+  dir.follow(T0(1), (t, u) => { const f = frontA(t); return { pos: a(f - 70, Math.max(ridgeY(f - 70), ridgeY(f)) + 95, lerp(95, 75, u)), look: a(f + 15, 0, 0) }; });
   // S2–S3: push in on the ditch wall, the slide comes down, the river floods
-  dir.add({ t0: T0(2), from: { pos: a(-330, 34, 70), look: a(-180, 4, 0) }, to: { pos: a(-250, 30, 66), look: a(-150, 0, 0) }, push: 0.1, drift: 0.3 });
+  dir.follow(T0(2), (t, u) => { const sx = shipAX(t); return { pos: a(sx + lerp(-90, 5, u), lerp(30, 34, u), lerp(-8, 8, u)), look: a(sx + lerp(60, 120, u), 4, 0) }; });
   // S4–S5: rise with the ship on its water column, plateau behind
-  dir.add({ t0: T0(4), from: { pos: [-800, 6, -40], look: [-700, 8, -140] }, to: { pos: [-820, 52, -30], look: [-690, 30, -140] }, push: 0.05, drift: 0.35 });
+  dir.add({ t0: T0(4), from: { pos: [-760, 5, -95], look: [-690, 8, -140] }, to: { pos: [-740, 48, -88], look: [-690, 30, -140] }, push: 0.05, drift: 0.9 });
   // S6: the dam rises, the lake fills
-  dir.add({ t0: T0(6), from: { pos: [40, 70, 400], look: [230, 12, 230] }, to: { pos: [70, 56, 330], look: [270, 18, 200] }, push: 0.1, drift: 0.35 });
+  dir.add({ t0: T0(6), orbit: { center: [215, 0, 250], radius: 175, radius2: 140, height: 95, height2: 70, a0: -1.35, a1: 0.1, lookY: 18 }, push: 0 });
   // S7: behind the lake ship, the sea far below
-  dir.follow(T0(7), (t, u) => { const s = shipLake.position; return { pos: [s.x + lerp(85, 55, u), LAKE + lerp(26, 18, u), s.z + lerp(48, 36, u)], look: [s.x - 140, LAKE - 6, s.z - 30] }; });
+  dir.follow(T0(7), (t, u) => { const s = shipLake.position, an = lerp(0.2, 1.5, u), r = lerp(70, 48, u); return { pos: [s.x + Math.cos(an) * r, LAKE + lerp(22, 15, u), s.z + Math.sin(an) * r], look: [s.x - 50, LAKE + 4, s.z] }; });
   // S8: the lock flight rises out of the hill
-  dir.add({ t0: T0(8), orbit: { center: [0, 6, 0], radius: 260, radius2: 215, height: 95, height2: 62, a0: 0.35, a1: -0.35, lookY: 8 }, push: 0 });
+  dir.add({ t0: T0(8), from: { pos: [-130, 80, 200], look: [0, 10, 0] }, to: { pos: [40, 78, 215], look: [5, 14, 0] }, push: 0, drift: 0.3 });
   // S9: along chamber 1 (lane A), 305 m line
   dir.add({ t0: T0(9), from: { pos: [X0 - 50, 24, -78], look: [X0 + 40, 6, -30] }, to: { pos: [X0 + 85, 24, -82], look: [X0 + 40, 6, -24] }, push: 0, drift: 0.2 });
   // S10–S11: valve close-up, pull back into the x-ray
-  dir.add({ t0: T0(10), from: { pos: [valveX + 16, topK(1) + 9, valveZ - 14], look: [valveX, topK(1) + 4, valveZ - 2] }, to: { pos: [X0 + L - 60, 70, -165], look: [X0 + 1.4 * L, 4, -24] }, ease: ease.inOut, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(10), from: { pos: [valveX + 16, topK(1) + 9, valveZ - 14], look: [valveX, topK(1) + 4, valveZ - 2] }, to: { pos: [X0 + L - 30, 100, -125], look: [X0 + 1.4 * L, 2, -24] }, ease: ease.inOut, push: 0, drift: 0.25 });
   // S12–S13: the gate between chambers 2 and 3
   const GX = X0 + 2 * L;
   dir.add({ t0: T0(12), from: { pos: [GX - 62, 46, -70], look: [GX + 6, 18, LANES[0]] }, to: { pos: [GX - 38, 50, -40], look: [GX + 8, 16, LANES[0]] }, push: 0.05, drift: 0.4 });
@@ -493,8 +500,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18–S19: golden hero from the sea approach, ending close on Gus on a mule
   dir.follow(T0(18), (t, u) => {
     const m = mules[1].m.position, k = ease.inOut(u);
-    const p0 = [-470, 30, 150], p1 = [m.x - 18, m.y + 8, m.z + 20];
-    const l0 = [40, 24, 0], l1 = [m.x, m.y + 5, m.z];
+    const p0 = [-290, 60, 130], p1 = [m.x - 18, m.y + 8, m.z + 20];
+    const l0 = [20, 18, 0], l1 = [m.x, m.y + 5, m.z];
     return { pos: p0.map((v, i) => lerp(v, p1[i], k)), look: l0.map((v, i) => lerp(v, l1[i], ease.inOut(clamp(u * 1.15)))) };
   });
 

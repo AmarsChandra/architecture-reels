@@ -1,0 +1,56 @@
+{
+ "building": "Mont-Saint-Michel",
+ "city": "Normandy (Bay of Mont-Saint-Michel)",
+ "architect": "Successive abbots and master builders, 11th-16th c.; footbridge by Dietmar Feichtinger (2014)",
+ "year": 1228,
+ "facts": [
+  {
+   "claim": "Granite islet about 960 m in circumference rising to 92 m above sea level, area about 7 ha",
+   "source": "https://www.worldhistory.org/Mont-Saint-Michel/"
+  },
+  {
+   "claim": "Tidal range around the Mont can reach about 14 m in big spring tides (10 m average, up to ~15 m exceptional)",
+   "source": "https://en.normandie-tourisme.fr/unmissable-sites/the-mont-saint-michel/high-tides-mont-saint-michel/ ; https://www.sandiegoreader.com/news/2010/jul/27/travel-mont-saint-michel-france/ ; https://www.connexionfrance.com/magazine/normandy-islands-stone-used-in-london-and-paris/502303"
+  },
+  {
+   "claim": "Incoming tide's fastest measured speed is about 6 km/h (the 'galloping horse' saying is an exaggeration)",
+   "source": "https://frenchmoments.eu/mont-saint-michel-bay/"
+  },
+  {
+   "claim": "From 1017 (Abbot Hildebert II) crypts were built on the east, south and north slopes to form a platform level with the summit; they support the choir and transept arms while the crossing sits on the levelled summit",
+   "source": "https://mondes-normands.caen.fr/angleterre/Patrimoine_architectural/Normandie/Avranchin/pontorson/1604Eglise/"
+  },
+  {
+   "claim": "La Merveille, built 1212-1228 on the steep north slope, is a three-storey Gothic block: cellar and almonry at the bottom, Guests' Hall and Knights' Hall in the middle, refectory and cloister on top",
+   "source": "https://marble.nd.edu/item/020ff834-405b-4ff2-bf7d-577881d0ad5d ; https://www.lonelyplanet.com/france/mont-st-michel/attractions/la-merveille/a/poi-sig/1195907/1003102"
+  },
+  {
+   "claim": "Massive stone vaults form the strong base; the top-level cloister uses slender columns in staggered rows",
+   "source": "https://www.thehistoryofart.org/architecture/landmarks/mont-saint-michel/ ; https://commons.wikimedia.org/wiki/Category:Cloister_of_Mont-Saint-Michel"
+  },
+  {
+   "claim": "The sheer drop precluded flying buttresses; the north wall of La Merveille is stiffened by buttresses",
+   "source": "https://mondes-normands.caen.fr/angleterre/Patrimoine_architectural/Normandie/Avranchin/pontorson/1604Eglise/ ; https://mcid.mcah.columbia.edu/node/223554"
+  },
+  {
+   "claim": "Much of the abbey is built of granite quarried on the Chausey islands and shipped by boat",
+   "source": "https://www.connexionfrance.com/magazine/normandy-islands-stone-used-in-london-and-paris/502303 ; https://www.thehistoryofart.org/architecture/landmarks/mont-saint-michel/"
+  },
+  {
+   "claim": "A large wooden treadwheel (19th-century, prison era) was walked by about six people to haul two-ton loads of stone and supplies up a ramp on a sledge",
+   "source": "https://www.ricksteves.com/watch-read-listen/read/articles/mont-st-michel"
+  },
+  {
+   "claim": "In 1879 a raised causeway was built, preventing the tide from scouring silt around the Mont; the bay silted up",
+   "source": "https://www.euronews.com/2019/05/16/mont-saint-michel-reclaims-island-like-character-after-years-of-major-construction ; https://francetravelplanner.com/go/normandy/mont_st_michel/restore_project.html"
+  },
+  {
+   "claim": "Causeway replaced by a footbridge on piles (Dietmar Feichtinger, opened 22 July 2014, about 756 m) that lets water pass beneath",
+   "source": "https://www.france.fr/en/normandy/article/mont-saint-michel-becomes-island-once-more%E2%80%A6-0 ; https://architizer.com/projects/the-jetty-1"
+  },
+  {
+   "claim": "Couesnon dam with eight gates stores water at high tide and releases it at low tide to flush sediment away from the Mont (inaugurated 2015)",
+   "source": "https://barrages-cfbr.eu/IMG/pdf/monobar_couesnon.pdf ; https://www.bouygues-construction.com/en/activities/water-management/locks-canals-dams/mont-saint-michel-dam"
+  }
+ ]
+}

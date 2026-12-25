@@ -1,0 +1,25 @@
+{
+ "building": "The Crystal Palace",
+ "city": "London",
+ "architect": "Joseph Paxton",
+ "year": 1851,
+ "facts": [
+  {"claim": "Built in Hyde Park, London, for the Great Exhibition of 1851, which ran 1 May to 15 October 1851", "source": "https://www.vam.ac.uk/articles/the-great-exhibition-of-1851"},
+  {"claim": "Paxton's scheme formally accepted 15 July 1850; the building opened on 1 May 1851 (under a year)", "source": "https://www.rct.uk/group/381/content/explore/themes/great-exhibition-of-1851/planning", "derived": true},
+  {"claim": "The open design competition received 245 entries; the Building Committee judged all unsuitable", "source": "https://en.wikipedia.org/wiki/The_Crystal_Palace"},
+  {"claim": "The Committee's own design: a brick hall with a giant dome (Brunel), needing between 13 and 20 million bricks; it met with derision and was abandoned", "source": "https://www.vam.ac.uk/articles/the-great-exhibition-of-1851"},
+  {"claim": "The building in Hyde Park had to be temporary; the government decreed that it be removed after the exhibition", "source": "https://www.londonmuseum.org.uk/collections/v/object-101205/crystal-palace-sydenham"},
+  {"claim": "Joseph Paxton was head gardener at Chatsworth, where he had built the Great Conservatory (Great Stove) and first used his ridge-and-furrow roof", "source": "https://www.victorianweb.org/victorian/art/architecture/paxton/index.html"},
+  {"claim": "First sketch drawn on blotting paper at a railway committee meeting in Derby, June 1850", "source": "https://collections.vam.ac.uk/item/O18167/the-great-exhibition-building-architectural-sketch-paxton-joseph-sir/"},
+  {"claim": "The whole design was set by the largest economical glass sheet, 49 inches (about four feet) long; 8 ft glazing pitch and 24 ft structural bay", "source": "https://www.archdaily.com/397949/ad-classic-the-crystal-palace-joseph-paxton"},
+  {"claim": "Prefabricated, standardised cast-iron columns, girders and timber parts, bolted together on site", "source": "https://architettura.unige.it/bma/PDF/Addis 2006_The Crystal Palace and its place in structural history.pdf"},
+  {"claim": "Chance Brothers supplied 293,655 panes of glass (about 300,000)", "source": "https://en.wikipedia.org/wiki/The_Crystal_Palace"},
+  {"claim": "Spoken as 'almost three hundred thousand' = 300,000 (rounded from 293,655)", "source": "derived from 293,655 panes", "derived": true},
+  {"claim": "Glaziers worked from small wagons running in the Paxton gutters (two glaziers per wagon) and fitted up to 18,000 panes a week", "source": "https://www.victorianweb.org/history/1851/construction/9.html"},
+  {"claim": "Ridge-and-furrow glass roof drained into gutters; hollow cast-iron columns (about 3,300) doubled as rainwater pipes", "source": "https://victorianweb.org/history/1851/wenham.html"},
+  {"claim": "A high arched (barrel-vaulted) transept was added so mature elm trees on the site could stay, enclosed inside the building", "source": "https://www.thehistoryofart.org/architecture/landmarks/crystal-palace/"},
+  {"claim": "Main building 1,851 feet long by 408 feet wide", "source": "https://www.getty.edu/cona/CONAFullSubject.aspx?subid=700002861"},
+  {"claim": "About six million (6,039,722 recorded; 6,000,000 rounded) visits during the exhibition", "source": "https://www.rct.uk/group/381/content/explore/themes/great-exhibition-of-1851/the-exhibition"},
+  {"claim": "Taken down and rebuilt in enlarged form at Sydenham Hill, south London, reopened 10 June 1854", "source": "https://historicengland.org.uk/services-skills/education/educational-images/crystal-palace-sydenham-4570"}
+ ]
+}

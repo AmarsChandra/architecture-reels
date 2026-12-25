@@ -39,10 +39,31 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), waterMat); m.rotation.x = -Math.PI / 2;
     m.position.set((x0 + x1) / 2, -0.8, (z0 + z1) / 2); m.receiveShadow = true; scene.add(m);
   }
+  { // wave flecks on the strait (texture so camera moves read as motion)
+    const rf = rng(321), list = [];
+    for (let i = 0; i < 9000; i++) { const x = -640 + rf() * 1400, z = -520 + rf() * 1040; if (x > -330 && x < -30 && Math.abs(z) < 34) continue; list.push([x, z, rf()]); }
+    const fg = new THREE.BoxGeometry(3.2, 0.06, 0.5), fm = new THREE.InstancedMesh(fg, new THREE.MeshStandardMaterial({ color: 0xcfeaf3, roughness: 0.5 }), list.length);
+    const o = new THREE.Object3D(); list.forEach(([x, z, r], i) => { o.position.set(x, -0.74, z); o.rotation.set(0, r * 0.5 - 0.25, 0); o.scale.set(0.6 + r, 1, 1); o.updateMatrix(); fm.setMatrixAt(i, o.matrix); });
+    scene.add(fm);
+    // shrubs / field patches on the Danish shore and in Sweden
+    const rs = rng(99), sl = [];
+    for (let i = 0; i < 2600; i++) {
+      const se = i % 3 === 0, x = se ? 760 + rs() * 500 : -1250 + rs() * 600, z = -520 + rs() * 1040;
+      if (!se && ((z > -100 && z < -40) || (Math.abs(z) < 16) || (z > 255 && z < 345 && x > -910))) continue;
+      if (se && Math.abs(z) < 10) continue;
+      sl.push([x, se ? 2 : 0, z, 0.6 + rs() * 1.4]);
+    }
+    const sg = new THREE.IcosahedronGeometry(1.6, 0), sm2 = new THREE.InstancedMesh(sg, kit.mat(0x7fb05e), sl.length);
+    sl.forEach(([x, y, z, k], i) => { o.position.set(x, y + 0.6 * k, z); o.rotation.set(0, k * 3, 0); o.scale.set(k, k * 0.8, k); o.updateMatrix(); sm2.setMatrixAt(i, o.matrix); });
+    sm2.castShadow = true; sm2.receiveShadow = true; scene.add(sm2);
+  }
   const seabed = new THREE.Group(); scene.add(seabed);
-  for (const [x0, x1, z0, z1] of rectMinus([-640, 300, -500, 500], [[TUN.x0, TUN.x1 + 10, -13, 13]])) kit.plane(seabed, [x1 - x0, z1 - z0], 0xc9b48a, [(x0 + x1) / 2, -12, (z0 + z1) / 2]);
-  kit.plane(seabed, [TUN.x1 + 10 - TUN.x0, 26], 0x9c8a68, [(TUN.x0 + TUN.x1 + 10) / 2, -15.6, 0]);
-  for (const z of [-13, 13]) kit.box(seabed, [TUN.x1 + 10 - TUN.x0, 3.6, 0.4], 0xa8956f, [(TUN.x0 + TUN.x1 + 10) / 2, -15.6, z]);
+  { const rr = rng(55), rl = []; for (let i = 0; i < 500; i++) { const x = -640 + rr() * 400, z = -120 + rr() * 240; if (Math.abs(z) < 15) continue; rl.push({ s: [1 + rr() * 3, 0.6 + rr() * 1.4, 1 + rr() * 3], p: [x, -12, z], c: [0x56705f, 0x8a9a7a, 0x6d7f6a][i % 3], ry: rr() * 3 }); }
+    colorMesh(seabed, rl); }
+  { const m = new THREE.Mesh(new THREE.PlaneGeometry(900, 800), waterMat); m.rotation.x = Math.PI / 2; m.position.set(-300, -0.82, 0); seabed.add(m); }
+  for (const [x0, x1, z0, z1] of rectMinus([-640, 300, -500, 500], [[TUN.x0, TUN.x1 + 70, -13, 13]])) kit.plane(seabed, [x1 - x0, z1 - z0], 0x6f8a72, [(x0 + x1) / 2, -12, (z0 + z1) / 2]);
+  kit.plane(seabed, [TUN.x1 + 70 - TUN.x0, 26], 0x5f7f78, [(TUN.x0 + TUN.x1 + 70) / 2, -15.6, 0]);
+  for (const z of [-13, 13]) kit.box(seabed, [TUN.x1 + 70 - TUN.x0, 3.6, 0.4], 0x56705f, [(TUN.x0 + TUN.x1 + 70) / 2, -15.6, z]);
   seabed.visible = false;
 
   const landMat = kit.mat(0xd8cfb8), grassMat = kit.mat(0xa6cf82);
@@ -78,7 +99,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     { s: [60, 14, 30], p: [-900, 7, RWZ - 128], c: 0xd5dade }, { s: [3.5, 34, 3.5], p: [-860, 17, RWZ - 60], c: 0xe8eaec }, { s: [8, 5, 8], p: [-860, 36, RWZ - 60], c: 0x6d8ea8 }]);
   const parked = [];
   for (let i = 0; i < 4; i++) { const a = airliner(scene, [0x2f5fa8, 0xc8452e, 0x2f8f6a, 0x2f5fa8][i]); a.position.set(-1040 + i * 38, 3.2, RWZ - 92); a.rotation.y = Math.PI / 2; parked.push(a); }
-  const lblAir = kit.label(scene, 'CPH AIRPORT', [-930, 30, RWZ - 40], 9); lblAir.visible = false;
+  const lblAir = kit.label(scene, 'CPH AIRPORT', [-800, 22, RWZ - 10], 4.5); lblAir.visible = false;
 
   // ---------------- cities ----------------
   kit.city(scene, [-1700, 420, -700, 1000], { seed: 21, minH: 8, maxH: 46, cell: 28, fill: 0.75 });
@@ -160,11 +181,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- casting yard (north of the tunnel line) ----------------
   const yard = new THREE.Group(); scene.add(yard);
   landBox(yard, [YARD[0], YARD[1], YARD[2], YARD[3]], YARD_FLOOR, -20, kit.mat(0xa59c8c));
-  colorMesh(yard, [{ s: [100, 1, 64], p: [-840, 15.5, 300], c: 0x9aa1a8 }, { s: [100, 22, 1], p: [-840, 4, 332], c: 0xb8bec4 },
+  colorMesh(yard, [...[-888, -864, -840, -816, -792].map(x => ({ s: [1.4, 1.6, 64], p: [x, 15.5, 300], c: 0xf2b632 })), { s: [100, 1.2, 1.2], p: [-840, 15.5, 268], c: 0x7d848b }, { s: [100, 1.2, 1.2], p: [-840, 15.5, 332], c: 0x7d848b }, { s: [100, 22, 1], p: [-840, 4, 332], c: 0xb8bec4 },
     ...[-888, -864, -840, -816, -792].flatMap(x => [{ s: [1.2, 22, 1.2], p: [x, 4, 268], c: 0x7d848b }, { s: [1.2, 22, 1.2], p: [x, 4, 332], c: 0x7d848b }]),
     { s: [60, 0.5, 4], p: [-840, YARD_FLOOR + 0.25, 285], c: 0x3f4347 }]);
   const lblYard = kit.label(scene, 'TUNNEL FACTORY', [-840, 26, 300], 6); lblYard.visible = false;
-  const lblCount = liveLabel(scene, [-700, 14, 300], 9, { maxChars: 4 }); lblCount.visible = false;
+  const lblCount = liveLabel(scene, [-770, 12, 300], 9, { maxChars: 4 }); lblCount.visible = false;
   const gate = kit.box(scene, [2, 8, 76], 0x7d848b, [-641, YARD_FLOOR, 300]);
   const basinWaterMat = kit.mat(P.water, { unique: true, roughness: 0.35, metalness: 0.1 });
   const basinWater = new THREE.Mesh(new THREE.PlaneGeometry(258, 76), basinWaterMat); basinWater.rotation.x = -Math.PI / 2; basinWater.position.set(-770, -10, 300); scene.add(basinWater);
@@ -186,8 +207,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let i = 0; i < 5; i++) { const e = tunnelElement(tunnel, EL - 0.4, elShellMat, elInnerMat); tunEls.push({ g: e, x: TUN.x0 + EL / 2 + i * EL }); }
   const pontoons = [0, 1].map(() => colorMesh(scene, [{ s: [8, 2.5, 30], p: [-12, 0.2, 0], c: 0xf2b632 }, { s: [8, 2.5, 30], p: [12, 0.2, 0], c: 0xf2b632 }, { s: [32, 1.2, 3], p: [0, 3, 0], c: 0x7d848b }]));
   const winch = [0, 1, 2, 3].map(() => kit.rod(scene, [0, 0, 0], [0, 1, 0], 0.2, 0x333333));
-  const lblCars = kit.label(scene, 'CARS', [-470, -2, 10], 4.5); lblCars.visible = false;
-  const lblTrains = kit.label(scene, 'TRAINS', [-470, 9, -8], 4.5); lblTrains.visible = false;
+  const lblCars = kit.label(scene, 'CARS', [-332, -6.5, 4.5], 3.4); lblCars.visible = false;
+  const lblTrains = kit.label(scene, 'TRAINS', [-332, -19.5, -7], 3.4); lblTrains.visible = false;
 
   // ---------------- floating crane (S5) ----------------
   const CRX = 590, craneSpan = spans[(CRX - 30 + 640) / SL];
@@ -240,7 +261,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t < tSwitch) return x >= -640 && x <= 740 && bridgeBuilt(x, t);
     if (x < -40 && t < tSwitch + 0.6) return false;
     if (x >= -330 && x < -40 && t < T0(10) + 3.2) return false;
-    if (y < -1) return xray(t) && t > T0(15) + 2.6;
+    if (y < -1) return xray(t) && t > T0(15) + 2.6 && x < -332;
     if (x < -1000 || x > 1000) return false;
     return x >= -40 || t >= T0(9) + 1.0;
   };
@@ -274,12 +295,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }));
 
   // ---------------- tunnel interior set (Gus gag), far away at z = -3000 ----------------
+  const TV = 38, cam17 = t => lerp(130, 30, clamp((t - T0(17)) / D(17)));
   const IZ = -3000, tube = new THREE.Group(); tube.position.set(0, 0, IZ); scene.add(tube);
   const tubeL = [];
   tubeL.push({ s: [1400, 0.4, 12], p: [0, -0.2, 0], c: 0x4a4f55 }, { s: [1400, 0.4, 14], p: [0, 7.2, 0], c: 0xcfd3d6 });
   tubeL.push({ s: [1400, 7, 0.4], p: [0, 3.5, -6.2], c: 0xe9e6dd }, { s: [1400, 7, 0.4], p: [0, 3.5, 6.2], c: 0xe9e6dd });
   tubeL.push({ s: [1400, 0.8, 0.5], p: [0, 0.4, -5.8], c: 0xd0ccc4 }, { s: [1400, 0.8, 0.5], p: [0, 0.4, 5.8], c: 0xd0ccc4 });
   for (let x = -700; x < 700; x += 8) tubeL.push({ s: [3.5, 0.05, 0.18], p: [x, 0.02, 0], c: 0xf4f2ec });
+  for (let x = -700; x < 700; x += 2.5) tubeL.push({ s: [0.35, 4.2, 0.08], p: [x, 3.6, -5.98], c: 0xb9b5ab }, { s: [0.35, 4.2, 0.08], p: [x, 3.6, 5.98], c: 0xb9b5ab });
   for (let x = -700; x < 700; x += 40) tubeL.push({ s: [2.2, 3.2, 0.1], p: [x, 1.6, -5.95], c: 0x2f8f6a }, { s: [12, 0.5, 0.1], p: [x + 14, 2.6, 5.95], c: 0x4f8fd6 });
   colorMesh(tube, tubeL);
   const lampMat = kit.mat(0xfff0c0, { unique: true, emissive: 0xffe39a, emissiveIntensity: 1.2 });
@@ -289,11 +312,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tubeCars = [0, 1, 2, 3].map(i => kit.car(tube, [0, 0, 0], P.cars[(i * 2) % P.cars.length]));
   const gus = kit.pigeon(scene, 1.0); gus.visible = false;
   const grump = kit.bubble(scene, "Where's the view?", [0, 0, 0], 1.0); grump.visible = false;
-  const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 3.2); nextB.visible = false;
+  const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 4.5); nextB.visible = false;
 
   // ---------------- titles ----------------
-  const title = kit.label(scene, 'ØRESUND BRIDGE', [MC, 100, 0], 34); title.visible = false;
-  const sub = kit.label(scene, 'Copenhagen – Malmö · 2000', [MC, 50, 0], 14); sub.visible = false;
+  const title = kit.label(scene, 'ØRESUND BRIDGE', [MC, 100, 0], 20); title.visible = false;
+  const sub = kit.label(scene, 'Copenhagen – Malmö · 2000', [MC, 62, 0], 10); sub.visible = false;
   const lblTwo = kit.label(scene, 'CARS ON TOP', [0, 0, 0], 3.2), lblTwo2 = kit.label(scene, 'TRAINS BELOW', [0, 0, 0], 3.2);
   lblTwo.visible = lblTwo2.visible = false;
 
@@ -304,6 +327,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const focus = [[-560, -120], [100, 0], [320, -30], [320, 0], [320, 0], [590, 0], [-860, -80], [-420, 0], [-560, 0], [-600, 0], [-200, 0], [-760, 300], [-760, 300], [-700, 300], [-650, 280], [-480, 0], [0, IZ], [100, 0], [250, 0], [200, 0]];
   const sentenceAt = t => { let i = 0; for (let k = 0; k < S.length; k++) if (t >= T0(k)) i = k; return i; };
 
+  const uw = { on: false, fc: scene.fog.color.clone(), n: scene.fog.near, f: scene.fog.far, bg: scene.background }, uwBg = new THREE.Color(0x4f8f98);
   // ---------------- timeline ----------------
   on(t => {
     const si = sentenceAt(t), [fx, fz] = focus[si];
@@ -349,19 +373,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     cutDK.visible = t >= T0(9) + 0.9;
     // island rises (S10)
     const ik = prog(t, T0(10) + 0.5, 2.6, ease.out);
-    island.visible = t >= T0(10) + 0.4; island.position.y = lerp(-24, 0, ik);
+    island.visible = t >= T0(10) + 0.4 && !xray(t); island.position.y = lerp(-24, 0, ik);
     showPop(lblIsl, t, T0(10) + 2.6, T0(11));
     // dredger + falling rock (S10)
     dredger.visible = t >= T0(10) - 0.2 && t < T0(11);
-    const dxp = -260 + (t - T0(10)) * 9; dredger.position.set(dxp, 0, 46); dredger.rotation.y = 0;
+    const dxp = -260 + (t - T0(10)) * 9; dredger.position.set(dxp, 0, -46); dredger.rotation.y = 0;
     dumps.forEach((b, i) => {
       const ph = ((t - T0(10)) * 1.3 + i / dumps.length) % 1;
       b.visible = dredger.visible && t > T0(10);
-      b.position.set(dxp - 14 + (i % 5) * 6, 8 - ph * 10, 36 - ph * 10 + (i % 3) * 2); b.rotation.set(t * 2 + i, t + i, 0);
+      b.position.set(dxp - 14 + (i % 5) * 6, 8 - ph * 10, -36 + ph * 10 - (i % 3) * 2); b.rotation.set(t * 2 + i, t + i, 0);
     });
 
     // ---- casting yard (S11-S14)
     const yardOn = t >= T0(11) && t < T0(15);
+    basinWater.position.y = t < T0(14) ? -10 : lerp(YARD_FLOOR - 0.5, -0.8, prog(t, T0(14), 1.0, ease.out));
     yard.visible = true;
     lblYard.visible = false;
     showPop(lblCount, t, T0(12) + 0.4, T0(13));
@@ -375,14 +400,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         e.position.set(-700 + tow * 120, fl, 300 - tow * 8); e.rotation.y = 0;
       } else e.visible = false;
     });
-    elShellMat.opacity = xray(t) ? 0.28 : 1; elShellMat.depthWrite = !xray(t);
+    elShellMat.opacity = 1;
     yardPeople.forEach((p, n) => { p.visible = t >= T0(12) && t < T0(14); p.position.x = -728 + wrap(n * 5 + t * (1 + (n % 3) * 0.4) * (n % 2 ? 1 : -1), 0, 56); });
     topPeople.forEach((p, n) => { p.visible = t >= T0(13) && t < T0(14); p.position.x = -726 + wrap(n * 6 + t * 1.4 * (n % 2 ? 1 : -1), 0, 50); });
     yardTrucks.forEach((tr, i) => { tr.visible = t >= T0(12) && t < T0(14); tr.position.x = -730 + wrap(i * 30 + t * 6, 0, 60); });
     showPop(lbl176, t, at(/^176/, T0(13), T0(13) + 1.2) - 0.1, T0(14)); dim176.visible = lbl176.visible;
     if (dim176.visible) kit.growRod(dim176, prog(t, at(/^176/, T0(13), T0(13) + 1.2) - 0.1, 0.5));
     showPop(lbl50k, t, at(/^50/, T0(13), T0(13) + 3) - 0.1, T0(14));
-    basinWater.position.y = t < T0(14) ? -10 : lerp(YARD_FLOOR - 0.5, -0.8, prog(t, T0(14), 1.0, ease.out));
     basinWater.visible = t >= T0(14) && t < T0(15);
     gate.position.y = YARD_FLOOR - 9 * prog(t, T0(14) + 0.6, 0.8);
     const e0 = yardEls[0].position;
@@ -397,8 +421,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // ---- immersed tunnel (S15)
     const X = xray(t);
-    waterMat.opacity = X ? 0.3 : 1; waterMat.depthWrite = !X; seabed.visible = X;
+    waterMat.opacity = X ? 0.42 : 1; waterMat.depthWrite = !X; seabed.visible = X;
     tunnel.visible = X;
+    if (X && !uw.on) { uw.on = true; scene.fog.color.set(0x4f8f98); scene.fog.near = 30; scene.fog.far = 230; scene.background = uwBg; }
+    else if (!X && uw.on) { uw.on = false; scene.fog.color.copy(uw.fc); scene.fog.near = uw.n; scene.fog.far = uw.f; scene.background = uw.bg; }
     tunEls.forEach((e, i) => {
       const t0 = T0(15) + 0.1 + (i - 2) * 0.9, k = i < 2 ? 1 : prog(t, t0, 1.1, ease.inOut);
       const gap = (1 - prog(t, t0 + 1.0, 0.4)) * 6 * (i >= 2 ? 1 : 0);
@@ -425,13 +451,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // ---- planes
     // A: hook take-off (S0), then the S6 airport shot
     if (t < T0(1)) takeoff(planeA, t, -1.2, -980);
-    else takeoff(planeA, t, T0(6) - 0.4, -1080);
+    else takeoff(planeA, t, T0(6) - 2.0, -1000);
     planeA.visible = t < T0(2) || (t >= T0(6) && t < T0(7));
     // B: approach toward the ghost towers (S7)
     { const k = t - T0(7); planeB.position.set(-150 - 70 * k, 56 - 2.0 * k, -9.5); planeB.rotation.set(0, Math.PI, -0.06); planeB.visible = t >= T0(7) - 0.2 && t < T0(8); }
     // C: taxiing at the airport + background traffic
     { const k = t - T0(6); planeC.position.set(-760 - 14 * k, 3.2, RWZ - 30); planeC.rotation.set(0, Math.PI, 0); planeC.visible = t >= T0(6) && t < T0(8); }
-    showPop(lblAir, t, T0(6) + 0.6, T0(7));
+    lblAir.position.set(planeA.position.x, planeA.position.y + 11, planeA.position.z); showPop(lblAir, t, T0(6) + 0.6, T0(7));
 
     // ---- hero ship + Drogden ship
     hero.position.set(MC + 4, 0, heroZ(t)); hero.visible = t < T0(5);
@@ -439,7 +465,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     drog.position.set(-500, 0, -60 + 14 * (t - T0(9))); drog.visible = t >= T0(8) && t < T0(11);
 
     // ---- Gus in the tunnel (S16)
-    const tk = t - T0(16), trX = -120 + 24 * tk;
+    const tk = t - T0(16), trX = -120 + TV * tk;
     gusTruck.position.set(trX, 0, 2.6);
     tubeCars.forEach((c, i) => { c.position.set(trX - 40 + 34 * tk * (0.3 + i * 0.18) + i * 22, 0, i % 2 ? -2.6 : 2.6); if (i % 2) { c.position.x = trX + 60 - 30 * tk - i * 30; c.rotation.y = Math.PI; } });
     let gusOn = false;
@@ -453,14 +479,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const PT = [PY1, PYH - 1, -9.5];
     if (t >= T0(19) - 0.2) {
       gusOn = true; gus.scale.setScalar(2.2); const k = prog(t, T0(19) - 0.2, 1.4, ease.out);
-      gus.position.set(PT[0] + lerp(40, 0, k), PT[1] + lerp(22, 0, k), PT[2] + lerp(-30, 0, k)); gus.rotation.set(0, -0.6 + 0.12 * Math.sin(t * 2) * (k > 0.98), 0);
+      gus.position.set(PT[0] + lerp(-30, 0, k), PT[1] + lerp(20, 0, k), PT[2] + lerp(35, 0, k)); gus.rotation.set(0, -0.6 + 0.12 * Math.sin(t * 2) * (k > 0.98), 0);
       gus.userData.flap(t, k < 0.98);
     }
     gus.visible = gusOn;
     nextB.position.set(PT[0] + 1.5, PT[1] + 3.6, PT[2]); showPop(nextB, t, T0(19) + 1.1, 1e9);
 
     // ---- two decks (S17)
-    const xl = 60;
+    const xl = cam17(t) - 12;
     lblTwo.position.set(xl, deckY(xl, t) + 3.5, 6); lblTwo2.position.set(xl, deckY(xl, t) - 10.5, 6);
     showPop(lblTwo, t, T0(17) + 1.0, T0(18)); showPop(lblTwo2, t, T0(17) + 2.2, T0(18));
 
@@ -470,41 +496,46 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera));
-  // S0 hook: skim past a container ship while a jet climbs out of Kastrup behind it
-  dir.add({ t0: 0, from: { pos: [-530, 8, -180], look: [-620, 16, -120] }, to: { pos: [-600, 12, -188], look: [-680, 26, -90] }, ease: ease.linear, push: 0, drift: 0.2 });
-  // S1 naive bridge marches across
-  dir.add({ t0: T0(1), from: { pos: [-150, 26, -70], look: [40, 6, 0] }, to: { pos: [60, 22, -64], look: [260, 6, 0] }, ease: ease.linear, push: 0, drift: 0.12 });
+  // orbit-follow: camera circles a (possibly moving) centre; a = angle (pos = c + (sin a, ., cos a) * r)
+  const orb = (cf, r0, r1, h0, h1, a0, a1, ly = 0, e = ease.cruise) => (t, u) => {
+    const c = cf(t), k = e(u), a = lerp(a0, a1, k), r = lerp(r0, r1, k);
+    return { pos: [c[0] + Math.sin(a) * r, c[1] + lerp(h0, h1, k), c[2] + Math.cos(a) * r], look: [c[0], c[1] + ly, c[2]] };
+  };
+  const shipC = t => [hero.position.x, 0, hero.position.z];
+  // S0 hook: whip around a container ship while a jet climbs out of Kastrup
+  dir.follow(0, orb(t => { const p = ambient[0].s.position; return [p.x, 6, p.z]; }, 44, 28, 9, 12, 4.2, 0.9, 4, u => 1 - Math.pow(1 - u, 1.5)));
+  // S1 naive bridge marches across: fly fast alongside the trusses
+  dir.follow(T0(1), (t, u) => { const x = lerp(-430, -70, u); return { pos: [x, 13, -24], look: [x + 60, 6, 0] }; });
   // S2 the hero ship stops short
-  dir.add({ t0: T0(2), from: { pos: [MC + 60, 16, -84], look: [MC, 9, -20] }, to: { pos: [MC + 44, 12, -60], look: [MC, 9, -20] }, push: 0, drift: 0.1 });
+  dir.follow(T0(2), orb(t => [MC + 4, 12, heroZ(t) + 24], 34, 28, 2, 4, 2.3, 3.3));
   // S3 middle lifts, pylons + cables
-  dir.add({ t0: T0(3), from: { pos: [MC + 150, 30, -150], look: [MC, 30, 0] }, to: { pos: [MC + 40, 55, -200], look: [MC, 44, 0] }, push: 0, drift: 0.2 });
+  dir.follow(T0(3), orb(() => [MC, 0, 0], 250, 200, 25, 70, 2.0, 4.05, 45));
   // S4 ship passes under; 204 m / 57 m
-  dir.add({ t0: T0(4), from: { pos: [MC + 70, 14, -110], look: [MC - 30, 30, 0] }, to: { pos: [MC + 110, 30, -150], look: [MC - 30, 52, 0] }, push: 0, drift: 0.12 });
+  dir.follow(T0(4), orb(() => [270, 0, -10], 135, 105, 20, 48, 2.0, 3.95, 50));
   // S5 floating crane drops a span
-  dir.add({ t0: T0(5), from: { pos: [CRX + 70, 34, -90], look: [CRX, 30, 0] }, to: { pos: [CRX + 40, 22, -64], look: [CRX, 26, 0] }, push: 0, drift: 0.18 });
-  // S6 airport
-  dir.add({ t0: T0(6), from: { pos: [-720, 34, -200], look: [-760, 2, -30] }, to: { pos: [-800, 26, -180], look: [-740, 4, -30] }, push: 0, drift: 0.12 });
+  dir.follow(T0(5), orb(() => [CRX, 0, 0], 80, 58, 22, 34, 2.2, 3.7, 32));
+  // S6 airport: chase the jet on its take-off roll
+  dir.follow(T0(6), orb(t => [planeA.position.x, planeA.position.y, planeA.position.z], 34, 26, 5, 9, 1.25, -0.35, 2));
   // S7 plane flies at the ghost towers
-  dir.follow(T0(7), (t, u) => { const p = planeB.position; return { pos: [p.x + 40, p.y + 8, p.z - 16], look: [p.x - 50, p.y - 6, p.z + 4] }; });
-  // S8-S9 deck-level dolly toward Denmark, the road dives
-  dir.add({ t0: T0(8), from: { pos: [-470, 20, -40], look: [-600, 4, 0] }, to: { pos: [-610, 26, -50], look: [-680, -2, 0] }, push: 0, drift: 0.15 });
+  dir.follow(T0(7), (t, u) => { const p = planeB.position, a = lerp(2.5, 0.85, u), r = lerp(42, 34, u); return { pos: [p.x + Math.sin(a) * r, p.y + lerp(9, 4, u), p.z + Math.cos(a) * r], look: [p.x - 45, p.y + 2, p.z] }; });
+  // S8-S9 race along the deck toward Denmark as the road dives
+  dir.follow(T0(8), (t, u) => { const x = lerp(-380, -650, u); return { pos: [x, lerp(15, 28, u), lerp(-22, -44, u)], look: [x - 55, lerp(6, -4, u), 0] }; });
   // S10 island rises
-  dir.add({ t0: T0(10), from: { pos: [-60, 34, 110], look: [-200, 2, 0] }, to: { pos: [-140, 46, 120], look: [-240, 4, 0] }, push: 0, drift: 0.15 });
+  dir.follow(T0(10), orb(() => [-180, 0, 0], 125, 92, 28, 44, 1.75, 4.45));
   // S11-S12 the factory line
-  dir.add({ t0: T0(11), from: { pos: [-700, 16, 225], look: [-800, -4, 300] }, to: { pos: [-780, 12, 236], look: [-760, -4, 300] }, push: 0, drift: 0.15 });
+  dir.follow(T0(11), orb(t => [lerp(-790, -700, prog(t, T0(13) - 0.6, 1.2)), -3, 300], 64, 46, 27, 15, 2.2, 6.6, 0, ease.linear));
   // S13 one element, people for scale
-  dir.add({ t0: T0(13), from: { pos: [-650, 10, 250], look: [-700, 0, 298] }, to: { pos: [-668, 12, 238], look: [-704, 4, 298] }, push: 0, drift: 0.12 });
   // S14 flood + tow
-  dir.follow(T0(14), (t, u) => { const e = yardEls[0].position; return { pos: [e.x + 40 - 20 * u, 45, e.z - 50], look: [e.x + 10, -4, e.z] }; });
+  dir.follow(T0(14), orb(t => { const e = yardEls[0].position; return [e.x + 22, -2, e.z]; }, 72, 60, 42, 30, 2.3, 4.3));
   // S15 x-ray: sink elements into the trench
-  dir.add({ t0: T0(15), from: { pos: [-360, 16, -40], look: [-430, -12, 0] }, to: { pos: [-400, 12, -36], look: [-470, -12, 0] }, push: 0, drift: 0.12 });
+  dir.follow(T0(15), orb(() => [-362, -12, 0], 78, 62, 9, 8, 2.45, 0.6));
   // S16 Gus on a truck in the tunnel
-  dir.follow(T0(16), (t, u) => { const x = -120 + 24 * (t - T0(16)); return { pos: [x + 7 - 2 * u, 4.6, IZ - 2.4], look: [x - 1.5, 4.6, IZ + 2.6] }; });
+  dir.follow(T0(16), orb(t => [-120 + TV * (t - T0(16)) - 1.5, 4.7, IZ + 2.6], 6.2, 5.2, 0.1, 0, 1.05, 2.25));
   // S17 two decks: train in the truss, cars above
-  dir.follow(T0(17), (t, u) => { const x = 74 - 10 * u, y = deckY(x, t); return { pos: [x, y - 2, -22], look: [x - 8, y - 4, 0] }; });
+  dir.follow(T0(17), (t, u) => { const x = cam17(t), y = deckY(x, t); return { pos: [x, y - 1, -16], look: [x - 12, y - 4, 0] }; });
   // S18-S19 golden hero, ending on Gus at the pylon top
-  dir.add({ t0: T0(18), from: { pos: [MC + 330, 60, -330], look: [MC - 60, 50, 0] }, to: { pos: [PY1 + 30, PYH + 8, -60], look: [PY1, PYH, -9.5] }, ease: ease.inOut, push: 0, drift: 0.2 });
-
+  dir.follow(T0(18), orb(() => [MC, 0, 0], 245, 195, 48, 40, 2.0, 4.0, 58));
+  dir.follow(T0(19), orb(() => [PY1, PYH, -9.5], 15, 10.5, 8, 5, 2.3, 4.6, 1));
   dir.punch([T0(2), at(/^490/), at(/^204/), at(/^57/), at(/^140/), T0(8), at(/^20$/, T0(12)), at(/^176/), at(/^50/), T0(16) + 1.6, T0(18) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // sound cues

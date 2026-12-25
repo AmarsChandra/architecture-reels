@@ -1,0 +1,90 @@
+{
+ "slug": "seagram-building",
+ "title": "How the Seagram Building was designed",
+ "sentences": [
+  {
+   "text": "Your client wants a tower on Park Avenue, but the city's rules want it shaped like a wedding cake.",
+   "visual": "fast low fly up Park Avenue, cabs and people, empty lot, a stepped wedding-cake ghost tower pops up"
+  },
+  {
+   "text": "So you start simple, fill the whole lot, and step back again and again as you climb.",
+   "visual": "stepped tower grows tier by tier on the lot"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on a step ledge"
+  },
+  {
+   "text": "Every step makes your floors smaller, weirder, and darker.",
+   "visual": "tiers shrink, dark floors inside, sad office workers"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "tiers fly apart"
+  },
+  {
+   "text": "The rules let a tower climb as high as it likes, if it covers just a quarter of the lot.",
+   "visual": "top-down: lot grid, a quarter highlighted, label 1/4"
+  },
+  {
+   "text": "So you push the building back about a hundred feet, and rise as one straight slab, thirty eight stories, no steps.",
+   "visual": "slab slides back and rises, label 38 floors and 100 ft arrow"
+  },
+  {
+   "text": "Out front, you hand the city an open plaza of pink granite, with two fountains.",
+   "visual": "plaza paves in, fountains spray, people walk in"
+  },
+  {
+   "text": "Trouble is, you want everyone to see the steel skeleton holding it up.",
+   "visual": "x-ray: steel frame visible inside"
+  },
+  {
+   "text": "But the fire code says every bit of that steel must be wrapped in concrete.",
+   "visual": "concrete grows over the columns, frame disappears"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on facade"
+  },
+  {
+   "text": "You bolt bronze I-beams onto the outside, running up between every window, so the skin shows off the bones.",
+   "visual": "bronze mullions slide up the facade one by one"
+  },
+  {
+   "text": "In total you hang about fifteen hundred tons of bronze, and tint the glass to match.",
+   "visual": "glass tints bronze, label 1,500 t"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly along the facade"
+  },
+  {
+   "text": "Office workers love fiddling with blinds, turning your perfect facade into a messy barcode.",
+   "visual": "blinds at random heights all over"
+  },
+  {
+   "text": "So the blinds only stop in three spots: open, closed, or exactly halfway.",
+   "visual": "blinds snap to three positions, facade uniform"
+  },
+  {
+   "text": "Gus the pigeon tugs one down a little lower, and it snaps right back to halfway.",
+   "visual": "Gus pulls a blind, it snaps back, Gus bounced"
+  },
+  {
+   "text": "Then people sit on the ledges you drew as decoration, and the plaza becomes a city favorite.",
+   "visual": "crowd sitting on ledges, lunch"
+  },
+  {
+   "text": "For the grand finale, in nineteen sixty one the city rewrites its rules to reward plazas like yours.",
+   "visual": "other towers around pull back and plazas appear, label 1961"
+  },
+  {
+   "text": "And that, my friend, is how you design the Seagram Building in New York.",
+   "visual": "golden hour hero shot, glowing ceilings, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the plaza fountain edge, camera orbits"
+  }
+ ]
+}
