@@ -67,6 +67,39 @@
   {
    "claim": "UNESCO World Heritage Site since 1986 (Great Zimbabwe National Monument, 722 ha)",
    "source": "https://whc.unesco.org/en/list/364"
+  },
+  {
+   "claim": "Spoken 'about two hundred and fifty metres around': rounded from the Met's ~252 m circumference (also given as ~250 m long)",
+   "value": 250,
+   "derived": true,
+   "source": "https://www.metmuseum.org/en/essays/great-zimbabwe"
+  },
+  {
+   "claim": "Spoken 'eleven metres tall': maximum outer wall height (up to 11 m)",
+   "value": 11,
+   "derived": true,
+   "source": "https://www.metmuseum.org/en/essays/great-zimbabwe"
+  },
+  {
+   "claim": "Spoken 'up to six metres thick at the bottom': rounded upper bound of the 5-6 m base thickness (5.5 m in places)",
+   "value": 6,
+   "derived": true,
+   "source": "https://www.worldhistory.org/image/10171/great-enclosure-wall-great-zimbabwe/"
+  },
+  {
+   "claim": "Spoken 'about nine metres tall' (conical tower): rounded from ~9 m (sources range 9-10 m)",
+   "value": 9,
+   "derived": true,
+   "source": "https://www.worldhistory.org/image/10170/great-enclosure-tower-great-zimbabwe/"
+  },
+  {
+   "claim": "Spoken 'roughly the eleventh and fifteenth centuries': approximate span of construction and occupation",
+   "value": [
+    11,
+    15
+   ],
+   "derived": true,
+   "source": "https://www.metmuseum.org/en/essays/great-zimbabwe-11th-15th-century"
   }
  ]
 }

@@ -1,0 +1,84 @@
+{
+ "building": "Trollstigen",
+ "city": "Rauma, Norway (between Åndalsnes and Valldal)",
+ "architect": "Norwegian road authorities (1936 road); Reiulf Ramstad Arkitekter (2012 visitor platforms)",
+ "year": 1936,
+ "facts": [
+  {
+   "claim": "Trollstigen has 11 hairpin bends climbing the steep mountainside",
+   "value": 11,
+   "source": "https://en.wikipedia.org/wiki/Trollstigen; https://www.fjordtours.com/things-to-do-in-norway/attractions/trollstigen/"
+  },
+  {
+   "claim": "Maximum gradient about 10% (sources range 9-12%)",
+   "value": 10,
+   "source": "https://en.wikipedia.org/wiki/Trollstigen; https://cycloscope.net/cycling-trollstigen-norway/"
+  },
+  {
+   "claim": "Top of the hairpins at Stigrøra, about 858 m above sea level",
+   "value": 858,
+   "source": "https://www.fjordtours.com/things-to-do-in-norway/attractions/trollstigen/"
+  },
+  {
+   "claim": "Elevation gain of the hairpin climb from Isterdalen about 405 m; spoken as 'about four hundred metres'",
+   "value": 405,
+   "source": "https://porsche.com/uk/aboutporsche/christophorusmagazine/archive/383/articleoverview/article01"
+  },
+  {
+   "claim": "Rounded: wall/climb of about 400 m (from 405 m)",
+   "value": 400,
+   "derived": true,
+   "source": "derived from the 405 m elevation gain"
+  },
+  {
+   "claim": "Opened 31 July 1936 by King Haakon VII after about eight years of construction",
+   "value": 1936,
+   "source": "https://en.wikipedia.org/wiki/Trollstigen; https://www.lifeinnorway.net/trollstigen-norway/"
+  },
+  {
+   "claim": "Built with dynamite, pickaxes and manual labour; partly carved into rock, partly carried on stone walls",
+   "source": "https://www.fjordtours.com/en/norway/places-to-visit/scenic-views/attractions/rauma-trollstigen-mountains-road; https://en.wikipedia.org/wiki/Trollstigen"
+  },
+  {
+   "claim": "Each bend has its own name, most after the foremen who led the construction gangs",
+   "source": "https://www.lifeinnorway.net/trollstigen-norway/"
+  },
+  {
+   "claim": "The road crosses the Stigfossen waterfall on a stone bridge",
+   "source": "https://fjordnorway.com/en/see-and-do/national-tourist-route-trollstigen"
+  },
+  {
+   "claim": "Road closes every winter due to snow, typically reopening in May or early June",
+   "source": "https://en.wikipedia.org/wiki/Trollstigen; https://www.visitnorway.com/places-to-go/fjord-norway/scenic-route-geiranger-trollstigen/"
+  },
+  {
+   "claim": "Spring 2022 avalanche from Mount Bispen damaged the Trollstigen café, the county road and the railing on the Stigfossen bridge",
+   "value": 2022,
+   "source": "https://www.nasjonaleturistveger.no/en/press/news/2022/trollstigen-cafe-hit-by-avalanche---major-damage-to-building-and-county-road/"
+  },
+  {
+   "claim": "In 2024 the road was closed for the rest of the year after six rockfalls in ten days",
+   "value": 2024,
+   "source": "https://www.lifeinnorway.net/famous-norway-road-trollstigen-closed-for-2024/; https://www.visitnorway.com/plan-your-trip/travel-tips-a-z/norwegian-scenic-routes/trollstigen-road-closed-2024"
+  },
+  {
+   "claim": "Six rockfalls in 10 days",
+   "value": 10,
+   "source": "https://www.lifeinnorway.net/famous-norway-road-trollstigen-closed-for-2024/"
+  },
+  {
+   "claim": "Rockfall mitigation on the hairpin bends kept them closed until 11 July 2025",
+   "source": "https://www.mynewsdesk.com/fjord-norway/pressreleases/the-iconic-trollstigen-road-to-reopen-11-july-3396211"
+  },
+  {
+   "claim": "Reiulf Ramstad Arkitekter won the 2004 competition for the Trollstigen plateau; officially opened 2012",
+   "value": 2012,
+   "source": "https://www.archdaily.com/245148/; https://www.dezeen.com/2012/07/07/trollstigen-by-reiulf-ramstad-architects/"
+  },
+  {
+   "claim": "Main viewing platform projects over an edge with a sheer drop of about 200 m; cor-ten steel",
+   "value": 200,
+   "source": "https://www.nasjonaleturistveger.no/en/architects-and-artist/multiconsult/; https://www.studiomatrx.org/guides/trollstigen-visitor-route-and-platforms"
+  }
+ ]
+}

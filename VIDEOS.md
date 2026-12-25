@@ -1,6 +1,6 @@
 # All videos
 
-240 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+242 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@
 | [Alhambra](videos/alhambra.mp4) | Granada | 1238 | 80 s | [source](buildings/alhambra/) |
 | [Angkor Wat](videos/angkor-wat.mp4) | Siem Reap | c. 1113-1150 | 79 s | [source](buildings/angkor-wat/) |
 | [Ark Encounter](videos/ark-encounter.mp4) | Williamstown, Kentucky, USA | 2016 | 73 s | [source](buildings/ark-encounter/) |
+| [Atlantic Ocean Road (Atlanterhavsvegen)](videos/atlantic-ocean-road.mp4) | Averøy / Hustadvika, Møre og Romsdal, Norway | 1989 | 78 s | [source](buildings/atlantic-ocean-road/) |
 | [The Atlantis Condominium](videos/atlantis-condominium.mp4) | Miami, Florida, USA | 1982 | 70 s | [source](buildings/atlantis-condominium/) |
 | [Atlantis The Royal](videos/atlantis-the-royal.mp4) | Dubai | 2023 | 78 s | [source](buildings/atlantis-the-royal/) |
 | [Atomium](videos/atomium.mp4) | Brussels | 1958 | 73 s | [source](buildings/atomium/) |
@@ -90,6 +91,7 @@
 | [Grand Lisboa](videos/grand-lisboa.mp4) | Macau | 2008 | 79 s | [source](buildings/grand-lisboa/) |
 | [Great Pyramid of Giza](videos/great-pyramid.mp4) | Giza | c. 2560 BC | 80 s | [source](buildings/great-pyramid/) |
 | [Great Wall of China (Ming wall at Badaling)](videos/great-wall.mp4) | Beijing (Yanqing District) | 1505 | 79 s | [source](buildings/great-wall/) |
+| [Great Zimbabwe (Great Enclosure)](videos/great-zimbabwe.mp4) | near Masvingo, southern Zimbabwe | c. 11th-15th centuries | 78 s | [source](buildings/great-zimbabwe/) |
 | [Guangzhou Circle](videos/guangzhou-circle.mp4) | Guangzhou | 2013 | 80 s | [source](buildings/guangzhou-circle/) |
 | [Guggenheim Museum Bilbao](videos/guggenheim-bilbao.mp4) | Bilbao | 1997 | 79 s | [source](buildings/guggenheim-bilbao/) |
 | [Habitat 67](videos/habitat-67.mp4) | Montreal | 1967 | 72 s | [source](buildings/habitat-67/) |

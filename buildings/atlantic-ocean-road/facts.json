@@ -55,6 +55,12 @@
   {
    "claim": "Named Norway's 'construction of the century' in 2005; protected as cultural heritage in 2009",
    "source": "https://en.wikipedia.org/wiki/Atlantic_Ocean_Road"
+  },
+  {
+   "claim": "Spoken as 'over eight kilometres': 8274 m rounded down to 8 km",
+   "value": 8,
+   "derived": true,
+   "source": "derived from the 8274 m / 8.3 km route length above"
   }
  ]
 }

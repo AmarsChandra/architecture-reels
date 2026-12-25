@@ -1,0 +1,95 @@
+{
+ "building": "Lake Pontchartrain Causeway",
+ "city": "Metairie to Mandeville, Louisiana (New Orleans area)",
+ "architect": "Palmer and Baker (design engineers); Louisiana Bridge Company (builder)",
+ "year": 1956,
+ "facts": [
+  {
+   "claim": "Two parallel bridges cross Lake Pontchartrain; Guinness lists the Causeway as the longest continuous bridge over water",
+   "source": "https://www.guinnessworldrecords.com/world-records/97851-longest-bridge-over-water-continuous"
+  },
+  {
+   "claim": "Length about 23.86-23.87 miles (sources vary 23.83-23.87)",
+   "value": 23.86,
+   "source": "https://en.wikipedia.org/wiki/Lake_Pontchartrain_Causeway"
+  },
+  {
+   "claim": "Spoken as 'nearly twenty four miles' (rounded from 23.86 mi)",
+   "value": 24,
+   "derived": true,
+   "source": "derived from the 23.86 mile length"
+  },
+  {
+   "claim": "Southbound (first) bridge opened August 30, 1956",
+   "value": 1956,
+   "source": "https://www.aaroads.com/guides/lake-pontchartrain-cswy/"
+  },
+  {
+   "claim": "Northbound parallel bridge opened May 10, 1969",
+   "value": 1969,
+   "source": "https://www.aaroads.com/guides/lake-pontchartrain-cswy/"
+  },
+  {
+   "claim": "First bridge built in about fourteen months from the first pile driven on May 23, 1955; assembly-line, mass-production methods used for the first time in bridge construction",
+   "value": 14,
+   "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/lake-pontchartrain-causeway-bridge"
+  },
+  {
+   "claim": "Identical precast, prestressed concrete deck spans, 56 ft long, cast monolithically (in one piece) off site and barged out",
+   "value": 56,
+   "source": "https://abc-utc.fiu.edu/wp-content/uploads/2020/01/paper-58-THE-CAUSEWAY-BRIDGE-CONSTRUCTION-PAST-PRESENT.pdf"
+  },
+  {
+   "claim": "Precast components made at a plant in Mandeville on the north shore and barged to the site",
+   "source": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0600/la0640/data/la0640data.pdf"
+  },
+  {
+   "claim": "Southbound bridge has about 2,243-2,246 spans (sources differ); spoken only as 'over two thousand'",
+   "value": 2243,
+   "source": "https://www.slashgear.com/1781820/longest-bridge-in-usa-lake-pontchartrain-history"
+  },
+  {
+   "claim": "Spoken as 'over two thousand spans' (lower bound of 2,243)",
+   "value": 2000,
+   "derived": true,
+   "source": "derived from the 2,243 span count"
+  },
+  {
+   "claim": "Hollow prestressed concrete cylinder piles (54 inch) to resist the lake's conditions; pile bents average about 90 ft (27.4 m) long",
+   "value": 90,
+   "source": "https://structurae.net/en/structures/lake-pontchartrain-causeway"
+  },
+  {
+   "claim": "About 9,500 concrete pilings support the two bridges (historical marker: more than 9,000)",
+   "value": 9500,
+   "source": "https://www.hmdb.org/m.asp?m=99805"
+  },
+  {
+   "claim": "Lake bottom is soft clay/mud; piles were driven deep into it (no bedrock near the surface)",
+   "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/lake-pontchartrain-causeway-bridge"
+  },
+  {
+   "claim": "Bascule drawbridge sections open for boat traffic",
+   "source": "https://www.aaroads.com/guides/lake-pontchartrain-cswy/"
+  },
+  {
+   "claim": "Seven crossovers connect the two bridges so disabled vehicles can turn around or be removed",
+   "value": 7,
+   "source": "https://geographyworlds.com/blog/lake-pontchartrain-causeway/"
+  },
+  {
+   "claim": "For about 8 miles in the middle no land is visible in any direction",
+   "value": 8,
+   "source": "https://www.worldatlas.com/places/this-bridge-in-the-us-is-the-longest-in-the-world.html"
+  },
+  {
+   "claim": "After Hurricane Katrina (2005) the Causeway's structure held; it reopened to emergency traffic quickly, and to the public on September 19, 2005",
+   "value": 2005,
+   "source": "https://simple.wikipedia.org/wiki/Lake_Pontchartrain_Causeway"
+  },
+  {
+   "claim": "Before the bridge, crossing the lake meant a ferry or a long drive around it",
+   "source": "https://www.aaroads.com/guides/lake-pontchartrain-cswy/"
+  }
+ ]
+}

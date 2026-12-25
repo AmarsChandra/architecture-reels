@@ -274,6 +274,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 2.2); gus.visible = false;
+  const gusOff = T1(16) - 0.6;
   const yH = 18, gusRest = V3(0, yH + 0.25, ZP - yH / Math.tan(LAT));
   const topRest = V3(0, GH + (2.2 + 1.15) * 1.2 - 0.05, ZP - GL + 1.2);
 
@@ -296,7 +297,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hStone = L('STONE + LIME PLASTER', 0.85, 0, 0.72);
   const hBowl = L('MAP OF THE SKY', 1.0, 0, 0.72);
   const hSun = L('SUN IS HERE', 0.9, 0.25, -0.62);
-  const hZzz = H(kit.bubble(scene, 'Zzz…', [0, 0, 0], 1.3), -0.6, 0.5);
+  const hClock = L("PIGEON O'CLOCK", 1.1, 0.1, -0.42, { color: '#ffd34a' });
   const h19 = L('19 INSTRUMENTS', 1.2, 0, 0.72);
   const hTitle = L('JANTAR MANTAR', 1.6, 0, 0.78);
   const hSub = L('Jaipur · 1734', 0.9, 0, 0.42);
@@ -351,11 +352,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (ghost.visible) ghost.scale.set(1, Math.max(0.01, prog(t, T0(6) + 0.6, 1.4, ease.out)), 1);
 
     // quadrants
-    quads.forEach((q, si) => { const k = quadRise(si, t); q.visible = k > 0.001; q.scale.set(1, Math.max(0.01, k), 1); });
+    quads.forEach((q, si) => { const k = quadRise(si, t); q.visible = k > 0.001; q.position.y = -(QR + 3) * (1 - k); });
     const sth = shadowTh(t);
     placeOnQuad(shCore, 1, sth, QR - 0.08); placeOnQuad(shSoft, 1, sth + 0.012, QR - 0.07);
     shCore.visible = shSoft.visible = t >= T0(11) + 1.2;
-    pigSh.visible = t >= T0(16) + 1.4 && t < T0(17);
+    pigSh.visible = t >= T0(16) + 1.4 && t < gusOff + 0.15;
     if (pigSh.visible) { placeOnQuad(pigSh, 1, THREE.MathUtils.degToRad(60) - 0.03, QR - 0.09); pigSh.translateZ(-0.6); kit.popScale(pigSh, 2.4 * prog(t, T0(16) + 1.4, 0.4, ease.back)); }
 
     // construction vignette
@@ -383,13 +384,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // other instruments pop in for the wide shot and stay
     others.forEach(o => { const ta = T0(17) + 0.3 + o.delay * 3; o.g.visible = t >= ta; if (o.g.visible) kit.popScale(o.g, prog(t, ta, 0.5, ease.back)); });
 
-    // Gus: naps on the pointer (S16), then on the top kiosk (S18-S19)
+    // Gus: perches on the pointer edge, his shadow hijacks the scale, then flies off (S16); top kiosk (S18-S19)
     let gOn = false; gus.scale.setScalar(2.2); gus.rotation.set(0, 0, 0);
     if (t >= T0(16) && t < T0(17)) {
-      gOn = true; const k = prog(t, T0(16), 1.3, ease.out);
-      gus.position.set(gusRest.x + lerp(16, 0, k), gusRest.y + lerp(12, 0, k), gusRest.z + lerp(14, 0, k));
-      gus.rotation.set(0, -2.3, 0); gus.scale.setScalar(3.2); gus.userData.flap(t, k < 0.98);
-      if (k >= 0.98) { gus.scale.y = 3.2 * (1 + 0.05 * Math.sin(t * 3)); gus.rotation.z = -0.15; }
+      gOn = true; const k = prog(t, T0(16), 1.3, ease.out), off = prog(t, gusOff, 0.9, ease.in);
+      gus.position.set(gusRest.x + lerp(16, 0, k) - 14 * off, gusRest.y + lerp(12, 0, k) + 12 * off, gusRest.z + lerp(14, 0, k) - 10 * off);
+      gus.rotation.set(0, off > 0 ? -0.6 : -2.3, 0); gus.scale.setScalar(2.8); gus.userData.flap(t, k < 0.98 || off > 0);
+      if (k >= 0.98 && off === 0) { gus.rotation.z = -0.1 + 0.18 * Math.max(0, Math.sin(t * 9)); gus.rotation.y = -2.3 + 0.25 * Math.sin(t * 2.5); }
     } else if (t >= T0(18) + 0.4) {
       gOn = true; const k = prog(t, T0(18) + 0.4, 1.6, ease.out);
       gus.position.set(topRest.x + lerp(-20, 0, k), topRest.y + lerp(14, 0, k), topRest.z + lerp(22, 0, k)); gus.rotation.set(0, 1.2 + Math.sin(t * 2) * 0.2 * (k > 0.98), 0); gus.scale.setScalar(2.2); gus.userData.flap(t, k < 0.98);
@@ -407,7 +408,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     lab(h2s, wAt(/^two/i, 12) ?? T0(12) + 4, T0(13)); lab(h1mm, wAt(/millimet/i, 12) ?? T0(12) + 2, T0(13));
     lab(hStone, T0(13) + 2.6, T0(14));
     lab(hBowl, T0(14) + 3.4, T0(15)); lab(hSun, T0(15) + 2.0, T0(16));
-    lab(hZzz, T0(16) + 1.5, T0(17));
+    lab(hClock, T0(16) + 1.9, T0(17));
     lab(h19, T0(17) + 0.2, T0(18));
     lab(hTitle, T0(18) + 0.6, T0(19)); lab(hSub, T0(18) + 1.1, T0(19));
     lab(hNext, T0(19) + 0.6, END + 1);
@@ -437,11 +438,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S6 look up the 27 m pointer, ghost 9-storey block beside it
     .add({ t0: T0(6), from: { pos: [7, 2.5, 30], look: [0, 9, 8] }, to: { pos: [9, 21, -12], look: [2, 26, -28] }, push: 0.05, drift: 0.1 })
     // S7 side view: pointer tilted wrong vs Earth's axis
-    .add({ t0: T0(7), from: { pos: [20, 4, 32], look: [0, 14, -12] }, to: { pos: [27, 21, -4], look: [0, 30, -50] }, ease: ease.linear, push: 0.05, drift: 0.3 })
+    .add({ t0: T0(7), from: { pos: [20, 4, 32], look: [0, 14, -12] }, to: { pos: [24, 22, -12], look: [0, 30, -50] }, ease: ease.in, push: 0.05, drift: 0.3 })
     // S8-S9 close on the edge, then pull back along the axis to the pole star
     .follow(T0(8), (t, u) => {          // ride up the staircase on the slope while it tilts into line with the axis
       sam.updateMatrixWorld(true);
-      const s = 0.03 + 0.8 * u, p = sam.localToWorld(V3(6.5, GH * s + 1.5, -GL * s));
+      const s = 0.02 + 0.8 * (0.55 * u + 0.45 * ease.out(u)), p = sam.localToWorld(V3(4.8, GH * s + 1.5, -GL * s));
       const l = sam.localToWorld(V3(0, GH * s - 1.5, -GL * s).addScaledVector(AX, 13));
       return { pos: p.toArray(), look: l.toArray() };
     })
@@ -461,7 +462,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S15 looking down into a bowl: the ring's shadow dot
     .add({ t0: T0(15), from: { pos: [jpW(0).x + 2.2, RIM + 6.5, jpW(0).z + 4.4], look: [jpW(0).x, RIM - 1.6, jpW(0).z] }, to: { pos: [jpW(0).x - 2.6, RIM + 4.6, jpW(0).z + 2.8], look: [jpW(0).x, RIM - 1.5, jpW(0).z] }, push: 0, drift: 0.5 })
     // S16 Gus naps on the pointer; pigeon-shaped shadow on the scale
-    .add({ t0: T0(16), from: { pos: [19, 28, 19], look: [4, 13, -9] }, to: { pos: [9, 23, 6], look: [3.5, 13.5, -9] }, push: 0.04, drift: 0.25 })
+    .add({ t0: T0(16), from: { pos: [19, 28, 19], look: [4, 14, -9] }, to: { pos: [9, 23, 6], look: [3.5, 15, -9] }, push: 0.04, drift: 0.25 })
     // S17 wide orbit: the full courtyard of instruments
     .add({ t0: T0(17), orbit: { center: [0, 0, 4], radius: 125, radius2: 88, height: 72, height2: 44, a0: 0.95, a1: -0.15, lookY: 4 }, push: 0, drift: 0 })
     // S18 golden-hour hero shot
@@ -476,9 +477,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
-  [0.4, T0(3) + 0.2, T0(3) + 2.4, T0(11) + 0.6, T0(11) + 1.6, T0(13) + 2.6, T0(14) + 3.4, T0(15) + 2.0, T0(16) + 1.5, T0(17) + 0.2, T0(18) + 0.6, T0(19) + 0.6].forEach(t => sfx.push({ t, type: 'pop' }));
+  [0.4, T0(3) + 0.2, T0(3) + 2.4, T0(11) + 0.6, T0(11) + 1.6, T0(13) + 2.6, T0(14) + 3.4, T0(15) + 2.0, T0(16) + 1.9, T0(17) + 0.2, T0(18) + 0.6, T0(19) + 0.6].forEach(t => sfx.push({ t, type: 'pop' }));
   [at(/^27/, 6), at(/^two/i, 12), at(/^19/, 17)].filter(x => x != null).forEach(t => sfx.push({ t, type: 'pop' }));
-  sfx.push({ t: T0(5) + 2.9, type: 'thud' }, { t: T0(7) + 1.2, type: 'thud' }, { t: T0(9) + 2.4, type: 'ding' }, { t: T0(16) + 1.3, type: 'pop' });
+  sfx.push({ t: T0(5) + 2.9, type: 'thud' }, { t: T0(7) + 1.2, type: 'thud' }, { t: T0(9) + 2.4, type: 'ding' }, { t: T0(16) + 1.3, type: 'pop' }, { t: gusOff, type: 'whoosh' });
   for (let k = 0; k < 6; k++) sfx.push({ t: T0(13) + 0.3 + k * 0.4, type: 'thud' });
 
   // framing checks: the close shots must see their subject

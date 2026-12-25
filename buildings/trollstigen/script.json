@@ -1,0 +1,94 @@
+{
+ "slug": "trollstigen",
+ "title": "How Trollstigen was designed",
+ "sentences": [
+  {
+   "text": "You need a road for cars up a sheer rock wall, about four hundred metres tall.",
+   "visual": "valley floor, river, cars queue at the foot of a towering cliff wall, waterfall"
+  },
+  {
+   "text": "So you start simple, with one straight ramp from the valley floor to the top.",
+   "visual": "straight ramp extends from valley up the cliff"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "car starts up the ramp"
+  },
+  {
+   "text": "That ramp is basically a wall, and every car rolls back down.",
+   "visual": "cars slide backwards down the ramp, tumble"
+  },
+  {
+   "text": "So you fold the road back and forth across the cliff, eleven hairpin bends stacked on top of each other.",
+   "visual": "ramp vanishes, zigzag road draws up the cliff, counter 11"
+  },
+  {
+   "text": "Now the slope drops to around ten percent, gentle enough for a tour bus.",
+   "visual": "bus climbs zigzag, label 10%"
+  },
+  {
+   "text": "Trouble is, a cliff has no flat ground for a road.",
+   "visual": "close on steep rock face, road segment missing"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on bend"
+  },
+  {
+   "text": "Crews blast shelves into the rock, and stack stone walls to hold up every bend.",
+   "visual": "explosion puffs, stone blocks stack into retaining walls under a bend, workers"
+  },
+  {
+   "text": "It takes eight years, and the road opens in nineteen thirty six.",
+   "visual": "orbit of finished bends, old cars climb, label 1936"
+  },
+  {
+   "text": "But halfway up, a waterfall comes crashing straight across your path.",
+   "visual": "waterfall pours over the road line"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "push in on waterfall"
+  },
+  {
+   "text": "You don't go around it, you leap it with a stone bridge, so cars drive right over the falls.",
+   "visual": "stone arch bridge builds over the falls, car crosses"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly along the falls"
+  },
+  {
+   "text": "Gus the pigeon poses on the bridge railing for a photo, and the spray blasts him into a soggy mop.",
+   "visual": "Gus on railing, camera flash, spray hits him, he is drenched, bubble"
+  },
+  {
+   "text": "But up here, winter is the real boss.",
+   "visual": "snow falls, sky darkens"
+  },
+  {
+   "text": "Snow and avalanches bury the bends, so the road shuts every winter and reopens in late spring.",
+   "visual": "snow piles cover road, avalanche slides, barrier closed sign"
+  },
+  {
+   "text": "Worse, loose rock keeps falling, and in twenty twenty four, six rockfalls in ten days shut it for the year.",
+   "visual": "boulders tumble down cliff, counter 6 in 10 days, label 2024"
+  },
+  {
+   "text": "So crews spend months securing the cliff before the cars come back.",
+   "visual": "crews with nets/bolts on cliff, cars return"
+  },
+  {
+   "text": "For the grand finale, you hang a steel viewing platform off the top, poking out over a two hundred metre drop.",
+   "visual": "rusty steel platform slides out over the edge, people on it, label 200 m drop"
+  },
+  {
+   "text": "And that, my friend, is how you design Trollstigen in Norway.",
+   "visual": "golden hour hero shot of the bends, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus flies up past the bends to the platform"
+  }
+ ]
+}

@@ -65,6 +65,41 @@
   {
    "claim": "Jai Singh II built five such observatories: Delhi, Jaipur, Ujjain, Mathura and Varanasi",
    "source": "https://en.wikipedia.org/wiki/Jantar_Mantar"
+  },
+  {
+   "claim": "Rounded figure spoken: 'twenty seven degrees' = Jaipur's latitude 26.9 N rounded to 27 (the gnomon angle itself is quoted as 27 degrees)",
+   "value": 27,
+   "source": "rounded from 26.92 N (https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur)",
+   "derived": true
+  },
+  {
+   "claim": "Rounded figure spoken: 'about twenty seven metres' tall",
+   "value": 27,
+   "source": "rounded; sources give 27 m / 88 ft (https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur)",
+   "derived": true
+  },
+  {
+   "claim": "Rounded figure spoken: 'roughly nine storeys' = 27 m / 3 m per storey",
+   "value": 9,
+   "source": "derived from the 27 m height",
+   "derived": true
+  },
+  {
+   "claim": "Rounded figure spoken: 'about two seconds' reading accuracy",
+   "value": 2,
+   "source": "https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur",
+   "derived": true
+  },
+  {
+   "claim": "Rounded figure spoken: 'a millimetre a second' shadow speed",
+   "value": 1,
+   "source": "https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur",
+   "derived": true
+  },
+  {
+   "claim": "Two Jai Prakash bowls",
+   "value": 2,
+   "source": "https://jantarmantar.org/learn/observatories/instruments/jaiPrakash/index.html"
   }
  ]
 }

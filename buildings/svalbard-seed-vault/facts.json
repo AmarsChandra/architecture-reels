@@ -1,0 +1,81 @@
+{
+ "building": "Svalbard Global Seed Vault",
+ "city": "Longyearbyen",
+ "architect": "Statsbygg (Norwegian Directorate of Public Construction and Property); design by Barlindhaug Consult (Peter W. Søderman); entrance artwork by Dyveke Sanne",
+ "year": 2008,
+ "facts": [
+  {
+   "claim": "Opened by the Norwegian Government in February 2008 (26 February 2008)",
+   "value": 2008,
+   "source": "https://www.fao.org/plant-treaty/areas-of-work/the-multilateral-system/svalbard/en/"
+  },
+  {
+   "claim": "Located in permafrost about 1300 km beyond (north of) the Arctic Circle",
+   "value": 1300,
+   "source": "https://www.fao.org/plant-treaty/areas-of-work/the-multilateral-system/svalbard/en/"
+  },
+  {
+   "claim": "Blasted into the rock base of Platåfjellet ('Mount Plateau'), about a mile from Longyearbyen airport",
+   "source": "https://www.regjeringen.no/en/topics/food-fisheries-and-agriculture/svalbard-global-seed-vault/mer-om-det-fysiske-anlegget/id2365142/"
+  },
+  {
+   "claim": "Vault lies about 130 m above sea level, chosen so the site stays dry even under pessimistic sea-level rise / if the ice caps melt",
+   "value": 130,
+   "source": "https://www.regjeringen.no/en/topics/food-fisheries-and-agriculture/svalbard-global-seed-vault/mer-om-det-fysiske-anlegget/id2365142/ ; https://en.wikipedia.org/wiki/Svalbard_Global_Seed_Vault ; https://xyzhtc.issmge.org/uploads/contributions/Instanes(2021)Svalbard%20Global%20Seed%20Vault_summary.pdf"
+  },
+  {
+   "claim": "Seed vault sits deep inside the mountain: about 130 m inside the sandstone mountain (Wikipedia / Norwegian government); other sources give a 100-125 m entrance tunnel",
+   "value": 130,
+   "source": "https://en.wikipedia.org/wiki/Svalbard_Global_Seed_Vault ; https://phys.org/news/2007-11-cooling-svalbard-doomsday-seed-bank.html"
+  },
+  {
+   "claim": "Derived/rounded: the storage rooms are more than 100 m (a hundred metres) into the mountain (all sources give 120-130 m)",
+   "value": 100,
+   "source": "derived from the 120 m tunnel (phys.org 2007) and ~130 m depth (Wikipedia, Norwegian government)",
+   "derived": true
+  },
+  {
+   "claim": "The surrounding mountain has permafrost with a stable temperature of between minus 3 and minus 4 °C, so the seeds stay frozen even without power",
+   "value": [-3, -4],
+   "source": "https://www.seedvault.no/about/the-facility/ ; https://en.wikipedia.org/wiki/Svalbard_Global_Seed_Vault"
+  },
+  {
+   "claim": "A separate cooling system brings the seed store down to minus 18 °C and keeps it constant",
+   "value": -18,
+   "source": "https://www.seedvault.no/about/the-facility/ ; https://www.fao.org/plant-treaty/areas-of-work/the-multilateral-system/svalbard/en/"
+  },
+  {
+   "claim": "Three identical, separate rock vaults (chambers), each about 9.5 x 27 m",
+   "value": 3,
+   "source": "https://www.regjeringen.no/en/topics/food-fisheries-and-agriculture/svalbard-global-seed-vault/mer-om-det-fysiske-anlegget/id2365142/"
+  },
+  {
+   "claim": "Capacity of 4.5 million seed samples (4,500,000), on average 500 seeds per sample",
+   "value": 4500000,
+   "source": "https://www.regjeringen.no/en/topics/food-fisheries-and-agriculture/svalbard-global-seed-vault/id462220/ ; https://livescience.com/56247-global-seed-vault.html"
+  },
+  {
+   "claim": "Dried seeds are packed in specially designed airtight aluminium (foil) pouches, which are packed in standard 60x40x28 cm boxes for the vault's shelves",
+   "source": "https://www.croptrust.org/work/svalbard-global-seed-vault ; https://www.fao.org/plant-treaty/areas-of-work/the-multilateral-system/svalbard/en/"
+  },
+  {
+   "claim": "October 2016 (after 2016, a record warm year), meltwater from thawing permafrost entered about 15 m into the entrance tunnel; it froze and was removed by hand; the seeds were never at risk",
+   "value": 2016,
+   "source": "https://en.wikipedia.org/wiki/Svalbard_Global_Seed_Vault ; https://www.popsci.com/seed-vault-flooding/ ; https://www.livescience.com/59204-doomsday-seed-vault-upgrade-after-permafrost-melt.html"
+  },
+  {
+   "claim": "Upgrade (2017-2019): the 2008 access tunnel replaced by a new watertight concrete tunnel, heat-producing cooling and electrical equipment moved out of the tunnel to a separate service building, drainage ditches to divert meltwater; completed 2019",
+   "value": 2019,
+   "source": "https://xyzhtc.issmge.org/uploads/contributions/Instanes(2021)Svalbard%20Global%20Seed%20Vault_summary.pdf ; https://en.wikipedia.org/wiki/Svalbard_Global_Seed_Vault ; https://www.dezeen.com/2017/05/22/climate-change-forces-emergency-repairs-failsafe-arctic-seed-vault/"
+  },
+  {
+   "claim": "Upgraded design intended to keep subzero temperatures without artificial cooling for at least 100 years under extreme warming scenarios",
+   "value": 100,
+   "source": "https://xyzhtc.issmge.org/uploads/contributions/Instanes(2021)Svalbard%20Global%20Seed%20Vault_summary.pdf"
+  },
+  {
+   "claim": "Entrance artwork 'Perpetual Repercussion' by Dyveke Sanne (KORO): highly reflective stainless steel triangles plus mirrors and prisms on the roof and upper facade, visible from far off by day and night",
+   "source": "https://www.regjeringen.no/en/aktuelt/svalbard-global-seed-vault-the-art-is-in/id498401/"
+  }
+ ]
+}

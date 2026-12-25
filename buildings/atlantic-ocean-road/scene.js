@@ -54,9 +54,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let i = 0; i < seaPos.count; i++) { seaX[i] = seaPos.getX(i) + 40; seaZ[i] = seaPos.getZ(i) - 120; }
   let storm = 0;
   const seaCalm = new THREE.Color(0x4f9cc2), seaStorm = new THREE.Color(0x3f6273), seaGold = new THREE.Color(0x5a8fae);
-  const waveY = (x, z, t, A) => A * (0.62 * Math.sin(0.055 * x + 0.085 * z - 1.7 * t) + 0.42 * Math.sin(0.12 * x - 0.05 * z - 2.5 * t + 1.3) + 0.28 * Math.sin(0.09 * x + 0.21 * z - 3.3 * t + 0.4));
+  const waveY = (x, z, t, A) => A * (0.62 * Math.sin(0.055 * x + 0.085 * z - 2.6 * t) + 0.42 * Math.sin(0.12 * x - 0.05 * z - 3.7 * t + 1.3) + 0.32 * Math.sin(0.09 * x + 0.21 * z - 4.9 * t + 0.4) + 0.3 * Math.sin(0.23 * x + 0.17 * z - 6.5 * t) * Math.sin(0.19 * z - 0.13 * x + 2.1 * t));
   on(t => {
-    const A = 0.75 + 1.5 * storm;
+    const A = 1.15 + 1.3 * storm;
     for (let i = 0; i < seaPos.count; i++) seaPos.setY(i, waveY(seaX[i], seaZ[i], t, A));
     seaPos.needsUpdate = true;
   });
@@ -94,7 +94,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const r = 3 + rR() * 9; skerries.push(addRock(x, z, r, 1.6 + rR() * 2.5, r * (0.6 + rR() * 0.5), rR() < 0.25));
   }
   // hook skerries right along the opening flight path
-  const hookRocks = [[-430, -105, 9], [-468, -70, 7], [-452, -132, 6], [-500, -40, 10], [-485, -95, 5], [-415, -70, 6]];
+  const hookRocks = [[-430, -105, 9], [-468, -70, 7], [-452, -132, 6], [-500, -40, 10], [-485, -95, 5], [-415, -70, 6], [-375, -144, 6], [-425, -138, 5], [-439, -91, 6], [-489, -85, 5]];
   hookRocks.forEach(([x, z, r]) => addRock(x, z, r, 3 + r * 0.25, r * 0.8, r > 8));
 
   // ---------------- villages: wooden houses, red boathouses, quays, boats ----------------
@@ -117,7 +117,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   [[-575, -14, 0.3], [-552, -18, -0.4], [-530, -12, 2.6], [-598, -20, 1.9], [-512, -26, 0.9], [680, -32, 0.2], [705, -28, 2.9], [660, -36, 1.2]].forEach(([x, z, ry], n) => {
     const g = fishingBoat(scene, ...BOATC[n % 5]); boats.push({ g, x, z, ry, ph: n * 1.7 });
   });
-  on(t => boats.forEach(b => { const y = waveY(b.x, b.z, t, 0.75 + 1.5 * storm); b.g.position.set(b.x, y + 0.2, b.z); b.g.rotation.set(Math.sin(t * 1.9 + b.ph) * (0.08 + storm * 0.1), b.ry, Math.sin(t * 1.4 + b.ph) * 0.06); }));
+  on(t => boats.forEach(b => { const y = waveY(b.x, b.z, t, 1.15 + 1.3 * storm); b.g.position.set(b.x, y + 0.2, b.z); b.g.rotation.set(Math.sin(t * 1.9 + b.ph) * (0.08 + storm * 0.1), b.ry, Math.sin(t * 1.4 + b.ph) * 0.06); }));
   // trawler crossing the hook shot
   const trawler = fishingBoat(scene, 0xe86a5c, 0xf1ede4); trawler.scale.setScalar(1.4);
 
@@ -246,7 +246,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- spray (instanced foam), rain, storm ceiling ----------------
   const emitters = [];
-  const emit = (p, win, { n = 40, h = 9, r = 7, period = 1.6, size = 1.1, dir = [0, 0] } = {}) => { emitters.push({ p: V3(...p), win, n, h, r, period, size, dir }); };
+  const emit = (p, win, { n = 40, h = 9, r = 7, period = 1.6, size = 1.1, dir = [0, 0] } = {}) => { emitters.push({ p: V3(...p), win, n: Math.round(n * 1.7), h, r, period, size: size * 0.55, dir }); };
   // hook: spray on the skerries along the opening flight
   hookRocks.forEach(([x, z, r], k) => emit([x, 1, z], [[-1, T0(1) + 0.4]], { n: 36, h: 6 + r * 0.6, r: r * 0.9, period: 1.5 + k * 0.17 }));
   emit([-470, 1, NZ], [[T0(1), T0(4)]], { n: 20, h: 8, r: 6 });
@@ -270,7 +270,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   emit([gusBase.x + WOce.x * 2.5 + WDir.x * 1.5, 1, gusBase.z + WOce.z * 2.5 + WDir.z * 1.5], [[SPLASH_T - 0.2, SPLASH_T + 1.6]], { n: 90, h: 7, r: 1.6, period: 1.6, size: 0.33, dir: [-WOce.x * 2, -WOce.z * 2] });
   [0.2, 0.8].forEach(s => { const p = WL.a.clone().lerp(WL.b, s).addScaledVector(WOce, 12); emit([p.x, 1, p.z], [[T0(17), T0(19)]], { n: 25, h: 5, r: 5, period: 1.8, size: 0.6 }); });
   const NSPR = emitters.reduce((a, e) => a + e.n, 0);
-  const sprayIM = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xdfeef5, emissiveIntensity: 0.35, flatShading: true }), NSPR);
+  const sprayIM = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xdfeef5, emissiveIntensity: 0.45, flatShading: true, transparent: true, opacity: 0.78, depthWrite: false }), NSPR);
   sprayIM.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(sprayIM);
   const rS = rng(5), sprayP = []; emitters.forEach(e => { for (let j = 0; j < e.n; j++) sprayP.push({ e, a: rS() * 6.283, r: 0.3 + rS() * 0.7, ph: rS(), hv: 0.55 + rS() * 0.6, sz: 0.5 + rS() }); });
   const active = (e, t) => e.win.some(([a, b]) => t >= a && t < b);
@@ -280,7 +280,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (!active(e, t)) { sprayIM.setMatrixAt(i, zero); return; }
       const ph = ((t / e.period + q.ph) % 1 + 1) % 1;
       tmpP.set(e.p.x + Math.cos(q.a) * e.r * q.r * (0.3 + ph) + e.dir[0] * ph, e.p.y + e.h * q.hv * 4 * ph * (1 - ph), e.p.z + Math.sin(q.a) * e.r * q.r * (0.3 + ph) + e.dir[1] * ph);
-      const sc = e.size * q.sz * Math.sin(Math.PI * Math.min(1, ph * 1.15)) + 0.001;
+      const sc = e.size * q.sz * Math.min(1, ph * 7) * Math.pow(1 - ph, 1.4) * 1.6 + 0.001;
       tmpQ.setFromEuler(tmpE.set(q.a, q.a * 2, ph * 3)); tmpS.set(sc, sc, sc); tmpM.compose(tmpP, tmpQ, tmpS); sprayIM.setMatrixAt(i, tmpM);
     });
     sprayIM.instanceMatrix.needsUpdate = true;
@@ -345,8 +345,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   H(kit.label(scene, 'OPEN · 1989', [0, 0, 0], 4, { color: '#ffe08a' }), 0, 0.44, 0.11, t1989, T0(17));
   H(kit.label(scene, 'FISHING WALKWAYS', [0, 0, 0], 4), 0, 0.68, 0.09, T0(17) + 0.4, T0(18));
   H(kit.bubble(scene, 'MY FISH!', [0, 0, 0], 3), -0.25, 0.3, 0.17, SPLASH_T + 0.7, T0(19));
-  H(kit.label(scene, 'ATLANTIC OCEAN ROAD', [0, 0, 0], 4), 0, 0.72, 0.11, T0(19) + 0.5, T0(20) + 0.6);
-  H(kit.label(scene, 'Averøy, Norway · 1989', [0, 0, 0], 4, { color: '#ffe08a' }), 0, 0.5, 0.075, T0(19) + 1.0, T0(20) + 0.6);
+  H(kit.label(scene, 'ATLANTIC OCEAN ROAD', [0, 0, 0], 4), 0, 0.82, 0.11, T0(19) + 0.5, T0(20) + 0.6);
+  H(kit.label(scene, 'Averøy, Norway · 1989', [0, 0, 0], 4, { color: '#ffe08a' }), 0, 0.6, 0.075, T0(19) + 1.0, T0(20) + 0.6);
   H(kit.bubble(scene, 'Next?', [0, 0, 0], 3), -0.62, 0.42, 0.14, T0(20) + 0.9, 1e9);
 
   // ---------------- helpers ----------------
@@ -363,7 +363,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // storm amount
     const s1 = prog(t, T0(6), 1.2) * (1 - prog(t, T0(10) - 0.2, 1.2));
     const s2 = prog(t, T0(16) - 0.1, 0.6) * (1 - prog(t, t1989 - 0.2, 1.0));
-    storm = Math.max(s1, s2, 0.25 * (1 - prog(t, T0(1), 2)));
+    storm = Math.max(s1, s2, 0.6 * (1 - prog(t, T0(1) + 0.5, 2.5)));
     golden = prog(t, T0(19) - 0.3, 1.6);
     setGolden(golden);
     if (golden === 0) { scene.fog.color.copy(fogDay).lerp(fogStorm, storm); scene.fog.near = lerp(260, 90, storm); scene.fog.far = lerp(900, 520, storm); }
@@ -385,7 +385,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     villagers.forEach((p, n) => { const x0 = p.userData.x0 ?? (p.userData.x0 = p.position.x); p.position.x = x0 + Math.sin(t * 0.8 + n) * 3; p.position.y = 1.4 + Math.abs(Math.sin(t * 8 + n)) * 0.1; });
 
     // naive bridge: piers march out (S1), endless (S3), sinks away (S4)
-    const front = NX0 + (NX1 - NX0 + 60) * ease.in(prog(t, T0(1) + 0.2, D(1) + 0.5, ease.linear)) ** 0.85;
+    const front = NX0 + (NX1 - NX0 + 60) * prog(t, T0(1) + 0.1, D(1) + 0.3, ease.linear);
     const sink = prog(t, T0(4) + 0.1, 1.2, ease.in);
     naive.visible = t >= T0(1) && t < T0(4) + 1.4;
     naive.position.y = -16 * sink;
@@ -447,7 +447,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const bOn = t >= T0(10) - 0.05 && t < T0(12);
     chBoat.visible = bOn;
     const bd = t < T0(11) ? lerp(-95, -26, prog(t, T0(10), D(10), ease.out)) : lerp(-26, 70, prog(t, T0(11) + 1.4, D(11) - 1.2, ease.inOut));
-    { const p = chAt(bd); chBoat.position.set(p.x, waveY(p.x, p.z, t, 0.75) + 0.2, p.z); chBoat.rotation.set(Math.sin(t * 2) * 0.08, Math.atan2(CN.z, -CN.x), Math.sin(t * 1.5) * 0.05); }
+    { const p = chAt(bd); chBoat.position.set(p.x, waveY(p.x, p.z, t, 1.15) + 0.2, p.z); chBoat.rotation.set(Math.sin(t * 2) * 0.08, Math.atan2(CN.z, -CN.x), Math.sin(t * 1.5) * 0.05); }
     dimRod.visible = t >= T0(11) + 1.6 && t < T0(12); if (dimRod.visible) kit.growRod(dimRod, prog(t, T0(11) + 1.6, 0.6, ease.out));
     dimRod.position.y = 0;
 
@@ -505,17 +505,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cTop = V3(C.x, DECK + MAIN_H, C.z);
   const mTg0 = mainTan(0.0), mP0 = mainCurve.getPointAt(0), mP2 = mainCurve.getPointAt(0.2);
   // S12-S13 illusion: driver's-eye view up the ramp; the bend hides the far side, so the road seems to end in the sky
-  const ILL = { from: { pos: [mP0.x - mTg0.x * 30, 6.8, mP0.z - mTg0.z * 30], look: cv(mainAt(0.5), 0) }, to: { pos: [mP0.x - mTg0.x * 6, 6.4, mP0.z - mTg0.z * 6], look: cv(mainAt(0.5), 0.5) } };
+  const ILL = { from: { pos: [mP0.x - mTg0.x * 115, 6.8, mP0.z - mTg0.z * 115], look: cv(mainAt(0.5), 0) }, to: { pos: [mP0.x - mTg0.x * 6, 6.4, mP0.z - mTg0.z * 6], look: cv(mainAt(0.5), 0.5) } };
   // S0 hook: skim low and fast over the swell, past spraying skerries, toward the village
-  dir.add({ t0: 0, from: { pos: [-385, 5, -150], look: [-440, 3, -95] }, to: { pos: [-515, 9, -52], look: [-570, 6, 25] }, ease: ease.linear, push: 0, drift: 0.25 })
+  dir.add({ t0: 0, from: { pos: [-360, 4, -175], look: [-430, 3, -105] }, to: { pos: [-520, 7, -42], look: [-575, 6, 25] }, ease: ease.linear, push: 0, drift: 0.35 })
     // S1 naive straight bridge marching out to sea
-    .add({ t0: T0(1), from: { pos: [-585, 12, -72], look: [-520, 8, -110] }, to: { pos: [-545, 22, -62], look: [-380, 9, -112] }, drift: 0.2 })
+    .add({ t0: T0(1), from: { pos: [-560, 9, -88], look: [-500, 9, -110] }, to: { pos: [-430, 16, -84], look: [-300, 9, -112] }, ease: ease.linear, drift: 0.25, push: 0 })
     // S2-S3 a wave slams a pier, then rise high above the endless bridge
     .add({ t0: T0(2), from: { pos: [PIER_X + 14, 5, NZ + 26], look: [PIER_X, 8, NZ] }, to: { pos: [PIER_X - 60, 75, NZ + 70], look: [PIER_X + 260, 6, NZ - 10] }, ease: ease.inOut, push: 0, drift: 0.1 })
     // S4 stepping stones: aerial along the island chain
-    .add({ t0: T0(4), from: { pos: [-520, 120, -190], look: [-330, 0, 15] }, to: { pos: [-60, 135, -230], look: [130, 0, 20] }, push: 0.05, drift: 0.1 })
+    .follow(T0(4), (t, u) => { const b = hopBall.position; const x = lerp(-560, 600, u); return { pos: [x - 50, 70, -110], look: [lerp(x, b.x, 0.6), 2, lerp(10, b.z, 0.6)] }; })
     // S5 causeways rise, bridges pop
-    .add({ t0: T0(5), from: { pos: [-480, 55, -110], look: [-330, 2, 10] }, to: { pos: [-150, 75, -150], look: [60, 4, 20] }, push: 0.05, drift: 0.1 })
+    .add({ t0: T0(5), from: { pos: [-520, 28, -70], look: [-430, 3, 10] }, to: { pos: [140, 34, -80], look: [240, 3, 25] }, ease: ease.linear, push: 0, drift: 0.1 })
     // S6-S7 storm rolls in, waves over the road (low on the ocean side)
     .add({ t0: T0(6), from: { pos: off(SM, oceanN.x * 48 - SDir.x * 42, 11, oceanN.z * 48 - SDir.z * 42), look: off(SM, -SDir.x * 10, 3, -SDir.z * 10) }, to: { pos: off(SM, oceanN.x * 24 + SDir.x * 6, 9, oceanN.z * 24 + SDir.z * 6), look: off(SM, SDir.x * 4, 3, SDir.z * 4) }, drift: 0.2 })
     // S8-S9 armour stones drop on the flank
@@ -523,13 +523,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S10 boat heads for the low crossing (follow from behind)
     .follow(T0(10), (t, u) => { const b = chBoat.position; return { pos: [b.x - CN.x * 22 + CT.x * 9, 7 - 1.5 * u, b.z - CN.z * 22 + CT.z * 9], look: [C.x, 3, C.z] }; })
     // S11 bridge rises, boat passes under
-    .add({ t0: T0(11), from: { pos: off(C, -CN.x * 80 - CT.x * 70, 9, -CN.z * 80 - CT.z * 70), look: off(C, 0, 10, 0) }, to: { pos: off(C, -CN.x * 55 - CT.x * 40, 16, -CN.z * 55 - CT.z * 40), look: off(C, 0, 13, 0) }, drift: 0.15 })
+    .add({ t0: T0(11), orbit: { center: [C.x, 0, C.z], radius: 75, radius2: 55, height: 7, height2: 16, a0: Math.atan2(-CN.x, -CN.z) - 1.6, a1: Math.atan2(-CN.x, -CN.z) + 0.2, lookY: 11 }, push: 0, drift: 0 })
     // S12-S13 the illusion: from the shore the road climbs and seems to end in the air
-    .add({ t0: T0(12), from: ILL.from, to: ILL.to, push: 0.04, drift: 0.06 })
+    .follow(T0(12), (t, u) => {
+      const mL = legs[MAIN_LEG], uu = mL.u0 - 95 + (95 + mL.len * 0.3) * u;
+      const A = routeAt(uu).p, B = routeAt(uu + 45).p, sway = Math.sin(t * 1.3) * 0.6;
+      return { pos: [A.x + CN.x * sway, A.y + 2.7, A.z + CN.z * sway], look: [B.x, B.y + 1.8, B.z] };
+    })
     // S14 fly under the deck
     .add({ t0: T0(14), from: { pos: off(C, CN.x * 40 - CT.x * 30, 5, CN.z * 40 - CT.z * 30), look: off(C, 0, 18, 0) }, to: { pos: off(C, -CN.x * 22 + CT.x * 8, 10, -CN.z * 22 + CT.z * 8), look: off(C, CT.x * 20, 22, CT.z * 20) }, ease: ease.linear, push: 0, drift: 0 })
     // S15 cantilever arms grow from the piers
-    .add({ t0: T0(15), orbit: { center: [C.x, 0, C.z], radius: 150, radius2: 105, height: 50, height2: 30, a0: Math.atan2(-CN.x, -CN.z) - 0.9, a1: Math.atan2(-CN.x, -CN.z) + 0.2, lookY: 14 }, push: 0 })
+    .follow(T0(15), (t, u) => {
+      const sTip = mainPiers[0] + (mainPiers[1] - mainPiers[0]) / 2 * mainGrow, tip = mainAt(sTip), tg = mainTan(sTip);
+      const back = lerp(-26, -12, u), side = lerp(30, 20, u);
+      return { pos: [tip.x + tg.x * back + CN.x * side, tip.y + lerp(9, 4, u), tip.z + tg.z * back + CN.z * side], look: [tip.x + tg.x * 6, tip.y - 2, tip.z + tg.z * 6] };
+    })
     // S16 hurricanes during construction, then it opens
     .add({ t0: T0(16), from: { pos: off(pierP, CN.x * 60 - CT.x * 40, 10, CN.z * 60 - CT.z * 40), look: off(pierP, CT.x * 15, 14, CT.z * 15) }, to: { pos: off(C, CN.x * 60 + CT.x * 50, 26, CN.z * 60 + CT.z * 50), look: off(C, 0, 14, 0) }, drift: 0.2 })
     // S17 fishing walkways slide out, anglers cast
@@ -537,9 +545,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S18 Gus and the wave
     .add({ t0: T0(18), from: { pos: off(gusBase, WOce.x * 5 - WDir.x * 8.5, legY(WL, GUS_S) + 2.6, WOce.z * 5 - WDir.z * 8.5), look: off(gusBase, WOce.x * 1, legY(WL, GUS_S) + 0.8, WOce.z * 1) }, to: { pos: off(gusBase, WOce.x * 3.5 - WDir.x * 5.5, legY(WL, GUS_S) + 2.0, WOce.z * 3.5 - WDir.z * 5.5), look: off(gusBase, WOce.x * 1, legY(WL, GUS_S) + 1.0, WOce.z * 1) }, push: 0.02, drift: 0.25 })
     // S19 golden hero shot
-    .add({ t0: T0(19), from: { pos: [C.x + CN.x * 150 - 90, 40, C.z + CN.z * 150], look: [C.x - 20, 12, C.z] }, to: { pos: [C.x + CN.x * 85 + 20, 22, C.z + CN.z * 85], look: [C.x, 16, C.z] }, ease: ease.inOut, drift: 0.2, push: 0 })
+    .add({ t0: T0(19), orbit: { center: [C.x, 0, C.z], radius: 115, radius2: 55, height: 58, height2: 38, a0: Math.atan2(CN.x, CN.z) - 0.8, a1: Math.atan2(CN.x, CN.z) + 0.6, lookY: 22 }, ease: ease.linear, push: 0, drift: 0 })
     // S20 Gus lands on the crest
-    .add({ t0: T0(20), from: { pos: off(cTop, -CN.x * 18 - CT.x * 14, 4, -CN.z * 18 - CT.z * 14), look: off(cTop, CN.x * 4.9, 1, CN.z * 4.9) }, to: { pos: off(cTop, CN.x * 0.5 + CT.x * 3.6, 2.4, CN.z * 0.5 + CT.z * 3.6), look: off(cTop, CN.x * 4.9, 1.4, CN.z * 4.9) }, push: 0, drift: 0.35 })
+    .add({ t0: T0(20), from: { pos: off(cTop, -CN.x * 18 - CT.x * 14, 4, -CN.z * 18 - CT.z * 14), look: off(cTop, CN.x * 4.9, 1, CN.z * 4.9) }, to: { pos: off(cTop, CN.x * 0.5 + CT.x * 3.6, 2.4, CN.z * 0.5 + CT.z * 3.6), look: off(cTop, CN.x * 4.9, 1.4, CN.z * 4.9) }, push: 0, drift: 0.6 })
     .add({ t0: timing.duration + 0.05, from: { pos: [0, 50, 0], look: [0, 0, 0] }, to: { pos: [0, 50, 0], look: [0, 0, 0] } });   // end marker (never shown)
 
   // punch-zooms on punchlines and numbers
@@ -553,7 +561,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     });
     const tick = Math.min(12, Math.floor(prog(t, T0(16) + 0.3, (at(/^12$/, T0(16)) ?? T0(16) + 1.5) - T0(16) - 0.1, ease.linear) * 12));
     hurr.userData.set(`HURRICANES: ${tick}`);
-    const rainOn = storm > 0.3 && t >= T0(1);
+    const rainOn = storm > 0.3;
     rainIM.visible = rainOn;
     if (rainOn) {
       rainO.forEach((o, i) => {

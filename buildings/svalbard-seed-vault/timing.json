@@ -1,0 +1,131 @@
+{
+ "duration": 79.59,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.913,
+   "text": "You need a backup vault that keeps the world's crop seeds safe for centuries, even without power."
+  },
+  {
+   "i": 1,
+   "t0": 5.033,
+   "t1": 7.987,
+   "text": "So you start simple: a big warehouse in the middle of a city."
+  },
+  {
+   "i": 2,
+   "t0": 8.107,
+   "t1": 8.984,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 9.104,
+   "t1": 11.45,
+   "text": "Seeds kept warm slowly lose the power to sprout."
+  },
+  {
+   "i": 4,
+   "t0": 11.57,
+   "t1": 14.975,
+   "text": "So you plug in a giant freezer, which works until the lights go out."
+  },
+  {
+   "i": 5,
+   "t0": 15.095,
+   "t1": 18.779,
+   "text": "Trouble is, one long blackout or one flood, and the backup is gone."
+  },
+  {
+   "i": 6,
+   "t0": 18.899,
+   "t1": 19.676,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 7,
+   "t0": 19.796,
+   "t1": 25.456,
+   "text": "You don't build a freezer, you find one, on Svalbard, thirteen hundred kilometres past the Arctic Circle."
+  },
+  {
+   "i": 8,
+   "t0": 25.575,
+   "t1": 29.742,
+   "text": "Deep inside, the rock stays at minus three or four degrees, no power needed."
+  },
+  {
+   "i": 9,
+   "t0": 29.862,
+   "t1": 33.812,
+   "text": "But ice caps can melt, so you dig in a hundred and thirty metres above the sea."
+  },
+  {
+   "i": 10,
+   "t0": 33.932,
+   "t1": 37.417,
+   "text": "Then you blast a tunnel more than a hundred metres into the frozen rock."
+  },
+  {
+   "i": 11,
+   "t0": 37.537,
+   "t1": 41.782,
+   "text": "At the end, three chambers, chilled by a cooling plant to minus eighteen degrees."
+  },
+  {
+   "i": 12,
+   "t0": 41.902,
+   "t1": 42.847,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 13,
+   "t0": 42.968,
+   "t1": 49.119,
+   "text": "Every sample is dried, sealed in airtight foil, and boxed on tall shelves, with room for four and a half million."
+  },
+  {
+   "i": 14,
+   "t0": 49.239,
+   "t1": 53.595,
+   "text": "Gus the pigeon flies all this way to deposit one sunflower seed, then eats it."
+  },
+  {
+   "i": 15,
+   "t0": 53.715,
+   "t1": 58.834,
+   "text": "Trouble is, in late twenty sixteen, after a record warm year, meltwater seeped into the tunnel."
+  },
+  {
+   "i": 16,
+   "t0": 58.954,
+   "t1": 61.421,
+   "text": "It froze before the seeds, but you upgrade anyway."
+  },
+  {
+   "i": 17,
+   "t0": 61.541,
+   "t1": 67.516,
+   "text": "Easy fix: a watertight concrete tunnel, drainage ditches, and the warm machinery moved to its own building."
+  },
+  {
+   "i": 18,
+   "t0": 67.636,
+   "t1": 72.841,
+   "text": "For the grand finale, you crown the entrance with steel, mirrors and prisms that glow in the polar night."
+  },
+  {
+   "i": 19,
+   "t0": 72.961,
+   "t1": 76.892,
+   "text": "And that, my friend, is how you design the Svalbard Seed Vault in Longyearbyen."
+  },
+  {
+   "i": 20,
+   "t0": 77.012,
+   "t1": 78.77,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}
