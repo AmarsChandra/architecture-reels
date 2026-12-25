@@ -372,7 +372,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     // sun pop + arrows
     sunBall.visible = t >= T0(2) && t < T0(4);
-    if (sunBall.visible) { const k = prog(t, T0(2), 0.6, ease.back); sunBall.position.set(-10, 40 + 50 * k, -150); sunBall.scale.setScalar(Math.max(0.01, k)); rays.rotation.z = t * 0.8; }
+    if (sunBall.visible) { const k = prog(t, T0(2), 0.6, ease.back); sunBall.position.set(0, 40 + 45 * k, -40); sunBall.scale.setScalar(Math.max(0.01, k)); rays.rotation.z = t * 0.8; }
     arrowsOut.forEach(({ a, i }, n) => {
       const k = t >= T0(3) && t < T0(4) ? prog(t, T0(3) + 0.4 + n * 0.04, 0.5, ease.back) : 0; a.visible = k > 0.01;
       if (a.visible) { const p = ghList[i]; aimArrow(a, p.c.clone().addScaledVector(p.n, 2.5), p.n, (5 + 1.5 * Math.sin(t * 10 + n)) * k); }
@@ -541,7 +541,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1 greenhouse assembles
   dir.add({ t0: T0(1), orbit: { center: [-5, 0, 20], radius: 125, radius2: 92, height: 30, height2: 20, a0: 1.05, a1: 0.25, lookY: 10 }, push: 0 });
   // S2-S3 low and close on the south wall, sun overhead, panes bulging
-  dir.add({ t0: T0(2), orbit: { center: [-5, 0, 20], radius: 118, radius2: 88, height: 14, height2: 10, a0: 0.35, a1: -0.55, lookY: 18 }, push: 0 });
+  dir.add({ t0: T0(2), from: { pos: [70, 6, 84], look: [48, 15, 60] }, to: { pos: [-45, 9, 80], look: [-68, 17, 58] }, ease: ease.linear, push: 0.04, drift: 0.12 });
   // S4 night: panes bow in
   dir.add({ t0: T0(4), orbit: { center: [-5, 0, 20], radius: 112, radius2: 84, height: 30, height2: 16, a0: 1.6, a1: 0.85, lookY: 12 }, push: 0 });
   // S5 lungs pop up: high wide
@@ -552,11 +552,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [LW.x + Math.sin(a) * r, lerp(30, 22, u), LW.z + Math.cos(a) * r * 0.9 + 4], look: [LW.x + 4, 7 + 0.3 * discH(t), LW.z + 6] };
   });
   // S8 leaks at the greenhouse corner
-  dir.add({ t0: T0(8), from: { pos: [124, 22, 70], look: [82, 12, 58] }, to: { pos: [92, 9, 100], look: [74, 13, 58] }, push: 0.05, drift: 0.35 });
+  dir.add({ t0: T0(8), from: { pos: [118, 20, 60], look: [82, 12, 58] }, to: { pos: [84, 9, 96], look: [74, 13, 58] }, ease: ease.linear, push: 0.08, drift: 0.45 });
   // S9 real building assembles: orbit
   dir.add({ t0: T0(9), orbit: { center: cc, radius: 150, radius2: 105, height: 70, height2: 40, a0: 0.45, a1: -0.75, lookY: 6 }, push: 0 });
   // S10-S11 soil cutaway
-  dir.add({ t0: T0(10), from: { pos: [DX + 34, 19, DF + 30], look: [DX + 6, 10, DF] }, to: { pos: [DX - 26, 13, DF + 30], look: [DX - 6, 9, DF] }, ease: ease.linear, push: 0.12, drift: 0.1 });
+  dir.add({ t0: T0(10), from: { pos: [DX + 30, 15, DF + 21], look: [DX + 12, 9, DF] }, to: { pos: [DX - 30, 11, DF + 19], look: [DX - 12, 8, DF] }, ease: ease.linear, push: 0.1, drift: 0.1 });
   // S12 orbit over the finished complex
   dir.add({ t0: T0(12), orbit: { center: cc, radius: 115, radius2: 95, height: 60, height2: 42, a0: -1.8, a1: -0.9, lookY: 6 }, push: 0 });
   // S13 fly over the biomes: rainforest -> desert -> farm -> ocean
@@ -569,7 +569,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S15-S16 airlock: crew walk in, door shuts, then rise for the oxygen counter
   dir.follow(T0(15), (t, u) => {
     const tt = t - T0(15), d1 = D(15) + 0.3, k = clamp(tt / d1), r = prog(t, T0(16), D(16) + 0.4, ease.cruise);
-    const p0 = V(lerp(68, 45, k), lerp(3.0, 4.6, k), lerp(80, 70, k)), l0 = V(52, 2.4, lerp(68, 61, k));
+    const p0 = V(lerp(70, 40, k), lerp(2.4, 4.4, k), lerp(74, 68, k)), l0 = V(lerp(54, 51, k), 2.2, lerp(68, 61, k));
     const p1 = V(lerp(45, 100, r), lerp(4.6, 34, r), lerp(70, 112, r)), l1 = V(lerp(52, 20, r), lerp(2.4, 6, r), lerp(60, 30, r));
     const pos = r > 0 ? p1 : p0, look = r > 0 ? l1 : l0; return { pos: pos.toArray(), look: look.toArray() };
   });

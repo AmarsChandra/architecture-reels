@@ -1,0 +1,95 @@
+{
+ "slug": "arecibo-telescope",
+ "title": "How the Arecibo Telescope was designed",
+ "sentences": [
+  {
+   "text": "It's nineteen sixty, and you need a radio dish three hundred and five metres across.",
+   "visual": "jungle hills, scientists with tiny dish, huge 305 m outline ring sweeps out"
+  },
+  {
+   "text": "So you start like everyone else, with a dish on a giant tilting mount.",
+   "visual": "steerable dish on mount rises and tilts"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on mount, creaking"
+  },
+  {
+   "text": "The biggest steerable dish is seventy six metres, and one four times wider folds under its own weight.",
+   "visual": "76 m dish beside the giant one, giant one sags and crumples"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "dish debris clears, camera swoops over hills"
+  },
+  {
+   "text": "You don't move the dish at all.",
+   "visual": "fly into karst hills"
+  },
+  {
+   "text": "You find a natural sinkhole in the limestone hills, and lay the dish right into it.",
+   "visual": "sinkhole bowl, dish surface grows ring by ring"
+  },
+  {
+   "text": "The ground holds it up, so the surface is thin aluminium panels, almost thirty nine thousand of them.",
+   "visual": "close on panels clicking in, counter"
+  },
+  {
+   "text": "Trouble is, a dish focuses everything onto one point, high in the air.",
+   "visual": "rays bounce to focus point above dish"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "towers start rising"
+  },
+  {
+   "text": "You build three concrete towers around the rim, and string steel cables between them.",
+   "visual": "three towers rise, cables draw across"
+  },
+  {
+   "text": "Then you hang a nine hundred ton receiver platform, a hundred and fifty metres above the dish.",
+   "visual": "triangular platform lifted up on cables, label 900 t, 150 m dimension"
+  },
+  {
+   "text": "It switches on in nineteen sixty three, the biggest dish on the planet.",
+   "visual": "orbit, beam lights up, label 1963"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "close under platform"
+  },
+  {
+   "text": "To aim it, you move the receiver instead, along a curved arm that swings under the platform.",
+   "visual": "azimuth arm rotates, carriage slides"
+  },
+  {
+   "text": "In nineteen ninety seven, a six storey dome full of mirrors joins the arm.",
+   "visual": "Gregorian dome slides on arm, mirrors inside"
+  },
+  {
+   "text": "Gus the pigeon moves into the dome, and suddenly every signal from space says coo.",
+   "visual": "Gus lands on dome, scientists at screen, bubble COO",
+   "say": "Gus the pigeon moves into the dome, and suddenly every signal from space says, koooo."
+  },
+  {
+   "text": "For the grand finale, zoom into a cable end, where the steel wires are locked in a cone of zinc.",
+   "visual": "cutaway spelter socket, wires splayed in zinc cone"
+  },
+  {
+   "text": "But in twenty twenty, an auxiliary cable creeps out of its socket, then a main cable snaps.",
+   "visual": "socket slip animation, cable whips, second snaps"
+  },
+  {
+   "text": "On December first, the platform falls into the dish, and nobody is hurt.",
+   "visual": "platform drops, dust; people safe far away"
+  },
+  {
+   "text": "And that, my friend, is how you design the Arecibo Telescope in Puerto Rico.",
+   "visual": "golden hour hero shot, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus flies over hills"
+  }
+ ]
+}

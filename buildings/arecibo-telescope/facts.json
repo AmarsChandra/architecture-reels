@@ -1,0 +1,28 @@
+{
+ "building": "Arecibo Telescope",
+ "city": "Arecibo, Puerto Rico",
+ "architect": "William E. Gordon (Cornell University), with George Peter; engineering by Ammann & Whitney",
+ "year": 1963,
+ "facts": [
+  {"claim": "Construction of the telescope began in September 1960", "value": 1960, "source": "https://www.asme.org/about-asme/engineering-history/landmarks/216-arecibo-radiotelescope"},
+  {"claim": "Main reflector dish 305 m (1,000 ft) in diameter; called the 305-meter telescope", "value": 305, "source": "https://www.nsf.gov/news/arecibo-observatorys-305-meter-telescope-suffers"},
+  {"claim": "Lovell Telescope (Jodrell Bank), completed 1957, was the largest steerable dish in the world at 76.2 m (250 ft)", "value": 76, "source": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/jodrell-bank-telescope-the-lovell-telescope"},
+  {"claim": "Derived: 305 m / 76.2 m = 4.0, i.e. four times wider than the largest steerable dish", "value": 4, "source": "derived from the two diameters above", "derived": true},
+  {"claim": "A 1,000-foot steerable dish would likely collapse under its own weight; Gordon used the Earth for structural support", "source": "https://www.smithsonianmag.com/air-space-magazine/bill-gordon-father-of-the-arecibo-observatory-130714352/"},
+  {"claim": "Dish sits in a natural karst (limestone) sinkhole; reflector fixed to the ground with a movable receiver suspended above it (spherical reflector)", "source": "https://physicstoday.aip.org/features/the-arecibo-observatory-fifty-astronomical-years"},
+  {"claim": "Reflector surface made of 38,778 perforated aluminium panels, each about 1 m x 2 m", "value": 38778, "source": "https://structurae.net/en/structures/arecibo-telescope"},
+  {"claim": "Derived rounding: 38,778 panels is 'almost thirty nine thousand'", "value": 39000, "source": "rounded from 38,778", "derived": true},
+  {"claim": "Three reinforced concrete towers (pylons 111 m, 81 m and 81 m tall) carry steel cables to the platform", "value": 3, "source": "https://structurae.net/en/structures/arecibo-telescope"},
+  {"claim": "Instrument platform weighed about 900 tons", "value": 900, "source": "https://www.nsf.gov/news/arecibo-observatorys-305-meter-telescope-suffers"},
+  {"claim": "Platform suspended about 150 m (492 ft) above the dish by 18 main cables", "value": 150, "source": "https://en.wikipedia.org/wiki/Arecibo_Telescope"},
+  {"claim": "Telescope formally opened on 1 November 1963", "value": 1963, "source": "https://www.asme.org/about-asme/engineering-history/landmarks/216-arecibo-radiotelescope"},
+  {"claim": "Largest single-dish radio telescope in the world from 1963 until China's FAST in 2016", "source": "https://www.nsf.gov/news/arecibo-observatorys-305-meter-telescope-suffers"},
+  {"claim": "Receivers ride a rotating, bow-shaped azimuth arm (about 93 m / 300 ft curved feed arm) under the platform; moving them steers the beam", "source": "https://news.cornell.edu/node/277842"},
+  {"claim": "1997 Gregorian upgrade added a six-story, 90-ton dome holding secondary and tertiary reflectors on the azimuth arm, plus extra support cables", "value": 1997, "source": "https://news.cornell.edu/node/277842"},
+  {"claim": "Gregorian dome is six stories tall", "value": 6, "source": "https://news.cornell.edu/node/277842"},
+  {"claim": "10 Aug 2020: the tower end of an auxiliary cable (added in the 1990s upgrade) pulled out of its zinc-filled spelter socket at less than half its design load", "value": 2020, "source": "https://www.nasa.gov/sites/default/files/atoms/files/tb_21-05_arecibo_failure_analysis_080221_final.pdf"},
+  {"claim": "6 Nov 2020: a main cable on the same tower broke (at about 60% of its rated strength)", "source": "https://www.nsf.gov/news/arecibo-observatorys-305-meter-telescope-suffers"},
+  {"claim": "1 Dec 2020: the platform fell into the dish at about 7:55 a.m.; no injuries reported", "source": "https://www.nsf.gov/news/arecibo-observatorys-305-meter-telescope-suffers"},
+  {"claim": "Root cause per the 2024 National Academies report: long-term zinc creep in the cable spelter sockets", "source": "https://www.nationalacademies.org/news/10/2024/failure-and-collapse-of-the-arecibo-observatory-telescope-assessed-by-new-report"}
+ ]
+}

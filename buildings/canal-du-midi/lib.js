@@ -183,3 +183,44 @@ export function mitreGate(kit, parent, x, hw, H, dir = 1) {
   g.userData.open(0);
   return g;
 }
+
+// Full lock chamber: morphable masonry walls + outward soil/paving fill + shaped water surface.
+// Local frame: chamber along x, wall tops at y=0, floor at -H. set(shapeFn, bulge) reshapes; water.position.y sets level.
+export function chamber(kit, parent, { Lc, hw, H, Wout, N = 18, wall = 0xd8c3a0, top = 0x9ccf7a, floor = 0x7d8a8f }) {
+  const g = new THREE.Group(); parent.add(g);
+  const walls = lockWalls(kit, g, Lc, hw, H, N, wall);
+  const soils = [];
+  for (const side of [1, -1]) for (let i = 0; i < N; i++) {
+    const s = kit.box(g, [1, H, 1], top, [0, -H, 0]); s.userData = { side, i }; soils.push(s);
+  }
+  kit.box(g, [Lc, 0.6, Wout * 2], floor, [0, -H - 0.6, 0]);
+  const wgeo = new THREE.PlaneGeometry(Lc, 2, N * 2, 1); wgeo.rotateX(-Math.PI / 2);
+  const water = new THREE.Mesh(wgeo, kit.mat(0x6fb3d2, { roughness: 0.3, metalness: 0.1, unique: true }));
+  water.receiveShadow = true; g.add(water);
+  const wp = wgeo.attributes.position, wx = Float32Array.from({ length: wp.count }, (_, i) => wp.getX(i)), wz = Float32Array.from({ length: wp.count }, (_, i) => wp.getZ(i));
+  let last = null;
+  const set = (shape, bulge = 0) => {
+    walls.set(shape, bulge);
+    for (const s of soils) {
+      const { side, i } = s.userData, u = (i + 0.5) / N, zc = hw * shape(u) + 1.4;
+      const d = Math.max(0.2, Wout - zc);
+      s.scale.set(Lc / N + 0.3, 1, d); s.position.set(-Lc / 2 + u * Lc, -H / 2, side * (zc + d / 2));
+    }
+    for (let i = 0; i < wp.count; i++) { const u = (wx[i] + Lc / 2) / Lc; wp.setZ(i, Math.sign(wz[i]) * (hw * shape(u) - 0.05)); }
+    wp.needsUpdate = true;
+  };
+  set(() => 1);
+  return { group: g, walls, set, water };
+}
+
+// Simple house with hipped roof
+export function house(kit, parent, [x, y, z], w = 7, d = 6, h = 5, rot = 0, wallC = 0xf1e6cf, roofC = 0xc4643c) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rot; parent.add(g);
+  kit.box(g, [w, h, d], wallC, [0, 0, 0]);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.hypot(w, d) / 2 * 1.02, h * 0.55, 4), kit.mat(roofC));
+  roof.rotation.y = Math.PI / 4; roof.scale.set(w / Math.hypot(w, d) * 1.414, 1, d / Math.hypot(w, d) * 1.414);
+  roof.position.y = h + h * 0.275; roof.castShadow = true; g.add(roof);
+  kit.box(g, [w * 0.18, h * 0.3, 0.1], 0x3d5a73, [-w * 0.22, h * 0.45, d / 2 + 0.02]);
+  kit.box(g, [w * 0.18, h * 0.3, 0.1], 0x3d5a73, [w * 0.22, h * 0.45, d / 2 + 0.02]);
+  return g;
+}

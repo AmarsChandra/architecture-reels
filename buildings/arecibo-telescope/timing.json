@@ -1,0 +1,137 @@
+{
+ "duration": 80.216,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.627,
+   "text": "It's nineteen sixty, and you need a radio dish three hundred and five metres across."
+  },
+  {
+   "i": 1,
+   "t0": 4.747,
+   "t1": 8.15,
+   "text": "So you start like everyone else, with a dish on a giant tilting mount."
+  },
+  {
+   "i": 2,
+   "t0": 8.27,
+   "t1": 9.147,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 9.267,
+   "t1": 14.658,
+   "text": "The biggest steerable dish is seventy six metres, and one four times wider folds under its own weight."
+  },
+  {
+   "i": 4,
+   "t0": 14.778,
+   "t1": 15.555,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 5,
+   "t0": 15.675,
+   "t1": 16.925,
+   "text": "You don't move the dish at all."
+  },
+  {
+   "i": 6,
+   "t0": 17.045,
+   "t1": 21.076,
+   "text": "You find a natural sinkhole in the limestone hills, and lay the dish right into it."
+  },
+  {
+   "i": 7,
+   "t0": 21.196,
+   "t1": 26.649,
+   "text": "The ground holds it up, so the surface is thin aluminium panels, almost thirty nine thousand of them."
+  },
+  {
+   "i": 8,
+   "t0": 26.769,
+   "t1": 30.617,
+   "text": "Trouble is, a dish focuses everything onto one point, high in the air."
+  },
+  {
+   "i": 9,
+   "t0": 30.737,
+   "t1": 31.446,
+   "text": "Easy fix."
+  },
+  {
+   "i": 10,
+   "t0": 31.566,
+   "t1": 35.775,
+   "text": "You build three concrete towers around the rim, and string steel cables between them."
+  },
+  {
+   "i": 11,
+   "t0": 35.895,
+   "t1": 40.757,
+   "text": "Then you hang a nine hundred ton receiver platform, a hundred and fifty metres above the dish."
+  },
+  {
+   "i": 12,
+   "t0": 40.877,
+   "t1": 44.471,
+   "text": "It switches on in nineteen sixty three, the biggest dish on the planet."
+  },
+  {
+   "i": 13,
+   "t0": 44.591,
+   "t1": 45.536,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 14,
+   "t0": 45.656,
+   "t1": 50.384,
+   "text": "To aim it, you move the receiver instead, along a curved arm that swings under the platform."
+  },
+  {
+   "i": 15,
+   "t0": 50.504,
+   "t1": 54.311,
+   "text": "In nineteen ninety seven, a six storey dome full of mirrors joins the arm."
+  },
+  {
+   "i": 16,
+   "t0": 54.431,
+   "t1": 58.766,
+   "text": "Gus the pigeon moves into the dome, and suddenly every signal from space says coo."
+  },
+  {
+   "i": 17,
+   "t0": 58.886,
+   "t1": 64.143,
+   "text": "For the grand finale, zoom into a cable end, where the steel wires are locked in a cone of zinc."
+  },
+  {
+   "i": 18,
+   "t0": 64.263,
+   "t1": 69.305,
+   "text": "But in twenty twenty, an auxiliary cable creeps out of its socket, then a main cable snaps."
+  },
+  {
+   "i": 19,
+   "t0": 69.425,
+   "t1": 73.119,
+   "text": "On December first, the platform falls into the dish, and nobody is hurt."
+  },
+  {
+   "i": 20,
+   "t0": 73.239,
+   "t1": 77.518,
+   "text": "And that, my friend, is how you design the Arecibo Telescope in Puerto Rico."
+  },
+  {
+   "i": 21,
+   "t0": 77.638,
+   "t1": 79.396,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

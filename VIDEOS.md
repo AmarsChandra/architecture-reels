@@ -1,6 +1,6 @@
 # All videos
 
-256 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+258 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -108,6 +108,7 @@
 | [Hearst Tower](videos/hearst-tower.mp4) | New York | 2006 | 79 s | [source](buildings/hearst-tower/) |
 | [Hemeroscopium House](videos/hemeroscopium-house.mp4) | Las Rozas, Madrid, Spain | 2008 | 76 s | [source](buildings/hemeroscopium-house/) |
 | [Heydar Aliyev Center](videos/heydar-aliyev-center.mp4) | Baku | 2012 | 78 s | [source](buildings/heydar-aliyev-center/) |
+| [Hong Kong–Zhuhai–Macau Bridge](videos/hong-kong-zhuhai-macau-bridge.mp4) | Pearl River Delta (Lingdingyang waters of the Pearl River Estuary) | 2018 | 79 s | [source](buildings/hong-kong-zhuhai-macau-bridge/) |
 | [Hoover Dam](videos/hoover-dam.mp4) | Black Canyon of the Colorado River (Nevada-Arizona border, near Boulder City) | 1936 | 79 s | [source](buildings/hoover-dam/) |
 | [Hotel Marqués de Riscal](videos/hotel-marques-de-riscal.mp4) | Elciego, Álava, Spain | 2006 | 68 s | [source](buildings/hotel-marques-de-riscal/) |
 | [Hundertwasserhaus](videos/hundertwasserhaus.mp4) | Vienna, Austria | 1985 | 64 s | [source](buildings/hundertwasserhaus/) |
@@ -137,6 +138,7 @@
 | [LEGO House](videos/lego-house.mp4) | Billund | 2017 | 80 s | [source](buildings/lego-house/) |
 | [Lighthouse of Alexandria (Pharos)](videos/pharos-alexandria.mp4) | Alexandria | 280 | 80 s | [source](buildings/pharos-alexandria/) |
 | [Lloyd's Building](videos/lloyds-building.mp4) | London | 1986 | 79 s | [source](buildings/lloyds-building/) |
+| [London Eye](videos/london-eye.mp4) | London | 2000 | 80 s | [source](buildings/london-eye/) |
 | [Longaberger Basket Building](videos/longaberger-basket.mp4) | Newark, Ohio | 1997 | 73 s | [source](buildings/longaberger-basket/) |
 | [Lotte World Tower](videos/lotte-world-tower.mp4) | Seoul | 2017 | 80 s | [source](buildings/lotte-world-tower/) |
 | [The Lotus Building](videos/lotus-building.mp4) | Wujin, Changzhou, China | 2013 | 68 s | [source](buildings/lotus-building/) |

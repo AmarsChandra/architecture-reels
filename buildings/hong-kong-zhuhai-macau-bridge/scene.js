@@ -31,7 +31,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const roadY = x => x <= -120 ? DECK : x <= -80 ? lerp(DECK, TOP, sm((x + 120) / 40)) : x <= -50 ? TOP : x <= 15 ? lerp(TOP, TUNY, sm((x + 50) / 65))
     : x <= 385 ? TUNY : x <= 450 ? lerp(TUNY, TOP, sm((x - 385) / 65)) : x <= 480 ? lerp(TOP, DECK, sm((x - 450) / 30)) : x <= 560 ? DECK : x <= 600 ? lerp(DECK, TOP, sm((x - 560) / 40)) : TOP;
   const naiveY = x => x < -940 ? TOP : x < -900 ? lerp(TOP, DECK, sm((x + 940) / 40)) : x <= 560 ? DECK : x <= 600 ? lerp(DECK, TOP, sm((x - 560) / 40)) : TOP;
-  const appear = x => T0(1) + 0.1 + clamp((x + 900) / 1460) * 2.6;
+  const appear = x => T0(1) + 0.1 + clamp((x + 900) / 1460) * (D(1) - 0.3);
   const sinkStart = x => T0(6) + 0.25 + clamp((x + 120) / 600) * 1.1;
   const sinkK = (x, t) => prog(t, sinkStart(x), 0.9, ease.in);
   const tSwitch = T0(6) + 0.2;
@@ -147,7 +147,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     colorMesh(g, [{ s: [30, 8, 12], p: [I.cx + (I === EI ? 30 : -40), 6.2, 22], c: 0xeef0f2 }, { s: [30.5, 2, 12.5], p: [I.cx + (I === EI ? 30 : -40), 8.2, 22], c: 0x6d8ea8 }]);
     return g;
   });
-  const ghostIslMat = vcMat({ transparent: true, opacity: 0.45 });
+  const ghostIslMat = vcMat({ transparent: true, opacity: 0.6 });
   const ghostIsl = [[WI, SLOT_W], [EI, SLOT_E]].map(([I, slot]) => { const m = colorMesh(scene, islandList(I, slot, true), ghostIslMat); m.castShadow = false; return m; });
   // perimeter steel cylinders: 60 per island
   const stadium = (I, n) => {
@@ -235,15 +235,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (const z of [-6, 0, 6]) for (const y of [1.5, 4.2]) { const a = new THREE.Group(); a.position.set(0, y, z); arrows.add(a);
     kit.box(a, [6, 0.6, 0.6], 0xffd94a, [3.5, 0, 0], { center: true, emissive: 0xffb400, emissiveIntensity: 0.6 });
     const c = new THREE.Mesh(new THREE.ConeGeometry(0.9, 2, 10), kit.mat(0xffd94a, { emissive: 0xffb400, emissiveIntensity: 0.6 })); c.rotation.z = Math.PI / 2; c.position.x = 0; a.add(c); }
-  const lblSeal = kit.label(scene, 'RUBBER SEAL', [0, 0, 0], 2.6); lblSeal.visible = false;
-  const lblShut = kit.label(scene, 'SEA PUSHES IT SHUT', [0, 0, 0], 2.6); lblShut.visible = false;
+  const lblSeal = kit.label(scene, 'RUBBER SEAL', [0, 0, 0], 1.5); lblSeal.visible = false;
+  const lblShut = kit.label(scene, 'SEA PUSHES IT SHUT', [0, 0, 0], 1.5); lblShut.visible = false;
 
   // ---------------- ships, boats ----------------
   const ambient = [];
   [[-160, -6, 380, 80], [-240, 5, -300, 64], [140, -7, 100, 66], [200, 6, -600, 58], [-330, 7, 0, 60], [420, -5, -200, 50], [-420, 6, 200, 70]].forEach(([z, v, x0, L], i) => {
     const s = ship(scene, { L, W: L / 5.6, seed: 3 + i * 7, hull: [0x2f3a4a, 0x2a5d8f, 0x3d3d3d, 0x7a2f2f][i % 4] }); ambient.push({ s, z, v, x0 });
   });
-  const channel = [[110, 8, -420, 70, 0x24324a], [290, -7, 380, 64, 0x7a2f2f], [205, 6, -80, 56, 0x2a5d8f]].map(([x, v, z0, L, hull], i) => { const s = ship(scene, { L, W: L / 5.6, seed: 50 + i * 5, hull, stack: 4 }); return { s, x, v, z0 }; });
+  const channel = [[110, 8, -420, 70, 0x24324a], [290, -7, 380, 64, 0x7a2f2f], [75, 6, -80, 56, 0x2a5d8f]].map(([x, v, z0, L, hull], i) => { const s = ship(scene, { L, W: L / 5.6, seed: 50 + i * 5, hull, stack: 4 }); return { s, x, v, z0 }; });
   const sails = [];
   for (let i = 0; i < 12; i++) { const r = rng(100 + i); const b = sailboat(scene, [0xffffff, 0xe86a5c, 0x4f8fd6][i % 3]); sails.push({ b, x0: -800 + r() * 1300, z: (r() < 0.5 ? -1 : 1) * (40 + r() * 220), v: 2 + r() * 3 }); }
   const hero = ship(scene, { L: 76, W: 13.5, seed: 5, stack: 4, hull: 0x24324a }); hero.rotation.y = -Math.PI / 2;   // bow -> +z
@@ -287,7 +287,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gusTugs = [0, 1].map(i => tug(scene, [0x4f8fd6, 0xe86a5c][i]));
   const gusLines = [0, 1].map(() => kit.rod(scene, [0, 0, 0], [1, 0, 0], 0.15, 0x333333));
   const gus = kit.pigeon(scene, 1.6); gus.visible = false;
-  const myBoat = kit.bubble(scene, 'My boat!', [0, 0, 0], 3.2); myBoat.visible = false;
+  const myBoat = kit.bubble(scene, 'My boat!', [0, 0, 0], 2.6); myBoat.visible = false;
   const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 4.5); nextB.visible = false;
   const gusSink = T0(15) + D(15) * 0.58;
   const gusElY = t => lerp(-4.9, -16, prog(t, gusSink, 1.6, ease.in));
@@ -447,8 +447,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     gapWater.visible = inS(t, 14) && pump < 0.98; const gw = Math.max(0.2, e14.x - EL / 2 - prevEnd);
     gapWater.scale.set(gw, Math.max(0.02, 1 - pump), 1); gapWater.position.set(prevEnd + gw / 2, e14.y + 0.3 + 5.2 * (1 - pump) / 2, 0);
     arrows.visible = inS(t, 14) && t > T0(14) + D(14) * 0.5; arrows.position.set(e14.x + EL / 2 + 1 + 1.5 * Math.sin(t * 8), e14.y, 0);
-    showPop(lblSeal, t, T0(14) + 0.5, T0(14) + D(14) * 0.5); lblSeal.position.set(prevEnd - 2, e14.y + 10.5, 4);
-    showPop(lblShut, t, T0(14) + D(14) * 0.6, T0(15)); lblShut.position.set(prevEnd - 2, e14.y + 10.5, 4);
+    showPop(lblSeal, t, T0(14) + 0.5, T0(14) + D(14) * 0.5);
+    showPop(lblShut, t, T0(14) + D(14) * 0.6, T0(15));
     void jx; void gapW;
 
     // ---- Gus gag (S15)
@@ -464,7 +464,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.set(GX + 1.5, lift > 0 ? lerp(-0.7, 7, lift) : perch, gz + 12 - lift * 3);
       gus.rotation.set(0, Math.PI * 0.6 + (lift > 0 ? 0.6 : 0), 0);
       gus.userData.flap(t, lift > 0 || Math.sin(t * 2.5) > 0.85);
-      myBoat.position.set(gus.position.x - 0.5, gus.position.y + 3.0, gus.position.z); showPop(myBoat, t, gusSink + 1.0, T0(16));
+      myBoat.position.set(gus.position.x - 0.5, gus.position.y + 4.6, gus.position.z); showPop(myBoat, t, gusSink + 1.0, T0(16));
     } else myBoat.visible = false;
     // finale: Gus to the pylon top
     const PT = [PY2, PYH - 0.6, 10.5];
@@ -491,7 +491,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         [lblM8, at(/^magnitude/i, T0(17), T0(17) + 2.2) - 0.15, at(/^120/, T0(17), T0(17) + 3.6) - 0.15], [lbl120y, at(/^120/, T0(17), T0(17) + 3.6) - 0.15, T0(18)],
         [lbl55, at(/^55/, T0(18), T0(18) + 2) - 0.15, T0(19)], [lbl67, at(/^6/, T0(18) + 2, T0(18) + 3.5) - 0.1, T0(19)], [lbl2018, at(/^2018/, T0(18), T0(18) + 5.5) - 0.1, T0(19)]];
       hs.forEach(([o, a, b]) => showPop(o, t, a, b));
-      hud(lblIsl, 0.62); hud(lblF16, 0.62); hud(lblM8, 0.62); hud(lbl120y, 0.62);
+      hud(lblIsl, 0.62); hud(lblSeal, 0.62); hud(lblShut, 0.62); hud(lblF16, 0.62); hud(lblM8, 0.62); hud(lbl120y, 0.62);
       hud(lbl55, 0.66); hud(lbl67, 0.30); hud(lbl2018, -0.62);
       showPop(title1, t, T0(19) + 0.5, T0(20)); showPop(title2, t, T0(19) + 0.8, T0(20)); showPop(sub, t, T0(19) + 1.3, T0(20));
       hud(title1, 0.80); hud(title2, 0.42); hud(sub, -0.62);
@@ -504,23 +504,24 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const c = cf(t), k = e(u), a = lerp(a0, a1, k), r = lerp(r0, r1, k);
     return { pos: [c[0] + Math.sin(a) * r, c[1] + lerp(h0, h1, k), c[2] + Math.cos(a) * r], look: [c[0], c[1] + ly, c[2]] };
   };
-  const front = t => -900 + (t - T0(1) - 0.1) / 2.6 * 1460;
+  const front = t => -900 + (t - T0(1) - 0.1) / (D(1) - 0.3) * 1460;
   // S0 hook: whip around a container ship, low over the waves, while a jet climbs out
   dir.follow(0, (t, u) => { const p = ambient[0].s.position, k = ease.inOut(u); return { pos: [p.x + lerp(-55, 52, u), lerp(3, 9, u), p.z - lerp(17, 30, k)], look: [p.x + lerp(-25, 90, k), lerp(6, 12, k), p.z + lerp(0, 10, k)] }; });
   // S1 the naive bridge marches across; chase the build front, low beside the piers
-  dir.follow(T0(1), (t, u) => { const x = clamp(front(t), -880, 560); return { pos: [x + 12, 15, -40], look: [x - 45, 6, 0] }; });
+  dir.follow(T0(1), (t, u) => { const x = Math.max(-880, front(t)); return { pos: [x + 12, 15, -40], look: [x - 45, 6, 0] }; });
   // S2 hero ship stops short at the low deck
-  dir.follow(T0(2), (t, u) => ({ pos: [lerp(290, 220, u), lerp(9, 11, u), lerp(16, 12, u)], look: [lerp(230, 200, u), 9, heroZ(t) + 22] }));
+  dir.follow(T0(2), (t, u) => ({ pos: [lerp(300, 222, u), 9.6, -9.6], look: [lerp(240, 200, u), 9, heroZ(t) + 22] }));
   // S3 ghost towers rise: low near the deck, looking up past the ship
   dir.follow(T0(3), (t, u) => ({ pos: [lerp(30, 150, u), lerp(6, 24, u), lerp(-40, -62, u)], look: [lerp(150, 200, u), lerp(25, 62, u), 0] }));
   // S4 the landing jet flies at the ghost towers
   dir.follow(T0(4), (t, u) => { const p = planeB.position, a = lerp(-2.8, -0.5, u), r = lerp(34, 28, u); return { pos: [p.x + Math.sin(a) * r, p.y + lerp(8, 3, u), p.z + Math.cos(a) * r], look: [p.x + 30, p.y + 2, p.z] }; });
   // S5-S6 low dolly along the deck as the middle dives away
-  dir.follow(T0(5), (t, u) => { const x = lerp(-360, -150, u); return { pos: [x, lerp(7, 16, u), lerp(-14, -26, u)], look: [x + 120, lerp(6, -6, u), lerp(-4, 10, u)] }; });
+  dir.follow(T0(5), (t, u) => { const x = lerp(-380, -125, u); return { pos: [x, lerp(9.5, 11, u), -10.5], look: [x + 110, lerp(7, 2, u), lerp(-2, 6, u)] }; });
   // S7 fly from island to island along the channel
-  dir.follow(T0(7), (t, u) => ({ pos: [lerp(-250, 70, u), lerp(14, 20, u), lerp(-58, -66, u)], look: [lerp(-120, 200, u), -2, 0] }));
+  dir.follow(T0(7), (t, u) => { const z = heroZ(t), w = clamp((u - 0.42) / 0.58), zh = z + lerp(-62, 45, u);   // along the hull, up over the bow, down toward the east island
+    return { pos: [lerp(170, 335, sm((w - 0.25) / 0.75)), lerp(4, 30, sm(w * 2.5)) - 15 * sm((w - 0.6) / 0.4), lerp(zh, -22, sm(w))], look: [lerp(lerp(260, 300, u), 440, sm(w * 1.4)), lerp(3, 0, w), lerp(z + lerp(-20, 40, u), 0, sm(w * 1.4))] }; });
   // S8-S9 the floating crane drops a cylinder; low orbit at the water
-  dir.follow(T0(8), orb(() => [HC.x, 4, HC.z], 30, 17, 2, 2, -2.8, -0.1, 5, ease.linear));
+  dir.follow(T0(8), orb(t => [HC.x, Math.max(6, heroC.m.position.y + 17), HC.z], 20, 15, 0, -3, -4.6, 1.9, 3, u => 1 - (1 - u) * (1 - u)));
   // S10 rings fill, islands rise
   dir.follow(T0(10), orb(() => [EI.cx - 20, 0, 0], 100, 72, 24, 16, 4.1, 1.9, 0, ease.linear));
   // S11-S12 the casting yard
@@ -528,7 +529,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S13 x-ray: tow and sink
   dir.follow(T0(13), orb(() => [elX(K13), -8, 20], 46, 34, 3, 1, 3.0, 1.0, 0, ease.linear));
   // S14 x-ray close-up on the joint
-  dir.follow(T0(14), orb(() => [elX(K14) - EL / 2, -13, 0], 26, 17, 4, 2, 1.5, -0.4, 0, ease.linear));
+  dir.follow(T0(14), orb(() => [elX(K14) - EL / 2, -13, 0], 26, 19, 5, 2, 2.0, -0.9, 0, ease.linear));
   // S15 Gus rides the element, low at the waves
   dir.follow(T0(15), orb(t => [GX, 1.5 + 7 * prog(t, gusSink + 0.9, 0.9, ease.out), gusZ(t) + 11], 17, 12, 0.5, 2, 0.2, 3.3, 1.5, ease.linear));
   // S16-S17 storm on the cable-stayed span
