@@ -1,0 +1,137 @@
+{
+ "duration": 78.839,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.514,
+   "text": "You must seal eight people in glass in the Arizona desert for two years, breathing only air their plants make."
+  },
+  {
+   "i": 1,
+   "t0": 5.635,
+   "t1": 8.132,
+   "text": "So you start simple, with one giant greenhouse."
+  },
+  {
+   "i": 2,
+   "t0": 8.252,
+   "t1": 9.129,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 9.249,
+   "t1": 12.893,
+   "text": "The sun heats the sealed air, it expands, and the glass wants to burst."
+  },
+  {
+   "i": 4,
+   "t0": 13.013,
+   "t1": 15.618,
+   "text": "At night it cools, and the whole thing wants to cave in."
+  },
+  {
+   "i": 5,
+   "t0": 15.738,
+   "t1": 17.851,
+   "text": "Here's the twist: you give the building lungs."
+  },
+  {
+   "i": 6,
+   "t0": 17.971,
+   "t1": 22.294,
+   "text": "Inside each dome, a rubber membrane holds up a sixteen ton aluminum disc."
+  },
+  {
+   "i": 7,
+   "t0": 22.414,
+   "t1": 26.477,
+   "text": "Air swells, the disc rises; air shrinks, it sinks, and the glass feels nothing."
+  },
+  {
+   "i": 8,
+   "t0": 26.597,
+   "t1": 29.16,
+   "text": "Trouble is, air sneaks out through every tiny gap."
+  },
+  {
+   "i": 9,
+   "t0": 29.28,
+   "t1": 32.878,
+   "text": "So you seal six thousand five hundred glass panes into a steel space frame."
+  },
+  {
+   "i": 10,
+   "t0": 32.998,
+   "t1": 34.774,
+   "text": "But air can still leak down through the dirt."
+  },
+  {
+   "i": 11,
+   "t0": 34.894,
+   "t1": 39.247,
+   "text": "Easy fix: weld five hundred tons of stainless steel into a tray under the soil."
+  },
+  {
+   "i": 12,
+   "t0": 39.367,
+   "t1": 41.066,
+   "text": "Now it leaks under ten percent a year."
+  },
+  {
+   "i": 13,
+   "t0": 41.186,
+   "t1": 45.677,
+   "text": "Now the fun part: a rainforest, a desert, a farm, and an ocean with a wave machine."
+  },
+  {
+   "i": 14,
+   "t0": 45.797,
+   "t1": 49.629,
+   "text": "Gus the pigeon sneaks in to surf, just as the doors seal for two years."
+  },
+  {
+   "i": 15,
+   "t0": 49.749,
+   "t1": 54.045,
+   "text": "In September nineteen ninety one, eight people walk in, and the airlock closes."
+  },
+  {
+   "i": 16,
+   "t0": 54.165,
+   "t1": 57.917,
+   "text": "But the oxygen slowly drops, from twenty one percent to about fourteen."
+  },
+  {
+   "i": 17,
+   "t0": 58.037,
+   "t1": 63.103,
+   "text": "The culprit is chemistry: soil microbes make carbon dioxide, and bare concrete soaks it up."
+  },
+  {
+   "i": 18,
+   "t0": 63.223,
+   "t1": 66.901,
+   "text": "So oxygen is pumped in, and the crew walks out in nineteen ninety three."
+  },
+  {
+   "i": 19,
+   "t0": 67.021,
+   "t1": 71.958,
+   "text": "For the grand finale, the University of Arizona now runs it as a climate research lab."
+  },
+  {
+   "i": 20,
+   "t0": 72.078,
+   "t1": 76.141,
+   "text": "And that, my friend, is how you design Biosphere 2 in Oracle, Arizona."
+  },
+  {
+   "i": 21,
+   "t0": 76.261,
+   "t1": 78.019,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

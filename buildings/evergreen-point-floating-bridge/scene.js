@@ -74,21 +74,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- shores: Seattle (west) and Medina (east) ----------------
   const GROUND = 0x9fbf7a;
-  kit.box(scene, [1400, 6, 3000], GROUND, [XW - 700, -6, 0]);
-  kit.box(scene, [1400, 6, 3000], GROUND, [XE + 700, -6, 0]);
-  kit.box(scene, [10, 2.6, 3000], 0xd9c9a3, [XW + 2, -2.4, 0]); kit.box(scene, [10, 2.6, 3000], 0xd9c9a3, [XE - 2, -2.4, 0]);
-  kit.city(scene, [XW - 560, -560, XW - 150, 420], { seed: 5, minH: 10, maxH: 120, cell: 30, fill: 0.78 });   // Seattle
+  kit.box(scene, [1400, 6, 3000], GROUND, [XW - 700, -3.8, 0]);
+  kit.box(scene, [1400, 6, 3000], GROUND, [XE + 700, -3.8, 0]);
+  kit.box(scene, [10, 2.6, 3000], 0xd9c9a3, [XW + 2, -1, 0]); kit.box(scene, [10, 2.6, 3000], 0xd9c9a3, [XE - 2, -1, 0]);
+  kit.city(scene, [XW - 560, -560, XW - 150, -40], { seed: 5, minH: 10, maxH: 120, cell: 30, fill: 0.78 });   // Seattle
+  kit.city(scene, [XW - 560, 40, XW - 150, 420], { seed: 6, minH: 10, maxH: 110, cell: 30, fill: 0.78 });
   kit.city(scene, [XE + 120, -500, XE + 600, 420], { seed: 8, minH: 4, maxH: 12, cell: 24, fill: 0.5 });    // Medina / Bellevue
-  { const r = rng(3); for (let k = 0; k < 140; k++) { const x = XE + 20 + r() * 300, z = -400 + r() * 800; if (Math.abs(z) < 30) continue; kit.tree(scene, [x, 0, z], 1.6 + r() * 1.4); }
-    for (let k = 0; k < 90; k++) { const x = XW - 20 - r() * 130, z = -400 + r() * 800; if (Math.abs(z) < 30) continue; kit.tree(scene, [x, 0, z], 1.5 + r() * 1.2); } }
+  { const r = rng(3); for (let k = 0; k < 140; k++) { const x = XE + 20 + r() * 300, z = -400 + r() * 800; if (Math.abs(z) < 30) continue; kit.tree(scene, [x, 2.2, z], 1.6 + r() * 1.4); }
+    for (let k = 0; k < 90; k++) { const x = XW - 20 - r() * 130, z = -400 + r() * 800; if (Math.abs(z) < 30) continue; kit.tree(scene, [x, 2.2, z], 1.5 + r() * 1.2); } }
   // shore roads (SR 520 on land)
-  kit.box(scene, [600, 0.3, 30], 0x4a4f55, [XW - 300, 0, 0]); kit.box(scene, [600, 0.3, 30], 0x4a4f55, [XE + 300, 0, 0]);
-  for (const sx of [XW - 300, XE + 300]) for (const z of [-8, 8]) kit.box(scene, [600, 0.05, 0.25], 0xf4f0d8, [sx, 0.31, z]);
+  kit.box(scene, [600, 0.3, 30], 0x4a4f55, [XW - 300, 2.2, 0]); kit.box(scene, [600, 0.3, 30], 0x4a4f55, [XE + 300, 2.2, 0]);
+  for (const sx of [XW - 300, XE + 300]) for (const z of [-8, 8]) kit.box(scene, [600, 0.05, 0.25], 0xf4f0d8, [sx, 2.51, z]);
   // west road end barrier (hook: road stops at the lake)
   const barrier = new THREE.Group(); scene.add(barrier);
-  for (let z = -13; z <= 13; z += 2.6) { kit.box(barrier, [0.8, 1.2, 2.2], z % 5.2 === 0 ? 0xe8402f : 0xf4f1ea, [XW - 6, 0.3, z]); }
+  for (let z = -13; z <= 13; z += 2.6) { kit.box(barrier, [0.8, 1.2, 2.2], z % 5.2 === 0 ? 0xe8402f : 0xf4f1ea, [XW - 6, 2.5, z]); }
   const queue = [];
-  { const r = rng(9); for (let n = 0; n < 34; n++) { const lane = [-11, -4, 4, 11][n % 4], k = Math.floor(n / 4); queue.push(kit.car(scene, [XW - 14 - k * 7 - r() * 1.5, 0.3, lane], P.cars[n % P.cars.length], 0)); } }
+  { const r = rng(9); for (let n = 0; n < 124; n++) { const lane = [-11, -4, 4, 11][n % 4], k = Math.floor(n / 4); queue.push(kit.car(scene, [XW - 14 - k * 7.5 - r() * 2, 2.5, lane], P.cars[(n * 3 + k) % P.cars.length], 0)); } }
 
   // ---------------- naive bridge: piers into the mud ----------------
   const naive = new THREE.Group(); scene.add(naive); naive.visible = false;
@@ -328,7 +329,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S0 hook: queue at the road end, boats
     const hook = t < T0(1);
-    queue.forEach((c, n) => { c.visible = t < T0(4); c.position.y = 0.3 + (hook ? Math.abs(Math.sin(t * 8 + n)) * 0.08 : 0); });
+    queue.forEach((c, n) => { c.visible = t < T0(4); c.position.y = 2.5 + (hook ? Math.abs(Math.sin(t * 8 + n)) * 0.08 : 0); });
     barrier.visible = t < T0(15);
     sails.forEach((b, n) => {
       b.visible = t < T0(7) || (t >= T0(10) && t < T0(15)) || t >= T0(19);
@@ -477,7 +478,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cq = (a, b, u) => a.map((v, k) => lerp(v, b[k], u));
   dir
     // S0 hook: skim low over the chop toward the road that dead-ends at the lake
-    .follow(0, (t, u) => { const k = ease.cruise(u), x = lerp(-560, -738, k); return { pos: [x, 2.0 + 1.5 * k, lerp(26, 16, k)], look: [x - lerp(80, 62, k), lerp(-2.5, 1, k), 0] }; })
+    .follow(0, (t, u) => { const k = ease.cruise(u), x = lerp(-1000, -785, k); return { pos: [x, lerp(4.2, 5.2, k), lerp(-16.5, -15, k)], look: [x + 50, lerp(3.2, 2, k), lerp(-7, 0, k)] }; })
     // S1 piers rise, deck slides across
     .follow(T0(1), (t, u) => { const k = ease.cruise(u), x = lerp(-470, -250, k); return { pos: [x, lerp(4, 7, k), 24], look: [x + 70, 6, 0] }; })
     // S2-S3 close on a pier at the waterline, then pull back into the x-ray
@@ -490,7 +491,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S4 suspension towers rise
     .follow(T0(4), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-235, -200, k), lerp(2.5, 6, k), lerp(62, 80, k)], look: [lerp(-300, -260, k), lerp(35, 85, k), lerp(0, -5, k)] }; })
     // S5-S6 dive to the water, a pontoon bobs up
-    .follow(T0(5), (t, u) => { const k = ease.out(u); return { pos: cq([-70, 22, 120], [15, 2.4, 21], k), look: cq([260, 50, 0], [-4, 1, 0], k) }; })
+    .follow(T0(5), (t, u) => { const k = 0.55 * ease.out(u) + 0.45 * u; return { pos: cq([-70, 22, 120], [15, 2.4, 21], k), look: cq([260, 50, 0], [-4, 1, 0], k) }; })
     // S7 dry dock floods
     .follow(T0(7), (t, u) => { const k = ease.cruise(u), x = lerp(BX0 + 2, BX1 - 22, k); return { pos: [x, lerp(4.6, 4, k), BZ], look: [x + 40, lerp(-4, 0.5, k), BZ + 2 * k] }; })
     // S8 pontoon at sea, low along its side
@@ -502,7 +503,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S11 drift in the wind
     .follow(T0(11), (t, u) => { const k = ease.cruise(u), x = lerp(-150, -40, k); return { pos: [x, lerp(3.5, 5, k), -48], look: [x + 90, 0, 10] }; })
     // S12-S13 x-ray: anchors and cables
-    .follow(T0(12), (t, u) => { const k = ease.inOut(clamp((t - T0(12)) / (T1(13) - T0(12)))); return { pos: [lerp(-22, 140, k), lerp(-4, -16, k), lerp(54, 150, k)], look: [lerp(-8, 60, k), lerp(-6, -38, k), 0] }; })
+    .follow(T0(12), (t, u) => { const k = clamp((t - T0(12)) / (T1(13) - T0(12))), x = lerp(-170, 150, k); return { pos: [x, lerp(-6, -24, k), lerp(60, 100, k)], look: [x + 30, lerp(-10, -36, k), 0] }; })
     // S14-S15 low between the pontoons and the waves; road lifts; sailboat under the high-rise
     .follow(T0(14), (t, u) => { const k = ease.cruise(u), x = lerp(180, 560, k); return { pos: [x, lerp(2.5, 5, k), lerp(36, 40, k)], look: [x + 80 + 40 * k, lerp(5, 14, k), lerp(0, 5, k)] }; })
     // S16 Gus under the road edge

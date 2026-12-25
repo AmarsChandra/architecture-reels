@@ -1,0 +1,28 @@
+{
+ "building": "Hong Kong–Zhuhai–Macau Bridge",
+ "city": "Pearl River Delta (Lingdingyang waters of the Pearl River Estuary)",
+ "architect": "HZMB Authority; design incl. Arup, CCCC Highway Consultants, COWI (tunnel)",
+ "year": 2018,
+ "facts": [
+  {"claim": "Total length about 55 km, a bridge-tunnel system of cable-stayed bridges, an undersea tunnel and artificial islands", "value": 55, "source": "https://www.weforum.org/stories/2018/10/china-is-opening-the-world-s-longest-sea-bridge/"},
+  {"claim": "Opened to traffic on 24 October 2018", "value": 2018, "source": "https://www.arup.com/news-and-events/hong-kong-zhuhai-macau-bridge-opens"},
+  {"claim": "Problem: close to Hong Kong International Airport, airspace height limits rule out a bridge with tall towers, so a subsea tunnel was built", "source": "https://www.chinadaily.com.cn/a/201810/23/WS5bceca56a310eff3032840c0_5.html"},
+  {"claim": "Problem: busy shipping in the Pearl River Estuary; the 6.7 km undersea section crosses the Lingding West Channel and Tonggu Channel and keeps room for large ships (planned channel for 300,000-ton vessels)", "source": "https://news.cgtn.com/news/3d3d674e7a67444d30457a6333566d54/index.html"},
+  {"claim": "Undersea tunnel is 6.7 km long between two artificial islands of about 100,000 m2 each", "value": 6.7, "source": "https://www.engineering.org.cn/en/10.1016/j.eng.2018.11.002"},
+  {"claim": "Immersed tunnel made of 33 tunnel elements plus a closure joint", "value": 33, "source": "https://www.engineering.org.cn/en/article/23691/detail"},
+  {"claim": "Typical element 180 m long, 37.95 m wide, 11.4 m high, mass 7.6 x 10^4 t (76,000 t)", "value": 180, "source": "https://www.engineering.org.cn/en/article/23691/detail"},
+  {"claim": "Element mass about 76,000 tonnes (7.6 x 10^4 t)", "value": 76000, "source": "https://www.engineering.org.cn/en/article/23691/detail"},
+  {"claim": "Elements precast in a factory on Guishan Island about 12 km from the immersion site, floated out and sunk one by one into a dredged seabed trench, placed on a gravel bed and backfilled; trench up to 45 m below sea level", "source": "https://regional.chinadaily.com.cn/zhuhai/en/2017-03/15/c_282504.htm"},
+  {"claim": "Trench dredged and elements placed on a gravel bed then backfilled", "source": "https://tunneltalk.com/China-Oct2018-Hong-Kong-Zhuhai-Macao-sea-link-highway.php"},
+  {"claim": "Joints sealed with GINA rubber gaskets (34 gaskets supplied by Trelleborg); a GINA gasket is compressed and seals when water is pumped out between the temporary bulkheads, with an omega seal as backup", "source": "https://www.trelleborg.com/media/products-and-solutions-news/a-safe-crossing"},
+  {"claim": "Immersed tube method: dewatering the space between bulkheads lets external water pressure compress the gasket", "source": "https://en.wikipedia.org/wiki/Immersed_tube"},
+  {"claim": "Islands formed with 120 giant steel cylinders, 22 m diameter, up to 513 t, driven up to 33 m by an eight-vibratory-hammer group", "value": 120, "source": "https://www.engineering.org.cn/en/10.1016/j.eng.2021.07.028"},
+  {"claim": "Steel cylinder diameter 22 m", "value": 22, "source": "https://www.engineering.org.cn/en/10.1016/j.eng.2021.07.028"},
+  {"claim": "Cylinder weight about 500 t (rounded from up to 513 t)", "value": 500, "derived": true, "source": "derived from 513 t, https://www.engineering.org.cn/en/10.1016/j.eng.2021.07.028"},
+  {"claim": "Both artificial islands formed in about seven months (sources give 207 or 215 days), roughly two years faster than traditional methods", "value": 7, "derived": true, "source": "https://www.chinadaily.com.cn/hkedition/2018-10/23/content_37118767.htm"},
+  {"claim": "Designed to withstand a magnitude-8 earthquake and force/category 16 typhoon winds", "value": 16, "source": "https://www.chinadaily.com.cn/a/201810/23/WS5bceca56a310eff3032840c0_5.html"},
+  {"claim": "Magnitude 8 earthquake design", "value": 8, "source": "https://www.chinadaily.com.cn/a/201810/23/WS5bceca56a310eff3032840c0_5.html"},
+  {"claim": "Designed for a 120-year service life (durability against chloride/carbonation corrosion)", "value": 120, "source": "https://trid.trb.org/View/1344323"},
+  {"claim": "Low water-blocking: bridge piers keep the estuary's water obstruction rate under 10 percent", "source": "https://news.cgtn.com/news/3d3d674e7a67444d30457a6333566d54/index.html"}
+ ]
+}

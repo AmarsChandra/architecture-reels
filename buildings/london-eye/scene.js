@@ -226,7 +226,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gus = kit.pigeon(scene, 1.5); gus.visible = false;
   const where = kit.bubble(scene, 'Where\u2019s 13?', [0, 0, 0], 2.6); where.visible = false;
   const next = kit.bubble(scene, 'Next?', [0, 0, 0], 2.2); next.visible = false;
-  const hey = kit.bubble(scene, 'Move it!', [0, 0, 0], 3.2); hey.visible = false;
+  const hey = kit.bubble(scene, 'Move it!', [0, 0, 0], 5); hey.visible = false;
   const warnRiver = kit.label(scene, '!', [0, 0, 0], 7, { color: '#ff4a2e', stroke: '#ffffff' }); warnRiver.visible = false;
 
   // ---------------- HUD labels (screen-fixed, always above or below the caption band) ----------------
@@ -432,7 +432,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (inLift) {
       const deg = Math.round(liftK(t) * 90); angLbl.userData.set(`${deg}\u00b0`);
       placeHud(angLbl, cam, 0, 0.74, 0.11, prog(t, T0(13), 0.4, ease.back));
-      const txt = t < liftT.a + 1.6 ? '1999' : t < liftT.b65 ? '2\u00b0 PER HOUR' : t < liftT.p1 ? 'WAIT 1 WEEK' : 'UPRIGHT!';
+      const txt = t < liftT.a + 1.6 ? '1999' : t < liftT.b65 ? '2\u00b0 PER HOUR' : t < liftT.p1 ? 'WAIT 1 WEEK' : t < liftT.up ? 'FINAL LIFT' : 'UPRIGHT!';
       stepLbl.userData.set(txt); placeHud(stepLbl, cam, 0, 0.4, 0.075, 1);
     } else { angLbl.visible = false; stepLbl.visible = false; }
     [where, next, hey, warnRiver].forEach(b => bandGuard(cam, b));

@@ -1,0 +1,26 @@
+{
+ "building": "Biosphere 2",
+ "city": "Oracle, Arizona",
+ "architect": "Space Biosphere Ventures (design: Phil Hawes, Margaret Augustine; space frame and glazing: Pearce Structures / Peter Pearce)",
+ "year": 1991,
+ "facts": [
+  {"claim": "Sealed facility covers 3.14 acres with about 7.2 million cubic feet under glass; highest point 91 ft", "source": "https://biosphere2.org/about/about-biosphere-2"},
+  {"claim": "About 6,500 glass panes (windows) in the sealed envelope", "source": "https://biosphere2.org/about/about-biosphere-2 ; Arizona Daily Star fact sheet https://biosphere2.org/sites/default/files/2021-08/B21216_Press_03_AZStar02lo.pdf", "value": 6500},
+  {"claim": "Above-ground structure: steel space frame with glass panes; frames and glazing designed and fabricated by Pearce Structures; panels vacuum-tested and sealed with silicone", "source": "https://telepolis.de/features/The-Biosphere-2-experiment-3445905.html ; https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/biosphere-project"},
+  {"claim": "A welded stainless steel liner of about 500 tons seals the facility from the earth below (3 mm, alloy 6XN, welded continuous, sealed to the glazing)", "source": "https://biosphere2.org/about/about-biosphere-2 ; https://ecotechnics.edu/?p=260", "value": 500},
+  {"claim": "Air expands by day and contracts at night; without variable-volume 'lungs' pressure changes could break the glass or seals", "source": "https://patents.google.com/patent/US5377458 ; https://www.designboom.com/architecture/biosphere-2-humans-earth/"},
+  {"claim": "Two lungs (variable volume structures) connected by underground tunnels; each a flexible impermeable membrane with a movable stiffened aluminum pan that floats on the internal air, its weight giving slight positive pressure", "source": "https://patents.google.com/patent/US5377458"},
+  {"claim": "Each lung pan: 16-ton aluminum disk with about 4 tons of synthetic rubber membrane", "source": "https://www.gregstanleyandassociates.com/successstories/Biosphere2/Bio2-2020-10-24_AIAA_final.pdf ; https://daniel-litt.squarespace.com/blog/tag/biosphere", "value": 16},
+  {"claim": "Leak rate less than 10 percent of the atmosphere per year (SF6 tracer about 8%/yr); tightness allowed the slow oxygen decline to be detected", "source": "https://ecotechnics.edu/?p=260 ; Dempster, Adv. Space Res. 1994 (https://saemobilus.sae.org/papers/biosphere-2-system-dynamics-observations-initial-two-year-closure-trial-932290)", "value": 10},
+  {"claim": "Biomes: rainforest, ocean with coral reef and a wave generator, mangrove marsh, savanna, fog desert, intensive agriculture, human habitat", "source": "https://biosphere2.org/research/biosphere-2-systems ; https://archive.bio.ed.ac.uk/jdeacon/biosphere/mesocos.htm"},
+  {"claim": "Mission 1: eight crew sealed inside from September 26, 1991 to September 26, 1993 (two years)", "source": "https://www.ebsco.com/research-starters/history/crew-biosphere-2-exits-after-two-years ; https://www.earthmagazine.org/article/benchmarks-september-26-1991-crew-sealed-inside-biosphere-2/", "values": [8, 2, 1991, 1993]},
+  {"claim": "Oxygen fell from about 20.9% to 14.5% by January 1993", "source": "https://www.designboom.com/architecture/biosphere-2-humans-earth/ ; Severinghaus et al., Eos 75(3):33-37 (1994)"},
+  {"claim": "Rounded: 20.9% spoken as 'twenty one percent'", "value": 21, "derived": true, "source": "rounded from 20.9%"},
+  {"claim": "Rounded: 14.5% spoken as 'about fourteen' (sources also give 'about 14 percent')", "value": 14, "derived": true, "source": "rounded from 14.5%; Eos 1994 summary in https://scienceblog.com/?p=582119"},
+  {"claim": "Cause: microbial respiration of organic-rich soils consumed O2 and made CO2; CO2 reacted with exposed concrete (calcium hydroxide -> calcium carbonate), trapping the oxygen", "source": "Severinghaus, Broecker et al., Eos 1994; https://watchers.news/epicenter/biosphere-2-oxygen-depletion-concrete-carbonation/"},
+  {"claim": "Oxygen injected starting January 1993", "source": "https://www.futura-sciences.com/en/in-1991-eight-people-locked-themselves-inside-biosphere-2-for-two-years-their-oxygen-fell-from-20-9-to-14-5-and-the-culprit-was-the-concrete_901645/"},
+  {"claim": "University of Arizona took over management July 2007 and full ownership July 1, 2011; used for Earth systems, climate and water research", "source": "https://news.arizona.edu/news/biosphere-2-have-permanent-home-ua ; https://news.arizona.edu/news/every-day-earth-day-biosphere-2", "values": [2007, 2011]},
+  {"claim": "Construction 1987-1991; located near Oracle, Arizona", "source": "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/biosphere-project"},
+  {"claim": "Name: Biosphere 2 (Earth being Biosphere 1)", "value": 2, "source": "https://biosphere2.org/about/about-biosphere-2"}
+ ]
+}

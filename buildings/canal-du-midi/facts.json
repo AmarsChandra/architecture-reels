@@ -1,0 +1,106 @@
+{
+ "building": "Canal du Midi",
+ "city": "southern France (Toulouse to the Étang de Thau)",
+ "architect": "Pierre-Paul Riquet",
+ "year": 1681,
+ "facts": [
+  {
+   "claim": "Purpose: link the Atlantic (via the Garonne) to the Mediterranean so cargo avoids the costly, pirate-prone sea route around Spain through the Strait of Gibraltar",
+   "source": "https://en.wikipedia.org/wiki/Canal_du_Midi"
+  },
+  {
+   "claim": "Royal authorisation by edict in October 1666 (the 1660s); construction began 1667",
+   "value": 1666,
+   "source": "https://en.wikipedia.org/wiki/Canal_du_Midi"
+  },
+  {
+   "claim": "Spoken as 'the sixteen sixties' (the decade of the 1666 edict)",
+   "value": 1660,
+   "derived": true,
+   "source": "derived from the 1666 edict date"
+  },
+  {
+   "claim": "The canal rises from Toulouse to a summit pound at the Seuil de Naurouze, the watershed between Atlantic and Mediterranean basins, at 189.43 m above sea level",
+   "value": 189.43,
+   "source": "https://en.wikipedia.org/wiki/Seuil_de_Naurouze"
+  },
+  {
+   "claim": "Summit spoken as about 190 m above the sea (Wikipedia gives ~190 m)",
+   "value": 190,
+   "derived": true,
+   "source": "rounded from 189.43 m (https://en.wikipedia.org/wiki/Seuil_de_Naurouze)"
+  },
+  {
+   "claim": "Water supply: the Rigole de la Montagne collects streams of the Montagne Noire (intake at Alzau, 645 m) and the Rigole de la Plaine (38.12 km) carries water to the summit at Naurouze, from where it feeds both slopes",
+   "source": "https://en.wikipedia.org/wiki/Rigole_de_la_plaine"
+  },
+  {
+   "claim": "Bassin de Saint-Ferréol: earth dam on the Laudot stream in the Montagne Noire, begun 1667; crest length 780 m, maximum height 32 m, base thickness over 140 m",
+   "value": 32,
+   "source": "https://en.wikipedia.org/wiki/Bassin_de_Saint-Ferr%C3%A9ol"
+  },
+  {
+   "claim": "Saint-Ferréol was the largest reservoir in the western world at the time (canal-du-midi.com, via search summary); capacity today 6.3 million m3",
+   "source": "https://www.canal-du-midi.com/en/explore/along-the-waters/montagne-noire-water-supply/st-ferreol-lake"
+  },
+  {
+   "claim": "First straight-walled locks near Toulouse deformed under earth pressure; Riquet switched to oval (elliptical) chambers, first at Castanet, whose curved walls resist the pressure of the surrounding ground like an arch",
+   "source": "https://en.wikipedia.org/wiki/Locks_on_the_Canal_du_Midi"
+  },
+  {
+   "claim": "Main canal Toulouse to Étang de Thau: 240 km (240.1 km), 63 locks (91 chambers counting multi-chamber flights); other sources give 65 by a different count",
+   "value": 240,
+   "source": "https://canal-du-midi.com/en/history-and-heritage/technological-achievement/locks"
+  },
+  {
+   "claim": "63 locks on the main canal (canal-du-midi.com, official site, via search summary)",
+   "value": 63,
+   "source": "https://canal-du-midi.com/en/frequently-asked-questions"
+  },
+  {
+   "claim": "Fonseranes (Fonserannes) staircase at Béziers: 8 lock chambers / 9 basins (nine gates), climbing 21.5 m over about 300 m; oval chambers",
+   "value": 21.5,
+   "source": "https://en.wikipedia.org/wiki/Fonseranes_Locks"
+  },
+  {
+   "claim": "Fonseranes count: 8 locks",
+   "value": 8,
+   "source": "https://en.wikipedia.org/wiki/Fonseranes_Locks"
+  },
+  {
+   "claim": "Fonseranes count: 9 gates (eight lock chambers and nine gates)",
+   "value": 9,
+   "source": "https://en.wikipedia.org/wiki/Fonseranes_Locks"
+  },
+  {
+   "claim": "Fonseranes drop spoken as 'over twenty meters' (21.5 m)",
+   "value": 20,
+   "derived": true,
+   "source": "rounded down from 21.5 m"
+  },
+  {
+   "claim": "Malpas Tunnel, dug in 1679 under the Ensérune hill, about 165 m long (sources range 160-173 m); described as Europe's first navigable canal tunnel",
+   "value": 1679,
+   "source": "https://en.wikipedia.org/wiki/Malpas_Tunnel"
+  },
+  {
+   "claim": "Aqueducts carry the canal over rivers; the Répudre aqueduct (1676) is the first on the canal; Vauban later added more (Cesse, Orbiel); the Orb aqueduct at Béziers came in 1858",
+   "value": 1676,
+   "source": "https://en.wikipedia.org/wiki/Aqueducts_on_the_Canal_du_Midi"
+  },
+  {
+   "claim": "Canal opened in May 1681 (15 or 20 May depending on source)",
+   "value": 1681,
+   "source": "https://en.wikipedia.org/wiki/Canal_du_Midi"
+  },
+  {
+   "claim": "Inscribed on the UNESCO World Heritage List in 1996 (site 770)",
+   "value": 1996,
+   "source": "https://whc.unesco.org/en/list/770/"
+  },
+  {
+   "claim": "Engineer Pierre-Paul Riquet designed and directed the project",
+   "source": "https://en.wikipedia.org/wiki/Pierre-Paul_Riquet"
+  }
+ ]
+}

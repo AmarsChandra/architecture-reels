@@ -1,0 +1,94 @@
+{
+ "slug": "biosphere-2",
+ "title": "How Biosphere 2 was designed",
+ "sentences": [
+  {
+   "text": "You must seal eight people in glass in the Arizona desert for two years, breathing only air their plants make.",
+   "visual": "desert, cacti, cars on road, eight people walk toward the site, camera skims cacti"
+  },
+  {
+   "text": "So you start simple, with one giant greenhouse.",
+   "visual": "plain glass greenhouse assembles pane by pane"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "blazing sun pops up over the greenhouse"
+  },
+  {
+   "text": "The sun heats the sealed air, it expands, and the glass wants to burst.",
+   "visual": "panes bulge outward, red pressure arrows push out, HOT label"
+  },
+  {
+   "text": "At night it cools, and the whole thing wants to cave in.",
+   "visual": "night sky, panes bow inward, blue arrows point in"
+  },
+  {
+   "text": "Here's the twist: you give the building lungs.",
+   "visual": "two white domes pop up beside the site, tunnels connect"
+  },
+  {
+   "text": "Inside each dome, a rubber membrane holds up a sixteen ton aluminum disc.",
+   "visual": "cutaway dome: membrane and floating disc, label 16 t"
+  },
+  {
+   "text": "Air swells, the disc rises; air shrinks, it sinks, and the glass feels nothing.",
+   "visual": "air particles stream through tunnel, disc rides up and down, day-night cycles"
+  },
+  {
+   "text": "Trouble is, air sneaks out through every tiny gap.",
+   "visual": "white puffs escape from joints of the greenhouse"
+  },
+  {
+   "text": "So you seal six thousand five hundred glass panes into a steel space frame.",
+   "visual": "real stepped glass pyramids and vaults assemble pane by pane"
+  },
+  {
+   "text": "But air can still leak down through the dirt.",
+   "visual": "cutaway soil block, puffs leak down through the soil"
+  },
+  {
+   "text": "Easy fix: weld five hundred tons of stainless steel into a tray under the soil.",
+   "visual": "welding sparks, steel liner welds together under soil, puffs blocked"
+  },
+  {
+   "text": "Now it leaks under ten percent a year.",
+   "visual": "orbit whole complex, label under 10% a year"
+  },
+  {
+   "text": "Now the fun part: a rainforest, a desert, a farm, and an ocean with a wave machine.",
+   "visual": "fly through glass: trees grow, cacti, crop rows, ocean with waves"
+  },
+  {
+   "text": "Gus the pigeon sneaks in to surf, just as the doors seal for two years.",
+   "visual": "Gus on a surfboard riding waves, bubble"
+  },
+  {
+   "text": "In September nineteen ninety one, eight people walk in, and the airlock closes.",
+   "visual": "crew walks into airlock, door slides shut, label 1991"
+  },
+  {
+   "text": "But the oxygen slowly drops, from twenty one percent to about fourteen.",
+   "visual": "O2 counter ticks down over the habitat"
+  },
+  {
+   "text": "The culprit is chemistry: soil microbes make carbon dioxide, and bare concrete soaks it up.",
+   "visual": "CO2 molecules drift from soil into concrete wall, wall turns chalky"
+  },
+  {
+   "text": "So oxygen is pumped in, and the crew walks out in nineteen ninety three.",
+   "visual": "tanker pipes oxygen in, crew walks out, label 1993"
+  },
+  {
+   "text": "For the grand finale, the University of Arizona now runs it as a climate research lab.",
+   "visual": "scientists, sensor masts blinking, rain sprinklers"
+  },
+  {
+   "text": "And that, my friend, is how you design Biosphere 2 in Oracle, Arizona.",
+   "visual": "golden hour hero shot, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus lands on rainforest pyramid top"
+  }
+ ]
+}
