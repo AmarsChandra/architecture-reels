@@ -133,8 +133,9 @@ export function wavePatch(parent, size, cells, level, waves, colorFn) {
     for (let i = 0; i < p.count; i++) {
       const lx = base[i * 3], lz = base[i * 3 + 2], x = lx + ox, z = lz + oz;
       const e = Math.max(Math.abs(lx), Math.abs(lz)), fade = sstep((half - e) / 70);
-      p.array[i * 3 + 1] = level(x, z, t) + waves(x, z, t) * fade;
-      colorFn(x, z, c); cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b;
+      const w = waves(x, z, t) * fade;
+      p.array[i * 3 + 1] = level(x, z, t) + w;
+      colorFn(x, z, c); c.offsetHSL(0, 0, w * 0.11); cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b;
     }
     p.needsUpdate = true; geo.attributes.color.needsUpdate = true;
   };

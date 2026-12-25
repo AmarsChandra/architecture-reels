@@ -88,7 +88,7 @@ export function heliostat(kit, parent, [x, y, z], size = 4.2) {
   const motor = kit.box(yaw, [0.7, 0.6, 0.9], 0x2d6fb0, [0.75, 0.1, 0]);
   const pitch = new THREE.Group(); pitch.position.y = 1.1; yaw.add(pitch);
   const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, size + 0.6, 8), kit.mat(0x5a5f64)); axle.rotation.z = Math.PI / 2; pitch.add(axle);
-  const frame = kit.box(pitch, [size + 0.3, size + 0.3, 0.22], 0x50565c, [0, 0, -0.18], { center: true });
+  const frame = kit.box(pitch, [size + 0.3, size + 0.3, 0.22], 0x8d949b, [0, 0, -0.18], { center: true });
   const glassMat = kit.mat(0xcfe6f7, { unique: true, roughness: 0.08, metalness: 0.6, emissive: 0xbfe2ff, emissiveIntensity: 0.25 });
   const glass = kit.box(pitch, [size, size, 0.08], 0, [0, 0, 0], { center: true, material: glassMat });
   const snow = kit.box(pitch, [size, size * 0.5, 0.35], 0xffffff, [0, -size * 0.25, 0.2], { center: true }); snow.visible = false;

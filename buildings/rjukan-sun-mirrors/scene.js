@@ -148,7 +148,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl2013 = L('2013', [MIR.x + 30, MIR.y + 40, MIR.z + 30], 9);
   const lbl450 = L('450 m', [SQ.x + 52, 110, SQ.z - 20], 16);
   const lbl17 = L('17 m² EACH', [SLOTS[1], MIR.y + 13.5, MIR.z + 1], 2.6);
-  const lblHelio = L('HELIOSTAT', [SLOTS[1], MIR.y + 12.5, MIR.z], 2.0);
+  const lblHelio = L('HELIOSTAT', [SLOTS[1], MIR.y + 10.4, MIR.z], 1.5);
   const lblPower = L('SOLAR + WIND', [42, MIR.y + 11, MIR.z - 2], 2.6);
   const lblWind = L('WIND MODE', [SLOTS[1], MIR.y + 14, MIR.z], 3.2);
   const lblNight = L('NIGHT MODE', [SLOTS[1], MIR.y + 14, MIR.z], 3.2);
@@ -355,28 +355,30 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera));
   const m1 = mirrors[1].center();
   const cab1Pos = p => CA.clone().lerp(CB, p).add(V3(2.6, 0, 0));
-  dir.add({ t0: 0, from: { pos: [-150, 6, -12], look: [-90, 18, -36] }, to: { pos: [-50, 7, -12], look: [10, 34, -56] }, ease: ease.linear, push: 0, drift: 0 })
+  dir.add({ t0: 0, from: { pos: [-185, 4.5, -14], look: [-140, 12, -34] }, to: { pos: [-45, 6, -13], look: [10, 30, -56] }, ease: ease.linear, push: 0, drift: 0 })
     .add({ t0: T0(1), from: { pos: [330, 120, 150], look: [-30, 80, -100] }, to: { pos: [250, 95, 95], look: [-60, 90, -120] }, drift: 0.12 })
-    .add({ t0: T0(2), from: { pos: [300, 60, 115], look: [165, 55, -80] }, to: { pos: [270, 85, 85], look: [160, 75, -100] }, drift: 0.2 });
+    ;
+  const liftC = () => lifters.reduce((a, l) => a.add(l.g.position), V3(0, 0, 0)).multiplyScalar(1 / lifters.length);
+  dir.follow(T0(2), (t, u) => { const c = liftC(); return { pos: [c.x + 75 - 25 * u, c.y + 22, c.z + 95 - 20 * u], look: [c.x - 5, c.y + 4, c.z - 8] }; });
   dir.follow(T0(4), (t, u) => { const k = prog(t, T0(4) - 0.2, D(4) + 0.4, ease.linear), c = cab1Pos(lerp(0.02, 0.97, k)); return { pos: [c.x + 16 - 4 * u, c.y + 20 - 4 * u, c.z - 8 + 2 * u], look: [c.x - 2, c.y - 10, c.z + 14] }; });
   dir.follow(T0(5), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(CX + 22, -168, k), lerp(CB.y + 2, 14, k), lerp(zTop + 18, -30, k)], look: [lerp(CX, CX + 16, k), lerp(CB.y - 10, 2, k), lerp(zTop, -54, k)] }; });
   dir.follow(T0(7), (t, u) => { const tb = at(/bounce/i, T0(8), T0(8) + 2) - 0.3, k = ease.inOut(clamp((t - tb) / (T1(8) - tb))), w = (t - T0(7)) * 0.22;
-    const pA = V3(MIR.x + 24 - 22 * w, MIR.y + 12 - 3 * w, MIR.z + 30 - 6 * w), pB = V3(40, 105, -20);
+    const sw = ease.out(clamp((t - T0(7)) / 1.3)), pA = V3(lerp(MIR.x + 90, MIR.x + 24, sw) - 22 * w, lerp(MIR.y + 45, MIR.y + 12, sw) - 3 * w, lerp(MIR.z + 110, MIR.z + 30, sw) - 6 * w), pB = V3(40, 105, -20);
     const p = pA.lerp(pB, k), l = idea.position.clone().lerp(SQ, k);
     return { pos: p.toArray(), look: l.toArray() }; });
   dir.follow(T0(9), (t, u) => { const h = helis[0].group.position, l = h.clone().lerp(V3(MIR.x, MIR.y + 4, MIR.z), clamp((u - 0.45) * 1.4)); return { pos: [h.x + 26 - 6 * u, h.y + 7, h.z + 30 - 6 * u], look: [l.x, l.y - 4, l.z] }; });
   dir.add({ t0: T0(10), from: { pos: [300, 110, -10], look: [10, 100, -80] }, to: { pos: [SLOTS[1] + 9, MIR.y + 8, MIR.z + 13], look: [m1.x, m1.y + 1, m1.z] }, ease: ease.inOut, push: 0, drift: 0.15 })
-    .add({ t0: T0(12), orbit: { center: [m1.x, m1.y - 1, m1.z], radius: 15, radius2: 9.5, height: 2, height2: 5, a0: -0.7, a1: 0.9, lookY: 0.5 }, push: 0 })
+    .add({ t0: T0(12), orbit: { center: [m1.x, m1.y - 1, m1.z], radius: 13, radius2: 9, height: 6, height2: 3, a0: 0.5, a1: 2.0, lookY: 0.5 }, push: 0 })
     .add({ t0: T0(14), from: { pos: [64, MIR.y + 7, MIR.z + 22], look: [44, MIR.y + 2, MIR.z - 3] }, to: { pos: [34, MIR.y + 4.5, MIR.z + 12], look: [44, MIR.y + 3, MIR.z - 5] }, push: 0, drift: 0.2 })
     .add({ t0: T0(15), from: { pos: [-10, MIR.y + 8, MIR.z + 24], look: [SLOTS[1], MIR.y + 5, MIR.z] }, to: { pos: [44, MIR.y + 9, MIR.z + 20], look: [SLOTS[1], MIR.y + 5, MIR.z] }, push: 0.15, drift: 0.1 })
     .add({ t0: T0(17), from: { pos: [MIR.x - 2, MIR.y + 52, MIR.z - 18], look: [MIR.x - 4, MIR.y, MIR.z + 30] }, to: { pos: [8, 60, -45], look: [0, 0, 6] }, ease: ease.inOut, push: 0, drift: 0.1 })
     .add({ t0: T0(18), orbit: { center: [SQ.x, 0, SQ.z], radius: 36, radius2: 22, height: 12, height2: 6, a0: 0.7, a1: -0.5, lookY: 2.5 }, push: 0 });
   dir.follow(T0(19), (t, u) => { const g = gus.position, a = 0.9 - 1.6 * u, r = lerp(14, 8, u); return { pos: [g.x + Math.sin(a) * r, Math.max(3.5, g.y + 5 - 1.5 * u), g.z + Math.cos(a) * r], look: [g.x, g.y + 1.2, g.z] }; });
   dir.follow(T0(20), (t, u) => {
-    if (t < T0(21)) { const k = clamp((t - T0(20)) / D(20)); return { pos: [lerp(120, 85, k), lerp(250, 238, k), lerp(-70, -100, k)], look: [MIR.x, MIR.y + 18, MIR.z] }; }
+    if (t < T0(21)) { const k = clamp((t - T0(20)) / D(20)); return { pos: [lerp(150, 70, k), lerp(258, 232, k), lerp(-40, -112, k)], look: [MIR.x, MIR.y + 18, MIR.z] }; }
     return { pos: [85, 238, -100], look: [MIR.x, MIR.y + 18, MIR.z] };
   });
-  dir.follow(T0(21), (t, u) => { const g = gus.position, a = -0.6 + 0.9 * u; return { pos: [g.x + Math.sin(a) * lerp(7, 13, u), g.y + lerp(2.5, 9, u), g.z + Math.cos(a) * lerp(7, 13, u)], look: [g.x, g.y + 1.6 + u, g.z] }; });
+  dir.follow(T0(21), (t, u) => { const g = gus.position, a = -0.9 + 1.8 * u; return { pos: [g.x + Math.sin(a) * lerp(6, 13, u), g.y + lerp(2.5, 10, u), g.z + Math.cos(a) * lerp(7, 13, u)], look: [g.x, g.y + 1.6 + u, g.z] }; });
   dir.follow(T0(11), (t, u) => { const g = glow.position; return { pos: [g.x * 0.6 + 10 - 30 * u, 105 - 12 * u, 120 - 20 * u], look: [g.x * 0.8, 0, g.z - 15] }; });
   dir.post.push(bandGuard(camera, ovl, 0.2));
 
