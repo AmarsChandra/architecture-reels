@@ -8,7 +8,7 @@ export const D = x => AD * Math.sqrt(Math.max(0, 1 - (x / AW) ** 2));          /
 export const Hc = x => AH * Math.sqrt(Math.max(0, 1 - (x / (AW + 2)) ** 2));   // ceiling height at the front
 const colOf = x => X0 + (Math.floor((x - X0) / CW) + 0.5) * CW;                 // column centre for an x
 const bandH = (xc, k) => Hc(xc) * (1 - 0.6 * ((k + 0.5) / 4) ** 2);
-export const ROCK = [0xd9a066, 0xcf9459, 0xe0ac74, 0xc98c55];
+export const ROCK = [0xe2b07a, 0xc98a52, 0xd89c62, 0xb97a47, 0xe8c08c];
 export const SHALE = 0x8f8676;
 
 // ceiling height (absolute y) above the alcove floor point (x, z); TOP when outside the alcove
@@ -40,6 +40,13 @@ export function buildRock(kit, scene, rand) {
         add(g, [CW, TOP - y0, zf - zb], col(), [xc, y0, (zf + zb) / 2]);
       }
     } else add(g, [CW, TOP - F, dep], col(), [xc, F, (fz + BACK) / 2]);
+    // desert-varnish streaks + bedding lines on the face (detail for the eye and for motion)
+    const zf = fz + 0.06;
+    for (const y of [7 + rand() * 2, 14 + rand() * 2, 21 + rand() * 2]) kit.box(g, [CW + 0.02, 0.35, 0.2], 0x8a5a36, [xc, y, zf]);
+    if (rand() < 0.75) { const h = 5 + rand() * 14; kit.box(g, [0.5 + rand() * 0.8, h, 0.2], rand() < 0.5 ? 0x5e4030 : 0x7a5238, [xc + (rand() - 0.5) * 1.6, F - 3 - h, zf]); }
+    const top0 = Math.abs(xc) < AW && d > 1 ? F + bandH(xc, 0) : F;
+    if (rand() < 0.8) { const h = Math.min(TOP - top0 - 0.5, 4 + rand() * 12); if (h > 1) kit.box(g, [0.5 + rand() * 0.9, h, 0.2], 0x5e4030, [xc + (rand() - 0.5) * 1.6, TOP - h, Math.abs(xc) < AW && d > 1 ? fz + 2.66 : zf]); }
+    for (const y of [TOP - 4 - rand() * 2]) kit.box(g, [CW + 0.02, 0.3, 0.2], 0x8a5a36, [xc, y, Math.abs(xc) < AW && d > 1 ? fz + 2.66 : zf]);
   }
   // big side masses + shale stripe
   for (const [x0, x1, g] of [[-420, X0, rockL], [X1, 420, rockR]]) {
@@ -47,6 +54,8 @@ export function buildRock(kit, scene, rand) {
     add(g, [x1 - x0, 3, -BACK + 0.3], SHALE, [(x0 + x1) / 2, F - 3, (BACK + 0.3) / 2]);
     add(g, [x1 - x0, TOP - F, -BACK], ROCK[0], [(x0 + x1) / 2, F, BACK / 2]);
     for (let x = x0 + 9; x < x1 - 6; x += 17) add(g, [8 + rand() * 6, 10 + rand() * 40, 1.4], col(), [x, rand() * 8, 0.4]);  // face relief
+    for (let x = x0 + 2; x < x1 - 2; x += 2.5 + rand() * 4) { const h = 6 + rand() * 22; kit.box(g, [0.6 + rand() * 1.2, h, 0.3], rand() < 0.5 ? 0x5e4030 : 0x7a5238, [x, rand() < 0.5 ? TOP - h : F - 3 - h, 1.5]); }
+    for (const y of [8, 15, 22, 40, 52]) kit.box(g, [x1 - x0, 0.4, 0.3], 0x8a5a36, [(x0 + x1) / 2, y + rand(), 1.45]);
   }
   return { rockL, rockR, meshes, faceZ: x => faceZ.get(Math.round(colOf(x) * 10)) ?? 0 };
 }

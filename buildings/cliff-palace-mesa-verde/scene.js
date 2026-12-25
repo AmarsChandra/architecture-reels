@@ -26,22 +26,42 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(scene, [900, 25, 300], 0xd9a066, [0, 30, 325]);
   kit.plane(scene, [900, 300], 0xb9a777, [0, 55.05, 325]);
   // pinyon-juniper on the mesa tops and the canyon floor (keep the hook flight path clear)
-  const hookA = [-130, -128], hookB = [-24, -74];
+  const hookA = [-178, -154], hookB = [-26, -76];
   const segDist = (x, z) => { const [ax, az] = hookA, [bx, bz] = hookB, vx = bx - ax, vz = bz - az; const k = clamp(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)); return Math.hypot(x - ax - k * vx, z - az - k * vz); };
   const treesL = new THREE.Group(), treesR = new THREE.Group(); scene.add(treesL, treesR);
   for (let n = 0; n < 420; n++) {
     const x = -300 + r() * 600, z = -260 + r() * 252;
-    if (Math.hypot(x, z + 61) < 26 || segDist(x, z) < 4.5 || (x > 48 && x < 125 && z > -48)) continue;
+    if (Math.hypot(x, z + 61) < 26 || segDist(x, z) < 4.5 || Math.hypot(x + 176, z + 153) < 12 || (x > 48 && x < 125 && z > -48)) continue;
     kit.tree(x < 0 ? treesL : treesR, [x, TOP, z], 1.1 + r() * 1.1);
   }
-  for (let n = 0; n < 260; n++) {                                                           // dense scrub right beside the hook flight path
-    const k = r(), side = (r() < 0.5 ? -1 : 1) * (5 + r() * 16), ux = hookB[0] - hookA[0], uz = hookB[1] - hookA[1], L = Math.hypot(ux, uz);
+  for (let n = 0; n < 380; n++) {                                                           // dense scrub right beside the hook flight path
+    const k = r(), side = (r() < 0.5 ? -1 : 1) * (3.2 + r() * 12), ux = hookB[0] - hookA[0], uz = hookB[1] - hookA[1], L = Math.hypot(ux, uz);
     const x = hookA[0] + ux * (k * 1.15 - 0.05) - uz / L * side, z = hookA[1] + uz * (k * 1.15 - 0.05) + ux / L * side;
-    if (Math.hypot(x, z + 61) < 26) continue;
+    if (Math.hypot(x, z + 61) < 26 || segDist(x, z) < 3 || Math.hypot(x + 176, z + 153) < 12 || Math.hypot(x + 150, z + 139) < 5) continue;
     if (r() < 0.7) kit.tree(treesL, [x, TOP, z], 0.7 + r() * 0.9); else kit.box(treesL, [1 + r() * 2, 0.6 + r(), 1 + r() * 2], 0xc7a070, [x, TOP, z]);
   }
   for (let n = 0; n < 90; n++) { const x = -300 + r() * 600, z = 20 + r() * 150; if (Math.abs(z - 120) < 10) continue; kit.tree(scene, [x, 0, z], 1.5 + r() * 1.5); }
   for (let n = 0; n < 60; n++) kit.tree(scene, [-300 + r() * 600, 55, 180 + r() * 120], 1.3 + r());
+  // bedding stripes + varnish on the x = 0 cut face (visible only in the cutaway shots)
+  const secG = new THREE.Group(); rock.rockL.add(secG);
+  for (let y = 1.5; y < TOP - 0.5; y += 2.2 + r() * 1.6) {
+    const inVoid = y > F && y < F + 22;
+    const zEnd = inVoid ? -D(0) - 0.2 : 2.5;
+    if (y > F - 3 && y < F) continue;
+    kit.box(secG, [0.08, 0.3 + r() * 0.3, -90 - 0 + zEnd + 90], r() < 0.5 ? 0x9a6440 : 0xf0c896, [0.04, y, (-90 + zEnd) / 2]);
+  }
+  for (let n = 0; n < 40; n++) { const z = -88 + r() * 84, y = r() < 0.5 ? 2 + r() * 22 : F + 23 + r() * 6; if (z > -D(0) && y > F) continue; kit.box(secG, [0.1, 1 + r() * 3, 0.5 + r() * 1.5], 0x6b4a35, [0.05, y, z]); }
+  // instanced scrub + rocks on the mesa tops and the canyon floor
+  const shrubGeo = new THREE.IcosahedronGeometry(0.8, 0), shrubMat = kit.mat(0x5f8a45), stoneMat = kit.mat(0x9c7a58);
+  const shrubs = [new THREE.InstancedMesh(shrubGeo, shrubMat, 2600), new THREE.InstancedMesh(shrubGeo, shrubMat, 2600), new THREE.InstancedMesh(shrubGeo, stoneMat, 1500)];
+  const cnt = [0, 0, 0], M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), SV = new THREE.Vector3();
+  const putShrub = (i, x, y, z, s) => { if (cnt[i] >= shrubs[i].count) return; Q.setFromEuler(new THREE.Euler(0, r() * 6, 0)); SV.set(s, s * (0.6 + r() * 0.5), s); M4.compose(V3(x, y + 0.2 * s, z), Q, SV); shrubs[i].setMatrixAt(cnt[i]++, M4); };
+  for (let n = 0; n < 9000; n++) {
+    const onMesa = r() < 0.62, x = -320 + r() * 640, z = onMesa ? -4 - r() * 290 : 6 + r() * 165, s = 0.5 + r() * 1.3;
+    if (onMesa && (Math.hypot(x, z + 61) < 24 || segDist(x, z) < 2.2 || (x > 48 && x < 125 && z > -48))) continue;
+    if (r() < 0.2) putShrub(2, x, onMesa ? TOP : 0, z, s * 0.7); else putShrub(x < 0 ? 0 : 1, x, onMesa ? TOP : 0, z, s);
+  }
+  shrubs.forEach((m, i) => { m.count = cnt[i]; m.castShadow = false; m.receiveShadow = true; scene.add(m); });
   // corn fields on the mesa top above the trail
   const fields = new THREE.Group(); scene.add(fields);
   for (let x = 52; x < 122; x += 2.2) for (let z = -46; z < -8; z += 2.6) { const m = kit.box(fields, [0.5, 1.2 + r() * 0.5, 0.5], 0x7fae4a, [x + r() * 0.4, TOP, z]); m.castShadow = false; }
@@ -113,8 +133,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const w = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * s, 0.12 * s, 0.04, 8), waterMat); w.position.y = 0.7 * s; g.add(w); g.userData.water = w; return g; };
   const seepJars = [-1.6, 2.8, 4.2].map((dx, n) => jar(scene, [dx, F + 0.15, seepZ + 2.4 + n * 0.5], 1.2));
   const seepLine = kit.rod(scene, [0.6, F + 0.35, -46], [0.6, F + 0.35, seepZ], 0.3, 0, { material: kit.mat(0x5aa7e0, { unique: true, emissive: 0x2d79c4, emissiveIntensity: 0.8 }) });
-  const seepDrops = [...Array(26)].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 6), kit.mat(0x63b3ea, { emissive: 0x2d79c4, emissiveIntensity: 0.6 })); scene.add(m); m.visible = false; return m; });
-  const rain = [...Array(60)].map(() => { const m = kit.rod(scene, [0, 0, 0], [0, -2.2, 0], 0.08, 0x9cc8ea); m.visible = false; return m; });
+  const seepDrops = [...Array(48)].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 6), kit.mat(0x63b3ea, { emissive: 0x2d79c4, emissiveIntensity: 0.6 })); scene.add(m); m.visible = false; return m; });
+  const rain = [...Array(110)].map(() => { const m = kit.rod(scene, [0, 0, 0], [0, -2.2, 0], 0.08, 0x9cc8ea); m.visible = false; return m; });
 
   // villagers walking on the plaza
   const villagers = [...Array(26)].map((_, n) => ({ p: kit.person(scene, [0, 0, 0]), x0: -40 + ((n * 29) % 80), z: n % 3 === 0 ? -1.2 : (n % 3 === 1 ? -7.6 : -0.6), v: (n % 2 ? 1 : -1) * (0.9 + (n % 4) * 0.25) }));
@@ -215,7 +235,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const nightTex = nightSky(), dayFog = new THREE.Color(), saved = { bg: null, hemi: 1.5, sun: 2.6, hemiC: new THREE.Color(), on: false };
   const setNight = n => {
     if (n && !saved.on) { saved.bg = scene.background; saved.hemi = hemi.intensity; saved.sun = sun.intensity; saved.hemiC.copy(hemi.color); dayFog.copy(scene.fog.color); saved.on = true; }
-    if (n) { scene.background = nightTex; hemi.intensity = 0.55; hemi.color.set(0x8fa6ff); sun.intensity = 0.35; scene.fog.color.set(0x1d2d55); }
+    if (n) { scene.background = nightTex; hemi.intensity = 0.85; hemi.color.set(0x8fa6ff); sun.intensity = 0.35; scene.fog.color.set(0x1d2d55); }
     else if (saved.on) { scene.background = saved.bg; hemi.intensity = saved.hemi; hemi.color.copy(saved.hemiC); sun.intensity = saved.sun; scene.fog.color.copy(dayFog); saved.on = false; }
   };
   const bez = (a, c, b, k) => a.clone().multiplyScalar((1 - k) ** 2).add(c.clone().multiplyScalar(2 * k * (1 - k))).add(b.clone().multiplyScalar(k * k));
@@ -240,7 +260,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // cutaway: hide everything at x > 0 for the section shots
     const cut = cutOn(t);
-    rock.rockR.visible = mesaR.visible = treesR.visible = fields.visible = holds.visible = !cut;
+    rock.rockR.visible = mesaR.visible = treesR.visible = fields.visible = holds.visible = shrubs[1].visible = !cut;
 
     // hook: water carriers on the mesa top
     carriers.forEach(({ p, n }) => {
@@ -286,8 +306,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     snow.forEach((s, n) => {
       const squall = inS(t, 3) && t >= tWinterWord, gusSnow = inS(t, 16);
       s.visible = squall || gusSnow; if (!s.visible) return;
-      const c = squall ? V3(0, TOP, -55) : V3(gp.x, F, gp.z + 8);
-      const ox = loop(n * 7.3 + t * (squall ? 26 : 3), -30, 30), oy = loop(n * 3.1 - t * (squall ? 5 : 2.2), 0, 14), oz = ((n * 13) % 24) - 12;
+      const c = squall ? V3(0, TOP, -44) : V3(gp.x, F, gp.z + 8);
+      const ox = loop(n * 7.3 + t * (squall ? 26 : 3), -30, 30), oy = loop(n * 3.1 - t * (squall ? 5 : 2.2), 0, 14), oz = ((n * 13) % 16) - 8;
       s.position.set(c.x + ox, c.y + oy, c.z + oz * (squall ? 1 : 0.6));
     });
 
@@ -315,10 +335,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S9-S11 water: shaken empty jar, rain, drops through sandstone to shale, seep fills jars
     const sp = inS(t, 10, 11);
-    rain.forEach((m, n) => { m.visible = sp && t < T0(11) + 2.2; if (!m.visible) return; const u = loop(n * 0.137 + t * 1.6, 0, 1); m.position.set(1, TOP + 30 - u * 30, -62 + (n * 17 % 44)); });
+    rain.forEach((m, n) => { m.visible = sp && t < T0(11) + 2.2; if (!m.visible) return; const u = loop(n * 0.137 + t * 1.6, 0, 1); m.position.set(1 + (n % 3) * 0.5, TOP + 30 - u * 30, -66 + (n * 17 % 52)); });
     seepDrops.forEach((m, n) => {
-      const t0 = T0(11) + 0.2 + n * 0.17; m.visible = sp && t >= t0; if (!m.visible) return;
-      const u = clamp((t - t0) / 3.2), z0 = -60 + (n * 11 % 34);
+      const t0 = T0(11) + 0.1 + n * 0.09; m.visible = sp && t >= t0; if (!m.visible) return;
+      const u = clamp((t - t0) / 2.6), z0 = -62 + (n * 11 % 36);
       if (u < 0.55) m.position.set(1, lerp(TOP - 0.5, F + 0.6, u / 0.55), z0);
       else if (u < 0.9) m.position.set(1, F + 0.6, lerp(z0, seepZ + 0.2, (u - 0.55) / 0.35));
       else m.position.set(1, lerp(F + 0.6, F + 0.2, (u - 0.9) / 0.1), seepZ + 0.6 + (u - 0.9) * 10);
@@ -394,25 +414,25 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = new Director(camera);
   const g = gp, tt = towerTop;
-  dir.add({ t0: 0, from: { pos: [-128, TOP + 3.4, -126], look: [-108, TOP + 1.6, -118] }, to: { pos: [-40, TOP + 4.2, -82], look: [-14, TOP + 1.2, -66] }, ease: ease.linear, push: 0, drift: 0.12 })                 // S0 hook: low over the mesa
-    .add({ t0: T0(1), orbit: { center: [0, TOP, -61], radius: 52, radius2: 36, height: 22, height2: 12, a0: 0.75, a1: -0.25, lookY: 1 }, push: 0 })                                                                    // S1 mesa village
-    .add({ t0: T0(2), from: { pos: [24, TOP + 7, -36], look: [0, TOP + 1.5, -60] }, to: { pos: [9, TOP + 3.2, -45], look: [-3, TOP + 1.8, -60] }, push: 0.05, drift: 0.3 })                                       // S2-S3 heat, then snow
-    .add({ t0: T0(4), from: { pos: [0, TOP + 24, -52], look: [0, TOP, 6] }, to: { pos: [26, 42, 86], look: [0, 41, -10] }, ease: ease.inOut, push: 0, drift: 0.12 })                                               // S4-S5 dive off the edge
-    .add({ t0: T0(6), from: { pos: [64, 47, 2], look: [0, 44, -6] }, to: { pos: [50, 45, -3], look: [0, 43, -7] }, push: 0.02, drift: 0.1 })                                                                        // S6 section, summer
-    .add({ t0: T0(7), from: { pos: [58, 38, 14], look: [0, 41, -7] }, to: { pos: [46, 41, 1], look: [0, 40, -9] }, push: 0.02, drift: 0.1 })                                                                       // S7 section, winter
-    .add({ t0: T0(8), from: { pos: [-28, F + 10, 24], look: [-8, F + 3, -12] }, to: { pos: [12, F + 8, 19], look: [2, F + 3, -14] }, drift: 0.2 })                                                                // S8 night glow
-    .add({ t0: T0(9), from: { pos: [5, F + 5.5, -8], look: [12, F - 7, 20] }, to: { pos: [7, F + 4.2, -5.5], look: [13, F - 8, 20] }, push: 0.04, drift: 0.25 })                                                       // S9 dry canyon
-    .add({ t0: T0(10), from: { pos: [52, 47, -14], look: [0, 44, -28] }, to: { pos: [34, 40, -16], look: [0, 38, -26] }, push: 0.03, drift: 0.12 })                                                                // S10-S11 seep x-ray
-    .add({ t0: T0(12), from: { pos: [-40.0, F + 2.0, 1.9], look: [WK.x + 0.6, F + 0.8, WK.z + 0.2] }, to: { pos: [-41.8, F + 1.5, -0.4], look: [WK.x + 0.5, F + 0.9, WK.z - 0.1] }, drift: 0.35 })                              // S12-S13 pecking
-    .add({ t0: T0(14), from: { pos: [-52, 44, 66], look: [-6, 38, -10] }, to: { pos: [30, 41, 56], look: [4, 37, -10] }, push: 0.06 })                                                                              // S14 stacking
-    .add({ t0: T0(15), from: { pos: [-32, F + 13, 15], look: [-20, F, -5] }, to: { pos: [14, F + 9, 11], look: [12, F, -6] }, drift: 0.15 })                                                                         // S15 kivas
-    .add({ t0: T0(16), from: { pos: [g.x + 6, g.y + 0.6, g.z + 9], look: [g.x, g.y - 1.1, g.z] }, to: { pos: [g.x + 2.6, g.y + 0.2, g.z + 5.2], look: [g.x, g.y - 1.0, g.z] }, push: 0.03, drift: 0.3 })           // S16 Gus gag
-    .add({ t0: T0(17), from: { pos: [76, 55, 24], look: [58, 49, 0] }, to: { pos: [64, 37, 18], look: [53, 36, 0] }, drift: 0.12 })                                                                                // S17 trail
-    .add({ t0: T0(18), from: { pos: [64, 52, 105], look: [0, 40, -10] }, to: { pos: [-36, 46, 96], look: [0, 39, -10] }, push: 0.08 })                                                                              // S18 living village
-    .add({ t0: T0(19), from: { pos: [-95, 32, 150], look: [0, 44, -10] }, to: { pos: [-26, 44, 58], look: [0, 41, -10] }, ease: ease.inOut, push: 0.05, drift: 0.2 })                                                // S19 golden hero
-    .add({ t0: T0(20), from: { pos: [tt.x + 12, tt.y + 5, tt.z + 16], look: [tt.x, tt.y - 1.5, tt.z] }, to: { pos: [tt.x + 4, tt.y + 2.2, tt.z + 7], look: [tt.x, tt.y - 1.2, tt.z] }, push: 0.02, drift: 0.35 }); // S20 Gus on the tower
+  dir.add({ t0: 0, from: { pos: [-176, TOP + 2.4, -153], look: [-150, TOP + 1.3, -139] }, to: { pos: [-36, TOP + 2.8, -81], look: [-10, TOP + 1.0, -66] }, ease: ease.linear, push: 0, drift: 0.5 })             // S0 hook: low over the mesa
+    .add({ t0: T0(1), orbit: { center: [0, TOP, -61], radius: 44, radius2: 26, height: 20, height2: 8, a0: 1.4, a1: -0.9, lookY: 1 }, push: 0 })                                                                      // S1-S2 mesa village
+    .add({ t0: T0(3), from: { pos: [-22, TOP + 2.0, -46], look: [-15, TOP + 1.6, -53] }, to: { pos: [15, TOP + 2.4, -45], look: [22, TOP + 1.6, -53] }, ease: ease.linear, push: 0, drift: 0.2 })                 // S3 track past the doors: heat, then snow
+    .add({ t0: T0(4), from: { pos: [-6, TOP + 18, -44], look: [0, TOP - 2, 10] }, to: { pos: [30, 40, 70], look: [0, 41, -10] }, ease: ease.inOut, push: 0, drift: 0.4 })                                         // S4-S5 dive off the edge
+    .add({ t0: T0(6), from: { pos: [56, 52, 16], look: [0, 44, -6] }, to: { pos: [36, 42, -12], look: [0, 42, -8] }, push: 0.05, drift: 0.35 })                                                                    // S6 section, summer
+    .add({ t0: T0(7), from: { pos: [40, 34, 22], look: [0, 41, -7] }, to: { pos: [48, 46, -4], look: [0, 40, -9] }, push: 0.05, drift: 0.35 })                                                                      // S7 section, winter
+    .add({ t0: T0(8), from: { pos: [-38, F + 8, 22], look: [-16, F + 3, -12] }, to: { pos: [24, F + 6, 12], look: [8, F + 3, -14] }, drift: 0.7 })                                                                  // S8 night glow
+    .add({ t0: T0(9), from: { pos: [0, F + 6, -10], look: [12, F - 7, 20] }, to: { pos: [10, F + 3.4, -3], look: [15, F - 8, 20] }, push: 0.06, drift: 0.7 })                                                        // S9-S10 dry canyon
+    .add({ t0: T0(11), from: { pos: [40, 56, 4], look: [0, 52, -40] }, to: { pos: [22, 35, -16], look: [0, 33, -27] }, push: 0.05, drift: 0.6 })                                                                    // S11 seep x-ray
+    .add({ t0: T0(12), from: { pos: [-12, F + 3.6, 3], look: [-28, F + 1.5, -6] }, to: { pos: [-42.4, F + 1.4, -0.6], look: [WK.x + 0.5, F + 0.9, WK.z - 0.1] }, ease: ease.out, drift: 0.9 })                       // S12-S13 fly in to the stone shaper
+    .add({ t0: T0(14), from: { pos: [-46, 40, 44], look: [-10, 37, -10] }, to: { pos: [28, 38, 36], look: [6, 36, -10] }, push: 0.08, drift: 0.3 })                                                                // S14 stacking
+    .add({ t0: T0(15), from: { pos: [-32, F + 13, 15], look: [-20, F, -5] }, to: { pos: [14, F + 9, 11], look: [12, F, -6] }, drift: 0.3 })                                                                          // S15 kivas
+    .add({ t0: T0(16), from: { pos: [g.x + 7, g.y + 0.8, g.z + 9], look: [g.x, g.y - 1.1, g.z] }, to: { pos: [g.x + 2.4, g.y + 0.2, g.z + 5.0], look: [g.x, g.y - 1.0, g.z] }, push: 0.03, drift: 1.0 })            // S16 Gus gag
+    .add({ t0: T0(17), from: { pos: [76, 62, 20], look: [58, 52, 0] }, to: { pos: [62, 33, 13], look: [52, 34, 0] }, drift: 0.6 })                                                                                 // S17 trail
+    .add({ t0: T0(18), from: { pos: [56, 46, 62], look: [6, 39, -10] }, to: { pos: [-30, 42, 56], look: [-6, 38, -10] }, push: 0.1, drift: 0.3 })                                                                   // S18 living village
+    .add({ t0: T0(19), from: { pos: [-95, 32, 150], look: [0, 44, -10] }, to: { pos: [-26, 44, 50], look: [0, 41, -10] }, ease: ease.inOut, push: 0.05, drift: 0.35 })                                               // S19 golden hero
+    .add({ t0: T0(20), from: { pos: [tt.x + 12, tt.y + 5, tt.z + 16], look: [tt.x, tt.y - 1.5, tt.z] }, to: { pos: [tt.x + 3.5, tt.y + 2.2, tt.z + 7], look: [tt.x, tt.y - 1.2, tt.z] }, push: 0.02, drift: 0.9 }); // S20 Gus on the tower
 
-  dir.punch([at(/^hundred/), T0(2), T0(4), at(/^brim/i), at(/^radiator/i), T0(10), at(/^150/), at(/^23/), T0(17), T0(19) + 0.6].filter(x => x != null).map(t => ({ t, amount: 6 })));
+  dir.punch([at(/^hundred/), T0(2), T0(3), T0(4), at(/^brim/i), at(/^radiator/i), T0(10), at(/^150/), at(/^23/), T0(17), T0(19) + 0.6].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));

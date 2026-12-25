@@ -58,13 +58,27 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- the site chunk (lifts out of the lagoon to show the layers) ----------------
   const LIFT = 16, CW = 42, CD = 32, FZ = 4;            // chunk size; pile field centre z
   const site = new THREE.Group(); scene.add(site);
-  const xr = new THREE.MeshStandardMaterial({ color: 0x8a6e50, roughness: 0.95, transparent: true, opacity: 1 });
+  const xr = new THREE.MeshStandardMaterial({ color: 0x6f5034, roughness: 0.95, transparent: true, opacity: 1 });
   const carMat = new THREE.MeshStandardMaterial({ color: 0xcfa054, roughness: 0.9, emissive: 0xffb02e, emissiveIntensity: 0 });
   const deepMat = kit.mat(0x7d7a72);
   const layer = (y0, y1, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(CW, y1 - y0, CD), m); b.position.y = (y0 + y1) / 2; b.receiveShadow = true; site.add(b); return b; };
   const mudLayer = layer(-9, 0.25, xr);
   const caranto = layer(-12, -9, carMat);
   layer(-16, -12, deepMat);
+  let mudTop;
+  // sediment texture: pebbles / shells on the cut faces and lumps on the mud top
+  { const r = rng(64), it = [];
+    const band = y => y > -9 ? [0x5a4128, 0x8c6c48, 0x4a3522, 0xa08060] : y > -12 ? [0xa87a36, 0xe0b868, 0x8f6a2e] : [0x5f5c56, 0x9a968c];
+    for (let k = 0; k < 650; k++) {
+      const y = -15.6 + r() * 15.6, cols = band(y), c = cols[Math.floor(r() * cols.length)], sz = 0.18 + r() * 0.32;
+      const f = r(); let x, z;
+      if (f < 0.55) { x = (r() - 0.5) * CW; z = CD / 2 + 0.05; } else { x = (f < 0.78 ? 1 : -1) * (CW / 2 + 0.05); z = (r() - 0.5) * CD; }
+      it.push({ s: [sz, sz * 0.6, sz], p: [x, y, z], c, ry: r() * 3 });
+    }
+    site.add(mergeItems(it, { cast: false }));
+    const top = [];
+    for (let k = 0; k < 70; k++) { const sz = 0.8 + r() * 2.2; top.push({ s: [sz, 0.06, sz * (0.6 + r())], p: [(r() - 0.5) * (CW - 3), 0.3, (r() - 0.5) * (CD - 3)], c: [0x6e5538, 0x9a7f5c, 0x7d6446][k % 3], ry: r() * 3 }); }
+    mudTop = mergeItems(top, { cast: false }); site.add(mudTop); }
   const skinMat = new THREE.MeshStandardMaterial({ color: 0x8a7357, roughness: 0.95 });
   const skin = new THREE.Mesh(new THREE.BoxGeometry(CW, 0.1, CD), skinMat); skin.position.y = 0.27; skin.receiveShadow = true; site.add(skin);
 
@@ -124,19 +138,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // water layer over the field (S8+), O2 bubbles, minerals
   const wlGeo = new THREE.BoxGeometry(CW, 1.5, CD); wlGeo.translate(0, 0.75, 0);
-  const wlMat = new THREE.MeshStandardMaterial({ color: 0x5fa8cf, roughness: 0.3, transparent: true, opacity: 0.5, depthWrite: false });
+  const wlMat = new THREE.MeshStandardMaterial({ color: 0x5fa8cf, roughness: 0.3, transparent: true, opacity: 0.35, depthWrite: false });
   const wl = new THREE.Mesh(wlGeo, wlMat); wl.position.y = 0.3; site.add(wl); wl.visible = false;
   const o2 = [];
   const o2Mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2, emissive: 0xbfe6ff, emissiveIntensity: 0.4, transparent: true, opacity: 0.9 });
-  for (let k = 0; k < 26; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 8), o2Mat); site.add(m); m.userData = { x: -12 + rS() * 24, z: FZ - 9 + rS() * 18, ph: rS(), h: 5 + rS() * 6 }; o2.push(m); }
+  for (let k = 0; k < 60; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), o2Mat); site.add(m); m.userData = { x: -18 + rS() * 36, z: FZ - 14 + rS() * 24, ph: rS(), h: 4 + rS() * 9 }; o2.push(m); }
   const minerals = [];
   const minMat = new THREE.MeshStandardMaterial({ color: 0xf4f7ff, emissive: 0xffffff, emissiveIntensity: 0.6 });
-  for (let k = 0; k < 40; k++) { const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.22), minMat); site.add(m); m.userData = { x: -6 + rS() * 12, z: FZ - 6 + rS() * 12, ph: rS() }; minerals.push(m); }
+  for (let k = 0; k < 110; k++) { const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.3), minMat); site.add(m); m.userData = { x: -6 + rS() * 12, z: FZ - 6 + rS() * 12, ph: rS() }; minerals.push(m); }
 
   // platform: planks, Istrian stone, brick walls, roof (S12-S13)
   const planks = [];
-  for (let k = 0; k < 12; k++) planks.push({ m: kit.box(site, [12.6, 0.16, 0.95], 0x7a5432, [0, 0.27, FZ - 5.5 + k]), axis: 'x', k });
-  for (let k = 0; k < 12; k++) planks.push({ m: kit.box(site, [0.95, 0.16, 12.6], 0x8a6038, [-5.5 + k, 0.43, FZ]), axis: 'z', k });
+  for (let k = 0; k < 12; k++) planks.push({ m: kit.box(site, [12.6, 0.16, 0.95], 0xa8743f, [0, 0.27, FZ - 5.5 + k]), axis: 'x', k });
+  for (let k = 0; k < 12; k++) planks.push({ m: kit.box(site, [0.95, 0.16, 12.6], 0xb98a4f, [-5.5 + k, 0.43, FZ]), axis: 'z', k });
   planks.forEach(p => { p.home = p.m.position.clone(); p.m.visible = false; });
   const stones = [];
   for (let c = 0; c < 3; c++) for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
@@ -253,7 +267,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gus = kit.pigeon(scene, 1.0); gus.visible = false;
   const gusBub = kit.bubble(scene, 'Sing for me!', [0, 0, 0], 1.5); gusBub.visible = false;
   const gonBub = kit.bubble(scene, 'Ten euros.', [0, 0, 0], 1.5); gonBub.visible = false;
-  const nextBub = kit.bubble(scene, 'Next?', [0, 0, 0], 2.2); nextBub.visible = false;
+  const nextBub = kit.bubble(scene, 'Next?', [0, 0, 0], 3.2); nextBub.visible = false;
 
   // ---------------- labels ----------------
   const L = (txt, h, opt) => { const s = kit.label(scene, txt, [0, 0, 0], h, opt); s.visible = false; return s; };
@@ -266,7 +280,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl12k = L('≈ 12,000 PILES', 9);
   const lbl1m = L('≈ 1,000,000 PILES', 9);
   const title = L('VENICE', 14);
-  const sub = L('the city on wooden piles', 5);
+  const sub = L('the city on wooden piles', 6);
 
   // ---------------- helpers ----------------
   const pop = (o, t, t0, dur = 0.45) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));
@@ -289,7 +303,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     setGolden(prog(t, T0(19) - 0.3, 1.6));
 
     // reeds sway, lagoon boats
-    reeds.forEach(r => { r.m.rotation.z = Math.sin(t * 2.2 + r.ph) * 0.08; r.m.rotation.x = Math.cos(t * 1.7 + r.ph) * 0.05; });
+    reeds.forEach(r => { r.m.visible = !cityOn; r.m.rotation.z = Math.sin(t * 2.2 + r.ph) * 0.08; r.m.rotation.x = Math.cos(t * 1.7 + r.ph) * 0.05; });
     lagoonBoats.forEach((b, k) => { const x = -300 + (((b.x0 + b.v * t) % 600) + 600) % 600; b.g.position.set(k === 0 ? -64 + t * b.v * 1.4 : x, 0, b.z); b.g.rotation.y = b.v > 0 ? 0 : Math.PI; b.g.visible = !cityOn || k >= 4; b.g.position.y = Math.sin(t * 2 + k) * 0.08; });
     fishers.forEach((p, k) => (p.rotation.y = Math.sin(t * 1.3 + k) * 0.6));
     mudInner.visible = !cityOn;
@@ -298,10 +312,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const lift = t < T0(4) ? 0 : t < T0(14) ? LIFT * prog(t, T0(4) + 0.15, 1.5, ease.out) : 0;
     site.position.y = lift;
     const xray = t >= T0(4) && t < T0(14) ? prog(t, T0(4) + 1.2, 0.6) : 0;
-    xr.opacity = 1 - 0.72 * xray; xr.depthWrite = xray < 0.5;
+    xr.opacity = 1 - 0.5 * xray; xr.depthWrite = xray < 0.5;
     carMat.emissiveIntensity = (t >= T0(4) && t < T0(6)) ? 0.35 * (0.5 + 0.5 * Math.sin((t - T0(4)) * 7)) * prog(t, T0(4) + 1.8, 0.4) : 0;
     skinMat.color.set(cityOn ? PAVE : 0x8a7357);
-    skin.visible = !(t >= T0(4) && t < T0(14));        // x-ray: show the mud top through the transparent layer
+    skin.visible = !(t >= T0(4) && t < T0(14)); mudTop.visible = t < T0(4);        // x-ray: show the mud top through the transparent layer
 
     // naive house: drop (S1), sink + tilt (S3)
     naive.visible = t >= T0(1) + 0.1 && t < T0(5);
@@ -317,7 +331,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     showL(glub, t, T0(3) + 1.4, T0(4), [6, 10.5 - prog(t, T0(3), D(3)) * 3, FZ + 6]);
 
     // layer labels (S4)
-    showL(lblMud, t, T0(4) + 1.4, T0(5), [0, lift + 3.6, CD / 2 + 1]);
+    showL(lblMud, t, T0(4) + 1.4, T0(5), [-11, lift + 3.6, CD / 2 + 1]);
     showL(lblCar, t, T0(4) + 2.6, T0(5) + 1.6, [0, lift - 10.5, CD / 2 + 1]);
 
     // piles
@@ -363,7 +377,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     planks.forEach(p => { const ta = T0(12) + 0.1 + (p.axis === 'x' ? p.k * 0.08 : 1.0 + p.k * 0.08); const k = prog(t, ta, 0.45, ease.out);
       p.m.visible = t >= ta && t < T0(14) + 999; p.m.position.copy(p.home); if (p.axis === 'x') p.m.position.x -= (1 - k) * 26; else p.m.position.z -= (1 - k) * 26; });
     stones.forEach(m => { const ta = T0(12) + 2.1 + m.userData.n * 0.045; const k = prog(t, ta, 0.35, ease.in); m.visible = t >= ta; m.position.copy(m.userData.home); m.position.y += (1 - k) * 10; });
-    showL(lblStone, t, T0(13) + 0.4, T0(14), [8.5, lift + STOP + 0.3, FZ + 8.5]);
+    showL(lblStone, t, T0(13) + 0.4, T0(14), [5, lift + STOP - 2.1, FZ + 8]);
     showL(lbl9, t, T0(6) + 0.4, T0(7), [0, lift + 1.0, FZ - 8.5]);
     // walls (S13) rise; damp climbs the bad post; drops bounce off the stone
     const wk = prog(t, T0(13) + 1.0, 2.6, ease.out);
@@ -397,14 +411,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (k >= 0.98) gus.rotation.z = Math.sin(t * 6) * 0.08;
     } else if (t >= T0(19) + 1.4) {
       gusOn = true; const k = prog(t, T0(19) + 1.4, 1.6, ease.out);
-      gus.scale.setScalar(2.2);
+      gus.scale.setScalar(3);
       gus.position.set(SAL.x + lerp(40, 0, k), SAL_TOP + lerp(26, 0, k), SAL.z + lerp(-40, 0, k)); gus.rotation.y = lerp(-2.2, -1.9, k) + (k > 0.98 ? Math.sin(t * 2) * 0.2 : 0); gus.userData.flap(t, k < 0.98);
     }
     if (t < T0(19)) gus.scale.setScalar(1.0);
     gus.visible = gusOn;
     showL(gusBub, t, T0(17) + 1.1, T0(17) + 2.3, [gx + 4.8, 3.2, GBZ + 0.4]);
     showL(gonBub, t, T0(17) + 2.3, T0(18), [gx - 3.6, 3.4, GBZ + 0.4]);
-    showL(nextBub, t, T0(20) + 0.6, 1e9, [SAL.x + 1.2, SAL_TOP + 3.2, SAL.z - 0.6]);
+    showL(nextBub, t, T0(20) + 0.6, 1e9, [SAL.x + 1.5, SAL_TOP + 4.6, SAL.z - 0.8]);
 
     // finale (S18): x-ray water, piles glow, counters
     const xw = (t >= tRialto - 0.3 && t < T0(19)) ? prog(t, tRialto - 0.3, 0.5) : 0;
@@ -414,34 +428,34 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     salIsland.g.children[0].material.transparent = true;
     salIsland.g.children[0].material.opacity = t >= tDome && t < T0(19) ? 0.45 : 1;
     showL(lbl118, t, t118, tRialto - 0.2, [0, 70, -80]);
-    showL(lbl12k, t, t12, tDome, [RX, 26, GC]);
-    showL(lbl1m, t, tMil - 0.2, T0(19), [SAL.x, 64, SAL.z]);
+    showL(lbl12k, t, t12 - 0.3, tDome, [RX, 26, GC]);
+    showL(lbl1m, t, tDome + 0.35, T0(19), [SAL.x, 50, SAL.z]);
 
     // reveal (S19-S20)
-    showL(title, t, T0(19) + 0.5, T0(20) + 0.4, [SAL.x, 82, SAL.z]);
-    showL(sub, t, T0(19) + 1.0, T0(20) + 0.4, [SAL.x, 71.5, SAL.z]);
+    showL(title, t, T0(19) + 0.5, T0(20), [SAL.x, 88, SAL.z]);
+    showL(sub, t, T0(19) + 1.0, T0(20), [SAL.x, 67, SAL.z]);
   });
 
   // ---------------- camera ----------------
   const dir = new Director(camera);
   const LT = LIFT + 0.3;               // top of the lifted chunk
   dir.add({ t0: 0, from: { pos: [-82, 2.2, 84], look: [-44, 1.4, 52] }, to: { pos: [-20, 4.5, 38], look: [0, 2, 6] }, ease: ease.linear, push: 0, drift: 0.25 })
-    .add({ t0: T0(1), from: { pos: [30, 12, 44], look: [0, 4, FZ] }, to: { pos: [17, 6.5, 28], look: [0, 3.5, FZ] } })
-    .add({ t0: T0(3), from: { pos: [-26, 7, 36], look: [0, 2, FZ] }, to: { pos: [-14, 4, 25], look: [0, 1, FZ] }, drift: 0.3 })
-    .add({ t0: T0(4), from: { pos: [14, 9, 74], look: [0, 9, 0] }, to: { pos: [-10, 15, 58], look: [0, 10, 2] }, push: 0.04 })
-    .add({ t0: T0(5), from: { pos: [40, LT + 12, 50], look: [0, LT - 4, FZ] }, to: { pos: [24, LT + 7, 36], look: [0, LT - 3, FZ] } })
-    .add({ t0: T0(6), from: { pos: [0, LT + 34, FZ + 22], look: [0, LT, FZ + 1] }, to: { pos: [0, LT + 22, FZ + 12], look: [0, LT, FZ] }, drift: 0.6 })
-    .add({ t0: T0(7), from: { pos: [-6, LT + 4.5, 20], look: [-14, LT + 0.6, 10] }, to: { pos: [-9.5, LT + 3, 15.5], look: [-14, LT + 0.6, 10] }, push: 0.05, drift: 0.35 })
-    .add({ t0: T0(8), from: { pos: [34, LT + 12, 48], look: [0, LT - 2, FZ] }, to: { pos: [16, LT + 7, 32], look: [0, LT - 1, FZ] } })
-    .add({ t0: T0(10), from: { pos: [12, LT - 5, 31], look: [0, LT - 6, FZ + 2] }, to: { pos: [3, LT - 4, 24], look: [0, LT - 6, FZ + 2] }, drift: 0.3 })
-    .add({ t0: T0(11), from: { pos: [-22, LT + 3, 24], look: [0, LT + 0.5, FZ] }, to: { pos: [18, LT + 6, 26], look: [0, LT + 1, FZ] }, push: 0.05, drift: 0.2 })
-    .add({ t0: T0(13), from: { pos: [-34, LT + 9, 40], look: [-3, LT + 6, FZ] }, to: { pos: [-22, LT + 8, 31], look: [-3, LT + 6.5, FZ] } })
+    .add({ t0: T0(1), from: { pos: [36, 14, 46], look: [0, 4, FZ] }, to: { pos: [13, 5, 22], look: [0, 4, FZ] }, drift: 0.9 })
+    .add({ t0: T0(3), from: { pos: [-28, 8, 38], look: [0, 2, FZ] }, to: { pos: [-12, 3.5, 22], look: [0, 1, FZ] }, drift: 0.6 })
+    .add({ t0: T0(4), from: { pos: [34, 5, 62], look: [0, 6, 0] }, to: { pos: [-14, 15, 46], look: [0, 9, 2] }, push: 0.04, drift: 0.5 })
+    .add({ t0: T0(5), from: { pos: [44, LT + 12, 48], look: [0, LT - 4, FZ] }, to: { pos: [18, LT + 5, 34], look: [0, LT - 3, FZ] }, drift: 0.6 })
+    .add({ t0: T0(6), from: { pos: [0, LT + 36, FZ + 22], look: [0, LT, FZ + 1] }, to: { pos: [0, LT + 18, FZ + 10], look: [0, LT, FZ] }, drift: 1.1 })
+    .add({ t0: T0(7), from: { pos: [-3, LT + 5, 19], look: [-14, LT + 0.6, 10] }, to: { pos: [-10, LT + 2.5, 15], look: [-14, LT + 0.6, 10] }, push: 0.05, drift: 1.0 })
+    .add({ t0: T0(8), from: { pos: [42, LT + 16, 46], look: [0, LT - 2, FZ] }, to: { pos: [10, LT + 6, 28], look: [0, LT, FZ] }, drift: 1.1 })
+    .add({ t0: T0(10), from: { pos: [24, LT + 6, 30], look: [0, LT - 4, FZ + 2] }, to: { pos: [4, LT + 1, 21], look: [0, LT - 4, FZ + 2] }, drift: 0.8 })
+    .add({ t0: T0(11), from: { pos: [-30, LT + 2.5, 20], look: [0, LT + 0.5, FZ] }, to: { pos: [20, LT + 7, 24], look: [0, LT + 1, FZ] }, push: 0.05, drift: 0.4 })
+    .add({ t0: T0(13), from: { pos: [-30, LT + 8, 30], look: [-4, LT + 4, FZ] }, to: { pos: [-12, LT + 5, 26], look: [-4, LT + 4.5, FZ] }, drift: 0.7 })
     .add({ t0: T0(14), from: { pos: [22, 22, 46], look: [0, 6, FZ] }, to: { pos: [150, 150, 210], look: [0, 0, -70] }, push: 0, drift: 0.2 })
     .add({ t0: T0(15), from: { pos: [26, 7, 72], look: [26, 3, 30] }, to: { pos: [26, 10, -50], look: [10, 1, -118] }, push: 0, drift: 0.05 })
-    .add({ t0: T0(17), from: { pos: [gbx(T0(17)) + 7, 4.2, GBZ + 10], look: [gbx(T0(17)) + 2, 1.6, GBZ] }, to: { pos: [gbx(T1(17)) + 4, 3.2, GBZ + 7], look: [gbx(T1(17)) + 1.5, 1.8, GBZ] }, ease: ease.linear, push: 0, drift: 0.15 })
+    .add({ t0: T0(17), from: { pos: [gbx(T0(17)) + 11, 5, GBZ + 11], look: [gbx(T0(17)) + 1, 1.8, GBZ] }, to: { pos: [gbx(T1(17)) - 3, 3.6, GBZ + 11], look: [gbx(T1(17)) + 0.6, 1.9, GBZ] }, ease: ease.linear, push: 0, drift: 0.3 })
     .add({ t0: T0(18), from: { pos: [250, 175, 230], look: [0, 0, -80] }, to: { pos: [RX + 46, 26, GC + 46], look: [RX, 6, GC] }, push: 0, drift: 0.2 })
     .add({ t0: tDome, from: { pos: [SAL.x + 60, 26, SAL.z - 85], look: [SAL.x, 18, SAL.z] }, to: { pos: [SAL.x + 42, 16, SAL.z - 62], look: [SAL.x, 16, SAL.z] }, push: 0, drift: 0.3 })
-    .add({ t0: T0(19), from: { pos: [SAL.x + 170, 9, GC], look: [SAL.x, 26, SAL.z] }, to: { pos: [SAL.x + 26, SAL_TOP + 8, SAL.z - 24], look: [SAL.x, SAL_TOP + 1, SAL.z] }, push: 0, drift: 0.25 });
+    .add({ t0: T0(19), from: { pos: [SAL.x + 170, 9, GC], look: [SAL.x, 26, SAL.z] }, to: { pos: [SAL.x + 9, SAL_TOP + 4, SAL.z - 9], look: [SAL.x, SAL_TOP + 2.5, SAL.z] }, push: 0, drift: 0.25 });
   dir.punch([T0(2), wordAt(/^nine|^9/i, T0(6)), T0(8), T0(15), t118, t12, tMil, T0(19) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // labels draw on top of geometry
@@ -449,7 +463,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // framing checks for close shots
   const occ = []; city.traverse(o => o.isMesh && !o.isInstancedMesh && occ.push(o));
-  [[[gbx(T0(17)) + 7, 4.2, GBZ + 10], [gbx(T0(17)) + 4.6, 1, GBZ], 'S17a'], [[gbx(T1(17)) + 4, 3.2, GBZ + 7], [gbx(T1(17)) + 4.6, 1, GBZ], 'S17b']]
+  [[[gbx(T0(17)) + 11, 5, GBZ + 11], [gbx(T0(17)) + 4.6, 1, GBZ], 'S17a'], [[gbx(T1(17)) - 3, 3.6, GBZ + 11], [gbx(T1(17)) + 4.6, 1, GBZ], 'S17b']]
     .forEach(([a, b, nm]) => { if (!kit.isClear(occ.filter(o => !gusBoat.getObjectById(o.id)), a, b, 0.5)) console.error('blocked shot', nm); });
 
   // sound cues
@@ -457,7 +471,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   sfx.push({ t: T0(1) + 0.8, type: 'thud' }, { t: T0(3) + 1.4, type: 'pop' }, { t: T0(4) + 1.4, type: 'pop' }, { t: T0(4) + 2.6, type: 'pop' });
   [0, 0.6, 1.3, 2.1, 2.9, 3.6].forEach(d => sfx.push({ t: T0(5) + 1.0 + d, type: 'thud' }));
   sfx.push({ t: T0(6) + 0.4, type: 'pop' }, { t: T0(8), type: 'ding' }, { t: T0(9) + 0.6, type: 'pop' }, { t: T0(12) + 2.2, type: 'thud' }, { t: T0(13) + 0.4, type: 'pop' }, { t: T0(15), type: 'ding' });
-  sfx.push({ t: T0(17) + 1.1, type: 'pop' }, { t: T0(17) + 2.3, type: 'pop' }, { t: t118, type: 'pop' }, { t: t12, type: 'pop' }, { t: tMil - 0.2, type: 'pop' }, { t: T0(19) + 0.5, type: 'ding' }, { t: T0(20) + 0.6, type: 'pop' });
+  sfx.push({ t: T0(17) + 1.1, type: 'pop' }, { t: T0(17) + 2.3, type: 'pop' }, { t: t118, type: 'pop' }, { t: t12, type: 'pop' }, { t: tDome + 0.35, type: 'pop' }, { t: T0(19) + 0.5, type: 'ding' }, { t: T0(20) + 0.6, type: 'pop' });
 
   console.error(`venice: ${pl.length} piles, ${islands.length} islands, ${outer.length} outer`);
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };

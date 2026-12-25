@@ -1,0 +1,59 @@
+{
+ "building": "Millennium Dome",
+ "city": "London",
+ "architect": "Richard Rogers Partnership (structural engineer Buro Happold)",
+ "year": 1999,
+ "facts": [
+  {
+   "claim": "Built for the millennium celebrations on the Greenwich peninsula beside the Thames; designed and built between 1996 and 1999 (about 3 years)",
+   "source": "https://www.designingbuildings.co.uk/wiki/Millennium_Dome"
+  },
+  {
+   "claim": "Not a dome in the structural sense: a cable-suspended fabric membrane, a dome-shaped cable network carried on a ring of masts (a tensile structure, i.e. a tent)",
+   "source": "https://structurae.net/en/structures/the-o2-arena"
+  },
+  {
+   "claim": "12 yellow steel masts, about 100 m high (Guinness gives 95 m; most sources 100 m)",
+   "source": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/millennium-dome"
+  },
+  {
+   "claim": "Over 70 km of high-strength steel cable in the net (sources give 72 km to 75 km)",
+   "source": "https://www.designingbuildings.co.uk/wiki/Millennium_Dome"
+  },
+  {
+   "claim": "Diameter 365 m (outer); internal about 320 m; peak about 50-52 m",
+   "source": "https://guinnessworldrecords.com/world-records/81229-largest-dome-structure"
+  },
+  {
+   "claim": "365 m diameter = one metre per day of the year; 12 masts = 12 months (or clock hours); 52 m peak = weeks of the year (secondary sources; symbolic reading)",
+   "source": "https://londonist.com/london/history/a-brief-history-of-the-o2-millennium-dome"
+  },
+  {
+   "claim": "Temporary anchors held the masts while the net was built: radial cables laid out at ground level, connected into a web, then lifted at the nodes to the mast tops; fabric fitted afterwards",
+   "source": "https://www.istructe.org/journal/volumes/volume-77-(published-in-1999)/issue-7/on-top-of-the-millennium-dome/"
+  },
+  {
+   "claim": "Once the net was assembled and checked, each of the 72 pairs of radial cables was tensioned",
+   "source": "https://www.designingbuildings.co.uk/wiki/Millennium_Dome"
+  },
+  {
+   "claim": "Roof covering is PTFE-coated glass-fibre fabric, translucent and light-diffusing; about 80,000 m2 of fabric",
+   "source": "https://guinnessworldrecords.com/world-records/81229-largest-dome-structure"
+  },
+  {
+   "claim": "Cladding specified in 2 layers to give some insulation and reduce the risk of condensation",
+   "source": "https://www.designingbuildings.co.uk/wiki/Millennium_Dome"
+  },
+  {
+   "claim": "Commonly repeated claim (attributed to Buro Happold / ICE) that the roof weighs less than the air it encloses; treat as an engineers' rule-of-thumb claim, spoken with a hedge",
+   "source": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/millennium-dome"
+  },
+  {
+   "claim": "The roof is carried only by the cable net hanging from the masts, leaving a vast open floor without a forest of internal columns",
+   "source": "https://structurae.net/en/structures/the-o2-arena"
+  }
+ ],
+ "unverified_left_out": [
+  "Height constrained by the London City Airport flight path: no source found (only a 1998 Hansard answer about rare-weather alternative routes and an insurance reimbursement)."
+ ]
+}

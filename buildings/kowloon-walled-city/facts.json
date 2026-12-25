@@ -1,0 +1,57 @@
+{
+ "building": "Kowloon Walled City",
+ "city": "Hong Kong",
+ "architect": "none (unplanned, built piecemeal by residents and small builders)",
+ "year": 1993,
+ "facts": [
+  {
+   "claim": "Site area about 2.6 ha (6.4 acres); some sources give about 2.7 ha",
+   "source": "https://en.wikipedia.org/wiki/Kowloon_Walled_City ; https://www.thecollector.com/kowloon-walled-city-lawlessness-and-claustrophobia/"
+  },
+  {
+   "claim": "A 1987 government survey counted about 33,000 residents (other estimates run to 50,000, on looser ground)",
+   "source": "https://boingboing.net/?p=1116076 ; https://www.tomorrow.city/kowloon-walled-city-and-population-density/"
+  },
+  {
+   "claim": "About 300 interconnected buildings (some sources say about 350), mostly 10 to 14 storeys",
+   "source": "https://history.howstuffworks.com/world-history/kowloon-walled-city.htm ; https://www.core77.com/posts/39697/"
+  },
+  {
+   "claim": "Built without architects or engineers; buildings were stacked on top of and squeezed between existing ones within the original footprint",
+   "source": "https://www.core77.com/posts/39697/ ; https://e-space.mmu.ac.uk/637132/1/KOWLOON_WALLED_CITY_A_SOCIAL_URBAN_ANALY.pdf"
+  },
+  {
+   "claim": "Height restricted to about 13-14 storeys because of the flight path into nearby Kai Tak Airport",
+   "source": "https://en.wikipedia.org/wiki/Kowloon_Walled_City ; https://history.howstuffworks.com/world-history/kowloon-walled-city.htm"
+  },
+  {
+   "claim": "Sunlight rarely reached the narrow alleys, which were dark day and night; some passages were lit by fluorescent lights",
+   "source": "https://en.wikipedia.org/wiki/Kowloon_Walled_City ; https://www.nationalgeographic.com/history/article/kowloon-walled-city-history"
+  },
+  {
+   "claim": "Water: a handful of municipal standpipes (about eight) plus wells drilled by residents, pumped up to rooftop tanks, with pipes running down along walls and ceilings",
+   "source": "https://en.wikipedia.org/wiki/Kowloon_Walled_City ; https://cityofdarkness.co.uk/?p=454"
+  },
+  {
+   "claim": "Interconnected rooftops served as playground, laundry space, relaxation area and observation deck for aircraft approaching Kai Tak; roofs were covered in TV antennas and water tanks",
+   "source": "https://www.nationalgeographic.com/history/article/kowloon-walled-city-history"
+  },
+  {
+   "claim": "Upper-level stairs and passages connected adjacent buildings so extensively that you could cross the city without touching the ground",
+   "source": "https://www.core77.com/posts/39697/ ; https://en.wikipedia.org/wiki/Kowloon_Walled_City"
+  },
+  {
+   "claim": "The original wall was torn down during the Japanese occupation (1942-45) and its stone used to extend Kai Tak Airport",
+   "source": "https://en.wikipedia.org/wiki/Kowloon_Walled_City ; https://www.historyhit.com/locations/kowloon-walled-city/"
+  },
+  {
+   "claim": "Demolished in the early 1990s: demolition began in March 1993 and finished in 1994; Kowloon Walled City Park opened on the site in 1995",
+   "source": "https://en.wikipedia.org/wiki/Kowloon_Walled_City_Park ; https://amp.scmp.com/news/hong-kong/community/article/2138495/rats-were-something-else-25-years-hong-kongs-kowloon-walled"
+  },
+  {
+   "claim": "Derived comparison: 2.6 ha / 0.714 ha per football pitch (105 x 68 m) = about 3.6, i.e. smaller than 4 football pitches",
+   "source": "derived from the 2.6 ha site area and the standard 105 x 68 m pitch",
+   "derived": true
+  }
+ ]
+}
