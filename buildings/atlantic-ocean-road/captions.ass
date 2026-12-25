@@ -1,0 +1,112 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You need a
+Dialogue: 0,0:00:00.36,0:00:01.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Road linking fishing
+Dialogue: 0,0:00:01.34,0:00:02.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Villages across a
+Dialogue: 0,0:00:02.32,0:00:03.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Scatter of tiny
+Dialogue: 0,0:00:03.14,0:00:03.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Islands
+Dialogue: 0,0:00:03.98,0:00:04.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On one of
+Dialogue: 0,0:00:04.40,0:00:05.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Europe's stormiest
+Dialogue: 0,0:00:05.26,0:00:06.01,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Coasts
+Dialogue: 0,0:00:06.04,0:00:06.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:06.40,0:00:07.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:07.08,0:00:07.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With one long
+Dialogue: 0,0:00:07.78,0:00:08.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge straight across
+Dialogue: 0,0:00:08.74,0:00:09.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole thing
+Dialogue: 0,0:00:09.78,0:00:10.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.54,0:00:11.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That's over 8
+Dialogue: 0,0:00:11.16,0:00:12.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Kilometers of bridge
+Dialogue: 0,0:00:12.16,0:00:13.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Standing in the
+Dialogue: 0,0:00:13.02,0:00:13.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Open Atlantic
+Dialogue: 0,0:00:13.90,0:00:14.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you use
+Dialogue: 0,0:00:14.36,0:00:15.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The islands as
+Dialogue: 0,0:00:15.08,0:00:16.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stepping stones
+Dialogue: 0,0:00:16.22,0:00:16.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And hop from
+Dialogue: 0,0:00:16.84,0:00:17.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rock to rock
+Dialogue: 0,0:00:17.84,0:00:18.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the islands
+Dialogue: 0,0:00:18.84,0:00:19.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You pile up
+Dialogue: 0,0:00:19.40,0:00:20.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rock to carry
+Dialogue: 0,0:00:20.04,0:00:20.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The road
+Dialogue: 0,0:00:20.78,0:00:21.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And only bridge
+Dialogue: 0,0:00:21.42,0:00:22.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The gaps
+Dialogue: 0,0:00:22.28,0:00:23.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}8 bridges in
+Dialogue: 0,0:00:23.06,0:00:23.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Total
+Dialogue: 0,0:00:23.70,0:00:24.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:24.34,0:00:25.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Atlantic hates
+Dialogue: 0,0:00:25.06,0:00:25.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your road
+Dialogue: 0,0:00:25.80,0:00:26.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In a storm
+Dialogue: 0,0:00:26.60,0:00:27.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Waves break right
+Dialogue: 0,0:00:27.40,0:00:28.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Over the pavement
+Dialogue: 0,0:00:28.26,0:00:28.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:28.74,0:00:29.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You build every
+Dialogue: 0,0:00:29.70,0:00:30.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Embankment from huge
+Dialogue: 0,0:00:30.74,0:00:32.03,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Piles of rock
+Dialogue: 0,0:00:32.08,0:00:32.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the waves
+Dialogue: 0,0:00:32.52,0:00:33.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Smash into boulders
+Dialogue: 0,0:00:33.94,0:00:34.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Not your road
+Dialogue: 0,0:00:34.86,0:00:35.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But fishing boats
+Dialogue: 0,0:00:35.56,0:00:36.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still need to
+Dialogue: 0,0:00:36.28,0:00:36.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sail out between
+Dialogue: 0,0:00:36.98,0:00:37.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The islands
+Dialogue: 0,0:00:37.82,0:00:38.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So over the
+Dialogue: 0,0:00:38.14,0:00:39.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Main channel
+Dialogue: 0,0:00:39.18,0:00:39.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You lift the
+Dialogue: 0,0:00:39.54,0:00:40.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Road 23 meters
+Dialogue: 0,0:00:40.52,0:00:41.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up
+Dialogue: 0,0:00:41.10,0:00:41.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So boats slip
+Dialogue: 0,0:00:41.92,0:00:42.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right underneath
+Dialogue: 0,0:00:42.92,0:00:43.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:43.88,0:00:44.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The bridge bends
+Dialogue: 0,0:00:44.46,0:00:45.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}As it climbs
+Dialogue: 0,0:00:45.06,0:00:46.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So steeply
+Dialogue: 0,0:00:46.18,0:00:46.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That as you
+Dialogue: 0,0:00:46.62,0:00:47.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drive up
+Dialogue: 0,0:00:47.38,0:00:47.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It looks like
+Dialogue: 0,0:00:47.86,0:00:48.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The road just
+Dialogue: 0,0:00:48.52,0:00:49.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ends in mid-air
+Dialogue: 0,0:00:49.62,0:00:50.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:50.10,0:00:50.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:50.64,0:00:51.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's a 260
+Dialogue: 0,0:00:51.52,0:00:53.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meter cantilever bridge
+Dialogue: 0,0:00:53.48,0:00:54.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With concrete arms
+Dialogue: 0,0:00:54.50,0:00:55.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reaching out from
+Dialogue: 0,0:00:55.34,0:00:56.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each pier until
+Dialogue: 0,0:00:56.18,0:00:56.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They meet
+Dialogue: 0,0:00:56.52,0:00:57.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meanwhile
+Dialogue: 0,0:00:57.42,0:00:58.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}12 hurricanes hit
+Dialogue: 0,0:00:58.36,0:00:59.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}While you build
+Dialogue: 0,0:00:59.38,0:00:59.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And it still
+Dialogue: 0,0:00:59.84,0:01:01.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Opens in 1989
+Dialogue: 0,0:01:01.42,0:01:01.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:01.82,0:01:02.65,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:02.74,0:01:03.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You bolt fishing
+Dialogue: 0,0:01:03.36,0:01:04.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walkways onto a
+Dialogue: 0,0:01:04.18,0:01:04.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge
+Dialogue: 0,0:01:04.82,0:01:05.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So anglers can
+Dialogue: 0,0:01:05.70,0:01:06.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Catch cod right
+Dialogue: 0,0:01:06.62,0:01:07.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Beside the traffic
+Dialogue: 0,0:01:07.70,0:01:08.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:01:08.16,0:01:09.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tries the walkway
+Dialogue: 0,0:01:09.02,0:01:09.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Too
+Dialogue: 0,0:01:09.66,0:01:10.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a wave
+Dialogue: 0,0:01:10.16,0:01:11.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steals his very
+Dialogue: 0,0:01:11.08,0:01:11.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}First fish
+Dialogue: 0,0:01:11.70,0:01:12.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:12.20,0:01:13.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:13.00,0:01:13.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:13.58,0:01:14.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Atlantic
+Dialogue: 0,0:01:14.42,0:01:15.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ocean Road in
+Dialogue: 0,0:01:15.40,0:01:15.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Norway
+Dialogue: 0,0:01:15.96,0:01:16.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:16.14,0:01:16.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:16.88,0:01:17.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

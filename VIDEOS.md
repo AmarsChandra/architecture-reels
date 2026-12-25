@@ -1,6 +1,6 @@
 # All videos
 
-237 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+239 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -87,6 +87,7 @@
 | [Gol Gumbaz](videos/gol-gumbaz.mp4) | Bijapur (Vijayapura), Karnataka, India | c. 1626-1656 | 80 s | [source](buildings/gol-gumbaz/) |
 | [Golden Gate Bridge](videos/golden-gate-bridge.mp4) | San Francisco | 1937 | 79 s | [source](buildings/golden-gate-bridge/) |
 | [Grand Lisboa](videos/grand-lisboa.mp4) | Macau | 2008 | 79 s | [source](buildings/grand-lisboa/) |
+| [Great Pyramid of Giza](videos/great-pyramid.mp4) | Giza | c. 2560 BC | 80 s | [source](buildings/great-pyramid/) |
 | [Great Wall of China (Ming wall at Badaling)](videos/great-wall.mp4) | Beijing (Yanqing District) | 1505 | 79 s | [source](buildings/great-wall/) |
 | [Guangzhou Circle](videos/guangzhou-circle.mp4) | Guangzhou | 2013 | 80 s | [source](buildings/guangzhou-circle/) |
 | [Guggenheim Museum Bilbao](videos/guggenheim-bilbao.mp4) | Bilbao | 1997 | 79 s | [source](buildings/guggenheim-bilbao/) |
@@ -234,6 +235,7 @@
 | [Washington Monument](videos/washington-monument.mp4) | Washington, D.C., USA | 1884 | 76 s | [source](buildings/washington-monument/) |
 | [Wat Rong Khun (the White Temple)](videos/wat-rong-khun.mp4) | Chiang Rai, Thailand | 1997 | 68 s | [source](buildings/wat-rong-khun/) |
 | [Watts Towers](videos/watts-towers.mp4) | Watts, Los Angeles, USA | 1921 | 86 s | [source](buildings/watts-towers/) |
+| [Wembley Stadium](videos/wembley-stadium.mp4) | London | 2007 | 78 s | [source](buildings/wembley-stadium/) |
 | [Wigwam Motel (Wigwam Village No. 6)](videos/wigwam-motel.mp4) | Holbrook, Arizona, USA | 1950 | 66 s | [source](buildings/wigwam-motel/) |
 | [Willis Tower (formerly Sears Tower)](videos/willis-tower.mp4) | Chicago | 1973 | 81 s | [source](buildings/willis-tower/) |
 | [Winchester Mystery House](videos/winchester-mystery-house.mp4) | San Jose, California, USA | 1886 | 72 s | [source](buildings/winchester-mystery-house/) |

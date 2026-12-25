@@ -373,11 +373,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     pop(bubSoak, t, tSoak + 0.5, T0(9)); bubSoak.position.set(-9.2, BASE + 2.4, 9.5);
 
     // beacon house: legs grow, cabin drops on (S7)
-    const bhOn = t >= T0(7) && t < T0(17);
+    const bhOn = t >= T0(6) && t < T0(17);
     bh.visible = bhOn;
-    const legK = t < T0(8) ? prog(t, T0(7) + 0.1, 1.6, ease.out) : 1;
+    const legK = t < T0(8) ? prog(t, T0(6) + 0.05, 2.2, ease.out) : 1;
     legs.forEach(l => kit.growRod(l, legK)); braces.forEach((b, n) => kit.growRod(b, clamp(legK * 1.4 - 0.4 - n * 0.04)));
-    const cabK = t < T0(8) ? prog(t, T0(7) + 1.5, 0.8, ease.back) : 1;
+    const cabK = t < T0(8) ? prog(t, T0(6) + 2.1, 0.8, ease.back) : 1;
     cabin.visible = cabK > 0.01; cabin.position.y = LEGH + (1 - clamp(cabK)) * 8; cabin.scale.setScalar(Math.max(0.01, 0.6 + 0.4 * cabK));
     deckers.forEach((p, n) => { p.visible = t >= T0(7) + 2.3; p.position.y = 0.4 + Math.abs(Math.sin(t * 5 + n)) * 0.1; });
     bridge.visible = t >= T0(14) && t < T0(17);
@@ -397,12 +397,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       b.m.visible = c0On;
       if (!c0On) return;
       let k;
-      if (t < T0(11)) k = (i === 0 || i === 1) ? 0.35 + 0.05 * Math.sin(t * 3 + i) : 0;   // two hover in "here's the twist"
+      if (t < T0(11)) k = (i === 0 || i === 1) ? 0.45 + 0.12 * Math.sin(t * 6 + i * 2) : 0;   // two hover in "here's the twist"
       else k = prog(t, T0(11) + 0.1 + (i < 2 ? 0 : 0.25 + (i - 2) * 0.12), 0.55, ease.out);
       if (t < T0(11) && k === 0) { b.m.visible = false; return; }
       const dx = Math.cos(b.mid) * 1.6 * (1 - k), dz = -Math.sin(b.mid) * 1.6 * (1 - k);
       b.m.position.set(dx, BASE + 4.5 * (1 - k) * (b.ring === 0 ? 1 : 1.3), dz);
-      b.m.rotation.y = (1 - k) * 0.3;
+      b.m.rotation.y = (1 - k) * 0.3 + (t < T0(11) ? Math.sin(t * 5 + b.i) * 0.25 : 0);
     });
     pins.forEach((p, i) => { const tp = T0(11) + 2.3 + i * 0.07; p.visible = t >= tp && t < T0(12) + 0.5; p.position.y = BASE + CH * 0.75 + 4 * (1 - prog(t, tp, 0.3, ease.in)); });
 
@@ -463,23 +463,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera, { push: 0.18, drift: 0.4 }));
   // S0: low fast skim over the swell, past a sailing ship, toward the breakers
-  dir.follow(0, (t, u) => { const sx = -128 + t * 7; return { pos: [sx - 26 + 52 * u, 4.2 + Math.sin(t * 1.3) * 0.3, 9 - 1 * u], look: [sx + lerp(8, 60, u), lerp(4, 1.5, u), lerp(-6, -4, u)] }; });
+  dir.follow(0, (t, u) => { const sx = -128 + t * 7; return { pos: [sx - 30 + 64 * u, 3.4 + Math.sin(t * 1.3) * 0.3, 4.5 - 1 * u], look: [sx + lerp(4, 60, u), lerp(4, 1.5, u), lerp(-6, -4, u)] }; });
   // S1: brick tower rises
   dir.add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 28, radius2: 19, height: 6, height2: 13, a0: 1.3, a1: -0.3, lookY: 8 }, push: 0 });
   // S2–S3: storm wave plucks it apart
-  dir.add({ t0: T0(2), from: { pos: [16, 5, 24], look: [0, 8, 0] }, to: { pos: [26, 9, 24], look: [2, 6, 0] }, drift: 0.6, push: 0.1 });
+  dir.add({ t0: T0(2), from: { pos: [11, 4, 16], look: [0, 8, 0] }, to: { pos: [26, 9, 24], look: [2, 6, 0] }, drift: 0.6, push: 0.1 });
   // S4: tide drops, reef appears, tide returns
-  dir.add({ t0: T0(4), from: { pos: [-42, 6, 28], look: [-14, 0, 6] }, to: { pos: [-20, 4, 14], look: [-4, 0, 2] }, drift: 0.8 });
+  dir.add({ t0: T0(4), from: { pos: [-40, 8, 26], look: [-12, 0, 5] }, to: { pos: [-17, 5, 11], look: [-2, 0, 1] }, drift: 1.0 });
   // S5: follow a rowing boat from the ship to the rock
   dir.follow(T0(5), (t, u) => { const b = boats[0].position, a = lerp(1.1, -0.5, u); return { pos: [b.x + Math.sin(a) * 11, 3.6, b.z + Math.cos(a) * 11], look: [b.x - 4, 0.6, b.z - 1] }; });
   // S6–S7: beacon house on legs
-  dir.add({ t0: T0(6), from: { pos: [BH.x + 30, 5, BH.z + 26], look: [BH.x, 7, BH.z] }, to: { pos: [BH.x + 14, 14, BH.z + 15], look: [BH.x, 11, BH.z] }, drift: 0.7, push: 0.12 });
+  dir.add({ t0: T0(6), from: { pos: [BH.x + 20, 3.5, BH.z + 17], look: [BH.x, 6, BH.z] }, to: { pos: [BH.x + 14, 14, BH.z + 15], look: [BH.x, 11, BH.z] }, drift: 0.7, push: 0.12 });
   // S8: mason gets splashed
   dir.add({ t0: T0(8), from: { pos: [-1, 2.6, 18], look: [-8.5, 1.3, 9.5] }, to: { pos: [-4, 2.2, 14.5], look: [-8.5, 1.5, 9.5] }, drift: 0.8, push: 0.1 });
   // S9: Arbroath yard
   dir.add({ t0: T0(9), from: { pos: [AY.x - 12, 6, -18], look: [AY.x + 4, 4, -6] }, to: { pos: [AY.x + 8, 9, 16], look: [AY.x + 22, 1.5, 0] }, drift: 0.2, push: 0 });
   // S10–S11: two blocks, then the ring locks
-  dir.follow(T0(10), (t, u) => { const k = ease.inOut(clamp((t - T0(11) - 0.3) / 2.6)), a = lerp(1.05, -0.35, ease.cruise(u)), r = lerp(10, 14, k); const c = [lerp(4.5, 0.5, k), lerp(-2.2, -0.5, k)]; return { pos: [c[0] + Math.sin(a) * r, lerp(4.5, 10.5, k), c[1] + Math.cos(a) * r], look: [c[0], BASE + lerp(1.5, 0.2, k), c[1]] }; });
+  dir.follow(T0(10), (t, u) => { const k = ease.inOut(clamp((t - T0(11) - 0.3) / 2.6)), a = lerp(1.05, -0.35, ease.cruise(u)), r = lerp(10, 14, k) + (t < T0(11) ? 7 * (1 - (t - T0(10)) / D(10)) : 0); const c = [lerp(4.5, 0.5, k), lerp(-2.2, -0.5, k)]; return { pos: [c[0] + Math.sin(a) * r, lerp(4.5, 10.5, k), c[1] + Math.cos(a) * r], look: [c[0], BASE + lerp(1.5, 0.2, k), c[1]] }; });
   // S12–S13: low orbit around the flared base, ends square to the cut
   dir.add({ t0: T0(12), orbit: { center: [0, 0, 0], radius: 24, radius2: 21, height: 4, height2: 8, a0: -2.1, a1: 0.12, lookY: 6 }, push: 0, drift: 0 });
   // S14: waves surge up the curve
@@ -493,7 +493,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18: around the gallery
   dir.add({ t0: T0(18), orbit: { center: [0, BASE + MH, 0], radius: 11, radius2: 8.5, height: 4, height2: 2.5, a0: -1.1, a1: 1.3, lookY: 2 }, push: 0 });
   // S19: golden-hour hero
-  dir.add({ t0: T0(19), from: { pos: [-50, 6, 38], look: [0, 15, 0] }, to: { pos: [-30, 9, 24], look: [0, 19, 0] }, drift: 0.6, push: 0.15 });
+  dir.add({ t0: T0(19), from: { pos: [-54, 4, 40], look: [0, 15, 0] }, to: { pos: [-24, 8, 18], look: [0, 19, 0] }, drift: 0.9, push: 0.15 });
   // S20: Gus lands on the lantern
   dir.add({ t0: T0(20), from: { pos: [9, BASE + MH + 7, 11], look: [0, BASE + MH + 5, 0] }, to: { pos: [5, BASE + MH + 7.5, 7], look: [0, BASE + MH + 5.8, 0] }, drift: 1.0, push: 0.1 });
 
