@@ -4,37 +4,77 @@
  "architect": "China Railway engineers with Chinese Academy of Sciences permafrost researchers",
  "year": 2006,
  "facts": [
-  {"claim": "The railway crosses about 550 km of permafrost on the Qinghai-Tibet Plateau", "value": 550,
-   "source": "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2023.1082354/text"},
-  {"claim": "The Golmud-Lhasa line is 1,142 km long, and 960 km of it is over 4,000 m above sea level", "value": 4000,
-   "source": "https://journal.hep.com.cn/fem/EN/10.1007/s42524-019-0079-3"},
-  {"claim": "Summer thaw of the active layer causes thaw settlement under embankments; settlement comes mainly from thawing and creep of ice-rich permafrost below the embankment",
-   "source": "https://www.earthdata.nasa.gov/news/feature-articles/riding-permafrost-express"},
-  {"claim": "Building an ordinary embankment changes the surface heat balance; sunny-side slopes absorb more solar heat, so permafrost under the embankment warms asymmetrically (sunny-shady slope effect)",
-   "source": "https://dx.doi.org/10.1155/2021/7185616"},
-  {"claim": "Thermosyphons ('cooling sticks') are steel tubes about 7.6 m long driven into the soil, containing ammonia that draws heat out of the ground as it evaporates", "value": 7.6,
-   "source": "https://www.scientificamerican.com/article/global-warming-china-tibet-railway/"},
-  {"claim": "Spoken as 'about seven and a half metres' (rounded from 7.6 m)", "value": 7.5, "derived": true,
-   "source": "derived from the 7.6 m thermosyphon length"},
-  {"claim": "Two-phase closed thermosyphons work only when the air is colder than the ground (evaporator below, condenser above): they run in winter and stop in summer, cooling the embankment passively",
-   "source": "https://doaj.org/article/a76377375a524e049661ae4d646e467c"},
-  {"claim": "About 60% of the railway's permafrost section uses crushed-rock embankments; cold-season convection in the rock layer cools the ground below", "value": 60,
-   "source": "https://doaj.org/article/b3512671f03c48ce92f6eb9c068f7ed8"},
-  {"claim": "Cooling measures on the line include crushed-rock embankments, duct-ventilated embankments, sun-shading (sunshade) embankments and thermosyphon embankments",
-   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11471204"},
-  {"claim": "Bridges replace embankments on difficult permafrost; 451 bridges totalling 120.28 km lie in permafrost regions; the longest, Qingshuihe Bridge, is 11.7 km", "value": 11.7,
-   "source": "https://core.ac.uk/download/229074036.pdf"},
-  {"claim": "Spoken as 'almost twelve kilometres' (rounded from 11.7 km)", "value": 12, "derived": true,
-   "source": "derived from the 11.7 km Qingshuihe Bridge length"},
-  {"claim": "33 dedicated wildlife passages were built so animals such as Tibetan antelope can migrate across the line", "value": 33,
-   "source": "https://regional.chinadaily.com.cn/Qiushi/2024-06/27/c_999594.htm"},
-  {"claim": "Tibetan antelope use the underpasses (e.g. Wubei Bridge) on their migration",
-   "source": "https://nationalzoo.si.edu/conservation-ecology-center/news/chinese-railway-underpass-prolongs-tibetan-antelopes-migration"},
-  {"claim": "Golmud-Lhasa carriages have oxygen-supply systems that raise cabin oxygen concentration to about 23-25%",
-   "source": "https://www.chinadaily.com.cn/china/2006-08/15/content_665597.htm"},
-  {"claim": "Fenghuoshan Tunnel is 1,338 m long, at 4,905 m above sea level, the world's highest railway tunnel, and runs entirely through permafrost", "value": 4905,
-   "source": "https://en.wikipedia.org/wiki/Fenghuoshan_Tunnel"},
-  {"claim": "Tanggula Pass is the line's highest point at 5,072 m; Tanggula station, about 1 km away, is at 5,068 m", "value": 5072,
-   "source": "https://en.wikipedia.org/wiki/Tanggula_railway_station"}
+  {
+   "claim": "The railway crosses about 550 km of permafrost on the Qinghai-Tibet Plateau",
+   "value": 550,
+   "source": "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2023.1082354/text"
+  },
+  {
+   "claim": "The Golmud-Lhasa line is 1,142 km long, and 960 km of it is over 4,000 m above sea level",
+   "value": 4000,
+   "source": "https://journal.hep.com.cn/fem/EN/10.1007/s42524-019-0079-3"
+  },
+  {
+   "claim": "Summer thaw of the active layer causes thaw settlement under embankments; settlement comes mainly from thawing and creep of ice-rich permafrost below the embankment",
+   "source": "https://www.earthdata.nasa.gov/news/feature-articles/riding-permafrost-express"
+  },
+  {
+   "claim": "Thermosyphons ('cooling sticks') are steel tubes about 7.6 m long driven into the soil, containing ammonia that draws heat out of the ground as it evaporates",
+   "value": 7.6,
+   "source": "https://www.scientificamerican.com/article/global-warming-china-tibet-railway/"
+  },
+  {
+   "claim": "Spoken as 'about seven and a half metres' (rounded from 7.6 m)",
+   "value": 7.5,
+   "derived": true,
+   "source": "derived from the 7.6 m thermosyphon length"
+  },
+  {
+   "claim": "Two-phase closed thermosyphons work only when the air is colder than the ground (evaporator below, condenser above): they run in winter and stop in summer, cooling the embankment passively",
+   "source": "https://doaj.org/article/a76377375a524e049661ae4d646e467c"
+  },
+  {
+   "claim": "About 60% of the railway's permafrost section uses crushed-rock embankments; cold-season convection in the rock layer cools the ground below",
+   "value": 60,
+   "source": "https://doaj.org/article/b3512671f03c48ce92f6eb9c068f7ed8"
+  },
+  {
+   "claim": "Cooling measures on the line include crushed-rock embankments, duct-ventilated embankments, sun-shading (sunshade) embankments and thermosyphon embankments",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11471204"
+  },
+  {
+   "claim": "Bridges replace embankments on difficult permafrost; 451 bridges totalling 120.28 km lie in permafrost regions; the longest, Qingshuihe Bridge, is 11.7 km",
+   "value": 11.7,
+   "source": "https://core.ac.uk/download/229074036.pdf"
+  },
+  {
+   "claim": "Spoken as 'almost twelve kilometres' (rounded from 11.7 km)",
+   "value": 12,
+   "derived": true,
+   "source": "derived from the 11.7 km Qingshuihe Bridge length"
+  },
+  {
+   "claim": "33 dedicated wildlife passages were built so animals such as Tibetan antelope can migrate across the line",
+   "value": 33,
+   "source": "https://regional.chinadaily.com.cn/Qiushi/2024-06/27/c_999594.htm"
+  },
+  {
+   "claim": "Tibetan antelope use the underpasses (e.g. Wubei Bridge) on their migration",
+   "source": "https://nationalzoo.si.edu/conservation-ecology-center/news/chinese-railway-underpass-prolongs-tibetan-antelopes-migration"
+  },
+  {
+   "claim": "Golmud-Lhasa carriages have oxygen-supply systems that raise cabin oxygen concentration to about 23-25%",
+   "source": "https://www.chinadaily.com.cn/china/2006-08/15/content_665597.htm"
+  },
+  {
+   "claim": "Fenghuoshan Tunnel is 1,338 m long, at 4,905 m above sea level, the world's highest railway tunnel, and runs entirely through permafrost",
+   "value": 4905,
+   "source": "https://en.wikipedia.org/wiki/Fenghuoshan_Tunnel"
+  },
+  {
+   "claim": "Tanggula Pass is the line's highest point at 5,072 m; Tanggula station, about 1 km away, is at 5,068 m",
+   "value": 5072,
+   "source": "https://en.wikipedia.org/wiki/Tanggula_railway_station"
+  }
  ]
 }

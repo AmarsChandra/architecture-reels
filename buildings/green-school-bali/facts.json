@@ -1,0 +1,82 @@
+{
+ "building": "Heart of School, Green School Bali",
+ "city": "Bali (Sibang Kaja, Badung), Indonesia",
+ "architect": "PT Bambu (bamboo design-build team at Green School)",
+ "year": 2008,
+ "facts": [
+  {
+   "claim": "Heart of School is a three-storey bamboo building (classrooms, offices, library)",
+   "value": 3,
+   "source": "https://www.solaripedia.com/12/311/3488/bali_green_school_bamboo_structure_2.html"
+  },
+  {
+   "claim": "Over 2,000 sq m of floor space; towering over 20 m tall",
+   "value": 2000,
+   "source": "https://www.solaripedia.com/12/311/3488/bali_green_school_bamboo_structure_2.html"
+  },
+  {
+   "claim": "Three interconnecting spirals / roof shaped as three nautili spiralling into one another, supported by three giant bamboo towers",
+   "value": 3,
+   "source": "https://www.domusweb.it/en/architecture/2010/12/12/the-green-school.html"
+  },
+  {
+   "claim": "Groupings of bamboo columns 16-18 m high provide the structural mass for the three-storey spaces (spoken: 'up to sixteen meters' is conservative)",
+   "value": 16,
+   "source": "https://www.domusweb.it/en/architecture/2010/12/12/the-green-school.html"
+  },
+  {
+   "claim": "Bamboo is a grass (family Poaceae); some species grow up to 91 cm a day (spoken: 'almost a meter a day')",
+   "value": 91,
+   "source": "https://www.guinnessworldrecords.com/world-records/fastest-growing-plant"
+  },
+  {
+   "claim": "Beetles are attracted to the starch in bamboo and lay eggs inside the culm",
+   "source": "https://echocommunity.org/resources/b495cefc-0e03-44f0-9b71-5e639a007545"
+  },
+  {
+   "claim": "Bamboo is treated with a boron (borax + boric acid) salt solution that makes it indigestible to insects; treated once, before construction",
+   "source": "https://ibuku.com/faq/"
+  },
+  {
+   "claim": "The borax/boric acid soak is absorbed over around 14 days depending on species",
+   "value": 14,
+   "source": "https://www.archdaily.com/1014305/how-to-make-bamboo-durable-a-step-by-step-guide"
+  },
+  {
+   "claim": "Derived: 14 days = about 2 weeks",
+   "value": 2,
+   "derived": true,
+   "source": "derived from the 14-day soak"
+  },
+  {
+   "claim": "Untreated bamboo typically lasts only a few years (manual: up to 3 years; press: humidity and bugs destroy a bamboo structure in about 4 years)",
+   "value": 3,
+   "source": "https://www.scribd.com/document/46056603/Treatment-Manual-10-Us"
+  },
+  {
+   "claim": "Ibuku/Green School bamboo frames stand on foundations of stone, concrete and steel, lifted clear of damp ground",
+   "source": "https://ibuku.com/about/design-process/"
+  },
+  {
+   "claim": "Roofs are covered mostly with bundles of alang-alang grass; large roof overhangs protect the spaces from driving rain and hot sun",
+   "source": "https://www.domusweb.it/en/architecture/2010/12/12/the-green-school.html"
+  },
+  {
+   "claim": "Bolts are used at structurally critical points and those hollows are injected with cement; the bamboo-to-ground connection is tapped and filled with cement (2010 Aga Khan Award on-site review report)",
+   "source": "http://www.landscape.cn/special/Aga-Khan/images/r04.pdf"
+  },
+  {
+   "claim": "General bamboo engineering: a bolt through an empty culm crushes the thin wall, so internodes at the joint are filled with mortar",
+   "source": "https://www.guaduabamboo.com/guadua-bamboo-joints-nsr-10/"
+  },
+  {
+   "claim": "Most of the campus's ~50 structures have no external walls; no air conditioning, the breeze passes through",
+   "source": "https://www.domusweb.it/en/architecture/2010/12/12/the-green-school.html"
+  },
+  {
+   "claim": "Building is about 60 m long",
+   "value": 60,
+   "source": "https://www.greenschool.org/bali/?p=32001"
+  }
+ ]
+}

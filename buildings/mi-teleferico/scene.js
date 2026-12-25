@@ -157,9 +157,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   console.error(`mi-teleferico: ${houseList.length} houses`);
 
   // =============== road + minibuses ===============
-  const roadMat = kit.mat(0x55585c);
+  const roadMat = kit.mat(0x3f4246);
   const roadSegs = [];
-  for (let i = 0; i < roadPts.length - 1; i++) roadSegs.push(segBox(scene, roadPts[i], roadPts[i + 1], 5.2, 0.6, roadMat));
+  for (let i = 0; i < roadPts.length - 1; i++) roadSegs.push(segBox(scene, roadPts[i], roadPts[i + 1], 6, 0.7, roadMat));
   roadSegs.forEach(m => (m.visible = false));
   const buses = [];
   const busCols = [0x3d7fd6, 0xe8402f, 0x4fb35a, 0xf2c14e];
@@ -437,7 +437,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(1), from: { pos: [160, 75, 250], look: [60, 40, 20] }, to: { pos: [110, 60, 120], look: [40, 150, -280] }, drift: 0.25 });
   // S2-S3: road draws itself up the wall
   const rc = roadPath.at(roadPath.L * 0.45);
-  dir.add({ t0: T0(2), from: { pos: [rc.x + 95, rc.y + 40, rc.z + 95], look: [rc.x, rc.y - 5, rc.z] }, to: { pos: [rc.x + 55, rc.y + 18, rc.z + 55], look: [rc.x - 10, rc.y, rc.z - 10] }, drift: 0.35 });
+  dir.add({ t0: T0(2), from: { pos: [rc.x + 100, rc.y + 70, rc.z + 100], look: [rc.x, rc.y - 5, rc.z] }, to: { pos: [rc.x + 62, rc.y + 48, rc.z + 62], look: [rc.x - 10, rc.y, rc.z - 10] }, drift: 0.35 });
   // S4: follow a minibus through the hairpins
   const fb = buses[9];
   dir.follow(T0(4), (t, u) => {

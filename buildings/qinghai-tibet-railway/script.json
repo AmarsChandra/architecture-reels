@@ -15,20 +15,16 @@
    "visual": "push in on the track, sun blazing"
   },
   {
-   "text": "Every summer, the top layer of frozen ground thaws into mush, and your tracks sink and buckle.",
+   "text": "Every summer, the top of the ground thaws into mush, and your tracks sink and buckle.",
    "visual": "cutaway: ice layer turns to brown mush, embankment sags, rails buckle"
-  },
-  {
-   "text": "Worse, the fresh embankment soaks up sun, so the thaw creeps deeper.",
-   "visual": "heat glow on the slope, thaw line pushes down"
   },
   {
    "text": "Here's the twist.",
    "visual": "snap reset, ground refreezes blue"
   },
   {
-   "text": "You stop fighting the thaw, and start keeping the ground frozen all year.",
-   "visual": "frozen blue ground under a fresh embankment, snowflakes"
+   "text": "So you keep the ground frozen, all year round.",
+   "visual": "frozen blue ground under the embankment, frost spreading, snowflakes"
   },
   {
    "text": "Easy fix: rows of sealed steel pipes, about seven and a half metres long, filled with ammonia.",
@@ -43,11 +39,11 @@
    "visual": "summer sun, pipe goes still, OFF label, blue ground stays"
   },
   {
-   "text": "But on about sixty percent of the frozen stretch, you build the embankment from crushed rock, so cold winter air sinks through the gaps.",
+   "text": "But on about sixty percent of the frozen stretch, the embankment is crushed rock, so winter air sinks through the gaps.",
    "visual": "rocks rain into the embankment, blue air arrows sink between them"
   },
   {
-   "text": "Elsewhere, you run ventilation ducts through the embankment, and prop sunshades over the slopes.",
+   "text": "You also punch air ducts through it, and prop sunshades over the slopes.",
    "visual": "ducts slide through embankment with air puffs, sunshade panels flip up"
   },
   {
@@ -55,7 +51,7 @@
    "visual": "fly along the line toward a long viaduct"
   },
   {
-   "text": "Where the ground is worst, you skip the embankment and build bridges, one almost twelve kilometres long.",
+   "text": "Where the ground is worst, you build bridges instead, one almost twelve kilometres long.",
    "visual": "viaduct piers march into distance, train crossing, label 11.7 KM"
   },
   {
@@ -67,17 +63,17 @@
    "visual": "Gus walks toward the underpass, antelope stream past, bubble 'After you...'"
   },
   {
-   "text": "Trouble is, your passengers can barely breathe up here, so you pump extra oxygen into every carriage.",
+   "text": "Trouble is, passengers can barely breathe up here, so you pump oxygen into every carriage.",
    "visual": "x-ray carriage: passengers seated, blue oxygen puffs from vents"
   },
   {
-   "text": "You bore the Fenghuoshan tunnel through frozen rock, four thousand nine hundred and five metres up.",
-   "say": "You bore the Fung-hwaw-shahn tunnel through frozen rock, four thousand nine hundred and five metres up.",
+   "text": "You bore the Fenghuoshan tunnel at four thousand nine hundred and five metres.",
+   "say": "You bore the Fung-hwaw-shahn tunnel at four thousand nine hundred and five metres.",
    "visual": "train dives into a tunnel portal in a frosty mountain, label 4,905 M"
   },
   {
-   "text": "For the grand finale, you crest Tanggula Pass, five thousand and seventy two metres, the line's highest point.",
-   "say": "For the grand finale, you crest Tahng-goo-lah Pass, five thousand and seventy two metres, the line's highest point.",
+   "text": "For the grand finale, you crest Tanggula Pass, at five thousand and seventy two metres.",
+   "say": "For the grand finale, you crest Tahng-goo-lah Pass, at five thousand and seventy two metres.",
    "visual": "train climbs to the pass, summit marker, label 5,072 M"
   },
   {

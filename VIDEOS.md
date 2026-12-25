@@ -1,6 +1,6 @@
 # All videos
 
-268 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+270 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -72,6 +72,7 @@
 | [Dr Chau Chak Wing Building (UTS Business School)](videos/dr-chau-chak-wing-building.mp4) | Sydney, Australia | 2014 | 65 s | [source](buildings/dr-chau-chak-wing-building/) |
 | [Dragon Bridge (Cau Rong)](videos/dragon-bridge.mp4) | Da Nang, Vietnam | 2013 | 66 s | [source](buildings/dragon-bridge/) |
 | [Dubai Frame](videos/dubai-frame.mp4) | Dubai | 2018 | 76 s | [source](buildings/dubai-frame/) |
+| [Dujiangyan Irrigation System](videos/dujiangyan.mp4) | Dujiangyan, Sichuan (near Chengdu) | -256 | 79 s | [source](buildings/dujiangyan/) |
 | [The Eden Project (Biomes)](videos/eden-project.mp4) | St Austell, Cornwall, UK | 2001 | 68 s | [source](buildings/eden-project/) |
 | [Eiffel Tower](videos/eiffel-tower.mp4) | Paris | 1889 | 80 s | [source](buildings/eiffel-tower/) |
 | [El Castillo (Temple of Kukulcan), Chichen Itza](videos/chichen-itza.mp4) | Chichen Itza, Yucatan, Mexico | final stage about 900-1000 AD | 77 s | [source](buildings/chichen-itza/) |
@@ -201,6 +202,7 @@
 | [Potala Palace](videos/potala-palace.mp4) | Lhasa, Tibet | 1694 | 73 s | [source](buildings/potala-palace/) |
 | [Puzzling World (Leaning Tower of Wanaka)](videos/puzzling-world.mp4) | Wanaka, New Zealand | 1999 | 72 s | [source](buildings/puzzling-world/) |
 | [Raffles City Chongqing](videos/raffles-city-chongqing.mp4) | Chongqing | 2019 | 78 s | [source](buildings/raffles-city-chongqing/) |
+| [The raising of Chicago](videos/raising-of-chicago.mp4) | Chicago, Illinois | 1856-1860s | 80 s | [source](buildings/raising-of-chicago/) |
 | [Reichstag](videos/reichstag.mp4) | Berlin, Germany | 1999 | 84 s | [source](buildings/reichstag/) |
 | [Rietveld Schröder House](videos/rietveld-schroder-house.mp4) | Utrecht, the Netherlands | 1924 | 72 s | [source](buildings/rietveld-schroder-house/) |
 | [Rjukan sun mirrors (Solspeilet)](videos/rjukan-sun-mirrors.mp4) | Rjukan, Norway | 2013 | 80 s | [source](buildings/rjukan-sun-mirrors/) |

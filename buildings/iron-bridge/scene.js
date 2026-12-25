@@ -18,7 +18,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const water = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), waterMat); water.rotation.x = -Math.PI / 2; water.receiveShadow = true; scene.add(water);
   const chopG = new THREE.Group(); scene.add(chopG);
   const chop = chopRect(chopG, 0x6a9fb5, 32, 220, 32, 110); chop.material.transparent = true;
-  kit.box(scene, [33, 0.2, 900], 0x5a4a3a, [0, -6.2, 0]);                     // riverbed (seen in the x-ray beat)
+  kit.box(scene, [33, 0.2, 900], 0x9a7a52, [0, -6.2, 0]);                     // riverbed (seen in the x-ray beat)
   const bankMat = kit.mat(0x8fbf6a, { unique: true });
   const banks = [-1, 1].map(side => { const g = new THREE.Group(); scene.add(g); const m = new THREE.Mesh(bankGeo(side), bankMat); m.castShadow = m.receiveShadow = true; g.add(m); return g; });
   const bankOf = x => banks[x < 0 ? 0 : 1];
@@ -43,6 +43,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (Math.abs(z) < 7 && u < 36) continue;
     kit.tree(bankOf(side), [side * u, bankY(u) - 0.2, z], 1.6 + rT() * 2.2);
   }
+  for (let n = 0; n < 90; n++) { const u = 21 + rT() * 10, z = 40 + rT() * 200; kit.tree(banks[0], [-u, bankY(u) - 0.2, z], 1.8 + rT() * 2); }   // hook stretch
   // Ironbridge town: cottages on the benches and upper slopes
   const rC = rng(29), walls = [0xe9dcc4, 0xd9b48f, 0xc98e6a, 0xf0e6d2, 0xb7745a], roofs = [0x6b4a3a, 0x5a5f66, 0x7d4a36];
   for (let n = 0; n < 150; n++) {
@@ -59,7 +60,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- Severn trows ----------------
   const trows = [];
-  [[-9.5, 5.5, 0], [6, -4.5, 90], [3.5, 4.2, 200], [9, -5, 320], [-10, 6, 420], [7.5, -4, 260]].forEach(([x, v, ph], n) => {
+  [[-9.5, 5.5, 0], [6, -4.5, 90], [3.5, 4.2, 200], [9, -5, 320], [-2.5, -5, 420], [7.5, -4, 260]].forEach(([x, v, ph], n) => {
     const g = trow(kit, scene, [0xc9a77a, 0xb5684a, 0xd8c39a][n % 3]); trows.push({ g, x, v, ph });
   });
   const jam = trow(kit, scene, 0xb5684a); jam.visible = false;
@@ -136,6 +137,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const darby = kit.person(works, [3.4, 0.4, 2.6], 1.1);
   kit.box(darby, [0.5, 0.45, 0.5], 0x111111, [0, 1.68, 0]); kit.box(darby, [0.75, 0.05, 0.75], 0x111111, [0, 1.66, 0]);
   const workers = [kit.person(works, [-3, 0.4, 2], 1), kit.person(works, [-1.4, 0.4, 4.6], 1), kit.person(works, [5.5, 0.4, 9], 1)];
+  for (let n = 0; n < 14; n++) kit.box(works, [2.6, 0.35, 0.5], 0x4a2a20, [-6.5 + (n % 2) * 0.2, 0.2 + n * 0.36, 10 + (n % 3) * 0.1]);
+  for (let n = 0; n < 10; n++) kit.box(works, [0.5, 0.4, 3], 0x4a2a20, [5.5 + (n % 2) * 0.1, 0.2 + n * 0.42, 11]);
+  const carriers = []; for (let n = 0; n < 6; n++) { const p = kit.person(works, [0, 0.4, 0], 1); const b = kit.box(p, [0.5, 0.25, 2.2], 0x4a2a20, [0.35, 1.0, 0]); carriers.push({ p, ph: n / 6 }); }
   const sparks = [], rS = rng(9), sparkMat = kit.mat(0xffd060, { unique: true, emissive: 0xffa020, emissiveIntensity: 2.5 });
   for (let n = 0; n < 40; n++) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.12), sparkMat); works.add(s); sparks.push({ s, vx: (rS() - 0.5) * 4, vy: 2 + rS() * 4, vz: 1 + rS() * 3, ph: rS() }); }
   const smoke = [], smokeMat = kit.mat(0x9a9a9a, { unique: true, transparent: true, opacity: 0.6 });
@@ -260,7 +264,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S1-S3 stone viaduct: rises, blocks a barge, gets scoured out
     const stoneOn = t >= T0(1) && t < T0(4);
     const rise = prog(t, T0(1) + 0.2, 1.8, ease.out);
-    const fall = prog(t, T0(3) + 2.4, 1.8, ease.in);
+    const fall = prog(t, T0(3) + 1.8, 1.8, ease.in);
     stoneHalves.forEach((h, k) => { const side = k ? 1 : -1; h.visible = stoneOn; h.position.y = lerp(-20, 12, rise) - 6 * fall; h.rotation.z = side * 0.32 * fall; });
     foam.visible = t >= T0(3) && t < T0(4); foam.position.set(0, wy + 0.2, 4.3); foam.rotation.z = t * 3; foam.scale.setScalar(1 + 0.15 * Math.sin(t * 6));
     jam.visible = t >= T0(1) + 1 && t < T0(4);
@@ -269,7 +273,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const z = lerp(70, 6.6, k);
       jam.position.set(4, wy + (t > T0(2) ? Math.sin((t - T0(2)) * 9) * 0.15 : 0), z); jam.rotation.y = Math.PI / 2;
       jam.userData.mast.rotation.z = t > T0(2) + 0.25 ? 0.15 * Math.min(1, (t - T0(2) - 0.25) * 4) + Math.sin(t * 7) * 0.02 : 0;
-      jam.rotation.x = t > T0(3) + 2.4 ? -0.4 * prog(t, T0(3) + 2.4, 1.5) : 0;
+      jam.rotation.x = t > T0(3) + 1.8 ? -0.4 * prog(t, T0(3) + 1.8, 1.5) : 0;
     }
     jamBubble.position.set(4.6, wy + 3.4, 12); vis(jamBubble, t, T0(2) + 0.25, T0(3) + 1.6); if (jamBubble.visible) pop(jamBubble, t, T0(2) + 0.25);
 
@@ -285,9 +289,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     mouth.material.emissiveIntensity = 1.3 + 0.6 * Math.sin(t * 11) * Math.sin(t * 3.7);
     glowMat.emissiveIntensity = 1.6 + 0.5 * Math.sin(t * 8);
     pour.scale.x = pour.scale.z = 1 + 0.25 * Math.sin(t * 20);
-    sparks.forEach(sp => { const u = ((t * 0.9 + sp.ph) % 1); sp.s.position.set(sp.vx * u, 0.6 + sp.vy * u - 4.9 * u * u * 1.2, 0.2 + sp.vz * u); });
+    sparks.forEach(sp => { const u = ((t * 0.9 + sp.ph) % 1); sp.s.position.set(sp.vx * u * 1.6, 0.6 + sp.vy * u * 1.3 - 4.9 * u * u * 1.2, 0.2 + sp.vz * u); });
     smoke.forEach(sm => { const u = (t * 0.12 + sm.ph) % 1; sm.s.position.set(Math.sin(u * 6 + sm.ph * 9) * 2 + u * 6, 24 + u * 26, -6 + u * 8); sm.s.scale.setScalar(0.6 + u * 2.2); });
     workers.forEach((w, n) => { w.rotation.y = Math.sin(t * 2 + n) * 0.6; w.position.y = 0.4 + Math.abs(Math.sin(t * 5 + n)) * 0.1; });
+    carriers.forEach(c => { const u = (t * 0.18 + c.ph) % 1, x = -7 + 14 * u; c.p.position.set(x, 0.4 + Math.abs(Math.sin(t * 7 + c.ph * 9)) * 0.1, 1.6 + Math.sin(u * Math.PI * 2) * 0.6); c.p.rotation.y = -Math.PI / 2; });
     darby.rotation.y = -0.6 + Math.sin(t * 1.5) * 0.3;
 
     // joint yard S8-S11
@@ -298,7 +303,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const dkk = prog(t, tDove - 0.1, 0.7, ease.inOut);
     const floatA = t >= T0(8) && t < T0(10) ? 1 : (t < T0(8) ? 1 : 1 - dkk);
     tail.position.set(tailHome.x + 1.6 * floatA, tailHome.y + 2.6 * floatA + 0.25 * floatA * Math.sin(t * 3), tailHome.z);
-    tail.rotation.z = 0.25 * floatA * Math.sin(t * 2.2);
+    tail.rotation.z = 0.25 * floatA * Math.sin(t * 2.2); tail.rotation.y = 0.5 * floatA * Math.sin(t * 1.7);
     const mk = prog(t, tMort - 0.1, 0.8, ease.inOut);
     const floatP = t < T0(10) ? 1 : 1 - mk;
     post.position.set(postHome.x, postHome.y - 2.4 * floatP + 0.2 * floatP * Math.sin(t * 2.6 + 1), postHome.z - 1.2 * floatP);
@@ -311,7 +316,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     wedge.position.set(wedgeHome.x, wedgeHome.y + 2.4 * (1 - wAppear) + 0.9 - sink * 0.3, wedgeHome.z);
     // hammer swing: raised before each blow
     let swing = 1.1; blows.forEach(b => { const d = t - b; if (d > -0.5 && d < 0) swing = 1.1 * (1 - ease.in(clamp((d + 0.5) / 0.5))); else if (d >= 0 && d < 0.35) swing = 1.1 * ease.out(clamp(d / 0.35)); });
-    hammer.rotation.x = t >= T0(11) ? swing : 1.1;
+    hammer.rotation.x = t >= T0(11) ? swing : 1.1; hammer.visible = t >= T0(11) - 0.05;
     hammer.position.set(wedgeHome.x, wedge.position.y + 1.0 + 0.18, 1.6);
     smith.rotation.y = Math.PI / 2;
     warnJ.position.set(JX + 1.5, JY + 7.3, JZ); vis(warnJ, t, T0(8) + 0.4, T0(9)); if (warnJ.visible) pop(warnJ, t, T0(8) + 0.4);
@@ -387,20 +392,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = new Director(camera);
   const Y = yardW;
   const I = new THREE.Vector3(IX, IY, IZ);
-  dir.add({ t0: 0, from: { pos: [-3, 3.2, 175], look: [3, 4.5, 125] }, to: { pos: [-2, 5.5, 62], look: [4, 6, 10] }, ease: ease.linear, push: 0, drift: 0.15 })
+  dir.add({ t0: 0, from: { pos: [-11, 3.5, 215], look: [-21, 6, 190] }, to: { pos: [-8, 6, 75], look: [-15, 7, 42] }, ease: ease.linear, push: 0, drift: 0 })
     .add({ t0: T0(1), from: { pos: [13, 6, 62], look: [0, 6, 0] }, to: { pos: [9, 13, 38], look: [0, 6, 0] }, drift: 0.25 })
-    .add({ t0: T0(2), from: { pos: [12, 8, 24], look: [4, 6, 8] }, to: { pos: [8, 16, 52], look: [0, 4, 0] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(2), from: { pos: [12, 8, 24], look: [4, 6, 8] }, to: { pos: [9, 9, 30], look: [3, 6, 6] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(3), orbit: { center: [0, 4, 0], radius: 26, radius2: 33, height: 7, height2: 11, a0: 0.35, a1: -0.75, lookY: 1 }, push: 0 })
     .add({ t0: T0(4), from: { pos: [-22, 10, 50], look: [0, 9, 0] }, to: { pos: [6, 14, 36], look: [0, 9, 0] }, drift: 0.2 })
-    .add({ t0: T0(5), from: { pos: [IX + 6, IY + 3, IZ + 9], look: [IX, IY + 1.5, IZ] }, to: { pos: [IX + 14, IY + 9, IZ + 22], look: [IX, IY + 1, IZ + 6] }, push: 0, drift: 0.4 })
+    .add({ t0: T0(5), orbit: { center: [IX, IY + 1, IZ + 4], radius: 11, radius2: 14, height: 4, height2: 7, a0: 1.25, a1: -0.35, lookY: 0.5 }, push: 0 })
+    .add({ t0: T0(6), from: { pos: [IX - 9, IY + 2.6, IZ + 6], look: [IX - 1, IY + 1.2, IZ + 2] }, to: { pos: [IX + 9, IY + 3.4, IZ + 7], look: [IX + 2, IY + 1.2, IZ + 3] }, push: 0, drift: 0.25 })
     .add({ t0: T0(7), orbit: { center: [0, 0, 0], radius: 52, radius2: 40, height: 20, height2: 14, a0: 0.9, a1: -0.4, lookY: 9 }, push: 0 })
-    .add({ t0: T0(8), from: { pos: [Y.x + 12, Y.y + 6, Y.z + 13], look: [Y.x + 1.5, Y.y + 3.5, Y.z] }, to: { pos: [Y.x + 6, Y.y + 4.5, Y.z + 7], look: [Y.x + 1.5, Y.y + 3.5, Y.z] }, push: 0.05 })
+    .add({ t0: T0(8), orbit: { center: [Y.x + 1.5, Y.y, Y.z], radius: 12, radius2: 8, height: 7, height2: 4.5, a0: 1.3, a1: -0.2, lookY: 3.6 }, push: 0 })
     .add({ t0: T0(10), from: { pos: [Y.x - 6, Y.y + 6.5, Y.z + 8], look: [Y.x + 1.5, Y.y + 3, Y.z] }, to: { pos: [Y.x + 7, Y.y + 5.5, Y.z + 7.5], look: [Y.x + 1.5, Y.y + 3, Y.z] }, push: 0.05, drift: 0.2 })
     .add({ t0: T0(11), from: { pos: [Y.x - 4.2, Y.y + 4.6, Y.z + 2.6], look: [Y.x + 0.25, Y.y + 3.6, Y.z + 0.4] }, to: { pos: [Y.x - 3.2, Y.y + 4.2, Y.z - 2.4], look: [Y.x + 0.25, Y.y + 3.6, Y.z + 0.4] }, push: 0.05, drift: 0.1 })
     .add({ t0: T0(12), orbit: { center: [0, 0, 0], radius: 62, radius2: 42, height: 34, height2: 16, a0: -0.8, a1: 0.6, lookY: 11 }, push: 0 })
     .add({ t0: T0(13), from: { pos: [-26, 5, -36], look: [0, 9, 0] }, to: { pos: [-14, 12, -30], look: [0, 10, 0] }, drift: 0.3 })
     .add({ t0: T0(15), from: { pos: [-6, DECK + 3.2, 8.5], look: [1.4, DECK + 1.3, 3.6] }, to: { pos: [-1.5, DECK + 2, 6.4], look: [1.4, DECK + 1.3, 3.6] }, push: 0.05, drift: 0.25 })
     .add({ t0: T0(16), from: { pos: [-4, 9, 50], look: [0, 11, 0] }, to: { pos: [4, 13, 36], look: [0, 11, 0] }, drift: 0.3 })
-    .add({ t0: T0(17), from: { pos: [-24, 9, 30], look: [0, -3, 0] }, to: { pos: [-11, 5, 21], look: [0, -3, 0] }, drift: 0.25 })
+    .add({ t0: T0(17), orbit: { center: [0, -3, 0], radius: 30, radius2: 24, height: 11, height2: 8, a0: -0.5, a1: 0.5, lookY: 4 }, push: 0 })
     .add({ t0: T0(18), from: { pos: [20, 13, 50], look: [0, 8, -40] }, to: { pos: [9, 12, 30], look: [0, 8, -50] }, drift: 0.2 })
     .add({ t0: T0(19), from: { pos: [8, 4, 70], look: [0, 12, 0] }, to: { pos: [-3, DECK + 3.2, 9], look: [1.4, DECK + 1.3, 3.6] }, ease: ease.inOut, push: 0, drift: 0.3 });
   dir.punch([T0(2), at(/^30/, 4), T0(5), T0(9), at(/^800/, 12), at(/^378/, 12), T0(13), at(/1973/, 17), at(/1795/, 18), T0(19) + 0.5].map(t => ({ t, amount: 6 })));
@@ -417,7 +424,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
   huds.forEach(h => h.t0 < 1e8 && sfx.push({ t: h.t0, type: 'pop' }));
-  sfx.push({ t: T0(2) + 0.25, type: 'thud' }, { t: T0(3) + 2.4, type: 'thud' }, { t: at(/dovetail/i, 10) + 0.5, type: 'thud' }, { t: at(/mortise/i, 10) + 0.6, type: 'thud' });
+  sfx.push({ t: T0(2) + 0.25, type: 'thud' }, { t: T0(3) + 1.8, type: 'thud' }, { t: at(/dovetail/i, 10) + 0.5, type: 'thud' }, { t: at(/mortise/i, 10) + 0.6, type: 'thud' });
   [0, 1, 2].forEach(b => sfx.push({ t: T0(11) + 0.6 + b * (D(11) - 1.0) / 3, type: 'thud' }));
   sfx.push({ t: T1(14) - 0.6, type: 'ding' }, { t: T1(15) - 1.0, type: 'pop' }, { t: T0(18) + 2.4, type: 'thud' }, { t: T0(20) + 0.6, type: 'whoosh' });
 
