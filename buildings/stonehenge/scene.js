@@ -127,7 +127,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (const z of [-2, 0, 2]) kit.box(g, [3.4, 0.14, 0.3], 0x7a5636, [0, 0, z]);
     rails.push(g);
   }
-  const hold = () => 0;
   const zRig = t => -120 + 1.5 * (t - clamp(t - T0(5), 0, T0(6) + 0.2 - T0(5)));
   const lblNo = ['NO METAL', 'NO WHEELS', 'NO CRANES'].map(s => kit.label(scene, s, [0, 0, 0], 1.3, { color: '#ffe9a8' }));
   const noT = [at(/metal/i) ?? 2.6, at(/wheels/i) ?? 3.4, at(/cranes/i) ?? 4.4];
@@ -145,8 +144,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     convoy.push({ g, team: haulTeam(kit, tg, 5, 1.2, 1.2, 1.2) });
   }
   const BZ = -6, bx = (t, k) => -112 + 1.5 * (t - T0(8)) - k * 13;
-  const lblWales = kit.label(scene, 'WALES → 200+ km', [0, 0, 0], 1.3, { color: '#cfe6ff' });
-  const lbl25 = kit.label(scene, '2–5 t EACH', [0, 0, 0], 1.3);
+  const lblWales = kit.label(scene, 'WALES → 200+ km', [0, 0, 0], 0.8, { color: '#cfe6ff' });
+  const lbl25 = kit.label(scene, '2–5 t EACH', [0, 0, 0], 0.8);
   const tWales = at(/^Wales/i, T0(8)) ?? T0(8) + 1.2, tTons = at(/^2$|^two/i, T0(8) + 1.5) ?? T0(8) + 4;
 
   // ---------------- workyard (south of the ring): pit raising + lintel crib ----------------
@@ -186,7 +185,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const ticks = [0, UH].map(y => kit.box(yard, [0.7, 0.08, 0.08], 0xffffff, [LX + 2.7, y - 0.04, LZ + 0.8]));
   const lbl4 = kit.label(scene, '4 m', [LX + 4.1, UH * 0.55, LZ + 0.8], 0.95);
   const warn = kit.label(scene, '!', [0, 0, 0], 1.8, { color: '#ff4a2e', stroke: '#ffffff' });
-  const yardPeople = kit.crowd(yard, 6, [LX - 3, CZ + 2.2, LX + 3, CZ + 3.4], 0, 12);
+  const yardPeople = kit.crowd(yard, 6, [LX - 7, CZ - 1, LX - 4.5, CZ + 1.5], 0, 12);
 
   // ---------------- labels for the ring ----------------
   const counter = liveLabel(scene, [0, 11, 0], 6, { maxChars: 4 });
@@ -195,16 +194,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tMort = at(/^mort|^mord/i, T0(15)) ?? T0(15) + 2.2, tTong = at(/^tongue/i, T0(15)) ?? T0(15) + 4.4;
   const diam = kit.rod(scene, [...pol(R, AX + STEP * 13.5, 5.6)], [...pol(R, AX + STEP * 28.5, 5.6)], 0.09, 0xffffff);
   const lbl30 = kit.label(scene, '30 m', [0, 7.4, 0], 2.4);
-  const lblSun = kit.label(scene, 'MIDSUMMER SUNRISE', [0, 0, 0], 2.2, { color: '#ffe9a8' });
-  const lblWin = kit.label(scene, '+ MIDWINTER SUNSET', [0, 0, 0], 2.2, { color: '#ffd0a0' });
+  const lblSun = kit.label(scene, 'MIDSUMMER SUNRISE', [0, 0, 0], 1.6, { color: '#ffe9a8' });
+  const lblWin = kit.label(scene, '+ MIDWINTER SUNSET', [0, 0, 0], 1.6, { color: '#ffd0a0' });
   const tSum = at(/midsummer/i, T0(18)) ?? T0(18) + 1.0, tWin = at(/midwinter/i, T0(18)) ?? T0(18) + 2.6;
   const title = kit.label(scene, 'STONEHENGE', [0, 16.5, 0], 4.4);
-  const sub = kit.label(scene, 'Wiltshire · c. 2500 BC', [0, 10.8, 0], 2.0);
+  const sub = kit.label(scene, 'Wiltshire · c. 2500 BC', [0, 10.3, 0], 2.4);
   const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 1.2);
 
   // sun + light beam along the axis
-  const sunBall = new THREE.Mesh(new THREE.SphereGeometry(24, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffe29a, fog: false })); scene.add(sunBall);
-  const halo = new THREE.Mesh(new THREE.SphereGeometry(40, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffd27a, fog: false, transparent: true, opacity: 0.25, depthWrite: false })); sunBall.add(halo);
+  const sunBall = new THREE.Mesh(new THREE.SphereGeometry(28, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffa040, fog: false })); scene.add(sunBall);
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(40, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffc060, fog: false, transparent: true, opacity: 0.35, depthWrite: false })); sunBall.add(halo);
   const beamMat = new THREE.MeshBasicMaterial({ color: 0xffd36b, transparent: true, opacity: 0.0, depthWrite: false });
   const beam = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.05, 1), beamMat); beam.rotation.y = AX; scene.add(beam);
 
@@ -223,9 +222,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     focusSun(t >= T0(5) && t < T0(9) ? (t >= T0(8) ? -80 : HX) : 0, t >= T0(5) && t < T0(8) ? zr : 0);
 
     // sun: low at dawn in the hook, rising on the axis at the end
-    const sunY = t < T0(1) ? lerp(6, 16, t / T0(1)) : lerp(-26, 34, prog(t, T0(18), D(18) + 0.5, ease.out));
+    const sunY = t < T0(1) ? lerp(6, 16, t / T0(1)) : lerp(-30, 62, prog(t, T0(18), D(18) + 0.5, ease.out));
     sunBall.visible = t < T0(1) || t >= T0(18);
-    sunBall.position.set(axis.x * 640, sunY, axis.z * 640);
+    if (t < T0(1)) sunBall.position.set(620, sunY, -40); else sunBall.position.set(axis.x * 640, sunY, axis.z * 640);
 
     // haul rig (S0, S5-S7)
     rig.visible = t < T0(1) || (t >= T0(5) && t < T0(8));
@@ -266,8 +265,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S8 bluestone convoy
     convoy.forEach((c, k) => { c.g.visible = t >= T0(8) && t < T0(9); c.g.position.set(bx(t, k), 0, BZ); c.team.update(t + k, true); });
-    lblWales.position.set(bx(t, 0) - 4, 4.4, BZ); show(lblWales, t, tWales, tTons);
-    lbl25.position.set(bx(t, 0) - 4, 4.4, BZ); show(lbl25, t, tTons, T0(9));
+    lblWales.position.set(bx(t, 0) - 1.4, 2.7, BZ); show(lblWales, t, tWales, tTons);
+    lbl25.position.set(bx(t, 0) - 1.4, 2.7, BZ); show(lbl25, t, tTons, T0(9));
 
     // workyard (S9-S13)
     yard.visible = t >= T0(9) && t < T0(14);
@@ -291,9 +290,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     levers.forEach((lv, k) => {
       lv.visible = t >= T0(12) && t < T1(12) - 0.9;
       const s = k ? 1 : -1, rock = Math.sin(t * 9 + k * Math.PI) * 0.35;
-      const A = new THREE.Vector3(LX + s * 2.6, Math.max(0, ly - 0.2), CZ + 1.7), B = new THREE.Vector3(LX + s * 2.3, ly + 0.2 + rock, CZ - 0.2);
       setRod(lv, new THREE.Vector3(LX + s * 2.9, ly + 1.3 + rock, CZ + 2.6), new THREE.Vector3(LX + s * 1.6, ly - 0.05, CZ));
-      void A; void B;
     });
     yardPeople.forEach((p, n) => { p.position.y = Math.abs(Math.sin(t * 6 + n)) * 0.12 + (t >= T0(12) ? 0 : 0); });
     [dim, ...ticks].forEach(o => (o.visible = t >= T0(11) && t < T0(12)));
@@ -321,14 +318,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const c18 = new THREE.Vector3(...pol(R + 1.2, AX + 19.5 * STEP, UH + 2.3));
     lblMT.position.copy(c18); show(lblMT, t, tMort, tTong);
     lblTG.position.copy(c18); show(lblTG, t, tTong, T0(16));
-    diam.visible = t >= T0(17) + 1.0 && t < T0(18); kit.growRod(diam, prog(t, T0(17) + 1.0, 0.9, ease.out));
+    kit.growRod(diam, prog(t, T0(17) + 1.0, 0.9, ease.out)); diam.visible = diam.visible && t >= T0(17) + 1.0 && t < T0(18);
     show(lbl30, t, at(/^30/, T0(17)) ?? T0(17) + 3.5, T0(18));
 
     // S18 sunrise on the axis
     beam.visible = t >= T0(18); const bk = prog(t, T0(18) + 0.6, 1.6, ease.out);
     beam.scale.z = 90 * bk + 0.01; const bc = axis.clone().multiplyScalar(-8 + 45 * bk); beam.position.set(bc.x, 0.12, bc.z); beamMat.opacity = 0.45 * bk;
-    const sp = axis.clone().multiplyScalar(40); lblSun.position.set(sp.x, 9, sp.z); show(lblSun, t, tSum, tWin);
-    lblWin.position.set(sp.x, 9, sp.z); show(lblWin, t, tWin, T0(19));
+    const sp = axis.clone().multiplyScalar(2); lblSun.position.set(sp.x, 11.5, sp.z); show(lblSun, t, tSum, tWin);
+    lblWin.position.set(sp.x, 11.5, sp.z); show(lblWin, t, tWin, T0(19));
 
     // S19-S20 titles
     show(title, t, T0(19) + 0.5, T0(20)); show(sub, t, T0(19) + 1.0, T0(20));
@@ -364,25 +361,25 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: low tracking shot beside the haul team, sunrise behind
   dir.follow(0, (t, u) => { const z = zRig(t); return { pos: [HX - 7.5 + 2 * u, 1.3 + 1.2 * u, z + lerp(-1, 12, ease.cruise(u))], look: [HX + 6, 2.2, z + lerp(7, 9, u)] }; })
     .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 32, radius2: 25, height: 9, height2: 6, a0: 0.5, a1: -0.5, lookY: 1 }, push: 0 })
-    .add({ t0: T0(2) - 0.2, from: { pos: [3.5, 3.4, 22.5], look: [0, 1.9, 15] }, to: { pos: [9, 6.5, 33], look: [0, 1.2, 6] }, push: 0, drift: 0.25 })
-    .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 42, radius2: 30, height: 16, height2: 7, a0: 0.9, a1: -0.3, lookY: 2.5 }, push: 0 })
-    .follow(T0(5), (t, u) => { const z = zRig(t); return { pos: [HX + lerp(6, 4.5, u), lerp(2.6, 2.0, u), z + lerp(2.5, -1.5, u)], look: [HX, lerp(1.6, 2.4, u), z - 3] }; })
+    .add({ t0: T0(2) - 0.2, from: { pos: [3.5, 3.4, 22.5], look: [0, 1.9, 15] }, to: { pos: [13, 4.5, 29], look: [-2, 1.2, 9] }, push: 0, drift: 0.8 })
+    .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 40, radius2: 26, height: 15, height2: 6, a0: 1.2, a1: -0.6, lookY: 2.5 }, push: 0 })
+    .follow(T0(5), (t, u) => { const z = zRig(t); return { pos: [HX + lerp(5, 3.2, u), lerp(2.8, 1.8, u), z + lerp(4, -6, ease.cruise(u))], look: [HX, lerp(1.4, 2.2, u), z - lerp(1, 4, u)] }; })
     .follow(T0(6), (t, u) => { const z = zRig(t); return { pos: [HX + lerp(7, 5, u), lerp(2.0, 3.4, u), z + lerp(-2, 13, ease.cruise(u))], look: [HX, 1.4, z + lerp(3, 9, u)] }; })
-    .follow(T0(8), (t, u) => { const x = bx(t, 0); return { pos: [x + lerp(-4, 3, u), lerp(1.7, 2.6, u), BZ + lerp(5.5, 6.5, u)], look: [x - lerp(1, 7, u), 1.2, BZ] }; })
-    .add({ t0: T0(9), from: { pos: [PX + 4, 2.4, PZ + 10], look: [PX - 1, 1.0, PZ] }, to: { pos: [PX - 1, 3.4, PZ + 12.5], look: [PX - 2.5, 2.4, PZ] }, push: 0.06, drift: 0.2 })
-    .add({ t0: T0(11), from: { pos: [LX + 7, 1.6, LZ + 10], look: [LX, 1.4, LZ + 1.5] }, to: { pos: [LX + 2, 2.6, LZ + 11], look: [LX, 2.2, LZ + 1] }, drift: 0.2 })
+    .follow(T0(8), (t, u) => { const x = bx(t, 0); return { pos: [x + lerp(-5, -1, u), lerp(1.7, 2.6, u), BZ + lerp(5.5, 6.5, u)], look: [x - lerp(1, 3, u), 1.2, BZ] }; })
+    .add({ t0: T0(9), from: { pos: [PX + 7, 1.8, PZ + 8], look: [PX - 1, 1.0, PZ] }, to: { pos: [PX - 5, 4.2, PZ + 11], look: [PX - 2.5, 2.4, PZ] }, push: 0.06, drift: 0.35 })
+    .add({ t0: T0(11), from: { pos: [LX + 8, 1.4, LZ + 8], look: [LX, 1.4, LZ + 1.5] }, to: { pos: [LX - 2.5, 3.0, LZ + 8.5], look: [LX + 0.5, 2.2, LZ + 1] }, drift: 0.4 })
     .add({ t0: T0(12), from: { pos: [LX - 7, 2.4, CZ + 8], look: [LX, 1.6, CZ] }, to: { pos: [LX + 5, 6.0, CZ + 8.5], look: [LX, 3.6, LZ + 1.5] }, push: 0.05, drift: 0.2 })
     .add({ t0: T0(13), from: { pos: [LX - 3, 6.2, LZ + 8], look: [LX + 1, 3.8, LZ] }, to: { pos: [LX + 2, 4.4, LZ + 9], look: [LX + 2, 3.2, LZ] }, push: 0.05, drift: 0.2 })
     .follow(T0(14), (t, u) => {
-      const k = ease.cruise(u), d = lerp(5.5, 9.5, clamp((t - T0(14)) / 1.5));
-      const p = J.clone().addScaledVector(oJ, d).addScaledVector(tJ, lerp(-3.5, 3.0, k)); p.y = UH + lerp(1.6, 3.4, k);
+      const k = ease.cruise(u), d = lerp(4.5, 7.5, clamp((t - T0(14)) / 1.5));
+      const p = J.clone().addScaledVector(oJ, d).addScaledVector(tJ, lerp(-6.5, 6.0, k)); p.y = UH + lerp(1.4, 3.6, k);
       return { pos: p.toArray(), look: [J.x, UH + 0.8, J.z] };
     })
-    .follow(T0(16), (t, u) => { const k = ease.cruise(u), p = L18.clone().addScaledVector(oJ, lerp(5.2, 3.4, k)).addScaledVector(tJ, lerp(-2.5, 1.5, k)); p.y = UH + lerp(2.4, 1.6, k); return { pos: p.toArray(), look: [L18.x, UH + 1.4, L18.z] }; })
+    .follow(T0(16), (t, u) => { const k = ease.cruise(u), p = L18.clone().addScaledVector(oJ, lerp(5.2, 3.2, k)).addScaledVector(tJ, lerp(-4.5, 3, k)); p.y = UH + lerp(2.4, 1.6, k); return { pos: p.toArray(), look: [L18.x, UH + 1.4, L18.z] }; })
     .add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 34, radius2: 25, height: 15, height2: 8, a0: 0.4, a1: -1.0, lookY: 3 }, push: 0 })
-    .follow(T0(18), (t, u) => { const k = ease.cruise(u), p = axis.clone().multiplyScalar(lerp(-34, -20, k)); const l = axis.clone().multiplyScalar(90); return { pos: [p.x + 3 * (1 - k), lerp(7.5, 6.2, k), p.z], look: [l.x, lerp(5, 9, k), l.z] }; })
-    .add({ t0: T0(19), from: { pos: [44, 20, 48], look: [0, 9, 0] }, to: { pos: [25, 8, 28], look: [0, 10, 0] }, push: 0, drift: 0.3 })
-    .add({ t0: T0(20), orbit: { center: L19.toArray(), radius: 8, radius2: 5, height: 3.4, height2: 1.8, a0: 0.9, a1: -0.4, lookY: 1.2 }, push: 0 });
+    .follow(T0(18), (t, u) => { const k = ease.cruise(u), p = axis.clone().multiplyScalar(lerp(-36, -12, k)); const l = axis.clone().multiplyScalar(90); return { pos: [p.x + lerp(9, -5, k), lerp(13, 9.5, k), p.z + lerp(9, -5, k)], look: [l.x, lerp(4, 8, k), l.z] }; })
+    .add({ t0: T0(19), from: { pos: [50, 22, 52], look: [0, 9, 0] }, to: { pos: [22, 7, 25], look: [0, 10, 0] }, push: 0, drift: 0.6 })
+    .add({ t0: T0(20), orbit: { center: L19.toArray(), radius: 8, radius2: 4.5, height: 3.4, height2: 1.6, a0: 1.6, a1: -0.8, lookY: 1.2 }, push: 0 });
 
   // punches on the punchlines and numbers
   dir.punch([T0(2), T0(9), T0(14), at(/^30$/, T0(4)), t25t, t25k, at(/^200/), at(/^4$/, T0(11)), at(/^30$/, T0(17)), T0(19) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));

@@ -1,6 +1,6 @@
 # All videos
 
-213 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+216 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -66,6 +66,7 @@
 | [Fallingwater](videos/fallingwater.mp4) | Mill Run, Pennsylvania | 1937 | 79 s | [source](buildings/fallingwater/) |
 | [Farnsworth House](videos/farnsworth-house.mp4) | Plano, Illinois | 1951 | 79 s | [source](buildings/farnsworth-house/) |
 | [Flatiron Building](videos/flatiron-building.mp4) | New York | 1902 | 78 s | [source](buildings/flatiron-building/) |
+| [Florence Cathedral dome (Brunelleschi's Dome)](videos/florence-cathedral-dome.mp4) | Florence | 1436 | 78 s | [source](buildings/florence-cathedral-dome/) |
 | [Fondation Louis Vuitton](videos/fondation-louis-vuitton.mp4) | Paris | 2014 | 81 s | [source](buildings/fondation-louis-vuitton/) |
 | [Fuji Television Headquarters (Fuji Broadcasting Center)](videos/fuji-tv-building.mp4) | Odaiba, Tokyo, Japan | 1996 | 69 s | [source](buildings/fuji-tv-building/) |
 | [Galaxy SOHO](videos/galaxy-soho.mp4) | Beijing | 2012 | 79 s | [source](buildings/galaxy-soho/) |
@@ -117,6 +118,7 @@
 | [Lotus Temple (Baha'i House of Worship)](videos/lotus-temple.mp4) | New Delhi | 1986 | 79 s | [source](buildings/lotus-temple/) |
 | [Louvre Pyramid](videos/louvre-pyramid.mp4) | Paris | 1989 | 80 s | [source](buildings/louvre-pyramid/) |
 | [Lucy the Elephant](videos/lucy-the-elephant.mp4) | Margate City, New Jersey | 1881 | 69 s | [source](buildings/lucy-the-elephant/) |
+| [Machu Picchu](videos/machu-picchu.mp4) | Peru (near Cusco) | 1450 | 79 s | [source](buildings/machu-picchu/) |
 | [Maeslantkering (Maeslant storm surge barrier)](videos/maeslantkering.mp4) | Rotterdam (Hoek van Holland) | 1997 | 78 s | [source](buildings/maeslantkering/) |
 | [MahaNakhon (King Power Mahanakhon)](videos/mahanakhon.mp4) | Bangkok | 2016 | 75 s | [source](buildings/mahanakhon/) |
 | [Marina Bay Sands](videos/marina-bay-sands.mp4) | Singapore | 2010 | 80 s | [source](buildings/marina-bay-sands/) |
@@ -186,6 +188,7 @@
 | [St Paul's Cathedral](videos/st-pauls-cathedral.mp4) | London, England | 1710 | 77 s | [source](buildings/st-pauls-cathedral/) |
 | [Statue of Liberty (Liberty Enlightening the World)](videos/statue-of-liberty.mp4) | New York | 1886 | 78 s | [source](buildings/statue-of-liberty/) |
 | [Steinway Tower (111 West 57th Street)](videos/steinway-tower.mp4) | New York | 2021 | 77 s | [source](buildings/steinway-tower/) |
+| [Stonehenge](videos/stonehenge.mp4) | Wiltshire (Salisbury Plain, near Amesbury) | sarsen circle and trilithons c. 2500 BC (c. 2600-2400 BC) | 81 s | [source](buildings/stonehenge/) |
 | [Sydney Harbour Bridge](videos/sydney-harbour-bridge.mp4) | Sydney | 1932 | 78 s | [source](buildings/sydney-harbour-bridge/) |
 | [Sydney Opera House](videos/sydney-opera-house.mp4) | Sydney | 1973 | 80 s | [source](buildings/sydney-opera-house/) |
 | [Taipei 101](videos/taipei-101.mp4) | Taipei | 2004 | 78 s | [source](buildings/taipei-101/) |

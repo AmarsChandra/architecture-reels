@@ -1,0 +1,65 @@
+{
+ "building": "Palace of Versailles (fountains and the Machine de Marly)",
+ "city": "Versailles (near Paris)",
+ "architect": "Louis Le Vau / Jules Hardouin-Mansart (palace), Andre Le Notre (gardens), Arnold de Ville and Rennequin Sualem (Machine de Marly), the Francine family (fountains)",
+ "year": 1684,
+ "facts": [
+  {
+   "claim": "Supplying water to the fountains was a major problem: the site had no river and engineers had to bring water from far away; diverting the River Eure was even considered",
+   "source": "https://en.chateauversailles.fr/discover/history/key-dates/water-versailles"
+  },
+  {
+   "claim": "Early supply: a pump (Denis Jolly, 1664) lifted water from the Clagny pond into the chateau's reservoirs",
+   "source": "https://artsandculture.google.com/story/VgVh2KQp_S6hIA"
+  },
+  {
+   "claim": "Rainwater from the Saclay and Rambouillet plateaux was caught by about 140 km of ditches (rigoles) into ponds and reservoirs and sent to Versailles by gravity",
+   "source": "https://dumas.ccsd.cnrs.fr/dumas-01650024v1/file/PONS_rapport.pdf"
+  },
+  {
+   "claim": "By the end of Louis XIV's reign the gardens counted 1,600 water jets (four times more than today)",
+   "source": "https://en.chateauversailles.fr/discover/history/key-dates/water-versailles"
+  },
+  {
+   "claim": "There was never enough water to keep all the fountains running at the same time",
+   "source": "https://www.thevintagenews.com/2017/12/11/gardens-of-versailles/"
+  },
+  {
+   "claim": "Machine de Marly on the Seine: 14 waterwheels about 11.5-12 m in diameter driving more than 250 pumps (sources give 221 to 257)",
+   "source": "https://en.wikipedia.org/wiki/Machine_de_Marly"
+  },
+  {
+   "claim": "Pumps worked in relays (three levels) up the hillside, raising water 162 m above the river",
+   "source": "https://en.wikipedia.org/wiki/Machine_de_Marly"
+  },
+  {
+   "claim": "The wheels were driven by the Seine itself, using a weir/dam head of about 3.1 m",
+   "source": "https://en.wikipedia.org/wiki/Machine_de_Marly"
+  },
+  {
+   "claim": "Work began 1681; machine completed and tested by 13 June 1684; in use until 1817",
+   "source": "https://en.wikipedia.org/wiki/Machine_de_Marly"
+  },
+  {
+   "claim": "At the top, the Louveciennes aqueduct, 643 m long with 36 arches, completed 1685, carried the water on toward reservoirs at Marly/Louveciennes and Versailles",
+   "source": "https://en.wikipedia.org/wiki/Aqueduc_de_Louveciennes"
+  },
+  {
+   "claim": "Described as a costly and noisy contraption",
+   "source": "https://static-prod.lib.princeton.edu/versailles/item/883/index.html"
+  },
+  {
+   "claim": "Because water was short, fountain staff started the fountains in turn as the king passed by, with a whistle signal to stop one and start the next",
+   "source": "https://en.chateauversailles.fr/node/1635"
+  },
+  {
+   "claim": "Hall of Mirrors: 357 mirrors on 17 arches opposite the windows, showing French mirror-making could rival Venice; made by the new royal mirror works (later Saint-Gobain); hall about 73 m long",
+   "source": "https://en.chateauversailles.fr/discover/estate/palace/hall-mirrors"
+  },
+  {
+   "claim": "Derived comparison: an 11.5-12 m wheel is taller than a three-storey house (~3 m per storey)",
+   "source": "derived from the 11.5-12 m wheel diameter",
+   "derived": true
+  }
+ ]
+}

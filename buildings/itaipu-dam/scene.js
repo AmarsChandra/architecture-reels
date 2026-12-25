@@ -80,7 +80,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 220; n++) { const m = kit.box(scene, [3 + rF() * 6, 0.15, 0.6 + rF() * 0.8], 0, [0, 0, 0], { material: foamMat }); m.castShadow = false; ripples.push({ m, x0: rF() * 600, z: (rF() - 0.5) * 700, v: 3 + rF() * 5 }); }
   // rapids near the hook path + boulders along both cliff feet
   const rapids = [];
-  for (let n = 0; n < 500; n++) { const m = kit.box(scene, [2.5 + rF() * 5, 0.18, 0.5 + rF() * 0.8], 0, [0, 0, 0], { material: foamMat }); m.castShadow = false; rapids.push({ m, x0: rF() * 460, z: -82 + rF() * 70, v: 20 + rF() * 16 }); }
+  for (let n = 0; n < 900; n++) { const m = kit.box(scene, [2.5 + rF() * 5, 0.18, 0.5 + rF() * 0.8], 0, [0, 0, 0], { material: foamMat }); m.castShadow = false; rapids.push({ m, x0: rF() * 500, z: -82 + rF() * 70, v: 20 + rF() * 16 }); }
   const bould = [];
   for (const s of [-1, 1]) for (let n = 0; n < 260; n++) { const w = 2 + rF() * 5; bould.push({ p: [-750 + rF() * 1500, rF() * 30 + w * 0.3, s * (RZ - 0.5 - rF() * 2.5)], s: [w, w * 0.8, w], r: rF() * 3, c: SOIL[n % 4] }); }
   instBoxes(scene, kit.mat(0xffffff), bould);
@@ -153,7 +153,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- the dam ----------------
   const solidMat = kit.mat(conc, { unique: true, transparent: true, opacity: 1 });
-  const solid = prism(scene, DAM_PROFILE, 2 * 84, solidMat, -84);
+  const solidG = new THREE.Group(); scene.add(solidG);
+  const solid = prism(solidG, DAM_PROFILE, 2 * 84, solidMat, -84);
+  const seamMat = kit.mat(0xa9a297);
+  const xf = y => TOE - 64 * y / H + 0.35;
+  for (let y = 7; y < H; y += 7) kit.rod(solidG, [xf(y), y, -84], [xf(y), y, 84], 0.45, 0, { material: seamMat });
+  for (let z = -84 + BW; z < 84; z += BW) kit.rod(solidG, [xf(0), 0, z], [xf(H), H, z], 0.4, 0, { material: seamMat });
   const dim = kit.rod(scene, [80, 0, -60], [80, H, -60], 0.8, 0xff3b2a);
   const damMat = kit.mat(conc, { unique: true });
   const skinMat = kit.mat(0xd3ccc0, { unique: true });
@@ -285,7 +290,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblCh = L('2 KM · 90 M DEEP', [-30, 84, 140], 13);
   const lbl50 = L('50,000,000 t', [300, 82, 232], 13);
   const lbl58 = L('58 t DYNAMITE', [-240, 74, 92], 13, { color: '#ffd09a' });
-  const lbl196 = L('196 m', [80, H + 9, -60], 9);
+  const lbl196 = L('196 m', [80, 58, -50], 9);
   const lblHol = L('−1/3 CONCRETE', [36, H + 30, 0], 16);
   const lbl8 = L('≈ 8 KM', [4, 150, 300], 26);
   const lblRock = L('ROCK + EARTH', [4, 132, 330], 16);
@@ -334,7 +339,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const x = -750 + wrap(f.x0 + f.v * t, 0, 1500); f.m.position.set(x, RW + 0.06, f.z);
       f.m.visible = !(drain > 0.05 && Math.abs(x) < 138) && !(resLvl > 0 && x < 2) && !(t < T0(4) && t >= T0(1) + 0.5 && Math.abs(x) < 10);
     });
-    rapids.forEach(f => { const x = -440 + wrap(f.x0 + f.v * t, 0, 460); f.m.position.set(x, RW + 0.07, f.z); f.m.visible = t < T0(1); });
+    rapids.forEach(f => { const x = -480 + wrap(f.x0 + f.v * t, 0, 500); f.m.position.set(x, RW + 0.07, f.z); f.m.visible = t < T0(1); });
     ripples.forEach(r => { const x = -620 + wrap(r.x0 + r.v * t, 0, 600); r.m.position.set(x, resLvl + 0.08, r.z); r.m.visible = resLvl > RW + 2 && x < -14; });
     boats.forEach(b => { const x = wrap(b.x0 + b.v * t, -400, 700); b.g.position.set(x, RW + Math.sin(t * 2.5 + b.z) * 0.2, b.z); b.g.visible = t < T0(1) && !(x > -30 && x < 30); });
     trees.forEach(tr => (tr.visible = !(flooded && tr.position.x < -8)));
@@ -380,10 +385,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     mixers.forEach(m => { const on = t >= T0(7) && t < T0(13); m.g.visible = on; if (on) m.g.position.set(m.x, 0, wrap(m.z0 + m.v * t, -80, 80)); m.g.rotation.y = m.v > 0 ? -Math.PI / 2 : Math.PI / 2; });
 
     // the dam
-    const rise = prog(t, T0(8) + 0.2, 1.8, ease.out);
-    solid.visible = t >= T0(8) && t < T0(10); solid.scale.y = Math.max(0.01, rise);
     const xr = t >= T0(9) ? prog(t, T0(9) + 0.1, 0.8) : 0;
-    solidMat.opacity = 1 - 0.85 * xr; solidMat.depthWrite = xr < 0.5;
+    const rise = prog(t, T0(8) + 0.2, 1.8, ease.out);
+    solidG.visible = t >= T0(8) && t < T0(10); solidG.scale.y = Math.max(0.01, rise); solidG.children.forEach(o => { if (o !== solid) o.visible = xr < 0.2; });
+        solidMat.opacity = 1 - 0.85 * xr; solidMat.depthWrite = xr < 0.5;
     hollow.visible = t >= T0(9);
     fins.forEach((f, n) => { const k = prog(t, T0(9) + 0.4 + (n >> 1) * 0.06, 0.5, ease.back); f.scale.set(1, Math.max(0.01, k), 1); });
     hollow.children.forEach(o => { if (!fins.includes(o)) o.visible = t >= T0(9) + 0.3; });
@@ -467,14 +472,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return new THREE.Vector3(...a.from.look).lerp(new THREE.Vector3(...a.to.look), k);
   };
   const zg = zG;
-  dir.add({ t0: 0, from: { pos: [-40, 9, -70], look: [-140, 11, -45] }, to: { pos: [-250, 15, -66], look: [-360, 11, -30] }, ease: ease.linear, push: 0, drift: 0.1 })   // S0 hook: low fast flight
+  dir.add({ t0: 0, from: { pos: [-15, 7, -71], look: [-115, 10, -46] }, to: { pos: [-290, 13, -67], look: [-400, 10, -32] }, ease: ease.linear, push: 0, drift: 0.1 })   // S0 hook: low fast flight
     .add({ t0: T0(1), from: { pos: [-62, 28, 66], look: [0, 12, 4] }, to: { pos: [-30, 19, 44], look: [0, 10, -12] }, drift: 0.4 })                                   // S1 blocks drop
     .add({ t0: T0(2), from: { pos: [-48, 40, 70], look: [0, 8, -8] }, to: { pos: [118, 48, 74], look: [150, 6, -10] }, push: 0 })          // S2-S3 washed away
     .add({ t0: T0(4), from: { pos: [-300, 105, 250], look: [-215, 8, 135] }, to: { pos: [10, 100, 255], look: [85, 8, 135] }, push: 0.05 })             // S4 dig
     .add({ t0: T0(5), from: { pos: [96, 52, 214], look: [150, GT + 2, 192] }, to: { pos: [176, 50, 222], look: [260, GT + 6, 205] }, push: 0.05 })     // S5 trucks
     .add({ t0: T0(6), from: { pos: [-345, 110, -40], look: [-240, 25, 100] }, to: { pos: [-255, 130, -25], look: [-150, 15, 135] }, push: 0 })              // S6 blast
     .add({ t0: T0(7), from: { pos: [-108, 16, -58], look: [0, 6, 0] }, to: { pos: [-70, 28, -82], look: [20, 6, 10] } })                                 // S7 dry bed
-    .add({ t0: T0(8), from: { pos: [235, 78, -150], look: [40, 34, -10] }, to: { pos: [195, 92, -112], look: [40, 46, -10] }, drift: 0.35 })                               // S8 solid wall
+    .add({ t0: T0(8), from: { pos: [158, 16, 82], look: [50, 32, 18] }, to: { pos: [146, 24, -78], look: [50, 38, -36] }, push: 0, drift: 0.05 })                               // S8 solid wall
     .add({ t0: T0(9), orbit: { center: [36, 0, 0], radius: 175, radius2: 140, height: 75, height2: 100, a0: 2.35, a1: 1.25, lookY: 45 }, push: 0 })     // S9 hollow
     .add({ t0: T0(10), from: { pos: [-70, 150, -40], look: [4, 85, 70] }, to: { pos: [-110, 175, 240], look: [4, 70, 430] }, push: 0 })                // S10-S11 8 km axis
     .add({ t0: T0(12), from: { pos: [-200, 135, 190], look: [0, 60, 300] }, to: { pos: [-170, 125, 360], look: [0, 64, 500] }, push: 0 })                // S12-S13 embankment + reservoir

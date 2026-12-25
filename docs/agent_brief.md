@@ -37,6 +37,7 @@ Create `buildings/SLUG/` with `facts.json`, `script.json`, `scene.js` (+ optiona
    - Use `kit.isClear()` so close shots aren't blocked.
    - Labels and bubbles must stay inside the frame and readable. The engine slides overlays back in, but oversized or detached labels are your problem; `render.js` warns about clipping.
    - Labels must never be hidden behind geometry or overlap each other. After building the scene, run `scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; })` so labels draw on top, and give any two labels that are visible at the same time at least one label-height of vertical gap. Check every label moment in your stills.
+   - The final render burns captions into a band across the middle of the frame (about 42–58% of the height). Keep titles, subtitles, labels and speech bubbles out of that band, above or below it. The reveal subtitle especially must not sit on the caption line.
    - Don't edit `factory/` or other projects. Don't import across projects. Prefix shared-scratchpad files with `SLUG-`.
 5. **Check**
    - Framing stills: `node factory/tools/render.js SLUG --stills <times> --size 540`. Tile them with ffmpeg and look with Read; fix anything off-screen, blocked, tiny or unreadable.
