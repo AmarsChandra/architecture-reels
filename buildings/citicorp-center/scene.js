@@ -314,8 +314,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl16 = L(scene, '1 IN 16 YEARS', [0, SH + STILT + 45, 0], 24, { color: '#ffd2c4', stroke: '#c2341c' });
   const lblPower = L(body, 'POWER OFF', [0, SH + 9, 0], 4.5, { color: '#ffd2c4', stroke: '#c2341c' });
   const lblNight = L(scene, 'NIGHT SHIFT', [W2 + 20, 175, 0], 10);
-  const title = L(scene, 'CITICORP CENTER', [0, SH + STILT + 70, 0], 26);
-  const sub = L(scene, 'New York · 1977', [0, SH + STILT + 50, 0], 12);
+  const title = L(scene, 'CITICORP CENTER', [0, 292, 0], 26);
+  const sub = L(scene, 'New York · 1977', [0, 252, 0], 12);
 
   // ---------------- sky / night ----------------
   let savedBg = null, savedFog = null, myBg = null;
@@ -423,7 +423,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     joints.forEach((j, n) => {
       j.g.visible = bOn;
       const rattle = inS(t, 14) ? 1 : inS(t, 13) ? prog(t, T0(13) + D(13) * 0.6, 1) : 0;
-      j.bolts.forEach((b, m) => { b.position.z = 1.15 + rattle * 0.12 * Math.sin(t * 38 + m * 1.7 + n); b.rotation.z = rattle * Math.sin(t * 23 + m) * 0.4; });
+      j.bolts.forEach((b, m) => { b.position.z = 1.15 + rattle * 0.3 * Math.sin(t * 38 + m * 1.7 + n); b.rotation.z = rattle * Math.sin(t * 23 + m) * 0.8; b.rotation.x = rattle * Math.sin(t * 29 + m) * 0.25; });
       const wi = NIGHT_J.indexOf(n);
       const wStart = wi < 0 ? T0(16) + 4.0 : T0(16) + 0.6 + wi * 0.45;
       j.weld.visible = t >= wStart && t < T0(18);
@@ -486,6 +486,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const al = u * 220, side = s.o;
       s.m.position.set(dx * al - dz * side, s.y + (inS(t, 15) ? -u * 30 : 0), dz * al + dx * side);
       s.m.rotation.set(0, -wa, inS(t, 15) ? -0.15 : 0);
+      if (inS(t, 14) && n < 30) { const q = ((t * 0.9 * s.sp + s.u) % 1) * 2 - 1; s.m.position.set(JW.x + 2 + (n % 4) * 0.8 + dx * q * 40, JW.y - 6 + (n % 7) * 2.2, JW.z + dz * q * 40 + ((n * 7) % 11) - 5); s.m.scale.set(0.5, 0.5, 0.5); } else s.m.scale.set(1, 1, 1);
     });
     arrowsW.visible = inS(t, 13) && t > T0(13) + 1.0;
     const wk = clamp(-wa / (Math.PI / 4));
@@ -528,7 +529,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (onMap) {
       const u = clamp((t - T0(18)) / (D(18) + 0.12));
       const [sx, sz] = stormPath(u); storm.position.set(sx, 0, sz);
-      spiral.rotation.y = t * 1.6; storm.scale.setScalar(1 - 0.25 * prog(t, T0(18) + D(18) * 0.6, 1.5));
+      spiral.rotation.y = t * 3.0; storm.scale.setScalar(1 - 0.25 * prog(t, T0(18) + D(18) * 0.6, 1.5));
       pin.position.y = 24 + Math.abs(Math.sin(t * 6)) * 3;
     }
     showPop(lblNY, t, T0(18) + 0.2, T0(18) + D(18) * 0.45);
@@ -574,7 +575,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       return { pos: [lerp(p0[0] + d, p1[0], k), lerp(p0[1], p1[1], k), lerp(p0[2] + d, p1[2], k)], look: [lerp(l0[0], l1[0], k), lerp(l0[1], l1[1], k), lerp(l0[2], l1[2], k)] };
     })
     // S14 close on a bolted joint
-    .add({ t0: T0(14), from: { pos: [JW.x + 13, JW.y + 4, JW.z + 9], look: [JW.x, JW.y, JW.z] }, to: { pos: [JW.x + 8, JW.y + 1, JW.z - 4], look: [JW.x, JW.y - 0.5, JW.z] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(14), from: { pos: [JW.x + 20, JW.y + 10, JW.z + 16], look: [JW.x, JW.y + 1, JW.z] }, to: { pos: [JW.x + 7, JW.y - 3, JW.z - 9], look: [JW.x, JW.y - 1, JW.z] }, push: 0, drift: 0.5 })
     // S15 power out: damper close, pull out to the leaning tower in the storm
     .follow(T0(15), (t, u) => {
       const k = ease.inOut(u);
@@ -588,13 +589,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S18 hurricane on the map, camera follows the storm/NYC midpoint
     .follow(T0(18), (t, u) => {
       const [sx, sz] = stormPath(clamp(u)); const cx = MX + sx * 0.5, cz = MZ + sz * 0.5;
-      return { pos: [cx - 30 + 40 * u, 420 - 40 * u, cz + 200], look: [cx, 0, cz] };
+      return { pos: [cx - 40 + 60 * u, 300 - 40 * u, cz + 170], look: [cx, 0, cz - 10] };
     })
     // S19-S20 golden reveal, then sweep in to Gus on the crown
     .follow(T0(19), (t, u) => {
       const k1 = ease.inOut(clamp((t - T0(19)) / (T0(20) - T0(19)))), k2 = ease.inOut(clamp((t - T0(20)) / (T1(20) + 0.8 - T0(20))));
-      const a = lerp(-2.05, -1.7, k1) + k2 * 0.9, r = lerp(lerp(300, 245, k1), 42, k2), h = lerp(lerp(14, 50, k1), top + 6, k2);
-      const ly = lerp(lerp(115, 140, k1), top - 12, k2);
+      const a = lerp(-2.15, -1.5, k1) + k2 * 0.9, r = lerp(lerp(350, 290, k1), 24, k2), h = lerp(lerp(40, 85, k1), top + 3, k2);
+      const ly = lerp(lerp(150, 165, k1), top - 12, k2);
       return { pos: [Math.sin(a) * r, h, Math.cos(a) * r], look: [0, ly, 0] };
     });
   // drop filler towers that would block a shot: sample the camera every 0.05 s and cast a ray toward the subject
@@ -611,6 +612,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const r = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), u = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
         ray.set(cp, fwd.clone().addScaledVector(r, ox).addScaledVector(u, oy).normalize());
         all.forEach((e, i) => { if (kill.has(i)) return; if (e.b.containsPoint(cp)) { kill.add(i); return; } const q = ray.intersectBox(e.b, hit); if (q && q.distanceTo(cp) < len) kill.add(i); });
+      }
+      if (t >= T0(19) || (t >= T0(1) && t < T0(8))) for (const ty of [8, 30]) {      // keep the stilts visible in wide shots
+        const tgt = V3(0, ty, 0), l2 = cp.distanceTo(tgt); ray.set(cp, tgt.clone().sub(cp).normalize());
+        all.forEach((e, i) => { if (kill.has(i)) return; const q = ray.intersectBox(e.b, hit); if (q && q.distanceTo(cp) < l2 - 30) kill.add(i); });
       }
     }
     const keepA = [], keepB = [];

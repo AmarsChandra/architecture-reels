@@ -69,7 +69,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const m = new THREE.Mesh(geo, vcMat({ roughness: 0.95 })); m.receiveShadow = true; m.castShadow = false; scene.add(m);
   }
   // water: strip over the strait + open sea to the south, scrolling speckle texture
-  const texWater = speckleTex({ base: '#6fb3d2', seed: 13, period: 40, specks: [{ color: '#a9d6ea', n: 260, r0: 4, r1: 14, flat: 0.25 }, { color: '#4f97ba', n: 180, r0: 4, r1: 12, flat: 0.25 }] });
+  const texWater = speckleTex({ base: '#6fb3d2', seed: 13, period: 30, specks: [{ color: '#d4eef8', n: 420, r0: 4, r1: 12, flat: 0.25 }, { color: '#3f86ad', n: 320, r0: 4, r1: 11, flat: 0.25 }] });
   const waterMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: texWater, roughness: 0.3, metalness: 0.1, transparent: true, opacity: 0.9, depthWrite: false });
   const waterPlane = (w, d, x, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), waterMat); m.rotation.x = -Math.PI / 2; m.position.set(x, 0, z);
     const uv = m.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) - 0.5) * w + x, (uv.getY(i) - 0.5) * d - z); scene.add(m); return m; };
@@ -185,7 +185,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const g = ship(scene, { L: big ? 95 : 60, W: big ? 15 : 11, hull: [0x2f3a4a, 0x7a2e2e, 0x2e4a6b, 0x3c5a3c][n % 4], seed: n + 3, stack: big ? 3 : 2 });
     lane.push({ g, x: x + ((n * 13) % 9) - 4, d, z0: -900 + ((n * 431) % 1600), v: 9 + (n % 4) * 2 });
   }
-  lane[2].z0 = 190 - 33.6 * 1.9 - lane[2].v * 1.9; lane[3].z0 = 190 - 33.6 * 3.1 + lane[3].v * 3.1; lane[2].x = -20; lane[3].x = 21; lane[5].z0 = -40; lane[0].z0 = -10;
+  const hookShip = (s, x, tm) => { s.x = x; s.z0 = 200 - 50.4 * tm - s.d * s.v * tm; };
+  hookShip(lane[4], 17, 0.35); hookShip(lane[2], -15, 1.4); hookShip(lane[3], 16, 2.5); hookShip(lane[1], -16, 3.4); lane[5].z0 = -40; lane[0].z0 = -10;
   const laneZ = (s, t) => -900 + ((((s.z0 + s.d * s.v * t) + 900) % 1600) + 1600) % 1600;
   const ferries = [[-230, 9], [160, -8], [-120, 11], [300, -10]].map(([z, v], n) => ({ g: ferry(scene, [0x2f5fa8, 0xe86a5c, 0x2f5fa8, 0xf2b632][n]), z, v, x0: n * 170 }));
   // queue ships for the bridge beat
@@ -267,12 +268,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const schools = [];
   { const r = rng(31);
     for (let s = 0; s < 14; s++) {
-      const top = s % 2 === 0, cx = s < 8 ? -30 + r() * 90 : -150 + r() * 300, cy = top ? -5 - r() * 10 : -24 - r() * 18, n = 7 + Math.floor(r() * 6);
+      const top = s % 2 === 0, cx = s < 10 ? -28 + r() * 36 : -150 + r() * 300, cy = top ? -5 - r() * 10 : -24 - r() * 18, n = 7 + Math.floor(r() * 6);
       const col = top ? [0xf2c14e, 0xffffff, 0x9fd3e6][s % 3] : [0xe86a5c, 0xd0d6dc, 0x6cc3a0][s % 3];
       const fs = []; for (let i = 0; i < n; i++) { const f = fish(scene, col, 0.9 + r() * 0.5); fs.push({ f, o: [(r() - 0.5) * 9, (r() - 0.5) * 4, (r() - 0.5) * 9], ph: r() * 6 }); }
       schools.push({ fs, cx, cy, z0: -200 + r() * 400, v: vCur(cy) * (0.9 + r() * 0.4) });
     } }
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry(700, 500, 60, 40), new THREE.MeshBasicMaterial({ color: 0x7fe0ff, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false }));
+  const haloTex = speckleTex({ base: '#5fc8e8', seed: 17, period: 14, specks: [{ color: '#ffffff', n: 220, r0: 3, r1: 9, flat: 0.4 }, { color: '#1d6f8f', n: 160, r0: 3, r1: 8, flat: 0.4 }] });
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(700, 500, 60, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, map: haloTex, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false }));
+  { const uv = halo.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) - 0.5) * 700, (uv.getY(i) - 0.5) * 500); }
   halo.rotation.x = -Math.PI / 2; halo.position.y = SPLIT; scene.add(halo);
   const haloPos = halo.geometry.attributes.position, haloBase = Float32Array.from(haloPos.array);
   const arrows = [];
@@ -339,6 +342,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(station, [90, 1.2, 40], 0xd8d3c8, [0, 0, 18]);                    // platform (front)
   kit.box(station, [90, 0.3, 10], 0x6e6a63, [0, -0.3, -6]);                // track bed
   for (const z of [-4.6, -7.4]) kit.box(station, [90, 0.25, 0.25], 0x8e959c, [0, 0, z]);
+  { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cg = cv.getContext('2d'); cg.fillStyle = '#a9cfe0'; cg.fillRect(0, 0, 64, 64); cg.fillStyle = '#6f9bb0'; cg.fillRect(0, 0, 64, 3); cg.fillRect(0, 0, 3, 64);
+    const tt = new THREE.CanvasTexture(cv); tt.colorSpace = THREE.SRGBColorSpace; tt.wrapS = tt.wrapT = THREE.RepeatWrapping; tt.repeat.set(1 / 1.2, 1 / 1.2);
+    const wm = new THREE.MeshStandardMaterial({ color: 0xffffff, map: tt, roughness: 0.6 }); const w = new THREE.Mesh(new THREE.PlaneGeometry(90, 12), wm); w.position.set(0, 5.7, -11.45); station.add(w);
+    const uv = w.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) - 0.5) * 90, (uv.getY(i) - 0.5) * 12); }
   kit.box(station, [90, 12, 1], 0x9fc6d8, [0, -0.3, -12]);                 // back wall
   kit.box(station, [90, 1.2, 1.02], 0xe8402f, [0, 4.6, -11.98]);
   kit.box(station, [90, 1, 52], 0xeeeeea, [0, 11, 12]);                    // ceiling
@@ -368,7 +375,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   [title, sub].forEach(l => (l.visible = false));
 
   // ---------------- underwater / underground dressing ----------------
-  const marine = particleField(scene, 2600, [110, 60, 110], { color: 0xeaffff, size: 0.55, opacity: 0.8, seed: 5 });
+  const marine = particleField(scene, 4500, [80, 50, 80], { color: 0xeaffff, size: 0.42, opacity: 0.85, seed: 5 });
   const soil = particleField(scene, 1600, [80, 50, 80], { color: 0xd9bf94, size: 0.45, opacity: 0.85, seed: 8 });
   const shafts = []; { const r = rng(55), sm2 = new THREE.MeshBasicMaterial({ color: 0xdff8ff, transparent: true, opacity: 0.09, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
     for (let i = 0; i < 46; i++) { const w = 3 + r() * 7, m = new THREE.Mesh(new THREE.PlaneGeometry(w, 70), sm2); m.position.set(-300 + r() * 600, -35, -120 + r() * 240); scene.add(m); shafts.push({ m, x: m.position.x, ph: r() * 6 }); } }
@@ -404,12 +411,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       f.g.position.set(Math.sign(f.v) > 0 ? x : -x, 0, f.z); f.g.rotation.y = dirp > 0 ? 0 : Math.PI; });
 
     // S1 bridge build + train, S2-3 queue and collapse
-    bridge.visible = bridgeEra; bridgeTrain.visible = t >= T0(1) + 0.6 && t < T0(4);
+    bridge.visible = bridgeEra; bridgeTrain.visible = t >= T0(1) + 0.4 && t < T0(4);
     const fall = prog(t, T1(3) - 1.3, 1.3, ease.in);
     piers.forEach((p, i) => { const k = prog(t, T0(1) + i * 0.06, 0.6, ease.out); const s = Math.max(0.01, k * (1 - fall)); p.m.scale.y = s; p.m.position.y = p.gy + p.h * s / 2; });
     decks.forEach((d, i) => { const k = prog(t, T0(1) + 0.5 + i * 0.05, 0.5, ease.out); d.g.visible = k > 0.01; d.g.scale.set(Math.max(0.01, k), 1, 1);
       const f = clamp(fall * 1.2 - (i % 4) * 0.06); d.g.position.y = 10 - 22 * f * f; d.g.rotation.z = (d.r - 2) * 0.12 * f; d.g.rotation.x = (i % 2 ? 1 : -1) * 0.2 * f; });
-    bridgeTrain.position.set(-170 + (t - T0(1) - 0.6) * 40, 11, 0); bridgeTrain.visible = bridgeTrain.visible && fall < 0.05;
+    bridgeTrain.position.set(-190 + (t - T0(1) - 0.4) * 46, 11, 0); bridgeTrain.visible = bridgeTrain.visible && fall < 0.05;
     showPop(crack, t, T1(3) - 1.35, T0(4)); crack.position.set(40, 34, 0);
     queue.forEach(q => { q.g.visible = t >= T0(2) - 0.3 && t < T0(4); const k = prog(t, q.a, q.d, ease.out); q.g.position.set(q.x, Math.sin(t * 1.5 + q.x) * 0.2, lerp(q.z0, q.z1, k)); q.g.rotation.y = q.dir < 0 ? Math.PI / 2 : -Math.PI / 2; });
     honks.forEach((b, n) => { const q = queue[[0, 3][n]]; b.position.set(q.g.position.x - 4, 30, q.g.position.z); showPop(b, t, T0(3) + 0.3 + n * 0.9, T1(3) - 1.3); });
@@ -439,7 +446,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S8-S9 currents
     const curOn = t >= T0(8) && t < T0(10);
     arrows.forEach(a => { a.g.visible = curOn; const v = a.top ? 12 : -8; const z = -70 + ((((a.z0 + v * (t - T0(8))) % 140) + 140) % 140); a.g.position.set(a.x, a.y, z); });
-    halo.material.opacity = curOn ? 0.22 : 0;
+    halo.material.opacity = curOn ? 0.5 : 0; haloTex.offset.set(t * 0.02, -t * 0.03);
     if (curOn) { for (let i = 0; i < haloPos.count; i++) { const x = haloBase[i * 3], y = haloBase[i * 3 + 1]; haloPos.setZ(i, Math.sin(x * 0.05 + t * 2) * 0.8 + Math.cos(y * 0.07 - t * 1.6) * 0.6); } haloPos.needsUpdate = true; }
     showPop(lblFresh, t, T0(9) + 0.2, T0(10)); showPop(lblSalty, t, T0(9) + 1.6, T0(10));
     lblFresh.position.set(5, -4, 22); lblSalty.position.set(5, -40, 22);
@@ -498,23 +505,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     gusShip.visible = t >= T0(20); gusShip.position.set(-70, Math.sin(t * 1.2) * 0.2, -120 + (t - T0(20)) * 9); gusShip.rotation.y = -Math.PI / 2; gusShip.updateMatrixWorld();
     // S18 station + Gus gag
-    const arr = prog(t, T0(18) - 0.2, 1.6, ease.out);
-    stTrain.position.x = lerp(60, 14, arr);
-    passengers.forEach((p, n) => (p.position.y = 1.2 + Math.abs(Math.sin(t * 5 + n)) * 0.08));
+    const arr = prog(t, T0(18) - 0.6, 2.2, ease.out);
+    stTrain.position.x = lerp(90, 14, arr);
+    passengers.forEach((p, n) => { const x0 = p.userData.x0 ?? (p.userData.x0 = p.position.x); p.position.x = 2 + ((x0 - 2 + t * (1.2 + (n % 3) * 0.4)) % 34); p.position.y = 1.2 + Math.abs(Math.sin(t * 6 + n)) * 0.1; });
     let gOn = false;
     if (inS(t, 18)) {
-      gOn = true; const hop = prog(t, T0(18) + 1.5, 1.4, ease.inOut);
+      gOn = true; gus.scale.setScalar(0.75); const hop = prog(t, T0(18) + 1.5, 1.4, ease.inOut);
       const gx = stTrain.position.x - 24.8 + 1.5, z = lerp(-6, 1.5, hop), y = lerp(2.2, 1.2, hop) + Math.abs(Math.sin(hop * Math.PI * 3)) * 0.9 * (hop < 1 ? 1 : 0);
       gus.position.set(ST.x + gx, ST.y + y, ST.z + z); gus.rotation.y = hop < 1 ? -Math.PI / 2 : -Math.PI / 2 + 0.6 + Math.sin(t * 3) * 0.15; gus.userData.flap(t, hop > 0.05 && hop < 0.95);
       passport.visible = true; passport.rotation.x = hop >= 1 ? Math.sin(t * 8) * 0.25 : 0;
     } else if (t >= T0(21) - 0.2) {
       gOn = true; passport.visible = false; const k = prog(t, T0(21) - 0.2, 1.3, ease.out);
       const top = new THREE.Vector3(-40 + 3, 20.1, 0).applyMatrix4(gusShip.matrixWorld);
-      gus.position.set(top.x + lerp(-30, 0, k), top.y + lerp(22, 0, k), top.z + lerp(-20, 0, k)); gus.rotation.y = 0.6 + Math.sin(t * 2) * 0.2 * (k >= 1); gus.userData.flap(t, k < 0.98);
+      gus.scale.setScalar(2.2); gus.position.set(top.x + lerp(-30, 0, k), top.y + lerp(22, 0, k), top.z + lerp(-20, 0, k)); gus.rotation.y = 0.6 + Math.sin(t * 2) * 0.2 * (k >= 1); gus.userData.flap(t, k < 0.98);
     }
     gus.visible = gOn;
     stampBub.position.set(gus.position.x + 0.2, gus.position.y + 1.6, gus.position.z); showPop(stampBub, t, T0(18) + 3.0, T0(19));
-    nextBub.position.set(gus.position.x + 0.5, gus.position.y + 2.2, gus.position.z); showPop(nextBub, t, T0(21) + 0.9, 1e9);
+    nextBub.position.set(gus.position.x + 0.5, gus.position.y + 3.4, gus.position.z); showPop(nextBub, t, T0(21) + 0.9, 1e9);
 
     // S19-S20 finale train + x-ray tube
     const xr = t >= T0(19) ? prog(t, T0(19), 0.6) : 0;
@@ -532,13 +539,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera));
   const e1 = elA.position, R0 = rigSeg.userData.final;
-  dir.add({ t0: 0, from: { pos: [-2, 7, 190], look: [-6, 6, 60] }, to: { pos: [2, 11, 70], look: [6, 7, -80] }, ease: ease.linear, push: 0, drift: 0.15 })
-    .add({ t0: T0(1), from: { pos: [-150, 18, 42], look: [-110, 11, 0] }, to: { pos: [-62, 15, 30], look: [-30, 11, 0] }, drift: 0.2 })
-    .add({ t0: T0(2), from: { pos: [70, 16, 40], look: [20, 14, 140] }, to: { pos: [-90, 85, -110], look: [0, 6, 140] }, ease: ease.inOut, push: 0, drift: 0.15 })
-    .add({ t0: T0(4), from: { pos: [-30, 18, 60], look: [0, -20, 0] }, to: { pos: [-55, -36, 30], look: [10, -52, 0] }, ease: ease.inOut, push: 0, drift: 0.2 })
-    .add({ t0: T0(5), from: { pos: [DOCK.x0 - 20, 30, DOCK.z0 - 40], look: [DXC, DOCK.y + 2, DZC] }, to: { pos: [e1.x + 10, DOCK.y + 14, DOCK.z0 - 2], look: [e1.x + 30, DOCK.y + 3, e1.z] }, push: 0.05, drift: 0.25 })
-    .follow(T0(7), (t, u) => { const p = elA.position; return { pos: [p.x + 30 - 50 * u, 26 - 6 * u, p.z - 60 + 12 * u], look: [p.x - 12 - 18 * u, -3, p.z] }; })
-    .add({ t0: T0(8), from: { pos: [-48, -16, -34], look: [10, -20, 10] }, to: { pos: [-30, -24, -8], look: [15, -22, 22] }, push: 0.05, drift: 0.35 })
+  dir.add({ t0: 0, from: { pos: [-1, 8, 200], look: [-26, 5, 110] }, to: { pos: [1, 10, 20], look: [24, 7, -90] }, ease: ease.linear, push: 0, drift: 0.1 })
+    .add({ t0: T0(1), from: { pos: [-205, 14, 20], look: [-160, 10, 0] }, to: { pos: [-95, 16, 17], look: [-50, 10, 0] }, ease: ease.linear, push: 0, drift: 0.25 })
+    .add({ t0: T0(2), from: { pos: [55, 13, 30], look: [20, 14, 140] }, to: { pos: [-90, 85, -110], look: [0, 6, 140] }, push: 0, drift: 0.15 })
+    .add({ t0: T0(4), from: { pos: [-30, 14, 50], look: [0, -20, 0] }, to: { pos: [-40, -44, 16], look: [20, -52, 0] }, ease: ease.inOut, push: 0, drift: 0.3 })
+    .add({ t0: T0(5), from: { pos: [338, 12, 368], look: [395, -6, 392] }, to: { pos: [440, 0, 377], look: [462, -5, 410] }, ease: ease.linear, push: 0, drift: 0.2 })
+    .follow(T0(7), (t, u) => { const p = elA.position; return { pos: [p.x - 72 + 14 * u, 19 - 4 * u, p.z - 30 + 4 * u], look: [p.x - 6, -2, p.z] }; })
+    .add({ t0: T0(8), from: { pos: [-62, -12, -42], look: [0, -20, 5] }, to: { pos: [-22, -26, 12], look: [25, -22, 30] }, ease: ease.linear, push: 0, drift: 0.45 })
     .add({ t0: T0(10), from: { pos: [R0.x - 40, -42, 44], look: [R0.x, -22, 0] }, to: { pos: [R0.x + 20, -40, 36], look: [R0.x, -38, 0] }, push: 0.05, drift: 0.25 })
     .add({ t0: T0(11), from: { pos: [-260, -30, 34], look: [-200, -46, 0] }, to: { pos: [120, -34, 40], look: [190, -46, 0] }, ease: ease.linear, push: 0, drift: 0.1 })
     .add({ t0: T0(12), from: { pos: [-90, 60, 150], look: [0, 0, 560] }, to: { pos: [40, 45, 250], look: [0, 0, 560] }, push: 0, drift: 0.12 })
@@ -546,11 +553,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(15), (t, u) => { const x = tbms[0].position.x, y = boreY(x), k = sm(u * 1.4);
       return { pos: [x + lerp(9, -12, k), y + lerp(1.5, 7, k), lerp(4.5, 22, k)], look: [x + lerp(0, 4, k), y, 0] }; })
     .add({ t0: T0(17), from: { pos: [PIT.x0 - 22, 16, PIT.z0 - 18], look: [PXc - 10, PIT.y, PZc] }, to: { pos: [PXc - 6, 6, PIT.z0 + 6], look: [PXc + 18, PIT.y, PZc + 8] }, push: 0, drift: 0.25 })
-    .add({ t0: T0(18), from: { pos: [ST.x - 2, 3.6, ST.z + 10], look: [ST.x - 9, 2.4, ST.z - 3] }, to: { pos: [ST.x - 6.5, 2.6, ST.z + 6.2], look: [ST.x - 9.4, 2.1, ST.z + 0.5] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(18), from: { pos: [ST.x + 10, 4.2, ST.z + 10], look: [ST.x - 5, 2.4, ST.z - 4] }, to: { pos: [ST.x - 6.5, 2.6, ST.z + 6.2], look: [ST.x - 9.4, 2.1, ST.z + 0.5] }, push: 0, drift: 0.3 })
     .add({ t0: T0(19), from: { pos: [-215, -37, 26], look: [-175, -50, 0] }, to: { pos: [-95, -39, 22], look: [-55, -50, 0] }, ease: ease.linear, push: 0, drift: 0.15 })
     .add({ t0: T0(20), from: { pos: [-40, -38, 40], look: [0, -48, 0] }, to: { pos: [-170, 65, 160], look: [0, -10, 0] }, ease: ease.inOut, push: 0, drift: 0.2 })
     .follow(T0(21), (t, u) => { const p = gusShip.position, a = lerp(-0.6, 0.5, u);
-      const b = lerp(0.9, 1.7, u); return { pos: [p.x + Math.sin(b) * 44, 34 + 3 * u, p.z - 37 + Math.cos(b) * 44], look: [p.x, 22, p.z - 37] }; });
+      const b = lerp(0.2, 1.9, u); return { pos: [p.x + Math.sin(b) * 26, 28 + 2 * u, p.z - 37 + Math.cos(b) * 26], look: [p.x, 22.5, p.z - 37] }; });
 
   const W2 = W;
   dir.punch([T0(2), at(/^50/, T0(3)), at(/^135/, T0(6)), at(/^18/, T0(6)), at(/^13$/, T0(10)), at(/^11$/, T0(11)), at(/^60/, T0(11)), at(/^16/, T0(12)), T0(13), T0(15), at(/^10$/, T0(16)), at(/^37/, T0(17)), at(/^2013/, T0(19)), T0(20) + 0.6]
@@ -570,7 +577,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     ceiling.visible = ceilRip.visible = mode === 'water';
     landDeco.forEach(g => (g.visible = mode === 'air'));
     marine.visible = mode === 'water'; soil.visible = mode === 'under';
-    if (marine.visible) marine.userData.update(t, c, y => [0, 0, vCur(y) * 0.6]);
+    if (marine.visible) marine.userData.update(t, c, y => [0, 0, vCur(y)]);
     if (soil.visible) soil.userData.update(t, c, () => [0, 0, 0]);
     shafts.forEach(s => { s.m.visible = mode === 'water'; if (s.m.visible) { s.m.position.x = s.x + Math.sin(t * 0.4 + s.ph) * 3; s.m.rotation.y = Math.atan2(c.x - s.m.position.x, c.z - s.m.position.z); } });
     guard();

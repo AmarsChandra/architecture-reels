@@ -1,0 +1,90 @@
+{
+ "building": "Houston Astrodome (Harris County Domed Stadium)",
+ "city": "Houston",
+ "architect": "Hermon Lloyd & W.B. Morgan and Wilson, Morris, Crain & Anderson; roof by Roof Structures, Inc.",
+ "year": 1965,
+ "facts": [
+  {
+   "claim": "Opened April 9, 1965; described as the world's first multi-purpose domed sports stadium",
+   "value": 1965,
+   "source": "https://en.wikipedia.org/wiki/Astrodome"
+  },
+  {
+   "claim": "Houston's earlier open-air ballpark was plagued by heat, humidity and mosquitoes (nicknamed 'Mosquito Heaven' and sprayed before games); the dome was planned to escape the weather",
+   "source": "https://www.baseball-reference.com/bullpen/Colt_Stadium"
+  },
+  {
+   "claim": "At a doubleheader on June 10, 1962 at the old open-air park, 78 fans (and an umpire) needed first aid due to the heat",
+   "value": 78,
+   "source": "https://abc13.com/post/remember-when-fans-drop-from-heat-at-colt-stadium/3574892/"
+  },
+  {
+   "claim": "Roof is a steel lamella frame of trussed beams, designed by Roof Structures, Inc.; first massive dome not supported by internal columns",
+   "source": "https://www.structuremag.org/article/houston-astrodome-the-eighth-wonder-of-the-world/"
+  },
+  {
+   "claim": "Clear span of the dome roof is 642 ft (195.7 m); outer diameter 710 ft",
+   "value": 642,
+   "source": "https://www.loc.gov/item/tx1045"
+  },
+  {
+   "claim": "Derived: 642 ft = 195.7 m, spoken as about 200 metres",
+   "value": 200,
+   "derived": true,
+   "source": "derived from the 642 ft clear span (Library of Congress HABS record)"
+  },
+  {
+   "claim": "Roof peak about 18 stories (202-208 ft) above the playing field",
+   "value": 18,
+   "source": "https://sabr.org/bioproj/park/astrodome-houston-tx/"
+  },
+  {
+   "claim": "Dome supported on steel columns located every 5 degrees around the perimeter",
+   "source": "https://www.structuremag.org/article/houston-astrodome-the-eighth-wonder-of-the-world/"
+  },
+  {
+   "claim": "Derived: one column every 5 degrees = 360/5 = 72 perimeter columns",
+   "value": 72,
+   "derived": true,
+   "source": "derived from 'columns at every five degrees around the dome's perimeter' (STRUCTURE magazine)"
+  },
+  {
+   "claim": "Roof contained 4,596 Lucite skylights so that natural grass could grow inside",
+   "value": 4596,
+   "source": "https://www.hmdb.org/m.asp?m=119849"
+  },
+  {
+   "claim": "Derived: 4,596 skylights rounded to about 4600",
+   "value": 4600,
+   "derived": true,
+   "source": "rounded from 4,596 (historical marker); other sources say 'nearly 4,600'"
+  },
+  {
+   "claim": "Glare through the skylights made fly balls hard to see; the skylights were painted over, which reduced the glare",
+   "source": "https://www.mlb.com/news/artificial-turf-s-50th-anniversary-in-baseball-c172874106"
+  },
+  {
+   "claim": "With the paint blocking sunlight, the natural (Tifway Bermuda) grass died",
+   "source": "https://www.sciencehistory.org/stories/magazine/turf-wars/"
+  },
+  {
+   "claim": "Synthetic grass ('ChemGrass') was installed: infield for the April 18, 1966 opener, outfield by July 19, 1966; the product was renamed after the dome in 1967",
+   "value": 1966,
+   "source": "https://en.wikipedia.org/wiki/AstroTurf"
+  },
+  {
+   "claim": "Fully air-conditioned with about 6,000-6,600 tons of cooling capacity, keeping the seats near 72 F",
+   "value": 6000,
+   "source": "https://columbia.edu/cu/gsapp/BT/DOMES/HOUSTON/h-unusua.html"
+  },
+  {
+   "claim": "Air handling moved 2,500,000 cubic feet (2.5 million) of air per minute, about 10% fresh outside air",
+   "value": 2500000,
+   "source": "https://en.wikipedia.org/wiki/Astrodome"
+  },
+  {
+   "claim": "As of 2025-2026 the Astrodome still stands; its future use remains undecided",
+   "source": "https://abc13.com/post/group-solicits-new-ideas-astrodome-years-failed-proposals/19700313/"
+  }
+ ]
+}
