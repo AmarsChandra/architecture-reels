@@ -1,0 +1,119 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.95,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your job
+Dialogue: 0,0:00:00.98,0:00:01.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Join two seas
+Dialogue: 0,0:00:01.70,0:00:02.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a shipping
+Dialogue: 0,0:00:02.32,0:00:04.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lane across 164
+Dialogue: 0,0:00:04.06,0:00:05.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Kilometers of desert
+Dialogue: 0,0:00:05.42,0:00:05.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.84,0:00:06.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.26,0:00:07.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With one straight
+Dialogue: 0,0:00:07.06,0:00:07.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ditch
+Dialogue: 0,0:00:07.32,0:00:08.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And let the
+Dialogue: 0,0:00:08.00,0:00:09.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sea pour in
+Dialogue: 0,0:00:09.02,0:00:09.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.78,0:00:10.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}There's no fresh
+Dialogue: 0,0:00:10.42,0:00:11.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water out here
+Dialogue: 0,0:00:11.22,0:00:12.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And thousands of
+Dialogue: 0,0:00:12.20,0:00:13.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Diggers get thirsty
+Dialogue: 0,0:00:13.04,0:00:13.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fast
+Dialogue: 0,0:00:13.68,0:00:14.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:14.46,0:00:14.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Before the big
+Dialogue: 0,0:00:14.96,0:00:15.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Canal
+Dialogue: 0,0:00:15.70,0:00:16.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You dig a
+Dialogue: 0,0:00:16.16,0:00:16.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Little one
+Dialogue: 0,0:00:16.94,0:00:17.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bringing river water
+Dialogue: 0,0:00:17.70,0:00:18.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From the Nile
+Dialogue: 0,0:00:18.24,0:00:19.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To the camps
+Dialogue: 0,0:00:19.20,0:00:20.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:20.00,0:00:20.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The desert is
+Dialogue: 0,0:00:20.56,0:00:21.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Loose sand
+Dialogue: 0,0:00:21.22,0:00:22.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the wind
+Dialogue: 0,0:00:22.02,0:00:22.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Keeps blowing it
+Dialogue: 0,0:00:22.86,0:00:23.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Back into your
+Dialogue: 0,0:00:23.40,0:00:23.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ditch
+Dialogue: 0,0:00:23.94,0:00:24.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you bring
+Dialogue: 0,0:00:24.30,0:00:25.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In steam dredgers
+Dialogue: 0,0:00:25.24,0:00:25.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That scoop up
+Dialogue: 0,0:00:25.88,0:00:26.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sand and fling
+Dialogue: 0,0:00:26.78,0:00:27.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It down chutes
+Dialogue: 0,0:00:27.52,0:00:28.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up to 60
+Dialogue: 0,0:00:28.26,0:00:28.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters long
+Dialogue: 0,0:00:28.88,0:00:29.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:29.92,0:00:30.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You don't need
+Dialogue: 0,0:00:30.32,0:00:31.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A single lock
+Dialogue: 0,0:00:31.08,0:00:32.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Because the Mediterranean
+Dialogue: 0,0:00:32.36,0:00:33.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the Red
+Dialogue: 0,0:00:33.04,0:00:33.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sea sit at
+Dialogue: 0,0:00:33.92,0:00:34.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Almost the same
+Dialogue: 0,0:00:34.68,0:00:35.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Level
+Dialogue: 0,0:00:35.12,0:00:35.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But at the
+Dialogue: 0,0:00:35.42,0:00:36.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Southern end
+Dialogue: 0,0:00:36.40,0:00:36.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Red Sea
+Dialogue: 0,0:00:36.84,0:00:37.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tide rises and
+Dialogue: 0,0:00:37.80,0:00:38.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Falls about two
+Dialogue: 0,0:00:38.52,0:00:39.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Metres
+Dialogue: 0,0:00:39.14,0:00:39.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you route
+Dialogue: 0,0:00:39.52,0:00:40.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The canal through
+Dialogue: 0,0:00:40.24,0:00:40.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The dry Bitter
+Dialogue: 0,0:00:40.88,0:00:41.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lakes
+Dialogue: 0,0:00:41.52,0:00:42.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Flood them
+Dialogue: 0,0:00:42.32,0:00:42.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And they soak
+Dialogue: 0,0:00:42.84,0:00:43.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up the tide
+Dialogue: 0,0:00:43.44,0:00:44.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a giant
+Dialogue: 0,0:00:44.04,0:00:44.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sponge
+Dialogue: 0,0:00:44.76,0:00:45.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:45.22,0:00:45.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:45.80,0:00:46.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Mediterranean
+Dialogue: 0,0:00:46.40,0:00:47.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Coast has no
+Dialogue: 0,0:00:47.38,0:00:48.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rock
+Dialogue: 0,0:00:48.06,0:00:48.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you build
+Dialogue: 0,0:00:48.58,0:00:49.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The harbour walls
+Dialogue: 0,0:00:49.36,0:00:50.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From 20 ton
+Dialogue: 0,0:00:50.12,0:00:51.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Concrete blocks
+Dialogue: 0,0:00:51.04,0:00:52.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cast from local
+Dialogue: 0,0:00:52.06,0:00:52.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sand
+Dialogue: 0,0:00:52.60,0:00:53.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}After years of
+Dialogue: 0,0:00:53.22,0:00:53.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Digging
+Dialogue: 0,0:00:53.72,0:00:54.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It opens in
+Dialogue: 0,0:00:54.32,0:00:55.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1869
+Dialogue: 0,0:00:55.68,0:00:56.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About eight metres
+Dialogue: 0,0:00:56.50,0:00:56.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Deep
+Dialogue: 0,0:00:56.86,0:00:57.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:00:57.62,0:00:58.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Naps on a
+Dialogue: 0,0:00:58.28,0:00:59.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Passing ship's mast
+Dialogue: 0,0:00:59.24,0:01:00.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And wakes up
+Dialogue: 0,0:01:00.18,0:01:00.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In a completely
+Dialogue: 0,0:01:00.74,0:01:01.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Different sea
+Dialogue: 0,0:01:01.66,0:01:02.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:02.04,0:01:02.89,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:02.92,0:01:03.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The channel is
+Dialogue: 0,0:01:03.50,0:01:04.85,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One ship wide
+Dialogue: 0,0:01:04.94,0:01:05.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So ships travel
+Dialogue: 0,0:01:05.62,0:01:06.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In one way
+Dialogue: 0,0:01:06.26,0:01:07.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Convoys and only
+Dialogue: 0,0:01:07.34,0:01:08.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pass each other
+Dialogue: 0,0:01:08.02,0:01:08.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the lakes
+Dialogue: 0,0:01:08.84,0:01:10.09,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then in 2015
+Dialogue: 0,0:01:10.22,0:01:11.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A new 35
+Dialogue: 0,0:01:11.12,0:01:12.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Kilometer side lane
+Dialogue: 0,0:01:12.30,0:01:13.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lets convoys pass
+Dialogue: 0,0:01:13.58,0:01:14.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Without waiting
+Dialogue: 0,0:01:14.40,0:01:14.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:14.66,0:01:15.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:15.30,0:01:15.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:15.98,0:01:16.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Suez
+Dialogue: 0,0:01:16.78,0:01:18.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Canal in Egypt
+Dialogue: 0,0:01:18.14,0:01:18.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:18.18,0:01:18.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:18.92,0:01:19.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

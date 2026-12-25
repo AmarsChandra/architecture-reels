@@ -1,6 +1,6 @@
 # All videos
 
-224 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+226 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -22,6 +22,7 @@
 | [Bahrain World Trade Center](videos/bahrain-world-trade-center.mp4) | Manama | 2008 | 76 s | [source](buildings/bahrain-world-trade-center/) |
 | [Bank of China Tower](videos/bank-of-china-tower.mp4) | Hong Kong | 1990 | 78 s | [source](buildings/bank-of-china-tower/) |
 | [Bank of Georgia Headquarters (former Ministry of Highway Construction)](videos/bank-of-georgia.mp4) | Tbilisi, Georgia | 1975 | 74 s | [source](buildings/bank-of-georgia/) |
+| [Barbican Estate](videos/barbican-estate.mp4) | London | 1976 | 78 s | [source](buildings/barbican-estate/) |
 | [Beijing Daxing International Airport](videos/daxing-airport.mp4) | Beijing | 2019 | 80 s | [source](buildings/daxing-airport/) |
 | [Beijing National Aquatics Center (Water Cube)](videos/water-cube.mp4) | Beijing | 2008 | 78 s | [source](buildings/water-cube/) |
 | [Beijing National Stadium (Bird's Nest)](videos/birds-nest.mp4) | Beijing | 2008 | 80 s | [source](buildings/birds-nest/) |
@@ -31,6 +32,7 @@
 | [Binoculars Building (Chiat/Day Building)](videos/binoculars-building.mp4) | 340 Main Street, Venice, Los Angeles, California, USA | 1991 | 67 s | [source](buildings/binoculars-building/) |
 | [Bosco Verticale (Vertical Forest)](videos/bosco-verticale.mp4) | Milan | 2014 | 81 s | [source](buildings/bosco-verticale/) |
 | [Bosjes Chapel](videos/bosjes-chapel.mp4) | Bosjes Farm, Witzenberg district, Western Cape, South Africa | 2016 | 77 s | [source](buildings/bosjes-chapel/) |
+| [Brooklyn Bridge](videos/brooklyn-bridge.mp4) | New York | 1883 | 80 s | [source](buildings/brooklyn-bridge/) |
 | [Burj Al Arab](videos/burj-al-arab.mp4) | Dubai | 1999 | 79 s | [source](buildings/burj-al-arab/) |
 | [Burj Khalifa](videos/burj-khalifa.mp4) | Dubai | 2010 | 79 s | [source](buildings/burj-khalifa/) |
 | [Busan Cinema Center](videos/busan-cinema-center.mp4) | Busan | 2011 | 77 s | [source](buildings/busan-cinema-center/) |

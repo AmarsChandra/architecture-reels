@@ -1,0 +1,20 @@
+{
+ "building": "Cologne Cathedral",
+ "city": "Cologne",
+ "architect": "Master Gerhard (1248); completed under Ernst Friedrich Zwirner and Richard Voigtel to the medieval facade plan",
+ "year": 1880,
+ "facts": [
+  {"claim": "Construction of the Gothic cathedral began in 1248", "source": "https://whc.unesco.org/en/list/292"},
+  {"claim": "The east end (choir) was finished first, consecrated in 1322 and sealed off by a temporary wall so it could be used while work continued", "source": "https://www.wikiwand.com/en/Cologne_Cathedral"},
+  {"claim": "Work stopped in the 1500s (around 1520 per the cathedral workshop history; 1560 per UNESCO / Wikipedia; some sources give 1473), leaving the south tower unfinished", "source": "https://whc.unesco.org/en/list/292 ; https://www.koelner-dom.de/fileadmin/media/PDF/newsroom/Geschichte_der_Koelner_Dombauhuette.pdf"},
+  {"claim": "The wooden construction crane on the unfinished south tower stayed in place for centuries and became a landmark of the Cologne skyline", "source": "https://www.wikiwand.com/en/Cologne_Cathedral ; https://www.koelner-dom.de/fileadmin/media/PDF/newsroom/Geschichte_der_Koelner_Dombauhuette.pdf"},
+  {"claim": "In 1814 part of the medieval facade drawing (Plan F) was found in the attic of a Darmstadt inn and identified by Georg Moller; the other part was found in Paris afterwards (1815 per the Freies Deutsches Hochstift; often given as 1816)", "source": "https://freies-deutsches-hochstift.de/en/mediaguide/romantik-ausstellung/3-obergeschoss/im-bilde-vollendet/wand-reproduktion/ ; https://www.victorianweb.org/victorian/periodicals/iln/61.html"},
+  {"claim": "Plan F: ink on 20 parchment sheets, about 4 m by 1.7 m, showing the whole facade from base to the tips of the twin openwork spires; kept by the Cathedral Workshop", "source": "https://freies-deutsches-hochstift.de/en/mediaguide/romantik-ausstellung/3-obergeschoss/im-bilde-vollendet/wand-reproduktion/"},
+  {"claim": "Work resumed in 1842 and the cathedral was completed in 1880 to its original medieval plan", "source": "https://www.wikiwand.com/en/Cologne_Cathedral ; https://whc.unesco.org/en/list/292"},
+  {"claim": "The 19th-century works used modern methods: a wrought-iron roof structure erected in 1860, which still stands", "source": "https://www.koelner-dom.de/fileadmin/media/PDF/newsroom/Geschichte_der_Koelner_Dombauhuette.pdf ; https://buffaloah.com/a/virtual/ger/colog/cathed/history.html"},
+  {"claim": "A steam engine was used for the cathedral's construction in the 19th century", "source": "https://www.koelner-dom.de/fileadmin/media/PDF/newsroom/Geschichte_der_Koelner_Dombauhuette.pdf"},
+  {"claim": "The towers are about 157 m tall (south tower 157.22 m)", "source": "https://www.deutschland.de/en/topic/culture/cologne-cathedral-history-significance-architecture ; https://www.planet-wissen.de/kultur/nordrhein_westfalen/koelner_dom/pwiesuperlativedeskoelnerdoms100.html"},
+  {"claim": "On completion in 1880 it was the tallest building in the world, for four years until the Washington Monument (1884)", "source": "https://www.wikiwand.com/en/Cologne_Cathedral"},
+  {"claim": "Derived: 1880 - 1248 = 632 years from start to completion", "source": "derived from the 1248 start and 1880 completion", "derived": true}
+ ]
+}

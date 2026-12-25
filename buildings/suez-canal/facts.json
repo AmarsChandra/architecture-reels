@@ -1,0 +1,85 @@
+{
+ "building": "Suez Canal",
+ "city": "Egypt",
+ "architect": "Suez Canal Company (plans after Alois Negrelli; dredging contractors Borel & Lavalley)",
+ "year": 1869,
+ "facts": [
+  {
+   "claim": "The canal links the Mediterranean Sea (Port Said) and the Red Sea (Suez) across the Isthmus of Suez",
+   "source": "https://en.wikipedia.org/wiki/Suez_Canal"
+  },
+  {
+   "claim": "Original 1869 canal was about 164 km long (102 miles); today about 193.3 km including access channels",
+   "source": "https://webarchive.library.unt.edu/web/20130122024613/http://en.wikipedia.org/wiki/Suez_Canal"
+  },
+  {
+   "claim": "No locks: the Mediterranean and the Red Sea have virtually identical water levels, so seawater flows freely through a sea-level channel",
+   "source": "https://en.wikipedia.org/wiki/Suez_Canal"
+  },
+  {
+   "claim": "Early surveyors wrongly believed the Red Sea stood far above the Mediterranean",
+   "source": "https://www.witpress.com/Secure/elibrary/papers/MH03/MH03011FU.pdf"
+  },
+  {
+   "claim": "A fresh-water canal from the Nile (Sweet Water / Ismailia Canal) was dug first to supply the isthmus and the works; it reached Lake Timsah in 1862 and was completed in 1863",
+   "source": "https://en.wikipedia.org/wiki/Isma%C3%AFlia_Canal"
+  },
+  {
+   "claim": "Drifting sand along the course of the canal (and mud at the mouth) required constant dredging",
+   "source": "https://digi.ub.uni-heidelberg.de/diglit/manning1891/0175"
+  },
+  {
+   "claim": "From 1864 to 1869 contractors Borel and Lavalley designed, built and operated the steam dredging machines that finished the excavation",
+   "source": "https://en.wikipedia.org/wiki/Alexandre_Lavalley"
+  },
+  {
+   "claim": "Main machines were chute dredgers: spoil discharged into a long sheet-metal chute (couloir) up to about 45 m, even 60 m long, dumping it on the banks",
+   "source": "https://www.iesf.fr/offres/file_inline_src/752/752_P_39479_575155978e879_9.pdf"
+  },
+  {
+   "claim": "Roughly three-quarters of the ~75 million cubic metres moved for the main canal was handled by machinery",
+   "source": "https://www.history.com/articles/9-fascinating-facts-about-the-suez-canal"
+  },
+  {
+   "claim": "Spring tidal range about 2.1 m at Suez (Red Sea end), only about 0.2 m at the Little Bitter Lake, and imperceptible between Port Said and the lakes; the Bitter Lakes act as a big reservoir that damps the tides",
+   "source": "https://niof-eg.com/wp-content/uploads/2022/07/THE-INFLUENCE-OF-THE-LAST-WIDENING-AND-DEEPENING-OF-THE-SUEZ-CANAL-ON-ITS-TiDAL-MOTION.pdf"
+  },
+  {
+   "claim": "Spoken as 'about two metres' (rounded from the 2.1 m spring tidal range at Suez)",
+   "source": "derived from the 2.1 m figure above",
+   "derived": true
+  },
+  {
+   "claim": "The Bitter Lakes (and Lake Timsah) were dry basins before the canal; filling the Bitter Lakes with sea water began on 18 March 1869",
+   "source": "https://victorianweb.org/history/empire/egypt/21.html"
+  },
+  {
+   "claim": "Port Said breakwaters built from artificial concrete blocks of about 20 tons each (about 25,000 used), made on the spot from local/dredged sand and hydraulic lime brought from Europe",
+   "source": "https://digi.ub.uni-heidelberg.de/diglit/manning1891/0175"
+  },
+  {
+   "claim": "Opened 17 November 1869 after construction from 1859",
+   "source": "https://en.wikipedia.org/wiki/Suez_Canal"
+  },
+  {
+   "claim": "Original canal about 8 m deep and 22 m wide at the bottom",
+   "source": "https://www.aljazeera.com/news/2021/3/24/egypts-suez-canal-a-history-of-the-key-route"
+  },
+  {
+   "claim": "Single-lane canal: ships travel in one-way convoys and pass each other only at passing places (Ballah Bypass, Great Bitter Lake)",
+   "source": "https://www.royalihc.com/dredging/project-type/increasing-capacity-suez-canal"
+  },
+  {
+   "claim": "2014-2015 New Suez Canal: a 35 km parallel channel dredged and 37 km of the existing canal widened and deepened (to 24 m), allowing two-way traffic along that stretch; opened August 2015",
+   "source": "https://www.royalihc.com/dredging/project-type/increasing-capacity-suez-canal"
+  },
+  {
+   "claim": "Opening of the 2015 expansion: 6 August 2015",
+   "source": "https://www.npr.org/sections/thetwo-way/2015/08/06/429931339/suez-canal-expansion-opened-with-pomp-and-ceremony"
+  },
+  {
+   "claim": "Southbound transit time cut from about 18 hours to 11 hours by the 2015 expansion",
+   "source": "https://www.seatrade-maritime.com/middle-east-africa/new-suez-canal-nearly-double-capacity"
+  }
+ ]
+}

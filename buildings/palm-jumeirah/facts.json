@@ -1,0 +1,69 @@
+{
+ "building": "Palm Jumeirah",
+ "city": "Dubai",
+ "architect": "Developer-led master plan; marine works by dredging and marine contractors (no brands named in the reel)",
+ "year": 2001,
+ "facts": [
+  {
+   "claim": "Island built from sand and rock only; no concrete or steel used in the reclaimed island body itself",
+   "source": "https://en.wikipedia.org/wiki/Palm_Jumeirah"
+  },
+  {
+   "claim": "Local desert sand was unsuitable: its wind-worn grains are too smooth and fine to bind and would wash away / liquefy in water, so sand was dredged from the sea floor instead",
+   "source": "https://experience.theviewpalm.ae/en/shifting-sand-to-solid-earth/"
+  },
+  {
+   "claim": "Sea sand was dredged from the seabed offshore (about 6 nautical miles from the coast)",
+   "source": "https://en.wikipedia.org/wiki/Palm_Islands"
+  },
+  {
+   "claim": "About 94 million cubic metres of sand used (other sources give 100-120 million; 94 million is the most-cited figure)",
+   "source": "https://gulfnews.com/business/property/palm-jumeirah-to-leave-an-indelible-impression-1.627251"
+  },
+  {
+   "claim": "Sand was placed by 'rainbowing': dredgers sprayed it through the air in an arc from the bow",
+   "source": "https://illumin.usc.edu/the-artificial-natural-world/"
+  },
+  {
+   "claim": "Differential GPS (satellite positioning) guided exactly where the sand was sprayed",
+   "source": "https://illumin.usc.edu/the-artificial-natural-world/"
+  },
+  {
+   "claim": "Palm Jumeirah has a trunk and 16 fronds, surrounded by a crescent breakwater",
+   "source": "https://www.royalihc.com/dredging/project-type/creating-palm-islands"
+  },
+  {
+   "claim": "Crescent breakwater about 11 km long (some sources 11.5 km), built from August 2001 to protect the island from waves",
+   "source": "https://illumin.usc.edu/the-artificial-natural-world/"
+  },
+  {
+   "claim": "Breakwater contains about seven million tonnes of rock",
+   "source": "https://www.travelzoo.com/uk/blog/7-mind-blowing-facts-about-how-dubais-palm-jumeirah-was-built/"
+  },
+  {
+   "claim": "Each breakwater rock was placed individually by crane, given a GPS coordinate and checked by a diver",
+   "source": "https://www.travelzoo.com/uk/blog/7-mind-blowing-facts-about-how-dubais-palm-jumeirah-was-built/"
+  },
+  {
+   "claim": "The closed breakwater trapped the water so it would go stagnant; the design was changed to add two openings about 100 m wide (a developer page says 150 m; academic sources say 100 m)",
+   "source": "https://illumin.usc.edu/the-artificial-natural-world/"
+  },
+  {
+   "claim": "With the gaps, water inside is renewed in about 13-15 days (roughly every two weeks)",
+   "source": "https://journals.library.mun.ca/index.php/prototype/article/view/399",
+   "derived": true
+  },
+  {
+   "claim": "Reclaimed sand was vibro-compacted to remove the risk of liquefaction in an earthquake (design: Zone 2A, magnitude 5.5)",
+   "source": "https://gulfconstructiononline.com/ArticleEssentials/367421/Joint_venture_plants_Palm_on_firm_soil"
+  },
+  {
+   "claim": "Cranes drove vibrating probes into about 200,000 holes, about 12 m deep",
+   "source": "https://experience.theviewpalm.ae/en/vibro-compaction/"
+  },
+  {
+   "claim": "The fronds add more than 70 km of new coastline (sources give 72 km and 78 km; spoken as 'more than seventy')",
+   "source": "https://www.royalihc.com/dredging/project-type/creating-palm-islands"
+  }
+ ]
+}

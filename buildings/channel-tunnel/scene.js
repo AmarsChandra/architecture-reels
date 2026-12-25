@@ -161,8 +161,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const portal = (x, ground, dirX) => {
     const g = new THREE.Group(); scene.add(g);
     kit.box(g, [2, 13, 42], 0xcfc9bd, [x, ground, ZS]);
-    kit.box(g, [50, 10, 46], 0, [x - dirX * 26, ground, ZS], { material: grassMat });
-    for (const z of [ZA, ZB]) kit.box(g, [0.4, 7.2, 7.4], 0x1d2227, [x + dirX * 1.05, ground, z]);
+    kit.box(g, [50, 10, 46], 0, [x + dirX * 26, ground, ZS], { material: grassMat });
+    for (const z of [ZA, ZB]) kit.box(g, [0.4, 7.2, 7.4], 0x1d2227, [x - dirX * 1.05, ground, z]);
     kit.box(g, [2.4, 1.2, 42.4], 0xb8b1a3, [x, ground + 13, ZS]);
     return g;
   };
@@ -349,8 +349,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl375 = kit.label(scene, '375 m', [(P1 + P2) / 2, 0, ZA + 2], 5);
   const lbl250 = kit.label(scene, '250 m', [(D1 + D2) / 2, 0, ZA - 3], 4.5);
   const lbl11 = kit.label(scene, '11 MACHINES', [0, 0, 0], 0.85);
-  const lbl1990 = kit.label(scene, '1990', [0, 0, 0], 3.2);
-  const lbl35 = kit.label(scene, '35 cm', [0, 0, 0], 2.6, { color: '#ffe14a' });
+  const lbl1990 = kit.label(scene, '1990', [0, 0, 0], 4.6);
+  const lbl35 = kit.label(scene, '35 cm', [0, 0, 0], 4.2, { color: '#ffe14a' });
   const lblX = kit.label(scene, 'CROSSOVER', [XC, cy + 14, ZA + 4], 6);
   const lblRep = kit.label(scene, 'REPAIRS', [0, 0, 0], 4, { color: '#ffb347' });
   const lblHoe = kit.label(scene, '4.9 million m³', [(HX0 + HX1) / 2, 34, -110], 9);
@@ -593,17 +593,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // A: hook — camera rides ahead of the train, looking back at its nose
   dir.follow(0, (t, u) => { const hx = lerp(-700, -505, clamp(t / T0(1))); return { pos: [hx + lerp(26, 15, u), LAND_UK + lerp(6.5, 4.8, u), ZA + lerp(12, 8, u)], look: [hx - 6, LAND_UK + 3.2, ZA - 2] }; });
   // B: naive tube grows across (front view of the cut)
-  dir.follow(T0(1), (t, u) => { const fx = lerp(PORTAL_UK, PORTAL_FR, prog(t, T0(1) + 0.15, D(1) * 0.85, ease.inOut)); const cx = clamp(fx, -300, 300); return { pos: [cx - 55, -12, 125], look: [cx + 5, -40, -20] }; });
+  dir.follow(T0(1), (t, u) => { const fx = lerp(PORTAL_UK, PORTAL_FR, prog(t, T0(1) + 0.15, D(1) * 0.85, ease.inOut)); const cx = clamp(fx, -300, 300) * 0.8 + lerp(-60, 60, u) * 0.2; return { pos: [cx - 55 + 25 * u, -12 - 8 * u, 125 - 30 * u], look: [cx + 5, -40, -20] }; });
   // C: leaks
-  dir.add({ t0: T0(2), from: { pos: [-62, -14, 70], look: [-18, -30, -10] }, to: { pos: [-26, -26, 44], look: [-10, -33, -10] }, push: 0.05, drift: 0.2 });
+  dir.add({ t0: T0(2), from: { pos: [-82, -10, 66], look: [-22, -30, -10] }, to: { pos: [-8, -28, 42], look: [-14, -33, -10] }, push: 0.05, drift: 0.5 });
   // D: layers part, marl
-  dir.add({ t0: T0(4), from: { pos: [55, -26, 125], look: [0, -50, -30] }, to: { pos: [22, -48, 70], look: [-6, mc(-6) + 5, -30] }, push: 0.05, drift: 0.25 });
+  dir.add({ t0: T0(4), from: { pos: [90, -22, 115], look: [10, -50, -30] }, to: { pos: [-30, -50, 62], look: [-6, mc(-6) + 5, -30] }, push: 0.05, drift: 0.5 });
   // E: TBM follows the layer
   dir.follow(T0(6), (t, u) => { const tx = lerp(-250, -60, prog(t, T0(6), D(6) + 0.3, ease.linear)); return { pos: [tx - 30 + 10 * u, ty(tx) + 8, 36], look: [tx - 7, ty(tx) + 5, ZA] }; });
   // F: stuck train
   dir.add({ t0: T0(7), from: { pos: [-34, ty(-70) + 10, 44], look: [-75, floorY(-75) + 7, ZA] }, to: { pos: [-58, ty(-70) + 6, 25], look: [-78, floorY(-78) + 5, ZA] }, push: 0.05, drift: 0.2 });
   // G: three tunnels, seen from their open ends + cross passages
-  dir.add({ t0: T0(8), from: { pos: [CUT_G + 34, ty(CUT_G) + 15, 34], look: [CUT_G - 18, ty(CUT_G) + 4, ZS] }, to: { pos: [CUT_G + 16, ty(CUT_G) + 11, 22], look: [CUT_G - 24, ty(CUT_G) + 4, ZS] }, push: 0.05, drift: 0.3 });
+  dir.add({ t0: T0(8), from: { pos: [CUT_G + 34, ty(CUT_G) + 15, 34], look: [CUT_G - 18, ty(CUT_G) + 4, ZS] }, to: { pos: [CUT_G + 10, ty(CUT_G) + 8, 14], look: [CUT_G - 24, ty(CUT_G) + 4, ZS] }, push: 0.05, drift: 0.7 });
   // H: piston effect — follow the train
   dir.follow(T0(10), (t, u) => { const hx = lerp(-95, -10, prog(t, T0(10), D(10) + 0.2, ease.linear)); return { pos: [hx + 6, ty(hx) + 5, 19], look: [hx + 12, ty(hx + 12) + 3.5, ZA] }; });
   // I: relief ducts, from the open ends
@@ -611,9 +611,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // J: machines launch (follow the British trio, pull back toward mid-channel)
   dir.follow(T0(12), (t, u) => { const xU = lerp(SHAFT_UK, 0, driveP(t)), e = u * u; return { pos: [xU + 4 + 150 * e, ty(xU) + 12 + 40 * e, 46 + 240 * e], look: [xU + 10 + 120 * e, ty(xU) + 6 + 8 * e, ZS] }; });
   // K: breakthrough close-up (service tunnel at mid-channel)
-  dir.add({ t0: T0(14), from: { pos: [-10, tyS(0) + 7, 30], look: [0, tyS(0) + 4, ZS] }, to: { pos: [4, tyS(0) + 4, 18], look: [0, tyS(0) + 2.5, ZS] }, push: 0.03, drift: 0.25 });
+  dir.add({ t0: T0(14), from: { pos: [-10, tyS(0) + 7, 30], look: [0, tyS(0) + 4, ZS] }, to: { pos: [8, tyS(0) + 3, 16], look: [0, tyS(0) + 2.5, ZS] }, push: 0.03, drift: 0.7 });
   // L: British machine buried
-  dir.add({ t0: T0(15), from: { pos: [-30, tyS(-6) + 4, 40], look: [-8, tyS(-6) - 3, ZS] }, to: { pos: [-20, tyS(-6) - 2, 28], look: [-6, tyS(-6) - 6, ZS] }, push: 0.03, drift: 0.2 });
+  dir.add({ t0: T0(15), from: { pos: [-30, tyS(-6) + 4, 40], look: [-8, tyS(-6) - 3, ZS] }, to: { pos: [-8, tyS(-6) - 4, 24], look: [-6, tyS(-6) - 6, ZS] }, push: 0.03, drift: 0.6 });
   // M: Gus on the train nose, inside the tunnel
   dir.follow(T0(16), (t, u) => {
     const hx = lerp(-125, -40, prog(t, T0(16), D(16) + 0.2, ease.linear)), nx = hx + 1.9, cxp = nx + lerp(7.5, 5.5, u);
@@ -622,11 +622,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // N: crossover cavern
   dir.add({ t0: T0(17), from: { pos: [XC - 48, cy + 18, 46], look: [XC - 4, cy + 5, (ZA + ZB) / 2] }, to: { pos: [XC + 22, cy + 13, 36], look: [XC + 10, cy + 5, (ZA + ZB) / 2] }, push: 0.03, drift: 0.2 });
   // O: Samphire Hoe
-  dir.add({ t0: T0(18), from: { pos: [-150, 40, -20], look: [-250, 0, -120] }, to: { pos: [-190, 22, -55], look: [-252, 2, -118] }, push: 0.03, drift: 0.25 });
+  dir.add({ t0: T0(18), from: { pos: [-160, 26, -30], look: [-246, 0, -118] }, to: { pos: [-222, 14, -70], look: [-250, 2, -122] }, push: 0.03, drift: 0.6 });
   // P: golden hero cutaway
-  dir.add({ t0: T0(19), from: { pos: [-390, 15, 330], look: [-60, -45, -20] }, to: { pos: [-170, -8, 220], look: [0, -45, -20] }, ease: ease.inOut, push: 0, drift: 0.1 });
-  // Q: Gus on the portal, train dives in
-  dir.add({ t0: T0(20), from: { pos: [PORTAL_UK - 24, LAND_UK + 21, ZA + 16], look: [PORTAL_UK, LAND_UK + 15.5, ZA - 2] }, to: { pos: [PORTAL_UK - 13, LAND_UK + 19.5, ZA + 8], look: [PORTAL_UK, LAND_UK + 16, ZA - 2] }, push: 0, drift: 0.3 });
+  dir.add({ t0: T0(19), from: { pos: [-240, 8, 150], look: [-90, -32, -20] }, to: { pos: [0, -14, 90], look: [70, -40, -20] }, push: 0, drift: 0.4 });
+  // Q: Gus on the portal, train dives in (orbit around Gus)
+  dir.add({ t0: T0(20), orbit: { center: [PORTAL_UK + 0.2, LAND_UK + 15, ZA - 2], radius: 16, radius2: 10, height: 6, height2: 3, a0: -0.1, a1: -2.0, lookY: 1.5 }, push: 0, drift: 0 });
 
   // HUD title (screen-fixed, top of frame) after the camera is placed
   const tanH = () => Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
@@ -638,7 +638,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.after(t => {
     if (t >= T0(19) + 0.5 && t < T0(20)) {
       pop(title, t, T0(19) + 0.5); pop(sub, t, T0(19) + 1.0);
-      hud(title, 0.70); hud(sub, 0.46);
+      hud(title, 0.70); hud(sub, 0.43);
     } else { title.visible = false; sub.visible = false; }
     const t11 = at(/^11|eleven/i, T0(13), T0(13));
     if (t >= t11 && t < T0(14)) { pop(lbl11, t, t11); hud(lbl11, 0.66); } else lbl11.visible = false;
