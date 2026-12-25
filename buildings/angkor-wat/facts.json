@@ -1,0 +1,61 @@
+{
+ "building": "Angkor Wat",
+ "city": "Siem Reap",
+ "architect": "Unknown Khmer builders, for King Suryavarman II",
+ "year": "c. 1113-1150",
+ "facts": [
+  {
+   "claim": "Built in the early 12th century (c. 1113-1150) under King Suryavarman II; built for Vishnu, later Buddhist. Guinness: largest religious structure, 162.6 hectares",
+   "source": "https://www.guinnessworldrecords.com/world-records/largest-religious-structure"
+  },
+  {
+   "claim": "Problem: the temple sits on a sandy floodplain. Solution: builders dug out the natural soil and replaced it with river sand laid in layers and tamped with water to make it load bearing",
+   "source": "https://dept.sophia.ac.jp/is/angkor/publication/book/angkor_digitalcatalog/pageindices/index104.html"
+  },
+  {
+   "claim": "Problem: the sand layer is linked to the groundwater, and if the water table falls the sand layer can be compromised (risk of collapse). Solution: the moat collects monsoon run-off and recharges the sand layer, keeping the foundation sound when the groundwater level varies",
+   "source": "https://dept.sophia.ac.jp/is/angkor/publication/book/angkor_digitalcatalog/pageindices/index104.html ; https://www.dawn.com/news/566212 ; https://en.unesco.org/courier/angkor-water-crisis"
+  },
+  {
+   "claim": "Moat is 190 m wide (other sources: about 200 m), forming a 1.5 km by 1.3 km rectangle; perimeter over 5 km. Script says 'almost two hundred metres' / Gus line 'two hundred metres of water'",
+   "source": "https://www.designingbuildings.co.uk/wiki/Angkor_Wat ; https://www.livescience.com/23841-angkor-wat.html"
+  },
+  {
+   "claim": "About 1.5 million cubic metres (1500000 m3) of sand and silt were moved to create the moat; the excavated earth and sand were reused as embankments for the moat and the temple foundation",
+   "source": "https://www.livescience.com/23841-angkor-wat.html ; https://dept.sophia.ac.jp/is/angkor/publication/book/angkor_digitalcatalog/pageindices/index104.html"
+  },
+  {
+   "claim": "Sandstone came from quarries at the foot of Mount Kulen; a canal route of about 37 km (34 km in some reports, i.e. more than 30 km and under 40 km) replaced the previously assumed river route of about 90 km",
+   "source": "https://www.livescience.com/24440-angkor-wat-canals.html ; https://www.nbcnews.com/id/wbna49642111 (Uchida & Shimoda, Journal of Archaeological Science 2012, doi:10.1016/j.jas.2012.09.036)"
+  },
+  {
+   "claim": "Rafts were probably used on the canals, especially in the rainy season (Christophe Pottier); not proven",
+   "source": "https://www.livescience.com/24440-angkor-wat-canals.html"
+  },
+  {
+   "claim": "Between 5 and 10 million sandstone blocks (5 million to 10 million, 10000000), some weighing more than 1,500 kg",
+   "source": "https://www.livescience.com/24440-angkor-wat-canals.html ; https://www.nbcnews.com/id/wbna49642111"
+  },
+  {
+   "claim": "Derived comparison: 1,500 kg block is about the weight of a small car (small cars about 1.1-1.5 t)",
+   "source": "derived from the 1,500 kg block weight",
+   "derived": true
+  },
+  {
+   "claim": "Laterite was used as the hidden structural support/core and was encased in softer sandstone that was carved for the reliefs; laterite's rough surface is unsuitable for carving",
+   "source": "https://www.worldhistory.org/Angkor_Wat/ ; https://en.wikipedia.org/wiki/Khmer_architecture"
+  },
+  {
+   "claim": "Most blocks have small holes (about 2.5 cm wide, 3 cm deep), thought to be for pegs or rods used to lift and position them (hypothesis, not proven)",
+   "source": "https://blogs.egu.eu/network/bar/?p=372 ; https://www.thevintagenews.com/2018/03/12/cambodias-angkor-wat-2/"
+  },
+  {
+   "claim": "Blocks laid with tight joints and no mortar, held by gravity and mortise-and-tenon or dovetail joints",
+   "source": "https://www.designingbuildings.co.uk/wiki/Angkor_Wat"
+  },
+  {
+   "claim": "Five towers in a quincunx shaped like lotus buds; central tower about 65 m above the ground",
+   "source": "https://www.livescience.com/23841-angkor-wat.html ; https://en.wikipedia.org/wiki/Angkor_Wat"
+  }
+ ]
+}

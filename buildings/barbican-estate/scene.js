@@ -126,7 +126,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < zs.length - 1; j++) {
     const r = [xs[i], zs[j], xs[i + 1], zs[j + 1]], cx = (r[0] + r[2]) / 2, cz = (r[1] + r[3]) / 2;
     if (inR(cx, cz, LAKE)) { lakeLid = kit.box(podium, [r[2] - r[0], DT, r[3] - r[1]], 0, [cx, PH - DT, cz], { material: kit.mat(PAVE, { unique: true }) }); continue; }
-    const isArts = inR(cx, cz, ARTS);
+    const isArts = inR(cx, cz, ARTS) || (cx < LAKE[0] && cz > LAKE[1] && cz < ARTS[3]);
     const b = kit.box(podium, [r[2] - r[0], DT, r[3] - r[1]], 0, [cx, PH - DT, cz], { material: isArts ? artsDeckMat : deckMat });
     if (isArts) artsDeck.push(b);
   }
