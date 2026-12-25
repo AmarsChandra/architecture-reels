@@ -39,9 +39,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // bushes clinging to the faces
   const rb = rng(21), bl = [];
-  for (let n = 0; n < 900 && bl.length < 520; n++) {
+  for (let n = 0; n < 1100 && bl.length < 640; n++) {
     const x = -214 + rb() * 428, y = 8 + rb() * 312;
-    if (Math.abs(x) < 24 || (x > 50 && x < 160)) continue;
+    if (Math.abs(x) < 24) continue;
+    if (x > 50 && x < 160) { bl.push([x, y, -relief(x, y, 1) + 0.1, 0.6 + rb() * 0.6]); continue; }
     bl.push([x, y, -relief(x, y, 1) + 0.5, 1.4 + rb() * 2.2]);
   }
   bushes(scene, bl); const bl2 = [];
@@ -120,7 +121,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const stairPos = p => { const r = clamp(Math.floor(p), 0, RUNS - 1), f = clamp(p - r); return new THREE.Vector3(r % 2 ? lerp(XB, XA, f) : lerp(XA, XB, f), (r + f) * RISE, SZ); };
   const hikers = []; for (let n = 0; n < 90; n++) hikers.push({ p: kit.person(scene, [0, 0, 0], 0.95), p0: (n * 0.0811) % 7.3, dz: ((n * 7) % 3 - 1) * 0.55 });
   const queue = []; for (let n = 0; n < 34; n++) queue.push(kit.person(scene, [XA - 3 + (n % 2) * 1.2, 0.2, 8 + n * 1.1], 1));
-  const tired = kit.bubble(scene, 'Are we there yet?', [0, 0, 0], 3.2); tired.visible = false;
+  const tired = kit.bubble(scene, 'Are we there yet?', [0, 0, 0], 2.2); tired.visible = false;
+  const tiredK = (() => { const tm = T0(3) + 1.5, pc = lerp(2.4, 4.3, (tm - T0(2)) / (T0(4) - T0(2))) + 0.1; let best = 0, bd = 1e9;
+    hikers.forEach((h, n) => { const d = Math.abs(h.p0 + (tm - T0(1)) * 0.028 - pc); if (d < bd) { bd = d; best = n; } }); return best; })();
 
   // ---------------- naive #2: free-standing mast ----------------
   const MZ = 44, mast = new THREE.Group(); mast.position.set(0, 0, MZ); scene.add(mast);
@@ -233,7 +236,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   const ropeMat = kit.mat(0x333333);
   const ropes = cars.map(c => [-0.6, 0.6].map(dx => kit.rod(scene, [0, 0, 0], [0, 1, 0], 0.08, 0, { material: ropeMat })));
-  const lbl350 = kit.label(scene, '3 CARS × 50', [0, 0, 0], 6); lbl350.visible = false;
+  const lbl350 = kit.label(scene, '3 CARS × 50', [0, 0, 0], 4.5); lbl350.visible = false;
   const lbl4000 = kit.label(scene, '4,000 / HOUR', [0, 26, 40], 6.5); lbl4000.visible = false;
   const lbl5t = kit.label(scene, '≈ 5 t PER CAR', [0, 26, 40], 6.5); lbl5t.visible = false;
   const lbl92 = kit.label(scene, '92 SECONDS', [0, 0, 0], 2.8); lbl92.visible = false;
@@ -259,8 +262,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const nxt = kit.bubble(scene, 'Next?', [0, 0, 0], 2.2); nxt.visible = false;
 
   // titles
-  const title = kit.label(scene, 'BAILONG ELEVATOR', [0, 378, CZ], 16); title.visible = false;
-  const sub = kit.label(scene, 'Zhangjiajie · 2002', [0, 358, CZ], 8); sub.visible = false;
+  const title = kit.label(scene, 'BAILONG ELEVATOR', [0, 398, CZ], 16); title.visible = false;
+  const sub = kit.label(scene, 'Zhangjiajie · 2002', [0, 375, CZ], 8); sub.visible = false;
 
   // draw overlays on top of everything
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
@@ -297,8 +300,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const q = stairPos(p); h.p.position.set(q.x, q.y + 0.05 + Math.abs(Math.sin(t * 5 + n)) * 0.06, q.z + h.dz); h.p.rotation.y = Math.floor(p) % 2 ? Math.PI : 0;
     });
     queue.forEach((p, n) => { p.visible = t >= T0(1) && t < T0(4) && (n < 6 || t > T0(3) + n * 0.09); p.position.y = 0.2 + Math.abs(Math.sin(t * 4 + n)) * 0.08; });
-    const th = hikers[38]; tired.visible = t >= T0(3) + 0.5 && t < T0(4) && th.p.visible;
-    if (tired.visible) { tired.position.set(th.p.position.x + 0.3, th.p.position.y + 2.2, th.p.position.z + 0.5); pop(tired, t, T0(3) + 0.5); }
+    const th = hikers[tiredK]; tired.visible = t >= T0(3) + 0.4 && t < T0(3) + 2.6 && th.p.visible;
+    if (tired.visible) { tired.position.set(th.p.position.x + 0.3, th.p.position.y + 2.0, th.p.position.z + 0.5); pop(tired, t, T0(3) + 0.4); }
 
     // S4-S5 mast rises, then sways
     mast.visible = t >= T0(4) && t < T0(6);
@@ -391,8 +394,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(16), (t, u) => ({ pos: [20 - 30 * u, FY1 + 11 - 2 * u, 36 - 2 * u], look: [4 - 8 * u, FY1 + 2, CZ] }));
   dir.follow(T0(17), (t, u) => { const y = cy(2, t); return { pos: [21, y + 4.9, 19.2 + 0.8 * u], look: [8, y + 4.4, CZ + 2.4] }; }, 32);
   dir.follow(T0(18), (t, u) => { const k = ease.inOut(u), y = cy(1, t); return { pos: [lerp(14, 130, k), lerp(y + 8, 440, k), lerp(44, 520, k)], look: [0, lerp(y + 3, 230, k), lerp(CZ, 0, k)] }; });
-  dir.add({ t0: T0(19), from: { pos: [170, 200, 310], look: [0, 250, 12] }, to: { pos: [70, 312, 118], look: [0, 318, 12] }, ease: ease.inOut, push: 0, drift: 0.2 });
-  dir.add({ t0: T0(20), orbit: { center: [-0.3, FY1 + 3.9, CZ + 1.6], radius: 11, radius2: 8.5, height: 4.2, height2: 3.0, a0: 0.2, a1: 0.85, lookY: 0.6 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(19), from: { pos: [170, 200, 310], look: [0, 250, 12] }, to: { pos: [72, 326, 124], look: [0, 340, 12] }, ease: ease.inOut, push: 0, drift: 0.2 });
+  dir.add({ t0: T0(20), orbit: { center: [-0.3, FY1 + 3.9, CZ + 1.6], radius: 11.5, radius2: 7.5, height: 5, height2: 2.6, a0: 0.45, a1: -0.75, lookY: 0.6 }, push: 0, drift: 0 });
 
   dir.punch([T0(2), T0(6), T0(10), T0(12), w326, w154, w172, w50, at(/^4$/, T0(14)) ?? at(/4/, T0(14)), w5, w92, w3, tClamp, T0(19) + 0.6].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

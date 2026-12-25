@@ -10,109 +10,95 @@ Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:00.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your job
-Dialogue: 0,0:00:00.96,0:00:01.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Link two German
+Dialogue: 0,0:00:00.00,0:00:00.97,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your job
+Dialogue: 0,0:00:00.98,0:00:01.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Link two German
 Dialogue: 0,0:00:01.84,0:00:02.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Canals that stop
 Dialogue: 0,0:00:02.70,0:00:03.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On opposite banks
 Dialogue: 0,0:00:03.68,0:00:04.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the river
-Dialogue: 0,0:00:04.16,0:00:04.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Elbe
-Dialogue: 0,0:00:04.50,0:00:05.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At different heights
-Dialogue: 0,0:00:05.88,0:00:06.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
-Dialogue: 0,0:00:06.32,0:00:07.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
-Dialogue: 0,0:00:07.20,0:00:07.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drop the barges
-Dialogue: 0,0:00:07.98,0:00:08.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into the river
-Dialogue: 0,0:00:08.56,0:00:09.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And let them
-Dialogue: 0,0:00:09.18,0:00:10.23,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sail across
-Dialogue: 0,0:00:10.28,0:00:11.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
-Dialogue: 0,0:00:11.12,0:00:11.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Mittelland Canal
-Dialogue: 0,0:00:11.98,0:00:12.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sits 16 meters
-Dialogue: 0,0:00:12.88,0:00:13.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Above the river
-Dialogue: 0,0:00:13.86,0:00:14.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you need
-Dialogue: 0,0:00:14.42,0:00:15.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant ship
-Dialogue: 0,0:00:15.14,0:00:16.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lift at Rothensee
-Dialogue: 0,0:00:16.44,0:00:17.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then the barges
-Dialogue: 0,0:00:17.06,0:00:17.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sail along the
-Dialogue: 0,0:00:17.88,0:00:18.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Elbe and climb
-Dialogue: 0,0:00:18.90,0:00:19.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A lock into
-Dialogue: 0,0:00:19.52,0:00:21.25,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Elbe-Havel Canal
-Dialogue: 0,0:00:21.26,0:00:22.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A 12-kilometer detour
-Dialogue: 0,0:00:22.82,0:00:23.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
-Dialogue: 0,0:00:23.56,0:00:24.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In dry summers
-Dialogue: 0,0:00:24.36,0:00:25.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The river runs
-Dialogue: 0,0:00:25.06,0:00:25.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Low
-Dialogue: 0,0:00:25.76,0:00:26.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And fully loaded
-Dialogue: 0,0:00:26.52,0:00:27.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Barges hit the
-Dialogue: 0,0:00:27.42,0:00:27.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bottom
-Dialogue: 0,0:00:27.70,0:00:28.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So crews unload
-Dialogue: 0,0:00:28.70,0:00:29.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The cargo by
-Dialogue: 0,0:00:29.38,0:00:30.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hand
-Dialogue: 0,0:00:30.06,0:00:30.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the whole
-Dialogue: 0,0:00:30.52,0:00:31.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crossing crawls
-Dialogue: 0,0:00:31.60,0:00:32.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
-Dialogue: 0,0:00:32.46,0:00:32.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You skip the
-Dialogue: 0,0:00:32.92,0:00:33.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}River entirely
-Dialogue: 0,0:00:33.52,0:00:34.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And fly the
-Dialogue: 0,0:00:34.50,0:00:35.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Canal right over
-Dialogue: 0,0:00:35.34,0:00:35.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It
-Dialogue: 0,0:00:35.76,0:00:36.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In a giant
-Dialogue: 0,0:00:36.34,0:00:37.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steel trough
-Dialogue: 0,0:00:37.24,0:00:38.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's 918 meters
-Dialogue: 0,0:00:38.48,0:00:39.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Long
-Dialogue: 0,0:00:39.32,0:00:40.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}32 meters wide
-Dialogue: 0,0:00:40.68,0:00:41.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And more than
-Dialogue: 0,0:00:41.26,0:00:42.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}4 meters deep
-Dialogue: 0,0:00:42.30,0:00:42.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But fill it
-Dialogue: 0,0:00:42.72,0:00:43.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up
-Dialogue: 0,0:00:43.18,0:00:43.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that's about
-Dialogue: 0,0:00:43.80,0:00:45.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}130,000 tons of
-Dialogue: 0,0:00:45.52,0:00:46.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water sitting on
-Dialogue: 0,0:00:46.20,0:00:46.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A bridge
-Dialogue: 0,0:00:46.90,0:00:47.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
-Dialogue: 0,0:00:47.66,0:00:48.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You build it
-Dialogue: 0,0:00:48.10,0:00:49.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From 24,000 tons
-Dialogue: 0,0:00:49.48,0:00:50.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of steel
-Dialogue: 0,0:00:50.40,0:00:51.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On piers made
-Dialogue: 0,0:00:51.20,0:00:52.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of 68,000 cubic
-Dialogue: 0,0:00:52.66,0:00:53.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters of concrete
-Dialogue: 0,0:00:53.76,0:00:54.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But piers in
-Dialogue: 0,0:00:54.42,0:00:54.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The river would
-Dialogue: 0,0:00:54.94,0:00:56.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Squeeze the boats
-Dialogue: 0,0:00:56.16,0:00:56.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sailing along the
-Dialogue: 0,0:00:56.80,0:00:57.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Elbe below
-Dialogue: 0,0:00:57.76,0:00:58.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the river
-Dialogue: 0,0:00:58.10,0:00:59.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge leaps 106
-Dialogue: 0,0:00:59.36,0:01:00.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters in one
-Dialogue: 0,0:01:00.30,0:01:01.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Span
-Dialogue: 0,0:01:01.00,0:01:02.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Leaving a 90-meter
-Dialogue: 0,0:01:02.00,0:01:02.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Channel
-Dialogue: 0,0:01:02.70,0:01:03.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
-Dialogue: 0,0:01:03.16,0:01:03.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
-Dialogue: 0,0:01:03.80,0:01:04.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
-Dialogue: 0,0:01:04.36,0:01:05.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hitches a ride
-Dialogue: 0,0:01:05.04,0:01:05.87,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across
-Dialogue: 0,0:01:05.98,0:01:06.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Looks down
-Dialogue: 0,0:01:06.84,0:01:07.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And spots a
-Dialogue: 0,0:01:07.40,0:01:08.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Boat sailing underneath
-Dialogue: 0,0:01:08.42,0:01:09.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}His boat
-Dialogue: 0,0:01:09.04,0:01:09.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
-Dialogue: 0,0:01:09.46,0:01:10.37,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
-Dialogue: 0,0:01:10.38,0:01:11.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Hohenwarthe double
-Dialogue: 0,0:01:11.44,0:01:12.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lock drops barges
-Dialogue: 0,0:01:12.68,0:01:13.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 19 meters
-Dialogue: 0,0:01:13.80,0:01:15.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into the Elbe-Havel
-Dialogue: 0,0:01:15.00,0:01:15.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Canal
-Dialogue: 0,0:01:15.52,0:01:16.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Work first began
-Dialogue: 0,0:01:16.36,0:01:17.69,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1934
-Dialogue: 0,0:01:17.78,0:01:19.47,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stopped in 1942
-Dialogue: 0,0:01:19.54,0:01:20.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the bridge
-Dialogue: 0,0:01:20.14,0:01:21.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finally opened in
-Dialogue: 0,0:01:21.20,0:01:22.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}2003
-Dialogue: 0,0:01:22.02,0:01:22.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
-Dialogue: 0,0:01:22.58,0:01:23.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
-Dialogue: 0,0:01:23.20,0:01:23.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
-Dialogue: 0,0:01:23.90,0:01:25.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Magdeburg
-Dialogue: 0,0:01:25.20,0:01:26.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water Bridge in
-Dialogue: 0,0:01:26.08,0:01:26.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Germany
-Dialogue: 0,0:01:26.82,0:01:26.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
-Dialogue: 0,0:01:26.84,0:01:27.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
-Dialogue: 0,0:01:27.58,0:01:28.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building
+Dialogue: 0,0:00:04.16,0:00:04.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Elbe
+Dialogue: 0,0:00:04.52,0:00:05.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At different heights
+Dialogue: 0,0:00:05.92,0:00:06.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:06.28,0:00:07.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:07.12,0:00:07.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drop the barges
+Dialogue: 0,0:00:07.86,0:00:08.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into the river
+Dialogue: 0,0:00:08.40,0:00:09.61,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And sail across
+Dialogue: 0,0:00:09.64,0:00:10.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.50,0:00:11.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Mittelland Canal
+Dialogue: 0,0:00:11.34,0:00:12.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sits 16 meters
+Dialogue: 0,0:00:12.28,0:00:13.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Above the river
+Dialogue: 0,0:00:13.24,0:00:13.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you need
+Dialogue: 0,0:00:13.78,0:00:14.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A ship lift
+Dialogue: 0,0:00:14.36,0:00:15.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At Rothensee
+Dialogue: 0,0:00:15.42,0:00:15.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then through a
+Dialogue: 0,0:00:15.94,0:00:16.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lock into the
+Dialogue: 0,0:00:16.52,0:00:18.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Elbe-Havel Canal
+Dialogue: 0,0:00:18.08,0:00:19.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A 12-kilometer detour
+Dialogue: 0,0:00:19.64,0:00:20.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:20.40,0:00:21.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In dry summers
+Dialogue: 0,0:00:21.20,0:00:21.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The river runs
+Dialogue: 0,0:00:21.94,0:00:22.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Low
+Dialogue: 0,0:00:22.26,0:00:23.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And loaded barges
+Dialogue: 0,0:00:23.62,0:00:24.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hit the bottom
+Dialogue: 0,0:00:24.42,0:00:25.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:25.26,0:00:25.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You skip the
+Dialogue: 0,0:00:25.72,0:00:25.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}River
+Dialogue: 0,0:00:25.96,0:00:26.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And fly the
+Dialogue: 0,0:00:26.84,0:00:27.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Canal right over
+Dialogue: 0,0:00:27.70,0:00:28.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It in a
+Dialogue: 0,0:00:28.08,0:00:29.45,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant steel trough
+Dialogue: 0,0:00:29.64,0:00:31.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}918 meters long
+Dialogue: 0,0:00:31.16,0:00:32.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}32 meters wide
+Dialogue: 0,0:00:32.60,0:00:33.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And over 4
+Dialogue: 0,0:00:33.16,0:00:34.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters deep
+Dialogue: 0,0:00:34.02,0:00:34.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fill it
+Dialogue: 0,0:00:34.46,0:00:35.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that's about
+Dialogue: 0,0:00:35.08,0:00:37.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}130,000 tons of
+Dialogue: 0,0:00:37.02,0:00:37.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water on a
+Dialogue: 0,0:00:37.60,0:00:38.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge
+Dialogue: 0,0:00:38.18,0:00:38.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:38.98,0:00:39.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you use
+Dialogue: 0,0:00:39.46,0:00:40.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}24,000 tons of
+Dialogue: 0,0:00:40.88,0:00:41.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steel
+Dialogue: 0,0:00:41.66,0:00:43.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On 68,000 cubic
+Dialogue: 0,0:00:43.06,0:00:44.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters of concrete
+Dialogue: 0,0:00:44.32,0:00:44.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But piers in
+Dialogue: 0,0:00:44.80,0:00:45.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The river would
+Dialogue: 0,0:00:45.34,0:00:46.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Squeeze the boats
+Dialogue: 0,0:00:46.08,0:00:46.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the Elbe
+Dialogue: 0,0:00:46.76,0:00:47.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Below
+Dialogue: 0,0:00:47.34,0:00:47.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the river
+Dialogue: 0,0:00:47.78,0:00:49.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge leaps 106
+Dialogue: 0,0:00:49.02,0:00:49.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters in one
+Dialogue: 0,0:00:49.98,0:00:50.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Span
+Dialogue: 0,0:00:50.66,0:00:51.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Leaving a 90-meter
+Dialogue: 0,0:00:51.68,0:00:52.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Channel
+Dialogue: 0,0:00:52.32,0:00:52.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:52.84,0:00:53.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:53.48,0:00:53.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:00:53.96,0:00:54.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rides a barge
+Dialogue: 0,0:00:54.76,0:00:55.57,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across
+Dialogue: 0,0:00:55.58,0:00:56.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Looks down
+Dialogue: 0,0:00:56.46,0:00:57.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And spots a
+Dialogue: 0,0:00:57.12,0:00:57.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Boat sailing under
+Dialogue: 0,0:00:57.94,0:00:58.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}His boat
+Dialogue: 0,0:00:58.34,0:00:58.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:00:58.90,0:00:59.81,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:00:59.90,0:01:00.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Hohenwarthe double
+Dialogue: 0,0:01:00.90,0:01:02.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lock drops barges
+Dialogue: 0,0:01:02.08,0:01:03.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 19 meters
+Dialogue: 0,0:01:03.18,0:01:04.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To the Elbe-Havel
+Dialogue: 0,0:01:04.38,0:01:04.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Canal
+Dialogue: 0,0:01:04.96,0:01:05.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Work began in
+Dialogue: 0,0:01:05.60,0:01:06.85,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1934
+Dialogue: 0,0:01:07.26,0:01:08.65,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stalled in 1942
+Dialogue: 0,0:01:08.68,0:01:09.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the bridge
+Dialogue: 0,0:01:09.24,0:01:10.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Opened in 2003
+Dialogue: 0,0:01:10.96,0:01:11.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That
+Dialogue: 0,0:01:11.16,0:01:12.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:12.00,0:01:12.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:12.58,0:01:13.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Magdeburg
+Dialogue: 0,0:01:13.88,0:01:14.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water Bridge in
+Dialogue: 0,0:01:14.76,0:01:15.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Germany
+Dialogue: 0,0:01:15.48,0:01:15.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:15.52,0:01:16.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:16.26,0:01:17.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

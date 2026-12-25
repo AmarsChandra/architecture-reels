@@ -1,0 +1,98 @@
+{
+ "slug": "slauerhoff-bridge",
+ "title": "How the Slauerhoff Bridge was designed",
+ "sentences": [
+  {
+   "text": "Your busy road has to cross a canal in Leeuwarden, and boats need to pass about ten times a day.",
+   "say": "Your busy road has to cross a canal in Lay-oo-wahr-den, and boats need to pass about ten times a day.",
+   "visual": "low and fast along the road with cars, a sailboat mast slides across the canal ahead"
+  },
+  {
+   "text": "So you start simple, with a classic drawbridge: one big flap, hinged at the bank.",
+   "visual": "a bascule flap spans the canal, then tips up on its hinge"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the raised flap, barrier down, cars stop"
+  },
+  {
+   "text": "A flap that size needs a huge counterweight, swinging down into a deep pit under the road.",
+   "visual": "x-ray cut under the road: counterweight swings down into a wet pit"
+  },
+  {
+   "text": "Trouble is, it's slow, and every boat leaves a long line of cars waiting.",
+   "visual": "car queue grows along the road, a boat crawls past the slow flap"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "the flap and the pit vanish, empty road gap"
+  },
+  {
+   "text": "You move the pivot off the road, onto pylons on the bank beside it.",
+   "visual": "two pylons rise from the bank on either side of the road"
+  },
+  {
+   "text": "Two steel arms reach out and grab a whole square of road, fifteen metres on each side.",
+   "visual": "arms extend over the canal, deck square slides into the gap, 15 m x 15 m labels",
+   "say": "Two steel arms reach out and grab a whole square of road, fif-teen metres on each side."
+  },
+  {
+   "text": "That's about two hundred and twenty five square metres of road, half a metre thick.",
+   "visual": "deck highlighted, 225 m2 and 0.5 m labels"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "low shot along the deck edge, cars roll off, barriers drop"
+  },
+  {
+   "text": "The arms swing up, and the whole road deck flies into the air.",
+   "visual": "deck lifts up and tilts in the air"
+  },
+  {
+   "text": "A sailboat slides through, then the road drops neatly back into place.",
+   "visual": "sailboat mast passes under the raised deck, deck lowers"
+  },
+  {
+   "text": "Gus the pigeon hitches a ride, and for once he flies without flapping a single wing.",
+   "visual": "Gus stands on the rising deck, wings folded, smug bubble"
+  },
+  {
+   "text": "But a slab of road that big is seriously heavy.",
+   "visual": "deck strains, arms flash red, warning"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on the pylon top and pivot"
+  },
+  {
+   "text": "Behind the pivot, a huge counterweight balances the deck, so it hangs almost weightless.",
+   "visual": "counterweight block on the arm tails, seesaw balance"
+  },
+  {
+   "text": "Then just two hydraulic cylinders do the lifting, driven by only a small motor.",
+   "visual": "close on the cylinders extending, 2 CYLINDERS label"
+  },
+  {
+   "text": "And since the weight hangs beside the road, there's no pit to dig at all.",
+   "visual": "x-ray under the road: solid ground, no pit"
+  },
+  {
+   "text": "For the grand finale, it's fully automatic, in the city's yellow and blue, and the road is usually back within minutes.",
+   "visual": "full automatic cycle, colours pop to yellow and blue, cars resume"
+  },
+  {
+   "text": "It opened in two thousand, on a road named after the local poet Slauerhoff.",
+   "say": "It opened in two thousand, on a road named after the local poet Slower-hoff.",
+   "visual": "wide over the canal and town, 2000 label"
+  },
+  {
+   "text": "And that, my friend, is how you design the Slauerhoff Bridge in Leeuwarden.",
+   "say": "And that, my friend, is how you design the Slower-hoff Bridge in Lay-oo-wahr-den.",
+   "visual": "golden hour hero shot, deck flying, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the lifted deck edge as it settles"
+  }
+ ]
+}

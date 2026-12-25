@@ -1,0 +1,75 @@
+{
+ "building": "Slauerhoff Bridge (Slauerhoffbrug)",
+ "city": "Leeuwarden, Netherlands",
+ "architect": "Van Driel Mechatronica (design/engineering); architect Bert Kooijman (A90 architecten) per Dutch encyclopedia entry",
+ "year": 2000,
+ "facts": [
+  {
+   "claim": "Road bridge in Leeuwarden carrying the Slauerhoffweg over the Harlingervaart (part of the Van Harinxmakanaal); boats must pass through",
+   "source": "https://en.wikipedia.org/wiki/Slauerhoffbrug"
+  },
+  {
+   "claim": "Raised and lowered about 10 times a day to let water traffic pass",
+   "value": 10,
+   "source": "https://hydraulicsonline.com/technical-knowledge-hub-news/hydraulic-attractions-and-landmarks-around-the-world/ ; https://www.amusingplanet.com/2011/06/slauerhoffbrug-flying-drawbridge.html ; https://twistedsifter.com/2013/10/slauerhoffbrug-flying-drawbridge-leeuwarden-netherlands/"
+  },
+  {
+   "claim": "A conventional bascule bridge sinks its counterweight below the road (in a basement/pit); the Slauerhoffbrug's counterweight does not have to be buried",
+   "source": "https://weetjedatookweer.nl/slauerhoffbrug/ ; https://nl.wikipedia.org/wiki/Basculebrug"
+  },
+  {
+   "claim": "Its design raises and lowers much quicker than traditional bascule bridges, so it only briefly blocks road traffic",
+   "source": "https://en.wikipedia.org/wiki/Slauerhoffbrug"
+  },
+  {
+   "claim": "Fully automatic bascule bridge of the tail-bridge (staartbrug) type: the pivot is not under the roadway but beside it, on pylons on one side",
+   "source": "https://www.nlwiki.org/wiki/Slauerhoffbrug ; https://de-academic.com/dic.nsf/dewiki/1296420"
+  },
+  {
+   "claim": "Two arms swing a 15 m x 15 m section of road in and out of place",
+   "value": 15,
+   "source": "https://en.wikipedia.org/wiki/Slauerhoffbrug"
+  },
+  {
+   "claim": "Deck measures 15 x 15 x 0.5 m (half a metre thick)",
+   "value": 0.5,
+   "source": "https://de-academic.com/dic.nsf/dewiki/1296420"
+  },
+  {
+   "claim": "Derived: deck area 15 m x 15 m = 225 square metres",
+   "value": 225,
+   "source": "derived from the 15 x 15 m deck",
+   "derived": true
+  },
+  {
+   "claim": "The counterweight sits behind the pivot, beside the road rather than in a pit under it",
+   "source": "https://de-academic.com/dic.nsf/dewiki/1296420 ; https://weetjedatookweer.nl/slauerhoffbrug/"
+  },
+  {
+   "claim": "Because of the large counterweight, only a small motor is needed to lift the deck",
+   "source": "https://weetjedatookweer.nl/slauerhoffbrug/"
+  },
+  {
+   "claim": "2 hydraulic cylinders in the pylon do the lifting and lowering, together with the counterweight",
+   "value": 2,
+   "source": "https://hydraulicsonline.com/technical-knowledge-hub-news/hydraulic-attractions-and-landmarks-around-the-world/"
+  },
+  {
+   "claim": "Painted yellow and blue, representing Leeuwarden's flag and seal",
+   "source": "https://en.wikipedia.org/wiki/Slauerhoffbrug"
+  },
+  {
+   "claim": "A typical opening keeps the road closed for only a few minutes (brug-open.nl live statistics: usually about 5-6 minutes, boats included)",
+   "source": "https://brug-open.nl/brug/leeuwarden/slauerhoffbrug"
+  },
+  {
+   "claim": "Completed / opened in 2000; designed by Van Driel Mechatronica",
+   "value": 2000,
+   "source": "https://en.wikipedia.org/wiki/Slauerhoffbrug"
+  },
+  {
+   "claim": "Named (via the Slauerhoffweg) after the poet J. Slauerhoff, who was born in Leeuwarden",
+   "source": "https://en.wikipedia.org/wiki/Slauerhoffbrug ; https://en.wikipedia.org/wiki/J._Slauerhoff"
+  }
+ ]
+}

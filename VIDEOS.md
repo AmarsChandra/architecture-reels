@@ -1,6 +1,6 @@
 # All videos
 
-285 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+286 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -39,6 +39,7 @@
 | [Bosco Verticale (Vertical Forest)](videos/bosco-verticale.mp4) | Milan | 2014 | 81 s | [source](buildings/bosco-verticale/) |
 | [Bosjes Chapel](videos/bosjes-chapel.mp4) | Bosjes Farm, Witzenberg district, Western Cape, South Africa | 2016 | 77 s | [source](buildings/bosjes-chapel/) |
 | [Brooklyn Bridge](videos/brooklyn-bridge.mp4) | New York | 1883 | 80 s | [source](buildings/brooklyn-bridge/) |
+| [Brusio Spiral Viaduct (Bernina line)](videos/brusio-spiral-viaduct.mp4) | Brusio, Valposchiavo, Graubuenden, Switzerland | 1908 | 81 s | [source](buildings/brusio-spiral-viaduct/) |
 | [Burj Al Arab](videos/burj-al-arab.mp4) | Dubai | 1999 | 79 s | [source](buildings/burj-al-arab/) |
 | [Burj Khalifa](videos/burj-khalifa.mp4) | Dubai | 2010 | 79 s | [source](buildings/burj-khalifa/) |
 | [Busan Cinema Center](videos/busan-cinema-center.mp4) | Busan | 2011 | 77 s | [source](buildings/busan-cinema-center/) |

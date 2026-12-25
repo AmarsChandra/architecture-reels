@@ -1,0 +1,137 @@
+{
+ "duration": 79.154,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.353,
+   "text": "Your busy road has to cross a canal in Leeuwarden, and boats need to pass about ten times a day."
+  },
+  {
+   "i": 1,
+   "t0": 5.473,
+   "t1": 9.509,
+   "text": "So you start simple, with a classic drawbridge: one big flap, hinged at the bank."
+  },
+  {
+   "i": 2,
+   "t0": 9.629,
+   "t1": 10.506,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.626,
+   "t1": 15.418,
+   "text": "A flap that size needs a huge counterweight, swinging down into a deep pit under the road."
+  },
+  {
+   "i": 4,
+   "t0": 15.538,
+   "t1": 19.58,
+   "text": "Trouble is, it's slow, and every boat leaves a long line of cars waiting."
+  },
+  {
+   "i": 5,
+   "t0": 19.7,
+   "t1": 20.477,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 6,
+   "t0": 20.597,
+   "t1": 24.033,
+   "text": "You move the pivot off the road, onto pylons on the bank beside it."
+  },
+  {
+   "i": 7,
+   "t0": 24.153,
+   "t1": 28.737,
+   "text": "Two steel arms reach out and grab a whole square of road, fifteen metres on each side."
+  },
+  {
+   "i": 8,
+   "t0": 28.857,
+   "t1": 32.818,
+   "text": "That's about two hundred and twenty five square metres of road, half a metre thick."
+  },
+  {
+   "i": 9,
+   "t0": 32.938,
+   "t1": 33.883,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 10,
+   "t0": 34.003,
+   "t1": 37.184,
+   "text": "The arms swing up, and the whole road deck flies into the air."
+  },
+  {
+   "i": 11,
+   "t0": 37.304,
+   "t1": 41.036,
+   "text": "A sailboat slides through, then the road drops neatly back into place."
+  },
+  {
+   "i": 12,
+   "t0": 41.156,
+   "t1": 45.513,
+   "text": "Gus the pigeon hitches a ride, and for once he flies without flapping a single wing."
+  },
+  {
+   "i": 13,
+   "t0": 45.633,
+   "t1": 47.897,
+   "text": "But a slab of road that big is seriously heavy."
+  },
+  {
+   "i": 14,
+   "t0": 48.017,
+   "t1": 48.726,
+   "text": "Easy fix."
+  },
+  {
+   "i": 15,
+   "t0": 48.846,
+   "t1": 53.743,
+   "text": "Behind the pivot, a huge counterweight balances the deck, so it hangs almost weightless."
+  },
+  {
+   "i": 16,
+   "t0": 53.863,
+   "t1": 58.031,
+   "text": "Then just two hydraulic cylinders do the lifting, driven by only a small motor."
+  },
+  {
+   "i": 17,
+   "t0": 58.151,
+   "t1": 61.714,
+   "text": "And since the weight hangs beside the road, there's no pit to dig at all."
+  },
+  {
+   "i": 18,
+   "t0": 61.834,
+   "t1": 68.047,
+   "text": "For the grand finale, it's fully automatic, in the city's yellow and blue, and the road is usually back within minutes."
+  },
+  {
+   "i": 19,
+   "t0": 68.167,
+   "t1": 72.451,
+   "text": "It opened in two thousand, on a road named after the local poet Slauerhoff."
+  },
+  {
+   "i": 20,
+   "t0": 72.571,
+   "t1": 76.456,
+   "text": "And that, my friend, is how you design the Slauerhoff Bridge in Leeuwarden."
+  },
+  {
+   "i": 21,
+   "t0": 76.576,
+   "t1": 78.334,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

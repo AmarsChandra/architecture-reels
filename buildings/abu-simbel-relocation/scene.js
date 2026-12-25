@@ -431,7 +431,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const sx = t >= T0(18) && t < T0(20);
     newHalls.visible = sx; sunDisk.visible = t >= T0(18) - 0.1; shaft.visible = sx; beam.visible = sx;
     setT(domeMat, sx, sx ? 0.25 : 1); setT(ribMat, sx, sx ? 0.3 : 1);
-    setT(vMat, xr > 0, 1 - 0.6 * xr);
+    setT(vMat, sx || xr > 0, sx ? 0.5 : 1 - 0.6 * xr);
     sunDisk.position.set(SUNP.x, lerp(70, 120, prog(t, T0(18), 2.5, ease.out)), SUNP.z);
     const door = V3(GX, 68.5, -205);
     if (!sx) motes.forEach(o => (o.m.visible = false));
@@ -486,7 +486,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S16–S17 the new site from behind: no cliff, then domes + hill
   dir.add({ t0: T0(16), orbit: { center: [GX + 25, 65, -225], radius: 74, radius2: 60, height: 30, height2: 26, a0: Math.PI - 1.1, a1: Math.PI + 0.7, lookY: 12 }, push: 0, drift: 0.1 });
   // S18–S19 sunrise beam: from the lake into the halls
-  dir.follow(T0(18), (t, u) => { const k = 0.45 * u + 0.55 * ease.inOut(u); return { pos: [lerp(GX + 46, GX + 20, k), lerp(104, 96, k), lerp(-160, -228, k)], look: [GX, lerp(70, 67, k), lerp(-222, -254, k)] }; });
+  dir.follow(T0(18), (t, u) => { const k = 0.5 * u + 0.5 * ease.inOut(u), a = lerp(1.0, 0.3, k), r = lerp(58, 24, k); const L = V3(GX, lerp(72, 68, k), lerp(-208, -250, k)); return { pos: [L.x + Math.sin(a) * r, lerp(84, 73, k), L.z + Math.cos(a) * r], look: L.toArray() }; });
   // S20 golden reveal
   dir.add({ t0: T0(20), orbit: { center: [GX + 32, 65, -215], radius: 96, radius2: 70, height: 26, height2: 17, a0: 1.15, a1: -0.85, lookY: 14 }, push: 0, drift: 0.1 });
   // S21 Gus on top of the artificial hill

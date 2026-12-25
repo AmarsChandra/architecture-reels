@@ -21,9 +21,9 @@
    "visual": "lift tower rises, trough with barge sinks 16 m, label 16 m"
   },
   {
-   "text": "Then a lock back up into the Elbe-Havel Canal: a twelve kilometer detour.",
-   "say": "Then a lock back up into the El-buh Hah-fel Canal: a twelve kilometer detour.",
-   "visual": "barge follows a long dotted route down river and back, label 12 km"
+   "text": "Then through a lock into the Elbe-Havel Canal: a twelve kilometer detour.",
+   "say": "Then through a lock into the El-buh Hah-fel Canal: a twelve kilometer detour.",
+   "visual": "barge sails down the river to a lock on the far bank, glowing route line, label 12 km"
   },
   {
    "text": "Trouble is, in dry summers the river runs low, and loaded barges hit the bottom.",
