@@ -44,10 +44,11 @@
   },
   {
    "text": "You split a betel nut trunk, hollow it out, and lay it across the river as a guide.",
-   "visual": "trunk halves slide across the gorge, roots feed into it"
+   "visual": "trunk halves slide across the gorge, roots feed into it",
+   "say": "You split a beetle nut trunk, hollow it out, and lay it across the river as a guide."
   },
   {
-   "text": "Bamboo scaffolding holds it up, while the roots creep along it, reach the far bank, and dig into the soil.",
+   "text": "Bamboo scaffolding holds it up, while the roots creep along, reach the far bank, and dig in.",
    "visual": "bamboo frame pops up, roots race along the trunk and dive into the far bank"
   },
   {
@@ -75,7 +76,7 @@
    "visual": "Gus lands on deck next to UNDER CONSTRUCTION sign, bubble"
   },
   {
-   "text": "For the grand finale, unlike steel or timber, this bridge gets stronger with age, because the roots thicken wherever the load is heaviest.",
+   "text": "For the grand finale, unlike steel, this bridge gets stronger with age, because the roots thicken wherever the load is heaviest.",
    "visual": "crowd crosses, glowing load points, roots swell"
   },
   {

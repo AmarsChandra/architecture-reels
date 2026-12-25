@@ -28,7 +28,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const at = (re, after = 0) => (W.find(w => w.s >= after && re.test(w.w)) || {}).s;
   scene.fog.near = 320; scene.fog.far = 1100;
 
-  const dir = withFollow(new Director(camera));
+  const dir = withFollow(new Director(camera, { drift: 0.3, push: 0.16 }));
   const huds = [];
   const HL = (text, x, y, frac, o) => { const s = kit.label(scene, text, [0, 0, 0], 1, o); s.visible = false; dir.hud(s, x, y, frac); huds.push(s); return s; };
   const HB = (text, x, y, frac) => { const s = kit.bubble(scene, text, [0, 0, 0], 1); s.visible = false; dir.hud(s, x, y, frac); huds.push(s); return s; };
@@ -94,7 +94,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- water levels ----------------
   const Tflood6 = at(/^40/, T0(6)) ?? T0(6) + D(6) * 0.6;
-  const WLo = t => kf(t, [[0, 0.2], [2.4, 0.2], [4.2, -3.2], [T0(1) - 0.2, -3.2], [T0(1) + 0.3, -1.6], [T0(6), -1.6], [T0(6) + 0.6, -2.6], [Tflood6 - 0.4, -2.6], [Tflood6 + 0.6, 0.3], [T0(10), 0.3], [T0(10) + 0.6, -1.6]]);
+  const WLo = t => kf(t, [[0, -0.6], [2.4, -0.6], [4.2, -3.2], [T0(1) - 0.2, -3.2], [T0(1) + 0.3, -1.6], [T0(6), -1.6], [T0(6) + 0.6, -2.6], [Tflood6 - 0.4, -2.6], [Tflood6 + 0.6, 0.3], [T0(10), 0.3], [T0(10) + 0.6, -1.6]]);
   const WLin = t => {
     const base = kf(t, [[T0(5), -4], [T0(5) + 1.2, -1.6], [T0(6), -1.6], [T0(6) + 0.6, -2.4], [Tflood6 - 0.4, -2.4], [Tflood6 + 0.6, -0.4], [T0(7) + 0.3, -0.4], [T0(7) + 1.6, 0.5], [T0(8) + 0.9, 0.5], [T0(8) + 2.2, -0.5], [T0(10), -0.5], [T0(10) + 0.6, -1.6], [T0(17) - 0.01, -1.6], [T0(17), -3.75], [T1(17), -3.75], [T1(17) + 0.01, -1.6]]);
     return base;
@@ -112,6 +112,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let i = 0; i < 520; i++) gravelD.push({ x: -32 + rG() * 64, z: -84 - Math.pow(rG(), 1.4) * 140, h: rG(), s: 1.2 + rG() * 1.6, r: rG() * 6 });
   const col = new THREE.Color(); gravelD.forEach((g, i) => gravel.setColorAt(i, col.setHex([0xa29a8c, 0x8f877a, 0xb8af9f, 0x7d766b][i % 4])));
   const o3 = new THREE.Object3D();
+
+  // boulders along the banks (close detail for the river shots)
+  const NBO = 240, boulders = new THREE.InstancedMesh(rockGeo, kit.mat(0x9a9285, { unique: true }), NBO); boulders.castShadow = true; boulders.receiveShadow = true; boulders.frustumCulled = false; scene.add(boulders);
+  const rBo = rng(61);
+  for (let i = 0; i < NBO; i++) {
+    const z = -620 + rBo() * 1300, west = rBo() < 0.6;
+    const x = west ? -33 + rBo() * 3 : (z < 0 ? 33 - rBo() * 3 : (z > 265 ? -7 - rBo() * 2 : -7 - rBo() * 2));
+    const sc = 1.1 + rBo() * 1.3; o3.position.set(x, -1.9 + sc * 0.4, z); o3.rotation.set(rBo() * 3, rBo() * 3, rBo() * 3); o3.scale.set(sc * 1.3, sc, sc); o3.updateMatrix(); boulders.setMatrixAt(i, o3.matrix);
+    boulders.setColorAt(i, col.setHex([0x9a9285, 0x8a8478, 0xaaa294][i % 3]));
+  }
 
   // ---------------- the levee: zhulong baskets ----------------
   const bTex = basketTexture(); bTex.repeat.set(3, 4);
@@ -496,14 +506,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ======================= camera =======================
   dir.follow(0, (t, u) => {
     const z = lerp(-330, 300, u);
-    return { pos: [-15 + 3 * Math.sin(u * 5), 4.2 + 1.2 * u, z], look: [lerp(-13, 30, sst((u - 0.6) / 0.4)), lerp(1, -1, u), z + 60] };
+    return { pos: [-29 + 2 * Math.sin(u * 7), 3.0 + 1.5 * u + 0.4 * Math.sin(u * 13), z], look: [lerp(-22, 30, sst((u - 0.6) / 0.4)), lerp(0.5, -1, u), z + 50] };
   });
-  dir.add({ t0: T0(1), from: { pos: [46, 15, -40], look: [0, 0, -82] }, to: { pos: [-28, 9, -48], look: [0, 0, -84] }, drift: 0.2 })
-    .add({ t0: T0(2), from: { pos: [56, 26, -200], look: [0, 1, -110] }, to: { pos: [24, 12, -132], look: [0, 2, -86] }, drift: 0.25 })
-    .add({ t0: T0(4), from: { pos: [-34, 40, -120], look: [0, -2, 10] }, to: { pos: [26, 26, -66], look: [4, -2, 40] }, drift: 0.2, push: 0.05 })
+  dir.add({ t0: T0(1), from: { pos: [40, 9, -52], look: [6, 0, -82] }, to: { pos: [-26, 6, -60], look: [-6, 0, -84] }, drift: 0.35 })
+    .add({ t0: T0(2), from: { pos: [44, 16, -170], look: [0, 0, -105] }, to: { pos: [14, 8, -102], look: [-4, 2, -84] }, drift: 0.45 })
+    .add({ t0: T0(4), from: { pos: [-30, 12, -64], look: [0, -1, -8] }, to: { pos: [17, 8, -30], look: [2, -1, 40] }, drift: 0.2, push: 0.05 })
     .add({ t0: T0(6), orbit: { center: [0, -1, -6], radius: 42, radius2: 26, height: 12, height2: 7, a0: 2.55, a1: 3.75, lookY: 0 }, push: 0, drift: 0 })
-    .add({ t0: T0(7), from: { pos: [26, 5, 10], look: [14, -1, 120] }, to: { pos: [27, 6, 70], look: [12, -1, 190] }, drift: 0.12 })
-    .add({ t0: T0(8), from: { pos: [-74, 20, 96], look: [2, -1, 140] }, to: { pos: [-52, 13, 176], look: [0, -1, 140] }, drift: 0.15 })
+    .add({ t0: T0(7), from: { pos: [22, 5, 20], look: [70, 1, 50] }, to: { pos: [26, 6, 110], look: [80, 1, 130] }, drift: 0.2 })
+    .add({ t0: T0(8), from: { pos: [-60, 16, 92], look: [2, -1, 132] }, to: { pos: [-38, 10, 178], look: [0, -1, 146] }, drift: 0.3 })
     .add({ t0: T0(9), from: { pos: [-17, 2.2, 124], look: [6, -0.5, 142] }, to: { pos: [-15, 3.2, 156], look: [6, -0.5, 146] }, drift: 0.1, push: 0.05 })
     .add({ t0: T0(10), from: { pos: [18, 0.5, 140], look: [17, 3, 225] }, to: { pos: [19, 30, 168], look: [17, 14, 245] }, ease: ease.inOut, drift: 0.05, push: 0 })
     .add({ t0: T0(11), from: { pos: [31, 33, 221], look: [16, 23, 246] }, to: { pos: [27, 30.5, 226], look: [16, 20, 248] }, drift: 0.25 });
@@ -518,9 +528,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [pos[0] - 4 * sst((u - 0.6) / 0.4), pos[1], pos[2] + 3 * sst((u - 0.6) / 0.4)], look };
   });
   dir.add({ t0: T0(15), from: { pos: [-16, 4.5, SWZ + 14], look: [-1, 1.5, SWZ] }, to: { pos: [-12, 3.2, SWZ - 9], look: [-1, 1.5, SWZ] }, drift: 0.1, push: 0.05 })
-    .add({ t0: T0(16), from: { pos: [-44, 3.6, WS.z + 17], look: [-41, 0.8, WS.z] }, to: { pos: [-37, 2.6, WS.z + 13], look: [-34, 0, WS.z] }, drift: 0.12, push: 0.05 })
-    .add({ t0: T0(17), from: { pos: [24, -1.2, 118], look: [16, -3.2, 165] }, to: { pos: [26, 0.5, 150], look: [14, -3, 195] }, drift: 0.12 })
-    .add({ t0: T0(18), orbit: { center: [130, 0, 470], radius: 230, radius2: 160, height: 120, height2: 70, a0: -0.25, a1: 0.45, lookY: 0 }, push: 0, drift: 0 })
+    .add({ t0: T0(16), from: { pos: [-50, 3.4, WS.z + 12], look: [-47, 1, WS.z] }, to: { pos: [-31, 2.4, WS.z + 11], look: [-31, -0.5, WS.z + 1] }, drift: 0.25, push: 0.05 })
+    .add({ t0: T0(17), from: { pos: [27, -1.8, 128], look: [14, -3.2, 158] }, to: { pos: [27, -1.0, 178], look: [10, -3, 200] }, drift: 0.35 })
+    .add({ t0: T0(18), orbit: { center: [120, 0, 420], radius: 120, radius2: 80, height: 48, height2: 26, a0: -0.7, a1: 0.6, lookY: 0 }, push: 0, drift: 0 })
     .add({ t0: T0(19), from: { pos: [-70, 46, -110], look: [0, 0, 30] }, to: { pos: [9, 4.5, -30], look: [0, 1.4, -18] }, ease: ease.inOut, push: 0, drift: 0.3 });
 
   // punch-zooms on punchlines and numbers

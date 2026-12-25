@@ -78,7 +78,9 @@ export function rain(parent, n, rng) {
   const geo = new THREE.BoxGeometry(0.12, 3.6, 0.12);
   const mat = new THREE.MeshBasicMaterial({ color: 0xf2f6fa, transparent: true, opacity: 0.8, fog: false });
   const im = new THREE.InstancedMesh(geo, mat, n); im.frustumCulled = false; parent.add(im);
-  const r = rng(99), seeds = Array.from({ length: n }, () => [r() * 2 - 1, r(), r() * 2 - 1, 30 + r() * 20]);
+  const r = rng(99), seeds = Array.from({ length: n }, () => {
+    let sx = r() * 2 - 1, sz = r() * 2 - 1; const d = Math.hypot(sx, sz); if (d < 0.4) { const k = 0.4 / Math.max(d, 1e-3); sx *= k; sz *= k; }
+    return [sx, r(), sz, 30 + r() * 20]; });
   const o = new THREE.Object3D();
   im.userData.update = (t, c, k) => {
     im.visible = k > 0.02; if (!im.visible) return;

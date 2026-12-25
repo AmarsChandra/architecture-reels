@@ -35,8 +35,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dayFog = new THREE.Color(P.skyHorizon), stormFog = new THREE.Color('#bcc5cd');
 
   // ---------------- water, riverbed, sill ----------------
-  const waveH = (x, z, t) => 0.32 * Math.sin(x * 0.11 + t * 2.6 + z * 0.04) + 0.22 * Math.sin(z * 0.17 - t * 2.1 + x * 0.05) + 0.12 * Math.sin((x - z) * 0.3 + t * 4);
-  const water = waveWater(scene, P.water, [2600, 524], [180, 40], [0, 0], waveH);
+  const waveH = (x, z, t) => 0.55 * Math.sin(x * 0.15 + t * 3.2 + z * 0.05) + 0.4 * Math.sin(z * 0.21 - t * 2.7 + x * 0.06) + 0.25 * Math.sin((x - z) * 0.35 + t * 5);
+  const water = waveWater(scene, P.water, [2600, 524], [400, 90], [0, 0], waveH);
   water.material.depthWrite = false; water.renderOrder = 2;
   kit.box(scene, [1300 - 16, 0.4, 524], 0xc9b48a, [-(1300 - 16) / 2 - 16, BED - 0.45, 0]);
   kit.box(scene, [1300 - 16, 0.4, 524], 0xc9b48a, [(1300 - 16) / 2 + 16, BED - 0.45, 0]);
@@ -259,15 +259,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // ships
     traffic.forEach(s => {
       const x = -800 + (((s.x0 + s.v * t) % 1600) + 1600) % 1600;
-      s.g.position.set(x, 0, s.z); s.g.rotation.y = s.v > 0 ? 0 : Math.PI;
+      s.g.position.set(x, Math.sin(t * 1.6 + s.z) * 0.4, s.z); s.g.rotation.y = s.v > 0 ? 0 : Math.PI; s.g.rotation.x = Math.sin(t * 1.3 + s.z) * 0.03;
       s.g.visible = (t < T0(2) || t >= T0(6)) && !(Math.abs(x) < 60 && gatesBusy(t)) && !(t >= T0(8) && t < T0(11) && Math.abs(x) < 90);
     });
-    H0.visible = t < T0(1); { const hx = -20 - 9 * t, d = hx - surge.position.x, hh = d < -7 ? 0 : d < 0 ? 13 * (d + 7) / 7 : Math.max(0, 13 * (1 - d / 60));
+    H0.visible = t < T0(1); { const hx = -170 - 9 * t, d = hx - surge.position.x, hh = d < -7 ? 0 : d < 0 ? 13 * (d + 7) / 7 : Math.max(0, 13 * (1 - d / 60));
       H0.position.set(hx, hh * 0.8, open[4].zc); H0.rotation.y = Math.PI; H0.rotation.z = d > -7 && d < 0 ? -0.25 : d >= 0 && d < 60 ? 0.12 : 0; }
     const queue = (sh, z, stop, arrive, resume, v, head) => {
       sh.visible = t >= T0(2) && t < T0(6); sh.rotation.y = head > 0 ? 0 : Math.PI;
       const x = t < resume ? stop - head * Math.max(0, arrive - t) * v : stop + head * (t - resume) * v * 0.9;
-      sh.position.set(x, 0, z); sh.userData.x = x;
+      sh.position.set(x, Math.sin(t * 1.6 + z) * 0.4, z); sh.rotation.x = Math.sin(t * 1.3 + z) * 0.03; sh.userData.x = x;
     };
     queue(A, G5.zc, 64, T0(4) + 0.6, T0(5) + 0.8, 14, -1);
     queue(B, G4.zc, 72, T0(4) + 1.4, T0(5) + 1.1, 12, -1);
@@ -280,8 +280,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     wheel.visible = t >= T0(9) + 0.5 && t < T0(10); if (wheel.visible) { const k = prog(t, T0(9) + 0.5, 0.8, ease.out); wheel.material.opacity = k; wheel.rotation.z = (1 - k) * 2; }
     // S6 dimension
-    const dk = t >= T0(6) && t < T0(7) ? prog(t, T0(6) + 0.2, 1.6, ease.out) : 0;
-    kit.growRod(dim, dk); ticks.forEach(m => (m.visible = dk > 0));
+    const dk = t >= T0(6) && t < T0(7) ? prog(t, T0(6) + 0.1, D(6) - 0.5, ease.inOut) : 0;
+    kit.growRod(dim, dk); ticks[0].visible = dk > 0; ticks[1].visible = dk > 0.98;
 
     // barrier
     const built = t >= T0(7);
@@ -351,47 +351,47 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   hud(sub, T0(20) + 1.0, 1e9, 0.47, 0.06);
 
   // ---------------- camera ----------------
-  dir = withFollow(new Director(camera, { push: 0.14, drift: 0.2 }));
+  dir = withFollow(new Director(camera, { push: 0.22, drift: 0.45 }));
   const z4 = G4.zc, z5 = G5.zc;
   // S0 hook: low fast run up the river into the storm, surge wave coming
-  dir.follow(0, (t, u) => { const x = -250 + 20 * t; return { pos: [x, 6 + Math.sin(t * 1.7) * 0.8, z4 - 34], look: [x + 60, 5.5, z4 - 4] }; })
+  dir.follow(0, (t, u) => { const x = -250 + 20 * t; return { pos: [x, 6 + Math.sin(t * 1.7) * 0.8, z4 - 22], look: [x + 60, 5.5, z4 - 2] }; })
     // S1 flooded riverside street
     .add({ t0: T0(1), from: { pos: [-300, 24, BANK - 50], look: [-345, 4, BANK + 40] }, to: { pos: [-372, 13, BANK - 18], look: [-355, 5, BANK + 46] } })
     // S2 the wall rises
-    .add({ t0: T0(2), from: { pos: [-190, 44, -240], look: [0, 4, -20] }, to: { pos: [-130, 26, -120], look: [0, 6, 30] } })
+    .add({ t0: T0(2), from: { pos: [-110, 28, -210], look: [0, 4, -130] }, to: { pos: [-85, 20, 60], look: [0, 4, 130] } })
     // S3-S4 ship heads for the wall, queue builds up
-    .add({ t0: T0(3), from: { pos: [150, 20, z5 + 50], look: [70, 8, z5] }, to: { pos: [60, 42, z5 + 140], look: [110, 4, 0] }, drift: 0.3 })
+    .add({ t0: T0(3), from: { pos: [150, 16, z5 + 60], look: [80, 8, z5] }, to: { pos: [30, 34, z5 + 110], look: [110, 4, -10] }, drift: 0.5 })
     // S5 wall sinks, ships move again
-    .add({ t0: T0(5), from: { pos: [130, 12, -100], look: [40, 4, 10] }, to: { pos: [60, 10, -100], look: [-30, 4, 20] } })
+    .add({ t0: T0(5), from: { pos: [90, 9, -80], look: [70, 5, 0] }, to: { pos: [-30, 11, -80], look: [-40, 4, 20] }, push: 0.05 })
     // S6 520 m
-    .add({ t0: T0(6), from: { pos: [-360, 150, -120], look: [0, 0, 0] }, to: { pos: [-300, 120, 90], look: [0, 0, 0] }, push: 0.08 })
+    .follow(T0(6), (t, u) => { const k = prog(t, T0(6) + 0.1, D(6) - 0.5, ease.inOut), z = -BANK + 2 * BANK * k; return { pos: [-42, 15, Math.max(-245, z - 40)], look: [0, 7, z + 12] }; })
     // S7 piers pop one by one
     .add({ t0: T0(7), from: { pos: [-75, 30, -300], look: [0, 3, -215] }, to: { pos: [-70, 26, 210], look: [0, 3, 280] }, push: 0, drift: 0.05, ease: ease.linear })
     // S8-S9 x-ray: gate lying in its sill
     .add({ t0: T0(8), from: { pos: [-30, 10, -116], look: [0, -8, -64] }, to: { pos: [-9, 3, -98], look: [0, -7, -58] }, push: 0.05, drift: 0.25 })
     // S10 ship glides over the gate
-    .follow(T0(10), (t, u) => { const x = X.position.x; return { pos: [x + 6 - 10 * u, 46, z4 - 58], look: [lerp(10, -6, u), -6, z4] }; })
+    .follow(T0(10), (t, u) => { const x = X.position.x; return { pos: [x + 30 - 50 * u, 40, z4 - 52], look: [lerp(14, -14, u), -6, z4] }; })
     // S11 gates rotate up
-    .add({ t0: T0(11), from: { pos: [78, 26, z4 - 72], look: [0, 0, z4] }, to: { pos: [52, 16, z4 - 46], look: [0, 2, z4 + 8] } })
+    .add({ t0: T0(11), from: { pos: [46, 14, -150], look: [0, 2, -100] }, to: { pos: [42, 13, 10], look: [0, 2, 50] }, push: 0, drift: 0.1 })
     // S12 20 m / 3000 t (x-ray)
-    .add({ t0: T0(12), from: { pos: [-72, 2, z4 - 12], look: [0, -2, z4 - 6] }, to: { pos: [-52, 6, z4 - 30], look: [0, -1, z4 - 10] }, drift: 0.15 })
+    .add({ t0: T0(12), from: { pos: [-62, 1, z4 - 50], look: [0, -2, z4 - 22] }, to: { pos: [-46, 7, z4 + 18], look: [0, -1, z4 - 4] }, drift: 0.1 })
     // S13-S14 arms and rams on pier 4
-    .add({ t0: T0(13), from: { pos: [-42, 16, -34], look: [-8, 4, -5] }, to: { pos: [-24, 9, -22], look: [-5, 3, -5] }, drift: 0.25 })
+    .add({ t0: T0(13), from: { pos: [-56, 22, -50], look: [-8, 4, -5] }, to: { pos: [-18, 6, -24], look: [-2, 2, -5] }, drift: 0.55 })
     // S15 shells pop along the piers
     .add({ t0: T0(15), from: { pos: [-48, 40, -200], look: [0, 12, -150] }, to: { pos: [-46, 30, 170], look: [0, 12, 220] }, push: 0, drift: 0.05, ease: ease.linear })
     // S16-S17 gate 5 turns all the way over
-    .add({ t0: T0(16), orbit: { center: [0, 2, z5], radius: 58, radius2: 44, height: 14, height2: 19, a0: -1.95, a1: -1.1, lookY: 4 }, push: 0 })
+    .add({ t0: T0(16), orbit: { center: [0, 2, z5], radius: 58, radius2: 44, height: 14, height2: 19, a0: -2.3, a1: -0.85, lookY: 4 }, push: 0 })
     // S18 Gus rides the gate
     .follow(T0(18), (t, u) => {
       const a = gates[5].rotation.z, y0 = gates[5].position.y;
       const gx = 13.05 * Math.sin(a), gy = y0 - 13.05 * Math.cos(a), gz = z5 + 4;
       const nx = Math.sin(a), ny = -Math.cos(a);
-      return { pos: [gx + nx * 20 - 4, gy + ny * 20 + 6, gz - 18 + 5 * u], look: [gx, gy - 9, gz] };
+      return { pos: [gx + nx * 20 - 4, gy + ny * 20 + 6, gz - 20 + 34 * u], look: [gx, gy - 9, gz] };
     })
     // S19 finale ripple
-    .add({ t0: T0(19), from: { pos: [-150, 46, -250], look: [0, 4, -70] }, to: { pos: [-115, 34, 110], look: [0, 4, 130] } })
+    .add({ t0: T0(19), from: { pos: [-80, 30, -250], look: [0, 4, -150] }, to: { pos: [-70, 26, 130], look: [0, 4, 210] }, push: 0, drift: 0.1 })
     // S20-S21 golden hero, ending close on the centre pier with Gus
-    .add({ t0: T0(20), from: { pos: [-260, 26, -170], look: [0, 10, -10] }, to: { pos: [-28, 40, 26], look: [8, 33, 0] }, ease: ease.inOut, push: 0, drift: 0.3 });
+    .add({ t0: T0(20), from: { pos: [-140, 18, -170], look: [0, 10, -60] }, to: { pos: [-28, 40, 26], look: [8, 33, 0] }, ease: ease.inOut, push: 0, drift: 0.3 });
 
   const W = words || [];
   const at = re => (W.find(w => re.test(w.w)) || {}).s;

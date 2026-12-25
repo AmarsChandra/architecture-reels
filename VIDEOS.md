@@ -1,6 +1,6 @@
 # All videos
 
-264 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+266 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -177,6 +177,7 @@
 | [Ningbo History Museum](videos/ningbo-history-museum.mp4) | Ningbo | 2008 | 77 s | [source](buildings/ningbo-history-museum/) |
 | [Notre-Dame de Paris](videos/notre-dame.mp4) | Paris | 1163 | 80 s | [source](buildings/notre-dame/) |
 | [Notre-Dame du Haut (Ronchamp Chapel)](videos/ronchamp-chapel.mp4) | Ronchamp, France | 1955 | 70 s | [source](buildings/ronchamp-chapel/) |
+| [Old Walled City of Shibam](videos/shibam.mp4) | Shibam, Wadi Hadhramaut, Yemen | 1532 | 81 s | [source](buildings/shibam/) |
 | [Olympic Stadium Montreal (Montreal Tower)](videos/montreal-olympic-tower.mp4) | Montreal | 1976 | 80 s | [source](buildings/montreal-olympic-tower/) |
 | [One Vanderbilt](videos/one-vanderbilt.mp4) | New York | 2020 | 76 s | [source](buildings/one-vanderbilt/) |
 | [Oriental Pearl Tower](videos/oriental-pearl-tower.mp4) | Shanghai | 1994 | 73 s | [source](buildings/oriental-pearl-tower/) |
@@ -201,6 +202,7 @@
 | [Raffles City Chongqing](videos/raffles-city-chongqing.mp4) | Chongqing | 2019 | 78 s | [source](buildings/raffles-city-chongqing/) |
 | [Reichstag](videos/reichstag.mp4) | Berlin, Germany | 1999 | 84 s | [source](buildings/reichstag/) |
 | [Rietveld Schröder House](videos/rietveld-schroder-house.mp4) | Utrecht, the Netherlands | 1924 | 72 s | [source](buildings/rietveld-schroder-house/) |
+| [Rjukan sun mirrors (Solspeilet)](videos/rjukan-sun-mirrors.mp4) | Rjukan, Norway | 2013 | 80 s | [source](buildings/rjukan-sun-mirrors/) |
 | [Robot Building (Bank of Asia headquarters, now UOB)](videos/robot-building.mp4) | Bangkok, Thailand | 1986 | 69 s | [source](buildings/robot-building/) |
 | [Rolex Learning Center](videos/rolex-learning-center.mp4) | Lausanne | 2010 | 80 s | [source](buildings/rolex-learning-center/) |
 | [The Rolling Bridge](videos/rolling-bridge.mp4) | London (Paddington Basin) | 2004 | 75 s | [source](buildings/rolling-bridge/) |
