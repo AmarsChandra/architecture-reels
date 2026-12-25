@@ -1,0 +1,26 @@
+{
+ "building": "Lighthouse of Alexandria (Pharos)",
+ "city": "Alexandria",
+ "architect": "Sostratus of Cnidus (credited by ancient sources; possibly the patron rather than the designer)",
+ "year": 280,
+ "facts": [
+  {"claim": "Built c. 300-280 BC under Ptolemy I and Ptolemy II; completed around 280 BC (dates vary by source)", "value": 280, "source": "https://www.worldhistory.org/Lighthouse_of_Alexandria/"},
+  {"claim": "The coast on either side of Alexandria is low, harbourless and dotted with reefs and shallows, so ships needed a conspicuous mark to find the harbour entrance; Strabo says its fires warned of shoals and marked the harbour mouth", "source": "https://penelope.uchicago.edu/encyclopaedia_Romana/greece/paganism/pharos.html"},
+  {"claim": "Derived: geometric horizon distance d(km) = 3.57 x sqrt(h(m)); a beach fire about 2 m high is below the horizon for an eye at sea level beyond about 3.57 x 1.41 = 5.05 km, i.e. about 5 km", "value": 5, "source": "https://aty.sdsu.edu/explain/atmos_refr/horizon.html ; https://www.scientificamerican.com/article/how-far-away-is-the-horizon/", "derived": true},
+  {"claim": "Overall height at least 100 m; modern estimates about 100-140 m (103-118 m commonly cited)", "value": 100, "source": "https://en.wikipedia.org/wiki/Lighthouse_of_Alexandria ; https://www.worldhistory.org/Lighthouse_of_Alexandria/"},
+  {"claim": "Derived: a light 100 m up is above the geometric horizon out to 3.57 x sqrt(100) = 35.7 km, i.e. over 35 km (refraction and the observer's own height push this further)", "value": 35, "source": "derived from the horizon formula (https://aty.sdsu.edu/explain/atmos_refr/horizon.html) and the 100 m height", "derived": true},
+  {"claim": "Josephus says it could be seen about 34 miles (a day's sail) out to sea; smoke made it visible by day", "source": "https://www.nationalgeographic.com/history/history-magazine/article/this-wonder-of-the-ancient-world-shone-brightly-for-more-than-a-thousand-years"},
+  {"claim": "Stood on the eastern tip of Pharos island at the harbour entrance; the island was joined to the mainland by the Heptastadion causeway (about 1.2 km)", "source": "https://penelope.uchicago.edu/encyclopaedia_Romana/greece/paganism/pharos.html"},
+  {"claim": "Three tapering tiers: a square lower section, an octagonal middle section and a circular top section", "source": "https://www.worldhistory.org/Lighthouse_of_Alexandria/ ; https://en.wikipedia.org/wiki/Lighthouse_of_Alexandria"},
+  {"claim": "Base about 30 x 30 m (al-Balawi: 45 ba, about 30 m per side; Ibn Battuta about 30.8 m per side)", "value": 30, "source": "https://en.wikipedia.org/wiki/Lighthouse_of_Alexandria"},
+  {"claim": "Medieval Arab accounts describe a wide ramp inside the lower section, roofed and wide enough for two horsemen or for pack animals carrying fuel (uncertain, later accounts)", "source": "https://en.wikipedia.org/wiki/Lighthouse_of_Alexandria ; https://www.worldhistory.org/Lighthouse_of_Alexandria/"},
+  {"claim": "A fire was kept at the top at night (probably oil-fed as wood was scarce; whether a light existed from the start is debated)", "source": "https://www.worldhistory.org/Lighthouse_of_Alexandria/"},
+  {"claim": "A mirror at the top reflecting sunlight by day is known only from later Arab sources; its existence is uncertain", "source": "https://www.worldhistory.org/Lighthouse_of_Alexandria/"},
+  {"claim": "The lighthouse withstood 18 recorded earthquakes over a lifetime of nearly 1,600 years (Pharos project, CEAlex/CNRS/Dassault Systemes)", "value": 18, "source": "https://www.popsci.com/technology/lighthouse-of-alexandria-earthquake-simulation/"},
+  {"claim": "Derived: about 280 BC to the early 1300s AD is roughly 1,580-1,600 years, i.e. about 1,600 years", "value": 1600, "source": "derived from c. 280 BC completion and 1303/1323 earthquakes; matches 'nearly 1,600 years' (popsci.com)", "derived": true},
+  {"claim": "Severely damaged by earthquakes in 956, 1303 and 1323 (14th century); Ibn Battuta could not enter the ruin by 1349", "source": "https://www.newworldencyclopedia.org/entry/Lighthouse_of_Alexandria"},
+  {"claim": "Its remaining stones were reused to build the Citadel of Qaitbay on the same site around 1477 (some sources say 1480)", "value": 1477, "source": "https://www.futura-sciences.com/en/archaeologists-raised-22-blocks-of-up-to-80-tons-from-the-sea-off-alexandria-door-jambs-a-threshold-and-lintels-point-to-the-lighthouses-lost-entrance_903458/ ; https://en.wikipedia.org/wiki/Lighthouse_of_Alexandria"},
+  {"claim": "In late 1994 Jean-Yves Empereur's team found the lighthouse's remains on the floor of the Eastern Harbour; thousands of architectural blocks identified, granite blocks of 49-60 t", "value": 1994, "source": "https://en.wikipedia.org/wiki/Lighthouse_of_Alexandria ; https://archive.archaeology.org/9903/abstracts/alexandria.html"},
+  {"claim": "In 2025 a CNRS-led team raised 22 more blocks, some reported at 70-80 tons (door jambs, lintels, threshold)", "source": "https://archaeology.org/news/2025/07/01/submerged-blocks-of-alexandrias-ancient-lighthouse-lifted-from-seafloor/"}
+ ]
+}

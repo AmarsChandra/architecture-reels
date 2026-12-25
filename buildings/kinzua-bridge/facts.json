@@ -1,0 +1,21 @@
+{
+ "building": "Kinzua Bridge (Kinzua Viaduct)",
+ "city": "Mount Jewett, McKean County, Pennsylvania",
+ "architect": "Octave Chanute (1882 iron viaduct); C. R. Grimm (1900 steel rebuild)",
+ "year": 1882,
+ "facts": [
+  {"claim": "Built in 1882 to carry a railroad across the Kinzua Creek valley in McKean County, Pennsylvania", "value": 1882, "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/kinzua-railway-viaduct"},
+  {"claim": "The alternative was about 8 extra miles of track over rough terrain", "value": 8, "source": "https://en.wikipedia.org/wiki/Kinzua_Bridge"},
+  {"claim": "The trestle stood about 301 ft (92 m) high (ASCE gives 302 ft) and about 2,053 ft long", "value": 301, "source": "https://en.wikipedia.org/wiki/Kinzua_Bridge ; https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/kinzua-railway-viaduct"},
+  {"claim": "Deck carried by 20 slim iron trestle towers, each made of four wrought-iron (Phoenix) columns", "value": 20, "source": "https://www.lindahall.org/about/news/scientist-of-the-day/kinzua-viaduct/"},
+  {"claim": "Built of wrought iron in 94 working days, May 10 to August 29, 1882", "value": 94, "source": "https://en.wikipedia.org/wiki/Kinzua_Bridge"},
+  {"claim": "No scaffolding: a gin pole raised the first tower, then a traveling crane on top of each finished tower raised the next", "source": "https://en.wikipedia.org/wiki/Kinzua_Bridge ; https://www.lindahall.org/about/news/scientist-of-the-day/kinzua-viaduct/"},
+  {"claim": "Tallest railroad bridge in the world when completed in 1882, until the Garabit Viaduct (1884)", "source": "https://en.wikipedia.org/wiki/Kinzua_Bridge"},
+  {"claim": "Rebuilt in steel in 1900 because locomotives had become far heavier; the old structure served as the erection platform; reopened September 25, 1900", "value": 1900, "source": "https://en.wikipedia.org/wiki/Kinzua_Bridge ; https://www-old.bridgeforum.org/dir/collapse/bridge/2003USA1.html"},
+  {"claim": "The original iron anchor bolts in the piers were kept in the 1900 rebuild", "source": "https://www.hmdb.org/m.asp?m=104941 ; https://en.wikipedia.org/wiki/Kinzua_Bridge"},
+  {"claim": "Regular commercial rail service ended June 21, 1959; the state park was created in 1963", "value": 1959, "source": "https://en.wikipedia.org/wiki/Kinzua_Bridge ; https://www.dcnr.pa.gov/StateParks/FindAPark/KinzuaBridgeStatePark/Pages/History.aspx"},
+  {"claim": "On July 21, 2003, an F1 tornado knocked down 11 of the 20 towers; no injuries were reported", "value": 2003, "count": 11, "source": "https://www.weather.gov/ctp/2003-07-21-Storm-Damage-Kinzua-Bridge ; https://www.dcnr.pa.gov/StateParks/FindAPark/KinzuaBridgeStatePark/Pages/History.aspx"},
+  {"claim": "Investigation: badly rusted base (anchor) bolts holding the tower bases failed; the structure likely swayed sideways several times before the bolts broke", "source": "https://en.wikipedia.org/wiki/Kinzua_Bridge ; https://www.engr.psu.edu/ae/thesis/failures/MKP/failures/failures.wikispaces.com/Kinzua_Bridge.html"},
+  {"claim": "In 2011 the surviving towers were turned into the Kinzua Skywalk, about 600 ft out, ending at an observation deck with a partial glass floor 225 ft above the valley", "value": 2011, "length_ft": 600, "deck_ft": 225, "source": "https://www.dcnr.pa.gov/StateParks/FindAPark/KinzuaBridgeStatePark/Pages/History.aspx ; https://enr.com/articles/9986-best-small-project----tragic-collapse-results-in-soaring-sky-walk"}
+ ]
+}

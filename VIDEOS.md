@@ -1,6 +1,6 @@
 # All videos
 
-242 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+244 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -113,6 +113,7 @@
 | [Inntel Hotel Amsterdam-Zaandam](videos/inntel-hotel-zaandam.mp4) | Zaandam, Netherlands | 2010 | 69 s | [source](buildings/inntel-hotel-zaandam/) |
 | [The Interlace](videos/the-interlace.mp4) | Singapore | 2013 | 78 s | [source](buildings/the-interlace/) |
 | [Itaipu Dam](videos/itaipu-dam.mp4) | Foz do Iguaçu (Brazil) / Hernandarias (Paraguay), on the Paraná River | 1984 | 80 s | [source](buildings/itaipu-dam/) |
+| [Jantar Mantar](videos/jantar-mantar.mp4) | Jaipur | 1734 | 80 s | [source](buildings/jantar-mantar/) |
 | [Jean-Marie Tjibaou Cultural Centre](videos/tjibaou-cultural-centre.mp4) | Nouméa, New Caledonia | 1998 | 79 s | [source](buildings/tjibaou-cultural-centre/) |
 | [Jeddah Tower (formerly Kingdom Tower)](videos/jeddah-tower.mp4) | Jeddah | under construction; completion targeted for 2028 | 80 s | [source](buildings/jeddah-tower/) |
 | [Jewel Changi Airport](videos/jewel-changi-airport.mp4) | Singapore | 2019 | 71 s | [source](buildings/jewel-changi-airport/) |
@@ -225,6 +226,7 @@
 | [Tokyo Skytree](videos/tokyo-skytree.mp4) | Tokyo, Japan | 2012 | 70 s | [source](buildings/tokyo-skytree/) |
 | [Torre Agbar (now Torre Glòries)](videos/torre-agbar.mp4) | Barcelona | 2005 | 79 s | [source](buildings/torre-agbar/) |
 | [Tower Bridge](videos/tower-bridge.mp4) | London, United Kingdom | 1894 | 69 s | [source](buildings/tower-bridge/) |
+| [Trollstigen](videos/trollstigen.mp4) | Rauma, Norway (between Åndalsnes and Valldal) | 1936 | 77 s | [source](buildings/trollstigen/) |
 | [Turning Torso](videos/turning-torso.mp4) | Malmö | 2005 | 78 s | [source](buildings/turning-torso/) |
 | [Unisphere](videos/unisphere.mp4) | Queens, New York, USA | 1964 | 70 s | [source](buildings/unisphere/) |
 | [Unité d'Habitation (Cité Radieuse)](videos/unite-d-habitation.mp4) | Marseille, France | 1952 | 72 s | [source](buildings/unite-d-habitation/) |

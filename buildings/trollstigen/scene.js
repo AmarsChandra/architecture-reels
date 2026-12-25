@@ -557,7 +557,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(15), from: { pos: [44, 4, 84], look: [20, 40, -40] }, to: { pos: [4, 42, 18], look: [-6, 52, -48] }, drift: 0.3 })
     .add({ t0: T0(17), from: { pos: [-34, 52, 26], look: [-6, 48, -44] }, to: { pos: [-14, 64, 16], look: [-2, 54, -46] }, drift: 0.15 })
     .add({ t0: T0(18), from: { pos: [-58, 54, 4], look: [-98, 62, -42] }, to: { pos: [-86, 70, -24], look: [-102, 68, -46] }, drift: 0.55 })
-    .add({ t0: T0(19), from: { pos: [6, 95, -50], look: [PX, PY, PZ0 + 8] }, to: { pos: [-15, 105, -64], look: [PX, PY, PZ0 + 12] }, drift: 0.6 })
+    .add({ t0: T0(19), from: { pos: [22, 88, -36], look: [PX, PY, PZ0 + 6] }, to: { pos: [-12, 106, -63], look: [PX, PY, PZ0 + 12] }, drift: 0.55 })
     .add({ t0: T0(20), from: { pos: [95, 28, 135], look: [10, 52, -40] }, to: { pos: [22, 56, 95], look: [5, 58, -42] }, drift: 0.2, push: 0.05 })
     .follow(T0(21), (t, u) => { const g = gus.position; return { pos: [g.x + 9 - u * 3, g.y + 3.5, g.z + 12 - u * 4], look: [g.x, g.y + 0.5, g.z] }; });
   function pL0() { return at(L3, 0.45); }

@@ -1,0 +1,94 @@
+{
+ "slug": "kinzua-bridge",
+ "title": "How the Kinzua Bridge was designed",
+ "sentences": [
+  {
+   "text": "It's eighteen eighty two, and your railroad needs to cross a deep Pennsylvania valley, fast.",
+   "visual": "steam train races to the valley edge, track ends at a cliff, 1882 label"
+  },
+  {
+   "text": "So you start simple, and just go around.",
+   "visual": "track draws itself in a long loop around the valley, train follows"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on train stuck crawling the hilly loop"
+  },
+  {
+   "text": "That's eight extra miles of track over rough hills.",
+   "visual": "odometer label +8 MI, train wobbles over bumps"
+  },
+  {
+   "text": "Or you build a solid stone bridge, but piling stone that high takes years.",
+   "visual": "stone blocks stack slowly, calendar pages flip"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "stone wall crumbles away, valley clear"
+  },
+  {
+   "text": "You build twenty skinny iron towers, three hundred and one feet tall, and lay track across their tops.",
+   "visual": "towers grow along the valley, 301 FT dimension, counter 20"
+  },
+  {
+   "text": "No scaffolding: a crane sits on each finished tower and lifts the next one.",
+   "visual": "close on crane at deck tip lowering a tower piece"
+  },
+  {
+   "text": "Your crew finishes in just ninety four working days, the tallest railroad bridge in the world.",
+   "visual": "day counter 94, train crosses high deck"
+  },
+  {
+   "text": "Trouble is, trains keep getting heavier.",
+   "visual": "giant locomotive rolls on, deck sags, towers shake"
+  },
+  {
+   "text": "Easy fix: in nineteen hundred, you rebuild it in steel, using the old bridge as your platform.",
+   "visual": "towers turn from iron brown to steel grey one by one, 1900 label"
+  },
+  {
+   "text": "But you keep the original iron anchor bolts that pin each tower to its footing.",
+   "visual": "x-ray close on tower foot, rusty bolts glowing"
+  },
+  {
+   "text": "In nineteen fifty nine, the freight trains stop, and later the bridge becomes a park.",
+   "visual": "last train leaves, trees grow, hikers appear"
+  },
+  {
+   "text": "Then, in two thousand three, a tornado hits, and eleven towers crash into the valley.",
+   "visual": "funnel sweeps across, towers topple, 2003 label"
+  },
+  {
+   "text": "Luckily, nobody is hurt.",
+   "visual": "hikers safe at the rim"
+  },
+  {
+   "text": "Now the fun part: detective work.",
+   "visual": "magnifier on broken tower foot"
+  },
+  {
+   "text": "The towers swayed, the rusted bolts snapped, and whole towers tipped off their footings.",
+   "visual": "slow replay: tower rocks, bolts snap, tower tips"
+  },
+  {
+   "text": "Gus signs up as bolt inspector, and stamps every rusty bolt as perfectly fine.",
+   "visual": "Gus taps a bolt, LOOKS FINE bubble, bolt crumbles"
+  },
+  {
+   "text": "For the grand finale, in twenty eleven, you turn the surviving towers into a skywalk.",
+   "visual": "walkway and railings appear on the standing towers, people walk out"
+  },
+  {
+   "text": "It runs six hundred feet out and ends in a glass floor, two hundred and twenty five feet above the valley.",
+   "visual": "camera follows walkway, looks down through glass at fallen towers, 225 FT"
+  },
+  {
+   "text": "And that, my friend, is how you design the Kinzua Bridge in Pennsylvania.",
+   "visual": "golden hour fly past, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the glass deck, camera orbits"
+  }
+ ]
+}

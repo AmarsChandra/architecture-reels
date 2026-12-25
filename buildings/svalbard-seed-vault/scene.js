@@ -103,7 +103,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const fzGlowMat = kit.mat(0x9fdcff, { unique: true, emissive: 0x58c3ff, emissiveIntensity: 1.4 });
   kit.box(fz, [42, 0.8, 0.3], 0, [0, 17.5, 14.2], { material: fzGlowMat });
   const fzPanel = kit.box(fz, [6, 3, 0.3], 0x2d3a46, [14, 10, 14.2]);
-  const frost = []; for (let n = 0; n < 24; n++) frost.push(kit.box(city, [0.5, 0.5, 0.5], 0xffffff, [0, 0, 0], { center: true }));
+  const frost = []; for (let n = 0; n < 50; n++) frost.push(kit.box(city, [0.8, 0.8, 0.8], 0xffffff, [0, 0, 0], { center: true }));
   // power line
   const pylon = new THREE.Group(); city.add(pylon); pylon.position.set(WH.x + 62, 0, WH.z - 30);
   kit.box(pylon, [1.2, 34, 1.2], 0x8e959c, [0, 0, 0]); kit.box(pylon, [12, 0.8, 0.8], 0x8e959c, [0, 30, 0]);
@@ -112,6 +112,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pulses = []; for (let n = 0; n < 6; n++) pulses.push(kit.box(scene, [1.1, 1.1, 1.1], 0, [0, 0, 0], { center: true, material: kit.mat(0xffe46b, { unique: true, emissive: 0xffc400, emissiveIntensity: 1.5 }) }));
   // flood
   const floodMat = kit.mat(0x5c9ec2, { roughness: 0.3, metalness: 0.1, unique: true });
+  const floodTex = canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); const r = rng(43);
+    for (let n = 0; n < 80; n++) { g.strokeStyle = r() < 0.5 ? 'rgba(30,60,90,0.5)' : 'rgba(255,255,255,0.9)'; g.lineWidth = 2 + r() * 4; const x = r() * w, y = r() * h, l = 15 + r() * 40; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y - 5, x + l, y); g.stroke(); }
+  }, [40, 40]);
+  floodMat.map = floodTex;
   const flood = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), floodMat); flood.rotation.x = -Math.PI / 2; flood.position.set(WH.x, -1, 0); city.add(flood);
   const floaters = []; for (let n = 0; n < 8; n++) floaters.push(kit.box(city, [4, 3, 4], 0xa47b4e, [0, 0, 0], { center: true }));
 
@@ -119,9 +124,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ARCTIC ZONE: Svalbard. Sea to +z, Platåfjellet ridge along x, vault portal at x≈3.5
   // =====================================================================================
   const arctic = new THREE.Group(); scene.add(arctic); arctic.visible = false;
-  const seaMat = kit.mat(0x3f7fa6, { roughness: 0.3, metalness: 0.1, unique: true });
+  const seaTex = canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); const r = rng(41);
+    for (let n = 0; n < 90; n++) { g.strokeStyle = r() < 0.5 ? 'rgba(20,60,100,0.45)' : 'rgba(255,255,255,0.9)'; g.lineWidth = 2 + r() * 4; const x = r() * w, y = r() * h, l = 20 + r() * 50; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y - 6, x + l, y); g.stroke(); }
+  }, [140, 140]);
+  const seaMat = kit.mat(0x3f7fa6, { roughness: 0.3, metalness: 0.1, unique: true }); seaMat.map = seaTex;
+  const snowTexDraw = (g, w, h) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); const r = rng(17);
+    for (let n = 0; n < 190; n++) { g.fillStyle = r() < 0.7 ? 'rgba(120,145,170,0.2)' : 'rgba(90,110,130,0.26)'; const s = 2 + r() * 9; g.beginPath(); g.ellipse(r() * w, r() * h, s, s * 0.45, r() * 3, 0, 7); g.fill(); }
+    for (let n = 0; n < 40; n++) { g.strokeStyle = 'rgba(110,135,160,0.25)'; g.lineWidth = 1 + r() * 1.5; const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30 + r() * 50, y + (r() - 0.5) * 10); g.stroke(); }
+  };
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(5000, 5000), seaMat); sea.rotation.x = -Math.PI / 2; sea.receiveShadow = true; arctic.add(sea);
-  const snowMat = kit.mat(0xe1e9f0, { unique: true }); snowMat.flatShading = true;
+  const snowMat = kit.mat(0xe1e9f0, { unique: true }); snowMat.flatShading = true; snowMat.map = canvasTex(256, 256, snowTexDraw, [100, 4]);
   const flat = (w, d, x, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), snowMat); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.5, z); m.receiveShadow = true; arctic.add(m); return m; };
   flat(2600, 100, 0, 90); flat(900, 700, 810, -310); flat(900, 700, -810, -310);
 
@@ -151,7 +165,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (let n = 0; n < 26; n++) { g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let q = 0; q < 5; q++) { x += (r() - 0.5) * 80; y += (r() - 0.3) * 40; g.lineTo(x, y); } g.stroke(); }
   }, [1 / 70, 1 / 70]);
   const capMat = new THREE.MeshStandardMaterial({ map: strata, roughness: 1, emissive: 0x3d9bff, emissiveIntensity: 0 });
-  const sideMat = kit.mat(0xd8e1ea, { unique: true }); sideMat.flatShading = true;
+  const sideMat = kit.mat(0xd8e1ea, { unique: true }); sideMat.flatShading = true; sideMat.map = canvasTex(256, 256, snowTexDraw, [1 / 22, 1 / 22]);
   const groupA = new THREE.Group(), groupB = new THREE.Group(); arctic.add(groupA, groupB);
   groupA.add(mountainHalf(prof, -350, 0, 35, capMat, sideMat, disp));
   groupB.add(mountainHalf(prof, 0, 350, 35, capMat, sideMat, disp));
@@ -203,7 +217,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let r = 0; r < 7; r++) for (let c = 0; c < 8; c++) artLists[(ai++) % 3].push({ p: [PXc - 3.1 + c * 0.88 + (r % 2) * 0.44, 135.2 + r * 0.9, zE + 21.27], s: [1, 1, 1], rx: Math.PI / 2, r: 0, rz: (r + c) % 2 ? Math.PI : 0 });
   for (let r = 0; r < 26; r++) for (let c = 0; c < 6; c++) artLists[(ai++) % 3].push({ p: [PXc - 2.6 + c * 1.04 + (r % 2) * 0.5, 138.08, zE - 3.3 + r * 0.9], s: [1, 1, 1], r: (r + c) % 2 ? Math.PI : 0 });
   artLists.forEach((l, k) => instBoxes(portal, artMats[k], l, false, triGeo));
-  const glowLight = new THREE.PointLight(0x8ff2ff, 0, 0, 2); glowLight.position.set(PXc, 139, zE + 28); arctic.add(glowLight);
+  const glowLight = new THREE.PointLight(0x8ff2ff, 0, 0, 2); glowLight.position.set(PXc, 141, zE + 40); arctic.add(glowLight);
   const glowSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTex(128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(150,250,255,0.9)'); gr.addColorStop(1, 'rgba(150,250,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
   glowSprite.scale.set(16, 13, 1); glowSprite.position.set(PXc, 138, zE + 23); arctic.add(glowSprite); glowSprite.visible = false;
 
@@ -327,13 +341,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const seed = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), kit.mat(0x3a2f26)); seed.scale.set(1.6, 0.8, 0.8); seed.position.set(1.08, 1.12, 0); gus.add(seed);
   const guard = kit.person(arctic, [PXc + 2.2, 130, zE + 23.2], 1.5);
   const bubDeposit = kit.bubble(scene, 'Deposit?', [0, 0, 0], 1.5); bubDeposit.visible = false;
-  const bubGus = kit.bubble(scene, 'Withdrawn.', [0, 0, 0], 1.5); bubGus.visible = false;
+  const bubGus = kit.bubble(scene, 'Gulp!', [0, 0, 0], 1.5); bubGus.visible = false;
   const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1.6); bubNext.visible = false;
   const bubs = [bubSprout, bubDeposit, bubGus, bubNext];
 
   // falling snow (outdoor arctic shots)
   const flake = canvasTex(32, 32, (g) => { const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.6, 'rgba(255,255,255,0.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); });
-  const snow = snowfall(scene, 1600, 40, 0.22); snow.material.map = flake; snow.material.alphaTest = 0.05; snow.visible = false;
+  const snow = snowfall(scene, 2600, 40, 0.3); snow.material.map = flake; snow.material.alphaTest = 0.05; snow.visible = false;
 
   // night sky
   const nightTex = canvasTex(2, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0b1633'); gr.addColorStop(0.6, '#24406b'); gr.addColorStop(1, '#3b5e86'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
@@ -406,6 +420,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         p.m.visible = t < T0(1);
       });
       trucks.forEach(tr => { const x = -40 + ((((tr.x0 + tr.v * t) % 340) + 340) % 340); tr.g.position.set(x, 0, tr.lane); tr.g.rotation.y = tr.v > 0 ? 0 : Math.PI; });
+      floodTex.offset.set(t * 0.05, t * 0.08);
       const fl = t >= T0(5) ? prog(t, T0(5) + 0.3, 2.4, ease.out) * 3.4 - 1 : -1; flood.position.y = fl;
       cars.forEach((c, n) => {
         const stop = t >= T0(5);
@@ -437,6 +452,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // ===== ARCTIC =====
     if (!inCity) {
+      seaTex.offset.set(t * 0.012, t * 0.02);
       floes.forEach(f => f.m.position.set(f.x + Math.sin(t * 0.3 + f.z) * 3, 0.2, f.z + ((t * f.v) % 40)));
       sleds.forEach(s => { const x = 380 + ((((s.x0 + s.v * t) % 320) + 320) % 320); s.g.position.set(x, 0.5, s.z); s.g.rotation.y = s.v > 0 ? 0 : Math.PI; });
       // plane lands on the runway during S6-S7
@@ -500,8 +516,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         gus.position.set(top.x + lerp(-16, 0, k), top.y + lerp(10, 0, k), top.z + lerp(10, 0, k)); gus.rotation.set(0, 0.6 + Math.sin(t * 2) * 0.15 * (k > 0.98), 0); gus.userData.flap(t, k < 0.98);
       }
       gus.visible = gusOn; guard.visible = t >= T0(14) && t < T0(16);
-      pop(bubDeposit, t, T0(14) + 1.5, tEats); bubDeposit.position.set(PXc + 2.6, 132.2, zE + 23.2);
-      pop(bubGus, t, tEats + 0.35, T0(15)); bubGus.position.set(gp.x - 0.4, 132.4, gp.z);
+      pop(bubDeposit, t, T0(14) + 1.7, tEats); bubDeposit.position.set(PXc + 2.6, 132.2, zE + 23.2);
+      pop(bubGus, t, tEats + 0.05, T0(15)); bubGus.position.set(gp.x - 0.4, 132.4, gp.z);
       pop(bubNext, t, T0(20) + 1.0, 1e9); bubNext.position.set(PXc + 1.6, 144.6, zE + 20.6);
       // meltwater (S15) -> ice (S16)
       const warm = between(t, T0(15), T0(17)) ? 1 : 0;
@@ -518,7 +534,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       });
       const iceL = between(t, T0(16), T0(18)) ? 15 * prog(t, T0(16) - 0.1, 1.2, ease.out) : 0;
       iceSheet.visible = iceL > 0.2; iceSheet.scale.z = Math.max(0.01, iceL); iceSheet.position.z = zE + 20.5 - iceL / 2;
-      iceMat.color.setHex(0x5fb8ff).lerp(new THREE.Color(0xeaf7ff), prog(t, T0(16) + 0.6, 0.8));
+      iceMat.color.setHex(0x3f9cff).lerp(new THREE.Color(0xa8e4ff), prog(t, T0(16) + 0.6, 0.8));
       // upgrade (S17)
       tube.visible = between(t, tWater, T0(18)); const tk = prog(t, tWater, 1.3, ease.out); tube.position.set(TUBE.x, TUBE.y, TUBE.z + lerp(70, 0, tk));
       ditches.forEach((d, n) => { const k = prog(t, tDitch + n * 0.3, 1.0, ease.out); d.visible = t >= tDitch; d.scale.x = Math.max(0.01, k); d.position.x = d.userData.x0 / 2 * k; });
@@ -526,7 +542,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       // artwork glow (S18+)
       const glow = t >= T0(18) ? prog(t, T0(18) + 0.5, 1.2) : 0;
       artMats.forEach((m, k) => (m.emissiveIntensity = glow * (0.7 + 0.45 * Math.sin(t * 3.2 + k * 2.1))));
-      glowLight.intensity = glow * (t < T0(19) ? 1400 : 500); glowSprite.visible = glow > 0.02; glowSprite.material.opacity = glow * (t < T0(19) ? 0.55 : 0.2);
+      glowLight.intensity = glow * (t < T0(19) ? 900 : 350); glowSprite.visible = glow > 0.02; glowSprite.material.opacity = glow * (t < T0(19) ? 0.55 : 0.2);
     }
 
     // ===== HUD =====
@@ -556,13 +572,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S3: x-ray into the warehouse
   dir.add({ t0: T0(3), from: { pos: [CX + 30, 24, 44], look: [CX + 80, 2, -10] }, to: { pos: [CX + 62, 13, 22], look: [CX + 80, 3, -8] } });
   // S4-S5: orbit the freezer (blackout, then flood)
-  dir.add({ t0: T0(4), orbit: { center: [CX + WH.x, 0, WH.z], radius: 78, radius2: 48, height: 34, height2: 12, a0: 0.9, a1: -0.7, lookY: 9 }, push: 0 });
+  dir.add({ t0: T0(4), orbit: { center: [CX + WH.x, 0, WH.z], radius: 66, radius2: 52, height: 30, height2: 15, a0: 1.4, a1: -1.3, lookY: 9 }, ease: ease.linear, push: 0 });
   // S6-S7: race north over the ice floes to Svalbard
   dir.follow(T0(6), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(200, 500, k), lerp(9, 75, k), lerp(760, 250, k)], look: [lerp(190, 230, k), lerp(6, 50, k), lerp(560, -110, k)] }; });
   // S8: cut the mountain open
   dir.add({ t0: T0(8), from: { pos: [250, 200, 40], look: [0, 125, E - 20] }, to: { pos: [120, 165, E + 10], look: [0, 125, E - 30] }, push: 0.05, drift: 0.25 });
   // S9: side view, sea level, 130 m
-  dir.add({ t0: T0(9), from: { pos: [300, 120, 150], look: [0, 70, E + 60] }, to: { pos: [200, 100, 120], look: [0, 75, E + 50] }, drift: 0.3 });
+  dir.add({ t0: T0(9), from: { pos: [250, 112, 140], look: [0, 70, E + 60] }, to: { pos: [140, 104, 70], look: [0, 80, E + 40] }, drift: 0.5 });
   // S10: follow the tunnel borer
   dir.follow(T0(10), (t, u) => { const z = lerp(zT0 + 4, zT1 + 1, prog(t, T0(10) + 0.15, D(10) - 0.2, ease.inOut)); return { pos: [PXc + 24 - 6 * u, 146 - 4 * u, z + 22 - 6 * u], look: [PXc - 1, 131.5, z - 6] }; });
   // S11: orbit the hall and the three chambers
@@ -570,19 +586,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S12-S13: inside a chamber, down the aisle
   dir.follow(T0(12), (t, u) => { const k = ease.inOut(u), z = lerp(HZ1 + 2, HZ1 - 11, k); return { pos: [C0.x + lerp(1.8, 2.6, k), lerp(134.6, 132.6, k), z], look: [C0.x - lerp(0.6, 0.2, k), lerp(131.6, 130.9, k), z - 9] }; });
   // S14: Gus at the door
-  dir.add({ t0: T0(14), from: { pos: [PXc + 9, 135, E + 42], look: [PXc - 1, 131.6, E + 23] }, to: { pos: [PXc + 4.5, 132.6, E + 31.5], look: [PXc - 0.6, 131.5, E + 23.5] }, push: 0.05, drift: 0.35 });
+  dir.add({ t0: T0(14), from: { pos: [PXc + 18, 138, E + 42], look: [PXc - 1, 131.8, E + 23] }, to: { pos: [PXc - 7, 133, E + 33], look: [PXc - 1.2, 131.5, E + 24] }, push: 0.05, drift: 0.5 });
   // S15: meltwater on the slope
-  dir.add({ t0: T0(15), from: { pos: [PXc + 48, 156, E + 58], look: [PXc, 134, E - 6] }, to: { pos: [PXc + 26, 142, E + 40], look: [PXc, 132, E + 2] }, drift: 0.3 });
+  dir.add({ t0: T0(15), from: { pos: [PXc + 44, 150, E + 50], look: [PXc, 134, E - 6] }, to: { pos: [PXc - 24, 146, E + 46], look: [PXc, 133, E + 2] }, drift: 0.4 });
   // S16: x-ray: the water froze in the tunnel mouth
-  dir.add({ t0: T0(16), from: { pos: [PXc + 30, 141, E + 30], look: [PXc, 130.5, E + 9] }, to: { pos: [PXc + 17, 136.5, E + 20], look: [PXc, 130.3, E + 9] }, drift: 0.3 });
+  dir.add({ t0: T0(16), from: { pos: [PXc + 40, 154, E + 44], look: [PXc, 130, E + 6] }, to: { pos: [PXc + 26, 146, E + 30], look: [PXc, 130, E + 8] }, drift: 0.5 });
   // S17: the upgrade
   dir.add({ t0: T0(17), from: { pos: [PXc + 80, 178, E + 95], look: [-8, 133, E + 2] }, to: { pos: [PXc + 48, 158, E + 62], look: [-10, 133, E + 4] }, drift: 0.3 });
   // S18: polar night, glowing entrance
-  dir.add({ t0: T0(18), from: { pos: [PXc + 34, 134, E + 84], look: [PXc, 152, E + 5] }, to: { pos: [PXc + 13, 134, E + 42], look: [PXc, 142, E + 18] }, drift: 0.35 });
+  dir.add({ t0: T0(18), from: { pos: [PXc + 40, 136, E + 90], look: [PXc, 152, E + 5] }, to: { pos: [PXc - 12, 136, E + 46], look: [PXc, 140, E + 18] }, drift: 0.6 });
   // S19: golden-hour reveal
-  dir.add({ t0: T0(19), from: { pos: [-140, 210, E + 270], look: [0, 128, E] }, to: { pos: [PXc + 55, 158, E + 105], look: [PXc, 136, E + 14] }, ease: ease.inOut, push: 0, drift: 0.35 });
+  dir.add({ t0: T0(19), from: { pos: [-95, 185, E + 190], look: [0, 130, E] }, to: { pos: [PXc + 40, 146, E + 66], look: [PXc, 137, E + 16] }, ease: ease.inOut, push: 0, drift: 0.6 });
   // S20: Gus on the roof of the portal
-  dir.add({ t0: T0(20), from: { pos: [PXc + 14, 146, E + 34], look: [PXc + 1, 142.6, E + 20.6] }, to: { pos: [PXc + 7, 144.4, E + 27.5], look: [PXc + 1, 142.8, E + 20.6] }, drift: 0.7, push: 0.1 });
+  dir.add({ t0: T0(20), from: { pos: [PXc + 14, 146, E + 34], look: [PXc + 1, 142.6, E + 20.6] }, to: { pos: [PXc + 7, 144.4, E + 27.5], look: [PXc + 1, 142.8, E + 20.6] }, drift: 1.4, push: 0.15 });
 
   // HUD placement + caption-band guard for bubbles + snow around the camera (after the camera is set)
   const _f = new THREE.Vector3(), _r = new THREE.Vector3(), _u = new THREE.Vector3();
@@ -601,7 +617,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     bubs.forEach(b => { if (b.visible) bandGuard(camera, b); });
     const outdoorArctic = t >= T0(6) && !between(t, T0(12), T0(14)) && !between(t, T0(10), T0(12));
-    snow.visible = outdoorArctic; if (outdoorArctic) snow.userData.update(t, camera.position);
+    snow.visible = outdoorArctic; if (outdoorArctic) snow.userData.update(t, camera.position, between(t, T0(14), T0(15)) ? 7 : 3);
     return i;
   };
 
@@ -611,14 +627,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
-  [0.35, tCent, T0(1) + 0.4, T0(2), T0(3) + 0.9, T0(4) + 0.3, tFlood, tGone, tSval, t1300, T0(8) + 0.9, tPow, t130, t100, tThree, t18, tSealed, t45, T0(14) + 1.5, tEats + 0.35, t2016, tMelt, T0(16) + 0.4, tWater, tDitch, tBld, tSteel, T0(19) + 0.6, T0(20) + 1.0]
+  [0.35, tCent, T0(1) + 0.4, T0(2), T0(3) + 0.9, T0(4) + 0.3, tFlood, tGone, tSval, t1300, T0(8) + 0.9, tPow, t130, t100, tThree, t18, tSealed, t45, T0(14) + 1.5, tEats + 0.05, t2016, tMelt, T0(16) + 0.4, tWater, tDitch, tBld, tSteel, T0(19) + 0.6, T0(20) + 1.0]
     .filter(x => x != null).forEach(t => sfx.push({ t, type: 'pop' }));
   sfx.push({ t: tOut, type: 'thud' }, { t: T0(4) + 0.1, type: 'thud' }, { t: T0(8) + 0.3, type: 'thud' }, { t: T1(10) - 0.3, type: 'thud' }, { t: t18, type: 'ding' }, { t: tEats, type: 'ding' }, { t: T0(16) + 0.6, type: 'ding' }, { t: T0(18) + 0.6, type: 'ding' });
 
   // framing checks: close shots must not be blocked by the mountain or the portal
   scene.updateMatrixWorld(true);
   const occ = []; [groupA, groupB, portal].forEach(g => g.traverse(o => { if (o.isMesh) occ.push(o); }));
-  [[[PXc + 4.5, 132.6, E + 31.5], [PXc - 2.2, 131, E + 24.5]], [[PXc + 7, 144.4, E + 27.5], [PXc + 1, 142.6, E + 20.6]], [[PXc + 26, 142, E + 40], [PXc + 8, 136, E + 2]], [[PXc + 12, 140, E + 40], [PXc, 138, E + 21.5]]]
+  [[[PXc - 7, 133, E + 33], [PXc - 2.2, 131, E + 24.5]], [[PXc + 7, 144.4, E + 27.5], [PXc + 1, 142.6, E + 20.6]], [[PXc + 26, 142, E + 40], [PXc + 8, 136, E + 2]], [[PXc - 12, 136, E + 46], [PXc, 138, E + 21.5]]]
     .forEach(([a, b], n) => { if (!kit.isClear(occ, a, b, 1)) console.error(`seed-vault: shot check ${n} blocked`); });
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
