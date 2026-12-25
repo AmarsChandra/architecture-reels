@@ -1,0 +1,116 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your town sits
+Dialogue: 0,0:00:00.62,0:00:01.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So deep in
+Dialogue: 0,0:00:01.30,0:00:02.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A valley that
+Dialogue: 0,0:00:02.20,0:00:02.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sun can't
+Dialogue: 0,0:00:02.94,0:00:03.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reach it for
+Dialogue: 0,0:00:03.42,0:00:04.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Six months a
+Dialogue: 0,0:00:04.04,0:00:04.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Year
+Dialogue: 0,0:00:04.72,0:00:05.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mountains to the
+Dialogue: 0,0:00:05.10,0:00:05.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}South block the
+Dialogue: 0,0:00:05.78,0:00:06.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Low winter sun
+Dialogue: 0,0:00:06.78,0:00:07.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the town
+Dialogue: 0,0:00:07.40,0:00:08.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lives in shadow
+Dialogue: 0,0:00:08.52,0:00:08.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you try
+Dialogue: 0,0:00:08.94,0:00:10.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The obvious fix
+Dialogue: 0,0:00:10.08,0:00:10.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Move the town
+Dialogue: 0,0:00:10.66,0:00:11.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Uphill
+Dialogue: 0,0:00:11.24,0:00:11.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But the slopes
+Dialogue: 0,0:00:11.70,0:00:12.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Are far too
+Dialogue: 0,0:00:12.34,0:00:12.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steep
+Dialogue: 0,0:00:12.98,0:00:13.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And it all
+Dialogue: 0,0:00:13.38,0:00:14.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slides back
+Dialogue: 0,0:00:14.36,0:00:14.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Plan B really
+Dialogue: 0,0:00:14.88,0:00:15.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Happened
+Dialogue: 0,0:00:15.72,0:00:16.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1928
+Dialogue: 0,0:00:16.96,0:00:17.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A cable car
+Dialogue: 0,0:00:17.70,0:00:18.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hauls people up
+Dialogue: 0,0:00:18.60,0:00:19.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into the sun
+Dialogue: 0,0:00:19.58,0:00:20.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:20.28,0:00:20.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The town stays
+Dialogue: 0,0:00:20.92,0:00:21.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Dark
+Dialogue: 0,0:00:21.50,0:00:22.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you ride
+Dialogue: 0,0:00:22.14,0:00:22.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up just to
+Dialogue: 0,0:00:22.72,0:00:23.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}See the sun
+Dialogue: 0,0:00:23.38,0:00:24.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:24.28,0:00:24.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The town's founder
+Dialogue: 0,0:00:24.98,0:00:25.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Had the answer
+Dialogue: 0,0:00:25.66,0:00:26.91,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1913
+Dialogue: 0,0:00:27.18,0:00:27.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bounce the sun
+Dialogue: 0,0:00:27.80,0:00:28.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down with mirrors
+Dialogue: 0,0:00:28.64,0:00:29.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A hundred years
+Dialogue: 0,0:00:29.62,0:00:30.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Later
+Dialogue: 0,0:00:30.22,0:00:31.43,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 2013
+Dialogue: 0,0:00:31.48,0:00:32.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Helicopters fly three
+Dialogue: 0,0:00:32.58,0:00:33.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mirrors up the
+Dialogue: 0,0:00:33.24,0:00:34.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Valley's sunny side
+Dialogue: 0,0:00:34.20,0:00:34.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They sit about
+Dialogue: 0,0:00:34.60,0:00:36.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}450 meters above
+Dialogue: 0,0:00:36.28,0:00:37.17,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The square
+Dialogue: 0,0:00:37.22,0:00:38.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}17 square metres
+Dialogue: 0,0:00:38.24,0:00:38.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each
+Dialogue: 0,0:00:38.86,0:00:39.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:39.60,0:00:40.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sun keeps
+Dialogue: 0,0:00:40.10,0:00:40.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Moving
+Dialogue: 0,0:00:40.84,0:00:41.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So a fixed
+Dialogue: 0,0:00:41.32,0:00:42.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mirror would quickly
+Dialogue: 0,0:00:42.14,0:00:43.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Miss the square
+Dialogue: 0,0:00:43.02,0:00:43.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:43.82,0:00:44.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each mirror is
+Dialogue: 0,0:00:44.46,0:00:45.57,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A heliostat
+Dialogue: 0,0:00:45.84,0:00:46.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Motors tilt and
+Dialogue: 0,0:00:46.40,0:00:46.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Turn it while
+Dialogue: 0,0:00:46.90,0:00:47.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A computer follows
+Dialogue: 0,0:00:47.80,0:00:48.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sun
+Dialogue: 0,0:00:48.50,0:00:49.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Power comes from
+Dialogue: 0,0:00:49.08,0:00:49.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Solar panels and
+Dialogue: 0,0:00:49.98,0:00:50.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wind
+Dialogue: 0,0:00:50.56,0:00:51.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stored in batteries
+Dialogue: 0,0:00:51.68,0:00:52.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But a Norwegian
+Dialogue: 0,0:00:52.34,0:00:53.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mountain winter means
+Dialogue: 0,0:00:53.42,0:00:54.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Storms and snow
+Dialogue: 0,0:00:54.62,0:00:55.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So in strong
+Dialogue: 0,0:00:55.20,0:00:55.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Winds they pivot
+Dialogue: 0,0:00:55.98,0:00:56.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out of harm's
+Dialogue: 0,0:00:56.60,0:00:56.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Way
+Dialogue: 0,0:00:56.82,0:00:57.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And at night
+Dialogue: 0,0:00:57.68,0:00:58.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They tilt to
+Dialogue: 0,0:00:58.28,0:00:59.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shed snow
+Dialogue: 0,0:00:59.12,0:00:59.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:00:59.50,0:01:00.35,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:00.40,0:01:01.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}All three beams
+Dialogue: 0,0:01:01.18,0:01:02.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Overlap on the
+Dialogue: 0,0:01:02.00,0:01:02.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Market square
+Dialogue: 0,0:01:02.64,0:01:03.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That paints a
+Dialogue: 0,0:01:03.32,0:01:04.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bright oval hundreds
+Dialogue: 0,0:01:04.38,0:01:05.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of square metres
+Dialogue: 0,0:01:05.12,0:01:05.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across
+Dialogue: 0,0:01:05.96,0:01:06.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At about 80
+Dialogue: 0,0:01:06.74,0:01:07.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}% of full
+Dialogue: 0,0:01:07.42,0:01:07.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sun
+Dialogue: 0,0:01:07.96,0:01:08.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:01:08.44,0:01:09.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Claims the warmest
+Dialogue: 0,0:01:09.44,0:01:10.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Spot in town
+Dialogue: 0,0:01:10.20,0:01:11.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And defends his
+Dialogue: 0,0:01:11.26,0:01:12.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Personal spotlight
+Dialogue: 0,0:01:12.14,0:01:12.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From everyone
+Dialogue: 0,0:01:12.86,0:01:13.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:13.32,0:01:13.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:13.90,0:01:14.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.54,0:01:15.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Rjukan
+Dialogue: 0,0:01:15.56,0:01:16.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sun mirrors in
+Dialogue: 0,0:01:16.42,0:01:17.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Norway
+Dialogue: 0,0:01:17.04,0:01:17.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:17.40,0:01:17.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.94,0:01:18.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

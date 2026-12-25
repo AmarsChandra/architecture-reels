@@ -1,0 +1,72 @@
+{
+ "building": "Rjukan sun mirrors (Solspeilet)",
+ "city": "Rjukan, Norway",
+ "architect": "Idea: Sam Eyde (1913), revived by artist Martin Andersen (2005); built for Tinn municipality, installed by Bilfinger Industrial Services Norway",
+ "year": 2013,
+ "facts": [
+  {
+   "claim": "Rjukan lies in an east-west valley; mountains to the south block the low winter sun, so the town gets no direct sunlight from late September to mid-March (about 6 months a year)",
+   "source": "https://www.npr.org/2013/11/03/242789411/as-mirrors-beam-light-to-town-norwegians-share-patch-of-sun"
+  },
+  {
+   "claim": "Spoken rounding: 'six months a year' of no direct sun (late Sept to mid-March)",
+   "value": 6,
+   "derived": true,
+   "source": "derived from the late-September to mid-March dark period (NPR, AFP via phys.org)"
+  },
+  {
+   "claim": "Krossobanen cable car built in 1928, a gift from Norsk Hydro so residents could ride up into the winter sun",
+   "source": "https://en.wikipedia.org/wiki/Krossobanen"
+  },
+  {
+   "claim": "The sun-mirror idea was launched in 1913 by town founder Sam Eyde (with Oscar Kittelsen) and realised 100 years later",
+   "source": "https://www.visitnorway.com/listings/the-giant-sun-mirrors-in-rjukan/3632/"
+  },
+  {
+   "claim": "Spoken: 'a hundred years later' (1913 -> 2013)",
+   "value": 100,
+   "derived": true,
+   "source": "derived: 2013 - 1913"
+  },
+  {
+   "claim": "The mirrors were officially opened in 2013 (30 October 2013)",
+   "source": "https://phys.org/news/2013-10-norwegian-village-giant-mirrors-capture.pdf"
+  },
+  {
+   "claim": "Helicopters lifted the mirrors into place on the mountain",
+   "source": "https://newsfeed.time.com/?p=218263"
+  },
+  {
+   "claim": "Three heliostats, each mirror 17 m2 (51 m2 in total)",
+   "source": "https://www.visitnorway.com/listings/the-giant-sun-mirrors-in-rjukan/3632/"
+  },
+  {
+   "claim": "Mirrors sit on the mountain on the north side of the valley at 742 m above sea level, about 450 m above Rjukan market square",
+   "source": "https://www.visitnorway.com/listings/the-giant-sun-mirrors-in-rjukan/3632/"
+  },
+  {
+   "claim": "Two-axis heliostats with preset programs that follow the sun's path all year; computer-controlled, tracking the sun through the day",
+   "source": "https://www.krossobanen.no/en/solspeilet"
+  },
+  {
+   "claim": "Power for the mirrors comes from solar and wind energy stored in batteries",
+   "source": "https://www.krossobanen.no/en/solspeilet"
+  },
+  {
+   "claim": "Mirrors pivot closed during windy weather; special mechanism protects them from strong winds",
+   "source": "https://www.npr.org/2013/11/03/242789411/as-mirrors-beam-light-to-town-norwegians-share-patch-of-sun"
+  },
+  {
+   "claim": "Night-time mode reduces the amount of snow on the mirror surface; the three mirrors overlap to compensate for scattering",
+   "source": "https://www.pressebox.com/pressrelease/bilfinger-industrial-services-gmbh/bilfinger-industrial-services-norway-generating-sunlight-in-rjukan/boxid/635828"
+  },
+  {
+   "claim": "Reflected light reaches the square at about 80 percent of direct sunlight (Bilfinger: 80 percent; Visit Norway: 80-100 percent)",
+   "source": "https://www.pressebox.com/pressrelease/bilfinger-industrial-services-gmbh/bilfinger-industrial-services-norway-generating-sunlight-in-rjukan/boxid/635828"
+  },
+  {
+   "claim": "Lit patch on the market square is elliptical; size reported as 600 m2 (AFP) or 200-250 m2 (Bilfinger, National Geographic) - script only says 'a few hundred square metres'",
+   "source": "https://phys.org/news/2013-10-norwegian-village-giant-mirrors-capture.pdf"
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "duration": 79.562,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.311,
+   "text": "Your town sits so deep in a valley that the sun can't reach it for six months a year."
+  },
+  {
+   "i": 1,
+   "t0": 4.431,
+   "t1": 8.364,
+   "text": "Mountains to the south block the low winter sun, so the town lives in shadow."
+  },
+  {
+   "i": 2,
+   "t0": 8.484,
+   "t1": 11.122,
+   "text": "So you try the obvious fix: move the town uphill."
+  },
+  {
+   "i": 3,
+   "t0": 11.242,
+   "t1": 14.11,
+   "text": "But the slopes are far too steep, and it all slides back."
+  },
+  {
+   "i": 4,
+   "t0": 14.23,
+   "t1": 19.182,
+   "text": "Plan B really happened: in nineteen twenty eight, a cable car hauls people up into the sun."
+  },
+  {
+   "i": 5,
+   "t0": 19.302,
+   "t1": 20.179,
+   "text": "Small problem."
+  },
+  {
+   "i": 6,
+   "t0": 20.299,
+   "t1": 23.242,
+   "text": "The town stays dark, so you ride up just to see the sun."
+  },
+  {
+   "i": 7,
+   "t0": 23.362,
+   "t1": 24.139,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 8,
+   "t0": 24.259,
+   "t1": 28.83,
+   "text": "The town's founder had the answer in nineteen thirteen: bounce the sun down with mirrors."
+  },
+  {
+   "i": 9,
+   "t0": 28.95,
+   "t1": 34.022,
+   "text": "A hundred years later, in twenty thirteen, helicopters fly three mirrors up the valley's sunny side."
+  },
+  {
+   "i": 10,
+   "t0": 34.142,
+   "t1": 38.658,
+   "text": "They sit about four hundred and fifty metres above the square, seventeen square metres each."
+  },
+  {
+   "i": 11,
+   "t0": 38.778,
+   "t1": 42.857,
+   "text": "Trouble is, the sun keeps moving, so a fixed mirror would quickly miss the square."
+  },
+  {
+   "i": 12,
+   "t0": 42.977,
+   "t1": 43.686,
+   "text": "Easy fix."
+  },
+  {
+   "i": 13,
+   "t0": 43.806,
+   "t1": 48.323,
+   "text": "Each mirror is a heliostat: motors tilt and turn it while a computer follows the sun."
+  },
+  {
+   "i": 14,
+   "t0": 48.443,
+   "t1": 51.647,
+   "text": "Power comes from solar panels and wind, stored in batteries."
+  },
+  {
+   "i": 15,
+   "t0": 51.767,
+   "t1": 54.474,
+   "text": "But a Norwegian mountain winter means storms and snow."
+  },
+  {
+   "i": 16,
+   "t0": 54.594,
+   "t1": 58.96,
+   "text": "So in strong winds they pivot out of harm's way, and at night they tilt to shed snow."
+  },
+  {
+   "i": 17,
+   "t0": 59.08,
+   "t1": 62.666,
+   "text": "For the grand finale, all three beams overlap on the market square."
+  },
+  {
+   "i": 18,
+   "t0": 62.786,
+   "t1": 67.707,
+   "text": "That paints a bright oval hundreds of square metres across, at about eighty percent of full sun."
+  },
+  {
+   "i": 19,
+   "t0": 67.827,
+   "t1": 72.876,
+   "text": "Gus the pigeon claims the warmest spot in town, and defends his personal spotlight from everyone."
+  },
+  {
+   "i": 20,
+   "t0": 72.996,
+   "t1": 76.863,
+   "text": "And that, my friend, is how you design the Rjukan sun mirrors in Norway."
+  },
+  {
+   "i": 21,
+   "t0": 76.983,
+   "t1": 78.742,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

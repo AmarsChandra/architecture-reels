@@ -1,6 +1,6 @@
 # All videos
 
-258 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+260 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -33,6 +33,7 @@
 | [The Big Duck](videos/big-duck.mp4) | Flanders, Long Island, New York | 1931 | 64 s | [source](buildings/big-duck/) |
 | [The Big Pineapple (former Sunshine Plantation)](videos/big-pineapple.mp4) | Woombye, Queensland, Australia | 1971 | 72 s | [source](buildings/big-pineapple/) |
 | [Binoculars Building (Chiat/Day Building)](videos/binoculars-building.mp4) | 340 Main Street, Venice, Los Angeles, California, USA | 1991 | 67 s | [source](buildings/binoculars-building/) |
+| [Biosphere 2](videos/biosphere-2.mp4) | Oracle, Arizona | 1991 | 79 s | [source](buildings/biosphere-2/) |
 | [Bosco Verticale (Vertical Forest)](videos/bosco-verticale.mp4) | Milan | 2014 | 81 s | [source](buildings/bosco-verticale/) |
 | [Bosjes Chapel](videos/bosjes-chapel.mp4) | Bosjes Farm, Witzenberg district, Western Cape, South Africa | 2016 | 77 s | [source](buildings/bosjes-chapel/) |
 | [Brooklyn Bridge](videos/brooklyn-bridge.mp4) | New York | 1883 | 80 s | [source](buildings/brooklyn-bridge/) |
@@ -245,6 +246,7 @@
 | [Unité d'Habitation (Cité Radieuse)](videos/unite-d-habitation.mp4) | Marseille, France | 1952 | 72 s | [source](buildings/unite-d-habitation/) |
 | [Upside Down House (Die Welt steht Kopf)](videos/upside-down-house.mp4) | Trassenheide, Usedom, Germany | 2008 | 72 s | [source](buildings/upside-down-house/) |
 | [Vancouver House](videos/vancouver-house.mp4) | Vancouver | 2020 | 79 s | [source](buildings/vancouver-house/) |
+| [Vehicle Assembly Building](videos/vehicle-assembly-building.mp4) | Kennedy Space Center, Merritt Island, Florida | 1966 | 79 s | [source](buildings/vehicle-assembly-building/) |
 | [Venice (the city on wooden piles)](videos/venice.mp4) | Venice | c. 5th-17th century | 78 s | [source](buildings/venice/) |
 | [Vessel](videos/the-vessel.mp4) | New York | 2019 | 80 s | [source](buildings/the-vessel/) |
 | [Villa Savoye](videos/villa-savoye.mp4) | Poissy, near Paris, France | 1931 | 67 s | [source](buildings/villa-savoye/) |

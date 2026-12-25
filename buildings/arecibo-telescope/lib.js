@@ -15,7 +15,8 @@ export const PR = 40;                                   // platform corner radiu
 export const ANG = [0, 1, 2].map(k => Math.PI / 2 + k * Math.PI * 2 / 3);
 export const towerXZ = k => [Math.cos(ANG[k]) * TR, Math.sin(ANG[k]) * TR];
 export const cornerXZ = k => [Math.cos(ANG[k]) * PR, Math.sin(ANG[k]) * PR];
-export const ARM_R = R / 2;                              // feed arm arc radius (centred on the sphere centre)
+export const ARM_R = R / 2;                              // feed arm arc radius
+export const ARM_Y0 = RC - 14;                           // arm arc centre height (kept clear of the platform truss)
 
 const _up = new THREE.Vector3(0, 1, 0), _d = new THREE.Vector3();
 export function setRod(m, A, B) {
@@ -51,6 +52,10 @@ export function bandGuard(dir, sprites) {
     up.setFromMatrixColumn(cam.matrixWorld, 1); cam.getWorldDirection(fwd);
     const tn = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
     for (const s of sprites) {
+      if (s.userData.screenY != null) {                 // screen-locked overlay (titles)
+        const dd = s.userData.dist || 60;
+        s.userData.anchor = cam.position.clone().addScaledVector(fwd, dd).addScaledVector(up, s.userData.screenY * dd * tn);
+      }
       const a = s.userData.anchor; if (!a) continue;
       s.position.copy(a);
       if (!s.visible) continue;
@@ -98,7 +103,7 @@ export function ropeTexture() {
 }
 
 // Karst hills (mogotes) + instanced jungle trees. avoid = [[x, z, r], ...]
-export function karst(kit, parent, { seed = 7, avoid = [], n = 120, span = 1300 } = {}) {
+export function karst(kit, parent, { seed = 7, avoid = [], treeAvoid = avoid, dense = [], n = 120, span = 1300 } = {}) {
   let s = seed; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   const hills = [];
   const hillMats = [0x5f9a48, 0x6aa650, 0x568f41].map(c => kit.mat(c, { roughness: 0.95 }));
@@ -116,10 +121,14 @@ export function karst(kit, parent, { seed = 7, avoid = [], n = 120, span = 1300 
     const a = r() * Math.PI * 2, d = Math.sqrt(r()) * h.rad * 0.92;
     pts.push([h.x + Math.cos(a) * d, -2 + h.sy * Math.sqrt(Math.max(0, h.rad * h.rad - d * d)), h.z + Math.sin(a) * d, 0.9 + r() * 0.9]);
   }
-  for (let k = 0; k < 2200; k++) {
+  for (let k = 0; k < 5200; k++) {
     const x = (r() * 2 - 1) * span, z = (r() * 2 - 1) * span;
-    if (avoid.some(([ax, az, ar]) => Math.hypot(x - ax, z - az) < ar)) continue;
+    if (treeAvoid.some(([ax, az, ar]) => Math.hypot(x - ax, z - az) < ar)) continue;
     pts.push([x, 0, z, 0.8 + r() * 0.8]);
+  }
+  for (const [cx, cz, cr, cnt] of dense) for (let k = 0; k < cnt; k++) {
+    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * cr;
+    pts.push([cx + Math.cos(a) * d, 0, cz + Math.sin(a) * d, 0.8 + r() * 0.7]);
   }
   const crownG = new THREE.IcosahedronGeometry(3.4, 0), trunkG = new THREE.CylinderGeometry(0.4, 0.6, 4, 5);
   const crowns = new THREE.InstancedMesh(crownG, kit.mat(0x4f8f3e), pts.length);
@@ -164,7 +173,7 @@ export function platform(kit, parent) {
   const cs = [0, 1, 2].map(k => new THREE.Vector3(Math.cos(ANG[k]) * PR, 0, Math.sin(ANG[k]) * PR));
   for (const dy of [0, -9]) for (let k = 0; k < 3; k++) {
     const a = cs[k].clone().setY(dy), b = cs[(k + 1) % 3].clone().setY(dy);
-    const m = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.6, 1), kit.mat(dy ? light : steel));
+    const m = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1, 2.6), kit.mat(dy ? light : steel));
     m.castShadow = true; g.add(m); setRod(m, a, b); m.scale.y = a.distanceTo(b); m.geometry.translate(0, 0.5, 0);
   }
   for (let k = 0; k < 3; k++) {                                     // diagonal web members
@@ -180,10 +189,10 @@ export function platform(kit, parent) {
   return { group: g, corners: cs };
 }
 
-// Azimuth arm (bow-shaped truss) + carriage house + Gregorian dome. Group origin = sphere centre (0, RC, 0)
+// Azimuth arm (bow-shaped truss) + carriage house + Gregorian dome. Group origin = (0, ARM_Y0, 0)
 export const armPoint = phi => new THREE.Vector3(Math.sin(phi) * ARM_R, -Math.cos(phi) * ARM_R, 0);
 export function azimuthArm(kit, parent) {
-  const g = new THREE.Group(); g.position.y = RC; parent.add(g);
+  const g = new THREE.Group(); g.position.y = ARM_Y0; parent.add(g);
   const steel = 0x6c757e, N = 14, PH = 0.36;
   for (let k = 0; k < N; k++) {
     const a = armPoint(-PH + 2 * PH * k / N), b = armPoint(-PH + 2 * PH * (k + 1) / N);
@@ -195,7 +204,7 @@ export function azimuthArm(kit, parent) {
     kit.rod(g, [a.x, a.y - 1, -3.2], [a.x, a.y - 1, 3.2], 0.35, 0x8d97a0);
   }
   // hanger from the platform turntable down to the middle of the arm
-  kit.rod(g, [0, PY - RC - 12, 0], [0, -ARM_R + 5, 0], 1.6, 0x4a525a, { shadow: true });
+  kit.rod(g, [0, PY - 12 - ARM_Y0, 0], [0, -ARM_R + 5, 0], 1.6, 0x4a525a, { shadow: true });
   const mk = () => { const h = new THREE.Group(); g.add(h); return h; };
   // carriage house (line feed)
   const carriage = mk();

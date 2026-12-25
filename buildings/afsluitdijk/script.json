@@ -1,0 +1,97 @@
+{
+ "slug": "afsluitdijk",
+ "title": "How the Afsluitdijk was designed",
+ "sentences": [
+  {
+   "text": "Your job: stop the Zuiderzee, a shallow inland sea, from flooding the towns around it.",
+   "say": "Your job: stop the Zowder-zay, a shallow inland sea, from flooding the towns around it.",
+   "visual": "storm: low camera skims big waves into a low dike, water spills over into a village street"
+  },
+  {
+   "text": "So you start simple, and raise every dike along its coast.",
+   "visual": "dike segments along the bay shore rise one after another, workers with wheelbarrows"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push along the endless shore, dikes still rising"
+  },
+  {
+   "text": "That coast runs for hundreds of kilometers, and every storm finds the weakest spot.",
+   "visual": "red line traces the long jagged coast; a wave breaks through one low dike, water floods houses, bubble"
+  },
+  {
+   "text": "So instead, you cut the whole sea off from the ocean with one straight dam.",
+   "visual": "dashed line across the bay mouth, a long dam rises out of the water"
+  },
+  {
+   "text": "It's thirty two kilometers long, ninety meters wide, and over seven meters above the sea.",
+   "visual": "low camera racing along the dam over waves, labels 32 km, 90 m, 7 m"
+  },
+  {
+   "text": "Trouble is, plain sand would just wash away in the current.",
+   "visual": "sand dam head crumbles, sand grains swept off by the current"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "push in on a dredger's bucket chain"
+  },
+  {
+   "text": "You dredge boulder clay from the seabed, a tough glacial mud that holds together.",
+   "visual": "bucket dredger scoops brown clay into a barge, clay lumps dumped onto the dam head, label"
+  },
+  {
+   "text": "But fast water still digs away the seabed at the dam's feet.",
+   "visual": "whirlpool of sand at the toe of the dam, dam head sags, warning"
+  },
+  {
+   "text": "So you weave giant mats of brushwood, float them out, and sink them with stones.",
+   "visual": "woven brushwood mat towed by tug, workers on it, stones rain down, mat sinks"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "camera rises over the two remaining gaps"
+  },
+  {
+   "text": "As the gaps get narrower, the whole tide squeezes through them, and the current gets fiercer.",
+   "visual": "two gaps shrink, current arrows and whitecaps stream faster through them, label FASTER"
+  },
+  {
+   "text": "You close the final gap on the twenty eighth of May, nineteen thirty two, and a year later, cars drive across.",
+   "visual": "last clay lump fills the gap, crowd cheers, label 28 May 1932, then road appears with cars, label 1933"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "river pouring into the enclosed lake"
+  },
+  {
+   "text": "Rivers keep pouring in, so twenty five sluices open at low tide to let the extra water out.",
+   "visual": "sluice gates lift, white water gushes out to sea, label 25 sluices"
+  },
+  {
+   "text": "The salt flushes out, and the sea becomes a freshwater lake, the IJsselmeer.",
+   "say": "The salt flushes out, and the sea becomes a freshwater lake, the Eye-sel-mare.",
+   "visual": "lake water turns from grey-blue to fresh green-blue, fish jump, label IJSSELMEER"
+  },
+  {
+   "text": "Then you pump big chunks of it dry, and new farmland appears.",
+   "visual": "ring dike, water drains, colourful fields, farms, tractors and trees pop up"
+  },
+  {
+   "text": "Gus the pigeon spots the new fields, and claims every one as his private buffet.",
+   "visual": "Gus swoops into a wheat field, pecks, bubble MINE, farmer on tractor stares"
+  },
+  {
+   "text": "For the grand finale, you armor it with seventy five thousand concrete blocks, and dig a winding river through it for migrating fish.",
+   "visual": "plus-shaped blocks pop along the seaward slope in a wave; fish swim along a winding channel through the dam, labels"
+  },
+  {
+   "text": "And that, my friend, is how you design the Afsluitdijk in the Netherlands.",
+   "say": "And that, my friend, is how you design the Af-slowt-dike in the Netherlands.",
+   "visual": "golden hour, low camera along the dam with cars and waves, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus lands on the monument tower at the closing point, camera rises"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "building": "Afsluitdijk (Enclosure Dam)",
+ "city": "Netherlands (Den Oever, North Holland to Zurich, Friesland)",
+ "architect": "Rijkswaterstaat / Zuiderzee Works (plan by Cornelis Lely); 1930s monument and sluice buildings by Willem Dudok",
+ "year": 1932,
+ "facts": [
+  {
+   "claim": "The Zuiderzee was a shallow inland bay of the North Sea; storm floods (notably January 1916) broke dikes around it and revived Lely's closure plan",
+   "source": "https://en.wikipedia.org/wiki/Flood_of_1916"
+  },
+  {
+   "claim": "Closing off the Zuiderzee shortened the coastline that had to be defended by hundreds of kilometres (TU Delft paper: nearly 300 km)",
+   "source": "https://repository.tudelft.nl/file/File_a827ae14-a373-494d-bdd2-abcf3ed1f016?preview=1"
+  },
+  {
+   "claim": "The Afsluitdijk is a dam about 32 km long running from Den Oever (Wieringen) to Zurich (Friesland), closing the Zuiderzee off from the Wadden Sea / North Sea",
+   "value": 32,
+   "unit": "km",
+   "source": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/the-afsluitdijk"
+  },
+  {
+   "claim": "Crest width 90 m",
+   "value": 90,
+   "unit": "m",
+   "source": "https://en.wikipedia.org/wiki/Afsluitdijk"
+  },
+  {
+   "claim": "Original crest elevation 7.25 m above sea level (later raised to about 7.4 m)",
+   "value": 7.25,
+   "unit": "m",
+   "source": "https://en.wikipedia.org/wiki/Afsluitdijk"
+  },
+  {
+   "claim": "Spoken as 'over seven meters above the sea' (7.25 m rounded down)",
+   "value": 7,
+   "unit": "m",
+   "source": "derived from the 7.25 m original crest elevation",
+   "derived": true
+  },
+  {
+   "claim": "Built 1927-1932, largely by hand, starting from four points (both shores and two construction islands)",
+   "source": "https://en.wikipedia.org/wiki/Afsluitdijk"
+  },
+  {
+   "claim": "Plain sand or clay was inferior for the dam; boulder clay (glacial till), plentiful locally and dredged from the bottom of the Zuiderzee, resists erosion (large lumps withstand about 4 m/s currents)",
+   "source": "https://repository.tudelft.nl/file/File_a827ae14-a373-494d-bdd2-abcf3ed1f016?preview=1"
+  },
+  {
+   "claim": "Brushwood (fascine) mattresses were sunk to protect the seabed from scour, weighed down with stone; seaward face is boulder clay with brushwood mattresses held by basalt and old concrete",
+   "source": "https://en.wikipedia.org/wiki/Afsluitdijk"
+  },
+  {
+   "claim": "As the closing gaps narrowed, the tidal current through them grew stronger (calculated in advance by a state committee led by H.A. Lorentz)",
+   "source": "https://en.wikipedia.org/wiki/Closure_of_tidal_inlets"
+  },
+  {
+   "claim": "The last closing gap, the Vlieter, was closed on 28 May 1932; the Zuiderzee became the IJsselmeer",
+   "value": "28 May 1932",
+   "source": "https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen/dijken/afsluitdijk"
+  },
+  {
+   "claim": "Opened to road traffic in 1933, about a year after closure (official opening 25 September 1933)",
+   "value": 1933,
+   "source": "https://en.wikipedia.org/wiki/Afsluitdijk"
+  },
+  {
+   "claim": "Spoken as 'a year later' (1933 - 1932)",
+   "value": 1,
+   "source": "derived from closure 1932 and opening 1933",
+   "derived": true
+  },
+  {
+   "claim": "Two lock-and-sluice complexes: Den Oever (Stevin lock, three series of five sluices) and Kornwerderzand (Lorentz locks, two series of five sluices) = 25 discharge sluices; IJsselmeer water drains by gravity into the Wadden Sea at low tide",
+   "value": 25,
+   "source": "https://en.wikipedia.org/wiki/Afsluitdijk"
+  },
+  {
+   "claim": "River water (IJssel) flowing in flushed out the salt; the former Zuiderzee became the freshwater lake IJsselmeer",
+   "source": "https://rsis.ramsar.org/ris/1246"
+  },
+  {
+   "claim": "Behind the dam, polders were drained from the lake: Wieringermeer (1930), Noordoostpolder (1942), and the Flevoland polders (1950s-60s), now the province of Flevoland",
+   "source": "https://structurae.net/en/structures/zuiderzee-works"
+  },
+  {
+   "claim": "2019-2026 reinforcement by the Levvel consortium: about 75,000 plus-shaped concrete Levvel-blocks (about 6.5 t each) armour the seaward slope over the full 32 km",
+   "value": 75000,
+   "source": "https://www.dezeen.com/?p=2370881"
+  },
+  {
+   "claim": "A Fish Migration River (Vismigratierivier), a winding channel of about 4 km, is being built through the dam at Kornwerderzand to let fish pass between the Wadden Sea and the IJsselmeer",
+   "source": "https://www.rijkswaterstaat.nl/en/news/archive/2024/04/swimming-through-the-afsluitdijk"
+  }
+ ]
+}

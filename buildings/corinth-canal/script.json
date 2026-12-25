@@ -1,0 +1,95 @@
+{
+ "slug": "corinth-canal",
+ "title": "How the Corinth Canal was designed",
+ "sentences": [
+  {
+   "text": "Your ships sail hundreds of kilometres around a peninsula, because six kilometres of land blocks the shortcut.",
+   "visual": "map-like flyover: ships circling the peninsula, narrow isthmus"
+  },
+  {
+   "text": "So you start the ancient way, around six hundred BC: the Diolkos, a stone road for ships.",
+   "say": "So you start the ancient way, around six hundred BC: the Dee-ol-koss, a stone road for ships.",
+   "visual": "stone trackway builds across the isthmus"
+  },
+  {
+   "text": "Ships, or just their cargo, ride wheeled carts that crews haul over the hill.",
+   "visual": "trireme on cart hauled by crowd with ropes"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "close on cart wheels grinding"
+  },
+  {
+   "text": "It's slow, back-breaking, and every crossing needs an army of haulers.",
+   "visual": "sweaty haulers, crawl progress"
+  },
+  {
+   "text": "So why not just dig a canal?",
+   "visual": "trench line appears"
+  },
+  {
+   "text": "Emperor Nero started digging in sixty seven AD, but the work was abandoned after his death.",
+   "visual": "small abandoned trench with picks and baskets"
+  },
+  {
+   "text": "Trouble is, the isthmus is a ridge of rock and marl, rising almost eighty metres.",
+   "visual": "cross-section ridge, height label"
+  },
+  {
+   "text": "So in eighteen eighty two, you cut straight down through it, six point four kilometres dead straight.",
+   "visual": "cut slices down through ridge, excavators, trains of spoil"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "close on wall"
+  },
+  {
+   "text": "To stop rock falling in, the walls lean back at about seventy five degrees.",
+   "visual": "wall tilts back, angle label"
+  },
+  {
+   "text": "That leaves a channel barely twenty five metres wide, and eight metres deep.",
+   "visual": "water floods in, width label"
+  },
+  {
+   "text": "After eleven years of digging, it opens in eighteen ninety three.",
+   "visual": "first steamer sails through, flags"
+  },
+  {
+   "text": "But the walls keep crumbling.",
+   "visual": "rocks fall from wall"
+  },
+  {
+   "text": "In nineteen twenty three alone, forty one thousand cubic metres of rock slid in, taking two years to clear.",
+   "visual": "big landslide blocks canal, label"
+  },
+  {
+   "text": "Even today, landslides can shut it for months.",
+   "visual": "workers on rope on wall, closed sign"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly to the end of the canal"
+  },
+  {
+   "text": "At each end, the road bridge doesn't lift, it sinks eight metres underwater, and ships sail over it.",
+   "visual": "submersible bridge sinks, yacht crosses"
+  },
+  {
+   "text": "Gus picks that bridge as his lookout spot, and it sinks right out from under his feet.",
+   "visual": "Gus on deck, deck sinks, splash, Hey! bubble"
+  },
+  {
+   "text": "For the grand finale, the cut is so tight that big ships get towed through by tugboats.",
+   "visual": "tug towing cruise ship through towering walls"
+  },
+  {
+   "text": "And that, my friend, is how you design the Corinth Canal in Greece.",
+   "visual": "golden hour hero shot down the canal, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on bridge railing"
+  }
+ ]
+}

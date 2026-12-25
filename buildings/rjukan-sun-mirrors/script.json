@@ -1,0 +1,95 @@
+{
+ "slug": "rjukan-sun-mirrors",
+ "title": "How Rjukan got its sun back",
+ "sentences": [
+  {
+   "text": "Your town sits so deep in a valley that the sun can't reach it for six months a year.",
+   "visual": "fly low down the dark valley street, cars and people in shadow, sunlit band high on the mountain wall"
+  },
+  {
+   "text": "Mountains to the south block the low winter sun, so the town lives in shadow.",
+   "visual": "low sun sweeps, shadow edge from south ridge slides across the valley wall above town"
+  },
+  {
+   "text": "So you try the obvious fix: move the town uphill.",
+   "visual": "houses lift off and float up the slope toward the sunny band"
+  },
+  {
+   "text": "But the slopes are far too steep, and it all slides back.",
+   "visual": "houses tumble back to the valley floor"
+  },
+  {
+   "text": "Plan B really happened: in nineteen twenty eight, a cable car hauls people up into the sun.",
+   "visual": "cable car cabin climbs the cable from shadow into light, label 1928"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the cabin at the top, people in sun"
+  },
+  {
+   "text": "The town stays dark, so you ride up just to see the sun.",
+   "visual": "queue of people at the base station in shadow, cabin shuttling"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "sun glint flashes off a mirror"
+  },
+  {
+   "text": "The town's founder had the answer in nineteen thirteen: bounce the sun down with mirrors.",
+   "visual": "label 1913, beam bounces off a mirror into the square"
+  },
+  {
+   "text": "A hundred years later, in twenty thirteen, helicopters fly three mirrors up the valley's sunny side.",
+   "visual": "helicopter carries mirror panel up the slope, rotor spinning, label 2013"
+  },
+  {
+   "text": "They sit about four hundred and fifty metres above the square, seventeen square metres each.",
+   "visual": "vertical dimension line from mirrors down to square, label 450 m, then 17 m2 on a mirror"
+  },
+  {
+   "text": "Trouble is, the sun keeps moving, so a fixed mirror would quickly miss the square.",
+   "visual": "sun moves, fixed mirror's beam walks off the square onto rooftops"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on mirror mount"
+  },
+  {
+   "text": "Each mirror is a heliostat: motors tilt and turn it while a computer follows the sun.",
+   "visual": "close: mirror rotates on its ring and tilts, beam stays locked on square"
+  },
+  {
+   "text": "Power comes from solar panels and wind, stored in batteries.",
+   "visual": "solar panels and small wind turbine spinning, battery box glowing"
+  },
+  {
+   "text": "But a Norwegian mountain winter means storms and snow.",
+   "visual": "snow and wind gust lash the mirrors"
+  },
+  {
+   "text": "So in strong winds they pivot out of harm's way, and at night they tilt to shed snow.",
+   "visual": "mirrors swing flat in wind, then tilt steeply at night, snow slides off"
+  },
+  {
+   "text": "For the grand finale, all three beams overlap on the market square.",
+   "visual": "three light beams converge from the mountain onto the square"
+  },
+  {
+   "text": "That paints a bright oval hundreds of square metres across, at about eighty percent of full sun.",
+   "visual": "oval of light on the square, people step into it, label 80%"
+  },
+  {
+   "text": "Gus the pigeon claims the warmest spot in town, and defends his personal spotlight from everyone.",
+   "visual": "Gus swoops into the light oval, flaps at people who step in, bubble MINE!"
+  },
+  {
+   "text": "And that, my friend, is how you design the Rjukan sun mirrors in Norway.",
+   "visual": "golden hero orbit of valley, beams, title label",
+   "say": "And that, my friend, is how you design the Ryoo-kahn sun mirrors in Norway."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus in the light oval, camera rises"
+  }
+ ]
+}

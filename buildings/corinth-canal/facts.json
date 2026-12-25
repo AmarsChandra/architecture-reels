@@ -1,0 +1,28 @@
+{
+ "building": "Corinth Canal",
+ "city": "Isthmus of Corinth, Greece",
+ "architect": "Istvan Türr (concession) and Béla Gerster (chief engineer)",
+ "year": 1893,
+ "facts": [
+  {"claim": "The Isthmus of Corinth is a narrow land bridge about 6 km wide joining the Peloponnese to mainland Greece", "value": 6, "source": "https://en.wikipedia.org/wiki/Diolkos"},
+  {"claim": "Without the canal, ships sail around the Peloponnese; quoted detours range from 185 nautical miles (~343 km) to ~700 km depending on route (script says only 'hundreds of kilometres')", "source": "https://www.theyachtmarket.com/en/articles/general/corinth-canal-navigation-and-history/"},
+  {"claim": "The Diolkos was a paved limestone trackway across the isthmus, dated by excavator Nikolaos Verdelis to around 600 BC (reign of Periander)", "value": 600, "source": "https://en.wikipedia.org/wiki/Diolkos"},
+  {"claim": "Ships (or possibly only their cargo) were moved across the Diolkos on wheeled vehicles; the roadway had grooves about 1.6 m apart", "source": "https://en.wikipedia.org/wiki/Diolkos"},
+  {"claim": "Emperor Nero began digging a canal in AD 67; the work was abandoned after his death", "value": 67, "source": "https://en.wikipedia.org/wiki/Corinth_Canal"},
+  {"claim": "Construction of the modern canal was inaugurated in 1882 and took 11 years (1882-1893)", "value": 1882, "source": "https://en.wikipedia.org/wiki/Corinth_Canal"},
+  {"claim": "Inaugurated 25 July 1893", "value": 1893, "source": "https://structurae.net/en/structures/corinth-canal"},
+  {"claim": "Derived: 1893 - 1882 = 11 years of construction", "value": 11, "derived": true, "source": "derived from 1882 start and 1893 opening"},
+  {"claim": "Length about 6.4 km (6.34 km)", "value": 6.4, "source": "https://en.wikipedia.org/wiki/Corinth_Canal"},
+  {"claim": "Width 24.6 m at sea level, 21.3 m at the bottom; depth 8 m", "value": 8, "source": "https://en.wikipedia.org/wiki/Corinth_Canal"},
+  {"claim": "Rounded: about 25 m wide at the water (24.6 m)", "value": 25, "derived": true, "source": "rounded from 24.6 m (Wikipedia)"},
+  {"claim": "Walls rise up to about 79 m (max 79.5 m) above sea level", "value": 79, "source": "https://structurae.net/en/structures/corinth-canal"},
+  {"claim": "Rounded: almost 80 m high walls (79.5 m)", "value": 80, "derived": true, "source": "rounded from 79.5 m (Structurae)"},
+  {"claim": "Canal slopes are inclined at about 75 degrees, in alternating marl and sediment layers; failures run mainly along joints", "value": 75, "source": "https://argo-e.com/wp-content/uploads/2019/07/Saroglouetal2019-ICONHIC-ID_304.pdf"},
+  {"claim": "In 1923 alone, 41,000 cubic metres of material fell into the canal, which took two years to clear", "value": 1923, "source": "https://en.wikipedia.org/wiki/Corinth_Canal"},
+  {"claim": "41000 cubic metres in the 1923 landslide", "value": 41000, "source": "https://en.wikipedia.org/wiki/Corinth_Canal"},
+  {"claim": "Landslides closed the canal in 2021 (reopened July 2022); further stabilisation closures followed, most recently reopening in June 2026", "source": "https://greekreporter.com/2026/06/17/corinth-canal-reopens-shipping-repairs-greece/"},
+  {"claim": "Two submersible bridges (Isthmia and Poseidonia, at each end) lower their deck about 8 m below the water so ships pass over", "value": 8, "source": "https://en.wikipedia.org/wiki/Submersible_bridge"},
+  {"claim": "Towing through the canal is done by the canal's tugboats; one-way convoys", "source": "https://corinthcanal.com/commercial-transits/?lang=en"},
+  {"claim": "Maximum ship beam about 17.6 m, draft 7.3 m; too narrow for most modern cargo ships, now used mostly by tourist vessels and yachts", "value": 17.6, "source": "https://en.wikipedia.org/wiki/Corinth_Canal"}
+ ]
+}

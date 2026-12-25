@@ -138,13 +138,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wsum = kit.person(LAND, [3, Hs(3) - 3, -4], 1.1); wsum.visible = false;
   const bucket = kit.box(LAND, [1, 1, 1], 0x6b4a32, [4, 0, -3.5]); bucket.visible = false;
   const bubWhere = B(LAND, "Where'd it go?", [3, Hs(3) + 3, -4], 6);
-  const lblSummit = L(LAND, 'SUMMIT ≈ 190 m', [0, 78, -10], 11);
+  const lblSummit = L(LAND, 'SUMMIT ≈ 190 m', [0, 62, -10], 9);
   const lblNoire = L(LAND, 'MONTAGNE NOIRE', [0, 260, -700], 60);
 
   on(t => {
     if (t < T0(1) - 0.2 || t > T0(8)) return;
     // dig fronts move in from both ends during S1
-    stL.R = lerp(700, -30, prog(t, T0(1) + 0.1, D(1) * 0.95, ease.inOut));
+    stL.R = lerp(700, -30, prog(t, T0(1) + 0.1, D(1) * 0.95, ease.linear));
     if (Math.abs(stL.R - lastR) > 0.5) { terrL.userData.update(); lastR = stL.R; }
     updHeaps();
     diggers.forEach(d => { d.p.visible = Math.abs(d.x) > stL.R - 4 && t < T0(4); d.p.position.y = Hs(d.x) - 3 + Math.abs(Math.sin(t * 6 + d.ph)) * 0.35; d.p.rotation.y = Math.sin(t * 3 + d.ph) * 0.6; });
@@ -452,10 +452,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // Gus gag
   const gus = kit.pigeon(scene, 2); gus.visible = false;
   const GP = W(TUN, PX - 4.5, 0.5, -8.2);
-  const bCoo = B(scene, 'COO!', [GP[0] + 0.4, GP[1] + 5.0, GP[2]], 2);
-  const bEcho = B(scene, 'coo…', [GP[0] + 6, GP[1] + 8.4, GP[2] + 6], 1.6);
-  const bHey = B(scene, 'Says who?!', [GP[0] + 0.4, GP[1] + 5.0, GP[2]], 2);
-  const bEcho2 = B(scene, 'SAYS WHO?!', [GP[0] + 6, GP[1] + 8.4, GP[2] + 6], 1.6);
+  const bCoo = B(scene, 'COO!', [GP[0] + 0.4, GP[1] + 5.2, GP[2]], 3);
+  const bEcho = B(scene, 'coo…', [GP[0] + 5, GP[1] + 6.5, GP[2] + 7], 2.6);
+  const bHey = B(scene, 'Says who?!', [GP[0] + 0.4, GP[1] + 5.2, GP[2]], 3);
+  const bEcho2 = B(scene, 'SAYS WHO?!', [GP[0] + 5, GP[1] + 6.5, GP[2] + 7], 2.6);
   on(t => {
     if (!(t >= T0(15) - 0.2 && t < T0(18))) { gus.visible = gus.visible && t >= T0(20); return; }
     const bore = t >= T0(16) ? prog(t, T0(16) + 0.3, D(16) * 0.55, ease.inOut) : 0;
@@ -465,22 +465,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     tube.material.emissiveIntensity = 0.05 + 1.1 * xray; tube.visible = bore > 0.01; tube.scale.x = Math.max(0.01, tl); tubeWater.visible = tube.visible; tubeWater.scale.x = Math.max(0.01, tl);
     portal.visible = t >= T0(16) + 0.4; portal.scale.setScalar(prog(t, T0(16) + 0.4, 0.5, ease.back) || 0.001);
     drill.forEach((p, i) => { p.visible = bore > 0.01 && bore < 0.99; p.position.set(PX + tl - 1 - (i % 3) * 1.4, -0.8 + Math.abs(Math.sin(t * 8 + i)) * 0.3, -3 + (i % 4) * 2); });
-    const bx = t < T0(16) ? lerp(PX - 160, PX - 60, prog(t, T0(15) - 0.2, D(15) + 1.2, ease.out)) : t < T0(17) ? lerp(PX - 60, PX + 18, prog(t, T0(16) + D(16) * 0.6, D(16) * 0.45, ease.inOut)) : PX - 120 + (t - T0(17)) * 4;
-    tBarge.position.set(bx, -0.5, 0); tBarge.visible = bx < PX + 16;
+    const bx = t < T0(16) ? lerp(PX - 160, PX - 60, prog(t, T0(15) - 0.2, D(15) + 1.2, ease.out)) : t < T0(17) ? lerp(PX - 60, PX + 18, prog(t, T0(16) + D(16) * 0.6, D(16) * 0.45, ease.inOut)) : PX + 14 - (t - T0(17)) * 5;
+    tBarge.position.set(bx, -0.5, 0); tBarge.rotation.y = t >= T0(17) ? Math.PI : 0; tBarge.visible = t >= T0(17) || bx < PX + 16;
     showPop(lblMal, t, T0(16) + D(16) * 0.55, T0(17));
     // S17 Gus
     const g0 = T0(17);
     gus.visible = t >= g0;
     if (gus.visible) {
       const k = prog(t, g0, 1.0, ease.out);
-      const angry = prog(t, g0 + 2.4, 0.3);
+      const angry = prog(t, g0 + 2.5, 0.3);
       gus.position.set(GP[0] + lerp(-14, 0, k), GP[1] + lerp(9, 0, k) + (angry > 0 ? Math.abs(Math.sin(t * 14)) * 0.25 : 0), GP[2] + lerp(-8, 0, k));
       gus.rotation.y = lerp(0.6, -1.0, k) + angry * 0.25 * Math.sin(t * 10);
       gus.scale.setScalar(2 * (1 + 0.15 * angry));
       gus.userData.flap(t, k < 0.98 || angry > 0);
     }
-    showPop(bCoo, t, g0 + 1.0, g0 + 1.9); showPop(bEcho, t, g0 + 1.6, g0 + 2.5);
-    showPop(bHey, t, g0 + 2.2, T0(18)); showPop(bEcho2, t, g0 + 3.0, T0(18));
+    showPop(bCoo, t, g0 + 1.0, g0 + 1.8); showPop(bEcho, t, g0 + 1.8, g0 + 2.5);
+    showPop(bHey, t, g0 + 2.5, g0 + 3.1); showPop(bEcho2, t, g0 + 3.1, T0(18));
   });
 
   // =====================================================================
@@ -508,7 +508,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rAq = rng(91), treesA = [];
   for (let n = 0; n < 2200; n++) { const x = -450 + rAq() * 900, z = -350 + rAq() * 700; if (Math.abs(z) < 14 || Math.abs(x) < 14) continue; treesA.push({ x, y: hA0(x, z), z, s: 1 + rAq() * 1.4 }); }
   forest(AQ, treesA, rng);
-  const lblAq = L(AQ, 'CANAL OVER RIVER', [0, 20, 0], 6);
+  const lblAq = L(AQ, 'CANAL OVER RIVER', [-10, 10, 0], 5);
   on(t => {
     if (!(t >= T0(18) - 0.2 && t < T0(19))) return;
     river.userData.update(t);
@@ -544,13 +544,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera));
   const sx = SEA.position.x, mx = MTN.position.x, lx = LOCK.position.x, cn = CNL.position.x, st = STR.position.x, tn = TUN.position.x, aqx = AQ.position.x;
   // S0 chase alongside the ship
-  dir.follow(0, (t, u) => { const x = sx + shipX(t), a = lerp(-1.35, 0.75, ease.out(u)), R = lerp(34, 46, u); return { pos: [x + R * Math.sin(a), lerp(5, 11, u), R * Math.cos(a)], look: [x + 2, lerp(7, 10, u), -6] }; });
+  dir.follow(0, (t, u) => { const x = sx + shipX(t), a = lerp(-1.7, 0.85, ease.out(u)), R = lerp(30, 46, u); return { pos: [x + R * Math.sin(a), lerp(5, 11, u), R * Math.cos(a)], look: [x + 2, lerp(7, 10, u), -6] }; });
   // S1 sweep along the ditch as the dig fronts race in
-  dir.follow(T0(1), (t, u) => { const R = Math.max(40, stL.R); return { pos: [-R - 55, Hs(-R) + 16, 26], look: [-R + 25, Hs(-R + 25) - 1, 0] }; });
+  dir.follow(T0(1), (t, u) => { const R = lerp(700, 70, prog(t, T0(1) + 0.1, D(1) + 0.15, ease.linear)); return { pos: [-R - 55, Hs(-R) + 16, 26], look: [-R + 25, Hs(-R + 25) - 1, 0] }; });
   // S2-S4: low inside the trench toward the summit, rising, tilting to the mountains
   dir.follow(T0(2), (t, u) => {
-    if (t < T0(3)) { const k = prog(t, T0(2), D(2) + 0.1, ease.linear), x = -120 + 60 * k; return { pos: [x, Hs(x) + 1.5 + 3 * k, 6 - 10 * k], look: [x + 40, Hs(x + 40) + 1, 0] }; }
-    if (t < T0(4)) { const k = prog(t, T0(3), D(3), ease.cruise); return { pos: [lerp(-60, 18, k), lerp(Hs(-60) + 4, 64, k), lerp(5, 48, k)], look: [lerp(0, 4, k), lerp(Hs(0), 42, k), 0] }; }
+    if (t < T0(3)) { const k = prog(t, T0(2), D(2) + 0.12, ease.linear), x = -90 + 55 * k; return { pos: [x, Hs(x) + 4.5, 19], look: [x + 30, Hs(x + 30), 0] }; }
+    if (t < T0(4)) { const k = prog(t, T0(3), D(3), ease.cruise); return { pos: [lerp(-35, 18, k), lerp(Hs(-35) + 4.5, 64, k), lerp(19, 48, k)], look: [lerp(-5, 4, k), lerp(Hs(-5), 42, k), 0] }; }
     const k = prog(t, T0(4), D(4) + 0.1, ease.cruise); return { pos: [lerp(18, 10, k), lerp(64, 90, k), lerp(48, 60, k)], look: [0, lerp(42, 150, k), lerp(0, -650, k)] };
   });
   // S5 streams on the Montagne Noire slopes
@@ -578,12 +578,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S15-S16 rush toward the hill; x-ray boring; barge into the portal
   dir.follow(T0(15), (t, u) => {
     if (t < T0(16)) { const k = prog(t, T0(15), D(15) + 0.15, ease.linear); return { pos: [tn + lerp(-330, -250, k), 8, 4], look: [tn + PX, 14, 0] }; }
-    const k = prog(t, T0(16), D(16), ease.cruise); return { pos: [tn + lerp(50, -110, k), lerp(80, 50, k), lerp(105, 85, k)], look: [tn + lerp(5, -45, k), 0, 0] };
+    const k = prog(t, T0(16), D(16), ease.cruise); return { pos: [tn + lerp(80, -150, k), lerp(62, 40, k), lerp(90, 70, k)], look: [tn + lerp(10, -50, k), 0, 0] };
   });
   // S17 Gus at the portal
-  dir.add({ t0: T0(17), from: { pos: [tn + PX - 34, 10, 9], look: [tn + PX - 1, 3.8, -3.5] }, to: { pos: [tn + PX - 17, 5.2, 1.5], look: [tn + PX - 1, 3.4, -4] }, push: 0, drift: 0.35 });
+  dir.add({ t0: T0(17), orbit: { center: [tn + PX - 4, 0, -4], radius: 26, radius2: 15, height: 12, height2: 6, a0: -2.0, a1: -0.75, lookY: 3.2 }, push: 0, drift: 0 });
   // S18 aqueduct
-  dir.add({ t0: T0(18), from: { pos: [aqx + 18, -15, 72], look: [aqx + 10, -8, 0] }, to: { pos: [aqx - 40, 6, 40], look: [aqx - 10, -4, 0] }, push: 0.04, drift: 0.3 });
+  dir.add({ t0: T0(18), from: { pos: [aqx + 30, -13, 56], look: [aqx, -2, 0] }, to: { pos: [aqx - 32, -9, 30], look: [aqx - 20, -3, 0] }, push: 0, drift: 0.3 });
   // S19 canal, years
   dir.follow(T0(19), (t, u) => { const x = cn + camXcnl(t); return { pos: [x, 4.5 + 2 * u, -5], look: [x + 40, 4.5, 2] }; });
   // S20-S21 golden reveal over the staircase, ending on Gus
@@ -629,7 +629,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // sfx
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
-  [1.2, T0(3) + 2.4, T0(6) + 1.5, T0(7) + D(7) * 0.45, T0(11) + 1.4, T0(12) + 0.5, T0(12) + 1.6, T0(13) + 1.0, T0(14) + 1.6, T0(14) + 2.6, T0(17) + 1.0, T0(17) + 2.2, T0(18) + 0.8, T0(19) + 0.9, T0(19) + 2.6, T0(20) + 0.6, T0(21) + 0.9].forEach(t => sfx.push({ t, type: 'pop' }));
+  [1.2, T0(3) + 2.4, T0(6) + 1.5, T0(7) + D(7) * 0.45, T0(11) + 1.4, T0(12) + 0.5, T0(12) + 1.6, T0(13) + 1.0, T0(14) + 1.6, T0(14) + 2.6, T0(17) + 1.0, T0(17) + 1.8, T0(17) + 2.5, T0(17) + 3.1, T0(18) + 0.8, T0(19) + 0.9, T0(19) + 2.6, T0(20) + 0.6, T0(21) + 0.9].forEach(t => sfx.push({ t, type: 'pop' }));
   sfx.push({ t: T0(6) + 0.1 + D(6) * 0.45, type: 'thud' }, { t: T0(9) + 0.6, type: 'thud' }, { t: T0(10), type: 'ding' }, { t: T0(16) + D(16) * 0.55, type: 'ding' });
 
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
