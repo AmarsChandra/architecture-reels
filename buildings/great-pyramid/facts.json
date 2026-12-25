@@ -1,0 +1,24 @@
+{
+ "building": "Great Pyramid of Giza",
+ "city": "Giza",
+ "architect": "Attributed to Hemiunu, for the pharaoh Khufu",
+ "year": "c. 2560 BC",
+ "facts": [
+  {"claim": "Built as the royal tomb of the Fourth Dynasty pharaoh Khufu, c. 2600-2560 BC", "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"},
+  {"claim": "Made of an estimated 2.3 million blocks (2,300,000)", "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"},
+  {"claim": "About 6 million tonnes in total", "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"},
+  {"claim": "Derived: average block about 6,000,000 t / 2,300,000 = about 2.6 t, spoken as 'about two and a half tonnes' (2.5 t)", "source": "derived from the two figures above", "derived": true},
+  {"claim": "Original height about 146.6 m (146 m); today about 138.5 m after the casing and top were lost", "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"},
+  {"claim": "Base sides about 230.3 m (230 m), side lengths differing by only a few centimetres", "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"},
+  {"claim": "Base is level to within about +/-15 mm, i.e. less than 2 cm (two centimetres)", "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"},
+  {"claim": "Sides aligned to true north to within about 4 arcminutes; Glen Dash (AERA) gives within 6 arcminutes = one tenth of a degree (0.1 degree)", "source": "https://www.livescience.com/61799-great-pyramid-near-perfect-alignment.html"},
+  {"claim": "Old Kingdom builders had no conventional pulley; blocks moved on wooden sledges", "source": "https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques"},
+  {"claim": "Ramps of mud brick/rubble are the leading explanation for raising blocks, but their form (straight, zigzag, spiral, internal) is still debated", "source": "https://en.wikipedia.org/wiki/Egyptian_pyramid_construction_techniques"},
+  {"claim": "University of Amsterdam (Bonn et al., Physical Review Letters, 2014): wetting desert sand in front of a sledge sharply reduces sliding friction, so about half (1/2) the people are needed to pull it; the tomb of Djehutihotep shows water poured in front of a sledge. Optimum moisture matters; too wet is worse", "source": "https://iop.uva.nl/content/news/2014/00/prl-egyptian-pyramids.html"},
+  {"claim": "Diary of Merer (Wadi al-Jarf papyri, found 2013): an inspector's logbook of boats carrying white limestone from the Tura quarries across the Nile to Giza, in Khufu's 27th year, via waterways/a harbour basin near the pyramid", "source": "https://en.wikipedia.org/wiki/Diary_of_Merer"},
+  {"claim": "King's Chamber is lined and roofed with granite brought from Aswan, several hundred kilometres (over 800 km) up the Nile", "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"},
+  {"claim": "Five (5) stacked relieving chambers sit above the King's Chamber, topped by a gabled roof of large limestone blocks that directs the load around the chamber", "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"},
+  {"claim": "Originally covered in polished white Tura limestone casing stones; most were later removed for building material", "source": "https://www.nms.ac.uk/explore-our-collections/stories/world-cultures/ancient-egyptian-collection/ancient-egyptian-collection/pyramid-casing-stone/"},
+  {"claim": "Tallest human-made structure for about 3,800 years (three thousand eight hundred), until Lincoln Cathedral's spire c. 1311", "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"}
+ ]
+}

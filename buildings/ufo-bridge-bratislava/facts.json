@@ -1,0 +1,67 @@
+{
+ "building": "Most SNP (UFO Bridge)",
+ "city": "Bratislava",
+ "architect": "Jozef Lacko, Ladislav Kušnír, Ivan Slameň with engineers Arpád Tesár and Jozef Zvara",
+ "year": 1972,
+ "facts": [
+  {
+   "claim": "Asymmetric cable-stayed road bridge over the Danube with a single steel pylon on one (right/south, Petržalka) bank",
+   "source": "https://en.wikipedia.org/wiki/Most_SNP"
+  },
+  {
+   "claim": "Main span 303 m (spans 75 + 303 + 54 m); no pier in the river channel",
+   "source": "https://structurae.net/en/structures/new-bridge ; https://en.wikipedia.org/wiki/List_of_bridges_in_Slovakia"
+  },
+  {
+   "claim": "Total length about 430.8 m",
+   "source": "https://en.wikipedia.org/wiki/Most_SNP"
+  },
+  {
+   "claim": "Pylon height 84.60 m (spoken as 'about eighty five metres')",
+   "source": "https://structurae.net/en/structures/new-bridge ; https://www.archiweb.cz/en/b/novy-most"
+  },
+  {
+   "claim": "Pylon is an oblique A-shaped / inverted-V pair of legs; the deck is hung from it by cables",
+   "source": "https://www.archiweb.cz/en/b/novy-most ; https://register-architektury.sk/en/objekt/291-most-snp"
+  },
+  {
+   "claim": "Cables run from the pylon to an anchorage block in an underground shaft on the riverbank; girder anchored at three points",
+   "source": "https://register-architektury.sk/en/objekt/291-most-snp"
+  },
+  {
+   "claim": "Longest bridge in the world with one pylon and one cable-stayed plane",
+   "source": "https://en.wikipedia.org/wiki/Most_SNP"
+  },
+  {
+   "claim": "Steel box girder deck, 21.00 m wide, 4.60 m deep",
+   "source": "https://structurae.net/en/structures/new-bridge ; https://en.wikipedia.org/wiki/List_of_bridges_in_Slovakia"
+  },
+  {
+   "claim": "Four motor lanes on the upper level; pedestrians and cyclists on the lower level",
+   "source": "https://en.wikipedia.org/wiki/Most_SNP ; https://www.komoot.com/highlight/1924037"
+  },
+  {
+   "claim": "UFO restaurant / observation deck on top of the pylon, 95 m above the Danube; 32 m diameter",
+   "source": "https://u-f-o.sk/facts ; https://www.visitbratislava.com/places/ufo/"
+  },
+  {
+   "claim": "Lift inside one pylon leg reaches the top in 45 seconds; it runs on an incline along the leaning leg",
+   "source": "https://www.visitbratislava.com/places/ufo/ ; https://travel.sygic.com/en/poi/ufo-observation-deck-poi:5722"
+  },
+  {
+   "claim": "Emergency staircase with 430 steps in the other pylon leg",
+   "source": "https://u-f-o.sk/facts ; https://en.wikipedia.org/wiki/Most_SNP"
+  },
+  {
+   "claim": "Built 1967-1972, opened August 1972",
+   "source": "https://en.wikipedia.org/wiki/Most_SNP"
+  }
+ ],
+ "caveats": [
+  "Pylon height quoted as 84.6 m (Structurae, Archiweb), 87.2 m with appurtenances, and up to 90-95 m in tourist sources; script says 'about eighty five metres'.",
+  "Bridge weight conflicts (537 t vs 7,537 t) - not used.",
+  "Lift speed/capacity conflict between operator and tourism sites - not used; only the 45 s ride time (operator) is spoken.",
+  "Pylon backward lean angle not found in any source - shown visually, no number spoken.",
+  "Direct page fetches were blocked; claims taken from search-result snippets of the listed sources."
+ ]
+}

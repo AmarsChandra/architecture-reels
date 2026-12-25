@@ -1,0 +1,20 @@
+{
+ "building": "Wembley Stadium",
+ "city": "London",
+ "architect": "Foster + Partners with Populous (HOK Sport); engineers Mott MacDonald",
+ "year": 2007,
+ "facts": [
+  {"claim": "Capacity of 90,000 seats; seating bowl designed for unobstructed views (no columns in the stands)", "source": "https://www.fosterandpartners.com/news/wembley-stadium-opens-in-london"},
+  {"claim": "Problem: a conventional column-supported roof would block sightlines; solution: roof hung from a single arch so the bowl is column-free", "source": "https://populous.com/100-years-of-wembley-designing-an-icon"},
+  {"claim": "Arch spans 315 m and rises 133 m (some sources give 134 m / 317 m)", "source": "https://en.wikipedia.org/wiki/Wembley_Stadium"},
+  {"claim": "Arch is a circular-section lattice tube about 7.4 m in diameter made of 41 steel rings (diaphragms) linked by spiralling tubular chords", "source": "https://www.designingbuildings.co.uk/wiki/Wembley_Stadium"},
+  {"claim": "Arch supports all of the north roof and about 60% of the south (retractable) roof (Populous gives 'two thirds')", "source": "https://www.tekla.com/us/references/wembley-stadium"},
+  {"claim": "Arch is inclined 22 degrees from vertical (112 degrees measured from the horizontal)", "source": "https://www.tekla.com/us/references/wembley-stadium"},
+  {"claim": "Problem: an arch this size could not be built in place in the air; solution: assembled from prefabricated sections at low level, lying on its side across the stadium, then rotated up", "source": "https://www.building.co.uk/focus/ascent-112/3038360.article"},
+  {"claim": "Arch lifted by computer-controlled strand jacks pulling on steel cables, with temporary struts at the pivots, raised in stages over several days (2004)", "source": "https://www.dlteng.com/en/projects/Wembley.htm"},
+  {"claim": "Strand jacks to the north pulled the arch up past vertical; jacks on the south side then lowered it back to its final leaning position, tilted through 112 degrees in total", "source": "https://www.building.co.uk/focus/ascent-112/3038360.article"},
+  {"claim": "Roof covers just over 11 acres, of which about 4 acres are retractable", "source": "https://en.wikipedia.org/wiki/Wembley_Stadium"},
+  {"claim": "Problem: the tall stadium shades the pitch and grass grows poorly; solution: partially retractable roof panels open to let sunlight and air reach the grass; roof can close to cover all seats", "source": "https://help.wembleystadium.com/support/solutions/articles/7000028144-wembley-stadium-roof"},
+  {"claim": "The old stadium, including its twin towers, was demolished to make way for the new one", "source": "https://en.wikipedia.org/wiki/Wembley_Stadium"}
+ ]
+}
