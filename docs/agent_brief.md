@@ -13,7 +13,7 @@ The factory makes 60–80 s square "you are the architect" explainer reels in lo
 ## Your job
 Create `buildings/SLUG/` with `facts.json`, `script.json`, `scene.js` (+ optional `lib.js`) and get it to a preview that passes the motion targets. **Do NOT run the final 1080p render or `factory/make.py`.** The coordinator renders.
 
-1. **Research** (WebSearch; WebFetch is mostly blocked): 8–12 real design problem→solution pairs with sources, plus numbers. Write `facts.json` in Habitat's shape. Every number you will speak must appear there; mark derived comparisons `"derived": true`. Leave out anything uncertain.
+1. **Research** (WebSearch; WebFetch is mostly blocked): 8–12 real design problem→solution pairs with sources, plus numbers. Write `facts.json` in Habitat's shape. Every number you will speak must appear there; mark derived comparisons `"derived": true`. If you speak a rounded number (e.g. "about 85" for 84.6), add a fact entry containing the rounded number itself (e.g. `"value": 85, "derived": true`), or QA fails. Leave out anything uncertain.
 2. **Script** (`script.json`): 230–290 words, 16–22 sentences, each with a `visual`. Aim for 72–80 s of voice.
    - Hook: sentence 1 states the brief or constraint in second person, ≤ 20 words.
    - Naive version first, then 4+ problem beats using our vocabulary: "Small problem.", "Trouble is,", "But", "Here's the twist.", "Easy fix.", "Now the fun part.", "For the grand finale,".

@@ -1,6 +1,6 @@
 # All videos
 
-239 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+240 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -27,6 +27,7 @@
 | [Beijing Daxing International Airport](videos/daxing-airport.mp4) | Beijing | 2019 | 80 s | [source](buildings/daxing-airport/) |
 | [Beijing National Aquatics Center (Water Cube)](videos/water-cube.mp4) | Beijing | 2008 | 78 s | [source](buildings/water-cube/) |
 | [Beijing National Stadium (Bird's Nest)](videos/birds-nest.mp4) | Beijing | 2008 | 80 s | [source](buildings/birds-nest/) |
+| [Bell Rock Lighthouse](videos/bell-rock.mp4) | off Arbroath, Angus, Scotland | 1810 | 76 s | [source](buildings/bell-rock/) |
 | [The Big Chicken](videos/big-chicken.mp4) | Marietta, Georgia, USA | 1963 | 66 s | [source](buildings/big-chicken/) |
 | [The Big Duck](videos/big-duck.mp4) | Flanders, Long Island, New York | 1931 | 64 s | [source](buildings/big-duck/) |
 | [The Big Pineapple (former Sunshine Plantation)](videos/big-pineapple.mp4) | Woombye, Queensland, Australia | 1971 | 72 s | [source](buildings/big-pineapple/) |

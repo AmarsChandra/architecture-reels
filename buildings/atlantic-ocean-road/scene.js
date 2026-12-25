@@ -259,7 +259,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const SM = SL.a.clone().lerp(SL.b, 0.5);
   for (let k = 0; k < 6; k++) {
     const p = SL.a.clone().lerp(SL.b, 0.15 + k * 0.14).addScaledVector(oceanN, 8.5);
-    emit([p.x, 1.5, p.z], [[T0(6) + 0.6, T0(10)], [T0(16), at(/1989/, T0(16)) ?? T1(16)]], { n: 40, h: 10 + (k % 3) * 2, r: 7, period: 1.4 + (k % 3) * 0.2, size: 1.3, dir: [-oceanN.x * 6, -oceanN.z * 6] });
+    emit([p.x, 1.5, p.z], [[T0(6) + 0.6, T0(10)], [T0(16), at(/1989/, T0(16)) ?? T1(16)]], { n: 55, h: 6 + (k % 3) * 1.5, r: 6, period: 1.4 + (k % 3) * 0.2, size: 0.5, dir: [-oceanN.x * 9, -oceanN.z * 9] });
   }
   // main bridge storm (construction) splashes at piers
   mainPiers.forEach((s, n) => { const p = mainCurve.getPointAt(s); emit([p.x, 1, p.z], [[T0(16), (at(/1989/, T0(16)) ?? T1(16))]], { n: 50, h: 14, r: 9, period: 1.5 + n * 0.3, size: 1.5 }); });
@@ -267,8 +267,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const WL = legs[WALK_LEG], WDir = WL.b.clone().sub(WL.a).normalize(), WN0 = V3(WDir.z, 0, -WDir.x), WOce = WN0.z < 0 ? WN0.clone() : WN0.clone().multiplyScalar(-1);
   const GUS_S = 0.5, gusBase = WL.a.clone().lerp(WL.b, GUS_S).addScaledVector(WOce, 7.4);
   const SPLASH_T = T0(18) + 1.9;
-  emit([gusBase.x + WOce.x * 3, 1, gusBase.z + WOce.z * 3], [[SPLASH_T - 0.2, SPLASH_T + 1.6]], { n: 70, h: 11, r: 5, period: 1.6, size: 1.3, dir: [-WOce.x * 3, -WOce.z * 3] });
-  [0.2, 0.8].forEach(s => { const p = WL.a.clone().lerp(WL.b, s).addScaledVector(WOce, 12); emit([p.x, 1, p.z], [[T0(17), T0(19)]], { n: 25, h: 6, r: 6, period: 1.8 }); });
+  emit([gusBase.x + WOce.x * 2.5 + WDir.x * 1.5, 1, gusBase.z + WOce.z * 2.5 + WDir.z * 1.5], [[SPLASH_T - 0.2, SPLASH_T + 1.6]], { n: 90, h: 7, r: 1.6, period: 1.6, size: 0.33, dir: [-WOce.x * 2, -WOce.z * 2] });
+  [0.2, 0.8].forEach(s => { const p = WL.a.clone().lerp(WL.b, s).addScaledVector(WOce, 12); emit([p.x, 1, p.z], [[T0(17), T0(19)]], { n: 25, h: 5, r: 5, period: 1.8, size: 0.6 }); });
   const NSPR = emitters.reduce((a, e) => a + e.n, 0);
   const sprayIM = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xdfeef5, emissiveIntensity: 0.35, flatShading: true }), NSPR);
   sprayIM.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(sprayIM);
@@ -288,7 +288,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // rain streaks around the camera
   const NR = 500, rainIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 2.6, 0.06), new THREE.MeshBasicMaterial({ color: 0xcfd8e0, transparent: true, opacity: 0.55, fog: false }), NR);
   rainIM.frustumCulled = false; scene.add(rainIM);
-  const rr = rng(12), rainO = Array.from({ length: NR }, () => [rr() * 70 - 35, rr() * 50, rr() * 70 - 35, rr()]);
+  const rr = rng(12), rainO = Array.from({ length: NR }, () => { const a = rr() * 6.283, d = 7 + rr() * 30; return [Math.cos(a) * d, rr() * 50, Math.sin(a) * d, rr()]; });
   const ceilMat = new THREE.MeshStandardMaterial({ color: 0x4a535d, roughness: 1, transparent: true, opacity: 0, side: THREE.DoubleSide });
   const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), ceilMat); ceiling.rotation.x = Math.PI / 2; ceiling.position.y = 95; scene.add(ceiling);
   const cloudMat = new THREE.MeshStandardMaterial({ color: 0x5d6670, roughness: 1, flatShading: true, transparent: true, opacity: 0 });
@@ -318,7 +318,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // place the outward rail correctly: rails were built at local +z; flip group for the side whose outward normal is local -z
   walk.forEach(w => { const localZ = V3(0, 0, 1).applyAxisAngle(V3(0, 1, 0), w.g.rotation.y); if (localZ.dot(w.nv) < 0) { w.g.scale.z = -1; } });
   const anglers = [];
-  walk.forEach((w, side) => [0.18, 0.34, 0.66, 0.82].forEach((s, k) => {
+  walk.forEach((w, side) => [0.1, 0.22, 0.76, 0.9].forEach((s, k) => {
     const p = w.a.clone().lerp(w.b, s); const y = legY(WL, s) - 0.6;
     const g = new THREE.Group(); g.position.set(p.x, y, p.z); scene.add(g);
     kit.person(g, [0, 0, 0], 1.05);
@@ -347,7 +347,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   H(kit.bubble(scene, 'MY FISH!', [0, 0, 0], 3), -0.25, 0.3, 0.17, SPLASH_T + 0.7, T0(19));
   H(kit.label(scene, 'ATLANTIC OCEAN ROAD', [0, 0, 0], 4), 0, 0.72, 0.11, T0(19) + 0.5, T0(20) + 0.6);
   H(kit.label(scene, 'Averøy, Norway · 1989', [0, 0, 0], 4, { color: '#ffe08a' }), 0, 0.5, 0.075, T0(19) + 1.0, T0(20) + 0.6);
-  H(kit.bubble(scene, 'Next?', [0, 0, 0], 3), 0.05, 0.3, 0.14, T0(20) + 0.9, 1e9);
+  H(kit.bubble(scene, 'Next?', [0, 0, 0], 3), -0.62, 0.42, 0.14, T0(20) + 0.9, 1e9);
 
   // ---------------- helpers ----------------
   const focusSun = (x, z) => { sun.target.position.set(x, 0, z); sun.position.set(x + 120, sun.position.y, z + 140); };
@@ -482,8 +482,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.y = gy + (startle ? 0.8 * Math.sin(Math.PI * prog(t, SPLASH_T + 0.15, 1.1, ease.linear)) : 0);
       gus.userData.flap(t, startle);
       if (t < SPLASH_T + 0.15) {           // fish in beak, wriggling
-        fish.visible = true; const hd = V3(1.45, 1.75, 0).applyAxisAngle(V3(0, 1, 0), gus.rotation.y).multiplyScalar(1);
-        fish.position.set(gus.position.x + hd.x, gus.position.y + hd.y, gus.position.z + hd.z); fish.rotation.set(0, gus.rotation.y + Math.PI / 2, Math.sin(t * 14) * 0.5);
+        fish.visible = true; const hd = V3(1.75, 1.5, 0).applyAxisAngle(V3(0, 1, 0), gus.rotation.y).multiplyScalar(1);
+        fish.position.set(gus.position.x + hd.x, gus.position.y + hd.y, gus.position.z + hd.z); fish.rotation.set(Math.sin(t * 14) * 0.4, gus.rotation.y, -0.7 + Math.sin(t * 11) * 0.25);
       } else if (t < SPLASH_T + 1.4) {     // washed off in an arc back into the sea
         fish.visible = true; const k = prog(t, SPLASH_T + 0.15, 1.2, ease.linear);
         fish.position.set(gusBase.x + WOce.x * 14 * k, gy + 1.7 + 6 * Math.sin(Math.PI * k) - 3 * k, gusBase.z + WOce.z * 14 * k); fish.rotation.set(t * 9, 0, t * 6);
@@ -535,11 +535,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S17 fishing walkways slide out, anglers cast
     .add({ t0: T0(17), from: { pos: off(Wc, WOce.x * 26 - WDir.x * 34, 6, WOce.z * 26 - WDir.z * 34), look: off(Wc, WOce.x * 6, 4, WOce.z * 6) }, to: { pos: off(Wc, WOce.x * 18 + WDir.x * 22, 9, WOce.z * 18 + WDir.z * 22), look: off(Wc, WOce.x * 6, 4, WOce.z * 6) }, drift: 0.15 })
     // S18 Gus and the wave
-    .add({ t0: T0(18), from: { pos: off(gusBase, WOce.x * 9 - WDir.x * 7, legY(WL, GUS_S) + 2.5, WOce.z * 9 - WDir.z * 7), look: off(gusBase, 0, legY(WL, GUS_S) + 0.6, 0) }, to: { pos: off(gusBase, WOce.x * 6 + WDir.x * 4, legY(WL, GUS_S) + 1.8, WOce.z * 6 + WDir.z * 4), look: off(gusBase, 0, legY(WL, GUS_S) + 0.8, 0) }, push: 0.02, drift: 0.25 })
+    .add({ t0: T0(18), from: { pos: off(gusBase, WOce.x * 5 - WDir.x * 8.5, legY(WL, GUS_S) + 2.6, WOce.z * 5 - WDir.z * 8.5), look: off(gusBase, WOce.x * 1, legY(WL, GUS_S) + 0.8, WOce.z * 1) }, to: { pos: off(gusBase, WOce.x * 3.5 - WDir.x * 5.5, legY(WL, GUS_S) + 2.0, WOce.z * 3.5 - WDir.z * 5.5), look: off(gusBase, WOce.x * 1, legY(WL, GUS_S) + 1.0, WOce.z * 1) }, push: 0.02, drift: 0.25 })
     // S19 golden hero shot
     .add({ t0: T0(19), from: { pos: [C.x + CN.x * 150 - 90, 40, C.z + CN.z * 150], look: [C.x - 20, 12, C.z] }, to: { pos: [C.x + CN.x * 85 + 20, 22, C.z + CN.z * 85], look: [C.x, 16, C.z] }, ease: ease.inOut, drift: 0.2, push: 0 })
     // S20 Gus lands on the crest
-    .add({ t0: T0(20), from: { pos: off(cTop, -CN.x * 18 - CT.x * 14, 4, -CN.z * 18 - CT.z * 14), look: off(cTop, CN.x * 4.9, 1, CN.z * 4.9) }, to: { pos: off(cTop, -CN.x * 8 + CT.x * 8, 2.5, -CN.z * 8 + CT.z * 8), look: off(cTop, CN.x * 4.9, 1.2, CN.z * 4.9) }, push: 0, drift: 0.35 });
+    .add({ t0: T0(20), from: { pos: off(cTop, -CN.x * 18 - CT.x * 14, 4, -CN.z * 18 - CT.z * 14), look: off(cTop, CN.x * 4.9, 1, CN.z * 4.9) }, to: { pos: off(cTop, CN.x * 0.5 + CT.x * 3.6, 2.4, CN.z * 0.5 + CT.z * 3.6), look: off(cTop, CN.x * 4.9, 1.4, CN.z * 4.9) }, push: 0, drift: 0.35 })
+    .add({ t0: timing.duration + 0.05, from: { pos: [0, 50, 0], look: [0, 0, 0] }, to: { pos: [0, 50, 0], look: [0, 0, 0] } });   // end marker (never shown)
 
   // punch-zooms on punchlines and numbers
   dir.punch([T0(2), tKm, at(/^8$/, T0(5)), T0(8), at(/^23/, T0(11)), T0(12), at(/^260/, T0(15)), at(/^12$/, T0(16)), t1989, SPLASH_T, T0(19) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
@@ -563,19 +564,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
   });
 
+  // instanced meshes change every frame: never cull them on a stale bounding sphere
+  scene.traverse(o => { if (o.isInstancedMesh) o.frustumCulled = false; });
   // labels draw on top of geometry
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
 
   // framing check: close shots must see their subject
   const occ = [...islandMeshes];
   const checks = [['S8 flank', off(SM, oceanN.x * 22 - SDir.x * 20, 7, oceanN.z * 22 - SDir.z * 20), off(SM, oceanN.x * 7, 1.5, oceanN.z * 7)],
-    ['S18 Gus', off(gusBase, WOce.x * 9 - WDir.x * 7, legY(WL, GUS_S) + 2.5, WOce.z * 9 - WDir.z * 7), off(gusBase, 0, legY(WL, GUS_S) + 0.6, 0)],
+    ['S18 Gus', off(gusBase, WOce.x * 3.5 - WDir.x * 6, legY(WL, GUS_S) + 2.0, WOce.z * 3.5 - WDir.z * 6), off(gusBase, 0, legY(WL, GUS_S) + 1, 0)],
     ['S12 illusion', ILL.to.pos, ILL.to.look]];
   scene.updateMatrixWorld(true);
   checks.forEach(([n, a, b]) => { if (!kit.isClear(occ, a, b, 2)) console.error(`framing: ${n} blocked by rocks`); });
 
   // sound cues
-  dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
+  dir.cutTimes().forEach(t => t > 0.1 && t < timing.duration && sfx.push({ t: t - 0.12, type: 'whoosh' }));
   hud.forEach(h => h.t0 < 1e8 && sfx.push({ t: h.t0, type: 'pop' }));
   bridgeT.forEach(t => sfx.push({ t, type: 'pop' }));
   sfx.push({ t: T0(8) + 0.75, type: 'thud' }, { t: T0(11) + 1.9, type: 'thud' }, { t: t1989, type: 'ding' }, { t: SPLASH_T, type: 'thud' }, { t: T0(16) + D(16) * 0.4, type: 'thud' });
