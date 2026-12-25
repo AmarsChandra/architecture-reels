@@ -11,111 +11,108 @@ Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.00,0:00:00.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You must build
-Dialogue: 0,0:00:00.48,0:00:01.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant observation
-Dialogue: 0,0:00:01.46,0:00:02.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wheel on the
-Dialogue: 0,0:00:02.18,0:00:02.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thames
-Dialogue: 0,0:00:02.44,0:00:03.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With no supports
-Dialogue: 0,0:00:03.62,0:00:04.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the river
-Dialogue: 0,0:00:04.48,0:00:04.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:00.48,0:00:01.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant observation
+Dialogue: 0,0:00:01.42,0:00:02.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wheel on the
+Dialogue: 0,0:00:02.18,0:00:02.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thames
+Dialogue: 0,0:00:02.86,0:00:03.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With no supports
+Dialogue: 0,0:00:03.62,0:00:04.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the river
+Dialogue: 0,0:00:04.44,0:00:04.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
 Dialogue: 0,0:00:04.86,0:00:05.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a classic
-Dialogue: 0,0:00:05.52,0:00:06.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ferris wheel
-Dialogue: 0,0:00:06.38,0:00:07.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Propped up by
+Dialogue: 0,0:00:05.52,0:00:06.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ferris wheel
+Dialogue: 0,0:00:06.42,0:00:07.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Propped up by
 Dialogue: 0,0:00:07.12,0:00:07.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}An A-frame on
-Dialogue: 0,0:00:07.86,0:00:08.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each side
-Dialogue: 0,0:00:08.80,0:00:09.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:07.86,0:00:08.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each side
+Dialogue: 0,0:00:08.74,0:00:09.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
 Dialogue: 0,0:00:09.58,0:00:10.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That second frame
 Dialogue: 0,0:00:10.30,0:00:11.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stands right in
-Dialogue: 0,0:00:11.16,0:00:11.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The river
-Dialogue: 0,0:00:11.90,0:00:12.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Exactly where the
-Dialogue: 0,0:00:12.64,0:00:13.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Boats go
-Dialogue: 0,0:00:13.36,0:00:13.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you delete
+Dialogue: 0,0:00:11.16,0:00:11.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The river
+Dialogue: 0,0:00:11.88,0:00:12.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Exactly where the
+Dialogue: 0,0:00:12.64,0:00:13.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Boats go
+Dialogue: 0,0:00:13.34,0:00:13.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you delete
 Dialogue: 0,0:00:13.78,0:00:14.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That side
 Dialogue: 0,0:00:14.34,0:00:15.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And hold the
-Dialogue: 0,0:00:15.26,0:00:15.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wheel from the
-Dialogue: 0,0:00:15.80,0:00:16.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bank with one
-Dialogue: 0,0:00:16.48,0:00:17.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Leaning A-frame
-Dialogue: 0,0:00:17.64,0:00:18.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
-Dialogue: 0,0:00:18.44,0:00:18.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole thing
+Dialogue: 0,0:00:15.26,0:00:15.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wheel from the
+Dialogue: 0,0:00:15.82,0:00:16.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bank with one
+Dialogue: 0,0:00:16.48,0:00:17.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Leaning A-frame
+Dialogue: 0,0:00:17.58,0:00:18.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:18.40,0:00:18.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole thing
 Dialogue: 0,0:00:18.98,0:00:19.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now wants to
 Dialogue: 0,0:00:19.62,0:00:20.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tip forward into
 Dialogue: 0,0:00:20.34,0:00:20.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The water
 Dialogue: 0,0:00:20.92,0:00:21.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
-Dialogue: 0,0:00:21.72,0:00:22.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You tie the
-Dialogue: 0,0:00:22.14,0:00:22.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Frame back to
-Dialogue: 0,0:00:22.84,0:00:23.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A second foundation
-Dialogue: 0,0:00:23.62,0:00:25.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With backstay cables
-Dialogue: 0,0:00:25.14,0:00:26.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like guy ropes
-Dialogue: 0,0:00:26.02,0:00:26.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On a tent
-Dialogue: 0,0:00:26.66,0:00:27.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But a wheel
-Dialogue: 0,0:00:27.06,0:00:27.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}This big
-Dialogue: 0,0:00:27.64,0:00:28.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Made of solid
-Dialogue: 0,0:00:28.40,0:00:29.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steel girders
-Dialogue: 0,0:00:29.18,0:00:30.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Would be ridiculously
-Dialogue: 0,0:00:30.26,0:00:30.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Heavy
-Dialogue: 0,0:00:30.98,0:00:31.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
-Dialogue: 0,0:00:31.82,0:00:32.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You build it
-Dialogue: 0,0:00:32.14,0:00:32.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a bicycle
-Dialogue: 0,0:00:32.80,0:00:33.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wheel
-Dialogue: 0,0:00:33.20,0:00:34.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With 64 thin
-Dialogue: 0,0:00:34.66,0:00:35.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steel cables pulled
-Dialogue: 0,0:00:35.72,0:00:36.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tight from hub
-Dialogue: 0,0:00:36.42,0:00:37.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To rim
-Dialogue: 0,0:00:37.12,0:00:37.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
-Dialogue: 0,0:00:37.52,0:00:38.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
-Dialogue: 0,0:00:38.04,0:00:38.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You can't build
-Dialogue: 0,0:00:38.54,0:00:39.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It upright over
-Dialogue: 0,0:00:39.26,0:00:40.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A river
-Dialogue: 0,0:00:40.06,0:00:40.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So barges bring
-Dialogue: 0,0:00:40.92,0:00:41.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The pieces and
-Dialogue: 0,0:00:41.94,0:00:42.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You assemble the
-Dialogue: 0,0:00:42.72,0:00:43.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rim lying flat
-Dialogue: 0,0:00:43.60,0:00:44.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On platforms
-Dialogue: 0,0:00:44.62,0:00:45.83,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1999
-Dialogue: 0,0:00:46.12,0:00:46.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant jacks pull
-Dialogue: 0,0:00:46.96,0:00:47.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It up two
-Dialogue: 0,0:00:47.36,0:00:48.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Degrees an hour
-Dialogue: 0,0:00:48.42,0:00:49.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pause at 65
-Dialogue: 0,0:00:49.50,0:00:50.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Degrees for a
-Dialogue: 0,0:00:50.24,0:00:50.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Week
-Dialogue: 0,0:00:50.74,0:00:51.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then stand it
-Dialogue: 0,0:00:51.42,0:00:51.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Upright
-Dialogue: 0,0:00:51.88,0:00:52.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
-Dialogue: 0,0:00:52.32,0:00:53.23,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
-Dialogue: 0,0:00:53.30,0:00:54.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}32 glass capsules
-Dialogue: 0,0:00:54.44,0:00:55.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Go on the
-Dialogue: 0,0:00:55.04,0:00:55.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Outside of the
-Dialogue: 0,0:00:55.70,0:00:55.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rim
-Dialogue: 0,0:00:55.96,0:00:57.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And motors keep
-Dialogue: 0,0:00:57.04,0:00:57.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each one level
-Dialogue: 0,0:00:57.90,0:00:58.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No spokes in
-Dialogue: 0,0:00:58.68,0:00:59.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The way
-Dialogue: 0,0:00:59.44,0:01:00.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So every capsule
-Dialogue: 0,0:01:00.26,0:01:00.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gets a clear
-Dialogue: 0,0:01:00.86,0:01:01.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}View of the
-Dialogue: 0,0:01:01.34,0:01:01.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}City
-Dialogue: 0,0:01:01.84,0:01:02.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It crawls at
-Dialogue: 0,0:01:02.36,0:01:03.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}26 centimeters a
-Dialogue: 0,0:01:03.46,0:01:04.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Second
-Dialogue: 0,0:01:04.04,0:01:04.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So people just
-Dialogue: 0,0:01:04.74,0:01:05.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Step aboard while
-Dialogue: 0,0:01:05.60,0:01:06.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It moves
-Dialogue: 0,0:01:06.50,0:01:06.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
-Dialogue: 0,0:01:06.94,0:01:08.51,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wants capsule 13
-Dialogue: 0,0:01:08.52,0:01:09.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But the numbers
-Dialogue: 0,0:01:09.04,0:01:10.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Skip 13
-Dialogue: 0,0:01:10.12,0:01:10.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So he rides
-Dialogue: 0,0:01:10.78,0:01:11.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the roof
-Dialogue: 0,0:01:11.26,0:01:11.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Instead
-Dialogue: 0,0:01:11.88,0:01:12.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It opens in
-Dialogue: 0,0:01:12.50,0:01:13.51,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}2000
-Dialogue: 0,0:01:13.66,0:01:15.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}135 meters tall
-Dialogue: 0,0:01:15.76,0:01:16.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hanging over the
-Dialogue: 0,0:01:16.46,0:01:17.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thames
-Dialogue: 0,0:01:17.04,0:01:17.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
-Dialogue: 0,0:01:17.28,0:01:18.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
-Dialogue: 0,0:01:18.10,0:01:18.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
-Dialogue: 0,0:01:18.66,0:01:19.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the London
-Dialogue: 0,0:01:19.42,0:01:20.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eye in London
-Dialogue: 0,0:01:20.38,0:01:20.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
-Dialogue: 0,0:01:20.58,0:01:21.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
-Dialogue: 0,0:01:21.32,0:01:22.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building
+Dialogue: 0,0:00:21.72,0:00:22.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You tie the
+Dialogue: 0,0:00:22.18,0:00:22.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Frame back to
+Dialogue: 0,0:00:22.90,0:00:23.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A second foundation
+Dialogue: 0,0:00:23.66,0:00:25.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With backstay cables
+Dialogue: 0,0:00:25.20,0:00:26.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like guy ropes
+Dialogue: 0,0:00:26.32,0:00:26.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But a wheel
+Dialogue: 0,0:00:26.78,0:00:27.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}This big
+Dialogue: 0,0:00:27.34,0:00:28.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Made of solid
+Dialogue: 0,0:00:28.08,0:00:28.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steel girders
+Dialogue: 0,0:00:28.90,0:00:29.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Would be crazy
+Dialogue: 0,0:00:29.72,0:00:30.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Heavy
+Dialogue: 0,0:00:30.30,0:00:31.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:31.08,0:00:31.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You build it
+Dialogue: 0,0:00:31.48,0:00:32.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a bicycle
+Dialogue: 0,0:00:32.14,0:00:32.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wheel
+Dialogue: 0,0:00:32.54,0:00:33.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With 64 thin
+Dialogue: 0,0:00:33.96,0:00:34.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cables pulled tight
+Dialogue: 0,0:00:34.96,0:00:35.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From hub to
+Dialogue: 0,0:00:35.60,0:00:36.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rim
+Dialogue: 0,0:00:36.04,0:00:36.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:36.48,0:00:37.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:37.12,0:00:37.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Barges bring the
+Dialogue: 0,0:00:37.80,0:00:38.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pieces
+Dialogue: 0,0:00:38.48,0:00:39.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And you assemble
+Dialogue: 0,0:00:39.18,0:00:39.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The rim lying
+Dialogue: 0,0:00:39.98,0:00:41.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Flat on platforms
+Dialogue: 0,0:00:41.00,0:00:41.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the river
+Dialogue: 0,0:00:41.82,0:00:43.05,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1999
+Dialogue: 0,0:00:43.18,0:00:44.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant jacks pull
+Dialogue: 0,0:00:44.14,0:00:44.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It up two
+Dialogue: 0,0:00:44.54,0:00:45.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Degrees an hour
+Dialogue: 0,0:00:45.56,0:00:46.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pause at 65
+Dialogue: 0,0:00:46.66,0:00:47.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Degrees for a
+Dialogue: 0,0:00:47.42,0:00:47.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Week
+Dialogue: 0,0:00:47.90,0:00:48.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then stand it
+Dialogue: 0,0:00:48.60,0:00:49.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Upright
+Dialogue: 0,0:00:49.08,0:00:49.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:00:49.50,0:00:50.39,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:00:50.44,0:00:51.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}32 glass capsules
+Dialogue: 0,0:00:51.64,0:00:52.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Go on the
+Dialogue: 0,0:00:52.22,0:00:52.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Outside of the
+Dialogue: 0,0:00:52.88,0:00:53.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rim
+Dialogue: 0,0:00:53.14,0:00:54.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And motors keep
+Dialogue: 0,0:00:54.24,0:00:55.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each one level
+Dialogue: 0,0:00:55.28,0:00:55.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No spokes in
+Dialogue: 0,0:00:55.86,0:00:56.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The way
+Dialogue: 0,0:00:56.24,0:00:57.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So every capsule
+Dialogue: 0,0:00:57.42,0:00:58.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gets a clear
+Dialogue: 0,0:00:58.06,0:00:58.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}View of the
+Dialogue: 0,0:00:58.54,0:00:59.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}City
+Dialogue: 0,0:00:59.08,0:00:59.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It crawls at
+Dialogue: 0,0:00:59.54,0:01:00.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}26 centimeters a
+Dialogue: 0,0:01:00.64,0:01:01.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Second
+Dialogue: 0,0:01:01.08,0:01:01.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So people just
+Dialogue: 0,0:01:01.92,0:01:02.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Step aboard while
+Dialogue: 0,0:01:02.78,0:01:03.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It moves
+Dialogue: 0,0:01:03.70,0:01:04.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:01:04.12,0:01:05.69,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wants capsule 13
+Dialogue: 0,0:01:05.70,0:01:06.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But the numbers
+Dialogue: 0,0:01:06.26,0:01:07.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Skip 13
+Dialogue: 0,0:01:07.28,0:01:07.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So he rides
+Dialogue: 0,0:01:07.94,0:01:08.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the roof
+Dialogue: 0,0:01:08.44,0:01:09.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Instead
+Dialogue: 0,0:01:09.06,0:01:09.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It opens in
+Dialogue: 0,0:01:09.68,0:01:10.69,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}2000
+Dialogue: 0,0:01:10.84,0:01:12.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}135 meters tall
+Dialogue: 0,0:01:12.96,0:01:13.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hanging over the
+Dialogue: 0,0:01:13.66,0:01:14.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thames
+Dialogue: 0,0:01:14.22,0:01:14.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:14.46,0:01:15.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:15.30,0:01:15.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:15.84,0:01:16.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the London
+Dialogue: 0,0:01:16.60,0:01:17.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eye in London
+Dialogue: 0,0:01:17.58,0:01:17.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:17.76,0:01:18.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:18.50,0:01:19.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

@@ -63,7 +63,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const drift = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshBasicMaterial({ map: driftTex, transparent: true, opacity: 0.55, depthWrite: false }));
   drift.rotation.x = -Math.PI / 2; drift.position.y = 0.35; drift.renderOrder = 2; scene.add(drift);
   const flake = canvasTex(32, 32, (g) => { const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.6, 'rgba(255,255,255,0.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); });
-  const snow = snowfall(scene, 2600, 36, 0.32, flake);
+  const snow = snowfall(scene, 5200, 30, 0.34, flake);
 
   // route flags (bamboo poles with flapping flags)
   const flags = [];
@@ -350,35 +350,35 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1 huts drop
   dir.add({ t0: T0(1), from: { pos: [HX + 30, 9, HZ + 32], look: [HX, 2, HZ] }, to: { pos: [HX + 12, 4, HZ + 22], look: [HX, 2.5, HZ] }, drift: 0.4 });
   // S2-S3 snow buries the huts (camera rides the rising surface)
-  dir.follow(T0(2), (t, u) => { const h = hutSnow.visible ? hutSnow.scale.y : 0; const a = 0.9 - 1.2 * u; return { pos: [HX + Math.sin(a) * (17 - 5 * u), h + 2.2 + 2 * u, HZ + Math.cos(a) * (17 - 5 * u)], look: [HX, h + 1.6, HZ] }; });
+  dir.follow(T0(2), (t, u) => { const h = hutSnow.visible ? hutSnow.scale.y : 0; const a = 1.0 - 2.2 * u; return { pos: [HX + Math.sin(a) * (19 - 4 * u), h + 4.8 + 1.0 * u, HZ + Math.cos(a) * (19 - 4 * u)], look: [HX, h + 1.0, HZ] }; });
   // S4 stilts rise
   dir.add({ t0: T0(4), from: { pos: [BX + 34, 3, BZ + 36], look: [BX, 6, BZ] }, to: { pos: [BX + 20, 12, BZ + 24], look: [BX, 9, BZ] }, drift: 0.35 });
   // S5 snow climbs the stilts (low, among the legs)
   dir.follow(T0(5), (t, u) => { const h = stiltSnow.visible ? stiltSnow.scale.y : 0; return { pos: [BX + 16 - 22 * u, h + 1.8, BZ + 13 - 2 * u], look: [BX - 2 * u, h + 2.6, BZ] }; });
   // S6 the shelf cracks with the station on the seaward side
-  dir.add({ t0: T0(6), from: { pos: [BX + 40, 30, -10], look: [BX, 0, -60] }, to: { pos: [BX + 14, 20, -18], look: [BX, 2, -70] }, drift: 0.3 });
+  dir.add({ t0: T0(6), from: { pos: [BX + 34, 16, -18], look: [BX + 4, 0, -50] }, to: { pos: [BX - 6, 10, -26], look: [BX, 2, -66] }, drift: 0.5 });
   // S7 close on a hydraulic leg and ski
   dir.add({ t0: T0(7), from: { pos: [m0leg[0] + 4, 1.1, m0leg[2] + 4.5], look: [m0leg[0], 1.2, m0leg[2]] }, to: { pos: [m0leg[0] + 2.2, 2.2, m0leg[2] + 3.2], look: [m0leg[0], 2.4, m0leg[2]] }, push: 0.05, drift: 0.5 });
   // S8 the train pops in
   dir.add({ t0: T0(8), from: { pos: [xs[0] - 20, 7, Z0 + 26], look: [xs[0] + 8, 5, Z0] }, to: { pos: [xs[7] + 12, 11, Z0 + 34], look: [xs[7] - 14, 5, Z0] }, push: 0.05, drift: 0.1 });
   // S9 legs climb out of the drift
-  dir.follow(T0(9), (t, u) => { const M = xs[2]; return { pos: [M + 13 - 7 * u, 3.2 + 1.5 * u, Z0 + 13 - 2 * u], look: [M + 1.5, 3.2 + 1.2 * u, Z0 + 2] }; });
+  dir.follow(T0(9), (t, u) => { const M = xs[2], a = 0.9 - 1.1 * u, r = 13 - 4 * u; return { pos: [M + 2 + Math.sin(a) * r, 3.0 + 1.6 * u, Z0 + 2 + Math.cos(a) * r], look: [M + 1.5, 3.0 + 1.3 * u, Z0 + 2] }; });
   // S10-S11 ski close-up, then the dozer tows the end module away
   dir.follow(T0(10), (t, u) => {
     const mx = mods[7].g.position.x;
-    if (t < T0(11)) { const v = clamp01((t - T0(10)) / D(10)); return { pos: [m7leg[0] + 4.5 - 3 * v, 1.0 + 0.6 * v, m7leg[2] + 4 + 0.6 * v], look: [m7leg[0] + 0.2, 0.7, m7leg[2]] }; }
-    const v = clamp01((t - T0(11)) / D(11)); return { pos: [mx + 6 + 10 * v, 3.5 + 4 * v, Z0 + 13 + 5 * v], look: [mx + 9, 2.5, Z0] };
+    if (t < T0(11)) { const v = clamp01((t - T0(10)) / D(10)), a = 1.3 - 2.0 * v; return { pos: [m7leg[0] + Math.sin(a) * 4.6, 1.0 + 0.9 * v, m7leg[2] + Math.cos(a) * 4.6], look: [m7leg[0], 0.8, m7leg[2]] }; }
+    const v = clamp01((t - T0(11)) / D(11)); return { pos: [xs[7] + 24 - 6 * v, 2.6 + 2 * v, Z0 + 11], look: [mx + 7, 2.5, Z0] };
   });
   // S12 the chasm grows near the station
   dir.add({ t0: T0(12), from: { pos: [-70, 26, -12], look: [-10, 0, 50] }, to: { pos: [40, 30, -6], look: [10, 0, 52] }, drift: 0.2 });
   // S13 the 23 km tow (follow the convoy from above)
-  dir.follow(T0(13), (t, u) => { const lx = mods[3].g.position.x; return { pos: [lx - 32 + 20 * u, 42 - 10 * u, Z0 + 34], look: [lx + 6, 0, Z0] }; });
+  dir.follow(T0(13), (t, u) => { const cx0 = convoyX(3, 0) + 20 * u; return { pos: [cx0 - 10, 16 - 4 * u, Z0 + 26], look: [cx0 + 22, 1, Z0] }; });
   // S14-S15 along the train and into the red module
-  dir.follow(T0(14), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(xs[0] - 22, xs[4] - 3, k), lerp(5, 8.5, k), lerp(Z0 + 14, Z0 + 14.5, k)], look: [lerp(xs[0] + 20, xs[4] + 1, k), lerp(5, 7.5, k), Z0] }; });
+  dir.follow(T0(14), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(xs[0] - 40, xs[4] - 3, ease.out(u)), lerp(4, 8.5, k), lerp(Z0 + 14, Z0 + 14.5, k)], look: [lerp(xs[0] + 20, xs[4] + 1, k), lerp(5, 7.5, k), Z0] }; });
   // S16 polar night
   dir.add({ t0: T0(16), from: { pos: [xs[1], 2.2, Z0 + 30], look: [xs[4], 12, Z0 - 10] }, to: { pos: [xs[5] + 6, 3.5, Z0 + 24], look: [xs[4], 14, Z0 - 10] }, push: 0.05, drift: 0.2 });
   // S17 Gus and the penguins
-  dir.add({ t0: T0(17), from: { pos: [GL.x - 9, 3.2, GL.z + 8], look: [GL.x + 1, 1.2, GL.z - 1] }, to: { pos: [GL.x - 4.5, 1.9, GL.z + 4.5], look: [GL.x + 1, 1.3, GL.z - 1] }, push: 0, drift: 0.5 });
+  dir.add({ t0: T0(17), from: { pos: [GL.x - 9, 3.2, GL.z + 8], look: [GL.x + 1, 1.2, GL.z - 1] }, to: { pos: [GL.x - 4.5, 1.9, GL.z + 4.5], look: [GL.x + 1, 1.3, GL.z - 1] }, push: 0, drift: 1.1 });
   // S18 the station moves again
   dir.follow(T0(18), (t, u) => { const c = mods[4].g.position.x, a = 0.9 - 1.4 * u; return { pos: [c + Math.sin(a) * 60, 14 + 6 * u, Z0 + Math.cos(a) * 60], look: [c, 4, Z0] }; });
   // S19-S20 golden reveal, ending close on Gus on the red roof
@@ -405,11 +405,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     bubs.forEach(b => { if (b.visible) bandGuard(camera, b); });
     const night = isNight(t), indoor = between(t, T0(15) + 0.8, T0(16));
-    snow.visible = !indoor; snow.userData.update(t, camera.position, night ? 16 : 11, 2.5);
-    snow.material.size = camera.position.y > 25 ? 0.5 : 0.3;
+    snow.visible = !indoor; snow.userData.update(t, camera.position, night ? 19 : 15, 3.5);
+    snow.material.size = camera.position.y > 25 ? 0.5 : 0.36;
     drift.position.set(camera.position.x, 0.35, camera.position.z);
-    driftTex.offset.set(camera.position.x / 300 * 14 + t * 0.9, -camera.position.z / 300 * 14 + t * 0.12);
-    drift.material.opacity = night ? 0.3 : 0.55;
+    driftTex.offset.set(camera.position.x / 300 * 14 + t * 1.6, -camera.position.z / 300 * 14 + t * 0.2);
+    drift.material.opacity = night ? 0.35 : 0.75;
     return i;
   };
 

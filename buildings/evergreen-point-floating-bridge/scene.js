@@ -42,14 +42,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   setHole();
   const farMat = new THREE.MeshStandardMaterial({ color: 0x5ea6c6, roughness: 0.4, metalness: 0.05, clippingPlanes: holePlanes, clipIntersection: true });
   const farWater = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), farMat); farWater.rotation.x = -Math.PI / 2; farWater.position.y = -0.35; farWater.receiveShadow = true; scene.add(farWater);
-  const SEA = 700, SEG = 140, CELL = SEA / SEG;
+  const SEA = 440, SEG = 176, CELL = SEA / SEG;
   const seaGeo = new THREE.PlaneGeometry(SEA, SEA, SEG, SEG); seaGeo.rotateX(-Math.PI / 2);
   const seaMat = new THREE.MeshStandardMaterial({ color: 0x5ea6c6, roughness: 0.42, metalness: 0.05, flatShading: true, side: THREE.DoubleSide, clippingPlanes: holePlanes, clipIntersection: true });
   const sea = new THREE.Mesh(seaGeo, seaMat); sea.receiveShadow = true; scene.add(sea);
   const seaPos = seaGeo.attributes.position, seaLX = new Float32Array(seaPos.count), seaLZ = new Float32Array(seaPos.count);
   for (let i = 0; i < seaPos.count; i++) { seaLX[i] = seaPos.getX(i); seaLZ[i] = seaPos.getZ(i); }
   let waveA = 0.8, storm = 0;
-  const waveY = (x, z, t, A = waveA) => A * (0.55 * Math.sin(0.11 * x + 0.07 * z - 2.9 * t) + 0.4 * Math.sin(0.19 * x - 0.13 * z - 3.9 * t + 1.3) + 0.35 * Math.sin(0.07 * x + 0.23 * z - 4.6 * t + 0.4) + 0.3 * Math.sin(0.31 * x + 0.27 * z - 6.8 * t) * Math.sin(0.21 * z - 0.17 * x + 2.1 * t));
+  const waveY = (x, z, t, A = waveA) => A * (0.55 * Math.sin(0.11 * x + 0.07 * z - 2.9 * t) + 0.4 * Math.sin(0.19 * x - 0.13 * z - 3.9 * t + 1.3) + 0.35 * Math.sin(0.07 * x + 0.23 * z - 4.6 * t + 0.4) + 0.3 * Math.sin(0.31 * x + 0.27 * z - 6.8 * t) * Math.sin(0.21 * z - 0.17 * x + 2.1 * t) + 0.2 * Math.sin(0.55 * x + 0.37 * z - 7.5 * t) + 0.16 * Math.sin(-0.43 * x + 0.61 * z - 8.3 * t));
   function updateSea(t, cx, cz) {
     const ox = Math.round(cx / CELL) * CELL, oz = Math.round(cz / CELL) * CELL;
     sea.position.set(ox, 0, oz);
@@ -243,6 +243,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const windIM = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.08, 0.08), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 }), 80); scene.add(windIM); windIM.frustumCulled = false;
   const sprayIM = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.45, 0), kit.mat(0xf4fbff, { roughness: 0.6 }), 520); scene.add(sprayIM); sprayIM.frustumCulled = false;
   const gusSplash = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.4, 0), kit.mat(0xf4fbff, { roughness: 0.6 }), 70); scene.add(gusSplash); gusSplash.frustumCulled = false;
+  const NF = 1700, foamIM = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.06, 1), kit.mat(0xf7fbfd, { roughness: 0.55 }), NF); scene.add(foamIM); foamIM.frustumCulled = false; foamIM.receiveShadow = true;
+  const foam = []; { const r = rng(77); for (let j = 0; j < NF; j++) foam.push({ T: j < 1200 ? 130 : 420, bx: r() * 420, bz: r() * 420, sx: 0.4 + r() * 1.1, sz: 0.15 + r() * 0.45, ry: r() * 3.14, ph: r() * 6.28 }); }
   const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpE = new THREE.Euler(), tmpS = new THREE.Vector3(), tmpP = new THREE.Vector3();
   const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 
@@ -330,7 +332,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     barrier.visible = t < T0(15);
     sails.forEach((b, n) => {
       b.visible = t < T0(7) || (t >= T0(10) && t < T0(15)) || t >= T0(19);
-      const z = [26, 48, -40, 75][n], x = (n % 2 ? -1 : 1) * 7 * t + [-640, -600, -560, -690][n] + (t > T0(10) ? 400 : 0);
+      const z = [12, 44, 34, 75][n], x = (n % 2 ? -1 : 1) * 7 * t + [-640, -600, -650, -690][n] + (t > T0(10) ? 400 : 0);
       b.position.set(x, waveY(x, z, t) * 0.6, z); b.rotation.set(Math.sin(t * 2 + n) * 0.08, n % 2 ? Math.PI : 0, Math.sin(t * 1.6 + n) * 0.06);
     });
 
@@ -437,7 +439,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (inOld) {
       const s = prog(t, T0(17) + 0.7, D(17) - 0.6, ease.in);
       oldP.forEach((g, k) => {
-        if (k === 1) { g.position.y = -s * 16 + waveY(OX, 0, t) * 0.05; g.rotation.set(s * 0.18, 0, s * 0.12); }
+        if (k === 1) { g.position.y = -s * 8 + waveY(OX, 0, t) * 0.05; g.rotation.set(s * 0.12, 0, s * 0.24); }
         else { g.position.y = -s * 2.2 + waveY(OX + g.position.x, 0, t) * 0.05; g.rotation.z = (k ? -1 : 1) * s * 0.035 * -1; }
       });
       oldTug.position.set(30 + (t - T0(17)) * 6, waveY(OX, 30, t) * 0.4 - 0.3, 34); oldTug.rotation.y = 0.25;
@@ -445,7 +447,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const ph = ((t - T0(17)) * 0.9 + j * 0.137) % 1, on_ = s > 0.05;
         if (!on_) { bubIM.setMatrixAt(j, ZERO); continue; }
         const bx = -40 + ((j * 37) % 80), bz = ((j * 13) % 2 ? 1 : -1) * (6 + (j % 5));
-        tmpS.setScalar(0.4 + ph * 1.6); tmpP.set(bx, -2 + ph * 3.2, bz); tmpM.compose(tmpP, tmpQ.identity(), tmpS); bubIM.setMatrixAt(j, tmpM);
+        tmpS.setScalar(0.3 + ph * 0.8); tmpP.set(bx, -2 + ph * 3.2, bz); tmpM.compose(tmpP, tmpQ.identity(), tmpS); bubIM.setMatrixAt(j, tmpM);
       }
       bubIM.instanceMatrix.needsUpdate = true;
     }
@@ -465,7 +467,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.rotation.set(hit ? Math.sin(t * 40) * 0.25 * (1 - prog(t, T0(16) + 2.6, 1.2)) : 0, -Math.PI / 2 + 0.5, 0);
       gus.userData.flap(t, k < 0.98 || (hit && t < T0(16) + 3.2));
     } else if (t >= T0(21) - 0.1) {
-      gOn = true; const x = 300 - (t - T0(21)) * 22; gus.position.set(x, DECK + 9 + Math.sin(t * 3) * 0.5, 4); gus.rotation.set(0, Math.PI, 0); gus.userData.flap(t, true);
+      gOn = true; const x = 40 - (t - T0(21)) * 28; gus.position.set(x, DECK + 5 + Math.sin(t * 3) * 0.4, 4); gus.rotation.set(0, Math.PI, 0); gus.userData.flap(t, true);
     }
     gus.visible = gOn;
   });
@@ -475,46 +477,46 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cq = (a, b, u) => a.map((v, k) => lerp(v, b[k], u));
   dir
     // S0 hook: skim low over the chop toward the road that dead-ends at the lake
-    .follow(0, (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-580, -730, k), 2.2 + 1.2 * k, lerp(28, 18, k)], look: [lerp(-720, -790, k), 0.5, lerp(-2, 2, k)] }; })
+    .follow(0, (t, u) => { const k = ease.cruise(u), x = lerp(-560, -738, k); return { pos: [x, 2.0 + 1.5 * k, lerp(26, 16, k)], look: [x - lerp(80, 62, k), lerp(-2.5, 1, k), 0] }; })
     // S1 piers rise, deck slides across
-    .follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-420, -330, k), 5, lerp(46, 40, k)], look: [lerp(-300, -200, k), 8, 0] }; })
+    .follow(T0(1), (t, u) => { const k = ease.cruise(u), x = lerp(-470, -250, k); return { pos: [x, lerp(4, 7, k), 24], look: [x + 70, 6, 0] }; })
     // S2-S3 close on a pier at the waterline, then pull back into the x-ray
     .follow(T0(2), (t, u) => {
       const tt = t - T0(2), k = ease.cruise(clamp(tt / (T1(3) - T0(2)))), xp = -50;
       if (t < T0(3)) return { pos: [xp + 10 - 3 * k, 1.6, 15], look: [xp, 2, 0] };
       const v = ease.inOut(clamp((t - T0(3)) / D(3)));
-      return { pos: cq([xp + 9, 1.8, 18], [xp + 55, -12, 150], v), look: cq([xp, 0, 0], [xp + 5, -52, 0], v) };
+      return { pos: cq([xp + 9, 1.8, 18], [xp + 95, -14, 140], v), look: cq([xp, 0, 0], [xp + 40, -52, 0], v) };
     })
     // S4 suspension towers rise
-    .follow(T0(4), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-480, -440, k), lerp(3, 9, k), lerp(70, 88, k)], look: [lerp(-120, 0, k), lerp(70, 95, k), 0] }; })
+    .follow(T0(4), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-235, -200, k), lerp(2.5, 6, k), lerp(62, 80, k)], look: [lerp(-300, -260, k), lerp(35, 85, k), lerp(0, -5, k)] }; })
     // S5-S6 dive to the water, a pontoon bobs up
     .follow(T0(5), (t, u) => { const k = ease.out(u); return { pos: cq([-70, 22, 120], [15, 2.4, 21], k), look: cq([260, 50, 0], [-4, 1, 0], k) }; })
     // S7 dry dock floods
-    .follow(T0(7), (t, u) => { const k = ease.cruise(u); return { pos: cq([BX0 + 2, 9, BZ + 1], [BX0 + 45, 5, BZ - 1], k), look: cq([BX1 - 20, -7, BZ], [BX1 + 30, 0, BZ + 4], k) }; })
+    .follow(T0(7), (t, u) => { const k = ease.cruise(u), x = lerp(BX0 + 2, BX1 - 22, k); return { pos: [x, lerp(4.6, 4, k), BZ], look: [x + 40, lerp(-4, 0.5, k), BZ + 2 * k] }; })
     // S8 pontoon at sea, low along its side
-    .follow(T0(8), (t, u) => { const k = ease.cruise(u), x = 150 + (t - T0(8)) * 4; return { pos: [x + lerp(-75, 45, k), 1.6, BZ + 17 + 30], look: [x + lerp(-10, 20, k), 3, BZ + 17] }; })
+    .follow(T0(8), (t, u) => { const k = ease.cruise(u), x = 150 + (t - T0(8)) * 4; return { pos: [x + lerp(-70, 50, k), 1.8, BZ + 17 + 19], look: [x + lerp(-20, 35, k), 2.5, BZ + 17] }; })
     // S9 through the locks
     .follow(T0(9), (t, u) => { const k = ease.cruise(u); const xf = lerp(-150, -30, clamp((t - T0(9)) / (D(9) + 0.2))) + PL / 2; return { pos: [xf + lerp(16, 6, k), lerp(7.5, 6.5, k), LZ + GAP + 3], look: [xf - 45, 1.2, LZ + GAP - 2] }; })
     // S10 pontoons join end to end
-    .follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-640, -470, k), lerp(3, 5, k), lerp(42, 52, k)], look: [lerp(-500, -260, k), 1, 0] }; })
+    .follow(T0(10), (t, u) => { const k = ease.cruise(u), x = lerp(-660, -380, k); return { pos: [x, lerp(3, 5, k), 34], look: [x + 90, 1, 0] }; })
     // S11 drift in the wind
-    .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-190, -110, k), lerp(4, 6, k), -66], look: [lerp(-60, 10, k), 0, 22] }; })
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u), x = lerp(-150, -40, k); return { pos: [x, lerp(3.5, 5, k), -48], look: [x + 90, 0, 10] }; })
     // S12-S13 x-ray: anchors and cables
-    .follow(T0(12), (t, u) => { const k = ease.inOut(clamp((t - T0(12)) / (T1(13) - T0(12)))); return { pos: cq([-22, -4, 54], [55, -2, 175], k), look: cq([-8, -6, 8], [5, -36, 0], k) }; })
+    .follow(T0(12), (t, u) => { const k = ease.inOut(clamp((t - T0(12)) / (T1(13) - T0(12)))); return { pos: [lerp(-22, 140, k), lerp(-4, -16, k), lerp(54, 150, k)], look: [lerp(-8, 60, k), lerp(-6, -38, k), 0] }; })
     // S14-S15 low between the pontoons and the waves; road lifts; sailboat under the high-rise
-    .follow(T0(14), (t, u) => { const k = ease.cruise(u), x = lerp(300, 560, k); return { pos: [x, lerp(2, 5, k), 40], look: [x + 80 + 40 * k, lerp(6, 14, k), lerp(0, 5, k)] }; })
+    .follow(T0(14), (t, u) => { const k = ease.cruise(u), x = lerp(180, 560, k); return { pos: [x, lerp(2.5, 5, k), lerp(36, 40, k)], look: [x + 80 + 40 * k, lerp(5, 14, k), lerp(0, 5, k)] }; })
     // S16 Gus under the road edge
     .follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [GX + lerp(7, 3.5, k), lerp(4.2, 3.7, k), GZ + lerp(7, 5.5, k)], look: [GX - 0.5, TOPF + 0.9, GZ + 0.5] }; })
     // S17 old bridge sinks (1990)
-    .follow(T0(17), (t, u) => { const k = ease.cruise(u); return { pos: [OX + lerp(-55, -18, k), lerp(5, 4.5, k), lerp(26, 22, k)], look: [OX + lerp(-5, 8, k), -1.5, 0] }; })
+    .follow(T0(17), (t, u) => { const k = ease.cruise(u); return { pos: [OX + lerp(-70, 5, k), lerp(11, 8, k), lerp(30, 26, k)], look: [OX + lerp(-15, 20, k), -1.5, 0] }; })
     // S18 cutaway: watertight cells
-    .add({ t0: T0(18), orbit: { center: [CX, 0, 0], radius: 30, radius2: 18, height: 30, height2: 20, a0: 0.9, a1: -0.3, lookY: -3 }, push: 0, drift: 0 })
+    .add({ t0: T0(18), orbit: { center: [CX, 0, 0], radius: 30, radius2: 18, height: 30, height2: 20, a0: 1.3, a1: -1.0, lookY: -3 }, push: 0, drift: 0 })
     // S19 fly along the finished bridge
     .follow(T0(19), (t, u) => { const k = ease.cruise(u), x = lerp(-520, -170, k); return { pos: [x, lerp(13, 11, k), 26], look: [x + 70, 7, -2] }; })
     // S20-S21 golden-hour reveal, then follow Gus over the road
     .follow(T0(20), (t, u) => {
-      if (t < T0(21)) { const k = ease.cruise(clamp((t - T0(20)) / D(20))); return { pos: cq([420, 3, 70], [470, 46, 190], k), look: cq([200, 8, 0], [-60, 10, 0], k) }; }
-      const x = 300 - (t - T0(21)) * 22; return { pos: [x + 16, DECK + 13, 18], look: [x - 6, DECK + 8, 2] };
+      if (t < T0(21)) { const k = ease.cruise(clamp((t - T0(20)) / D(20))); return { pos: [lerp(220, 40, k), lerp(11, 24, k), lerp(28, 70, k)], look: [lerp(100, -150, k), lerp(7, 10, k), 0] }; }
+      const x = 40 - (t - T0(21)) * 28; return { pos: [x + 9, DECK + 7.5, 9], look: [x - 8, DECK + 4, 2] };
     })
     .add({ t0: timing.duration + 0.05, from: { pos: [0, 50, 0], look: [0, 0, 0] }, to: { pos: [0, 50, 0], look: [0, 0, 0] } });
 
@@ -533,6 +535,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     updateSea(t, (cam.position.x + fx) / 2, (cam.position.z + fz) / 2);
     const lx = cam.position.x + fwd.x * 50, lz = cam.position.z + fwd.z * 50;
     sun.target.position.set(lx, 0, lz); sun.position.set(lx + 120 + 120 * golden, 200 - 140 * golden, lz + 140);
+    // foam flecks on the chop, world-fixed around a point ahead of the camera
+    { const ax = cam.position.x + fwd.x * 45, az = cam.position.z + fwd.z * 45, h0 = holePlanes[0].constant, h1 = -holePlanes[1].constant, h2 = holePlanes[2].constant, h3 = -holePlanes[3].constant;
+      const mainLake = Math.abs(cam.position.x) < 1600 && Math.abs(cam.position.z) < 1600, inSet = basin.visible || locks.visible;
+      const fk = 1 + storm * 0.6;
+      for (let j = 0; j < NF; j++) {
+        const f = foam[j], T = f.T, x = ax - T / 2 + (((f.bx - (ax - T / 2)) % T) + T) % T, z = az - T / 2 + (((f.bz - (az - T / 2)) % T) + T) % T;
+        const hidden = (x > h0 && x < h1 && z > h2 && z < h3) || (mainLake && (x < XW + 4 || x > XE - 4)) || (inSet && j % 2) || (mainLake && t >= T0(10) && Math.abs(z) < SZ + SPW / 2 + 1 && Math.abs(x) < -X0 + 2);
+        if (hidden) { foamIM.setMatrixAt(j, ZERO); continue; }
+        const y = waveY(x, z, t) + 0.06, pul = 0.75 + 0.25 * Math.sin(t * 2 + f.ph);
+        tmpQ.setFromEuler(tmpE.set(0, f.ry + t * 0.1, 0)); tmpP.set(x, y, z); tmpS.set(f.sx * pul * fk, 1, f.sz * pul * fk); tmpM.compose(tmpP, tmpQ, tmpS); foamIM.setMatrixAt(j, tmpM);
+      }
+      foamIM.instanceMatrix.needsUpdate = true; }
     // wind streaks (S11)
     const wOn = t >= T0(11) && t < T0(12);
     for (let j = 0; j < 80; j++) {

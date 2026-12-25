@@ -66,7 +66,7 @@ export function bandGuard(cam, s, lo = -0.22, hi = 0.22) {
 export function snowTexture(rng, repeat) {
   return canvasTex(512, 512, (g, w, h) => {
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); const r = rng(17);
-    for (let n = 0; n < 420; n++) { g.fillStyle = r() < 0.6 ? 'rgba(110,140,175,0.22)' : 'rgba(80,105,140,0.3)'; const s = 2 + r() * 10; g.beginPath(); g.ellipse(r() * w, r() * h, s * 2.2, s * 0.4, 0.15 + (r() - 0.5) * 0.3, 0, 7); g.fill(); }
+    for (let n = 0; n < 420; n++) { g.fillStyle = r() < 0.6 ? 'rgba(100,130,170,0.32)' : 'rgba(70,95,135,0.42)'; const s = 2 + r() * 10; g.beginPath(); g.ellipse(r() * w, r() * h, s * 2.2, s * 0.4, 0.15 + (r() - 0.5) * 0.3, 0, 7); g.fill(); }
     for (let n = 0; n < 160; n++) { g.strokeStyle = r() < 0.5 ? 'rgba(95,125,165,0.35)' : 'rgba(255,255,255,0.9)'; g.lineWidth = 1 + r() * 2.5; const x = r() * w, y = r() * h, l = 30 + r() * 90; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y + (r() - 0.5) * 12, x + l, y + (r() - 0.5) * 8); g.stroke(); }
   }, repeat);
 }
