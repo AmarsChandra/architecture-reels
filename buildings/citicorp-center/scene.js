@@ -302,6 +302,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   };
 
   // ---------------- titles + labels ----------------
+  if (!camera.parent) scene.add(camera);
   const lblCorner = L(scene, 'THEIR CORNER', [CX, 40, CZ], 7);
   const lbl9 = L(scene, '9 STORIES', [-W2 - 6, STILT + 12, W2 + 6], 13);
   const lbl72 = L(scene, '72 FT', [-14, STILT - 10, -W2 - 1.5], 8);
@@ -311,11 +312,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl400 = L(body, '400 t', [0, SH + 7.5, 0], 3.2);
   const lbl160 = L(body, '+160%', [0, 0, 0], 2.2, { color: '#ffd2c4', stroke: '#c2341c' });
   const lblBolted = L(body, 'BOLTED', [0, 0, 0], 1.5);
-  const lbl16 = L(scene, '1 IN 16 YEARS', [0, SH + STILT + 45, 0], 24, { color: '#ffd2c4', stroke: '#c2341c' });
+  const lbl16 = L(scene, '1 IN 16 YEARS', [0, SH + STILT + 12, 0], 20, { color: '#ffd2c4', stroke: '#c2341c' });
   const lblPower = L(body, 'POWER OFF', [0, SH + 9, 0], 4.5, { color: '#ffd2c4', stroke: '#c2341c' });
-  const lblNight = L(scene, 'NIGHT SHIFT', [W2 + 20, 175, 0], 10);
-  const title = L(scene, 'CITICORP CENTER', [0, 292, 0], 26);
-  const sub = L(scene, 'New York · 1977', [0, 252, 0], 12);
+  const lblNight = L(scene, 'NIGHT SHIFT', [0, 0, 0], 4);
+  const title = L(camera, 'CITICORP CENTER', [0, 3.0, -10], 1.1);
+  const sub = L(camera, 'New York · 1977', [0, 1.6, -10], 0.55);
 
   // ---------------- sky / night ----------------
   let savedBg = null, savedFog = null, myBg = null;
@@ -446,6 +447,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       sparks.instanceMatrix.needsUpdate = true;
     }
     glows.forEach((g, i) => { const c = cradles[i].j; g.visible = sparks.visible; g.position.set(W2 + OFF + 1.6, c.mid.y - 1.2, c.mid.z); g.scale.setScalar(0.8 + 0.5 * Math.abs(Math.sin(t * 31 + i))); });
+    { const c = cradles[2].j; lblNight.position.set(W2 + OFF + 4, c.mid.y + STILT + 7, c.mid.z); }
     showPop(lblNight, t, T0(16) + 1.0, T1(16) - 1.5);
 
     // sway + damper
@@ -469,7 +471,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     techs.forEach((p, i) => { p.position.x = (i ? 5 : -6) + Math.sin(t * 0.9 + i) * 2; });
     showPop(lbl400, t, at(/^400/, T0(12), T0(12) + 1.4) - 0.1, T0(13));
     showPop(lblPower, t, T0(15) + 1.1, T0(15) + 3.0);
-    showPop(lbl16, t, at(/^16/, T0(15), T0(15) + 4) - 0.1, T0(16));
+    showPop(lbl16, t, at(/^16/, T0(15), T0(15) + 4) - 0.9, T0(16));
     showPop(whoa, t, T0(10) + 1.2, T0(11));
 
     // wind streaks: perpendicular (S10), swinging to diagonal (S13), stormy (S15)
@@ -594,8 +596,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S19-S20 golden reveal, then sweep in to Gus on the crown
     .follow(T0(19), (t, u) => {
       const k1 = ease.inOut(clamp((t - T0(19)) / (T0(20) - T0(19)))), k2 = ease.inOut(clamp((t - T0(20)) / (T1(20) + 0.8 - T0(20))));
-      const a = lerp(-2.15, -1.5, k1) + k2 * 0.9, r = lerp(lerp(350, 290, k1), 24, k2), h = lerp(lerp(40, 85, k1), top + 3, k2);
-      const ly = lerp(lerp(150, 165, k1), top - 12, k2);
+      const a = lerp(-2.3, -1.35, k1) + k2 * 0.9, r = lerp(lerp(235, 175, k1), 24, k2), h = lerp(lerp(25, 120, k1), top + 3, k2);
+      const ly = lerp(lerp(125, 185, k1), top - 12, k2);
       return { pos: [Math.sin(a) * r, h, Math.cos(a) * r], look: [0, ly, 0] };
     });
   // drop filler towers that would block a shot: sample the camera every 0.05 s and cast a ray toward the subject

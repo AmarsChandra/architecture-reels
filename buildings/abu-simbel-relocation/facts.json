@@ -1,0 +1,80 @@
+{
+ "building": "Abu Simbel temples relocation",
+ "city": "Abu Simbel, Egypt",
+ "architect": "International salvage campaign; cutting-and-re-erection scheme by Swedish consultants VBB, built by a contractor joint venture",
+ "year": 1968,
+ "facts": [
+  {
+   "claim": "Work began on 1 April 1964 and was concluded on 22 September 1968 (about four years)",
+   "value": 4,
+   "derived": true,
+   "source": "https://www.dawn.com/news/1434232"
+  },
+  {
+   "claim": "Two temples (the Great Temple and the smaller temple) were cut directly into the sandstone cliff above the Nile, rock-cut rather than built",
+   "source": "https://www.nationalgeographic.com/history/world-history-magazine/article/egyptian-temples-excavation-abu-simbel"
+  },
+  {
+   "claim": "Carved for the pharaoh Ramesses II in the 13th century BC, i.e. more than 3,000 years ago",
+   "value": 3000,
+   "derived": true,
+   "source": "https://www.worldhistory.org/Abu_Simbel/"
+  },
+  {
+   "claim": "The rising lake behind the new High Dam would have submerged the temples; the sandstone was expected to deteriorate if submerged",
+   "source": "https://www.icomos.org/public/monumentum/vol17/vol17_2.pdf"
+  },
+  {
+   "claim": "Rejected idea 1: a French proposal to build a protective dam around the temples, estimated around $80 million and needing permanent pumping against seepage",
+   "source": "https://content.time.com/time/subscriber/article/0,33009,828111,00.html"
+  },
+  {
+   "claim": "Rejected idea 2: an Italian proposal to cut each temple free of the rock in one piece and raise it to the cliff top on hydraulic jacks; critics believed attempts to raise it would destroy it, and it was very costly",
+   "source": "https://content.time.com/time/subscriber/article/0,33009,828111-1,00.html"
+  },
+  {
+   "claim": "Chosen scheme (VBB): dismantle the temples behind a temporary cofferdam and re-erect them at a higher level; the much cheaper cutting method",
+   "source": "https://daily.jstor.org/an-epic-face-lift-moving-abu-simbel-out-of-the-nile"
+  },
+  {
+   "claim": "The temples were cut into 1,035 blocks (other counts: 807 + 235 = 1,042), each weighing between 20 and 30 tonnes; spoken as 'more than a thousand' = 1,000",
+   "value": 1000,
+   "derived": true,
+   "source": "https://www.dawn.com/news/1434232"
+  },
+  {
+   "claim": "Blocks weighed 20 to 30 tons (up to 30, averaging 20)",
+   "value": [20, 30],
+   "source": "https://www.nationalgeographic.com/history/world-history-magazine/article/egyptian-temples-excavation-abu-simbel"
+  },
+  {
+   "claim": "Walls, roofs and facade were cut with hand saws (and steel wires) because power saws wasted too much of the porous sandstone and cut wider than about 8 mm, which would have shown after reassembly",
+   "value": 8,
+   "source": "https://www.pressreader.com/sri-lanka/sunday-times-sri-lanka/20230205/283253102059129"
+  },
+  {
+   "claim": "The sandstone was extremely friable and was reinforced with synthetic resin injections; neither explosives nor electric saws could be used for most of the segmenting",
+   "source": "https://www.icomos.org/public/monumentum/vol17/vol17_2.pdf"
+  },
+  {
+   "claim": "The complex was reassembled about 65 m higher and about 200 m further inland (UNESCO French page: 64 m and 180 m)",
+   "value": [65, 200],
+   "source": "https://whc.unesco.org/en/story-abu-simbel"
+  },
+  {
+   "claim": "The temples stand inside an artificial mountain of rubble and rock, supported by two vast hollow domes of reinforced concrete",
+   "value": 2,
+   "source": "https://www.nationalgeographic.com/history/world-history-magazine/article/egyptian-temples-excavation-abu-simbel"
+  },
+  {
+   "claim": "The seated colossi on the Great Temple facade are about 20 m tall; the facade about 30 m high",
+   "value": [20, 30],
+   "source": "https://www.worldhistory.org/Abu_Simbel/"
+  },
+  {
+   "claim": "Twice a year sunlight travels down the axis to the back wall of the sanctuary; after the relocation the dates are about one day later (21 Feb/21 Oct -> 22 Feb/22 Oct)",
+   "value": 1,
+   "source": "https://english.ahram.org.eg/News/580544.aspx"
+  }
+ ]
+}

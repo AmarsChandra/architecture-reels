@@ -1,0 +1,97 @@
+{
+ "slug": "seikan-tunnel",
+ "title": "How the Seikan Tunnel was designed",
+ "sentences": [
+  {
+   "text": "You need to run trains under the stormy Tsugaru Strait, from Japan's main island to Hokkaido.",
+   "say": "You need to run trains under the stormy Tsoo-gah-roo Strait, from Japan's main island to Hoh-kai-doh.",
+   "visual": "low fast fly-over of rough waves, spray and a rocking ferry, train racing to the shore"
+  },
+  {
+   "text": "Ferries cross, but storms keep stopping them, and a ferry disaster in nineteen fifty four settles it.",
+   "visual": "ferries pitch in the storm, rain streaks, harbour lights flash, 1954 label"
+  },
+  {
+   "text": "So you start simple, with a shallow tube just under the seabed.",
+   "visual": "cutaway: a shallow tube grows just under the seabed from shore to shore"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the tube, cracks glow in the dark volcanic rock"
+  },
+  {
+   "text": "This rock is volcanic, fractured and sliced by faults, so the sea pours through every crack.",
+   "visual": "fault lines split the rock, water jets spray into the tube, it fills blue, LEAKS label"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "the shallow tube drops away, the camera dives down through the rock"
+  },
+  {
+   "text": "You go deep, about one hundred metres under the seabed, two hundred and forty below the waves.",
+   "visual": "tube sinks deep, dimension bars 100 m and 240 m grow"
+  },
+  {
+   "text": "Trouble is, you can't see what's hiding in the rock ahead.",
+   "visual": "inside the work face, headlamps sweep, dark rock ahead with a question mark"
+  },
+  {
+   "text": "So you dig a narrow pilot tunnel first, with long drills probing ahead.",
+   "visual": "small pilot tunnel races ahead below the main line, drill rods shoot forward, sparks"
+  },
+  {
+   "text": "But the drills keep hitting cracks full of seawater.",
+   "visual": "drill tips hit glowing cracks, water squirts back"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "grout pumps rumble, hoses run to the face"
+  },
+  {
+   "text": "You pump cement into the cracks, sealing the rock before the big dig.",
+   "visual": "grey grout spreads through the cracks in a ring around the tunnel, then the main tunnel advances, GROUT label"
+  },
+  {
+   "text": "Even so, the sea bursts in, and one flood takes about two months to tame.",
+   "visual": "water bursts through the face, debris and spray, pumps and workers fight it, flashing lights"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "both shores, machines and crews at the two portals"
+  },
+  {
+   "text": "Crews dig from both shores from nineteen seventy one, breaking through in nineteen eighty five.",
+   "visual": "two tunnel faces advance toward each other under the sea, year counter, breakthrough flash"
+  },
+  {
+   "text": "Trains roll in nineteen eighty eight, through fifty four kilometres of tunnel, twenty three under the sea.",
+   "visual": "train runs the full length, 54 km and 23 km brackets"
+  },
+  {
+   "text": "The Channel Tunnel runs longer under the sea, nearly thirty eight kilometres, but Seikan is longer overall.",
+   "say": "The Channel Tunnel runs longer under the sea, nearly thirty eight kilometres, but Say-kahn is longer overall.",
+   "visual": "two bars compare: undersea part longer for the Channel, total longer for this tunnel"
+  },
+  {
+   "text": "Inside, you hide two stations under the sea, now emergency exits.",
+   "visual": "two lit undersea stations with platforms and exit shafts, green exit signs blink"
+  },
+  {
+   "text": "Gus waits on the platform with a ticket, but no train has stopped there in years.",
+   "visual": "Gus on the empty platform holding a ticket, trains blast past without stopping, bubble"
+  },
+  {
+   "text": "For the grand finale, dual-gauge track arrives in twenty sixteen, letting bullet trains share with freight.",
+   "visual": "three rails, a bullet train and a freight train pass on the shared track"
+  },
+  {
+   "text": "And that, my friend, is how you design the Seikan Tunnel in Japan.",
+   "say": "And that, my friend, is how you design the Say-kahn Tunnel in Japan.",
+   "visual": "golden-hour cutaway of the whole strait, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus perched on the portal as a bullet train dives in"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "building": "Seikan Tunnel",
+ "city": "Tsugaru Strait, between Honshu (Aomori) and Hokkaido, Japan",
+ "architect": "Japan Railway Construction Public Corporation (Japanese National Railways)",
+ "year": 1988,
+ "facts": [
+  {
+   "claim": "Ferries across the Tsugaru Strait were often disrupted by weather; in September 1954 a typhoon sank the Toya Maru and other ferries in the strait, which pushed the tunnel project forward",
+   "value": 1954,
+   "source": "https://en.wikipedia.org/wiki/Seikan_Tunnel"
+  },
+  {
+   "claim": "Total length 53.85 km (53.850 km)",
+   "value": 53.85,
+   "source": "https://www.jstage.jst.go.jp/article/jjseg1960/24/3/24_3_113/_article/-char/en"
+  },
+  {
+   "claim": "Spoken as 'fifty four kilometres': 53.85 km rounded",
+   "value": 54,
+   "derived": true,
+   "source": "derived from 53.85 km"
+  },
+  {
+   "claim": "Undersea section 23.3 km beneath the Tsugaru Strait (Honshu land section 13.55 km, Hokkaido land section 17.0 km)",
+   "value": 23.3,
+   "source": "https://www.jstage.jst.go.jp/article/jjseg1960/24/3/24_3_113/_article/-char/en"
+  },
+  {
+   "claim": "Spoken as 'twenty three under the sea': 23.3 km rounded",
+   "value": 23,
+   "derived": true,
+   "source": "derived from 23.3 km"
+  },
+  {
+   "claim": "Track lies about 100 m below the seabed (one source, railway-technology.com, says 140 m)",
+   "value": 100,
+   "source": "https://en.wikipedia.org/wiki/Seikan_Tunnel"
+  },
+  {
+   "claim": "Deepest point about 240 m below sea level; grout materials were developed for water pressure at 240 m depth",
+   "value": 240,
+   "source": "https://www.jstage.jst.go.jp/article/jscejte/67/2/67_2_95/_article/-char/en"
+  },
+  {
+   "claim": "Geology: andesite, tuff and intrusive volcanic rocks on the Honshu side, tuff on the Hokkaido side, mudstone under the strait; the profile includes faults, basalt, welded tuff and tuff-breccia ('Green Tuff' zone hardest for grouting and excavation)",
+   "source": "https://www.jstage.jst.go.jp/article/jjseg1960/24/3/24_3_113/_article/-char/en"
+  },
+  {
+   "claim": "A pilot tunnel and pilot borings were used to investigate the rock and water ahead; advance borings of 500-1000 m and feeler holes 70-100 m ahead of the face; pilot tunnel broke through 27 January 1983",
+   "source": "https://trid.trb.org/view/85741"
+  },
+  {
+   "claim": "Flooding countermeasures: chemical/cement grouting of the surrounding rock (cement and sodium silicate grouts), plus shotcrete",
+   "source": "https://www.jstage.jst.go.jp/article/jscejte/67/2/67_2_95/_article/-char/en"
+  },
+  {
+   "claim": "Water inrushes hit during construction; in 1976 soft rock was struck and water entered at about 80 tonnes per minute, taking about two months to control",
+   "value": 2,
+   "source": "https://www.tofugu.com/japan/seikan-tunnel/"
+  },
+  {
+   "claim": "Main tunnel construction began 28 September 1971",
+   "value": 1971,
+   "source": "https://en.wikipedia.org/wiki/Seikan_Tunnel"
+  },
+  {
+   "claim": "Main tunnel broke through in March 1985",
+   "value": 1985,
+   "source": "https://en.wikipedia.org/wiki/Seikan_Tunnel"
+  },
+  {
+   "claim": "Opened to traffic on 13 March 1988",
+   "value": 1988,
+   "source": "https://en.wikipedia.org/wiki/Seikan_Tunnel"
+  },
+  {
+   "claim": "Two undersea stations, Tappi-Kaitei and Yoshioka-Kaitei, closed to passengers (Tappi-Kaitei 2013/2014; Yoshioka-Kaitei 2006/2014 by source) and kept as emergency escape points",
+   "value": 2,
+   "source": "https://en.wikipedia.org/wiki/Tappi-Kaitei_Station"
+  },
+  {
+   "claim": "Channel Tunnel: 50.45 km long, of which about 37.9 km is undersea, the longest undersea section of any tunnel; Seikan is longer overall (53.85 km)",
+   "value": 37.9,
+   "source": "https://en.wikipedia.org/wiki/List_of_longest_tunnels"
+  },
+  {
+   "claim": "Spoken as 'nearly thirty eight kilometres': 37.9 km rounded",
+   "value": 38,
+   "derived": true,
+   "source": "derived from 37.9 km"
+  },
+  {
+   "claim": "Hokkaido Shinkansen began running through the tunnel on 26 March 2016 on dual-gauge track (1,435 mm for Shinkansen, 1,067 mm for freight), shared with about 50 freight trains a day",
+   "value": 2016,
+   "source": "https://www.japantimes.co.jp/news/2018/03/14/national/30-years-worlds-longest-undersea-tunnel-faces-challenges-japan-balances-bullet-trains-freight/"
+  }
+ ]
+}

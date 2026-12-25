@@ -1,0 +1,28 @@
+{
+ "building": "Tokyo Bay Aqua-Line (Trans-Tokyo Bay Highway)",
+ "city": "Tokyo Bay, Japan (Kawasaki to Kisarazu)",
+ "architect": "Japan Highway Public Corporation / Trans-Tokyo Bay Highway Corporation",
+ "year": 1997,
+ "facts": [
+  {"claim": "Total length 15.1 km, including a 4.4 km bridge, a 9.5 km shield tunnel and two artificial islands", "value": 15.1, "source": "https://web-japan.org/atlas/architecture/arc06.html"},
+  {"claim": "Total length spoken as about 15 km (rounded from 15.1 km)", "value": 15, "derived": true, "source": "derived from 15.1 km, https://web-japan.org/atlas/architecture/arc06.html"},
+  {"claim": "Bridge section 4.4 km long, on the Kisarazu (east, Chiba) side, ending at the Umihotaru island", "value": 4.4, "source": "https://web-japan.org/atlas/architecture/arc06.html"},
+  {"claim": "Shield tunnel 9.5 km long (twin tubes); other sources give 9.6 km", "value": 9.5, "source": "https://www.jstage.jst.go.jp/article/jgssp/3/2/3_v03.j01/_article"},
+  {"claim": "Tunnel length 9.6 km in some sources", "value": 9.6, "source": "https://structurae.net/en/structures/tokyo-bay-aqualine-tunnel"},
+  {"claim": "Spoken as 'nine and a half' kilometres (9.5 km); Whisper may transcribe the 9", "value": 9, "derived": true, "source": "derived from 9.5 km"},
+  {"claim": "Design problems listed for the project: deep water, shipping routes, high seismic activity and poor (soft) ground", "source": "https://www.scribd.com/document/558346156/Full-TransTokyoBayHigyway-PP"},
+  {"claim": "Eight slurry shield TBMs, each 14.14 m outer diameter, the first mega TBMs over 14 m", "value": 8, "source": "https://tunneltalk.com/Japan-Aug1994-Trans-Tokyo-Bay-Highway.php"},
+  {"claim": "Shield machine diameter 14.14 m", "value": 14.14, "source": "https://www1.mlit.go.jp:8088/road/road_e/pdf/ROAD2021cap2_1.pdf"},
+  {"claim": "Machine diameter spoken as about 14 m (rounded from 14.14 m)", "value": 14, "derived": true, "source": "derived from 14.14 m"},
+  {"claim": "Machines drove from the shore and from the Kawasaki man-made island in opposite directions, giving undersea junctions where machines from both sides were joined under the ground", "source": "https://tunneltalk.com/Japan-Aug1994-Trans-Tokyo-Bay-Highway.php"},
+  {"claim": "Ground freezing used as an assisting method at the undersea junctions; slurry around the shield machine frozen at -30 C", "value": 30, "source": "https://www.jstage.jst.go.jp/article/jgssp/3/2/3_v03.j01/_article"},
+  {"claim": "Route crosses soft clay; ground improved with sand compaction piles and cement deep mixing", "source": "https://www.jstage.jst.go.jp/article/sandf/50/6/50_6_785/_article/-char/en"},
+  {"claim": "Clay at Kawasaki man-made island improved by offshore sand compaction piles (TP-28 m to TP-55 m)", "source": "https://cir.nii.ac.jp/crid/1390282680287089664?lang=en"},
+  {"claim": "Kaze no To ventilation tower stands on the Kawasaki man-made island, near the middle of the tunnel, and ventilates it", "source": "https://kuruma-news.jp/post/684737"},
+  {"claim": "Kaze no To's two towers are shaped like obliquely cut bamboo tubes; the form uses aerodynamics to make wind work for ventilation (configuration studied in a wind-engineering paper)", "source": "https://www.jstage.jst.go.jp/article/jawe1982/2003/97/2003_97_73/_article/-char/en"},
+  {"claim": "Earthquake design: flexible, rigidity-reducing sections with elastic washers for shield tunnels where stiffness changes (e.g. at shafts), tested for the Trans-Tokyo Bay Highway", "source": "https://www.jstage.jst.go.jp/article/jscej1984/1995/510/1995_510_69/_article/-char/en"},
+  {"claim": "Umihotaru parking area sits on a 650 m long artificial island where the bridge meets the tunnel", "value": 650, "source": "https://www.gltjp.com/en/directory/item/11089/"},
+  {"claim": "Umihotaru: parking on lower floors for about 500 cars and trucks, shops and a viewing deck above", "value": 500, "source": "https://www.japan.travel/en/spot/1536/"},
+  {"claim": "Opened to traffic 18 December 1997 (construction from May 1989)", "value": 1997, "source": "https://www.jstage.jst.go.jp/article/jgssp/3/2/3_v03.j01/_article"}
+ ]
+}

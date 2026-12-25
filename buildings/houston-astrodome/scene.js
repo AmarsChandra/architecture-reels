@@ -132,7 +132,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const m = memberMesh(scene, latMat, pairs, i < 6 ? 0.55 : 0.4); bands.push(m);
   }
   const rimRing = memberMesh(scene, latMat, Array.from({ length: NPH }, (_, j) => [node(0, j), node(0, j + 1)]), 0.9);
-  const crown = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 1.6, 36, 1, false), latMat); crown.position.y = domePt(thC, 0).y; scene.add(crown);
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 1.6, 36, 1, false), kit.mat(0xd8d4cc, { unique: true, transparent: true })); crown.position.y = domePt(thC, 0).y; scene.add(crown);
   // skylight panels in each diamond
   const cells = [];
   for (let i = 0; i < NB; i++) for (let j = 0; j < NPH; j++) {
@@ -190,10 +190,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const roll = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 1, 16), kit.mat(0x34b846)); roll.rotation.z = Math.PI / 2; roll.castShadow = true; scene.add(roll);
   const rollers = []; for (let n = 0; n < 5; n++) rollers.push(tint(kit, kit.person(scene, [0, 0, 0], 1.15), 0xf28c28, 0x2b2b2b));
   // air conditioning (S16-17): chillers + ducts outside, cold air inside
-  const chillers = [[150, 70], [150, 92], [172, 70], [172, 92]].map(([x, z]) => chiller(kit, scene, [x, z], 0));
+  const chillers = [[125, 62], [125, 84], [143, 62], [143, 84]].map(([x, z]) => chiller(kit, scene, [x, z], 0));
   const ductMat = kit.mat(0xb7c3cc);
-  kit.rod(scene, [140, 3, 81], [104, 3, 61], 2.4, 0, { material: ductMat, shadow: true });
-  kit.box(scene, [4, 6, 40], 0xb7c3cc, [140, 0, 81]);
+  kit.rod(scene, [117, 3, 73], [106, 3, 66], 2.4, 0, { material: ductMat, shadow: true });
+  kit.rod(scene, [117, 3, 56], [117, 3, 90], 2.0, 0, { material: ductMat, shadow: true });
   const air = [], rA = rng(31);
   for (let n = 0; n < 700; n++) air.push({ a: rA() * Math.PI * 2, s: rA(), sp: 0.25 + rA() * 0.25, j: rA() * 6, y: rA() });
   const airMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.9, 0), new THREE.MeshBasicMaterial({ color: 0x8fd8ff, transparent: true, opacity: 0.85 }), air.length); airMesh.renderOrder = 2; scene.add(airMesh);
@@ -209,18 +209,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const usher = tint(kit, kit.person(scene, [0, 0, 0], 1.2), 0x2f4f8f, 0x2b2b2b);
   // fireworks (S19)
   const bursts = [], rB = rng(65);
-  for (let b = 0; b < 9; b++) bursts.push({ c: V3((rB() - 0.5) * 200, 80 + rB() * 45, (rB() - 0.5) * 200), t: T0(19) + 0.2 + b * (D(19) - 1.2) / 9, col: [0xff5a4a, 0xffd23a, 0x6fd3ff, 0xffffff, 0x9b7fd1][b % 5] });
+  for (let b = 0; b < 16; b++) bursts.push({ c: V3((rB() - 0.5) * 200, 80 + rB() * 45, (rB() - 0.5) * 200), t: T0(19) + 0.1 + b * (D(19) - 0.8) / 16, col: [0xff5a4a, 0xffd23a, 0x6fd3ff, 0xffffff, 0x9b7fd1][b % 5] });
   const sparks = []; bursts.forEach((b, bi) => { for (let n = 0; n < 60; n++) { const v = V3(rB() - 0.5, rB() - 0.5, rB() - 0.5).normalize().multiplyScalar(28 + rB() * 12); sparks.push({ b: bi, v }); } });
   const sparkMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.4, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }), sparks.length); scene.add(sparkMesh);
   sparks.forEach((s, i) => sparkMesh.setColorAt(i, _c.set(bursts[s.b].col)));
   // waiting crowd + mosquitoes (S0)
-  const lotCrowd = kit.crowd(scene, 120, [-60, 120, 60, 150], 0, 5);
-  const swarm = [], rM = rng(99); for (let n = 0; n < 500; n++) swarm.push({ r: 0.6 + rM() * 4.5, a: rM() * 6.28, b: rM() * 6.28, w: 2 + rM() * 4, y: (rM() - 0.5) * 3 });
+  const lotCrowd = kit.crowd(scene, 220, [-75, 150, 45, 205], 0, 5);
+  const swarm = [], rM = rng(99); for (let n = 0; n < 230; n++) swarm.push({ r: 0.5 + rM() * 3.5, a: rM() * 6.28, b: rM() * 6.28, w: 2 + rM() * 4, y: (rM() - 0.5) * 3 });
   const mosq = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 4), kit.mat(0x1a1a1a), swarm.length); scene.add(mosq);
-  const wingM = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.22, 0.08), new THREE.MeshBasicMaterial({ color: 0xdfe8ee, transparent: true, opacity: 0.7, side: THREE.DoubleSide }), swarm.length); scene.add(wingM);
+  const wingM = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.2, 0.07), new THREE.MeshBasicMaterial({ color: 0xdfe8ee, transparent: true, opacity: 0.7, side: THREE.DoubleSide }), swarm.length); scene.add(wingM);
   const sun = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, fog: false, color: 0xfff1b5 })); sun.scale.set(260, 260, 1); scene.add(sun);
   // Gus
   const gus = kit.pigeon(scene, 1.8); gus.visible = false;
+
+  [mosq, wingM, fanBody, fanHead, airMesh, ventMesh, sparkMesh, panels, tuftMesh].forEach(m => (m.frustumCulled = false));
 
   // ---------------- overlays (HUD, kept out of the 42-58% caption band) ----------------
   const L = (txt, h = 4, o = {}) => { const s = kit.label(scene, txt, [0, 0, 0], h, o); s.visible = false; return s; };
@@ -233,7 +235,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     [L('LAMELLA', 4), T0(7) + 2.6, T0(8), 0, 0.72, 0.11],
     [L('≈ 200 m CLEAR SPAN', 4), T0(8) + 0.5, T0(9), 0, 0.72, 0.09],
     [L('18 STORIES UP', 4), T0(8) + 2.0, T0(9), 0, -0.7, 0.09],
-    [L('72 COLUMNS · ALL AT THE RIM', 4), T0(9) + 0.8, T0(10), 0, 0.72, 0.075],
+    [L('72 COLUMNS · ALL AT THE RIM', 4, { stroke: '#7a3a00' }), T0(9) + 0.8, T0(10), 0, 0.72, 0.085],
     [L('≈ 4,600 SKYLIGHTS', 4), T0(10) + 3.0, T0(11), 0, 0.72, 0.1],
     [B("Where'd it go?!"), T0(11) + 2.4, T0(12), 0, 0.7, 0.13],
     [L('PAINTED OVER', 4), T0(13) + 0.3, T0(14), 0, 0.72, 0.1],
@@ -261,19 +263,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S0 crowd + mosquitoes
     lotCrowd.forEach((p, n) => { p.visible = t < T0(2); p.position.y = Math.abs(Math.sin(t * 8 + n)) * 0.2; p.rotation.y = Math.sin(t * 6 + n) * 0.6; });
-    const sw = t < T0(1);
-    mosq.visible = wingM.visible = sw;
-    if (sw) {
-      const u = clamp(t / T0(1)); const c = V3(lerp(-40, 18, u), 2.6, lerp(196, 166, u));
-      swarm.forEach((m, i) => {
-        const a = m.a + t * m.w * 0.6, b = m.b + t * m.w * 0.45;
-        const p = V3(c.x + Math.cos(a) * m.r + Math.sin(t * 13 + i) * 0.15, c.y + m.y + Math.sin(b) * 0.8, c.z + Math.sin(a) * m.r * 0.7);
-        _o.position.copy(p); _o.rotation.set(0, a, 0); _o.scale.set(1, 1, 1.8); _o.updateMatrix(); mosq.setMatrixAt(i, _o.matrix);
-        _o.position.y += 0.05; _o.rotation.set(Math.sin(t * 60 + i) * 0.8, a, 0); _o.scale.set(1, 1, 1); _o.updateMatrix(); wingM.setMatrixAt(i, _o.matrix);
-      });
-      mosq.instanceMatrix.needsUpdate = wingM.instanceMatrix.needsUpdate = true;
-    }
-
     // S1 bowl rises; fans
     const rise = bowlRise(t);
     bowl.visible = rise > 0.001; bowl.scale.y = Math.max(0.001, rise);
@@ -288,13 +277,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const lidOn = t >= T0(4) && t < T0(8);
     lid.visible = lidOn;
     if (lidOn) { const k = prog(t, T0(4) + 0.1, 1.1, ease.out); lid.position.y = DOME.yc + 120 * (1 - k) + Math.sin(prog(t, T0(4) + 1.2, 0.5) * Math.PI) * 1.2; }
-    const lf = prog(t, T0(7) + 0.2, 1.0);
-    lidMat.opacity = t >= T0(7) ? 1 - lf : 1; lidMat.depthWrite = lidMat.opacity > 0.6;
+    const LS = T0(6) + 0.15, LD = D(6) + D(7) - 1.2;
+    const lf = prog(t, LS + 0.3, 1.2);
+    lidMat.opacity = t >= LS ? 1 - lf : 1; lidMat.depthWrite = lidMat.opacity > 0.6;
     // lattice
-    const latOn = t >= T0(7) + 0.2;
-    bands.forEach((m, i) => { const ta = T0(7) + 0.4 + i * (D(7) - 1.4) / NB; m.visible = latOn && t >= ta; m.position.y = m.visible ? 7 * (1 - prog(t, ta, 0.45, ease.out)) : 0; });
-    rimRing.visible = crown.visible = latOn && t >= T0(7) + 0.4 + (D(7) - 1.4);
-    if (t >= T0(7) + 0.4) rimRing.visible = true;
+    const latOn = t >= LS;
+    bands.forEach((m, i) => { const ta = LS + i * LD / NB; m.visible = latOn && t >= ta; m.position.y = m.visible ? 7 * (1 - prog(t, ta, 0.45, ease.out)) : 0; });
+    crown.visible = latOn && t >= LS + LD; rimRing.visible = latOn;
     // x-ray in S16-17
     const xr = t >= T0(17) - 0.2 && t < T0(18) ? prog(t, T0(17) - 0.2, 0.8) : 0;
     latMat.opacity = 1 - 0.55 * xr; latMat.depthWrite = xr < 0.3;
@@ -394,7 +383,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else if (t >= T0(21) - 0.2) {
       gOn = true; const k = prog(t, T0(21) - 0.2, 1.4, ease.out);
       gus.scale.setScalar(3.2);
-      gus.position.set(lerp(-40, 0, k), DOME.yTop + 0.8 + lerp(26, 0, k), lerp(30, 0, k)); gus.rotation.y = 0.6 + (k > 0.98 ? Math.sin(t * 2) * 0.2 : 0);
+      gus.position.set(lerp(-40, 0, k), DOME.yTop + 0.8 + lerp(26, 0, k), lerp(30, 0, k)); gus.rotation.y = -2.1 + (k > 0.98 ? Math.sin(t * 2) * 0.2 : 0);
       gus.userData.flap(t, k < 0.98);
     }
     gus.visible = gOn;
@@ -411,12 +400,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera));
   const fa = 1.58;
-  dir.add({ t0: 0, from: { pos: [-52, 2.3, 204], look: [-14, 3.2, 150] }, to: { pos: [24, 3.4, 170], look: [6, 6, 90] }, ease: ease.linear, push: 0, drift: 0.12 })
+  dir.add({ t0: 0, from: { pos: [-78, 1.9, 214], look: [-40, 2.2, 170] }, to: { pos: [34, 2.6, 150], look: [20, 4, 90] }, ease: ease.linear, push: 0, drift: 0.35 })
     .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 250, radius2: 185, height: 46, height2: 70, a0: 0.55, a1: 0.05, lookY: 12 }, push: 0 })
-    .add({ t0: T0(2), from: { pos: [-22, 16, 24], look: [Math.cos(fa) * 78, 12, Math.sin(fa) * 78] }, to: [0].map(() => ({ pos: [8, 18, 46], look: [Math.cos(fa) * 82, 14, Math.sin(fa) * 82] }))[0], push: 0.05, drift: 0.1 })
-    .add({ t0: T0(4), from: { pos: [205, 70, 215], look: [0, 40, 0] }, to: [0].map(() => ({ pos: [160, 52, 165], look: [0, 38, 0] }))[0], push: 0, drift: 0.25 })
-    .add({ t0: T0(5), from: { pos: [40, 26, 60], look: [-20, 28, -40] }, to: { pos: [10, 20, 36], look: [-30, 26, -50] }, drift: 0.3 })
-    .add({ t0: T0(6), from: { pos: [118, 60, 70], look: [60, 46, 30] }, to: { pos: [42, 84, 42], look: [0, 58, 0] }, ease: ease.inOut, push: 0, drift: 0.25 })
+    .add({ t0: T0(2), from: { pos: [-34, 12, 18], look: [Math.cos(fa) * 78, 12, Math.sin(fa) * 78] }, to: { pos: [16, 20, 50], look: [Math.cos(fa) * 82, 14, Math.sin(fa) * 82] }, push: 0.05, drift: 0.35 })
+    .add({ t0: T0(4), from: { pos: [215, 80, 225], look: [0, 40, 0] }, to: { pos: [140, 44, 140], look: [0, 36, 0] }, push: 0, drift: 0.45 })
+    .add({ t0: T0(5), orbit: { center: [0, 0, 0], radius: 44, radius2: 26, height: 22, height2: 12, a0: 0.2, a1: 1.5, lookY: 22 }, push: 0 })
+    .add({ t0: T0(6), from: { pos: [150, 62, 105], look: [50, 44, 25] }, to: { pos: [42, 84, 42], look: [0, 58, 0] }, push: 0, drift: 0.35 })
     .add({ t0: T0(8), orbit: { center: [0, 0, 0], radius: 91, radius2: 86, height: 37, height2: 34, a0: 1.9, a1: 1.42, lookY: 28 }, push: 0, fov: 74 })
     .add({ t0: T0(9), orbit: { center: [0, 0, 0], radius: 200, radius2: 168, height: 8, height2: 34, a0: -0.55, a1: 0.35, lookY: 22 }, push: 0 })
     .add({ t0: T0(10), from: { pos: [-6, 6, 46], look: [0, 60, -20] }, to: { pos: [6, 10, 22], look: [0, 60, -45] }, push: 0, drift: 0.35 })
@@ -424,14 +413,29 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(12), (t, u) => { const p = painters[2].position; const a = lerp(0.5, -0.3, u); return { pos: [p.x + 20 * Math.cos(a + 0.8), p.y + lerp(12, 8, u), p.z + 20 * Math.sin(a + 0.8)], look: [p.x * 0.8, p.y - 1, p.z * 0.8] }; })
     .add({ t0: T0(14), from: { pos: [-34, 2.6, 18], look: [0, 0.5, -30] }, to: { pos: [14, 2.0, -18], look: [30, 0.5, -50] }, push: 0, drift: 0.1 })
     .follow(T0(15), (t, u) => { const z = roll.position.z; return { pos: [lerp(22, 10, u), lerp(5, 7, u), z - 16], look: [0, 1, z + 4] }; })
-    .follow(T0(16), (t, u) => { const k = ease.inOut(clamp((t - T0(16)) / (D(16) + 1.6))); const a = lerp(0.2, -0.35, u); const p = V3(161, lerp(13, 150, k), 81).lerp(V3(Math.cos(a) * 250, 150, Math.sin(a) * 250 + 40), k); const l = V3(161, 6, 81).lerp(V3(0, 20, 0), k); return { pos: p.toArray(), look: l.toArray() }; })
+    .follow(T0(16), (t, u) => { const k = ease.inOut(clamp((t - T0(16)) / (D(16) + 1.6))); const a = lerp(0.2, -0.35, u); const p = V3(150, lerp(13, 150, k), 100).lerp(V3(Math.cos(a) * 250, 150, Math.sin(a) * 250 + 40), k); const l = V3(134, 5, 73).lerp(V3(0, 20, 0), k); return { pos: p.toArray(), look: l.toArray() }; })
     .follow(T0(18), (t, u) => { const p = perch.clone().addScaledVector(ventIn, lerp(13, 9, u)).addScaledVector(side, lerp(-5, 3, u)); p.y = BOWL.y1 + lerp(5, 3.5, u); const l = perch.clone().add(V3(0, 1.6, 0)); return { pos: p.toArray(), look: l.toArray() }; })
-    .add({ t0: T0(19), orbit: { center: [0, 0, 0], radius: 320, radius2: 270, height: 30, height2: 55, a0: 0.95, a1: 0.35, lookY: 62 }, push: 0 })
+    .add({ t0: T0(19), orbit: { center: [0, 0, 0], radius: 250, radius2: 195, height: 22, height2: 60, a0: 1.5, a1: 0.1, lookY: 58 }, push: 0 })
     .follow(T0(20), (t, u) => {
       const k = ease.inOut(clamp((t - T0(20)) / (END - T0(20)))); const a = lerp(0.9, 2.2, k), r = lerp(260, 16, k);
       return { pos: [Math.cos(a) * r, lerp(55, DOME.yTop + 7, k), Math.sin(a) * r], look: [0, lerp(30, DOME.yTop + 2, k), 0] };
     });
-  // HUD overlays after the camera is placed each frame
+  // HUD overlays + mosquito swarm after the camera is placed each frame
+  dir.post.push(t => {
+    const sw = t < T0(1);
+    mosq.visible = wingM.visible = sw;
+    if (sw) {
+      const fw = new THREE.Vector3(); camera.getWorldDirection(fw); const rt = V3(-fw.z, 0, fw.x).normalize(); const c = camera.position.clone().addScaledVector(fw, 6.5).addScaledVector(rt, 1.8 * Math.sin(t * 1.3)); c.y += 0.3;
+      swarm.forEach((m, i) => {
+        const a = m.a + t * m.w * 0.6, b = m.b + t * m.w * 0.45;
+        const p = V3(c.x + Math.cos(a) * m.r + Math.sin(t * 13 + i) * 0.15, c.y + m.y + Math.sin(b) * 0.8, c.z + Math.sin(a) * m.r * 0.7);
+        _o.position.copy(p); _o.rotation.set(0, a, 0); _o.scale.set(1, 1, 1.8); _o.updateMatrix(); mosq.setMatrixAt(i, _o.matrix);
+        _o.position.y += 0.05; _o.rotation.set(Math.sin(t * 60 + i) * 0.8, a, 0); _o.scale.set(1, 1, 1); _o.updateMatrix(); wingM.setMatrixAt(i, _o.matrix);
+      });
+      mosq.instanceMatrix.needsUpdate = wingM.instanceMatrix.needsUpdate = true;
+    }
+
+  });
   dir.post.push(t => huds.forEach(([s, a, b, sx, sy, frac]) => { s.visible = t >= a && t < b; if (s.visible) placeHud(s, camera, sx, sy, frac, prog(t, a, 0.35, ease.back)); }));
   // punch-zooms on numbers and punchlines
   const W = words || [];

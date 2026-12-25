@@ -1,0 +1,91 @@
+{
+ "slug": "forth-bridge",
+ "title": "How the Forth Bridge was designed",
+ "sentences": [
+  {
+   "text": "Your job: carry heavy trains across a wide, windy estuary, high enough for tall ships to pass under.",
+   "visual": "fast low skim over choppy estuary, tall ship sails past, steam train on the shore"
+  },
+  {
+   "text": "So you start simple: a row of piers carrying flat girders.",
+   "visual": "stubby piers pop up across the water, flat girders drop on them"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in, tall ship approaches the low girders"
+  },
+  {
+   "text": "Ships need the tracks forty six metres above high water, and piers just get in the way.",
+   "visual": "girders lift to 46 m on skinny stilts, dimension line, ship weaves between piers"
+  },
+  {
+   "text": "And after the Tay Bridge blew down in a storm, nobody gambles on wind.",
+   "visual": "wind streaks, the skinny viaduct sways and wobbles, warning"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "cut to a quiet yard on the shore, three chairs"
+  },
+  {
+   "text": "Picture it with people: two men on chairs, arms out, gripping poles braced against their seats.",
+   "visual": "living diagram: two seated men, arms out, poles from chair to hands"
+  },
+  {
+   "text": "A third man sits on a plank between their hands, with bricks at the ends for balance.",
+   "visual": "plank swings in, third man sits, brick piles drop on outer ends"
+  },
+  {
+   "text": "Arms pull, poles push, nobody falls: that's a cantilever.",
+   "visual": "arms glow red (pull), poles glow blue (push), labels"
+  },
+  {
+   "text": "So you build three giant double cantilever towers: one on each shore, one on an island.",
+   "visual": "three diamond towers rise from the estuary, island in the middle"
+  },
+  {
+   "text": "Girders hang between the tips, making two main spans of five hundred and twenty one metres.",
+   "visual": "suspended girders drop in, span dimension 521 m"
+  },
+  {
+   "text": "Trouble is, arms that long must stay rock solid in a gale.",
+   "visual": "wind streaks hammer the towers, arm tips shiver"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on a giant tube leg"
+  },
+  {
+   "text": "You build the legs from steel tubes three point seven metres wide, leaning in on a wide base.",
+   "visual": "x-ray tube with a person inside for scale, legs lean in, base widens"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly through the lattice"
+  },
+  {
+   "text": "It takes about fifty four thousand tons of steel, six and a half million rivets, and opens in eighteen ninety.",
+   "visual": "rivets sparkle along the lattice, counters, first train crosses"
+  },
+  {
+   "text": "Gus the pigeon lands on the tip of an arm to test it, and the bridge doesn't even notice.",
+   "visual": "Gus lands on cantilever tip, bounces, nothing moves, bubble"
+  },
+  {
+   "text": "But sea air eats steel, so legend says painters finish one end and start again at the other.",
+   "visual": "red paint sweeps along the bridge, rust creeps behind it, loop arrow"
+  },
+  {
+   "text": "For the grand finale, crews seal it in a tough glass flake coating built to last twenty five years.",
+   "visual": "glossy coat sweeps over whole bridge, calendar counter 25 years"
+  },
+  {
+   "text": "And that, my friend, is how you design the Forth Bridge in Queensferry.",
+   "visual": "golden hour hero shot, train crossing, title label",
+   "say": "And that, my friend, is how you design the Forth Bridge in Queens-ferry."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on top of a tower, camera rises"
+  }
+ ]
+}

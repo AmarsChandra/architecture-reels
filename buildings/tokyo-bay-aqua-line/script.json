@@ -1,0 +1,96 @@
+{
+ "slug": "tokyo-bay-aqua-line",
+ "title": "How the Tokyo Bay Aqua Line was designed",
+ "sentences": [
+  {
+   "text": "You need a highway across the middle of Tokyo Bay, where giant ships pass all day.",
+   "visual": "low over the waves, container ships sweep past, city skyline behind"
+  },
+  {
+   "text": "So you start simple, with one long, low bridge from shore to shore.",
+   "visual": "piers and deck march across the bay, cars drive on it"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "big container ship heads at the low deck and stops short"
+  },
+  {
+   "text": "The ships can't squeeze under it, and this lane never stops.",
+   "visual": "queue of ships piling up behind the bridge, red warning"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "low dolly along the deck toward the channel"
+  },
+  {
+   "text": "You keep the bridge only over the shallow half, four point four kilometres long.",
+   "visual": "western half of the bridge sinks away, eastern half stays, label 4.4 km"
+  },
+  {
+   "text": "Then you pile up an island in the middle, and dive into a tunnel nine and a half kilometres long.",
+   "visual": "island rises, ramp dives into portal, x-ray tunnel runs west, label 9.5 km"
+  },
+  {
+   "text": "Trouble is, the seabed here is soft clay, like pudding.",
+   "visual": "x-ray: island sinks and wobbles into the soft seabed"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on a barge over the seabed"
+  },
+  {
+   "text": "You ram sand columns into the clay and stir in cement, until it turns firm.",
+   "visual": "x-ray: sand columns punch down under the island, ground turns firm"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "x-ray under the sea, giant spinning cutter face"
+  },
+  {
+   "text": "Eight giant boring machines, each about fourteen metres wide, chew toward each other.",
+   "visual": "machines drive through the clay, cutter wheels spin, counter 8, label 14 m"
+  },
+  {
+   "text": "But where two machines meet, the sea could pour straight in.",
+   "visual": "two cutter faces close in, water leaks in the gap"
+  },
+  {
+   "text": "So you freeze the mud around them to thirty below zero, and they meet inside a block of ice.",
+   "visual": "frost spreads round the junction, ice block glows, label -30 C"
+  },
+  {
+   "text": "Halfway, the tunnel needs air, so a second island gets a vent tower called Kaze no Tō.",
+   "say": "Halfway, the tunnel needs air, so a second island gets a vent tower called Kah-zeh no Toe.",
+   "visual": "round island rises with two slanted towers, wind streaks"
+  },
+  {
+   "text": "Its slanted, sail-like shape lets the wind slide past and pull stale air out.",
+   "visual": "wind streaks curve around the towers, exhaust swirl out of the top"
+  },
+  {
+   "text": "But this is earthquake country, so you add flexible joints where the stiff islands meet the tunnel.",
+   "visual": "ground shakes, tunnel bends at a glowing rubber joint instead of cracking"
+  },
+  {
+   "text": "Gus the pigeon tried to race the cars through the tunnel, and got overtaken by a minivan.",
+   "visual": "Gus flaps inside the tunnel, a van zooms past him, bubble"
+  },
+  {
+   "text": "For the grand finale, the middle island becomes Umihotaru, a rest stop in the sea, with parking for five hundred cars and a view deck on top.",
+   "say": "For the grand finale, the middle island becomes Oo-mee-hoe-tah-roo, a rest stop in the sea, with parking for five hundred cars and a view deck on top.",
+   "visual": "ship-shaped island building with parking decks, people on the roof deck, cars arrive"
+  },
+  {
+   "text": "About fifteen kilometres in total, opened in nineteen ninety seven.",
+   "visual": "high flyover of the whole route, bridge to island to tunnel, labels 15 km, 1997"
+  },
+  {
+   "text": "And that, my friend, is how you design the Tokyo Bay Aqua Line in Japan.",
+   "visual": "golden-hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus lands on the view deck railing"
+  }
+ ]
+}

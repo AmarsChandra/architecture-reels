@@ -1,0 +1,75 @@
+{
+ "building": "Forth Bridge",
+ "city": "South Queensferry / North Queensferry, Firth of Forth, Scotland",
+ "architect": "Engineers Sir John Fowler and Sir Benjamin Baker; contractor Tancred, Arrol & Co (William Arrol)",
+ "year": 1890,
+ "facts": [
+  {
+   "claim": "Problem: the Firth of Forth is a wide, deep tidal estuary; the railway had to cross it with heavy trains and leave room for shipping. The Admiralty required rail level at 150 ft (46 m) above high water",
+   "value": 46,
+   "source": "https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-the-forth-bridge/"
+  },
+  {
+   "claim": "The bridge was designed 1880-82 in the aftermath of the Tay Bridge disaster (the Tay Bridge fell during a storm in December 1879); the Board of Trade then required a design wind pressure of 56 lb per sq ft, far above the 10 lb/sq ft of Bouch's earlier Forth design, which was abandoned",
+   "source": "https://www.open.edu/openlearn/science-maths-technology/engineering-technology/tay-bridge-disaster/content-section-6.2"
+  },
+  {
+   "claim": "Solution: the cantilever principle, explained with a 'living model' photograph: two men seated on chairs with arms outstretched hold rods braced against the chairs (arms in tension, rods in compression); a third man sits on a short beam slung between their hands (the suspended span); piles of bricks at the outer ends act as counterweights (anchorages). The man in the middle was the Japanese engineer Kaichi Watanabe",
+   "source": "https://www.vam.ac.uk/blog/projects/building-bridges-models-creating-confidence-in-engineering-innovation"
+  },
+  {
+   "claim": "The living model was set up by Fowler and Baker to explain the cantilever principle of the Forth Bridge to the public (Baker lecture, Royal Institution, 1887)",
+   "source": "https://nls.uk/exhibitions/forth-bridge/human-cantilever"
+  },
+  {
+   "claim": "Three double-cantilever towers (Fife, Inchgarvie and Queensferry); the central Inchgarvie tower stands on the small island of Inchgarvie in mid-estuary",
+   "source": "https://canmore.org.uk/event/602844"
+  },
+  {
+   "claim": "Each main span is two 680 ft (207 m) cantilever arms supporting a central 350 ft (107 m) suspended girder span",
+   "source": "https://en.wikipedia.org/wiki/Forth_Bridge"
+  },
+  {
+   "claim": "Two main spans of 1,710 ft (521 m) each",
+   "value": 521,
+   "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/firth_of_forth.html"
+  },
+  {
+   "claim": "When opened it had the longest single cantilever spans in the world (until the Quebec Bridge, 1917)",
+   "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/firth-of-forth-railway-bridge"
+  },
+  {
+   "claim": "Each tower stands on four main compression tubes 12 ft (3.7 m) in diameter; towers reach 361 ft (110 m) above high water",
+   "value": 3.7,
+   "source": "https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-the-forth-bridge/"
+  },
+  {
+   "claim": "The tubular legs lean inward, so each tower is much wider at its base (about 120 ft) than at the top (about 33 ft), resisting wind",
+   "source": "https://en.wikipedia.org/wiki/Forth_Bridge"
+  },
+  {
+   "claim": "About 54,000 tons of steel (PBS); other sources give 53,000 tonnes (Network Rail) to about 54,160 tons (Canmore)",
+   "value": 54000,
+   "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/firth_of_forth.html"
+  },
+  {
+   "claim": "About 6.5 million rivets (6,500,000), weighing about 4,200 tons in total",
+   "value": 6.5,
+   "source": "https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-the-forth-bridge/"
+  },
+  {
+   "claim": "Opened on 4 March 1890 by the Prince of Wales, who drove home a final gilded rivet",
+   "value": 1890,
+   "source": "https://www.nls.uk/exhibitions/forth-bridge/opening"
+  },
+  {
+   "claim": "'Painting the Forth Bridge' became a byword for a never-ending job (the legend that painters restart at one end as soon as they finish the other)",
+   "source": "https://www.networkrailmediacentre.co.uk/news/the-end-of-a-myth-forth-bridge-painters-set-to-hang-up-their-brushes"
+  },
+  {
+   "claim": "A 10-year, GBP 130m refurbishment ended 9 December 2011: steel blasted back and recoated with a glass flake epoxy system (as used offshore), designed to last at least 25 years",
+   "value": 25,
+   "source": "https://www.networkrailmediacentre.co.uk/news/finished-on-the-forth-bridge-repainting-now-complete"
+  }
+ ]
+}

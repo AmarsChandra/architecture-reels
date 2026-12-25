@@ -1,6 +1,6 @@
 # All videos
 
-279 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+281 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -88,6 +88,7 @@
 | [Flatiron Building](videos/flatiron-building.mp4) | New York | 1902 | 78 s | [source](buildings/flatiron-building/) |
 | [Florence Cathedral dome (Brunelleschi's Dome)](videos/florence-cathedral-dome.mp4) | Florence | 1436 | 78 s | [source](buildings/florence-cathedral-dome/) |
 | [Fondation Louis Vuitton](videos/fondation-louis-vuitton.mp4) | Paris | 2014 | 81 s | [source](buildings/fondation-louis-vuitton/) |
+| [Forth Bridge](videos/forth-bridge.mp4) | South Queensferry / North Queensferry, Firth of Forth, Scotland | 1890 | 80 s | [source](buildings/forth-bridge/) |
 | [Fuji Television Headquarters (Fuji Broadcasting Center)](videos/fuji-tv-building.mp4) | Odaiba, Tokyo, Japan | 1996 | 69 s | [source](buildings/fuji-tv-building/) |
 | [Galaxy SOHO](videos/galaxy-soho.mp4) | Beijing | 2012 | 79 s | [source](buildings/galaxy-soho/) |
 | [Gardens by the Bay Supertrees](videos/gardens-by-the-bay-supertrees.mp4) | Singapore | 2012 | 68 s | [source](buildings/gardens-by-the-bay-supertrees/) |
@@ -253,6 +254,7 @@
 | [Temple of Heaven (Hall of Prayer for Good Harvests)](videos/temple-of-heaven.mp4) | Beijing, China | 1420 | 66 s | [source](buildings/temple-of-heaven/) |
 | [Thames Barrier](videos/thames-barrier.mp4) | London | 1982 | 80 s | [source](buildings/thames-barrier/) |
 | [Thames Tunnel](videos/thames-tunnel.mp4) | London | 1843 | 79 s | [source](buildings/thames-tunnel/) |
+| [Therme Vals](videos/therme-vals.mp4) | Vals | 1996 | 79 s | [source](buildings/therme-vals/) |
 | [Tianjin Binhai Library](videos/tianjin-binhai-library.mp4) | Tianjin | 2017 | 75 s | [source](buildings/tianjin-binhai-library/) |
 | [Tianzi Hotel](videos/tianzi-hotel.mp4) | Langfang (Yanjiao area), Hebei, China | 2000 | 74 s | [source](buildings/tianzi-hotel/) |
 | [Tokyo Skytree](videos/tokyo-skytree.mp4) | Tokyo, Japan | 2012 | 70 s | [source](buildings/tokyo-skytree/) |
