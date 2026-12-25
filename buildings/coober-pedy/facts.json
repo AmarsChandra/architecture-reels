@@ -1,0 +1,24 @@
+{
+ "building": "Coober Pedy underground dugouts",
+ "city": "Coober Pedy, South Australia",
+ "architect": "Opal miners and residents (vernacular)",
+ "year": 1915,
+ "facts": [
+  {"claim": "Summer temperatures often exceed 40 C; daily maximums regularly above 40 C in peak summer (BoM January decile-9 max 42.7 C)", "value": 40, "source": "https://www.bom.gov.au/climate/averages/tables/cw_016090.shtml ; https://bioregionalassessments.gov.au/node/13134"},
+  {"claim": "Mean annual rainfall about 143.1 mm (Coober Pedy Airport, BoM)", "source": "https://www.bom.gov.au/climate/averages/tables/cw_016090.shtml"},
+  {"claim": "Spoken 'under one hundred and fifty millimetres of rain a year' rounds the 143.1 mm BoM mean up to 150", "value": 150, "derived": true, "source": "derived from BoM mean 143.1 mm"},
+  {"claim": "Very little plant life in town due to low rainfall, high cost of water and lack of topsoil (treeless desert)", "source": "https://en.wikipedia.org/wiki/Coober_Pedy"},
+  {"claim": "Residents moved underground to escape the heat; surface buildings need air conditioning while dugouts stay at a constant temperature", "source": "https://www.smithsonianmag.com/travel/unearthing-coober-pedy-australias-hidden-city-180958162/"},
+  {"claim": "Town sits on beds of sandstone and siltstone about 30 m deep; the stone is easy to dig yet strong and stable; dugout ceilings are bare rock", "source": "https://en.wikipedia.org/wiki/Coober_Pedy ; https://www.outback-australia-travel-secrets.com/coober-pedy-underground-homes.html"},
+  {"claim": "Most dugouts are excavated into hillsides rather than dug down from shafts", "source": "https://www.outback-australia-travel-secrets.com/coober-pedy-underground-homes.html"},
+  {"claim": "Dugout temperature 23 to 25 C year-round without air conditioning (Coober Pedy tourism association; other pages of the same association and ABC give 19-25 C; a resident says a constant 24)", "value": [23, 25], "source": "https://www.ecoticias.com/en/?p=52430 ; https://www.thesenior.com.au/story/9004926/tour-an-underground-dugout-home-in-opal-mining-town-coober-pedy/"},
+  {"claim": "Dugout rooms are ventilated by narrow vertical shafts to the surface, covered with mesh so snakes do not fall in", "source": "https://www.odditycentral.com/pics/coober-pedy-australias-underground-town.html ; https://www.outback-australia-travel-secrets.com/coober-pedy-underground-homes.html"},
+  {"claim": "Homes are extended by digging new rooms; many home diggers have found opal while excavating", "source": "https://www.gemsociety.org/article/opal-mining-coober-pedy ; https://www.earthdate.org/node/1039"},
+  {"claim": "Older homes were dug with picks and shovels; nowadays homes are dug using tunnelling machines (mechanised mining from the 1970s)", "source": "https://www.nationalgeographic.com/photography/article/coober-pedy-opal-mining ; https://www.lonelyplanet.com/australia/coober-pedy/attractions/fayes-underground-home/a/poi-sig/1071906/362431"},
+  {"claim": "Residents live, shop and worship underground: underground churches, an underground hotel, shops and galleries", "source": "https://www.businessinsider.in/thelife/news/inside-coober-pedy-the-australian-mining-town-where-residents-live-shop-and-worship-underground/slidelist/75524380.cms"},
+  {"claim": "More than 250,000 mine shaft entrances across the Coober Pedy opal fields by 1999; landscape dotted with shafts and mullock heaps", "value": 250000, "source": "https://data.environment.sa.gov.au/Content/Publications/26474_Assessment.pdf ; https://www.nationalgeographic.com/photography/article/coober-pedy-opal-mining"},
+  {"claim": "Signs around town warn of unmarked holes; safety advice for opal fields: watch your feet and never walk backwards", "source": "https://www.businessinsider.in/thelife/news/inside-coober-pedy-the-australian-mining-town-where-residents-live-shop-and-worship-underground/slidelist/75524380.cms ; https://www.maqohsc.sa.gov.au/__data/assets/pdf_file/0009/891504/Fossicking-for-Opal-V1.pdf"},
+  {"claim": "Around 1,500 underground homes (Guinness World Records, largest underground mining town, 2014)", "value": 1500, "source": "https://www.guinnessworldrecords.com/world-records/341453-largest-underground-mining-town"},
+  {"claim": "First opal found at Coober Pedy in 1915", "source": "https://www.gemsociety.org/lesson/opal-mining-in-coober-pedy/"}
+ ]
+}

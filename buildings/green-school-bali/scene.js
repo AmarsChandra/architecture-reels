@@ -148,7 +148,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let k = 0; k < 7; k++) { const m = culm(scene, [TK.x - 6, 0, TK.z - 0.95 + k * 0.32], [TK.x + 6, 0, TK.z - 0.95 + k * 0.32], 0.13, bambooMat); tankPoles.push({ m, y0: 2.6 + (k % 2) * 0.3, z: TK.z - 0.95 + k * 0.32 }); }
   const tankWorkers = [kit.person(scene, [TK.x - 7.2, 0, TK.z + 0.6]), kit.person(scene, [TK.x + 7.2, 0, TK.z - 0.4]), kit.person(scene, [TK.x + 2, 0, TK.z - 2.6])];
   const bubbles = []; const rb = rng(9);
-  for (let n = 0; n < 40; n++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.07 + rb() * 0.06, 8, 6), kit.mat(0xe8f8ff, { roughness: 0.1 })); scene.add(b); bubbles.push({ b, x: TK.x - 6 + rb() * 12, z: TK.z - 1.2 + rb() * 2.4, ph: rb(), v: 0.8 + rb() }); }
+  for (let n = 0; n < 90; n++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.09 + rb() * 0.08, 8, 6), kit.mat(0xe8f8ff, { roughness: 0.1 })); scene.add(b); bubbles.push({ b, x: TK.x - 6 + rb() * 12, z: TK.z - 1.2 + rb() * 2.4, ph: rb(), v: 0.8 + rb() }); }
   const lblBoron = kit.label(scene, 'BORON SALT', [TK.x - 1.0, 4.4, TK.z], 1.0); lblBoron.visible = false;
   const lblWeeks = kit.label(scene, '≈ 2 WEEKS', [TK.x + 1.5, 4.4, TK.z], 1.0); lblWeeks.visible = false;
 
@@ -457,15 +457,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S1 growth: tilt up with the shooting culms
     .follow(T0(1), (t, u) => ({ pos: [GR.x + lerp(3.6, 5.2, u), lerp(1.0, 4.6, u), GR.z + lerp(5.6, 7.8, u)], look: [GR.x, lerp(1.2, 10.2, ease.inOut(u)), GR.z] }))
     // S2-S3 shed, ending close on a nail
-    .follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [SH.x + lerp(13, 4.2, k), lerp(6.5, 3.4, k), SH.z + lerp(15, 4.4, k)], look: [SH.x + lerp(0.5, 2.9, k), lerp(2.2, 2.95, k), SH.z + lerp(0, 2.1, k)] }; })
+    .follow(T0(2), (t, u) => { const k = ease.cruise(u), a = lerp(-1.5, 0.75, k), r = lerp(7.2, 2.6, k), c = [lerp(SH.x, SH.x + 3, k), lerp(SH.z, SH.z + 2, k)];
+      return { pos: [c[0] + Math.sin(a) * r, lerp(3.8, 3.3, k), c[1] + Math.cos(a) * r], look: [c[0], lerp(2.2, 2.95, k), c[1]] }; })
     // S4 split pole
-    .add({ t0: T0(4), from: { pos: [SP.x + 4.4, 2.3, SP.z + 2.4], look: [SP.x + 0.2, 1.2, SP.z] }, to: { pos: [SP.x + 3.0, 1.9, SP.z + 1.3], look: [SP.x - 0.3, 1.15, SP.z] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(4), orbit: { center: [SP.x + 0.6, 0, SP.z], radius: 4.6, radius2: 3.1, height: 2.4, height2: 1.9, a0: 0.4, a1: 1.45, lookY: 1.15 }, push: 0, drift: 0 })
     // S5 beetles, shed sags
-    .add({ t0: T0(5), orbit: { center: [SH.x, 0, SH.z], radius: 7.5, radius2: 9.5, height: 2.6, height2: 4.5, a0: 1.1, a1: -0.2, lookY: 1.8 }, push: 0 })
+    .add({ t0: T0(5), orbit: { center: [SH.x, 0, SH.z], radius: 6.5, radius2: 8.0, height: 2.4, height2: 4.0, a0: 1.3, a1: -0.7, lookY: 1.8 }, push: 0 })
     // S6-S7 tank
-    .follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [TK.x + lerp(-10, 4, k), lerp(5.2, 4.4, k), TK.z + lerp(6.5, 6.0, k)], look: [TK.x + lerp(-3.5, 1.2, k), 1.6, TK.z] }; })
+    .follow(T0(6), (t, u) => { const k = ease.linear(u); return { pos: [TK.x + lerp(-12, 6, k), lerp(3.2, 2.6, k), TK.z + lerp(3.0, 3.0, k)], look: [TK.x + lerp(-6.5, 9, k), 1.4, TK.z] }; })
     // S8 Gus
-    .add({ t0: T0(8), from: { pos: [GUSP.x + 3.0, GUSP.y + 1.1, GUSP.z + 3.6], look: [GUSP.x, GUSP.y + 0.35, GUSP.z] }, to: { pos: [GUSP.x + 1.1, GUSP.y + 0.55, GUSP.z + 2.0], look: [GUSP.x, GUSP.y + 0.4, GUSP.z] }, push: 0, drift: 0.4 })
+    .add({ t0: T0(8), orbit: { center: [GUSP.x, GUSP.y - 0.6, GUSP.z], radius: 4.2, radius2: 2.3, height: 1.8, height2: 1.1, a0: 1.2, a1: -0.1, lookY: 0.95 }, push: 0, drift: 0 })
     // S9 rain, rot at the base
     .add({ t0: T0(9), from: { pos: [PV.x + 7.5, 1.6, PV.z + 8.5], look: [PV.x + 2.4, 1.1, PV.z + 1.8] }, to: { pos: [PV.x + 4.6, 0.9, PV.z + 5.3], look: [PV.x + 2.2, 0.7, PV.z + 1.6] }, push: 0, drift: 0.3 })
     // S10 footings
@@ -478,19 +479,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S13 culms fly in and bundle
     .add({ t0: T0(13), orbit: { center: [CM.x, 0, CM.z], radius: 22, radius2: 31, height: 6, height2: 13, a0: 0.6, a1: -0.2, lookY: 8 }, push: 0 })
     // S14-S15 joint close-up
-    .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [J.x + lerp(2.6, 0.75, k), JY + lerp(0.35, 0.05, k), J.z + lerp(4.2, 2.25, k)], look: [J.x + lerp(0.3, 0.12, k), JY, J.z + 0.25] }; })
+    .follow(T0(14), (t, u) => { const k = ease.cruise(u), a = lerp(0.95, -0.7, k), r = lerp(4.6, 2.3, k); return { pos: [J.x + 0.12 + Math.sin(a) * r, JY + lerp(0.5, 0.0, k), J.z + 0.25 + Math.cos(a) * r], look: [J.x + lerp(0.3, 0.12, k), JY, J.z + 0.25] }; })
     // S16 spirals
     .add({ t0: T0(16), orbit: { center: [0, 0, 2], radius: 52, radius2: 62, height: 16, height2: 30, a0: -0.7, a1: 0.35, lookY: 13 }, push: 0 })
     // S17 inside, breeze
-    .follow(T0(17), (t, u) => { const k = ease.cruise(u), C1 = LOBES[0].c; return { pos: [C1.x + lerp(-20, -9, k), lerp(2.7, 2.3, k), C1.z + lerp(14, 10, k)], look: [C1.x + lerp(2, 7, k), 2.4, C1.z + lerp(0, 1, k)] }; })
+    .follow(T0(17), (t, u) => { const k = ease.cruise(u), C1 = LOBES[0].c; return { pos: [C1.x + lerp(-26, -4, k), lerp(2.9, 2.3, k), C1.z + lerp(15, 8.5, k)], look: [C1.x + lerp(0, 12, k), 2.4, C1.z + lerp(0, 2, k)] }; })
     // S18 orbit full building
     .add({ t0: T0(18), orbit: { center: [0, 0, 2], radius: 62, radius2: 54, height: 22, height2: 18, a0: 0.35, a1: -0.75, lookY: 14 }, push: 0 })
     // S19-S20 golden hero -> Gus on the tip
     .follow(T0(19), (t, u) => {
       const tip = [CM.x, LOBES[1].H + 1.6, CM.z];
       const k1 = ease.inOut(clamp(u / 0.5)), k2 = ease.inOut(clamp((u - 0.5) / 0.5));
-      const a = lerp(-0.5, 0.05, u);
-      const p1 = [Math.sin(a) * 78, lerp(14, 18, k1), 2 + Math.cos(a) * 78];
+      const a = lerp(-1.0, 0.15, u);
+      const p1 = [Math.sin(a) * lerp(80, 62, k1), lerp(12, 18, k1), 2 + Math.cos(a) * lerp(80, 62, k1)];
       const p2 = [tip[0] + 2.4, tip[1] + 0.9, tip[2] + 3.2];
       const pos = p1.map((v, i) => lerp(v, p2[i], k2));
       const look = [lerp(0, tip[0], k2), lerp(20, tip[1] + 0.6, k2), lerp(2, tip[2], k2)];

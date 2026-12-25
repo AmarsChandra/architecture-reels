@@ -1,0 +1,29 @@
+{
+ "building": "Maunsell Sea Forts",
+ "city": "Thames Estuary",
+ "architect": "Guy Maunsell",
+ "year": 1942,
+ "facts": [
+  {"claim": "Designed by civil engineer Guy Maunsell; towers in the Thames and Mersey estuaries built during the Second World War, decommissioned in the late 1950s", "source": "https://en.wikipedia.org/wiki/Maunsell_Forts"},
+  {"claim": "Built as WWII anti-aircraft defences (spoken only as 'World War Two anti aircraft lookouts'); World War 2 = WWII", "value": 2, "source": "https://www.historyhit.com/locations/maunsell-forts/"},
+  {"claim": "Forts were constructed onshore, floated to the deployment area and sunk until only the towers remained above water", "source": "https://www.heritagedaily.com/2020/05/the-maunsell-sea-forts/122564"},
+  {"claim": "Navy fort: reinforced concrete pontoon base 51.2 m (168 ft) long by 21.2 m (70 ft) wide (other sources give 88 ft width)", "value": 51.2, "source": "https://en.wikipedia.org/wiki/Maunsell_Forts"},
+  {"claim": "Rounded: pontoon 'about fifty metres long' from 51.2 m", "value": 50, "derived": true, "source": "derived from 51.2 m (168 ft)"},
+  {"claim": "Navy fort: two hollow reinforced concrete towers, 18 m (60 ft) tall, 7.3 m (24 ft) diameter, divided into floors, carrying a steel deck/superstructure", "value": 18, "source": "https://en.wikipedia.org/wiki/Maunsell_Forts"},
+  {"claim": "Navy fort weighed approximately 4,500 tons", "value": 4500, "source": "https://kids.kiddle.co/Maunsell_Forts"},
+  {"claim": "Fort Roughs (the first) built in dry dock at Red Lion Wharf, Gravesend; towed out and sunk with crew aboard in February 1942", "source": "https://en.wikipedia.org/wiki/HM_Fort_Roughs"},
+  {"claim": "While being sunk, the first fort listed about 30 degrees before righting itself and settling on the seabed", "value": 30, "source": "https://www.wadhursthistorysociety.org/mausell-forts/"},
+  {"claim": "Four naval forts: Rough Sands (Roughs), Sunk Head, Tongue Sands, Knock John; all placed in 1942 (Roughs Feb 1942, Knock John ready 1 Aug 1942)", "value": 4, "year": 1942, "source": "https://military-history.fandom.com/wiki/Maunsell_Forts"},
+  {"claim": "Army forts: seven towers (control tower, gun towers and an off-set searchlight tower) linked by steel walkways", "value": 7, "source": "https://www.atlasobscura.com/places/maunsell-army-sea-forts"},
+  {"claim": "Each army tower stood on four hollow reinforced concrete legs supporting a steel house", "value": 4, "source": "https://thecretefleet.com/blog/f/concrete-curiosities-%E2%80%93-edition-10---maunsell-army-sea-forts"},
+  {"claim": "Red Sands towers built at Gravesend, each towed out between two barges and sunk into position, placed July-Sept 1943", "value": 2, "source": "https://project-redsand.com/history-army-forts/"},
+  {"claim": "Three Army forts in the Thames: Nore, Red Sands, Shivering Sands", "value": 3, "source": "https://project-redsand.com/history-army-forts/"},
+  {"claim": "Shivering Sands is 14.8 km (9.2 miles) from the nearest land; towers built on land and floated out in 1943", "value": 14.8, "source": "https://en.wikipedia.org/wiki/Shivering_Sands_Army_Fort"},
+  {"claim": "Rounded: 'about fifteen kilometres from land' from 14.8 km", "value": 15, "derived": true, "source": "derived from 14.8 km"},
+  {"claim": "Red Sands is the only army fort with all seven towers remaining", "value": 7, "source": "https://www.historyhit.com/locations/maunsell-forts/"},
+  {"claim": "Knock John and Roughs navy forts survive; Red Sands and Shivering Sands army forts still standing", "source": "https://military-history.fandom.com/wiki/Maunsell_Forts"},
+  {"claim": "Rounded: 'more than eighty years later' = placed 1942-43, still standing in 2026 (83-84 years)", "value": 80, "derived": true, "source": "derived from 1942/1943 placement dates"},
+  {"claim": "Red Sands main defects: concrete delamination and corrosion; needs new steel cross bracing; volunteer group Project Redsand maintains it (e.g. replacing handrails with galvanised steel)", "source": "https://www.kentonline.co.uk/herne-bay/news/plans-to-restore-maunsell-forts-off-kent-coast-revealed-251381/"},
+  {"claim": "Forts later used by pirate radio stations in the 1960s (Red Sands 1964-67)", "source": "https://www.atlasobscura.com/places/maunsell-army-sea-forts"}
+ ]
+}

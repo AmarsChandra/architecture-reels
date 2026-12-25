@@ -1,0 +1,97 @@
+{
+ "slug": "coober-pedy",
+ "title": "How Coober Pedy was designed",
+ "sentences": [
+  {
+   "text": "You need homes in an outback opal town where the shade tops forty degrees and timber is scarce.",
+   "visual": "heat shimmer over red desert, mine trucks and miners, sun blazing, thermometer 40"
+  },
+  {
+   "text": "So you start simple, with a tin shack.",
+   "visual": "tin shack pops up piece by piece on the plain"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on shack, roof glowing red"
+  },
+  {
+   "text": "By noon it's an oven, and with under one hundred and fifty millimetres of rain a year, nothing grows to shade it.",
+   "visual": "shack glows hot, sad person fanning, heat waves, label 150 mm"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "camera swings to the hillside"
+  },
+  {
+   "text": "The miners already work down holes, and down there it's cool.",
+   "visual": "cutaway: miners with lamps in a shaft, blue cool glow"
+  },
+  {
+   "text": "So instead of building up, you dig into the hillside, and call it a dugout.",
+   "visual": "front door cut into the hill face, diggers with picks, dust"
+  },
+  {
+   "text": "The ground is sandstone and siltstone, soft enough to carve, but stable enough that your ceiling is just the rock.",
+   "visual": "close on fresh-cut wall, rock layers, chips flying, label SANDSTONE"
+  },
+  {
+   "text": "Trouble is, a cave with one door gets stuffy fast.",
+   "visual": "grey haze fills the room, bubble"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on hilltop"
+  },
+  {
+   "text": "You bore an air shaft up to the surface, and cap it with mesh so snakes stay out.",
+   "visual": "shaft drills up, pipe pops out of hilltop, air particles stream, mesh cap"
+  },
+  {
+   "text": "All that rock keeps you between twenty three and twenty five degrees all year, without air conditioning.",
+   "visual": "two thermometers: surface swings, underground steady, label 23-25"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "camera dives through the rooms"
+  },
+  {
+   "text": "Need another bedroom? Just dig further, and sometimes the new wall sparkles with opal.",
+   "visual": "new room carved, opal flecks glint in the wall"
+  },
+  {
+   "text": "These days, tunnelling machines chew out rooms instead of picks and shovels.",
+   "visual": "tunnelling machine with spinning cutter head, dust spray"
+  },
+  {
+   "text": "Soon a church, a hotel and shops get dug underground too.",
+   "visual": "cutaway row of underground buildings, people walking"
+  },
+  {
+   "text": "But up top, over two hundred and fifty thousand mine shafts riddle the opal fields, between pale mullock heaps.",
+   "visual": "aerial over moonscape of mullock heaps and holes, counter",
+   "say": "But up top, over two hundred and fifty thousand mine shafts riddle the opal fields, between pale mull-uck heaps."
+  },
+  {
+   "text": "Warning signs dot the ground, and the local advice is simple: never walk backwards.",
+   "visual": "warning signs pop up, person stepping near an open shaft"
+  },
+  {
+   "text": "Gus the pigeon spots a sparkle on a mullock heap and guards it. It's a bottle cap.",
+   "visual": "Gus on heap, glinting bottle cap, bubble",
+   "say": "Gus the pigeon spots a sparkle on a mull-uck heap and guards it. It's a bottle cap."
+  },
+  {
+   "text": "For the grand finale, the whole town follows, with around fifteen hundred homes underground.",
+   "visual": "many hills light up with doors and vent pipes, label 1,500"
+  },
+  {
+   "text": "And that, my friend, is how you design Coober Pedy in South Australia.",
+   "say": "And that, my friend, is how you design Koober Peedee in South Australia.",
+   "visual": "golden hour hero shot of the dugout hill, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a vent pipe, camera moving"
+  }
+ ]
+}

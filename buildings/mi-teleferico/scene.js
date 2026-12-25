@@ -132,7 +132,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   LINES.forEach(L => L.sup.forEach(s => blockers.push([s.p.x, s.p.z, s.st ? 19 : 3.2])));
   roadPts.forEach(p => blockers.push([p[0], p[2], 5.5]));
   const nearRoad = (x, z, r) => blockers.some(([bx, bz, br]) => Math.abs(bx - x) < br + r && Math.abs(bz - z) < br + r && Math.hypot(bx - x, bz - z) < br + r);
-  const tramClear = (x, z) => Math.abs(x - TRAM_X) < 8 && z < TRAM_Z0 + 8 && z > TRAM_Z1 - 8;
+  const tramClear = (x, z) => Math.abs(x - TRAM_X) < 4.2 && z < TRAM_Z0 + 8 && z > TRAM_Z1 - 8;
   const r = rng(2014), houseList = [];
   const brick = [0xb5523b, 0xc0623f, 0xa84a36, 0xc97a52, 0xd08a5e, 0xb86448, 0xe0c9a6, 0xd9d2c4, 0x9fb6c8, 0xe7b75a];
   const CELL = 8.5;
@@ -152,8 +152,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const houses = inst(scene, houseMat, houseList);
   // rooftop clutter: water tanks / rebar stubs on some roofs (detail for close shots)
   const tankList = [];
-  houseList.forEach((hs, i) => { if (i % 3 === 0) tankList.push({ p: [hs.p[0] + hs.s[0] * 0.2, hs.p[1] + hs.s[1] / 2 + 0.5, hs.p[2] - hs.s[2] * 0.2], s: [1.1, 1, 1.1], c: i % 2 ? 0x2f6fb0 : 0x3a3f47 }); });
-  inst(scene, new THREE.MeshStandardMaterial({ roughness: 0.7 }), tankList);
+  houseList.forEach((hs, i) => { if (i % 3 === 0) tankList.push({ h: i, p: [hs.p[0] + hs.s[0] * 0.2, hs.p[1] + hs.s[1] / 2 + 0.5, hs.p[2] - hs.s[2] * 0.2], s: [1.1, 1, 1.1], c: i % 2 ? 0x2f6fb0 : 0x3a3f47 }); });
+  const tanks = inst(scene, new THREE.MeshStandardMaterial({ roughness: 0.7 }), tankList);
+  const tankOf = new Map(tankList.map((tk, j) => [tk.h, j]));
   console.error(`mi-teleferico: ${houseList.length} houses`);
 
   // =============== road + minibuses ===============
@@ -446,7 +447,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   // S5: tram slips back down
   dir.follow(T0(5), (t, u) => {
-    const p = tramPath.at(tramS(t)); return { pos: [p.x + 20 - 6 * u, p.y + 6 + 3 * u, p.z + 6 + 8 * u], look: [p.x, p.y + 2, p.z - 3] };
+    const p = tramPath.at(tramS(t)); return { pos: [p.x + 17 - 5 * u, p.y + 7 + 3 * u, p.z + 6 + 8 * u], look: [p.x, p.y + 3.5, p.z - 6] };
   });
   // S6-S7: look up the wall, towers rise and the cable strings
   dir.add({ t0: T0(6), from: { pos: [100, 32, 66], look: [40, 50, -40] }, to: { pos: [118, 68, 0], look: [40, 120, -210] }, drift: 0.2, push: 0.08 });
@@ -495,6 +496,28 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(20), orbit: { center: [gt.x, gt.y + gh, gt.z], radius: 9, radius2: 6.5, height: 4.5, height2: 3.2, a0: 2.3, a1: 1.1, lookY: 1.2 }, push: 0 });
 
   // HUD placement + keep world bubbles out of the caption band
+  // camera safety: never below the terrain, and hide any house (and its roof tank) the camera or its near view ray passes through
+  const hidden = [];
+  const _f = new THREE.Vector3(), _q = new THREE.Vector3();
+  dir.post.push((t, cam) => {
+    cam.getWorldDirection(_f);
+    const gy = H(cam.position.x, cam.position.z) + 3;
+    if (cam.position.y < gy) { const tgt = cam.position.clone().addScaledVector(_f, 25); cam.position.y = gy; cam.lookAt(tgt); cam.updateMatrixWorld(); cam.getWorldDirection(_f); }
+    for (const i of hidden) { const hs = houseList[i]; setInst(houses, i, hs.p, hs.s, hs.r); const j = tankOf.get(i); if (j != null) setInst(tanks, j, tankList[j].p, tankList[j].s); }
+    hidden.length = 0;
+    const pts = []; for (let d = 0; d <= 14; d += 1) pts.push(_q.copy(cam.position).addScaledVector(_f, d).clone());
+    const c = cam.position;
+    for (let i = 0; i < houseList.length; i++) {
+      const hs = houseList[i];
+      if (Math.abs(hs.p[0] - c.x) > 30 || Math.abs(hs.p[2] - c.z) > 30) continue;
+      const hx = hs.s[0] / 2 + 1.6, hy = hs.s[1] / 2 + 1.6, hz = hs.s[2] / 2 + 1.6;
+      if (pts.some(q => Math.abs(q.x - hs.p[0]) < hx && Math.abs(q.y - hs.p[1]) < hy && Math.abs(q.z - hs.p[2]) < hz)) {
+        hidden.push(i); setInst(houses, i, [0, -999, 0], [0.001, 0.001, 0.001]);
+        const j = tankOf.get(i); if (j != null) setInst(tanks, j, [0, -999, 0], [0.001, 0.001, 0.001]);
+      }
+    }
+    houses.instanceMatrix.needsUpdate = true; tanks.instanceMatrix.needsUpdate = true;
+  });
   dir.post.push((t, cam) => {
     hudItems.forEach(h => {
       if (t < h.t0 || t >= h.t1) { h.spr.visible = false; return; }

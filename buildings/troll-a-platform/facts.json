@@ -1,0 +1,90 @@
+{
+ "building": "Troll A platform (concrete gravity base structure, Condeep type)",
+ "city": "Troll gas field, Norwegian North Sea (built at Hinna near Stavanger and at Vats, Norway)",
+ "architect": "Norwegian Contractors (GBS design and construction)",
+ "year": 1995,
+ "facts": [
+  {
+   "claim": "The platform stands in about 303 m of water in the Norwegian Trench",
+   "value": 303,
+   "source": "https://www.osti.gov/biblio/400902 ; https://www.osti.gov/biblio/423151"
+  },
+  {
+   "claim": "Spoken as 'three hundred metres of North Sea': rounded from the 303 m water depth",
+   "value": 300,
+   "derived": true,
+   "source": "derived from the 303 m water depth (OSTI 400902)"
+  },
+  {
+   "claim": "Gravity base structure: the platform sits on the seabed under its own weight; concrete skirts penetrate the seabed, eliminating the need for piling or complex anchoring",
+   "source": "https://www.akersolutions.com/what-we-do/fixed-and-floating-solutions/gbs/gbs-cases/troll-a"
+  },
+  {
+   "claim": "Condeep substructure with 19 caisson cells and four shafts (legs)",
+   "value": 19,
+   "source": "https://www.osti.gov/biblio/433632 ; https://cir.nii.ac.jp/crid/1360298343088267008"
+  },
+  {
+   "claim": "The concrete structure is 369 m high; leg walls are over 1 m thick and were formed in a single continuous pour",
+   "value": 369,
+   "source": "https://en.wikipedia.org/wiki/Troll_A_platform"
+  },
+  {
+   "claim": "Condeep shafts were slipformed: jacks lift the formwork continuously while concrete is placed, with work going round the clock to avoid cold joints and cracks (documented for Statfjord A and Gullfaks C, same method)",
+   "source": "https://statfjord.industriminne.no/en/2018/04/04/building-the-statfjord-a-gbs/ ; https://gullfaks.industriminne.no/en/main-slipforming-shaft-slipforming-and-mechanical-outfitting/"
+  },
+  {
+   "claim": "Base construction began in July 1991 in the dry dock at Hinna outside Stavanger; the floating base was moved to the deep fjord at Vats, lowered deep into the water and mated with the steel deck",
+   "source": "https://en.wikipedia.org/wiki/Troll_A_platform ; https://equinor.industriminne.no/en/troll-a-giant-move-from-fjord-to-field"
+  },
+  {
+   "claim": "Ten tugs towed the platform from Vats to the Troll field in May 1995",
+   "value": 10,
+   "source": "https://equinor.industriminne.no/en/troll-a-giant-move-from-fjord-to-field ; https://www.offshore-mag.com/equipment-engineering/article/16762624/troll-and-heidrun-end-of-an-era-or-forerunners-of-a-modern-world"
+  },
+  {
+   "claim": "The tow covered about 200 km and took seven days (10-17 May 1995)",
+   "value": 200,
+   "source": "https://en.wikipedia.org/wiki/Condeep ; https://equinor.industriminne.no/en/troll-a-giant-move-from-fjord-to-field"
+  },
+  {
+   "claim": "Guinness World Records: Troll A is the tallest man-made object ever moved (472 m, 1995)",
+   "value": 472,
+   "source": "https://www.guinnessworldrecords.com/world-records/86725-tallest-object-manmade-moved"
+  },
+  {
+   "claim": "Installation by controlled ballasting: compartments were flooded so the structure sank until it touched the seabed, and further ballasting drove the skirts in; no crane was used",
+   "source": "https://eehl.net/troll-a ; https://www.osti.gov/biblio/423151"
+  },
+  {
+   "claim": "Foundation soils at the Troll field required skirts to a record-breaking 36 m depth; the upper 74 m of soil is normally consolidated clay, soft to firm near the seabed",
+   "value": 36,
+   "source": "https://www.osti.gov/biblio/423151 ; https://www.osti.gov/biblio/400902"
+  },
+  {
+   "claim": "Total height of the platform is 472 m (1,549 ft)",
+   "value": 472,
+   "source": "https://en.wikipedia.org/wiki/Condeep ; https://www.guinnessworldrecords.com/world-records/86725-tallest-object-manmade-moved"
+  },
+  {
+   "claim": "Eiffel Tower is 330 m tall including antennas",
+   "value": 330,
+   "source": "https://www.skyscrapercenter.com/paris/eiffel-tower/9410"
+  },
+  {
+   "claim": "Empire State Building is 443.2 m (1,454 ft) to the tip of its antenna",
+   "value": 443,
+   "source": "https://www.skyscrapercenter.com/building/empire-state-building/261 ; https://esbnyc.com/about/facts-figures"
+  },
+  {
+   "claim": "Derived: 472 m total height exceeds both the Eiffel Tower (330 m) and the Empire State Building to its antenna tip (443.2 m)",
+   "derived": true,
+   "source": "derived from the 472 m, 330 m and 443.2 m figures above"
+  },
+  {
+   "claim": "Derived: of the 472 m total height, about 303 m (roughly two thirds) is below the waterline",
+   "derived": true,
+   "source": "derived from the 472 m height and the 303 m water depth"
+  }
+ ]
+}
