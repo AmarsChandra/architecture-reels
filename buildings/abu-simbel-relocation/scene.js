@@ -104,6 +104,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // boats on the river
   const boats = []; for (let n = 0; n < 9; n++) { const g = felucca(kit, scene, n % 3 ? 0xf4f1ea : 0xf0d9a8); boats.push({ g, z: 50 + n * 13, v: (n % 2 ? -1 : 1) * (4 + (n % 4) * 1.5), x0: n * 61 }); }
 
+  // ground clutter: pebbles + scrub on the terrace and plateau, stacks of numbered blocks in the yards
+  const rG = rng(77), peb = [], skipNew = (x, z) => (Math.abs(x - GX) < 34 && z < -188) || (Math.abs(x - SX) < 24 && z < -190);
+  for (let k = 0; k < 700; k++) { const x = -220 + rG() * 440, z = 2 + rG() * 31; if ((Math.abs(x - GX) < 26 || Math.abs(x - SX) < 19) && z < 6) continue; const s = 0.4 + rG() * 1.4; peb.push({ p: [x, s * 0.2, z], s: [s * 1.4, s * 0.7, s], r: rG() * 3, c: ROCK[Math.floor(rG() * 5)] }); }
+  for (let k = 0; k < 1600; k++) { const x = -190 + rG() * 400, z = -152 - rG() * 200; if (skipNew(x, z)) continue; const s = 0.5 + rG() * 1.8; peb.push({ p: [x, 65 + s * 0.2, z], s: [s * 1.4, s * 0.7, s], r: rG() * 3, c: [0xd8b37c, 0xc99d62, 0xe2c08a, 0xb98b55][k % 4] }); }
+  instBoxes(scene, kit.mat(0xffffff, { unique: true }), peb, true, new THREE.IcosahedronGeometry(0.62, 0));
+  const stackList = [];
+  for (let k = 0; k < 44; k++) { const row = Math.floor(k / 11), col = k % 11; const x = YARD.x - 26 + col * 5.2, z = YARD.z - 8 + row * 5.5; if (Math.abs(x - YARD.x) < 6 && Math.abs(z - YARD.z) < 5) continue; stackList.push({ p: [x, 1.2, z], s: [3.6, 2.4, 2.4], c: [0xd9a466, 0xd09a5c, 0xe0ae70, 0xc98f52][k % 4] }); if (k % 3 === 0) stackList.push({ p: [x, 3.6, z], s: [3.6, 2.4, 2.4], c: 0xe6b97c }); }
+  const yardStacks = instBoxes(scene, kit.mat(0xffffff, { unique: true }), stackList);
+  const plStack = [];
+  for (let k = 0; k < 60; k++) { const x = GX - 70 + (k % 15) * 5.2, z = -165 - Math.floor(k / 15) * 5.4; plStack.push({ p: [x, 66.2, z], s: [3.6, 2.4, 2.4], c: [0xd9a466, 0xd09a5c, 0xe0ae70, 0xc98f52][k % 4] }); }
+  for (let k = 0; k < 40; k++) { const x = SX + 30 + (k % 8) * 5.2, z = -175 - Math.floor(k / 8) * 5.4; plStack.push({ p: [x, 66.2, z], s: [3.6, 2.4, 2.4], c: [0xd9a466, 0xd09a5c, 0xe0ae70, 0xc98f52][k % 4] }); }
+  const plateStacks = instBoxes(scene, kit.mat(0xffffff, { unique: true }), plStack);
+  const crew2 = crowdInst(scene, kit, 40);
+  const cw2 = []; for (let k = 0; k < 40; k++) cw2.push({ x: GX - 60 + rG() * 150, z: -158 - rG() * 40, v: (rG() < 0.5 ? -1 : 1) * (1.3 + rG()) });
+  const cr2 = kit.crane(scene, [SX + 70, -285], 62, 50); cr2.group.position.y = 65;
+
   // ---------------- props for each beat ----------------
   // S4 dam around the temples (U-shape) + S5 leaks + pumps
   const DAMZ = 42, damMat = kit.mat(0xc9c3b6, { unique: true });
@@ -242,7 +258,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const L = (text, pos, h, opts) => { const s = kit.label(scene, text, pos, h, opts); s.userData.anchor = V3(...pos); s.visible = false; guarded.push(s); return s; };
   const B = (text, pos, h) => { const s = kit.bubble(scene, text, pos, h); s.userData.anchor = V3(...pos); s.visible = false; guarded.push(s); return s; };
   const lblYears = L('3,000+ YEARS AGO', [GX, 44, 0], 5.2);
-  const lblRock = L('ONE SOLID ROCK', [GX + 35, 58, -25], 10);
+  const lblRock = L('ONE SOLID ROCK', [GX + 25, 46, -20], 9);
   const lblDam = L('PLAN A: DAM', [0, 34, DAMZ], 11);
   const lblPump = L('PUMP FOREVER', [20, 15, DAMZ - 4], 3.6);
   const lblJack = L('PLAN B: JACKS', [GX, 52, 2], 7);
@@ -277,6 +293,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const gapV = tmpV.set((c.x - T.cen.x) * g, (c.y - T.cen.y) * g * 0.6, (c.z - T.cen.z) * g * 0.8);
     const r = T.rank[b], s0 = MV0 + r * STAG, k = clamp((t - s0) / TRAVEL), e = ease.inOut(k);
     out.copy(gapV).multiplyScalar(1 - e).addScaledVector(MOVE, e); out.y += Math.sin(k * Math.PI) * 38;
+    if (t > T0(9) && t < T0(10) + 0.5) { const ts = T0(9) + 0.25 + ((T.base.x + c.x + 55) / 120) * 2.2 + (c.y / 34) * 0.35; const d = (t - ts) / 0.22; out.y += 2.2 * Math.exp(-d * d); }
     return out;
   }
   const headWorld = (t, out) => { const b = GT.blockOf(HEAD.toArray()); blockOffset(0, b, t, out); return out.add(HEAD).add(gtG.position); };
@@ -310,6 +327,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     crowd.done();
     for (let i = 0; i < NT; i++) { const p = tr[i]; tour.set(i, p.x + Math.sin(t * 0.6 + i) * 3 + p.v * (t - T0(20)), 65, p.z + Math.cos(t * 0.5 + i) * 1.5, t >= T0(20) - 0.05 ? 1 : 0); }
     tour.done();
+    yardStacks.visible = t < T0(16); plateStacks.visible = t < T0(18);
+    for (let i = 0; i < 40; i++) { const w = cw2[i]; const x = GX - 60 + ((((w.x - GX + 60) + w.v * t) % 150) + 150) % 150; crew2.set(i, x, 65 + Math.abs(Math.sin(t * 8 + i)) * 0.1, w.z, t >= T0(15) && t < T0(20) ? 1 : 0); }
+    crew2.done();
+    cr2.group.visible = t >= T0(15) && t < T0(18); if (cr2.group.visible) { const a = t * 0.6; cr2.aim(SX + 70 + Math.cos(a) * 40, 15 + Math.sin(t * 1.3) * 6, -285 + Math.sin(a) * 40); }
 
     // S1 carving: rock in front of the facade disappears top-down, with chips
     const carve = t < T0(1) ? 1 : prog(t, T0(1) + 0.2, D(1) - 0.6, ease.linear);
@@ -442,31 +463,31 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S2 Gus lands on a colossus' crown
   shot(T0(2), [cx2 + 12, 26, 13], [cx2, 21.5, -2.6], [cx2 + 6, 23, 8], [cx2, 21.5, -2.6], { push: 0.04, drift: 0.3 });
   // S3 x-ray: the temple is hollowed out of solid rock
-  dir.add({ t0: T0(3), orbit: { center: [GX + 25, 0, -25], radius: 120, radius2: 96, height: 72, height2: 58, a0: 0.75, a1: 0.15, lookY: 8 }, push: 0 });
+  dir.add({ t0: T0(3), orbit: { center: [GX + 20, 0, -25], radius: 88, radius2: 66, height: 56, height2: 44, a0: 1.0, a1: -0.2, lookY: 8 }, push: 0, drift: 0.1 });
   // S4 the dam rises around the temples
-  shot(T0(4), [-120, 30, 150], [0, 6, 30], [70, 26, 128], [20, 6, 30], { push: 0.05, drift: 0.15 });
+  shot(T0(4), [-75, 14, 92], [-25, 7, 40], [55, 12, 80], [30, 7, 40], { ease: ease.linear, push: 0.05, drift: 0.15 });
   // S5 leaks + pumps (low, inside the dam)
   shot(T0(5), [-30, 6, 14], [-10, 7, DAMZ], [22, 5, 18], [30, 7, DAMZ], { push: 0.05, drift: 0.15 });
   // S6–S7 jacks lift the whole temple, then it cracks
-  dir.add({ t0: T0(6), orbit: { center: [GX, 6, 0], radius: 66, radius2: 50, height: 6, height2: 22, a0: 0.95, a1: -0.25, lookY: 14 }, push: 0 });
+  dir.add({ t0: T0(6), orbit: { center: [GX, 6, 0], radius: 52, radius2: 40, height: 5, height2: 20, a0: 1.05, a1: -0.85, lookY: 14 }, push: 0, drift: 0.1 });
   // S8–S9 the twist: it splits into blocks
-  shot(T0(8), [GX + 70, 34, 78], [GX + 12, 14, 0], [GX + 32, 24, 46], [GX + 4, 16, 0], { push: 0.06, drift: 0.22 });
+  shot(T0(8), [GX + 62, 30, 66], [GX + 12, 14, 0], [GX + 8, 20, 38], [GX - 2, 16, 0], { push: 0.06, drift: 0.3 });
   // S10 hand saws at a colossus' face (follows the block)
   dir.follow(T0(10), (t, u) => { const h = headWorld(t, V3(0, 0, 0)), ps = pSaw.position, k = ease.inOut(clamp((u - 0.25) / 0.4)); const L = ps.clone().add(V3(0, 0.5, 0)).lerp(V3(h.x + 1, h.y - 1.2, h.z), k); const a = lerp(0.6, -0.15, u), r = lerp(18, 11, u); return { pos: [L.x + Math.sin(a) * r, L.y + 3 - u * 1.5, L.z + Math.cos(a) * r], look: L.toArray() }; });
   // S11–S12 crumbling block, resin injection
-  dir.add({ t0: T0(11), orbit: { center: [YARD.x, 1.2, YARD.z], radius: 7.5, radius2: 6, height: 3.6, height2: 4.6, a0: 0.25, a1: 1.5, lookY: 0.6 }, push: 0 });
+  dir.add({ t0: T0(11), orbit: { center: [YARD.x, 1.2, YARD.z], radius: 7.5, radius2: 5.5, height: 3.2, height2: 4.4, a0: -0.3, a1: 2.4, lookY: 0.6 }, push: 0, drift: 0.2 });
   // S13 Gus vs the block
-  dir.add({ t0: T0(13), orbit: { center: [YARD.x, blockTop, YARD.z], radius: 6, radius2: 3.8, height: 1.8, height2: 1.0, a0: -0.5, a1: 0.5, lookY: 0.5 }, push: 0 });
+  dir.add({ t0: T0(13), orbit: { center: [YARD.x, blockTop, YARD.z], radius: 6, radius2: 3.6, height: 1.8, height2: 1.0, a0: -0.9, a1: 0.9, lookY: 0.5 }, push: 0, drift: 0.2 });
   // S14–S15 the blocks fly up and back
-  shot(T0(14), [GX + 105, 52, 10], [GX, 32, -30], [GX + 100, 86, -125], [GX, 80, -175], { ease: ease.inOut, push: 0.05, drift: 0.1, raw: true });
+  shot(T0(14), [GX + 105, 52, 10], [GX, 32, -30], [GX + 100, 86, -125], [GX, 80, -175], { ease: ease.linear, push: 0.05, drift: 0.1, raw: true });
   // S16–S17 the new site from behind: no cliff, then domes + hill
-  dir.add({ t0: T0(16), orbit: { center: [GX + 25, 65, -225], radius: 92, radius2: 78, height: 44, height2: 34, a0: Math.PI - 0.75, a1: Math.PI + 0.35, lookY: 12 }, push: 0 });
+  dir.add({ t0: T0(16), orbit: { center: [GX + 25, 65, -225], radius: 74, radius2: 60, height: 30, height2: 26, a0: Math.PI - 1.1, a1: Math.PI + 0.7, lookY: 12 }, push: 0, drift: 0.1 });
   // S18–S19 sunrise beam: from the lake into the halls
-  dir.follow(T0(18), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(GX + 72, GX + 26, k), lerp(76, 72, k), lerp(-192, -240, k)], look: [GX, lerp(69, 68, k), lerp(-212, -256, k)] }; });
+  dir.follow(T0(18), (t, u) => { const k = 0.35 * u + 0.65 * ease.inOut(u); return { pos: [lerp(GX + 60, GX + 18, k), lerp(78, 71, k), lerp(-185, -246, k)], look: [GX, lerp(69, 68, k), lerp(-212, -256, k)] }; });
   // S20 golden reveal
-  dir.add({ t0: T0(20), orbit: { center: [GX + 32, 65, -215], radius: 150, radius2: 112, height: 48, height2: 32, a0: 0.6, a1: -0.25, lookY: 16 }, push: 0 });
+  dir.add({ t0: T0(20), orbit: { center: [GX + 32, 65, -215], radius: 118, radius2: 84, height: 34, height2: 24, a0: 0.95, a1: -0.55, lookY: 16 }, push: 0, drift: 0.1 });
   // S21 Gus on top of the artificial hill
-  dir.follow(T0(21), (t, u) => { const p = [GX, 65 + 27 + 7, -236]; const a = lerp(-0.2, 1.0, u), r = lerp(16, 10, u); return { pos: [p[0] + Math.sin(a) * r, p[1] + 5 - u * 2.5, p[2] + Math.cos(a) * r], look: [p[0], p[1] + 1.5, p[2]] }; });
+  dir.follow(T0(21), (t, u) => { const p = [GX, 65 + 27 + 7, -236]; const a = lerp(-0.6, 1.6, u), r = lerp(13, 7.5, u); return { pos: [p[0] + Math.sin(a) * r, p[1] + 4 - u * 2, p[2] + Math.cos(a) * r], look: [p[0], p[1] + 1.5, p[2]] }; });
 
   const guard = overlayGuard(camera, guarded);
   dir.after.push(guard);

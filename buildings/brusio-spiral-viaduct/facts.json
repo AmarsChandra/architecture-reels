@@ -1,0 +1,82 @@
+{
+ "building": "Brusio Spiral Viaduct (Bernina line)",
+ "city": "Brusio, Valposchiavo, Graubuenden, Switzerland",
+ "architect": "Bernina railway engineers (built 1907-1908)",
+ "year": 1908,
+ "facts": [
+  {
+   "claim": "The Bernina line is an adhesion railway (no rack) with a maximum gradient of 7% (70 per mille), one of the steepest adhesion railways in the world",
+   "value": 7,
+   "source": "https://en.wikipedia.org/wiki/Bernina_railway_line; https://www.graubuenden.ch/de/sehenswuerdigkeiten/bauwerke/viadukte"
+  },
+  {
+   "claim": "The spiral viaduct immediately south of Brusio was required to keep the line's grade within its 7% maximum",
+   "source": "https://en.wikipedia.org/wiki/Brusio_spiral_viaduct"
+  },
+  {
+   "claim": "Spoken as 'seven metres for every hundred metres': 7% = 7 m of height per 100 m of track",
+   "value": 100,
+   "source": "derived from the 7% maximum gradient",
+   "derived": true
+  },
+  {
+   "claim": "Nine stone arches, each with a 10 m span",
+   "value": [
+    9,
+    10
+   ],
+   "source": "https://rhb.ch/it/blog/the-brusio-circular-viaduct-a-portrait; https://en.wikipedia.org/wiki/Brusio_spiral_viaduct"
+  },
+  {
+   "claim": "Curve radius 70 m (Wikipedia gives the whole 360-degree curve as 50 to 70 m radius)",
+   "value": 70,
+   "source": "https://rhb.ch/it/blog/the-brusio-circular-viaduct-a-portrait; https://portacultura.gr.ch/api/records/building-219/export"
+  },
+  {
+   "claim": "The train turns 360 degrees and passes underneath its own track, leaving the loop through one of the viaduct's arches",
+   "source": "https://www.myswitzerland.com/en/experiences/circling-trains-in-brusio/; https://rhb.ch/it/blog/the-brusio-circular-viaduct-a-portrait"
+  },
+  {
+   "claim": "Spoken as 'over four hundred metres of track' per lap: circumference of a 70 m radius circle = 2 x pi x 70 = about 440 m, which is over 400 m",
+   "value": 400,
+   "source": "derived from the 70 m radius",
+   "derived": true
+  },
+  {
+   "claim": "Spoken as 'helps the line win about thirty metres of height': the circular viaduct was designed so the railway could gain 30 m of altitude in the smallest space (Suesskind engineering flyer on the viaduct's restoration). Exact per-lap gain not independently confirmed; structure height given as 7-17 m",
+   "value": 30,
+   "source": "https://issuu.com/suesskindsgd/docs/flyer_lowpdf",
+   "derived": true
+  },
+  {
+   "claim": "Built 1907-1908; opened 1 July 1908 with the Tirano-Poschiavo section of the Bernina line",
+   "value": 1908,
+   "source": "https://en.wikipedia.org/wiki/Brusio_spiral_viaduct; https://www.graubuenden.ch/de/sehenswuerdigkeiten/bauwerke/viadukte"
+  },
+  {
+   "claim": "The Bernina line crosses the Bernina Pass in the open, without a summit tunnel; its highest point is Ospizio Bernina at 2,253 m, the highest point of the line",
+   "value": 2253,
+   "source": "https://en.wikipedia.org/wiki/Ospizio_Bernina_railway_station; https://en.wikipedia.org/wiki/Bernina_Pass"
+  },
+  {
+   "claim": "The line runs from the pass down to Tirano in Italy, an elevation difference of 1,824 m",
+   "value": 1824,
+   "source": "https://en.wikipedia.org/wiki/Bernina_railway_line"
+  },
+  {
+   "claim": "Spoken as 'about eighteen hundred metres': 1,824 m rounded to 1800 m",
+   "value": 1800,
+   "source": "derived from the 1,824 m elevation difference",
+   "derived": true
+  },
+  {
+   "claim": "The Rhaetian Railway in the Albula / Bernina Landscapes (Albula and Bernina lines, Switzerland and Italy) was inscribed on the UNESCO World Heritage List in 2008",
+   "value": 2008,
+   "source": "https://whc.unesco.org/en/decisions/1499; https://whc.unesco.org/en/news/453"
+  },
+  {
+   "claim": "Viaduct height 7 to 17 m; length given as 110 m (Wikipedia) or 143 m (operator portrait) - not spoken because sources disagree",
+   "source": "https://rhb.ch/it/blog/the-brusio-circular-viaduct-a-portrait; https://en.wikipedia.org/wiki/Brusio_spiral_viaduct"
+  }
+ ]
+}

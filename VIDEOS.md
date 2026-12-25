@@ -1,6 +1,6 @@
 # All videos
 
-282 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+283 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -121,6 +121,7 @@
 | [Hong Kong–Zhuhai–Macau Bridge](videos/hong-kong-zhuhai-macau-bridge.mp4) | Pearl River Delta (Lingdingyang waters of the Pearl River Estuary) | 2018 | 79 s | [source](buildings/hong-kong-zhuhai-macau-bridge/) |
 | [Hoover Dam](videos/hoover-dam.mp4) | Black Canyon of the Colorado River (Nevada-Arizona border, near Boulder City) | 1936 | 79 s | [source](buildings/hoover-dam/) |
 | [Hotel Marqués de Riscal](videos/hotel-marques-de-riscal.mp4) | Elciego, Álava, Spain | 2006 | 68 s | [source](buildings/hotel-marques-de-riscal/) |
+| [Houston Astrodome (Harris County Domed Stadium)](videos/houston-astrodome.mp4) | Houston | 1965 | 80 s | [source](buildings/houston-astrodome/) |
 | [Hundertwasserhaus](videos/hundertwasserhaus.mp4) | Vienna, Austria | 1985 | 64 s | [source](buildings/hundertwasserhaus/) |
 | [ICEHOTEL](videos/icehotel.mp4) | Jukkasjärvi, Swedish Lapland, Sweden | 1989 | 71 s | [source](buildings/icehotel/) |
 | [Inntel Hotel Amsterdam-Zaandam](videos/inntel-hotel-zaandam.mp4) | Zaandam, Netherlands | 2010 | 69 s | [source](buildings/inntel-hotel-zaandam/) |

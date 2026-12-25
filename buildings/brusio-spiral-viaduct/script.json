@@ -1,0 +1,94 @@
+{
+ "slug": "brusio-spiral-viaduct",
+ "title": "How the Brusio Spiral Viaduct was designed",
+ "sentences": [
+  {
+   "text": "You need to run trains down a steep Alpine valley, on smooth steel wheels that barely grip.",
+   "visual": "train rushes downhill along the valley, village roofs, river, mountains"
+  },
+  {
+   "text": "So you start simple, and lay the track straight down the valley floor.",
+   "visual": "straight track unrolls down the slope, train starts down"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "close on wheels, Gus lands on the roof"
+  },
+  {
+   "text": "Steel on steel only grips up to about seven percent, so anything steeper turns your train into a sled.",
+   "visual": "train slides, wheels lock, sparks, label 7%"
+  },
+  {
+   "text": "Seven percent means dropping just seven metres for every hundred metres of track.",
+   "visual": "gradient triangle: 100 m along, 7 m down"
+  },
+  {
+   "text": "So you need a much longer path down the same hill.",
+   "visual": "track stretches out, too long for the valley"
+  },
+  {
+   "text": "Trouble is, at the village of Brusio, the valley leaves you no room to wander.",
+   "say": "Trouble is, at the village of Broo-zee-oh, the valley leaves you no room to wander.",
+   "visual": "narrow valley floor squeezed by mountains, village houses"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "track lifts and curls"
+  },
+  {
+   "text": "You bend the track into a full circle, so it loops right back over itself.",
+   "visual": "track draws a circle that crosses over its own line"
+  },
+  {
+   "text": "The train curls around, then dives underneath its own rails and keeps going.",
+   "visual": "follow the train around the loop and under the crossing"
+  },
+  {
+   "text": "But where the loop crosses itself, the upper track has nothing to stand on.",
+   "visual": "upper track floating in air, wobbling, warning"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on the gap"
+  },
+  {
+   "text": "You build a curving stone viaduct, nine arches, each ten metres wide, on a seventy metre radius.",
+   "visual": "stone arches pop up one by one along the curve, labels"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly low through an arch"
+  },
+  {
+   "text": "One lap adds over four hundred metres of track, and helps the line win about thirty metres of height.",
+   "visual": "lap traced in glowing line, height bar rises"
+  },
+  {
+   "text": "Gus the pigeon perches on the parapet, counts two trains, and it's the same train, twice.",
+   "visual": "Gus on viaduct, train passes below then above, bubble"
+  },
+  {
+   "text": "It opens in nineteen oh eight, on the Bernina line, which crosses the Alps into Italy with no tunnel under the pass.",
+   "say": "It opens in nineteen oh eight, on the Ber-nee-nah line, which crosses the Alps into Italy with no tunnel under the pass.",
+   "visual": "pull back over the pass, snowy peaks, train crossing in the open"
+  },
+  {
+   "text": "For the grand finale, the line tops out at two thousand two hundred and fifty three metres, then drops about eighteen hundred metres to Tirano.",
+   "say": "For the grand finale, the line tops out at two thousand two hundred and fifty three metres, then drops about eighteen hundred metres to Tee-rah-no.",
+   "visual": "height bar from summit to valley, train descends"
+  },
+  {
+   "text": "In two thousand eight, the line joins the UNESCO World Heritage list.",
+   "visual": "orbit of the viaduct with trains, label 2008"
+  },
+  {
+   "text": "And that, my friend, is how you design the Brusio Spiral Viaduct in Switzerland.",
+   "say": "And that, my friend, is how you design the Broo-zee-oh Spiral Viaduct in Switzerland.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus flies onto the parapet as the train loops"
+  }
+ ]
+}

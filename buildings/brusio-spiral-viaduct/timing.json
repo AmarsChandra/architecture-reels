@@ -1,0 +1,131 @@
+{
+ "duration": 81.215,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.557,
+   "text": "You need to run trains down a steep Alpine valley, on smooth steel wheels that barely grip."
+  },
+  {
+   "i": 1,
+   "t0": 4.677,
+   "t1": 7.956,
+   "text": "So you start simple, and lay the track straight down the valley floor."
+  },
+  {
+   "i": 2,
+   "t0": 8.076,
+   "t1": 8.953,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 9.073,
+   "t1": 14.58,
+   "text": "Steel on steel only grips up to about seven percent, so anything steeper turns your train into a sled."
+  },
+  {
+   "i": 4,
+   "t0": 14.7,
+   "t1": 18.787,
+   "text": "Seven percent means dropping just seven metres for every hundred metres of track."
+  },
+  {
+   "i": 5,
+   "t0": 18.907,
+   "t1": 21.093,
+   "text": "So you need a much longer path down the same hill."
+  },
+  {
+   "i": 6,
+   "t0": 21.213,
+   "t1": 25.353,
+   "text": "Trouble is, at the village of Brusio, the valley leaves you no room to wander."
+  },
+  {
+   "i": 7,
+   "t0": 25.473,
+   "t1": 26.25,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 8,
+   "t0": 26.37,
+   "t1": 29.974,
+   "text": "You bend the track into a full circle, so it loops right back over itself."
+  },
+  {
+   "i": 9,
+   "t0": 30.094,
+   "t1": 34.021,
+   "text": "The train curls around, then dives underneath its own rails and keeps going."
+  },
+  {
+   "i": 10,
+   "t0": 34.141,
+   "t1": 37.595,
+   "text": "But where the loop crosses itself, the upper track has nothing to stand on."
+  },
+  {
+   "i": 11,
+   "t0": 37.715,
+   "t1": 38.424,
+   "text": "Easy fix."
+  },
+  {
+   "i": 12,
+   "t0": 38.544,
+   "t1": 44.155,
+   "text": "You build a curving stone viaduct, nine arches, each ten metres wide, on a seventy metre radius."
+  },
+  {
+   "i": 13,
+   "t0": 44.275,
+   "t1": 45.22,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 14,
+   "t0": 45.34,
+   "t1": 50.701,
+   "text": "One lap adds over four hundred metres of track, and helps the line win about thirty metres of height."
+  },
+  {
+   "i": 15,
+   "t0": 50.821,
+   "t1": 55.679,
+   "text": "Gus the pigeon perches on the parapet, counts two trains, and it's the same train, twice."
+  },
+  {
+   "i": 16,
+   "t0": 55.799,
+   "t1": 62.15,
+   "text": "It opens in nineteen oh eight, on the Bernina line, which crosses the Alps into Italy with no tunnel under the pass."
+  },
+  {
+   "i": 17,
+   "t0": 62.27,
+   "t1": 70.169,
+   "text": "For the grand finale, the line tops out at two thousand two hundred and fifty three metres, then drops about eighteen hundred metres to Tirano."
+  },
+  {
+   "i": 18,
+   "t0": 70.289,
+   "t1": 74.01,
+   "text": "In two thousand eight, the line joins the UNESCO World Heritage list."
+  },
+  {
+   "i": 19,
+   "t0": 74.13,
+   "t1": 78.517,
+   "text": "And that, my friend, is how you design the Brusio Spiral Viaduct in Switzerland."
+  },
+  {
+   "i": 20,
+   "t0": 78.637,
+   "t1": 80.395,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

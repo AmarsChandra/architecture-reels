@@ -1,0 +1,94 @@
+{
+ "slug": "chek-lap-kok-airport",
+ "title": "How Chek Lap Kok Airport was designed",
+ "sentences": [
+  {
+   "text": "You need a new airport for Hong Kong, because at Kai Tak, jets land between apartment towers.",
+   "say": "You need a new airport for Hong Kong, because at Kye Tack, jets land between apartment towers.",
+   "visual": "jet banks low between apartment towers, laundry poles, people on rooftops"
+  },
+  {
+   "text": "Pilots aim at a checkerboard hill, then bank forty seven degrees just above the rooftops.",
+   "visual": "checkerboard hill, jet turns over rooftops, 47 degree arc label"
+  },
+  {
+   "text": "So you start simple: build a bigger airport somewhere flat.",
+   "visual": "runway slab drops into the city, map search"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "runway slab crashes into hills"
+  },
+  {
+   "text": "Hong Kong has almost no flat land, just steep hills and sea.",
+   "visual": "fly over green hills and water"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "close on a hilly island"
+  },
+  {
+   "text": "So you pick a hilly island, Chek Lap Kok, and blast its peaks from about one hundred twenty meters down to six.",
+   "say": "So you pick a hilly island, Check Lap Kawk, and blast its peaks from about one hundred twenty meters down to six.",
+   "visual": "blasts, peaks drop, 120 m -> 6 m label"
+  },
+  {
+   "text": "Most island airports start from empty sea, but yours starts with a mountain.",
+   "visual": "split: flat sea vs mountain"
+  },
+  {
+   "text": "Trouble is, the seabed is soft marine mud, and rock dumped on mud sinks.",
+   "visual": "cutaway: mud layer, rock sinks into it"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "dredger arrives"
+  },
+  {
+   "text": "So dredgers suck out the mud first, and refill the hole with clean sea sand.",
+   "visual": "cutaway: mud removed, sand pours in"
+  },
+  {
+   "text": "That takes about half the world's big suction dredgers.",
+   "visual": "dozens of dredgers circling, pumping sand"
+  },
+  {
+   "text": "Rock plus sand grows the island to about four times its size, nearly twelve hundred fifty hectares.",
+   "visual": "island platform grows outward, 4x label"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "runways paint on"
+  },
+  {
+   "text": "The terminal roof is a row of light steel vaults, each spanning thirty six meters, all pointing toward the planes.",
+   "visual": "vaults pop on one by one, arrows toward gates"
+  },
+  {
+   "text": "Gus the pigeon waddles onto the apron, and a marshaller waves him into a gate like a jumbo jet.",
+   "visual": "Gus on apron, marshaller with orange paddles"
+  },
+  {
+   "text": "But new land keeps settling, so the airport never stops measuring it.",
+   "visual": "ground dips, survey markers"
+  },
+  {
+   "text": "Satellites watch from orbit, and spot up to forty centimeters of sinking over two decades.",
+   "visual": "satellite passes, radar scan, 40 cm label"
+  },
+  {
+   "text": "For the grand finale, the Tsing Ma Bridge carries cars and trains out to the island, and in nineteen ninety eight, it opens.",
+   "say": "For the grand finale, the Ching Mah Bridge carries cars and trains out to the island, and in nineteen ninety eight, it opens.",
+   "visual": "suspension bridge with train, jets take off, 1998"
+  },
+  {
+   "text": "And that, my friend, is how you design Chek Lap Kok Airport in Hong Kong.",
+   "say": "And that, my friend, is how you design Check Lap Kawk Airport in Hong Kong.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the terminal roof"
+  }
+ ]
+}

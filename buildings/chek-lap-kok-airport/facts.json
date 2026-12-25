@@ -1,0 +1,92 @@
+{
+ "building": "Hong Kong International Airport at Chek Lap Kok",
+ "city": "Hong Kong",
+ "architect": "Foster + Partners (passenger terminal); Mott Connell / Arup (engineering); site preparation by an international dredging joint venture",
+ "year": 1998,
+ "facts": [
+  {
+   "claim": "At the old Kai Tak airport, aircraft landing on Runway 13 flew toward the orange-and-white checkerboard on Checkerboard Hill, then made a low (below about 600 ft / 180 m) right-hand turn of about 47 degrees over Kowloon City to line up with the runway, passing close to apartment blocks",
+   "source": "https://en.wikipedia.org/wiki/Kai_Tak_Airport ; https://en.wikipedia.org/wiki/Checkerboard_Hill ; https://www.atlasobscura.com/articles/kai-tak-hong-kong-airport-scary-landing",
+   "value": 47
+  },
+  {
+   "claim": "Lion Rock and the hills of Kowloon blocked a straight-in approach; Kai Tak had a single runway and could no longer handle growing traffic, so a replacement airport was needed",
+   "source": "https://en.wikipedia.org/wiki/Kai_Tak_Airport ; https://boskalis.com/about-us/projects/land-reclamation-check-lap-kok-airport-hong-kong"
+  },
+  {
+   "claim": "Hong Kong is mountainous with little flat land; the chosen site was the hilly island of Chek Lap Kok off north Lantau, picked for clear airspace",
+   "source": "https://www.cathaypacific.com/cx/en_GB/inspiration/hong-kong/hong-kongs-land-reclamation-past-present-future.html ; https://boskalis.com/about-us/projects/land-reclamation-check-lap-kok-airport-hong-kong"
+  },
+  {
+   "claim": "Chek Lap Kok island was levelled with roughly 40,000 tonnes of explosives from about 122 m to about 6 m above sea level (Cathay Pacific history gives ~100 m to 7 m, so the spoken height is rounded)",
+   "source": "https://australiangeomechanics.org/chek-lap-kok-airport-hong-kong/",
+   "value": 122
+  },
+  {
+   "claim": "Spoken rounding: peak 'about one hundred twenty metres' (from ~122 m), flattened to about 6 m",
+   "source": "derived from the 122 m / 6 m figures above",
+   "value": 120,
+   "derived": true
+  },
+  {
+   "claim": "Airport platform is 1,248 hectares: 938 ha reclaimed from the sea plus about 310 ha from the original islands of Chek Lap Kok and Lam Chau",
+   "source": "https://boskalis.com/about-us/projects/land-reclamation-check-lap-kok-airport-hong-kong ; https://courses.gdut.edu.cn/mod/resource/view.php?id=3069",
+   "value": 1248
+  },
+  {
+   "claim": "Spoken rounding: 'nearly twelve hundred fifty hectares' for 1,248 ha",
+   "source": "derived from 1,248 ha",
+   "value": 1250,
+   "derived": true
+  },
+  {
+   "claim": "Derived: 1,248 ha / ~310 ha of original island land = about 4 times the original land area (the original islands are about a quarter of the platform)",
+   "source": "derived from the 1,248 ha and 310 ha figures; https://courses.gdut.edu.cn/mod/resource/view.php?id=3069 (original outcrops = a quarter of the surface)",
+   "value": 4,
+   "derived": true
+  },
+  {
+   "claim": "Of about 197 million m3 of fill, about 108 million m3 came from excavating the rocky islands; the rest was marine sand dredged from offshore borrow areas",
+   "source": "https://en.wikipedia.org/wiki/Land_reclamation_in_Hong_Kong ; https://dredgebrokers.com/?p=546"
+  },
+  {
+   "claim": "Soft marine mud (up to ~27 m thick in places) lay on the seabed; it was dredged out first and the trench backfilled with sand so the platform would not settle excessively",
+   "source": "https://courses.gdut.edu.cn/mod/resource/view.php?id=3069 ; https://dredgebrokers.com/?p=546"
+  },
+  {
+   "claim": "Contractors assembled the largest fleet of dredgers ever assembled (trailing suction hopper and cutter suction dredgers); around 250 million m3 of material dredged in about three years, finishing January 1996",
+   "source": "https://australiangeomechanics.org/chek-lap-kok-airport-hong-kong/ ; https://boskalis.com/about-us/projects/land-reclamation-check-lap-kok-airport-hong-kong"
+  },
+  {
+   "claim": "Removing the mud and bringing in sand required the deployment of half the world's trailing suction hopper dredges to Hong Kong (single trade-press source; spoken as 'about half')",
+   "source": "https://waterwaysjournal.net/?p=15353",
+   "value": 0.5,
+   "derived": true
+  },
+  {
+   "claim": "Terminal roof: lightweight steel barrel vaults spanning 36 m on a 36 m x 36 m column grid, aligned parallel to the direction of passenger flow (landside to airside)",
+   "source": "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-1999-issue-1.pdf ; https://arquitecturaviva.com/articles/el-coloso-flotante-chek-lap-kok-bovedas-sobre-una-isla",
+   "value": 36
+  },
+  {
+   "claim": "Tsing Ma Bridge (opened May 1997), a double-deck suspension bridge about 2.2 km long, carries road and the Airport Express railway toward Lantau and the airport",
+   "source": "https://en.wikipedia.org/wiki/Tsing_Ma_Bridge ; https://www.lonelyplanet.com/points-of-interest/hong-kong-international-airport/1102579"
+  },
+  {
+   "claim": "The new airport opened on 6 July 1998 (official ceremony 2 July 1998); Kai Tak closed the night before and its equipment moved overnight",
+   "source": "https://www.info.gov.hk/archive/napco/milestone.html ; https://en.wikipedia.org/wiki/Kai_Tak_Airport",
+   "value": 1998
+  },
+  {
+   "claim": "Multi-temporal satellite radar (InSAR) shows accumulated settlement of up to 40 cm over two decades at Hong Kong International Airport, largely linked to the fill material types",
+   "source": "https://research.polyu.edu.hk/en/publications/two-decades-of-settlement-of-hong-kong-international-airport-meas/",
+   "value": 40
+  },
+  {
+   "claim": "Two decades = 20 years of satellite monitoring",
+   "source": "derived from the PolyU 'two decades' study",
+   "value": 20,
+   "derived": true
+  }
+ ]
+}
