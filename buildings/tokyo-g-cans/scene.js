@@ -291,6 +291,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const foamOut = []; for (let k = 0; k < 4; k++) { const f = kit.box(scene, [10, 0.6, 7], 0xf4fbff, [EDO.x0 + 38, EDO.top - 0.2, -14 - 10 * k], { unique: true }); f.visible = false; foamOut.push(f); }
   const barges = [0, 1].map(n => { const g = new THREE.Group(); scene.add(g); kit.box(g, [9, 2.2, 30], n ? 0x3a3f47 : 0xe86a5c, [0, -0.6, 0]); kit.box(g, [7, 3, 6], 0xf4f1ea, [0, 1.6, 10]); return g; });
 
+  // spill particles: over each weir, across the intake, down through the grate
+  const spills = [];
+  intakes.forEach((it, i) => [-28, -22, -16].forEach(z => {
+    const sx = SILO[feed[i]].x;
+    spills.push(mkJet(u => u < 0.45 ? V3(lerp(it.xa - (it.xb - it.xa) * 0.15, it.xa + (it.xb - it.xa) * 0.4, u / 0.45), 1.6 - 2.4 * (u / 0.45) ** 2, z) :
+      V3(lerp(it.xa + (it.xb - it.xa) * 0.4, sx, (u - 0.45) / 0.55), -0.8 - 6 * ((u - 0.45) / 0.55) ** 2, z + (u - 0.45) * 4), 26, 0.8, 0.8, 0xe2f2fc));
+  }));
   // route line for the twist (S7-S8)
   const route = kit.rod(scene, [SILO[0].x, TY, SZ], [EDO.x0 + 30, TY, SZ], 3.6, 0, { material: kit.mat(0x3fb0ff, { unique: true, emissive: 0x2196f3, emissiveIntensity: 0.9 }) });
   let routeK = 0;
@@ -426,6 +433,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // intakes spilling (from S9)
     intakes.forEach((it, i) => { it.sh.visible = t >= T0(9) + 0.9; });
+    spills.forEach(j => (j.on = t >= T0(9) + 1.0 && !inSent(t, 19)));
     sheetTex.offset.x = -t * 1.2;
 
     // silos: visible underground from S9 on (x-ray); water falling while it floods
@@ -544,7 +552,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [hx - 45 + k * 15, -12 + k * 6, 78 + k * 30], look: [hx + 20, -36, -20] };
   });
   // 6 weir close-up
-  dir.add({ t0: T0(9), from: { pos: [-112, 12, 10], look: [-138, 0, -22] }, to: { pos: [-128, 5, 2], look: [-128, -1, -24] }, drift: 0.25 });
+  dir.add({ t0: T0(9), from: { pos: [-104, 15, 16], look: [-140, 1, -24] }, to: { pos: [-124, 6, 0], look: [-137, 0, -24] }, drift: 0.35, push: 0.05 });
   // 7 x-ray silo, descending
   dir.add({ t0: T0(10), from: { pos: [-95, 0, 44], look: [-115, -12, -22] }, to: { pos: [-128, -56, 38], look: [-115, -52, -22] }, ease: ease.inOut, push: 0.05 });
   // 8 inside the tunnel
@@ -554,7 +562,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // 10 inside the surge tank
   dir.follow(T0(14), (t, u) => { const x = lerp(74, 160, u); return { pos: [x, lerp(-35.5, -32, u), rowZ(2.5) + Math.sin(t * 0.9) * 1.2], look: [x + 24, -33, lerp(rowZ(2.5) + 4, rowZ(1.5), u)] }; });
   // 11 buoyancy: tank from outside
-  dir.add({ t0: T0(15), from: { pos: [100, -36, 62], look: [140, -34, -30] }, to: { pos: [176, -38, 56], look: [150, -33, -30] }, push: 0.04 });
+  dir.add({ t0: T0(15), from: { pos: [84, -33, 40], look: [110, -34, -30] }, to: { pos: [196, -37, 34], look: [184, -33, -30] }, push: 0.03, drift: 0.1 });
   // 12 fast between the pillars
   dir.follow(T0(16), (t, u) => { const x = lerp(118, 182, u); return { pos: [x, -36.5, (rowZ(1) + rowZ(2)) / 2], look: [x + 20, -35, (rowZ(1) + rowZ(2)) / 2 + 2] }; });
   // 13 pumps, then up the pipes to the Edo
@@ -564,7 +572,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // 15 the swimming pool
   dir.add({ t0: T0(19), orbit: { center: [POOL.x, 0, POOL.z], radius: 26, radius2: 19, height: 11, height2: 6, a0: -0.7, a1: 0.5, lookY: 0 }, push: 0 });
   // 16 golden reveal: the whole cutaway, then in to Gus on silo 1
-  dir.add({ t0: T0(20), from: { pos: [-40, 6, 430], look: [110, -36, -30] }, to: { pos: [s1.x + 9, 5, SZ + SR + 14], look: [s1.x, 2.6, SZ + SR] }, ease: ease.inOut, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(20), from: { pos: [-30, 0, 250], look: [100, -34, -30] }, to: { pos: [s1.x + 9, 5, SZ + SR + 14], look: [s1.x, 2.6, SZ + SR] }, ease: ease.inOut, push: 0, drift: 0.25 });
 
   const at = (re, from = 0) => wordAt(re, from);
   dir.punch([T0(3), T0(6), T0(7), n30, n70, n63, n50, T0(13), n177, n59, n500, n200, T0(19) + 1.0, T0(20) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));

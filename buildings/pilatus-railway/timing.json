@@ -1,5 +1,5 @@
 {
- "duration": 79.905,
+ "duration": 80.535,
  "sentences": [
   {
    "i": 0,
@@ -76,55 +76,55 @@
   {
    "i": 12,
    "t0": 40.369,
-   "t1": 44.819,
-   "text": "You slide whole pieces of track sideways on a traverser, or spin them on a turntable."
+   "t1": 45.449,
+   "text": "You slide whole pieces of track sideways on a traverser, or flip them over on a rotating drum."
   },
   {
    "i": 13,
-   "t0": 44.939,
-   "t1": 45.884,
+   "t0": 45.569,
+   "t1": 46.514,
    "text": "Now the fun part."
   },
   {
    "i": 14,
-   "t0": 46.004,
-   "t1": 50.119,
+   "t0": 46.634,
+   "t1": 50.749,
    "text": "On that slope, a normal carriage would dump every passenger into a pile at the back."
   },
   {
    "i": 15,
-   "t0": 50.239,
-   "t1": 55.117,
+   "t0": 50.869,
+   "t1": 55.747,
    "text": "So you build the cars like a staircase, each compartment a step higher, so the seats stay level."
   },
   {
    "i": 16,
-   "t0": 55.237,
-   "t1": 60.215,
+   "t0": 55.867,
+   "t1": 60.845,
    "text": "Gus the pigeon parks on the rack to grab a crumb, and two cogwheels shove him off from both sides."
   },
   {
    "i": 17,
-   "t0": 60.335,
-   "t1": 65.926,
+   "t0": 60.965,
+   "t1": 66.556,
    "text": "The line opens in eighteen eighty nine, with steam cars climbing about four point six kilometres of track."
   },
   {
    "i": 18,
-   "t0": 66.046,
-   "t1": 73.423,
+   "t0": 66.676,
+   "t1": 74.053,
    "text": "For the grand finale, in nineteen thirty seven the line goes electric, climbing more than sixteen hundred metres in about half an hour."
   },
   {
    "i": 19,
-   "t0": 73.543,
-   "t1": 77.207,
+   "t0": 74.173,
+   "t1": 77.837,
    "text": "And that, my friend, is how you design the Pilatus Railway in Switzerland."
   },
   {
    "i": 20,
-   "t0": 77.327,
-   "t1": 79.085,
+   "t0": 77.957,
+   "t1": 79.715,
    "text": "Follow, and Gus picks the next building."
   }
  ]
