@@ -1,0 +1,118 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You must build
+Dialogue: 0,0:00:00.44,0:00:01.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant stone
+Dialogue: 0,0:00:01.24,0:00:01.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ring aimed at
+Dialogue: 0,0:00:01.92,0:00:02.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sun
+Dialogue: 0,0:00:02.68,0:00:03.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With no metal
+Dialogue: 0,0:00:03.80,0:00:04.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No wheels and
+Dialogue: 0,0:00:04.54,0:00:05.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No cranes
+Dialogue: 0,0:00:05.48,0:00:05.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.92,0:00:06.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.32,0:00:07.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And stand a
+Dialogue: 0,0:00:07.12,0:00:07.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Few rough boulders
+Dialogue: 0,0:00:07.90,0:00:08.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In a circle
+Dialogue: 0,0:00:08.90,0:00:09.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.70,0:00:10.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Loose boulders lean
+Dialogue: 0,0:00:10.84,0:00:11.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wobble
+Dialogue: 0,0:00:11.24,0:00:11.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And look totally
+Dialogue: 0,0:00:11.92,0:00:12.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Unplanned
+Dialogue: 0,0:00:12.68,0:00:13.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you go
+Dialogue: 0,0:00:13.04,0:00:13.75,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Big
+Dialogue: 0,0:00:13.76,0:00:14.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}30 tall slabs
+Dialogue: 0,0:00:14.58,0:00:15.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of sarsen
+Dialogue: 0,0:00:15.30,0:00:15.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A super hard
+Dialogue: 0,0:00:15.92,0:00:16.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sandstone
+Dialogue: 0,0:00:16.72,0:00:17.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:17.54,0:00:18.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each one weighs
+Dialogue: 0,0:00:18.18,0:00:19.81,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 25 tons
+Dialogue: 0,0:00:19.82,0:00:20.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the best
+Dialogue: 0,0:00:20.32,0:00:21.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ones sit 25
+Dialogue: 0,0:00:21.38,0:00:22.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Km north
+Dialogue: 0,0:00:22.50,0:00:23.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:23.26,0:00:24.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Most likely
+Dialogue: 0,0:00:24.14,0:00:24.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You strap each
+Dialogue: 0,0:00:24.80,0:00:25.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stone to a
+Dialogue: 0,0:00:25.52,0:00:26.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wooden sledge and
+Dialogue: 0,0:00:26.48,0:00:27.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drag it over
+Dialogue: 0,0:00:27.06,0:00:27.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Timber rails
+Dialogue: 0,0:00:27.70,0:00:28.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But the smaller
+Dialogue: 0,0:00:28.50,0:00:29.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bluestones come from
+Dialogue: 0,0:00:29.56,0:00:30.29,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wales
+Dialogue: 0,0:00:30.54,0:00:31.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Over 200 km
+Dialogue: 0,0:00:31.46,0:00:32.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Away
+Dialogue: 0,0:00:32.26,0:00:32.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At 2 to
+Dialogue: 0,0:00:32.64,0:00:33.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}5 tons each
+Dialogue: 0,0:00:33.90,0:00:34.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:34.74,0:00:35.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You dig a
+Dialogue: 0,0:00:35.08,0:00:35.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pit with one
+Dialogue: 0,0:00:35.60,0:00:36.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sloping side
+Dialogue: 0,0:00:36.74,0:00:37.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slide the stone
+Dialogue: 0,0:00:37.44,0:00:37.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In
+Dialogue: 0,0:00:37.66,0:00:38.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And rope it
+Dialogue: 0,0:00:38.12,0:00:38.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Upright
+Dialogue: 0,0:00:38.66,0:00:39.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Next
+Dialogue: 0,0:00:39.02,0:00:39.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The lintels have
+Dialogue: 0,0:00:39.50,0:00:39.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To sit on
+Dialogue: 0,0:00:39.94,0:00:40.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top
+Dialogue: 0,0:00:40.62,0:00:41.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}4 meters off
+Dialogue: 0,0:00:41.26,0:00:41.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The ground
+Dialogue: 0,0:00:41.92,0:00:42.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you lever
+Dialogue: 0,0:00:42.28,0:00:43.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One end up
+Dialogue: 0,0:00:43.26,0:00:43.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slide a timber
+Dialogue: 0,0:00:43.88,0:00:44.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Under
+Dialogue: 0,0:00:44.14,0:00:45.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And repeat
+Dialogue: 0,0:00:45.08,0:00:45.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Until a wooden
+Dialogue: 0,0:00:45.72,0:00:46.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crib lifts it
+Dialogue: 0,0:00:46.60,0:00:47.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:47.44,0:00:48.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A heavy beam
+Dialogue: 0,0:00:48.04,0:00:48.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Resting on two
+Dialogue: 0,0:00:48.80,0:00:49.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Posts can simply
+Dialogue: 0,0:00:49.70,0:00:50.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slide off
+Dialogue: 0,0:00:50.54,0:00:51.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:51.04,0:00:51.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:51.56,0:00:52.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You carve woodworking
+Dialogue: 0,0:00:52.42,0:00:53.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Joints into rock
+Dialogue: 0,0:00:53.38,0:00:54.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mortise and tenon
+Dialogue: 0,0:00:54.92,0:00:55.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pins each lintel
+Dialogue: 0,0:00:55.86,0:00:56.77,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down
+Dialogue: 0,0:00:56.84,0:00:57.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tongue and groove
+Dialogue: 0,0:00:57.30,0:00:58.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Locks neighbours together
+Dialogue: 0,0:00:58.68,0:00:59.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:00:59.16,0:00:59.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lands on top
+Dialogue: 0,0:00:59.96,0:01:00.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To test it
+Dialogue: 0,0:01:00.86,0:01:01.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the only
+Dialogue: 0,0:01:01.42,0:01:02.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thing that wobbles
+Dialogue: 0,0:01:02.38,0:01:03.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is Gus
+Dialogue: 0,0:01:03.14,0:01:03.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:03.58,0:01:04.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:04.42,0:01:05.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You curve every
+Dialogue: 0,0:01:05.12,0:01:06.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lintel gently
+Dialogue: 0,0:01:06.16,0:01:07.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into one smooth
+Dialogue: 0,0:01:07.00,0:01:07.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ring 30 meters
+Dialogue: 0,0:01:07.92,0:01:08.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across
+Dialogue: 0,0:01:08.72,0:01:09.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then you aim
+Dialogue: 0,0:01:09.12,0:01:09.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The main axis
+Dialogue: 0,0:01:09.84,0:01:10.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At the midsummer
+Dialogue: 0,0:01:10.44,0:01:11.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sunrise and midwinter
+Dialogue: 0,0:01:11.60,0:01:12.51,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sunset
+Dialogue: 0,0:01:12.56,0:01:13.77,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Though why exactly
+Dialogue: 0,0:01:13.84,0:01:14.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nobody knows
+Dialogue: 0,0:01:14.82,0:01:15.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:15.14,0:01:15.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:15.74,0:01:16.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:16.34,0:01:17.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Stonehenge
+Dialogue: 0,0:01:17.34,0:01:18.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Wiltshire
+Dialogue: 0,0:01:18.04,0:01:18.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:18.20,0:01:18.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:18.94,0:01:19.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

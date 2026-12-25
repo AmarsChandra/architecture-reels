@@ -1,0 +1,137 @@
+{
+ "duration": 78.323,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.686,
+   "text": "Your cathedral is finished, except for one thing: a giant eight-sided hole in the roof."
+  },
+  {
+   "i": 1,
+   "t0": 4.806,
+   "t1": 8.025,
+   "text": "It's forty-four meters wide, and it starts fifty-two meters up."
+  },
+  {
+   "i": 2,
+   "t0": 8.145,
+   "t1": 12.472,
+   "text": "So you start simple, with a giant wooden frame to hold the bricks while the dome sets."
+  },
+  {
+   "i": 3,
+   "t0": 12.592,
+   "t1": 13.469,
+   "text": "Small problem."
+  },
+  {
+   "i": 4,
+   "t0": 13.589,
+   "t1": 16.149,
+   "text": "There aren't enough big trees in all of Tuscany to build it."
+  },
+  {
+   "i": 5,
+   "t0": 16.269,
+   "t1": 21.265,
+   "text": "Trouble is, a dome this wide wants to spread outward, and you've got no buttresses to push back."
+  },
+  {
+   "i": 6,
+   "t0": 21.385,
+   "t1": 25.47,
+   "text": "So you skip the frame, and design a dome that holds itself up while it's being built."
+  },
+  {
+   "i": 7,
+   "t0": 25.59,
+   "t1": 26.367,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 8,
+   "t0": 26.487,
+   "t1": 31.166,
+   "text": "You lay the bricks in a herringbone zigzag, with upright bricks that lock each ring in place."
+  },
+  {
+   "i": 9,
+   "t0": 31.286,
+   "t1": 35.803,
+   "text": "Every finished ring stands on its own, so the masons keep climbing with nothing underneath."
+  },
+  {
+   "i": 10,
+   "t0": 35.923,
+   "t1": 39.421,
+   "text": "But one solid dome would be massively heavy, and hard to keep dry."
+  },
+  {
+   "i": 11,
+   "t0": 39.541,
+   "t1": 40.25,
+   "text": "Easy fix."
+  },
+  {
+   "i": 12,
+   "t0": 40.37,
+   "t1": 44.797,
+   "text": "You build two domes: a thick inner shell for the load, and a light outer shell for the rain."
+  },
+  {
+   "i": 13,
+   "t0": 44.916,
+   "t1": 48.385,
+   "text": "Between them, you squeeze in the stairs, four hundred sixty-three steps."
+  },
+  {
+   "i": 14,
+   "t0": 48.505,
+   "t1": 49.45,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 15,
+   "t0": 49.57,
+   "t1": 55.009,
+   "text": "To stop the spreading, you wrap it in rings of sandstone beams clamped with iron, like hoops on a barrel."
+  },
+  {
+   "i": 16,
+   "t0": 55.129,
+   "t1": 58.716,
+   "text": "For the grand finale, you need to lift four million bricks into the sky."
+  },
+  {
+   "i": 17,
+   "t0": 58.836,
+   "t1": 63.411,
+   "text": "So you invent an ox-powered hoist with a reversing gear, so the oxen never turn around."
+  },
+  {
+   "i": 18,
+   "t0": 63.531,
+   "t1": 67.719,
+   "text": "Gus the pigeon rides the hoist to the top, then takes full credit for the whole dome."
+  },
+  {
+   "i": 19,
+   "t0": 67.839,
+   "t1": 71.71,
+   "text": "Blessed in fourteen thirty-six, it's still the largest brick dome ever built."
+  },
+  {
+   "i": 20,
+   "t0": 71.83,
+   "t1": 75.625,
+   "text": "And that, my friend, is how you design Brunelleschi's Dome in Florence."
+  },
+  {
+   "i": 21,
+   "t0": 75.745,
+   "t1": 77.503,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

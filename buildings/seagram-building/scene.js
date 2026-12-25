@@ -258,12 +258,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lunch = kit.bubble(scene, 'Best seat in town!', [8.1, 4.2, 25.6], 2.6); lunch.visible = false;
 
   // ---------------- labels for later beats ----------------
-  const lblBeams = kit.label(scene, 'BRONZE I-BEAMS', [TX1 + 6, 52, -2], 3.4); lblBeams.visible = false;
+  const lblBeams = kit.label(scene, 'BRONZE I-BEAMS', [TX1 + 5, 43, -5], 2.4); lblBeams.visible = false;
   const lbl1500 = kit.label(scene, '1,500 t BRONZE', [TX1 + 14, 104, 30], 9); lbl1500.visible = false;
   const lblBlinds = kit.label(scene, 'OPEN · HALF · CLOSED', [TX1 + 6, 86, 4], 3.2); lblBlinds.visible = false;
   const lbl1961 = kit.label(scene, '1961', [100, 120, 40], 26); lbl1961.visible = false;
-  const title = kit.label(scene, 'SEAGRAM BUILDING', [TCX, TOP + 26, 0], 15); title.visible = false;
-  const sub = kit.label(scene, 'New York · 1958', [TCX, TOP + 9, 0], 8); sub.visible = false;
+  const title = kit.label(scene, 'SEAGRAM BUILDING', [TCX, TOP + 36, 0], 15); title.visible = false;
+  const sub = kit.label(scene, 'New York · 1958', [TCX, TOP + 19, 0], 8); sub.visible = false;
 
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 0.9); gus.visible = false;
@@ -384,16 +384,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gagBlind.scale.y = hb;
       const bottom = gagTop - hb;
       const fly = prog(u, 0, 1.0, ease.out);
-      let gx = lerp(TX1 + 14, TX1 + 1.0, fly), gy = lerp(bottom + 8, bottom - 0.95, fly), gz = GAG.z + lerp(10, 0, fly);
+      let gx = lerp(TX1 + 10, TX1 + 1.2, fly), gy = lerp(bottom + 6, bottom - 1.2, fly), gz = GAG.z + lerp(-9, 0, fly);
       gus.rotation.set(0, Math.PI, 0);
       if (snap) {
         const k = prog(u, 2.5, 0.6, ease.out);
-        gy = bottom - 0.95 + 2.6 * Math.sin(k * Math.PI) + 0.4 * k; gx = TX1 + 1.0 + 3 * k;
+        gy = bottom - 1.2 + 2.6 * Math.sin(k * Math.PI) + 0.4 * k; gx = TX1 + 1.2 + 2.5 * k;
         gus.rotation.z = -k * Math.PI * 2;
       }
-      gus.position.set(gx, gy, gz); gus.scale.setScalar(0.9);
+      gus.position.set(gx, gy, gz); gus.scale.setScalar(1.15);
       gus.userData.flap(t, fly < 0.98 || snap);
-      showPop(huh, t, T0(16) + 2.75, T0(17)); huh.position.set(TX1 + 4.8, bottom + 2.2, GAG.z - 0.6);
+      showPop(huh, t, T0(16) + 2.75, T0(17)); huh.position.set(TX1 + 3.6, bottom + 2.6, GAG.z - 0.6);
     } else if (t >= T0(20) - 0.2) {
       gusOn = true; const k = prog(t, T0(20) - 0.2, 1.2, ease.out);
       gus.position.set(GUSF[0] + lerp(18, 0, k), GUSF[1] + lerp(12, 0, k), GUSF[2] + lerp(10, 0, k));
@@ -424,7 +424,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = new Director(camera);
   const gy = LB + (GAG.f + 1) * FH - 1.8;
-  dir.add({ t0: 0, from: { pos: [230, 200, 50], look: [-15, 20, 0] }, to: { pos: [72, 78, 24], look: [-15, 55, 0] }, ease: ease.linear, push: 0, drift: 0.35 })
+  dir.add({ t0: 0, from: { pos: [235, 215, 70], look: [-15, 20, 0] }, to: { pos: [82, 92, 16], look: [-15, 55, 0] }, ease: ease.linear, push: 0, drift: 0.6 })
     .add({ t0: T0(1), orbit: { center: [-15, 0, 0], radius: 120, radius2: 105, height: 40, height2: 95, a0: 1.45, a1: 1.05, lookY: 50 }, push: 0 })
     .add({ t0: T0(2), from: { pos: [62, 105, 40], look: [-4, 48, 4] }, to: { pos: [108, 75, 18], look: [-14, 48, 0] }, ease: ease.inOut, push: 0, drift: 0.2 })
     .add({ t0: T0(4), from: { pos: [40, 210, 70], look: [-18, 0, 4] }, to: { pos: [120, 95, 30], look: [-26, 70, 0] }, ease: ease.inOut, push: 0, drift: 0.25 })
@@ -434,9 +434,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(9), orbit: { center: [TCX, 0, 0], radius: 70, radius2: 58, height: 100, height2: 60, a0: 2.0, a1: 1.3, lookY: 70 }, push: 0 })
     .add({ t0: T0(10), from: { pos: [TX1 + 10, 26, 22], look: [TX1, 34, 4] }, to: { pos: [TX1 + 13, 44, -14], look: [TX1, 50, -2] }, push: 0, drift: 0.12 })
     .add({ t0: T0(12), from: { pos: [TX1 + 22, 30, 52], look: [TX1 - 6, 70, 0] }, to: { pos: [115, 60, 10], look: [TCX, 85, 0] }, ease: ease.inOut, push: 0, drift: 0.15 })
-    .add({ t0: T0(13), from: { pos: [TX1 + 13, 66, 34], look: [TX1, 60, 14] }, to: { pos: [TX1 + 13, 54, -24], look: [TX1, 50, -40] }, push: 0, drift: 0.06 })
+    .add({ t0: T0(13), from: { pos: [TX1 + 13, 66, 34], look: [TX1, 60, 14] }, to: { pos: [TX1 + 14, 54, -8], look: [TX1, 50, -17] }, push: 0, drift: 0.06 })
     .add({ t0: T0(15), from: { pos: [TX1 + 50, 64, 34], look: [TX1, 72, 0] }, to: { pos: [TX1 + 30, 78, 8], look: [TX1, 76, 0] }, push: 0, drift: 0.15 })
-    .add({ t0: T0(16), from: { pos: [TX1 + 9, gy + 3.5, GAG.z + 8], look: [TX1, gy, GAG.z] }, to: { pos: [TX1 + 6.5, gy + 1, GAG.z + 4.5], look: [TX1, gy + 0.6, GAG.z] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(16), from: { pos: [TX1 + 10, gy + 2.5, GAG.z + 6], look: [TX1 + 1, gy, GAG.z - 1] }, to: { pos: [TX1 + 8, gy + 1, GAG.z + 3.5], look: [TX1 + 1, gy + 0.3, GAG.z - 0.3] }, push: 0, drift: 0.2 })
     .add({ t0: T0(17), from: { pos: [26, 3.2, 52], look: [2, 1.2, 30] }, to: { pos: [22, 4.2, 8], look: [-2, 1.2, 30] }, push: 0, drift: 0.2 })
     .add({ t0: T0(18), from: { pos: [150, 260, 230], look: [30, 0, 0] }, to: { pos: [170, 205, -120], look: [30, 0, 0] }, ease: ease.inOut, push: 0, drift: 0.12 })
     .add({ t0: T0(19), from: { pos: [60, 8, 30], look: [TCX, 90, 0] }, to: { pos: [118, 60, -6], look: [TCX, 125, 0] }, ease: ease.inOut, push: 0, drift: 0.15 })
@@ -448,7 +448,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // framing sanity: report blocked close shots
   const occ = []; towerG.traverse(o => o.isMesh && occ.push(o));
   scene.updateMatrixWorld(true);
-  if (!kit.isClear(occ, [TX1 + 6.5, gy + 1, GAG.z + 4.5], [TX1 + 1, gy, GAG.z], 0.3)) console.error('seagram: Gus gag shot blocked');
+  if (!kit.isClear(occ, [TX1 + 8, gy + 1, GAG.z + 3.5], [TX1 + 1.2, gy, GAG.z], 0.3)) console.error('seagram: Gus gag shot blocked');
   if (!kit.isClear(occ, [26, 3.2, 52], [2, 1.2, 30], 0.3)) console.error('seagram: plaza shot blocked');
 
   const solids = [...cityA, ...cityB].map(b => [b.p[0] - b.s[0] / 2, b.p[0] + b.s[0] / 2, b.p[2] - b.s[2] / 2, b.p[2] + b.s[2] / 2, b.s[1]])

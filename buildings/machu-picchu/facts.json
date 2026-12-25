@@ -1,0 +1,24 @@
+{
+ "building": "Machu Picchu",
+ "city": "Peru (near Cusco)",
+ "architect": "Inca builders, for the emperor Pachacuti",
+ "year": 1450,
+ "facts": [
+  {"claim": "Built around 1450 as a royal estate for the Inca emperor Pachacuti", "source": "https://en.wikipedia.org/wiki/Machu_Picchu"},
+  {"claim": "Sits on a narrow saddle (ridge) between the peaks Machu Picchu and Huayna Picchu, at about 2,430 m; cliffs drop about 450 m to the Urubamba River", "source": "https://peakvisor.com/park/machupicchu-historical-sanctuary.html"},
+  {"claim": "Problem: heavy rain on steep slopes. Surface and subsurface drainage works were built to handle about 1,940 mm of rain a year (about 2 m)", "source": "https://waterhistory.org/histories/machupicchu", "note": "spoken as 'about two meters of rain a year'"},
+  {"claim": "About 2 m of rain a year", "value": 2, "unit": "m", "derived": true, "source": "https://waterhistory.org/histories/machupicchu"},
+  {"claim": "Solution: agricultural terraces built with a layered fill: large stones at the base, then smaller stones/gravel, then sand-like material, then topsoil; drain outlets in the retaining walls", "source": "https://en.wikipedia.org/wiki/Inca_technology"},
+  {"claim": "Topsoil on the terraces typically about 0.5 m thick; terraces last thanks to sloped surfaces, subsurface drainage and surface drains; wall foundations resisted settlement and sliding", "source": "https://www.mdpi.com/2073-4441/13/21/3049"},
+  {"claim": "Terraces have high permeability so rain soaks down underground and is carried safely away instead of running off and causing landslides", "source": "https://www.pbs.org/wgbh/nova/article/wright-inca-engineering/"},
+  {"claim": "Ken Wright estimates about 60 percent of the construction at Machu Picchu is below ground (site preparation, foundations, drainage)", "value": 60, "unit": "percent", "source": "https://archive.archaeology.org/0107/newsbriefs/machu.html"},
+  {"claim": "Some 130 drainage holes were planned and built into the walls during initial construction", "value": 130, "source": "https://www.pbs.org/wgbh/nova/article/wright-inca-engineering/"},
+  {"claim": "Problem: the site lies on active fault lines (popularly described as between two fault lines)", "source": "https://www.discovermagazine.com/planet-earth/how-the-inca-built-machu-picchu", "note": "'two fault lines' is from secondary sources (history.com); Menegat research links the site to intersecting faults: https://news.artnet.com/art-world/machu-picchu-fault-lines-1662205"},
+  {"claim": "Solution: mortarless ashlar masonry; stones fit so tightly that not even a knife blade fits between them", "source": "https://www.nationalgeographic.com/history/archaeology/machu-picchu-mystery/"},
+  {"claim": "During earthquakes the fitted stones are said to 'dance' (bounce) and fall back into place", "source": "https://www.history.com/articles/machu-picchu-construction"},
+  {"claim": "Doors and windows are trapezoidal, narrowing toward the top and leaning inward, which with inward-sloping walls makes buildings resistant to earthquakes", "source": "https://www.worldhistory.org/Inca_Architecture/"},
+  {"claim": "Water: a spring on the mountain feeds a canal of about 749 m that supplies 16 fountains in a chain (stairway of fountains)", "value": 16, "source": "https://ascelibrary.com/doi/10.1061/(ASCE)0733-9429(1997)123:10(838)"},
+  {"claim": "ASCE lists the spring headworks, canal and sixteen domestic water supply fountains among the site's engineering features", "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/machu-picchu"},
+  {"claim": "Almost six centuries later (c.1450 to 2026) the terraces and walls still stand and drain", "value": 6, "unit": "centuries", "derived": true, "source": "https://www.mdpi.com/2073-4441/13/21/3049"}
+ ]
+}

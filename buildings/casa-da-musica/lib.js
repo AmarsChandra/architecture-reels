@@ -125,3 +125,44 @@ export function inst(parent, geo, material, count, shadow = true) {
     done() { m.instanceMatrix.needsUpdate = true; },
   };
 }
+
+// travertine paving: slabs with joints and slight colour variation. One tile = `metres` square.
+export function pavingTexture(seed = 1, base = [233, 220, 192], slab = 64, joint = '#b9ab8f') {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d'); let s = seed;
+  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let y = 0; y < 512; y += slab / 2) for (let x = 0; x < 512; x += slab) {
+    const off = (y / (slab / 2)) % 2 ? slab / 2 : 0, v = 0.9 + r() * 0.14;
+    g.fillStyle = `rgb(${base.map(b => Math.min(255, Math.round(b * v))).join(',')})`; g.fillRect(x + off - slab, y, slab, slab / 2); g.fillRect(x + off, y, slab, slab / 2);
+  }
+  g.strokeStyle = joint; g.lineWidth = 3;
+  for (let y = 0; y <= 512; y += slab / 2) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+  for (let y = 0; y < 512; y += slab / 2) for (let x = 0; x <= 512; x += slab) { const off = (y / (slab / 2)) % 2 ? slab / 2 : 0; g.beginPath(); g.moveTo(x + off, y); g.lineTo(x + off, y + slab / 2); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+// white concrete with panel joints and tie holes
+export function concreteTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#f3f0ea'; g.fillRect(0, 0, 512, 512);
+  let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(150,140,125,${0.03 + r() * 0.05})`; g.beginPath(); g.arc(r() * 512, r() * 512, 6 + r() * 40, 0, 7); g.fill(); }
+  g.strokeStyle = '#b8b2a7'; g.lineWidth = 4;
+  for (const p of [0, 256]) { g.beginPath(); g.moveTo(0, p); g.lineTo(512, p); g.stroke(); g.beginPath(); g.moveTo(p, 0); g.lineTo(p, 512); g.stroke(); }
+  g.fillStyle = '#a7a196';
+  for (let y = 64; y < 512; y += 128) for (let x = 64; x < 512; x += 128) { g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+// planar UVs per triangle from the dominant normal axis (metres / tile)
+export function planarUVs(pos, tile) {
+  const uv = new Float32Array(pos.length / 3 * 2), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3();
+  for (let i = 0; i < pos.length; i += 9) {
+    a.fromArray(pos, i); b.fromArray(pos, i + 3); c.fromArray(pos, i + 6);
+    n.copy(b).sub(a).cross(c.clone().sub(a)); const ax = Math.abs(n.x), ay = Math.abs(n.y), az = Math.abs(n.z);
+    for (let k = 0; k < 3; k++) {
+      const x = pos[i + k * 3], y = pos[i + k * 3 + 1], z = pos[i + k * 3 + 2], j = (i / 3 + k) * 2;
+      if (ay > ax && ay > az) { uv[j] = x / tile; uv[j + 1] = z / tile; } else if (ax > az) { uv[j] = z / tile; uv[j + 1] = y / tile; } else { uv[j] = x / tile; uv[j + 1] = y / tile; }
+    }
+  }
+  return uv;
+}

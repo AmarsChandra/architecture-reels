@@ -1,0 +1,22 @@
+{
+ "building": "Stonehenge",
+ "city": "Wiltshire (Salisbury Plain, near Amesbury)",
+ "architect": "Neolithic builders (unknown)",
+ "year": "sarsen circle and trilithons c. 2500 BC (c. 2600-2400 BC)",
+ "facts": [
+  {"claim": "Built without metal tools, wheels or cranes; builders needed hammerstones, antler picks, ropes and timber", "source": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge/"},
+  {"claim": "Sarsen circle originally probably had 30 uprights carrying 30 lintels; inner horseshoe of five trilithons", "source": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/description/"},
+  {"claim": "Sarsen is a type of very hard sandstone (silcrete) found locally on the Wiltshire downs", "source": "https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/stone-circle/stones-of-stonehenge/"},
+  {"claim": "On average the sarsens weigh 25 tons; the largest, the Heel Stone, about 30 tons", "source": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge/"},
+  {"claim": "West Woods, about 25 km north of Stonehenge, is the most probable source of most (50 of 52) sarsens", "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7439454"},
+  {"claim": "Sarsens probably moved on wooden sledges, possibly running over timber rails or rollers (method debated; no marks on stones prove it)", "source": "https://www.thebritishacademy.ac.uk/documents/3921/92p231.pdf ; https://www.pbs.org/wgbh/nova/article/stonehenge-questions/"},
+  {"claim": "Bluestones came from the Preseli Hills in south-west Wales, over 200 km west (about 140 miles by land)", "source": "https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/stone-circle/stones-of-stonehenge/ ; https://www.manchester.ac.uk/discover/news/stonehenge-bluestone-quarries-confirmed-140-miles-away-in-wales"},
+  {"claim": "Bluestones weigh between 2 and 5 tons each", "source": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge/"},
+  {"claim": "To erect a stone, a large hole with one sloping side was dug, its back lined with wooden stakes; the stone was hauled upright with plant-fibre ropes and probably a wooden A-frame", "source": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge/"},
+  {"claim": "Lintels form an unbroken ring 30 m in diameter, suspended 4 m above the ground", "source": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge/"},
+  {"claim": "Timber platforms were probably used to raise the lintels (reconstructions show levers on an interlaced timber crib)", "source": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge/ ; https://www.thebritishacademy.ac.uk/documents/3921/92p231.pdf"},
+  {"claim": "Lintels fixed to uprights with mortise and tenon joints and to each other with tongue and groove joints, techniques normally found in woodworking", "source": "https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/stone-circle/stones-of-stonehenge/"},
+  {"claim": "Inner and outer faces of the lintels gently worked (curved) to give the illusion of a continuous ring of stone", "source": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge/"},
+  {"claim": "Main axis aligned on the solstitial axis: midsummer sunrise to the north-east, midwinter sunset opposite; its exact purpose remains unclear", "source": "https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/stone-circle/celestial-stonehenge/ ; https://www.cambridge.org/core/journals/antiquity/article/keeping-time-at-stonehenge/792A5E8E091C8B7CB9C26B4A35A6B399"}
+ ]
+}

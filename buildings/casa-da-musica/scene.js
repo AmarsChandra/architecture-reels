@@ -1,6 +1,6 @@
 // Casa da Música (Porto) — scene + shot list. One block per script sentence (T0(i) = start of sentence i).
 import * as THREE from 'three';
-import { withFollow, loftPositions, loftFlips, corrugated, grainTexture, parcelTexture, bus, inst } from './lib.js';
+import { withFollow, loftPositions, loftFlips, corrugated, grainTexture, parcelTexture, bus, inst, pavingTexture, concreteTexture, planarUVs } from './lib.js';
 
 export default async function build({ kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, setGolden } = stage;
@@ -16,7 +16,10 @@ export default async function build({ kit, anim, style, stage, timing, words }) 
 
   // ---------------- world: Rotunda da Boavista + streets + city ----------------
   const RC = new THREE.Vector3(0, 0, -150);                     // roundabout centre (building sits on its south edge)
-  kit.plane(scene, [3000, 3000], P.ground, [0, -0.05, 0]);
+  const gTex = pavingTexture(3, [222, 214, 198], 128, '#b5ab98'); gTex.repeat.set(600, 600);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({ color: 0xffffff, map: gTex, roughness: 0.9 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; ground.receiveShadow = true; scene.add(ground);
+  const concTex = concreteTexture();
   const ring = new THREE.Mesh(new THREE.RingGeometry(68, 94, 96), kit.mat(ASPH)); ring.rotation.x = -Math.PI / 2; ring.position.set(RC.x, 0.03, RC.z); ring.receiveShadow = true; scene.add(ring);
   const park = new THREE.Mesh(new THREE.CircleGeometry(68, 64), kit.mat(P.grass)); park.rotation.x = -Math.PI / 2; park.position.set(RC.x, 0.05, RC.z); park.receiveShadow = true; scene.add(park);
   for (let k = 0; k < 3; k++) {                                   // lane marks
@@ -28,6 +31,10 @@ export default async function build({ kit, anim, style, stage, timing, words }) 
   const statue = new THREE.Mesh(new THREE.IcosahedronGeometry(2.6, 0), kit.mat(0x6b7a6a)); statue.position.set(RC.x, 44, RC.z); statue.castShadow = true; scene.add(statue);
   const rT = rng(9);
   for (let i = 0; i < 70; i++) { const a = rT() * Math.PI * 2, r = 14 + rT() * 50; kit.tree(scene, [RC.x + Math.sin(a) * r, 0, RC.z + Math.cos(a) * r], 1.3 + rT() * 1.2); }
+  const LN = 90, lampP = inst(scene, new THREE.BoxGeometry(0.3, 8, 0.3), kit.mat(0x4a4f55), LN), lampH = inst(scene, new THREE.BoxGeometry(2.2, 0.35, 0.6), kit.mat(0x4a4f55), LN);
+  for (let i = 0; i < LN; i++) { const a = i / LN * Math.PI * 2, x = RC.x + Math.sin(a) * 100.5, z = RC.z + Math.cos(a) * 100.5; lampP.set(i, x, 4, z); lampH.set(i, x - Math.sin(a) * 1, 8, z - Math.cos(a) * 1, a + Math.PI / 2); }
+  lampP.done(); lampH.done();
+  for (let i = 0; i < 48; i++) { const a = (i + 0.5) / 48 * Math.PI * 2; kit.tree(scene, [RC.x + Math.sin(a) * 64, 0, RC.z + Math.cos(a) * 64], 1.5); }
   // straight streets
   kit.box(scene, [900, 0.06, 14], ASPH, [0, 0, 80]);              // south avenue (x)
   kit.box(scene, [14, 0.06, 900], ASPH, [112, 0, 0]);             // east street (z)
@@ -44,7 +51,8 @@ export default async function build({ kit, anim, style, stage, timing, words }) 
   plazaGeo.translate((PLZ.x0 + PLZ.x1) / 2, 0.08, (PLZ.z0 + PLZ.z1) / 2);
   const plazaBase = plazaGeo.attributes.position.array.slice();
   plazaGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(plazaGeo.attributes.position.count * 3).fill(1), 3));
-  const plazaMat = new THREE.MeshStandardMaterial({ color: TRAV, roughness: 0.8, vertexColors: true });
+  const pTex = pavingTexture(11); pTex.repeat.set(192 / 8, 124 / 8);
+  const plazaMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: pTex, roughness: 0.8, vertexColors: true });
   const plaza = new THREE.Mesh(plazaGeo, plazaMat); plaza.receiveShadow = true; scene.add(plaza);
   const sstep = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
   const mask = (x, z) => sstep(1.05, 1.6, Math.hypot(x / 34, z / 28)) * sstep(0, 12, Math.min(x - PLZ.x0, PLZ.x1 - x, z - PLZ.z0, PLZ.z1 - z));
@@ -98,9 +106,10 @@ export default async function build({ kit, anim, style, stage, timing, words }) 
   const concMat = kit.mat(0xdcd7cd, { unique: true });
   const floor = kit.box(hall, [80, 1, 24], 0x9b6b43, [0, HY0, 0]);
   const ceil = kit.box(hall, [80, 1, 24], 0xe9e2d4, [0, HY1 - 1, 0]);
-  const sideW = [-1, 1].map(s => kit.box(hall, [80, 22, 1], 0, [0, HY0, s * (HZ - 0.5)], { material: kit.mat(0xdcd7cd, { unique: true, emissive: 0xff2a1a, emissiveIntensity: 0 }) }));
+  const swTex = concTex.clone(); swTex.repeat.set(10, 2.75); swTex.needsUpdate = true;
+  const sideW = [-1, 1].map(s => { const m = kit.box(hall, [80, 22, 1], 0, [0, HY0, s * (HZ - 0.5)], { material: kit.mat(0xffffff, { unique: true, emissive: 0xff2a1a, emissiveIntensity: 0 }) }); m.material.map = swTex; return m; });
   const ply = [-1, 1].map(s => kit.box(hall, [78, 20, 0.1], 0xcaa274, [0, HY0 + 1, s * (HZ - 1.06)]));
-  const endMat = kit.mat(0xdcd7cd, { unique: true, transparent: true });
+  const endMat = kit.mat(0xffffff, { unique: true, transparent: true }); endMat.map = swTex;
   const endW = [-1, 1].map(s => kit.box(hall, [1, 22, 24], 0, [s * (HX - 0.5), HY0, 0], { material: endMat }));
   // ceiling lights
   for (let x = -34; x <= 34; x += 8) kit.box(hall, [5, 0.2, 1.2], 0xfff1c9, [x, HY1 - 1.25, 0], { emissive: 0xffd590, emissiveIntensity: 0.8 });
@@ -181,7 +190,8 @@ export default async function build({ kit, anim, style, stage, timing, words }) 
   const flips = loftFlips(rockRings, SKIP, [0, 20, 0]);
   const posBox = loftPositions(boxRings, SKIP, null, flips), posRock = loftPositions(rockRings, SKIP, null, flips);
   const rockGeo = new THREE.BufferGeometry(); rockGeo.setAttribute('position', new THREE.BufferAttribute(posBox.slice(), 3)); rockGeo.computeVertexNormals();
-  const rockMat = kit.mat(WHITE, { unique: true, transparent: true, roughness: 0.75 }); rockMat.flatShading = true;
+  const rockMat = kit.mat(0xffffff, { unique: true, transparent: true, roughness: 0.75 }); rockMat.flatShading = true; rockMat.map = concTex;
+  rockGeo.setAttribute('uv', new THREE.BufferAttribute(planarUVs(posBox, 8), 2));
   const bld = new THREE.Group(); scene.add(bld);
   const rock = new THREE.Mesh(rockGeo, rockMat); rock.castShadow = rock.receiveShadow = true; bld.add(rock);
   let lastMorph = -1;
@@ -190,6 +200,7 @@ export default async function build({ kit, anim, style, stage, timing, words }) 
     const a = rockGeo.attributes.position.array;
     for (let i = 0; i < a.length; i++) a[i] = posBox[i] + (posRock[i] - posBox[i]) * k;
     rockGeo.attributes.position.needsUpdate = true; rockGeo.computeVertexNormals(); rockGeo.computeBoundingSphere();
+    rockGeo.attributes.uv.array.set(planarUVs(a, 8)); rockGeo.attributes.uv.needsUpdate = true;
   };
   // chips that fly off while the block is sliced (S7)
   const chips = [], rC = rng(77);
@@ -231,9 +242,9 @@ export default async function build({ kit, anim, style, stage, timing, words }) 
   for (let n = 0; n < 5; n++) { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.08, 6, 40), ringMat.clone()); m.rotation.y = Math.PI / 2; hall.add(m); sRings.push(m); m.visible = false; }
   const sparks = [], rS = rng(31);
   for (let n = 0; n < 40; n++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.22, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffd27a })); hall.add(m); m.visible = false; sparks.push({ m, y: HY0 + 3 + rS() * 17, z: (rS() - 0.5) * 21, vx: -(4 + rS() * 6), vy: (rS() - 0.5) * 7, vz: (rS() - 0.5) * 9, ph: rS() }); }
-  const lblWavy = kit.label(scene, 'WAVY GLASS', [HX - 6, HY1 - 4.5, 0], 2.6); lblWavy.visible = false;
+  const lblWavy = kit.label(scene, 'WAVY GLASS', [HX - 4, HY1 - 7, 0], 2.2); lblWavy.visible = false;
   const lblDouble = kit.label(scene, 'DOUBLE GLASS', [HX + 2, 50, 0], 7); lblDouble.visible = false;
-  const lbl50 = kit.label(scene, 'GRAIN × 50', [-26, HY1 - 4, 0], 3.2); lbl50.visible = false;
+  const lbl50 = kit.label(scene, 'GRAIN × 50', [-36, HY0 + 13, -4], 2.4); lbl50.visible = false;
 
   // overlays: S1, S3, S11, S17, S19, finale
   const lblShoe = kit.label(scene, 'SHOEBOX', [0, 32, 0], 8); lblShoe.visible = false;
@@ -241,7 +252,7 @@ export default async function build({ kit, anim, style, stage, timing, words }) 
   const sadBub = kit.bubble(scene, "Where's Porto?", [-14, HY0 + 4.2, 4], 3.4); sadBub.visible = false;
   const tap = kit.label(scene, 'TAP TAP', [-41.5, HY0 + 5.6, -3], 1.5, { color: '#ffd23a' }); tap.visible = false;
   const shh = [kit.bubble(scene, 'Shhh!', [-30, HY0 + 3.4, 5], 2.0), kit.bubble(scene, 'SHHH!!', [-24, HY0 + 7.2, -6], 2.0)]; shh.forEach(b => (b.visible = false));
-  const lbl2001 = kit.label(scene, '2001', [0, 64, 0], 12), lbl2005 = kit.label(scene, '2005', [0, 64, 0], 12, { color: '#ffd23a' });
+  const lbl2001 = kit.label(scene, '2001', [0, 62, 0], 12), lbl2005 = kit.label(scene, '2005', [0, 62, 0], 12, { color: '#ffd23a' });
   const lblLate = kit.label(scene, '4 YEARS LATE', [0, 50, 0], 6.5);
   [lbl2001, lbl2005, lblLate].forEach(o => (o.visible = false));
   const title = kit.label(scene, 'CASA DA MÚSICA', [-6, 88, 0], 14), sub = kit.label(scene, 'Porto · 2005', [-6, 68, 0], 8);
@@ -298,7 +309,8 @@ export default async function build({ kit, anim, style, stage, timing, words }) 
     const xr1 = t >= T0(5) && t < T0(7) + 0.2 ? prog(t, T0(5) + 0.5, 0.5) * (1 - prog(t, T0(7) - 0.1, 0.4)) : 0;
     const xr2 = t >= T0(10) && t < T0(11) ? prog(t, T0(10), 0.5) : 0;
     const xr = Math.max(xr1, xr2);
-    rockMat.opacity = 1 - 0.72 * xr; rockMat.depthWrite = xr < 0.4; rock.castShadow = !inside(t);
+    rockMat.opacity = 1 - 0.82 * xr;
+    const wood = xr1 > 0.05 ? 1 : 0; sideW.forEach(w => w.material.color.setHex(wood ? 0xd59a5c : 0xffffff)); endMat.color.setHex(wood ? 0xd59a5c : 0xffffff); rockMat.depthWrite = xr < 0.4; rock.castShadow = !inside(t);
     cav.visible = xr1 > 0.3 && t > T0(5) + 3.4;
     cavParts.forEach((m, n) => { if (cav.visible) pop(m, t, T0(5) + 3.4 + n * 0.09, 0.4); });
     cavPeople.forEach(c => { const x = -30 + (((c.x0 + c.v * t) % 56) + 56) % 56; c.p.position.set(x + 2, c.side > 0 ? 9.6 : 11, c.side); });
@@ -396,26 +408,33 @@ export default async function build({ kit, anim, style, stage, timing, words }) 
   streamers.forEach(s => (s.p.visible = false));
 
   // ---------------- camera ----------------
-  const dir = withFollow(new Director(camera));
+  const dir = withFollow(new Director(camera, { push: 0.2, drift: 0.4 }));
   const rp = (a, r, y) => [RC.x + Math.sin(a) * r, y, RC.z + Math.cos(a) * r];
-  // S0 hook: skim the roundabout against the traffic, ending on the empty plaza
+  // S0 hook: skim the roundabout against the traffic, past the lamp posts, ending on the plaza
   dir.follow(0, (t, u) => {
-    const a = lerp(-1.25, 0.15, u), k = 0.25 * ease.inOut(clamp((u - 0.45) / 0.55));
-    const pos = rp(a, 97, lerp(3.2, 16, k));
-    const ahead = rp(a - 0.35, 80, 1.5);
-    return { pos, look: [lerp(ahead[0], 0, k), lerp(ahead[1], 2, k), lerp(ahead[2], -10, k)] };
+    const a = lerp(-1.4, 0.2, u), k = 0.3 * ease.inOut(clamp((u - 0.5) / 0.5));
+    const pos = rp(a, 97, lerp(2.6, 11, ease.inOut(u)));
+    const side = rp(a - 0.2, 79, 1.2);
+    return { pos, look: [lerp(side[0], 0, k), lerp(side[1], 2, k), lerp(side[2], -10, k)] };
   });
-  dir.add({ t0: T0(1), from: { pos: [-56, 92, 46], look: [0, 0, 0] }, to: { pos: [-34, 80, 22], look: [4, 2, 0] }, drift: 0.35 })
-    .add({ t0: T0(2), from: { pos: [40, 12, 66], look: [-4, 10, 10] }, to: { pos: [4, 10, 44], look: [-14, 9, 12] }, drift: 0.2, push: 0.05 })
-    .add({ t0: T0(4), from: { pos: [40, 64, 150], look: [-38, 18, 0] }, to: { pos: [8, 48, 118], look: [-30, 16, 0] }, push: 0.05, drift: 0.2 })
-    .add({ t0: T0(6), orbit: { center: [0, 0, 0], radius: 92, radius2: 72, height: 36, height2: 26, a0: 0.15, a1: 0.95, lookY: 18 }, push: 0 })
-    .add({ t0: T0(7), orbit: { center: [0, 0, 0], radius: 130, radius2: 100, height: 46, height2: 22, a0: -2.5, a1: -1.3, lookY: 22 }, push: 0 })
-    .add({ t0: T0(8), from: { pos: [70, 22, 110], look: [0, 26, 0] }, to: { pos: [62, 7, 56], look: [30, 6, 26] }, ease: ease.inOut, push: 0, drift: 0.2 })
-    .add({ t0: T0(10), orbit: { center: [0, 0, 0], radius: 118, radius2: 96, height: 50, height2: 34, a0: 1.0, a1: 0.15, lookY: 24 }, push: 0 })
-    .add({ t0: T0(11), from: { pos: [34, 25, 8], look: [-40, 19, -2] }, to: { pos: [8, 20, -7], look: [-40, 21, 1] }, push: 0, drift: 0.12 })
-    .add({ t0: T0(13), from: { pos: [6, 21, 7], look: [40, 22, 0] }, to: { pos: [24, 19, 4], look: [40, 23, -1] }, push: 0, drift: 0.15 })
-    .add({ t0: T0(14), from: { pos: [124, 7, 40], look: [40, 20, 0] }, to: { pos: [104, 12, -16], look: [40, 22, 0] }, push: 0, drift: 0.1 })
-    .add({ t0: T0(15), from: { pos: [82, 23, 1], look: [20, 22, 0] }, to: { pos: [-14, 24, 5], look: [-40, 22, -10] }, ease: ease.inOut, push: 0, drift: 0 });
+  dir.add({ t0: T0(1), from: { pos: [-64, 96, 54], look: [0, 0, 0] }, to: { pos: [-30, 78, 18], look: [6, 2, 0] }, drift: 0.6 })
+    .add({ t0: T0(2), from: { pos: [48, 9, 74], look: [-4, 10, 10] }, to: { pos: [2, 8, 40], look: [-16, 9, 12] }, drift: 0.5, push: 0.05 })
+    // S4: the block drops, seen from low on the plaza
+    .add({ t0: T0(4), from: { pos: [56, 5, 64], look: [0, 30, 0] }, to: { pos: [40, 8, 58], look: [-10, 24, 0] }, push: 0.1, drift: 0.3 })
+    .add({ t0: T0(6), orbit: { center: [0, 0, 0], radius: 74, radius2: 54, height: 34, height2: 22, a0: -0.1, a1: 1.5, lookY: 16 }, push: 0 })
+    .add({ t0: T0(7), orbit: { center: [0, 0, 0], radius: 108, radius2: 74, height: 44, height2: 16, a0: -2.7, a1: -0.9, lookY: 22 }, push: 0 })
+    .add({ t0: T0(8), from: { pos: [92, 40, 62], look: [0, 26, 0] }, to: { pos: [58, 6, 54], look: [28, 7, 24] }, ease: ease.inOut, push: 0, drift: 0.5 })
+    .add({ t0: T0(10), orbit: { center: [0, 0, 0], radius: 108, radius2: 84, height: 50, height2: 30, a0: 1.5, a1: -0.4, lookY: 24 }, push: 0 })
+    // S11-S12: skim along the aisle at head height towards the west end wall
+    .add({ t0: T0(11), from: { pos: [30, 17.6, 0.2], look: [-40, 19, 0] }, to: { pos: [-14, 17.2, -0.2], look: [-40, 21, 0] }, push: 0, drift: 0.35 })
+    .add({ t0: T0(13), from: { pos: [4, 19, 8], look: [40, 22, 0] }, to: { pos: [24, 18, 3], look: [40, 23, -1] }, push: 0, drift: 0.45 })
+    .add({ t0: T0(14), from: { pos: [130, 3.5, 44], look: [40, 20, 0] }, to: { pos: [100, 10, -22], look: [40, 22, 0] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(15), from: { pos: [82, 23, 1], look: [20, 22, 0] }, to: { pos: [-14, 20, 5], look: [-40, 22, -10] }, ease: ease.inOut, push: 0, drift: 0 });
+  // S5: track the shoebox as it slides through the x-ray block
+  dir.follow(T0(5), (t, u) => {
+    const hx = hall.position.x, k = ease.inOut(u);
+    return { pos: [lerp(30, -40, k), lerp(52, 40, k), lerp(96, 78, k)], look: [lerp(hx, 0, 0.4), 16, 0] };
+  });
   dir.follow(T0(17), (t, u) => {
     const k = ease.inOut(clamp((u - 0.32) / 0.5));
     const pos = [lerp(-34.5, -37.6, k), lerp(HY0 + 4.2, HY0 + 9.5, k), lerp(0.5 + u * 1.5, 9.5, k)];
@@ -428,11 +447,11 @@ export default async function build({ kit, anim, style, stage, timing, words }) 
     const c = a - 0.45, cx = Math.cos(c) * s0.rx * 0.9, cz = 6 + Math.sin(c) * s0.rz * 0.9;
     return { pos: [bx, hAt(bx, bz) + 3.0 + 2 * u, bz], look: [cx, hAt(cx, cz) + 1.5 + 4 * u, cz] };
   });
-  dir.add({ t0: T0(19), from: { pos: [104, 62, 64], look: [0, 34, 0] }, to: { pos: [86, 52, 40], look: [0, 34, 0] }, push: 0, drift: 0.15 });
+  // S19: low dolly through the crowd streaming in
+  dir.add({ t0: T0(19), from: { pos: [86, 6, 64], look: [0, 22, 0] }, to: { pos: [56, 8, 42], look: [0, 26, 0] }, push: 0, drift: 0.45 });
   dir.follow(T0(20), (t, u) => {
-    const k = ease.inOut(u);
-    const a = lerp(-0.55, 0.35, ease.inOut(clamp(u / 0.62)));
-    const wide = [Math.sin(a) * 150, 42, Math.cos(a) * 150];
+    const a = lerp(-0.9, 0.6, ease.inOut(clamp(u / 0.62)));
+    const wide = [Math.sin(a) * 140, 40, Math.cos(a) * 140];
     const close = [TOP.x + 4.5, TOP.y + 2.8, TOP.z + 6];
     const m = ease.inOut(clamp((u - 0.42) / 0.42));
     return { pos: [lerp(wide[0], close[0], m), lerp(wide[1], close[1], m), lerp(wide[2], close[2], m)], look: [lerp(0, TOP.x, m), lerp(40, TOP.y + 1.5, m), lerp(0, TOP.z, m)] };

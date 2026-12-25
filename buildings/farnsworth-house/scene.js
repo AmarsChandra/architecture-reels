@@ -26,7 +26,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const riverTex = streakTexture(3, { base: '#5d9fbd' });
   const river = flowPlane(scene, [1400, RZ1 - RZ0], [0, RIVER_Y, (RZ0 + RZ1) / 2], { tex: riverTex, repeat: [90, 2.5], speed: 0.9 });
   const floodTex = streakTexture(11, { base: '#7a9ea6', streak: 'rgba(236,240,226,' });
-  const flood = flowPlane(scene, [900, 700], [0, RIVER_Y, -80], { tex: floodTex, repeat: [60, 46], speed: 0.6 });
+  const flood = flowPlane(scene, [900, 700], [0, RIVER_Y, -80], { tex: floodTex, repeat: [60, 46], speed: 1.1 });
   flood.visible = false;
 
   // grass tufts, wildflowers, reeds
@@ -47,7 +47,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rT = rng(5);
   const addTree = (x, z, s) => trees.push(leafyTree(scene, [x, 0, z], s, crownMats[trees.length % 2], trunkMat, trees.length + 1));
   for (let x = -220; x < 220; x += 7 + rT() * 6) {                      // near bank (house side), gap in front of the house
-    if (x > -34 && x < 26) continue;
+    if (x > -52 && x < 26) continue;
     addTree(x, 11 + rT() * 5, 1.0 + rT() * 0.6);
   }
   for (let x = -220; x < 220; x += 5 + rT() * 5) addTree(x, RZ1 + 3 + rT() * 6, 1.0 + rT() * 0.7);    // far bank
@@ -57,7 +57,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     addTree(x, z, 1.1 + rT() * 0.7);
   }
   const maple = leafyTree(scene, [17, 0, -10], 1.5, crownMats[0], trunkMat, 99); trees.push(maple);   // the big sugar maple by the house
-  addTree(-36, 7, 1.3);
 
   // country road behind the grove + cars, farm, water tower
   kit.box(scene, [1400, 0.08, 7], 0x5d5f63, [0, 0, -96]);
@@ -213,14 +212,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- labels ----------------
   const L8 = kit.label(scene, '8 COLUMNS', [0, RT + 2.6, ZS], 1.5);
-  const L53 = kit.label(scene, '5 FT 3 IN', [XE + 3.6, FL * 0.5, ZS + 0.6], 0.95);
-  const LPLUG = kit.label(scene, 'GROUND SMOOTH', [-3.35, FL + 1.25, CZ + 0.3], 0.38);
+  const L53 = kit.label(scene, '5 FT 3 IN', [XE + 3.2, FL * 0.6, ZS + 0.6], 0.7);
+  const LPLUG = kit.label(scene, 'GROUND SMOOTH', [-3.35, FL + 0.15, CZ + 0.45], 0.22);
   const seasonsL = ['SUMMER', 'AUTUMN', 'WINTER', 'SPRING'].map(s => kit.label(scene, s, [3, RT + 3.0, 0], 1.6));
   const coreL = ['KITCHEN', '2 BATHROOMS', 'FIREPLACE', 'ONE OPEN ROOM'].map(s => kit.label(scene, s, [2.5, RT + 2.2, -0.8], 1.0));
   const LTRAV = kit.label(scene, 'TRAVERTINE', [-20, TY + 2.6, 1.4], 1.3);
   const who = kit.bubble(scene, "Who's HE?!", [GUSX, FL + 1.35, GUSZ], 0.55);
-  const L9 = kit.label(scene, '+ 9 FT', [XE + 4.5, 9.6, ZS], 1.4);
-  const L2h = kit.label(scene, '≈ 2 HOURS', [XE + 4.5, 6.6, ZS], 1.1);
+  const L9 = kit.label(scene, '+ 9 FT', [-2, 12.6, 0], 2.0);
+  const L2h = kit.label(scene, '≈ 2 HOURS', [-2, 9.2, 0], 1.6);
   const title = kit.label(scene, 'FARNSWORTH HOUSE', [-2, RT + 7.8, 0], 3.0);
   const sub = kit.label(scene, 'Plano, Illinois · 1951', [-2, RT + 3.9, 0], 1.5);
   const next = kit.bubble(scene, 'Next?', [0, 0, 0], 0.7);
@@ -395,7 +394,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const puff = 1 + 0.25 * prog(t, T0(15) + 3.4, 0.4, ease.back); gus.scale.setScalar(0.62 * puff); twin.scale.setScalar(0.62 * puff);
     } else if (t >= T0(19)) {
       gusOn = true; const k = prog(t, T0(19), 1.0, ease.out);
-      gus.position.set(lerp(-6, 4, k), RT + lerp(5, 0, k), lerp(9, 2.5, k)); gus.rotation.y = 0.6 + Math.sin(t * 2) * 0.15 * (k > 0.98); gus.userData.flap(t, k < 0.98); gus.scale.setScalar(0.62);
+      gus.position.set(lerp(-6, 4, k), RT + lerp(5, 0, k), lerp(9, 2.5, k)); gus.rotation.y = 0.6 + Math.sin(t * 2) * 0.15 * (k > 0.98); gus.userData.flap(t, k < 0.98 || Math.sin(t * 5) > 0.6); gus.scale.setScalar(0.62);
+      if (k >= 0.98) gus.position.y += Math.max(0, Math.sin(t * 5)) * 0.35;
     }
     gus.visible = gusOn; if (!(t >= T0(15) && t < T0(16))) twin.visible = false;
     show(who, t, T0(15) + 1.7, T0(16));
@@ -424,21 +424,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = new Director(camera);
   const JX = -3.35, JY = FL - 0.35, JZ = CZ + 0.13;
   dir.add({ t0: 0, from: { pos: [-120, 1.6, 31], look: [-95, 1.0, 22] }, to: { pos: [-42, 2.6, 29], look: [-8, 1.2, 4] }, ease: ease.linear, push: 0, drift: 0.12 })
-    .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 24, radius2: 15, height: 6, height2: 3.2, a0: 0.95, a1: 0.25, lookY: 2.2 }, push: 0 })
-    .add({ t0: T0(2), from: { pos: [15, 1.3, 17], look: [0, 1.0, 1] }, to: { pos: [8, 2.3, 11], look: [0, 1.2, 1] }, push: 0.05, drift: 0.25 })
-    .add({ t0: T0(4), from: { pos: [30, 5, 27], look: [1, 2.6, 0] }, to: { pos: [19, 3.2, 17], look: [2, 2.4, 0] }, drift: 0.35 })
-    .add({ t0: T0(5), from: { pos: [-24, 1.05, 10], look: [4, 1.0, 0] }, to: { pos: [-15, 1.0, 6.5], look: [12, 1.0, -1] }, push: 0, drift: 0.1 })
-    .add({ t0: T0(6), from: { pos: [-0.4, 2.6, 8.5], look: [JX, JY, JZ] }, to: { pos: [-2.3, 1.8, 6.6], look: [JX, JY, JZ] }, push: 0.05, drift: 0.25 })
-    .add({ t0: T0(8), orbit: { center: [JX, JY, JZ], radius: 2.6, radius2: 1.9, height: 0.55, height2: 0.3, a0: 0.75, a1: -0.55, lookY: 0 }, push: 0 })
+    .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 19, radius2: 11, height: 3.5, height2: 1.4, a0: 1.5, a1: -0.15, lookY: 2.0 }, push: 0 })
+    .add({ t0: T0(2), from: { pos: [17, 1.4, 15], look: [0, 1.0, 1] }, to: { pos: [5, 2.1, 9], look: [-1, 1.2, 1] }, push: 0.05, drift: 0.55 })
+    .add({ t0: T0(4), from: { pos: [30, 5, 27], look: [1, 2.6, 0] }, to: { pos: [16, 3.0, 15], look: [2, 2.4, 0] }, drift: 0.5 })
+    .add({ t0: T0(5), from: { pos: [-26, 1.05, 10], look: [4, 1.0, 0] }, to: { pos: [-14, 1.0, 6.5], look: [12, 1.0, -1] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(6), from: { pos: [11, 2.3, 8], look: [7, 1.5, 4.6] }, to: { pos: [-1.9, 1.8, 6.5], look: [JX, JY, JZ] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(8), orbit: { center: [JX, JY, JZ], radius: 2.6, radius2: 1.9, height: 0.55, height2: 0.3, a0: 0.9, a1: -0.7, lookY: 0 }, push: 0 })
     .add({ t0: T0(9), from: { pos: [-16, 3.2, 10.5], look: [-11, 2.4, 4.5] }, to: { pos: [12, 3.6, 11.5], look: [10, 2.6, 4.5] }, ease: ease.linear, push: 0, drift: 0.05 })
-    .add({ t0: T0(10), from: { pos: [20, 2.4, 17], look: [2, 3.2, 0] }, to: { pos: [-5, 3.4, 19], look: [1, 3.2, 0] }, ease: ease.linear, push: 0.12, drift: 0.1 })
-    .add({ t0: T0(12), orbit: { center: [2.5, FL, -0.4], radius: 12, radius2: 8.5, height: 11, height2: 7, a0: 0.55, a1: -0.45, lookY: 0.6 }, push: 0 })
-    .add({ t0: T0(13), from: { pos: [-42, 2.2, 24], look: [-20, 1.2, 2] }, to: { pos: [-28, 3.2, 14], look: [-17, 1.2, 1] }, drift: 0.2 })
-    .add({ t0: T0(15), from: { pos: [-5.6, 2.9, 7.4], look: [-6.6, 2.0, 1.4] }, to: { pos: [-6.1, 2.4, 4.6], look: [-6.5, 2.05, 1.6] }, push: 0, drift: 0.3 })
-    .add({ t0: T0(16), from: { pos: [-23, 2.8, 15], look: [-9, 1.6, 0] }, to: { pos: [-15, 3.4, 10], look: [-5, 2.0, 0] }, drift: 0.25 })
-    .add({ t0: T0(17), from: { pos: [27, 3.4, 23], look: [0, 3.6, 0] }, to: { pos: [21, 6.0, 18], look: [0, 5.0, 0] }, drift: 0.3 })
-    .add({ t0: T0(18), orbit: { center: [-4, 0, 0], radius: 36, radius2: 28, height: 8, height2: 5.5, a0: 1.05, a1: 0.2, lookY: 4.2 }, push: 0 })
-    .add({ t0: T0(19), from: { pos: [10, RT + 1.6, 7.5], look: [4, RT + 0.6, 2.5] }, to: { pos: [22, RT + 9, 20], look: [2, RT, 0] }, ease: ease.inOut, push: 0, drift: 0.3 });
+    .add({ t0: T0(10), from: { pos: [17, 2.4, 12], look: [9, 3.0, 0] }, to: { pos: [-11, 3.0, 11], look: [-3, 3.0, 0] }, ease: ease.linear, push: 0.05, drift: 0.1 })
+    .add({ t0: T0(12), orbit: { center: [2.5, FL, -0.4], radius: 10, radius2: 7, height: 10, height2: 6.5, a0: 1.0, a1: -0.95, lookY: 0.6 }, push: 0 })
+    .add({ t0: T0(13), from: { pos: [-44, 2.0, 24], look: [-20, 1.2, 2] }, to: { pos: [-27, 3.0, 13], look: [-17, 1.2, 1] }, drift: 0.35 })
+    .add({ t0: T0(15), from: { pos: [-5.2, 2.9, 7.4], look: [-6.6, 2.0, 1.4] }, to: { pos: [-6.6, 2.4, 4.6], look: [-6.5, 2.05, 1.6] }, push: 0, drift: 0.45 })
+    .add({ t0: T0(16), from: { pos: [-25, 2.8, 16], look: [-9, 1.6, 0] }, to: { pos: [-14, 3.4, 9.5], look: [-4, 2.0, 0] }, drift: 0.4 })
+    .add({ t0: T0(17), from: { pos: [28, 3.4, 22], look: [0, 3.6, 0] }, to: { pos: [19, 6.0, 15], look: [0, 5.0, 0] }, drift: 0.45 })
+    .add({ t0: T0(18), orbit: { center: [-4, 0, 0], radius: 34, radius2: 25, height: 7, height2: 4.5, a0: 1.35, a1: -0.05, lookY: 4.2 }, push: 0 })
+    .add({ t0: T0(19), orbit: { center: [4, RT + 0.4, 2.5], radius: 5, radius2: 17, height: 1.2, height2: 7, a0: -0.5, a1: 1.9, lookY: 0.2 }, ease: ease.linear, push: 0, drift: 0 });
 
   const nums = [T0(2), T0(7), T0(10), T0(13), w8, w5, coreW[1], w9, w2, T0(18) + 0.6, T0(15) + 1.7];
   dir.punch(nums.filter(x => x != null).map(t => ({ t, amount: 6 })));

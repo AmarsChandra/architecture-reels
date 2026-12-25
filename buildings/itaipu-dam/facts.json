@@ -1,0 +1,30 @@
+{
+ "building": "Itaipu Dam",
+ "city": "Foz do Iguaçu (Brazil) / Hernandarias (Paraguay), on the Paraná River",
+ "architect": "Itaipu Binacional; designed by IECO (USA) and ELC Electroconsult (Italy)",
+ "year": 1984,
+ "facts": [
+  {"claim": "Built on the Paraná River, which forms the border between Brazil and Paraguay; a binational project", "source": "https://ethw.org/Milestones:Itaipu_Hydroelectric_Power_Plant%2C_1975-1984"},
+  {"claim": "Among the world's largest hydroelectric plants by installed capacity and output", "source": "https://spectrum.ieee.org/itaipu-dam-hydropower-ieee-milestone"},
+  {"claim": "Concrete cannot be placed in the flowing main channel: the river was rerouted through a diversion channel so a section of the original riverbed could be dried and the main concrete dam built there", "source": "https://www.abc.com.py/economia/2025/10/20/hace-47-anos-desviaban-el-rio-parana-para-construir-itaipu/"},
+  {"claim": "Diversion channel about 2 km long, 150 m wide and 90 m deep (PBS: 1.3 miles long, 300 ft deep, 490 ft wide)", "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/itaipu.html"},
+  {"claim": "About 50 million tons of earth and rock removed for the diversion channel (other sources: 55 million m3)", "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/itaipu.html"},
+  {"claim": "October 20, 1978: 58 tons of dynamite blew up the two cofferdams closing the diversion channel, and the river was turned into it (Wikipedia gives October 14)", "source": "https://www.hoteltarobafoz.com.br/en/08-historical-facts-about-the-Itaipu-hydroelectric-plant/", "source2": "https://www.uai.com.br/?p=183195"},
+  {"claim": "Cofferdams built across the river so the original riverbed could be dried for the main dam", "source": "https://www.radioculturafoz.com.br/2022/10/20/desvio-do-rio-parana-para-edificacao-de-itaipu-completa-44-anos"},
+  {"claim": "Dam height 196 m", "source": "https://structurae.net/en/structures/itaipu-dam"},
+  {"claim": "Total crest length 7,919 m including auxiliary dams and dikes", "source": "https://structurae.net/en/structures/itaipu-dam"},
+  {"claim": "nearly eight kilometers long", "derived": true, "from": "7,919 m"},
+  {"claim": "Main dam is hollow concrete gravity (hollow segments); chosen because it needs about 35% less concrete than a solid gravity dam (Engineers Ireland: about 30%)", "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/itaipu.html", "source2": "https://www.engineersireland.ie/Engineers-Journal/Electrical/itaipu-dam-the-worlds-largest-generator-of-renewable-clean-energy"},
+  {"claim": "about a third less concrete", "derived": true, "from": "30-35% less concrete"},
+  {"claim": "Auxiliary dams are rockfill and earthfill (basalt rock, compacted soil, filters), built partly from local excavated material", "source": "https://www.engineersireland.ie/Engineers-Journal/Electrical/itaipu-dam-the-worlds-largest-generator-of-renewable-clean-energy"},
+  {"claim": "20 generating units of 700 MW each (14,000 MW)", "source": "https://www.engineersireland.ie/Engineers-Journal/Electrical/itaipu-dam-the-worlds-largest-generator-of-renewable-clean-energy"},
+  {"claim": "Each unit fed by a penstock 10.5 m in inside diameter and 142.2 m long", "source": "https://www.power-technology.com/projects/itaipu-hydroelectric/"},
+  {"claim": "A double-decker bus (about 4.4 m tall, 2.5 m wide) fits through a 10.5 m pipe", "derived": true, "from": "10.5 m penstock diameter vs typical double-decker bus dimensions"},
+  {"claim": "About 40,000 workers at the peak of construction", "source": "https://ethw.org/Milestones:Itaipu_Hydroelectric_Power_Plant%2C_1975-1984"},
+  {"claim": "Iron and steel used would be enough for 380 Eiffel Towers", "source": "https://spectrum.ieee.org/itaipu-dam-hydropower-ieee-milestone"},
+  {"claim": "Spillway with 14 gates over 3 chutes; maximum discharge 62,200 m3/s", "source": "https://www.turismoitaipu.com.br/en/?p=414"},
+  {"claim": "Spillway maximum flow is about 40 times the average flow of Iguaçu Falls (Itaipu uses 1,500 m3/s; with Wikipedia's 1,756 m3/s average it is about 35 times)", "source": "https://www.turismoitaipu.com.br/en/?p=414"},
+  {"claim": "First units entered operation in 1984", "source": "https://ethw.org/Milestones:Itaipu_Hydroelectric_Power_Plant%2C_1975-1984"}
+ ],
+ "numbers_spoken": ["two kilometers", "ninety meters", "fifty million tons", "fifty eight tons", "one hundred and ninety six meters", "a third", "eight kilometers", "twenty", "ten and a half meters", "seven hundred megawatts", "forty thousand", "three hundred and eighty", "fourteen", "sixty two thousand two hundred", "forty times"]
+}

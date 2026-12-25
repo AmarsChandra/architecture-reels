@@ -1,0 +1,90 @@
+{
+ "slug": "machu-picchu",
+ "title": "How Machu Picchu was designed",
+ "sentences": [
+  {
+   "text": "Your emperor wants a royal town on a knife-edge ridge, with cliffs on both sides and a river far below.",
+   "visual": "fast fly along the river gorge up to the empty green ridge between two peaks"
+  },
+  {
+   "text": "So you start simple: clear the ridge, stack some stone houses, and call it a day.",
+   "visual": "naive stone houses pop up on the bare slope, workers carry stones"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "dark rain clouds roll in, push in on houses"
+  },
+  {
+   "text": "This ridge gets about two meters of rain a year, and soaked mountain soil loves to slide.",
+   "visual": "rain streaks, slope slumps, houses slide downhill"
+  },
+  {
+   "text": "So before you build up, you build down.",
+   "visual": "reset; ground cuts open in x-ray"
+  },
+  {
+   "text": "You carve the slope into stone terraces, like a giant staircase.",
+   "visual": "terrace steps rise one by one along the slope"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "push into one terrace cutaway"
+  },
+  {
+   "text": "Each terrace is a filter: big stones at the bottom, then gravel, then sand, then topsoil.",
+   "visual": "cutaway: four layers drop in, each with a label"
+  },
+  {
+   "text": "Rain soaks straight down, drains away underground, and the hill stays put.",
+   "visual": "blue drops sink through layers and run out the base"
+  },
+  {
+   "text": "In fact, about sixty percent of this town is hidden below the surface.",
+   "visual": "ground goes transparent showing foundations, label 60% underground"
+  },
+  {
+   "text": "Trouble is, the ridge sits between two fault lines, so earthquakes come with the view.",
+   "visual": "two red fault lines crack across the valley, everything shakes"
+  },
+  {
+   "text": "But you skip the mortar, and cut every granite block so tight a knife blade won't fit between them.",
+   "visual": "close-up: blocks slide together, knife can't enter"
+  },
+  {
+   "text": "When the ground shakes, the stones dance, then settle right back into place.",
+   "visual": "wall jiggles, stones hop and drop back"
+  },
+  {
+   "text": "And every door and window leans inward, like a trapezoid, so the walls brace each other.",
+   "visual": "trapezoid door highlighted, inward-leaning walls"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly up the mountain to the spring"
+  },
+  {
+   "text": "A mountain spring feeds a stone channel that pours down through sixteen fountains, one after another.",
+   "visual": "water runs along channel, fountains light up in a chain"
+  },
+  {
+   "text": "And any extra water escapes through about a hundred and thirty drainage holes in the walls.",
+   "visual": "water spurts out of holes in terrace walls"
+  },
+  {
+   "text": "Gus the pigeon tries a bath in the top fountain, and gets flushed down all sixteen.",
+   "visual": "Gus tumbles down the fountain chain"
+  },
+  {
+   "text": "For the grand finale, nearly six centuries on, the terraces still drain the rain and the walls still stand.",
+   "visual": "llamas graze on terraces, tourists walk, sun lowers"
+  },
+  {
+   "text": "And that, my friend, is how you design Machu Picchu in Peru.",
+   "visual": "golden-hour hero shot with Huayna Picchu behind, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus perched on a wall, camera moving"
+  }
+ ]
+}

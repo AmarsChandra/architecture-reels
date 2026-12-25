@@ -1,0 +1,65 @@
+{
+ "building": "Florence Cathedral dome (Brunelleschi's Dome)",
+ "city": "Florence",
+ "architect": "Filippo Brunelleschi",
+ "year": 1436,
+ "facts": [
+  {
+   "claim": "The 1367 design by Neri di Fioravanti called for a huge octagonal dome with no external buttresses; hoop stress would have to be resisted internally",
+   "source": "https://www.wikipedia.org/wiki/Florence_Duomo"
+  },
+  {
+   "claim": "The dome had to span 44 m (144 ft), starting 52 m (171 ft) above the floor",
+   "source": "https://www.wikipedia.org/wiki/Florence_Duomo"
+  },
+  {
+   "claim": "For that height and breadth there was not enough timber in Tuscany to build the scaffolding and forms (centring)",
+   "source": "https://www.wikipedia.org/wiki/Florence_Duomo"
+  },
+  {
+   "claim": "Competition for the dome announced 1418; construction began 7 August 1420; dome built without supporting centring",
+   "source": "https://brunelleschi.imss.fi.it/itineraries/place/TheDomeOfSantaMariaFiore.html"
+  },
+  {
+   "claim": "Herringbone brick courses let short horizontal sections of each layer be completed as self-supporting units; a 2020 Princeton-led study found the pattern wedges bricks so they do not slide inward",
+   "source": "https://www.princeton.edu/news/2020/05/21/double-helix-masonry-researchers-uncover-secret-italian-renaissance-domes"
+  },
+  {
+   "claim": "Double shell: a thick inner structural shell and a thinner, lighter outer shell for weather protection; the stairs to the lantern run between the two",
+   "source": "https://smarthistory.org/brunelleschi-dome-of-the-cathedral-of-florence"
+  },
+  {
+   "claim": "463 steps to climb to the top of the dome",
+   "source": "https://www.european-traveler.com/italy/climbing-the-brunelleschi-dome-cupola-of-the-duomo-in-florence"
+  },
+  {
+   "claim": "Horizontal chains of sandstone beams, notched together and reinforced with iron cramps, ring the dome like hoops on a barrel to resist outward spreading (sources differ on the count, so no number is spoken)",
+   "source": "https://www.wikipedia.org/wiki/History_of_Italian_Renaissance_domes; https://www.pbs.org/empires/medici/renaissance/brunelleschi.html"
+  },
+  {
+   "claim": "More than 4 million (4,000,000) bricks used in the dome",
+   "source": "https://www.pbs.org/empires/medici/renaissance/brunelleschi.html"
+  },
+  {
+   "claim": "Brunelleschi designed an ox-driven hoist with a reversing gear (clutch), so the load could be lowered without turning the oxen around; three speeds",
+   "source": "https://science.howstuffworks.com/engineering/architecture/brunelleschis-dome.htm; https://www.nationalgeographic.com/magazine/article/Il-Duomo"
+  },
+  {
+   "claim": "Eight white stone external ribs mark the corners of the octagon",
+   "source": "https://smarthistory.org/brunelleschi-dome-of-the-cathedral-of-florence"
+  },
+  {
+   "claim": "Cathedral consecrated by Pope Eugene IV on 25 March 1436, the year the dome was completed",
+   "source": "https://www.wikipedia.org/wiki/Florence_Duomo"
+  },
+  {
+   "claim": "Still the largest brick dome ever constructed",
+   "source": "https://www.wikipedia.org/wiki/Florence_Duomo"
+  },
+  {
+   "claim": "Derived comparison: 52 m starting height / ~3 m per storey = roughly a 17-storey building",
+   "source": "derived from the 52 m figure above",
+   "derived": true
+  }
+ ]
+}
