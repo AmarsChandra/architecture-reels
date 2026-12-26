@@ -1,0 +1,23 @@
+{
+ "building": "Lakhta Center",
+ "city": "Saint Petersburg",
+ "year": 2019,
+ "facts": [
+  {"claim": "Height 462 m; tallest building in Russia and in Europe (taking the title from Moscow's 374 m Federation Tower); 87 floors above ground", "source": "https://www.dezeen.com/2018/07/30/lakhta-centre-europes-tallest-skyscraper-rmjm-architecture/"},
+  {"claim": "Architectural height 462 m including the spire; observatory at about 357 m", "source": "https://skyscrapercenter.com/building/lakhta-center/12575"},
+  {"claim": "Stands on the shore of the Gulf of Finland in St Petersburg's Primorsky district", "source": "https://www.designbuild-network.com/projects/lakhta-center-primorsky-district-saint-petersburg/"},
+  {"claim": "Site: interstratified soft varved clay, silty clay and sand over moraine, underlain by Vendian clay; hard rock lies at a depth of more than 200 m; the overconsolidated Vendian clay was chosen as the founding stratum instead of rock", "source": "https://www.issmge.org/uploads/publications/1/120/ICSMGE_2022-594.pdf"},
+  {"claim": "264 bored piles under the tower, each 2 m in diameter, drilled to depths of 72.5 m to 82.5 m (82 m maximum drilling depth; pile lengths 55-65 m)", "source": "https://www.designbuild-network.com/projects/lakhta-center-primorsky-district-saint-petersburg/"},
+  {"claim": "264 piles, diameter 2 m, drilling depth 72 and 82 m", "source": "https://gorproject.ru/en/projects/lakhta-center/"},
+  {"claim": "Box-shaped foundation: lower slab 3600 mm (3.6 m) thick, top plate 2000 mm thick; lower slab reinforced with 15 layers of 32 mm bars; anti-shrink mesh with 100 x 100 mm cells placed 25 mm from the upper and lower surfaces", "source": "https://journals.indexcopernicus.com/api/file/viewByFileId/719584.pdf"},
+  {"claim": "32 mm bars arranged in 15 layers in orthogonal directions over the depth of the 3.6 m raft", "source": "https://www.ancon.co.uk/projects/offices/lakhta-center-st-petersburg-russia"},
+  {"claim": "Lower slab of the box-shaped foundation poured continuously: 19,624 cubic metres in 49 hours (March 2015), a Guinness world record for the largest continuous foundation pour at the time (previous record Wilshire Grand, Los Angeles)", "source": "https://www.giatecscientific.com/education/worlds-largest-continuous-concrete-pour"},
+  {"claim": "Concrete mixers made 2,540 trips from 13 different batch plants; 17 pumps poured non-stop for 49 hours", "source": "https://gorproject.ru/en/projects/lakhta-center/"},
+  {"claim": "Spoken rounding: 2,540 truck trips said as 'more than 2,500 truckloads' (value 2500)", "source": "derived from the 2,540 trips above", "derived": true},
+  {"claim": "Spoken rounding: 19,624 m3 said as 'nearly 20,000 cubic metres' (value 20000)", "source": "derived from the 19,624 m3 above", "derived": true},
+  {"claim": "The tower twists about 90 degrees from the foundation to the tip of the spire, tapering to a point", "source": "https://www.dezeen.com/2018/07/30/lakhta-centre-europes-tallest-skyscraper-rmjm-architecture/"},
+  {"claim": "The rotation of the form prevents regular wind vortices from forming, reducing lateral wind loads; more than ten wind tunnel tests", "source": "https://archup.net/lakhta-center-engineering-foundations-torsion-challenges/"},
+  {"claim": "Stability from a central reinforced-concrete core, outriggers and perimeter composite columns", "source": "https://www.ancon.co.uk/downloads/6254/Concrete_Magazine_-_Lakhta_Tower_Article_-_February_2019.pdf"},
+  {"claim": "Composite structure with columns, steel beams, outriggers and a fully steel spire", "source": "https://worldsteel.org/?p=25558"}
+ ]
+}

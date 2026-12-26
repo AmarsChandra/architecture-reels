@@ -1,0 +1,25 @@
+{
+ "building": "Kintai Bridge (Kintaikyo)",
+ "city": "Iwakuni, Yamaguchi Prefecture",
+ "architect": "Built for the Iwakuni domain (lord Kikkawa Hiroyoshi); maintained by local carpenters",
+ "year": 1673,
+ "facts": [
+  {"claim": "Wooden pedestrian bridge of five arches on stone piers across the Nishiki River in Iwakuni, completed in 1673", "value": 5, "source": "https://en.wikipedia.org/wiki/Kintai_Bridge"},
+  {"claim": "Over 350 years old (1673 to 2026 = 353 years; spoken as 'over three hundred and fifty years ago')", "value": 350, "source": "https://en.wikipedia.org/wiki/Kintai_Bridge", "derived": true},
+  {"claim": "Bridges over the Nishiki River had been washed away by floods several times before the Kintai Bridge; its design was dictated by the need to keep the bridge from washing away, so an arched design without trestles was chosen", "source": "https://nippon.com/en/guide-to-japan/gu900240"},
+  {"claim": "Four stone piers carry the five spans (five arches between two abutments = four river piers)", "value": 4, "source": "https://structurae.net/en/structures/kintai-bridge", "derived": true},
+  {"claim": "Pier plan shape is spindle-shaped; a 2021 hydraulic study found the current/spindle shapes suppressed the water level rise around the pier more than oval or hexagonal shapes", "source": "https://link.springer.com/10.1186/s40494-021-00576-3"},
+  {"claim": "Spans 34.8 m - 3 x 35.1 m - 34.8 m (spoken as 'about thirty five metres')", "value": 35, "source": "https://structurae.net/en/structures/kintai-bridge", "derived": true},
+  {"claim": "Arch built from keta beams stacked over one another, projecting at angles from the piers toward the arch centre, from the 1st to the 11th beam, bound with metal bands; kusabi wedges fill the gaps from the differing beam angles", "value": 11, "source": "https://kintaikyo-bridge.jp/en/value/structure/"},
+  {"claim": "Five parallel keta beam lines are fastened across their width by hari crossbeams; thick girders clamped and bound together with metal belts", "value": 5, "source": "https://www.gov-online.go.jp/pdf/hlj/20230901/hlj_202309_16-17_the_kintaikyo_bridge.pdf"},
+  {"claim": "Washed away in a flood in 1674, the year after completion, due to collapse of its piers; rebuilt with stronger stone piers", "source": "https://www.nippon.com/en/articles/-/17033"},
+  {"claim": "1677: rubble stones strewn in the riverbed around the bridge and the stone pavements reinforced (scour protection)", "source": "https://kintaikyo-bridge.jp/en/?p=773"},
+  {"claim": "Stood for 276 years until washed away by typhoon Kijia (Kezia) floods in 1950, after maintenance had stopped during the war", "value": 276, "source": "https://en.wikipedia.org/wiki/Kintai_Bridge"},
+  {"claim": "Rebuilt in 1953, 3 years after the 1950 loss, faithfully with traditional carpentry; piers reconstructed with concrete cores and scour protection", "value": 3, "source": "https://structurae.net/en/structures/kintai-bridge", "derived": true},
+  {"claim": "Length 193.3 m in a straight line and 210 m measured over the surface of the bridge (spoken as 'one hundred and ninety three')", "value": 193, "source": "https://www.ana.co.jp/en/gb/japan-travel-planner/yamaguchi/0000002.html", "derived": true},
+  {"claim": "210 m measured over the walking surface of the arches", "value": 210, "source": "https://www.ana.co.jp/en/gb/japan-travel-planner/yamaguchi/0000002.html"},
+  {"claim": "Bridge width 5 m", "source": "https://www.gov-online.go.jp/pdf/hlj/20230901/hlj_202309_16-17_the_kintaikyo_bridge.pdf"},
+  {"claim": "Engineering know-how passed down among local carpenters (drawings, special tools, oral tradition); full replacement of all five girders 2001-2004", "source": "https://www.taylorfrancis.com/books/9780429446719/chapters/10.1201/9780429446719-54"},
+  {"claim": "The City of Iwakuni has designated a special forest to grow wood for future Kintaikyo rebuilding projects", "source": "https://www.taylorfrancis.com/books/9780429446719/chapters/10.1201/9780429446719-54"}
+ ]
+}

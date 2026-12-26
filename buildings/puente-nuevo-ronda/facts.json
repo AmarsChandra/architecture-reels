@@ -1,0 +1,18 @@
+{
+ "building": "Puente Nuevo",
+ "city": "Ronda",
+ "year": 1793,
+ "facts": [
+  {"claim": "Spans the El Tajo gorge of the Guadalevin river, a chasm about 120 m deep, dividing Ronda into old and new town", "value": 120, "source": "https://en.wikipedia.org/wiki/Puente_Nuevo ; https://andalucia.org/en/ronda-cultural-tourism-puente-nuevo-tajo-de-ronda"},
+  {"claim": "Bridge height 98 m (322 ft); it stands on footings above the lowest point of the gorge floor", "value": 98, "source": "https://en.wikipedia.org/wiki/Puente_Nuevo ; https://www.atlasobscura.com/places/puente-nuevo"},
+  {"claim": "Span about 66 m (216 ft) across the gorge", "value": 66, "source": "https://www.atlasobscura.com/places/puente-nuevo"},
+  {"claim": "Before the bridge, crossing between the halves meant going down into the gorge to the low Arab Bridge / Puente Viejo by the river and climbing back up", "source": "https://www.gpsmycity.com/attractions/puente-viejo-(old-bridge)-61386.html ; https://voicemap.me/tour/ronda/ronda-andalucia-s-city-of-dreams-a-walking-tour/sites/puente-viejo-the-old-bridge"},
+  {"claim": "An earlier single-arch bridge was begun in 1735 and collapsed in 1741, six years later (poor closure of the arch, lack of supports)", "value": 6, "source": "https://rondatoday.com/history-of-the-puente-nuevo ; https://en.wikipedia.org/wiki/Puente_Nuevo"},
+  {"claim": "Current bridge built 1759-1793: 34 years of construction (other sources date the decision to 1751, i.e. up to 42 years)", "value": 34, "source": "https://en.wikipedia.org/wiki/Puente_Nuevo ; https://ryo.co/en/destinations/spain/places/puente-nuevo/ ; https://andalucia.com/ronda/puentenuevo.htm"},
+  {"claim": "Completed 1793 (inaugurated May 1793)", "value": 1793, "source": "https://en.wikipedia.org/wiki/Puente_Nuevo"},
+  {"claim": "Masonry quarried and shaped on the gorge floor; a system of pulleys and lifting gear hoisted the big stones up", "source": "https://rondatoday.com/history-of-the-puente-nuevo ; https://euroweeklynews.com/2020/01/16/rondas-architectonic-marvel-on-the-costa-del-sol/"},
+  {"claim": "Piers rise from the gorge; a tall central round arch sits on lower, smaller arches through which the river flows", "source": "https://andalucia.com/ronda/puentenuevo.htm ; https://en.wikipedia.org/wiki/Puente_Nuevo"},
+  {"claim": "A chamber of about 60 square metres sits above the central arch", "value": 60, "source": "https://euroweeklynews.com/2020/01/16/rondas-architectonic-marvel-on-the-costa-del-sol/ ; https://ryo.co/en/destinations/spain/places/puente-nuevo/"},
+  {"claim": "The chamber was once used as a prison; today it houses the Puente Nuevo interpretation centre (small museum)", "source": "https://www.atlasobscura.com/places/puente-nuevo ; https://andalucia.org/en/ronda-cultural-tourism-puente-nuevo-interpretation-centre"}
+ ]
+}

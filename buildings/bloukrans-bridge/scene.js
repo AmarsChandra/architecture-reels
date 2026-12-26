@@ -91,7 +91,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const allArch = segs.map(s => s.m).concat([closer]);
 
   // ghost arch (S4, S6)
-  const ghostMat = kit.mat(0xffffff, { unique: true, transparent: true, opacity: 0.5 });
+  const ghostMat = kit.mat(0xffffff, { unique: true, transparent: true, opacity: 0.62 });
   const ghost = segs.map(sg => { const m = sg.m.clone(); m.material = ghostMat; m.castShadow = false; m.visible = false; scene.add(m); return { m, sg }; });
   const ghostC = closer.clone(); ghostC.material = ghostMat; ghostC.visible = false; scene.add(ghostC);
   // failing half (S5): pivots on the west springing
@@ -198,21 +198,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl451 = kit.label(scene, '451 m', [0, 30, 0], 20); lbl451.visible = false;
   // traffic
   const traffic = [];
-  for (let n = 0; n < 8; n++) { const g = n % 3 === 1 ? truck(kit, scene, P.cars[(n * 3) % 7]) : kit.car(scene, [0, 0, 0], P.cars[(n * 2) % P.cars.length], 0); g.visible = false; traffic.push({ g, x0: n * 66, v: n % 2 ? -22 : 22 }); }
+  for (let n = 0; n < 22; n++) { const g = n % 3 === 1 ? truck(kit, scene, P.cars[(n * 3) % 7]) : kit.car(scene, [0, 0, 0], P.cars[(n * 2) % P.cars.length], 0); g.visible = false; traffic.push({ g, x0: n * 37 + (n % 2) * 11, v: n % 2 ? -22 : 22 }); }
   // bungee jumper + onlookers
   const JX = 24;
-  const jumper = kit.person(scene, [JX, 0, 9.5], 2.2); jumper.visible = false;
+  const jumper = kit.person(scene, [JX, 0, 9.5], 2.4); jumper.visible = false; jumper.children[0].material = kit.mat(0xff6b3d); jumper.children[1].material = kit.mat(0xffd84a);
   const cord = kit.rod(scene, [JX, DY - 0.5, 8.4], [JX, -20, 9.5], 0.25, 0x2a2f36); cord.visible = false;
   const onlook = [16, 19, 29, 32].map((x, n) => { const p = kit.person(scene, [x, DY, 6.8], 1.3); p.visible = false; return p; });
 
   // Gus
   const gus = kit.pigeon(scene, 2.6); gus.visible = false;
-  const bubRefund = kit.bubble(scene, 'Refund?!', [0, 0, 0], 2.8); bubRefund.visible = false;
+  const bubRefund = kit.bubble(scene, 'Refund?!', [0, 0, 0], 1.9); bubRefund.visible = false;
   const gusF = kit.pigeon(scene, 1.1); gusF.visible = false;
   const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 0.62); bubNext.visible = false;
   // titles
-  const title = kit.label(scene, 'BLOUKRANS BRIDGE', [0, 92, 0], 30); title.visible = false;
-  const sub = kit.label(scene, 'Tsitsikamma · South Africa', [0, 60, 0], 19); sub.visible = false;
+  const title = kit.label(scene, 'BLOUKRANS BRIDGE', [0, 80, 0], 30); title.visible = false;
+  const sub = kit.label(scene, 'Tsitsikamma · South Africa', [0, 20, 0], 19); sub.visible = false;
 
   // Gus's cable: the long west stay on the camera side
   const gStay = stays.find(st => st.s < 0 && st.k === NSEG / 2 - 1 && st.z > 0);
@@ -257,7 +257,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const gk = t < T0(5) ? prog(t, T0(4) + 0.6, 1.8, ease.out) : 1;
     ghost.forEach(g => (g.m.visible = gOn && g.sg.i / NSEG < gk));
     ghostC.visible = gOn && gk > 0.99;
-    ghostMat.opacity = t >= T0(7) ? 0.5 * (1 - prog(t, T0(7), 0.6)) : 0.5;
+    ghostMat.opacity = t >= T0(7) ? 0.62 * (1 - prog(t, T0(7), 0.6)) : 0.62;
     arrows.forEach(a => { vis(a, t, T0(4) + 2.4, T0(5)); if (a.visible) pop(a, t, T0(4) + 2.4); });
 
     // S5 failing half: grows, sags, falls apart
@@ -336,7 +336,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       cv.c.position.set(x, y, 10); const dx = cv.s, dy = (YC - YS) * 2 * Math.abs(x) / (XS * XS) * -1; cv.c.quaternion.setFromUnitVectors(UP, new THREE.Vector3(dx, dy, 0).normalize());
       kit.popScale(cv.c, prog(t, T0(15) + 1.6 + cv.k * 0.05, 0.3, ease.back));
     });
-    lblComp.position.set(-60, 30, 10); vis(lblComp, t, T0(15) + 2.0, T0(16)); if (lblComp.visible) pop(lblComp, t, T0(15) + 2.0);
+    lblComp.position.set(-62, 2, 6); vis(lblComp, t, T0(15) + 2.0, T0(16)); if (lblComp.visible) pop(lblComp, t, T0(15) + 2.0);
 
     // S16 Gus on his cable
     gus.visible = t >= T0(16) && t < T0(17);
@@ -345,7 +345,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.set(gP.x, gP.y + 0.4 + (fly ? Math.sin((t - off) * 4) * 0.35 + 0.3 * prog(t, off, 0.5) : 0), gP.z);
       gus.rotation.y = -0.5 + Math.sin(t * 3) * 0.12; gus.rotation.z = fly ? 0.1 : -0.12;
       gus.userData.flap(t, fly);
-      bubRefund.position.set(gP.x + 2.6, gP.y + 5.2, gP.z + 1);
+      bubRefund.position.set(gP.x + 1.6, gP.y + 4.6, gP.z + 0.6);
     }
     vis(bubRefund, t, wRefund - 0.5, T0(17)); if (bubRefund.visible) pop(bubRefund, t, wRefund - 0.5);
 
@@ -373,7 +373,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S20 Gus on the parapet
     gusF.visible = t >= T0(20) - 0.05;
-    if (gusF.visible) { const k = prog(t, T0(20) - 0.05, 0.6, ease.out); gusF.position.set(-30 + lerp(-3, 0, k), DY + 1.1 + lerp(3, 0, k), 7.8); gusF.rotation.y = 0.9 + Math.sin(t * 2.5) * 0.15; gusF.userData.flap(t, k < 0.97); }
+    if (gusF.visible) { const k = prog(t, T0(20) - 0.05, 0.6, ease.out); gusF.position.set(-30 + lerp(-3, 0, k), DY + 1.1 + lerp(3, 0, k), 7.8); gusF.rotation.y = -1.15 + Math.sin(t * 2.5) * 0.15; gusF.userData.flap(t, k < 0.97); }
     bubNext.position.set(-29.0, DY + 2.05, 7.8); vis(bubNext, t, T0(20) + 0.5, 1e9); if (bubNext.visible) pop(bubNext, t, T0(20) + 0.5);
   });
 
@@ -386,22 +386,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const k = ease.out(clamp((tt - 2.3) / (T0(1) - 2.3)));
     return { pos: [lerp(-246, -40, k), lerp(14, -8, k * k), lerp(3, 200, k)], look: [lerp(-176, 0, k), lerp(-2, -115, k), lerp(-1, 0, k)] };
   });
-  dir.add({ t0: T0(1), from: { pos: [xc(150), -186, 150], look: [0, -120, 0] }, to: { pos: [xc(100), -170, 100], look: [0, -80, 0] }, push: 0, drift: 0.12 })
-    .add({ t0: T0(2), from: { pos: [55, -105, 100], look: [-85, -115, 0] }, to: { pos: [35, -112, 80], look: [-90, -110, 0] }, drift: 0.15, push: 0 })
-    .add({ t0: T0(4), from: { pos: [70, -78, 230], look: [0, -52, 0] }, to: { pos: [-45, -66, 185], look: [0, -45, 0] }, push: 0.05, drift: 0.12 })
+  dir.add({ t0: T0(1), from: { pos: [xc(200), -184, 200], look: [0, -150, 0] }, to: { pos: [xc(85), -165, 85], look: [0, -105, 0] }, push: 0, drift: 0.06 })
+    .add({ t0: T0(2), from: { pos: [85, -95, 135], look: [-85, -118, 0] }, to: { pos: [20, -108, 62], look: [-90, -105, 0] }, drift: 0.35, push: 0 })
+    .add({ t0: T0(4), from: { pos: [70, -50, 260], look: [0, -36, 0] }, to: { pos: [-45, -45, 215], look: [0, -34, 0] }, push: 0.05, drift: 0.12 })
     .add({ t0: T0(5), from: { pos: [15, -100, 115], look: [-80, -55, 0] }, to: { pos: [5, -110, 95], look: [-80, -75, 0] }, push: 0, drift: 0.12 })
-    .add({ t0: T0(6), from: { pos: [xc(150) + 2, -160, 150], look: [0, -110, 0] }, to: { pos: [xc(110), -150, 110], look: [0, -85, 0] }, push: 0, drift: 0.2 })
-    .add({ t0: T0(7), from: { pos: [-5, -45, 95], look: [-120, -30, 0] }, to: { pos: [-30, -55, 75], look: [-110, -40, 0] }, ease: ease.inOut, push: 0, drift: 0.12 });
+    .add({ t0: T0(6), from: { pos: [xc(150) + 2, -160, 150], look: [0, -110, 0] }, to: { pos: [xc(80), -140, 80], look: [0, -150, 0] }, push: 0, drift: 0.32 })
+    .add({ t0: T0(7), from: { pos: [40, -32, 140], look: [-120, -30, 0] }, to: { pos: [-40, -58, 62], look: [-105, -42, 0] }, push: 0, drift: 0.3 });
   dir.follow(T0(9), (t, u) => { const x = tipX(t, -1), y = archTop(x); return { pos: [x + 20 - 6 * u, y + 11 - 3 * u, 30 - 6 * u], look: [x - 4, y - 1, 0] }; });
-  dir.follow(T0(10), (t, u) => { const x = tipX(t, 1), y = archTop(x); return { pos: [x + 16 - 8 * u, y + 34 - 10 * u, 28 - 6 * u], look: [x * 0.3, FLOOR + 40, -10] }; });
+  dir.follow(T0(10), (t, u) => { const a = lerp(0.3, 1.6, u), r = 34 - 6 * u; return { pos: [Math.sin(a) * r, 100 - 12 * u, Math.cos(a) * r], look: [0, FLOOR + 60, 0] }; });
   dir.add({ t0: T0(11), orbit: { center: [0, -60, 0], radius: 235, radius2: 205, height: -35, height2: -30, a0: -0.18, a1: 0.14, lookY: 0 }, push: 0 })
-    .add({ t0: T0(12), from: { pos: [30, 5, 34], look: [0, -7, 0] }, to: { pos: [12, -1, 22], look: [0, -8, 0] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(12), orbit: { center: [0, -7, 0], radius: 34, radius2: 22, height: 12, height2: 5, a0: 0.75, a1: -0.85, lookY: 0 }, push: 0, drift: 0 })
     .add({ t0: T0(14), from: { pos: [-128, 32, 46], look: [-92, -18, 0] }, to: { pos: [-96, 8, 58], look: [-48, -32, 0] }, push: 0, drift: 0.12 })
-    .add({ t0: T0(16), from: { pos: [gP.x + 8, gP.y + 2.4, gP.z + 9], look: [gP.x, gP.y + 2.2, gP.z] }, to: { pos: [gP.x + 6, gP.y + 2.0, gP.z + 7.5], look: [gP.x, gP.y + 2.8, gP.z] }, push: 0, drift: 0.25 })
+    .add({ t0: T0(16), from: { pos: [gP.x + 8, gP.y + 2.4, gP.z + 9], look: [gP.x, gP.y + 3.6, gP.z] }, to: { pos: [gP.x + 6, gP.y + 2.4, gP.z + 7.5], look: [gP.x, gP.y + 3.9, gP.z] }, push: 0, drift: 0.25 })
     .add({ t0: T0(17), from: { pos: [-95, -28, 110], look: [-25, -30, 0] }, to: { pos: [55, -16, 96], look: [25, -24, 0] }, ease: ease.inOut, push: 0, drift: 0.1 });
   dir.follow(T0(18), (t, u) => { const jy = jumper.visible ? jumper.position.y : 0; return { pos: [lerp(-12, 6, u), 6 + Math.min(0, jy) * 0.45, 30 - 3 * u], look: [JX, jy + 6, 9] }; });
-  dir.add({ t0: T0(19), from: { pos: [40, -140, 440], look: [0, -40, 0] }, to: { pos: [-10, -82, 330], look: [0, -22, 0] }, ease: ease.inOut, push: 0, drift: 0.16 })
-    .add({ t0: T0(20), from: { pos: [-26.0, 3.5, 15.6], look: [-30, 3.5, 7.8] }, to: { pos: [-27.6, 3.4, 14.0], look: [-30, 3.45, 7.8] }, push: 0, drift: 0.12 });
+  dir.add({ t0: T0(19), from: { pos: [40, -140, 440], look: [0, -62, 0] }, to: { pos: [-10, -82, 330], look: [0, -46, 0] }, push: 0, drift: 0.16 })
+    .add({ t0: T0(20), orbit: { center: [-30, 1.7, 7.8], radius: 8.6, radius2: 6.9, height: 1.8, height2: 1.75, a0: 0.8, a1: -0.75, lookY: 1.8 }, push: 0, drift: 0 });
   dir.punch([w216, T0(2), T0(5), T0(7), w272, T0(12), wLock, T0(14), wRefund, w451, T0(19) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // sound cues
