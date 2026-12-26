@@ -1,0 +1,93 @@
+{
+ "slug": "sacsayhuaman",
+ "title": "How Sacsayhuaman was designed",
+ "sentences": [
+  {
+   "text": "Your job: build giant walls above Cusco, in earthquake country, with no mortar and no iron tools.",
+   "say": "Your job: build giant walls above Koos-ko, in earthquake country, with no mortar and no iron tools.",
+   "visual": "fast low fly over Cusco rooftops up the hill to the bare ridge, ground trembles"
+  },
+  {
+   "text": "So you start simple: square blocks, stacked in one straight wall, like bricks.",
+   "visual": "square blocks drop into a straight brick wall, workers"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "punch in, ground starts shaking"
+  },
+  {
+   "text": "When the ground shakes, square blocks slide along their flat seams, and the wall peels apart.",
+   "visual": "quake: rows slide, blocks tumble off"
+  },
+  {
+   "text": "So you give every stone its own odd shape, with many sides that lock together like a jigsaw.",
+   "visual": "polygonal blocks assemble into a jigsaw wall"
+  },
+  {
+   "text": "Trouble is, a jigsaw only works if every piece fits perfectly.",
+   "visual": "one block hovers, gap glows red"
+  },
+  {
+   "text": "So your crews pound each block with harder hammerstones, test it, lift it off, and pound again.",
+   "visual": "workers with hammerstones, block lifts and drops, dust puffs"
+  },
+  {
+   "text": "Do that enough times, and the seams get so tight a blade won't slip in.",
+   "visual": "macro along seam, blade stops at the joint"
+  },
+  {
+   "text": "But you want it to look unbeatable, so you go big.",
+   "visual": "camera swings up, giant blocks rise"
+  },
+  {
+   "text": "The largest block is estimated at more than a hundred tonnes, heavier than sixty cars.",
+   "visual": "giant block, cars stack beside it, labels"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "fast orbit over the hill"
+  },
+  {
+   "text": "Instead of one straight line, you fold the wall into a zig-zag, and stack three of them up the hill.",
+   "visual": "zig-zag walls rise one after another"
+  },
+  {
+   "text": "The longest runs about four hundred meters, and each stands about six meters tall.",
+   "visual": "fly along the zig-zag, labels 400 m and 6 m"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "low skim along wall"
+  },
+  {
+   "text": "Every wall leans slightly back into the hill, so in a quake, the locked blocks shuffle and settle right back into place.",
+   "visual": "x-ray side lean, quake, blocks wiggle and resettle"
+  },
+  {
+   "text": "In nineteen fifty, a quake damaged about half of Cusco, yet the Inca stonework under its worst-hit church held firm.",
+   "say": "In nineteen fifty, a quake damaged about half of Koos-ko, yet the Inca stonework under its worst-hit church held firm.",
+   "visual": "colonial church on Inca base: tower cracks and falls, Inca base stays"
+  },
+  {
+   "text": "Later builders carted the smaller stones down to the city, but the giants were too heavy to move.",
+   "visual": "carts haul small stones away downhill, giants stay"
+  },
+  {
+   "text": "Gus the pigeon tries to hide a crumb in a crack, but there isn't one, so he eats it.",
+   "visual": "Gus pecks at seam, crumb won't go in, he eats it"
+  },
+  {
+   "text": "For the grand finale, five centuries later, those zig-zag walls still stand above the city.",
+   "visual": "people walk on the esplanade, sun lowers"
+  },
+  {
+   "text": "And that, my friend, is how you design Sacsayhuaman in Cusco.",
+   "say": "And that, my friend, is how you design Sak-sai-wa-mahn in Koos-ko.",
+   "visual": "golden-hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus perched on the giant block, camera pushing toward him"
+  }
+ ]
+}

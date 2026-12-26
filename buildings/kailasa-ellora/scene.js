@@ -156,7 +156,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- S6-S10 workers, dust, arrow ----------------
   const trenchCrew = [[-21, -20], [-21, -50], [-21, -70], [21, -22], [21, -48], [21, -68], [-8, -81], [8, -81]].map(([x, z]) => ({ p: kit.person(scene), x, z }));
   const lbl3 = kit.label(scene, '3 TRENCHES', [0, 0, 0], 4.0); lbl3.visible = false;
-  const carvers = [[-16, -10], [16, -10], [-16, -33], [16, -33], [-16.5, -55], [16.5, -55], [-16.5, -72], [16.5, -72], [-9, -13], [9, -13], [-4, -45], [4, -66]].map(([x, z]) => ({ p: kit.person(scene), x, z }));
+  const carvers = [[-16, -10], [16, -10], [-16, -33], [16, -33], [-16.5, -55], [16.5, -55], [-16.5, -72], [16.5, -72], [-9, -13], [9, -13], [-4, -45], [4, -66], [10, -22], [13, -25], [8, -27], [15, -29], [11, -31], [6, -24], [14, -21], [9, -34]].map(([x, z], n) => ({ p: kit.person(scene), x, z, early: n >= 12 }));
   const dustMat = kit.mat(0xd9cbbb, { unique: true });
   const ND = 90, dust = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.3, 0.3), dustMat, ND); dust.castShadow = false; dust.frustumCulled = false; scene.add(dust);
   const rD = rng(31), dustP = Array.from({ length: ND }, (_, n) => ({ c: n % 12, ph: rD(), vx: (rD() - 0.5) * 3, vz: (rD() - 0.5) * 3 }));
@@ -168,7 +168,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S7 chunk + short scaffold in the trench
   const chunk = kit.box(scene, [2.6, 2.0, 2.8], 0, [0, 0, 0], { material: kit.mat(0x7a6d62), center: true }); chunk.visible = false;
   const chiseler = kit.person(scene, [15.6, H, -52]); chiseler.visible = false;
-  const lblUndo = kit.label(scene, 'NO UNDO', [21, 29, -46], 3.0, { color: '#ff4a2e', stroke: '#ffffff' }); lblUndo.visible = false;
+  const lblUndo = kit.label(scene, 'NO UNDO', [20.6, 15.5, -54], 3.0, { color: '#ff4a2e', stroke: '#ffffff' }); lblUndo.visible = false;
   const scaffold = new THREE.Group(); scene.add(scaffold); scaffold.visible = false;
   const woodM = kit.mat(0x8a6040);
   for (const z of [-40, -44, -48]) for (const x of [19.6, 22.4]) kit.rod(scaffold, [x, 0, z], [x, 10, z], 0.12, 0, { material: woodM });
@@ -243,7 +243,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     TP.rightWall.visible = !cut; TP.porchR.forEach(m => (m.visible = !cut));
     hallCells.forEach((c, n) => {
       const k = t < T0(13) ? 0 : prog(t, tHollow(c), 0.35, ease.in), s = k >= 0.999 ? 0 : 1 - k;
-      dm.position.set(c.x + k * 5, c.y - k * k * 4, c.z); dm.rotation.set(k * 2, k, 0); dm.scale.setScalar(Math.max(1e-4, s)); dm.updateMatrix(); hallFill.setMatrixAt(n, dm.matrix);
+      dm.position.set(c.x + k * 10, c.y + k * 3 - k * k * 9, c.z + k * 2); dm.rotation.set(k * 4, k * 3, 0); dm.scale.setScalar(Math.max(1e-4, s)); dm.updateMatrix(); hallFill.setMatrixAt(n, dm.matrix);
     });
     hallFill.instanceMatrix.needsUpdate = true;
 
@@ -299,14 +299,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S8-S10 carvers on the top surface + dust
     const carving = t >= T0(8) && t < T1(10);
-    carvers.forEach((c, n) => { c.p.visible = carving; c.p.position.set(c.x, Lt + Math.abs(Math.sin(t * 9 + n * 1.3)) * 0.15, c.z); c.p.rotation.z = Math.sin(t * 9 + n) * 0.18; });
+    carvers.forEach((c, n) => { c.p.visible = carving && !(c.early && t >= T0(10)); c.p.position.set(c.x, Lt + Math.abs(Math.sin(t * 9 + n * 1.3)) * 0.15, c.z); c.p.rotation.z = Math.sin(t * 9 + n) * 0.18; });
     dust.visible = (t >= T0(6) && t < T0(7)) || carving;
     if (dust.visible) {
       dustP.forEach((d, n) => {
         const u = (t * 0.9 + d.ph) % 1;
         let x, y, z;
         if (t < T0(7)) { const w = trenchCrew[d.c % trenchCrew.length]; x = w.x + d.vx * u; y = Lr + 0.5 + u * 5; z = w.z + d.vz * u; }
-        else { const c = carvers[d.c]; x = c.x + d.vx * u * 1.5; y = Lt + 0.5 + u * 4; z = c.z + d.vz * u * 1.5; }
+        else { const c = carvers[t < T0(10) ? 12 + (d.c % 8) : d.c]; x = c.x + d.vx * u * 1.5; y = Lt + 0.5 + u * 4; z = c.z + d.vz * u * 1.5; }
         dm.position.set(x, y, z); dm.rotation.set(u * 5, u * 3, 0); dm.scale.setScalar(1 - u * 0.7); dm.updateMatrix(); dust.setMatrixAt(n, dm.matrix);
       });
       dust.instanceMatrix.needsUpdate = true;
@@ -381,21 +381,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = new Director(camera);
   const follow = [];
   const fshot = (t0, fn, extra = {}) => { const s = { t0, from: fn(t0), to: fn(t0), push: 0, drift: 0, ...extra }; s.fn = fn; follow.push(s); return s; };
-  const haulCam = t => { const k = clamp((t - T0(2)) / (T0(4) - T0(2))), c = HC0.clone().lerp(HC1, k * 0.85); return { pos: c.clone().addScaledVector(HS, 8.5).addScaledVector(HD, lerp(-1, 6, k)).setY(lerp(2.6, 4.2, k)).toArray(), look: c.clone().addScaledVector(HD, 4.5).setY(1.6).toArray() }; };
+  const haulCam = t => { const k = clamp((t - T0(2)) / (T0(4) - T0(2))), c = HC0.clone().lerp(HC1, k * 0.85); return { pos: c.clone().addScaledVector(HS, 7).addScaledVector(HD, lerp(-4, 8, k)).setY(lerp(2.4, 4.6, k)).toArray(), look: c.clone().addScaledVector(HD, 4.5).setY(1.6).toArray() }; };
   dir.add({ t0: 0, from: { pos: [-48, 3.0, 86], look: [-20, 5, 52] }, to: { pos: [52, 17, 50], look: [25, 21, 0] }, ease: ease.linear, push: 0, drift: 0.25 })   // S0 swoop to the scarp + bar
     .add({ t0: T0(1), from: { pos: [-22, 8, 62], look: [10, 7, 24] }, to: { pos: [-10, 5, 52], look: [14, 8, 22] }, push: 0.05, drift: 0.4 })                 // S1 blocks out of the hill
     .add(fshot(T0(2), haulCam))                                                                                                                               // S2-S3 hauling
     .add({ t0: T0(4), from: { pos: [-12, 7, 54], look: [0, 7, 34] }, to: { pos: [-20, 13, 64], look: [0, 9, 34] }, ease: ease.linear, push: 0, drift: 0.35 })  // S4 burst
     .add({ t0: T0(5), from: { pos: [-46, 56, -4], look: [0, 30, -42] }, to: { pos: [-24, 48, 10], look: [4, 28, -42] }, ease: ease.linear, push: 0, drift: 0.25 })  // S5 plateau + outline
     .add({ t0: T0(6), from: { pos: [46, 60, 26], look: [0, 16, -45] }, to: { pos: [32, 45, 12], look: [16, 14, -42] }, push: 0, drift: 0.2 })             // S6 trenches
-    .add({ t0: T0(7), from: { pos: [21, 41, -97], look: [21, 12, -44] }, to: { pos: [21, 37, -76], look: [20.5, 10, -22] }, push: 0, drift: 0 })       // S7 chunk
-    .add({ t0: T0(8), from: { pos: [28, 39, -12], look: [12, 31, -30] }, to: { pos: [25, 36, -22], look: [8, 28, -36] }, push: 0.05, drift: 0.4 })           // S8-S9 top-down
+    .add({ t0: T0(7), from: { pos: [20.6, 15, -6], look: [21, 10, -46] }, to: { pos: [20.6, 13.5, -38], look: [20.5, 8, -70] }, ease: ease.linear, push: 0, drift: 0 })       // S7 chunk
+    .add(fshot(T0(8), t => { const k = ease.cruise(clamp((t - T0(8)) / (T1(9) - T0(8)))), y = L(t); return { pos: [lerp(21, 4, k), y + lerp(5.5, 3.6, k), lerp(-14, -19, k)], look: [lerp(11, 12, k), y + 0.5, lerp(-28, -30, k)] }; }))           // S8-S9 top-down
     .add({ t0: T0(10), orbit: { center: [0, 12, -42], radius: 60, radius2: 50, height: 28, height2: 22, a0: 0.75, a1: -0.4, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 })  // S10 layers
     .add({ t0: T0(11), from: { pos: [31, 3, 45], look: [50, 5, 25] }, to: { pos: [39, 6, 48], look: [54, 7, 26] }, push: 0.06, drift: 0.35 })               // S11 rubble
-    .add({ t0: T0(12), from: { pos: [17, 13.5, -19], look: [0, 11, -38] }, to: { pos: [8, 12, -31], look: [0, 11, -39.5] }, push: 0, drift: 0.15 })           // S12 push to the door
-    .add({ t0: T0(13), from: { pos: [20.5, 13, -39], look: [6, 12, -45] }, to: { pos: [20, 13.5, -55], look: [3, 12, -50] }, push: 0.04, drift: 0.2 })        // S13 hall cutaway
-    .add({ t0: T0(14), from: { pos: [-17, 11, -3], look: [0, 8, -12] }, to: { pos: [-19.5, 4.8, -22], look: [-13, 2.4, -31] }, ease: ease.linear, push: 0, drift: 0.1 })  // S14-S15 courtyard
-    .add({ t0: T0(16), from: { pos: [13.5, 6.2, -7], look: [19, 4.6, -13] }, to: { pos: [13, 8.5, -9.5], look: [18.8, 7.4, -14] }, push: 0.03, drift: 0.4 })     // S16 Gus
+    .add(fshot(T0(12), t => { const k = ease.cruise(clamp((t - T0(12)) / D(12))), z = lerp(-6, -30.5, k), y = z > -28.5 ? 18 : lerp(18, 16.5, clamp((-28.5 - z) / 2)); return { pos: [0.8 * Math.sin(k * 3), y, z], look: [0, lerp(10.5, 14, k), lerp(-40, -47, k)] }; }))           // S12 push to the door
+    .add({ t0: T0(13), from: { pos: [18, 14, -36], look: [4, 11.5, -44] }, to: { pos: [17.5, 12.5, -58], look: [2, 12, -50] }, ease: ease.linear, push: 0, drift: 0.3 })        // S13 hall cutaway
+    .add({ t0: T0(14), from: { pos: [-15, 14.5, 7], look: [0, 8, -12] }, to: { pos: [-19.5, 4.8, -22], look: [-13, 2.4, -31] }, ease: ease.linear, push: 0, drift: 0.1 })  // S14-S15 courtyard
+    .add(fshot(T0(16), t => { const k = clamp((t - T0(16)) / D(16)), a = lerp(-1.35, -0.25, k), g = gus.visible ? gus.position : V(19, 6, -13); return { pos: [19 + Math.sin(a) * 6.2, lerp(6.5, 9.5, k), -13 + Math.cos(a) * 6.2], look: [lerp(19, g.x, 0.7), lerp(4.8, g.y + 0.5, 0.8), lerp(-13, g.z, 0.7)] }; }))     // S16 Gus
     .add({ t0: T0(17), from: { pos: [30, 42, 6], look: [0, 12, -45] }, to: { pos: [62, 82, 42], look: [40, 26, -45] }, push: 0, drift: 0.15 })                 // S17 Parthenons
     .add({ t0: T0(18), from: { pos: [-34, 42, 28], look: [0, 15, -45] }, to: { pos: [-14, 36, 34], look: [0, 17, -45] }, ease: ease.inOut, push: 0.06, drift: 0.3 })  // S18 hero
     .add({ t0: T0(19), orbit: { center: [0, 30.4, -67], radius: 10, height: 1.6, a0: 0.2, a1: 1.2, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 });   // S19 Gus on top

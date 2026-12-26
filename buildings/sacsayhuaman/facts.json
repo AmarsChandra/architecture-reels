@@ -1,0 +1,24 @@
+{
+ "building": "Sacsayhuamán",
+ "city": "Cusco",
+ "architect": "Inca builders (begun under Pachacuti or his son Tupac Inca Yupanqui)",
+ "year": 1440,
+ "facts": [
+  {"claim": "Walled complex on a hill on the northern outskirts of Cusco, Peru, at about 3,700 m; built by the Inca from the mid-15th century (work often dated from the 1440s)", "source": "https://www.worldhistory.org/Sacsayhuaman/"},
+  {"claim": "Problem: Cusco is earthquake country; the 1650 and 1950 Cusco earthquakes caused heavy damage, and researchers log seismic damage on Inca buildings in the Cusco region", "source": "https://eos.org/articles/written-in-stone-inca-buildings-remember-ancient-earthquakes"},
+  {"claim": "Solution: dry-stone masonry with no mortar; huge polygonal (many-sided) blocks fitted so tightly that not even a blade or sheet of paper fits between them", "source": "https://www.amusingplanet.com/2014/02/the-walls-of-sacsayhuaman.html"},
+  {"claim": "No iron tools: blocks were shaped by pounding with harder hammerstones, and fitted by trial and error, repeatedly test-fitting and dressing the seat for the next stone (Protzen's experiments near Cusco)", "source": "https://www.jstor.org/stable/990027", "note": "Jean-Pierre Protzen, 'Inca Quarrying and Stonecutting', JSAH 44(2):161-182, 1985"},
+  {"claim": "Interlocking many-sided joints and walls that lean inward (trapezoidal profile) are the well-known seismic-resistant features of Inca masonry", "source": "https://serc.carleton.edu/serc/external_collections/eos_engage/257.html"},
+  {"claim": "Inca walls typically slope inward as they rise, giving a trapezoid form; extremely resistant but not immune to earthquakes", "source": "https://www.worldhistory.org/Inca_Architecture/"},
+  {"claim": "Three massive terrace walls built one above another in a zig-zag plan", "value": 3, "source": "https://www.wikipedia.com/wiki/Sacsahuaman"},
+  {"claim": "The longest of the three walls is about 400 meters; the walls are about 6 meters tall", "values": [400, 6], "source": "https://www.wikipedia.com/wiki/Sacsahuaman"},
+  {"claim": "Estimates for the largest limestone block vary from 128 tonnes to almost 200 tonnes (spoken as 'more than a hundred tonnes')", "values": [128, 200], "source": "https://www.wikipedia.com/wiki/Sacsahuaman"},
+  {"claim": "Rounded: more than 100 tonnes (lower estimate 128 t)", "value": 100, "unit": "tonnes", "derived": true, "source": "derived from the 128-200 t estimate range"},
+  {"claim": "Derived comparison: 128 t / ~1.9 t per average new car = about 67 cars, i.e. heavier than 60 cars", "value": 60, "derived": true, "source": "derived from the 128 t lower estimate; average new US car ~1.9 t (EPA Automotive Trends Report)"},
+  {"claim": "21 May 1950 Cusco earthquake damaged about half the buildings in Cusco", "value": 1950, "source": "https://eos.org/articles/written-in-stone-inca-buildings-remember-ancient-earthquakes"},
+  {"claim": "In 1950 the Church of Santo Domingo, built on the Inca Coricancha, suffered the most severe damage in the city (tower arches collapsed), while the Inca masonry beneath was not affected and was exposed by the quake", "source": "https://wikipedia.com/wiki/Convent_of_Santo_Domingo,_Cusco"},
+  {"claim": "Spanish colonists used Sacsayhuamán as a quarry for colonial Cusco; smaller blocks were taken while the largest stones were left in place", "source": "https://www.historyskills.com/classroom/year-8/sacsayhuaman/"},
+  {"claim": "Derived: begun mid-1400s, still standing in 2026 = more than 5 centuries", "value": 5, "unit": "centuries", "derived": true, "source": "derived from the mid-15th-century construction date"},
+  {"claim": "Part of the Cusco UNESCO World Heritage listing (1983)", "source": "https://whc.unesco.org/en/list/273"}
+ ]
+}
