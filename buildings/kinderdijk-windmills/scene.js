@@ -297,7 +297,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cr = ease.cruise;
   const hx = hero.x, hz = hero.z, wz = hz - 5.6;                 // hero wheel at world (hx - 1, 0.6, hz - 5.6)
   // S0 hook: low fast skim over the swamp toward the river dike, a barge floats above
-  dir.follow(0, (t, u) => { const k = ease.linear(u); const x = lerp(-20, -150, k); return { pos: [x, 2.0 + Math.sin(t * 2.2) * 0.25, lerp(50, 40, k)], look: [x - 45, lerp(3.2, 5.0, k), lerp(34, 24, k)] }; });
+  dir.follow(0, (t, u) => { const k = ease.linear(u); const x = lerp(-5, -150, k); return { pos: [x, 1.75 + Math.sin(t * 2.2) * 0.2, lerp(50, 40, k)], look: [x - 45, lerp(3.2, 5.0, k), lerp(34, 24, k)] }; });
   // S1-S2 ditches dug, water flows, piles up at the dike
   dir.follow(T0(1), (t, u) => {
     const k1 = cr(clamp((t - T0(1)) / D(1)));
@@ -306,7 +306,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [lerp(-95, -125, k), lerp(18, 9, k), lerp(100, 82, k)], look: [lerp(-130, -158, k), lerp(0, 0.5, k), lerp(45, 50, k)] };
   });
   // S3 water level line: the river is higher than you
-  dir.follow(T0(3), (t, u) => { const k = cr(u); return { pos: [lerp(-82, -100, k), lerp(9, 7, k), lerp(98, 84, k)], look: [lerp(-150, -160, k), 2.6, lerp(58, 56, k)] }; });
+  dir.follow(T0(3), (t, u) => { const k = cr(u); return { pos: [lerp(-66, -108, k), lerp(4.2, 3.4, k), lerp(104, 80, k)], look: [lerp(-150, -165, k), 2.4, lerp(62, 58, k)] }; });
   // S4 the first mill rises
   dir.follow(T0(4), (t, u) => { const k = cr(u); const a = lerp(0.95, 0.55, k), r = lerp(58, 36, k); return { pos: [hx + Math.cos(a) * r, lerp(7, 10, k), hz + Math.sin(a) * r], look: [hx + 2, lerp(10, 11, k), hz] }; });
   // S5 close on the scoop wheel
@@ -314,13 +314,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S6 the polder sinks
   dir.follow(T0(6), (t, u) => { const k = cr(u); return { pos: [lerp(-100, -125, k), lerp(7.5, 5.5, k), lerp(96, 86, k)], look: [lerp(-165, -172, k), lerp(3, 2, k), lerp(70, 66, k)] }; });
   // S7-S8 swing up: the staircase
-  dir.follow(T0(7), (t, u) => { const k = cr(u); return { pos: [lerp(-75, -95, k), lerp(9, 30, k), lerp(85, 58, k)], look: [lerp(-140, -150, k), lerp(3, 1, k), lerp(40, -14, k)] }; });
+  dir.follow(T0(7), (t, u) => { const k = cr(u); return { pos: [lerp(-70, -100, k), lerp(7, 32, k), lerp(90, 52, k)], look: [lerp(-140, -150, k), lerp(3, 1, k), lerp(44, -16, k)] }; });
   // S9 first row of mills along the boezem
   dir.follow(T0(9), (t, u) => { const k = cr(u); const x = lerp(-185, -95, k); return { pos: [x, lerp(13, 15, k), 30], look: [x + 45, 6, -10] }; });
   // S10 second row seen from the north, high canal filling
   dir.follow(T0(10), (t, u) => { const k = cr(u); const x = lerp(-150, -70, k); return { pos: [x, lerp(17, 13, k), lerp(-82, -74, k)], look: [x + 38, 5, -30] }; });
   // S11 sluice opens into the Lek
-  dir.follow(T0(11), (t, u) => { const k = cr(u); return { pos: [lerp(-244, -232, k), lerp(11, 8, k), lerp(-2, -16, k)], look: [lerp(-204, -208, k), 2.5, -36] }; });
+  dir.follow(T0(11), (t, u) => { const k = cr(u); const a = lerp(-0.25, -0.95, k), r = lerp(34, 28, k); return { pos: [-210 - Math.cos(a) * r * 0.9, lerp(11, 8, k), -36 - Math.sin(a) * r], look: [-207, 2.5, -36] }; });
   // S12 lots of mills pop up
   dir.follow(T0(12), (t, u) => { const k = cr(u); const x = lerp(-90, 70, k); return { pos: [x, lerp(52, 44, k), 105], look: [x + 50, 6, -12] }; });
   // S13 brick row in front, thatched row behind
@@ -340,13 +340,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [lk.x + lerp(6, 9, k), lk.y + 1.5, gh.z + lerp(17, 21, k)], look: [lk.x, lk.y, lk.z] };
   });
   // S17 pumping stations take over
-  dir.follow(T0(17), (t, u) => { const k = cr(u); return { pos: [lerp(-112, -128, k), lerp(18, 12, k), lerp(-55, -142, k)], look: [lerp(-170, -182, k), lerp(8, 3, k), lerp(-78, -118, k)] }; });
+  dir.follow(T0(17), (t, u) => { const k = cr(u); return { pos: [lerp(-104, -122, k), lerp(24, 13, k), lerp(-8, -78, k)], look: [lerp(-160, -172, k), lerp(6, 3, k), lerp(-80, -114, k)] }; });
   // S18-S19 golden hour along the low canal, then up to Gus on a cap
   const cap7 = R1[7];
   dir.follow(T0(18), (t, u) => {
-    if (t < T0(19)) { const k = cr(clamp((t - T0(18)) / D(18) + 0)); const x = lerp(-60, 110, k); return { pos: [x, 6, -12.5], look: [x + 60, 10, -10] }; }
-    const k = ease.out(clamp((t - T0(19)) / (END - T0(19))));
-    return { pos: [lerp(116, cap7.x - 20, k), lerp(6, cap7.y + cap7.H + 9, k), lerp(-12.5, 20, k)], look: [lerp(176, cap7.x, k), lerp(10, cap7.y + cap7.H + 2, k), lerp(-10, cap7.z, k)] };
+    if (t < T0(19)) { const k = cr(clamp((t - T0(18)) / D(18) + 0)); const x = lerp(-66, 100, k); return { pos: [x, 6, -12.5], look: [x + 60, 10, -10] }; }
+    const k = ease.cruise(clamp((t - T0(19)) / (END - T0(19))));
+    // quadratic Bezier that crosses the row-1 line in the gap between the sail discs of R1[6] and R1[7]
+    const P0 = [104, 6, -12.5], P1 = [160, 15, -9], P2 = [cap7.x - 21, cap7.y + cap7.H + 8, 22];
+    const bz = j => (1 - k) * (1 - k) * P0[j] + 2 * (1 - k) * k * P1[j] + k * k * P2[j];
+    return { pos: [bz(0), bz(1), bz(2)], look: [lerp(170, cap7.x, k), lerp(10, cap7.y + cap7.H + 2, k), lerp(-10, cap7.z, k)] };
   });
 
   // follow the camera with the shadow-casting sun; place HUD labels

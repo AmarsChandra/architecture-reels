@@ -88,6 +88,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const hill = new THREE.Mesh(g, kit.mat(0x9a8a5e)); hill.castShadow = hill.receiveShadow = true; scene.add(hill);
     const rd = kit.box(scene, [272, 0.25, 4.4], 0x7d756c, [TX1 + 135, 15.15, -5], { center: true }); rd.rotation.z = Math.atan2(-30, 270); }
   kit.box(scene, [900, 0.2, 7], 0x7d756c, [TX1 + 270 + 450, 0, -5]);
+  { const r = rng(55), hg = [];   // boulders + kerb stones on the hill
+    for (let n = 0; n < 420; n++) { const x = TX1 + 6 + r() * 262, z = -60 + r() * 73; if (Math.abs(z + 5) < 3.4) continue; const sz = 0.4 + r() * 1.4, y = hillY(x); hg.push(cbox(x, x + sz * 1.3, y - 0.3, y + sz, z, z + sz, ROCK[n % 7].clone().multiplyScalar(0.8 + 0.3 * r()).getHex(), 0x9aa36a)); }
+    for (let x = TX1 + 2; x < TX1 + 268; x += 3) for (const z of [-7.9, -2.6]) { const y = hillY(x + 0.6); hg.push(cbox(x, x + 1.2, y - 0.3, y + 0.45, z, z + 0.5, (x / 3) % 2 < 1 ? 0xe9e3d6 : 0xc9403a)); }
+    const m = new THREE.Mesh(mergeGeometries(hg), vcMat()); m.castShadow = m.receiveShadow = true; scene.add(m); }
 
   // ---------------- valley, background ranges, vegetation ----------------
   kit.plane(scene, [5000, 5000], 0x9cbf6e, [0, 0, 0]);
@@ -336,9 +340,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     pile.forEach(p => { const k = p.h < 0.4 ? 1 : si === 13 ? prog(t, T0(13) + p.tt * D(13) * 0.7, 0.35, ease.back) : 0; p.m.visible = pileOn && k > 0.01; if (!p.m.visible) return; p.m.position.set(p.x, yL(p.x) + 0.45 + p.h * 0.8, p.z); p.m.scale.setScalar(Math.max(0.01, k)); });
     pileWorker.visible = pileBarrow.visible = pileOn;
     if (pileOn) { const x = 7 + 2 * Math.sin((t - T0(12)) * 1.2); pileWorker.position.set(x + 1.6, yL(x) + 0.3, -4.2); pileBarrow.position.set(x, yL(x) + 0.3, -4.2); pileBarrow.rotation.set(0, Math.PI, 0); pileBarrow.rotateZ(0.13); }
-    const chuteOn = si === 14 || si === 15;
+    const chuteOn = si === 13 || si === 14 || si === 15;
     chuteWorker.visible = chuteBarrow.visible = chuteOn;
-    if (chuteOn) { const tip = 0.5 + 0.5 * Math.sin(t * 3); chuteWorker.position.set(wC.xc + 1.6, wC.y + 0.3, -4.0); chuteWorker.rotation.y = 0; chuteBarrow.position.set(wC.xc, wC.y + 1.0, -2.2); chuteBarrow.rotation.set(0.4 + 0.5 * tip, -Math.PI / 2, 0); }
+    if (si === 13) { const k = prog(t, T0(13) + 0.3, D(13) * 0.8, ease.out), x = wC.xc + 9 * (1 - k); chuteBarrow.position.set(x, yL(x) + 0.3, lerp(-5, -3.2, k)); chuteBarrow.rotation.set(0, Math.PI - k * Math.PI / 2, 0); chuteWorker.position.set(x + 1.7, yL(x) + 0.3, -5); }
+    else if (chuteOn) { const tip = 0.5 + 0.5 * Math.sin(t * 3); chuteWorker.position.set(wC.xc + 1.6, wC.y + 0.3, -4.0); chuteWorker.rotation.y = 0; chuteBarrow.position.set(wC.xc, wC.y + 1.0, -2.2); chuteBarrow.rotation.set(0.4 + 0.5 * tip, -Math.PI / 2, 0); }
     rubble.forEach((r, n) => {
       let f = -1, on14 = si === 14 && t > T0(14) + 0.3, on15 = si === 15 && t > T0(15) + 1.9 && t < T0(15) + 3.4;
       if (on14 || on15) f = ((t * 0.55 + r.ph) % 1) * (on14 ? 2.6 : 0.8);
@@ -386,17 +391,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(3), from: { pos: [-36, 106, 30], look: [-74, 95, 3] }, to: { pos: [150, 82, 165], look: [10, 52, 0] }, push: 0, drift: 0, ease: ease.inOut })
     .add({ t0: T0(5), from: { pos: [250, 46, 64], look: [160, 42, -5] }, to: { pos: [-170, 104, 92], look: [-230, 92, -5] }, ease: ease.linear, push: 0, drift: 0 })
     .add({ t0: T0(6), orbit: { center: [-232, TOP, -10], radius: 36, radius2: 22, height: 14, height2: 6, a0: 0.9, a1: -0.5, lookY: 1 }, push: 0, drift: 0 })
-    .add({ t0: T0(7), orbit: { center: [199, 32.5, -5], radius: 19, radius2: 9, height: 8, height2: 2.6, a0: 1.35, a1: 0.25, lookY: 0.4 }, push: 0, drift: 0 })
+    .add({ t0: T0(7), from: { pos: [238, 36, -42], look: [199, 33, -5] }, to: { pos: [216, 34.5, 9], look: [199, 32.5, -5] }, ease: ease.linear, push: 0, drift: 0 })
     .add({ t0: T0(8), from: { pos: P3(130, 2.7, -5), look: P3(100, 2.0, -5) }, to: { pos: P3(68, 2.6, -5), look: P3(56, 2.0, -5.3) }, ease: ease.linear, push: 0, drift: 0 })
     .add({ t0: T0(10), from: { pos: P3(wE.xc + 22, 5, 17), look: P3(wE.xc, 2.5, -1) }, to: { pos: P3(wE.xc - 200, 13, 46), look: P3(wE.xc - 250, 2.5, -1) }, ease: ease.linear, push: 0, drift: 0 })
-    .add({ t0: T0(12), from: { pos: P3(80, 2.7, -5), look: P3(50, 1.6, -5.2) }, to: { pos: P3(15, 2.6, -5), look: P3(0, 1.0, -5.3) }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: T0(12), from: { pos: P3(150, 2.7, -5), look: P3(120, 1.8, -5) }, to: { pos: P3(36, 2.6, -5), look: P3(6, 1.4, -5.2) }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: T0(13), from: { pos: P3(wC.xc + 72, 5, 16), look: P3(wC.xc + 42, 2, -2) }, to: { pos: P3(wC.xc + 12, 3, 12), look: P3(wC.xc, 2, -2) }, ease: ease.linear, push: 0, drift: 0 })
     .add({ t0: T0(14), orbit: { center: [wC.xc, wC.y - 10, 0], radius: 30, radius2: 16, height: -14, height2: -1, a0: 0.95, a1: 0.15, lookY: 4 }, push: 0, drift: 0 })
-    .add({ t0: T0(15), orbit: { center: [LEDGE.x, LEDGE.y + 1.0, LEDGE.z], radius: 9.5, radius2: 6.2, height: 2.8, height2: 1.0, a0: 0.95, a1: -0.15, lookY: 0 }, push: 0, drift: 0 })
-    .add({ t0: T0(16), from: { pos: P3(-20, 6, 46), look: P3(-35, 2, 0) }, to: { pos: [60, 120, 340], look: [-60, 62, 0] }, push: 0, drift: 0 })
+    .follow(T0(15), t => {
+      const gc = [LEDGE.x, LEDGE.y + 1.0, LEDGE.z], orb = u => { const a = lerp(0.95, -0.15, u), r = lerp(9.5, 6.2, u), h = lerp(2.8, 1.0, u); return [gc[0] + Math.sin(a) * r, gc[1] + h, gc[2] + Math.cos(a) * r]; };
+      if (t < T0(16)) return { pos: orb(clamp((t - T0(15)) / (T0(16) - T0(15)))), look: gc };
+      const k = ease.cruise(clamp((t - T0(16)) / (T0(17) - T0(16)))), p0 = orb(1);
+      return { pos: [lerp(p0[0], 60, k), lerp(p0[1], 120, k), lerp(p0[2], 340, k)], look: [lerp(gc[0], -60, k), lerp(gc[1], 62, k), lerp(gc[2], 0, k)] };
+    })
     .follow(T0(17), (t, u) => { const x = Math.max(TX1 + 4, vx(fleet[0], t)); const a = lerp(0.35, 2.3, u), R = lerp(16, 12, u), cx = x + Math.cos(a) * R; return { pos: [cx, Math.max(roadY(cx), roadY(x)) + lerp(7, 3.5, u), -5 + Math.sin(a) * R], look: [x - 4, roadY(x - 4) + 1.5, -5] }; })
     .follow(T0(18), (t, u) => { const x = vx(rideCar, t) + 11; return { pos: [x, yL(x) + 3.4, -5], look: [x - 22, yL(x - 22) + 1.6, -5] }; })
     .follow(T0(19), (t, u) => { const x = vx(fleet[2], t); return { pos: [x + lerp(20, -4, u), yL(x) + 6.5, 17], look: [x - 6, yL(x - 6) + 1.5, -4] }; })
-    .add({ t0: T0(20), from: { pos: [190, 46, 190], look: [-40, 66, 0] }, to: { pos: [gusTop.x + 4.5, TOP + 2.6, 7], look: [gusTop.x, TOP - 0.6, gusTop.z] }, push: 0, drift: 0 });
+    .add({ t0: T0(20), from: { pos: [60, 74, 86], look: [-40, 66, 0] }, to: { pos: [gusTop.x + 4.5, TOP + 2.6, 7], look: [gusTop.x, TOP - 0.6, gusTop.z] }, push: 0, drift: 0 });
 
   dir.punch([T0(3), T0(5), t720, t8, t1972, t13, T0(10), t30, t1977, t12, T0(20) + 0.4].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
