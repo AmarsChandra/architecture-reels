@@ -215,7 +215,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl73 = L('73 m', [RIDGE - 8, H * 0.55, CW + 40], 30, { color: '#ffd27a' });
   const lblOld = L('4 LIFTS + 2 LOCKS', [LX0 + 2 * LLEN, H + 30, 0], 22);
   const lbl16 = L('16 m each', [LX0 + 1.5 * LLEN, lvl(1) + 12, CW + 6], 13, { color: '#ffd27a' });
-  const lbl8400 = L('8,400 t', [0, 0, ZA + 10], 9, { color: '#ffd27a' });
+  const lbl8400 = L('8,400 t', [0, 0, ZA + 10], 5.5, { color: '#ffd27a' });
   const lblCW = L('8 × 800 t', [0, 0, ZA + 22], 7, { color: '#ffd27a' });
   const lblQ = B('Heavier?', [DX - PX, DY + 15, DZ + 2], 3.2);
   const lblEq = L('=', [DX, DY + 27, DZ + 2], 7);
@@ -245,7 +245,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return H;
   };
   const yB = t => {
-    if (t < T0(17)) return H;
+    if (t < T0(17)) return 0;
     if (t < T0(18)) return lerp(0, 50, prog(t, T0(17), D(17), ease.linear));
     return lerp(30, 40, prog(t, T0(18), 6, ease.linear));
   };
@@ -391,7 +391,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const gp = V3(96, H + 5.1, CW - 0.2);
       gus.position.set(gp.x + lerp(-30, 0, k), gp.y + lerp(14, 0, k), gp.z + lerp(-16, 0, k));
       gus.rotation.y = 1.0 + (k > 0.98 ? Math.sin(t * 2.2) * 0.15 : 0); gus.userData.flap(t, k < 0.98);
-      next.userData.anchor.set(gp.x + 0.6, gp.y + 1.2, gp.z + 1.4);
+      next.userData.anchor.set(gp.x - 2.0, gp.y + 1.5, gp.z);
     }
     gus.visible = gOn;
     show(lblGus, t, T0(15) + 1.8, T0(16));
@@ -432,13 +432,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S10: down the cables to the counterweights
   dir.follow(T0(10), (t, u) => { const y = yA(t); const cwY = 80 - y; const ly = lerp(TOP - 6, cwY + 6, ease.inOut(u)); return { pos: [-72 + 28 * u, ly + 12, 76 - 8 * u], look: [-22, ly, 22] }; });
   // S11: the balance scale + question
-  dir.add({ t0: T0(11), from: { pos: [DX + 8, DY + 26, DZ + 50], look: [DX, DY + 10, DZ] }, to: { pos: [DX - 10, DY + 24, DZ + 44], look: [DX - 3, DY + 10, DZ] }, push: 0.04, drift: 0.12 });
+  dir.add({ t0: T0(11), from: { pos: [DX + 10, DY + 34, DZ + 50], look: [DX, DY + 9, DZ] }, to: { pos: [DX - 8, DY + 32, DZ + 47], look: [DX, DY + 9, DZ] }, push: 0.04, drift: 0.1 });
   // S12-S13: close on the loaded tub from above, then across to the level beam
-  dir.add({ t0: T0(12), from: { pos: [DX - PX - 14, DY + 19, DZ + 16], look: [DX - PX, DY + 8, DZ] }, to: { pos: [DX + 4, DY + 24, DZ + 44], look: [DX - 3, DY + 11, DZ] }, push: 0.04, drift: 0.15 });
+  dir.add({ t0: T0(12), from: { pos: [DX - PX - 14, DY + 19, DZ + 16], look: [DX - PX, DY + 8, DZ] }, to: { pos: [DX + 2, DY + 36, DZ + 46], look: [DX, DY + 9, DZ] }, push: 0.04, drift: 0.1 });
   // S14: the two 1,350 t labels
   dir.add({ t0: T0(14), from: { pos: [DX - 8, DY + 19, DZ + 34], look: [DX - 25, DY + 6, DZ + 3] }, to: { pos: [DX - 42, DY + 18, DZ + 32], look: [DX - 25, DY + 6, DZ + 3] }, push: 0.05, drift: 0.1 });
   // S15: Gus lands on the barge
-  dir.follow(T0(15), (t, u) => { const p = mainBarge.position, sx = p.x - 36; return { pos: [sx + 16 - 6 * u, p.y + 19 - 3 * u, p.z + 30 - 4 * u], look: [sx - 1, p.y + 4.5, p.z] }; });
+  dir.follow(T0(15), (t, u) => { const p = mainBarge.position, sx = p.x - 36; return { pos: [-61 + 8 * u, p.y + 10.5 - 2 * u, p.z + 3.5], look: [sx, p.y + 4.6, p.z] }; });
   // S16: across the winch deck
   dir.add({ t0: T0(16), from: { pos: [-82, TOP + 6, 50], look: [-30, TOP - 2, 20] }, to: { pos: [26, TOP, 48], look: [58, TOP - 6, 16] }, push: 0, drift: 0.05 });
   // S17: both tubs passing
@@ -449,7 +449,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(19), (t, u) => {
     const g = gus.position, d = lerp(11, 6.8, ease.inOut(u));
     const ang = 0.55 - 0.25 * u;
-    const pos = [g.x + Math.sin(ang) * d, g.y + lerp(5, 3.2, u), g.z - Math.cos(ang) * d];
+    const pos = [g.x + Math.sin(ang) * d, g.y + lerp(8.5, 5.5, u), g.z - Math.cos(ang) * d];
     return { pos, look: aimAt(pos, [g.x, g.y + 0.9, g.z], -0.22, -0.42) };
   });
 

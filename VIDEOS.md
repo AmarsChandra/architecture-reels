@@ -1,6 +1,6 @@
 # All videos
 
-313 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+314 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -26,6 +26,7 @@
 | [The Atlantis Condominium](videos/atlantis-condominium.mp4) | Miami, Florida, USA | 1982 | 70 s | [source](buildings/atlantis-condominium/) |
 | [Atlantis The Royal](videos/atlantis-the-royal.mp4) | Dubai | 2023 | 78 s | [source](buildings/atlantis-the-royal/) |
 | [Atomium](videos/atomium.mp4) | Brussels | 1958 | 73 s | [source](buildings/atomium/) |
+| [Aït Benhaddou](videos/ait-benhaddou.mp4) | Ouarzazate Province, Morocco | oldest standing buildings from the 17th century | 80 s | [source](buildings/ait-benhaddou/) |
 | [Bahrain World Trade Center](videos/bahrain-world-trade-center.mp4) | Manama | 2008 | 76 s | [source](buildings/bahrain-world-trade-center/) |
 | [Bailong Elevator](videos/bailong-elevator.mp4) | Zhangjiajie | 2002 | 78 s | [source](buildings/bailong-elevator/) |
 | [Bank of China Tower](videos/bank-of-china-tower.mp4) | Hong Kong | 1990 | 78 s | [source](buildings/bank-of-china-tower/) |
