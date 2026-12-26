@@ -438,7 +438,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     zigs.forEach((z, i) => { z.m.visible = zigOn; z.m.count = Math.round(z.n * clamp((t - (t65 ?? T0(3) + 3) - 0.3) / 2.6)); });
     bar65.visible = t >= (t65 ?? 0) - 0.2 && t < T0(4); if (bar65.visible) kit.growRod(bar65, prog(t, t65 - 0.2, 0.6, ease.out));
     truss.visible = t >= T0(4) && t < T0(6);
-    if (truss.visible) truss.scale.set(Math.max(0.01, prog(t, T0(4) + 0.15, 0.9, ease.out)), 1, 1);
+    if (truss.visible) truss.scale.set(Math.max(0.01, lerp(0.3, 1, prog(t, T0(4), 0.8, ease.out))), 1, 1);
     rusts.forEach(o => { const ta = T0(5) + 0.4 + o.t * 2.6; o.m.visible = truss.visible && t > ta; if (o.m.visible) { const s = prog(t, ta, 0.3, ease.back); o.m.scale.set(Math.max(0.01, s), Math.max(0.01, s), 1.05); } });
     painters.forEach(p => { p.g.visible = t >= T0(5) + 1.5; const x = (p.f + Math.sin(t * 0.9 + p.i) * 0.03 + (t - T0(5)) * 0.012) * TL; p.g.position.set(x, -prog(t, T0(5) + 1.5 + p.i * 0.3, 0.8, ease.out) * 0.0 + (1 - prog(t, T0(5) + 1.5 + p.i * 0.3, 0.8, ease.out)) * 8, (p.i % 2 ? 1 : -1) * 3.6); p.g.rotation.z = Math.sin(t * 2.3 + p.i) * 0.08; });
 
@@ -469,14 +469,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         T.tg.visible = !!bs || xr;
         T.posts.forEach(m => { m.scale.y = Math.max(0.01, tTop); m.visible = tTop > 0.2; });
         T.braces.forEach(b => (b.m.visible = b.y <= tTop + 0.01));
-        const craneOn = !!bs && tTop > 2;
+        const craneOn = !!bs && tTop > 12;
         T.crane.visible = craneOn; T.crane.position.set(0, -p.h + tTop + 0.4, 0);
         T.crane.rotation.y = 0;
         // hoist loop: stone rises beside the pier, trolley pulls it in
         if (craneOn) {
           const per = 2.2, ph = ((t + j * 0.7) % per) / per, depth = tTop + 0.4;
           let drop = lerp(depth - 1.0, 1.5, ease.inOut(clamp(ph / 0.7))), tz = 8.5 - 6.5 * ease.inOut(clamp((ph - 0.7) / 0.25));
-          if (p === mainPier && t >= T0(17) && t < T0(18)) { const k = gusLift(t); drop = lerp(depth - 1.0, 1.6, k); tz = 8.5 - 7.0 * prog(t, T0(17) + 2.9, 0.6, ease.inOut); }
+          if (p === mainPier && t >= T0(17) && t < T0(18)) { const k = gusLift(t); drop = lerp(depth - 1.0, 3.4, k); tz = 8.5 - 7.0 * prog(t, T0(17) + 2.9, 0.6, ease.inOut); }
           T.trolley.position.set(0, -0.9, tz);
           T.cable.position.set(0, -1.3, tz); T.cable.scale.y = Math.max(0.05, drop - 1.3);
           T.hookStone = T.hookStone || kit.box(T.crane, [2.2, 1.3, 1.5], 0, [0, 0, 0], { material: stoneM, center: true });
@@ -526,7 +526,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gOn = true; gus.scale.setScalar(1.0);
       const T = mainPier.tower; T.crane.updateMatrixWorld(true);
       const k = gusLift(t), depth = mainPier.h * 0.7 + 9 + 0.4;
-      const drop = lerp(depth - 1.0, 1.6, k), tz = 8.5 - 7.0 * prog(t, T0(17) + 2.9, 0.6, ease.inOut);
+      const drop = lerp(depth - 1.0, 3.4, k), tz = 8.5 - 7.0 * prog(t, T0(17) + 2.9, 0.6, ease.inOut);
       const sw = T.crane.localToWorld(V3(0, -drop - 0.65, tz));
       stoneGag.visible = true; stoneGag.position.copy(sw); stoneGag.rotation.y = mainPier.g.rotation.y + Math.sin(t * 2) * 0.08;
       const shove = prog(t, T0(17) + 3.3, 0.9, ease.out);
@@ -596,9 +596,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const b = B(mainPier.u, 1), o = outward(mainPier.u);
     dir.follow(T0(12), (t, u) => { const T = mainPier, a = Math.atan2(o.x, o.z) - 1.3 + 1.9 * (2 * u - u * u), rr = lerp(13, 30, u); const top = T.gy + lerp(3, 30, smooth(0.1, 1, u)); return { pos: clampCam([b.x + Math.sin(a) * rr, T.gy + lerp(4, 26, u), b.z + Math.cos(a) * rr], 3), look: [b.x, top, b.z] }; }); }
   // S14: orbit the rising pier, camera rides up with the work face
-  { const b = B(mainPier.u, 1), o = outward(mainPier.u), a0 = Math.atan2(o.x, o.z) - 0.9;
+  { const b = B(mainPier.u, 1), o = outward(mainPier.u), a0 = Math.atan2(o.x, o.z) - 0.45;
     dir.follow(T0(14), (t, u) => { const st = buildState(t), top = mainPier.gy + (st ? st.prog : 1) * mainPier.h; const a = a0 + 0.9 * u;
-      return { pos: clampCam([b.x + Math.sin(a) * 36, top + 7, b.z + Math.cos(a) * 36], 4), look: [b.x, top + 1, b.z] }; }); }
+      return { pos: clampCam([b.x + Math.sin(a) * 36, Math.max(top + 7, mainPier.gy + 24), b.z + Math.cos(a) * 36], 4), look: [b.x, top + 1, b.z] }; }); }
   // S15: x-ray of the finished pier
   { const b = B(mainPier.u, 1), o = outward(mainPier.u);
     dir.follow(T0(15), (t, u) => ({ pos: [b.x - o.x * lerp(30, 24, u) + b.hx * lerp(-12, 10, u), lerp(30, 40, u), b.z - o.z * lerp(30, 24, u) + b.hz * lerp(-12, 10, u)], look: [b.x, lerp(28, 36, u), b.z] })); }
@@ -608,7 +608,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17: Gus rides the stone up
   dir.follow(T0(17), (t, u) => {
     const T = mainPier.tower; T.crane.updateMatrixWorld(true);
-    const k = gusLift(t), depth = mainPier.h * 0.7 + 9 + 0.4, drop = lerp(depth - 1.0, 1.6, k);
+    const k = gusLift(t), depth = mainPier.h * 0.7 + 9 + 0.4, drop = lerp(depth - 1.0, 3.4, k);
     const sw = T.crane.localToWorld(V3(0, -drop - 0.65, 8.5));
     const sideV = V3(0, 0, 1).applyAxisAngle(V3(0, 1, 0), mainPier.g.rotation.y), alongV = V3(1, 0, 0).applyAxisAngle(V3(0, 1, 0), mainPier.g.rotation.y);
     const c = sw.clone().addScaledVector(sideV, 7.5).addScaledVector(alongV, -7).add(V3(0, 2.5, 0));
@@ -623,7 +623,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const g = gusSeat(), o = outward(gusU), b = B(gusU, 1);
     const d = lerp(8.0, 5.4, u), al = lerp(-5.5, 2.0, u);
     const pos = [g.x + o.x * d + b.hx * al, g.y + 3.2, g.z + o.z * d + b.hz * al];
-    const look = [g.x - o.x * 2 + b.hx * 0.8, g.y + 2.2, g.z - o.z * 2 + b.hz * 0.8];
+    const look = [g.x - o.x * 2 + b.hx * 0.8, g.y + 2.6, g.z - o.z * 2 + b.hz * 0.8];
     return { pos, look };
   });
 

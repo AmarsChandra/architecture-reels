@@ -1,0 +1,96 @@
+{
+ "slug": "erasmus-bridge",
+ "title": "How the Erasmus Bridge was designed",
+ "sentences": [
+  {
+   "text": "You need to link two halves of a city across the wide, busy Maas river, without blocking the ships.",
+   "say": "You need to link two halves of a city across the wide, busy Mahss river, without blocking the ships.",
+   "visual": "low over the river: barges and ships stream past, crowds waiting on both banks"
+  },
+  {
+   "text": "So you start simple, with a low flat bridge, about eight hundred meters straight across.",
+   "visual": "low beam bridge slides out across the river, cars roll on, label 800 m"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "tall ship bow pushes toward the low deck"
+  },
+  {
+   "text": "Tall ships can't fit underneath, so the whole harbour jams up.",
+   "visual": "ship mast hits deck height, queue of ships piles up, red X"
+  },
+  {
+   "text": "So you try a giant suspension bridge, with huge anchor blocks on both banks.",
+   "visual": "two towers rise, main cables sag, anchor blocks drop on both banks"
+  },
+  {
+   "text": "Trouble is, those anchors would swallow whole city blocks on each side.",
+   "visual": "anchor blocks crush buildings, dust puffs"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "everything clears, deck alone over water"
+  },
+  {
+   "text": "You build one steel tower, a hundred and thirty nine meters tall, with a sharp bend in it.",
+   "visual": "bent pylon grows up from the deck, height label 139 m"
+  },
+  {
+   "text": "Thirty two cables fan out from the top to hold up the main span.",
+   "visual": "red stays grow from pylon top to the main span, label 32"
+  },
+  {
+   "text": "But all those cables pull the tower forward, toward the water.",
+   "visual": "big force arrows along stays, pylon starts to lean, warning"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on pylon top"
+  },
+  {
+   "text": "Eight backstays pull the other way from the deck behind, so the bent tower stays balanced.",
+   "visual": "backstays grow, opposite arrows, pylon rights itself, balance"
+  },
+  {
+   "text": "From the side, that bend looks like a long neck, so locals call it the Swan.",
+   "visual": "side silhouette of pylon, swan outline overlay, label THE SWAN"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly along deck to the south end"
+  },
+  {
+   "text": "At the south end you add a bascule span, eighty nine meters long, the largest and heaviest in Western Europe.",
+   "visual": "bascule leaf highlighted, label 89 m"
+  },
+  {
+   "text": "When a tall ship comes, the deck tips open and the ship glides through.",
+   "visual": "bascule rises, ship passes, cars waiting at barrier"
+  },
+  {
+   "text": "But soon after opening, wind and rain made the long cables start to swing.",
+   "visual": "rain streaks, cables oscillating"
+  },
+  {
+   "text": "Rainwater runs down each cable in little streams, changing how the wind grabs it.",
+   "visual": "close on a cable: water rivulet runs down, wind arrows, cable bucks"
+  },
+  {
+   "text": "Gus the pigeon picks one cable as his perch, and gets bucked like a rodeo rider.",
+   "visual": "Gus clinging to swinging cable, feathers flying"
+  },
+  {
+   "text": "For the grand finale, engineers clamp hydraulic dampers onto the cables, and the swinging settles down.",
+   "visual": "dampers clamp onto cable bases, swinging dies out"
+  },
+  {
+   "text": "And that, my friend, is how you design the Erasmus Bridge in Rotterdam.",
+   "say": "And that, my friend, is how you design the ih-RAZZ-mus Bridge in Rotterdam.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus perched on the pylon, camera moves in, Next? bubble"
+  }
+ ]
+}

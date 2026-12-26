@@ -61,8 +61,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let x = X0; x < X1; x++) for (let y = Y0; y < Y1; y++) {
     const v = cell[id(x, y)]; if (!v) continue;
     if (x < -72 && y < 18) continue;                      // filled by one box below
-    const p = [x + 0.5, y + 0.5, (ZS + ZB) / 2], s = [1, 1, ZB - ZS];
-    if (v === 1) rockList.push({ p, s, c: jit(ROCK[Math.floor((y + 60) / 3) % 4], 0.13) });
+    const p = [x + 0.5, y + 0.5, (ZS + ZB) / 2], s = v === 1 ? [0.93, 0.93, ZB - ZS] : [1, 1, ZB - ZS];
+    if (v === 1) rockList.push({ p, s, c: jit(ROCK[Math.floor((y + 60) / 3) % 4], 0.18) });
     else builtList.push({ p, s, c: jit(BUILT[(x * 7 + y * 3) & 3], 0.05) });
   }
   const sliceG = new THREE.Group(); scene.add(sliceG);
@@ -139,6 +139,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pebbles = [];
   for (let n = 0; n < 5000; n++) { const x = 0.3 + R() * 33.5, z = -90 + R() * 240; if (x > 11.6 && x < 19.4) continue; const s = 0.15 + R() * 0.45; pebbles.push({ p: [x, 0.02, z], s: [s * (1 + R()), 0.08, s], ry: R() * 3, c: R() < 0.5 ? 0x9c8258 : 0xf6eedc }); }
   for (let n = 0; n < 4500; n++) { const x = -150 + R() * 78, z = -58 + R() * 110; const s = 0.2 + R() * 0.6; pebbles.push({ p: [x, TOPY + 0.03, z], s: [s * (1 + R()), 0.08, s], ry: R() * 3, c: R() < 0.5 ? 0xa68b60 : 0xf6eedc }); }
+  for (let n = 0; n < 6300; n++) { const L = 1 + Math.floor(R() * (NL - 1)), x = fx(L) + 2.3 + R() * 6.5, z = ZB + 0.3 + R() * 150; const s = 0.15 + R() * 0.45; pebbles.push({ p: [x, sy(L) + 0.03, z], s: [s * (1 + R()), 0.08, s], ry: R() * 3, c: R() < 0.5 ? 0xa68b60 : 0xf6eedc }); }
   instBoxes(scene, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }), pebbles, false);
   for (let n = 0; n < 160; n++) { const L = Math.floor(R() * NL), z = 72 + R() * 180; shrubs.push({ p: [fx(L) + 2 + R() * 6, sy(L) + 0.5, z], s: [1 + R(), 0.8 + R() * 0.6, 1 + R()] }); }
   const shrubMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.6, 0), kit.mat(0x8fa65a), shrubs.length);
@@ -255,7 +256,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.rod(scene, [h.f + 2.5, h.y + 5.1, ZM], [h.f + 2.5, h.y - 1.5, ZM], 0.18, 0x9b6a45);            // drainpipe
   });
   const palWater = kit.box(scene, [PX1 - PX0, 1, ZB - ZS - 1], 0, [(PX0 + PX1) / 2, PY0, (ZS + ZB) / 2], { material: kit.mat(0x4fa3cf, { roughness: 0.15, emissive: 0x2a7fb0, emissiveIntensity: 0.3, transparent: true, opacity: 0.72, unique: true }) });
-  const ripples = []; for (let n = 0; n < 18; n++) ripples.push(kit.box(scene, [2.5 + R() * 3, 0.06, 0.25], 0xdff4ff, [0, 0, 0], { emissive: 0x9fdcff, emissiveIntensity: 0.6 }));
+  const ripples = []; for (let n = 0; n < 34; n++) ripples.push(kit.box(scene, [2.5 + R() * 3, 0.06, 0.25], 0xdff4ff, [0, 0, 0], { emissive: 0x9fdcff, emissiveIntensity: 0.6 }));
   palWater.receiveShadow = palWater.castShadow = false;
   cisternWater.forEach(m => (m.receiveShadow = m.castShadow = false));
   const shafts = [-127.5, -113.5].map(x => kit.box(scene, [1.0, 1, 1.2], 0, [x, 0, ZM], { material: new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.4, depthWrite: false }) }));
@@ -292,7 +293,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const _o = new THREE.Object3D(), _v = new THREE.Vector3();
 
   // Gus
-  const gus = kit.pigeon(scene, 0.75); gus.visible = false;
+  const gus = kit.pigeon(scene, 0.95); gus.visible = false;
   const gusBig = kit.pigeon(scene, 1.6); gusBig.visible = false;
   const GP = new THREE.Vector3(fx(4) - 0.25, sy(5) + 0.7, 20);           // final perch: parapet at the front of street 5
 
@@ -505,7 +506,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = prog(t, T0(19) + 1.4, 1.6, ease.out);
       gusBig.position.set(GP.x + lerp(30, 0, k), GP.y + lerp(16, 0, k), GP.z + lerp(-20, 0, k));
       gusBig.rotation.y = -Math.PI / 2 + Math.sin(t * 1.8) * 0.12 * (k > 0.98);
-      gusBig.userData.flap(t, k < 0.98 || (t > T0(20) && Math.sin(t * 4.5) > 0.55));
+      gusBig.userData.flap(t, k < 0.98 || (t > T0(20) && Math.sin(t * 5) > 0.2));
     }
   });
 
@@ -535,17 +536,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S4-S5 houses sink, swoop over the edge and down to the diggers on the cave face
   dir.follow(T0(4), (t, u) => {
     const k = prog(t, T0(4) + 0.1, 1.8, ease.inOut), d = (t - T0(4)) * 0.6;
-    const p = [lerp(-62, DF + 11, k), lerp(57, DY + 5 + d * 0.3, k), lerp(26, DIGZ + 9 - d, k)];
-    const l = [lerp(-80, DF, k), lerp(49, DY + 2, k), lerp(6, DIGZ, k)];
+    const p = [lerp(-62, DF + 8.5, k), lerp(57, DY + 6.5 - d * 0.4, k), lerp(26, DIGZ + 15 - d * 1.5, k)];
+    const l = [lerp(-80, DF + 0.5, k), lerp(49, DY + 2.2, k), lerp(6, DIGZ, k)];
     return { pos: p, look: l };
   });
   // S6 orbit the new wall as blocks fly into place
-  dir.add({ t0: T0(6), orbit: { center: [DF + 1, DY + 2.2, DIGZ], radius: 9.5, radius2: 6.5, height: 3.0, height2: 1.8, a0: 0.55, a1: 2.35, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 });
+  dir.add({ t0: T0(6), orbit: { center: [DF + 1, DY + 2.2, DIGZ], radius: 12, radius2: 9, height: 3.2, height2: 2.0, a0: 0.55, a1: 2.35, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 });
   // S7 cutaway (cap drops): cave 3 in section, summer vs winter sun
-  dir.add({ t0: T0(7), from: { pos: [L3.f + 5, L3.y + 6.5, ZS - 14], look: [L3.f - 0.5, L3.y + 2.2, ZS] }, to: { pos: [L3.f - 8, L3.y + 3, ZS - 10.5], look: [L3.f - 2, L3.y + 2, ZS] }, ease: ease.linear, push: 0, drift: 0 });
+  dir.add({ t0: T0(7), from: { pos: [L3.f + 8, L3.y + 6.5, ZS - 12], look: [L3.f + 1, L3.y + 2.2, ZS] }, to: { pos: [L3.f - 12, L3.y + 3, ZS - 10], look: [L3.f - 4, L3.y + 2, ZS] }, ease: ease.linear, push: 0, drift: 0 });
   // S8-S9 from the top edge, dive down the bare slope to the stream far below
   dir.follow(T0(8), (t, u) => {
-    const k = ease.inOut(u);
+    const k = u * (0.75 + 0.25 * u);
     return { pos: [lerp(-64, -2, k), lerp(50, 8, k), lerp(-12, -32, k)], look: [lerp(-40, 15, k), lerp(37, 0.5, k), lerp(-4, -16, k)] };
   });
   // S10-S11 rain on the section: channel, drainpipe, conduit, bell cistern
@@ -558,21 +559,25 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [lerp(14, -10, k), lerp(9, 32, k), lerp(-44, 34, k)], look: [lerp(-12, -40, k), lerp(8, 30, k), lerp(-22, 56, k)] };
   });
   // S15 Gus gag on the section, house 4
-  dir.add({ t0: T0(15), from: { pos: [L4.f + 6, L4.y + 8.5, ZS - 15], look: [L4.f - 1, L4.y + 3, ZS] }, to: { pos: [L4.f - 7, L4.y + 1, ZS - 12], look: [L4.f - 2, L4.y + 0.5, ZS] }, ease: ease.linear, push: 0, drift: 0 });
+  dir.follow(T0(15), (t, u) => {
+    const g = gus.position, b = new THREE.Vector3(L4.f - 1, L4.y + 1.5, ZS);
+    const l = b.lerp(new THREE.Vector3(g.x, g.y, ZS), 0.55);
+    return { pos: [l.x + lerp(8, -7, u), l.y + lerp(4.5, 1.5, u), ZS - 13], look: l.toArray() };
+  });
   // S16 down onto the square, cap drops, into the Palombaro section
   dir.follow(T0(16), (t, u) => {
-    const k = prog(t, T0(16) + 1.2, 2.4, ease.inOut), d = (t - T0(16));
-    return { pos: [lerp(-98, -132, k) - d * 1.5, lerp(55, 40, k), lerp(-4 - d * 2, -92, k)], look: [lerp(-130, -128, k), lerp(49, 38, k), lerp(-44, ZS, k)] };
+    const kz = prog(t, T0(16) + 0.7, 1.7, ease.inOut), ky = prog(t, T0(16) + 2.3, 1.8, ease.inOut), d = (t - T0(16));
+    return { pos: [lerp(-98, -128, kz) - d * 1.2, lerp(55, 42, ky), lerp(-4 - d * 2, -94, kz)], look: [lerp(-130, -126, kz), lerp(49, 39, ky), lerp(-44, ZS, kz)] };
   });
   // S17 glide along the giant cistern
-  dir.add({ t0: T0(17), from: { pos: [-100, 41, ZS - 20], look: [-116, 38, ZS] }, to: { pos: [-152, 36.5, ZS - 18], look: [-136, 37.5, ZS] }, ease: ease.linear, push: 0, drift: 0 });
+  dir.add({ t0: T0(17), from: { pos: [-90, 46, ZS - 28], look: [-108, 40, ZS] }, to: { pos: [-152, 44, ZS - 25], look: [-136, 40, ZS] }, ease: ease.linear, push: 0, drift: 0 });
   // S18 the town empty, then restored and lit
   dir.add({ t0: T0(18), from: { pos: [12, 14, -36], look: [-20, 21, -8] }, to: { pos: [2, 24, 24], look: [-30, 29, 44] }, ease: ease.linear, push: 0, drift: 0.12 });
   // S19 golden-hour hero of the layered town
-  dir.add({ t0: T0(19), from: { pos: [26, 27, 84], look: [-30, 28, 16] }, to: { pos: [12, 42, 34], look: [-34, 30, 10] }, ease: ease.linear, push: 0, drift: 0.12 });
+  dir.add({ t0: T0(19), from: { pos: [30, 26, 96], look: [-30, 28, 18] }, to: { pos: [8, 44, 30], look: [-34, 30, 10] }, ease: ease.linear, push: 0, drift: 0.12 });
   // S20 Gus on the parapet: camera moves in toward him, Gus held low in frame
   dir.follow(T0(20), (t, u) => {
-    const d = lerp(11.5, 8.0, ease.inOut(u)), a = lerp(0.95, -0.05, u);
+    const d = lerp(12, 7.6, u), a = lerp(1.3, -0.25, u);
     const v = new THREE.Vector3(Math.cos(a), 0.16, Math.sin(a)).normalize();
     const c = GP.clone().add(new THREE.Vector3(0, 1.1, 0));
     const pos = c.clone().addScaledVector(v, d);
