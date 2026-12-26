@@ -70,7 +70,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const ships = [];
   const addShip = (g, x, v, zAt9, kind) => { ships.push({ g, x, v, z0: zAt9 - v * 9, kind }); };
   addShip(containerShip(world, 160, 1, 30), -120, 9, -380, 'big');     // hook ship
-  addShip(containerShip(world, 150, 2, 28), 0, 7.5, -250, 'hero');     // the one that gets stuck
+  addShip(containerShip(world, 150, 2, 28), 0, 7.5, -102, 'hero');     // the one that gets stuck
   addShip(containerShip(world, 170, 3, 30), 240, -8, 600, 'big');
   addShip(containerShip(world, 140, 4, 26), -300, 8, -900, 'big');
   addShip(containerShip(world, 155, 5, 30), 120, -9, 1100, 'big');
@@ -154,7 +154,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const g = new THREE.Group(); g.position.set(s * TX, 0, 0); bridge.add(g);
     for (const z of [-34, 34]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(24, 24, 13, 32), kit.mat(CONC2)); m.position.set(0, -0.5, z); m.castShadow = m.receiveShadow = true; g.add(m); }
     kit.box(g, [44, 13, 68], CONC2, [0, -7, 0]);
-    const ap = new THREE.Mesh(new THREE.CylinderGeometry(120, 125, 0.6, 40), kit.mat(0x8f8a80)); ap.scale.z = 1.3; ap.position.y = 0.2; g.add(ap); ap.visible = false;
+    const ap = new THREE.Mesh(new THREE.CylinderGeometry(120, 125, 0.6, 40), kit.mat(0x8f8a80)); ap.scale.z = 1.3; ap.position.y = 0.2; g.add(ap); ap.visible = false; ap.userData.apron = true;
     return g;
   });
   // towers: inverted-Y legs merging at y≈230, single top column with the cable anchorage zone
@@ -226,14 +226,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // tower height + span labels
   const lbl300 = kit.label(world, '≈ 300 m', [0, 0, 0], 34);
   const dim300 = kit.rod(world, [0, 0, 0], [0, TOP, 0], 2.2, 0, { material: dimMat });
-  const lbl577 = kit.label(world, '577 m CABLE', [0, 0, 0], 32);
-  const lbl1088 = kit.label(world, '1,088 m', [0, 0, 0], 60);
+  const lbl577 = kit.label(world, '577 m CABLES', [0, 0, 0], 22);
+  const lbl1088 = kit.label(camera, '1,088 m', [0, 0.28, -1.2], 0.16);
   const dim1088 = kit.rod(world, [-TX, DY + 26, 0], [TX, DY + 26, 0], 2.4, 0, { material: dimMat });
   const dimEnds = [-1, 1].map(s => kit.box(world, [2.4, 30, 2.4], 0, [s * TX, DY + 12, 0], { material: dimMat }));
-  const lblRecord = kit.label(world, 'WORLD RECORD', [0, 0, 0], 34, { color: '#ffd94a' });
+  const lblRecord = kit.label(camera, 'WORLD RECORD', [0, 0.17, -1.2], 0.085, { color: '#ffd94a' });
 
   // ---------------- wind callout (S19): a cut deck segment with wind flowing round it ----------------
-  const wind = new THREE.Group(); wind.position.set(-140, DY + 70, -230); world.add(wind);
+  const wind = new THREE.Group(); wind.position.set(-140, DY + 62, 300); world.add(wind);
   {
     const ex = new THREE.ExtrudeGeometry(deckShape(), { depth: 60, bevelEnabled: false }); ex.translate(0, 0, -60);
     const body = new THREE.Mesh(ex, kit.mat(0xe9e6df)); body.castShadow = true; wind.add(body);
@@ -243,16 +243,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     L.push({ s: [30, 0.25, 0.3], p: [0, -0.2, 0.25], c: 0x4a4f55 });
     colorMesh(wind, L);
   }
-  const NW = 700, windM = new THREE.InstancedMesh(new THREE.BoxGeometry(7, 0.22, 0.22), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }), NW);
+  const NW = 700, windM = new THREE.InstancedMesh(new THREE.BoxGeometry(4.5, 0.26, 0.26), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }), NW);
   windM.frustumCulled = false; wind.add(windM);
-  const windP = []; { const r = rng(88); for (let i = 0; i < NW; i++) { let y0 = (r() - 0.5) * 26; if (Math.abs(y0 + 2) < 1.8) y0 += 4 * Math.sign(y0 + 2 || 1); windP.push({ y0, z: 6 - r() * 70, ph: r() * 200, v: 55 + r() * 25 }); } }
+  const windP = []; { const r = rng(88); for (let i = 0; i < NW; i++) { let y0 = (r() - 0.5) * 26; if (Math.abs(y0 + 2) < 1.8) y0 += 4 * Math.sign(y0 + 2 || 1); windP.push({ y0, z: r() < 0.75 ? 1 + r() * 10 : -r() * 60, ph: r() * 200, v: 55 + r() * 25 }); } }
   const NR = 500, rainM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 4, 0.12), new THREE.MeshBasicMaterial({ color: 0xcfe3ef, transparent: true, opacity: 0.6 }), NR);
   rainM.frustumCulled = false; wind.add(rainM);
   const rainP = []; { const r = rng(99); for (let i = 0; i < NR; i++) rainP.push({ x: (r() - 0.5) * 120, z: 20 - r() * 110, ph: r() * 60 }); }
   const lblBox = kit.label(world, 'STREAMLINED STEEL BOX', [0, 0, 0], 7.5);
   const lblWind = kit.label(world, 'TYPHOON WIND', [0, 0, 0], 6, { color: '#bfe6ff' });
   const _o = new THREE.Object3D();
-  const streamY = (x, y0) => { const c = y0 + 2; const A = Math.max(0, 4.6 - Math.abs(c) * 0.35); return y0 + Math.sign(c) * A * Math.exp(-Math.pow(x / 19, 2)) + (c > 0 ? 0.6 : -0.4) * Math.exp(-Math.pow(x / 30, 2)); };
+  const streamY = (x, y0) => { const c = y0 + 2; const A = Math.max(0, 6.5 - Math.abs(c) * 0.4); return y0 + Math.sign(c) * A * Math.exp(-Math.pow(x / 19, 2)) + (c > 0 ? 0.6 : -0.4) * Math.exp(-Math.pow(x / 30, 2)); };
 
   // ---------------- section diorama ----------------
   const sec = new THREE.Group(); scene.add(sec); sec.position.set(0, 0, 0);
@@ -320,7 +320,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl131 = kit.label(sec, '131 PILES', [0, 0, 0], 22);
   const lbl117 = kit.label(sec, '117 m', [0, 0, 0], 20);
   // scour: current streaks + lifted grains
-  const NS = 260, streakM = new THREE.InstancedMesh(new THREE.BoxGeometry(9, 0.35, 0.35), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 }), NS);
+  const NS = 260, streakM = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 0.5, 0.5), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 }), NS);
   streakM.frustumCulled = false; sec.add(streakM);
   const streakP = []; { const r = rng(5); for (let i = 0; i < NS; i++) streakP.push({ y: -2 - r() * 26, z: 1.2, ph: r() * 400, v: 40 + r() * 30 }); }
   const NG = 220, grainM = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.9, 0), kit.mat(0x7a6a50), NG);
@@ -328,7 +328,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const grainP = []; { const r = rng(8); for (let i = 0; i < NG; i++) grainP.push({ x: (r() < 0.5 ? -1 : 1) * (56 + r() * 40), ph: r() * 3, v: 8 + r() * 10, z: 1 - r() * 50 }); }
   const lblScour = kit.label(sec, 'SCOUR', [0, 0, 0], 22, { color: '#ff6a4a' });
   const lblArmour = kit.label(sec, 'SAND BAGS + STONE', [0, 0, 0], 18);
-  const scourDepth = t => 16 * prog(t, T0(12) + 0.2, D(12) - 0.1, ease.inOut) * (1 - prog(t, T0(13) + 0.6, D(13) - 1.0, ease.inOut));
+  const scourDepth = t => 22 * prog(t, T0(12) + 0.2, D(12) - 0.1, ease.inOut) * (1 - prog(t, T0(13) + 0.6, D(13) - 1.0, ease.inOut));
   const scourAt = (x, z, S0) => { // crater round the foundation footprint x∈[-57,57], z∈[-60,0]
     const dx = Math.max(0, Math.abs(x) - 57), dz = Math.max(0, z - 0, -60 - z), d = Math.hypot(dx, dz);
     return S0 * (Math.exp(-Math.pow(d / 34, 2)) * (d > 0 ? 1 : 0.55));
@@ -347,7 +347,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // Gus's cable: north tower, main-span side, inner cable (steep), front plane
   const gusCab = stays.find(c => c.s === 1 && c.side === -1 && c.i === 1 && c.a[2] < 0);
   const cabPt = k => V3(...gusCab.a).lerp(V3(...gusCab.b), k);
-  const GPERCH = V3(TX - 36, DY + 1.25, -15.6);   // final perch on the barrier, near the north tower
+  const GPERCH = V3(TX - 22, DY + 1.25, -15.6);   // final perch on the barrier, near the north tower
 
   // ---------------- titles (camera-attached so they never drift into the caption band) ----------------
   const title = kit.label(camera, 'SUTONG BRIDGE', [0, 0.27, -1.2], 0.15); title.visible = false;
@@ -403,7 +403,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     bridge.visible = t >= T0(7) && !(t >= T0(9) && t < T0(14));
     const th = towerH(t);
     towers.forEach((tw, i) => { const show = t < T0(9) ? i === 0 : true; tw.g.visible = show && th > 0.001; tw.g.scale.y = Math.max(0.001, th); });
-    caps.forEach((c, i) => { c.visible = t < T0(9) ? i === 0 : true; c.children[c.children.length - 1].visible = t >= T0(14); });
+    caps.forEach((c, i) => { c.visible = t < T0(9) ? i === 0 : true; });
     jumps.forEach((j, i) => { j.visible = inS(t, 15) && th < 0.995; j.position.set((i ? 1 : -1) * TX, 6 + (TOP - 6) * th - 1, 0); });
     tcranes.forEach((c, i) => { c.group.visible = inS(t, 14, 16); c.group.scale.y = Math.max(0.05, t < T0(15) ? 0.05 : Math.max(th, 0.05)); c.top.rotation.y = 0.6 + Math.sin(t * 0.7 + i) * 0.8; });
     approach.visible = t >= T0(14);
@@ -434,11 +434,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     dim300.visible = inS(t, 15) && t > T0(15) + 0.3; if (dim300.visible) { dim300.position.set(TX + 70, 0, 0); dim300.scale.y = Math.max(0.01, TOP * th); }
     lbl300.position.set(TX + 70, TOP * th + 30, 0); showL(lbl300, t, T0(15) + 1.2, T0(16));
     const c577 = stays.find(c => c.s === 1 && c.side === -1 && c.i === NC - 1 && c.a[2] < 0);
-    lbl577.position.copy(V3(...c577.a).lerp(V3(...c577.b), 0.45)).add(V3(0, 40, 0)); showL(lbl577, t, at(/577/, T0(16), T0(16) + 3), T0(17));
+    { const tp = tipOff(t); lbl577.position.set(TX - tp * 0.55, DY + 40 + tp * 0.25, -20); } showL(lbl577, t, at(/577/, T0(16), T0(16) + 3), T0(17));
     const sp = inS(t, 17); dim1088.visible = sp && t > T0(17) + 0.5; dimEnds.forEach(d => (d.visible = dim1088.visible));
     if (dim1088.visible) { const k = prog(t, T0(17) + 0.5, 1.0, ease.out); dim1088.position.set(-TX * k, DY + 26, 0); dim1088.scale.y = Math.max(0.01, 2 * TX * k); dim1088.quaternion.setFromUnitVectors(V3(0, 1, 0), V3(1, 0, 0)); }
-    lbl1088.position.set(0, DY + 75, 0); showL(lbl1088, t, at(/088/, T0(17), T0(17) + 1.2), T0(18));
-    lblRecord.position.set(0, DY + 140, 0); showL(lblRecord, t, at(/record/i, T0(17), T0(17) + 3.2), T0(18));
+    showL(lbl1088, t, at(/088/, T0(17), T0(17) + 1.2), T0(18));
+    showL(lblRecord, t, at(/record/i, T0(17), T0(17) + 3.2), T0(18));
 
     // wind callout
     wind.visible = inS(t, 19);
@@ -449,8 +449,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       rainP.forEach((p, i) => { const y = wrap(40 - (p.ph + u * 70), -30, 40); _o.position.set(p.x + (40 - y) * 0.6, y, p.z); _o.rotation.set(0, 0, 0.55); _o.updateMatrix(); rainM.setMatrixAt(i, _o.matrix); });
       rainM.instanceMatrix.needsUpdate = true;
     }
-    lblBox.position.set(wind.position.x, wind.position.y + 13, wind.position.z + 2); showL(lblBox, t, T0(19) + 1.2, T0(20));
-    lblWind.position.set(wind.position.x - 30, wind.position.y + 22, wind.position.z + 2); showL(lblWind, t, T0(19) + 0.4, T0(20));
+    lblBox.position.set(wind.position.x, wind.position.y - 16, wind.position.z + 2); showL(lblBox, t, T0(19) + 1.2, T0(20));
+    lblWind.position.set(wind.position.x, wind.position.y + 17, wind.position.z + 2); showL(lblWind, t, T0(19) + 0.4, T0(20));
 
     // ---- section diorama ----
     if (so) {
@@ -466,13 +466,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       // S9–S13 foundation
       fnd.visible = inS(t, 9, 13);
       const bob = inS(t, 9) ? Math.sin((t - T0(9)) * 5) * 1.2 : 0; capS.position.y = bob - (inS(t, 9) ? 0 : 0);
-      capQ.position.set(0, -14, 2); showL(capQ, t, T0(9) + 0.3, T0(10));
+      capQ.position.set(0, 40, 2); showL(capQ, t, T0(9) + 0.3, T0(10));
       rigs.forEach((g, i) => { g.visible = t >= T0(10); g.scale.setScalar(Math.max(0.01, prog(t, T0(10) + i * 0.08, 0.35, ease.back))); g.userData.head.rotation.y = t * 6 + i; g.userData.head.position.y = 3 + Math.abs(Math.sin(t * 4 + i)) * 2; });
       rigCrew.forEach((p, n) => { p.visible = t >= T0(10); p.position.x = -50 + ((n * 7 + t * 3) % 100); });
       piles.forEach(p => { const k = t < T0(11) ? 0 : prog(t, T0(11) + 0.3 + p.k * 4, 2.0, ease.inOut); p.m.visible = k > 0.002; p.m.scale.y = Math.max(0.002, k); });
       const dk = prog(t, T0(11) + 0.6, 2.6, ease.inOut); dim117.visible = inS(t, 11) && dk > 0.01; if (dim117.visible) setRod(dim117, [64, -7, 2], [64, -7 - PILE_L * dk, 2]);
       lbl131.position.set(0, 44, 2); showL(lbl131, t, at(/131/, T0(11), T0(11) + 1.6), T0(12));
-      lbl117.position.set(92, -60, 2); showL(lbl117, t, at(/117/, T0(11), T0(11) + 3.2), T0(12));
+      lbl117.position.set(92, -112, 2); showL(lbl117, t, at(/117/, T0(11), T0(11) + 3.2), T0(12));
       // scour
       const S0 = scourDepth(t);
       { const p = bedGeo.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, bedBase[i * 3 + 1] - scourAt(bedBase[i * 3], bedBase[i * 3 + 2] + 0, S0)); p.needsUpdate = true; bedGeo.computeVertexNormals(); }
@@ -504,7 +504,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.rotation.y = Math.PI;   // facing -x, the way he slides
     } else if (t >= T0(21) - 0.1) {
       gOn = true; const k = prog(t, T0(21) - 0.1, 0.6, ease.out);
-      gus.position.set(GPERCH.x - lerp(14, 0, k), GPERCH.y + lerp(10, 0, k), GPERCH.z + lerp(-8, 0, k)); gus.rotation.set(0, -0.9 + Math.sin(t * 2) * 0.12 * (k > 0.98), 0); gus.userData.flap(t, k < 0.98);
+      gus.position.set(GPERCH.x - lerp(14, 0, k), GPERCH.y + lerp(10, 0, k), GPERCH.z + lerp(-8, 0, k)); gus.rotation.set(0, Math.PI / 2 - 0.5 + Math.sin(t * 2) * 0.12 * (k > 0.98), 0); gus.userData.flap(t, k < 0.98);
     }
     gus.visible = gOn;
     { const p = gus.position; bubWhoa.position.set(p.x - 2, p.y + 6, p.z - 3); showL(bubWhoa, t, T0(18) + 1.6, T0(19)); }

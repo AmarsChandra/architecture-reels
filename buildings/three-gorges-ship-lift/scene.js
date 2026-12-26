@@ -82,7 +82,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (const s of [1, -1]) {
       const piv = new THREE.Group(); piv.position.set(gx, lo(i + 0) - 27.6 + 0.01, LZ + s * LHW); scene.add(piv);
       const hgt = hi(i) + 2 - (lo(i) - 27.6);
-      kit.box(piv, [1.6, hgt, LHW], 0x4a5560, [0, 0, -s * LHW / 2]);
+      kit.box(piv, [1.6, hgt, LHW], 0x8a96a0, [0, 0, -s * LHW / 2]);
       piv.userData.s = s; leaves.push(piv);
     }
     lockGates.push(leaves);
@@ -148,7 +148,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const ropeGeo = new THREE.CylinderGeometry(0.16, 0.16, 1, 5);
   const ropes = new THREE.InstancedMesh(ropeGeo, kit.mat(0x2b2f33), ropeX.length * 4); lift.add(ropes);
-  const cwMat = kit.mat(0x8c8f93, { unique: true });
+  const cwMat = kit.mat(0xe0743a, { unique: true });
   const cws = new THREE.InstancedMesh(L.unitBox, cwMat, ropeX.length * 2); lift.add(cws);
   const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
   function setRopes(ty) {
@@ -157,7 +157,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const a = ty + 2, b = PY;                        // tank side
       _m4.compose(_v.set(x, (a + b) / 2, sz * 12.5), _q.identity(), _s.set(1, b - a, 1)); ropes.setMatrixAt(n++, _m4);
       _m4.compose(_v.set(x, (cwTop + b) / 2, sz * 18.5), _q.identity(), _s.set(1, b - cwTop, 1)); ropes.setMatrixAt(n++, _m4);
-      _m4.compose(_v.set(x, cwTop - 5, sz * 18.5), _q.identity(), _s.set(3.2, 10, 4.5)); cws.setMatrixAt(c++, _m4);
+      _m4.compose(_v.set(x, cwTop - 5, sz * 18.5), _q.identity(), _s.set(3.4, 10, 6)); cws.setMatrixAt(c++, _m4);
     }
     ropes.instanceMatrix.needsUpdate = true; cws.instanceMatrix.needsUpdate = true;
     pulleys.forEach(p => (p.rotation.x = -ty / 3 * Math.sign(p.position.z)));
@@ -210,9 +210,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- overlays + props for beats ----------------
   const dimMat = kit.mat(0xffffff, { unique: true, emissive: 0xffffff, emissiveIntensity: 0.4 });
-  const dim113 = kit.rod(scene, [DAMX1 + 3.5, 0.5, -22], [DAMX1 + 3.5, UP, -22], 0.9, 0, { material: dimMat });
+  const dim113 = kit.rod(scene, [DAMX1 + 3.5, 0.5, -22], [DAMX1 + 3.5, UP, -22], 1.6, 0, { material: dimMat });
   const tick113 = [0.5, UP].map(y => kit.box(scene, [1, 1, 12], 0xffffff, [DAMX1 + 3.5, y - 0.5, -22]));
-  const lbl113 = kit.label(scene, '113 m', [DAMX1 + 6, UP + 22, -22], 16);
+  const lbl113 = kit.label(scene, '113 m', [DAMX1 + 6, UP + 26, -22], 38);
   const dimA = kit.rod(scene, [-62, 0, 0], [62, 0, 0], 0.5, 0, { material: dimMat });
   dimA.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
   const dimB = kit.rod(scene, [0, 0, -11], [0, 0, 11], 0.5, 0, { material: dimMat });
@@ -223,22 +223,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl15500 = kit.label(scene, '≈ 15,500 t', [0, 0, 0], 12, { color: '#ffd9cf' });
   const lbl256 = kit.label(scene, '256 ROPES', [0, 0, 0], 16);
   const lbl400 = kit.label(scene, 'MOTORS: ≈ 400 t', [0, 0, 0], 2.6);
-  const qBubble = kit.bubble(scene, 'Heavier?', [0, 0, 0], 9);
+  const qBubble = kit.bubble(scene, 'Heavier?', [0, 0, 0], 13);
   const lblSpill = kit.label(scene, "= SHIP'S WEIGHT", [0, 0, 0], 8);
   const spillMat = kit.mat(0x8fd3f0, { roughness: 0.3, unique: true, transparent: true, opacity: 0.9 });
   const spill = kit.box(scene, [1, 1, 1], 0, [0, 0, 0], { material: spillMat, center: true }); spill.castShadow = false;
-  const dialG = L.dial(scene, 9); dialG.visible = false;
+  const dialG = L.dial(scene, 13); dialG.visible = false;
   const lblSame = kit.label(scene, 'SAME WEIGHT', [0, 0, 0], 6);
   const lblLocked = kit.label(scene, 'LOCKED', [0, 0, 0], 3.2, { color: '#ff4a2e', stroke: '#ffffff' });
-  const lbl8 = kit.label(scene, 'CLIMB ≈ 8 MIN', [0, 0, 0], 18);
-  const lbl40 = kit.label(scene, 'TRIP ≈ 40 MIN', [0, 0, 0], 18);
-  const title = kit.label(scene, 'THREE GORGES SHIP LIFT', [0, 0, 0], 22);
-  const sub = kit.label(scene, 'Yangtze River · China', [0, 0, 0], 11);
-  const gus = kit.pigeon(scene, 2.2); gus.visible = false;
+  const lbl8 = kit.label(scene, 'CLIMB ≈ 8 MIN', [0, 0, 0], 12);
+  const lbl40 = kit.label(scene, 'TRIP ≈ 40 MIN', [0, 0, 0], 16);
+  const title = kit.label(scene, 'THREE GORGES SHIP LIFT', [0, 0, 0], 34);
+  const sub = kit.label(scene, 'Yangtze River · China', [0, 0, 0], 17);
+  const gus = kit.pigeon(scene, 2.8); gus.visible = false;
   const pals = [0, 1].map(() => kit.pigeon(scene, 2.2)); pals.forEach(p => (p.visible = false));
-  const brag = kit.bubble(scene, 'Flew it myself!', [0, 0, 0], 3.4);
+  const brag = kit.bubble(scene, 'Flew it myself!', [0, 0, 0], 1.9);
   const huh = kit.bubble(scene, 'Sure…', [0, 0, 0], 2.6);
-  const next = kit.bubble(scene, 'Next?', [0, 0, 0], 1.7);
+  const next = kit.bubble(scene, 'Next?', [0, 0, 0], 1.5);
   const overlays = [lbl113, lblHours, lbl120, lbl18, lbl3000, lbl15500, lbl256, lbl400, qBubble, lblSpill, lblSame, lblLocked, lbl8, lbl40, title, sub, brag, huh, next];
   overlays.forEach(o => (o.visible = false));
 
@@ -329,8 +329,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     lockWater.forEach(({ m, fl }, i) => { const h = Math.max(0.5, lv[i] - fl); m.scale.y = h; m.position.y = fl + h / 2; });
     lockGates.forEach((leaves, i) => leaves.forEach(p => (p.rotation.y = p.userData.s * -1.35 * gOpen[i])));
     clockG.visible = IN(t, 2, 3);
-    if (clockG.visible) { clockG.position.set(LX0 + 3 * CL, 112, LZ - 6); clockG.lookAt(225, 70, 330); clockG.userData.set(Math.pow(U(t, 2, 3), 1.3) * 3.2); }
-    show(lblHours, t, T0(3) + 0.3, T0(4)); lblHours.position.set(LX0 + 3 * CL, 136, LZ - 6);
+    if (clockG.visible) { clockG.position.set(105, 80, 212); clockG.lookAt(215, 75, 305); clockG.userData.set(Math.pow(U(t, 2, 3), 1.3) * 3.2); }
+    show(lblHours, t, T0(3) + 0.3, T0(4)); lblHours.position.set(128, 80, 190);
 
     // S4-S6: cruise ship arrives and floats into the tank
     if (IN(t, 4, 6)) {
@@ -345,7 +345,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       placeShip(tug, 105 - 10 * u, 0, 0, 0); placeShip(cargo, 170 - 8 * u, 0, 0, 0); placeShip(cruise, 262 - 6 * u, 0, 0, 0);
       [tug, cargo, cruise].forEach((s, n) => { wake(s, true); bob(s, t + n); });
     }
-    show(qBubble, t, T0(12) + 0.5, T0(13)); qBubble.position.set(20, 26, 0);
+    show(qBubble, t, T0(12) + 0.5, T0(13)); qBubble.position.set(112, 30, 0);
     // S13-S15: Archimedes at the top. A ship enters from the reservoir, its own weight of water spills out
     if (IN(t, 13, 15)) {
       const k = prog(t, T0(13), (T0(15) - T0(13)) * 0.8, ease.out);
@@ -361,23 +361,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else spill.visible = false;
     show(lblSpill, t, T0(14) + 1.2, T0(15)); lblSpill.position.set(spill.position.x, UP + 26, 0);
     dialG.visible = IN(t, 15);
-    if (dialG.visible) { kit.popScale(dialG, prog(t, T0(15), 0.4, ease.back)); dialG.position.set(10, UP + 22, 12); dialG.lookAt(0, 139, 95); dialG.userData.set(0.62 + Math.sin(t * 9) * 0.008); }
-    show(lblSame, t, T0(15) + 0.5, T0(16)); lblSame.position.set(10, UP + 39, 12);
+    if (dialG.visible) { kit.popScale(dialG, prog(t, T0(15), 0.4, ease.back)); dialG.position.set(-14, UP + 14, 36); dialG.lookAt(18, 131, 84); dialG.userData.set(0.62 + Math.sin(t * 9) * 0.008); }
+    show(lblSame, t, T0(15) + 0.5, T0(16)); lblSame.position.set(-14, UP + 34, 36);
 
     // S7 labels
     dimA.visible = dimB.visible = IN(t, 7);
     if (IN(t, 7)) { dimA.position.set(-62, ty + 7, -14); kit.growRod(dimA, prog(t, T0(7) + 0.2, 0.9)); dimB.position.set(66, ty + 7, -11); kit.growRod(dimB, prog(t, T0(7) + 2.0, 0.6)); }
-    show(lbl120, t, T0(7) + 0.5, T0(8)); lbl120.position.set(0, ty + 16, -14);
-    show(lbl18, t, T0(7) + 2.2, T0(8)); lbl18.position.set(76, ty + 12, 0);
+    show(lbl120, t, T0(7) + 0.5, T0(8)); lbl120.position.set(-20, ty + 22, -8);
+    show(lbl18, t, T0(7) + 2.2, T0(8)); lbl18.position.set(70, ty + 12, 0);
     show(lbl3000, t, T0(7) + 3.4, T0(8)); lbl3000.position.set(-6, ty + 34, 0);
-    show(lbl15500, t, T0(8) + 2.0, T0(9)); lbl15500.position.set(70, ty + 34, 0);
-    show(lbl256, t, T0(10) + 0.8, T0(11)); lbl256.position.set(0, 178, 30);
+    show(lbl15500, t, T0(8) + 2.0, T0(9)); lbl15500.position.set(62, ty + 12, 0);
+    show(lbl256, t, T0(10) + 0.8, T0(11)); lbl256.position.set(0, 180, 0);
     show(lbl400, t, T0(11) + 0.6, T0(12)); lbl400.position.set(2, tank.position.y + 6.2, 24);
     show(lblLocked, t, T0(16) + D(16) * 0.58, T0(17)); lblLocked.position.set(1.6, tank.position.y + 7.5, 25);
-    show(lbl8, t, T0(18) + 0.3, T0(18) + D(18) * 0.55); lbl8.position.set(40, 205, 0);
-    show(lbl40, t, T0(18) + D(18) * 0.58, T0(19)); lbl40.position.set(-90, 190, 0);
-    show(title, t, T0(19) + 0.5, 1e9); title.position.set(-10, 228, 0);
-    show(sub, t, T0(19) + 1.0, 1e9); sub.position.set(-10, 210, 0);
+    show(lbl8, t, T0(18) + 0.3, T0(18) + D(18) * 0.55); lbl8.position.set(-40, tank.position.y + 40, 0);
+    show(lbl40, t, T0(18) + D(18) * 0.58, T0(19)); lbl40.position.set(-110, UP + 45, 0);
+    show(title, t, T0(19) + 0.5, 1e9); title.position.set(-10, 240, 0);
+    show(sub, t, T0(19) + 1.0, 1e9); sub.position.set(-10, 212, 0);
 
     // S0 dimension line
     const g113 = prog(t, 1.2, 2.4, ease.out);
@@ -393,8 +393,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.rotation.z = 0; gus.position.y += Math.abs(Math.sin(t * 3)) * 0.15;
       pals.forEach((p, n) => { p.visible = true; p.position.set(-66.5, 117.1, n ? -5 : 5); p.rotation.y = Math.PI * 0.0 + (n ? 0.5 : -0.5); p.userData.flap(t, false); });
     }
-    show(brag, t, T0(17) + D(17) * 0.6, T0(18)); brag.position.set(-49, tank.position.y + 6.5, 0);
-    show(huh, t, T0(17) + D(17) * 0.85, T0(18)); huh.position.set(-66.5, 121.5, 5);
+    show(brag, t, T0(17) + D(17) * 0.6, T0(18)); brag.position.set(-51 + 0.45 * 2.4, tank.position.y + 1.2, -0.89 * 2.4);
+    show(huh, t, T0(17) + D(17) * 0.85, T0(18)); huh.position.set(-66.5, 124, 5);
     // S18 finale: ship sails out at the top
     if (IN(t, 18)) {
       const k = prog(t, T0(18) + D(18) * 0.55, D(18) * 0.5, ease.in);
@@ -402,14 +402,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     if (t >= T0(19)) { placeShip(cruise, -120 - (t - T0(19)) * 12, UP, 0, 0); wake(cruise, true); bob(cruise, t); }
     // S19-S20 Gus flies to the tower top
-    const perch = [57.5, TW + 0.2, 30.2];
+    const perch = gusP;
     if (t >= T0(19) + 1.2) {
-      gus.visible = true; const k = prog(t, T0(19) + 1.2, (T0(20) + 0.5) - (T0(19) + 1.2), ease.out);
+      gus.visible = true; const k = prog(t, T0(19) + 1.0, (T0(20) - 0.15) - (T0(19) + 1.0), ease.out);
       gus.position.set(lerp(150, perch[0], k), lerp(185, perch[1], k), lerp(130, perch[2], k));
-      gus.rotation.y = lerp(-2.2, -0.9, k) + (k > 0.99 ? Math.sin(t * 2.2) * 0.25 : 0);
+      gus.rotation.y = lerp(-2.2, 0.3, k) + (k > 0.99 ? Math.sin(t * 2.2) * 0.2 : 0);
       gus.userData.flap(t, k < 0.99 || Math.sin(t * 2.5) > 0.85);
     }
-    next.position.set(perch[0] + 1.0, perch[1] + 1.6, perch[2] - 0.6);
+    next.position.set(perch[0] + gR[0] * 2.6, perch[1] + 2.35, perch[2] + gR[2] * 2.6);
     show(next, t, T0(20) + 0.6, 1e9);
 
     // S5 glint: crowds
@@ -420,22 +420,28 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(THREE, new Director(camera));
   const ty = t => tankY(t);
-  dir.add({ t0: 0, from: { pos: [318, 6, 26], look: [282, 5, 4] }, to: { pos: [150, 34, 74], look: [-64, 88, -16] }, ease: ease.linear, push: 0, drift: 0 });
-  dir.add({ t0: T0(1), from: { pos: [330, 40, 330], look: [150, 25, LZ] }, to: { pos: [250, 92, 370], look: [40, 70, LZ] }, ease: ease.linear, push: 0, drift: 0 });
-  dir.add({ t0: T0(2), from: { pos: [250, 60, 330], look: [140, 30, LZ] }, to: { pos: [196, 82, 316], look: [90, 60, LZ] }, ease: ease.linear, push: 0, drift: 0.1 });
+  const gusP = [57.5, TW + 1.45, 31.8], gD = [0.5, 0, 0.86], gR = [0.86, 0, -0.5];
+  dir.follow(0, (t, u) => {
+    const sx = 300 - 14 * t, k = ease.inOut(clamp((t - 2.0) / 3.3));
+    return { pos: [322 - 27 * t, lerp(6.5, 46, k), lerp(21, 78, k)], look: [lerp(sx - 22, -64, k), lerp(5, 92, k), lerp(4, -16, k)] };
+  });
+  dir.add({ t0: T0(1), from: { pos: [300, 46, 318], look: [150, 30, LZ] }, to: { pos: [238, 92, 330], look: [60, 70, LZ] }, ease: ease.linear, push: 0, drift: 0 });
+  dir.add({ t0: T0(2), from: { pos: [236, 64, 312], look: [130, 36, LZ] }, to: { pos: [196, 84, 298], look: [100, 56, LZ] }, ease: ease.linear, push: 0, drift: 0 });
   dir.add({ t0: T0(4), from: { pos: [260, 60, 190], look: [0, 50, 0] }, to: { pos: [170, 110, 150], look: [0, 80, 0] }, ease: ease.linear, push: 0, drift: 0 });
-  dir.follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(108, 92, k), lerp(9, 22, k), lerp(26, 12, k)], look: [lerp(60, -10, k), lerp(2, 4, k), 0] }; });
-  dir.add({ t0: T0(7), orbit: { center: [0, 32, 0], radius: 110, radius2: 95, height: 95, height2: 75, a0: 0.9, a1: 0.2, lookY: 8 }, push: 0, drift: 0 });
-  dir.add({ t0: T0(8), from: { pos: [130, 6, 46], look: [40, 52, 0] }, to: { pos: [96, 12, 20], look: [30, 50, 0] }, ease: ease.linear, push: 0, drift: 0 });
-  dir.add({ t0: T0(9), from: { pos: [62, 162, 44], look: [30, PY, 15] }, to: { pos: [-30, 96, 185], look: [0, 80, 0] }, push: 0, drift: 0 });
+  dir.follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(118, 86, k), lerp(16, 30, k), lerp(9, 3, k)], look: [lerp(55, -20, k), lerp(0, 2, k), 0] }; });
+  dir.follow(T0(7), (t, u) => { const y = ty(t); return { pos: [lerp(150, 108, u), y + lerp(40, 50, u), lerp(6, 2, u)], look: [lerp(-20, -6, u), y, 0] }; });
+  dir.add({ t0: T0(8), from: { pos: [118, 5, 28], look: [30, 48, 0] }, to: { pos: [88, 9, 12], look: [30, 50, 0] }, ease: ease.linear, push: 0, drift: 0 });
+  dir.add({ t0: T0(9), from: { pos: [44, 159, 2], look: [30, PY, 15] }, to: { pos: [22, 155, 3], look: [36, PY, 15] }, ease: ease.linear, push: 0, drift: 0 });
+  dir.add({ t0: T0(10), from: { pos: [-40, 84, 126], look: [0, 74, 0] }, to: { pos: [62, 92, 116], look: [0, 76, 0] }, ease: ease.linear, push: 0, drift: 0 });
   dir.follow(T0(11), (t, u) => { const y = ty(t); return { pos: [lerp(-6, -1, u), y + lerp(7, 3, u), lerp(44, 36, u)], look: [5, y + 0.5, 19] }; });
   dir.add({ t0: T0(12), from: { pos: [300, 9, 30], look: [200, 5, 0] }, to: { pos: [140, 16, 34], look: [30, 10, 0] }, ease: ease.linear, push: 0, drift: 0 });
-  dir.add({ t0: T0(13), from: { pos: [-150, 132, 80], look: [-90, 112, 0] }, to: { pos: [10, 140, 95], look: [-30, 114, 0] }, ease: ease.linear, push: 0, drift: 0 });
-  dir.follow(T0(16), (t, u) => { const y = tank.position.y; return { pos: [lerp(-8, -2, u), y + lerp(9, 4, u), lerp(52, 42, u)], look: [4.8, y - 0.5, 25] }; });
-  dir.follow(T0(17), (t, u) => { const y = tank.position.y; return { pos: [lerp(-22, -30, u), y + lerp(16, 12, u), lerp(7, 5, u)], look: [-56, y + lerp(3, 10, u), 0] }; });
-  dir.add({ t0: T0(18), from: { pos: [230, 70, 230], look: [-20, 70, 0] }, to: { pos: [120, 150, 190], look: [-110, 112, 0] }, ease: ease.linear, push: 0, drift: 0 });
+  dir.add({ t0: T0(13), from: { pos: [-45, 137, 102], look: [-58, 112, 0] }, to: { pos: [18, 131, 84], look: [-16, 114, 0] }, ease: ease.linear, push: 0, drift: 0 });
+  dir.follow(T0(16), (t, u) => { const y = tank.position.y; return { pos: [lerp(3, -1, u), y + lerp(-5, 1, u), lerp(46, 38, u)], look: [-4.8, y, 25] }; });
+  dir.follow(T0(17), (t, u) => { const y = tank.position.y; return { pos: [lerp(-40, -43, u), y + lerp(5.5, 5, u), lerp(7, 5.5, u)], look: [-53, y + lerp(3.5, 4.5, u), 0] }; });
+  dir.follow(T0(18), (t, u) => { const y = tank.position.y; return { pos: [lerp(160, 92, u), y + lerp(34, 26, u), lerp(5, 2, u)], look: [lerp(-30, -90, u), y + 4, 0] }; });
   dir.add({ t0: T0(19), from: { pos: [330, 120, 330], look: [-20, 100, 0] }, to: { pos: [200, 160, 200], look: [0, 130, 0] }, ease: ease.linear, push: 0, drift: 0 });
-  dir.follow(T0(20), (t, u) => { const k = ease.linear(u); return { pos: [lerp(78, 64, k), lerp(150.5, 149.2, k), lerp(54, 41, k)], look: [lerp(57, 57.3, k), 150.5, 30] }; });
+  dir.follow(T0(20), (t, u) => { const d = lerp(23, 16, u), lat = lerp(-2, 1.5, u);
+    return { pos: [gusP[0] + gD[0] * d + gR[0] * lat, 153.4, gusP[2] + gD[2] * d + gR[2] * lat], look: [gusP[0], 153.2, gusP[2]] }; });
 
   // punch-zooms on punchlines and numbers
   const W = words || [];

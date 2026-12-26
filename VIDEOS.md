@@ -1,6 +1,6 @@
 # All videos
 
-333 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+334 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -187,6 +187,7 @@
 | [Louvre Pyramid](videos/louvre-pyramid.mp4) | Paris | 1989 | 80 s | [source](buildings/louvre-pyramid/) |
 | [Lucy the Elephant](videos/lucy-the-elephant.mp4) | Margate City, New Jersey | 1881 | 69 s | [source](buildings/lucy-the-elephant/) |
 | [Machu Picchu](videos/machu-picchu.mp4) | Peru (near Cusco) | 1450 | 79 s | [source](buildings/machu-picchu/) |
+| [Mackinac Bridge](videos/mackinac-bridge.mp4) | Straits of Mackinac, Michigan (Mackinaw City to St. Ignace) | 1957 | 81 s | [source](buildings/mackinac-bridge/) |
 | [Maeslantkering (Maeslant storm surge barrier)](videos/maeslantkering.mp4) | Rotterdam (Hoek van Holland) | 1997 | 78 s | [source](buildings/maeslantkering/) |
 | [Magdeburg Water Bridge](videos/magdeburg-water-bridge.mp4) | Magdeburg (Hohenwarthe), Germany | 2003 | 78 s | [source](buildings/magdeburg-water-bridge/) |
 | [MahaNakhon (King Power Mahanakhon)](videos/mahanakhon.mp4) | Bangkok | 2016 | 75 s | [source](buildings/mahanakhon/) |

@@ -78,7 +78,8 @@ export function makeLib(THREE, kit, P) {
   // ---- weight dial: group facing +z, .set(k 0..1) ----
   function dial(parent, R = 7) {
     const g = new THREE.Group(); parent.add(g);
-    const face = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.8, 36, 1, false, -Math.PI / 2, Math.PI), kit.mat(0xffffff)); face.rotation.x = Math.PI / 2; face.rotation.y = 0; g.add(face);
+    const face = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.8, 36), kit.mat(0xffffff)); face.rotation.x = Math.PI / 2; g.add(face);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.6, 8, 36), kit.mat(0x3a3f47)); rim.position.z = 0.3; g.add(rim);
     kit.box(g, [2 * R + 1.2, 0.9, 1], 0x3a3f47, [0, -0.9, 0]);
     for (let i = 0; i <= 10; i++) { const a = -Math.PI / 2 + i / 10 * Math.PI; const tk = kit.box(g, [0.35, i % 5 ? 1.1 : 2, 0.3], i >= 8 ? 0xe8402f : 0x222222, [-Math.cos(a + Math.PI / 2) * (R - 1.4) * -1, Math.sin(a + Math.PI / 2) * (R - 1.4), 0.5], { center: true }); tk.rotation.z = -a; }
     const piv = new THREE.Group(); piv.position.z = 0.7; g.add(piv);
