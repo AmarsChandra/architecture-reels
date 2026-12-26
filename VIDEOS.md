@@ -1,6 +1,6 @@
 # All videos
 
-343 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+344 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -119,6 +119,7 @@
 | [Golden Bridge](videos/golden-bridge-ba-na.mp4) | Ba Na Hills, near Da Nang |  | 80 s | [source](buildings/golden-bridge-ba-na/) |
 | [Golden Gate Bridge](videos/golden-gate-bridge.mp4) | San Francisco | 1937 | 79 s | [source](buildings/golden-gate-bridge/) |
 | [Gotthard Base Tunnel](videos/gotthard-base-tunnel.mp4) | Swiss Alps, between Erstfeld (canton Uri) and Bodio (canton Ticino), Switzerland | 2016 | 79 s | [source](buildings/gotthard-base-tunnel/) |
+| [Grand Coulee Dam](videos/grand-coulee-dam.mp4) | Columbia River, Washington State (USA) | 1942 | 79 s | [source](buildings/grand-coulee-dam/) |
 | [Grand Lisboa](videos/grand-lisboa.mp4) | Macau | 2008 | 79 s | [source](buildings/grand-lisboa/) |
 | [Great Pyramid of Giza](videos/great-pyramid.mp4) | Giza | c. 2560 BC | 80 s | [source](buildings/great-pyramid/) |
 | [Great Wall of China (Ming wall at Badaling)](videos/great-wall.mp4) | Beijing (Yanqing District) | 1505 | 79 s | [source](buildings/great-wall/) |

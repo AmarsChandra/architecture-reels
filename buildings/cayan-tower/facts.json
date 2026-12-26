@@ -1,0 +1,19 @@
+{
+ "building": "Cayan Tower",
+ "city": "Dubai",
+ "facts": [
+  {"claim": "Residential tower on a waterfront plot in Dubai Marina", "source": "https://www.skyscrapercenter.com/building/cayan-tower/464"},
+  {"claim": "75 floors", "value": 75, "source": "https://en.wikipedia.org/wiki/Cayan_Tower"},
+  {"claim": "306 m tall (Skyscraper Center: 306.4 m; architect quotes about 307 m)", "value": 306, "source": "https://www.skyscrapercenter.com/building/cayan-tower/464"},
+  {"claim": "Each floor rotated about 1.2 degrees relative to the floor below, around a cylindrical core", "value": 1.2, "source": "https://architizer.com/projects/cayan-tower/"},
+  {"claim": "The rotations add up to a full 90-degree twist from base to top", "value": 90, "source": "https://www.architectmagazine.com/?p=120760"},
+  {"claim": "Wind-tunnel tests predicted the twisting profile scatters the wind flow around the tower, reducing its sway in desert windstorms; wind loads lower than a rectilinear tower of the same height", "source": "https://www.som.com/projects/cayan-tower/"},
+  {"claim": "Background: on tall prismatic towers, vortices shed from alternate sides in rhythm; if that rhythm matches the tower's natural frequency it sways (resonance). Twisting forms suppress coherent vortex shedding.", "source": "https://physicstoday.aip.org/quick-study/vortices-and-tall-buildings-a-recipe-for-resonance"},
+  {"claim": "The core is a cylindrical concrete form acting as the central pillar; each floor's rotation happens around it", "source": "https://www.som.com/projects/cayan-tower/"},
+  {"claim": "Perimeter columns are tilted relative to the floor plate but keep an identical profile; the same formwork was reused for the columns on each level; jump-form system exploited the repetitive floors", "source": "https://www.architectmagazine.com/?p=120760"},
+  {"claim": "Perforated aluminium screens, one storey high, 30-60% open, veil the glass; balconies are recessed behind the outer screens; screens and deep columns shield the interior from the desert sun and glare", "source": "https://archello.com/project/cayan-tower"},
+  {"claim": "During construction a wall holding back Dubai Marina was breached and the foundation site flooded; work stalled and later resumed after the barrier and foundations were restored; none of the workers on site were injured", "source": "https://www.meed.com/work-to-restart-on-flood-hit-infinity-tower/"},
+  {"claim": "495 apartments", "value": 495, "source": "https://www.skyscrapercenter.com/building/cayan-tower/464"},
+  {"claim": "Rounded: 495 apartments = almost 500 homes", "value": 500, "source": "derived from 495 apartments", "derived": true}
+ ]
+}

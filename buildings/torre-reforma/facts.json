@@ -1,0 +1,21 @@
+{
+ "building": "Torre Reforma",
+ "city": "Mexico City",
+ "architect": "(not named in the video)",
+ "year": 2016,
+ "facts": [
+  {"claim": "Tower is 246 m tall with 57 storeys (some sources give 56)", "source": "https://www.dezeen.com/2016/07/27/lbra-arquitectos-torre-reforma-concrete-glass-skyscraper-mexico-city-tallest-building/"},
+  {"claim": "Small corner site on Paseo de la Reforma; total site surface about 2,788 square metres, leading to a triangular plan", "source": "https://skyscraperpage.com/b62050"},
+  {"claim": "Particularly small site in a dense urban fabric drove the triangular plan", "source": "https://dac.dk/en/magazine/places/torre-reforma-468"},
+  {"claim": "Mexico City sits on old lakebed sediments: low-velocity, high-water-content clays that amplify seismic waves", "source": "https://www.usgs.gov/publications/dynamic-deformations-shallow-sediments-valley-mexico-part-ii-single-station-estimates"},
+  {"claim": "A protected 1929 house sits on the site and now forms part of the tower's lobby", "source": "https://www.dezeen.com/2016/07/27/lbra-arquitectos-torre-reforma-concrete-glass-skyscraper-mexico-city-tallest-building/"},
+  {"claim": "Hybrid 'open book' form: two exposed concrete shear walls on two sides; the third side is a glass facade with a steel (metallic) diagrid", "source": "https://www.archdaily.com/792721/torre-reforma-lbr-plus-a"},
+  {"claim": "Concrete walls have triple-height openings every four floors; the openings let the walls bend under stress without breaking, dissipating seismic energy", "source": "https://www.dezeen.com/2016/07/27/lbra-arquitectos-torre-reforma-concrete-glass-skyscraper-mexico-city-tallest-building/"},
+  {"claim": "Shear walls are connected by smaller elements called coupling beams that dissipate seismic energy (planned yielding zones)", "source": "https://www.theb1m.com/video/torre-reforma-building-an-earthquake-proof-skyscraper"},
+  {"claim": "Designed with performance-based seismic design; triangular plan tends to twist under lateral load", "source": "https://www.archpaper.com/2016/07/torre-reforma-arup-mexico-city/"},
+  {"claim": "The concrete walls continue about 60 m into the ground as the foundation, reaching firmer strata below the soft clay", "source": "https://blog.dormakaba.com/these-5-buildings-rocked-earthquake-proof-designs"},
+  {"claim": "The historic house was underpinned with a new concrete base, slid aside on steel rails with hydraulic jacks while the basement retaining walls were built, then moved back to its original position", "source": "https://medium.com/@justynawilaszeklalos/la-casona-mansion-on-the-move-f70c4a0af828"},
+  {"claim": "House was slid out of the way on steel runners so foundations could be formed", "source": "https://www.architecturalrecord.com/articles/7886-from-the-ground-up"},
+  {"claim": "In the magnitude 7.1 Puebla earthquake (Sept 2017, about a year after completion) the tower showed only a handful of fine, harmless cracks in the concrete", "source": "https://www.international-highrise-award.com/en/best-high-rises/20182019/torre-reforma/"}
+ ]
+}

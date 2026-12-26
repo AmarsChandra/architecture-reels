@@ -1,4 +1,4 @@
-// 200 Clarendon (the old Hancock Tower), Boston — scene + shot list. One block per script sentence (T0(i) = start of sentence i).
+// 200 Clarendon, Boston — scene + shot list. One block per script sentence (T0(i) = start of sentence i).
 // World: x = east, z = south, y = up, 1 unit = 1 m. The tower stands on the lot x -50..50, z -68..68, turned ROT so its
 // long mirror face ("front", local +z) looks west-north-west at the stone church across the street. Copley-style square to
 // the north of the church, library across the square. Tower-local coords: x = long axis, z = thin axis, front face z = +16.
@@ -362,11 +362,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblBond = L(tw, 'BOND TOO STIFF', [MP[0], MP[1] - 7.6, MP[2]], 1.9);
   const lblTemp = L(tw, 'TEMPERED GLASS', [0, 0, 0], 3);
   const bSick = B(tw, 'Urgh...', [0, 0, 0], 1.6);
-  const lbl270a = L(tw, '270 T', [-26, 4 * 58 + 6.5, 0], 4), lbl270b = L(tw, '270 T', [26, 4 * 58 + 6.5, 0], 4);
+  const lbl270a = L(tw, '270 T', [-26, 4 * 58 + 6.5, 0], 4), lbl270b = L(tw, '270 T', [26, 4 * 58 + 11.5, 0], 4);
   const lblTip = L(tw, 'TIP RISK!', [-40, 285, 0], 26, { color: '#ffd2c4', stroke: '#c2341c' });
   const lblBrace = L(scene, 'STEEL BRACING', Wa(0, 275, 0), 24);
   const title = L(camera, '200 CLARENDON', [0, 3.05, -10], 1.05);
-  const sub = L(camera, 'Boston · the old Hancock Tower', [0, 1.95, -10], 0.52);
+  const sub = L(camera, 'Boston · Back Bay', [0, 1.95, -10], 0.52);
 
   // ---------------- helpers ----------------
   const pop = (o, t, t0, dur = 0.45) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));
@@ -392,11 +392,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S1-S2: sun swings low from the east so the fat block's shadow buries the church and the square
     const shK = inS(t, 1, 3) ? prog(t, T0(2) + 0.1, 1.6) : 0;
     sun.target.position.set(lerp(0, -70, shK), 0, lerp(0, -50, shK));
-    const rel = sunRel.clone().lerp(V3(60, 300, 20), shK);
+    const rel = sunRel.clone().lerp(V3(300, 100, 10), shK);
     hemi.intensity = (gold > 0 ? 1.5 - 0.5 * gold : 1.5) - 0.65 * shK;
     if (gold > 0) rel.set(120 + 120 * gold, 200 - 140 * gold, 140);
     sun.position.copy(sun.target.position).addScaledVector(rel, 2);
-    if (Math.abs(t - 11.6) < 0.01) console.error('DBG sun', sun.position.toArray().map(Math.round), sun.target.position.toArray().map(Math.round), sun.castShadow, renderer.shadowMap.enabled, stoneBlock.castShadow, sway.visible, stoneBlock.visible, sun.intensity, sun.shadow.camera.far);
 
     // traffic + people
     cars.forEach(c => { const s = ((c.s0 + c.v * t * c.dr) % 900 + 900) % 900 - 450; if (c.alongX) c.g.position.set(s, 0, c.lane); else c.g.position.set(c.lane, 0, s); });
@@ -573,7 +572,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = prog(t, T0(17) + 2.0, 1.2, ease.out);
       gusTop.position.set(GT[0] - lerp(12, 0, k), GT[1] + lerp(8, 0, k) + (k > 0.98 ? Math.abs(Math.sin(t * 7)) * 0.06 : 0), GT[2] + lerp(4, 0, k));
       gusTop.rotation.set(0, 0.55 + 0.15 * Math.sin(t * 1.7), 0);
-      gusTop.userData.flap(t, k < 0.98);
+      const stretch = t > T0(18) + 0.9 && t < T0(18) + 1.6;
+      gusTop.userData.flap(t, k < 0.98 || stretch);
+      if (k >= 0.98) { gusTop.children.forEach(o => { if (o.geometry && o.geometry.type === 'SphereGeometry' && o.position.y > 1.1) o.rotation.z = 0; }); gusTop.rotation.z = 0.12 * Math.sin(t * 6); }
     }
     showPop(nxt, t, T0(18) + 0.3, 1e9);
     showPop(title, t, T0(17) + 0.6, T0(18)); showPop(sub, t, T0(17) + 1.1, T0(18));
@@ -589,7 +590,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S0 hook: low and fast down the street past trees and traffic, banking toward the church and the empty lot
     .follow(0, (t, u) => { const k = u; return { pos: [lerp(-53.5, -36, k), lerp(4.5, 34, k * k), lerp(-390, -150, k)], look: [lerp(-53.5, -45, k), lerp(5, 18, k), lerp(-290, 0, k)] }; })
     // S1-S2 fat block slams up, shadow sweeps over the church and square
-    .add({ t0: T0(1), from: { pos: [-300, 105, -265], look: [-70, 50, -20] }, to: { pos: [-245, 80, -205], look: [-75, 45, -30] }, push: 0, drift: 0.22 })
+    .add({ t0: T0(1), from: { pos: [-330, 120, -300], look: [-70, 50, -20] }, to: { pos: [-215, 62, -175], look: [-80, 40, -25] }, ease: ease.linear, push: 0, drift: 0.5 })
     // S3 orbit as the mirror sleeve rises
     .add({ t0: T0(3), orbit: { center: [0, 0, 0], radius: 175, radius2: 140, height: 50, height2: 115, a0: ROT - 0.55, a1: ROT + 0.05, lookY: 100 }, push: 0, drift: 0 })
     // S4 high aerial: the plan squashes into a rhombus
@@ -619,7 +620,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S17 golden-hour hero orbit
     .add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 330, radius2: 285, height: 45, height2: 95, a0: ROT - 0.75, a1: ROT - 0.2, lookY: 120 }, push: 0, drift: 0 })
     // S18 on the roof, moving in on Gus at the edge
-    .follow(T0(18), (t, u) => { const k = ease.linear(u), gb = V3(GT[0] + 0.3, GT[1] + 0.65 * 1.8, GT[2]); const c = gb.clone().add(V3(lerp(-3, -2.4, k), lerp(6.8, 5.6, k), lerp(-12.5, -10, k))); return { pos: c.clone().applyMatrix4(TF.matrixWorld).toArray(), look: aimAt(c, gb, 0.44).applyMatrix4(TF.matrixWorld).toArray() }; });
+    .follow(T0(18), (t, u) => { const k = ease.linear(u), gb = V3(GT[0] + 0.3, GT[1] + 0.65 * 1.8, GT[2]); const c = gb.clone().add(V3(lerp(-3, -2.4, k), lerp(6.8, 5.6, k), lerp(-12.5, -10, k)).applyAxisAngle(V3(0, 1, 0), lerp(-0.45, 0.25, k))); return { pos: c.clone().applyMatrix4(TF.matrixWorld).toArray(), look: aimAt(c, gb, 0.44).applyMatrix4(TF.matrixWorld).toArray() }; });
 
   // drop filler buildings that would block a shot
   {

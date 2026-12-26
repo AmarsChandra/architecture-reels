@@ -70,6 +70,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // traffic
   const cars = [];
   for (let n = 0; n < 22; n++) cars.push({ c: kit.car(scene, [0, 0, 0], P.cars[n % P.cars.length]), ax: 'x', lane: [74.5, 81.5, -81.5, -74.5][n % 4], v: [13, -12, 11, -14][n % 4], x0: n * 67 });
+  // oncoming traffic timed to sweep past the S0 camera (camera x = -270 + 52 t on the kerb at z 84.2)
+  for (let n = 0; n < 8; n++) { const tm = 0.25 + n * 0.4, v = -14; cars.push({ c: kit.car(scene, [0, 0, 0], P.cars[(n + 1) % P.cars.length]), ax: 'x', lane: 81.5, v, x0: (-270 + 52 * tm) + 500 - v * tm }); }
   for (let n = 0; n < 12; n++) cars.push({ c: kit.car(scene, [0, 0, 0], P.cars[(n + 3) % P.cars.length]), ax: 'z', lane: [-115.5, -108.5, 108.5, 115.5][n % 4], v: [12, -11, 13, -12][n % 4], x0: n * 97 });
   on(t => cars.forEach(o => {
     const s = -500 + (((o.x0 + o.v * t) % 1000) + 1000) % 1000;
@@ -306,9 +308,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const k = clamp((t - t0) / (t1 - t0)), e = ease.cruise(k);
     return rayCam(target.toArray(), lerp(yaw0, yaw1, e), pitch, nx, ny, lerp(d0, d1, e));
   });
-  dir.follow(0, (t, u) => {         // S0: street-level rush past shophouses, then rise towards the empty plot
-    const e = ease.cruise(u);
-    return { pos: [lerp(-235, -118, e), lerp(4.5, 22, ease.in(u)), lerp(83, 80, e)], look: [lerp(-175, -20, ease.inOut(u)), lerp(5, 2, u), lerp(70, 5, ease.inOut(u))] };
+  const HX = t => -270 + 52 * t;     // S0 street rush: 52 m/s, 2.6 m up, hugging the kerb next to the shophouses
+  dir.follow(0, (t, u) => {         // S0: low street rush past shophouses + oncoming traffic, then a yaw and rise towards the plot
+    const TA = 3.2;
+    if (t < TA) {
+      const x = HX(t), sw = Math.sin(t * 2.2);
+      return { pos: [x, 2.6 + 0.25 * sw, 84.2], look: [x + 24, 3.4, 84.2 + lerp(10, 4, t / TA) + 2 * sw] };
+    }
+    const k = clamp((t - TA) / (T0(1) - TA)), e = ease.inOut(k), x0 = HX(TA);
+    const pos = [lerp(x0, x0 + 40, ease.out(k)), lerp(2.6, 30, ease.in(k)), lerp(84.2, 78, e)];
+    const lk = [lerp(x0 + 24, 0, e), lerp(3.4, 0, e), lerp(88.2, 0, e)];
+    return { pos, look: lk };
   })
     .add({ t0: T0(1), from: { pos: [-175, 16, 122], look: [0, 40, ZC] }, to: { pos: [-95, 70, 125], look: [0, 75, ZC] }, push: 0.05, drift: 0.2 })
     .add({ t0: T0(2), from: { pos: [-188, 92, -130], look: [-15, 66, -10] }, to: { pos: [-150, 112, -132], look: [10, 72, -10] }, push: 0, drift: 0.1, fov: 64 })

@@ -1,0 +1,20 @@
+{"slug":"cayan-tower","title":"How Cayan Tower was designed","sentences":[
+ {"text":"You get one skinny plot on the marina, and every flat in your seventy five floor tower wants the sea.","visual":"fast low fly over the marina past yachts and palms to an empty waterfront plot; buyers point at the sea; HUD 75 FLOORS"},
+ {"text":"So you start simple: one plain box, three hundred and six metres tall.","visual":"plain box tower stacks up floor by floor; HUD 306 m"},
+ {"text":"Small problem: half the flats stare at the tower next door, not the water.","visual":"outside cutaway: sea side glows green, back side red, sight lines hit the neighbour tower; HUD WALL VIEW"},
+ {"text":"Trouble is, wind peels off a tall box's corners in rhythm, left, right, left, until the tower sways.","visual":"wind puffs shed alternately off the corners, the box rocks side to side; HUD SWAY"},
+ {"text":"Here's the twist: same floor plan, but every floor turns one point two degrees.","visual":"low orbit: floors rotate one after another; HUD 1.2° PER FLOOR"},
+ {"text":"Stack them up, and the roof ends up turned ninety degrees from the base.","visual":"pull up the twisting tower; HUD 90°"},
+ {"text":"Now the views fan out, so every flat gets its share of the sea.","visual":"view rays fan out from all sides of the twist toward the water"},
+ {"text":"And the wind can't find its rhythm on a twist, so the sway drops.","visual":"wind puffs scatter randomly, sway shrinks; HUD SWAY DROPS"},
+ {"text":"But turning floors need a spine, so a round concrete core runs straight up the middle.","visual":"x-ray: floors go glassy, a round core grows up the middle; HUD ROUND CORE"},
+ {"text":"Trouble is, the outer columns now have to lean and twist with the floors.","visual":"tower under construction: orange columns lean along the facade; HUD LEANING COLUMNS"},
+ {"text":"Easy fix: tilt them a little every level, and reuse the same moulds floor after floor.","visual":"orange formwork jumps up floor by floor, crane on top; HUD SAME MOULDS"},
+ {"text":"But mid build, the marina wall gives way and floods the foundation pit, so you patch it and start over.","visual":"cutaway of the foundation pit: wall breaks, water pours in, workers climb out, wall patched, water drains"},
+ {"text":"Now the fun part: the desert sun is brutal on all that glass.","visual":"harsh sun, glass glows hot orange; HUD HOT"},
+ {"text":"So perforated metal screens shade the balconies, cutting the glare while you still see the sea.","visual":"close on facade: perforated screens slide over balconies, people on balconies"},
+ {"text":"Gus the pigeon mistakes the screens for a giant bird feeder, and pecks every hole for seeds.","visual":"Gus lands on a screen, pecks holes, bubble 'Seeds?'"},
+ {"text":"For the grand finale, almost five hundred homes, each turned a little further toward the sea.","visual":"orbit: flats light up floor by floor, HUD 495 HOMES"},
+ {"text":"And that, my friend, is how you design Cayan Tower in Dubai.","say":"And that, my friend, is how you design Kayan Tower in Dubai.","visual":"golden hour hero shot, title CAYAN TOWER"},
+ {"text":"Follow, and Gus picks the next building.","say":"Follow... and Gus picks, the next building.","visual":"camera flies toward Gus on the roof edge, bubble Next?"}
+]}

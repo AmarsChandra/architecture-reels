@@ -57,7 +57,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const river = new THREE.Mesh(new THREE.PlaneGeometry(1600, 70), waterMat); river.rotation.x = -Math.PI / 2; river.position.set(0, -0.6, 0); river.receiveShadow = true; scene.add(river);
   const foamMat = kit.mat(0xf4fbff, { roughness: 0.5 });
   const rF = rng(9), rT0 = rng(17), foam = [];
-  for (let n = 0; n < 340; n++) { const m = kit.box(scene, [3 + rF() * 6, 0.14, 0.5 + rF() * 0.8], 0, [0, -0.5, 0], { material: foamMat }); m.castShadow = false; foam.push({ m, x0: rF() * 1600, z: (rF() - 0.5) * 62, v: 16 + rF() * 18 }); }
+  for (let n = 0; n < 560; n++) { const m = kit.box(scene, [3 + rF() * 6, 0.14, 0.5 + rF() * 0.8], 0, [0, -0.5, 0], { material: foamMat }); m.castShadow = false; foam.push({ m, x0: rF() * 1600, z: (rF() - 0.5) * 62, v: 16 + rF() * 18 }); }
   // logs drifting (hook)
   const logs = [];
   for (let n = 0; n < 30; n++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 7, 8), kit.mat(0x7a5232)); m.rotation.z = Math.PI / 2; m.castShadow = true; scene.add(m); logs.push({ m, x0: -470 + n * 15, z: (rF() - 0.5) * 56, v: 22 + (n % 3) * 4 }); }
@@ -293,7 +293,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     showHud(lbl16, t, w16, T0(1));
 
     // planned wall, S1
-    const pk = prog(t, T0(1) + 1.4, 2.2, ease.out); plan.visible = t >= T0(1) && t < T0(2) && pk > 0.01; plan.scale.y = Math.max(0.01, pk);
+    const pk = prog(t, T0(1) + 1.4, 2.2, ease.out); plan.visible = t >= T0(1) && t < T0(2) && pk > 0.01; plan.scale.y = Math.max(0.01, 0.7 * pk);
     showHud(lbl9, t, w9, T0(2));
 
     // excavators + trucks + crew (construction phases)
@@ -425,8 +425,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- camera ----------------
   const dir = new Director(camera, { push: 0.25, drift: 0.45 });
-  dir.add({ t0: 0, from: { pos: [-480, 4, -29], look: [-430, -3, -31] }, to: { pos: [-125, 13, -30], look: [20, 24, 0] }, ease: ease.linear, push: 0, drift: 0 })
-    .add({ t0: T0(1), orbit: { center: [20, 0, 40], radius: 150, radius2: 115, height: 70, height2: 50, a0: 1.3, a1: 0.35, lookY: 8 }, push: 0 })
+  dir.add({ t0: 0, from: { pos: [-480, 4, -18], look: [-455, -2, -60] }, to: { pos: [-125, 13, -30], look: [20, 24, 0] }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: T0(1), orbit: { center: [20, 0, 40], radius: 140, radius2: 105, height: 75, height2: 60, a0: 1.5, a1: 0.2, lookY: -2 }, push: 0 })
     .add({ t0: T0(2), from: { pos: [-75, 52, -25], look: [20, 0, 90] }, to: { pos: [-55, 42, -5], look: [22, 0, 92] } })
     .add({ t0: T0(3), from: { pos: [-16, 22, 48], look: [12, -12, 80] }, to: { pos: [6, 20, 50], look: [18, -12, 82] } })
     .add({ t0: T0(4), from: { pos: [-4, 24, 24], look: [22, -4, 97] }, to: { pos: [32, 21, 27], look: [26, -4, 97] } })
