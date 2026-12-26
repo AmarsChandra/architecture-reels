@@ -106,7 +106,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const RL = 560;  // ramp length (1:12)
   const ramps = [-1, 1].map(s => { const g = new THREE.Group(); g.position.set(s * (QX + 5), 0, 0); high.add(g);
     const slope = Math.atan2(44, RL);
-    const deck = kit.box(g, [RL, 2.4, 14], 0x8d9399, [0, 0, 0], { center: true }); deck.position.set(s * RL / 2, 22, 0); deck.rotation.z = -s * slope;
+    const deck = kit.box(g, [RL, 2.4, 16], 0xf2c14e, [0, 0, 0], { center: true }); deck.position.set(s * RL / 2, 22, 0); deck.rotation.z = -s * slope;
     const cols = []; for (let k = 1; k < 18; k++) { const x = k * RL / 18, h = 44 * (1 - x / RL); cols.push(kit.box(g, [2, h, 2], 0xb9b1a3, [s * x, 0, 0])); }
     return { g, deck, cols }; });
   const ferryG = ferry(kit); scene.add(ferryG); ferryG.position.y = WY;
@@ -194,7 +194,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblDaily = kit.label(scene, 'STILL RUNNING', [0, TH + 2, 0], 6); lblDaily.visible = false;
   const title = kit.label(scene, 'VIZCAYA BRIDGE', [0, TH + 20, 0], 13); title.visible = false;
   const sub = kit.label(scene, 'Portugalete · Getxo · 1893', [0, TH + 8, 0], 7); sub.visible = false;
-  const next = kit.bubble(scene, 'Next?', [0, 0, 0], 0.8); next.visible = false;
+  const next = kit.bubble(scene, 'Next?', [0, 0, 0], 1.0); next.visible = false;
 
   // Gus
   const gus = kit.pigeon(scene, 1.0); gus.visible = false;
@@ -339,7 +339,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera));
     dir
     // S0 hook: sweep along the convoy's rigging, Getxo houses behind
-    .follow(0, (t, u) => { const z = -40 + 6 * t, cz = z - 24 + 34 * ease.cruise(u); return { pos: [1.5 - 1.5 * u, 9 + 1 * u, cz], look: [-16, 11, cz + 22] }; })
+    .follow(0, (t, u) => { const z = -40 + 6 * t, cz = z - 27 + 18 * ease.cruise(u); return { pos: [2 - 3 * u, 8 + 3 * u, cz], look: [-15, 12, z + 4 + 8 * u] }; })
     // S1 rowing boats from the Portugalete quay
     .add({ t0: T0(1), from: { pos: [-QX + 10, 8, -50], look: [-10, -1, -16] }, to: { pos: [-QX + 14, 6.5, 4], look: [0, -1, 26] }, push: 0.05, drift: 0.2 })
     // S2 low bridge grows (from the Getxo promenade)
@@ -349,7 +349,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S5 deck lifts
     .add({ t0: T0(5), from: { pos: [QX + 30, 6, -60], look: [0, 18, 0] }, to: { pos: [QX + 20, 30, -50], look: [0, 34, 0] }, push: 0.05 })
     // S6 ramps swallow Portugalete
-    .add({ t0: T0(6), from: { pos: [-QX - 30, 70, -90], look: [-QX - 150, 25, 0] }, to: { pos: [-QX - 330, 50, -90], look: [-QX - 430, 8, 0] }, push: 0, drift: 0.1 })
+    .add({ t0: T0(6), from: { pos: [-QX + 10, 95, -110], look: [-QX - 70, 28, 0] }, to: { pos: [-QX - 330, 85, -110], look: [-QX - 440, 6, 0] }, push: 0, drift: 0.08 })
     // S7 ferry fights the current
     .follow(T0(7), (t, u) => { const p = ferryG.position; return { pos: [p.x - 20 + 10 * u, 13 - 3 * u, p.z + 26 - 4 * u], look: [p.x + 4, 1, p.z - 4] }; })
     // S8-S9 towers rise + span joins
@@ -374,7 +374,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(21), (t, u) => {
       const G = V3(GUSX, GY + GH + 2.1, 2.3), k = ease.cruise(u);
       const C = V3(GUSX + lerp(8, 5, k), G.y + lerp(7, 4.6, k), 2.3 + lerp(4, 2.5, k));
-      const d = G.clone().sub(C).normalize(); const yaw = Math.atan2(d.x, d.z) - 0.12, pit = Math.asin(d.y) + 0.24;
+      const d = G.clone().sub(C).normalize(); const yaw = Math.atan2(d.x, d.z) - 0.06, pit = Math.asin(d.y) + 0.24;
       return { pos: C.toArray(), look: [C.x + Math.sin(yaw) * Math.cos(pit) * 10, C.y + Math.sin(pit) * 10, C.z + Math.cos(yaw) * Math.cos(pit) * 10] }; });
 
   dir.punch([T0(3), at(/mast/, T0(4)), T0(8), at(/45|forty/, T0(9)), at(/ferry/, T0(11)), at(/^6|six/i, T0(12)), at(/200|hundred/, T0(12)), T0(13), at(/160|hundred/, T0(16)), at(/90|ninety/, T0(16)), at(/1893|eighteen/, T0(18)), at(/1941|nineteen/, T0(19)), T0(20) + 0.5]
