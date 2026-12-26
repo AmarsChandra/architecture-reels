@@ -1,0 +1,73 @@
+{
+ "building": "Meteora monasteries",
+ "city": "Kalambaka, Thessaly, Greece",
+ "architect": "Unknown monastic builders; Great Meteoron founded by Athanasios the Meteorite",
+ "year": 1356,
+ "facts": [
+  {
+   "claim": "Monasteries built on top of sandstone/conglomerate rock pillars rising from the plain of Thessaly above Kalambaka, at the edge of the Pindos mountains",
+   "source": "https://www.wikipedia.org/wiki/Meteora"
+  },
+  {
+   "claim": "Pillar heights: some columns reach close to 300 metres (Discover Greece); average about 300 m, highest about 550 m (Awake!, 2001). Script says 'nearly three hundred metres'",
+   "value": 300,
+   "source": "https://www.discovergreece.com/en/mainland/thessaly-sporades/meteora",
+   "source2": "https://www.jw.org/en/library/magazines/g20010822/Meteora-Towering-Rock-Pillars/"
+  },
+  {
+   "claim": "Access was originally (and deliberately) difficult: long ladders lashed together, or large nets used to haul up both goods and people; retractable ladders could be pulled up in times of danger",
+   "source": "https://www.wikipedia.org/wiki/Meteora",
+   "source2": "https://visitmeteora.travel/the-hermit-monks-of-meteora/"
+  },
+  {
+   "claim": "Climbing method described for the early ascents: wooden stakes wedged into the rock, a ladder balanced on them, more stakes driven higher, ladder moved up",
+   "source": "https://explorersweb.com/a-guide-to-rock-climbing-in-meteora-greece/",
+   "note": "Popular source; script phrases it as a method, not a documented first ascent"
+  },
+  {
+   "claim": "Visitors and goods were hauled up in a net raised by a windlass in a tower at the edge of the rock",
+   "source": "https://www.romeartlover.it/Meteora3.html",
+   "source2": "https://www.jw.org/en/library/magazines/g20010822/Meteora-Towering-Rock-Pillars/"
+  },
+  {
+   "claim": "Varlaam: heavy materials (stone, timber, lime, tiles) lifted in a large rope net on a hand-operated winch in a tower at the summit edge; the tower still holds the old windlass and net",
+   "source": "https://deeparrival.com/insights/places/meteora-varlaam-monastery-greece-pilgrims-net-lift/",
+   "source2": "https://www.sacred-destinations.com/greece/meteora-varlaam-monastery"
+  },
+  {
+   "claim": "Varlaam: it took 22 years to hoist the building materials to the top of the rock",
+   "value": 22,
+   "source": "https://www.sacred-destinations.com/greece/meteora-varlaam-monastery",
+   "source2": "https://www.allovergreece.com/Meteora-Monastery/Descr/1/en"
+  },
+  {
+   "claim": "Varlaam: once the materials were up, the main church was built in about 20 days (1541-42)",
+   "value": 20,
+   "source": "https://www.sacred-destinations.com/greece/meteora-varlaam-monastery"
+  },
+  {
+   "claim": "Traditional saying: the ropes were replaced only when 'the Lord let them break' (wording varies; a former abbot reportedly said 'Only when it breaks')",
+   "source": "https://www.atlasobscura.com/places/meteora",
+   "source2": "https://www.ancient-origins.net/ancient-places-europe/meteora-impressive-greek-monasteries-suspended-air-003530"
+  },
+  {
+   "claim": "Buildings crowd the small rock tops, with enclosed balconies over sheer drop-offs",
+   "source": "https://www.greeka.com/thessaly/meteora/meteora-churches.htm"
+  },
+  {
+   "claim": "24 monasteries were originally built; 6 are still active today",
+   "value": 24,
+   "source": "https://www.wikipedia.org/wiki/Meteora"
+  },
+  {
+   "claim": "In the 1920s steps were carved into the rock, making access much simpler (1920s)",
+   "value": 1920,
+   "source": "https://www.wikipedia.org/wiki/Meteora",
+   "note": "One tourism source claims some steps date from the early 19th century; Wikipedia and most sources say the 1920s"
+  },
+  {
+   "claim": "Great Meteoron founded by Athanasios the Meteorite in the 14th century (1340s-1356); UNESCO World Heritage Site 1988",
+   "source": "https://whc.unesco.org/en/list/455"
+  }
+ ]
+}

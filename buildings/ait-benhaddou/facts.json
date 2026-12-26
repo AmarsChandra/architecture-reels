@@ -1,0 +1,62 @@
+{
+ "building": "Aït Benhaddou",
+ "city": "Ouarzazate Province, Morocco",
+ "architect": "vernacular (local builders)",
+ "year": "oldest standing buildings from the 17th century",
+ "facts": [
+  {
+   "claim": "A ksar (fortified village) on a hillside beside the Ounila River, on the former caravan route between the Sahara and Marrakesh",
+   "source": "https://whc.unesco.org/en/list/444/ ; https://en.wikipedia.org/wiki/A%C3%AFt_Benhaddou"
+  },
+  {
+   "claim": "Inscribed as a UNESCO World Heritage Site in 1987",
+   "value": 1987,
+   "source": "https://whc.unesco.org/en/list/444/"
+  },
+  {
+   "claim": "The earliest standing constructions do not seem to be older than the 17th century (seventeenth century)",
+   "value": 17,
+   "source": "https://whc.unesco.org/en/list/444/ ; https://en.wikipedia.org/wiki/A%C3%AFt_Benhaddou"
+  },
+  {
+   "claim": "Houses crowd together inside defensive walls reinforced by towers, packed up the hill",
+   "source": "https://en.wikipedia.org/wiki/A%C3%AFt_Benhaddou ; https://archeyes.com/ksar-ait-benhaddou-in-morocco-unesco-world-heritage/"
+  },
+  {
+   "claim": "At the top of the hill are the remains of a large fortified granary (agadir), a communal store for grain",
+   "source": "https://en.wikipedia.org/wiki/A%C3%AFt_Benhaddou ; https://en.wikipedia.org/wiki/Agadir_(granary)"
+  },
+  {
+   "claim": "Built of rammed earth (pisé), adobe (sun-dried mud brick), clay and wood; taller structures are rammed earth up to the first floor, lighter adobe above to reduce load",
+   "source": "https://en.wikipedia.org/wiki/A%C3%AFt_Benhaddou"
+  },
+  {
+   "claim": "Pisé: damp earth, sometimes with straw, placed in layers into removable timber formwork and rammed with a wooden pestle; formwork then moved along/up the wall",
+   "source": "https://www.earth-auroville.com/traditional_rammed_earth_en.php ; https://www.studiomatrx.org/architecture-canon/ait-benhaddou"
+  },
+  {
+   "claim": "Palm wood used for horizontal structures (beams), canes/reeds for floors and roofs, finished with earth (Draa Valley earthen architecture)",
+   "source": "https://flore.unifi.it/retrieve/e398c37b-3f5c-179a-e053-3705fe0a4cff/saadian_2015.pdf ; https://impactum-journals.uc.pt/digitar/article/download/_1_9/869"
+  },
+  {
+   "claim": "Thick earthen walls store heat by day and release it at night, moderating the strong day-night temperature swing of the pre-Saharan south (thermal mass)",
+   "source": "https://yourhome.gov.au/materials/rammed-earth ; https://www.studiomatrx.org/architecture-canon/ait-benhaddou ; https://www.africanews.com/2025/02/22/earthenware-houses-built-to-beat-climate-change-in-morocco/"
+  },
+  {
+   "claim": "Windows are small and set high: good for defence and shade",
+   "source": "https://www.studiomatrx.org/architecture-canon/ait-benhaddou"
+  },
+  {
+   "claim": "Rammed earth needs regular upkeep; its permeability makes it vulnerable to rain erosion; walls depend on a mud plaster that must be renewed constantly, so a ksar is never truly finished",
+   "source": "https://en.wikipedia.org/wiki/A%C3%AFt_Benhaddou ; https://www.studiomatrx.org/architecture-canon/ait-benhaddou ; https://www.getty.edu/projects/conservation-rehabilitation-plan-kasbah-taourirt"
+  },
+  {
+   "claim": "Thick battered (tapering) walls, widest at the base, keep heavy earth construction stable in compression",
+   "source": "https://www.studiomatrx.org/architecture-canon/ait-benhaddou"
+  },
+  {
+   "claim": "Today only a few families still live inside the ksar; most inhabitants live in the modern village across the river",
+   "source": "https://en.wikipedia.org/wiki/A%C3%AFt_Benhaddou ; https://www.atlasobscura.com/places/kasbah-ait-benhaddou"
+  }
+ ]
+}

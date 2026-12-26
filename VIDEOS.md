@@ -1,6 +1,6 @@
 # All videos
 
-307 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+308 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -255,6 +255,7 @@
 | [Sharp Centre for Design](videos/sharp-centre-for-design.mp4) | Toronto | 2004 | 70 s | [source](buildings/sharp-centre-for-design/) |
 | [Shell Service Station](videos/shell-service-station.mp4) | Winston-Salem, North Carolina, USA | 1930 | 72 s | [source](buildings/shell-service-station/) |
 | [Shukhov Radio Tower (Shabolovka Tower)](videos/shukhov-tower.mp4) | Moscow | 1922 | 77 s | [source](buildings/shukhov-tower/) |
+| [Sigiriya rock fortress](videos/sigiriya.mp4) | Sigiriya, Matale District, Sri Lanka | 477-495 AD | 80 s | [source](buildings/sigiriya/) |
 | [Sky Pool, Embassy Gardens](videos/sky-pool.mp4) | London | 2021 | 79 s | [source](buildings/sky-pool/) |
 | [Slauerhoff Bridge (Slauerhoffbrug)](videos/slauerhoff-bridge.mp4) | Leeuwarden, Netherlands | 2000 | 79 s | [source](buildings/slauerhoff-bridge/) |
 | [Solomon R. Guggenheim Museum](videos/guggenheim-new-york.mp4) | New York City, USA | 1959 | 77 s | [source](buildings/guggenheim-new-york/) |

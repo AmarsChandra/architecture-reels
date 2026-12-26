@@ -1,0 +1,21 @@
+{
+ "building": "Fujian tulou (Hakka earth buildings)",
+ "city": "south-west Fujian province, China",
+ "architect": "Hakka and Minnan clan builders (vernacular)",
+ "year": "12th-20th century",
+ "facts": [
+  {"claim": "46 Fujian tulou inscribed as a UNESCO World Heritage site in 2008, in south-west Fujian; multi-storey earthen houses built for defence around an open courtyard, with one entrance and windows to the outside only above the first floor", "source": "https://whc.unesco.org/en/list/1113/"},
+  {"claim": "Each tulou could house up to 800 people", "value": 800, "source": "https://www.nationalgeographic.com/travel/article/fujian-tulou-unesco-world-heritage-site"},
+  {"claim": "Built by the Hakka, who migrated south from central China; rooms identical in size whether for clan leader or farmer", "source": "https://www.nationalgeographic.com/history/article/150102-hakka-china-tulou-fujian-world-heritage-culture-housing"},
+  {"claim": "Load-bearing rammed-earth walls; typically three to five storeys high (3-5)", "value": [3, 5], "source": "https://whc.unesco.org/en/list/1113/"},
+  {"claim": "Cylindrical earth wall about 2 m thick at its base (seismic study of a Hakka tulou); walls reported up to ~1.8 m; thicker at the bottom and thinner at the top", "value": 2, "derived": true, "source": "https://core.ac.uk/download/427720275.pdf ; https://www.travelchinaguide.com/intro/architecture/styles/earth-building.htm ; https://www.chinadaily.com.cn/a/202308/31/WS64efcdc8a31035260b81f1b8_4.html"},
+  {"claim": "Earth mix of soil/clay, sand and lime, compacted in wooden formwork in courses, with bamboo strips and wood laths as reinforcement", "source": "https://www.studiomatrx.org/architecture-canon/tulou-hakka-roundhouses ; https://chinaeducationaltours.com/guide/article-fujian-tulou.htm"},
+  {"claim": "In some places glutinous (sticky) rice, brown sugar and egg white were added to the earth to help it bind", "source": "https://www.chinadaily.com.cn/a/202308/31/WS64efcdc8a31035260b81f1b8_3.html ; https://archeyes.com/fujian-tulou-the-resilient-and-communal-hakka-walled-villages/"},
+  {"claim": "Usually only one main gate, with thick wooden doors faced with iron plate; gun holes on the top level", "source": "https://en.wikipedia.org/wiki/Fujian_tulou"},
+  {"claim": "Ground floor kitchens, second floor grain storage, third floor and above bedrooms; wells in the central courtyard; well stocked with grain and an internal water source, a fort could withstand a long siege", "source": "https://www.nationalgeographic.com/history/article/150102-hakka-china-tulou-fujian-world-heritage-culture-housing ; https://en.wikipedia.org/wiki/Hakka_architecture"},
+  {"claim": "A circular plan means no blind corners in a defensive structure", "source": "https://sutd.edu.sg/About/happenings/News/2022/3/Take-a-look-inside-China-historical-houses"},
+  {"claim": "Square tulou far outnumber round ones in the region", "source": "https://web.statler.wvu.edu/~rliang/ihta/slides/8%20keith%20lowe.pdf"},
+  {"claim": "A strong earthquake in 1918 left a large crack in the rammed-earth wall of Huanji Lou (Yongding), which still stands", "value": 1918, "source": "https://web.statler.wvu.edu/~rliang/ihta/nsf%20final%20report.pdf ; https://chiculture.org.hk/en/china-five-thousand-years/1931"},
+  {"claim": "Tulou built between the 12th and 20th centuries: some have stood for centuries", "source": "https://whc.unesco.org/en/list/1113/"}
+ ]
+}

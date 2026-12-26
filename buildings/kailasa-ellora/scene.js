@@ -155,6 +155,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- S6-S10 workers, dust, arrow ----------------
   const trenchCrew = [[-21, -20], [-21, -50], [-21, -70], [21, -22], [21, -48], [21, -68], [-8, -81], [8, -81]].map(([x, z]) => ({ p: kit.person(scene), x, z }));
+  const rimCrew = [[15.6, -4], [14.8, -8], [15.8, -19], [14.6, -23], [15.4, -28], [12.5, -11], [13, -17]].map(([x, z]) => ({ p: kit.person(scene), x, z }));
   const lbl3 = kit.label(scene, '3 TRENCHES', [0, 0, 0], 4.0); lbl3.visible = false;
   const carvers = [[-16, -10], [16, -10], [-16, -33], [16, -33], [-16.5, -55], [16.5, -55], [-16.5, -72], [16.5, -72], [-9, -13], [9, -13], [-4, -45], [4, -66], [10, -22], [13, -25], [8, -27], [15, -29], [11, -31], [6, -24], [14, -21], [9, -34]].map(([x, z], n) => ({ p: kit.person(scene), x, z, early: n >= 12 }));
   const dustMat = kit.mat(0xd9cbbb, { unique: true });
@@ -167,12 +168,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   [arrow, lblTop].forEach(o => (o.visible = false));
   // S7 chunk + short scaffold in the trench
   const chunk = kit.box(scene, [2.6, 2.0, 2.8], 0, [0, 0, 0], { material: kit.mat(0x7a6d62), center: true }); chunk.visible = false;
-  const chiseler = kit.person(scene, [15.6, H, -7]); chiseler.visible = false;
-  const lblUndo = kit.label(scene, 'NO UNDO', [21, 30, -14], 3.4, { color: '#ff4a2e', stroke: '#ffffff' }); lblUndo.visible = false;
+  const chiseler = kit.person(scene, [15.9, H - 0.3, -29.5]); chiseler.visible = false;
+  const lblUndo = kit.label(scene, 'NO UNDO', [21, H + 1.5, -34], 2.6, { color: '#ff4a2e', stroke: '#ffffff' }); lblUndo.visible = false;
   const scaffold = new THREE.Group(); scene.add(scaffold); scaffold.visible = false;
   const woodM = kit.mat(0x8a6040);
-  for (const z of [-5, -9, -13]) for (const x of [19.6, 22.4]) kit.rod(scaffold, [x, 0, z], [x, 10, z], 0.12, 0, { material: woodM });
-  for (let y = 2.5; y <= 10; y += 2.5) for (const x of [19.6, 22.4]) kit.rod(scaffold, [x, y, -5], [x, y, -13], 0.1, 0, { material: woodM });
+  for (const z of [-16, -20, -24]) for (const x of [19.6, 22.4]) kit.rod(scaffold, [x, 0, z], [x, 10, z], 0.12, 0, { material: woodM });
+  for (let y = 2.5; y <= 10; y += 2.5) for (const x of [19.6, 22.4]) kit.rod(scaffold, [x, y, -16], [x, y, -24], 0.1, 0, { material: woodM });
 
   // ---------------- S11 rubble pile ----------------
   const RP = V(52, 0, 26);
@@ -229,11 +230,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     pitFace.forEach(m => (m.visible = m.userData.tag === 'mid' ? t < T0(9) + 0.4 : t < T0(6)));
     // fill cells
-    const Lt = L(t), Lr = Ltr(t), key = Lt.toFixed(3) + '|' + Lr.toFixed(3);
+    const Lt = L(t), Lr = Ltr(t), key = Lt.toFixed(3) + '|' + Lr.toFixed(3) + (t >= T0(7));
     if (key !== lastFillKey) {
       lastFillKey = key;
       cells.forEach((c, n) => {
-        const top = cellTop(c, t), h = clamp(top - c.y0 - (top < H - 0.01 && top > 0.01 ? c.jit : 0), 0, CY);
+        const top = cellTop(c, t), h = clamp(top - c.y0 - ((top < H - 0.01 || (t >= T0(7) && !c.trench)) && top > 0.01 ? c.jit : 0), 0, CY);
         dm.position.set(c.x, c.y0 + h / 2, c.z); dm.rotation.set(0, 0, 0); dm.scale.set(h > 0.01 ? CX : 0, Math.max(h, 1e-4), h > 0.01 ? CZ : 0); dm.updateMatrix(); fill.setMatrixAt(n, dm.matrix);
       });
       fill.instanceMatrix.needsUpdate = true;
@@ -286,26 +287,28 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S6 trench crews
     const trOn = t >= T0(6) && t < T0(8);
     trenchCrew.forEach((w, n) => { w.p.visible = trOn; w.p.position.set(w.x, Lr + Math.abs(Math.sin(t * 9 + n)) * 0.15, w.z); w.p.rotation.z = Math.sin(t * 10 + n) * 0.18; });
+    rimCrew.forEach((w, n) => { w.p.visible = t >= T0(7) && t < T0(8); w.p.position.set(w.x, H - 0.3 + Math.abs(Math.sin(t * 9 + n)) * 0.15, w.z); w.p.rotation.z = Math.sin(t * 11 + n) * 0.2; });
     const a3 = at(/^three/i, T0(6)) ?? T0(6) + 1.0;
     lbl3.position.set(30, H + 13, -30); vis(lbl3, t, a3, T0(7)); if (lbl3.visible) pop(lbl3, t, a3);
 
     // S7 chunk + scaffold
     scaffold.visible = t >= T0(7) && t < T0(8);
-    const ct = at(/^final/i, T0(7)) ?? T0(7) + 3.0, ck = prog(t, ct - 1.4, 1.4, ease.in);
+    const ct = at(/^cut/i, T0(7)) ?? T0(7) + 3.0, ck = prog(t, ct - 0.7, 1.3, ease.in);
     chunk.visible = t >= T0(7) && t < T0(8);
-    chunk.position.set(17.3 + ck * 3.2, H - 1.0 - ck * (H - 2.0), -7 + ck * 1.5); chunk.rotation.set(ck * 3, 0, -ck * 2.5);
+    chunk.position.set(17.3 + ck * 3.2, H - 1.0 - ck * (H - 2.0), -31 - ck * 2); chunk.rotation.set(ck * 3, 0, -ck * 2.5);
     chiseler.visible = t >= T0(7) && t < T0(8); chiseler.rotation.z = Math.sin(t * 14) * 0.15;
     vis(lblUndo, t, ct, T0(8)); if (lblUndo.visible) pop(lblUndo, t, ct);
 
     // S8-S10 carvers on the top surface + dust
     const carving = t >= T0(8) && t < T1(10);
     carvers.forEach((c, n) => { c.p.visible = carving && !(c.early && t >= T0(10)); c.p.position.set(c.x, Lt + Math.abs(Math.sin(t * 9 + n * 1.3)) * 0.15, c.z); c.p.rotation.z = Math.sin(t * 9 + n) * 0.18; });
-    dust.visible = (t >= T0(6) && t < T0(7)) || carving;
+    dust.visible = (t >= T0(6) && t < T0(8)) || carving;
     if (dust.visible) {
       dustP.forEach((d, n) => {
         const u = (t * 0.9 + d.ph) % 1;
         let x, y, z;
         if (t < T0(7)) { const w = trenchCrew[d.c % trenchCrew.length]; x = w.x + d.vx * u; y = Lr + 0.5 + u * 5; z = w.z + d.vz * u; }
+        else if (t < T0(8)) { const w = rimCrew[d.c % rimCrew.length]; x = w.x + d.vx * u; y = H + 0.3 + u * 3.5; z = w.z + d.vz * u; }
         else { const c = carvers[t < T0(10) ? 12 + (d.c % 8) : d.c]; x = c.x + d.vx * u * 1.5; y = Lt + 0.5 + u * 4; z = c.z + d.vz * u * 1.5; }
         dm.position.set(x, y, z); dm.rotation.set(u * 5, u * 3, 0); dm.scale.setScalar(1 - u * 0.7); dm.updateMatrix(); dust.setMatrixAt(n, dm.matrix);
       });
@@ -388,7 +391,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(4), from: { pos: [-12, 7, 54], look: [0, 7, 34] }, to: { pos: [-20, 13, 64], look: [0, 9, 34] }, ease: ease.linear, push: 0, drift: 0.35 })  // S4 burst
     .add({ t0: T0(5), from: { pos: [-46, 56, -4], look: [0, 30, -42] }, to: { pos: [-24, 48, 10], look: [4, 28, -42] }, ease: ease.linear, push: 0, drift: 0.25 })  // S5 plateau + outline
     .add({ t0: T0(6), from: { pos: [46, 60, 26], look: [0, 16, -45] }, to: { pos: [36, 50, 20], look: [12, 14, -42] }, push: 0, drift: 0.2 })             // S6 trenches
-    .add({ t0: T0(7), orbit: { center: [21, 10, -14], radius: 23, radius2: 20, height: 36, height2: 32, a0: -0.6, a1: 0.2, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 })       // S7 chunk
+    .add({ t0: T0(7), from: { pos: [8.5, H + 3.6, -1], look: [26, H - 3, -14] }, to: { pos: [10, H + 3.0, -22], look: [23, H - 4, -37] }, ease: ease.linear, push: 0, drift: 0 })       // S7 chunk
     .add(fshot(T0(8), t => { const k = ease.cruise(clamp((t - T0(8)) / (T1(9) - T0(8)))), y = L(t); return { pos: [lerp(21, 4, k), y + lerp(5.5, 3.6, k), lerp(-14, -19, k)], look: [lerp(11, 12, k), y + 0.5, lerp(-28, -30, k)] }; }))           // S8-S9 top-down
     .add({ t0: T0(10), orbit: { center: [0, 12, -42], radius: 60, radius2: 50, height: 28, height2: 22, a0: 0.75, a1: -0.4, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 })  // S10 layers
     .add({ t0: T0(11), from: { pos: [31, 3, 45], look: [50, 5, 25] }, to: { pos: [39, 6, 48], look: [54, 7, 26] }, push: 0.06, drift: 0.35 })               // S11 rubble
@@ -405,9 +408,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // sfx
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
-  [at(/^30/), T0(3) + 1.2, at(/^three/i, T0(6)), at(/^final/i, T0(7)), T0(9) + 0.5, at(/^200/), at(/^16/), at(/^bridges/i), at(/^elephants/i), tCut + 0.4, at(/^parthenon/i, T0(17)), T0(18) + 0.5, T0(19) + 0.8].filter(x => x != null).forEach(t => sfx.push({ t, type: 'pop' }));
+  [at(/^30/), T0(3) + 1.2, at(/^three/i, T0(6)), at(/^cut/i, T0(7)), T0(9) + 0.5, at(/^200/), at(/^16/), at(/^bridges/i), at(/^elephants/i), tCut + 0.4, at(/^parthenon/i, T0(17)), T0(18) + 0.5, T0(19) + 0.8].filter(x => x != null).forEach(t => sfx.push({ t, type: 'pop' }));
   for (let i = 0; i < 6; i++) sfx.push({ t: T0(1) + 0.6 + i * 0.6, type: 'thud' });
-  sfx.push({ t: T0(4), type: 'ding' }, { t: (at(/^final/i, T0(7)) ?? T0(7) + 3) + 0.1, type: 'thud' }, { t: tCut, type: 'thud' }, { t: T0(14), type: 'ding' });
+  sfx.push({ t: T0(4), type: 'ding' }, { t: (at(/^cut/i, T0(7)) ?? T0(7) + 3) + 0.5, type: 'thud' }, { t: tCut, type: 'thud' }, { t: T0(14), type: 'ding' });
 
   // labels draw on top of geometry
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });

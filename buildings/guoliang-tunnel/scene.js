@@ -2,7 +2,7 @@
 // 1 unit = 1 m. Cliff face faces +Z (front at z ~ 0), valley floor y = 0, plateau (village) y = TOP.
 // The tunnel runs just behind the face (z -7..-3), climbing from the east portal (x = 200) to the village end (x = -300).
 import { mergeGeometries } from '/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js';
-import { hash, GREEN, cbox, vcMat, forest, bushes, withFollow, withBandGuard, worker, truck, bus, goat, barrow } from './lib.js';
+import { hash, GREEN, cbox, vcMat, forest, bushes, tiled, mergeChunks, boxShell, bakeMerge, withFollow, withBandGuard, worker, truck, bus, goat, barrow } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, hemi, setGolden } = stage;
@@ -35,7 +35,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const layerAt = y => Math.max(0, layers.findIndex(([a, b]) => y >= a && y < b));
 
   // ---------------- the cliff (merged columns) + tunnel + windows ----------------
-  const nC = (X1 - X0) / CW, cliffGeo = [], winCols = new Map();
+  const nC = (X1 - X0) / CW, cliffBox = [], B = (x0, x1, y0, y1, z0, z1, col, top = null) => ({ x0, x1, y0, y1, z0, z1, col, top }), winCols = new Map();
   // windows: every ~30 m along the tunnel, 2-3 columns wide
   const windows = [];
   { const r = rng(31); let x = TX1 - 26; while (x > -250) { const w = r() < 0.5 ? 2 : 3; const xs = X0 + Math.round((x - X0) / CW) * CW; windows.push({ x0: xs - w * CW, x1: xs, cols: [] }); x -= 22 + r() * 16; } }
@@ -47,23 +47,26 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const yl = tun ? yL(xc) : 0, yh = yl + TH, trench = tun && TOP - yh < 4;
     layers.forEach(([l0, l1], L) => {
       const f = front(c, L), col = rockCol(c, L), top = L === layers.length - 1 ? TOPC : (hash(c, L) > 0.6 ? GREEN[c % 4].getHex() : col.clone().multiplyScalar(1.08).getHex());
-      if (!tun) { cliffGeo.push(cbox(x0, x1, l0, l1, ZB, f, col.getHex(), top)); return; }
-      if (l0 < yl) cliffGeo.push(cbox(x0, x1, l0, Math.min(l1, yl), ZB, f, col.getHex(), Math.min(l1, yl) === yl ? 0x8d8276 : top));
-      if (!trench && l1 > yh) cliffGeo.push(cbox(x0, x1, Math.max(l0, yh), l1, ZB, f, col.getHex(), top));
+      if (!tun) { cliffBox.push(B(x0, x1, l0, l1, ZB, f, col.getHex(), top)); return; }
+      if (l0 < yl) cliffBox.push(B(x0, x1, l0, Math.min(l1, yl), ZB, f, col.getHex(), Math.min(l1, yl) === yl ? 0x8d8276 : top));
+      if (!trench && l1 > yh) cliffBox.push(B(x0, x1, Math.max(l0, yh), l1, ZB, f, col.getHex(), top));
     });
     if (!tun) continue;
     const Lb = layerAt(yl + 2), fS = front(c, Lb), sc = rockCol(c, Lb).getHex();
-    { const hb = hash(c, 77); cliffGeo.push(cbox(x0, x1, yl, trench ? TOP : yh, ZB, TZ0 - hb * 0.35, ROCK[(c * 5 + Math.floor(hb * 3)) % 7].clone().multiplyScalar(0.55 + 0.3 * hb).getHex(), TOPC)); }   // back wall
+    { const hb = hash(c, 77); cliffBox.push(B(x0, x1, yl, trench ? TOP : yh, ZB, TZ0 - hb * 0.35, ROCK[(c * 5 + Math.floor(hb * 3)) % 7].clone().multiplyScalar(0.55 + 0.3 * hb).getHex(), TOPC)); }   // back wall
     const wk = winCols.get(Math.round(x0));
-    if (trench) cliffGeo.push(cbox(x0, x1, yl, yl + 1.2, TZ1, fS, sc, 0x9c8f80));            // parapet
+    if (trench) cliffBox.push(B(x0, x1, yl, yl + 1.2, TZ1, fS, sc, 0x9c8f80));            // parapet
     else if (wk != null) {
-      cliffGeo.push(cbox(x0, x1, yl, yl + 1.0, TZ1, fS, sc, 0x9c8f80));                         // sill
-      cliffGeo.push(cbox(x0, x1, yl + 4.3, yh, TZ1, fS, sc));                                    // lintel
+      cliffBox.push(B(x0, x1, yl, yl + 1.0, TZ1, fS, sc, 0x9c8f80));                         // sill
+      cliffBox.push(B(x0, x1, yl + 4.3, yh, TZ1, fS, sc));                                    // lintel
       plugGeo[wk].push(cbox(x0, x1, yl + 1.0, yl + 4.3, TZ1, fS, sc));
-    } else cliffGeo.push(cbox(x0, x1, yl, yh, TZ1, fS, sc));
+    } else cliffBox.push(B(x0, x1, yl, yh, TZ1, fS, sc));
   }
   const cliffMat = vcMat();
-  const cliff = new THREE.Mesh(mergeGeometries(cliffGeo), cliffMat); cliff.castShadow = cliff.receiveShadow = true; scene.add(cliff);
+  // only the exterior surface of the column boxes, split into x-chunks (hidden faces cost fill + vertex time)
+  const cliffShell = boxShell(cliffBox, { backZ: ZB, chunk: 140 });
+  cliffShell.forEach(g => { const m = new THREE.Mesh(g, cliffMat); m.castShadow = m.receiveShadow = true; scene.add(m); });
+  const cliffFaces = cliffShell.reduce((n, g) => n + g.userData.faces, 0);
   { const m = new THREE.Mesh(cbox(X0, X1, 0, TOP, ZB - 560, ZB + 0.5, 0xa9705a, TOPC), vcMat()); m.receiveShadow = true; scene.add(m); }   // massif behind
   windows.forEach((w, k) => { const m = new THREE.Mesh(mergeGeometries(plugGeo[k]), cliffMat); m.castShadow = m.receiveShadow = true; scene.add(m); w.plug = m; });
 
@@ -72,8 +75,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const slab = kit.box(scene, [tLen, 0.3, TZ1 - TZ0], 0x8f857a, [(TX0 + TX1) / 2, yL((TX0 + TX1) / 2) + 0.15, (TZ0 + TZ1) / 2], { center: true });
   slab.rotation.z = SLOPE;
   // loose stones on the tunnel floor (cleared when the road opens)
-  const stoneGeo = []; { const r = rng(44); for (let n = 0; n < 700; n++) { const x = TX0 + r() * (TX1 - TX0), z = TZ0 + 0.2 + r() * 3.6, sz = 0.15 + r() * 0.35; stoneGeo.push(cbox(x, x + sz * 1.4, yL(x) + 0.2, yL(x) + 0.3 + sz, z, z + sz, ROCK[n % 7].clone().multiplyScalar(0.7 + 0.4 * r()).getHex())); } }
-  const stones = new THREE.Mesh(mergeGeometries(stoneGeo), vcMat()); stones.receiveShadow = true; scene.add(stones);
+  const stoneGeo = []; { const r = rng(44); for (let n = 0; n < 700; n++) { const x = TX0 + r() * (TX1 - TX0), z = TZ0 + 0.2 + r() * 3.6, sz = 0.15 + r() * 0.35, c = 0.7 + 0.4 * r(); if (n % 5 === 1 || n % 5 === 3) continue; stoneGeo.push(cbox(x, x + sz * 1.4, yL(x) + 0.2, yL(x) + 0.3 + sz, z, z + sz, ROCK[n % 7].clone().multiplyScalar(c).getHex())); } }
+  const stones = new THREE.Group(); scene.add(stones); mergeChunks(stones, stoneGeo, vcMat(), 100, { cast: false, recv: true });
   // digging heading: solid rock filling the not-yet-dug part of the tunnel (front face at xHead)
   const headGeo = new THREE.BoxGeometry(1, TH + 0.6, TZ1 - TZ0 + 0.2); headGeo.translate(-0.5, 0, 0);
   const heading = new THREE.Mesh(headGeo, kit.mat(0x8a5a48)); heading.castShadow = heading.receiveShadow = true; scene.add(heading);
@@ -89,14 +92,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const rd = kit.box(scene, [272, 0.25, 4.4], 0x7d756c, [TX1 + 135, 15.15, -5], { center: true }); rd.rotation.z = Math.atan2(-30, 270); }
   kit.box(scene, [900, 0.2, 7], 0x7d756c, [TX1 + 270 + 450, 0, -5]);
   { const r = rng(55), hg = [];   // boulders + kerb stones on the hill
-    for (let n = 0; n < 420; n++) { const x = TX1 + 6 + r() * 262, z = -60 + r() * 73; if (Math.abs(z + 5) < 3.4) continue; const sz = 0.4 + r() * 1.4, y = hillY(x); hg.push(cbox(x, x + sz * 1.3, y - 0.3, y + sz, z, z + sz, ROCK[n % 7].clone().multiplyScalar(0.8 + 0.3 * r()).getHex(), 0x9aa36a)); }
+    for (let n = 0; n < 420; n++) { const x = TX1 + 6 + r() * 262, z = -60 + r() * 73; if (Math.abs(z + 5) < 3.4) continue; const sz = 0.4 + r() * 1.4, y = hillY(x), cm = 0.8 + 0.3 * r(); if (sz < 0.9 && n % 3 === 2) continue; hg.push(cbox(x, x + sz * 1.3, y - 0.3, y + sz, z, z + sz, ROCK[n % 7].clone().multiplyScalar(cm).getHex(), 0x9aa36a)); }
     for (let x = TX1 + 2; x < TX1 + 268; x += 3) for (const z of [-7.9, -2.6]) { const y = hillY(x + 0.6); hg.push(cbox(x, x + 1.2, y - 0.3, y + 0.45, z, z + 0.5, (x / 3) % 2 < 1 ? 0xe9e3d6 : 0xc9403a)); }
-    const m = new THREE.Mesh(mergeGeometries(hg), vcMat()); m.castShadow = m.receiveShadow = true; scene.add(m); }
+    mergeChunks(scene, hg, vcMat(), 90); }
 
   // ---------------- valley, background ranges, vegetation ----------------
   kit.plane(scene, [5000, 5000], 0x9cbf6e, [0, 0, 0]);
-  { const r = rng(4), FC = [0xb7c97a, 0x86b25e, 0xd3c27e, 0x7aa556, 0xc4b36e];
-    for (let n = 0; n < 70; n++) { const x = -600 + r() * 1400, z = 60 + r() * 520; if (x > 150 && x < 520 && z < 40) continue; kit.box(scene, [20 + r() * 40, 0.12, 14 + r() * 30], FC[n % 5], [x, 0, z]).castShadow = false; } }
+  { const r = rng(4), FC = [0xb7c97a, 0x86b25e, 0xd3c27e, 0x7aa556, 0xc4b36e], fg = new THREE.Group();
+    for (let n = 0; n < 70; n++) { const x = -600 + r() * 1400, z = 60 + r() * 520; if (x > 150 && x < 520 && z < 40) continue; kit.box(fg, [20 + r() * 40, 0.12, 14 + r() * 30], FC[n % 5], [x, 0, z]); }
+    bakeMerge(fg, scene, { cast: false }); }
   kit.box(scene, [3000, 0.1, 10], 0x6fb3d2, [0, 0.02, 230], { roughness: 0.4 }).castShadow = false;   // river
   // valley hamlet
   const roofGeo = (() => { const sh = new THREE.Shape(); sh.moveTo(-3, 0); sh.lineTo(3, 0); sh.lineTo(0, 1.9); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: 7.6, bevelEnabled: false }); g.translate(0, 0, -3.8); g.rotateY(Math.PI / 2); return g; })();
@@ -107,7 +111,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.box(g, [1.2, 2, 0.1], 0x5a4030, [0.8, 0, 2.5]);
     return g;
   };
-  { const r = rng(12); for (let n = 0; n < 26; n++) house(scene, 260 + r() * 220, 0, 120 + r() * 120, 1, Math.floor(r() * 4) * Math.PI / 2); }
+  { const r = rng(12), hg = new THREE.Group(); for (let n = 0; n < 26; n++) house(hg, 260 + r() * 220, 0, 120 + r() * 120, 1, Math.floor(r() * 4) * Math.PI / 2); bakeMerge(hg, scene); }
   // background ranges: across the valley and behind the plateau
   const rangeGeo = [];
   { const r = rng(77);
@@ -116,8 +120,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (let z = -850; z < 700; z += 40) { const h = 130 + r() * 150; rangeGeo.push(cbox(-1300, -900 + r() * 80, 0, h, z, z + 40, ROCK[Math.floor(r() * 7)].getHex(), TOPC)); rangeGeo.push(cbox(900 + r() * 80, 1300, 0, h, z, z + 40, ROCK[Math.floor(r() * 7)].getHex(), TOPC)); } }
   { const m = new THREE.Mesh(mergeGeometries(rangeGeo), vcMat()); m.receiveShadow = true; scene.add(m); }
   // talus + bushes on the cliff ledges
-  const talusGeo = []; { const r = rng(5); for (let n = 0; n < 420; n++) { const x = X0 + r() * (X1 - X0), s = 0.8 + r() * 2.6, z = r() * 10; talusGeo.push(cbox(x, x + s, 0, s * (1 - z / 14), z - s, z, ROCK[n % 7].clone().multiplyScalar(0.9).getHex())); } }
-  { const m = new THREE.Mesh(mergeGeometries(talusGeo), vcMat()); m.castShadow = m.receiveShadow = true; scene.add(m); }
+  const talusGeo = []; { const r = rng(5); for (let n = 0; n < 420; n++) { const x = X0 + r() * (X1 - X0), s = 0.8 + r() * 2.6, z = r() * 10; if (s < 1.6 && n % 3 === 2) continue; talusGeo.push(cbox(x, x + s, 0, s * (1 - z / 14), z - s, z, ROCK[n % 7].clone().multiplyScalar(0.9).getHex())); } }
+  mergeChunks(scene, talusGeo, vcMat(), 140);
   { const r = rng(21), bl = [];
     for (let n = 0; n < 1400 && bl.length < 520; n++) {
       const c = Math.floor(r() * nC), L = Math.floor(r() * (layers.length - 1)), x = X0 + c * CW + 1, y = layers[L][1];
@@ -126,14 +130,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       bl.push([x, y + 0.2, front(c, L) + 0.4, 0.6 + r() * 1.1]);
     }
     for (let n = 0; n < 120; n++) bl.push([TX1 + 10 + r() * 250, 0, -14 - r() * 60, 1 + r() * 1.5]);
-    bushes(scene, bl.map(([x, y, z, s]) => [x, x > TX1 ? hillY(x) + 0.3 : y, z, s])); }
+    tiled(bushes, scene, bl.map(([x, y, z, s]) => [x, x > TX1 ? hillY(x) + 0.3 : y, z, s]), 140); }
   { const r = rng(7), list = [];
     for (let n = 0; n < 900; n++) { const x = -700 + r() * 1500, z = 25 + r() * 640; if (Math.abs(z - 230) < 10) continue; if (x > 250 && x < 490 && z > 110 && z < 250) continue; list.push([x, 0, z, 2 + r() * 2]); }
     for (let n = 0; n < 420; n++) { const x = X0 + 4 + r() * (X1 - X0 - 8), z = -20 - r() * 300; if (x > -345 && x < -150 && z > -150 && r() < 0.85) continue; list.push([x, TOP, z, 2 + r() * 1.8]); }
-    forest(scene, list); }
+    tiled(forest, scene, list, 160); }
 
   // ---------------- village on the plateau ----------------
-  { const r = rng(3); for (let n = 0; n < 70; n++) { const x = -338 + r() * 180, z = -28 - r() * 120; house(scene, x, TOP, z, 0.9 + r() * 0.3, Math.floor(r() * 4) * Math.PI / 2, [0xc7b49a, 0xb9a487, 0xd2c1a5][n % 3]); } }
+  { const r = rng(3), hg = new THREE.Group(); for (let n = 0; n < 70; n++) { const x = -338 + r() * 180, z = -28 - r() * 120; house(hg, x, TOP, z, 0.9 + r() * 0.3, Math.floor(r() * 4) * Math.PI / 2, [0xc7b49a, 0xb9a487, 0xd2c1a5][n % 3]); } bakeMerge(hg, scene); }
   kit.box(scene, [180, 0.15, 6], 0xb8aa92, [-245, TOP, -16]);
   const villagers = kit.crowd(scene, 16, [-320, -60, -180, -22], TOP, 4);
 
@@ -146,7 +150,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const xe = xs + dirX * NST * RUN, ye = y0 - NST * RISE;
     stairGeo.push(cbox(Math.min(xe, xe + dirX * 3) - 0.5, Math.max(xe, xe + dirX * 3) + 0.5, ye - 1.5, ye, -1.6, 2.6, 0xb89e84, 0xd2bfa4));
   }
-  { const m = new THREE.Mesh(mergeGeometries(stairGeo), vcMat()); m.castShadow = m.receiveShadow = true; scene.add(m); }
+  const stairMerged = mergeGeometries(stairGeo);
+  { const m = new THREE.Mesh(stairMerged, vcMat()); m.castShadow = m.receiveShadow = true; scene.add(m); }
+  // S19: a pale grey "ghost" overlay of the old stairway fades in (the past), never used elsewhere
+  const stairGhostMat = new THREE.MeshBasicMaterial({ color: 0xd6d8dc, transparent: true, opacity: 0, depthWrite: false, fog: false });
+  const stairGhost = new THREE.Mesh(stairMerged, stairGhostMat); stairGhost.visible = false; stairGhost.renderOrder = 2; scene.add(stairGhost);
   // position along the stairway, u = horizontal metres walked from the top
   const stairAt = u => {
     const fl = clamp(Math.floor(u / (NST * RUN + 3)), 0, FL - 1), k = clamp(u - fl * (NST * RUN + 3), 0, NST * RUN);
@@ -225,6 +233,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     { g: kit.car(scene, [0, 0, 0], 0x6cc3a0), x0: 590, t0: T0(17), v: 30 },
   ];
   const rideCar = fleet[1];
+  // S19 finale: ride behind a bus, swerve out through a window onto the canyon view, rise to the west end
+  // (windows, open cut at the top with the bus, old stairway greyed out)
+  const wF = windows.filter(w => w.xc < -130 && w.xc > -215).sort((a, b) => (b.x1 - b.x0) - (a.x1 - a.x0) || Math.abs(a.xc + 165) - Math.abs(b.xc + 165))[0];
+  const wX = wF.xc, wY = yL(wX);
+  const fBus = bus(kit, scene, 0xf2c14e); fBus.visible = false;
+  // warm light patches on the tunnel back wall behind every window (S19 only): the window row reads as a line of light
+  const glowWinMat = new THREE.MeshBasicMaterial({ color: 0xffc46a, transparent: true, opacity: 0 });
+  const glowWins = windows.flatMap(w => {
+    const a = new THREE.Mesh(new THREE.PlaneGeometry(w.x1 - w.x0 - 0.4, 3.0), glowWinMat); a.position.set(w.xc, w.y + 2.65, TZ0 + 0.06);
+    const b = new THREE.Mesh(new THREE.PlaneGeometry(w.x1 - w.x0 + 1.5, TZ1 - TZ0 - 0.3).rotateX(-Math.PI / 2), glowWinMat); b.rotation.z = SLOPE; b.position.set(w.xc, yL(w.xc) + 0.34, (TZ0 + TZ1) / 2 + 0.1);
+    [a, b].forEach(m => { m.visible = false; scene.add(m); }); return [a, b]; });
+  const fBusX = u => lerp(wX + 16, -288, 1 - Math.pow(1 - clamp(u), 1.15));
   const vehX = (f, t) => f.x0 - f.v * (t - f.t0);
   const placeVeh = (g, x) => { g.position.set(x, roadY(x), -5); g.rotation.set(0, Math.PI, 0); g.rotateZ(Math.atan(roadY(x - 1) - roadY(x))); };
 
@@ -248,6 +268,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblRate = HUD('1 m  /  3 DAYS', 0.14, 1.0);
   const lbl30 = HUD('30+ WINDOWS', 0.13, 1.0);
   const lblOpen = HUD('MAY 1, 1977', 0.13, 1.0);
+  const lblOld = L('720 STEPS', 13, { color: '#e4e6ea' });
   const lbl12 = HUD('1.2 KM', 0.12, 1.1), lbl54 = HUD('5 m TALL · 4 m WIDE', 0.24, 0.7, { color: '#ffd36b' });
   const title = HUD('GUOLIANG TUNNEL', 0.12, 0.95), sub = HUD('Henan, China · 1977', 0.24, 0.6);
   const lblX = HUD('NO LEDGE', 0.82, 0.9, { color: '#ff6b4a' });
@@ -378,6 +399,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S17+ traffic
     fleet.forEach(f => { const x = vehX(f, t); f.g.visible = t >= T0(17) && x > TX0 + 6 && x < 700; if (f.g.visible) placeVeh(f.g, x); });
+    // S19 finale: bus + greyed stairway + old-steps label
+    { const on = si === 19, u = clamp((t - T0(19)) / D(19)); fBus.visible = on; if (on) placeVeh(fBus, fBusX(u));
+      glowWins.forEach(m => (m.visible = on)); glowWinMat.opacity = 0.9 * prog(t, T0(19) + 0.6, 1.0);
+      stairGhost.visible = on; stairGhostMat.opacity = 0.8 * prog(t, T0(19) + 2.2, 0.8);
+      lblOld.position.set(-376, 122, 1); show(lblOld, t, T0(19) + 2.7, T1(19)); }
     show(lblOpen, t, t1977, T0(18)); show(lbl12, t, t12, T0(19)); show(lbl54, t, t12 + 1.2, T0(19));
     show(title, t, T0(20) + 0.4, T0(21) - 0.2); show(sub, t, T0(20) + 0.9, T0(21) - 0.2);
     show(bubNext, t, T0(21) + 0.6, 1e9);
@@ -411,7 +437,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     })
     .follow(T0(17), (t, u) => { const x = Math.max(TX1 + 4, vx(fleet[0], t)); const a = lerp(0.35, 2.3, u), R = lerp(16, 12, u), cx = x + Math.cos(a) * R; return { pos: [cx, Math.max(roadY(cx), roadY(x)) + lerp(7, 3.5, u), -5 + Math.sin(a) * R], look: [x - 4, roadY(x - 4) + 1.5, -5] }; })
     .follow(T0(18), (t, u) => { const x = vx(rideCar, t) + 11; return { pos: [x, yL(x) + 3.4, -5], look: [x - 22, yL(x - 22) + 1.6, -5] }; })
-    .follow(T0(19), (t, u) => { const x = vx(fleet[2], t); return { pos: [x + lerp(20, -4, u), yL(x) + 6.5, 17], look: [x - 6, yL(x - 6) + 1.5, -4] }; })
+    .follow(T0(19), (() => {   // ride-along -> out through window wF -> rise and turn west to the cut + old stairway
+      const V = a => new THREE.Vector3(...a);
+      const PP = [V([wX + 28, yL(wX + 28) + 3.2, -5]), V([wX + 10, yL(wX + 10) + 3.1, -5]), V([wX + 1.2, wY + 2.7, -4.4]), V([wX, wY + 2.8, 0.8]),
+        V([wX - 10, wY + 24, 44]), V([wX - 45, 136, 110]), V([-248, 188, 126])];
+      const LL = [V([wX + 4, yL(wX + 4) + 2.0, -5]), V([wX - 8, yL(wX - 8) + 2.0, -5]), V([wX - 4, wY + 2.4, 5]), V([wX - 22, wY - 2, 26]),
+        V([wX - 85, wY - 8, 30]), V([-300, 80, 0]), V([-316, 76, -5])];
+      const KN = [0, 0.17, 0.26, 0.33, 0.5, 0.72, 1.0];
+      const cp = new THREE.CatmullRomCurve3(PP, false, 'centripetal'), cl = new THREE.CatmullRomCurve3(LL, false, 'centripetal');
+      const par = u => { let i = 0; while (i < KN.length - 2 && u > KN[i + 1]) i++; return (i + clamp((u - KN[i]) / (KN[i + 1] - KN[i]))) / (KN.length - 1); };
+      return (t, u) => { const q = par(u); return { pos: cp.getPoint(q).toArray(), look: cl.getPoint(q).toArray() }; };
+    })())
     .follow(T0(20), t => {
       const orb = a => { const R = lerp(10, 7.5, clamp((a - 0.9) / -1.5)); return [gusTop.x + Math.sin(a) * R, TOP + lerp(5.8, 4.4, clamp((a - 0.9) / -1.5)), gusTop.z + Math.cos(a) * R]; };
       const gl = [gusTop.x, TOP - 1.6, gusTop.z];
@@ -437,6 +473,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (p.x > TX1 - 0.5 && p.x < TX1 + 271 && p.z < 14.5 && p.z > -400 && p.y < hillY(p.x) + 0.6) return 'hill';
     if (p.x > X0 && p.x < X1 + 0.3 && p.z < 0.4 && p.y < TOP + 0.6) {
       if (p.x > TX0 && p.x < TX1 + 0.5 && p.z > TZ0 + 0.5 && p.z < TZ1 - 0.5 && p.y > yL(p.x) + 0.7 && p.y < yL(p.x) + TH - 0.6) return null;
+      if (windows.some(w => p.x > w.x0 + 0.4 && p.x < w.x1 - 0.4 && p.y > w.y + 1.4 && p.y < w.y + 3.9 && p.z > TZ0 + 0.5)) return null;   // flying out through a window
       return 'cliff';
     }
     return null;
@@ -444,6 +481,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const bad = [];
   for (let t = 0; t < timing.duration; t += 0.1) { updaters.forEach(f => f(t)); dir.apply(t); const s = solid(camera.position); if (s) bad.push(`${t.toFixed(1)}:${s}`); }
   if (bad.length) console.error('CAMERA IN SOLID', bad.join(' '));
-  console.error(`guoliang: ${windows.length} windows, ${layers.length} layers, ${cliffGeo.length} boxes`);
+  console.error(`guoliang: ${windows.length} windows, ${layers.length} layers, ${cliffBox.length} boxes -> ${cliffFaces} faces`);
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
 }

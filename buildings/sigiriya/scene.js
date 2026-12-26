@@ -36,11 +36,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     treeList.push({ x, z, s: 2.2 + rT() * 1.6 });
   }
   const JG = jungle(scene, treeList, rng);
+  const thLad0 = 1.8, LB0 = sp(thLad0, 0, 24).setY(0), ladN0 = nrm(thLad0, 0), ladT0 = tan(thLad0, 0);
+  const rV0 = rng(8), hutPos = [];
+  for (let n = 0; n < 12; n++) { const a = rV0() * Math.PI * 2, d = 26 + rV0() * 30; const p = LB0.clone().addScaledVector(ladN0, 12 + Math.abs(Math.sin(a)) * d).addScaledVector(ladT0, Math.cos(a) * d); hutPos.push({ p, r: rV0() * 3 }); }
   const preList = [];
-  for (let n = 0; n < 6000 && preList.length < 2300; n++) {
-    const x = (rT() - 0.5) * 2 * (PX + 4), z = PZ0 - 4 + rT() * (PZ1 - PZ0 + 8);
-    if (Math.hypot(x, z) < R(Math.atan2(z, x), 0) + 8) continue;
-    if (Math.hypot(x - sp(1.8, 0, 24).x, z - sp(1.8, 0, 24).z) < 48) continue;
+  for (let n = 0; n < 8000 && preList.length < 2600; n++) {
+    const x = (rT() - 0.5) * 2 * (PX + 4), z = 55 + rT() * (PZ1 - 51);
+    if (Math.hypot(x, z) < R(Math.atan2(z, x), 0) + 5) continue;
+    if (Math.hypot(x - LB0.x, z - LB0.z) < 30 || hutPos.some(h => Math.hypot(x - h.p.x, z - h.p.z) < 6)) continue;
     preList.push({ x, z, s: 2.0 + rT() * 1.5 });
   }
   const PJ = jungle(scene, preList, rng);
@@ -50,7 +53,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const ladDir = LT.clone().sub(LB).normalize(), ladN = nrm(thLad, 0), ladT = tan(thLad, 0);
   const camp = new THREE.Group(); scene.add(camp);
   const rV = rng(8), huts = [];
-  for (let n = 0; n < 12; n++) { const a = rV() * Math.PI * 2, d = 26 + rV() * 30; const p = LB.clone().addScaledVector(ladN, 12 + Math.abs(Math.sin(a)) * d).addScaledVector(ladT, Math.cos(a) * d); huts.push(hut(kit, camp, p.x, p.z, rV() * 3)); }
+  hutPos.forEach(h => huts.push(hut(kit, camp, h.p.x, h.p.z, h.r)));
   const queue = [];
   for (let n = 0; n < 26; n++) { const p = porter(kit, camp); queue.push({ p, k: n }); }
   const carts = [0, 1, 2].map(n => ({ g: oxcart(kit, camp), ph: n * 0.33 }));
@@ -245,7 +248,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const bu = buildU(t);
     grooves.forEach(g => (g.m.visible = t >= T0(4) && g.u < bu + 0.07));
     deck.forEach(d => { d.g.visible = t >= T0(4) && d.u < bu; if (d.g.visible) { const k = clamp((bu - d.u) * 30); d.g.scale.set(1, Math.max(0.02, k), 1); } });
-    builders.forEach((b, n) => { b.visible = t >= T0(4) && t < T0(7); const q = t < T0(6) ? gal(Math.max(0, bu - 0.01 - n * 0.012), 1.2) : gal(0.635 + n * 0.012 + (t - T0(6)) * 0.004, 1.1); b.position.set(q.x, q.y + Math.abs(Math.sin(t * 9 + n)) * 0.12, q.z); b.rotation.y = -gTh(bu) + Math.PI; });
+    builders.forEach((b, n) => { b.visible = t >= T0(4) && t < T0(7); const q = t < T0(6) ? gal(Math.max(0, bu - 0.01 - n * 0.012), 1.2) : gal(0.435 + n * 0.012 + (t - T0(6)) * 0.004, 1.1); b.position.set(q.x, q.y + Math.abs(Math.sin(t * 9 + n)) * 0.12, q.z); b.rotation.y = -gTh(bu) + Math.PI; });
     vis(lblGroove, t, T0(5) + 0.9, T0(6)); if (lblGroove.visible) { lblGroove.position.copy(gal(Math.max(0, bu - 0.06), 0.8)).add(V(0, -8, 0)); pop(lblGroove, t, T0(5) + 0.9); }
 
     // S8 wall
@@ -360,13 +363,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const A = v => v.toArray();
   const LP = (x, y, z) => A(LF.P(x, y, z));
   const galCam = t => { const u = (t - T0(4) - 0.4) / (T1(5) - T0(4) - 0.4), uc = Math.max(0, u - 0.1); const n = nrm(gTh(uc), gY(uc)); const ua = Math.min(1.2, u + 0.16), na = nrm(gTh(ua), gY(ua)); return { pos: A(gal(ua, 1.3).addScaledVector(na, 30).add(V(0, 13, 0))), look: A(gal(Math.max(0, u - 0.02), 1.3).addScaledVector(n, 7).add(V(0, -5, 0))) }; };
-  const pd75 = gal(0.64, 1.3).sub(gal(0.6, 1.3)).normalize(), g75 = gal(0.62, 1.3), n75 = nrm(gTh(0.62), gY(0.62)), t75 = tan(gTh(0.62), gY(0.62));
+  const uS6 = 0.42, pd75 = gal(uS6 + 0.02, 1.3).sub(gal(uS6 - 0.02, 1.3)).normalize(), g75 = gal(uS6, 1.3), n75 = nrm(gTh(uS6), gY(uS6)), t75 = tan(gTh(uS6), gY(uS6));
   const wallCam = (u, off, dy) => A(gal(u, 1.3).addScaledVector(nrm(gTh(u), gY(u)), off).add(V(0, dy, 0)));
   dir.add({ t0: 0, from: { pos: [300, 17, 380], look: [40, 55, 0] }, to: { pos: [158, 38, 196], look: [0, 92, 0] }, ease: ease.linear, push: 0, drift: 0.12 })                       // S0 hook
     .add({ t0: T0(1), from: { pos: A(LB.clone().addScaledVector(ladT, 20).addScaledVector(ladN, 26).add(V(0, 3, 0))), look: A(LB.clone().add(V(0, 8, 0))) }, to: { pos: A(LB.clone().addScaledVector(ladT, 15).addScaledVector(ladN, 34).add(V(0, 16, 0))), look: A(LB.clone().addScaledVector(ladDir, 70)) }, push: 0, drift: 0.3 })   // S1 ladder grows
     .add({ t0: T0(2), from: { pos: A(LB.clone().addScaledVector(ladT, -12).addScaledVector(ladN, 12).add(V(0, 2.5, 0))), look: A(LB.clone().addScaledVector(ladDir, 6)) }, to: { pos: A(LB.clone().addScaledVector(ladDir, 46).addScaledVector(ladT, -12).addScaledVector(ladN, 7)), look: A(LB.clone().addScaledVector(ladDir, 56)) }, ease: ease.inOut, push: 0, drift: 0.2 })  // S2-S3 climb
     .add(fshot(T0(4), galCam))                                                                                                     // S4-S5 gallery build
-    .add({ t0: T0(6), from: { pos: A(g75.clone().addScaledVector(n75, 2.3).addScaledVector(pd75, -7).add(V(0, 2.6, 0))), look: A(g75.clone().addScaledVector(n75, 2.6).addScaledVector(pd75, 4).add(V(0, 0.8, 0))) }, to: { pos: A(g75.clone().addScaledVector(n75, 10).add(V(0, -16, 0))), look: A(g75.clone().addScaledVector(n75, 8).addScaledVector(pd75, -14).add(V(0, -70, 0))) }, ease: ease.linear, push: 0, drift: 0.35 })   // S6 look down
+    .add({ t0: T0(6), from: { pos: A(g75.clone().addScaledVector(n75, 3.4).addScaledVector(pd75, -7).add(V(0, 2.6, 0))), look: A(g75.clone().addScaledVector(n75, 2.6).addScaledVector(pd75, 4).add(V(0, 0.8, 0))) }, to: { pos: A(g75.clone().addScaledVector(n75, 12).add(V(0, -8, 0))), look: A(g75.clone().addScaledVector(n75, 14).addScaledVector(pd75, -16).add(V(0, -70, 0))) }, ease: ease.linear, push: 0, drift: 0.6 })   // S6 look down
     .add({ t0: T0(7), from: { pos: wallCam(0.42, 17, 9), look: A(gal(0.2, 4.0).add(V(0, -1.0, 0))) }, to: { pos: wallCam(0.86, 17, 10), look: A(gal(0.62, 4.0).add(V(0, -1.0, 0))) }, ease: ease.linear, push: 0, drift: 0.12 })   // S7-S8 wall
     .add({ t0: T0(9), from: { pos: A(sp(thL + 0.32, 72, 42)), look: A(sp(thL, 108, 0)) }, to: { pos: A(sp(thL + 0.24, 128, 34)), look: A(sp(thL, 166, 0)) }, ease: ease.linear, push: 0, drift: 0.1 })   // S9 steeper
     .add({ t0: T0(10), from: { pos: LP(36, 7, 46), look: LP(0, 12, 12) }, to: { pos: LP(-24, 17, 48), look: LP(0, 14, 12) }, ease: ease.linear, push: 0, drift: 0.2 })        // S10 lion builds

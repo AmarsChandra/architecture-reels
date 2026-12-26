@@ -86,19 +86,19 @@ export const centroid = pts => { let x = 0, y = 0; pts.forEach(p => { x += p[0];
 // merge non-indexed geometries (each with an optional colour and matrix) into one vertex-coloured geometry
 export function mergeColored(list) {
   let n = 0; const parts = list.map(({ geo, color, matrix }) => { const g = geo.index ? geo.toNonIndexed() : geo; if (matrix) g.applyMatrix4(matrix); n += g.attributes.position.count; return { g, color }; });
-  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3); let o = 0; const c = new THREE.Color();
+  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), uv = new Float32Array(n * 2); let o = 0; const c = new THREE.Color();
   for (const { g, color } of parts) {
-    const p = g.attributes.position, nn = g.attributes.normal; c.set(color ?? 0xffffff);
-    for (let i = 0; i < p.count; i++, o++) { pos.set([p.getX(i), p.getY(i), p.getZ(i)], o * 3); nor.set([nn.getX(i), nn.getY(i), nn.getZ(i)], o * 3); col.set([c.r, c.g, c.b], o * 3); }
+    const p = g.attributes.position, nn = g.attributes.normal, uu = g.attributes.uv; c.set(color ?? 0xffffff);
+    for (let i = 0; i < p.count; i++, o++) { pos.set([p.getX(i), p.getY(i), p.getZ(i)], o * 3); nor.set([nn.getX(i), nn.getY(i), nn.getZ(i)], o * 3); col.set([c.r, c.g, c.b], o * 3); if (uu) uv.set([uu.getX(i), uu.getY(i)], o * 2); }
     g.dispose();
   }
   const out = new THREE.BufferGeometry();
-  out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); out.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); out.setAttribute('color', new THREE.BufferAttribute(col, 3)); out.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   out.computeBoundingSphere(); return out;
 }
 
 export function stdMat(color = 0xffffff, o = {}) {
-  return new THREE.MeshStandardMaterial({ color, roughness: o.roughness ?? 0.9, metalness: o.metalness ?? 0, flatShading: !!o.flat, transparent: !!o.transparent, opacity: o.opacity ?? 1, vertexColors: !!o.vertexColors, emissive: o.emissive ?? 0, emissiveIntensity: o.ei ?? 1 });
+  return new THREE.MeshStandardMaterial({ color, roughness: o.roughness ?? 0.9, metalness: o.metalness ?? 0, flatShading: !!o.flat, transparent: !!o.transparent, opacity: o.opacity ?? 1, vertexColors: !!o.vertexColors, map: o.map || null, emissive: o.emissive ?? 0, emissiveIntensity: o.ei ?? 1 });
 }
 
 // ---------- instanced boxes / prisms with per-instance colour ----------
@@ -120,8 +120,9 @@ export function terrainMesh(parent, x0, x1, z0, z1, step, colorAt) {
   const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0, nx, nz); g.rotateX(-Math.PI / 2); g.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
   const p = g.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), y = H(x, z); p.setY(i, y); colorAt(x, z, y, c); col.set([c.r, c.g, c.b], i * 3); }
+  const uvA = g.attributes.uv; for (let i = 0; i < p.count; i++) uvA.setXY(i, p.getX(i) / 7, p.getZ(i) / 7);
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
-  const m = new THREE.Mesh(g, stdMat(0xffffff, { vertexColors: true, flat: true })); m.receiveShadow = true; parent.add(m); return m;
+  const m = new THREE.Mesh(g, stdMat(0xffffff, { vertexColors: true, flat: true, map: groundTex() })); m.receiveShadow = true; parent.add(m); return m;
 }
 
 // ---------- screen-anchored label: keep it at NDC (sx, sy), height = frac of frame ----------
@@ -155,4 +156,26 @@ export function makeDirector(anim, camera, shake = () => 0) {
     }
   }
   return new Dir2(camera);
+}
+
+// ---------- speckle textures (give the motion metric something to bite on) ----------
+function speckle(size, base, specks, seed, draw) {
+  const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d');
+  let sd = seed; const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+  g.fillStyle = base; g.fillRect(0, 0, size, size); draw(g, r, size);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+}
+let _gt = null, _st = null;
+export function groundTex() {
+  return _gt || (_gt = speckle(256, '#c8c8c8', 0, 7, (g, r, S) => {
+    for (let i = 0; i < 2600; i++) { const v = Math.floor(150 + r() * 95); g.fillStyle = `rgb(${v},${v},${v})`; const x = r() * S, y = r() * S; g.fillRect(x, y, 2 + r() * 3, 4 + r() * 7); }
+    for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(110,110,110,0.25)'; g.beginPath(); g.arc(r() * S, r() * S, 6 + r() * 14, 0, 7); g.fill(); }
+  }));
+}
+export function stoneTex() {
+  return _st || (_st = speckle(256, '#d8d8d8', 0, 11, (g, r, S) => {
+    for (let i = 0; i < 60; i++) { const v = Math.floor(150 + r() * 70); g.fillStyle = `rgba(${v},${v},${v},0.55)`; g.beginPath(); g.ellipse(r() * S, r() * S, 8 + r() * 26, 5 + r() * 16, r() * 3, 0, 7); g.fill(); }
+    for (let i = 0; i < 3200; i++) { const v = Math.floor(125 + r() * 120); g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(r() * S, r() * S, 1 + r() * 2.5, 1 + r() * 2.5); }
+    for (let i = 0; i < 30; i++) { g.strokeStyle = 'rgba(70,70,70,0.45)'; g.lineWidth = 1; g.beginPath(); let x = r() * S, y = r() * S; g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (r() - 0.5) * 30; y += (r() - 0.5) * 30; g.lineTo(x, y); } g.stroke(); }
+  }));
 }

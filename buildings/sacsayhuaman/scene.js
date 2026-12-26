@@ -1,5 +1,5 @@
 // Sacsayhuamán — scene + shot list. One block per script sentence (T0(i) = start of sentence i).
-import { sm, WH, LEG, WALLS, LEAN, VALLEY_Y, zigZ, zigPts, H, tessellate, blockGeo, centroid, mergeColored, stdMat,
+import { groundTex, stoneTex, sm, WH, LEG, WALLS, LEAN, VALLEY_Y, zigZ, zigPts, H, tessellate, blockGeo, centroid, mergeColored, stdMat,
   instanced, unitBox, prismGeo, terrainMesh, hud, makeDirector } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
@@ -16,13 +16,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const t400 = at(/^400|four/i, T0(12), T0(12) + 1.2), t6 = at(/^6$|^six/i, T0(12) + 1.5, T0(12) + 3.0), t1950 = at(/1950|nineteen/i, T0(15), T0(15) + 0.3);
 
   // quake windows -> camera shake amplitude
-  const Q0 = [T0(0) + 3.9, T0(1) - 0.2], Q3 = [T0(3) + 0.15, T1(3) + 0.1], Q14 = [T0(14) + 2.0, T0(14) + 4.4], Q15 = [T0(15) + 1.6, T0(15) + 4.6];
+  const Q0 = [T0(0) + 3.9, T0(1) - 0.2], Q3 = [T0(2) + 0.05, T1(3) + 0.1], Q14 = [T0(14) + 2.0, T0(14) + 4.4], Q15 = [T0(15) + 1.6, T0(15) + 4.6];
   const bump = (t, [a, b]) => (t > a && t < b ? Math.sin(Math.PI * (t - a) / (b - a)) : 0);
   const quake = t => Math.max(0.5 * bump(t, Q0), bump(t, Q3), 0.7 * bump(t, Q14), bump(t, Q15));
   const dir = makeDirector(anim, camera, t => 0.22 * quake(t));
 
   const LIME = [0xb8b09f, 0xa9a190, 0xc3bba9, 0x9f998b, 0xb2a690, 0xcac2ae, 0x968f82];
-  const stoneMat = stdMat(0xffffff, { vertexColors: true, roughness: 0.95 });
+  const sTex = stoneTex(); sTex.repeat.set(0.45, 0.45);
+  const stoneMat = stdMat(0xffffff, { vertexColors: true, roughness: 0.95, map: sTex });
+  const sMats = new Map(), smat = (c, unique = false) => { if (unique) return stdMat(c, { map: sTex, roughness: 0.95 }); if (!sMats.has(c)) sMats.set(c, stdMat(c, { map: sTex, roughness: 0.95 })); return sMats.get(c); };
 
   // ---------------- terrain ----------------
   const cT = new THREE.Color(), cU = new THREE.Color();
@@ -30,6 +32,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const n = Math.sin(x * 0.19) * Math.sin(z * 0.23) * 0.5 + 0.5;
     if (z < -110 && y < VALLEY_Y + 25) c.set(0xc9b99c);                              // city ground
     else if (Math.abs(x) > 190 && y > 4) { c.set(0x8f8a7c); cU.set(0x8aa35e); c.lerp(cU, n * 0.5); }   // rocky shoulders
+    else if (z < -43 && z > -49 && Math.abs(x) < 230) { c.set(0x9a8a6c); }
     else if (z < -44) { c.set(0x93ad5e); cU.set(0xa58f68); c.lerp(cU, clamp((18 - y) / 90) * 0.7 + n * 0.15); }
     else { c.set(0x9cbf62); cU.set(0x86ad52); c.lerp(cU, n); if (z > 6 && z < 150 && Math.abs(Math.sin(x * 0.05) * 30 - (z - 60)) < 2.5) c.set(0xcbb48c); }
     c.multiplyScalar(0.94 + ((Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1 + 1) % 1 * 0.1);
@@ -52,7 +55,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (hero) {
         tes.blocks.forEach((b, n) => {
           const geo = blockGeo(b.pts, b.giant ? 1.9 : 1.4, b.giant ? 0.4 : 0.17), color = b.giant ? 0xb5ac98 : LIME[Math.floor(r() * LIME.length)];
-          const m = new THREE.Mesh(geo, kit.mat(color)); m.castShadow = m.receiveShadow = true; inner.add(m);
+          const m = new THREE.Mesh(geo, smat(color)); m.castShadow = m.receiveShadow = true; inner.add(m);
           const [cu, cv] = centroid(b.pts);
           const hb = { m, cu, cv, b, seg: g, phase: r() * 6.28, amp: 0.5 + r() * 0.5 };
           heroBlocks.push(hb); if (b.giant) giant = hb;
@@ -65,7 +68,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
   }
   // terrace platforms (solid prisms, sunk until they rise)
-  const platMat = kit.mat(0x96b25e);
+  const pTex = groundTex().clone(); pTex.repeat.set(1 / 7, 1 / 7); pTex.needsUpdate = true;
+  const platMat = stdMat(0x96b25e, { map: pTex });
   const plats = [0, 1, 2].map(k => {
     const s = new THREE.Shape(), xs = []; for (let x = -226; x <= 226 + 1e-6; x += 2) xs.push(x);
     const zf = x => (x >= -198 && x <= 198 ? zigZ(k, x) : zigZ(k, Math.sign(x) * 198)) - 1.1;
@@ -187,7 +191,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const x = -15 + c * 3 + (row % 2 ? -1.5 : 0) + 1.5; if (x < -15 || x > 15) continue;
     const w = (row % 2 && (c === 0 || c === 10)) ? 1.45 : 2.95;
     const xx = row % 2 && c === 0 ? -14.25 : row % 2 && c === 10 ? 14.25 : x;
-    const m = kit.box(scene, [w, 1.38, 1.4], LIME[(row * 3 + c) % LIME.length], [0, 0, 0], { center: true, unique: true }); m.visible = false;
+    const m = kit.box(scene, [w, 1.38, 1.4], 0, [0, 0, 0], { center: true, material: smat(LIME[(row * 3 + c) % LIME.length]) }); m.visible = false;
     naive.push({ m, x: xx, y: 0.7 + row * 1.4, row, n: naive.length, fall: rH(), dirS: rH() < 0.5 ? -1 : 1 });
   }
   // jigsaw demo wall (individual polygonal blocks)
@@ -195,7 +199,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const jigIn = new THREE.Group(); jigIn.rotation.x = -LEAN; jig.add(jigIn);
   const rJ = rng(808), jt = tessellate(24, 4.8, rJ, { cw: 1.7, rows: 3 });
   const jigB = jt.blocks.map((b, n) => {
-    const m = new THREE.Mesh(blockGeo(b.pts, 1.3), kit.mat(LIME[n % LIME.length], { unique: true })); m.castShadow = m.receiveShadow = true; jigIn.add(m);
+    const m = new THREE.Mesh(blockGeo(b.pts, 1.3), smat(LIME[n % LIME.length], true)); m.castShadow = m.receiveShadow = true; jigIn.add(m);
     const [cu, cv] = centroid(b.pts); return { m, b, cu, cv, n, ord: cu / 24 + cv / 4.8 * 0.6 };
   });
   // socket block = top row, near the middle
@@ -306,8 +310,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       // segment group itself is lowered by segK; compensate for the giant so it follows its own timing
       const off = hb === giant ? 6.6 * (1 - segK) - 6.6 * (1 - kk) : 0;
       const w = t > Q14[0] && t < Q14[1] ? bump(t, Q14) : 0;
-      hb.m.position.set(Math.sin(t * 31 + hb.phase) * 0.06 * w * hb.amp, off * Math.cos(LEAN) + Math.abs(Math.sin(t * 27 + hb.phase)) * 0.07 * w * hb.amp, off * Math.sin(LEAN));
-      hb.m.rotation.z = Math.sin(t * 23 + hb.phase) * 0.025 * w * hb.amp;
+      hb.m.position.set(Math.sin(t * 31 + hb.phase) * 0.035 * w * hb.amp, off * Math.cos(LEAN) + Math.abs(Math.sin(t * 27 + hb.phase)) * 0.04 * w * hb.amp, off * Math.sin(LEAN));
+      hb.m.rotation.z = Math.sin(t * 23 + hb.phase) * 0.012 * w * hb.amp;
       hb.m.visible = hb === giant ? t >= T0(8) : segK > 0.001;
     });
     if (t >= T0(8) && t < T0(9)) puff(t, [[T0(8) + 0.4, V3(gFront.x, 0, gFront.z)], [T0(8) + 0.9, gFront.clone().addScaledVector(gT, 3).setY(0)]]);
@@ -426,7 +430,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(19) + 1.2) {
       gOn = true; const k = prog(t, T0(19) + 1.2, 1.3, ease.out);
       gus.position.set(gTop.x + lerp(-10, 0, k), gTop.y + lerp(9, 0, k), gTop.z + lerp(7, 0, k));
-      gus.rotation.set(0, gSeg.rotation.y - 0.5 + Math.sin(t * 2.1) * 0.12 * (k > 0.98), 0); gus.userData.flap(t, k < 0.98);
+      gus.rotation.set(0, gSeg.rotation.y - 0.5 + Math.sin(t * 3.1) * 0.2 * (k > 0.98), 0); gus.userData.flap(t, k < 0.98 || (t > T0(20) && Math.sin(t * 6) > -0.3));
+      if (k > 0.98) gus.position.y += Math.abs(Math.sin(t * 5)) * 0.12;
       gus.scale.setScalar(1.15);
     } else gus.scale.setScalar(1.0);
     gus.visible = gOn;
@@ -471,20 +476,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(2), from: { pos: P(-24, 5, 69), look: P(-2, 2.4, DZ) }, to: { pos: P(-9, 3.2, 64), look: P(3, 2.0, DZ) }, push: 0, drift: 0.15 });
   // S4 jigsaw wall assembles
   dir.add({ t0: T0(4), orbit: { center: [0, 2.4, DZ], radius: 14, radius2: 10.5, height: 4.5, height2: 2.8, a0: 0.8, a1: -0.5, lookY: 0 }, push: 0, drift: 0 });
-  // S5-S6 misfit, pound, seat
-  dir.add({ t0: T0(5), from: { pos: P(-9, 5.2, DZ + 13), look: P(1.5, 2.6, DZ + 3) }, to: { pos: P(-1, 3.6, DZ + 12), look: P(3.5, 1.8, DZ + 4) }, push: 0, drift: 0.25 });
+  // S5-S6 misfit, pound, seat (orbit between the socket and the staging spot)
+  dir.add({ t0: T0(5), orbit: { center: [sockW.x + 2.5, 1.6, DZ + 4.5], radius: 11, radius2: 7.5, height: 5.5, height2: 2.6, a0: -0.95, a1: 0.95, lookY: 0.4 }, push: 0, drift: 0 });
   // S7 macro along the seam
-  dir.add({ t0: T0(7), path: (u) => { const k = ease.cruise(u), s = lerp(3.0, 1.6, k); return { pos: [seamW.x + s, seamW.y + 0.9 - u * 0.4, seamW.z + lerp(2.6, 1.7, k)], look: [seamW.x - 0.1, seamW.y + 0.1, seamW.z + 0.5] }; } });
-  // S8 the giant rises out of the ground (low, close)
-  dir.add({ t0: T0(8), path: (u) => { const k = ease.cruise(u);
-    const pos = gFront.clone().addScaledVector(gN, lerp(9, 13, k)).addScaledVector(gT, lerp(-8, -4, k)).setY(lerp(1.4, 3.0, k));
-    const look = gFront.clone().addScaledVector(gT, 1).setY(lerp(1.5, 3.6, k)); return { pos: pos.toArray(), look: look.toArray() }; } });
+  dir.add({ t0: T0(7), path: (u) => { const k = ease.cruise(u), s = lerp(5.0, 0.9, k); return { pos: [seamW.x + s, seamW.y + lerp(2.0, 0.4, k), seamW.z + lerp(3.8, 1.5, k)], look: [seamW.x - 0.1, seamW.y + 0.1, seamW.z + 0.5] }; } });
+  // S8 the giant rises out of the ground (low orbit, close)
+  dir.add({ t0: T0(8), path: (u) => { const k = ease.cruise(u), a = lerp(-1.0, 0.25, k), r = lerp(13, 9, k);
+    const c = gFront.clone().addScaledVector(gT, 0.5);
+    const pos = c.clone().addScaledVector(gN, Math.cos(a) * r).addScaledVector(gT, Math.sin(a) * r).setY(lerp(1.2, 2.6, k));
+    return { pos: pos.toArray(), look: [c.x, lerp(1.8, 3.6, k), c.z] }; } });
   // S9 cars stack beside it
   dir.add({ t0: T0(9), path: (u) => { const k = ease.cruise(u);
     const pos = gFront.clone().addScaledVector(gN, lerp(26, 21, k)).addScaledVector(gT, lerp(-9, 1, k)).setY(lerp(5, 7.5, k));
     const look = gFront.clone().addScaledVector(gT, lerp(7, 9, k)).addScaledVector(gN, 4).setY(lerp(3.5, 4.5, k)); return { pos: pos.toArray(), look: look.toArray() }; } });
-  // S10-S11 the zig-zag walls rise
-  dir.add({ t0: T0(10), orbit: { center: [0, 5, -12], radius: 50, radius2: 34, height: 15, height2: 9, a0: 0.9, a1: -0.6, lookY: 2 }, push: 0, drift: 0 });
+  // S10-S11 the zig-zag walls rise: sweep sideways along them, low
+  dir.add({ t0: T0(10), path: (u) => { const k = ease.cruise(u), x = lerp(46, -64, k); return { pos: [x, lerp(5, 13, k), lerp(16, 24, k)], look: [x - 22, lerp(4, 8, k), -12] }; } });
   // S12 race along the zig-zag
   dir.add({ t0: T0(12), path: (u) => { const x = lerp(-150, -58, ease.cruise(u)); return { pos: [x, 7 + u * 2, 22 - u * 3], look: [x + 42, 4, -9] }; } });
   // S13-S14 low skim along wall 0 to the leaning corner, then the quake
@@ -494,8 +500,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(15), from: { pos: P(CH.x - 36, VALLEY_Y + 4, CH.z + 52), look: P(CH.x - 8, VALLEY_Y + 9, CH.z + 4) }, to: { pos: P(CH.x - 20, VALLEY_Y + 3.2, CH.z + 30), look: P(CH.x - 9, VALLEY_Y + 6.5, CH.z + 5) }, push: 0, drift: 0.2 });
   // S16 carts roll past, the giant stays
   dir.add({ t0: T0(16), path: (u) => { const k = ease.cruise(u);
-    const pos = gFront.clone().addScaledVector(gT, lerp(-24, -6, k)).addScaledVector(gN, lerp(20, 15, k)).setY(lerp(3.2, 4.2, k));
-    const look = gFront.clone().addScaledVector(gT, lerp(-4, 3, k)).setY(3.2); return { pos: pos.toArray(), look: look.toArray() }; } });
+    const pos = gFront.clone().addScaledVector(gT, lerp(-30, -2, k)).addScaledVector(gN, lerp(19, 14, k)).setY(lerp(2.6, 4.0, k));
+    const look = gFront.clone().addScaledVector(gT, lerp(-8, 4, k)).addScaledVector(gN, 3).setY(2.8); return { pos: pos.toArray(), look: look.toArray() }; } });
   // S17 Gus vs the seam
   dir.add({ t0: T0(17), path: (u) => { const a = lerp(-0.75, 0.35, ease.cruise(u)), r = lerp(5.2, 3.6, u);
     const c = seamTop.clone(), dirv = gN.clone().multiplyScalar(Math.cos(a)).addScaledVector(gT, Math.sin(a));
@@ -503,13 +509,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18 tourists along the walls, sun going down
   dir.add({ t0: T0(18), path: (u) => { const k = ease.cruise(u), x = lerp(78, 30, k); return { pos: [x, 2.6 + u, zigZ(0, x) + 11 - u * 2], look: [x - 24, 3.2, zigZ(0, x - 24) - 2] }; } });
   // S19 golden-hour hero rise over the three walls
-  dir.add({ t0: T0(19), from: { pos: P(-34, 5, 24), look: P(-8, 7, -10) }, to: { pos: P(-78, 30, 64), look: P(2, 9, -16) }, push: 0, drift: 0.15 });
+  dir.add({ t0: T0(19), from: { pos: P(-34, 5, 24), look: P(-8, 7, -10) }, to: { pos: P(-78, 30, 64), look: P(2, 9, -16) }, ease: ease.linear, push: 0, drift: 0.3 });
   // S20 push in on Gus on top of the giant (Gus above the caption band)
   dir.add({ t0: T0(20), path: (u) => {
-    const k = ease.cruise(u), d = lerp(9.5, 6.0, k), side = lerp(3.2, 1.6, k), drop = lerp(2.4, 1.4, k);
+    const k = u, d = lerp(7.4, 3.8, k), side = lerp(-4.2, 1.4, k), drop = lerp(2.3, 0.9, k);
     const g = gTop.clone().setY(gTop.y + 0.9);
     const pos = g.clone().addScaledVector(gN, d).addScaledVector(gT, side).setY(g.y - drop);
-    const hd = Math.hypot(d, side), elev = Math.atan2(drop, hd), lookY = pos.y + hd * Math.tan(elev - 0.21);
+    const hd = Math.hypot(d, side), elev = Math.atan2(drop, hd), lookY = pos.y + hd * Math.tan(elev - 0.19);
     return { pos: pos.toArray(), look: [g.x, lookY, g.z] }; } });
 
   dir.punch([T0(2), T0(5), tHundred, tSixty, T0(10), t400, T0(13), t1950, T0(19) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));

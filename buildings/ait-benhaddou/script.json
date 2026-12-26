@@ -1,0 +1,93 @@
+{
+ "slug": "ait-benhaddou",
+ "title": "How Aït Benhaddou was designed",
+ "sentences": [
+  {
+   "text": "You need a fortress town on a desert hillside, and all you've got is mud, straw and palm trees.",
+   "visual": "fast low flight along a dry riverbed through palms toward a bare hill"
+  },
+  {
+   "text": "So you start simple: a few mud huts by the river.",
+   "visual": "three little mud huts pop up by the river"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "punch in, riders appear on the ridge"
+  },
+  {
+   "text": "Your valley sits on a caravan route between the Sahara and Marrakesh, and caravans attract raiders.",
+   "visual": "camel caravan walks the riverbank, raiders charge, warning"
+  },
+  {
+   "text": "So you pack every house tightly up the slope, ring it with a wall, and call it a ksar.",
+   "say": "So you pack every house tightly up the slope, ring it with a wall, and call it a k-sar.",
+   "visual": "houses pop up in a wave climbing the hill, wall ring rises"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "dive toward a building site at the foot of the hill"
+  },
+  {
+   "text": "You pour damp earth into a wooden box, pound it flat with poles, then lift the box and repeat, layer by layer.",
+   "visual": "workers ram earth inside timber formwork, formwork climbs, wall grows"
+  },
+  {
+   "text": "That's rammed earth, and upper floors switch to lighter mud bricks.",
+   "visual": "labels: rammed earth below, mud bricks stack on top"
+  },
+  {
+   "text": "Trouble is, the desert swings from scorching days to chilly nights.",
+   "visual": "cutaway house, sun arcs over, then night"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "punch on the thick wall"
+  },
+  {
+   "text": "Thick earth walls soak up heat all day, then give it back at night, so the rooms stay steady.",
+   "visual": "wall glows red by day, warmth flows inward at night"
+  },
+  {
+   "text": "And you keep windows tiny, to block the sun and anyone climbing in.",
+   "visual": "windows shrink, raider on ladder can't fit"
+  },
+  {
+   "text": "But earth hates rain, and every storm washes a bit of your walls away.",
+   "visual": "rain cloud, walls melt and streak"
+  },
+  {
+   "text": "So you keep slapping on fresh mud plaster, and your village is never actually finished.",
+   "visual": "workers re-plaster, label never finished"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly up an alley between the houses"
+  },
+  {
+   "text": "Your towers taper as they rise, wide at the bottom and slim at the top, so all that earth stays stable.",
+   "visual": "tower grows with tapering walls, wide and slim labels"
+  },
+  {
+   "text": "Gus the pigeon volunteers to help plaster, and gets plastered into the wall instead.",
+   "visual": "Gus lands by a wall, mud splats, only his head sticks out"
+  },
+  {
+   "text": "For the grand finale, you crown the hill with a fortified granary, the agadir, where the village locks up its grain.",
+   "say": "For the grand finale, you crown the hill with a fortified granary, the ah-gah-deer, where the village locks up its grain.",
+   "visual": "agadir rises on the summit, people carry sacks up"
+  },
+  {
+   "text": "The oldest buildings standing date from the seventeenth century, and it became a World Heritage Site in nineteen eighty seven.",
+   "visual": "orbit around the finished ksar, labels"
+  },
+  {
+   "text": "And that, my friend, is how you design Aït Benhaddou in Morocco.",
+   "say": "And that, my friend, is how you design Eye-t Ben-had-doo in Morocco.",
+   "visual": "golden hour hero shot, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "push in on Gus on the agadir parapet, Next? bubble"
+  }
+ ]
+}

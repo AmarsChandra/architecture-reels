@@ -1,0 +1,84 @@
+{
+ "slug": "fujian-tulou",
+ "title": "How the Fujian tulou were designed",
+ "sentences": [
+  {
+   "text": "Your job: fit a whole Hakka clan into one building in the Fujian mountains, and make it a fortress.",
+   "say": "Your job: fit a whole Hah-kah clan into one building in the Foo-jyen mountains, and make it a fortress.",
+   "visual": "fast low flight up a terraced mountain valley, farmers on rice terraces, scattered houses"
+  },
+  {
+   "text": "So you start simple: little houses spread across the valley.",
+   "visual": "little houses pop up across the valley, people walking"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "punch in on houses, raiders' torches on the ridge"
+  },
+  {
+   "text": "Little houses have doors and windows everywhere: that's a lot of ways in.",
+   "visual": "red arrows stab into every door and window"
+  },
+  {
+   "text": "So you pull everyone into one giant ring, big enough for up to eight hundred people.",
+   "visual": "houses slide together into a ring footprint, crowd fills it, label 800"
+  },
+  {
+   "text": "Trouble is, your main building material is the dirt under your feet.",
+   "visual": "close on soil, workers with baskets"
+  },
+  {
+   "text": "Easy fix: mix soil, sand and lime, sometimes with sticky rice and brown sugar, to help it bind.",
+   "visual": "mixing pit, ingredients drop in, labels"
+  },
+  {
+   "text": "Then you clamp wooden boards in place and pound the earth in, layer by layer, with bamboo strips between.",
+   "visual": "close: formwork, rammers pounding, wall rises course by course"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "camera swings around rising wall"
+  },
+  {
+   "text": "The wall is up to two metres thick at the bottom, and slims down as it rises.",
+   "visual": "cutaway section, tapered profile, label 2 m"
+  },
+  {
+   "text": "But every opening is a weak spot, so the lower floors get no windows, and there's just one iron-faced gate.",
+   "visual": "windows only near top, iron gate slams"
+  },
+  {
+   "text": "Inside, you stack three to five storeys of wooden galleries, all facing a courtyard with a well.",
+   "visual": "fly through gate into courtyard, galleries rise, well"
+  },
+  {
+   "text": "Kitchens down low, grain above, bedrooms on top, so the clan can outlast a siege.",
+   "visual": "floors light up level by level"
+  },
+  {
+   "text": "Now the fun part: why a circle?",
+   "visual": "square ring morphs into circle"
+  },
+  {
+   "text": "A ring has no blind corners for attackers to hide in, and every family gets the same room.",
+   "visual": "corners flash red on square, circle with equal room slices"
+  },
+  {
+   "text": "Gus the pigeon tries to find his room, but every door looks identical, so he just keeps flying laps.",
+   "visual": "Gus flies laps around gallery, bubble"
+  },
+  {
+   "text": "For the grand finale: these rings have stood for centuries, and in nineteen eighteen one rode out a strong earthquake with just a crack.",
+   "visual": "ground shakes, crack appears, ring stands"
+  },
+  {
+   "text": "And that, my friend, is how you design the Fujian tulou in China.",
+   "say": "And that, my friend, is how you design the Foo-jyen too-low in China.",
+   "visual": "golden-hour hero shot over cluster of round and square tulou, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the roof edge, camera moves toward him, Next? bubble"
+  }
+ ]
+}
