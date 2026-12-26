@@ -1,0 +1,90 @@
+{
+ "building": "Wieliczka Salt Mine",
+ "city": "Wieliczka, near Kraków, Poland",
+ "architect": "Generations of royal salt miners",
+ "year": 1290,
+ "facts": [
+  {
+   "claim": "Rock salt at Wieliczka and Bochnia has been mined since the 13th century; royal enterprise, oldest of its type in Europe",
+   "value": "13th century",
+   "source": "https://whc.unesco.org/en/list/32"
+  },
+  {
+   "claim": "Mining from the 13th century until commercial extraction ended in 1996 spans roughly 700 years (spoken as 'seven hundred years')",
+   "value": 700,
+   "source": "derived: 13th-century start (UNESCO) to 1996 end of commercial mining (Wikipedia)",
+   "derived": true
+  },
+  {
+   "claim": "Commercial salt mining was discontinued in 1996, due to falling salt prices and flooding",
+   "value": 1996,
+   "source": "https://en.wikipedia.org/wiki/Wieliczka_Salt_Mine"
+  },
+  {
+   "claim": "The mine reaches a depth of 327 m",
+   "value": 327,
+   "unit": "m",
+   "source": "https://www.wieliczka-saltmine.com/about-the-mine"
+  },
+  {
+   "claim": "The mine has 9 levels",
+   "value": 9,
+   "source": "https://www.wieliczka-saltmine.com/about-the-mine"
+  },
+  {
+   "claim": "Galleries/passages total about 245 km (official mine figure; other sources give ~287 km)",
+   "value": 245,
+   "unit": "km",
+   "source": "https://www.wieliczka-saltmine.com/about-the-mine"
+  },
+  {
+   "claim": "Rock salt deforms slowly under load (convergence); convergence can cause large deformation and even water inrush, so it is monitored",
+   "source": "https://doaj.org/article/b7fe1bb1228848d1a8b5cf7bf617193f"
+  },
+  {
+   "claim": "Historic workings on levels IV-V were left with pillars 4 to 10 m wide between chambers; ceilings deform and pillar side walls are damaged",
+   "value": 10,
+   "unit": "m",
+   "source": "https://czasopisma.pan.pl//Content/92730/PDF/10267-Volume57_Issue1-07_paper.pdf"
+  },
+  {
+   "claim": "Wooden casing took the form of cribs of differing sizes, organ-type structures and large gratings; box cribs are square-stacked timber built to stop cave-ins",
+   "source": "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-a18cec1c-b8ac-4167-8944-cb5524112d3a/c/szpak_mining_science_22_2_2015.pdf"
+  },
+  {
+   "claim": "Box cribs (stacked square timber) are characteristic historic mine supports; Wieliczka's Boczaniec Chamber holds enormous box cribs",
+   "source": "https://businessinsider.nl/photos-poland-ancient-wieliczka-salt-mine-and-its-incredible-stories-2020-5"
+  },
+  {
+   "claim": "Water is the main hazard: the 1992 Mina transverse inflow on level IV (~170 m) threatened the mine; it was contained by rebuilding the safety pillar with injection sealing",
+   "value": 1992,
+   "source": "https://repo.agh.edu.pl/items/f513da95-2d37-461b-950c-b6888df46e61/full"
+  },
+  {
+   "claim": "Safety pillars (untouched salt/rock) protect the mine from water hazards; reconstruction of safety pillars at Gussmann and Kosocice workings",
+   "source": "https://journals.pan.pl//Content/105557/PDF/10267-Volume62_Issue1-14_paper.pdf"
+  },
+  {
+   "claim": "The Hungarian-style horse mill could lift loads of over 2 tonnes from more than 300 m; horses turned a vertical shaft with a winding reel",
+   "value": 2,
+   "unit": "t",
+   "source": "https://artsandculture.google.com/asset/the-hungarian-style-horse-mill/0AGpYFLO1vCoXQ"
+  },
+  {
+   "claim": "Horses lived and worked underground from the 16th century until 2002, powering treadmills/hoists",
+   "source": "https://www.pressreader.com/uk/how-it-works/20221006/282419878131538"
+  },
+  {
+   "claim": "St. Kinga's Chapel, carved in salt about 101 m underground, is about 54 m long, 18 m wide, 12 m high",
+   "value": 54,
+   "unit": "m",
+   "source": "https://www.historyhit.com/locations/wieliczka-salt-mine/"
+  },
+  {
+   "claim": "Eiffel Tower height 330 m including antennas; 327 m mine depth is almost the Eiffel Tower's height (comparison, no number spoken)",
+   "value": 330,
+   "source": "https://www.toureiffel.paris/en/news/history-and-culture/300-330-meters-story-towers-height",
+   "derived": true
+  }
+ ]
+}

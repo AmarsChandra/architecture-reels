@@ -1,0 +1,88 @@
+{
+ "slug": "wieliczka-salt-mine",
+ "title": "How the Wieliczka Salt Mine was designed",
+ "sentences": [
+  {
+   "text": "You need to pull rock salt out of the ground near Kraków, and keep doing it for seven hundred years.",
+   "say": "You need to pull rock salt out of the ground near Krah-koof, and keep doing it for seven hundred years.",
+   "visual": "x-ray cutaway of the hill under the old town, miners with picks hacking glittering salt, carts rolling"
+  },
+  {
+   "text": "So you start simple: dig one shaft, then hollow out one giant room in the salt.",
+   "visual": "shaft drills down, a huge chamber carves out"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the chamber, ceiling creaks, warning"
+  },
+  {
+   "text": "Salt isn't rigid, so under all that weight it slowly creeps, and the ceiling starts to sag.",
+   "visual": "ceiling bulges down, walls squeeze in, miners back away"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "chamber resets"
+  },
+  {
+   "text": "You never dig everything out, you leave thick salt pillars standing between the rooms, some up to ten metres wide.",
+   "visual": "row of rooms carves out leaving pillars, label 10 m"
+  },
+  {
+   "text": "Trouble is, the walls still crack and shed chunks of rock.",
+   "visual": "crack, chunks fall from wall"
+  },
+  {
+   "text": "So you stack logs into giant crisscross towers, like a log cabin with no walls, jammed tight against the ceiling.",
+   "visual": "timber cribs stack up log by log until they touch the roof"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "blue water drop above the mine"
+  },
+  {
+   "text": "Salt dissolves in water, so one leak can eat a hole straight through the whole mine.",
+   "visual": "water trickles in, salt melts away, hole grows"
+  },
+  {
+   "text": "So you plug every crack, and leave a thick shield of untouched salt between your tunnels and the groundwater.",
+   "visual": "plug pops in, shield wall rises, water held back"
+  },
+  {
+   "text": "But how do you lift tonnes of salt up from the deep?",
+   "visual": "pile of salt blocks at the bottom of a shaft"
+  },
+  {
+   "text": "Horses, walking in circles underground, turning a giant drum that winds up a rope with over two tonnes on the end.",
+   "visual": "horse mill: horses circling, drum turns, rope lifts salt block up the shaft"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "camera rides up the shaft"
+  },
+  {
+   "text": "Gus the pigeon grabs the rope for a free ride, and gets wound around the drum like a yo-yo.",
+   "visual": "Gus on rope, spins around the drum, bubble"
+  },
+  {
+   "text": "Level after level, you dig nine floors down, three hundred and twenty seven metres, almost the height of the Eiffel Tower.",
+   "visual": "cutaway: levels pop in one under another, depth ruler, ghost tower beside"
+  },
+  {
+   "text": "One giant chamber even became a chapel, carved from salt and about fifty four metres long.",
+   "visual": "big hall with chandeliers glows on a level, label 54 m"
+  },
+  {
+   "text": "For the grand finale, all the passages together stretch about two hundred and forty five kilometres.",
+   "visual": "glowing route traces through the whole x-ray maze, counter to 245 km"
+  },
+  {
+   "text": "And that, my friend, is how you design the Wieliczka Salt Mine in Poland.",
+   "say": "And that, my friend, is how you design the Vyeh-leech-kah Salt Mine in Poland.",
+   "visual": "golden hour hero cutaway of the whole mine under the town, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the headframe, camera moving"
+  }
+ ]
+}

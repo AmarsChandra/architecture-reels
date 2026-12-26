@@ -1,6 +1,6 @@
 # All videos
 
-290 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+291 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -94,6 +94,7 @@
 | [Forth Bridge](videos/forth-bridge.mp4) | South Queensferry / North Queensferry, Firth of Forth, Scotland | 1890 | 80 s | [source](buildings/forth-bridge/) |
 | [Fuji Television Headquarters (Fuji Broadcasting Center)](videos/fuji-tv-building.mp4) | Odaiba, Tokyo, Japan | 1996 | 69 s | [source](buildings/fuji-tv-building/) |
 | [Galaxy SOHO](videos/galaxy-soho.mp4) | Beijing | 2012 | 79 s | [source](buildings/galaxy-soho/) |
+| [Ganter Bridge](videos/ganter-bridge.mp4) | Ried-Brig | 1980 | 79 s | [source](buildings/ganter-bridge/) |
 | [Gardens by the Bay Supertrees](videos/gardens-by-the-bay-supertrees.mp4) | Singapore | 2012 | 68 s | [source](buildings/gardens-by-the-bay-supertrees/) |
 | [Gate of the Orient (Gate to the East)](videos/gate-of-the-orient.mp4) | Suzhou, China | 2016 | 66 s | [source](buildings/gate-of-the-orient/) |
 | [Gateshead Millennium Bridge](videos/gateshead-millennium-bridge.mp4) | Newcastle-Gateshead | 2001 | 80 s | [source](buildings/gateshead-millennium-bridge/) |

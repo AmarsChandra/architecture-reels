@@ -274,7 +274,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl65 = L('65 m UP', [GX - 30, 40, 14], 4.5);
   const lbl200 = L('200 m BACK', [GX, 106, -205], 6);
   const lblNo = L('NO CLIFF?', [GX + 10, 101, -212], 6);
-  const lblDome = L('CONCRETE DOMES', [GX + 30, 112, -232], 7);
+  const lblDome = L('CONCRETE DOMES', [GX + 10, 112, -232], 5.5);
   const lblWall = L('BACK WALL', [GX, 74, -262], 4);
   const lblDate = liveLabel(scene, [0, 0, 0], 2.8, { maxChars: 8 }); lblDate.userData.anchor = V3(GX, 77, -258); lblDate.visible = false; guarded.push(lblDate);
   const lblDay = L('+1 DAY', [GX, 70.5, -258], 2.2, { color: '#ffd34a' });
@@ -500,7 +500,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S16–S17 the new site from behind: no cliff, then domes + hill
   dir.add({ t0: T0(16), orbit: { center: [GX + 25, 65, -225], radius: 74, radius2: 64, height: 30, height2: 30, a0: Math.PI - 1.1, a1: Math.PI - 0.35, lookY: 12 }, push: 0, drift: 0.1 });
   // S17: high behind-side view, well outside the rubble, facade + sky in frame
-  shot(T0(17), [GX + 92, 100, -292], [GX + 18, 80, -230], [GX + 62, 114, -306], [GX + 8, 84, -228], { ease: ease.linear, push: 0.06, drift: 0.12, raw: true });
+  dir.add({ t0: T0(17), orbit: { center: [GX + 10, 65, -230], radius: 92, radius2: 84, height: 58, height2: 52, a0: Math.PI - 1.15, a1: Math.PI + 0.45, lookY: 18 }, ease: ease.linear, push: 0, drift: 0 });
   // S18–S19 sunrise beam: from the lake into the halls
   dir.follow(T0(18), (t, u) => { const k = 0.5 * u + 0.5 * ease.inOut(u), a = lerp(1.0, 0.3, k), r = lerp(58, 24, k); const L = V3(GX, lerp(72, 68, k), lerp(-208, -250, k)); return { pos: [L.x + Math.sin(a) * r, lerp(84, 73, k), L.z + Math.cos(a) * r], look: L.toArray() }; });
   // S20 golden reveal

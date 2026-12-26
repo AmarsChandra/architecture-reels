@@ -228,7 +228,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     let col = rockCols[Math.floor(rS() * rockCols.length)];
     if (isMud(cu, iy)) col = rS() < 0.5 ? 0x6e5338 : 0x5f4730;
     const cc = new THREE.Color(col).multiplyScalar(L === 2 ? 0.86 : 1 - rS() * 0.06);
-    if (L === 1 && iy < 0 && cy > -dTr(cu)) cc.multiplyScalar(0.62);
+    if (L === 1 && iy < 0 && cy > -dTr(cu)) cc.setHex(rS() < 0.5 ? 0x5e4d3c : 0x52432f);
     secCells.push({ L, iu, iy, cu, x: cu, y: cy, z: -0.5 - L + (L === 0 ? rS() * 0.28 : 0), col: cc.getHex() });
   }
   const secMesh = cellMesh(SG, secCells);
@@ -451,7 +451,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(2), path: t => { const u = prog(t, T0(2), T1(3) - T0(2) + 0.1, ease.linear), a = lerp(-0.2, 2.0, u), r = lerp(19, 9, u), x = cutP.x + Math.sin(a) * r, z = cutP.z + Math.cos(a) * r;
       return { pos: [x, Math.max(H(x, z), cutP.y) + lerp(9, 4, u), z], look: [cutP.x, cutP.y + 1.2, cutP.z] }; } })
     .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 270, radius2: 210, height: 120, height2: 90, a0: 1.25, a1: -0.15, lookY: 15 }, push: 0 })
-    .add({ t0: T0(5), from: { pos: [62, 28, 425], look: [0, 8, 220] }, to: { pos: [16, 55, 275], look: [0, 4, 40] }, ease: ease.linear, push: 0, drift: 0.35 })
+    .add({ t0: T0(5), from: { pos: [62, 28, 425], look: [0, 8, 220] }, to: { pos: [8, 64, 225], look: [0, 4, 20] }, ease: ease.linear, push: 0, drift: 0.45 })
     .add({ t0: T0(6), path: t => { const u = prog(t, T0(6), T1(7) - T0(6) + 0.1, ease.linear), x = lerp(12, 9, u), z = lerp(70, -150, u), zl = z - 45;
       const y = Math.max(H(x, z), H(x - 4, z), H(x, z - 5), H(x, z + 5)) + 6; return { pos: [x, y, z], look: [0, H(0, zl) + 2, zl] }; } })
     .add({ t0: T0(8), from: { pos: sec(-34, 2.8, 8), look: sec(-26, 1.6, -1) }, to: { pos: sec(-13, 1.9, 4.6), look: sec(-14.5, 1.5, -1) }, ease: ease.linear, push: 0.03, drift: 0.3 })
@@ -464,7 +464,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(17), path: t => { const u = clamp(uT(t), -40, 40); return { pos: sec(u - 9, 1.5, 17 - 2 * Math.sin((t - T0(17)) * 0.8)), look: sec(u + 1, -2.5, -1) }; } })
     .add({ t0: T0(18), from: { pos: sec(10, 0.5, 13), look: sec(22, -4, -1) }, to: { pos: sec(39, -4, 7), look: sec(43, -6, -1) }, ease: ease.linear, push: 0.03, drift: 0.3 })
     .add({ t0: T0(19), from: { pos: above(36, 382, 15), look: [0, 10, 336] }, to: { pos: [130, 95, 480], look: [0, 45, 60] }, ease: ease.inOut, push: 0, drift: 0.2 })
-    .add({ t0: T0(20), orbit: { center: [0, poles[10].top.y, 0], radius: 15, radius2: 8, height: 3, height2: 1.2, a0: -1.3, a1: 1.3, lookY: -0.8 }, push: 0 });
+    .add({ t0: T0(20), orbit: { center: [0, poles[10].top.y, 0], radius: 12, radius2: 9.5, height: 1.4, height2: 0.8, a0: -2.0, a1: 2.6, lookY: -2.2 }, ease: ease.linear, push: 0 });
   // custom path shots
   dir.shots.forEach(s => { if (s.path) { const q = s.path(s.t0); s.from = s.to = { pos: q.pos, look: q.look }; } });
   const apply0 = dir.apply.bind(dir);
