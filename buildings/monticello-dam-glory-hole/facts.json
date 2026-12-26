@@ -1,0 +1,81 @@
+{
+ "building": "Monticello Dam Glory Hole Spillway",
+ "city": "Lake Berryessa, Napa County, California",
+ "architect": "U.S. Bureau of Reclamation (Solano Project)",
+ "year": 1957,
+ "facts": [
+  {
+   "claim": "Monticello Dam is a concrete arch dam on Putah Creek at Devil's Gate in Napa County, forming Lake Berryessa; structural height 304 ft, crest length 1,023 ft, crest width 12 ft; completed 1957",
+   "value": 304,
+   "source": "https://www.usbr.gov/projects/index.php?id=186"
+  },
+  {
+   "claim": "Because the dam sits in a narrow canyon (Devil's Gate), a traditional channel-type spillway could not be used; the drop-inlet (morning glory) spillway was chosen due to limited space and adequate rock foundation",
+   "source": "https://www.usbr.gov/projects/index.php?id=186"
+  },
+  {
+   "claim": "'We are in a canyon. There is no place to put a spillway, like at Oroville.' (Solano Irrigation District engineer)",
+   "source": "https://www.abc10.com/article/news/the-glory-hole-and-the-town-below-lake-berryessa/103-3ebd9e27-7001-47d3-a431-987493f7d4b0"
+  },
+  {
+   "claim": "The glory hole is a classic, uncontrolled morning-glory spillway (no gates) located near the dam in the lake",
+   "source": "https://en.wikipedia.org/wiki/Monticello_Dam"
+  },
+  {
+   "claim": "The funnel is 72 ft (22 m) in diameter at lake level and narrows to about 28 ft (8.5 m)",
+   "value": 72,
+   "source": "https://en.wikipedia.org/wiki/Monticello_Dam"
+  },
+  {
+   "claim": "Water drops about 200 ft straight down a narrowing shaft, 28 ft in diameter at the bottom, then turns 90 degrees and flows into Putah Creek",
+   "value": 200,
+   "source": "https://www.usbr.gov/newsroom/news-release/5098"
+  },
+  {
+   "claim": "Spilling begins when Lake Berryessa rises above 440 ft elevation",
+   "value": 440,
+   "source": "https://www.usbr.gov/newsroom/news-release/5098"
+  },
+  {
+   "claim": "Dam crest elevation 456.0 ft",
+   "value": 456,
+   "source": "https://www.usbr.gov/projects/index.php?id=186"
+  },
+  {
+   "claim": "Derived: spillway lip (440 ft) sits about 16 ft below the dam crest (456 ft)",
+   "value": 16,
+   "source": "derived from USBR crest elevation 456 ft and spill level 440 ft",
+   "derived": true
+  },
+  {
+   "claim": "After spiraling down the shaft, the water travels horizontally about 2,000 ft through a tunnel before draining into Putah Creek below the dam",
+   "value": 2000,
+   "source": "https://www.nationalgeographic.com/news/2017/02/lake-berryessa-spillway-napa-california/"
+  },
+  {
+   "claim": "Maximum spillway capacity 48,400 cubic feet per second (1,370 m3/s), with the lake 15.5 ft above the lip",
+   "value": 48400,
+   "source": "https://en.wikipedia.org/wiki/Monticello_Dam"
+  },
+  {
+   "claim": "Rounded: 'about 48,000 cubic feet per second' (from 48,400 cfs; also reported as 48,000 cfs by The Guardian, 2019)",
+   "value": 48000,
+   "source": "https://www.pressreader.com/usa/the-guardian-usa/20190228/281509342479058",
+   "derived": true
+  },
+  {
+   "claim": "Derived: an Olympic pool holds about 2,500 m3 (about 88,000 cubic ft); 48,400 / 88,000 = 0.55, so roughly half an Olympic pool per second",
+   "value": 0.5,
+   "source": "derived from 48,400 cfs and the nominal 50 x 25 x 2 m Olympic pool volume",
+   "derived": true
+  },
+  {
+   "claim": "A buoy line floats around the glory hole and boaters are kept away; crowds view it from the shore and the highway overlook",
+   "source": "https://www.pressreader.com/usa/the-guardian-usa/20190228/281509342479058"
+  },
+  {
+   "claim": "The structure is called a morning glory spillway because of its flower-like funnel shape; it sits dry above the water when the lake is low",
+   "source": "https://www.nationalgeographic.com/news/2017/02/lake-berryessa-spillway-napa-california/"
+  }
+ ]
+}

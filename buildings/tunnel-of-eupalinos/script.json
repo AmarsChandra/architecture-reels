@@ -1,0 +1,92 @@
+{
+ "slug": "tunnel-of-eupalinos",
+ "title": "How the Tunnel of Eupalinos was designed",
+ "sentences": [
+  {
+   "text": "Two thousand five hundred years ago, your island town needs water from a spring behind a mountain.",
+   "visual": "fast fly along the harbour town up the mountain ridge to the spring on the far side"
+  },
+  {
+   "text": "So you start simple: an open channel running straight over the hill.",
+   "visual": "blue channel draws itself over the mountain with water flowing"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on channel, soldiers appear on the ridge"
+  },
+  {
+   "text": "Any enemy with a shovel can cut it, and the town goes thirsty.",
+   "visual": "soldiers dig, channel breaks, water stops, townsfolk bubble"
+  },
+  {
+   "text": "So you go through the mountain instead, a tunnel one thousand and thirty six metres long.",
+   "visual": "x-ray mountain, red tunnel line grows through it, label 1,036 m"
+  },
+  {
+   "text": "Your engineer, Eupalinos, starts two teams digging from opposite sides at once.",
+   "say": "Your engineer, Yoopa-leenoss, starts two teams digging from opposite sides at once.",
+   "visual": "two entrances, workers with lamps, two headings advance"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "close on the summit"
+  },
+  {
+   "text": "With no modern instruments, you line up poles straight over the summit, and aim both teams along them.",
+   "visual": "surveyors plant poles one by one over the ridge, sight line glows"
+  },
+  {
+   "text": "But two hundred and seventy three metres in, the north team hits water, mud and crumbling rock.",
+   "visual": "inside the north heading, lit, wet rock block drips, label 273 m"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "top-down plan"
+  },
+  {
+   "text": "They bend around the bad patch, tracking distance with letters painted on the wall every twenty metres.",
+   "visual": "plan view, tunnel bends around, letters pop along wall"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "two headings approach each other"
+  },
+  {
+   "text": "Trouble is, if either team drifts more than two metres sideways, they dig right past each other in the dark.",
+   "visual": "two parallel headings slide past, label 2 m"
+  },
+  {
+   "text": "So near the middle, you zigzag across the other team's path, so the tunnels can't miss.",
+   "visual": "north heading zigzags, crosses the south line"
+  },
+  {
+   "text": "And you make both tunnels taller there, in case anyone drifted up or down.",
+   "visual": "tunnel ends grow taller"
+  },
+  {
+   "text": "When they finally broke through, the floors were off by mere centimetres.",
+   "visual": "wall breaks, two lamps meet, workers cheer"
+  },
+  {
+   "text": "Gus the pigeon was already waiting in the middle. He just flew over the mountain.",
+   "visual": "Gus flies over ridge, then sits smugly at breakthrough, bubble"
+  },
+  {
+   "text": "For the grand finale, the tunnel floor is flat, so you dig a separate sloping trench along one side.",
+   "visual": "cutaway: level floor, trench deepening along side"
+  },
+  {
+   "text": "By the town end it's eight and a half metres deep, and water ran through it for over a thousand years.",
+   "visual": "cutaway with water flowing down trench into town, label 8.5 m"
+  },
+  {
+   "text": "And that, my friend, is how you design the Tunnel of Eupalinos in Samos.",
+   "say": "And that, my friend, is how you design the Tunnel of Yoopa-leenoss in Say-moss.",
+   "visual": "golden hour hero over mountain and town, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the summit pole"
+  }
+ ]
+}

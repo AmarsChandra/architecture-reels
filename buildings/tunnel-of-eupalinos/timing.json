@@ -1,0 +1,131 @@
+{
+ "duration": 79.899,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.899,
+   "text": "Two thousand five hundred years ago, your island town needs water from a spring behind a mountain."
+  },
+  {
+   "i": 1,
+   "t0": 5.019,
+   "t1": 8.339,
+   "text": "So you start simple: an open channel running straight over the hill."
+  },
+  {
+   "i": 2,
+   "t0": 8.459,
+   "t1": 9.336,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 9.456,
+   "t1": 12.552,
+   "text": "Any enemy with a shovel can cut it, and the town goes thirsty."
+  },
+  {
+   "i": 4,
+   "t0": 12.672,
+   "t1": 17.049,
+   "text": "So you go through the mountain instead, a tunnel one thousand and thirty six metres long."
+  },
+  {
+   "i": 5,
+   "t0": 17.169,
+   "t1": 21.731,
+   "text": "Your engineer, Eupalinos, starts two teams digging from opposite sides at once."
+  },
+  {
+   "i": 6,
+   "t0": 21.851,
+   "t1": 22.628,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 7,
+   "t0": 22.748,
+   "t1": 28.012,
+   "text": "With no modern instruments, you line up poles straight over the summit, and aim both teams along them."
+  },
+  {
+   "i": 8,
+   "t0": 28.132,
+   "t1": 33.372,
+   "text": "But two hundred and seventy three metres in, the north team hits water, mud and crumbling rock."
+  },
+  {
+   "i": 9,
+   "t0": 33.492,
+   "t1": 34.201,
+   "text": "Easy fix."
+  },
+  {
+   "i": 10,
+   "t0": 34.321,
+   "t1": 39.443,
+   "text": "They bend around the bad patch, tracking distance with letters painted on the wall every twenty metres."
+  },
+  {
+   "i": 11,
+   "t0": 39.563,
+   "t1": 40.508,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 12,
+   "t0": 40.628,
+   "t1": 46.461,
+   "text": "Trouble is, if either team drifts more than two metres sideways, they dig right past each other in the dark."
+  },
+  {
+   "i": 13,
+   "t0": 46.581,
+   "t1": 51.125,
+   "text": "So near the middle, you zigzag across the other team's path, so the tunnels can't miss."
+  },
+  {
+   "i": 14,
+   "t0": 51.245,
+   "t1": 54.897,
+   "text": "And you make both tunnels taller there, in case anyone drifted up or down."
+  },
+  {
+   "i": 15,
+   "t0": 55.017,
+   "t1": 58.626,
+   "text": "When they finally broke through, the floors were off by mere centimetres."
+  },
+  {
+   "i": 16,
+   "t0": 58.746,
+   "t1": 62.557,
+   "text": "Gus the pigeon was already waiting in the middle. He just flew over the mountain."
+  },
+  {
+   "i": 17,
+   "t0": 62.677,
+   "t1": 67.992,
+   "text": "For the grand finale, the tunnel floor is flat, so you dig a separate sloping trench along one side."
+  },
+  {
+   "i": 18,
+   "t0": 68.112,
+   "t1": 73.062,
+   "text": "By the town end it's eight and a half metres deep, and water ran through it for over a thousand years."
+  },
+  {
+   "i": 19,
+   "t0": 73.182,
+   "t1": 77.201,
+   "text": "And that, my friend, is how you design the Tunnel of Eupalinos in Samos."
+  },
+  {
+   "i": 20,
+   "t0": 77.321,
+   "t1": 79.079,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

@@ -157,8 +157,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const _M = new THREE.Matrix4();
   // labels
   const lblRust = kit.label(scene, 'CORROSION', [MAIN + 8, PYL + 7, 4.75], 3.2, { color: '#ffb199' });
-  const lblSails = kit.label(scene, 'CONCRETE SAILS', [MAIN + 30, PYL + 12, 0], 5);
-  const lblMiss = [1].map(sd => kit.label(scene, '✗', [sd * HALF + 6, 26, 0], 18, { color: '#ff4a2e', stroke: '#ffffff' }));
+  const lblSails = kit.label(scene, 'CONCRETE SAILS', [MAIN + 10, PYL + 11, 0], 5);
+  const lblMiss = [1].map(sd => kit.label(scene, '✗', [sd * HALF - 4, 30, 0], 30, { color: '#ff4a2e', stroke: '#ffffff' }));
   const lblR = (() => { const [x, z] = center(165, 1); return kit.label(scene, 'R = 200 m', [x, 60, z], 38); })();
   const lblMain = kit.label(scene, '174 m', [0, 33, 0], 9);
   const dimMat = kit.mat(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.6 });
@@ -334,7 +334,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     footCrowd.forEach((p, n) => { p.visible = t >= T0(13) && t < T0(14); p.position.x += 0; p.position.y = height(p.position.x, p.position.z) + Math.abs(Math.sin(t * 8 + n)) * 0.15; });
     const t150 = at(/^150/, T0(13)) ?? T0(13) + 2;
     dim150.forEach((o, n) => { o.visible = t >= T0(13) && t < T0(14); if (n === 0) kit.growRod(o, o.visible ? prog(t, T0(13) + 0.4, 1.2, ease.out) : 0); });
-    lbl150.position.set(p3[0] - 22, -40, 16);
+    lbl150.position.set(p3[0] - 16, lerp(p3y + 12, -5, clamp((t - T0(13)) / D(13))) + 17, 14);
     vis(lbl150, t, t150, T0(14)); if (lbl150.visible) pop(lbl150, t, t150);
 
     // travellers at the growing tips
@@ -424,7 +424,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(9), from: { pos: [P5[0] - 75, P5[1] + 40, P5[2] + 72], look: [P5[0] - 10, P5[1] + 10, P5[2]] }, to: { pos: [P5[0] - 26, P5[1] + 15, P5[2] + 34], look: [P5[0], P5[1] + 8, P5[2]] }, push: 0.1, drift: 0.5 })
     .add({ t0: T0(11), from: { pos: [P3[0] + 6, -96, 62], look: [P3[0], P3[1] + 6, 0] }, to: { pos: [P4[0] - 6, -96, 62], look: [P4[0], P4[1] + 6, 0] }, ease: ease.inOut, push: 0, drift: 0 })
     .add({ t0: T0(12), from: { pos: [-10, -124, 100], look: [60, -105, 10] }, to: { pos: [18, -120, 84], look: [P4[0], -95, 0] }, drift: 0.12 })
-    .add({ t0: T0(13), from: { pos: [P3[0] + 30, P3[1] + 14, 44], look: [P3[0], P3[1] + 12, 0] }, to: { pos: [P3[0] + 62, -50, 92], look: [P3[0], -5, 0] }, push: 0, drift: 0.15 })
+    .add({ t0: T0(13), from: { pos: [P3[0] + 30, P3[1] + 14, 44], look: [P3[0], P3[1] + 12, 0] }, to: { pos: [P3[0] + 36, -40, 58], look: [P3[0], -5, 0] }, ease: ease.linear, push: 0, drift: 0.4 })
     .add({ t0: T0(14), from: { pos: [MAIN + 45, -2, 26], look: [MAIN, -18, 0] }, to: { pos: [MAIN + 20, 18, 46], look: [MAIN, -6, 0] }, push: 0, drift: 0.3 })
     .add({ t0: T0(15), from: { pos: [MAIN + 22, 30, 78], look: [MAIN - 8, -6, 0] }, to: { pos: [MAIN + 4, 20, 56], look: [MAIN - 22, -4, 0] }, drift: 0.3 })
     .add({ t0: T0(16), from: { pos: [MAIN * 0.28 - 14, 13, 13], look: [MAIN * 0.28 + 7, 1.2, 0] }, to: { pos: [MAIN * 0.28 - 6, 10, 9], look: [MAIN * 0.28 + 7, 1.5, 0] }, push: 0, drift: 0.2 })

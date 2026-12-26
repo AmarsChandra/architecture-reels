@@ -1,0 +1,29 @@
+{
+ "building": "Tunnel of Eupalinos",
+ "city": "Samos (Pythagoreio), Greece",
+ "architect": "Eupalinos of Megara",
+ "year": "c. 530 BC (mid-6th century BC)",
+ "facts": [
+  {"claim": "Aqueduct tunnel through Mount Kastro on Samos bringing water from a spring on the far side of the mountain to the ancient city", "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/tunnel-of-eupalinos"},
+  {"claim": "Construction began around 530 BC and lasted nearly ten years; generally dated to the mid-6th century BC", "value": 530, "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/tunnel-of-eupalinos"},
+  {"claim": "Derived: c. 530 BC to AD 2026 is about 2,556 years, spoken as 'two thousand five hundred years ago' (2500)", "value": 2500, "source": "derived from the c. 530 BC start date (ASCE)", "derived": true},
+  {"claim": "Tunnel length 1,036 m (3,399 ft); ASCE gives about 3,400 ft", "value": 1036, "source": "https://structurae.net/en/structures/tunnel-of-eupalinos"},
+  {"claim": "An exposed water line was vulnerable; a tunnel kept the supply hidden from attackers (problem: open channel can be cut)", "source": "https://www.amusingplanet.com/2020/02/the-tunnel-of-eupalinos.html"},
+  {"claim": "Dug by two teams from both ends at the same time to speed up the work", "source": "https://calteches.library.caltech.edu/689/2/Samos.pdf"},
+  {"claim": "Engineer: Eupalinos of Megara (named by Herodotus, Histories 3.60)", "source": "https://topostext.org/place/377269QEup"},
+  {"claim": "Alignment: a straight 'mountain line' was set out over the easiest part of the summit (marker poles), guiding the cuts into the mountain from both sides", "source": "https://structurae.net/en/structures/tunnel-of-eupalinos"},
+  {"claim": "After 273 m the northern tunnel was directed west, because of water, weak rock and mud", "value": 273, "source": "https://structurae.net/en/structures/tunnel-of-eupalinos"},
+  {"claim": "Letters painted on the west wall in alphabetical order at regular intervals of 20.59 m (one fiftieth of the planned course)", "value": 20.59, "source": "https://structurae.net/en/structures/tunnel-of-eupalinos"},
+  {"claim": "Rounded: letters about every 20 m", "value": 20, "source": "rounded from 20.59 m (Structurae)", "derived": true},
+  {"claim": "A horizontal error of more than 2 m meant the north and south tunnels would never meet", "value": 2, "source": "https://structurae.net/en/structures/tunnel-of-eupalinos"},
+  {"claim": "Near the meeting point the headings zigzag / meet at a dog-leg, nearly at a right angle, to guarantee they intersect", "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/tunnel-of-eupalinos"},
+  {"claim": "Eupalinos increased the height of both tunnels near the meeting point to guard against vertical error", "source": "https://structurae.net/en/structures/tunnel-of-eupalinos"},
+  {"claim": "Vertical closing error was small: Kienast reports about 4 cm; other sources say 60 cm or 'a few decimetres' (spoken only as 'mere centimetres')", "value": 0.04, "source": "https://structurae.net/en/structures/tunnel-of-eupalinos"},
+  {"claim": "Tunnel floor kept level; a separate aqueduct channel about 2 ft wide was cut into the bedrock on one side with a 0.36% slope", "value": 0.36, "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/tunnel-of-eupalinos"},
+  {"claim": "Water channel deepens from about 3.5-4 m at the north end to 8.5 m at the south (city) end", "value": 8.5, "source": "https://www.itia.ntua.gr/ahw/work/81/"},
+  {"claim": "Aqueduct supplied the city for about 1,100 years", "value": 1100, "source": "https://www.ancient-history-sites.com/sites/tunnel-of-eupalinos/"},
+  {"claim": "Rounded: 'over a thousand years'", "value": 1000, "source": "rounded down from about 1,100 years", "derived": true},
+  {"claim": "Cross-section generally about 1.8 x 1.8 m", "value": 1.8, "source": "https://structurae.net/en/structures/tunnel-of-eupalinos"},
+  {"claim": "Part of the UNESCO site Pythagoreion and Heraion of Samos; ASCE International Historic Civil Engineering Landmark (2017)", "value": 2017, "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/tunnel-of-eupalinos"}
+ ]
+}

@@ -236,7 +236,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hill = instBoxes(scene, hillMat, hillList, true, new THREE.IcosahedronGeometry(0.62, 0));
   hill.frustumCulled = false;
   const _o = new THREE.Object3D();
-  const setHill = k => { hillList.forEach((h, i) => { const s = clamp((k * 1.25 - h.ord) * 4); _o.position.set(h.p[0], h.p[1] - (1 - s) * 4, h.p[2]); _o.rotation.set(0, h.r, 0); _o.scale.set(h.s[0] * s + 1e-3, h.s[1] * s + 1e-3, h.s[2] * s + 1e-3); _o.updateMatrix(); hill.setMatrixAt(i, _o.matrix); }); hill.instanceMatrix.needsUpdate = true; };
+  let hillK0 = 0;
+  const setHill = (k, cam) => { hillK0 = k; hillList.forEach((h, i) => { let s = clamp((k * 1.25 - h.ord) * 4); if (cam && Math.hypot(h.p[0] - cam.x, h.p[1] - cam.y, h.p[2] - cam.z) < 15) s = 0; _o.position.set(h.p[0], h.p[1] - (1 - s) * 4, h.p[2]); _o.rotation.set(0, h.r, 0); _o.scale.set(h.s[0] * s + 1e-3, h.s[1] * s + 1e-3, h.s[2] * s + 1e-3); _o.updateMatrix(); hill.setMatrixAt(i, _o.matrix); }); hill.instanceMatrix.needsUpdate = true; };
   const newHalls = new THREE.Group(); scene.add(newHalls); newHalls.visible = false;
   const nHallMat = kit.mat(0x3a2418, { unique: true, emissive: 0x6a3a1a, emissiveIntensity: 0.3, transparent: true, opacity: 0.45 }); nHallMat.depthWrite = false;
   kit.box(newHalls, [16, 10, 34], 0, [GX, 65, -227], { material: nHallMat });
@@ -270,9 +271,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblCrumb = L('CRUMBLY!', [YARD.x, 4.2, YARD.z], 1.0);
   const lblResin = L('RESIN', [YARD.x, 5.2, YARD.z], 1.0);
   const bubHn = B('Hnnngh!', [0, 0, 0], 0.9), bubNope = B('Nope.', [0, 0, 0], 0.9);
-  const lbl65 = L('65 m UP', [GX - 30, 40, 14], 14);
-  const lbl200 = L('200 m BACK', [GX - 30, 82, -100], 14);
-  const lblNo = L('NO CLIFF?', [GX + 30, 112, -215], 7);
+  const lbl65 = L('65 m UP', [GX - 30, 40, 14], 4.5);
+  const lbl200 = L('200 m BACK', [GX, 106, -205], 6);
+  const lblNo = L('NO CLIFF?', [GX + 10, 101, -212], 6);
   const lblDome = L('CONCRETE DOMES', [GX + 30, 112, -232], 7);
   const lblWall = L('BACK WALL', [GX, 74, -262], 4);
   const lblDate = liveLabel(scene, [0, 0, 0], 2.8, { maxChars: 8 }); lblDate.userData.anchor = V3(GX, 77, -258); lblDate.visible = false; guarded.push(lblDate);
@@ -299,6 +300,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const headWorld = (t, out) => { const b = GT.blockOf(HEAD.toArray()); blockOffset(0, b, t, out); return out.add(HEAD).add(gtG.position); };
 
+  let heroAtT = () => V3(0, 0, 0);
   // ---------------- timeline ----------------
   let golden = 0;
   on(t => {
@@ -416,7 +418,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (cr.group.visible) { const r = clamp(Math.floor((t - MV0 - 0.2) / STAG), 0, NMOVE - 1), m = moveList[r]; const o = blockOffset(m.ti, m.b, Math.min(t, MV0 + r * STAG + 0.25), V3(0, 0, 0)); const c = temples[m.ti].c.centers[m.b].c; cr.aim(temples[m.ti].base.x + c.x + o.x, c.y + o.y + 3, c.z + o.z); }
     dimUp.visible = t >= T0(15) + 0.3 && t < T0(16); if (dimUp.visible) kit.growRod(dimUp, prog(t, T0(15) + 0.3, 0.8, ease.out));
     dimBack.visible = t >= T0(15) + 1.8 && t < T0(16); if (dimBack.visible) kit.growRod(dimBack, prog(t, T0(15) + 1.8, 0.9, ease.out));
-    show(lbl65, t, T0(15) + 0.6, T0(16)); show(lbl200, t, T0(15) + 2.0, T0(16));
+    show(lbl65, t, T0(15) + 0.6, T0(15) + 2.4); if (lbl65.visible) { const ht = Math.min(t, T0(15) + 0.6); lbl65.userData.anchor.copy(heroAtT(t)).add(V3(0, 6, 0)); } show(lbl200, t, T0(15) + 2.0, T0(16));
 
     // S16–S17 empty back, domes and the artificial hill
     const domeK = prog(t, T0(17) + 0.2, 1.6, ease.out), hillK = prog(t, T0(17) + 1.6, D(17) - 1.4, ease.inOut);
@@ -482,9 +484,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S13 Gus vs the block
   dir.add({ t0: T0(13), orbit: { center: [YARD.x, blockTop, YARD.z], radius: 6, radius2: 3.6, height: 1.8, height2: 1.0, a0: -0.9, a1: 0.9, lookY: 0.5 }, push: 0, drift: 0.2 });
   // S14–S15 the blocks fly up and back
-  shot(T0(14), [GX + 105, 52, 10], [GX, 32, -30], [GX + 100, 86, -125], [GX, 80, -175], { ease: ease.linear, push: 0.05, drift: 0.1, raw: true });
+  // follow one hero block from the old cliff to the new site, then watch the rest arrive
+  const hero = moveList.find(m => m.ti === 0 && temples[0].rank[m.b] >= Math.max(0, Math.round((T0(14) + 0.7 - MV0) / STAG))) || moveList[0];
+  const heroAt = t => { const c = temples[0].c.centers[hero.b].c; return blockOffset(0, hero.b, t, V3(0, 0, 0)).add(c).add(temples[0].base); };
+  heroAtT = heroAt;
+  const heroLand = MV0 + temples[0].rank[hero.b] * STAG + TRAVEL;
+  dir.follow(T0(14), (t, u) => {
+    const H = heroAt(t), after = Math.max(0, t - heroLand);
+    const fly = clamp(after / 1.4);
+    const off = V3(lerp(-26, -42, fly), lerp(8, 14, fly) + after * 2, lerp(26, 40, fly)).applyAxisAngle(V3(0, 1, 0), -after * 0.12 - (t - T0(14)) * 0.05);
+    const look = H.clone().lerp(V3(GX + 10, 78, -205), lerp(0.3, 1, fly));
+    const P = H.clone().add(off), pz = clamp((-60 - P.z) / 60); P.y = Math.max(P.y, lerp(P.y, 96, pz)); look.y = Math.max(look.y, lerp(look.y, 74, pz));
+    return { pos: P.toArray(), look: look.toArray() };
+  });
   // S16–S17 the new site from behind: no cliff, then domes + hill
-  dir.add({ t0: T0(16), orbit: { center: [GX + 25, 65, -225], radius: 74, radius2: 60, height: 30, height2: 26, a0: Math.PI - 1.1, a1: Math.PI + 0.7, lookY: 12 }, push: 0, drift: 0.1 });
+  dir.add({ t0: T0(16), orbit: { center: [GX + 25, 65, -225], radius: 74, radius2: 64, height: 30, height2: 30, a0: Math.PI - 1.1, a1: Math.PI - 0.35, lookY: 12 }, push: 0, drift: 0.1 });
+  // S17: high behind-side view, well outside the rubble, facade + sky in frame
+  shot(T0(17), [GX + 92, 100, -292], [GX + 18, 80, -230], [GX + 62, 114, -306], [GX + 8, 84, -228], { ease: ease.linear, push: 0.06, drift: 0.12, raw: true });
   // S18–S19 sunrise beam: from the lake into the halls
   dir.follow(T0(18), (t, u) => { const k = 0.5 * u + 0.5 * ease.inOut(u), a = lerp(1.0, 0.3, k), r = lerp(58, 24, k); const L = V3(GX, lerp(72, 68, k), lerp(-208, -250, k)); return { pos: [L.x + Math.sin(a) * r, lerp(84, 73, k), L.z + Math.cos(a) * r], look: L.toArray() }; });
   // S20 golden reveal
@@ -493,7 +509,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(21), (t, u) => { const p = [GX, 65 + 27 + 7, -236]; const a = lerp(-0.6, 1.6, u), r = lerp(13, 7.5, u); return { pos: [p[0] + Math.sin(a) * r, p[1] + 4 - u * 2, p[2] + Math.cos(a) * r], look: [p[0], p[1] + 1.5, p[2]] }; });
 
   const guard = overlayGuard(camera, guarded);
-  dir.after.push(guard);
+  dir.after.push(t => { if (hill.visible) setHill(hillK0, camera.position); }, guard);
 
   // punch-zooms on punchlines and numbers
   const W = words || [];
