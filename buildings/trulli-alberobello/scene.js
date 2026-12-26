@@ -26,7 +26,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const TRENCH = { x0: -8, x1: 8, z0: 0, z1: 9, d: 6 };
   const CIS = { x0: -2.6, x1: 2.6, y0: -4.6, y1: -1.3, z0: -3.5 };
   const excl = (x, z) => (z < -15 && Math.abs(x) < 160) || (Math.abs(x) < 15 && z > -24 && z < 18) || (z > 40 && z < 50) ||
-    (Math.abs(x - NSITE.x) < 10 && Math.abs(z - NSITE.z) < 9) || (Math.abs(x - DSITE.x) < 11 && Math.abs(z - DSITE.z) < 11) ||
+    (Math.abs(x - NSITE.x) < 10 && Math.abs(z - NSITE.z) < 9) || (Math.abs(x - DSITE.x) < 14 && Math.abs(z - DSITE.z) < 13) ||
     (Math.abs(x - GSITE.x) < 9 && Math.abs(z - GSITE.z) < 9) || (Math.abs(x - STALL.x) < 7 && Math.abs(z - STALL.z) < 5);
 
   // ---------------- ground (with a hole for the section trench in front of the hero trullo) ----------------
@@ -83,6 +83,26 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let x = -330; x <= 330; x += 50) if (Math.abs(x) > 160) wallLine(x, -260, x, -20);
   inst(scene, new THREE.BoxGeometry(1, 1, 1), kit.mat(0xffffff, { unique: true }), wallBlocks);
 
+
+  // ---------------- yard wall round the hero + pebble scatter (texture so moving cameras read motion) ----------------
+  const yard = [], rY = rng(12);
+  for (let i = 0; i < 150; i++) {
+    const a = i / 150 * Math.PI * 2; if (Math.abs(a - 2.4) < 0.12) continue;
+    for (let c = 0; c < 2; c++) yard.push({ p: [Math.sin(a + c * 0.02) * 13.5, 0.24 + c * 0.42, Math.cos(a + c * 0.02) * 13.5], s: [0.64, 0.42, 0.55], r: -a + (rY() - 0.5) * 0.2, c: STONEC[Math.floor(rY() * 5)] });
+  }
+  inst(scene, new THREE.BoxGeometry(1, 1, 1), kit.mat(0xffffff, { unique: true }), yard);
+  const peb = [], rPb = rng(14);
+  for (let n = 0; n < 9000; n++) {
+    const x = -75 + rPb() * 140, z = -14 + rPb() * 54;
+    if (x > TRENCH.x0 - 0.5 && x < TRENCH.x1 + 0.5 && z > TRENCH.z0 - 0.5 && z < TRENCH.z1 + 0.5) continue;
+    if (Math.hypot(x, z) < TR.Rw + 0.3 || Math.hypot(x - DSITE.x, z - DSITE.z) < TR.Rw + 0.3 || Math.hypot(x - GSITE.x, z - GSITE.z) < 2.6) continue;
+    if (Math.abs(x - NSITE.x) < 4.5 && Math.abs(z - NSITE.z) < 3.5) continue;
+    if (z > ROADZ - 3.3 && z < ROADZ + 3.3) continue;
+    const sz = 0.12 + rPb() * rPb() * 0.45;
+    peb.push({ p: [x, sz * 0.3, z], s: [sz * 1.3, sz * 0.6, sz], r: rPb() * 6, c: STONEC[Math.floor(rPb() * 5)] });
+  }
+  inst(scene, new THREE.DodecahedronGeometry(0.5, 0), kit.mat(0xffffff, { unique: true }), peb, false);
+
   // ---------------- olive trees ----------------
   const rO = rng(17), olT = [], olC = [];
   for (let x = -300; x < 280; x += 8) for (let z = -250; z < 200; z += 8) {
@@ -90,7 +110,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (((fx * 7 + fz * 13) % 5) > 2) continue;
     const px = x + (rO() - 0.5) * 2.5, pz = z + (rO() - 0.5) * 2.5;
     if (excl(px, pz) || Math.abs(pz - ROADZ) < 6.0) continue;
-    if (Math.hypot(px, pz) < 16) continue;
+    if (Math.hypot(px, pz) < 16 || Math.hypot(px - NSITE.x, pz - NSITE.z) < 20) continue;
     const s = 0.8 + rO() * 0.5;
     olT.push({ p: [px, 0.9 * s, pz], s: [s, s, s], r: rO() * 6, rz: (rO() - 0.5) * 0.3 });
     for (let k = 0; k < 2; k++) olC.push({ p: [px + (rO() - 0.5) * 1.6 * s, (2.3 + k * 0.6) * s, pz + (rO() - 0.5) * 1.6 * s], s: [1.5 * s, 1.0 * s, 1.5 * s], r: rO() * 6, c: k ? 0x8c9c68 : 0x7a8b58 });
@@ -159,6 +179,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 40; n++) { const a = rP() * 6.3, rr = rP() * 2.2; kit.box(pileG, [0.7, 0.35, 0.5], STONEC[n % 5], [PILE.x + Math.cos(a) * rr, Math.max(0, 1.2 - rr * 0.5) * rP(), PILE.z + Math.sin(a) * rr]).rotation.y = rP() * 3; }
   const builders = [kit.person(scene, [0, 0, 0]), kit.person(scene, [0, 0, 0])];
   const topWorker = kit.person(scene, [0, 0, 0]); const carried = kit.box(scene, [0.6, 0.3, 0.45], 0xd6ccb6, [0, 0, 0], { center: true });
+  // a timber centering frame that appears and is then thrown away (S8: "you never need a wooden frame")
+  const centering = [];
+  { const post = kit.box(scene, [0.3, TR.yTop - 0.3, 0.3], 0x8a5d38, [0, 0, -0.6], { unique: true }); centering.push({ m: post, p0: post.position.clone(), v: V3(0, 7, -2), w: V3(1.5, 0, 2) });
+    for (let n = 0; n < 9; n++) { const a = Math.PI / 2 + n / 8 * Math.PI, y = 1.2 + (n % 3) * 1.4, r = ringR(Math.max(0, Math.round((y + 1.0) / TR.hr) - 7)) * 0.75 + 0.6;
+      const m = kit.rod(scene, [0, y + 1.6, -0.6], [Math.sin(a) * r, y, Math.cos(a) * r - 0.6], 0.12, 0x9a6b42);
+      centering.push({ m, p0: m.position.clone(), q0: m.quaternion.clone(), v: V3(Math.sin(a) * 5, 6 + (n % 3) * 1.5, Math.cos(a) * 3 + 4), w: V3(3 + n, 2, 4 - n) }); } }
   // gravity arrows (on the cut faces)
   const arrows = [];
   const arrowM = kit.mat(0xe8402f, { unique: true, emissive: 0xe8402f, emissiveIntensity: 0.4 });
@@ -240,7 +266,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     f.delay = (TR.NR - 1 - f.it.course) * 0.035 + heapR() * 0.12;
   });
   const dust = []; for (let n = 0; n < 14; n++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), kit.mat(0xd8c7a8, { unique: true, transparent: true, opacity: 0.6 })); m.visible = false; demo.add(m); dust.push({ m, a: n / 14 * 6.28, h: (n % 3) * 0.9 }); }
-  const justRocks = kit.bubble(scene, 'Just rocks?', [0, 0, 0], 1.0); justRocks.visible = false;
+  const justRocks = kit.bubble(scene, 'Just rocks?', [0, 0, 0], 0.85); justRocks.visible = false;
   solids.push(new THREE.Box3(V3(DSITE.x - 4, -1, DSITE.z - 4), V3(DSITE.x + 4, PIN_TOP + 0.5, DSITE.z + 4)));
 
   // ---------------- rain, runoff, puddle ----------------
@@ -374,7 +400,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     rocks.forEach(r => { const k = prog(t, T0(3) + 0.8 + r.d, 0.5, ease.back); r.m.visible = k > 0.01 && t < T0(5); r.m.position.set(r.x, -0.6 + 0.75 * k, r.z); });
     // ---- cart B (two logs) heading east, carriage arriving from the east
     { const x = -40 + 2.6 * (t - T0(3)); cartB.position.set(x, 0, ROADZ + 0.4); cartB.userData.roll(2.6 * t); donkeyB.position.set(x + 3.2, 0, ROADZ + 0.4); donkeyB.userData.walk(t);
-      farmerB.position.set(x + 1.6, Math.abs(Math.sin(t * 7)) * 0.08, ROADZ - 0.9); [cartB, donkeyB, farmerB].forEach(o => (o.visible = t >= T0(3) && t < T0(5))); }
+      farmerB.position.set(x - 2.3, Math.abs(Math.sin(t * 7)) * 0.08, ROADZ + 0.5); [cartB, donkeyB, farmerB].forEach(o => (o.visible = t >= T0(3) && t < T0(5))); }
     let cx, cz = t < T0(10) ? ROADZ + 2.8 : ROADZ + 1.6, cv = 0;
     if (t < T0(10)) { cx = 35 - 7.5 * Math.max(0, t - T0(4) + 1.2); cv = 7.5; } else { cx = DSITE.x - 6; cv = 0; }
     coach.position.set(cx, 0, cz); coach.rotation.y = Math.PI; coach.visible = (t >= T0(4) - 1 && t < T0(5)) || (t >= T0(10) && t < T0(11));
@@ -430,6 +456,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // worker on top of the cone (S8)
     { const k = 9; topWorker.visible = t >= T0(8) && t < T0(9) + 0.3; topWorker.position.set(-0.35, ringY(k) + TR.hr, -ringR(k) - 0.35); topWorker.rotation.y = Math.PI;
       carried.visible = topWorker.visible; carried.position.set(-0.35 + Math.sin(t * 3) * 0.3, ringY(k) + TR.hr + 1.9 + Math.abs(Math.sin(t * 3)) * 0.3, -ringR(k) + 0.25); }
+    // timber centering pops in, then flies off
+    { const tIn = T0(8) + 0.15, tOut = at(/never/i, T0(8), T0(8) + 1.6);
+      centering.forEach((c, n) => { const on = t >= tIn && t < tOut + 1.4; c.m.visible = on; if (!on) return;
+        const k = prog(t, tIn + n * 0.04, 0.35, ease.back), lt = Math.max(0, t - tOut);
+        c.m.position.copy(c.p0).addScaledVector(c.v, lt).add(V3(0, -4.9 * lt * lt, 0));
+        c.m.rotation.set(c.w.x * lt, c.w.y * lt, c.w.z * lt); if (c.q0) { c.m.quaternion.multiplyQuaternions(c.q0, c.m.quaternion); c.m.scale.set(k, c.m.userData.len * k, k); } else c.m.scale.setScalar(Math.max(0.001, k)); }); }
     // gravity / friction arrows (S9)
     arrows.forEach((a, n) => { const k = t >= T0(9) && t < T0(10) ? prog(t, (a.side ? tSlab + 1.2 : tSlab + 0.4) + (n % 3) * 0.12, 0.4, ease.out) : 0; kit.growRod(a.rod, k); a.tip.visible = k > 0.95; });
 
@@ -572,7 +604,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     hudPop(lbl.ring, t, T0(7) + 0.6, T0(8), 0, TOP, H1);
     hudPop(lbl.noframe, t, at(/frame/i, T0(8), T0(8) + 2), T0(9), 0, TOP, H1);
     hudPop(lbl.grav, t, at(/gravity/i, T0(9), T0(9) + 1.5), T0(10), 0, TOP, H1);
-    hudPop(lbl.pull, t, tPull, T0(11), 0, TOP, H1);
+    hudPop(lbl.pull, t, tPull, tCol + 1.15, 0, TOP, H1);
     hudPop(lbl.leak, t, at(/leak/i, T0(11), T0(11) + 0.6), T0(13), 0, TOP, H1);
     hudPop(lbl.shell, t, T0(13) + 0.3, T0(14), 0, TOP, H1);
     hudPop(lbl.chian, t, at(/chiancarelle|called/i, T0(13), T0(13) + 2.5), T0(14), 0, BOT, H1);
@@ -596,30 +628,31 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1-S2 the naive house goes up
   dir.add({ t0: T0(1), orbit: { center: [NSITE.x, 0, NSITE.z], radius: 17, radius2: 11.5, height: 6.5, height2: 4.2, a0: 0.75, a1: -0.25, lookY: 2.6 }, push: 0, drift: 0 });
   // S3-S4 tracking the log cart along the road, then the inspectors' carriage rolls in
-  dir.follow(T0(3), (t, u) => { const x = -40 + 2.6 * (t - T0(3)); return { pos: [x - 6.5 + 4.5 * u, 2.1, ROADZ - 3.0], look: [x + 2 + 7 * ease.inOut(u), 1.1, lerp(ROADZ + 7, ROADZ + 2.5, ease.inOut(u))] }; });
+  dir.follow(T0(3), (t, u) => { const x = -40 + 2.6 * (t - T0(3)); return { pos: [x - 10 + 9 * ease.out(clamp(u / 0.4)) + 4.5 * u, 1.8 + 0.4 * u, ROADZ - 3.0], look: [x + 2 + 7 * ease.inOut(u), 1.1, lerp(ROADZ + 7, ROADZ + 2.5, ease.inOut(u))] }; });
   // S5-S6 walls rise stone by stone
   dir.add({ t0: T0(5), orbit: { center: [0, 0, 0], radius: 8.5, radius2: 7.6, height: 3.8, height2: 3.0, a0: -0.45, a1: 0.65, lookY: 1.0 }, push: 0, drift: 0 });
   // S7 cone rises ring by ring
   dir.add({ t0: T0(7), orbit: { center: [0, 0, 0], radius: 11, radius2: 10, height: 4.2, height2: 9.5, a0: 0.75, a1: 1.85, lookY: 3.2 }, push: 0, drift: 0 });
   // S8-S9 cutaway from the front: each ring holds itself up, slab seals the tip
-  dir.add({ t0: T0(8), from: { pos: [7.5, 4.6, 12.5], look: [0, 4.0, 0] }, to: { pos: [-5.5, 6.2, 10.5], look: [0, 4.6, 0] }, push: 0.12, drift: 0 });
+  dir.follow(T0(8), (t, u) => { const a = 1.4 - 2.8 * u, r = 7.0 - 0.7 * u + 0.6 * Math.sin(u * Math.PI * 2), h = 3.6 + 3.8 * Math.sin(u * Math.PI);
+    return { pos: [Math.sin(a) * r, h, Math.cos(a) * r], look: [0, 4.9 - 0.8 * u + 0.2 * Math.sin(u * Math.PI), 0] }; });
   // S10 pull one stone (demo trullo)
-  dir.add({ t0: T0(10), from: { pos: [DSITE.x + 14, 5.5, DSITE.z + 15], look: [DSITE.x + 1, 2.4, DSITE.z] }, to: { pos: [DSITE.x + 7.5, 3.6, DSITE.z + 11], look: [DSITE.x, 2.0, DSITE.z + 1] }, push: 0, drift: 0.2 });
+  dir.add({ t0: T0(10), orbit: { center: [DSITE.x + 1, 0, DSITE.z + 1.5], radius: 14, radius2: 10, height: 6.0, height2: 3.6, a0: 0.95, a1: 0.15, lookY: 2.3 }, ease: ease.linear, push: 0, drift: 0 });
   // S11-S12 rain leaks through the bare shell
-  dir.add({ t0: T0(11), from: { pos: [9.5, 7.5, 14.5], look: [0, 3.4, 0] }, to: { pos: [4.5, 5.3, 9.8], look: [0, 3.8, 0] }, push: 0, drift: 0.15 });
+  dir.add({ t0: T0(11), orbit: { center: [0, 0, 0], radius: 10, radius2: 7.0, height: 8, height2: 4, a0: 1.0, a1: -0.6, lookY: 3.4 }, ease: ease.linear, push: 0, drift: 0 });
   // S13 outer skin goes on (two layers in section)
-  dir.add({ t0: T0(13), orbit: { center: [0, 0, 0], radius: 12.5, radius2: 10, height: 6.5, height2: 5, a0: 0.8, a1: -0.55, lookY: 3.8 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(13), orbit: { center: [0, 0, 0], radius: 9.6, radius2: 8.4, height: 4.2, height2: 6.8, a0: -0.25, a1: -1.35, lookY: 3.6 }, ease: ease.linear, push: 0, drift: 0 });
   // S14 swoop down a street of cones
   dir.follow(T0(14), (t, u) => { const x = lerp(-62, -36, u); return { pos: [x, 4.6 - 0.5 * u, Z0 - 22 + 7], look: [x + 16, 3.0, Z0 - 22 + 7 - 2.5] }; });
   // S15 thermal cutaway
-  dir.add({ t0: T0(15), from: { pos: [11.5, 5.2, 8.0], look: [0, 2.3, -0.6] }, to: { pos: [5.5, 4.0, 11.0], look: [0, 2.6, -0.3] }, push: 0, drift: 0.1 });
+  dir.add({ t0: T0(15), orbit: { center: [0, 0, -0.4], radius: 7.6, radius2: 6.2, height: 6.0, height2: 3.0, a0: 1.1, a1: -0.65, lookY: 2.6 }, ease: ease.linear, push: 0, drift: 0 });
   // S16 section: gutter -> pipe -> cistern
-  dir.add({ t0: T0(16), from: { pos: [8.5, 3.6, 17.5], look: [0.8, 0.4, -1.2] }, to: { pos: [3.2, 2.3, 13.8], look: [0.8, 0.1, -1.2] }, push: 0, drift: 0.12 });
+  dir.add({ t0: T0(16), orbit: { center: [0.8, 0, -1.2], radius: 14, radius2: 10.5, height: 5.0, height2: 1.6, a0: 0.75, a1: -0.45, lookY: 0.2 }, ease: ease.linear, push: 0, drift: 0 });
   // S17 cistern dig
   dir.add({ t0: T0(17), orbit: { center: [GSITE.x + 0.6, 0, GSITE.z], radius: 9.5, radius2: 6.8, height: 5.2, height2: 3.1, a0: 0.55, a1: -0.45, lookY: 0.6 }, push: 0, drift: 0 });
   // S18 Gus paints his symbol
   const GPw = GP.clone();
-  dir.add({ t0: T0(18), from: { pos: [GPw.x + 4.5, GPw.y + 2.2, GPw.z + 6.0], look: [GPw.x - 0.2, GPw.y - 0.7, GPw.z] }, to: { pos: [GPw.x + 1.6, GPw.y + 1.6, GPw.z + 4.6], look: [GPw.x - 0.3, GPw.y - 0.55, GPw.z] }, push: 0, drift: 0.15 });
+  dir.add({ t0: T0(18), from: { pos: [GPw.x + 6.5, GPw.y + 2.6, GPw.z + 4.0], look: [GPw.x - 0.2, GPw.y - 0.7, GPw.z] }, to: { pos: [GPw.x - 1.2, GPw.y + 1.6, GPw.z + 4.8], look: [GPw.x - 0.3, GPw.y - 0.55, GPw.z] }, ease: ease.linear, push: 0, drift: 0 });
   // S19 pinnacles pop, sweep up over the whole town
   dir.follow(T0(19), (t, u) => { const k = ease.inOut(u);
     const pos = V3(6, PIN_TOP - 0.6, 7.5).lerp(V3(-30, 36, 28), k); const look = V3(0, PIN_TOP - 0.8, 0).lerp(V3(5, 0, -105), ease.inOut(clamp(u * 1.3)));

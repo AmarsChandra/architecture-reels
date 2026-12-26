@@ -1,0 +1,79 @@
+{
+ "building": "Sassi di Matera",
+ "city": "Matera, Basilicata (southern Italy)",
+ "architect": "Vernacular; carved and built by generations of inhabitants",
+ "year": "Inhabited since prehistory; evacuated under Law 619 of 1952; restoration under Law 771 of 1986; UNESCO World Heritage Site 1993 (year shown on screen only, not spoken)",
+ "facts": [
+  {
+   "claim": "The Sassi are cut into the rock wall on the western side of the Gravina, a deep ravine, in Matera, Basilicata, southern Italy",
+   "source": "https://en.wikipedia.org/wiki/Sassi_di_Matera ; https://whc.unesco.org/en/list/670/"
+  },
+  {
+   "claim": "The area has an arid climate; the Sassi water-harvesting system was a way of living with water in an arid climate",
+   "source": "https://bluepapers.nl/index.php/bp/article/view/73 (Bobbink et al., 'A Hidden Water-Harvesting System: The Sassi di Matera', Blue Papers 2023) ; https://repository.tudelft.nl/record/uuid:67b75619-4798-4e1d-8403-00893ac7338e"
+  },
+  {
+   "claim": "The rock is a soft calcarenite (Calcarenite di Gravina), locally called 'tufo' although it is not volcanic tuff",
+   "source": "https://en.wikipedia.org/wiki/Sassi_di_Matera ; https://bluepapers.nl/index.php/bp/article/view/73"
+  },
+  {
+   "claim": "Dwellings were dug into the rock; the excavated blocks were used to build walls, early cave houses being closed off with a wall formed from the excavated blocks",
+   "source": "https://whc.unesco.org/document/154000 (UNESCO nomination documentation) ; https://imeko.org/publications/tc4-Archaeo-2019/IMEKO-TC4-METROARCHAEO-2019-15.pdf"
+  },
+  {
+   "claim": "Thermal inertia of the rock keeps the caves cool in summer and mild in winter (tourism site cites about 15 C inside; that number is NOT spoken); low winter sun reaches deep into the caves while summer sun stays near the entrance",
+   "source": "https://sassidimatera.it/en/the-sassi-of-matera/ ; https://riunet.upv.es/bitstream/10251/188837/1/TeodosioTalenti%20-%20At%20the%20roots%20of%20sustainability%20Mediterranean%20vernacular%20architecture.pdf"
+  },
+  {
+   "claim": "Rainwater was led from roofs and terraces into cisterns through channels, terracotta gutters and drainpipes; cisterns were dug into the terraces and made watertight",
+   "source": "https://bluepapers.nl/index.php/bp/article/view/73 ; https://repository.tudelft.nl/record/uuid:67b75619-4798-4e1d-8403-00893ac7338e"
+  },
+  {
+   "claim": "A survey estimated about 2,210 cisterns in the Sassi, including 2,039 small bell-shaped cisterns and about 170 neighbourhood cisterns",
+   "source": "https://core.ac.uk/download/327180448.pdf (Grano 2020)"
+  },
+  {
+   "claim": "Spoken as 'more than two thousand' cisterns: rounded down from the ~2,210 estimate",
+   "value": 2000,
+   "source": "derived from the 2,210 estimate above",
+   "derived": true
+  },
+  {
+   "claim": "Cisterns were connected so water passed from one to the next (Laureano: a system that progressively purified the water as it moved between cisterns)",
+   "source": "https://core.ac.uk/download/327180448.pdf ; https://bluepapers.nl/index.php/bp/article/view/73"
+  },
+  {
+   "claim": "Houses are stacked up the slope so that streets often run on top of the roofs of the houses below",
+   "source": "https://en.wikipedia.org/wiki/Sassi_di_Matera ; https://www.lonelyplanet.com/news/the-sassi-of-matera"
+  },
+  {
+   "claim": "The Palombaro Lungo is the largest public cistern in Matera, under Piazza Vittorio Veneto, rediscovered in 1991",
+   "source": "https://www.showcaves.com/english/it/subterranea/PalombaroLungo.html ; https://fondoambiente.it/luoghi/palombaro-lungo"
+  },
+  {
+   "claim": "Palombaro Lungo depth is given as about 14 m (materawelcome.it), 15 m (wanderlog) and 16 m (BBC Travel 2023); spoken as 'about fifteen metres', the middle of the sourced range",
+   "value": 15,
+   "source": "https://www.materawelcome.it/en/luogo/palombaro-lungo ; https://wanderlog.com/place/details/574041/palombaro-lungo ; https://www.bbc.com/travel/article/20230309-italys-impressive-subterranean-civilisation",
+   "derived": true
+  },
+  {
+   "claim": "Palombaro Lungo is about 50 m long",
+   "value": 50,
+   "source": "https://www.materawelcome.it/en/luogo/palombaro-lungo ; https://www.bbc.com/travel/article/20230309-italys-impressive-subterranean-civilisation"
+  },
+  {
+   "claim": "Palombaro Lungo holds about 5 million litres (5,000,000 L) of water",
+   "value": 5000000,
+   "source": "https://www.showcaves.com/english/it/subterranea/PalombaroLungo.html ; https://www.bbc.com/travel/article/20230309-italys-impressive-subterranean-civilisation"
+  },
+  {
+   "claim": "Residents of the Sassi were relocated under Law 619 of 1952; Law 771 of 1986 funded restoration and reoccupation",
+   "source": "https://en.wikipedia.org/wiki/Matera ; https://www.normattiva.it/eli/id/1952/06/18/052U0619/ORIGINAL"
+  },
+  {
+   "claim": "Inscribed as a UNESCO World Heritage Site ('The Sassi and the Park of the Rupestrian Churches of Matera') in 1993 (on-screen label only)",
+   "value": 1993,
+   "source": "https://whc.unesco.org/en/list/670/"
+  }
+ ]
+}

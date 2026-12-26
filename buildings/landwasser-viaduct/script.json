@@ -1,0 +1,23 @@
+{"slug":"landwasser-viaduct","title":"How the Landwasser Viaduct was designed","sentences":[
+ {"text":"You need to run a mountain train across a deep gorge, and straight into a sheer wall of rock.","visual":"train races along the valley side toward the gorge, cliff ahead"},
+ {"text":"So you start simple, and send the track down into the valley and back up the other side.","visual":"track dives into the gorge and climbs out, train follows"},
+ {"text":"Small problem.","visual":"close on the train straining on the slope"},
+ {"text":"These trains climb no more than thirty five metres per kilometre, so a sixty five metre dip costs almost four kilometres of track.","visual":"gradient wedge, track stretches into long zigzags, labels"},
+ {"text":"So you bridge the gorge instead.","visual":"straight iron truss bridge snaps across"},
+ {"text":"Trouble is, an iron bridge needs endless scraping and repainting to keep the rust away.","visual":"rust patches spread, painters on ropes"},
+ {"text":"So you build in stone, with six arches, each twenty metres wide, on five slim piers.","visual":"stone arches pop up one by one, labels"},
+ {"text":"But the far end has to land right against a vertical cliff.","visual":"straight bridge points past the tunnel, warning"},
+ {"text":"Here's the twist.","visual":"bridge bends"},
+ {"text":"You curve the whole bridge on a hundred metre radius, so the track swings round and points straight at the rock.","visual":"bridge curves, radius line from centre, labels"},
+ {"text":"Then you bore a two hundred and sixteen metre tunnel, and the train vanishes into the cliff.","visual":"portal opens, train runs over the curve into the cliff"},
+ {"text":"But tall scaffolding in the riverbed could be swept away by a single flood.","visual":"timber scaffold, river surges, scaffold topples"},
+ {"text":"Easy fix.","visual":"close on a pier base"},
+ {"text":"Inside each of the three tallest piers, you stand a slim iron tower and hang a crane on top.","visual":"iron lattice towers rise, crane bridges on top"},
+ {"text":"The crane hoists the stones, masons wrap them round the tower, and the tower keeps growing ahead of them.","visual":"piers rise around towers, stones lifted, tower extends"},
+ {"text":"When the pier is done, the iron stays buried inside the stone for good.","visual":"x-ray: tower inside finished pier"},
+ {"text":"Now the fun part.","visual":"camera flies under the arches"},
+ {"text":"Gus the pigeon rides a stone all the way up, then finds out the masons want his seat.","visual":"Gus on a hoisted block, mason with bubble, Gus shoved off"},
+ {"text":"For the grand finale, more than a hundred years later, trains still cross it every day, on a World Heritage railway.","visual":"two trains, orbit around the viaduct"},
+ {"text":"And that, my friend, is how you design the Landwasser Viaduct in Filisur.","say":"And that, my friend, is how you design the Lahnd-vasser Viaduct in Fill-ee-soor.","visual":"golden hour hero shot, title label"},
+ {"text":"Follow, and Gus picks the next building.","visual":"Gus on the parapet near the tunnel, camera moves in"}
+]}

@@ -1,0 +1,66 @@
+{
+ "building": "Landwasser Viaduct",
+ "city": "Filisur",
+ "architect": "Alexander Acatos (design and site management), built by Müller & Zeerleder for the Rhaetian Railway",
+ "year": 1902,
+ "facts": [
+  {
+   "claim": "Curved, single-track, six-arch limestone railway viaduct over the Landwasser river near Filisur, Graubünden, Switzerland, on the Albula line of the Rhaetian Railway",
+   "source": "https://www.myswitzerland.com/en/experiences/rhaetian-railways-landwasser-viaduct"
+  },
+  {
+   "claim": "65 m high; 136 m long (some sources give 142 m, so length is not spoken)",
+   "source": "https://www.myswitzerland.com/en/experiences/rhaetian-railways-landwasser-viaduct"
+  },
+  {
+   "claim": "Six arches, each spanning 20 m, resting on five piers",
+   "source": "https://en.wikipedia.org/wiki/Landwasser_Viaduct"
+  },
+  {
+   "claim": "Curve radius 100 m, the minimum used on the line; gradient 20 per mille across the bridge",
+   "source": "https://www.ingenieur.de/technik/fachbereiche/bau/wie-ingenieure-den-landwasserviadukt-in-den-fels-setzten/"
+  },
+  {
+   "claim": "The south-eastern abutment sits in a vertical rock face and the track runs straight into the 216 m Landwasser Tunnel",
+   "source": "https://en.wikipedia.org/wiki/Landwasser_Viaduct"
+  },
+  {
+   "claim": "Chief engineer Friedrich Hennings limited the line's maximum gradient to 35 per mille (35 m per km) so it could run without rack sections",
+   "source": "https://www.ingenieur.de/technik/fachbereiche/bau/wie-ingenieure-den-landwasserviadukt-in-den-fels-setzten/"
+  },
+  {
+   "claim": "Derived: dropping 65 m into the gorge and climbing 65 m back out at 35 m per km needs 65/0.035 = about 1.9 km each way, so almost 4 km (3.7 km) of extra track",
+   "value": 4,
+   "source": "derived from the 65 m height and the 35 per mille ruling gradient",
+   "derived": true
+  },
+  {
+   "claim": "Metal (iron and steel) bridges need regular cleaning and repainting to protect them from rust",
+   "source": "https://www.emerald.com/jenhh/article/171/4/168/1278242/An-alternative-corrosion-protection-for-wrought"
+  },
+  {
+   "claim": "The main piers were built without external scaffolding, to cut costs and avoid the risk of floods on the Landwasser",
+   "source": "https://www.ingenieur.de/technik/fachbereiche/bau/wie-ingenieure-den-landwasserviadukt-in-den-fels-setzten/"
+  },
+  {
+   "claim": "In the axes of the three tallest piers, slender iron lattice towers were erected; a crane bridge hung on each tower and an electric winch hoisted the material; the towers were extended upward as the masonry rose and stayed walled in as lost scaffolding",
+   "source": "https://structurae.net/de/bauwerke/landwasserviadukt"
+  },
+  {
+   "claim": "Only the arches used classic wooden centering, reusing the falsework of the Schmittentobel bridge with some adaptations",
+   "source": "https://www.graubuenden.ch/de/sehenswuerdigkeiten/bauwerke/landwasserviadukt"
+  },
+  {
+   "claim": "About 9200 cubic metres of masonry (9,200 m3)",
+   "source": "https://www.ingenieur.de/technik/fachbereiche/bau/wie-ingenieure-den-landwasserviadukt-in-den-fels-setzten/"
+  },
+  {
+   "claim": "Built 1901-1902; first major renovation in 2009, more than 100 years later, while trains kept running",
+   "source": "https://www.myswitzerland.com/en/experiences/rhaetian-railways-landwasser-viaduct"
+  },
+  {
+   "claim": "Still crossed by trains every day; part of the UNESCO World Heritage site Rhaetian Railway in the Albula/Bernina Landscapes (2008)",
+   "source": "https://www.rhb.ch/en/unesco-world-heritage-rhb/"
+  }
+ ]
+}

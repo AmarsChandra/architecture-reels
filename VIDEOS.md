@@ -1,6 +1,6 @@
 # All videos
 
-319 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+320 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -262,6 +262,7 @@
 | [Shanghai Tower](videos/shanghai-tower.mp4) | Shanghai | 2015 | 78 s | [source](buildings/shanghai-tower/) |
 | [The Shard](videos/the-shard.mp4) | London | 2012 | 73 s | [source](buildings/the-shard/) |
 | [Sharp Centre for Design](videos/sharp-centre-for-design.mp4) | Toronto | 2004 | 70 s | [source](buildings/sharp-centre-for-design/) |
+| [The Shed](videos/the-shed-nyc.mp4) | New York | 2019 | 81 s | [source](buildings/the-shed-nyc/) |
 | [Shell Service Station](videos/shell-service-station.mp4) | Winston-Salem, North Carolina, USA | 1930 | 72 s | [source](buildings/shell-service-station/) |
 | [Shukhov Radio Tower (Shabolovka Tower)](videos/shukhov-tower.mp4) | Moscow | 1922 | 77 s | [source](buildings/shukhov-tower/) |
 | [Sigiriya rock fortress](videos/sigiriya.mp4) | Sigiriya, Matale District, Sri Lanka | 477-495 AD | 80 s | [source](buildings/sigiriya/) |

@@ -37,7 +37,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- timeline marks ----------------
   const appear = x => T0(1) + 0.1 + clamp((x - WEST) / (EAST - WEST)) * (D(1) - 0.4);
   const tSusp = T0(4) + 0.25, tFall = atS(/^fall/i, 5, 0.6) ?? T0(5) + 0.9, tGone = T0(6) + 0.1, tSink = T0(7) + 0.2;
-  const tIsl = k => T0(8) + 0.25 + k * 0.32, tFinal = T0(8) + 1.9;
+  const tIsl = k => T0(8) + 0.02 + k * 0.3, tFinal = T0(8) + 1.9;
   const cutOn = t => inS(t, 7) || inS(t, 10, 11) || inS(t, 14) || inS(t, 17);
 
   // ---------------- clipping (cutaway) ----------------
@@ -383,7 +383,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // ---- islands
     islands.forEach(isl => {
       const ord = islOrder.indexOf(isl.k), k = prog(t, tIsl(ord), 0.9, ease.out);
-      isl.g.visible = t >= tIsl(ord); isl.g.position.y = lerp(-34, 0, k);
+      isl.g.visible = t >= tIsl(ord); isl.g.position.y = lerp(-7, 0, k);
       isl.gN.visible = !cut; isl.gC.visible = cut;
     });
 
@@ -555,9 +555,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 cutaway: cars dive under the channel while a ship passes overhead
   dir.follow(T0(17), (t, u) => { const x = lerp(CB + 235, CB + 85, u); return { pos: [x, 4.5, -54], look: [x - 18, -10, 0] }; });
   // S18 golden hero over the island, portal and trestle
-  dir.follow(T0(18), (t, u) => { const cx = CB + 220, a = lerp(2.45, 1.0, ease.smooth(u) * 0.4 + u * 0.6), r = lerp(112, 96, u); return { pos: [cx + Math.sin(a) * r, lerp(28, 19, u), Math.cos(a) * r], look: [cx + 15, 3, 0] }; });
+  dir.follow(T0(18), (t, u) => { const cx = CB + 220, a = lerp(2.45, 0.9, u), r = lerp(112, 94, u); return { pos: [cx + Math.sin(a) * r, lerp(28, 19, u), Math.cos(a) * r], look: [cx + 15, 3, 0] }; });
   // S19 Gus lands on a trestle lamp; camera moves in toward him
-  dir.follow(T0(19), (t, u) => { const d = lerp(1.32, 0.84, u), yaw = lerp(-0.6, 0.55, u), o0 = [11.5 * d, 5.0 * d, 4.5 * d], off = [o0[0] * Math.cos(yaw) + o0[2] * Math.sin(yaw), o0[1], -o0[0] * Math.sin(yaw) + o0[2] * Math.cos(yaw)], H = Math.hypot(off[0], off[2]), pitch = Math.atan2(-off[1], H) + Math.atan(0.62 * Math.tan(25 * Math.PI / 180)); const cam = [PT[0] + off[0], PT[1] + off[1], PT[2] + off[2]]; return { pos: cam, look: [cam[0] - off[0] / H * 20 - 0.6, cam[1] + Math.tan(pitch) * 20, cam[2] - off[2] / H * 20] }; });
+  dir.follow(T0(19), (t, u) => { const d = lerp(1.34, 0.84, u), yaw = lerp(-0.75, 0.7, u), o0 = [11.5 * d, 5.0 * d, 4.5 * d], off = [o0[0] * Math.cos(yaw) + o0[2] * Math.sin(yaw), o0[1], -o0[0] * Math.sin(yaw) + o0[2] * Math.cos(yaw)], H = Math.hypot(off[0], off[2]), pitch = Math.atan2(-off[1], H) + Math.atan(0.62 * Math.tan(25 * Math.PI / 180)); const cam = [PT[0] + off[0], PT[1] + off[1], PT[2] + off[2]]; return { pos: cam, look: [cam[0] - off[0] / H * 20 - 0.6, cam[1] + Math.tan(pitch) * 20, cam[2] - off[2] / H * 20] }; });
 
   dir.punch([TSTOP, t176, tFall + 0.2, t4, t30, t300, t37, t10, tSank0 + 0.3, t2600, t64, T0(18) + 0.5]
     .filter(x => x != null).map(t => ({ t, amount: 6 })));
