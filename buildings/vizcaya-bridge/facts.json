@@ -1,0 +1,62 @@
+{
+ "building": "Vizcaya Bridge (Puente de Bizkaia / Puente Colgante)",
+ "city": "Portugalete and Getxo, near Bilbao",
+ "architect": "Alberto de Palacio y Elissague (engineering with Ferdinand Arnodin)",
+ "year": 1893,
+ "facts": [
+  {
+   "claim": "Problem: link Portugalete and Getxo across the mouth of the Nervion without obstructing shipping into the port of Bilbao",
+   "solution": "A transporter bridge: a high fixed span leaves the channel clear while a suspended gondola carries the traffic",
+   "source": "https://www.archdaily.com/1092338/movement-innovation-and-memory-the-bizkaia-bridge-between-engineering-and-heritage"
+  },
+  {
+   "claim": "Before the bridge, close to half a million people (about 500,000) a year rowed back and forth between Portugalete and Getxo",
+   "source": "https://turismo.euskadi.eus/en/top10/cultural-heritage/portugaletes-bizkaia-transporter-bridge/webtur00-content/en/"
+  },
+  {
+   "claim": "Problem: a low fixed bridge would block the masts of ships on a navigable river; on low banks a high fixed bridge needs long approach ramps that take too much space; transporter bridges arose where those ramps were impractical",
+   "solution": "Keep the span high and carry traffic at bank level in a hanging gondola",
+   "source": "https://en.wikipedia.org/wiki/Transporter_bridge"
+  },
+  {
+   "claim": "Ferries were judged unreliable at transporter-bridge sites because of tides and currents (e.g. Newport, where the river is not navigable at low tide)",
+   "source": "https://googlesightseeing.com/2014/09/transporter-bridges"
+  },
+  {
+   "claim": "The bridge is about 45 m high with a span of 160 m; it merged 19th-century ironworking traditions with the then new lightweight technology of twisted steel ropes",
+   "source": "https://whc.unesco.org/en/list/1217/"
+  },
+  {
+   "claim": "The upper walkway sits about 45 m above the ria; the lattice towers reach 51 m in total height",
+   "source": "https://www.euskadi.eus/el-puente-bizkaia/web01-a2kulonz/es/"
+  },
+  {
+   "claim": "Ferdinand Arnodin, who engineered the bridge with Palacio, had invented a twisted steel cable for suspension bridges in 1874",
+   "source": "https://gracesguide.co.uk/Ferdinand_Arnodin"
+  },
+  {
+   "claim": "The gondola hangs from a carriage (trolley) that runs along rails on the upper horizontal beam, so ships pass underneath while it crosses",
+   "source": "https://en.wikipedia.org/wiki/Vizcaya_Bridge"
+  },
+  {
+   "claim": "Gondola capacity: 6 cars and 200 passengers (100 in each cabin)",
+   "source": "https://puente-colgante.com/en/aspectos-tecnicos-e-innovacion/"
+  },
+  {
+   "claim": "The gondola crosses in about one and a half minutes (90 seconds)",
+   "source": "https://hakaimagazine.com/article-short/bridge-will-move-you/"
+  },
+  {
+   "claim": "Opened on 28 July 1893; the world's first transporter bridge and the oldest still operating",
+   "source": "https://www.euskadi.eus/puente-colgante-de-bizkaia/patrimonio-mundial-euskadi/web01-a1donjak/es"
+  },
+  {
+   "claim": "Damaged in June 1937; reconstruction began in 1939 and service reopened on 19 June 1941",
+   "source": "https://puente-colgante.com/en/historia/la-guerra-civil/"
+  },
+  {
+   "claim": "Still in daily use, carrying vehicles and pedestrians; UNESCO World Heritage Site since 2006",
+   "source": "https://www.aaa.com/tripcanvas/attraction/vizcaya-bridge-puente-de-vizcaya-VA17180"
+  }
+ ]
+}

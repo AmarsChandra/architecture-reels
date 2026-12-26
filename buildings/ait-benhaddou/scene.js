@@ -298,7 +298,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- night helper ----------------
   const dayBgHolder = { tex: scene.background };
-  const nightCol = new THREE.Color('#1c2846'), dayCol = new THREE.Color(P.sky), fogDay = new THREE.Color(P.skyHorizon), fogNight = new THREE.Color('#2a3656');
+  const nightCol = new THREE.Color('#34467a'), dayCol = new THREE.Color(P.sky), fogDay = new THREE.Color(P.skyHorizon), fogNight = new THREE.Color('#2a3656');
   const nightK = t => {
     const a = (s0, s1, r0) => (t >= s0 && t < s1 ? prog(t, r0, 0.5) : 0);
     return Math.max(a(T0(8), T0(9), T0(8) + D(8) * 0.5), a(T0(10), T0(11), T0(10) + D(10) * 0.52));
@@ -311,7 +311,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (scene.background && scene.background.isTexture) dayBgHolder.tex = scene.background;
     if (nk > 0) {
       scene.background = dayCol.clone().lerp(nightCol, nk); scene.fog.color.copy(fogDay).lerp(fogNight, nk);
-      hemi.intensity = 1.5 - 1.05 * nk; sun.intensity = 2.6 * (1 - 0.85 * nk);
+      hemi.intensity = 1.5 - 0.7 * nk; sun.intensity = 2.6 * (1 - 0.6 * nk);
     } else {
       scene.background = dayBgHolder.tex; sun.intensity = 2.6;
       if (t < T0(19) - 0.3) { scene.fog.color.copy(fogDay); hemi.intensity = 1.5; }
@@ -408,7 +408,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.userData.flap(t, k < 0.98 || (t > T0(16) + 1.9 && t < T0(16) + 2.3));
     } else if (t >= T0(19) + 1.2) {
       gOn = true; const k = prog(t, T0(19) + 1.2, 1.6, ease.out);
-      gus.position.set(gusSpot.x + lerp(14, 0, k), gusSpot.y + lerp(9, 0, k), gusSpot.z + lerp(12, 0, k)); gus.rotation.y = 2.45 + Math.sin(t * 2.2) * 0.12 * (k > 0.98); gus.userData.flap(t, k < 0.98);
+      gus.position.set(gusSpot.x + lerp(14, 0, k), gusSpot.y + lerp(9, 0, k), gusSpot.z + lerp(12, 0, k)); gus.rotation.y = 2.3 + Math.sin(t * 2.6) * 0.25 * (k > 0.98); gus.userData.flap(t, k < 0.98 || (t > T0(20) && Math.sin((t - T0(20)) * 4) > 0.4));
       gus.scale.setScalar(t >= T0(20) ? 1.6 : 1.3);
     }
     if (t < T0(19)) gus.scale.setScalar(1.3);
@@ -440,9 +440,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: low fast run along the riverbed through the palms toward the hill
   dir.follow(0, (t, u) => { const x = lerp(-250, -120, u); return { pos: [x, 4.2 + 2.5 * u, 89 - 6 * u], look: [x + 40, 3 + 4 * u, 70 - 12 * u] }; });
   // S1-S2 huts, raiders crest the plain behind them
-  dir.add({ t0: T0(1), from: { pos: [-78, 6, 98], look: [-64, 2.5, 72] }, to: { pos: [-56, 7, 95], look: [-74, 3, 66] }, drift: 0.2, push: 0.1 });
+  dir.follow(T0(1), (t, u) => { const x = lerp(-104, -44, u); return { pos: [x, 4.6, 87], look: [lerp(-78, -58, u), 2.2, 70] }; });
   // S3 tracking alongside the caravan
-  dir.follow(T0(3), (t, u) => { const x = cxAt(t); return { pos: [x + 9 - 6 * u, H(x, 80) + 5.5, 82], look: [x - 6 - 4 * u, H(x, 64) + 2.5, 62] }; });
+  dir.follow(T0(3), (t, u) => { const x = cxAt(t) + lerp(12, -17, u); return { pos: [x, H(x, 72) + 3.2, 72.5], look: [x - 7, H(x, 58) + 2.2, 56] }; });
   // S4 crane up as the ksar rises
   dir.add({ t0: T0(4), from: { pos: [-118, 16, 128], look: [-10, 10, 10] }, to: { pos: [-70, 52, 112], look: [0, 18, 0] }, drift: 0.25, push: 0.05 });
   // S5-S6 dive to the formwork, then circle it
@@ -455,19 +455,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S7 bricks on top
   dir.add({ t0: T0(7), from: { pos: [AXs - 9, A.y + 3.5, AZs + 9.5], look: [AXs - 1, A.y + 3.0, AZs] }, to: { pos: [AXs + 7, A.y + 5.5, AZs + 9], look: [AXs + 1, A.y + 3.0, AZs] }, push: 0.05, drift: 0.1 });
   // S8 cutaway, sun arcs
-  dir.add({ t0: T0(8), from: { pos: [BXs + 12, B.y + 9, BZs + 17], look: [BXs, B.y + 4, BZs] }, to: { pos: [BXs - 6, B.y + 7, BZs + 15], look: [BXs, B.y + 4.5, BZs - 1] }, drift: 0.15, push: 0.05 });
+  dir.add({ t0: T0(8), orbit: { center: [BXs, B.y, BZs], radius: 17, radius2: 13.5, height: 8.5, height2: 6, a0: 0.95, a1: -0.45, lookY: 3.8 }, push: 0, drift: 0 });
   // S9-S10 close on the thick wall, then pull round
-  dir.add({ t0: T0(9), from: { pos: [BXs - 2.5, B.y + 5, BZs + 13], look: [BXs - 2.5, B.y + 3.2, BZs - 1] }, to: { pos: [BXs + 6, B.y + 8.5, BZs + 17], look: [BXs, B.y + 4.6, BZs - 1] }, drift: 0.2, push: 0.05 });
+  dir.add({ t0: T0(9), orbit: { center: [BXs, B.y, BZs], radius: 15, radius2: 11.5, height: 9, height2: 6.5, a0: -0.8, a1: 0.65, lookY: 3.2 }, push: 0, drift: 0 });
   // S11 tiny windows + climber
-  dir.add({ t0: T0(11), from: { pos: [BXs + 11, B.y + 3, BZs + 11], look: [BXs + 2, B.y + 2.6, BZs + 4] }, to: { pos: [BXs + 5, B.y + 3.8, BZs + 8.5], look: [BXs + 1.5, B.y + 2.6, BZs + 4] }, push: 0.05, drift: 0.15 });
+  dir.add({ t0: T0(11), from: { pos: [BXs + 13, B.y + 3, BZs + 10], look: [BXs + 3, B.y + 2.6, BZs + 4] }, to: { pos: [BXs - 3, B.y + 4.8, BZs + 10], look: [BXs + 2, B.y + 2.6, BZs + 4] }, push: 0.1, drift: 0.2 });
   // S12-S13 rain then plaster, slow orbit
-  dir.add({ t0: T0(12), orbit: { center: [BXs, B.y, BZs], radius: 20, radius2: 15, height: 9, height2: 5.5, a0: 0.75, a1: -0.55, lookY: 3.5 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(12), orbit: { center: [BXs, B.y, BZs], radius: 19, radius2: 15, height: 9, height2: 5.5, a0: 1.05, a1: -0.75, lookY: 3.5 }, push: 0, drift: 0 });
   // S14 skim the rooftops up the hill
   dir.follow(T0(14), (t, u) => { const x = lerp(-30, -14, u), z = lerp(60, 34, u); const y = Math.max(maxTopNear(x, z, 10), maxTopNear(x + 3, z - 8, 8)) + 3.2; return { pos: [x, y, z], look: [x + 6, y - 5, z - 20] }; });
   // S15 the featured tower grows
-  dir.add({ t0: T0(15), from: { pos: [FX - 16, FY + 7, FZ + 25], look: [FX, FY + 7, FZ] }, to: { pos: [FX - 4, FY + 13, FZ + 22], look: [FX, FY + 9.5, FZ] }, push: 0.05, drift: 0.15 });
+  dir.add({ t0: T0(15), orbit: { center: [FX, FY, FZ], radius: 24, radius2: 17, height: 7, height2: 13, a0: -1.0, a1: 0.25, lookY: 8.5 }, push: 0, drift: 0 });
   // S16 Gus gets plastered
-  dir.add({ t0: T0(16), from: { pos: [gusLedge.x + 6, gusLedge.y + 2.5, gusLedge.z + 8], look: [gusLedge.x + 0.5, gusLedge.y + 0.9, gusLedge.z] }, to: { pos: [gusLedge.x + 1.6, gusLedge.y + 1.8, gusLedge.z + 5.2], look: [gusLedge.x + 0.2, gusLedge.y + 1.1, gusLedge.z] }, push: 0, drift: 0.12 });
+  dir.add({ t0: T0(16), from: { pos: [gusLedge.x + 7, gusLedge.y + 2.8, gusLedge.z + 7], look: [gusLedge.x + 0.5, gusLedge.y + 0.9, gusLedge.z] }, to: { pos: [gusLedge.x - 1.8, gusLedge.y + 1.6, gusLedge.z + 5.2], look: [gusLedge.x + 0.2, gusLedge.y + 1.1, gusLedge.z] }, push: 0, drift: 0.25 });
   // S17 agadir orbit
   dir.add({ t0: T0(17), orbit: { center: [0, AY, 0], radius: 44, radius2: 34, height: 22, height2: 15, a0: 0.9, a1: -0.15, lookY: 5 }, push: 0, drift: 0 });
   // S18 orbit the whole ksar
@@ -475,7 +475,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19 golden reveal: rise from the riverbank palms
   dir.add({ t0: T0(19), from: { pos: [35, 8, 135], look: [5, 14, 20] }, to: { pos: [-20, 38, 118], look: [0, 22, 0] }, ease: ease.cruise, push: 0, drift: 0.1 });
   // S20 Gus on the agadir parapet, camera pushes toward him
-  dir.add({ t0: T0(20), from: { pos: [gusSpot.x - 5.5, gusSpot.y + 2.6, gusSpot.z - 4.5], look: [gusSpot.x + 0.1, gusSpot.y - 0.35, gusSpot.z + 0.1] }, to: { pos: [gusSpot.x - 4.2, gusSpot.y + 2.3, gusSpot.z - 3.4], look: [gusSpot.x + 0.1, gusSpot.y + 0.25, gusSpot.z + 0.1] }, ease: ease.linear, push: 0, drift: 0.06 });
+  dir.add({ t0: T0(20), from: { pos: [gusSpot.x - 6.2, gusSpot.y + 2.8, gusSpot.z - 3.2], look: [gusSpot.x + 0.1, gusSpot.y - 0.35, gusSpot.z + 0.1] }, to: { pos: [gusSpot.x - 3.4, gusSpot.y + 2.2, gusSpot.z - 4.6], look: [gusSpot.x + 0.1, gusSpot.y + 0.25, gusSpot.z + 0.1] }, ease: ease.linear, push: 0, drift: 0.3 });
 
   dir.punch([T0(2), T0(5), T0(9), T0(14), at(/raiders/i, T0(3)), at(/never/i, T0(13)), at(/plastered/i, T0(16)), at(/seventeenth|17/i, T0(18)), at(/1987|nineteen/i, T0(18)), T0(19) + 0.6].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

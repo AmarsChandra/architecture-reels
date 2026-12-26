@@ -12,6 +12,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const updaters = [], sfx = [];
   const on = f => updaters.push(f);
   const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const TH_C = -0.42;
 
   const M = {
     wall: kit.mat(0xefe8da), tile: kit.mat(0xb5532f), door: kit.mat(0x6b4a2e), win: kit.mat(0x2f3a44),
@@ -63,6 +64,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // summit shrubs
     for (let k = 0; k < 8; k++) { const a = rS() * 6.28, d = rS() * 0.8 * pl.R0; const m = new THREE.Mesh(shrubGeo, shrubMat); m.position.set(pl.x + Math.sin(a) * d, pl.topY(Math.sin(a) * d, Math.cos(a) * d) + 0.3, pl.z + Math.cos(a) * d); m.scale.set(1.5, 0.8, 1.5); scene.add(m); if (n === 0) m.visible = false; }
   });
+  // summit trees + garden on the main pillar (kept off the building footprints)
+  for (const [x, z] of [[-14, -12], [-9, -14], [4, -15], [9, -13], [-17, 8], [-12, 12], [14, 10], [16, -1], [-4, 15], [-18, -3]]) { const tr = kit.tree(scene, [x, P0.topY(x, z) - 0.2, z], 1.3); }
+  for (let i = 0; i < 5; i++) kit.box(scene, [5, 0.25, 0.9], 0x6f9a4a, [-6 + 0, P0.topY(-6, 9) - 0.05, 7.5 + i * 1.3]);
   // scree at the foot
   const screeMat = new THREE.MeshStandardMaterial({ color: 0x9a9184, flatShading: true, roughness: 1 });
   for (let k = 0; k < 60; k++) { const th = rS() * 6.28; const p = P0.at(th, 0, 1 + rS() * 6); const m = new THREE.Mesh(shrubGeo, screeMat); m.position.set(p.x, 0.3, p.z); m.scale.setScalar(0.8 + rS() * 1.6); m.rotation.set(rS() * 3, rS() * 3, 0); m.castShadow = true; scene.add(m); }
@@ -79,7 +83,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const rT = rng(9);
   for (let i = 0; i < 160; i++) { const x = -220 + rT() * 440, z = 22 + rT() * 160; if (Math.abs(x + 40) < 10 && z < 100) continue; if (Math.hypot(x, z) < 30) continue; kit.tree(scene, [x, 0, z], 1.1 + rT() * 1.1); }
-  for (let i = 0; i < 90; i++) { const a = rT() * 6.28, d = 26 + rT() * 30; const x = Math.sin(a) * d, z = Math.cos(a) * d; if (z > 20 && Math.abs(x) < 8) continue; kit.tree(scene, [x, 0, z], 1.2 + rT() * 1.2); }
+  for (let i = 0; i < 90; i++) { const a = rT() * 6.28, d = 26 + rT() * 30; const x = Math.sin(a) * d, z = Math.cos(a) * d; if (z > 20 && Math.abs(x) < 8) continue; if (Math.abs(Math.atan2(x, z) - TH_C) < 0.7 || Math.abs(Math.atan2(x, z) - 1.0) < 0.35) continue; solids.push(kit.tree(scene, [x, 0, z], 1.2 + rT() * 1.2)); }
   // traffic + people
   const cars = [];
   for (let n = 0; n < 16; n++) { const dirn = n % 2 ? 1 : -1; cars.push({ g: kit.car(scene, [0, 0, 0], P.cars[n % P.cars.length]), z: dirn > 0 ? 42.5 : 45.5, v: dirn * (10 + (n % 4) * 2), x0: n * 41 }); }
@@ -120,7 +124,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 14; n++) { const p = tinted(tourMats[n % 5]); p.visible = false; tourists.push({ p, n }); }
 
   // ---------------- climber, pegs, ladders (front face, th = TH_C) ----------------
-  const TH_C = -0.42;
   const pegs = [];
   for (let y = 2; y < H - 1; y += 2.2) { const a = P0.at(TH_C, y, -0.3), b = P0.at(TH_C, y + 0.25, 0.9); const m = kit.rod(scene, a.toArray(), b.toArray(), 0.07, 0, { material: M.woodL }); m.visible = false; pegs.push({ m, y }); }
   const LADL = 6.6, ladders = [];
@@ -168,15 +171,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let k = 0; k < 6; k++) { const m = new THREE.Mesh(loadGeo, M.stone); m.position.set(Math.cos(k) * 0.9, -2.6 + (k % 2) * 0.8, Math.sin(k * 1.7) * 0.9); m.rotation.y = k; m.castShadow = true; net.add(m); loadStones.push(m); }
   const loadBeam = kit.box(net, [0.4, 0.4, 5.2], 0, [0.4, -1.1, 0], { material: M.woodL, center: true }); loadBeam.rotation.x = 0.35;
   const loadTiles = kit.box(net, [1.3, 0.5, 1.0], 0, [-0.8, -1.7, 0.4], { material: M.tile, center: true });
-  const passenger = kit.person(net, [0, -3.4, 0], 0.95); passenger.visible = false;
+  const passenger = kit.person(net, [0.7, -2.1, 0.5], 0.95); passenger.visible = false;
   const frays = [];
   for (let k = 0; k < 7; k++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.7, 4), M.rope); scene.add(m); m.visible = false; frays.push(m); }
   const placeNet = y => { net.position.set(0, y, netZ); netRope.position.set(0, pulleyY, netZ); netRope.scale.y = Math.max(0.1, pulleyY - y - 0.2); };
 
   // ---------------- summit: pile, church, cells with balconies ----------------
   const pile = [];
-  for (let k = 0; k < 26; k++) {
-    const x = 4 + (k % 4) * 1.3, z = 3 + Math.floor(k / 4) % 3 * 1.1, lvl = Math.floor(k / 12);
+  for (let k = 0; k < 40; k++) {
+    const x = 2 + (k % 5) * 1.3, z = 2 + Math.floor(k / 5) % 3 * 1.1, lvl = Math.floor(k / 15);
     const m = kit.box(scene, k % 5 === 4 ? [4.6, 0.4, 0.4] : [1.1, 0.8, 0.9], 0, [x, P0.topY(x, z) + lvl * 0.8, z], { material: k % 5 === 4 ? M.woodL : k % 7 === 3 ? M.tile : M.stone }); m.visible = false; pile.push(m);
   }
   const ch = church(scene, M, [-2, P0.topY(-2, -5) - 0.2, -5], 0.95, 0.2); ch.visible = false;
@@ -209,7 +212,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const minis = [];
   [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13].forEach((pi, n) => {
     const pl = pillars[pi], g = new THREE.Group(); g.position.set(pl.x, pl.topY(0, 0) - 1.2, pl.z); g.rotation.y = n * 1.3; scene.add(g);
-    const s = pl.R0 / 20;
+    const s = pl.R0 / 20 * 1.35;
     church(g, M, [0, 0, -2 * s], 0.7 * s, 0);
     bx(g, [6 * s, 7, 12 * s], M.wall, [7 * s, -3, 1 * s]); gableRoof(g, 12 * s, 6 * s, 1.8, M.tile, [7 * s, 4, 1 * s]).rotation.y = Math.PI / 2;
     bx(g, [5 * s, 9, 5 * s], M.towerStone, [-8 * s, -3, 3 * s]); pyrRoof(g, 5 * s, 5 * s, 2.2, M.tile, [-8 * s, 6, 3 * s]);
@@ -219,22 +222,25 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // Gus
   const gus = kit.pigeon(scene, 1.0); gus.visible = false;
-  const gusRoof = V3(1.2, towerTopY - 0.05, roomCz);
+  const armY = roofY - 0.45;
+  bx(tower, [0.4, 0.4, 3.9], M.wood, [0, armY - 0.2, roomZ1 + 0.75]);
+  const gusRoof = V3(0, armY + 0.2, roomZ1 + 2.3);
 
   // ---------------- labels ----------------
   const L = (txt, p, h, o) => { const s = kit.label(scene, txt, p, h, o); s.visible = false; return s; };
   const lbl300 = L('~300 m', [0, H + 22, 0], 7);
   const lblWinch = L('HAND WINCH', [0, floorY + 7.3, drumZ], 1.5);
-  const counter = textSprite(scene, '22 YEARS', [0, H + 23, 0], 4.5); counter.visible = false;
-  const lblDays = L('20 DAYS', [0, H + 23, 0], 4.5);
+  const counter = textSprite(scene, '22 YEARS', [0, H + 19, 0], 4.5); counter.visible = false;
+  const lblDays = L('20 DAYS', [0, H + 19, 0], 4.5);
   const lblFree = L('FREE RIDE', [0, 0, 0], 1.1);
   const lblBreak = L('NEW ROPE? WHEN IT BREAKS', [0, 0, 0], 0.9);
-  const lbl24 = L('24 MONASTERIES', [0, 230, -80], 18);
+  const lbl24 = L('24 MONASTERIES', [0, 152, -80], 13);
   const lbl1920 = L('1920s', [0, 0, 0], 6);
   const title = L('METEORA', [0, H + 40, 0], 13);
   const sub = L('Thessaly, Greece', [0, H + 30, 0], 5);
   const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 0.75); nextB.visible = false;
 
+  const dirRef = {};
   const pop = (o, t, t0, dur = 0.45) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));
   const show = (o, t, a, b) => { o.visible = t >= a && t < b; if (o.visible) pop(o, t, a); };
   sun.target.position.set(0, 50, -20);
@@ -249,7 +255,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t < T0(14)) return lerp(74, 90, clamp((t - T0(13)) / (T0(14) - T0(13))));
     return NET_TOP;
   };
-  const climbY = t => t < T0(5) ? 0 : t < T0(6) ? lerp(24, 62, (t - T0(5)) / D(5)) : H;
+  const climbY = t => t < T0(5) ? 0 : t < T0(6) ? lerp(22, 72, (t - T0(5)) / D(5)) : H;
 
   // ---------------- timeline ----------------
   on(t => {
@@ -278,7 +284,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     });
     raiders.forEach(r => {
       r.p.visible = t >= T0(2) && t < T0(4); if (!r.p.visible) return;
-      const s = -0.06 + (t - T0(2)) * 0.035 - r.n * 0.016;
+      const s = -0.03 + (t - T0(2)) * 0.05 - r.n * 0.016;
       let p; if (s < 0) { const a = stairAt(0, 1.6); p = a.clone().add(V3(Math.sin(1.0) * -s * 200, 0, Math.cos(1.0) * -s * 200)); p.y = 0.1; } else p = stairAt(s);
       r.p.position.copy(p); r.p.position.y += Math.abs(Math.sin(t * 8 + r.n)) * 0.12; r.p.rotation.y = 1.0;
     });
@@ -335,7 +341,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     frays.forEach((m, k) => {
       m.visible = loaded === 3 && t > T0(13) + 1.6; if (!m.visible) return;
       const a = k / frays.length * Math.PI * 2, tw = Math.sin(t * 11 + k) * 0.15;
-      m.position.set(Math.cos(a) * 0.2, nY + 6.2, netZ + Math.sin(a) * 0.2); m.rotation.set(Math.sin(a) * (0.9 + tw), 0, -Math.cos(a) * (0.9 + tw));
+      m.position.set(Math.cos(a) * 0.2, nY + 3.6, netZ + Math.sin(a) * 0.2); m.rotation.set(Math.sin(a) * (0.9 + tw), 0, -Math.cos(a) * (0.9 + tw));
     });
 
     // S11 pile grows for "22 years", then the church snaps together in "20 days"
@@ -353,13 +359,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gOn = true; gus.scale.setScalar(0.85);
       gus.position.set(0.35, nY - 0.45, netZ + 1.6); gus.rotation.set(0, 0.9 + Math.sin(t * 1.6) * 0.35, 0); gus.userData.flap(t, false);
     } else if (t >= T0(18) + 1.4) {
-      gOn = true; gus.scale.setScalar(1.0); const k = prog(t, T0(18) + 1.4, 1.4, ease.out);
-      gus.position.set(lerp(18, gusRoof.x, k), lerp(H + 30, gusRoof.y, k), lerp(netZ + 20, gusRoof.z, k)); gus.rotation.set(0, 0.6 + (k > 0.98 ? Math.sin(t * 2.2) * 0.25 : 0), 0); gus.userData.flap(t, k < 0.98);
+      gOn = true; gus.scale.setScalar(1.1); const k = prog(t, T0(18) + 1.4, 1.4, ease.out);
+      gus.position.set(lerp(18, gusRoof.x, k), lerp(H + 30, gusRoof.y, k), lerp(netZ + 20, gusRoof.z, k)); gus.rotation.set(0, -0.38 + (k > 0.98 ? Math.sin(t * 2.2) * 0.25 : 0), k > 0.98 ? Math.sin(t * 5) * 0.08 : 0); gus.userData.flap(t, k < 0.98);
+      if (t >= T0(19) && dirRef.d) { dirRef.d.apply(t); const c = camera.position; gus.rotation.y = -Math.atan2(c.z - gus.position.z, c.x - gus.position.x) + Math.sin(t * 2.2) * 0.2; }
     }
     gus.visible = gOn;
     lblFree.position.set(0.4, nY + 1.35, netZ + 1.6); show(lblFree, t, T0(12) + 1.4, T0(13));
-    lblBreak.position.set(0, nY + 8.2, netZ + 0.6); show(lblBreak, t, T0(13) + 2.2, T0(14));
-    nextB.position.set(gusRoof.x + 0.7, gusRoof.y + 1.55, gusRoof.z + 0.2); show(nextB, t, T0(19) + 0.4, 1e9);
+    lblBreak.position.set(0, nY + 4.7, netZ + 0.9); show(lblBreak, t, T0(13) + 2.2, T0(14));
+    if (t >= T0(19) && dirRef.d) {
+      camera.updateMatrixWorld(); const rgt = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+      const head = gus.position.clone().add(V3(0, 1.35, 0)); nextB.position.copy(head).addScaledVector(rgt, 0.55).add(V3(0, 0.2, 0));
+    }
+    show(nextB, t, T0(19) + 0.4, 1e9);
 
     // S15 cells and balconies; monks on the summit
     cells.forEach(c => (c.visible = t >= T0(14)));
@@ -373,39 +384,41 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // summit shrubs once the summit is "home"
 
     // S16 monasteries pop onto the other pillars
-    minis.forEach((g, n) => { g.visible = t >= T0(16) + 0.4 + n * 0.32; if (g.visible) g.scale.setScalar(Math.max(0.01, prog(t, T0(16) + 0.4 + n * 0.32, 0.45, ease.back))); });
+    minis.forEach((g, n) => { const ta = T0(16) + 0.2 + n * 0.22; g.visible = t >= ta; if (g.visible) g.scale.setScalar(Math.max(0.01, prog(t, ta, 0.45, ease.back))); });
     show(lbl24, t, T0(16) + 3.2, T0(17));
 
     // S17 tourists on the real steps
-    tourists.forEach(tr => { tr.p.visible = t >= T0(17); if (!tr.p.visible) return; const s = clamp(real - 0.05 - tr.n * 0.035, 0, 1); if (s <= 0) { tr.p.visible = false; return; } const p = stairAt(s); tr.p.position.copy(p); tr.p.position.y += Math.abs(Math.sin(t * 8 + tr.n)) * 0.1; tr.p.rotation.y = stairTh(s) + Math.PI / 2; });
+    const camS = lerp(0.06, 0.68, clamp((t - T0(17)) / (T0(18) - T0(17))));
+    { const lp = stairAt(camS + 0.02, 5); lbl1920.position.set(lp.x, lp.y + 5.0, lp.z); }
+    tourists.forEach(tr => { tr.p.visible = t >= T0(17); if (!tr.p.visible) return; const s = clamp(camS + 0.06 - tr.n * 0.012, 0, 1); if (s <= 0.01 || s > real) { tr.p.visible = false; return; } const p = stairAt(s); tr.p.position.copy(p); tr.p.position.y += Math.abs(Math.sin(t * 8 + tr.n)) * 0.1; tr.p.rotation.y = stairTh(s) + Math.PI / 2; });
     show(lbl1920, t, T0(17) + 1.0, T0(18));
 
     show(title, t, T0(18) + 0.4, T0(19)); show(sub, t, T0(18) + 0.9, T0(19));
   });
 
   // ---------------- camera ----------------
-  const dir = new Director(camera);
+  const dir = new Director(camera); dirRef.d = dir;
   const st = (s, off) => stairAt(s, off).toArray();
   const look = (s, dy = 0) => { const p = stairAt(s, 1.6); return [p.x, p.y + dy, p.z]; };
   const C = (th, y, off) => P0.at(th, y, off).toArray();
   const g = gusRoof;
-  dir.add({ t0: 0, from: { pos: [-62, 5, 92], look: [-30, 10, 40] }, to: { pos: [18, 52, 74], look: [0, 112, 0] }, ease: ease.linear, push: 0, drift: 0.1 })                 // S0 hook: over roofs, up the pillar
-    .add({ t0: T0(1), orbit: { center: [P0.at(1.15, 25, 0).x, 25, P0.at(1.15, 25, 0).z], radius: 34, radius2: 26, height: 2, height2: 14, a0: 1.65, a1: 0.95, lookY: 2 }, push: 0 })   // S1 steps carved
-    .add({ t0: T0(2), from: { pos: C(0.85, 6, 15), look: look(0.02, 0) }, to: { pos: C(1.0, 22, 13), look: look(0.12, 0) }, ease: ease.linear, push: 0, drift: 0.2 })          // S2-3 raiders climb
+  dir.add({ t0: 0, from: { pos: [-62, 5, 92], look: [-30, 2, 40] }, to: { pos: [18, 52, 74], look: [0, 112, 0] }, ease: ease.linear, push: 0, drift: 0.1 })                 // S0 hook: over roofs, up the pillar
+    .add({ t0: T0(1), orbit: { center: [P0.at(1.15, 25, 0).x, 25, P0.at(1.15, 25, 0).z], radius: 40, radius2: 28, height: 0, height2: 14, a0: 2.45, a1: 1.45, lookY: 4 }, push: 0 })   // S1 steps carved
+    .add({ t0: T0(2), from: { pos: C(0.45, 5, 15), look: look(0.0, 0) }, to: { pos: C(1.4, 33, 11), look: look(0.28, 0) }, ease: ease.linear, push: 0, drift: 0.4 })          // S2-3 raiders climb
     .add({ t0: T0(4), orbit: { center: [P0.at(1.5, 40, 0).x, 40, P0.at(1.5, 40, 0).z], radius: 70, height: 10, a0: 1.75, a1: 1.3, lookY: 5 }, push: 0.05 })                       // S4 stairs crumble
-    .add({ t0: T0(5), from: { pos: C(TH_C + 0.38, 26, 11), look: C(TH_C, 25, 1) }, to: { pos: C(TH_C + 0.3, 64, 10), look: C(TH_C, 62.5, 1) }, ease: ease.linear, push: 0, drift: 0.2 }) // S5 pegs + ladders
+    .add({ t0: T0(5), from: { pos: C(TH_C + 0.75, 24, 12), look: C(TH_C, 23, 1) }, to: { pos: C(TH_C - 0.35, 74, 10), look: C(TH_C, 72.5, 1) }, ease: ease.linear, push: 0, drift: 0.2 }) // S5 pegs + ladders
     .add({ t0: T0(6), from: { pos: C(TH_C - 0.12, H + 7, 12), look: C(TH_C, H - 25, 1) }, to: { pos: C(TH_C + 0.12, H + 4, 9), look: C(TH_C, H - 8, 1) }, ease: ease.inOut, push: 0, drift: 0.15 }) // S6 ladders up
-    .add({ t0: T0(7), from: { pos: C(TH_C + 0.45, 5, 13), look: C(TH_C, 5, 1) }, to: { pos: C(TH_C + 0.2, 4, 9), look: C(TH_C, 5.5, 1) }, push: 0, drift: 0.25 })                // S7 beam vs ladder
-    .add({ t0: T0(8), orbit: { center: [0, floorY + 1.5, (twZ0 + netZ) / 2], radius: 19, radius2: 13.5, height: 3, height2: 2, a0: 1.05, a1: 0.25, lookY: 0 }, push: 0 })       // S8-9 tower + winch
+    .add({ t0: T0(7), orbit: { center: C(TH_C, 4.5, 1.5), radius: 13, radius2: 9, height: 2.5, height2: 1.5, a0: TH_C + 1.0, a1: TH_C - 0.6, lookY: 0.5 }, push: 0 })                // S7 beam vs ladder
+    .add({ t0: T0(8), orbit: { center: [0, floorY + 1.5, (twZ0 + netZ) / 2], radius: 19, radius2: 15.5, height: 3, height2: 1.5, a0: 1.05, a1: 0.3, lookY: 0 }, push: 0 })       // S8-9 tower + winch
     .add({ t0: T0(10), from: { pos: [9.5, 7, netZ + 1.5], look: [0, 3.2, netZ] }, to: { pos: [9.5, NET_TOP + 2.5, netZ + 1.5], look: [0, NET_TOP - 1.5, netZ] }, ease: ease.linear, push: 0, drift: 0.1 }) // S10 net rises
-    .add({ t0: T0(11), orbit: { center: [0, H + 4, -1], radius: 40, radius2: 31, height: 16, height2: 10, a0: 0.55, a1: -0.45, lookY: 1 }, push: 0 })                      // S11 pile + church
+    .add({ t0: T0(11), orbit: { center: [0, H + 4, -1], radius: 32, radius2: 25, height: 12, height2: 8, a0: 2.3, a1: 1.4, lookY: 2 }, push: 0 })                      // S11 pile + church
     .add({ t0: T0(12), from: { pos: [6.0, 37.6, netZ + 5.5], look: [0, 35.2, netZ + 0.8] }, to: { pos: [6.0, 77.6, netZ + 5.5], look: [0, 75.2, netZ + 0.8] }, ease: ease.linear, push: 0, drift: 0.22 }) // S12 Gus rides
-    .add({ t0: T0(13), from: { pos: [5.5, 73, netZ + 4.5], look: [0, 71.5, netZ] }, to: { pos: [3.8, 92.8, netZ + 3.2], look: [0, 95.2, netZ] }, ease: ease.linear, push: 0, drift: 0.2 }) // S13 passenger + fraying rope
-    .add({ t0: T0(14), from: { pos: [62, H + 30, 46], look: [6, H + 2, 0] }, to: { pos: [38, H + 11, 16], look: [16, H + 2, -2] }, ease: ease.inOut, push: 0, drift: 0.2 })   // S14-15 balconies
-    .add({ t0: T0(16), orbit: { center: [0, 70, -80], radius: 175, radius2: 140, height: 70, height2: 55, a0: 0.75, a1: 0.05, lookY: 40 }, push: 0 })                       // S16 monasteries everywhere
+    .add({ t0: T0(13), from: { pos: [-9.5, 76.6, netZ + 4.5], look: [0, 75.2, netZ] }, to: { pos: [-7.0, 92.6, netZ + 7.0], look: [0, 91.2, netZ] }, ease: ease.linear, push: 0, drift: 0.3 }) // S13 passenger + fraying rope
+    .add({ t0: T0(14), orbit: { center: [21, H + 4, -1.5], radius: 46, radius2: 13, height: 24, height2: 4, a0: 0.15, a1: 1.95, lookY: 0 }, push: 0 })   // S14-15 balconies
+    .add({ t0: T0(16), from: { pos: [-170, 132, 58], look: [-60, 100, -100] }, to: { pos: [110, 138, 72], look: [40, 102, -100] }, ease: ease.linear, push: 0, drift: 0.05 })                       // S16 monasteries everywhere
     .add({ t0: T0(17), from: { pos: st(0.02, 15), look: look(0.06, 1) }, to: { pos: st(0.62, 15), look: look(0.68, 1) }, ease: ease.linear, push: 0, drift: 0.15 })         // S17 steps + tourists
     .add({ t0: T0(18), orbit: { center: [0, H, 0], radius: 85, radius2: 62, height: 8, height2: 20, a0: 0.95, a1: 0.35, lookY: 14 }, push: 0 })                               // S18 hero
-    .add({ t0: T0(19), from: { pos: [g.x + 6.0, g.y + 1.2, g.z + 4.6], look: [g.x, g.y - 2.0, g.z] }, to: { pos: [g.x + 3.6, g.y + 0.6, g.z + 3.0], look: [g.x, g.y - 1.2, g.z] }, ease: ease.linear, push: 0, drift: 0.25 }); // S19 Gus
+    .add({ t0: T0(19), from: { pos: [g.x + 6.4, g.y + 1.1, g.z - 1.8], look: [g.x, g.y - 0.9, g.z] }, to: { pos: [g.x + 3.4, g.y + 0.7, g.z + 3.0], look: [g.x, g.y - 0.4, g.z] }, ease: ease.linear, push: 0, drift: 0 }); // S19 Gus
 
   const W = words || [];
   const at = re => (W.find(w => re.test(w.w)) || {}).s;

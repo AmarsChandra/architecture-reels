@@ -19,7 +19,7 @@ export function makePillar(parent, { x = 0, z = 0, R0 = 20, H = 100, taper = 0.0
       if (j <= nY) { y = yBot + (H - yBot) * j / nY; rr = r(th, Math.max(0, y)); }
       else { const a = ((j - nY) / nCap) * Math.PI / 2; y = H + capH * Math.sin(a); rr = r(th, H) * Math.cos(a) + (j === nY + nCap ? 0 : 0); }
       const streak = 0.5 + 0.5 * Math.sin(th * 17 + seed + Math.sin(th * 5) * 2), band = 0.5 + 0.5 * Math.sin(y * 0.21 + th * 3);
-      c.copy(cTan).lerp(cGrey, streak * 0.8).lerp(cDark, Math.pow(Math.max(0, Math.sin(th * 29 + seed * 3 + y * 0.01)), 6) * 0.7 * (0.4 + 0.6 * band));
+      c.copy(cTan).lerp(cGrey, streak * 0.8).lerp(cDark, Math.pow(Math.max(0, Math.sin(th * 29 + seed * 3 + y * 0.01)), 3) * 0.85 * (0.4 + 0.6 * band)).multiplyScalar(0.9 + 0.12 * Math.sin(y * 0.9 + th * 7));
       if (j > nY - 1) c.lerp(cTop, j > nY ? 0.75 : 0.3);
       if (y < 3) c.lerp(cGrey, 0.3);
       row.push([Math.sin(th) * rr, y, Math.cos(th) * rr, c.r, c.g, c.b]);
