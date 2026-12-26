@@ -16,15 +16,15 @@
    "visual": "steamboat chugs toward the timber piers"
   },
   {
-   "text": "The riverboat captains demand fifty feet of headroom and a middle span of at least three hundred feet.",
+   "text": "Steamboat captains demand fifty feet of clearance and a middle span of at least three hundred feet.",
    "visual": "steamboat stack hits the low deck, captain bubble, 50 FT / 300 FT"
   },
   {
-   "text": "So you go huge, with just three arches, five hundred and two, five hundred and twenty, and five hundred and two feet long.",
+   "text": "So you go huge: three arches of five hundred and two, five hundred and twenty, and five hundred and two feet.",
    "visual": "timber spans vanish, three ghost arches spring pier to pier, span labels"
   },
   {
-   "text": "Trouble is, the riverbed is loose sand, and every flood scours it out, right where your piers would stand.",
+   "text": "Trouble is, the riverbed is loose sand, and floods scour it away right where your piers stand.",
    "visual": "cutaway of riverbed: sand swirls away from a pier base, scour hole"
   },
   {
@@ -36,7 +36,7 @@
    "visual": "giant iron box hangs over the river from a crane"
   },
   {
-   "text": "You build a giant iron box, open at the bottom, and pump in compressed air to hold back water and sand.",
+   "text": "You sink a giant iron box, open at the bottom, with compressed air holding back the water and sand.",
    "visual": "caisson lowered, air bubbles, chamber clear of water"
   },
   {
@@ -48,7 +48,7 @@
    "visual": "depth gauge runs down to 110 FT, caisson lands on bedrock"
   },
   {
-   "text": "But air that squeezed has a catch: workers who come up too fast can get decompression sickness, the bends.",
+   "text": "But squeezed air has a catch: surface too fast, and workers get decompression sickness, the bends.",
    "visual": "airlock shaft, pressure gauge needle climbs, warning label THE BENDS"
   },
   {
@@ -56,7 +56,7 @@
    "visual": "stone piers stand finished in the river"
   },
   {
-   "text": "With no scaffolding allowed in the river, you build each arch outward from the piers, hanging pieces from temporary towers.",
+   "text": "With no scaffolding allowed in the river, you grow each arch outward from the piers, hung from temporary towers.",
    "visual": "steel arch tubes cantilever out from both piers, held by tie rods from wooden towers"
   },
   {
@@ -68,11 +68,11 @@
    "visual": "Gus lands on the arch tip, bubble 'You're welcome'"
   },
   {
-   "text": "For the grand finale, the city wants proof, and the famous story says an elephant was walked across first.",
+   "text": "For the grand finale, the city wants proof, and the famous story says an elephant walked across first.",
    "visual": "elephant walks across the finished deck, crowd watches"
   },
   {
-   "text": "Then fourteen locomotives roll onto the arches, the bridge holds, and in eighteen seventy four it opens.",
+   "text": "Then fourteen locomotives roll on, the bridge holds, and in eighteen seventy four it opens.",
    "visual": "locomotives with smoke roll across the lower deck, 14 LOCOMOTIVES, 1874"
   },
   {

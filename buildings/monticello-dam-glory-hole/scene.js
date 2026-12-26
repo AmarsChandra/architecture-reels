@@ -360,7 +360,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblQ = L('?', [FX, LIP + 9, FZ], 9);
   const lbl200 = L('200 FT', [FX, (LIP + SHB) / 2 + 12, FZ - 22], 9);
   const lbl28 = L('28 FT', [FX, SHB - 3, FZ - 8], 7);
-  const lblTun = L('2,000 FT TUNNEL', [60, 40, 90], 10);
+  const lblTun = L('2,000 FT TUNNEL', [60, 40, 90], 19);
   const lblGates = L('NO GATES', [FX, LIP + 10, FZ], 5.5);
   const lblFlow = liveLabel(scene, [0, 0, 0], 7, { maxChars: 12 }); lblFlow.userData.anchor = V3(FX, LIP + 16, FZ); lblFlow.visible = false; guarded.push(lblFlow);
   const lblPool = L('½ OLYMPIC POOL / SEC', [FX, LIP + 4, FZ], 4.2);
@@ -410,9 +410,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     setLake(ly, funnelOn && LIP + fOff > Math.min(ly, 84) + 0.3);
     const xray = t >= T0(10) + 0.5 && t < T0(13) ? prog(t, T0(10) + 0.5, 0.6) : 0;
     lakeMat.opacity = 1 - 0.68 * xray; lakeMat.depthWrite = xray < 0.3;
-    rockMatP.opacity = 1 - 0.84 * xray; rockMatP.depthWrite = xray < 0.3; rockMatP.transparent = xray > 0;
+    rockMatP.opacity = 1 - 0.84 * xray; chunkP.visible = xray < 0.5; rockMatP.depthWrite = xray < 0.3; rockMatP.transparent = xray > 0;
     fConc.opacity = 1 - 0.55 * xray; fConc.depthWrite = xray < 0.3;
     xr.visible = xray > 0.05;
+    // S12: opaque hill, tunnel drawn on top as a glowing route (no washed-out x-ray)
+    const s12 = t >= T0(12) && t < T0(13);
+    if (s12) { rockMatP.opacity = 1; rockMatP.depthWrite = true; rockMatP.transparent = false; chunkP.visible = true; lakeMat.opacity = 1; lakeMat.depthWrite = true; fConc.opacity = 1; fConc.depthWrite = true; xr.visible = true; }
+    glowMat.depthTest = !s12; pulseMat.depthTest = !s12; glowMat.opacity = s12 ? 0.95 : 0.85;
+    xr.traverse(o => { if (o.isMesh) o.renderOrder = s12 ? 5 : 0; });
     const sk = spillK(t);
     setRipples(t, ly, sk);
     boats.forEach(b => { const x = -1050 + (((b.x0 + b.v * t) % 700) + 700) % 700; b.g.position.set(x, ly + 0.2, b.z); b.g.rotation.y = b.v > 0 ? 0 : Math.PI; });
@@ -526,7 +531,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // H  S10-S11 x-ray: shaft drops into the hill
   dir.follow(T0(10), lineF([-8, 114, 8], [-34, 103, 28], [FX, 70, FZ], [FX, 52, FZ]));
   // I  S12 follow the tunnel under the hill to the outlet
-  dir.follow(T0(12), lineF([-40, 120, 48], [232, 44, -6], [-30, 30, 108], [165, 6, 36]));
+  dir.follow(T0(12), lineF([-95, 250, -55], [150, 230, -45], [-45, 25, 105], [150, 8, 48]));
   // J  S13 midnight storm, no gates
   dir.follow(T0(13), orbitF(F, 42, 30, 106, 100, 2.6, 1.95, [FX, 86, FZ]));
   // K  S14-S15 above the funnel: half a pool every second
@@ -575,6 +580,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (p.y > RIM - 2 && p.y < RIM + 3 && Math.abs(p.z) > hw(RIM)) msg.push('plateau');
     if (msg.length) bad.push(`${t.toFixed(1)}:${msg.join('+')}`);
   }
+  let dmin = 1e9;
+  for (let t = T0(12); t < T0(13); t += 0.05) { updaters.forEach(f => f(t)); dir.apply(t); damBlocks.forEach(b => { dmin = Math.min(dmin, camera.position.distanceTo(V3(...b.p).setY(Math.min(camera.position.y, b.y0 + 6)))); }); }
+  console.error('S12 min camera-dam distance ' + dmin.toFixed(1));
   if (bad.length) console.error('camera safety: ' + bad.join(' '));
   console.error(`monticello: ${rocks.length + rocksP.length} rock boxes, ${damBlocks.length} dam blocks`);
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };

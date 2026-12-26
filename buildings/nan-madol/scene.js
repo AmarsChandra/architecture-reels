@@ -77,6 +77,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     cliff.instanceMatrix.needsUpdate = true;
   };
   setCliffGap(0.92);
+  const steam = [];
+  for (let i = 0; i < 46; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0xf4f1ec, roughness: 1, flatShading: true, transparent: true, opacity: 0.7 })); m.castShadow = false; m.visible = false; scene.add(m); steam.push({ m, x: Qx - 22 + r() * 44, z: Qz - 4 + r() * 5, o: r(), s: 0.8 + r() * 1.2 }); }
   const quarryCrew = [];
   for (let i = 0; i < 10; i++) quarryCrew.push(kit.person(scene, [Qx - 14 + i * 2.6 + r(), -0.2, Qz + 4 + r() * 3]));
   // the big demo column on the beach (about 6 m) + measuring bar
@@ -84,6 +86,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const bigCol = L.columnsMesh(scene, [{ x: 0, y: 0, z: 0, len: 6, ax: 'x', spin: 0.3, shade: 0.4 }], 0.9, L.colMat(), r);
   bigCol.position.set(BC[0], BC[1] + 0.45, BC[2]);
   const scaleCrew = [kit.person(scene, [BC[0] - 3.8, BC[1], BC[2] + 1.0]), kit.person(scene, [BC[0] + 0.5, BC[1], BC[2] + 1.3]), kit.person(scene, [BC[0] + 3.9, BC[1], BC[2] - 0.6])];
+  const rollers = [-2.2, 0, 2.2].map(dx => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 2.0, 8), kit.mat(0x9b7650)); c.rotation.x = Math.PI / 2; c.position.set(BC[0] + dx, BC[1] + 0.18, BC[2]); c.castShadow = true; scene.add(c); return c; });
   const lever = kit.rod(scene, [BC[0] + 3.4, BC[1] + 0.05, BC[2] + 0.2], [BC[0] + 1.8, BC[1] + 1.6, BC[2] + 0.9], 0.07, 0x6b4a32);
   const barMat = kit.mat(0xe8402f, { unique: true, emissive: 0xe8402f, emissiveIntensity: 0.3 });
   const bar = new THREE.Group(); scene.add(bar);
@@ -211,7 +214,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 0.8); gus.visible = false;
-  const gx = Nx - 6, gz = Nz + 20 - 1.8, gTop = topNear(nanOut, gx, gz, 1.8);
+  const gx = Nx - 6, gz = Nz + 20 - 1.8, gTop = topNear(nanOut, gx, gz, 3.2);
   const nestG = new THREE.Group(); scene.add(nestG); nestG.position.set(gx + 0.9, gTop, gz); nestG.visible = false;
   const twigs = [];
   for (let l = 0; l < 4; l++) for (let k = 0; k < 2; k++) {
@@ -311,12 +314,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const cool = prog(t, T0(4), D(4) + D(5) * 0.65, ease.inOut);
     cliffMat.emissiveIntensity = t < T0(4) ? 0 : 1.5 * (1 - cool);
     cliffSlab.visible = t >= T0(4) && t < T0(5) + D(5) * 0.35;
-    cliffSlab.material.emissiveIntensity = 1.6;
+    cliffSlab.material.emissiveIntensity = 0.9;
     if (t >= T0(4) - 0.1 && t < T0(6) + 0.1) setCliffGap(lerp(1.12, 0.9, prog(t, T0(5) + D(5) * 0.2, D(5) * 0.55, ease.out)));
+    steam.forEach(p => { const u = ((t - T0(4)) / 2.6 + p.o) % 1; p.m.visible = t >= T0(4) && t < T0(6); if (!p.m.visible) return; p.m.position.set(p.x + u * 3, 3 + u * 18, p.z + u * 4); p.m.scale.setScalar(p.s * (0.6 + u * 2.4)); p.m.material.opacity = 0.75 * (1 - u) * (1 - cool * 0.6); });
     quarryCrew.forEach((p, n) => (p.position.y = -0.2 + Math.abs(Math.sin(t * 4 + n)) * 0.12));
     // S6: lever rocks the big column
     const lv = t >= T0(6) && t < T0(7) ? Math.max(0, Math.sin((t - T0(6)) * 3.2)) : 0;
-    bigCol.position.y = BC[1] + 0.45 + lv * 0.25; bigCol.rotation.z = lv * 0.04;
+    const rollX = lerp(-2.5, 2.5, prog(t, T0(6), D(6), ease.linear));
+    bigCol.position.set(BC[0] + rollX, BC[1] + 0.8 + lv * 0.1, BC[2]); bigCol.rotation.z = lv * 0.02;
+    rollers.forEach((c, n) => { c.position.x = BC[0] + rollX * 0.5 + (n - 1) * 2.2; c.rotation.y = -rollX * 3; });
+    scaleCrew[0].position.x = BC[0] + rollX - 3.6; scaleCrew[0].rotation.z = -0.3;
+    bar.position.x = BC[0] + rollX; bar.position.y = BC[1] + 1.9;
     lever.rotation.z = -lv * 0.2;
     bar.visible = t >= T0(6) + 0.6 && t < T0(7); if (bar.visible) bar.scale.x = Math.max(0.01, prog(t, T0(6) + 0.6, 0.6, ease.out));
     scaleCrew.forEach((p, n) => (p.rotation.z = n === 2 ? -lv * 0.3 : Math.sin(t * 3 + n) * 0.05));
@@ -432,19 +440,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(1), from: { pos: [Hx + 15, 7.5, Hz + 16], look: [Hx, 0.8, Hz] }, to: { pos: [Hx + 9, 4.6, Hz + 11], look: [Hx, 1.0, Hz] }, drift: 0.35 })
     .add({ t0: T0(2), from: { pos: [Hx + 9, 4.4, Hz + 9], look: [Hx, 2.3, Hz] }, to: { pos: [Hx + 4.2, 3.4, Hz + 4.6], look: [Hx, 2.6, Hz] }, push: 0.04, drift: 0.2 })
     .add({ t0: T0(3), from: { pos: [Hx - 22, 7, Hz + 14], look: [Hx + 2, 0.5, Hz] }, to: { pos: [Hx - 15, 4.2, Hz + 9], look: [Hx - 2, 0.3, Hz] }, drift: 0.3 })
-    .add({ t0: T0(4), from: { pos: [Qx + 60, 14, Qz + 95], look: [Qx, 6, Qz] }, to: { pos: [Qx + 9, 6, Qz + 24], look: [Qx - 3, 5, Qz - 4] }, push: 0.05, drift: 0.35 })
-    .add({ t0: T0(6), from: { pos: [BC[0] + 9, 3.4, BC[2] + 8], look: [BC[0], 0.8, BC[2]] }, to: { pos: [BC[0] + 1.5, 2.2, BC[2] + 6.8], look: [BC[0] - 1.2, 0.9, BC[2]] }, push: 0.04, drift: 0.4 })
+    .add({ t0: T0(4), orbit: { center: [Qx, 0, Qz - 4], radius: 60, radius2: 21, height: 16, height2: 6.5, a0: 1.1, a1: -0.55, lookY: 6 }, push: 0 })
+    .add({ t0: T0(6), from: { pos: [BC[0] + 9, 3.4, BC[2] + 8], look: [BC[0], 0.8, BC[2]] }, to: { pos: [BC[0] + 1.0, 2.0, BC[2] + 5.2], look: [BC[0] + 1.5, 1.0, BC[2]] }, push: 0.04, drift: 0.7 })
     .add({ t0: T0(7), from: { pos: [Hx + 9, 4.2, Hz + 7], look: [Hx, 0.8, Hz] }, to: { pos: [Hx + 4.8, 2.4, Hz + 3.6], look: [Hx, 0.5, Hz] }, push: 0.05, drift: 0.35 })
     .add({ t0: T0(9), orbit: { center: [Hx, 0, Hz], radius: 19, radius2: 14, height: 9, height2: 5.5, a0: 0.9, a1: -0.5, lookY: 1.2 }, push: 0 })
-    .add({ t0: T0(10), from: { pos: [Hx + 10, 11, Hz + 9], look: [Hx, 0.5, Hz] }, to: { pos: [Hx + 70, 75, Hz + 95], look: [Hx, 0, Hz] }, ease: k => 0.25 * k + 0.75 * k * k * k, drift: 0.3, push: 0 })
+    .add({ t0: T0(10), orbit: { center: [Hx, 0, Hz], radius: 15, radius2: 60, height: 11, height2: 42, a0: 0.7, a1: -1.6, lookY: 0.5 }, ease: k => 0.35 * k + 0.65 * k * k, push: 0 })
     .add({ t0: T0(12), orbit: { center: [10, 0, -30], radius: 125, radius2: 95, height: 62, height2: 40, a0: 0.95, a1: -0.25, lookY: 0 }, push: 0 })
     .add({ t0: T0(13), from: { pos: [-30, 3.3, -79], look: [10, 2.2, -79] }, to: { pos: [72, 3.6, -79], look: [112, 3.0, -76] }, ease: ease.linear, push: 0, drift: 0.02 })
-    .add({ t0: T0(14), from: { pos: [106, 3.0, 4], look: [Nx - 20, 3.5, Nz + 14] }, to: { pos: [108, 8.5, -2], look: [Nx - 18, 4.8, Nz + 10] }, push: 0.04, drift: 0.2 })
-    .add({ t0: T0(15), orbit: { center: [RS[0] - 12, 0, RS[2] + 3], radius: 26, radius2: 18, height: 7, height2: 10, a0: -1.0, a1: 0.35, lookY: 2.0 }, push: 0 })
-    .add({ t0: T0(17), from: { pos: [gx + 5.5, gTop + 2.6, gz + 7.5], look: [gx + 0.6, gTop + 0.6, gz] }, to: { pos: [gx + 2.4, gTop + 1.4, gz + 4.0], look: [gx + 0.8, gTop + 0.6, gz] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(14), orbit: { center: [Nx - 24, 0, Nz + 20], radius: 16, radius2: 11.5, height: 2.5, height2: 8, a0: -0.5, a1: 0.65, lookY: 3.5 }, push: 0 })
+    .add({ t0: T0(15), orbit: { center: [RS[0] - 12, 0, RS[2] + 4], radius: 15, radius2: 11, height: 5, height2: 7.5, a0: -1.4, a1: 0.7, lookY: 1.6 }, push: 0 })
+    .add({ t0: T0(17), from: { pos: [gx + 6.5, gTop + 4.6, gz + 7.5], look: [gx + 1.2, gTop + 0.4, gz] }, to: { pos: [gx + 3.0, gTop + 3.0, gz + 4.6], look: [gx + 1.2, gTop + 0.5, gz] }, push: 0, drift: 0.75 })
     .add({ t0: T0(18), orbit: { center: [20, 0, -60], radius: 120, radius2: 95, height: 48, height2: 36, a0: -0.6, a1: 0.7, lookY: 0 }, push: 0 })
     .add({ t0: T0(19), orbit: { center: [Nx, 0, Nz], radius: 75, radius2: 52, height: 34, height2: 20, a0: -1.25, a1: -0.35, lookY: 1 }, push: 0 })
-    .add({ t0: T0(20), from: { pos: [NWc[0] - 6.5, NWc[1] + 4.6, NWc[2] - 5.0], look: [NWc[0] + 6, NWc[1] - 0.6, NWc[2] + 5] }, to: { pos: [NWc[0] - 3.0, NWc[1] + 3.6, NWc[2] - 6.8], look: [NWc[0] + 6, NWc[1] - 0.6, NWc[2] + 6] }, push: 0, drift: 0.25 });
+    .add({ t0: T0(20), from: { pos: [NWc[0] - 6.5, NWc[1] + 4.6, NWc[2] - 5.0], look: [NWc[0] + 6, NWc[1] - 0.6, NWc[2] + 5] }, to: { pos: [NWc[0] - 3.0, NWc[1] + 3.6, NWc[2] - 6.8], look: [NWc[0] + 6, NWc[1] - 0.6, NWc[2] + 6] }, push: 0, drift: 0.55 });
 
   // punch-zooms on punchlines and numbers
   const W = words || [];
