@@ -257,6 +257,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   let lightFocus = new THREE.Vector3(), lightDir = azEl(0.35, 0.65);
   const setLight = (focus, dir) => { lightFocus.copy(focus); lightDir.copy(dir); if (lightDir.y < 0.3) { lightDir.y = 0.3; } lightDir.normalize(); sun.target.position.copy(lightFocus); sun.position.copy(lightFocus).addScaledVector(lightDir, 350); };
   const towerRise = i => T0(4) + 0.25 + i * 0.22;
+  let tDim = at(/five|^5/i, T0(6)) - 0.2;
 
   // per-frame state shared with the post-camera hook
   const st = { sunOnA: false, sunOnB: false, hud: [] };
@@ -274,7 +275,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       tw.position.y = tw.userData.base + (k < 1 ? Math.sin(t * 40 + i) * 0.08 * (1 - k) : 0);
     });
     gapGlows.forEach((m, i) => { const k = inS(t, 6) ? prog(t, T0(6) + 0.2 + i * 0.08, 0.3) : 0; m.visible = k > 0.01; glowMat.opacity = 0.5 + 0.15 * Math.sin(t * 6); m.scale.set(1, Math.max(0.01, k), 1); });
-    dim.visible = inS(t, 6) && t > at(/five|^5/i, T0(6)) - 0.3;
+    dim.visible = inS(t, 6) && t >= tDim;
     obs.visible = t >= T0(8);
     obs.scale.y = Math.max(0.01, prog(t, T0(8), 0.75, ease.out));
     obsPeople.forEach((p, n) => (p.position.y = (n === 2 ? 0.8 : 0) + Math.abs(Math.sin(t * 5 + n)) * 0.06));
@@ -328,7 +329,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       lf.set(-30, 20, z * 0.6); ld = sunA.dir.clone();
       const [mo, dd] = dateOf(d);
       if (t < T0(13)) st.hud.push([monthL, 0, 0.82, 0.07, popK(t, T0(12) + 0.1), mo]);
-      else if (t < T0(14)) st.hud.push([dateL, 0, 0.66, 0.085, popK(t, T0(13) + 0.1), `${mo} ${dd}`]);
+      else if (t < T0(14)) st.hud.push([dateL, 0, -0.72, 0.085, popK(t, T0(13) + 0.1), `${mo} ${dd}`]);
       else {
         dots.forEach(o => { o.m.visible = true; o.m.material = d >= o.d ? dotMat : dotOff; });
         st.hud.push([lbl10, 0, 0.68, 0.075, popK(t, at(/^ten|^10/i, T0(14)) - 0.2)]);
@@ -363,8 +364,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.copy(from.lerp(gusPerch, k)); gus.position.y += Math.sin(k * Math.PI) * 2;
       gus.rotation.y = k < 0.98 ? -0.7 : Math.PI + 0.15 * Math.sin(t * 2.2);   // lands, then turns to face west
       gus.userData.flap(t, k < 0.98);
-    } else if (t >= T0(20) - 0.6) {
-      gus.visible = true; const k = prog(t, T0(20) - 0.6, 1.6, ease.out);
+    } else if (t >= T0(20) - 1.4) {
+      gus.visible = true; const k = prog(t, T0(20) - 1.4, 1.6, ease.out);
       const from = gusEnd.clone().add(new THREE.Vector3(-30, 16, 24));
       gus.position.copy(from.lerp(gusEnd, k)); gus.position.y += Math.sin(k * Math.PI) * 2;
       gus.rotation.y = k < 0.98 ? 0.6 : Math.PI * 0.9 + 0.2 * Math.sin(t * 2); gus.userData.flap(t, k < 0.98);
@@ -372,7 +373,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // ---------- overlays ----------
     if (inS(t, 4)) { const n = towers.filter((_, i) => t >= towerRise(i)).length; if (n) st.hud.push([cnt13, 0, 0.66, 0.12, popK(t, towerRise(0)) * (1 + 0.12 * Math.max(0, 1 - (t - towerRise(n - 1)) / 0.2)), String(n)]); }
-    if (inS(t, 6) && dim.visible) st.hud.push([lbl5, 'dim', 0.62, 0.085, popK(t, at(/five|^5/i, T0(6)) - 0.2)]);
+    if (inS(t, 6) && dim.visible) st.hud.push([lbl5, 'dim', 0.62, 0.085, popK(t, tDim)]);
     if (inS(t, 7)) st.hud.push(['parallax']);
     if (inS(t, 9) && t > T1(9) - 1.6) st.hud.push([lblObs, 0, 0.66, 0.075, popK(t, T1(9) - 1.6)]);
     if (inS(t, 11)) {
@@ -408,7 +409,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(10), from: { pos: [-163.5, 1.75, 0], look: [0, 6, 0] }, to: { pos: [-148, 2.6, 0], look: [0, 6, 0] }, push: 0, drift: 0, ease: ease.linear })
     .add({ t0: T0(11), from: { pos: g(-151, -7, 2.2), look: [0, 8, -70] }, to: { pos: g(-146, 7, 2.6), look: [0, 8, 74] }, push: 0, drift: 0, fov: 42 })
     .add({ t0: T0(12), fn: followYear, fov: 17, orbit: { center: [0, 0, 0], radius: 1, height: 1, a0: 0, a1: 0 }, push: 0, drift: 0 })
-    .add({ t0: T0(13), from: { pos: [-13, 39, 2], look: [25, 31, 18] }, to: { pos: [-12, 38, 84], look: [25, 31, 100] }, push: 0, drift: 0, ease: ease.linear })
+    .add({ t0: T0(13), from: { pos: [-10.5, 36.5, -30], look: [25, 29.5, -14] }, to: { pos: [-10, 36, 76], look: [25, 29.5, 92] }, push: 0, drift: 0, ease: ease.linear })
     .add({ t0: T0(14), from: { pos: [-24, 41, 36], look: [0, 27, 14] }, to: { pos: [-20, 37, -32], look: [0, 27, -14] }, push: 0.03, drift: 0 })
     .add({ t0: T0(15), from: { pos: g(174, 14, 4.6), look: [0, -2, 0] }, to: { pos: g(144, -14, 3.0), look: [0, -2, 0] }, push: 0, drift: 0 })
     .add({ t0: T0(16), fn: gusShot, fov: 40, ...DUM })
@@ -417,7 +418,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(19), fn: finale, ...DUM });
 
   function finale(t, u) { const k = u, a = lerp(-0.6, -2.9, k), r = lerp(34, 12, ease.out(k)), T = gusEnd.clone().add(new THREE.Vector3(0, 1, 0));
-    const c = new THREE.Vector3(T.x + Math.sin(a) * r, T.y + lerp(10, 3.5, k), T.z + Math.cos(a) * r); return { pos: c.toArray(), look: [T.x, T.y + 0.4 * c.distanceTo(T) * Math.tan(THREE.MathUtils.degToRad(25)), T.z] }; }
+    const c = new THREE.Vector3(T.x + Math.sin(a) * r, T.y + lerp(10, 3.5, k), T.z + Math.cos(a) * r); // aim so Gus (or his landing spot) sits at NDC y = -0.54 (about 77% down the frame), below the caption band
+    const P = gusEnd.clone().add(new THREE.Vector3(0, 1.2, 0));
+    const d = P.clone().sub(c), hz = Math.hypot(d.x, d.z), pv = Math.atan2(d.y, hz) + Math.atan(0.54 * Math.tan(THREE.MathUtils.degToRad(25)));
+    return { pos: c.toArray(), look: [c.x + d.x / hz * Math.cos(pv) * 10, c.y + Math.sin(pv) * 10, c.z + d.z / hz * Math.cos(pv) * 10] }; }
   let sampling = false;
   const post = [
     (t, cam, i) => { const s = dir.shots[i]; if (s.fn) { const u = clamp((t - s.t0) / ((dir.shots[i + 1] ? dir.shots[i + 1].t0 : END) - s.t0)); const r = s.fn(t, u); cam.position.set(...r.pos); cam.lookAt(V3(r.look)); } },
@@ -459,7 +463,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- build-time checks: sample the camera path ----------------
   sampling = true;
   const camPts = [];
-  for (let t = 0; t < END; t += 0.04) { dir.apply(t); camPts.push(camera.position.clone()); }
+  const dimP = new THREE.Vector3(-TD / 2 - 0.6, dimY, DZ); let tOn = null;
+  for (let t = 0; t < END; t += 0.04) { dir.apply(t); camPts.push(camera.position.clone());
+    if (tOn === null && t >= tDim && t < T0(7)) { camera.updateMatrixWorld(); const q = dimP.clone().project(camera); if (q.z < 1 && Math.abs(q.x) < 0.75 && Math.abs(q.y) < 0.9) tOn = t; } }
+  if (tOn !== null) tDim = tOn; console.error(`chankillo: dimension line on screen at ${tDim.toFixed(2)}`);
   sampling = false;
   towerBoxes.forEach((b, i) => { const bad = camPts.filter(p => b.distanceToPoint(p) < 0.6); if (bad.length) console.error(`chankillo: camera within 0.6 m of tower ${i} (${bad.length} samples)`); });
   const near = (x, z, r) => camPts.some(p => Math.abs(p.x - x) < r && Math.abs(p.z - z) < r && Math.hypot(p.x - x, p.z - z) < r);
@@ -484,7 +491,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- sound ----------------
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
   for (let i = 0; i < NT; i += 3) sfx.push({ t: towerRise(i), type: 'thud' });
-  [T0(3) + 1.0, at(/five|^5/i, T0(6)), at(/june/i, T0(11)), T0(11) + 2.4, T0(15) + 0.5, at(/three/i, T0(17)), T0(18) + 0.2, T0(19) + 0.6].filter(x => x != null).forEach(t => sfx.push({ t, type: 'pop' }));
+  [T0(3) + 1.0, tDim, at(/june/i, T0(11)), T0(11) + 2.4, T0(15) + 0.5, at(/three/i, T0(17)), T0(18) + 0.2, T0(19) + 0.6].filter(x => x != null).forEach(t => sfx.push({ t, type: 'pop' }));
   sfx.push({ t: T0(16) + 1.8, type: 'thud' }, { t: at(/pigeon/i, T0(16) + 2) || T0(16) + 4, type: 'ding' }, { t: T0(7) + D(7) / 2, type: 'ding' });
 
   console.error(`chankillo: ${rockList.length} rocks, ${dots.length} day dots, END ${END}`);

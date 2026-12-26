@@ -1,0 +1,87 @@
+{
+ "slug": "segovia-aqueduct",
+ "title": "How the Segovia Aqueduct was designed",
+ "sentences": [
+  {
+   "text": "Your job: carry mountain water into a hilltop town, across a deep valley, with no pumps.",
+   "visual": "fast low dolly through a dry hilltop town, people with jugs at an empty fountain"
+  },
+  {
+   "text": "So you start simple: a stone channel from a mountain river, about fifteen kilometres long, sloping gently downhill.",
+   "visual": "channel grows from mountains toward the town, blue water pulses, label 15 km"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "punch in on the water in the channel"
+  },
+  {
+   "text": "Mountain water is full of sand, and sand would clog your channel in no time.",
+   "visual": "brown sand piles up in the channel, flow chokes, red"
+  },
+  {
+   "text": "Easy fix: settling tanks, where the water slows down and the sand sinks to the bottom.",
+   "visual": "stone tank house, water swirls slowly, sand layer grows on the floor"
+  },
+  {
+   "text": "Trouble is, the slope has to be just right, or the water either stalls or races.",
+   "visual": "low along the channel: it tilts flat, water stops, then steep, water rushes"
+  },
+  {
+   "text": "So your surveyors hold an average drop of about one metre for every hundred metres.",
+   "visual": "surveyors with poles, slope triangle label 1 m / 100 m"
+  },
+  {
+   "text": "But right before the town, the ground falls away into a valley.",
+   "visual": "channel reaches the edge of the valley, camera dives over it"
+  },
+  {
+   "text": "To keep that slope, your channel has to cross it about twenty eight metres in the air.",
+   "visual": "dashed channel line floats high over the valley, label 28 m"
+  },
+  {
+   "text": "One row of piers that tall would be dangerously thin.",
+   "visual": "single skinny arcade rises and wobbles red"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "skinny arcade collapses away, camera swings"
+  },
+  {
+   "text": "You stack two tiers of arches, with the channel running along the very top.",
+   "visual": "lower and upper tiers rise, water flows along the top"
+  },
+  {
+   "text": "Repeat that across the crossing, and you get more than one hundred sixty arches.",
+   "visual": "arches pop in along the valley, counter 160+"
+  },
+  {
+   "text": "Now the fun part: you skip the mortar entirely.",
+   "visual": "close on dry joints between granite blocks"
+  },
+  {
+   "text": "About twenty thousand granite blocks, cut so precisely that gravity alone holds them together.",
+   "visual": "blocks drop into a pier course, label NO MORTAR, 20,000"
+  },
+  {
+   "text": "See those little holes? Iron tongs gripped them while cranes hoisted each block.",
+   "visual": "wooden crane lifts a block with tongs into the holes"
+  },
+  {
+   "text": "Gus the pigeon decides the channel on top is his private bird bath, and rides the current straight into town.",
+   "visual": "Gus lands in the top channel and floats along, bubble"
+  },
+  {
+   "text": "For the grand finale, it went up in the late first or early second century, and still stands, nearly two thousand years on.",
+   "visual": "cars and people pass under the arches, years tick"
+  },
+  {
+   "text": "And that, my friend, is how you design the Segovia Aqueduct in Spain.",
+   "say": "And that, my friend, is how you design the Seh-govia Aqueduct in Spain.",
+   "visual": "golden-hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the top tier, Next? bubble, camera moves"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # All videos
 
-301 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+302 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -55,6 +55,7 @@
 | [CCTV Headquarters](videos/cctv-headquarters.mp4) | Beijing | 2012 | 80 s | [source](buildings/cctv-headquarters/) |
 | [Centre Pompidou](videos/centre-pompidou.mp4) | Paris | 1977 | 81 s | [source](buildings/centre-pompidou/) |
 | [Chand Baori](videos/chand-baori.mp4) | Abhaneri (Dausa district, Rajasthan, India) | 8th-9th century CE (estimated from style and the neighbouring Harshat Mata Temple) | 79 s | [source](buildings/chand-baori/) |
+| [Chankillo solar observatory (Chankillo Archaeoastronomical Complex)](videos/chankillo.mp4) | Casma Valley, Ancash, Peru | c. 250-200 BC | 80 s | [source](buildings/chankillo/) |
 | [Channel Tunnel](videos/channel-tunnel.mp4) | Folkestone (UK) to Coquelles near Calais (France) | 1994 | 79 s | [source](buildings/channel-tunnel/) |
 | [Chateau de Chambord](videos/chateau-de-chambord.mp4) | Chambord, Loire Valley (Loir-et-Cher), France | 1519 | 80 s | [source](buildings/chateau-de-chambord/) |
 | [Chemosphere (Malin House)](videos/chemosphere.mp4) | Los Angeles, California, USA | 1960 | 80 s | [source](buildings/chemosphere/) |

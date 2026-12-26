@@ -1,0 +1,88 @@
+{
+ "building": "Kailasa Temple (Cave 16)",
+ "city": "Ellora",
+ "architect": "Rashtrakuta-era stone carvers (unknown); usually attributed to the reign of Krishna I",
+ "year": "8th century AD (commonly dated to Krishna I, r. c. 756-773; no dedicatory inscription)",
+ "facts": [
+  {
+   "claim": "Cave 16 at Ellora, Maharashtra, India: the largest monolithic rock-cut monument in the world, excavated from the living basalt rather than built from blocks",
+   "source": "https://whc.unesco.org/en/list/243/"
+  },
+  {
+   "claim": "Ellora Caves inscribed as a UNESCO World Heritage Site in 1983; Kailasa is cave 16 in the Brahmanical group (caves 13-29)",
+   "source": "https://whc.unesco.org/en/list/243/"
+  },
+  {
+   "claim": "Commonly dated to the 8th century and attributed to the Rashtrakuta king Krishna I (r. 756-773 CE); attribution not certain, no dedicatory inscription",
+   "source": "https://www.wikipedia.org/wiki/Kailasa_temple,_Ellora"
+  },
+  {
+   "claim": "Problem: no blocks to haul or lift. Solution: three deep trenches were first dug vertically into the basalt scarp to isolate a giant block, which was then carved",
+   "source": "https://livehistoryindia.com/story/amazing-india/ellora-kailasa-temple"
+  },
+  {
+   "claim": "Problem: no scaffolding, no undo. Solution: carvers worked from the top of the rock downward, so finished upper parts never needed scaffolding",
+   "source": "https://livehistoryindia.com/story/amazing-india/ellora-kailasa-temple"
+  },
+  {
+   "claim": "An estimated 200,000 tonnes of rock were removed by hammer and chisel (sources vary; volume estimates range from about 400,000 to 3 million cubic feet)",
+   "source": "https://www.lonelyplanet.com/india/attractions/kailasa-temple/a/poi-sig/1292851/356195",
+   "value": 200000
+  },
+  {
+   "claim": "Maximum height 32.6 m (107 ft); other sources give 30-32 m. Spoken as 'about thirty metres'",
+   "source": "https://www.wikipedia.org/wiki/Kailasa_temple,_Ellora"
+  },
+  {
+   "claim": "Rounded spoken height: about 30 m (from 32.6 m max height; some sources give 30 m)",
+   "source": "derived from the 32.6 m maximum height",
+   "value": 30,
+   "derived": true
+  },
+  {
+   "claim": "Carved from a scarp over 100 feet high; temple about 300 ft long and 175 ft wide",
+   "source": "https://indianculture.gov.in/stories/kailasa-majestic-temple-ellora"
+  },
+  {
+   "claim": "Courtyard about 82 m x 46 m at the base, about 30 m high, edged by a columned arcade three storeys high",
+   "source": "https://www.slideshare.net/VIRAGSONTAKKE/kailasanath-temple"
+  },
+  {
+   "claim": "Problem: a solid block has no rooms. Solution: the interior halls were hollowed out; the main mandapa roof rests on 16 rock-cut pillars (four sets of four)",
+   "source": "https://www.slideshare.net/VIRAGSONTAKKE/kailasanath-temple",
+   "value": 16
+  },
+  {
+   "claim": "Rock-cut bridges join the Nandi mandapa to the gateway (gopura) and to the main hall of the shrine",
+   "source": "https://www.worldhistory.org/article/874/ellora-caves/"
+  },
+  {
+   "claim": "Two monumental free-standing life-size elephants stand in the courtyard; the plinth is carved with near life-size elephants that appear to carry the temple",
+   "source": "https://indianculture.gov.in/stories/kailasa-majestic-temple-ellora"
+  },
+  {
+   "claim": "Two free-standing flagstaff (victory) pillars, about 45 ft high, flank the Nandi mandapa",
+   "source": "https://indianculture.gov.in/stories/kailasa-majestic-temple-ellora"
+  },
+  {
+   "claim": "A temple dedicated to Shiva",
+   "source": "https://whc.unesco.org/en/list/243/"
+  },
+  {
+   "claim": "Covers about twice the area of the Parthenon in Athens (popular-source comparison; spoken as 'about twice')",
+   "source": "https://www.lonelyplanet.com/india/attractions/kailasa-temple/a/poi-sig/1292851/356195",
+   "value": 2,
+   "derived": true
+  },
+  {
+   "claim": "Eighth century (8th century AD)",
+   "source": "https://whc.unesco.org/en/list/243/",
+   "value": 8
+  },
+  {
+   "claim": "Three trenches (3) cut before carving downward",
+   "source": "https://livehistoryindia.com/story/amazing-india/ellora-kailasa-temple",
+   "value": 3
+  }
+ ]
+}

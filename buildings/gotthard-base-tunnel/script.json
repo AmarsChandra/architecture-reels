@@ -1,0 +1,97 @@
+{
+ "slug": "gotthard-base-tunnel",
+ "title": "How the Gotthard Base Tunnel was designed",
+ "sentences": [
+  {
+   "text": "You need heavy freight trains to cross the Swiss Alps without climbing them.",
+   "visual": "low fast chase beside a freight train racing along a valley, trees and catenary poles whipping past, peaks ahead"
+  },
+  {
+   "text": "So you start simple, like the old line: spiral up the slopes, then tunnel near the top.",
+   "visual": "orbit a loop of track on pillars as the train spirals up, ramp climbs to a high summit tunnel"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the loco grinding up the ramp"
+  },
+  {
+   "text": "Heavy trains crawl up those steep ramps, wasting time and power.",
+   "visual": "train inches up the ramp, wheels spark, camera glides alongside, SLOW label"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "camera drops down the cut face of the mountain toward the valley floor"
+  },
+  {
+   "text": "You go straight through the bottom, from Erstfeld to Bodio, almost dead flat.",
+   "say": "You go straight through the bottom, from Airst-felt to Boh-dee-oh, almost dead flat.",
+   "visual": "cutaway: a glowing tunnel channel grows across the base of the mountain from portal to portal"
+  },
+  {
+   "text": "It tops out at just five hundred and fifty metres, about six hundred below the old summit tunnel.",
+   "visual": "height bars: old summit tunnel high up, base tunnel low, 550 m and 600 m labels"
+  },
+  {
+   "text": "That makes it fifty seven kilometres long, the longest railway tunnel on Earth.",
+   "visual": "train runs the full length of the cutaway, 57 km bracket"
+  },
+  {
+   "text": "Trouble is, down there you carry up to two point three kilometres of rock.",
+   "visual": "dimension bar grows from tunnel to the peak, 2.3 km label"
+  },
+  {
+   "text": "But that much rock is hot, up to about forty five degrees.",
+   "visual": "rock around the tunnel glows orange, heat shimmer, 45 °C label"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "inside the tunnel: cooling unit hums, fans spin"
+  },
+  {
+   "text": "You pipe chilled water to coolers and blast fresh air in, so crews can keep working.",
+   "visual": "interior: big duct with blue cold air streaming, coolers, workers walking"
+  },
+  {
+   "text": "But digging that from just two ends would take forever.",
+   "visual": "cutaway: two tiny faces creep in from the portals, long dark gap between them"
+  },
+  {
+   "text": "So you split it into five sections, with side tunnels and an eight hundred metre shaft at Sedrun.",
+   "say": "So you split it into five sections, with side tunnels and an eight hundred metre shaft at Seh-droon.",
+   "visual": "side tunnels and the Sedrun shaft drop in, five sections light up, many faces dig at once, 800 m label"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "close on a giant tunnel boring machine, cutterhead spinning"
+  },
+  {
+   "text": "Giant boring machines chew through about eighty percent of the rock, and crews blast the rest.",
+   "visual": "machines grind along the cutaway, blast flashes in one section, 80% label"
+  },
+  {
+   "text": "In twenty ten, the first tube breaks through, the halves only eight centimetres off.",
+   "visual": "interior: rock wall cracks, light and debris burst through, 8 cm label"
+  },
+  {
+   "text": "Gus races a train by flying over the mountains, and loses by a whole mountain.",
+   "visual": "Gus flaps hard over the peaks while the train zips through the cutaway below, arrives late, bubble"
+  },
+  {
+   "text": "For the grand finale, you build two single track tubes, linked every three hundred and twenty five metres as escape routes.",
+   "visual": "cut-open plan view: two parallel tubes, cross passages, people walking across"
+  },
+  {
+   "text": "It opens in twenty sixteen, and freight glides under the Alps, not over them.",
+   "visual": "freight train bursts out of the south portal into the valley, 2016 label"
+  },
+  {
+   "text": "And that, my friend, is how you design the Gotthard Base Tunnel in Switzerland.",
+   "say": "And that, my friend, is how you design the Got-hard Base Tunnel in Switzerland.",
+   "visual": "golden-hour cutaway of the whole range, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus perched on the portal as a train dives in"
+  }
+ ]
+}

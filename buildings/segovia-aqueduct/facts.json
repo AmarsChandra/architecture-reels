@@ -1,0 +1,77 @@
+{
+ "building": "Aqueduct of Segovia",
+ "city": "Segovia",
+ "country": "Spain",
+ "architect": "Roman engineers (unknown)",
+ "year": "late 1st or early 2nd century AD",
+ "facts": [
+  {
+   "claim": "Problem: the town sits on high ground and needed a water supply. Solution: water taken from the Frio river in the Sierra de Guadarrama and carried about 15 km by gravity, mostly in an underground channel",
+   "value": 15,
+   "source": "https://www.turismocastillayleon.com/en/art-culture-heritage/monuments/bridges/aqueduct-segovia ; https://en.wikipedia.org/wiki/Aqueduct_of_Segovia (15 km); official full conduit length 16,186 m per https://turismodesegovia.com/en/aqueduct/features-and-interesting-facts"
+  },
+  {
+   "claim": "Problem: mountain water carries sand. Solution: settling tanks (desarenadores) such as El Caseron and the Casita de Piedra, where the water slowed and sand was cleared before the water went onto the arches",
+   "source": "https://turismodesegovia.com/en/aqueduct/layout ; https://en.wikipedia.org/wiki/Aqueduct_of_Segovia"
+  },
+  {
+   "claim": "Problem: gravity flow needs a constant fall. Solution: the channel keeps an average gradient of about one percent over its length (local values vary, about 0.3% on the bridge)",
+   "value": 1,
+   "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/acueducto-de-segovia ; https://turismodesegovia.com/en/aqueduct/features-and-interesting-facts"
+  },
+  {
+   "claim": "Derived: a one percent gradient = about one metre of drop for every 100 metres of channel",
+   "value": 100,
+   "source": "derived from the ~1% average gradient (ASCE)",
+   "derived": true
+  },
+  {
+   "claim": "Problem: the ground slopes away into the valley of the Plaza del Azoguejo just before the town. Solution: a double-tiered arcade keeps the channel at an even gradient, rising over 28 m above the plaza",
+   "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/acueducto-de-segovia"
+  },
+  {
+   "claim": "Maximum height about 28 m (28.10 m per Spain.info / Segovia tourism; 28.5 m including nearly 6 m of foundation per Wikipedia). Spoken as 'about twenty eight metres'",
+   "value": 28,
+   "source": "https://www.spain.info/en/places-of-interest/segovia-aqueduct/ ; https://en.wikipedia.org/wiki/Aqueduct_of_Segovia",
+   "derived": true
+  },
+  {
+   "claim": "Problem: single piers 28 m tall would be very slender. Solution: two tiers of arches; the piers also taper from about 2.4 x 3 m at the base to 1.8 x 2.5 m at the top",
+   "source": "https://en.wikipedia.org/wiki/Aqueduct_of_Segovia ; https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/acueducto-de-segovia"
+  },
+  {
+   "claim": "Arch count: 167 is the most common figure (75 single + 44 double + 4 single per Wikipedia); other sources give 163-166. Spoken as 'more than one hundred sixty arches'",
+   "value": 160,
+   "source": "https://en.wikipedia.org/wiki/Aqueduct_of_Segovia ; https://www.turismocastillayleon.com/en/art-culture-heritage/monuments/bridges/aqueduct-segovia",
+   "derived": true
+  },
+  {
+   "claim": "The channel (specus) runs along the top of the arcade",
+   "source": "https://en.wikipedia.org/wiki/Aqueduct_of_Segovia"
+  },
+  {
+   "claim": "Problem: binding stones together. Solution: no mortar or clamps; unmortared granite blocks held by their own weight and precise cutting. About 20,400 blocks (spain.info); 'more than 20,000' (Artnet). Spoken as 'about twenty thousand'",
+   "value": 20000,
+   "source": "https://www.spain.info/en/places-of-interest/segovia-aqueduct/ ; https://news.artnet.com/art-world/huge-roman-segovia-aqueduct-2556224 ; https://atlasobscura.com/places/segovia-aqueduct",
+   "derived": true
+  },
+  {
+   "claim": "Problem: lifting heavy blocks up to the top tier. Solution: wooden cranes with metal tongs/forceps; the paired holes in the blocks are where the tongs gripped",
+   "source": "https://turismodesegovia.com/en/aqueduct/building-process ; https://www.taylorfrancis.com/chapters/oa-edit/10.1201/9781003173434-141/observations-design-building-roman-segovia-aqueduct-tomlow ; https://www.amusingplanet.com/2020/10/aqueduct-of-segovia-mortar-less-miracle.html"
+  },
+  {
+   "claim": "Built in the late 1st or early 2nd century AD (Domitian/Nerva/Trajan; a 2016 coin find suggests completion after 112 AD); exact date uncertain",
+   "source": "https://en.wikipedia.org/wiki/Aqueduct_of_Segovia ; https://archaeology.org/news/2016/11/02/161102-segovia-aqueduct-coin/"
+  },
+  {
+   "claim": "Derived: still standing nearly 2000 years after construction (built ~100 AD, now 2026 = ~1,900+ years). Spoken as 'nearly two thousand years'",
+   "value": 2000,
+   "source": "derived from the late 1st / early 2nd century construction date",
+   "derived": true
+  },
+  {
+   "claim": "Supplied water to the city into the 20th century (Wikipedia gives 1973; ASCE says mid-20th century) - not spoken, dates disagree",
+   "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/acueducto-de-segovia ; https://en.wikipedia.org/wiki/Aqueduct_of_Segovia"
+  }
+ ]
+}
