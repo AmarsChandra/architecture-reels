@@ -11,106 +11,102 @@ Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.00,0:00:00.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You need a
-Dialogue: 0,0:00:00.34,0:00:01.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Road across the
-Dialogue: 0,0:00:01.14,0:00:02.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Yangtze near the
-Dialogue: 0,0:00:02.00,0:00:02.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sea
-Dialogue: 0,0:00:02.58,0:00:03.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Where the river
-Dialogue: 0,0:00:03.14,0:00:04.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is about 6
-Dialogue: 0,0:00:04.06,0:00:05.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Kilometers wide
-Dialogue: 0,0:00:05.08,0:00:05.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
-Dialogue: 0,0:00:05.46,0:00:06.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
-Dialogue: 0,0:00:06.14,0:00:06.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a long
-Dialogue: 0,0:00:06.68,0:00:07.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Row of short
-Dialogue: 0,0:00:07.24,0:00:08.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Spans on lots
-Dialogue: 0,0:00:08.08,0:00:09.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of piers
-Dialogue: 0,0:00:09.00,0:00:09.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
-Dialogue: 0,0:00:09.80,0:00:10.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thousands of ships
-Dialogue: 0,0:00:10.44,0:00:11.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pass daily
-Dialogue: 0,0:00:11.52,0:00:12.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And big ones
-Dialogue: 0,0:00:12.08,0:00:13.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Need 62 meters
-Dialogue: 0,0:00:13.12,0:00:13.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of headroom and
-Dialogue: 0,0:00:13.86,0:00:14.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A wide channel
-Dialogue: 0,0:00:14.84,0:00:15.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you try
-Dialogue: 0,0:00:15.22,0:00:16.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One giant suspension
-Dialogue: 0,0:00:16.42,0:00:17.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge instead
-Dialogue: 0,0:00:17.48,0:00:18.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
-Dialogue: 0,0:00:18.18,0:00:18.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Its cables need
-Dialogue: 0,0:00:18.94,0:00:20.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Huge anchor blocks
-Dialogue: 0,0:00:20.28,0:00:20.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And this ground
-Dialogue: 0,0:00:20.90,0:00:21.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is soft silt
-Dialogue: 0,0:00:21.68,0:00:22.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And sand
-Dialogue: 0,0:00:22.34,0:00:23.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drill down and
-Dialogue: 0,0:00:23.16,0:00:23.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}There's no rock
-Dialogue: 0,0:00:23.80,0:00:24.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For more than
-Dialogue: 0,0:00:24.38,0:00:25.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}270 meters
-Dialogue: 0,0:00:25.98,0:00:26.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
-Dialogue: 0,0:00:26.88,0:00:27.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You skip the
-Dialogue: 0,0:00:27.32,0:00:27.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Anchors
-Dialogue: 0,0:00:27.68,0:00:29.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Straight cables run
-Dialogue: 0,0:00:29.10,0:00:30.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From tall towers
-Dialogue: 0,0:00:30.02,0:00:30.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To the deck
-Dialogue: 0,0:00:30.86,0:00:31.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the deck
-Dialogue: 0,0:00:31.38,0:00:32.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Takes the squeeze
-Dialogue: 0,0:00:32.14,0:00:32.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the bridge
-Dialogue: 0,0:00:32.74,0:00:33.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Holds itself
-Dialogue: 0,0:00:33.72,0:00:34.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But those towers
-Dialogue: 0,0:00:34.26,0:00:35.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still need feet
-Dialogue: 0,0:00:35.46,0:00:36.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
-Dialogue: 0,0:00:36.12,0:00:36.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Under each tower
-Dialogue: 0,0:00:36.82,0:00:38.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You bore 131
-Dialogue: 0,0:00:38.14,0:00:39.29,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Piles
-Dialogue: 0,0:00:39.30,0:00:40.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up to 117
-Dialogue: 0,0:00:40.28,0:00:41.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters deep
-Dialogue: 0,0:00:41.48,0:00:42.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gripping silt
-Dialogue: 0,0:00:42.40,0:00:43.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Not rock
-Dialogue: 0,0:00:43.12,0:00:43.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But the current
-Dialogue: 0,0:00:43.60,0:00:44.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Would scour the
-Dialogue: 0,0:00:44.30,0:00:45.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Riverbed out from
-Dialogue: 0,0:00:45.06,0:00:45.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Under them
-Dialogue: 0,0:00:45.64,0:00:46.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you armour
-Dialogue: 0,0:00:46.12,0:00:46.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The riverbed around
-Dialogue: 0,0:00:46.92,0:00:48.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each foundation
-Dialogue: 0,0:00:48.18,0:00:48.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With layers of
-Dialogue: 0,0:00:48.80,0:00:49.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sand bags and
-Dialogue: 0,0:00:49.62,0:00:50.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stone
-Dialogue: 0,0:00:50.16,0:00:50.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
-Dialogue: 0,0:00:50.62,0:00:51.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
-Dialogue: 0,0:00:51.16,0:00:52.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Two concrete towers
-Dialogue: 0,0:00:52.20,0:00:53.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rise about 300
-Dialogue: 0,0:00:53.50,0:00:53.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters
-Dialogue: 0,0:00:53.96,0:00:54.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then the deck
-Dialogue: 0,0:00:54.74,0:00:55.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grows from both
-Dialogue: 0,0:00:55.62,0:00:56.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Towers on cables
-Dialogue: 0,0:00:56.68,0:00:58.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up to 577
-Dialogue: 0,0:00:58.46,0:00:59.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters long
-Dialogue: 0,0:00:59.36,0:01:00.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Until the halves
-Dialogue: 0,0:01:00.14,0:01:00.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meet
-Dialogue: 0,0:01:00.64,0:01:01.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That's a main
-Dialogue: 0,0:01:01.00,0:01:02.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Span of 1,088
-Dialogue: 0,0:01:02.44,0:01:03.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters
-Dialogue: 0,0:01:03.46,0:01:04.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A world record
-Dialogue: 0,0:01:04.26,0:01:05.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For cable-stayed bridges
-Dialogue: 0,0:01:05.68,0:01:06.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}When it opened
-Dialogue: 0,0:01:06.54,0:01:07.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus tries to
-Dialogue: 0,0:01:07.04,0:01:07.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Perch on a
-Dialogue: 0,0:01:07.56,0:01:08.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stay cable
-Dialogue: 0,0:01:08.38,0:01:08.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But it's so
-Dialogue: 0,0:01:08.92,0:01:09.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steep he slides
-Dialogue: 0,0:01:09.74,0:01:10.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right down to
-Dialogue: 0,0:01:10.50,0:01:10.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The deck
-Dialogue: 0,0:01:10.88,0:01:11.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
-Dialogue: 0,0:01:11.32,0:01:11.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
-Dialogue: 0,0:01:11.94,0:01:12.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Typhoon winds
-Dialogue: 0,0:01:12.94,0:01:13.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The deck is
-Dialogue: 0,0:01:13.56,0:01:14.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A streamlined steel
-Dialogue: 0,0:01:14.52,0:01:15.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Box
-Dialogue: 0,0:01:15.06,0:01:15.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So wind slips
-Dialogue: 0,0:01:15.88,0:01:16.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around it
-Dialogue: 0,0:01:16.52,0:01:16.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
-Dialogue: 0,0:01:16.86,0:01:17.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
-Dialogue: 0,0:01:17.48,0:01:18.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
-Dialogue: 0,0:01:18.08,0:01:19.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Sutong Bridge
-Dialogue: 0,0:01:19.26,0:01:20.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Jiangsu
-Dialogue: 0,0:01:20.34,0:01:20.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
-Dialogue: 0,0:01:20.76,0:01:21.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
-Dialogue: 0,0:01:21.28,0:01:22.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building
+Dialogue: 0,0:00:00.34,0:00:01.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Road across the
+Dialogue: 0,0:00:01.12,0:00:01.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Yangtze near the
+Dialogue: 0,0:00:01.96,0:00:02.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sea
+Dialogue: 0,0:00:02.62,0:00:03.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Where it's about
+Dialogue: 0,0:00:03.06,0:00:04.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Six kilometres wide
+Dialogue: 0,0:00:04.52,0:00:04.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:04.90,0:00:05.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:05.58,0:00:06.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a long
+Dialogue: 0,0:00:06.12,0:00:06.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Row of short
+Dialogue: 0,0:00:06.70,0:00:07.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Spans on lots
+Dialogue: 0,0:00:07.52,0:00:08.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of piers
+Dialogue: 0,0:00:08.42,0:00:09.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.22,0:00:09.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thousands of ships
+Dialogue: 0,0:00:09.88,0:00:10.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pass daily
+Dialogue: 0,0:00:10.96,0:00:11.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And big ones
+Dialogue: 0,0:00:11.50,0:00:12.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Need 62 meters
+Dialogue: 0,0:00:12.56,0:00:13.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of headroom and
+Dialogue: 0,0:00:13.28,0:00:14.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A wide channel
+Dialogue: 0,0:00:14.26,0:00:14.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you try
+Dialogue: 0,0:00:14.64,0:00:15.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One giant suspension
+Dialogue: 0,0:00:15.86,0:00:16.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge instead
+Dialogue: 0,0:00:16.88,0:00:17.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:17.60,0:00:18.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Its cables need
+Dialogue: 0,0:00:18.38,0:00:19.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Huge anchor blocks
+Dialogue: 0,0:00:19.74,0:00:20.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And this ground
+Dialogue: 0,0:00:20.34,0:00:21.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is soft silt
+Dialogue: 0,0:00:21.12,0:00:21.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And sand
+Dialogue: 0,0:00:21.76,0:00:22.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drill down and
+Dialogue: 0,0:00:22.58,0:00:23.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}There's no rock
+Dialogue: 0,0:00:23.24,0:00:23.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For more than
+Dialogue: 0,0:00:23.82,0:00:25.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}270 meters
+Dialogue: 0,0:00:25.42,0:00:26.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:26.34,0:00:26.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You skip the
+Dialogue: 0,0:00:26.76,0:00:27.53,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Anchors
+Dialogue: 0,0:00:27.64,0:00:28.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cables run from
+Dialogue: 0,0:00:28.36,0:00:29.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tall towers to
+Dialogue: 0,0:00:29.18,0:00:29.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The deck
+Dialogue: 0,0:00:29.50,0:00:30.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the deck
+Dialogue: 0,0:00:30.18,0:00:31.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Takes the squeeze
+Dialogue: 0,0:00:31.34,0:00:31.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But those towers
+Dialogue: 0,0:00:31.88,0:00:33.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still need feet
+Dialogue: 0,0:00:33.08,0:00:33.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:33.74,0:00:34.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Under each tower
+Dialogue: 0,0:00:34.60,0:00:35.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You bore 131
+Dialogue: 0,0:00:35.76,0:00:36.91,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Piles
+Dialogue: 0,0:00:36.92,0:00:37.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up to 117
+Dialogue: 0,0:00:37.90,0:00:39.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters deep
+Dialogue: 0,0:00:39.08,0:00:40.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gripping silt
+Dialogue: 0,0:00:40.00,0:00:40.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Not rock
+Dialogue: 0,0:00:40.72,0:00:41.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But the current
+Dialogue: 0,0:00:41.22,0:00:41.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Would scour the
+Dialogue: 0,0:00:41.92,0:00:42.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Riverbed out from
+Dialogue: 0,0:00:42.66,0:00:43.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Under them
+Dialogue: 0,0:00:43.24,0:00:43.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you armour
+Dialogue: 0,0:00:43.74,0:00:44.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The riverbed around
+Dialogue: 0,0:00:44.54,0:00:45.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each foundation
+Dialogue: 0,0:00:45.76,0:00:46.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With layers of
+Dialogue: 0,0:00:46.40,0:00:47.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sand bags and
+Dialogue: 0,0:00:47.22,0:00:47.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stone
+Dialogue: 0,0:00:47.78,0:00:48.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:48.24,0:00:48.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:48.84,0:00:49.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Two concrete towers
+Dialogue: 0,0:00:49.80,0:00:51.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rise about 300
+Dialogue: 0,0:00:51.12,0:00:51.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters
+Dialogue: 0,0:00:51.90,0:00:52.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then the deck
+Dialogue: 0,0:00:52.34,0:00:53.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grows from both
+Dialogue: 0,0:00:53.24,0:00:54.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Towers on cables
+Dialogue: 0,0:00:54.30,0:00:55.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up to 577
+Dialogue: 0,0:00:55.94,0:00:57.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters long
+Dialogue: 0,0:00:57.02,0:00:57.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Until the halves
+Dialogue: 0,0:00:57.76,0:00:58.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meet
+Dialogue: 0,0:00:58.04,0:00:58.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That's a main
+Dialogue: 0,0:00:58.60,0:01:00.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Span of 1,088
+Dialogue: 0,0:01:00.08,0:01:01.07,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters
+Dialogue: 0,0:01:01.14,0:01:01.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then a record
+Dialogue: 0,0:01:01.64,0:01:03.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For cable-stayed bridges
+Dialogue: 0,0:01:03.44,0:01:03.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus tries to
+Dialogue: 0,0:01:03.94,0:01:04.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Perch on a
+Dialogue: 0,0:01:04.46,0:01:05.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stay cable
+Dialogue: 0,0:01:05.30,0:01:05.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But it's so
+Dialogue: 0,0:01:05.80,0:01:06.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steep he slides
+Dialogue: 0,0:01:06.66,0:01:07.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right down to
+Dialogue: 0,0:01:07.40,0:01:07.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The deck
+Dialogue: 0,0:01:07.82,0:01:08.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:08.20,0:01:08.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:08.82,0:01:09.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Typhoons
+Dialogue: 0,0:01:09.72,0:01:10.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The deck is
+Dialogue: 0,0:01:10.22,0:01:11.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A streamlined steel
+Dialogue: 0,0:01:11.16,0:01:11.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Box
+Dialogue: 0,0:01:11.72,0:01:12.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So wind slips
+Dialogue: 0,0:01:12.56,0:01:13.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around it
+Dialogue: 0,0:01:13.18,0:01:13.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:13.52,0:01:14.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:14.20,0:01:14.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.74,0:01:15.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Sutong Bridge
+Dialogue: 0,0:01:15.92,0:01:16.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Jiangsu
+Dialogue: 0,0:01:16.90,0:01:17.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:17.28,0:01:17.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.82,0:01:18.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

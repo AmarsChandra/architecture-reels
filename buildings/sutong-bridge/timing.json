@@ -1,136 +1,136 @@
 {
- "duration": 82.922,
+ "duration": 79.453,
  "sentences": [
   {
    "i": 0,
    "t0": 0.0,
-   "t1": 4.917,
-   "text": "You need a road across the Yangtze near the sea, where the river is about six kilometres wide."
+   "t1": 4.348,
+   "text": "You need a road across the Yangtze near the sea, where it's about six kilometres wide."
   },
   {
    "i": 1,
-   "t0": 5.037,
-   "t1": 8.634,
+   "t0": 4.468,
+   "t1": 8.065,
    "text": "So you start simple, with a long row of short spans on lots of piers."
   },
   {
    "i": 2,
-   "t0": 8.754,
-   "t1": 9.631,
+   "t0": 8.185,
+   "t1": 9.062,
    "text": "Small problem."
   },
   {
    "i": 3,
-   "t0": 9.751,
-   "t1": 14.704,
+   "t0": 9.182,
+   "t1": 14.135,
    "text": "Thousands of ships pass daily, and big ones need sixty two metres of headroom and a wide channel."
   },
   {
    "i": 4,
-   "t0": 14.824,
-   "t1": 17.292,
+   "t0": 14.255,
+   "t1": 16.722,
    "text": "So you try one giant suspension bridge instead."
   },
   {
    "i": 5,
-   "t0": 17.412,
-   "t1": 22.175,
+   "t0": 16.842,
+   "t1": 21.606,
    "text": "Trouble is, its cables need huge anchor blocks, and this ground is soft silt and sand."
   },
   {
    "i": 6,
-   "t0": 22.295,
-   "t1": 25.885,
+   "t0": 21.726,
+   "t1": 25.316,
    "text": "Drill down and there's no rock for more than two hundred and seventy metres."
   },
   {
    "i": 7,
-   "t0": 26.005,
-   "t1": 26.782,
+   "t0": 25.436,
+   "t1": 26.213,
    "text": "Here's the twist."
   },
   {
    "i": 8,
-   "t0": 26.902,
-   "t1": 33.522,
-   "text": "You skip the anchors: straight cables run from tall towers to the deck, so the deck takes the squeeze and the bridge holds itself."
+   "t0": 26.333,
+   "t1": 31.133,
+   "text": "You skip the anchors: cables run from tall towers to the deck, and the deck takes the squeeze."
   },
   {
    "i": 9,
-   "t0": 33.642,
-   "t1": 35.12,
+   "t0": 31.253,
+   "t1": 32.732,
    "text": "But those towers still need feet."
   },
   {
    "i": 10,
-   "t0": 35.24,
-   "t1": 35.95,
+   "t0": 32.852,
+   "t1": 33.561,
    "text": "Easy fix."
   },
   {
    "i": 11,
-   "t0": 36.07,
-   "t1": 43.004,
+   "t0": 33.681,
+   "t1": 40.615,
    "text": "Under each tower you bore a hundred and thirty one piles, up to a hundred and seventeen metres deep, gripping silt, not rock."
   },
   {
    "i": 12,
-   "t0": 43.124,
-   "t1": 45.503,
+   "t0": 40.735,
+   "t1": 43.115,
    "text": "But the current would scour the riverbed out from under them."
   },
   {
    "i": 13,
-   "t0": 45.623,
-   "t1": 49.986,
+   "t0": 43.235,
+   "t1": 47.597,
    "text": "So you armour the riverbed around each foundation with layers of sand bags and stone."
   },
   {
    "i": 14,
-   "t0": 50.106,
-   "t1": 51.051,
+   "t0": 47.717,
+   "t1": 48.662,
    "text": "Now the fun part."
   },
   {
    "i": 15,
-   "t0": 51.171,
-   "t1": 54.172,
+   "t0": 48.782,
+   "t1": 51.784,
    "text": "Two concrete towers rise about three hundred metres."
   },
   {
    "i": 16,
-   "t0": 54.292,
-   "t1": 60.427,
+   "t0": 51.904,
+   "t1": 58.039,
    "text": "Then the deck grows from both towers on cables up to five hundred and seventy seven metres long, until the halves meet."
   },
   {
    "i": 17,
-   "t0": 60.547,
-   "t1": 66.305,
-   "text": "That's a main span of one thousand and eighty eight metres, a world record for cable-stayed bridges when it opened."
+   "t0": 58.159,
+   "t1": 63.209,
+   "text": "That's a main span of one thousand and eighty eight metres, then a record for cable-stayed bridges."
   },
   {
    "i": 18,
-   "t0": 66.425,
-   "t1": 70.776,
+   "t0": 63.329,
+   "t1": 67.68,
    "text": "Gus tries to perch on a stay cable, but it's so steep he slides right down to the deck."
   },
   {
    "i": 19,
-   "t0": 70.897,
-   "t1": 76.405,
-   "text": "For the grand finale, typhoon winds: the deck is a streamlined steel box, so wind slips around it."
+   "t0": 67.8,
+   "t1": 73.068,
+   "text": "For the grand finale, typhoons: the deck is a streamlined steel box, so wind slips around it."
   },
   {
    "i": 20,
-   "t0": 76.525,
-   "t1": 80.224,
+   "t0": 73.188,
+   "t1": 76.755,
    "text": "And that, my friend, is how you design Sutong Bridge in Jiangsu."
   },
   {
    "i": 21,
-   "t0": 80.344,
-   "t1": 82.102,
+   "t0": 76.875,
+   "t1": 78.633,
    "text": "Follow, and Gus picks the next building."
   }
  ]

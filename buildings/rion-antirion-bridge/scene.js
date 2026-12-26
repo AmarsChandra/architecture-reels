@@ -32,16 +32,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- sea ----------------
   const waterMat = clipMat(0x4f9cc4, { roughness: 0.35, metalness: 0.1 });
+  const hookChop = [], whitecaps = [];
   { const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * SHORE + 10, 40000), waterMat); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; scene.add(m); }
   {
     const rf = rng(321), o = new THREE.Object3D();
-    const add = (n, geo, col, y) => {
+    const add = (n, geo, col, y, [x0, x1, z0, z1] = [-SHORE, SHORE, -1500, 1500]) => {
       const fm = new THREE.InstancedMesh(geo, clipMat(col, { roughness: 0.5 }), n);
-      for (let i = 0; i < n; i++) { o.position.set(-SHORE + rf() * 2 * SHORE, y, -1500 + rf() * 3000); o.rotation.set(0, rf() * 0.6 - 0.3, 0); o.scale.set(0.5 + rf() * 1.2, 1, 1); o.updateMatrix(); fm.setMatrixAt(i, o.matrix); }
-      fm.frustumCulled = false; scene.add(fm);
+      for (let i = 0; i < n; i++) { o.position.set(x0 + rf() * (x1 - x0), y, z0 + rf() * (z1 - z0)); o.rotation.set(0, rf() * 0.6 - 0.3, 0); o.scale.set(0.5 + rf() * 1.2, 1, 1); o.updateMatrix(); fm.setMatrixAt(i, o.matrix); }
+      fm.frustumCulled = false; scene.add(fm); return fm;
     };
     add(45000, new THREE.BoxGeometry(4, 0.08, 0.6), 0xe4f5fa, 0.06);
     add(30000, new THREE.BoxGeometry(3.4, 0.06, 0.9), 0x2f7aa5, 0.05);
+    // dense chop along the hook flight path
+    hookChop.push(add(22000, new THREE.BoxGeometry(1.3, 0.05, 0.22), 0xeef9fc, 0.07, [-420, 300, -260, -60]), add(14000, new THREE.BoxGeometry(1.2, 0.04, 0.35), 0x2b6f99, 0.06, [-420, 300, -260, -60]));
+    // big whitecaps that read from the air
+    whitecaps.push(add(14000, new THREE.BoxGeometry(14, 0.3, 3), 0xf2fafc, 0.1, [-SHORE, SHORE, -2200, 2600]), add(9000, new THREE.BoxGeometry(12, 0.25, 4), 0x2a6c96, 0.08, [-SHORE, SHORE, -2200, 2600]));
   }
 
   // ---------------- section faces (z = 0) ----------------
@@ -60,6 +65,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const m = colorMesh(ground, L, vcMat()); m.material.clippingPlanes = CLIP;
   }
   const sectionParts = [waterFace, surfLine, soilFace, bedLine];
+  const NB = 700, bub = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.6, 1), new THREE.MeshBasicMaterial({ color: 0xe8f7fd, transparent: true, opacity: 0.8 }), NB);
+  bub.frustumCulled = false; scene.add(bub); sectionParts.push(bub);
+  const bubD = (() => { const r = rng(55); return [...Array(NB)].map(() => ({ x: HP - 260 + r() * 520, y0: r() * 64, v: 3 + r() * 4, s: 0.4 + r() * 1.1, z: -1 - r() * 6 })); })();
 
   // ---------------- land: Antirion (west, x < −SHORE) and Rion (east) ----------------
   const landA = new THREE.Group(), landR = new THREE.Group(); scene.add(landA, landR);
@@ -133,8 +141,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- drift arrows (S5, S16) ----------------
   const red = kit.mat(0xff4a2e, { emissive: 0xff3a1a, emissiveIntensity: 0.5 });
   const mkArrow = (len, rad) => { const g = new THREE.Group(); const sh = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, len, 10), red); sh.rotation.z = Math.PI / 2; sh.position.x = -len / 2; const hd = new THREE.Mesh(new THREE.ConeGeometry(rad * 2.4, rad * 4, 12), red); hd.rotation.z = -Math.PI / 2; hd.position.x = rad * 2; g.add(sh, hd); scene.add(g); return g; };
-  const arrA = mkArrow(500, 40), arrR = mkArrow(500, 40), arrP = mkArrow(60, 5);
-  const lblDrift = kit.label(scene, '≈ 1 cm A YEAR', [0, 0, 0], 260);
+  const arrA = mkArrow(700, 60), arrR = mkArrow(700, 60), arrP = mkArrow(60, 5);
+  const lblDrift = kit.label(scene, '≈ 1 cm A YEAR', [0, 0, 0], 560);
 
   // ---------------- steel tubes (S6–S7) ----------------
   const tubeMat = kit.mat(0x9aa3ab, { metalness: 0.35, roughness: 0.5 });
@@ -314,6 +322,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     sectionParts.forEach(m => (m.visible = sec)); soilFace.visible = sec; bedLine.visible = sec;
     const gx = quakeGX(t) + quakeS4(t);
     ground.position.x = gx;
+    hookChop.forEach(m => (m.visible = t < T0(1)));
+    whitecaps.forEach(m => (m.visible = !sec && !inS(t, 9, 10) && t >= T0(1)));
+    if (sec) { const _b = new THREE.Object3D(); bubD.forEach((b, i) => { _b.position.set(b.x + Math.sin(t * 2 + i) * 1.5, BED + 1 + wrap(b.y0 + b.v * t, 0, 63), b.z); _b.scale.setScalar(b.s); _b.updateMatrix(); bub.setMatrixAt(i, _b.matrix); }); bub.instanceMatrix.needsUpdate = true; }
 
     // ---- land drift
     const dr = shoreDrift(t); landA.position.x = -dr; landR.position.x = dr;
@@ -503,22 +514,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [c + Math.sin(a) * r, Math.max(4, lerp(h0, h1, k)), -Math.abs(Math.cos(a) * r)], look: [c, cy, 0] };
   };
   // S0 hook: whip low around a ferry, the strait and both towns behind
-  dir.follow(0, (t, u) => { const x = -330 + 62 * t, z = -150 - 2 * t, y = 11 - 0.6 * t; return { pos: [x, y, z], look: [x + 160, 1, -215 + 4 * t] }; });
+  dir.follow(0, (t, u) => { const x = -330 + 64 * t, z = -150 - 2 * t, y = 9 - 0.4 * t; return { pos: [x, y, z], look: [x + 150, -20, -215 + 4 * t] }; });
   // S1–S2 pile driver (section)
-  dir.follow(T0(1), secCam(HP, -32, 125, 88, 18, 9, -0.65, 0.45, u => u));
+  dir.follow(T0(1), secCam(HP, -32, 118, 78, 18, 8, -0.85, 0.6, u => u));
   // S3 swallowed pile
   dir.follow(T0(3), secCam(HP, -62, 200, 165, 26, 12, 0.45, -0.3, u => u));
   // S4 stiff pier cracks
   dir.follow(T0(4), secCam(HP, -25, 160, 120, 14, 8, -0.4, 0.3));
   // S5 shores drift apart (aerial)
-  dir.follow(T0(5), (t, u) => { const k = u; return { pos: [lerp(-300, 300, k), lerp(1000, 850, k), lerp(-1500, -1150, k)], look: [0, 0, lerp(500, 650, k)] }; });
+  dir.follow(T0(5), (t, u) => { const k = u, a = lerp(-0.4, 0.4, k), r = lerp(1600, 1350, k); return { pos: [Math.sin(a) * r, lerp(950, 800, k), 400 - Math.cos(a) * r], look: [0, 0, 400] }; });
   dir.shots[dir.shots.length - 1].fov = 84;
   // S6–S7 tubes (section)
   dir.follow(T0(6), secCam(t => lerp(HP - 40, HP + 30, clamp((t - T0(6)) / (T1(7) - T0(6)))), -60, 150, 120, 16, 8, -0.35, 0.3));
   // S8 gravel (section, low and close)
   dir.follow(T0(8), secCam(t => rakeX(t) - 10, -58, 110, 85, 10, 6, 0.4, -0.25));
   // S9–S10 dry dock: orbit, then follow the floating foundation out
-  dir.follow(T0(9), (t, u) => { const c = [lerp(DCX, dockFX(t), 0.7), 0, DCZ], k = u, a = lerp(-1.1, 0.55, k), r = lerp(220, 175, k);
+  dir.follow(T0(9), (t, u) => { const c = [lerp(DCX, dockFX(t), 0.7), 0, DCZ], k = u, a = lerp(-1.5, 0.55, k), r = lerp(200, 165, k);
     return { pos: [c[0] + Math.sin(a) * r, lerp(120, 85, k), c[2] - Math.cos(a) * r], look: [c[0] + 20, 0, c[2]] }; });
   // S11 foundation sinks (section)
   dir.follow(T0(11), secCam(HP, t => 0, 1, 1, 1, 1, 0, 0));

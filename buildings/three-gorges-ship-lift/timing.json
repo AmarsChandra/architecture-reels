@@ -1,5 +1,5 @@
 {
- "duration": 83.712,
+ "duration": 77.382,
  "sentences": [
   {
    "i": 0,
@@ -10,121 +10,121 @@
   {
    "i": 1,
    "t0": 5.47,
-   "t1": 9.355,
-   "text": "So you start with the obvious answer: a staircase of five giant locks."
+   "t1": 7.88,
+   "text": "So you start with a staircase of five giant locks."
   },
   {
    "i": 2,
-   "t0": 9.475,
-   "t1": 10.353,
+   "t0": 8.0,
+   "t1": 8.877,
    "text": "Small problem."
   },
   {
    "i": 3,
-   "t0": 10.473,
-   "t1": 15.049,
+   "t0": 8.997,
+   "t1": 13.574,
    "text": "Every step must fill or drain a whole chamber, so a big ship spends hours on all five."
   },
   {
    "i": 4,
-   "t0": 15.169,
-   "t1": 18.231,
+   "t0": 13.694,
+   "t1": 16.756,
    "text": "So for smaller ships, you add an express lane: an elevator."
   },
   {
    "i": 5,
-   "t0": 18.351,
-   "t1": 19.128,
+   "t0": 16.876,
+   "t1": 17.653,
    "text": "Here's the twist."
   },
   {
    "i": 6,
-   "t0": 19.248,
-   "t1": 23.425,
+   "t0": 17.773,
+   "t1": 21.95,
    "text": "You float the ship into a giant bathtub, shut the doors, and lift the whole bathtub."
   },
   {
    "i": 7,
-   "t0": 23.545,
-   "t1": 28.736,
+   "t0": 22.07,
+   "t1": 27.261,
    "text": "That tub is one hundred and twenty metres long and eighteen wide, room for a three thousand tonne ship."
   },
   {
    "i": 8,
-   "t0": 28.856,
-   "t1": 33.986,
-   "text": "Trouble is, the tub, its water and machinery weigh about fifteen thousand five hundred tonnes."
+   "t0": 27.381,
+   "t1": 32.233,
+   "text": "Trouble is, tub, water and machinery weigh about fifteen thousand five hundred tonnes."
   },
   {
    "i": 9,
-   "t0": 34.106,
-   "t1": 34.815,
+   "t0": 32.353,
+   "t1": 33.063,
    "text": "Easy fix."
   },
   {
    "i": 10,
-   "t0": 34.935,
-   "t1": 40.806,
+   "t0": 33.183,
+   "t1": 39.053,
    "text": "Two hundred and fifty six steel ropes run over pulleys to concrete counterweights that sink as the tub climbs."
   },
   {
    "i": 11,
-   "t0": 40.926,
-   "t1": 44.892,
-   "text": "So the motors only fight about four hundred tonnes instead of the whole load."
+   "t0": 39.173,
+   "t1": 41.635,
+   "text": "So the motors only fight about four hundred tonnes."
   },
   {
    "i": 12,
-   "t0": 45.012,
-   "t1": 48.091,
+   "t0": 41.755,
+   "t1": 44.834,
    "text": "But every ship is a different size, so shouldn't the balance break?"
   },
   {
    "i": 13,
-   "t0": 48.211,
-   "t1": 49.156,
+   "t0": 44.954,
+   "t1": 45.899,
    "text": "Now the fun part."
   },
   {
    "i": 14,
-   "t0": 49.276,
-   "t1": 55.802,
-   "text": "Archimedes says no: a floating ship pushes out exactly its own weight in water, and that water spills back into the river."
+   "t0": 46.019,
+   "t1": 52.098,
+   "text": "Archimedes says no: a floating ship pushes out exactly its own weight in water, which spills back into the river."
   },
   {
    "i": 15,
-   "t0": 55.922,
-   "t1": 60.887,
-   "text": "With the depth held level, the tub always weighs the same, and the counterweights always match."
+   "t0": 52.218,
+   "t1": 55.585,
+   "text": "Hold the depth level, and the tub always matches its counterweights."
   },
   {
    "i": 16,
-   "t0": 61.007,
-   "t1": 66.682,
-   "text": "But if the tub ever falls out of balance, giant screws lock into threaded columns, so it cannot drop."
+   "t0": 55.705,
+   "t1": 60.979,
+   "text": "But if the balance ever fails, giant screws lock into threaded columns, so the tub can't drop."
   },
   {
    "i": 17,
-   "t0": 66.802,
-   "t1": 71.532,
-   "text": "Gus rides the whole way up on the bow, then tells the pigeons at the top he flew it himself."
+   "t0": 61.099,
+   "t1": 65.202,
+   "text": "Gus rides up on the bow, then tells the pigeons at the top he flew it himself."
   },
   {
    "i": 18,
-   "t0": 71.652,
-   "t1": 76.98,
+   "t0": 65.322,
+   "t1": 70.65,
    "text": "For the grand finale, the climb takes about eight minutes, and the whole crossing about forty, not hours."
   },
   {
    "i": 19,
-   "t0": 77.1,
-   "t1": 81.014,
+   "t0": 70.77,
+   "t1": 74.684,
    "text": "And that, my friend, is how you design the Three Gorges Ship Lift in Yichang."
   },
   {
    "i": 20,
-   "t0": 81.134,
-   "t1": 82.892,
+   "t0": 74.804,
+   "t1": 76.562,
    "text": "Follow, and Gus picks the next building."
   }
  ]
