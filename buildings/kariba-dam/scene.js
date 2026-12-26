@@ -226,7 +226,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     { s: [GT + 7, 1.4, 1.2], p: [GT / 2 - 3.5, GH, -3], c: 0xf2b632 }, { s: [GT + 7, 1.4, 1.2], p: [GT / 2 - 3.5, GH, 3], c: 0xf2b632 },
     { s: [1.2, 0.8, 7.2], p: [GT - 0.6, GH, 0], c: 0xf2b632 }, { s: [1.2, 0.8, 7.2], p: [-6.5, GH, 0], c: 0xf2b632 },
     { s: [1.4, 1.2, 7.2], p: [0.6, 1.0, 0], c: 0x3a3f47 }, { s: [1.4, 1.2, 7.2], p: [GT - 0.6, 1.0, 0], c: 0x3a3f47 },
-    { s: [2.4, 1.8, 2.4], p: [-1.2, GH + 1.6, 1.6], c: 0xe86a5c },          // machinery house
   ]);
   const trolley = colorGroup(gantry, [{ s: [3, 1.2, 6.4], p: [0, 0, 0], c: 0x3a3f47 }]); trolley.position.set(-3.5, GH + 1.1, 0);
   const hookRope = [kit.rod(gantry, [0, 0, 0], [0, -1, 0], 0.08, 0x222222), kit.rod(gantry, [0, 0, 0], [0, -1, 0], 0.08, 0x222222)];
@@ -649,7 +648,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       } else {
         const ruffle = t < T0(19) + 0.5;
         gus.position.copy(p).add(new THREE.Vector3(0, ruffle ? 0.2 * Math.abs(Math.sin(t * 9)) : 0, 0));
-        gus.rotation.set(0, Math.PI / 2 - 0.45 + 0.15 * Math.sin(t * 2.4), 0); gus.userData.flap(t, ruffle);
+        gus.rotation.set(0, -Math.PI / 2 - 0.45 + 0.15 * Math.sin(t * 2.4), 0); gus.userData.flap(t, ruffle);
       }
     }
     bubRide.position.copy(gzP()).add(new THREE.Vector3(-1, 4.6, 0));
@@ -702,8 +701,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19 Gus on the crane, camera glides in (Gus low in frame, below the caption band)
   const gusC = () => new THREE.Vector3(off(GZS, 1) + thick(H) / 2 - 1.2 + 0.5, H + GH + 0.7 + 2.2, GZS - 3);
   dir.follow(T0(19), (t, u) => {
-    const g = gusC(), d = lerp(17, 9, ease.cruise(u)), ph = lerp(-0.25, 0.25, u);
-    return { pos: [g.x + d * Math.cos(ph), g.y + 0.12 * d, g.z - d * Math.sin(ph) * 0.4 - 0.2 * d], look: [g.x, g.y + 0.15 * d, g.z] };
+    const g = gusC(), d = lerp(23, 17, ease.cruise(u)), ph = lerp(0.3, -0.1, u);
+    return { pos: [g.x - d * Math.cos(ph), g.y + 0.36 * d, g.z - d * Math.sin(ph)], look: [g.x, g.y + 0.22 * d, g.z] };
   });
 
   // punches
@@ -727,15 +726,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (bubNext.visible) {
       const g = gusC(), v = g.clone().sub(p), dist = v.dot(fwd), half = dist * tanH;
       const gy = v.dot(upv) / half, gx = v.dot(rgt) / half;
-      const s = 0.12 * 2 * half;
+      const s = 0.11 * 2 * half;
       bubNext.userData.baseScale = new THREE.Vector3(s * bubNext.material.map.image.width / bubNext.material.map.image.height, s, 1);
-      const by = Math.min(gy + 0.04, -0.3);
-      bubNext.position.copy(p).addScaledVector(fwd, dist).addScaledVector(rgt, (gx + 0.14) * half).addScaledVector(upv, (by - 0.0) * half);
+      bubNext.position.copy(p).addScaledVector(fwd, dist).addScaledVector(rgt, (gx + 0.2) * half).addScaledVector(upv, -0.42 * half);
       pop(bubNext, t, T0(19) + 0.5);
     }
   });
   if (globalThis.KDEBUG !== false) dir.after(t => {
-    if (t < T0(19)) return;
+    if (t < T0(19) || !globalThis.__kd) return;
     const b = new THREE.Box3().setFromObject(gus), v = new THREE.Vector3(); let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
     for (let i = 0; i < 8; i++) { v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(camera); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
     const q = bubNext.position.clone().project(camera);
@@ -763,6 +761,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         if (t >= T0(1) && Math.abs(p.z) < hw(H) + 2 && p.y < H + 14 && p.x > off(p.z, 1) - 4 && p.x < off(p.z, 1) + thick(clamp(p.y, 0, H)) + 5) bad.push(`${t.toFixed(2)} near dam`);
       }
     }
+    globalThis.__kd = true;
     if (bad.length) console.error('CAMERA CHECK:', bad.length, bad.slice(0, 30).join(' | ')); else console.error('camera check ok');
   }
   console.error(`kariba: ${blocks.length} blocks`);

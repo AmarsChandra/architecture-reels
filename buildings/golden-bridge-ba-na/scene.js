@@ -512,9 +512,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // S0: skim low over the forest canopy and climb toward the ghost path and the outline hands
   dir.follow(0, (t, u) => {
-    const x = lerp(-120, -30, u), z = lerp(175, 96, u);
-    const y = ground(x, z) + 13 + 26 * u * u;
-    const look = V3(lerp(-40, 0, u), lerp(26, 40, u), lerp(70, 44, u));
+    const a = lerp(-0.92, 0.02, u), x = Math.sin(a) * 100, z = ZC + Math.cos(a) * 100;
+    const y = ground(x, z) + 15 + 10 * u;
+    const look = V3(Math.sin(a) * 30, 36, ZC + Math.cos(a) * 60);
     return { pos: [x, y, z], look: look.toArray() };
   });
   dir.add({ t0: T0(1), orbit: { center: [0, 0, 44], radius: 62, radius2: 50, height: 40, height2: 47, a0: 0.95, a1: 0.0, lookY: 38 }, push: 0 })
@@ -550,8 +550,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17: push in on Gus while swinging round him; he sits in the lower band (64-80% of height)
   dir.follow(T0(17), (t, u) => {
     const o = outward(H1.s0), tn = deckTan(H1.s0), gc = gus.position.clone().add(V3(0, 0.93, 0));
-    const d = lerp(14.5, 12, u);
-    const w = lerp(-0.75, -0.1, u);
+    const d = lerp(15, 12, u);
+    const w = lerp(-1.1, 0.1, u);
     const dv = o.clone().multiplyScalar(Math.cos(w)).addScaledVector(tn, Math.sin(w)).normalize();
     const p = gc.clone().addScaledVector(dv, d).add(V3(0, d * 0.12, 0));
     const toG = gc.clone().sub(p), hz = Math.hypot(toG.x, toG.z), hd = V3(toG.x / hz, 0, toG.z / hz);
