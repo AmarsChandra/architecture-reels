@@ -58,6 +58,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let i = 0; i < 60; i++) kit.tree(scene, [-300 + rT() * 260, 2, 60 + rT() * 200], 1.3 + rT());
   for (let i = 0; i < 140; i++) kit.tree(scene, [-60 + rT() * 320, 2, 50 + rT() * 260], 1.4 + rT() * 1.2);
   for (let i = 0; i < 90; i++) kit.tree(scene, [-500 + rT() * 700, 2, -40 - rT() * 120], 1.4 + rT());
+  // lamp posts and bollards along both towpaths (close detail for the low tracking shot)
+  const posts = [];
+  for (let x = -900; x < -70; x += 11) for (const s of [1, -1]) {
+    posts.push({ p: [x, 4.8, s * (CW + 0.9)], s: [0.3, 5.6, 0.3], c: 0x2d3a46 });
+    posts.push({ p: [x, 7.5, s * (CW + 0.3)], s: [0.4, 0.3, 1.5], c: 0x2d3a46 });
+    posts.push({ p: [x + 5.5, 2.4, s * (CW + 0.5)], s: [0.6, 0.8, 0.6], c: 0xf2b632 });
+  }
+  instBoxes(scene, kit.mat(0xffffff), posts);
   // walkers on the towpaths, cars on the bank road
   const walkers = [];
   for (let n = 0; n < 40; n++) walkers.push({ p: kit.person(scene, [0, 2.3, 0]), z: (n % 2 ? 1 : -1) * (CW + 2 + (n % 3)), x0: -600 + n * 17, v: (n % 3 ? 1.4 : -1.2) });
@@ -222,8 +230,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblBarge = L('1,350 t barge', [DX - PX, DY + 13, DZ + 2], 2.8, { color: '#ffd27a' });
   const lblWater = L('1,350 t water', [DX + JX, DY + 5, DZ + JZ], 2.8, { color: '#8fe3ff' });
   const lblGus = B('No wobble?!', [0, 0, 0], 2.4);
-  const lbl7 = L('≈ 7 MIN', [0, TOP + 22, 30], 12, { color: '#ffd27a' });
-  const lbl2002 = L('OPENED 2002', [0, 150, 30], 12, { color: '#ffd27a' });
+  const lbl7 = kit.label(scene, '≈ 7 MIN', [0, 0, 0], 2.0, { color: '#ffd27a' }); lbl7.userData.hud = [0, 0.62, 20]; lbl7.visible = false; guarded.unshift(lbl7);
+  const lbl2002 = kit.label(scene, 'OPENED 2002', [0, 0, 0], 2.0, { color: '#ffd27a' }); lbl2002.userData.hud = [0, 0.62, 20]; lbl2002.visible = false; guarded.unshift(lbl2002);
   const title = kit.label(scene, 'STRÉPY-THIEU', [0, 0, 0], 2.3); title.userData.hud = [0, 0.72, 20]; title.visible = false; guarded.unshift(title);
   const sub = kit.label(scene, 'Boat lift · Belgium · 2002', [0, 0, 0], 1.15); sub.userData.hud = [0, 0.5, 20]; sub.visible = false; guarded.unshift(sub);
   const next = B('Next?', [0, 0, 0], 1.3);
@@ -234,6 +242,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const show = (o, t, a, b) => { vis(o, t, a, b); if (o.visible) pop(o, t, a); };
   const focusSun = (x, z) => { sun.target.position.set(x, 0, z); sun.position.set(x + 120, sun.position.y, z + 140); };
 
+  const gusAng = t => lerp(0.9, 0.1, clamp((t - T0(19)) / Math.max(0.5, timing.duration - T0(19))));
   // caisson heights (water surface) over time
   const yA = t => {
     if (t < T0(7) + 1.4) return 0;
@@ -297,7 +306,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (ldOn) {
       if (climbK < 0) {
         const x = t < T0(1) ? lerp(bargeStart, LX0 - 45, prog(t, 0, T0(1) + 0.4, ease.linear)) : lerp(LX0 - 45, LX0 + LLEN / 2, clamp(climbK + 1));
-        lockBarge.position.set(x, 0, -4); lockBarge.rotation.y = 0;
+        lockBarge.position.set(x, 0, t < T0(1) ? 6 : lerp(6, 0, clamp(climbK + 1))); lockBarge.rotation.y = 0;
       } else {
         const lk = locks[Math.min(NL - 1, kIn)];
         let wl = lk.lo + (lk.hi - lk.lo) * clamp(frac * 1.6 - 0.3);
@@ -390,7 +399,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gOn = true; const k = prog(t, T0(18) + 0.6, 1.6, ease.out);
       const gp = V3(96, H + 5.1, CW - 0.2);
       gus.position.set(gp.x + lerp(-30, 0, k), gp.y + lerp(14, 0, k), gp.z + lerp(-16, 0, k));
-      gus.rotation.y = 1.0 + (k > 0.98 ? Math.sin(t * 2.2) * 0.15 : 0); gus.userData.flap(t, k < 0.98);
+      gus.rotation.y = Math.PI / 2 - gusAng(t) + 0.35 + (k > 0.98 ? Math.sin(t * 2.2) * 0.12 : 0); gus.userData.flap(t, k < 0.98);
       next.userData.anchor.set(gp.x - 2.0, gp.y + 1.5, gp.z);
     }
     gus.visible = gOn;
@@ -406,25 +415,25 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(0, (t, u) => {
     const bx = lerp(bargeStart, LX0 - 45, prog(t, 0, T0(1) + 0.4, ease.linear));
     const k = prog(t, 2.3, 2.9, ease.inOut);
-    const pos = [lerp(bx + lerp(-46, 34, u), -130, k), lerp(6.5, 48, k), lerp(11, 120, k)];
-    const look = [lerp(bx + lerp(-14, 50, u), 175, k), lerp(2.2, 42, k), lerp(-4, 10, k)];
+    const pos = [lerp(bx + lerp(-75, 55, u), -130, k), lerp(17, 48, k), lerp(36, 120, k)];
+    const look = [lerp(bx + lerp(-40, 75, u), 175, k), lerp(0, 42, k), lerp(0, 10, k)];
     return { pos, look };
   });
   // S1: flight of locks rises; follow the climbing barge from above the south bank
   dir.follow(T0(1), (t, u) => {
     const b = lockBarge.position;
-    return { pos: [b.x - 75 + 55 * u, b.y + 58 - 8 * u, 112 - 20 * u], look: [b.x + 25, b.y + 2, 0] };
+    return { pos: [b.x - 50 + 40 * u, b.y + 95 - 10 * u, 62 - 10 * u], look: [b.x + 18, b.y, 0] };
   });
   // S2-S3: the gates and the queue, then up along the cascades
   dir.add({ t0: T0(2), from: { pos: [LX0 - 110, 42, 76], look: [LX0 - 20, 4, 0] }, to: { pos: [LX0 + 20, lvl(1) + 48, 96], look: [LX0 + LLEN, lvl(0), 0] }, push: 0.05, drift: 0.15 });
   // S4: the old canal, wide over the flight
   dir.add({ t0: T0(4), from: { pos: [LX0 - 90, 110, 235], look: [LX0 + 2 * LLEN, 30, 0] }, to: { pos: [LX0 + 150, 100, 215], look: [LX0 + 2 * LLEN, 30, 0] }, push: 0.06, drift: 0.1 });
   // S5: stairs sink, tower rises
-  dir.add({ t0: T0(5), from: { pos: [-200, 30, 175], look: [0, 50, 0] }, to: { pos: [-160, 95, 155], look: [20, 70, 0] }, push: 0.05, drift: 0.15 });
+  dir.add({ t0: T0(5), from: { pos: [-200, 70, 175], look: [0, 18, 0] }, to: { pos: [-160, 95, 155], look: [20, 70, 0] }, push: 0.05, drift: 0.15 });
   // S6: close on the open gate at the bottom, barge nosing in
   dir.add({ t0: T0(6), from: { pos: [-100, 14, 46], look: [-62, 2, ZA] }, to: { pos: [-86, 11, 40], look: [-50, 2, ZA] }, push: 0.02, drift: 0.2 });
   // S7: rising with the tub
-  dir.follow(T0(7), (t, u) => { const y = yA(t); return { pos: [-58 + 30 * u, y + 18 + 6 * u, 78 - 10 * u], look: [-4, y + 2, ZA] }; });
+  dir.follow(T0(7), (t, u) => { const y = yA(t); return { pos: [-62 + 30 * u, y + 34 + 4 * u, 74 - 10 * u], look: [-8, y, ZA] }; });
   // S8: side view of the heavy tub
   dir.follow(T0(8), (t, u) => { const y = yA(t); return { pos: [50 - 14 * u, y + 9 + 4 * u, 60 - 4 * u], look: [30 - 8 * u, y + 3, ZA] }; });
   // S9: the pulleys at the top
@@ -436,9 +445,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S12-S13: close on the loaded tub from above, then across to the level beam
   dir.add({ t0: T0(12), from: { pos: [DX - PX - 14, DY + 19, DZ + 16], look: [DX - PX, DY + 8, DZ] }, to: { pos: [DX + 2, DY + 36, DZ + 46], look: [DX, DY + 9, DZ] }, push: 0.04, drift: 0.1 });
   // S14: the two 1,350 t labels
-  dir.add({ t0: T0(14), from: { pos: [DX - 8, DY + 19, DZ + 34], look: [DX - 25, DY + 6, DZ + 3] }, to: { pos: [DX - 42, DY + 18, DZ + 32], look: [DX - 25, DY + 6, DZ + 3] }, push: 0.05, drift: 0.1 });
+  dir.add({ t0: T0(14), from: { pos: [DX - 6, DY + 18, DZ + 24], look: [DX - 24, DY + 7, DZ + 2] }, to: { pos: [DX - 40, DY + 16, DZ + 24], look: [DX - 24, DY + 7, DZ + 2] }, push: 0.05, drift: 0.1 });
   // S15: Gus lands on the barge
-  dir.follow(T0(15), (t, u) => { const p = mainBarge.position, sx = p.x - 36; return { pos: [-61 + 8 * u, p.y + 10.5 - 2 * u, p.z + 3.5], look: [sx, p.y + 4.6, p.z] }; });
+  dir.follow(T0(15), (t, u) => { const p = mainBarge.position, sx = p.x - 36; return { pos: [-63 + 13 * u, p.y + 12 - 5 * u, p.z + 5 - 8 * u], look: [sx, p.y + 4.6, p.z] }; });
   // S16: across the winch deck
   dir.add({ t0: T0(16), from: { pos: [-82, TOP + 6, 50], look: [-30, TOP - 2, 20] }, to: { pos: [26, TOP, 48], look: [58, TOP - 6, 16] }, push: 0, drift: 0.05 });
   // S17: both tubs passing
@@ -447,8 +456,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(18), from: { pos: [-270, 45, 240], look: [20, 60, 0] }, to: { pos: [-160, 75, 160], look: [40, 66, 0] }, ease: ease.inOut, push: 0.06, drift: 0.1 });
   // S19: push in toward Gus on the aqueduct parapet, Gus low in frame
   dir.follow(T0(19), (t, u) => {
-    const g = gus.position, d = lerp(11, 6.8, ease.inOut(u));
-    const ang = 0.55 - 0.25 * u;
+    const g = gus.position, d = lerp(12, 6.5, ease.inOut(u));
+    const ang = gusAng(t);
     const pos = [g.x + Math.sin(ang) * d, g.y + lerp(8.5, 5.5, u), g.z - Math.cos(ang) * d];
     return { pos, look: aimAt(pos, [g.x, g.y + 0.9, g.z], -0.22, -0.42) };
   });

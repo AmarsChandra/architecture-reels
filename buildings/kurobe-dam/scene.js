@@ -70,7 +70,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const lake = new THREE.Mesh(lakeGeo, lakeMat); lake.receiveShadow = true; scene.add(lake); lake.visible = false;
   const ripN = 260, rip = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.12, 1), new THREE.MeshStandardMaterial({ color: 0xe6f6ff, roughness: 0.5 }), ripN); scene.add(rip);
-  const ripD = []; for (let n = 0; n < ripN; n++) ripD.push({ x0: rF() * 520, z: (rF() - 0.5) * 200, v: 3 + rF() * 5, w: 3 + rF() * 5 });
+  const ripD = []; for (let n = 0; n < ripN; n++) ripD.push({ x0: rF() * 520, z: (rF() - 0.5) * 200, v: 8 + rF() * 8, w: 3 + rF() * 5 });
 
   // trees (instanced cones) and boulders
   {
@@ -81,6 +81,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (y < 6 || y > 205 || d < 15) continue;
       if (x < 70 && y < LAKE + 2) continue;
       if (Math.abs(x) < 80 && d < 140 && y < H + 6) continue;          // keep the dam abutments clean
+      if (x > 80 && z < zc(x) && d < 52) continue;                     // keep the railway ledge clear
       if (slope(x, z) < 0.66 + rT() * 0.12) continue;
       const s = 0.8 + rT() * 0.9;
       trees.push({ p: [x, y + 2.6 * s, z], s: [s, s, s], r: rT() * 3, c: FORC[Math.floor(rT() * 4)] });
@@ -116,7 +117,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (let l = 0; l < 7; l++) for (let i = 0; i < 9 - l; i++) for (let j = 0; j < 5 - Math.floor(l / 2); j++) sacks.push({ p: [PX + 2 + (i - (8 - l) / 2) * 1.35, TYL + 0.3 + l * 0.6, PZ + 6 + (j - 2) * 0.95], s: [1.25, 0.55, 0.85], r: (rS() - 0.5) * 0.2, c: rS() < 0.5 ? 0xe8e2d4 : 0xd8cfbe });
     instBoxes(pile, new THREE.MeshStandardMaterial({ color: 0xffffff }), sacks); }
   const pileWorkers = kit.crowd(pile, 8, [PX - 18, PZ + 1, PX - 8, PZ + 9], TYL, 4);
-  const lblSmall = L('TOO SMALL!', [PX + 8, TYL + 30, PZ], 7, { color: '#ffd23f' });
+  const lblSmall = L('TOO SMALL!', [PX + 4, TYL + 13, PZ + 4], 5, { color: '#ffd23f' });
   // train
   const train = [loco(scene)]; for (let n = 0; n < 6; n++) train.push(wagon(scene));
   const smoke = []; for (let n = 0; n < 8; n++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.6, 0), new THREE.MeshStandardMaterial({ color: 0xe9ecef, roughness: 1, transparent: true, opacity: 0.8 })); scene.add(m); smoke.push(m); }
@@ -168,13 +169,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const thrustArrows = [];
   for (const s of [-1, 1]) for (const [z0, len] of [[22, 36], [58, 38], [92, 30]]) {
     const z = s * z0, x = off(z, 1) + thick(H) / 2, tz = s, tx = Math.abs(z) / R, nrm = Math.hypot(tx, tz);
-    thrustArrows.push({ g: arrow(scene, [x, H + 6, z], [x + tx / nrm * len, H + 6, z + tz / nrm * len], 1.8, yelMat), k: z0 / 92 });
+    thrustArrows.push({ g: arrow(scene, [x, H + 9, z], [x + tx / nrm * len, H + 9, z + tz / nrm * len], 2.6, yelMat), k: z0 / 92 });
   }
   [...waterArrows, ...thrustArrows].forEach(a => (a.g.visible = false));
 
   // slice labels + dimension rods (S13)
-  const SL = 52;                                             // slide distance
-  const lbl40 = L('40 m', [0, 0, 0], 6.5), lbl8 = L('8 m', [0, 0, 0], 6.5);
+  const SL = 40, SY = 80;                                   // slice lift-out offset
+  const lbl40 = L('40 m', [0, 0, 0], 13), lbl8 = L('8 m', [0, 0, 0], 13);
   const dimMat = kit.mat(0xffd23f, { unique: true, emissive: 0xffb020, emissiveIntensity: 0.6 });
   const dimBase = kit.rod(scene, [0, 0, 0], [1, 0, 0], 0.5, 0, { material: dimMat }), dimTop = kit.rod(scene, [0, 0, 0], [1, 0, 0], 0.5, 0, { material: dimMat });
   dimBase.visible = dimTop.visible = false;
@@ -190,13 +191,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cables = [kit.rod(cw, cwTop[0], cwTop[1], 0.25, 0x333333), kit.rod(cw, cwTop[2], cwTop[3], 0.25, 0x333333)];
   const buckets = [0, 1, 2, 3].map(n => { const b = kit.box(cw, [3.4, 3, 3.4], 0x6b6f73, [0, 0, 0], { center: true }); const rope = kit.rod(cw, [0, 0, 0], [0, -1, 0], 0.1, 0x333333); return { b, rope, n }; });
   const lblVol = L('1.6 MILLION m³', [24, H + 34, 0], 9, { color: '#ffd23f' });
-  const lbl1963 = L('1963', [0, H + 26, 0], 11, { color: '#ffd23f' });
+  const lbl1963 = L('1963', [0, H + 16, 0], 11, { color: '#ffd23f' });
 
   // spray (S19+)
   const outlets = [-8, 0, 8].map(z => new THREE.Vector3(off(z, 1) + thick(50) + 0.5, 50, z));
-  const spN = 780, spray = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.7, 0), new THREE.MeshStandardMaterial({ color: 0xf2fbff, roughness: 0.4, emissive: 0x8fc8e8, emissiveIntensity: 0.25 }), spN);
+  const spN = 1500, spray = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.55, 0), new THREE.MeshStandardMaterial({ color: 0xf2fbff, roughness: 0.4, emissive: 0x8fc8e8, emissiveIntensity: 0.3, transparent: true, opacity: 0.85 }), spN);
   spray.frustumCulled = false; scene.add(spray);
-  const spD = []; const rSp = rng(77); for (let n = 0; n < spN; n++) spD.push({ o: n % 3, ph: rSp(), vx: 24 + rSp() * 8, vy: 3 + rSp() * 5, vz: (rSp() - 0.5) * 7, s: 0.6 + rSp() * 0.9 });
+  const spD = []; const rSp = rng(77); for (let n = 0; n < spN; n++) spD.push({ o: n % 3, ph: rSp(), vx: 18 + rSp() * 16, vy: 2 + rSp() * 7, vz: (rSp() - 0.5) * 8, s: 0.6 + rSp() * 0.9 });
   const mistN = 200, mist = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.32, depthWrite: false }), mistN);
   mist.frustumCulled = false; scene.add(mist);
   const miD = []; for (let n = 0; n < mistN; n++) miD.push({ ph: rSp(), dz: (rSp() - 0.5) * 30, dx: rSp() * 30, up: 3 + rSp() * 5, g: 3 + rSp() * 5 });
@@ -282,14 +283,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.crowd(camp, 14, [XA - 60, DZ + 8, XA - 10, DZ + 40], 0, 12);
   }
   // tunnel interiors
-  const liningMat = new THREE.MeshStandardMaterial({ color: 0xcfc8bb, roughness: 0.9, side: THREE.DoubleSide, emissive: 0x3a352c, emissiveIntensity: 0.35 });
+  const liningMat = new THREE.MeshStandardMaterial({ color: 0x6f675c, roughness: 0.9, side: THREE.DoubleSide, emissive: 0x2a2018, emissiveIntensity: 0.4 });
   const halfTubeX = (len, r) => { const g = new THREE.CylinderGeometry(r, r, len, 20, 1, true, Math.PI / 2, Math.PI); g.rotateZ(-Math.PI / 2); return g; };
   { const m = new THREE.Mesh(halfTubeX(XB - XA, TR), liningMat); m.position.set((XA + XB) / 2, TY, DZ); m.receiveShadow = true; scene.add(m); }
   kit.box(scene, [XB - XA, 0.6, TR], 0x7d776e, [(XA + XB) / 2, 0, DZ - TR / 2]);
   { const lamps = []; for (let x = XA + 4; x < XB; x += 8) lamps.push({ p: [x, 2 * TR - 1.3, DZ - 2.2], s: [1.4, 0.3, 0.5], c: 0xfff1b0 });
     instBoxes(scene, new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffd36b, emissiveIntensity: 1.2 }), lamps, false); }
   { const m = new THREE.Mesh(halfTubeX(DXB - DXA, DR), liningMat); m.position.set((DXA + DXB) / 2, DY, DZ); scene.add(m);
-    kit.box(scene, [4, 0 - (DY + DR) + 0.2, 2], 0, [DXA + 2, DY + DR - 0.1, DZ - 3.2], { material: liningMat }); }
+    const cb = kit.box(scene, [4, 0 - (DY + DR) + 0.2, 2], 0, [DXA + 2, DY + DR - 0.1, DZ - 3.2], { material: liningMat }); cb.castShadow = false;
+    for (const x of [DXA, DXA + 4]) { const w = kit.box(scene, [0.3, 0 - (DY + DR) + 0.2, 3.4], 0, [x, DY + DR - 0.1, DZ - 1.7], { material: liningMat }); w.castShadow = false; }
+    for (const [x, r, y] of [[DXA, DR, DY], [DXB, DR, DY]]) { const c = new THREE.Mesh(new THREE.CircleGeometry(r, 16, Math.PI / 2, Math.PI), liningMat); c.rotation.y = -Math.PI / 2; c.position.set(x, y, DZ); scene.add(c); } }
+  { const fl = new THREE.Mesh(new THREE.PlaneGeometry(1800, 400), slabRock); fl.rotation.x = -Math.PI / 2; fl.position.set(0, -199, DZ + 200); scene.add(fl); }
   // portals
   for (const [x, dir] of [[XA, 1], [XB, -1]]) colorGroup(scene, [{ s: [1.6, 3.5, 8], p: [x - dir * 0.6, 2 * TR + 1.7, DZ - 3.6], c: 0xcfc9bd }, { s: [1.6, 2 * TR, 1.6], p: [x - dir * 0.6, TR, DZ - 7.2], c: 0xcfc9bd }]);
   // plugs (undug rock, same face texture)
@@ -311,12 +315,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const drillHoles = [[6, 9], [9, 3], [13, -2], [7, -4], [12, 12], [16, 6]].map(([dx, y]) => ({ m: kit.rod(scene, [0, 0, 0], [1, 0, 0], 0.32, 0, { material: holeMat }), dx, y }));
   const supplyTrucks = [0xf2b632, 0xe86a5c, 0x4f8fd6, 0xf2b632, 0x6cc3a0].map(c => { const tr = truck(scene, c, 0xb9b2a5); tr.scale.setScalar(0.95); return tr; });
   const lblFault = L('FAULT ZONE', [0, 17, DZ + 1], 3.4, { color: '#ffd23f' });
-  const lbl660 = L('660 L/s', [-30, 16, DZ + 1], 4.2, { color: '#8fd8ff' });
+  const lbl660 = L('660 L/s', [-30, 13.5, DZ + 1], 4.2, { color: '#8fd8ff' });
   const lbl80 = L('80 m', [0, 20, DZ + 1], 5, { color: '#ffd23f' });
-  const lbl54 = L('5.4 km', [0, -34, DZ + 1], 18, { color: '#ffd23f' });
+  const lbl54 = L('5.4 km', [0, -14, DZ + 1], 9, { color: '#ffd23f' });
   const bracket = new THREE.Group(); scene.add(bracket); bracket.visible = false;
-  kit.rod(bracket, [XA, -18, DZ + 0.6], [XB, -18, DZ + 0.6], 0.9, 0, { material: dimMat });
-  for (const x of [XA, XB]) kit.rod(bracket, [x, -24, DZ + 0.6], [x, -12, DZ + 0.6], 0.9, 0, { material: dimMat });
+  kit.rod(bracket, [XA, -4, DZ + 0.6], [XB, -4, DZ + 0.6], 0.5, 0, { material: dimMat });
+  for (const x of [XA, XB]) kit.rod(bracket, [x, -7, DZ + 0.6], [x, -1, DZ + 0.6], 0.5, 0, { material: dimMat });
   const lblDrain = L('DRAIN TUNNEL', [-10, -16, DZ + 1], 3.2, { color: '#8fd8ff' });
   // power cavern interior
   const cavern = new THREE.Group(); scene.add(cavern);
@@ -406,7 +410,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       else if (mode === 'pour') { const tp = pourT0 + ((b.l + b.stag * 0.9) / (NL + 1)) * pourDur; sy = prog(t, tp, 0.35, ease.out); if (sy > 0 && sy < 1) b.m.material = freshMat; }
       b.m.visible = sy > 0.01; b.m.scale.y = Math.max(0.01, sy);
       b.m.position.y = mode === 'built' && t < T0(11) ? (b.y0 + LH / 2) * sy : b.y0 + LH * sy / 2;
-      if (t >= T0(13) && t < T0(14) && (b.c === -1 || b.c === 0)) b.m.position.x += SL * prog(t, T0(13) + 0.15, 1.1, ease.inOut);
+      if (t >= T0(13) && t < T0(14) && (b.c === -1 || b.c === 0)) { const kq = prog(t, T0(13) + 0.1, 1.0, ease.inOut); b.m.position.x += SL * kq; b.m.position.y += SY * kq; }
     });
     crest.visible = t >= T0(16);
     tourists.forEach(tt => { const z = wrap(tt.z0 + tt.v * t * 2, -crestLim + 6, crestLim - 6); tt.p.position.set(off(z, 1) + tt.xo, H, z); tt.p.visible = t >= T0(19); });
@@ -417,14 +421,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     waterArrows.forEach(a => a.g.userData.setK(t >= T0(12) && t < T0(13) ? prog(t, T0(12) + 0.2 + a.n * 0.06, 0.6, ease.out) : 0));
     thrustArrows.forEach(a => a.g.userData.setK(t >= T0(12) && t < T0(13) ? prog(t, T0(12) + 1.4 + a.k * 0.9, 0.7, ease.out) : 0));
     // slice labels
-    const sOn = t >= T0(13) && t < T0(14), slide = SL * prog(t, T0(13) + 0.15, 1.1, ease.inOut);
-    const bx = slide, tb = thick(LH / 2), tt8 = thick(H - LH / 2);
+    const sOn = t >= T0(13) && t < T0(14), kq = prog(t, T0(13) + 0.1, 1.0, ease.inOut), slide = SL * kq;
+    const bx = slide, by = SY * kq, tb = thick(LH / 2), tt8 = thick(H - LH / 2);
     dimBase.visible = dimTop.visible = sOn && slide > SL * 0.9;
     if (dimBase.visible) {
-      dimBase.position.set(bx, 1.5, 9); dimBase.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0)); dimBase.scale.set(1, tb, 1);
-      dimTop.position.set(bx, H + 1.5, 9); dimTop.quaternion.copy(dimBase.quaternion); dimTop.scale.set(1, tt8, 1);
+      dimBase.position.set(bx, by + 1.5, 9); dimBase.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0)); dimBase.scale.set(1, tb, 1);
+      dimTop.position.set(bx, by + H + 1.5, 9); dimTop.quaternion.copy(dimBase.quaternion); dimTop.scale.set(1, tt8, 1);
     }
-    lbl40.position.set(bx + tb / 2, 9, 12); lbl8.position.set(bx + tt8 / 2, H + 9, 12);
+    lbl40.position.set(bx + tb + 18, by + 8, 12); lbl8.position.set(bx + tt8 + 16, by + H - 8, 12);
     showPop(lbl40, t, at(/^40/, T0(13), T0(13) + 1.2), T0(14)); showPop(lbl8, t, at(/eight/i, T0(13), T0(13) + 2.4), T0(14));
     // cableway + buckets
     cw.visible = t >= T0(14) - 0.05 && t < T0(16);
@@ -448,7 +452,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const o = outlets[p.o], a = age;
       const x = o.x + p.vx * a, y = o.y + p.vy * a - 11 * a * a, z = o.z + p.vz * a;
       if (y < RW) vis = false;
-      _o.position.set(x, y, z); _o.rotation.set(n, n * 0.7, 0); _o.scale.setScalar(vis ? p.s * (0.7 + a * 0.8) : 1e-3); _o.updateMatrix(); spray.setMatrixAt(n, _o.matrix);
+      _o.position.set(x, y, z); _o.rotation.set(0, -Math.atan2(p.vz, p.vx), Math.atan2(p.vy - 22 * a, p.vx)); const sc = vis ? p.s * (0.6 + a * 0.9) : 1e-3; _o.scale.set(sc * 2.6, sc, sc); _o.updateMatrix(); spray.setMatrixAt(n, _o.matrix);
     });
     spray.instanceMatrix.needsUpdate = true;
     miD.forEach((m, n) => {
@@ -503,12 +507,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // trucks roll through (S9) / wait at the portal (S4-S8)
     supplyTrucks.forEach((tr, n) => {
       let x;
-      if (t >= T0(9)) x = -100 - n * 13 + 44 * Math.max(0, t - T0(9) - 0.5);
+      if (t >= T0(9)) x = -62 - n * 13 + 44 * Math.max(0, t - T0(9) - 0.3);
       else x = XA - 22 - n * 12 + 1.5 * Math.sin(t * 0.8 + n);
       x = Math.min(x, XB + 160); tr.position.set(x, x > XA && x < XB ? 0.6 : 0, x > XA - 4 && x < XB + 4 ? DZ - 2.6 : DZ + 4); tr.rotation.y = 0;
     });
     // labels
-    lbl54.visible = bracket.visible = inS(t, 4); if (lbl54.visible) pop(lbl54, t, at(/^5/, T0(4), T0(4) + 2.5));
+    lbl54.visible = bracket.visible = inS(t, 4); if (lbl54.visible) { pop(lbl54, t, at(/^5/, T0(4), T0(4) + 2.5)); lbl54.position.x = hx - 14; }
     showPop(lblFault, t, at(/fault/i, T0(5), T0(5) + 2), T0(6));
     showPop(lbl660, t, at(/660/, T0(6), T0(6) + 1.2), T0(7));
     showPop(lblDrain, t, T0(8) + 0.5, T0(9));
@@ -525,19 +529,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // ---- Gus ----
     gus.visible = false;
     if (inS(t, 18)) {
-      gus.visible = true; gus.scale.setScalar(4.2);
+      gus.visible = true; gus.scale.setScalar(7);
       const kk = prog(t, T0(18) - 0.1, 1.0, ease.out);
       gus.position.set(GX + lerp(30, 0, kk), GY + lerp(26, 0, kk), GZ + lerp(10, 0, kk));
       gus.rotation.set(0, Math.PI, kk > 0.98 ? -0.5 * Math.max(0, Math.sin(t * 11)) : 0);    // faces -x (the cavern), pecks
       gus.userData.flap(t, kk < 0.98);
     }
     showPop(bubLet, t, T0(18) + 1.3, T0(19));
-    bubLet.position.set(GX - 6, GY + 10, GZ + 2);
+    bubLet.position.set(GX - 5, GY + 11, GZ + 2);
     if (t >= T0(21) - 0.05) {
       gus.visible = true; gus.scale.setScalar(2.4);
-      const kk = prog(t, T0(21) - 0.05, 0.8, ease.out);
-      gus.position.set(lerp(2, thick(H) / 2, kk) + lerp(14, 0, kk), H + 0.1 + lerp(9, 0, kk), lerp(-10, 0, kk));
-      gus.rotation.set(0, 0.75 + 0.12 * Math.sin(t * 2.4) * (kk > 0.98), 0); gus.userData.flap(t, kk < 0.98);
+      const ruffle = t < T0(21) + 0.7;
+      gus.position.set(thick(H) / 2, H + 0.1 + (ruffle ? 0.25 * Math.abs(Math.sin(t * 9)) : 0), 0);
+      gus.rotation.set(0, 0.75 + 0.15 * Math.sin(t * 2.4), 0); gus.userData.flap(t, ruffle);
     }
   });
 
@@ -553,7 +557,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [x, y, zc(x) + 3 * Math.sin(u * 5)], look: [lx, lerp(10, 48, lk), lerp(zc(x - 70), 0, lk)] };
   });
   // S1 railway: alongside the little train
-  dir.follow(T0(1), (t, u) => { const x = locoX(t); return { pos: [x + 26 - 10 * u, 21 - 2 * u, zc(x + 20) - 2], look: [x - 4, TYL + 2, zc(x - 4) - TD] }; });
+  dir.follow(T0(1), (t, u) => { const x = locoX(t), cx = x + 52 - 46 * ease.cruise(u); return { pos: [cx, 20 - 3 * u, zc(cx) - 9], look: [cx - 14, TYL + 1.5, zc(cx - 14) - TD] }; });
   // S2-S3: from the straining loco forward to the pile at the end of the line
   dir.follow(T0(2), (t, u) => {
     const x0 = locoX(T0(2)) + 10, e = ease.cruise(u), x = lerp(x0, PX + 30, e);
@@ -561,35 +565,36 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [x, lerp(19, TYL + 15, e), lerp(zc(x) - 6, PZ + 26, e)], look: [lkx, TYL + lerp(2, 5, e), lerp(zc(lkx) - TD, PZ + 1, sm(u * 1.4))] };
   });
   // S4 diorama: the tunnel grows across the mountain
-  dir.add({ t0: T0(4), from: { pos: [-235, 74, DZ + 270], look: [-110, 24, DZ] }, to: { pos: [-70, 52, DZ + 205], look: [-20, 18, DZ] }, push: 0.06, drift: 0.12 });
+  const hxAt = t => lerp(XA, FX0, prog(t, T0(4) + 0.15, D(4) - 0.2, ease.cruise));
+  dir.follow(T0(4), (t, u) => { const h = hxAt(t); return { pos: [h - 34 + 8 * u, 24 - 6 * u, DZ + 80 - 16 * u], look: [h + 4, 4, DZ] }; });
   // S5-S6 heading close-up
-  dir.add({ t0: T0(5), from: { pos: [-62, 17, DZ + 52], look: [-18, 6, DZ] }, to: { pos: [-28, 9, DZ + 25], look: [-14, 5, DZ - 1] }, push: 0.05, drift: 0.1 });
+  dir.add({ t0: T0(5), from: { pos: [-92, 24, DZ + 46], look: [-30, 6, DZ] }, to: { pos: [-22, 8, DZ + 22], look: [-12, 5, DZ - 1] }, push: 0.05, drift: 0.25 });
   // S7-S8 drain + grout
   dir.add({ t0: T0(7), from: { pos: [-74, 6, DZ + 68], look: [-14, 0, DZ] }, to: { pos: [-24, -3, DZ + 40], look: [-6, -1, DZ] }, push: 0.05, drift: 0.12 });
   // S9 track the trucks to the far portal
-  dir.follow(T0(9), (t, u) => { const tx = -100 + 44 * Math.max(0, t - T0(9) - 0.5); const cx = Math.max(tx, -40) + 8 + 20 * u; return { pos: [cx - 4, 10 + 4 * u, DZ + 30 - 4 * u], look: [cx + 14, 4, DZ - 2] }; });
+  dir.follow(T0(9), (t, u) => { const tx = -62 + 44 * Math.max(0, t - T0(9) - 0.3); return { pos: [tx - 14 + 6 * u, 11 + 3 * u, DZ + 34 - 4 * u], look: [tx + 12, 4, DZ - 2] }; });
   // S10-S11 fat wall -> thin arch (orbit downstream, high)
   dir.add({ t0: T0(10), orbit: { center: [20, 40, 0], radius: 215, radius2: 165, height: 92, height2: 70, a0: 0.85, a1: 1.75, lookY: 4 }, push: 0, drift: 0 });
   // S12 top-down: arrows
-  dir.add({ t0: T0(12), orbit: { center: [0, 0, 0], radius: 70, radius2: 40, height: 250, height2: 205, a0: 2.4, a1: 1.6, lookY: 70 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(12), orbit: { center: [0, 0, 0], radius: 80, radius2: 36, height: 230, height2: 165, a0: 2.6, a1: 1.1, lookY: 70 }, push: 0, drift: 0 });
   // S13 the slice slides out (side view from downstream +z)
-  dir.add({ t0: T0(13), from: { pos: [150, 64, 70], look: [40, 46, 0] }, to: { pos: [118, 52, 52], look: [48, 46, 0] }, push: 0.04, drift: 0.1 });
+  dir.add({ t0: T0(13), from: { pos: [118, 134, 150], look: [46, 124, 0] }, to: { pos: [36, 148, 146], look: [54, 128, 0] }, fov: 60, push: 0.06, drift: 0.15 });
   // S14-S15 pouring the blocks
   dir.add({ t0: T0(14), orbit: { center: [16, 10, 0], radius: 120, radius2: 170, height: 36, height2: 100, a0: 1.25, a1: 2.1, lookY: 26 }, push: 0, drift: 0 });
   // S16 lake rises (upstream side)
-  dir.add({ t0: T0(16), from: { pos: [-165, 106, 80], look: [0, 48, 0] }, to: { pos: [-95, 74, 38], look: [0, 54, 0] }, push: 0.04, drift: 0.12 });
+  dir.add({ t0: T0(16), from: { pos: [-195, 140, 104], look: [0, 52, 0] }, to: { pos: [-74, 114, 32], look: [0, 80, 0] }, push: 0.05, drift: 0.45 });
   // S17 power cavern
-  dir.add({ t0: T0(17), from: { pos: [150, 78, DZ + 118], look: [200, 52, DZ] }, to: { pos: [206, 40, DZ + 60], look: [216, 30, DZ] }, push: 0.05, drift: 0.12 });
+  dir.add({ t0: T0(17), from: { pos: [150, 78, DZ + 118], look: [200, 52, DZ] }, to: { pos: [212, 36, DZ + 44], look: [216, 29, DZ] }, push: 0.05, drift: 0.12 });
   // S18 Gus pecking
-  dir.add({ t0: T0(18), from: { pos: [205, 66, DZ + 62], look: [238, 46, DZ] }, to: { pos: [226, 56, DZ + 40], look: [240, 46, DZ] }, push: 0.04, drift: 0.1 });
+  dir.add({ t0: T0(18), from: { pos: [180, 90, DZ + 84], look: [226, 42, DZ] }, to: { pos: [242, 50, DZ + 60], look: [236, 44, DZ] }, push: 0.06, drift: 0.32 });
   // S19 spray (downstream, low)
-  dir.add({ t0: T0(19), from: { pos: [205, 28, 30], look: [40, 46, 0] }, to: { pos: [158, 46, 14], look: [30, 52, 0] }, push: 0.04, drift: 0.14 });
+  dir.add({ t0: T0(19), from: { pos: [152, 118, 86], look: [52, 30, 0] }, to: { pos: [90, 86, 52], look: [44, 38, 0] }, push: 0.05, drift: 0.45 });
   // S20 golden reveal
   dir.add({ t0: T0(20), from: { pos: [255, 150, 165], look: [10, 78, 0] }, to: { pos: [95, 122, 60], look: [0, 84, 0] }, ease: ease.inOut, push: 0, drift: 0.1 });
   // S21 Gus on the crest, camera glides in (Gus low in frame, below the caption band)
   const gusC = () => new THREE.Vector3(thick(H) / 2 + 0.3, H + 0.1 + 0.85 * 2.4, 0);
   dir.follow(T0(21), (t, u) => {
-    const g = gusC(), d = lerp(22, 12.5, ease.cruise(u)), ph = lerp(0.62, 0.38, u);
+    const g = gusC(), d = lerp(27, 11.5, ease.cruise(u)), ph = lerp(0.85, 0.25, u);
     return { pos: [g.x + d * Math.cos(ph), g.y + 0.18 * d, g.z + d * Math.sin(ph)], look: [g.x, g.y + 0.205 * d, g.z] };
   });
 
@@ -639,6 +644,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         if (p.z < DZ + 2 && p.y < Hd(p.x, p.z) + 2) bad.push(`${t.toFixed(2)} in diorama rock`);
         if (Math.abs(p.x) > XB && p.z > DZ && p.y < 2) bad.push(`${t.toFixed(2)} in slab`);
       } else {
+        const lk = (t >= T0(12) && t < T0(13)) || t >= T0(16);
+        if (lk && p.x < off(p.z, 1) && Hm(p.x, p.z) < LAKE && p.y < LAKE + 3) bad.push(`${t.toFixed(2)} under lake`);
         const h = Hm(p.x, p.z); if (p.y < h + 3) bad.push(`${t.toFixed(2)} terrain ${p.y.toFixed(1)}<${h.toFixed(1)}+3 at ${p.x.toFixed(0)},${p.z.toFixed(0)}`);
         if (t >= T0(10) && Math.abs(p.z) < hw(H) && p.y < H + 1 && p.x > off(p.z, 1) - 3 && p.x < off(p.z, 1) + thick(Math.max(0, p.y)) * 3.3 + 3) bad.push(`${t.toFixed(2)} near dam`);
       }

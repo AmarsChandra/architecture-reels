@@ -1,0 +1,64 @@
+{
+ "building": "Pontcysyllte Aqueduct",
+ "city": "Trevor / Froncysyllte, near Llangollen, North Wales",
+ "architect": "Thomas Telford and William Jessop (ironwork by William Hazledine)",
+ "year": 1805,
+ "facts": [
+  {
+   "claim": "Carries the Llangollen (formerly Ellesmere) Canal across the valley of the River Dee; the trough is about 38 m (126-127 ft) above the river",
+   "source": "https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=1601"
+  },
+  {
+   "claim": "Length 307 m",
+   "source": "https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=1601"
+  },
+  {
+   "claim": "Eighteen tapering stone piers (18 piers) carry the cast-iron trough; spans about 16 m (53 ft) each. (Grace's Guide says nineteen piers, but Cadw, Coflein and the World Heritage site say 18, so 18 is spoken.)",
+   "source": "https://www.pontcysyllte-aqueduct.co.uk/?p=5859"
+  },
+  {
+   "claim": "Alternative considered: owing to the difficulty of a very high structure, it was proposed for a time to build a lower aqueduct with locks down on either side of the valley; this meant extra construction and water loss, and by 1795 Jessop and Telford chose a cast-iron aqueduct that kept the canal at its original level",
+   "source": "https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=1601"
+  },
+  {
+   "claim": "Conventional aqueducts were masonry channels lined with puddled clay, which is very heavy; keeping the full height made it desirable to minimise weight, which led to hollow masonry piers with cast-iron spans",
+   "source": "https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=1601"
+  },
+  {
+   "claim": "Iron combines lightness with strength and rigidity, so a cast-iron trough could be supported on relatively slim masonry piers",
+   "source": "https://canalrivertrust.org.uk/enjoy-the-waterways/canal-history/canal-heritage/aqueducts"
+  },
+  {
+   "claim": "The trough is made of flanged cast-iron plates bolted together; joints bedded with Welsh flannel and a mixture of white lead and iron borings. (The often-repeated 'flannel dipped in boiling sugar' detail is disputed and is NOT used.)",
+   "source": "https://gracesguide.co.uk/Pontcysyllte_Aqueduct"
+  },
+  {
+   "claim": "The trough is not fixed to the stonework; it sits on cast-iron arch ribs rising from each pier (four ribs per span)",
+   "source": "https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=1601"
+  },
+  {
+   "claim": "The piers are solid in their lower part and hollow in their upper part",
+   "source": "https://www.pontcysyllte-aqueduct.co.uk/?p=5859"
+  },
+  {
+   "claim": "Ox blood was added to the lime mortar used to bind the masonry (following an old belief that a strong animal's blood strengthens a structure)",
+   "source": "https://canalrivertrust.org.uk/enjoy-the-waterways/canal-history/canal-heritage/aqueducts"
+  },
+  {
+   "claim": "The towpath is cantilevered out over the water, so the trough runs the full width of the structure and displaced water can flow past the boat beneath the towpath; boats were horse-drawn along the towpath",
+   "source": "https://www.nationaltransporttrust.org.uk/heritage-sites/heritage-detail/pontcysyllte-aqueduct"
+  },
+  {
+   "claim": "Railings run along the towpath side only; the other side of the trough has no railing and never had one",
+   "source": "https://www.pontcysyllte-aqueduct.co.uk/?p=5859"
+  },
+  {
+   "claim": "Opened 26 November 1805 after about ten years of construction",
+   "source": "https://gracesguide.co.uk/Pontcysyllte_Aqueduct"
+  },
+  {
+   "claim": "Still in use by boats; inscribed as part of the Pontcysyllte Aqueduct and Canal UNESCO World Heritage Site in 2009",
+   "source": "https://canalrivertrust.org.uk/enjoy-the-waterways/canal-history/canal-heritage/aqueducts"
+  }
+ ]
+}

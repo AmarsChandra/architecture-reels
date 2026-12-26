@@ -1,6 +1,6 @@
 # All videos
 
-314 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+315 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -303,6 +303,7 @@
 | [Venice (the city on wooden piles)](videos/venice.mp4) | Venice | c. 5th-17th century | 78 s | [source](buildings/venice/) |
 | [Vessel](videos/the-vessel.mp4) | New York | 2019 | 80 s | [source](buildings/the-vessel/) |
 | [Villa Savoye](videos/villa-savoye.mp4) | Poissy, near Paris, France | 1931 | 67 s | [source](buildings/villa-savoye/) |
+| [Vizcaya Bridge (Puente de Bizkaia / Puente Colgante)](videos/vizcaya-bridge.mp4) | Portugalete and Getxo, near Bilbao | 1893 | 79 s | [source](buildings/vizcaya-bridge/) |
 | [Waldspirale](videos/waldspirale.mp4) | Darmstadt | 2000 | 68 s | [source](buildings/waldspirale/) |
 | [Walt Disney Concert Hall](videos/walt-disney-concert-hall.mp4) | Los Angeles | 2003 | 80 s | [source](buildings/walt-disney-concert-hall/) |
 | [Washington Monument](videos/washington-monument.mp4) | Washington, D.C., USA | 1884 | 76 s | [source](buildings/washington-monument/) |
