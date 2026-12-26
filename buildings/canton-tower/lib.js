@@ -71,23 +71,23 @@ export class Lattice {
     let n = 0;
     for (let i = 0; i < NC; i++) {
       const g = p.grow ? p.grow(i) : 1;
-      // columns drop in from the top: segment from top down to (1-g)
-      setRod(this.cols, i, B[i].clone().lerp(T[i], 1 - g), T[i], g > 0.001 ? 1.15 : 0.0001);
-      this.cols.setColorAt(i, tint(1));
+      // columns grow up from the base
+      setRod(this.cols, i, B[i], B[i].clone().lerp(T[i], g), g > 0.001 ? 1.4 : 0.0001);
+      this.cols.setColorAt(i, this.white);
     }
     n = 0;
     for (let j = 1; j <= NR; j++) for (let i = 0; i < NC; i++, n++) {
       const show = clamp01(rings - (j - 1));
       const A = lv[j][i], C = lv[j][(i + 1) % NC];
       const mid = A.clone().add(C).multiplyScalar(0.5);
-      setRod(this.rings, n, mid.clone().lerp(A, show), mid.clone().lerp(C, show), show > 0 ? 0.55 : 0.0001);
+      setRod(this.rings, n, mid.clone().lerp(A, show), mid.clone().lerp(C, show), show > 0 ? 0.9 : 0.0001);
       this.rings.setColorAt(n, tint(j / (NR + 1)));
     }
     n = 0;
     for (let j = 0; j <= NR; j++) for (let i = 0; i < NC; i++, n++) {
       const show = clamp01(diags - j);
       const A = lv[j][i], C = lv[j + 1][(i + 1) % NC];
-      setRod(this.diags, n, A, A.clone().lerp(C, show), show > 0 ? 0.42 : 0.0001);
+      setRod(this.diags, n, A, A.clone().lerp(C, show), show > 0 ? 0.7 : 0.0001);
       this.diags.setColorAt(n, tint((j + 0.5) / (NR + 1)));
     }
     for (const m of [this.cols, this.rings, this.diags]) { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; }

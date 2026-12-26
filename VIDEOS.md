@@ -1,6 +1,6 @@
 # All videos
 
-336 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+337 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -304,6 +304,7 @@
 | [Thames Barrier](videos/thames-barrier.mp4) | London | 1982 | 80 s | [source](buildings/thames-barrier/) |
 | [Thames Tunnel](videos/thames-tunnel.mp4) | London | 1843 | 79 s | [source](buildings/thames-tunnel/) |
 | [Therme Vals](videos/therme-vals.mp4) | Vals | 1996 | 79 s | [source](buildings/therme-vals/) |
+| [Three Gorges Ship Lift](videos/three-gorges-ship-lift.mp4) | Yichang (Sandouping, Yiling District), Hubei, China | trial operation began September 2016 (not spoken) | 77 s | [source](buildings/three-gorges-ship-lift/) |
 | [Tianjin Binhai Library](videos/tianjin-binhai-library.mp4) | Tianjin | 2017 | 75 s | [source](buildings/tianjin-binhai-library/) |
 | [Tianzi Hotel](videos/tianzi-hotel.mp4) | Langfang (Yanjiao area), Hebei, China | 2000 | 74 s | [source](buildings/tianzi-hotel/) |
 | [Tokyo Bay Aqua-Line (Trans-Tokyo Bay Highway)](videos/tokyo-bay-aqua-line.mp4) | Tokyo Bay, Japan (Kawasaki to Kisarazu) | 1997 | 80 s | [source](buildings/tokyo-bay-aqua-line/) |

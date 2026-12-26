@@ -1,0 +1,66 @@
+{
+ "building": "Golden Bridge",
+ "city": "Ba Na Hills, near Da Nang",
+ "architect": "TA Landscape Architecture",
+ "facts": [
+  {
+   "claim": "Pedestrian bridge in the Ba Na Hills near Da Nang, Vietnam, about 1,400 m above sea level (one source gives 1,414 m)",
+   "value": 1400,
+   "source": "https://en.wikipedia.org/wiki/Golden_Bridge_(Vietnam); https://cms.mapei.com/it/en/realta-mapei/detail/golden-bridge-ba-na-hills-da-nang-vietnam"
+  },
+  {
+   "claim": "Spoken as 'fourteen hundred metres': rounded from the 1,414 m elevation",
+   "value": 1400,
+   "derived": true,
+   "source": "rounded from 1,414 m (Mapei)"
+  },
+  {
+   "claim": "The deck is 150 m long and 5 m wide",
+   "value": 150,
+   "source": "https://www.dezeen.com/2018/08/09/golden-bridge-vietnam-hands-ta-landscape-architecture/"
+  },
+  {
+   "claim": "The bridge has 8 spans carried on 7 pillars between 2 abutments",
+   "value": 8,
+   "source": "https://www.nationalgeographic.com/travel/article/things-to-see-giant-hands-unusual-bridge-da-nang; https://en.wikipedia.org/wiki/Golden_Bridge_(Vietnam)"
+  },
+  {
+   "claim": "Two giant hands appear to hold the deck up",
+   "value": 2,
+   "source": "https://www.dezeen.com/2018/08/09/golden-bridge-vietnam-hands-ta-landscape-architecture/"
+  },
+  {
+   "claim": "The hands are not stone: skeleton frames following anatomical structure, wrapped in wire mesh and finished in fibreglass",
+   "source": "https://archello.com/project/the-golden-bridge; https://www.dezeen.com/2018/08/09/golden-bridge-vietnam-hands-ta-landscape-architecture/"
+  },
+  {
+   "claim": "The hands were given painted cracks and moss so they look like weathered old stone",
+   "source": "https://archello.com/project/the-golden-bridge"
+  },
+  {
+   "claim": "The walkway is held up by simple steel supports; the hands act as decoration",
+   "source": "https://www.dezeen.com/2018/08/09/golden-bridge-vietnam-hands-ta-landscape-architecture/"
+  },
+  {
+   "claim": "The steel columns were painted in shades that blend into the forest",
+   "source": "https://archello.com/project/the-golden-bridge"
+  },
+  {
+   "claim": "Gold-coloured stainless steel handrails and a timber deck; the curving deck is likened to a strip of silk",
+   "source": "https://www.dezeen.com/2018/08/09/golden-bridge-vietnam-hands-ta-landscape-architecture/; https://archello.com/project/the-golden-bridge"
+  },
+  {
+   "claim": "Built in mountain forest where access was very limited, so materials such as concrete had to be hauled in",
+   "source": "https://cms.mapei.com/it/en/realta-mapei/detail/golden-bridge-ba-na-hills-da-nang-vietnam"
+  },
+  {
+   "claim": "Bridge links the cable car station with the hilltop gardens, avoiding a steep climb",
+   "source": "https://en.wikipedia.org/wiki/Golden_Bridge_(Vietnam)"
+  },
+  {
+   "claim": "Derived estimate: a solid stone hand this size (on the order of 100 cubic metres at about 2.6 t per cubic metre) would weigh hundreds of tonnes",
+   "derived": true,
+   "source": "rough estimate from hand size in photos and granite density"
+  }
+ ]
+}

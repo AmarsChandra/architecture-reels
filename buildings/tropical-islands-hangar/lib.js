@@ -54,16 +54,16 @@ export function airship(kit, parent, L = 240, Rad = 32) {
     frame.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.45, 5), ribM));
   }
   // fins + gondola + red nose band
-  const finM = kit.mat(0xc9ced6);
+  const finM = kit.mat(0xc9ced6), fins = [];
   for (let k = 0; k < 4; k++) {
-    const f = new THREE.Group(); f.rotation.x = k * Math.PI / 4 + Math.PI / 4 + k * Math.PI / 4; f.position.x = -half + 20; g.add(f);
+    const f = new THREE.Group(); f.rotation.x = k * Math.PI / 4 + Math.PI / 4 + k * Math.PI / 4; f.position.x = -half + 20; g.add(f); fins.push(f);
     const fr = r(-half + 20); kit.box(f, [22, 13, 1.2], 0, [-2, fr + 4.5, 0], { material: finM }); kit.box(f, [10, fr + 2, 1.2], 0, [-2, 0, 0], { material: finM });
   }
   kit.box(g, [44, 7, 9], 0x56606b, [8, -Rad - 5, 0]);
   kit.box(g, [44.2, 2, 9.2], 0x8fb8d6, [8, -Rad - 3.2, 0]);
   const band = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(r(half - 22) + 0.15, half - 22), new THREE.Vector2(r(half - 16) + 0.15, half - 16)], 28).rotateZ(-Math.PI / 2), kit.mat(0xe8402f));
   g.add(band); bays.push(band);
-  return { group: g, bays, frame, ribs, r };
+  return { group: g, bays, frame, ribs, r, fins };
 }
 
 // Steel truss arch spanning z in [-R, R] in the plane x = 0 (group positioned by caller). Returns group.

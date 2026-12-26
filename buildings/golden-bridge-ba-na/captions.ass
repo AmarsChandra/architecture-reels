@@ -1,0 +1,122 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your brief
+Dialogue: 0,0:00:00.86,0:00:02.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A footbridge 1,400
+Dialogue: 0,0:00:02.08,0:00:02.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters up a
+Dialogue: 0,0:00:02.74,0:00:03.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mountain
+Dialogue: 0,0:00:03.38,0:00:03.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Held up by
+Dialogue: 0,0:00:03.98,0:00:04.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Two giant stone
+Dialogue: 0,0:00:04.92,0:00:05.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hands
+Dialogue: 0,0:00:05.62,0:00:06.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The obvious move
+Dialogue: 0,0:00:06.36,0:00:06.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is to carve
+Dialogue: 0,0:00:06.94,0:00:07.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Two real stone
+Dialogue: 0,0:00:07.94,0:00:09.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hands and rest
+Dialogue: 0,0:00:09.04,0:00:09.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The deck on
+Dialogue: 0,0:00:09.60,0:00:10.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Them
+Dialogue: 0,0:00:10.12,0:00:11.03,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:11.10,0:00:12.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Solid stone hands
+Dialogue: 0,0:00:12.02,0:00:12.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That big would
+Dialogue: 0,0:00:12.52,0:00:13.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Weigh hundreds of
+Dialogue: 0,0:00:13.32,0:00:13.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tonnes on a
+Dialogue: 0,0:00:13.90,0:00:14.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steep slope
+Dialogue: 0,0:00:14.60,0:00:15.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:15.34,0:00:15.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The site sits
+Dialogue: 0,0:00:15.94,0:00:16.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Deep in mountain
+Dialogue: 0,0:00:16.60,0:00:17.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Forest
+Dialogue: 0,0:00:17.08,0:00:18.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Where trucks and
+Dialogue: 0,0:00:18.04,0:00:18.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cranes can barely
+Dialogue: 0,0:00:18.90,0:00:19.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reach
+Dialogue: 0,0:00:19.50,0:00:20.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:20.54,0:00:21.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The hands don't
+Dialogue: 0,0:00:21.14,0:00:21.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Have to be
+Dialogue: 0,0:00:21.60,0:00:22.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stone
+Dialogue: 0,0:00:22.06,0:00:22.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They only have
+Dialogue: 0,0:00:22.64,0:00:23.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To look like
+Dialogue: 0,0:00:23.18,0:00:23.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It
+Dialogue: 0,0:00:23.30,0:00:23.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you weld
+Dialogue: 0,0:00:23.74,0:00:24.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A steel skeleton
+Dialogue: 0,0:00:24.62,0:00:25.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shaped like real
+Dialogue: 0,0:00:25.52,0:00:26.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fingers
+Dialogue: 0,0:00:26.40,0:00:27.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Knuckles and a
+Dialogue: 0,0:00:27.02,0:00:27.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Palm
+Dialogue: 0,0:00:27.46,0:00:27.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then you wrap
+Dialogue: 0,0:00:27.86,0:00:28.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It in wire
+Dialogue: 0,0:00:28.46,0:00:29.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mesh and coat
+Dialogue: 0,0:00:29.22,0:00:30.67,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It in fibreglass
+Dialogue: 0,0:00:30.72,0:00:31.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Light enough to
+Dialogue: 0,0:00:31.22,0:00:32.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Build on site
+Dialogue: 0,0:00:32.02,0:00:32.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But fresh fibreglass
+Dialogue: 0,0:00:32.90,0:00:34.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Looks like plastic
+Dialogue: 0,0:00:34.20,0:00:34.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Which kills the
+Dialogue: 0,0:00:34.88,0:00:35.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Illusion
+Dialogue: 0,0:00:35.48,0:00:36.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:36.38,0:00:36.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You paint on
+Dialogue: 0,0:00:36.92,0:00:37.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Deep cracks and
+Dialogue: 0,0:00:37.74,0:00:38.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Patches of moss
+Dialogue: 0,0:00:38.48,0:00:39.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the hands
+Dialogue: 0,0:00:39.26,0:00:40.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Look ancient
+Dialogue: 0,0:00:40.04,0:00:40.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:40.48,0:00:41.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:41.16,0:00:41.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The hands are
+Dialogue: 0,0:00:41.74,0:00:42.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mostly theatre
+Dialogue: 0,0:00:42.50,0:00:43.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Because slim steel
+Dialogue: 0,0:00:43.80,0:00:44.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pillars do the
+Dialogue: 0,0:00:44.56,0:00:45.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Real lifting
+Dialogue: 0,0:00:45.44,0:00:46.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Seven pillars split
+Dialogue: 0,0:00:46.30,0:00:46.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The deck into
+Dialogue: 0,0:00:46.84,0:00:47.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eight spans
+Dialogue: 0,0:00:47.52,0:00:48.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And you paint
+Dialogue: 0,0:00:48.44,0:00:49.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Them green so
+Dialogue: 0,0:00:49.14,0:00:49.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They melt into
+Dialogue: 0,0:00:49.72,0:00:50.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The trees
+Dialogue: 0,0:00:50.40,0:00:50.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But a straight
+Dialogue: 0,0:00:50.86,0:00:52.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge looks stiff
+Dialogue: 0,0:00:52.12,0:00:52.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you curve
+Dialogue: 0,0:00:52.74,0:00:53.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It across the
+Dialogue: 0,0:00:53.34,0:00:54.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hillside like a
+Dialogue: 0,0:00:54.04,0:00:54.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ribbon of silk
+Dialogue: 0,0:00:54.90,0:00:56.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It runs 150
+Dialogue: 0,0:00:56.08,0:00:57.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters long and
+Dialogue: 0,0:00:57.08,0:00:58.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Five metres wide
+Dialogue: 0,0:00:58.10,0:00:58.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Plenty for the
+Dialogue: 0,0:00:58.98,0:00:59.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crowds
+Dialogue: 0,0:00:59.68,0:01:00.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:00.06,0:01:00.91,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:01.00,0:01:01.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You paint the
+Dialogue: 0,0:01:01.40,0:01:02.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Railings gold
+Dialogue: 0,0:01:02.08,0:01:02.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the bridge
+Dialogue: 0,0:01:02.80,0:01:03.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glows like a
+Dialogue: 0,0:01:03.54,0:01:04.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thread through the
+Dialogue: 0,0:01:04.24,0:01:04.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Forest
+Dialogue: 0,0:01:04.82,0:01:05.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}When cloud rolls
+Dialogue: 0,0:01:05.54,0:01:06.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up the mountain
+Dialogue: 0,0:01:06.62,0:01:07.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The walkway seems
+Dialogue: 0,0:01:07.30,0:01:07.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To float on
+Dialogue: 0,0:01:07.98,0:01:08.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nothing
+Dialogue: 0,0:01:08.56,0:01:09.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:01:09.02,0:01:09.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lands on a
+Dialogue: 0,0:01:09.68,0:01:10.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant thumb to
+Dialogue: 0,0:01:10.48,0:01:11.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Peck the moss
+Dialogue: 0,0:01:11.08,0:01:11.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And gets a
+Dialogue: 0,0:01:11.98,0:01:12.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Beak full of
+Dialogue: 0,0:01:12.56,0:01:12.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Paint
+Dialogue: 0,0:01:12.94,0:01:13.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:13.26,0:01:13.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:13.82,0:01:14.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.54,0:01:15.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Golden
+Dialogue: 0,0:01:15.32,0:01:16.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge in Ba
+Dialogue: 0,0:01:16.10,0:01:17.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Na Hills
+Dialogue: 0,0:01:17.00,0:01:17.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Near Da Nang
+Dialogue: 0,0:01:17.88,0:01:18.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:18.08,0:01:18.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:18.82,0:01:19.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

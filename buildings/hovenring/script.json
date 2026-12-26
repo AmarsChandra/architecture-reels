@@ -1,0 +1,88 @@
+{
+ "slug": "hovenring",
+ "title": "How the Hovenring was designed",
+ "sentences": [
+  {
+   "text": "Thousands of cyclists a day cross your busy motorway junction, weaving between the cars.",
+   "visual": "low fast fly-through: cars streaming, bikes cutting across between them"
+  },
+  {
+   "text": "So you start simple, with traffic lights, so everybody politely takes turns.",
+   "visual": "traffic lights pop up, bikes cross on green"
+  },
+  {
+   "text": "Small problem: every green for bikes is a red for cars, and the queues explode.",
+   "visual": "car queue grows back along the road, red label"
+  },
+  {
+   "text": "So you send the bikes under the road instead, through a long tunnel.",
+   "visual": "cutaway from outside: ground section, tunnel being dug"
+  },
+  {
+   "text": "Trouble is, the water table here is so high, the tunnel becomes a pool.",
+   "visual": "water rises in the cutaway and floods the tunnel"
+  },
+  {
+   "text": "Here's the twist: if cyclists can't go under, you lift them over everything.",
+   "visual": "cyclists rise into the air above the junction"
+  },
+  {
+   "text": "Onto a ring floating above the junction, seventy two metres across.",
+   "visual": "ring deck sweeps in around, dimension line 72 m"
+  },
+  {
+   "text": "But columns to hold it up would land right in the traffic lanes.",
+   "visual": "columns drop into lanes, cars blocked, warning"
+  },
+  {
+   "text": "Easy fix: you plant one steel mast in the middle, seventy metres tall.",
+   "visual": "pylon grows from the central island, label 70 m"
+  },
+  {
+   "text": "Then you hang the ring from twenty four cables, like an upside down umbrella.",
+   "visual": "24 cables shoot from mast tip to ring, counter"
+  },
+  {
+   "text": "Hold on, a ring dangling off one mast should tip over, right?",
+   "visual": "ring wobbles and tilts, warning"
+  },
+  {
+   "text": "Nope, every cable pulls the ring inward, and opposite sides cancel out.",
+   "visual": "top-down: red arrows pointing inward along cables, ring steadies"
+  },
+  {
+   "text": "The steel ring takes that squeeze as compression, so it stays perfectly round.",
+   "visual": "ring glows with compression pulses travelling around"
+  },
+  {
+   "text": "And its inner edge is packed with concrete, a counterweight that stops it twisting.",
+   "visual": "cutaway section of the deck: concrete fills inner box"
+  },
+  {
+   "text": "Now the fun part: sink the car crossing one and a half metres, and the ramps stay gentle.",
+   "visual": "road drops, ramps unroll, cyclists roll up"
+  },
+  {
+   "text": "Gus the pigeon lands on a cable, cyclists stop for photos, and the ring gets its first traffic jam.",
+   "visual": "Gus lands on cable, cyclists bunch up with phones, camera flashes"
+  },
+  {
+   "text": "For the grand finale, you light it up, so at night it glows like a halo over the traffic.",
+   "visual": "night falls, ring and pylon light up, car light trails"
+  },
+  {
+   "text": "About a thousand tonnes of steel, and cyclists never wait for cars again.",
+   "visual": "orbit: cyclists flow on ring, cars flow below"
+  },
+  {
+   "text": "And that, my friend, is how you design the Hovenring in Eindhoven.",
+   "say": "And that, my friend, is how you design the Hoven-ring in Aynd-hoh-ven.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... And Gus picks ... ... the next building.",
+   "visual": "Gus on the ring railing, Next? bubble"
+  }
+ ]
+}

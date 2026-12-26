@@ -134,40 +134,41 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   slab(deck, topSec, H - 1, 2.2, mk(0xe9e6e0), 0.99);
   const roof = new THREE.Mesh(new THREE.CylinderGeometry(9, 1, 16, 40), mk(0xdedad2)); roof.castShadow = true;
   const tFar = topSec.reduce((b, p) => (p.length() > b.length() ? p : b), topSec[0]); const topAng = Math.atan2(tFar.z, tFar.x);
-  const topA = tFar.length(), topB = topSec.reduce((b, p) => Math.min(b, p.length()), 1e9);
-  roof.geometry = new THREE.CylinderGeometry(0.3, 1, 1, 40); roof.scale.set(topA * 0.92, 16, topB * 0.92); roof.position.y = H + 1 + 8; roof.rotation.y = -topAng; deck.add(roof);
-  const mast = new THREE.Group(); tower.add(mast);
+  const hl = p => Math.hypot(p.x, p.z); const topA = hl(tFar), topB = topSec.reduce((b, p) => Math.min(b, hl(p)), 1e9);
+  roof.geometry = new THREE.CylinderGeometry(0.3, 1, 1, 40); roof.scale.set(topA * 0.92, 7, topB * 0.92); roof.position.y = H + 1 + 3.5; roof.rotation.y = -topAng; deck.add(roof);
+  const lid = new THREE.Group(); tower.add(lid); lid.add(deck);
+  const mast = new THREE.Group(); lid.add(mast);
   const mMat = mk(0xf4f4f2, { roughness: 0.5 });
-  [[H + 9, 510, 6.5, 4.2], [510, 562, 3.6, 2.2], [562, TIP, 1.6, 0.5]].forEach(([y0, y1, r0, r1]) => {
+  [[H + 4.5, 510, 6.5, 4.2], [510, 562, 3.6, 2.2], [562, TIP, 1.6, 0.5]].forEach(([y0, y1, r0, r1]) => {
     const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, y1 - y0, 10), mMat); m.position.y = (y0 + y1) / 2; m.castShadow = true; mast.add(m);
   });
   for (let y = 478; y < 560; y += 14) kit.box(mast, [y < 510 ? 15 : 9, 1.2, y < 510 ? 15 : 9], 0xe2e2df, [0, y, 0]);
   const tipLight = kit.box(mast, [1.6, 1.6, 1.6], 0xff3b2b, [0, TIP, 0], { unique: true, emissive: 0xff2010, emissiveIntensity: 1.2, center: true });
   // observation wheel: 16 glass capsules on an inclined track on the roof
-  const trackPts = ellipsePts(topA * 0.8, topB * 0.8, 0, -topAng, 96).map((p, i) => p.setY(H + 3.2 + 2.4 * Math.sin((i / 96) * Math.PI * 2)));
-  const track = loopMesh(tower, trackPts, 0.45, mk(0x6b7480)); track.castShadow = true;
+  const trackPts = ellipsePts(topA * 0.86, topB * 0.86, 0, -topAng, 96).map((p, i) => p.setY(H + 1.6 + 1.6 * Math.sin((i / 96) * Math.PI * 2)));
+  const track = loopMesh(lid, trackPts, 0.45, mk(0x6b7480)); track.castShadow = true;
   const capsules = [];
   const capGlass = mk(0xbfe3f5, { transparent: true, opacity: 0.45, roughness: 0.1 });
   for (let n = 0; n < 16; n++) {
-    const g = new THREE.Group(); tower.add(g);
-    const sph = new THREE.Mesh(new THREE.SphereGeometry(2.6, 18, 12), capGlass); sph.position.y = 2.6; g.add(sph);
+    const g = new THREE.Group(); lid.add(g);
+    const sph = new THREE.Mesh(new THREE.SphereGeometry(3, 18, 12), capGlass); sph.position.y = 3; g.add(sph);
     kit.box(g, [3.6, 0.3, 3.6], 0x5d6670, [0, 0.4, 0]);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(2.65, 0.14, 6, 24), mk(0x4b5560)); ring.position.y = 2.6; ring.rotation.x = Math.PI / 2; g.add(ring);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(3.05, 0.16, 6, 24), mk(0x4b5560)); ring.position.y = 3; ring.rotation.x = Math.PI / 2; g.add(ring);
     kit.person(g, [0.4, 0.55, 0.3], 1); if (n % 3) kit.person(g, [-0.6, 0.55, -0.4], 1);
     capsules.push(g);
   }
   const trackAt = s => { const n = trackPts.length, f = ((s % 1) + 1) % 1 * n, i = Math.floor(f), k = f - i; return trackPts[i].clone().lerp(trackPts[(i + 1) % n], k); };
   // water tanks (dampers) inside the top zone
-  const tankY = 431, tanks = [];
+  const tankY = 440, tanks = [];
   const tankGlass = mk(0xdfe7ec, { transparent: true, opacity: 0.35, roughness: 0.2 });
   const waterMat = mk(0x3f8fc4, { roughness: 0.2, transparent: true, opacity: 0.9 });
   const tDir = new THREE.Vector3(Math.cos(coreAng), 0, Math.sin(coreAng));
   for (const s of [-1, 1]) {
     const g = new THREE.Group(); g.position.copy(tDir.clone().multiplyScalar(s * 16.5)).setY(tankY); tower.add(g);
-    kit.box(g, [9, 7, 9], 0, [0, 0, 0], { material: tankGlass });
-    kit.box(g, [9.4, 0.6, 9.4], 0x6b7480, [0, -0.3, 0]);
-    for (const [x, z] of [[-4.5, -4.5], [4.5, -4.5], [-4.5, 4.5], [4.5, 4.5]]) kit.box(g, [0.5, 7, 0.5], 0x6b7480, [x, 0, z]);
-    const w = kit.box(g, [8.6, 4.2, 8.6], 0, [0, 2.4, 0], { material: waterMat, center: true });
+    kit.box(g, [10, 8, 10], 0, [0, 0, 0], { material: tankGlass });
+    kit.box(g, [10.4, 0.6, 10.4], 0x6b7480, [0, -0.3, 0]);
+    for (const [x, z] of [[-5, -5], [5, -5], [-5, 5], [5, 5]]) kit.box(g, [0.5, 8, 0.5], 0x6b7480, [x, 0, z]);
+    const w = kit.box(g, [9.6, 4.8, 9.6], 0, [0, 2.7, 0], { material: waterMat, center: true });
     tanks.push({ g, w });
   }
   const lblDamp = kit.label(scene, 'WATER TANK DAMPERS', [0, 0, 0], 4.2); lblDamp.visible = false;
@@ -188,7 +189,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ghost 600 m marker for the hook
   const beam = kit.box(scene, [5, 1, 5], 0, [0, 0, 0], { material: mk(0xff8a3d, { transparent: true, opacity: 0.55, emissive: 0xff6a1a, emissiveIntensity: 0.6 }) });
   beam.castShadow = false;
-  const lbl600 = kit.label(scene, '600 m', [0, 0, 0], 40); lbl600.visible = false;
+  const lbl600 = kit.label(scene, '600 m', [0, 0, 0], 75); lbl600.visible = false;
 
   // guide ellipses (S7-S8)
   const guideMat = mk(0xff8a3d, { emissive: 0xff6a1a, emissiveIntensity: 0.9 });
@@ -202,11 +203,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   let wDir = new THREE.Vector3(1, 0, 0), wMin = 1e9;
   for (let k = 0; k < 180; k++) { const a = k * Math.PI / 180, d = new THREE.Vector3(Math.cos(a), 0, Math.sin(a)); const pr = ws.map(p => p.dot(d)); const w = Math.max(...pr) - Math.min(...pr); if (w < wMin) { wMin = w; wDir = d; } }
   const wNorm = new THREE.Vector3(-wDir.z, 0, wDir.x);
-  const dimA = wDir.clone().multiplyScalar(-wMin / 2 - 2).setY(waistY), dimB = wDir.clone().multiplyScalar(wMin / 2 + 2).setY(waistY);
+  const wFront = Math.max(...ws.map(p => p.dot(wNorm))) + 4;
+  const dimA = wDir.clone().multiplyScalar(-wMin / 2 - 2).addScaledVector(wNorm, wFront).setY(waistY), dimB = wDir.clone().multiplyScalar(wMin / 2 + 2).addScaledVector(wNorm, wFront).setY(waistY);
   const dimMat = mk(0xff8a3d, { emissive: 0xff6a1a, emissiveIntensity: 0.9 });
   const dim = kit.rod(scene, dimA.toArray(), dimB.toArray(), 0.5, 0, { material: dimMat });
   const ticks = [dimA, dimB].map(p => kit.rod(scene, [p.x, p.y - 3, p.z], [p.x, p.y + 3, p.z], 0.45, 0, { material: dimMat }));
-  const lbl22 = kit.label(scene, '≈ 22 m', [0, 0, 0], 7); lbl22.visible = false;
+  const lbl22 = kit.label(scene, '≈ 22 m', [0, 0, 0], 16); lbl22.visible = false;
   console.error(`canton: waist ${wMin.toFixed(1)} m at ${waistY} m`);
   const lbl46 = kit.label(scene, '46 RINGS', [0, 0, 0], 30); lbl46.visible = false;
 
@@ -274,11 +276,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (nOn) {
       const rise = prog(t, T0(1) + 0.15, 1.6, ease.out), sink = prog(t, T0(4) + 0.1, 1.4, ease.in);
       needle.scale.y = Math.max(0.001, rise); needle.position.y = -sink * 620;
-      const bend = t >= T0(2) && t < T0(4) + 0.3 ? (t < T0(3) ? 0.012 * Math.sin((t - T0(2)) * 18) : 0.42 * Math.sin((t - T0(3)) * 2.6) * prog(t, T0(3), 0.6)) : 0;
+      const bend = t >= T0(2) && t < T0(4) + 0.3 ? (t < T0(3) ? 0.012 * Math.sin((t - T0(2)) * 18) : 0.75 * Math.sin((t - T0(3)) * 2.6) * prog(t, T0(3), 0.6)) : 0;
       segs.forEach((g, i) => (g.rotation.z = -bend / 12 * (i / 6)));
     }
     cracks.forEach((c, n) => { c.visible = t >= T0(2) && t < T0(4) + 1.6; const k = prog(t, T0(2) + 0.1 + n * 0.04, 1.2 + (t >= T0(3) ? 0 : 0), ease.out) * (0.45 + 0.55 * prog(t, T0(3), 2.5)); c.scale.set(Math.max(0.01, k), 1, 1); });
-    heavy.position.set(0, 330, 0); showLbl(heavy, t, T0(3) + 0.9, T0(4));
+    heavy.position.set(-40, 170, 60); showLbl(heavy, t, T0(3) + 0.9, T0(4));
 
     // lattice states
     let p;
@@ -305,28 +307,29 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const dk = prog(t, tW22 - 0.4, 0.6, ease.out);
     dim.visible = dimOn && dk > 0; kit.growRod(dim, dimOn ? dk : 0);
     ticks.forEach(m => (m.visible = dimOn && dk > 0.98));
-    lbl22.position.copy(dimA.clone().lerp(dimB, 0.5)).setY(waistY + 7); showLbl(lbl22, t, tW22, T0(10));
+    lbl22.position.copy(dimA.clone().lerp(dimB, 0.5)).setY(waistY + 16); showLbl(lbl22, t, tW22, T0(10));
     showLbl(lbl46, t, tW46, T0(12)); lbl46.position.set(0, H + 55, 0);
 
     // core, lifts, floors, ties
     const ch = coreH(t), coreTop = ch * H;
-    core.visible = ch > 0.001; core.scale.y = Math.max(0.01, coreTop); core.position.y = coreTop / 2;
+    const cTop = t >= T0(16) && t < T0(17) ? Math.min(coreTop, 441) : coreTop;
+    core.visible = ch > 0.001; core.scale.y = Math.max(0.01, cTop); core.position.y = cTop / 2;
     lifts.forEach((m, n) => { const y = 6 + ((t * (16 + n * 3) + n * 120) % 900); const yy = y < 450 ? y : 900 - y; m.position.y = Math.min(yy, coreTop - 3); m.visible = ch > 0.05; });
     const built = t >= T0(13);
     floors.forEach(f => { const s = built ? prog(t, T0(13) + 0.1 + (f.y / H) * (D(13) + D(14) * 0.6), 0.35, ease.back) : 0; f.g.visible = s > 0.01; f.g.scale.set(Math.max(0.01, s), 1, Math.max(0.01, s));
-      if (t >= T0(16) && t < T0(17) && f.y > 420 && f.y < 446) f.g.visible = false; });
+      if (t >= T0(16) && t < T0(17) && f.y > 441) f.g.visible = false; });
     ties.forEach(o => { const s = built ? prog(t, T0(13) + 0.3 + (o.y / H) * (D(13) + D(14) * 0.6), 0.3) : 0; kit.growRod(o.m, s); });
     const topOn = t >= T0(15) || (t >= T0(13) && ch > 0.97);
-    deck.visible = topOn; mast.visible = topOn; track.visible = topOn;
+    lid.visible = topOn; lid.position.y = t >= T0(16) && t < T0(17) ? 42 * prog(t, T0(16) + 0.1, 0.9) * (1 - prog(t, T1(16) - 0.1, 0.6)) : 0;
     tipLight.material.emissiveIntensity = 0.6 + 0.8 * (Math.sin(t * 5) > 0 ? 1 : 0);
-    capsules.forEach((c, n) => { c.visible = topOn; if (topOn) { const s = n / 16 + t * 0.006; c.position.copy(trackAt(s)); c.rotation.y = -s * 6.28; } });
+    capsules.forEach((c, n) => { c.visible = topOn; if (topOn) { const s = n / 16 + t * 0.008; c.position.copy(trackAt(s)); c.rotation.y = -s * 6.28; } });
     tanks.forEach((tk, n) => { tk.g.visible = t >= T0(15); });
     // sway + slosh
     const sw = THREE.MathUtils.degToRad(swayDeg(t));
     tower.rotation.z = -sw;
     const slosh = t >= T0(16) && t < T0(17) ? 0.22 * Math.sin((t - T0(16)) * 2.6 - 1.6) : 0;
     tanks.forEach(tk => (tk.w.rotation.z = slosh));
-    lblDamp.position.set(0, H + 26, 0); showLbl(lblDamp, t, T0(16) + 0.6, T0(17));
+    lblDamp.position.copy(wn).multiplyScalar(-20).setY(H + 20); showLbl(lblDamp, t, T0(16) + 0.6, T0(17));
 
     // Gus: tip of the antenna (S17), on the rim (S20)
     let gusOn = false;
@@ -339,8 +342,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.scale.setScalar(3 * (1 - 0.08 * meh));
     } else if (t >= T0(20)) {
       gusOn = true; gus.position.copy(G20); gus.rotation.set(0, gusRY, 0); gus.scale.setScalar(3);
-      gus.userData.flap(t, false); gus.children.forEach(o => { if (o.geometry && o.geometry.type === 'SphereGeometry' && o.position.x > 0.6) o.rotation.z = 0; });
-      gus.position.y = G20.y + Math.abs(Math.sin(t * 4)) * 0.15;
+      const stretch = t > T0(20) + 0.2 && t < T0(20) + 1.1; gus.userData.flap(t * 0.35, stretch);
+      gus.rotation.y = gusRY + 0.25 * Math.sin((t - T0(20)) * 5);
+      gus.position.y = G20.y + Math.abs(Math.sin(t * 6)) * 0.25;
     }
     gus.visible = gusOn;
     huh.position.set(-1, TIP + 6.5, 2); showLbl(huh, t, T0(17) + 3.0, T0(18));
@@ -348,7 +352,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     showLbl(title, t, T0(19) + 0.5, T0(20)); showLbl(sub, t, T0(19) + 1.0, T0(20));
     if (t >= T0(20)) {
       const cr = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
-      const head = G20.clone().add(new THREE.Vector3(0, 3.7, 0));
+      const head = G20.clone().add(new THREE.Vector3(0, 3.0, 0));
       const dist = camera.position.distanceTo(head);
       next.position.copy(head).addScaledVector(cr, 2.6 + dist * 0.02);
       const k = t < T0(20) + 0.5 ? 0 : prog(t, T0(20) + 0.5, 0.45, ease.back);
@@ -360,31 +364,32 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // Gus's final perch: on the top ring at a column end, facing round the rim
   const tp7 = topPt(7, 1, 1); const out7 = tp7.clone().setY(0).normalize();
   const G20 = tp7.clone().add(new THREE.Vector3(0, 1.2, 0));
-  const finA0 = Math.atan2(out7.x, out7.z) + 0.25, finA1 = finA0 - 0.35;
+  const finA0 = Math.atan2(out7.x, out7.z) + 0.5, finA1 = finA0 - 0.95;
   const gusRY = (finA0 + finA1) / 2 - 0.45;
 
   // ---------------- camera ----------------
   const dir = new Director(camera);
   const wn = wNorm.clone(), wd = wDir.clone();
+  const aWn = Math.atan2(wn.x, wn.z);
   const tdir = (a, r, y) => [Math.sin(a) * r, y, Math.cos(a) * r];
+  const capCam = sc => { const p = trackAt(sc); return p.clone().setY(0).multiplyScalar(1.9).setY(p.y + 13); };
   const centerG = G20.clone().add(new THREE.Vector3(0, 1.9, 0));
   dir.add({ t0: 0, from: { pos: [7, 9, 1120], look: [0, 16, 900] }, to: { pos: [4, 30, 430], look: [0, 230, 0] }, ease: ease.linear, push: 0, drift: 0.04 })
     .add({ t0: T0(1), from: { pos: [-300, 24, 330], look: [0, 110, 0] }, to: { pos: [-230, 150, 250], look: [0, 320, 0] }, drift: 0.3 })
-    .add({ t0: T0(2), from: { pos: [62, 7, 70], look: [0, 30, 0] }, to: { pos: [360, 140, 400], look: [-20, 270, 0] }, drift: 0.25 })
+    .add({ t0: T0(2), from: { pos: [62, 7, 70], look: [0, 30, 0] }, to: { pos: [360, 140, 400], look: [-20, 270, 0] }, ease: ease.linear, drift: 0.35 })
     .add({ t0: T0(4), from: { pos: [210, 40, 190], look: [0, 110, 0] }, to: { pos: [150, 410, 150], look: [0, 340, 0] }, drift: 0.5 })
     .add({ t0: T0(6), from: { pos: [120, 26, 128], look: [0, 12, 0] }, to: { pos: [210, 500, 230], look: [0, 430, 0] }, drift: 0.5 })
-    .add({ t0: T0(8), from: { pos: [380, 140, 300], look: [0, 240, 0] }, to: { pos: [270, 210, 400], look: [0, 250, 0] }, push: 0.08, drift: 0.3 })
-    .add({ t0: T0(9), from: { pos: wn.clone().multiplyScalar(80).add(wd.clone().multiplyScalar(-30)).setY(waistY + 22).toArray(), look: [0, waistY + 2, 0] },
-      to: { pos: wn.clone().multiplyScalar(62).add(wd.clone().multiplyScalar(30)).setY(waistY + 4).toArray(), look: [0, waistY + 2, 0] }, push: 0.05, drift: 0.2 })
+    .add({ t0: T0(8), from: { pos: [250, 150, 150], look: [0, 270, 0] }, to: { pos: [150, 250, 250], look: [0, 280, 0] }, push: 0.1, drift: 0.7 })
+    .add({ t0: T0(9), orbit: { center: [0, waistY, 0], radius: 200, radius2: 160, height: -45, height2: -20, a0: aWn - 0.5, a1: aWn + 0.5, lookY: 0 }, push: 0 })
     .add({ t0: T0(10), from: { pos: [92, 12, 92], look: [0, 40, 0] }, to: { pos: [80, 480, 80], look: [0, 470, 0] }, push: 0, drift: 0.6 })
     .add({ t0: T0(11), orbit: { center: [0, 0, 0], radius: 300, radius2: 250, height: 110, height2: 330, a0: 0.2, a1: 1.3, lookY: 250 }, push: 0 })
     .add({ t0: T0(12), from: { pos: [-60, 200, 360], look: [0, 240, 0] }, to: { pos: [60, 240, 320], look: [0, 250, 0] }, drift: 0.3 })
     .add({ t0: T0(13), from: { pos: [58, 10, 62], look: [0, 22, 0] }, to: { pos: [105, 400, 95], look: [0, 380, 0] }, drift: 0.7 })
-    .add({ t0: T0(15), from: { pos: [140, 360, 70], look: [0, 410, 0] }, to: { pos: wn.clone().multiplyScalar(58).add(wd.clone().multiplyScalar(20)).setY(446).toArray(), look: [0, tankY + 2, 0] }, drift: 0.3 })
+    .add({ t0: T0(15), from: { pos: wd.clone().multiplyScalar(150).add(wn.clone().multiplyScalar(-40)).setY(360).toArray(), look: [0, 410, 0] }, to: { pos: wd.clone().multiplyScalar(56).add(wn.clone().multiplyScalar(14)).setY(482).toArray(), look: [0, tankY + 2, 0] }, drift: 0.3 })
     .add({ t0: T0(17), from: { pos: [34, 626, 30], look: [0, 600, 0] }, to: { pos: [15, 609, 13], look: [0, 601, 0] }, push: 0, drift: 0.5 })
-    .add({ t0: T0(18), orbit: { center: [0, H + 4, 0], radius: 72, radius2: 52, height: 22, height2: 9, a0: 0.2, a1: 1.1, lookY: 0 }, push: 0 })
+    .add({ t0: T0(18), from: { pos: capCam(0.03).toArray(), look: trackAt(0.07).add(new THREE.Vector3(0, 2, 0)).toArray() }, to: { pos: capCam(0.21).toArray(), look: trackAt(0.25).add(new THREE.Vector3(0, 2, 0)).toArray() }, push: 0.1, drift: 0.3 })
     .add({ t0: T0(19), orbit: { center: [0, 0, 0], radius: 640, radius2: 560, height: 190, height2: 250, a0: 0.62, a1: 1.0, lookY: 300 }, push: 0 })
-    .add({ t0: T0(20), orbit: { center: centerG.toArray(), radius: 34, radius2: 27, height: 2, height2: 2, a0: finA0, a1: finA1, lookY: 6.2 }, ease: ease.linear, push: 0, drift: 0 });
+    .add({ t0: T0(20), orbit: { center: centerG.toArray(), radius: 30, radius2: 22, height: 2, height2: 2, a0: finA0, a1: finA1, lookY: 5.4 }, ease: ease.linear, push: 0, drift: 0 });
 
   dir.punch([T0(2), T0(6), T0(13), T0(15), tW600, tW450, tW24, tW22, tW46, tW16, T0(19) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

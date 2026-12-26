@@ -231,7 +231,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const beamM = new THREE.MeshBasicMaterial({ color: 0xfff1b0, transparent: true, opacity: 0, depthWrite: false });
   const beams = [];
   for (let n = 0; n < 5; n++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(4, 13, 70, 10, 1, true), beamM); m.position.set(-28 + n * 14, 38, 62 + (n % 2) * 6); m.rotation.x = 0.35; scene.add(m); beams.push(m); }
-  const lblFoil = kit.label(scene, '20,000 m² CLEAR FOIL', [0, 0, 0], 8);
+  const lblFoil = kit.label(scene, '20,000 m² CLEAR FOIL', [0, 0, 0], 13);
 
   // ---------------- Gus + titles ----------------
   const gus = kit.pigeon(scene, 3); gus.visible = false;
@@ -263,6 +263,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const asm = prog(t, 0.1, Math.max(1, T1(0) - 0.6), ease.linear);
     ship.bays.forEach((b, n) => { const k = clamp(asm * (ship.bays.length + 2) - n); b.visible = t >= T0(1) || k > 0.01; if (t < T0(1)) { const s = 0.85 + 0.15 * ease.back(k); b.scale.set(1, s, s); } else b.scale.set(1, 1, 1); });
 
+    ship.fins.forEach(f => (f.visible = t > 3.6));
     // airship placement per beat
     let sv = false, sx = 0, sy = 40, rz = 0, sop = 1;
     if (t < T0(5)) {
@@ -371,7 +372,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     beamM.opacity = 0.28 * lit * (inS(t, 19) ? 1 : 0) * (0.85 + 0.15 * Math.sin(t * 5));
     beams.forEach(b => (b.visible = inS(t, 19)));
     const tF = atS(/^20|^twenty/, 19) ?? T0(19) + 2.8;
-    vis(lblFoil, t, tF, T0(20)); lblFoil.position.set(0, 128, 72); if (lblFoil.visible) pop(lblFoil, t, tF);
+    vis(lblFoil, t, tF, T0(20)); lblFoil.position.set(-20, 6, 150); if (lblFoil.visible) pop(lblFoil, t, tF);
 
     // ----- Gus -----
     let gOn = false;
@@ -382,7 +383,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.userData.flap(t, k < 0.98 || (t > T0(18) + D(18) * 0.62 && t < T0(18) + D(18) * 0.62 + 0.5));
     } else if (inS(t, 21) || (inS(t, 20) && t > T1(20) - 0.01)) {
       gOn = true; gus.position.set(...GUS_TOP); gus.rotation.y = 0.25 + Math.sin(t * 2.2) * 0.12;
-      gus.userData.flap(t, (t - T0(21)) % 1.1 < 0.4);
+      gus.userData.flap(t, (t - T0(21)) % 0.8 < 0.4);
     }
     gus.visible = gOn;
     const tLeave = atS(/^never|^leav/, 18) ?? T0(18) + D(18) * 0.6;
@@ -428,12 +429,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19 above the clear foil
   fol(T0(19), [-150, 215, 235], [-75, 175, 190], [0, 35, 45], [5, 40, 50]);
   // S20 golden hero
-  const s20cam = (t, u) => { const k = ease.cruise(u), a = lerp(0.95, 0.5, k), r = lerp(420, 340, k); return { pos: [Math.sin(a) * r, lerp(80, 60, k), Math.cos(a) * r], look: [0, 50, 0] }; };
+  const s20cam = (t, u) => { const k = ease.cruise(u), a = lerp(1.05, 0.3, k), r = lerp(420, 310, k); return { pos: [Math.sin(a) * r, lerp(80, 55, k), Math.cos(a) * r], look: [0, 50, 0] }; };
   dir.follow(T0(20), s20cam);
   // S21 push in on Gus on the roof crest (Gus kept low in frame, below the caption band)
   const s21cam = (t, u) => {
     const k = ease.cruise(u), cen = V3(GUS_TOP).add(new THREE.Vector3(0, 1.3, 0));
-    const d = lerp(16, 10, k), sw = lerp(-0.7, 0.4, k);
+    const d = lerp(15, 9.5, k), sw = lerp(-1.0, 0.6, k);
     const dv = new THREE.Vector3(1, 0.2, 0.35).normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), sw);
     const pos = cen.clone().addScaledVector(dv, d);
     const back = dv.clone().negate(), right = new THREE.Vector3().crossVectors(back, new THREE.Vector3(0, 1, 0)).normalize(), up = new THREE.Vector3().crossVectors(right, back);
@@ -452,7 +453,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if ((inS(t, 2) && t > T0(2) + 1.05 && t < T0(2) + 1.5) || (inS(t, 5) && t > T0(5) + 0.9 && t < T0(5) + 1.6) || (inS(t, 1) && t > tHitC && t < tHitC + 0.4)) { const q = rng(Math.floor(t * 30) + 1); camera.position.x += (q() - 0.5) * 1.6; camera.position.y += (q() - 0.5) * 1.6; }
       camera.updateMatrixWorld();
       const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
-      snow.userData.update(t, camera.position.clone().addScaledVector(fwd, 70), hideSnow, inS(t, 20) || inS(t, 21) ? 1.3 : 1);
+      snow.userData.update(t, camera.position.clone().addScaledVector(fwd, 70), hideSnow, inS(t, 21) ? 1.8 : inS(t, 20) ? 1.3 : 1);
       const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
       const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       scene.traverseVisible(o => {
