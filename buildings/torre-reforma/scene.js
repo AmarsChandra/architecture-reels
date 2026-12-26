@@ -372,7 +372,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: wallCam(W1, lerp(-16, 14, k), lerp(42, 26, k), lerp(22, 42, k)), look: wallPt(W1, lerp(24, 34, k), lerp(34, 40, k)) }; }); // S16 cracks
   mv(T0(17), [-270, 50, 80], [7, 140, 0], [-95, 52, 88], [7, 125, 0], ease.cruise);                          // S17 reveal
   dir.follow(T0(18), (t, u) => {                                                                              // S18 Gus finale: camera moves toward him
-    const g = gusSpot().add(V3(0, 1.0, 0)), d = lerp(9, 5.2, ease.cruise(u)), dv = V3(-0.55, 0.12, 0.83).normalize().applyAxisAngle(V3(0, 1, 0), lerp(0.55, -0.2, u));
+    const g = gusSpot().add(V3(0, 1.0, 0)), d = lerp(9, 5.2, ease.cruise(u)), dv = V3(-0.55, 0.12, 0.83).normalize().applyAxisAngle(V3(0, 1, 0), lerp(0.1, -0.6, u));
     return { pos: [g.x + dv.x * d, g.y + dv.y * d, g.z + dv.z * d], look: [g.x, g.y + d * 0.466 * 0.64, g.z] };
   });
 
