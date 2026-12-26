@@ -371,7 +371,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(9), from: { pos: A(sp(thL + 0.32, 72, 42)), look: A(sp(thL, 108, 0)) }, to: { pos: A(sp(thL + 0.24, 128, 34)), look: A(sp(thL, 166, 0)) }, ease: ease.linear, push: 0, drift: 0.1 })   // S9 steeper
     .add({ t0: T0(10), from: { pos: LP(20, 16, 62), look: LP(0, 14, 10) }, to: { pos: LP(9, 11, 45), look: LP(0, 14, 12) }, push: 0, drift: 0.3 })        // S10 lion builds
     .add({ t0: T0(11), from: { pos: LP(-16, 6, 38), look: LP(0, 5, 18) }, to: { pos: LP(-9, 4, 31), look: LP(0, 4, 18) }, ease: ease.linear, push: 0, drift: 0.2 })   // S11 paws remain
-    .add({ t0: T0(12), from: { pos: A(sp(0.15, TOP - 12, 48)), look: A(sp(0.15, TOP + 12, -30)) }, to: { pos: [118, TOP + 46, 44], look: [-10, TOP, 0] }, ease: ease.inOut, push: 0, drift: 0.15 })   // S12-S13 summit
+    .add({ t0: T0(12), from: { pos: A(sp(0.15, TOP - 12, 48)), look: A(sp(0.15, TOP + 12, -30)) }, to: { pos: [118, TOP + 46, 44], look: [-10, TOP, 0] }, ease: ease.linear, push: 0, drift: 0.15 })   // S12-S13 summit
     .add({ t0: T0(14), from: { pos: [TC.x + 12, TOP + 6, TZ1 + 14], look: [TC.x - 2, TOP + 3.4, TZ1 + 2] }, to: { pos: [TC.x + 4, TOP + 4.6, TZ1 + 10], look: [TC.x - 6, TOP + 3.4, TZ1 + 2] }, ease: ease.linear, push: 0, drift: 0.25 })   // S14 jars
     .add({ t0: T0(15), orbit: { center: [TC.x, TOP + 2, TC.z], radius: 36, radius2: 27, height: 24, height2: 15, a0: 0.6, a1: -0.5, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 })   // S15 tank
     .add({ t0: T0(16), from: { pos: [TC.x + 1, TOP + 6.5, TZ1 + 12], look: [TC.x + 9, TOP + 2.8, TZ1 - 4] }, to: { pos: [TC.x + 3, TOP + 5, TZ1 + 6], look: [TC.x + 9, TOP + 2.8, TZ1 - 4] }, ease: ease.linear, push: 0, drift: 0.3 })   // S16 Gus
@@ -381,7 +381,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(20), from: { pos: LP(-0.5, 10.5, 31.5), look: LP(-6.2, 7.6, 16) }, to: { pos: LP(-3.8, 8.6, 26.2), look: LP(-6.2, 7.3, 16) }, ease: ease.linear, push: 0, drift: 0.55 });   // S20 Gus final
   on(t => { for (const s of follow) if (t >= s.t0 - 1e-6) { const r = s.fn(Math.min(t, s.t0 + 30)); s.from = r; s.to = r; } });
   // screen-pinned annotations (kept above the caption band): [label, screen x, screen y, height as fraction of frame]
-  const pins = [[lblGroove, 0.5, 0.2, 0.055], [lblWall, 0.5, 0.2, 0.075], [lblMix, 0.5, 0.2, 0.065], [lblHa, 0.5, 0.17, 0.075], [lblGrav, 0.5, 0.18, 0.065], [title, 0.5, 0.11, 0.1], [sub, 0.5, 0.26, 0.045]];
+  const pins = [[lblGroove, 0.5, 0.2, 0.07], [lblWall, 0.5, 0.2, 0.085], [lblMix, 0.5, 0.2, 0.075], [lblHa, 0.5, 0.17, 0.085], [lblGrav, 0.5, 0.18, 0.07], [title, 0.5, 0.11, 0.1], [sub, 0.5, 0.31, 0.05]];
   const cf = V(0, 0, 0), cr = V(0, 0, 0), cu = V(0, 0, 0);
   on(t => {
     dir.apply(t); camera.updateMatrixWorld();
