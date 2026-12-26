@@ -468,8 +468,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const half = d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const ndc = o.position.clone().project(camera);
       const hN = o.scale.y / half, bottom = ndc.y - o.center.y * hN, top = bottom + hN;
-      if (top < -BAND || bottom > BAND) return;
-      const dy = (ndc.y - (o.center.y - 0.5) * hN) >= 0 ? (BAND - bottom) : (-BAND - top);
+      if (o.userData.side == null) o.userData.side = (ndc.y - (o.center.y - 0.5) * hN) >= 0 ? 1 : -1;   // sticky: never flip sides
+      if (o.userData.side > 0 ? bottom > BAND : top < -BAND) return;
+      const dy = o.userData.side > 0 ? (BAND - bottom) : (-BAND - top);
       o.position.addScaledVector(upV, dy * half);
     });
     // camera collision log (terrain, trees, bridge, pylon)

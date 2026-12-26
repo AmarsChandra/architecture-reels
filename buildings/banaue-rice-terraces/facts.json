@@ -1,0 +1,74 @@
+{
+ "building": "Banaue Rice Terraces (Ifugao rice terraces; UNESCO: Rice Terraces of the Philippine Cordilleras)",
+ "city": "Banaue, Ifugao province, Cordillera, northern Luzon, Philippines",
+ "architect": "Generations of Ifugao farming communities",
+ "facts": [
+  {
+   "claim": "The Ifugao rice terraces are in the Cordillera mountains of northern Luzon, Philippines; five terrace clusters (Batad, Bangaan, Hungduan, Mayoyao Central, Nagacadan) are inscribed by UNESCO as the Rice Terraces of the Philippine Cordilleras",
+   "source": "https://whc.unesco.org/en/list/722/"
+  },
+  {
+   "claim": "The Ifugao terraces lie in mountains between 800 and 1,500 metres above sea level",
+   "value": [800, 1500],
+   "source": "https://www.fao.org/giahs/around-the-world/detail/philippines-ifugao/en"
+  },
+  {
+   "claim": "Terraces are held by retaining walls of stone or mud; even gently rolling ground had to be terraced with stone or mud walls",
+   "source": "https://whc.unesco.org/en/list/722/"
+  },
+  {
+   "claim": "ICOMOS evaluation: stone walling is on average about 2 m high; walls backed by gravel fill, then hard-packed earth and topsoil",
+   "source": "https://webarchive.unesco.org/web/20160820131429/http://whc.unesco.org/archive/advisory_body_evaluation/722.pdf"
+  },
+  {
+   "claim": "Steeper slopes carry narrower paddies; forests dominate the ridges and upper slopes above the terraces",
+   "source": "https://www.fao.org/4/a1122e/a1122e19.pdf"
+  },
+  {
+   "claim": "Wet-rice paddies must be level and flooded; the terraces hold ponded water for rice",
+   "source": "https://www.fao.org/giahs/around-the-world/detail/philippines-ifugao/en"
+  },
+  {
+   "claim": "Muyong: family-managed private forest patches on the ridges above the terraces act as a watershed that irrigates the terraces; owners replant when a tree is cut to keep the canopy dense",
+   "source": "https://newsinfo.inquirer.net/377075/ifugao-muyong-seen-answer-to-philippine-water-shortage"
+  },
+  {
+   "claim": "Water from the forested ridges is carried by split bamboo pipes and stone channels to the top plots, then flows through small canals from terrace to lower terrace",
+   "source": "https://www.fao.org/4/a1122e/a1122e19.pdf"
+  },
+  {
+   "claim": "Canals are checked daily for clogging and diversion",
+   "source": "https://www.fao.org/4/a1122e/a1122e19.pdf"
+  },
+  {
+   "claim": "Heavy rains and typhoons erode terrace walls and burst canals (e.g. 2011 rains eroded walls in Batad that had to be repaired)",
+   "source": "https://newsinfo.inquirer.net/?p=416677"
+  },
+  {
+   "claim": "Terraces were built and maintained by communities and passed on from generation to generation",
+   "source": "https://whc.unesco.org/en/list/722/"
+  },
+  {
+   "claim": "Age is debated: the traditional figure is about 2,000 years (an early-20th-century estimate by Barton and Beyer); radiocarbon work by Stephen Acabado's team suggests 300 to 400 years for the wet-rice terraces they sampled",
+   "value": [2000, 400],
+   "source": "https://vitalmatters.fowler.ucla.edu/perspectives/v0220 ; https://www.rappler.com/?p=91521 ; https://archaeology.org/issues/may-june-2018/letters-from/philippines-ifugao-rice-terraces/"
+  },
+  {
+   "claim": "Spoken as 'about four hundred': upper end of the 300-400 year radiocarbon estimate",
+   "value": 400,
+   "derived": true,
+   "source": "rounded from the 300-400 year estimate (Rappler, Acabado team)"
+  },
+  {
+   "claim": "Spoken as 'about two thousand': the traditional, debated estimate",
+   "value": 2000,
+   "derived": true,
+   "source": "traditional estimate cited by UNESCO and critiqued by Acabado"
+  }
+ ],
+ "dropped": [
+  "Claim that the walls end to end would circle half the globe: no reliable source found",
+  "Annual rainfall and slope-angle figures: no reliable source found",
+  "20,000 hectares: only secondary sources"
+ ]
+}

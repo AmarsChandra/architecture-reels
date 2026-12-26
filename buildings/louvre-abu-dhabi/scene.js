@@ -404,7 +404,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // final shot (S18-S19): one continuous glide that ends closing in on Gus (below the caption band)
   const endPull = (d, hc, side) => GF.clone().add(nG.clone().multiplyScalar(d)).add(V3(0, hc, 0)).add(V3(-nG.z, 0, nG.x).multiplyScalar(side));
-  const endPos = new THREE.CatmullRomCurve3([V3(135, 38, 165), V3(75, 30, 140), endPull(15.5, 4.0, 4.5), endPull(12, 2.8, 2.8), endPull(9.3, 2.0, 0.6)]);
+  const endPos = new THREE.CatmullRomCurve3([V3(150, 24, 92), V3(98, 22, 132), endPull(15.5, 4.0, 4.5), endPull(12, 2.8, 2.8), endPull(9.3, 2.0, 0.6)]);
   const kt = [T0(18), T0(19) - 0.6, T0(19) + 0.2, END];
   const endU = t => { for (let k = 0; k < 3; k++) if (t < kt[k + 1] || k === 2) { const l = clamp((t - kt[k]) / (kt[k + 1] - kt[k])); return (k + (k === 2 ? l : ease.smooth(l) * 0.7 + l * 0.3)) / 3; } };
   const qa = qaCheck(scene, camera, (p, t) => {

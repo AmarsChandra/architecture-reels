@@ -1,0 +1,73 @@
+{
+ "building": "Rion-Antirion Bridge (officially the Charilaos Trikoupis Bridge)",
+ "city": "Rion - Antirion, across the Gulf of Corinth (Greece)",
+ "architect": "Multi-span cable-stayed bridge; concession and design-build team (no company names used in the video)",
+ "year": 2004,
+ "facts": [
+  {
+   "claim": "Total length about 2,880 m (2,880.4 m on Structurae); spoken as 'almost three kilometres'",
+   "value": 3, "derived": true,
+   "source": "https://structurae.net/en/structures/rio-antirrio-bridge ; https://bridges.eng.monash.edu/?p=524"
+  },
+  {
+   "claim": "Water depth about 65 m in the middle of the strait",
+   "value": 65,
+   "source": "https://core.ac.uk/download/229082646.pdf ; https://www.slideshare.net/gefyra-rion/geo-trans2004-pecker ; https://peer.asee.org/the-engineering-design-process-the-example-of-the-rio-antirrio-bridge.pdf"
+  },
+  {
+   "claim": "Weak alluvial seabed soils; no bedrock was found in soil investigations down to 100 m below the seabed",
+   "value": 100,
+   "source": "https://www.slideshare.net/gefyra-rion/dfi2005-pecker ; https://journal.hep.com.cn/fsce/EN/Y2011/V5/I4/415 ; https://en.clickpetroleoegas.com.br/without-finding-rock-up-to-100-meters-deep-engineers-reinforced-the-seabed-with-steel-tubes-and-supported-an-entire-bridge-on-giant-concrete-fcmo87/"
+  },
+  {
+   "claim": "High seismic activity; the Gulf of Corinth rift is opening at roughly 10-15 mm per year (up to about 16 mm/yr in the west); spoken as 'about a centimetre every year'",
+   "value": 1, "unit": "cm per year", "derived": true,
+   "source": "https://www.slideshare.net/gefyra-rion/fip-rion2 ; https://eprints.soton.ac.uk/192235/1/Bell_et_al_2011_GJI.pdf ; https://orbi.uliege.be/bitstream/2268/174154/1/Beckers_et_al_2015_Marine_Geology.pdf"
+  },
+  {
+   "claim": "Soil reinforced with hollow steel pipe inclusions, 2 m in diameter and 25-30 m long, 7-8 m apart, about 150-200 per pier (hundreds in total); spoken as 'up to thirty metres deep'",
+   "value": 30,
+   "source": "https://www.slideshare.net/gefyra-rion/dfi2005-pecker ; https://www.slideshare.net/slideshow/mokpo-symposium-pecker-2006/21166494 ; https://scholarsmine.mst.edu/icrageesd/04icrageesd/session06/18"
+  },
+  {
+   "claim": "The inclusions are topped by a levelled gravel layer about 3 m (2.8 m) thick on which the foundations simply rest; there is no connection between inclusions and foundation raft, so the foundation can slide or partly uplift",
+   "source": "https://www.slideshare.net/gefyra-rion/geo-trans2004-pecker ; https://core.ac.uk/download/229082646.pdf"
+  },
+  {
+   "claim": "In a strong earthquake the gravel layer acts as a 'plastic hinge': it limits the shear force passed to the foundation and dissipates energy by sliding",
+   "source": "https://www.slideshare.net/gefyra-rion/geo-trans2004-pecker ; https://scholarsmine.mst.edu/icrageesd/04icrageesd/session06/18"
+  },
+  {
+   "claim": "Pylons rest on concrete gravity foundations 90 m in diameter",
+   "value": 90,
+   "source": "https://bridges.eng.monash.edu/?p=524 ; https://www.slideshare.net/slideshow/mokpo-symposium-pecker-2006/21166494"
+  },
+  {
+   "claim": "Foundation bases were built in a dry dock, completed afloat, towed to position and set down on the seabed by filling with water ballast",
+   "source": "https://core.ac.uk/download/229074871.pdf ; https://www.slideshare.net/slideshow/fib2010-article260-design-constructionreva/21166234 ; https://bridges.eng.monash.edu/?p=524"
+  },
+  {
+   "claim": "The deck is continuous and fully suspended from four pylons over 2,252 m; spoken as 'over two kilometres'",
+   "value": 2252,
+   "source": "https://www.slideshare.net/gefyra-rion/fip-rion2 ; https://bridges.eng.monash.edu/?p=524"
+  },
+  {
+   "claim": "Transverse seismic restraint: fuse restrainers in parallel with large viscous dampers; the fuses yield in a strong earthquake, then the dampers dissipate the energy; fuses can be replaced",
+   "source": "https://www.slideshare.net/gefyra-rion/fip-rion2 ; https://www.slideshare.net/gefyra-rion/rion-antirion-yerevan-oct-2003"
+  },
+  {
+   "claim": "The bridge was specified to accommodate fault movements of up to 2 m in any direction between two adjacent piers",
+   "value": 2,
+   "source": "https://www.slideshare.net/slideshow/fib2010-article269-june-2008-eq-case-studyreva/21166278 ; https://www.egu.eu/media/filer_public/d6/8e/d68eab43-7f87-4e8f-b632-3a05a1ee0976/16_panagis.pdf"
+  },
+  {
+   "claim": "Four pylons; span layout 286 m + 3 x 560 m + 286 m",
+   "value": 560,
+   "source": "https://bridges.eng.monash.edu/?p=524 ; https://structurae.net/en/structures/rio-antirrio-bridge"
+  },
+  {
+   "claim": "Opened to traffic in August 2004 (year not spoken in the video)",
+   "source": "https://greekherald.com.au/culture/history/on-this-day-in-2004-the-rio-antirrio-bridge-was-inaugurated ; https://transportationhistory.org/2024/08/12/2004-a-major-bridge-in-greece-is-opened-just-in-time-for-that-years-summer-olympics-in-athens"
+  }
+ ]
+}

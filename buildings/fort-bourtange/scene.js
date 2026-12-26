@@ -126,6 +126,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (Math.hypot(x, z) < G.rOut + 18) continue;
     if (Math.abs(z - 190) < 12 || (Math.abs(x) < 14 && z > 120)) continue;          // keep road clear
     if (Math.abs(x + 250) < 50 && Math.abs(z - 140) < 40) continue;                  // keep test site clear
+    if (x > -260 && x < -100 && z > 196) continue;                                   // keep the S1 camera path clear
     kit.tree(scene, [x, 0, z], 1.4 + rT() * 1.4);
   }
   // heather / bushes on the ridge (instanced)
@@ -205,7 +206,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const a = k * Math.PI / 2, ox = Math.sin(a), oz = Math.cos(a), lx = Math.cos(a) * f * 2 * HS, lz = -Math.sin(a) * f * 2 * HS;
     sqRays.push(kit.rod(scene, [ox * (HS + 2) + lx, WH + 1.5, oz * (HS + 2) + lz], [ox * (HS + 22) + lx, 0.2, oz * (HS + 22) + lz], 0.3, 0, { material: rayMat }));
   }
-  const lblDead = kit.label(scene, 'BLIND SPOT', [0, 6, HS + 26], 5, { color: '#ff5a4a', stroke: '#ffffff' });
+  const lblDead = kit.label(scene, 'BLIND SPOT', [-4, 13.5, HS + 9], 4.2, { color: '#ff5a4a', stroke: '#ffffff' });
 
   // cannonball damage on the front (+z) wall
   function damageKit(origin, normal, scale = 1) {
@@ -276,7 +277,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // labels for the star
   const TIP0 = ST.parts[0].T;
-  const lblBastion = kit.label(scene, 'BASTION', [TIP0[0], G.h + 16, TIP0[1]], 9);
+  const TIPB = ST.parts[2].T;
+  const lblBastion = kit.label(scene, 'BASTION', [TIPB[0], G.h + 6, TIPB[1]], 12);
   const lbl5 = kit.label(scene, '5 BASTIONS', [0, 34, 0], 22);
 
   // ---------------- ravelins + drawbridges ----------------
@@ -349,7 +351,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- Gus + titles ----------------
   const gus = kit.pigeon(scene, 1.6); gus.visible = false;
   const GUS1 = V3(-12, G.h + 1.3, curtZ + 1.5);                    // gag spot: on the front curtain parapet
-  const visitBubble = kit.bubble(scene, 'Just visiting!', [GUS1.x + 0.5, GUS1.y + 3.0, GUS1.z + 0.5], 1.6);
+  const visitBubble = kit.bubble(scene, 'Just visiting!', [GUS1.x - 0.9, GUS1.y + 0.55, GUS1.z + 0.35], 0.95);
   const T0p = ST.parts[0];
   const tipDir = new THREE.Vector3(Math.sin(36 * Math.PI / 180), 0, Math.cos(36 * Math.PI / 180));
   const GUS2 = V3(T0p.T[0], G.h + 1.3, T0p.T[1]).addScaledVector(tipDir, -1.6);
@@ -402,7 +404,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     ball.visible = t >= T0(5) && t < T0(6);
     if (ball.visible) { const k = clamp((t - T0(5)) / 1.3); ball.position.copy(t < tHit ? ballPath(BALLA, IMP, k, 6) : IMP.clone().add(V3(0, -Math.min(8.5, 9.8 * (t - tHit) ** 2 / 2), 2 + (t - tHit) * 2))); }
-    dmgSq.set(t, t >= T0(5) && t < T0(7) + 1.2 ? tHit : 1e9);
+    dmgSq.set(t, t >= T0(5) && t < T0(6) + 0.5 ? tHit : 1e9);
 
     // S7: earth star rises, bastions grow
     const rUp = prog(t, T0(7) + 0.2, 1.4, ease.out);
@@ -465,8 +467,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     let gusOn = false;
     if (gag) {
       gusOn = true; const k = prog(t, T0(16), 1.3, ease.out);
-      gus.position.set(GUS1.x + lerp(30, 0, k), GUS1.y + lerp(16, 0, k), GUS1.z + lerp(22, 0, k));
-      gus.rotation.y = Math.PI / 2 + 0.6;
+      gus.position.set(GUS1.x + lerp(24, 0, k), GUS1.y + lerp(14, 0, k), GUS1.z + lerp(26, 0, k));
+      gus.rotation.y = 2.3;
       const hands = prog(t, T0(16) + 3.3, 0.3);
       gus.userData.flap(t, k < 0.98);
       if (k >= 0.98) gus.children.filter(o => o.isGroup).forEach(w => (w.rotation.x = (0.15 + 1.25 * hands) * w.userData.side));
@@ -488,7 +490,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.userData.flap(t, k < 0.98);
     }
     gus.visible = gusOn;
-    next.position.copy(camera.position).lerp(GUS2.clone().add(V3(0, 1.3, 0)), 0.92).addScaledVector(camSide, 1.5);
+    next.position.copy(camera.position).lerp(GUS2.clone().add(V3(0, 0.75, 0)), 0.92).addScaledVector(camSide, 1.5);
     show(next, t, T0(19) + 0.5, 1e9);
   });
 
@@ -501,25 +503,25 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [x, y, z], look: [x + lerp(70, 60, k), lerp(1.5, 1, k), z - 90] };
   });
   dir.add({ t0: T0(1), from: { pos: [-215, 10, 222], look: [-150, 2, 190] }, to: { pos: [-140, 8, 210], look: [-70, 2, 182] }, push: 0.05, drift: 0.12 })
-    .add({ t0: T0(2), orbit: { center: [0, 0, 0], radius: 108, radius2: 72, height: 38, height2: 22, a0: 0.95, a1: -0.5, lookY: 9 }, push: 0 })
-    .add({ t0: T0(3), from: { pos: [78, 22, 108], look: [34, 3, 36] }, to: { pos: [-56, 8, 70], look: [-22, 3, 38] }, push: 0.05, drift: 0.1 })
+    .add({ t0: T0(2), orbit: { center: [0, 0, 0], radius: 108, radius2: 72, height: 38, height2: 22, a0: 0.95, a1: -0.6, lookY: 9 }, ease: ease.linear, push: 0 })
+    .add({ t0: T0(3), from: { pos: [54, 7, 66], look: [32, 3, 38] }, to: { pos: [-56, 8, 68], look: [-22, 3, 38] }, ease: ease.linear, push: 0.05, drift: 0.1 })
     .add({ t0: T0(5), from: { pos: [-36, 6, 88], look: [IMP.x, IMP.y, IMP.z] }, to: { pos: [-8, 9, 52], look: [IMP.x, IMP.y - 1, IMP.z] }, push: 0.04, drift: 0.25 })
     .add({ t0: T0(6), orbit: { center: [0, 0, 0], radius: 122, radius2: 86, height: 70, height2: 42, a0: -1.0, a1: 0.7, lookY: 0 }, push: 0 })
     .add({ t0: T0(8), orbit: { center: [0, 0, 10], radius: 112, radius2: 80, height: 30, height2: 18, a0: -0.8, a1: 1.2, lookY: 2 }, push: 0 })
     .add({ t0: T0(9), orbit: { center: [0, 0, 0], radius: 130, radius2: 95, height: 125, height2: 90, a0: -0.4, a1: 0.9, lookY: 0 }, push: 0 })
     .follow(T0(10), (t, u) => { const k = clamp((t - T0(10)) / (tHitE - T0(10))); const b = ballPath(EB0, EIMP, k, 9); return { pos: [b.x + 7, b.y + 3.5, b.z + 15], look: [EIMP.x - 4, EIMP.y + 2, EIMP.z] }; })
-    .add({ t0: T0(11), from: { pos: [TX + 14, 12, TZ + 62], look: [TX, 7, TZ] }, to: { pos: [TX - 7, 9, TZ + 47], look: [TX, 7, TZ] }, push: 0.03, drift: 0.2 })
-    .add({ t0: T0(12), orbit: { center: [0, 0, 0], radius: 160, radius2: 118, height: 66, height2: 40, a0: -0.6, a1: 1.0, lookY: 0 }, push: 0 })
+    .add({ t0: T0(11), from: { pos: [TX + 14, 12, TZ + 62], look: [TX, 7, TZ] }, to: { pos: [TX - 7, 9, TZ + 45], look: [TX, 7, TZ] }, ease: ease.linear, push: 0.03, drift: 0.2 })
+    .add({ t0: T0(12), orbit: { center: [0, 0, 0], radius: 132, radius2: 112, height: 48, height2: 40, a0: -0.95, a1: 1.0, lookY: 0 }, push: 0 })
     .add({ t0: T0(14), orbit: { center: [0, 0, 103], radius: 46, radius2: 34, height: 19, height2: 13, a0: -1.05, a1: 0.25, lookY: 2 }, push: 0 })
-    .add({ t0: T0(15), from: { pos: [22, 11, 192], look: [0, 2, 118] }, to: { pos: [8, 7, 140], look: [0, 3, 70] }, push: 0.03, drift: 0.08 })
-    .add({ t0: T0(16), from: { pos: [GUS1.x - 14, GUS1.y + 6, GUS1.z + 24], look: [GUS1.x, GUS1.y + 2, GUS1.z] }, to: { pos: [GUS1.x - 5, GUS1.y + 2.5, GUS1.z + 10], look: [GUS1.x, GUS1.y + 2, GUS1.z] }, push: 0, drift: 0.4 })
+    .add({ t0: T0(15), from: { pos: [18, 11, 178], look: [0, 2, 112] }, to: { pos: [8, 7, 140], look: [0, 3, 70] }, push: 0.03, drift: 0.08 })
+    .add({ t0: T0(16), from: { pos: [GUS1.x - 9, GUS1.y + 7, GUS1.z - 19], look: [GUS1.x, GUS1.y + 5.2, GUS1.z] }, to: { pos: [GUS1.x - 3.5, GUS1.y + 2.6, GUS1.z - 7.5], look: [GUS1.x, GUS1.y + 2.9, GUS1.z] }, ease: ease.linear, push: 0, drift: 0.9 })
     .add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 44, radius2: 24, height: 32, height2: 17, a0: 2.4, a1: 3.5, lookY: 0 }, push: 0 })
-    .add({ t0: T0(18), orbit: { center: [0, 0, 0], radius: 70, radius2: 45, height: 310, height2: 245, a0: -0.35, a1: 0.6, lookY: 0 }, push: 0, drift: 0 });
+    .add({ t0: T0(18), orbit: { center: [0, 0, 0], radius: 70, radius2: 45, height: 310, height2: 245, a0: -0.5, a1: 0.8, lookY: 0 }, push: 0, drift: 0 });
   // final shot: move in toward Gus, keeping him in the lower part of the frame
   dir.follow(T0(19), (t, u) => {
-    const k = ease.cruise(u), d = lerp(10, 7.2, k), gc = GUS2.clone().add(V3(0, 1.0, 0));
-    const c = gc.clone().addScaledVector(tipDir, d).addScaledVector(side, lerp(-4, 0.5, k)).add(V3(0, 0.74 * d, 0));
-    const look = gc.clone().add(V3(0, 0.27 * d, 0));
+    const k = ease.linear(u), d = lerp(11, 7, k), gc = GUS2.clone().add(V3(0, 1.0, 0));
+    const c = gc.clone().addScaledVector(tipDir, d).addScaledVector(side, lerp(-6, 2, k)).add(V3(0, 0.74 * d, 0));
+    const look = gc.clone().add(V3(0, 0.31 * d, 0));
     return { pos: c.toArray(), look: look.toArray() };
   });
   const W = words || [];
