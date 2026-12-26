@@ -56,11 +56,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const waterMat = new THREE.MeshStandardMaterial({ color: P.water, roughness: 0.3, metalness: 0.1 });
   const river = new THREE.Mesh(new THREE.PlaneGeometry(1600, 70), waterMat); river.rotation.x = -Math.PI / 2; river.position.set(0, -0.6, 0); river.receiveShadow = true; scene.add(river);
   const foamMat = kit.mat(0xf4fbff, { roughness: 0.5 });
-  const rF = rng(9), foam = [];
+  const rF = rng(9), rT0 = rng(17), foam = [];
   for (let n = 0; n < 340; n++) { const m = kit.box(scene, [3 + rF() * 6, 0.14, 0.5 + rF() * 0.8], 0, [0, -0.5, 0], { material: foamMat }); m.castShadow = false; foam.push({ m, x0: rF() * 1600, z: (rF() - 0.5) * 62, v: 16 + rF() * 18 }); }
   // logs drifting (hook)
   const logs = [];
-  for (let n = 0; n < 14; n++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 7, 8), kit.mat(0x7a5232)); m.rotation.z = Math.PI / 2; m.castShadow = true; scene.add(m); logs.push({ m, x0: -460 + n * 30, z: (rF() - 0.5) * 50, v: 22 + (n % 3) * 4 }); }
+  for (let n = 0; n < 30; n++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 7, 8), kit.mat(0x7a5232)); m.rotation.z = Math.PI / 2; m.castShadow = true; scene.add(m); logs.push({ m, x0: -470 + n * 15, z: (rF() - 0.5) * 56, v: 22 + (n % 3) * 4 }); }
+  for (let x = -520; x < -100; x += 7 + rT0() * 6) kit.tree(scene, [x, 0, -(38 + rT0() * 10)], 1.6 + rT0() * 1.2);
   // trees along both banks, and on the plateau
   const rT = rng(5);
   for (let n = 0; n < 150; n++) {
@@ -105,8 +106,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const barrier = [];
   for (let n = 0; n < 16; n++) {
     const piv = new THREE.Group(); piv.position.set(PIT.x0 + 6 + n * 4.4, PIT.floor, 97); scene.add(piv);
-    kit.box(piv, [4.2, 20, 1.2], 0xb08050, [0, 0, 0]);
-    kit.box(piv, [0.6, 20, 2], 0x7a5232, [1.9, 0, -1]);
+    kit.box(piv, [4.2, 24, 1.4], 0xd9a066, [0, 0, 0]);
+    kit.box(piv, [0.7, 24, 2.4], 0x7a5232, [1.9, 0, -1.2]);
     barrier.push({ piv, d: n });
   }
 
@@ -252,7 +253,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 2.2); gus.visible = false;
-  const GS = 3.2, GUS = V3(0.4, H + 1.4, 60);
+  const GS = 4.2, GUS = V3(0.4, H + 1.4, 60);
 
   // ---------------- labels (HUD-placed every frame, kept out of the caption band) ----------------
   const L = (txt, h, o) => { const s = kit.label(scene, txt, [0, 0, 0], 4, o); s.visible = false; s.userData.frac = h; return s; };
@@ -288,7 +289,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     logs.forEach(l => { const x = l.x0 + l.v * t; l.m.position.set(x, -0.2, l.z + Math.sin(t + l.x0) * 1.5); l.m.rotation.y = Math.sin(t * 0.7 + l.z) * 0.4; l.m.visible = t < T0(1) && x < -20; });
 
     // ghost wall (hook)
-    const gk = prog(t, 1.2, 1.6, ease.out); ghost.visible = t < T0(1) && gk > 0.01; ghost.scale.set(1, 1, Math.max(0.01, gk)); ghostMat.opacity = 0.72 + 0.12 * Math.sin(t * 8);
+    const gk = prog(t, 1.2, 1.6, ease.out); ghost.visible = t < T0(1) && gk > 0.01; ghost.scale.set(1, Math.max(0.01, gk), 1); ghost.position.y = H / 2 * ghost.scale.y; ghostMat.opacity = 0.72 + 0.12 * Math.sin(t * 8);
     showHud(lbl16, t, w16, T0(1));
 
     // planned wall, S1
@@ -310,8 +311,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       else if (t >= T0(3) && t < T0(9)) {
         const tf = Math.min(t, T0(6) + 2.6);
         k = ((tf - T0(3)) * 0.38 + c.d) % 1;
+        if (t >= T0(4) && t < T0(5)) { const kb = (c.a.z - 99.5) / (c.a.z - c.b.z); k = t < tTopple + 0.3 ? Math.min(k, kb + (c.d - 0.5) * 0.05) : k; }
       }
-      c.m.visible = t >= T0(2) && t < T0(9) && !(t >= T0(3) && n % 3 === 0 && k > 0.92);
+      c.m.visible = t >= T0(2) && t < T0(9) && !(t >= T0(3) && t < T0(5) && n % 2 === 0);
       const p = slidePos(c, k); c.m.position.copy(p); c.m.rotation.set(k * c.spin, k * 2, 0);
       const ice = prog(t, T0(5) + 0.4 + c.d * 1.2, 0.8);
       c.m.material.color.copy(c.m.userData.base).lerp(new THREE.Color(0xd6f1ff), t >= T0(5) ? ice : 0);
@@ -398,7 +400,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     sheet.visible = final && flow > 0.02; sheet.scale.y = Math.max(0.01, flow);
     spillFoam.forEach(f => { f.m.visible = final && flow > 0.5; const u = (f.u0 + t * 0.9) % 1, p = faceA.clone().lerp(faceB, u); f.m.position.set(p.x + 0.8, p.y, f.z); f.m.rotation.z = sheet.rotation.z; });
     toeFoam.forEach(f => { f.m.visible = final && flow > 0.5; f.m.position.set(f.x + Math.sin(t * 2 + f.ph) * 2, 0.4 + Math.abs(Math.sin(t * 3 + f.ph)) * 1.5, f.z); f.m.scale.setScalar(0.7 + 0.4 * Math.sin(t * 4 + f.ph)); });
-    crestCars.forEach(cc => { const span = hw(H) - 8, u = (cc.u0 + t * 0.03 * (cc.lane ? 1 : -1) + 10) % 1; cc.c.position.set(cc.lane ? 2.4 : 4.6, H, lerp(-span, span, u)); cc.c.rotation.y = cc.lane ? -Math.PI / 2 : Math.PI / 2; });
+    crestCars.forEach(cc => { const span = hw(H) - 8, u = (cc.u0 + t * 0.06 * (cc.lane ? 1 : -1) + 10) % 1; cc.c.position.set(cc.lane ? 2.4 : 4.6, H, lerp(-span, span, u)); cc.c.rotation.y = cc.lane ? -Math.PI / 2 : Math.PI / 2; });
     pump.visible = final; farm.visible = final;
     pumpBits.forEach(b => { const u = (b.u0 + t * 0.55) % 1; b.m.position.copy(b.l[0]).lerp(b.l[1], u); b.m.position.x += 0; b.m.visible = final; });
     canalBits.forEach(c => { c.m.position.set(-120 - ((c.x0 + t * 14) % 700), RIM + 0.2, c.z); });
@@ -422,23 +424,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const dir = new Director(camera, { push: 0.18, drift: 0.28 });
-  dir.add({ t0: 0, from: { pos: [-440, 5, -22], look: [-390, 6, -24] }, to: { pos: [-215, 26, -34], look: [20, 26, 0] }, ease: ease.linear, push: 0, drift: 0 })
-    .add({ t0: T0(1), orbit: { center: [20, 0, 20], radius: 230, radius2: 190, height: 95, height2: 80, a0: 1.05, a1: 0.55, lookY: 10 }, push: 0 })
+  const dir = new Director(camera, { push: 0.25, drift: 0.45 });
+  dir.add({ t0: 0, from: { pos: [-480, 4, -29], look: [-430, -3, -31] }, to: { pos: [-125, 13, -30], look: [20, 24, 0] }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: T0(1), orbit: { center: [20, 0, 40], radius: 150, radius2: 115, height: 70, height2: 50, a0: 1.3, a1: 0.35, lookY: 8 }, push: 0 })
     .add({ t0: T0(2), from: { pos: [-75, 52, -25], look: [20, 0, 90] }, to: { pos: [-55, 42, -5], look: [22, 0, 92] } })
-    .add({ t0: T0(3), from: { pos: [-18, 17, 30], look: [10, -10, 74] }, to: { pos: [4, 15, 32], look: [16, -10, 76] } })
+    .add({ t0: T0(3), from: { pos: [-16, 22, 48], look: [12, -12, 80] }, to: { pos: [6, 20, 50], look: [18, -12, 82] } })
     .add({ t0: T0(4), from: { pos: [-4, 24, 24], look: [22, -4, 97] }, to: { pos: [32, 21, 27], look: [26, -4, 97] } })
     .add({ t0: T0(5), from: { pos: [-85, 46, 15], look: [20, 12, 115] }, to: { pos: [-60, 38, 30], look: [20, 12, 115] } })
     .add({ t0: T0(6), from: { pos: [-90, 60, 20], look: [20, 4, 100] }, to: { pos: [-50, 46, 30], look: [22, 2, 100] } })
     .add({ t0: T0(7), orbit: { center: [20, PIT.floor, 80], radius: 80, radius2: 64, height: 52, height2: 40, a0: -2.6, a1: -1.9, lookY: 10 }, push: 0 })
     .add({ t0: T0(8), from: { pos: [-40, 30, 60], look: [-14, 14, 93] }, to: { pos: [40, 30, 60], look: [52, 14, 92] }, push: 0, drift: 0 })
-    .add({ t0: T0(9), from: { pos: [60, 80, -60], look: [22, 62, 0] }, to: { pos: [50, 66, 30], look: [22, 48, 60] } })
-    .add({ t0: T0(10), from: { pos: [-140, 50, -105], look: [0, 25, -20] }, to: { pos: [-110, 42, -40], look: [0, 25, 20] } })
+    .add({ t0: T0(9), from: { pos: [110, 36, -75], look: [20, 32, -10] }, to: { pos: [80, 32, 60], look: [20, 28, 70] } })
+    .add({ t0: T0(10), from: { pos: [-95, 62, -150], look: [0, 22, 30] }, to: { pos: [-115, 50, -70], look: [0, 22, 60] } })
     .add({ t0: T0(11), orbit: { center: [20, 0, 0], radius: 210, radius2: 170, height: 110, height2: 85, a0: 1.0, a1: 1.8, lookY: 25 }, push: 0 })
     .add({ t0: T0(12), from: { pos: [140, 70, -90], look: [20, 30, 0] }, to: { pos: [110, 50, 50], look: [20, 28, 0] } })
-    .add({ t0: T0(13), from: { pos: [120, 40, -140], look: [20, 30, -40] }, to: { pos: [110, 46, 90], look: [20, 30, 60] }, ease: ease.linear })
+    .add({ t0: T0(13), from: { pos: [190, 72, -150], look: [20, 28, -20] }, to: { pos: [180, 62, 110], look: [20, 28, 40] }, ease: ease.linear })
     .add({ t0: T0(14), from: { pos: [-60, 76, -105], look: [-125, 64, -170] }, to: { pos: [-190, 122, -150], look: [-330, 72, -300] }, ease: ease.inOut })
-    .add({ t0: T0(15), from: { pos: [300, 70, 60], look: [0, 30, 0] }, to: { pos: [190, 100, 125], look: [0, 40, 0] }, ease: ease.inOut, push: 0, drift: 0.3 })
+    .add({ t0: T0(15), from: { pos: [150, 34, -70], look: [10, 28, 0] }, to: { pos: [135, 85, 100], look: [0, 40, 0] }, ease: ease.inOut, push: 0, drift: 0.3 })
     .add({ t0: T0(16), from: { pos: [-28, H + 6, 48], look: GUS.toArray() }, to: { pos: [-20, H + 5, 52], look: GUS.toArray() }, push: 0, drift: 0 });
   dir.punch([0.4, 1.8, w16, w9, T0(2), T0(5), w30, T0(8) + 1.1, T0(10) + 1.6, w15, w3k, w85, T0(15) + 0.6, T0(16) + 0.4].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
@@ -450,15 +452,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(8) && t < T0(9)) {
       // follow Gus as he skids along the ice arch
       const u = clamp((t - T0(8)) / D(8));
-      const g = gus.position, pos = V3(g.x - 15 + 4 * u, g.y + 7, g.z - 12);
-      camera.position.copy(pos); camera.lookAt(g.x + 2, g.y + 1.5, g.z); camera.updateMatrixWorld();
+      const g = gus.position, pos = V3(g.x - 18 + 4 * u, g.y + 8, g.z - 15);
+      camera.position.copy(pos); camera.lookAt(g.x + 2, g.y + 7.5, g.z + 2); camera.updateMatrixWorld();
     }
     if (t >= T0(16)) {
       // camera moves toward Gus; Gus sits at ~72% of the height, left of centre; "Next?" beside his head
       const u = clamp((t - T0(16)) / Math.max(0.5, END - T0(16)));
-      const d = lerp(40, 32, ease.cruise(u)), ang = -2.35 + 0.3 * u;
+      const d = lerp(44, 36, ease.cruise(u)), ang = -2.55 + 0.7 * u;
       const C = GUS.clone().add(V3(0, 0.8 * GS, 0));
-      const pos = C.clone().add(V3(Math.cos(ang) * d, 0.55 * d, Math.sin(ang) * d));
+      const pos = C.clone().add(V3(Math.cos(ang) * d, 0.5 * d, Math.sin(ang) * d));
       const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const fwd = C.clone().sub(pos).normalize(), right = new THREE.Vector3().crossVectors(fwd, up).normalize(), cup = new THREE.Vector3().crossVectors(right, fwd);
       const dist = C.distanceTo(pos);
@@ -466,10 +468,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       camera.position.copy(pos); camera.lookAt(look); camera.updateMatrixWorld();
       // Gus in profile, beak toward screen-right, turned a little toward the camera
       const c = V3(Math.cos(ang), 0, Math.sin(ang)), rr = V3(-fwd.z, 0, fwd.x).normalize();
-      const beak = rr.multiplyScalar(-0.9).addScaledVector(c, 0.45).normalize();
+      const beak = rr.multiplyScalar(0.6).addScaledVector(c, 0.8).normalize();
       gus.rotation.set(0, Math.atan2(-beak.z, beak.x) + Math.sin(t * 2.5) * 0.1, 0);
       _v.set(gus.position.x, gus.position.y + 1.25 * GS, gus.position.z).add(beak.clone().multiplyScalar(0.7 * GS)).project(camera);
-      if (bubNext.visible) huds.push({ s: bubNext, nx: clamp(_v.x + 0.05, -0.9, 0.5), ny: -0.47, frac: 0.12 });
+      if (bubNext.visible) huds.push({ s: bubNext, nx: clamp(_v.x + 0.1, -0.9, 0.5), ny: -0.5, frac: 0.12 });
     }
     for (const h of huds) hud(camera, h.s, h.nx, h.ny, h.frac);
     return i;

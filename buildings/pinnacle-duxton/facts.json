@@ -1,0 +1,71 @@
+{
+ "building": "Pinnacle@Duxton",
+ "city": "Singapore",
+ "facts": [
+  {
+   "claim": "Site is an irregular plot of about 2.5 hectares in the Tanjong Pagar/Cantonment area of downtown Singapore",
+   "value": 2.5,
+   "source": "https://casestudies.uli.org/the-pinnacleduxton"
+  },
+  {
+   "claim": "1,848 public (HDB) flats",
+   "value": 1848,
+   "source": "https://casestudies.uli.org/wp-content/uploads/2016/06/Pinnacle@Duxton-PDF.pdf"
+  },
+  {
+   "claim": "Spoken as 'eighteen hundred' flats/homes: 1,848 rounded down",
+   "value": 1800,
+   "derived": true,
+   "source": "derived from 1,848 units"
+  },
+  {
+   "claim": "Seven residential towers, each 50 storeys",
+   "value": [7, 50],
+   "source": "https://www.visitsingapore.com/see-do-singapore/architecture/modern/pinnacle-at-duxton/"
+  },
+  {
+   "claim": "Problem: a single long slab would block light and wind for its neighbours; scattered low blocks cannot reach the required density on 2.5 ha (design reasoning, not a quoted figure)",
+   "source": "derived from 1,848 units on 2.5 ha; https://www.skyscrapercenter.com/building/the-pinnacle-at-duxton-block-1d/3585"
+  },
+  {
+   "claim": "Towers snake through the site in a curving line; layout eliminates overlooking between units and optimises views, air and light flow, and limits west-facing exposure",
+   "source": "https://www.skyscrapercenter.com/building/the-pinnacle-at-duxton-block-1d/3585"
+  },
+  {
+   "claim": "About 90% of the towers are prefabricated (precast concrete)",
+   "value": 90,
+   "source": "https://www.skyscrapercenter.com/building/id/3584 ; https://archnet.org/sites/7106"
+  },
+  {
+   "claim": "All bay windows and planter boxes are prefabricated modular components",
+   "source": "https://bca.gov.sg/publications/BuildabilitySeries/others/ARCHITECTURE_IN_PRECAST_CONCRETE_lowres.pdf"
+  },
+  {
+   "claim": "Buyers chose facade add-ons (planter boxes, bays, bay windows, windows, balconies), giving 35 unit variations and a varied facade",
+   "value": 35,
+   "source": "https://www.architecturelab.net/pinnacle-duxton-arc-studio-architecture-urbanism/ ; https://en.wikipedia.org/wiki/The_Pinnacle@Duxton"
+  },
+  {
+   "claim": "Continuous sky gardens / sky bridges link all seven towers on the 26th and 50th storeys",
+   "value": [26, 50],
+   "source": "https://www.architecturelab.net/pinnacle-duxton-arc-studio-architecture-urbanism/"
+  },
+  {
+   "claim": "Each sky garden is about 500 m long, with a jogging track",
+   "value": 500,
+   "source": "https://www.visitsingapore.com/see-do-singapore/architecture/modern/pinnacle-at-duxton/ ; https://en.wikipedia.org/wiki/The_Pinnacle@Duxton"
+  },
+  {
+   "claim": "The 50th-storey sky garden is open to the public (ticketed); the 26th-storey garden is for residents",
+   "source": "https://www.visitsingapore.com/see-do-singapore/architecture/modern/pinnacle-at-duxton/"
+  },
+  {
+   "claim": "Linked sky bridges let one building maintenance unit service the whole development",
+   "source": "https://www.skyscrapercenter.com/pdf/building/3586"
+  },
+  {
+   "claim": "Site of the first two HDB blocks; result of a worldwide design competition",
+   "source": "https://www.archify.com/au/project/pinnacle-duxton"
+  }
+ ]
+}

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 
 // 1 unit ≈ 2 m. The Columbia runs along +X (downstream). East bank is +Z (the mud hill), west bank -Z.
 export const H = 60;                        // dam height (scaled)
-export const RIM = 72;                      // plateau height
+export const RIM = 74;                      // plateau height (= top of the last 6-unit terrace layer)
 export const hw = y => 100 + 1.1 * y;       // valley half-width at height y
 export const thick = y => 7 + 38 * Math.pow(Math.max(0, 1 - y / H), 1.3);  // gravity profile, upstream face at x = 0
 export const PIT = { x0: -20, x1: 60, z0: 52, z1: 100, floor: -14 };

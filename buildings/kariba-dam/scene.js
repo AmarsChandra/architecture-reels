@@ -253,7 +253,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const yMat = glow(0xffd23f, 0xffb020, 0.6);
   const hBar = kit.rod(scene, [thick(0) + 14, RW, -34], [thick(0) + 14, H, -34], 1.0, 0, { material: yMat }); hBar.visible = false;
   const lbl128 = L('128 m', [thick(0) + 14, H + 14, -34], 14, { color: '#ffd23f' });
-  const lbl180 = L('180 km³ OF WATER', [-150, LAKE + 20, 10], 9, { color: '#8fd8ff' });
+  const lbl180 = L('180 km³ OF WATER', [-40, LAKE + 22, -6], 9, { color: '#8fd8ff' });
   const lblFlood = L('FLOOD!', [-4, H + 9, 6], 4.5, { color: '#ff5a3c' });
   const lbl6 = L('6 FLOODGATES', [12, H + 12, 0], 7, { color: '#ffd23f' });
   const lblOver = L('OVERTOPPED!', [10, H + 11, -6], 5, { color: '#ff5a3c' });
@@ -373,7 +373,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   chunks.frustumCulled = false; sec.add(chunks);
   const blN = 36, bould = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.4, 0), new THREE.MeshStandardMaterial({ color: 0x9a8a7a, flatShading: true }), blN);
   bould.frustumCulled = false; sec.add(bould);
-  const blD = []; const rB = rng(8); for (let n = 0; n < blN; n++) blD.push({ tk: n % 2, z: DZ - 4 - rB() * (SW - 8), bx: PC - 14 + rB() * 30, td: rB() * 0.9, vx: 12 + rB() * 20, vy: 38 + rB() * 16, s: 0.7 + rB() * 0.8, sp: rB() * 6 });
+  const blD = []; const rB = rng(8); for (let n = 0; n < blN; n++) blD.push({ tk: n % 2, z: DZ - 4 - rB() * (SW - 8), bx: PC - 14 + rB() * 30, td: rB() * 0.4, vx: 10 + rB() * 18, vy: 58 + rB() * 16, s: 0.7 + rB() * 0.8, sp: rB() * 6 });
   const DKZ = DZ - SW - 7;
   const dumpers = [0, 1].map(n => { const tr = truck(sec, n ? 0xe86a5c : 0xf2b632, 0x9a8a7a); tr.scale.setScalar(1.5); return tr; });
   // ghost outline of the reshaped pool (S10)
@@ -418,11 +418,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // section labels + bars
   const bar90 = kit.rod(sec, [-9, STW, DZ + 1], [-9, SLAKE, DZ + 1], 0.6, 0, { material: yMat }); bar90.visible = false;
   const tick90 = [STW, SLAKE].map(y => kit.rod(sec, [-12, y, DZ + 1], [-6, y, DZ + 1], 0.5, 0, { material: yMat })); tick90.forEach(m => (m.visible = false));
-  const lbl90 = L('90 m DROP', [-30, 31, DZ + 1], 6, { color: '#ffd23f' });
+  const lbl90 = L('90 m DROP', [26, 50, DZ + 1], 6, { color: '#ffd23f' });
   const bar80 = kit.rod(sec, [PC + 30, 0, DZ + 1], [PC + 30, -40, DZ + 1], 0.6, 0, { material: yMat }); bar80.visible = false;
-  const lbl80 = L('80 m', [PC + 44, -20, DZ + 1], 7, { color: '#ffd23f' });
+  const lbl80 = L('80 m', [PC + 18, -30, DZ + 1], 7, { color: '#ffd23f' });
   const lblToe = L('FOUNDATION', [TOE - 2, -20, DZ + 1], 3.6, { color: '#ff5a3c' });
-  const lblLoose = L('WASHED OUT', [PC + 14, 26, DZ + 1], 6, { color: '#ff5a3c' });
+  const lblLoose = L('WASHED OUT', [PC + 14, 30, DZ + 1], 6, { color: '#ff5a3c' });
   const lblNew = L('NEW SHAPE', [92, 18, DZ + 1], 9, { color: '#ffd23f' });
   const lblCof = L('COFFERDAM', [COF - 6, 32, DZ + 1], 8, { color: '#ffd23f' });
   const lbl300 = L('300,000 m³', [92, 20, DZ + 1], 7.5, { color: '#ffd23f' });
@@ -564,7 +564,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     eGate.visible = gantry.visible; eGate.position.set(off(gz, 1) - 2.6, H + gateY, gz); eGate.rotation.y = theta(gz, 1);
     hookRope.forEach((r, n) => { r.position.set(-3.5 + 0.3, GH + 0.5, n ? 1.8 : -1.8); r.quaternion.identity(); r.scale.set(1, Math.max(0.1, GH + 0.5 - gateY - 2.9), 1); r.rotation.x = Math.PI; });
     trolley.position.x = -3.5 + 0.12 * Math.sin(t * 6) * (inS(t, 16) ? 1 : 0); trolley.visible = t < T0(19); hookRope.forEach(r => (r.visible = t < T0(19)));
-    lblGate.position.set(off(gz, 1) - 6, H + 16, gz + 4); showPop(lblGate, t, T0(17) + 2.0, T0(18));
+    lblGate.position.set(off(gz, 1) - 8, H + 5, gz + 9); showPop(lblGate, t, T0(17) + 2.0, T0(18));
 
     // ---------------- section ----------------
     const st = sState(t), secOn = (t >= T0(5) && t < T0(8)) || (t >= T0(9) && t < T0(15));
@@ -593,13 +593,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         _o.position.set(x, Math.max(b + 0.6, y), z); _o.rotation.set(n, t * 3 + n, 0); _o.scale.setScalar(chOn ? 0.6 + (n % 3) * 0.35 : 1e-3); _o.updateMatrix(); chunks.setMatrixAt(n, _o.matrix); }
       chunks.instanceMatrix.needsUpdate = true;
       // loose boulders (S9): dumped in, then flung out
-      const s9 = inS(t, 9), tDump = T0(9) + 0.3, tFling = at(/flings/i, T0(9), T0(9) + 2.2) - 0.1;
+      const s9 = inS(t, 9), tDump = T0(9) + 0.2, tFling = T0(9) + 1.55;
       dumpers.forEach((d, n) => { d.visible = s9; const x = 30 + n * 16 + 3 * (1 - prog(t, T0(9), 0.5)); d.position.set(x, Hb(x, DKZ) + 0.1, DKZ - n * 2); d.rotation.set(0, Math.PI / 2, 0); });
       blD.forEach((b, n) => {
         let x, y, vis = s9 && t > tDump + b.td;
         const yb = bed(b.bx, st.s, st.c, st.k);
         if (t < tFling) { const a = clamp((t - tDump - b.td) / 0.9), sx = 30 + b.tk * 16; x = lerp(sx, b.bx, a); y = lerp(Hb(sx, DKZ) + 3, yb + 1.4, a) + Math.sin(a * Math.PI) * 6; _o.position.z = lerp(DKZ + 3, b.z, a); }
-        else { const a = t - tFling; x = b.bx + b.vx * a; y = yb + 1.4 + b.vy * a - 22 * a * a; if (y < -20 && a > 1) vis = false; }
+        else { const a = t - tFling; x = b.bx + b.vx * a; y = yb + 1.4 + b.vy * a - 30 * a * a; if (y < -20 && a > 1) vis = false; }
         _o.position.set(x, y, t < tFling ? lerp(DKZ + 3, b.z, clamp((t - tDump - b.td) / 0.9)) : b.z); _o.rotation.set(b.sp + t * 3, b.sp, 0); _o.scale.setScalar(vis ? b.s : 1e-3); _o.updateMatrix(); bould.setMatrixAt(n, _o.matrix);
       });
       bould.instanceMatrix.needsUpdate = true;
@@ -715,7 +715,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [x + 3 + d * Math.cos(ang), H + 20 - 6 * u, z + d * Math.sin(ang)], look: [x, H + 9, z] };
   });
   // S17 the emergency gate goes down (upstream side)
-  { const gx = off(GZS, 1); dir.add({ t0: T0(17), from: { pos: [gx - 50, H + 18, GZS + 40], look: [gx - 2, H + 2, GZS] }, to: { pos: [gx - 24, H + 6, GZS - 6], look: [gx - 2, H - 1, GZS] }, push: 0.1, drift: 0.3 }); }
+  { const gx = off(GZS, 1); dir.add({ t0: T0(17), from: { pos: [gx - 50, H + 18, GZS + 40], look: [gx - 2, H + 2, GZS] }, to: { pos: [gx - 34, H + 12, GZS - 4], look: [gx - 3, H - 2, GZS] }, push: 0.1, drift: 0.3 }); }
   // S18 golden reveal
   dir.add({ t0: T0(18), from: { pos: [250, 140, -170], look: [10, 50, 0] }, to: { pos: [104, 92, -40], look: [4, 56, 0] }, ease: ease.inOut, push: 0.05, drift: 0.35 });
   // S19 Gus on the crane, camera glides in (Gus low in frame, below the caption band)

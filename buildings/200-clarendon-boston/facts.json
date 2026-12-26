@@ -1,0 +1,83 @@
+{
+ "building": "200 Clarendon Street (formerly the John Hancock Tower)",
+ "city": "Boston",
+ "architect": "Henry N. Cobb, I. M. Pei & Partners (now Pei Cobb Freed); damper by LeMessurier",
+ "year": 1976,
+ "facts": [
+  {
+   "claim": "Street address 200 Clarendon Street, Copley Square, Boston (the tower's current name)",
+   "value": 200,
+   "source": "https://wikiwand.com/en/200_Clarendon_Street"
+  },
+  {
+   "claim": "60-storey tower, about 790 ft (240 m; skyscraper.org lists 788 ft / 240.2 m) tall",
+   "value": 60,
+   "source": "https://wikiwand.com/en/200_Clarendon_Street ; https://old.skyscraper.org/EXHIBITIONS/BIG_BUILDINGS/CONTENT/jumbos/j_17.htm"
+  },
+  {
+   "claim": "Stands right beside H. H. Richardson's stone Trinity Church on Copley Square, with the Boston Public Library across the square; Cobb aimed to re-establish Trinity Church as the centre of the square and the mirror facade reflects it",
+   "source": "https://sah-archipedia.org/node/13336 ; https://www.archpaper.com/2019/01/henry-n-cobb-words-works-1948-2018-john-hancock-tower/"
+  },
+  {
+   "claim": "Public objections focused on the shadow the tower would cast on the church; the design was adjusted in response",
+   "source": "https://sah-archipedia.org/node/13336"
+  },
+  {
+   "claim": "Thin parallelogram (attenuated rhomboid) plan set diagonally on the site, which Cobb argued makes it look less massive from the square",
+   "source": "https://sah-archipedia.org/node/13336 ; https://www.pcf-p.com/projects/john-hancock-tower/"
+  },
+  {
+   "claim": "Clad in 10,344 double-pane reflective (mirror) glass windows; panes started cracking and falling soon after installation (January 1973 windstorm made it obvious)",
+   "value": 10344,
+   "source": "https://content.time.com/time/magazine/article/0,9171,910824,00.html ; https://www.boston.com/news/untagged/2015/07/15/when-they-built-the-hancock-towerand-it-started-falling-apart/"
+  },
+  {
+   "claim": "Spoken as 'over ten thousand panes' (10,344 rounded down)",
+   "value": 10000,
+   "derived": true,
+   "source": "derived from the 10,344 pane count"
+  },
+  {
+   "claim": "Each pane weighed about 500 lb (about 227 kg)",
+   "value": 227,
+   "source": "https://gizmodo.com/how-to-build-a-glass-tower-that-doesnt-fall-down-5720994 ; https://wikiwand.com/en/200_Clarendon_Street"
+  },
+  {
+   "claim": "Spoken as 'about 230 kilos' (500 lb x 0.4536 = 227 kg, rounded)",
+   "value": 230,
+   "derived": true,
+   "source": "derived from the 500 lb pane weight"
+  },
+  {
+   "claim": "Missing panes were replaced with plywood sheets, earning the nickname 'Plywood Palace'",
+   "source": "https://bankerandtradesman.com/this-month-in-history-the-end-of-the-plywood-palace/ ; https://www.celebrateboston.com/strange/plywood-palace.htm"
+  },
+  {
+   "claim": "Cause: the rigid lead (solder) bond between the reflective-coated glass layers of the double pane and the spacer frame could not absorb movement and fatigued, cracking the glass; it was not the building's wind sway",
+   "source": "https://m.penceland.com/hancock-windows.pdf ; https://gizmodo.com/how-to-build-a-glass-tower-that-doesnt-fall-down-5720994"
+  },
+  {
+   "claim": "All 10,344 double-pane windows were replaced with single sheets of thick tempered glass (about $7 million)",
+   "source": "https://gizmodo.com/how-to-build-a-glass-tower-that-doesnt-fall-down-5720994 ; https://www.sgh.com/project/john-hancock-tower/"
+  },
+  {
+   "claim": "Upper-floor occupants suffered motion sickness when the slender tower swayed in the wind",
+   "source": "https://wikiwand.com/en/200_Clarendon_Street ; https://cbsnews.com/boston/news/5-things-you-didnt-know-about-the-john-hancock-tower"
+  },
+  {
+   "claim": "Tuned mass damper on the 58th floor: two weights of about 300 short tons each, steel boxes filled with lead (17 ft square, 3 ft high), at opposite ends of the floor; they slide on a lubricated surface restrained by springs and shock absorbers and tug the building back",
+   "value": 300,
+   "source": "https://www.lemessurier.com/project/200-clarendon-street-tuned-mass-damper/ ; https://wikiwand.com/en/200_Clarendon_Street ; https://www.bostonglobe.com/2026/09/29/multimedia/hancock-tower-50-anniversary-wind/"
+  },
+  {
+   "claim": "Spoken as 'about 270 tonnes each' (300 short tons x 0.907 = 272 metric tonnes, rounded)",
+   "value": 270,
+   "derived": true,
+   "source": "derived from the 300 short ton damper weight"
+  },
+  {
+   "claim": "Engineer Bruno Thurlimann's analysis found that under certain rare winds the tower could fall over onto its narrow edge (toppling along its long axis, like a book falling on its spine); about 1,500 tons of diagonal steel bracing were added to the core (about $5 million)",
+   "source": "https://m.penceland.com/hancock-windows.pdf ; https://wikiwand.com/en/200_Clarendon_Street ; https://sah-archipedia.org/node/13336"
+  }
+ ]
+}
