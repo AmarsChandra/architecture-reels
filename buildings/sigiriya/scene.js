@@ -208,7 +208,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblGrav = kit.label(scene, 'GRAVITY + PRESSURE', [0, 0, 0], 3);
   const title = kit.label(scene, 'SIGIRIYA', [0, TOP + 78, 0], 34);
   const sub = kit.label(scene, 'Sri Lanka · 5th century AD', [0, TOP - 6, 40], 14);
-  const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1.2);
+  const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1.0);
   [lbl180, lblGroove, lblWall, lblMix, lblLion, lblHa, bubWater, lbl27, bubHey, lblGrav, title, sub, bubNext].forEach(o => (o.visible = false));
 
   // ---------------- timeline ----------------
@@ -332,7 +332,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S17 gardens unfold (from the rock outward); reservoir fills
     const gOn = t >= T0(17);
     garden.visible = gOn;
-    gItems.forEach(it => { const ta = T0(17) + 0.05 + clamp((it.z - 95) / 300) * 2.4; it.o.visible = t >= ta; if (it.o.visible) pop(it.o, t, ta, 0.5); });
+    gItems.forEach(it => { const ta = T0(17) - 0.1 + clamp((it.z - 95) / 300) * 2.4; it.o.visible = t >= ta; if (it.o.visible) pop(it.o, t, ta, 0.5); });
     resG.visible = gOn; resItems.forEach((m, n) => { const k = prog(t, T0(17) + 0.5 + n * 0.4, 1.2, ease.out); m.scale.set(Math.max(0.01, k), 1, Math.max(0.01, k)); });
     huts.forEach(h => (h.visible = early));
     const jetsOn = prog(t, T0(17) + 3.5, 1.5);
@@ -366,22 +366,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(1), from: { pos: A(LB.clone().addScaledVector(ladT, 20).addScaledVector(ladN, 26).add(V(0, 3, 0))), look: A(LB.clone().add(V(0, 8, 0))) }, to: { pos: A(LB.clone().addScaledVector(ladT, 15).addScaledVector(ladN, 34).add(V(0, 16, 0))), look: A(LB.clone().addScaledVector(ladDir, 70)) }, push: 0, drift: 0.3 })   // S1 ladder grows
     .add({ t0: T0(2), from: { pos: A(LB.clone().addScaledVector(ladT, -12).addScaledVector(ladN, 12).add(V(0, 2.5, 0))), look: A(LB.clone().addScaledVector(ladDir, 6)) }, to: { pos: A(LB.clone().addScaledVector(ladDir, 46).addScaledVector(ladT, -12).addScaledVector(ladN, 7)), look: A(LB.clone().addScaledVector(ladDir, 56)) }, ease: ease.inOut, push: 0, drift: 0.2 })  // S2-S3 climb
     .add(fshot(T0(4), galCam))                                                                                                     // S4-S5 gallery build
-    .add({ t0: T0(6), from: { pos: A(g75.clone().addScaledVector(n75, 2.3).addScaledVector(pd75, -7).add(V(0, 2.6, 0))), look: A(g75.clone().addScaledVector(n75, 2.6).addScaledVector(pd75, 4).add(V(0, 0.8, 0))) }, to: { pos: A(g75.clone().addScaledVector(n75, 11).add(V(0, 5, 0))), look: A(g75.clone().addScaledVector(n75, 9).addScaledVector(pd75, -14).add(V(0, -50, 0))) }, ease: ease.linear, push: 0, drift: 0.35 })   // S6 look down
+    .add({ t0: T0(6), from: { pos: A(g75.clone().addScaledVector(n75, 2.3).addScaledVector(pd75, -7).add(V(0, 2.6, 0))), look: A(g75.clone().addScaledVector(n75, 2.6).addScaledVector(pd75, 4).add(V(0, 0.8, 0))) }, to: { pos: A(g75.clone().addScaledVector(n75, 10).add(V(0, -16, 0))), look: A(g75.clone().addScaledVector(n75, 8).addScaledVector(pd75, -14).add(V(0, -70, 0))) }, ease: ease.linear, push: 0, drift: 0.35 })   // S6 look down
     .add({ t0: T0(7), from: { pos: wallCam(0.42, 17, 9), look: A(gal(0.2, 4.0).add(V(0, -1.0, 0))) }, to: { pos: wallCam(0.86, 17, 10), look: A(gal(0.62, 4.0).add(V(0, -1.0, 0))) }, ease: ease.linear, push: 0, drift: 0.12 })   // S7-S8 wall
     .add({ t0: T0(9), from: { pos: A(sp(thL + 0.32, 72, 42)), look: A(sp(thL, 108, 0)) }, to: { pos: A(sp(thL + 0.24, 128, 34)), look: A(sp(thL, 166, 0)) }, ease: ease.linear, push: 0, drift: 0.1 })   // S9 steeper
     .add({ t0: T0(10), from: { pos: LP(36, 7, 46), look: LP(0, 12, 12) }, to: { pos: LP(-24, 17, 48), look: LP(0, 14, 12) }, ease: ease.linear, push: 0, drift: 0.2 })        // S10 lion builds
     .add({ t0: T0(11), from: { pos: LP(-16, 6, 38), look: LP(0, 5, 18) }, to: { pos: LP(-9, 4, 31), look: LP(0, 4, 18) }, ease: ease.linear, push: 0, drift: 0.2 })   // S11 paws remain
-    .add({ t0: T0(12), from: { pos: A(sp(0.2, TOP + 14, 30)), look: [0, TOP + 2, 0] }, to: { pos: [26, TOP + 26, 42], look: [-34, TOP + 2, -8] }, ease: ease.linear, push: 0, drift: 0.15 })   // S12-S13 summit
+    .add({ t0: T0(12), from: { pos: A(sp(0.2, TOP + 14, 30)), look: [10, TOP + 2, 4] }, to: { pos: [-20, TOP + 11, 46], look: [-62, TOP + 2, 4] }, ease: ease.linear, push: 0, drift: 0.15 })   // S12-S13 summit
     .add({ t0: T0(14), from: { pos: [TC.x - 18, TOP + 4.6, TZ1 + 10], look: [TC.x + 6, TOP + 3.6, TZ1 - 2] }, to: { pos: [TC.x + 12, TOP + 4.4, TZ1 + 9], look: [TC.x + 34, TOP + 3.8, TZ1 - 8] }, ease: ease.linear, push: 0, drift: 0.2 })   // S14 jars
     .add({ t0: T0(15), orbit: { center: [TC.x, TOP + 2, TC.z], radius: 30, radius2: 20, height: 12, height2: 7, a0: 1.0, a1: -0.9, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 })   // S15 tank
     .add({ t0: T0(16), from: { pos: [TC.x - 5, TOP + 8, TZ1 + 14], look: [TC.x + 8, TOP + 2.8, TZ1 - 4] }, to: { pos: [TC.x + 4, TOP + 4.6, TZ1 + 4.5], look: [TC.x + 9, TOP + 2.8, TZ1 - 4] }, ease: ease.linear, push: 0, drift: 0.6 })   // S16 Gus
     .add({ t0: T0(17), from: { pos: [-22, 13, 96], look: [0, 1, 165] }, to: { pos: [-30, 17, 236], look: [0, 0, 330] }, ease: ease.linear, push: 0, drift: 0.12 })   // S17 gardens
     .add({ t0: T0(18), from: { pos: [17, 2.4, 150], look: [0, 6, 90] }, to: { pos: [6, 1.6, 116], look: [-6, 9, 70] }, ease: ease.linear, push: 0, drift: 0.15 })   // S18 fountains
-    .add({ t0: T0(19), from: { pos: [95, 24, 330], look: [0, 100, 0] }, to: { pos: [58, 52, 240], look: [0, 116, 0] }, ease: ease.inOut, push: 0, drift: 0.15 })   // S19 hero
-    .add({ t0: T0(20), from: { pos: LP(2.5, 12, 36), look: LP(-6.2, 7.8, 16) }, to: { pos: LP(-4.0, 8.6, 26.0), look: LP(-6.2, 7.3, 16) }, ease: ease.linear, push: 0, drift: 0.7 });   // S20 Gus final
+    .add({ t0: T0(19), from: { pos: [95, 24, 330], look: [0, 100, 0] }, to: { pos: [58, 52, 240], look: [0, 116, 0] }, ease: ease.linear, push: 0, drift: 0.15 })   // S19 hero
+    .add({ t0: T0(20), orbit: { center: LP(-6.2, 3.25, 18.5), radius: 14, radius2: 10.5, height: 5.6, height2: 4.6, a0: Math.atan2(Math.cos(thL), Math.sin(thL)) + 0.75, a1: Math.atan2(Math.cos(thL), Math.sin(thL)) - 0.2, lookY: 4.7 }, ease: ease.linear, push: 0, drift: 0 });   // S20 Gus final
   on(t => { for (const s of follow) if (t >= s.t0 - 1e-6) { const r = s.fn(Math.min(t, s.t0 + 30)); s.from = r; s.to = r; } });
   // screen-pinned annotations (kept above the caption band): [label, screen x, screen y, height as fraction of frame]
-  const pins = [[lblGroove, 0.5, 0.2, 0.07], [lblWall, 0.5, 0.2, 0.085], [lblMix, 0.5, 0.2, 0.075], [lblHa, 0.5, 0.17, 0.085], [lblGrav, 0.5, 0.18, 0.07], [title, 0.5, 0.11, 0.1], [sub, 0.5, 0.31, 0.05]];
+  const pins = [[lblGroove, 0.5, 0.2, 0.07], [lblWall, 0.5, 0.2, 0.085], [lblMix, 0.5, 0.2, 0.075], [lblHa, 0.5, 0.17, 0.085], [lblGrav, 0.5, 0.18, 0.07], [lbl27, 0.5, 0.17, 0.085], [title, 0.5, 0.11, 0.1], [sub, 0.5, 0.31, 0.05]];
   const cf = V(0, 0, 0), cr = V(0, 0, 0), cu = V(0, 0, 0);
   on(t => {
     dir.apply(t); camera.updateMatrixWorld();
@@ -392,6 +392,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       o.position.copy(camera.position).addScaledVector(cf, d).addScaledVector(cr, (sx - 0.5) * 2 * half).addScaledVector(cu, (0.5 - sy) * 2 * half);
       const wh = h * 2 * half, b = o.userData.baseScale; o.scale.set(wh * b.x / b.y * k, wh * k, 1);
     }
+    if (bubNext.visible) { gus.updateMatrixWorld(); bubNext.position.copy(gus.localToWorld(V(0.68, 1.15, 0))).addScaledVector(cr, 0.7).addScaledVector(cu, -0.35); }
   });
 
   dir.punch([at(/^180/), T0(2), T0(4), T0(7), at(/^three/i, T0(8)), T0(11), at(/^pitches/i, T0(13)), at(/^27/), T0(16) + 1.6, at(/^1/, T0(18) + 3), T0(19) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
@@ -408,7 +409,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const update = t => updaters.forEach(f => f(t));
   const rayc = new THREE.Raycaster();
   const sprites = []; scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) sprites.push(o); });
-  const solidMeshes = []; [platform, ...LIO.body, ...LIO.paws, LIO.stairs, ...halls.map(h => h.g)].forEach(o => o.traverse(x => x.isMesh && solidMeshes.push(x)));
+  const solidMeshes = []; [platform, ...LIO.body, ...LIO.paws, LIO.stairs, ...halls.map(h => h.g), ...sTrees.map(h => h.g)].forEach(o => o.traverse(x => x.isMesh && solidMeshes.push(x)));
   const screenBox = o => {
     const c = o.center, up = V(0, 1, 0).applyQuaternion(camera.quaternion), rt = V(1, 0, 0).applyQuaternion(camera.quaternion), p = o.getWorldPosition(V(0, 0, 0));
     const ws = new THREE.Vector3().setFromMatrixScale(o.matrixWorld);

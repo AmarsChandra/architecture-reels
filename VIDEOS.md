@@ -1,6 +1,6 @@
 # All videos
 
-306 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+307 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -19,6 +19,7 @@
 | [Alhambra](videos/alhambra.mp4) | Granada | 1238 | 80 s | [source](buildings/alhambra/) |
 | [Angkor Wat](videos/angkor-wat.mp4) | Siem Reap | c. 1113-1150 | 79 s | [source](buildings/angkor-wat/) |
 | [Anji Bridge (Zhaozhou Bridge)](videos/anji-bridge.mp4) | Zhao County, Hebei | 605 | 79 s | [source](buildings/anji-bridge/) |
+| [Aqueduct of Segovia](videos/segovia-aqueduct.mp4) | Segovia | late 1st or early 2nd century AD | 80 s | [source](buildings/segovia-aqueduct/) |
 | [Arecibo Telescope](videos/arecibo-telescope.mp4) | Arecibo, Puerto Rico | 1963 | 80 s | [source](buildings/arecibo-telescope/) |
 | [Ark Encounter](videos/ark-encounter.mp4) | Williamstown, Kentucky, USA | 2016 | 73 s | [source](buildings/ark-encounter/) |
 | [Atlantic Ocean Road (Atlanterhavsvegen)](videos/atlantic-ocean-road.mp4) | Averøy / Hustadvika, Møre og Romsdal, Norway | 1989 | 78 s | [source](buildings/atlantic-ocean-road/) |

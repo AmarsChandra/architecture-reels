@@ -1,0 +1,131 @@
+{
+ "duration": 80.007,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.556,
+   "text": "Your job: build giant walls above Cusco, in quake country, with no mortar and no iron tools."
+  },
+  {
+   "i": 1,
+   "t0": 5.676,
+   "t1": 9.558,
+   "text": "So you start simple: square blocks, stacked in one straight wall, like bricks."
+  },
+  {
+   "i": 2,
+   "t0": 9.678,
+   "t1": 10.555,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.675,
+   "t1": 14.642,
+   "text": "When the ground shakes, square blocks slide along their flat seams and peel apart."
+  },
+  {
+   "i": 4,
+   "t0": 14.762,
+   "t1": 19.479,
+   "text": "So every stone gets its own many-sided shape, locking into its neighbours like a jigsaw."
+  },
+  {
+   "i": 5,
+   "t0": 19.599,
+   "t1": 23.079,
+   "text": "Trouble is, a jigsaw only works if every piece fits perfectly."
+  },
+  {
+   "i": 6,
+   "t0": 23.199,
+   "t1": 27.656,
+   "text": "So your crews pound each block with harder hammerstones, test-fit it, and pound again."
+  },
+  {
+   "i": 7,
+   "t0": 27.776,
+   "t1": 31.268,
+   "text": "Do that enough times, and the seams get so tight a blade won't slip in."
+  },
+  {
+   "i": 8,
+   "t0": 31.388,
+   "t1": 33.841,
+   "text": "But you want it to look unbeatable, so you go big."
+  },
+  {
+   "i": 9,
+   "t0": 33.961,
+   "t1": 38.464,
+   "text": "The biggest block is estimated at over a hundred tonnes, heavier than sixty cars."
+  },
+  {
+   "i": 10,
+   "t0": 38.584,
+   "t1": 39.361,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 11,
+   "t0": 39.481,
+   "t1": 43.738,
+   "text": "Instead of one straight line, you fold it into a zig-zag, and stack three up the hill."
+  },
+  {
+   "i": 12,
+   "t0": 43.858,
+   "t1": 48.226,
+   "text": "The longest runs about four hundred meters, and each stands about six meters tall."
+  },
+  {
+   "i": 13,
+   "t0": 48.346,
+   "t1": 49.292,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 14,
+   "t0": 49.412,
+   "t1": 54.938,
+   "text": "Every wall leans back into the hill, so in a quake the locked blocks shuffle, then settle back into place."
+  },
+  {
+   "i": 15,
+   "t0": 55.058,
+   "t1": 61.203,
+   "text": "In nineteen fifty, a quake damaged half of Cusco, but the Inca walls under its worst-hit church held firm."
+  },
+  {
+   "i": 16,
+   "t0": 61.323,
+   "t1": 65.621,
+   "text": "Later builders carted the small stones off to the city, but the giants were too heavy."
+  },
+  {
+   "i": 17,
+   "t0": 65.741,
+   "t1": 69.756,
+   "text": "Gus the pigeon tries to hide a crumb in a crack, but there isn't one, so he eats it."
+  },
+  {
+   "i": 18,
+   "t0": 69.876,
+   "t1": 73.768,
+   "text": "For the grand finale, five centuries later, those zig-zag walls still stand."
+  },
+  {
+   "i": 19,
+   "t0": 73.888,
+   "t1": 77.309,
+   "text": "And that, my friend, is how you design Sacsayhuaman in Cusco."
+  },
+  {
+   "i": 20,
+   "t0": 77.429,
+   "t1": 79.187,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

@@ -126,6 +126,16 @@ export function buildTemple(kit, scene) {
   for (let x = -10; x <= 10; x += 4) for (const z of [-38.6, -57.4]) HB([1.4, 1.0, 1.4], [x, 17.6, z], Ml);
   parts.porchR = [];
   for (const sx of [-1, 1]) { const ps = [HB([3, 6, 5], [sx * 13.5, 8, -48], Ml), HB([3.8, 0.8, 5.8], [sx * 13.5, 14, -48]), HB([0.3, 4, 2.6], [sx * 15.05, 8, -48], Md)]; if (sx > 0) parts.porchR = ps; }
+  // carved relief: pilasters and niches on the hall walls (right-wall set kept separate so it hides with the cutaway)
+  const relF = [], relR = [];
+  for (let x = -11; x <= 11.01; x += 2.2) if (Math.abs(x) > 2.6) { relF.push({ p: [x, 12, -37.85], s: [0.55, 7.4, 0.5] }); relF.push({ p: [x + 1.1, 11.5, -37.95], s: [1.0, 1.6, 0.3] }); }
+  relF.push({ p: [0, 13.6, -37.8], s: [24, 0.5, 0.7] }, { p: [0, 8.6, -37.8], s: [24, 0.6, 0.7] });
+  for (let z = -39.5; z >= -56.6; z -= 2.2) { relF.push({ p: [-12.15, 12, z], s: [0.5, 7.4, 0.55] }); relR.push({ p: [12.15, 12, z], s: [0.5, 7.4, 0.55] }); relR.push({ p: [12.15, 11.5, z - 1.1], s: [0.3, 1.6, 1.0] }); relF.push({ p: [-12.15, 11.5, z - 1.1], s: [0.3, 1.6, 1.0] }); }
+  for (const sx of [-1, 1]) for (let z = -60; z >= -74; z -= 2.2) relF.push({ p: [sx * 9.15, 12, z], s: [0.5, 7.4, 0.55] });
+  for (let x = -8; x <= 8; x += 2.2) if (Math.abs(x) > 1.8) relF.push({ p: [x, 12, -58.85], s: [0.55, 7.4, 0.5] });
+  for (const sx of [-1, 1]) for (let z = -18.6; z >= -27.4; z -= 2.2) relF.push({ p: [sx * 5.15, 3.5, z], s: [0.5, 6.4, 0.55] });
+  for (let x = -4; x <= 4; x += 2) relF.push({ p: [x, 3.5, -17.85], s: [0.55, 6.4, 0.5] });
+  instBoxes(hall, Ml, relF); parts.reliefR = instBoxes(hall, Ml, relR);
   parts.pillars = [];
   for (const x of [-7.5, -2.5, 2.5, 7.5]) for (const z of [-41.5, -46, -50.5, -55]) { const p = HB([1.3, 7, 1.3], [x, 8, z], Ml); HB([1.9, 0.8, 1.9], [x, 15.2, z], Ml); parts.pillars.push(p); }
   // ---- shrine tower (vimana) on the plinth: base y 8..16, four tiers, octagonal neck, dome, finial ----

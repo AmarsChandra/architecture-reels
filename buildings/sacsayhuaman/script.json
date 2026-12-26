@@ -3,8 +3,7 @@
  "title": "How Sacsayhuaman was designed",
  "sentences": [
   {
-   "text": "Your job: build giant walls above Cusco, in earthquake country, with no mortar and no iron tools.",
-   "say": "Your job: build giant walls above Koos-ko, in earthquake country, with no mortar and no iron tools.",
+   "text": "Your job: build giant walls above Cusco, in quake country, with no mortar and no iron tools.",
    "visual": "fast low fly over Cusco rooftops up the hill to the bare ridge, ground trembles"
   },
   {
@@ -16,11 +15,11 @@
    "visual": "punch in, ground starts shaking"
   },
   {
-   "text": "When the ground shakes, square blocks slide along their flat seams, and the wall peels apart.",
+   "text": "When the ground shakes, square blocks slide along their flat seams and peel apart.",
    "visual": "quake: rows slide, blocks tumble off"
   },
   {
-   "text": "So you give every stone its own odd shape, with many sides that lock together like a jigsaw.",
+   "text": "So every stone gets its own many-sided shape, locking into its neighbours like a jigsaw.",
    "visual": "polygonal blocks assemble into a jigsaw wall"
   },
   {
@@ -28,7 +27,7 @@
    "visual": "one block hovers, gap glows red"
   },
   {
-   "text": "So your crews pound each block with harder hammerstones, test it, lift it off, and pound again.",
+   "text": "So your crews pound each block with harder hammerstones, test-fit it, and pound again.",
    "visual": "workers with hammerstones, block lifts and drops, dust puffs"
   },
   {
@@ -40,7 +39,7 @@
    "visual": "camera swings up, giant blocks rise"
   },
   {
-   "text": "The largest block is estimated at more than a hundred tonnes, heavier than sixty cars.",
+   "text": "The biggest block is estimated at over a hundred tonnes, heavier than sixty cars.",
    "visual": "giant block, cars stack beside it, labels"
   },
   {
@@ -48,7 +47,7 @@
    "visual": "fast orbit over the hill"
   },
   {
-   "text": "Instead of one straight line, you fold the wall into a zig-zag, and stack three of them up the hill.",
+   "text": "Instead of one straight line, you fold it into a zig-zag, and stack three up the hill.",
    "visual": "zig-zag walls rise one after another"
   },
   {
@@ -60,16 +59,16 @@
    "visual": "low skim along wall"
   },
   {
-   "text": "Every wall leans slightly back into the hill, so in a quake, the locked blocks shuffle and settle right back into place.",
+   "text": "Every wall leans back into the hill, so in a quake the locked blocks shuffle, then settle back into place.",
    "visual": "x-ray side lean, quake, blocks wiggle and resettle"
   },
   {
-   "text": "In nineteen fifty, a quake damaged about half of Cusco, yet the Inca stonework under its worst-hit church held firm.",
-   "say": "In nineteen fifty, a quake damaged about half of Koos-ko, yet the Inca stonework under its worst-hit church held firm.",
+   "text": "In nineteen fifty, a quake damaged half of Cusco, but the Inca walls under its worst-hit church held firm.",
+   "say": "In nineteen fifty, a quake damaged half of Cusco, but the Inka walls under its worst-hit church held firm.",
    "visual": "colonial church on Inca base: tower cracks and falls, Inca base stays"
   },
   {
-   "text": "Later builders carted the smaller stones down to the city, but the giants were too heavy to move.",
+   "text": "Later builders carted the small stones off to the city, but the giants were too heavy.",
    "visual": "carts haul small stones away downhill, giants stay"
   },
   {
@@ -77,12 +76,12 @@
    "visual": "Gus pecks at seam, crumb won't go in, he eats it"
   },
   {
-   "text": "For the grand finale, five centuries later, those zig-zag walls still stand above the city.",
+   "text": "For the grand finale, five centuries later, those zig-zag walls still stand.",
    "visual": "people walk on the esplanade, sun lowers"
   },
   {
    "text": "And that, my friend, is how you design Sacsayhuaman in Cusco.",
-   "say": "And that, my friend, is how you design Sak-sai-wa-mahn in Koos-ko.",
+   "say": "And that, my friend, is how you design Sak-sai-wa-mahn in Cusco.",
    "visual": "golden-hour hero shot, title label"
   },
   {
