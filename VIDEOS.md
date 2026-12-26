@@ -1,6 +1,6 @@
 # All videos
 
-299 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+300 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -237,6 +237,7 @@
 | [Saint Peter's Basilica](videos/saint-peters-basilica.mp4) | Vatican City, Rome | 1626 | 78 s | [source](buildings/saint-peters-basilica/) |
 | [Sainte-Chapelle](videos/sainte-chapelle.mp4) | Paris | 1248 | 79 s | [source](buildings/sainte-chapelle/) |
 | [Salginatobel Bridge](videos/salginatobel-bridge.mp4) | Schiers | 1930 | 80 s | [source](buildings/salginatobel-bridge/) |
+| [Santa Justa Lift](videos/santa-justa-lift.mp4) | Lisbon | 1902 | 72 s | [source](buildings/santa-justa-lift/) |
 | [Sanzhi UFO houses](videos/sanzhi-ufo-houses.mp4) | Sanzhi, New Taipei, Taiwan | 1978 | 82 s | [source](buildings/sanzhi-ufo-houses/) |
 | [Seagram Building](videos/seagram-building.mp4) | New York | 1958 | 80 s | [source](buildings/seagram-building/) |
 | [Seattle Central Library](videos/seattle-central-library.mp4) | Seattle | 2004 | 79 s | [source](buildings/seattle-central-library/) |
