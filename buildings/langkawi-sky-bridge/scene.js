@@ -410,8 +410,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 look down through the glass
   dir.follow(T0(17), (t, u) => {
     const uu = lerp(0.43, 0.555, u), p = deckP(uu);
-    const pos = p.clone().addScaledVector(deckN(uu), 2.4).add(V(0, 6.8, 0));
-    const look = deckP(uu + 0.05).addScaledVector(deckN(uu), -0.5).add(V(0, -6, 0));
+    const k = ease.cruise(u);
+    const pos = p.clone().addScaledVector(deckN(uu), lerp(3.4, 1.2, k)).add(V(0, lerp(9.5, 4.6, k), 0));
+    const look = deckP(uu + lerp(0.06, 0.035, k)).addScaledVector(deckN(uu), lerp(-1.5, 0.6, k)).add(V(0, -6, 0));
     return { pos: pos.toArray(), look: look.toArray() };
   });
   // S18 golden-hour hero
