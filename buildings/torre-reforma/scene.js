@@ -281,7 +281,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.set(gs.x + lerp(-26, 0, k), gs.y + lerp(16, 0, k), gs.z + lerp(18, 0, k)); gus.rotation.y = -0.4 + (k > 0.98 ? 0.15 * Math.sin(t * 3) : 0); unfold(); gus.userData.flap(t, k < 0.98); if (k >= 0.98) fold();
       if (inS(t, 14, 15) && t > T0(14) + 3.0) { unfold(); gus.rotation.y = -1.1; gus.position.y = gs.y + Math.abs(Math.sin((t - T0(14)) * 10)) * 0.4; gus.userData.flap(t, true); }
     } else if (t >= T0(18)) {
-      gOn = true; gus.position.copy(gs); gus.rotation.y = -1.9 + 0.12 * Math.sin(t * 3); gus.userData.flap(t, false); fold();
+      gOn = true; gus.position.copy(gs); gus.rotation.y = -1.9 + 0.25 * Math.sin(t * 4); gus.userData.flap(t, false); fold();
     }
     gus.visible = gOn;
     vis(refund, t, T0(14) + 3.0, T0(15));
@@ -357,22 +357,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [lerp(-330, -180, k), lerp(4.5, 32, ease.in(u) * 0.5 + kk * 0.5), lerp(61, 90, kk)], look: L3([-230, 4, 56], [7, 132, 0], kk) };
   });
   mv(T0(1), [95, 8, 150], [-5, -32, 0], [-55, 22, 128], [-20, -26, 0]);                                  // S1 clay cutaway
-  mv(T0(2), [-12, 11, 82], [-44, 6, 28], [-28, 7, 54], [-44, 7, 28]);                                        // S2 mansion
-  mv(T0(3), [190, 40, 84], [7, 100, 0], [150, 70, 80], [7, 125, 0]);                                          // S3 glass box rises
-  mv(T0(4), [74, 15, 62], [4, 20, 0], [54, 9, 44], [2, 16, 4]);                                              // S4 columns + steel
-  mv(T0(5), [215, 58, 175], [7, 100, 10], [95, 54, 205], [7, 112, 12]);                                     // S5-S6 concrete tube, crack
+  mv(T0(2), [14, 15, 108], [-44, 6, 28], [-30, 6, 50], [-44, 7, 28]);                                        // S2 mansion
+  mv(T0(3), [205, 54, 125], [7, 100, 0], [95, 54, 150], [7, 125, 0]);                                          // S3 glass box rises
+  mv(T0(4), [84, 19, 68], [4, 22, 0], [48, 8, 40], [0, 15, 6]);                                              // S4 columns + steel
+  mv(T0(5), [235, 53, 155], [7, 100, 10], [55, 53, 215], [7, 112, 12]);                                     // S5-S6 concrete tube, crack
   mv(T0(7), [190, 330, 250], [7, 140, 0], [-150, 310, 250], [7, 150, 0]);                                    // S7 open book
   dir.follow(T0(8), (t, u) => { const g = Math.max(30, glassH(t)); return { pos: [lerp(80, -30, u), g * 0.7 + 62, lerp(185, 170, u)], look: [7, g * 0.85, 20] }; });  // S8
   dir.follow(T0(9), (t, u) => { const k = ease.cruise(u), y = lerp(20, 150, k); return { pos: wallCam(W0, lerp(-35, -5, k), lerp(95, 55, k), y), look: wallPt(W0, lerp(40, 36, k), y + 10) }; }); // S9-S10
   mv(T0(11), [250, 56, -70], [7, 115, 0], [215, 56, 110], [7, 125, 0]);                                       // S11 sway
-  mv(T0(12), [170, -15, 230], [10, -30, 0], [110, -40, 165], [10, -35, 0]);                                  // S12 foundations
-  mv(T0(13), [-112, 34, 86], [-44, 2, 18], [-90, 21, 62], [-44, 4, 14]);                                     // S13 house slides aside
-  dir.follow(T0(14), (t, u) => { const g = gusSpot(), d = lerp(14, 9, u); return { pos: [g.x + d * 0.6, g.y + 0.8 + d * 0.12, g.z + d * 0.8], look: [g.x, g.y + 1.0 - d * 0.466 * 0.42, g.z] }; }); // S14 Gus ride
+  mv(T0(12), [150, 12, 205], [10, -20, 0], [78, -50, 118], [10, -40, 0]);                                  // S12 foundations
+  mv(T0(13), [-128, 42, 98], [-44, 2, 18], [-78, 14, 54], [-44, 4, 14]);                                     // S13 house slides aside
+  dir.follow(T0(14), (t, u) => { const g = gusSpot(), d = lerp(14, 8.5, u), a = lerp(1.0, 0.15, ease.cruise(u)); return { pos: [g.x + d * Math.sin(a), g.y + 0.8 + d * 0.12, g.z + d * Math.cos(a)], look: [g.x, g.y + 1.0 - d * 0.466 * 0.42, g.z] }; }); // S14 Gus ride
   mv(T0(15), [-260, 75, 66], [20, 95, 10], [-160, 55, 64], [15, 105, 10]);                                    // S15 quake over the avenue
-  dir.follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: wallCam(W1, lerp(-6, 6, k), lerp(40, 30, k), lerp(28, 38, k)), look: wallPt(W1, 30, lerp(36, 40, k)) }; }); // S16 cracks
-  mv(T0(17), [-230, 30, 80], [7, 140, 0], [-110, 70, 88], [7, 125, 0], ease.cruise);                          // S17 reveal
+  dir.follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: wallCam(W1, lerp(-16, 14, k), lerp(42, 26, k), lerp(22, 42, k)), look: wallPt(W1, lerp(24, 34, k), lerp(34, 40, k)) }; }); // S16 cracks
+  mv(T0(17), [-270, 50, 80], [7, 140, 0], [-95, 52, 88], [7, 125, 0], ease.cruise);                          // S17 reveal
   dir.follow(T0(18), (t, u) => {                                                                              // S18 Gus finale: camera moves toward him
-    const g = gusSpot().add(V3(0, 1.0, 0)), d = lerp(8, 5.2, ease.cruise(u)), dv = V3(-0.55, 0.12, 0.83).normalize();
+    const g = gusSpot().add(V3(0, 1.0, 0)), d = lerp(9, 5.2, ease.cruise(u)), dv = V3(-0.55, 0.12, 0.83).normalize().applyAxisAngle(V3(0, 1, 0), lerp(0.55, -0.2, u));
     return { pos: [g.x + dv.x * d, g.y + dv.y * d, g.z + dv.z * d], look: [g.x, g.y + d * 0.466 * 0.64, g.z] };
   });
 
