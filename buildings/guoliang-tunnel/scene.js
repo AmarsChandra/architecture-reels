@@ -53,7 +53,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     });
     if (!tun) continue;
     const Lb = layerAt(yl + 2), fS = front(c, Lb), sc = rockCol(c, Lb).getHex();
-    cliffGeo.push(cbox(x0, x1, yl, trench ? TOP : yh, ZB, TZ0, 0x7a5444, TOPC));            // back wall
+    { const hb = hash(c, 77); cliffGeo.push(cbox(x0, x1, yl, trench ? TOP : yh, ZB, TZ0 - hb * 0.35, ROCK[(c * 5 + Math.floor(hb * 3)) % 7].clone().multiplyScalar(0.55 + 0.3 * hb).getHex(), TOPC)); }   // back wall
     const wk = winCols.get(Math.round(x0));
     if (trench) cliffGeo.push(cbox(x0, x1, yl, yl + 1.2, TZ1, fS, sc, 0x9c8f80));            // parapet
     else if (wk != null) {
@@ -71,6 +71,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tLen = (TX1 - TX0) / Math.cos(SLOPE);
   const slab = kit.box(scene, [tLen, 0.3, TZ1 - TZ0], 0x8f857a, [(TX0 + TX1) / 2, yL((TX0 + TX1) / 2) + 0.15, (TZ0 + TZ1) / 2], { center: true });
   slab.rotation.z = SLOPE;
+  // loose stones on the tunnel floor (cleared when the road opens)
+  const stoneGeo = []; { const r = rng(44); for (let n = 0; n < 700; n++) { const x = TX0 + r() * (TX1 - TX0), z = TZ0 + 0.2 + r() * 3.6, sz = 0.15 + r() * 0.35; stoneGeo.push(cbox(x, x + sz * 1.4, yL(x) + 0.2, yL(x) + 0.3 + sz, z, z + sz, ROCK[n % 7].clone().multiplyScalar(0.7 + 0.4 * r()).getHex())); } }
+  const stones = new THREE.Mesh(mergeGeometries(stoneGeo), vcMat()); stones.receiveShadow = true; scene.add(stones);
   // digging heading: solid rock filling the not-yet-dug part of the tunnel (front face at xHead)
   const headGeo = new THREE.BoxGeometry(1, TH + 0.6, TZ1 - TZ0 + 0.2); headGeo.translate(-0.5, 0, 0);
   const heading = new THREE.Mesh(headGeo, kit.mat(0x8a5a48)); heading.castShadow = heading.receiveShadow = true; scene.add(heading);
@@ -186,8 +189,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- digging crews ----------------
   const portalCrew = [0, 1, 2].map(n => worker(kit, scene, [TX1 + 0.5 + n * 1.2, hillY(TX1 + 0.5 + n * 1.2), -6.2 + n * 1.5], Math.PI, n));
   const headCrew = [0, 1, 2].map(n => worker(kit, scene, [0, 0, 0], Math.PI, n * 1.3));
-  const lamp = new THREE.PointLight(0xffb060, 0, 22, 1.5); scene.add(lamp);
-  const lampBox = kit.box(scene, [0.25, 0.35, 0.25], 0xffd27a, [0, 0, 0], { center: true, emissive: 0xffa040, emissiveIntensity: 1.5 });
+  const lamps = [64, 80, 96, 112].map((x, n) => { const l = new THREE.PointLight(0xffb060, 0, 18, 1.5); l.position.set(x, yL(x) + 3.4, n % 2 ? -6.5 : -3.5); scene.add(l);
+    const b = kit.box(scene, [0.25, 0.35, 0.25], 0xffd27a, [x, yL(x) + 3.4, n % 2 ? -6.6 : -3.4], { center: true, emissive: 0xffa040, emissiveIntensity: 1.5 }); return { l, b }; });
   const chips = []; for (let n = 0; n < 24; n++) chips.push(kit.box(scene, [0.18, 0.14, 0.16], 0xc9a080, [0, 0, 0], { center: true }));
   const dust = []; { const dm = kit.mat(0xd8c4a8, { transparent: true, opacity: 0.35, unique: true }); for (let n = 0; n < 40; n++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.12, 0), dm); m.castShadow = false; scene.add(m); dust.push(m); } }
 
@@ -210,12 +213,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- traffic ----------------
   const fleet = [
-    { g: truck(kit, scene, 0x4f8fd6), x0: 330, t0: T0(17), v: 26 },
-    { g: kit.car(scene, [0, 0, 0], 0xe86a5c), x0: 250, t0: T0(17), v: 26 },
-    { g: bus(kit, scene, 0xf2c14e), x0: 400, t0: T0(17), v: 26 },
-    { g: kit.car(scene, [0, 0, 0], 0xffffff), x0: 455, t0: T0(17), v: 26 },
-    { g: truck(kit, scene, 0xe86a5c), x0: 520, t0: T0(17), v: 26 },
-    { g: kit.car(scene, [0, 0, 0], 0x6cc3a0), x0: 590, t0: T0(17), v: 26 },
+    { g: truck(kit, scene, 0x4f8fd6), x0: 330, t0: T0(17), v: 30 },
+    { g: kit.car(scene, [0, 0, 0], 0xe86a5c), x0: 250, t0: T0(17), v: 30 },
+    { g: bus(kit, scene, 0xf2c14e), x0: 400, t0: T0(17), v: 30 },
+    { g: kit.car(scene, [0, 0, 0], 0xffffff), x0: 455, t0: T0(17), v: 30 },
+    { g: truck(kit, scene, 0xe86a5c), x0: 520, t0: T0(17), v: 30 },
+    { g: kit.car(scene, [0, 0, 0], 0x6cc3a0), x0: 590, t0: T0(17), v: 30 },
   ];
   const rideCar = fleet[1];
   const vehX = (f, t) => f.x0 - f.v * (t - f.t0);
@@ -260,7 +263,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     setGolden(prog(t, T0(19), 1.6));
 
     // hemisphere light: darker while digging inside before the windows
-    hemi.intensity = (si === 8 ? 0.9 : si === 9 ? lerp(0.9, 0.45, prog(t, T0(9), 1.2)) : 1.5) - 0.5 * prog(t, T0(19), 1.6);
+    hemi.intensity = (si === 8 ? 0.9 : si === 9 ? lerp(0.9, 0.65, prog(t, T0(9), 1.2)) : 1.5) - 0.5 * prog(t, T0(19), 1.6);
 
     // village folk stroll
     villagers.forEach((p, n) => { p.position.x = -320 + ((n * 37 + t * (1.2 + (n % 3) * 0.3)) % 140); p.position.y = TOP + Math.abs(Math.sin(t * 6 + n)) * 0.08; });
@@ -311,15 +314,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S7 portal crew, S8-S9 heading crew
     portalCrew.forEach(w => { w.visible = si === 7; w.userData.swing(t); });
     headCrew.forEach((w, n) => { w.visible = si === 8 || si === 9; const x = xHead + 1.4 + n * 1.3; w.position.set(x, yL(x) + 0.3, -6.2 + n * 1.1); w.userData.swing(t); });
-    lamp.intensity = si === 8 || si === 9 ? 18 : 0; lampBox.visible = lamp.intensity > 0;
-    lamp.position.set(64, yL(64) + 3.2, -3.6); lampBox.position.copy(lamp.position);
+    lamps.forEach(({ l, b }, n) => { l.intensity = si === 8 || si === 9 ? 16 * (0.85 + 0.15 * Math.sin(t * 13 + n * 2)) : 0; b.visible = l.intensity > 0; });
+    stones.visible = t < T0(17);
     chips.forEach((c, n) => {
       const per = 0.45, ph = ((t + n * 0.137) % per) / per, inside = si === 8 || si === 9, portal = si === 7;
       c.visible = inside || portal; if (!c.visible) return;
       const xb = portal ? TX1 - 0.2 : xHead + 0.2, zb = portal ? -5 + ((n % 5) - 2) * 0.6 : -5 + ((n % 5) - 2) * 0.6;
       c.position.set(xb + ph * (1.5 + (n % 3)), yL(xb) + 1.6 + (n % 4) * 0.5 + ph * 1.8 - 6 * ph * ph, zb + ((n % 3) - 1) * ph); c.rotation.set(ph * 9, ph * 7, n);
     });
-    dust.forEach((d, n) => { d.visible = si === 9 || si === 8; if (!d.visible) return; const x = xHead + 1 + ((n * 0.71 + t * 0.4) % 8); d.position.set(x, yL(x) + 0.8 + ((n * 0.37) % 3.6) + Math.sin(t * 0.8 + n) * 0.2, -6.4 + ((n * 0.53) % 2.8)); d.scale.setScalar(1 + (n % 4) * 0.6 + prog(t, T0(9), 2) * 1.5); });
+    dust.forEach((d, n) => { d.visible = si === 9 || si === 8; if (!d.visible) return; const x = xHead + 1 + ((n * 0.71 + t * 0.4) % 7); d.position.set(x, yL(x) + 0.8 + ((n * 0.37) % 3.6) + Math.sin(t * 0.8 + n) * 0.2, -6.4 + ((n * 0.53) % 2.8)); d.scale.setScalar(1 + (n % 4) * 0.6 + prog(t, T0(9), 2) * 1.5); });
     show(lblTools, t, T0(7) + 0.8, T0(8)); show(lblRate, t, wAt(/^1$/, T0(8), T0(8) + 1.6), T0(9));
 
     // S10-S11 windows burst open
@@ -383,17 +386,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(3), from: { pos: [-36, 106, 30], look: [-74, 95, 3] }, to: { pos: [150, 82, 165], look: [10, 52, 0] }, push: 0, drift: 0, ease: ease.inOut })
     .add({ t0: T0(5), from: { pos: [250, 46, 64], look: [160, 42, -5] }, to: { pos: [-170, 104, 92], look: [-230, 92, -5] }, ease: ease.linear, push: 0, drift: 0 })
     .add({ t0: T0(6), orbit: { center: [-232, TOP, -10], radius: 36, radius2: 22, height: 14, height2: 6, a0: 0.9, a1: -0.5, lookY: 1 }, push: 0, drift: 0 })
-    .add({ t0: T0(7), from: { pos: [223, 37, 12], look: [199, 32.6, -5] }, to: { pos: [208, 34, 3], look: [199, 32.6, -5] }, push: 0, drift: 0 })
-    .add({ t0: T0(8), from: { pos: P3(98, 2.7, -5), look: P3(56, 2.0, -5) }, to: { pos: P3(71, 2.6, -5), look: P3(56, 2.0, -5.3) }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: T0(7), orbit: { center: [199, 32.5, -5], radius: 19, radius2: 9, height: 8, height2: 2.6, a0: 1.35, a1: 0.25, lookY: 0.4 }, push: 0, drift: 0 })
+    .add({ t0: T0(8), from: { pos: P3(130, 2.7, -5), look: P3(100, 2.0, -5) }, to: { pos: P3(68, 2.6, -5), look: P3(56, 2.0, -5.3) }, ease: ease.linear, push: 0, drift: 0 })
     .add({ t0: T0(10), from: { pos: P3(wE.xc + 22, 5, 17), look: P3(wE.xc, 2.5, -1) }, to: { pos: P3(wE.xc - 200, 13, 46), look: P3(wE.xc - 250, 2.5, -1) }, ease: ease.linear, push: 0, drift: 0 })
-    .add({ t0: T0(12), from: { pos: P3(48, 2.7, -5), look: P3(-10, 1.6, -5.2) }, to: { pos: P3(17, 2.6, -5), look: P3(-6, 1.2, -5.2) }, ease: ease.linear, push: 0, drift: 0 })
-    .add({ t0: T0(14), from: { pos: P3(wC.xc + 22, -26, 28), look: P3(wC.xc, -12, 0) }, to: { pos: P3(wC.xc + 10, -6, 16), look: P3(wC.xc, -3, 0) }, push: 0, drift: 0 })
-    .add({ t0: T0(15), from: { pos: [LEDGE.x + 9, LEDGE.y + 3.2, 10.5], look: [LEDGE.x, LEDGE.y + 1.0, LEDGE.z] }, to: { pos: [LEDGE.x + 4.5, LEDGE.y + 2.0, 7.2], look: [LEDGE.x, LEDGE.y + 1.0, LEDGE.z] }, push: 0, drift: 0.25 })
+    .add({ t0: T0(12), from: { pos: P3(80, 2.7, -5), look: P3(50, 1.6, -5.2) }, to: { pos: P3(15, 2.6, -5), look: P3(0, 1.0, -5.3) }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: T0(14), orbit: { center: [wC.xc, wC.y - 10, 0], radius: 30, radius2: 16, height: -14, height2: -1, a0: 0.95, a1: 0.15, lookY: 4 }, push: 0, drift: 0 })
+    .add({ t0: T0(15), orbit: { center: [LEDGE.x, LEDGE.y + 1.0, LEDGE.z], radius: 9.5, radius2: 6.2, height: 2.8, height2: 1.0, a0: 0.95, a1: -0.15, lookY: 0 }, push: 0, drift: 0 })
     .add({ t0: T0(16), from: { pos: P3(-20, 6, 46), look: P3(-35, 2, 0) }, to: { pos: [60, 120, 340], look: [-60, 62, 0] }, push: 0, drift: 0 })
-    .follow(T0(17), (t, u) => { const x = Math.max(TX1 + 4, vx(fleet[0], t)); return { pos: [x + lerp(22, 14, u), roadY(x) + lerp(9, 4.5, u), lerp(16, 6, u)], look: [x - 10, roadY(x - 10) + 1.5, -5] }; })
+    .follow(T0(17), (t, u) => { const x = Math.max(TX1 + 4, vx(fleet[0], t)); const a = lerp(0.35, 2.3, u), R = lerp(16, 12, u), cx = x + Math.cos(a) * R; return { pos: [cx, Math.max(roadY(cx), roadY(x)) + lerp(7, 3.5, u), -5 + Math.sin(a) * R], look: [x - 4, roadY(x - 4) + 1.5, -5] }; })
     .follow(T0(18), (t, u) => { const x = vx(rideCar, t) + 11; return { pos: [x, yL(x) + 3.4, -5], look: [x - 22, yL(x - 22) + 1.6, -5] }; })
-    .follow(T0(19), (t, u) => { const x = vx(fleet[2], t); return { pos: [x + lerp(16, 4, u), yL(x) + 4.5, 19], look: [x - 6, yL(x - 6) + 2, -4] }; })
-    .add({ t0: T0(20), from: { pos: [300, 40, 330], look: [-60, 66, 0] }, to: { pos: [gusTop.x + 4.5, TOP + 2.6, 7], look: [gusTop.x, TOP - 0.6, gusTop.z] }, ease: ease.inOut, push: 0, drift: 0 });
+    .follow(T0(19), (t, u) => { const x = vx(fleet[2], t); return { pos: [x + lerp(18, -6, u), yL(x) + 4, 12], look: [x - 2, yL(x - 2) + 2, -4] }; })
+    .add({ t0: T0(20), from: { pos: [190, 46, 190], look: [-40, 66, 0] }, to: { pos: [gusTop.x + 4.5, TOP + 2.6, 7], look: [gusTop.x, TOP - 0.6, gusTop.z] }, push: 0, drift: 0 });
 
   dir.punch([T0(3), T0(5), t720, t8, t1972, t13, T0(10), t30, t1977, t12, T0(20) + 0.4].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

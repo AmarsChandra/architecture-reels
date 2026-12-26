@@ -146,7 +146,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const creek = new THREE.Mesh(new THREE.PlaneGeometry(1000, 2 * hw(3) + 4), creekMat); creek.rotation.x = -Math.PI / 2; creek.position.set(off(0) + 31 + 500, 3, 0); creek.receiveShadow = true; scene.add(creek);
   // foam on the creek
   const whiteMat = kit.mat(0xf4fbff, { roughness: 0.5 });
-  const foamN = 260, foam = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), whiteMat, foamN); scene.add(foam);
+  const foamN = 520, foam = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), whiteMat, foamN); scene.add(foam);
   const rF = rng(9), foamP = []; for (let i = 0; i < foamN; i++) foamP.push([rF() * 900, (rF() - 0.5) * 2 * (hw(3) - 4), 8 + rF() * 14, 3 + rF() * 6, 0.5 + rF() * 0.8]);
   const dO = new THREE.Object3D();
   on(t => { foamP.forEach(([x0, z, v, l, w], i) => { const x = 40 + ((x0 + v * t) % 900); dO.position.set(x, 3.08, z + Math.sin(t + x0) * 1.5); dO.rotation.set(0, 0, 0); dO.scale.set(l, 0.12, w); dO.updateMatrix(); foam.setMatrixAt(i, dO.matrix); }); foam.instanceMatrix.needsUpdate = true; });
@@ -166,7 +166,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         // inward spiral with speed growing as it spills; when not spilling, slow drift around
         const life = (o.ph + t * (0.05 + 0.35 * sk)) % 1;
         const r = sk > 0.05 ? lerp(o.r0 + 10, 12.5, life) : o.r0;
-        const a = o.a0 + t * (0.05 + 0.6 * sk) + (sk > 0.05 ? life * 2.4 : 0);
+        const a = o.a0 + t * (0.15 + 0.5 * sk) + (sk > 0.05 ? life * 2.4 : 0);
         x = FX + Math.cos(a) * r; z = FZ + Math.sin(a) * r; rot = -a + Math.PI / 2 * 0.6;
         s = funnelOn ? 1 : 0;
       } else {
@@ -510,17 +510,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const orbitF = (c, r0, r1, y0, y1, a0, a1, look) => (t, u) => { const k = cr(u), a = lerp(a0, a1, k), r = lerp(r0, r1, k); return { pos: [c.x + Math.sin(a) * r, lerp(y0, y1, k), c.z + Math.cos(a) * r], look: typeof look === 'function' ? look(t, k) : look }; };
   const lineF = (p0, p1, l0, l1, e = cr) => (t, u) => { const k = e(u); return { pos: V3(...p0).lerp(V3(...p1), k).toArray(), look: V3(...l0).lerp(V3(...l1), k).toArray() }; };
   // A  S0 hook: low and fast up Putah Creek toward the rising dam
-  dir.follow(0, lineF([330, 7, -19], [140, 30, -8], [150, 6, -12], [10, 52, 0], ease.linear));
+  dir.follow(0, (t, u) => { const k = u, kl = ease.inOut(clamp(u * 1.15)); return { pos: [lerp(370, 130, k), lerp(9.5, 30, ease.in(k)), lerp(-26, -10, ease.in(k))], look: [lerp(250, 10, kl), lerp(9, 55, kl), lerp(-36, 0, kl)] }; });
   // B  S1 thin arch, arrows into the rock (from above the lake)
   dir.follow(T0(1), orbitF(V3(10, 0, 0), 175, 135, 175, 150, -2.25, -1.35, [20, 70, 0]));
   // C  S2-S3 rain, lake climbing toward the crest
   dir.follow(T0(2), lineF([-80, 101, -78], [-26, 99, -22], [6, 86, 12], [6, 91, 22]));
   // D  S4-S5 side chute tries to fit the canyon
-  dir.follow(T0(4), lineF([250, 64, -40], [165, 84, -16], [110, 55, 82], [120, 52, 86]));
+  dir.follow(T0(4), lineF([250, 64, -40], [140, 88, 10], [110, 55, 82], [125, 50, 90]));
   // E  S6-S7 skim the lake toward the spot, funnel rises
-  dir.follow(T0(6), orbitF(F, 150, 36, 91, 104, -1.95, -0.95, (t, k) => [FX, lerp(84, 86, k), FZ]));
+  dir.follow(T0(6), orbitF(F, 110, 36, 91, 104, -1.95, -0.95, (t, k) => [FX, lerp(84, 86, k), FZ]));
   // F  S8 lip vs dam top
-  dir.follow(T0(8), lineF([-118, 97, 90], [-92, 94.5, 102], [-48, 90, 118], [-40, 90.5, 118]));
+  dir.follow(T0(8), orbitF(F, 36, 27, 97.5, 94, -2.25, -1.15, [-42, 90, 116]));
   // G  S9 water tops the lip
   dir.follow(T0(9), orbitF(F, 36, 28, 104, 99, 0.6, 1.85, [FX, 85, FZ]));
   // H  S10-S11 x-ray: shaft drops into the hill
@@ -538,9 +538,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // N  S18 lake sinks, funnel stands like a flower
   dir.follow(T0(18), orbitF(F, 62, 40, 108, 96, -2.7, -1.6, (t, k) => [FX, lerp(80, 76, k), FZ]));
   // O  S19 golden reveal
-  dir.follow(T0(19), lineF([-200, 128, -20], [-125, 104, 40], [-20, 72, 90], [-45, 80, 108]));
+  dir.follow(T0(19), orbitF(F, 72, 46, 114, 100, -2.05, -0.95, [FX + 12, 82, FZ - 12]));
   // P  S20 Gus on the dry rim
-  dir.follow(T0(20), orbitF(PERCH, 13, 9.5, PERCH.y + 5.5, PERCH.y + 3.6, 2.55, 3.55, [PERCH.x, PERCH.y + 4.2, PERCH.z]));
+  dir.follow(T0(20), orbitF(PERCH, 13, 9.5, PERCH.y + 5.5, PERCH.y + 3.6, 2.2, 4.2, [PERCH.x, PERCH.y + 4.2, PERCH.z]));
 
   const guard = overlayGuard(camera, guarded);
   let rainOn = false;
