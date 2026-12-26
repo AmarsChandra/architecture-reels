@@ -1,5 +1,5 @@
 {
- "duration": 85.317,
+ "duration": 80.406,
  "sentences": [
   {
    "i": 0,
@@ -16,121 +16,121 @@
   {
    "i": 2,
    "t0": 7.774,
-   "t1": 10.166,
-   "text": "So you start simple, with a flat roof on posts."
+   "t1": 10.138,
+   "text": "So you start simple: a flat roof on posts."
   },
   {
    "i": 3,
-   "t0": 10.286,
-   "t1": 11.163,
+   "t0": 10.258,
+   "t1": 11.136,
    "text": "Small problem."
   },
   {
    "i": 4,
-   "t0": 11.283,
-   "t1": 16.022,
-   "text": "That wide, a flat roof needs columns everywhere, and your airship is stuck in a steel forest."
+   "t0": 11.256,
+   "t1": 15.737,
+   "text": "That wide, a flat roof needs columns everywhere, trapping your airship in a steel forest."
   },
   {
    "i": 5,
-   "t0": 16.142,
-   "t1": 20.752,
-   "text": "Trouble is, a regular frame strong enough to skip those columns would be enormously heavy."
+   "t0": 15.857,
+   "t1": 19.525,
+   "text": "Trouble is, a frame strong enough to skip them would be enormously heavy."
   },
   {
    "i": 6,
-   "t0": 20.872,
-   "t1": 21.649,
+   "t0": 19.645,
+   "t1": 20.422,
    "text": "Here's the twist."
   },
   {
    "i": 7,
-   "t0": 21.769,
-   "t1": 26.499,
-   "text": "You bend the steel into arches, five giant ones, each spanning the full width of the hall."
+   "t0": 20.542,
+   "t1": 24.164,
+   "text": "You bend the steel into five giant arches, each spanning the full width."
   },
   {
    "i": 8,
-   "t0": 26.619,
-   "t1": 31.903,
-   "text": "Each arch carries its weight down the curve into concrete feet at both ends, so the middle stays empty."
+   "t0": 24.284,
+   "t1": 28.829,
+   "text": "Each arch carries its weight down the curve into concrete feet, so the middle stays empty."
   },
   {
    "i": 9,
-   "t0": 32.023,
-   "t1": 35.701,
-   "text": "Then you brace the arches together lengthwise and stretch a skin over the top."
+   "t0": 28.949,
+   "t1": 31.825,
+   "text": "Then you brace them lengthwise and stretch a skin over the top."
   },
   {
    "i": 10,
-   "t0": 35.821,
-   "t1": 41.662,
+   "t0": 31.945,
+   "t1": 37.786,
    "text": "The result is three hundred and sixty metres long, two hundred and ten wide and one hundred and seven high."
   },
   {
    "i": 11,
-   "t0": 41.782,
-   "t1": 46.789,
+   "t0": 37.906,
+   "t1": 42.913,
    "text": "One of the largest freestanding halls on Earth, big enough to lay the Eiffel Tower down inside."
   },
   {
    "i": 12,
-   "t0": 46.909,
-   "t1": 48.652,
-   "text": "But how does an airship this size get out?"
+   "t0": 43.033,
+   "t1": 44.399,
+   "text": "But how does an airship get out?"
   },
   {
    "i": 13,
-   "t0": 48.772,
-   "t1": 49.482,
+   "t0": 44.519,
+   "t1": 45.228,
    "text": "Easy fix."
   },
   {
    "i": 14,
-   "t0": 49.602,
-   "t1": 55.199,
+   "t0": 45.348,
+   "t1": 50.946,
    "text": "Each end gets a curved door of shell segments that slide behind each other, opening two hundred metres wide."
   },
   {
    "i": 15,
-   "t0": 55.319,
-   "t1": 56.265,
+   "t0": 51.066,
+   "t1": 52.011,
    "text": "Now the fun part."
   },
   {
    "i": 16,
-   "t0": 56.385,
-   "t1": 61.112,
-   "text": "The airship project was abandoned, so the empty hall became a tropical resort instead."
+   "t0": 52.131,
+   "t1": 56.323,
+   "text": "The airship project was abandoned, so the empty hall became a tropical resort."
   },
   {
    "i": 17,
-   "t0": 61.232,
-   "t1": 66.78,
+   "t0": 56.443,
+   "t1": 61.991,
    "text": "Inside goes a sandy beach, a lagoon and a rainforest, kept around twenty six degrees all year."
   },
   {
    "i": 18,
-   "t0": 66.9,
-   "t1": 72.065,
-   "text": "Gus the pigeon flies in from the snow, grabs a deck chair, and announces he is never leaving."
+   "t0": 62.111,
+   "t1": 67.153,
+   "text": "Gus the pigeon flies in from the snow, grabs a deck chair, and announces he's never leaving."
   },
   {
    "i": 19,
-   "t0": 72.185,
-   "t1": 78.733,
+   "t0": 67.273,
+   "t1": 73.822,
    "text": "For the grand finale, part of the roof becomes twenty thousand square metres of clear foil, so sunlight reaches the palms."
   },
   {
    "i": 20,
-   "t0": 78.853,
-   "t1": 82.619,
+   "t0": 73.942,
+   "t1": 77.708,
    "text": "And that, my friend, is how you design Tropical Islands in Brandenburg."
   },
   {
    "i": 21,
-   "t0": 82.739,
-   "t1": 84.498,
+   "t0": 77.828,
+   "t1": 79.586,
    "text": "Follow, and Gus picks the next building."
   }
  ]

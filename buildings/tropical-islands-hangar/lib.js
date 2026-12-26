@@ -56,8 +56,8 @@ export function airship(kit, parent, L = 240, Rad = 32) {
   // fins + gondola + red nose band
   const finM = kit.mat(0xc9ced6);
   for (let k = 0; k < 4; k++) {
-    const f = new THREE.Group(); f.rotation.x = k * Math.PI / 2; f.position.x = -half + 26; g.add(f);
-    kit.box(f, [30, 22, 1.2], 0, [-6, r(-half + 26) - 6, 0], { material: finM });
+    const f = new THREE.Group(); f.rotation.x = k * Math.PI / 4 + Math.PI / 4 + k * Math.PI / 4; f.position.x = -half + 20; g.add(f);
+    const fr = r(-half + 20); kit.box(f, [22, 13, 1.2], 0, [-2, fr + 4.5, 0], { material: finM }); kit.box(f, [10, fr + 2, 1.2], 0, [-2, 0, 0], { material: finM });
   }
   kit.box(g, [44, 7, 9], 0x56606b, [8, -Rad - 5, 0]);
   kit.box(g, [44.2, 2, 9.2], 0x8fb8d6, [8, -Rad - 3.2, 0]);
@@ -139,7 +139,8 @@ export function latticeTower(kit, parent, len = 300, base = 90, color = 0x8a5a3c
       kit.rod(g, [s0 * len, w(s0) * a, w(s0) * b], [s1 * len, w(s1) * c, w(s1) * d], 0.4, 0, { material: m });
     }
   }
-  for (const s of [0.19, 0.38, 0.84]) { const ww = w(s) * 2 + 4; kit.box(g, [3, ww, ww], 0, [s * len, -ww / 2, 0], { material: m }); }
+  for (const s of [0.19, 0.38, 0.84]) { const ww = w(s) * 2 + 2; kit.box(g, [2, ww, ww], 0, [s * len, -ww / 2, 0], { material: kit.mat(0x5a4a3c, { transparent: true, opacity: 0.55 }) }); }
+  { const a = new THREE.Mesh(new THREE.TorusGeometry(base * 0.33, 1.2, 5, 16, Math.PI), m); a.rotation.y = Math.PI / 2; a.rotation.x = Math.PI / 2; a.position.x = len * 0.06; g.add(a); }
   kit.box(g, [14, 4, 4], 0, [len + 5, -2, 0], { material: m });
   return g;
 }
@@ -149,7 +150,10 @@ export function snowField(scene, n = 5000, box = [170, 110, 170], size = 0.75, s
   let s = seed; const r = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
   const base = new Float32Array(n * 4); for (let i = 0; i < n; i++) { base[i * 4] = r(); base[i * 4 + 1] = r(); base[i * 4 + 2] = r(); base[i * 4 + 3] = 0.6 + r() * 0.8; }
   const geo = new THREE.BufferGeometry(); const pos = new Float32Array(n * 3); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const mat = new THREE.PointsMaterial({ color: 0xffffff, size, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false });
+  const cv = document.createElement('canvas'); cv.width = cv.height = 32; const cg = cv.getContext('2d');
+  const gr = cg.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  cg.fillStyle = gr; cg.fillRect(0, 0, 32, 32); const tex = new THREE.CanvasTexture(cv);
+  const mat = new THREE.PointsMaterial({ color: 0xffffff, size, map: tex, alphaTest: 0.05, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false });
   const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; scene.add(pts);
   const wrap = v => v - Math.floor(v);
   pts.userData.update = (t, c, hide, speed = 1) => {

@@ -309,7 +309,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     innerMat.color.setHex(0xcfc6b6).lerp(new THREE.Color(0x1d232b), dk);
     rimMat.color.setHex(0xcfc6b6).lerp(new THREE.Color(0xffd98c), dk);
     rimMat.emissive.setHex(0xffb347); rimMat.emissiveIntensity = 0.35 * dk;
-    sadPeople.forEach((p, n) => { p.visible = t >= T0(6) && t < T0(7) + 0.3; p.rotation.y = Math.sin(t * 3 + n) * 0.6; });
+    sadPeople.forEach((p, n) => { p.visible = t >= T0(6) && t < T0(7) + 0.3; p.rotation.y = Math.sin(t * 3 + n) * 0.6; p.position.x = CX + [-7, -2, 3][n] + Math.sin(t * 2.2 + n * 2) * 1.5; });
     showLbl(lights, t, T0(6) + 1.6, T0(7));
     const w30 = tw(/thirty|30/i, 6) ?? T0(6) + 1;
     rod30.visible = t >= w30 && t < T0(7); kit.growRod(rod30, rod30.visible ? prog(t, w30, 0.5, ease.out) : 0);
@@ -320,7 +320,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     pods[2].g.visible = t >= T0(7) + 0.3;
     yardC.g.visible = t >= T0(8) + 0.4; if (yardC.g.visible) kit.popScale(yardC.g, prog(t, T0(8) + 0.4, 0.5, ease.back));
     yardC.ppl.forEach(o => { const a = o.a0 + t * o.v; o.p.position.set(Math.cos(a) * o.r * 0.8, 0.3, Math.sin(a) * o.r * 0.8); });
-    shaftMat.opacity = 0.2 * prog(t, T0(8) + 1.6, 0.8) * (1 - prog(t, T1(9), 0.4)) + 0.15 * (t >= T0(16) && t < T0(17) ? 1 : 0);
+    shaftMat.opacity = 0.13 * prog(t, T0(8) + 1.6, 0.8) * (1 - prog(t, T1(9), 0.4)) + 0.15 * (t >= T0(16) && t < T0(17) ? 1 : 0);
     roofPeople.forEach((p, n) => { p.visible = t >= T0(16); p.position.y = Y0 + 10 * ST + 4.1 + Math.abs(Math.sin(t * 6 + n)) * 0.1; });
 
     // S9 identical donuts appear in A, B, D, then melt away
@@ -399,7 +399,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = prog(t, T0(20) + 1.0, 1.8, ease.out);
       gusTop.position.set(GT.x + lerp(-40, 0, k), GT.y + lerp(25, 0, k), GT.z + lerp(30, 0, k));
       gusTop.rotation.y = lerp(0.9, -0.7, k) + (k > 0.98 ? Math.sin(t * 2.2) * 0.25 : 0);
-      gusTop.userData.flap(t, k < 0.98 || (t > T0(21) + 0.2 && t < T0(21) + 0.7) || (t > T0(21) + 1.4 && t < T0(21) + 1.9)); if (k > 0.98) gusTop.position.y += Math.abs(Math.sin(t * 6)) * 0.35;
+      gusTop.userData.flap(t, k < 0.98 || (t > T0(21) + 0.05 && t < T0(21) + 1.1) || (t > T0(21) + 1.5 && t < T0(21) + 2.0)); if (k > 0.98) gusTop.position.y += Math.abs(Math.sin(t * 6)) * 0.35;
     }
     showLbl(nextB, t, T0(21) + 0.5, 1e9);
   });
@@ -411,8 +411,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(2), from: { pos: [CX - 80, 22, 96], look: [CX, 28, 0] }, to: { pos: [CX + 62, 44, 90], look: [CX, 30, 0] } })                                             // S2 bell
     .add({ t0: T0(3), from: { pos: [CX + 115, 24, 112], look: [CX + 10, 40, -4] }, to: { pos: [CX - 30, 62, 126], look: [CX, 58, -4] } })                                            // S3 empty
     .add({ t0: T0(4), from: { pos: [CX - 70, 118, 100], look: [CX, 22, -8] }, to: { pos: [CX - 30, 92, 96], look: [CX, 26, -8] } })                                           // S4-5 floors
-    .add({ t0: T0(6), from: { pos: [CX + 56, 46, 108], look: [CX + 4, 28, -3] }, to: { pos: [CX - 4, 32, 82], look: [CX + 3, 28, -3] }, push: 0.05 })                         // S6 dark
-    .add({ t0: T0(7), orbit: { center: [CX, 0, 0], radius: 62, radius2: 42, height: 108, height2: 120, a0: 0.8, a1: -0.55, lookY: 30 }, push: 0 })                           // S7-8 courtyard
+    .add({ t0: T0(6), from: { pos: [CX + 72, 48, 112], look: [CX + 4, 28, -3] }, to: { pos: [CX - 16, 32, 80], look: [CX + 3, 28, -3] }, push: 0.05 })                         // S6 dark
+    .add({ t0: T0(7), from: { pos: [CX + 48, 108, 62], look: [CX, 18, -24] }, to: { pos: [CX - 30, 118, 46], look: [CX, 20, -24] }, push: 0.05 })                           // S7-8 courtyard
     .follow(T0(9), (t, u) => { const x = lerp(-165, 120, u); return { pos: [x, 96, 142], look: [x + 18, 18, 0] }; })                                                       // S9 all four
     .add({ t0: T0(10), orbit: { center: [DX[0], 0, 0], radius: 100, radius2: 82, height: 96, height2: 84, a0: 0.95, a1: -0.25, lookY: 24 }, push: 0 })                       // S10 A
     .add({ t0: T0(11), orbit: { center: [DX[3], 0, 0], radius: 92, radius2: 76, height: 112, height2: 104, a0: -0.95, a1: -0.3, lookY: 30 }, push: 0 })                        // S11 D
@@ -420,12 +420,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(13), from: { pos: [CX - 42, 12, 96], look: [CX, 14, 0] }, to: { pos: [CX + 22, 16, 86], look: [CX + 2, 15, 0] } })                                           // S13-14 shops
     .follow(T0(15), (t, u) => { const x = lerp(-120, 80, u); return { pos: [x, 30, 96], look: [x + 22, 22, 0] }; })                                                          // S15 bridges
     .add({ t0: T0(16), from: { pos: [CX + 100, 84, 120], look: [CX, 30, 0] }, to: { pos: [CX + 20, 60, 102], look: [CX, 34, -6] } })                        // S16-17 homes
-    .follow(T0(18), (t, u) => { const th = lerp(-0.05, -1.0, u), d = lerp(8.5, 5.5, u); return { pos: [GX + Math.cos(th) * d, 1.8, GZ + Math.sin(th) * d], look: [GX - 0.4, 3.6, GZ] }; })   // S18 Gus gag
+    .follow(T0(18), (t, u) => { const th = lerp(0.05, -1.25, u), d = lerp(8.5, 5.5, u); return { pos: [GX + Math.cos(th) * d, 1.8, GZ + Math.sin(th) * d], look: [GX - 0.4, 3.6, GZ] }; })   // S18 Gus gag
     .add({ t0: T0(19), from: { pos: [-170, 22, 118], look: [-90, 34, 0] }, to: { pos: [90, 42, 122], look: [30, 44, 0] } })                                               // S19-20 hero
     .follow(T0(21), (t, u) => {                                                                                                                                         // S21 Gus CTA
-      const d = lerp(21, 11, ease.cruise(u)), a = lerp(1.05, 0.25, u);
-      const pos = [GT.x + Math.sin(a) * d, GT.y + 1.8 + 0.12 * d, GT.z + Math.cos(a) * d];
-      return { pos, look: [GT.x, GT.y + 1.8 + 0.34 * d, GT.z] };
+      const d = lerp(25, 16, u), a = lerp(1.45, 0.3, u);
+      const pos = [GT.x + Math.sin(a) * d, GT.y + 2.2 + 0.2 * d, GT.z + Math.cos(a) * d];
+      return { pos, look: [GT.x, GT.y + 2.2 + 0.26 * d, GT.z] };
     });
   dir.punch([at(/^70/), at(/^60/), tw(/thirty|30/i, 6), tw(/nine/i, 10), tw(/^32/, 11), tw(/twenty|22/i, 12), tw(/six|600/i, 17), T0(5), T0(7), T0(14), T0(20) + 0.2]
     .filter(x => x != null).map(t => ({ t, amount: 6 })));

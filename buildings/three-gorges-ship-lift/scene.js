@@ -55,7 +55,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   L.boxes(scene, piers, 0xc9c3b8);
   const damBands = []; for (let y = 20; y < CREST; y += 20) damBands.push([1.2, 1, 191, DAMX1 + 0.3, y, -104.5], [1.2, 1, 121, DAMX1 + 0.3, y, 69.5]);
   L.boxes(scene, damBands, 0xb9b3a8, { cast: false });
-  kit.box(scene, [16, 1.5, 324], 0x6b6f73, [(DAMX0 + DAMX1) / 2, CREST, -34]);     // crest road
+  kit.box(scene, [16, 1.5, 184], 0x6b6f73, [(DAMX0 + DAMX1) / 2, CREST, -104]); kit.box(scene, [16, 1.5, 116], 0x6b6f73, [(DAMX0 + DAMX1) / 2, CREST, 70]);     // crest road (open over the notch)
   const damCars = [];
   for (let n = 0; n < 10; n++) damCars.push({ c: kit.car(scene, [n % 2 ? -69.5 : -74.5, CREST + 1.5, 0], P.cars[(n + 3) % P.cars.length], n % 2 ? -Math.PI / 2 : Math.PI / 2), z0: n * 19, v: n % 2 ? 7 : -6 });
   on(t => damCars.forEach(o => (o.c.position.z = -196 + (((o.z0 + o.v * t) % 180) + 180) % 180)));
@@ -225,7 +225,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl400 = kit.label(scene, 'MOTORS: ≈ 400 t', [0, 0, 0], 2.6);
   const qBubble = kit.bubble(scene, 'Heavier?', [0, 0, 0], 13);
   const lblSpill = kit.label(scene, "= SHIP'S WEIGHT", [0, 0, 0], 8);
-  const spillMat = kit.mat(0x8fd3f0, { roughness: 0.3, unique: true, transparent: true, opacity: 0.9 });
+  const spillMat = kit.mat(0xc4ecff, { roughness: 0.3, unique: true, transparent: true, opacity: 0.9 });
   const spill = kit.box(scene, [1, 1, 1], 0, [0, 0, 0], { material: spillMat, center: true }); spill.castShadow = false;
   const dialG = L.dial(scene, 13); dialG.visible = false;
   const lblSame = kit.label(scene, 'SAME WEIGHT', [0, 0, 0], 6);
@@ -356,8 +356,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const inside = clamp((x + 62 + 44) / 88);
       const sv = IN(t, 15) ? 1 : inside, flow = IN(t, 15) ? 1 : prog(t, T0(14), D(14), ease.inOut);
       spill.visible = sv > 0.02 && !IN(t, 15);
-      spill.scale.set(8 + 16 * sv, 2 + 8 * sv * (1 - flow * 0.4), 17);
-      spill.position.set(-70 - 8 * sv - 16 * flow, UP + 1 + 4 * sv * (1 - flow * 0.4), 0);
+      spill.scale.set(10 + 18 * sv, 3 + 10 * sv * (1 - flow * 0.4), 17);
+      spill.position.set(-80 - 10 * sv - 22 * flow, UP + 1.5 + 5 * sv * (1 - flow * 0.4), 0);
     } else spill.visible = false;
     show(lblSpill, t, T0(14) + 1.2, T0(15)); lblSpill.position.set(spill.position.x, UP + 24, 0);
     dialG.visible = IN(t, 15);

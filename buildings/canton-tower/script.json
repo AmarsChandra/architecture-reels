@@ -1,0 +1,92 @@
+{
+ "slug": "canton-tower",
+ "title": "How Canton Tower was designed",
+ "sentences": [
+  {
+   "text": "You need a six hundred metre TV tower in Guangzhou, right in typhoon country.",
+   "say": "You need a six hundred metre TV tower in Gwahng-joe, right in typhoon country.",
+   "visual": "fast low flight over windy riverside city, traffic, trees whipping, empty plot"
+  },
+  {
+   "text": "So you start simple, with one giant concrete needle.",
+   "visual": "grey needle shoots up from the plot"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "needle creaks, ground cracks around its foot"
+  },
+  {
+   "text": "At this height, solid concrete is crushingly heavy, and a slim tube still whips around like a fishing rod.",
+   "visual": "needle bends back and forth in wind streaks, cracks spread"
+  },
+  {
+   "text": "So you swap it for a plain steel lattice, straight up and down.",
+   "visual": "needle sinks, straight box lattice rises"
+  },
+  {
+   "text": "Trouble is, a straight box carries just as much steel at the top, where it does the least work.",
+   "visual": "top half of the lattice glows red, label EXTRA STEEL"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "lattice strips to bare columns"
+  },
+  {
+   "text": "Draw one ellipse on the ground and a smaller one four hundred and fifty metres up, then join them with twenty four straight columns.",
+   "visual": "two glowing ellipses, columns drop in one by one, labels 450 m and 24"
+  },
+  {
+   "text": "Now grab the top ellipse and turn it.",
+   "visual": "top ring rotates, columns lean"
+  },
+  {
+   "text": "Every column stays dead straight, yet together they pinch into a waist only about twenty two metres wide.",
+   "visual": "close on the hourglass waist, dimension line 22 m"
+  },
+  {
+   "text": "Wide at the base, tight in the middle, flaring out again at the top.",
+   "visual": "camera rises up the tower from base to top"
+  },
+  {
+   "text": "Forty six rings and a web of diagonals lock the columns into one stiff lattice.",
+   "visual": "rings climb the tower one after another, diagonals fill in, counter 46"
+  },
+  {
+   "text": "But a thin shell on its own still sways in a storm.",
+   "visual": "typhoon wind streaks, empty lattice leans"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on the base, concrete core starts rising"
+  },
+  {
+   "text": "You run a concrete core up the middle for the lifts, and tie it to the lattice, so the two tubes fight the wind together.",
+   "visual": "core rises with lift cars, tie beams snap in, wind returns and tower barely moves"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly up the outside to the top zone"
+  },
+  {
+   "text": "Up top, huge water tanks help damp the sway, pushing back every time a gust shoves the tower.",
+   "visual": "cutaway from outside: tanks sloshing against the sway"
+  },
+  {
+   "text": "Gus the pigeon lands on the antenna tip for a typhoon thrill ride, and is offended that nothing wobbles.",
+   "visual": "Gus on the mast tip in the wind, bubble 'That's it?'"
+  },
+  {
+   "text": "For the grand finale, sixteen glass capsules creep around the rim, a wheel riding on top of the tower.",
+   "visual": "capsules ride the tilted ring at the top, people inside"
+  },
+  {
+   "text": "And that, my friend, is how you design Canton Tower in Guangzhou.",
+   "say": "And that, my friend, is how you design Canton Tower in Gwahng-joe.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus perched on a capsule, camera moves in, Next? bubble"
+  }
+ ]
+}

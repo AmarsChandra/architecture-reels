@@ -1,6 +1,6 @@
 # All videos
 
-335 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+336 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -291,6 +291,7 @@
 | [Stonehenge](videos/stonehenge.mp4) | Wiltshire (Salisbury Plain, near Amesbury) | sarsen circle and trilithons c. 2500 BC (c. 2600-2400 BC) | 81 s | [source](buildings/stonehenge/) |
 | [Strépy-Thieu boat lift](videos/strepy-thieu-boat-lift.mp4) | Strépy-Bracquegnies (La Louvière) / Thieu (Le Rœulx), Belgium | 2002 | 77 s | [source](buildings/strepy-thieu-boat-lift/) |
 | [Suez Canal](videos/suez-canal.mp4) | Egypt | 1869 | 81 s | [source](buildings/suez-canal/) |
+| [Sutong Bridge (Sutong Yangtze River Bridge)](videos/sutong-bridge.mp4) | Across the lower Yangtze between Nantong and Changshu (Suzhou), Jiangsu, China | 2008 | 79 s | [source](buildings/sutong-bridge/) |
 | [Svalbard Global Seed Vault](videos/svalbard-seed-vault.mp4) | Longyearbyen | 2008 | 80 s | [source](buildings/svalbard-seed-vault/) |
 | [Sydney Harbour Bridge](videos/sydney-harbour-bridge.mp4) | Sydney | 1932 | 78 s | [source](buildings/sydney-harbour-bridge/) |
 | [Sydney Opera House](videos/sydney-opera-house.mp4) | Sydney | 1973 | 80 s | [source](buildings/sydney-opera-house/) |
