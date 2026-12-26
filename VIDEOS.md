@@ -1,6 +1,6 @@
 # All videos
 
-292 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+293 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -288,6 +288,7 @@
 | [Wat Rong Khun (the White Temple)](videos/wat-rong-khun.mp4) | Chiang Rai, Thailand | 1997 | 68 s | [source](buildings/wat-rong-khun/) |
 | [Watts Towers](videos/watts-towers.mp4) | Watts, Los Angeles, USA | 1921 | 86 s | [source](buildings/watts-towers/) |
 | [Wembley Stadium](videos/wembley-stadium.mp4) | London | 2007 | 78 s | [source](buildings/wembley-stadium/) |
+| [Wieliczka Salt Mine](videos/wieliczka-salt-mine.mp4) | Wieliczka, near Kraków, Poland | 1290 | 80 s | [source](buildings/wieliczka-salt-mine/) |
 | [Wigwam Motel (Wigwam Village No. 6)](videos/wigwam-motel.mp4) | Holbrook, Arizona, USA | 1950 | 66 s | [source](buildings/wigwam-motel/) |
 | [Willis Tower (formerly Sears Tower)](videos/willis-tower.mp4) | Chicago | 1973 | 81 s | [source](buildings/willis-tower/) |
 | [Winchester Mystery House](videos/winchester-mystery-house.mp4) | San Jose, California, USA | 1886 | 72 s | [source](buildings/winchester-mystery-house/) |

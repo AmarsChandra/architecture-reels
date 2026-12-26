@@ -395,7 +395,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(16), from: { pos: P3(-20, 6, 46), look: P3(-35, 2, 0) }, to: { pos: [60, 120, 340], look: [-60, 62, 0] }, push: 0, drift: 0 })
     .follow(T0(17), (t, u) => { const x = Math.max(TX1 + 4, vx(fleet[0], t)); const a = lerp(0.35, 2.3, u), R = lerp(16, 12, u), cx = x + Math.cos(a) * R; return { pos: [cx, Math.max(roadY(cx), roadY(x)) + lerp(7, 3.5, u), -5 + Math.sin(a) * R], look: [x - 4, roadY(x - 4) + 1.5, -5] }; })
     .follow(T0(18), (t, u) => { const x = vx(rideCar, t) + 11; return { pos: [x, yL(x) + 3.4, -5], look: [x - 22, yL(x - 22) + 1.6, -5] }; })
-    .follow(T0(19), (t, u) => { const x = vx(fleet[2], t); return { pos: [x + lerp(18, -6, u), yL(x) + 4, 12], look: [x - 2, yL(x - 2) + 2, -4] }; })
+    .follow(T0(19), (t, u) => { const x = vx(fleet[2], t); return { pos: [x + lerp(20, -4, u), yL(x) + 6.5, 17], look: [x - 6, yL(x - 6) + 1.5, -4] }; })
     .add({ t0: T0(20), from: { pos: [190, 46, 190], look: [-40, 66, 0] }, to: { pos: [gusTop.x + 4.5, TOP + 2.6, 7], look: [gusTop.x, TOP - 0.6, gusTop.z] }, push: 0, drift: 0 });
 
   dir.punch([T0(3), T0(5), t720, t8, t1972, t13, T0(10), t30, t1977, t12, T0(20) + 0.4].filter(x => x != null).map(t => ({ t, amount: 6 })));

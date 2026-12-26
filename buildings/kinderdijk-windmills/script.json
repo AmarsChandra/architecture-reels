@@ -1,0 +1,89 @@
+{
+ "slug": "kinderdijk-windmills",
+ "title": "How the Kinderdijk windmills were designed",
+ "sentences": [
+  {
+   "text": "Your job: keep a sinking swamp dry, when the river next to it sits higher than the fields.",
+   "visual": "low fast skim across flooded green fields to a high dike with a boat sailing above field level"
+  },
+  {
+   "text": "So you start simple, dig ditches, and let the water run away downhill.",
+   "visual": "ditches cut into the field in a grid, water streams along them toward the dike"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on water piling up against the dike, Gus lands on a fence post"
+  },
+  {
+   "text": "There is no downhill, because parts of this land sit more than two meters below sea level.",
+   "visual": "cross-section: river high behind dike, fields low, red level line, label -2 m"
+  },
+  {
+   "text": "So you build a windmill, and its sails turn a giant scoop wheel that shovels water up over the dike.",
+   "visual": "one mill rises, sails start turning, scoop wheel paddles throw water up"
+  },
+  {
+   "text": "Trouble is, one scoop wheel can only lift water about a meter and a half.",
+   "visual": "close on scoop wheel, water reaches 1.5 m mark and slops back, label 1.5 m"
+  },
+  {
+   "text": "But as the peat dries out, it shrinks, and the whole polder keeps sinking lower.",
+   "visual": "field ground slab sinks, houses and cows sink with it, arrow down"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "camera swings up over the polder"
+  },
+  {
+   "text": "You don't lift the water all at once, you lift it in steps.",
+   "visual": "staircase of three water levels appears with arrows"
+  },
+  {
+   "text": "A first row of mills pumps the polder water into a raised storage basin, called the boezem.",
+   "say": "A first row of mills pumps the polder water into a raised storage basin, called the boo-zum.",
+   "visual": "low row of mills turning, basin water level rises, label BOEZEM"
+  },
+  {
+   "text": "Then a second row lifts it again, into an even higher basin.",
+   "visual": "second row of mills turning, water climbs a second step"
+  },
+  {
+   "text": "And whenever the river drops low enough, sluice gates open, and it all flows out into the Lek.",
+   "say": "And whenever the river drops low enough, sluice gates open, and it all flows out into the Leck.",
+   "visual": "sluice gates lift, water gushes into the river"
+  },
+  {
+   "text": "Easy fix: you just build lots of mills.",
+   "visual": "mills pop up one after another along the canals"
+  },
+  {
+   "text": "Eight round brick mills go up in seventeen thirty eight, and eight thatched ones in seventeen forty.",
+   "visual": "orbit: brick row labelled 1738, thatched row labelled 1740"
+  },
+  {
+   "text": "Add three more nearby, and you've got nineteen windmills working as one giant machine.",
+   "visual": "high wide shot, all mills turning, counter 19"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "close on a sail sweeping past camera"
+  },
+  {
+   "text": "Gus the pigeon perches on a sail for the view, and gets carried round and round until the whole polder spins.",
+   "visual": "Gus rides a sail in a full circle, dizzy spiral, then flaps off wobbling"
+  },
+  {
+   "text": "For the grand finale, steam pumps join in, and today electric pumping stations do the heavy lifting, while the mills are kept in working order.",
+   "visual": "brick steam station with chimney smoke, modern pump station with outflow, mills still turning behind"
+  },
+  {
+   "text": "And that, my friend, is how you design the Kinderdijk windmills in the Netherlands.",
+   "say": "And that, my friend, is how you design the Kinder-dike windmills in the Netherlands.",
+   "visual": "golden hour, low camera along the canal past turning mills, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus lands on a mill cap, camera rises"
+  }
+ ]
+}

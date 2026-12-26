@@ -1,0 +1,95 @@
+{
+ "slug": "qeswachaka-bridge",
+ "title": "How the Qeswachaka bridge was designed",
+ "sentences": [
+  {
+   "text": "You need to get people across a deep Andean gorge, and there isn't a single big tree for miles.",
+   "visual": "fast fly down the gorge, villagers stranded on a cliff edge, bare grassy slopes"
+  },
+  {
+   "text": "The river is the Apurímac, roaring about fifteen metres below the edge.",
+   "say": "The river is the Ah-poo-ree-mahk, roaring about fifteen metres below the edge.",
+   "visual": "dive to the white water, dimension line 15 m"
+  },
+  {
+   "text": "So you start simple, with a stone arch across the gap.",
+   "visual": "stone voussoirs fly in on a wooden frame"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the half-built arch, frame wobbles"
+  },
+  {
+   "text": "An arch needs a big wooden frame to hold it up while you build, and up here there's no timber.",
+   "visual": "frame turns red, falls away, arch stones tumble into river"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "whip to the golden grassy slope"
+  },
+  {
+   "text": "You hang the bridge instead, and you weave it out of grass.",
+   "visual": "grass tufts sway, title card 'GRASS?'"
+  },
+  {
+   "text": "The slopes are covered in a tough grass called ichu, and every family twists it into thin cords.",
+   "visual": "people pull grass, cords grow from their hands",
+   "say": "The slopes are covered in a tough grass called ee-choo, and every family twists it into thin cords."
+  },
+  {
+   "text": "Trouble is, one skinny cord is nowhere near strong enough to carry a person.",
+   "visual": "single cord across gap, person steps on, cord snaps"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "cords line up"
+  },
+  {
+   "text": "You twist thirty cords into a rope, then braid three ropes into a cable, ninety cords thick.",
+   "visual": "30 strands spin into a rope, 3 ropes braid into a cable, labels"
+  },
+  {
+   "text": "You make six of those cables, four for the floor and two for the handrails.",
+   "visual": "six cables stretch out across the gorge, labels 4 floor / 2 rails"
+  },
+  {
+   "text": "But a cable is only as strong as whatever it's tied to.",
+   "visual": "cable end slips on a rock, warning"
+  },
+  {
+   "text": "So you loop every cable around stone anchors built into both banks, and the village hauls them tight by hand.",
+   "visual": "stone abutments rise, crowd pulls cables taut"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly along the cables"
+  },
+  {
+   "text": "Bridge masters weave the handrails to the floor, turning six cables into one swinging basket about thirty metres long.",
+   "visual": "side netting zips along both sides, length label 30 m"
+  },
+  {
+   "text": "Gus lands on the new handrail and tries to yank out a strand for his nest, but it's braided too tight.",
+   "visual": "Gus tugs a strand, strand won't budge, Gus bubble"
+  },
+  {
+   "text": "For the grand finale, grass rots, so every June four Quechua communities cut the old bridge down and weave a new one in three days.",
+   "say": "For the grand finale, grass rots, so every June four Ketch-wah communities cut the old bridge down and weave a new one in three days.",
+   "visual": "old grey bridge drops into river, new golden one replaces it, day counter 1-2-3"
+  },
+  {
+   "text": "UNESCO lists the yearly rebuild as living heritage, done the same way for over five hundred years.",
+   "visual": "crowds crossing the new bridge, label 500+ years",
+   "say": "Yoo-ness-co lists the yearly rebuild as living heritage, done the same way for over five hundred years."
+  },
+  {
+   "text": "And that, my friend, is how you design the Qeswachaka bridge in Peru.",
+   "say": "And that, my friend, is how you design the Kesh-wah-chah-kah bridge in Peru.",
+   "visual": "golden hour hero shot, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus perched on the handrail cable"
+  }
+ ]
+}

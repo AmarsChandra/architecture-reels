@@ -1,0 +1,86 @@
+{
+ "building": "Kinderdijk Windmills",
+ "city": "Kinderdijk, Alblasserwaard, Netherlands",
+ "architect": "Water boards of the Overwaard and Nederwaard (Nederwaard mills contracted to builder Dirk Piek)",
+ "year": 1740,
+ "facts": [
+  {
+   "claim": "In places the Kinderdijk landscape lies more than 2 metres below sea level; the river Lek is held back by dikes",
+   "value": 2,
+   "source": "https://kinderdijk.com/practical-information/the-countryside/landscape-and-wildlife"
+  },
+  {
+   "claim": "Draining peat exposes it to oxygen, so it oxidises and the land subsides; drained Dutch coastal peatlands lowered the plain by about 1.9 m on average, bringing most of it below sea level",
+   "source": "https://link.springer.com/article/10.1007/s10040-016-1380-4"
+  },
+  {
+   "claim": "Drainage lowers groundwater, exposing peat to oxygen, releasing CO2 and causing subsidence (Alblasserwaard-Vijfheerenlanden peat area)",
+   "source": "https://www.rivm.nl/en/news/pressure-drainage-can-be-cost-effective-technology-to-reduce-co2-emissions-in-peatland-areas"
+  },
+  {
+   "claim": "Ditches and watercourses lead the polder water to the low point at the western tip of the Alblasserwaard: Kinderdijk",
+   "source": "https://kinderdijk.com/about-kinderdijk/story/kinderdijk-history"
+  },
+  {
+   "claim": "A scoop wheel can lift water only about 1 to 1.5 metres, so the mills work in stages / in series",
+   "value": 1.5,
+   "source": "https://www.studiomatrx.org/guides/kinderdijk-windmills-architecture"
+  },
+  {
+   "claim": "The eight Nederwaard mills raised water from the polders about 1.5 metres into the boezem, to be discharged when the level of the Lek allowed",
+   "value": 8,
+   "source": "https://en.molendatabase.nl/nederland/molen.php?nummer=1003"
+  },
+  {
+   "claim": "Nederwaard: water board decided in 1736 to pump the boezem; eight large round stone (brick) mills completed in 1738",
+   "value": 1738,
+   "source": "https://en.molendatabase.nl/nederland/molen.php?nummer=1003"
+  },
+  {
+   "claim": "Overwaard: eight reed-thatched octagonal mills built in 1740, using scoop wheels to lift water from the lower basin (low boezem) to the upper basin (high boezem)",
+   "value": 1740,
+   "source": "https://kinderdijk.com/about-kinderdijk/story/windmills-pumps"
+  },
+  {
+   "claim": "Scoop wheel of Nederwaard Molen No.2 is about 6.3 m in diameter (other sources give 6.7 m for Overwaard wheels)",
+   "value": 6.3,
+   "source": "https://en.wikipedia.org/wiki/Nederwaard_Molen_No.2"
+  },
+  {
+   "claim": "Rounded: a scoop wheel over 6 metres across",
+   "value": 6,
+   "derived": true,
+   "source": "rounded down from 6.3 m / 6.7 m wheel diameters"
+  },
+  {
+   "claim": "The 19 mills were built in 1738 and 1740; the mills move water from the lower polders into reservoirs, and the reservoirs drained to the river Lek at low water through sluices/locks",
+   "value": 19,
+   "source": "https://en.wikipedia.org/wiki/Kinderdijk_windmills"
+  },
+  {
+   "claim": "Derived: 19 = 8 Nederwaard + 8 Overwaard + 3 others (2 Nieuw-Lekkerland mills and De Blokweer); 'three more' spoken",
+   "value": 3,
+   "derived": true,
+   "source": "https://kinderdijk.nl/en/windmills-pumping-stations/"
+  },
+  {
+   "claim": "Nieuw-Lekkerland polder uses the same system on a smaller scale; mills pump with a scoop wheel, one later got an Archimedes screw",
+   "source": "https://kinderdijk.nl/en/windmills-pumping-stations/"
+  },
+  {
+   "claim": "Wisboom pumping station built in 1868, steam-powered; converted to electric in 1924; worked until 1995 when the G.N. Kok pumping station took over",
+   "value": 1868,
+   "source": "https://kinderdijk.nl/en/wisboom-pumping-station/"
+  },
+  {
+   "claim": "J.U. Smit pumping station replaced an older station in 1972 and was expanded in 2005; today the electric pumping stations do the water management while the mills are kept in working order",
+   "value": 1972,
+   "source": "https://www.werelderfgoedfotos.nl/en/photos/2-mill-network-at-kinderdijk-elshout.html"
+  },
+  {
+   "claim": "Mill Network at Kinderdijk-Elshout inscribed as UNESCO World Heritage in 1997",
+   "value": 1997,
+   "source": "https://en.wikipedia.org/wiki/Kinderdijk_windmills"
+  }
+ ]
+}

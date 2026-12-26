@@ -77,6 +77,9 @@ export function house(kit, parent, [x, z], w, d, h, wall, roof, rotY = 0) {
   r.position.y = h + h * 0.275; r.castShadow = r.receiveShadow = true; g.add(r);
   kit.box(g, [1.0, 1.9, 0.2], 0x5a3a28, [w * 0.2, 0, d / 2]);
   for (const sx of [-0.28, 0.28]) kit.box(g, [0.8, 0.9, 0.2], 0x3d4a57, [w * sx, h * 0.55, d / 2]);
+  for (const sz of [-1, 1]) for (const fz of [-0.25, 0.25]) for (const fy of h > 5 ? [0.3, 0.68] : [0.45]) kit.box(g, [0.2, 0.9, 0.8], 0x3d4a57, [sz * w / 2, h * fy, d * fz]);
+  for (const fy of h > 5 ? [0.3, 0.68] : [0.45]) for (const fx of [-0.3, 0, 0.3]) kit.box(g, [0.8, 0.9, 0.2], 0x3d4a57, [w * fx, h * fy, -d / 2]);
+  kit.box(g, [w + 0.1, 0.25, d + 0.1], 0xcdb898, [0, h * 0.18, 0]);
   return g;
 }
 

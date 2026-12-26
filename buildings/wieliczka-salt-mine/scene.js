@@ -105,7 +105,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const faceMeshes = [instBoxes(rock, kit.mat(CLAY), lists.clay), instBoxes(rock, kit.mat(SAND), lists.sand), ...SALT.map((c, k) => instBoxes(rock, kit.mat(c), lists['s' + k]))];
   const inHole = (x, y, m = 0.4) => holes.some(h => x > h.x0 - m && x < h.x1 + m && y > h.y0 - m && y < h.y1 + m);
   const speck = [], speck2 = [], crystals = [], pebbles = [];
-  for (let n = 0; n < 4200; n++) {
+  for (let n = 0; n < 9000; n++) {
     const x = X0 + 2 + R() * (X1 - X0 - 4), y = -0.6 - R() * (-YB - 2), s = 0.25 + R() * 1.0;
     if (inHole(x, y, s)) continue;
     if (y > OB) { pebbles.push({ p: [x, y, 0.02], s: [s, s * 0.6, 0.08] }); continue; }
@@ -113,7 +113,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const r = R();
     (r < 0.45 ? speck : r < 0.85 ? speck2 : crystals).push({ p: [x, y, 0.02], s: [s * (1 + R() * 1.5), s * 0.45, 0.08], r: (R() - 0.5) * 0.5 });
   }
-  instBoxes(rock, kit.mat(0x8f978f), speck, false); instBoxes(rock, kit.mat(0xe6e8e0), speck2, false);
+  for (let y = OB - 1.5; y > YB + 1; y -= 2.2 + R() * 1.6) for (let x = X0; x < X1;) { const len = 3 + R() * 10; if (!inHole(x + len / 2, y, len / 2)) speck.push({ p: [x + len / 2, y, 0.025], s: [len, 0.16 + R() * 0.12, 0.06], r: (R() - 0.5) * 0.04 }); x += len + 1 + R() * 6; }
+  holes.forEach(h => { const n = Math.floor((h.x1 - h.x0) * (h.y1 - h.y0) * 0.35); for (let q = 0; q < n; q++) { const sz = 0.2 + R() * 0.5; (R() < 0.5 ? speck : speck2).push({ p: [h.x0 + R() * (h.x1 - h.x0), h.y0 + 0.3 + R() * (h.y1 - h.y0 - 0.5), -FD + 0.23], s: [sz * 2, sz * 0.5, 0.05] }); } });
+  instBoxes(rock, kit.mat(0x5d665e), speck, false); instBoxes(rock, kit.mat(0xf4f6ef), speck2, false);
   instBoxes(rock, kit.mat(0xf6fbff, { emissive: 0xcfe6ff, emissiveIntensity: 0.35 }), crystals, false);
   instBoxes(rock, kit.mat(0x6f5a44), pebbles, false);
 
@@ -258,7 +260,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let k = 0; k < 18; k++) {
     const x = -95 + k * 11.5 + R() * 2;
     if (Math.abs(x + 29.75) < 10) continue;
-    houses.push(house(kit, town, [x, -24 - R() * 2], 7 + R() * 2, 6, 4 + R() * 3, WALLS[k % 5], ROOFS[k % 4], Math.PI));
+    houses.push(house(kit, town, [x, -24 - R() * 2], 7 + R() * 2, 6, 4 + R() * 3, WALLS[k % 5], ROOFS[k % 4], 0));
     houses.push(house(kit, town, [x + 4, -42 - R() * 3], 7 + R() * 2, 6, 4 + R() * 4, WALLS[(k + 2) % 5], ROOFS[(k + 1) % 4], 0));
   }
   for (let k = 0; k < 14; k++) houses.push(house(kit, town, [-95 + k * 15, -62 - R() * 10], 8, 7, 5 + R() * 5, WALLS[k % 5], ROOFS[k % 4], 0));
@@ -502,21 +504,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const y0 = yF(0), y1 = yF(1), y2 = yF(2);
   // S0 hook: skim low along the town street, salt carts and people close by, then tip over the cut edge
   dir.follow(0, (t, u) => {
-    const k = ease.cruise(u), e = prog(u, 0.62, 0.38, ease.inOut);
-    const street = [lerp(-74, -36, k), 2.4, -17.0], streetL = [lerp(-62, -20, k), 1.2, -21];
+    const e = prog(u, 0.66, 0.34, ease.inOut);
+    const street = [lerp(-96, -30, u), 2.2, -17.0], streetL = [lerp(-84, -16, u), 1.2, -22];
     const edge = [lerp(-46, -44, e), lerp(3, -1, e), lerp(-6, 32, e)], edgeL = [lerp(-34, -26, e), lerp(-2, -8, e), -4];
     return { pos: street.map((v, i) => lerp(v, edge[i], e)), look: streetL.map((v, i) => lerp(v, edgeL[i], e)) };
   });
   // S1 shaft drills down, big room carves (diggers)
-  dir.add({ t0: T0(1), from: { pos: [-46, -2, 30], look: [-29, -8, -3] }, to: { pos: [-6, -8, 24], look: [-12, -9, -3] }, ease: ease.linear, push: 0.05, drift: 0.15 })
+  dir.add({ t0: T0(1), from: { pos: [-60, 0, 28], look: [-34, -8, -3] }, to: { pos: [2, -9, 19], look: [-10, -9, -3] }, ease: ease.linear, push: 0.05, drift: 0.3 })
   // S2-S3 creep
-    .add({ t0: T0(2), from: { pos: [-28, -8, 23], look: [-13, -9, -3] }, to: { pos: [0, -9, 22], look: [-10, -9.5, -3] }, ease: ease.linear, push: 0.05, drift: 0.2 })
+    .add({ t0: T0(2), from: { pos: [-52, -5, 16], look: [-30, -9, -3] }, to: { pos: [14, -10.5, 14], look: [-2, -9.5, -3] }, ease: ease.linear, push: 0.08, drift: 0.45 })
   // S4-S5 track along level 1 as rooms carve, pillars glow
-    .add({ t0: T0(4), from: { pos: [-38, y1 + 5, 21], look: [-24, y1 + 1.5, -3] }, to: { pos: [24, y1 + 4, 23], look: [28, y1 + 1.5, -3] }, ease: ease.inOut, push: 0, drift: 0.12 })
+    .add({ t0: T0(4), from: { pos: [-52, y1 + 6, 17], look: [-36, y1 + 1.5, -3] }, to: { pos: [36, y1 + 3, 19], look: [34, y1 + 1.5, -3] }, ease: ease.linear, push: 0, drift: 0.3 })
   // S6 crack close
-    .add({ t0: T0(6), from: { pos: [-16, y1 + 2.4, 7.5], look: [-10, y1 + 2.2, -4] }, to: { pos: [-3, y1 + 3.6, 7], look: [-10.5, y1 + 2.0, -4] }, ease: ease.linear, push: 0, drift: 0.2 })
+    .add({ t0: T0(6), from: { pos: [-24, y1 + 3, 9], look: [-12, y1 + 2.2, -4] }, to: { pos: [2, y1 + 4, 8], look: [-9.5, y1 + 2.0, -4] }, ease: ease.linear, push: 0, drift: 0.3 })
   // S7 cribs: big room then down to level 1
-    .add({ t0: T0(7), from: { pos: [-32, y0 + 1.5, 16], look: [-14, y0 + 2.5, -4] }, to: { pos: [10, y1 + 6, 21], look: [-4, y1 + 1.5, -4] }, ease: ease.inOut, push: 0, drift: 0.15 });
+    .add({ t0: T0(7), from: { pos: [-42, y0 + 1.5, 14], look: [-24, y0 + 2.5, -4] }, to: { pos: [24, y1 + 4, 17], look: [8, y1 + 1.5, -4] }, ease: ease.linear, push: 0, drift: 0.3 });
   // S8-S9 water drop, then the leak eating in
   dir.follow(T0(8), t => {
     const e = prog(t, T0(9) - 0.1, 1.4, ease.inOut), m = t - T0(9);
@@ -525,15 +527,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: top.map((v, i) => lerp(v, low[i], e)), look: topL.map((v, i) => lerp(v, lowL[i], e)) };
   });
   // S10 plug + shield
-  dir.add({ t0: T0(10), from: { pos: [54, y2 + 4, 20], look: [63, y2 + 1, -3] }, to: { pos: [80, -16, 34], look: [64, -24, -3] }, ease: ease.inOut, push: 0, drift: 0.15 })
+  dir.add({ t0: T0(10), from: { pos: [40, y2 + 4, 16], look: [54, y2 + 1, -3] }, to: { pos: [86, -14, 22], look: [68, -22, -3] }, ease: ease.linear, push: 0, drift: 0.3 })
   // S11 salt pile at the bottom of the hoist shaft
-    .add({ t0: T0(11), from: { pos: [34, yF(6) + 3, 9], look: [42, yF(6) + 1, -3] }, to: { pos: [52, yF(6) + 3.4, 9], look: [46, yF(6) + 1.2, -3] }, ease: ease.linear, push: 0, drift: 0.15 })
+    .add({ t0: T0(11), from: { pos: [35, yF(6) + 3, 8.5], look: [42, yF(6) + 1, -3] }, to: { pos: [55, yF(6) + 3.6, 8.5], look: [48, yF(6) + 1.2, -3] }, ease: ease.linear, push: 0, drift: 0.3 })
   // S12 horse mill
-    .add({ t0: T0(12), from: { pos: [62, MY + 3.5, 8], look: [52, MY + 1.6, -4] }, to: { pos: [40, MY + 4.5, 9], look: [49, MY + 1.6, -4] }, ease: ease.linear, push: 0, drift: 0.2 });
+    .add({ t0: T0(12), from: { pos: [57, MY + 6, 9], look: [52, MY + 1.6, -4] }, to: { pos: [34, MY + 3, 8], look: [48, MY + 1.8, -4] }, ease: ease.linear, push: 0, drift: 0.4 });
   // S13 ride up the shaft with the load
-  dir.follow(T0(13), (t, u) => { const ly = loadY(t); return { pos: [HXC + 5 - u * 2, ly + 2.2, 7.5], look: [HXC, ly + 1, -3] }; });
+  dir.follow(T0(13), (t, u) => { const ly = loadY(t); return { pos: [HXC + 7 - u * 9, ly + 2.6, 7.5], look: [HXC, ly + 1, -3] }; });
   // S14 Gus on the rope / drum
-  dir.add({ t0: T0(14), from: { pos: [42, MY + 4.5, 7], look: [49, MY + 2.6, -4] }, to: { pos: [57, MY + 3.8, 6.5], look: [52.5, MY + 2.4, -4] }, ease: ease.linear, push: 0, drift: 0.25 })
+  dir.add({ t0: T0(14), from: { pos: [36, MY + 5, 7], look: [47, MY + 2.6, -4] }, to: { pos: [56, MY + 3.6, 6.5], look: [52.5, MY + 2.4, -4] }, ease: ease.linear, push: 0, drift: 0.4 })
   // S15 levels pop in, ruler + tower
     .add({ t0: T0(15), from: { pos: [-40, -12, 62], look: [-30, -24, 0] }, to: { pos: [-28, -58, 88], look: [-60, -44, 0] }, ease: ease.inOut, push: 0.05, drift: 0.25 })
   // S16 chapel close

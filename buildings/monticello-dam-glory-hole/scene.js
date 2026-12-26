@@ -510,7 +510,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const orbitF = (c, r0, r1, y0, y1, a0, a1, look) => (t, u) => { const k = cr(u), a = lerp(a0, a1, k), r = lerp(r0, r1, k); return { pos: [c.x + Math.sin(a) * r, lerp(y0, y1, k), c.z + Math.cos(a) * r], look: typeof look === 'function' ? look(t, k) : look }; };
   const lineF = (p0, p1, l0, l1, e = cr) => (t, u) => { const k = e(u); return { pos: V3(...p0).lerp(V3(...p1), k).toArray(), look: V3(...l0).lerp(V3(...l1), k).toArray() }; };
   // A  S0 hook: low and fast up Putah Creek toward the rising dam
-  dir.follow(0, (t, u) => { const k = u, kl = ease.inOut(clamp(u * 1.15)); return { pos: [lerp(370, 130, k), lerp(9.5, 30, ease.in(k)), lerp(-26, -10, ease.in(k))], look: [lerp(250, 10, kl), lerp(9, 55, kl), lerp(-36, 0, kl)] }; });
+  dir.follow(0, (t, u) => { const k = u, kl = clamp(u * 1.8), w = 1 - ease.in(k); return { pos: [lerp(420, 130, k), lerp(10, 30, ease.in(k)) + 2 * Math.sin(u * 17) * w, lerp(-24.5 + 2.5 * Math.sin(u * 13) * w, -10, ease.in(k))], look: [lerp(330, 10, kl), lerp(6, 55, kl), lerp(-60, 0, kl)] }; });
   // B  S1 thin arch, arrows into the rock (from above the lake)
   dir.follow(T0(1), orbitF(V3(10, 0, 0), 175, 135, 175, 150, -2.25, -1.35, [20, 70, 0]));
   // C  S2-S3 rain, lake climbing toward the crest

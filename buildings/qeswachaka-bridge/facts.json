@@ -1,0 +1,25 @@
+{
+ "building": "Qeswachaka Rope Bridge",
+ "city": "Canas province, Cusco region, Peru",
+ "architect": "Inca engineers; renewed by four Quechua communities",
+ "year": "Inca era, renewed every year",
+ "facts": [
+  {"claim": "Rope suspension bridge over a gorge of the Apurimac River in the southern Peruvian Andes, renewed every year with Inca techniques and raw materials", "source": "https://ich.unesco.org/en/RL/knowledge-skills-and-rituals-related-to-the-annual-renewal-of-the-qeswachaka-bridge-00594"},
+  {"claim": "The bridge is about 30 m (100 ft) long", "value": 30, "source": "https://americanindian.si.edu/nk360/inka/pdf/Inka-poster.pdf (Smithsonian NMAI poster 'Q'eswachaka: A living legacy of Inka engineering'); Structurae and Wikipedia give a 28 m span", "note": "sources range 28-36 m; spoken as 'about thirty metres'"},
+  {"claim": "Suspended about 15 m (50 ft) above the river", "value": 15, "source": "https://americanindian.si.edu/nk360/inka/pdf/Inka-poster.pdf", "note": "other sources give 18-30 m; we use the Smithsonian figure"},
+  {"claim": "Made from ichu grass (Jarava ichu), twisted into cords (q'oya)", "source": "https://www.nationalgeographic.com/travel/article/inca-grass-rope-bridge-qeswachaka-unesco"},
+  {"claim": "Each rope is made from 30 small cords, and three of these ropes are braided to form each cable that supports the bridge", "value": 30, "source": "https://americanindian.si.edu/inkaroad/engineering/video/bridge-qeswachaka.html (Smithsonian 'The Bridge at Q'eswachaka' video transcript); same structure at http://naturalhomes.org/qeswachaka-bridge.htm"},
+  {"claim": "Three ropes are braided into one cable", "value": 3, "source": "https://americanindian.si.edu/inkaroad/engineering/video/bridge-qeswachaka.html"},
+  {"claim": "Derived: 3 ropes x 30 cords = 90 cords per main cable", "value": 90, "source": "derived from the Smithsonian transcript (30 cords per rope, 3 ropes per cable)", "derived": true},
+  {"claim": "Six main cables: four form the floor, two above serve as handrails, each lashed to stone anchors on either bank", "value": 6, "source": "https://www.smithsonianmag.com/blogs/national-museum-american-indian/2017/08/05/qeswachaka-last-inka-suspension-bridge/"},
+  {"claim": "Four cables for the floor", "value": 4, "source": "https://www.smithsonianmag.com/blogs/national-museum-american-indian/2017/08/05/qeswachaka-last-inka-suspension-bridge/"},
+  {"claim": "Two handrail cables", "value": 2, "source": "https://www.smithsonianmag.com/blogs/national-museum-american-indian/2017/08/05/qeswachaka-last-inka-suspension-bridge/"},
+  {"claim": "The work is directed by the chakaruwak (bridge master)", "source": "https://americanindian.si.edu/inkaroad/engineering/video/bridge-qeswachaka.html"},
+  {"claim": "The old bridge is left until new cables are across, then cut so it falls into the river", "source": "https://www.smithsonianmag.com/blogs/national-museum-american-indian/2017/08/05/qeswachaka-last-inka-suspension-bridge/"},
+  {"claim": "The annual renewal lasts only three days", "value": 3, "source": "https://ich.unesco.org/en/RL/knowledge-skills-and-rituals-related-to-the-annual-renewal-of-the-qeswachaka-bridge-00594"},
+  {"claim": "Rebuilt every year in early June", "source": "https://www.smithsonianmag.com/blogs/national-museum-american-indian/2017/08/05/qeswachaka-last-inka-suspension-bridge/"},
+  {"claim": "Connects four Quechua-speaking communities: Huinchiri, Chaupibanda, Choccayhua and Ccollana", "value": 4, "source": "https://www.nationalgeographic.com/travel/article/inca-grass-rope-bridge-qeswachaka-unesco"},
+  {"claim": "Quechua communities have built and rebuilt the bridge the same way for more than 500 years", "value": 500, "source": "https://www.smithsonianmag.com/blogs/national-museum-american-indian/2017/08/05/qeswachaka-last-inka-suspension-bridge/"},
+  {"claim": "Inscribed in 2013 on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity", "value": 2013, "source": "https://ich.unesco.org/en/Decisions/8.COM/8.22"}
+ ]
+}
