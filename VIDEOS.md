@@ -1,6 +1,6 @@
 # All videos
 
-294 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+295 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -138,6 +138,7 @@
 | [Jeddah Tower (formerly Kingdom Tower)](videos/jeddah-tower.mp4) | Jeddah | under construction; completion targeted for 2028 | 80 s | [source](buildings/jeddah-tower/) |
 | [Jewel Changi Airport](videos/jewel-changi-airport.mp4) | Singapore | 2019 | 71 s | [source](buildings/jewel-changi-airport/) |
 | [Kansai International Airport](videos/kansai-airport.mp4) | Osaka | 1994 | 79 s | [source](buildings/kansai-airport/) |
+| [Kinderdijk Windmills](videos/kinderdijk-windmills.mp4) | Kinderdijk, Alblasserwaard, Netherlands | 1740 | 78 s | [source](buildings/kinderdijk-windmills/) |
 | [Kingdom Centre](videos/kingdom-centre.mp4) | Riyadh | 2002 | 70 s | [source](buildings/kingdom-centre/) |
 | [Kinzua Bridge (Kinzua Viaduct)](videos/kinzua-bridge.mp4) | Mount Jewett, McKean County, Pennsylvania | 1882 | 79 s | [source](buildings/kinzua-bridge/) |
 | [Kiruna relocation](videos/kiruna-relocation.mp4) | Kiruna, Sweden | 2025 | 79 s | [source](buildings/kiruna-relocation/) |

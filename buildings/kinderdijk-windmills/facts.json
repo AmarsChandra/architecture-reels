@@ -47,12 +47,6 @@
    "source": "https://en.wikipedia.org/wiki/Nederwaard_Molen_No.2"
   },
   {
-   "claim": "Rounded: a scoop wheel over 6 metres across",
-   "value": 6,
-   "derived": true,
-   "source": "rounded down from 6.3 m / 6.7 m wheel diameters"
-  },
-  {
    "claim": "The 19 mills were built in 1738 and 1740; the mills move water from the lower polders into reservoirs, and the reservoirs drained to the river Lek at low water through sluices/locks",
    "value": 19,
    "source": "https://en.wikipedia.org/wiki/Kinderdijk_windmills"

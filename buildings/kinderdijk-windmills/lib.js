@@ -173,12 +173,15 @@ export function mill(kit, parent, [x, y, z], { type = 'brick', rot = 0, tailZ = 
 export function steamStation(kit, parent, [x, y, z], rot = 0) {
   const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rot; parent.add(g);
   house(kit, g, [0, 0, 0], 22, 12, 9, 0, 0x9a4b35, 0x3f4a52);
-  for (let k = -3; k <= 3; k++) kit.box(g, [1.6, 4, 0.2], 0xf4f1ea, [k * 2.9, 3, 6.05]);
+  for (let k = -3; k <= 3; k++) { kit.box(g, [1.6, 4, 0.2], 0xf4f1ea, [k * 2.9, 3, 6.05]); kit.box(g, [1.6, 4, 0.2], 0xf4f1ea, [k * 2.9, 3, -6.05]); }
+  for (const sx of [-1, 1]) for (let k = -1; k <= 1; k++) kit.box(g, [0.2, 3.4, 1.5], 0xf4f1ea, [sx * 11.05, 3.2, k * 3.2]);
+  for (let k = -5; k <= 5; k++) kit.box(g, [0.5, 9, 0.4], 0x7e3a28, [k * 2.1, 0, 6.15]);
+  kit.box(g, [3, 4.5, 0.3], 0x2f5d3a, [-9.2, 0, 6.2]);
   const ch = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.8, 26, 10), kit.mat(0x8a4130)); ch.position.set(8, 13, -3); ch.castShadow = true; g.add(ch);
   const puffs = [];
-  for (let k = 0; k < 9; k++) { const p = new THREE.Mesh(new THREE.IcosahedronGeometry(1.6, 1), kit.mat(0xe9edf0, { transparent: true, opacity: 0.85, unique: true })); g.add(p); puffs.push(p); }
+  for (let k = 0; k < 16; k++) { const p = new THREE.Mesh(new THREE.IcosahedronGeometry(2.0, 1), kit.mat(0xe9edf0, { transparent: true, opacity: 0.85, unique: true })); g.add(p); puffs.push(p); }
   g.userData.update = t => puffs.forEach((p, k) => {
-    const u = ((t * 0.32 + k / puffs.length) % 1);
+    const u = ((t * 0.45 + k / puffs.length) % 1);
     p.position.set(8 + u * 10, 26 + u * 16, -3 + Math.sin(u * 5 + k) * 1.5); p.scale.setScalar(0.6 + u * 2.6); p.material.opacity = 0.85 * (1 - u);
   });
   return g;
@@ -188,6 +191,10 @@ export function modernStation(kit, parent, [x, y, z], rot = 0) {
   kit.box(g, [26, 9, 14], 0xcfd4d8, [0, 0, 0]);
   kit.box(g, [26.2, 2.0, 14.2], 0x5f7d95, [0, 5.5, 0], { roughness: 0.3 });
   kit.box(g, [27, 0.8, 15], 0x6d747b, [0, 9, 0]);
+  for (let k = -12; k <= 12; k += 2) for (const sz of [-7.15, 7.15]) kit.box(g, [0.35, 9, 0.35], 0x8a939b, [k, 0, sz]);
+  for (let k = -2; k <= 2; k++) for (const sz of [-1, 1]) kit.box(g, [0.35, 9, 0.35], 0x8a939b, [sz * 13.15, 0, k * 2.8]);
+  for (let k = -1; k <= 1; k++) { kit.box(g, [4, 1.8, 4], 0x9aa1a8, [k * 8, 9.8, 1]); kit.box(g, [3, 0.3, 3], 0x3a4148, [k * 8, 11.6, 1]); }
+  kit.box(g, [6, 5, 0.3], 0x5a6670, [6, 0, 7.2]);
   for (let k = -1; k <= 1; k++) { const p = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 8, 12), kit.mat(0x4a5560)); p.rotation.x = Math.PI / 2; p.position.set(k * 7, 1.8, -10); p.castShadow = true; g.add(p); }
   return g;
 }

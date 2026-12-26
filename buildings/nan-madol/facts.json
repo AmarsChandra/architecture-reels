@@ -1,0 +1,83 @@
+{
+ "building": "Nan Madol",
+ "city": "Pohnpei, Federated States of Micronesia",
+ "architect": "builders of the Saudeleur era (Pohnpeian)",
+ "year": "megalithic construction c. 1200-1600 CE",
+ "facts": [
+  {
+   "claim": "Nan Madol is a series of 99 artificial islets off the south-east shore of Pohnpei Island, built on a coral reef flat",
+   "value": 99,
+   "source": "https://whc.unesco.org/en/list/1503"
+  },
+  {
+   "claim": "Other counts: about 92 islets in the site core (Wikipedia), 'close to 100' (Smarthistory), 'more than 100' (UNESCO); the count depends on which islets are included. We speak UNESCO's 99.",
+   "source": "https://en.wikipedia.org/wiki/Nan_Madol"
+  },
+  {
+   "claim": "Islets were made by placing large rocks and fill on the submerged coral reef; separated by a web of tidal canals (name roughly 'within the intervals')",
+   "source": "https://www.nps.gov/places/nan-madol.htm"
+  },
+  {
+   "claim": "Walls use prismatic columnar basalt laid in alternating header and stretcher courses (log-cabin / crisscross), with coral rubble fill; no mortar",
+   "source": "https://en.wikipedia.org/wiki/Nan_Madol"
+  },
+  {
+   "claim": "Basalt stones placed on top of each other in a crisscross pattern form the walls",
+   "source": "https://www.cia.gov/the-world-factbook/countries/micronesia-federated-states-of/images/"
+  },
+  {
+   "claim": "Columnar jointing: cooling lava contracts and cracks into regular polygonal prisms; Nan Madol columns are naturally pentagonal or hexagonal (six-sided)",
+   "value": 6,
+   "source": "https://en.wikipedia.org/wiki/Columnar_jointing ; https://www.smithsonianmag.com/travel/nan-madol-the-city-built-on-coral-reefs-147288758/"
+  },
+  {
+   "claim": "Basalt columns up to 20 feet long, brought from the other side of the island",
+   "source": "https://www.smithsonianmag.com/travel/nan-madol-the-city-built-on-coral-reefs-147288758/"
+  },
+  {
+   "claim": "Rounded: 20 ft = 6.1 m, spoken as 'about six metres' (Skeptoid also gives the biggest columns as about 6 m long)",
+   "value": 6,
+   "derived": true,
+   "source": "derived from the Smithsonian 20 ft figure; https://skeptoid.com/episodes/4865"
+  },
+  {
+   "claim": "The heaviest basalt pieces are estimated at about 45,000 kg (100,000 lb) each; spoken as 'around forty five tonnes'. Estimates vary (Atlas Obscura up to 50 t; Skeptoid argues a 6 m column is nearer 3 t, so the heaviest pieces are boulders/cornerstones)",
+   "value": 45,
+   "derived": true,
+   "source": "https://www.cia.gov/the-world-factbook/countries/micronesia-federated-states-of/images/ ; https://www.nps.gov/places/nan-madol.htm"
+  },
+  {
+   "claim": "Columns were quarried on Pohnpei itself, on the opposite side of the island from Nan Madol (XRF sourcing study)",
+   "source": "https://pacificarchaeology.org/index.php/journal/article/view/68"
+  },
+  {
+   "claim": "On the mortuary islet Nandauwas, walls 5.5-7.5 m (18-25 ft) high surround a central tomb enclosure; top figure 7.5 m spoken as 'about seven and a half metres'",
+   "value": 7.5,
+   "source": "https://en.wikipedia.org/wiki/Nan_Madol"
+  },
+  {
+   "claim": "UNESCO nomination: monumental stone structures, some with walls 6-7 metres high",
+   "source": "https://webarchive.unesco.org/web/20190614143617/http://whc.unesco.org/uploads/nominations/1503.pdf"
+  },
+  {
+   "claim": "Total basalt used estimated at roughly 750,000 metric tons (archaeologist Rufino Mauricio's estimate, widely repeated; an estimate, not a measurement)",
+   "value": 750000,
+   "source": "https://smarthistory.org/?p=31902 ; https://explorersweb.com/exploration-mysteries-nan-madol/"
+  },
+  {
+   "claim": "Megalithic construction began around AD 1180-1200 (UNESCO: 1200-1500 CE; NPS: built around 1200); spoken as 'around the year twelve hundred'",
+   "value": 1200,
+   "derived": true,
+   "source": "https://whc.unesco.org/en/list/1503 ; https://www.nps.gov/places/nan-madol.htm"
+  },
+  {
+   "claim": "How the columns were moved is unresolved: rafts (possibly at high tide) are the leading idea but undemonstrated; ropes, levers and ramps also proposed. Local oral tradition credits two sorcerers. (two sorcerer brothers in the oral tradition; mentioned once, neutrally)",
+   "source": "https://explorersweb.com/exploration-mysteries-nan-madol/ ; https://smarthistory.org/?p=31902",
+   "value_legend_figures": 2
+  },
+  {
+   "claim": "Breakwaters and seawalls protected the islets from surging tides",
+   "source": "https://smarthistory.org/?p=31902"
+  }
+ ]
+}

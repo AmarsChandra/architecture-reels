@@ -1,0 +1,93 @@
+{
+ "slug": "nan-madol",
+ "title": "How Nan Madol was designed",
+ "sentences": [
+  {
+   "text": "Your king wants a stone capital off an island in Micronesia, but all you get is a shallow reef.",
+   "visual": "fast low glide over the reef past coral heads and outrigger canoes toward an empty lagoon, king points"
+  },
+  {
+   "text": "So you start simple, and dump loose rocks straight onto the reef.",
+   "visual": "canoes tip rocks into a lumpy heap on the reef"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the heap, Gus lands on top"
+  },
+  {
+   "text": "Every high tide washes over it and spreads it across the lagoon.",
+   "visual": "tide surge sweeps over the heap, rocks scatter and sink, worker bubble"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "fast move across the bay toward the island cliff"
+  },
+  {
+   "text": "On the main island, Pohnpei, cooling lava cracked into long, six-sided columns of basalt.",
+   "say": "On the main island, Pohn-pay, cooling lava cracked into long, six-sided columns of basalt.",
+   "visual": "cliff of glowing columns cools from orange to black and splits, label BASALT COLUMNS"
+  },
+  {
+   "text": "The longest run about six metres, and the heaviest stones are estimated at around forty five tonnes.",
+   "visual": "one column lying on the shore beside tiny people, labels 6 m and 45 t"
+  },
+  {
+   "text": "Trouble is, stone logs stacked side by side just roll apart.",
+   "visual": "columns stacked parallel roll off the platform, warning"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on the loose columns"
+  },
+  {
+   "text": "You lay them like a log cabin, one layer along the wall, the next across it, and no mortar at all.",
+   "visual": "crisscross wall rises layer by layer, NO MORTAR label"
+  },
+  {
+   "text": "Then you pack the middle with coral rubble, so the platform rises above the tide.",
+   "visual": "coral chunks pour into the enclosure, platform lifts above the water, CORAL FILL label"
+  },
+  {
+   "text": "But one platform is not a city.",
+   "visual": "pull back: lonely islet on a huge reef"
+  },
+  {
+   "text": "So you build ninety nine of them, with canals between, like streets of water.",
+   "visual": "orbit as islets pop up in a grid, canoes glide down canals, 99 label"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly low along a canal between walls"
+  },
+  {
+   "text": "On Nandauwas, the royal tomb islet, the crisscross walls climb about seven and a half metres.",
+   "say": "On Nahn-dow-ahss, the royal tomb islet, the crisscross walls climb about seven and a half metres.",
+   "visual": "double-walled enclosure rises, corners sweep up, person for scale, 7.5 m label"
+  },
+  {
+   "text": "How the columns got here is still debated, maybe rafts at high tide, then levers and ramps.",
+   "visual": "raft carrying a column drifts in, workers lever it up a log ramp, RAFTS? RAMPS? labels"
+  },
+  {
+   "text": "Local legend credits two sorcerers, while archaeologists keep testing ideas.",
+   "visual": "orbit around the raft and ramp crew, STILL DEBATED label"
+  },
+  {
+   "text": "Gus the pigeon builds his nest the same crisscross way, and when the wind hits, it's the last nest standing.",
+   "visual": "Gus stacks twigs crisscross on a wall top, wind gust scatters a messy nest beside it, Gus's stays"
+  },
+  {
+   "text": "For the grand finale, starting around the year twelve hundred, builders moved an estimated seven hundred and fifty thousand tonnes of rock.",
+   "visual": "time-lapse: rafts arrive, walls grow across the city, 750,000 t label"
+  },
+  {
+   "text": "And that, my friend, is how you design Nan Madol in Pohnpei.",
+   "say": "And that, my friend, is how you design Nahn Mah-doll in Pohn-pay.",
+   "visual": "golden hour hero shot over Nandauwas, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus lands on the Nandauwas wall, Next? bubble"
+  }
+ ]
+}

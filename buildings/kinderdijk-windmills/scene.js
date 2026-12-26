@@ -64,6 +64,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (let k = 0; k < 10; k++) spouts.push({ m: kit.box(scene, [0.9, 0.9, 1.6], 0xeef8ff, [0, 0, 0], { roughness: 0.4 }), z, k });
   }
 
+  // station yard: service road with cars and workers, tree clumps (all only seen in S17)
+  const yard = new THREE.Group(); scene.add(yard);
+  kit.box(yard, [6, 0.1, 120], 0x7d838a, [-146, 0, -110]);
+  const rY = rng(77);
+  for (let i = 0; i < 40; i++) { const z = -60 - rY() * 100, x = rY() < 0.5 ? -182 + rY() * 4 : -136 + rY() * 10; kit.tree(yard, [x, 0, z], 1.4 + rY() * 1.2); }
+  for (let i = 0; i < 8; i++) kit.tree(yard, [-158 + rY() * 8, 0, -96 - rY() * 6], 1.2 + rY());
+  const yardCars = [], yardPeople = [];
+  for (let i = 0; i < 6; i++) yardCars.push(kit.car(yard, [0, 0.05, 0], P.cars[(i + 2) % P.cars.length], 0));
+  for (let i = 0; i < 12; i++) yardPeople.push(kit.person(yard, [0, 0, 0], 1));
+  for (let z = -62; z > -160; z -= 4) kit.box(yard, [0.2, 1.2, 0.2], 0x6b5a48, [-142.5, 0, z]);
+  on(t => {
+    yard.visible = t >= T0(17) - 0.01;
+    if (!yard.visible) return;
+    yardCars.forEach((c, i) => { const v = i % 2 ? 7 : -6, z = -165 + (((i * 31 + v * t) % 110) + 110) % 110; c.position.set(-146 + (i % 2 ? 1.3 : -1.3), 0.05, z); c.rotation.y = v > 0 ? -Math.PI / 2 : Math.PI / 2; });
+    yardPeople.forEach((p, i) => { const v = i % 2 ? 1.4 : -1.2, z = -150 + (((i * 17 + v * t) % 90) + 90) % 90; p.position.set(-150.5 - (i % 3) * 0.8, 0, z); });
+  });
+
   // ---------------- the polder (everything in it sinks in S6) ----------------
   const polder = new THREE.Group(); scene.add(polder);
   kit.plane(polder, [900, 700], P.grass, [284, 0, 358]);
@@ -340,7 +357,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [lk.x + lerp(6, 9, k), lk.y + 1.5, gh.z + lerp(17, 21, k)], look: [lk.x, lk.y, lk.z] };
   });
   // S17 pumping stations take over
-  dir.follow(T0(17), (t, u) => { const k = cr(u); return { pos: [lerp(-104, -122, k), lerp(24, 13, k), lerp(-8, -78, k)], look: [lerp(-160, -172, k), lerp(6, 3, k), lerp(-80, -114, k)] }; });
+  dir.follow(T0(17), (t, u) => { const k = cr(u); const a = lerp(0.3, 2.2, k), r = lerp(56, 44, k); return { pos: [-166 + Math.sin(a) * r, lerp(19, 12, k), -98 + Math.cos(a) * r], look: [-168, lerp(11, 6, k), lerp(-84, -112, k)] }; });
   // S18-S19 golden hour along the low canal, then up to Gus on a cap
   const cap7 = R1[7];
   dir.follow(T0(18), (t, u) => {

@@ -1,0 +1,88 @@
+{
+ "slug": "eads-bridge",
+ "title": "How the Eads Bridge was designed",
+ "sentences": [
+  {
+   "text": "You must bridge the wide, muddy Mississippi at St. Louis, without blocking a single steamboat.",
+   "say": "You must bridge the wide, muddy Mississippi at Saint Louis, without blocking a single steamboat.",
+   "visual": "low skim along the river: paddle steamers with smoke, levee crowds, city skyline"
+  },
+  {
+   "text": "So you start simple, with a row of short wooden spans on skinny piers.",
+   "visual": "wooden truss spans on timber piers pop up across the river"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "steamboat chugs toward the timber piers"
+  },
+  {
+   "text": "The riverboat captains demand fifty feet of headroom and a middle span of at least three hundred feet.",
+   "visual": "steamboat stack hits the low deck, captain bubble, 50 FT / 300 FT"
+  },
+  {
+   "text": "So you go huge, with just three arches, five hundred and two, five hundred and twenty, and five hundred and two feet long.",
+   "visual": "timber spans vanish, three ghost arches spring pier to pier, span labels"
+  },
+  {
+   "text": "Trouble is, the riverbed is loose sand, and every flood scours it out, right where your piers would stand.",
+   "visual": "cutaway of riverbed: sand swirls away from a pier base, scour hole"
+  },
+  {
+   "text": "So every pier must reach solid bedrock.",
+   "visual": "cutaway: deep sand down to grey bedrock"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "giant iron box hangs over the river from a crane"
+  },
+  {
+   "text": "You build a giant iron box, open at the bottom, and pump in compressed air to hold back water and sand.",
+   "visual": "caisson lowered, air bubbles, chamber clear of water"
+  },
+  {
+   "text": "Crews dig underneath while the stone pier grows on top, so the whole thing sinks.",
+   "visual": "cutaway: workers shovel inside, stone courses stack, caisson sinks"
+  },
+  {
+   "text": "The deepest one, on the Illinois side, reaches nearly one hundred and ten feet below the water.",
+   "visual": "depth gauge runs down to 110 FT, caisson lands on bedrock"
+  },
+  {
+   "text": "But air that squeezed has a catch: workers who come up too fast can get decompression sickness, the bends.",
+   "visual": "airlock shaft, pressure gauge needle climbs, warning label THE BENDS"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "stone piers stand finished in the river"
+  },
+  {
+   "text": "With no scaffolding allowed in the river, you build each arch outward from the piers, hanging pieces from temporary towers.",
+   "visual": "steel arch tubes cantilever out from both piers, held by tie rods from wooden towers"
+  },
+  {
+   "text": "And the arches are steel, among the first big bridges ever to use it.",
+   "visual": "close on steel tube ribs, the two halves meet, STEEL label"
+  },
+  {
+   "text": "Gus lands on a half built arch, convinced he's the only thing holding it up.",
+   "visual": "Gus lands on the arch tip, bubble 'You're welcome'"
+  },
+  {
+   "text": "For the grand finale, the city wants proof, and the famous story says an elephant was walked across first.",
+   "visual": "elephant walks across the finished deck, crowd watches"
+  },
+  {
+   "text": "Then fourteen locomotives roll onto the arches, the bridge holds, and in eighteen seventy four it opens.",
+   "visual": "locomotives with smoke roll across the lower deck, 14 LOCOMOTIVES, 1874"
+  },
+  {
+   "text": "And that, my friend, is how you design the Eads Bridge in St. Louis.",
+   "say": "And that, my friend, is how you design the Eeds Bridge in Saint Louis.",
+   "visual": "golden hour fly past along the arches, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the arch crown, Next? bubble"
+  }
+ ]
+}

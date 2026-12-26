@@ -1,0 +1,75 @@
+{
+ "building": "Eads Bridge",
+ "city": "St. Louis",
+ "architect": "James B. Eads (engineer)",
+ "year": 1874,
+ "facts": [
+  {
+   "claim": "Steamboat interests (rivermen) demanded a 300-foot center span with fifty (50) feet of clearance; Eads's design exceeded this",
+   "value": [300, 50],
+   "source": "https://www.museum.state.il.us/RiverWeb/landings/Ambot/TECH/TECH17.htm"
+  },
+  {
+   "claim": "Steamboat interests lobbied for restrictions requiring unusually long spans and tall clearances",
+   "source": "https://en.wikipedia.org/wiki/Eads_Bridge"
+  },
+  {
+   "claim": "Three steel arch spans: 502 ft, 520 ft (center) and 502 ft, carried on stone piers anchored to bedrock",
+   "value": [502, 520, 502],
+   "source": "https://www.stlouis-mo.gov/government/departments/planning/cultural-resources/city-landmarks/eads-bridge.cfm"
+  },
+  {
+   "claim": "The arches were longer than any span standing at the time",
+   "source": "https://sah-archipedia.org/node/15675"
+  },
+  {
+   "claim": "Piers carried down through the sandy riverbed to bedrock; Eads Bridge called the first Mississippi bridge designed on a rational basis for scour (sand-bed channels scour rapidly in high flows)",
+   "source": "https://www.nap.edu/read/22779/chapter/5"
+  },
+  {
+   "claim": "Eads used the first large pneumatic caissons in the United States; their sinking was the deepest subaqueous construction in the world at the time",
+   "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/eads-bridge"
+  },
+  {
+   "claim": "Pneumatic caisson: compressed air keeps water and sand out of a working chamber while crews dig beneath; masonry built on top sinks it to bedrock (east pier reached bedrock 28 Feb 1870)",
+   "source": "https://www.pbs.org/wgbh/americanexperience/features/eads-building-bridge-pier/"
+  },
+  {
+   "claim": "Eastern abutment caisson reached a greatest immersion of 109.7 ft, the greatest depth the pneumatic process had been worked; Structure magazine: the east abutment had to reach a depth of 110 feet",
+   "value": 109.7,
+   "source": "https://corpora.tika.apache.org/base/docs/govdocs1/410/410840.pdf"
+  },
+  {
+   "claim": "Rounded for narration: 'nearly one hundred and ten feet' = 109.7 ft rounded",
+   "value": 110,
+   "derived": true,
+   "source": "derived from the 109.7 ft immersion figure above"
+  },
+  {
+   "claim": "Workers in the high-pressure caissons suffered caisson disease (decompression sickness, 'the bends') when leaving the chamber",
+   "source": "https://www.pbs.org/wgbh/americanexperience/features/eads-building-bridge-pier/"
+  },
+  {
+   "claim": "Falsework could not be used because it would obstruct river traffic; the arches were cantilevered out from the piers, supported by temporary wooden towers and links, until closed (1873)",
+   "source": "https://www.aisc.org/globalassets/modern-steel/archives/2011/03/2011v03_eads_bridge.pdf"
+  },
+  {
+   "claim": "First large-scale use of structural steel in a bridge; first bridge built entirely by cantilever methods; first to use hollow tubular chord members",
+   "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/eads-bridge"
+  },
+  {
+   "claim": "Famous story: an elephant was led across on June 14, 1874, because elephants were popularly believed to refuse unsafe structures",
+   "source": "https://www.press.uillinois.edu/wordpress/200-years-of-illinois-eads-and-elephants/"
+  },
+  {
+   "claim": "Load test with 14 locomotives borrowed from railroad companies (accounts differ on whether together or one at a time)",
+   "value": 14,
+   "source": "https://www.pbs.org/wgbh/americanexperience/features/eads-st-louis-bridge-opening-and-disasters/"
+  },
+  {
+   "claim": "Opened/dedicated July 4, 1874 (eighteen seventy four); railroad on the lower deck, road and walkways on the upper deck",
+   "value": 1874,
+   "source": "https://sah-archipedia.org/node/15675"
+  }
+ ]
+}
