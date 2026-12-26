@@ -1,6 +1,6 @@
 # All videos
 
-327 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+328 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -42,6 +42,7 @@
 | [The Big Pineapple (former Sunshine Plantation)](videos/big-pineapple.mp4) | Woombye, Queensland, Australia | 1971 | 72 s | [source](buildings/big-pineapple/) |
 | [Binoculars Building (Chiat/Day Building)](videos/binoculars-building.mp4) | 340 Main Street, Venice, Los Angeles, California, USA | 1991 | 67 s | [source](buildings/binoculars-building/) |
 | [Biosphere 2](videos/biosphere-2.mp4) | Oracle, Arizona | 1991 | 79 s | [source](buildings/biosphere-2/) |
+| [Bloukrans Bridge](videos/bloukrans-bridge.mp4) | Tsitsikamma, on the Eastern Cape / Western Cape border, South Africa | built February 1980 to June 1983 (not spoken; some sources give 1984 as the opening year) | 80 s | [source](buildings/bloukrans-bridge/) |
 | [Bosco Verticale (Vertical Forest)](videos/bosco-verticale.mp4) | Milan | 2014 | 81 s | [source](buildings/bosco-verticale/) |
 | [Bosjes Chapel](videos/bosjes-chapel.mp4) | Bosjes Farm, Witzenberg district, Western Cape, South Africa | 2016 | 77 s | [source](buildings/bosjes-chapel/) |
 | [Brooklyn Bridge](videos/brooklyn-bridge.mp4) | New York | 1883 | 80 s | [source](buildings/brooklyn-bridge/) |

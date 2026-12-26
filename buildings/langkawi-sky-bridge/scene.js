@@ -114,7 +114,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (const s of [-1, 1]) kit.rod(susp, [s * TX, TH, zz], [s * 100, 6, zz * 2], 0.35, 0x8e959c);
   }
   susp.visible = false;
-  const anchors = [-1, 1].map(s => { const g = kit.box(scene, [22, 14, 18], 0xb9b2a6, [s * 102, 0, 0]); g.userData.s = s; g.visible = false; return g; });
+  const anchors = [-1, 1].map(s => { const g = kit.box(scene, [26, 16, 22], 0xa9a196, [s * 102, 0, 0]); g.userData.s = s; g.visible = false; return g; });
   const lblNoRoom = kit.label(scene, 'NO ROOM!', [0, 0, 0], 5, { color: '#ff5a3c', stroke: '#ffffff' }); lblNoRoom.visible = false;
 
   // ---------------- S7-S9: pad, pylon, cables, ghost deck ----------------
@@ -189,7 +189,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const walkers = [];
   const rW = rng(9);
   for (let n = 0; n < 34; n++) { const w = kit.person(scene, [0, 0, 0]); w.visible = false; walkers.push({ w, u0: rW(), v: (rW() < 0.5 ? -1 : 1) * (0.009 + rW() * 0.006), off: (rW() - 0.5) * 1.2 }); }
-  const lbl125 = kit.label(scene, '125 m', [0, 9, 16], 7); lbl125.visible = false;
+  const lbl125 = kit.label(scene, '125 m', [0, 9, 16], 1); lbl125.visible = false;
   const gus = kit.pigeon(scene, 1.8); gus.visible = false;
   const bubIdea = kit.bubble(scene, 'My idea.', [0, 0, 0], 2.6); bubIdea.visible = false;
   const glassFans = [];
@@ -318,8 +318,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       o.w.position.copy(deckP(uu).addScaledVector(deckN(uu), o.off)); o.w.position.y = Math.abs(Math.sin(t * 7 + n)) * 0.08;
     });
     const n125 = at(/^125/, T0(15)) ?? T0(15) + 2.5;
-    lbl125.userData.home = V(0, 9, 16);
-    vis(lbl125, t, n125, T0(16)); if (lbl125.visible) pop(lbl125, t, n125);
+    vis(lbl125, t, n125, T0(16)); lbl125.userData.popK = lbl125.visible ? prog(t, n125, 0.45, ease.back) : 0;
 
     // S17 glass panels in the middle segment
     SEG_C.floors.forEach((f, j) => { f.material = t >= T0(17) + 0.3 + j * 0.12 ? glassMat : floorMat; });
@@ -369,9 +368,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [lerp(10, 18, k), lerp(4, -58, k), lerp(16, 26, k)], look: [lerp(0, -4, k), lerp(-6, -78, k), lerp(0, 2, k)] };
   });
   // S5 suspension option: wide arc
-  dir.add({ t0: T0(5), orbit: { center: [0, -5, 0], radius: 150, radius2: 125, height: 25, height2: 34, a0: 0.55, a1: 0.25, lookY: 2 }, push: 0 });
+  dir.add({ t0: T0(5), orbit: { center: [0, -2, 0], radius: 105, radius2: 80, height: 14, height2: 24, a0: 0.75, a1: 0.05, lookY: 6 }, push: 0 });
   // S6 anchors on the tiny summit of peak B
-  dir.add({ t0: T0(6), from: { pos: [140, 30, 60], look: [102, 6, 0] }, to: { pos: [124, 14, 40], look: [104, 8, 0] }, drift: 0.3 });
+  dir.add({ t0: T0(6), orbit: { center: [102, 6, 0], radius: 50, radius2: 32, height: 22, height2: 12, a0: 1.25, a1: -0.15, lookY: 4 }, push: 0 });
   // S7-S8: push to the pad, then rise with the pylon
   dir.follow(T0(7), (t, u) => {
     const k = ease.cruise(u);
@@ -410,20 +409,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(16), orbit: { center: TIP, radius: 17, radius2: 9, height: 4, height2: 2.2, a0: 1.9, a1: 0.9, lookY: 1.6 }, push: 0 });
   // S17 look down through the glass
   dir.follow(T0(17), (t, u) => {
-    const uu = lerp(0.38, 0.6, u), p = deckP(uu);
-    const pos = p.clone().addScaledVector(deckN(uu), 2.6).add(V(0, 8.5, 0));
+    const uu = lerp(0.43, 0.555, u), p = deckP(uu);
+    const pos = p.clone().addScaledVector(deckN(uu), 2.4).add(V(0, 6.8, 0));
     const look = deckP(uu + 0.05).addScaledVector(deckN(uu), -0.5).add(V(0, -6, 0));
     return { pos: pos.toArray(), look: look.toArray() };
   });
   // S18 golden-hour hero
-  dir.add({ t0: T0(18), from: { pos: [-95, 30, 128], look: [0, 0, 6] }, to: { pos: [-62, 14, 92], look: [0, 2, 6] }, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(18), from: { pos: [-78, 24, 100], look: [0, 0, 6] }, to: { pos: [-36, 8, 58], look: [0, 3, 6] }, push: 0, drift: 0.4 });
   // S19 move in alongside Gus on the handrail; he sits low in frame (≈ 70% height)
   dir.follow(T0(19), (t, u) => {
     const k = ease.cruise(u), tg = deckT(GUS_U), n = deckN(GUS_U);
-    const pos = gusRail.clone().addScaledVector(n, lerp(12.5, 9.5, k)).addScaledVector(tg, lerp(-5, -1.5, k)).add(V(0, lerp(10, 8, k), 0));
+    const pos = gusRail.clone().addScaledVector(n, lerp(10, 7.5, k)).addScaledVector(tg, lerp(-4.5, -1, k)).add(V(0, lerp(6.5, 5.4, k), 0));
     const g = gusRail.clone().add(V(0, 1.0, 0));
     const dv = g.clone().sub(pos).normalize(), ax = dv.clone().cross(V(0, 1, 0)).normalize();
-    dv.applyAxisAngle(ax, 0.21);
+    dv.applyAxisAngle(ax, 0.3);
     const look = pos.clone().addScaledVector(dv, 10);
     return { pos: pos.toArray(), look: look.toArray() };
   });
@@ -449,6 +448,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     title.visible = tk > 0.001 && t < T0(19); sub.visible = sk > 0.001 && t < T0(19);
     title.userData.popK = tk; sub.userData.popK = sk;
     if (lbl660.visible) hud(lbl660, 0.8, 0.15);
+    if (lbl125.visible) hud(lbl125, 0.2, 0.15);
     if (title.visible) hud(title, 0.14, 0.13); if (sub.visible) hud(sub, 0.27, 0.08);
     // Next? bubble beside Gus's head (final shot)
     if (t >= T0(19) + 0.6) {
@@ -460,7 +460,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // keep world labels out of the caption band
     camera.getWorldDirection(fwd); upV.setFromMatrixColumn(camera.matrixWorld, 1);
     scene.traverseVisible(o => {
-      if (!o.isSprite || o.renderOrder !== 10 || o === title || o === sub || o === lbl660) return;
+      if (!o.isSprite || o.renderOrder !== 10 || o === title || o === sub || o === lbl660 || o === lbl125) return;
       if (!o.userData.home) o.userData.home = o.position.clone();
       o.position.copy(o.userData.home); o.updateMatrixWorld();
       v.copy(o.position).sub(camera.position); const d = v.dot(fwd); if (d <= 0.5) return;
@@ -477,6 +477,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (const tr of grid.get(gk(c.x, c.z)) || []) { const s = tr[3]; if (Math.hypot(c.x - tr[0], c.z - tr[2]) < 2.2 * s && c.y < tr[1] + 4.6 * s) why = 'tree'; }
     if (t >= T0(9) && distToDeck(c.x, c.z) < 2.6 && c.y > -2 && c.y < 1.6) why = 'deck';
     if (t >= T0(8)) { const A = V(...PAD), B = tipW, ab = B.clone().sub(A), kq = clamp(c.clone().sub(A).dot(ab) / ab.lengthSq()); if (A.clone().addScaledVector(ab, kq).distanceTo(c) < 3) why = 'pylon'; }
+    if (t >= T0(9)) for (const cb of cables) { if (!cb.visible) continue; const A = tipW, ab = cb.userData.h.clone().sub(A), kq = clamp(c.clone().sub(A).dot(ab) / ab.lengthSq()); if (A.clone().addScaledVector(ab, kq).distanceTo(c) < 1.6) why = 'cable'; }
     if (why) { const s = Math.floor(t * 4) / 4; if (!collide.has(s)) { collide.add(s); console.error(`CAMERA IN ${why} at t=${t.toFixed(2)}`); } }
   });
 

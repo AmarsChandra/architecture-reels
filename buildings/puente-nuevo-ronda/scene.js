@@ -187,9 +187,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (const y of [-12.9, -11.0, -9.1]) for (const s2 of [-1, 1]) kit.box(front, [8.4, 0.12, 0.12], 0xa48e6a, [s2 * 5.25, y, 7.02], { material: frontMat2 });
   for (let x = -9; x < 9.5; x += 2.3) if (Math.abs(x) > 1.4) kit.box(front, [0.12, 1.75, 0.12], 0xa48e6a, [x + (Math.round(x) % 2 ? 0.6 : 0), -12.75, 7.02], { material: frontMat2 });
   const guard = kit.person(chamber, [0, -12.5, 5.2], 1.0); guard.visible = false;
-  // window openings at x = -3.75..-0.75? -> windows at x in [-1,1] and [-7,-3.5]... (dark recess)
-  const recess = kit.mat(0x2e2a26);
-  for (const x of [-5.25 - 2.5, 0, 5.25 + 2.5]) {}
   // deck, parapets, road
   const deck = new THREE.Group(); scene.add(deck);
   const XD = aWall(0) + 3;
@@ -202,9 +199,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- construction kit: quarry, derricks, treadwheels, hoisted blocks ----------------
   const quarry = new THREE.Group(); scene.add(quarry);
   const QX = -14, QZ = 32, QY = height(QX, QZ);
-  kit.box(quarry, [5, 3.5, 4], 0xe3d6bb, [QX - 1, QY - 0.5, QZ + 5]);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 3 - (i % 2); j++) kit.box(quarry, [1.5, 1.1, 1.3], STONE[(i * 2 + j) % 5], [QX - 3 + i * 1.6, QY - 0.4 + j * 1.15, QZ + 5 + (j % 2) * 0.3]);
+  const qMore = []; for (let n = 0; n < 10; n++) { const x = QX - 3 + (n % 5) * 1.7, z = QZ - 4 - Math.floor(n / 5) * 2.2; qMore.push(kit.box(quarry, [1.4, 0.9, 1.1], STONE[(n + 2) % 5], [x, height(x, z), z])); }
   const qBlocks = []; for (let n = 0; n < 7; n++) qBlocks.push(kit.box(quarry, [1.6, 1.0, 1.2], STONE[n % 5], [QX + 2.6 - (n % 3) * 1.8, height(QX + 2.6 - (n % 3) * 1.8, QZ - 2 + Math.floor(n / 3) * 1.6) + Math.floor(n / 6) * 1.0, QZ - 2 + Math.floor(n / 3) * 1.6]));
-  const qWorkers = [[QX - 2.5, QZ + 1.5], [QX + 1.5, QZ + 3], [QX - 0.5, QZ - 1], [QX + 3.5, QZ + 0.5]].map(([x, z]) => { const p = kit.person(quarry, [x, height(x, z), z], 1.15); p.userData.y0 = p.position.y; return p; });
+  const qWorkers = [[QX - 2.5, QZ + 1.5], [QX + 1.5, QZ + 3], [QX - 0.5, QZ - 1], [QX + 3.5, QZ + 0.5], [QX - 1.5, QZ - 6], [QX + 2, QZ - 7], [QX + 4, QZ - 3]].map(([x, z]) => { const p = kit.person(quarry, [x, height(x, z), z], 1.15); p.userData.y0 = p.position.y; return p; });
   const qWorkers2 = [[13.5, QZ - 4], [15, QZ], [12, QZ + 2]].map(([x, z]) => { const p = kit.person(quarry, [x, height(x, z), z], 1.15); p.userData.y0 = p.position.y; return p; });
   const timber = kit.mat(0x8a6a4a);
   const derricks = [-1, 1].map(s => {
@@ -423,8 +421,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S9-S10: quarry, then ride up with a hoisted block
   dir.follow(T0(9), (t, u) => {
     const hp = hoistPos(t, 0), ride = prog(t, T0(10) + 0.3, 1.4);
-    const q = [QX + 15, QY + 7, QZ + 22], c = [hp.x + 13, hp.y + 4, hp.z + 25], sl = prog(t, T0(9), 1.6, ease.cruise);
-    return { pos: q.map((v, i) => lerp(v + (i === 0 ? 8 - sl * 22 : i === 2 ? -4 - sl * 6 : i === 1 ? -2 : 0), c[i], ride)), look: [lerp(QX, hp.x, ride), lerp(QY + 0.5, hp.y, ride), lerp(QZ, hp.z, ride)] };
+    const sl = prog(t, T0(9), 1.3, ease.linear), q = [lerp(3, -8, sl), QY + 4 - sl * 1.2, lerp(42, 36, sl)], c = [hp.x + 13, hp.y + 4, hp.z + 25];
+    return { pos: q.map((v, i) => lerp(v, c[i], ride)), look: [lerp(QX, hp.x, ride), lerp(QY + 0.5, hp.y, ride), lerp(QZ, hp.z, ride)] };
   });
   dir.add({ t0: T0(11), from: { pos: [-28, 16, 78], look: [-3, -12, 0] }, to: { pos: [24, 12, 66], look: [3, -14, 0] }, push: 0, drift: 0.1 });
   dir.add({ t0: T0(12), orbit: { center: [0, -52, 0], radius: 72, radius2: 54, height: -8, height2: 6, a0: 0.42, a1: -0.38, lookY: 0 }, push: 0, drift: 0 });
@@ -438,7 +436,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18 vertigo: out over the parapet, looking straight down, slow spin
   dir.follow(T0(18), (t, u) => {
     const k = ease.inOut(clamp(u * 1.5)), a = -0.25 + 0.7 * u;
-    return { pos: [4, lerp(4.5, 7, k), lerp(6.5, 15.5, k)], look: [4 + 0.6 * k, lerp(-30, -118, k), lerp(22, 16.2, k)], up: [Math.sin(a) * k, 1 - k, -Math.cos(a) * k] };
+    return { pos: [4, lerp(5, 7, k), lerp(9.5, 15.5, k)], look: [4 + 0.6 * k, lerp(-40, -118, k), lerp(26, 16.2, k)], up: [Math.sin(a) * k, 1 - k, -Math.cos(a) * k] };
   });
   dir.add({ t0: T0(19), from: { pos: [36, -74, 235], look: [0, -40, 0] }, to: { pos: [10, -54, 168], look: [0, -36, 0] }, push: 0, drift: 0.16 });
   dir.follow(T0(20), (t, u) => {
