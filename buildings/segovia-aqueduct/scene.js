@@ -57,7 +57,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
 
   // ---------------- shot keyframes needed for corridors ----------------
-  const tipX = t => lerp(ROUTE_X0, ROUTE_X1, prog(t, T0(1), D(1) * 0.92, ease.linear));
+  const tipX = t => lerp(ROUTE_X0, ROUTE_X1, prog(t, T0(1), D(1) + 0.12, ease.linear));
   const routeP = x => V3(x, Gx(x), routeZ(x));
   const S1cam = x => { const p = routeP(x); const cx = p.x - 15, cz = p.z + 8; return [cx, Math.max(G(cx, cz) + 4.5, p.y + 5.5), cz]; };
   for (let x = ROUTE_X0 - 30; x < ROUTE_X1; x += 20) corr(S1cam(x), S1cam(x + 20), 6);
@@ -66,7 +66,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const S7a = [-705, 33, 10], S7b = [-330, 26.5, 34]; corr(S7a, S7b, 7);
   const S8a = [-42, 3, 46], S8b = [-30, 26, 40]; corr(S8a, S8b, 6);
   const S12a = [72, 16, 28], S12b = [-300, 25, 32]; corr(S12a, S12b, 12);
-  corr([-35, 0, -48], [-12, 0, -18], 5); corr([38, 0, 7.5], [-45, 0, 7.5], 4);
+  corr([-35, 0, -48], [-12, 0, -18], 5); corr([38, 0, 11.5], [-45, 0, 11.5], 4);
   corr([-170, 0, 160], [20, 0, 8], 14);
   corr([DEMO.x - 24, 0, DEMO.z + 8], [DEMO.x + 18, 0, DEMO.z + 6.5], 5);
   for (let x = SURV_X - 34; x < SURV_X + 40; x += 10) corr([x, 0, routeZ(x) - 8], [x + 10, 0, routeZ(x + 10) - 8], 4);
@@ -494,7 +494,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1 follow the channel as it grows from the spring
   dir.add({ t0: T0(1), path: (u, t) => { const x = tipX(t), p = routeP(x); return { pos: S1cam(x), look: [p.x + 18, p.y + 0.5, p.z] }; } });
   // S2-S3 low along the channel, sand piles up
-  dir.add({ t0: T0(2), path: (u, t) => { const x = lerp(-1100, -1030, ease.cruise(u)), p = sideOf(x, 3.0); const q = routeP(x + 14); return { pos: [p.x, p.y + 2.0, p.z], look: [q.x, q.y + 0.4, q.z] }; } });
+  dir.add({ t0: T0(2), path: (u, t) => { const x = lerp(-1100, -1030, u), p = sideOf(x, 3.0); const q = routeP(x + 14); return { pos: [p.x, p.y + 2.0, p.z], look: [q.x, q.y + 0.4, q.z] }; } });
   // S4 settling tank orbit
   dir.add({ t0: T0(4), orbit: { center: [TANK.x, TANK.y, TANK.z], radius: 15, radius2: 10.5, height: 10, height2: 7, a0: 2.7, a1: 0.5, lookY: 0 }, push: 0, drift: 0 });
   // S5 slope demo
@@ -513,7 +513,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S12 race along the arcade as it pops in
   dir.add({ t0: T0(12), from: { pos: S12a, look: [30, 14, 0] }, to: { pos: S12b, look: [-360, 20, 0] }, push: 0, drift: 0.12 });
   // S13 slide past the dry-laid piers
-  dir.add({ t0: T0(13), from: { pos: [38, 4, 7.5], look: [12, 7, 0.5] }, to: { pos: [-45, 8, 7.5], look: [-70, 10, 0.5] }, ease: ease.linear, push: 0, drift: 0.05 });
+  dir.add({ t0: T0(13), from: { pos: [38, 5, 11.5], look: [14, 9, 0] }, to: { pos: [-45, 9, 11.5], look: [-72, 12, 0] }, ease: ease.linear, push: 0, drift: 0.05 });
   // S14 blocks drop onto a pier under construction
   dir.add({ t0: T0(14), orbit: { center: [PIER.x, 1.8, PIER.z], radius: 12, radius2: 8.5, height: 5.5, height2: 4.2, a0: -2.1, a1: -0.9, lookY: 1.5 }, push: 0 });
   // S15 follow the lifted block

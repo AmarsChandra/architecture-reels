@@ -365,7 +365,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const base = dir.apply.bind(dir);
   // final shot (S20-S21): one continuous move, a hero glide that ends closing in on Gus (low in frame, below the caption band)
   const endPos = new THREE.CatmullRomCurve3([V3(-30, 6.5, 21), V3(-6, 9.5, 17), GF.clone().add(V3(8.2, 2.3, 8.6)), GF.clone().add(V3(5.0, 2.0, 5.3))]);
-  const endLook = new THREE.CatmullRomCurve3([V3(-12, 4, 0), V3(2, 7, 3), GF.clone().add(V3(0, 2.8, 0)), GF.clone().add(V3(0, 2.8, 0))]);
+  const endLook = new THREE.CatmullRomCurve3([V3(-12, 4, 0), V3(2, 7, 3), GF.clone().add(V3(0, 2.7, 0)), GF.clone().add(V3(0, 2.6, 0))]);
   const kt = [T0(20), T0(21) - 0.6, T0(21) + 1.0, END];
   const endU = t => { for (let k = 0; k < 3; k++) if (t < kt[k + 1] || k === 2) { const l = clamp((t - kt[k]) / (kt[k + 1] - kt[k])); return (k + (k === 2 ? l : ease.smooth(l) * 0.7 + l * 0.3)) / 3; } };
   dir.apply = t => {

@@ -1,0 +1,25 @@
+{
+ "building": "Sigiriya rock fortress",
+ "city": "Sigiriya, Matale District, Sri Lanka",
+ "architect": "unknown (built under King Kashyapa I)",
+ "year": "477-495 AD",
+ "facts": [
+  {"claim": "The Lion's Rock is a granite peak about 180 m high (value 180) that dominates the jungle on all sides", "value": 180, "source": "https://whc.unesco.org/en/list/202"},
+  {"claim": "Palace and city built during the reign of Kashyapa I, 477-495 AD; inscribed as a UNESCO World Heritage Site in 1982", "source": "https://whc.unesco.org/en/list/202"},
+  {"claim": "Galleries and staircases emerged from the mouth of a gigantic lion built of bricks and plaster", "source": "https://whc.unesco.org/en/list/202"},
+  {"claim": "Only the lion's paws survive today, flanking the final staircase to the summit", "source": "https://www.lonelyplanet.com/points-of-interest/lions-paws/1395625"},
+  {"claim": "The gallery path clings to the sheer rock; builders cut a flat niche along the rock and a series of grooves at least a brick-width deep as footings for the brick wall", "source": "https://trishansoz.com/sigiriya/sigiriya-mirror-wall.html"},
+  {"claim": "The Mirror Wall is a brick wall about 3 m high protecting the path, covered in lime plaster mixed with egg white and honey and polished with beeswax to a mirror-like shine", "value": 3, "source": "https://www.lonelyplanet.com/sri-lanka/sigiriya/attractions/mirror-wall/a/poi-sig/1395619/357459"},
+  {"claim": "Mirror Wall plaster recipe: fine lime, egg white, wild honey, burnished with beeswax", "source": "https://www.thomascook.in/places-to-visit/the-mirror-wall-in-sigiriya-11511"},
+  {"claim": "The terraced summit of the rock covers 1.6 hectares", "value": 1.6, "source": "https://www.lonelyplanet.com/points-of-interest/summit/1395627"},
+  {"claim": "Derived comparison: 1.6 ha / ~0.71 ha per football pitch (105 x 68 m) = about 2 football pitches", "value": 2, "source": "derived from the 1.6 ha summit area and the FIFA-recommended 105 x 68 m pitch", "derived": true},
+  {"claim": "A tank about 27 x 21 m hewn out of the rock on the summit, probably used for water storage", "value": [27, 21], "source": "https://www.lonelyplanet.com/points-of-interest/summit/1395627"},
+  {"claim": "Summit cisterns carved into the bedrock collect and store rainwater; drains cut into the rock lead rainwater to them", "source": "https://lakpura.com/pages/sigiriya-rock-fortress"},
+  {"claim": "The royal water gardens on the west side are laid out symmetrically and are among the oldest landscaped gardens in the world", "source": "https://tourism.cp.gov.lk/en/destination/matale-district/sigiriya-gardens"},
+  {"claim": "Fountains made of circular limestone plates are fed by underground water conduits and are still functional, especially during the rainy season", "source": "https://tourism.cp.gov.lk/en/destination/matale-district/sigiriya-gardens"},
+  {"claim": "The fountains work on a simple pressure-and-gravity principle; restoring them mainly meant clearing the feeder channels", "source": "https://www.roughguides.com/destinations/asia/sri-lanka/cultural-triangle/sigiriya-around/sigiriya-rock"},
+  {"claim": "Pools interlinked by an underground conduit network fed by the lake (Sigiriya tank) and connected to the moats", "source": "https://tourism.cp.gov.lk/si/node/25"},
+  {"claim": "Outer moat about 52 m wide and 4 m deep; inner moat about 23 m wide", "source": "https://trishansoz.com/sigiriya/sigiriya-ramparts-moats.html"},
+  {"claim": "Derived: built 477-495 AD, so roughly 1,530 years ago in 2026 = 'over fifteen hundred years' (value 1500)", "value": 1500, "source": "derived from the UNESCO dates 477-495 AD", "derived": true}
+ ]
+}
