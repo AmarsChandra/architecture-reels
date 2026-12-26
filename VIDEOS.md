@@ -1,6 +1,6 @@
 # All videos
 
-297 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+298 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -181,6 +181,7 @@
 | [Milwaukee Art Museum, Quadracci Pavilion](videos/milwaukee-art-museum.mp4) | Milwaukee, Wisconsin, USA | 2001 | 68 s | [source](buildings/milwaukee-art-museum/) |
 | [Mirador Building (Edificio Mirador)](videos/mirador-building.mp4) | Madrid | 2005 | 80 s | [source](buildings/mirador-building/) |
 | [Mont-Saint-Michel](videos/mont-saint-michel.mp4) | Normandy (Bay of Mont-Saint-Michel) | 1228 | 79 s | [source](buildings/mont-saint-michel/) |
+| [Monticello Dam Glory Hole Spillway](videos/monticello-dam-glory-hole.mp4) | Lake Berryessa, Napa County, California | 1957 | 80 s | [source](buildings/monticello-dam-glory-hole/) |
 | [Montreal Biosphere (US Pavilion, Expo 67)](videos/montreal-biosphere.mp4) | Montreal, Quebec, Canada | 1967 | 72 s | [source](buildings/montreal-biosphere/) |
 | [Morpheus Hotel (City of Dreams)](videos/morpheus-hotel.mp4) | Cotai, Macau | 2018 | 80 s | [source](buildings/morpheus-hotel/) |
 | [Most SNP (UFO Bridge)](videos/ufo-bridge-bratislava.mp4) | Bratislava | 1972 | 78 s | [source](buildings/ufo-bridge-bratislava/) |

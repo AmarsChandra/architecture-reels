@@ -391,7 +391,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S12-S13 climb close along the lattice while the arches appear
   dir.add({ t0: T0(12), from: { pos: [11.5, 7, 7.5], look: [3.8, 9, 0] }, to: { pos: [10, 42, -6], look: [3.8, 43, 0] }, ease: ease.linear, push: 0, drift: 0.04 });
   // S14 Gus vs the lift (follow)
-  dir.follow(T0(14), t => { const gy = gusY(t); return { pos: [13, Math.max(7.5, gy + 3.5), -17], look: [2, gy + 1.5, -3.5] }; });
+  dir.follow(T0(14), t => { const gy = gusY(t); return { pos: [16, Math.max(7.5, gy + 3.5), -10.5], look: [2, gy + 1.5, -4.5] }; });
   // S15 steam machinery from the south
   dir.add({ t0: T0(15), from: { pos: [-3, 30, -16], look: [-18, 25, -2] }, to: { pos: [-10, 28, -12.5], look: [-18, 25.5, -2] }, push: 0, drift: 0.08 });
   // S16 electric from the north, tower and cars in view
