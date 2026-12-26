@@ -382,7 +382,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     showPop(wobWarn, t, T0(10) + 0.8, T0(11)); { const wa = lerp(0.4, 1.5, ease.cruise(clamp((t - T0(10)) / (T0(12) - T0(10))))); wobWarn.position.set(-Math.sin(wa) * R_OUT * 0.75, DH + 12, -Math.cos(wa) * R_OUT * 0.75); }
     arrows.forEach((ar, k) => { const ta = T0(11) + 0.4 + (k % 6) * 0.25; ar.g.visible = inS(t, 11) && t >= ta; if (ar.g.visible) { const s = prog(t, ta, 0.35, ease.back); ar.g.scale.setScalar(Math.max(0.01, s)); ar.g.children[0].position.x = -9 + Math.sin((t - ta) * 6) * 0.6; } });
     showPop(lblComp, t, T0(12) + 1.0, T0(13));
-    { const a = 0.35 + (t - T0(12)) * 0.1; lblComp.position.copy(ringPt(R_IN, 1.4, DH + 4.5)); }
+    { const a = 0.35 + (t - T0(12)) * 0.1; lblComp.position.copy(ringPt(R_IN, 1.4, DH + 6)); }
 
     // cables grow (S9)
     cables.forEach((c, k) => { const ta = T0(9) + 0.2 + k * (D(9) - 1.0) / NCAB; kit.growRod(c, t >= T0(9) ? prog(t, ta, 0.4, ease.out) : 0); });
@@ -454,7 +454,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.rotation.set(0, -gusA + Math.PI * 0.15, 0); gus.userData.flap(t, k < 0.97);
       if (k >= 0.97) gus.rotation.y += Math.sin(t * 3) * 0.25;
     }
-    if (t >= T0(19)) { gOn = true; gus.position.copy(FG.pos); gus.rotation.set(0, FG.rotY + Math.sin(t * 2.2) * 0.12, 0); gus.userData.flap(t, false); }
+    if (t >= T0(19)) { gOn = true; gus.position.copy(FG.pos); gus.rotation.set(0, FG.rotY + Math.sin(t * 3.1) * 0.22, Math.sin(t * 6.2) * 0.04); gus.userData.flap(t, false); }
     gus.visible = gOn;
     showPop(paparazzi, t, T0(15) + 3.0, T0(16)); paparazzi.position.copy(gusSpot).add(V3(0.6, 2.0, 0));
     lblJam.visible = false; lblJam.position.copy(ringPt(R_PATH + 2, gusA + 0.14, DH + 7.5));
@@ -477,15 +477,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const aF = -2.2;                                                     // railing spot
   const FGpos = ringPt(R_OUT - 0.1, aF, DH + 1.3);
   const inward = ringPt(-1, aF, 0).normalize();
-  const F = inward.clone().applyAxisAngle(V3(0, 1, 0), 0.55); F.y = -0.3; F.normalize();
+  const F = inward.clone().applyAxisAngle(V3(0, 1, 0), 0.55); F.y = -0.4; F.normalize();
   const right = new THREE.Vector3().crossVectors(F, V3(0, 1, 0)).normalize(), upc = new THREE.Vector3().crossVectors(right, F).normalize();
   const tanH = Math.tan(THREE.MathUtils.degToRad(25));
-  const Dg = F.clone().addScaledVector(right, -0.12 * tanH).addScaledVector(upc, -0.44 * tanH).normalize();
+  const Dg = F.clone().addScaledVector(right, -0.12 * tanH).addScaledVector(upc, -0.52 * tanH).normalize();
   const gp0 = FGpos.clone().add(V3(0, 0.7, 0));                          // aim at Gus' body centre
   const camAt = d => gp0.clone().addScaledVector(Dg, -d);
   const facing = right.clone().multiplyScalar(0.7).addScaledVector(Dg, -0.7); facing.y = 0; facing.normalize();
   const FG = { pos: FGpos, rotY: Math.atan2(-facing.z, facing.x), bub: gp0.clone().addScaledVector(right, 1.5).addScaledVector(upc, -0.35) };
 
+  // the last shot has no successor, so the Director spreads it over 6 s: pick the 'to' point so the camera reaches d = 6.8 at the end
+  const dEnd = 16 - (16 - 6.8) * 6 / (timing.duration - T0(19));
   // ---------------- camera ----------------
   const dir = new Director(camera);
   const pc = (r0, a, y) => ringPt(r0, a, y).toArray();
@@ -507,7 +509,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(15), from: { pos: gS.clone().add(ringPt(18, gusA - 0.3, 3.0)).toArray(), look: gS.clone().lerp(ringPt(R_PATH, gusA - 0.05, DH + 1), 0.45).toArray() }, to: { pos: gS.clone().add(ringPt(13, gusA - 0.22, 2.0)).toArray(), look: gS.clone().lerp(ringPt(R_PATH, gusA - 0.03, DH + 1), 0.45).toArray() }, push: 0, drift: 0.1 })
     .add({ t0: T0(16), orbit: { center: [0, 0, 0], radius: 118, radius2: 80, height: 44, height2: 24, a0: 2.3, a1: 0.9, lookY: 14 }, push: 0 })
     .add({ t0: T0(18), from: { pos: [-120, 26, 110], look: [0, 40, 0] }, to: { pos: [-80, 18, 72], look: [0, 42, 0] }, push: 0, drift: 0.2 })
-    .add({ t0: T0(19), from: { pos: camAt(14).toArray(), look: camAt(14).addScaledVector(F, 40).toArray() }, to: { pos: camAt(6).toArray(), look: camAt(6).addScaledVector(F, 40).toArray() }, ease: ease.linear, push: 0, drift: 0 });
+    .add({ t0: T0(19), from: { pos: camAt(16).toArray(), look: camAt(16).addScaledVector(F, 40).toArray() }, to: { pos: camAt(dEnd).toArray(), look: camAt(dEnd).addScaledVector(F, 40).toArray() }, ease: ease.linear, push: 0, drift: 0 });
 
   // punch-zooms on punchlines and numbers
   const W = words || [];

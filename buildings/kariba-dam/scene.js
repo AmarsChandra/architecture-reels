@@ -38,7 +38,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const ROCKC = [0x9a8573, 0x8b7766, 0xa8927c, 0x8f7f70, 0xb09a82], VEGC = [0x7d8a4a, 0x8a9455, 0x6f7f40, 0x94985c, 0x768544];
   const terrainColor = (c, y, ny, x, z) => {
     const h = hash(Math.round(x * 3) / 3, Math.round(z * 3) / 3);
-    if (y < RW + 1.5) { c.set(h < 0.5 ? 0xc9b48f : 0xb8a27e); return; }
+    if (y < RW + 1.5) { if (x < -30 && Math.abs(z - zc(x)) > 26) { c.set(VEGC[Math.floor(hash(z * 1.3, x) * VEGC.length)]); return; } c.set(h < 0.5 ? 0xc9b48f : 0xb8a27e); return; }
     if (x < 30 && y < LAKE + 3 && y > LAKE - 6 && Math.abs(z - zc(x)) > 60) { c.set(h < 0.5 ? 0xcdb78f : 0xbfa983); return; }   // lake shore
     const pr = clamp((0.84 - ny) / 0.24);
     if (h < pr) c.set(ROCKC[Math.floor(hash(z, x) * ROCKC.length)]); else c.set(VEGC[Math.floor(hash(z * 1.3, x) * VEGC.length)]);
@@ -55,7 +55,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const m = new THREE.Mesh(g, waterMat); m.receiveShadow = true; scene.add(m);
   }
   const rF = rng(9);
-  const foamN = 560, foam = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.12, 1), new THREE.MeshStandardMaterial({ color: 0xf4fbff, roughness: 0.5 }), foamN);
+  const foamN = 1600, foam = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.12, 1), new THREE.MeshStandardMaterial({ color: 0xf4fbff, roughness: 0.5 }), foamN);
   const foamD = []; for (let n = 0; n < foamN; n++) foamD.push({ x0: rF() * 1880, dz: (rF() - 0.5) * 30, v: 14 + rF() * 18, w: 3 + rF() * 6, d: 0.5 + rF() * 0.9 });
   scene.add(foam);
   // plunge pool churn (main world)
@@ -72,9 +72,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     lakeGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); lakeGeo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); lakeGeo.setIndex(idx);
   }
   const lake = new THREE.Mesh(lakeGeo, lakeMat); lake.receiveShadow = true; scene.add(lake); lake.visible = false;
-  const ripN = 340, rip = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.12, 1), new THREE.MeshStandardMaterial({ color: 0xe6f6ff, roughness: 0.5 }), ripN); scene.add(rip);
+  const ripN = 1100, rip = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.12, 1), new THREE.MeshStandardMaterial({ color: 0xe6f6ff, roughness: 0.5 }), ripN); scene.add(rip);
   rip.frustumCulled = false;
-  const ripD = []; for (let n = 0; n < ripN; n++) ripD.push({ x0: rF() * 420, z: (rF() - 0.5) * 300, v: 6 + rF() * 8, w: 2.5 + rF() * 4 });
+  const ripD = []; for (let n = 0; n < ripN; n++) ripD.push({ x0: rF() * 260, z: (rF() - 0.5) * 200, v: 6 + rF() * 8, w: 2.5 + rF() * 4 });
   // houseboats + fishing boats
   const boats = [];
   for (let n = 0; n < 9; n++) {
@@ -126,7 +126,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- the dam: blocks (columns × lifts) ----------------
   const NL = 12, LH = H / NL, BW = 8;
-  const concMat = kit.mat(0xe4ddcf, { unique: true });
+  const concTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    let sd = 3; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    g.fillStyle = '#e6dfd1'; g.fillRect(0, 0, 256, 256);
+    for (let k = 0; k < 14; k++) { g.fillStyle = `rgba(150,138,120,${0.08 + r() * 0.12})`; g.fillRect(r() * 256, 0, 6 + r() * 26, 256); }
+    for (let k = 0; k < 2600; k++) { g.fillStyle = r() < 0.5 ? 'rgba(140,128,110,0.45)' : 'rgba(255,252,244,0.6)'; g.fillRect(r() * 256, r() * 256, 2, 2); }
+    g.strokeStyle = 'rgba(120,108,92,0.85)'; g.lineWidth = 7; g.strokeRect(0, 0, 256, 256);
+    g.strokeStyle = 'rgba(140,128,110,0.5)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 128); g.lineTo(256, 128); g.stroke();
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  })();
+  const concMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: concTex, roughness: 0.85 });
   const freshMat = kit.mat(0xf2ece0, { unique: true, emissive: 0xffe0b0, emissiveIntensity: 0.15 });
   const ghostMat = kit.mat(0xffb347, { unique: true, transparent: true, opacity: 0.45, emissive: 0xff8a2b, emissiveIntensity: 0.5 });
   const blocks = [];
@@ -215,7 +225,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // overtopping sheet (S8)
   const ovN = 1400, over = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.5, 0.9), new THREE.MeshStandardMaterial({ color: 0xdff3ff, emissive: 0x6fb0e0, emissiveIntensity: 0.35, transparent: true, opacity: 0.85 }), ovN);
   over.frustumCulled = false; scene.add(over);
-  const ovD = []; for (let n = 0; n < ovN; n++) ovD.push({ z: (rSp() - 0.5) * 2 * (crestLim - 6), ph: rSp(), s: 0.6 + rSp() * 0.8 });
+  const ovD = []; for (let n = 0; n < ovN; n++) ovD.push({ z: (rSp() - 0.5) * 2 * (n % 3 ? 45 : crestLim - 6), ph: rSp(), s: 0.7 + rSp() * 0.8 });
 
   // gantry crane on the crest + emergency gate
   const gantry = new THREE.Group(); scene.add(gantry); gantry.visible = false;
@@ -243,10 +253,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const yMat = glow(0xffd23f, 0xffb020, 0.6);
   const hBar = kit.rod(scene, [thick(0) + 14, RW, -34], [thick(0) + 14, H, -34], 1.0, 0, { material: yMat }); hBar.visible = false;
   const lbl128 = L('128 m', [thick(0) + 14, H + 14, -34], 14, { color: '#ffd23f' });
-  const lbl180 = L('180 km³ OF WATER', [-120, LAKE + 30, 0], 14, { color: '#8fd8ff' });
-  const lblFlood = L('FLOOD!', [-8, H + 16, 0], 9, { color: '#ff5a3c' });
-  const lbl6 = L('6 FLOODGATES', [2, H + 15, 0], 6.5, { color: '#ffd23f' });
-  const lblOver = L('OVERTOPPED!', [10, H + 14, 0], 7, { color: '#ff5a3c' });
+  const lbl180 = L('180 km³ OF WATER', [-150, LAKE + 20, 10], 9, { color: '#8fd8ff' });
+  const lblFlood = L('FLOOD!', [-4, H + 9, 6], 4.5, { color: '#ff5a3c' });
+  const lbl6 = L('6 FLOODGATES', [12, H + 12, 0], 7, { color: '#ffd23f' });
+  const lblOver = L('OVERTOPPED!', [10, H + 11, -6], 5, { color: '#ff5a3c' });
   const lblJam = L('SWELLING CONCRETE', [0, 0, 0], 2.4, { color: '#ffb07a' });
   const lblFresh = L('FRESH CONCRETE', [0, 0, 0], 2.4, { color: '#ffd23f' });
   const lblGate = L('EMERGENCY GATE', [0, 0, 0], 3.6, { color: '#ffd23f' });
@@ -361,9 +371,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // rock chunks ripped from the pool (S6) + loose boulders (S9)
   const chN = 70, chunks = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.8, 0), new THREE.MeshStandardMaterial({ color: 0x8f7f70, flatShading: true }), chN);
   chunks.frustumCulled = false; sec.add(chunks);
-  const blN = 36, bould = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.5, 0), new THREE.MeshStandardMaterial({ color: 0x9a8a7a, flatShading: true }), blN);
+  const blN = 36, bould = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.4, 0), new THREE.MeshStandardMaterial({ color: 0x9a8a7a, flatShading: true }), blN);
   bould.frustumCulled = false; sec.add(bould);
-  const blD = []; const rB = rng(8); for (let n = 0; n < blN; n++) blD.push({ tk: n % 2, z: DZ - 4 - rB() * (SW - 8), bx: PC - 14 + rB() * 30, td: rB() * 0.9, vx: 14 + rB() * 22, vy: 22 + rB() * 16, s: 0.7 + rB() * 0.8, sp: rB() * 6 });
+  const blD = []; const rB = rng(8); for (let n = 0; n < blN; n++) blD.push({ tk: n % 2, z: DZ - 4 - rB() * (SW - 8), bx: PC - 14 + rB() * 30, td: rB() * 0.9, vx: 12 + rB() * 20, vy: 38 + rB() * 16, s: 0.7 + rB() * 0.8, sp: rB() * 6 });
   const DKZ = DZ - SW - 7;
   const dumpers = [0, 1].map(n => { const tr = truck(sec, n ? 0xe86a5c : 0xf2b632, 0x9a8a7a); tr.scale.setScalar(1.5); return tr; });
   // ghost outline of the reshaped pool (S10)
@@ -392,6 +402,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const d = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0xc8bba8, roughness: 1, transparent: true, opacity: 0.7, depthWrite: false }));
     sec.add(f, d); blasts.push({ f, d });
   }
+  // rubble on the freshly cut benches + crew on the floor (S12-S13)
+  const rbList = []; { const rR = rng(66); for (let n = 0; n < 160; n++) { const x = PC + 2 + rR() * 92; rbList.push({ x, z: DZ - 2 - rR() * (SW - 4), s: 0.4 + rR() * 1.1, r: rR() * 6 }); } }
+  const rubble = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0x8f7f70, flatShading: true }), rbList.length); rubble.frustumCulled = false; sec.add(rubble);
+  const crew = kit.crowd(sec, 9, [40, DZ - 30, 64, DZ - 6], -40, 17); crew.forEach(p => (p.visible = false));
   // fault crack glow + slab (S13)
   const faultGlow = kit.box(sec, [1.4, 0.15, SW - 0.4], 0, [FX, -39.95, DZ - SW / 2], { material: glow(0xff5a3c, 0xff2a00, 1.2) }); faultGlow.castShadow = false;
   const slab = kit.box(sec, [24, 1.6, 1], 0, [FX - 2, -40, 0], { material: freshMat }); slab.visible = false;
@@ -400,7 +414,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const creepArrow = arrow(sec, [PC + 6, -24, DZ + 1.5], [TOE + 3, -12, DZ + 1.5], 1.3, redMat); creepArrow.visible = false;
   const fanArrows = [[[PC + 2, -30], [80, -33]], [[PC + 4, -18], [104, -12]], [[PC + 6, -6], [124, 3]]].map(([a, b]) => arrow(sec, [a[0], a[1], DZ + 1.5], [b[0], b[1], DZ + 1.5], 1.2, yelMat));
   fanArrows.forEach(a => (a.visible = false));
-  const toeGlow = kit.box(sec, [6, 6, 0.4], 0, [TOE + 1, -6, DZ + 0.3], { material: kit.mat(0xff3b2e, { unique: true, transparent: true, opacity: 0.0, emissive: 0xff2000, emissiveIntensity: 1 }) }); toeGlow.castShadow = false;
+  const toeGlow = kit.box(sec, [TOE + 4, 1.4, 0.4], 0, [TOE / 2 + 2, FND - 1.4, DZ + 0.3], { material: kit.mat(0xff3b2e, { unique: true, transparent: true, opacity: 0.0, emissive: 0xff2000, emissiveIntensity: 1 }) }); toeGlow.castShadow = false;
   // section labels + bars
   const bar90 = kit.rod(sec, [-9, STW, DZ + 1], [-9, SLAKE, DZ + 1], 0.6, 0, { material: yMat }); bar90.visible = false;
   const tick90 = [STW, SLAKE].map(y => kit.rod(sec, [-12, y, DZ + 1], [-6, y, DZ + 1], 0.5, 0, { material: yMat })); tick90.forEach(m => (m.visible = false));
@@ -408,13 +422,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const bar80 = kit.rod(sec, [PC + 30, 0, DZ + 1], [PC + 30, -40, DZ + 1], 0.6, 0, { material: yMat }); bar80.visible = false;
   const lbl80 = L('80 m', [PC + 44, -20, DZ + 1], 7, { color: '#ffd23f' });
   const lblToe = L('FOUNDATION', [TOE - 2, -20, DZ + 1], 3.6, { color: '#ff5a3c' });
-  const lblLoose = L('WASHED OUT', [PC + 10, 30, DZ + 1], 6, { color: '#ff5a3c' });
-  const lblNew = L('NEW SHAPE', [96, 16, DZ + 1], 6, { color: '#ffd23f' });
-  const lblCof = L('COFFERDAM', [COF + 2, 30, DZ + 1], 5, { color: '#ffd23f' });
+  const lblLoose = L('WASHED OUT', [PC + 14, 26, DZ + 1], 6, { color: '#ff5a3c' });
+  const lblNew = L('NEW SHAPE', [92, 18, DZ + 1], 9, { color: '#ffd23f' });
+  const lblCof = L('COFFERDAM', [COF - 6, 32, DZ + 1], 8, { color: '#ffd23f' });
   const lbl300 = L('300,000 m³', [92, 20, DZ + 1], 7.5, { color: '#ffd23f' });
   const lblFault = L('CRACKED ROCK', [FX, -26, DZ + 1], 3.4, { color: '#ff7a5c' });
   const lblSlab = L('CONCRETE SLAB', [FX, -26, DZ + 1], 3.4, { color: '#ffd23f' });
-  const lblSafe = L('DAM SAFE', [TOE + 6, 20, DZ + 1], 4.5, { color: '#7fe0a0' });
+  const lblSafe = L('DAM SAFE', [TOE + 16, 24, DZ + 1], 8, { color: '#7fe0a0' });
 
   // Gus
   const gus = kit.pigeon(scene, 1); gus.visible = false;
@@ -456,8 +470,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       _o.position.set(x, RW + 0.06, zc(x) + f.dz); _o.rotation.set(0, -Math.atan2(zc(x + 1) - zc(x - 1), 2), 0); _o.scale.set(hide ? 1e-3 : f.w, 1, hide ? 1e-3 : f.d); _o.updateMatrix(); foam.setMatrixAt(n, _o.matrix);
     });
     foam.instanceMatrix.needsUpdate = true;
-    ripD.forEach((r, n) => { const x = -8 - wrap(r.x0 + r.v * t, 0, 420), z = r.z; const ok = lakeOn && Hm(x, z) < lakeY - 1 && x < off(z, 1) - 3;
-      _o.position.set(x, lakeY + 0.06, z); _o.rotation.set(0, 0, 0); _o.scale.set(ok ? r.w : 1e-3, 1, ok ? 0.7 : 1e-3); _o.updateMatrix(); rip.setMatrixAt(n, _o.matrix); });
+    ripD.forEach((r, n) => { const x = -8 - wrap(r.x0 + r.v * t, 0, 260), z = r.z; const ok = lakeOn && Hm(x, z) < lakeY - 1 && x < off(z, 1) - 3;
+      _o.position.set(x, lakeY + 0.06, z); _o.rotation.set(0, 0, 0); _o.scale.set(ok ? r.w * (inS(t, 3) ? 1.5 : 1) : 1e-3, 1, ok ? (inS(t, 3) ? 1.2 : 0.7) : 1e-3); _o.updateMatrix(); rip.setMatrixAt(n, _o.matrix); });
     rip.instanceMatrix.needsUpdate = true;
     boats.forEach(b => { const a = (t * b.v) / b.r; const x = b.x0 + Math.cos(a) * b.r * 0.6, z = b.z0 + Math.sin(a) * b.r;
       b.g.visible = lakeOn && lakeY > LAKE - 6 && Hm(x, z) < lakeY - 2; b.g.position.set(x, lakeY, z); b.g.rotation.y = -a - (b.v > 0 ? Math.PI / 2 : -Math.PI / 2); });
@@ -518,8 +532,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     ovD.forEach((p, n) => {
       const LFo = 1.9, age = ((t + p.ph * LFo) % LFo), z = p.z, y = H + 0.6 - 0.5 * JG * age * age;
       const yy = Math.max(y, 0), x = off(z, 1) + thick(clamp(yy, 0, H)) + 0.6 + 3 * age;
-      const vis = ovOn && y > RW && (n / ovN) < prog(t, T0(8) + 1.3, 0.8);
-      _o.position.set(x, yy, z); _o.rotation.set(0, theta(z, 1), 0); _o.scale.setScalar(vis ? p.s * (0.8 + age) : 1e-3); _o.updateMatrix(); over.setMatrixAt(n, _o.matrix);
+      const vis = ovOn && y > RW && (n / ovN) < 0.5 * prog(t, T0(8) + 1.3, 0.8);
+      _o.position.set(x, yy, z); _o.rotation.set(0, theta(z, 1), 0.3); _o.scale.set(vis ? p.s * 1.2 : 1e-3, vis ? p.s * (1.2 + 2.5 * age) : 1e-3, vis ? p.s * 1.2 : 1e-3); _o.updateMatrix(); over.setMatrixAt(n, _o.matrix);
     });
     over.instanceMatrix.needsUpdate = true;
 
@@ -549,8 +563,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const gateY = lerp(GH - 3.8, SLY - 2.4 - H, gateDrop);
     eGate.visible = gantry.visible; eGate.position.set(off(gz, 1) - 2.6, H + gateY, gz); eGate.rotation.y = theta(gz, 1);
     hookRope.forEach((r, n) => { r.position.set(-3.5 + 0.3, GH + 0.5, n ? 1.8 : -1.8); r.quaternion.identity(); r.scale.set(1, Math.max(0.1, GH + 0.5 - gateY - 2.9), 1); r.rotation.x = Math.PI; });
-    trolley.position.x = -3.5 + 0.12 * Math.sin(t * 6) * (inS(t, 16) ? 1 : 0);
-    lblGate.position.set(off(gz, 1) - 12, H + 3, gz); showPop(lblGate, t, T0(17) + 2.0, T0(18));
+    trolley.position.x = -3.5 + 0.12 * Math.sin(t * 6) * (inS(t, 16) ? 1 : 0); trolley.visible = t < T0(19); hookRope.forEach(r => (r.visible = t < T0(19)));
+    lblGate.position.set(off(gz, 1) - 6, H + 16, gz + 4); showPop(lblGate, t, T0(17) + 2.0, T0(18));
 
     // ---------------- section ----------------
     const st = sState(t), secOn = (t >= T0(5) && t < T0(8)) || (t >= T0(9) && t < T0(15));
@@ -585,7 +599,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         let x, y, vis = s9 && t > tDump + b.td;
         const yb = bed(b.bx, st.s, st.c, st.k);
         if (t < tFling) { const a = clamp((t - tDump - b.td) / 0.9), sx = 30 + b.tk * 16; x = lerp(sx, b.bx, a); y = lerp(Hb(sx, DKZ) + 3, yb + 1.4, a) + Math.sin(a * Math.PI) * 6; _o.position.z = lerp(DKZ + 3, b.z, a); }
-        else { const a = t - tFling; x = b.bx + b.vx * a; y = yb + 1.4 + b.vy * a - 15 * a * a; if (y < -20 && a > 1) vis = false; }
+        else { const a = t - tFling; x = b.bx + b.vx * a; y = yb + 1.4 + b.vy * a - 22 * a * a; if (y < -20 && a > 1) vis = false; }
         _o.position.set(x, y, t < tFling ? lerp(DKZ + 3, b.z, clamp((t - tDump - b.td) / 0.9)) : b.z); _o.rotation.set(b.sp + t * 3, b.sp, 0); _o.scale.setScalar(vis ? b.s : 1e-3); _o.updateMatrix(); bould.setMatrixAt(n, _o.matrix);
       });
       bould.instanceMatrix.needsUpdate = true;
@@ -612,6 +626,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         b.f.position.set(bx, by, DZ - 14); b.f.scale.setScalar(2 + a * 30); b.f.material.opacity = 0.9 * (1 - a / 0.35);
         b.d.position.set(bx - 2 + a * 4, by + a * 12, DZ - 14); b.d.scale.setScalar(3 + a * 14); b.d.material.opacity = 0.7 * (1 - a);
       });
+      // rubble + crew
+      rbList.forEach((r, n) => { const ok = exOn && r.x < xf - 2; _o.position.set(r.x, reshaped(r.x) + r.s * 0.4, r.z); _o.rotation.set(r.r, r.r * 2, 0); _o.scale.setScalar(ok ? r.s : 1e-3); _o.updateMatrix(); rubble.setMatrixAt(n, _o.matrix); });
+      rubble.instanceMatrix.needsUpdate = true;
+      crew.forEach((p, n) => { p.visible = inS(t, 13); p.position.y = -40 + Math.abs(Math.sin(t * 5 + n)) * 0.15; });
       // fault + slab
       faultGlow.visible = inS(t, 12, 13) && st.k > 0.3 && t < T0(13) + 2.2; faultGlow.material.emissiveIntensity = 0.8 + 0.6 * Math.sin(t * 8);
       const sk = inS(t, 13) ? prog(t, T0(13) + 1.4, 1.6, ease.inOut) : t >= T0(14) ? 1 : 0;
@@ -659,50 +677,52 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // CAMERA
   // =====================================================================================
   const dir = withFollow(new Director(camera));
-  // S0 hook: fast low flight up the gorge toward the ghost arch
+  // S0 hook: fast low flight up the gorge, hugging the rocky bank, sweeping across to the ghost arch
   dir.follow(0, (t, u) => {
-    const e = ease.cruise(u), x = lerp(330, 95, e), y = lerp(8, 30, sm((u - 0.3) / 0.7));
-    const lk = sm((u - 0.25) / 0.6), lx = lerp(x - 60, 0, lk);
-    return { pos: [x, y, zc(x) + 6 * Math.sin(u * 4)], look: [lx, lerp(9, 40, lk), lerp(zc(x - 60), 0, lk)] };
+    const e = ease.cruise(u), x = lerp(470, 150, e), y = lerp(7, 34, sm((u - 0.35) / 0.65));
+    const lk = sm((u - 0.3) / 0.6), lx = lerp(x - 50, 0, lk);
+    const zz = zc(x) + lerp(-9, 4, e) + 3 * Math.sin(u * 9);
+    return { pos: [x, y, zz], look: [lx, lerp(7, 40, lk), lerp(zc(x - 50) + 22 * Math.sin(u * 5.5 + 0.6), 0, lk)] };
   });
   // S1 the arch pours: orbit downstream
-  dir.add({ t0: T0(1), orbit: { center: [10, 0, 0], radius: 190, radius2: 150, height: 70, height2: 56, a0: 1.0, a1: 1.75, lookY: 30 }, push: 0, drift: 0 });
-  // S2-S3 lake rises (upstream, push toward the crest)
-  dir.add({ t0: T0(2), from: { pos: [-230, 105, 120], look: [-20, 40, 0] }, to: { pos: [-62, 74, 34], look: [0, 60, 0] }, push: 0.04, drift: 0.3 });
-  // S4 gates open (downstream, low)
-  dir.add({ t0: T0(4), from: { pos: [120, 56, 72], look: [12, 44, 0] }, to: { pos: [70, 58, 36], look: [10, 46, 0] }, push: 0.05, drift: 0.3 });
+  dir.add({ t0: T0(1), orbit: { center: [10, 0, 0], radius: 150, radius2: 105, height: 74, height2: 50, a0: 0.8, a1: 2.3, lookY: 30 }, push: 0.15, drift: 0 });
+  // S2 lake rises (fly in low over the water), S3 tracking along the crest
+  dir.add({ t0: T0(2), from: { pos: [-240, 92, 170], look: [-30, 40, 0] }, to: { pos: [-70, 67, 30], look: [0, 57, -10] }, ease: ease.linear, push: 0.2, drift: 0.6 });
+  dir.add({ t0: T0(3), from: { pos: [-28, 72, 96], look: [6, 62, 46] }, to: { pos: [-26, 71, -26], look: [6, 63, -50] }, push: 0.08, drift: 0.2 });
+  // S4 gates open: sweep across the downstream face
+  dir.add({ t0: T0(4), orbit: { center: [16, 40, 0], radius: 96, radius2: 64, height: 18, height2: 10, a0: 0.75, a1: 2.3, lookY: 8 }, ease: ease.linear, push: 0.15, drift: 0 });
   // S5-S6 section: the jet falls, the hole digs in
-  dir.add({ t0: T0(5), from: { pos: [-30, 50, DZ + 120], look: [24, 18, DZ - 10] }, to: { pos: [48, 6, DZ + 92], look: [36, -6, DZ - 10] }, push: 0.04, drift: 0.12 });
+  dir.add({ t0: T0(5), from: { pos: [-50, 52, DZ + 112], look: [20, 18, DZ - 10] }, to: { pos: [80, -4, DZ + 70], look: [38, -8, DZ - 10] }, ease: ease.linear, push: 0.25, drift: 0.45 });
   // S7 close on the toe
-  dir.add({ t0: T0(7), from: { pos: [56, 16, DZ + 56], look: [24, -14, DZ - 8] }, to: { pos: [30, -4, DZ + 34], look: [18, -14, DZ - 8] }, push: 0.05, drift: 0.12 });
+  dir.add({ t0: T0(7), from: { pos: [70, 20, DZ + 56], look: [24, -14, DZ - 8] }, to: { pos: [16, -6, DZ + 36], look: [18, -14, DZ - 8] }, push: 0.18, drift: 0.3 });
   // S8 overtopping (main, downstream side)
-  dir.add({ t0: T0(8), from: { pos: [150, 86, -110], look: [6, 56, 0] }, to: { pos: [96, 76, -64], look: [6, 58, 0] }, push: 0.04, drift: 0.2 });
+  dir.add({ t0: T0(8), from: { pos: [120, 80, -60], look: [6, 54, 0] }, to: { pos: [50, 72, -58], look: [6, 58, -10] }, push: 0.22, drift: 0.6 });
   // S9 loose rock in the hole
-  dir.add({ t0: T0(9), from: { pos: [110, 46, DZ + 70], look: [60, 0, DZ - 12] }, to: { pos: [72, 24, DZ + 62], look: [52, 6, DZ - 12] }, push: 0.04, drift: 0.12 });
+  dir.add({ t0: T0(9), from: { pos: [100, 36, DZ + 74], look: [40, -2, DZ - 20] }, to: { pos: [30, 20, DZ + 58], look: [40, 2, DZ - 20] }, push: 0.15, drift: 0.3 });
   // S10-S11 wide: new shape, cofferdam, pumping
-  dir.add({ t0: T0(10), from: { pos: [20, 44, DZ + 170], look: [76, -6, DZ - 10] }, to: { pos: [118, 34, DZ + 150], look: [92, -8, DZ - 10] }, push: 0.03, drift: 0.1 });
-  // S12 blasting (high, looking into the trench)
-  dir.add({ t0: T0(12), from: { pos: [58, 22, DZ + 100], look: [84, -18, DZ - 10] }, to: { pos: [104, 14, DZ + 84], look: [92, -20, DZ - 10] }, push: 0.04, drift: 0.1 });
-  // S13 close on the floor: fault + slab
-  dir.add({ t0: T0(13), from: { pos: [82, 4, DZ + 66], look: [52, -38, DZ - 16] }, to: { pos: [62, -12, DZ + 50], look: [50, -38, DZ - 18] }, push: 0.05, drift: 0.12 });
+  dir.add({ t0: T0(10), from: { pos: [-10, 40, DZ + 112], look: [64, -10, DZ - 10] }, to: { pos: [176, 16, DZ + 84], look: [112, -12, DZ - 10] }, ease: ease.linear, push: 0.22, drift: 0.35 });
+  // S12-S13 blasting, then down to the floor: fault + slab
+  dir.add({ t0: T0(12), from: { pos: [140, 30, DZ + 100], look: [96, -16, DZ - 10] }, to: { pos: [62, -10, DZ + 50], look: [50, -36, DZ - 16] }, ease: ease.linear, push: 0.2, drift: 0.55 });
   // S14 refill + energy spreads (wide, gliding)
-  dir.add({ t0: T0(14), from: { pos: [130, 26, DZ + 140], look: [70, -8, DZ - 10] }, to: { pos: [44, 34, DZ + 120], look: [60, -6, DZ - 10] }, push: 0.03, drift: 0.12 });
+  dir.add({ t0: T0(14), from: { pos: [160, 30, DZ + 112], look: [80, -8, DZ - 10] }, to: { pos: [0, 18, DZ + 84], look: [56, -6, DZ - 10] }, push: 0.25, drift: 0.5 });
   // S15 close on a pier: cracks, hydro-demolition, fresh concrete
   { const p = piers[2], x = faceX(p.z, SLY);
-    dir.add({ t0: T0(15), from: { pos: [x + 28, SLY + 4, p.z + 20], look: [x + 1, SLY - 4, p.z] }, to: { pos: [x + 15, SLY - 1, p.z + 9], look: [x + 1, SLY - 4, p.z] }, push: 0.04, drift: 0.2 }); }
-  // S16-S17 the gantry crane rolls (follow), then lowers the emergency gate (upstream side)
+    dir.add({ t0: T0(15), from: { pos: [x + 26, SLY + 8, p.z + 30], look: [x + 1, SLY - 4, p.z + 2] }, to: { pos: [x + 15, SLY - 3, p.z - 16], look: [x + 1, SLY - 4, p.z - 2] }, push: 0.12, drift: 0.2 }); }
+  // S16 the gantry crane rolls with Gus aboard (orbiting follow)
   dir.follow(T0(16), (t, u) => {
-    const z = gantryZ(t), x = off(z, 1), uu = (t - T0(16)) / (T0(18) - T0(16));
-    const ang = lerp(0.35, -0.75, sm(uu)), d = lerp(28, 21, uu);
-    return { pos: [x + 3 + d * Math.cos(ang + Math.PI * 0.2), H + 18 - 8 * sm(uu), z - 22 + d * Math.sin(ang) * 0.6 + 6 * uu], look: [x - 1, H + lerp(9, 2, sm(uu)), z] };
+    const z = gantryZ(t), x = off(z, 1);
+    const ang = lerp(1.1, -0.9, u), d = lerp(30, 20, u);
+    return { pos: [x + 3 + d * Math.cos(ang), H + 20 - 6 * u, z + d * Math.sin(ang)], look: [x, H + 9, z] };
   });
+  // S17 the emergency gate goes down (upstream side)
+  { const gx = off(GZS, 1); dir.add({ t0: T0(17), from: { pos: [gx - 50, H + 18, GZS + 40], look: [gx - 2, H + 2, GZS] }, to: { pos: [gx - 24, H + 6, GZS - 6], look: [gx - 2, H - 1, GZS] }, push: 0.1, drift: 0.3 }); }
   // S18 golden reveal
-  dir.add({ t0: T0(18), from: { pos: [250, 140, -170], look: [10, 50, 0] }, to: { pos: [112, 96, -70], look: [4, 56, 0] }, ease: ease.inOut, push: 0, drift: 0.1 });
+  dir.add({ t0: T0(18), from: { pos: [250, 140, -170], look: [10, 50, 0] }, to: { pos: [104, 92, -40], look: [4, 56, 0] }, ease: ease.inOut, push: 0.05, drift: 0.35 });
   // S19 Gus on the crane, camera glides in (Gus low in frame, below the caption band)
   const gusC = () => new THREE.Vector3(off(GZS, 1) + thick(H) / 2 - 1.2 + 0.5, H + GH + 0.7 + 2.2, GZS - 3);
   dir.follow(T0(19), (t, u) => {
-    const g = gusC(), d = lerp(23, 17, ease.cruise(u)), ph = lerp(0.3, -0.1, u);
-    return { pos: [g.x - d * Math.cos(ph), g.y + 0.36 * d, g.z - d * Math.sin(ph)], look: [g.x, g.y + 0.22 * d, g.z] };
+    const g = gusC(), d = lerp(18, 12, ease.cruise(u)), ph = lerp(0.55, -0.25, u);
+    return { pos: [g.x - d * Math.cos(ph), g.y + 0.36 * d, g.z - d * Math.sin(ph)], look: [g.x, g.y + 0.2 * d, g.z] };
   });
 
   // punches
@@ -728,16 +748,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const gy = v.dot(upv) / half, gx = v.dot(rgt) / half;
       const s = 0.11 * 2 * half;
       bubNext.userData.baseScale = new THREE.Vector3(s * bubNext.material.map.image.width / bubNext.material.map.image.height, s, 1);
-      bubNext.position.copy(p).addScaledVector(fwd, dist).addScaledVector(rgt, (gx + 0.2) * half).addScaledVector(upv, -0.42 * half);
+      bubNext.position.copy(p).addScaledVector(fwd, dist).addScaledVector(rgt, (gx + 0.36) * half).addScaledVector(upv, -0.44 * half);
       pop(bubNext, t, T0(19) + 0.5);
     }
-  });
-  if (globalThis.KDEBUG !== false) dir.after(t => {
-    if (t < T0(19) || !globalThis.__kd) return;
-    const b = new THREE.Box3().setFromObject(gus), v = new THREE.Vector3(); let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
-    for (let i = 0; i < 8; i++) { v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(camera); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
-    const q = bubNext.position.clone().project(camera);
-    console.error(`GUS t=${t.toFixed(2)} w=${((x1 - x0) / 2 * 100).toFixed(0)}% y=${((1 - y1) / 2 * 100).toFixed(0)}-${((1 - y0) / 2 * 100).toFixed(0)}% bubbleBottom=${((1 - q.y) / 2 * 100).toFixed(0)}% bubX=${((q.x + 1) / 2 * 100).toFixed(0)}%`);
   });
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
   dir.after(bandGuard(camera, labels.filter(l => l !== bubNext), 0.2));
@@ -757,11 +770,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         if (p.z < DZ + 3) bad.push(`${t.toFixed(2)} behind cut plane`);
       } else {
         const h = Hm(p.x, p.z); if (p.y < h + 3) bad.push(`${t.toFixed(2)} terrain ${p.y.toFixed(1)}<${h.toFixed(1)}+3 at ${p.x.toFixed(0)},${p.z.toFixed(0)}`);
-        if (t >= T0(2) && p.x < off(p.z, 1) && h < LAKE + 6 && p.y < H + 4) bad.push(`${t.toFixed(2)} under lake`);
+        if (t >= T0(2) && p.x < off(p.z, 1) && h < LAKE + 6 && p.y < (inS(t, 2) ? LAKE + 5 : H + 4)) bad.push(`${t.toFixed(2)} under lake`);
         if (t >= T0(1) && Math.abs(p.z) < hw(H) + 2 && p.y < H + 14 && p.x > off(p.z, 1) - 4 && p.x < off(p.z, 1) + thick(clamp(p.y, 0, H)) + 5) bad.push(`${t.toFixed(2)} near dam`);
       }
     }
-    globalThis.__kd = true;
     if (bad.length) console.error('CAMERA CHECK:', bad.length, bad.slice(0, 30).join(' | ')); else console.error('camera check ok');
   }
   console.error(`kariba: ${blocks.length} blocks`);

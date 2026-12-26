@@ -1,6 +1,6 @@
 # All videos
 
-339 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+340 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -52,6 +52,7 @@
 | [Burj Khalifa](videos/burj-khalifa.mp4) | Dubai | 2010 | 79 s | [source](buildings/burj-khalifa/) |
 | [Busan Cinema Center](videos/busan-cinema-center.mp4) | Busan | 2011 | 77 s | [source](buildings/busan-cinema-center/) |
 | [Canal du Midi](videos/canal-du-midi.mp4) | southern France (Toulouse to the Étang de Thau) | 1681 | 79 s | [source](buildings/canal-du-midi/) |
+| [Canton Tower](videos/canton-tower.mp4) | Guangzhou | 2010 | 78 s | [source](buildings/canton-tower/) |
 | [Capital Gate](videos/capital-gate.mp4) | Abu Dhabi | 2011 | 76 s | [source](buildings/capital-gate/) |
 | [Casa Batlló](videos/casa-batllo.mp4) | Barcelona, Spain | 1906 | 67 s | [source](buildings/casa-batllo/) |
 | [Casa da Música](videos/casa-da-musica.mp4) | Porto | 2005 | 79 s | [source](buildings/casa-da-musica/) |

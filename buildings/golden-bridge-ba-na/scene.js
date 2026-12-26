@@ -277,7 +277,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const title = L('GOLDEN BRIDGE', 15), sub = L('Ba Na Hills · near Da Nang', 6.5);
   const bPlastic = kit.bubble(scene, 'Plastic?', [0, 0, 0], 2.6); bPlastic.visible = false;
   const bPaint = kit.bubble(scene, 'Paint?!', [0, 0, 0], 1.1); bPaint.visible = false;
-  const bNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1.05); bNext.visible = false;
+  const bNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1.2); bNext.visible = false;
 
   // falling rocks + ground cracks for the weight beat
   const rocks = [], rr = rng(77);
@@ -299,8 +299,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const rt = rng(12), list = [];
     const deckPts = []; for (let k = 0; k <= 60; k++) deckPts.push(deckPos(-1 + k / 30));
     const armPts = HS.map(s0 => deckPos(s0).addScaledVector(outward(s0), 11));
-    for (let n = 0; n < 9000 && list.length < 3800; n++) {
-      const a = (rt() - 0.5) * Math.PI * 2, r = 20 + Math.sqrt(rt()) * 420;
+    for (let n = 0; n < 20000 && list.length < 7600; n++) {
+      const a = (rt() - 0.5) * Math.PI * 2, r = n % 2 ? 20 + Math.sqrt(rt()) * 420 : 40 + rt() * 150;   // denser near the bridge
       const x = Math.sin(a) * r, z = ZC + Math.cos(a) * r, y = ground(x, z), h = 6 + rt() * 7;
       let dmin = 1e9; for (const p of deckPts) dmin = Math.min(dmin, Math.hypot(p.x - x, p.z - z));
       if (dmin < 9 && y + h > DY - 6) continue;
@@ -512,9 +512,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // S0: skim low over the forest canopy and climb toward the ghost path and the outline hands
   dir.follow(0, (t, u) => {
-    const a = lerp(-0.92, 0.02, u), x = Math.sin(a) * 100, z = ZC + Math.cos(a) * 100;
-    const y = ground(x, z) + 15 + 10 * u;
-    const look = V3(Math.sin(a) * 30, 36, ZC + Math.cos(a) * 60);
+    const a = lerp(-0.78, 0.45, u), x = Math.sin(a) * 115, z = ZC + Math.cos(a) * 115;
+    const y = ground(x, z) + 16;
+    const la = a + 0.08, look = V3(Math.sin(la) * 72, 26, ZC + Math.cos(la) * 72);
     return { pos: [x, y, z], look: look.toArray() };
   });
   dir.add({ t0: T0(1), orbit: { center: [0, 0, 44], radius: 62, radius2: 50, height: 40, height2: 47, a0: 0.95, a1: 0.0, lookY: 38 }, push: 0 })
@@ -526,7 +526,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   dir.add({ t0: T0(4), orbit: { center: [0, 0, 44], radius: 44, radius2: 32, height: 54, height2: 48, a0: 1.05, a1: -0.45, lookY: 41 }, push: 0 })
     .add({ t0: T0(5), orbit: { center: [h1.x, 0, h1.z], radius: 34, radius2: 26, height: 55, height2: 50, a0: -0.8, a1: 0.35, lookY: 43 }, push: 0 })
-    .add({ t0: T0(6), orbit: { center: [h2.x, 0, h2.z], radius: 36, radius2: 28, height: 56, height2: 51, a0: 1.05, a1: -0.65, lookY: 43 }, push: 0 })
+    .add({ t0: T0(6), orbit: { center: [h2.x, 0, h2.z], radius: 36, radius2: 28, height: 56, height2: 51, a0: 1.05, a1: -0.8, lookY: 43 }, ease: ease.linear, push: 0 })
     .add({ t0: T0(8), orbit: { center: [h1.x, 0, h1.z], radius: 32, radius2: 24, height: 56, height2: 51, a0: 1.25, a1: -0.3, lookY: 44 }, push: 0 })
     .add({ t0: T0(9), orbit: { center: [0, 0, 44], radius: 52, radius2: 42, height: 30, height2: 36, a0: -1.05, a1: 0.25, lookY: 36 }, push: 0 })
     .add({ t0: T0(10), orbit: { center: [0, 0, ZC], radius: 112, radius2: 100, height: 46, height2: 40, a0: -1.05, a1: -0.15, lookY: 32 }, push: 0 })
@@ -551,14 +551,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(17), (t, u) => {
     const o = outward(H1.s0), tn = deckTan(H1.s0), gc = gus.position.clone().add(V3(0, 0.93, 0));
     const d = lerp(15, 12, u);
-    const w = lerp(-1.1, 0.1, u);
+    const w = lerp(-1.3, 0.2, u);
     const dv = o.clone().multiplyScalar(Math.cos(w)).addScaledVector(tn, Math.sin(w)).normalize();
     const p = gc.clone().addScaledVector(dv, d).add(V3(0, d * 0.12, 0));
     const toG = gc.clone().sub(p), hz = Math.hypot(toG.x, toG.z), hd = V3(toG.x / hz, 0, toG.z / hz);
     const e = Math.atan2(toG.y, hz) + Math.atan(0.44 * Math.tan(25 * Math.PI / 180));   // Gus centre at 72% of the height
     const look = p.clone().addScaledVector(hd, 10 * Math.cos(e)).add(V3(0, 10 * Math.sin(e), 0));
     gus.rotation.y = Math.atan2(-(p.z - gus.position.z), p.x - gus.position.x) - 1.25 + Math.sin(t * 2) * 0.1;
-    bNext.position.copy(gus.position).add(V3(0, 1.55, 0)).addScaledVector(V3(-hd.z, 0, hd.x), 0.95);
+    bNext.position.copy(gus.position).add(V3(0, 0.6, 0)).addScaledVector(V3(-hd.z, 0, hd.x), 1.45);
     return { pos: p.toArray(), look: look.toArray() };
   });
   withGuards(dir, scene, ground, { clear: 6 });

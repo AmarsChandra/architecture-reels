@@ -344,9 +344,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.userData.flap(t, k < 0.98 || (brace > 0 && meh < 0.5 && Math.sin(t * 3) > 0.3));
       gus.scale.setScalar(3 * (1 - 0.08 * meh));
     } else if (t >= T0(20)) {
-      gusOn = true; gus.position.copy(G20); gus.rotation.set(0, gusRY, 0); gus.scale.setScalar(3);
+      gusOn = true; gus.position.copy(G20); gus.scale.setScalar(3);
       const stretch = (t > T0(20) + 0.1 && t < T0(20) + 0.9) || (t > T0(20) + 1.6 && t < T0(20) + 2.1); gus.userData.flap(t * 0.35, stretch);
-      const camA = Math.atan2(camera.position.x - G20.x, camera.position.z - G20.z);
+      const camA = lerp(finA0, finA0 + (finA1 - finA0) * finF, clamp((t - T0(20)) / 6));   // same angle the final orbit uses
       gus.rotation.y = camA - 0.5 + 0.25 * Math.sin((t - T0(20)) * 5);
       gus.position.y = G20.y + Math.abs(Math.sin(t * 6)) * 0.25;
     }
@@ -369,7 +369,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tp7 = topPt(7, 1, 1); const out7 = tp7.clone().setY(0).normalize();
   const G20 = tp7.clone().add(new THREE.Vector3(0, 1.2, 0));
   const finA0 = Math.atan2(out7.x, out7.z) + 0.65, finA1 = finA0 - 1.3;
-  const gusRY = (finA0 + finA1) / 2 - 0.45;
 
   // ---------------- camera ----------------
   const dir = new Director(camera);
