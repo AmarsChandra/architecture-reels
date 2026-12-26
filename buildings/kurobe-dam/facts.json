@@ -1,0 +1,100 @@
+{
+ "building": "Kurobe Dam",
+ "city": "Toyama Prefecture (Kurobe River gorge, Northern Alps / Hida Mountains), Japan",
+ "architect": "Kansai Electric Power Co. (owner); Kurobe River No. 4 hydropower project",
+ "year": 1963,
+ "facts": [
+  {
+   "claim": "Kurobe Dam is a 186 m tall variable-radius (dome) arch dam on the Kurobe River in Toyama Prefecture, the tallest dam in Japan",
+   "value": 186,
+   "source": "https://en.wikipedia.org/wiki/Kurobe_Dam"
+  },
+  {
+   "claim": "Japan's tallest arch dam, in the steep Kurobe gorge of the Northern Alps",
+   "source": "https://www.nippon.com/en/guide-to-japan/gu011018/"
+  },
+  {
+   "claim": "Before the access tunnel, only one small railway ran through the narrow gorge; getting materials to the site was a major obstacle",
+   "source": "https://alpen-route.com/en/development/"
+  },
+  {
+   "claim": "Problem: no road access. Solution: a 5.4 km material-transport tunnel (Omachi tunnel, now the Kanden Tunnel) dug from Omachi under the mountains to the dam site, opened 1958",
+   "value": 5.4,
+   "source": "https://en.wikipedia.org/wiki/Kurobe_Dam"
+  },
+  {
+   "claim": "Problem: about halfway through, the tunnel hit a fault fracture zone of soft, crumbling rock; groundwater and sediment gushed out at up to 660 litres per second, water about 4 degrees C",
+   "value": 660,
+   "source": "https://tabi-mag.jp/fracturezone/"
+  },
+  {
+   "claim": "Fault zone about 80 m wide; breaking through it took seven months (7)",
+   "value": 80,
+   "source": "https://gov-online.go.jp/eng/publicity/book/hlj/html/201908/201908_03_en.html"
+  },
+  {
+   "claim": "Solution: pilot/drainage tunnels, boreholes to drain the water, and chemical grouting injected to solidify the ground",
+   "source": "https://tabi-mag.jp/fracturezone/"
+  },
+  {
+   "claim": "Breakthrough after 7 months; heavy machinery was then brought in on trailers through the Kanden Tunnel",
+   "source": "https://alpen-route.com/en/development/"
+  },
+  {
+   "claim": "Arch dam: the curved wall faces the reservoir and transfers the water load sideways into the canyon walls (abutments)",
+   "source": "https://en.wikipedia.org/wiki/Arch_dam"
+  },
+  {
+   "claim": "Dam is 39.7 m wide at the base and 8.1 m at the crest; crest length 492 m",
+   "source": "https://en.wikipedia.org/wiki/Kurobe_Dam"
+  },
+  {
+   "claim": "Spoken as 'about forty metres thick at the base' (39.7 m rounded)",
+   "value": 40,
+   "derived": true,
+   "source": "https://en.wikipedia.org/wiki/Kurobe_Dam"
+  },
+  {
+   "claim": "Spoken as 'about eight at the top' (8.1 m rounded)",
+   "value": 8,
+   "derived": true,
+   "source": "https://en.wikipedia.org/wiki/Kurobe_Dam"
+  },
+  {
+   "claim": "Dam concrete volume 1,582,845 cubic metres",
+   "value": 1582845,
+   "source": "https://en.wikipedia.org/wiki/Kurobe_Dam"
+  },
+  {
+   "claim": "Spoken as 'one point six million cubic metres' (1,582,845 rounded)",
+   "value": "1.6 million",
+   "derived": true,
+   "source": "https://en.wikipedia.org/wiki/Kurobe_Dam"
+  },
+  {
+   "claim": "Reservoir total capacity 199,285,175 cubic metres (about 199 million)",
+   "value": 199285175,
+   "source": "https://en.wikipedia.org/wiki/Kurobe_Dam"
+  },
+  {
+   "claim": "Spoken as 'about two hundred million cubic metres' (199.3 million rounded)",
+   "value": "200 million",
+   "derived": true,
+   "source": "https://en.wikipedia.org/wiki/Kurobe_Dam"
+  },
+  {
+   "claim": "Dam construction began July 1956 and was completed in 1963",
+   "value": 1963,
+   "source": "https://en.wikipedia.org/wiki/Kurobe_Dam"
+  },
+  {
+   "claim": "The Kurobe River No. 4 power station was built entirely underground, inside the mountain, to protect it from avalanches and the natural environment (IEEE Milestone 'Kurobe River No. 4 Hydropower Plant, 1956-63')",
+   "source": "https://www.power-technology.com/data-insights/power-plant-profile-kurobegawa-4-japan/"
+  },
+  {
+   "claim": "Sightseeing water discharge every year from late June to mid-October, about 10 to 15 tons of water per second, sending up a spray plume; rainbows on clear days",
+   "value": 15,
+   "source": "https://www.nippon.com/en/guide-to-japan/gu011018/"
+  }
+ ]
+}

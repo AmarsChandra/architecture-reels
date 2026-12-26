@@ -1,124 +1,124 @@
 {
- "duration": 85.549,
+ "duration": 76.946,
  "sentences": [
   {
    "i": 0,
    "t0": 0.0,
-   "t1": 5.328,
-   "text": "Your barge is stuck at the bottom of a Belgian canal, and the next stretch sits seventy three metres higher."
+   "t1": 5.204,
+   "text": "Your barge sits at the bottom of a Belgian canal, and the next stretch is seventy three metres higher."
   },
   {
    "i": 1,
-   "t0": 5.448,
-   "t1": 10.586,
-   "text": "So you go the obvious way, with lock after lock, stepping the barge up the hill like stairs."
+   "t0": 5.324,
+   "t1": 9.323,
+   "text": "So you start with lock after lock, stepping the barge up the hill like stairs."
   },
   {
    "i": 2,
-   "t0": 10.706,
-   "t1": 11.583,
+   "t0": 9.443,
+   "t1": 10.321,
    "text": "Small problem."
   },
   {
    "i": 3,
-   "t0": 11.703,
-   "t1": 16.571,
-   "text": "Each step fills and empties a whole chamber of water, and the queue of barges just keeps growing."
+   "t0": 10.441,
+   "t1": 14.246,
+   "text": "Every step dumps a whole chamber of water, and the barges pile up behind."
   },
   {
    "i": 4,
-   "t0": 16.691,
-   "t1": 22.31,
-   "text": "The old canal here really worked like that, with two locks and four little lifts of about sixteen metres each."
+   "t0": 14.366,
+   "t1": 19.327,
+   "text": "The old canal really did this, with two locks and four little lifts of about sixteen metres."
   },
   {
    "i": 5,
-   "t0": 22.43,
-   "t1": 25.592,
+   "t0": 19.447,
+   "t1": 22.609,
    "text": "So you rip out the stairs and stack one giant elevator instead."
   },
   {
    "i": 6,
-   "t0": 25.712,
-   "t1": 26.489,
+   "t0": 22.729,
+   "t1": 23.506,
    "text": "Here's the twist."
   },
   {
    "i": 7,
-   "t0": 26.609,
-   "t1": 31.278,
-   "text": "The barge sails into a steel tub full of water, and the whole tub slides straight up the tower."
+   "t0": 23.626,
+   "t1": 27.67,
+   "text": "The barge floats into a steel tub of water, and the whole tub slides straight up."
   },
   {
    "i": 8,
-   "t0": 31.398,
-   "t1": 35.959,
-   "text": "Trouble is, that tub, water and all, can weigh up to eight thousand four hundred tonnes."
+   "t0": 27.79,
+   "t1": 32.15,
+   "text": "Trouble is, that tub, water and all, weighs up to eight thousand four hundred tonnes."
   },
   {
    "i": 9,
-   "t0": 36.079,
-   "t1": 36.788,
+   "t0": 32.27,
+   "t1": 32.98,
    "text": "Easy fix."
   },
   {
    "i": 10,
-   "t0": 36.908,
-   "t1": 42.782,
-   "text": "You hang it from steel cables that loop over pulleys to eight huge counterweights, each about eight hundred tonnes."
+   "t0": 33.099,
+   "t1": 38.098,
+   "text": "You hang it on cables over pulleys, tied to eight counterweights of about eight hundred tonnes each."
   },
   {
    "i": 11,
-   "t0": 42.902,
-   "t1": 46.15,
-   "text": "But surely the tub gets heavier the moment a fat barge floats in?"
+   "t0": 38.218,
+   "t1": 40.118,
+   "text": "But won't a fat barge make the tub heavier?"
   },
   {
    "i": 12,
-   "t0": 46.27,
-   "t1": 47.215,
+   "t0": 40.239,
+   "t1": 41.184,
    "text": "Now the fun part."
   },
   {
    "i": 13,
-   "t0": 47.335,
-   "t1": 54.996,
-   "text": "A floating barge shoves aside water that weighs precisely what the barge weighs, so loaded or empty, the tub tips the scale identically."
+   "t0": 41.304,
+   "t1": 47.699,
+   "text": "A floating barge shoves aside water weighing exactly what it weighs, so the tub weighs the same, loaded or empty."
   },
   {
    "i": 14,
-   "t0": 55.116,
-   "t1": 61.784,
-   "text": "That's why a thirteen hundred and fifty tonne barge rides up almost for free, and the motors only fix small differences."
+   "t0": 47.819,
+   "t1": 53.968,
+   "text": "So a thirteen hundred and fifty tonne barge rides up nearly free, and the motors just handle small differences."
   },
   {
    "i": 15,
-   "t0": 61.904,
-   "t1": 66.051,
-   "text": "Gus lands on the barge for a free lift, and the counterweights don't even notice."
+   "t0": 54.088,
+   "t1": 58.264,
+   "text": "Gus lands on the barge for a free ride, and the counterweights don't even notice."
   },
   {
    "i": 16,
-   "t0": 66.171,
-   "t1": 72.563,
-   "text": "For the grand finale, four electric motors per tub wind the winches, and the whole climb takes about seven minutes."
+   "t0": 58.384,
+   "t1": 64.52,
+   "text": "For the grand finale, four electric motors per tub wind the winches, and the climb takes about seven minutes."
   },
   {
    "i": 17,
-   "t0": 72.683,
-   "t1": 78.668,
-   "text": "There are two tubs side by side, and the lift finally opened in two thousand two, after twenty years of work."
+   "t0": 64.64,
+   "t1": 70.065,
+   "text": "Two tubs work side by side, and the lift opened in two thousand two, after twenty years of work."
   },
   {
    "i": 18,
-   "t0": 78.787,
-   "t1": 82.851,
+   "t0": 70.185,
+   "t1": 74.248,
    "text": "And that, my friend, is how you design the Str\u00e9py-Thieu boat lift in Belgium."
   },
   {
    "i": 19,
-   "t0": 82.971,
-   "t1": 84.729,
+   "t0": 74.368,
+   "t1": 76.126,
    "text": "Follow, and Gus picks the next building."
   }
  ]

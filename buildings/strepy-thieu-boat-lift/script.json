@@ -1,22 +1,87 @@
-{"slug":"strepy-thieu-boat-lift","title":"How the Strépy-Thieu boat lift was designed","sentences":[
- {"text":"Your barge is stuck at the bottom of a Belgian canal, and the next stretch sits seventy three metres higher.","visual":"fast track along a loaded barge on the low canal, camera tilts up to the high canal on a ridge, 73 m dimension line grows"},
- {"text":"So you go the obvious way, with lock after lock, stepping the barge up the hill like stairs.","visual":"a flight of lock chambers appears on the hillside, the barge climbs step by step"},
- {"text":"Small problem.","visual":"close on lock gates, queue of barges behind"},
- {"text":"Each step fills and empties a whole chamber of water, and the queue of barges just keeps growing.","visual":"water gushes down from chamber to chamber, more barges arrive and wait"},
- {"text":"The old canal here really worked like that, with two locks and four little lifts of about sixteen metres each.","visual":"steps relabelled: 4 old lifts x 16 m + 2 locks"},
- {"text":"So you rip out the stairs and stack one giant elevator instead.","visual":"old steps sink, a huge concrete lift tower rises in one go"},
- {"text":"Here's the twist.","visual":"close on an open steel tub at the bottom, gate drops"},
- {"text":"The barge sails into a steel tub full of water, and the whole tub slides straight up the tower.","visual":"barge enters caisson, caisson rises up the tower"},
- {"text":"Trouble is, that tub, water and all, can weigh up to eight thousand four hundred tonnes.","visual":"caisson shudders, 8,400 t label, cables strain"},
- {"text":"Easy fix.","visual":"close on the giant pulleys at the top"},
- {"text":"You hang it from steel cables that loop over pulleys to eight huge counterweights, each about eight hundred tonnes.","visual":"cutaway: cables run over pulleys down to 8 counterweights that fall as the tub rises, label 8 x 800 t"},
- {"text":"But surely the tub gets heavier the moment a fat barge floats in?","visual":"empty tub vs tub with barge, question bubble"},
- {"text":"Now the fun part.","visual":"giant balance scale appears with two tubs"},
- {"text":"A floating barge shoves aside water that weighs precisely what the barge weighs, so loaded or empty, the tub tips the scale identically.","visual":"barge sails into one tub, water spills out, scale stays perfectly level, = sign"},
- {"text":"That's why a thirteen hundred and fifty tonne barge rides up almost for free, and the motors only fix small differences.","visual":"1,350 t barge label, spilled water block with the same label"},
- {"text":"Gus lands on the barge for a free lift, and the counterweights don't even notice.","visual":"Gus lands on barge in caisson, counterweight gauge unchanged, Gus looks offended"},
- {"text":"For the grand finale, four electric motors per tub wind the winches, and the whole climb takes about seven minutes.","visual":"winch drums spin, caisson rises fast, 7 MIN label"},
- {"text":"There are two tubs side by side, and the lift finally opened in two thousand two, after twenty years of work.","visual":"two caissons pass each other, one up one down"},
- {"text":"And that, my friend, is how you design the Strépy-Thieu boat lift in Belgium.","say":"And that, my friend, is how you design the Stray-pee Tyuh boat lift in Belgium.","visual":"golden hour hero shot of the lift and aqueduct, title label"},
- {"text":"Follow, and Gus picks the next building.","visual":"camera pushes toward Gus perched on the caisson rail, Next? bubble"}
-]}
+{
+ "slug": "strepy-thieu-boat-lift",
+ "title": "How the Strépy-Thieu boat lift was designed",
+ "sentences": [
+  {
+   "text": "Your barge sits at the bottom of a Belgian canal, and the next stretch is seventy three metres higher.",
+   "visual": "fast track along a loaded barge on the low canal, camera tilts up to the high canal on a ridge, 73 m dimension line grows"
+  },
+  {
+   "text": "So you start with lock after lock, stepping the barge up the hill like stairs.",
+   "visual": "a flight of lock chambers appears on the hillside, the barge climbs step by step"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "close on lock gates, queue of barges behind"
+  },
+  {
+   "text": "Every step dumps a whole chamber of water, and the barges pile up behind.",
+   "visual": "water gushes down from chamber to chamber, more barges arrive and wait"
+  },
+  {
+   "text": "The old canal really did this, with two locks and four little lifts of about sixteen metres.",
+   "visual": "steps relabelled: 4 old lifts x 16 m + 2 locks"
+  },
+  {
+   "text": "So you rip out the stairs and stack one giant elevator instead.",
+   "visual": "old steps sink, a huge concrete lift tower rises in one go"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "close on an open steel tub at the bottom, gate drops"
+  },
+  {
+   "text": "The barge floats into a steel tub of water, and the whole tub slides straight up.",
+   "visual": "barge enters caisson, caisson rises up the tower"
+  },
+  {
+   "text": "Trouble is, that tub, water and all, weighs up to eight thousand four hundred tonnes.",
+   "visual": "caisson shudders, 8,400 t label, cables strain"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on the giant pulleys at the top"
+  },
+  {
+   "text": "You hang it on cables over pulleys, tied to eight counterweights of about eight hundred tonnes each.",
+   "visual": "cutaway: cables run over pulleys down to 8 counterweights that fall as the tub rises, label 8 x 800 t"
+  },
+  {
+   "text": "But won't a fat barge make the tub heavier?",
+   "visual": "empty tub vs tub with barge, question bubble"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "giant balance scale appears with two tubs"
+  },
+  {
+   "text": "A floating barge shoves aside water weighing exactly what it weighs, so the tub weighs the same, loaded or empty.",
+   "visual": "barge sails into one tub, water spills out, scale stays perfectly level, = sign"
+  },
+  {
+   "text": "So a thirteen hundred and fifty tonne barge rides up nearly free, and the motors just handle small differences.",
+   "visual": "1,350 t barge label, spilled water block with the same label"
+  },
+  {
+   "text": "Gus lands on the barge for a free ride, and the counterweights don't even notice.",
+   "visual": "Gus lands on barge in caisson, counterweight gauge unchanged, Gus looks offended"
+  },
+  {
+   "text": "For the grand finale, four electric motors per tub wind the winches, and the climb takes about seven minutes.",
+   "visual": "winch drums spin, caisson rises fast, 7 MIN label"
+  },
+  {
+   "text": "Two tubs work side by side, and the lift opened in two thousand two, after twenty years of work.",
+   "visual": "two caissons pass each other, one up one down"
+  },
+  {
+   "text": "And that, my friend, is how you design the Strépy-Thieu boat lift in Belgium.",
+   "say": "And that, my friend, is how you design the Stray-pee Tyuh boat lift in Belgium.",
+   "visual": "golden hour hero shot of the lift and aqueduct, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "camera pushes toward Gus perched on the caisson rail, Next? bubble"
+  }
+ ]
+}

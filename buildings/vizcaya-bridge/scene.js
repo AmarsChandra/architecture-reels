@@ -188,12 +188,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblRope = kit.label(scene, 'TWISTED STEEL ROPES', [-TX + 14, TH + 3, 0], 4.4); lblRope.visible = false;
   const lbl160 = kit.label(scene, '160 m', [0, 33, 0], 6); lbl160.visible = false;
   const timers = []; for (let k = 0; k <= 9; k++) { const l = kit.label(scene, `${k * 10} s`, [0, 0, 0], 3.6, { color: '#ffd84a' }); l.visible = false; timers.push(l); }
-  const lbl1893 = kit.label(scene, '1893', [0, TH + 30, 0], 24); lbl1893.visible = false;
+  const lbl1893 = kit.label(scene, '1893', [0, TH + 30, 0], 16); lbl1893.visible = false;
   const lblFirst = kit.label(scene, 'FIRST OF ITS KIND', [0, TH, 0], 11); lblFirst.visible = false;
   const lbl1941 = kit.label(scene, 'REBUILT 1941', [0, TH + 30, 0], 16); lbl1941.visible = false;
   const lblDaily = kit.label(scene, 'STILL RUNNING', [0, TH, 0], 11); lblDaily.visible = false;
-  const title = kit.label(scene, 'VIZCAYA BRIDGE', [0, TH + 20, 0], 13); title.visible = false;
-  const sub = kit.label(scene, 'Portugalete · Getxo · 1893', [0, TH + 8, 0], 7); sub.visible = false;
+  const title = kit.label(scene, 'VIZCAYA BRIDGE', [0, TH + 34, 0], 13); title.visible = false;
+  const sub = kit.label(scene, 'Portugalete · Getxo · 1893', [0, TH + 11, 0], 7); sub.visible = false;
   const next = kit.bubble(scene, 'Next?', [0, 0, 0], 1.0); next.visible = false;
 
   // Gus
@@ -245,7 +245,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // low bridge S2-S4
     const lowOn = t >= T0(2) && t < T0(5);
     low.visible = lowOn;
-    lowHalves.forEach(g => (g.scale.x = Math.max(0.001, prog(t, T0(2), 1.5, ease.out))));
+    lowHalves.forEach(g => (g.scale.x = Math.max(0.001, prog(t, T0(2) - 0.5, 1.9, ease.out))));
     lowPiers.forEach((p, k) => (p.scale.y = Math.max(0.001, prog(t, T0(2) + 0.1 + k * 0.15, 0.6, ease.out))));
     lowCars.forEach((c, n) => { c.visible = t > T0(2) + 0.7; const v = n % 2 ? -1 : 1; c.position.x = -70 + (((n * 23 + v * (t - T0(2)) * 14) % 140) + 140) % 140; });
     // high bridge S5-S6
@@ -323,7 +323,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.userData.flap(t, k < 0.98);
     }
     gus.visible = gusOn;
-    next.position.set(GUSX + 0.2, GY + GH + 1.9, 2.3 - 1.4); showPop(next, t, T0(21) + 0.6, 1e9);
+    { const fa = lerp(0.95, 0.15, ease.cruise(clamp((t - T0(21)) / (timing.duration - T0(21))))); next.position.set(GUSX + Math.cos(fa) * 1.5, GY + GH + 1.75, 2.3 - Math.sin(fa) * 1.5); } showPop(next, t, T0(21) + 0.6, 1e9);
 
     // S18-S19 dates
     showPop(lbl1893, t, (at(/1893|eighteen/, T0(18)) ?? T0(18) + 1.2), T0(19));
@@ -375,7 +375,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const G = V3(GUSX, GY + GH + 2.1, 2.3), k = ease.cruise(clamp((t - T0(21)) / (timing.duration - T0(21))));
       const ang = lerp(0.95, 0.15, k), r = lerp(9.5, 6.0, k);
       const C = V3(GUSX + Math.sin(ang) * r, G.y + lerp(7.5, 4.4, k), 2.3 + Math.cos(ang) * r);
-      const d = G.clone().sub(C).normalize(); const yaw = Math.atan2(d.x, d.z) - 0.06, pit = Math.asin(d.y) + 0.17;
+      const d = G.clone().sub(C).normalize(); const yaw = Math.atan2(d.x, d.z) - 0.06, pit = Math.asin(d.y) + 0.2;
       return { pos: C.toArray(), look: [C.x + Math.sin(yaw) * Math.cos(pit) * 10, C.y + Math.sin(pit) * 10, C.z + Math.cos(yaw) * Math.cos(pit) * 10] }; });
 
   dir.punch([T0(3), at(/mast/, T0(4)), T0(8), at(/45|forty/, T0(9)), at(/ferry/, T0(11)), at(/^6|six/i, T0(12)), at(/200|hundred/, T0(12)), T0(13), at(/160|hundred/, T0(16)), at(/90|ninety/, T0(16)), at(/1893|eighteen/, T0(18)), at(/1941|nineteen/, T0(19)), T0(20) + 0.5]
