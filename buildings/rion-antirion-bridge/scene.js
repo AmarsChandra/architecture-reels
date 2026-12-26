@@ -95,7 +95,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   town(landA, -2100, -1470, -700, 700, 11, 260); town(landR, 1470, 2100, -800, 700, 13, 300);
   { const r = rng(5);
-    for (let i = 0; i < 90; i++) kit.tree(landA, [-1480 - r() * 700, 6, -900 + r() * 1800], 2 + r() * 2);
+    for (let i = 0; i < 90; i++) { const x = -1480 - r() * 700, z = -900 + r() * 1800, sc = 2 + r() * 2; if (x > DK.x0 - 30 && z > DK.z0 - 30 && z < DK.z1 + 30) continue; kit.tree(landA, [x, 6, z], sc); }
     for (let i = 0; i < 90; i++) kit.tree(landR, [1480 + r() * 700, 6, -900 + r() * 1800], 2 + r() * 2);
     const hills = [];
     for (let i = 0; i < 40; i++) { const s = i % 2 ? 1 : -1, x = s * (1750 + r() * 900), z = -2600 + r() * 5200, h = 90 + r() * 220, rad = 160 + r() * 200;
@@ -198,8 +198,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dockWater.rotation.x = -Math.PI / 2; dockWater.position.set(DCX, DK.floor, DCZ); landA.add(dockWater);
   const gate = kit.box(landA, [10, 20, DK.z1 - DK.z0], 0x6f7780, [-SHORE - 5, -14, DCZ]);
   const cr1 = kit.crane(landA, [DK.x0 + 40, DK.z1 + 25], 70, 60), cr2 = kit.crane(landA, [DK.x1 - 30, DK.z1 + 25], 64, 55);
-  const dockCrew = kit.crowd(landA, 40, [DK.x0 - 40, DK.z0 - 40, DK.x1, DK.z0 - 12], 6, 23);
+  const dockCrew = kit.crowd(landA, 90, [DK.x0 - 40, DK.z0 - 40, DK.x1, DK.z0 - 12], 6, 23);
   dockCrew.forEach(p => p.scale.setScalar(1.6));
+  { const r = rng(61), L = [], C = [0xe86a5c, 0x4f8fd6, 0xf2c14e, 0x6cc3a0, 0x8a6a4a, 0x55595f, 0xd9d4ca];
+    for (let i = 0; i < 420; i++) { let x = DK.x0 - 160 + r() * 340, z = DK.z0 - 170 + r() * 500; if (x > DK.x0 - 12 && z > DK.z0 - 12 && z < DK.z1 + 12) continue; if (x > -SHORE - 4) continue;
+      const w = 2 + r() * 7, h = 1 + r() * 4, d = 2 + r() * 5; L.push({ s: [w, h, d], p: [x, 6 + h / 2, z], c: C[i % C.length], ry: r() * 0.4 }); }
+    for (const [x0, x1, z] of [[DK.x0 - 4, DK.x1, DK.z0 - 3], [DK.x0 - 4, DK.x1, DK.z1 + 3]]) L.push({ s: [x1 - x0, 1.4, 1.2], p: [(x0 + x1) / 2, 6.7, z], c: 0xf2c14e });
+    colorMesh(landA, L); }
   const dockTrucks = [0, 1, 2].map(i => { const tr = truck(landA, [0xf2c14e, 0x4f8fd6, 0xe86a5c][i]); return tr; });
   const tugs = [0, 1].map(i => tug(scene, [0xe86a5c, 0xf2b632][i]));
   tugs.forEach(g => g.scale.setScalar(1.6));
@@ -530,7 +535,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(8), secCam(t => rakeX(t) - 10, -58, 110, 85, 10, 6, 0.4, -0.25));
   // S9–S10 dry dock: orbit, then follow the floating foundation out
   dir.follow(T0(9), (t, u) => { const c = [lerp(DCX, dockFX(t), 0.7), 0, DCZ], k = u, a = lerp(-1.5, 0.55, k), r = lerp(200, 165, k);
-    return { pos: [c[0] + Math.sin(a) * r, lerp(120, 85, k), c[2] - Math.cos(a) * r], look: [c[0] + 20, 0, c[2]] }; });
+    return { pos: [c[0] + Math.sin(a) * r, lerp(95, 80, k), c[2] - Math.cos(a) * r], look: [c[0] + 20, 0, c[2]] }; });
   // S11 foundation sinks (section)
   dir.follow(T0(11), secCam(HP, t => 0, 1, 1, 1, 1, 0, 0));
   dir.shots[dir.shots.length - 1].fn = (t, u) => { const k = ease.cruise(u), a = lerp(0.3, -0.25, k), r = lerp(200, 165, k), ly = lerp(-20, -48, k); return { pos: [HP + Math.sin(a) * r, lerp(30, 14, k), -Math.cos(a) * r], look: [HP, ly, 0] }; };

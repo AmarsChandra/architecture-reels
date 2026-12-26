@@ -1,6 +1,6 @@
 # All videos
 
-332 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+333 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -29,6 +29,7 @@
 | [Aït Benhaddou](videos/ait-benhaddou.mp4) | Ouarzazate Province, Morocco | oldest standing buildings from the 17th century | 80 s | [source](buildings/ait-benhaddou/) |
 | [Bahrain World Trade Center](videos/bahrain-world-trade-center.mp4) | Manama | 2008 | 76 s | [source](buildings/bahrain-world-trade-center/) |
 | [Bailong Elevator](videos/bailong-elevator.mp4) | Zhangjiajie | 2002 | 78 s | [source](buildings/bailong-elevator/) |
+| [Banaue Rice Terraces (Ifugao rice terraces; UNESCO: Rice Terraces of the Philippine Cordilleras)](videos/banaue-rice-terraces.mp4) | Banaue, Ifugao province, Cordillera, northern Luzon, Philippines |  | 80 s | [source](buildings/banaue-rice-terraces/) |
 | [Bank of China Tower](videos/bank-of-china-tower.mp4) | Hong Kong | 1990 | 78 s | [source](buildings/bank-of-china-tower/) |
 | [Bank of Georgia Headquarters (former Ministry of Highway Construction)](videos/bank-of-georgia.mp4) | Tbilisi, Georgia | 1975 | 74 s | [source](buildings/bank-of-georgia/) |
 | [Barbican Estate](videos/barbican-estate.mp4) | London | 1976 | 78 s | [source](buildings/barbican-estate/) |
