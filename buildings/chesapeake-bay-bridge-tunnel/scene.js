@@ -555,9 +555,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 cutaway: cars dive under the channel while a ship passes overhead
   dir.follow(T0(17), (t, u) => { const x = lerp(CB + 235, CB + 85, u); return { pos: [x, 4.5, -54], look: [x - 18, -10, 0] }; });
   // S18 golden hero over the island, portal and trestle
-  dir.follow(T0(18), (t, u) => { const cx = CB + 220, a = lerp(2.45, 1.05, ease.cruise(u)), r = lerp(78, 60, u); return { pos: [cx + Math.sin(a) * r, lerp(24, 17, u), Math.cos(a) * r], look: [cx + 8, 4, 0] }; });
+  dir.follow(T0(18), (t, u) => { const cx = CB + 220, a = lerp(2.45, 1.0, ease.smooth(u) * 0.4 + u * 0.6), r = lerp(112, 96, u); return { pos: [cx + Math.sin(a) * r, lerp(28, 19, u), Math.cos(a) * r], look: [cx + 15, 3, 0] }; });
   // S19 Gus lands on a trestle lamp; camera moves in toward him
-  dir.follow(T0(19), (t, u) => { const d = lerp(1.3, 0.86, u), yaw = lerp(-0.45, 0.35, u), o0 = [11.5 * d, 5.0 * d, 4.5 * d], off = [o0[0] * Math.cos(yaw) + o0[2] * Math.sin(yaw), o0[1], -o0[0] * Math.sin(yaw) + o0[2] * Math.cos(yaw)], H = Math.hypot(off[0], off[2]), pitch = Math.atan2(-off[1], H) + Math.atan(0.62 * Math.tan(25 * Math.PI / 180)); const cam = [PT[0] + off[0], PT[1] + off[1], PT[2] + off[2]]; return { pos: cam, look: [cam[0] - off[0] / H * 20 - 0.6, cam[1] + Math.tan(pitch) * 20, cam[2] - off[2] / H * 20] }; });
+  dir.follow(T0(19), (t, u) => { const d = lerp(1.32, 0.84, u), yaw = lerp(-0.6, 0.55, u), o0 = [11.5 * d, 5.0 * d, 4.5 * d], off = [o0[0] * Math.cos(yaw) + o0[2] * Math.sin(yaw), o0[1], -o0[0] * Math.sin(yaw) + o0[2] * Math.cos(yaw)], H = Math.hypot(off[0], off[2]), pitch = Math.atan2(-off[1], H) + Math.atan(0.62 * Math.tan(25 * Math.PI / 180)); const cam = [PT[0] + off[0], PT[1] + off[1], PT[2] + off[2]]; return { pos: cam, look: [cam[0] - off[0] / H * 20 - 0.6, cam[1] + Math.tan(pitch) * 20, cam[2] - off[2] / H * 20] }; });
 
   dir.punch([TSTOP, t176, tFall + 0.2, t4, t30, t300, t37, t10, tSank0 + 0.3, t2600, t64, T0(18) + 0.5]
     .filter(x => x != null).map(t => ({ t, amount: 6 })));

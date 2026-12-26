@@ -331,7 +331,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(0, (t, u) => { const k = ease.inOut(u); return { pos: [lerp(110, 22, u), lerp(2.4, 26, k), lerp(33, 40, k)], look: [lerp(60, 2, u), lerp(4, 0, k), lerp(24, 0, k)] }; })                    // S0 race down the avenue
     .add({ t0: T0(1), from: { pos: [78, 6, 70], look: [0, 12, 0] }, to: { pos: [62, 30, 86], look: [-4, 18, 0] }, drift: 0.3 })                        // S1 box slams up
     .add({ t0: T0(2), from: { pos: [66, 3.2, 40], look: [10, 10, 0] }, to: { pos: [13, 7, 38], look: [7, 12, 8] }, ease: k => 1 - Math.pow(1 - k, 4), push: 0.05, drift: 0.25 })  // S2-3 push, x-ray
-    .add({ t0: T0(4), from: { pos: [96, 22, 92], look: [-6, 14, 0] }, to: { pos: [50, 48, 100], look: [-14, 18, 0] }, drift: 0.35 })                  // S4-5 split, shell forms
+    .add({ t0: T0(4), from: { pos: [92, 36, 88], look: [-6, 12, 0] }, to: { pos: [50, 48, 100], look: [-14, 18, 0] }, drift: 0.35 })                  // S4-5 split, shell forms
     .add({ t0: T0(6), from: { pos: [34, 1.8, 40], look: [6, 4, 4] }, to: { pos: [22, 2.6, 28], look: [-12, 8, -2] }, push: 0.05, drift: 0.25 })          // S6 crowd floods the plaza
     .add({ t0: T0(7), from: { pos: [70, 62, 82], look: [2, 0, 0] }, to: { pos: [86, 48, 40], look: [8, 4, 0] }, drift: 0.2 })                          // S7 roll out, footprint x2
     .add({ t0: T0(8), orbit: { center: [16, 0, 0], radius: 96, radius2: 74, height: 24, height2: 40, a0: 1.25, a1: 0.45, lookY: 24 }, push: 0 })      // S8 120 ft / 4000 t
@@ -349,7 +349,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(16), from: { pos: [VX + 6, 9, VZ + 32], look: [VX - 6, 2, VZ] }, to: { pos: [VX + 26, 9, VZ + 24], look: [VX + 6, 3, VZ - 2] }, push: 0.05, drift: 0.2 })   // S16 carry vs crane
     .follow(T0(17), (t, u) => { const g = gusWorld(t), a = 0.6 + u * 0.9; return { pos: [g.x + Math.sin(a) * 9, g.y + 4.2 - u, g.z + Math.cos(a) * 9], look: [g.x, g.y + 1.0, g.z] }; })  // S17 Gus commutes
     .add({ t0: T0(18), from: { pos: [70, 30, 70], look: [10, 4, 0] }, to: { pos: [46, 16, 52], look: [6, 4, 0] }, drift: 0.3 })                      // S18 plaza returns
-    .add({ t0: T0(19), from: { pos: [88, 22, 84], look: [8, 26, 0] }, to: { pos: [76, 28, 70], look: [10, 28, 0] }, ease: ease.inOut, drift: 0.3, push: 0.05 })  // S19 golden hero
+    .add({ t0: T0(19), from: { pos: [86, 32, 82], look: [8, 24, 0] }, to: { pos: [76, 28, 70], look: [10, 28, 0] }, ease: ease.inOut, drift: 0.3, push: 0.05 })  // S19 golden hero
     .follow(T0(20), finalCam);                                                                                                                         // S20 in on Gus
 
   // punch-zooms on punchlines and numbers
