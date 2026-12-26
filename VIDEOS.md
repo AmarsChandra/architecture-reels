@@ -1,6 +1,6 @@
 # All videos
 
-326 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+327 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -153,6 +153,7 @@
 | [Kansai International Airport](videos/kansai-airport.mp4) | Osaka | 1994 | 79 s | [source](buildings/kansai-airport/) |
 | [Kinderdijk Windmills](videos/kinderdijk-windmills.mp4) | Kinderdijk, Alblasserwaard, Netherlands | 1740 | 78 s | [source](buildings/kinderdijk-windmills/) |
 | [Kingdom Centre](videos/kingdom-centre.mp4) | Riyadh | 2002 | 70 s | [source](buildings/kingdom-centre/) |
+| [Kintai Bridge (Kintaikyo)](videos/kintai-bridge.mp4) | Iwakuni, Yamaguchi Prefecture | 1673 | 79 s | [source](buildings/kintai-bridge/) |
 | [Kinzua Bridge (Kinzua Viaduct)](videos/kinzua-bridge.mp4) | Mount Jewett, McKean County, Pennsylvania | 1882 | 79 s | [source](buildings/kinzua-bridge/) |
 | [Kiruna relocation](videos/kiruna-relocation.mp4) | Kiruna, Sweden | 2025 | 79 s | [source](buildings/kiruna-relocation/) |
 | [Kowloon Walled City](videos/kowloon-walled-city.mp4) | Hong Kong | 1993 | 77 s | [source](buildings/kowloon-walled-city/) |
