@@ -119,12 +119,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const zc = (tz(i) + tz(i + 1)) / 2, y0 = crest(zc) - 0.2, y1 = Math.min(topY[i], topY[i + 1]);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(GAP - 0.3, y1 - y0), glowMat); m.rotation.y = Math.PI / 2; m.position.set(-TD / 2 + 0.2, (y0 + y1) / 2, zc); m.visible = false; scene.add(m); gapGlows.push(m);
   }
-  const dimY = crest(5.45) + 1.4;
+  const DG = 10, DZ = tz(DG) + PITCH / 2, dimY = crest(DZ) + 1.4;
   const dimMat = M(0xe8402f, { emissive: 0xe8402f, emissiveIntensity: 0.4 });
   const dim = new THREE.Group(); scene.add(dim);
   kit.rod(dim, [-TD / 2 - 0.6, dimY, TW / 2 + 0.25], [-TD / 2 - 0.6, dimY, PITCH - TW / 2 - 0.25], 0.12, 0, { material: dimMat });
   for (const zz of [TW / 2 + 0.25, PITCH - TW / 2 - 0.25]) kit.box(dim, [0.25, 1.4, 0.25], 0, [-TD / 2 - 0.6, dimY - 0.7, zz], { material: dimMat });
-  dim.visible = false;
+  dim.position.z = tz(DG); dim.visible = false;
 
   // ---------------- observation building (west point) + corridor ----------------
   const adobe = M(0xd6be96), adobeTop = M(0xb79c74), floorMat = M(0xe9dcc0);
@@ -185,9 +185,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- modern context: dirt road, cars, visitors (finale) ----------------
   const roadMat = M(0xbfa682);
-  for (let z = -280; z < 280; z += 8) { const x = -78 + Math.sin(z * 0.01) * 6; const b = kit.box(scene, [6, 0.3, 8.4], 0, [x, H(x, z) - 0.1, z], { material: roadMat }); b.castShadow = false; }
+  for (let z = -190; z < 280; z += 8) { const x = -78 + Math.sin(z * 0.01) * 6; const b = kit.box(scene, [6, 0.3, 8.4], 0, [x, H(x, z) - 0.1, z], { material: roadMat }); b.castShadow = false; }
   const cars = [0, 1, 2].map(n => ({ g: kit.car(scene, [0, 0, 0], P.cars[[0, 1, 4][n]]), z0: -260 + n * 190, v: n % 2 ? -11 : 12 }));
-  on(t => cars.forEach(c => { const z = -270 + (((c.z0 + c.v * t + 270) % 540) + 540) % 540; const x = -78 + Math.sin(z * 0.01) * 6 + (c.v > 0 ? 1.4 : -1.4); c.g.position.set(x, H(x, z) + 0.15, z); c.g.rotation.y = c.v > 0 ? -Math.PI / 2 : Math.PI / 2; c.g.visible = t >= T0(18); }));
+  on(t => cars.forEach(c => { const z = -180 + (((c.z0 + c.v * t + 180) % 450) + 450) % 450; const x = -78 + Math.sin(z * 0.01) * 6 + (c.v > 0 ? 1.4 : -1.4); c.g.position.set(x, H(x, z) + 0.15, z); c.g.rotation.y = c.v > 0 ? -Math.PI / 2 : Math.PI / 2; c.g.visible = t >= T0(18); }));
   const visitors = []; for (let k = 0; k < 12; k++) visitors.push({ p: kit.person(scene, [0, 0, 0]), z0: -80 + k * 14, v: k % 2 ? 1.3 : -1.1, x: -13 - (k % 3) * 2.5 });
   on(t => visitors.forEach(o => { const z = -90 + (((o.z0 + o.v * t + 90) % 180) + 180) % 180; o.p.position.set(o.x, H(o.x, z), z); o.p.visible = t >= T0(18); o.p.position.y += Math.abs(Math.sin(t * 7 + o.z0)) * 0.08; }));
 
@@ -281,7 +281,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     east.visible = t >= T0(15); east.scale.y = Math.max(0.01, prog(t, T0(15) + 0.1, 0.6, ease.out));
     eastPeople.forEach((p, n) => (p.rotation.y = Math.sin(t * 1.5 + n) * 0.5));
     fort.visible = t >= T0(17);
-    rings.forEach((r, k) => { const kk = prog(t, (at(/three/i, T0(17)) || T0(17) + 1.5) - 0.9 + k * 0.45, 0.5, ease.back); r.visible = kk > 0.01; r.scale.set(1, Math.max(0.01, kk), 1); });
+    rings.forEach((r, k) => { const kk = prog(t, T0(17) + 0.1 + k * 0.6, 0.5, ease.back); r.visible = kk > 0.01; r.scale.set(1, Math.max(0.01, kk), 1); });
     fortPeople.forEach((p, n) => (p.position.x = -20 + n * 6 + Math.sin(t * 1.3 + n) * 2));
 
     farmer.rotation.y = Math.sin(t * 0.8) * 0.3; hoe.rotation.z = Math.sin(t * 3) * 0.15;
@@ -327,7 +327,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (t >= T0(13)) setBeam(new THREE.Vector3(0, y, z), OE, 0.32 * visFromO(z, y));
       lf.set(-30, 20, z * 0.6); ld = sunA.dir.clone();
       const [mo, dd] = dateOf(d);
-      if (t < T0(13)) st.hud.push([monthL, 0, 0.66, 0.085, popK(t, T0(12) + 0.1), mo]);
+      if (t < T0(13)) st.hud.push([monthL, 0, 0.82, 0.07, popK(t, T0(12) + 0.1), mo]);
       else if (t < T0(14)) st.hud.push([dateL, 0, 0.66, 0.085, popK(t, T0(13) + 0.1), `${mo} ${dd}`]);
       else {
         dots.forEach(o => { o.m.visible = true; o.m.material = d >= o.d ? dotMat : dotOff; });
@@ -348,7 +348,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       lf.set(FX, 30, FZ); ld = azEl(0.6, 0.6);
     } else {
       const z = 18, y = crest(z) + 2.5 + 6 * prog(t, T0(18), D(18) + D(19) + D(20), ease.linear);
-      sunA.dir.copy(fromTo(OE, new THREE.Vector3(0, y, z))); st.sunOnA = true;
+      sunA.dir.copy(t < T0(19) ? fromTo(OE, new THREE.Vector3(0, y, z)) : azEl(-0.72, 0.1 + 0.05 * prog(t, T0(19), END - T0(19), ease.linear))); st.sunOnA = true;
       if (t < T0(19)) setBeam(new THREE.Vector3(0, y, z), OE, 0.28 * visFromO(z, y));
       lf.set(-20, 20, 0); ld = azEl(-0.15, 0.3);
     }
@@ -380,7 +380,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (t > T0(11) + 2.3) st.hud.push([lblDec, 'dec', 0.3, 0.08, popK(t, T0(11) + 2.4)]);
     }
     if (inS(t, 15)) st.hud.push([lblSet, 0, 0.66, 0.08, popK(t, T0(15) + 0.5)]);
-    if (inS(t, 16)) st.hud.push([lblPig, 0, 0.66, 0.085, popK(t, at(/pigeon/i, T0(16) + 2) - 0.5)]);
+    if (inS(t, 16)) st.hud.push([lblPig, 0, 0.8, 0.075, popK(t, at(/pigeon/i, T0(16) + 2) - 0.5)]);
     if (inS(t, 17)) st.hud.push([lbl3, 0, 0.66, 0.1, popK(t, at(/three/i, T0(17)) - 0.1)]);
     if (inS(t, 18)) st.hud.push([lbl2300, 0, 0.66, 0.1, popK(t, T0(18) + 0.2)]);
     if (inS(t, 3)) st.hud.push([lblQ, 'farmer', 0.3, 0.1, popK(t, T0(3) + 1.0)]);
@@ -392,34 +392,39 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gp = gusPerch;
   const sunLine = fromTo(OE, gp.clone().add(new THREE.Vector3(0, 1.0, 0)));
   const gusTgt = gp.clone().add(new THREE.Vector3(0, 1.0, 0));
-  const gusShot = (t, u) => { const s = lerp(80, 56, ease.out(u)), off = 16 * (1 - ease.out(Math.min(1, u * 1.6))); const c = gusTgt.clone().addScaledVector(sunLine, -s).add(new THREE.Vector3(0, off * 0.3, -off)); const dd = c.distanceTo(gusTgt); return { pos: c.toArray(), look: [gusTgt.x, gusTgt.y - 0.42 * dd * Math.tan(THREE.MathUtils.degToRad(7.5)), gusTgt.z - off * 0.15] }; };
+  const gusShot = (t, u) => { const k = ease.cruise(Math.min(1, u / 0.78)), a = lerp(2.6, 0, k), r = lerp(13, 18, k) + 40 * Math.max(0, u - 0.78), back = sunLine.clone().negate().multiplyScalar(r).applyAxisAngle(new THREE.Vector3(0, 1, 0), a);
+    const c = gusTgt.clone().add(back); c.y = gusTgt.y + back.y + 7 * (1 - k); const dd = c.distanceTo(gusTgt); return { pos: c.toArray(), look: [gusTgt.x, gusTgt.y - 0.33 * dd * Math.tan(THREE.MathUtils.degToRad(20)), gusTgt.z] }; };
   const followYear = (t, u) => { const d = 182.6 * prog(t, T0(12) + 0.15, D(12) - 0.75, ease.inOut) + Math.max(0, t - (T1(12) - 0.6)) * 18; const z = zOfDay(d), G = new THREE.Vector3(0, crest(z) + 2.5, z), L = fromTo(OE, G);
-    const c = OE.clone().addScaledVector(L, 22 + 45 * u), dd = G.distanceTo(c); return { pos: [c.x, c.y + 0.5, c.z], look: [G.x, G.y - 0.42 * dd * Math.tan(THREE.MathUtils.degToRad(8.5)), G.z] }; };
-  dir.add({ t0: 0, from: { pos: g(-285, -252, 3.2), look: [300, 24, -262] }, to: { pos: g(-92, -238, 2.6), look: [300, 20, -256] }, ease: ease.linear, push: 0, drift: 0 })
-    .add({ t0: T0(1), orbit: { center: g(FAx, FAz, 1.2), radius: 8.5, radius2: 5.5, height: 1.4, height2: 0.7, a0: -2.35, a1: -1.15, lookY: 0 }, push: 0, drift: 0 })
-    .add({ t0: T0(2), from: { pos: g(-77, -344, 2.4), look: [300, 24, -356] }, to: { pos: g(-73, -378, 2.1), look: [300, 24, -368] }, push: 0.04, drift: 0 })
+    const c = OE.clone().addScaledVector(L, 22 + 45 * u), dd = G.distanceTo(c); return { pos: [c.x, c.y + 0.5, c.z], look: [G.x, G.y - 0.30 * dd * Math.tan(THREE.MathUtils.degToRad(8.5)), G.z] }; };
+  const DUM = { orbit: { center: [0, 0, 0], radius: 1, height: 1, a0: 0, a1: 0 }, push: 0, drift: 0 };
+  const hook = t => { const x = -320 + 52 * t, z = -250 + 7 * Math.sin(t * 1.1), y = H(x, z) + 1.7 + 0.4 * Math.sin(t * 2.3); return { pos: [x, y, z], look: [x + 120, H(x + 120, z) + 3 + 2 * Math.sin(t * 0.9), z - 8 + 18 * Math.sin(t * 0.8 + 0.6)] }; };
+  dir.add({ t0: 0, fn: hook, ...DUM })
+    .add({ t0: T0(1), orbit: { center: g(FAx, FAz, 1.2), radius: 8, radius2: 5, height: 1.2, height2: 0.6, a0: -2.6, a1: -0.85, lookY: 0 }, push: 0, drift: 0 })
+    .add({ t0: T0(2), from: { pos: g(-78, -332, 1.7), look: [300, 10, -350] }, to: { pos: g(-72, -392, 1.6), look: [300, 10, -372] }, push: 0.03, drift: 0, ease: ease.linear })
     .add({ t0: T0(4), from: { pos: [-36, 40, -102], look: [0, 30, -60] }, to: { pos: [-30, 37, 92], look: [0, 30, 64] }, push: 0.04, drift: 0.08 })
-    .add({ t0: T0(5), from: { pos: [-42, 34, -24], look: [0, 28, 3] }, to: { pos: [-15, 31.5, 24], look: [0, 28, 7] }, push: 0.05, drift: 0.05 })
+    .add({ t0: T0(5), from: { pos: [-13, 31, -58], look: [5, 27, -38] }, to: { pos: [-12, 30.5, 44], look: [5, 27, 64] }, push: 0, drift: 0, ease: ease.linear })
     .add({ t0: T0(7), from: { pos: g(-151, -36, 1.9), look: [0, 0, -36] }, to: { pos: g(-149, 36, 1.9), look: [0, 0, 36] }, push: 0, drift: 0, ease: ease.linear })
     .add({ t0: T0(8), from: { pos: [-218, 15, 10], look: [-192, 1, -3] }, to: { pos: [-163, 3.6, 0], look: [-128, 3, 0] }, push: 0, drift: 0 })
     .add({ t0: T0(10), from: { pos: [-163.5, 1.75, 0], look: [0, 6, 0] }, to: { pos: [-148, 2.6, 0], look: [0, 6, 0] }, push: 0, drift: 0, ease: ease.linear })
     .add({ t0: T0(11), from: { pos: g(-151, -7, 2.2), look: [0, 8, -70] }, to: { pos: g(-146, 7, 2.6), look: [0, 8, 74] }, push: 0, drift: 0, fov: 42 })
     .add({ t0: T0(12), fn: followYear, fov: 17, orbit: { center: [0, 0, 0], radius: 1, height: 1, a0: 0, a1: 0 }, push: 0, drift: 0 })
-    .add({ t0: T0(13), orbit: { center: [0, topY[12] - 1, tz(12)], radius: 16, radius2: 11.5, height: 4.5, height2: 2.2, a0: -2.05, a1: -0.95, lookY: 0 }, push: 0, drift: 0 })
+    .add({ t0: T0(13), from: { pos: [-13, 39, 2], look: [25, 31, 18] }, to: { pos: [-12, 38, 84], look: [25, 31, 100] }, push: 0, drift: 0, ease: ease.linear })
     .add({ t0: T0(14), from: { pos: [-24, 41, 36], look: [0, 27, 14] }, to: { pos: [-20, 37, -32], look: [0, 27, -14] }, push: 0.03, drift: 0 })
     .add({ t0: T0(15), from: { pos: g(174, 14, 4.6), look: [0, -2, 0] }, to: { pos: g(144, -14, 3.0), look: [0, -2, 0] }, push: 0, drift: 0 })
-    .add({ t0: T0(16), fn: gusShot, fov: 15, orbit: { center: [0, 0, 0], radius: 1, height: 1, a0: 0, a1: 0 }, push: 0, drift: 0 })
-    .add({ t0: T0(17), orbit: { center: [FX, H(FX, FZ), FZ], radius: 88, radius2: 66, height: 40, height2: 26, a0: 0.75, a1: -0.45, lookY: 3 }, push: 0, drift: 0 })
+    .add({ t0: T0(16), fn: gusShot, fov: 40, ...DUM })
+    .add({ t0: T0(17), from: { pos: [FX + 82, H(FX, FZ) + 16, FZ + 38], look: [FX + 10, H(FX, FZ) + 2, FZ + 4] }, to: { pos: [FX + 22, H(FX, FZ) + 13, FZ + 10], look: [FX - 30, H(FX, FZ) - 2, FZ - 14] }, push: 0, drift: 0.1, ease: ease.linear })
     .add({ t0: T0(18), from: { pos: [-14, 37, -98], look: [0, 29, -62] }, to: { pos: [-14, 36, 64], look: [0, 29, 100] }, push: 0, drift: 0, ease: ease.linear })
-    .add({ t0: T0(19), from: { pos: [-125, 42, 105], look: [0, 22, 8] }, to: { pos: [gusEnd.x - 13, gusEnd.y + 4, gusEnd.z - 10], look: [gusEnd.x, gusEnd.y + 1, gusEnd.z] }, ease: ease.cruise, push: 0, drift: 0.25 });
+    .add({ t0: T0(19), fn: finale, ...DUM });
 
+  function finale(t, u) { const k = u, a = lerp(-0.6, -2.9, k), r = lerp(34, 12, ease.out(k)), T = gusEnd.clone().add(new THREE.Vector3(0, 1, 0));
+    const c = new THREE.Vector3(T.x + Math.sin(a) * r, T.y + lerp(10, 3.5, k), T.z + Math.cos(a) * r); return { pos: c.toArray(), look: [T.x, T.y + 0.4 * c.distanceTo(T) * Math.tan(THREE.MathUtils.degToRad(25)), T.z] }; }
   let sampling = false;
   const post = [
     (t, cam, i) => { const s = dir.shots[i]; if (s.fn) { const u = clamp((t - s.t0) / ((dir.shots[i + 1] ? dir.shots[i + 1].t0 : END) - s.t0)); const r = s.fn(t, u); cam.position.set(...r.pos); cam.lookAt(V3(r.look)); } },
     (t, cam) => { const h = H(cam.position.x, cam.position.z) + 0.9; if (cam.position.y < h) { cam.position.y = h; } cam.updateMatrixWorld(); },
     (t, cam) => {
       if (sampling) return;
-      const big = t >= T0(16) && t < T0(17) ? 3.4 : 1; sunA.disc.scale.setScalar(big); sunA.glow.scale.set(sunR * 7 * Math.sqrt(big), sunR * 7 * Math.sqrt(big), 1);
+      const big = t >= T0(16) && t < T0(17) ? 5.5 : 1; sunA.disc.scale.setScalar(big); sunA.glow.scale.set(sunR * 7 * Math.sqrt(big), sunR * 7 * Math.sqrt(big), 1);
       for (const [s, on] of [[sunA, st.sunOnA], [sunB, st.sunOnB]]) {
         s.disc.visible = s.glow.visible = on; if (!on) continue;
         s.disc.position.copy(cam.position).addScaledVector(s.dir, R_SUN); s.disc.lookAt(cam.position); s.glow.position.copy(s.disc.position);
@@ -436,7 +441,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         if (text !== undefined && s.userData.set) s.userData.set(text);
         let nx = 0;
         const sz = pin(s, cam, 0, ny, hf, Math.max(0.001, k));
-        if (where === 'dim') nx = screenX(cam, [-TD / 2 - 0.6, dimY, 5.45], sz.wN);
+        if (where === 'dim') nx = screenX(cam, [-TD / 2 - 0.6, dimY, DZ], sz.wN);
         else if (where === 'jun') nx = screenX(cam, [0, topY[0], tz(0)], sz.wN);
         else if (where === 'dec') nx = screenX(cam, [0, topY[12], tz(12)], sz.wN);
         else if (where === 'farmer') nx = screenX(cam, [FAx, H(FAx, FAz) + 2, FAz], sz.wN) + sz.wN * 0.25;
@@ -460,14 +465,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const near = (x, z, r) => camPts.some(p => Math.abs(p.x - x) < r && Math.abs(p.z - z) < r && Math.hypot(p.x - x, p.z - z) < r);
   const keepRock = o => !near(o.p[0], o.p[2], 2.2 + o.s[0] * 1.2) && !(o.p[0] > XW - 3 && o.p[0] < XE + 6 && o.p[2] > -35 && o.p[2] < 5)
     && !(Math.abs(o.p[0]) < TD / 2 + 3 && Math.abs(o.p[2]) < 75) && Math.hypot(o.p[0] - FX, o.p[2] - FZ) > 70 && Math.hypot(o.p[0] - EX, o.p[2]) > 9
-    && Math.hypot(o.p[0] - FAx, o.p[2] - FAz) > 2.5 && !(Math.abs(o.p[0] + 78) < 6 && Math.abs(o.p[2]) < 285) && !(o.p[2] < -395 && o.p[2] > -570 && o.p[0] > -45 && o.p[0] < 175)
+    && Math.hypot(o.p[0] - FAx, o.p[2] - FAz) > 2.5 && !(Math.abs(o.p[0] + 78) < 6 && o.p[2] > -195 && o.p[2] < 285) && !(o.p[2] < -395 && o.p[2] > -570 && o.p[0] > -45 && o.p[0] < 175)
     && !(o.p[0] > OX - 2 && o.p[0] < OX + 30 && Math.abs(o.p[2]) < 5 && o.p[1] + o.s[1] > 0.9);
-  addRocks(1100, -300, -290, -60, -205, 0.35, 1.5, rockList);         // hook flight
-  addRocks(500, -110, -400, -30, -320, 0.3, 1.1, rockList);         // farmer's dune
+  addRocks(2200, -330, -280, -20, -220, 0.3, 1.4, rockList);         // hook flight
+  addRocks(900, -110, -400, -30, -320, 0.25, 1.0, rockList);         // farmer's dune
   addRocks(900, -160, -60, -12, 60, 0.3, 1.6, rockList);            // plain + west slope of the ridge
   addRocks(500, 8, -110, 190, 110, 0.3, 1.8, rockList);             // east side
   addRocks(700, -520, -460, 200, 140, 0.5, 1.8, rockList);          // everywhere
   addRocks(3500, -300, -420, 190, 120, 0.12, 0.35, pebList);
+  addRocks(2500, -330, -280, -20, -220, 0.12, 0.3, pebList);
   const rg = rockGeo(rng(3));
   inst(scene, rockMat, rockList.filter(keepRock), rg, true);
   inst(scene, rockMat, pebList.filter(keepRock), rg, false);

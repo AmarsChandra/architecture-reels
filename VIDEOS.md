@@ -1,6 +1,6 @@
 # All videos
 
-300 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+301 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -284,6 +284,7 @@
 | [Unisphere](videos/unisphere.mp4) | Queens, New York, USA | 1964 | 70 s | [source](buildings/unisphere/) |
 | [Unité d'Habitation (Cité Radieuse)](videos/unite-d-habitation.mp4) | Marseille, France | 1952 | 72 s | [source](buildings/unite-d-habitation/) |
 | [Upside Down House (Die Welt steht Kopf)](videos/upside-down-house.mp4) | Trassenheide, Usedom, Germany | 2008 | 72 s | [source](buildings/upside-down-house/) |
+| [Uros Floating Islands](videos/uros-floating-islands.mp4) | Lake Titicaca, near Puno, Peru |  | 80 s | [source](buildings/uros-floating-islands/) |
 | [Vancouver House](videos/vancouver-house.mp4) | Vancouver | 2020 | 79 s | [source](buildings/vancouver-house/) |
 | [Vehicle Assembly Building](videos/vehicle-assembly-building.mp4) | Kennedy Space Center, Merritt Island, Florida | 1966 | 79 s | [source](buildings/vehicle-assembly-building/) |
 | [Venice (the city on wooden piles)](videos/venice.mp4) | Venice | c. 5th-17th century | 78 s | [source](buildings/venice/) |

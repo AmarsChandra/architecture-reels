@@ -101,11 +101,12 @@ export function cramps(kit, parent, A, angles) {
   list.forEach(L => {
     const ex = new THREE.Vector3(0, 0, 1), ez = new THREE.Vector3(Math.cos(L.th), Math.sin(L.th), 0), ey = new THREE.Vector3(Math.sin(L.th), -Math.cos(L.th), 0);
     L.basis = new THREE.Matrix4().makeBasis(ex, ey, ez);
-    L.pos = new THREE.Vector3((A.Ro + 0.005) * Math.cos(L.th), A.cy + (A.Ro + 0.005) * Math.sin(L.th), -W / 2 + d * L.j);
+    const th = L.th + (L.j % 2 ? 0.06 : 0); L.basis = new THREE.Matrix4().makeBasis(ex, new THREE.Vector3(Math.sin(th), -Math.cos(th), 0), new THREE.Vector3(Math.cos(th), Math.sin(th), 0));
+    L.pos = new THREE.Vector3((A.Ro + 0.005) * Math.cos(th), A.cy + (A.Ro + 0.005) * Math.sin(th), -W / 2 + d * L.j);
   });
   const api = {
     mesh: m, list,
-    set(i, s) { const L = list[i]; M.copy(L.basis).scale(new THREE.Vector3(s * 1.4, s * 1.4, s * 1.4)).setPosition(L.pos); m.setMatrixAt(i, M); },
+    set(i, s) { const L = list[i]; M.copy(L.basis).scale(new THREE.Vector3(s, s * 1.1, s * 1.2)).setPosition(L.pos); m.setMatrixAt(i, M); },
     commit() { m.instanceMatrix.needsUpdate = true; },
   };
   list.forEach((L, i) => api.set(i, 0)); api.commit();

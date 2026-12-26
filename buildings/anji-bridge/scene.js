@@ -3,7 +3,8 @@
 import { BANK, W, NR, NB, archFrom, extradosY, deckFn, bodyGeometry, holeInfo, monoGeometry, voussoirs, cramps, rails, oxCart, horse, house, hud, qaCheck } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
-  const { scene, camera, sun, setGolden } = stage;
+  const { scene, camera, sun, setGolden, renderer } = stage;
+  renderer.localClippingEnabled = true;
   const { prog, ease, lerp, clamp, rng, Director } = anim;
   const P = style.PALETTE;
   const S = timing.sentences;
@@ -55,7 +56,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // half-circle bridge (naive)
   const semiG = new THREE.Group(); world.add(semiG);
   const semiArch = voussoirs(kit, semiG, SEMI);
-  const semiBody = new THREE.Mesh(bodyGeometry(SEMI, ydSemi), stoneMat); semiBody.castShadow = semiBody.receiveShadow = true; semiG.add(semiBody);
+  const semiClip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e4);
+  const semiMat = kit.mat(0xd2c9b6, { unique: true }); semiMat.clippingPlanes = [semiClip];
+  const semiBody = new THREE.Mesh(bodyGeometry(SEMI, ydSemi), semiMat); semiBody.castShadow = semiBody.receiveShadow = true; semiG.add(semiBody);
   const semiRails = rails(kit, semiG, ydSemi);
 
   // segmental bridge
@@ -117,7 +120,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const queue = [];
   for (let n = 0; n < 6; n++) { const c = oxCart(kit, world, [0xd9b45a, 0xb98a5a, 0xe2d1a0][n % 3]); c.position.set(-28 - n * 7.2, BANK, -1.4); queue.push(c); }
   const villagers = [];
-  for (let n = 0; n < 26; n++) villagers.push({ p: kit.person(world, [0, 0, 0]), x0: -70 + rT() * 46, z: 2.4 + rT() * 3.4, v: (rT() < 0.5 ? -1 : 1) * (0.8 + rT()) });
+  for (let n = 0; n < 26; n++) villagers.push({ p: kit.person(world, [0, 0, 0]), x0: -70 + rT() * 46, z: 2.4 + rT() * 2.4, v: (rT() < 0.5 ? -1 : 1) * (0.8 + rT()) });
   // ferry raft
   const ferry = new THREE.Group(); world.add(ferry);
   kit.box(ferry, [6, 0.5, 4], 0x8a6a4a, [0, -3.2, 0]);
@@ -203,8 +206,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const bt0 = T0(1) + 0.1, bdur = D(1) * 0.55;
       const key = Math.round(t * 60);
       if (key !== lastSemi) { lastSemi = key; vous(semiArch, (r, b) => { const o = Math.min(b, NB - 1 - b) / 21, ta = bt0 + o * bdur + (r % 4) * 0.02; const k = prog(t, ta, 0.35, ease.out); return { s: k > 0.01 ? 1 : 0, dy: (1 - k) * 6 }; }); }
-      const bk = prog(t, T0(1) + D(1) * 0.62, 0.6, ease.out);
-      semiBody.visible = bk > 0.01; semiBody.scale.y = Math.max(0.01, bk); semiBody.position.y = -3.5 * (1 - Math.max(0.01, bk)); semiRails.visible = bk > 0.95;
+      // fill starts only once the last voussoir has landed, and is revealed bottom-up by a clip plane (never overlaps the arch)
+      const archDone = bt0 + bdur + 0.06 + 0.35;
+      const bk = prog(t, archDone, Math.max(0.4, T1(1) - archDone - 0.05), ease.out);
+      semiBody.visible = bk > 0.01; semiClip.constant = t < T0(2) ? lerp(-3.5, 19.5, bk) : 1e4; semiRails.visible = bk > 0.95;
       const sq = lerp(1, 0.4, prog(t, T0(4) + 0.5, swapT - T0(4) - 0.5, ease.inOut));
       semiG.scale.y = sq; semiG.position.y = -2.5 * (1 - sq);
     }
@@ -278,6 +283,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const tOn = (t >= T0(15) && t < T0(17)) || t >= T0(20);
     traffic.forEach((c, n) => {
       c.o.visible = tOn && !(c.kind === 'walk' && Math.abs(c.z) > 3 && false); if (!c.o.visible) return;
+      // final shot: one horse walks in from the far left only, the other stays off the bridge (never behind Gus)
+      if (c.kind === 'horse' && t >= T0(20)) { if (c.v < 0) { c.o.visible = false; return; } onDeck(c.o, -47 + c.v * (t - T0(20)), c.z, ydSeg, c.v); c.o.userData.anim(t, 1); return; }
       const x = -40 + ((((c.x0 + 40) + c.v * t) % 80) + 80) % 80;
       onDeck(c.o, x, c.z, ydSeg, c.v);
       if (c.kind === 'walk') { c.o.rotation.z = 0; c.o.position.y += Math.abs(Math.sin(t * 8 + n)) * 0.08; } else c.o.userData.anim(t, 1);
@@ -321,8 +328,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(3), from: { pos: [-42, 6.5, 15], look: [-24, 6, 0] }, to: { pos: [-6, 10, 40], look: [-3, 8, 0] }, push: 0, drift: 0.15 })
     .add({ t0: T0(4), from: { pos: [-34, 7, 62], look: [0, -11, 0] }, to: { pos: [30, 4.5, 58], look: [0, -11, 0] }, push: 0.05, drift: 0.1 })
     .add({ t0: T0(5), from: { pos: [-34, 7.5, 17], look: [-24, 4.5, 0] }, to: { pos: [16, 11, 19], look: [14, 6.5, 0] }, push: 0, drift: 0.12 })
-    .add({ t0: T0(6), from: { pos: [-32, 9, 18], look: [-12, 3, 0] }, to: { pos: [14, 13, 25], look: [4, 2, 0] }, push: 0.05, drift: 0.2 })
-    .add({ t0: T0(8), from: { pos: [-27, 5, 13], look: [-13, 3, W / 2] }, to: { pos: [-2, 8, 27], look: [0, 3, 0] }, push: 0, drift: 0.15 })
+    .add({ t0: T0(6), from: { pos: [-32, 9, 18], look: [-12, 3, 0] }, to: { pos: [16, 13, 25], look: [5, 2, 0] }, ease: ease.linear, push: 0.05, drift: 0.2 })
+    .add({ t0: T0(7), from: { pos: [-20, 6.5, 17], look: [-9, 2.5, W / 2] }, to: { pos: [16, 7, 16], look: [24, 2.5, W / 2] }, ease: ease.linear, push: 0, drift: 0.1 })
+    .add({ t0: T0(8), from: { pos: [-3, 5.5, 15], look: [-13, 3, W / 2] }, to: { pos: [2, 9, 30], look: [0, 3, 0] }, ease: k => 0.6 * k + 0.4 * k * k * (3 - 2 * k), push: 0, drift: 0.3 })
     .add({ t0: T0(10), from: { pos: [-34, 4.6, 14], look: [-16, 2.5, 0] }, to: { pos: [2, 4.8, 15], look: [16, 2.5, 0] }, push: 0, drift: 0.1 })
     .add({ t0: T0(11), from: { pos: [22, 10, 15], look: [0, 5, 0] }, to: { pos: [-11, 8, 14], look: [0, 5, 0] }, push: 0.05, drift: 0.2 })
     .add({ t0: T0(12), from: { pos: [32, 15, 36], look: [0, 2, 0] }, to: { pos: [-24, 11, 32], look: [0, 2.5, 0] }, push: 0.05, drift: 0.15 })
