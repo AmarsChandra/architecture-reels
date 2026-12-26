@@ -1,0 +1,112 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1400 years ago
+Dialogue: 0,0:00:01.22,0:00:02.55,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In northern China
+Dialogue: 0,0:00:02.66,0:00:03.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You need a
+Dialogue: 0,0:00:03.02,0:00:03.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stone bridge over
+Dialogue: 0,0:00:03.84,0:00:05.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The Xiao River
+Dialogue: 0,0:00:05.04,0:00:05.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Strong enough for
+Dialogue: 0,0:00:05.86,0:00:06.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Carts
+Dialogue: 0,0:00:06.40,0:00:06.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:06.82,0:00:07.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:07.38,0:00:07.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a classic
+Dialogue: 0,0:00:07.96,0:00:08.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Half circle stone
+Dialogue: 0,0:00:08.86,0:00:09.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Arch
+Dialogue: 0,0:00:09.60,0:00:10.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.44,0:00:11.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To span 37
+Dialogue: 0,0:00:11.36,0:00:12.19,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters
+Dialogue: 0,0:00:12.30,0:00:12.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A half circle
+Dialogue: 0,0:00:12.84,0:00:13.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stands over 18
+Dialogue: 0,0:00:13.80,0:00:14.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters tall
+Dialogue: 0,0:00:14.72,0:00:15.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So carts face
+Dialogue: 0,0:00:15.52,0:00:16.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A mountain
+Dialogue: 0,0:00:16.28,0:00:16.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you take
+Dialogue: 0,0:00:16.68,0:00:17.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just a thin
+Dialogue: 0,0:00:17.34,0:00:18.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slice of a
+Dialogue: 0,0:00:18.10,0:00:19.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Much bigger circle
+Dialogue: 0,0:00:19.12,0:00:19.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The arch now
+Dialogue: 0,0:00:19.74,0:00:20.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rises only about
+Dialogue: 0,0:00:20.78,0:00:21.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}7 meters
+Dialogue: 0,0:00:21.94,0:00:22.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the road
+Dialogue: 0,0:00:22.42,0:00:23.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On top becomes
+Dialogue: 0,0:00:23.26,0:00:24.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A gentle ramp
+Dialogue: 0,0:00:24.34,0:00:25.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:25.10,0:00:26.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Those solid stone
+Dialogue: 0,0:00:26.00,0:00:26.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shoulders are really
+Dialogue: 0,0:00:26.96,0:00:27.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Heavy
+Dialogue: 0,0:00:27.56,0:00:28.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And in floods
+Dialogue: 0,0:00:28.18,0:00:28.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They act like
+Dialogue: 0,0:00:28.84,0:00:29.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A dam
+Dialogue: 0,0:00:29.20,0:00:30.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Floodwater piles up
+Dialogue: 0,0:00:30.32,0:00:30.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And shoves the
+Dialogue: 0,0:00:30.90,0:00:31.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Whole bridge
+Dialogue: 0,0:00:31.80,0:00:32.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:32.68,0:00:33.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You punch two
+Dialogue: 0,0:00:33.08,0:00:34.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small arches through
+Dialogue: 0,0:00:34.00,0:00:35.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each shoulder
+Dialogue: 0,0:00:35.00,0:00:35.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Four in total
+Dialogue: 0,0:00:35.76,0:00:36.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That takes hundreds
+Dialogue: 0,0:00:36.44,0:00:37.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of tonnes off
+Dialogue: 0,0:00:37.52,0:00:38.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And gives floods
+Dialogue: 0,0:00:38.20,0:00:39.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 16 %
+Dialogue: 0,0:00:39.32,0:00:40.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}More room to
+Dialogue: 0,0:00:40.02,0:00:40.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Escape
+Dialogue: 0,0:00:40.52,0:00:41.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But one giant
+Dialogue: 0,0:00:41.18,0:00:41.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Arch in a
+Dialogue: 0,0:00:41.78,0:00:42.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Single piece means
+Dialogue: 0,0:00:42.90,0:00:43.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One crack can
+Dialogue: 0,0:00:43.70,0:00:44.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Doom it all
+Dialogue: 0,0:00:44.36,0:00:45.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:45.18,0:00:45.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You build it
+Dialogue: 0,0:00:45.56,0:00:46.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From 28 thin
+Dialogue: 0,0:00:46.40,0:00:47.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Arches side by
+Dialogue: 0,0:00:47.26,0:00:47.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Side
+Dialogue: 0,0:00:47.88,0:00:49.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like sliced bread
+Dialogue: 0,0:00:49.30,0:00:50.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Iron cramps lock
+Dialogue: 0,0:00:50.00,0:00:51.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The blocks together
+Dialogue: 0,0:00:51.12,0:00:51.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So one cracked
+Dialogue: 0,0:00:51.88,0:00:52.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slice gets rebuilt
+Dialogue: 0,0:00:52.94,0:00:53.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Without touching the
+Dialogue: 0,0:00:53.78,0:00:54.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rest
+Dialogue: 0,0:00:54.22,0:00:54.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:54.70,0:00:55.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:55.06,0:00:55.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Carts and horses
+Dialogue: 0,0:00:55.98,0:00:56.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Roll over without
+Dialogue: 0,0:00:56.86,0:00:57.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A struggle
+Dialogue: 0,0:00:57.58,0:00:58.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}While floods slip
+Dialogue: 0,0:00:58.54,0:00:59.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right through underneath
+Dialogue: 0,0:00:59.80,0:01:00.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:01:00.26,0:01:01.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Volunteers to carry
+Dialogue: 0,0:01:01.36,0:01:02.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One iron cramp
+Dialogue: 0,0:01:02.68,0:01:03.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And gets exactly
+Dialogue: 0,0:01:03.46,0:01:04.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nowhere
+Dialogue: 0,0:01:04.42,0:01:04.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Records credit the
+Dialogue: 0,0:01:04.92,0:01:05.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design to a
+Dialogue: 0,0:01:05.60,0:01:06.65,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Craftsman named Li
+Dialogue: 0,0:01:06.65,0:01:07.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chun
+Dialogue: 0,0:01:07.06,0:01:07.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:07.50,0:01:08.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:08.30,0:01:09.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It outlasts 10
+Dialogue: 0,0:01:09.18,0:01:10.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Major floods
+Dialogue: 0,0:01:10.34,0:01:10.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}8 wars and
+Dialogue: 0,0:01:10.96,0:01:11.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Many earthquakes
+Dialogue: 0,0:01:11.60,0:01:12.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And still stands
+Dialogue: 0,0:01:12.72,0:01:13.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:13.04,0:01:13.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:13.60,0:01:14.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.32,0:01:15.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Anji
+Dialogue: 0,0:01:15.26,0:01:16.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge in Zhao
+Dialogue: 0,0:01:16.04,0:01:16.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}County
+Dialogue: 0,0:01:16.74,0:01:16.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:16.90,0:01:17.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.64,0:01:18.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

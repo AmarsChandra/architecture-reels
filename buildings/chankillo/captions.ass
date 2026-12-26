@@ -1,0 +1,124 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You need a
+Dialogue: 0,0:00:00.32,0:00:01.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Calendar that lasts
+Dialogue: 0,0:00:01.10,0:00:02.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Centuries
+Dialogue: 0,0:00:02.00,0:00:03.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Peru's coastal
+Dialogue: 0,0:00:03.00,0:00:03.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Desert
+Dialogue: 0,0:00:03.64,0:00:04.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With no paper
+Dialogue: 0,0:00:04.36,0:00:05.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And no clocks
+Dialogue: 0,0:00:05.40,0:00:05.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:05.82,0:00:06.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.58,0:00:07.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And just watch
+Dialogue: 0,0:00:07.20,0:00:07.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Where the sun
+Dialogue: 0,0:00:07.76,0:00:08.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Comes up over
+Dialogue: 0,0:00:08.40,0:00:09.21,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The hills
+Dialogue: 0,0:00:09.26,0:00:10.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.04,0:00:10.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sunrise creeps
+Dialogue: 0,0:00:10.88,0:00:11.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Along the horizon
+Dialogue: 0,0:00:11.80,0:00:12.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every morning
+Dialogue: 0,0:00:12.88,0:00:13.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a smooth
+Dialogue: 0,0:00:13.44,0:00:14.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hill gives you
+Dialogue: 0,0:00:14.18,0:00:14.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nothing to count
+Dialogue: 0,0:00:14.86,0:00:15.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Against
+Dialogue: 0,0:00:15.42,0:00:15.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you build
+Dialogue: 0,0:00:15.84,0:00:17.15,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your own horizon
+Dialogue: 0,0:00:17.18,0:00:18.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}13 stone towers
+Dialogue: 0,0:00:18.16,0:00:18.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In a row
+Dialogue: 0,0:00:18.66,0:00:19.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Along a ridge
+Dialogue: 0,0:00:19.66,0:00:20.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:20.54,0:00:21.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The gaps matter
+Dialogue: 0,0:00:21.14,0:00:21.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}More than the
+Dialogue: 0,0:00:21.60,0:00:22.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Towers
+Dialogue: 0,0:00:22.30,0:00:22.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you space
+Dialogue: 0,0:00:22.88,0:00:23.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Them evenly
+Dialogue: 0,0:00:23.88,0:00:24.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About five metres
+Dialogue: 0,0:00:24.70,0:00:25.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Apart
+Dialogue: 0,0:00:25.30,0:00:26.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:26.14,0:00:26.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sunrise only
+Dialogue: 0,0:00:26.90,0:00:27.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lines up if
+Dialogue: 0,0:00:27.64,0:00:28.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You watch from
+Dialogue: 0,0:00:28.20,0:00:29.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Exactly the right
+Dialogue: 0,0:00:29.06,0:00:29.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Spot
+Dialogue: 0,0:00:29.40,0:00:30.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:30.36,0:00:30.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You build an
+Dialogue: 0,0:00:30.82,0:00:31.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Observation point
+Dialogue: 0,0:00:31.66,0:00:32.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To the west
+Dialogue: 0,0:00:32.64,0:00:33.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Where a corridor
+Dialogue: 0,0:00:33.30,0:00:34.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Leads you to
+Dialogue: 0,0:00:34.02,0:00:34.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One opening facing
+Dialogue: 0,0:00:34.94,0:00:35.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The towers
+Dialogue: 0,0:00:35.94,0:00:36.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:36.38,0:00:36.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:36.90,0:00:37.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From there
+Dialogue: 0,0:00:37.64,0:00:38.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The June sunrise
+Dialogue: 0,0:00:38.36,0:00:39.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Appears at the
+Dialogue: 0,0:00:39.06,0:00:39.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Left end
+Dialogue: 0,0:00:39.84,0:00:40.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the December
+Dialogue: 0,0:00:40.44,0:00:41.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sunrise at the
+Dialogue: 0,0:00:41.34,0:00:41.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right
+Dialogue: 0,0:00:41.66,0:00:42.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then the months
+Dialogue: 0,0:00:42.04,0:00:42.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Count up
+Dialogue: 0,0:00:42.84,0:00:43.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sun slides
+Dialogue: 0,0:00:43.46,0:00:44.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tower to tower
+Dialogue: 0,0:00:44.62,0:00:45.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And after six
+Dialogue: 0,0:00:45.30,0:00:45.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Months it heads
+Dialogue: 0,0:00:45.94,0:00:46.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Back
+Dialogue: 0,0:00:46.36,0:00:46.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But near the
+Dialogue: 0,0:00:46.80,0:00:47.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Solstices
+Dialogue: 0,0:00:47.70,0:00:48.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sun slows
+Dialogue: 0,0:00:48.26,0:00:49.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down and lingers
+Dialogue: 0,0:00:49.40,0:00:50.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the end
+Dialogue: 0,0:00:50.10,0:00:50.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gaps hold far
+Dialogue: 0,0:00:50.98,0:00:51.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}More days
+Dialogue: 0,0:00:51.80,0:00:52.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Near the middle
+Dialogue: 0,0:00:52.62,0:00:53.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each gap holds
+Dialogue: 0,0:00:53.40,0:00:54.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 10 sunrises
+Dialogue: 0,0:00:54.84,0:00:55.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you can
+Dialogue: 0,0:00:55.38,0:00:55.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Read the date
+Dialogue: 0,0:00:55.94,0:00:56.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To within two
+Dialogue: 0,0:00:56.62,0:00:57.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Or three days
+Dialogue: 0,0:00:57.38,0:00:58.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then you add
+Dialogue: 0,0:00:58.08,0:00:58.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A second point
+Dialogue: 0,0:00:58.74,0:00:59.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To the east
+Dialogue: 0,0:00:59.54,0:01:00.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the sunsets
+Dialogue: 0,0:01:00.32,0:01:00.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Count the year
+Dialogue: 0,0:01:00.92,0:01:01.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Too
+Dialogue: 0,0:01:01.48,0:01:01.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:01:01.96,0:01:02.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Perches on the
+Dialogue: 0,0:01:02.78,0:01:03.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Exact tower the
+Dialogue: 0,0:01:03.66,0:01:04.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sunrise is aiming
+Dialogue: 0,0:01:04.46,0:01:05.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For
+Dialogue: 0,0:01:05.06,0:01:06.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that morning
+Dialogue: 0,0:01:06.08,0:01:06.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The calendar reads
+Dialogue: 0,0:01:06.90,0:01:07.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pigeon
+Dialogue: 0,0:01:07.42,0:01:07.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:07.84,0:01:08.69,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:08.78,0:01:09.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You crown the
+Dialogue: 0,0:01:09.30,0:01:09.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Next hill with
+Dialogue: 0,0:01:09.88,0:01:10.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A fortress wrapped
+Dialogue: 0,0:01:10.64,0:01:11.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In three rings
+Dialogue: 0,0:01:11.32,0:01:12.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of walls
+Dialogue: 0,0:01:12.08,0:01:13.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 2,300 years
+Dialogue: 0,0:01:13.40,0:01:14.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Later
+Dialogue: 0,0:01:14.06,0:01:14.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The towers still
+Dialogue: 0,0:01:14.82,0:01:15.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slice up the
+Dialogue: 0,0:01:15.50,0:01:16.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sunrise
+Dialogue: 0,0:01:16.24,0:01:16.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:16.58,0:01:17.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:17.20,0:01:17.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:17.80,0:01:19.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Chankillo in
+Dialogue: 0,0:01:19.00,0:01:19.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Casma
+Dialogue: 0,0:01:19.66,0:01:20.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:20.06,0:01:20.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:20.60,0:01:21.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

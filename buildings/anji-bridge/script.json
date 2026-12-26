@@ -1,0 +1,97 @@
+{
+ "slug": "anji-bridge",
+ "title": "How the Anji Bridge was designed",
+ "sentences": [
+  {
+   "text": "Fourteen hundred years ago in northern China, you need a stone bridge over the Xiao River, strong enough for carts.",
+   "say": "Fourteen hundred years ago in northern China, you need a stone bridge over the Shyow River, strong enough for carts.",
+   "visual": "low fast fly along the river past ox carts queuing at a ferry, villagers on the banks"
+  },
+  {
+   "text": "So you start simple, with a classic half circle stone arch.",
+   "visual": "semicircular stone arch builds block by block across the river"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the towering crown of the arch"
+  },
+  {
+   "text": "To span thirty seven metres, a half circle stands over eighteen metres tall, so carts face a mountain.",
+   "visual": "span and height dimension labels, cart struggles up the steep hump and slides back"
+  },
+  {
+   "text": "So you take just a thin slice of a much bigger circle.",
+   "visual": "giant ghost circle appears, thin segment at its bottom highlighted, tall arch sinks into the slice"
+  },
+  {
+   "text": "The arch now rises only about seven metres, and the road on top becomes a gentle ramp.",
+   "visual": "7 m label, cart rolls easily over the low deck"
+  },
+  {
+   "text": "Trouble is, those solid stone shoulders are really heavy, and in floods they act like a dam.",
+   "visual": "solid spandrel walls glow red, weight arrows push down"
+  },
+  {
+   "text": "Floodwater piles up and shoves the whole bridge.",
+   "visual": "flood water rises and piles against the solid face, bridge shakes"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "fast push to the shoulder"
+  },
+  {
+   "text": "You punch two small arches through each shoulder, four in total.",
+   "visual": "four small arches cut open through the spandrels"
+  },
+  {
+   "text": "That takes hundreds of tonnes off, and gives floods about sixteen percent more room to escape.",
+   "visual": "water streams through the small arches, 16% label"
+  },
+  {
+   "text": "But one giant arch in a single piece means one crack can doom it all.",
+   "visual": "crack spreads across a monolithic arch"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "arch splits into slices"
+  },
+  {
+   "text": "You build it from twenty eight thin arches side by side, like sliced bread.",
+   "visual": "28 arch rings slide in one after another, counter"
+  },
+  {
+   "text": "Iron cramps lock the blocks together, so one cracked slice gets rebuilt without touching the rest.",
+   "visual": "iron dovetail cramps pop in, one ring slides out and a new one slides back"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly low along the deck"
+  },
+  {
+   "text": "Carts and horses roll over without a struggle, while floods slip right through underneath.",
+   "visual": "traffic crosses the deck, water flows through all five openings"
+  },
+  {
+   "text": "Gus the pigeon volunteers to carry one iron cramp, and gets exactly nowhere.",
+   "visual": "Gus flaps furiously holding a cramp, it stays on the deck, worker bubble"
+  },
+  {
+   "text": "Records credit the design to a craftsman named Li Chun.",
+   "say": "Records credit the design to a craftsman named Lee Choon.",
+   "visual": "stone stele beside the bridge with the name label"
+  },
+  {
+   "text": "For the grand finale, it outlasts ten major floods, eight wars and many earthquakes, and still stands.",
+   "visual": "flood waves, the ground shakes, bridge stays put, counters for floods and wars"
+  },
+  {
+   "text": "And that, my friend, is how you design the Anji Bridge in Zhao County.",
+   "say": "And that, my friend, is how you design the Ahn-jee Bridge in Jow County.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus perched on the parapet, moving last shot"
+  }
+ ]
+}

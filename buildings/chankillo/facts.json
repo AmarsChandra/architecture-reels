@@ -1,0 +1,71 @@
+{
+ "building": "Chankillo solar observatory (Chankillo Archaeoastronomical Complex)",
+ "city": "Casma Valley, Ancash, Peru",
+ "architect": "unknown (Casma valley society, late 4th century BC)",
+ "year": "c. 250-200 BC",
+ "facts": [
+  {
+   "claim": "Thirteen (13) stone towers stand in a roughly north-south row along a low hill ridge, forming a 'toothed' artificial horizon",
+   "value": 13,
+   "source": "https://earthobservatory.nasa.gov/IOTD/view.php?id=7606"
+  },
+  {
+   "claim": "The site is about 2,300 years old (Ghezzi & Ruggles, 'Chankillo: A 2300-Year-Old Solar Observatory in Coastal Peru', Science 315:1239-1243, 2007); wooden lintels in the towers date to about 300 BC",
+   "value": 2300,
+   "source": "https://archaeology.org/issues/online/collection/solar-observatory/"
+  },
+  {
+   "claim": "Located in the Casma Valley, Ancash region, on Peru's north-central coastal desert",
+   "source": "https://whc.unesco.org/en/list/1624"
+  },
+  {
+   "claim": "Towers are regularly spaced, with gaps of about 5 m (measured 4.7 to 5.1 m); 'about five metres' is the rounded figure spoken",
+   "value": 5,
+   "derived": true,
+   "source": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F324EF9E0FB0FC45FBFBD448B7B4583A/S1743921311012567a.pdf/the-social-and-ritual-context-of-horizon-astronomical-observations-at-chankillo.pdf"
+  },
+  {
+   "claim": "Towers are squat cuboid stone-and-mortar structures roughly 2 to 6 m tall, each with inset staircases on its north and south sides",
+   "source": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/47A3D34DCD32EB67C3C4840C0C10F0E3/S1743921311012579a.pdf/astronomy-and-ceremony-at-chankillo-an-andean-perspective.pdf"
+  },
+  {
+   "claim": "Two observing points, one west and one east of the towers; from them the row of towers spans the sun's whole annual range of rising (west point) and setting (east point) positions, with the solstice sunrises/sunsets at the two ends",
+   "value": 2,
+   "source": "https://earthobservatory.nasa.gov/IOTD/view.php?id=7606"
+  },
+  {
+   "claim": "The western observing point is a doorless opening in the Observation Building, reached by a corridor about 40 m long that guides people from a restricted doorway to the opening aimed at the towers",
+   "source": "https://whc.unesco.org/document/172302"
+  },
+  {
+   "claim": "Seen from the western point (looking east), the June solstice sunrise is at the northern (left) end of the row and the December solstice sunrise at the southern (right) end; the sun spends half the year moving one way along the towers and half moving back",
+   "source": "https://www.sciencenews.org/?p=30068"
+  },
+  {
+   "claim": "Gaps near the centre of the array correspond to about 10-sunrise intervals, while gaps near the ends correspond to longer periods (the sunrise point moves slowly near the solstices)",
+   "value": 10,
+   "source": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F324EF9E0FB0FC45FBFBD448B7B4583A/S1743921311012567a.pdf/the-social-and-ritual-context-of-horizon-astronomical-observations-at-chankillo.pdf"
+  },
+  {
+   "claim": "The towers and gaps let observers track the sun along the horizon to within two or three days (2 to 3 days per Ghezzi & Ruggles 2007; UNESCO gives 1-2 days)",
+   "value": "2 to 3",
+   "source": "https://www.sciencenews.org/?p=30068"
+  },
+  {
+   "claim": "Solstice to solstice is half a year, about six months",
+   "value": 6,
+   "derived": true,
+   "source": "derived: the sun moves from one solstice to the other in half a tropical year"
+  },
+  {
+   "claim": "Nearby hilltop 'Fortified Temple' is enclosed by three concentric walls with baffled gateways",
+   "value": 3,
+   "source": "https://archive.archaeology.org/1005/abstracts/peru.html"
+  },
+  {
+   "claim": "Inscribed on the UNESCO World Heritage List in 2021 as the Chankillo Archaeoastronomical Complex; one of only two known places in the ancient world with a complete solar horizon calendar",
+   "value": 2021,
+   "source": "https://whc.unesco.org/en/decisions/?id_decision=7948"
+  }
+ ]
+}

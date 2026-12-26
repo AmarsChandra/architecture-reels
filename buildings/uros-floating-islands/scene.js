@@ -98,14 +98,35 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- cutaway water block + lake bed (only during cutaways) ----------------
   const cut = new THREE.Group(); scene.add(cut); cut.visible = false;
   const BED = -6;
-  const xwMat = new THREE.MeshStandardMaterial({ color: 0x4aa6dc, transparent: true, opacity: 0.38, depthWrite: false, roughness: 0.3 });
+  const xwMat = new THREE.MeshStandardMaterial({ color: 0x2f93dc, transparent: true, opacity: 0.42, depthWrite: false, roughness: 0.3 });
   const xw = new THREE.Mesh(new THREE.BoxGeometry(700, -BED, 360), xwMat); xw.position.set(0, BED / 2, -180); xw.renderOrder = 2; cut.add(xw);
   const surfMat = new THREE.MeshStandardMaterial({ color: LAKE, transparent: true, opacity: 0.55, depthWrite: false, roughness: 0.35 });
   const surf = new THREE.Mesh(new THREE.PlaneGeometry(700, 360), surfMat); surf.rotation.x = -Math.PI / 2; surf.position.set(0, 0.0, -180); surf.renderOrder = 3; cut.add(surf);
-  { const r = rng(5), L = [{ s: [700, 3, 360], p: [0, BED - 1.5, -180], c: 0x9a8466 }];
+  { const r = rng(5), L = [{ s: [700, 3, 360], p: [0, BED - 1.5, -180], c: 0xc2a77a }];
     for (let k = 0; k < 500; k++) L.push({ s: [0.6 + r() * 1.6, 0.3 + r() * 0.6, 0.6 + r() * 1.4], p: [-160 + r() * 320, BED + 0.1, -0.8 - r() * 60], c: r() < 0.5 ? 0x857059 : 0x5e4c3a });
     for (let k = 0; k < 400; k++) L.push({ s: [0.4 + r() * 0.8, 0.2, 0.08], p: [-160 + r() * 320, BED - 0.4 - r() * 2.4, 0.05], c: r() < 0.5 ? 0x8a735a : 0x4f3f30 });
     colorMesh(cut, L); }
+
+  // rising gas bubbles + sinking rotten flakes in the cutaway water (animated detail)
+  const NB = 160, bubIM = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), kit.mat(0xeaf6fb, { roughness: 0.3 }), NB); bubIM.frustumCulled = false; cut.add(bubIM);
+  const NF2 = 90, flakeIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.35, 0.06, 0.2), kit.mat(0x6b5236), NF2); flakeIM.frustumCulled = false; cut.add(flakeIM);
+  const bubs = (() => { const r = rng(61), a = []; for (let k = 0; k < NB; k++) a.push({ x: (r() - 0.5) * 2, z: -0.3 - r() * 2.5, s: 0.06 + r() * 0.1, v: 0.5 + r() * 0.7, ph: r() * 10 }); return a; })();
+  const flakes = (() => { const r = rng(62), a = []; for (let k = 0; k < NF2; k++) a.push({ x: (r() - 0.5) * 2, z: -0.3 - r() * 2.5, v: 0.25 + r() * 0.3, ph: r() * 10, sp: r() * 6 }); return a; })();
+  const _bm = new THREE.Matrix4(), _bq = new THREE.Quaternion(), _be = new THREE.Euler(), _bs = new THREE.Vector3(), _bp = new THREE.Vector3();
+  function updateBubbles(t, cx, halfW, yBot, yTop, flakesOn) {
+    bubs.forEach((b, k) => {
+      const span = yTop - yBot, y = yBot + ((b.ph + t * b.v) % span + span) % span;
+      _bp.set(cx + b.x * halfW + Math.sin(t * 3 + b.ph) * 0.15, y, b.z); _bs.setScalar(b.s * (y > yTop - 0.15 ? 0.2 : 1));
+      _bm.compose(_bp, _bq.identity(), _bs); bubIM.setMatrixAt(k, _bm);
+    });
+    bubIM.instanceMatrix.needsUpdate = true;
+    flakes.forEach((f, k) => {
+      const span = 4.5, y = -1.4 - ((f.ph + t * f.v) % span);
+      _bp.set(cx + f.x * halfW + Math.sin(t * 1.5 + f.ph) * 0.4, y, f.z); _be.set(Math.sin(t * 2 + f.sp), t + f.sp, Math.cos(t * 1.7 + f.sp)); _bs.setScalar(flakesOn ? 1 : 0);
+      _bm.compose(_bp, _bq.setFromEuler(_be), _bs); flakeIM.setMatrixAt(k, _bm);
+    });
+    flakeIM.instanceMatrix.needsUpdate = true;
+  }
 
   // khili under the reed patch (cutaway in S6)
   const KX = -40;
@@ -218,10 +239,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let k = 0; k < 6; k++) {
     const a = Math.PI / 4 + k * Math.PI / 3, px = Math.cos(a) * (RI + 1.6), pz = Math.sin(a) * (RI + 1.6);
     const g = new THREE.Group(); island.add(g); g.visible = false;
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 10, 7), kit.mat(0xa58f72)); m.position.y = -3; m.castShadow = true; g.add(m);
-    kit.box(g, [0.5, 0.12, 0.5], 0x8a6a4a, [0, 2.0, 0]);
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 11, 7), kit.mat(0xa58f72)); m.position.y = -2; m.castShadow = true; g.add(m);
+    kit.box(g, [0.6, 0.14, 0.6], 0x8a6a4a, [0, 3.4, 0]);
     g.position.set(px, 0, pz); poles.push({ g, px, pz, a, k });
-    moorRopes.push(kit.rod(island, [px, 1.8, pz], [Math.cos(a) * (RI - 0.6), 1.0, Math.sin(a) * (RI - 0.6)], 0.06, 0, { material: ropeMat }));
+    moorRopes.push(kit.rod(island, [px, 3.0, pz], [Math.cos(a) * (RI - 0.6), 1.0, Math.sin(a) * (RI - 0.6)], 0.06, 0, { material: ropeMat }));
   }
   moorRopes.forEach(r => (r.visible = false));
   const pullers = [0, 1, 2].map(n => villager(kit, island, [0, 0, 0], CLOTH[n + 1])); pullers.forEach(p => (p.visible = false));
@@ -321,7 +342,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   H(lbl('EACH LASTS ≈ 30 YEARS', { color: '#ffe08a' }), wThirty, T1(18) + 0.1, 0, -0.72, 0.065);
   H(lbl('UROS FLOATING ISLANDS'), T0(19) + 0.6, timing.duration + 1, 0, 0.78, 0.075);
   H(lbl('Lake Titicaca · Peru', { color: '#ffe9c2' }), T0(19) + 1.1, T0(20) + 0.2, 0, -0.74, 0.06);
-  H(bub('Next?'), T0(20) + 0.7, timing.duration + 1, -0.1, 0.26, 0.1);
+  H(bub('Next?'), T0(20) + 0.7, timing.duration + 1, 0.3, 0.36, 0.08);
 
   const pop = (o, t, t0, dur = 0.45) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));
 
@@ -332,7 +353,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const cutting = cutOn(t);
     cut.visible = cutting; sea.visible = farWater.visible = !cutting;
     clumps.forEach(c => { c.m.rotation.z = Math.sin(t * 1.4 + c.ph) * 0.05; c.m.rotation.x = Math.sin(t * 1.1 + c.ph * 1.7) * 0.04; c.m.visible = true; });
-    khili.visible = cutting && t < T0(7); kBar.visible = t >= wOne && t < T0(7);
+    khili.visible = cutting && t < T0(7);
+    if (cutting) { if (t < T0(7)) updateBubbles(t, KX, 13, -2.0, -0.05, false); else updateBubbles(t, 0, 12, BED + 0.2, -0.05, true); } kBar.visible = t >= wOne && t < T0(7);
 
     // hook boat
     hookBoat.visible = t < T0(2);
@@ -436,21 +458,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S3-S4 the villager steps on, it all spreads and sinks
     .add({ t0: T0(3), from: { pos: [M.x - 1, 3.4, M.z + 10], look: [M.x - 2, 0.6, M.z] }, to: { pos: [M.x + 5.5, 2.4, M.z + 6.5], look: [M.x - 0.5, 0.4, M.z] }, push: 0.06, drift: 0.2 })
     // S5-S6 cutaway: from above the reed patch down past the waterline (outside the water block, z > 0)
-    .follow(T0(5), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(KX + 9, KX + 4, k), lerp(5.5, -0.5, ease.inOut(clamp(u * 1.4))), lerp(15, 10, k)], look: [lerp(KX + 2, KX - 1, k), lerp(1.8, -0.9, ease.inOut(clamp(u * 1.4))), -5] }; })
+    .follow(T0(5), (t, u) => { const k = ease.inOut(u); const x = lerp(KX + 12, KX - 8, ease.cruise(u)); return { pos: [x, lerp(5.5, -0.5, ease.inOut(clamp(u * 1.4))), lerp(14, 9.0, k)], look: [x - 3, lerp(1.8, -0.9, ease.inOut(clamp(u * 1.4))), -5] }; })
     // S7 blocks + ropes
     .add({ t0: T0(7), orbit: { center: [0, 0, 0], radius: 25, radius2: 18, height: 10, height2: 6.5, a0: -0.75, a1: 0.25, lookY: 0 }, push: 0, drift: 0 })
     // S8 layers drop, low and close on the edge
     .add({ t0: T0(8), from: { pos: [18, 2.4, 11], look: [7, 1.0, 3] }, to: { pos: [9, 3.6, 17], look: [0, 1.3, 2] }, push: 0.05, drift: 0.15 })
     // S9 cutaway: the bottom rots
-    .add({ t0: T0(9), from: { pos: [-4, 2.4, 16], look: [-2, -0.2, -3] }, to: { pos: [5, 0.5, 13.5], look: [2, -0.2, -3] }, push: 0.05, drift: 0.1 })
+    .add({ t0: T0(9), from: { pos: [-10, 1.6, 11], look: [-8, -0.3, -3] }, to: { pos: [8, 0.3, 10], look: [6, -0.3, -3] }, push: 0.05, drift: 0.1 })
     // S10-S11 carriers and the fresh layer
-    .follow(T0(10), (t, u) => { const vx = -9 + (t - T0(10)) * 2.2 + 2.3; return { pos: [vx - 6, 3.9, 9.5], look: [vx + 1, 1.6, 1] }; })
+    .follow(T0(10), (t, u) => { const vx = -9 + (t - T0(10)) * 2.2 + 2.3, dx = (t - T0(10)) * 2.4; return { pos: [vx - 7 + dx, 3.5, 8], look: [vx + 1, 1.5, 1] }; })
     // S12 cutaway: the conveyor of layers + 3 m bar
-    .add({ t0: T0(12), from: { pos: [9, 0.9, 14], look: [1, 0.1, -2] }, to: { pos: [-7, 0.6, 13], look: [-4, 0.0, -2] }, push: 0.05, drift: 0.1 })
+    .add({ t0: T0(12), from: { pos: [10, 1.2, 12], look: [6, 0.2, -2] }, to: { pos: [-9, 0.5, 11], look: [-6, 0.0, -2] }, push: 0.05, drift: 0.1 })
     // S13 drift
     .follow(T0(13), (t, u) => ({ pos: [lerp(-7, 3, u) + islandX * 0.8, lerp(5, 4.2, u), lerp(24, 20.5, u)], look: [islandX + 1, 1.2, 0] }))
     // S14 poles slam in, ropes pull tight
-    .add({ t0: T0(14), orbit: { center: [0, 0, 0], radius: 23, radius2: 19.5, height: 6.5, height2: 4.6, a0: 0.25, a1: 1.25, lookY: 1.2 }, push: 0, drift: 0 })
+    .add({ t0: T0(14), orbit: { center: [0, 0, 0], radius: 27, radius2: 21.5, height: 8.5, height2: 5.5, a0: 0.2, a1: 1.2, lookY: 1.0 }, push: 0, drift: 0 })
     // S15-S16 skim the finished island, then watch the annex pole away
     .follow(T0(15), (t, u) => {
       const k1 = prog(t, T0(15), D(15) + 0.5, ease.linear);

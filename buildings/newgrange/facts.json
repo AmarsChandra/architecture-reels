@@ -1,0 +1,89 @@
+{
+ "building": "Newgrange passage tomb",
+ "city": "Br\u00fa na B\u00f3inne, Boyne Valley, County Meath, Ireland",
+ "architect": "Neolithic farming community (unknown builders)",
+ "year": -3200,
+ "facts": [
+  {
+   "claim": "Newgrange was built around 3200 BC (radiocarbon dated), i.e. about 5,000 years ago; spoken as 'five thousand years ago'",
+   "value": 5000,
+   "derived": true,
+   "source": "https://www.worldhistory.org/Newgrange/"
+  },
+  {
+   "claim": "Newgrange is older than the Great Pyramid of Giza (c. 2560 BC) and older than Stonehenge's great stone settings (c. 2500 BC)",
+   "source": "https://www.irishtimes.com/news/1-000-years-older-than-stonehenge-1.260873"
+  },
+  {
+   "claim": "A passage about 19 m (62 ft) long leads from the entrance to a cruciform chamber",
+   "value": 19,
+   "source": "https://www.knowth.com/newgrange-chamber.htm"
+  },
+  {
+   "claim": "The passage is aligned on the winter solstice sunrise (opens to the south-east)",
+   "source": "https://www.worldheritageireland.ie/world-heritage-properties/bru-na-boinne/historical-background/"
+  },
+  {
+   "claim": "Problem: the floor of the burial chamber is about two metres higher than the floor at the entrance, so little or no light can reach the inner recesses for most of the year",
+   "value": 2,
+   "source": "https://www.irishtimes.com/news/science/shedding-light-on-winter-solstice-at-newgrange-1.1629602"
+  },
+  {
+   "claim": "Solution: the sunlight enters not through the doorway but through a specially contrived opening above the entrance, the 'roof box', to illuminate the chamber",
+   "source": "https://www.gov.ie/newgrange"
+  },
+  {
+   "claim": "The gap in the roof box is narrow, about 20 cm high on average; if it were about 20 cm lower (or the passage a few metres longer) sunlight would not enter the chamber",
+   "value": 20,
+   "source": "https://www.newgrange.com/winter-solstice-newgrange.htm"
+  },
+  {
+   "claim": "The shaft of sunlight enters the chamber at dawn on the winter solstice and for a number of days before and after",
+   "source": "https://www.worldheritageireland.ie/world-heritage-properties/bru-na-boinne/historical-background/"
+  },
+  {
+   "claim": "At sunrise on the shortest day of the year, direct sunlight enters for about 17 minutes",
+   "value": 17,
+   "source": "https://www.gov.ie/newgrange"
+  },
+  {
+   "claim": "The cairn of water-rolled stones weighed about 200,000 tonnes",
+   "value": 200000,
+   "source": "https://www.worldhistory.org/Newgrange/"
+  },
+  {
+   "claim": "The passage is lined with large upright stones (orthostats) and roofed with large slabs",
+   "source": "https://www.knowth.com/newgrange-chamber.htm"
+  },
+  {
+   "claim": "The chamber is roofed with a corbelled vault that rises and narrows until it is closed by a single capstone about 6 m above the floor (some authors dispute how strictly 'corbelled' applies)",
+   "value": 6,
+   "source": "https://www.knowth.com/newgrange-chamber.htm"
+  },
+  {
+   "claim": "Grooves were cut into the upper faces of the roof stones to channel water away and keep the passage dry",
+   "source": "https://askaboutireland.ie/learning-zone/secondary-students/art/art-in-ireland/irish-art-through-the-age/stone-age/newgrange/construction"
+  },
+  {
+   "claim": "Roof joints were caulked with sea sand and burnt soil to prevent water getting in (excavation report, Antiquity)",
+   "source": "https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/1EAEABBFC7D9CD5672CAD2AB55727131/S0003598X00116175a.pdf/structure_of_newgrange.pdf"
+  },
+  {
+   "claim": "The chamber roof has remained watertight for around 5,000 years; spoken as 'about five thousand years'",
+   "value": 5000,
+   "derived": true,
+   "source": "https://askaboutireland.ie/learning-zone/secondary-students/art/art-in-ireland/irish-art-through-the-age/stone-age/newgrange/construction"
+  },
+  {
+   "claim": "The mound is ringed by 97 large kerbstones, some decorated with megalithic art",
+   "value": 97,
+   "source": "https://www.newgrange.com/description.htm"
+  },
+  {
+   "claim": "The mound covers about one acre of ground (about 85 m across); spoken as 'about an acre'",
+   "value": 1,
+   "derived": true,
+   "source": "https://askaboutireland.ie/learning-zone/secondary-students/art/art-in-ireland/irish-art-through-the-age/stone-age/newgrange"
+  }
+ ]
+}

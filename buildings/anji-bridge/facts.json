@@ -1,0 +1,26 @@
+{
+ "building": "Anji Bridge (Zhaozhou Bridge)",
+ "city": "Zhao County, Hebei",
+ "architect": "Li Chun (traditionally credited)",
+ "year": 605,
+ "facts": [
+  {"claim": "Built in the Sui dynasty, about 595-605 AD; completed in the 1st year of Daye (605) per chinaculture.org (one source gives 590-608)", "source": "https://en.chinaculture.org/library/2008-01/16/content_39004.htm"},
+  {"claim": "About 1,400 years old (605 AD to 2026 = 1421 years; commonly described as the 1400-year-old Zhaozhou Bridge)", "value": 1400, "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/zhaozhou-bridge", "derived": true},
+  {"claim": "Crosses the Xiao (Jiao) River in Zhao County, Hebei Province", "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/zhaozhou-bridge"},
+  {"claim": "Credited to the design of a craftsman named Li Chun", "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/zhaozhou-bridge"},
+  {"claim": "Main span about 37 m (clear span 37.02 m; other sources 37.37 m)", "value": 37, "source": "https://www.sciopen.com/local/article_pdf/10.26599/HTRD.2026.9480097.pdf"},
+  {"claim": "Clear rise 7.23 m, rise-to-span ratio 0.195 (spoken as 'about seven metres')", "value": 7, "source": "https://www.sciopen.com/local/article_pdf/10.26599/HTRD.2026.9480097.pdf", "derived": true},
+  {"claim": "Derived comparison: a semicircular arch spanning 37 m would rise half its span, 18.5 m (spoken as 'over 18 metres')", "value": 18, "source": "derived from the 37 m span (semicircle rise = span / 2 = 18.5)", "derived": true},
+  {"claim": "Shallow segmental arch: main arch radius about 27.27 m, so the arch is a segment of a much larger circle", "source": "https://en.wikipedia.org/wiki/Anji_Bridge"},
+  {"claim": "World's oldest open-spandrel (stone) arch bridge", "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/zhaozhou-bridge"},
+  {"claim": "Four small spandrel arches, two on each shoulder (clear spans about 3.8 m and 2.85 m)", "source": "https://en.wikipedia.org/wiki/Anji_Bridge"},
+  {"claim": "Side arches reduce the bridge's weight by hundreds of tonnes (about 700 t / 15.3% per Wikipedia; over 500 t per China Daily)", "source": "https://govt.chinadaily.com.cn/a/201908/16/WS5d561547498ebcb1905787b3.html"},
+  {"claim": "Open spandrels increase flood flow area by 16.5% vs a filled spandrel (CCTV: about 16%); spoken as 'about 16 percent'", "value": 16, "source": "https://govt.chinadaily.com.cn/a/201908/16/WS5d561547498ebcb1905787b3.html", "derived": true},
+  {"claim": "Main arch built from 28 parallel arch rings, each of 43 voussoirs, so individual rings could be erected or repaired without disturbing the others", "value": 28, "source": "https://www.sciopen.com/local/article_pdf/10.26599/HTRD.2026.9480097.pdf"},
+  {"claim": "Rings and blocks tied with dovetail iron clamps ('iron waists', yaotie) and iron hoops", "source": "https://edspace.american.edu/silkroadjournal/wp-content/uploads/sites/984/2021/03/Kim-Stone-Joint-Metal-Clamps.pdf"},
+  {"claim": "Five western rings collapsed by the late Ming and were rebuilt; three eastern rings collapsed in the Qianlong period and were rebuilt", "source": "https://en.chinaculture.org/library/2008-01/16/content_39004.htm"},
+  {"claim": "Has endured at least 8 wars, 10 major floods and numerous earthquakes, and is still standing", "value": 10, "source": "https://en.wikipedia.org/wiki/Anji_Bridge"},
+  {"claim": "Survived the 1966 Xingtai earthquake about 40 km away", "source": "https://www.chinadaily.com.cn/travel/2014-06/01/content_17556657_2.htm"},
+  {"claim": "Named an International Historic Civil Engineering Landmark by ASCE in 1991", "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/zhaozhou-bridge"}
+ ]
+}

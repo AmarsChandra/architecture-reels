@@ -1,6 +1,6 @@
 # All videos
 
-298 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+299 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -78,6 +78,7 @@
 | [Dragon Bridge (Cau Rong)](videos/dragon-bridge.mp4) | Da Nang, Vietnam | 2013 | 66 s | [source](buildings/dragon-bridge/) |
 | [Dubai Frame](videos/dubai-frame.mp4) | Dubai | 2018 | 76 s | [source](buildings/dubai-frame/) |
 | [Dujiangyan Irrigation System](videos/dujiangyan.mp4) | Dujiangyan, Sichuan (near Chengdu) | -256 | 79 s | [source](buildings/dujiangyan/) |
+| [Eads Bridge](videos/eads-bridge.mp4) | St. Louis | 1874 | 81 s | [source](buildings/eads-bridge/) |
 | [The Eden Project (Biomes)](videos/eden-project.mp4) | St Austell, Cornwall, UK | 2001 | 68 s | [source](buildings/eden-project/) |
 | [Eiffel Tower](videos/eiffel-tower.mp4) | Paris | 1889 | 80 s | [source](buildings/eiffel-tower/) |
 | [El Castillo (Temple of Kukulcan), Chichen Itza](videos/chichen-itza.mp4) | Chichen Itza, Yucatan, Mexico | final stage about 900-1000 AD | 77 s | [source](buildings/chichen-itza/) |

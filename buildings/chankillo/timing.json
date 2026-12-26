@@ -1,0 +1,131 @@
+{
+ "duration": 82.233,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.284,
+   "text": "You need a calendar that lasts centuries, in Peru's coastal desert, with no paper and no clocks."
+  },
+  {
+   "i": 1,
+   "t0": 5.404,
+   "t1": 8.931,
+   "text": "So you start simple, and just watch where the sun comes up over the hills."
+  },
+  {
+   "i": 2,
+   "t0": 9.051,
+   "t1": 9.928,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.048,
+   "t1": 15.316,
+   "text": "The sunrise creeps along the horizon every morning, and a smooth hill gives you nothing to count against."
+  },
+  {
+   "i": 4,
+   "t0": 15.436,
+   "t1": 19.547,
+   "text": "So you build your own horizon: thirteen stone towers in a row along a ridge."
+  },
+  {
+   "i": 5,
+   "t0": 19.667,
+   "t1": 20.444,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 6,
+   "t0": 20.563,
+   "t1": 25.111,
+   "text": "The gaps matter more than the towers, so you space them evenly, about five metres apart."
+  },
+  {
+   "i": 7,
+   "t0": 25.231,
+   "t1": 29.43,
+   "text": "Trouble is, the sunrise only lines up if you watch from exactly the right spot."
+  },
+  {
+   "i": 8,
+   "t0": 29.55,
+   "t1": 30.259,
+   "text": "Easy fix."
+  },
+  {
+   "i": 9,
+   "t0": 30.379,
+   "t1": 35.727,
+   "text": "You build an observation point to the west, where a corridor leads you to one opening facing the towers."
+  },
+  {
+   "i": 10,
+   "t0": 35.847,
+   "t1": 36.792,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 11,
+   "t0": 36.912,
+   "t1": 41.532,
+   "text": "From there, the June sunrise appears at the left end, and the December sunrise at the right."
+  },
+  {
+   "i": 12,
+   "t0": 41.652,
+   "t1": 46.229,
+   "text": "Then the months count up, the sun slides tower to tower, and after six months it heads back."
+  },
+  {
+   "i": 13,
+   "t0": 46.349,
+   "t1": 51.659,
+   "text": "But near the solstices, the sun slows down and lingers, so the end gaps hold far more days."
+  },
+  {
+   "i": 14,
+   "t0": 51.779,
+   "t1": 57.545,
+   "text": "Near the middle, each gap holds about ten sunrises, so you can read the date to within two or three days."
+  },
+  {
+   "i": 15,
+   "t0": 57.665,
+   "t1": 61.256,
+   "text": "Then you add a second point to the east, so the sunsets count the year too."
+  },
+  {
+   "i": 16,
+   "t0": 61.376,
+   "t1": 67.309,
+   "text": "Gus the pigeon perches on the exact tower the sunrise is aiming for, and that morning, the calendar reads pigeon."
+  },
+  {
+   "i": 17,
+   "t0": 67.429,
+   "t1": 71.956,
+   "text": "For the grand finale, you crown the next hill with a fortress wrapped in three rings of walls."
+  },
+  {
+   "i": 18,
+   "t0": 72.076,
+   "t1": 76.128,
+   "text": "About two thousand three hundred years later, the towers still slice up the sunrise."
+  },
+  {
+   "i": 19,
+   "t0": 76.248,
+   "t1": 79.535,
+   "text": "And that, my friend, is how you design Chankillo in Casma."
+  },
+  {
+   "i": 20,
+   "t0": 79.655,
+   "t1": 81.413,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

@@ -107,7 +107,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   // bathers walking around the back of the hall
   const hallPeople = [];
-  for (let n = 0; n < 9; n++) hallPeople.push({ p: kit.person(fl, [0, 0.5, 0]), a0: (110 + n * 16) * D2R, r: 14.6, v: (n % 2 ? 1 : -1) * 0.05 });
+  for (let n = 0; n < 14; n++) hallPeople.push({ p: kit.person(fl, [0, 0.5, 0]), a0: (110 + n * 11) * D2R, r: 14.6, v: (n % 2 ? 1 : -1) * 0.05 });
   // smoke from the indoor fires
   const smokeMat = kit.mat(0xa8a49e, { unique: true, transparent: true, opacity: 0.8 });
   smokeMat.depthWrite = false;
@@ -173,8 +173,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(pit, [104, 2.98, 20], EARTH, [0, -3, 20]);
   kit.box(pit, [104, 3, 20], EARTH, [0, -12, 20]);
   kit.box(pit, [104, 6, 8], EARTH, [0, -9, 14]);
-  for (const x of [-51, 51]) solid(kit.box(pit, [2, 12, 72], EARTH, [x, -12, 44]));
-  solid(kit.box(pit, [104, 12, 2], EARTH, [0, -12, 81]));
+  for (const x of [-51, 51]) solid(kit.box(pit, [2, 11.98, 70], EARTH, [x, -12, 45]));
+  solid(kit.box(pit, [104, 11.98, 2], EARTH, [0, -12, 81]));
   kit.box(pit, [100, 0.5, 52], 0x8d6a4c, [0, -10.5, 55]);
   kit.box(pit, [100, 6, 0.3], BRICK, [0, -9, 18.15]);
   kit.box(pit, [100, 0.3, 12], 0xa86a48, [0, -3.3, 24]);
@@ -185,7 +185,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lid = kit.box(scene, [104, 0.6, 50], GC, [0, -0.6, 55]); lid.castShadow = false;
   const lidY0 = lid.position.y;
   const tun = new THREE.Group(); scene.add(tun);
-  const tunnelCarts = [0, 1, 2, 3].map(n => { const c = L.oxCart(kit, tun); c.position.y = -8.75; c.rotation.y = n % 2 ? Math.PI : 0; return { c, x0: -40 + n * 23, z: n % 2 ? 21.5 : 26.5, v: n % 2 ? -4 : 4 }; });
+  const tunnelCarts = [0, 1, 2, 3].map(n => { const c = L.oxCart(kit, tun); c.position.y = -8.75; c.rotation.y = n % 2 ? Math.PI : 0; return { c, x0: -40 + n * 23, z: n % 2 ? 21.5 : 26.5, v: n % 2 ? -6 : 6 }; });
   const tunnelFires = [], stokers = [], tunWorkers = [];
   for (let k = 0; k < 6; k++) {
     const x = -40 + k * 16;
@@ -501,7 +501,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = new Director(camera);
   dir.add({ t0: 0, from: { pos: [215, 3.4, 130], look: [185, 3.2, 129] }, to: { pos: [112, 4.6, 131], look: [80, 3.4, 129] }, ease: ease.linear, push: 0, drift: 0.12 })                       // S0 street
-    .add({ t0: T0(1), from: { pos: [26, 7.5, 21], look: [0, 3, -6] }, to: { pos: [-15, 6.5, 21], look: [0, 3, -6] }, push: 0.1, drift: 0.3 })                                                                  // S1 hall
+    .add({ t0: T0(1), from: { pos: [22, 6, 13], look: [2, 2.6, -7] }, to: { pos: [-17, 5.2, 11], look: [-2, 2.6, -7] }, ease: ease.linear, push: 0.12, drift: 0.3 })                                                                  // S1 hall
     .add({ t0: T0(2), from: { pos: [9, 5, 8], look: [0, 2.6, -9] }, to: { pos: [-6, 6.5, 4], look: [-2, 3.5, -9] }, push: 0.12, drift: 0.2 })                                                  // S2-S3 fires, smoke
     .add({ t0: T0(4), from: { pos: [-16, 6, 28], look: [0, 1.4, 6] }, to: { pos: [8, 6.5, 24], look: [0, 1.6, 5] }, push: 0.12 })                                                             // S4-S5 lift on pilae
     .add({ t0: T0(6), from: { pos: [36, 4.5, 15], look: [20, 1.5, -3] }, to: { pos: [11, 9, 31], look: [-2, 8, -12] }, push: 0.05, drift: 0.12 })                                              // S6 heat flow
@@ -510,13 +510,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(9), from: { pos: [-242, 9, 95], look: [-224, 12, 70] }, to: { pos: [-150, 13, 95], look: [-126, 10, 70] }, ease: ease.linear, push: 0, drift: 0.05 })                       // S9 aqueduct
     .add({ t0: T0(10), from: { pos: [-62, 20, 97], look: [-84, 1, 70] }, to: { pos: [-114, 17, 93], look: [-98, 1, 70] }, ease: ease.linear, push: 0.05, drift: 0.1 })                                                       // S10 cisterns
     .add({ t0: T0(11), from: { pos: [66, 10, 44], look: [34, 2, 8] }, to: { pos: [50, 6.5, 36], look: [30, 2, 6] }, drift: 0.3 })                                                              // S11 jam
-    .add({ t0: T0(12), from: { pos: [-6, 7, 74], look: [0, -4, 24] }, to: { pos: [28, -4.5, 46], look: [38, -6, 22] }, push: 0.04, drift: 0.05 })                                              // S12-S13 tunnel
+    .add({ t0: T0(12), from: { pos: [-12, 5, 64], look: [0, -4, 24] }, to: { pos: [30, -5, 40], look: [40, -6.5, 22] }, push: 0.04, drift: 0.05 })                                              // S12-S13 tunnel
     .add({ t0: T0(14), from: { pos: [-70, 50, 2], look: [-12, 30, -70] }, to: { pos: [44, 58, -16], look: [12, 32, -70] }, push: 0.1, drift: 0.12 })                                           // S14-S15 vaults
-    .add({ t0: T0(16), from: { pos: [95, 38, 135], look: [0, 0, -60] }, to: { pos: [250, 200, 250], look: [0, 0, -70] }, push: 0, drift: 0.25 })                                               // S16 aerial
-    .add({ t0: T0(17), from: { pos: [15, 7.5, 34], look: [0, 3.6, 9] }, to: { pos: [3.5, 5.5, 22], look: [0, 7.5, 10] }, push: 0.05, drift: 0.25 })                                           // S17-S18 Gus
+    .add({ t0: T0(16), from: { pos: [56, 34, 42], look: [0, 0, -62] }, to: { pos: [250, 200, 250], look: [0, 0, -70] }, push: 0, drift: 0.25 })                                               // S16 aerial
+    .add({ t0: T0(17), from: { pos: [21, 9, 38], look: [0, 3.6, 9] }, to: { pos: [2.5, 5.5, 22], look: [0, 7.5, 10] }, push: 0.05, drift: 0.35 })                                           // S17-S18 Gus
     .add({ t0: T0(19), from: { pos: [-34, 31, -153], look: [-6, 0, -106] }, to: { pos: [24, 27, -149], look: [8, 0, -104] }, ease: ease.linear, push: 0.05, drift: 0.1 })                                                       // S19 natatio
     .add({ t0: T0(20), orbit: { center: [0, 0, -60], radius: 235, radius2: 170, height: 105, height2: 62, a0: 1.15, a1: 0.0, lookY: 6 }, push: 0 })                                           // S20 reveal
-    .add({ t0: T0(21), orbit: { center: [0, HW + RW, 0], radius: 10, radius2: 7, height: 3.6, height2: 2.2, a0: 0.1, a1: 2.3, lookY: 1.2 }, push: 0, drift: 0 });                                 // S21 Gus on dome
+    .add({ t0: T0(21), orbit: { center: [0, HW + RW, 0], radius: 9, radius2: 6.5, height: 4.2, height2: 2.6, a0: 0.0, a1: 2.9, lookY: 1.0 }, push: 0, drift: 0 });                                 // S21 Gus on dome
   const punchT = [T0(2), T0(4), T0(12), T0(14), T0(18), t8k, t18, t50, wordT(/212/, T0(16)), wordT(/216/, T0(16)), t1600, T0(20) + 0.5].filter(x => x != null);
   dir.punch(punchT.map(t => ({ t, amount: 6 })));
 

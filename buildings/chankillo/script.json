@@ -1,0 +1,91 @@
+{
+ "slug": "chankillo",
+ "title": "How Chankillo was designed",
+ "sentences": [
+  {
+   "text": "You need a calendar that lasts centuries, in Peru's coastal desert, with no paper and no clocks.",
+   "visual": "fly low over desert ridges at dawn, sun racing up, its rising point sliding along the horizon"
+  },
+  {
+   "text": "So you start simple, and watch where the sun comes up over the hills.",
+   "visual": "farmer on a dune, sun rising behind lumpy hills, fields in the valley"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the hill line, sun jumps"
+  },
+  {
+   "text": "The sunrise creeps along the horizon daily, and a bare hill gives you nothing to count against.",
+   "visual": "timelapse: sun slides along a bare hill, question mark bubble"
+  },
+  {
+   "text": "So you build your own horizon: thirteen stone towers in a row along a ridge.",
+   "visual": "towers pop up one by one along the ridge, counter 13"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "camera dives between two towers"
+  },
+  {
+   "text": "The gaps matter more than the towers, so you space them evenly, about five metres apart.",
+   "visual": "gaps glow, 5 m dimension line, staircases on the towers"
+  },
+  {
+   "text": "Trouble is, the sunrise only lines up if you watch from exactly the right spot.",
+   "visual": "observer walks sideways, gaps slide out of line with the sun"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "stone walls rise to the west"
+  },
+  {
+   "text": "You build an observation point to the west, with a corridor leading to one opening facing the towers.",
+   "visual": "follow a walker down the corridor to the opening"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "through the opening, the towers lined up on the ridge"
+  },
+  {
+   "text": "From there, the June sunrise appears at the left end, and the December sunrise at the right.",
+   "visual": "sun rises at the left end tower, labels JUNE and DECEMBER"
+  },
+  {
+   "text": "Then the months count up, the sun slides tower to tower, and after six months it heads back.",
+   "visual": "timelapse: sun hops gap to gap, month counter"
+  },
+  {
+   "text": "But near the solstices, the sun slows and lingers, so the end gaps hold far more days.",
+   "visual": "sun stalls at the end tower while the day counter keeps running"
+  },
+  {
+   "text": "Near the middle, each gap holds about ten sunrises, so you can read the date within two or three days.",
+   "visual": "middle gaps labelled 10 days, sun steps through"
+  },
+  {
+   "text": "Then you add a second point to the east, so the sunsets count the year too.",
+   "visual": "eastern platform, sun sets behind the towers"
+  },
+  {
+   "text": "Gus the pigeon perches on the exact tower the sunrise is aiming for, and that morning, the calendar reads pigeon.",
+   "visual": "Gus on a tower top, sun rises behind him, observer bubble"
+  },
+  {
+   "text": "For the grand finale, you crown the next hill with a fort ringed by three walls.",
+   "visual": "orbit: triple-walled fort on the hilltop, rings pop in"
+  },
+  {
+   "text": "Two thousand three hundred years later, the towers still slice up the sunrise.",
+   "visual": "long move along the tower row at sunrise"
+  },
+  {
+   "text": "And that, my friend, is how you design Chankillo in Casma.",
+   "say": "And that, my friend, is how you design Chan-kee-yo in Kahz-mah.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the end tower, camera arcs"
+  }
+ ]
+}

@@ -92,7 +92,7 @@ export function reedTexture(base = '#d8c178', dark = '#9c8445', seed = 3, ties =
 // khili root mass: dark tangle
 export function rootTexture(seed = 9) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d'), r = R(seed);
-  g.fillStyle = '#7a5c3e'; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = '#8f6c48'; g.fillRect(0, 0, 256, 256);
   g.lineCap = 'round';
   for (let k = 0; k < 260; k++) {
     g.strokeStyle = r() < 0.5 ? `rgba(40,28,18,${0.5 + r() * 0.4})` : `rgba(150,120,80,${0.4 + r() * 0.4})`;
