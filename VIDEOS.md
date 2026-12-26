@@ -1,6 +1,6 @@
 # All videos
 
-325 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+326 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -164,6 +164,7 @@
 | [La Grande Arche de la Défense](videos/grande-arche.mp4) | Puteaux (La Défense), near Paris, France | 1989 | 72 s | [source](buildings/grande-arche/) |
 | [La Muralla Roja](videos/la-muralla-roja.mp4) | Manzanera, Calpe, Spain | 1973 | 74 s | [source](buildings/la-muralla-roja/) |
 | [Lake Pontchartrain Causeway](videos/lake-pontchartrain-causeway.mp4) | Metairie to Mandeville, Louisiana (New Orleans area) | 1956 | 81 s | [source](buildings/lake-pontchartrain-causeway/) |
+| [Lakhta Center](videos/lakhta-center.mp4) | Saint Petersburg | 2019 | 79 s | [source](buildings/lakhta-center/) |
 | [Landwasser Viaduct](videos/landwasser-viaduct.mp4) | Filisur | 1902 | 80 s | [source](buildings/landwasser-viaduct/) |
 | [The Leadenhall Building (122 Leadenhall Street, 'the Cheesegrater')](videos/leadenhall-building.mp4) | London | 2014 | 80 s | [source](buildings/leadenhall-building/) |
 | [Leaning Tower of Pisa (Torre di Pisa, campanile of Pisa Cathedral)](videos/tower-of-pisa.mp4) | Pisa | 1173 | 75 s | [source](buildings/tower-of-pisa/) |

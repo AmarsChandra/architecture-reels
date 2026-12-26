@@ -142,7 +142,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const ug = new THREE.Group(); scene.add(ug); ug.visible = false;
   const layers = [];
   const EB = (y0, y1, c) => { const m = kit.box(ug, [262, y1 - y0, 150], c, [9, y0, -75]); layers.push(m); return m; };
-  EB(-4, -0.1, 0x9c7b57); EB(-20, -4, 0x8f9aa0); EB(-33, -20, 0xb39d7c); EB(-42, -33, 0x9a8a72); EB(-128, -42, 0x6f8588); EB(-230, -128, 0x4a4d52);
+  EB(-4, -0.1, 0x9c7b57); for (const [y0, y1, c] of [[-20, -4, 0x8f9aa0], [-33, -20, 0xb39d7c], [-42, -33, 0x9a8a72], [-128, -42, 0x6f8588], [-230, -128, 0x4a4d52]]) for (const x of [-322, 340]) kit.box(ug, [400, y1 - y0, 150], c, [x, y0, -75]); EB(-20, -4, 0x8f9aa0); EB(-33, -20, 0xb39d7c); EB(-42, -33, 0x9a8a72); EB(-128, -42, 0x6f8588); EB(-230, -128, 0x4a4d52);
   const rP = rng(12), specks = [], stones = [];
   for (let n = 0; n < 1100; n++) { const y = -1 - rP() * 140, s = 0.4 + rP() * 1.2; specks.push({ p: [-118 + rP() * 254, y, 0.15], s: [s * 1.8, s * 0.6, 0.3] }); }
   for (let n = 0; n < 90; n++) { const s = 0.8 + rP() * 1.6; stones.push({ p: [-118 + rP() * 254, -34 - rP() * 7.5, 0.3], s: [s, s * 0.8, 0.6], r: rP() }); }
@@ -260,7 +260,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblSeam = hud('WEAK SEAMS', 0.16, 0.085, { color: '#ff6b5a' });
   const lbl49 = hud('49 HOURS NONSTOP', 0.16, 0.08, { color: '#ffd84a' });
   const lbl2500 = hud('2,500+ TRUCKLOADS', 0.15, 0.07);
-  const lbl196 = hud('19,624 m³', 0.27, 0.08, { color: '#ffd84a' });
+  const lbl196 = hud('19,624 m³', 0.3, 0.08, { color: '#ffd84a' });
   const lblRec = hud('WORLD RECORD', 0.84, 0.085, { color: '#9dff8a' });
   const hey = bub('Hey!', [0, 0, 0], 1.6);
   const warn2 = hud('CRACKS!', 0.17, 0.09, { color: '#ff6b5a', stroke: '#ffffff' });
@@ -270,10 +270,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl90 = hud('90° TWIST', 0.16, 0.1, { color: '#ffd84a' });
   const lblBroken = hud('SWIRLS BROKEN UP', 0.16, 0.075, { color: '#9dff8a' });
   const lblCore = hud('CONCRETE CORE', 0.13, 0.06);
-  const lblOut = hud('OUTRIGGERS', 0.22, 0.06, { color: '#ffb36b' });
+  const lblOut = hud('OUTRIGGERS', 0.25, 0.06, { color: '#ffb36b' });
   const lblSpire = hud('STEEL SPIRE', 0.84, 0.06, { color: '#dfe6ec' });
   const title = hud('LAKHTA CENTER', 0.17, 0.11);
-  const sub = hud('Saint Petersburg', 0.29, 0.065, { color: '#ffe2b8' });
+  const sub = hud('Saint Petersburg', 0.33, 0.065, { color: '#ffe2b8' });
   const next = bub('Next?', [0, 0, 0], 2.6); next.center.set(0.06, 0.7);
   // marker rods for the 90° twist (lobe direction at the base and at the top)
   const mkM = mk(0xffd84a, { emissive: 0xffc000, emissiveIntensity: 0.8 });
@@ -443,7 +443,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       wet.visible = concrete.visible && ck > 0.02; wet.position.y = PIT + SLAB * ck + 0.04; wet.material.opacity = t >= T0(12) ? 0 : 0.55;
       headMesh.visible = !(ck > 0.3) && t < T0(13);
       rebarTop.forEach(r => (r.visible = !piecesOn && ck < 0.9 && t < T0(11)));
-      cracks.forEach(c => { const k = prog(t, tCrack - 0.4 + c.k * 1.3, 0.35, ease.out); c.m.visible = t >= T0(12) && t < T0(13) && k > 0; if (c.m.visible) kit.growRod(c.m, k); });
+      cracks.forEach(c => { const k = prog(t, Math.min(tCrack - 0.4, T0(12) + 0.15) + c.k * 1.3, 0.35, ease.out); c.m.visible = t >= T0(12) && t < T0(13) && k > 0; if (c.m.visible) kit.growRod(c.m, k); });
       chunk.visible = t >= T0(13);
       layerMeshes.forEach((m, i) => { const k = t >= t15 - 0.4 + i * 0.09 ? 1 : 0; m.material.emissiveIntensity = t >= T0(13) ? 0.15 + 0.9 * k * (0.75 + 0.25 * Math.sin(t * 8 + i)) : 0; m.visible = t >= T0(13) && (k > 0 || t < t15 - 0.4); });
       meshL.forEach(m => (m.visible = t >= tMesh - 0.1));

@@ -1,0 +1,60 @@
+{
+ "building": "Langkawi Sky Bridge",
+ "city": "Langkawi (Kedah, Malaysia)",
+ "architect": "Peter Wyss (engineering design: CEPAS Plan and Angkasa Jurutera Perunding)",
+ "year": 2005,
+ "facts": [
+  {
+   "claim": "Curved pedestrian cable-stayed bridge near the summit of Gunung Mat Cincang, Langkawi; deck at an elevation of about 660 m above sea level",
+   "value": 660,
+   "source": "https://en.wikipedia.org/wiki/Langkawi_Sky_Bridge"
+  },
+  {
+   "claim": "Visitors reach the summit by cable car; 'the cable car is the only way you can reach the skybridge'",
+   "source": "https://www.langkawi-insight.com/langkawi_000018.htm"
+  },
+  {
+   "claim": "Bridge hangs about 100 m above the ground below",
+   "value": 100,
+   "source": "https://structurae.net/en/structures/langkawi-sky-bridge"
+  },
+  {
+   "claim": "Single inclined steel pylon, 81.5 m high (often quoted as 82 m), on a concrete pad at about 604.5 m elevation",
+   "value": 82,
+   "source": "https://www.dezeen.com/2015/12/12/dezeen-a-z-advent-calendar-langkawi-sky-bridge-peter-wyss-langkawi-archipelago-malaysia/amp/"
+  },
+  {
+   "claim": "Pylon height 81.5 m; rounded to 82 m in speech",
+   "value": 82,
+   "derived": true,
+   "source": "https://structurae.net/en/structures/langkawi-sky-bridge"
+  },
+  {
+   "claim": "Just eight steel cables (2 x 4 stays, semi-fan) support the deck from the single pylon",
+   "value": 8,
+   "source": "https://www.dezeen.com/2015/12/12/dezeen-a-z-advent-calendar-langkawi-sky-bridge-peter-wyss-langkawi-archipelago-malaysia/amp/"
+  },
+  {
+   "claim": "Components were prefabricated, lifted to the mountain top by helicopter and assembled on site",
+   "source": "https://panoramalangkawi.com/skybridge/"
+  },
+  {
+   "claim": "Built in 12 months (August 2003 to August 2004); opened 27 February 2005",
+   "value": 12,
+   "source": "https://foreverbreak.com/travel/malaysia/langkawi/langkawi-sky-bridge/"
+  },
+  {
+   "claim": "Curved deck 125 m long: straight first 25 m, three curved 25 m sections, straight last 25 m; walkway 1.8 m wide, with triangular platforms at the ends",
+   "value": 125,
+   "source": "https://structurae.net/en/structures/langkawi-sky-bridge"
+  },
+  {
+   "claim": "Closed July 2012 for maintenance and upgrading (RM16.8 million); main structure replaced with stainless steel; partially reopened February 2015",
+   "source": "https://www.thestar.com.my/news/nation/2015/02/02/parts-of-langkawi-sky-bridge-to-reopen-this-month"
+  },
+  {
+   "claim": "The upgrade added a glass-bottom section (glass walkway in the middle span) as a lookout point",
+   "source": "https://nst.com.my/amp/news/2015/09/60730/langkawi-sky-bridge-reopen"
+  }
+ ]
+}

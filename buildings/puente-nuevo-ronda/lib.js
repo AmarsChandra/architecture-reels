@@ -32,6 +32,7 @@ export function height(x, z) {
   const nz = 0.25 + 0.75 * sm(6, 26, Math.abs(z));
   if (wall) y += noise(x, z) * nz * 1.4 * sm(0, 3, a - 9) * sm(0, 3, 33 - a);
   else if (a <= 9) y += noise(x, z) * 0.25;
+  if (Math.abs(z) < 14 && a > 9 && a < 17.5) y = SHELF + (y - SHELF) * sm(9, 14, Math.abs(z));   // flat footing ledge at the bridge
   return y;
 }
 
