@@ -146,6 +146,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // Gus and the cramp
   const gus = kit.pigeon(world, 0.8); gus.visible = false;
+  const GF = V3(1.7, ydSeg(1.7) + 1.37, W / 2 - 0.2);   // Gus's final perch: a parapet post cap near the crown
   const GX = -7, GZ = 3.0, GY = ydSeg(GX);
   const bigCramp = kit.box(world, [0.25, 0.1, 0.9], 0x2b2f35, [GX + 0.15, GY + 0.0, GZ]); bigCramp.visible = false;
   const worker = kit.person(world, [GX - 2.4, GY, GZ + 0.4]); worker.visible = false;
@@ -167,7 +168,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   hudL('8 WARS', T0(19) + 2.6, T0(20), 0.22, 0.075);
   hudL('ANJI BRIDGE', T0(20) + 0.5, END + 1, 0.12, 0.12);
   hudL('Zhao County, Hebei · c. 605 AD', T0(20) + 1.0, END + 1, 0.25, 0.055);
-  const nextB = kit.bubble(world, 'Next?', [0, 0, 0], 0.9); nextB.userData.txt = 'Next'; nextB.visible = false;
+  const nextB = kit.bubble(world, 'Next?', [0, 0, 0], 0.75); nextB.userData.txt = 'Next'; nextB.visible = false;
 
   // ---------------- helpers ----------------
   const pop = (o, t, t0, dur = 0.45) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));
@@ -285,7 +286,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       c.o.visible = tOn && !(c.kind === 'walk' && Math.abs(c.z) > 3 && false); if (!c.o.visible) return;
       // final shot: one horse walks in from the far left only, the other stays off the bridge (never behind Gus)
       if (c.kind === 'horse' && t >= T0(20)) { if (c.v < 0) { c.o.visible = false; return; } onDeck(c.o, -47 + c.v * (t - T0(20)), c.z, ydSeg, c.v); c.o.userData.anim(t, 1); return; }
-      const x = -40 + ((((c.x0 + 40) + c.v * t) % 80) + 80) % 80;
+      const xw = tt => -40 + ((((c.x0 + 40) + c.v * tt) % 80) + 80) % 80;
+      const x = xw(t);
+      if (c.kind === 'walk' && t >= T0(20)) {   // keep walkers whose path crosses Gus's perch out of the final shot
+        const a = xw(T0(20)), b = xw(END), lo = GF.x - 5, hi = GF.x + 6;
+        if ((a > lo && a < hi) || (b > lo && b < hi) || (Math.sign(a - GF.x) !== Math.sign(b - GF.x) && Math.abs(a - b) < 40)) { c.o.visible = false; return; }
+      }
       onDeck(c.o, x, c.z, ydSeg, c.v);
       if (c.kind === 'walk') { c.o.rotation.z = 0; c.o.position.y += Math.abs(Math.sin(t * 8 + n)) * 0.08; } else c.o.userData.anim(t, 1);
     });
@@ -298,7 +304,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     bigCramp.visible = t >= T0(17) - 0.05 && t < T0(18);
     worker.visible = tool.visible = bigCramp.visible;
     if (t >= T0(17) && t < T0(18)) {
-      gusOn = true; const u = t - T0(17);
+      gusOn = true; gus.scale.setScalar(0.8); const u = t - T0(17);
       const land = prog(t, T0(17), 0.9, ease.out);
       const strain = u > 1.0 ? Math.abs(Math.sin(u * 9)) * 0.28 : 0;
       gus.position.set(GX + lerp(-6, 0, land), GY + 0.08 + lerp(5, 0, land) + strain, GZ + lerp(4, 0, land));
@@ -307,12 +313,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       bigCramp.position.y = GY + 0.05 + (u > 1 ? strain * 0.06 : 0);
       tool.rotation.z = Math.sin(t * 3) * 0.1;
     } else if (t >= T0(21) - 0.2) {
-      gusOn = true; const k = prog(t, T0(21) - 0.2, 1.4, ease.out); const px = 1.7, py = ydSeg(1.7) + 1.38, pz = W / 2 - 0.2;
-      gus.position.set(px + lerp(-12, 0, k), py + lerp(9, 0, k), pz + lerp(12, 0, k)); gus.rotation.set(0, -1.1 + Math.sin(t * 2) * 0.2 * (k > 0.98), 0); gus.userData.flap(t, k < 0.98);
+      gusOn = true; const k = prog(t, T0(21) - 0.2, 1.4, ease.out); const px = GF.x, py = GF.y, pz = GF.z;
+      gus.scale.setScalar(1.2);
+      gus.position.set(px + lerp(-10, 0, k), py + lerp(3.5, 0, k), pz + lerp(6, 0, k)); gus.rotation.set(0, -0.6 + Math.sin(t * 2) * 0.2 * (k > 0.98), 0); gus.userData.flap(t, k < 0.98);
     }
     gus.visible = gusOn;
     lblHelp.position.set(GX - 2.4, GY + 2.4, GZ + 0.4); vis(lblHelp, t, T0(17) + 2.4, T0(18)); if (lblHelp.visible) pop(lblHelp, t, T0(17) + 2.4);
-    nextB.position.copy(gus.position).add(V3(0.4, 1.0, 0)); vis(nextB, t, T0(21) + 1.3, 1e9); if (nextB.visible) pop(nextB, t, T0(21) + 1.3);
+    nextB.position.copy(gus.position).add(V3(1.1, 0.6, -1.05)); vis(nextB, t, T0(21) + 1.3, 1e9); if (nextB.visible) pop(nextB, t, T0(21) + 1.3);
 
     // ring counter HUD (S13)
     const rc = t >= T0(13) && t < T0(14) ? clamp(Math.floor((t - T0(13) - 0.1) / (D(13) * 0.75 / NR)) + 1, 0, NR) : 0;
@@ -356,7 +363,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   };
   const qa = qaCheck(scene, camera, waterY, inside);
   const base = dir.apply.bind(dir);
-  dir.apply = t => { const i = base(t); H.place(t, popH); qa(t); return i; };
+  // final shot (S20-S21): one continuous move, a hero glide that ends closing in on Gus (low in frame, below the caption band)
+  const endPos = new THREE.CatmullRomCurve3([V3(-30, 6.5, 21), V3(-6, 9.5, 17), GF.clone().add(V3(8.2, 2.3, 8.6)), GF.clone().add(V3(5.0, 2.0, 5.3))]);
+  const endLook = new THREE.CatmullRomCurve3([V3(-12, 4, 0), V3(2, 7, 3), GF.clone().add(V3(0, 2.8, 0)), GF.clone().add(V3(0, 2.8, 0))]);
+  const kt = [T0(20), T0(21) - 0.6, T0(21) + 1.0, END];
+  const endU = t => { for (let k = 0; k < 3; k++) if (t < kt[k + 1] || k === 2) { const l = clamp((t - kt[k]) / (kt[k + 1] - kt[k])); return (k + (k === 2 ? l : ease.smooth(l) * 0.7 + l * 0.3)) / 3; } };
+  dir.apply = t => {
+    const i = base(t);
+    if (t >= T0(20)) { const u = endU(t); camera.position.copy(endPos.getPoint(u)); camera.lookAt(endLook.getPoint(u)); }
+    H.place(t, popH); qa(t); return i;
+  };
 
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));

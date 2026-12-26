@@ -210,7 +210,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let i = 0; i < 700; i++) { const a = GAP + 0.02 + r0() * (Math.PI * 2 - 2 * GAP - 0.04), y = 0.3 + r0() * 3.1; cobbles.push({ p: [Math.sin(a) * (MR + 0.02), y, Math.cos(a) * (MR + 0.02)], s: [0.35, 0.25, 0.08], r: a }); }
   const cobM = inst(mound, M(0x55524c), cobbles, null, false);
   const domeTufts = [];
-  for (let i = 0; i < 3200; i++) { const rr = Math.sqrt(r0()) * 39.5, a = r0() * Math.PI * 2; domeTufts.push({ p: [Math.sin(a) * rr, moundH(rr) + 0.1, Math.cos(a) * rr], s: [0.6 + r0() * 0.8, 0.5 + r0() * 0.9, 0.6 + r0() * 0.8], r: r0() * 6 }); }
+  for (let i = 0; i < 3200; i++) { const rr = Math.sqrt(r0()) * 39.5, a = r0() * Math.PI * 2; const sx = 0.6 + r0() * 0.8, sy = 0.5 + r0() * 0.9, sz = 0.6 + r0() * 0.8, ry = r0() * 6; const f = clamp((rr - 4) / 14, 0, 1); if (rr < 4 || (rr < 12 && i % 3)) continue; domeTufts.push({ p: [Math.sin(a) * rr, moundH(rr) + 0.05, Math.cos(a) * rr], s: [sx * (0.35 + 0.65 * f), sy * (0.3 + 0.7 * f), sz * (0.35 + 0.65 * f)], r: ry }); }
   const domeTuftM = inst(mound, M(0x6fa552), domeTufts, new THREE.ConeGeometry(0.35, 1, 4), false);
   const fills = [];
   for (const s of [-1, 1]) fills.push(kit.box(mound, [0.55, 4.4, 1.9], 0, [s * 1.3, 0, ZE - 0.75], { material: fillMat }));
@@ -315,6 +315,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const daySky = scene.background, dayFog = scene.fog.color.clone();
 
   // Gus the pigeon
+  const GT = [0, 13.2, 1.5];
+  const gusTop = t => { const k = prog(t, T0(20), 1.0, ease.out); return { k, p: [lerp(-5, GT[0], k), GT[1] + lerp(1.6, 0, k), lerp(-4, GT[2], k)] }; };
   const gus = kit.pigeon(scene, 0.55); gus.visible = false;
 
   // ---------------- overlays (screen-anchored) ----------------
@@ -344,7 +346,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hAcre = L('≈ 1 ACRE', 0, BOT, 0.13);
   const hTitle = L('NEWGRANGE', 0, TOP, 0.2);
   const hSub = L('Brú na Bóinne · Ireland · c. 3200 BC', 0, TOP2, 0.09);
-  const hNext = B('Next?', 0.1, -0.74, 0.2);
+  const hNext = B('Next?', 0.2, -0.37, 0.15);
 
   // ---------------- helpers ----------------
   const popK = (t, t0, t1 = 1e9) => (t < t0 || t >= t1 ? 0 : prog(t, t0, 0.4, ease.back));
@@ -522,15 +524,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else if (inS(t, 17, 17)) {                                    // stuck in the roof box
       gOn = true; const k = prog(t, T0(17), 1.1, ease.out);
       const stuck = t > T0(17) + 1.1;
-      gus.position.set(lerp(2.5, 0, k), lerp(SLOT0 + 1.6, 2.1, k), lerp(ZE + 6, ZE + 0.46, k));
+      gus.position.set(lerp(2.5, 0, k), lerp(SLOT0 + 1.6, 2.0, k), lerp(ZE + 6, ZE + 0.5, k));
       gus.rotation.set(stuck ? 0 : 0, Math.PI / 2, stuck ? Math.sin(t * 18) * 0.12 : 0);
       gus.rotation.x = stuck ? Math.sin(t * 11) * 0.1 : 0;
-      gus.scale.set(0.55, stuck ? 0.42 : 0.55, 0.55);
+      gus.scale.set(0.75, stuck ? 0.57 : 0.75, 0.75);
       gus.userData.flap(t, true);
-      if (stuck) { gus.position.y = 2.1 + Math.abs(Math.sin(t * 9)) * 0.02; gus.position.z = ZE + 0.46 + Math.sin(t * 13) * 0.04; }
+      if (stuck) { gus.position.y = 2.0 + Math.abs(Math.sin(t * 9)) * 0.02; gus.position.z = ZE + 0.5 + Math.sin(t * 13) * 0.04; }
     } else if (t >= T0(20)) {                                       // lands on top of the mound
-      gOn = true; const k = prog(t, T0(20), 1.0, ease.out);
-      gus.position.set(lerp(-5, 0, k), 13.2 + lerp(1.6, 0, k), lerp(-4, 1.5, k)); gus.rotation.set(0, 0.9 + Math.sin(t * 2) * 0.12 * (k > 0.97), 0); gus.scale.setScalar(1.3); gus.userData.flap(t, k < 0.97);
+      gOn = true; const { k, p } = gusTop(t);
+      gus.position.set(...p); gus.rotation.set(0, 0.25 + Math.sin(t * 2) * 0.15 * (k > 0.97), 0); gus.scale.setScalar(1.3); gus.userData.flap(t, k < 0.97);
     }
     gus.visible = gOn;
 
@@ -594,7 +596,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S16 x-ray: rain outside, dry chamber inside
     .add({ t0: T0(16), orbit: { center: [0, 0, CZ], radius: 46, radius2: 34, height: 18, height2: 12, a0: 0.9, a1: 0.35, lookY: 4 }, push: 0, drift: 0 })
     // S17 Gus stuck in the roof box
-    .add({ t0: T0(17), from: { pos: [1.7, 2.15, 45.1], look: [0, 1.9, 42.6] }, to: { pos: [-1.1, 2.05, 44.7], look: [0, 1.95, 42.6] }, push: 0, drift: 0 })
+    .add({ t0: T0(17), from: { pos: [1.5, 2.1, 44.75], look: [0, 2.0, 42.6] }, to: { pos: [-0.95, 2.0, 44.45], look: [0, 2.05, 42.6] }, push: 0, drift: 0 })
     // S18 97 kerbstones
     .follow(T0(18), (t, u) => {
       const a = lerp(0.05, 0.9, u), k = ease.inOut(clamp((u - 0.5) / 0.5));
@@ -603,7 +605,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     })
     // S19–S20 golden reveal, ending on Gus on top
     .add({ t0: T0(19), orbit: { center: [0, 0, 0], radius: 74, radius2: 56, height: 9, height2: 17, a0: -0.9, a1: 0.15, lookY: 6 }, ease: ease.linear, push: 0, drift: 0 })
-    .follow(T0(20), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(3.2, 26, k), lerp(14.4, 27, k), lerp(5.5, 40, k)], look: [lerp(0, 0, k), lerp(14.0, 11.5, k), lerp(1.5, 3, k)] }; });
+    .follow(T0(20), (t, u) => {
+      const { p } = gusTop(t), d = lerp(11, 8.2, u), a = lerp(0.35, 1.25, u), hc = 2.2;
+      const c = [p[0] + Math.sin(a) * d, p[1] + 0.95 + hc, p[2] + Math.cos(a) * d];
+      const pitch = Math.atan2(hc, d) - Math.atan(0.44 * Math.tan(25 * Math.PI / 180));
+      return { pos: c, look: [c[0] - Math.sin(a) * Math.cos(pitch), c[1] - Math.sin(pitch), c[2] - Math.cos(a) * Math.cos(pitch)] };
+    });
 
   dir.punch([T0(3), T0(6), at(/^5/), at(/^19/), at(/^20/), at(/^17/), at(/^200/), T1(13) - 0.9, at(/^5/, T0(16)), at(/^97/), T0(19) + 0.5]
     .filter(x => x != null).map(t => ({ t, amount: 6 })));

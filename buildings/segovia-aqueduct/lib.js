@@ -133,6 +133,7 @@ export function hud(sprite, cam, sx, sy, frac, k = 1, dist = 6) {
 // Director with path shots: shot.path(u, t) -> {pos:[..], look:[..]} (punch zooms still apply)
 export function makeDirector(anim, camera) {
   class Dir2 extends anim.Director {
+    add(shot) { if (shot.path && !shot.from) { shot.from = shot.to = { pos: [0, 0, 1], look: [0, 0, 0] }; } return super.add(shot); }
     apply(t) {
       const i = super.apply(t), s = this.shots[i];
       if (s.path) {
