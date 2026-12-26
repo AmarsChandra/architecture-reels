@@ -46,7 +46,13 @@ export function membrane(kit, parent) {
   const geo = new THREE.SphereGeometry(1, 64, 44);
   const P = geo.attributes.position, dirs = [];
   for (let i = 0; i < P.count; i++) dirs.push(new THREE.Vector3(P.getX(i), P.getY(i), P.getZ(i)).normalize());
-  const matOut = new THREE.MeshStandardMaterial({ color: 0x8a45c4, roughness: 0.42, metalness: 0.05, flatShading: true, side: THREE.DoubleSide, transparent: false, opacity: 1, clippingPlanes: [] });
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 512, 256);
+  for (let i = 0; i < 24; i++) { g.fillStyle = i % 2 ? '#f0e6f6' : '#ffffff'; g.fillRect(i * 512 / 24, 0, 512 / 24, 256); }
+  g.fillStyle = '#8f7fa6'; for (let i = 0; i < 24; i++) g.fillRect(i * 512 / 24, 0, 2, 256);
+  for (let j = 1; j < 6; j++) g.fillRect(0, j * 256 / 6, 512, 1);
+  const seam = new THREE.CanvasTexture(c); seam.colorSpace = THREE.SRGBColorSpace; seam.anisotropy = 4;
+  const matOut = new THREE.MeshStandardMaterial({ map: seam, color: 0x8a45c4, roughness: 0.42, metalness: 0.05, flatShading: true, side: THREE.DoubleSide, transparent: false, opacity: 1, clippingPlanes: [] });
   const mesh = new THREE.Mesh(geo, matOut); mesh.castShadow = true; mesh.receiveShadow = true; parent.add(mesh);
   const v = new THREE.Vector3(), f = new THREE.Vector3();
   let lastKey = '';

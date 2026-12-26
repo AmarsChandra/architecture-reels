@@ -13,7 +13,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
   // ---------------- world: small coastal town ----------------
-  kit.plane(scene, [2400, 2400], 0xd9d0bb, [0, -0.06, 0]);
+  kit.plane(scene, [2400, 1300], 0xd9d0bb, [0, -0.06, -550]);
   const lotTex = asphaltTexture(true); lotTex.repeat.set(100 / 12, 80 / 12);
   const lot = new THREE.Mesh(new THREE.PlaneGeometry(100, 80), new THREE.MeshStandardMaterial({ map: lotTex, roughness: 0.95 }));
   lot.rotation.x = -Math.PI / 2; lot.position.set(0, 0.01, 0); lot.receiveShadow = true; scene.add(lot);
@@ -25,6 +25,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.95 }));
     m.rotation.x = -Math.PI / 2; m.rotation.z = ry; m.position.set(x, 0.015, z); m.receiveShadow = true; scene.add(m);
   }
+  { const m = new THREE.Mesh(new THREE.PlaneGeometry(130, 9), new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.95 })); m.rotation.x = -Math.PI / 2; m.position.set(-115, 0.015, 24); m.receiveShadow = true; scene.add(m); }
   for (let x = -440; x < 440; x += 8) kit.box(scene, [3.5, 0.03, 0.3], 0xf4f1ea, [x, 0.02, -48]);
   kit.plane(scene, [2400, 30], 0xeedfb8, [0, -0.04, 88]);                 // beach
   kit.water(scene, [2400, 1400], [0, -0.5, 800]);
@@ -36,6 +37,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (x > -62 && x < 62 && z > -56 && z < 46) continue;          // lot + roads
     if (Math.abs(z + 48) < 9 || Math.abs(x - 58) < 9) continue;
     if (Math.hypot(x - TX, z - TZ) < 48) continue;
+    if (x > -170 && x < 62 && z > -4 && z < 46) continue;               // truck entry lane
     if (z > 44 && Math.abs(x) < 130) continue;                       // promenade
     if (rH() > 0.82) continue;
     const w = 8 + rH() * 5, d = 6 + rH() * 4, h = 3.5 + rH() * (rH() < 0.2 ? 6 : 3);
@@ -68,7 +70,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const puller = kit.person(cart, [3.6, 0, 0], 1.1);
   const panelStack = new THREE.Group(); scene.add(panelStack); panelStack.position.set(TX + 26, 0, TZ + 22);
   for (let k = 0; k < 7; k++) kit.box(panelStack, [5, 0.3, 2.6], 0xd6a46c, [0, k * 0.34, 0]);
-  const cedarLbl = kit.label(scene, 'TEMPLE CEDAR', [TX + 8, 26, TZ + 14], 3.6); cedarLbl.visible = false;
+  const cedarLbl = kit.label(scene, 'TEMPLE CEDAR', [TX + 6, 13.5, TZ + 12], 3.2); cedarLbl.visible = false;
 
   // boats
   const boats = [];
@@ -86,8 +88,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // parked cars
   for (let i = 0; i < 14; i++) kit.car(scene, [-42 + i * 6.2, 0, -34], P.cars[(i * 3) % 7], Math.PI / 2);
   for (let i = 0; i < 6; i++) kit.car(scene, [-44, 0, -20 + i * 6.5], P.cars[(i * 5 + 1) % 7], 0);
+  for (let i = 0; i < 12; i++) kit.car(scene, [-40 + i * 6.2, 0, -26.5], P.cars[(i * 2 + 3) % 7], Math.PI / 2);
+  for (let i = 0; i < 7; i++) kit.car(scene, [44, 0, -18 + i * 6.2], P.cars[(i * 4 + 2) % 7], 0);
   for (let x = -48; x <= 48; x += 16) for (const z of [-40]) { kit.box(scene, [0.3, 7, 0.3], 0x5c6670, [x, 0, z]); kit.box(scene, [1.6, 0.3, 0.6], 0x5c6670, [x + 0.6, 7, z]); }
   for (let i = 0; i < 10; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.9, 8), kit.mat(0xff7a2b)); c.position.set(-30 + i * 5.5, 0.45, 27.5); c.castShadow = true; scene.add(c); }
+  for (let x = -165; x < -52; x += 9) { kit.tree(scene, [x, 0, 37 + (x % 2) * 2], 1.2 + ((x * 7) % 5) * 0.1); kit.car(scene, [x + 4.5, 0, 31], P.cars[((x * 3) % 7 + 7) % 7], Math.PI / 2); }
   // crowd at the front of the lot
   const crowd = kit.crowd(scene, 70, [-36, 31, 14, 39], 0, 5);
   const crowd2 = kit.crowd(scene, 50, [-60, 46, 60, 66], 0, 8);     // promenade strollers
@@ -145,11 +150,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const m = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.25, 6), wood); m.castShadow = true; g.add(m);
     reflectors.push(g);
   }
-  for (const z of [-11, 9]) for (let i = 0; i < 3; i++) { const m = kit.box(inside, [3.4, 3.6, 0.25], 0xd6a46c, [8 - i * 6, 3.2, z]); m.rotation.y = z > 0 ? -0.3 : 0.3; }
+  for (const z of [-11]) for (let i = 0; i < 3; i++) { const m = kit.box(inside, [3.4, 3.6, 0.25], 0xd6a46c, [8 - i * 6, 3.2, z]); m.rotation.y = z > 0 ? -0.3 : 0.3; }
   const ringMat = new THREE.MeshStandardMaterial({ color: 0xfff2c4, emissive: 0xffd66b, emissiveIntensity: 0.8, transparent: true, opacity: 0.8 });
   const sound = [];
   for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.12, 6, 32), ringMat.clone()); scene.add(m); m.visible = false; sound.push(m); }
-  const lblPanels = kit.label(scene, 'WOOD REFLECTORS', [0, 21, -2], 3.2); lblPanels.visible = false;
+  const lblPanels = kit.label(scene, 'WOOD REFLECTORS', [0, 18.5, -2], 3.2); lblPanels.visible = false;
 
   // ---------------- tent (S1-S2) ----------------
   const tn = tent(kit, scene); tn.visible = false;
@@ -157,7 +162,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let i = 0; i < 26; i++) { const s = kit.box(scene, [5 + (i % 3) * 2, 0.12, 0.12], 0xffffff, [0, 0, 0], { center: true }); s.castShadow = false; s.visible = false; streaks.push(s); }
   const tinRings = [];
   for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.18, 5, 9), ringMat.clone()); scene.add(m); m.visible = false; tinRings.push(m); }
-  const huh = kit.bubble(scene, 'Clank?', [-9, 6.2, 20], 2.6); huh.visible = false;
+  const huh = kit.bubble(scene, 'Clank?', [-7, 5.2, 17], 2.2); huh.visible = false;
   const listener = kit.person(scene, [-10.5, 0, 19.5], 1.1); listener.visible = false;
 
   // ---------------- containers (S3-S4) ----------------
@@ -184,7 +189,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rodW = kit.rod(scene, [-25, 0.6, -15], [-25, 0.6, 15], 0.25, 0, { material: rodMat });
   const rodL = kit.rod(scene, [-18, 0.6, 22], [18, 0.6, 22], 0.25, 0, { material: rodMat });
   [rodH, rodW, rodL].forEach(r => (r.visible = false));
-  const lbl18 = kit.label(scene, '18 m', [-25, 21.5, 4], 3.4), lbl30 = kit.label(scene, '30 m', [-27, 1.4, 12], 3.4), lbl36 = kit.label(scene, '36 m', [2, 1.4, 27], 3.4);
+  const lbl18 = kit.label(scene, '18 m', [-25, 20.2, 4], 3.4), lbl30 = kit.label(scene, '30 m', [-27, 1.4, 12], 3.4), lbl36 = kit.label(scene, '36 m', [2, 1.4, 27], 3.4);
   [lbl18, lbl30, lbl36].forEach(l => (l.visible = false));
   const warn = kit.label(scene, '!', [0, 23, 0], 10, { color: '#ff4a2e', stroke: '#ffffff' }); warn.visible = false;
 
@@ -193,12 +198,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const again = kit.bubble(scene, 'Again!', [0, 0, 0], 2.2); again.visible = false;
   const title = kit.label(scene, 'ARK NOVA', [0, 31, 0], 9); title.visible = false;
   const sub = kit.label(scene, 'Matsushima, Japan', [0, 24.6, 0], 4.6); sub.visible = false;
-  const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 0.8); nextB.visible = false;
+  const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 0.85); nextB.visible = false;
 
   // slide path on the hall's front-left face (directions)
-  const slideDirs = [V3(-0.05, 1, 0.12), V3(-0.35, 0.85, 0.4), V3(-0.62, 0.5, 0.6), V3(-0.72, 0.05, 0.69), V3(-0.72, -0.6, 0.69)];
-  const slideCurve = new THREE.CatmullRomCurve3(slideDirs.map(d => surf(d).addScaledVector(d.clone().normalize(), 0.15)));
-  const landP = slideCurve.getPoint(1).clone(); landP.y = 0;
+  const slideDirs = [V3(-0.05, 1, 0.12), V3(-0.3, 0.88, 0.36), V3(-0.55, 0.6, 0.55), V3(-0.7, 0.3, 0.66), V3(-0.72, 0.1, 0.69)];
+  const slideCurve = new THREE.CatmullRomCurve3(slideDirs.map(d => surf(d).addScaledVector(d.clone().normalize(), 0.7)));
+  const endP = slideCurve.getPoint(1).clone(), outw = V3(endP.x, 0, endP.z).normalize();
+  const landP = endP.clone().addScaledVector(outw, 3.5); landP.y = 0;
   const slideEnd = landP.clone().add(V3(-3.5, 0, 3.5));
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
@@ -225,7 +231,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // ---- truck ----
     let tp = TRK.clone(), tRot = 0, bedY = 0;
-    if (t < T0(1)) { const k = prog(t, 0, T1(0) + 0.3, ease.out); tp.x = lerp(-95, TRK.x, k); }
+    if (t < T0(1)) { const k = prog(t, 0, T1(0) + 0.7, q => 1 - (1 - q) * (1 - q)); tp.x = lerp(-95, TRK.x + 2, k); }
     if (t >= T0(16)) { const k = prog(t, frac(16, 0.82), D(16) * 0.3, ease.in); tp.x = TRK.x + k * 70; }
     if (t >= T0(17)) tp.x = TRK.x;
     if (t >= T0(3) && t < T0(5)) { const lift = prog(t, frac(4, 0.15), 0.5); bedY = -0.25 * (1 - lift) + 0.18 * Math.sin(clamp((t - frac(4, 0.15)) / 1.2) * Math.PI * 4) * Math.exp(-(t - frac(4, 0.15)) * 2) * (lift > 0); }
@@ -297,7 +303,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     memMat.transparent = xr > 0; memMat.opacity = 1 - 0.6 * xr; memMat.depthWrite = xr < 0.3;
     tb.visible = t >= T0(10) && t < T0(16) + 0.3 && dimple > 0.05 && mem.visible;
     if (tb.visible) { const g = t < T0(11) ? prog(t, T0(10) + 0.3, 1.6, ease.out) : 1; tb.geometry.setDrawRange(0, Math.floor(tubeIdx * g / 3) * 3); }
-    entrance.visible = t >= T0(8) && mem.visible && inflate > 0.95;
+    entrance.visible = t >= T0(8) && mem.visible && inflate > 0.95 && !cut;
     fans.forEach((f, i) => { f.g.visible = t >= T0(7) - 0.01 && t < T0(17) && !(t >= T0(14) && t < T0(16)); f.rot.rotation.x = t * (14 + i * 2); });
     arrows.forEach((a, i) => { a.visible = t >= T0(11) + 0.6 && t < T0(12); if (a.visible) { const k = prog(t, T0(11) + 0.6 + i * 0.07, 0.4, ease.back); a.scale.setScalar(Math.max(0.01, k * (0.85 + 0.2 * Math.sin(t * 8 + i)))); } });
     inside.visible = (t >= T0(11) && t < T0(12)) || (t >= T0(13) && t < T0(14));
@@ -341,15 +347,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (t < tl) { const k = prog(t, T0(12), 1.1, ease.out); const p0 = slideCurve.getPoint(0); gus.position.set(p0.x + lerp(14, 0, k), p0.y + lerp(9, 0.1, k), p0.z + lerp(10, 0, k)); gus.rotation.set(0, -2.3, 0); gus.userData.flap(t, true); }
       else if (t < ts) { const p0 = slideCurve.getPoint(0); gus.position.copy(p0); gus.rotation.set(0, -2.3, 0); gus.userData.flap(t, false); }
       else if (t < te) {
-        const s = prog(t, ts, te - ts, ease.in), p = slideCurve.getPoint(s), tg = slideCurve.getTangent(s);
+        const s = prog(t, ts, te - ts, q => q * q), p = slideCurve.getPoint(s), tg = slideCurve.getTangent(s);
         gus.position.copy(p); gus.rotation.set(0, Math.atan2(-tg.z, tg.x), Math.asin(clamp(tg.y, -1, 1)) * 0.9); gus.userData.flap(t, false);
         for (const w of gus.children) if (w.userData.side) w.rotation.x = 0.9 * w.userData.side;
-      } else { const k = prog(t, te, 0.5, ease.out); gus.position.copy(landP).lerp(slideEnd, k); gus.position.y = Math.abs(Math.sin(k * Math.PI)) * 0.8; gus.rotation.set(0, 2.4 + k * 0.6, 0); gus.userData.flap(t, false); }
+      } else { const k = prog(t, te, 0.8, ease.linear); if (k < 0.45) { const f = k / 0.45; gus.position.copy(endP).lerp(landP, f); gus.position.y = endP.y * (1 - f * f); gus.rotation.set(0, 2.4, -0.6 * (1 - f)); } else { const f = ease.out((k - 0.45) / 0.55); gus.position.copy(landP).lerp(slideEnd, f); gus.position.y = Math.abs(Math.sin(f * Math.PI)) * 0.8; gus.rotation.set(0, 2.4 + f * 0.6, 0); } gus.userData.flap(t, false); }
       again.position.copy(slideEnd).add(V3(0.6, 2.6, 0.6));
       showPop(again, t, te + 0.3, T0(13));
     } else again.visible = false;
     if (t >= T0(18) - 0.01) {
-      gOn = true; gus.position.copy(GUS0); gus.rotation.set(0, -0.25 + Math.sin(t * 2.2) * 0.15, 0); gus.userData.flap(t, false);
+      gOn = true; gus.position.copy(GUS0); gus.rotation.set(0, -0.25 + Math.sin(t * 2.2) * 0.15, Math.sin(t * 7) * 0.06); gus.userData.flap(t * 0.3, (t - T0(18)) % 1.2 < 0.35);
     }
     gus.visible = gOn;
     nextB.position.copy(GUS0).add(V3(1.1, 0.75, -0.7));
@@ -359,28 +365,27 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const dir = withFollow(new Director(camera));
+  const dir = withFollow(new Director(camera, { push: 0.22, drift: 0.45 }));
   const truckX = t => trk.position.x;
   dir.follow(0, (t, u) => { const x = truckX(t); return { pos: [x - 10 + u * 6, 2.6 + u * 1.2, 45 - u * 4], look: [x + 3, 2.2, 24] }; })
-    .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 42, radius2: 30, height: 6, height2: 14, a0: 0.75, a1: 0.05, lookY: 6 }, push: 0 })
-    .add({ t0: T0(2), from: { pos: [-22, 3.5, 34], look: [-3, 5, 8] }, to: { pos: [-4, 5, 30], look: [2, 5.5, 6] }, drift: 0.25 })
-    .add({ t0: T0(3), from: { pos: [-14, 9, 42], look: [8, 5, 4] }, to: { pos: [22, 16, 52], look: [12, 6, 6] }, drift: 0.2, push: 0.08 })
-    .add({ t0: T0(5), from: { pos: [-34, 4, 30], look: [-14, 0, 2] }, to: { pos: [18, 6, 32], look: [16, 0, 0] }, push: 0.05, drift: 0.1 })
-    .add({ t0: T0(6), from: { pos: [-9, 2.6, 13], look: [0, 0.2, 0] }, to: { pos: [8, 2.0, 9], look: [14, 0.2, -4] }, push: 0.04, drift: 0.15 })
-    .add({ t0: T0(7), from: { pos: [52, 4, 34], look: [8, 5, 0] }, to: { pos: [44, 18, 50], look: [0, 9, 0] }, push: 0.06 })
-    .add({ t0: T0(8), from: { pos: [-56, 10, 52], look: [-6, 9, 4] }, to: { pos: [-40, 18, 50], look: [-4, 9, 4] }, push: 0.05 })
-    .add({ t0: T0(9), orbit: { center: [0, 0, 0], radius: 50, radius2: 40, height: 16, height2: 22, a0: 0.9, a1: -0.15, lookY: 9 }, push: 0 })
-    .add({ t0: T0(11), from: { pos: [14, 13, 46], look: [0, 7, -3] }, to: { pos: [-8, 9, 36], look: [0, 7, -3] }, push: 0.05, drift: 0.12 })
-    .follow(T0(12), (t, u) => { const g = gus.position; return { pos: [g.x - 4 + u * 1.5, g.y + 3.2, g.z + 11 - u * 2], look: [g.x, g.y + 0.8, g.z] }; })
-    .add({ t0: T0(13), from: { pos: [24, 9, 36], look: [4, 5, -2] }, to: { pos: [-8, 7, 30], look: [2, 5, -2] }, push: 0.05, drift: 0.1 })
-    .add({ t0: T0(14), from: { pos: [28, 9, 112], look: [-4, 6, 8] }, to: { pos: [8, 6.5, 56], look: [-4, 6, 0] }, push: 0.04, drift: 0.15 })
-    .add({ t0: T0(15), from: { pos: [TX + 18, 5, TZ + 38], look: [TX + 4, 8, TZ + 4] }, to: { pos: [TX + 38, 6, TZ + 24], look: [TX + 18, 3, TZ + 18] }, push: 0.06, drift: 0.12 })
-    .add({ t0: T0(16), from: { pos: [36, 16, 58], look: [8, 3, 6] }, to: { pos: [62, 8, 44], look: [34, 2, 22] }, push: 0.05, drift: 0.1 })
-    .add({ t0: T0(17), from: { pos: [-62, 9, 78], look: [0, 12, 0] }, to: { pos: [-34, 14, 52], look: [0, 14, 0] }, push: 0.05, drift: 0.2 })
-    .add({ t0: T0(18), from: { pos: [GUS0.x + 5.4, GUS0.y + 3.6, GUS0.z + 7.6], look: [GUS0.x - 0.3, GUS0.y + 3.0, GUS0.z] }, to: { pos: [GUS0.x + 3.9, GUS0.y + 2.9, GUS0.z + 5.5], look: [GUS0.x - 0.3, GUS0.y + 2.65, GUS0.z] }, ease: ease.linear, push: 0, drift: 0.12 });
-
-  dir.punch([wAt(/500/, 0), T0(2), T0(4), T0(5), wAt(/\.6|0/, 6), wAt(/hour/i, 7), wAt(/18|eigh/i, 8), T0(10), T1(12) - 0.9, wAt(/1|\.7/, 16), T0(17) + 0.5]
-    .filter(x => x != null).map(t => ({ t, amount: 6 })));
+    .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 36, radius2: 27, height: 5, height2: 10, a0: 1.4, a1: -0.8, lookY: 5 }, push: 0, drift: 0 })
+    .add({ t0: T0(2), from: { pos: [-26, 3, 30], look: [-4, 5, 8] }, to: { pos: [6, 6, 31], look: [2, 5.5, 6] } })
+    .add({ t0: T0(3), from: { pos: [-12, 8, 52], look: [14, 4, 10] }, to: { pos: [12, 13, 60], look: [16, 5, 12] }, drift: 0.5 })
+    .add({ t0: T0(5), from: { pos: [-34, 4, 30], look: [-14, 0, 2] }, to: { pos: [18, 6, 32], look: [16, 0, 0] } })
+    .add({ t0: T0(6), from: { pos: [-15, 2.4, 12], look: [-4, 0.2, 0] }, to: { pos: [12, 1.8, 6], look: [18, 0.2, -4] } })
+    .add({ t0: T0(7), orbit: { center: [0, 0, 0], radius: 44, radius2: 34, height: 5, height2: 14, a0: 1.5, a1: -0.2, lookY: 7 }, push: 0, drift: 0 })
+    .add({ t0: T0(8), from: { pos: [-64, 8, 52], look: [-6, 8, 6] }, to: { pos: [-36, 13, 58], look: [-2, 9, 6] }, drift: 0.5 })
+    .add({ t0: T0(9), orbit: { center: [0, 0, 0], radius: 34, radius2: 28, height: 8, height2: 14, a0: 1.7, a1: -0.9, lookY: 8 }, push: 0, drift: 0 })
+    .add({ t0: T0(11), from: { pos: [34, 9, 34], look: [0, 7, -3] }, to: { pos: [-30, 8, 32], look: [0, 7, -3] }, push: 0.15, drift: 0.2 })
+    .follow(T0(12), (t, u) => { const g = gus.position; const dy = g.y > 7 ? 5.5 : 1.2 + g.y * 0.6; return { pos: [g.x - 6 + u * 2, g.y + dy, g.z + 14 - u * 2], look: [g.x, g.y + 0.8, g.z] }; })
+    .add({ t0: T0(13), from: { pos: [-28, 7, 30], look: [2, 5, -2] }, to: { pos: [28, 8, 30], look: [4, 5, -2] }, push: 0.15, drift: 0.2 })
+    .add({ t0: T0(14), from: { pos: [50, 12, 150], look: [-10, 4, 40] }, to: { pos: [6, 6.5, 56], look: [-4, 6, 0] } })
+    .add({ t0: T0(15), from: { pos: [TX - 22, 4, TZ + 40], look: [TX + 4, 6, TZ + 10] }, to: { pos: [TX + 24, 5, TZ + 38], look: [TX + 16, 4, TZ + 16] } })
+    .add({ t0: T0(16), from: { pos: [30, 12, 54], look: [6, 3, 6] }, to: { pos: [64, 7, 40], look: [34, 2, 22] } })
+    .add({ t0: T0(17), from: { pos: [66, 9, 80], look: [0, 11, 0] }, to: { pos: [38, 14, 54], look: [0, 13, 0] }, push: 0.05, drift: 0.3 })
+    .add({ t0: T0(18), from: { pos: [GUS0.x + 4.4, GUS0.y + 3.0, GUS0.z + 6.2], look: [GUS0.x - 0.3, GUS0.y + 2.3, GUS0.z] }, to: { pos: [GUS0.x + 3.1, GUS0.y + 2.4, GUS0.z + 4.4], look: [GUS0.x - 0.3, GUS0.y + 1.95, GUS0.z] }, ease: ease.linear, push: 0, drift: 0.9 });
+  dir.punch([wAt(/500/, 0), T0(2), T0(4), T0(5), wAt(/\.6|0/, 6), wAt(/hour/i, 7), wAt(/18|eigh/i, 8), T0(9), T0(10), T0(11), T1(12) - 0.9, T0(13), T0(16), wAt(/1|\.7/, 16), T0(17) + 0.5]
+    .filter(x => x != null).map(t => ({ t, amount: 8 })));
 
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
   [frac(2, 0.55), frac(4, 0.3), frac(6, 0.62), T0(9) + 0.4, T0(13) + 1.2, T0(15) + 0.6, T0(17) + 0.5, T0(18) + 0.35].forEach(t => sfx.push({ t, type: 'pop' }));

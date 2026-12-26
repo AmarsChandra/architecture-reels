@@ -354,7 +354,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(16), from: { pos: [-270, 14, 320], look: [0, 160, 0] }, to: { pos: [-115, 60, 185], look: [0, 180, 0] }, push: 0, drift: 0.25 });
   const pHead = perch.clone().add(V3(0, 1.2, 0));
   const pYaw = Math.atan2(rnx, -rnz);          // camera stands on the roof looking out to sea past Gus
-  rayShot(T0(17), DUR, pHead, pYaw - 0.6, pYaw - 0.1, -0.45, -0.15, -0.44, 23, 13);
+  rayShot(T0(17), DUR, pHead, pYaw - 0.6, pYaw - 0.1, -0.45, -0.12, -0.43, 27, 17);
 
   // punches on punchlines + numbers
   dir.punch([at(/^75|^seventy/i, 0), at(/^306|^three/i, T0(1)), T0(2), T0(3) + 0.1, T0(4), at(/^1|^one/i, T0(4) + 1.5), at(/^90|^ninety/i, T0(5)),
@@ -539,7 +539,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     dir.apply(t); camera.updateMatrixWorld();
     placeHud(t);
     bubSeed.visible = t >= peckT + 0.4 && t < T0(15); if (bubSeed.visible) pinBubble(bubSeed, t, peckT + 0.4, 0.12, 0.74, 6, 0.1);
-    bubNext.visible = t >= T0(17) + 0.5; if (bubNext.visible) pinBubble(bubNext, t, T0(17) + 0.5, 0.1, -0.37, 8, 0.085);
+    bubNext.visible = t >= T0(17) + 0.5; if (bubNext.visible) pinBubble(bubNext, t, T0(17) + 0.5, 0.07, -0.38, 8, 0.085);
   });
 
   // labels draw on top of geometry
@@ -550,7 +550,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const occ = [slabs, glass, cols, scr]; crown.traverse(o => o.isMesh && occ.push(o));
   const ck = (n, a, b) => { if (!kit.isClear(occ, a, b, 1.5)) { const A = V3(...a), B = V3(...b), rc = new THREE.Raycaster(A, B.clone().sub(A).normalize(), 0, A.distanceTo(B) - 1.5); const h = rc.intersectObjects(occ, false)[0]; console.error('BLOCKED', n, h && (h.object === cols ? 'cols' : h.object === scr ? 'scr' : h.object === slabs ? 'slabs' : h.object === glass ? 'glass' : 'other'), h && h.distance.toFixed(1), A.distanceTo(B).toFixed(1)); } };
   for (const [d, y] of [[10, gYaw + 0.95], [6.5, gYaw + 0.7]]) ck('S14 gus ' + d, rayCam(gHead.toArray(), y, -0.05, -0.12, 0.66, d).pos, gHead.toArray());
-  for (const [d, y] of [[23, pYaw - 0.6], [13, pYaw - 0.1]]) ck('S17 gus ' + d, rayCam(pHead.toArray(), y, -0.45, -0.15, -0.44, d).pos, pHead.toArray());
+  for (const [d, y] of [[27, pYaw - 0.6], [17, pYaw - 0.1]]) ck('S17 gus ' + d, rayCam(pHead.toArray(), y, -0.45, -0.12, -0.43, d).pos, pHead.toArray());
 
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));

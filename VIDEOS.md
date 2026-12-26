@@ -1,6 +1,6 @@
 # All videos
 
-346 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+347 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -247,6 +247,7 @@
 | [Piano House (Piano and Violin Building)](videos/piano-house.mp4) | Huainan, Anhui, China | 2007 | 64 s | [source](buildings/piano-house/) |
 | [Pickle Barrel House](videos/pickle-barrel-house.mp4) | Grand Marais, Michigan, USA | 1926 | 67 s | [source](buildings/pickle-barrel-house/) |
 | [Pilatus Railway (Pilatusbahn)](videos/pilatus-railway.mp4) | Alpnachstad to Pilatus Kulm, near Lucerne, Switzerland | 1889 | 81 s | [source](buildings/pilatus-railway/) |
+| [Pinnacle@Duxton](videos/pinnacle-duxton.mp4) | Singapore |  | 82 s | [source](buildings/pinnacle-duxton/) |
 | [Pont du Gard](videos/pont-du-gard.mp4) | Vers-Pont-du-Gard, near Nîmes (southern France) | c. 40-60 AD (reign of Claudius; older dating c. 19 BC) | 80 s | [source](buildings/pont-du-gard/) |
 | [Pontcysyllte Aqueduct](videos/pontcysyllte-aqueduct.mp4) | Trevor / Froncysyllte, near Llangollen, North Wales | 1805 | 78 s | [source](buildings/pontcysyllte-aqueduct/) |
 | [Ponte Vecchio](videos/ponte-vecchio.mp4) | Florence, Italy | 1345 | 75 s | [source](buildings/ponte-vecchio/) |
