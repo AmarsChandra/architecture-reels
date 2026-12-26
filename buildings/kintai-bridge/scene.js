@@ -15,6 +15,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
   const world = new THREE.Group(); scene.add(world);
   const r0 = rng(11);
+  const hookClear = (x, z, m = 10) => { const ax = -130, az = 30, bx = -70, bz = 17, dx = bx - ax, dz = bz - az; const u = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)); return Math.hypot(x - ax - u * dx, z - az - u * dz) > m; };
 
   // ---------------- water level ----------------
   const waterY = t => {
@@ -42,7 +43,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let i = 0; i < 70; i++) {
     const s = i % 3 === 0 ? 1 : -1;
     const x = s < 0 ? -(97 + rH() * 60) : 97 + rH() * 45, z = s < 0 ? (rH() - 0.5) * 180 : 8 + rH() * 90;
-    if (Math.abs(z) < 7) continue;
+    if (Math.abs(z) < 7 || !hookClear(x, z, 7)) continue;
     houses.push(house(kit, world, [x, BANK, z], 5 + rH() * 4, 4 + rH() * 3, 2.8 + rH() * 1.4, rH() < 0.5 ? 0 : Math.PI / 2));
   }
   const hillM = kit.mat(0x7fae5f);
@@ -55,7 +56,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const forest = [];
   for (let i = 0; i < 150; i++) { const a = r0() * Math.PI * 2, rr = 8 + r0() * 62; const x = 175 + Math.cos(a) * rr, z = -115 + Math.sin(a) * rr; if (x < 104) continue; const tr = kit.tree(world, [x, hillY(x, z) - 0.3, z], 2.0 + r0() * 1.4); forest.push({ tr, s: tr.scale.x, d: rr }); }
   const trees = [];
-  for (let i = 0; i < 90; i++) { const s = r0() < 0.5 ? -1 : 1, x = s * (93 + r0() * 90), z = (r0() - 0.5) * 260; if (Math.abs(z) < 8 || (s > 0 && z < -35)) continue; trees.push(kit.tree(world, [x, BANK, z], 1.3 + r0() * 1.2)); }
+  for (let i = 0; i < 90; i++) { const s = r0() < 0.5 ? -1 : 1, x = s * (93 + r0() * 90), z = (r0() - 0.5) * 260; if (Math.abs(z) < 8 || (s > 0 && z < -35) || !hookClear(x, z, 9)) continue; trees.push(kit.tree(world, [x, BANK, z], 1.3 + r0() * 1.2)); }
 
   // ripples drifting downstream (instanced)
   const ripItems = []; for (let i = 0; i < 420; i++) ripItems.push({ p: V3(-87 + r0() * 174, 0.03, 0), q: new THREE.Quaternion(), s: V3(0.25 + r0() * 0.3, 0.04, 1.6 + r0() * 2.8), z0: r0() * 300, v: 0.7 + r0() * 0.8 });
@@ -137,7 +138,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const GPX = -C + 0.4 + 1.45 * 12, GF = V3(GPX, deckD(C - Math.abs(GPX)) + 1.0, HALF_W - 0.1);   // final perch: crown railing post, camera side
   // forest log + carpenters (S18)
   const bigLog = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 7, 10), kit.mat(0x8a6040)); bigLog.castShadow = true; world.add(bigLog); bigLog.visible = false;
-  const carpenters = [kit.person(world, [100, BANK, -12]), kit.person(world, [102.5, BANK, -14.5]), kit.person(world, [98, BANK, -15])]; carpenters.forEach(c => (c.visible = false));
+  const carpenters = [kit.person(world, [113, BANK, -36]), kit.person(world, [116, BANK, -33.5]), kit.person(world, [111, BANK, -32])];
+  const pile = []; for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 6, 9), kit.mat(0x8a6040)); m.rotation.x = Math.PI / 2; m.position.set(118 + (i % 4) * 1.1 + (i >= 4 ? 0.55 : 0) - (i >= 7 ? 0 : 0), BANK + 0.55 + (i >= 4 ? 0.95 : 0) + (i >= 7 ? 0.95 : 0), -30); m.castShadow = true; world.add(m); pile.push(m); }
+  for (let i = 0; i < 10; i++) kit.box(world, [14, 0.06, 10], i % 2 ? 0x8fc46a : 0xa9d27d, [100 + (i % 2) * 16, BANK, -12 - Math.floor(i / 2) * 12]); carpenters.forEach(c => (c.visible = false));
 
   // ---------------- labels ----------------
   const H = hud(camera);
@@ -326,7 +329,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S18 forest + log
     forest.forEach(f => { const k = t >= T0(18) ? prog(t, T0(18) + 0.2 + f.d / 70 * 2.0, 0.6, ease.back) : t >= T0(19) ? 1 : 0; f.tr.visible = k > 0.01; f.tr.scale.setScalar(f.s * Math.max(0.01, k)); });
     const fOn = t >= T0(18) && t < T0(19); bigLog.visible = fOn; carpenters.forEach((c, n) => { c.visible = fOn; c.position.y = BANK + Math.abs(Math.sin(t * 5 + n)) * 0.1; });
-    if (fOn) { const k = prog(t, T0(18) + 2.6, 1.9, ease.out); const x = lerp(128, 103, k), z = lerp(-62, -16, k); bigLog.position.set(x, Math.max(BANK, hillY(x, z)) + 0.7, z); bigLog.rotation.set(Math.PI / 2, 0, -0.5); bigLog.rotateY(-k * 14); }
+    if (fOn) { const k = prog(t, T0(18) + 2.6, 1.9, ease.out); const x = lerp(134, 121, k), z = lerp(-68, -36, k); bigLog.position.set(x, Math.max(BANK, hillY(x, z)) + 0.7, z); bigLog.rotation.set(Math.PI / 2, 0, -0.5); bigLog.rotateY(-k * 14); }
   });
 
   // ---------------- camera ----------------
@@ -347,7 +350,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(14), from: { pos: [PX[1] + 10, 7, 17], look: [PX[1], 3.5, 0] }, to: { pos: [PX[1] - 7, 10, 16], look: [PX[1], 6, 0] }, push: 0.05, drift: 0.15 })
     .add({ t0: T0(15), from: { pos: [-52, 11.5, 10], look: [-40, 9, 0] }, to: { pos: [-8, 15, 11], look: [4, 11, 0] }, ease: ease.linear, push: 0, drift: 0.12 })
     .add({ t0: T0(17), from: { pos: [g.x + 2.9, g.y + 2.7, g.z - 2.6], look: [g.x - 0.3, g.y + 0.6, g.z] }, to: { pos: [g.x + 1.9, g.y + 2.6, g.z - 2.1], look: [g.x - 0.3, g.y + 1.7, g.z + 0.3] }, push: 0, drift: 0.3 })
-    .add({ t0: T0(18), from: { pos: [78, 21, 22], look: [140, 15, -85] }, to: { pos: [94, 18, 6], look: [148, 19, -95] }, ease: ease.linear, push: 0.05, drift: 0.1 })
+    .add({ t0: T0(18), from: { pos: [100, 15, -8], look: [150, 17, -95] }, to: { pos: [108, 13.5, -18], look: [160, 21, -105] }, ease: ease.linear, push: 0.05, drift: 0.1 })
     .add({ t0: T0(19), from: { pos: [-60, 18, 60], look: [0, 6, 0] }, to: { pos: [10, 12, 14], look: [0, 9, 0] }, push: 0, drift: 0.2 });
   const W_ = words || [];
   const at = re => (W_.find(w => re.test(w.w)) || {}).s;

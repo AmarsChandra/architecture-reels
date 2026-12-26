@@ -11,7 +11,7 @@ export const ZR = -140;       // old zigzag route crossing, upstream
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const sm = (a, b, v) => { const k = clamp((v - a) / (b - a)); return k * k * (3 - 2 * k); };
 export const xc = z => 9 * Math.sin(z / 110) * sm(25, 90, Math.abs(z));
-export const widen = z => 1 + 1.6 * Math.exp(-(((z - ZR) / 42) ** 2)) + 3.2 * sm(45, 240, z) + 0.14 * Math.sin(z / 70) * sm(40, 160, -z);
+export const widen = z => 1 + 3.2 * Math.exp(-(((z - ZR) / 50) ** 2)) + 3.2 * sm(12, 170, z) + 0.14 * Math.sin(z / 70) * sm(40, 160, -z);
 const noise = (x, z) => 2.6 * Math.sin(x * 0.11 + z * 0.07) + 1.7 * Math.sin(z * 0.17 - x * 0.05) + 1.0 * Math.sin(x * 0.29 + z * 0.23);
 
 // wall profile (in widened units): a = distance from gorge axis

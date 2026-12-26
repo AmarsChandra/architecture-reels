@@ -1,6 +1,6 @@
 # All videos
 
-324 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+325 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -93,6 +93,7 @@
 | [Elephant Building (Chang Building)](videos/elephant-building.mp4) | Bangkok, Thailand | 1997 | 70 s | [source](buildings/elephant-building/) |
 | [Elephant Tower](videos/elephant-tower.mp4) | Bangkok | 1997 | 69 s | [source](buildings/elephant-tower/) |
 | [Empire State Building](videos/empire-state-building.mp4) | New York | 1931 | 80 s | [source](buildings/empire-state-building/) |
+| [Erasmus Bridge (Erasmusbrug)](videos/erasmus-bridge.mp4) | Rotterdam | 1996 | 79 s | [source](buildings/erasmus-bridge/) |
 | [Evergreen Point Floating Bridge (SR 520)](videos/evergreen-point-floating-bridge.mp4) | Seattle | 2016 | 80 s | [source](buildings/evergreen-point-floating-bridge/) |
 | [Falkirk Wheel](videos/falkirk-wheel.mp4) | Falkirk, Scotland | 2002 | 80 s | [source](buildings/falkirk-wheel/) |
 | [Fallingwater](videos/fallingwater.mp4) | Mill Run, Pennsylvania | 1937 | 79 s | [source](buildings/fallingwater/) |

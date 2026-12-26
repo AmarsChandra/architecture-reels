@@ -65,7 +65,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- gulf: whitecaps, boats ----------------
   const CC0 = [0xffffff, 0x4f8fd6, 0xe86a5c, 0xf2c14e, 0x6cc3a0, 0xffffff];
-  const NWC = 2200, wcMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.3, 0.8), mk(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.25 }), NWC);
+  const NWC = 2200, wcMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.2, 0.6), mk(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.25 }), NWC);
   wcMesh.castShadow = false; scene.add(wcMesh);
   const rWc = rng(9), caps = []; for (let n = 0; n < NWC; n++) caps.push([rWc(), n < 1500 ? -10 + rWc() * 95 : -200 + rWc() * 420, 3 + rWc() * 5, rWc() * 6.28]);
   const boats = [];
@@ -274,7 +274,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblSpire = hud('STEEL SPIRE', 0.84, 0.06, { color: '#dfe6ec' });
   const title = hud('LAKHTA CENTER', 0.17, 0.11);
   const sub = hud('Saint Petersburg', 0.29, 0.065, { color: '#ffe2b8' });
-  const next = bub('Next?', [0, 0, 0], 2.6); next.center.set(0.06, 0.35);
+  const next = bub('Next?', [0, 0, 0], 2.6); next.center.set(0.06, 0.7);
   // marker rods for the 90° twist (lobe direction at the base and at the top)
   const mkM = mk(0xffd84a, { emissive: 0xffc000, emissiveIntensity: 0.8 });
   const mark0 = kit.rod(towerG, polar(0, 0, 1.5), polar(0, R0 * 1.55, 1.5), 0.7, 0, { material: mkM });
@@ -309,7 +309,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const u = clamp((t - T0(21)) / (timing.duration - T0(21)));
     const d = lerp(30, 22, ease.cruise(u)), oa = finA + lerp(-0.8, 0.4, u);
     const c = [GF[0], GF[1] + 0.6 * gusFin, GF[2]];
-    return { oa, pos: [c[0] + Math.cos(oa) * d, c[1] + 0.62 * d, c[2] - Math.sin(oa) * d], look: [c[0], c[1] + 0.33 * d, c[2]] };
+    return { oa, pos: [c[0] + Math.cos(oa) * d, c[1] + 0.62 * d, c[2] - Math.sin(oa) * d], look: [c[0], c[1] + 0.28 * d, c[2]] };
   }
 
   // ---------------- timeline ----------------
