@@ -354,9 +354,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera));
   const deckPt = (x, y, z, kk) => toWorld(L(x, y, z), kk);
   // S0 hook: low and fast down the road between the queued cars and the bike lane
-  dir.follow(0, (t, u) => { const z = lerp(78, 15.5, ease.out(u) * 0.35 + u * 0.65); return { pos: [4.15 + Math.sin(t * 1.3) * 0.15, QY + 1.7 + 1.2 * ease.inOut(u), z], look: [0.5, QY + 1.4, z - 22] }; })
+  dir.follow(0, (t, u) => { const z = lerp(112, 15.5, ease.out(u) * 0.6 + u * 0.4); return { pos: [4.0 + Math.sin(t * 2.1) * 0.25, QY + 1.35 + 1.6 * ease.inOut(u), z], look: [0.8 + Math.sin(t * 1.4) * 0.8, QY + 1.2, z - 20] }; })
     .add({ t0: T0(1), from: { pos: [24, 9, -26], look: [0, QY + 3, -2] }, to: { pos: [17, 6, -15], look: [0, QY + 5, -3] }, drift: 0.25 })
-    .add({ t0: T0(3), from: { pos: [21, 5.5, -3.5], look: [0, -1.5, -10.5] }, to: { pos: [16, 3.2, -6], look: [0, -1.8, -10.5] }, push: 0.04, drift: 0.12 })
+    .add({ t0: T0(3), from: { pos: [25, 7, 0], look: [0, -1.5, -10.5] }, to: { pos: [16.5, 3.6, -5.5], look: [0, -1.8, -10.5] }, push: 0.04, drift: 0.4 })
     .follow(T0(4), (t, u) => { const z = lerp(46, 22, ease.inOut(u)); return { pos: [4.2, QY + 2.0 + u * 0.8, z], look: [-1.5, QY + 5 + u * 2, z - 26] }; })
     .add({ t0: T0(5), from: { pos: [27, 9, 19], look: [0, 5, 6] }, to: { pos: [17, 7.5, 17], look: [0, 7, 6] }, drift: 0.3 })
     .add({ t0: T0(7), orbit: { center: [0, QY, 2], radius: 36, radius2: 25, height: 16, height2: 9, a0: 0.75, a1: -0.25, lookY: 2.5 }, push: 0 })
@@ -372,15 +372,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(13), from: { pos: [30, 9, 16], look: [0, 8, -1] }, to: { pos: [22, 7, 9], look: [0, 9, -1] }, drift: 0.2 })
     .add({ t0: T0(14), from: { pos: [21, 15, 21], look: [CWX, PY - 1, PZ + 3] }, to: { pos: [22, 10, 10], look: [4, 8, 2] }, ease: ease.inOut, push: 0, drift: 0.2 })
     .add({ t0: T0(16), from: { pos: [-14.5, 5, -2.5], look: [-8.7, 6.2, 8.5] }, to: { pos: [-12.3, 7.2, 1.5], look: [-8.7, 7, 8] }, push: 0.06, drift: 0.15 })
-    .add({ t0: T0(17), from: { pos: [4, 15, -7], look: [0, -2, 12] }, to: { pos: [3, 10, -1.5], look: [0, -2.5, 12] }, push: 0.03, drift: 0.15 })
+    .add({ t0: T0(17), from: { pos: [10, 17, -9], look: [0, -2, 12] }, to: { pos: [2, 8, 0], look: [0, -2.5, 12] }, push: 0.03, drift: 0.35 })
     .add({ t0: T0(18), orbit: { center: [0, 6, 0], radius: 30, radius2: 24, height: 8, height2: 6, a0: 1.15, a1: 2.3, lookY: 1 }, push: 0 })
     .follow(T0(19), (t, u) => { const x = lerp(-95, -42, ease.inOut(u)); return { pos: [x, 15 - u * 4, -14 + u * 4], look: [x + 45, 2, 6] }; })
     .follow(T0(20), (t, u) => {
-      const e = ease.inOut(u), kk = openK(t), tip = toWorld(L(-2.5, QY, -DH + 0.8), kk); pivotG.rotation.x = kk * OPEN; pivotG.updateMatrixWorld(true);
-      const p0 = V3(-30, 8, -15), p1 = V3(tip.x - 5, tip.y + 3.5, tip.z + 6);
+      const e = ease.cruise(u), kk = openK(t), tip = toWorld(L(-2.5, QY, -DH + 0.8), kk); pivotG.rotation.x = kk * OPEN; pivotG.updateMatrixWorld(true);
+      const p0 = V3(-5, 10, 38), M = V3(-3, 15, 17), p1 = V3(tip.x + 1.5, tip.y + 3.6, tip.z + 6);
+      const pos = p0.clone().multiplyScalar((1 - e) * (1 - e)).add(M.clone().multiplyScalar(2 * e * (1 - e))).add(p1.clone().multiplyScalar(e * e));
       const l0 = V3(0, 9, 0), l1 = V3(tip.x, tip.y + 0.8, tip.z);
-      const a = (1 - e) * 0.6; const pos = p0.clone().lerp(p1, e); const rel = pos.clone().sub(l0); rel.applyAxisAngle(V3(0, 1, 0), a * 0.3);
-      return { pos: l0.clone().add(rel).toArray(), look: l0.clone().lerp(l1, e).toArray() };
+      return { pos: pos.toArray(), look: l0.clone().lerp(l1, e).toArray() };
     });
   dir.punch([T0(2), T0(5), at(/^10/, 0), at(/^15/, 7), at(/^225/, 8), T0(9), T0(13), T0(14), at(/two/i, 16), at(/2000/, 19), T0(20) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

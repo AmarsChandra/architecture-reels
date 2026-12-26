@@ -1,6 +1,6 @@
 # All videos
 
-287 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+289 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -24,6 +24,7 @@
 | [Atlantis The Royal](videos/atlantis-the-royal.mp4) | Dubai | 2023 | 78 s | [source](buildings/atlantis-the-royal/) |
 | [Atomium](videos/atomium.mp4) | Brussels | 1958 | 73 s | [source](buildings/atomium/) |
 | [Bahrain World Trade Center](videos/bahrain-world-trade-center.mp4) | Manama | 2008 | 76 s | [source](buildings/bahrain-world-trade-center/) |
+| [Bailong Elevator](videos/bailong-elevator.mp4) | Zhangjiajie | 2002 | 78 s | [source](buildings/bailong-elevator/) |
 | [Bank of China Tower](videos/bank-of-china-tower.mp4) | Hong Kong | 1990 | 78 s | [source](buildings/bank-of-china-tower/) |
 | [Bank of Georgia Headquarters (former Ministry of Highway Construction)](videos/bank-of-georgia.mp4) | Tbilisi, Georgia | 1975 | 74 s | [source](buildings/bank-of-georgia/) |
 | [Barbican Estate](videos/barbican-estate.mp4) | London | 1976 | 78 s | [source](buildings/barbican-estate/) |
@@ -162,6 +163,7 @@
 | [Lucy the Elephant](videos/lucy-the-elephant.mp4) | Margate City, New Jersey | 1881 | 69 s | [source](buildings/lucy-the-elephant/) |
 | [Machu Picchu](videos/machu-picchu.mp4) | Peru (near Cusco) | 1450 | 79 s | [source](buildings/machu-picchu/) |
 | [Maeslantkering (Maeslant storm surge barrier)](videos/maeslantkering.mp4) | Rotterdam (Hoek van Holland) | 1997 | 78 s | [source](buildings/maeslantkering/) |
+| [Magdeburg Water Bridge](videos/magdeburg-water-bridge.mp4) | Magdeburg (Hohenwarthe), Germany | 2003 | 78 s | [source](buildings/magdeburg-water-bridge/) |
 | [MahaNakhon (King Power Mahanakhon)](videos/mahanakhon.mp4) | Bangkok | 2016 | 75 s | [source](buildings/mahanakhon/) |
 | [Marina Bay Sands](videos/marina-bay-sands.mp4) | Singapore | 2010 | 80 s | [source](buildings/marina-bay-sands/) |
 | [Marina City](videos/marina-city.mp4) | Chicago, Illinois, USA | 1968 | 68 s | [source](buildings/marina-city/) |

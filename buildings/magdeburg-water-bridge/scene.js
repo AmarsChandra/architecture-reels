@@ -295,7 +295,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const front = t => lerp(xA, xE + 2, prog(t, tBuild0, tBuild1 - tBuild0, ease.cruise));
   const fill = t => lerp(xA, xE, prog(t, T0(9) + 0.2, Dn(9) - 0.6, ease.inOut));
   // barge on the bridge
-  const bbX = t => (t < T0(18) ? -95 + 3.2 * (t - T0(14)) : -70 + 8 * (t - T0(18)));
+  const bbX = t => (t < T0(1) ? -230 + 8 * t : t < T0(18) ? -95 + 3.2 * (t - T0(14)) : -70 + 8 * (t - T0(18)));
   // B0 motion (S0-S2)
   const b0X = t => -146 + 22 * (t - 7.0);
   const b0Pose = t => {
@@ -316,7 +316,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- timeline ----------------
   on(t => {
-    twWave.visible = t >= T0(10);
+    twWave.visible = t < T0(1) || t >= T0(10);
     waves.forEach(w => w.userData.update(t));
     gk = prog(t, T0(18) - 0.2, 1.6); setGolden(gk);
     // sun focus per section
@@ -338,9 +338,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const z = 75 - 9 * (t - T0(12)) - n * 22, x = [-25, 15, -5, 30][n] + Math.sin(t * 1.4 + n * 2) * (t < T0(13) ? 14 : 3);
       o.b.visible = true; o.b.position.set(x, 0, z); o.b.rotation.y = Math.PI / 2;
     });
+    if (t >= T0(13) && t < T0(14)) { const o = rboats[5]; o.b.visible = true; o.b.position.set((xP1 + xP2) / 2 + 12, 0, lerp(48, -40, (t - T0(13)) / Dn(13))); o.b.rotation.y = Math.PI / 2; }
     // S0-S2: B0 drives off the end and splashes into the river
     const p0 = b0Pose(t);
     b0.visible = t < T0(3);
+    if (t > 6.3 && t < 8.4) {          // keep the hull above the end wall (x -116..-112, top WL + 0.1)
+      let lift = 0;
+      for (const wx of [-116, -114, -112]) { const sl = (wx - p0.x) / Math.cos(p0.r); if (sl > -32 && sl < 37) lift = Math.max(lift, WL + 0.5 - (p0.y + sl * Math.sin(p0.r) - 3.8 * Math.cos(p0.r))); }
+      p0.y += lift;
+    }
     b0.position.set(p0.x, p0.y, ZS); b0.rotation.z = p0.r; b0.rotation.x = t > 8.3 ? Math.sin((t - 8.3) * 4) * 0.05 * Math.exp(-(t - 8.3)) : 0;
     splash.forEach((m, n) => {
       const k = (t - 8.3) / 1.1; m.visible = k > 0 && k < 1;
@@ -381,16 +387,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S6-S7: bridge grows west -> east
     const fr = front(t);
-    spans.forEach(s => { const k = clamp((fr - s.x0) / s.L); s.g.visible = t >= tBuild0 && k > 0.001; s.g.scale.x = Math.max(0.001, k); });
+    spans.forEach(s => { const k = clamp((fr - s.x0) / s.L); const tz = t < T0(1); s.g.visible = tz || (t >= tBuild0 && k > 0.001); s.g.scale.x = tz ? 1 : Math.max(0.001, k); });
     piers.forEach(p => {
-      let k = t < tBuild0 ? 0 : clamp((fr - p.x + 20) / 30);
+      let k = t < T0(1) ? 1 : t < tBuild0 ? 0 : clamp((fr - p.x + 20) / 30);
       if (t >= T0(10) && t < T0(12)) k = p.river ? 1 : 0.55 + 0.45 * prog(t, T0(11) + 0.3 + (p.x - xA) / 900 * 1.6, 0.6, ease.back);   // concrete beat: piers pop again
       p.g.visible = k > 0.001; p.g.scale.y = Math.max(0.001, k);
     });
 
     // S9: water fills the trough
-    const fx = t < T0(9) ? xA : fill(t);
-    tWater.visible = t >= T0(9) + 0.2; tw.scale.x = Math.max(0.01, fx - xA); tw.position.x = (fx - xA) / 2;
+    const fx = t < T0(1) ? xE : t < T0(9) ? xA : fill(t);
+    tWater.visible = t < T0(1) || t >= T0(9) + 0.2; tw.scale.x = Math.max(0.01, fx - xA); tw.position.x = (fx - xA) / 2;
     foam.visible = tWater.visible && fx < xE - 1; foam.position.x = fx - xA;
     show(l918, t, at(/^918/, T0(8)) ?? T0(8) + 0.3, T0(9));
     show(l32, t, at(/^32/, T0(8)) ?? T0(8) + 1.5, T0(9));
@@ -398,8 +404,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     show(l130, t, at(/^130/, T0(9)) ?? T0(9) + 1.5, T0(10));
 
     // S11: steel glows, piers pop
-    glowMat.emissiveIntensity = t >= T0(10) && t < T0(12) ? 0.15 + 0.35 * Math.sin((t - T0(10)) * 5) ** 2 : 0;
-    glowMat.color.setHex(t >= T0(10) && t < T0(12) ? 0xff8a3d : steelDark);
+    glowMat.emissiveIntensity = t >= T0(10) && t < T0(12) ? 0.08 + 0.22 * Math.sin((t - T0(10)) * 5) ** 2 : 0;
+    glowMat.color.setHex(t >= T0(10) && t < T0(12) ? 0x9a6a4e : steelDark);
     wallMat.emissive.setHex(0xff6b1d); wallMat.emissiveIntensity = t >= T0(10) && t < T0(12) ? 0.08 * prog(t, T0(10), 0.5) : 0;
     show(l24, t, at(/^24/, T0(10)) ?? T0(11) + 0.4, T0(12));
     show(l68, t, at(/^68/, T0(11)) ?? T0(11) + 2.5, T0(12));
@@ -413,10 +419,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     dim90.visible = l90.visible;
 
     // S14-S15, S18-S19: barge on the bridge (+ second barge in the other direction)
-    bb.visible = t >= T0(14) && t < T0(16) || t >= T0(18);
+    bb.visible = t < T0(1) || t >= T0(14) && t < T0(16) || t >= T0(18);
     bb.position.set(bbX(t), WL, 4); bb.rotation.y = 0;
-    bb2.visible = t >= T0(18) || (t >= T0(14) && t < T0(15));
-    bb2.position.set(40 - 6 * (t - T0(14)) - (t >= T0(18) ? 200 : 0), WL, -7); bb2.rotation.y = Math.PI;
+    bb2.visible = t < T0(1) || t >= T0(18) || (t >= T0(14) && t < T0(15));
+    bb2.position.set(t < T0(1) ? -40 - 8 * t : 40 - 6 * (t - T0(14)) - (t >= T0(18) ? 200 : 0), WL, -7); bb2.rotation.y = Math.PI;
 
     // Gus gag (S15): on the bow rail, looks down, double take
     gus.visible = false;
@@ -452,7 +458,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S18-S19: titles, Gus on the cabin roof
     if (t >= T0(18) && t < T0(19)) { const o = rboats[1]; o.b.visible = true; o.b.position.set(28, 0, lerp(-10, 95, (t - T0(18)) / Dn(18))); o.b.rotation.y = -Math.PI / 2; }
     show(title, t, T0(18) + 0.5, 1e9); show(sub, t, T0(18) + 1.0, 1e9);
-    title.position.set(-10, 44, 0); sub.position.set(-10, 36, 0);
     if (t >= T0(19) - 0.2) {
       gus.visible = true; const bx = bbX(t), k = prog(t, T0(19) - 0.2, 1.0, ease.out);
       gus.position.set(bx - 25.2 + lerp(-8, 0, k), WL + 6.45 + lerp(7, 0, k), 4 + lerp(-14, 0, k)); gus.rotation.set(0, -0.4, 0); gus.userData.flap(t, k < 0.98);
@@ -464,11 +469,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera));
   // S0: low chase along the spur canal, overtaking the barge, to the dead end above the river
-  dir.follow(0, (t, u) => { const bx = b0X(t); const f = 1 - Math.pow(1 - u, 1.9); return { pos: [bx - 55 + 95 * f, 17.9 + 9.5 * u * u, ZS + 11], look: [bx - 20 + 118 * f, 16.6 - 10 * u * u, ZS - 4 + 4 * u] }; });
+  dir.follow(0, (t, u) => { const f = 1 - Math.pow(1 - u, 1.6), x = -330 + 220 * f; return { pos: [x, 25 - 2 * u, 33 - 3 * u], look: [x + 34, 14 - 3 * u, -2] }; });
   // S1-S2: side view from the river as it drives off
   dir.follow(T0(1), (t, u) => { const q = b0Pose(t); return { pos: [-62 + 30 * u, 24 - 13 * u, ZS + 58 - 22 * u], look: [q.x + 12, q.y + 1, ZS] }; });
   // S2: push in on the barge in the river
-  dir.follow(T0(2), (t, u) => { const bx = b0Pose(t).x; return { pos: [bx + 55 - 42 * u, 17 - 11 * u, ZS + 55 - 38 * u], look: [bx - 4, 2, ZS] }; });
+  dir.follow(T0(2), (t, u) => { const bx = b0Pose(t).x; const a = lerp(0.9, 0.2, u), r = lerp(80, 20, u); return { pos: [bx + Math.sin(a) * r, 22 - 16 * u, ZS + Math.cos(a) * r], look: [bx - 4, 2, ZS] }; });
   // S3: Rothensee lift orbit
   dir.follow(T0(3), (t, u) => { const a = lerp(0.15, 1.55, u), r = lerp(96, 84, u), c = [-RW + 42, 0, ZS]; return { pos: [c[0] + Math.sin(a) * r, lerp(30, 18, u), c[2] + Math.cos(a) * r], look: [c[0], liftY(t) + 2, c[2]] }; });
   // S4: chase the detour barge (time-lapse)
@@ -482,11 +487,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S9: follow the water front from outside
   dir.follow(T0(9), (t, u) => { const f = fill(t); l130.position.set(f - 20, 26, 0); return { pos: [f - 55, 30, 46], look: [f - 5, 12, 0] }; });
   // S10-S11: under the foreland bridge, among the piers
-  dir.follow(T0(10), (t, u) => { const x = lerp(-640, -400, u); l24.position.set(x + 60, 10.5, 0); l68.position.set(x + 50, 2.8, -6); return { pos: [x, 5.2, 1.5], look: [x + 40, 3.6, -1] }; });
+  dir.follow(T0(10), (t, u) => { const x = lerp(-660, -400, u); l24.position.set(x + 42, 21, 0); l68.position.set(x + 38, 2.5, 14); return { pos: [x, 7, 30], look: [x + 36, 8, 0] }; });
   // S12: among the river boats, crowded piers
   dir.follow(T0(12), (t, u) => { lWarn2.position.set(-5, 22, 10); return { pos: [80 - 90 * u, 11, 68 - 8 * u], look: [40 - 80 * u, 5, 0] }; });
   // S13: the long span from downstream
-  dir.follow(T0(13), (t, u) => ({ pos: [-70 + 100 * u, 15, 72 - 6 * u], look: [-25 + 40 * u, 9, 0] }));
+  dir.follow(T0(13), (t, u) => { const x = lerp(xP1 - 30, xP2 + 5, u); l106.position.set(x + 30, 21, 0); l90.position.set(x + 28, 1.5, 22); return { pos: [x, 8.5, 38], look: [x + 30, 7.5, 0] }; });
   // S14: walkway-level run along the barge
   dir.follow(T0(14), (t, u) => { const bx = bbX(t); return { pos: [bx + 32 - 60 * u, 20.5, 24], look: [bx + 12 - 50 * u, 17, 2] }; });
   // S15: Gus gag (look at Gus, tilt down to the boat below, back to Gus)
@@ -502,7 +507,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17: along the old stubs
   dir.follow(T0(17), (t, u) => { const lx = -150 + 200 * u; y34.position.set(lx, 21, -45); y42.position.set(lx, 21, -45); y03.position.set(lx + 10, 23, -20); return { pos: [-190 + 200 * u, 10, -116], look: [lx, 6, -40] }; });
   // S18: golden hero
-  dir.follow(T0(18), (t, u) => { const bx = bbX(t); return { pos: [70 - 75 * u, 27 - 5 * u, 80 - 14 * u], look: [-15 - 15 * u, 11, 0] }; });
+  dir.follow(T0(18), (t, u) => { const bx = bbX(t), x = bx + 70 - 100 * u, lk = [bx - 10 - 20 * u, 16, 2]; const ps = new THREE.Vector3(x, 25 - 3 * u, 32 - 4 * u), dv = new THREE.Vector3(...lk).sub(ps).normalize(), up = new THREE.Vector3(0, 1, 0).addScaledVector(dv, -dv.y).normalize();
+    title.position.copy(ps).addScaledVector(dv, 40).addScaledVector(up, 10.6); sub.position.copy(ps).addScaledVector(dv, 40).addScaledVector(up, 5.4);
+    return { pos: ps.toArray(), look: lk }; });
   // S19: Gus on the cabin roof, camera rises
   dir.follow(T0(19), (t, u) => { const bx = bbX(t); const a = lerp(0.0, 2.1, u), r = 12 + 4 * u; return { pos: [bx - 25.2 + Math.sin(a) * r, WL + 9 + 9 * u, 4 + Math.cos(a) * r], look: [bx - 25.2, WL + 7.5, 4] }; });
 

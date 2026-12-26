@@ -1,0 +1,66 @@
+{
+ "building": "Guoliang Tunnel",
+ "city": "Guoliang village, Huixian, Henan",
+ "architect": "Guoliang villagers led by Shen Mingxin",
+ "year": 1977,
+ "facts": [
+  {
+   "claim": "Guoliang village sits on a cliff top in the Taihang Mountains, Henan Province, at an elevation of about 1,700 m",
+   "source": "https://www.xinhuanet.com/english/2019-09/17/c_138398942.htm"
+  },
+  {
+   "claim": "Before the tunnel, the only route out was the 'Sky Ladder', a stairway of 720 steps cut into the cliff",
+   "value": 720,
+   "source": "https://www.chinadaily.com.cn/a/201909/20/WS5d842a18a310cf3e3556c881.html"
+  },
+  {
+   "claim": "A sick villager had to be carried down the Sky Ladder on a stretcher by 8 people",
+   "value": 8,
+   "source": "https://www.odditycentral.com/news/villagers-hand-carve-1-2km-mountain-tunnel-to-connect-their-home-to-the-outside-world.html"
+  },
+  {
+   "claim": "In 1972 villagers led by Shen Mingxin decided to carve a road tunnel through the cliff",
+   "value": 1972,
+   "source": "https://en.wikipedia.org/wiki/Guoliang_Tunnel"
+  },
+  {
+   "claim": "13 villagers began the work; they sold livestock to buy tools and materials",
+   "value": 13,
+   "source": "https://archive.shine.cn/nation/A-handcarved-mountain-tunnel-replaces-Sky-Ladder-to-the-world/shdaily.shtml"
+  },
+  {
+   "claim": "Without power tools, the tunnel was cut mostly with hammers and steel chisels",
+   "source": "https://en.people.cn/n3/2025/0806/c90000-20349663.html"
+  },
+  {
+   "claim": "At the most difficult stage the tunnel advanced about 1 metre every 3 days",
+   "value": [1, 3],
+   "source": "https://en.wikipedia.org/wiki/Guoliang_Tunnel"
+  },
+  {
+   "claim": "The tunnel has more than 30 rock windows of various sizes and shapes cut through the cliff wall",
+   "value": 30,
+   "source": "https://www.chinadaily.com.cn/a/201909/20/WS5d842a18a310cf3e3556c881.html"
+  },
+  {
+   "claim": "The windows let in daylight and air and were used to throw rubble out over the cliff during construction (secondary sources)",
+   "source": "https://www.amusingplanet.com/2009/04/guoliang-tunnel-of-china.html"
+  },
+  {
+   "claim": "The tunnel opened to traffic on 1 May 1977",
+   "value": 1977,
+   "source": "https://archive.shine.cn/nation/A-handcarved-mountain-tunnel-replaces-Sky-Ladder-to-the-world/shdaily.shtml"
+  },
+  {
+   "claim": "About 1.2 km long (sources give 1,200 to 1,250 m), 5 m tall and 4 m wide",
+   "value": [1.2, 5, 4],
+   "source": "https://archive.shine.cn/nation/A-handcarved-mountain-tunnel-replaces-Sky-Ladder-to-the-world/shdaily.shtml"
+  },
+  {
+   "claim": "Rounded: 'about one point two kilometres' spoken for 1,200-1,250 m",
+   "value": 1.2,
+   "derived": true,
+   "source": "rounded from the 1,200 m (Wikipedia, Amusing Planet) and 1,250 m (Shanghai Daily) figures"
+  }
+ ]
+}

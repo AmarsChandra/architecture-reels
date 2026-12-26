@@ -1,0 +1,96 @@
+{
+ "slug": "guoliang-tunnel",
+ "title": "How the Guoliang Tunnel was designed",
+ "sentences": [
+  {
+   "text": "Your cliff-top village in China's Taihang Mountains needs a road, and the only way down is a staircase.",
+   "visual": "hook: fast fly-down along the sheer cliff to the village on top, stairway zigzags down the face",
+   "say": "Your cliff-top village in China's Tie-hahng Mountains needs a road, and the only way down is a staircase."
+  },
+  {
+   "text": "Seven hundred and twenty steep steps, and a sick villager needs eight people to carry the stretcher.",
+   "visual": "close follow down the stairway, villagers carry a stretcher, step counter 720, label 8 people"
+  },
+  {
+   "text": "So you start simple, with a road zigzagging down the outside of the cliff.",
+   "visual": "a zigzag road draws itself across the cliff face"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "truck on the zigzag road, the road edge crumbles"
+  },
+  {
+   "text": "The rock is almost vertical, with no ledge to build a road on.",
+   "visual": "side view of the sheer face, road pieces fall into the valley"
+  },
+  {
+   "text": "Here's the twist: don't go down the cliff, go into it, with a tunnel just behind the face.",
+   "visual": "x-ray of the cliff: a tunnel band glows behind the rock face"
+  },
+  {
+   "text": "In nineteen seventy-two, thirteen villagers sell their livestock for tools, and start digging.",
+   "visual": "goats trot away, tool pile pops in, 13 workers line up at the cliff edge, label 1972"
+  },
+  {
+   "text": "Trouble is, there's no power up here, so it's hammers and steel chisels.",
+   "visual": "close on workers swinging hammers at the rock, chips fly"
+  },
+  {
+   "text": "On the hardest stretch, it creeps forward one metre every three days.",
+   "visual": "inside the tunnel heading, the rock face inches forward, label 1 m / 3 days"
+  },
+  {
+   "text": "But the deeper you dig, the darker and dustier it gets.",
+   "visual": "tunnel goes dark, dust hangs, workers barely visible"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "a hammer cracks through the outer wall, light beam"
+  },
+  {
+   "text": "Every so often, punch a hole sideways through the cliff wall.",
+   "visual": "outside: windows burst open one after another along the face"
+  },
+  {
+   "text": "Daylight pours in, fresh air flows, and you can finally see.",
+   "visual": "inside the tunnel, light patches from windows, workers lit up"
+  },
+  {
+   "text": "Trouble is, all that broken rock still has to go somewhere.",
+   "visual": "rubble pile grows inside the tunnel"
+  },
+  {
+   "text": "So the windows double as chutes, and rubble goes straight over the edge.",
+   "visual": "wheelbarrows tip rubble out of windows, rocks tumble down the cliff"
+  },
+  {
+   "text": "Gus picked a sunny ledge for his new balcony, right below one of those chutes.",
+   "visual": "Gus lands proudly on a ledge, a rubble shower and dust cloud hit him"
+  },
+  {
+   "text": "In the end, the cliff wall gets more than thirty of these windows.",
+   "visual": "wide pull back along the face, windows count up to 30+"
+  },
+  {
+   "text": "Now the fun part: on May first, nineteen seventy-seven, the tunnel opens to traffic.",
+   "visual": "first trucks and a bus roll into the tunnel mouth, label 1977"
+  },
+  {
+   "text": "It's about one point two kilometres long, five metres tall and four metres wide.",
+   "visual": "ride along inside the tunnel past windows, labels 1.2 km, 5 m, 4 m"
+  },
+  {
+   "text": "For the grand finale, those seven hundred and twenty steps become a drive with a view.",
+   "visual": "golden hour, vehicles in the tunnel flash past windows, old stair beside it"
+  },
+  {
+   "text": "And that, my friend, is how you design the Guoliang Tunnel in Henan.",
+   "visual": "golden hour reveal of the cliff, windows lit, title GUOLIANG TUNNEL",
+   "say": "And that, my friend, is how you design the Gwoh-lyahng Tunnel in Heh-nan."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the cliff edge above the tunnel, moving orbit"
+  }
+ ]
+}
