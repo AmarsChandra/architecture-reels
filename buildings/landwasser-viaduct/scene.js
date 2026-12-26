@@ -412,7 +412,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const uS10 = t => 62 + 26 * (t - T0(10));
   const uS18 = t => -60 + 22 * (t - T0(18));
   const uS19 = t => -40 + 16 * (t - T0(19));
-  const uS20 = t => 92 + 17 * (t - T0(20));
+  const uS20 = t => 104 + 17 * (t - T0(20));
   const gusU = LV - 30, outward = u => { const b = B(u, 1); const dx = b.x - C.x, dz = b.z - C.z, l = Math.hypot(dx, dz); return { x: dx / l, z: dz / l }; };
   const gusSeat = () => { const b = B(gusU, 1), o = outward(gusU); return V3(b.x + o.x * 2.95, DECK + 0.25 + 0.2, b.z + o.z * 2.95); };
 
@@ -594,7 +594,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     dir.follow(T0(11), (t, u) => ({ pos: clampCam([lerp(bw.x, bw2.x, u), lerp(9, 12, u), lerp(bw.z, bw2.z, u)], 4), look: [b.x, lerp(24, 16, u), b.z] })); }
   // S12-S13: close at the pier foot, then rise with the iron towers
   { const b = B(mainPier.u, 1), o = outward(mainPier.u);
-    dir.follow(T0(12), (t, u) => { const T = mainPier, a = Math.atan2(o.x, o.z) - 1.3 + 1.9 * u, rr = lerp(13, 30, u); const top = T.gy + lerp(3, 30, smooth(0.1, 1, u)); return { pos: clampCam([b.x + Math.sin(a) * rr, T.gy + lerp(4, 26, u), b.z + Math.cos(a) * rr], 3), look: [b.x, top, b.z] }; }); }
+    dir.follow(T0(12), (t, u) => { const T = mainPier, a = Math.atan2(o.x, o.z) - 1.3 + 1.9 * (2 * u - u * u), rr = lerp(13, 30, u); const top = T.gy + lerp(3, 30, smooth(0.1, 1, u)); return { pos: clampCam([b.x + Math.sin(a) * rr, T.gy + lerp(4, 26, u), b.z + Math.cos(a) * rr], 3), look: [b.x, top, b.z] }; }); }
   // S14: orbit the rising pier, camera rides up with the work face
   { const b = B(mainPier.u, 1), o = outward(mainPier.u), a0 = Math.atan2(o.x, o.z) - 0.9;
     dir.follow(T0(14), (t, u) => { const st = buildState(t), top = mainPier.gy + (st ? st.prog : 1) * mainPier.h; const a = a0 + 0.9 * u;

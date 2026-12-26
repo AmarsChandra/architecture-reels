@@ -1,0 +1,62 @@
+{
+ "building": "Bloukrans Bridge",
+ "city": "Tsitsikamma, on the Eastern Cape / Western Cape border, South Africa",
+ "architect": "Liebenberg and Stander (designers, per Wikipedia); built by Concor",
+ "year": "built February 1980 to June 1983 (not spoken; some sources give 1984 as the opening year)",
+ "facts": [
+  {
+   "claim": "Concrete deck-arch bridge carrying the N2 highway over the Bloukrans River gorge; the river forms the Eastern Cape / Western Cape border",
+   "source": "https://en.wikipedia.org/wiki/Bloukrans_Bridge ; https://structurae.net/structures/bloukrans-bridge"
+  },
+  {
+   "claim": "Deck stands 216 m above the Bloukrans River",
+   "value": 216,
+   "source": "https://en.wikipedia.org/wiki/Bloukrans_Bridge ; https://structurae.net/structures/bloukrans-bridge"
+  },
+  {
+   "claim": "Central arch span 272 m",
+   "value": 272,
+   "source": "https://en.wikipedia.org/wiki/Bloukrans_Bridge ; https://structurae.net/structures/bloukrans-bridge"
+  },
+  {
+   "claim": "Total bridge length 451 m",
+   "value": 451,
+   "source": "https://en.wikipedia.org/wiki/Bloukrans_Bridge ; https://bridgeinfo.broer.no/bridge/index.php?ID=227"
+  },
+  {
+   "claim": "Arch rise about 62 m (not spoken; used for the model geometry)",
+   "value": 62,
+   "source": "https://structurae.net/structures/bloukrans-bridge"
+  },
+  {
+   "claim": "Arch built by cantilever construction using temporary cable-stays ('suspended free cantilever' method)",
+   "source": "https://structurae.net/structures/bloukrans-bridge ; https://www.concrete.org/publications/internationalconcreteabstractsportal/m/details/id/9019 (Concrete International 1981, 'Bloukrans Bridge: Africa's Largest Concrete Arch Bridge')"
+  },
+  {
+   "claim": "The two halves of the arch advanced from either side of the gorge until they met",
+   "source": "https://www.redbull.com/za-en/bloukrans-bridge-monkey-bars-engineering"
+  },
+  {
+   "claim": "Arch and piers are reinforced concrete; the deck is carried on piers standing on the arch (deck arch)",
+   "source": "https://structurae.net/structures/bloukrans-bridge"
+  },
+  {
+   "claim": "Deep, steep, forested gorge in the Tsitsikamma area near Nature's Valley, with the river at the bottom (why piers and falsework from the floor were impractical: design reasoning, not a quoted figure)",
+   "source": "https://en.wikipedia.org/wiki/Bloukrans_River_(Garden_Route) ; https://en.wikipedia.org/wiki/Bloukrans_Bridge"
+  },
+  {
+   "claim": "A completed arch carries its load mainly in compression into the abutments (general arch behaviour)",
+   "source": "https://www.designingbuildings.co.uk/wiki/Arch_bridges"
+  },
+  {
+   "claim": "The bridge hosts a well-known bungee jump from the deck (since 1990)",
+   "source": "https://en.wikipedia.org/wiki/Bloukrans_Bridge"
+  }
+ ],
+ "dropped": [
+  "Rock-anchored backstays, temporary masts and travelling formwork details: no Bloukrans-specific source found (stays are shown, anchorage is not claimed in the script)",
+  "'Halves met with only 10 mm adjustment': single unclear secondary source, not used",
+  "Completion year 1984 vs 1983: sources conflict, year not spoken",
+  "Cost (R11m vs R25m): sources conflict, not used"
+ ]
+}

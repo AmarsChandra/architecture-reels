@@ -1,6 +1,6 @@
 # All videos
 
-320 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+321 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -63,6 +63,7 @@
 | [Channel Tunnel](videos/channel-tunnel.mp4) | Folkestone (UK) to Coquelles near Calais (France) | 1994 | 79 s | [source](buildings/channel-tunnel/) |
 | [Chateau de Chambord](videos/chateau-de-chambord.mp4) | Chambord, Loire Valley (Loir-et-Cher), France | 1519 | 80 s | [source](buildings/chateau-de-chambord/) |
 | [Chemosphere (Malin House)](videos/chemosphere.mp4) | Los Angeles, California, USA | 1960 | 80 s | [source](buildings/chemosphere/) |
+| [Chesapeake Bay Bridge-Tunnel (Lucius J. Kellam Jr. Bridge-Tunnel)](videos/chesapeake-bay-bridge-tunnel.mp4) | Mouth of the Chesapeake Bay, Virginia (Virginia Beach to the Eastern Shore) | 1964 | 80 s | [source](buildings/chesapeake-bay-bridge-tunnel/) |
 | [Chrysler Building](videos/chrysler-building.mp4) | New York | 1930 | 79 s | [source](buildings/chrysler-building/) |
 | [Citicorp Center (601 Lexington Avenue)](videos/citicorp-center.mp4) | New York | 1977 | 80 s | [source](buildings/citicorp-center/) |
 | [Cliff Palace](videos/cliff-palace-mesa-verde.mp4) | Mesa Verde National Park, Colorado | about 1190-1270s | 79 s | [source](buildings/cliff-palace-mesa-verde/) |

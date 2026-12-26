@@ -62,7 +62,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const v = cell[id(x, y)]; if (!v) continue;
     if (x < -72 && y < 18) continue;                      // filled by one box below
     const p = [x + 0.5, y + 0.5, (ZS + ZB) / 2], s = [1, 1, ZB - ZS];
-    if (v === 1) rockList.push({ p, s, c: jit(ROCK[Math.floor((y + 60) / 3) % 4], 0.07) });
+    if (v === 1) rockList.push({ p, s, c: jit(ROCK[Math.floor((y + 60) / 3) % 4], 0.13) });
     else builtList.push({ p, s, c: jit(BUILT[(x * 7 + y * 3) & 3], 0.05) });
   }
   const sliceG = new THREE.Group(); scene.add(sliceG);
@@ -116,7 +116,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const L = Math.floor(R() * NL), z = -260 + R() * 520;
     if (z > ZS - 0.5 && z < ZB + 0.5) continue;
     const onFace = R() < 0.6, s = 0.3 + R() * 1.0;
-    const o = onFace ? { p: [fx(L) + 0.1, sy(L) + R() * LH, z], s: [0.5 + R() * 0.6, s * 0.7, s * (1 + R())], c: jit(R() < 0.5 ? 0xc4a87c : 0xeadbbd, 0.08) }
+    const o = onFace ? { p: [fx(L) + 0.1, sy(L) + R() * LH, z], s: [0.5 + R() * 0.6, s * 0.7, s * (1 + R())], c: jit(R() < 0.5 ? 0xa98a5e : 0xf4e9d2, 0.1) }
       : { p: [fx(L) + 1 + R() * (LW - 1.5), sy(L) + 0.1, z], s: [s, s * 0.5, s], c: jit(0xc9ad80, 0.08) };
     if (!onFace && L === 0) o.p[1] = 0.1, o.p[0] = 1 + R() * 10;
     (z < ZS ? rubCap : rubMain).push(o);
@@ -136,6 +136,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (R() < 0.35) shrubs.push({ p: [x + (R() - 0.5) * 3, 0.5, z + (R() - 0.5) * 3], s: [1 + R() * 1.4, 0.8 + R(), 1 + R() * 1.4] });
   }
   instBoxes(scene, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), boulders, true);
+  const pebbles = [];
+  for (let n = 0; n < 5000; n++) { const x = 0.3 + R() * 33.5, z = -90 + R() * 240; if (x > 11.6 && x < 19.4) continue; const s = 0.15 + R() * 0.45; pebbles.push({ p: [x, 0.02, z], s: [s * (1 + R()), 0.08, s], ry: R() * 3, c: R() < 0.5 ? 0x9c8258 : 0xf6eedc }); }
+  for (let n = 0; n < 4500; n++) { const x = -150 + R() * 78, z = -58 + R() * 110; const s = 0.2 + R() * 0.6; pebbles.push({ p: [x, TOPY + 0.03, z], s: [s * (1 + R()), 0.08, s], ry: R() * 3, c: R() < 0.5 ? 0xa68b60 : 0xf6eedc }); }
+  instBoxes(scene, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }), pebbles, false);
   for (let n = 0; n < 160; n++) { const L = Math.floor(R() * NL), z = 72 + R() * 180; shrubs.push({ p: [fx(L) + 2 + R() * 6, sy(L) + 0.5, z], s: [1 + R(), 0.8 + R() * 0.6, 1 + R()] }); }
   const shrubMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.6, 0), kit.mat(0x8fa65a), shrubs.length);
   { const d = new THREE.Object3D(); shrubs.forEach((o, i) => { d.position.set(...o.p); d.scale.set(...o.s); d.rotation.set(0, i, 0); d.updateMatrix(); shrubMesh.setMatrixAt(i, d.matrix); }); shrubMesh.castShadow = true; scene.add(shrubMesh); }
@@ -175,6 +179,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const plateauTown = []; const rT = rng(7);
   for (let x = -330; x < -95; x += 14) for (let z = -300; z < 320; z += 14) {
     if (x > -165 && z > ZS - 5 && z < ZS + 52) continue;           // the square
+    if (x > -114 && z < 40) continue;                               // keep the camera path clear
     if (x > -150 && z > -5 && z < 50) continue;                     // quarry area
     if (rT() < 0.35) continue;
     const w = 7 + rT() * 5, d = 7 + rT() * 5, h = 5 + rT() * 9;
@@ -243,13 +248,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   const caveThermo = thermometer(kit, inside, [fx(3) - 5.2, sy(3) + 0.6, ZB - 0.6], 2.6); caveThermo.userData.set(0.42);
   const waterMat = kit.mat(0x4fa3cf, { roughness: 0.2, emissive: 0x2a7fb0, emissiveIntensity: 0.35 });
-  const cisternWater = houses.map(h => { const m = kit.box(scene, [5, 1, ZB - ZS - 1], 0, [h.cx, h.y - 6, (ZS + ZB) / 2], { material: waterMat }); m.geometry = m.geometry.clone(); m.geometry.translate(0, -0.5, 0); m.position.y = h.y - 6; return m; });
+  const cisternWater = houses.map(h => { const m = kit.box(scene, [5, 1, ZB - ZS - 1], 0, [h.cx, h.y - 6, (ZS + ZB) / 2], { material: waterMat }); m.geometry = m.geometry.clone(); m.geometry.translate(0, 0.5, 0); m.position.y = h.y - 6; return m; });
   const chanMat = kit.mat(0x7cc4e6, { roughness: 0.2, emissive: 0x3b9ad0, emissiveIntensity: 0.4 });
   houses.forEach(h => {
     kit.box(scene, [6.6, 0.12, 0.9], 0, [h.f - 3.6, h.y + LH + 0.02, ZM], { material: chanMat });        // roof channel on the street above
     kit.rod(scene, [h.f + 2.5, h.y + 5.1, ZM], [h.f + 2.5, h.y - 1.5, ZM], 0.18, 0x9b6a45);            // drainpipe
   });
-  const palWater = kit.box(scene, [PX1 - PX0, 1, ZB - ZS - 1], 0, [(PX0 + PX1) / 2, PY0, (ZS + ZB) / 2], { material: waterMat });
+  const palWater = kit.box(scene, [PX1 - PX0, 1, ZB - ZS - 1], 0, [(PX0 + PX1) / 2, PY0, (ZS + ZB) / 2], { material: kit.mat(0x4fa3cf, { roughness: 0.15, emissive: 0x2a7fb0, emissiveIntensity: 0.3, transparent: true, opacity: 0.72, unique: true }) });
+  const ripples = []; for (let n = 0; n < 18; n++) ripples.push(kit.box(scene, [2.5 + R() * 3, 0.06, 0.25], 0xdff4ff, [0, 0, 0], { emissive: 0x9fdcff, emissiveIntensity: 0.6 }));
   palWater.receiveShadow = palWater.castShadow = false;
   cisternWater.forEach(m => (m.receiveShadow = m.castShadow = false));
   const shafts = [-127.5, -113.5].map(x => kit.box(scene, [1.0, 1, 1.2], 0, [x, 0, ZM], { material: new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.4, depthWrite: false }) }));
@@ -258,7 +264,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const stallC = [0xe86a5c, 0x4f8fd6, 0xf2c14e, 0x6cc3a0, 0xe86a5c, 0x9b7fd1];
   for (let n = 0; n < 6; n++) { const sx = -148 + n * 8.5, sz = ZS + 40 + (n % 2) * 6; kit.box(scene, [3.2, 1.0, 2.0], 0x8a6a4a, [sx, TOPY, sz]); for (const dx of [-1.5, 1.5]) kit.box(scene, [0.15, 2.4, 0.15], 0x5a3a28, [sx + dx, TOPY, sz - 0.9]); kit.box(scene, [3.8, 0.25, 2.8], stallC[n], [sx, TOPY + 2.4, sz]); }
   for (let n = 0; n < 5; n++) kit.tree(scene, [-155 + n * 11, TOPY, ZS + 49], 1.3);
-  palWater.geometry = palWater.geometry.clone(); palWater.geometry.translate(0, -0.5, 0); palWater.position.y = PY0;
+  const cob = []; for (let n = 0; n < 3200; n++) { const s2 = 0.3 + R() * 0.5; cob.push({ p: [-161 + R() * 68, TOPY + 0.12, ZS + 0.5 + R() * 49], s: [s2 * (1 + R()), 0.06, s2], ry: R() * 3, c: R() < 0.5 ? 0xc9b48c : 0xfaf3e3 }); }
+  instBoxes(scene, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }), cob, false);
+  palWater.geometry = palWater.geometry.clone(); palWater.geometry.translate(0, 0.5, 0); palWater.position.y = PY0;
   kit.box(scene, [PX1 - PX0 - 4, 0.3, 1.4], 0x8a6a4a, [(PX0 + PX1) / 2, 41, ZB - 1.2]);              // visitor walkway
   const palFolk = []; for (let n = 0; n < 9; n++) palFolk.push(kit.person(scene, [PX0 + 4 + n * 5.2, 41.3, ZB - 1.2], 0.9));
   // dimension rods for the Palombaro (in front of the face)
@@ -421,7 +429,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     builtVox.visible = t >= T0(7); inside.visible = t >= T0(7);
     resid.forEach((p, n) => { p.position.x = houses[n].f - 2.2 + Math.sin(t * 0.8 + n) * 1.2; p.visible = !(t >= T0(18) && t < wRest); });
     cisternWater.forEach((m, L) => { m.scale.y = 0.01 + fillOf(L, t) * 3.8; });
-    palWater.scale.y = lerp(5, 12.5, prog(t, T0(16) + 1.6, D(16) + D(17) - 2, ease.inOut));
+    palWater.scale.y = lerp(3, 8.5, prog(t, T0(16) + 1.6, D(16) + D(17) - 2, ease.inOut));
+    ripples.forEach((m, n) => { m.visible = inS(t, 16, 17); m.position.set(PX0 + 3 + (((n * 9.7) + t * (1.5 + (n % 3))) % 44), PY0 + palWater.scale.y + 0.04, ZS + 1 + (n % 6) * 1.1); });
     shafts.forEach(m => { m.visible = inS(t, 16, 17); m.scale.y = TOPY - PY0 - palWater.scale.y; });
     palFolk.forEach((p, n) => (p.position.x = PX0 + 4 + ((n * 5.2 + t * 1.1) % 42)));
     const dimK = prog(t, w15 - 0.1, 0.6, ease.out), dimK2 = prog(t, w50 - 0.1, 0.8, ease.out);
@@ -496,7 +505,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = prog(t, T0(19) + 1.4, 1.6, ease.out);
       gusBig.position.set(GP.x + lerp(30, 0, k), GP.y + lerp(16, 0, k), GP.z + lerp(-20, 0, k));
       gusBig.rotation.y = -Math.PI / 2 + Math.sin(t * 1.8) * 0.12 * (k > 0.98);
-      gusBig.userData.flap(t, k < 0.98);
+      gusBig.userData.flap(t, k < 0.98 || (t > T0(20) && Math.sin(t * 4.5) > 0.55));
     }
   });
 
@@ -505,37 +514,39 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     hud.forEach(e => e.s.visible && hudPlace(e.s, cam, e.ox, e.oy, e.D));
     if (sunSpr.visible) hudPlace(sunSpr, cam, sunSpr.userData.ox, sunSpr.userData.oy, HUD_D);
   };
-  const dir = withFollow(new Director(camera, { push: 0.1, drift: 0.18 }), hudPost);
+  const dir = withFollow(new Director(camera, { push: 0.1, drift: 0.3 }), hudPost);
   const L3 = houses[3], L4 = houses[4];
   // S0 hook: fast and low down the empty ravine, over boulders and sheep
   dir.follow(0, (t, u) => {
-    const z = lerp(118, 22, u), x = lerp(19, 15, u) + Math.sin(u * 3) * 1.2, y = lerp(2.6, 6, u);
-    return { pos: [x, y, z], look: [x - 9, y + lerp(1, 3, u), z - 22] };
+    const k = 1 - Math.pow(1 - u, 1.5);
+    const pos = [lerp(-34, 12, k), lerp(58, 3.2, k), lerp(132, 46, k)], look = [lerp(18, 2, k), lerp(16, 3.5, k), lerp(72, 16, k)];
+    return { pos, look };
   });
   // S1 along the row of plain houses on the plateau edge
   dir.add({ t0: T0(1), from: { pos: [-64, 53, -40], look: [-80, 50.5, -26] }, to: { pos: [-66, 54.5, 14], look: [-80, 50.5, 26] }, ease: ease.linear, push: 0, drift: 0.12 });
   // S2 track a cart on the haul road from the quarry
   dir.follow(T0(2), (t, u) => {
     const c = carts[0].position;
-    return { pos: [c.x + lerp(4, 9, u), TOPY + lerp(3.2, 5.5, u), c.z + lerp(9, 6, u)], look: [c.x - 2, TOPY + 1.2, c.z - 2] };
+    const a = lerp(0.2, 1.5, u), r = lerp(7, 5.5, u);
+    return { pos: [c.x + Math.sin(a) * r, TOPY + lerp(2.4, 3.6, u), c.z + Math.cos(a) * r], look: [c.x, TOPY + 1.1, c.z] };
   });
   // S3 push in on a baking house with the thermometer
-  dir.add({ t0: T0(3), from: { pos: [-64, 55, 13], look: [-78, 51.5, 4] }, to: { pos: [-71, 52.5, 7.5], look: [-77.5, 51.6, 4.4] }, ease: ease.linear, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(3), orbit: { center: [-79, TOPY + 2.6, 4], radius: 12, radius2: 9, height: 3.6, height2: 2.0, a0: 0.75, a1: 2.3, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 });
   // S4-S5 houses sink, swoop over the edge and down to the diggers on the cave face
   dir.follow(T0(4), (t, u) => {
-    const k = prog(t, T0(4) + 0.45, 2.0, ease.inOut), d = (t - T0(4)) * 0.25;
+    const k = prog(t, T0(4) + 0.1, 1.8, ease.inOut), d = (t - T0(4)) * 0.6;
     const p = [lerp(-62, DF + 11, k), lerp(57, DY + 5 + d * 0.3, k), lerp(26, DIGZ + 9 - d, k)];
     const l = [lerp(-80, DF, k), lerp(49, DY + 2, k), lerp(6, DIGZ, k)];
     return { pos: p, look: l };
   });
   // S6 orbit the new wall as blocks fly into place
-  dir.add({ t0: T0(6), orbit: { center: [DF + 1, DY + 2.2, DIGZ], radius: 12, radius2: 8.5, height: 3.5, height2: 2.2, a0: 0.75, a1: 2.0, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 });
+  dir.add({ t0: T0(6), orbit: { center: [DF + 1, DY + 2.2, DIGZ], radius: 9.5, radius2: 6.5, height: 3.0, height2: 1.8, a0: 0.55, a1: 2.35, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 });
   // S7 cutaway (cap drops): cave 3 in section, summer vs winter sun
-  dir.add({ t0: T0(7), from: { pos: [L3.f - 2, L3.y + 7, ZS - 20], look: [L3.f - 1, L3.y + 2.2, ZS] }, to: { pos: [L3.f - 4, L3.y + 3.6, ZS - 12.5], look: [L3.f - 1.6, L3.y + 2, ZS] }, ease: ease.linear, push: 0, drift: 0.22 });
+  dir.add({ t0: T0(7), from: { pos: [L3.f + 5, L3.y + 6.5, ZS - 14], look: [L3.f - 0.5, L3.y + 2.2, ZS] }, to: { pos: [L3.f - 8, L3.y + 3, ZS - 10.5], look: [L3.f - 2, L3.y + 2, ZS] }, ease: ease.linear, push: 0, drift: 0 });
   // S8-S9 from the top edge, dive down the bare slope to the stream far below
   dir.follow(T0(8), (t, u) => {
     const k = ease.inOut(u);
-    return { pos: [lerp(-62, -4, k), lerp(55, 13, k), lerp(-14, -30, k)], look: [lerp(-34, 15, k), lerp(38, 0.5, k), lerp(-8, -14, k)] };
+    return { pos: [lerp(-64, -2, k), lerp(50, 8, k), lerp(-12, -32, k)], look: [lerp(-40, 15, k), lerp(37, 0.5, k), lerp(-4, -16, k)] };
   });
   // S10-S11 rain on the section: channel, drainpipe, conduit, bell cistern
   dir.add({ t0: T0(10), from: { pos: [L3.f + 4, L3.y + 6, ZS - 19], look: [L3.f - 0.5, L3.y + 1, ZS] }, to: { pos: [L3.f - 6, L3.y + 2, ZS - 14], look: [L3.f - 1.5, L3.y, ZS] }, ease: ease.linear, push: 0, drift: 0.18 });
@@ -547,21 +558,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [lerp(14, -10, k), lerp(9, 32, k), lerp(-44, 34, k)], look: [lerp(-12, -40, k), lerp(8, 30, k), lerp(-22, 56, k)] };
   });
   // S15 Gus gag on the section, house 4
-  dir.add({ t0: T0(15), from: { pos: [L4.f + 3, L4.y + 9, ZS - 18], look: [L4.f - 1.5, L4.y + 3, ZS] }, to: { pos: [L4.f - 3, L4.y + 1.5, ZS - 15], look: [L4.f - 1.5, L4.y + 0.5, ZS] }, ease: ease.linear, push: 0, drift: 0.18 });
+  dir.add({ t0: T0(15), from: { pos: [L4.f + 6, L4.y + 8.5, ZS - 15], look: [L4.f - 1, L4.y + 3, ZS] }, to: { pos: [L4.f - 7, L4.y + 1, ZS - 12], look: [L4.f - 2, L4.y + 0.5, ZS] }, ease: ease.linear, push: 0, drift: 0 });
   // S16 down onto the square, cap drops, into the Palombaro section
   dir.follow(T0(16), (t, u) => {
     const k = prog(t, T0(16) + 1.2, 2.4, ease.inOut), d = (t - T0(16));
-    return { pos: [lerp(-104, -132, k) + d * 0.6, lerp(55, 40, k), lerp(-14 + d * 2, -92, k)], look: [lerp(-130, -128, k), lerp(49, 38, k), lerp(-40, ZS, k)] };
+    return { pos: [lerp(-98, -132, k) - d * 1.5, lerp(55, 40, k), lerp(-4 - d * 2, -92, k)], look: [lerp(-130, -128, k), lerp(49, 38, k), lerp(-44, ZS, k)] };
   });
   // S17 glide along the giant cistern
-  dir.add({ t0: T0(17), from: { pos: [-104, 41, ZS - 26], look: [-120, 38, ZS] }, to: { pos: [-146, 37, ZS - 22], look: [-132, 37.5, ZS] }, ease: ease.linear, push: 0, drift: 0 });
+  dir.add({ t0: T0(17), from: { pos: [-100, 41, ZS - 20], look: [-116, 38, ZS] }, to: { pos: [-152, 36.5, ZS - 18], look: [-136, 37.5, ZS] }, ease: ease.linear, push: 0, drift: 0 });
   // S18 the town empty, then restored and lit
-  dir.add({ t0: T0(18), from: { pos: [12, 14, -36], look: [-20, 21, -8] }, to: { pos: [2, 24, 24], look: [-30, 22, 44] }, ease: ease.linear, push: 0, drift: 0.12 });
+  dir.add({ t0: T0(18), from: { pos: [12, 14, -36], look: [-20, 21, -8] }, to: { pos: [2, 24, 24], look: [-30, 29, 44] }, ease: ease.linear, push: 0, drift: 0.12 });
   // S19 golden-hour hero of the layered town
-  dir.add({ t0: T0(19), from: { pos: [52, 34, 110], look: [-30, 26, 10] }, to: { pos: [34, 44, 64], look: [-32, 30, 8] }, ease: ease.linear, push: 0, drift: 0.12 });
+  dir.add({ t0: T0(19), from: { pos: [26, 27, 84], look: [-30, 28, 16] }, to: { pos: [12, 42, 34], look: [-34, 30, 10] }, ease: ease.linear, push: 0, drift: 0.12 });
   // S20 Gus on the parapet: camera moves in toward him, Gus held low in frame
   dir.follow(T0(20), (t, u) => {
-    const d = lerp(12.5, 8.2, ease.inOut(u)), a = lerp(0.5, 0.25, u);
+    const d = lerp(11.5, 8.0, ease.inOut(u)), a = lerp(0.95, -0.05, u);
     const v = new THREE.Vector3(Math.cos(a), 0.16, Math.sin(a)).normalize();
     const c = GP.clone().add(new THREE.Vector3(0, 1.1, 0));
     const pos = c.clone().addScaledVector(v, d);
