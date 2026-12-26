@@ -1,0 +1,88 @@
+{
+ "slug": "kariba-dam",
+ "title": "How the Kariba Dam was designed",
+ "sentences": [
+  {
+   "text": "Your job: hold back one of the biggest reservoirs on Earth, with a thin wall in a narrow gorge.",
+   "visual": "fast low flight up the rocky gorge toward a glowing ghost arch, lake shimmering beyond"
+  },
+  {
+   "text": "So you start simple: a concrete arch, one hundred and twenty eight metres tall.",
+   "visual": "arch rises block by block across the gorge, 128 m height bar"
+  },
+  {
+   "text": "Behind it, the Zambezi piles up about one hundred and eighty cubic kilometres of water.",
+   "visual": "lake rises behind the arch, boats, 180 km3 label",
+   "say": "Behind it, the Zam-bee-zee piles up about one hundred and eighty cubic kilometres of water."
+  },
+  {
+   "text": "Small problem: in a flood, all that extra water has to go somewhere.",
+   "visual": "flood: lake level climbs toward the crest, warning label"
+  },
+  {
+   "text": "So you add six giant floodgates near the top, and let it pour out.",
+   "visual": "six gates lift, six white jets arc out into the gorge"
+  },
+  {
+   "text": "Trouble is, the water falls about ninety metres and slams into the riverbed.",
+   "visual": "section view cut through the gorge: jet falls, hits rock, spray, 90 m bar"
+  },
+  {
+   "text": "Flood after flood, it chews through hard rock and digs a hole eighty metres deep.",
+   "visual": "section view: pool hole deepens, rock chunks fly, 80 m label"
+  },
+  {
+   "text": "But here's the scary bit: the hole keeps creeping back toward the foundation.",
+   "visual": "section view: pool wall crawls toward the dam toe, red arrow and warning"
+  },
+  {
+   "text": "You can't just keep the gates shut, or the lake pours right over the top.",
+   "visual": "gates slam shut, lake rises and spills over the crest, red X"
+  },
+  {
+   "text": "And loose rock in the hole is useless: the next flood flings it out.",
+   "visual": "trucks dump boulders into the hole, jet blasts them back out"
+  },
+  {
+   "text": "Here's the twist: don't fill the hole, make it bigger, in the right direction.",
+   "visual": "section view: ghost outline of the new pool stretched downstream"
+  },
+  {
+   "text": "First, a cofferdam walls off the river, and you pump the pool almost dry.",
+   "visual": "cofferdam rises downstream, pumps run, pool water drains"
+  },
+  {
+   "text": "Then you blast out three hundred thousand cubic metres of rock, mostly downstream.",
+   "visual": "blasts and dust in the dry pit, trucks on stepped benches, counter"
+  },
+  {
+   "text": "Easy fix for the cracked rock in the floor: cover it with a concrete slab.",
+   "visual": "close on fault crack in pool floor, concrete slab spreads over it"
+  },
+  {
+   "text": "The bigger pool spreads the energy out, so the scour stays away from the dam.",
+   "visual": "pool refills, jet lands, arrows fan out downstream, away from dam"
+  },
+  {
+   "text": "Now the fun part: swelling concrete could jam the gates, so you cut it out and pour fresh.",
+   "visual": "close on a gate: cracks glow, water jets cut old concrete, fresh concrete fills"
+  },
+  {
+   "text": "Gus the pigeon hitches a ride on the new gantry crane, and won't get off.",
+   "visual": "Gus lands on the gantry crane rolling along the crest, bubble"
+  },
+  {
+   "text": "For the grand finale, that crane can drop an emergency gate over any opening.",
+   "visual": "crane stops over a sluice and lowers the emergency gate into place"
+  },
+  {
+   "text": "And that, my friend, is how you design the Kariba Dam in the Kariba Gorge.",
+   "visual": "golden hour hero shot over arch, lake and gorge, title label",
+   "say": "And that, my friend, is how you design the Kah-ree-bah Dam in the Kah-ree-bah Gorge."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus large on the crane, camera glides in, Next? bubble"
+  }
+ ]
+}

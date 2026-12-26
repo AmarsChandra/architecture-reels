@@ -13,7 +13,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const inS = (t, a, b = a) => t >= T0(a) && t < (b + 1 < S.length ? T0(b + 1) : 1e9);
 
   // ---------------- ground, roads ----------------
-  kit.plane(scene, [4000, 4000], P.grass, [0, -0.4, 0]);
+  kit.plane(scene, [4000, 4000], P.grass, [0, -3.3, 0]);
   const Q = 620, qMat = kit.mat(0xa6d184);
   for (const sx of [1, -1]) for (const sz of [1, -1]) {
     const w = Q - ROAD_B, d = Q - ROAD_A;
@@ -56,7 +56,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const winMat = kit.mat(0x7f9db8, { unique: true, roughness: 0.35, emissive: 0xffd58a, emissiveIntensity: 0 });
   instBoxes(scene, winMat, winList, false);
   // low offices near the junction
-  for (const [x, z, w, d, h] of [[-75, -60, 30, 22, 14], [80, 58, 26, 20, 11], [-62, 78, 22, 30, 9], [96, -70, 34, 18, 16]]) {
+  for (const [x, z, w, d, h] of [[-75, -60, 30, 22, 14], [70, -112, 26, 20, 11], [-62, 78, 22, 30, 9], [96, -70, 34, 18, 16]]) {
     kit.box(scene, [w, h, d], 0xe3ddd2, [x, 0.2, z]);
     for (let y = 2.5; y < h - 1; y += 3) kit.box(scene, [w + 0.2, 1.2, d + 0.2], 0x7f9db8, [x, 0.2 + y, z], { roughness: 0.35 });
   }
@@ -64,9 +64,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 220; n++) {
     const x = (r() - 0.5) * 300, z = (r() - 0.5) * 300;
     if (Math.abs(x) < ROAD_B + 4 || Math.abs(z) < ROAD_A + 4 || offRamp(x, z) || Math.hypot(x, z) < 40) continue;
+    if (z > 13 && z < 34 && x > -100 && x < 30) continue;                       // keep the hook camera's lane clear
+    if (z > -40 && z < -10 && x > 45 && x < 90) continue;                        // columns shot
     kit.tree(scene, [x, 0.2, z], 1.1 + r() * 0.9);
   }
-  for (let x = -300; x <= 300; x += 30) if (Math.abs(x) > 45) for (const sz of [1, -1]) {
+  for (let x = -300; x <= 300; x += 30) if (Math.abs(x) > 100 || x < -45) for (const sz of [1, -1]) {
     kit.box(scene, [0.25, 9, 0.25], 0x8e959c, [x, 0.2, sz * (ROAD_A + 2)]);
     kit.box(scene, [2.4, 0.25, 0.4], 0x8e959c, [x, 9, sz * (ROAD_A + 1)]);
   }
@@ -100,7 +102,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     { ax: 'z', o: -4.2, dir: 1 }, { ax: 'z', o: -7.8, dir: 1 }, { ax: 'z', o: 4.2, dir: -1 }, { ax: 'z', o: 7.8, dir: -1 },
   ];
   const LOOP = 448, VC = 14, cars = [];
+  const LOOPX = 600, VX = 15, rc = rng(31);
   lanes.forEach((L, li) => {
+    if (L.ax === 'x') {          // motorway: continuous flow
+      for (let k = 0; k < 28; k++) cars.push({ g: mkCar(li * 7 + k * 3, L.o < -7 && k % 5 === 2), L, s: k * LOOPX / 28 + rc() * 8 + li * 7, li });
+      return;
+    }
+    for (let k = 0; k < 9; k++) cars.push({ g: mkCar(li * 5 + k * 2), L, s: (k % 3 - 1) * 9 + Math.floor(k / 3) * 112 + (li % 2) * 3, li, k });
+    return;
     for (let j = 0; j < 4; j++) {
       const n = 2 + ((li + j) % 2);
       for (let k = 0; k < n; k++) {
@@ -115,12 +124,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   };
   // queue cars (traffic-light jam and column block): approach and stop behind a stop line
   const queues = [];
-  lanes.slice(0, 4).forEach((L, li) => { for (let k = 0; k < 22; k++) queues.push({ g: mkCar(100 + li * 22 + k, k % 7 === 3 && Math.abs(L.o) > 7), L, k, li }); });
+  lanes.slice(0, 4).forEach((L, li) => { for (let k = 0; k < 16; k++) queues.push({ g: mkCar(100 + li * 22 + k, k % 7 === 3 && Math.abs(L.o) > 7), L, k, li }); });
 
   // ---------------- cyclists on the ground (hook + traffic lights) ----------------
   const shirts = [0xff6b3d, 0x4f8fd6, 0xf2c14e, 0x6cc3a0, 0xe86a5c, 0x9b7fd1, 0xffffff, 0xff9fb0];
   const groundBikes = [];
   for (let n = 0; n < 14; n++) groundBikes.push({ b: cyclist(kit, scene, shirts[n % 8]), n });
+  const hookBikes = [0, 1].map(n => cyclist(kit, scene, [0xff6b3d, 0x4f8fd6][n]));
 
   // ---------------- traffic lights ----------------
   const lights = [trafficLight(kit, scene, [-17.5, ROAD_A + 2.2], 0), trafficLight(kit, scene, [17.5, -ROAD_A - 2.2], Math.PI),
@@ -137,6 +147,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (const x of [-4.2, 4.2]) kit.car(TB, [x, TH + 0.3, TZ + 6 + (x > 0 ? 6 : 0)], P.cars[x > 0 ? 1 : 2], x > 0 ? Math.PI / 2 : -Math.PI / 2);
   kit.tree(TB, [-24, TH + 0.1, TZ + 8], 1.6); kit.tree(TB, [25, TH + 0.1, TZ + 12], 1.4);
   for (let n = 0; n < 18; n++) kit.box(TB, [0.8 + (n % 3) * 0.4, 0.6, 0.2], 0x6f5238, [-30 + n * 3.5, 1.5 + ((n * 37) % 70) / 10, TZ - 0.12]);   // pebbles on the cut face
+  for (const [y, c] of [[3.2, 0x8a6544], [7.4, 0x8f6a47], [9.6, 0x86603f]]) kit.box(TB, [64.1, 0.5, 0.2], c, [0, y, TZ - 0.05]);
+  for (const [x, y, rr, c] of [[-20, 9.2, 0.9, 0x8e959c], [14, 8.6, 0.6, 0x3a7fc4], [26, 9.8, 0.5, 0xe86a5c]]) { const pm = new THREE.Mesh(new THREE.CylinderGeometry(rr, rr, 20.4, 12), kit.mat(c)); pm.rotation.x = Math.PI / 2; pm.position.set(x, y, TZ + 10); TB.add(pm); }
+  for (let n = 0; n < 9; n++) kit.box(TB, [0.18, 1.2 + (n % 3) * 0.5, 0.18], 0x5b3f28, [-26 + n * 6.5, TH - 1.6 - (n % 3) * 0.4, TZ - 0.15]);
   const tunMat = kit.mat(0x2b2a2e, { unique: true });
   const tunnel = kit.box(TB, [1, 3.6, 0.3], 0, [0, 4.2, TZ - 0.2], { material: tunMat });
   const drill = new THREE.Group(); TB.add(drill);
@@ -145,7 +158,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const waterMat = kit.mat(0x3f8fd0, { unique: true, transparent: true, opacity: 0.72, roughness: 0.2, emissive: 0x1a4f80, emissiveIntensity: 0.3 });
   const water = kit.box(TB, [64.4, 1, 0.6], 0, [0, 0, TZ - 0.4], { material: waterMat });
   const tunBike = cyclist(kit, TB, 0xff6b3d);
-  const lblWater = kit.label(scene, 'WATER TABLE', [0, 0, 0], 2.6, { color: '#bfe6ff' }); lblWater.visible = false;
+  const lblWater = kit.label(scene, 'HIGH WATER TABLE', [0, 0, 0], 3, { color: '#bfe6ff' }); lblWater.visible = false;
 
   // ---------------- the ring (pivot at mast top for the wobble beat) ----------------
   const pivot = new THREE.Group(); pivot.position.set(0, 66, 0); scene.add(pivot);
@@ -180,7 +193,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cabPt = (k, f) => ringPt(R_CW + 0.6, cabA[k], DH + 0.35).lerp(ringPt(1.0, cabA[k], 66 - (k % 2) * 1.6), f);
   // ring cyclists
   const ringBikes = [];
-  for (let n = 0; n < 18; n++) ringBikes.push({ b: cyclist(kit, ringG, shirts[(n + 3) % 8]), a0: n / 18 * Math.PI * 2 + (n % 3) * 0.05, cw: n % 2 === 1, n });
+  for (let n = 0; n < 24; n++) ringBikes.push({ b: cyclist(kit, ringG, shirts[(n + 3) % 8]), a0: n / 24 * Math.PI * 2 + (n % 3) * 0.05, cw: n % 2 === 1, n });
   // inward arrows (S11) and compression label
   const arrows = [];
   for (let k = 0; k < 12; k++) { const a = cabA[k * 2], g = new THREE.Group(); ringG.add(g); const ar = arrow(kit, g, 9, 0xff4a2e, 0.7); ar.position.x = -9; g.position.copy(ringPt(R_CW + 9.5, a, DH + 1.6)); g.rotation.y = a + Math.PI; g.visible = false; arrows.push({ g, a }); }
@@ -231,7 +244,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   const rampBikes = [];
   for (let n = 0; n < 12; n++) rampBikes.push({ b: cyclist(kit, scene, shirts[(n + 5) % 8]), k: n % 4, ph: Math.floor(n / 4) / 3 });
-  const lbl15 = kit.label(scene, '− 1.5 m', [0, 0, 0], 3.6); lbl15.visible = false;
+  const lbl15 = kit.label(scene, '− 1.5 m', [0, 0, 0], 6); lbl15.visible = false;
 
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 1.2); gus.visible = false;
@@ -242,9 +255,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 0.8); nextB.visible = false;
 
   // ---------------- titles ----------------
-  const title = kit.label(scene, 'HOVENRING', [0, 92, 0], 15); title.visible = false;
-  const sub = kit.label(scene, 'Eindhoven · Netherlands', [0, 81, 0], 6); sub.visible = false;
-  const lblSteel = kit.label(scene, '≈ 1,000 t OF STEEL', [0, 84, 0], 7); lblSteel.visible = false;
+  const title = kit.label(scene, 'HOVENRING', [0, 88, 0], 15); title.visible = false;
+  const sub = kit.label(scene, 'Eindhoven · Netherlands', [0, 77, 0], 8); sub.visible = false;
+  const lblSteel = kit.label(scene, '≈ 1,000 t OF STEEL', [0, 46, 0], 7); lblSteel.visible = false;
   const lblJamQ = kit.label(scene, 'QUEUE', [0, 0, 0], 5, { color: '#ff4a2e', stroke: '#ffffff' }); lblJamQ.visible = false;
 
   // overlays draw on top
@@ -277,17 +290,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     sun.target.position.set(0, 0, 0);
 
     // --- road level (lowered in S14)
-    const roadY = -1.5 * prog(t, tStart(14, 0.3), 1.6);
+    const roadY = -1.5 * prog(t, T0(14) + 0.3, 1.6);
     roads.position.y = roadY;
 
     // --- cars (free flow), with overrides
     const queueX = inS(t, 1, 2), queueCol = inS(t, 7) || (inS(t, 8) && t < T0(8) + 0.5);
     cars.forEach(c => {
       const L = c.L;
-      let u = (((t * VC + (L.ax === 'x' ? 196 : 140) + c.s) % LOOP) + LOOP) % LOOP - LOOP / 2;
-      let show = true;
+      let u, show = true;
+      if (L.ax === 'x') u = (((t * VX + c.s) % LOOPX) + LOOPX) % LOOPX - LOOPX / 2;
+      else if (inS(t, 1, 2)) u = (((t * VC + 140 + c.s) % LOOP) + LOOP) % LOOP - LOOP / 2;     // cross road gets green
+      else u = -(19.5 + c.k * 6.6 + (c.k > 4 ? 30 : 0));                                       // otherwise waiting at the red
       if (L.ax === 'x' && (queueX || queueCol)) show = false;
-      if (L.ax === 'z' && inS(t, 3, 4) && L.dir * u > 30) show = false;            // keep the tunnel block clear
+      if (L.ax === 'z' && inS(t, 3, 4) && L.dir * u > 40 && L.dir * u < 82) show = false;            // keep the tunnel block clear
       if (L.ax === 'z' && queueCol) show = false;
       c.g.visible = show; if (show) placeCar(c.g, L, u, roadY);
     });
@@ -300,7 +315,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const sx = stop + 2.5 + n * 6.4;
       const back = t < ta ? (ta - t) * VC : 0;
       const u = -(sx + back);
-      q.g.visible = n < (queueX ? 22 : 12) && u > -260;
+      q.g.visible = n < (queueX ? 16 : 12) && u > -260;
       placeCar(q.g, q.L, u, roadY);
     });
 
@@ -311,18 +326,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const side = n % 2 ? 1 : -1, lane = n % 4 < 2 ? 0 : 1;
       if (n < 8) {
         // crossing the motorway along z at the bike crossings, staggered
-        const x = side * (12.4 + lane * 1.6), per = 6.5, ph = ((t + n * 1.37) % per) / per;
-        const z = lerp(-ROAD_A - 12, ROAD_A + 12, ph) * (n % 3 ? 1 : -1);
-        b.position.set(x, 0.2 + (Math.abs(z) > ROAD_A + 1.2 ? 0.05 : -0.1), z); b.rotation.set(0, n % 3 ? -Math.PI / 2 : Math.PI / 2, 0);
+        // crossing the cross road at its zebras (z = +-16), weaving in front of the waiting cars
+        const z = side * (15.4 + lane * 1.3), per = 5.5, ph = ((t * 1.0 + n * 1.37) % per) / per;
+        const x = lerp(-ROAD_B - 14, ROAD_B + 14, ph) * (n % 3 ? 1 : -1) + Math.sin(t * 2 + n) * 0.6;
+        b.position.set(x, Math.abs(x) < ROAD_B ? 0.06 : 0.25, z); b.rotation.set(0, n % 3 ? 0 : Math.PI, 0);
       } else {
         // riding along the verges / crossing road B
-        const z = side * (ROAD_A + 3 + lane * 1.4), per = 9, ph = ((t * 0.9 + n * 2.1) % per) / per;
+        const z = side * (ROAD_A + 4.6 + lane * 1.4), per = 9, ph = ((t * 0.9 + n * 2.1) % per) / per;
         const x = lerp(-70, 50, ph) * (n % 3 ? 1 : -1);
         b.position.set(x, Math.abs(x) < ROAD_B ? 0.08 : 0.25, z); b.rotation.set(0, n % 3 ? 0 : Math.PI, 0);
       }
       b.userData.spin(t, 6);
     });
 
+    hookBikes.forEach((b, n) => { b.visible = t < T0(1); b.position.set(-52 + n * 7 + t * 8, 0.3, 14.4 + n * 0.7); b.rotation.set(0, 0, 0); b.userData.spin(t, 8); });
     // --- traffic lights (S1-S2): x-road red while bikes cross
     lights.forEach((l, i) => { l.g.visible = inS(t, 1, 2); if (!l.g.visible) return; const k = prog(t, T0(1) + i * 0.12, 0.4, ease.back); l.g.scale.set(1, Math.max(0.01, k), 1); l.set(i < 2 ? (t < T0(1) + 1.2 ? 'y' : 'r') : 'g'); });
     showPop(lblJamQ, t, T0(2) + 1.0, T0(3)); lblJamQ.position.set(-75, 9 + roadY, 7);
@@ -335,14 +352,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     tunnel.scale.x = Math.max(0.01, 64 * dig); tunnel.position.x = -32 + 32 * dig;
     drill.position.set(-32 + 64 * dig + 1.2, 6.0, TZ - 0.6); drillHead.rotation.x = t * 12; drill.visible = dig < 0.99;
     const wl = lerp(0.8, 9.5, prog(t, T0(4) + 0.5, D(4) * 0.75, ease.inOut));
-    water.scale.y = wl; water.position.y = 0.05;
+    water.scale.y = wl + Math.sin(t * 5) * 0.12; water.position.y = 0.05;
     water.visible = t >= T0(4) - 0.3;
     tunMat.color.setHex(0x2b2a2e).lerp(new THREE.Color(0x2f6fa8), prog(t, T0(4) + 1.4, 0.8));
     const bikeX = lerp(-36, -32 + 64 * dig - 5, prog(t, T0(3) + 1.0, 1.2));
     tunBike.position.set(Math.max(-31, bikeX), 2.45 + Math.max(0, Math.min(wl, 7.5) - 2.6) * 0.55 + (t > T0(4) + 1 ? Math.sin(t * 4) * 0.15 : 0), TZ - 0.9);
     tunBike.rotation.set(t > T0(4) + 1.2 ? Math.sin(t * 2.5) * 0.25 : 0, 0, 0); tunBike.userData.spin(t, t > T0(4) + 1 ? 1 : 5);
     tunBike.visible = t >= T0(3) + 1.0;
-    showPop(lblWater, t, T0(4) + 0.7, T0(5)); lblWater.position.set(-18, TB.position.y + wl + 2.0, TZ - 1);
+    showPop(lblWater, t, T0(4) + 0.7, T0(5)); lblWater.position.set(-14, TB.position.y + TH + 4.5, TZ - 1);
 
     // --- ring: segments sweep in (S6), cut away (S13)
     segs.forEach((sg, i) => {
@@ -362,15 +379,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const wob = inS(t, 10, 11) ? prog(t, T0(10) + 0.2, 1.2) * (1 - prog(t, T0(11) + 0.6, 1.6, ease.out)) : 0;
     pivot.rotation.x = Math.sin((t - T0(10)) * 3.1) * 0.075 * wob;
     pivot.rotation.z = Math.cos((t - T0(10)) * 2.3) * 0.05 * wob;
-    showPop(wobWarn, t, T0(10) + 0.8, T0(11)); wobWarn.position.set(R_OUT * 0.7, DH + 24, R_OUT * 0.7);
+    showPop(wobWarn, t, T0(10) + 0.8, T0(11)); { const wa = lerp(0.4, 1.5, ease.cruise(clamp((t - T0(10)) / (T0(12) - T0(10))))); wobWarn.position.set(-Math.sin(wa) * R_OUT * 0.75, DH + 12, -Math.cos(wa) * R_OUT * 0.75); }
     arrows.forEach((ar, k) => { const ta = T0(11) + 0.4 + (k % 6) * 0.25; ar.g.visible = inS(t, 11) && t >= ta; if (ar.g.visible) { const s = prog(t, ta, 0.35, ease.back); ar.g.scale.setScalar(Math.max(0.01, s)); ar.g.children[0].position.x = -9 + Math.sin((t - ta) * 6) * 0.6; } });
     showPop(lblComp, t, T0(12) + 1.0, T0(13));
-    { const a = 0.35 + (t - T0(12)) * 0.1; lblComp.position.copy(ringPt(R_IN, 1.05, DH + 7.5)); }
+    { const a = 0.35 + (t - T0(12)) * 0.1; lblComp.position.copy(ringPt(R_IN, 1.4, DH + 4.5)); }
 
     // cables grow (S9)
     cables.forEach((c, k) => { const ta = T0(9) + 0.2 + k * (D(9) - 1.0) / NCAB; kit.growRod(c, t >= T0(9) ? prog(t, ta, 0.4, ease.out) : 0); });
     const nCab = t < T0(9) ? 0 : Math.min(NCAB, Math.floor((t - T0(9) - 0.2) / ((D(9) - 1.0) / NCAB)) + 1);
-    lbl24s.forEach((l, k) => { l.visible = inS(t, 9) && k === nCab && t >= T0(9) + 0.3; l.position.set(0, 76, 0); });
+    lbl24s.forEach((l, k) => { l.visible = inS(t, 9) && k === nCab && t >= T0(9) + 0.3; l.position.copy(ringPt(R_OUT + 6, -0.86, DH + 5)); });
     if (nCab === NCAB && inS(t, 9)) pop(lbl24s[NCAB], t, T0(9) + 0.2 + (NCAB - 1) * (D(9) - 1.0) / NCAB + 0.4);
 
     // ring cyclists: hidden until S5, rise in S5, ride the ring after; bunch up in S15
@@ -386,16 +403,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (inS(t, 15)) {
         // bunch up near Gus: everybody within ~0.9 rad ahead of the cable stops in a queue
         const k = prog(t, T0(15) + 0.8, 1.6, ease.out);
-        const target = gusA - dirS * (0.06 + (n % 9) * 0.035);
+        const target = gusA - dirS * (0.06 + (n % 12) * 0.03);
         const a15 = rb.a0 + dirS * w * (T0(15) - T0(5));
         const freeA = a15 + dirS * w * (t - T0(15));
-        if (n < 12) { a = lerp(freeA, target + Math.round((freeA - target) / (2 * Math.PI)) * 2 * Math.PI, k); stop = k > 0.95; rr = R_PATH + ((n % 3) - 1) * 1.0; }
+        if (n < 16) { a = lerp(freeA, target + Math.round((freeA - target) / (2 * Math.PI)) * 2 * Math.PI, k); stop = k > 0.95; rr = R_PATH + ((n % 3) - 1) * 1.0; }
         else a = freeA;
       }
       const y = DH + lerp(-DH + 0.2, 0, t < T0(6) + 0.6 ? rise : 1);
       b.position.copy(ringPt(rr, a, y)); b.rotation.set(0, a + (rb.cw ? -Math.PI / 2 : Math.PI / 2), 0);
+      if (inS(t, 13)) { const ia = ((((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI)) * NSEG; if (ia > CUT0 - CUTN - 0.6 && ia < CUT0 + 0.6) b.visible = false; }
       b.userData.spin(t, stop ? 0 : 5.2);
-      const ph = inS(t, 15) && n < 12 && t > T0(15) + 1.8;
+      const ph = inS(t, 15) && n < 16 && t > T0(15) + 1.8;
       b.userData.phone.visible = ph;
       b.userData.flash.visible = ph && ((t * 7 + n * 1.7) % 3.1) < 0.35;
     });
@@ -415,17 +433,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // ramps unroll (S14), ramp cyclists climb after
     ramps.forEach((rp, k) => {
-      rp.g.visible = t >= tStart(14, 0.35);
-      rp.parts.forEach((p, i) => { const ta = tStart(14, 0.35) + k * 0.12 + i * 0.07; p.visible = t >= ta; if (p.visible) p.scale.setScalar(Math.max(0.01, prog(t, ta, 0.25, ease.back))); });
+      rp.g.visible = t >= T0(14) + 0.2;
+      rp.parts.forEach((p, i) => { const ta = T0(14) + 0.2 + k * 0.12 + i * 0.07; p.visible = t >= ta; if (p.visible) p.scale.setScalar(Math.max(0.01, prog(t, ta, 0.25, ease.back))); });
     });
     rampBikes.forEach(rb => {
-      const tb = tStart(14, 0.6);
+      const tb = T0(14) + 1.4;
       rb.b.visible = t >= tb && !inS(t, 15); if (!rb.b.visible) return;
       const u = ((t - tb) * 0.08 + rb.ph) % 1, rr = R_OUT + RL - u * RL, a = rampA[rb.k];
       const pos = ringPt(rr, a, rampY(rr) + 0.05); pos.add(ringPt(1.0, a - Math.PI / 2, 0));
       rb.b.position.copy(pos); rb.b.rotation.set(0, a + Math.PI, Math.atan((DH - 0.2) / RL)); rb.b.userData.spin(t, 4);
     });
-    showPop(lbl15, t, tStart(14, 0.45), T0(15)); lbl15.position.set(60, 4 + roadY, -1);
+    showPop(lbl15, t, tStart(14, 0.45), T0(15)); lbl15.position.set(52, 4.5 + roadY, 9);
 
     // Gus: lands on a cable (S15); perched on the railing in the final shot (S19)
     let gOn = false;
@@ -439,7 +457,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(19)) { gOn = true; gus.position.copy(FG.pos); gus.rotation.set(0, FG.rotY + Math.sin(t * 2.2) * 0.12, 0); gus.userData.flap(t, false); }
     gus.visible = gOn;
     showPop(paparazzi, t, T0(15) + 3.0, T0(16)); paparazzi.position.copy(gusSpot).add(V3(0.6, 2.0, 0));
-    showPop(lblJam, t, T0(15) + 2.2, T0(16)); lblJam.position.copy(ringPt(R_PATH + 3, gusA - 0.32, DH + 6.5));
+    lblJam.visible = false; lblJam.position.copy(ringPt(R_PATH + 2, gusA + 0.14, DH + 7.5));
 
     // night facts / titles
     showPop(lblSteel, t, T0(17) + 0.3, T0(18));
@@ -459,7 +477,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const aF = -2.2;                                                     // railing spot
   const FGpos = ringPt(R_OUT - 0.1, aF, DH + 1.3);
   const inward = ringPt(-1, aF, 0).normalize();
-  const F = inward.clone().applyAxisAngle(V3(0, 1, 0), 0.55); F.y = -0.12; F.normalize();
+  const F = inward.clone().applyAxisAngle(V3(0, 1, 0), 0.55); F.y = -0.3; F.normalize();
   const right = new THREE.Vector3().crossVectors(F, V3(0, 1, 0)).normalize(), upc = new THREE.Vector3().crossVectors(right, F).normalize();
   const tanH = Math.tan(THREE.MathUtils.degToRad(25));
   const Dg = F.clone().addScaledVector(right, -0.12 * tanH).addScaledVector(upc, -0.44 * tanH).normalize();
@@ -473,23 +491,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pc = (r0, a, y) => ringPt(r0, a, y).toArray();
   const gS = gusSpot;
   const cutF = ringPt(R_IN, aCut, DH - 1), tangent = ringPt(1, aCut - Math.PI / 2, 0);   // face normal points toward lower angles (into the gap)
-  dir.add({ t0: 0, from: { pos: [-74, 2.4, 21], look: [-44, 1.4, 6] }, to: { pos: [6, 3.2, 24], look: [34, 1.2, 2] }, ease: ease.linear, push: 0, drift: 0.25 })
+  dir.add({ t0: 0, from: { pos: [-60, 3.2, 13.6], look: [-32, 0.6, 1] }, to: { pos: [-26, 3.6, 13.8], look: [-4, 0.6, -1] }, ease: ease.linear, push: 0, drift: 0.25 })
     .add({ t0: T0(1), from: { pos: [-46, 15, 44], look: [-12, 2, 4] }, to: { pos: [-30, 9, 30], look: [-10, 2.5, 2] } })
     .add({ t0: T0(2), from: { pos: [-28, 7, -24], look: [-48, 1, 5] }, to: { pos: [-118, 24, -34], look: [-82, 1, 6] }, push: 0.05 })
-    .add({ t0: T0(3), from: { pos: [-34, 11, 20], look: [-4, 7, TZ] }, to: { pos: [22, 9, 28], look: [6, 6, TZ] }, push: 0.12, drift: 0.1 })
-    .add({ t0: T0(5), from: { pos: [52, 2.5, 46], look: [20, 6, 18] }, to: { pos: [44, 3.5, 36], look: [8, 9, 6] }, push: 0.1 })
+    .add({ t0: T0(3), from: { pos: [-46, 17, 14], look: [-16, 6, TZ] }, to: { pos: [30, 12, 24], look: [14, 5, TZ] }, push: 0.08, drift: 0.12 })
+    .add({ t0: T0(5), from: { pos: [46, 3, 32], look: [20, 4, 10] }, to: { pos: [38, 6, 26], look: [12, 8, 4] }, push: 0.05, drift: 0.2 })
     .add({ t0: T0(6), orbit: { center: [0, 0, 0], radius: 100, radius2: 82, height: 52, height2: 38, a0: 0.75, a1: -0.25, lookY: 2 }, push: 0 })
-    .add({ t0: T0(7), from: { pos: [76, 3.2, -22], look: [36, 3, -2] }, to: { pos: [58, 4.2, -16], look: [32, 3, 2] }, push: 0.05 })
-    .add({ t0: T0(8), from: { pos: [30, 5, 38], look: [0, 12, 0] }, to: { pos: [38, 14, 46], look: [0, 46, 0] }, push: 0, drift: 0.25 })
+    .add({ t0: T0(7), from: { pos: [74, 6, -26], look: [33, 3, -4] }, to: { pos: [56, 7, -20], look: [31, 3, 0] }, push: 0.05 })
+    .add({ t0: T0(8), from: { pos: [40, 12, 52], look: [0, 6, 0] }, to: { pos: [50, 18, 62], look: [0, 44, 0] }, push: 0, drift: 0.3 })
     .add({ t0: T0(9), from: { pos: [74, 84, 86], look: [0, 38, 0] }, to: { pos: [56, 64, 66], look: [0, 26, 0] }, push: 0, drift: 0.3 })
     .add({ t0: T0(10), orbit: { center: [0, 0, 0], radius: 92, radius2: 50, height: 70, height2: 105, a0: 0.4, a1: 1.5, lookY: 0 }, push: 0 })
     .add({ t0: T0(12), from: { pos: pc(45, 0.55, 11), look: pc(30, 1.0, DH) }, to: { pos: pc(45, 1.05, 9.5), look: pc(30, 1.5, DH) }, push: 0, drift: 0.05 })
     .add({ t0: T0(13), from: { pos: cutF.clone().addScaledVector(tangent, 18).add(ringPt(12, aCut, 4)).toArray(), look: cutF.toArray() }, to: { pos: cutF.clone().addScaledVector(tangent, 9.5).add(ringPt(5, aCut, 1.5)).toArray(), look: cutF.clone().add(ringPt(1.5, aCut, 0)).toArray() }, push: 0, drift: 0.12 })
-    .add({ t0: T0(14), from: { pos: [128, 30, 112], look: [42, 0, 30] }, to: { pos: [100, 17, 86], look: [36, 2, 28] }, push: 0.05 })
-    .add({ t0: T0(15), from: { pos: gS.clone().add(ringPt(13, gusA - 0.5, 4.5)).toArray(), look: gS.clone().add(ringPt(3, gusA, -1.2)).toArray() }, to: { pos: gS.clone().add(ringPt(9, gusA - 0.35, 2.8)).toArray(), look: gS.clone().add(ringPt(2.5, gusA, -1.0)).toArray() }, push: 0, drift: 0.12 })
+    .add({ t0: T0(14), from: { pos: pc(R_OUT + 60, rampA[3] + 0.35, 22), look: pc(R_OUT + 10, rampA[3] + 0.1, 6) }, to: { pos: pc(R_OUT + 38, rampA[3] + 0.3, 14), look: pc(R_OUT + 2, rampA[3] - 0.05, 4) }, push: 0.05 })
+    .add({ t0: T0(15), from: { pos: gS.clone().add(ringPt(18, gusA - 0.3, 3.0)).toArray(), look: gS.clone().lerp(ringPt(R_PATH, gusA - 0.05, DH + 1), 0.45).toArray() }, to: { pos: gS.clone().add(ringPt(13, gusA - 0.22, 2.0)).toArray(), look: gS.clone().lerp(ringPt(R_PATH, gusA - 0.03, DH + 1), 0.45).toArray() }, push: 0, drift: 0.1 })
     .add({ t0: T0(16), orbit: { center: [0, 0, 0], radius: 118, radius2: 80, height: 44, height2: 24, a0: 2.3, a1: 0.9, lookY: 14 }, push: 0 })
-    .add({ t0: T0(18), from: { pos: [-160, 34, 150], look: [0, 30, 0] }, to: { pos: [-104, 22, 98], look: [0, 34, 0] }, push: 0, drift: 0.2 })
-    .add({ t0: T0(19), from: { pos: camAt(15).toArray(), look: camAt(15).addScaledVector(F, 40).toArray() }, to: { pos: camAt(8.5).toArray(), look: camAt(8.5).addScaledVector(F, 40).toArray() }, ease: ease.linear, push: 0, drift: 0 });
+    .add({ t0: T0(18), from: { pos: [-120, 26, 110], look: [0, 40, 0] }, to: { pos: [-80, 18, 72], look: [0, 42, 0] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(19), from: { pos: camAt(14).toArray(), look: camAt(14).addScaledVector(F, 40).toArray() }, to: { pos: camAt(6).toArray(), look: camAt(6).addScaledVector(F, 40).toArray() }, ease: ease.linear, push: 0, drift: 0 });
 
   // punch-zooms on punchlines and numbers
   const W = words || [];
