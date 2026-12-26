@@ -1,6 +1,6 @@
 # All videos
 
-311 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+312 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -99,6 +99,7 @@
 | [Fondation Louis Vuitton](videos/fondation-louis-vuitton.mp4) | Paris | 2014 | 81 s | [source](buildings/fondation-louis-vuitton/) |
 | [Forth Bridge](videos/forth-bridge.mp4) | South Queensferry / North Queensferry, Firth of Forth, Scotland | 1890 | 80 s | [source](buildings/forth-bridge/) |
 | [Fuji Television Headquarters (Fuji Broadcasting Center)](videos/fuji-tv-building.mp4) | Odaiba, Tokyo, Japan | 1996 | 69 s | [source](buildings/fuji-tv-building/) |
+| [Fujian tulou (Hakka earth buildings)](videos/fujian-tulou.mp4) | south-west Fujian province, China | 12th-20th century | 79 s | [source](buildings/fujian-tulou/) |
 | [Galaxy SOHO](videos/galaxy-soho.mp4) | Beijing | 2012 | 79 s | [source](buildings/galaxy-soho/) |
 | [Ganter Bridge](videos/ganter-bridge.mp4) | Ried-Brig | 1980 | 79 s | [source](buildings/ganter-bridge/) |
 | [Gardens by the Bay Supertrees](videos/gardens-by-the-bay-supertrees.mp4) | Singapore | 2012 | 68 s | [source](buildings/gardens-by-the-bay-supertrees/) |
