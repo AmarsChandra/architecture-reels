@@ -1,6 +1,6 @@
 # All videos
 
-316 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+317 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -272,6 +272,7 @@
 | [Statue of Liberty (Liberty Enlightening the World)](videos/statue-of-liberty.mp4) | New York | 1886 | 78 s | [source](buildings/statue-of-liberty/) |
 | [Steinway Tower (111 West 57th Street)](videos/steinway-tower.mp4) | New York | 2021 | 77 s | [source](buildings/steinway-tower/) |
 | [Stonehenge](videos/stonehenge.mp4) | Wiltshire (Salisbury Plain, near Amesbury) | sarsen circle and trilithons c. 2500 BC (c. 2600-2400 BC) | 81 s | [source](buildings/stonehenge/) |
+| [Strépy-Thieu boat lift](videos/strepy-thieu-boat-lift.mp4) | Strépy-Bracquegnies (La Louvière) / Thieu (Le Rœulx), Belgium | 2002 | 77 s | [source](buildings/strepy-thieu-boat-lift/) |
 | [Suez Canal](videos/suez-canal.mp4) | Egypt | 1869 | 81 s | [source](buildings/suez-canal/) |
 | [Svalbard Global Seed Vault](videos/svalbard-seed-vault.mp4) | Longyearbyen | 2008 | 80 s | [source](buildings/svalbard-seed-vault/) |
 | [Sydney Harbour Bridge](videos/sydney-harbour-bridge.mp4) | Sydney | 1932 | 78 s | [source](buildings/sydney-harbour-bridge/) |

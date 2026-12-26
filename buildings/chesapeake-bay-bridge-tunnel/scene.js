@@ -31,14 +31,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const roadY = x => { const d = dC(x); if (d <= FLAT) return TUN; if (d <= PORT) return lerp(TUN, -2, sm((d - FLAT) / (PORT - FLAT))); if (d <= CUT) return lerp(-2, DECK, sm((d - PORT) / (CUT - PORT))); return DECK; };
   const seabedY = x => { const d = dC(x); return d < 100 ? -21 : d < 150 ? lerp(-21, -14, (d - 100) / 50) : -14; };
   const halfZ = d => { const a = (IS0 + IS1) / 2, half = (IS1 - IS0) / 2 - IHZ, e = Math.max(0, Math.abs(d - a) - half); return e >= IHZ ? 0 : Math.sqrt(IHZ * IHZ - e * e); };
-  const band = x => { const d = dC(x); if (d > PORT) return null; if (d <= FLAT) return [TUN - 3, TUN + 8]; const y = roadY(x); return [y - 3, y + 8]; };
+  const band = x => { const d = dC(x); if (d > PORT) return null; if (d <= FLAT) return [TUN - 3, TUN + 8]; const y = roadY(x); return [y - 3.8, y + 8.8]; };
   const suspY = x => { const d = dC(x); return d < 110 ? 40 : d < 260 ? lerp(40, DECK, sm((d - 110) / 150)) : DECK; };
 
   // ---------------- timeline marks ----------------
   const appear = x => T0(1) + 0.1 + clamp((x - WEST) / (EAST - WEST)) * (D(1) - 0.4);
   const tSusp = T0(4) + 0.25, tFall = atS(/^fall/i, 5, 0.6) ?? T0(5) + 0.9, tGone = T0(6) + 0.1, tSink = T0(7) + 0.2;
   const tIsl = k => T0(8) + 0.25 + k * 0.32, tFinal = T0(8) + 1.9;
-  const cutOn = t => inS(t, 10, 11) || inS(t, 14) || inS(t, 17);
+  const cutOn = t => inS(t, 7) || inS(t, 10, 11) || inS(t, 14) || inS(t, 17);
 
   // ---------------- clipping (cutaway) ----------------
   const cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 1e6), CLIP = [cutPlane];
@@ -113,10 +113,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const warn = kit.label(scene, '!', [0, 0, 0], 16, { color: '#ff4a2e', stroke: '#ffffff' }); warn.visible = false;
 
   // ---------------- route dashes (S0) and the "dive" ghost line (S7) ----------------
-  const dashMat = new THREE.MeshStandardMaterial({ color: 0xffd94a, emissive: 0xffc21a, emissiveIntensity: 0.9 });
+  const dashMat = new THREE.MeshStandardMaterial({ color: 0xffd94a, emissive: 0xffc21a, emissiveIntensity: 1.4, fog: false });
   const route = new THREE.InstancedMesh(new THREE.BoxGeometry(9, 0.5, 2.2), dashMat, Math.ceil((EAST - WEST) / 22)); scene.add(route);
   const ghost = new THREE.Group(); scene.add(ghost);
-  for (let x = CB - IS1; x <= CB + IS1; x += 7) { const y = roadY(x) + 1, y2 = roadY(x + 4) + 1; const m = new THREE.Mesh(new THREE.BoxGeometry(4, 1.0, 2.6), dashMat); m.position.set(x + 2, (y + y2) / 2, 0); m.rotation.z = Math.atan2(y2 - y, 4); ghost.add(m); }
+  for (let x = CB - IS1; x <= CB + IS1; x += 7) { const y = roadY(x) + 1, y2 = roadY(x + 4) + 1; const m = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.4, 7), dashMat); m.position.set(x + 2, (y + y2) / 2, 0); m.rotation.z = Math.atan2(y2 - y, 4); ghost.add(m); }
   ghost.visible = false;
 
   // ---------------- islands (normal + cut versions) ----------------
@@ -145,7 +145,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         col(normal, xa, xb, sb, ISL, -hz, hz, [], ROCK); col(cut, xa, xb, sb, ISL, 0, hz, [], ROCK);
         normal.push({ s: [CW, 0.1, 9.4], p: [xm, ISL + 0.02, 0], c: 0x4f545a }); cut.push({ s: [CW, 0.1, 4.7], p: [xm, ISL + 0.02, 2.35], c: 0x4f545a });
       } else {
-        col(normal, xa, xb, sb, ISL, -hz, hz, [], ROCK); col(cut, xa, xb, sb, ISL, 0, hz, [band(xm)], ROCK);
+        col(normal, xa, xb, sb, ISL, -hz, hz, [], ROCK); col(cut, xa, xb, sb, ISL, 0, Math.min(8, hz), [band(xm)], ROCK); if (hz > 8) col(cut, xa, xb, sb, ISL, 8, hz, [], ROCK);
         if (hz > 3) { normal.push({ s: [CW, 0.25, hz * 2 - 5], p: [xm, ISL + 0.1, 0], c: 0x9ec476 }); cut.push({ s: [CW, 0.25, hz - 2.5], p: [xm, ISL + 0.1, (hz - 2.5) / 2], c: 0x9ec476 }); }
       }
     }
@@ -174,16 +174,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- cutaway ground (seabed section, cut mode only) ----------------
   const CUTG = new THREE.Group(); scene.add(CUTG); CUTG.visible = false;
+  let wfIsl = null;
   const ZB = 500;
   {
-    const L = [], WF = [];
+    const L = [], WF = [], WFI = [];
     for (let x = WEST; x < EAST; x += CW) {
       const xm = x + CW / 2, d = dC(xm), sb = seabedY(xm), bnd = band(xm), isB = nearC(xm) === CB;
       if (d < FLAT && isB) { col(L, x, x + CW, -70, -37, 0, ZB); col(L, x, x + CW, -37, sb, 14, ZB); }
-      else col(L, x, x + CW, -70, sb, 0, ZB, [bnd]);
+      else if (bnd) { col(L, x, x + CW, -70, sb, 0, 8, [bnd]); col(L, x, x + CW, -70, sb, 8, ZB); }
+      else col(L, x, x + CW, -70, sb, 0, ZB);
       const islandHere = d >= IS0 && d < IS1 && halfZ(d) > 0.6;
-      if (!islandHere && !(d < FLAT && isB)) WF.push({ s: [CW, -sb, 0.06], p: [xm, sb / 2, -0.05], c: 0x3f9bc8 });
-      if (d < FLAT && isB) WF.push({ s: [CW, -sb - 0.02, 0.06], p: [xm, sb / 2 - 0.01, -0.05], c: 0x3f9bc8 });
+      if (!islandHere && !(d < FLAT && isB)) WF.push({ s: [CW, -sb, 0.06], p: [xm, sb / 2, -0.05], c: 0x62b6e2 });
+      if (islandHere) WFI.push({ s: [CW, -sb, 0.06], p: [xm, sb / 2, -0.05], c: 0x62b6e2 });
+      if (d < FLAT && isB) WF.push({ s: [CW, -sb - 0.02, 0.06], p: [xm, sb / 2 - 0.01, -0.05], c: 0x62b6e2 });
     }
     // speckles on the cut face
     const rs = rng(808);
@@ -194,7 +197,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     for (let k = 0; k < 2; k++) for (let x = WEST; x < EAST; x += 4) { const y = k ? -48 : -30; const b = band(x); if (b && y > b[0] - 1 && y < b[1] + 1) continue; if (y > seabedY(x)) continue; L.push({ s: [4, 0.35, 0.1], p: [x + 2, y, -0.08], c: 0x4e3e30 }); }
     colorMesh(CUTG, L);
-    const wf = colorMesh(CUTG, WF, vcMat({ transparent: true, opacity: 0.38 })); wf.material.depthWrite = false; wf.castShadow = wf.receiveShadow = false; wf.renderOrder = 2;
+    const wf = colorMesh(CUTG, WF, vcMat({ transparent: true, opacity: 0.62 })); wf.material.depthWrite = false; wf.castShadow = wf.receiveShadow = false; wf.renderOrder = 2;
+    wfIsl = colorMesh(CUTG, WFI, wf.material); wfIsl.castShadow = wfIsl.receiveShadow = false; wfIsl.renderOrder = 2;
   }
   // tunnel approach sections (both channels) and channel A's finished immersed tunnel
   const shellMat = cMat(0x8e959c, { side: THREE.DoubleSide, metalness: 0.3, roughness: 0.6 });
@@ -216,11 +220,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // channel B: dredge soil, three immersed tubes, bedding, backfill (animated)
   const NSEG = 25, SEGW = 2 * FLAT / NSEG;
   const dredgeSegs = [], fillSegs = [], wDeep = [], wShallow = [];
-  const wMat = vcMat({ transparent: true, opacity: 0.38 }); wMat.depthWrite = false;
+  const wMat = vcMat({ transparent: true, opacity: 0.62 }); wMat.depthWrite = false;
   for (let k = 0; k < NSEG; k++) {
     const x0 = CB - FLAT + k * SEGW, x1 = x0 + SEGW, A = [], B = [], C1 = [], C2 = [];
     for (let x = x0; x < x1 - 0.01; x += CW) { const xe = Math.min(x1, x + CW), sb = seabedY((x + xe) / 2); col(A, x, xe, -37, sb, 0, 14); col(B, x, xe, -24, sb, 0, 14); col(B, x, xe, -35, -24, 5.7, 14); col(B, x, xe, -37, -35, 0, 14, [], [[-1e9, 1e9, 0x9a958c]]);
-      C1.push({ s: [xe - x, -37 - sb, 0.06], p: [(x + xe) / 2, (sb - 37) / 2, -0.05], c: 0x3f9bc8 }); C2.push({ s: [xe - x, -24 - sb, 0.06], p: [(x + xe) / 2, (sb - 24) / 2, -0.05], c: 0x3f9bc8 }); }
+      C1.push({ s: [xe - x, sb + 37, 0.06], p: [(x + xe) / 2, (sb - 37) / 2, -0.05], c: 0x62b6e2 }); C2.push({ s: [xe - x, sb + 24, 0.06], p: [(x + xe) / 2, (sb - 24) / 2, -0.05], c: 0x62b6e2 }); }
     dredgeSegs.push(colorMesh(CUTG, A)); fillSegs.push(colorMesh(CUTG, B));
     const a = colorMesh(CUTG, C1, wMat), b = colorMesh(CUTG, C2, wMat); a.renderOrder = b.renderOrder = 2; wDeep.push(a); wShallow.push(b);
   }
@@ -233,34 +237,35 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tubeY = (i, t) => i < 2 ? TUN + 2.5 : t < tLower0 ? -3.5 : lerp(-3.5, TUN + 2.5, prog(t, tLower0, tLower1 - tLower0, ease.inOut));
   const tubeX = (i, t) => i < 2 ? tubesB[i].xf : tubesB[i].xf + 4 * (1 - prog(t, tLower1 + 0.05, 0.4, ease.out));
   // the dredger and two lay barges
-  const dredge = dredger(scene); dredge.rotation.y = Math.PI; dredge.visible = false;
+  const dredge = dredger(scene); dredge.visible = false;
   const grab = kit.box(scene, [3, 2.4, 3], 0x3a3f47, [0, 0, 0], { center: true }); grab.visible = false;
   const grabCable = kit.rod(scene, [0, 0, 0], [0, -1, 0], 0.15, 0x222222); grabCable.visible = false;
-  const lay = [0, 1].map(() => { const g = dredger(scene); g.rotation.y = Math.PI; g.visible = false; return g; });
+  const lay = [0, 1].map(() => { const g = dredger(scene); g.visible = false; return g; });
   const layCables = [0, 1, 2, 3].map(() => { const r = kit.rod(scene, [0, 0, 0], [0, -1, 0], 0.18, 0x222222); r.visible = false; return r; });
   const setRod = (r, a, b) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), dd = B.clone().sub(A); r.position.copy(A); r.scale.set(1, Math.max(0.01, dd.length()), 1); r.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dd.normalize()); };
   // bubbles and fish behind the cut face
   const bubMat = new THREE.MeshStandardMaterial({ color: 0xeaf8ff, transparent: true, opacity: 0.8 });
-  const bubbles = []; { const rb = rng(14); for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.45, 8, 6), bubMat); CUTG.add(m); bubbles.push({ m, x: CB - 260 + rb() * 520, z: 2 + rb() * 10, ph: rb(), sp: 0.25 + rb() * 0.3 }); } }
-  const fish = []; { const rf2 = rng(15); for (let i = 0; i < 40; i++) { const g = new THREE.Group(); colorMesh(g, [{ s: [1.8, 0.8, 0.4], p: [0, 0, 0], c: [0xf2c14e, 0xe8e4da, 0x9fb7c4][i % 3] }, { s: [0.6, 0.8, 0.2], p: [-1.1, 0, 0], c: 0x9fb7c4, rz: 0.6 }]); CUTG.add(g); fish.push({ g, x0: CB - 300 + rf2() * 600, y: -4 - rf2() * 15, z: 3 + rf2() * 25, v: (rf2() < 0.5 ? -1 : 1) * (3 + rf2() * 4) }); } }
+  const bubbles = []; { const rb = rng(14); for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.8, 8, 6), bubMat); CUTG.add(m); bubbles.push({ m, x: CB - 260 + rb() * 520, z: 2 + rb() * 10, ph: rb(), sp: 0.25 + rb() * 0.3 }); } }
+  const fish = []; { const rf2 = rng(15); for (let i = 0; i < 60; i++) { const g = new THREE.Group(); colorMesh(g, [{ s: [1.8, 0.8, 0.4], p: [0, 0, 0], c: [0xf2c14e, 0xe8e4da, 0x9fb7c4][i % 3] }, { s: [0.6, 0.8, 0.2], p: [-1.1, 0, 0], c: 0x9fb7c4, rz: 0.6 }]); g.scale.setScalar(2.2); CUTG.add(g); fish.push({ g, x0: CB - 300 + rf2() * 600, y: -4 - rf2() * 15, z: 3 + rf2() * 25, v: (rf2() < 0.5 ? -1 : 1) * (3 + rf2() * 4) }); } }
 
   // ---------------- props: towed tube (S12-13), Gus's tube (S15), pile driving (S16) ----------------
   const TOWZ = -215, towX = t => -120 + 5 * (t - T0(12));
   const towTube = steelTube(scene, { L: TL - 0.4, R, shellMat, innerMat, lampMat, capMat }); towTube.visible = false;
-  const towTugs = [0, 1].map(i => { const g = tug(scene, [0xe86a5c, 0xf2b632][i]); g.visible = false; return g; });
+  const towTugs = [0, 1, 2].map(i => { const g = tug(scene, [0xe86a5c, 0xf2b632, 0x4f8fd6][i]); g.visible = false; return g; });
+  const towSails = [0, 1, 2, 3, 4].map(i => { const b = sailboat(scene, [0xffffff, 0xe86a5c, 0x4f8fd6][i % 3]); b.visible = false; return b; });
   const towLines = [0, 1].map(() => { const r = kit.rod(scene, [0, 0, 0], [0, -1, 0], 0.12, 0x333333); r.visible = false; return r; });
-  const dimL = kit.rod(scene, [0, 0, 0], [1, 0, 0], 0.35, 0xffd94a, { emissive: 0xffd94a, emissiveIntensity: 0.8 }); dimL.visible = false;
+  const dimL = kit.rod(scene, [0, 0, 0], [1, 0, 0], 0.22, 0xffd94a, { emissive: 0xffd94a, emissiveIntensity: 0.8 }); dimL.visible = false;
   const dimD = kit.rod(scene, [0, 0, 0], [0, 1, 0], 0.35, 0xffd94a, { emissive: 0xffd94a, emissiveIntensity: 0.8 }); dimD.visible = false;
   const GX = CB + 70, gagTube = steelTube(scene, { L: TL - 0.4, R, shellMat, innerMat, lampMat, capMat }); gagTube.visible = false;
-  const gagBarges = [0, 1].map(() => { const g = dredger(scene); g.rotation.y = Math.PI; g.visible = false; return g; });
+  const gagBarges = [0, 1].map(() => { const g = dredger(scene); g.visible = false; return g; });
   const tSank0 = T0(15) + D(15) * 0.45, gagY = t => lerp(-3.4, -16, prog(t, tSank0, 1.4, ease.in));
   const PX0 = -40, PZ = -18;
   const PD = new THREE.Group(); scene.add(PD); PD.visible = false;
-  const driver = pileDriver(PD); driver.position.set(PX0 - 12, 0, PZ - 16); driver.rotation.y = 0;
+  const driver = pileDriver(PD); driver.position.set(PX0, 0, PZ - 13.2); driver.rotation.y = -Math.PI / 2;
   const newPiles = []; for (let k = 0; k < 6; k++) { const m = kit.box(PD, [1.1, 30, 1.1], 0xcfcac0, [PX0 + k * 10, 0, PZ], {}); newPiles.push(m); }
   const hopper = new THREE.Group(); PD.add(hopper);
   colorMesh(hopper, [{ s: [4, 3, 4], p: [0, 0, 0], c: 0xf2b632 }, { s: [1.2, 2, 1.2], p: [0, -2.2, 0], c: 0x3a3f47 }, { s: [0.4, 14, 0.4], p: [-2, 7, -2], c: 0x3a3f47 }]);
-  hopper.position.set(PX0 + 30, 22, PZ);
+  hopper.position.set(PX0 + 20, 22, PZ);
   const sand = []; { const sMat = kit.mat(0xe4c88a); for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.45), sMat); PD.add(m); sand.push({ m, ph: i / 40, dx: (i % 5 - 2) * 0.12, dz: ((i * 3) % 5 - 2) * 0.12 }); } }
   const hitP = 0.55, pileTop = (k, t) => { if (k === 0) { const n = Math.floor(Math.max(0, t - T0(16)) / hitP); return 17 - Math.min(9, n * 0.9) - 0.9 * prog(((t - T0(16)) % hitP) / hitP, 0, 0.15); } return 8 + (k % 2) * 1.5; };
 
@@ -288,6 +293,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let i = 0; i < 90; i++) { const lane = i % 2; cars.push({ c: kit.car(scene, [0, 0, 0], P.cars[i % P.cars.length]), lane, dir: lane ? -1 : 1, x0: WEST - 150 + rC() * (EAST - WEST + 300), v: 22 + rC() * 8 }); }
   const trucks = [0, 1, 2, 3, 4, 5].map(i => ({ c: truck(scene, [0xf2c14e, 0x4f8fd6, 0xe86a5c][i % 3]), lane: i % 2, dir: i % 2 ? -1 : 1, x0: WEST + i * 470, v: 18, truck: true }));
   const heroCar = kit.car(scene, [0, 0, 0], 0xe86a5c); heroCar.visible = false;
+  const tunCars = []; for (let i = 0; i < 26; i++) tunCars.push({ c: i % 7 === 3 ? truck(scene, [0xf2c14e, 0x4f8fd6][i % 2]) : kit.car(scene, [0, 0, 0], P.cars[(i * 3) % P.cars.length]), lane: i % 2, ph: i / 26, v: 24 + (i % 5) });
   const hcX = t => lerp(CB + 400, CB + 200, clamp((t - T0(9)) / D(9)));
 
   // ---------------- Gus ----------------
@@ -336,10 +342,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     scene.fog.color.copy(dayHor).lerp(goldHor, gk);
     const cut = cutOn(t);
     cutPlane.constant = cut ? 0 : 1e6;
-    CUTG.visible = cut; TUNG.visible = cut;
     const s7 = inS(t, 7);
-    waterMat.opacity = s7 ? 0.55 : 1; waterMat.depthWrite = !s7; floorS7.visible = s7; ghost.visible = s7 && t > T0(7) + 0.4;
-    if (s7) ghost.children.forEach((m, i) => (m.visible = i < (t - T0(7) - 0.4) * 60));
+    CUTG.visible = cut; TUNG.visible = cut && !s7; wfIsl.visible = t < T0(8);
+    ghost.visible = s7 && t > T0(7) + 0.3;
+    if (s7) { const n = ghost.children.length; ghost.children.forEach((m, i) => (m.visible = n - 1 - i < (t - T0(7) - 0.3) * 48)); }
     flecks.position.set(Math.sin(t * 0.5) * 3, 0, Math.cos(t * 0.4) * 2);
 
     // ---- route dashes (S0)
@@ -354,7 +360,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (!v && sp.d >= 260 && sp.d < IS1 && t < tSink + 1) { const k = prog(t, tSink, 0.8, ease.in); y = DECK - 30 * k; rz = 0.1 * k * (Math.round(sp.xm / SL) % 2 ? 1 : -1); v = k < 0.99; }
       sp.m.visible = v; sp.m.position.set(sp.xm, y, 0); sp.m.rotation.z = rz;
     });
-    bents.forEach(b => { const a = appear(b.x) - 0.12; const k = t < a ? 0 : prog(t, a, 0.35, ease.out); b.m.visible = k > 0.01 && spanOn(b.d, t); b.m.position.set(b.x, -(DECK + 14) * (1 - k), 0); });
+    bents.forEach(b => { const a = appear(b.x) - 0.12; const k = t < a ? 0 : prog(t, a, 0.35, ease.out); b.m.visible = k > 0.01 && (spanOn(b.d, t) || (b.d >= 260 && b.d < IS1 && t < tSink + 0.3)); b.m.position.set(b.x, -(DECK + 14) * (1 - k), 0); });
 
     // ---- suspension bridges
     susp.forEach((sb, i) => {
@@ -362,7 +368,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       sb.g.visible = t >= tSusp && down < 0.999; sb.g.position.y = -85 * (1 - up) - 90 * down;
       if (sb.c === CB) { const f = prog(t, tFall, 0.9, ease.in); sb.main.position.y = -46 * f; sb.main.rotation.z = 0.16 * f; sb.main.rotation.x = 0.05 * f; }
     });
-    showPop(warnX, t, tFall + 0.7, T0(6)); warnX.position.set(CB, 34, 0);
+    showPop(warnX, t, tFall + 0.7, T0(6)); warnX.position.set(CB, 8, -20);
 
     // ---- hero ship + queue (S2-S7)
     hero.position.set(HX, 0, heroZ(t)); hero.visible = t >= T0(2) - 0.3 && t < T0(8);
@@ -382,11 +388,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       dredgeSegs.forEach((m, k) => (m.visible = t < tD(k)));
       const placed = i => (inS(t, 14) && (i < 2 || t >= tLower1)) || t >= T0(15);
       fillSegs.forEach((m, k) => (m.visible = t >= tFill(k)));
-      wDeep.forEach((m, k) => { const ti = Math.min(2, Math.floor(k / NSEG * 3)); m.visible = t >= tD(k) && !(inS(t, 14) && (ti < 2 || t >= tLower0)) && t < T0(14) + 99 && !(t >= T0(15)); if (inS(t, 14) && ti === 2 && t >= tLower0) m.visible = false; });
+      wDeep.forEach((m, k) => { const ti = Math.min(2, Math.floor(k / NSEG * 3)); m.visible = t >= tD(k) && !(inS(t, 14) && (ti < 2 || t >= tLower0)) && t < T0(15); });
       wShallow.forEach((m, k) => { const ti = Math.min(2, Math.floor(k / NSEG * 3)); m.visible = inS(t, 14) && placed(ti) && t < tFill(k); });
       bedding.forEach((m, i) => (m.visible = inS(t, 14) || t >= T0(15)));
       bubbles.forEach(b => { const k = (t * b.sp + b.ph) % 1; b.m.position.set(b.x + Math.sin(t * 2 + b.ph * 9) * 0.6, lerp(-20, -0.6, k), b.z); b.m.scale.setScalar(0.6 + k * 0.6); });
-      fish.forEach(f => { f.g.position.set(wrap(f.x0 + f.v * t, CB - 320, CB + 320), f.y + Math.sin(t * 2 + f.x0) * 0.5, f.z); f.g.rotation.y = f.v > 0 ? 0 : Math.PI; });
+      fish.forEach(f => { f.g.position.set(wrap(f.x0 + f.v * t, CB - 320, CB + 320), f.y + Math.sin(t * 2 + f.x0) * 0.5, Math.min(f.z, 9)); f.g.rotation.y = f.v > 0 ? 0 : Math.PI; });
     }
     tubesB.forEach((o, i) => { o.tb.visible = cut && (inS(t, 14) || t >= T0(15)); o.tb.position.set(tubeX(i, t), tubeY(i, t), 0); o.tb.userData.caps.forEach(m => (m.visible = i === 2 && t < tJoin)); });
     // dredger (S10-S11)
@@ -406,10 +412,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     cutShips.forEach((s, i) => {
       s.visible = cut;
       if (!cut) return;
-      const a = inS(t, 10, 11) ? T0(10) : inS(t, 14) ? T0(14) : T0(17), b = inS(t, 10, 11) ? T1(11) : inS(t, 14) ? T1(14) : T1(17), u = clamp((t - a) / (b - a));
-      const xc = inS(t, 17) ? CB + 150 : inS(t, 14) ? CB + 70 : CB;
-      if (i === 0) { s.position.set(xc + 15, 0, lerp(330, 62, u)); s.rotation.y = Math.PI / 2; }
-      else { s.position.set(xc - 50, 0, lerp(70, 320, u)); s.rotation.y = -Math.PI / 2; }
+      const a = inS(t, 7) ? T0(7) : inS(t, 10, 11) ? T0(10) : inS(t, 14) ? T0(14) : T0(17), b = inS(t, 7) ? T1(7) : inS(t, 10, 11) ? T1(11) : inS(t, 14) ? T1(14) : T1(17), u = clamp((t - a) / (b - a));
+      const xs = inS(t, 17) ? [CB + 112, CB + 70] : inS(t, 14) ? [CB + 95, CB + 40] : inS(t, 7) ? [CB + 60, CB - 30] : [CB - 40, CB + 30];
+      if (i === 0) { s.position.set(xs[0], 0, lerp(330, 62, u)); s.rotation.y = Math.PI / 2; }
+      else { s.position.set(xs[1], 0, lerp(70, 320, u)); s.rotation.y = -Math.PI / 2; }
     });
 
     // ---- ambient ships / channel ships
@@ -430,24 +436,27 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       else if (t < tGone) { if (d < 260) { y = suspY(x); vv = vv && t < tSusp + 0.9 ? false : vv; if (nearC(x) === CB && t >= tFall) vv = false; } }
       else if (t < tFinal) vv = vv && d >= IS1;
       else { y = roadY(x); sl = (roadY(x + 1) - roadY(x - 1)) / 2; }
-      if (inS(t, 15) || inS(t, 16) && Math.abs(x - PX0) < 40) vv = vv && true;
+      if (cut && !inS(t, 17) && Math.abs(x - CB) < PORT + 4) vv = false;
       o.c.visible = vv; if (!vv) return;
       const zl = cut ? (o.lane ? 3.4 : 1.2) : (o.lane ? 1.9 : -1.9);
       o.c.position.set(x, y, zl); o.c.rotation.set(0, o.dir > 0 ? 0 : Math.PI, Math.atan(sl * o.dir));
     });
+    tunCars.forEach(o => { const on2 = inS(t, 17, 18); o.c.visible = on2; if (!on2) return; const span = 2 * (IS1 + 20), x = CB - IS1 - 20 + wrap(o.ph * span + (o.lane ? -1 : 1) * o.v * t, 0, span), sl = (roadY(x + 1) - roadY(x - 1)) / 2, dr = o.lane ? -1 : 1; o.c.position.set(x, roadY(x), cut ? (o.lane ? 3.4 : 1.2) : (o.lane ? 1.9 : -1.9)); o.c.rotation.set(0, dr > 0 ? 0 : Math.PI, Math.atan(sl * dr)); });
     heroCar.visible = inS(t, 9);
     if (heroCar.visible) { const x = hcX(t), sl = (roadY(x + 1) - roadY(x - 1)) / 2; heroCar.position.set(x, roadY(x), 1.9); heroCar.rotation.set(0, Math.PI, Math.atan(-sl)); }
 
     // ---- towed tube (S12-13)
     const towOn = inS(t, 12, 13);
+    if (!towOn) towSails.forEach(b => (b.visible = false));
     towTube.visible = towOn; towTugs.forEach(g => (g.visible = towOn)); towLines.forEach(r => (r.visible = towOn));
     if (towOn) {
       const tx = towX(t); towTube.position.set(tx, -3.4 + Math.sin(t * 1.3) * 0.12, TOWZ); towTube.rotation.x = Math.sin(t * 0.9) * 0.01;
-      towTugs[0].position.set(tx + TL / 2 + 38, 0, TOWZ - 6); towTugs[1].position.set(tx + TL / 2 + 34, 0, TOWZ + 9);
+      towTugs[0].position.set(tx + TL / 2 + 38, 0, TOWZ - 6); towTugs[1].position.set(tx + TL / 2 + 34, 0, TOWZ + 9); towTugs[2].position.set(tx - TL / 2 - 12, 0, TOWZ + 14);
+      towSails.forEach((b, i) => { b.visible = true; b.position.set(-60 + i * 55 + 2 * t, 0, TOWZ + 45 + (i % 2) * 30); b.rotation.y = 0.4 + Math.sin(t + i) * 0.1; });
       setRod(towLines[0], [tx + TL / 2, 0.8, TOWZ - 1], [tx + TL / 2 + 33, 1.8, TOWZ - 6]); setRod(towLines[1], [tx + TL / 2, 0.8, TOWZ + 1], [tx + TL / 2 + 29, 1.8, TOWZ + 9]);
     }
     dimL.visible = towOn && t >= t300 - 0.1; dimD.visible = towOn && t >= t37 - 0.1;
-    if (dimL.visible) { const tx = towX(t); dimL.position.set(tx - TL / 2, 3.6, TOWZ - R - 0.5); dimL.scale.y = Math.max(0.01, (TL - 0.4) * prog(t, t300 - 0.1, 0.6)); dimL.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0)); }
+    if (dimL.visible) { const tx = towX(t); dimL.position.set(tx - TL / 2, 0.5, TOWZ - R - 1.2); dimL.scale.y = Math.max(0.01, (TL - 0.4) * prog(t, t300 - 0.1, 0.6)); dimL.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0)); }
     if (dimD.visible) { const tx = towX(t); dimD.position.set(tx - TL / 2 - 1, -3.4 - R, TOWZ - R - 0.6); dimD.scale.y = Math.max(0.01, 2 * R * prog(t, t37 - 0.1, 0.5)); }
 
     // ---- Gus's tube (S15)
@@ -459,10 +468,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const pdOn = inS(t, 16);
     PD.visible = pdOn;
     if (pdOn) {
-      newPiles.forEach((m, k) => { const top = pileTop(k, t); m.position.y = top - 30; });
+      newPiles.forEach((m, k) => { const top = pileTop(k, t); m.position.y = top - 15; });
       const ph = ((t - T0(16)) % hitP) / hitP, hy = pileTop(0, t) + (ph < 0.15 ? 0 : 6 * Math.sin(Math.min(1, (ph - 0.15) / 0.85) * Math.PI * 0.5) * (1 - Math.max(0, (ph - 0.7) / 0.3)));
-      driver.userData.hammer.position.y = hy; driver.userData.hammer.position.x = PX0 - (PX0 - 12) - 0.0;
-      sand.forEach(s => { const k = (t * 1.6 + s.ph) % 1; s.m.position.set(hopper.position.x + s.dx * 6, 19.5 - k * (19.5 - pileTop(3, t)), PZ + s.dz * 6); s.m.visible = t > T0(16) + D(16) * 0.5; });
+      driver.userData.hammer.position.y = hy;
+      sand.forEach(s => { const k = (t * 1.6 + s.ph) % 1; s.m.position.set(hopper.position.x + s.dx * 6, 19.5 - k * (19.5 - pileTop(2, t)), PZ + s.dz * 6); s.m.visible = t > T0(16) + D(16) * 0.5; });
     }
 
     // ---- Gus
@@ -470,13 +479,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (gagOn) {
       gusOn = true; gus.scale.setScalar(1.7);
       const topY = gagY(t) + R, k = prog(t, tSank0 + 0.15, 0.8, ease.out), base = Math.max(topY, -3.4 + R - 0.2);
-      const y = t < tSank0 + 0.15 ? topY : lerp(-3.4 + R, 4.6, k) + Math.sin(t * 7) * 0.25;
+      const y = t < tSank0 + 0.15 ? topY : lerp(-3.4 + R, 3.8, k) + Math.sin(t * 7) * 0.25;
       gus.position.set(GX - 10, y + 0.05, 0.8); void base;
       gus.rotation.set(0, -0.5 + (t < tSank0 ? Math.sin(t * 3) * 0.15 : 0), t < tSank0 ? 0 : 0.15 * Math.sin(t * 9));
       gus.userData.flap(t, t >= tSank0 + 0.1);
     }
     if (t >= T0(19) - 0.1) {
-      gusOn = true; gus.scale.setScalar(1.9); const k = prog(t, T0(19) - 0.1, 0.8, ease.out);
+      gusOn = true; gus.scale.setScalar(1.75); const k = prog(t, T0(19) - 0.1, 0.8, ease.out);
       gus.position.set(PT[0] + lerp(-14, 0, k), PT[1] + lerp(7, 0, k), PT[2] + lerp(8, 0, k));
       gus.rotation.set(0, -0.45 + 0.1 * Math.sin(t * 2.2) * (k > 0.98), 0);
       gus.userData.flap(t, k < 0.98);
@@ -489,21 +498,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       showPop(l176, t, t176 - 0.15, T0(1)); hud(l176, 0.64);
       showPop(lNavy, t, tFall + 0.6, T0(6)); hud(lNavy, 0.64);
       showPop(lIsl, t, t4 - 0.1, T0(9)); showPop(lAcre, t, tAcre - 0.15, T0(9)); showPop(l30, t, t30 - 0.15, T0(9));
-      hud(lIsl, 0.66); hud(lAcre, -0.56); hud(l30, -0.74);
+      hud(lIsl, 0.66); hud(lAcre, -0.4); hud(l30, -0.72);
       showPop(l300, t, t300 - 0.15, T0(14)); showPop(l37, t, t37 - 0.15, T0(14)); showPop(lTex, t, tTex - 0.15, T0(14));
-      hud(l300, 0.66); hud(l37, 0.48); hud(lTex, -0.66);
+      hud(l300, 0.66); hud(l37, -0.42); hud(lTex, -0.74);
       showPop(l10, t, t10 - 0.15, T0(15)); hud(l10, 0.66);
       lPiles.visible = inS(t, 16) && t >= t2600 - 0.15;
       if (lPiles.visible) { const n = Math.round(2600 * prog(t, t2600 - 0.15, 1.2, ease.out)); lPiles.userData.set((n >= 2600 ? '2,600+' : n.toLocaleString('en-US')) + ' PILES'); pop(lPiles, t, t2600 - 0.15); hud(lPiles, 0.66); }
       showPop(lSand, t, tSand - 0.15, T0(17)); hud(lSand, -0.64);
       showPop(l64, t, t64 - 0.15, T0(18)); hud(l64, 0.68);
       showPop(title1, t, T0(18) + 0.4, T0(19)); showPop(title2, t, T0(18) + 0.7, T0(19)); showPop(sub, t, T0(18) + 1.2, T0(19));
-      hud(title1, 0.8); hud(title2, 0.6); hud(sub, -0.66);
-      showPop(boatB, t, tSank0 + 0.35, T0(16)); hud(boatB, 0.34, -0.1);
+      hud(title1, 0.84); hud(title2, 0.5); hud(sub, -0.66);
+      showPop(boatB, t, tSank0 + 0.35, T0(16)); if (boatB.visible) { const hp = gus.localToWorld(new THREE.Vector3(0.7, 1.3, 0)).project(camera); hud(boatB, Math.max(0.22, hp.y + 0.08), hp.x + 0.04); }
       showPop(nextB, t, T0(19) + 0.6, 1e9);
       if (nextB.visible) {
         const hp = gus.localToWorld(new THREE.Vector3(0.7, 1.25, 0)).project(camera);
-        hud(nextB, Math.min(-0.3, hp.y - 0.12) - 0.0, hp.x + 0.1);
+        hud(nextB, Math.min(-0.42, hp.y - 0.1), hp.x + 0.12);
       }
     }
   });
@@ -512,7 +521,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir = withFollow(new Director(camera));
   const front = t => WEST + (t - T0(1) - 0.1) / (D(1) - 0.4) * (EAST - WEST);
   // S0 hook: sweep low along a container ship heading into the bay
-  dir.follow(0, (t, u) => { const z = hookZ(t), k = ease.inOut(u); return { pos: [CB + 45 - lerp(15, 24, k), lerp(3.2, 8, u), z + lerp(-52, 58, u)], look: [CB + 45 + lerp(-4, 2, u), lerp(7, 9, u), z + lerp(-8, 95, k)] }; });
+  dir.follow(0, (t, u) => { const z = hookZ(t), k = ease.inOut(u); return { pos: [CB + 45 - lerp(15, 25, k), lerp(3.2, 9, u), z + lerp(-55, 78, u)], look: [CB + 45 + lerp(-4, 0, u), lerp(7, 8, u), z + lerp(-10, 28, k)] }; });
   // S1 the naive trestle marches shore to shore; chase the build front
   dir.follow(T0(1), (t, u) => { const x = Math.max(WEST + 30, front(t)); return { pos: [x + 24, 14, -26], look: [x - 55, 7, 0] }; });
   // S2-S3 hero ship stops short at the low deck, then rise to see the queue
@@ -522,27 +531,28 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S5 the main span falls; ships trapped behind it
   dir.follow(T0(5), (t, u) => ({ pos: [CB - lerp(120, 85, u), lerp(34, 26, u), lerp(-110, -84, u)], look: [CB + lerp(-10, 10, u), lerp(22, 10, u), lerp(-20, -50, u)] }));
   // S6-S7 dolly along the trestle toward the channel; road dives (ghost line through clear water)
-  dir.follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(CB + 340, CB + 250, k), lerp(13, 34, k), lerp(-9, -70, k)], look: [lerp(CB + 220, CB + 60, k), lerp(6, -8, k), lerp(0, 0, k)] }; });
+  dir.follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(CB + 345, CB + 300, k), lerp(14, 16, k), lerp(-10, -30, k)], look: [lerp(CB + 240, CB + 225, k), lerp(5, 4, k), 0] }; });
+  dir.follow(T0(7), (t, u) => { const x = lerp(CB + 215, CB + 20, ease.cruise(u)); return { pos: [x, 5, -66], look: [x - 14, -9, 0] }; });
   // S8 islands rise: close on the first one, the rest beyond
   dir.follow(T0(8), (t, u) => { const c = CB - 220, a = lerp(-0.9, 0.2, u), r = lerp(118, 92, u); return { pos: [c + Math.sin(a) * r, lerp(40, 26, u), -Math.cos(a) * r], look: [c + lerp(30, 90, u), lerp(0, 2, u), 0] }; });
   // S9 chase a car along the trestle, onto the island, down the ramp into the portal
   dir.follow(T0(9), (t, u) => { const x = hcX(t), cx = Math.max(x + 17, CB + 254); return { pos: [cx, Math.max(roadY(x) + 6, ISL + 4) + lerp(0, 4, sm((u - 0.6) / 0.4)), lerp(7, 9, u)], look: [x - 16, Math.max(roadY(x - 16), roadY(x)) + 1.5, 1.9] }; });
   // S10-S11 cutaway: truck along the cut face with the dredger
-  dir.follow(T0(10), (t, u) => { const x = lerp(CB - 210, CB + 60, ease.cruise(u)); return { pos: [x, 5, -74], look: [x + 18, -11, 0] }; });
+  dir.follow(T0(10), (t, u) => { const x = lerp(CB - 190, CB + 50, ease.cruise(u)); return { pos: [x, 4, -56], look: [x + 14, -15, 0] }; });
   // S12-S13 the towed steel tube: low along its side
-  dir.follow(T0(12), (t, u) => { const tx = towX(t), k = ease.cruise(u); return { pos: [tx + lerp(-56, 34, k), lerp(5, 8, u), TOWZ - lerp(24, 32, u)], look: [tx + lerp(-30, 52, k), lerp(0, 1, u), TOWZ + 4] }; });
+  dir.follow(T0(12), (t, u) => { const tx = towX(t), k = ease.cruise(u); return { pos: [tx + lerp(-50, 38, k), lerp(3.2, 4.6, u), TOWZ - lerp(15, 21, u)], look: [tx + lerp(-26, 56, k), lerp(1.6, 2.4, u), TOWZ + 6] }; });
   // S14 cutaway: lowering and burying the last tube
-  dir.follow(T0(14), (t, u) => { const x = lerp(CB + 10, CB + 120, ease.cruise(u)); return { pos: [x, 4.5, lerp(-66, -58, u)], look: [x + 10, -13, 0] }; });
+  dir.follow(T0(14), (t, u) => { const x = lerp(CB + 20, CB + 110, ease.cruise(u)); return { pos: [x, 3.5, lerp(-54, -48, u)], look: [x + 8, -16, 0] }; });
   // S15 Gus on the floating tube
   dir.follow(T0(15), (t, u) => { const gx = GX - 10; return { pos: [gx + lerp(9, 4, u), lerp(7.5, 8.5, u), lerp(-12, -9, u)], look: [gx - 1, lerp(2.8, 3.6, u), 0.5] }; });
   // S16 pile driver and sand-filled piles
-  dir.follow(T0(16), (t, u) => { const a = lerp(-0.4, 0.6, u), r = lerp(46, 34, u), c = [PX0 + 14, 0, PZ]; return { pos: [c[0] + Math.sin(a) * r, lerp(9, 16, u), c[2] - Math.cos(a) * r], look: [c[0] - 4, lerp(14, 12, u), c[2]] }; });
+  dir.follow(T0(16), (t, u) => ({ pos: [PX0 + lerp(60, 46, u), lerp(13, 18, u), PZ + lerp(-36, -24, u)], look: [PX0 + lerp(6, 14, u), lerp(13, 11, u), PZ - 2] }));
   // S17 cutaway: cars dive under the channel while a ship passes overhead
-  dir.follow(T0(17), (t, u) => { const x = lerp(CB + 250, CB + 150, ease.cruise(u)); return { pos: [x, 4.5, -64], look: [x - 16, -12, 0] }; });
+  dir.follow(T0(17), (t, u) => { const x = lerp(CB + 178, CB + 128, ease.cruise(u)); return { pos: [x, 4.5, -62], look: [x - 20, -9, 0] }; });
   // S18 golden hero over the island, portal and trestle
   dir.follow(T0(18), (t, u) => ({ pos: [lerp(CB + 330, CB + 300, u), lerp(24, 30, u), lerp(-46, -60, u)], look: [lerp(CB + 225, CB + 210, u), lerp(4, 6, u), lerp(4, 8, u)] }));
   // S19 Gus lands on a trestle lamp; camera moves in toward him
-  dir.follow(T0(19), (t, u) => { const k = ease.linear(u), d = lerp(1.0, 0.66, k); const off = [7.5 * d, 1.2 * d, 9.5 * d], L = Math.hypot(...off); return { pos: [PT[0] + off[0], PT[1] + off[1], PT[2] + off[2]], look: [PT[0] - 0.4, PT[1] + 0.205 * L, PT[2]] }; });
+  dir.follow(T0(19), (t, u) => { const d = lerp(1.1, 0.92, u); const off = [11.5 * d, 5.0 * d, 4.5 * d], H = Math.hypot(off[0], off[2]), pitch = Math.atan2(-off[1], H) + Math.atan(0.62 * Math.tan(25 * Math.PI / 180)); const cam = [PT[0] + off[0], PT[1] + off[1], PT[2] + off[2]]; return { pos: cam, look: [cam[0] - off[0] / H * 20 - 0.6, cam[1] + Math.tan(pitch) * 20, cam[2] - off[2] / H * 20] }; });
 
   dir.punch([TSTOP, t176, tFall + 0.2, t4, t30, t300, t37, t10, tSank0 + 0.3, t2600, t64, T0(18) + 0.5]
     .filter(x => x != null).map(t => ({ t, amount: 6 })));
