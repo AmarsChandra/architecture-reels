@@ -388,14 +388,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     overlays.forEach(o => { if (o.userData.bandBase) { o.position.copy(o.userData.bandBase); o.userData.bandBase = null; } });
     const gold = prog(t, T0(17) - 0.2, 1.6);
     setGolden(gold);
+    renderEnv(gold > 0.5 ? 1 : 0);
     // S1-S2: sun swings low from the east so the fat block's shadow buries the church and the square
     const shK = inS(t, 1, 3) ? prog(t, T0(2) + 0.1, 1.6) : 0;
     sun.target.position.set(lerp(0, -70, shK), 0, lerp(0, -50, shK));
-    const rel = sunRel.clone().lerp(V3(300, 105, 85), shK);
+    const rel = sunRel.clone().lerp(V3(60, 300, 20), shK);
     hemi.intensity = (gold > 0 ? 1.5 - 0.5 * gold : 1.5) - 0.65 * shK;
     if (gold > 0) rel.set(120 + 120 * gold, 200 - 140 * gold, 140);
     sun.position.copy(sun.target.position).addScaledVector(rel, 2);
-    renderEnv(gold > 0.5 ? 1 : 0);
+    if (Math.abs(t - 11.6) < 0.01) console.error('DBG sun', sun.position.toArray().map(Math.round), sun.target.position.toArray().map(Math.round), sun.castShadow, renderer.shadowMap.enabled, stoneBlock.castShadow, sway.visible, stoneBlock.visible, sun.intensity, sun.shadow.camera.far);
 
     // traffic + people
     cars.forEach(c => { const s = ((c.s0 + c.v * t * c.dr) % 900 + 900) % 900 - 450; if (c.alongX) c.g.position.set(s, 0, c.lane); else c.g.position.set(c.lane, 0, s); });
