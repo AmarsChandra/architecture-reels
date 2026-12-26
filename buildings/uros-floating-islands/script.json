@@ -1,0 +1,93 @@
+{
+ "slug": "uros-floating-islands",
+ "title": "How the Uros floating islands were designed",
+ "sentences": [
+  {
+   "text": "You need to build a whole village on a lake, and the only material around is reeds.",
+   "visual": "fast low fly over reed beds to open water, people in a reed boat, nowhere to build"
+  },
+  {
+   "text": "This is Lake Titicaca, about three thousand eight hundred metres up, its shallows full of a reed called totora.",
+   "say": "This is Lake Tee-tee-kah-kah, about three thousand eight hundred metres up, its shallows full of a reed called toh-toh-rah.",
+   "visual": "camera skims the reed bed, reeds sway, altitude label 3,800 m above the lake"
+  },
+  {
+   "text": "So you start simple, and pile cut reeds into one big floating mat.",
+   "visual": "loose reed bundles drop onto the water and form a thin mat"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on the thin mat, a villager steps onto it"
+  },
+  {
+   "text": "Loose reeds spread apart, soak up water, and sink under your feet.",
+   "visual": "bundles drift apart, mat sinks, villager wades back, warning"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "dive to the reed bed edge"
+  },
+  {
+   "text": "Under water, totora roots grow into a spongy tangle called khili, one to two metres thick, that floats on its own.",
+   "say": "Under water, toh-toh-rah roots grow into a spongy tangle called kee-lee, one to two metres thick, that floats on its own.",
+   "visual": "cutaway of the lake from the side: root mass under the reeds, label 1-2 m"
+  },
+  {
+   "text": "So you cut that root mass into blocks, and lash them together with rope as your base.",
+   "visual": "root blocks slide together on the water, ropes wrap around them"
+  },
+  {
+   "text": "Then you stack fresh reeds on top, each layer crossing the one below, so it locks together.",
+   "visual": "reed layers drop on in alternating directions, crisscross"
+  },
+  {
+   "text": "Trouble is, the bottom of the pile sits in the lake, and it slowly rots away.",
+   "visual": "side cutaway: bottom layers turn brown and shrink"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "villagers carry fresh reed bundles"
+  },
+  {
+   "text": "Roughly every three months, you add a fresh layer, more often in the rainy season.",
+   "visual": "new golden layer rolls across the top, counter 3 months"
+  },
+  {
+   "text": "So the island rarely gets thicker than three metres, rotting below and growing on top.",
+   "visual": "cutaway: layers move down like a conveyor, label 3 m"
+  },
+  {
+   "text": "But anything floating drifts wherever the wind pushes it.",
+   "visual": "wind lines, island starts sliding away, warning"
+  },
+  {
+   "text": "So you drive eucalyptus poles into the lake bed and rope the island to them.",
+   "visual": "poles hammer down, ropes pull taut, island stops"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly low across the finished island"
+  },
+  {
+   "text": "Because it floats, you can saw off a section and pole it somewhere new.",
+   "visual": "saw line splits island, piece with hut glides away"
+  },
+  {
+   "text": "Gus lands, feels the ground squish under his feet, and shoots straight back into the air.",
+   "visual": "Gus lands, reeds squash under him, Gus launches off with a surprised bubble"
+  },
+  {
+   "text": "For the grand finale, you add reed houses and boats, and repeat until there are about one hundred and twenty islands, each lasting around thirty years.",
+   "visual": "huts and boats pop up, many islands appear across the bay, counter 120"
+  },
+  {
+   "text": "And that, my friend, is how you design the Uros floating islands in Peru.",
+   "say": "And that, my friend, is how you design the Oo-rohs floating islands in Peru.",
+   "visual": "golden hour hero shot over the islands, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus perched on a reed boat prow, flapping"
+  }
+ ]
+}

@@ -30,12 +30,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- world: river, levees, cities ----------------
   const XN0 = XP - 16, XN1 = XP + 16, NOTCH = [XN0, XN1, 0, 46];       // riverbed cutaway in front of the east pier
-  const WATER = 0x93906a;
+  const WATER = 0x86aab0;
   const waterMat = new THREE.MeshStandardMaterial({ color: WATER, roughness: 0.4, metalness: 0.05, map: rippleTexture() });
   waterWithNotch(scene, waterMat, NOTCH);
   const patch = new THREE.Mesh(new THREE.PlaneGeometry(XN1 - XN0, NOTCH[3]), waterMat);
   patch.rotation.x = -Math.PI / 2; patch.position.set(XP, -0.6, NOTCH[3] / 2); patch.receiveShadow = true; scene.add(patch);
-  const sea = chop(scene, 0x8e8b64, 170, 52); sea.position.y = -0.45;
+  const sea = chop(scene, 0x7fa3a9, 170, 52); sea.position.y = -0.45;
 
   for (const sx of [-1, 1]) {
     kit.box(scene, [800, 12, 1800], sx < 0 ? 0xd8ccb2 : 0xcfd3a8, [sx * (SHORE + 400), LAND - 12, 0]);
@@ -141,12 +141,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   };
   const sandMat = new THREE.MeshStandardMaterial({ map: speck('#cdb27c', ['#b0955c', '#e6d3a4', '#9c8150', '#a88a58'], 520, 5, [5, 2], 4), roughness: 0.95 });
   const rockMat = new THREE.MeshStandardMaterial({ map: speck('#8d8a84', ['#6f6b65', '#a6a29b', '#5e5a55'], 160, 7, [4, 1], 3), roughness: 0.95, emissive: 0xffc070, emissiveIntensity: 0 });
-  const wMat = new THREE.MeshStandardMaterial({ color: 0x7f8c6a, transparent: true, opacity: 0.45, depthWrite: false, roughness: 0.3 });
-  const wallW = kit.mat(0x7f8a68);
+  const wMat = new THREE.MeshStandardMaterial({ color: 0x6f9aa6, transparent: true, opacity: 0.45, depthWrite: false, roughness: 0.3 });
+  const wallW = kit.mat(0x6f929a);
   const LAY = [
     { y0: BEDTOP, y1: -0.6, water: true },
-    { y0: -8, y1: BEDTOP, mat: sandMat, name: 'top' },
-    { y0: BED, y1: -8, mat: sandMat, name: 'sand' },
+    { y0: -10.5, y1: BEDTOP, mat: sandMat, name: 'top' },
+    { y0: BED, y1: -10.5, mat: sandMat, name: 'sand' },
     { y0: -27, y1: BED, mat: rockMat },
   ];
   const colFill = [], topLayer = [];
@@ -169,11 +169,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   bx(cut, XN0 - 1, XN1 + 1, -28, -27, -40, 47, kit.mat(0x6d6862));
   // scour columns (S5-S6): the top sand band, carved into a hole around a naive shallow pier
   const NCOL = 40, scourCols = [];
-  for (let i = 0; i < NCOL; i++) { const x0 = XN0 + i * (XN1 - XN0) / NCOL, x1 = x0 + (XN1 - XN0) / NCOL; const m = bx(cut, x0, x1, -8, BEDTOP, -40, 0, sandMat); m.userData.xc = (x0 + x1) / 2; scourCols.push(m); }
-  const stub = bx(scene, MX - 3, MX + 3, BEDTOP - 1, 3, -10, 0, kit.mat(0xb9ad97));
+  for (let i = 0; i < NCOL; i++) { const x0 = XN0 + i * (XN1 - XN0) / NCOL, x1 = x0 + (XN1 - XN0) / NCOL; const m = bx(cut, x0, x1, -10.5, BEDTOP, -40, 0, sandMat); m.userData.xc = (x0 + x1) / 2; scourCols.push(m); }
+  const stub = bx(scene, MX - 3, MX + 3, BEDTOP - 3, 3, -10, 0, kit.mat(0xb9ad97));
   const stubBase = stub.position.clone();
   const grains = [];
-  for (let n = 0; n < 46; n++) { const m = kit.box(cut, [0.35, 0.35, 0.35], 0, [0, 0, 0], { material: kit.mat(0xd9bf86), center: true }); m.castShadow = false; m.userData.p = [n * 0.61, 2 + (n % 6) * 0.9, n % 2 ? 1 : -1]; grains.push(m); }
+  for (let n = 0; n < 80; n++) { const m = kit.box(cut, [0.4, 0.4, 0.4], 0, [0, 0, 0], { material: kit.mat(0xd9bf86), center: true }); m.castShadow = false; m.userData.p = [n * 0.61, 2 + (n % 6) * 0.9, n % 2 ? 1 : -1]; grains.push(m); }
   const lblSand = L('LOOSE SAND', () => V3(MX - 10, -3.2, 1), 2.4);
   const lblRock = L('BEDROCK', () => V3(MX - 8, -21.5, 1.5), 2.6);
 
@@ -196,7 +196,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const shovels = workers.map(w => kit.rod(w, [0.25, 0.9, 0], [0.9, 0.05, 0], 0.06, 0x5a4632));
   const bubbles = [];
   const bubM = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 });
-  for (let n = 0; n < 30; n++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.2 + (n % 3) * 0.08, 8, 6), bubM); m.userData.p = [(n % 2 ? 1 : -1) * (CXH + 0.3 + (n % 4) * 0.25), -1 - (n * 1.3) % 7, n * 0.37]; scene.add(m); bubbles.push(m); }
+  for (let n = 0; n < 48; n++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.25 + (n % 3) * 0.1, 8, 6), bubM); m.userData.p = [(n % 2 ? 1 : -1) * (CXH + 0.3 + (n % 4) * 0.25), -1 - (n * 1.3) % 7, n * 0.37]; scene.add(m); bubbles.push(m); }
   const lblAir = L('COMPRESSED AIR', () => V3(MX, caisson.position.y + 5.2, 4), 2.0);
   // masonry courses that build the pier on the caisson roof
   const stone = cMat(0xd2c4ab, { metalness: 0, roughness: 0.9 });
@@ -216,6 +216,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(needle, [0.08, 0.95, 0.04], 0x111111, [0, 0.42, 0], { center: true });
   const pin = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), kit.mat(0x111111)); pin.position.z = 0.2; gauge.add(pin);
   gauge.visible = false;
+  const vent = [];
+  const ventM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.8 });
+  for (let n = 0; n < 14; n++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.35, 0), ventM); m.visible = false; scene.add(m); vent.push(m); }
   const ruler = new THREE.Group(); scene.add(ruler);
   const RX = MX + 10.5;
   kit.box(ruler, [0.35, -0.6 - BED, 0.35], 0xffffff, [RX, BED, 1]);
@@ -223,7 +226,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   ruler.children.forEach(m => (m.castShadow = false));
   const marker = kit.box(scene, [3, 0.3, 0.3], 0, [RX, 0, 1], { material: dimMat }); marker.castShadow = false;
   const lbl110 = L('110 FT', () => V3(RX + 3.4, marker.position.y + 1.4, 2), 2.4);
-  const lblBends = L('THE BENDS', () => V3(MX + 7.5, 7.2, 3), 2.0, WARN);
+  const lblBends = L('THE BENDS', () => V3(MX - 4, airlock.position.y + 3.6, 3), 2.0, WARN);
   // barge crane that lowers the caisson
   const barge = kit.box(scene, [22, 1.6, 10], 0x6b4f33, [MX, -1.3, -21]);
   const cr = kit.crane(scene, [MX, -19], 24, 26); cr.group.position.y = 0.3;
@@ -303,13 +306,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const archWorkers = [];
   for (let n = 0; n < 6; n++) { const p = kit.person(scene, [0, 0, 0], 0.45); p.visible = false; archWorkers.push(p); }
   const lblTow = L('TEMPORARY TOWERS', () => V3(XP, TW + 4, 0), 3.2);
-  const lblSteel = L('STEEL', () => V3(0, CROWN + RIB + 5.5, 3.6), 3.2);
+  const lblSteel = L('STEEL', () => V3(0, CROWN + RIB + 3.4, 3.6), 2.4);
 
   // ---------------- deck (S16+) ----------------
   const deck = new THREE.Group(); scene.add(deck); deck.visible = false;
   const roadM = kit.mat(0x8e8576), railM = kit.mat(0x3f4246), deckM = kit.mat(0x6f6a63);
   kit.box(deck, [2 * (XAB + 66), 0.6, 2 * DW], 0, [0, ROADY - 0.6, 0], { material: roadM });
-  for (const z of [-DW, DW]) { kit.box(deck, [2 * (XAB + 66), 0.9, 0.18], 0, [0, ROADY, z], { material: railM }); kit.box(deck, [2 * (XAB + 66), 0.5, 0.5], 0, [0, ROADY - 1.1, z], { material: deckM }); }
+  for (const z of [-DW, DW]) { kit.box(deck, [2 * (XAB + 66), 0.12, 0.12], 0, [0, ROADY + 0.7, z], { material: railM }); for (let x = -XAB - 66; x <= XAB + 66; x += 2) kit.box(deck, [0.1, 0.7, 0.1], 0x5a5a5a, [x, ROADY, z]); kit.box(deck, [2 * (XAB + 66), 0.5, 0.3], 0xa59d8c, [0, ROADY - 1.1, z]); }
   for (let x = -XAB - 60; x <= XAB + 60; x += 12) for (const z of [-DW, DW]) { kit.box(deck, [0.15, 2.4, 0.15], 0x2a2a2a, [x, ROADY, z]); kit.box(deck, [0.4, 0.4, 0.4], 0xffe2a0, [x, ROADY + 2.4, z]); }
   kit.box(deck, [2 * (XAB + 66), 0.4, 7.4], 0, [0, RAILY - 0.4, 0], { material: deckM });
   for (const z of [-2.1, -1.1, 1.1, 2.1]) kit.box(deck, [2 * (XAB + 66), 0.15, 0.15], 0x2a2a2a, [0, RAILY, z]);
@@ -389,7 +392,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S1-S4 timber bridge
     timber.forEach((g, i) => {
-      const t0 = T0(1) + 0.15 + i * (D(1) - 0.7) / 13;
+      const t0 = T0(1) + i * (D(1) - 0.7) / 13;
       g.visible = t >= t0 && t < T0(4) + 2.0;
       if (!g.visible) return;
       const up = prog(t, t0, 0.4, ease.back), down = prog(t, T0(4) + 0.2 + Math.abs(i - 6) * 0.04, 1.2, ease.in);
@@ -413,9 +416,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     scourCols.forEach(m => { m.visible = scourOn; });
     topLayer.forEach(m => { if (!m.userData.l) m.visible = !scourOn; });
     const sk = prog(t, T0(5) + 0.8, 2.6, ease.inOut);
-    if (scourOn) scourCols.forEach(m => { const d = Math.abs(m.userData.xc - MX); const dep = d < 3 ? 0.02 : sk * 1.9 * Math.max(0, 1 - (d - 3) / 9) + 0.0; const h = Math.max(0.05, 2 - dep); m.scale.y = h / 2; m.position.y = -8 + h / 2; });
-    stub.visible = scourOn; stub.position.set(MX, stubBase.y - sk * 0.8, stubBase.z); stub.rotation.z = sk * 0.06;
-    grains.forEach((m, n) => { const [ph, r, s] = m.userData.p; const a = t * 2.2 * s + ph; m.visible = t >= T0(5) + 0.5 && t < T0(7); m.position.set(MX + s * (4 + Math.cos(a) * r), BEDTOP - 0.8 + Math.abs(Math.sin(a)) * 2.6, -1.0 - (n % 5) * 0.7); m.rotation.set(a, a * 0.7, 0); });
+    if (scourOn) scourCols.forEach(m => { const d = Math.abs(m.userData.xc - MX); const dep = d < 3 ? 0.02 : sk * 3.8 * Math.max(0, 1 - (d - 3) / 10); const h = Math.max(0.05, 4.5 - dep); m.scale.y = h / 4.5; m.position.y = -10.5 + h / 2; });
+    stub.visible = scourOn; stub.position.set(MX, stubBase.y - sk * 1.2, stubBase.z); stub.rotation.z = sk * 0.09;
+    grains.forEach((m, n) => { const [ph, r, s] = m.userData.p; const a = t * 2.2 * s + ph; m.visible = t >= T0(5) + 0.5 && t < T0(7); m.position.set(MX + s * (4.5 + Math.cos(a) * r * 1.2), BEDTOP - 2.2 * sk + Math.abs(Math.sin(a)) * 3.2, -0.6 - (n % 5) * 0.5); m.rotation.set(a, a * 0.7, 0); });
     vis(lblSand, t, T0(5) + 0.9, T0(6)); if (lblSand.visible) kit.popScale(lblSand, popK(t, T0(5) + 0.9));
     vis(lblRock, t, T0(6) + 0.3, T0(7)); if (lblRock.visible) kit.popScale(lblRock, popK(t, T0(6) + 0.3));
     rockMat.emissiveIntensity = t >= T0(6) && t < T0(7) + 0.3 ? 0.35 * Math.max(0, Math.sin((t - T0(6)) * 4)) : 0;
@@ -449,7 +452,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     ruler.visible = t >= T0(10) && t < T0(11); marker.visible = ruler.visible; marker.position.y = cb;
     vis(lbl110, t, at110, T0(11)); if (lbl110.visible) kit.popScale(lbl110, popK(t, at110));
     gauge.visible = t >= T0(11) && t < T0(12);
-    gauge.position.set(MX + PW + 2.6, topY + 2.6, 4.2);
+    vent.forEach((m, n) => { const k = ((t * 0.9 + n / vent.length) % 1); m.visible = gauge.visible; m.position.set(MX - 1.6 + Math.sin(n * 2.3) * k * 2.5, airlock.position.y + 1.1 + k * 5, -3 + Math.cos(n * 1.7) * k * 2.5); m.scale.setScalar(0.5 + k * 2.2); });
+    gauge.position.set(MX + 1.8, topY + 1.3, 5.6);
     needle.rotation.z = Math.PI * 0.75 - Math.PI * 1.5 * (0.35 + 0.55 * prog(t, T0(11) + 0.2, 2.2, ease.out)) + Math.sin(t * 17) * 0.03;
     vis(lblBends, t, T0(11) + 2.4, T0(12)); if (lblBends.visible) kit.popScale(lblBends, popK(t, T0(11) + 2.4));
 
@@ -463,7 +467,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const towOn = t >= T0(12) && t < T0(16);
     towers.forEach((g, i) => { g.visible = towOn; if (towOn) g.scale.y = Math.max(0.01, prog(t, T0(12) + i * 0.1, 0.6, ease.back)); (g.userData.back || []).forEach(r => (r.visible = towOn && t > T0(12) + 0.6)); });
     links.visible = towOn && t >= T0(13); if (links.visible) updateLinks();
-    steelMat.emissiveIntensity = 1.4 * Math.max(0, Math.sin(clamp((t - tClose + 0.1) / 0.7) * Math.PI));
+    steelMat.emissiveIntensity = 0;
     archWorkers.forEach((p, n) => { const s = n % 3, end = n < 3 ? 0 : 1; p.visible = t >= T0(13) && t < T0(16) && H[s] > 0.05 && H[s] < 0.49; if (p.visible) { const q = tipPos(s, end, 1, RZ[1 + (n % 2)]); const back = end ? 1.2 : -1.2; p.position.set(q.x + back, q.y + 0.2, q.z + 0.9); p.rotation.y = n; } });
     vis(lblTow, t, T0(13) + 1.4, T0(14)); if (lblTow.visible) kit.popScale(lblTow, popK(t, T0(13) + 1.4));
     vis(lblSteel, t, T0(14) + 0.6, T0(15)); if (lblSteel.visible) kit.popScale(lblSteel, popK(t, T0(14) + 0.6));
@@ -486,8 +490,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(15) && t < T0(16)) {
       gOn = true; const tp = V3(archX(0, 0.61), archY(0, 0.61, 1) + 0.38, RZ[3]);
       const k = prog(t, T0(15), 1.3, ease.out);
-      gus.position.set(tp.x + lerp(14, 0, k), tp.y + lerp(9, 0, k), tp.z + lerp(12, 0, k));
-      gus.rotation.set(0, k > 0.98 ? 0.9 + Math.sin(t * 2.5) * 0.15 : -0.6, 0); gus.userData.flap(t, k < 0.98);
+      gus.position.set(tp.x + lerp(-14, 0, k), tp.y + lerp(9, 0, k), tp.z + lerp(12, 0, k));
+      gus.rotation.set(0, k > 0.98 ? -2.1 + Math.sin(t * 2.5) * 0.15 : 0.7, 0); gus.userData.flap(t, k < 0.98);
     } else if (t >= T0(18) + 0.4) {
       gOn = true; const k = prog(t, T0(18) + 0.4, 2.2, ease.out);
       gus.position.set(GP.x + lerp(-20, 0, k), GP.y + lerp(10, 0, k), GP.z + lerp(16, 0, k)); gus.rotation.set(0, k > 0.98 ? 1.0 + Math.sin(t * 2) * 0.2 : 0.4, 0); gus.userData.flap(t, k < 0.98);
@@ -518,29 +522,29 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pB = boatPath.B, pA = boatPath.A;
   dir
     // S0 hook: swing around a paddle steamer, from the spinning wheel to the smoking stacks
-    .follow(0, (t, u) => { const p = pA(t), a = lerp(0.9, 2.0, u), r = lerp(12.5, 18, u); return { pos: [p.x - Math.sin(a) * r, lerp(2.2, 7.5, u), p.z + Math.cos(a) * r], look: [p.x, lerp(1.5, 5, u), p.z + lerp(11, -5, ease.inOut(u))] }; })
+    .follow(0, (t, u) => { const p = pA(t), a = lerp(0.9, 2.0, u), r = lerp(14, 18, u); return { pos: [p.x - Math.sin(a) * r, lerp(2.2, 7.5, u), p.z + Math.cos(a) * r], look: [p.x, lerp(1.5, 5, u), p.z + lerp(11, -5, ease.inOut(u))] }; })
     // S1 timber spans march across
-    .follow(T0(1), (t, u) => ({ pos: mv([-112, 9, 17], [42, 10, 15], u), look: mv([-86, 3, 0], [84, 3, 0], u) }))
+    .follow(T0(1), (t, u) => ({ pos: mv([-104, 9, 19], [42, 10, 15], u), look: mv([-128, 5, -6], [84, 3, 0], u) }))
     // S2-S3 the steamboat meets the low bridge
     .follow(T0(2), (t, u) => { const p = pB(t); return { pos: [p.x + lerp(15, 19, u), lerp(5, 9, u), p.z + lerp(4, -9, u)], look: [p.x + 2, lerp(4, 6, u), p.z - lerp(9, 14, u)] }; })
     // S4 three huge arches
-    .follow(T0(4), (t, u) => ({ pos: mv([-150, 16, 112], [55, 9, 78], u), look: mv([-60, 8, 0], [35, 8, 0], u) }))
+    .follow(T0(4), (t, u) => ({ pos: mv([-112, 20, 78], [92, 23, 86], u, ease.linear), look: mv([-90, 9, 0], [84, 9, 0], u, ease.linear) }))
     // S5-S6 riverbed cutaway, tilting down to bedrock
-    .follow(T0(5), (t, u) => ({ pos: mv([MX + 10, 6, 36], [MX - 6, 1.5, 22], u), look: mv([MX, -6, -4], [MX - 2, -16, -6], u) }))
+    .follow(T0(5), (t, u) => ({ pos: mv([MX + 13, 3.2, 31], [MX - 9, 1.3, 17], u, ease.linear), look: mv([MX + 2, -7, -3], [MX - 3, -15, -4], u, ease.linear) }))
     // S7-S8 the iron box comes down
-    .follow(T0(7), (t, u) => ({ pos: mv([MX + 22, 11, 40], [MX + 8, 2.0, 26], u), look: mv([MX, 6, 0], [MX, -4, -2], u) }))
+    .follow(T0(7), (t, u) => { const b = caisBottom(t), a = lerp(0.95, -0.55, u), r = lerp(22, 14, u); return { pos: [MX + Math.sin(a) * r, Math.max(1.6, b + 0.8), Math.cos(a) * r + 2], look: [MX, b + 1.4, -1] }; })
     // S9 in front of the working chamber
     .follow(T0(9), (t, u) => { const b = caisBottom(t); return { pos: [MX + lerp(8, -6, ease.cruise(u)), b + 1.9, lerp(12, 10, u)], look: [MX + lerp(-2, 2, u), b + 0.8, -4] }; })
     // S10 depth gauge
     .follow(T0(10), (t, u) => ({ pos: mv([MX + 15, -4, 32], [MX + 7, -12, 20], u), look: mv([MX + 5, -11, -3], [MX + 7, -15, -3], u) }))
     // S11 the airlock and the pressure gauge
-    .follow(T0(11), (t, u) => ({ pos: mv([MX + 12, 8, 19], [MX + 6, 4.5, 13], u), look: mv([MX + 2, 1, -2], [MX + 1, -5, -3], u) }))
+    .follow(T0(11), (t, u) => { const a = lerp(0.85, -0.6, u), r = lerp(17, 11.5, u); return { pos: [MX + Math.sin(a) * r, lerp(7, 3.2, u), Math.cos(a) * r + 2], look: [MX, lerp(1.5, -2.5, u), -1.5] }; })
     // S12-S13 piers stand, arches cantilever out
-    .follow(T0(12), (t, u) => ({ pos: mv([XP + 16, 21, 24], [-12, 13, 36], u), look: mv([XP, 17, 0], [-34, 9, 0], u) }))
+    .follow(T0(12), (t, u) => ({ pos: mv([XP + 12, 20, 17], [6, 17, 78], u, k => 1 - (1 - k) * (1 - k)), look: mv([XP, 18, 0], [0, 12, 0], u, k => 1 - (1 - k) * (1 - k)) }))
     // S14 centre span closes
-    .follow(T0(14), (t, u) => ({ pos: mv([-13, 9.5, 15], [6, 13.5, 9.5], u), look: mv([-3, 11.5, 0], [0, 12.8, 0], u) }))
+    .follow(T0(14), (t, u) => ({ pos: mv([-13, 9.5, 15], [8, 12, 15], u), look: mv([-3, 11.5, 0], [0, 13.6, 0], u) }))
     // S15 Gus on the half-built arch
-    .follow(T0(15), (t, u) => { const tp = V3(archX(0, 0.61), archY(0, 0.61, 1), RZ[3]); return { pos: mv([tp.x + 13, tp.y + 6, tp.z + 15], [tp.x + 4.5, tp.y + 1.6, tp.z + 7], u), look: [tp.x - lerp(2, 0, u), tp.y + 0.6, tp.z - 1] }; })
+    .follow(T0(15), (t, u) => { const tp = V3(archX(0, 0.61), archY(0, 0.61, 1), RZ[3]); return { pos: mv([tp.x - 11, tp.y + 4.5, tp.z + 14], [tp.x - 4.5, tp.y + 1.3, tp.z + 8], u), look: [tp.x + 1.2, tp.y + 0.6, tp.z - 0.5] }; })
     // S16 the elephant
     .follow(T0(16), (t, u) => { const x = ex(t); return { pos: [x + 9 - 3 * u, ROADY + 3.2, 12 - 2 * u], look: [x - 2, ROADY + 1.3, 0] }; })
     // S17 fourteen locomotives

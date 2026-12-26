@@ -1,0 +1,25 @@
+{
+ "building": "Baths of Caracalla",
+ "city": "Rome",
+ "architect": "unknown (imperial Roman builders)",
+ "year": 216,
+ "facts": [
+  {"claim": "Built between AD 212 and 216 (some sources give 211/212 to 216/217); dedicated in 216", "value": [212, 216], "source": "https://www.wikiwand.com/en/articles/Baths_of_Caracalla"},
+  {"claim": "Dedicated in 216; outer precinct completed later", "source": "https://www.getty.edu/cona/CONAFullSubject.aspx?subid=700009231"},
+  {"claim": "Construction took about 4 years (212 to 216)", "value": 4, "derived": true, "source": "https://www.wikiwand.com/en/articles/Baths_of_Caracalla"},
+  {"claim": "Daily capacity estimated at 6,000 to 8,000 bathers", "value": 8000, "source": "https://www.wikiwand.com/en/articles/Baths_of_Caracalla"},
+  {"claim": "Up to 8,000 bathers per day, about 1,600 at one time", "value": 1600, "source": "https://smarthistory.org/baths-of-caracalla"},
+  {"claim": "Olympiodorus (via Photius) records seats for 1,600 bathers", "source": "https://penelope.uchicago.edu/~grout/encyclopaedia_romana/romanurbs/bathscaracalla.html"},
+  {"claim": "Complex covers about 25 hectares; overall footprint about 337 x 328 m", "value": 25, "source": "https://vici.org/vici/7894"},
+  {"claim": "Main bath building about 228 x 116 m", "source": "https://vici.org/vici/7894"},
+  {"claim": "Fed by a dedicated aqueduct, the Aqua Antoniniana, a branch of the Aqua Marcia", "source": "https://pleiades.stoa.org/places/423561"},
+  {"claim": "The aqueduct filled 18 cisterns on the southern side of the complex", "value": 18, "source": "https://www.wikiwand.com/en/articles/Baths_of_Caracalla"},
+  {"claim": "Hypocaust: floors raised on brick or stone piers (pilae) so furnace heat ran underneath; hollow wall tubes (tubuli) carried hot air up the walls", "source": "https://www.worldhistory.org/Roman_Baths/"},
+  {"claim": "Caldarium heated by air drawn under its floor from furnaces, rising through hollow bricks in the walls; roofed by a concrete dome, room about 115 ft wide", "source": "https://www.pbs.org/wgbh/nova/lostempires/roman/caldarium.html"},
+  {"claim": "Around 50 furnaces (ovens), fed with tonnes of wood brought through underground tunnels", "value": 50, "source": "https://www.archaeology.org/issues/338-"},
+  {"claim": "Tunnels for fuel and workers moving beneath the baths, out of sight of bathers", "source": "https://www.irishtimes.com/news/roundabouts-in-tunnels-and-other-bathing-essentials-1.3263"},
+  {"claim": "About two miles of service tunnels, big enough for carts", "source": "https://www.thehistoryblog.com/?p=22128"},
+  {"claim": "Tunnels beneath the baths now open to visitors; fires kept burning with large amounts of wood", "source": "https://www.smithsonianmag.com/smart-news/you-can-now-tour-tunnels-beneath-romes-baths-caracalla-180972457/"},
+  {"claim": "Halls roofed with massive concrete vaults and domes", "source": "https://www.thecollector.com/baths-caracalla-public-baths-rome/"}
+ ]
+}

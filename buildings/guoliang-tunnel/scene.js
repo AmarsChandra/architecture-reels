@@ -232,7 +232,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gus = kit.pigeon(scene, 1.4); gus.visible = false;
   const gusMats = []; gus.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); gusMats.push({ m: o.material, c0: o.material.color.clone() }); } });
   const dustCloud = []; { for (let n = 0; n < 7; n++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), kit.mat(0xd8c4a8, { transparent: true, opacity: 0.6, unique: true })); m.castShadow = false; m.visible = false; scene.add(m); dustCloud.push({ m, a: n * 0.9, r: 0.5 + (n % 3) * 0.35 }); } }
-  const gusTop = { x: -120, y: TOP, z: -2.5 };
+  const gusTop = { x: -120, y: TOP, z: -6 };
+  { const r = rng(91), g = [], bl = [];   // rocks, tufts and a few goats around Gus's final perch
+    for (let n = 0; n < 70; n++) { const x = gusTop.x - 22 + r() * 44, z = -1.5 - r() * 18; if (Math.hypot(x - gusTop.x, z - gusTop.z) < 1.6) continue; const sz = 0.25 + r() * 0.9; g.push(cbox(x, x + sz * 1.3, TOP - 0.2, TOP + sz, z, z + sz, ROCK[n % 7].clone().multiplyScalar(0.85 + 0.3 * r()).getHex(), 0x9aa36a)); }
+    for (let n = 0; n < 50; n++) { const x = gusTop.x - 24 + r() * 48, z = -1.5 - r() * 18; if (Math.hypot(x - gusTop.x, z - gusTop.z) < 2) continue; bl.push([x, TOP + 0.2, z, 0.4 + r() * 0.7]); }
+    const m = new THREE.Mesh(mergeGeometries(g), vcMat()); m.castShadow = m.receiveShadow = true; scene.add(m); bushes(scene, bl); }
+  const grazers = []; for (let n = 0; n < 5; n++) grazers.push(goat(kit, scene, n % 2 ? 0xf1ece2 : 0x8a6a4a));
 
   // ---------------- labels ----------------
   const L = (txt, h, opt) => { const s = kit.label(scene, txt, [0, 0, 0], h, opt); s.visible = false; return s; };
@@ -362,10 +367,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (t > T0(15) + 2.4) gus.position.y += Math.abs(Math.sin(t * 16)) * 0.08;
     } else if (si >= 20) {
       gusMats.forEach(({ m, c0 }) => m.color.copy(c0));
-      const k = prog(t, T0(20) + 2.0, 2.2, ease.out); gOn = t >= T0(20) + 2.0;
+      const k = prog(t, T0(20) + 1.0, 2.2, ease.out); gOn = t >= T0(20) + 1.0;
       gus.position.set(gusTop.x + lerp(-40, 0, k), gusTop.y + lerp(26, 0, k), gusTop.z + lerp(40, 0, k)); gus.rotation.y = lerp(0.8, -0.6, k) + (k >= 1 ? Math.sin(t * 2.5) * 0.2 : 0); gus.userData.flap(t, k < 0.98);
     }
     gus.visible = gOn;
+    grazers.forEach((g, n) => { const a = t * 0.25 + n * 1.3; g.position.set(gusTop.x - 9 + n * 4.5 + Math.sin(a) * 2, TOP + Math.abs(Math.sin(t * 7 + n)) * 0.1, gusTop.z - 7 - (n % 3) * 3 + Math.cos(a) * 1.5); g.rotation.y = -a; g.userData.legs.forEach((l, j) => (l.rotation.z = Math.sin(t * 10 + j * 1.6) * 0.4)); });
     dustCloud.forEach((d, n) => { const f = t - (T0(15) + 2.0); d.m.visible = si === 15 && f > 0 && f < 1.8; if (!d.m.visible) return; const R = d.r + f * 0.9; d.m.position.set(LEDGE.x + Math.cos(d.a) * (0.5 + f * 0.6), LEDGE.y + 0.9 + f * 0.5 + (n % 2) * 0.3, LEDGE.z + Math.sin(d.a) * (0.4 + f * 0.4)); d.m.scale.setScalar(Math.min(1.6, R)); d.m.material.opacity = 0.6 * (1 - f / 1.8); });
     show(bubView, t, T0(15) + 1.0, T0(15) + 2.0); show(bubCough, t, T0(15) + 2.8, T0(16));
     show(lbl30, t, t30, T0(17));
@@ -373,7 +379,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S17+ traffic
     fleet.forEach(f => { const x = vehX(f, t); f.g.visible = t >= T0(17) && x > TX0 + 6 && x < 700; if (f.g.visible) placeVeh(f.g, x); });
     show(lblOpen, t, t1977, T0(18)); show(lbl12, t, t12, T0(19)); show(lbl54, t, t12 + 1.2, T0(19));
-    show(title, t, T0(20) + 0.4, T0(21) + 0.2); show(sub, t, T0(20) + 0.9, T0(21) + 0.2);
+    show(title, t, T0(20) + 0.4, T0(21) - 0.2); show(sub, t, T0(20) + 0.9, T0(21) - 0.2);
     show(bubNext, t, T0(21) + 0.6, 1e9);
   });
 
@@ -406,7 +412,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(17), (t, u) => { const x = Math.max(TX1 + 4, vx(fleet[0], t)); const a = lerp(0.35, 2.3, u), R = lerp(16, 12, u), cx = x + Math.cos(a) * R; return { pos: [cx, Math.max(roadY(cx), roadY(x)) + lerp(7, 3.5, u), -5 + Math.sin(a) * R], look: [x - 4, roadY(x - 4) + 1.5, -5] }; })
     .follow(T0(18), (t, u) => { const x = vx(rideCar, t) + 11; return { pos: [x, yL(x) + 3.4, -5], look: [x - 22, yL(x - 22) + 1.6, -5] }; })
     .follow(T0(19), (t, u) => { const x = vx(fleet[2], t); return { pos: [x + lerp(20, -4, u), yL(x) + 6.5, 17], look: [x - 6, yL(x - 6) + 1.5, -4] }; })
-    .add({ t0: T0(20), from: { pos: [60, 74, 86], look: [-40, 66, 0] }, to: { pos: [gusTop.x + 4.5, TOP + 2.6, 7], look: [gusTop.x, TOP - 0.6, gusTop.z] }, push: 0, drift: 0 });
+    .follow(T0(20), t => {
+      const orb = a => { const R = lerp(10, 7.5, clamp((a - 0.9) / -1.5)); return [gusTop.x + Math.sin(a) * R, TOP + lerp(5.8, 4.4, clamp((a - 0.9) / -1.5)), gusTop.z + Math.cos(a) * R]; };
+      const gl = [gusTop.x, TOP - 1.6, gusTop.z];
+      if (t < T0(21)) { const k = ease.cruise(clamp((t - T0(20)) / (T0(21) - T0(20)))), p1 = orb(0.9);
+        return { pos: [lerp(120, p1[0], k), lerp(64, p1[1], k), lerp(30, p1[2], Math.pow(k, 0.7))], look: [lerp(60, gl[0], k), lerp(58, gl[1], k), lerp(-2, gl[2], k)] }; }
+      const a = lerp(0.9, -0.6, clamp((t - T0(21)) / (timing.duration - T0(21)))); return { pos: orb(a), look: gl };
+    });
 
   dir.punch([T0(3), T0(5), t720, t8, t1972, t13, T0(10), t30, t1977, t12, T0(20) + 0.4].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

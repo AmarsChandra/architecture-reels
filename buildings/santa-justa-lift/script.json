@@ -1,0 +1,85 @@
+{
+ "slug": "santa-justa-lift",
+ "title": "How the Santa Justa Lift was designed",
+ "sentences": [
+  {
+   "text": "Your job is to get people from Lisbon's low downtown up to the hilltop, without a single exhausting climb.",
+   "visual": "hook: fast fly-through of steep street, low town vs high hill, crowd"
+  },
+  {
+   "text": "So you start simple, and just let everyone walk up the hill.",
+   "visual": "crowd trudges up a steep stepped street"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "walkers slow down, one stops, sweat bubble"
+  },
+  {
+   "text": "That slope is brutal, and the blocks of Baixa are packed so tight that no gentle zigzag road can squeeze through.",
+   "say": "That slope is brutal, and the blocks of Bye-sha are packed so tight that no gentle zigzag road can squeeze through.",
+   "visual": "top-down dense grid, zigzag road line tries and hits blocks"
+  },
+  {
+   "text": "So you stop going sideways, and go straight up instead.",
+   "visual": "arrow up, tower footprint appears in the street"
+  },
+  {
+   "text": "You plant an iron tower right in the low street, forty five metres tall.",
+   "visual": "tower rises, 45 m label"
+  },
+  {
+   "text": "Trouble is, one lift car means one painfully long line.",
+   "visual": "single car, long queue snakes down the street"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on tower base"
+  },
+  {
+   "text": "You fit two wooden cars inside, side by side, and each one carries twenty nine people.",
+   "visual": "x-ray: two cars moving opposite, 2 x 29 label"
+  },
+  {
+   "text": "But the top of your tower still floats in mid air, nowhere near the hill.",
+   "visual": "gap between tower top and hill, warning"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "camera at top of tower looking at hill"
+  },
+  {
+   "text": "You throw an iron bridge from the top straight across to Carmo, so riders step out onto the square.",
+   "say": "You throw an iron bridge from the top straight across to Car-moo, so riders step out onto the square.",
+   "visual": "walkway extends across to the hill, people walk over"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly along lattice"
+  },
+  {
+   "text": "Plain iron in an old city would look like scaffolding, so you dress the whole lattice in pointed Gothic arches.",
+   "visual": "arches and tracery pop onto tower faces"
+  },
+  {
+   "text": "Gus the pigeon refuses to queue, flies up for free, and still gets beaten to the top by a car full of tourists.",
+   "visual": "Gus flaps up beside tower, car overtakes him, riders wave"
+  },
+  {
+   "text": "For the grand finale, you need muscle to haul those cars, so you start with a big puffing steam engine.",
+   "visual": "steam engine house with chimney smoke puffs, cars move"
+  },
+  {
+   "text": "A few years later, you swap the steam for electric motors, and the lift glides on without the smoke.",
+   "visual": "smoke stops, electric glow, cars glide"
+  },
+  {
+   "text": "And that, my friend, is how you design the Santa Justa Lift in Lisbon.",
+   "say": "And that, my friend, is how you design the Santa Zhooshta Lift in Lisbon.",
+   "visual": "golden hour hero orbit, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the observation deck"
+  }
+ ]
+}

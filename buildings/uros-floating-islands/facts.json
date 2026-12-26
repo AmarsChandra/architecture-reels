@@ -1,0 +1,75 @@
+{
+ "building": "Uros Floating Islands",
+ "city": "Lake Titicaca, near Puno, Peru",
+ "architect": "The Uros (Uru) people",
+ "year": null,
+ "facts": [
+  {
+   "claim": "Lake Titicaca surface elevation is 3,812 m (12,507 ft); Guinness lists it as the highest commercially navigable lake at 3,810 m",
+   "value": 3812,
+   "source": "https://en.wikipedia.org/wiki/Lake_Titicaca ; https://www.guinnessworldrecords.com/world-records/highest-commercially-navigable-lake"
+  },
+  {
+   "claim": "Rounded: the lake sits about 3,800 m above sea level (from 3,810-3,812 m)",
+   "value": 3800,
+   "derived": true,
+   "source": "rounded from the 3,812 m surface elevation"
+  },
+  {
+   "claim": "The islands are made of totora reed, which grows in the shallows of the lake",
+   "source": "https://en.wikipedia.org/wiki/Uru_people ; https://www.smithsonianmag.com/travel/people-peru-live-manmade-islands-constructed-plants-180956218/"
+  },
+  {
+   "claim": "Totora roots interweave into a dense natural layer called khili, about one to two metres thick, the main flotation and stability of the islands",
+   "value": [1, 2],
+   "source": "https://en.wikipedia.org/wiki/Uru_people (via mirror https://graphsearch.epfl.ch/en/concept/1567125); IRBnet paper spells it 'kile', roots 1-2 m: https://www.irbnet.de/daten/iconda/CIB21650.pdf"
+  },
+  {
+   "claim": "The base is large pallets/blocks of floating totora roots tied together with ropes and covered in multiple layers of totora reeds",
+   "source": "https://en.wikipedia.org/wiki/Uru_people ; https://theculturetrip.com/south-america/peru/articles/the-process-of-building-huts-on-the-uros-island-peru"
+  },
+  {
+   "claim": "Fresh reeds are laid on top in a crisscross pattern",
+   "source": "https://theculturetrip.com/south-america/peru/articles/the-process-of-building-huts-on-the-uros-island-peru"
+  },
+  {
+   "claim": "The bottom reeds rot in the water, so new reeds are added on top roughly every three months, more often in the rainy season",
+   "value": 3,
+   "unit": "months",
+   "source": "https://theculturetrip.com/south-america/peru/articles/10-things-you-should-know-before-visiting-the-uros-floating-islands ; https://en.wikipedia.org/wiki/Uru_people"
+  },
+  {
+   "claim": "An island is typically not more than about 3 metres thick (Smithsonian: reed mats up to 12 ft, about 3.7 m)",
+   "value": 3,
+   "unit": "m",
+   "source": "https://artsandculture.google.com/story/VwUBJ9AiJwuuUQ ; https://www.smithsonianmag.com/travel/people-peru-live-manmade-islands-constructed-plants-180956218/"
+  },
+  {
+   "claim": "Islands are anchored with ropes attached to eucalyptus poles driven into the bottom of the lake",
+   "source": "https://en.wikipedia.org/wiki/Uru_people ; https://theculturetrip.com/south-america/peru/articles/the-process-of-building-huts-on-the-uros-island-peru"
+  },
+  {
+   "claim": "Because they float, sections of an island can be cut off and moved and re-anchored elsewhere",
+   "source": "https://www.discovermagazine.com/planet-earth/visit-the-artificial-islands-floating-on-lake-titicaca"
+  },
+  {
+   "claim": "There are about 120 floating islands (counts vary by source and by what is counted)",
+   "value": 120,
+   "source": "https://en.wikipedia.org/wiki/Uru_people (via https://graphsearch.epfl.ch/en/concept/1567125) ; https://www.discovermagazine.com/planet-earth/visit-the-artificial-islands-floating-on-lake-titicaca"
+  },
+  {
+   "claim": "A well-maintained island lasts about 30 years (25-30) before a new one has to be built",
+   "value": 30,
+   "unit": "years",
+   "source": "https://www.smithsonianmag.com/travel/people-peru-live-manmade-islands-constructed-plants-180956218/"
+  },
+  {
+   "claim": "Totora is also used to build the houses and boats on the islands",
+   "source": "https://en.wikipedia.org/wiki/Uru_people"
+  },
+  {
+   "claim": "Most islands lie in the bay of Puno, about 5 km from the city",
+   "source": "https://en.wikipedia.org/wiki/Uru_people"
+  }
+ ]
+}

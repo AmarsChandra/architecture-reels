@@ -102,7 +102,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const h = Math.max(0, 2.6 * (1 - rr / 4.4)) * (0.55 + r() * 0.45);
     const m = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), rockM); m.castShadow = m.receiveShadow = true; scene.add(m);
     const fin = new THREE.Vector3(Hx + Math.cos(a) * rr, RY + h + s * 0.5, Hz + Math.sin(a) * rr);
-    const scat = new THREE.Vector3(fin.x - 7 - r() * 10, RY - 1.4, fin.z + (r() - 0.5) * 14);
+    const scat = new THREE.Vector3(fin.x - 4 - r() * 8, RY - 1.4, fin.z - 2 + (r() - 0.6) * 16);
     rocks.push({ m, fin, scat, src: i % 2 ? 1 : -1, rot: [r() * 6, r() * 6] });
   }
   rocks.sort((a, b) => a.fin.y - b.fin.y);
@@ -295,7 +295,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S1-S3 heap: dumped, then washed away by the tide
     const heapOn = t >= T0(1) - 0.05 && t < T0(4);
     dumpCanoes.forEach((c, n) => { c.visible = t >= T0(1) - 0.05 && t < T0(4); c.position.y = RY + 0.5 + Math.sin(t * 2 + n) * 0.07; });
-    const wx = lerp(30, -40, prog(t, T0(3) + 0.15, D(3) * 0.75, ease.linear));
+    const wx = lerp(30, -40, prog(t, T0(3) + 0.15, D(3) * 0.95, ease.linear));
     wave.visible = t >= T0(3) && t < T0(4); wave.position.set(Hx + wx, 0, Hz); wave.scale.y = 1 + 0.15 * Math.sin(t * 9);
     rocks.forEach((k, i) => {
       k.m.visible = heapOn;
@@ -304,7 +304,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const src = new THREE.Vector3(Hx + k.src * 8, RY + 1.6, Hz + 5 * k.src);
       const p = src.clone().lerp(k.fin, kk); p.y += Math.sin(kk * Math.PI) * 3.5;
       if (t < ta) k.m.visible = false;
-      const tw = T0(3) + 0.15 + clamp((30 - (k.fin.x - Hx)) / 70) * D(3) * 0.75, w = prog(t, tw, 1.1, ease.inOut);
+      const tw = T0(3) + 0.15 + clamp((30 - (k.fin.x - Hx)) / 70) * D(3) * 0.95, w = prog(t, tw, 1.6, ease.inOut);
       if (w > 0) p.copy(k.fin).lerp(k.scat, w), p.y += Math.sin(w * Math.PI) * 1.2;
       k.m.position.copy(p); k.m.rotation.set(k.rot[0] + w * 5, k.rot[1] + kk * 3, 0);
     });
@@ -333,7 +333,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     loose.forEach(({ m, it }, n) => {
       m.visible = t >= T0(7) && t < T0(9) + 0.2;
       const base = new THREE.Vector3(Hx - 0.2, RY + 0.4 + it.row * 0.7, Hz - 1.6 + it.k * 0.8);
-      const roll = prog(t, T0(7) + 0.9 + n * 0.12, 1.4, ease.out) * (it.row > 0 || n !== 1 ? 1 : 0);
+      const roll = prog(t, T0(7) + 0.9 + n * 0.15, 2.6, ease.out) * (it.row > 0 || n !== 1 ? 1 : 0);
       const side = (it.k - 1) >= 0 ? 1 : -1, dist = (2.2 + it.row * 1.8) * roll;
       m.position.set(base.x + (n - 2.5) * 0.4 * roll, lerp(base.y, RY + 0.4, roll), base.z + side * dist);
       m.rotation.x = -side * dist / 0.4;
@@ -439,10 +439,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: 0, from: { pos: [-98, 2.3, 98], look: [-70, 0.6, 66] }, to: { pos: [-6, 3.6, 14], look: [Hx + 4, 1.6, Hz] }, ease: ease.linear, push: 0, drift: 0.12 })
     .add({ t0: T0(1), from: { pos: [Hx + 15, 7.5, Hz + 16], look: [Hx, 0.8, Hz] }, to: { pos: [Hx + 9, 4.6, Hz + 11], look: [Hx, 1.0, Hz] }, drift: 0.35 })
     .add({ t0: T0(2), from: { pos: [Hx + 9, 4.4, Hz + 9], look: [Hx, 2.3, Hz] }, to: { pos: [Hx + 4.2, 3.4, Hz + 4.6], look: [Hx, 2.6, Hz] }, push: 0.04, drift: 0.2 })
-    .add({ t0: T0(3), from: { pos: [Hx - 22, 7, Hz + 14], look: [Hx + 2, 0.5, Hz] }, to: { pos: [Hx - 15, 4.2, Hz + 9], look: [Hx - 2, 0.3, Hz] }, drift: 0.3 })
+    .add({ t0: T0(3), from: { pos: [Hx - 22, 7, Hz + 14], look: [Hx + 2, 0.5, Hz] }, to: { pos: [Hx - 13, 3.8, Hz + 8], look: [Hx - 3, 0.3, Hz] }, drift: 0.55 })
     .add({ t0: T0(4), orbit: { center: [Qx, 0, Qz - 4], radius: 60, radius2: 21, height: 16, height2: 6.5, a0: 1.1, a1: -0.55, lookY: 6 }, push: 0 })
     .add({ t0: T0(6), from: { pos: [BC[0] + 9, 3.4, BC[2] + 8], look: [BC[0], 0.8, BC[2]] }, to: { pos: [BC[0] + 1.0, 2.0, BC[2] + 5.2], look: [BC[0] + 1.5, 1.0, BC[2]] }, push: 0.04, drift: 0.7 })
-    .add({ t0: T0(7), from: { pos: [Hx + 9, 4.2, Hz + 7], look: [Hx, 0.8, Hz] }, to: { pos: [Hx + 4.8, 2.4, Hz + 3.6], look: [Hx, 0.5, Hz] }, push: 0.05, drift: 0.35 })
+    .add({ t0: T0(7), from: { pos: [Hx + 9, 4.2, Hz + 7], look: [Hx, 0.8, Hz] }, to: { pos: [Hx + 5.2, 2.6, Hz + 4.2], look: [Hx, 0.5, Hz] }, push: 0.05, drift: 0.75 })
     .add({ t0: T0(9), orbit: { center: [Hx, 0, Hz], radius: 19, radius2: 14, height: 9, height2: 5.5, a0: 0.9, a1: -0.5, lookY: 1.2 }, push: 0 })
     .add({ t0: T0(10), orbit: { center: [Hx, 0, Hz], radius: 15, radius2: 60, height: 11, height2: 42, a0: 0.7, a1: -1.6, lookY: 0.5 }, ease: k => 0.35 * k + 0.65 * k * k, push: 0 })
     .add({ t0: T0(12), orbit: { center: [10, 0, -30], radius: 125, radius2: 95, height: 62, height2: 40, a0: 0.95, a1: -0.25, lookY: 0 }, push: 0 })
@@ -452,7 +452,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(17), from: { pos: [gx + 6.5, gTop + 4.6, gz + 7.5], look: [gx + 1.2, gTop + 0.4, gz] }, to: { pos: [gx + 3.0, gTop + 3.0, gz + 4.6], look: [gx + 1.2, gTop + 0.5, gz] }, push: 0, drift: 0.75 })
     .add({ t0: T0(18), orbit: { center: [20, 0, -60], radius: 120, radius2: 95, height: 48, height2: 36, a0: -0.6, a1: 0.7, lookY: 0 }, push: 0 })
     .add({ t0: T0(19), orbit: { center: [Nx, 0, Nz], radius: 75, radius2: 52, height: 34, height2: 20, a0: -1.25, a1: -0.35, lookY: 1 }, push: 0 })
-    .add({ t0: T0(20), from: { pos: [NWc[0] - 6.5, NWc[1] + 4.6, NWc[2] - 5.0], look: [NWc[0] + 6, NWc[1] - 0.6, NWc[2] + 5] }, to: { pos: [NWc[0] - 3.0, NWc[1] + 3.6, NWc[2] - 6.8], look: [NWc[0] + 6, NWc[1] - 0.6, NWc[2] + 6] }, push: 0, drift: 0.55 });
+    .add({ t0: T0(20), from: { pos: [NWc[0] - 10, NWc[1] + 6.5, NWc[2] - 3.0], look: [NWc[0] + 6, NWc[1] - 0.6, NWc[2] + 5] }, to: { pos: [NWc[0] - 3.0, NWc[1] + 3.6, NWc[2] - 6.8], look: [NWc[0] + 6, NWc[1] - 0.6, NWc[2] + 6] }, push: 0, drift: 0.8 });
 
   // punch-zooms on punchlines and numbers
   const W = words || [];

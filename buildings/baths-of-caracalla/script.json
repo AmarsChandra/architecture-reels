@@ -1,0 +1,99 @@
+{
+ "slug": "baths-of-caracalla",
+ "title": "How the Baths of Caracalla were designed",
+ "sentences": [
+  {
+   "text": "You need a bathhouse where eight thousand people a day can soak in hot, warm and cold pools.",
+   "visual": "fast low dolly down a crowded Roman street, label 8,000 / DAY"
+  },
+  {
+   "text": "So you start simple: one round hall, three pools, and a fire under every tub.",
+   "visual": "cutaway round hall, three tubs with fires beneath"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on fires"
+  },
+  {
+   "text": "Indoor fires mean smoke, soot, and a lot of coughing bathers.",
+   "visual": "smoke balls billow, cough bubbles"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "fires vanish"
+  },
+  {
+   "text": "Move the fire outside, and lift the whole floor onto little brick stacks called pilae.",
+   "say": "Move the fire outside, and lift the whole floor onto little brick stacks called pie-lee.",
+   "visual": "floor rises, pilae grow underneath (cutaway), furnace appears outside"
+  },
+  {
+   "text": "A furnace pushes hot air under the floor, then up through hollow wall tiles called tubuli.",
+   "say": "A furnace pushes hot air under the floor, then up through hollow wall tiles called too-byoo-lee.",
+   "visual": "glowing heat particles flow under floor and up wall flues"
+  },
+  {
+   "text": "That's a hypocaust, and it lets you crown the hot room, the caldarium, with a huge dome.",
+   "say": "That's a hypo-cost, and it lets you crown the hot room, the cal-dare-ee-um, with a huge dome.",
+   "visual": "label HYPOCAUST, half dome grows over the room"
+  },
+  {
+   "text": "Trouble is, eight thousand bathers empty a pool fast.",
+   "visual": "crowd queue, pool water drops"
+  },
+  {
+   "text": "So you give the baths their own aqueduct branch, split off a main water line.",
+   "visual": "aqueduct arches grow, water flows along channel"
+  },
+  {
+   "text": "It fills eighteen giant cisterns, so the pools never run dry.",
+   "visual": "cutaway cistern block, 18 chambers fill, label 18"
+  },
+  {
+   "text": "But fifty furnaces burn tonnes of wood a day, and carts would clog everything.",
+   "visual": "surface jammed with ox carts, woodpiles, label 50"
+  },
+  {
+   "text": "Here's the twist: you put the entire service crew underground.",
+   "visual": "ground drops away revealing tunnel section"
+  },
+  {
+   "text": "Carts roll through tunnels below, workers stoke the fires, and bathers never see them.",
+   "visual": "carts and workers in tunnel, furnaces glow, bathers walking above"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "walls rise around the caldarium"
+  },
+  {
+   "text": "You roof the giant halls with concrete vaults, so rooms feel like indoor skies.",
+   "visual": "groin vaults drop onto the main hall, close fly-by"
+  },
+  {
+   "text": "Work starts in two hundred and twelve, and by two hundred and sixteen, twenty five hectares of baths are open.",
+   "visual": "aerial pull up, enclosure + gardens appear, year counter"
+  },
+  {
+   "text": "Gus the pigeon lands on the caldarium floor, and instantly launches straight back up.",
+   "say": "Gus the pigeon lands on the cal-dare-ee-um floor, and instantly launches straight back up.",
+   "visual": "cutaway caldarium, Gus lands on glowing floor, rockets up"
+  },
+  {
+   "text": "Hot! Hot! Hot!",
+   "visual": "Gus hovering, smoking feet, bubble"
+  },
+  {
+   "text": "For the grand finale, sixteen hundred people bathe at once, and nobody sees a flame.",
+   "visual": "open-air pool packed with bathers, label 1,600 AT ONCE"
+  },
+  {
+   "text": "And that, my friend, is how you design the Baths of Caracalla in Rome.",
+   "say": "And that, my friend, is how you design the Baths of Kara-calla in Rome.",
+   "visual": "golden-hour reveal orbit, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the dome, camera moves"
+  }
+ ]
+}

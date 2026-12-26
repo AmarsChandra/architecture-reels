@@ -1,0 +1,21 @@
+{
+ "building": "Santa Justa Lift",
+ "city": "Lisbon",
+ "architect": "Raoul Mesnier du Ponsard (engineer)",
+ "year": 1902,
+ "facts": [
+  {"claim": "Lift links the low Baixa district with the higher Largo do Carmo; walking up is a steep climb", "source": "https://www.visitlisboa.com/en/places/elevador-de-santa-justa"},
+  {"claim": "Problem/solution: Baixa's dense street grid leaves no room for a gentle zigzag road, so the lift goes straight up inside Rua de Santa Justa", "source": "https://www.thevintagenews.com/2016/09/12/santa-justa-lift-lisbon-historic-neo-gothic-iron-tower-adored-lisbons-residents-ever-since-construction", "derived": true},
+  {"claim": "Iron tower 45 metres tall", "value": 45, "unit": "m", "source": "https://theculturetrip.com/europe/portugal/lisbon/articles/a-history-of-elevador-de-santa-justa-in-60-seconds"},
+  {"claim": "Two cabins, wood-finished, running inside the tower", "value": 2, "source": "https://www.thevintagenews.com/2016/09/12/santa-justa-lift-lisbon-historic-neo-gothic-iron-tower-adored-lisbons-residents-ever-since-construction"},
+  {"claim": "Each cabin initially carried 24 passengers, later raised to 29", "value": 29, "original": 24, "source": "https://www.wikipedia.com/wiki/Santa_Justa_Lift"},
+  {"claim": "Upper walkway (about 25 m) runs from the top of the tower across to Largo do Carmo, beside the ruined Carmo Convent", "value": 25, "unit": "m", "source": "https://lisbonportugaltourism.com/guide/santa-justa-elevator.html"},
+  {"claim": "Tower built of iron in a Neo-Gothic style with ornate tracery", "source": "https://www.Timeout.com/lisbon/attractions/the-santa-justa-lift"},
+  {"claim": "Lift originally powered by steam", "source": "https://www.wikipedia.com/wiki/Santa_Justa_Lift"},
+  {"claim": "Converted to electric motors in November 1907", "year": 1907, "source": "https://carris.pt/en/discover/fleet/lift/"},
+  {"claim": "Inaugurated 10 July 1902", "year": 1902, "source": "https://carris.pt/en/discover/fleet/lift/"},
+  {"claim": "Designed by engineer Raoul Mesnier du Ponsard", "source": "https://www.visitlisboa.com/en/places/elevador-de-santa-justa"},
+  {"claim": "Narrow spiral staircase at the top leads to an observation deck", "source": "https://lisbonportugaltourism.com/guide/santa-justa-elevator.html"},
+  {"claim": "Since 1973 operated by Carris, Lisbon's public transport company", "year": 1973, "source": "https://www.thevintagenews.com/2016/09/12/santa-justa-lift-lisbon-historic-neo-gothic-iron-tower-adored-lisbons-residents-ever-since-construction"}
+ ]
+}
