@@ -18,7 +18,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wrap = (v, a, b) => a + ((((v - a) % (b - a)) + (b - a)) % (b - a));
   const inS = (t, a, b = a) => t >= T0(a) && t < (b + 1 < S.length ? T0(b + 1) : 1e9);
   renderer.localClippingEnabled = true;
-  camera.far = 9000; camera.updateProjectionMatrix();
+  camera.near = 1; camera.far = 9000; camera.updateProjectionMatrix();
 
   // ---------------- layout ----------------
   const BED = -65, GTOP = -61, SHORE = 1440, DECK = 52, DW = 24;
@@ -32,8 +32,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- sea ----------------
   const waterMat = clipMat(0x4f9cc4, { roughness: 0.35, metalness: 0.1 });
+  waterMat.polygonOffset = true; waterMat.polygonOffsetFactor = 2; waterMat.polygonOffsetUnits = 8;   // keep surface flecks from z-fighting
   const hookChop = [], whitecaps = [];
-  { const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * SHORE + 10, 40000), waterMat); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; scene.add(m); }
+  { const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * SHORE + 10, 40000, 48, 400), waterMat); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; scene.add(m); }
   {
     const rf = rng(321), o = new THREE.Object3D();
     const add = (n, geo, col, y, [x0, x1, z0, z1] = [-SHORE, SHORE, -1500, 1500]) => {
@@ -41,12 +42,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       for (let i = 0; i < n; i++) { o.position.set(x0 + rf() * (x1 - x0), y, z0 + rf() * (z1 - z0)); o.rotation.set(0, rf() * 0.6 - 0.3, 0); o.scale.set(0.5 + rf() * 1.2, 1, 1); o.updateMatrix(); fm.setMatrixAt(i, o.matrix); }
       fm.frustumCulled = false; scene.add(fm); return fm;
     };
-    add(45000, new THREE.BoxGeometry(4, 0.08, 0.6), 0xe4f5fa, 0.06);
-    add(30000, new THREE.BoxGeometry(3.4, 0.06, 0.9), 0x2f7aa5, 0.05);
+    add(45000, new THREE.BoxGeometry(4, 0.08, 0.6), 0xe4f5fa, 0.16);
+    add(30000, new THREE.BoxGeometry(3.4, 0.06, 0.9), 0x2f7aa5, 0.12);
     // dense chop along the hook flight path
-    hookChop.push(add(22000, new THREE.BoxGeometry(1.3, 0.05, 0.22), 0xeef9fc, 0.07, [-420, 300, -260, -60]), add(14000, new THREE.BoxGeometry(1.2, 0.04, 0.35), 0x2b6f99, 0.06, [-420, 300, -260, -60]));
+    hookChop.push(add(22000, new THREE.BoxGeometry(1.3, 0.05, 0.22), 0xeef9fc, 0.17, [-420, 300, -260, -60]), add(14000, new THREE.BoxGeometry(1.2, 0.04, 0.35), 0x2b6f99, 0.13, [-420, 300, -260, -60]));
     // big whitecaps that read from the air
-    whitecaps.push(add(14000, new THREE.BoxGeometry(14, 0.3, 3), 0xf2fafc, 0.1, [-SHORE, SHORE, -2200, 2600]), add(9000, new THREE.BoxGeometry(12, 0.25, 4), 0x2a6c96, 0.08, [-SHORE, SHORE, -2200, 2600]));
+    whitecaps.push(add(14000, new THREE.BoxGeometry(9, 0.3, 2.2), 0xf2fafc, 0.3, [-SHORE, SHORE, -2200, 2600]), add(9000, new THREE.BoxGeometry(8, 0.25, 3), 0x2a6c96, 0.22, [-SHORE, SHORE, -2200, 2600]));
   }
 
   // ---------------- section faces (z = 0) ----------------
@@ -57,7 +58,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const soilFace = new THREE.Mesh(new THREE.PlaneGeometry(2 * SHORE + 200, 220), new THREE.MeshStandardMaterial({ map: soilTexture(3, [14, 1]), roughness: 0.95, side: THREE.DoubleSide }));
   soilFace.position.set(0, BED - 110, 0); ground.add(soilFace);
   const bedLine = kit.box(ground, [2 * SHORE + 200, 1.2, 0.6], 0x6a5440, [0, BED - 0.6, -0.2]);
-  const seabed = new THREE.Mesh(new THREE.PlaneGeometry(2 * SHORE + 200, 9000), clipMat(0x8f7656, { roughness: 0.95 }));
+  const seabed = new THREE.Mesh(new THREE.PlaneGeometry(2 * SHORE + 200, 9000, 40, 120), clipMat(0x8f7656, { roughness: 0.95 }));
   seabed.rotation.x = -Math.PI / 2; seabed.position.y = BED; seabed.receiveShadow = true; ground.add(seabed);
   { // a few seabed rocks / ripples behind the cut, seen through the water face
     const r = rng(9), L = [];
@@ -79,8 +80,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   landBox(landA, DK.x0, -SHORE, -20000, DK.z0); landBox(landA, DK.x0, -SHORE, DK.z1, 20000);
   landBox(landA, DK.x0, DK.x1, DK.z0, DK.z1, DK.floor, -120, 0xb9b4aa);
   landBox(landR, SHORE, 20000, -20000, 20000);
-  kit.plane(landA, [18000, 40000], GRASS, [-SHORE - 260 - 9000, 6.03, 0]);
-  kit.plane(landR, [18000, 40000], GRASS, [SHORE + 260 + 9000, 6.03, 0]);
+  kit.plane(landA, [18000, 40000], GRASS, [-SHORE - 260 - 9000, 6.25, 0]);
+  kit.plane(landR, [18000, 40000], GRASS, [SHORE + 260 + 9000, 6.25, 0]);
   // white towns with terracotta roofs, trees, hills
   function town(g, x0, x1, z0, z1, seed, n) {
     const r = rng(seed), L = [];
@@ -118,7 +119,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pd = barge(scene, 46, 22); pd.position.set(HP + 4, 0, 16);
   const leader = colorMesh(scene, [{ s: [5, 60, 5], p: [0, 30, 0], c: 0xe86a5c }, beam([0, 2, 12], [0, 50, 0], 2, 2, 0xe86a5c)]); leader.position.set(HP - 6, 2.5, 6);
   const pileGeo = new THREE.CylinderGeometry(3.6, 3.6, 90, 14); pileGeo.translate(0, -45, 0);
-  const pile = new THREE.Mesh(pileGeo, kit.mat(0x7d858d, { metalness: 0.3, roughness: 0.6 })); pile.castShadow = true; scene.add(pile);
+  const pile = new THREE.Mesh(pileGeo, kit.mat(0xe0613a, { roughness: 0.6 })); pile.castShadow = true; scene.add(pile);
   const hammer = kit.box(scene, [7, 9, 7], 0x3a3f47, [0, 0, 0]);
   const puffs = [...Array(14)].map((_, i) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(2.4, 0), kit.mat(0x7a6247)); scene.add(m); return m; });
   const dimRod = (len) => kit.rod(scene, [0, 0, 0], [0, -len, 0], 0.6, 0xffd94a, { emissive: 0xffd94a, emissiveIntensity: 0.8 });
@@ -285,7 +286,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- Gus + titles ----------------
   const gus = kit.pigeon(scene, 1.5); gus.visible = false;
   const oof = kit.bubble(scene, 'Too smooth!', [0, 0, 0], 1.4); oof.visible = false;
-  const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 1.6); nextB.visible = false;
+  const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 2.0); nextB.visible = false;
   const title = kit.label(scene, 'RION–ANTIRION BRIDGE', [0, 0, 0], 5.0); title.visible = false;
   const sub = kit.label(scene, 'Gulf of Corinth · Greece', [0, 0, 0], 2.6); sub.visible = false;
   const lblDeck = kit.label(scene, 'ONE DECK · 2,252 m', [0, 0, 0], 13);
@@ -319,8 +320,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   on(t => {
     const si = sentenceAt(t), [fx, fz] = focus[si];
     const gold = prog(t, T0(19) - 0.2, 1.4);
+    setGolden(gold);   // (sets its own sun position; overridden right below so the shadow box follows the action)
     sun.target.position.set(fx, 0, fz); sun.position.set(fx + 120 + 120 * gold, 200 - 140 * gold, fz - 140);
-    setGolden(gold);
     scene.fog.near = inS(t, 5) ? 2200 : 700; scene.fog.far = inS(t, 5) ? 8500 : inS(t, 19) ? 7000 : 4200;
     const sec = secOn(t);
     cutPlane.constant = sec ? 0 : 1e6;
@@ -367,7 +368,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       stiffTop.rotation.z = 0.12 * br + Math.sin(u * 13) * 0.01 * ck; stiffTop.position.x = 4 * br;
       chunks.forEach((c, i) => { const t0 = T0(4) + 1.6 + i * 0.17, k = clamp((t - t0) / 1.4); c.visible = t > t0; if (!c.visible) return; c.position.set(HP + gx - 16 + i * 4.2, BED + 70 - i * 3 - 55 * k * k, -18 - i % 3); c.rotation.set(k * 4 + i, k * 3, k * 2); });
     } else chunks.forEach(c => (c.visible = false));
-    showPop(lblCrack, t, T0(4) + 1.3, T1(4) + 0.1); lblCrack.position.set(HP + 42, 30, -20);
+    showPop(lblCrack, t, T0(4) + 1.3, T1(4) + 0.1); lblCrack.position.set(HP + 30, 12, -20);
 
     // ---- S5 drift arrows
     { const s5 = inS(t, 5); arrA.visible = arrR.visible = s5;
@@ -432,7 +433,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // ---- S11 sinking foundation
     { const s11 = inS(t, 11); sinkF.visible = s11; sinkF.position.set(HP, sinkY(t), 0);
       showPop(lblBallast, t, T0(11) + 0.3, T1(11) + 0.1); lblBallast.position.set(HP, 52, -6);
-      ballArrows.forEach((a, i) => { a.visible = s11; a.position.set(HP + (i ? 22 : -22), sinkY(t) + 52 + 4 * Math.sin(t * 8 + i), -16); }); }
+      ballArrows.forEach((a, i) => { a.visible = s11; a.position.set(HP + (i ? 40 : -40), sinkY(t) + 34 + 4 * Math.sin(t * 8 + i), -16); }); }
 
     // ---- pylons / deck / cables
     const bOn = bridgeOn(t);
@@ -491,8 +492,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       oof.position.set(xx - 1.2, DECK + 4.2, deckZ(xx, t) - (DW / 2 + 1.5)); showPop(oof, t, tCalm + 0.45, T1(17) + 0.1);
     }
     if (inS(t, 20)) {
-      gusOn = true; gus.scale.setScalar(2.2); const k = prog(t, T0(20) - 0.1, 0.6, ease.out), g = PERCH();
-      gus.position.set(g[0] - lerp(4, 0, k), g[1] + lerp(3, 0, k), g[2]);
+      gusOn = true; gus.scale.setScalar(3.0); const k = prog(t, T0(20) - 0.1, 0.6, ease.out), g = PERCH();
+      gus.position.set(g[0] - lerp(6, 0, k), g[1] + 0.3 * Math.sin(Math.PI * k), g[2]);
       gus.rotation.set(0, 0.8 + 0.12 * Math.sin(t * 3) * (k > 0.98), 0);
       gus.userData.flap(t, k < 0.98);
     }
@@ -505,7 +506,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const GUS17X = PX[1] - (26 + 7 * (250 / (NC - 1))) - 5.6;   // Gus starts 5.6 m short of a cable anchor
   const PERCH = () => [PX[1] + 60, DECK + 1.1, -(DW / 2 - 0.3)];
-  const GC = 1.35;   // Gus body-centre height above the rail in the final shot
+  const GC = 2.2;   // Gus body-centre height above the rail in the final shot
   function camX14(t) { return -900 + 95 * (t - T0(14)); }
   function cam18x(t) { return -1000 + 230 * (t - T0(18)); }
   const dir = withFollow(new Director(camera));
@@ -534,7 +535,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S8 gravel (section, low and close)
   dir.follow(T0(8), secCam(t => rakeX(t) - 10, -58, 110, 85, 10, 6, 0.4, -0.25));
   // S9–S10 dry dock: orbit, then follow the floating foundation out
-  dir.follow(T0(9), (t, u) => { const c = [lerp(DCX, dockFX(t), 0.7), 0, DCZ], k = u, a = lerp(-1.5, 0.55, k), r = lerp(200, 165, k);
+  dir.follow(T0(9), (t, u) => { const c = [lerp(DCX, dockFX(t), 0.7), 0, DCZ], k = u, a = lerp(-1.75, 0.55, k), r = lerp(190, 160, k);
     return { pos: [c[0] + Math.sin(a) * r, lerp(95, 80, k), c[2] - Math.cos(a) * r], look: [c[0] + 20, 0, c[2]] }; });
   // S11 foundation sinks (section)
   dir.follow(T0(11), secCam(HP, t => 0, 1, 1, 1, 1, 0, 0));
@@ -545,7 +546,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(14), (t, u) => { const x = camX14(t); return { pos: [x, DECK + lerp(26, 18, u), -44], look: [x + 90, DECK + 18, 0] }; });
   // S15 dampers at a pylon
   dir.follow(T0(15), (t, u) => { const k = ease.cruise(u), c = [PX[1] + 19, DECK - 2, -15];
-    return { pos: [PX[1] + lerp(-2, 9, k), DECK + lerp(7, 4, k), lerp(-40, -33, k)], look: [c[0], c[1], c[2] + 1] }; });
+    return { pos: [PX[1] + lerp(-12, 14, u), DECK + lerp(9, 3, u), lerp(-44, -30, u)], look: [c[0], c[1], c[2] + 1] }; });
   // S16 pylon shifts, deck follows
   dir.follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(-0.75, -0.25, k), r = lerp(420, 330, k), c = [PX[3] - 60, 70, 0];
     return { pos: [c[0] + Math.sin(a) * r, lerp(260, 200, k), -Math.cos(a) * r], look: [c[0], c[1], c[2]] }; });
@@ -555,16 +556,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18 aerial run along the finished bridge
   dir.follow(T0(18), (t, u) => { const x = cam18x(t); return { pos: [x - 60, DECK + lerp(150, 110, u), -260], look: [x + 140, DECK + 30, 0] }; });
   // S19 golden hero
-  function s19cam(t, u) { const k = ease.cruise(u), a = lerp(-1.32, -0.95, k), r = lerp(1250, 1020, k); return { pos: [Math.sin(a) * r - 300, lerp(170, 120, k), -Math.cos(a) * r], look: [150, 80, 0] }; }
+  function s19cam(t, u) { const k = ease.cruise(u), a = lerp(-0.95, -0.7, k), r = lerp(650, 560, k); return { pos: [Math.sin(a) * r, lerp(115, 95, k), -Math.cos(a) * r], look: [0, 72, 0] }; }
   dir.follow(T0(19), (t, u) => s19cam(t, u));
   // S20 push in on Gus at the rail (Gus kept low in frame, below the caption band)
   dir.follow(T0(20), (t, u) => {
     const k = ease.cruise(u), g = PERCH(), cen = new THREE.Vector3(g[0], g[1] + GC, g[2]);
-    const d = lerp(12, 8.5, k), sw = lerp(-0.75, 0.25, k);
+    const d = lerp(21, 17.5, k), sw = lerp(-0.75, 0.25, k);
     const dv = new THREE.Vector3(0.55, 0.12, -1).normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), sw);
     const pos = cen.clone().addScaledVector(dv, d);
     const back = dv.clone().negate(), right = new THREE.Vector3().crossVectors(back, new THREE.Vector3(0, 1, 0)).normalize(), up = new THREE.Vector3().crossVectors(right, back);
-    const look = cen.clone().addScaledVector(up, d * Math.tan(THREE.MathUtils.degToRad(10.5)));
+    const look = cen.clone().addScaledVector(up, d * Math.tan(THREE.MathUtils.degToRad(12.6)));
     return { pos: pos.toArray(), look: look.toArray() };
   });
 
@@ -606,7 +607,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (!inS(t, 20)) return;
     const c = dir.shots[dir.shots.length - 1].fn(t, clamp((t - T0(20)) / (S[20].t1 + 0.7 - T0(20))));
     const P0 = new THREE.Vector3(...c.pos), f = new THREE.Vector3(...c.look).sub(P0).normalize(), r = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize();
-    const g = PERCH(); nextB.position.set(g[0], g[1] + 1.7, g[2]).addScaledVector(r, 2.4);
+    const g = PERCH(); nextB.position.set(g[0], g[1] + 2.8, g[2]).addScaledVector(r, 2.8);
   });
 
   // sound cues
