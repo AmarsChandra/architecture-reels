@@ -1,0 +1,110 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You must link
+Dialogue: 0,0:00:00.54,0:00:01.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Prince Edward Island
+Dialogue: 0,0:00:01.46,0:00:02.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To mainland Canada
+Dialogue: 0,0:00:02.56,0:00:04.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across 12.9 kilometers
+Dialogue: 0,0:00:04.36,0:00:05.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of frozen
+Dialogue: 0,0:00:05.48,0:00:06.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drifting sea
+Dialogue: 0,0:00:06.30,0:00:06.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:06.68,0:00:07.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:07.44,0:00:07.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a long
+Dialogue: 0,0:00:07.96,0:00:08.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Row of ordinary
+Dialogue: 0,0:00:08.88,0:00:10.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Concrete piers marching
+Dialogue: 0,0:00:10.14,0:00:11.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across the strait
+Dialogue: 0,0:00:11.34,0:00:12.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:12.16,0:00:12.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wind and tide
+Dialogue: 0,0:00:12.76,0:00:13.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shove thick sheets
+Dialogue: 0,0:00:13.66,0:00:14.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of ice into
+Dialogue: 0,0:00:14.20,0:00:15.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your piers
+Dialogue: 0,0:00:15.02,0:00:15.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And it piles
+Dialogue: 0,0:00:15.60,0:00:16.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up like a
+Dialogue: 0,0:00:16.12,0:00:17.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Traffic jam
+Dialogue: 0,0:00:17.04,0:00:17.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crushing ice against
+Dialogue: 0,0:00:17.76,0:00:18.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A flat face
+Dialogue: 0,0:00:18.48,0:00:19.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pushes back with
+Dialogue: 0,0:00:19.48,0:00:20.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Enormous force
+Dialogue: 0,0:00:20.54,0:00:21.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:21.44,0:00:22.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You wrap every
+Dialogue: 0,0:00:22.06,0:00:22.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pier in a
+Dialogue: 0,0:00:22.54,0:00:23.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cone right at
+Dialogue: 0,0:00:23.18,0:00:24.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The waterline
+Dialogue: 0,0:00:24.14,0:00:25.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sloped at 52
+Dialogue: 0,0:00:25.00,0:00:25.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Degrees
+Dialogue: 0,0:00:25.32,0:00:26.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the ice
+Dialogue: 0,0:00:26.24,0:00:26.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rides up the
+Dialogue: 0,0:00:26.92,0:00:27.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slope
+Dialogue: 0,0:00:27.60,0:00:28.09,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bends
+Dialogue: 0,0:00:28.12,0:00:28.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And snaps under
+Dialogue: 0,0:00:28.78,0:00:29.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Its own weight
+Dialogue: 0,0:00:29.38,0:00:30.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Instead of crushing
+Dialogue: 0,0:00:30.40,0:00:31.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:31.10,0:00:31.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pouring concrete out
+Dialogue: 0,0:00:31.98,0:00:32.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In a freezing
+Dialogue: 0,0:00:32.46,0:00:33.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Strait is slow
+Dialogue: 0,0:00:33.34,0:00:34.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And risky
+Dialogue: 0,0:00:34.06,0:00:34.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:34.88,0:00:35.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You cast the
+Dialogue: 0,0:00:35.34,0:00:36.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant pieces on
+Dialogue: 0,0:00:36.20,0:00:37.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shore
+Dialogue: 0,0:00:37.00,0:00:37.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With main girders
+Dialogue: 0,0:00:37.84,0:00:39.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of 7,500 tons
+Dialogue: 0,0:00:39.96,0:00:40.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then a huge
+Dialogue: 0,0:00:40.46,0:00:41.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Floating crane carries
+Dialogue: 0,0:00:41.54,0:00:42.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each girder out
+Dialogue: 0,0:00:42.44,0:00:43.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And swings it
+Dialogue: 0,0:00:43.16,0:00:44.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Onto its pier
+Dialogue: 0,0:00:44.24,0:00:45.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Piers stand 250
+Dialogue: 0,0:00:45.24,0:00:46.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters apart
+Dialogue: 0,0:00:46.74,0:00:47.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a 60-meter
+Dialogue: 0,0:00:47.54,0:00:48.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drop in girder
+Dialogue: 0,0:00:48.28,0:00:49.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Closes every gap
+Dialogue: 0,0:00:49.44,0:00:49.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But big ships
+Dialogue: 0,0:00:49.92,0:00:50.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still need to
+Dialogue: 0,0:00:50.54,0:00:51.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Get through
+Dialogue: 0,0:00:51.08,0:00:51.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the road
+Dialogue: 0,0:00:51.54,0:00:52.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Climbs into a
+Dialogue: 0,0:00:52.28,0:00:53.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}High navigation span
+Dialogue: 0,0:00:53.44,0:00:54.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And ocean ships
+Dialogue: 0,0:00:54.58,0:00:55.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slip right underneath
+Dialogue: 0,0:00:55.94,0:00:56.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:56.32,0:00:56.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:56.88,0:00:57.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A dead straight
+Dialogue: 0,0:00:57.44,0:00:58.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Road could lull
+Dialogue: 0,0:00:58.28,0:00:59.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drivers
+Dialogue: 0,0:00:59.00,0:00:59.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you bend
+Dialogue: 0,0:00:59.72,0:01:00.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It into gentle
+Dialogue: 0,0:01:00.36,0:01:01.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Curves to keep
+Dialogue: 0,0:01:01.14,0:01:01.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Them alert
+Dialogue: 0,0:01:01.86,0:01:02.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:01:02.38,0:01:02.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lands on a
+Dialogue: 0,0:01:02.96,0:01:03.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drifting floe for
+Dialogue: 0,0:01:03.84,0:01:04.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A free cruise
+Dialogue: 0,0:01:04.84,0:01:05.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Until a cone
+Dialogue: 0,0:01:05.56,0:01:06.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Snaps his ride
+Dialogue: 0,0:01:06.46,0:01:07.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Clean in half
+Dialogue: 0,0:01:07.28,0:01:07.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:07.72,0:01:08.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:08.56,0:01:09.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It opens in
+Dialogue: 0,0:01:09.32,0:01:10.55,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1997
+Dialogue: 0,0:01:10.60,0:01:11.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Built to last
+Dialogue: 0,0:01:11.22,0:01:12.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}100 years
+Dialogue: 0,0:01:12.32,0:01:12.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:12.66,0:01:13.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:13.40,0:01:13.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:13.98,0:01:15.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Confederation
+Dialogue: 0,0:01:15.00,0:01:15.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge in Prince
+Dialogue: 0,0:01:15.90,0:01:16.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Edward Island
+Dialogue: 0,0:01:16.80,0:01:17.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:17.16,0:01:17.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.72,0:01:18.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

@@ -1,0 +1,60 @@
+{
+ "building": "Confederation Bridge",
+ "city": "Borden-Carleton, Prince Edward Island - Cape Jourimain, New Brunswick (Canada)",
+ "architect": "Strait Crossing Development Inc. (developer); J. Muller International / Stantec and others (design engineering)",
+ "year": 1997,
+ "facts": [
+  {
+   "claim": "Bridge length 12.9 km across the Northumberland Strait, linking Prince Edward Island to New Brunswick; Canada's longest bridge and described as the world's longest bridge over ice-covered water",
+   "source": "https://thecanadianencyclopedia.ca/en/article/confederation-bridge ; https://en.wikipedia.org/wiki/Confederation_Bridge"
+  },
+  {
+   "claim": "Opened to traffic on 31 May 1997",
+   "source": "https://thecanadianencyclopedia.ca/en/article/confederation-bridge ; https://www.vinci-construction-projets.com/en/realisations/confederation-bridge/"
+  },
+  {
+   "claim": "Pack ice moves through the strait every winter; ice ridges 50-75 m across with a core about 2.5 m thick were part of the design ice conditions",
+   "source": "https://journals.library.mun.ca/index.php/prototype/article/download/485/500/2061 ; https://www.wwdmag.com/bridge-over-troubled-water"
+  },
+  {
+   "claim": "Ice crushing against a vertical face generates a very high load; the conical ice shield instead lifts the ice so it fails in bending (flexure) and breaks under its own weight",
+   "source": "https://www.roadsbridges.com/bridge-over-troubled-water ; https://journals.library.mun.ca/index.php/prototype/article/download/485/500/2061"
+  },
+  {
+   "claim": "Each pier shaft carries a conical ice shield at sea level, with a 52 degree slope",
+   "source": "https://journals.library.mun.ca/index.php/prototype/article/download/485/500/2061 ; https://www.designreview.byu.edu/collections/the-confederation-bridge"
+  },
+  {
+   "claim": "Main spans of 250 m, chosen to minimise the number of piers in the strait",
+   "source": "https://www.pci.org/PCI_Docs/Design_Resources/Guides_and_manuals/references/bridge_design_manual/JL-95-September-October_Northumberland_Strait_Crossing_-_Design_Development_of_Precast_Prestressed_Bridge_Structure.pdf ; https://en.wikipedia.org/wiki/Confederation_Bridge"
+  },
+  {
+   "claim": "Each span: a precast, prestressed double-cantilever main girder (about 190-192 m) plus a 60 m drop-in girder",
+   "source": "https://www.pci.org/PCI_Docs/Design_Resources/Guides_and_manuals/references/bridge_design_manual/JL-95-September-October_Northumberland_Strait_Crossing_-_Design_Development_of_Precast_Prestressed_Bridge_Structure.pdf ; https://thecanadianencyclopedia.ca/en/article/confederation-bridge"
+  },
+  {
+   "claim": "Pier bases, shafts, main girders and drop-in girders were cast on land at the Borden-Carleton fabrication yard",
+   "source": "https://www.hmdb.org/m.asp?m=309639 ; https://www.waymarking.com/waymarks/wmPMEM_Bridge_Girder_Borden_Carlton_PEI"
+  },
+  {
+   "claim": "Precast pieces weighed up to 7,500 t (main girders 7,500 t)",
+   "source": "https://thecanadianencyclopedia.ca/en/article/confederation-bridge ; https://www.thecanadianencyclopedia.ca/article/peis-engineering-marvel/"
+  },
+  {
+   "claim": "The pieces were carried out and set by a giant floating crane, described as the world's largest at the time",
+   "source": "https://www.thecanadianencyclopedia.ca/article/peis-engineering-marvel/ ; https://www.vinci-construction-projets.com/en/realisations/confederation-bridge/"
+  },
+  {
+   "claim": "A raised navigation span lets ocean-going ships pass under the bridge (clearance figures differ between sources: 60 m on Wikipedia/Structurae, 49 m in the design paper, so no number is spoken)",
+   "source": "https://en.wikipedia.org/wiki/Confederation_Bridge ; https://structurae.net/en/structures/confederation-bridge ; https://www.pci.org/PCI_Docs/Design_Resources/Guides_and_manuals/references/bridge_design_manual/JL-95-September-October_Northumberland_Strait_Crossing_-_Design_Development_of_Precast_Prestressed_Bridge_Structure.pdf"
+  },
+  {
+   "claim": "The roadway was given curves on purpose so drivers stay alert, because a long straight road can make drivers drowsy",
+   "source": "https://www.vinci-construction-projets.com/en/realisations/confederation-bridge/ ; https://www.hmdb.org/m.asp?m=309639"
+  },
+  {
+   "claim": "Design service life of 100 years, twice the service life in the Canadian highway bridge codes of the time",
+   "source": "https://www.pci.org/PCI_Docs/Design_Resources/Guides_and_manuals/references/bridge_design_manual/JL-95-September-October_Northumberland_Strait_Crossing_-_Design_Development_of_Precast_Prestressed_Bridge_Structure.pdf"
+  }
+ ]
+}

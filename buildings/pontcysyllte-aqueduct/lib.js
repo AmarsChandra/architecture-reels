@@ -306,7 +306,7 @@ export function qaCheck(scene, camera, inside) {
 
 // screen bbox (fractions, 0 = top/left) of an object, for QA of Gus in the last shot
 export function screenBox(obj, camera) {
-  const b = new THREE.Box3().setFromObject(obj), v = new THREE.Vector3();
+  const b = new THREE.Box3().setFromObject(obj, true), v = new THREE.Vector3();
   let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
   for (let i = 0; i < 8; i++) { v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(camera); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
   return { left: (x0 + 1) / 2, right: (x1 + 1) / 2, top: (1 - y1) / 2, bottom: (1 - y0) / 2 };

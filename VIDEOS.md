@@ -1,6 +1,6 @@
 # All videos
 
-315 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+316 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -155,6 +155,7 @@
 | [Kowloon Walled City](videos/kowloon-walled-city.mp4) | Hong Kong | 1993 | 77 s | [source](buildings/kowloon-walled-city/) |
 | [Krzywy Domek (Crooked House)](videos/krzywy-domek.mp4) | Sopot | 2004 | 69 s | [source](buildings/krzywy-domek/) |
 | [Kunsthaus Graz](videos/kunsthaus-graz.mp4) | Graz | 2003 | 81 s | [source](buildings/kunsthaus-graz/) |
+| [Kurobe Dam](videos/kurobe-dam.mp4) | Toyama Prefecture (Kurobe River gorge, Northern Alps / Hida Mountains), Japan | 1963 | 80 s | [source](buildings/kurobe-dam/) |
 | [Kuwait Towers](videos/kuwait-towers.mp4) | Kuwait City | 1979 | 80 s | [source](buildings/kuwait-towers/) |
 | [L'Hemisfèric](videos/hemisferic.mp4) | Valencia | 1998 | 68 s | [source](buildings/hemisferic/) |
 | [La Grande Arche de la Défense](videos/grande-arche.mp4) | Puteaux (La Défense), near Paris, France | 1989 | 72 s | [source](buildings/grande-arche/) |

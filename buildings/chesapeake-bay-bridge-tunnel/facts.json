@@ -1,0 +1,126 @@
+{
+ "building": "Chesapeake Bay Bridge-Tunnel (Lucius J. Kellam Jr. Bridge-Tunnel)",
+ "city": "Mouth of the Chesapeake Bay, Virginia (Virginia Beach to the Eastern Shore)",
+ "architect": "Chesapeake Bay Bridge and Tunnel District (engineers Sverdrup & Parcel)",
+ "year": 1964,
+ "facts": [
+  {
+   "claim": "Crossing is 17.6 miles (28.3 km) shore to shore across the mouth of the Chesapeake Bay",
+   "value": 17.6,
+   "source": "https://www.cbbt.com/explore-old/"
+  },
+  {
+   "claim": "17.6 miles is 28.3 km",
+   "value": 28.3,
+   "source": "https://en.wikipedia.org/wiki/Chesapeake_Bay_Bridge%E2%80%93Tunnel"
+  },
+  {
+   "claim": "Made of more than 12 miles of trestle, two roughly one-mile tunnels under the Thimble Shoal and Chesapeake channels, two bridges, about 2 miles of causeway and four man-made islands",
+   "value": 12,
+   "source": "https://www.fhwa.dot.gov/publications/focus/12apr/12apr01.cfm"
+  },
+  {
+   "claim": "Each tunnel about 5,280 ft (one mile) long, under the two navigation channels",
+   "value": 5280,
+   "source": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/chesapeake_bay_tun.html"
+  },
+  {
+   "claim": "High-level bridges were first considered for the channels but drew objections from the Navy and the State of Maryland",
+   "source": "https://asce.org/publications-and-news/civil-engineering-source/article/2021/04/12/chesapeake-bay-bridge-tunnel-opens"
+  },
+  {
+   "claim": "The US Navy objected to bridging the Thimble Shoal Channel because a bridge collapse could cut Naval Station Norfolk off from the Atlantic",
+   "source": "https://en.wikipedia.org/wiki/Chesapeake_Bay_Bridge%E2%80%93Tunnel"
+  },
+  {
+   "claim": "Four man-made islands, each with approximately 5.25 acres of surface, 30 feet above water",
+   "value": 5.25,
+   "source": "https://www.cbbt.com/explore-old/"
+  },
+  {
+   "claim": "Island height above water: 30 feet",
+   "value": 30,
+   "source": "https://www.cbbt.com/explore-old/"
+  },
+  {
+   "claim": "Island size spoken as 'about five acres' (rounded from 5.25)",
+   "value": 5,
+   "derived": true,
+   "source": "derived from 5.25 acres, https://www.cbbt.com/explore-old/"
+  },
+  {
+   "claim": "Each tunnel built by dredging a trench and lowering prefabricated tube sections into it (immersed-tube method)",
+   "source": "https://en.wikipedia.org/wiki/Chesapeake_Bay_Bridge%E2%80%93Tunnel"
+  },
+  {
+   "claim": "Tube sections: composite steel and reinforced concrete, 37 ft in diameter, approximately 300 ft long, sunk into a prepared trench and covered with a minimum of 10 ft of backfill",
+   "value": 300,
+   "source": "https://roadstothefuture.com/VASCE-History/VASCE-CBBT.htm"
+  },
+  {
+   "claim": "Tube section diameter 37 ft",
+   "value": 37,
+   "source": "https://roadstothefuture.com/VASCE-History/VASCE-CBBT.htm"
+  },
+  {
+   "claim": "Minimum backfill over the tubes: 10 ft",
+   "value": 10,
+   "source": "https://roadstothefuture.com/VASCE-History/VASCE-CBBT.htm"
+  },
+  {
+   "claim": "Before towing, ballast concrete was placed between the steel shells to lower each tube to about 6 inches of freeboard",
+   "value": 6,
+   "source": "https://roadstothefuture.com/VASCE-History/VASCE-CBBT.htm"
+  },
+  {
+   "claim": "Double steel shells fabricated at Orange, Texas, towed about 1,700 miles to a fitting-out yard at Norfolk, then towed to the site",
+   "value": 1700,
+   "source": "https://roadstothefuture.com/VASCE-History/VASCE-CBBT.htm"
+  },
+  {
+   "claim": "Original (now northbound) span: 2,656 concrete piles supporting the trestles and Fisherman Inlet Bridge (2,149 on the later southbound span)",
+   "value": 2656,
+   "source": "https://roadstothefuture.com/VASCE-History/VASCE-CBBT.htm"
+  },
+  {
+   "claim": "Pile count spoken as 'over two thousand six hundred' (rounded down from 2,656)",
+   "value": 2600,
+   "derived": true,
+   "source": "derived from 2,656, https://roadstothefuture.com/VASCE-History/VASCE-CBBT.htm"
+  },
+  {
+   "claim": "Hollow concrete piles with 5-inch walls were filled with sand to withstand collisions by small boats or ice floes",
+   "value": 5,
+   "source": "https://roadstothefuture.com/VASCE-History/VASCE-CBBT.htm"
+  },
+  {
+   "claim": "Construction began in 1960; the crossing opened to traffic on 15 April 1964",
+   "value": 1964,
+   "source": "https://encyclopediavirginia.org/entries/chesapeake-bay-bridge-tunnel/"
+  },
+  {
+   "claim": "Whisper may split 'seventeen point six' into 17 and .6 (17.6 miles)",
+   "value": 17,
+   "derived": true,
+   "source": "derived from 17.6 miles"
+  },
+  {
+   "claim": "Whisper may split 'seventeen point six' into 17 and .6 (decimal part of 17.6)",
+   "value": 6,
+   "derived": true,
+   "source": "derived from 17.6 miles"
+  },
+  {
+   "claim": "Whisper may split 'two thousand six hundred' into 2 and ,600 (2,600 piles)",
+   "value": 2,
+   "derived": true,
+   "source": "derived from 2,656 piles"
+  },
+  {
+   "claim": "Whisper may split 'two thousand six hundred' into 2 and ,600 (2,600 piles)",
+   "value": 600,
+   "derived": true,
+   "source": "derived from 2,656 piles"
+  }
+ ]
+}
