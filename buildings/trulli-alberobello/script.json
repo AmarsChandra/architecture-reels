@@ -1,0 +1,97 @@
+{
+ "slug": "trulli-alberobello",
+ "title": "How the Trulli of Alberobello were designed",
+ "sentences": [
+  {
+   "text": "You need a home on stony Italian farmland, but wooden roof beams cost more than you earn.",
+   "visual": "fast low run over stone-walled fields, farmer with cart, olive trees, price tag on a beam"
+  },
+  {
+   "text": "So you start simple: mortared walls and a timber roof.",
+   "visual": "boxy house rises, mortar lines, beams swing on"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push on the beams, they wobble"
+  },
+  {
+   "text": "There's barely any timber here, but limestone lies just under the soil.",
+   "visual": "cart with two logs; ground cracks open revealing limestone slabs"
+  },
+  {
+   "text": "Trouble is, the story goes the local count wanted homes he could flatten fast, before tax inspectors came.",
+   "visual": "inspectors' carriage rolls up the road, label 'the story goes'"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "normal house collapses, stones scatter"
+  },
+  {
+   "text": "You stack the stones dry, no mortar at all, straight onto bedrock.",
+   "visual": "round thick walls rise stone by stone"
+  },
+  {
+   "text": "For the roof, each ring sits a little further in than the one below, so the cone narrows.",
+   "visual": "cone rising ring by ring"
+  },
+  {
+   "text": "Each ring holds itself up, so you never need a wooden frame.",
+   "visual": "cutaway, worker on top places slab, no scaffolding"
+  },
+  {
+   "text": "One flat slab seals the tip, and gravity and friction alone hold it all.",
+   "visual": "top slab drops in, arrows down and sideways"
+  },
+  {
+   "text": "And in the story, pull one stone and the roof drops into a harmless pile.",
+   "visual": "hand pulls a stone, cone collapses into heap, inspectors shrug"
+  },
+  {
+   "text": "But loose stones leak like a sieve when it rains.",
+   "visual": "rain cloud, drops pass through gaps"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "close on cone"
+  },
+  {
+   "text": "You wrap it in a second skin of thin slabs called chiancarelle, tilted outward to shed rain.",
+   "say": "You wrap it in a second skin of thin slabs called kee-ahn-kah-rell-eh, tilted outward to shed rain.",
+   "visual": "cutaway two layers, outer grey slabs shingle on, rain sheds"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "fly around a cluster of cones"
+  },
+  {
+   "text": "Those thick walls soak up heat, keeping the inside cool in summer and cozy in winter.",
+   "visual": "cutaway house, sun rays hit walls, thermometer inside"
+  },
+  {
+   "text": "And a stone gutter sends every drop of rain into a cistern under your floor.",
+   "visual": "water runs down cone, along gutter, into underground cistern filling"
+  },
+  {
+   "text": "Bonus: digging that cistern gives you your first pile of stones.",
+   "visual": "worker digs pit, stones fly out onto pile"
+  },
+  {
+   "text": "Gus the pigeon tries painting his own symbol on a roof, and ends up whiter than the walls.",
+   "visual": "Gus with brush, paint splash, white Gus, bubble"
+  },
+  {
+   "text": "For the grand finale, every cone gets a carved pinnacle, and over fifteen hundred trulli fill the town, World Heritage since nineteen ninety six.",
+   "say": "For the grand finale, every cone gets a carved pinnacle, and over fifteen hundred troo-lee fill the town, World Heritage since nineteen ninety six.",
+   "visual": "pinnacles pop on, sweep over hundreds of cones, labels 1500 and 1996"
+  },
+  {
+   "text": "And that, my friend, is how you design the Trulli in Alberobello.",
+   "say": "And that, my friend, is how you design the Troo-lee in Al-beh-roh-bello.",
+   "visual": "golden hour hero, title TRULLI OF ALBEROBELLO"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a pinnacle, camera pushes in"
+  }
+ ]
+}

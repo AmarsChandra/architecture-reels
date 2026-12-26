@@ -1,0 +1,69 @@
+{
+ "building": "The Shed",
+ "city": "New York",
+ "architect": "Diller Scofidio + Renfro, with Rockwell Group",
+ "year": 2019,
+ "facts": [
+  {
+   "claim": "Problem: one site in Manhattan must hold a large, flexible venue for big events and also leave public open space. Solution: a fixed base building plus a movable outer shell that rolls out over the adjacent plaza and roughly doubles the building's footprint",
+   "source": "https://www.asme.org/topics-resources/content/expand-as-needed"
+  },
+  {
+   "claim": "When the shell is nested over the fixed building, the space beside it is an open public plaza; deployed, it covers the plaza (about 20,000 sq ft, 20000)",
+   "source": "https://www.bdcnetwork.com/shed-arts-center-includes-massive-telescoping-outer-shell"
+  },
+  {
+   "claim": "When deployed, the shell creates a light-, sound- and temperature-controlled hall of about 17,200 sq ft",
+   "source": "https://www.dezeen.com/?p=1342517"
+  },
+  {
+   "claim": "The telescoping outer shell is about 120 feet tall (120)",
+   "value": 120,
+   "source": "https://www.bdcnetwork.com/shed-arts-center-includes-massive-telescoping-outer-shell"
+  },
+  {
+   "claim": "120 ft is about 37 m (37)",
+   "value": 37,
+   "derived": true,
+   "source": "https://www.bdcnetwork.com/shed-arts-center-includes-massive-telescoping-outer-shell"
+  },
+  {
+   "claim": "The steel shell weighs about 4,000 tons (4000); ASCE gives about 8 million lb",
+   "value": 4000,
+   "source": "https://www.thorntontomasetti.com/project/shed"
+  },
+  {
+   "claim": "Problem: moving a 4,000-ton shell. Solution: gantry-crane technology; the shell rides on six bogies (four single-axle and two double-axle) with steel wheels six feet in diameter, on two 10-inch-wide thermite-welded steel rails",
+   "source": "https://www.thorntontomasetti.com/project/shed"
+  },
+  {
+   "claim": "Six-foot wheels are about 1.8 m in diameter (1.8)",
+   "value": 1.8,
+   "derived": true,
+   "source": "https://www.thorntontomasetti.com/project/shed"
+  },
+  {
+   "claim": "Rack-and-pinion drive on the roof; motors total about 180 horsepower (180), widely compared to the engine of an ordinary family car (about 134 hp for a popular hybrid hatchback)",
+   "value": 180,
+   "source": "https://www.pmi.org/most-influential-projects-2020/50-most-influential-projects/hudson-yards"
+  },
+  {
+   "claim": "Deploying the shell takes about five minutes (5), at about a quarter mile per hour",
+   "value": 5,
+   "source": "https://www.thorntontomasetti.com/project/shed"
+  },
+  {
+   "claim": "Problem: a glass skin on a moving shell would be very heavy. Solution: translucent ETFE pillows (inflated cushions) give the thermal performance of insulating glass at a fraction of the weight",
+   "source": "https://www.archdaily.com/914639/the-shed-a-center-for-the-arts-diller-scofidio-plus-renfro"
+  },
+  {
+   "claim": "The ETFE panels are among the largest ever produced, some almost 70 feet long (70)",
+   "value": 70,
+   "source": "https://www.archdaily.com/914639/the-shed-a-center-for-the-arts-diller-scofidio-plus-renfro"
+  },
+  {
+   "claim": "Opened to the public on April 5, 2019 (not spoken)",
+   "source": "https://en.wikipedia.org/wiki/The_Shed_(arts_center)"
+  }
+ ]
+}

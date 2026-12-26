@@ -1,0 +1,54 @@
+{
+ "building": "Trulli of Alberobello",
+ "city": "Alberobello, Apulia, Italy",
+ "architect": "vernacular (local farmers and builders)",
+ "year": "some trulli date to the 14th century; UNESCO World Heritage 1996",
+ "facts": [
+  {
+   "claim": "Trulli are limestone dwellings built with a dry-stone technique (no mortar or cement), set directly on the limestone bedrock",
+   "source": "https://whc.unesco.org/en/list/787/ ; https://en.wikipedia.org/wiki/Trullo"
+  },
+  {
+   "claim": "The roof is corbelled: each course is a complete, self-stable ring that overhangs the one below, so no timber centering is needed during construction",
+   "source": "https://www.studiomatrx.org/architecture-canon/trulli-of-alberobello ; https://en.wikipedia.org/wiki/Trullo"
+  },
+  {
+   "claim": "Large stone blocks or thick wooden roof beams were beyond what a peasant farmer could afford; wood may well have been in short supply",
+   "source": "https://www.resilience.org/stories/2010-07-06/land-coral-mediterranean-stone-architecture-implications-sustainability/ ; https://www.studiomatrx.org/architecture-canon/trulli-of-alberobello"
+  },
+  {
+   "claim": "Roofs are two-layered: an inner dome/shell of stone and a watertight outer cone of thin grey limestone slabs called chianche or chiancarelle, tilted slightly outward to shed rain",
+   "source": "https://whc.unesco.org/en/list/787/ ; https://en.wikipedia.org/wiki/Trullo"
+  },
+  {
+   "claim": "Projecting eaves at the base of the roof divert rainwater through a channelled slab into a cistern beneath the house; water storage was essential in this dry region",
+   "source": "https://whc.unesco.org/en/list/787/"
+  },
+  {
+   "claim": "Digging the sub-floor cistern provided the initial load of stones for building the trullo",
+   "source": "https://whc.unesco.org/en/list/787/"
+  },
+  {
+   "claim": "Thick stone walls (thermal mass) keep trulli cool in hot summers and insulated in winter",
+   "source": "https://en.wikipedia.org/wiki/Trullo ; https://www.popsci.com/environment/medieval-trullo-cooling-homes-italy/"
+  },
+  {
+   "claim": "The cone is topped by a carved stone pinnacle (disk, ball, cone or other shapes); some cones carry simple symbols painted in white lime",
+   "source": "https://en.wikipedia.org/wiki/Trullo"
+  },
+  {
+   "claim": "Tradition (not firmly documented, presented in the script as 'the story goes'): the dry-stone method let Count Gian Girolamo Acquaviva have houses quickly dismantled to avoid taxes on new settlements owed to the Kingdom of Naples; historians mostly credit local limestone and conditions",
+   "source": "https://en.wikipedia.org/wiki/Alberobello ; https://artsandculture.google.com/story/awUB7exWhvMOhA ; https://www.classicjourneys.com/?p=332847"
+  },
+  {
+   "claim": "More than 1,500 trulli stand in the Rione Monti and Aia Piccola quarters of Alberobello (spoken as 'over fifteen hundred')",
+   "value": 1500,
+   "source": "https://unesco.cultura.gov.it/en/projects/i-trulli-di-alberobello/ ; https://www.italia.it/en/puglia/things-to-do/alberobello"
+  },
+  {
+   "claim": "The Trulli of Alberobello were inscribed on the UNESCO World Heritage List in 1996",
+   "value": 1996,
+   "source": "https://whc.unesco.org/en/list/787/"
+  }
+ ]
+}

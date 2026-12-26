@@ -172,7 +172,7 @@ export function steelTube(parent, { L = 80, R = 5.5, shellMat, innerMat, lampMat
   const sh = new THREE.Mesh(new THREE.CylinderGeometry(R, R, L, 30, 1, true), shellMat); sh.rotation.z = Math.PI / 2; g.add(sh);
   const sh2 = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.5, R - 0.5, L, 30, 1, true), innerMat); sh2.rotation.z = Math.PI / 2; g.add(sh2);
   const seam = new THREE.TorusGeometry(R + 0.05, 0.22, 4, 30);
-  for (let x = -L / 2 + 0.3; x <= L / 2; x += L / 6) { const r = new THREE.Mesh(seam, shellMat); r.rotation.y = Math.PI / 2; r.position.x = Math.min(x, L / 2 - 0.3); g.add(r); }
+  for (let x = -L / 2 + 0.3; x <= L / 2; x += L / 12) { const r = new THREE.Mesh(seam, shellMat); r.rotation.y = Math.PI / 2; r.position.x = Math.min(x, L / 2 - 0.3); g.add(r); }
   const slab = new THREE.Mesh(new THREE.BoxGeometry(L, 0.6, 2 * R - 1.2), innerMat); slab.position.y = -2.8; g.add(slab);
   const road = new THREE.Mesh(new THREE.BoxGeometry(L, 0.1, 2 * R - 1.6), new THREE.MeshStandardMaterial({ color: 0x4a4f55, clippingPlanes: innerMat.clippingPlanes })); road.position.y = -2.45; g.add(road);
   for (let x = -L / 2 + 2; x < L / 2; x += 4) { const l = new THREE.Mesh(new THREE.BoxGeometry(2, 0.25, 0.7), lampMat); l.position.set(x, R - 1.0, 2.2); g.add(l); }

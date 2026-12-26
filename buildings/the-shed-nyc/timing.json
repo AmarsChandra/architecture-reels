@@ -1,0 +1,131 @@
+{
+ "duration": 80.608,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.283,
+   "text": "You get one tight Manhattan lot, and the city wants a giant hall for big shows, plus a free plaza."
+  },
+  {
+   "i": 1,
+   "t0": 5.403,
+   "t1": 8.831,
+   "text": "So you start simple, with one huge box that fills the whole lot."
+  },
+  {
+   "i": 2,
+   "t0": 8.951,
+   "t1": 9.828,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 9.948,
+   "t1": 14.113,
+   "text": "Now the plaza is gone, and on quiet days that giant hall just sits empty."
+  },
+  {
+   "i": 4,
+   "t0": 14.233,
+   "t1": 15.01,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 5,
+   "t0": 15.13,
+   "t1": 18.963,
+   "text": "You build a smaller fixed building, and wrap it in an outer shell that can slide."
+  },
+  {
+   "i": 6,
+   "t0": 19.083,
+   "t1": 22.555,
+   "text": "Parked, the shell hugs the building, and the plaza stays open to the street."
+  },
+  {
+   "i": 7,
+   "t0": 22.675,
+   "t1": 26.085,
+   "text": "Roll it out, and it covers the plaza, doubling the building's footprint."
+  },
+  {
+   "i": 8,
+   "t0": 26.205,
+   "t1": 31.001,
+   "text": "Trouble is, that shell is a hundred twenty feet tall and weighs about four thousand tons."
+  },
+  {
+   "i": 9,
+   "t0": 31.121,
+   "t1": 38.305,
+   "text": "So you borrow a trick from shipping ports, and set it on rails like a gantry crane, with six bogies on steel wheels six feet across."
+  },
+  {
+   "i": 10,
+   "t0": 38.425,
+   "t1": 42.102,
+   "text": "But shoving four thousand tons sounds like a job for a freight train."
+  },
+  {
+   "i": 11,
+   "t0": 42.222,
+   "t1": 42.931,
+   "text": "Easy fix."
+  },
+  {
+   "i": 12,
+   "t0": 43.051,
+   "t1": 50.389,
+   "text": "Steel wheels on steel rails roll so easily that just one hundred eighty horsepower does the job, about what a family car has."
+  },
+  {
+   "i": 13,
+   "t0": 50.509,
+   "t1": 54.616,
+   "text": "Fully open to fully closed takes about five minutes, at a quarter mile an hour."
+  },
+  {
+   "i": 14,
+   "t0": 54.736,
+   "t1": 55.681,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 15,
+   "t0": 55.801,
+   "t1": 61.116,
+   "text": "Glass that big would be crazy heavy, so you skin it in ETFE: inflated plastic pillows."
+  },
+  {
+   "i": 16,
+   "t0": 61.236,
+   "t1": 66.126,
+   "text": "They insulate like double glass at a fraction of the weight, and some are almost seventy feet long."
+  },
+  {
+   "i": 17,
+   "t0": 66.246,
+   "t1": 70.427,
+   "text": "Gus the pigeon builds his nest on the shell's roof, and now his house commutes to work."
+  },
+  {
+   "i": 18,
+   "t0": 70.547,
+   "t1": 74.863,
+   "text": "For the grand finale, when the show ends, the shell rolls back and the plaza returns."
+  },
+  {
+   "i": 19,
+   "t0": 74.983,
+   "t1": 77.91,
+   "text": "And that, my friend, is how you design The Shed in New York."
+  },
+  {
+   "i": 20,
+   "t0": 78.03,
+   "t1": 79.788,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

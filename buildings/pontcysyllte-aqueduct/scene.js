@@ -234,7 +234,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const walkers = []; for (let n = 0; n < 6; n++) walkers.push(kit.person(scene, [0, 0, 0], 0.95));
   const gus = kit.pigeon(scene, 0.55); gus.visible = false;
   const bubBow = kit.bubble(scene, 'Hello, little people!', [0, 0, 0], 0.42); bubBow.visible = false;
-  const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 0.72); bubNext.visible = false;
+  const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1.0); bubNext.visible = false;
 
   // ======================= HUD LABELS (screen space, never in the caption band) =======================
   const Hd = hud(camera);
@@ -401,7 +401,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t < T0(1)) { bOn = true; boatPose(lerp(-236, -178, prog(t, 0, T1(0), ease.linear)), 0.4, WL, 0); }
     else if (hOn) { bOn = true; const bx = Math.max(hx + 16, 168 - prog(t, T0(14) + 0.8, D(14), ease.linear) * 0); boatPose(Math.min(bx, 178), bx < 156 ? BOATZ : lerp(BOATZ, 0.4, clamp((bx - 152) / 8)), WL, Math.PI);
       const bow = V3(boat.position.x - boat.userData.len / 2 + 2.6, WL + 0.6, boat.position.z); setRod(rope, V3(hx + 0.4, hy + 1.85, hz), bow); }
-    else if (t >= T0(15) && t < T0(17)) { bOn = true; boatPose(lerp(-52, -96, prog(t, T0(15), T0(17) - T0(15), ease.linear)), BOATZ); }
+    else if (t >= T0(15) && t < T0(16)) { bOn = true; boatPose(lerp(54, 32, prog(t, T0(15), D(15), ease.linear)), BOATZ); }
+    else if (t >= T0(16) && t < T0(17)) { bOn = true; boatPose(lerp(-52, -96, prog(t, T0(15), T0(17) - T0(15), ease.linear)), BOATZ); }
     else if (t >= T0(17) && t < T0(18)) { bOn = true; boatPose(lerp(-4, -22, prog(t, T0(17), D(17), ease.linear)), BOATZ); }
     else if (t >= T0(18) && t < T0(19)) { bOn = true; boatPose(lerp(-24, -40, prog(t, T0(18), D(18), ease.linear)), BOATZ); }
     else if (t >= T0(19)) { bOn = true; boatPose(lerp(GX - 13, GX + 4, prog(t, T0(19), END - T0(19), ease.linear)), BOATZ, WL, 0); }
@@ -425,11 +426,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else if (t >= T0(19) - 0.1) {
       gOn = true; const k = prog(t, T0(19) - 0.1, 1.0, ease.out);
       const perch = V3(GX, TOW.y + 1.1, TOW.z1 - 0.06);
-      gus.scale.setScalar(1.05);
+      gus.scale.setScalar(1.2);
       gus.position.set(perch.x - 4 * (1 - k), perch.y + 3 * (1 - k), perch.z - 3 * (1 - k));
-      gus.rotation.y = k < 0.98 ? -0.6 : -1.1 + Math.sin(t * 2.2) * 0.25; gus.userData.flap(t, k < 0.98);
+      gus.rotation.y = k < 0.98 ? -0.6 : -0.7 + Math.sin(t * 2.2) * 0.12; gus.userData.flap(t, k < 0.98);
       if (k >= 0.98) gus.children.forEach(c => { if (c.userData.side) c.rotation.x = c.userData.side * 1.25; });
-      bubNext.position.set(gus.position.x + 0.85, gus.position.y + 0.75, gus.position.z + 0.45);
+      bubNext.position.set(gus.position.x + 1.35, gus.position.y + 0.75, gus.position.z - 0.1);
     }
     gus.visible = gOn;
     bubBow.visible = t >= T0(16) + 1.3 && t < T0(17); if (bubBow.visible) kit.popScale(bubBow, prog(t, T0(16) + 1.3, 0.4, ease.back));
@@ -475,19 +476,29 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const u = clamp(t / T1(0)), w = ease.smooth(clamp((u - 0.45) / 0.55));
       camera.lookAt(V3(boat.position.x + 3, 39.2, 0.4).lerp(V3(-80, 16, 0), w));
     } else if (t >= T0(15) && t < T0(16)) {
-      const bx = boat.position.x, k = prog(t, T0(15), D(15) + 0.3, ease.inOut);
-      camera.position.set(bx - 1.5 - 4.5 * k, 39.6 - 0.05 * k, -1.76);
-      camera.lookAt(bx - lerp(30, 17, k), lerp(28, 8, k), lerp(-12, -31, k));
+      // vertigo: boat level along the trough, then slide out over the open rim and tilt down 38 m to the Dee
+      const bx = boat.position.x, k = prog(t, T0(15), D(15) + 0.15, ease.cruise);
+      const sl = ease.smooth(clamp((k - 0.14) / 0.62)), tl = ease.smooth(clamp((k - 0.2) / 0.66));
+      camera.position.set(bx - 10.6 - 2.5 * k, lerp(39.3, 42.6, sl), lerp(-1.5, -7.6, sl));
+      const pitch = lerp(-0.16, -1.22, tl), yaw = lerp(0.34, -0.38, tl);
+      camera.lookAt(camera.position.clone().add(V3(-Math.cos(pitch) * Math.cos(yaw), Math.sin(pitch), -Math.cos(pitch) * Math.sin(yaw)).multiplyScalar(10)));
     } else if (t >= T0(16) && t < T0(17)) {
       const k = prog(t, T0(16), D(16) + 0.3, ease.linear);
       const g = gus.position;
       camera.position.set(g.x - lerp(5.2, 3.3, k), 40.15 + 0.3 * k, lerp(-2.7, -2.4, k));
       camera.lookAt(g.x + 0.6, g.y + 0.55, g.z + 0.25);
+    } else if (t >= T0(19)) {
+      // final: glide toward Gus, side-on, so he sits large and low (below the caption band)
+      const k = prog(t, T0(19), END - T0(19), u => 0.5 * u + 0.5 * ease.out(u));
+      const dh = lerp(12.2, 8.2, k), ang = lerp(0.33, 0.12, k), dx = Math.sin(ang), dz = Math.cos(ang), P = -0.235;
+      const G = V3(GX, TOW.y + 1.1 + 0.9, TOW.z1 - 0.06);
+      camera.position.set(G.x + dx * dh, G.y + dh * 0.5, G.z + dz * dh);
+      camera.lookAt(camera.position.clone().add(V3(-dx * Math.cos(P), Math.sin(P), -dz * Math.cos(P)).multiplyScalar(10)));
     }
     Hd.place(t, popH); qa(t);
     if (t >= T0(19) + 0.95 && gus.visible) {
       const b = screenBox(gus, camera);
-      if (true) console.error(`QA gus final box top ${b.top.toFixed(2)} bottom ${b.bottom.toFixed(2)} w ${(b.right - b.left).toFixed(2)} @${t.toFixed(2)}`);
+      if (b.top < 0.58 && b.bottom > 0.42 || b.right - b.left < 0.15) console.error(`QA gus final box top ${b.top.toFixed(2)} bottom ${b.bottom.toFixed(2)} w ${(b.right - b.left).toFixed(2)} @${t.toFixed(2)}`);
     }
     return i;
   };

@@ -1,6 +1,6 @@
 # All videos
 
-317 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+318 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -70,6 +70,7 @@
 | [Cologne Cathedral](videos/cologne-cathedral.mp4) | Cologne | 1880 | 78 s | [source](buildings/cologne-cathedral/) |
 | [Colosseum (Flavian Amphitheatre)](videos/colosseum.mp4) | Rome | 80 | 78 s | [source](buildings/colosseum/) |
 | [Community Bookshelf (Central Library parking garage)](videos/community-bookshelf.mp4) | Kansas City | 2004 | 68 s | [source](buildings/community-bookshelf/) |
+| [Confederation Bridge](videos/confederation-bridge.mp4) | Borden-Carleton, Prince Edward Island - Cape Jourimain, New Brunswick (Canada) | 1997 | 79 s | [source](buildings/confederation-bridge/) |
 | [Coober Pedy underground dugouts](videos/coober-pedy.mp4) | Coober Pedy, South Australia | 1915 | 80 s | [source](buildings/coober-pedy/) |
 | [CopenHill (Amager Bakke)](videos/copenhill.mp4) | Copenhagen | 2019 | 79 s | [source](buildings/copenhill/) |
 | [Corinth Canal](videos/corinth-canal.mp4) | Isthmus of Corinth, Greece | 1893 | 81 s | [source](buildings/corinth-canal/) |
