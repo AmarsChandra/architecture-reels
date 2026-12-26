@@ -37,11 +37,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const rf = rng(321), o = new THREE.Object3D();
     const add = (n, geo, col, y) => {
       const fm = new THREE.InstancedMesh(geo, clipMat(col, { roughness: 0.5 }), n);
-      for (let i = 0; i < n; i++) { o.position.set(-SHORE + rf() * 2 * SHORE, y, -2500 + rf() * 5000); o.rotation.set(0, rf() * 0.6 - 0.3, 0); o.scale.set(0.5 + rf() * 1.2, 1, 1); o.updateMatrix(); fm.setMatrixAt(i, o.matrix); }
+      for (let i = 0; i < n; i++) { o.position.set(-SHORE + rf() * 2 * SHORE, y, -1500 + rf() * 3000); o.rotation.set(0, rf() * 0.6 - 0.3, 0); o.scale.set(0.5 + rf() * 1.2, 1, 1); o.updateMatrix(); fm.setMatrixAt(i, o.matrix); }
       fm.frustumCulled = false; scene.add(fm);
     };
-    add(70000, new THREE.BoxGeometry(4, 0.08, 0.6), 0xe4f5fa, 0.06);
-    add(50000, new THREE.BoxGeometry(3.4, 0.06, 0.9), 0x2f7aa5, 0.05);
+    add(45000, new THREE.BoxGeometry(4, 0.08, 0.6), 0xe4f5fa, 0.06);
+    add(30000, new THREE.BoxGeometry(3.4, 0.06, 0.9), 0x2f7aa5, 0.05);
   }
 
   // ---------------- section faces (z = 0) ----------------
@@ -109,7 +109,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- pile driver (S1–S3) ----------------
   const pd = barge(scene, 46, 22); pd.position.set(HP + 4, 0, 16);
   const leader = colorMesh(scene, [{ s: [5, 60, 5], p: [0, 30, 0], c: 0xe86a5c }, beam([0, 2, 12], [0, 50, 0], 2, 2, 0xe86a5c)]); leader.position.set(HP - 6, 2.5, 6);
-  const pileGeo = new THREE.CylinderGeometry(2.4, 2.4, 90, 14); pileGeo.translate(0, -45, 0);
+  const pileGeo = new THREE.CylinderGeometry(3.6, 3.6, 90, 14); pileGeo.translate(0, -45, 0);
   const pile = new THREE.Mesh(pileGeo, kit.mat(0x7d858d, { metalness: 0.3, roughness: 0.6 })); pile.castShadow = true; scene.add(pile);
   const hammer = kit.box(scene, [7, 9, 7], 0x3a3f47, [0, 0, 0]);
   const puffs = [...Array(14)].map((_, i) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(2.4, 0), kit.mat(0x7a6247)); scene.add(m); return m; });
@@ -133,7 +133,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- drift arrows (S5, S16) ----------------
   const red = kit.mat(0xff4a2e, { emissive: 0xff3a1a, emissiveIntensity: 0.5 });
   const mkArrow = (len, rad) => { const g = new THREE.Group(); const sh = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, len, 10), red); sh.rotation.z = Math.PI / 2; sh.position.x = -len / 2; const hd = new THREE.Mesh(new THREE.ConeGeometry(rad * 2.4, rad * 4, 12), red); hd.rotation.z = -Math.PI / 2; hd.position.x = rad * 2; g.add(sh, hd); scene.add(g); return g; };
-  const arrA = mkArrow(500, 40), arrR = mkArrow(500, 40);
+  const arrA = mkArrow(500, 40), arrR = mkArrow(500, 40), arrP = mkArrow(60, 5);
   const lblDrift = kit.label(scene, '≈ 1 cm A YEAR', [0, 0, 0], 260);
 
   // ---------------- steel tubes (S6–S7) ----------------
@@ -147,7 +147,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tbHammer = kit.box(scene, [5, 7, 5], 0x3a3f47, [0, 0, 0]);
   const dim30 = dimRod(30);
   const lbl30 = kit.label(scene, '30 m', [0, 0, 0], 11);
-  const lblTubes = kit.label(scene, 'STEEL TUBES', [0, 0, 0], 12);
+  const lblTubes = kit.label(scene, 'STEEL TUBES', [0, 0, 0], 16);
 
   // ---------------- gravel bed (S8) ----------------
   const gravMat = new THREE.MeshStandardMaterial({ map: gravelTexture([8, 1]), roughness: 0.95 });
@@ -181,7 +181,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dockF = foundation(scene, 44), sinkF = foundation(scene, 44);
   const lbl90 = kit.label(scene, '90 m', [0, 0, 0], 22);
   const dim90 = kit.rod(scene, [0, 0, 0], [1, 0, 0], 0.9, 0xffd94a, { emissive: 0xffd94a, emissiveIntensity: 0.8 });
-  const lblBallast = kit.label(scene, 'WATER BALLAST', [0, 0, 0], 12);
+  const lblBallast = kit.label(scene, 'WATER BALLAST', [0, 0, 0], 17);
   const ballArrows = [0, 1].map(() => { const g = new THREE.Group(); const sh = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 12, 10), red); sh.position.y = 6; const hd = new THREE.Mesh(new THREE.ConeGeometry(3.4, 6, 12), red); hd.rotation.x = Math.PI; g.add(sh, hd); scene.add(g); return g; });
 
   // ---------------- dry dock (S9–S10) ----------------
@@ -189,7 +189,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dockWater = new THREE.Mesh(new THREE.PlaneGeometry(DK.x1 - DK.x0, DK.z1 - DK.z0), kit.mat(0x4f9cc4, { roughness: 0.3, metalness: 0.1 }));
   dockWater.rotation.x = -Math.PI / 2; dockWater.position.set(DCX, DK.floor, DCZ); landA.add(dockWater);
   const gate = kit.box(landA, [10, 20, DK.z1 - DK.z0], 0x6f7780, [-SHORE - 5, -14, DCZ]);
-  const cr1 = kit.crane(landA, [DK.x0 - 20, DK.z0 - 25], 70, 60), cr2 = kit.crane(landA, [DK.x1 - 30, DK.z1 + 25], 64, 55);
+  const cr1 = kit.crane(landA, [DK.x0 + 40, DK.z1 + 25], 70, 60), cr2 = kit.crane(landA, [DK.x1 - 30, DK.z1 + 25], 64, 55);
   const dockCrew = kit.crowd(landA, 40, [DK.x0 - 40, DK.z0 - 40, DK.x1, DK.z0 - 12], 6, 23);
   dockCrew.forEach(p => p.scale.setScalar(1.6));
   const dockTrucks = [0, 1, 2].map(i => { const tr = truck(landA, [0xf2c14e, 0x4f8fd6, 0xe86a5c][i]); return tr; });
@@ -272,14 +272,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- Gus + titles ----------------
   const gus = kit.pigeon(scene, 1.5); gus.visible = false;
   const oof = kit.bubble(scene, 'Too smooth!', [0, 0, 0], 1.4); oof.visible = false;
-  const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 1.3); nextB.visible = false;
+  const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 1.6); nextB.visible = false;
   const title = kit.label(scene, 'RION–ANTIRION BRIDGE', [0, 0, 0], 5.0); title.visible = false;
   const sub = kit.label(scene, 'Gulf of Corinth · Greece', [0, 0, 0], 2.6); sub.visible = false;
-  const lblDeck = kit.label(scene, 'ONE DECK · 2,252 m', [0, 0, 0], 9);
+  const lblDeck = kit.label(scene, 'ONE DECK · 2,252 m', [0, 0, 0], 13);
   const lblFuse = kit.label(scene, 'FUSE', [0, 0, 0], 3.2, { color: '#ff5a3c', stroke: '#ffffff' });
   const lblDamp = kit.label(scene, 'DAMPER', [0, 0, 0], 3.2, { color: '#ffd94a' });
   const lbl2m = kit.label(scene, '2 m ANY WAY', [0, 0, 0], 26);
-  const lbl560 = kit.label(scene, '560 m', [0, 0, 0], 22);
+  const lbl560 = kit.label(scene, '560 m', [0, 0, 0], 42);
   const lblSlide = kit.label(scene, 'SLIDES', [0, 0, 0], 13, { color: '#ffd94a' });
 
   // ---------------- helpers ----------------
@@ -320,7 +320,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // ---- ferries
     ferries.forEach((f, i) => { const x = ferX(i, t); f.position.set(x, Math.sin(t * 1.3 + i) * 0.2, ferZ(i)); f.rotation.y = ferDir(i, t) > 0 ? 0 : Math.PI; f.visible = !sec; });
-    hookFerry.visible = t < T0(1); hookFerry.position.set(-60 + 7 * t, Math.sin(t * 1.4) * 0.25, -120); hookFerry.rotation.set(Math.sin(t * 1.1) * 0.02, 0, 0);
+    hookFerry.visible = t < T0(1); hookFerry.position.set(-10 + 7 * t, Math.sin(t * 1.4) * 0.25, -200); hookFerry.rotation.set(Math.sin(t * 1.1) * 0.02, 0, 0);
 
     // ---- S1–S3 pile
     const pOn = t >= T0(1) - 0.1 && t < T0(4);
@@ -356,9 +356,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // ---- S5 drift arrows
     { const s5 = inS(t, 5); arrA.visible = arrR.visible = s5;
       if (s5) { const k = prog(t, T0(5) + 0.2, 0.5, ease.back), pul = 25 * Math.sin(t * 6);
-        arrA.position.set(-SHORE - dr - 260 - pul, 80, -250); arrA.rotation.set(0, Math.PI, 0); arrA.scale.setScalar(Math.max(0.01, k));
-        arrR.position.set(SHORE + dr + 260 + pul, 80, -250); arrR.rotation.set(0, 0, 0); arrR.scale.setScalar(Math.max(0.01, k)); }
-      showPop(lblDrift, t, atS(/^centim/, 5, T0(5) + 2) - 0.1, T1(5) + 0.1); lblDrift.position.set(0, 300, 500); }
+        arrA.position.set(-SHORE - dr - 260 - pul, 80, 300); arrA.rotation.set(0, Math.PI, 0); arrA.scale.setScalar(Math.max(0.01, k));
+        arrR.position.set(SHORE + dr + 260 + pul, 80, 300); arrR.rotation.set(0, 0, 0); arrR.scale.setScalar(Math.max(0.01, k)); }
+      showPop(lblDrift, t, atS(/^centim/, 5, T0(5) + 2) - 0.1, T1(5) + 0.1); lblDrift.position.set(0, 420, 1100); }
 
     // ---- S6–S7 tubes (stay in place for S8, S11–S13)
     tubes.forEach((m, i) => {
@@ -376,7 +376,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const s7 = inS(t, 7), tw = atS(/^thirty|^30/, 7, T0(7) + 4) - 0.1;
       dim30.visible = s7 && t > tw; if (dim30.visible) setRod(dim30, [tubeX(NT - 1) + 9 + gx, BED, -4], [tubeX(NT - 1) + 9 + gx, BED - 30 * prog(t, tw, 0.4), -4]);
       showPop(lbl30, t, tw, T1(7) + 0.1); lbl30.position.set(tubeX(NT - 1) + 30, BED - 30, -4);
-      showPop(lblTubes, t, atS(/^steel/, 7, T0(7) + 2.5) - 0.1, T1(7) + 0.1); lblTubes.position.set(HP - 10, 34, -4); }
+      showPop(lblTubes, t, atS(/^steel/, 7, T0(7) + 2.5) - 0.1, T1(7) + 0.1); lblTubes.position.set(HP - 10, -14, -4); }
 
     // ---- S8 gravel (stays for S11–S13)
     { const gOn = inS(t, 8) || inS(t, 11, 13); gravel.visible = stoneM.visible = gOn;
@@ -393,7 +393,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         for (let i = 0; i < 160; i++) { const ph = wrap(t * 0.9 + i / 160, 0, 1); _f.position.set(rx - 18 + Math.sin(i * 7.3) * 3, lerp(0, BED + 5, ph), 8 + Math.cos(i * 3.1) * 3); _f.rotation.set(i, i * 2, 0); _f.scale.setScalar(0.6 + (i % 5) * 0.12); _f.updateMatrix(); fall.setMatrixAt(i, _f.matrix); }
         fall.instanceMatrix.needsUpdate = true;
       }
-      showPop(lblGravel, t, T0(8) + 0.5, T1(8) + 0.1); lblGravel.position.set(HP - 40, 30, -4);
+      showPop(lblGravel, t, T0(8) + 0.5, T1(8) + 0.1); lblGravel.position.set(HP - 30, -18, -4);
       showPop(lblBolt, t, atS(/^bolted/, 8, T0(8) + 2.3) - 0.1, T1(8) + 0.1); lblBolt.position.set(HP + 50, BED - 40, -4); }
 
     // ---- S9–S10 dry dock
@@ -415,7 +415,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // ---- S11 sinking foundation
     { const s11 = inS(t, 11); sinkF.visible = s11; sinkF.position.set(HP, sinkY(t), 0);
-      showPop(lblBallast, t, T0(11) + 0.3, T1(11) + 0.1); lblBallast.position.set(HP - 20, 40, -6);
+      showPop(lblBallast, t, T0(11) + 0.3, T1(11) + 0.1); lblBallast.position.set(HP, 52, -6);
       ballArrows.forEach((a, i) => { a.visible = s11; a.position.set(HP + (i ? 22 : -22), sinkY(t) + 52 + 4 * Math.sin(t * 8 + i), -16); }); }
 
     // ---- pylons / deck / cables
@@ -446,15 +446,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       else d.fuse.rotation.set(0, 0, 0);
     });
     cars.forEach(o => {
-      const x = wrap(o.x0 + o.dir * o.v * t, -1500, 1500); const vis = bOn && Math.abs(x) < DEND - 4 && !inS(t, 17) && !(inS(t, 20) && Math.abs(x - (PX[1] + 60)) < 30); o.c.visible = vis; if (!vis) return;
+      const x = wrap(o.x0 + o.dir * o.v * t, -1500, 1500); const vis = bOn && Math.abs(x) < DEND - 4 && !inS(t, 17); o.c.visible = vis; if (!vis) return;
       const z = deckZ(x, t); o.c.position.set(x, DECK + 0.12, z + o.lane); o.c.rotation.set(0, o.dir > 0 ? 0 : Math.PI, 0);
     });
     { const s14 = inS(t, 14); showPop(lblDeck, t, atS(/^contin/, 14, T0(14) + 1) - 0.1, T1(14) + 0.1); lblDeck.position.set(camX14(t) + 120, DECK + 34, 0); }
     { const fx1 = PX[1] + 19;
-      showPop(lblFuse, t, T0(15) + 0.3, T1(15) + 0.1); lblFuse.position.set(fx1 + 2, DECK + 9, -LEGZ - 2);
-      showPop(lblDamp, t, atS(/^damp/, 15, T0(15) + 1.6) - 0.1, T1(15) + 0.1); lblDamp.position.set(fx1 + 2, DECK - 10, -LEGZ - 2); }
+      showPop(lblFuse, t, T0(15) + 0.3, T1(15) + 0.1); lblFuse.position.set(fx1 - 6, DECK + 8, -LEGZ);
+      showPop(lblDamp, t, atS(/^damp/, 15, T0(15) + 1.6) - 0.1, T1(15) + 0.1); lblDamp.position.set(fx1 - 6, DECK - 8, -LEGZ); }
     showPop(lblSlide, t, atS(/^slides/, 13, T0(13) + 2) - 0.1, T1(13) + 0.1); lblSlide.position.set(HP + 75, BED + 22, -8);
-    showPop(lbl2m, t, atS(/^two/, 16, T0(16) + 1) - 0.1, T1(16) + 0.1); lbl2m.position.set(PX[3] + pyOffX(3, t), 205, pyOffZ(3, t));
+    { const v = inS(t, 16) && t > T0(16) + 0.4; arrP.visible = v; if (v) { arrP.position.set(PX[3] + pyOffX(3, t) + 10, DECK + 30, pyOffZ(3, t) - 45 + 6 * Math.sin(t * 7)); arrP.rotation.set(0, -Math.PI / 2 - 0.25, 0); } }
+    showPop(lbl2m, t, atS(/^two/, 16, T0(16) + 1) - 0.1, T1(16) + 0.1); lbl2m.position.set(PX[3] + pyOffX(3, t) - 40, 200, pyOffZ(3, t));
     { const s18 = inS(t, 18), cx = cam18x(t); let k = -1; for (let j = 0; j < 3; j++) if (cx > PX[j] - 150 && cx < PX[j] + 300) k = j;
       const w = atS(/^560|^five/, 18, T0(18) + 3) - 0.1;
       if (s18 && k >= 0 && t > w) { lbl560.visible = true; lbl560.position.set((PX[k] + PX[k + 1]) / 2, DECK + 70, 0); pop(lbl560, t, Math.max(w, T0(18))); } else lbl560.visible = false; }
@@ -474,7 +475,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       oof.position.set(xx - 1.2, DECK + 4.2, deckZ(xx, t) - (DW / 2 + 1.5)); showPop(oof, t, tCalm + 0.45, T1(17) + 0.1);
     }
     if (inS(t, 20)) {
-      gusOn = true; gus.scale.setScalar(1.8); const k = prog(t, T0(20) - 0.1, 0.6, ease.out), g = PERCH();
+      gusOn = true; gus.scale.setScalar(2.2); const k = prog(t, T0(20) - 0.1, 0.6, ease.out), g = PERCH();
       gus.position.set(g[0] - lerp(4, 0, k), g[1] + lerp(3, 0, k), g[2]);
       gus.rotation.set(0, 0.8 + 0.12 * Math.sin(t * 3) * (k > 0.98), 0);
       gus.userData.flap(t, k < 0.98);
@@ -488,8 +489,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const GUS17X = PX[1] - (26 + 7 * (250 / (NC - 1))) - 5.6;   // Gus starts 5.6 m short of a cable anchor
   const PERCH = () => [PX[1] + 60, DECK + 1.1, -(DW / 2 - 0.3)];
+  const GC = 1.35;   // Gus body-centre height above the rail in the final shot
   function camX14(t) { return -900 + 95 * (t - T0(14)); }
-  function cam18x(t) { return -1050 + 300 * (t - T0(18)); }
+  function cam18x(t) { return -1000 + 230 * (t - T0(18)); }
   const dir = withFollow(new Director(camera));
   const orb = (cf, r0, r1, h0, h1, a0, a1, ly = 0, e = ease.cruise) => (t, u) => {
     const c = cf(t), k = e(u), a = lerp(a0, a1, k), r = lerp(r0, r1, k);
@@ -501,23 +503,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [c + Math.sin(a) * r, Math.max(4, lerp(h0, h1, k)), -Math.abs(Math.cos(a) * r)], look: [c, cy, 0] };
   };
   // S0 hook: whip low around a ferry, the strait and both towns behind
-  dir.follow(0, orb(t => [-60 + 7 * t, 4, -120], 62, 44, 17, 11, 5.0, 1.7, 6, u => u));
+  dir.follow(0, (t, u) => { const x = -330 + 62 * t, z = -150 - 2 * t, y = 11 - 0.6 * t; return { pos: [x, y, z], look: [x + 160, 1, -215 + 4 * t] }; });
   // S1–S2 pile driver (section)
-  dir.follow(T0(1), secCam(HP, -30, 165, 140, 22, 12, -0.45, 0.2));
+  dir.follow(T0(1), secCam(HP, -32, 125, 88, 18, 9, -0.65, 0.45, u => u));
   // S3 swallowed pile
-  dir.follow(T0(3), secCam(HP, -80, 250, 215, 30, 18, 0.35, -0.2));
+  dir.follow(T0(3), secCam(HP, -62, 200, 165, 26, 12, 0.45, -0.3, u => u));
   // S4 stiff pier cracks
   dir.follow(T0(4), secCam(HP, -25, 160, 120, 14, 8, -0.4, 0.3));
   // S5 shores drift apart (aerial)
-  dir.follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-250, 250, k), lerp(1700, 1450, k), lerp(-2300, -1900, k)], look: [0, 0, lerp(150, 250, k)] }; });
-  dir.shots[dir.shots.length - 1].fov = 72;
+  dir.follow(T0(5), (t, u) => { const k = u; return { pos: [lerp(-300, 300, k), lerp(1000, 850, k), lerp(-1500, -1150, k)], look: [0, 0, lerp(500, 650, k)] }; });
+  dir.shots[dir.shots.length - 1].fov = 84;
   // S6–S7 tubes (section)
   dir.follow(T0(6), secCam(t => lerp(HP - 40, HP + 30, clamp((t - T0(6)) / (T1(7) - T0(6)))), -60, 150, 120, 16, 8, -0.35, 0.3));
   // S8 gravel (section, low and close)
   dir.follow(T0(8), secCam(t => rakeX(t) - 10, -58, 110, 85, 10, 6, 0.4, -0.25));
   // S9–S10 dry dock: orbit, then follow the floating foundation out
-  dir.follow(T0(9), (t, u) => { const c = [lerp(DCX, dockFX(t), 0.7), 0, DCZ], k = ease.cruise(u), a = lerp(-0.9, 0.55, k), r = lerp(260, 200, k);
-    return { pos: [c[0] + Math.sin(a) * r, lerp(140, 95, k), c[2] - Math.cos(a) * r], look: [c[0] + 20, 0, c[2]] }; });
+  dir.follow(T0(9), (t, u) => { const c = [lerp(DCX, dockFX(t), 0.7), 0, DCZ], k = u, a = lerp(-1.1, 0.55, k), r = lerp(220, 175, k);
+    return { pos: [c[0] + Math.sin(a) * r, lerp(120, 85, k), c[2] - Math.cos(a) * r], look: [c[0] + 20, 0, c[2]] }; });
   // S11 foundation sinks (section)
   dir.follow(T0(11), secCam(HP, t => 0, 1, 1, 1, 1, 0, 0));
   dir.shots[dir.shots.length - 1].fn = (t, u) => { const k = ease.cruise(u), a = lerp(0.3, -0.25, k), r = lerp(200, 165, k), ly = lerp(-20, -48, k); return { pos: [HP + Math.sin(a) * r, lerp(30, 14, k), -Math.cos(a) * r], look: [HP, ly, 0] }; };
@@ -526,8 +528,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S14 race along the cable-hung deck
   dir.follow(T0(14), (t, u) => { const x = camX14(t); return { pos: [x, DECK + lerp(26, 18, u), -44], look: [x + 90, DECK + 18, 0] }; });
   // S15 dampers at a pylon
-  dir.follow(T0(15), (t, u) => { const k = ease.cruise(u), c = [PX[1] + 19, DECK - 2, -16];
-    return { pos: [c[0] + lerp(34, 22, k), c[1] + lerp(-7, -3, k), c[2] - lerp(26, 17, k)], look: [c[0] - 2, c[1] + 1, c[2]] }; });
+  dir.follow(T0(15), (t, u) => { const k = ease.cruise(u), c = [PX[1] + 19, DECK - 2, -15];
+    return { pos: [PX[1] + lerp(-2, 9, k), DECK + lerp(7, 4, k), lerp(-40, -33, k)], look: [c[0], c[1], c[2] + 1] }; });
   // S16 pylon shifts, deck follows
   dir.follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(-0.75, -0.25, k), r = lerp(420, 330, k), c = [PX[3] - 60, 70, 0];
     return { pos: [c[0] + Math.sin(a) * r, lerp(260, 200, k), -Math.cos(a) * r], look: [c[0], c[1], c[2]] }; });
@@ -537,16 +539,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18 aerial run along the finished bridge
   dir.follow(T0(18), (t, u) => { const x = cam18x(t); return { pos: [x - 60, DECK + lerp(150, 110, u), -260], look: [x + 140, DECK + 30, 0] }; });
   // S19 golden hero
-  function s19cam(t, u) { const k = ease.cruise(u), a = lerp(-1.25, -1.0, k), r = lerp(1250, 1080, k); return { pos: [Math.sin(a) * r - 300, lerp(170, 120, k), -Math.cos(a) * r], look: [150, 80, 0] }; }
+  function s19cam(t, u) { const k = ease.cruise(u), a = lerp(-1.32, -0.95, k), r = lerp(1250, 1020, k); return { pos: [Math.sin(a) * r - 300, lerp(170, 120, k), -Math.cos(a) * r], look: [150, 80, 0] }; }
   dir.follow(T0(19), (t, u) => s19cam(t, u));
   // S20 push in on Gus at the rail (Gus kept low in frame, below the caption band)
   dir.follow(T0(20), (t, u) => {
-    const k = ease.cruise(u), g = PERCH(), cen = new THREE.Vector3(g[0], g[1] + 1.1, g[2]);
-    const d = lerp(16, 11.5, k), sw = lerp(-0.35, 0.05, k);
+    const k = ease.cruise(u), g = PERCH(), cen = new THREE.Vector3(g[0], g[1] + GC, g[2]);
+    const d = lerp(12, 8.5, k), sw = lerp(-0.75, 0.25, k);
     const dv = new THREE.Vector3(0.55, 0.12, -1).normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), sw);
     const pos = cen.clone().addScaledVector(dv, d);
     const back = dv.clone().negate(), right = new THREE.Vector3().crossVectors(back, new THREE.Vector3(0, 1, 0)).normalize(), up = new THREE.Vector3().crossVectors(right, back);
-    const look = cen.clone().addScaledVector(up, d * Math.tan(THREE.MathUtils.degToRad(12.5)) * 1.0);
+    const look = cen.clone().addScaledVector(up, d * Math.tan(THREE.MathUtils.degToRad(10.5)));
     return { pos: pos.toArray(), look: look.toArray() };
   });
 
@@ -588,7 +590,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (!inS(t, 20)) return;
     const c = dir.shots[dir.shots.length - 1].fn(t, clamp((t - T0(20)) / (S[20].t1 + 0.7 - T0(20))));
     const P0 = new THREE.Vector3(...c.pos), f = new THREE.Vector3(...c.look).sub(P0).normalize(), r = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize();
-    const g = PERCH(); nextB.position.set(g[0], g[1] + 1.6, g[2]).addScaledVector(r, 2.0);
+    const g = PERCH(); nextB.position.set(g[0], g[1] + 1.7, g[2]).addScaledVector(r, 2.4);
   });
 
   // sound cues

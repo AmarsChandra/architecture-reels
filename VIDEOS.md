@@ -1,6 +1,6 @@
 # All videos
 
-330 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+331 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -169,6 +169,7 @@
 | [Lake Pontchartrain Causeway](videos/lake-pontchartrain-causeway.mp4) | Metairie to Mandeville, Louisiana (New Orleans area) | 1956 | 81 s | [source](buildings/lake-pontchartrain-causeway/) |
 | [Lakhta Center](videos/lakhta-center.mp4) | Saint Petersburg | 2019 | 79 s | [source](buildings/lakhta-center/) |
 | [Landwasser Viaduct](videos/landwasser-viaduct.mp4) | Filisur | 1902 | 80 s | [source](buildings/landwasser-viaduct/) |
+| [Langkawi Sky Bridge](videos/langkawi-sky-bridge.mp4) | Langkawi (Kedah, Malaysia) | 2005 | 79 s | [source](buildings/langkawi-sky-bridge/) |
 | [The Leadenhall Building (122 Leadenhall Street, 'the Cheesegrater')](videos/leadenhall-building.mp4) | London | 2014 | 80 s | [source](buildings/leadenhall-building/) |
 | [Leaning Tower of Pisa (Torre di Pisa, campanile of Pisa Cathedral)](videos/tower-of-pisa.mp4) | Pisa | 1173 | 75 s | [source](buildings/tower-of-pisa/) |
 | [Leeza SOHO](videos/leeza-soho.mp4) | Beijing | 2019 | 78 s | [source](buildings/leeza-soho/) |

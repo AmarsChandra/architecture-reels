@@ -92,7 +92,7 @@ const C = {
   grass: new THREE.Color(0x8cbc5e), grass2: new THREE.Color(0x79ab52), mud: new THREE.Color(0x9b7048), mud2: new THREE.Color(0x7d5636),
   stone: new THREE.Color(0x8f8a7e), stone2: new THREE.Color(0x7a766c), dike: new THREE.Color(0x6e9f45), paddy: new THREE.Color(0x8a7a4c),
   paddyWet: new THREE.Color(0x6f8a4a), forest: new THREE.Color(0x3f7a3a), forest2: new THREE.Color(0x356b33), valley: new THREE.Color(0xa3cf78),
-  rock: new THREE.Color(0x8d8a7c), bank: new THREE.Color(0xc2b088),
+  rock: new THREE.Color(0x8d8a7c), moss: new THREE.Color(0x8a8458), bank: new THREE.Color(0xc2b088),
 };
 
 // Terrain mesh with per-quad flat colours; call .userData.update(st, key) to re-pose when the state changes.
@@ -127,7 +127,7 @@ export function buildTerrain(parent) {
         const s = Math.min(NT - 1, stepOf(u)), f = u - s * DR, mk = st.m(s) * lat(x);
         const nc = C.grass.clone().lerp(C.grass2, 0.5 + 0.5 * Math.sin(x * 0.09 + u * 0.13));
         if (st.G > 0) { let gg = 0; for (const gx of GULLIES) gg += Math.exp(-Math.pow((x - gx) / 6, 2)); nc.lerp(C.mud, Math.min(1, st.G * (0.35 + gg))); }
-        const tc = f < WW ? (Math.sin(x * 1.7 + Math.floor(f / 0.2) * 2.1) > 0 ? C.stone : C.stone2) : f < WW + 0.65 ? C.dike : (st.wet && st.wet(s) > 0.5 ? C.paddyWet : C.paddy);
+        const tc = f < WW ? (Math.sin(x * 0.11 + s * 1.3) > 0.45 ? C.moss : Math.sin(x * 1.7 + Math.floor(f / 0.2) * 2.1) > 0 ? C.stone : C.stone2) : f < WW + 0.65 ? C.dike : (st.wet && st.wet(s) > 0.5 ? C.paddyWet : C.paddy);
         c.copy(nc).lerp(tc, mk);
         if (st.breach > 0 && s === st.BK && Math.abs(x - st.BX) < 4.5 && f < WW + 1.6) c.lerp(C.mud2, st.breach);
       } else if (u < UF) c.copy(C.forest).lerp(C.forest2, 0.5 + 0.5 * Math.sin(x * 0.11 + u * 0.07));

@@ -1,0 +1,96 @@
+{
+ "slug": "sutong-bridge",
+ "title": "How the Sutong Bridge was designed",
+ "sentences": [
+  {
+   "text": "You need a road across the Yangtze near the sea, where it's about six kilometres wide.",
+   "say": "You need a road across the Yang-tsuh near the sea, where it's about six kilometres wide.",
+   "visual": "low fast run over a busy river: cargo ships, barges, both banks with towns"
+  },
+  {
+   "text": "So you start simple, with a long row of short spans on lots of piers.",
+   "visual": "row of short spans on many piers pops up across the river"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "a big container ship heads for the row of piers"
+  },
+  {
+   "text": "Thousands of ships pass daily, and big ones need sixty two metres of headroom and a wide channel.",
+   "visual": "ships squeeze between piers, one bumps, 62 m clearance bar, red X"
+  },
+  {
+   "text": "So you try one giant suspension bridge instead.",
+   "visual": "suspension bridge with towers, main cables and anchor blocks on the banks"
+  },
+  {
+   "text": "Trouble is, its cables need huge anchor blocks, and this ground is soft silt and sand.",
+   "visual": "anchor block tilts and sinks into mud, cable pulls it, SOFT SILT label"
+  },
+  {
+   "text": "Drill down and there's no rock for more than two hundred and seventy metres.",
+   "visual": "section view: drill goes down through silt layers, depth counter, NO ROCK"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "tower outline appears over the river"
+  },
+  {
+   "text": "You skip the anchors: cables run from tall towers to the deck, and the deck takes the squeeze.",
+   "visual": "diagram: fan of cables, arrows pulling inward, deck glows with compression arrows"
+  },
+  {
+   "text": "But those towers still need feet.",
+   "visual": "tower floats over the riverbed, nothing under it"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "drilling rigs on a work platform"
+  },
+  {
+   "text": "Under each tower you bore a hundred and thirty one piles, up to a hundred and seventeen metres deep, gripping silt, not rock.",
+   "visual": "section view: forest of piles drilling down into silt, 131 and 117 m labels"
+  },
+  {
+   "text": "But the current would scour the riverbed out from under them.",
+   "visual": "section view: current streaks, riverbed erodes around the piles"
+  },
+  {
+   "text": "So you armour the riverbed around each foundation with layers of sand bags and stone.",
+   "visual": "sand bags and stones rain down and blanket the bed around the cap"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "pile cap with tower base starting"
+  },
+  {
+   "text": "Two concrete towers rise about three hundred metres.",
+   "visual": "two A-shaped towers climb fast with a jump crane, 300 m label"
+  },
+  {
+   "text": "Then the deck grows from both towers on cables up to five hundred and seventy seven metres long, until the halves meet.",
+   "visual": "deck segments and cables extend from both towers, closure in the middle"
+  },
+  {
+   "text": "That's a main span of one thousand and eighty eight metres, then a record for cable-stayed bridges.",
+   "visual": "aerial run along the full span, 1088 m dimension line, traffic flowing"
+  },
+  {
+   "text": "Gus tries to perch on a stay cable, but it's so steep he slides right down to the deck.",
+   "visual": "Gus lands on a cable, slides down, tumbles on the deck, bubble"
+  },
+  {
+   "text": "For the grand finale, typhoons: the deck is a streamlined steel box, so wind slips around it.",
+   "visual": "close section of the box deck, wind streaks flow around the pointed noses, rain"
+  },
+  {
+   "text": "And that, my friend, is how you design Sutong Bridge in Jiangsu.",
+   "say": "And that, my friend, is how you design Soo-tong Bridge in Jyang-soo.",
+   "visual": "golden-hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the deck rail near a tower, camera moves in, Next? bubble"
+  }
+ ]
+}

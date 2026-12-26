@@ -1,0 +1,131 @@
+{
+ "duration": 83.712,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.35,
+   "text": "A dam on China's Yangtze River leaves your ship facing water one hundred and thirteen metres higher."
+  },
+  {
+   "i": 1,
+   "t0": 5.47,
+   "t1": 9.355,
+   "text": "So you start with the obvious answer: a staircase of five giant locks."
+  },
+  {
+   "i": 2,
+   "t0": 9.475,
+   "t1": 10.353,
+   "text": "Small problem."
+  },
+  {
+   "i": 3,
+   "t0": 10.473,
+   "t1": 15.049,
+   "text": "Every step must fill or drain a whole chamber, so a big ship spends hours on all five."
+  },
+  {
+   "i": 4,
+   "t0": 15.169,
+   "t1": 18.231,
+   "text": "So for smaller ships, you add an express lane: an elevator."
+  },
+  {
+   "i": 5,
+   "t0": 18.351,
+   "t1": 19.128,
+   "text": "Here's the twist."
+  },
+  {
+   "i": 6,
+   "t0": 19.248,
+   "t1": 23.425,
+   "text": "You float the ship into a giant bathtub, shut the doors, and lift the whole bathtub."
+  },
+  {
+   "i": 7,
+   "t0": 23.545,
+   "t1": 28.736,
+   "text": "That tub is one hundred and twenty metres long and eighteen wide, room for a three thousand tonne ship."
+  },
+  {
+   "i": 8,
+   "t0": 28.856,
+   "t1": 33.986,
+   "text": "Trouble is, the tub, its water and machinery weigh about fifteen thousand five hundred tonnes."
+  },
+  {
+   "i": 9,
+   "t0": 34.106,
+   "t1": 34.815,
+   "text": "Easy fix."
+  },
+  {
+   "i": 10,
+   "t0": 34.935,
+   "t1": 40.806,
+   "text": "Two hundred and fifty six steel ropes run over pulleys to concrete counterweights that sink as the tub climbs."
+  },
+  {
+   "i": 11,
+   "t0": 40.926,
+   "t1": 44.892,
+   "text": "So the motors only fight about four hundred tonnes instead of the whole load."
+  },
+  {
+   "i": 12,
+   "t0": 45.012,
+   "t1": 48.091,
+   "text": "But every ship is a different size, so shouldn't the balance break?"
+  },
+  {
+   "i": 13,
+   "t0": 48.211,
+   "t1": 49.156,
+   "text": "Now the fun part."
+  },
+  {
+   "i": 14,
+   "t0": 49.276,
+   "t1": 55.802,
+   "text": "Archimedes says no: a floating ship pushes out exactly its own weight in water, and that water spills back into the river."
+  },
+  {
+   "i": 15,
+   "t0": 55.922,
+   "t1": 60.887,
+   "text": "With the depth held level, the tub always weighs the same, and the counterweights always match."
+  },
+  {
+   "i": 16,
+   "t0": 61.007,
+   "t1": 66.682,
+   "text": "But if the tub ever falls out of balance, giant screws lock into threaded columns, so it cannot drop."
+  },
+  {
+   "i": 17,
+   "t0": 66.802,
+   "t1": 71.532,
+   "text": "Gus rides the whole way up on the bow, then tells the pigeons at the top he flew it himself."
+  },
+  {
+   "i": 18,
+   "t0": 71.652,
+   "t1": 76.98,
+   "text": "For the grand finale, the climb takes about eight minutes, and the whole crossing about forty, not hours."
+  },
+  {
+   "i": 19,
+   "t0": 77.1,
+   "t1": 81.014,
+   "text": "And that, my friend, is how you design the Three Gorges Ship Lift in Yichang."
+  },
+  {
+   "i": 20,
+   "t0": 81.134,
+   "t1": 82.892,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

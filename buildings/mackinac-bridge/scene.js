@@ -46,13 +46,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tStall = () => T0(3) + 0.6;
   const ferryX = t => -420 + 6.5 * Math.min(t, tStall()) + (t > tStall() ? 6.5 * 0.8 * (1 - Math.exp(-(t - tStall()) / 0.8)) : 0);
   const ferryAt = t => V3(ferryX(t), 0.25 * Math.sin(t * 2.2), QZ);
-  const gulls = []; for (let n = 0; n < 14; n++) { const g = gull(kit, scene); gulls.push({ ...g, r: 7 + (n % 5) * 2.2, h: 6 + (n % 4) * 1.6, w: (n % 2 ? 1 : -1) * (0.9 + (n % 3) * 0.25), ph: n * 0.7 }); }
+  const gulls = []; for (let n = 0; n < 14; n++) { const g = gull(kit, scene); gulls.push({ ...g, r: 7 + (n % 5) * 2.2, h: 4 + (n % 4) * 1.5, w: (n % 2 ? 1 : -1) * (0.9 + (n % 3) * 0.25), ph: n * 0.7 }); }
 
   // ice floes: a wrapped field around a moving centre
   const iceMat = kit.mat(0xf3f8fb, { roughness: 0.6 }), iceMat2 = kit.mat(0xdbe9f1, { roughness: 0.6 });
   const rI = rng(9), FW = 150;
   const floes = [];
-  for (let n = 0; n < 120; n++) { const m = new THREE.Mesh(floeGeo(1.8 + rI() * 4.5, 0.7, 6 + Math.floor(rI() * 3), rI), n % 3 ? iceMat : iceMat2); m.castShadow = m.receiveShadow = true; scene.add(m); floes.push({ m, x0: rI() * FW, z0: rI() * FW, rot: rI() * 6, jam: false }); }
+  for (let n = 0; n < 170; n++) { const m = new THREE.Mesh(floeGeo(1.8 + rI() * 4.5, 0.7, 6 + Math.floor(rI() * 3), rI), n % 3 ? iceMat : iceMat2); m.castShadow = m.receiveShadow = true; scene.add(m); floes.push({ m, x0: rI() * FW, z0: rI() * FW, rot: rI() * 6, jam: false }); }
   for (let n = 0; n < 110; n++) { const m = new THREE.Mesh(floeGeo(3 + rI() * 4, 0.8, 6 + Math.floor(rI() * 3), rI), n % 3 ? iceMat : iceMat2); m.castShadow = m.receiveShadow = true; scene.add(m); floes.push({ m, x0: rI() * 70, z0: rI() * 60, rot: rI() * 6, jam: true, d: rI() }); }
   const wrap = (v, w) => ((v % w) + w) % w - w / 2;
 
@@ -144,7 +144,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // wind streaks (horizontal) and updraft streaks (through the grating)
   const wind = [], rW = rng(12);
   const windMat = kit.mat(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.6 });
-  for (let n = 0; n < 90; n++) { const m = kit.box(scene, [0.24, 0.24, 1], 0, [0, 0, 0], { material: windMat, center: true }); m.castShadow = false; wind.push({ m, x: rW() * 120 - 60, y: DB - 1 + rW() * (DY - DB + 3), o: rW() * 200, v: 55 + rW() * 25, len: 6 + rW() * 7 }); }
+  for (let n = 0; n < 170; n++) { const m = kit.box(scene, [0.24, 0.24, 1], 0, [0, 0, 0], { material: windMat, center: true }); m.castShadow = false; wind.push({ m, x: rW() * 150 - 75, y: DB - 1 + rW() * (DY - DB + 3), o: rW() * 200, v: 55 + rW() * 25, len: 6 + rW() * 7 }); }
   const updraft = [];
   for (let n = 0; n < 40; n++) { const m = kit.box(scene, [0.1, 1, 0.1], 0, [0, 0, 0], { material: windMat, center: true }); m.castShadow = false; updraft.push({ m, x: rW() * 40, z: (rW() - 0.5) * 2.4, o: rW() * 12, len: 1.4 + rW() * 1.6 }); }
   const arrows = [-1, 1].map(s => { const m = new THREE.Mesh(new THREE.ConeGeometry(2.2, 5.5, 3), kit.mat(0xff4a2e, { emissive: 0xff4a2e, emissiveIntensity: 0.5 })); m.rotation.x = Math.PI / 2; scene.add(m); return { m, s }; });
@@ -186,7 +186,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const chute = kit.rod(sec, [0, 0, 0], [0, 1, 0], 0.4, 0x7d848b);
   const crew = [0, 1, 2].map(n => kit.person(barge, [-3 + n * 1.6, 0, 1.4 - n * 0.9], 0.8));
   const fish = []; for (let n = 0; n < 26; n++) { const f = new THREE.Group(); kit.box(f, [2.0, 0.8, 0.35], n % 2 ? 0xd9a441 : 0x9fb3c2, [0, 0, 0], { center: true }); const tl = kit.box(f, [0.5, 0.8, 0.08], n % 2 ? 0xc48a2c : 0x7f93a2, [-1.15, 0, 0], { center: true }); tl.rotation.y = 0.6; sec.add(f); fish.push({ f, y: CY + 1.5 + (n * 0.83) % (WY - CY - 3), z: -1.5 - (n % 4) * 2.5, v: (n % 2 ? 1 : -1) * (2 + (n % 3)), o: n * 13 }); }
-  const bubbles = []; for (let n = 0; n < 40; n++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.22, 6, 4), kit.mat(0xe6f3fa)); sec.add(m); bubbles.push({ m, x: (rP() - 0.5) * 12, z: -0.6 - rP() * 2, o: rP() * 20 }); }
+  const bubbles = []; for (let n = 0; n < 90; n++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.22, 6, 4), kit.mat(0xe6f3fa)); sec.add(m); bubbles.push({ m, x: (rP() - 0.5) * 12, z: -0.6 - rP() * 2, o: rP() * 20 }); }
   const dim60 = kit.rod(sec, [-12, RY, 0.4], [-12, WY, 0.4], 0.25, 0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.6 });
   const ticks = [RY, WY].map(y => kit.box(sec, [3, 0.3, 0.3], 0xffffff, [-12, y - 0.15, 0.4], { emissive: 0xffffff, emissiveIntensity: 0.6 }));
   sec.visible = false;
@@ -219,7 +219,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl10 = L('lbl10', '10 m', [0, DY + 8, 0], 9);
   const lblRock = L('lblRock', 'BEDROCK', [16, RY - 12, SZ0 + 1], 4.2);
   const lbl60 = L('lbl60', '60+ m', [-16, WY + 6, SZ0 + 1], 4.5);
-  const lbl5 = L('lbl5', '5× LAB ICE', [-XT, 22, -LZ], 5.5);
+  const lbl5 = L('lbl5', '5× LAB ICE', [-XT + 3, 12.5, -LZ], 4.5);
   const lbl168 = L('lbl168', '168 m', [XT, TH + 7, 0], 9);
   const title = L('title', 'MACKINAC BRIDGE', [0, TH + 34, 0], 30);
   const sub = L('sub', 'Straits of Mackinac · Michigan', [0, TH + 14, 0], 11);
@@ -237,7 +237,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(10) && t < T0(11)) return 4.5 * (1 - prog(t, T0(10) + 0.2, D(10) - 0.3, ease.inOut));
     return 0;
   };
-  const sway = (x, t) => { const ax = Math.abs(x); const shape = ax < XT ? Math.cos(Math.PI * x / (2 * XT)) : 0; const wob = t >= T0(5) && t < T0(6) + 0.6 ? 1 + 0.12 * Math.sin(t * 9) : 1; return swayAmp(t) * shape * wob; };
+  const sway = (x, t) => { const ax = Math.abs(x); const shape = ax < XT ? Math.cos(Math.PI * x / (2 * XT)) : 0; const wob = t >= T0(5) && t < T0(6) + 0.6 ? 1 + 0.2 * Math.sin(t * 9) : 1; return swayAmp(t) * shape * wob; };
   const trussDepth = t => t < T0(6) ? 0.42 : t < T0(7) ? 0.42 : lerp(0.42, 1, prog(t, T0(7) + 0.2, 1.3, ease.out));
   const plateK = t => t < T0(6) + 0.1 ? 1 : 1 - prog(t, T0(6) + 0.1, 0.7, ease.in);
   const grateAt = sg => T0(8) + 0.4 + clamp((sg.xc + 120) / 160) * 1.6;
@@ -259,6 +259,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return V3(XT + lerp(0.3, -2.5, k), 0.9 + lerp(0, 3.2, k) + 2.2 * Math.sin(k * Math.PI), lerp(gusFloe.zHit - 0.4, -LZ - 1.5, k));
   };
   const gusTop = V3(XT, TH + 0.4, LZ);
+  // final shot camera (moves toward and around Gus); shared with the Next? bubble placement
+  const finalCam = u => { const a = lerp(-0.5, 0.9, u), r = lerp(9.5, 7, u), c = gusTop; const camY = c.y + 0.9 + 0.5 * r; const th = Math.atan((camY - c.y - 0.9) / r) - 0.22; return { pos: [c.x + Math.sin(a) * r, camY, c.z + Math.cos(a) * r], look: [c.x, camY - r * Math.tan(th), c.z] }; };
+  const finalU = t => clamp((t - T0(20)) / (timing.duration - T0(20)));
 
   // ---------------- timeline ----------------
   on(t => {
@@ -287,7 +290,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // chop patch follows the action
     const chopAt = t < T0(1) || (t >= T0(2) && t < T0(4)) ? [fp.x + 6, QZ] : t >= T0(1) && t < T0(2) ? [-SHORE + 60, QZ + 10] : t >= T0(14) && t < T0(17) ? [-XT, -20] : t >= T0(17) && t < T0(18) ? [XT, -20] : null;
-    chopM.visible = !!chopAt && !inSec; if (chopM.visible) { chopM.position.x = chopAt[0]; chopM.position.z = chopAt[1]; chopM.userData.update(t, t < T0(1) ? 1.1 : 0.7); }
+    chopM.visible = !!chopAt && !inSec; if (chopM.visible) { chopM.position.x = chopAt[0]; chopM.position.z = chopAt[1]; chopM.userData.update(t, t < T0(1) ? 1.4 : 0.7); }
 
     // ice field
     const iceC = t < T0(4) && !(t >= T0(1) && t < T0(2)) ? [fp.x, QZ] : t >= T0(4) && t < T0(5) ? [-XT + 20, 10] : t >= T0(14) && t < T0(18) && !(t >= T0(16) && t < T0(17)) ? [t < T0(17) ? -XT : XT, -10] : null;
@@ -380,7 +383,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       chute.visible = fillTop > 0.05 && fillTop < WY + 0.9 - RY; setRod(chute, V3(CR + 5, WY + 4, -5), V3(1, RY + fillTop + 0.5, -3));
       crew.forEach((p, n) => (p.position.y = Math.abs(Math.sin(t * 5 + n)) * 0.1));
       fish.forEach(f => { const x = -HX + 3 + (((f.o + f.v * t) % (2 * HX - 6)) + (2 * HX - 6)) % (2 * HX - 6); f.f.position.set(x, f.y + 0.4 * Math.sin(t * 2 + f.o), f.z); f.f.rotation.y = f.v > 0 ? 0 : Math.PI; f.f.visible = !(Math.abs(x - cais.position.x) < CR + 1 && f.y > bot); });
-      bubbles.forEach(b => { const y = CY + ((b.o + t * 3) % (WY - CY)); b.m.position.set(cais.position.x + b.x, y, b.z); b.m.visible = t >= T0(13) && y > bot; });
+      bubbles.forEach(b => { const y = CY + ((b.o + t * 5) % (WY - CY)); b.m.position.set(cais.position.x + b.x, y, b.z); b.m.visible = t >= T0(13) && y > bot; });
+      lbl60.position.y = (t < T0(13) + 2.9 ? bot + 6 : RY + 6 + fillTop * 0.9) - 7.5;
       kit.growRod(dim60, t >= T0(13) + 2.4 ? prog(t, T0(13) + 2.4, 0.6) : 0); ticks.forEach(m => (m.visible = t >= T0(13) + 2.4));
     }
     showL(lblRock, t, T0(11) + 1.6, T0(12));
@@ -418,7 +422,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     gus.visible = gOn;
     { const p = gus.position; bubGus.position.set(p.x - 1.2, p.y + 3.4, p.z - 0.5); showL(bubGus, t, gusFloe.tHit + 0.7, T0(18)); }
-    bubNext.position.set(gusTop.x + 1.7, gusTop.y + 1.1, gusTop.z + 0.6); showL(bubNext, t, T0(20) + 0.5, 1e9);
+    { const fc = finalCam(finalU(t)); const rx = fc.pos[2] - fc.look[2], rz = fc.look[0] - fc.pos[0], rl = Math.hypot(rx, rz); bubNext.position.set(gusTop.x + rx / rl * 1.6, gusTop.y + 1.1, gusTop.z + rz / rl * 1.6); } showL(bubNext, t, T0(20) + 0.5, 1e9);
 
     // finale
     showL(lbl168, t, T0(18) + 1.4, T0(19));
@@ -428,23 +432,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera, { push: 0.12, drift: 0.25 }));
-  dir.follow(0, (t, u) => { const f = ferryAt(t), a = lerp(-2.4, -0.5, u), r = lerp(17, 12, u); return { pos: [f.x + Math.cos(a) * r, 2.6 + 1.6 * u, f.z + Math.sin(a) * r], look: [f.x + 2, 2.2, f.z] }; })
+  dir.follow(0, (t, u) => { const f = ferryAt(t), a = lerp(-2.5, -0.4, 1 - (1 - u) * (1 - u)), r = lerp(21, 15, u); return { pos: [f.x + 2 + Math.cos(a) * r, 4.5 + 1.0 * u, f.z + Math.sin(a) * r], look: [f.x + 2, 1.5, f.z] }; })
     .follow(T0(1), (t, u) => { const x = lerp(-SHORE - 150, -SHORE - 30, u); return { pos: [x, 6 + 2 * u, QZ + 11], look: [x + 30, 2, QZ - 2] }; })
     .follow(T0(2), (t, u) => { const f = ferryAt(t), a = lerp(0.6, 1.9, u), r = lerp(30, 22, u); return { pos: [f.x + Math.cos(a) * r, lerp(14, 9, u), f.z + Math.sin(a) * r], look: [f.x, 1, f.z] }; })
     .add({ t0: T0(4), from: { pos: [-XT - 26, 6, 22], look: [-XT + 6, 10, 0] }, to: { pos: [-XT - 46, 34, 34], look: [60, 22, 0] }, drift: 0.15, push: 0 })
-    .add({ t0: T0(5), from: { pos: [-44, DY + 1.5, -13], look: [-12, DY - 1, 0] }, to: { pos: [-6, DY + 1, -11], look: [30, DY - 1, 0] }, drift: 0.2, push: 0.03 })
+    .add({ t0: T0(5), from: { pos: [-100, DY + 9, -19], look: [-50, DY - 2, 1] }, to: { pos: [-22, DY + 6, -16], look: [30, DY - 2, 3] }, drift: 0.2, push: 0.03 })
     .follow(T0(6), (t, u) => { const x = lerp(-70, -20, u); return { pos: [x, DB - 4.5 + 2 * u, -12 + 4 * u], look: [x + 14, DB + 1, 0] }; })
     .follow(T0(8), (t, u) => { const x = lerp(-100, -70, u); return { pos: [x, DY + 5.5 - 1.5 * u, 5.5 - 1.5 * u], look: [x + 12, DY - 1, 0] }; })
     .follow(T0(9), (t, u) => { const x = lerp(-125, -45, u); return { pos: [x, DY + 30 - 6 * u, 50], look: [x + 95, DY, 4] }; })
     .follow(T0(10), (t, u) => { const x = lerp(-50, 20, u); return { pos: [x, DY + 6, 22], look: [x + 30, DY + 1, sway(x + 30, t)] }; })
     .follow(T0(11), (t, u) => { const x = lerp(-12, 8, u); return { pos: [x, lerp(WY + 12, RY + 8, u), SZ0 + 36 - 4 * u], look: [x + 4, lerp(WY - 2, RY - 2, u), SZ0 - 6] }; })
-    .follow(T0(12), (t, u) => { const a = lerp(0.45, -0.25, u), r = lerp(52, 44, u); return { pos: [Math.sin(a) * r + 4, lerp(30, 22, u), SZ0 + Math.cos(a) * r], look: [4, lerp(22, 15, u), SZ0 - 4] }; })
-    .follow(T0(14), (t, u) => { const a = lerp(-2.2, -1.3, u), r = lerp(32, 24, u); return { pos: [-XT + Math.cos(a) * r, lerp(9, 6, u), -LZ + Math.sin(a) * r], look: [-XT, 1, -LZ - 8] }; })
+    .follow(T0(12), (t, u) => { const cx = cais.position.x, bot = cais.position.y, ft = fillM.visible ? fillM.scale.y : 0; const fy = t < T0(13) + 2.9 ? bot + 6 : RY + 6 + ft * 0.9; const up = 12 * ease.in(clamp((u - 0.72) / 0.28)); return { pos: [cx + lerp(16, -10, u), fy + 5 + up, SZ0 + 30 - 6 * u], look: [cx, fy - 1 + up * 0.6, SZ0 - 4] }; })
+    .follow(T0(14), (t, u) => { const a = lerp(-2.7, -0.9, u), r = lerp(30, 22, u); return { pos: [-XT + Math.cos(a) * r, lerp(9, 6, u), -LZ + Math.sin(a) * r], look: [-XT, 1, -LZ - 8] }; })
     .follow(T0(16), (t, u) => { const a = lerp(-2.6, -2.0, u), r = lerp(34, 27, u); return { pos: [-XT + Math.cos(a) * r, lerp(14, 9, u), -LZ + Math.sin(a) * r], look: [-XT, 4, -LZ - 6] }; })
     .follow(T0(17), (t, u) => { const g = gusP(t); return { pos: [g.x + lerp(9, 7, u), lerp(4, 6.5, u), g.z - lerp(9, 6, u)], look: [g.x, g.y + 1, g.z + 1] }; })
     .follow(T0(18), (t, u) => { const x = lerp(XT - 120, XT - 45, u); return { pos: [x, DY + 3.2 - 0.6 * u, 0.0], look: [x + 30, DY + lerp(2, 16, u), 0] }; })
-    .add({ t0: T0(19), from: { pos: [-260, 26, 210], look: [-40, 40, 0] }, to: { pos: [-60, 48, 190], look: [80, 44, 0] }, ease: ease.inOut, drift: 0.15, push: 0 })
-    .follow(T0(20), (t, u) => { const a = lerp(-0.1, 0.45, u), r = lerp(9, 7, u), c = gusTop; const camY = c.y + 0.9 + 0.5 * r; const th = Math.atan((camY - c.y - 0.9) / r) - 0.27; return { pos: [c.x + Math.sin(a) * r, camY, c.z + Math.cos(a) * r], look: [c.x, camY - r * Math.tan(th), c.z] }; });
+    .add({ t0: T0(19), from: { pos: [-290, 22, 205], look: [-60, 40, 0] }, to: { pos: [-40, 50, 165], look: [90, 44, 0] }, drift: 0.15, push: 0 })
+    .follow(T0(20), t => finalCam(finalU(t)));
 
   // QA: report overlays in the caption band
   const bc = bandCheck(THREE, scene, camera, 'mackinac');

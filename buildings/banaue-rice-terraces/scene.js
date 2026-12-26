@@ -15,7 +15,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const at3 = (x, u, dy = 0, yOverride) => [x, yOverride ?? (nat(u) + dy), zOf(x, u)];
 
   // ---------------- schedules (pure functions of t) ----------------
-  const morphStart = k => T0(6) + 0.15 + k * (D(6) - 1.1) / NT;
+  const morphStart = k => T0(5) + 0.25 + k * (T1(6) - 1.1 - T0(5) - 0.25) / NT;
   const mAt = (t, k) => prog(t, morphStart(k), 0.6, ease.out);
   const fillT0 = T0(11) + 0.15, fillStep = (T1(12) - 0.45 - fillT0) / NT;
   const fillStart = k => fillT0 + (NT - 1 - k) * fillStep;
@@ -77,6 +77,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if ([-62, -24, 12, 48, 84].some(sx => Math.abs(x - sx - 1.5) < 6 && u < 122)) continue;
     const y = L.heightAt(x, u, { m: () => 0, G: 0, breach: 0 });
     const s = 1.4 + rF() * 1.3;
+    fList.push({ p: [x, y + 2.4 * s, zOf(x, u)], s: [s, s * 1.1, s], c: [0x3f8a3a, 0x4f9a45, 0x377a33, 0x5aa04c][n % 4], x, u, s0: s });
+    tList.push({ p: [x, y + 0.8 * s, zOf(x, u)], s: [s, s, s], x, u, s0: s });
+  }
+  for (let n = 0; n < 700; n++) {
+    const sx = rF() < 0.5 ? -1 : 1, x = sx * (140 + rF() * 45), u = -2 + rF() * 104;
+    const y = L.heightAt(x, u, { m: () => 1, G: 0, breach: 0 }), s = 1.3 + rF() * 1.2;
     fList.push({ p: [x, y + 2.4 * s, zOf(x, u)], s: [s, s * 1.1, s], c: [0x3f8a3a, 0x4f9a45, 0x377a33, 0x5aa04c][n % 4], x, u, s0: s });
     tList.push({ p: [x, y + 0.8 * s, zOf(x, u)], s: [s, s, s], x, u, s0: s });
   }
@@ -155,6 +161,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const fallMat = kit.mat(0x8fd3f0, { unique: true, emissive: 0x4fa8d8, emissiveIntensity: 0.2 });
   const falls = L.inst(scene, fallMat, fallList, null, false);
   const drops = L.inst(scene, kit.mat(0xffffff), dropList, new THREE.IcosahedronGeometry(0.22, 0), false);
+  const crackList = [], rQ = rng(91);
+  for (let n = 0; n < 900; n++) { const k = Math.floor(rQ() * 12), x = -70 + rQ() * 140, u = k * DR + WW + 0.9 + rQ() * 2.8; crackList.push({ p: [x, paddyY(k) + 0.04, zOf(x, u)], s: [1 + rQ() * 1.6, 0.04, 0.09], r: rQ() * Math.PI, k }); }
+  const cracks = L.inst(scene, kit.mat(0x4a3420), crackList, null, false);
   const lblWalls = kit.label(scene, 'STONE OR MUD WALLS', [0, 0, 0], 4.2);
   const lblWater = kit.label(scene, 'WATER?', [0, 0, 0], 3.2);
 
@@ -258,7 +267,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblGravity = kit.label(scene, 'GRAVITY DOES THE WORK', [0, 0, 0], 11);
   const title = kit.label(scene, 'BANAUE RICE TERRACES', [0, 0, 0], 15);
   const sub = kit.label(scene, 'Ifugao · Philippines', [0, 0, 0], 8.5);
-  const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 0.36); bubNext.visible = false;
+  const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 0.4); bubNext.visible = false;
 
   [lblX, lblWalls, lblWater, lblForest, lblBang, lblDaily, lbl800, lbl1500, lbl2000, lbl400, lblGravity, title, sub].forEach(o => (o.visible = false));
 
@@ -281,7 +290,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S1: seedlings planted (rows pop from the top), S3: washed down
     const G = st.G;
     reinst(seeds, (o, i, d) => {
-      const tp = T0(1) + 0.1 + (1 - (o.u - 3) / 53) * 1.6 + (o.x + 32) / 64 * 0.5;
+      const tp = T0(1) - 0.3 + ((o.u - 3) / 53) * 1.5 + Math.abs(o.x + 18) / 50 * 0.6;
       if (t < tp || t >= T0(5)) return false;
       const k = prog(t, tp, 0.35, ease.back);
       const slide = prog(t, T0(3) + 0.6 + (o.ph + 1) * 0.5, 2.2, ease.in) * (o.u + 8) * (0.7 + 0.3 * o.ph);
@@ -334,6 +343,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       showLbl(lblX, t, T0(4) + 2.6, T0(5));
     }
 
+    cracks.visible = t >= T0(6) && t < fillStart(0) + 0.5;
+    if (cracks.visible) reinst(cracks, (o, i, d) => (st.m(o.k) < 0.95 || st.wet(o.k) > 0.5 ? false : undefined));
     // S6: label walls
     showLbl(lblWalls, t, T0(6) + 2.2, T0(7));
     // S7: dry paddies
@@ -363,7 +374,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     pipes.forEach((p, i) => {
       const k = prog(t, T0(10) + 0.1 + i * 0.25, 0.9, ease.out);
       p.g.visible = k > 0.01; p.holder.scale.set(1, Math.max(0.01, k), 1);
-      p.holder.position.copy(p.A).lerp(p.B, 0.5 * k).add(p.A.clone().sub(p.B).multiplyScalar(0)); p.holder.position.copy(p.A.clone().lerp(p.B, k * 0.5));
+      p.holder.position.copy(p.A.clone().lerp(p.B, k * 0.5));
     });
     pipeFlow.visible = t >= T0(10) + 1.2;
     if (pipeFlow.visible) reinst(pipeFlow, (o, i, d) => { const p = pipes[o.i]; const k = frac(o.ph + t * 1.1); d.position.copy(p.A.clone().lerp(p.B, k)).add(V3(0, 0.15, 0)); });
@@ -493,9 +504,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S4 dam
     .add({ t0: T0(4), from: { pos: PY(-90, 4, 62), look: PY(0, 44, 26) }, to: { pos: PY(-62, 16, 54), look: PY(0, 46, 24) }, push: 0.08, drift: 0.12 })
   // S5-S6 twist: rise while the slope steps up
-    .add({ t0: T0(5), from: { pos: PY(30, -10, 5), look: P3(5, 20, 0) }, to: { pos: PY(-24, 2, 22), look: P3(-6, 45, 0) }, push: 0.06, drift: 0.12 })
+    .add({ t0: T0(5), from: { pos: PY(45, -28, 16), look: P3(10, 20, 0) }, to: { pos: PY(-35, -10, 42), look: P3(-5, 50, 0) }, push: 0.06, drift: 0.12 })
   // S7 dry paddies: track along a step, looking up at the walls
-    .add({ t0: T0(7), from: { pos: PY(38, 4 * DR + 3.2, paddyY(4) + 2.4), look: PY(22, 8 * DR, paddyY(7)) }, to: { pos: PY(-8, 4 * DR + 3.2, paddyY(4) + 2.4), look: PY(-22, 8 * DR, paddyY(7)) }, push: 0, drift: 0.04 })
+    .add({ t0: T0(7), from: { pos: PY(38, 3 * DR + 2, paddyY(3) + 7), look: PY(18, 7 * DR, paddyY(6)) }, to: { pos: PY(-10, 3 * DR + 2, paddyY(3) + 6), look: PY(-28, 7 * DR, paddyY(6)) }, push: 0, drift: 0.04 })
   // S8-S9 forest: fly along the forest edge, then close on a spring
     .add({ t0: T0(8), from: { pos: PY(-90, 90, HT + 9), look: PY(-60, 125, nat(125)) }, to: { pos: PY(-14, 96, HT + 8), look: PY(-24, springU, nat(springU) + 1) }, push: 0.05, drift: 0.12 })
   // S10 pipes + channel
@@ -518,7 +529,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gC = V3(8, paddyY(2) + 0.35 + 0.45, zOf(8, 2 * DR + WW + 0.22)), toCam = V3(0.45, 0, 1).normalize();
   const camAt = (d, side) => { const p = gC.clone().addScaledVector(toCam, d).add(V3(side, 0.3, 0)); return p; };
   const lookAt = (p, d) => { const fwd = gC.clone().sub(p).setY(0).normalize(); return gC.clone().addScaledVector(fwd, 0).add(V3(0, 0.3 + 0.15 * d, 0)); };
-  dir.add({ t0: T0(21), orbit: { center: gC.toArray(), radius: 4.6, radius2: 3.7, height: 0.3, height2: 0.25, a0: 1.2, a1: -0.3, lookY: 0.95 }, ease: ease.linear, push: 0, drift: 0 });
+  dir.add({ t0: T0(21), orbit: { center: gC.toArray(), radius: 4.6, radius2: 3.7, height: 0.3, height2: 0.25, a0: 1.2, a1: -0.3, lookY: 1.05 }, ease: ease.linear, push: 0, drift: 0 });
 
   const W = words || [];
   const wordAt = (re, after = 0) => (W.find(w => w.s >= after && re.test(w.w)) || {}).s;
