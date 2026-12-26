@@ -65,7 +65,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
           s += w;
         }
       }
-      if (rC() < 0.5) { const h = 30 + rC() * 50; towersA.push({ p: [cx, h / 2, cz], s: [x1 - x0 - 40, h, z1 - z0 - 44] }); }
+      if (rC() < 0.5 && dist > 260) { const h = 30 + rC() * 50; towersA.push({ p: [cx, h / 2, cz], s: [x1 - x0 - 40, h, z1 - z0 - 44] }); }
     } else {
       for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) {
         if (rC() < 0.15) continue;
@@ -213,6 +213,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   })();
   const crackMat = new THREE.MeshBasicMaterial({ map: crackTex, transparent: true, depthWrite: false });
   const holeMat = kit.mat(0x1c2228), plyMat = kit.mat(0xc08f56), plyMat2 = kit.mat(0xb07f48);
+  const fallMat = new THREE.MeshStandardMaterial({ color: 0x6f9cc0, metalness: 0.4, roughness: 0.15, emissive: 0x23455f, emissiveIntensity: 0.5 });
   const flashMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthWrite: false });
   const patch = new THREE.Group(); sway.add(patch); patch.visible = false;
   const paneGeo = new THREE.BoxGeometry(2.7, 3.65, 0.14), planeGeo = new THREE.PlaneGeometry(2.7, 3.65);
@@ -356,7 +357,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblRhombus = L(scene, 'THIN RHOMBUS', Wa(0, 300, 0), 26);
   const lbl10k = L(tw, '10,000+ PANES', [-12, 62, FZ + 4], 5);
   const lbl230 = L(tw, '230 KG EACH', [-12, 12, FZ + 8], 3.6);
-  const lblPly = L(scene, 'PLYWOOD PALACE', Wa(0, 275, 0), 24, { color: '#ffe0b0', stroke: '#5a3a1c' });
+  const lblPly = L(scene, 'PLYWOOD PALACE', Wa(0, 228, 0), 22, { color: '#ffe0b0', stroke: '#5a3a1c' });
   const lblWind = L(tw, 'NOT THE WIND', [MP[0], MP[1] + 7.6, MP[2]], 1.9, { color: '#ffd2c4', stroke: '#c2341c' });
   const lblBond = L(tw, 'BOND TOO STIFF', [MP[0], MP[1] - 7.6, MP[2]], 1.9);
   const lblTemp = L(tw, 'TEMPERED GLASS', [0, 0, 0], 3);
@@ -371,6 +372,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pop = (o, t, t0, dur = 0.45) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));
   const showPop = (o, t, a, b) => { if (t >= a && t < b) pop(o, t, a); else o.visible = false; };
   const sunRel = V3(120, 200, 140);
+  Object.assign(sun.shadow.camera, { far: 1800, left: -330, right: 330, top: 330, bottom: -330 }); sun.shadow.camera.updateProjectionMatrix();
   let envKey = -1;
   const hideForEnv = [sway, ghost, gus, gusR, gusTop, lotMark, ...overlays, ...streaks.map(s => s.m), ...wArr.map(a => a.g)];
   function renderEnv(key) {
@@ -389,9 +391,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S1-S2: sun swings low from the east so the fat block's shadow buries the church and the square
     const shK = inS(t, 1, 3) ? prog(t, T0(2) + 0.1, 1.6) : 0;
     sun.target.position.set(lerp(0, -70, shK), 0, lerp(0, -50, shK));
-    const rel = sunRel.clone().lerp(V3(260, 120, 150), shK);
+    const rel = sunRel.clone().lerp(V3(300, 105, 85), shK);
+    hemi.intensity = (gold > 0 ? 1.5 - 0.5 * gold : 1.5) - 0.65 * shK;
     if (gold > 0) rel.set(120 + 120 * gold, 200 - 140 * gold, 140);
-    sun.position.copy(sun.target.position).add(rel);
+    sun.position.copy(sun.target.position).addScaledVector(rel, 2);
     renderEnv(gold > 0.5 ? 1 : 0);
 
     // traffic + people
@@ -435,11 +438,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       c.hole.visible = fell && !replaced;
       c.ply.visible = plyOn && !replaced;
       if (c.ply.visible) kit.popScale(c.ply, prog(t, c.tp, 0.35, ease.back));
-      c.pane.position.set(c.x, c.y, FZ + 0.12); c.pane.rotation.set(0, 0, 0); c.pane.scale.setScalar(1); c.pane.visible = true;
+      c.pane.position.set(c.x, c.y, FZ + 0.12); c.pane.rotation.set(0, 0, 0); c.pane.scale.setScalar(1); c.pane.visible = true; c.pane.material = mirrorMat;
       if (replaced) kit.popScale(c.pane, prog(t, tRep, 0.35, ease.back));
       else if (fell) {
         const dt = t - c.tf, y = c.y - 0.5 * c.g * dt * dt;
-        c.pane.visible = y > 1.2 && !plyOn;
+        c.pane.visible = y > 1.2 && !plyOn; c.pane.material = dt > 0.05 ? fallMat : mirrorMat;
         c.pane.position.set(c.x + c.sx * dt, y, FZ + 0.12 + c.sz * dt); c.pane.rotation.set(dt * 1.4, dt * 0.6 * c.sx, dt * 0.9);
       } else if (plyOn) c.pane.visible = false;
       c.fl.visible = replaced && t < tRep + 0.5; if (c.fl.visible) c.fl.material.opacity = 0.8;
@@ -593,9 +596,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S5 close on the facade as panes crack
     .add({ t0: T0(5), from: { pos: LP(2, 46, FZ + 26), look: LP(-12, 38, FZ) }, to: { pos: LP(-5, 37, FZ + 15), look: LP(-13, 34, FZ) }, push: 0, drift: 0.2 })
     // S6 street level looking up at the falling glass
-    .add({ t0: T0(6), from: { pos: LP(-36, 3.0, FZ + 34), look: LP(-12, 28, FZ) }, to: { pos: LP(-29, 3.4, FZ + 27), look: LP(-12, 31, FZ) }, push: 0, drift: 0.15 })
+    .add({ t0: T0(6), from: { pos: LP(-42, 3.2, FZ + 40), look: LP(-12, 21, FZ) }, to: { pos: LP(-34, 3.6, FZ + 32), look: LP(-12, 24, FZ) }, push: 0, drift: 0.18 })
     // S7 orbit: plywood everywhere
-    .add({ t0: T0(7), orbit: { center: [0, 0, 0], radius: 240, radius2: 205, height: 90, height2: 150, a0: ROT - 0.95, a1: ROT - 0.3, lookY: 125 }, push: 0, drift: 0 })
+    .add({ t0: T0(7), orbit: { center: [0, 0, 0], radius: 240, radius2: 205, height: 90, height2: 150, a0: ROT - 0.95, a1: ROT - 0.3, lookY: 140 }, push: 0, drift: 0 })
     // S8 the double-pane cutaway
     .add({ t0: T0(8), from: { pos: LP(MP[0] + 10, MP[1] + 3, MP[2] + 17), look: LP(...MP) }, to: { pos: LP(MP[0] + 4, MP[1] + 1, MP[2] + 12), look: LP(MP[0], MP[1] - 0.3, MP[2]) }, push: 0, drift: 0.25 })
     // S9 follow the cradle down
@@ -603,13 +606,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S10 top floors, x-ray, seasick office
     .add({ t0: T0(10), from: { pos: LP(SX + 4.5, 230.4, FZ + 6.5), look: LP(SX, 229.3, FZ - 2.6) }, to: { pos: LP(SX + 2, 229.8, FZ + 3.6), look: LP(SX, 229.3, FZ - 2.6) }, push: 0, drift: 0.12 })
     // S11-S12 the two dampers, then push in to one
-    .follow(T0(11), (t, u) => { const k = ease.inOut(u); return { pos: LP(lerp(0, 19, k), lerp(238, 235.5, k), FZ + lerp(60, 13, k)), look: LP(lerp(0, 25, k), 233.2, 0) }; })
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: LP(lerp(-22, 19, k), lerp(238, 235.5, k), FZ + lerp(44, 13, k)), look: LP(lerp(-2, 25, k), 233.2, 0) }; })
     // S13 wide: the ghost tips onto its narrow end
     .add({ t0: T0(13), from: { pos: LP(10, 120, FZ + 390), look: LP(-15, 125, 0) }, to: { pos: LP(-15, 140, FZ + 335), look: LP(-20, 125, 0) }, push: 0, drift: 0.12 })
     // S14 orbit: bracing draws up the core
     .add({ t0: T0(14), orbit: { center: [0, 0, 0], radius: 290, radius2: 245, height: 70, height2: 150, a0: ROT + 0.5, a1: ROT - 0.2, lookY: 120 }, push: 0, drift: 0 })
     // S15 Gus and his reflection, side-on along the glass
-    .add({ t0: T0(15), from: { pos: LP(7.5, 9.4, FZ + 3.4), look: LP(-6, 7.9, FZ + 0.1) }, to: { pos: LP(5.8, 9.1, FZ + 3.0), look: LP(-6, 7.9, FZ + 0.1) }, push: 0, drift: 0.06 })
+    .add({ t0: T0(15), from: { pos: LP(1.8, 8.1, FZ + 3.0), look: LP(-6, 7.7, FZ + 0.3) }, to: { pos: LP(0.4, 8.0, FZ + 2.7), look: LP(-6, 7.7, FZ + 0.3) }, push: 0, drift: 0.06 })
     // S16 from beyond the church: stone in front, its reflection in the glass behind
     .add({ t0: T0(16), from: { pos: [-166, 9, 42], look: [-80, 45, 0] }, to: { pos: [-166, 36, -12], look: [-60, 85, 0] }, push: 0.05, drift: 0.1 })
     // S17 golden-hour hero orbit
