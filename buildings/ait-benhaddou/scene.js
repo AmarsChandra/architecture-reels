@@ -49,6 +49,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   on(t => palms.forEach(p => p.userData.sway(t)));
 
+  for (let n = 0; n < 14; n++) { const a = n / 14 * Math.PI * 2 + 0.2, R = 27 + (n % 3) * 3.5, x = SITE_B[0] + Math.sin(a) * R, z = SITE_B[2] + Math.cos(a) * R * 0.9;
+    palms.push(palm(kit, scene, [x, H(x, z) - 0.2, z], 0.9 + (n % 4) * 0.12, 200 + n)); }
   // modern village across the river + road with traffic + footbridge
   const rV = rng(33);
   for (let x = -260; x < 280; x += 13) for (let z = 140; z < 240; z += 13) {
@@ -262,6 +264,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // plaster: fresh coat sweeps across the front, workers fling mud
   const coatM = kit.mat(0xd9a676, { unique: true });
   const coat = kit.box(hb, [HW, HH, 0.1], 0, [0, 0, HD / 2 + 0.12], { material: coatM }); coat.visible = false;
+  for (let y = 0.65; y < HH; y += 0.65) { kit.box(coat, [HW, 0.07, 0.06], 0xa86d45, [0, y - HH / 2, 0.06]); kit.box(front, [HW, 0.07, 0.06], 0xa86d45, [0, y - HH / 2, WTk / 2 + 0.02]); }
+  { const rS = rng(61); for (let n = 0; n < 26; n++) kit.box(coat, [0.5 + rS() * 0.7, 0.35 + rS() * 0.4, 0.05], rS() > 0.5 ? 0xc48f60 : 0xe6b888, [-HW / 2 + rS() * HW, (rS() - 0.5) * (HH - 0.8), 0.07]); }
   const plasterers = [-3.5, 0.5, 4].map(x => kit.person(hb, [x, 0, HD / 2 + 1.4], 1));
   const blobs = [];
   for (let n = 0; n < 9; n++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 0), kit.mat(0x8f5a36)); m.castShadow = true; hb.add(m); m.visible = false; blobs.push({ m, n }); }
@@ -311,7 +315,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (scene.background && scene.background.isTexture) dayBgHolder.tex = scene.background;
     if (nk > 0) {
       scene.background = dayCol.clone().lerp(nightCol, nk); scene.fog.color.copy(fogDay).lerp(fogNight, nk);
-      hemi.intensity = 1.5 - 0.7 * nk; sun.intensity = 2.6 * (1 - 0.6 * nk);
+      hemi.intensity = 1.5 - 0.5 * nk; sun.intensity = 2.6 * (1 - 0.45 * nk);
     } else {
       scene.background = dayBgHolder.tex; sun.intensity = 2.6;
       if (t < T0(19) - 0.3) { scene.fog.color.copy(fogDay); hemi.intensity = 1.5; }
@@ -392,7 +396,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     coat.visible = t >= T0(13) && t < T0(17); coat.scale.x = Math.max(0.01, t >= T0(14) ? 1 : plast); coat.position.x = -HW / 2 + HW * coat.scale.x / 2;
     scaffold.visible = t >= T0(13) && t < T0(17);
     plasterers.forEach((p, n) => { p.visible = t >= T0(13) && t < T0(17); p.position.x = (n === 1 ? lerp(-4.5, 4.5, plast) : [-3.5, 0.5, 4][n]); p.rotation.z = Math.sin(t * 6 + n) * 0.12; });
-    blobs.forEach(b => { const per = 0.55, u = ((t - T0(13)) / per + b.n * 0.37) % 1, w = b.n % 3; const showS13 = t >= T0(13) && t < T0(14); const showS16 = t >= T0(16) + 1.5 && t < T0(16) + 2.6;
+    blobs.forEach(b => { const per = 0.55, u = ((t - T0(13)) / per + b.n * 0.37) % 1, w = b.n % 3; const showS13 = (t >= T0(13) && t < T0(14)) || (t >= T0(16) && t < T0(16) + 1.5) || (t >= T0(16) + 2.7 && t < T0(17)); const showS16 = t >= T0(16) + 1.5 && t < T0(16) + 2.6;
       b.m.visible = showS13 || showS16; if (!b.m.visible) return;
       const from = V3(plasterers[w].position.x, 1.7, HD / 2 + 1.4), to = showS16 ? V3(gusLedge.x - BXs + 0.3, 3.2, HD / 2 + 0.8) : V3(plasterers[w].position.x + 0.6, 2 + (b.n % 3) * 1.2, HD / 2 + 0.2);
       const uu = showS16 ? clamp((t - (T0(16) + 1.5 + b.n * 0.09)) / 0.45) : u;
@@ -403,12 +407,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S16 Gus gag + S20 finale
     let gOn = false;
     if (t >= T0(16) && t < T0(17)) {
-      gOn = true; const k = prog(t, T0(16), 1.3, ease.out);
-      gus.position.set(gusLedge.x + lerp(14, 0, k), gusLedge.y + lerp(7, 0, k), gusLedge.z + lerp(6, 0, k)); gus.rotation.y = lerp(-2.2, -1.25, k);
+      gOn = true; const k = prog(t, T0(16), 1.5, ease.out);
+      gus.position.set(gusLedge.x + lerp(14, 0, k), gusLedge.y + lerp(7, 0, k) + Math.sin(k * Math.PI) * 2.5, gusLedge.z + lerp(6, 0, k) + Math.sin(k * Math.PI * 2) * 2); gus.rotation.y = lerp(-2.2, -1.25, k) + (t > T0(16) + 2.2 ? Math.sin(t * 9) * 0.6 : 0);
       gus.userData.flap(t, k < 0.98 || (t > T0(16) + 1.9 && t < T0(16) + 2.3));
     } else if (t >= T0(19) + 1.2) {
       gOn = true; const k = prog(t, T0(19) + 1.2, 1.6, ease.out);
-      gus.position.set(gusSpot.x + lerp(14, 0, k), gusSpot.y + lerp(9, 0, k), gusSpot.z + lerp(12, 0, k)); gus.rotation.y = 2.3 + Math.sin(t * 2.6) * 0.25 * (k > 0.98); gus.userData.flap(t, k < 0.98 || (t > T0(20) && Math.sin((t - T0(20)) * 4) > 0.4));
+      gus.position.set(gusSpot.x + lerp(14, 0, k), gusSpot.y + lerp(9, 0, k), gusSpot.z + lerp(12, 0, k)); gus.rotation.y = 2.3 + Math.sin(t * 2.6) * 0.25 * (k > 0.98); gus.userData.flap(t, k < 0.98 || (t > T0(20) && Math.sin((t - T0(20)) * 4.5) > -0.1));
       gus.scale.setScalar(t >= T0(20) ? 1.6 : 1.3);
     }
     if (t < T0(19)) gus.scale.setScalar(1.3);
@@ -455,19 +459,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S7 bricks on top
   dir.add({ t0: T0(7), from: { pos: [AXs - 9, A.y + 3.5, AZs + 9.5], look: [AXs - 1, A.y + 3.0, AZs] }, to: { pos: [AXs + 7, A.y + 5.5, AZs + 9], look: [AXs + 1, A.y + 3.0, AZs] }, push: 0.05, drift: 0.1 });
   // S8 cutaway, sun arcs
-  dir.add({ t0: T0(8), orbit: { center: [BXs, B.y, BZs], radius: 17, radius2: 13.5, height: 8.5, height2: 6, a0: 0.95, a1: -0.45, lookY: 3.8 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(8), orbit: { center: [BXs, B.y, BZs], radius: 18, radius2: 15, height: 11.5, height2: 8.5, a0: 1.0, a1: -1.15, lookY: 3.2 }, ease: ease.linear, push: 0, drift: 0 });
   // S9-S10 close on the thick wall, then pull round
-  dir.add({ t0: T0(9), orbit: { center: [BXs, B.y, BZs], radius: 15, radius2: 11.5, height: 9, height2: 6.5, a0: -0.8, a1: 0.65, lookY: 3.2 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(9), orbit: { center: [BXs, B.y, BZs], radius: 15, radius2: 12, height: 11.5, height2: 8.5, a0: -1.4, a1: 1.0, lookY: 2.4 }, ease: ease.linear, push: 0, drift: 0 });
   // S11 tiny windows + climber
-  dir.add({ t0: T0(11), from: { pos: [BXs + 13, B.y + 3, BZs + 10], look: [BXs + 3, B.y + 2.6, BZs + 4] }, to: { pos: [BXs - 3, B.y + 4.8, BZs + 10], look: [BXs + 2, B.y + 2.6, BZs + 4] }, push: 0.1, drift: 0.2 });
+  dir.add({ t0: T0(11), from: { pos: [BXs + 17, B.y + 3, BZs + 7.5], look: [BXs + 3, B.y + 2.6, BZs + 4] }, to: { pos: [BXs - 8, B.y + 6.5, BZs + 15], look: [BXs + 2, B.y + 2.6, BZs + 4] }, ease: ease.linear, push: 0.1, drift: 0.25 });
   // S12-S13 rain then plaster, slow orbit
-  dir.add({ t0: T0(12), orbit: { center: [BXs, B.y, BZs], radius: 19, radius2: 15, height: 9, height2: 5.5, a0: 1.05, a1: -0.75, lookY: 3.5 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(12), orbit: { center: [BXs, B.y, BZs], radius: 19, radius2: 15, height: 9, height2: 5.5, a0: 1.15, a1: -0.85, lookY: 3.5 }, ease: ease.linear, push: 0, drift: 0 });
   // S14 skim the rooftops up the hill
   dir.follow(T0(14), (t, u) => { const x = lerp(-30, -14, u), z = lerp(60, 34, u); const y = Math.max(maxTopNear(x, z, 10), maxTopNear(x + 3, z - 8, 8)) + 3.2; return { pos: [x, y, z], look: [x + 6, y - 5, z - 20] }; });
   // S15 the featured tower grows
-  dir.add({ t0: T0(15), orbit: { center: [FX, FY, FZ], radius: 24, radius2: 17, height: 7, height2: 13, a0: -1.0, a1: 0.25, lookY: 8.5 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(15), orbit: { center: [FX, FY, FZ], radius: 24, radius2: 17, height: 7, height2: 13, a0: -1.35, a1: 0.8, lookY: 8.5 }, ease: ease.linear, push: 0, drift: 0 });
   // S16 Gus gets plastered
-  dir.add({ t0: T0(16), from: { pos: [gusLedge.x + 7, gusLedge.y + 2.8, gusLedge.z + 7], look: [gusLedge.x + 0.5, gusLedge.y + 0.9, gusLedge.z] }, to: { pos: [gusLedge.x - 1.8, gusLedge.y + 1.6, gusLedge.z + 5.2], look: [gusLedge.x + 0.2, gusLedge.y + 1.1, gusLedge.z] }, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(16), from: { pos: [gusLedge.x + 7, gusLedge.y + 1.9, gusLedge.z + 5.2], look: [gusLedge.x, gusLedge.y + 1.0, gusLedge.z] }, to: { pos: [gusLedge.x - 2.8, gusLedge.y + 1.4, gusLedge.z + 4.3], look: [gusLedge.x, gusLedge.y + 1.1, gusLedge.z] }, ease: ease.linear, push: 0, drift: 0.2 });
   // S17 agadir orbit
   dir.add({ t0: T0(17), orbit: { center: [0, AY, 0], radius: 44, radius2: 34, height: 22, height2: 15, a0: 0.9, a1: -0.15, lookY: 5 }, push: 0, drift: 0 });
   // S18 orbit the whole ksar
@@ -475,7 +479,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19 golden reveal: rise from the riverbank palms
   dir.add({ t0: T0(19), from: { pos: [35, 8, 135], look: [5, 14, 20] }, to: { pos: [-20, 38, 118], look: [0, 22, 0] }, ease: ease.cruise, push: 0, drift: 0.1 });
   // S20 Gus on the agadir parapet, camera pushes toward him
-  dir.add({ t0: T0(20), from: { pos: [gusSpot.x - 6.2, gusSpot.y + 2.8, gusSpot.z - 3.2], look: [gusSpot.x + 0.1, gusSpot.y - 0.35, gusSpot.z + 0.1] }, to: { pos: [gusSpot.x - 3.4, gusSpot.y + 2.2, gusSpot.z - 4.6], look: [gusSpot.x + 0.1, gusSpot.y + 0.25, gusSpot.z + 0.1] }, ease: ease.linear, push: 0, drift: 0.3 });
+  dir.add({ t0: T0(20), from: { pos: [gusSpot.x - 7.0, gusSpot.y + 3.0, gusSpot.z - 2.4], look: [gusSpot.x + 0.1, gusSpot.y - 0.45, gusSpot.z + 0.1] }, to: { pos: [gusSpot.x - 3.0, gusSpot.y + 2.2, gusSpot.z - 4.9], look: [gusSpot.x + 0.1, gusSpot.y + 0.25, gusSpot.z + 0.1] }, ease: ease.linear, push: 0, drift: 0.35 });
 
   dir.punch([T0(2), T0(5), T0(9), T0(14), at(/raiders/i, T0(3)), at(/never/i, T0(13)), at(/plastered/i, T0(16)), at(/seventeenth|17/i, T0(18)), at(/1987|nineteen/i, T0(18)), T0(19) + 0.6].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

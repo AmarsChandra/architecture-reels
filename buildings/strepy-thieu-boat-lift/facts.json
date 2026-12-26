@@ -1,0 +1,22 @@
+{
+ "building": "Strépy-Thieu boat lift",
+ "city": "Strépy-Bracquegnies (La Louvière) / Thieu (Le Rœulx), Belgium",
+ "architect": "Walloon Ministry of Equipment and Transport (MET); engineering consortium",
+ "year": 2002,
+ "facts": [
+  {"claim": "Height difference between the upstream and downstream reaches of the Canal du Centre: 73.15 m", "value": 73.15, "source": "https://structurae.net/en/structures/strepy-thieu-lift-lock"},
+  {"claim": "Spoken as 'seventy three metres' (rounded from 73.15 m)", "value": 73, "derived": true, "source": "derived from the 73.15 m height difference"},
+  {"claim": "Problem: the old canal climbed the same step with two locks and four boat lifts of about 16 m each (built 1888-1919); the new lift replaced them", "value": 16, "source": "https://en.wikipedia.org/wiki/Boat_Lifts_on_the_Canal_du_Centre"},
+  {"claim": "Solution: two independent counterweighted caissons move vertically between the two reaches", "source": "https://en.wikipedia.org/wiki/Str%C3%A9py-Thieu_boat_lift"},
+  {"claim": "Caisson useful dimensions 112 m x 12 m, water depth 3.35 to 4.15 m", "source": "https://en.wikipedia.org/wiki/Str%C3%A9py-Thieu_boat_lift"},
+  {"claim": "Problem: each caisson's mass, water included, varies between 7,200 and 8,400 tonnes with the water level", "value": 8400, "source": "https://structurae.net/en/structures/strepy-thieu-lift-lock"},
+  {"claim": "Solution: each caisson hangs on 144 cables; 112 suspension cables in eight groups of 14, each group over a pulley to an 800-tonne counterweight", "value": 800, "source": "https://evolution.skf.com/inland-shipping-on-a-high-level/"},
+  {"claim": "Archimedes: a floating vessel displaces its own weight of water, so a caisson weighs the same laden with a boat or holding only water", "source": "https://en.wikipedia.org/wiki/Str%C3%A9py-Thieu_boat_lift"},
+  {"claim": "Design vessel: European Class IV barge, 1,350 tonnes", "value": 1350, "source": "https://en.wikipedia.org/wiki/Boat_lift"},
+  {"claim": "Because the caisson is counterweighted and its weight is independent of the boat, the drives only deal with friction, inertia and imbalance from water-level differences (engineering inference from the counterweight design)", "source": "https://evolution.skf.com/inland-shipping-on-a-high-level/"},
+  {"claim": "Drive: four electric motors per caisson power eight winches through reduction gearboxes", "value": 4, "source": "https://en.wikipedia.org/wiki/Str%C3%A9py-Thieu_boat_lift"},
+  {"claim": "A passage up or down takes about 7 minutes", "value": 7, "source": "https://gizmodo.com/how-do-you-hoist-1300-ton-boats-240-feet-in-the-air-wi-5828974"},
+  {"claim": "Construction began in 1982; inaugurated in 2002 (20 years later)", "value": 2002, "source": "https://en.wikipedia.org/wiki/Str%C3%A9py-Thieu_boat_lift"},
+  {"claim": "Spoken as 'twenty years of work' (1982 to 2002)", "value": 20, "derived": true, "source": "derived from 1982 start and 2002 inauguration"}
+ ]
+}

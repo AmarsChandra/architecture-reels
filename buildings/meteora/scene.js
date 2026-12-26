@@ -238,7 +238,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl1920 = L('1920s', [0, 0, 0], 6);
   const title = L('METEORA', [0, H + 40, 0], 13);
   const sub = L('Thessaly, Greece', [0, H + 30, 0], 5);
-  const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 0.75); nextB.visible = false;
+  const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 0.6); nextB.visible = false;
 
   const dirRef = {};
   const pop = (o, t, t0, dur = 0.45) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));
@@ -359,16 +359,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gOn = true; gus.scale.setScalar(0.85);
       gus.position.set(0.35, nY - 0.45, netZ + 1.6); gus.rotation.set(0, 0.9 + Math.sin(t * 1.6) * 0.35, 0); gus.userData.flap(t, false);
     } else if (t >= T0(18) + 1.4) {
-      gOn = true; gus.scale.setScalar(1.1); const k = prog(t, T0(18) + 1.4, 1.4, ease.out);
+      gOn = true; gus.scale.setScalar(1.25); const k = prog(t, T0(18) + 1.4, 1.4, ease.out);
       gus.position.set(lerp(18, gusRoof.x, k), lerp(H + 30, gusRoof.y, k), lerp(netZ + 20, gusRoof.z, k)); gus.rotation.set(0, -0.38 + (k > 0.98 ? Math.sin(t * 2.2) * 0.25 : 0), k > 0.98 ? Math.sin(t * 5) * 0.08 : 0); gus.userData.flap(t, k < 0.98);
-      if (t >= T0(19) && dirRef.d) { dirRef.d.apply(t); const c = camera.position; gus.rotation.y = -Math.atan2(c.z - gus.position.z, c.x - gus.position.x) + Math.sin(t * 2.2) * 0.2; }
+      if (t >= T0(19) && dirRef.d) { dirRef.d.apply(t); const c = camera.position; gus.rotation.y = -Math.atan2(c.z - gus.position.z, c.x - gus.position.x) + Math.sin(t * 2.6) * 0.3; gus.rotation.z = Math.sin(t * 7) * 0.12; gus.position.y += Math.abs(Math.sin(t * 3.5)) * 0.1; gus.userData.flap(t, t < T0(19) + 0.7 || (t * 1.3) % 1 < 0.3); }
     }
     gus.visible = gOn;
     lblFree.position.set(0.4, nY + 1.35, netZ + 1.6); show(lblFree, t, T0(12) + 1.4, T0(13));
     lblBreak.position.set(0, nY + 4.7, netZ + 0.9); show(lblBreak, t, T0(13) + 2.2, T0(14));
     if (t >= T0(19) && dirRef.d) {
       camera.updateMatrixWorld(); const rgt = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
-      const head = gus.position.clone().add(V3(0, 1.35, 0)); nextB.position.copy(head).addScaledVector(rgt, 0.55).add(V3(0, 0.2, 0));
+      const head = gus.position.clone().add(V3(0, 1.1, 0)); nextB.position.copy(head).addScaledVector(rgt, 0.6).add(V3(0, 0.2, 0));
     }
     show(nextB, t, T0(19) + 0.4, 1e9);
 
@@ -407,7 +407,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(2), from: { pos: C(0.45, 5, 15), look: look(0.0, 0) }, to: { pos: C(1.4, 33, 11), look: look(0.28, 0) }, ease: ease.linear, push: 0, drift: 0.4 })          // S2-3 raiders climb
     .add({ t0: T0(4), orbit: { center: [P0.at(1.5, 40, 0).x, 40, P0.at(1.5, 40, 0).z], radius: 70, height: 10, a0: 1.75, a1: 1.3, lookY: 5 }, push: 0.05 })                       // S4 stairs crumble
     .add({ t0: T0(5), from: { pos: C(TH_C + 0.75, 24, 12), look: C(TH_C, 23, 1) }, to: { pos: C(TH_C - 0.35, 74, 10), look: C(TH_C, 72.5, 1) }, ease: ease.linear, push: 0, drift: 0.2 }) // S5 pegs + ladders
-    .add({ t0: T0(6), from: { pos: C(TH_C - 0.12, H + 7, 12), look: C(TH_C, H - 25, 1) }, to: { pos: C(TH_C + 0.12, H + 4, 9), look: C(TH_C, H - 8, 1) }, ease: ease.inOut, push: 0, drift: 0.15 }) // S6 ladders up
+    .add({ t0: T0(6), from: { pos: C(TH_C - 0.38, H + 9, 14), look: C(TH_C, H - 32, 1) }, to: { pos: C(TH_C + 0.32, H + 3, 8), look: C(TH_C, H - 6, 1) }, ease: ease.linear, push: 0, drift: 0.3 }) // S6 ladders up
     .add({ t0: T0(7), orbit: { center: C(TH_C, 4.5, 1.5), radius: 13, radius2: 9, height: 2.5, height2: 1.5, a0: TH_C + 1.0, a1: TH_C - 0.6, lookY: 0.5 }, push: 0 })                // S7 beam vs ladder
     .add({ t0: T0(8), orbit: { center: [0, floorY + 1.5, (twZ0 + netZ) / 2], radius: 19, radius2: 15.5, height: 3, height2: 1.5, a0: 1.05, a1: 0.3, lookY: 0 }, push: 0 })       // S8-9 tower + winch
     .add({ t0: T0(10), from: { pos: [9.5, 7, netZ + 1.5], look: [0, 3.2, netZ] }, to: { pos: [9.5, NET_TOP + 2.5, netZ + 1.5], look: [0, NET_TOP - 1.5, netZ] }, ease: ease.linear, push: 0, drift: 0.1 }) // S10 net rises
@@ -418,7 +418,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(16), from: { pos: [-170, 132, 58], look: [-60, 100, -100] }, to: { pos: [110, 138, 72], look: [40, 102, -100] }, ease: ease.linear, push: 0, drift: 0.05 })                       // S16 monasteries everywhere
     .add({ t0: T0(17), from: { pos: st(0.02, 15), look: look(0.06, 1) }, to: { pos: st(0.62, 15), look: look(0.68, 1) }, ease: ease.linear, push: 0, drift: 0.15 })         // S17 steps + tourists
     .add({ t0: T0(18), orbit: { center: [0, H, 0], radius: 85, radius2: 62, height: 8, height2: 20, a0: 0.95, a1: 0.35, lookY: 14 }, push: 0 })                               // S18 hero
-    .add({ t0: T0(19), from: { pos: [g.x + 6.4, g.y + 1.1, g.z - 1.8], look: [g.x, g.y - 0.9, g.z] }, to: { pos: [g.x + 3.4, g.y + 0.7, g.z + 3.0], look: [g.x, g.y - 0.4, g.z] }, ease: ease.linear, push: 0, drift: 0 }); // S19 Gus
+    .add({ t0: T0(19), from: { pos: [g.x + 8.8, g.y + 1.2, g.z - 3.3], look: [g.x, g.y - 0.85, g.z] }, to: { pos: [g.x + 5.68, g.y + 0.8, g.z + 6.45], look: [g.x, g.y - 0.6, g.z] }, ease: k => 0.6 * ease.out(k) + 0.4 * k, push: 0, drift: 0 }); // S19 Gus
 
   const W = words || [];
   const at = re => (W.find(w => re.test(w.w)) || {}).s;
