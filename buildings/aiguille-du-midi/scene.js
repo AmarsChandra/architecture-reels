@@ -246,9 +246,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const BOX_IN = SPX - 12.2, BOX_OUT = SPX - 18.4, BOXY = TOPY + 1.2;
   const cframe = new THREE.Group(); scene.add(cframe);
   for (const dz of [-1.35, 1.35]) {
-    kit.rod(cframe, [SPX - 12.6, TOPY - 9, SPZ + dz], [SPX - 12.6, TOPY + 1.2, SPZ + dz], 0.35, 0, { material: edgeM, shadow: true });
-    kit.rod(cframe, [SPX - 12.6, TOPY - 8.6, SPZ + dz], [SPX - 19.8, TOPY + 1.0, SPZ + dz], 0.3, 0, { material: edgeM, shadow: true });
-    kit.rod(cframe, [SPX - 12.6, TOPY + 1.0, SPZ + dz], [SPX - 19.8, TOPY + 1.0, SPZ + dz], 0.3, 0, { material: edgeM, shadow: true });
+    kit.rod(cframe, [SPX - 12.6, TOPY - 9, SPZ + dz], [SPX - 12.6, TOPY + 1.2, SPZ + dz], 0.16, 0, { material: edgeM, shadow: true });
+    kit.rod(cframe, [SPX - 12.6, TOPY - 8.6, SPZ + dz], [SPX - 19.8, TOPY + 1.0, SPZ + dz], 0.13, 0, { material: edgeM, shadow: true });
+    kit.rod(cframe, [SPX - 12.6, TOPY + 1.0, SPZ + dz], [SPX - 19.8, TOPY + 1.0, SPZ + dz], 0.13, 0, { material: edgeM, shadow: true });
   }
   const bolts = [];
   for (let k = 0; k < 6; k++) bolts.push(kit.rod(scene, [SPX - 13.4, TOPY - 8 + (k % 3) * 2.6, SPZ + (k < 3 ? -2.2 : 2.2)], [SPX - 9.5, TOPY - 8 + (k % 3) * 2.6, SPZ + (k < 3 ? -2.2 : 2.2)], 0.22, 0xffc94a, { emissive: 0xffa400, emissiveIntensity: 0.5 }));
@@ -279,7 +279,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ======================= the tower that can't stand (S5) =======================
   const iceT = new THREE.Group(); scene.add(iceT);
-  const ITP = V3(-52, H(-52, -492), -492);
+  const ITP = V3(-52, H(-52, -540), -540);
   iceT.position.copy(ITP); tower(iceT, 0, 0, 0, 30);
   const chunks = [];
   for (let k = 0; k < 14; k++) chunks.push(kit.box(scene, [1.6, 1.4, 1.6], k % 3 ? 0xeef3f8 : 0x8a837b, [0, 0, 0], { center: true }));
@@ -295,11 +295,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const basket = new THREE.Group(); scene.add(basket);
   kit.rod(basket, [0, 0, 0], [0, -4, 0], 0.15, 0x333333); kit.box(basket, [3, 2.2, 3], 0x8a6a4a, [0, -6.2, 0]);
-  const climber = kit.person(scene, [SPX, TOPY + 15.2, SPZ], 1.1);
+  const climber = kit.person(scene, [SPX, TOPY + 16.6, SPZ], 1.6);
   const tunnelMat = kit.mat(0xffa24a, { unique: true, emissive: 0xff7a1a, emissiveIntensity: 0.9 });
   const galleries = [
-    [[6, 520, -612], [3, 520, -628]], [[3, 520, -628], [-6, 520, -642]], [[3, 520, -628], [8, 521, -648]], [[-6, 520, -642], [-9, 526, -652]],
-    [[6, 527, -614], [0, 527, -630]], [[0, 527, -630], [-8, 528, -636]], [[0, 527, -630], [6, 534, -646]], [[-8, 528, -636], [-4, 538, -648]],
+    [[6, 520, -622], [2, 520, -634]], [[2, 520, -634], [-8, 520, -640]], [[2, 520, -634], [6, 521, -648]], [[-8, 520, -640], [-6, 527, -650]],
+    [[6, 528, -622], [0, 528, -636]], [[0, 528, -636], [-9, 529, -638]], [[0, 528, -636], [5, 536, -648]], [[-9, 529, -638], [-3, 540, -648]],
   ].map(([a, b]) => kit.rod(scene, a, b, 1.3, 0, { material: tunnelMat }));
   const shaftMat = new THREE.MeshStandardMaterial({ color: 0xffe08a, transparent: true, opacity: 0.55, emissive: 0xffc94a, emissiveIntensity: 0.6, depthWrite: false });
   const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 42, 10), shaftMat); shaft.position.set(2, 514 + 21, -634); scene.add(shaft);
@@ -337,23 +337,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const HUDL = (text, sx, sy, frac, a, b, opts = {}) => { const s = kit.label(scene, text, [0, 0, 0], 1, opts); s.visible = false; s.name = text; hud.push({ s, sx, sy, frac, a, b }); return s; };
   const red = { color: '#ff4a2e', stroke: '#ffffff' };
   const w3842 = wordIn(0, /^3/) ?? T0(0) + 4.2;
-  L('3,842 m', [SPX, TOPY + 42, SPZ], 24, w3842, T1(0) + 0.12);
+  L('3,842 m', [SPX, TOPY + 48, SPZ], 36, w3842, T1(0) + 0.12);
   L('≈ 1,000 m', [0, 40, 232], 9, (wordIn(1, /^1/) ?? T0(1) + 1.5) - 0.1, T1(1) + 0.12);
   L('DEAD END', [0, 352, -438], 20, T0(2) + 2.6, T1(2) + 0.12, red);
-  L('2,300 m', [0, Hl + 34, -196], 12, (wordIn(4, /^2/) ?? T0(4) + 2) - 0.1, T1(4) + 0.12);
-  L('NO FOOTING', [ITP.x, ITP.y + 48, ITP.z], 9, T0(5) + 1.2, T1(5) + 0.12, red);
+  L('2,300 m', [0, Hl + 30, -196], 8, (wordIn(4, /^2/) ?? T0(4) + 2) - 0.1, T1(4) + 0.12);
+  L('NO FOOTING', [ITP.x, ITP.y + 27, ITP.z + 6], 6, T0(5) + 1.2, T1(5) + 0.12, red);
   const lblKm = L('≈ 2.9 km', [0, 0, 0], 3.2, (wordIn(7, /^3/) ?? T0(7) + 1.4) - 0.1, T0(8));
-  L('0 TOWERS', [3, 470, -400], 22, T0(8) + 0.4, T1(8) + 0.12);
-  L('30 WORKERS', [SPX, TOPY + 30, SPZ], 7, (wordIn(10, /^30/) ?? T0(10) + 0.8) - 0.1, T1(10) + 0.12);
+  L('0 TOWERS', [3, 440, -400], 16, T0(8) + 0.4, T1(8) + 0.12);
+  L('30 WORKERS', [SPX, TOPY + 19, SPZ], 4.5, (wordIn(10, /^30/) ?? T0(10) + 0.8) - 0.1, T1(10) + 0.12);
   L('42 m', [16, 548, -634], 6, (wordIn(12, /^42/) ?? T0(12) + 2.5) - 0.1, T1(12) + 0.12);
   const huff = kit.bubble(scene, 'huff... puff...', [0, 0, 0], 2.2); huff.visible = false; huff.name = 'huff';
-  L('1,000 m DROP', [SPX - 22, TOPY + 14, SPZ], 4.5, (wordIn(15, /^1/) ?? T0(15) + 2.5) - 0.1, T1(15) + 0.12);
-  L('3 × 12 mm', [SPX - 19, TOPY + 9.5, SPZ - 2], 2.6, (wordIn(16, /^12/) ?? T0(16) + 1) - 0.1, T1(16) + 0.12);
-  HUDL('THIN AIR', 0, 0.86, 0.065, T0(14) + 0.1, T1(14) + 0.12);
-  HUDL('DEEP COLD', 0, 0.56, 0.065, (wordIn(14, /cold/i) ?? T0(14) + 1) - 0.1, T1(14) + 0.12);
-  HUDL('HOWLING WIND', 0, 0.26, 0.065, (wordIn(14, /wind/i) ?? T0(14) + 1.8) - 0.1, T1(14) + 0.12);
+  L('1,000 m DROP', [SPX - 22, TOPY + 9, SPZ], 3, (wordIn(15, /^1/) ?? T0(15) + 2.5) - 0.1, T1(15) + 0.12);
+  L('3 × 12 mm', [SPX - 19, TOPY + 6.8, SPZ - 1], 1.3, (wordIn(16, /^12/) ?? T0(16) + 1) - 0.1, T1(16) + 0.12);
+  HUDL('THIN AIR', -0.45, 0.82, 0.085, T0(14) + 0.1, T1(14) + 0.12);
+  HUDL('DEEP COLD', 0.45, 0.82, 0.085, (wordIn(14, /cold/i) ?? T0(14) + 1) - 0.1, T1(14) + 0.12);
+  HUDL('HOWLING WIND', 0, 0.45, 0.085, (wordIn(14, /wind/i) ?? T0(14) + 1.8) - 0.1, T1(14) + 0.12);
   HUDL('AIGUILLE DU MIDI', 0, 0.80, 0.085, T0(18) + 0.5, T0(19));
-  HUDL('Chamonix · 3,842 m', 0, 0.50, 0.05, T0(18) + 1.0, T0(19));
+  HUDL('Chamonix · 3,842 m', 0, 0.50, 0.06, T0(18) + 1.0, T0(19));
   const next = kit.bubble(scene, 'Next?', [0, 0, 0], 1); next.visible = false; next.name = 'next';
 
   // ======================= helpers =======================
@@ -414,7 +414,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const u = spanU(t);
     cabOn(cab2[0], spanPt(u, RO), t >= T0(7));
     cabOn(cab2[1], spanPt(1 - u, -RO), t >= T0(7));
-    if (t >= T0(7)) { const p = spanPt(u, RO); lblKm.userData.home.set(p.x + 3, p.y + 4.5, p.z); lblKm.position.copy(lblKm.userData.home); }
+    if (t >= T0(7)) { const p = spanPt(u, RO); lblKm.userData.home.set(p.x + 3, p.y + 3.5, p.z); lblKm.position.copy(lblKm.userData.home); }
 
     // S9-S10: bare needle -> builders arrive
     climber.visible = t >= T0(9) && t < T0(10) + 0.8; climber.rotation.z = Math.sin(t * 3) * 0.12;
@@ -435,6 +435,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S11-S12: cutaway from outside
     const cx = t >= T0(11) && t < T0(13) ? prog(t, T0(11), 0.5) : 0;
+    if (spMat.transparent !== cx > 0) { spMat.needsUpdate = true; stMat.needsUpdate = true; }
     spMat.transparent = cx > 0; spMat.opacity = 1 - 0.72 * cx; spMat.depthWrite = cx < 0.5;
     stMat.transparent = cx > 0; stMat.opacity = 1 - 0.7 * cx; stMat.depthWrite = cx < 0.5;
     const kg = prog(t, T0(11) + 0.4, D(11) * 0.8, ease.out);
@@ -454,7 +455,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const land = t > T0(13) + 3.0; gus.userData.flap(t * (land ? 0 : 1.4), !land);
       const heave = land ? 1 + 0.09 * Math.sin(t * 16) : 1; gus.scale.set(1.3, 1.3 * heave, 1.3);
     } else if (t >= T0(19)) {
-      gOn = true; gus.position.copy(GF); gus.rotation.set(0, 0.55 + Math.sin(t * 2.2) * 0.1, 0); gus.userData.flap(t, false); gus.scale.setScalar(1.3);
+      gOn = true; gus.position.copy(GF); gus.rotation.set(0, 0.67 + Math.sin(t * 2.2) * 0.06, 0); gus.userData.flap(t, false); gus.scale.setScalar(1.3);
     } else gus.scale.setScalar(1.3);
     gus.visible = gOn;
     const hOn = t >= T0(13) + 3.1 && t < T0(14);
@@ -484,7 +485,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: skim the rooftops and forest, then rise to the needle
   const hook = new THREE.CatmullRomCurve3([V3(70, 22, 430), V3(52, 24, 340), V3(40, 30, 240), V3(34, 66, 130), V3(34, 140, 20), V3(40, 238, -100), V3(48, 318, -250), V3(56, 410, -370), V3(62, 462, -440)]);
   dir.follow(0, (t, u) => {
-    const k = 0.18 * u + 0.82 * (1 - Math.pow(1 - u, 1.6));
+    const k = 0.55 * u + 0.45 * u * u;
     const pos = hook.getPointAt(clamp(k)), ahead = hook.getPointAt(clamp(k + 0.08)).add(V3(-6, -16, 0));
     return { pos: pos.toArray(), look: ahead.lerp(top, sm((u - 0.3) / 0.55)).toArray() };
   });
@@ -500,7 +501,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: pos.toArray(), look: look.toArray() };
   });
   // S5 tower on the ice
-  dir.add({ t0: T0(5), from: { pos: [-6, ITP.y + 40, ITP.z + 70], look: [ITP.x, ITP.y + 12, ITP.z] }, to: { pos: [-18, ITP.y + 26, ITP.z + 52], look: [ITP.x - 4, ITP.y + 2, ITP.z + 10] }, push: 0.05 });
+  dir.add({ t0: T0(5), from: { pos: [ITP.x + 62, ITP.y + 22, ITP.z + 58], look: [ITP.x, ITP.y + 10, ITP.z] }, to: { pos: [ITP.x + 44, ITP.y + 8, ITP.z + 52], look: [ITP.x - 3, ITP.y - 4, ITP.z + 14] }, push: 0.05 });
   // S6 rope leaps the gap; camera rides behind the growing tip
   dir.follow(T0(6), t => {
     const k = prog(t, T0(6) + 0.2, D(6) * 0.8, ease.inOut), tipU = Math.max(0.05, k);
@@ -511,27 +512,27 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(7), t => {
     const c = spanPt(spanU(t), RO), k = sm((t - T0(8) + 0.4) / 3.2);
     const near = c.clone().add(V3(26, 3, 14)), far = V3(300, 420, -300);
-    const pos = near.lerp(far, k), look = c.clone().add(V3(0, -6, -12)).lerp(V3(0, 390, -410), k);
+    const pos = near.lerp(far, k), look = c.clone().add(V3(0, -2, -12)).lerp(V3(0, 390, -410), k);
     return { pos: pos.toArray(), look: look.toArray() };
   });
   // S9-S10 orbit the bare needle; builders arrive
-  dir.add({ t0: T0(9), orbit: { center: [SPX, TOPY - 10, SPZ], radius: 62, radius2: 48, height: 26, height2: 14, a0: 0.25, a1: -0.95, lookY: 14 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(9), orbit: { center: [SPX, TOPY - 6, SPZ], radius: 46, radius2: 36, height: 20, height2: 12, a0: 0.25, a1: -0.95, lookY: 12 }, push: 0, drift: 0 });
   // S11-S12 cutaway, camera outside
   dir.add({ t0: T0(11), orbit: { center: [2, 512, -632], radius: 92, radius2: 78, height: 30, height2: 18, a0: 1.05, a1: 1.75, lookY: 22 }, push: 0, drift: 0 });
   // S13 Gus races the cabin
   dir.follow(T0(13), (t, uu) => {
     const c = spanPt(spanU(t), RO), k = sm(uu * 1.25 - 0.35);
-    const pos = c.clone().add(V3(22, 2, 22)).lerp(V3(40, 536, -576), k), look = c.clone().add(V3(3, -6, 0)).lerp(GUS_RAIL.clone().add(V3(-4, 0, -2)), k);
+    const pos = c.clone().add(V3(22, 2, 22)).lerp(V3(25, 534.5, -589), k), look = c.clone().add(V3(3, -6, 0)).lerp(GUS_RAIL.clone().add(V3(-4, 0, -2)), k);
     return { pos: pos.toArray(), look: look.toArray() };
   });
   // S14 wind on the station
   dir.add({ t0: T0(14), from: { pos: [56, 548, -566], look: [6, 530, -612] }, to: { pos: [38, 540, -580], look: [4, 532, -618] }, push: 0.04 });
   // S15 the box slides out over the drop
-  dir.add({ t0: T0(15), from: { pos: [SPX - 58, TOPY + 26, SPZ + 34], look: [SPX - 18, TOPY + 1, SPZ] }, to: { pos: [SPX - 40, TOPY + 14, SPZ + 18], look: [SPX - 18, TOPY + 1, SPZ] }, push: 0.05 });
+  dir.add({ t0: T0(15), from: { pos: [SPX - 44, TOPY + 17, SPZ + 26], look: [SPX - 18, TOPY + 0, SPZ] }, to: { pos: [SPX - 31, TOPY + 9, SPZ + 14], look: [SPX - 18, TOPY + 0.5, SPZ] }, push: 0.05 });
   // S16-S17 glass layers, then from below as tourists step in
   dir.follow(T0(16), t => {
     const k1 = clamp((t - T0(16)) / (T0(17) - T0(16))), k2 = clamp((t - T0(17)) / (T0(18) - T0(17)));
-    const P0 = V3(SPX - 32, TOPY + 6, SPZ + 9), P1 = V3(SPX - 27, TOPY + 2, SPZ + 6), P2 = V3(SPX - 25, TOPY - 10, SPZ + 7);
+    const P0 = V3(SPX - 32, TOPY + 6, SPZ + 9), P1 = V3(SPX - 27, TOPY + 2, SPZ + 6), P2 = V3(SPX - 26.5, TOPY - 3, SPZ + 8);
     const pos = t < T0(17) ? P0.lerp(P1, k1) : P1.clone().lerp(P2, ease.smooth(k2) * 0.8 + k2 * 0.2);
     const look = V3(SPX - 18, TOPY + 2.2, SPZ).lerp(V3(SPX - 17, TOPY + 2.5, SPZ), k2);
     return { pos: pos.toArray(), look: look.toArray() };
@@ -541,11 +542,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19 push toward Gus on the rail, Gus held at ~72% of the frame height
   const gOut = V3(0.62, 0.0, 0.78).normalize();
   dir.follow(T0(19), (t, uu) => {
-    const d = lerp(19, 15, uu), a = 0.1 * (uu - 0.5);
+    const d = lerp(18, 14.5, uu), a = 0.1 * (uu - 0.5);
     const out = gOut.clone().applyAxisAngle(V3(0, 1, 0), a);
     const gc = GF.clone().add(V3(0, 0.95, 0));
     const pos = gc.clone().addScaledVector(out, d).add(V3(0, d * 0.16, 0));
-    const look = gc.clone().add(V3(0, 0.204 * d, 0));
+    const look = gc.clone().add(V3(0, 0.215 * d, 0));
     return { pos: pos.toArray(), look: look.toArray() };
   });
 
