@@ -38,20 +38,55 @@ def ease_out_back(x):
 
 
 # ───────────────────────────── timeline + chart ─────────────────────────────
-def build_timeline(cfg):
+def even_bt(start, spb, n):
+    return start + spb * np.arange(n + 1)
+
+
+def build_timeline(cfg, beat_times=None):
+    """Synthetic mode: each level has its own BPM.
+    Song mode (cfg["song"]): one constant BPM, or tracked beat_times from an audio file;
+    levels then ramp difficulty and scroll speed instead of tempo."""
+    if "song" in cfg:
+        return build_song_timeline(cfg, beat_times)
     lv0 = cfg["levels"][0]
     spb0 = 60.0 / lv0["bpm"]
-    intro = dict(start=0.0, end=4 * spb0, spb=spb0)      # "3, 2, 1, GO"
+    intro = dict(start=0.0, end=4 * spb0, spb=spb0, bt=even_bt(0.0, spb0, 4))   # "3, 2, 1, GO"
     t = intro["end"]
     segs = []
     for i, lv in enumerate(cfg["levels"]):
         spb = 60.0 / lv["bpm"]
         n = lv["bars"] * 4
-        segs.append(dict(idx=i, lv=lv, start=t, end=t + n * spb, spb=spb, beats=n))
+        segs.append(dict(idx=i, lv=lv, start=t, end=t + n * spb, spb=spb, beats=n, bt=even_bt(t, spb, n)))
         t += n * spb
     outro_start = t
     total = t + cfg["outro_seconds"]
     return intro, segs, outro_start, total
+
+
+def build_song_timeline(cfg, beat_times=None):
+    song = cfg["song"]
+    if beat_times is None:
+        spb = 60.0 / song["bpm"]
+        need = 4 + sum(lv["bars"] * 4 for lv in cfg["levels"]) + 1
+        beat_times = song.get("offset", 0.0) + spb * np.arange(need)
+    bt = np.asarray(beat_times, dtype=float)
+    need = 4 + sum(lv["bars"] * 4 for lv in cfg["levels"]) + 1
+    if len(bt) < need:
+        raise SystemExit(f"audio clip has {len(bt)} beats, config needs {need}: use fewer bars or a longer clip")
+    intro = dict(start=float(bt[0]), end=float(bt[4]), spb=float(bt[1] - bt[0]), bt=bt[:5])
+    segs, i = [], 4
+    for k, lv in enumerate(cfg["levels"]):
+        n = lv["bars"] * 4
+        b = bt[i:i + n + 1]
+        segs.append(dict(idx=k, lv=lv, start=float(b[0]), end=float(b[-1]),
+                         spb=float((b[-1] - b[0]) / n), beats=n, bt=b))
+        i += n
+    outro_start = segs[-1]["end"]
+    return intro, segs, outro_start, outro_start + cfg["outro_seconds"]
+
+
+def beat_time(seg, pos):
+    return float(np.interp(pos, np.arange(len(seg["bt"])), seg["bt"]))
 
 
 # per-difficulty knobs:   on-beat p, off-beat p, double p, hold p, 16th-burst p
@@ -116,8 +151,8 @@ def build_chart(cfg, segs, hit_y, spawn_y):
                 if beat >= seg["beats"] - (0.5 if hold == 0 else hold + 0.5):
                     continue
                 notes.append(dict(
-                    t=seg["start"] + beat * seg["spb"],
-                    dur=hold * seg["spb"],
+                    t=beat_time(seg, beat),
+                    dur=beat_time(seg, beat + hold) - beat_time(seg, beat),
                     lane=(1 - lane) if mirror else lane,
                     level=seg["idx"], speed=speed))
     notes.sort(key=lambda n: (n["t"], n["lane"]))
@@ -199,6 +234,42 @@ def add(buf, t, sig, gain=1.0):
 
 def hz(midi):
     return 440.0 * 2 ** ((midi - 69) / 12)
+
+
+def render_song_audio(cfg, intro, segs, notes, outro_start, total, path, audio=None, start=0.0):
+    """Song mode. With `audio`: the user's own file (clip from `start`), faded out over the outro.
+    Without: a quiet guide track (countdown beeps + beat clicks) for lining up the official
+    sound in TikTok/Reels; set the original-audio volume to 0 when posting."""
+    n = int(total * SR)
+    if audio:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-i", audio, "-t", str(total),
+                              "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+        buf = np.frombuffer(raw, dtype=np.int16).astype(np.float64) / 32768
+        buf = np.pad(buf, (0, max(0, n - len(buf))))[:n]
+        fade = np.clip((total - np.arange(n) / SR) / max(0.1, total - outro_start - 0.5), 0, 1)
+        buf = buf * np.minimum(1, fade)
+    else:
+        buf = np.zeros(n + SR)
+        for k in range(4):
+            add(buf, float(intro["bt"][k]), s_beep(880 if k < 3 else 1320, 0.25 if k == 3 else 0.18), 0.8)
+        for seg in segs:
+            for b, t in enumerate(seg["bt"][:-1]):
+                add(buf, float(t), s_hat(np.random.default_rng(b), 0.04), 2.5 if b % 4 == 0 else 1.2)
+        buf = buf[:n]
+    pcm = (np.clip(buf, -1, 1) * 32767).astype(np.int16)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+
+
+def track_beats(audio, start, seconds):
+    """Beat-track a clip of a user-supplied song; returns beat times relative to the clip start."""
+    import librosa
+    y, sr = librosa.load(audio, sr=22050, mono=True, offset=start, duration=seconds)
+    tempo, beats = librosa.beat.beat_track(y=y, sr=sr, units="time")
+    print(f"tracked {len(beats)} beats, ~{float(np.atleast_1d(tempo)[0]):.1f} BPM")
+    # librosa reports beats about one analysis hop late (measured +25 ms on a known drum track)
+    return np.maximum(0.0, beats - 512 / sr)
 
 
 def render_audio(cfg, intro, segs, notes, outro_start, total, path):
@@ -317,6 +388,7 @@ def init_worker(cfg, segs, intro, notes, outro_start, total):
     G["bgs"] = [make_bg(s["lv"], cfg["seed"] + i) for i, s in enumerate(segs)]
     G["lane_cols"] = [rgb(l["color"]) for l in cfg["lanes"]]
     G["note_t"] = np.array([n["t"] for n in notes])
+    G["grid"] = np.unique(np.concatenate([intro["bt"]] + [s["bt"] for s in segs]))
     rng = random.Random(cfg["seed"] * 3)
     G["shards"] = []
     for i in range(34):
@@ -338,13 +410,15 @@ def seg_at(t):
 
 
 def beat_phase(t):
-    if t < G["intro"]["end"]:
-        spb = G["intro"]["spb"]; st = 0.0
-    elif t >= G["outro"]:
+    if t >= G["outro"]:
         return 1.0
-    else:
-        s = seg_at(t); spb = s["spb"]; st = s["start"]
-    return ((t - st) / spb) % 1.0
+    g = G["grid"]
+    i = int(np.searchsorted(g, t, side="right")) - 1
+    if i < 0:
+        return ((t - g[0]) / (g[1] - g[0])) % 1.0
+    if i >= len(g) - 1:
+        return 1.0
+    return (t - g[i]) / (g[i + 1] - g[i])
 
 
 def curl_amount(lane, t):
@@ -664,8 +738,9 @@ def render_frame(fi):
     # ── overlays: intro countdown / level banner / outro ──
     yellow = (255, 211, 74)
     if in_intro:
-        k = int(t / G["intro"]["spb"])
-        lt = (t / G["intro"]["spb"]) % 1
+        ib = G["intro"]["bt"]
+        k = max(0, int(np.searchsorted(ib, t, side="right")) - 1)
+        lt = beat_phase(t) if t >= ib[0] else 0.0
         num = ["3", "2", "1", "GO!"][min(k, 3)]
         sc = ease_out_back(clamp(lt / 0.35))
         text_c(img, d, num, W // 2, 380, 260 * max(0.2, sc), (255, 255, 255), 12, (10, 5, 15))
@@ -701,16 +776,23 @@ def main():
     ap.add_argument("config", nargs="?", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "configs", "feet-01.json"))
     ap.add_argument("-o", "--out", default=None)
     ap.add_argument("--preview", default=None, help="comma-separated seconds; writes PNG stills only")
+    ap.add_argument("--audio", default=None, help="song mode: your own audio file to chart from (output stays local)")
+    ap.add_argument("--start", type=float, default=0.0, help="song mode: seconds into --audio where the clip starts")
     args = ap.parse_args()
 
     cfg = json.load(open(args.config))
     out = args.out or os.path.join(os.path.dirname(os.path.abspath(args.config)), "output", "reel.mp4")
     os.makedirs(os.path.dirname(out), exist_ok=True)
 
-    intro, segs, outro_start, total = build_timeline(cfg)
+    beat_times = None
+    if args.audio:
+        if "song" not in cfg:
+            raise SystemExit("--audio needs a song-mode config (one with a \"song\" block)")
+        beat_times = track_beats(args.audio, args.start, 120)
+    intro, segs, outro_start, total = build_timeline(cfg, beat_times)
     notes = build_chart(cfg, segs, HIT_Y, SPAWN_Y)
     print(f"duration {total:.1f}s  notes {len(notes)}  levels "
-          + ", ".join(f"{s['lv']['bpm']}bpm@{s['start']:.1f}s" for s in segs))
+          + ", ".join(f"{60 / s['spb']:.0f}bpm@{s['start']:.1f}s" for s in segs))
     init_args = (cfg, segs, intro, notes, outro_start, total)
 
     if args.preview:
@@ -722,7 +804,10 @@ def main():
         return
 
     wav = out.replace(".mp4", ".wav")
-    render_audio(cfg, intro, segs, notes, outro_start, total, wav)
+    if "song" in cfg:
+        render_song_audio(cfg, intro, segs, notes, outro_start, total, wav, args.audio, args.start)
+    else:
+        render_audio(cfg, intro, segs, notes, outro_start, total, wav)
     print("audio ->", wav)
 
     nframes = int(total * cfg["fps"])

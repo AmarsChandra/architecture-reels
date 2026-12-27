@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""
+Rhythm-reel factory.
+
+  python3 factory.py song "Last Christmas" "Wham!" 107 --body feet --theme xmas
+        -> writes configs/song-last-christmas-feet.json (chart locked to the song's BPM)
+  python3 factory.py render            -> renders every config that has no video yet
+  python3 factory.py render NAME ...   -> (re)renders just those configs
+  python3 factory.py list              -> configs and whether each has a video
+
+Videos land in ../videos/NAME.mp4 with NAME.caption.txt (post text) and, for song
+reels, NAME.sound.txt (which official sound to add and how to line it up).
+Song reels contain only a guide click, never the song itself.
+"""
+import argparse, copy, json, os, re, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CONFIGS = os.path.join(HERE, "configs")
+VIDEOS = os.path.join(HERE, "..", "videos")
+
+# level themes: (bg_top, bg_bottom, accent) per level
+THEMES = {
+    "neon":  [("#2b1157", "#0e0620", "#7fe7ff"), ("#0c4450", "#04161b", "#5effc8"), ("#561060", "#1a0420", "#ff8af0"),
+              ("#6a3008", "#1e0b02", "#ffc14a"), ("#6a0a16", "#1c0205", "#ffd34a")],
+    "ice":   [("#123a6b", "#050f20", "#9fd8ff"), ("#1f2f7a", "#080b24", "#b6a6ff"), ("#0b5a6e", "#021820", "#6ff5ff"),
+              ("#3d1a7a", "#0e0522", "#e59bff"), ("#7a0f3d", "#22030f", "#ff9ec7")],
+    "candy": [("#7a1f5c", "#24061a", "#ffb3e6"), ("#1f5f7a", "#061c24", "#9af2ff"), ("#5f7a1f", "#18200a", "#e3ff8a"),
+              ("#7a4a1f", "#241606", "#ffd08a"), ("#7a1f1f", "#240606", "#ff8a8a")],
+    "xmas":  [("#0f4a2a", "#03160c", "#bfffd6"), ("#123a6b", "#050f20", "#cfe8ff"), ("#6a0f1a", "#1c0306", "#ffd34a"),
+              ("#0f4a2a", "#03160c", "#ffd34a"), ("#7a0a12", "#1c0205", "#fff1b0")],
+}
+LANE_COLORS = {
+    "neon": ("#ff3d9a", "#7dff4f"), "ice": ("#ffa62b", "#2be4ff"),
+    "candy": ("#ff5fd2", "#4fffb0"), "xmas": ("#ff4545", "#4dff88"),
+}
+HOOKS = {
+    "feet": ("CURL YOUR TOES", "TAP YOUR TOES"),
+    "cheeks": ("PUFF YOUR CHEEKS", "PUFF YOUR CHEEKS"),
+}
+EMOJI = {"feet": "🦶", "cheeks": "🐹"}
+LEVEL_NAMES = ["WARM UP", "GETTING HARDER", "TROLL MODE", "PANIC", "IMPOSSIBLE"]
+LEAD = [1.35, 1.15, 1.0, 0.88, 0.78]
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def cmd_song(a):
+    spb = 60.0 / a.bpm
+    bar = 4 * spb
+    # 5 levels, as close to the target length as whole bars allow
+    total_bars = max(10, round((a.length - 4 * spb) / bar))
+    base, extra = divmod(total_bars, 5)
+    bars = [base + (1 if i < extra else 0) for i in range(5)]
+    theme = THEMES[a.theme]
+    hook = HOOKS[a.body][0 if a.variant % 2 else 1] if a.hook is None else a.hook
+    levels = []
+    for i in range(5):
+        top, bot, acc = theme[i]
+        diff = i if a.bpm < 135 else max(0, i - 1) if i < 4 else 3   # fast songs: cap density
+        levels.append(dict(name=f"LEVEL {i + 1}", subtitle=LEVEL_NAMES[i], bpm=a.bpm, bars=bars[i],
+                           difficulty=diff, lead_time=LEAD[i], bg_top=top, bg_bottom=bot,
+                           accent=acc, subtitle_color=acc))
+    name = a.name or f"song-{slug(a.title)}-{a.body}" + (f"-{a.variant}" if a.variant > 1 else "")
+    cfg = dict(
+        seed=a.seed if a.seed is not None else sum(map(ord, name)) % 1000,
+        fps=30, width=1080, height=1920,
+        font="/usr/share/fonts/opentype/inter/InterDisplay-Black.otf",
+        body=a.body, skin=a.skin,
+        hook_title=hook, hook_subtitle=f"TO {a.title.upper()}",
+        outro_title=["WHAT LEVEL", "BROKE YOU?"], outro_subtitle="COMMENT IT", outro_seconds=4.0,
+        lanes=[{"name": "left", "color": LANE_COLORS[a.theme][0]},
+               {"name": "right", "color": LANE_COLORS[a.theme][1]}],
+        song=dict(title=a.title, artist=a.artist, bpm=a.bpm, offset=0.0),
+        caption=(f"{hook.capitalize()} to {a.title} {EMOJI[a.body]} What level broke you? "
+                 f"#rhythmgame #challenge #{slug(a.title).replace('-', '')} #{a.body}challenge #fyp"),
+        levels=levels,
+    )
+    path = os.path.join(CONFIGS, name + ".json")
+    if os.path.exists(path) and not a.force:
+        sys.exit(f"{path} exists (use --force)")
+    json.dump(cfg, open(path, "w"), indent=2, ensure_ascii=False)
+    secs = 4 * spb + sum(bars) * bar + 4
+    print(f"wrote {path}  ({sum(bars)} bars, ~{secs:.0f} s)")
+
+
+def sound_note(cfg):
+    s = cfg["song"]
+    return (f"Sound: \"{s['title']}\" by {s['artist']} (official sound from the TikTok/Reels library)\n"
+            f"Chart tempo: {s['bpm']} BPM, constant.\n\n"
+            "This video only has a guide track (countdown beeps + a click on every beat).\n"
+            "1. Upload the video, tap 'Add sound' and pick the official sound above.\n"
+            "2. Turn the original (guide) volume down to 0 when it lines up, or keep it low while you align.\n"
+            "3. Trim/drag the sound so a strong downbeat lands exactly on 'GO!'. The clicks should then sit on the drum hits.\n"
+            "4. Watch the last level: if the notes drift off the beat, nudge \"bpm\" in the config by 0.2-0.5 and re-render,\n"
+            "   or chart from your own copy of the song for exact sync:\n"
+            "   python3 generate.py configs/NAME.json --audio song.mp3 --start 45 -o out/NAME-synced.mp4\n")
+
+
+def render(name):
+    cfg_path = os.path.join(CONFIGS, name + ".json")
+    cfg = json.load(open(cfg_path))
+    os.makedirs(VIDEOS, exist_ok=True)
+    out = os.path.join(VIDEOS, name + ".mp4")
+    subprocess.run([sys.executable, os.path.join(HERE, "generate.py"), cfg_path, "-o", out], check=True)
+    wav = out.replace(".mp4", ".wav")
+    if os.path.exists(wav):
+        os.remove(wav)
+    if cfg.get("caption"):
+        open(out.replace(".mp4", ".caption.txt"), "w").write(cfg["caption"] + "\n")
+    if "song" in cfg:
+        open(out.replace(".mp4", ".sound.txt"), "w").write(sound_note(cfg))
+    mb = os.path.getsize(out) / 1e6
+    if mb > 95:
+        print(f"WARNING: {out} is {mb:.0f} MB, over the repo's 95 MB limit")
+    print(f"done {name}  ({mb:.0f} MB)")
+
+
+def all_configs():
+    return sorted(f[:-5] for f in os.listdir(CONFIGS) if f.endswith(".json"))
+
+
+def cmd_render(a):
+    names = a.names or [n for n in all_configs() if not os.path.exists(os.path.join(VIDEOS, n + ".mp4"))]
+    if not names:
+        print("nothing to render: every config has a video")
+    for n in names:
+        render(n)
+
+
+def cmd_list(a):
+    for n in all_configs():
+        has = os.path.exists(os.path.join(VIDEOS, n + ".mp4"))
+        print(f"{'✓' if has else '·'} {n}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("song", help="create a config locked to a song's BPM")
+    s.add_argument("title"); s.add_argument("artist"); s.add_argument("bpm", type=float)
+    s.add_argument("--body", choices=sorted(HOOKS), default="feet")
+    s.add_argument("--theme", choices=sorted(THEMES), default="neon")
+    s.add_argument("--length", type=float, default=56, help="target seconds before the outro")
+    s.add_argument("--hook", default=None); s.add_argument("--skin", default="#ffd6b0")
+    s.add_argument("--variant", type=int, default=1); s.add_argument("--seed", type=int, default=None)
+    s.add_argument("--name", default=None); s.add_argument("--force", action="store_true")
+    s.set_defaults(fn=cmd_song)
+    r = sub.add_parser("render", help="render configs that have no video yet (or the named ones)")
+    r.add_argument("names", nargs="*"); r.set_defaults(fn=cmd_render)
+    l = sub.add_parser("list"); l.set_defaults(fn=cmd_list)
+    a = ap.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

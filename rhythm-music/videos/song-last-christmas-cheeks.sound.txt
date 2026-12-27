@@ -1,0 +1,10 @@
+Sound: "Last Christmas" by Wham! (official sound from the TikTok/Reels library)
+Chart tempo: 107.0 BPM, constant.
+
+This video only has a guide track (countdown beeps + a click on every beat).
+1. Upload the video, tap 'Add sound' and pick the official sound above.
+2. Turn the original (guide) volume down to 0 when it lines up, or keep it low while you align.
+3. Trim/drag the sound so a strong downbeat lands exactly on 'GO!'. The clicks should then sit on the drum hits.
+4. Watch the last level: if the notes drift off the beat, nudge "bpm" in the config by 0.2-0.5 and re-render,
+   or chart from your own copy of the song for exact sync:
+   python3 generate.py configs/NAME.json --audio song.mp3 --start 45 -o out/NAME-synced.mp4

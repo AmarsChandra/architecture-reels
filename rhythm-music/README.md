@@ -6,32 +6,60 @@ All art and music are generated from code (no samples, no copyrighted audio). Th
 
 ## Videos
 
-| File | Body | Hook |
-|---|---|---|
-| `videos/feet-01.mp4` | feet | CURL YOUR TOES / IT GETS FASTER |
-| `videos/feet-02.mp4` | feet | TAP YOUR TOES / DON'T MISS ONE |
-| `videos/cheeks-01.mp4` | face cheeks | PUFF YOUR CHEEKS / IT GETS FASTER |
-| `videos/cheeks-02.mp4` | face cheeks | PUFF YOUR CHEEKS / LEFT... RIGHT... BOTH! |
-| `videos/butt-01.mp4` | butt cheeks | SQUEEZE YOUR CHEEKS / THE OTHER CHEEKS |
-| `videos/butt-02.mp4` | butt cheeks | CLENCH ON THE BEAT / YES, THOSE CHEEKS |
+**Song reels** (chart locked to a real song's BPM; add the official sound when posting, see below):
 
-All are 62 s, 1080×1920 (9:16), 30 fps, H.264 + AAC. Each has a ready-to-post `.caption.txt` next to it.
+| File | Body | Song | BPM |
+|---|---|---|---|
+| `videos/song-last-christmas-feet.mp4` | feet | Last Christmas – Wham! | 107 |
+| `videos/song-last-christmas-cheeks.mp4` | cheeks | Last Christmas – Wham! | 107 |
+| `videos/song-all-i-want-for-christmas-is-you-feet.mp4` | feet | All I Want for Christmas Is You – Mariah Carey | 150 |
+| `videos/song-all-i-want-for-christmas-is-you-cheeks.mp4` | cheeks | All I Want for Christmas Is You – Mariah Carey | 150 |
+| `videos/song-gonna-make-you-sweat-feet.mp4` | feet | Gonna Make You Sweat – C+C Music Factory | 114.7 |
+| `videos/song-gonna-make-you-sweat-cheeks.mp4` | cheeks | Gonna Make You Sweat – C+C Music Factory | 114.7 |
 
-## Making one
+**Original-music reels** (built-in synth soundtrack, tempo rises every level): `feet-01`, `feet-02`, `cheeks-01`, `cheeks-02`.
+`butt-01` and `butt-02` are on hold: the format didn't land, so the factory doesn't make new ones.
 
-Needs Python 3 with `numpy` and `Pillow`, and `ffmpeg` with libx264.
+Every video is about 60 s, 1080×1920 (9:16), 30 fps, H.264 + AAC, with a ready-to-post `.caption.txt`.
+Song reels also have a `.sound.txt` that says which sound to add and how to line it up.
+
+## Song reels and copyright
+
+The repo never contains the songs themselves. A song reel's chart is built on the song's tempo (a fact, looked up from tempo databases), and its audio is only a quiet guide track: countdown beeps and a click on every beat. When posting, you add the official sound from the TikTok/Reels library, which those platforms license, and turn the guide track down to 0.
+
+For exact sync you can chart from your own copy of a song. The generator beat-tracks the file (tested to within about 15 ms, and it follows tempo drift), and the output includes that audio, so it is written to `generator/out/`, which git ignores:
 
 ```bash
-cd rhythm-music/generator
-python3 generate.py configs/butt-01.json -o out/butt-03.mp4      # about 40-60 s
-python3 generate.py configs/cheeks-01.json -o out/x.mp4 --preview 2,20,45   # PNG stills only
+python3 generate.py configs/song-last-christmas-feet.json --audio ~/Music/last-christmas.mp3 --start 45 -o out/last-christmas-synced.mp4
 ```
 
-To make a new video, copy a config and change `seed` (a new chart and layout), `body` (`feet` / `cheeks` / `butt`), the hook and outro text, lane colors and level themes. See `generator/WORKFLOW.md` for how the reference video works, how the pipeline works, and every config field.
+`--start` is the second in the song where the clip begins (say, just before the chorus).
+
+## The factory
+
+Needs Python 3 with `numpy` and `Pillow` (plus `librosa` for `--audio`), and `ffmpeg` with libx264. Run from `generator/`:
+
+```bash
+# 1. add a song (look up its BPM; songs with a drum machine or click track stay in sync best)
+python3 factory.py song "Song Title" "Artist" 120 --body feet   --theme neon
+python3 factory.py song "Song Title" "Artist" 120 --body cheeks --theme candy --skin "#c9b6ff"
+
+# 2. render every config that has no video yet (about 40 s each); writes the mp4, caption and sound note
+python3 factory.py render
+
+python3 factory.py list                  # which configs have videos
+python3 factory.py render NAME           # re-render one, e.g. after nudging its bpm
+```
+
+Options: `--body feet|cheeks`, `--theme neon|ice|candy|xmas`, `--length` (seconds, default 56), `--hook "TAP YOUR TOES"`, `--variant 2` (a second version of the same song), `--seed`.
+Song reels keep one tempo, so each level gets harder by adding notes and scrolling faster. Fast songs (135+ BPM) get capped density so level 5 stays possible to follow.
+
+See `generator/WORKFLOW.md` for how the reference video works, the pipeline, and every config field.
 
 ## Posting
 
-1. Watch it once while playing along. If a level is unplayable in a fun way, keep it; if it is just noise, raise that level's `lead_time` or lower its `difficulty`.
-2. Paste the `.caption.txt` text as the caption.
-3. Pin a comment with your own result ("level 4 got me 💀") to start replies.
-4. Post the body types in rotation (feet → cheeks → butt) so the series has variety.
+1. Song reels: follow the steps in the video's `.sound.txt` (add the official sound, line a strong downbeat up with "GO!", set the original volume to 0).
+2. Watch it once while playing along. If a level is unplayable in a fun way, keep it; if it is just noise, raise that level's `lead_time` or lower its `difficulty`.
+3. Paste the `.caption.txt` text as the caption.
+4. Pin a comment with your own result ("level 4 got me 💀") to start replies.
+5. Alternate feet and cheeks, and lean on seasonal or trending songs (check a TikTok chart such as tokchart.com for what's trending).

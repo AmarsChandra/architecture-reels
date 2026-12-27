@@ -4,3 +4,8 @@
 __pycache__/
 generator/out/
 generator/output/
+# user-supplied songs and anything rendered from them
+*.mp3
+*.m4a
+*.flac
+*-synced.mp4

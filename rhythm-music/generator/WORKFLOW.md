@@ -43,7 +43,9 @@ python3 generate.py --preview 3,20,45        # PNG stills only, for quick design
 ```
 
 What to change in a config (`configs/*.json`):
-- `body`: `"feet"` (toes curl), `"cheeks"` (a face puffs its left/right cheek) or `"butt"` (cartoon cheeks clench). Extra colors: `skin` for cheeks, `shorts` for butt.
+- `body`: `"feet"` (toes curl) or `"cheeks"` (a face puffs its left/right cheek). (`"butt"` still exists but is on hold.)
+- `song` (optional): `{"title", "artist", "bpm", "offset"}` switches to song mode: one constant tempo, a guide-click soundtrack, and each level's `bpm` is ignored. `--audio FILE --start SECONDS` charts from tracked beats of your own copy instead. Normally made with `factory.py song`.
+- `caption`: post text that `factory.py render` writes to the `.caption.txt`. Extra colors: `skin` for cheeks, `shorts` for butt.
 - `seed`: a new chart and a new background layout. Change it for each upload so every video is unique.
 - `hook_title` / `hook_subtitle` / `outro_*`: the text, e.g. "TAP YOUR FEET", "BLINK ON THE BEAT", "WHAT LEVEL GOT YOU?".
 - `lanes[].color`: the two foot colors.
