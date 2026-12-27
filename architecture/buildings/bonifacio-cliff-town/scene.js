@@ -157,7 +157,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // rain (S12)
   const rain = [], rR = rng(77), rainM = kit.mat(0xcfe8ff, { unique: true, transparent: true, opacity: 0.7 });
   for (let n = 0; n < 420; n++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.1, 0.05), rainM); scene.add(m); rain.push({ m, x: -40 + rR() * 80, z: -40 + rR() * 44, ph: rR() }); }
-  // Gus gag: water column off the gutter end (S14)
+  // Gus gag (S13): hopping arch to arch, landing on a cat
   const AT = 7.5 + LW / 2 * 0.75 + 0.94;   // top of an arch's gutter
   const GG = { x: 34, z: LZ };
   // Gus gag: hopping arch to arch like stepping stones; the last "stone" is a cat

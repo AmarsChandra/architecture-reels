@@ -37,7 +37,7 @@ export function Fbase(u, y) {
 }
 export function F(u, y) {
   const tw = town(u);
-  const n = (vnoise(u * 0.09, y * 0.12) - 0.5) * 5 + (vnoise(u * 0.3 + 7, y * 0.35) - 0.5) * 1.8;
+  const n = (vnoise(u * 0.09, y * 0.12) - 0.5) * 5 + (vnoise(u * 0.3 + 7, y * 0.35) - 0.5) * 3.2 + (vnoise(u * 0.9 + 3, y * 0.9) - 0.5) * 1.4;
   return Fbase(u, y) + n * (1 - 0.85 * tw);
 }
 // ash / pumice bands by height
@@ -74,7 +74,7 @@ export function calderaMesh() {
       if (Math.max(a.y, b.y, c.y, d.y) < -38) continue;
       const ym = (A[j][1] + A[j + 1][1]) / 2;
       if (A[j][2] === 't' && A[j + 1][2] === 't') tmp.copy(cTop).lerp(cTop2, hash(i, j));
-      else tmp.set(bandColor(ym, us[i])).multiplyScalar(0.92 + hash(i * 3, j) * 0.16);
+      else tmp.set(bandColor(ym, us[i])).multiplyScalar(0.8 + hash(i * 3, j) * 0.4);
       push(a, tmp); push(c, tmp); push(b, tmp); push(a, tmp); push(d, tmp); push(c, tmp);
     }
   }

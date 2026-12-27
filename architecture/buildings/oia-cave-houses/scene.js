@@ -34,6 +34,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const capMesh = inst(scene, M(0xeaf6fb), capsL.length, null, false);
   capsL.forEach((o, i) => setI(capMesh, i, o.p, o.s, o.r));
+  // fallen pumice boulders along the cliff foot
+  const bouL = [];
+  for (let n = 0; n < 1400; n++) { const u = -320 + rW() * 520, dd = F(u, 0) - rW() * 6; bouL.push({ p: W(u, -0.3 + rW() * 0.6, dd), s: [1 + rW() * 2.4, 0.8 + rW() * 1.8, 1 + rW() * 2.4], r: rW() * 3, c: [0x3f3a37, 0x5a4b44, 0x8a8076, 0xcfc6b8][Math.floor(rW() * 4)] }); }
+  const bou = inst(scene, M(0xffffff, { flatShading: true }), bouL.length, new THREE.IcosahedronGeometry(0.7, 0));
+  { const cc = new THREE.Color(); bouL.forEach((o, i) => { setI(bou, i, o.p, o.s, o.r); bou.setColorAt(i, cc.set(o.c)); }); bou.instanceColor.needsUpdate = true; }
   // boats crossing the caldera
   const boats = [];
   const boat = (col, big = 1) => { const g = new THREE.Group(); scene.add(g); kit.box(g, [8 * big, 1.6, 3 * big], col, [0, -0.7, 0]); kit.box(g, [2.6 * big, 1.4, 2.4 * big], 0xffffff, [1.6 * big, 0.9, 0]); const wk = kit.box(g, [14 * big, 0.05, 2.2 * big], 0xe8f4fa, [-11 * big, -0.75, 0]); wk.castShadow = false; return g; };
@@ -301,7 +306,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const x = xr(t);
     frontM.opacity = 1 - 0.85 * x; frontM.depthWrite = x < 0.4;
     [fDoor, fWin, fWin2].forEach(o => (o.visible = x < 0.4));
-    calMat.transparent = x > 0; calMat.opacity = 1 - 0.75 * x; calMat.depthWrite = x < 0.4;
+    calMat.transparent = x > 0; calMat.opacity = 1 - 0.6 * x; calMat.depthWrite = x < 0.4; calMat.wireframe = x > 0.3;
     inner.visible = x > 0.25; ledgeM.opacity = 1 - 0.8 * x; ledgeM.depthWrite = x < 0.4; scrub.visible = x < 0.05;
     hPar.visible = hDoor.visible = hBody.visible = hCap.visible = hWin.visible = x < 0.3; hBodyM.transparent = x > 0; hBodyM.opacity = 1 - 0.8 * x; hBodyM.depthWrite = x < 0.4; paveM.visible = x < 0.3;
     // S7 flat ceiling sags & crumbles; S8 vault
@@ -411,7 +416,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = prog(t, T0(18), 0.6, ease.out);
       gus.position.set(GUSF.x + lerp(6, 0, k), GUSF.y + lerp(5, 0, k), GUSF.z);
       gus.rotation.set(0, -0.5 + Math.sin(t * 2.4) * 0.12, 0);
-      const u18 = t - T0(18); gus.userData.flap(t, k < 0.98 || (u18 > 1.5 && u18 < 1.9));
+      const u18 = t - T0(18); gus.userData.flap(t, k < 0.98 || (u18 > 1.0 && u18 < 1.35) || (u18 > 2.0 && u18 < 2.35) || (u18 > 2.9 && u18 < 3.2));
+      gus.position.y += Math.abs(Math.sin(t * 5)) * 0.25;
     }
     gus.visible = gOn;
     nxt.position.set(GUSF.x - 4.2, GUSF.y + 2.6, GUSF.z + 1.5); vis(nxt, t, T0(18) + 0.5, 1e9); if (nxt.visible) pop(nxt, t, T0(18) + 0.5);
@@ -426,7 +432,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const fz = (u, y) => F(u, y);
   const hp = V3(0, HY, HZ);
   const kEnd = (timing.duration - T0(18)) / 6, ext = (a, b) => a.map((v, i) => v + (b[i] - v) / kEnd);
-  const fromF = [GUSF.x + 17, GUSF.y + 1.8 + 7.6, GUSF.z + 18], endF = [GUSF.x + 5, GUSF.y + 1.8 + 5.6, GUSF.z + 16];
+  const fromF = [GUSF.x + 22, GUSF.y + 1.8 + 7.6, GUSF.z + 17], endF = [GUSF.x + 3, GUSF.y + 1.8 + 5.6, GUSF.z + 16];
   const lookF0 = [GUSF.x, GUSF.y + 1.8 + 7.4, GUSF.z], lookF1 = [GUSF.x, GUSF.y + 1.8 + 5.4, GUSF.z];
   dir
     // S0 hook: race low along the cliff foot, rock wall filling the frame
@@ -443,7 +449,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(5), from: { pos: [hp.x + 12, hp.y + 3, hp.z + 10], look: [hp.x, hp.y + 2, hp.z] }, to: { pos: [hp.x - 3, hp.y + 4, hp.z + 8], look: [hp.x, hp.y + 2.2, hp.z] }, ease: ease.linear, push: 0.1, drift: 0.7 })
     .add({ t0: T0(6), from: { pos: [hp.x - 9, hp.y + 1.5, hp.z + 7], look: [hp.x, hp.y + 2.2, hp.z] }, to: { pos: [hp.x + 6, hp.y + 5.5, hp.z + 11], look: [hp.x, hp.y + 2.2, hp.z] }, ease: ease.linear, push: 0, drift: 0.7 })
     // S7-S8 x-ray: flat ceiling then vault (front three-quarter, looking into the room)
-    .add({ t0: T0(7), from: { pos: [hp.x + 9, hp.y + 6.5, hp.z + 10], look: [hp.x, hp.y + 2.2, hp.z - 3] }, to: { pos: [hp.x - 6, hp.y + 3.4, hp.z + 7.5], look: [hp.x, hp.y + 2.4, hp.z - 3] }, ease: ease.linear, push: 0, drift: 1.0 })
+    .add({ t0: T0(7), from: { pos: [hp.x + 7, hp.y + 5.5, hp.z + 7.5], look: [hp.x, hp.y + 2.2, hp.z - 3] }, to: { pos: [hp.x - 4.5, hp.y + 3.2, hp.z + 5], look: [hp.x, hp.y + 2.4, hp.z - 3] }, ease: ease.linear, push: 0, drift: 1.0 })
     // S9 quake + cool interior
     .add({ t0: T0(9), from: { pos: [hp.x - 15, hp.y + 8, hp.z + 15], look: [hp.x, hp.y + 2, hp.z - 1] }, to: { pos: [hp.x + 3, hp.y + 2.8, hp.z + 6], look: [hp.x - 0.5, hp.y + 1.8, hp.z - 2] }, ease: ease.linear, push: 0, drift: 0.6 })
     // S10 hot wall

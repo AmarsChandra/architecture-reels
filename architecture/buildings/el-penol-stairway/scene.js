@@ -264,7 +264,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const pourA = T0(10) + 0.4, pourB = T0(10) + D(10) * 0.7;
     for (let i = 0; i < upM.items.length; i++) {
       const it = upM.items[i], f = it.f;
-      let k = 0;
+      let k = t < T0(1) ? 1 : 0;
       if (t >= T0(7)) {
         if (f < 3) k = prog(t, T0(7) + 0.2 + (i < nUp ? (i / (3 * PER)) : f / 3) * 1.4, 0.2, ease.out);
         else if (t >= buildA) k = prog(t, lerp(buildA, buildB, (f - 3) / (UPF - 3)) + (i < nUp ? ((i % PER) / PER) * 0.25 : 0.25), 0.15, ease.out);
@@ -273,9 +273,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       upM.show(i, k);
       if (f < 3 && t < T0(9)) { const w = prog(t, t1970 + (i < nUp ? i / (3 * PER) : f / 3) * 0.8, 0.12); upM.tint(i, new THREE.Color(WOOD).lerp(new THREE.Color(CONC), w).getHex()); }
       else if (f < 3) upM.tint(i, CONC);
+      if (t < T0(1)) upM.tint(i, CONC);
     }
     upM.flush();
-    upWalls.forEach((w, f) => { const show = t >= T0(7) && (f < 3 ? t >= T0(7) + 1.6 : t >= lerp(buildA, buildB, (f - 3) / (UPF - 3)) + 0.4) && !(f === PF && t >= T0(10) && t < pourB + 0.6); w.visible = show; w.material.color.setHex(f < 3 && t < t1970 ? WOOD : 0xf6f3ec); });
+    upWalls.forEach((w, f) => { const show = t < T0(1) || t >= T0(7) && (f < 3 ? t >= T0(7) + 1.6 : t >= lerp(buildA, buildB, (f - 3) / (UPF - 3)) + 0.4) && !(f === PF && t >= T0(10) && t < pourB + 0.6); w.visible = show; w.material.color.setHex(f < 3 && t < t1970 ? WOOD : 0xf6f3ec); });
     // the ghost straight flight
     vis(ghost, t, T0(8) + 0.4, T0(9)); if (ghost.visible) kit.growRod(ghost, prog(t, T0(8) + 0.4, 1.0, ease.out));
     ghostM.opacity = 0.6 * (t < T0(8) + 2.2 ? 1 : 0.5 + 0.5 * Math.sin(t * 12));
@@ -308,9 +309,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     jamB1.position.set(jp[0] - 3.2, jp[1] + 2.6, jp[2] + 2.5); vis(jamB1, t, T0(11) + 1.4, T0(12) + 0.4); if (jamB1.visible) pop(jamB1, t, T0(11) + 1.4);
     jamB2.position.set(jp[0] + 0.8, jp[1] + 4.6, jp[2] + 2.5); vis(jamB2, t, T0(11) + 2.2, T0(12) + 0.4); if (jamB2.visible) pop(jamB2, t, T0(11) + 2.2);
     // general flows
-    const fOn = t >= T0(12) + 1.0 && t < T0(15);
+    const fOn = (t >= T0(12) + 1.0 && t < T0(15)) || t < T0(1);
     upW.forEach((w, n) => { w.p.visible = fOn; if (!fOn) return; const s = (w.ph + t * w.v) % 1; placeOn(w.p, upWalk, 0.04 + s * 0.955); w.p.position.y += Math.abs(Math.sin(t * 8 + n)) * 0.08; });
-    dnW.forEach((w, n) => { w.p.visible = fOn; if (!fOn) return; const s = 1 - (w.ph + t * w.v) % 1; placeOn(w.p, dnWalk, s); w.p.rotation.y += Math.PI; w.p.position.y += Math.abs(Math.sin(t * 8 + n)) * 0.08; });
+    dnW.forEach((w, n) => { w.p.visible = fOn && t >= T0(1); if (!fOn) return; const s = 1 - (w.ph + t * w.v) % 1; placeOn(w.p, dnWalk, s); w.p.rotation.y += Math.PI; w.p.position.y += Math.abs(Math.sin(t * 8 + n)) * 0.08; });
 
     // Gus: S14 stopwatch gag, final perch from S18
     let gOn = false; watch.visible = false;
@@ -361,10 +362,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera, { drift: 0.3 }));
   const buildY = t => { const u = clamp((t - (T0(9) + 0.2)) / (T1(9) - 0.25 - T0(9) - 0.2)); return lerp(30, TOP, u); };
-  dir.follow(0, (t, u) => {         // hook: rocket up the bare face from the crowd at the foot
-      const k = 0.5 * u + 0.5 * ease.inOut(u), y = lerp(1.8, 180, k);
-      const p = surfPt(lerp(0.42, -0.2, u), y, lerp(30, 18, u)), l = surfPt(lerp(0.22, -0.4, u), y + lerp(6, 24, Math.min(1, u * 3)), 0);
-      return { pos: p, look: l };
+  dir.follow(0, (t, u) => {         // hook (flash-forward): swoop up the finished zigzag in the crack, climbers flashing past
+      const k = 0.55 * u + 0.45 * ease.inOut(u), s = lerp(0.0, 0.6, k);
+      const q = upWalk(s), a = upWalk(Math.min(1, s + 0.05));
+      const p = crackPt(lerp(-13, 11, u), q[1] + lerp(2.5, 7, u), DP + lerp(9, 15, u));
+      return { pos: p, look: [a[0] * 0.5, a[1] + 1, a[2]] };
     })
     .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 250, radius2: 185, height: 25, height2: 95, a0: 1.05, a1: 0.2, lookY: 100 }, push: 0, drift: 0 })
     .follow(T0(2), (t, u) => { const k = ease.cruise(u), y = lerp(18, 96, k); const p = surfPt(TL + 0.42, y, 46), l = surfPt(TL, y + 10, 4); return { pos: p, look: l }; })
@@ -375,11 +377,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(8), (t, u) => { const k = ease.cruise(u); const p = crackPt(lerp(-34, 22, k), lerp(30, 78, k), DP + lerp(34, 48, k)), l = crackPt(0, lerp(55, 85, k), 0); return { pos: p, look: l }; })
     .follow(T0(9), (t, u) => { const y = buildY(t); const p = crackPt(lerp(-10, 10, u), y - 2, DP + 30), l = crackPt(0, y + 4, 1); return { pos: p, look: l }; })
     .follow(T0(10), (t, u) => { const k = ease.cruise(u); const c = crackPt((pf0.u + pf1.u) / 2, (pf0.y + pf1.y) / 2, 1.2); const p = crackPt(lerp(-15, 13, k), lerp(pf0.y + 12, pf0.y + 4, k), DP + lerp(11, 8, k)); return { pos: p, look: [c[0], c[1] + 0.5, c[2]] }; })
-    .follow(T0(11), (t, u) => { const k = ease.cruise(u); const l = upWalk(sMeet); const p = crackPt(lerp(12, -12, k), l[1] + lerp(3, 13, k), DP + lerp(19, 15, k)); return { pos: p, look: [l[0], l[1] + 1.5, l[2]] }; })
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u); const l = upWalk(sMeet); const p = crackPt(lerp(13, -13, k), l[1] + lerp(0, 19, k), DP + lerp(14, 10.5, k)); return { pos: p, look: [l[0] + lerp(-3, 3, k), l[1] + lerp(0.5, 5, k), l[2]] }; })
     .follow(T0(13), (t, u) => { const k = 0.3 * u + 0.7 * ease.inOut(u), s = lerp(0.1, 0.93, k); const q = upWalk(s), a = upWalk(Math.min(1, s + 0.04)); return { pos: [q[0] * 0.5, q[1] + 6, q[2] + 17], look: [a[0] * 0.5, a[1] + 1, a[2]] }; })
     .follow(T0(14), (t, u) => { const k = ease.cruise(u), a = lerp(1.1, -0.35, k), d = lerp(9.5, 7.5, k); return { pos: [GS[0] + Math.sin(a) * d, TOP + lerp(3.4, 3.0, k), GS[2] + Math.cos(a) * d], look: [GS[0], TOP + 3.0, GS[2]] }; })
     .follow(T0(15), (t, u) => { const k = ease.cruise(u), a = lerp(-0.7, 0.1, k), d = lerp(24, 120, k); return { pos: [Math.sin(a) * d, TOP + 6 - 40 * k, Math.cos(a) * d], look: [Math.sin(a + 0.5) * 520, LAKE - 20, Math.cos(a + 0.5) * 520] }; })
-    .follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(-1.1, -1.42, k), d = lerp(155, 125, k); return { pos: [Math.sin(a) * d, lerp(72, 96, k), Math.cos(a) * d], look: surfPt(-1.27, 104, 0) }; })
+    .follow(T0(16), (t, u) => { const k = ease.inOut(u), a = lerp(-1.5, -1.29, k), d = lerp(94, 148, k); const l0 = surfPt(-1.32, 96, 0), l1 = surfPt(-1.27, 104, 0); return { pos: [Math.sin(a) * d, lerp(80, 112, k), Math.cos(a) * d], look: [lerp(l0[0], l1[0], k), lerp(l0[1], l1[1], k), lerp(l0[2], l1[2], k)] }; })
     .add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 330, radius2: 235, height: 40, height2: 120, a0: 1.25, a1: -0.15, lookY: 105 }, push: 0, drift: 0 })
     .follow(T0(18), (t, u) => {
       const k = ease.cruise(u), a = PA + lerp(-0.6, -0.15, k) * 0 , d = lerp(9.8, 8.1, k);
