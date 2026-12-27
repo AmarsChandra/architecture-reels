@@ -1,0 +1,6 @@
+# regenerable render byproducts
+*.wav
+*.png
+__pycache__/
+generator/out/
+generator/output/
