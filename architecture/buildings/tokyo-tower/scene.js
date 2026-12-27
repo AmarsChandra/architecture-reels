@@ -409,21 +409,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // S0 hook: race down a street canyon toward the pulsing centre
   dir.follow(0, (t, u) => {
-    const x = -470 + 68 * t, y = 15 + 3 * u;
-    return { pos: [x, y, 132], look: [x + 60, 22 + 6 * u, 132 - 18 - 10 * u] };
+    const x = -470 + 98 * t, y = 11 + 2 * u;
+    return { pos: [x, y, 131], look: [x + 60, 18 + 8 * u, 131 - 14 - 14 * u] };
   })
     // S1 masts popping up over the rooftops
     .add({ t0: T0(1), from: { pos: [-330, 78, 300], look: [-190, 18, 150] }, to: { pos: [-255, 62, 250], look: [-130, 20, 110] }, ease: ease.linear, push: 0, drift: 0.25 })
     // S2 one pole rises in the park
-    .add({ t0: T0(2), from: { pos: [62, 4, 70], look: [0, 22, 0] }, to: { pos: [46, 6, 50], look: [0, 30, 0] }, ease: ease.linear, push: 0, drift: 0.25 })
+    .add({ t0: T0(2), from: { pos: [62, 4, 74], look: [0, 25, 0] }, to: { pos: [34, 9, 40], look: [0, 35, 0] }, ease: ease.linear, push: 0, drift: 0.25 })
     // S3-S4 rise with the pole, then the typhoon snaps it
     .follow(T0(3), (t) => {
       const H = poleH(t), w = prog(t, T0(4), 0.8);
-      const yC = lerp(H * 0.8, H * 0.5, w), d = lerp(110 + H * 0.35, 150, w), a = 0.7 + (t - T0(3)) * 0.06;
+      const yC = lerp(H * 0.8, H * 0.5, w), d = lerp(110 + H * 0.35, 150, w), a = 0.7 + (t - T0(3)) * 0.2;
       return { pos: [Math.sin(a) * d, yC - 10, Math.cos(a) * d], look: [0, yC + 6, 0] };
     })
     // S5 lattice legs spread and climb
-    .add({ t0: T0(5), orbit: { center: [0, 0, 0], radius: 190, radius2: 240, height: 30, height2: 160, a0: 0.4, a1: 1.3, lookY: 120 }, ease: ease.linear, push: 0 })
+    .add({ t0: T0(5), orbit: { center: [0, 0, 0], radius: 150, radius2: 220, height: 30, height2: 160, a0: 0.2, a1: 1.9, lookY: 120 }, ease: ease.linear, push: 0 })
     // S6-S7 storm at the leg, then the quake
     .follow(T0(6), (t) => {
       const u = clamp((t - T0(6)) / (T0(8) - T0(6))), k = ease.smooth(clamp((t - T0(7) + 0.3) / 1.2));
@@ -434,25 +434,31 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S8 x-ray: footings + roots under a leg
     .add({ t0: T0(8), from: { pos: [92, 10, 100], look: [42, -12, 42] }, to: { pos: [76, 5, 84], look: [42, -13, 42] }, ease: ease.linear, push: 0, drift: 0.3 })
     // S9 333 m, beside the Paris ghost
-    .add({ t0: T0(9), from: { pos: [140, 150, 430], look: [80, 180, 0] }, to: { pos: [60, 175, 400], look: [85, 185, 0] }, ease: ease.linear, push: 0, drift: 0.12 })
+    .add({ t0: T0(9), from: { pos: [140, 150, 430], look: [80, 180, 0] }, to: { pos: [60, 175, 400], look: [85, 185, 0] }, ease: ease.linear, push: 0, drift: 0.25 })
     // S10 steel piles
     .add({ t0: T0(10), from: { pos: [16, 12, 104], look: [0, 6, 66] }, to: { pos: [-14, 9, 96], look: [0, 6, 66] }, ease: ease.linear, push: 0, drift: 0.2 })
     // S11-S12 haze, plane, paint sweep
-    .add({ t0: T0(11), from: { pos: [260, 190, 270], look: [20, 200, 0] }, to: { pos: [180, 205, 300], look: [0, 195, 0] }, ease: ease.linear, push: 0, drift: 0.15 })
+    .follow(T0(11), (t) => {
+      let a, r, y, ly;
+      if (t < T0(12)) { const u = (t - T0(11)) / D(11); a = lerp(0.95, 0.62, u); r = 170; y = lerp(50, 70, u); ly = lerp(150, 170, u); }
+      else { const k = prog(t, T0(12) + 0.2, 2.6, ease.inOut), u = (t - T0(12)) / (T0(13) - T0(12)); a = lerp(0.62, -0.15, u); r = lerp(170, 190, k); y = lerp(70, 280, k); ly = lerp(170, 300, k); }
+      return { pos: [Math.sin(a) * r, y, Math.cos(a) * r], look: [0, ly, 0] };
+    })
     // S13 painters by hand
     .add({ t0: T0(13), from: { pos: [9, PY + 7, PZ + 8], look: [0, PY + 1.2, PZ] }, to: { pos: [-4, PY + 6, PZ + 7], look: [1, PY + 1.2, PZ] }, ease: ease.linear, push: 0, drift: 0.2 })
     // S14 decks slide up
     .add({ t0: T0(14), from: { pos: S14from.toArray(), look: [0, 190, 0] }, to: { pos: [120, 195, 250], look: [0, 195, 0] }, ease: ease.linear, push: 0, drift: 0.12 })
     // S15 Gus on the antenna tip
-    .add({ t0: T0(15), from: { pos: [12, antTop + 3, 14], look: [0, antTop + 0.5, 0] }, to: { pos: [7, antTop + 2, 9], look: [0, antTop + 0.8, 0] }, ease: ease.linear, push: 0, drift: 0.4 })
+    .follow(T0(15), (t) => { const u = clamp((t - T0(15)) / 2.4), a = 0.6 + (t - T0(15)) * 0.5, r = lerp(17, 10, u);
+      return { pos: [Math.sin(a) * r, antTop + 3 - u, Math.cos(a) * r], look: [0, antTop + 0.6, 0] }; })
     // S15b every TV shows a pigeon
-    .add({ t0: T0(15) + 2.4, from: { pos: [-118, 4, 196], look: [-172, 15, 176] }, to: { pos: [-138, 6, 186], look: [-176, 18, 178] }, ease: ease.linear, push: 0, drift: 0.12 })
+    .add({ t0: T0(15) + 2.4, from: { pos: [-125, 4, 197], look: [-172, 15, 176] }, to: { pos: [-140, 7, 184], look: [-176, 18, 178] }, ease: ease.linear, push: 0, drift: 0.12 })
     // S16 the newer, taller tower takes the signal; ours glows
     .add({ t0: T0(16), from: { pos: [-600, 40, 560], look: [-170, 270, -100] }, to: { pos: [-540, 75, 500], look: [-170, 280, -100] }, ease: ease.linear, push: 0, drift: 0.1 })
     // S17 golden-hour reveal
     .add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 330, radius2: 300, height: 150, height2: 190, a0: 0.2, a1: 0.9, lookY: 205 }, ease: ease.linear, push: 0 })
     // S18 Gus on the deck roof
-    .add({ t0: T0(18), from: { pos: [GF.x + 7.5, GF.y + 2.6, GF.z + 13], look: [GF.x, GF.y + 4.9, GF.z] }, to: { pos: [GF.x + 4.5, GF.y + 2.5, GF.z + 12], look: [GF.x, GF.y + 4.8, GF.z] }, ease: ease.linear, push: 0, drift: 0.25 });
+    .add({ t0: T0(18), from: { pos: [GF.x + 11.5, GF.y + 3.6, GF.z + 18], look: [GF.x, GF.y + 6.2, GF.z] }, to: { pos: [GF.x + 5.5, GF.y + 3.3, GF.z + 15.5], look: [GF.x, GF.y + 6.0, GF.z] }, ease: ease.linear, push: 0, drift: 0.7 });
 
   dir.punch([at(/mast/, 0, T1(0)), at(/^150/, T0(3), T1(3)), tSnap + 0.3, at(/^220/, T0(6), T1(6)), at(/^19/, T0(7), T1(7)), at(/^333/, T0(9), T1(9)),
     at(/^4/, T0(10), T1(10)), at(/^3/, T0(10), T1(10)), T0(12) + 0.2, T0(15) + 2.75, T0(17) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
