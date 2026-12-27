@@ -30,7 +30,9 @@ norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 
 def match(want_artist, want_title, artist, title):
     t = norm(title)
-    bad = any(w in title.lower() for w in ('remix', 'live', 'edit', 'cover', 'instrumental', 'karaoke', 'sped up', 'slowed'))
+    bad = any(w in title.lower() and w not in want_title.lower() for w in
+              ('remix', 'live', 'edit', 'cover', 'instrumental', 'karaoke', 'sped up', 'slowed', 'unreleased', 'version',
+               'demo', 'leak', 'extended', 'snippet', 'acapella', 'reverb', 'flip', 'mashup'))
     return norm(want_artist) in norm(artist) and norm(want_title) in t and not bad
 
 def apple(artist, title, out, role, rep):
@@ -64,6 +66,12 @@ def soundcloud(artist, title, out, role, rep):
         url, up, t, dur, art = (ln.split('\t') + ['', '', '', ''])[:5]
         if not match(artist, title, up, t):
             continue
+        ref = (rep.get('deezer') or {}).get('duration') or ((rep.get('apple') or {}).get('trackTimeMillis') or 0) / 1000
+        try:
+            if ref and abs(float(dur) - ref) > 6:                   # a different upload (unreleased/extended/fan edit)
+                tried.append({'url': url, 'uploader': up, 'title': t, 'duration': dur, 'artwork': '', 'result': f'length {dur} vs {ref:.0f}'}); continue
+        except ValueError:
+            pass
         p = subprocess.run(['yt-dlp', '-q', '--no-progress', '-f', 'bestaudio[format_id!*=preview]', '-x', '--audio-format', 'wav', '-o', f'{out}/{role}_sc.%(ext)s', url],
                            capture_output=True, text=True, timeout=300)
         ok = p.returncode == 0 and os.path.exists(f'{out}/{role}_sc.wav')
@@ -77,7 +85,7 @@ if __name__ == '__main__':
     artist, title, out, role = sys.argv[1:5]
     os.makedirs(out, exist_ok=True)
     rep = {}
-    for fn in (soundcloud, apple, deezer):
+    for fn in (deezer, apple, soundcloud):   # store results first: their length vets SoundCloud uploads
         try:
             fn(artist, title, out, role, rep)
         except Exception as e:

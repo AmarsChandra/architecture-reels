@@ -127,6 +127,7 @@ up = 'up' if SP > 1 else 'down'; pdir = 'up' if P > 0 else 'down'
 same_key = abs(P) < 0.25
 tempo_ok = abs(tg / ts / SP - 1) < 0.03   # the BPM numbers only tell the story when the beat itself was sped up/down
 verb, slowed = ('Speed it up', 'SPED UP') if SP > 1 else ('Slow it down', 'SLOWED')
+if abs(SP - 1) <= 0.02: slowed = 'SAME SPEED'
 bpm_s = f'{ts:.0f} BPM' if tempo_ok else ''; bpm_g = f'{tg:.0f} BPM' if tempo_ok else ''
 scenes = [
  {'type': 'card', 'track': 'song', 'audio': 'intro', 'dur': 10.0, 'step': 'THE SONG'},
@@ -161,7 +162,7 @@ if M.get('speed_unverified'):
     k = 1
     for x in scenes:
         if str(x.get('step', '')).startswith('STEP'): x['step'] = f'STEP {k}'; k += 1
-ep = {'fps': 30, 'tracks': {w: {'title': M[w]['title'], 'artist': M[w]['artist'], 'meta': f"{M[w]['year']} · {round(ts if w == 'sample' else tg)} BPM",
+ep = {'fps': 30, 'tracks': {w: {'title': M[w]['title'], 'artist': M[w]['artist'], 'meta': f"{M[w]['year']}" + (f" · {round(ts if w == 'sample' else tg)} BPM" if tempo_ok else ''),
                                'cover': f'img/{w}_cover.jpg', 'color': M[w].get('color', '#2f5f8f' if w == 'sample' else '#c4512a')} for w in ('song', 'sample')},
       'scenes': scenes}
 json.dump(ep, open(f'{E}/episode.json', 'w'), indent=1, ensure_ascii=False)

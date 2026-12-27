@@ -1,0 +1,18 @@
+{
+ "song": {
+  "title": "I Wonder",
+  "artist": "Kanye West",
+  "year": 2007,
+  "audio": "raw/song_deezer.mp3",
+  "cover": "raw/song_cover.jpg",
+  "color": "#c4512a"
+ },
+ "sample": {
+  "title": "My Song",
+  "artist": "Labi Siffre",
+  "year": 1975,
+  "audio": "raw/sample_deezer.mp3",
+  "cover": "raw/sample_cover.jpg",
+  "color": "#2f5f8f"
+ }
+}

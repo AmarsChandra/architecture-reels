@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "My Song",
+  "artist": "Labi Siffre",
+  "year": 1975,
+  "bpm": 94.6,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "I Wonder",
+  "artist": "Kanye West",
+  "year": 2007,
+  "bpm": 143.55,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0116,
+ "pitch_st": 0.17,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 94.60 -> 143.55 BPM",
+  "search": "best    speed 1.0116 (101%)  pitch +0.17 st  linked +0.20  -> varispeed   [mix vs song music]  score 0.475",
+  "controls": "control pitch +2.2: 0.276, pitch -1.8: 0.205   margin +0.199"
+ },
+ "map": {
+  "sample_t0": 2.023,
+  "song_t0": 12.458
+ }
+}
