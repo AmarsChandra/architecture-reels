@@ -20,7 +20,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     mesh(parent, material, cast = true) { const m = new THREE.Mesh(mergeBoxes(L), material); m.castShadow = cast; m.receiveShadow = true; parent.add(m); return m; } }; };
 
   // ---------------- palette ----------------
-  const SNOW = 0xf1f4f7, ROAD = 0xc4c9cf, ACTIVE = 0x8c6b4c, FROZEN = 0xa8c8da, LENS = 0xe4f3fb;
+  const SNOW = 0xf1f4f7, ROAD = 0xb4bac1, ACTIVE = 0x8c6b4c, FROZEN = 0x7fa6bd, LENS = 0xeef8fd;
   const FACADES = [0x9cc3e0, 0xf0d58a, 0xe8a993, 0xa9d3b4, 0xd9d4cb, 0xc9b6e0, 0xf3efe6];
   const GAP = 1.2, FL = 3;                 // gap under buildings, storey height
   const HX = 15, HZ = 6, HFL = 6, HH = HFL * FL;   // hero block half sizes / storeys
@@ -45,8 +45,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(earth, [PX * 2, 1, PZ1 - HZ], 0x55687a, [0, -PD - 0.5, (HZ + PZ1) / 2]);
   // ice lenses on the face + a few stones in the active layer
   { const r = rng(4), lm = MB(), st = MB();
-    for (let i = 0; i < 120; i++) { const y = -AL - 0.6 - Math.pow(r(), 1.3) * 60, w = 0.8 + r() * 3.5; lm.add([w, 0.18 + r() * 0.35, 0.2], [-PX + 1 + r() * (2 * PX - 2), y, HZ + 0.05]); }
-    for (let i = 0; i < 40; i++) { const s = 0.25 + r() * 0.4; st.add([s, s * 0.7, 0.2], [-PX + 1 + r() * (2 * PX - 2), -0.4 - r() * (AL - 0.8), HZ + 0.05]); }
+    for (let i = 0; i < 320; i++) { const y = -AL - 0.6 - Math.pow(r(), 1.3) * 70, w = 0.8 + r() * 3.5; lm.add([w, 0.18 + r() * 0.35, 0.2], [-PX + 1 + r() * (2 * PX - 2), y, HZ + 0.05]); }
+    for (let i = 0; i < 260; i++) { const s = 0.2 + r() * 0.5; st.add([s, s * 0.7, 0.2], [-PX + 1 + r() * (2 * PX - 2), -AL - 0.4 - Math.pow(r(), 1.5) * 70, HZ + 0.05]); }
+    for (let i = 0; i < 60; i++) { const s = 0.25 + r() * 0.4; st.add([s, s * 0.7, 0.2], [-PX + 1 + r() * (2 * PX - 2), -0.4 - r() * (AL - 0.8), HZ + 0.05]); }
     var lensMat = kit.mat(LENS, { unique: true, emissive: 0xbfe9ff, emissiveIntensity: 0 });
     lm.mesh(earth, lensMat, false); st.mesh(earth, kit.mat(0x6d5a48), false); }
   // overlays on the face: summer thaw band + warm thaw blob under the block
@@ -281,8 +282,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   let gusEndRot = 0;
 
   // ---------------- snow / diamond dust around the camera ----------------
-  const FLK = 500;
-  const flakes = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.07, 0.07), kit.mat(0xffffff, { unique: true, emissive: 0xffffff, emissiveIntensity: 0.7 }), FLK);
+  const FLK = 900;
+  const flakes = new THREE.InstancedMesh(new THREE.BoxGeometry(0.11, 0.11, 0.11), kit.mat(0xffffff, { unique: true, emissive: 0xffffff, emissiveIntensity: 0.7 }), FLK);
   flakes.frustumCulled = false; scene.add(flakes); flakes.castShadow = false;
   const fSeed = []; { const r = rng(77); for (let i = 0; i < FLK; i++) fSeed.push([r(), r(), r(), r()]); }
   const _m4 = new THREE.Matrix4();
@@ -315,7 +316,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const rise = prog(t, T0(3) + 0.15, 1.4, ease.out);
     hero.visible = t >= T0(3);
     hero.userData.top.scale.y = Math.max(0.001, rise);
-    winMatWarm.emissiveIntensity = t >= T0(3) ? 0.9 * prog(t, T0(3) + 1.2, 0.8) : 0;
+    winMatWarm.emissiveIntensity = t >= T0(3) ? 0.35 * prog(t, T0(3) + 1.2, 0.8) : 0;
     // sink + tilt (S5), reset (S6)
     const sink = t < T0(6) ? prog(t, T0(5) + 0.1, D(5) - 0.3, ease.inOut) : 0;
     // lift onto piles (S7)
@@ -418,7 +419,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const orbitF = (cx, cy, cz, r0, r1, h0, h1, a0, a1, ly = 0) => (t, u) => { const k = K(u), a = lerp(a0, a1, k), r = lerp(r0, r1, k); return { pos: [cx + Math.sin(a) * r, cy + lerp(h0, h1, k), cz + Math.cos(a) * r], look: [cx, cy + ly, cz] }; };
 
   // final shot: Gus front three-quarter on the pipe box, camera pushing in
-  const GUS_NDC = 0.5, GUS_D0 = 6.0, GUS_D1 = 4.4, GA0 = 0.2, GA1 = 0.9;
+  const GUS_NDC = 0.5, GUS_D0 = 6.6, GUS_D1 = 4.3, GA0 = -0.15, GA1 = 1.05;
   const finalCam = (t, u) => {
     const g = GUS_END.clone(); g.y += 0.6 * 0.7;
     const a = lerp(GA0, GA1, K(u)), d = lerp(GUS_D0, GUS_D1, K(u));
@@ -451,8 +452,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     cam_ = cam;
     // snow
     for (let i = 0; i < FLK; i++) {
-      const [a, b, c, d] = fSeed[i], R = 26;
-      const x = ((a * 2 * R + t * (0.6 + d)) % (2 * R)) - R, y = (((b * 2 * R - t * (1.0 + d * 0.8)) % (2 * R)) + 2 * R) % (2 * R) - R, z = ((c * 2 * R + Math.sin(t + i) * 0.3) % (2 * R)) - R;
+      const [a, b, c, d] = fSeed[i], R = 12;
+      const x = ((a * 2 * R + t * (1.2 + d * 1.5)) % (2 * R)) - R, y = (((b * 2 * R - t * (1.6 + d * 2.0)) % (2 * R)) + 2 * R) % (2 * R) - R, z = ((c * 2 * R + Math.sin(t + i) * 0.3) % (2 * R)) - R;
       _m4.makeTranslation(cam.position.x + x, cam.position.y + y, cam.position.z + z); flakes.setMatrixAt(i, _m4);
     }
     flakes.instanceMatrix.needsUpdate = true;
@@ -492,31 +493,31 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: fast low run along the z = 70 road past cars, houses and larches, swinging toward the staked lot
   shot(0, (t, u) => { const k = ease.linear(u); return { pos: [lerp(-150, -14, k), lerp(4, 12, ease.inOut(u)), lerp(74, 50, k)], look: [lerp(-90, 0, ease.inOut(u)), lerp(3, 1, k), lerp(70, 0, ease.inOut(u))] }; });
   // S1 down the cutaway face of frozen ground
-  shot(T0(1), lin([10, 4, 40], [6, -40, 34], [4, 0, HZ], [4, -50, HZ]));
+  shot(T0(1), lin([14, 6, 26], [0, -55, 18], [6, 2, HZ], [2, -62, HZ]));
   // S2 up the thermometer, people breathing ice fog
-  shot(T0(2), (t, u) => { const k = K(u), a = lerp(0.9, 0.2, k); return { pos: [TH.x + Math.sin(a) * 9, lerp(2.5, 9, k), TH.z + Math.cos(a) * 9], look: [TH.x, lerp(3, 8.5, k), TH.z] }; });
+  shot(T0(2), (t, u) => { const k = K(u), a = lerp(1.4, -0.3, k); return { pos: [TH.x + Math.sin(a) * 7, lerp(2.0, 9.5, k), TH.z + Math.cos(a) * 7], look: [TH.x, lerp(3, 8.5, k), TH.z] }; });
   // S3 block rises on the ground: orbit
-  shot(T0(3), orbitF(0, 0, 0, 62, 48, 14, 22, -0.7, -0.2, 8));
+  shot(T0(3), orbitF(0, 0, 0, 44, 30, 8, 20, -1.0, 0.1, 8));
   // S4+S5 cutaway: heat bleeds down, block tilts
-  shot(T0(4), lin([-12, 2, 40], [6, -2, 30], [0, 2, HZ], [-2, -2, HZ]));
+  shot(T0(4), lin([-26, 4, 24], [16, -3, 18], [-6, 1, HZ], [6, -3, HZ]));
   // S6 along the sparkling ice face
-  shot(T0(6), lin([-24, -6, 16], [18, -3, 15], [-10, -6, HZ], [12, -4, HZ]));
+  shot(T0(6), lin([-30, -5, 13], [26, -2, 12], [-14, -5, HZ], [16, -3, HZ]));
   // S7+S8 low at the gap, sliding along the side of the block
-  shot(T0(7), (t, u) => { const k = K(u); return { pos: [lerp(HX + 16, HX + 5, k), lerp(5, 0.9, k), lerp(16, 9, k)], look: [lerp(0, -HX, k), lerp(4, 0.6, k), 0] }; });
+  shot(T0(7), (t, u) => { const k = K(u), x = lerp(HX + 16, -HX - 4, k); return { pos: [x, lerp(4, 0.9, ease.out(u)), lerp(14, 10, k)], look: [x - 12, lerp(3, 0.7, ease.out(u)), 1] }; });
   // S9 the active layer softening: close on the face top
-  shot(T0(9), lin([-8, 3, 18], [8, 0, 13], [-2, -1.5, HZ], [4, -1.5, HZ]));
+  shot(T0(9), lin([-16, 2, 14], [12, -1, 11], [-8, -1.5, HZ], [8, -1.5, HZ]));
   // S10 drilling deep: descend with the piles
-  shot(T0(10), lin([-22, 6, 26], [14, -8, 26], [-12, 0, HZ], [18, -8, HZ]));
+  shot(T0(10), lin([-30, 6, 22], [22, -10, 20], [-18, 0, HZ], [22, -9, HZ]));
   // S11 the buried pipe glowing in the face
-  shot(T0(11), lin([BPX + 7, 1.5, HZ + 10], [BPX + 2, -0.5, HZ + 6], [BPX, BPY, HZ], [BPX, BPY, HZ]));
+  shot(T0(11), lin([BPX + 12, 3, HZ + 10], [BPX - 4, -1, HZ + 5], [BPX + 2, BPY, HZ], [BPX, BPY, HZ]));
   // S12 follow a car along x = 60 under the pipe arch at z = 58
-  shot(T0(12), (t, u) => { const cz = lerp(20, 105, u); return { pos: [55, lerp(3, 7, u), cz - 16], look: [64, 4, cz + 6] }; });
+  shot(T0(12), (t, u) => { const cz = lerp(-5, 115, u); return { pos: [67, lerp(2.5, 6, u), cz], look: [60, 3, cz + 20] }; });
   // S13 the city on stilts: high orbit
   shot(T0(13), orbitF(0, 0, 20, 180, 130, 95, 60, 0.9, 0.3, 0));
   // S14 Gus gag: low beside the gag block's gap
-  shot(T0(14), (t, u) => { const k = K(u); return { pos: [GAGP.x + lerp(4, 2.2, k), lerp(1.4, 0.8, k), GAGP.z + lerp(6.5, 4.2, k)], look: [GAGP.x + 0.4, 0.5, GAGP.z - 0.5] }; });
+  shot(T0(14), (t, u) => { const k = K(u); return { pos: [GAGP.x + lerp(5.5, 1.5, k), lerp(1.4, 0.8, k), GAGP.z + lerp(6.2, 4.2, k)], look: [GAGP.x + 0.4, 0.5, GAGP.z - 0.5] }; });
   // S15 warming: the face, thaw band deepening
-  shot(T0(15), lin([-26, 4, 36], [-14, -2, 26], [-6, -2, HZ], [-8, -3, HZ]));
+  shot(T0(15), lin([-30, 5, 30], [-4, -3, 20], [-10, -2, HZ], [-4, -3, HZ]));
   // S16 institute: from the sensor heads down the borehole
   shot(T0(16), lin([BHX + 4, 5, HZ + 14], [BHX + 2, -22, HZ + 16], [BHX, 0, HZ], [BHX, -26, HZ]));
   // S17 golden-hour hero
