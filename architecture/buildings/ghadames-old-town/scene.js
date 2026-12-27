@@ -296,8 +296,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.box(therm, [3.2, 0.5, 3.2], 0, [0, 0, 0], { material: fm(kit, 0xc9a273) }); }
   const thermFill = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1, 12), fm(kit, 0xe8402f)); thermFill.geometry.translate(0, 0.5, 0); thermFill.position.y = 2.2; therm.add(thermFill);
   const heroPalms = [];
-  { const rr = rng(31); for (let k = 0; k < 14; k++) { const z = 30 + k * 9 + rr() * 4, x = z * 0.62 + 6 + (k % 2 ? 9 : -9) + (rr() - 0.5) * 3; heroPalms.push(palm(scene, x, z, 7 + rr() * 5, k)); } }
-  [[-9, 18], [22, 12], [-16, 24], [-26, 15], [30, 22]].forEach(([x, z], k) => heroPalms.push(palm(scene, x, z, 8 + k % 3, 20 + k)));
+  { const rr = rng(31); for (let k = 0; k < 34; k++) { const z = 34 + k * 5.2 + rr() * 2, x = z * 0.62 + 6 + (k % 2 ? 1 : -1) * (4.2 + rr() * 2.5); heroPalms.push(palm(scene, x, z, 5.5 + rr() * 5, k)); } }
+  { const rr = rng(32), L = [], rock = new THREE.IcosahedronGeometry(0.6, 0), bush = new THREE.IcosahedronGeometry(0.8, 0);
+    for (let k = 0; k < 420; k++) { const z = 26 + rr() * 200, x = z * 0.62 + 6 + (rr() - 0.5) * 22; if (Math.abs(x - z * 0.62 - 6) < 1.6) continue; const b = rr() < 0.55;
+      L.push({ g: b ? bush : rock, m: Mx(x, 0.2, z, 0.6 + rr(), 0.4 + rr() * 0.6, 0.6 + rr(), rr() * 6), c: b ? [0x6f9a45, 0x88ad55, 0x5d8a3a][k % 3] : [0xc9a87e, 0xb8956a][k % 2] }); }
+    mergeParts(scene, L); }
+  [[-9, 18], [-16, 24], [-26, 15], [-34, 28]].forEach(([x, z], k) => heroPalms.push(palm(scene, x, z, 8 + k % 3, 20 + k)));
 
   // ---------------- people ----------------
   const walkers = [];
@@ -531,11 +535,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const fol = (t0, a, b, e = ease.cruise) => dir.follow(t0, (t, u) => { const k = e(u); return { pos: a.pos.map((v, i) => lerp(v, b.pos[i], k)), look: a.look.map((v, i) => lerp(v, b.look[i], k)) }; });
   const cz = ROWZ;   // cut house centre z
   // A · S0 hook: skim low over the palm grove toward the thermometer on the empty plot
-  fol(0, { pos: [100, 3.2, 150], look: [70, 4.5, 102] }, { pos: [14, 5.5, 30], look: [5, 7.5, 13] }, ease.linear);
+  fol(0, { pos: [128, 2.4, 196], look: [96, 3.4, 144] }, { pos: [14, 5.5, 30], look: [5, 7.5, 13] }, k => 1 - Math.pow(1 - k, 1.7));
   // B · S1 houses pop up spread across the sand (high, swinging)
   dir.add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 62, radius2: 50, height: 34, height2: 26, a0: 0.5, a1: 0.05, lookY: 2 }, push: 0, drift: 0 });
   // C · S2 sun beats down on a lone wall
-  fol(T0(2), { pos: [heroes[9].spread.x + 26, 11, heroes[9].spread.z + 24], look: [heroes[9].spread.x - 3, 4, heroes[9].spread.z - 2] }, { pos: [heroes[9].spread.x + 15, 5.5, heroes[9].spread.z + 15], look: [heroes[9].spread.x - 2, 4.5, heroes[9].spread.z - 1] });
+  dir.add({ t0: T0(2), orbit: { center: [heroes[9].spread.x - 2, 0, heroes[9].spread.z - 1], radius: 25, radius2: 16, height: 12, height2: 6.5, a0: 1.25, a1: 0.05, lookY: 3.2 }, push: 0, drift: 0 });
   // D · S3 packing wall to wall, town rises
   dir.add({ t0: T0(3), orbit: { center: [0, 0, -6], radius: 58, radius2: 44, height: 46, height2: 34, a0: -0.25, a1: 0.45, lookY: 2 }, push: 0, drift: 0 });
   // E · S4 drop into the blazing alley
@@ -548,7 +552,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // G · S6 glide down the shaded tunnel
   fol(T0(6), { pos: [22, 1.75, 0], look: [10, 2.6, 0] }, { pos: [-12, 1.75, 0], look: [-24, 2.8, 0] }, ease.linear);
   // H · S7 doll-house: gloomy room
-  fol(T0(7), { pos: [4.5, 6.2, cz + 12], look: [0, 4.6, cz - 1] }, { pos: [1.5, 5.2, cz + 8.5], look: [-0.6, 4.6, cz - 1] });
+  fol(T0(7), { pos: [7.5, 7.0, cz + 13], look: [0, 4.4, cz - 1] }, { pos: [0.8, 5.0, cz + 7.6], look: [-0.8, 4.6, cz - 1] });
   // I · S8 close on the thick wall, then pull into the whitening room
   dir.follow(T0(8), (t, u) => {
     const k1 = ease.cruise(clamp((t - T0(8)) / 2.6)), k2 = ease.inOut(clamp((t - T0(8) - 2.4) / (NX(8) - T0(8) - 2.4)));
@@ -558,14 +562,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: a.pos.map((v, i) => lerp(v, b.pos[i], kk)), look: a.look.map((v, i) => lerp(v, b.look[i], kk)) };
   });
   // J · S9 rise from the storeroom to the family room and the roof hole
-  fol(T0(9), { pos: [2.2, 1.4, cz + 7.5], look: [-0.5, 1.2, cz - 1] }, { pos: [1.4, 6.0, cz + 7.0], look: [0, 5.6, cz - 1] });
+  fol(T0(9), { pos: [3.8, 1.3, cz + 6.8], look: [-0.8, 1.2, cz - 1] }, { pos: [-1.8, 6.4, cz + 6.2], look: [0.2, 5.6, cz - 1] });
   // K · S10 rise out onto the rooftops and fly along the women's route
   dir.follow(T0(10), (t, u) => {
     const k = ease.cruise(u);
     return { pos: [lerp(6, -17, k), lerp(11.5, 11, k), lerp(cz + 9, 11, k)], look: [lerp(-2, -10.5, k), HH + 0.6, lerp(cz - 3, -2, k)] };
   });
   // L · S11 Gus in the spotlight
-  fol(T0(11), { pos: [-1.6, 5.4, cz + 5.8], look: [0, 4.3, cz + 0.2] }, { pos: [0.7, 5.0, cz + 4.2], look: [0.4, 4.3, cz + 0.2] });
+  fol(T0(11), { pos: [-3.0, 5.6, cz + 6.4], look: [-0.4, 4.3, cz + 0.2] }, { pos: [2.0, 4.9, cz + 4.0], look: [0.4, 4.25, cz + 0.2] });
   // M · S12 the cup, then rise over the spring and canals
   dir.follow(T0(12), (t, u) => {
     const k1 = ease.cruise(clamp((t - T0(12)) / 3.6)), k2 = ease.inOut(clamp((t - T0(12) - 3.4) / (NX(12) - T0(12) - 3.4)));

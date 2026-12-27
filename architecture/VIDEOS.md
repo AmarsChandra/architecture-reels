@@ -1,6 +1,6 @@
 # All videos
 
-408 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+409 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -407,6 +407,7 @@
 | [Winchester Mystery House](videos/winchester-mystery-house.mp4) | San Jose, California, USA | 1886 | 72 s | [source](buildings/winchester-mystery-house/) |
 | [Windcatchers of Yazd](videos/yazd-windcatchers.mp4) | Yazd, Iran | 2017 | 80 s | [source](buildings/yazd-windcatchers/) |
 | [Xanadu House (Kissimmee)](videos/xanadu-house.mp4) | Kissimmee, Florida, USA | 1983 | 71 s | [source](buildings/xanadu-house/) |
+| [Yakutsk (city on stilts over permafrost)](videos/yakutsk-permafrost.mp4) | Yakutsk | 1960 | 80 s | [source](buildings/yakutsk-permafrost/) |
 | [Yaodong cave homes](videos/yaodong-cave-homes.mp4) | Loess Plateau, China |  | 81 s | [source](buildings/yaodong-cave-homes/) |
 | [Yokohama International Passenger Terminal (Osanbashi Pier)](videos/yokohama-osanbashi-terminal.mp4) | Yokohama |  | 80 s | [source](buildings/yokohama-osanbashi-terminal/) |
 | [Zeitz MOCAA (Zeitz Museum of Contemporary Art Africa)](videos/zeitz-mocaa.mp4) | Cape Town | 2017 | 79 s | [source](buildings/zeitz-mocaa/) |
