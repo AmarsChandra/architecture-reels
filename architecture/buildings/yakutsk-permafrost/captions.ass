@@ -1,0 +1,117 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Yakutia
+Dialogue: 0,0:00:01.06,0:00:01.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You have to
+Dialogue: 0,0:00:01.42,0:00:01.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Build a whole
+Dialogue: 0,0:00:01.92,0:00:02.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}City on ground
+Dialogue: 0,0:00:02.72,0:00:03.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That must never
+Dialogue: 0,0:00:03.42,0:00:03.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thaw
+Dialogue: 0,0:00:03.92,0:00:04.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Under Yakutsk
+Dialogue: 0,0:00:04.80,0:00:05.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The soil is
+Dialogue: 0,0:00:05.34,0:00:06.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Frozen solid
+Dialogue: 0,0:00:06.48,0:00:07.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In places 400
+Dialogue: 0,0:00:07.46,0:00:08.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters deep
+Dialogue: 0,0:00:08.24,0:00:08.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And on winter
+Dialogue: 0,0:00:08.66,0:00:09.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nights
+Dialogue: 0,0:00:09.26,0:00:09.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The air sits
+Dialogue: 0,0:00:09.90,0:00:10.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around minus 40
+Dialogue: 0,0:00:10.86,0:00:11.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Degrees
+Dialogue: 0,0:00:11.60,0:00:12.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:12.02,0:00:12.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:12.72,0:00:13.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A warm concrete
+Dialogue: 0,0:00:13.66,0:00:14.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Block
+Dialogue: 0,0:00:14.02,0:00:14.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sitting right on
+Dialogue: 0,0:00:14.84,0:00:15.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The ground
+Dialogue: 0,0:00:15.62,0:00:16.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:16.50,0:00:17.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}All that heat
+Dialogue: 0,0:00:17.12,0:00:18.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slowly leaks down
+Dialogue: 0,0:00:18.14,0:00:18.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And melts the
+Dialogue: 0,0:00:18.74,0:00:19.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ice underneath
+Dialogue: 0,0:00:19.68,0:00:20.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The ground turns
+Dialogue: 0,0:00:20.28,0:00:21.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To mush
+Dialogue: 0,0:00:21.14,0:00:21.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The block tilts
+Dialogue: 0,0:00:21.88,0:00:22.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the walls
+Dialogue: 0,0:00:22.36,0:00:22.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crack
+Dialogue: 0,0:00:22.84,0:00:23.87,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:24.02,0:00:24.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Frozen ground is
+Dialogue: 0,0:00:24.78,0:00:25.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A great foundation
+Dialogue: 0,0:00:25.70,0:00:26.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}As long as
+Dialogue: 0,0:00:26.48,0:00:27.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It stays frozen
+Dialogue: 0,0:00:27.14,0:00:27.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you lift
+Dialogue: 0,0:00:27.90,0:00:28.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The building on
+Dialogue: 0,0:00:28.60,0:00:29.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Concrete piles
+Dialogue: 0,0:00:29.90,0:00:30.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About a metre
+Dialogue: 0,0:00:30.44,0:00:31.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Off the ground
+Dialogue: 0,0:00:31.30,0:00:32.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That open gap
+Dialogue: 0,0:00:32.02,0:00:33.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lets icy winter
+Dialogue: 0,0:00:33.12,0:00:34.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wind blow underneath
+Dialogue: 0,0:00:34.10,0:00:34.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And chill the
+Dialogue: 0,0:00:34.76,0:00:35.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ground
+Dialogue: 0,0:00:35.30,0:00:35.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:35.96,0:00:36.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The top layer
+Dialogue: 0,0:00:36.50,0:00:37.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still thaws every
+Dialogue: 0,0:00:37.30,0:00:37.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Summer and goes
+Dialogue: 0,0:00:37.94,0:00:38.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Soft
+Dialogue: 0,0:00:38.58,0:00:39.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:39.46,0:00:40.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drill the piles
+Dialogue: 0,0:00:40.16,0:00:40.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Through that soft
+Dialogue: 0,0:00:40.90,0:00:41.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Layer
+Dialogue: 0,0:00:41.58,0:00:42.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}6 meters or
+Dialogue: 0,0:00:42.14,0:00:42.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}More
+Dialogue: 0,0:00:42.52,0:00:43.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into ice that
+Dialogue: 0,0:00:43.22,0:00:44.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Never moves
+Dialogue: 0,0:00:44.04,0:00:44.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But a city
+Dialogue: 0,0:00:44.46,0:00:45.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Needs hot water
+Dialogue: 0,0:00:45.68,0:00:46.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And buried pipes
+Dialogue: 0,0:00:46.52,0:00:47.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Would melt the
+Dialogue: 0,0:00:47.14,0:00:47.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ground again
+Dialogue: 0,0:00:47.80,0:00:48.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the pipes
+Dialogue: 0,0:00:48.26,0:00:48.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Run above the
+Dialogue: 0,0:00:48.98,0:00:49.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Streets in insulated
+Dialogue: 0,0:00:49.92,0:00:51.01,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Boxes
+Dialogue: 0,0:00:51.02,0:00:51.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hopping over roads
+Dialogue: 0,0:00:51.82,0:00:52.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like bridges
+Dialogue: 0,0:00:52.84,0:00:53.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:53.30,0:00:53.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:53.88,0:00:54.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Copy that everywhere
+Dialogue: 0,0:00:54.80,0:00:55.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the whole
+Dialogue: 0,0:00:55.48,0:00:56.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}City stands on
+Dialogue: 0,0:00:56.34,0:00:56.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stilts
+Dialogue: 0,0:00:56.62,0:00:57.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:00:57.50,0:00:58.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hides from the
+Dialogue: 0,0:00:58.28,0:00:58.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wind in the
+Dialogue: 0,0:00:58.86,0:00:59.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cosy gap under
+Dialogue: 0,0:00:59.62,0:01:00.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A building
+Dialogue: 0,0:01:00.34,0:01:01.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The coldest spot
+Dialogue: 0,0:01:01.26,0:01:01.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In town
+Dialogue: 0,0:01:01.88,0:01:02.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:02.30,0:01:03.13,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:03.16,0:01:03.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The climate here
+Dialogue: 0,0:01:03.80,0:01:04.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Warmed about 3
+Dialogue: 0,0:01:04.62,0:01:05.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Degrees in decades
+Dialogue: 0,0:01:05.80,0:01:06.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So piles grip
+Dialogue: 0,0:01:06.72,0:01:07.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Less
+Dialogue: 0,0:01:07.32,0:01:08.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So a permafrost
+Dialogue: 0,0:01:08.04,0:01:08.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Research institute
+Dialogue: 0,0:01:08.98,0:01:10.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here drills sensor
+Dialogue: 0,0:01:10.02,0:01:11.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Holes and watches
+Dialogue: 0,0:01:11.22,0:01:12.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The ground temperature
+Dialogue: 0,0:01:12.14,0:01:12.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:12.70,0:01:13.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:13.28,0:01:13.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:13.96,0:01:14.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design a city
+Dialogue: 0,0:01:14.62,0:01:15.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On permafrost in
+Dialogue: 0,0:01:15.66,0:01:16.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Yakutsk
+Dialogue: 0,0:01:16.30,0:01:16.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:16.92,0:01:17.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.98,0:01:19.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

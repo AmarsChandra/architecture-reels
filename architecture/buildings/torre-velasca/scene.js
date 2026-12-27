@@ -508,13 +508,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: fast low run down the avenue between tram, trees and parked cars, turning toward the empty plot
   shot(0, (t, u) => { const k = ease.linear(u), x = lerp(-95, -8, k); return { pos: [x, lerp(4, 11, k), ROAD + lerp(1, -4, k)], look: [lerp(-30, 0, ease.inOut(u)), lerp(5, 2, k), lerp(ROAD - 10, 0, ease.inOut(u))] }; });
   // S1 the plain box rises: orbit
-  shot(T0(1), orbitF(0, 0, 0, 105, 92, 26, 60, 0.75, 0.35, 45));
+  shot(T0(1), orbitF(0, 0, 0, 105, 92, 40, 64, 0.75, 0.35, 45));
   // S2 x-ray: around the home floor
   shot(T0(2), orbitF(0, homeL, 0, 46, 34, 14, 6, 1.05, 0.35, -4));
   // S3 high wide: thin then fat
   shot(T0(3), orbitF(0, 0, 0, 120, 108, 75, 88, -0.35, 0.15, 22));
   // S4+S5 the twist: rising past the bulge
-  shot(T0(4), lin([70, 22, 95], [38, 112, 52], [0, 58, 0], [0, 82, 0]));
+  shot(T0(4), lin([70, 36, 95], [38, 112, 52], [0, 58, 0], [0, 82, 0]));
   // S6 under the overhang, looking up
   shot(T0(6), orbitF(0, 52, 0, 34, 28, -2, 4, 0.35, 1.0, 16));
   // S7+S8 struts: orbit close around the strut ring, then onto the front face
@@ -522,7 +522,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S9 steel frame
   shot(T0(9), orbitF(0, 0, 0, 92, 78, 55, 38, -0.7, -0.15, 52));
   // S10 riding up with the pour
-  shot(T0(10), (t, u) => { const h = clamp(towerClip.constant, 4, 104); return { pos: [lerp(58, 44, u), h * 0.85 + 8, lerp(62, 52, u)], look: [0, h * 0.85, 0] }; });
+  shot(T0(10), (t, u) => { const h = clamp(towerClip.constant, 4, 104); return { pos: [lerp(41, 36, u), h * 0.85 + 8, lerp(42, 38, u)], look: [0, h * 0.85, 0] }; });
   // S11 the castle gate tower's overhanging tiers
   shot(T0(11), orbitF(GATE.x, 0, GATE.z, 44, 27, 28, 46, 0.55, 2.4, 40));
   // S12 long lens from behind the castle: its tower beside your skyscraper

@@ -1,6 +1,6 @@
 # All videos
 
-404 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+406 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -364,6 +364,7 @@
 | [Tirpitz Museum](videos/tirpitz-museum.mp4) | Blåvand |  | 81 s | [source](buildings/tirpitz-museum/) |
 | [Tokyo Bay Aqua-Line (Trans-Tokyo Bay Highway)](videos/tokyo-bay-aqua-line.mp4) | Tokyo Bay, Japan (Kawasaki to Kisarazu) | 1997 | 80 s | [source](buildings/tokyo-bay-aqua-line/) |
 | [Tokyo Skytree](videos/tokyo-skytree.mp4) | Tokyo, Japan | 2012 | 70 s | [source](buildings/tokyo-skytree/) |
+| [Tokyo Tower](videos/tokyo-tower.mp4) | Tokyo | 1958 | 81 s | [source](buildings/tokyo-tower/) |
 | [Torre Agbar (now Torre Glòries)](videos/torre-agbar.mp4) | Barcelona | 2005 | 79 s | [source](buildings/torre-agbar/) |
 | [Torre Reforma](videos/torre-reforma.mp4) | Mexico City | 2016 | 79 s | [source](buildings/torre-reforma/) |
 | [Tower Bridge](videos/tower-bridge.mp4) | London, United Kingdom | 1894 | 69 s | [source](buildings/tower-bridge/) |
@@ -383,6 +384,7 @@
 | [Unité d'Habitation (Cité Radieuse)](videos/unite-d-habitation.mp4) | Marseille, France | 1952 | 72 s | [source](buildings/unite-d-habitation/) |
 | [Upside Down House (Die Welt steht Kopf)](videos/upside-down-house.mp4) | Trassenheide, Usedom, Germany | 2008 | 72 s | [source](buildings/upside-down-house/) |
 | [Uros Floating Islands](videos/uros-floating-islands.mp4) | Lake Titicaca, near Puno, Peru |  | 80 s | [source](buildings/uros-floating-islands/) |
+| [Valparaíso funiculars (ascensores)](videos/valparaiso-funiculars.mp4) | Valparaíso, Chile | 1883 | 80 s | [source](buildings/valparaiso-funiculars/) |
 | [Vancouver House](videos/vancouver-house.mp4) | Vancouver | 2020 | 79 s | [source](buildings/vancouver-house/) |
 | [Vehicle Assembly Building](videos/vehicle-assembly-building.mp4) | Kennedy Space Center, Merritt Island, Florida | 1966 | 79 s | [source](buildings/vehicle-assembly-building/) |
 | [Venice (the city on wooden piles)](videos/venice.mp4) | Venice | c. 5th-17th century | 78 s | [source](buildings/venice/) |

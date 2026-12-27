@@ -2,45 +2,85 @@
  "slug": "guanajuato-tunnels",
  "title": "How the Guanajuato tunnels were designed",
  "sentences": [
-  {"text": "Your city sits at the bottom of a narrow, flooding ravine, with no room left for roads.",
-   "visual": "hook: fast vertical drop from the ridge down the steep ravine walls to the river at the bottom, water surging"},
-  {"text": "This is Guanajuato, Mexico, and in the seventeen-hundreds its mines led the world in silver.",
-   "say": "This is Gwah-nah-hwah-toe, Mexico, and in the seventeen-hundreds its mines led the world in silver.",
-   "visual": "mine headframe on the ridge, ore carts and silver ingots stacking up, label 1700s"},
-  {"text": "So you start simple: a river down the middle, streets on both banks, houses wherever they fit.",
-   "visual": "the naive town: river in the gorge floor, two bank streets with cars, houses popping in"},
-  {"text": "Small problem: every rainy season the river rises, and in nineteen-oh-five it floods the centre.",
-   "visual": "rain, the water level rises over the banks, cars float, label 1905"},
-  {"text": "Easy fix: wall the river in with stone, and build right over it.",
-   "visual": "stone walls rise along the river, arches and houses close over the channel"},
-  {"text": "Trouble is, a stone box still fills up, and the water has nowhere else to go.",
-   "visual": "x-ray cut of the vaulted channel filling with water to the arches"},
-  {"text": "Here's the twist: this town is full of miners, and miners know how to dig.",
-   "visual": "miners with lamps and picks march out of the mine portal"},
-  {"text": "So crews blast a drainage tunnel through the hill, finished in nineteen-oh-eight, to carry floods away.",
-   "visual": "a glowing tunnel bores through the hill, the river diverts into it, label 1908"},
-  {"text": "Upstream, dams hold the river back, and the old channel under the houses goes quiet.",
-   "visual": "dam wall rises upstream, a reservoir fills, the channel under the city drains dry"},
-  {"text": "Now the fun part: that empty channel is a road, already dug and already hidden.",
-   "visual": "camera dives into the dry vaulted riverbed, a road surface rolls out with lane lines"},
-  {"text": "In nineteen sixty-four it opens as an underground street, where the river used to run.",
-   "visual": "ride-along with cars through the stone-arched underground street, label 1964"},
-  {"text": "But up top, the streets are steep, twisting, and barely one car wide.",
-   "visual": "a car squeezes up a steep cobbled lane between houses, mirrors scraping"},
-  {"text": "One alley is just sixty-eight centimetres across, close enough to kiss across the balconies.",
-   "visual": "vertical rise up the tiny alley, two balconies almost touching, label 68 cm"},
-  {"text": "So you keep digging new tunnels for traffic, until there are more than nine kilometres of streets underground.",
-   "visual": "x-ray of the hills: a glowing network of tunnels draws itself under the city, cars streaming, label 9+ km"},
-  {"text": "Gus tries flying a long loaf home through that alley sideways, and it absolutely does not fit.",
-   "visual": "Gus flies a long loaf crosswise into the narrow alley, it jams between the walls, Gus stops dead, crumbs"},
-  {"text": "Meanwhile the houses climb the ravine walls in stacks, painted every colour you can name.",
-   "visual": "camera rises up the slope as the houses switch from grey to bright colours, row by row"},
-  {"text": "For the grand finale, cars dive into the hillside and pop out across town, while the old centre stays for people.",
-   "visual": "cars enter a tunnel mouth and emerge on the far side; the plaza above fills with people"},
-  {"text": "And that, my friend, is how you design the Guanajuato tunnels in Guanajuato.",
+  {
+   "text": "Your city sits at the bottom of a narrow, flooding ravine, with no room for roads.",
+   "visual": "hook: fast vertical drop from the ridge down the steep ravine walls to the river at the bottom, water surging"
+  },
+  {
+   "text": "This is Guanajuato, Mexico, the world's top silver town in the seventeen-hundreds.",
+   "say": "This is Gwah-nah-hwah-toe, Mexico, the world's top silver town in the seventeen-hundreds.",
+   "visual": "mine headframe on the ridge, ore carts and silver ingots stacking up, label 1700s"
+  },
+  {
+   "text": "So you start simple: a river down the middle, streets on both banks.",
+   "visual": "the naive town: river in the gorge floor, two bank streets with cars, houses popping in"
+  },
+  {
+   "text": "Small problem: in nineteen-oh-five, the river floods the whole centre.",
+   "visual": "rain, the water level rises over the banks, cars float, label 1905"
+  },
+  {
+   "text": "Easy fix: wall the river in with stone, and build right over it.",
+   "visual": "stone walls rise along the river, arches and houses close over the channel"
+  },
+  {
+   "text": "Trouble is, a stone box still fills up, and the water has nowhere to go.",
+   "visual": "x-ray cut of the vaulted channel filling with water to the arches"
+  },
+  {
+   "text": "Here's the twist: your town is full of miners, and miners can dig.",
+   "visual": "miners with lamps and picks march out of the mine portal"
+  },
+  {
+   "text": "So crews blast a drainage tunnel through the hill, finished in nineteen-oh-eight.",
+   "visual": "a glowing tunnel bores through the hill, the river diverts into it, label 1908"
+  },
+  {
+   "text": "Upstream, dams hold the river back, and the channel under the houses runs dry.",
+   "visual": "dam wall rises upstream, a reservoir fills, the channel under the city drains dry",
+   "say": "Up-stream, dams hold the river back, and the channel under the houses runs dry."
+  },
+  {
+   "text": "Now the fun part: that dry channel is a road, already dug and hidden.",
+   "visual": "camera dives into the dry vaulted riverbed, a road surface rolls out with lane lines"
+  },
+  {
+   "text": "In nineteen sixty-four it opens as a street, right where the river ran.",
+   "visual": "ride-along with cars through the stone-arched underground street, label 1964"
+  },
+  {
+   "text": "But up top, the streets are steep, twisting, and barely one car wide.",
+   "visual": "a car squeezes up a steep cobbled lane between houses, mirrors scraping"
+  },
+  {
+   "text": "One alley is just sixty-eight centimetres wide, close enough to kiss across the balconies.",
+   "visual": "vertical rise up the tiny alley, two balconies almost touching, label 68 cm"
+  },
+  {
+   "text": "So you dig new tunnels just for traffic: more than nine kilometres of streets underground.",
+   "visual": "x-ray of the hills: a glowing network of tunnels draws itself under the city, cars streaming, label 9+ km"
+  },
+  {
+   "text": "Gus tries flying a long loaf home through that alley sideways. It does not fit.",
+   "visual": "Gus flies a long loaf crosswise into the narrow alley, it jams between the walls, Gus stops dead, crumbs"
+  },
+  {
+   "text": "Meanwhile, houses stack up the ravine walls in every colour you can name.",
+   "visual": "camera rises up the slope as the houses switch from grey to bright colours, row by row"
+  },
+  {
+   "text": "For the grand finale, cars vanish into the hillside, and the old centre stays for people.",
+   "visual": "cars dive into a tunnel mouth in the hillside; the plaza above fills with people"
+  },
+  {
+   "text": "And that, my friend, is how you design the Guanajuato tunnels in Guanajuato.",
    "say": "And that, my friend, is how you design the Gwah-nah-hwah-toe tunnels in Gwah-nah-hwah-toe.",
-   "visual": "golden-hour reveal: crane up the ravine, colourful city above the glowing tunnels, title"},
-  {"text": "Follow, and Gus picks the next building.",
-   "visual": "Gus on a balcony rail, camera moving toward him, Next? bubble"}
+   "visual": "golden-hour reveal: crane up the ravine, colourful city above the glowing tunnels, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a balcony rail, camera moving toward him, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
  ]
 }

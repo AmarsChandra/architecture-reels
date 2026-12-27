@@ -1,0 +1,119 @@
+{
+ "duration": 80.434,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 3.766,
+   "text": "In Yakutia, you have to build a whole city on ground that must never thaw."
+  },
+  {
+   "i": 1,
+   "t0": 3.886,
+   "t1": 8.116,
+   "text": "Under Yakutsk, the soil is frozen solid, in places four hundred metres deep."
+  },
+  {
+   "i": 2,
+   "t0": 8.236,
+   "t1": 11.433,
+   "text": "And on winter nights, the air sits around minus forty degrees."
+  },
+  {
+   "i": 3,
+   "t0": 11.553,
+   "t1": 15.391,
+   "text": "So you start simple: a warm concrete block, sitting right on the ground."
+  },
+  {
+   "i": 4,
+   "t0": 15.511,
+   "t1": 19.549,
+   "text": "Small problem: all that heat slowly leaks down and melts the ice underneath."
+  },
+  {
+   "i": 5,
+   "t0": 19.669,
+   "t1": 22.715,
+   "text": "The ground turns to mush, the block tilts, and the walls crack."
+  },
+  {
+   "i": 6,
+   "t0": 22.835,
+   "t1": 27.35,
+   "text": "Here's the twist: frozen ground is a great foundation, as long as it stays frozen."
+  },
+  {
+   "i": 7,
+   "t0": 27.47,
+   "t1": 31.16,
+   "text": "So you lift the building on concrete piles, about a metre off the ground."
+  },
+  {
+   "i": 8,
+   "t0": 31.28,
+   "t1": 35.062,
+   "text": "That open gap lets icy winter wind blow underneath and chill the ground."
+  },
+  {
+   "i": 9,
+   "t0": 35.182,
+   "t1": 38.436,
+   "text": "Trouble is, the top layer still thaws every summer and goes soft."
+  },
+  {
+   "i": 10,
+   "t0": 38.556,
+   "t1": 44.002,
+   "text": "Easy fix: drill the piles through that soft layer, six metres or more, into ice that never moves."
+  },
+  {
+   "i": 11,
+   "t0": 44.122,
+   "t1": 47.689,
+   "text": "But a city needs hot water, and buried pipes would melt the ground again."
+  },
+  {
+   "i": 12,
+   "t0": 47.809,
+   "t1": 52.706,
+   "text": "So the pipes run above the streets in insulated boxes, hopping over roads like bridges."
+  },
+  {
+   "i": 13,
+   "t0": 52.826,
+   "t1": 56.789,
+   "text": "Now the fun part: copy that everywhere, and the whole city stands on stilts."
+  },
+  {
+   "i": 14,
+   "t0": 56.909,
+   "t1": 61.765,
+   "text": "Gus the pigeon hides from the wind in the cosy gap under a building, the coldest spot in town."
+  },
+  {
+   "i": 15,
+   "t0": 61.885,
+   "t1": 67.19,
+   "text": "For the grand finale, the climate here warmed about three degrees in decades, so piles grip less."
+  },
+  {
+   "i": 16,
+   "t0": 67.31,
+   "t1": 72.25,
+   "text": "So a permafrost research institute here drills sensor holes and watches the ground temperature."
+  },
+  {
+   "i": 17,
+   "t0": 72.37,
+   "t1": 76.166,
+   "text": "And that, my friend, is how you design a city on permafrost in Yakutsk."
+  },
+  {
+   "i": 18,
+   "t0": 76.286,
+   "t1": 79.614,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

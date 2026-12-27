@@ -1,0 +1,83 @@
+{
+ "slug": "yakutsk-permafrost",
+ "title": "How Yakutsk was built on permafrost",
+ "sentences": [
+  {
+   "text": "In Yakutia, you have to build a whole city on ground that must never thaw.",
+   "visual": "fast low swoop over snowy streets, cars and people, toward a frozen empty lot, label NEVER THAW"
+  },
+  {
+   "text": "Under Yakutsk, the soil is frozen solid, in places four hundred metres deep.",
+   "visual": "cutaway: ground slices open showing icy layer going down and down, depth label 400 m"
+  },
+  {
+   "text": "And on winter nights, the air sits around minus forty degrees.",
+   "visual": "frost spreads, thermometer drops to -40, steam from people breathing"
+  },
+  {
+   "text": "So you start simple: a warm concrete block, sitting right on the ground.",
+   "visual": "block rises flat on the ground, windows glow warm"
+  },
+  {
+   "text": "Small problem: all that heat slowly leaks down and melts the ice underneath.",
+   "visual": "x-ray: red warm patch spreads down into blue frozen ground under the block"
+  },
+  {
+   "text": "The ground turns to mush, the block tilts, and the walls crack.",
+   "visual": "block sinks and tilts, crack lines, warning sign"
+  },
+  {
+   "text": "Here's the twist: frozen ground is a great foundation, as long as it stays frozen.",
+   "visual": "ground refreezes blue and sparkles, block reset"
+  },
+  {
+   "text": "So you lift the building on concrete piles, about a metre off the ground.",
+   "visual": "block rises on a grid of piles, label 1 m GAP"
+  },
+  {
+   "text": "That open gap lets icy winter wind blow underneath and chill the ground.",
+   "visual": "wind streaks blow through the gap under the building, ground turns blue"
+  },
+  {
+   "text": "Trouble is, the top layer still thaws every summer and goes soft.",
+   "visual": "cutaway: top layer turns brown and soft, piles wobble"
+  },
+  {
+   "text": "Easy fix: drill the piles through that soft layer, six metres or more, into ice that never moves.",
+   "visual": "drill rig augers piles down through brown layer into blue ice, label 6 m+"
+  },
+  {
+   "text": "But a city needs hot water, and buried pipes would melt the ground again.",
+   "visual": "buried pipe glows red, melt patch around it"
+  },
+  {
+   "text": "So the pipes run above the streets in insulated boxes, hopping over roads like bridges.",
+   "visual": "pipe boxes rise on supports and arch over a road as cars pass under"
+  },
+  {
+   "text": "Now the fun part: copy that everywhere, and the whole city stands on stilts.",
+   "visual": "city blocks pop up on piles across the grid, pipe boxes linking them"
+  },
+  {
+   "text": "Gus the pigeon hides from the wind in the cosy gap under a building, the coldest spot in town.",
+   "visual": "Gus walks into the air gap, comes out frosted white, bubble Brrr!"
+  },
+  {
+   "text": "For the grand finale, the climate here warmed about three degrees in decades, so piles grip less.",
+   "visual": "thermometer rises, frozen layer shrinks, a pile slips slightly"
+  },
+  {
+   "text": "So a permafrost research institute here drills sensor holes and watches the ground temperature.",
+   "visual": "boreholes with sensor cables, readings blink, people in coats checking"
+  },
+  {
+   "text": "And that, my friend, is how you design a city on permafrost in Yakutsk.",
+   "visual": "golden hour hero shot of the stilt city, title label YAKUTSK"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a pipe box, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}
