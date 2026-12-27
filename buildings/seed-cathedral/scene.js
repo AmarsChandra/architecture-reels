@@ -244,7 +244,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const heroTip = new THREE.Group(); scene.add(heroTip);
   { const m = new THREE.Mesh(rodGeo, rodMat); m.scale.set(0.11, 1, 0.11); heroTip.add(m); const s = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), new THREE.MeshBasicMaterial({ color: 0xb07a3a })); s.name = 'seed'; heroTip.add(s); }
   heroTip.visible = false;
-  const GUS19 = V3(5.0, 0, 19.4);   // on the smoothed paper strip GUS19.y = paperHeight(GUS19.x, GUS19.z) + 0.12;
+  const GUS19 = V3(5.0, 0, 19.4);   // on the smoothed paper strip
+  GUS19.y = paperHeight(GUS19.x, GUS19.z) + 0.12;
   const bubPlastic = kit.bubble(scene, 'Plastic?!', [0, 0, 0], 1); bubPlastic.visible = false;
   const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1); bubNext.visible = false;
 
@@ -417,7 +418,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S18 golden-hour hero orbit + title
     .add({ t0: T0(18), orbit: { center: [0, 10, 0], radius: 60, radius2: 46, height: 6, height2: 14, a0: -0.6, a1: 0.35, lookY: 1 }, push: 0 })
     // S19 finale: push in on Gus on the paper folds, rods swaying behind
-    .follow(T0(19), (t, u) => { const C = GUS19.clone().add(V3(0, 0.72 * GS, 0)); return gusCam(C, lerp(F_D0, F_D1, ease.cruise(u)), lerp(F_A0, F_A1, ease.cruise(u)), -0.46, 0.5, true); }, { noPunch: true });
+    .follow(T0(19), (t, u) => { const C = GUS19.clone().add(V3(0, 0.72 * GS, 0)); return gusCam(C, lerp(F_D0, F_D1, ease.cruise(u)), lerp(F_A0, F_A1, ease.cruise(u)), -0.46, 0.3, true); }, { noPunch: true });
   dir.punch([T0(2), at(/sixty/i, 4), at(/seven/i, 5), at(/quarter/i, 8), at(/lamps/i, 10), at(/glows/i, 13), pk, T0(16) + 0.4, T0(18) + 0.5].map(t => ({ t, amount: 6 })));
 
   // overlays follow the camera: run after the Director has placed it

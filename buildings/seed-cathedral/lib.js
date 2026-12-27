@@ -134,16 +134,17 @@ export function skyDome(scene) {
 // Flaps hinge on a rectangle around the box; theta = 90deg -> standing up (wrapped), 0 -> opened & crumpled flat
 export const PX = 16.5, PZ = 14;              // hinge rectangle half extents
 export const PLOT = [-34, -30, 34, 32];        // x0, z0, x1, z1
-export const FLAT = [5.0, 19.4, 9.5, 30.5, 4.0]; // smooth strip from Gus's finale spot toward the camera
+export const FLAT = [5.0, 19.4, 9.5, 30.5, 8.0]; // smooth strip from Gus's finale spot toward the camera
 function hash2(i, j) { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); }
 export function paperHeight(x, z) {          // opened (theta = 0) surface height
   const dx = Math.abs(x) - PX, dz = Math.abs(z) - PZ, d = Math.max(dx, dz);
   if (d <= 0) return 0.06;
   const [fx0, fz0, fx1, fz1, fr] = FLAT, bx = fx1 - fx0, bz = fz1 - fz0;
   const kk = Math.max(0, Math.min(1, ((x - fx0) * bx + (z - fz0) * bz) / (bx * bx + bz * bz)));
-  const fd = Math.hypot(x - fx0 - bx * kk, z - fz0 - bz * kk) / fr, flat = fd >= 1 ? 1 : fd * fd * (3 - 2 * fd);
+  const fd = Math.hypot(x - fx0 - bx * kk, z - fz0 - bz * kk) / fr, fe = Math.max(0, Math.min(1, (fd - 0.5) / 0.5)), flat = fe * fe * (3 - 2 * fe);
   const cr = (hash2(Math.round(x / 2.6), Math.round(z / 2.6)) - 0.3) * Math.min(1, d / 4) * 2.0 * flat;
-  return Math.max(0.06, 0.06 + d * 0.09 + cr);
+  const dg = Math.max(Math.abs(FLAT[0]) - PX, Math.abs(FLAT[1]) - PZ);
+  return Math.max(0.06, 0.06 + (d + (dg - d) * (1 - flat)) * 0.09 + cr);
 }
 export function paperSheet(kit, parent, cell = 2.6) {
   const [x0, z0, x1, z1] = PLOT, nx = Math.ceil((x1 - x0) / cell), nz = Math.ceil((z1 - z0) / cell);
