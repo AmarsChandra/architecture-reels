@@ -689,8 +689,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19 Gus on the rim, camera closing in
   const gc = GUS.clone().add(new THREE.Vector3(0, 0.45, 0));
   dir.follow(T0(19), (t, u) => {
-    const d = lerp(6.6, 5.8, ease.linear(u));
-    const pos = gc.clone().addScaledVector(camDirG, d).add(new THREE.Vector3(0, 1.5 + 0.15 * d, 0));
+    const d = lerp(7.0, 5.6, ease.linear(u));
+    const cd = camDirG.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), lerp(0.22, -0.22, u));
+    const pos = gc.clone().addScaledVector(cd, d).add(new THREE.Vector3(0, 1.5 + 0.15 * d, 0));
     return { pos: [pos.x, pos.y, pos.z], look: aimAt([pos.x, pos.y, pos.z], gc, -0.2, -0.44) };
   });
 

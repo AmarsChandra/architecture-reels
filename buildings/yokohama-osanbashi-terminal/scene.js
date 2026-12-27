@@ -297,6 +297,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // mooring lines
   for (const sg of [1, -1]) for (const x of [-30, 10, 140, 185]) kit.rod(scene, [x, 0.8, sg * 48.5], [x + 10, 10, sg * 51.5], 0.12, 0xe8e0c8);
 
+  // gulls gliding past the ship (background life)
+  const gulls = [];
+  for (let n = 0; n < 8; n++) {
+    const g = new THREE.Group(); scene.add(g);
+    kit.box(g, [1.1, 0.35, 0.35], 0xffffff, [0, 0, 0], { center: true });
+    const wl = [1, -1].map(s => { const pv = new THREE.Group(); pv.position.z = s * 0.15; g.add(pv); kit.box(pv, [0.5, 0.06, 1.3], 0xeeeeee, [0, 0, s * 0.65], { center: true }); pv.userData.s = s; return pv; });
+    gulls.push({ g, wl, x0: n * 37, y: 9 + (n % 4) * 2.2, z: 42 + (n % 3) * 3, v: (n % 2 ? 1 : -1) * (6 + n % 3) });
+  }
+  on(t => gulls.forEach((o, n) => { const x = -60 + (((o.x0 + o.v * t) % 260) + 260) % 260; o.g.position.set(x, o.y + Math.sin(t * 1.3 + n) * 1.2, o.z); o.g.rotation.y = o.v > 0 ? 0 : Math.PI; o.wl.forEach(w => (w.rotation.x = Math.sin(t * 9 + n) * 0.6 * w.userData.s)); }));
+
   // Gus
   const gus = kit.pigeon(scene, 1.2); gus.visible = false;
   const GUSF = V3(62, roofH(62, BZ - 0.4) + 1.17, BZ - 0.4);   // final perch on the railing
@@ -491,8 +501,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const p2 = [-262, 46, 125], l2 = [-40, 0, -20];
     return { pos: [lerp(p1[0], p2[0], b), lerp(p1[1], p2[1], b), lerp(p1[2], p2[2], b)], look: [lerp(l1[0], l2[0], b), lerp(l1[1], l2[1], b), lerp(l1[2], l2[2], b)] };
   });
-  dir.add({ t0: T0(1), from: { pos: [-300, 60, 170], look: [-20, 8, 0] }, to: { pos: [-200, 40, 120], look: [10, 8, 0] }, drift: 0.2 })
-    .add({ t0: T0(2), from: { pos: [-252, 2.2, 82], look: [-150, 12, 0] }, to: { pos: [-250, 2.8, 72], look: [-140, 13, 0] }, push: 0.05, drift: 0.12 })
+  dir.add({ t0: T0(1), from: { pos: [-150, 12, 72], look: [-90, 9, 0] }, to: { pos: [40, 20, 66], look: [90, 9, 0] }, ease: ease.linear, push: 0, drift: 0.1 })
+    .add({ t0: T0(2), from: { pos: [-251, 2.3, 100], look: [-150, 12, 10] }, to: { pos: [-249, 2.8, 66], look: [-140, 13, -10] }, ease: ease.linear, push: 0.05, drift: 0.12 })
     .add({ t0: T0(3), from: { pos: [330, 70, 30], look: [60, 8, 0] }, to: { pos: [280, 48, 18], look: [40, 8, 0] }, drift: 0.2 })
     .add({ t0: T0(4), orbit: { center: [-60, 0, 0], radius: 300, radius2: 235, height: 55, height2: 36, a0: 1.42, a1: 1.68, lookY: 6 }, push: 0 });
   dir.follow(T0(5), (t, u) => {
@@ -510,18 +520,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const cv = ramps[0].cv, k = lerp(0.14, 0.62, u), p = cv.getPoint(k), q = cv.getPoint(Math.min(1, k + 0.06));
     return { pos: [p.x, p.y + 2.8, p.z - 3], look: [q.x, q.y + 1.4, q.z] };
   });
-  dir.add({ t0: T0(12), from: { pos: [top.x + 75, 1.5, 130], look: [top.x - 20, 10, 0] }, to: { pos: [top.x + 55, 2.5, 100], look: [top.x - 25, 10, 0] }, drift: 0.15 })
-    .add({ t0: T0(13), from: { pos: [GX + 17, 15, 40], look: [GX, 5.5, 44] }, to: { pos: [GX + 12, 12.5, 41.5], look: [GX, 5.8, 45] }, push: 0.04, drift: 0.12 });
+  dir.add({ t0: T0(12), from: { pos: [-190, 4, 72], look: [top.x, 8, 34] }, to: { pos: [-68, 5, 64], look: [top.x, 8, 34] }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: T0(13), from: { pos: [GX + 22, 17, 33], look: [GX, 5.5, 43] }, to: { pos: [GX + 11, 11, 44], look: [GX, 6, 45] }, push: 0.04, drift: 0.3 });
   dir.follow(T0(14), (t, u) => {
     const x = lerp(-150, 30, ease.cruise(u));
     return { pos: [x, H(x, -6) + 3.2, -6], look: [x + 25, H(x + 25, 0) + 1.5, 4] };
   });
   dir.add({ t0: T0(15), from: { pos: [60, H(60, 0) + 6, -8], look: [120, 12, 30] }, to: { pos: [90, H(90, 0) + 5, -5], look: [140, 12, 30] }, drift: 0.2 })
-    .add({ t0: T0(16), from: { pos: [420, 90, 140], look: [20, 10, 0] }, to: { pos: [340, 60, 100], look: [10, 10, 0] }, drift: 0.12 });
+    .add({ t0: T0(16), from: { pos: [235, 42, 8], look: [-120, 6, 0] }, to: { pos: [120, 30, 4], look: [-200, 6, 0] }, ease: ease.linear, push: 0, drift: 0.08 });
   dir.follow(T0(17), (t, u) => {
     const g = GUSF.clone().add(V3(0, 0.75, 0));
-    const d = lerp(12.5, 8.8, ease.cruise(u));
-    const v = V3(-0.25, 0.36, -1).normalize();
+    const d = lerp(13.5, 8.2, ease.cruise(u)), ang = lerp(-0.62, 0.12, u);
+    const v = V3(Math.sin(ang), 0.36, -Math.cos(ang)).normalize();
     const pos = g.clone().addScaledVector(v, d);
     const look = g.clone().addScaledVector(v, -d).add(V3(0, 0.44 * d, 0));
     return { pos: pos.toArray(), look: look.toArray() };

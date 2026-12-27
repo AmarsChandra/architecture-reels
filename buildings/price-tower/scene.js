@@ -176,7 +176,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const penthouse = kit.box(tower, [7, 3, 7], 0xd9d4cb, [0, ROOF, 0]);
   // elevator cars inside the shafts
   const carMat = new THREE.MeshStandardMaterial({ color: 0xffc94a, emissive: 0xffa400, emissiveIntensity: 1.2 });
-  const elev = shafts.map((s, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.6, 2.2), carMat); m.position.copy(s.position); tower.add(m); return { m, ph: i * 1.7, sp: 0.55 + i * 0.12 }; });
+  const elev = [...shafts, ...shafts].map((s, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.6, 2.2), carMat); m.position.copy(s.position); tower.add(m); return { m, ph: i * 1.7, sp: (0.9 + (i % 4) * 0.15) * (i < 4 ? 1 : -1.2) }; });
   // floor slabs: one mesh per quadrant per floor (apartment quadrant only every second floor: double height)
   const slabs = [];
   const slabGeo = new THREE.BoxGeometry(QX1 - QX0, 0.5, QZ1 - QZ0); slabGeo.translate(0, -0.25, 0);
@@ -265,9 +265,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   wedgeG.position.set(0, 0, 0);
 
   // wind streaks (S8)
-  const windMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75 });
+  const windMat = new THREE.MeshBasicMaterial({ color: 0x7f9bb3, transparent: true, opacity: 0.8 });
   const streaks = [];
-  for (let n = 0; n < 60; n++) { const m = new THREE.Mesh(new THREE.BoxGeometry(16, 0.35, 0.35), windMat); m.userData = { y: 4 + (n * 13.7) % 62, z: -30 + (n * 23.3) % 70, x0: (n * 47) % 260, v: 55 + (n % 5) * 8 }; scene.add(m); streaks.push(m); }
+  for (let n = 0; n < 140; n++) { const m = new THREE.Mesh(new THREE.BoxGeometry(16, 0.4, 0.4), windMat); m.userData = { y: 2 + (n * 13.7) % 64, z: -30 + (n * 23.3) % 75, x0: (n * 47) % 260, v: 55 + (n % 5) * 8 }; scene.add(m); streaks.push(m); }
 
   // taproot (S9): tapering root under the core + side roots, soil cutaway
   const rootMat = new THREE.MeshStandardMaterial({ color: 0xc9c2b3, emissive: 0xff8a2b, emissiveIntensity: 0.35 });
@@ -435,7 +435,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const wob = t >= T0(8) + 0.3 && t < T0(9) + 1.4 ? Math.sin((t - T0(8)) * 3.4) * 0.035 * (1 - prog(t, T0(9) + 0.4, 1.0)) : 0;
     tower.rotation.z = wob; tower.rotation.x = wob * 0.4;
     streaks.forEach(m => { const u = m.userData; m.visible = t >= T0(8) && t < T0(9); if (m.visible) m.position.set(-130 + ((u.x0 + (t - T0(8)) * u.v) % 260), u.y, u.z); });
-    windMat.opacity = 0.75;
+    windMat.opacity = 0.8;
     // S9 taproot
     const xg = t >= T0(9) && t < T0(10) ? prog(t, T0(9), 0.4) * (1 - prog(t, T1(9) - 0.2, 0.3)) : 0;
     groundMat.opacity = 1 - 0.75 * xg; townMat.opacity = groundMat.opacity; groundMat.depthWrite = townMat.depthWrite = xg < 0.5;
@@ -534,10 +534,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(2), from: { pos: [15, 22, 30], look: [4, 24, 10.6] }, to: { pos: [-2, 30, 26], look: [-10, 30, 10.6] }, push: 0.04, drift: 0.12 })
     .add({ t0: T0(3), from: { pos: [6, 10, 78], look: [0, 18, 0] }, to: { pos: [4, 20, 58], look: [0, 22, 0] }, drift: 0.3 })
     .add({ t0: T0(4), from: { pos: [30, 3, 36], look: [0, 12, 0] }, to: { pos: [24, 16, 31], look: [0, 30, 0] }, drift: 0.35 })
-    .add({ t0: T0(5), from: { pos: [12, 12, 14], look: [0, 30, 0] }, to: { pos: [13, 46, 14], look: [0, 50, 0] }, push: 0.03, drift: 0.25 })
+    .add({ t0: T0(5), orbit: { center: [0, 0, 0], radius: 26, radius2: 18, height: 74, height2: 40, a0: 0.2, a1: 1.5, lookY: 18 }, push: 0 })
     .add({ t0: T0(6), orbit: { center: [0, 0, 0], radius: 48, radius2: 38, height: 14, height2: 52, a0: 0.9, a1: -0.2, lookY: 32 }, push: 0 })
-    .add({ t0: T0(7), from: { pos: [12, slabY(tK) + 2.2, 22], look: [6, slabY(tK) - 0.4, 10.6] }, to: { pos: [9.5, slabY(tK) + 0.4, 15.5], look: [5, slabY(tK) - 0.4, 10.6] }, push: 0.04, drift: 0.12 })
-    .add({ t0: T0(8), from: { pos: [-66, 9, 38], look: [0, 30, 0] }, to: { pos: [-46, 5, 36], look: [0, 34, 0] }, drift: 0.2 })
+    .add({ t0: T0(7), from: { pos: [24, slabY(tK) + 5, 22], look: [7, slabY(tK) - 0.4, 10.6] }, to: { pos: [5, slabY(tK) + 0.6, 16], look: [3, slabY(tK) - 0.4, 10.6] }, push: 0.04, drift: 0.12 })
+    .add({ t0: T0(8), orbit: { center: [0, 0, 0], radius: 44, radius2: 32, height: 22, height2: 34, a0: -0.75, a1: 0.05, lookY: 20 }, push: 0 })
     .add({ t0: T0(9), from: { pos: [32, 16, 38], look: [0, -8, 0] }, to: { pos: [24, 6, 33], look: [0, -12, 0] }, push: 0.04, drift: 0.3 })
     .add({ t0: T0(10), orbit: { center: [0, 0, 0], radius: 40, radius2: 32, height: 52, height2: 20, a0: -0.7, a1: 0.5, lookY: 26 }, push: 0 })
     .add({ t0: T0(11), from: { pos: [22, 8, 28], look: [3, 20, 10] }, to: { pos: [14, 40, 22], look: [3, 44, 10] }, push: 0.03, drift: 0.2 })
@@ -557,8 +557,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(18), from: { pos: [3, 3.2, 120], look: [0, 30, 0] }, to: { pos: [5, 9, 84], look: [0, 36, 0] }, drift: 0.12 });
   dir.follow(T0(19), (t, u) => {
     const g = endPerch.clone(); g.y += 0.4;
-    const d = lerp(4.8, 3.5, ease.cruise(u));
-    const v = V3(0.5, 0.2, 1).normalize();
+    const d = lerp(6.2, 3.6, ease.cruise(u)), a = lerp(0.05, 0.8, ease.cruise(u));
+    const v = V3(Math.sin(a), 0.2, Math.cos(a)).normalize();
     const pos = g.clone().addScaledVector(v, d);
     const look = g.clone().addScaledVector(v, -d).add(V3(0, 0.36 * d, 0));
     return { pos: pos.toArray(), look: look.toArray() };
