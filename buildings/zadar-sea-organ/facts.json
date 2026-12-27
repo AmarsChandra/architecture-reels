@@ -1,0 +1,60 @@
+{
+ "building": "Sea Organ",
+ "city": "Zadar, Croatia",
+ "facts": [
+  {
+   "claim": "Before the project, this stretch of Zadar's waterfront (the Riva) was an unbroken, monotonous concrete wall",
+   "source": "https://www.archdaily.com/777512/hear-this-croatian-seawall-sing-as-the-wind-and-waves-lap-the-shore"
+  },
+  {
+   "claim": "The Sea Organ is a set of large stone (marble) steps that lead down into the sea, with tubes hidden underneath",
+   "source": "https://en.wikipedia.org/wiki/Sea_organ"
+  },
+  {
+   "claim": "The stepped waterfront is about 70 m long, in seven parallel flights each about 10 m wide",
+   "value": 70,
+   "source": "https://www.archdaily.com/777512/hear-this-croatian-seawall-sing-as-the-wind-and-waves-lap-the-shore"
+  },
+  {
+   "claim": "35 tubes/pipes of different lengths sit under the steps (five tubes beneath each of the seven sections)",
+   "value": 35,
+   "source": "https://www.croatiatraveller.com/Zadar/SeaOrgan.html"
+  },
+  {
+   "claim": "The 35 pipes are arranged in 7 groups of 5; each section plays a chord of five tones (seven chords of five tones)",
+   "value": [
+    7,
+    5
+   ],
+   "source": "https://absolute-croatia.com/zadar/attractions/sea-organ"
+  },
+  {
+   "claim": "The seven groups of tubes are alternately tuned to two related (cognate) chords of the diatonic major scale",
+   "source": "https://www.archdaily.com/777512/hear-this-croatian-seawall-sing-as-the-wind-and-waves-lap-the-shore"
+  },
+  {
+   "claim": "The rise and fall of the sea pushes water into the sloped pipes, forcing the air inside up through the conduits and out of openings (whistles/labiums) in the walkway at the top of the steps",
+   "source": "https://hrcak.srce.hr/clanak/284467"
+  },
+  {
+   "claim": "It uses only waves and air pressure, with no electronics or power supply; wind, waves and passing boats drive the sound, so it plays whenever the sea moves (day and night is inferred from this: there is nothing to switch on or off)",
+   "source": "https://www.atlasobscura.com/places/sea-organ"
+  },
+  {
+   "claim": "The waves set the duration and intensity of the notes: bigger waves give a stronger sound",
+   "source": "https://ojs3.uniri.hr/index.php/zr/en/article/view/7"
+  },
+  {
+   "claim": "The project won the European Prize for Urban Public Space (shared)",
+   "source": "https://en.wikipedia.org/wiki/Sea_organ"
+  },
+  {
+   "claim": "Next to it is a light installation (Greeting to the Sun): a 22 m circle of about 300 multi-layered glass plates set level with the paving, with solar modules beneath that store daylight energy and power a light show after sunset",
+   "value": [
+    22,
+    300
+   ],
+   "source": "https://en.wikipedia.org/wiki/Monument_to_the_Sun"
+  }
+ ]
+}

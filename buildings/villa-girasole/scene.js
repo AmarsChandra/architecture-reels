@@ -479,10 +479,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     if (t >= T0(19)) {
       gus.visible = true;
-      const k = prog(t, T0(19), 0.7, ease.out);
+      const k = prog(t, T0(19), 0.45, ease.out);
       const P0 = PERCH;
       gus.scale.setScalar(GUS_F);
-      gus.position.set(P0.x + TANG.x * lerp(-3, 0, k), P0.y + lerp(2.5, 0, k) + (k >= 1 ? Math.abs(Math.sin(t * 3.1)) * 0.02 : 0), P0.z + TANG.z * lerp(-3, 0, k));
+      gus.position.set(P0.x + TANG.x * lerp(-1.4, 0, k), P0.y + lerp(1.1, 0, k) + (k >= 1 ? Math.abs(Math.sin(t * 3.1)) * 0.02 : 0), P0.z + TANG.z * lerp(-1.4, 0, k));
       gus.rotation.set(0, Math.atan2(-TANG.z, TANG.x) + (k >= 1 ? Math.sin(t * 2.2) * 0.12 : 0), 0);
       const burst = k >= 0.98 && t > T0(19) + 0.9 && ((t - T0(19) - 0.9) % 0.9) < 0.4;
       gus.userData.flap(t, k < 0.98 || burst);
@@ -574,7 +574,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S13-S14 choose sun or shade: wide from the south-west, sun on the left
   dir.follow(T0(13), (t, u) => { const k = ease.cruise(clamp((t - T0(13)) / (T0(15) - T0(13)))); const a = lerp(0.15, 0.7, k), r = lerp(62, 52, k); return { pos: [Math.sin(a) * r, G + lerp(14, 10, k), Math.cos(a) * r], look: [-4, G + 8, 0] }; });
   // S15 window view from inside wing A (turns with the house)
-  dir.follow(T0(15), (t, u) => { rot.updateMatrixWorld(); const a = rot.rotation.y; const p = toW(lerp(15.6, 17.8, u), 0, -2.25, a), l = toW(40, 0, lerp(-4, 0, u), a); return { pos: [p[0], FL + ST + 1.7 + rot.position.y, p[2]], look: [l[0], FL + ST - 1.2, l[2]] }; });
+  dir.follow(T0(15), (t, u) => { rot.updateMatrixWorld(); const a = rot.rotation.y; const p = toW(lerp(17.3, 18.7, u), 0, -2.25, a), l = toW(40, 0, lerp(-4, 0, u), a); return { pos: [p[0], FL + ST + 1.7 + rot.position.y, p[2]], look: [l[0], FL + ST - 1.2, l[2]] }; });
   // S16 Gus gag: side-on at roof level, outside the south face of wing A
   dir.follow(T0(16), (t, u) => { rot.updateMatrixWorld(); const a = rot.rotation.y; const p = toW(lerp(9.5, 11.5, u), 0, lerp(-11.5, -9.5, u), a), l = toW(lerp(13, 12, u), 0, -HW, a); return { pos: [p[0], FL + HH + PAR + lerp(2.6, 2.0, u), p[2]], look: [l[0], FL + HH + PAR + 0.6, l[2]] }; });
   // S17 low in the sunflowers looking up at the house

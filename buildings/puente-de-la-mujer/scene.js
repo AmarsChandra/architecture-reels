@@ -25,7 +25,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t < T0(15)) return 1 - prog(t, T0(14) + 0.1, 2.7, ease.inOut);
     return 0;
   };
-  const SAG = 0.07;                            // droop angle of the long arm (rad)
+  const SAG = 0.036;                            // droop angle of the long arm (rad)
   const sagK = t => {
     if (t < T0(7) + 0.4) return 0;
     if (t < T0(9)) return prog(t, T0(7) + 0.4, 1.6, ease.out) + 0.06 * Math.sin((t - T0(7)) * 5) * (t > T0(8) ? 1 : 0);
@@ -36,7 +36,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const LEAF_UP = 80 * Math.PI / 180;
   const leafA = t => {
     if (t < T0(1) + 1.3) return 0;
-    return LEAF_UP * prog(t, T0(1) + 1.3, 2.4, ease.inOut);
+    if (t < T0(3)) return LEAF_UP * prog(t, T0(1) + 1.3, 2.4, ease.inOut);
+    return LEAF_UP * (1 - 0.65 * prog(t, T0(3) + 0.15, 1.3, ease.inOut) + 0.65 * prog(t, T0(3) + 1.8, 1.5, ease.inOut));
   };
 
   // ---------------- world: dock along X, bridge along Z ----------------
@@ -62,11 +63,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(pit, [11.4, 0.1, 11.4], 0x3f7f9c, [0, -10, -HW - 7], { roughness: 0.2 });
   // promenade props: bollards, lamps, trees (instanced)
   const bollards = [], posts = [], heads = [], trunks = [], crowns = [];
-  for (const s of [-1, 1]) for (let x = -520; x <= 520; x += 6) {
+  for (const s of [-1, 1]) for (let x = -522; x <= 522; x += 6) {
     if (Math.abs(x) < 6) continue;
     bollards.push([0.35, 0.8, x, QY, s * (HW + 0.9)]);
-    if ((x / 6) % 2 === 0) { posts.push([0.12, 5.5, x + 3, QY, s * (HW + 5)]); heads.push([1.0, 0.3, 0.5, x + 3, QY + 5.4, s * (HW + 4.7), 0]); }
-    if ((x / 6) % 3 === 0 && Math.abs(x) > 10) { const sc = 0.95 + ((x * 13) & 3) * 0.1; trunks.push([0.25 * sc, 1.8 * sc, x + 1, QY, s * (HW + 10)]); crowns.push([1.4 * sc, x + 1, QY + 2.6 * sc, s * (HW + 10)]); }
+    const clearCab = s > 0 && x > -4 && x < 34;   // keep the control-cabin shot (S12) free of trees and lamps
+    if ((x / 6) % 2 === 0 && !clearCab) { posts.push([0.12, 5.5, x + 3, QY, s * (HW + 5)]); heads.push([1.0, 0.3, 0.5, x + 3, QY + 5.4, s * (HW + 4.7), 0]); }
+    if ((x / 6) % 3 === 0 && Math.abs(x) > 10 && !clearCab) { const sc = 0.95 + ((x * 13) & 3) * 0.1; trunks.push([0.25 * sc, 1.8 * sc, x + 1, QY, s * (HW + 10)]); crowns.push([1.4 * sc, x + 1, QY + 2.6 * sc, s * (HW + 10)]); }
   }
   instCyl(kit, scene, bollards, 0x2d3236, { rTop: 0.8 });
   instCyl(kit, scene, posts, 0x2d3236, { shadow: false });
@@ -96,7 +98,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.city(scene, [-700, -600, 700, -230], { seed: 6, minH: 20, maxH: 90, cell: 30, fill: 0.7 }).position.y = QY;
   // old dockside cranes (boom over the water)
   const craneCols = [0xc0392b, 0xd88a2b, 0x2f6f9e];
-  [[-235, 1], [-150, 1], [-75, 1], [95, 1], [180, 1], [-195, -1], [-110, -1], [120, -1], [210, -1]].forEach(([x, s], n) => {
+  [[-235, 1], [-150, 1], [-75, 1], [150, 1], [215, 1], [-195, -1], [-110, -1], [170, -1], [240, -1]].forEach(([x, s], n) => {
     const c = portCrane(kit, scene, [x, s * (HW + 4)], craneCols[n % 3], 0.5 + (n % 3) * 0.12); c.rotation.y = s > 0 ? Math.PI : 0;
   });
   // roads behind the warehouses with cars
@@ -205,13 +207,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const locks = [-50.1, 52.6].map(z => kit.box(fixed, [DW + 0.3, 0.3, 0.4], 0, [0, DY - 1.0, z], { material: lockMat }));
   // computer control cabin (east end of the north approach)
   const cabin = new THREE.Group(); cabin.position.set(8.5, QY, 62); scene.add(cabin);
-  kit.box(cabin, [4.4, 3.2, 3.6], 0xf1f1ec, [0, 0, 0]);
-  kit.box(cabin, [4.6, 0.3, 3.8], 0x3a3f47, [0, 3.2, 0]);
-  kit.box(cabin, [3.6, 1.5, 0.1], 0x2d3a46, [0, 1.3, -1.85]);
+  kit.box(cabin, [3.6, 3.2, 4.4], 0xf1f1ec, [0, 0, 0]);
+  kit.box(cabin, [3.8, 0.3, 4.6], 0x3a3f47, [0, 3.2, 0]);
+  kit.box(cabin, [0.1, 1.6, 3.8], 0x2d3a46, [1.85, 1.2, 0]);
   const screenMat = kit.mat(0x103020, { unique: true, emissive: 0x2bff88, emissiveIntensity: 0.4 });
-  const screens = [-0.9, 0.9].map(x => kit.box(cabin, [1.2, 0.8, 0.12], 0, [x, 1.65, -1.95], { material: screenMat }));
-  const beacon = kit.box(cabin, [0.5, 0.5, 0.5], 0, [1.6, 3.5, -1.2], { material: kit.mat(0x552200, { unique: true, emissive: 0xffa000, emissiveIntensity: 0 }) });
-  kit.person(cabin, [-0.6, 0, -0.4]);
+  const screens = [-0.95, 0.95].map(z => kit.box(cabin, [0.12, 0.9, 1.4], 0, [1.95, 1.55, z], { material: screenMat }));
+  kit.box(cabin, [0.5, 0.9, 3.6], 0xd9d4cb, [2.2, 0, 0]);
+  const beacon = kit.box(cabin, [0.5, 0.5, 0.5], 0, [1.2, 3.5, 1.6], { material: kit.mat(0x552200, { unique: true, emissive: 0xffa000, emissiveIntensity: 0 }) });
 
   // crossing walkers (queue at the approach ends until the deck locks)
   const crossers = [];
@@ -244,6 +246,26 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     [shipA, shipB, boatA, boatB, boatC, boatD].forEach(b => (b.visible = false));
     runs.forEach((r, n) => { if (t >= r.a && t < r.e) { r.b.visible = true; r.b.position.set(r.x0 + r.v * (t - r.a), Math.sin(t * 2 + n) * 0.06, r.z); r.b.rotation.set(Math.sin(t * 1.7 + n) * 0.015, r.ry, 0); } });
   });
+
+  // gulls wheeling behind the finale + walkers passing behind Gus
+  const gulls = [];
+  for (let n = 0; n < 9; n++) {
+    const g = new THREE.Group(); scene.add(g);
+    kit.box(g, [0.9, 0.28, 0.3], 0xf4f4f0, [0, 0, 0], { center: true });
+    kit.box(g, [0.3, 0.2, 0.2], 0xf2b632, [0.55, 0.02, 0], { center: true });
+    const wings = [-1, 1].map(sd => { const pv = new THREE.Group(); g.add(pv); kit.box(pv, [0.5, 0.06, 1.3], 0xdfe3e6, [0, 0, sd * 0.65], { center: true }); pv.userData.sd = sd; return pv; });
+    g.scale.setScalar(1.6); g.visible = false; gulls.push({ g, wings, ph: n * 1.7, r: 9 + (n % 4) * 4, cx: 16 + (n % 3) * 9, cy: 9 + (n % 5) * 2.2, v: 0.5 + (n % 3) * 0.12 });
+  }
+  on(t => gulls.forEach((b, n) => {
+    b.g.visible = t >= T0(16);
+    if (!b.g.visible) return;
+    const a = b.ph + b.v * (t - T0(16)) * (n % 2 ? 1 : -1);
+    b.g.position.set(b.cx + Math.cos(a) * b.r * 0.6, b.cy + Math.sin(a * 2) * 1.2, -7 + Math.sin(a) * b.r);
+    b.g.rotation.y = -a * (n % 2 ? 1 : -1) + (n % 2 ? Math.PI : 0);
+    b.wings.forEach(w => (w.rotation.x = w.userData.sd * Math.sin(t * 9 + n) * 0.7));
+  }));
+  const passers = [[-1.2, 1, 0.6], [1.8, -1, 1.5], [-1.4, -1, 2.3], [2.0, 1, 3.1], [-1.0, 1, 3.8]].map(([x, d, dt], n) => ({ p: kit.person(scene, [0, DY, 0]), x, d, tc: T0(17) + dt, v: 1.6 }));
+  on(t => passers.forEach((w, n) => { w.p.visible = t >= T0(16); w.p.position.set(w.x, DY + Math.abs(Math.sin(t * 7 + n)) * 0.06, -7 + w.d * w.v * (t - w.tc)); }));
 
   // Gus + notes + bubble
   const gus = kit.pigeon(scene, 1.0); gus.visible = false;
@@ -308,12 +330,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     cone.visible = cK > 0.001; cone.scale.set(1, Math.max(0.001, cK), 1); cone.position.y = -2 + coneH * cK / 2;
     coneMat.emissiveIntensity = t >= T0(5) && t < T0(6) ? 0.35 * Math.max(0, Math.sin((t - T0(5) - 1.2) * 5)) : 0;
     const xc = t >= T0(11) && t < T0(12) ? prog(t, T0(11), 0.4) : 0;
-    coneMat.opacity = 1 - 0.75 * xc; coneMat.depthWrite = xc < 0.5;
+    coneMat.opacity = 1 - 0.6 * xc; coneMat.depthWrite = xc < 0.5;
     gear.visible = xc > 0.2; motors.forEach(m => (m.g.visible = gear.visible));
     const dk = k - lastK; lastK = k;
     motors.forEach((m, i) => { m.pin.rotation.y += dk * 60 + (gear.visible ? 0.02 : 0); });
     // mast + cables
-    const mK = t < T0(8) ? 0 : prog(t, at(/mast/i, 8, 1.4) - 0.3, 1.6, ease.out);
+    const mK = t < T0(8) ? 0 : prog(t, T0(8) + 0.5, 1.8, ease.out);
     mast.visible = mastFoot.visible = mK > 0.001;
     setRod(mast, MB, MB.clone().lerp(MT, Math.max(0.001, mK)));
     const cK2 = t < T0(9) ? 0 : prog(t, T0(9) + 0.1, 1.5, ease.out);
@@ -361,9 +383,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const dt = t - c.touch, nn = notes[n % notes.length];
         if (dt > 0 && dt < 1.4) {
           nn.visible = true; const pw = armToWorld(c.M.clone().lerp(c.D, 0.5).add(V3(1.6, 0, 0)));
-          nn.position.copy(pw).add(V3(0, 1.0 + dt * 2.2, 1.5 + dt * 1.2));
+          nn.position.copy(pw).add(V3(0, 1.0 + dt * 2.0, 0.5 + dt * 0.4));
           nn.rotation.z = Math.sin(dt * 6) * 0.3;
-          nn.scale.setScalar(Math.max(0.001, 1.5 * ease.back(clamp(dt / 0.3)) * (1 - clamp((dt - 1.0) / 0.4))));
+          nn.scale.setScalar(Math.max(0.001, 0.9 * ease.back(clamp(dt / 0.3)) * (1 - clamp((dt - 1.0) / 0.4))));
         }
       });
       if (t > tA + (NC - 1) * step + 0.4) { const dt = t - (tA + (NC - 1) * step + 0.4); gus.rotation.z = -0.25 + Math.sin(dt * 10) * 0.2; }
@@ -386,42 +408,42 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(0, (t, u) => {
     const e = 0.55 * u + 0.45 * ease.out(u);
     const x = lerp(-300, -22, e);
-    return { pos: [x, QY + 2.3 + 3.5 * ease.in(u), HW + 4 + 3 * ease.in(u)], look: [x + lerp(30, 22, u), QY + 2.5, lerp(HW - 18, 0, ease.inOut(u))] };
+    return { pos: [x, QY + 2.3 + 3.5 * ease.in(u), HW + 4 + 3 * ease.in(u)], look: [lerp(x + 40, 0, ease.in(u)), QY + 2.2, lerp(HW + 1, HW + 2, u)] };
   })
     // S1 naive leaf spans then tips up
     .add({ t0: T0(1), from: { pos: [62, 16, -8], look: [0, 6, -26] }, to: { pos: [72, 34, 22], look: [0, 32, -38] }, push: 0.05, drift: 0.2 })
     // S2 climb the raised leaf (100 m wall)
-    .follow(T0(2), (t, u) => { const e = ease.inOut(u); return { pos: [lerp(18, 26, e), lerp(8, 92, e), lerp(-28, -18, e)], look: [0, lerp(22, 112, e), lerp(-48, -40, e)] }; })
+    .follow(T0(2), (t, u) => { const e = ease.inOut(u); return { pos: [lerp(18, 26, e), lerp(8, 74, e), lerp(-28, -18, e)], look: [0, lerp(22, 96, e), lerp(-48, -40, e)] }; })
     // S3 x-ray: counterweight into the pit
-    .add({ t0: T0(3), from: { pos: [24, 3.5, -HW + 22], look: [0, -4, -HW - 6] }, to: { pos: [15, 1.5, -HW + 13], look: [0, -5, -HW - 6] }, push: 0.03, drift: 0.3 })
+    .add({ t0: T0(3), from: { pos: [36, 8, -HW + 32], look: [0, -3, -HW - 6] }, to: { pos: [11, 1.0, -HW + 11], look: [0, -5, -HW - 6] }, push: 0.03, drift: 0.7 })
     // S4 twist: the deck swings like a gate
-    .add({ t0: T0(4), orbit: { center: [0, 2, 0], radius: 95, radius2: 80, height: 62, height2: 48, a0: 0.75, a1: 0.35, lookY: 0 }, push: 0 })
+    .add({ t0: T0(4), orbit: { center: [0, 2, -5], radius: 75, radius2: 60, height: 42, height2: 32, a0: 0.75, a1: 0.35, lookY: 0 }, push: 0 })
     // S5 low at the waterline: the cone rises
-    .add({ t0: T0(5), from: { pos: [17, 1.4, PZ + 15], look: [0, 1.5, PZ] }, to: { pos: [10.5, 2.4, PZ + 10], look: [0, 2.2, PZ] }, push: 0, drift: 0.35 })
+    .add({ t0: T0(5), from: { pos: [24, 4.0, PZ + 20], look: [0, 1.8, PZ] }, to: { pos: [13, 3.4, PZ + 12], look: [0, 2.0, PZ] }, push: 0, drift: 0.6 })
     // S6 wide: turns 90 deg, tall ship sails through
     .add({ t0: T0(6), from: { pos: [62, 42, 72], look: [-12, 0, 2] }, to: { pos: [48, 30, 58], look: [-16, 2, -4] }, push: 0, drift: 0.22 })
     // S7 along the drooping arm (open, along -x)
-    .add({ t0: T0(7), from: { pos: [-52, 4.5, PZ + 20], look: [-74, 1.5, PZ] }, to: { pos: [-66, 3.2, PZ + 14], look: [-82, 0.5, PZ] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(7), from: { pos: [-24, 5.5, PZ + 9], look: [-60, 1.5, PZ] }, to: { pos: [-36, 4.5, PZ + 8], look: [-75, 0.8, PZ] }, push: 0, drift: 0.08 })
     // S8 mast grows from the pivot
-    .add({ t0: T0(8), from: { pos: [16, 4, PZ + 20], look: [-8, 12, PZ] }, to: { pos: [12, 9, PZ + 26], look: [-22, 24, PZ] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(8), from: { pos: [16, 4, PZ + 20], look: [-8, 6, PZ] }, to: { pos: [12, 9, PZ + 26], look: [-20, 20, PZ] }, push: 0, drift: 0.2 })
     // S9-S10 orbit the pivot: cables tighten, tail balances, bridge swings shut
     .add({ t0: T0(9), orbit: { center: [0, 8, PZ], radius: 62, radius2: 44, height: 14, height2: 12, a0: 0.25, a1: 1.35, lookY: 6 }, push: 0 })
     // S11 x-ray in the cone: motors spin, bridge opens
-    .add({ t0: T0(11), from: { pos: [9.5, 1.6, PZ + 8.5], look: [0, 1.0, PZ] }, to: { pos: [7.2, 2.0, PZ + 6.2], look: [0, 1.4, PZ] }, push: 0, drift: 0.45 })
+    .add({ t0: T0(11), from: { pos: [12, 1.1, PZ + 10.5], look: [0, 1.2, PZ] }, to: { pos: [9, 1.5, PZ + 8], look: [0, 1.4, PZ] }, push: 0, drift: 0.4 })
     // S12 the control cabin, bridge open behind, boat passes
-    .add({ t0: T0(12), from: { pos: [21, QY + 3.2, 72], look: [6, QY + 2, 56] }, to: { pos: [16, QY + 2.6, 67], look: [2, QY + 1.6, 50] }, push: 0, drift: 0.25 })
+    .add({ t0: T0(12), from: { pos: [21, QY + 3.0, 67], look: [2, QY + 1, 46] }, to: { pos: [17.5, QY + 2.6, 64], look: [0, QY + 1, 42] }, push: 0, drift: 0.2 })
     // S13 Gus plucks the cables
-    .follow(T0(13), (t, u) => { const g = gusWorld; return { pos: [g.x + 7 - 3 * u, g.y + 1.4, PZ + 15 - 2 * u], look: [g.x - 3, g.y + 0.2, PZ] }; })
+    .follow(T0(13), (t, u) => { const g = gusWorld; return { pos: [g.x + 3.2 - 1.2 * u, g.y + 0.9, g.z + 7.6 - 1.2 * u], look: [g.x - 1.2, g.y + 0.1, g.z] }; })
     // S14 aerial: bridge closes and locks, walkers set off
     .add({ t0: T0(14), from: { pos: [58, 38, -82], look: [-6, 0, -4] }, to: { pos: [44, 26, -66], look: [-4, 2, 4] }, push: 0, drift: 0.2 })
     // S15 low along the deck edge: planks flip to recycled plastic
     .follow(T0(15), (t, u) => { const z = lerp(PZ + 74, PZ + 36, u); return { pos: [4.3, DY + 1.3, z], look: [0.6, DY + 0.4, z - 22] }; })
     // S16 golden-hour hero orbit
-    .add({ t0: T0(16), orbit: { center: [0, 14, 4], radius: 135, radius2: 112, height: 30, height2: 22, a0: 0.95, a1: 0.55, lookY: 4 }, push: 0 })
+    .add({ t0: T0(16), from: { pos: [118, 40, 30], look: [0, 10, 0] }, to: { pos: [96, 32, 42], look: [0, 12, 4] }, push: 0, drift: 0.2 })
     // S17 finale: push in on Gus on the railing (low third, side / three-quarter view)
     .follow(T0(17), (t, u) => {
       const G = armToWorld(GUS_L), C = G.clone().add(V3(0, 0.75, 0));
-      const d = lerp(10.6, 8.4, ease.cruise(u)), a = lerp(0.42, 0.3, u);
+      const d = lerp(9.4, 7.4, ease.cruise(u)), a = lerp(0.38, -0.12, ease.cruise(u));
       const hc = 0.45, ang = Math.atan2(-hc, d) + 0.2066, hl = hc + d * Math.tan(ang);
       const pos = V3(C.x - Math.cos(a) * d, C.y + hc, C.z + Math.sin(a) * d);
       return { pos: pos.toArray(), look: [C.x, C.y + hl, C.z] };
@@ -454,7 +476,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // camera audit + clear-view check (kit.isClear) — logged, not fatal
   const upd = t => updaters.forEach(f => f(t));
-  const dyn = [swing, leaf, gus, ...notes, shipA, shipB, boatA, boatB, boatC, boatD, ...walkers.map(w => w.p), ...crossers.map(c => c.p), ...cars.map(c => c.m), ...motors.map(m => m.g), cone];
+  const dyn = [swing, leaf, gus, ...notes, ...gulls.map(b => b.g), ...passers.map(w => w.p), shipA, shipB, boatA, boatB, boatC, boatD, ...walkers.map(w => w.p), ...crossers.map(c => c.p), ...cars.map(c => c.m), ...motors.map(m => m.g), cone];
   const hits = camAudit(THREE, scene, camera, dir, upd, DUR, dyn, 0.2);
   const solid = []; scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && o !== water && !(o.geometry && o.geometry.type === 'PlaneGeometry')) solid.push(o); });
   const blocked = [], f = new THREE.Vector3();

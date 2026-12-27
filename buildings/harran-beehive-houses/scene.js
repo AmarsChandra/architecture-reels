@@ -251,6 +251,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 5; n++) { const p = [HB.A + 0.02, 0.3 + n * 0.32, -0.3 - n * 0.2]; sunRays.push(kit.rod(scene, [p[0] + 8, p[1] + 9, p[2] - 1], p, 0.07, 0, { material: rayM })); }
   const glowM = kit.mat(0xff6a20, { unique: true, transparent: true, opacity: 0.7, emissive: 0xff4a10, emissiveIntensity: 0.8 });
   const wallGlow = new THREE.Mesh(new THREE.BoxGeometry(1, HB.Hw - 0.1, 0.04), glowM); wallGlow.position.set(HB.A, HB.Hw / 2, 0.08); scene.add(wallGlow);
+  const NSH = 70, sunHeat = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 4), kit.mat(0xffb040, { unique: true, emissive: 0xff8a10, emissiveIntensity: 0.9 }), NSH); sunHeat.frustumCulled = false; scene.add(sunHeat);
   const tDim = kit.rod(scene, [HB.A - HB.tw, HB.Hw + 0.25, 0.25], [HB.A, HB.Hw + 0.25, 0.25], 0.04, 0, { material: dimM });
   // thermometers (S12)
   const thermo = (x, z, color) => {
@@ -426,6 +427,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const wOn = isIn(t, T0(11), T0(12));
     sunRays.forEach((r, n) => kit.growRod(r, isIn(t, T0(11), T0(13)) ? prog(t, T0(11) + 0.2 + n * 0.1, 0.45, ease.out) : 0));
     { const k = prog(t, T0(11) + 0.7, 2.2, ease.out); wallGlow.visible = isIn(t, T0(11), T0(13)) && k > 0.01; const w = HB.tw * (0.15 + 0.5 * k); wallGlow.scale.x = w; wallGlow.position.x = HB.A - w / 2; glowM.opacity = 0.55 + 0.25 * Math.sin(t * 7); }
+    for (let n = 0; n < NSH; n++) {
+      const r = n % 5, u = (t * 0.7 + n / NSH * 3) % 1, a = V3(HB.A + 0.02 + 8, 0.3 + r * 0.32 + 9, -0.3 - r * 0.2 - 1), b = V3(HB.A + 0.02, 0.3 + r * 0.32, -0.3 - r * 0.2);
+      tmpV.copy(a).lerp(b, u); sclV.setScalar(wOn && t > T0(11) + 0.6 ? 1 : 0); mtx.compose(tmpV, q0, sclV); sunHeat.setMatrixAt(n, mtx);
+    }
+    sunHeat.instanceMatrix.needsUpdate = true;
     kit.growRod(tDim, wOn ? prog(t, T0(11) + 1.2, 0.5, ease.out) : 0);
     const thOn = isIn(t, T0(12), T0(13));
     thOut.visible = thIn.visible = thOn;
@@ -463,7 +469,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       car1.position.set(((140 - 11 * t) % 400 + 400) % 400 - 200, 0, ROADZ + 1.4); car1.rotation.y = Math.PI;
       car2.position.set(((9 * t + 50) % 400 + 400) % 400 - 200, 0, ROADZ - 1.4); car2.rotation.y = 0; }
     yardPeople.forEach((p, n) => { p.position.set(-3 + n * 4.2 + Math.sin(t * 0.7 + n) * 2.2, Math.abs(Math.sin(t * 7 + n)) * 0.05, 4.6 + n * 0.6); p.rotation.y = Math.cos(t * 0.7 + n) > 0 ? Math.PI / 2 : -Math.PI / 2; p.visible = t >= T0(4); });
-    yardGoats.forEach((g, n) => { g.position.set(-5 + ((t * 0.9 + n * 3.5) % 16), 0, 6.2 - n * 0.7); g.userData.walk(t + n); g.visible = t >= T0(13); });
+    yardGoats.forEach((g, n) => { g.position.set(-9 + ((t * 0.9 + n * 2.6) % 7.5), 0, 5.6 - n * 0.6); g.rotation.y = 0; g.userData.walk(t + n); g.visible = t >= T0(13); });
 
     // ---- Gus: balloon gag (S16) and final (S19)
     let gusOn = false;
@@ -471,7 +477,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (isIn(t, T0(16), T0(17))) {
       gusOn = true; gus.scale.setScalar(0.8);
       const kl = prog(t, T0(16), tGusLand - T0(16), ease.out), puff = prog(t, tLift - 0.5, 0.8, ease.back), lift = Math.max(0, t - tLift);
-      gusBody.scale.set(bodyS0.x * (1 + 0.45 * puff), bodyS0.y * (1 + 0.75 * puff), bodyS0.z * (1 + 0.75 * puff));
+      gusBody.scale.set(bodyS0.x * (1 + 0.3 * puff), bodyS0.y * (1 + 0.5 * puff), bodyS0.z * (1 + 0.55 * puff));
       gus.position.set(-0.45 + (1 - kl) * -5, HTOP + (1 - kl) * 3 + lift * 0.95 + (lift > 0 ? Math.sin(lift * 3) * 0.08 : 0), 0.0 + (1 - kl) * 4);
       gus.rotation.set(0, 0.5 + (lift > 0 ? Math.sin(lift * 2) * 0.25 : 0), lift > 0 ? Math.sin(lift * 2.6) * 0.12 : 0);
       gus.userData.flap(t, kl < 0.98);
@@ -479,7 +485,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     upB.visible = false;
     if (isIn(t, tLift + 0.3, T0(17))) { upB.position.copy(gus.position).add(V3(0.6, 1.6, 0.3)); pop(upB, t, tLift + 0.3); }
-    if (t >= T0(19) - 0.02) gusOn = true;
+    if (t >= T0(19)) gusOn = true;
     gus.visible = gusOn;
 
     // ---- HUD labels (top ny 0.7 / bottom ny -0.7, clear of the caption band)
@@ -531,11 +537,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(7), (t, u) => { const a = lerp(-0.85, 0.25, u), r = lerp(10.5, 4.0, ease.inOut(u)), h = lerp(2.2, HTOP + 2.6, ease.inOut(u));
     return { pos: [Math.sin(a) * r, h, Math.cos(a) * r], look: [0, lerp(2.6, HTOP + 0.2, ease.inOut(u)), 0] }; });
   // S9-S10 cutaway: hot air up and out, cool air in through the door
-  dir.follow(T0(9), (t, u) => { const a = lerp(0.55, -0.35, u), r = lerp(8.8, 7.6, u), h = lerp(4.6, 3.4, u);
+  dir.follow(T0(9), (t, u) => { const a = lerp(0.95, -0.75, u), r = lerp(8.4, 6.8, u), h = lerp(4.8, 3.0, u);
     return { pos: [Math.sin(a) * r, h, Math.cos(a) * r], look: [lerp(0.2, -0.8, u), lerp(3.4, 2.2, u), -0.6] }; });
   // S11-S12 thick wall section, then thermometers
-  dir.follow(T0(11), (t, u) => { const k = ease.inOut(clamp((t - T0(12)) / 1.2));
-    const p1 = V3(HB.A + 2.4 - 0.6 * u, 1.9 + 0.3 * u, 3.4 - 0.5 * u), p2 = V3(1.4 + 0.8 * u, 2.6, 6.8 - 0.6 * u);
+  dir.follow(T0(11), (t, u) => { const k = ease.inOut(clamp((t - T0(12)) / 1.2)), k1 = clamp((t - T0(11)) / D(11));
+    const a1 = lerp(1.3, 0.25, k1), r1 = lerp(3.9, 3.0, k1);
+    const p1 = V3(HB.A - 0.25 + Math.sin(a1) * r1, lerp(2.4, 1.7, k1), Math.cos(a1) * r1), p2 = V3(1.4 + 1.4 * u, 2.6, 6.8 - 0.9 * u);
     const l1 = V3(HB.A - 0.2, 1.0, 0), l2 = V3(1.7, 1.4, -0.2);
     const p = p1.lerp(p2, k), l = l1.lerp(l2, k); return { pos: [p.x, p.y, p.z], look: [l.x, l.y, l.z] }; });
   // S13 dome next door + archway
@@ -554,7 +561,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19 Gus on the courtyard wall: Gus placed at a fixed screen spot, camera dollies toward him
   const FOVR = 25 * Math.PI / 180, GNX = -0.16, GNY = -0.44;
   const finalCam = u => {
-    const d = lerp(11.2, 9.4, u), yaw = lerp(0.42, 0.22, u), pitch = -0.2;
+    const d = lerp(14.6, 13.4, u), yaw = lerp(0.62, 0.12, u), pitch = -0.26;
     const f = V3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
     const right = V3(Math.cos(yaw), 0, -Math.sin(yaw)), up = right.clone().cross(f).normalize();
     const v = f.clone().addScaledVector(right, GNX * Math.tan(FOVR)).addScaledVector(up, GNY * Math.tan(FOVR));
@@ -564,14 +571,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   };
   dir.follow(T0(19), (t, u) => { const c = finalCam(u); return { pos: [c.pos.x, c.pos.y, c.pos.z], look: [c.look.x, c.look.y, c.look.z] }; });
   on(t => {
-    if (t < T0(19) - 0.02) { nextB.visible = false; return; }
+    if (t < T0(19)) { nextB.visible = false; return; }
     const u = clamp((t - T0(19)) / (timing.duration - T0(19))), c = finalCam(u), lt = t - T0(19);
     gus.scale.setScalar(1.4);
     gus.position.copy(GF); gus.position.y += Math.abs(Math.sin(lt * 4.5)) * 0.04;
-    const toward = V3(Math.sin(c.yaw), 0, Math.cos(c.yaw)), beak = c.right.clone().multiplyScalar(Math.cos(0.75)).addScaledVector(toward, Math.sin(0.75));
+    const toward = V3(Math.sin(c.yaw), 0, Math.cos(c.yaw)), beak = c.right.clone().multiplyScalar(Math.cos(1.0)).addScaledVector(toward, Math.sin(1.0));
     gus.rotation.set(0, Math.atan2(-beak.z, beak.x) + Math.sin(lt * 2.2) * 0.08, 0);
-    gus.userData.flap(t, Math.sin(lt * 3.6) > 0.7);
-    hud(camera, nextB, GNX + 0.2, GNY + 0.02, 0.09, t < T0(19) + 0.25 ? 0 : prog(t, T0(19) + 0.25, 0.4, ease.back));
+    gus.userData.flap(t, false); const ruff = Math.max(0, Math.sin(lt * 5.5)) * 0.35; gus.children.forEach(c => { if (c.userData.side) c.rotation.x = (0.15 + ruff) * c.userData.side; });
+    hud(camera, nextB, GNX + 0.21, GNY + 0.02, 0.105, t < T0(19) + 0.25 ? 0 : prog(t, T0(19) + 0.25, 0.4, ease.back));
   });
 
   // punch-zooms on punchlines and numbers
