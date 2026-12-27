@@ -70,14 +70,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.car(scene, [x, 0, 45.4], carCols[(rV() * 7) | 0], 0);
     if (rV() < 0.6 && Math.abs(x) > 64) kit.car(scene, [x, 0, -30.6], carCols[(rV() * 7) | 0], 0);
   }
-  const walkers = [], rW = rng(12);
+  const walkers = [], rW = rng(12), bgWalk = [];
+  for (let n = 0; n < 30; n++) bgWalk.push({ p: kit.person(scene, [0, 0, 21.9 + (n % 6) * 0.9 + rW() * 0.3]), x0: rW() * 42, v: (n % 2 ? 1 : -1) * (1.2 + rW() * 0.9), ph: rW() * 6 });
   for (const z of [22.4, 23.9, 25.4, 26.6, 49.6, 51, 52.5, 53.8, -22.4, -24, -25.5, -50, -52]) for (let n = 0; n < 22; n++)
     walkers.push({ p: kit.person(scene, [0, 0, z + (rW() - 0.5) * 0.5]), x0: rW() * 660, v: (rW() < 0.5 ? -1 : 1) * (1.1 + rW() * 0.8), ph: rW() * 6 });
 
   // ---------------- the naive glass box + cooling machines ----------------
   const L = 84, DB = 13, SH = 4.2, FH = 3.3, HB = SH + 7 * FH;
   const glassBox = new THREE.Group(); scene.add(glassBox);
-  const glassM = kit.mat(0x8fbcdb, { unique: true, roughness: 0.12, metalness: 0.35, emissive: 0xff3a10, emissiveIntensity: 0 });
+  const glassM = kit.mat(0x8fbcdb, { unique: true, roughness: 0.12, metalness: 0.35, emissive: 0xff4a10, emissiveIntensity: 0 });
   kit.box(glassBox, [L, HB, 26], 0, [0, 0, 0], { material: glassM });
   const mull = kit.mat(0xe8edf0);
   for (let x = -L / 2; x <= L / 2 + 0.01; x += 4.2) for (const z of [13.05, -13.05]) kit.box(glassBox, [0.25, HB, 0.15], 0, [x, 0, z], { material: mull });
@@ -262,7 +263,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- helpers / state ----------------
   const pk = (t, t0, d = 0.4) => prog(t, t0, d, ease.back);
-  const setTr = (m, on, op) => { m.transparent = on; m.opacity = op; m.depthWrite = op > 0.6; };
+  const setTr = (m, on, op) => { if (m.transparent !== on) { m.transparent = on; m.needsUpdate = true; } m.opacity = op; m.depthWrite = op > 0.6; };
   const zAt = t => lerp(6.5, 14.5, prog(t, T0(14) + 0.2, 1.4));
   const hookEnd = T0(1);
   const xray = t => {
@@ -324,14 +325,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (c.ax === 'x') { c.c.position.set(s, 0, c.ln.z); c.c.visible = !(c.ln.z === 35 && t >= T0(18) - 0.05); }
       else c.c.position.set(c.ln.x, 0, wrap(c.x0 + c.ln.v * c.sp * t, -300, 300));
     });
-    walkers.forEach(w => { w.p.position.x = wrap(w.x0 + w.v * t, -330, 330); w.p.position.y = Math.abs(Math.sin(t * 7 + w.ph)) * 0.09; });
+    walkers.forEach(w => { w.p.position.x = wrap(w.x0 + w.v * t, -330, 330); w.p.visible = !(inS(t, 16) && w.p.position.z > 0 && w.p.position.z < 24 && Math.abs(w.p.position.x + 4) < 9); w.p.position.y = Math.abs(Math.sin(t * 7 + w.ph)) * 0.09; });
 
     // glass box: rises S1, bakes S2, sinks at S5
     const gbUp = prog(t, T0(1) + 0.1, 1.5, ease.out), gbDown = prog(t, T0(5) + 0.2, 1.2, ease.in);
     glassBox.visible = t >= T0(1) && t < T0(5) + 1.5;
     glassBox.scale.y = Math.max(0.001, gbUp * (1 - gbDown));
     const bake = inS(t, 2) ? prog(t, T0(2) + 0.4, 2.2) : (t >= T0(3) ? 1 : 0);
-    glassM.emissiveIntensity = bake * (0.35 + 0.15 * Math.sin(t * 9));
+    glassM.emissiveIntensity = bake * (0.7 + 0.25 * Math.sin(t * 9)); glassM.color.set(0x8fbcdb).lerp(C(0xff7040), bake * 0.6);
     acs.forEach((a, k) => { const pop = pk(t, T0(1) + 1.5 + k * 0.1); a.g.scale.setScalar(Math.max(0.001, pop)); a.g.visible = pop > 0.01; a.blades.forEach((b, j) => (b.rotation.y = t * (8 + 14 * bake) + j)); a.g.position.y = HB + (bake > 0 ? Math.abs(Math.sin(t * 30 + k)) * 0.12 * bake : 0); });
     shimmer.forEach((m, k) => { const u = ((t * 0.7 + k * 0.23) % 1); m.visible = bake > 0.05; m.position.y = HB + 3 + u * 9; m.scale.set(1, 0.6 + Math.sin(t * 6 + k) * 0.3, 1); m.rotation.y = Math.sin(t * 3 + k) * 0.5; });
     shimM.opacity = 0.35 * bake;
@@ -401,6 +402,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(18) - 0.01) { gp = GUS_END.clone(); flap = false; rotY = gusEndRot + Math.sin(t * 1.8) * 0.12; }
     gus.visible = !!gp;
     if (gp) { gus.position.copy(gp); gus.rotation.y = rotY; gus.scale.setScalar(t >= T0(18) - 0.01 ? GS : 1.3); gus.userData.flap(t, flap); }
+    if (t >= T0(18) - 0.01) gus.children.forEach(o => { if (o.userData.side) o.rotation.x = 1.3 * o.userData.side; });
+    bgWalk.forEach(w => { w.p.visible = t >= T0(17); w.p.position.x = wrap(w.x0 + w.v * t, -8, 34); w.p.position.y = Math.abs(Math.sin(t * 7 + w.ph)) * 0.09; });
   });
 
   // ---------------- camera ----------------
@@ -425,17 +428,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // post: screen-space labels and bubbles
   const headW = () => { gus.updateMatrixWorld(); return V3(0.68, 1.2, 0).applyMatrix4(gus.matrixWorld); };
   const headTopW = () => { gus.updateMatrixWorld(); return V3(0.68, 1.5, 0).applyMatrix4(gus.matrixWorld); };
-  const DEBUG = typeof location !== 'undefined' && /debug/.test(location.search);
+  const DEBUG = false;
   const BAND_LO = -0.18, BAND_HI = 0.18;
   let cam_ = camera;
-  const bubbleAt = (b, t, t0, t1, wp, frac = 0.07) => {
+  const bubbleAt = (b, t, t0, t1, wp, frac = 0.07, pd = 0.4) => {
     if (t < t0 || t >= t1) { b.visible = false; return; }
     let [x, y, z] = toScreen(wp, cam_);
     if (z > 1) { b.visible = false; return; }
     const hh = frac * 2;
     if (y > BAND_LO - hh && y < BAND_HI) y = BAND_HI + 0.02;
     y = clamp(y, -0.92, 0.9 - hh); x = clamp(x, -0.85, 0.5);
-    screenPlace(b, cam_, x, y, frac, pk(t, t0));
+    screenPlace(b, cam_, x, y, frac, pk(t, t0, pd));
   };
   const top = (o, t, t0, t1, frac = 0.075, oy = 0.76) => { if (t < t0 || t >= t1) { o.visible = false; return; } screenPlace(o, cam_, 0, oy, frac, pk(t, t0)); };
   const post = (t, cam) => {
@@ -447,12 +450,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     top(Lb.full, t, wt(/sunset/i, 7), T0(8));
     top(Lb.cool, t, T0(8) + 1.2, T0(9));
     top(Lb.floors, t, wt(/hollow/i, 9), T0(10));
-    top(Lb.rise, t, wt(/rises/i, 11, 0.3) - 3.2 > T0(10) ? T0(10) + 1.2 : T0(10) + 1.2, T0(11) + 1.6);
+    top(Lb.rise, t, T0(10) + 1.2, T0(11) + 1.6);
     const c0 = wt(/48|forty/i, 12, 0.3);
     counts.forEach((c, k) => { const ta = T0(12) + 0.3 + (k * 4 + 3) * 0.055; const tb = k === 11 ? T0(13) : T0(12) + 0.3 + (k * 4 + 7) * 0.055; top(c, t, Math.max(ta, k === 0 ? ta : ta), tb, k === 11 ? 0.11 : 0.09); });
     top(Lb.atrium, t, T0(14) + 1.8, T0(15), 0.065);
     // bars: labels above their bar tops, out of the caption band
-    if (t >= T0(15) + 0.6 && t < T0(17)) {
+    if (t >= T0(15) + 0.6 && t < T0(16)) {
       const [rx, ry] = toScreen(V3(-15, barRed.scale.y + 0.6, 27.6), cam), fr = 0.06;
       screenPlace(Lb.acb, cam, clamp(rx, -0.6, 0.6), clamp(Math.max(ry + fr, BAND_HI + fr + 0.02), -0.9, 0.86), fr, pk(t, T0(15) + 0.6));
       if (t >= wt(/tenth/i, 15)) { const [gx, gy] = toScreen(V3(-8, barGreen.scale.y + 0.4, 27.6), cam); screenPlace(Lb.tenth, cam, clamp(gx, -0.6, 0.6), Math.min(gy + fr, BAND_LO - fr - 0.02), 0.07, pk(t, wt(/tenth/i, 15))); } else Lb.tenth.visible = false;
@@ -461,12 +464,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     top(Lb.title, t, T0(17) + 0.5, T0(18), 0.085, 0.74); top(Lb.sub, t, T0(17) + 1.0, T0(18), 0.06, 0.45);
     // gag bubbles
     const a = T0(13), hopT = 0.232;
-    gusCount.forEach((b, k) => { const t0 = a + 0.45 + k * hopT; bubbleAt(b, t, t0, k === 11 ? a + 3.0 : t0 + hopT, headW().add(V3(0, 0.6, 0)), 0.065); });
-    bubbleAt(Bb.uh, t, a + 3.0, a + 3.5, headW().add(V3(0, 0.6, 0)), 0.065);
-    bubbleAt(Bb.one, t, a + 3.95, T0(14), headW().add(V3(0, 0.6, 0)), 0.065);
+    gusCount.forEach((b, k) => { const t0 = a + 0.45 + k * hopT; bubbleAt(b, t, t0, k === 11 ? a + 3.0 : t0 + hopT, headW().add(V3(0, 0.6, 0)), 0.12, 0.1); });
+    bubbleAt(Bb.uh, t, a + 3.0, a + 3.5, headW().add(V3(0, 0.6, 0)), 0.11, 0.15);
+    bubbleAt(Bb.one, t, a + 3.95, T0(14), headW().add(V3(0, 0.6, 0)), 0.11, 0.15);
     if (t >= T0(18) + 0.6) {
       const [hx] = toScreen(headW(), cam), [, ty] = toScreen(headTopW(), cam);
-      screenPlace(Bb.next, cam, hx + 0.1, Math.min(ty - 0.04, -0.33), 0.07, pk(t, T0(18) + 0.6));
+      screenPlace(Bb.next, cam, hx + 0.16, Math.min(ty - 0.04, -0.37), 0.1, pk(t, T0(18) + 0.6));
     } else Bb.next.visible = false;
     if (DEBUG && t >= T0(18)) {
       let x0 = 9, x1 = -9, y0 = 9, y1 = -9; gus.updateMatrixWorld(true); const v = V3(0, 0, 0);
@@ -483,7 +486,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const lk = V3(x - 24, 1.7, 32).lerp(V3(0, 9, 2), Math.pow(k, 2.2));
     return { pos: [x, y, z], look: lk.toArray() };
   });
-  dir.add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 118, radius2: 92, height: 14, height2: 38, a0: 0.95, a1: 0.35, lookY: 12 }, push: 0 });
+  dir.follow(T0(1), lin([118, 9, 38], [64, 22, 40], [0, 12, 0], [-4, 16, 0]));
   dir.follow(T0(2), lin([34, 42, 34], [10, 33.5, 22], [12, 28, 0], [0, 29, 0]));
   // S3-S4 termite mound: low through the grass, then an orbit as it turns see-through
   dir.follow(T0(3), (t, u) => {
@@ -492,9 +495,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [MX + Math.sin(a) * r, lerp(4.5, 6.5, k), Math.cos(a) * r], look: [MX, 3.6, 0] };
   });
   dir.add({ t0: T0(5), orbit: { center: [0, 0, 0], radius: 112, radius2: 82, height: 46, height2: 26, a0: -0.65, a1: 0.25, lookY: 10 }, push: 0 });
-  dir.follow(T0(6), lin([-44, 15, 34], [30, 10, 27], [-30, 12, 6], [42, 11, 6], ease.linear));
-  dir.follow(T0(8), lin([95, 34, 98], [52, 15, 58], [0, 12, 0], [-2, 8, 8]));
-  dir.follow(T0(9), lin([-34, 9, 27], [12, 16, 23], [-24, 8, 3], [18, 11, 2], ease.linear));
+  dir.follow(T0(6), lin([-46, 17, 44], [26, 12, 38], [-28, 12, 4], [40, 11, 4], ease.linear));
+  dir.follow(T0(8), lin([112, 24, 38], [56, 13, 36], [0, 11, 0], [-4, 8, 8]));
+  dir.follow(T0(9), lin([-38, 13, 38], [10, 17, 34], [-22, 9, 3], [20, 11, 2], ease.linear));
   dir.follow(T0(10), (t, u) => { const k = K(u); return { pos: [lerp(-14, 26, k), lerp(5, 44, k), lerp(34, 42, k)], look: [lerp(-4, 6, k), lerp(17, 31, k), lerp(5, 2, k)] }; });
   dir.add({ t0: T0(12), orbit: { center: [0, HB, 0], radius: 58, radius2: 46, height: 30, height2: 20, a0: 0.7, a1: -0.55, lookY: 3 }, push: 0 });
   dir.follow(T0(13), (t, u) => {
@@ -505,11 +508,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     else if (t < a + 3.5) cx = x0 + 77 + (t - a - 3.0) * 1.5;
     else cx = lerp(x0 + 77.75, x0, prog(t, a + 3.5, 0.45, ease.inOut));
     const zr = zAt(t) + 3.2;
-    return { pos: [cx - 4, CHIM_TOP + 3.2, zr + 10.5], look: [cx + 2.5, CHIM_TOP + 0.6, zr] };
+    return { pos: [cx - 1.5, CHIM_TOP + 2.2, zr + 8.5], look: [cx + 1.2, CHIM_TOP + 0.9, zr] };
   });
   dir.follow(T0(14), lin([92, 42, 10], [62, 15, 3], [0, 20, 0], [0, 12, 0]));
-  dir.follow(T0(15), lin([-32, 4.5, 42], [-3, 3.2, 39], [-12, 7, 25], [-11, 6, 25]));
-  dir.follow(T0(16), lin([-6, 3.0, 22.5], [0, 2.6, 23.2], [6, 2.4, 34], [14, 2.8, 36]));
+  dir.follow(T0(15), lin([-36, 7.5, 44], [-6, 6.2, 43.5], [-12, 7, 24], [-11, 5.5, 24]));
+  dir.follow(T0(16), lin([-7, 5.2, 21.8], [-1, 4.6, 22.4], [6, 2.0, 32], [14, 2.6, 36]));
   dir.add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 135, radius2: 100, height: 52, height2: 30, a0: 1.05, a1: 0.4, lookY: 14 }, push: 0 });
   dir.follow(T0(18), finalCam);
 
