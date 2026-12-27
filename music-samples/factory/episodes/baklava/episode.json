@@ -1,0 +1,264 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Baklava",
+   "artist": "fakemink",
+   "meta": "2024 \u00b7 98 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Losing You",
+   "artist": "Camera Can't Lie",
+   "meta": "2007 \u00b7 82 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 10.0,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 7.5,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 6.3,
+   "thumb": "sample",
+   "title": "Speed it up",
+   "panels": [
+    {
+     "label": "CAMERA CAN'T LIE",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 7.5,
+     "range": "82 BPM",
+     "playhead": false
+    },
+    {
+     "label": "CAMERA CAN'T LIE",
+     "tag": "SPED UP",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "98 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "119%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "82 \u2192 98"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 6.3,
+   "thumb": "sample",
+   "title": "Pitch it up",
+   "panels": [
+    {
+     "label": "CAMERA CAN'T LIE",
+     "tag": "SPED UP",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "119%",
+     "playhead": false
+    },
+    {
+     "label": "CAMERA CAN'T LIE",
+     "tag": "AS FAKEMINK USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+3.5 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "119%"
+    ],
+    [
+     "PITCH",
+     "+3.5 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "CAMERA CAN'T LIE",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "FAKEMINK",
+     "tag": "BAKLAVA",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.446,
+     1
+    ],
+    [
+     4.893,
+     0
+    ],
+    [
+     7.339,
+     1
+    ],
+    [
+     9.786,
+     0
+    ],
+    [
+     12.232,
+     1
+    ],
+    [
+     14.679,
+     0
+    ],
+    [
+     17.125,
+     1
+    ],
+    [
+     19.572,
+     0
+    ]
+   ]
+  },
+  {
+   "theme": "song",
+   "step": "STEP 4",
+   "audio": "drop",
+   "dur": 10.0,
+   "thumb": "song",
+   "title": "Then it drops",
+   "panels": [
+    {
+     "label": "FAKEMINK",
+     "tag": "BAKLAVA",
+     "color": "song",
+     "peaks": "drop",
+     "range": "1:10\u20131:20",
+     "regions": [
+      {
+       "a": 4.8,
+       "b": 10.0,
+       "strong": true
+      }
+     ]
+    }
+   ],
+   "stats": [
+    [
+     "AT",
+     "1:14"
+    ],
+    [
+     "PITCH",
+     "\u22124.2 st",
+     "song"
+    ]
+   ],
+   "fader": 1
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 10.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 9.0,
+   "thumb": "sample",
+   "title": "119% \u00b7 +3.5 st",
+   "panels": [
+    {
+     "label": "CAMERA CAN'T LIE",
+     "tag": "LOSING YOU",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 7.5,
+     "range": "82 BPM",
+     "playhead": false
+    },
+    {
+     "label": "FAKEMINK",
+     "tag": "BAKLAVA",
+     "color": "song",
+     "peaks": "outro",
+     "range": "98 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "119%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "+3.5 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}
