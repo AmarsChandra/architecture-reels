@@ -158,20 +158,28 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rain = [], rR = rng(77), rainM = kit.mat(0xcfe8ff, { unique: true, transparent: true, opacity: 0.7 });
   for (let n = 0; n < 420; n++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.1, 0.05), rainM); scene.add(m); rain.push({ m, x: -40 + rR() * 80, z: -40 + rR() * 44, ph: rR() }); }
   // Gus gag: water column off the gutter end (S14)
-  const GG = { x: 11.2, z: LZ };
-  // Gus gag: a giant branch for his nest, carried upright (pivot at his beak)
-  const branch = new THREE.Group(); scene.add(branch);
-  const barkM = kit.mat(0x6b4a2e, { flatShading: true }), leafM = kit.mat(0x5f8a45, { flatShading: true });
-  const bTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.16, 8, 6), barkM); bTrunk.position.y = 0.6; bTrunk.castShadow = true; branch.add(bTrunk);
-  [[2.6, 0.7], [1.0, -0.8], [3.8, -0.6], [-1.4, 0.6], [4.2, 0.5]].forEach(([y, a]) => { const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.07, 1.6, 5), barkM); tw.position.set(0, y, 0); tw.rotation.x = a; tw.position.z = Math.sin(a) * 0.6; branch.add(tw); const lf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.45, 0), leafM); lf.position.set(0, y + 0.5, Math.sin(a) * 1.3); branch.add(lf); });
-  const topLeaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.6, 0), leafM); topLeaf.position.y = 4.6; branch.add(topLeaf);
-  branch.visible = false;
-  const stars = [0, 1, 2, 3, 4].map(n => { const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), kit.mat(0xffd84a, { unique: true, emissive: 0xffd84a, emissiveIntensity: 0.8 })); scene.add(m); m.visible = false; return m; });
+  const AT = 7.5 + LW / 2 * 0.75 + 0.94;   // top of an arch's gutter
+  const GG = { x: 34, z: LZ };
+  // Gus gag: hopping arch to arch like stepping stones; the last "stone" is a cat
+  const cat = new THREE.Group(); cat.position.set(GG.x, AT, GG.z + 0.2); scene.add(cat);
+  const furM = kit.mat(0xd9893a, { flatShading: true }), furD = kit.mat(0xb86a26, { flatShading: true });
+  const cBody = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), furM); cBody.scale.set(0.9, 0.85, 1.35); cBody.position.y = 0.45; cBody.castShadow = true; cat.add(cBody);
+  const cHead = new THREE.Group(); cHead.position.set(0.15, 1.0, 0.55); cat.add(cHead);
+  const hS = new THREE.Mesh(new THREE.SphereGeometry(0.36, 10, 8), furM); hS.castShadow = true; cHead.add(hS);
+  for (const sz of [-0.18, 0.18]) { const e = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.24, 4), furD); e.position.set(0, 0.36, sz); cHead.add(e); const ey = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 4), kit.mat(0x9be05a, { emissive: 0x4a8a20, emissiveIntensity: 0.4 })); ey.position.set(0.3, 0.06, sz * 0.7); cHead.add(ey); }
+  const cTail = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 1.1, 6), furD); cTail.position.set(-0.1, 0.5, -0.85); cTail.rotation.x = -0.9; cat.add(cTail);
+  const hopX = [-28, -6, 12, 34];
+  const gusHop = u => {          // u: seconds into the gag -> [x, y]
+    const seg = [0, 0.95, 1.9, 2.8];
+    if (u < 0) return [hopX[0], AT];
+    for (let i = 0; i < 3; i++) if (u < seg[i + 1]) { const f = (u - seg[i]) / (seg[i + 1] - seg[i]); return [lerp(hopX[i], hopX[i + 1], f), AT + Math.sin(f * Math.PI) * 3.2]; }
+    return [hopX[3], AT + 1.0];
+  };
 
   // Gus
   const gus = kit.pigeon(scene, 1.0); gus.visible = false;
   const gPer = { x: GP.x + 0.6, y: 1.05, z: GP.z };
-  const glug = kit.bubble(scene, 'Oops!', [GG.x - 2.2, 8.0, GG.z + 1.4], 0.9); glug.visible = false;
+  const glug = kit.bubble(scene, 'Oops!', [GG.x - 1.2, AT + 3.4, GG.z - 1.6], 0.9); glug.visible = false;
   const next = kit.bubble(scene, 'Next?', [gPer.x + 1.0, gPer.y + 0.75, gPer.z + 0.55], 0.85); next.visible = false;
 
   // ---------------- HUD labels ----------------
@@ -314,32 +322,28 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // Gus: gag in S14, final perch from S19
     const GI = 13, G2 = 18; let gOn = false;
-    branch.visible = false; stars.forEach(m => (m.visible = false));
+    cHead.rotation.set(0, 0, 0); cTail.rotation.z = Math.sin(t * 3) * 0.3;
     if (t >= T0(GI) - 0.2 && t < T0(GI + 1)) {
       gOn = true; const u = t - T0(GI), d = D(GI);
-      const tHit = 1.5, tTurn = d * 0.66;
       gus.scale.setScalar(1);
-      let x, y = 4.8, tilt = 0, lay = 0;
-      if (u < tHit) { const k = clamp((u + 0.2) / (tHit + 0.2)); x = lerp(-6, GG.x, k); y = 4.8 + Math.sin(u * 7) * 0.15; gus.userData.flap(t, true); }
-      else if (u < tTurn) {          // clonk: knocked back, wobbling, flapping in place
-        const k = prog(t, T0(GI) + tHit, 0.35, ease.out);
-        x = GG.x - 1.1 * k + Math.sin((u - tHit) * 30) * 0.08 * (1 - k); tilt = -0.35 * Math.exp(-(u - tHit) * 3) * Math.cos((u - tHit) * 14);
-        y = 4.8 + Math.sin(u * 9) * 0.1; gus.userData.flap(t, true);
-        stars.forEach((m, n) => { const a = n * 1.26 + u * 4; m.visible = u < tTurn - 0.2; m.position.set(x + 0.5 + Math.cos(a) * 0.7, y + 2.1, GG.z + Math.sin(a) * 0.7); m.rotation.set(u * 5, u * 3, 0); });
-      } else {                       // turn the branch flat and slip under the arch
-        lay = prog(t, T0(GI) + tTurn, 0.5, ease.inOut);
-        x = lerp(GG.x - 1.1, GG.x + 2.6, prog(t, T0(GI) + tTurn + 0.4, d - tTurn - 0.4, ease.in)); y = 4.8 - 0.6 * lay; gus.userData.flap(t, true);
+      let [x, y] = gusHop(u); let ry = 0, rz = 0;
+      if (u < 2.8) { gus.userData.flap(t, (u % 0.95) < 0.8); }
+      else if (u < d * 0.82) {      // lands on a cat: proud, then the cat looks round
+        const k = prog(t, T0(GI) + 3.05, 0.35); cHead.rotation.set(0, -1.3 * k, 0.35 * k);
+        ry = 0.4 * Math.sin(u * 4) * (1 - k); rz = -0.25 * k; gus.userData.flap(t, false);
+        if (k > 0.9) x += Math.sin(t * 50) * 0.04;
+      } else {                       // and off he goes, fast
+        const k = prog(t, T0(GI) + d * 0.82, d * 0.18, ease.in); cHead.rotation.set(0, -1.3, 0.35);
+        x = lerp(GG.x, GG.x - 12, k); y = AT + 1.0 + 6 * k; ry = Math.PI; gus.userData.flap(t, true);
       }
-      gus.position.set(x, y, GG.z); gus.rotation.set(0, 0, tilt * 0.5);
-      branch.visible = true; branch.position.set(x + 1.0, y + 1.15, GG.z);
-      branch.rotation.set(0, 0, tilt - lay * Math.PI / 2);
+      gus.position.set(x, y, GG.z); gus.rotation.set(0, ry, rz);
     } else if (t >= T0(G2) - 0.05) {
       gOn = true; gus.scale.setScalar(1);
       const k = prog(t, T0(G2) - 0.05, 0.9, ease.out);
       gus.position.set(lerp(gPer.x - 5, gPer.x, k), lerp(gPer.y + 3, gPer.y, k), gPer.z); gus.rotation.set(0, -1.27 + Math.sin(t * 2.6) * 0.22 * (k > 0.98), 0); if (k > 0.98) gus.position.y += Math.abs(Math.sin(t * 5.2)) * 0.08; gus.userData.flap(t, k < 0.97);
     }
     gus.visible = gOn;
-    vis(glug, t, T0(GI) + 1.75, T0(GI) + D(GI) * 0.66 + 0.3); if (glug.visible) pop(glug, t, T0(GI) + 1.75);
+    vis(glug, t, T0(GI) + 3.15, T0(GI) + D(GI) * 0.82 + 0.4); if (glug.visible) pop(glug, t, T0(GI) + 3.15);
     vis(next, t, T0(G2) + 0.9, 1e9); if (next.visible) pop(next, t, T0(G2) + 0.9);
 
     // camera now, then HUD labels in screen space
@@ -369,7 +373,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(9), from: { pos: [-40, 2.2, LZ + 0.5], look: [0, 3.5, LZ] }, to: { pos: [-22, 2.6, LZ + 0.8], look: [10, 4, LZ] }, push: 0, drift: 0.05 })
     .follow(T0(10), (t, u) => { const k = ease.cruise(u), x = lerp(-62, -8, k); return { pos: [x, lerp(3.2, 5.0, k), LZ - 1.2], look: [x + 26, lerp(8.5, 6.5, k), LZ + 0.6] }; })
     .add({ t0: T0(12), orbit: { center: [CH.x, 0, CH.z + 7.5], radius: 30, radius2: 22, height: 24, height2: 17, a0: 0.45, a1: -0.35, lookY: -1 }, push: 0, drift: 0 })
-    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(18.5, 16.8, k), lerp(3.2, 3.6, k), lerp(LANE[1] - 1.0, LANE[1] - 1.5, k)], look: [lerp(8, 10, k), lerp(6.6, 6.2, k), LZ - 0.6] }; })
+    .follow(T0(13), (t, u) => { const gx = Math.min(GG.x, gusHop(t - T0(13))[0]), k = ease.cruise(u); return { pos: [Math.min(GG.x + 6.2, gx + 10) - 0.8 * k, AT + 3.0, LZ + 2.0 - 0.5 * k], look: [gx - 1.0, AT + 2.1, LZ] }; })
     .follow(T0(14), (t, u) => {   // stairs build, then follow the walker down to the well
       const u2 = clamp((t - T0(14)) / (T1(15) - T0(14)));
       const x = lerp(-96, -170, ease.inOut(u2)), y = lerp(6, SEA + 8, ease.inOut(u2));
@@ -385,13 +389,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // framing check for close shots
   const occ = [cl.upper, cl.sand, rim.walls];
-  [[[20, 3.3, LANE[1] - 1.3], [GG.x - 1, 4.8, GG.z]], [[gPer.x - 4, gPer.y + 3.5, gPer.z + 7], [gPer.x, gPer.y + 1, gPer.z]]].forEach(([a, b], n) => { scene.updateMatrixWorld(true); if (!kit.isClear(occ, a, b, 1)) console.error('blocked shot check', n); });
+  [[[GG.x + 8.5, AT + 2.2, LZ + 2.2], [GG.x, AT + 1, GG.z]], [[gPer.x - 4, gPer.y + 3.5, gPer.z + 7], [gPer.x, gPer.y + 1, gPer.z]]].forEach(([a, b], n) => { scene.updateMatrixWorld(true); if (!kit.isClear(occ, a, b, 1)) console.error('blocked shot check', n); });
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
 
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
   huds.filter(l => l.a > 0 && !stepLbls.includes(l)).forEach(l => sfx.push({ t: l.a, type: 'pop' }));
-  sfx.push({ t: T0(4) + 1.0, type: 'thud' }, { t: T0(6) + 1.0, type: 'thud' }, { t: T0(7) + D(7) * 0.45, type: 'thud' }, { t: T0(13) + 1.5, type: 'thud' }, { t: T0(12) + 1.6, type: 'ding' }, { t: stepB, type: 'ding' }, { t: T0(18) + 0.9, type: 'pop' });
+  sfx.push({ t: T0(4) + 1.0, type: 'thud' }, { t: T0(6) + 1.0, type: 'thud' }, { t: T0(7) + D(7) * 0.45, type: 'thud' }, { t: T0(13) + 2.8, type: 'thud' }, { t: T0(12) + 1.6, type: 'ding' }, { t: stepB, type: 'ding' }, { t: T0(18) + 0.9, type: 'pop' });
 
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
 }

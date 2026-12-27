@@ -177,7 +177,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cisWallM = M(0xcfc3ae, { transparent: true, opacity: 0.6, side: THREE.DoubleSide });
   const cis = new THREE.Group(); hero.add(cis); cis.visible = false;
   kit.box(cis, [3.8, 3.2, 6], 0, [0, -3.8, -5], { material: cisWallM });
-  const cisWater = kit.box(cis, [3.5, 1, 5.7], 0, [0, -3.7, -5], { material: M(0x4fa3d6, { emissive: 0x1a4f7a, emissiveIntensity: 0.45 }) });
+  const cisWater = kit.box(cis, [3.5, 1, 5.7], 0, [0, -3.7, -5], { material: M(0x3fa9ff, { emissive: 0x1f7fe0, emissiveIntensity: 0.9 }) });
   const grooveM = M(0x5fb3e8, { emissive: 0x2a7fc0, emissiveIntensity: 0.9 });
   const grooves = new THREE.Group(); hero.add(grooves); grooves.visible = false;
   for (const x of [-1.8, 0, 1.8]) kit.box(grooves, [0.22, 0.12, 3.3], 0, [x * 0.8, TIER + 0.05 - Math.abs(x) * 0.18, -1.6], { material: grooveM });
@@ -317,6 +317,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       else { px = a.side * (RAD + 0.45); py = SPR - (u - 0.6) / 0.4 * SPR; ang = Math.PI; }
       a.g.position.set(px, py, -0.4); a.g.rotation.set(0, 0, ang);
     });
+    family.forEach((p, n) => { p.position.z = -4 - n * 2 + Math.sin(t * 1.4 + n * 2) * 1.6; p.position.x = (n ? 0.8 : -0.9) + Math.sin(t * 0.9 + n) * 0.4; });
     // S9 quake + thermometer
     const qa = T0(9) + 0.2, qb = T0(9) + 1.8;
     const shake = t > qa && t < qb ? (1 - prog(t, qb - 0.5, 0.5)) : 0;
@@ -425,32 +426,32 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const fz = (u, y) => F(u, y);
   const hp = V3(0, HY, HZ);
   const kEnd = (timing.duration - T0(18)) / 6, ext = (a, b) => a.map((v, i) => v + (b[i] - v) / kEnd);
-  const fromF = [GUSF.x + 12, GUSF.y + 1.8 + 7.6, GUSF.z + 21], endF = [GUSF.x + 8, GUSF.y + 1.8 + 5.6, GUSF.z + 15];
+  const fromF = [GUSF.x + 17, GUSF.y + 1.8 + 7.6, GUSF.z + 18], endF = [GUSF.x + 5, GUSF.y + 1.8 + 5.6, GUSF.z + 16];
   const lookF0 = [GUSF.x, GUSF.y + 1.8 + 7.4, GUSF.z], lookF1 = [GUSF.x, GUSF.y + 1.8 + 5.4, GUSF.z];
   dir
     // S0 hook: race low along the cliff foot, rock wall filling the frame
-    .add({ t0: 0, from: { pos: Wa(-230, 3, fz(-230, 3) - 9), look: Wa(-190, 14, fz(-190, 14) - 1) }, to: { pos: Wa(-120, 9, fz(-120, 9) - 11), look: Wa(-80, 40, fz(-80, 40)) }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: 0, from: { pos: Wa(-270, 2.5, fz(-270, 2.5) - 5), look: Wa(-235, 10, fz(-235, 10) - 0.5) }, to: { pos: Wa(-60, 14, fz(-60, 14) - 6), look: Wa(-28, 48, fz(-28, 48)) }, ease: ease.linear, push: 0, drift: 0 })
     // S1 high above the bowl, then down to the 300 m rod
-    .add({ t0: T0(1), from: { pos: [300, 1500, R + 1100], look: [0, 0, R] }, to: Object.assign({}, { pos: Wa(ROD_U + 60, 70, fz(ROD_U, 0) - 150), look: Wa(ROD_U, 70, fz(ROD_U, 60)) }), ease: ease.inOut, push: 0, drift: 0.3 })
+    .add({ t0: T0(1), from: { pos: [300, 1500, R + 1100], look: [0, 0, R] }, to: { pos: Wa(ROD_U + 60, 70, fz(ROD_U, 0) - 150), look: Wa(ROD_U, 70, fz(ROD_U, 60)) }, ease: ease.inOut, push: 0, drift: 1.3 })
     // S2 naive village on the rim
     .add({ t0: T0(2), from: { pos: [-40, TOP + 11, ztop - 2], look: [-12, TOP + 2, ztop - 26] }, to: { pos: [34, TOP + 7, ztop - 6], look: [12, TOP + 2, ztop - 28] }, ease: ease.linear, push: 0, drift: 0.4 })
     // S3 boat with the lone beam, cliff behind
-    .add({ t0: T0(3), from: { pos: [-54, 5, 75], look: [-40, 4, 58] }, to: { pos: [26, 7, 74], look: [40, 6, 56] }, ease: ease.linear, push: 0, drift: 0.2 })
+    .add({ t0: T0(3), from: { pos: [-75, 6, 70], look: [-50, 12, 40] }, to: { pos: [62, 9, 68], look: [85, 18, 38] }, ease: ease.linear, push: 0, drift: 0.2 })
     // S4 ash layers settling
-    .add({ t0: T0(4), from: { pos: [hp.x - 9, hp.y + 9, hp.z + 12], look: [hp.x, hp.y + 3.5, hp.z - 1] }, to: { pos: [hp.x + 7, hp.y + 4, hp.z + 9], look: [hp.x, hp.y + 2.5, hp.z - 1] }, ease: ease.linear, push: 0.05, drift: 0.3 })
+    .add({ t0: T0(4), from: { pos: [hp.x - 11, hp.y + 10, hp.z + 12], look: [hp.x, hp.y + 3.5, hp.z - 1] }, to: { pos: [hp.x + 8, hp.y + 3.5, hp.z + 8], look: [hp.x, hp.y + 2.5, hp.z - 1] }, ease: ease.linear, push: 0.05, drift: 0.8 })
     // S5-S6 dig + front wall
-    .add({ t0: T0(5), from: { pos: [hp.x + 10, hp.y + 3, hp.z + 11], look: [hp.x, hp.y + 2, hp.z] }, to: { pos: [hp.x - 9, hp.y + 5, hp.z + 13], look: [hp.x, hp.y + 2.2, hp.z] }, ease: ease.linear, push: 0.1, drift: 0.5 })
+    .add({ t0: T0(5), from: { pos: [hp.x + 12, hp.y + 3, hp.z + 10], look: [hp.x, hp.y + 2, hp.z] }, to: { pos: [hp.x - 3, hp.y + 4, hp.z + 8], look: [hp.x, hp.y + 2.2, hp.z] }, ease: ease.linear, push: 0.1, drift: 0.7 })
+    .add({ t0: T0(6), from: { pos: [hp.x - 9, hp.y + 1.5, hp.z + 7], look: [hp.x, hp.y + 2.2, hp.z] }, to: { pos: [hp.x + 6, hp.y + 5.5, hp.z + 11], look: [hp.x, hp.y + 2.2, hp.z] }, ease: ease.linear, push: 0, drift: 0.7 })
     // S7-S8 x-ray: flat ceiling then vault (front three-quarter, looking into the room)
-    .add({ t0: T0(7), from: { pos: [hp.x + 6, hp.y + 5.5, hp.z + 10], look: [hp.x, hp.y + 2.2, hp.z - 3] }, to: { pos: [hp.x - 1, hp.y + 3.8, hp.z + 8], look: [hp.x, hp.y + 2.4, hp.z - 3] }, ease: ease.linear, push: 0, drift: 0.3 })
+    .add({ t0: T0(7), from: { pos: [hp.x + 9, hp.y + 6.5, hp.z + 10], look: [hp.x, hp.y + 2.2, hp.z - 3] }, to: { pos: [hp.x - 6, hp.y + 3.4, hp.z + 7.5], look: [hp.x, hp.y + 2.4, hp.z - 3] }, ease: ease.linear, push: 0, drift: 1.0 })
     // S9 quake + cool interior
-    .add({ t0: T0(9), from: { pos: [hp.x - 12, hp.y + 7, hp.z + 14], look: [hp.x, hp.y + 2, hp.z - 1] }, to: { pos: [hp.x - 4, hp.y + 2.8, hp.z + 6], look: [hp.x - 1, hp.y + 1.6, hp.z - 2] }, ease: ease.linear, push: 0, drift: 0.3 })
+    .add({ t0: T0(9), from: { pos: [hp.x - 15, hp.y + 8, hp.z + 15], look: [hp.x, hp.y + 2, hp.z - 1] }, to: { pos: [hp.x + 3, hp.y + 2.8, hp.z + 6], look: [hp.x - 0.5, hp.y + 1.8, hp.z - 2] }, ease: ease.linear, push: 0, drift: 0.6 })
     // S10 hot wall
-    .add({ t0: T0(10), from: { pos: [hp.x + 4, hp.y + 3.5, hp.z + 15], look: [hp.x, hp.y + 2.4, hp.z] }, to: { pos: [hp.x - 1.5, hp.y + 3, hp.z + 9], look: [hp.x, hp.y + 2.4, hp.z] }, ease: ease.linear, push: 0, drift: 0.3 })
+    .add({ t0: T0(10), from: { pos: [hp.x + 9, hp.y + 5, hp.z + 16], look: [hp.x, hp.y + 2.4, hp.z] }, to: { pos: [hp.x - 4, hp.y + 2.6, hp.z + 8], look: [hp.x, hp.y + 2.4, hp.z] }, ease: ease.linear, push: 0, drift: 0.6 })
     // S11 whitewash
     .add({ t0: T0(11), from: { pos: [hp.x - 3.5, hp.y + 2.5, hp.z + 10], look: [hp.x, hp.y + 2.3, hp.z] }, to: { pos: [hp.x + 3.5, hp.y + 3.5, hp.z + 11], look: [hp.x + 0.5, hp.y + 2.3, hp.z] }, ease: ease.linear, push: 0.05, drift: 0.2 })
     // S12-S13 rain, then x-ray of grooves and cistern
-    .add({ t0: T0(12), from: { pos: [hp.x + 9, hp.y + 11, hp.z + 13], look: [hp.x, hp.y + 3, hp.z - 1] }, to: { pos: [hp.x + 5, hp.y + 3, hp.z + 12], look: [hp.x, hp.y + 2.4, hp.z - 2] }, ease: ease.linear, push: 0, drift: 0.4 })
-    .add({ t0: T0(13), from: { pos: [hp.x + 8, hp.y + 1.5, hp.z + 12], look: [hp.x, hp.y - 0.5, hp.z - 3] }, to: { pos: [hp.x + 4, hp.y - 0.5, hp.z + 9], look: [hp.x, hp.y - 1.2, hp.z - 3] }, ease: ease.linear, push: 0, drift: 0.4 })
+    .add({ t0: T0(12), from: { pos: [hp.x + 13, hp.y + 13, hp.z + 15], look: [hp.x, hp.y + 3, hp.z - 1] }, to: { pos: [hp.x - 7, hp.y - 0.5, hp.z + 10], look: [hp.x, hp.y - 1.2, hp.z - 3] }, ease: ease.linear, push: 0, drift: 0.9 })
     // S14 stacking: crane up the tiers
     .add({ t0: T0(14), from: { pos: [25, YT - 4, faceZ(0, YT) + 40], look: [0, YT + 8, faceZ(0, YT + 8)] }, to: { pos: [-30, TOP + 6, faceZ(0, TOP) + 48], look: [0, YT + 28, faceZ(0, YT + 28)] }, ease: ease.linear, push: 0, drift: 0.3 })
     // S15 Gus gag
@@ -466,7 +467,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const ap = dir.apply.bind(dir), _r = V3(0, 0, 0), _u = V3(0, 0, 0), _f = V3(0, 0, 0), _m = new THREE.Matrix4();
   dir.apply = t => {
     const i = ap(t);
-    if (t < T0(1)) camera.rotateZ(lerp(0.3, -0.2, clamp(t / T0(1))) + Math.sin(t * 5) * 0.08);
+    if (t < T0(1)) camera.rotateZ(lerp(0.35, -0.25, clamp(t / T0(1))) + Math.sin(t * 6) * 0.13);
+    if ((t >= T0(7) && t < T0(9)) || (t >= T0(12) && t < T0(14))) camera.rotateZ(Math.sin(t * 1.7) * 0.07);
     if (t > T0(9) + 0.2 && t < T0(9) + 1.8) { const a = 1 - prog(t, T0(9) + 1.3, 0.5); camera.position.x += Math.sin(t * 61) * 0.25 * a; camera.position.y += Math.cos(t * 53) * 0.2 * a; }
     camera.updateMatrixWorld(true);
     _r.setFromMatrixColumn(camera.matrixWorld, 0); _u.setFromMatrixColumn(camera.matrixWorld, 1); camera.getWorldDirection(_f);

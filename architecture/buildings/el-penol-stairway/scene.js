@@ -320,12 +320,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const shake = u > 2.0 ? Math.sin(u * 9) * 0.35 : 0;
       gus.rotation.set(0, Math.PI / 2 + 0.35 + shake, 0);
       if (u > 1.0) { watch.visible = true; const kw = prog(t, T0(14) + 1.0, 0.35, ease.back);
-        watch.position.set(GS[0] + 0.25, GS[1] + 1.75 + 0.3 * kw, GS[2] + 1.15); watch.scale.setScalar(Math.max(0.01, kw)); watch.rotation.set(0, GA, Math.sin(u * 4) * 0.08);
+        const gr = gus.rotation.y; watch.position.set(gus.position.x + Math.cos(gr) * 1.25, gus.position.y + 1.15 + 0.15 * kw, gus.position.z - Math.sin(gr) * 1.25); watch.scale.setScalar(Math.max(0.01, kw)); watch.rotation.set(0, gr + Math.PI / 2, Math.sin(u * 4) * 0.08);
         watch.userData.hand.rotation.z = -u * 6; }
     } else if (t >= T0(18) - 0.05) {
       gOn = true; const k = prog(t, T0(18) - 0.05, 0.9, ease.out);
       gus.position.set(lerp(gPer.x - 4, gPer.x, k), lerp(gPer.y + 3, gPer.y, k), gPer.z);
-      gus.rotation.set(0, PA + Math.PI * 0.5 - 0.1 + Math.sin(t * 2.6) * 0.2 * (k > 0.98), 0); gus.scale.setScalar(1.3);
+      const ca = PA + Math.PI + lerp(0.2, 1.25, ease.cruise(clamp((t - T0(18)) / 6))); gus.rotation.set(0, ca - 0.8 - Math.PI / 2 + Math.sin(t * 2.6) * 0.2 * (k > 0.98), 0); gus.scale.setScalar(1.3);
       if (k > 0.98) gus.position.y += Math.abs(Math.sin(t * 5.2)) * 0.06;
       gus.userData.flap(t, k < 0.97);
     }
@@ -359,29 +359,29 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera, { drift: 0.3 }));
   const buildY = t => { const u = clamp((t - (T0(9) + 0.2)) / (T1(9) - 0.25 - T0(9) - 0.2)); return lerp(30, TOP, u); };
   dir.follow(0, (t, u) => {         // hook: rocket up the bare face from the crowd at the foot
-      const k = 0.4 * u + 0.6 * ease.inOut(u), y = lerp(1.8, 165, k);
-      const p = surfPt(0.3, y, lerp(34, 22, u)), l = surfPt(0.12, y + lerp(6, 26, Math.min(1, u * 3)), 0);
+      const k = 0.5 * u + 0.5 * ease.inOut(u), y = lerp(1.8, 180, k);
+      const p = surfPt(lerp(0.42, -0.2, u), y, lerp(30, 18, u)), l = surfPt(lerp(0.22, -0.4, u), y + lerp(6, 24, Math.min(1, u * 3)), 0);
       return { pos: p, look: l };
     })
-    .add({ t0: T0(1), from: { pos: [190, 40, 430], look: [0, 92, 0] }, to: { pos: [150, 70, 330], look: [0, 100, 0] }, push: 0, drift: 0.25 })
+    .add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 250, radius2: 185, height: 25, height2: 95, a0: 1.05, a1: 0.2, lookY: 100 }, push: 0, drift: 0 })
     .follow(T0(2), (t, u) => { const k = ease.cruise(u), y = lerp(18, 96, k); const p = surfPt(TL + 0.42, y, 46), l = surfPt(TL, y + 10, 4); return { pos: p, look: l }; })
     .follow(T0(4), (t, u) => { const k = ease.cruise(u), y = lerp(6, 120, k); const p = crackPt(lerp(-6, 6, k), y, DP + 26), l = crackPt(0, y + 32, 0); return { pos: p, look: l }; })
     .follow(T0(5), (t, u) => { const k = ease.cruise(u), y = lerp(10, 40, k); const p = crackPt(lerp(5, -4, k), y + 6, DP + 18), l = crackPt(0, y + 4, 2); return { pos: p, look: l }; })
     .follow(T0(6), (t, u) => { const k = ease.cruise(u), y = lerp(46, 60, k); const p = crackPt(lerp(-8, 6, k), y + 3, DP + 15), l = crackPt(0, y + 2, 2); return { pos: p, look: l }; })
     .follow(T0(7), (t, u) => { const k = ease.cruise(u); const p = crackPt(lerp(9, -7, k), lerp(12, 22, k), DP + 30), l = crackPt(0, 20, 1); return { pos: p, look: l }; })
-    .follow(T0(8), (t, u) => { const k = ease.cruise(u); const p = crackPt(lerp(-16, -6, k), lerp(40, 70, k), DP + lerp(45, 62, k)), l = crackPt(0, lerp(62, 82, k), 0); return { pos: p, look: l }; })
+    .follow(T0(8), (t, u) => { const k = ease.cruise(u); const p = crackPt(lerp(-34, 22, k), lerp(30, 78, k), DP + lerp(34, 48, k)), l = crackPt(0, lerp(55, 85, k), 0); return { pos: p, look: l }; })
     .follow(T0(9), (t, u) => { const y = buildY(t); const p = crackPt(lerp(-10, 10, u), y - 2, DP + 30), l = crackPt(0, y + 4, 1); return { pos: p, look: l }; })
-    .follow(T0(10), (t, u) => { const k = ease.cruise(u); const c = crackPt((pf0.u + pf1.u) / 2, (pf0.y + pf1.y) / 2, 1.2); const p = crackPt(lerp(-4, 3, k), lerp(pf0.y + 9, pf0.y + 6, k), DP + lerp(13, 9, k)); return { pos: p, look: [c[0], c[1] + 0.5, c[2]] }; })
-    .follow(T0(11), (t, u) => { const k = ease.cruise(u); const l = upWalk(sMeet); const p = crackPt(lerp(6, -6, k), l[1] + lerp(7, 9, k), DP + lerp(22, 17, k)); return { pos: p, look: [l[0], l[1] + 1.5, l[2]] }; })
+    .follow(T0(10), (t, u) => { const k = ease.cruise(u); const c = crackPt((pf0.u + pf1.u) / 2, (pf0.y + pf1.y) / 2, 1.2); const p = crackPt(lerp(-9, 8, k), lerp(pf0.y + 11, pf0.y + 5, k), DP + lerp(12, 8, k)); return { pos: p, look: [c[0], c[1] + 0.5, c[2]] }; })
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u); const l = upWalk(sMeet); const p = crackPt(lerp(16, -16, k), l[1] + lerp(4, 12, k), DP + lerp(15, 12, k)); return { pos: p, look: [l[0], l[1] + 1.5, l[2]] }; })
     .follow(T0(13), (t, u) => { const k = 0.3 * u + 0.7 * ease.inOut(u), s = lerp(0.1, 0.93, k); const q = upWalk(s), a = upWalk(Math.min(1, s + 0.04)); return { pos: [q[0] * 0.5, q[1] + 6, q[2] + 17], look: [a[0] * 0.5, a[1] + 1, a[2]] }; })
-    .follow(T0(14), (t, u) => { const k = ease.cruise(u), a = lerp(0.36, 0.26, k), d = lerp(21, 17, k); return { pos: [Math.sin(a) * d, TOP + lerp(3.4, 2.8, k), Math.cos(a) * d], look: [GS[0], TOP + 1.6, GS[2]] }; })
-    .follow(T0(15), (t, u) => { const k = ease.cruise(u), a = -0.3, d = lerp(20, 70, k); return { pos: [Math.sin(a) * d, TOP + 8 + 10 * k, Math.cos(a) * d], look: [Math.sin(a + 0.15) * 600, LAKE - 30, Math.cos(a + 0.15) * 600] }; })
-    .follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(-1.12, -1.32, k), d = lerp(260, 200, k); return { pos: [Math.sin(a) * d, lerp(70, 95, k), Math.cos(a) * d], look: [Math.sin(-1.27) * 60, 104, Math.cos(-1.27) * 60] }; })
-    .add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 380, radius2: 300, height: 60, height2: 120, a0: 0.75, a1: 0.25, lookY: 105 }, push: 0, drift: 0 })
+    .follow(T0(14), (t, u) => { const k = ease.cruise(u), a = lerp(0.75, -0.05, k), d = lerp(19, 15, k); return { pos: [Math.sin(a) * d, TOP + lerp(3.4, 2.8, k), Math.cos(a) * d], look: [GS[0], TOP + 1.6, GS[2]] }; })
+    .follow(T0(15), (t, u) => { const k = ease.cruise(u), a = lerp(-0.7, 0.1, k), d = lerp(24, 120, k); return { pos: [Math.sin(a) * d, TOP + 6 - 40 * k, Math.cos(a) * d], look: [Math.sin(a + 0.5) * 520, LAKE - 20, Math.cos(a + 0.5) * 520] }; })
+    .follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(-0.85, -1.55, k), d = lerp(230, 165, k); return { pos: [Math.sin(a) * d, lerp(70, 95, k), Math.cos(a) * d], look: [Math.sin(-1.27) * 60, 104, Math.cos(-1.27) * 60] }; })
+    .add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 330, radius2: 235, height: 40, height2: 120, a0: 1.25, a1: -0.15, lookY: 105 }, push: 0, drift: 0 })
     .follow(T0(18), (t, u) => {
       const k = ease.cruise(u), a = PA + lerp(-0.6, -0.15, k) * 0 , d = lerp(9.8, 8.1, k);
       // camera stands on the platform side of Gus, looking out over the lake through him
-      const ang = PA + Math.PI + lerp(0.55, 0.95, k);   // around Gus, starting inside the platform
+      const ang = PA + Math.PI + lerp(0.2, 1.25, k);   // around Gus, starting inside the platform
       return { pos: [gPer.x + Math.sin(ang) * d, gPer.y + lerp(2.9, 2.6, k), gPer.z + Math.cos(ang) * d], look: [gPer.x + 0.3, gPer.y + 3.0, gPer.z] };
     });
   dir.punch([t200, t1954, t5, t1970, T0(6) + 0.2, T0(9) + 0.7, t650, t740, T0(14) + 2.1, T0(17) + 0.4].filter(x => x != null).map(t => ({ t, amount: 6 })));

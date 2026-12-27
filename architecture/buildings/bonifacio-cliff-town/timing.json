@@ -1,5 +1,5 @@
 {
- "duration": 79.408,
+ "duration": 79.578,
  "sentences": [
   {
    "i": 0,
@@ -82,37 +82,37 @@
   {
    "i": 13,
    "t0": 55.226,
-   "t1": 59.363,
-   "text": "Gus carries a huge branch home upright, and the very first arch stops him dead."
+   "t1": 59.534,
+   "text": "Gus hops from arch to arch like stepping stones, and his last landing is a cat."
   },
   {
    "i": 14,
-   "t0": 59.483,
-   "t1": 63.571,
+   "t0": 59.654,
+   "t1": 63.741,
    "text": "Now the fun part: one hundred and eighty-seven steps cut down the cliff face."
   },
   {
    "i": 15,
-   "t0": 63.691,
-   "t1": 67.199,
+   "t0": 63.861,
+   "t1": 67.37,
    "text": "At the bottom waits a freshwater well, a second supply at sea level."
   },
   {
    "i": 16,
-   "t0": 67.319,
-   "t1": 71.323,
+   "t0": 67.49,
+   "t1": 71.493,
    "text": "For the grand finale, a fjord-like inlet behind the ridge hides the harbour."
   },
   {
    "i": 17,
-   "t0": 71.443,
-   "t1": 74.933,
+   "t0": 71.613,
+   "t1": 75.103,
    "text": "And that, my friend, is how you design Bonifacio in Corsica."
   },
   {
    "i": 18,
-   "t0": 75.053,
-   "t1": 78.588,
+   "t0": 75.223,
+   "t1": 78.758,
    "text": "Follow, and Gus picks the next building."
   }
  ]

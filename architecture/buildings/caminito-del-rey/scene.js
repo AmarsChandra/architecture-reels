@@ -80,7 +80,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     mergeChunks(scene, g, vcMat(), 150); }
   // moving water streaks + floating debris (river motion)
   const streaks = [];
-  { const r = rng(8); for (let n = 0; n < 70; n++) { const b = kit.box(scene, [3 + r() * 5, 0.06, 0.25], 0xe8f4fa, [0, 0, 0]); b.castShadow = false; streaks.push({ b, x0: r() * 700, z: -11 + r() * 22, v: 6 + r() * 5 }); } }
+  { const r = rng(8); for (let n = 0; n < 220; n++) { const b = kit.box(scene, [2 + r() * 4, 0.08, 0.3], 0xe8f4fa, [0, 0, 0]); b.castShadow = false; streaks.push({ b, x0: r() * 700, z: -12 + r() * 24, v: 6 + r() * 5, ph: r() * 6 }); } }
   // waterfalls (sheet + falling streaks)
   const falls = [];
   for (const [x, s] of [[WFX, -1], [WFX2, 1]]) {
@@ -232,6 +232,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const helmets = [0xffffff, 0xf2c14e, 0x4f8fd6, 0xe86a5c, 0x6cc3a0];
   const hikers = [];
   for (let n = 0; n < 34; n++) hikers.push({ p: walker(kit, scene, { helmet: helmets[n % 5], pack: [0x3a6ea5, 0x6b8f45, 0xc0623f, 0x55606b][n % 4] }), x0: -40 + hash(n, 1) * 190, v: (n % 2 ? 1 : -1) * (1.0 + hash(n, 2) * 0.5), lane: n % 2 ? -14.2 : -15.2 });
+  const fan = walker(kit, scene, { helmet: 0xf2c14e, pack: 0xc0623f }); fan.visible = false;
   const crossers = [0, 1, 2].map(n => walker(kit, scene, { helmet: helmets[(n + 2) % 5], pack: 0x3a6ea5 }));
 
   // helicopter with a bundle of planks on a long line
@@ -282,8 +283,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     setGolden(prog(t, T0(17) - 0.3, 1.6));
     // river level: rises in "small problem"
     const flood = prog(t, T0(3) + 0.3, 1.6) * (1 - prog(t, T0(4), 0.1));
-    river.position.y = 0.3 + 1.6 * flood;
-    streaks.forEach(s => { s.b.position.set(wrap(s.x0 + s.v * (1 + 1.2 * flood) * t, -360, 340), river.position.y + 0.04, s.z); });
+    river.position.y = 0.3 + 1.0 * flood;
+    streaks.forEach(s => { s.b.position.set(wrap(s.x0 + s.v * (1 + 1.5 * flood) * t, -360, 340), river.position.y + 0.04 + 0.25 * flood * Math.max(0, Math.sin(t * 3 + s.ph)), s.z); });
     falls.forEach(f => { f.st.forEach(q => { const y = TOP - 8 - wrap(q.o + t * 26, 0, TOP - 14); q.b.position.y = y; }); f.foam.forEach((b, n) => { const k = 1 + 0.35 * Math.sin(t * 7 + n); b.scale.set(k, k, k); b.position.y = river.position.y - 0.4; }); });
     turbines.forEach(w => (w.rotation.z = -t * 2.2));
     cars.forEach(c => { const x = wrap(c.x0 + c.v * t, 310, 900); c.c.position.set(x, 0, 34 + (c.v > 0 ? 1.4 : -1.4)); c.c.rotation.y = c.v > 0 ? 0 : Math.PI; });
@@ -294,8 +295,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     chanFlow.forEach((b, n) => { const x = wrap(-250 + n * 12.5 + t * 4, -250, 250); b.position.x = x; b.visible = x < lerp(-250, 250, ch); });
 
     // naive path tiles: appear S2, sink S3
-    tiles.forEach((b, n) => { const ta = T0(2) + 1.4 + n * 0.03; b.visible = t >= ta && t < T0(4); const sink = prog(t, T0(3) + 0.4 + (n % 9) * 0.12, 0.8); b.position.y = 0.4 - 2.4 * sink + (t < ta + 0.3 ? 1.5 * (1 - prog(t, ta, 0.3)) : 0); b.rotation.z = sink * (n % 2 ? 0.5 : -0.4); b.position.x = -160 + n * 2.2 + sink * 6; });
-    crew.forEach((w, n) => { w.visible = t >= T0(2) && t < T0(4); const x = -120 + n * 2.4 + (t - T0(2)) * 1.2; w.position.set(x, 0.8 + Math.abs(Math.sin(t * 8 + n)) * 0.06 - 1.4 * flood, -FZ + 2.6 + (n % 2) * 0.8); w.rotation.y = 0; });
+    tiles.forEach((b, n) => { const ta = T0(2) + 1.4 + n * 0.03; b.visible = t >= ta && t < T0(4); const sink = prog(t, T0(3) + 0.6 + ((n * 7) % 13) * 0.22, 0.9); b.position.y = 0.4 - 2.4 * sink + (t < ta + 0.3 ? 1.5 * (1 - prog(t, ta, 0.3)) : 0); b.rotation.z = sink * (n % 2 ? 0.5 : -0.4); b.position.x = -160 + n * 2.2 + sink * 6; });
+    crew.forEach((w, n) => { w.visible = t >= T0(2) && t < T0(4); const x = -120 + n * 2.4 + (t - T0(2)) * 1.2; w.position.set(x, 0.8 + Math.abs(Math.sin(t * 8 + n)) * 0.06 - 0.2 * flood, -FZ + 2.6 + (n % 2) * 0.8); w.rotation.y = 0; });
 
     // twist: glowing line sweeps along the wall
     const gl = prog(t, T0(4) + 0.6, D(4) - 0.8, ease.out);
@@ -362,8 +363,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     hikers.forEach((h, n) => {
       h.p.visible = t >= T0(14);
       const x = wrap(h.x0 + h.v * (t - T0(14)), -40, 150);
-      const near = (Math.abs(x - 22) < 3 && si === 15) || (si === 18 && Math.abs(x - 96) < 8);   // keep the Gus spots clear
-      h.p.position.set(near ? x + (si === 18 ? 16 : 6) : x, NY + Math.abs(Math.sin(t * 7 + n)) * 0.05, h.lane); h.p.rotation.y = h.v > 0 ? 0 : Math.PI;
+      const near = (Math.abs(x - 22) < 6 && si === 15) || (si === 18 && Math.abs(x - 96) < 8);   // keep the Gus spots clear
+      h.p.position.set(near ? x + (si === 18 ? 16 : 12) : x, NY + Math.abs(Math.sin(t * 7 + n)) * 0.05, h.lane); h.p.rotation.y = h.v > 0 ? 0 : Math.PI;
     });
     crossers.forEach((c, n) => { c.visible = t >= T0(16); const u = wrap((t - T0(16)) * 0.09 + n * 0.33, 0, 1), z = lerp(bz0, bz1, u); c.position.set(BX + (n % 2 ? 0.3 : -0.3), NY - 0.9 * Math.sin(Math.PI * u) + Math.abs(Math.sin(t * 7 + n)) * 0.05, z); c.rotation.y = -Math.PI / 2; });
 
@@ -380,11 +381,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else if (si >= 17 && t >= T0(18) - 0.01) {
       gus.visible = true; const u = t - T0(18);
       gus.position.set(96, NY + (u < 0.5 ? 0.6 * (1 - prog(t, T0(18), 0.5, ease.out)) : 0), -14.5);
-      gus.rotation.y = -1.0 + Math.sin(u * 2.5) * 0.08; gus.userData.flap(t, u < 0.5);
+      gus.rotation.y = 0.15 + Math.sin(u * 2.5) * 0.08; gus.userData.flap(t, u < 0.5);
     }
     const g = gus.position;
-    niceBubble.visible = si === 15 && t >= T0(15) + 2.0; if (niceBubble.visible) { niceBubble.position.set(g.x + 1.6, NY + 2.25, -15.2); pop(niceBubble, t, T0(15) + 2.0); }
-    nextBubble.visible = si === 18 && t >= T0(18) + 0.6; if (nextBubble.visible) { nextBubble.position.set(g.x + 0.32, NY + 0.32, g.z + 0.25); pop(nextBubble, t, T0(18) + 0.6); }
+    fan.visible = si === 15; fan.position.set(g.x - 1.3, NY, -15.25); fan.rotation.y = -0.3;
+    niceBubble.visible = si === 15 && t >= T0(15) + 2.0; if (niceBubble.visible) { niceBubble.position.set(g.x - 1.3, NY + 1.9, -15.25); pop(niceBubble, t, T0(15) + 2.0); }
+    nextBubble.visible = si === 18 && t >= T0(18) + 0.6; if (nextBubble.visible) { nextBubble.position.set(g.x + 0.05, NY + 0.2, g.z - 0.5); pop(nextBubble, t, T0(18) + 0.6); }
 
     // dimension rods
     dim100.visible = t >= T0(0) + 1.0 && t < T0(1); if (dim100.visible) kit.growRod(dim100, prog(t, T0(0) + 1.0, 1.2, ease.out));
@@ -417,8 +419,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: V(-150 - 30 * k, 97 - 6 * k, 9), look: V(-262, 66 + 6 * k, -13) }; });
   // S2 workers on the bank, naive path draws
   dir.follow(T0(2), (t, u) => { const wx = -116 + (t - T0(2)) * 1.2; return { pos: V(wx + 9 - 2 * u, 3.2 + 0.6 * u, -6 + 1.5 * u), look: V(wx + 1 - 3 * u, 1.4, -FZ + 2.4) }; });
-  // S3 small problem: low over the flood along the wall, tiles wash away
-  dir.follow(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: V(-100 - 22 * k, 3.2 + 0.8 * k, -7 + 1 * k), look: V(-130 - 10 * k, 1.0, -FZ + 1.5) }; });
+  // S3 small problem: looking down at the bank as the river swallows the stepping stones
+  dir.follow(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: V(-96 - 8 * k, 7.5 - 2 * k, -3 - 1 * k), look: V(-112 - 6 * k, 0.4, -FZ + 2) }; });
   // S4 twist: vertical rise up the wall to the path line
   dir.follow(T0(4), (t, u) => { const k = ease.inOut(u) * 0.8 + u * 0.2; return { pos: V(-30 + 14 * k, 6 + 104 * k, 9 - 2 * k), look: V(-10 + 4 * k, 30 + 72 * k, -FZ) }; });
   // S5-S6 close on the build head (rails, then slabs)
@@ -445,15 +447,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(13), (t, u) => { const k = ease.cruise(u); const hx = lerp(150, 104, ease.out(Math.min(1, (t - T0(13)) / (D(13) + 0.3)))); return { pos: V(80 - 4 * k, NY + 1 + 3 * k, -FZ + 8), look: V(hx, lerp(118, 112, k), -3) }; });
   // S14 2015: hikers on the boardwalk, crumbling old path right below
   dir.follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: V(4 + 14 * k, NY - 2.4 + 0.8 * k, -FZ + 6.5), look: V(14 + 12 * k, NY - 1.4, -FZ) }; });
-  // S15 Gus gag (camera hovers just outside the railing, above deck level)
-  dir.follow(T0(15), (t, u) => { const gx = 20 + (t - T0(15)) * 0.35; return { pos: V(gx + 2.6 - 0.7 * u, NY + 1.45 - 0.1 * u, -12.1 + 0.2 * u), look: V(gx + 0.5, NY + 0.55, -14.6) }; });
+  // S15 Gus gag (camera on the deck, low, beside him)
+  dir.follow(T0(15), (t, u) => { const gx = 20 + (t - T0(15)) * 0.35; return { pos: V(gx + 2.3 - 0.5 * u, NY + 0.95, -13.0), look: V(gx + 0.2, NY + 0.62, -14.4) }; });
   // S16 bridge: rise from low in the gorge
   dir.follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: V(BX - 48 + 14 * k, 50 + 58 * k, 4 - 2 * k), look: V(BX, 70 + 28 * k, 0) }; });
   // S17 reveal: golden sweep down the gorge toward the boardwalk and bridge
   dir.follow(T0(17), (t, u) => { const k = ease.cruise(u); return { pos: V(-10 + 60 * k, 150 - 38 * k, 6 - 2 * k), look: V(70 + 30 * k, NY - 10 + 6 * k, -4) }; });
-  // S18 Gus close, camera moving toward him
-  dir.follow(T0(18), (t, u) => { const k = ease.cruise(u); const d = 2.9 - 0.7 * k, a = 0.95 - 0.25 * k; return { pos: V(96 + Math.sin(a) * d, NY + 0.95 - 0.1 * k, -14.5 + Math.cos(a) * d), look: V(96 + 0.05, NY + 0.62, -14.5) }; });
-
+  // S18 Gus close, camera moving toward him (level, front three-quarter view)
+  dir.follow(T0(18), (t, u) => { const k = ease.cruise(u); const d = 2.6 - 0.45 * k, a = 0.5 - 0.12 * k; return { pos: V(96 + Math.cos(a) * d, NY + 0.8, -14.5 + Math.sin(a) * d), look: V(96, NY + 0.86, -14.5) }; });
   const P = [T0(3), T0(4), T0(9), T0(11), at(/^100/), at(/1901/), at(/1905/), at(/1921/), at(/2015/), at(/105/), T0(15) + 2.0, T0(17) + 0.6];
   dir.punch(P.filter(x => x != null).map(t => ({ t, amount: 6 })));
 
