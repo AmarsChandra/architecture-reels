@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Move On Up",
+  "artist": "Curtis Mayfield",
+  "year": 1970,
+  "bpm": 138.6,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Touch the Sky",
+  "artist": "Kanye West",
+  "year": 2005,
+  "bpm": 106.7,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.7698,
+ "pitch_st": -0.17,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 138.60 -> 106.70 BPM",
+  "search": "best    speed 0.7698 (77%)  pitch -0.17 st  linked -4.53  -> stretch+pitch   [mix vs song music]  score 0.582",
+  "controls": "control speed 1.0, pitch 0: 0.424, pitch +1.8: 0.291, pitch -2.2: 0.268   margin +0.158"
+ },
+ "map": {
+  "sample_t0": 3.079,
+  "song_t0": 19.889
+ }
+}

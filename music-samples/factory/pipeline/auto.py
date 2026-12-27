@@ -139,16 +139,16 @@ scenes = [
   'title': 'Same key' if same_key else f'Pitch it {pdir}',
   'panels': [{'label': M['sample']['artist'].upper(), 'tag': slowed, 'color': 'sample', 'peaks': 'stretch', 'range': f'{pct}%', 'playhead': False},
              {'label': M['sample']['artist'].upper(), 'tag': f'AS {M["song"]["artist"].upper()} USES IT', 'color': 'song', 'peaks': 'proc', 'range': st}],
-  'stats': [['SPEED', f'{pct}%'], ['PITCH', st, 'song']], 'fader': 0.6},
+  'stats': [['SPEED', f'{pct}%'], ['PITCH', 'same key' if same_key else st, 'song']], 'fader': 0.6},
  {'theme': 'song', 'step': 'STEP 3', 'audio': 'ab', 'dur': 8.0, 'thumb': 'song', 'title': 'Side by side',
   'panels': [{'label': M['sample']['artist'].upper(), 'tag': 'PROCESSED', 'color': 'sample', 'peaks': 'proc', 'range': ''},
              {'label': M['song']['artist'].upper(), 'tag': M['song']['title'].upper(), 'color': 'song', 'peaks': 'intro', 'range': ''}],
   'fader': [[round(4 * 60 / tg * k, 3), k % 2] for k in range(0, 9)]},
  {'type': 'card', 'track': 'song', 'audio': 'outro', 'dur': 10.0, 'step': 'IN THE SONG'},
- {'theme': 'song', 'step': 'RECAP', 'audio': 'outro', 'dur': 9.0, 'thumb': 'sample', 'title': f'{pct}% · {st}',
+ {'theme': 'song', 'step': 'RECAP', 'audio': 'outro', 'dur': 9.0, 'thumb': 'sample', 'title': f'{pct}% · ' + ('same key' if same_key else st),
   'panels': [{'label': M['sample']['artist'].upper(), 'tag': M['sample']['title'].upper(), 'color': 'sample', 'peaks': 'sample_src', 'len': 7.5, 'range': bpm_s, 'playhead': False},
              {'label': M['song']['artist'].upper(), 'tag': M['song']['title'].upper(), 'color': 'song', 'peaks': 'outro', 'range': bpm_g}],
-  'stats': [['SPEED', f'{pct}%', 'song'], ['PITCH', st, 'song']], 'cta': 'Which beat should I take apart next?', 'fader': [[0, 1], [4, 0.5]]},
+  'stats': [['SPEED', f'{pct}%', 'song'], ['PITCH', 'same key' if same_key else st, 'song']], 'cta': 'Which beat should I take apart next?', 'fader': [[0, 1], [4, 0.5]]},
 ]
 if M.get('speed_unverified'):
     scenes = [x for x in scenes if x.get('step') != 'STEP 1']
