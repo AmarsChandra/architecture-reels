@@ -42,6 +42,16 @@ python3 render.py tracks/<slug>               # final → tracks/<slug>/video.mp
 2. Post it to TikTok or Reels with the caption as written. The format is `Title ~ Artist Released on Label in Year coordinates: x, y`, with the blurb in front if there is one.
 3. Put the post's URL in `track.json` as `"video_url"`, then run `python3 export_site.py`. The website then shows a "Watch the video" button for that song.
 
+## Continuous production
+`tool/pipeline/worker.sh` runs reel production without stopping. It takes songs from `tool/pipeline/queue.txt`, which is local and not committed. For each song it fetches the track, renders the reel, and pushes `videos/<slug>.mp4` with its caption and `track.json`.
+```bash
+cd tool && for i in 1 2 3; do setsid nohup pipeline/worker.sh $i >/dev/null 2>&1 </dev/null & done
+```
+- Queue line format: `Artist|Title|Genre|Country|Year|Label|Album hint|Blurb`. The last two fields are optional.
+- The fetcher only accepts a Deezer result by that artist with that title. It skips live, karaoke and cover versions, and songs already on the map.
+- The log in `tool/pipeline/worker.log` records each song as PUSHED, SKIP or FAIL.
+- An hourly scheduled check in the Claude session refills the queue, restarts workers if needed, and spot-checks a recent reel.
+
 ## Website
 Run `python3 export_site.py`, then `cd site && python3 -m http.server`. The site is plain static files, ready to host at musicmap.fm.
 Set `"domain"` in `config.json` once the domain is live; it then appears on the outro and in the site footer.
