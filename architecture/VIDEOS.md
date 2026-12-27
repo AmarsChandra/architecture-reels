@@ -1,6 +1,6 @@
 # All videos
 
-412 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+413 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -154,6 +154,7 @@
 | [Halley VI Research Station](videos/halley-vi-station.mp4) | Brunt Ice Shelf, Antarctica | 2012 | 79 s | [source](buildings/halley-vi-station/) |
 | [Hallgrímskirkja](videos/hallgrimskirkja.mp4) | Reykjavík | 1986 | 80 s | [source](buildings/hallgrimskirkja/) |
 | [Hang Nga Guesthouse (Crazy House)](videos/crazy-house.mp4) | Da Lat, Vietnam | 1990 | 68 s | [source](buildings/crazy-house/) |
+| [Hanging Houses of Cuenca (Casas Colgadas)](videos/cuenca-hanging-houses.mp4) | Cuenca | 14th-15th century | 80 s | [source](buildings/cuenca-hanging-houses/) |
 | [Hanging Temple (Xuankong Temple)](videos/hanging-temple.mp4) | Hunyuan County, Datong, Shanxi | 491 | 74 s | [source](buildings/hanging-temple/) |
 | [Hanok houses with ondol floor heating](videos/hanok-ondol.mp4) | Korea |  | 81 s | [source](buildings/hanok-ondol/) |
 | [Harbin Opera House](videos/harbin-opera-house.mp4) | Harbin | 2015 | 74 s | [source](buildings/harbin-opera-house/) |

@@ -7,7 +7,7 @@
   {"claim": "Town still inhabited on its original Inca layout; many compounds continuously occupied since the Inca period; best-preserved Inca rural settlement", "source": "https://www.unm.edu/~gbawden/324-IncReg/324-IncReg.htm"},
   {"claim": "Built in the 15th century, so roughly five hundred years of continuous use", "value": 500, "derived": true, "source": "https://www.wikipedia.com/wiki/Ollantaytambo"},
   {"claim": "Orthogonal layout: four longitudinal streets crossed by seven parallel streets", "value": [4, 7], "source": "https://www.wikipedia.com/wiki/Ollantaytambo"},
-  {"claim": "Each block (cancha/kancha) is surrounded by alleys and holds two independent kancha units, each with rooms around a courtyard and a single entrance", "value": 2, "source": "https://en.wikipedia.org/wiki/Inca_kancha"},
+  {"claim": "Each block (cancha/kancha) is surrounded by alleys and holds two independent kancha units, each with rooms around a courtyard and a single entrance (one door each)", "value": [2, 1], "source": "https://en.wikipedia.org/wiki/Inca_kancha"},
   {"claim": "Narrow stone-paved streets with stone water channels; a canal still supplies water to the town", "source": "https://roughguides.com/peru/cusco-and-around/the-sacred-valley/ollantaytambo-and-around"},
   {"claim": "Town population about 3,050 (2017 census), spoken as about three thousand", "value": 3000, "derived": true, "source": "https://www.citypopulation.de/en/peru/cusco/urubamba/0813060001__ollantaytambo"},
   {"claim": "Storehouses (qollqas) built on the Pinkuylluna hillside opposite the temple hill, where higher altitude means more wind and lower temperature, protecting the stored food; they have ventilation", "source": "https://www.wikipedia.com/wiki/Ollantaytambo"},

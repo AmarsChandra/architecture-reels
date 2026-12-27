@@ -1,0 +1,75 @@
+{
+ "building": "Caminito del Rey",
+ "city": "Málaga (Desfiladero de los Gaitanes, near El Chorro)",
+ "architect": "Sociedad Hidroeléctrica del Chorro (original, 1901-1905); restoration by Luis Machuca (2015)",
+ "year": 1905,
+ "facts": [
+  {
+   "claim": "The walkway is pinned along the walls of the Desfiladero de los Gaitanes gorge near El Chorro, Málaga province",
+   "source": "https://en.wikipedia.org/wiki/Caminito_del_Rey"
+  },
+  {
+   "claim": "The walkway is about 1 metre wide and rises more than 100 metres above the river",
+   "value": [1, 100],
+   "source": "https://en.wikipedia.org/wiki/Caminito_del_Rey"
+  },
+  {
+   "claim": "The path was built between 1901 and 1905",
+   "value": [1901, 1905],
+   "source": "https://www.andalucia.com/province/malaga/el-chorro/caminito-del-rey-history.htm"
+  },
+  {
+   "claim": "The Sociedad Hidroeléctrica del Chorro owned the Gaitanejo and El Chorro falls/hydro plants and built a water channel between them; a maintenance path ran along the channel for the workers",
+   "value": 2,
+   "source": "https://www.barcelo.com/guia-turismo/es/espana/malaga/que-ver/caminito-del-rey/"
+  },
+  {
+   "claim": "The original path was made of concrete resting on steel rails supported by the rock wall",
+   "source": "https://en.wikipedia.org/wiki/Caminito_del_Rey"
+  },
+  {
+   "claim": "King Alfonso XIII crossed the walkway in 1921 for the inauguration of the Conde del Guadalhorce dam, and it took its present name ('the King's little path')",
+   "value": 1921,
+   "source": "https://en.wikipedia.org/wiki/Caminito_del_Rey"
+  },
+  {
+   "claim": "The path decayed over decades, with sections missing, and access was closed/restricted from 2000",
+   "value": 2000,
+   "source": "https://www.smithsonianmag.com/travel/worlds-most-dangerous-trail-reopens-week-180954747/"
+  },
+  {
+   "claim": "It reopened in March 2015 after about four years of repairs and renovation",
+   "value": 2015,
+   "source": "https://www.smithsonianmag.com/travel/worlds-most-dangerous-trail-reopens-week-180954747/"
+  },
+  {
+   "claim": "The new walkway system is built of timber and stainless steel (mesh, cables, anchors, struts/brackets; wooden beams and decking); anchors set in drilled holes with resin; a helicopter was used for transport; the timber deck is cut to the rock at each point; the original 1905 balconies are kept below as industrial archaeology",
+   "source": "https://www.iaph.es/revistaph/index.php/revistaph/article/download/3807/3825"
+  },
+  {
+   "claim": "Restoration by architect Luis Machuca in timber and stainless steel; in places more than 100 m above the river",
+   "source": "https://arquitecturaviva.com/obras/recuperacion-del-caminito-del-rey"
+  },
+  {
+   "claim": "The suspension bridge of the 2015 route is 32 m long and 105 m above the river",
+   "value": [32, 105],
+   "source": "https://www.mites.gob.es/itss/ITSS/ITSS_Descargas/Sala_de_comunicaciones/Noticias/2015/Adj_not_port_20151126.pdf"
+  },
+  {
+   "claim": "Visitors must wear the helmet provided at the entrance for the whole route",
+   "source": "https://caminodelrey.es/caminito-del-rey-rules-and-regulations/"
+  },
+  {
+   "claim": "Derived: closed from 2000 to 2015 = 15 years",
+   "value": 15,
+   "derived": true,
+   "source": "derived from closure (2000) and reopening (2015)"
+  },
+  {
+   "claim": "Derived: the 1905 path was about 110 years old when the new one opened in 2015",
+   "value": 110,
+   "derived": true,
+   "source": "derived: 2015 - 1905"
+  }
+ ]
+}
