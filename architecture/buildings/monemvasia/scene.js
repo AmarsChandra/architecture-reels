@@ -35,6 +35,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     foamL.push({ p: [x, 0.15, z], s: [3 + (n % 3), 0.2, 1.2], r: -a + Math.PI / 2, ph: n * 0.37 });
   }
   const foamM = M(0xf6fbff);
+  // whitecaps + low gulls along the hook path (sentence 0 only)
+  const capsL = [], rC2 = rng(77);
+  for (let n = 0; n < 4600; n++) { const x = -130 + rC2() * 410, z = 20 + rC2() * 100; if (hBase(x, z) > -5.5) continue; capsL.push({ p: [x, 0.12, z], s: [1.2 + rC2() * 2.8, 0.25, 0.5 + rC2() * 0.6], r: rC2() * 0.6, c: rC2() < 0.5 ? 0xffffff : 0x9fd0e6 }); }
+  const caps = inst(scene, M(0xffffff), capsL, null, false);
+  const hookGulls = []; for (let n = 0; n < 16; n++) { const g = new THREE.Group(); scene.add(g); const gm2 = kit.mat(0xf7f7f2); g.add(new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.35, 0.35), gm2)); const wl = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 3.2), gm2); g.add(wl); g.scale.setScalar(1.3); hookGulls.push({ g, wl, x0: -60 + n * 17, y: 3 + (n % 4) * 2.2, z: 50 + (n % 5) * 6 + (n % 2) * 3, ph: n }); }
   const foam = inst(scene, foamM, foamL, null, false);
 
   // ---------------- mainland (north) ----------------
@@ -257,8 +262,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const spoutG = kit.box(gHouse, [0.45, 0.45, 2.4], 0xb5653a, [2.5, 6.4, 4.6]); spoutG.rotation.x = 0.25;
   kit.box(gHouse, [1.3, 2.2, 0.2], 0x4a3a2e, [-1.5, 0, 3.05]); kit.box(gHouse, [1.1, 1.3, 0.2], 0x4a3a2e, [1.8, 3.2, 3.05]);
   const SPOUT_TIP = V3(GH.x + 2.5, GH.y + 6.05, GH.z + 5.8);
-  const oneDrop = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 8), M(0x7cc7ff, { emissive: 0x2a7fc0, emissiveIntensity: 0.6 })); scene.add(oneDrop); oneDrop.visible = false;
-  const drySparkles = []; for (let n = 0; n < 6; n++) drySparkles.push(kit.box(scene, [0.18, 0.18, 0.18], 0, [0, 0, 0], { material: M(0x7cc7ff, { emissive: 0x2a7fc0, emissiveIntensity: 0.6 }) }));
+  // Gus's leaf umbrella + the glaring neighbours (sentence 15)
+  const GUSG = V3(GH.x + 1.5, 0, GH.z + 8); GUSG.y = hBase(GUSG.x, GUSG.z) - 0.2;
+  const leaf = new THREE.Group(); scene.add(leaf); leaf.visible = false;
+  const leafTop = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 6), M(0x5fae4a, { roughness: 0.7 })); leafTop.scale.set(1.9, 0.18, 1.3); leafTop.position.y = 2.1; leafTop.castShadow = true; leaf.add(leafTop);
+  kit.rod(leaf, [0, 0, 0], [0, 2.1, 0], 0.05, 0x4a7a33);
+  const glarers = [];
+  [[-5, 3], [5.5, 2], [-3, -4.5], [4, -4], [0, 6]].forEach(([dx, dz], n) => { const p = kit.person(scene, [GUSG.x + dx, GUSG.y, GUSG.z + dz], 1.15); p.visible = false; kit.box(p, [0.45, 0.7, 0.45], 0xb5653a, [0.4, 0.75, 0.2]); glarers.push({ p, dx, dz }); });
+  const splashes = []; for (let n = 0; n < 16; n++) splashes.push({ m: kit.box(scene, [0.15, 0.15, 0.15], 0, [0, 0, 0], { material: M(0xdbeeff) }), ph: n / 16 });
 
   // causeway + bridge (sentence 16)
   const CWX = -160, CZ0 = SHORE + 2, CZ1 = 2;
@@ -280,8 +291,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- Gus, overlays ----------------
   const gus = kit.pigeon(scene, 2.2); gus.visible = false;
-  const bubShower = kit.bubble(scene, 'Shower time!', [0, 0, 0], 2.4); bubShower.visible = false;
-  const bubDrop = kit.bubble(scene, 'One drop?!', [0, 0, 0], 2.4); bubDrop.visible = false;
+  const bubHey = kit.bubble(scene, "That's OUR rain!", [0, 0, 0], 1); bubHey.visible = false;
+  const bubOops = kit.bubble(scene, 'Oops.', [0, 0, 0], 1); bubOops.visible = false;
   const bubSee = kit.bubble(scene, 'I can see you!', [0, 0, 0], 6); bubSee.visible = false;
   const bubEmpty = kit.bubble(scene, 'Empty rock?', [0, 0, 0], 6); bubEmpty.visible = false;
   const bubDry = kit.bubble(scene, 'Dry!', [0, 0, 0], 2); bubDry.visible = false;
@@ -293,6 +304,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hud = [];
   const H_ = (text, a, b, yf, hf, opts) => { const s = kit.label(scene, text, [0, 0, 0], 1, opts); s.visible = false; hud.push({ s, a, b, yf, hf, ar: s.scale.x / s.scale.y }); return s; };
   const B_ = (s, a, b, yf, hf, xf) => { s.visible = false; hud.push({ s, a, b, yf, hf, xf, ar: s.scale.x / s.scale.y }); };
+  B_(bubHey, T0(15) + 1.9, T1(15) - 0.2, 0.25, 0.08, 0.22); B_(bubOops, T0(15) + 3.3, T0(16), 0.7, 0.065, 0.55);
   B_(bubSee, T0(3) + 1.0, T0(4), 0.68, 0.06, 0.3); B_(bubEmpty, T0(5) + 0.5, T0(6), 0.68, 0.06, 0.3);
   H_('375 AD', T0(1) + 0.4, T1(1), 0.2, 0.06);
   H_('NO SPRING', T0(11) + 0.6, T1(11), 0.2, 0.05);
@@ -314,6 +326,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // focus the shadow camera near the action
     const fx = t < T0(2) ? -60 : t < T0(6) ? 0 : t < T0(16) ? 40 : t < T0(18) ? -100 : 40;
     focusSun(fx, t >= T0(3) && t < T0(4) || t >= T0(5) && t < T0(6) ? -40 : 20);
+    caps.visible = t < T0(1); hookGulls.forEach(o => { o.g.visible = t < T0(1); if (!o.g.visible) return; o.g.position.set(o.x0 + t * 16, o.y + Math.sin(t * 3 + o.ph) * 0.6, o.z); o.wl.rotation.x = Math.sin(t * 10 + o.ph) * 0.6; });
     // sea texture
     chop.position.set(Math.sin(t * 0.9) * 6, 0, Math.cos(t * 0.7) * 3);
     foamL.forEach((o, i) => setI(foam, i, [o.p[0], 0.15 + Math.max(0, Math.sin(t * 2.2 + o.ph)) * 0.25, o.p[2]], [o.s[0] * (0.7 + 0.5 * Math.abs(Math.sin(t * 1.3 + o.ph))), 0.2, o.s[2]], o.r));
@@ -392,7 +405,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     thirsty.rotation.y = -0.8 + Math.sin(t * 2.5) * 0.5;
     vis(bubDry, t, T0(11) + 1.2, T1(11)); bubDry.position.set(WELL.x + 3.2, WELL.y + 2.8, WELL.z + 1.4); if (bubDry.visible) pop(bubDry, t, T0(11) + 1.2);
     gutters.visible = spouts.visible = t >= T0(12);
-    const raining = t >= T0(12) && t < T1(13) + 0.3;
+    const raining = (t >= T0(12) && t < T1(13) + 0.3) || (t >= T0(15) && t < T0(16));
     gutMat.emissiveIntensity = raining ? 0.8 + Math.sin(t * 12) * 0.2 : 0;
     gutMat.color.setHex(raining ? 0x5fa8d8 : 0x8a4b2e);
     rain.visible = raining;
@@ -401,7 +414,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     shellM.opacity = 1 - 0.8 * xr; shellM.depthWrite = xr < 0.4; heroRoofM.opacity = 1 - 0.6 * xr;
     cisWater.scale.y = Math.max(0.05, 1.6 * prog(t, T0(13) + 0.6, D(13), ease.linear) + (t >= T1(13) ? 1.6 : 0) * 0 ); cisWater.position.y = 0.1 + cisWater.scale.y / 2 - 0.5 + 0.5;
     drops.forEach((d, n) => {
-      const onD = raining && t >= T0(12) + 0.3; d.m.visible = onD; if (!onD) return;
+      const onD = raining && t >= T0(12) + 0.3 && t < T0(15); d.m.visible = onD; if (!onD) return;
       const u = ((t - T0(12)) * 0.8 + d.ph) % 1;
       if (u < 0.25) d.m.position.set(-hw / 2 + (u / 0.25) * (PIPE_X + hw / 2), hh + 0.2, hd / 2 + 0.5);
       else if (u < 0.85) d.m.position.set(PIPE_X, hh - ((u - 0.25) / 0.6) * (hh - 0.9), hd / 2 + 0.95);
@@ -414,34 +427,35 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       c.water.scale.y = Math.max(0.05, 4.2 * (t < T0(14) ? 0.15 : 0.15 + 0.85 * k)); c.water.position.y = 0.3 + c.water.scale.y / 2;
     });
 
-    // S15 Gus gag: waits under the spout, one drop
+    // S15 Gus gag: shelters from the rain under a leaf; the town glares
     let gOn = false;
-    const dropT = T0(15) + 2.3;
+    const glareT = T0(15) + 1.7;
     if (t >= T0(15) && t < T0(16)) {
-      gOn = true;
-      const k = prog(t, T0(15), 0.7, ease.out);
-      const base = V3(SPOUT_TIP.x, GH.y, SPOUT_TIP.z + 0.2);
-      const hit = t >= dropT + 0.35;
-      gus.position.set(base.x + lerp(-10, 0, k), base.y + lerp(8, 0, k) + (hit ? -Math.max(0, Math.sin((t - dropT - 0.35) * 10)) * 0.15 : 0), base.z + lerp(6, 0, k));
-      const sq = hit ? 1 - 0.25 * Math.exp(-(t - dropT - 0.35) * 5) : 1;
-      gus.scale.set(2.2, 2.2 * sq, 2.2);
-      gus.rotation.set(0, 0.9 + (t > T0(15) + 0.8 && !hit ? Math.sin(t * 6) * 0.25 : 0), hit ? 0 : 0.35 * prog(t, T0(15) + 0.8, 0.3));
-      gus.userData.flap(t, k < 0.98 || (t > T0(15) + 0.9 && t < T0(15) + 1.6));
+      gOn = true; gus.scale.setScalar(2.2);
+      const k = prog(t, T0(15), 0.6, ease.out);
+      gus.position.set(GUSG.x + lerp(-8, 0, k), GUSG.y + lerp(6, 0, k), GUSG.z + lerp(5, 0, k));
+      const shrink = t > glareT + 0.6 ? prog(t, glareT + 0.6, 0.5) : 0;
+      gus.rotation.set(0, 0.6 + Math.sin(t * 3) * 0.15 * (1 - shrink), 0);
+      gus.scale.set(2.2, 2.2 * (1 - 0.18 * shrink), 2.2);
+      gus.userData.flap(t, k < 0.98);
     } else if (t >= T0(19)) {
       gOn = true; gus.scale.setScalar(3);
       const k = prog(t, T0(19), 0.6, ease.out);
       gus.position.set(GUSF.x + lerp(6, 0, k), GUSF.y + lerp(5, 0, k), GUSF.z);
       gus.rotation.set(0, -0.35 + Math.sin(t * 2.4) * 0.1, 0);
-      gus.userData.flap(t, k < 0.98);
+      const u19 = t - T0(19); gus.userData.flap(t, k < 0.98 || (u19 > 1.4 && u19 < 1.9) || (u19 > 2.8 && u19 < 3.2));
     }
+    leaf.visible = t >= T0(15) + 0.5 && t < T0(16);
+    if (leaf.visible) { const k = prog(t, T0(15) + 0.5, 0.4, ease.back); leaf.scale.setScalar(2.2 * Math.max(1e-3, k)); leaf.position.set(gus.position.x + 0.3, gus.position.y + 0.2, gus.position.z); leaf.rotation.z = Math.sin(t * 2.5) * 0.12; }
+    splashes.forEach(o => { o.m.visible = leaf.visible; if (!o.m.visible) return; const u = (t * 2.2 + o.ph) % 1, a = o.ph * 6.28; o.m.position.set(gus.position.x + Math.cos(a) * (2 + u * 3), gus.position.y + 4.9 + Math.sin(u * Math.PI) * 1.4, gus.position.z + Math.sin(a) * (2 + u * 3)); });
+    glarers.forEach((g, n) => {
+      g.p.visible = t >= T0(15) && t < T0(16);
+      const face = Math.atan2(-(gus.position.x - g.p.position.x), -(gus.position.z - g.p.position.z));
+      const k = prog(t, glareT + n * 0.08, 0.35);
+      g.p.rotation.y = lerp(face + 2.2, face, k) + Math.PI;
+      g.p.position.y = GUSG.y + (t > glareT && t < glareT + 0.4 ? Math.sin((t - glareT) * 8) * 0.25 : 0);
+    });
     gus.visible = gOn;
-    const dk = prog(t, dropT, 0.35, ease.in);
-    oneDrop.visible = t >= dropT - 0.4 && t < dropT + 0.4;
-    oneDrop.position.set(SPOUT_TIP.x, lerp(SPOUT_TIP.y - 0.3, GH.y + 2.6, dk), SPOUT_TIP.z + 0.2);
-    oneDrop.scale.setScalar(t < dropT ? 0.4 + 0.6 * prog(t, dropT - 0.4, 0.4) : 1);
-    drySparkles.forEach((s, n) => { const u = t - dropT - 0.35; s.visible = u > 0 && u < 0.6 && t < T0(16); if (!s.visible) return; const a = n / 6 * Math.PI * 2; s.position.set(SPOUT_TIP.x + Math.cos(a) * u * 3, GH.y + 2.6 + Math.sin(u * 5) * 1.2, SPOUT_TIP.z + 0.2 + Math.sin(a) * u * 3); });
-    vis(bubShower, t, T0(15) + 0.8, dropT); bubShower.position.set(SPOUT_TIP.x + 1.6, GH.y + 3.4, SPOUT_TIP.z + 1); if (bubShower.visible) pop(bubShower, t, T0(15) + 0.8);
-    vis(bubDrop, t, dropT + 0.5, T0(16)); bubDrop.position.set(SPOUT_TIP.x + 1.6, GH.y + 3.4, SPOUT_TIP.z + 1); if (bubDrop.visible) pop(bubDrop, t, dropT + 0.5);
 
     // S3/S5 bubbles on the mainland shore
     
@@ -469,41 +483,41 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = new Director(camera, { push: 0.25, drift: 0.5 });
   // the last shot runs past the end of the video (Director gives it 6 s): extrapolate so the end frame lands on endF
   const kEnd = (timing.duration - T0(19)) / 6, ext = (a, b) => a.map((v, i) => v + (b[i] - v) / kEnd);
-  const fromF = [GUSF.x + 34, GUSF.y + 1.8 + 6.0, GUSF.z + 26], endF = [GUSF.x + 7, GUSF.y + 1.8 + 4.8, GUSF.z + 17.5];
+  const fromF = [GUSF.x + 44, GUSF.y + 1.8 + 6.0, GUSF.z + 28], endF = [GUSF.x + 7, GUSF.y + 1.8 + 4.8, GUSF.z + 17.5];
   const gzM = gm;
   const HW = V3(...HO.p);
   const fwdX = Math.sin(HO.r), fwdZ = Math.cos(HO.r);
   dir
     // S0 hook: race low along the bare south cliff, then tilt up
-    .add({ t0: 0, from: { pos: [150, 4, 64], look: [110, 20, 28] }, to: { pos: [-60, 34, 56], look: [-95, 44, 20] }, ease: ease.linear, push: 0, drift: 0.6 })
+    .add({ t0: 0, from: { pos: [235, 2.6, 74], look: [190, 7, 42] }, to: { pos: [-70, 3.6, 80], look: [-115, 11, 50] }, ease: ease.linear, push: 0, drift: 0 })
     // S1 the neck and the quake
     .add({ t0: T0(1), from: { pos: [-285, 55, -170], look: [-160, 4, -55] }, to: { pos: [-225, 30, -120], look: [-150, 2, -45] }, push: 0.1, drift: 0.6 })
     // S2 houses on the north rim
     .add({ t0: T0(2), from: { pos: [-95, 72, -84], look: [-65, 59, -42] }, to: { pos: [60, 68, -82], look: [80, 58, -40] }, ease: ease.linear, push: 0, drift: 0.8 })
     // S3 from the mainland, sliding past the crowd
-    .add({ t0: T0(3), from: { pos: [-40, 7.5, SHORE - 22], look: [0, 44, -40] }, to: { pos: [34, 8, SHORE - 14], look: [0, 46, -40] }, ease: ease.linear, push: 0, drift: 0.6 })
+    .add({ t0: T0(3), from: { pos: [-40, 4.6, SHORE - 13], look: [0, 44, -40] }, to: { pos: [34, 5, SHORE - 12], look: [0, 46, -40] }, ease: ease.linear, push: 0, drift: 0.6 })
     // S4 houses fly over: high orbit
     .add({ t0: T0(4), orbit: { center: [20, 0, 0], radius: 150, radius2: 105, height: 130, height2: 90, a0: -1.3, a1: 0.7, lookY: 35 } })
     // S5 mainland POV again: bare rock
-    .add({ t0: T0(5), from: { pos: [36, 8, SHORE - 22], look: [0, 44, -40] }, to: { pos: [-34, 7.5, SHORE - 14], look: [0, 46, -40] }, ease: ease.linear, push: 0, drift: 0.6 })
+    .add({ t0: T0(5), from: { pos: [36, 5, SHORE - 13], look: [0, 44, -40] }, to: { pos: [-34, 4.6, SHORE - 12], look: [0, 46, -40] }, ease: ease.linear, push: 0, drift: 0.6 })
     // S6 skim along the ledge
     .add({ t0: T0(6), from: { pos: [-60, 8, zw(-60) + 16], look: [-20, 6, zw(-20) - 6] }, to: { pos: [95, 7, zw(95) + 13], look: [125, 5, zw(125) - 6] }, ease: ease.linear, push: 0, drift: 0.1 })
     // S7 wall rises, town packs in
-    .add({ t0: T0(7), from: { pos: [112, 16, zw(112) + 30], look: [80, 6, zw(80) - 6] }, to: { pos: [-5, 13, zw(-5) + 26], look: [25, 7, zw(25) - 8] }, ease: ease.linear, push: 0, drift: 0.6 })
+    .add({ t0: T0(7), from: { pos: [112, 16, zw(112) + 30], look: [80, 6, zw(80) - 6] }, to: { pos: [-5, 13, zw(-5) + 26], look: [25, 7, zw(25) - 8] }, ease: ease.linear, push: 0, drift: 1.0 })
     // S8 over the lanes, rooftop height
     .add({ t0: T0(8), from: { pos: [8, 30, zw(8) + 2], look: [22, 3, zw(22) - 8.4] }, to: { pos: [52, 29, zw(52) + 2], look: [66, 3, zw(66) - 8.4] }, ease: ease.linear, push: 0, drift: 0.25 })
     // S9-S10 up the cliff to the plateau, upper town and path
     .add({ t0: T0(9), from: { pos: [24, 9, zw(24) + 18], look: [4, 16, zb(4)] }, to: { pos: [80, 95, 105], look: [30, 42, 10] }, push: 0, drift: 1.1 })
     // S11-S12 on the plateau: orbit the dry well, rise over the roofs as the rain starts
-    .add({ t0: T0(11), orbit: { center: [WELL.x, WELL.y, WELL.z], radius: 12, radius2: 40, height: 6, height2: 28, a0: 0.2, a1: 4.2, lookY: 2 } })
+    .add({ t0: T0(11), orbit: { center: [WELL.x, WELL.y, WELL.z], radius: 12, radius2: 40, height: 6, height2: 28, a0: 0.2, a1: 5.4, lookY: 2 } })
     // S13 hero house x-ray
     .add({ t0: T0(13), from: { pos: [HW.x + 15 * fwdX + 11, 8, HW.z + 15 * fwdZ], look: [HW.x, 5.5, HW.z] }, to: { pos: [HW.x + 12 * fwdX - 2, 6.5, HW.z + 12 * fwdZ], look: [HW.x, 5, HW.z] }, push: 0.05, drift: 0.5 })
     // S14 public cisterns
     .add({ t0: T0(14), orbit: { center: [-14, 57, -12], radius: 52, radius2: 38, height: 34, height2: 24, a0: -0.7, a1: 0.7, lookY: 0 } })
     // S15 Gus gag
-    .add({ t0: T0(15), from: { pos: [SPOUT_TIP.x + 11, GH.y + 4.5, SPOUT_TIP.z + 9], look: [SPOUT_TIP.x, GH.y + 2.8, SPOUT_TIP.z] }, to: { pos: [SPOUT_TIP.x + 2, GH.y + 3.6, SPOUT_TIP.z + 9.5], look: [SPOUT_TIP.x, GH.y + 2.6, SPOUT_TIP.z] }, push: 0.1, drift: 1.1 })
+    .add({ t0: T0(15), orbit: { center: [GUSG.x, GUSG.y, GUSG.z], radius: 15, radius2: 10, height: 6, height2: 4.5, a0: 1.9, a1: -0.2, lookY: 2.6 }, ease: ease.linear })
     // S16-S17 causeway grows, then down beside the walkers at the rock end
-    .add({ t0: T0(16), from: { pos: [-245, 44, SHORE - 60], look: [CWX, 0, SHORE + 30] }, to: { pos: [-176, 7, -32], look: [CWX + 2, 3, -6] }, ease: ease.linear, push: 0, drift: 0.9 })
+    .add({ t0: T0(16), orbit: { center: [CWX, 3, -30], radius: 52, radius2: 22, height: 28, height2: 7, a0: -2.7, a1: -0.95, lookY: 0 }, ease: ease.linear })
     // S18 golden reveal along the seaward side
     .add({ t0: T0(18), from: { pos: [-80, 22, 120], look: [-40, 24, 40] }, to: { pos: [130, 16, 95], look: [105, 20, 40] }, ease: ease.linear, push: 0, drift: 0.4 })
     // S19 Gus on the sea wall, camera moving in alongside
@@ -513,6 +527,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const ap = dir.apply.bind(dir), _r = V3(0, 0, 0), _u = V3(0, 0, 0), _f = V3(0, 0, 0), _m = new THREE.Matrix4();
   dir.apply = t => {
     const i = ap(t);
+    if (t < T0(1)) camera.rotateZ(lerp(0.32, -0.22, clamp(t / T0(1))) + Math.sin(t * 5.5) * 0.1);
     if (t > quakeA && t < quakeB) { const a = 1 - prog(t, quakeB - 0.8, 0.8); camera.position.x += Math.sin(t * 61) * 1.6 * a; camera.position.y += Math.cos(t * 53) * 1.2 * a; }
     camera.updateMatrixWorld(true);
     _r.setFromMatrixColumn(camera.matrixWorld, 0); _u.setFromMatrixColumn(camera.matrixWorld, 1); camera.getWorldDirection(_f);
@@ -533,12 +548,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // punch-zooms on punchlines and numbers
   const W = words || [];
   const at = (re, after = 0) => (W.find(w => w.s >= after && re.test(w.w)) || {}).s;
-  dir.punch([at(/^(three|375)/i, T0(1)), T0(3), at(/^two|^2/i, T0(8)), at(/hundred|^100/i, T0(9)), T0(12), at(/^three|^3/i, T0(14)), T0(15) + 2.65, T0(17) + 0.3, T0(18) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
+  dir.punch([at(/^(three|375)/i, T0(1)), T0(3), at(/^two|^2/i, T0(8)), at(/hundred|^100/i, T0(9)), T0(12), at(/^three|^3/i, T0(14)), T0(15) + 1.8, T0(17) + 0.3, T0(18) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
-  [T0(1) + 0.4, T0(3) + 1.0, T0(4) + 0.6, T0(5) + 0.5, T0(8) + 0.9, T0(9) + 1.5, T0(11) + 0.6, T0(13) + 0.3, T0(14) + 0.5, T0(15) + 0.8, T0(15) + 2.8, T0(17) + 0.3, T0(18) + 0.5, T0(19) + 0.5].forEach(t => sfx.push({ t, type: 'pop' }));
-  sfx.push({ t: quakeA, type: 'thud' }, { t: quakeA + 0.8, type: 'thud' }, { t: T0(7) + 0.3, type: 'thud' }, { t: T0(10) + 0.3, type: 'thud' }, { t: T0(15) + 2.65, type: 'ding' }, { t: T0(16) + 2.0, type: 'ding' });
+  [T0(1) + 0.4, T0(3) + 1.0, T0(4) + 0.6, T0(5) + 0.5, T0(8) + 0.9, T0(9) + 1.5, T0(11) + 0.6, T0(13) + 0.3, T0(14) + 0.5, T0(15) + 1.9, T0(15) + 3.3, T0(17) + 0.3, T0(18) + 0.5, T0(19) + 0.5].forEach(t => sfx.push({ t, type: 'pop' }));
+  sfx.push({ t: quakeA, type: 'thud' }, { t: quakeA + 0.8, type: 'thud' }, { t: T0(7) + 0.3, type: 'thud' }, { t: T0(10) + 0.3, type: 'thud' }, { t: T0(15) + 1.7, type: 'ding' }, { t: T0(16) + 2.0, type: 'ding' });
 
   // labels draw on top
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });

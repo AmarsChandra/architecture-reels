@@ -87,7 +87,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // rim parapet at the west end (Gus's perch) + low walls near the stairs
   const GP = { x: -109.5, z: -1.2 };
   kit.box(scene, [7, 1.05, 1.0], 0xe6dcc7, [GP.x, 0, GP.z]);
-  kit.box(scene, [1.0, 1.05, 14], 0xe6dcc7, [GP.x - 3.5, 0, GP.z - 7]);
 
   // ---------------- stairway down the cliff ----------------
   const ST = { x0: -112, x1: -176, n: 94 };
@@ -133,10 +132,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const strollers = [];
   for (let n = 0; n < 18; n++) strollers.push({ p: kit.person(scene, [0, 0, 0]), x0: n * 23, v: n % 2 ? 1.2 : -1.1, r: 6 + (n % 4) * 3 });
   const climber = kit.person(scene, [0, 0, 0]);
+  const nearG = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ g: gull(scene), r: 3 + n * 1.0, h: 5 + (n % 3) * 1.8, w: (n % 2 ? 1 : -1) * (0.6 + n * 0.07), a0: n * 1.1 }));
+  const endWalk = [0, 1, 2, 3, 4, 5, 6].map(n => ({ p: kit.person(scene, [0, 0, 0]), x0: n * 5, v: n % 2 ? 1.3 : -1.2, z: -5.5 - (n % 3) * 1.4 }));
 
   // ---------------- single-beat props ----------------
   const gauge = arrow(kit, scene, 0xffc93a, 0.7), gauge2 = arrow(kit, scene, 0xffc93a, 0.7);
-  const ovh = arrow(kit, scene, 0xff6b3d, 0.6);
+  const ovh = arrow(kit, scene, 0xff6b3d, 1.0);
   // falling chunks off the lip (S6)
   const chunks = [], rC = rng(19), rockM = kit.mat(0xe7e1d2, { flatShading: true });
   for (let n = 0; n < 14; n++) { const m = new THREE.Mesh(new THREE.DodecahedronGeometry(0.8 + rC() * 1.4, 0), rockM); m.castShadow = true; scene.add(m); chunks.push({ m, x: 62 + n * 4.5 + rC() * 2, d: rC() * 2.5, ys: -4 - rC() * 18 }); }
@@ -243,7 +244,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     gauge.userData.set([-14, SEA + 0.5, 14], [-14, -1.5, 14], g1);
     gauge2.userData.set([-14, -1.5, 14], [-14, SEA + 0.5, 14], g1);
     // overhang arrow (S5): from the notch back wall out to the lip
-    ovh.userData.set([20, -12, faceZ(-63, 20) - 0.5], [20, -12, faceZ(-10, 20) + 0.5], t >= T0(5) && t < T0(6) ? prog(t, t20 - 0.5, 0.7, ease.out) : 0);
+    ovh.userData.set([20, SEA + 2.6, faceZ(-63, 20) + 0.6], [20, SEA + 2.6, faceZ(-10, 20) + 0.5], t >= T0(5) && t < T0(6) ? prog(t, t20 - 0.5, 0.7, ease.out) : 0);
 
     // waves + splashes (always)
     foam.forEach(f => { const u = ((t * 0.35 * f.sp + f.ph) % 1); const z0 = faceZ(SEA + 0.5, f.x, 1); f.m.position.set(f.x, SEA + 0.12, z0 + 26 - 24 * u); f.m.scale.set(1, 1, 1 + u); f.m.visible = u < 0.95; });
@@ -255,6 +256,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     cars.forEach(c => { const x = -320 + (((c.x0 + c.v * t) % 600) + 600) % 600; c.c.position.set(x, -64.6, -250 + (c.v > 0 ? 1.5 : -1.5)); c.c.rotation.y = c.v > 0 ? 0 : Math.PI; });
     gulls.forEach(b => { const a = b.a0 + b.w * t; b.g.position.set(b.cx + Math.cos(a) * b.r, b.cy + Math.sin(t * 1.1 + b.a0) * 2, b.cz + Math.sin(a) * b.r); b.g.rotation.y = -a - (b.w > 0 ? Math.PI / 2 : -Math.PI / 2) + Math.PI; b.g.userData.flap(t + b.a0); });
 
+    nearG.forEach(b => { const a = b.a0 + b.w * t; b.g.visible = t >= T0(17); b.g.position.set(-103 + Math.cos(a) * b.r, b.h + Math.sin(t * 1.4 + b.a0) * 0.8, -3 + Math.sin(a) * b.r * 0.5); b.g.rotation.y = -a - (b.w > 0 ? Math.PI / 2 : -Math.PI / 2) + Math.PI; b.g.userData.flap(t + b.a0); });
+    endWalk.forEach(w => { const x = -128 + (((w.x0 + w.v * t) % 21) + 21) % 21; w.p.position.set(x, Math.abs(Math.sin(t * 8 + w.x0)) * 0.08, w.z); w.p.rotation.y = w.v > 0 ? 0 : Math.PI; });
     // walkers in lane A (jugs in S10)
     walkers.forEach(w => { const x = -100 + (((w.x0 + w.v * t) % 200) + 200) % 200; w.p.position.set(x, Math.abs(Math.sin(t * 8 + w.x0)) * 0.08, LZ + w.off * 0.9); w.p.rotation.y = w.v > 0 ? 0 : Math.PI; w.jug.visible = t >= T0(9) && t < T0(10); });
     strollers.forEach(s => { const a = s.x0 + s.v * t / s.r; s.p.position.set(CH.x + Math.cos(a) * s.r * 1.4, 0, CH.z + 22 + Math.sin(a) * s.r * 0.8); s.p.rotation.y = -a; });
@@ -333,7 +336,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else if (t >= T0(G2) - 0.05) {
       gOn = true; gus.scale.setScalar(1);
       const k = prog(t, T0(G2) - 0.05, 0.9, ease.out);
-      gus.position.set(lerp(gPer.x - 5, gPer.x, k), lerp(gPer.y + 3, gPer.y, k), gPer.z); gus.rotation.set(0, -1.27 + Math.sin(t * 2.2) * 0.12 * (k > 0.98), 0); gus.userData.flap(t, k < 0.97);
+      gus.position.set(lerp(gPer.x - 5, gPer.x, k), lerp(gPer.y + 3, gPer.y, k), gPer.z); gus.rotation.set(0, -1.27 + Math.sin(t * 2.6) * 0.22 * (k > 0.98), 0); if (k > 0.98) gus.position.y += Math.abs(Math.sin(t * 5.2)) * 0.08; gus.userData.flap(t, k < 0.97);
     }
     gus.visible = gOn;
     vis(glug, t, T0(GI) + D(GI) * 0.62, T0(GI + 1)); if (glug.visible) pop(glug, t, T0(GI) + D(GI) * 0.62);
@@ -352,14 +355,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera, { drift: 0.4 }));
   dir.follow(0, (t, u) => {     // hook: skim the surf along the cliff toward the town
-      const k = ease.cruise(u), x = lerp(250, 20, k), y = lerp(-58, -14, ease.inOut(u)), z = lerp(30, 58, k);
-      return { pos: [x, y, z], look: [x - 60, lerp(-30, 2, u), faceZ(-30, x - 60) - 4] };
+      const k = 0.6 * u + 0.4 * ease.inOut(u), x = lerp(240, -30, k), y = lerp(-52, -8, ease.inOut(u)), z = lerp(11, 30, u * u);
+      return { pos: [x, y, z], look: [x - 34, lerp(-46, 4, u), faceZ(-30, x - 34) - 4] };
     })
     .add({ t0: T0(1), from: { pos: [8, 10, 66], look: [-14, -2, -4] }, to: { pos: [2, -30, 70], look: [-14, -58, 0] }, push: 0.05, drift: 0.3 })
     .add({ t0: T0(2), orbit: { center: [-5, 6, -6], radius: 88, radius2: 52, height: 40, height2: 22, a0: 0.25, a1: -0.35, lookY: 4 }, push: 0, drift: 0 })
     .add({ t0: T0(3), from: { pos: [46, -20, 46], look: [10, -36, 0] }, to: { pos: [30, -44, 34], look: [4, -48, -2] }, push: 0.05, drift: 0.45 })
-    .add({ t0: T0(4), from: { pos: [38, SEA + 4, 30], look: [8, SEA + 4, -6] }, to: { pos: [18, SEA + 2.5, 16], look: [0, SEA + 3, -10] }, push: 0.05, drift: 0.5 })
-    .add({ t0: T0(5), from: { pos: [44, SEA + 3, 40], look: [18, -14, 0] }, to: { pos: [30, SEA + 6, 26], look: [16, -10, 0] }, push: 0.05, drift: 0.4 })
+    .add({ t0: T0(4), from: { pos: [70, SEA + 6, 15], look: [40, SEA + 3, -8] }, to: { pos: [8, SEA + 3.5, 11], look: [-24, SEA + 4, -10] }, push: 0, drift: 0.1 })
+    .add({ t0: T0(5), from: { pos: [74, -34, 48], look: [20, -40, -4] }, to: { pos: [46, -50, 34], look: [18, -46, -4] }, push: 0, drift: 0.25 })
     .add({ t0: T0(6), from: { pos: [150, 22, 56], look: [100, -8, -6] }, to: { pos: [120, 14, 38], look: [92, -10, -6] }, push: 0.05, drift: 0.3 })
     .add({ t0: T0(7), from: { pos: [116, -14, 44], look: [86, -20, 0] }, to: { pos: [104, -18, 26], look: [84, -20, 0] }, push: 0.05, drift: 0.5 })
     .add({ t0: T0(8), orbit: { center: [80, 0, -8], radius: 70, radius2: 50, height: 40, height2: 30, a0: 0.8, a1: 0.2, lookY: 4 }, push: 0, drift: 0 })
@@ -375,7 +378,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(16), from: { pos: [70, 40, -130], look: [-30, -62, -215] }, to: { pos: [150, 120, -70], look: [-50, -60, -225] }, push: 0, drift: 0.2 })
     .add({ t0: T0(17), from: { pos: [70, -30, 90], look: [-10, -10, -10] }, to: { pos: [40, -10, 64], look: [-20, -4, -8] }, push: 0, drift: 0.3 })
     .follow(T0(18), (t, u) => {
-      const k = ease.cruise(u), a = lerp(-0.3, -0.68, k), d = lerp(11.2, 9.9, k);
+      const k = ease.cruise(u), a = lerp(0.05, -1.0, k), d = lerp(9.8, 8.1, k);
       return { pos: [gPer.x + Math.sin(a) * d, gPer.y + lerp(2.9, 2.6, k), gPer.z + Math.cos(a) * d], look: [gPer.x + 0.3, gPer.y + 3.0, gPer.z] };
     });
   dir.punch([t70, T0(3) + 2.4, t20, t200, t33, t2, t20c, t500, stepB - 0.6, T0(17) + 0.4].filter(x => x != null).map(t => ({ t, amount: 6 })));

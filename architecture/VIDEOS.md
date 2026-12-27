@@ -1,6 +1,6 @@
 # All videos
 
-411 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+412 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -133,6 +133,7 @@
 | [Gate of the Orient (Gate to the East)](videos/gate-of-the-orient.mp4) | Suzhou, China | 2016 | 66 s | [source](buildings/gate-of-the-orient/) |
 | [Gateshead Millennium Bridge](videos/gateshead-millennium-bridge.mp4) | Newcastle-Gateshead | 2001 | 80 s | [source](buildings/gateshead-millennium-bridge/) |
 | [Gateway Arch](videos/gateway-arch.mp4) | St. Louis | 1965 | 77 s | [source](buildings/gateway-arch/) |
+| [Gjirokaster stone houses (kule tower houses)](videos/gjirokaster-stone-houses.mp4) | Gjirokaster, Albania | 17th-19th century | 80 s | [source](buildings/gjirokaster-stone-houses/) |
 | [Gol Gumbaz](videos/gol-gumbaz.mp4) | Bijapur (Vijayapura), Karnataka, India | c. 1626-1656 | 80 s | [source](buildings/gol-gumbaz/) |
 | [Golden Bridge](videos/golden-bridge-ba-na.mp4) | Ba Na Hills, near Da Nang |  | 80 s | [source](buildings/golden-bridge-ba-na/) |
 | [Golden Gate Bridge](videos/golden-gate-bridge.mp4) | San Francisco | 1937 | 79 s | [source](buildings/golden-gate-bridge/) |

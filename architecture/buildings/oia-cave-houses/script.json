@@ -1,0 +1,26 @@
+{
+ "slug": "oia-cave-houses",
+ "title": "How the cave houses of Oia were designed",
+ "sentences": [
+  {"text": "You need homes for a whole town on a sheer cliff, on an island with almost no trees.", "visual": "fast low flight up the dark caldera cliff from the sea, boats, label NO TREES"},
+  {"text": "A huge eruption long ago blew out the middle of this island, leaving a flooded bowl.", "visual": "high orbit over the ring-shaped island, sea fills the bowl, label CALDERA"},
+  {"text": "Its inner wall is a cliff about three hundred metres tall.", "visual": "camera rises along the layered cliff, red rod grows, label 300 m"},
+  {"text": "So you start simple, and build normal houses with timber beams and flat roofs.", "visual": "box houses with beams pop up on the rim, beams drop in"},
+  {"text": "Small problem. There's barely any timber here, so every beam has to come in by boat.", "visual": "lonely boat with a single beam crossing the caldera, label NO TIMBER, houses fade"},
+  {"text": "Here's the twist. The cliff is built from soft layers of volcanic ash and pumice.", "visual": "close on cliff, coloured ash bands slide in layer by layer"},
+  {"text": "So instead of building a house, you dig one straight into the cliff.", "visual": "workers with picks, rock plug shrinks back, arched opening appears"},
+  {"text": "Locals call these yposkafa, and the only wall you build is the front.", "say": "Locals call these ee-POSS-kah-fah, and the only wall you build is the front.", "visual": "front wall with door and window rises in the opening, label YPOSKAFA"},
+  {"text": "But a flat ceiling of soft ash would sag and crumble without beams.", "visual": "x-ray: flat ceiling sags, chunks fall, label CRUMBLE"},
+  {"text": "Easy fix. Carve the ceiling into a barrel vault, so the weight curves down into the walls.", "visual": "x-ray: vault forms, arrows flow around the arch into the walls, label NO BEAMS"},
+  {"text": "That curved shell is thought to ride out earthquakes better, and the rock keeps rooms cool.", "visual": "cliff shakes, vault stays, then thermometer inside low, label COOL INSIDE"},
+  {"text": "Trouble is, the one wall facing the sun still bakes all afternoon.", "visual": "front wall glows hot orange, heat shimmer"},
+  {"text": "So you coat everything in white lime, which bounces the sunlight straight back.", "visual": "whitewash sweeps across the fronts, sun rays bounce off, label REFLECTS HEAT"},
+  {"text": "Now the fun part. Fresh water is scarce here, so every drop of rain counts.", "visual": "rain clouds, rain falls on the vaulted roofs, label FEW SPRINGS"},
+  {"text": "Grooves on the curved roofs steer the rain into a cistern under the house.", "visual": "x-ray: drops run along roof channels down into an underground cistern that fills"},
+  {"text": "For the grand finale, you stack the houses up the cliff, so one family's roof is the next family's terrace.", "visual": "houses stack in tiers up the cliff, roofs become terraces and stair paths, people walk on them"},
+  {"text": "Gus the pigeon parks on a quiet little roof, just as a whole tour group marches across it.", "visual": "Gus on a roof, line of people walking single file across, stepping around him, bubble"},
+  {"text": "Today the white homes run for about two kilometres along the rim.", "visual": "long fly along the rim of white houses and blue domes, label 2 km"},
+  {"text": "And that, my friend, is how you design the Oia cave houses in Santorini.", "say": "And that, my friend, is how you design the Eee-ah cave houses in Santorini.", "visual": "golden hour hero shot of the cliff village, title OIA CAVE HOUSES, subtitle Santorini · Greece"},
+  {"text": "Follow, and Gus picks the next building.", "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.", "visual": "Gus on a whitewashed terrace wall, camera pushes in alongside, Next? bubble"}
+ ]
+}

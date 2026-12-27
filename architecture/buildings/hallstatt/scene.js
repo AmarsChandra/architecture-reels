@@ -161,7 +161,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   // hook buoys (close detail for the low flight)
   const buoys = [];
-  for (let i = 0; i < 44; i++) { const g = new THREE.Group(); scene.add(g); const s = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), L.fm(kit, i % 2 ? 0xf2c14e : 0xffffff)); s.position.y = 0.2; g.add(s); kit.box(g, [0.12, 1.2, 0.12], 0x333333, [0, 0.4, 0]); g.position.set(-156 + i * 3.1, 0, -20 + 4.6 * (i / 44) + (i % 2 ? 2.6 : -2.6) + Math.sin(i) * 0.6); buoys.push(g); }
+  for (let i = 0; i < 90; i++) { const g = new THREE.Group(); scene.add(g); const s = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), L.fm(kit, i % 2 ? 0xf2c14e : 0xffffff)); s.position.y = 0.2; g.add(s); kit.box(g, [0.12, 1.2, 0.12], 0x333333, [0, 0.4, 0]); g.position.set(-176 + i * 1.6, 0, -20 + 4.6 * (i / 90) + (i % 2 ? 1.9 : -1.9) * (1 + (i % 3) * 0.35) + Math.sin(i) * 0.4); s.scale.setScalar(0.8 + (i % 4) * 0.15); buoys.push(g); }
 
   // ---------------- S1-S2 helpers ----------------
   const lNoRoom = kit.label(scene, 'NO ROOM!', [20, 30, -18], 5);
@@ -495,8 +495,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const G = GF;
   // S0 hook: skim low over the lake past buoys and boats toward the village strip, then rise toward the cliff
   dir.follow(0, (t) => {
-    const u = t / T0(1), x = lerp(-164, -30, ease.inOut(u) * 0.3 + u * 0.7), y = 1.5 + 16 * Math.max(0, u - 0.55) ** 2 * 2.5;
-    return { pos: [x, y, -20 + 4.6 * u + Math.sin(t * 2.2) * 0.8], look: [x + 30, y + 0.5 + 26 * Math.max(0, u - 0.5) ** 1.5, -14 + 10 * u + Math.sin(t * 1.3) * 4] };
+    const u = t / T0(1), x = lerp(-180, -30, ease.inOut(u) * 0.2 + u * 0.8), y = 1.1 + 16 * Math.max(0, u - 0.55) ** 2 * 2.5;
+    return { pos: [x, y, -20 + 4.6 * u + Math.sin(t * 2.2) * 0.8], look: [x + 30, y - 0.6 + 26 * Math.max(0, u - 0.5) ** 1.5, -14 + 10 * u + Math.sin(t * 1.6) * 7] };
   })
     .add({ t0: T0(1), from: { pos: [-44, 36, -60], look: [12, -8, -10] }, to: { pos: [-16, 22, -38], look: [18, -4, -16] }, ease: ease.linear, push: 0, drift: 0.45 })
     .add({ t0: T0(3), from: { pos: [-34, 5, -26], look: [20, 10, 6] }, to: { pos: [-40, 46, -22], look: [30, 32, 6] }, ease: ease.inOut, push: 0, drift: 0.25 })

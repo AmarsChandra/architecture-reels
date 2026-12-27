@@ -1,0 +1,64 @@
+{
+ "building": "Oia cave houses (yposkafa)",
+ "city": "Oia, Santorini (Thira), Greece",
+ "architect": "Vernacular (anonymous local builders)",
+ "year": null,
+ "facts": [
+  {
+   "claim": "Santorini's caldera is about 12 x 7 km with steep cliffs about 300 m high on three sides (some sources give 150-350 m; max ~330 m at Imerovigli)",
+   "value": 300,
+   "source": "https://en.wikipedia.org/wiki/Santorini_caldera ; https://greeka.com/cyclades/santorini/sightseeing/santorini-caldera/"
+  },
+  {
+   "claim": "The caldera was left by a huge Bronze Age (Minoan) eruption; the sea flooded the collapsed centre afterwards (no date or casualties spoken)",
+   "source": "https://science.nasa.gov/earth/earth-observatory/santorinis-hidden-worlds-154523 ; https://www.earth.ox.ac.uk/2016/11/post-eruptive-flooding-of-santorini-caldera-and-implications-for-tsunami-generation/"
+  },
+  {
+   "claim": "Oia extends for almost 2 km along the northern edge of the caldera, about 70-100 m above sea level",
+   "value": 2,
+   "source": "https://en.wikipedia.org/wiki/Oia,_Greece"
+  },
+  {
+   "claim": "Spoken as 'about two kilometres' (village length, rounded)",
+   "value": "2 km",
+   "derived": true,
+   "source": "https://en.wikipedia.org/wiki/Oia,_Greece"
+  },
+  {
+   "claim": "Timber was scarce on the island and had to be imported, which pushed builders toward vaulted structures",
+   "source": "https://santorini.gr/architecture-art-culture/"
+  },
+  {
+   "claim": "Yposkafa ('dug under') cave houses are excavated into the soft volcanic pumice/tuff layers of the caldera cliff or ravine slopes; only the open front is closed with a thin built wall",
+   "source": "https://flore.unifi.it/retrieve/e398c378-fb60-179a-e053-3705fe0a4cff/Versus_10.pdf ; https://www.studiomatrx.org/architecture-canon/santorini-cave-dwellings ; https://www.showcaves.com/english/gr/topics/Santorini.html"
+  },
+  {
+   "claim": "Cave houses are small, usually two or three rooms with barrel-vaulted ceilings; a vault needs no timber beams",
+   "source": "https://flore.unifi.it/retrieve/e398c378-fb60-179a-e053-3705fe0a4cff/Versus_10.pdf ; https://santorini.gr/architecture-art-culture/"
+  },
+  {
+   "claim": "The barrel vault is regarded as the most stable masonry form for the island's seismic setting; low vaulted semi-buried houses reportedly fared comparatively well in the 1956 earthquake (anecdotal, hedged in narration as 'thought to')",
+   "source": "https://www.studiomatrx.org/architecture-canon/santorini-cave-dwellings"
+  },
+  {
+   "claim": "The surrounding rock acts as thermal mass/insulation, keeping cave interiors cool in summer and stable in temperature",
+   "source": "https://www.studiomatrx.org/architecture-canon/santorini-cave-dwellings ; https://www.adfwebmagazine.jp/en/?p=267220"
+  },
+  {
+   "claim": "Lime whitewash reflects sunlight so exposed walls heat up less (also used for its antiseptic properties)",
+   "source": "https://archeyes.com/cycladic-architecture-climate-lessons-from-greek-island-villages-for-contemporary-homes/ ; https://greekreporter.com/2023/06/03/why-greek-island-houses-blue-white/"
+  },
+  {
+   "claim": "Santorini has limited fresh water resources; households relied on rainwater cisterns (sterna), plastered with Theran earth, as their main water source until the 1980s",
+   "source": "https://news.cornell.edu/stories/2017/12/cisterns-could-boost-sustainable-tourism-greek-island-santorini ; https://voicemap.me/tour/santorini/authentic-santorini-explore-oia-through-the-eyes-of-a-local/sites/local-architecture"
+  },
+  {
+   "claim": "Divots/grooves on the roof and walls and the curved roof guide rainwater down into the household cistern; typical cisterns hold 5-55 m3 of roof water",
+   "source": "https://voicemap.me/tour/santorini/authentic-santorini-explore-oia-through-the-eyes-of-a-local/sites/local-architecture ; https://mdpi.com/2571-9408/5/4/152"
+  },
+  {
+   "claim": "Houses are built one above another on the cliff; the roof of one house is the terrace of the one above, and roofs can sit beside or form public paths",
+   "source": "https://en.wikipedia.org/wiki/Oia,_Greece ; https://santorinitours.org/vothonas-santorini-private-guided-tour-2/ ; https://santorinitourshq.com/traditional-santorini-houses/"
+  }
+ ]
+}

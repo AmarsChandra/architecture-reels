@@ -7,33 +7,25 @@
    "visual": "hook: fly low down a narrow stone street, water channel rushing, people walking, mountains rise up"
   },
   {
-   "text": "So you start simple: scatter stone houses wherever the ground looks flat.",
-   "visual": "empty valley floor, houses pop in randomly"
-  },
-  {
-   "text": "Small problem: scattered houses mean crooked paths, muddy corners, and lost neighbors.",
-   "visual": "villager zig-zags lost between messy houses, puddles, question bubble"
+   "text": "So you start simple and scatter houses anywhere, but that means crooked paths and lost neighbors.",
+   "visual": "empty valley floor, houses pop in randomly, villager zig-zags lost, question bubble"
   },
   {
    "text": "So you lay down a grid: four long streets crossed by seven short ones.",
    "visual": "houses fly into a grid, street lines draw, labels 4 and 7"
   },
   {
-   "text": "Every block is a cancha, two walled homes around courtyards, each with one door to the street.",
-   "say": "Every block is a kahncha, two walled homes around courtyards, each with one door to the street.",
+   "text": "Each block is a cancha: two walled homes around courtyards, one door each.",
+   "say": "Each block is a kahncha: two walled homes around courtyards, one door each.",
    "visual": "close on one block, walls rise, two courtyards, doors glow"
   },
   {
-   "text": "Trouble is, every courtyard needs water, and nobody wants to haul buckets uphill.",
+   "text": "Trouble is, every courtyard needs water, and the river is downhill.",
    "visual": "villager trudges up from river with bucket"
   },
   {
-   "text": "Easy fix: you cut stone channels along the streets, and water still runs through them today.",
-   "visual": "low along street, channel fills with flowing water"
-  },
-  {
-   "text": "About three thousand people still live on that very grid.",
-   "visual": "orbit over town, crowd fills streets, label 3,000"
+   "text": "Easy fix: stone channels along every street, still carrying water to three thousand people today.",
+   "visual": "low along street, channel fills with flowing water, townspeople walking, label 3,000"
   },
   {
    "text": "But a town needs food for the bad years, and in a warm valley food rots.",
@@ -44,7 +36,7 @@
    "visual": "camera rises up the cliff to storehouses popping in on ledges"
   },
   {
-   "text": "Up there, cold wind blows through vents under the floor, keeping food dry for up to two years.",
+   "text": "Up there, cold wind blows under the floor, keeping food dry for up to two years.",
    "visual": "wind streaks blow through storehouse vents, label 2 years"
   },
   {
@@ -52,7 +44,7 @@
    "visual": "Gus in doorway, wind streaks, Gus walks out with crest feathers sticking straight up"
   },
   {
-   "text": "Now the fun part: the hilltop temple needs blocks nearly four meters tall, around fifty tonnes each.",
+   "text": "Now the fun part: your temple needs blocks nearly four meters tall, around fifty tonnes each.",
    "visual": "hilltop, giant pink monolith beside person, labels 4 m and 50 t"
   },
   {
@@ -64,7 +56,7 @@
    "visual": "crew with ropes drags block on sled down ramp and up ramp"
   },
   {
-   "text": "One theory says they crossed the river by parking each block on the bank, then moving the river around it.",
+   "text": "One theory: they parked each block on the riverbank, then moved the river around it.",
    "visual": "block on bank, river channel swings around it, label THEORY"
   },
   {
@@ -72,7 +64,7 @@
    "visual": "track along ramp past abandoned blocks, label 80"
   },
   {
-   "text": "For the grand finale, you carve the hillside into stone terraces, like giant stairs up to the temple.",
+   "text": "For the grand finale, you carve the hill into terraces, giant stairs up to the temple.",
    "visual": "terraces rise step by step up the hill"
   },
   {
@@ -82,7 +74,8 @@
   },
   {
    "text": "Follow, and Gus picks the next building.",
-   "visual": "Gus on terrace wall with his new hairstyle, Next? bubble"
+   "visual": "Gus on terrace wall with his new hairstyle, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
   }
  ]
 }

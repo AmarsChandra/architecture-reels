@@ -1,5 +1,5 @@
 {
- "duration": 80.85,
+ "duration": 81.222,
  "sentences": [
   {
    "i": 0,
@@ -94,31 +94,31 @@
   {
    "i": 15,
    "t0": 60.592,
-   "t1": 65.203,
-   "text": "Gus the pigeon waits under a drainpipe for a free shower, and gets exactly one drop."
+   "t1": 65.574,
+   "text": "Gus the pigeon hides from the rain under a leaf, and the whole town glares at him for wasting water."
   },
   {
    "i": 16,
-   "t0": 65.323,
-   "t1": 69.097,
+   "t0": 65.694,
+   "t1": 69.469,
    "text": "For the grand finale, one narrow causeway ties the rock back to the shore."
   },
   {
    "i": 17,
-   "t0": 69.217,
-   "t1": 72.822,
+   "t0": 69.589,
+   "t1": 73.194,
    "text": "In Greek that's moni emvasis, single entrance, and that's the name."
   },
   {
    "i": 18,
-   "t0": 72.942,
-   "t1": 76.582,
+   "t0": 73.314,
+   "t1": 76.954,
    "text": "And that, my friend, is how you design Monemvasia in Greece."
   },
   {
    "i": 19,
-   "t0": 76.702,
-   "t1": 80.03,
+   "t0": 77.074,
+   "t1": 80.402,
    "text": "Follow, and Gus picks the next building."
   }
  ]
