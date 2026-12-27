@@ -5,7 +5,7 @@
 import { instBoxes, withFollow, hudPlace, aimAt, villager, sit, particleCloud, puffs, thatchTexture, plankTexture, strawHat, triGeo, shojiTexture } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
-  const DEBUG_GUS = true;   // logs Gus's projected box in the final shot (stills only)
+  const DEBUG_GUS = false;   // logs Gus's projected box in the final shot (stills only)
   const { scene, camera, sun, setGolden } = stage;
   const hemi = stage.hemi;
   const { prog, ease, lerp, clamp, rng, Director } = anim;
@@ -111,11 +111,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const board = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), boardMat); board.castShadow = true; board.receiveShadow = true; piv.add(board);
     const rows = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), rowMat, NROW); rows.castShadow = true; rows.receiveShadow = true; piv.add(rows);
     for (let i = 0; i < NROW; i++) rows.setColorAt(i, new THREE.Color(0xd9c9a0)); rows.instanceColor.needsUpdate = true;
-    const chunks = [0, 1, 2].map(j => { const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), snowMat); m.castShadow = true; piv.add(m); return m; });
+    const chunks = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(j => { const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), snowMat); m.castShadow = true; piv.add(m); return m; });
     return { s, piv, board, rows, chunks, len: 1, a: 0 };
   });
   const [slopeW, slopeE] = slopes;
-  const mossList = []; { const rm = rng(71); for (let k = 0; k < 60; k++) mossList.push({ p: [(rm() - 0.5) * 9.5, BOARD + ROWT * 0.68 + 0.04, (rm() - 0.5) * (RL - 1)], s: [0.5 + rm() * 0.9, 0.1, 0.5 + rm() * 1.1], ry: rm() * 3, c: [0x5f7a3a, 0x6f8a45, 0x4f6a32][k % 3] }); }
+  const mossList = []; { const rm = rng(71); for (let k = 0; k < 45; k++) mossList.push({ p: [(rm() - 0.5) * 9.5, BOARD + ROWT * 0.68 + 0.04, (rm() - 0.5) * (RL - 1)], s: [0.25 + rm() * 0.4, 0.1, 0.3 + rm() * 0.5], ry: rm() * 3, c: [0x4f6a32, 0x5a7238, 0x3f5a2a][k % 3] }); }
   const moss = slopes.map(sl => { const m = instBoxes(sl.piv, kit.mat(0xffffff, { unique: true }), mossList, false); m.visible = false; return m; });
   const ridgeCap = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.7, RL + 0.2), vThatch); ridgeCap.castShadow = true; roofG.add(ridgeCap);
   // gables: triangles + windows (south + north)
@@ -224,18 +224,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   };
   const LZ = 160;
   const lane = new THREE.Group(); scene.add(lane);
-  for (let k = -6; k <= 8; k++) { cabin(lane, k * 11 + 3, LZ - 9, 0, 0.95); cabin(lane, k * 11 - 2, LZ + 11, Math.PI, 0.95); }
+  for (let k = -6; k <= 12; k++) { cabin(lane, k * 9 + 3, LZ - 6.8, 0, 0.9); cabin(lane, k * 9 - 2, LZ + 8.6, Math.PI, 0.9); }
   const fence = [], rF = rng(9);
-  for (let x = -70; x < 140; x += 0.95) { fence.push({ p: [x, 0.62, LZ + 2.6], s: [0.16, 1.25, 0.16], c: 0x5a4230 }); fence.push({ p: [x, 1.32, LZ + 2.6], s: [0.34, 0.16, 0.34], c: 0xf4f6f9 }); }
-  for (const y of [0.45, 0.95]) fence.push({ p: [35, y, LZ + 2.6], s: [210, 0.09, 0.07], c: 0x6a4e38 });
+  for (let x = -70; x < 140; x += 0.95) { for (const fz of [LZ + 2.45, LZ - 2.3]) { fence.push({ p: [x, 0.62, fz], s: [0.2, 1.25, 0.2], c: 0x4a3424 }); fence.push({ p: [x, 1.32, fz], s: [0.36, 0.16, 0.36], c: 0xf4f6f9 }); } }
+  for (const y of [0.45, 0.95]) for (const fz of [LZ + 2.45, LZ - 2.3]) fence.push({ p: [35, y, fz], s: [210, 0.09, 0.07], c: 0x5a3e2a });
   instBoxes(lane, kit.mat(0xffffff, { unique: true }), fence);
   const mounds = [];
-  for (let x = -70; x < 110; x += 1.1) { mounds.push({ p: [x + rF() * 0.4, 0.35, LZ - 2.7 + rF() * 0.3], s: [1.4 + rF() * 0.6, 0.7 + rF() * 0.5, 1.2], ry: rF(), c: 0xf2f5f8 }); mounds.push({ p: [x + rF() * 0.4, 0.4, LZ + 3.6 + rF() * 0.3], s: [1.3, 0.8 + rF() * 0.6, 1.0], ry: rF(), c: 0xeef2f6 }); }
+  for (let x = -70; x < 110; x += 1.1) { mounds.push({ p: [x + rF() * 0.4, 0.35, LZ - 3.3 + rF() * 0.3], s: [1.4 + rF() * 0.6, 0.7 + rF() * 0.5, 1.2], ry: rF(), c: 0xf2f5f8 }); mounds.push({ p: [x + rF() * 0.4, 0.4, LZ + 3.6 + rF() * 0.3], s: [1.3, 0.8 + rF() * 0.6, 1.0], ry: rF(), c: 0xeef2f6 }); }
   instBoxes(lane, kit.mat(0xffffff, { unique: true }), mounds);
   const laneFolk = [];
   for (let k = 0; k < 10; k++) {
     const v = villager(kit, lane, [0, 0, 0], [0x3c4a66, 0x5a3a2a, 0x2f3f66, 0x7a3f35][k % 4], k * 0.7, { skirt: k % 3 === 1 }); strawHat(kit, v);
-    laneFolk.push({ v, x0: -50 + k * 14, dir: k % 2 ? 1 : -1, z: LZ + (k % 2 ? -0.6 : -1.9) });
+    laneFolk.push({ v, x0: -50 + k * 14, dir: k % 2 ? 1 : -1, z: LZ + (k % 2 ? 0.1 : -1.3) });
   }
   const sledge = new THREE.Group(); lane.add(sledge);
   kit.box(sledge, [2.2, 0.12, 1.0], C.woodL, [0, 0.25, 0]); for (const dz of [0.45, -0.45]) kit.box(sledge, [2.4, 0.08, 0.08], 0x3a2a1e, [0.1, 0.1, dz]);
@@ -306,8 +306,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const heatMotes = puffs(scene, 40, 0xffa040, { geo: new THREE.OctahedronGeometry(0.06, 0), emissive: 0xff7a1a, ei: 1.2 });
   const bugs = puffs(scene, 40, 0x1a1a1a, { geo: new THREE.BoxGeometry(0.08, 0.05, 0.12) });
   const steamUp = puffs(scene, 40, 0xffffff, { geo: new THREE.IcosahedronGeometry(0.25, 0) });
-  const windMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
-  const windM = []; for (let k = 0; k < 40; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 1), windMat); scene.add(m); windM.push(m); }
+  const windMat = new THREE.MeshBasicMaterial({ color: 0xe6f3ff, transparent: true, opacity: 0.9 });
+  const windM = []; for (let k = 0; k < 56; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 1), windMat); scene.add(m); windM.push(m); }
   const pileSnow = [-1, 1].map(s => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), snowMat); m.scale.set(1.6, 0.01, 8); m.position.set(s * (HW + 1.6), 0, 0); m.castShadow = true; scene.add(m); return m; });
   // protractor arc (S3)
   const arcMat = new THREE.MeshBasicMaterial({ color: 0xffd24a });
@@ -370,7 +370,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     paddies.forEach(p => (p.visible = summerK > 0.5));
     shojiMat.emissiveIntensity = si >= 16 ? 0.35 + 0.35 * goldK : 0;
 
-    const focus = si === 0 ? [(-40 + t * 15 + 14), LZ] : si === 11 || si === 16 ? [0, 0] : [3, 2];
+    const focus = si === 0 ? [(-44 + t * 17 + 14), LZ] : si === 11 || si === 16 ? [0, 0] : [3, 2];
     sun.target.position.set(focus[0], 0, focus[1]);
     sun.position.set(focus[0] + 120 + 120 * goldK, 200 - 140 * goldK, focus[1] + 140);
     if (si === 11 || si === 16) Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110 }); else Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40 });
@@ -415,21 +415,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     moss.forEach(m => { const k = si === 13 ? prog(t, T0(13) + 0.8, 2.0, ease.out) : si === 14 ? 1 - prog(t, wRethatch - 0.6, 0.8) : 0; m.visible = k > 0.01; m.scale.set(1, Math.max(0.01, k), 1); });
     // snow on the roof (S1-S4)
     for (const sl of slopes) {
-      sl.chunks.forEach((m, j) => {
+      sl.chunks.forEach((m, jj) => {
+        const j = jj % 3, q = Math.floor(jj / 3);
         let T = si === 1 ? 0.18 : si === 2 ? lerp(0.18, 1.35, prog(t, wSnow2 - 0.2, Math.max(1, wTwo - wSnow2 + 0.6), ease.out)) : si === 3 || si === 4 ? 1.35 : 0;
         m.visible = si >= 1 && si <= 4;
-        const zc = (j - 1) * RL / 3;
+        const zc = (j - 1) * RL / 3, seg3 = sl.len / 3, base = sl.s * (sl.len / 2 - (q + 0.5) * seg3);
         let d = 0, f = 0;
         if (si === 4) {
-          const st = wSlides - 0.25 + j * 0.18 + (sl.s > 0 ? 0.08 : 0), age = Math.max(0, t - st);
-          d = 3.2 * age * age;                                       // slide down along the slope
-          const over = Math.max(0, d - sl.len * 0.5 - 0.3);
-          if (over > 0) { const tr = st + Math.sqrt((sl.len * 0.5 + 0.3) / 3.2); f = Math.min(EY - 0.4, 4.9 * Math.pow(t - tr, 2)); d = sl.len * 0.5 + 0.3 + (t - tr) * 3.0; }
-          if (f >= EY - 0.4) m.visible = false;
+          const st = wSlides - 0.3 + j * 0.15 + q * 0.12 + (sl.s > 0 ? 0.08 : 0), age = Math.max(0, t - st), e0 = (q + 0.5) * seg3 + 0.3;
+          d = 3.4 * age * age;
+          if (d > e0) { const tr = st + Math.sqrt(e0 / 3.4); f = Math.min(EY - 0.4, 4.9 * Math.pow(t - tr, 2)); d = e0 + Math.min(0.8, (t - tr) * 2.0); }
+          if (f >= EY - 0.45) m.visible = false;
         }
         const a = sl.a;
-        m.position.set(sl.s * d + sl.s * Math.sin(a) * f, BOARD + T / 2 - Math.cos(a) * f, zc);
-        m.scale.set(sl.len * 0.96, Math.max(0.01, T), RL / 3 - 0.12);
+        m.position.set(base + sl.s * d + sl.s * Math.sin(a) * f, BOARD + T / 2 - Math.cos(a) * f, zc);
+        m.scale.set(seg3 * 0.97, Math.max(0.01, T), RL / 3 - 0.12);
       });
     }
     pileSnow.forEach((p, k) => { const s = si === 4 ? prog(t, wSlides + 0.5 + k * 0.08, 0.6, ease.out) : si >= 5 && si <= 7 ? 1 : 0; p.visible = s > 0.01; p.scale.set(1.6, Math.max(0.01, 1.1 * s), 8.5); });
@@ -502,7 +502,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // hook lane
     laneFolk.forEach((f, k) => { const x = -60 + (((f.x0 + 60 + f.dir * t * 1.5) % 160) + 160) % 160; f.v.position.set(x, 0, f.z); f.v.rotation.y = f.dir > 0 ? 0 : Math.PI; f.v.userData.walk(t * 1.2); f.v.userData.body.rotation.z = -0.2; });
-    { const x = -14 + t * 2.0; puller.position.set(x, 0, LZ - 0.4); puller.userData.walk(t); puller.userData.body.rotation.z = -0.3; sledge.position.set(x - 2.0, 0, LZ - 0.4); }
+    { const x = -14 + t * 2.0; puller.position.set(x, 0, LZ - 0.7); puller.userData.walk(t); puller.userData.body.rotation.z = -0.3; sledge.position.set(x - 2.0, 0, LZ - 0.7); }
 
     // farmer (S1-S2): walks to the door
     farmer.visible = si === 1 || si === 2;
@@ -591,8 +591,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.updateMatrixWorld(); gusHead.set(0.7, 1.25, 0).applyMatrix4(gus.matrixWorld);
     } else if (si === 18) {
       gus.visible = true; gus.quaternion.identity();
-      const k = prog(t, T0(18) - 0.05, 0.6, ease.out);
-      gus.position.set(GTOP.x + lerp(-1.0, 0, k), GTOP.y + lerp(1.0, 0, k), GTOP.z + lerp(0.4, 0, k));
+      const k = prog(t, T0(18) - 0.1, 0.45, ease.out);
+      gus.position.set(GTOP.x + lerp(-0.3, 0, k), GTOP.y + lerp(0.12, 0, k) - Math.sin(k * Math.PI) * 0.08, GTOP.z + lerp(0.1, 0, k));
       gus.rotation.set(0, -0.42 + Math.sin(t * 2.2) * 0.06, 0);
       gus.userData.flap(t, k < 0.97);
       if (k >= 0.97) gus.position.y = GTOP.y + Math.abs(Math.sin(t * 3.2)) * 0.012;
@@ -621,14 +621,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) pts.push(new THREE.Vector3(x, y, z).project(cam));
         const hd = new THREE.Vector3(0.68, 1.47, 0).applyMatrix4(gus.matrixWorld).project(cam);
         const bc = new THREE.Vector3(0, 0.6, 0).applyMatrix4(gus.matrixWorld).project(cam);
-        const xs = pts.map(p => p.x), bb = new THREE.Box3().setFromObject(bNext);
+        const bodyPts = [[-1.05, 0.62, 0], [1.1, 1.17, 0], [0, 0.6, 0.46], [0, 0.6, -0.46], [0.68, 1.47, 0]].map(q => new THREE.Vector3(...q).applyMatrix4(gus.matrixWorld).project(cam)); const xs = bodyPts.map(p => p.x);
         console.error(`[gus] t=${t.toFixed(2)} width=${((Math.max(...xs) - Math.min(...xs)) / 2 * 100).toFixed(1)}% bodyY=${((1 - bc.y) / 2 * 100).toFixed(1)}% headTopY=${((1 - hd.y) / 2 * 100).toFixed(1)}%`);
       }
     }
   });
   const seg = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
   // S0 hook: fast low run down the snowy lane, fence posts whipping past
-  dir.follow(0, (t, u) => { const x = -40 + t * 15; return { pos: [x, 1.1 + Math.sin(t * 3.1) * 0.1, LZ + 1.85], look: [x + 6, 0.95, LZ + 0.7] }; });
+  dir.follow(0, (t, u) => { const x = -44 + t * 17; const yaw = 0.1 + Math.sin(t * 1.6) * 0.22; return { pos: [x, 1.05 + Math.sin(t * 3.1) * 0.1, LZ + 1.0], look: [x + 6 * Math.cos(yaw), 0.95, LZ + 1.0 + 6 * Math.sin(yaw)] }; });
   // S1-S2 the naive farmhouse: orbit in while the snow piles up
   dir.follow(T0(1), (t, u) => {
     const k = clamp((t - T0(1)) / (T1(2) - T0(1)));
@@ -636,9 +636,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [Math.sin(a) * R, lerp(3.2, 7.5, k), Math.cos(a) * R], look: [0, lerp(2.2, 3.0, k), 0] };
   });
   // S3 roof tilts up: south-east view of the gable forming
-  dir.follow(T0(3), (t, u) => { const a = lerp(0.95, 0.25, u), R = lerp(24, 19, u); return { pos: [Math.sin(a) * R, lerp(3.5, 6.5, u), 6 + Math.cos(a) * R], look: [1.0, lerp(4.0, 6.5, u), 2] }; });
+  dir.follow(T0(3), (t, u) => { const a = lerp(1.3, 0.15, u), R = lerp(22, 18, u); return { pos: [Math.sin(a) * R, lerp(2.5, 6.5, u), 6 + Math.cos(a) * R], look: [1.0, lerp(3.5, 6.5, u), 2] }; });
   // S4 snow slides off: low beside the east eave looking up the slope
-  dir.follow(T0(4), (t, u) => ({ pos: seg([17, 2.0, 15], [14.5, 3.2, 6], u), look: seg([3, 5.0, 1], [2.5, 5.8, -2], u) }));
+  dir.follow(T0(4), (t, u) => ({ pos: seg([21, 2.2, 19], [15, 4.4, 3], u), look: seg([3, 5.0, 1], [2.5, 5.8, -2], u) }));
   // S5 thatch rows stack: orbit around the ridge
   dir.follow(T0(5), (t, u) => { const a = lerp(0.45, 1.05, u), R = lerp(25, 21, u); return { pos: [Math.sin(a) * R, lerp(7.5, 9.5, u), Math.cos(a) * R], look: [0, lerp(6.0, 6.8, u), 0] }; });
   // S6 cutaway: the frame gets shoved around (camera shake)
@@ -655,13 +655,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: seg(p1, [15, 9, 11], k2), look: seg(l1, [0, 6.8, 0], k2) };
   });
   // S11 aerial: every house turns to line up with the valley
-  dir.follow(T0(11), (t, u) => { const a = lerp(0.75, 0.1, u), R = lerp(60, 42, u); return { pos: [Math.sin(a) * R, lerp(52, 40, u), Math.cos(a) * R], look: [-2, 0, lerp(4, -4, u)] }; });
+  dir.follow(T0(11), (t, u) => { const a = lerp(1.05, -0.2, u), R = lerp(56, 40, u); return { pos: [Math.sin(a) * R, lerp(46, 34, u), Math.cos(a) * R], look: [-2, 0, lerp(4, -4, u)] }; });
   // S12 from the south along the valley: wind past the gables, sun across both slopes
-  dir.follow(T0(12), (t, u) => ({ pos: seg([9.5, 3.2, 44], [5, 6.5, 22], u), look: seg([-1, 7.0, -10], [0, 8.5, -12], u) }));
+  dir.follow(T0(12), (t, u) => ({ pos: seg([11.2, 2.2, 47], [3.5, 6.5, 20], u), look: seg([-2, 6.0, -10], [0, 8.5, -12], u) }));
   // S13-S14 close on the weathered eave, then pull back to the crowd re-thatching
   dir.follow(T0(13), (t, u) => {
     const k = clamp((t - T0(13)) / (T1(14) - T0(13))), k2 = ease.inOut(clamp((k - 0.46) / 0.54));
-    const p1 = seg([19, 4.5, 15], [14.5, 6.5, 10], clamp(k / 0.46));
+    const p1 = seg([21, 3.5, 18], [13, 7.0, 7], clamp(k / 0.46));
     return { pos: seg(p1, [23, 8, 16], k2), look: seg([2, 6.0, 0], [2, 5.5, 0], k2) };
   });
   // S15 Gus gag: alongside the chain, then tilt up to the roof
@@ -673,9 +673,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18 Gus on the fence post, camera gliding in alongside
   const gc = new THREE.Vector3(GTOP.x, GTOP.y + 0.6 * GS, GTOP.z);
   dir.follow(T0(18), (t, u) => {
-    const a = lerp(0.62, 0.32, u), d = lerp(3.3, 2.85, u);
+    const a = lerp(0.5, 0.3, u), d = lerp(2.55, 2.48, u);
     const pos = [gc.x + Math.sin(a) * d, gc.y + 0.5, gc.z + Math.cos(a) * d];
-    return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.06, -0.48) };
+    return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.06, -0.53) };
   });
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });

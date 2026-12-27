@@ -1,0 +1,121 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You're building a
+Dialogue: 0,0:00:00.50,0:00:01.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Family home on
+Dialogue: 0,0:00:01.22,0:00:02.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A steep hillside
+Dialogue: 0,0:00:02.30,0:00:02.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a city
+Dialogue: 0,0:00:02.72,0:00:03.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}View and snowy
+Dialogue: 0,0:00:03.58,0:00:04.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Winters
+Dialogue: 0,0:00:04.36,0:00:04.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you do
+Dialogue: 0,0:00:04.64,0:00:05.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The obvious
+Dialogue: 0,0:00:05.52,0:00:06.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thick stone walls
+Dialogue: 0,0:00:06.38,0:00:07.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And tiny windows
+Dialogue: 0,0:00:07.30,0:00:07.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To hold the
+Dialogue: 0,0:00:07.88,0:00:08.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Heat
+Dialogue: 0,0:00:08.42,0:00:09.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.30,0:00:10.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your view shrinks
+Dialogue: 0,0:00:10.06,0:00:10.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To little squares
+Dialogue: 0,0:00:10.76,0:00:11.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the room
+Dialogue: 0,0:00:11.32,0:00:11.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Feels like a
+Dialogue: 0,0:00:11.94,0:00:12.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cave
+Dialogue: 0,0:00:12.40,0:00:13.39,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:13.40,0:00:14.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A steel frame
+Dialogue: 0,0:00:14.02,0:00:14.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Holds the roof
+Dialogue: 0,0:00:14.80,0:00:16.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On slim cross-shaped
+Dialogue: 0,0:00:16.10,0:00:17.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chrome columns
+Dialogue: 0,0:00:17.24,0:00:17.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now no wall
+Dialogue: 0,0:00:17.90,0:00:18.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the main
+Dialogue: 0,0:00:18.36,0:00:19.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Room holds anything
+Dialogue: 0,0:00:19.30,0:00:19.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up
+Dialogue: 0,0:00:19.72,0:00:20.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So walls go
+Dialogue: 0,0:00:20.56,0:00:21.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Anywhere
+Dialogue: 0,0:00:21.20,0:00:22.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:22.02,0:00:22.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The street runs
+Dialogue: 0,0:00:22.64,0:00:23.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Along the top
+Dialogue: 0,0:00:23.30,0:00:24.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the hill
+Dialogue: 0,0:00:24.04,0:00:24.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}High above the
+Dialogue: 0,0:00:24.80,0:00:25.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Garden
+Dialogue: 0,0:00:25.32,0:00:26.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:26.24,0:00:26.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The house steps
+Dialogue: 0,0:00:26.88,0:00:27.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down the hill
+Dialogue: 0,0:00:27.48,0:00:28.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So from the
+Dialogue: 0,0:00:28.04,0:00:28.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Street it's just
+Dialogue: 0,0:00:28.64,0:00:29.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One storey
+Dialogue: 0,0:00:29.24,0:00:29.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You enter at
+Dialogue: 0,0:00:29.96,0:00:30.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The top by
+Dialogue: 0,0:00:30.52,0:00:31.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The bedrooms
+Dialogue: 0,0:00:31.38,0:00:32.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then take the
+Dialogue: 0,0:00:32.02,0:00:32.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stairs down to
+Dialogue: 0,0:00:32.80,0:00:33.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The living floor
+Dialogue: 0,0:00:33.72,0:00:34.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down there
+Dialogue: 0,0:00:34.08,0:00:34.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole garden
+Dialogue: 0,0:00:34.74,0:00:36.03,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Side is glass
+Dialogue: 0,0:00:36.06,0:00:37.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant panes facing
+Dialogue: 0,0:00:37.02,0:00:37.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The city
+Dialogue: 0,0:00:37.68,0:00:38.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But you want
+Dialogue: 0,0:00:38.06,0:00:38.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It to feel
+Dialogue: 0,0:00:38.48,0:00:39.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Truly outdoors
+Dialogue: 0,0:00:39.72,0:00:40.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Not like a
+Dialogue: 0,0:00:40.22,0:00:40.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fish tank
+Dialogue: 0,0:00:40.88,0:00:41.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:41.32,0:00:41.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:41.96,0:00:42.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Press a switch
+Dialogue: 0,0:00:42.56,0:00:43.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And two giant
+Dialogue: 0,0:00:43.50,0:00:44.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Panes sink straight
+Dialogue: 0,0:00:44.44,0:00:45.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into the floor
+Dialogue: 0,0:00:45.36,0:00:45.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus lands on
+Dialogue: 0,0:00:45.86,0:00:46.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A sinking pane
+Dialogue: 0,0:00:46.86,0:00:47.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rides it down
+Dialogue: 0,0:00:47.52,0:00:48.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like a lift
+Dialogue: 0,0:00:48.16,0:00:49.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And steps off
+Dialogue: 0,0:00:49.08,0:00:49.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a bow
+Dialogue: 0,0:00:49.76,0:00:50.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But all that
+Dialogue: 0,0:00:50.20,0:00:51.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glass leaks heat
+Dialogue: 0,0:00:51.00,0:00:51.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In winter
+Dialogue: 0,0:00:51.46,0:00:52.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And bakes you
+Dialogue: 0,0:00:52.40,0:00:52.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In summer
+Dialogue: 0,0:00:52.94,0:00:53.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So a basement
+Dialogue: 0,0:00:53.50,0:00:54.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Machine heats
+Dialogue: 0,0:00:54.46,0:00:55.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cools and humidifies
+Dialogue: 0,0:00:55.60,0:00:56.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The air
+Dialogue: 0,0:00:56.12,0:00:57.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}By spraying water
+Dialogue: 0,0:00:57.22,0:00:57.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Over stones
+Dialogue: 0,0:00:57.94,0:00:59.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Along one side
+Dialogue: 0,0:00:59.40,0:01:00.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A glass winter
+Dialogue: 0,0:01:00.02,0:01:00.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Garden keeps a
+Dialogue: 0,0:01:00.76,0:01:01.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pond and plants
+Dialogue: 0,0:01:01.46,0:01:02.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Green all winter
+Dialogue: 0,0:01:02.58,0:01:02.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:02.98,0:01:03.81,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:03.92,0:01:04.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You split the
+Dialogue: 0,0:01:04.38,0:01:04.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Room with a
+Dialogue: 0,0:01:04.84,0:01:05.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Free-standing onyx
+Dialogue: 0,0:01:05.80,0:01:06.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stone wall
+Dialogue: 0,0:01:06.58,0:01:06.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}When the low
+Dialogue: 0,0:01:06.94,0:01:07.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Evening sun hits
+Dialogue: 0,0:01:07.72,0:01:08.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It
+Dialogue: 0,0:01:08.24,0:01:08.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The stone glows
+Dialogue: 0,0:01:08.98,0:01:09.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From inside
+Dialogue: 0,0:01:09.80,0:01:10.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Today
+Dialogue: 0,0:01:10.04,0:01:10.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}This glass house
+Dialogue: 0,0:01:10.86,0:01:11.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the hill
+Dialogue: 0,0:01:11.36,0:01:12.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is a World
+Dialogue: 0,0:01:12.16,0:01:13.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Heritage site
+Dialogue: 0,0:01:13.00,0:01:13.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:13.22,0:01:13.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:13.98,0:01:14.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.58,0:01:15.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Villa Tugendhat
+Dialogue: 0,0:01:15.86,0:01:16.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Brno
+Dialogue: 0,0:01:16.80,0:01:17.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:17.28,0:01:18.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:18.30,0:01:20.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

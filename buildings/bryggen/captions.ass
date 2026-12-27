@@ -30,19 +30,19 @@ Dialogue: 0,0:00:11.84,0:00:12.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fs
 Dialogue: 0,0:00:12.78,0:00:13.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Only a couple
 Dialogue: 0,0:00:13.36,0:00:13.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of ships can
 Dialogue: 0,0:00:13.96,0:00:14.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reach its door
-Dialogue: 0,0:00:14.64,0:00:15.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the rest
-Dialogue: 0,0:00:15.18,0:00:15.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just wait
+Dialogue: 0,0:00:14.64,0:00:15.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the rest
+Dialogue: 0,0:00:15.20,0:00:15.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just wait
 Dialogue: 0,0:00:15.86,0:00:16.85,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
-Dialogue: 0,0:00:17.06,0:00:17.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Turn the buildings
+Dialogue: 0,0:00:17.08,0:00:17.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Turn the buildings
 Dialogue: 0,0:00:17.50,0:00:17.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sideways
 Dialogue: 0,0:00:17.96,0:00:19.31,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Long and narrow
 Dialogue: 0,0:00:19.34,0:00:20.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gable ends to
 Dialogue: 0,0:00:20.02,0:00:20.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The harbour
 Dialogue: 0,0:00:20.62,0:00:21.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Line them up
 Dialogue: 0,0:00:21.04,0:00:21.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In rows with
-Dialogue: 0,0:00:21.76,0:00:22.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Narrow wooden passages
-Dialogue: 0,0:00:22.90,0:00:23.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Between
-Dialogue: 0,0:00:23.74,0:00:24.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So every merchant
+Dialogue: 0,0:00:21.76,0:00:22.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Narrow wooden passages
+Dialogue: 0,0:00:22.92,0:00:23.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Between
+Dialogue: 0,0:00:23.76,0:00:24.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So every merchant
 Dialogue: 0,0:00:24.68,0:00:25.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gets waterfront
 Dialogue: 0,0:00:25.68,0:00:26.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each building has
 Dialogue: 0,0:00:26.32,0:00:27.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Its own hoist
@@ -55,63 +55,64 @@ Dialogue: 0,0:00:30.94,0:00:31.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fs
 Dialogue: 0,0:00:31.60,0:00:32.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And gets delivered
 Dialogue: 0,0:00:32.66,0:00:33.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To the top
 Dialogue: 0,0:00:33.14,0:00:33.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Floor
-Dialogue: 0,0:00:33.74,0:00:34.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But the rooms
-Dialogue: 0,0:00:34.12,0:00:35.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sit deep inside
-Dialogue: 0,0:00:35.10,0:00:36.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}These long buildings
-Dialogue: 0,0:00:36.30,0:00:36.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So how do
-Dialogue: 0,0:00:36.92,0:00:37.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You reach them?
-Dialogue: 0,0:00:37.64,0:00:38.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But the rooms
-Dialogue: 0,0:00:38.06,0:00:39.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sit deep inside
-Dialogue: 0,0:00:39.02,0:00:40.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}These long buildings
-Dialogue: 0,0:00:40.42,0:00:40.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}How do you
-Dialogue: 0,0:00:40.78,0:00:41.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reach them?
-Dialogue: 0,0:00:41.44,0:00:42.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
-Dialogue: 0,0:00:42.22,0:00:43.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Everything here is
-Dialogue: 0,0:00:43.02,0:00:43.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wood
-Dialogue: 0,0:00:43.28,0:00:44.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the valuables
-Dialogue: 0,0:00:44.38,0:00:45.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Need a safer
-Dialogue: 0,0:00:45.02,0:00:45.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Home
-Dialogue: 0,0:00:45.50,0:00:46.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So small stone
-Dialogue: 0,0:00:46.24,0:00:47.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Storerooms sit at
-Dialogue: 0,0:00:47.08,0:00:47.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The back
-Dialogue: 0,0:00:47.70,0:00:48.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Apart from the
-Dialogue: 0,0:00:48.40,0:00:49.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wooden buildings
-Dialogue: 0,0:00:49.30,0:00:49.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Whenever buildings
-Dialogue: 0,0:00:49.86,0:00:50.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Were lost
-Dialogue: 0,0:00:50.74,0:00:51.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They rose again
-Dialogue: 0,0:00:51.48,0:00:52.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the same
-Dialogue: 0,0:00:52.02,0:00:52.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Plots
-Dialogue: 0,0:00:52.36,0:00:53.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pushing the wharf
-Dialogue: 0,0:00:53.12,0:00:53.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out
-Dialogue: 0,0:00:53.52,0:00:53.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
-Dialogue: 0,0:00:53.94,0:00:54.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
-Dialogue: 0,0:00:54.68,0:00:55.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Underneath is old
-Dialogue: 0,0:00:55.54,0:00:56.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wood and rubbish
-Dialogue: 0,0:00:56.72,0:00:57.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up to 11
-Dialogue: 0,0:00:57.42,0:00:58.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters deep
-Dialogue: 0,0:00:58.04,0:00:58.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Soaking wet
-Dialogue: 0,0:00:58.66,0:00:59.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It holds
-Dialogue: 0,0:00:59.46,0:01:00.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But modern drains
-Dialogue: 0,0:01:00.32,0:01:01.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Dried it out
-Dialogue: 0,0:01:01.02,0:01:01.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the buildings
-Dialogue: 0,0:01:01.60,0:01:02.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Started sinking
-Dialogue: 0,0:01:02.52,0:01:02.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So all that
-Dialogue: 0,0:01:02.98,0:01:03.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rain gets a
-Dialogue: 0,0:01:03.66,0:01:04.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Job
-Dialogue: 0,0:01:04.32,0:01:05.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Soaking back in
-Dialogue: 0,0:01:05.28,0:01:06.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Watched by 30
-Dialogue: 0,0:01:06.16,0:01:07.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Odd sensors
-Dialogue: 0,0:01:07.08,0:01:07.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
-Dialogue: 0,0:01:07.52,0:01:08.39,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
-Dialogue: 0,0:01:08.44,0:01:09.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}62 wooden buildings
-Dialogue: 0,0:01:09.50,0:01:10.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still stand
-Dialogue: 0,0:01:10.48,0:01:11.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A World Heritage
-Dialogue: 0,0:01:11.34,0:01:11.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Site
-Dialogue: 0,0:01:11.82,0:01:12.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
-Dialogue: 0,0:01:12.10,0:01:12.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
-Dialogue: 0,0:01:12.68,0:01:13.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
-Dialogue: 0,0:01:13.34,0:01:14.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Bryggen in
-Dialogue: 0,0:01:14.38,0:01:15.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bergen
-Dialogue: 0,0:01:15.00,0:01:15.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
-Dialogue: 0,0:01:15.64,0:01:16.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
-Dialogue: 0,0:01:16.68,0:01:18.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building
+Dialogue: 0,0:00:33.74,0:00:34.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But the rooms
+Dialogue: 0,0:00:34.14,0:00:35.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sit deep inside
+Dialogue: 0,0:00:35.10,0:00:36.51,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}These long buildings
+Dialogue: 0,0:00:36.54,0:00:36.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}How do you
+Dialogue: 0,0:00:36.86,0:00:37.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reach them?
+Dialogue: 0,0:00:37.48,0:00:38.41,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:38.50,0:00:39.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Open galleries run
+Dialogue: 0,0:00:39.48,0:00:40.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Along the upper
+Dialogue: 0,0:00:40.10,0:00:40.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Floors
+Dialogue: 0,0:00:40.46,0:00:41.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like balconies over
+Dialogue: 0,0:00:41.60,0:00:42.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The passage
+Dialogue: 0,0:00:42.42,0:00:43.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:43.20,0:00:43.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Everything here is
+Dialogue: 0,0:00:43.98,0:00:44.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wood
+Dialogue: 0,0:00:44.24,0:00:45.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the valuables
+Dialogue: 0,0:00:45.32,0:00:45.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Need a safer
+Dialogue: 0,0:00:45.96,0:00:46.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Home
+Dialogue: 0,0:00:46.46,0:00:47.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So small stone
+Dialogue: 0,0:00:47.22,0:00:48.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Storerooms sit at
+Dialogue: 0,0:00:48.02,0:00:48.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The back
+Dialogue: 0,0:00:48.66,0:00:49.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Apart from the
+Dialogue: 0,0:00:49.36,0:00:50.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wooden buildings
+Dialogue: 0,0:00:50.26,0:00:50.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Whenever buildings
+Dialogue: 0,0:00:50.82,0:00:51.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Were lost
+Dialogue: 0,0:00:51.72,0:00:52.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They rose again
+Dialogue: 0,0:00:52.44,0:00:52.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the same
+Dialogue: 0,0:00:52.96,0:00:53.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Plots
+Dialogue: 0,0:00:53.32,0:00:54.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pushing the wharf
+Dialogue: 0,0:00:54.08,0:00:54.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out
+Dialogue: 0,0:00:54.50,0:00:54.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:54.90,0:00:55.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:55.56,0:00:56.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Underneath is old
+Dialogue: 0,0:00:56.50,0:00:57.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wood and rubbish
+Dialogue: 0,0:00:57.76,0:00:58.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up to 11
+Dialogue: 0,0:00:58.38,0:00:59.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters deep
+Dialogue: 0,0:00:59.00,0:00:59.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Soaking wet
+Dialogue: 0,0:00:59.60,0:01:00.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It holds
+Dialogue: 0,0:01:00.40,0:01:01.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But modern drains
+Dialogue: 0,0:01:01.26,0:01:01.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Dried it out
+Dialogue: 0,0:01:01.98,0:01:02.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the buildings
+Dialogue: 0,0:01:02.56,0:01:03.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Started sinking
+Dialogue: 0,0:01:03.48,0:01:03.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So all that
+Dialogue: 0,0:01:03.94,0:01:04.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rain gets a
+Dialogue: 0,0:01:04.60,0:01:05.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Job
+Dialogue: 0,0:01:05.28,0:01:06.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Soaking back in
+Dialogue: 0,0:01:06.24,0:01:07.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Watched by 30
+Dialogue: 0,0:01:07.10,0:01:08.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Odd sensors
+Dialogue: 0,0:01:08.04,0:01:08.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:08.46,0:01:09.35,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:09.40,0:01:10.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}62 wooden buildings
+Dialogue: 0,0:01:10.46,0:01:11.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still stand
+Dialogue: 0,0:01:11.44,0:01:12.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A World Heritage
+Dialogue: 0,0:01:12.30,0:01:12.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Site
+Dialogue: 0,0:01:12.76,0:01:13.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:13.06,0:01:13.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:13.62,0:01:14.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.30,0:01:15.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Bryggen in
+Dialogue: 0,0:01:15.34,0:01:15.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bergen
+Dialogue: 0,0:01:15.98,0:01:16.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:16.60,0:01:17.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.64,0:01:19.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

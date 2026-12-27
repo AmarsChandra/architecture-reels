@@ -293,7 +293,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const GSF = 0.32;   // final-shot scale
   const GF = V3(0.7, 1.93, 4.55);   // final Gus spot: on top of H1's south wall
   const gc = GF.clone().add(V3(0, 0.6 * GSF, 0));
-  const finalCam = u => { const d = lerp(3.0, 2.5, u), a = lerp(0.95, 0.3, u); return { a, pos: [gc.x + Math.sin(a) * d, gc.y + lerp(0.75, 0.55, u), gc.z + Math.cos(a) * d] }; };
+  const finalCam = u => { const d = lerp(3.2, 2.45, u), a = lerp(1.3, 0.25, u); return { a, pos: [gc.x + Math.sin(a) * d, gc.y + lerp(0.75, 0.55, u), gc.z + Math.cos(a) * d] }; };
   // Gus route S13: flutters west along the covered passage, then into H2 and lands on its hearth kerb
   const gusPts = [V3(1.2, 0.55, PZ), V3(-8, 0.55, PZ), V3(-8, 0.6, -0.6), V3(-8, 0.18, 1.3)];
   const pathAt = (pts, f) => { const L = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const d = pts[i].distanceTo(pts[i - 1]); L.push(d); tot += d; } let s = clamp(f) * tot; for (let i = 0; i < L.length; i++) { if (s <= L[i] || i === L.length - 1) { const k = clamp(s / L[i]); const p = pts[i].clone().lerp(pts[i + 1], k); const d = pts[i + 1].clone().sub(pts[i]); return { p, h: Math.atan2(-d.z, d.x) }; } s -= L[i]; } };
@@ -493,7 +493,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     // ---- families ----
     fam1.forEach((v, k) => {
-      v.visible = [10, 11, 12, 14].includes(si);
+      v.visible = [10, 11, 14].includes(si);
       if (!v.visible) return;
       v.userData.walk(t, false);
       if (si === 11 && k === 0) { v.position.set(1.75, 0.32, 1.8 + 0.1); v.rotation.y = Math.PI; sitFolk(v, 0.3); }
@@ -551,11 +551,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (rainOn) { c.multiplyScalar(si === 0 ? 3 : si >= 8 ? 7 : 4).add(cam.position); rain.userData.update(t, c, si === 0 ? 8 : 10, si === 0 ? 0.6 : 1, [si === 0 ? -9 : 5, -12, 1], 0.2); }
     // wind streaks: hook (fast, past camera), hut (S2), through H1 (S5), sand storm (S16)
     streaks.forEach((m, k) => {
-      streakMat.color.set(0xffffff); m.rotation.set(0, 0, 0);
+      streakMat.color.set(0xffffff); m.rotation.set(0, 0, 0); m.scale.set(1, 1, 1);
       if (si === 0) { m.visible = true; const f = ((t * 1.7 + k * 0.137) % 1); m.position.set(cam.position.x + 9 - f * 18, 0.25 + (k % 7) * 0.32, cam.position.z - 1.2 - ((k * 7) % 10) * 0.4); m.scale.x = 1.3; return; }
       if (si === 2) { m.visible = t > wTimber - 0.6; const f = ((t * 1.4 + k * 0.137) % 1); m.position.set(HUT.x - 5 + f * 10, HUT.y + 0.3 + (k % 9) * 0.32, HUT.z - 1.8 + ((k * 7) % 10) * 0.36); m.scale.x = 1; return; }
       if (si === 5) { m.visible = t > wBox - 0.8; streakMat.color.set(0x5ab0ff); const f = ((t * 0.9 + k * 0.137) % 1); m.position.set(lerp(-6, 6, f), 0.25 + (k % 9) * 0.2, 1.8 - 1.8 + ((k * 7) % 10) * 0.36); m.scale.x = 1; return; }
-      if (si === 19) { m.visible = k < 26; const f = ((t * 0.9 + k * 0.173) % 1), fw = new THREE.Vector3(), rt = new THREE.Vector3(); cam.getWorldDirection(fw); rt.setFromMatrixColumn(cam.matrixWorld, 0); const dd = 3.5 + (k % 5) * 0.9; m.position.copy(cam.position).addScaledVector(fw, dd).addScaledVector(rt, (f - 0.5) * dd * 2.4); m.position.y += 0.5 + ((k * 7) % 11) * 0.22; m.lookAt(m.position.clone().add(rt)); m.rotateY(Math.PI / 2); m.scale.x = 0.5; return; }
+      if (si === 19) { m.visible = true; const f = ((t * 1.3 + k * 0.173) % 1), fw = new THREE.Vector3(), rt = new THREE.Vector3(); cam.getWorldDirection(fw); rt.setFromMatrixColumn(cam.matrixWorld, 0); const dd = 3.5 + (k % 5) * 0.9; m.position.copy(cam.position).addScaledVector(fw, dd).addScaledVector(rt, (f - 0.5) * dd * 2.4); m.position.y += 0.5 + ((k * 7) % 11) * 0.22; m.lookAt(m.position.clone().add(rt)); m.rotateY(Math.PI / 2); m.scale.set(0.9, 1.4, 1.4); return; }
       if (si === 16) { m.visible = true; streakMat.color.set(0xf2e2b8); const f = ((t * 1.2 + k * 0.137) % 1); m.position.set(VC.x - 16 + f * 32, 0.6 + (k % 9) * 0.45, VC.z - 9 + ((k * 7) % 10) * 1.8); m.scale.x = 2.4; return; }
       m.visible = false;
     });
@@ -579,7 +579,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (si === 16) sandPuffs.userData.update(t, (i, tt) => { const a0 = i < 30 ? T0(16) + 0.4 : wStrips - 0.4; const f = ((tt - a0) * 0.45 + i / 30) % 1; if (tt < a0) return null; return [VC.x - 14 + f * 28, 0.5 + (i % 6) * 0.6 + Math.sin(f * 6 + i) * 0.4, VC.z - 9 + (i % 10) * 1.9, 0.5 + f * 0.6]; });
     pieceTrail.visible = false;
     clouds.visible = si >= 18;
-    if (clouds.visible) clouds.userData.update(t, (i, tt) => { const g = Math.floor(i / 5), j = i % 5; const x = ((g * 37 + tt * 4.5) % 160) - 80; const z = -60 - (g % 3) * 25; return [x + j * 2.2 - 4, 16 + (g % 4) * 3 + Math.sin(j * 2) * 1.2, z + (j % 2) * 2, 2.4 + (j % 3) * 0.9]; });
+    if (clouds.visible) clouds.userData.update(t, (i, tt) => { const g = Math.floor(i / 5), j = i % 5; const x = ((g * 37 + tt * 9) % 160) - 80; const z = -40 - (g % 3) * 15; return [x + j * 2.2 - 4, 16 + (g % 4) * 3 + Math.sin(j * 2) * 1.2, z + (j % 2) * 2, 2.4 + (j % 3) * 0.9]; });
   });
   // S0 hook: fast low run along the shore, grass tufts whipping past, farmers + cattle beyond, surf behind
   dir.follow(0, (t, u) => { const x = hookX(t); return { pos: [x, 1.0 + Math.sin(t * 3.3) * 0.08, -17.6], look: [x + 4.2, 0.5, -23.5] }; });

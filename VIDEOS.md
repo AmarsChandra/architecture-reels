@@ -1,6 +1,6 @@
 # All videos
 
-391 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+392 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -124,6 +124,7 @@
 | [Ganvie stilt village](videos/ganvie-stilt-village.mp4) | Lake Nokoue, near Cotonou, Benin |  | 81 s | [source](buildings/ganvie-stilt-village/) |
 | [Gardens by the Bay Supertrees](videos/gardens-by-the-bay-supertrees.mp4) | Singapore | 2012 | 68 s | [source](buildings/gardens-by-the-bay-supertrees/) |
 | [Gasometer City Vienna](videos/vienna-gasometers.mp4) | Vienna (Simmering, 11th district) | 2001 | 79 s | [source](buildings/vienna-gasometers/) |
+| [Gassho-zukuri farmhouses of Shirakawa-go](videos/shirakawa-go.mp4) | Shirakawa-go, Japan |  | 80 s | [source](buildings/shirakawa-go/) |
 | [Gate of the Orient (Gate to the East)](videos/gate-of-the-orient.mp4) | Suzhou, China | 2016 | 66 s | [source](buildings/gate-of-the-orient/) |
 | [Gateshead Millennium Bridge](videos/gateshead-millennium-bridge.mp4) | Newcastle-Gateshead | 2001 | 80 s | [source](buildings/gateshead-millennium-bridge/) |
 | [Gateway Arch](videos/gateway-arch.mp4) | St. Louis | 1965 | 77 s | [source](buildings/gateway-arch/) |

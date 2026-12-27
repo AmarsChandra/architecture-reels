@@ -1,5 +1,5 @@
 // Shirakawa-go helpers (adapted from the hanok project): follow shots + camera-locked HUD, villagers, particles,
-// puffs, canvas textures (thatch, planks, plaster), conical straw hat, cedar trees.
+// puffs, canvas textures (thatch, planks, shoji), conical straw hat, unit triangle geometry.
 import * as THREE from 'three';
 
 // instanced boxes: list of {p:[x,y,z] centre, s:[w,h,d], rx?, ry?, rz?, c?}
