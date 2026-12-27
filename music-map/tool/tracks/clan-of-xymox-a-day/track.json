@@ -1,0 +1,19 @@
+{
+  "title": "A Day",
+  "artist": "Clan of Xymox",
+  "label": "4AD",
+  "year": "1985",
+  "genre": "Post Punk",
+  "country": "Netherlands",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/948593",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "1985-07-01"
+}
