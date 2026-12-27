@@ -1,0 +1,21 @@
+{
+  "title": "Star Fruits Surf Rider",
+  "artist": "Cornelius",
+  "label": "Trattoria",
+  "year": "1997",
+  "genre": "Experimental",
+  "country": "Japan",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/379062051",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Rock",
+    "Indie Rock/Rock Pop"
+  ],
+  "_deezer_release_date": "2016-06-10"
+}
