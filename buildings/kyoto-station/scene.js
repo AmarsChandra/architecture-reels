@@ -170,6 +170,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(west, [73, 0.4, 2 * DZ - 2], 0x86c26a, [-132.5, SY1, 0]);
   for (let x = -166; x < -100; x += 7) for (let z = -28; z <= 28; z += 9) if ((x + z) % 2 === 0 || Math.abs(z) > 20) kit.tree(west, [x, SY1 + 0.4, z + ((x * 7) % 3)], 1.3);
   kit.box(west, [75, 1.1, 0.3], 0xe9edf0, [-132.5, SY1, DZ - 0.2]);
+  { const r = rng(23), fc = [0xff7fa8, 0xffd23f, 0xffffff, 0xe8402f, 0xb57cff];
+    for (let n = 0; n < 160; n++) kit.box(west, [0.25 + r() * 0.2, 0.25 + r() * 0.3, 0.25 + r() * 0.2], fc[n % 5], [-160 + r() * 60, SY1 + 0.4, 18 + r() * 8]);
+    for (let x = -158; x < -100; x += 6) { kit.box(west, [2.4, 0.5, 0.7], 0x8a6a4a, [x, SY1 + 0.8, 24]); kit.box(west, [2.4, 0.7, 0.15], 0x8a6a4a, [x, SY1 + 1.3, 23.7]); }
+    for (let x = -162; x < -98; x += 4.5) kit.tree(west, [x + r() * 2, SY1 + 0.4, 30 + r() * 2], 0.7 + r() * 0.3); }
   // concourse floor + 4F plaza deck at the staircase foot
   kit.box(scene, [2 * AX, 0.25, 2 * DZ + 6], 0xe4ddd0, [0, 0, 0]);
   const deck = kit.box(scene, [13, 1, 2 * SW], 0xd8d2c6, [SX0 + 6.5, SY0 - 1, 0]);
@@ -398,14 +402,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const perch = gusPerch;
       gus.position.set(perch.x + lerp(-6, 0, k), perch.y + lerp(4, 0, k), perch.z + lerp(3, 0, k));
       gus.rotation.set(0, (k > 0.98 ? Math.sin(t * 2.4) * 0.12 : 0), k > 0.98 ? Math.max(0, Math.sin(t * 4.2)) * 0.12 : 0);
-      gus.userData.flap(t, k < 0.98);
+      gus.userData.flap(t, k < 0.98 || Math.sin((t - T0(19)) * 2.6) > 0.55);
       if (k >= 0.98) gus.position.y = perch.y + Math.abs(Math.sin(t * 3.1)) * 0.04;
     }
     gus.visible = gOn;
   });
   const gusPerch = V3(-128, SY1 + 1.1, DZ - 0.2);
   const strollers = [];
-  for (let n = 0; n < 22; n++) strollers.push({ p: kit.person(scene, [0, 0, 0]), z: 4 + (n * 5.3) % 26, x0: (n * 17) % 66, v: (n % 2 ? 1 : -1) * (1.0 + (n % 3) * 0.35) });
+  for (let n = 0; n < 40; n++) strollers.push({ p: kit.person(scene, [0, 0, 0]), z: 6 + (n * 5.3) % 24, x0: (n * 17) % 66, v: (n % 2 ? 1 : -1) * (1.0 + (n % 3) * 0.35) });
   on(t => strollers.forEach((o, n) => { o.p.visible = t >= T0(18); const x = -166 + (((o.x0 + o.v * t) % 66) + 66) % 66; o.p.position.set(x, SY1 + 0.4 + Math.abs(Math.sin(t * 7 + n)) * 0.06, o.z); }));
 
   // ---------------- overlays in camera space ----------------
@@ -480,8 +484,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(18), from: { pos: [300, 105, 320], look: [-40, 26, 0] }, to: { pos: [225, 72, 240], look: [-40, 32, 0] }, drift: 0.12 });
   dir.follow(T0(19), (t, u) => {
     const g = gusPerch.clone(); g.y += 0.4;
-    const d = lerp(6.0, 3.7, ease.cruise(u));
-    const v = V3(lerp(-0.45, 0.3, u), 0.28, 1).normalize();
+    const d = lerp(6.4, 3.6, ease.cruise(u));
+    const v = V3(lerp(-0.3, 1.2, u), 0.28, 1).normalize();
     const pos = g.clone().addScaledVector(v, d);
     const look = g.clone().addScaledVector(v, -d).add(V3(0, 0.42 * d, 0));
     return { pos: pos.toArray(), look: look.toArray() };

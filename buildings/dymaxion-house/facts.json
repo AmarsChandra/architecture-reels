@@ -1,0 +1,67 @@
+{
+ "building": "Dymaxion House (Wichita House)",
+ "city": "Wichita, Kansas",
+ "facts": [
+  {
+   "claim": "A prefabricated house meant to be manufactured by the aircraft industry, using aircraft materials and methods; the prototypes were built at an aircraft plant in Wichita",
+   "source": "https://www.moma.org/collection/works/82394 ; https://www.smithsonianmag.com/air-space-magazine/home-sweet-duralumin-31752656/ ; https://www.thehenryford.org/collections/explore/artifact/1012?AssetId=THF75723"
+  },
+  {
+   "claim": "The house is round, with a shell made mostly of aluminum (aluminum, steel alloy and plastic), about 36 ft in diameter",
+   "value": 36,
+   "source": "https://www.thehenryford.org/collections/explore/artifact/1012?AssetId=THF75723 ; https://time.com/archive/6824363/housing-fullers-fancy"
+  },
+  {
+   "claim": "36 ft is about 11 m across (rounded)",
+   "value": 11,
+   "derived": true,
+   "source": "36 ft x 0.3048 = 10.97 m"
+  },
+  {
+   "claim": "The round aluminum shell was suspended on a single central stainless steel mast, with cables radiating from the mast on which walls and floors were hung; the mast stood on a single foundation",
+   "source": "https://time.com/archive/6824363/housing-fullers-fancy ; https://en.wikipedia.org/wiki/Dymaxion_house"
+  },
+  {
+   "claim": "The central column carried the house's utilities",
+   "source": "https://www.moma.org/collection/works/82394"
+  },
+  {
+   "claim": "The house weighed about 3 tons (about 6,000 lb)",
+   "value": 3,
+   "source": "https://time.com/archive/6824363/housing-fullers-fancy ; https://www.thehenryford.org/collections/explore/artifact/1012?AssetId=THF75723"
+  },
+  {
+   "claim": "A contemporary report compared this with anywhere from 45 to 140 tons for an orthodox (conventional) house",
+   "value": 140,
+   "value2": 45,
+   "source": "https://time.com/archive/6824363/housing-fullers-fancy"
+  },
+  {
+   "claim": "The parts of one house packed into a single metal shipping tube (about 16 x 4.5 ft, the type designed for aircraft parts) that could be shipped anywhere",
+   "value": 16,
+   "source": "https://www.bfi.org/?p=4844 ; https://www.todayifoundout.com/index.php/2024/09/the-home-of-the-future/"
+  },
+  {
+   "claim": "Once unpacked, the house could be put up in about a day (reports range from half a day to one day for a crew of six)",
+   "value": 1,
+   "source": "https://www.todayifoundout.com/index.php/2024/09/the-home-of-the-future/ ; https://blogs.uoregon.edu/dymaxionhouse/?p=171"
+  },
+  {
+   "claim": "Models were tested in a wind tunnel; the house was treated as if it 'flew' through the prevailing breeze, and the domed shape was chosen to reduce wind drag and heat loss",
+   "source": "https://www.smithsonianmag.com/air-space-magazine/home-sweet-duralumin-31752656/ ; https://jsr.org/hs/index.php/path/article/download/4298/1901/26318"
+  },
+  {
+   "claim": "A rudder-like ventilator with a tailfin on top of the roof pivoted to turn with the wind; it drew fresh air in and pulled hot air out of the house",
+   "source": "https://time.com/archive/6824363/housing-fullers-fancy ; https://www.smithsonianmag.com/air-space-magazine/home-sweet-duralumin-31752656/ ; https://www.messynessychic.com/2017/02/02/the-futuristic-dwelling-machine-that-could-have-been/"
+  },
+  {
+   "claim": "Interior had rotating ('Ovolving') shelves and 2 all-in-one bathroom units; plastic (Plexiglas) windows",
+   "value": 2,
+   "source": "https://blogs.uoregon.edu/dymaxionhouse/?p=171 ; https://www.thehenryford.org/collections/explore/articles/the-dymaxion-house-a-new-way-of-living"
+  },
+  {
+   "claim": "It never went into mass production; only prototypes were built. One house, rebuilt from the prototypes and restored, is now displayed indoors",
+   "source": "https://docomomo-us.org/register/dymaxion-wichita-house ; https://www.popsci.com/technology/dymaxion-house/ ; https://www.thehenryford.org/explore/stories-of-innovation/what-if/fuller-dymaxion-house/"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 // Osanbashi Pier terminal (Yokohama): scene + shot list. One block per script sentence (T0(i) = start of sentence i).
 // World: shoreline along z at x = -240, the pier runs out to sea along +x (x -240..240, z -50..50).
 // The terminal is 430 m long (x -215..215) and 70 m wide (z -35..35). Metres. Water at y = -3, pier deck at y = 0.
-import { withFollow, screenPlace, toScreen, setRod, unitRod, facadeTex, texMat, block, inst, plankTex, shipTex, heightSurf, range } from './lib.js';
+import { withFollow, screenPlace, toScreen, setRod, unitRod, facadeTex, texMat, block, inst, plankTex, shipTex, heightSurf, range, grassTex } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, hemi, setGolden, renderer } = stage;
@@ -136,6 +136,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   on(t => boats.forEach(b => { const x = -200 + (((b.x0 + b.v * t) % 1100) + 1100) % 1100; b.g.position.set(x, 0, b.z); b.g.rotation.y = b.v > 0 ? 0 : Math.PI; }));
 
+  // people and shuttle buses on the bare pier (S0-S4)
+  const pierCrowd = [];
+  for (let n = 0; n < 90; n++) pierCrowd.push({ p: kit.person(scene, [0, 0, 0]), x0: (n * 47) % 420, z: ((n * 13) % 64) - 32, v: (n % 2 ? 1 : -1) * (1.2 + (n % 4) * 0.4) });
+  const shuttles = [];
+  for (let n = 0; n < 6; n++) { const g = new THREE.Group(); scene.add(g); kit.box(g, [11, 3.2, 3], [0x4f8fd6, 0x6cc3a0, 0xf2c14e][n % 3], [0, 0.4, 0]); kit.box(g, [10, 1.0, 3.05], 0x2d3a46, [0, 2.0, 0]); shuttles.push({ g, z: n % 2 ? 40 : -40, v: (n % 2 ? 1 : -1) * 9, x0: n * 75 }); }
+  on(t => {
+    const vis0 = t < T0(4) + 0.9;
+    pierCrowd.forEach((o, n) => { const x = -225 + (((o.x0 + o.v * t) % 450) + 450) % 450; const inBox = t >= T0(1) && Math.abs(x) < 182 && Math.abs(o.z) < 31; o.p.visible = vis0 && !inBox; o.p.position.set(x, Math.abs(Math.sin(t * 8 + n)) * 0.07, o.z); });
+    shuttles.forEach(o => { o.g.visible = t < T0(3) - 0.3; o.g.position.set(-225 + (((o.x0 + o.v * t) % 450) + 450) % 450, 0, o.z); o.g.rotation.y = o.v > 0 ? 0 : Math.PI; });
+  });
+
   // ---------------- naive glass box (S1-S4) ----------------
   const naive = new THREE.Group(); scene.add(naive);
   const glassM = kit.mat(0x4f7fa6, { roughness: 0.15, metalness: 0.3, transparent: true, opacity: 0.8, unique: true });
@@ -153,18 +164,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- the terminal ----------------
   const xs = range(BX0, BX1, 64), zs = range(-BZ, BZ, 10);
   const steelM = new THREE.MeshStandardMaterial({ color: 0xc4d0da, roughness: 0.6, metalness: 0.1, flatShading: true, vertexColors: true, side: THREE.DoubleSide });
-  const ceilM = new THREE.MeshStandardMaterial({ color: 0xc9cdd1, roughness: 0.8, flatShading: true, side: THREE.BackSide, emissive: 0x5a5e63, emissiveIntensity: 0.6 });
+  const ceilM = new THREE.MeshStandardMaterial({ color: 0xd6d9dc, roughness: 0.8, flatShading: true, vertexColors: true, side: THREE.BackSide, emissive: 0x5a5e63, emissiveIntensity: 0.6 });
   const plank = plankTex(4);
   const woodM = new THREE.MeshStandardMaterial({ map: plank, roughness: 0.8, flatShading: true });
   plank.repeat.set(1, 1);
   // roof in x-segments so a section can be lifted off for the cutaway shots
   const SEG = [[-215, -165], [-165, -100], [-100, 100], [100, 175], [175, 215]].map(([a, b]) => {
     const sx = range(a, b, Math.max(2, Math.round((b - a) / 6.72)));
-    const o = { a, b, xs: sx, plain: heightSurf(sx, zs, steelM, 5, true), wood: heightSurf(sx, zs, woodM, 5), ceil: heightSurf(sx, zs, ceilM, 5) };
+    const o = { a, b, xs: sx, plain: heightSurf(sx, zs, steelM, 5, true), wood: heightSurf(sx, zs, woodM, 5), ceil: heightSurf(sx, zs, ceilM, 5, true) };
     scene.add(o.plain, o.wood, o.ceil); return o;
   });
   // grass patches on the hills
-  const grassM = new THREE.MeshStandardMaterial({ color: 0x86c26a, roughness: 0.95, flatShading: true });
+  const grassM = new THREE.MeshStandardMaterial({ map: grassTex(2), roughness: 0.95, flatShading: true });
   const grassRects = [[-150, -122, 4, 30], [-112, -84, -30, -6], [-70, -42, 8, 30], [-20, 10, -30, -10], [30, 58, 6, 30], [75, 105, -28, -4], [120, 150, 4, 28], [-128, -100, -12, 4]];
   const grass = grassRects.map(([x0, x1, z0, z1]) => { const m = heightSurf(range(x0, x1, 6), range(z0, z1, 5), grassM, 5); scene.add(m); return { m, x0, x1, z0, z1 }; });
   // glass side walls
@@ -209,7 +220,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   on(t => hallPeople.forEach((o, n) => { o.p.position.set(-130 + (((o.x0 + 130 + o.v * t) % 300) + 300) % 300, 0.2 + Math.abs(Math.sin(t * 7 + n)) * 0.05, o.z); }));
 
   // interior ramps: looping wooden ribbons
-  const rampM = new THREE.MeshStandardMaterial({ color: 0xb5824c, roughness: 0.8, emissive: 0xffa030, emissiveIntensity: 0, side: THREE.DoubleSide });
+  const rampM = new THREE.MeshStandardMaterial({ map: plank, color: 0xffffff, roughness: 0.8, emissive: 0xffa030, emissiveIntensity: 0, side: THREE.DoubleSide });
   const rampPts = [
     [[-150, 8, -22], [-110, 5, -20], [-70, 0.5, -14], [-45, 0.5, 0], [-70, 0.5, 14], [-110, 5, 20], [-148, 8, 22]],
     [[-10, 0.5, -22], [30, 3, -24], [70, 6, -12], [82, 6, 6], [55, 4, 22], [15, 1.5, 20], [-12, 0.5, 6]],
@@ -217,13 +228,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   ];
   const ramps = rampPts.map(pts => {
     const cv = new THREE.CatmullRomCurve3(pts.map(p => V3(p[0], Math.min(p[1], roofH(p[0], p[2]) - 4.5), p[2])));
-    const N = 140, pos = [], idx = [];
+    const N = 140, pos = [], idx = [], uvs = [];
     for (let i = 0; i <= N; i++) {
       const p = cv.getPoint(i / N), tg = cv.getTangent(i / N), sd = V3(-tg.z, 0, tg.x).normalize().multiplyScalar(3);
-      pos.push(p.x + sd.x, p.y + 0.25, p.z + sd.z, p.x - sd.x, p.y + 0.25, p.z - sd.z);
+      pos.push(p.x + sd.x, p.y + 0.25, p.z + sd.z, p.x - sd.x, p.y + 0.25, p.z - sd.z); uvs.push(i * 0.4, 0, i * 0.4, 1.2);
       if (i < N) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
     }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.setIndex(idx); g.computeVertexNormals();
     const m = new THREE.Mesh(g, rampM); m.castShadow = m.receiveShadow = true; hall.add(m);
     const walkers = []; for (let n = 0; n < 12; n++) walkers.push({ p: kit.person(hall, [0, 0, 0]), u0: n / 12, v: (n % 2 ? 1 : -1) * 0.025, off: (n % 3 - 1) * 1.4 });
     return { cv, m, walkers };
@@ -239,10 +250,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
   const flatSlab = kit.box(scene, [200, 0.8, 70], 0xbfc3c4, [0, 11, 0]);
   const CUT0 = -100, CUT1 = 100;
-  const PNX = 24, PNZ = 8, PX0 = -96, PX1 = 96, PY = 11.4;
+  const PNX = 22, PNZ = 8, PX0 = -88, PX1 = 88, PY = 11.4;
   const plateGeo = new THREE.BufferGeometry();
   const platePos = new Float32Array(PNX * PNZ * 6 * 3); plateGeo.setAttribute('position', new THREE.BufferAttribute(platePos, 3));
-  const plate = new THREE.Mesh(plateGeo, new THREE.MeshStandardMaterial({ color: 0x9fb0c0, roughness: 0.5, metalness: 0.35, flatShading: true, side: THREE.DoubleSide }));
+  { const pc = new Float32Array(platePos.length); for (let k = 0; k < pc.length / 3; k++) { const v = [1, 0.5, 0.8, 0.4][Math.floor(k / 3) % 4]; pc[k * 3] = pc[k * 3 + 1] = pc[k * 3 + 2] = v; } plateGeo.setAttribute('color', new THREE.BufferAttribute(pc, 3)); }
+  const plate = new THREE.Mesh(plateGeo, new THREE.MeshStandardMaterial({ color: 0xb4c3d0, roughness: 0.5, metalness: 0.2, flatShading: true, vertexColors: true, emissive: 0x000000, side: THREE.DoubleSide }));
   plate.castShadow = plate.receiveShadow = true; plate.frustumCulled = false; scene.add(plate);
   let lastAmp = -1;
   const setPlate = amp => {
@@ -256,10 +268,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     plateGeo.attributes.position.needsUpdate = true; plateGeo.computeVertexNormals();
   };
   setPlate(0);
+  const underLight = new THREE.DirectionalLight(0xfff4e6, 1.6); underLight.position.set(-60, -40, 50); underLight.target.position.set(0, 12, 0);
+  scene.add(underLight, underLight.target);
   const girders = [1, -1].map(s => kit.box(scene, [196, 4.2, 2.2], 0xa7a39b, [0, 8.6, s * 34.6]));
   const span = unitRod(scene, 0.35, kit.mat(0xffd23a, { emissive: 0xffb000, emissiveIntensity: 0.6 }));
-  setRod(span, V3(-98, 17, -34.6), V3(-98, 17, 34.6));
-  const spanEnds = [1, -1].map(s => { const m = unitRod(scene, 0.35, kit.mat(0xffd23a, { emissive: 0xffb000, emissiveIntensity: 0.6 })); setRod(m, V3(-98, 14.5, s * 34.6), V3(-98, 19.5, s * 34.6)); return m; });
+  setRod(span, V3(-62, 9.6, -33.4), V3(-62, 9.6, 33.4));
+  const spanEnds = [1, -1].map(s => { const m = unitRod(scene, 0.35, kit.mat(0xffd23a, { emissive: 0xffb000, emissiveIntensity: 0.6 })); setRod(m, V3(-62, 8.0, s * 33.4), V3(-62, 11.2, s * 33.4)); return m; });
 
   // 15 m height line
   const h15 = unitRod(scene, 0.35, kit.mat(0xffd23a, { emissive: 0xffb000, emissiveIntensity: 0.6 }));
@@ -276,7 +290,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const upWalk = [];
   for (let n = 0; n < 40; n++) upWalk.push({ p: kit.person(scene, [0, 0, 0]), x0: (n * 7.3) % 90, z: ((n * 11) % 14) - 7, v: 2.2 + (n % 4) * 0.3 });
   const sitters = [];
-  { const r = rng(21); for (let n = 0; n < 160; n++) { const x = -130 + r() * 300, s = n % 2 ? 1 : -1, z = s * (22 + r() * 11); if (s > 0 && Math.abs(x - 62) < 12) continue; const p = kit.person(scene, [0, 0, 0]); p.scale.set(1, 0.62, 1); sitters.push({ p, x, z }); } }
+  { const r = rng(21); for (let n = 0; n < 200; n++) { const near = n % 3 === 0, x = near ? 95 + r() * 80 : -130 + r() * 300, s = near || n % 2 ? 1 : -1, z = s * ((near ? 16 : 22) + r() * (near ? 17 : 11)); if (s > 0 && Math.abs(x - 62) < 12) continue; const p = kit.person(scene, [0, 0, 0]); p.scale.set(1, 0.62, 1); sitters.push({ p, x, z }); } }
   const apron = [];
   for (let n = 0; n < 50; n++) apron.push({ p: kit.person(scene, [0, 0, 0]), x0: (n * 31) % 300, z: (n % 2 ? 1 : -1) * (38 + (n * 7) % 9), v: (n % 3 ? 1 : -1) * (1.3 + (n % 4) * 0.3) });
   on(t => apron.forEach((o, n) => o.p.position.set(-120 + (((o.x0 + o.v * t) % 300) + 300) % 300, Math.abs(Math.sin(t * 8 + n)) * 0.06, o.z)));
@@ -376,14 +390,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     railTop.forEach(o => (o.m.visible = terr && o.a > BX0 + 20 && fold(o.a) > 0.99 && !inCut(o.a)));
 
     // wood deck sweep (S6) + grass
-    const sw = lerp(BX0 - 5, BX1 + 5, prog(t, T0(6) + 0.1, 2.2, ease.inOut));
+    const sw = t < T0(6) ? lerp(BX0 - 5, -135, prog(t, T0(5), D(5), ease.linear)) : lerp(-135, BX1 + 5, prog(t, T0(6) + 0.1, 2.2, ease.inOut));
     // cutaway windows (S7-S10)
     SEG.forEach(o => {
       const show = terr && !(cutA !== null && o.a >= cutA - 1 && o.b <= cutB + 1);
-      o.plain.visible = o.ceil.visible = show; o.wood.visible = show && t >= T0(6); o.walls.forEach(w => (w.visible = show));
+      o.plain.visible = o.ceil.visible = show; o.wood.visible = show && t >= T0(5); o.walls.forEach(w => (w.visible = show));
     });
     {
-      if (t >= T0(6) && t < T0(7)) { sweep.constant = sw; if (woodM.clippingPlanes?.[0] !== sweep) { woodM.clippingPlanes = [sweep]; woodM.clipIntersection = false; woodM.needsUpdate = true; } }
+      if (t >= T0(5) && t < T0(7)) { sweep.constant = sw; if (woodM.clippingPlanes?.[0] !== sweep) { woodM.clippingPlanes = [sweep]; woodM.clipIntersection = false; woodM.needsUpdate = true; } }
       else if (woodM.clippingPlanes?.length) { woodM.clippingPlanes = []; woodM.needsUpdate = true; }
     }
     grass.forEach((g, n) => {
@@ -411,18 +425,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (colOn) colList.forEach(([x, z], n) => {
       const up = prog(t, T0(7) + 0.3 + (n % 17) * 0.06 + Math.floor(n / 17) * 0.02, 0.5, ease.back);
       const dn = prog(t, T0(9) + 0.9 + ((x + 96) / 192) * 1.4, 0.5, ease.in);
-      const h = Math.max(0.001, 11 * up * (1 - dn));
-      _m4.compose(_p.set(x, 0.2, z), _q, _s.set(1, h, 1)); colMesh.setMatrixAt(n, _m4);
+      const h = 11 * up * (1 - dn) < 0.08 ? 0.0001 : 11 * up * (1 - dn);
+      _m4.compose(_p.set(x, h < 0.001 ? -5 : 0.2, z), _q, _s.set(1, h, 1)); colMesh.setMatrixAt(n, _m4);
     });
     colMesh.instanceMatrix.needsUpdate = true;
     flatSlab.visible = t >= T0(7) + 1.2 && t < T0(8) + 0.3;
     if (flatSlab.visible) flatSlab.scale.y = Math.max(0.01, prog(t, T0(7) + 1.2, 0.4, ease.back));
     plate.visible = t >= T0(8) + 0.3 && t < T0(10);
+    underLight.intensity = plate.visible ? 1.6 : 0;
     setPlate(3.2 * prog(t, T0(8) + 0.8, 2.4, ease.inOut));
     girders.forEach(g => { g.visible = t >= T0(9) && t < T0(10); g.scale.y = Math.max(0.01, prog(t, T0(9) + 0.1, 0.5, ease.back)); });
     const spOn = t >= T0(9) + 0.5 && t < T0(10);
     span.visible = spOn; spanEnds.forEach(m => (m.visible = spOn));
-    if (spOn) { const k = prog(t, T0(9) + 0.5, 0.7); setRod(span, V3(-98, 17, -34.6), V3(-98, 17, -34.6 + 69.2 * Math.max(0.01, k))); }
+    if (spOn) { const k = prog(t, T0(9) + 0.5, 0.7); setRod(span, V3(-62, 9.6, -33.4), V3(-30, 8.2, -33.4 + 66.8 * Math.max(0.01, k))); }
 
     // ramps glow (S10)
     rampM.emissiveIntensity = t >= T0(10) && t < T0(11) ? 1.6 * prog(t, T0(10) + 0.3, 0.6) * (0.75 + 0.25 * Math.sin(t * 6)) : 0;
@@ -472,7 +487,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const post = (t, cam) => {
     shown(Lb.m430, t, wt(/430/, 0), T0(1), 0, 0.72, 0.09, cam);
     shown(Lb.t70k, t, wt(/^70/, 3), T0(4), 0, 0.76, 0.09, cam);
-    shown(Lb.each, t, wt(/each/i, 3), T0(4), 0, 0.5, 0.06, cam);
+    shown(Lb.each, t, wt(/each/i, 3), T0(4), 0, 0.44, 0.06, cam);
     shown(Lb.h24, t, wt(/^24/, 6), T0(7), 0, 0.74, 0.09, cam);
     shown(Lb.m70, t, wt(/^70/, 9), T0(10), 0, 0.74, 0.09, cam);
     shown(Lb.nost, t, T0(10) + 1.4, T0(11), 0, 0.74, 0.09, cam);
@@ -514,19 +529,24 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [x, H(x, 32) + 9, 34], look: [x + 30, H(x + 30, 0) + 1, -4] };
   });
   dir.add({ t0: T0(7), from: { pos: [-135, 10, 80], look: [0, 5, 0] }, to: { pos: [-100, 7.5, 58], look: [10, 5, 0] }, drift: 0.2 })
-    .add({ t0: T0(8), from: { pos: [-75, 24, 62], look: [-20, 11, 0] }, to: { pos: [-150, 25, 22], look: [-20, 8, 0] }, push: 0, drift: 0 })
     .add({ t0: T0(10), from: { pos: [-40, 135, 75], look: [0, 0, 0] }, to: { pos: [20, 110, 55], look: [10, 0, 0] }, drift: 0.25 });
+  const bez = (a, b, c, d, k) => a.map((_, i) => { const m = 1 - k; return m * m * m * a[i] + 3 * m * m * k * b[i] + 3 * m * k * k * c[i] + k * k * k * d[i]; });
+  dir.follow(T0(8), (t, u) => {
+    if (t < T0(9)) { const k = ease.cruise((t - T0(8)) / D(8)); return { pos: bez([-60, 26, 66], [-90, 24, 55], [-120, 20, 40], [-138, 18, 30], k), look: bez([-20, 11, 0], [-20, 11, 0], [-20, 11, 0], [-20, 11, 0], k) }; }
+    const k = ease.cruise((t - T0(9)) / (T0(10) - T0(9)));
+    return { pos: bez([-138, 18, 30], [-96, 22, 18], [-96, 6, 8], [-72, 7.2, 4], k), look: bez([-20, 11, 0], [-10, 9, 0], [10, 6.5, 0], [20, 6, 0], k) };
+  });
   dir.follow(T0(11), (t, u) => {
     const cv = ramps[0].cv, k = lerp(0.14, 0.62, u), p = cv.getPoint(k), q = cv.getPoint(Math.min(1, k + 0.06));
     return { pos: [p.x, p.y + 2.8, p.z - 3], look: [q.x, q.y + 1.4, q.z] };
   });
   dir.add({ t0: T0(12), from: { pos: [-190, 4, 72], look: [top.x, 8, 34] }, to: { pos: [-68, 5, 64], look: [top.x, 8, 34] }, ease: ease.linear, push: 0, drift: 0 })
-    .add({ t0: T0(13), from: { pos: [GX + 22, 17, 33], look: [GX, 5.5, 43] }, to: { pos: [GX + 11, 11, 44], look: [GX, 6, 45] }, push: 0.04, drift: 0.3 });
+    .add({ t0: T0(13), from: { pos: [GX + 18, 19, 34], look: [GX, 5.5, 43] }, to: { pos: [GX + 5.5, 13.5, 44.5], look: [GX, 6, 46] }, push: 0.04, drift: 0.15 });
   dir.follow(T0(14), (t, u) => {
     const x = lerp(-150, 30, ease.cruise(u));
     return { pos: [x, H(x, -6) + 3.2, -6], look: [x + 25, H(x + 25, 0) + 1.5, 4] };
   });
-  dir.add({ t0: T0(15), from: { pos: [60, H(60, 0) + 6, -8], look: [120, 12, 30] }, to: { pos: [90, H(90, 0) + 5, -5], look: [140, 12, 30] }, drift: 0.2 })
+  dir.add({ t0: T0(15), from: { pos: [85, H(85, 12) + 3.2, 12], look: [125, H(125, 30) + 2, 38] }, to: { pos: [115, H(115, 14) + 2.8, 14], look: [150, H(150, 30) + 2, 40] }, ease: ease.linear, drift: 0.15 })
     .add({ t0: T0(16), from: { pos: [235, 42, 8], look: [-120, 6, 0] }, to: { pos: [120, 30, 4], look: [-200, 6, 0] }, ease: ease.linear, push: 0, drift: 0.08 });
   dir.follow(T0(17), (t, u) => {
     const g = GUSF.clone().add(V3(0, 0.75, 0));

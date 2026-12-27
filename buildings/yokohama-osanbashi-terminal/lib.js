@@ -161,3 +161,13 @@ export function heightSurf(xs, zs, material, tile = 4, tint = false) {
   return m;
 }
 export const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+
+// Lawn: mowing stripes + speckle so grass never reads as a flat fill.
+export function grassTex(seed = 2) {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 128; const g = c.getContext('2d');
+  let s = seed; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let j = 0; j < 4; j++) { g.fillStyle = j % 2 ? '#7fbc62' : '#94cc74'; g.fillRect(0, j * 32, 128, 32); }
+  for (let k = 0; k < 900; k++) { g.fillStyle = r() < 0.5 ? 'rgba(60,110,40,0.55)' : 'rgba(190,230,150,0.5)'; g.fillRect(r() * 128, r() * 128, 2, 3); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+  return t;
+}

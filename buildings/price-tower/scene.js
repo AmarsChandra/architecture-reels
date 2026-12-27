@@ -111,11 +111,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pickups = [];
   const pickup = (col) => { const g = new THREE.Group(); kit.box(g, [5, 1.0, 2.0], col, [0, 0.4, 0]); kit.box(g, [1.9, 0.9, 1.9], col, [0.9, 1.4, 0]); kit.box(g, [1.95, 0.5, 1.92], 0x2d3a46, [0.9, 1.55, 0]); for (const [dx, dz] of [[1.5, 0.95], [-1.5, 0.95], [1.5, -0.95], [-1.5, -0.95]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.3, 10), kit.mat(0x222222)); w.rotation.x = Math.PI / 2; w.position.set(dx, 0.42, dz); g.add(w); } scene.add(g); return g; };
   const traffic = [];
-  for (let n = 0; n < 26; n++) {
+  for (let n = 0; n < 48; n++) {
     const d = n % 2 ? 1 : -1, col = P.cars[n % P.cars.length];
     const g = n % 3 === 0 ? pickup(col) : kit.car(scene, [0, 0, 0], col, 0);
     g.rotation.y = d > 0 ? -Math.PI / 2 : Math.PI / 2;
-    traffic.push({ g, x: d > 0 ? 3.6 : -3.6, v: d * (11 + (n % 5) * 1.5), z0: (n * 41) % 520 });
+    traffic.push({ g, x: d > 0 ? 3.6 : -3.6, v: d * (11 + (n % 5) * 1.5), z0: (n * 23) % 520 });
   }
   for (let n = 0; n < 30; n++) { const s = n % 2 ? 1 : -1; const c = kit.car(scene, [s * 6.4, 0, 52 + n * 17 + (n % 3) * 2], P.cars[(n + 2) % P.cars.length], Math.PI / 2); }
   const xTraffic = [];
@@ -125,7 +125,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     xTraffic.forEach(o => { const x = -440 + (((o.x0 + o.v * t) % 880) + 880) % 880; o.c.position.set(x, 0, o.z); });
   });
   const walkers = [];
-  for (let n = 0; n < 90; n++) walkers.push({ p: kit.person(scene, [0, 0, 0]), x: (n % 2 ? 1 : -1) * (9 + (n % 3) * 0.6), v: (n % 3 ? 1 : -1) * (1.2 + (n % 4) * 0.3), z0: (n * 37) % 520 });
+  for (let n = 0; n < 150; n++) walkers.push({ p: kit.person(scene, [0, 0, 0]), x: (n % 2 ? 1 : -1) * (9 + (n % 3) * 0.6), v: (n % 3 ? 1 : -1) * (1.2 + (n % 4) * 0.3), z0: (n * 37) % 520 });
   on(t => walkers.forEach((w, n) => { const z = 40 + (((w.z0 + w.v * t) % 520) + 520) % 520; w.p.position.set(w.x, Math.abs(Math.sin(t * 8 + n)) * 0.08, z); }));
   // townsfolk around the plaza
   const plazaFolk = [];
@@ -320,7 +320,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gagK = 9, gagFinY = slabY(gagK) + 1.05 + 0.06;
   const gagPerch = V3(6.0, gagFinY, 10.45 + 0.05);
   // final perch: fin on floor 12, street face, east part
-  const endK = 12, endPerch = V3(7.0, slabY(endK) + 1.05 + 0.06, 10.5);
+  const endPerch = V3(7.7, 6.3, 66);            // a Main Street lamp-post arm, tower down the street behind
 
   // ---------------- overlays ----------------
   const lab = (txt, opt) => kit.label(scene, txt, [0, 0, 0], 4, opt);
@@ -425,7 +425,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       else if (t >= T0(13) + 0.2 && !fasciaI.userData.green) { [fasciaI, hFinI, vFinI].forEach((m, j) => { const L = [fasciaL, hFinL, vFinL][j]; for (let i = 0; i < L.length; i++) m.setColorAt(i, copperB); m.instanceColor.needsUpdate = true; m.userData.green = true; }); }
     } else fasciaI.visible = hFinI.visible = vFinI.visible = false;
 
-    cr.group.visible = t >= T0(4) && t < T0(8);
+    cr.group.visible = (t >= T0(4) && t < T0(5)) || (t >= T0(6) && t < T0(8));
     if (cr.group.visible) { const hy = t < T0(6) ? lerp(8, CORE_H + 2, coreK) : lerp(slabY(2), ROOF + 2, prog(t, floorsA, floorsB - floorsA, ease.linear)); cr.aim(lerp(-6, 6, 0.5 + 0.5 * Math.sin(t * 0.8)), hy, 13); }
     // S7 taper wedge
     wedgeG.visible = t >= T0(7) + 0.3 && t < T0(8);
@@ -480,10 +480,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(19) - 0.6) {
       gOn = true;
       const k = prog(t, T0(19) - 0.6, 1.0, ease.out);
-      gus.position.set(endPerch.x + lerp(8, 0, k), endPerch.y + lerp(4, 0, k), endPerch.z + lerp(4, 0, k));
-      gus.rotation.set(0, Math.PI + (k > 0.98 ? Math.sin(t * 2.4) * 0.12 : 0), 0);
+      gus.position.set(endPerch.x + lerp(-7, 0, k), endPerch.y + lerp(4, 0, k), endPerch.z + lerp(-3, 0, k));
+      gus.rotation.set(0, -2.64 + (k > 0.98 ? Math.sin(t * 2.4) * 0.12 : 0), 0);
       gus.userData.flap(t, k < 0.98);
-      if (k >= 0.98) gus.position.y = endPerch.y + Math.abs(Math.sin(t * 3.1)) * 0.04;
+      if (k >= 0.98) { gus.position.y = endPerch.y + Math.abs(Math.sin(t * 3.1)) * 0.04; gus.rotation.z = Math.max(0, Math.sin(t * 4.2)) * 0.18; }
     }
     gus.visible = gOn;
   });
@@ -519,7 +519,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(19) + 0.35) {
       const head = V3(); gus.updateMatrixWorld(); gus.localToWorld(head.set(0.8, 1.4, 0));
       const [hx, hy] = toScreen(head, cam);
-      screenPlace(B.next, cam, hx + 0.08, hy + 0.02, 0.075, pk(t, T0(19) + 0.35));
+      screenPlace(B.next, cam, hx + 0.13, hy - 0.12, 0.07, pk(t, T0(19) + 0.35));
     } else B.next.visible = false;
   };
 
@@ -534,7 +534,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(2), from: { pos: [15, 22, 30], look: [4, 24, 10.6] }, to: { pos: [-2, 30, 26], look: [-10, 30, 10.6] }, push: 0.04, drift: 0.12 })
     .add({ t0: T0(3), from: { pos: [6, 10, 78], look: [0, 18, 0] }, to: { pos: [4, 20, 58], look: [0, 22, 0] }, drift: 0.3 })
     .add({ t0: T0(4), from: { pos: [30, 3, 36], look: [0, 12, 0] }, to: { pos: [24, 16, 31], look: [0, 30, 0] }, drift: 0.35 })
-    .add({ t0: T0(5), orbit: { center: [0, 0, 0], radius: 26, radius2: 18, height: 74, height2: 40, a0: 0.2, a1: 1.5, lookY: 18 }, push: 0 })
+    ;
+  dir.follow(T0(5), (t, u) => { const a = lerp(0.3, 2.5, u), y = lerp(3, 50, ease.cruise(u)); return { pos: [Math.sin(a) * 15, y, Math.cos(a) * 15], look: [0, y + 3, 0] }; });
+  dir
     .add({ t0: T0(6), orbit: { center: [0, 0, 0], radius: 48, radius2: 38, height: 14, height2: 52, a0: 0.9, a1: -0.2, lookY: 32 }, push: 0 })
     .add({ t0: T0(7), from: { pos: [24, slabY(tK) + 5, 22], look: [7, slabY(tK) - 0.4, 10.6] }, to: { pos: [5, slabY(tK) + 0.6, 16], look: [3, slabY(tK) - 0.4, 10.6] }, push: 0.04, drift: 0.12 })
     .add({ t0: T0(8), orbit: { center: [0, 0, 0], radius: 44, radius2: 32, height: 22, height2: 34, a0: -0.75, a1: 0.05, lookY: 20 }, push: 0 })
@@ -557,10 +559,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(18), from: { pos: [3, 3.2, 120], look: [0, 30, 0] }, to: { pos: [5, 9, 84], look: [0, 36, 0] }, drift: 0.12 });
   dir.follow(T0(19), (t, u) => {
     const g = endPerch.clone(); g.y += 0.4;
-    const d = lerp(6.2, 3.6, ease.cruise(u)), a = lerp(0.05, 0.8, ease.cruise(u));
-    const v = V3(Math.sin(a), 0.2, Math.cos(a)).normalize();
+    const d = lerp(5.6, 3.3, ease.cruise(u)), a = lerp(0.68, 0.18, ease.linear(u));
+    const v = V3(Math.sin(a), 0.1, Math.cos(a)).normalize();
     const pos = g.clone().addScaledVector(v, d);
-    const look = g.clone().addScaledVector(v, -d).add(V3(0, 0.36 * d, 0));
+    const look = g.clone().addScaledVector(v, -d).add(V3(0, 0.45 * d, 0));
     return { pos: pos.toArray(), look: look.toArray() };
   });
 
