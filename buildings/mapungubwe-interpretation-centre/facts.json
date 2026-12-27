@@ -1,0 +1,79 @@
+{
+ "building": "Mapungubwe Interpretation Centre",
+ "city": "Mapungubwe National Park, Limpopo, South Africa",
+ "architect": "Peter Rich Architects; vaults engineered by Michael Ramage, John Ochsendorf and Philippe Block with Henry Fagan",
+ "year": 2009,
+ "facts": [
+  {
+   "claim": "Visitor/interpretation centre in Mapungubwe National Park, a remote park near the confluence of the Limpopo and Shashe rivers in South Africa; completed 2009",
+   "value": 2009,
+   "source": "https://the.akdn/en/architecture/project/mapungubwe-interpretation-centre ; https://archnet.org/sites/6863",
+   "confidence": "high"
+  },
+  {
+   "claim": "Summer temperatures in the park sometimes rise to 45 degrees C (semi-arid, hot)",
+   "value": 45,
+   "unit": "degrees C",
+   "source": "https://www.sanparks.org/parks/mapungubwe/explore/climate",
+   "confidence": "high (official park page, peak not average)"
+  },
+  {
+   "claim": "The park protects the remains of an ancient hilltop kingdom (Mapungubwe Cultural Landscape, UNESCO World Heritage); the centre interprets it",
+   "source": "https://whc.unesco.org/en/list/1099 ; https://the.akdn/en/architecture/project/mapungubwe-interpretation-centre",
+   "confidence": "high"
+  },
+  {
+   "claim": "Instead of fired bricks or imported materials, tiles were pressed on site from cement-stabilised local soil with a manual press",
+   "source": "https://www.archdaily.com/57106/mapungubwe-interpretation-centre-peter-rich-architects ; https://www.holcimfoundation.org/article/stabilized-earth-visitors-center-mapungubwe-national-park-south",
+   "confidence": "high"
+  },
+  {
+   "claim": "Tiles are 95% material dug from the ground around the building (soil-cement, roughly 5% cement)",
+   "value": 95,
+   "unit": "% local soil",
+   "source": "https://cam.ac.uk/node/26519 ; https://www.studiomatrx.org/guides/mapungubwe-interpretation-centre",
+   "confidence": "high for 95% local material; cement share is derived"
+  },
+  {
+   "claim": "Vaults built with the Mediterranean tile-vaulting (timbrel) technique: thin tiles laid on edge with fast-setting gypsum mortar, needing minimal formwork",
+   "source": "https://web.mit.edu/masonry/projects/projects_mapungubwe.html ; https://www.detail.de/de_en/interpretation-centre-limpopo-south-africa-by-peter-rich-architects-24873",
+   "confidence": "high"
+  },
+  {
+   "claim": "Shells are built up in several thin layers of tiles (sources give 3-4 up to seven layers); layer count not spoken",
+   "source": "https://dx.doi.org/10.17159/2309-8775/2016/v58n3a1",
+   "confidence": "medium (layer count disputed, so only 'more layers' is said)"
+  },
+  {
+   "claim": "Doubly curved unreinforced masonry shells: no steel reinforcing; the shells can only resist compression, so their shape keeps them in compression. No steel simplifies construction, lowers cost and embodied energy",
+   "source": "https://web.mit.edu/masonry/projects/projects_mapungubwe.html ; https://dx.doi.org/10.17159/2309-8775/2016/v58n3a1 ; https://cam.ac.uk/node/26519",
+   "confidence": "high"
+  },
+  {
+   "claim": "More than 200,000 tiles were made on site (one source says 300,000; the lower, more widely cited figure is used)",
+   "value": 200000,
+   "source": "https://www.archdaily.com/57106/mapungubwe-interpretation-centre-peter-rich-architects ; https://archello.com/project/stabilized-earth-visitors-center-mapungubwe-national-park",
+   "confidence": "medium-high"
+  },
+  {
+   "claim": "Unemployed local people were trained, in a poverty-relief programme, to press the tiles and build the vaults, creating jobs and skills",
+   "source": "https://www.archdaily.com/57106/mapungubwe-interpretation-centre-peter-rich-architects ; https://www.holcimfoundation.org/article/stabilized-earth-visitors-center-mapungubwe-national-park-south ; https://cam.ac.uk/node/26519",
+   "confidence": "high"
+  },
+  {
+   "claim": "The vaults are clad in locally quarried stone, so they echo the surrounding rocky outcrops; the cladding also adds a stabilising load to the thin shells",
+   "source": "https://archnet.org/sites/6863 ; https://cam.ac.uk/node/26519",
+   "confidence": "high (weather-protection role is commonly stated but not spoken)"
+  },
+  {
+   "claim": "The thick earth-and-stone mass absorbs daytime heat, keeping the interior cool",
+   "source": "https://block.arch.ethz.ch/brg/files/Ramage_2010_ATDF_Mapungubwe_1425208976.pdf ; https://www.archilovers.com/projects/38774/mapungubwe-interpretation-centre.html",
+   "confidence": "medium-high"
+  },
+  {
+   "claim": "Won World Building of the Year 2009 at the World Architecture Festival (spoken as 'a world building award')",
+   "source": "https://www.dezeen.com/2009/11/07/mapungubwe-interpretation-centre-by-peter-rich-architects/ ; https://www.designboom.com/architecture/peter-rich-architects-mapungubwe-interpretation-center-south-africa/",
+   "confidence": "high"
+  }
+ ]
+}

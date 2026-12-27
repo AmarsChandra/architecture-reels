@@ -71,7 +71,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (rV() < 0.6 && Math.abs(x) > 64) kit.car(scene, [x, 0, -30.6], carCols[(rV() * 7) | 0], 0);
   }
   const walkers = [], rW = rng(12), bgWalk = [];
-  for (let n = 0; n < 30; n++) bgWalk.push({ p: kit.person(scene, [0, 0, 21.9 + (n % 6) * 0.9 + rW() * 0.3]), x0: rW() * 42, v: (n % 2 ? 1 : -1) * (1.2 + rW() * 0.9), ph: rW() * 6 });
+  for (let n = 0; n < 46; n++) bgWalk.push({ p: kit.person(scene, [0, 0, 21.9 + (n % 7) * 0.8 + rW() * 0.3]), x0: rW() * 42, v: (n % 2 ? 1 : -1) * (1.6 + rW() * 1.2), ph: rW() * 6 });
   for (const z of [22.4, 23.9, 25.4, 26.6, 49.6, 51, 52.5, 53.8, -22.4, -24, -25.5, -50, -52]) for (let n = 0; n < 22; n++)
     walkers.push({ p: kit.person(scene, [0, 0, z + (rW() - 0.5) * 0.5]), x0: rW() * 660, v: (rW() < 0.5 ? -1 : 1) * (1.1 + rW() * 0.8), ph: rW() * 6 });
 
@@ -109,7 +109,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const g = new THREE.Group(); scene.add(g);
     const shellMats = [];
     const um = (c, o = {}) => { const m = kit.mat(c, { unique: true, ...o }); shellMats.push(m); return m; };
-    const M = { glass: um(0x485a6b, { roughness: 0.35, emissive: 0xffc46a, emissiveIntensity: 0 }), conc: um(0xd6cdbd), brick: um(0xa9583b), base: um(0x33404b, { roughness: 0.3, emissive: 0xffc46a, emissiveIntensity: 0 }), green: um(0x6fa04f), awn: [] };
+    const M = { glass: um(0x485a6b, { roughness: 0.35, emissive: 0xffc46a, emissiveIntensity: 0 }), conc: um(0xd6cdbd), brick: um(0xa9583b), base: um(0x9fb2c0, { roughness: 0.3, emissive: 0xffc46a, emissiveIntensity: 0 }), green: um(0x6fa04f), awn: [] };
     const shell = new THREE.Group(); g.add(shell);
     kit.box(shell, [L - 1, HB - SH, DB - 1], 0, [0, SH, 0], { material: M.glass });
     kit.box(shell, [L - 0.6, SH, DB - 0.6], 0, [0, 0, 0], { material: M.base });
@@ -202,10 +202,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.plane(scene, [520, 520], 0xd8bf78, [MX, 0.03, 0]);
   const rG = rng(41);
   const tuftM = kit.mat(0xb7a24f), tuftM2 = kit.mat(0x9aa550);
-  for (let n = 0; n < 420; n++) {
-    const a = rG() * 6.283, r = 4.5 + Math.pow(rG(), 0.7) * 70;
+  for (let n = 0; n < 1100; n++) {
+    let x, z;
+    if (n < 500) { const a = rG() * 6.283, r = 4.5 + Math.pow(rG(), 0.7) * 70; x = MX + Math.cos(a) * r; z = Math.sin(a) * r; }
+    else { x = MX - 75 + rG() * 66; z = 3 + rG() * 18; if (Math.abs(z - (15 - (x - MX + 62) / 52 * 8.5)) < 0.9) continue; }
     const c = new THREE.Mesh(new THREE.ConeGeometry(0.3 + rG() * 0.3, 0.8 + rG() * 1.0, 5), rG() < 0.5 ? tuftM : tuftM2);
-    c.position.set(MX + Math.cos(a) * r, 0.4, Math.sin(a) * r); c.castShadow = true; scene.add(c);
+    c.position.set(x, 0.4, z); c.castShadow = true; scene.add(c);
   }
   const acacia = (x, z, s) => {
     const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); scene.add(g);
@@ -415,9 +417,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const GUS_NDC = 0.5, GUS_D0 = 7.6, GUS_D1 = 6.6;
   const finalCam = (t, u) => {
     const g = GUS_END.clone(); g.y += 0.6 * GS;
-    const a = lerp(0.38, 0.22, u), d = lerp(GUS_D0, GUS_D1, u);
+    const a = lerp(0.62, 0.12, u), d = lerp(GUS_D0, GUS_D1, u);
     const back = V3(Math.sin(a), 0, Math.cos(a));
-    const pos = g.clone().addScaledVector(back, d); pos.y += 0.34 * d;
+    const pos = g.clone().addScaledVector(back, d); pos.y += 0.5 * d;
     const v = g.clone().sub(pos), Lh = Math.hypot(v.x, v.z);
     const pitch = Math.atan2(v.y, Lh) + Math.atan(GUS_NDC * Math.tan(THREE.MathUtils.degToRad(25)));
     const look = pos.clone().add(V3(v.x / Lh * Math.cos(pitch), Math.sin(pitch), v.z / Lh * Math.cos(pitch)).multiplyScalar(10));
@@ -490,12 +492,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(2), lin([34, 42, 34], [10, 33.5, 22], [12, 28, 0], [0, 29, 0]));
   // S3-S4 termite mound: low through the grass, then an orbit as it turns see-through
   dir.follow(T0(3), (t, u) => {
-    if (t < T0(4)) { const k = K((t - T0(3)) / (T0(4) - T0(3))); return { pos: [MX - lerp(34, 11, k), lerp(1.1, 2.6, k), lerp(16, 7, k)], look: [MX, lerp(2.5, 4.2, k), 0] }; }
-    const k = K((t - T0(4)) / (T0(5) - T0(4))), a = lerp(-1.25, 0.6, k), r = lerp(11.5, 9.5, k);
+    if (t < T0(4)) { const k = K((t - T0(3)) / (T0(4) - T0(3))); return { pos: [MX - lerp(62, 10, k), lerp(0.8, 2.4, k * k), lerp(15, 6.5, k)], look: [MX, lerp(2.0, 4.0, k), 0] }; }
+    const k = K((t - T0(4)) / (T0(5) - T0(4))), a = lerp(-1.4, 1.3, k), r = lerp(9.5, 7.8, k);
     return { pos: [MX + Math.sin(a) * r, lerp(4.5, 6.5, k), Math.cos(a) * r], look: [MX, 3.6, 0] };
   });
   dir.add({ t0: T0(5), orbit: { center: [0, 0, 0], radius: 112, radius2: 82, height: 46, height2: 26, a0: -0.65, a1: 0.25, lookY: 10 }, push: 0 });
   dir.follow(T0(6), lin([-46, 17, 44], [26, 12, 38], [-28, 12, 4], [40, 11, 4], ease.linear));
+  dir.follow(T0(7), (t, u) => { const k = K(u), a = lerp(0.35, 1.15, k), r = lerp(52, 40, k); return { pos: [42 + Math.sin(a) * r * 0.9, lerp(9, 18, k), 6 + Math.cos(a) * r], look: [lerp(24, 34, k), 11, 4] }; });
   dir.follow(T0(8), lin([112, 24, 38], [56, 13, 36], [0, 11, 0], [-4, 8, 8]));
   dir.follow(T0(9), lin([-38, 13, 38], [10, 17, 34], [-22, 9, 3], [20, 11, 2], ease.linear));
   dir.follow(T0(10), (t, u) => { const k = K(u); return { pos: [lerp(-14, 26, k), lerp(5, 44, k), lerp(34, 42, k)], look: [lerp(-4, 6, k), lerp(17, 31, k), lerp(5, 2, k)] }; });

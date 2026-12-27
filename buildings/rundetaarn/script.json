@@ -1,0 +1,84 @@
+{
+ "slug": "rundetaarn",
+ "title": "How Rundetaarn was designed",
+ "sentences": [
+  {
+   "text": "You're building a tower in old Copenhagen, and heavy telescopes have to reach the very top.",
+   "visual": "fast low run down a cobbled street of gabled houses, carts loaded with crates and a big brass instrument, people, tilt up to the tall round tower"
+  },
+  {
+   "text": "So you start simple, with a tall round tower and a narrow staircase inside.",
+   "visual": "cutaway tower, narrow spiral stair builds itself step by step"
+  },
+  {
+   "text": "Small problem: try hauling a brass instrument and a crate of books up those steps.",
+   "visual": "two workers jammed on the stair with a big brass quadrant, wobbling, 'Stuck!' bubble"
+  },
+  {
+   "text": "Here's the twist: you skip the stairs completely, and build one long ramp instead.",
+   "visual": "steps drop away in a wave, a brick ramp ribbon grows up through the tower"
+  },
+  {
+   "text": "It winds seven and a half times around the middle, two hundred and nine metres in all.",
+   "visual": "glowing marker races up the ramp, turn counter, labels 7.5 TURNS and 209 m"
+  },
+  {
+   "text": "And it's so wide, a horse and cart can roll all the way up.",
+   "visual": "inside the corridor, following a horse pulling a cart of crates up the curve"
+  },
+  {
+   "text": "Trouble is, a ramp that long needs something sturdy to wrap around, or it sags.",
+   "visual": "ramp ribbon alone, sagging and bouncing like a spring"
+  },
+  {
+   "text": "Easy fix: a hollow brick cylinder up the centre, for the ramp to coil around.",
+   "visual": "hollow brick core rises through the middle, ramp snaps tight, outer wall closes, label HOLLOW CORE"
+  },
+  {
+   "text": "But close to the core, the ramp gets far steeper than out by the wall.",
+   "visual": "slope arrows: red steep arrow at the core, green gentle arrow by the wall, labels"
+  },
+  {
+   "text": "So people walk up the gentle outside, and come back down by the core.",
+   "visual": "streams of people: up along the outer wall, down along the core"
+  },
+  {
+   "text": "Now the fun part: you pave the ramp with bricks set on their edges, so hooves get a grip.",
+   "visual": "close on the floor, bricks on edge pop in row by row, hooves clop over them, label BRICKS ON EDGE"
+  },
+  {
+   "text": "Legend has it a visiting royal once rode a horse all the way up.",
+   "visual": "rider on horseback trotting up the ramp, carriage following, people pressed to the wall"
+  },
+  {
+   "text": "Part way up, a door opens into a library hall, so books ride up too.",
+   "visual": "long hall beside the tower, door opens off the ramp, crates of books wheeled in, label LIBRARY HALL"
+  },
+  {
+   "text": "For the grand finale, you crown it with an observatory, about thirty five metres up.",
+   "visual": "observatory dome lands on top, slit opens, telescope pokes out, height rod and label 35 m"
+  },
+  {
+   "text": "Gus the pigeon peeks through the telescope wrong end first, and announces the moon shrank.",
+   "visual": "Gus peering into the big end of the telescope, moon in the sky shrinks, bubble 'Moon shrank!'"
+  },
+  {
+   "text": "Today, a glass floor twenty five metres up lets you stare straight down the hollow core.",
+   "visual": "looking straight down the brick shaft through a glass panel with people standing on it, label 25 m"
+  },
+  {
+   "text": "And that observatory is still up there, called the oldest working one in Europe.",
+   "visual": "orbit of the tower top with telescope turning, city around, label OLDEST IN EUROPE"
+  },
+  {
+   "text": "And that, my friend, is how you design Rundetaarn in Copenhagen.",
+   "say": "And that, my friend, is how you design Roon-deh-torn in Copenhagen.",
+   "visual": "golden hour hero shot, title RUNDETAARN, subtitle Copenhagen"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus perched on the parapet at the top, camera pushes in, rooftops behind, Next? bubble"
+  }
+ ]
+}

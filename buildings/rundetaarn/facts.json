@@ -1,0 +1,22 @@
+{
+ "building": "Rundetaarn (Round Tower)",
+ "city": "Copenhagen",
+ "architect": "(not spoken)",
+ "year": "(not spoken; tower completed 1642)",
+ "facts": [
+  {"claim": "Built in the 17th century (completed 1642) as an astronomical observatory on top of a tall round tower in central Copenhagen", "source": "https://en.wikipedia.com/wiki/Rundetaarn ; https://structurae.net/en/structures/round-tower-1642-copenhagen"},
+  {"claim": "The tower has no stairs to the top: a stepless spiral ramp (the 'equestrian staircase') is the way up", "source": "https://www.lonelyplanet.com/points-of-interest/rundetarn/408830 ; https://atlasobscura.com/places/rundetarn"},
+  {"claim": "The spiral ramp is 209 m long (some sources give 210 m along the middle; about 257.5-268.5 m along the outer wall, 85.5 m along the core)", "value": 209, "source": "https://atlasobscura.com/places/rundetarn ; https://www.afar.com/places/the-round-tower-copenhagen"},
+  {"claim": "The ramp winds 7.5 (seven and a half) times around the hollow core of the tower", "value": 7.5, "source": "https://atlasobscura.com/places/rundetarn ; https://www.visitcopenhagen.com/round-tower-gdk410741"},
+  {"claim": "The ramp was built wide and strong enough for horses and carts/carriages, so instruments and books could be brought up to the library and observatory (one source gives about 4 m wide)", "source": "https://www.afar.com/places/the-round-tower-copenhagen ; https://earlymoderneurope.hist.sites.carleton.edu/items/show/110"},
+  {"claim": "The corridor runs between the outer wall and a hollow inner core; along the outer wall the grade is about 10%, along the core about 33% (much steeper)", "source": "https://en.wikipedia.com/wiki/Rundetaarn"},
+  {"claim": "Visitors are signed to walk up along the outer wall and down along the inner core", "source": "https://thehiddennorth.com/climbing-through-time-a-visitors-guide-to-copenhagens-round-tower/"},
+  {"claim": "The tower is built of brick (red and yellow); the ramp floor is paved with bricks set on edge ('belagt med mursten paa hoejkant', Danish Wikipedia); a travel source says the laying gives grip underfoot (grip purpose: medium confidence)", "source": "https://da.wikipedia.org/wiki/Rundet%C3%A5rn ; https://www.afar.com/places/the-round-tower-copenhagen ; https://medium.com/@travelforawhile/the-round-tower-in-copenhagen-rundetaarn-1d52f83c9a83"},
+  {"claim": "Legend: a visiting Russian tsar (Peter the Great, 1716) rode up the ramp on horseback, with the tsarina following in a carriage (date varies by source)", "source": "https://en.wikipedia.com/wiki/Rundetaarn ; https://www.frommers.com/destinations/copenhagen/attractions/rundetrn-round-tower"},
+  {"claim": "Part-way up, the ramp gives access to a large library hall in the attached building (the old university library hall)", "source": "https://en.wikipedia.com/wiki/Rundetaarn ; https://www.afar.com/places/the-round-tower-copenhagen"},
+  {"claim": "The observation platform is 34.8 m above ground (some sources say about 36 m); spoken as 'about thirty five metres'", "value": 34.8, "source": "https://structurae.net/en/structures/round-tower-1642-copenhagen ; https://www.lonelyplanet.com/points-of-interest/rundetarn/408830"},
+  {"claim": "Rounded height spoken in the script", "value": 35, "derived": true, "source": "derived from 34.8 m"},
+  {"claim": "A glass floor about 25 metres above the ground lets visitors look straight down the tower's hollow core", "value": 25, "source": "https://www.visitcopenhagen.com/round-tower-gdk410741"},
+  {"claim": "The observatory on top is described as Europe's oldest functioning observatory (a university page says oldest preserved); it was being restored with reopening planned for autumn 2026", "source": "https://www.visitcopenhagen.com/round-tower-gdk410741 ; https://nbi.ku.dk/english/www/historical_sites/physical_science/the_round_tower/ ; https://kbhmuseer.dk/en/museum/the-round-tower/"}
+ ]
+}
