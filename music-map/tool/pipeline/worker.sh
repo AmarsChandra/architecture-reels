@@ -1,6 +1,6 @@
 #!/bin/bash
 # Continuous music map production: pop songs from the queue, fetch, render, push each reel.
-# Start N workers:  for i in 1 2 3; do setsid nohup pipeline/worker.sh $i >/dev/null 2>&1 & done
+# Run via pipeline/supervise.sh (keeps the session awake; workers stop taking new songs at DEADLINE).
 # Queue line format (pipeline/queue.txt):
 #   Artist|Title|Genre|Country|Year|Label|Album hint (optional)|Blurb (optional)
 TOOL=$(cd "$(dirname "$0")/.." && pwd)
@@ -13,8 +13,9 @@ touch "$Q"
 log() { echo "$(date -u +%FT%TZ) [w$id] $*" >> "$LOG"; }
 log "worker started"
 while true; do
+  if [ -n "$DEADLINE" ] && [ "$(date +%s)" -ge "$DEADLINE" ]; then log "deadline reached, worker exiting"; exit 0; fi
   line=$( (flock 8; l=$(grep -m1 -v '^\s*\(#\|$\)' "$Q"); if [ -n "$l" ]; then grep -vxF -- "$l" "$Q" > "$Q.tmp"; mv "$Q.tmp" "$Q"; fi; echo "$l") 8>"$LOCK.q")
-  if [ -z "$line" ]; then sleep 60; continue; fi
+  if [ -z "$line" ]; then sleep 30; continue; fi
   IFS='|' read -r ARTIST TITLE GENRE COUNTRY YEAR LABEL ALBUM BLURB <<< "$line"
   cd "$TOOL"
   args=(--artist "$ARTIST" --title "$TITLE" --genre "$GENRE" --country "$COUNTRY" --year "$YEAR")

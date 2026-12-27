@@ -45,7 +45,7 @@ python3 render.py tracks/<slug>               # final → tracks/<slug>/video.mp
 ## Continuous production
 `tool/pipeline/worker.sh` runs reel production without stopping. It takes songs from `tool/pipeline/queue.txt`, which is local and not committed. For each song it fetches the track, renders the reel, and pushes `videos/<slug>.mp4` with its caption and `track.json`.
 ```bash
-cd tool && for i in 1 2 3; do setsid nohup pipeline/worker.sh $i >/dev/null 2>&1 </dev/null & done
+cd tool && pipeline/supervise.sh 3 105   # run as a tracked background task; restart it when it exits
 ```
 - Queue line format: `Artist|Title|Genre|Country|Year|Label|Album hint|Blurb`. The last two fields are optional.
 - The fetcher only accepts a Deezer result by that artist with that title. It skips live, karaoke and cover versions, and songs already on the map.
