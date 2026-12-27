@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Diamonds Are Forever",
+  "artist": "Shirley Bassey",
+  "year": 1971,
+  "bpm": 96.65,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Diamonds From Sierra Leone",
+  "artist": "Kanye West",
+  "year": 2005,
+  "bpm": 97.1,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.6698,
+ "pitch_st": -2.83,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 96.65 -> 97.10 BPM",
+  "search": "best    speed 0.6698 (67%)  pitch -2.83 st  linked -6.94  -> stretch+pitch   [mix vs song music]  score 0.459",
+  "controls": "control pitch 0: 0.381, speed 1.0, pitch 0: 0.362, pitch -0.8: 0.347, pitch -4.8: 0.398   margin +0.060"
+ },
+ "map": {
+  "sample_t0": 0.67,
+  "song_t0": 1.823
+ }
+}
