@@ -65,8 +65,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     [[-4, ZI], [-18, ZI]], [[-18, ZI], [-22, -2]], [[-22, -2], [-40, 18]], [[-40, 18], [-54, -6]], [[-54, -6], [-52, -60]]];
   rampEdges.forEach(([A, B], k) => {
     const d = [B[0] - A[0], B[1] - A[1]], L = Math.hypot(...d);
-    // inward normal from polygon winding (edges listed in polygon order)
-    const n = sgn > 0 ? [-d[1] / L, d[0] / L] : [d[1] / L, -d[0] / L];
+    // inward normal from polygon winding (edges here run against polygon order)
+    const n = sgn > 0 ? [d[1] / L, -d[0] / L] : [-d[1] / L, d[0] / L];
     rampart(scene, A, B, n, rampProfile, G - 0.01, grassM, k === 4 || k === 5 ? 0.5 : 3);
   });
   // outer bank: low reeds, fence and path along the counterscarp
@@ -131,6 +131,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     m.position.set(x, F + 0.4, z); m.scale.y = 0.7; m.castShadow = true; bushes.add(m);
   }
   bushes.visible = false;
+  // grass tufts so the banks are never flat
+  const tuftPos = [], rG = rng(77);
+  while (tuftPos.length < 6000) {
+    const x = -90 + rG() * 180, z = -60 + rG() * 150;
+    if (pip(waterR, x, z) || pip(waterL, x, z)) continue;
+    if (Math.abs(x) < 1.1 && z > ZFE - 3 && z < ZOE + 3) continue;
+    tuftPos.push([x, z, 0.35 + rG() * 0.45, rG()]);
+  }
+  const tufts = inst(scene, new THREE.ConeGeometry(0.22, 0.7, 4), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), tuftPos.length, false);
+  tuftPos.forEach(([x, z, sc, c], i) => { _m4.compose(V3(x, G + 0.3 * sc, z), _q.identity(), V3(sc, sc, sc)); tufts.setMatrixAt(i, _m4); tufts.setColorAt(i, _c.set(c < 0.5 ? 0x5f9a43 : c < 0.8 ? 0x77ad52 : 0xb9c96a)); });
 
   // ---------------- countryside context ----------------
   // crop fields, a road with cars, a bike path with cyclists, cows, village houses, a windmill
@@ -258,7 +268,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const walkers = [];
   for (let n = 0; n < 12; n++) walkers.push({ p: kit.person(scene, [0, 0, 0], 1.0), ph: (n * 0.37 * LW) % LW, v: (n % 3 === 1 ? -1 : 1) * (1.25 + (n % 4) * 0.12), x: n % 2 ? 0.25 : -0.25 });
   const walkZ = (w, t) => { const u = ((w.ph + Math.abs(w.v) * t) % LW + LW) % LW; return w.v > 0 ? ZFE - 7 + u : ZOE + 7 - u; };
-  const hikers = kit.crowd(scene, 9, [-6, ZOE + 2, 6, ZOE + 9], G, 17);
+  const hikers = kit.crowd(scene, 9, [2.5, ZOE + 2, 9, ZOE + 9], G, 17);
   const fortHikers = kit.crowd(scene, 5, [-5, ZFE - 8, 5, ZFE - 3], G, 23);
   const ducks = [], rD = rng(3);
   for (let n = 0; n < 9; n++) {
@@ -403,11 +413,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (inS(t, 15) && on_) z = lerp(-9, 9, prog(t, T0(15) + 2.0, D(15), ease.linear)) - n * 1.6;
       if (inS(t, 5) && n > 0) on_ = false;                // first walker enters alone
       if (inS(t, 5) && n === 0) z = lerp(ZOE + 3, 4, prog(t, T0(5) + 0.3, D(5) - 0.3, ease.linear));
-      if (inS(t, 8, 13)) on_ = on_ && n % 3 === 0;
-      if (t >= T0(18)) { on_ = n % 2 === 0; w.x = -0.25; }
+      if (inS(t, 8, 13)) on_ = on_ && n % 2 === 0;
+      if (t >= T0(18)) { on_ = true; z = 4.5 - ((w.ph + 1.3 * (t - T0(18))) % 30); }
       w.p.visible = on_;
       const y = walkY(z) + Math.abs(Math.sin(t * 6 + n)) * 0.05;
-      w.p.position.set(w.x, y, z); w.p.rotation.y = w.v > 0 ? 0 : Math.PI;
+      w.p.position.set(w.x, y, z); w.p.rotation.y = w.v > 0 && t < T0(18) ? 0 : Math.PI;
     });
     hikers.forEach((p, n) => { p.visible = t < T0(5) || t >= T0(16); p.position.y = G + Math.abs(Math.sin(t * 3 + n)) * 0.08; p.rotation.y = Math.sin(t + n) * 0.5; });
     fortHikers.forEach((p, n) => { p.position.y = G + Math.abs(Math.sin(t * 2.5 + n)) * 0.08; });
@@ -441,8 +451,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // final camera geometry (S18): Gus front three-quarter, camera pushing in over the water
-  const finalA = u => lerp(0.42, 0.22, u), finalD = u => lerp(2.5, 2.0, u);
-  const gusYawEnd = (() => { const a = finalA(0.6) + 1.0; const f = [Math.cos(a), Math.sin(a)]; return Math.atan2(-f[1], f[0]); })();
+  const finalB = u => lerp(0.75, 0.4, u), finalD = u => lerp(2.6, 2.1, u);
+  const gusYawEnd = (() => { const b = finalB(0.7) - 0.85; return Math.atan2(-Math.cos(b), Math.sin(b)); })();
 
   // ---------------- overlays (screen space, after the camera moves) ----------------
   const post = (t, cam) => {
@@ -481,24 +491,25 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [x, 1.7 + Math.sin(t * 3) * 0.15, z], look: [x + Math.sin(yaw) * 10, 1.0, z + Math.cos(yaw) * 10] };
   });
   dir.follow(T0(1), orbitF(0, G + 2, 0, 30, 21, 7, 4.5, 1.0, 0.35, 0));
-  dir.follow(T0(2), lin([-18, 1.8, 44], [12, 1.6, 38], [-3, 2.8, -4], [1, 3.2, -2]));
+  dir.follow(T0(2), lin([-16, 1.25, 40], [14, 1.15, 35], [-3, 2.8, -4], [1, 3.2, -2]));
   dir.follow(T0(3), (t, u) => {
     const k = K(u);
-    return { pos: [lerp(16, 6.5, k), lerp(10, 5.5, k), lerp(26, 13, k)], look: [lerp(0, 0, k), lerp(1.5, -1.0, k), lerp(0, -1, k)] };
+    const a = lerp(0.9, -0.45, k), r = lerp(28, 9, k);
+    return { pos: [Math.sin(a) * r, lerp(11, 4.2, k), 1 + Math.cos(a) * r], look: [0, lerp(1.5, -1.0, k), lerp(0, -1, k)] };
   });
-  dir.follow(T0(5), lin([1.8, 1.6, ZOE + 7], [0.5, 0.9, 7], [0, 0.2, 10], [0, -0.6, -4]));
-  dir.follow(T0(6), lin([14, 0.6, 9], [9, 0.8, 2], [-2, 0.1, 3], [-14, 0.2, 4]));
+  dir.follow(T0(5), (t, u) => { const z = lerp(ZOE + 3, 4, prog(t, T0(5) + 0.3, D(5) - 0.3, ease.linear)); return { pos: [lerp(1.6, 0.9, u), walkY(z) + 2.6, z + 3.6], look: [0, walkY(z - 4) + 0.6, z - 4] }; });
+  dir.follow(T0(6), lin([19, 0.45, 8], [4.5, 0.6, 2.5], [0, 0.15, 3], [-7, 0.2, 0]));
   dir.follow(T0(7), (t, u) => { const z = lerp(9, -3, u); return { pos: [0.1, walkY(z) + 1.55, z], look: [lerp(1.6, -1.6, K(u)), walkY(z) + 1.0, z - 5] }; });
   dir.follow(T0(8), lin([-0.35, DK + 1.5, -3], [-0.3, DK + 1.3, 3], [0.7, DK + 0.6, -0.5], [0.7, DK + 0.5, 5.5]));
-  dir.follow(T0(9), orbitF(0, F + 1, 0, 12, 8.5, 6, 3.5, 1.0, 0.35, 0));
+  dir.follow(T0(9), orbitF(0, F + 1, 0, 12, 7, 6, 3.2, 1.35, -0.25, 0));
   dir.follow(T0(11), lin([5.0, 1.4, 8], [2.4, 0.9, -2], [0, -0.2, 2], [0, -0.4, -6]));
   dir.follow(T0(12), lin([74, 3.4, -52], [63, 1.6, -45], [66, -0.4, -35], [67, -0.6, -35]));
-  dir.follow(T0(13), orbitF(0, DK, 0, 7.5, 5.5, 3.5, 2.2, 1.2, 0.5, 0));
-  dir.follow(T0(14), lin([2.0, G + 2.4, ZFE - 4], [-1.2, G + 1.4, ZFE + 2], [0, DK + 1, -6], [0, DK + 0.8, 8]));
+  dir.follow(T0(13), orbitF(0, DK, 0, 7.5, 5, 3.5, 2.2, 1.45, 0.1, 0));
+  dir.follow(T0(14), lin([1.7, G + 1.7, ZFE - 3], [1.1, G + 0.5, ZFE + 10], [0, DK + 1, -6], [0, DK + 0.7, 12]));
   dir.follow(T0(15), (t, u) => {
-    const g = gusGag(t), r = V3(g.p.x, 0, g.p.z - 2).normalize();
-    const pos = g.p.clone().addScaledVector(r, 3.0).add(V3(0, 2.6, 0));
-    const look = g.p.clone().lerp(V3(0, DK + 1, 0), 0.35 + 0.25 * K(u));
+    const g = gusGag(t), ca = gusGag(t - 0.35).a;
+    const pos = V3(Math.sin(ca) * 14, 9, 2 + Math.cos(ca) * 14);
+    const look = g.p.clone().lerp(V3(0, DK + 1, 0), 0.25 + 0.2 * K(u));
     return { pos: pos.toArray(), look: look.toArray() };
   });
   dir.follow(T0(16), orbitF(0, 0, 0, 62, 44, 34, 20, -0.7, 0.4, -2));
@@ -506,11 +517,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18 final: Gus on the wall top, front three-quarter, camera pushing in over the water
   dir.follow(T0(18), (t, u) => {
     const g = GUS_END.clone(); g.y += 0.75 * GF;
-    const a = finalA(u), d = finalD(u);
-    const fw = V3(-Math.cos(a), 0, -Math.sin(a));           // horizontal view direction (camera -> Gus)
+    const b = finalB(u), d = finalD(u);
+    const fw = V3(-Math.sin(b), 0, -Math.cos(b));           // horizontal view direction (camera -> Gus), looking down the trench
     const pos = g.clone().addScaledVector(fw, -d); pos.y += 0.32 * d;
     const v = g.clone().sub(pos), Lh = Math.hypot(v.x, v.z);
-    const pitch = Math.atan2(v.y, Lh) + Math.atan(0.42 * Math.tan(THREE.MathUtils.degToRad(25)));
+    const pitch = Math.atan2(v.y, Lh) + Math.atan(0.5 * Math.tan(THREE.MathUtils.degToRad(25)));
     const look = pos.clone().add(V3(v.x / Lh * Math.cos(pitch), Math.sin(pitch), v.z / Lh * Math.cos(pitch)).multiplyScalar(10));
     return { pos: pos.toArray(), look: look.toArray() };
   });

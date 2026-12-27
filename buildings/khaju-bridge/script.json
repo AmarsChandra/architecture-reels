@@ -1,0 +1,80 @@
+{
+ "slug": "khaju-bridge",
+ "title": "How Khaju Bridge was designed",
+ "sentences": [
+  {
+   "text": "Your city's river floods every spring, runs low by summer, and people still need to cross it.",
+   "visual": "hook: low fast run along the river bank, crowd of people and carts stuck on both banks, river surging, 'How do we cross?' bubble"
+  },
+  {
+   "text": "So you start simple: a plain stone bridge on a few chunky piers.",
+   "visual": "plain bridge with five piers pops up across the river"
+  },
+  {
+   "text": "Small problem: in spring, mountain snowmelt turns the river into a torrent that slams the piers.",
+   "visual": "river rises, fast white streaks, waves hit piers, piers shake, warning !"
+  },
+  {
+   "text": "Easy fix: you sit the bridge on a wide stone base, stepped on the downstream side.",
+   "visual": "stepped stone platform rises under the bridge, water spills down steps"
+  },
+  {
+   "text": "Trouble is, by summer the river runs low, and the riverside gardens go thirsty.",
+   "visual": "water drops, gardens on banks turn brown, wilting trees"
+  },
+  {
+   "text": "Here's the twist: you put sluice gates in the gaps under the arches.",
+   "visual": "close on arches, wooden gates slide down into the gaps"
+  },
+  {
+   "text": "Close the gates, and the bridge becomes a dam, raising the river upstream.",
+   "visual": "upstream water level rises against the gates, downstream calm, label DAM"
+  },
+  {
+   "text": "That raised water irrigates the gardens, so one structure does two jobs.",
+   "visual": "channels fill, gardens turn green, label BRIDGE + DAM"
+  },
+  {
+   "text": "But carts, horses and walkers all end up fighting for the same lane.",
+   "visual": "top deck jammed with carts and people, bubbles"
+  },
+  {
+   "text": "So you build two levels: carts take the middle of the top deck, walkers get shaded side paths.",
+   "visual": "side arcades rise, carts flow in the middle, walkers in the side galleries"
+  },
+  {
+   "text": "Underneath, arcades let people stroll right above the water, out of the sun.",
+   "visual": "camera tracks through the lower arcade with people strolling"
+  },
+  {
+   "text": "Gus the pigeon grabs a sunny spot on the top deck, and soon he's panting for the shade below.",
+   "visual": "Gus on hot deck, heat waves, sweat drops, flies down into the arcade, 'Shade!' bubble"
+  },
+  {
+   "text": "Now the fun part: the downstream steps become seats right beside the water.",
+   "visual": "crowd sits along the steps by the water, water flowing over the step gaps"
+  },
+  {
+   "text": "Then you add a pavilion in the middle, looking both upstream and downstream.",
+   "visual": "octagonal pavilion rises at the centre, people looking out both ways"
+  },
+  {
+   "text": "For the grand finale, you stretch it to about a hundred and thirty metres, on more than twenty arches.",
+   "visual": "bridge extends to full length, arches counting up, label ~130 m"
+  },
+  {
+   "text": "And in the evening, people gather under the arches to sing, because voices sound wonderful in those vaults.",
+   "visual": "evening, lanterns, group singing under an arch, music notes floating"
+  },
+  {
+   "text": "And that, my friend, is how you design Khaju Bridge in Isfahan.",
+   "say": "And that, my friend, is how you design Khah-joo Bridge in Ess-fah-hahn.",
+   "visual": "golden hour hero shot, title KHAJU BRIDGE, subtitle Isfahan, Iran"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus perched on the steps, camera pushes in, crowd and water busy behind, Next? bubble"
+  }
+ ]
+}

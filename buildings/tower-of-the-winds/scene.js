@@ -62,7 +62,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // banners on poles (they stream downwind; flip in S13)
   const banners = [];
-  for (const [x, z] of [[-60, -6], [-40, 6], [-50, -6], [-30, 6], [6, -12], [-75, 6], [12, 8]]) {
+  for (const [x, z] of [[-60, -6], [-40, 6], [-50, -6], [-30, 6], [6, -12], [-75, 6], [12, 8], [-9.5, -3.5], [-9.5, 4.5], [-7, -9]]) {
     kit.box(scene, [0.15, 7, 0.15], 0x6d5236, [x, 0, z]);
     const piv = new THREE.Group(); piv.position.set(x, 6.2, z); scene.add(piv);
     const f = kit.box(piv, [2.4, 1.1, 0.05], [0xe0533a, 0x3d7fc4, 0xf2b632][banners.length % 3], [1.25, 0, 0], { center: true });
@@ -79,6 +79,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   // strollers circling the tower
   for (let n = 0; n < 46; n++) walkers.push({ p: kit.person(scene, [0, 0, 0]), kind: 'ring', r: 6.6 + rW() * 4.6, a0: rW() * 6.28, v: (rW() < 0.5 ? -1 : 1) * (0.08 + rW() * 0.08), ph: rW() * 6 });
+  // final shot: people and a cart crossing behind Gus (perpendicular to the camera's view)
+  const FWD = V3(-Math.sin(0.82), 0, Math.cos(0.82)), PERP = V3(Math.cos(0.82), 0, Math.sin(0.82));
+  const bgWalk = [];
+  for (let n = 0; n < 26; n++) bgWalk.push({ p: kit.person(scene, [0, 0, 0]), d: 3.2 + (n % 4) * 1.4 + rW() * 0.5, s0: rW() * 30, v: (n % 2 ? 1 : -1) * (1.4 + rW() * 1.2), ph: rW() * 6 });
+  const bgCart = cart(kit, scene, 0xa0522d);
   const laneX = w => -96 + (((w.x0 + w.v * (w.tt || 0)) % 86) + 86) % 86;
   const carts = [];
   for (let n = 0; n < 4; n++) carts.push({ c: cart(kit, scene, [0xb5653a, 0x8a6a4a, 0x9a7a55, 0xa0522d][n]), z: [-4.8, 3.6, -19, 19.5][n], v: [2.4, -2.0, 1.8, -2.2][n], x0: n * 37 });
@@ -272,7 +277,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (w.kind === 'lane') { w.tt = t; w.p.position.set(laneX(w), Math.abs(Math.sin(t * 7 + w.ph)) * 0.09, w.z); }
       else { const a = w.a0 + w.v * t; w.p.position.set(Math.sin(a) * w.r, Math.abs(Math.sin(t * 7 + w.ph)) * 0.09, Math.cos(a) * w.r); }
     });
-    // keep the ring strollers out of the tower and tank
+    const PER = V3(10.5, 0, -9.5);
+    bgWalk.forEach(w => { w.p.visible = t >= T0(17); const s = -15 + (((w.s0 + w.v * t) % 30) + 30) % 30; w.p.position.copy(PER).addScaledVector(FWD, w.d).addScaledVector(PERP, s); w.p.position.y = Math.abs(Math.sin(t * 7 + w.ph)) * 0.09; });
+    bgCart.g.visible = t >= T0(18); { const s = lerp(-14, 14, clamp((t - T0(18)) / 4.2)); bgCart.g.position.copy(PER).addScaledVector(FWD, 7.0).addScaledVector(PERP, s); bgCart.g.rotation.y = Math.atan2(-PERP.z, PERP.x); bgCart.wheels.forEach(w => (w.rotation.y = s * 1.8)); bgCart.legs.forEach((l, k) => (l.rotation.z = Math.sin(t * 8 + k * Math.PI / 2) * 0.4)); }
     carts.forEach(c => { const x = -96 + (((c.x0 + c.v * t) % 84) + 84) % 84; c.c.g.position.set(x, 0, c.z); c.c.g.rotation.y = c.v > 0 ? 0 : Math.PI; c.c.wheels.forEach(w => (w.rotation.y = x * 1.8)); c.c.legs.forEach((l, k) => (l.rotation.z = Math.sin(t * 8 + k * Math.PI / 2) * 0.4)); });
 
     // awnings flutter; S2: snap shut then pop open one by one at random moments
@@ -397,7 +404,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // post: screen-space labels and bubbles
   const headW = () => { gus.updateMatrixWorld(); return V3(0.68, 1.2, 0).applyMatrix4(gus.matrixWorld); };
   const headTopW = () => { gus.updateMatrixWorld(); return V3(0.68, 1.5, 0).applyMatrix4(gus.matrixWorld); };
-  const DEBUG = true;
+  const DEBUG = false;
   const BAND_LO = -0.18, BAND_HI = 0.18;
   const bubbleAt = (b, t, t0, t1, wp, cam, frac = 0.07) => {
     if (t < t0 || t >= t1) { b.visible = false; return; }
@@ -445,7 +452,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const k = K((t - T0(2)) / (T0(3) - T0(2))); return { pos: [lerp(-46, -62, k), lerp(7, 9, k), lerp(4, -2, k)], look: [lerp(-56, -70, k), 1.5, -13] };
   });
   dir.follow(T0(3), lin([-15, 2.4, 7.6], [-9.5, 3.4, 7.2], [0, 2.5, 0], [0, 6.5, 0]));
-  dir.follow(T0(4), orbitF(0, 0, 0, 17, 14, 30, 25, 0.6, -0.7, 0));
+  dir.follow(T0(4), orbitF(0, 0, 0, 17, 13.5, 30, 24, 0.7, -1.1, 0));
   dir.follow(T0(5), orbitF(0, 8.2, 0, 8.2, 7.0, 1.4, -0.2, 2.55, 0.3, 0.2));
   // S6-S7 close on the SE sundial, then pull back as clouds and night roll in
   const se = nrm(3);
@@ -462,7 +469,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(10), (t, u) => { const s = lerp(4, total - 2, ease.inOut(u)); const p = along(s), q = along(s + 8); return { pos: [p.x + 7, p.y + 4.5, p.z + 9], look: [q.x, q.y - 1.0, q.z] }; });
   dir.follow(T0(11), orbitF(TK.x, 0, TK.z, 8.5, 6.8, 5.8, 4.8, 0.9, 0.1, 4.2));
   dir.follow(T0(12), orbitF(0, YA, 0, 7.5, 5.8, 1.8, 0.8, -0.5, 0.6, 0.6));
-  dir.follow(T0(13), lin([-26, 2.0, -4], [-17, 2.6, -11], [0, 11, 0], [0, 12, 0]));
+  dir.follow(T0(13), orbitF(0, 0, 0, 14, 11.5, 4.5, 7.5, -2.05, -0.95, 10.8));
   dir.follow(T0(14), (t, u) => { const k = K(u); return { pos: [lerp(-8.2, -6.2, k), lerp(9.6, 9.0, k), lerp(-9.2, -6.6, k)], look: [0.8, 8.5, -6.2] }; });
   dir.follow(T0(15), orbitF(0, YC, 0, 18, 15, 8, 6, -0.4, 0.9, 2.0));
   dir.follow(T0(16), orbitF(0, 0, 0, 30, 21, 9, 6, 1.9, 0.5, 6));
