@@ -460,7 +460,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (si === 8 || si === 9) { vis = n < 4; const tgt = [-6, -1.5, 3.2, 7][n]; const k = si === 9 ? prog(t, T0(9) + n * 0.15, 1.6, ease.inOut) : 0; x = tgt + Math.sin(t * 0.5 + n) * 0.6 * (1 - k); z = lerp([-4, -6.8, -2.5, -7][n], LZ1 - 0.45, k); ry = -Math.PI / 2; walk = si === 9 && k > 0.02 && k < 0.98; if (si === 8) { x = tgt + Math.sin(t * 0.6 + n) * 1.3; ry = Math.cos(t * 0.6 + n) > 0 ? 0 : Math.PI; walk = true; } }
       else if (si === 10) { vis = n < 5; const k = prog(t, wSink + 0.6 + n * 0.25, 2.0, ease.inOut); const gx = n < 2 ? -5 : 5; x = lerp([-6, -4, 4, 6, 5.2][n], gx + (n % 2 ? 0.7 : -0.7), k); z = lerp(-1.5 - n * 0.4, LZ1 + 2.2 + (n % 3) * 0.6, k); ry = -Math.PI / 2; walk = k > 0.02 && k < 0.98; }
       else if (si === 11) { vis = n < 3; x = [-5.5, -4.2, -7.6][n]; z = LZ1 + 2.2 + n * 0.5; ry = n === 2 ? Math.PI : -Math.PI / 2 + 0.6; }
-      else if (si === 15 || si === 16) { vis = n < 2; x = [-0.4, 4.4][n]; z = -2.9; ry = -Math.PI / 2; if (si === 16) ry = Math.PI / 2; }
+      else if (si === 15 || si === 16) { vis = n < 1; x = [-0.4, 1.8][n]; z = -3.2; ry = -Math.PI / 2; if (si === 16) ry = Math.PI / 2; }
       else if (si === 19) { vis = n < 3; x = [-7, -4.5, 5][n] + Math.sin(t * 0.7 + n) * 1.5; z = [-2, -6, -1.5][n]; ry = Math.cos(t * 0.7 + n) > 0 ? 0 : Math.PI; walk = true; }
       else if (si === 17 || si === 18) { vis = n < 3; x = [-4, -2.6, 6][n] + Math.sin(t * 0.4 + n); z = LZ1 + 2.4 + n * 0.4; ry = Math.cos(t * 0.4 + n) > 0 ? 0 : Math.PI; walk = true; }
       v.visible = vis && villa.visible; if (!v.visible) return;
@@ -531,8 +531,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else if (si === 19) {
       gus.visible = true;
       const k = prog(t, T0(19) - 0.1, 0.45, ease.out);
-      gus.position.set(GT[0] + lerp(-0.4, 0, k), GT[1] + lerp(0.25, 0, k), GT[2] + lerp(-0.2, 0, k));
-      gus.rotation.y = -Math.PI / 2 + 1.05 + Math.sin(t * 2.2) * 0.06;
+      gus.position.set(GT[0] + lerp(-0.4, 0, k), GT[1], GT[2] + lerp(-0.2, 0, k));
+      gus.rotation.y = -Math.PI / 2 + 1.2 + Math.sin(t * 2.2) * 0.03;
       gus.userData.flap(t, k < 0.97);
       if (k >= 0.97) gus.position.y = GT[1] + Math.abs(Math.sin(t * 3.2)) * 0.012;
     }
@@ -577,7 +577,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1 naive stone house pops up: orbit in
   dir.follow(T0(1), (t, u) => { const a = lerp(0.95, 0.25, u), R = lerp(23, 16, u); return { pos: [Math.sin(a) * R, FL + lerp(4.5, 3.2, u), -3 + Math.cos(a) * R], look: [0, FL + 2.6, -3] }; });
   // S2 inside the cave: toward the tiny windows
-  dir.follow(T0(2), (t, u) => ({ pos: seg([3.6, FL + 2.3, -6.8], [0.6, FL + 1.8, -2.6], u), look: seg([-1.0, FL + 1.3, 2], [0, FL + 1.7, 2], u) }));
+  dir.follow(T0(2), (t, u) => ({ pos: seg([3.6, FL + 2.3, -6.8], [2.2, FL + 2.0, -0.9], u), look: seg([-1.0, FL + 1.3, 2], [0, FL + 1.7, 2], u) }));
   // S3 stone house drops, chrome columns grow, then close on one column
   dir.follow(T0(3), (t, u) => {
     const k = ease.inOut(clamp((t - wCross + 0.4) / 1.4));
@@ -588,8 +588,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S5-S6 side section of the slope, then up to the street view (one storey)
   dir.follow(T0(5), (t, u) => {
     const k = ease.inOut(clamp((t - wSteps - 0.9) / 1.6));
-    const v = clamp((t - T0(5)) / (T1(6) - T0(5)));
-    const p1 = [lerp(34, 25, v), lerp(6.6, 7.2, v), lerp(16, 6, v)];
+    const v = clamp((t - T0(5)) / (T1(6) - T0(5))), v5 = clamp((t - T0(5)) / (T0(6) - T0(5)));
+    const zc = lerp(30, 3, v5 * 0.85 + v * 0.15), p1 = [lerp(32, 19, v5 * 0.85 + v * 0.15), hz(zc) + 1.15 + v5 * 0.6, zc];
     return { pos: seg(p1, [10, ST + 1.7, -33 + clamp((t - wSteps) / 3) * 4], k), look: seg([0, 6.8, lerp(-4, -7, v)], [-2, ST + 1.4, -12], k) };
   });
   // S7 cutaway from the west: follow the visitor down the stairs
@@ -613,15 +613,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S15-S16 onyx wall rises, then glows in the low sun
   dir.follow(T0(15), (t, u) => { const k = clamp((t - T0(15)) / (T1(16) - T0(15))); return { pos: seg([-3.5, FL + 1.5, 2.2], [5.2, FL + 1.7, 0.4], k), look: seg([0.8, FL + 1.5, OZ], [2.6, FL + 1.6, OZ], k) }; });
   // S17 rising wide shot over house + city
-  dir.follow(T0(17), (t, u) => ({ pos: seg([-19, hz(24) + 1.4, 24], [-32, FL + 20, 46], u), look: seg([0, FL + 2, -3], [0, FL, -3], u) }));
+  dir.follow(T0(17), (t, u) => ({ pos: seg([-10, hz(32) + 1.8, 32], [-30, FL + 20, 47], u), look: seg([0, FL + 2, -3], [0, FL, -3], u) }));
   // S18 golden hero orbit
   dir.follow(T0(18), (t, u) => { const a = lerp(0.95, 0.05, u), R = lerp(30, 23, u); return { pos: [Math.sin(a) * R, FL + lerp(5, 2.8, u), -3 + Math.cos(a) * R], look: [0, FL + 2.4, -3] }; });
   // S19 Gus on the parapet, camera gliding in alongside
   const gc = new THREE.Vector3(GT[0], GT[1] + 0.6 * GS, GT[2]);
   dir.follow(T0(19), (t, u) => {
-    const a = lerp(0.85, 0.2, u), d = lerp(3.1, 2.85, u);
+    const a = lerp(0.85, 0.5, u), d = 2.7;
     const pos = [gc.x + Math.sin(a) * d, gc.y + 0.6, gc.z + Math.cos(a) * d];
-    return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.08, -0.55) };
+    return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.08, -0.58) };
   });
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });

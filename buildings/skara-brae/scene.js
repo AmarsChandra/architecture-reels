@@ -291,7 +291,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const DEBUG_GUS = false;   // true: paint Gus flat magenta for framing measurements (keep false)
   if (DEBUG_GUS) gus.traverse(o => { if (o.isMesh) o.material = new THREE.MeshBasicMaterial({ color: 0xff00ff }); });
   const GSF = 0.32;   // final-shot scale
-  const GF = V3(0.7, 1.93, 4.55);   // final Gus spot: on top of H1's south wall
+  const GF = V3(0.7, 2.08, 4.55);   // final Gus spot: on top of H1's south wall
   const gc = GF.clone().add(V3(0, 0.6 * GSF, 0));
   const finalCam = u => { const d = lerp(3.2, 2.45, u), a = lerp(1.3, 0.25, u); return { a, pos: [gc.x + Math.sin(a) * d, gc.y + lerp(0.75, 0.55, u), gc.z + Math.cos(a) * d] }; };
   // Gus route S13: flutters west along the covered passage, then into H2 and lands on its hearth kerb
@@ -363,6 +363,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const si = sidx(t); curSi = si;
     const goldK = prog(t, T0(18) - 0.2, 1.4, ease.inOut);
     setGolden(goldK);
+    // counter the warm golden light so the flagstone still reads grey (S18-S19)
+    flagMat.color.set(0xffffff).lerp(new THREE.Color(0xb4c4d8), goldK); flagMat.emissive.set(0x000000).lerp(new THREE.Color(0x2a3038), goldK); lintMat.color.set(0xc8c6be).lerp(new THREE.Color(0xa8b8cc), goldK); lintMat.emissive.set(0x000000).lerp(new THREE.Color(0x2a3038), goldK);
     const storm = [0, 1, 2, 8, 9, 16].includes(si);
     if (scene.background !== stormTex) dayBg = scene.background;
     scene.background = storm ? stormTex : dayBg;

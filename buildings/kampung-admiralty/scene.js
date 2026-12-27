@@ -266,9 +266,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (const [w, d, x, z] of [[92, 0.4, 0, 45.8], [92, 0.4, 0, -45.8], [0.4, 92, 45.8, 0], [0.4, 92, -45.8, 0]]) pWalls.push(kit.box(scene, [w, 5.7, d], 0xc9825a, [x, 0.3, z]));
   const plazaFolk = [];
   const fcol = [0x4f8fd6, 0xe86a5c, 0x6cc3a0, 0xf2c14e, 0x9b7fd1, 0xff8a5c, 0x3a7bd5, 0xe0a12b];
-  for (let n = 0; n < 12; n++) plazaFolk.push({ f: folk(kit, scene, { shirt: fcol[n % 8], pants: n % 3 ? 0x3a3f47 : 0x6a5a4a, hair: n % 4 === 0 ? 0xdedad2 : 0x2a2420, stick: n % 5 === 0, seed: n * 1.3 }), x: -20 + (n % 6) * 7 + (n % 2) * 2, z: 27 + Math.floor(n / 6) * 7 + (n % 3), yaw: n * 1.1 });
-  const breeze = []; for (let n = 0; n < 34; n++) { const m = new THREE.Mesh(new THREE.BoxGeometry(7, 0.12, 0.12), kit.mat(0x7fd4ff, { unique: true, transparent: true, emissive: 0x3fbfff, emissiveIntensity: 0.6 })); m.visible = false; scene.add(m); breeze.push(m); }
-  const heat = puffs(scene, 70, 0xff6a3a, { geo: new THREE.OctahedronGeometry(0.16, 0), emissive: 0xff4a1a, ei: 0.8, opacity: 0.75 });
+  for (let n = 0; n < 24; n++) plazaFolk.push({ f: folk(kit, scene, { shirt: fcol[n % 8], pants: n % 3 ? 0x3a3f47 : 0x6a5a4a, hair: n % 4 === 0 ? 0xdedad2 : 0x2a2420, stick: n % 5 === 0, seed: n * 1.3 }), x: -34 + (n % 8) * 9 + (n % 2) * 2, z: 26 + Math.floor(n / 8) * 5 + (n % 3) * 1.5, yaw: n * 1.1 });
+  const breeze = []; for (let n = 0; n < 70; n++) { const m = new THREE.Mesh(new THREE.BoxGeometry(7, 0.18, 0.18), kit.mat(0x7fd4ff, { unique: true, transparent: true, emissive: 0x3fbfff, emissiveIntensity: 0.6 })); m.visible = false; scene.add(m); breeze.push(m); }
+  const heat = puffs(scene, 160, 0xff6a3a, { geo: new THREE.OctahedronGeometry(0.22, 0), emissive: 0xff4a1a, ei: 0.8, opacity: 0.75 });
   const plazaLight = new THREE.PointLight(0xfff1dd, 0, 90, 1.2); plazaLight.position.set(0, 1.6, 22); scene.add(plazaLight);
 
   // farm folk (S12), kids + story senior (S13)
@@ -319,7 +319,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // rain (S0, S15), confetti (S16)
   const rainGeo = new THREE.BoxGeometry(0.06, 1.4, 0.06);
   const rain = particleCloud(scene, 700, [0xdfeeff, 0xc8dcf0, 0xffffff], 7, rainGeo, { opacity: 0.85 }); rain.visible = false;
-  const confetti = particleCloud(scene, 260, [0xe8402f, 0xf2c14e, 0x4f8fd6, 0x6cc3a0, 0xff8a5c, 0x9b7fd1], 11, new THREE.BoxGeometry(0.5, 0.05, 0.3)); confetti.visible = false;
+  const confetti = particleCloud(scene, 320, [0xe8402f, 0xf2c14e, 0x4f8fd6, 0x6cc3a0, 0xff8a5c, 0x9b7fd1], 11, new THREE.BoxGeometry(0.9, 0.08, 0.55)); confetti.visible = false;
   const streams = puffs(scene, 90, 0x3fa0f0, { geo: new THREE.SphereGeometry(0.22, 6, 4), emissive: 0x2f80d0, ei: 0.4 });
   const spray = puffs(scene, 140, 0x8fd4ff, { geo: new THREE.SphereGeometry(0.08, 5, 4), emissive: 0x4fb0f0, ei: 0.4 });
   const sprinklers = []; BEDX.forEach(x => { const m = kit.box(scene, [0.15, 0.7, 0.15], 0x555b61, [x, ST1.top + 0.5, ST1.zf - 7]); sprinklers.push(m); });
@@ -381,22 +381,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     })
     .add({ t0: T0(3), orbit: { center: [0, 0, 0], radius: 150, radius2: 120, height: 150, height2: 118, a0: -0.55, a1: 0.05, lookY: 6 }, push: 0 })
     .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 135, radius2: 112, height: 34, height2: 52, a0: 0.55, a1: -0.15, lookY: 16 }, push: 0 })
-    .follow(T0(5), (t, u) => { const e = ease.cruise(u); return { pos: [lerp(-22, 6, e), lerp(2.2, 7.2, e), lerp(52, 49, e)], look: [lerp(-6, 8, e), lerp(2.4, 7.8, e), lerp(20, 18, e)] }; })
+    .follow(T0(5), (t, u) => { const e = ease.cruise(u); return { pos: [lerp(-22, 6, e), lerp(2.2, 10.2, e), lerp(52, 56, e)], look: [lerp(-6, 8, e), lerp(2.4, 8.4, e), lerp(20, 14, e)] }; })
     .follow(T0(6), (t, u) => { const e = ease.cruise(u), cy = liftY(t); return { pos: [lerp(29, 12, e), cy + lerp(3.4, 2.0, e), lerp(61, 59.5, e)], look: [LIFT.x - 0.5, cy + 1.3, LIFT.z - 1] }; })
     .follow(T0(7), (t, u) => {
-      if (t < T0(8)) { const e = ease.cruise(clamp((t - T0(7)) / D(7))); return { pos: [lerp(30, 12, e), lerp(44, 41, e), lerp(108, 94, e)], look: [lerp(4, -2, e), 23, lerp(8, 2, e)] }; }
+      if (t < T0(8)) { const e = ease.cruise(clamp((t - T0(7)) / D(7))); return { pos: [lerp(44, 2, e), lerp(46, 38, e), lerp(108, 88, e)], look: [lerp(8, -4, e), 23, lerp(8, 2, e)] }; }
       const e = ease.cruise(clamp((t - T0(8)) / (T0(9) - T0(8)))); return { pos: [lerp(12, -36, e), lerp(41, 58, e), lerp(94, 112, e)], look: [lerp(-2, 0, e), lerp(23, 33, e), lerp(2, -4, e)] };
     })
-    .follow(T0(9), (t, u) => { const e = ease.cruise(u), a = lerp(0.55, -0.2, e), r = lerp(12.5, 10.5, e); return { pos: [RC.x + 1.5 + Math.sin(a) * r, lerp(6.4, 5.2, e), RC.z + Math.cos(a) * r], look: [RC.x + 2.0, 1.0, RC.z - 0.2] }; })
-    .follow(T0(10), (t, u) => { const e = ease.cruise(u); return { pos: [lerp(-38, -20, e), lerp(2.4, 2.9, e), lerp(28, 36, e)], look: [lerp(30, 40, e), lerp(2.8, 3.2, e), lerp(22, 26, e)] }; })
+    .follow(T0(9), (t, u) => { const e = ease.cruise(u), a = lerp(1.0, -0.55, e), r = lerp(10.5, 8.0, e); return { pos: [RC.x + 1.5 + Math.sin(a) * r, lerp(6.6, 4.4, e), RC.z + Math.cos(a) * r], look: [RC.x + 1.6, 1.0, RC.z - 0.4] }; })
+    .follow(T0(10), (t, u) => { const e = ease.cruise(u); return { pos: [lerp(-44, -2, e), lerp(2.7, 3.5, e), lerp(33, 37, e) + Math.sin(e * 6) * 1.2], look: [lerp(10, 44, e), lerp(2.4, 3.0, e), lerp(14, 30, e)] }; })
     .follow(T0(12), (t, u) => { const e = ease.cruise(u); return { pos: [lerp(-20, -4, e), ST2.top + lerp(2.8, 2.3, e), ST2.zf + lerp(2.5, 1.5, e)], look: [lerp(-10, 4, e), ST2.top + 0.6, ST2.zf - 7] }; })
-    .follow(T0(13), (t, u) => { const e = ease.cruise(u); return { pos: [lerp(4, 1.5, e), ST1.top + lerp(2.8, 2.3, e), lerp(29.5, 27.5, e)], look: [lerp(-7, -4, e), ST1.top + 0.8, lerp(18, 20, e)] }; })
-    .follow(T0(14), (t, u) => { const e = ease.cruise(u); return { pos: [lerp(10.5, 8.6, e), GBED.y + lerp(2.1, 1.7, e), GBED.z + lerp(6.8, 5.2, e)], look: [GBED.x + 1.0, GBED.y + 0.8, GBED.z] }; })
+    .follow(T0(13), (t, u) => { const e = ease.cruise(u); return { pos: [lerp(6, -2, e), ST1.top + lerp(3.2, 2.0, e), lerp(30, 26.5, e)], look: [lerp(-9, -3, e), ST1.top + 0.8, lerp(17, 20.5, e)] }; })
+    .follow(T0(14), (t, u) => { const e = ease.cruise(u), a = lerp(0.95, 0.2, e), r = lerp(7.2, 4.6, e); return { pos: [GBED.x + 0.8 + Math.sin(a) * r, GBED.y + lerp(2.4, 1.5, e), GBED.z + Math.cos(a) * r], look: [GBED.x + 0.8, GBED.y + 0.7, GBED.z] }; })
     .follow(T0(15), (t, u) => { const e = ease.cruise(u); return { pos: [lerp(8, -2, e), lerp(30, 27.5, e), lerp(60, 57, e)], look: [lerp(-12, -14, e), lerp(21, 21.5, e), lerp(28, 30, e)] }; })
     .add({ t0: T0(16), orbit: { center: [0, 0, 0], radius: 140, radius2: 112, height: 110, height2: 84, a0: 0.85, a1: 0.35, lookY: 22 }, push: 0 })
     .add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 150, radius2: 122, height: 26, height2: 40, a0: -0.65, a1: 0.05, lookY: 27 }, push: 0 });
   const GUS_FIN = PERCH.clone().add(V3(0, 0.95 * 1.6 * 0.7, 0));
-  const FY0 = 0.42, FY1 = 0.2, FP = -0.13, FNX = -0.08, FNY = -0.40, FD0 = 16.4, FD1 = 13.4;
+  const FY0 = 0.75, FY1 = 0.05, FP = -0.13, FNX = -0.08, FNY = -0.40, FD0 = 17.0, FD1 = 13.4;
   dir.follow(T0(18), (t, u) => { const e = ease.cruise(clamp((t - T0(18)) / (DUR - T0(18)))); return rayCam(GUS_FIN.toArray(), lerp(FY0, FY1, e), FP, FNX, FNY, lerp(FD0, FD1, e)); });
 
   function granPos(t) { const k = clamp((t - T0(2)) / (T0(3) - T0(2))); return GSTART.clone().addScaledVector(RDIR, 1.0 + k * 4.2); }
@@ -550,11 +550,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       }
     });
     heat.visible = hotK > 0;
-    if (heat.visible) heat.userData.update(t, (i) => { const ph = ((t * 0.5 + i * 0.137) % 1); return [-30 + ((i * 37) % 60), 0.6 + ph * 5, 4 + ((i * 53) % 34), 1.4 * hotK * Math.sin(ph * Math.PI)]; });
+    if (heat.visible) heat.userData.update(t, (i) => { const ph = ((t * 0.5 + i * 0.137) % 1); return [-44 + ((i * 37) % 88) + Math.sin(t * 2 + i) * 0.6, 0.6 + ph * 5, 14 + ((i * 53) % 17), 1.1 * hotK * Math.sin(ph * Math.PI)]; });
     breeze.forEach((m, n) => {
       const s11 = t >= T0(11) + 0.5 && t < T0(12); m.visible = s11; if (!s11) return;
       const ph = ((t - T0(11)) * 0.55 + n * 0.173) % 1, x = -60 + ph * 120;
-      m.position.set(x, 1.2 + ((n * 7) % 9) * 0.45 + Math.sin(t * 3 + n) * 0.2, 2 + ((n * 13) % 36));
+      m.position.set(x, 0.9 + ((n * 7) % 9) * 0.5 + Math.sin(t * 3 + n) * 0.3, 18 + ((n * 13) % 26));
       m.material.opacity = Math.sin(ph * Math.PI) * 0.85; m.scale.x = 0.7 + ((n * 3) % 5) * 0.2;
     });
     // diners bob
@@ -622,7 +622,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gOn = true; gus.scale.setScalar(1.6);
       const k = prog(t, T0(18), 0.5, ease.out);
       gus.position.copy(PERCH).add(V3(-3 * (1 - k), 1.2 * Math.sin(k * Math.PI), 0));
-      gus.rotation.set(0, faceYaw(-Math.sin(lerp(FY0, FY1, 0.5) + 0.75), Math.cos(lerp(FY0, FY1, 0.5) + 0.75)) + (k >= 1 ? Math.sin(t * 2.6) * 0.12 : 0), 0);
+      const cy = lerp(FY0, FY1, ease.cruise(clamp((t - T0(18)) / (DUR - T0(18)))));
+      gus.rotation.set(0, faceYaw(-Math.sin(cy + 0.8), Math.cos(cy + 0.8)) + (k >= 1 ? Math.sin(t * 2.6) * 0.12 : 0), 0);
       gus.userData.flap(t, k < 0.95);
     }
     gus.visible = gOn;
@@ -647,7 +648,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     // confetti S16
     confetti.visible = t >= T0(16) + 0.2 && t < T0(17);
-    if (confetti.visible) { const c = camera.position.clone().add(V3(0, 0, -1).applyQuaternion(camera.quaternion).multiplyScalar(14)); confetti.userData.update(t, c, 26, 1, [0.3, -3, 0.2], 0.6); }
+    if (confetti.visible) { const c = camera.position.clone().add(V3(0, 0, -1).applyQuaternion(camera.quaternion).multiplyScalar(32)); confetti.userData.update(t, c, 34, 1, [0.3, -4, 0.2], 0.6); }
 
     // camera-locked overlays last (camera at this frame's pose)
     dir.apply(t); camera.updateMatrixWorld();
