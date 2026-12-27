@@ -1,5 +1,5 @@
 // Setenil de las Bodegas — scene + shot list. One block per script sentence (T0(i) = start of sentence i).
-import { TOP, ZB, ZF, OX, BAND_Z, buildCliff, facade, openHouse, olive, withFollow, skyTex } from './lib.js';
+import { TOP, ZB, ZF, OX, BAND_Z, buildCliff, facade, openHouse, olive, withFollow, skyTex, dustCloud } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, hemi, setGolden } = stage;
@@ -69,7 +69,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 260; n++) { const x = -300 + r() * 600, z = 45 + r() * 24; olives.push(olive(kit, scene, [x, 0.3, z], 1 + r() * 0.7, n + 500)); }
   for (let n = 0; n < 160; n++) { const x = -200 + r() * 400, z = -10 - r() * 80; if (Math.hypot(x - 22, z + 26) < 8) continue; olives.push(olive(kit, x < 0 ? topL : topR, [x, TOP, z], 1 + r() * 0.6, n + 900)); }
   const reedM = kit.mat(0x8aa05a), stoneM = kit.mat(0xa39684);
-  for (let n = 0; n < 420; n++) { const x = -260 + r() * 520; if (Math.abs(x) < OX && r() < 0.6) continue; const g = side(x); const b = kit.box(g, [0.18, 1 + r() * 1.6, 0.18], 0, [x, -0.8, 14.5 + r() * 1.4], { material: reedM }); b.rotation.z = (r() - 0.5) * 0.5; b.castShadow = false; }
+  for (let n = 0; n < 420; n++) { const x = -260 + r() * 520; if ((Math.abs(x) < OX && r() < 0.6) || (x > -8 && x < 22)) continue; const g = side(x); const b = kit.box(g, [0.18, 1 + r() * 1.6, 0.18], 0, [x, -0.8, 14.5 + r() * 1.4], { material: reedM }); b.rotation.z = (r() - 0.5) * 0.5; b.castShadow = false; }
   for (let n = 0; n < 120; n++) { const x = -260 + r() * 520, s = 0.5 + r() * 1.1; const m = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), stoneM); m.position.set(x, -0.8, 15 + r() * 18); m.castShadow = true; (x < 0 ? NL : NR).add(m); }
   for (let n = 0; n < 60; n++) { const x = hookX0 - 20 + r() * (hookX1 - hookX0 + 20); kit.box(NL, [0.8 + r(), 0.5 + r() * 0.6, 0.8 + r()], 0x9c8f78, [x, 0, 3.6 + r() * 1.5]); }
 
@@ -110,10 +110,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const airMat = new THREE.MeshBasicMaterial({ color: 0x6fb7ff, transparent: true, opacity: 0.0, depthWrite: false });
   const air = new THREE.Mesh(new THREE.BoxGeometry(5.0, 7.6, ZF - ZB - 0.6), airMat); air.position.set(-2.75, 3.9, (ZB + ZF) / 2); room.add(air);
   // extra rooms carved deeper (S13): drawn on the x = 0 cut face of the back rock
-  const caveM = kit.mat(0xb88a5e, { unique: true }), caveDark = kit.mat(0x6a4a33);
-  const cave1 = kit.box(scene, [4.6, 4.0, 1], 0, [-2.27, 0.05, ZB - 0.5], { material: caveM });
+  const caveM = kit.mat(0xf3e6cc, { unique: true, emissive: 0xffd9a0, emissiveIntensity: 0.25 }), caveDark = kit.mat(0x6a4a33);
+  const cave1 = kit.box(scene, [4.7, 4.0, 1], 0, [-2.27, 0.05, ZB - 0.5], { material: caveM });
   const cave1b = kit.box(scene, [0.06, 0.25, 1], 0, [0.06, 4.0, ZB - 0.5], { material: caveDark });
-  const cave2 = kit.box(scene, [4.6, 2.6, 1], 0, [-2.27, 4.6, ZB - 0.5], { material: caveM });
+  const cave2 = kit.box(scene, [4.7, 2.6, 1], 0, [-2.27, 4.6, ZB - 0.5], { material: caveM });
   const caveLamp = new THREE.Mesh(new THREE.SphereGeometry(0.25, 8, 6), lamp.material); scene.add(caveLamp);
   const digger = kit.person(scene, [0, 0, 0]);
   const pick = new THREE.Group(); digger.add(pick); pick.position.set(0, 1.2, 0);
@@ -184,7 +184,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl40 = hud('40°C SUMMERS', 6.8, 1.5, { color: '#ffd34d' });
   const lblWin = hud('COLD, WET WINTERS', -6.8, 1.15, { color: '#bfe2ff' });
   const lblBake = hud('SUN BAKES IT ALL DAY', 6.8, 1.2, { color: '#ffb46b' });
-  const lblRoof = hud('BEAMS + TILES = LOTS OF WORK', 6.8, 1.0);
+  const lblRoof = hud('BEAMS + TILES = LOTS OF WORK', 6.8, 1.25);
   const lblCold = hud('COLD + DAMP', 6.8, 1.3, { color: '#bfe2ff' });
   const lblSoft = hud('SOFT ROCK', 6.8, 1.4);
   const lblRiver = hud('RIVER CARVES A LEDGE', -6.8, 1.0, { color: '#9fd3ff' });
@@ -199,7 +199,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblPeople = hud('≈ 2,600 PEOPLE', 6.8, 1.4, { color: '#ffd34d' });
   const title = hud('SETENIL DE LAS BODEGAS', 7.2, 1.25);
   const sub = hud('Andalusia, Spain', -6.9, 0.95);
-  const wetBub = kit.bubble(scene, 'Wet paint!', [gp.x - 3.3, 2.0, ZF + 1.0], 0.8); wetBub.visible = false;
+  const wetBub = kit.bubble(scene, 'Wet paint!', [gp.x - 3.6, 2.0, ZF + 1.0], 1.1); wetBub.visible = false;
   const nextBub = kit.bubble(scene, 'Next?', [0, 0, 0], 0.75); nextBub.visible = false;
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
 
@@ -253,7 +253,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const tSlide = T0(7) + 0.3;
     SH.g.visible = t >= tSlide;
     if (SH.g.visible) { const k = prog(t, tSlide, 1.1, ease.out); SH.g.position.z = (1 - k) * 12; SH.g.children.forEach((c, i) => { if (i > 0) c.visible = t >= tSlide + 1.2 + i * 0.05; }); }
-    room.visible = t >= tSlide + 1.0;
+    room.visible = cut && t >= tSlide + 1.0;
     others.forEach(h => {
       const tp = T0(8) + 0.1 + h.n / others.length * (D_(8) - 0.6);
       h.g.visible = t >= tp; if (h.g.visible) h.g.scale.set(1, Math.max(0.01, prog(t, tp, 0.4, ease.back)), 1);
@@ -274,7 +274,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     foam.forEach((f, n) => { f.visible = carve; if (!carve) return; const u = loop(n * 0.13 + t * 0.9, 0, 1); f.position.set(-u * 30 - (n % 5), 1.9 + Math.sin(t * 6 + n) * 0.25, Math.max(ZB, zc) + 0.3 + (n % 4) * 0.8); f.rotation.y = t * 3 + n; });
     // people + cars
     walkers.forEach((w, n) => {
-      w.p.visible = t >= T1(8) - 0.6 && !(cut && w.p.position.x > 0) && !night;
+      w.p.visible = t >= T0(7) && !(cut && w.p.position.x > 0) && !night;
       const x = loop(w.x0 + w.v * t, -60, 60);
       w.p.position.set(x, Math.abs(Math.sin(t * 8 + n)) * 0.08, w.z);
       if (inS(t, 13) && Math.abs(x) < 8) w.p.visible = false;
@@ -392,39 +392,45 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     showPop(lblPeople, t, (at(/^2/, T0(16)) ?? T0(16) + 1.5), T0(17));
     showPop(title, t, T0(17) + 0.6, T0(18));
     showPop(sub, t, T0(17) + 1.1, T0(18));
-    if (inS(t, 18)) { gus.updateMatrixWorld(true); const hd = gus.localToWorld(V3(0.75, 1.15, 0)); nextBub.position.copy(hd).add(V3(0.25, -0.35, 0.35)); }
+    if (inS(t, 18)) { gus.updateMatrixWorld(true); const hd = gus.localToWorld(V3(0.75, 1.15, 0)); nextBub.position.copy(hd).add(V3(0.75, -0.3, 0.6)); }
     showPop(nextBub, t, T0(18) + 0.7, 1e9);
   });
 
   // ---------------- camera ----------------
-  const dir = withFollow(new Director(camera));
+  const dust = dustCloud(scene, 320, 11), _f = new THREE.Vector3(), _c = new THREE.Vector3();
+  const dir = withFollow(new Director(camera), (t, cam) => {
+    dust.visible = t >= T0(1) && mode !== 'storm';
+    if (!dust.visible) return;
+    cam.getWorldDirection(_f); _c.copy(cam.position).addScaledVector(_f, 7.5);
+    dust.userData.update(t, _c, 10, 1);
+  });
   const sh = SH, g = gp;
   dir.add({ t0: 0, from: { pos: [hookX0, 2.0, hookZ], look: [hookX0 + 30, 3.2, hookZ - 4] }, to: { pos: [hookX1, 2.6, hookZ + 0.4], look: [hookX1 + 30, 4.0, hookZ - 3] }, ease: ease.linear, push: 0, drift: 0.0 })      // S0 hook: low and fast along the bank
     .add({ t0: T0(1), from: { pos: [-30, 5.5, 25], look: [-2, 2.5, 8] }, to: { pos: [8, 8.5, 27], look: [0, 2.5, 8] }, push: 0.12, drift: 0.2 })                                                          // S1 houses in the open
-    .add({ t0: T0(2), from: { pos: [-14, 8, 1.0], look: [2, 8, 30] }, to: { pos: [8, 7, 1.5], look: [8, 9.5, 34] }, push: 0.05, drift: 0.15 })                                                            // S2 from the cliff side: the sun bakes
-    .add({ t0: T0(3), from: { pos: [-9.5, 6.4, 15.5], look: [-4, 4.6, 8.8] }, to: { pos: [6, 9, 24], look: [-2, 3.5, 8.8] }, push: 0.02, drift: 0.35 })                                                 // S3-S4 roof work, then rain
-    .add({ t0: T0(5), from: { pos: [-36, 1.7, 1.2], look: [-20, 3.2, 7] }, to: { pos: [-31, 1.9, 0.6], look: [-18, 13, -3] }, push: 0.06, drift: 0.12 })                                            // S5 look up at the overhang
-    .add({ t0: T0(6), from: { pos: [46, 11, 4], look: [0, 8, -2] }, to: { pos: [34, 9, 0], look: [0, 7.5, -3] }, push: 0.05, drift: 0.3 })                                                             // S6 section: the river carves
-    .add({ t0: T0(7), from: { pos: [-21, 3.6, 7], look: [-2.5, 4, -5] }, to: { pos: [-15, 3.2, 3.5], look: [-2.5, 4, -6] }, push: 0.05, drift: 0.3 })                                                 // S7 the first front wall
-    .add({ t0: T0(8), from: { pos: [-42, 3.4, 1.8], look: [-30, 3.2, -3] }, to: { pos: [-6, 3.0, 1.2], look: [6, 3.2, -3.5] }, ease: ease.linear, push: 0, drift: 0.1 })                                 // S8 down the street under the rock
-    .add({ t0: T0(9), from: { pos: [30, 15, 8], look: [0, 9, -12] }, to: { pos: [15, 6, -2], look: [0, 4.5, -11] }, push: 0.04, drift: 0.3 })                                                          // S9-S10 section: thermal mass, day/night
+    .add({ t0: T0(2), from: { pos: [-22, 8, 1.0], look: [-4, 8, 30] }, to: { pos: [14, 6.5, 1.8], look: [10, 9.5, 34] }, ease: ease.linear, push: 0.05, drift: 0.3 })                                                            // S2 from the cliff side: the sun bakes
+    .add({ t0: T0(3), from: { pos: [-11, 6.0, 15.0], look: [-4, 4.6, 8.8] }, to: { pos: [10, 8, 23], look: [-2, 3.5, 8.8] }, ease: ease.linear, push: 0.02, drift: 0.9 })                                                 // S3-S4 roof work, then rain
+    .add({ t0: T0(5), from: { pos: [-36, 1.7, 1.2], look: [-20, 3.2, 7] }, to: { pos: [-31, 1.9, 0.6], look: [-16, 9.5, 2] }, push: 0.06, drift: 0.12 })                                            // S5 look up at the overhang
+    .add({ t0: T0(6), from: { pos: [50, 14, 10], look: [0, 8, -2] }, to: { pos: [24, 7, -4], look: [0, 7, -4] }, ease: ease.linear, push: 0.05, drift: 0.7 })                                                             // S6 section: the river carves
+    .add({ t0: T0(7), from: { pos: [-28, 3.8, 7], look: [-2.5, 4, -5] }, to: { pos: [-11, 3.0, 2.5], look: [-2.5, 4, -6] }, ease: ease.linear, push: 0.05, drift: 0.6 })                                                 // S7 the first front wall
+    .add({ t0: T0(8), from: { pos: [-56, 3.2, 0.4], look: [-44, 3.0, -4] }, to: { pos: [4, 2.8, -0.6], look: [16, 3.0, -4.5] }, ease: ease.linear, push: 0, drift: 0.2 })                                 // S8 down the street under the rock
+    .follow(T0(9), (t, u) => { const a = lerp(1.25, 0.05, u), d = lerp(40, 14, u), hgt = lerp(20, 5.5, u); return { pos: [Math.cos(a) * d, hgt, -8 + Math.sin(a) * d], look: [0, lerp(10, 4.5, u), -9] }; })   // S9-S10 section orbit: thermal mass, day/night
     .add({ t0: T0(11), from: { pos: [26, 3.2, 1.8], look: [14, 3.4, -4] }, to: { pos: [-8, 3.0, 1.4], look: [-20, 3.6, -4.2] }, ease: ease.linear, push: 0, drift: 0.08 })                               // S11 whitewash wave along the street
-    .add({ t0: T0(12), from: { pos: [18, 6, 22], look: [-2, 4.5, -5] }, to: { pos: [7, 4.2, 15.5], look: [-3, 4.4, -5] }, push: 0.04, drift: 0.2 })                                                    // S12 light bounces off the white walls
-    .add({ t0: T0(13), from: { pos: [18, 6, -4], look: [0, 3.2, -19] }, to: { pos: [10, 4.2, -10], look: [0, 3, -21] }, push: 0.03, drift: 0.25 })                                                      // S13 section: rooms carved deeper
+    .add({ t0: T0(12), from: { pos: [26, 6, 21], look: [4, 4.5, -5] }, to: { pos: [-8, 4.0, 15.5], look: [-6, 4.4, -5] }, ease: ease.linear, push: 0.04, drift: 0.35 })                                                    // S12 light bounces off the white walls
+    .add({ t0: T0(13), from: { pos: [22, 8, 0], look: [0, 3.2, -19] }, to: { pos: [8, 3.6, -12], look: [0, 3, -21] }, ease: ease.linear, push: 0.03, drift: 0.8 })                                                      // S13 section: rooms carved deeper
     .follow(T0(14), (t, u) => {                                                                                                                                                                         // S14 Gus gag, follow on take-off (Gus kept in the lower third)
       const off = clamp((t - (T0(14) + 3.0)) / 1.4);
       const gc = gus.position.clone().add(V3(0, 0.6, 0));
-      const pos = V3(g.x + 4.6 - u * 1.2 - off * 2, 2.9 + off * 3.0, ZF + 7.6 - u * 1.0);
+      const pos = V3(g.x + 5.0 - u * 1.8 - off * 2, 2.9 + off * 3.0, ZF + 6.6 - u * 1.4);
       const c = V3(lerp(g.x + 0.2, gc.x, off), lerp(g.y + 0.6, gc.y, off), lerp(g.z, gc.z, off));
       const D = pos.distanceTo(c), f = c.clone().sub(pos).normalize(), R = f.clone().cross(V3(0, 1, 0)).normalize();
-      const look = c.clone().addScaledVector(V3(0, 1, 0), 0.46 * D * 0.4663).addScaledVector(R, -0.1 * D * 0.4663);
+      const look = c.clone().addScaledVector(V3(0, 1, 0), 0.5 * D * 0.4663).addScaledVector(R, -0.1 * D * 0.4663);
       return { pos: pos.toArray(), look: look.toArray() };
     })
     .follow(T0(15), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(36, 40, k), lerp(3, TOP + 9, k), lerp(26, 20, k)], look: [lerp(22, 22, k), lerp(8, TOP + 7, k), lerp(-2, -26, k)] }; })     // S15 rise to the fortress keep
     .add({ t0: T0(16), from: { pos: [28, 3.0, 2.4], look: [16, 2.4, -2.6] }, to: { pos: [-4, 2.8, 2.0], look: [-16, 2.4, -2.8] }, ease: ease.linear, push: 0, drift: 0.08 })                           // S16 busy street, cafes
     .add({ t0: T0(17), from: { pos: [-34, 16, 66], look: [0, 9, -4] }, to: { pos: [-10, 8, 34], look: [0, 7.5, -4] }, ease: ease.inOut, push: 0.04, drift: 0.25 })                                   // S17 golden reveal
     .follow(T0(18), (t, u) => {                                                                                                                                                                          // S18 Gus large, camera pushes in
-      const k = ease.out(u), a = lerp(0.62, 0.38, k), d = lerp(12.5, 8.0, k), hgt = lerp(2.0, 1.2, k);
+      const k = ease.out(u), a = lerp(0.85, 0.3, k), d = lerp(10.5, 7.4, k), hgt = lerp(2.0, 1.1, k);
       const c = GF.clone().add(V3(0, 0.9, 0));
       const pos = V3(GF.x + Math.sin(a) * d, GF.y + hgt, GF.z + Math.cos(a) * d);
       const D = pos.distanceTo(c), f = c.clone().sub(pos).normalize(), R = f.clone().cross(V3(0, 1, 0)).normalize();

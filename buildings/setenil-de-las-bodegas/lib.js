@@ -116,7 +116,7 @@ export function olive(kit, parent, [x, y, z], s = 1, seed = 0) {
 }
 
 // Follow shots (camera from a function of time). Copied pattern: fn(t,u) -> {pos, look}
-export function withFollow(dir) {
+export function withFollow(dir, post = () => {}) {
   const base = dir.apply.bind(dir);
   dir.apply = t => {
     const i = base(t), s = dir.shots[i];
@@ -127,6 +127,7 @@ export function withFollow(dir) {
       dir.cam.position.set(...pos); dir.cam.lookAt(new THREE.Vector3(...look));
     }
     dir.cam.updateMatrixWorld();
+    post(t, dir.cam);
     return i;
   };
   dir.follow = (t0, fn) => dir.add({ t0, fn, orbit: { center: [0, 0, 0], radius: 1, height: 1, a0: 0, a1: 0 }, push: 0, drift: 0 });
@@ -142,4 +143,25 @@ export function skyTex(top, bottom, stars = 0) {
   let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
   g.fillStyle = '#ffffff'; for (let i = 0; i < stars; i++) g.fillRect(r() * 256, r() * 300, 1.3, 1.3);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+// dust motes wrapped into a box around an anchor in front of the camera (parallax past the lens)
+export function dustCloud(parent, n = 220, seed = 3) {
+  let s = seed; const R = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff }), n);
+  m.frustumCulled = false; parent.add(m);
+  const P = []; for (let i = 0; i < n; i++) P.push({ a: R(), b: R(), c: R(), sp: 0.3 + R(), sz: 0.025 + R() * 0.045 });
+  const ca = new THREE.Color(0xe6cb9c), cb = new THREE.Color(0xfff1da);
+  P.forEach((p, i) => m.setColorAt(i, i % 2 ? ca : cb)); m.instanceColor.needsUpdate = true;
+  const o = new THREE.Object3D();
+  const wrap = (v, c, L) => c + ((((v - c) / L + 0.5) % 1 + 1) % 1 - 0.5) * L;
+  m.userData.update = (t, c, size = 12, scale = 1) => {
+    P.forEach((p, i) => {
+      const wx = p.a * 97 + Math.sin(t * p.sp + i) * 0.5 + t * 0.7, wy = p.b * 61 + t * 0.3 * p.sp, wz = p.c * 89 + Math.cos(t * p.sp * 0.7 + i) * 0.5;
+      o.position.set(wrap(wx, c.x, size), wrap(wy, c.y, size * 0.7), wrap(wz, c.z, size));
+      o.rotation.set(t * p.sp, t * 0.7, 0); o.scale.setScalar(p.sz * scale); o.updateMatrix(); m.setMatrixAt(i, o.matrix);
+    });
+    m.instanceMatrix.needsUpdate = true;
+  };
+  return m;
 }

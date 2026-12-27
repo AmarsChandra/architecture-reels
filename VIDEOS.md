@@ -1,6 +1,6 @@
 # All videos
 
-356 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+357 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -316,6 +316,7 @@
 | [Taj Mahal](videos/taj-mahal.mp4) | Agra | 1648 | 79 s | [source](buildings/taj-mahal/) |
 | [Teapot Dome Service Station](videos/teapot-dome-service-station.mp4) | Zillah, Washington, USA | 1922 | 69 s | [source](buildings/teapot-dome-service-station/) |
 | [Temple of Heaven (Hall of Prayer for Good Harvests)](videos/temple-of-heaven.mp4) | Beijing, China | 1420 | 66 s | [source](buildings/temple-of-heaven/) |
+| [Teshima Art Museum](videos/teshima-art-museum.mp4) | Teshima island, Kagawa, Japan |  | 80 s | [source](buildings/teshima-art-museum/) |
 | [Thames Barrier](videos/thames-barrier.mp4) | London | 1982 | 80 s | [source](buildings/thames-barrier/) |
 | [Thames Tunnel](videos/thames-tunnel.mp4) | London | 1843 | 79 s | [source](buildings/thames-tunnel/) |
 | [Therme Vals](videos/therme-vals.mp4) | Vals | 1996 | 79 s | [source](buildings/therme-vals/) |

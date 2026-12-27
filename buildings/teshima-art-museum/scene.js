@@ -123,7 +123,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const moundMat = new THREE.MeshStandardMaterial({ color: 0x8a6646, roughness: 1, flatShading: true, side: THREE.DoubleSide, clippingPlanes: [cutPlane] });
   const mound = new THREE.Mesh(L.domeGeo(-T - 0.02, { NR: 26, NS: 96, jitter: 0.5 }), moundMat); mound.castShadow = mound.receiveShadow = true; moundG.add(mound);
   const moundCap = new THREE.Mesh(L.moundCapGeo(prof, ZC + 0.005, T + 0.06), new THREE.MeshStandardMaterial({ color: 0x7a5a3c, roughness: 1, side: THREE.DoubleSide, emissive: 0x1a1008 })); moundG.add(moundCap);
-  const mortarMat = new THREE.MeshStandardMaterial({ color: 0xaeaaa2, roughness: 0.8, side: THREE.DoubleSide, clippingPlanes: [cutPlane, mortarPlane] });
+  const mortarMat = new THREE.MeshStandardMaterial({ color: 0x8f8b84, roughness: 0.8, side: THREE.DoubleSide, clippingPlanes: [cutPlane, mortarPlane] });
   const mortar = new THREE.Mesh(L.domeGeo(-T + 0.04, { NR: 30, NS: 120 }), mortarMat); mortar.receiveShadow = true; moundG.add(mortar);
   const mortarCap = new THREE.Mesh(L.ribbonGeo(prof, ZC + 0.008, 0.07, x => x > 27.4).translate(0, -T + 0.03, 0), new THREE.MeshStandardMaterial({ color: 0x9a968e, side: THREE.DoubleSide })); moundG.add(mortarCap);
   const rebarMat = new THREE.MeshStandardMaterial({ color: 0xc0432c, roughness: 0.6, clippingPlanes: [cutPlane, pourPlane] });
@@ -159,8 +159,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 16; n++) roomPeople.push(kit.person(steel, [-26 + rp() * 52, 0, -14 + rp() * 28]));
   // ---- the timber forest ----
   const posts = [], braces = [];
-  for (let x = -30; x <= 31; x += 2.2) for (let z = -20; z <= 20; z += 2.2) { const r = L.rhoAt(x, z); if (r < 0.93) posts.push({ x, z, h: L.shellY(x, z) - 0.05, d: Math.hypot(x, z) }); }
-  for (let z = -18.7; z <= 19; z += 2.2) for (const y of [1.4, 2.9]) for (let x = -30; x < 31; x += 2.2) { if (L.rhoAt(x, z) < 0.93 && L.rhoAt(x + 2.2, z) < 0.93 && L.shellY(x, z) > y + 0.4 && L.shellY(x + 2.2, z) > y + 0.4) braces.push({ x: x + 1.1, y, z, d: Math.hypot(x, z) }); }
+  for (let x = -30; x <= 31; x += 2.2) for (let z = -20; z <= 20; z += 2.2) { const r = L.rhoAt(x, z); if (r < 0.93) posts.push({ x, z, h: L.shellY(x, z) - 0.05, d: Math.hypot(x - 26, z) * 0.8 }); }
+  for (let z = -18.7; z <= 19; z += 2.2) for (const y of [1.4, 2.9]) for (let x = -30; x < 31; x += 2.2) { if (L.rhoAt(x, z) < 0.93 && L.rhoAt(x + 2.2, z) < 0.93 && L.shellY(x, z) > y + 0.4 && L.shellY(x + 2.2, z) > y + 0.4) braces.push({ x: x + 1.1, y, z, d: Math.hypot(x - 26, z) * 0.8 }); }
   const postGeo = new THREE.BoxGeometry(0.2, 1, 0.2); postGeo.translate(0, 0.5, 0);
   const timberMat = kit.mat(0xc49a62);
   const postI = new THREE.InstancedMesh(postGeo, timberMat, posts.length); postI.castShadow = true; M.add(postI);
@@ -206,13 +206,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const dx = prof[j][0] - prof[i][0], dy = prof[j][1] - prof[i][1], l = Math.hypot(dx, dy);
       if (left <= l) return { p: [prof[i][0] + dx * left / l, prof[i][1] + dy * left / l], dir: [dx / l, dy / l] }; left -= l; i = j; }
   };
-  const egg = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), kit.mat(0xf5ead6, { roughness: 0.5 })); egg.scale.set(1.5, 2.0, 1.5); egg.position.set(-10, 2.0, 9); egg.castShadow = true; scene.add(egg);
+  const spoil = [[-44, 6, 7], [42, 12, 6], [-36, 22, 4.5], [30, 26, 5]].map(([x, z, r]) => { const m = new THREE.Mesh(new THREE.ConeGeometry(r * 1.6, r, 9), kit.mat(0x8a6646, { roughness: 1 })); m.position.set(x, r / 2, z); m.castShadow = true; scene.add(m); return m; });
+  const egg = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), kit.mat(0xf5ead6, { roughness: 0.5 })); egg.scale.set(1.5, 2.0, 1.5); egg.position.set(2, 2.0, 11); egg.castShadow = true; scene.add(egg);
   // droplets + pools (the artwork)
-  const dropMat = new THREE.MeshStandardMaterial({ color: 0xcfeaf5, roughness: 0.05, metalness: 0.35, emissive: 0x16303a });
+  const dropMat = new THREE.MeshStandardMaterial({ color: 0x6fb8dc, roughness: 0.05, metalness: 0.35, emissive: 0x0e2c3c });
   const dropGeo = new THREE.SphereGeometry(1, 14, 10);
   const dr = rng(88), drops = [];
   for (let n = 0; n < 60; n++) {
-    const sx = -8 + dr() * 16, sz = -5 + dr() * 12, a = dr() * Math.PI * 2;
+    const sx = -10 + dr() * 20, sz = -6 + dr() * 14, a = dr() * Math.PI * 2;
     const m = new THREE.Mesh(dropGeo, dropMat); m.castShadow = true; M.add(m);
     const hole = new THREE.Mesh(new THREE.CircleGeometry(0.06, 8), kit.mat(0x6c6a66)); hole.rotation.x = -Math.PI / 2; hole.position.set(sx, 0.045, sz); M.add(hole);
     drops.push({ m, sx, sz, a, r: 0.11 + dr() * 0.12, per: 2.6 + dr() * 1.6, ph: dr() * 3, len: 1.4 + dr() * 2.2, wob: (dr() - 0.5) * 1.6 });
@@ -229,14 +230,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---- labels ----
   const lbl0 = kit.label(scene, '0 COLUMNS', [0, 14, -8], 5.5);
   const lbl60 = kit.label(scene, '60 m', [0, 1.5, -26], 3.2);
-  const lbl40 = kit.label(scene, '40 m', [37, 1.5, 0], 3.2);
+  const lbl40 = kit.label(scene, '40 m', [36, 4, -10], 3.2);
   const lbl45 = kit.label(scene, '4.5 m', [0, 11, 0], 4.2);
   const dimRods = [kit.rod(scene, [-31, 0.4, -23], [32, 0.4, -23], 0.25, 0xffffff), kit.rod(scene, [34, 0.4, -20], [34, 0.4, 20], 0.25, 0xffffff), kit.rod(scene, [0, 0, 0], [0, H, 0], 0.18, 0xffffff)];
   const lblSky = kit.label(scene, 'OPEN TO THE SKY', [-2, 14, -8], 3.6);
   const lblX = kit.label(scene, 'X', [0, 10, 0], 9, { color: '#ff3b2e', stroke: '#ffffff' });
   const lblBang = kit.label(scene, '!', [0, 9, 0], 7, { color: '#ff3b2e', stroke: '#ffffff' });
   const lblQ = kit.label(scene, 'MOULD?', [0, 10, 0], 4.5);
-  const lblDirt = kit.label(scene, 'ISLAND DIRT', [-62, 9, -28], 3.2);
+  const lblDirt = kit.label(scene, 'ISLAND DIRT', [-62, 7.2, -28], 2.4);
   const lblVol = kit.label(scene, '≈ 6,000 m³', [0, 11, 0], 5);
   const lblMortar = kit.label(scene, 'MORTAR SKIN', [-14, 8.5, 2], 2.6);
   const lblSteel = kit.label(scene, 'STEEL BARS', [12, 8.5, 2], 2.6);
@@ -246,7 +247,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblCure = kit.label(scene, '5 WEEKS: CURE', [0, 9.5, 0], 3.2);
   const lblDig = kit.label(scene, '+6 WEEKS: DIG', [0, 9.5, 0], 3.2);
   const lblHold = kit.label(scene, 'NOTHING UNDER IT', [0, 8.6, 0], 2.6);
-  const lblEgg = kit.label(scene, 'LIKE AN EGGSHELL', [-10, 8, 9], 2.4);
+  const lblEgg = kit.label(scene, 'LIKE AN EGGSHELL', [2, 7.5, 11], 2.4);
   const lblWait = kit.bubble(scene, 'Wait!', [0, 0, 0], 0.8);
   const title = kit.label(scene, 'TESHIMA ART MUSEUM', [0, 0, 0], 6);
   const sub = kit.label(scene, 'Teshima island · Japan', [0, 0, 0], 3.6);
@@ -273,7 +274,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const ghostA = t >= T0(0) + 3.2 && t < T0(3), ghostB = inS(t, 6, 7), real = t >= T0(11);
     shell.visible = ghostA || ghostB || real;
     const ghost = ghostB;
-    shellMat.transparent = ghost; shellMat.opacity = ghost ? 0.62 : 1; shellMat.color.setHex(ghost ? 0xa9d8ff : 0xf3f1ec); shellMat.emissive.setHex(ghost ? 0x2a5a80 : 0x3a3936); shellMat.depthWrite = !ghost; shell.castShadow = !ghost;
+    shellMat.transparent = ghost; shellMat.opacity = ghost ? 0.62 - 0.4 * prog(t, T0(6) + 2.0, 1.0) : 1; shellMat.color.setHex(ghost ? 0xa9d8ff : 0xf3f1ec); shellMat.emissive.setHex(ghost ? 0x2a5a80 : 0x3a3936); shellMat.depthWrite = !ghost; shell.castShadow = !ghost;
     rims.forEach(r => (r.visible = shell.visible && (t >= T0(2) + 0.3)));
     rimMat.transparent = ghost; rimMat.opacity = ghost ? 0.5 : 1;
     let sy = 1;
@@ -325,9 +326,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(6)) { const k = 1 - prog(t, T0(6), 0.35); roof.scale.set(Math.max(0.01, k), 1, Math.max(0.01, k)); } else roof.scale.set(1, 1, 1);
 
     // ---- timber forest ----
-    const tOn = t >= T0(7) && t < T0(8) + 0.7;
+    const tOn = t >= T0(6) + 2.2 && t < T0(8) + 0.7;
     postI.visible = braceI.visible = tOn;
-    if (tOn) setTimber(t < T0(8) ? prog(t, T0(7) + 0.1, D(7) * 0.8, ease.linear) : 1 - prog(t, T0(8), 0.6, ease.in));
+    if (tOn) setTimber(t < T0(8) ? prog(t, T0(6) + 2.2, D(7) * 0.9, ease.linear) : 1 - prog(t, T0(8), 0.6, ease.in));
 
     // ---- excavator at the borrow heap (S8) and near the site ----
     exA.visible = t >= T0(8) && t < T0(11);
@@ -369,6 +370,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         w.visible = true; w.position.set(x, 0, z); w.rotation.y = 1 + n + Math.sin(t * 2 + n) * 0.5;
       }
     });
+    spoil.forEach(h => (h.visible = inS(t, 13, 15)));
+    if (inS(t, 14, 15)) crew.forEach((w, n) => { if (n < 6) { const x = [-16, -9, -3, 5, 11, 17][n], z = [-6, 3, -11, 2, -5, -1][n]; w.visible = true; w.position.set(x, 0.03, z); w.rotation.y = n * 1.3 + Math.sin(t + n) * 0.3; } });
     lookUp.visible = inS(t, 14, 15); lookUp.position.set(-1.5, 0.03, -2.5); lookUp.rotation.set(0, 0.6, 0);
     if (lookUp.visible) lookUp.children[1].position.set(0.08, 1.5, 0);
 
@@ -432,7 +435,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (t >= T0(1) && t < T0(3)) {           // walking the terrace path, for scale
         v.visible = true; const x = -6 + (n % 2) * 1.2, z = 44 - ((t * 1.3 + n * 3.1) % 22); v.position.set(x + Math.sin(n) * 3, 0, z);
       } else if (artOn && n < 5) {          // sitting quietly inside
-        v.visible = true; const [x, z] = [[7, 7], [9, -3], [-13, 4], [3, 10], [-2, -9]][n]; v.position.set(x, 0.03, z); v.scale.set(1, 0.62, 1);
+        v.visible = true; const [x, z] = [[7, 7], [12, 5], [-13, 4], [3, 10], [-2, -9]][n]; v.position.set(x, 0.03, z); v.scale.set(1, 0.62, 1);
       } else if (t >= T0(18) && n < 8) {    // queue at the entrance at sunset
         v.visible = true; v.position.set(36 + n * 1.6, 0, 1.2 + Math.sin(n * 2) * 0.8);
       }
@@ -468,9 +471,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.visible = true;
       const k = prog(t, T0(18) + 1.2, T0(19) - T0(18) - 1.3, ease.out);
       gus.position.set(PERCH.x + lerp(-40, 0, k), PERCH.y + lerp(26, 0, k), PERCH.z + lerp(-30, 0, k));
-      gus.rotation.y = k < 1 ? 0.7 : Math.PI / 2 - 0.75 + Math.sin(t * 2.2) * 0.12;
-      gus.userData.flap(t, k < 0.99);
+      if (k < 1) gus.rotation.y = 0.7; else { const c = finalCam(Math.max(t, T0(19))); gus.rotation.y = -Math.atan2(c.pos[2] - gus.position.z, c.pos[0] - gus.position.x) - 1.05 + Math.sin(t * 2.2) * 0.1; }
+      gus.userData.flap(t, k < 0.99 || (t > T0(19) + 0.3 && Math.sin((t - T0(19)) * 4.2) > 0.1));
       if (k >= 1) { gus.rotation.z = Math.max(0, Math.sin(t * 3.4)) * 0.12; }
+      if (k >= 1) gus.children.forEach(o => { if (o.userData.side) o.rotation.x *= 0.45; });
     }
 
     // ---- labels ----
@@ -483,7 +487,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     show(lblX, t, T0(4) + 0.3, T0(5));
     show(lblBang, t, T0(5) + 1.6, T0(6));
     show(lblQ, t, T0(6) + 1.6, T0(7));
-    show(lblDirt, t, T0(8) + 0.9, T0(9));
+    show(lblDirt, t, T0(8) + 0.6, T0(8) + 2.3);
     show(lblVol, t, T0(9) + 1.2, T0(10));
     show(lblMortar, t, T0(10) + 0.3, T0(10) + 1.5); show(lblSteel, t, T0(10) + 1.5, T0(11));
     show(lbl25, t, T0(12) + 1.0, T0(13)); pointer.visible = lbl25.visible;
@@ -491,7 +495,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     show(lblHold, t, T0(14) + 1.0, T0(15));
     show(lblEgg, t, T0(15) + 1.4, T0(16));
     show(lblWait, t, tl + 1.0, T0(18)); if (lblWait.visible) lblWait.position.copy(gusDrop.position).add(new THREE.Vector3(-0.6, 1.5, 0));
-    title.position.set(-6, 21, -12); sub.position.set(-6, 15.5, -12);
+    title.position.set(-6, 21, -12); sub.position.set(-6, 12.4, -12);
     show(title, t, T0(18) + 0.5, T0(19)); show(sub, t, T0(18) + 1.0, T0(19));
     show(next, t, T0(19) + 0.5, 1e9);
     if (next.visible) { const c = finalCam(t), hd = gus.localToWorld(new THREE.Vector3(0.68, 1.25, 0)); next.position.copy(hd).addScaledVector(c.right, 0.45).add(new THREE.Vector3(0, 0.05, 0)); }
@@ -500,8 +504,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // final shot geometry, shared by the camera and the "Next?" bubble
   function finalCam(t) {
     const u = clamp((t - T0(19)) / (END - T0(19))), p = gus.position.clone().add(new THREE.Vector3(0, 0.7, 0));
-    const d = lerp(9.2, 7.4, u), a = -0.15 + 0.75 * u;
-    const pos = new THREE.Vector3(p.x + Math.sin(a) * d, p.y + 0.17 * d, p.z - Math.cos(a) * d);
+    const d = lerp(11.6, 10.0, u), a = -0.55 + 1.35 * u;
+    const pos = new THREE.Vector3(p.x + Math.sin(a) * d, p.y + 0.3 * d, p.z - Math.cos(a) * d);
     const v = p.clone().sub(pos).normalize(), right = v.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
     const w = v.clone().applyAxisAngle(right, Math.atan(0.44 * Math.tan(THREE.MathUtils.degToRad(25))));
     return { pos: pos.toArray(), look: pos.clone().add(w.multiplyScalar(10)).toArray(), right };
@@ -517,7 +521,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 50, radius2: 40, height: 10, height2: 6.5, a0: 2.2, a1: 3.7, lookY: 1 }, push: 0 });
   dir.add({ t0: T0(2), from: { pos: [-34, 22, -34], look: [-2, 1, -2] }, to: { pos: [-6, 15, -27], look: [2, 1, 2] }, push: 0.05 });
   dir.add({ t0: T0(3), orbit: { center: [0, 2, 0], radius: 58, radius2: 44, height: 16, height2: 9, a0: -1.0, a1: 0.45, lookY: 1 }, push: 0 });
-  dir.add({ t0: T0(5), from: { pos: [-16, 2.8, 52], look: [0, 2.0, 0] }, to: { pos: [3, 1.6, 27], look: [1, 1.5, 0] }, push: 0.04, drift: 0.35 });
+  dir.add({ t0: T0(5), from: { pos: [-16, 2.8, 54], look: [0, 2.0, 0] }, to: { pos: [4, 1.8, 34], look: [1, 1.5, 0] }, push: 0.04, drift: 0.15 });
   dir.follow(T0(6), (t, u) => {
     const ta = T0(7) + 0.4;
     if (t < ta) { const k = ease.inOut(clamp((t - T0(6)) / (ta - T0(6)))); return { pos: [lerp(46, 23, k), lerp(16, 2.15, k), lerp(52, 0.9, k)], look: [lerp(0, -2, k), lerp(2, 2.1, k), lerp(0, 0.9, k)] }; }
@@ -530,12 +534,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(11), from: { pos: [56, 17, 44], look: [0, 2, 0] }, to: { pos: [38, 11, 38], look: [-4, 2, -1] }, push: 0 });
   dir.add({ t0: T0(12), from: { pos: [-11, 6.4, 12], look: [-2.5, 4.1, ZC] }, to: { pos: [-4.2, 4.9, 4.2], look: [-2.8, 4.25, ZC] }, push: 0, drift: 0.12 });
   dir.add({ t0: T0(13), from: { pos: [12, 17, 26], look: [2, 0, -6] }, to: { pos: [-4, 13, 21], look: [-3, 0, -6] }, push: 0 });
-  dir.add({ t0: T0(14), from: { pos: [16, 1.6, 13], look: [-2, 3.0, -4] }, to: { pos: [-10, 7, 33], look: [-4, 2.6, 0] }, ease: ease.inOut, push: 0, drift: 0.35 });
+  dir.add({ t0: T0(14), from: { pos: [-28, 4.2, 26], look: [-9, 3.0, -2] }, to: { pos: [22, 4.8, 28], look: [5, 3.0, -2] }, ease: ease.linear, push: 0.05, drift: 0.1 });
   // S16: down through the big opening, then glide across the floor
   const O = L.HOLES[0];
   dir.follow(T0(16), (t, u) => {
     const k = 0.35 * u + 0.65 * ease.inOut(u);
-    return { pos: [lerp(-7.5, 5.5, k), lerp(0.65, 0.5, k), lerp(5.5, -2.5, k)], look: [lerp(-1, 9, k), lerp(0.6, 0.3, k), lerp(-2, -1, k)] };
+    return { pos: [lerp(-11, 7, k), lerp(0.7, 0.55, k), lerp(6.5, 6, k)], look: [lerp(-2, 1, k), 0.1, lerp(0, 0.5, k)] };
   });
   // S17: inside, watch Gus come down through the opening
   dir.follow(T0(17), (t, u) => {
@@ -545,7 +549,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const look = [lerp(-9, gp.x, k), lerp(4.6, gp.y + 0.4, k), lerp(-6, gp.z, k)];
     return { pos, look };
   });
-  dir.add({ t0: T0(18), from: { pos: [-44, 19, -112], look: [0, 3, 0] }, to: { pos: [-20, 7.5, -44], look: [-2, 2.5, 2] }, ease: ease.inOut, push: 0, drift: 0.12 });
+  dir.add({ t0: T0(18), from: { pos: [-44, 19, -112], look: [0, 3, 0] }, to: { pos: [-26, 8.5, -58], look: [-2, 4, 2] }, ease: ease.inOut, push: 0, drift: 0.12 });
   // S19: push toward Gus perched on the shell; keep him in the lower third, out of the caption band
   dir.follow(T0(19), (t, u) => { const c = finalCam(t); return { pos: c.pos, look: c.look }; });
 

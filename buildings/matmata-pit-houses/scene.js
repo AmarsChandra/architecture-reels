@@ -80,7 +80,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const nVox = vox.front.flat().length + vox.back.flat().length;
   // speckles on the section face (z = 0)
   const spA = [], spB = [];
-  for (let n = 0; n < 1300; n++) {
+  for (let n = 0; n < 2400; n++) {
     const x = -BX + 0.5 + R0() * (2 * BX - 1), y = -0.5 - R0() * (-YB - 0.8), s = 0.08 + R0() * 0.3;
     if (voidsAt(x, -0.1).some(([a, b]) => y > a - s && y < b + s)) continue;
     (R0() < 0.5 ? spA : spB).push({ p: [x, y, 0.015], s: [s * (1 + R0() * 1.6), s * 0.45, 0.03] });
@@ -639,10 +639,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (nextB.s.visible) { const [x, y] = toNDC(cam, gus.localToWorld(new THREE.Vector3(0.68, 1.2, 0))); hudPlace(nextB.s, cam, x + 0.13, Math.min(y, -0.37)); }
     if (seeB.s.visible) { const [x, y] = toNDC(cam, passer.position.clone().add(new THREE.Vector3(0, 2.0, 0))); hudPlace(seeB.s, cam, clamp(x - 0.05, -0.75, 0.45), band(y, 0.25)); }
     if (filmL.s.visible) { const [x, y] = toNDC(cam, new THREE.Vector3(filmPit.x, 2, filmPit.z)); hudPlace(filmL.s, cam, clamp(x, -0.6, 0.6), Math.max(0.3, Math.min(0.78, y + 0.18))); }
-    if (gus.visible && t >= T0(19)) { const b = new THREE.Box3().setFromObject(gus); let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (let i = 0; i < 8; i++) { const v = new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(cam); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); } console.error(`gusbox t=${t.toFixed(2)} w=${((x1 - x0) / 2 * 100).toFixed(1)}% y=${((1 - y1) / 2 * 100).toFixed(1)}-${((1 - y0) / 2 * 100).toFixed(1)}%`); }
     cam.getWorldDirection(_f);
     _c.copy(cam.position).addScaledVector(_f, 6);
-    dust.visible = !cutaway; dust.userData.update(t, _c, 12, t < T0(1) ? 0.5 : t >= T0(18) ? 0.18 : 0.32);
+    dust.visible = true; dust.userData.update(t, _c, 12, t < T0(1) ? 0.5 : t >= T0(18) ? 0.18 : 0.32);
     const f = cam.position.clone().addScaledVector(_f, 30);
     sun.target.position.set(f.x, 0, f.z); sun.target.updateMatrixWorld();
     sun.position.set(f.x + 120 + 120 * goldK, 200 - 140 * goldK, f.z + 140);
@@ -653,27 +652,27 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1-S2 bricks drop in; day bakes, night freezes
   dir.add({ t0: T0(1), orbit: { center: [HX, 1.1, HZ], radius: 11, radius2: 7.5, height: 4.5, height2: 1.8, a0: 0.9, a1: -0.6, lookY: 0.4 }, ease: ease.linear, push: 0, drift: 0 })
   // S3 roofless walls, someone with a twig
-    .add({ t0: T0(3), from: { pos: [HX + 9, 7.5, HZ + 10], look: [HX + 1, 0.8, HZ] }, to: { pos: [HX + 6, 5.2, HZ + 7], look: [HX + 1.5, 0.9, HZ + 0.8] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(3), from: { pos: [HX + 12, 8.5, HZ + 11], look: [HX + 1, 0.8, HZ] }, to: { pos: [HX + 4.5, 4.2, HZ + 6], look: [HX + 1.5, 0.9, HZ + 0.8] }, push: 0, drift: 0.55 })
   // S4 dig the pit
     .add({ t0: T0(4), orbit: { center: [0, -2, 0], radius: 15, radius2: 9, height: 11, height2: 8, a0: 2.2, a1: 0.9, lookY: -1.5 }, push: 0, drift: 0 })
   // S5 cutaway: the whole pit
-    .add({ t0: T0(5), from: { pos: [12, 10, 20], look: [0, -4.4, -1.5] }, to: { pos: [5, 6, 15], look: [0, -4.6, -1.5] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(5), from: { pos: [15, 10, 21], look: [0, -4.4, -1.5] }, to: { pos: [2.5, 4, 13], look: [0, -4.6, -1.5] }, push: 0, drift: 0.35 })
   // S6 rooms carve into the east wall
-    .add({ t0: T0(6), from: { pos: [2, -4.6, 15], look: [7, -5, -1] }, to: { pos: [9.5, -5.2, 9.5], look: [8, -5.2, -1] }, push: 0, drift: 0.15 })
+    .add({ t0: T0(6), from: { pos: [-1.5, -4.2, 11.5], look: [5, -5, -1] }, to: { pos: [11.5, -5.4, 7], look: [9, -5.3, -1] }, push: 0, drift: 0.2 })
   // S7 sloping tunnel
-    .add({ t0: T0(7), from: { pos: [-4, -3.5, 15.5], look: [-11, -5.2, -1] }, to: { pos: [-11, -3.8, 10.5], look: [-9, -5.8, -1] }, push: 0, drift: 0.15 });
+    .add({ t0: T0(7), from: { pos: [-1, -3.0, 12.5], look: [-8, -5.0, -1] }, to: { pos: [-14.5, -4.4, 7.5], look: [-11, -5.6, -1] }, push: 0, drift: 0.2 });
   // S8 from above: the tunnel bends, the passer-by can't see in
   dir.follow(T0(8), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-27, -23, k), lerp(9, 6.5, k), lerp(-21, -17, k)], look: [lerp(-11, -12, k), -1, lerp(-3, -4, k)] }; });
   // S9 thermal battery (section, heat soaks down)
-  dir.add({ t0: T0(9), from: { pos: [-6, 1.5, 24], look: [1, -3, -1] }, to: { pos: [4, -1.0, 17], look: [3, -3.4, -1] }, push: 0, drift: 0.2 })
+  dir.add({ t0: T0(9), from: { pos: [-11, 2, 19], look: [-1, -3, -1] }, to: { pos: [8, -2, 12.5], look: [4, -3.5, -1] }, push: 0, drift: 0.25 })
   // S10 thermometers
-    .add({ t0: T0(10), from: { pos: [1.5, -5.0, 11.5], look: [3.6, -6.4, -1] }, to: { pos: [4.6, -5.6, 9.0], look: [3.6, -6.6, -1] }, push: 0, drift: 0.25 })
+    .add({ t0: T0(10), from: { pos: [-2.5, -4.5, 10], look: [1.5, -6.4, -1] }, to: { pos: [7, -6.0, 6.8], look: [5, -6.6, -1] }, push: 0, drift: 0.25 })
   // S11 night: heat flows back into the rooms
-    .add({ t0: T0(11), from: { pos: [10, -1.0, 17], look: [6, -5.0, -1] }, to: { pos: [5, -3.6, 11], look: [7, -5.4, -1] }, push: 0, drift: 0.2 });
+    .add({ t0: T0(11), from: { pos: [14, -0.5, 15], look: [8, -5.0, -1] }, to: { pos: [2, -4.5, 8.5], look: [5, -5.5, -1] }, push: 0, drift: 0.25 });
   // S12-S13 in the courtyard: walls turn white, light bounces in
   dir.add({ t0: T0(12), orbit: { center: [0, -6.4, 0], radius: 2.8, radius2: 2.4, height: 0, height2: 0.4, a0: -0.4, a1: -2.0, lookY: 0.15 }, ease: ease.linear, push: 0, drift: 0 });
   // S14 section: two levels
-  dir.add({ t0: T0(14), from: { pos: [11, -3.0, 14], look: [7, -4.8, -1] }, to: { pos: [1.5, -3.4, 12.5], look: [1.5, -5.5, -3] }, push: 0, drift: 0.15 });
+  dir.add({ t0: T0(14), from: { pos: [13, -2.5, 12], look: [8, -5, -1] }, to: { pos: [-1, -4, 9], look: [0, -5.5, -3] }, push: 0, drift: 0.2 });
   // S15-S16 footholds up to the north store, then Gus raids the dates
   dir.follow(T0(15), t => {
     const a = prog(t, T0(15), D(15), ease.linear), b = prog(t, T0(16) - 0.2, 1.2, ease.inOut);

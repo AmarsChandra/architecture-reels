@@ -1,0 +1,88 @@
+{
+ "slug": "price-tower",
+ "title": "How Price Tower was designed",
+ "sentences": [
+  {
+   "text": "You need a skyscraper for a tiny prairie town, with offices and homes in one tower.",
+   "visual": "fast low run down a small-town main street on the prairie: cars, people, grain silos, an empty lot at the end"
+  },
+  {
+   "text": "So you start simple: a plain glass box ringed with columns.",
+   "visual": "box tower rises floor by floor, edge columns highlighted"
+  },
+  {
+   "text": "Small problem: those chunky edge columns chop up every view.",
+   "visual": "close along the facade, red columns pulse, people inside peer between them"
+  },
+  {
+   "text": "Here's the twist: instead of a box, you build your tower like a tree.",
+   "visual": "box shrinks away, a big low-poly tree grows on the lot"
+  },
+  {
+   "text": "In the middle, you pour four concrete shafts that form one trunk.",
+   "visual": "four shafts rise out of the ground in a pinwheel, label 4 SHAFTS"
+  },
+  {
+   "text": "Each shaft doubles as an elevator, so the trunk carries people too.",
+   "visual": "x-ray: glowing elevator cars ride up and down the shafts"
+  },
+  {
+   "text": "Then every floor reaches out from the trunk like a branch, with no edge columns.",
+   "visual": "floor slabs slide out from the core one by one, NO EDGE COLUMNS label"
+  },
+  {
+   "text": "The slabs even taper thinner toward the tips, like real branches.",
+   "visual": "close side view of a slab edge, tapering wedge highlighted"
+  },
+  {
+   "text": "Trouble is, a lone tree on the open prairie needs something to stop it tipping.",
+   "visual": "wind streaks across the prairie, tower wobbles, warning sign"
+  },
+  {
+   "text": "Easy fix: the trunk plunges deep into the ground, like a taproot.",
+   "visual": "ground goes x-ray, the core grows a deep root downward, TAPROOT label"
+  },
+  {
+   "text": "Now the fun part: the outer walls carry no load, so they can be light screens.",
+   "visual": "walls drop away showing empty edges, then thin screens slot in"
+  },
+  {
+   "text": "You hang glass and copper louvers twenty inches wide to shade the windows.",
+   "visual": "louvers pop on row by row, 20 IN label"
+  },
+  {
+   "text": "The copper is turned blue green before it goes up, so your tree arrives with leaves.",
+   "visual": "copper fins shift from orange to green as they fly up into place"
+  },
+  {
+   "text": "But the offices and the homes need to stay out of each other's way.",
+   "visual": "office workers and residents bump into each other, bubbles"
+  },
+  {
+   "text": "So you split every floor into four wedges: three for offices, and one for apartments.",
+   "visual": "top-down floor plan, pinwheel wedges light up in two colours"
+  },
+  {
+   "text": "Apartments rise two storeys each with upright louvers, while offices get flat ones.",
+   "visual": "vertical fins on the apartment side, horizontal fins on the office sides, labels"
+  },
+  {
+   "text": "Gus the pigeon hears tree, flies in with a twig, and pecks a leaf made of copper.",
+   "visual": "Gus flies to a louver with a twig, pecks, CLANG bubble, twig drops"
+  },
+  {
+   "text": "For the grand finale, you stack nineteen floors of branches, and your tree rises over the prairie.",
+   "visual": "floors stack with counter to 19, camera rises past the top over the town"
+  },
+  {
+   "text": "And that, my friend, is how you design Price Tower in Bartlesville.",
+   "say": "And that, my friend, is how you design Price Tower in Bartulls-vill.",
+   "visual": "golden hour hero shot, PRICE TOWER title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "camera pushes toward Gus perched on a copper louver, Next? bubble"
+  }
+ ]
+}
