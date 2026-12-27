@@ -1,5 +1,5 @@
 // Hanging Houses of Cuenca: scene + shot list. One block per script sentence (T0(i) = start of sentence i).
-import { FLOOR, BZ, WEST, terrain, houses, trees, mountains, hangingHouse, swallow, arrow, withFollow, hud, faceX } from './lib.js';
+import { FLOOR, BZ, WEST, terrain, houses, trees, mountains, hangingHouse, swallow, arrow, withFollow, hud, faceX, shrubs, height } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, setGolden } = stage;
@@ -27,6 +27,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   for (let n = 0; n < 200; n++) { const z = -400 + rT() * 800, x = 115 + rT() * 200; tl.push([x, 8 + 0.02 * (x - 106), z, 1.2 + rT(), 0]); }
   trees(scene, tl);
+  // shrubs on the cliff faces and talus (texture for the close shots)
+  const rSh = rng(31), sl = [];
+  for (let n = 0; n < 2600; n++) {
+    const z = -260 + rSh() * 520, side = rSh();
+    let x;
+    if (side < 0.55) x = 0.6 + rSh() * 21; else if (side < 0.8) x = 86 + rSh() * 19; else x = WEST - 1 - rSh() * 17;
+    if (side < 0.55 && Math.abs(z) < 62 && x < 3.5 && rSh() < 0.7) continue;
+    if (Math.abs(z - BZ) < 4 && x > 40 && x < 64) continue;
+    sl.push([x, height(x, z) - 0.2, z, 0.5 + rSh() * 0.9]);
+  }
+  shrubs(scene, sl);
 
   // ---------------- town ----------------
   const lanesX = [-45, -95, -150], lanesZ = [-150, BZ, 80, 150];
@@ -68,7 +79,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // swallows circling in the gorge
   const birds = [], rB = rng(44);
-  for (let n = 0; n < 44; n++) birds.push({ g: swallow(scene), cx: 14 + rB() * 30, cz: -60 + rB() * 120, cy: -40 + rB() * 52, r: 6 + rB() * 22, w: (rB() < 0.5 ? -1 : 1) * (0.5 + rB() * 0.6), a0: rB() * 6.3 });
+  for (let n = 0; n < 130; n++) birds.push({ g: swallow(scene), cx: 8 + rB() * 34, cz: -70 + rB() * 140, cy: -38 + rB() * 56, r: 4 + rB() * 20, w: (rB() < 0.5 ? -1 : 1) * (0.5 + rB() * 0.6), a0: rB() * 6.3 });
   on(t => birds.forEach(b => {
     const a = b.a0 + b.w * t; b.g.position.set(b.cx + Math.cos(a) * b.r, b.cy + Math.sin(t * 1.3 + b.a0) * 2, b.cz + Math.sin(a) * b.r);
     b.g.rotation.y = -a - (b.w > 0 ? Math.PI / 2 : -Math.PI / 2) + Math.PI; b.g.userData.flap(t + b.a0);
@@ -149,6 +160,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   bridge.visible = false;
   const bwalk = [];
   for (let n = 0; n < 12; n++) bwalk.push({ p: kit.person(scene, [0, 0, 0]), x0: n * 9, v: (n % 2 ? 1 : -1) * (1.1 + (n % 3) * 0.2), dz: n % 2 ? 0.7 : -0.7 });
+
+  // swallows darting past the camera during the hook
+  const flock = [], rF = rng(77);
+  for (let n = 0; n < 10; n++) { const g = swallow(scene); g.scale.setScalar(1.3); flock.push({ g, d: 6 + rF() * 8, v: 0.8 + rF() * 0.8, ph: n / 10, dir: n % 2 ? -1 : 1, h: -1.3 + (n / 9) * 1.8 }); }
 
   // Gus
   const gus = kit.pigeon(scene, 1.0); gus.visible = false;
@@ -297,6 +312,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // camera now, so HUD labels can be placed in screen space
     dir.apply(t);
+    flock.forEach(f => {
+      f.g.visible = t < 3.3; if (!f.g.visible) return;
+      camera.updateMatrixWorld(); const fw = new THREE.Vector3(); camera.getWorldDirection(fw);
+      const r = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+      const u = ((t * f.v + f.ph) % 1);
+      f.g.position.copy(camera.position).addScaledVector(fw, f.d).addScaledVector(r, lerp(-1, 1, u) * f.d * 0.75 * f.dir).addScaledVector(up, f.h * f.d + Math.sin(t * 7 + f.ph * 9) * 0.3);
+      f.g.lookAt(camera.position.clone().addScaledVector(r, f.dir * 100)); f.g.rotateY(-Math.PI / 2); f.g.userData.flap(t * 1.3 + f.ph * 5);
+    });
     huds.forEach(l => {
       l.s.visible = t >= l.a && t < l.b; if (!l.s.visible) return;
       const k = hud(camera, l.s, l.y, l.h), p = prog(t, l.a, 0.4, ease.back);
@@ -305,30 +328,34 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const dir = withFollow(new Director(camera));
+  const dir = withFollow(new Director(camera, { drift: 0.4 }));
   const nzc = NH.g.position.z;
-  dir.follow(0, (t, u) => {
-      const x = lerp(-70, 28, u), z = lerp(118, 36, u), y = u < 0.7 ? 36 - 14 * u : 26.2 - 26 * ease.inOut((u - 0.7) / 0.3);
-      return { pos: [x, y, z], look: [x + 30 - 8 * u, y - 10 - 22 * u, z - 45] };
+  dir.follow(0, t => {
+      if (t < 3.0) {                       // fast low skim over the packed roofs, looking down
+        const k = t / 3.0, x = lerp(-165, -18, k), z = lerp(112, 58, k), y = 25.5 + Math.sin(t * 3.1) * 0.8;
+        return { pos: [x, y, z], look: [x + 15, y - 17, z - 8 + Math.sin(t * 2.2) * 4] };
+      }
+      const k = clamp((t - 3.0) / (T0(1) - 3.0)), x = lerp(-18, 26, k), z = lerp(58, 34, k), y = lerp(25.5, -6, ease.in(k));
+      return { pos: [x, y, z], look: [x + lerp(15, 22, k), y - lerp(17, 32, k), z - lerp(8, 45, k)] };
     })
     .add({ t0: T0(1), from: { pos: [-86, 2.0, 80.5], look: [-50, 2.6, 80] }, to: { pos: [-30, 2.2, 80.5], look: [8, 0, 80] }, push: 0, drift: 0.05 })
     .add({ t0: T0(2), from: { pos: [-128, 58, 128], look: [-48, 14, 50] }, to: { pos: [-84, 42, 98], look: [-30, 12, 46] } })
-    .add({ t0: T0(3), from: { pos: [27, -15, 68], look: [0, 1, 42] }, to: { pos: [16, -7, 57], look: [0, 3, 42] }, push: 0.05 })
-    .add({ t0: T0(4), from: { pos: [38, 3, 32], look: [-1, 3, 0] }, to: { pos: [25, 7, 15], look: [-1, 4, 0] } })
-    .add({ t0: T0(5), from: { pos: [11, -27, 17], look: [0.5, -16, 0] }, to: { pos: [6, -11, 9], look: [0.5, -13, 0] }, push: 0.05 })
-    .add({ t0: T0(6), from: { pos: [19, -20, 25], look: [0, -12, 0] }, to: { pos: [15, 3, 19], look: [0, -3, 0] }, push: 0.05 })
-    .add({ t0: T0(7), from: { pos: [31, 4, 35], look: [1, 4, 0] }, to: { pos: [15, 9, 15], look: [1, 6, 0] }, drift: 0.3 })
-    .add({ t0: T0(9), from: { pos: [17, 9, nzc + 24], look: [-1.5, 4.5, nzc - 1] }, to: { pos: [10, 7, nzc + 16], look: [-1.5, 4.5, nzc - 1] }, push: 0, drift: 0.2 })
-    .add({ t0: T0(10), from: { pos: [17, -12, nzc + 17], look: [3, 4, nzc - 4] }, to: { pos: [11, -6, nzc + 9], look: [3, 4.5, nzc - 4] }, push: 0.04 })
-    .add({ t0: T0(11), from: { pos: [11, 9.6, gRail.z + 7.5], look: [3.8, 9.0, gRail.z] }, to: { pos: [8.6, 9.8, gRail.z + 6], look: [3.6, 9.0, gRail.z] }, push: 0, drift: 0.15 })
+    .add({ t0: T0(3), orbit: { center: [0, 0, 42], radius: 28, radius2: 15, height: -12, height2: -2, a0: 1.25, a1: 0.35, lookY: 3 }, push: 0, drift: 0 })
+    .add({ t0: T0(4), orbit: { center: [-1, 0, 0], radius: 36, radius2: 21, height: 3, height2: 8, a0: 0.55, a1: 1.35, lookY: 3 }, push: 0, drift: 0 })
+    .add({ t0: T0(5), from: { pos: [13, -36, 19], look: [0.5, -22, 0] }, to: { pos: [5, -7, 8], look: [0.5, -8, 0] }, push: 0.05, drift: 0.5 })
+    .add({ t0: T0(6), from: { pos: [21, -28, 27], look: [0, -16, 0] }, to: { pos: [12, 6, 14], look: [0, -1, 0] }, push: 0.05, drift: 0.5 })
+    .add({ t0: T0(7), orbit: { center: [0, 0, 0], radius: 32, radius2: 17, height: 5, height2: 10, a0: 0.75, a1: 1.95, lookY: 5 }, push: 0, drift: 0 })
+    .add({ t0: T0(9), orbit: { center: [-1.5, 0, nzc - 1], radius: 25, radius2: 15, height: 10, height2: 6, a0: 0.95, a1: 0.3, lookY: 4.5 }, push: 0, drift: 0 })
+    .add({ t0: T0(10), from: { pos: [19, -15, nzc + 19], look: [3, 3, nzc - 4] }, to: { pos: [10, -5, nzc + 8], look: [3, 4.5, nzc - 4] }, push: 0.04, drift: 0.55 })
+    .add({ t0: T0(11), orbit: { center: [gRail.x - 0.5, gRail.y, gRail.z], radius: 9, radius2: 6.5, height: 1.9, height2: 2.4, a0: 1.3, a1: 0.45, lookY: 1.4 }, push: 0, drift: 0 })
     .add({ t0: T0(12), from: { pos: [72, 4, 92], look: [0, 3, 40] }, to: { pos: [62, 10, -8], look: [0, 4, 8] }, push: 0, drift: 0.1 })
-    .add({ t0: T0(13), from: { pos: [56, 6, 52], look: [0, 3, 0] }, to: { pos: [28, 5, 17], look: [0, 3, 0] } })
-    .add({ t0: T0(14), from: { pos: [92, -52, -6], look: [48, -22, -70] }, to: { pos: [76, -16, -32], look: [45, -10, -70] } })
+    .add({ t0: T0(13), from: { pos: [56, 6, 52], look: [0, 3, 0] }, to: { pos: [24, 5, 13], look: [0, 3, 0] }, drift: 0.6 })
+    .add({ t0: T0(14), from: { pos: [96, -60, 0], look: [48, -24, -70] }, to: { pos: [70, -12, -40], look: [45, -8, -70] }, drift: 0.5 })
     .add({ t0: T0(15), from: { pos: [70, 12, 54], look: [-40, -10, -10] }, to: { pos: [130, 95, 120], look: [-60, -10, -20] }, push: 0, drift: 0.15 })
-    .add({ t0: T0(16), from: { pos: [60, 4, -64], look: [0, 4, 0] }, to: { pos: [33, 5, -44], look: [0, 4, 2] }, push: 0, drift: 0.12 })
+    .add({ t0: T0(16), from: { pos: [50, 2, -54], look: [0, 4, 0] }, to: { pos: [22, 7, -24], look: [0, 4, 2] }, push: 0, drift: 0.35 })
     .follow(T0(17), (t, u) => {
-      const k = ease.smooth(u);
-      return { pos: [lerp(gRail.x + 2.2, gRail.x + 1.2, k), lerp(gRail.y + 3.6, gRail.y + 3.2, k), gRail.z + lerp(10.5, 8.2, k)], look: [gRail.x + lerp(0.7, 0.5, k), gRail.y + 0.6 + 2.8, gRail.z] };
+      const k = ease.cruise(u), a = lerp(-0.2, 0.65, k), d = lerp(10.2, 8.6, k);
+      return { pos: [gRail.x + Math.sin(a) * d, gRail.y + lerp(3.7, 3.3, k), gRail.z + Math.cos(a) * d], look: [gRail.x + 0.3, gRail.y + 0.6 + 2.8, gRail.z] };
     });
   dir.punch([T0(3) + 1.0, T0(4), T0(9) + 2.6, t14, t7, t3, t1902, t1996, T0(16) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

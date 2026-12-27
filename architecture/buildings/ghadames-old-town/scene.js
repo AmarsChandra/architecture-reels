@@ -131,7 +131,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     heroes.push(rec);
   }));
-  const CH = heroes.find(h => h.cut).g;     // the cutaway house group (row +z, x = 0); its front faces +z
+  const CH = heroes.find(h => h.cut).g;
+  // desert scrub between the spread-out houses (only before the town is packed)
+  const scrub = (() => { const rr = rng(54), L = [], rock = new THREE.IcosahedronGeometry(0.6, 0), bush = new THREE.IcosahedronGeometry(0.8, 0);
+    for (let k = 0; k < 700; k++) { const x = (rr() - 0.5) * 130, z = (rr() - 0.5) * 70 + 4; if (heroes.some(h => Math.abs(h.spread.x - x) < 5 && Math.abs(h.spread.z - z) < 5)) continue; if (Math.hypot(x - SPR[0], z - SPR[1]) < 8) continue; const b = rr() < 0.6;
+      L.push({ g: b ? bush : rock, m: Mx(x, 0.2, z, 0.5 + rr() * 1.1, 0.4 + rr() * 0.7, 0.5 + rr() * 1.1, rr() * 6), c: b ? [0x6f9a45, 0x88ad55, 0x5d8a3a][k % 3] : [0xc9a87e, 0xb8956a][k % 2] }); }
+    return mergeParts(scene, L); })();     // the cutaway house group (row +z, x = 0); its front faces +z
 
   // ---------------- the cutaway house ----------------
   const mudM = fm(kit, 0xd0ab80), whiteM = fm(kit, WHITE), woodM = fm(kit, WOOD), darkM = fm(kit, DARK);
@@ -411,7 +416,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     });
     ringMeshes.forEach((m, k) => { const r = t < T0(3) ? 0 : prog(t, T0(3) + 0.9 + k * 0.45, 1.1, ease.out); m.scale.y = Math.max(0.001, r); m.visible = r > 0.001; });
     const packed = t >= T0(3) + 0.2 + Math.min(2.6, D(3) - 0.6);
-    alleyFloor.visible = packed; alleyBits.visible = packed;
+    alleyFloor.visible = packed; alleyBits.visible = packed; scrub.visible = t < T0(3) + 1.0;
 
     // S5 rooms drop over the alley, floor cools; S6 shafts
     bridges.forEach((b, k) => {
@@ -539,7 +544,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // B · S1 houses pop up spread across the sand (high, swinging)
   dir.add({ t0: T0(1), orbit: { center: [4, 0, 4], radius: 44, radius2: 30, height: 22, height2: 13, a0: 0.95, a1: -0.15, lookY: 2 }, push: 0, drift: 0 });
   // C · S2 sun beats down on a lone wall
-  dir.add({ t0: T0(2), orbit: { center: [heroes[9].spread.x - 2, 0, heroes[9].spread.z - 1], radius: 22, radius2: 14, height: 9, height2: 5, a0: 1.1, a1: -0.35, lookY: 3.8 }, push: 0, drift: 0 });
+  { const c = heroes[9].spread; fol(T0(2), { pos: [c.x + 38, 1.5, c.z + 26], look: [c.x + 6, 3.2, c.z + 3] }, { pos: [c.x + 6, 2.4, c.z + 9.5], look: [c.x - 4, 4.4, c.z - 1] }, ease.linear); }
   // D · S3 packing wall to wall, town rises
   dir.add({ t0: T0(3), orbit: { center: [0, 0, -6], radius: 58, radius2: 44, height: 46, height2: 34, a0: -0.25, a1: 0.45, lookY: 2 }, push: 0, drift: 0 });
   // E · S4 drop into the blazing alley

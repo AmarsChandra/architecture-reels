@@ -45,7 +45,7 @@ export function height(x, z) {
 }
 
 const hash = (a, b) => { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-const ROCK = [0xcdb79a, 0xbfa98a, 0xd8c6a8, 0xb39c7e, 0xc7b090].map(h => new THREE.Color(h));
+const ROCK = [0xd6c2a2, 0xb09878, 0xe2d2b4, 0x9e8668, 0xc9b190].map(h => new THREE.Color(h));
 const SCRUB = [0x7f9150, 0x6f8446, 0x8c9c5a].map(h => new THREE.Color(h));
 const PAVE = [0xd8ccb4, 0xcfc2a8, 0xddd2bc].map(h => new THREE.Color(h));
 const FIELD = [0xb9b070, 0xa3ad66, 0xc8b980, 0x93a35e].map(h => new THREE.Color(h));
@@ -69,7 +69,7 @@ export function terrain(parent) {
   for (let f = 0; f < p.count; f += 3) {
     const ny = n.getY(f), y = (p.getY(f) + p.getY(f + 1) + p.getY(f + 2)) / 3;
     const x = p.getX(f), z = p.getZ(f), hh = hash(Math.floor((x + 3000) / 5), Math.floor((z + 3000) / 5));
-    if (ny < 0.62) c.copy(ROCK[(Math.floor((y + 400) / 3.5) + (hh > 0.75 ? 1 : 0)) % 5]);
+    if (ny < 0.62) { c.copy(ROCK[(Math.floor((y + 400) / 3.5) + (hh > 0.7 ? 1 : 0)) % 5]); c.multiplyScalar(0.84 + 0.3 * hash(f, 7)); }
     else if (y < -30) c.copy(SCRUB[Math.floor(hh * 3)]);
     else if (x < 0 && x > WEST) c.copy(PAVE[Math.floor(hh * 3)]);
     else c.copy(FIELD[Math.floor(hash(Math.floor((x + 3000) / 60), Math.floor((z + 3000) / 45)) * 4)]);
@@ -238,4 +238,13 @@ export function hud(cam, sprite, yFrac, hFrac, xFrac = 0.5, d = 12) {
   const b = sprite.userData.baseScale, k = (hFrac * 2 * halfV) / b.y;
   sprite.userData.hudK = k;
   return k;
+}
+
+// Shrubs clinging to the cliff faces (instanced dark-green blobs): list of [x, y, z, s]
+export function shrubs(parent, list) {
+  const m = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, flatShading: true, roughness: 0.95 }), list.length);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3(), c = new THREE.Color();
+  const T = [0x4f6a35, 0x5d7a3c, 0x44602f, 0x6b7f45];
+  list.forEach(([x, y, z, s], i) => { S.set(s, s * 0.7, s); P.set(x, y, z); M.compose(P, Q, S); m.setMatrixAt(i, M); m.setColorAt(i, c.setHex(T[i % 4])); });
+  m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
 }

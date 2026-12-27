@@ -1,0 +1,68 @@
+{
+ "building": "Hallstatt",
+ "city": "Hallstatt, Upper Austria",
+ "architect": "vernacular (salt-mining village)",
+ "year": 1997,
+ "facts": [
+  {
+   "claim": "The village occupies the narrow strip between the steep hillsides and the lake (Hallstaetter See); there is very little free land",
+   "source": "https://www.worldheritagesite.org/list/Hallstatt-Dachstein"
+  },
+  {
+   "claim": "Traditional houses stretch up the slope, many built directly on the water",
+   "source": "https://www.salzkammergut.at/en/oesterreich-stadt-ort/detail/430000973/hallstatt.html?type=2026"
+  },
+  {
+   "claim": "Building the 1890 lake road (Seestrasse) meant removing seven houses that stood partly on piles in the water, plus a wooden bridge",
+   "source": "https://hallstatt.net/about-hallstatt/weltkulturerbe-en-US/themed-trails-and-audio-guide-tour/theme-trail-hallstatt/theme-trail-hallstatt-the-lake-and-other-thoroughfares/"
+  },
+  {
+   "claim": "Hallstaetter See has a maximum depth of 125 metres",
+   "value": 125,
+   "source": "https://en.wikipedia.org/wiki/Hallst%C3%A4tter_See"
+  },
+  {
+   "claim": "Before the 19th-century roads, Hallstatt could only be reached on bridle paths or by boat across the lake",
+   "source": "https://hallstatt.net/about-hallstatt/weltkulturerbe-en-US/themed-trails-and-audio-guide-tour/theme-trail-hallstatt/theme-trail-hallstatt-the-lake-and-other-thoroughfares/"
+  },
+  {
+   "claim": "The road along the west shore into Hallstatt was built in 1890, partly by blasting rock",
+   "value": 1890,
+   "source": "https://en.wikipedia.org/wiki/Hallstatt"
+  },
+  {
+   "claim": "The road tunnel through the Hallberg opened in June 1966, taking through traffic around the village",
+   "value": 1966,
+   "source": "https://hallstatt.net/ueber-hallstatt/weltkulturerbe/themenwege-durch-das-welterbe/themenweg-hallstatt/die-seestrasse-und-andere-verkehrswege/"
+  },
+  {
+   "claim": "Salt has been mined in the mountain above Hallstatt for about 7,000 years; described as the world's oldest salt mine",
+   "value": 7000,
+   "source": "https://www.salzwelten.at/en/hallstatt/mine/history/"
+  },
+  {
+   "claim": "Wet mining: chambers in the mountain are flooded with fresh water, the salt dissolves, and the brine is drained off and later heated until the water evaporates and salt remains",
+   "source": "https://hallstatt.net/about-hallstatt/history/detailed-history-of-hallstatt/how-salt-was-mined/"
+  },
+  {
+   "claim": "By the end of the 16th century wood was scarce in the Hallstatt forests, so a salt works was planned in well-wooded Ebensee, requiring a 40 km brine pipeline",
+   "value": 40,
+   "source": "https://www.nhm-wien.ac.at/hallstatt/en/site/1311_until_today"
+  },
+  {
+   "claim": "Construction of the brine pipeline began in 1595 under Emperor Rudolf II; described as the oldest pipeline in the world still in operation",
+   "value": 1595,
+   "source": "https://dachstein.salzkammergut.at/en/world-heritage-region/our-world-heritage/artikel/detail/3423/brine-pipeline-trail.html"
+  },
+  {
+   "claim": "The pipeline was made from about 13,000 bored tree trunks (spruce and fir) fitted into each other; it runs on a steady downhill gradient so gravity moves the brine without pumps",
+   "value": 13000,
+   "source": "https://www.salzkammergut.at/en/things-to-do/summer/hiking/artikel/detail/9566/the-brine-path.html"
+  },
+  {
+   "claim": "Hallstatt-Dachstein/Salzkammergut Cultural Landscape inscribed as UNESCO World Heritage in 1997",
+   "value": 1997,
+   "source": "https://whc.unesco.org/en/list/806"
+  }
+ ]
+}

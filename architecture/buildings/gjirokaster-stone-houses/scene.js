@@ -277,7 +277,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     timbers.forEach((b, i) => { const k = prog(t, T0(14) + 0.2 + i * 0.03, 0.35, ease.back); b.visible = k > 0.01; b.scale.set(1, Math.max(0.01, k), 1); });
     tWins.forEach(w => { if (t >= T0(14)) { const k = 1 + 0.25 * prog(t, T0(14) + 0.5, 0.5, ease.back); w.scale.set(k, k, 1); } });
     { const k = prog(t, T0(14) + 0.8, 0.8, ease.out); balc.visible = k > 0.01; balc.position.z = -2.4 * (1 - k); balc.scale.set(1, 1, Math.max(0.01, k)); }
-    curtains.forEach((c, i) => { c.visible = t >= T0(14) + 1.2 && t < T0(15); c.rotation.x = -0.35 - 0.3 * Math.sin(t * 5 + i * 1.3); c.position.z = (HW + 1) / 2 + 0.35 + 0.25 * Math.max(0, Math.sin(t * 5 + i)); });
+    curtains.forEach((c, i) => { c.visible = (t >= T0(14) + 1.2 && t < T0(15)) || t >= T0(18); c.rotation.x = -0.35 - 0.3 * Math.sin(t * 5 + i * 1.3); c.position.z = (HW + 1) / 2 + 0.35 + 0.25 * Math.max(0, Math.sin(t * 5 + i)); });
     pinPop(lSummer, t, T0(14) + 0.6, T0(15), 0.62);
     // S16 town wave + castle + heritage
     for (let i = 0; i < town.n; i++) town.set(i, t >= T0(16) && t < T0(17) ? prog(t, T0(16) + 0.1 + hDelay[i], 0.5, ease.back) : 1);
@@ -303,7 +303,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(18) - 0.02) {
       gOn = true; gusRig.rotation.set(0, -0.3 + Math.sin(t * 2.1) * 0.08, 0);
       gusRig.position.set(GF.x, GF.y + Math.abs(Math.sin(t * 4)) * 0.03, GF.z);
-      gWings.forEach(w => (w.rotation.x = (0.15 + 0.1 * Math.max(0, Math.sin(t * 5))) * w.userData.side));
+      gWings.forEach(w => (w.rotation.x = (0.2 + 0.45 * Math.max(0, Math.sin(t * 7))) * w.userData.side)); gus.rotation.z = 0.06 * Math.sin(t * 6);
       nextB.position.set(GF.x + 0.9, GF.y + 1.35, GF.z + 0.3); showPop(nextB, t, T0(18) + 0.5, 1e9);
     }
     gusRig.visible = gOn;
@@ -358,7 +358,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 golden hero
   dir.add({ t0: T0(17), from: { pos: [24, 1.2, 34], look: [0, 9, -2] }, to: { pos: [13, 4, 20], look: [0, 10.5, -2] }, push: 0, drift: 0.3 });
   // S18 Gus on the balcony rail, camera moving in alongside
-  dir.add({ t0: T0(18), from: { pos: [GF.x + 4.4, GF.y + 2.2, GF.z + 5.6], look: [GF.x - 0.2, GF.y + 1.9, GF.z] }, to: { pos: [GF.x + 2.6, GF.y + 1.85, GF.z + 4.6], look: [GF.x - 0.2, GF.y + 1.8, GF.z] }, ease: ease.linear, push: 0, drift: 0.45 });
+  dir.add({ t0: T0(18), from: { pos: [GF.x + 4.4, GF.y + 2.2, GF.z + 5.6], look: [GF.x - 0.2, GF.y + 1.9, GF.z] }, to: { pos: [GF.x + 2.6, GF.y + 1.85, GF.z + 4.6], look: [GF.x - 0.2, GF.y + 1.8, GF.z] }, ease: ease.linear, push: 0, drift: 0.9 });
   dir.punch([T0(2) + 0.2, T0(3) + 2.0, T0(5) + 1.6, T0(6) + 0.8, at(/^280/), at(/^28$/), T0(12) + 0.9, T0(15) + 3.1, at(/^castle/i), at(/^heritage/i), T0(17) + 0.4].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // ---------------- sound ----------------

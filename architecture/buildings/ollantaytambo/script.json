@@ -1,0 +1,88 @@
+{
+ "slug": "ollantaytambo",
+ "title": "How Ollantaytambo was designed",
+ "sentences": [
+  {
+   "text": "Your brief: a valley town so well planned that people still live in it five hundred years later.",
+   "visual": "hook: fly low down a narrow stone street, water channel rushing, people walking, mountains rise up"
+  },
+  {
+   "text": "So you start simple: scatter stone houses wherever the ground looks flat.",
+   "visual": "empty valley floor, houses pop in randomly"
+  },
+  {
+   "text": "Small problem: scattered houses mean crooked paths, muddy corners, and lost neighbors.",
+   "visual": "villager zig-zags lost between messy houses, puddles, question bubble"
+  },
+  {
+   "text": "So you lay down a grid: four long streets crossed by seven short ones.",
+   "visual": "houses fly into a grid, street lines draw, labels 4 and 7"
+  },
+  {
+   "text": "Every block is a cancha, two walled homes around courtyards, each with one door to the street.",
+   "say": "Every block is a kahncha, two walled homes around courtyards, each with one door to the street.",
+   "visual": "close on one block, walls rise, two courtyards, doors glow"
+  },
+  {
+   "text": "Trouble is, every courtyard needs water, and nobody wants to haul buckets uphill.",
+   "visual": "villager trudges up from river with bucket"
+  },
+  {
+   "text": "Easy fix: you cut stone channels along the streets, and water still runs through them today.",
+   "visual": "low along street, channel fills with flowing water"
+  },
+  {
+   "text": "About three thousand people still live on that very grid.",
+   "visual": "orbit over town, crowd fills streets, label 3,000"
+  },
+  {
+   "text": "But a town needs food for the bad years, and in a warm valley food rots.",
+   "visual": "pile of maize sacks in the valley, flies, turning brown"
+  },
+  {
+   "text": "Here's the twist: you put the storehouses high on the cliff opposite.",
+   "visual": "camera rises up the cliff to storehouses popping in on ledges"
+  },
+  {
+   "text": "Up there, cold wind blows through vents under the floor, keeping food dry for up to two years.",
+   "visual": "wind streaks blow through storehouse vents, label 2 years"
+  },
+  {
+   "text": "Gus the pigeon tests the breeze in a storehouse doorway, and walks out with a brand new hairstyle.",
+   "visual": "Gus in doorway, wind streaks, Gus walks out with crest feathers sticking straight up"
+  },
+  {
+   "text": "Now the fun part: the hilltop temple needs blocks nearly four meters tall, around fifty tonnes each.",
+   "visual": "hilltop, giant pink monolith beside person, labels 4 m and 50 t"
+  },
+  {
+   "text": "And the best stone sits across the river, about five kilometers away.",
+   "visual": "pull out over river to quarry across valley, dashed route, label 5 km"
+  },
+  {
+   "text": "So your crews drag each giant down a ramp, across the valley, and up another ramp.",
+   "visual": "crew with ropes drags block on sled down ramp and up ramp"
+  },
+  {
+   "text": "One theory says they crossed the river by parking each block on the bank, then moving the river around it.",
+   "visual": "block on bank, river channel swings around it, label THEORY"
+  },
+  {
+   "text": "Some never made it, and about eighty abandoned blocks still lie along the route.",
+   "visual": "track along ramp past abandoned blocks, label 80"
+  },
+  {
+   "text": "For the grand finale, you carve the hillside into stone terraces, like giant stairs up to the temple.",
+   "visual": "terraces rise step by step up the hill"
+  },
+  {
+   "text": "And that, my friend, is how you design Ollantaytambo in the Sacred Valley.",
+   "say": "And that, my friend, is how you design Oy-yahn-tie-tahm-bo in the Sacred Valley.",
+   "visual": "golden hour hero: town grid, terraces, storehouses, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on terrace wall with his new hairstyle, Next? bubble"
+  }
+ ]
+}
