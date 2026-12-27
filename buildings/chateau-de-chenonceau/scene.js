@@ -299,6 +299,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // Gus
   const GS = 0.42, GF = 0.5, gus = kit.pigeon(scene, GS); gus.visible = false;
+  const gusHead = gus.children.filter(o => o.isMesh && o.position.x > 0.6 && o.position.y > 1.1); gusHead.forEach(o => (o.userData.x0 = o.position.x));
   // final perch: top of the downstream cutwater cap of pier 2
   const GUS_FINAL = V3(BX + 1.6, 5.36, PZ[1]);
 
@@ -357,7 +358,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     sun.position.set(120 + 120 * gk, 200 - 140 * gk, 140 + off);
     // inside light (S12 dark -> S13 bright)
     let dim = 0;
-    if (inS(t, 12)) dim = 1; else if (inS(t, 13)) dim = 1 - prog(t, wt(/open/i, 13, 0.6), 2.6, ease.inOut);
+    if (inS(t, 12)) dim = 0.85; else if (inS(t, 13)) dim = 0.85 - 0.85 * prog(t, wt(/open/i, 13, 0.6), 2.6, ease.inOut);
     hemi.intensity = (1.5 - 0.5 * gk) * (1 - 0.82 * dim); sun.intensity = 2.6 * (1 - 0.55 * dim);
     beamM.opacity = inS(t, 13, 15) ? 0.22 * (1 - dim) : 0;
 
@@ -425,7 +426,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     galPeople.forEach((g, n) => { g.p.visible = t >= T0(11) && k1 > 0.99; const z = G0 + 1 + (((g.z0 + g.v * t) % 58) + 58) % 58; g.p.position.set(g.x, F1 + 0.08, z); g.p.rotation.y = g.v > 0 ? 0 : Math.PI; });
 
     // boats, canoes, ducks
-    boats.forEach((o, n) => { let x = -150 + ((((o.x0 + 150) + o.v * t) % 300) + 300) % 300; if (n === 0 && inS(t, 9)) x = lerp(-26, 22, (t - T0(9)) / (D(9) + 0.4)); o.b.g.position.set(x, (x < XF ? up : dn) + Math.sin(t * 1.4 + n) * 0.08, o.z); o.b.g.rotation.y = o.v > 0 ? 0 : Math.PI; o.b.body.rotation.z = Math.sin(t * 1.3 + n) * 0.03; o.b.g.visible = !inS(t, 3) && !inS(t, 7, 8) && t >= T0(0) && !(n === 0 && t < T0(9) && t >= T0(6)); });
+    boats.forEach((o, n) => { let x = -150 + ((((o.x0 + 150) + o.v * t) % 300) + 300) % 300; if (n === 0 && inS(t, 9)) x = lerp(-26, 22, (t - T0(9)) / (D(9) + 0.4)); if (n === 0 && inS(t, 18)) x = lerp(-34, 24, (t - T0(18)) / (D(18) + 0.7)); if (n === 2 && inS(t, 17)) x = lerp(52, 30, (t - T0(17)) / D(17)); o.b.g.position.set(x, (x < XF ? up : dn) + Math.sin(t * 1.4 + n) * 0.08, o.z); o.b.g.rotation.y = o.v > 0 ? 0 : Math.PI; o.b.body.rotation.z = Math.sin(t * 1.3 + n) * 0.03; o.b.g.visible = !inS(t, 3) && !inS(t, 7, 8) && t >= T0(0) && !(n === 0 && t < T0(9) && t >= T0(6)); });
     stuckBoat.g.visible = inS(t, 3);
     if (inS(t, 3)) { const bump = Math.abs(Math.sin((t - T0(3)) * 3.2)); stuckBoat.g.position.set(XF - 7.5 - bump * 1.4, up + 0.1, 4); stuckBoat.body.rotation.z = -bump * 0.06; stuckBoat.body.rotation.x = Math.sin(t * 2.6) * 0.05; }
     canoes.forEach((c, n) => { const x = -120 + ((((c.x0 + 120) + c.v * t) % 240) + 240) % 240; c.g.position.set(x, (x < XF ? up : dn) + 0.15, c.z); c.pad.rotation.x = Math.sin(t * 3 + n) * 0.6; c.g.visible = !inS(t, 3) && !inS(t, 7, 9); });
@@ -462,13 +463,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else if (inS(t, 18)) {
       gOn = true; gus.scale.setScalar(GF); gus.position.copy(GUS_FINAL);
       gus.position.y += Math.abs(Math.sin((t - T0(18)) * 3.2)) * 0.04;
-      gus.rotation.set(0, gusYawEnd + Math.sin(t * 1.6) * 0.1, 0); gus.userData.flap(t, false);
+      const uu = t - T0(18); gus.rotation.set(0, gusYawEnd + Math.sin(t * 2.1) * 0.16, 0); gus.userData.flap(t, (uu > 0.3 && uu < 0.75) || (uu > 2.0 && uu < 2.4)); gusHead.forEach(o => (o.position.x = o.userData.x0 + 0.12 * Math.max(0, Math.sin(t * 7))));
     }
     gus.visible = gOn;
   });
 
   // final camera geometry (S18): Gus front three-quarter on the cutwater cap, camera gliding in from downstream
-  const finA = u => lerp(2.75, 2.5, u), finD = u => lerp(5.0, 4.1, u);   // angle around y (0 = +z), distance
+  const finA = u => lerp(3.05, 2.4, u), finD = u => lerp(6.0, 3.9, u);   // angle around y (0 = +z), distance
   const gusYawEnd = (() => { const ph = finA(0.5) - 0.65; return Math.atan2(-Math.cos(ph), Math.sin(ph)); })();
 
   // ---------------- overlays (after the camera moves) ----------------
@@ -526,11 +527,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1 wing slides in: high orbit over the forecourt and west garden
   dir.follow(T0(1), orbitF(-30, GY, -55, 70, 58, 38, 30, -0.9, -0.45, 2));
   // S2 trees topple: low near the west garden
-  dir.follow(T0(2), lin([-6, 6, -96], [-12, 5, -100], [-36, 6, -70], [-40, 5, -72]));
+  dir.follow(T0(2), lin([-14, 4.5, -88], [-21, 4, -104], [-38, 6, -70], [-44, 5, -74]));
   // S3 fill + flood: high, moving along the river
-  dir.follow(T0(3), (t, u) => { const k = K(u); return { pos: [lerp(95, 75, k), lerp(34, 40, k), lerp(70, 92, k)], look: [lerp(30, 10, k), 0, lerp(0, -10, k)] }; });
+  dir.follow(T0(3), (t, u) => { const k = K(u); return { pos: [lerp(110, 62, k), lerp(16, 26, k), lerp(30, 70, k)], look: [lerp(40, 10, k), 0, lerp(0, -10, k)] }; });
   // S4 twist: orbit over the river as the line sweeps across
-  dir.follow(T0(4), orbitF(0, 2, 8, 80, 66, 46, 40, 1.15, 0.65, 0));
+  dir.follow(T0(4), orbitF(0, 2, 8, 74, 56, 40, 30, 1.45, 0.45, 0));
   // S5 mill: low on the water, castle lifts above
   dir.follow(T0(5), (t, u) => { const k = K(u); return { pos: [lerp(34, 26, k), lerp(3.5, 5, k), lerp(-12, -6, k)], look: [0, lerp(6, 9, k), -28] }; });
   // S6 piers + arches: tracking along the bridge line from downstream
@@ -538,17 +539,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S7–S8 logs + cutwaters: low upstream, close to the piers
   dir.follow(T0(7), (t, u) => { const k = K(u); const b = prog(t, T0(8), 1.0, ease.inOut); return { pos: [lerp(-24, -19, k), lerp(4.0, 9.5, b), lerp(-2, 13, k) - 5 * b], look: [lerp(-4, -5, k), 1.2, lerp(4, 10, k)] }; });
   // S9 boat under the arch
-  dir.follow(T0(9), (t, u) => { const k = K(u), bx = boats[0].b.g.position.x; return { pos: [lerp(18, 13, k), lerp(2.6, 2.2, k), PZ[1] + lerp(17, 13, k)], look: [bx * 0.6, 2.4, PZ[1] + 6.4] }; });
+  dir.follow(T0(9), (t, u) => { const k = K(u), bx = boats[0].b.g.position.x; return { pos: [lerp(20, 11, k), lerp(2.6, 2.0, k), PZ[1] + lerp(19, 12, k)], look: [bx * 0.6, 2.4, PZ[1] + 6.4] }; });
   // S10–S11 gallery rises, then track along it
   dir.follow(T0(10), (t, u) => {
     if (t < T0(11)) { const k = K(clamp((t - T0(10)) / D(10))); const a = lerp(1.25, 0.95, k), r = lerp(52, 46, k); return { pos: [Math.sin(a) * r, lerp(18, 22, k), 10 + Math.cos(a) * r], look: [0, 13, 10] }; }
     const k = K(clamp((t - T0(11)) / (T0(12) - T0(11)))), a0 = 0.95, r0 = 46;
-    const p0 = [Math.sin(a0) * r0, 22, 10 + Math.cos(a0) * r0], p1 = [lerp(66, 58, k), lerp(20, 17, k), lerp(-2, 22, k)];
-    const b = prog(t, T0(11), 0.7, ease.inOut);
-    return { pos: p0.map((v, i) => lerp(v, p1[i], b)), look: [0, lerp(13, 16, b), lerp(10, lerp(8, 12, k), b)] };
+    const p0 = [Math.sin(a0) * r0, 22, 10 + Math.cos(a0) * r0], p1 = [lerp(36, 32, k), lerp(6, 8, k), lerp(-14, 46, k)];
+    const b = prog(t, T0(11), 0.6, ease.inOut);
+    return { pos: p0.map((v, i) => lerp(v, p1[i], b)), look: [0, lerp(13, 15, b), lerp(10, lerp(-4, 52, k), b)] };
   });
   // S12–S13 interior: dark tunnel, then the shutters open
-  dir.follow(T0(12), (t, u) => { const k = K(u); return { pos: [lerp(-1.6, -1.0, k), lerp(10.6, 11.4, k), lerp(G1 - 3, G1 - 22, k)], look: [lerp(0.2, 0.8, k), 10.2, lerp(G0 + 6, G0 - 2, k)] }; });
+  dir.follow(T0(12), (t, u) => { const a = Math.min(t, T0(13)) - T0(12), b = Math.max(0, t - T0(13)), z = G1 - 2 - 6.5 * a - 2.6 * b, k = K(u); return { pos: [lerp(-2.2, -1.2, k), lerp(10.2, 11.2, k), z], look: [lerp(0.6, 0.8, k), 10.2, z - 22] }; });
   // S14 checkerboard: high in the gallery looking down the length
   dir.follow(T0(14), (t, u) => { const k = K(u); return { pos: [lerp(1.8, -1.2, k), lerp(12.8, 12.3, k), lerp(G0 + 3, G0 + 12, k)], look: [0, F1, lerp(G0 + 16, G0 + 30, k)] }; });
   // S15 Gus gag: low behind/side, following the hops
@@ -556,7 +557,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S16 payoff: busy château from the garden side
   dir.follow(T0(16), (t, u) => { const k = K(u), a = lerp(-0.25, 0.25, k), r = lerp(84, 70, k); return { pos: [40 + Math.sin(a) * r, lerp(30, 24, k), -60 + Math.cos(a) * -r * 0.2], look: [0, 8, 0] }; });
   // S17 golden reveal: downstream, high-ish, the whole château spanning the river
-  dir.follow(T0(17), (t, u) => { const k = K(u), a = lerp(1.15, 0.8, k), r = lerp(120, 92, k); return { pos: [Math.sin(a) * r, lerp(30, 20, k), 10 + Math.cos(a) * r], look: [0, 9, 4] }; });
+  dir.follow(T0(17), (t, u) => { const k = K(u); return { pos: [lerp(60, 50, k), lerp(7, 13, k), lerp(56, -8, k)], look: [0, 11, lerp(20, -10, k)] }; });
   // S18 final: Gus on the cutwater cap, front three-quarter, camera gliding in; Gus low in frame
   dir.follow(T0(18), (t, u) => {
     const g = GUS_FINAL.clone(); g.y += 0.6 * GF;

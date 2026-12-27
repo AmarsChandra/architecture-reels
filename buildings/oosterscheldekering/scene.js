@@ -4,7 +4,7 @@
 // Roompot channel x -697.5..697.5 (32 pillars, hero gate at x = 0), work island, Schaar, island, Hammen.
 import { withFollow, screenPlace, toScreen, inst, setRod, unitRod } from './lib.js';
 
-const DEBUG = true;    // logs Gus's screen box in the final shot (console.error) when true
+const DEBUG = false;   // logs Gus's screen box in the final shot (console.error) when true
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, hemi, setGolden } = stage;
@@ -20,6 +20,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const inS = (t, a, b = a) => t >= T0(a) && t < (b + 1 < S.length ? T0(b + 1) : 1e9);
   const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _c = new THREE.Color(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
   const setI = (m, i, x, y, z, sx = 1, sy = 1, sz = 1, ry = 0, rx = 0, rz = 0) => { _e.set(rx, ry, rz); _q.setFromEuler(_e); _m4.compose(_p.set(x, y, z), _q, _s.set(sx, sy, sz)); m.setMatrixAt(i, _m4); };
+  const mergeG = gs => { let n = 0; gs.forEach(g => (n += g.attributes.position.count)); const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), idx = []; let o = 0; gs.forEach(g => { pos.set(g.attributes.position.array, o * 3); nor.set(g.attributes.normal.array, o * 3); for (const i of g.index.array) idx.push(i + o); o += g.attributes.position.count; }); const m = new THREE.BufferGeometry(); m.setAttribute('position', new THREE.BufferAttribute(pos, 3)); m.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); m.setIndex(idx); return m; };
   const boxGeo = (w, h, d, y0 = 0) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(0, y0 + h / 2, 0); return g; };
   const whiteStd = () => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 });
 
@@ -159,6 +160,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const BW = SP - 6;
   const bParts = [
     { g: boxGeo(BW, 9.7, 2.5, 3.5), m: concM },                                            // upper beam
+    { g: (() => { const gs = [-13, 0, 13].map(x => { const g = boxGeo(0.35, 9.7, 0.12, 3.5); g.translate(x, 0, -1.3); return g; }); const g = boxGeo(BW, 0.5, 0.5, 8.0); g.translate(0, 0, -1.4); return mergeG([...gs, g]); })(), m: concD },
     { g: (() => { const g = boxGeo(SP, 2.5, 12, 13.2); g.translate(0, 0, 6); return g; })(), m: concD },   // road box girder
     { g: (() => { const g = boxGeo(SP, 0.08, 10, 15.7); g.translate(0, 0, 6.5); return g; })(), m: roadM },
     { g: (() => { const g = boxGeo(SP, 0.9, 0.2, 15.7); g.translate(0, 0, 0.3); return g; })(), m: railM },
@@ -207,6 +209,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const m = new THREE.Mesh(g, damM); m.castShadow = true; m.receiveShadow = true; scene.add(m);
       const top = kit.box(scene, [len, 0.3, 6], 0x6c6f73, [x0 + len / 2, 8, 0]); top.castShadow = false; m.add(top); top.position.set(x0 + len / 2, 8, 0);
       scene.remove(top); m.add(top);
+      const posts = inst(m, boxGeo(0.35, 5, 0.35, 8), kit.mat(0xd8dde2), 20, true), ribs = inst(m, new THREE.BoxGeometry(1.2, 0.5, 14), kit.mat(0x5f594f), 20, false);
+      for (let q = 0; q < 10; q++) for (const sd of [-1, 1]) { const qi = q * 2 + (sd > 0 ? 1 : 0), xq = x0 + 10 + q * 20; setI(posts, qi, xq, 0, sd * 6.2); setI(ribs, qi, xq + 10, 2.5, sd * 11.5, 1, 1, 1, 0, sd * 0.84); }
+      for (const y of [2.5, 5.5]) for (const sd of [-1, 1]) { const st = kit.box(m, [len, 0.5, 1.6], 0x5f594f, [x0 + len / 2, y, sd * (7 + (8 - y) * 0.9)], { center: true }); st.rotation.x = sd * 0.84; st.castShadow = false; }
       damSegs.push({ m, x: x0 + len / 2 });
     }
   }
@@ -420,10 +425,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // dam (S1–S3)
     damSegs.forEach((d, k) => {
       let y = -32;
-      if (inS(t, 1)) y = lerp(-32, 0, prog(t, T0(1) + 0.3 + Math.abs(d.x + 20) / 3500 * 2.2, 0.9, ease.out));
+      if (inS(t, 1)) y = lerp(-6.5, 0, prog(t, T0(1) + Math.abs(d.x + 60) / 3500 * 2.2, 0.9, ease.out));
       else if (inS(t, 2)) y = 0;
       else if (inS(t, 3)) y = lerp(0, -32, prog(t, T0(3) + 0.2, 1.0, ease.in));
-      d.m.position.y = y; d.m.visible = y > -31;
+      d.m.position.y = y; d.m.visible = inS(t, 1) || y > -31;
     });
     rocks.forEach(r => (r.m.visible = false));
     damCars.forEach(c => { const x = -280 + (((c.x0 + c.v * t) % 560) + 560) % 560, seg = damSegs[clamp(Math.floor((x + 720) / 200), 0, damSegs.length - 1)]; c.c.visible = seg.m.visible && seg.m.position.y > -1; c.c.position.set(x, 8.15 + seg.m.position.y, c.z); c.c.rotation.y = c.v > 0 ? 0 : Math.PI; });
@@ -538,14 +543,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     shownL(L.surge, t, 1.3, T0(1), 0, 0.72, 0.065, cam);
     shownL(L.dam, t, wt(/dam/i, 1, 3.2), T0(2), 0, 0.72, 0.065, cam);
     shownL(L.noTide, t, wt(/stops/i, 2, 2.2), T0(3), 0, 0.72, 0.065, cam);
-    bubbleAt(L.warn, t, wt(/die/i, 2, 3.2), T0(3), V3(-420, 9, 230), cam, 0.09);
+    if (inS(t, 2)) shownL(L.warn, t, wt(/die/i, 2, 3.2), T0(3), 0, 0.30, 0.13, cam);
     shownL(L.km, t, wt(/nine/i, 4, 1), wt(/sixty/i, 4, 3), 0, 0.72, 0.065, cam);
     shownL(L.pillars, t, wt(/sixty/i, 4, 3), T0(5), 0, 0.72, 0.065, cam);
     shownL(L.gates, t, wt(/sixty/i, 5, 1.2), T0(6), 0, 0.72, 0.065, cam);
     shownL(L.w42, t, wt(/forty/i, 5, 2.6), T0(6), 0, -0.7, 0.06, cam);
     shownL(L.tonnes, t, wt(/eighteen/i, 6, 3.6), T0(7), 0, 0.72, 0.07, cam);
     shownL(L.dock, t, wt(/dry/i, 7, 0.9), T0(8), 0, 0.72, 0.06, cam);
-    if (inS(t, 9)) bubbleAt(L.warn, t, wt(/wash/i, 9, 2.4), T0(10), tank.localToWorld(V3(0, 44, 0)), cam, 0.09);
+    if (inS(t, 9)) bubbleAt(L.warn, t, wt(/wash/i, 9, 2.4), T0(10), tank.localToWorld(V3(0, 44, 0)), cam, 0.14);
     shownL(L.needles, t, wt(/needles/i, 10, 2.5), T0(11), 0, 0.72, 0.06, cam);
     shownL(L.m200, t, wt(/hundred/i, 11, 2), T0(12), 0, -0.72, 0.06, cam);
     shownL(L.min75, t, wt(/seventy/i, 12, 3.5), T0(13), 0, 0.72, 0.065, cam);
@@ -583,7 +588,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [x, y, z], look: [x + 6 + u * 10, y - 0.3 + u * 2, z - 30] };
   });
   // S1 dam rises across the mouth
-  dir.follow(T0(1), (t, u) => { const k = K(u), x = lerp(-190, 40, k); return { pos: [x, lerp(15, 10, k), lerp(40, 30, k)], look: [x + 40, 3, 0] }; });
+  dir.follow(T0(1), (t, u) => { const k = K(u), x = lerp(90, -150, k); return { pos: [x, lerp(15, 10, k), lerp(40, 30, k)], look: [x - 40, 3, 0] }; });
   // S2 dead estuary: low over the grey plots, dam on the horizon
   dir.follow(T0(2), lin([-470, 3.0, 290], [-430, 4.2, 215], [-380, 1.5, 100], [-330, 3.5, 0]));
   // S3 twist: dam sinks, pillars rise, water streams through
@@ -617,7 +622,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const uu = t - T0(13), g = gusGag(Math.min(t, T0(13) + 1.9));
     const chase = { pos: V3(g.x - 5.5, g.y + 1.3, g.z - 4.5), look: V3(g.x + 3, g.y + 0.4, g.z + 4) };
     const stop = { pos: V3(3.5, 2.8, -12.5), look: V3(0.5, 2.6, -2) };
-    const crane = { pos: V3(3.2 - (uu - 2.4) * 0.3, 11.5, -10.5 + (uu - 2.4) * 0.6), look: V3(0.8, 15.4, -1) };
+    const cu = clamp((uu - 2.4) / 1.9), bA = lerp(0.8, -0.6, cu), cR = lerp(12, 7.5, cu), crane = { pos: V3(1 + Math.sin(bA) * cR, lerp(13.4, 15.2, cu), 0.4 - Math.cos(bA) * cR), look: V3(1, lerp(15.0, 16.6, cu), 0) };
     const b1 = prog(uu, 1.45, 0.7, ease.inOut), b2 = prog(uu, 2.35, 0.8, ease.inOut);
     const pos = chase.pos.lerp(stop.pos, b1).lerp(crane.pos, b2), look = chase.look.lerp(stop.look, b1).lerp(crane.look, b2);
     return { pos: pos.toArray(), look: look.toArray() };

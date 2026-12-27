@@ -1,0 +1,24 @@
+{
+ "building": "Gassho-zukuri farmhouses of Shirakawa-go",
+ "city": "Shirakawa-go, Japan",
+ "architect": "traditional, built by villagers",
+ "year": null,
+ "facts": [
+  {"claim": "Shirakawa-go lies in a mountain river valley that receives some of the heaviest snow in Japan; moist sea air meets the mountains and brings heavy snow from late November to March", "source": "https://www.mlit.go.jp/tagengo-db/en/R2-00137.html ; https://www.mlit.go.jp/tagengo-db/en/R5-00133.html"},
+  {"claim": "In heavy snow years the village can get more than 2 metres of snow (local resident quoted in a Japanese government publication)", "source": "https://www.gov-online.go.jp/eng/publicity/book/hlj/html/202201/202201_04_en.html ; https://www.mlit.go.jp/tagengo-db/common/001548803.docx", "value": 2},
+  {"claim": "Steep roofs were built so snow slides off and meltwater does not seep in; generic thatched houses elsewhere had slopes of 45 degrees or less", "source": "https://www.mlit.go.jp/tagengo-db/common/001548803.docx ; https://www.mlit.go.jp/tagengo-db/en/R5-00133.html"},
+  {"claim": "Gassho roofs slope at roughly 60 degrees (almost 60 degrees in most surviving houses)", "source": "https://www.mlit.go.jp/tagengo-db/en/R5-00133.html ; https://bunka.nii.ac.jp/suisensyo/shirakawago/MAINTEXT/outline4.html", "value": 60},
+  {"claim": "The name gassho refers to the triangular shape of hands pressed together in prayer, which the steep roof resembles", "source": "https://www.mlit.go.jp/tagengo-db/common/001780408.docx ; https://japanese-wiki-corpus.github.io/building/Gassho-zukuri.html"},
+  {"claim": "Thick bundles of miscanthus grass thatch gave the attics excellent insulation against both cold and heat (no reliable thickness figure found, so none is spoken)", "source": "https://www.mlit.go.jp/tagengo-db/en/R5-00133.html"},
+  {"claim": "Gassho roofs are built without nails; rafters and beams are bound with straw rope and neso (witch hazel sapling) bindings, tightened with wedges", "source": "https://www.mlit.go.jp/tagengo-db/common/001548797.docx ; https://www.mlit.go.jp/tagengo-db/common/001781892.pdf"},
+  {"claim": "The lashed, nail-free joints allow some movement, letting the roof absorb wind pressure and earthquake shaking; diagonal braces were added against sideways forces", "source": "https://seasia.co/2026/11/18/built-for-the-snow-the-clever-architecture-of-japans-gassho-zukuri-houses ; https://www.mlit.go.jp/tagengo-db/common/001548797.docx"},
+  {"claim": "Sericulture was adopted partly because, unlike rice farming, it does not need flat arable land", "source": "https://www.mlit.go.jp/tagengo-db/common/001548802.docx"},
+  {"claim": "Silkworms were raised in the attics, which could be divided into several floors to add space", "source": "https://www.mlit.go.jp/tagengo-db/en/R5-00147.html ; https://www.mlit.go.jp/tagengo-db/common/001780412.docx"},
+  {"claim": "Heat and smoke from the irori hearth rose through slatted attic floors, keeping the attic warm and dry for the silkworms", "source": "https://www.mlit.go.jp/tagengo-db/common/001780412.docx ; https://www.mlit.go.jp/tagengo-db/common/001781892.pdf"},
+  {"claim": "Soot from the hearth coats posts and beams and acts as a natural insect repellent; heat reaching the attic keeps the thatch dry, preventing rot and early decay", "source": "https://www.mlit.go.jp/tagengo-db/common/001781892.pdf ; https://www.mlit.go.jp/tagengo-db/common/001556254.pdf"},
+  {"claim": "Most houses have their gable ends facing north and south: ridges run parallel to the north-south river along which strong seasonal winds blow, reducing wind load and regulating sunlight on the roofs; the east slope gets morning sun and the west slope afternoon sun, helping snow melt evenly", "source": "https://www.mlit.go.jp/tagengo-db/en/R5-00147.html ; https://www.mlit.go.jp/tagengo-db/common/001548794.docx"},
+  {"claim": "Thatched roofs wear down and are usually replaced once every 20 to 30 years", "source": "https://www.mlit.go.jp/tagengo-db/common/001548795.docx ; https://www.mlit.go.jp/tagengo-db/common/001548800.docx", "value": [20, 30]},
+  {"claim": "Re-thatching is traditionally a cooperative effort (yui) that can involve up to 200 villagers at a time", "source": "https://www.mlit.go.jp/tagengo-db/common/001548795.docx ; https://www.mlit.go.jp/tagengo-db/common/001551412.docx", "value": 200},
+  {"claim": "The Historic Villages of Shirakawa-go and Gokayama were inscribed as a UNESCO World Heritage site in 1995", "source": "https://whc.unesco.org/en/list/734"}
+ ]
+}

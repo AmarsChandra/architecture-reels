@@ -1,6 +1,6 @@
 # All videos
 
-388 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+389 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -165,6 +165,7 @@
 | [ICEHOTEL](videos/icehotel.mp4) | Jukkasjärvi, Swedish Lapland, Sweden | 1989 | 71 s | [source](buildings/icehotel/) |
 | [Inntel Hotel Amsterdam-Zaandam](videos/inntel-hotel-zaandam.mp4) | Zaandam, Netherlands | 2010 | 69 s | [source](buildings/inntel-hotel-zaandam/) |
 | [The Interlace](videos/the-interlace.mp4) | Singapore | 2013 | 78 s | [source](buildings/the-interlace/) |
+| [Inuit igloo (snow house)](videos/igloo.mp4) | the Arctic |  | 80 s | [source](buildings/igloo/) |
 | [The Iron Bridge](videos/iron-bridge.mp4) | Coalbrookdale / Ironbridge Gorge, Shropshire | 1779 | 78 s | [source](buildings/iron-bridge/) |
 | [Itaipu Dam](videos/itaipu-dam.mp4) | Foz do Iguaçu (Brazil) / Hernandarias (Paraguay), on the Paraná River | 1984 | 80 s | [source](buildings/itaipu-dam/) |
 | [Ithaa Undersea Restaurant](videos/ithaa-undersea-restaurant.mp4) | the Maldives | 2005 | 79 s | [source](buildings/ithaa-undersea-restaurant/) |
