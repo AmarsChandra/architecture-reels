@@ -1,0 +1,21 @@
+{
+ "building": "Moses Bridge (Fort de Roovere)",
+ "city": "Halsteren, Bergen op Zoom",
+ "country": "Netherlands",
+ "facts": [
+  {"claim": "Fort de Roovere is an earthen fort (earthwork) in the West Brabant Water Line, near Halsteren; front made of two bastions, open at the back", "source": "https://en.wikipedia.org/wiki/Fort_de_Roovere"},
+  {"claim": "The fort's moat was dry and overgrown until the restoration; the restored moat needed an access bridge", "source": "https://en.wikipedia.org/wiki/Fort_de_Roovere"},
+  {"claim": "Problem: a raised bridge over the moat on the side the enemy approached from was considered inappropriate for the fort; solution: a sunken bridge", "source": "https://www.archdaily.com/184921/moses-bridge-road-architecten"},
+  {"claim": "The walkway sits almost level with the soil and the water; the moat looks continuous from a distance and the bridge is nearly invisible until you are close", "source": "https://www.dezeen.com/2011/11/17/sunken-bridge-by-road/"},
+  {"claim": "Built as a trench ('loopgraafbrug', trench bridge) through the moat and the fort's banks; two wooden sheet-pile walls with a hardwood deck and stairs between them", "source": "https://www.bruggenstichting.nl/images/bruggen2013/loopgraafbrug.pdf"},
+  {"claim": "Walkway 1.2 m wide over its whole length (spoken as 'just over a metre')", "source": "https://www.bruggenstichting.nl/images/bruggen2013/loopgraafbrug.pdf"},
+  {"claim": "The whole structure is anchored to a reinforced concrete slab on the bottom of the moat", "source": "https://www.bruggenstichting.nl/images/bruggen2013/loopgraafbrug.pdf"},
+  {"claim": "Sheet piling made of acetylated (treated, rot-resistant) wood; brand not named in the script", "source": "https://archello.com/project/moses-bridge"},
+  {"claim": "The wooden construction is waterproofed with EPDM foil", "source": "https://www.e-architect.co.uk/holland/moses-bridge"},
+  {"claim": "Adjustable dams on both sides of the moat control the water level, so rising water reaches the dams before it reaches the bridge", "source": "https://archello.com/project/moses-bridge"},
+  {"claim": "A pump under the bridge removes surplus rainwater during heavy rain", "source": "https://www.atlasobscura.com/places/moses-bridge-moat-fortress"},
+  {"claim": "The steps follow the slope of the fort's bank; visitors walk down into the moat and back up", "source": "https://www.dezeen.com/2011/11/17/sunken-bridge-by-road/"},
+  {"claim": "Nicknamed the Moses Bridge because the water appears to part around visitors", "source": "https://www.core77.com/posts/21028/Brilliant-Design-for-an-Unobtrusive-Bridge"},
+  {"claim": "Derived: 1.2 m width rounded to 1 m ('just over a metre') for speech", "value": 1, "derived": true, "source": "derived from the 1.2 m walkway width"}
+ ]
+}

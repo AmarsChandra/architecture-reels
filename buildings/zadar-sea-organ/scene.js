@@ -54,10 +54,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let x = -150; x <= 150; x += 9) kit.tree(scene, [x + rT() * 2, TOP, -31 - rT() * 2], 1.3 + rT() * 0.5);
   // lamp posts + bollards along the edge
   const lampMat = kit.mat(0x3f4650);
+  const nearLamps = [];
   for (let x = -140; x <= 140; x += 8) {
-    kit.box(scene, [0.22, 4.2, 0.22], 0, [x, TOP, -5.5], { material: lampMat });
-    kit.box(scene, [1.1, 0.2, 0.35], 0, [x + 0.35, TOP + 4.1, -5.5], { material: lampMat });
+    const lp = [kit.box(scene, [0.22, 4.2, 0.22], 0, [x, TOP, -5.5], { material: lampMat }), kit.box(scene, [1.1, 0.2, 0.35], 0, [x + 0.35, TOP + 4.1, -5.5], { material: lampMat })];
+    if (Math.abs(x - 4) < 9) nearLamps.push(...lp);              // the last shot's camera flies through this spot
   }
+  on(t => nearLamps.forEach(m => (m.visible = t < T0(17))));
   for (let x = -141; x <= 141; x += 4) kit.box(scene, [0.45, 0.7, 0.45], 0x6b717a, [x, TOP, -2.6]);
   // old town: cream blocks with terracotta roofs and window rows
   const town = new THREE.Group(); scene.add(town);
@@ -89,6 +91,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     boats.push({ g, z: 26 + n * 9, v: [5, -4, 6, -5, 4, -6, 5, -3, 4][n], x0: n * 67 });
   }
   on(t => boats.forEach(b => { const x = -260 + (((b.x0 + b.v * t) % 520) + 520) % 520; b.g.position.set(x, seaH(x, b.z, t) * 0.8, b.z); b.g.rotation.y = b.v > 0 ? 0 : Math.PI; b.g.rotation.z = Math.sin(t * 1.7 + b.z) * 0.06; }));
+
+  // two boats that cross behind Gus in the last shot
+  const finBoats = [[12, -4, 3.5, 0xe86a5c], [18, 13, -3.0, 0x4f8fd6]].map(([z, x0, v, c]) => {
+    const g = new THREE.Group(); scene.add(g); g.visible = false;
+    kit.box(g, [6, 1.2, 2.2], c, [0, -0.5, 0]); kit.rod(g, [0, 0.6, 0], [0, 7.5, 0], 0.09, 0x8a8f96);
+    const sail = new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([V3(0.2, 1.1, 0), V3(0.2, 7.2, 0), V3(3.0, 1.1, 0)]), kit.mat(0xfafafa)); sail.material.side = THREE.DoubleSide; sail.geometry.computeVertexNormals(); g.add(sail);
+    return { g, z, x0, v };
+  });
+  on(t => finBoats.forEach(b => { b.g.visible = t >= T0(17); const x = b.x0 + b.v * (t - T0(17)); b.g.position.set(x, seaH(x, b.z, t) * 0.8, b.z); b.g.rotation.y = b.v > 0 ? 0 : Math.PI; b.g.rotation.z = Math.sin(t * 2.1 + b.z) * 0.08; }));
 
   // ---------------- the old concrete wall (3 parts: the middle one gets knocked out) ----------------
   const wallMat = kit.mat(0xbfbbb3, { unique: true });
@@ -139,6 +150,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const chamber = kit.box(scene, [X1 - X0 - 0.4, 1.6, 2.4], 0x3a4a5a, [0, stepTop(0) - 1.9, 1.3], { unique: true, transparent: true, opacity: 0.45, emissive: 0x1f4f7a, emissiveIntensity: 0.6 });
   chamber.visible = false;
+  // S6: a ghostly organ facade glimpsed under the steps ("you hide an instrument")
+  const ghostMat = kit.mat(0xffd27a, { unique: true, metalness: 0.5, roughness: 0.3, emissive: 0xffb43a, emissiveIntensity: 0.7 });
+  const ghost = [];
+  for (let n = 0; n < 44; n++) {
+    const x = -26 + n * 0.75, h = 1.4 + 1.6 * Math.abs(Math.sin(n * 0.42)) + (n % 2) * 0.3;
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 1, 10), ghostMat); m.geometry.translate(0, 0.5, 0);
+    m.position.set(x, -1.2, 2.2 + (n % 2) * 0.5); m.userData.h = h; m.visible = false; scene.add(m); ghost.push(m);
+  }
 
   // ---------------- people ----------------
   const rP = rng(77);
@@ -177,6 +196,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (inS(t, 14)) return Math.abs(slots[si].x) < 3 ? (t > gusBlastT() ? 1.6 : 0) : 0.35;
     if (inS(t, 15)) return 0;
     if (t >= T0(17) && Math.abs(slots[si].x - 4) < 4.2) return 0;
+    if (t >= T0(17)) return 1.6;
     if (t >= T0(9)) return inS(t, 13) ? 0.7 + 1.1 * prog(t, T0(13), D(13)) : inS(t, 10) ? 1.4 : 1;
     return 0;
   };
@@ -203,7 +223,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   console.error(`sea-organ: ${tilePos.length} light tiles, ${sitters.length} sitters`);
 
   // ---------------- Gus ----------------
-  const GS = 0.8, gus = kit.pigeon(scene, GS); gus.visible = false;
+  const GS = 0.72, gus = kit.pigeon(scene, GS); gus.visible = false;
   const GUS_END = V3(4, TOP, -0.45);
   const gusBlastT = () => T0(14) + 2.3;
 
@@ -264,7 +284,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     sun.target.position.set(0, 0, 0); sun.position.set(sun.position.x, sun.position.y, 140);
 
     // sea state
-    rough = 1 + (t >= T0(17) ? 0.5 : 0) + (inS(t, 13) ? 1.3 * prog(t, T0(13), D(13) * 0.8) : 0) + (t >= T0(16) ? 0.3 : 0);
+    rough = 1 + (t >= T0(17) ? 1.0 : 0) + (inS(t, 13) ? 1.3 * prog(t, T0(13), D(13) * 0.8) : 0) + (t >= T0(16) ? 0.3 : 0);
     swell = inS(t, 8) ? { t0: T0(8) + 0.2, amp: 0.9 } : inS(t, 14) ? { t0: gusBlastT() - 2.6, amp: 1.0 } : inS(t, 9) ? { t0: T0(9) - 1.5, amp: 0.6 } : null;
 
     // wall vs steps
@@ -278,6 +298,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const xr = inS(t, 6, 8) ? prog(t, T0(6) + 0.4, 0.6) : inS(t, 11) ? prog(t, T0(11), 0.4) * (1 - prog(t, T1(11) - 0.3, 0.3)) : 0;
     marble.opacity = 1 - 0.6 * xr; marble.depthWrite = xr < 0.5; grooveMat.opacity = 1 - xr;
     waveMat.opacity = 1 - 0.5 * xr; waveMat.depthWrite = xr < 0.3;
+    ghost.forEach((m, n) => { const k = inS(t, 6) ? prog(t, T0(6) + 0.5 + n * 0.03, 0.6, ease.out) * (1 - prog(t, T1(6) - 0.2, 0.3)) : 0; m.visible = k > 0.01; m.scale.y = Math.max(0.01, k * m.userData.h * (1 + 0.06 * Math.sin(t * 6 + n))); });
+    ghostMat.emissiveIntensity = 0.5 + 0.4 * Math.sin(t * 5);
     chamber.visible = xr > 0.05; chamber.material.opacity = 0.75 * xr;
     const pipeGrow = inS(t, 7) ? prog(t, T0(7) + 0.3, D(7) - 0.8, ease.out) : 1;
     pipes.forEach((p, i) => {
@@ -296,6 +318,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // sitters: fill in S4, leave in S5, back from S9
     sitters.forEach((s, n) => {
       const fillT = T0(4) + 0.4 + ((s.x - X0) / 70) * (D(4) * 0.7) + s.seed * 0.3;
+      const stays = s.seed > 0.55;                                  // some people stay put even before the music
       let vis = t >= fillT && t < T0(6) || t >= T0(9) + s.seed * 0.8;
       if (inS(t, 6, 8)) vis = false;
       if (inS(t, 15)) vis = s.seed < 0.5;
@@ -303,9 +326,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (!vis) return;
       const p = s.base.clone();
       if (inS(t, 4)) p.y += 3 * (1 - prog(t, fillT, 0.35, ease.out));
-      if (inS(t, 5)) { const lv = prog(t, T0(5) + 0.8 + s.seed * 1.0, 1.0); p.z -= lv * (s.k * SD + 4); p.y = lerp(p.y, TOP, Math.min(1, lv * 2)); }
+      if (inS(t, 5) && !stays) { const lv = prog(t, T0(5) + 0.8 + s.seed * 1.0, 1.0); p.z -= lv * (s.k * SD + 4); p.y = lerp(p.y, TOP, Math.min(1, lv * 2)); }
       if (inS(t, 10)) { p.x += Math.sin(t * 40 + n) * 0.06; s.p.rotation.z = Math.sin(t * 9 + n) * 0.25; } else s.p.rotation.z = 0;
-      if (t >= T0(9) && !inS(t, 10)) p.y += Math.max(0, Math.sin(t * 3 + s.seed * 9)) * 0.05;
+      if (t >= T0(9) && !inS(t, 10)) { p.y += Math.max(0, Math.sin(t * 3 + s.seed * 9)) * 0.12; s.p.rotation.z = Math.sin(t * 2.4 + s.seed * 7) * 0.14; }
       s.p.position.copy(p);
     });
 
@@ -368,7 +391,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else if (t >= T0(17) - 0.01) {
       gOn = true; const k = prog(t, T0(17), 0.9, ease.out);
       gus.position.set(GUS_END.x + lerp(-2.5, 0, k), GUS_END.y + lerp(2.2, 0, k), GUS_END.z + lerp(1.5, 0, k));
-      gus.rotation.set(0, Math.PI / 2 - 1.25 + Math.sin(t * 1.8) * 0.06, 0); gus.userData.flap(t, k < 0.97);
+      gus.rotation.set(0, Math.PI / 2 + 0.9 + Math.sin(t * 1.8) * 0.06, 0); gus.userData.flap(t, k < 0.97);
     }
     gus.visible = gOn;
   });
@@ -390,7 +413,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(17) + 0.9) {
       const hd = V3(); gus.updateMatrixWorld(); gus.localToWorld(hd.set(0.68, 1.2, 0));
       const [hx, hy] = toScreen(hd, cam);
-      screenPlace(B.next, cam, hx + 0.1, Math.min(hy - 0.05, -0.32), 0.07, pk(t, T0(17) + 0.9));
+      screenPlace(B.next, cam, hx + 0.17, Math.min(hy + 0.02, -0.32), 0.07, pk(t, T0(17) + 0.9));
     } else B.next.visible = false;
     void gp;
   };
@@ -403,11 +426,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: fast low run over the waves along the bare concrete wall
   dir.follow(0, (t, u) => { const x = lerp(-80, 45, u); return { pos: [x, 3.4 + Math.sin(t * 2.1) * 0.25, 8.5 + Math.sin(t * 1.3) * 0.4], look: [x + 14, 3.0, -5] }; });
   dir.follow(T0(1), lin([-26, TOP + 2.1, -8.5], [-6, TOP + 1.9, -7.5], [-14, TOP + 0.6, -1], [6, TOP + 0.6, -1]));
-  dir.follow(T0(2), (t, u) => { const k = K(u), an = lerp(-2.5, -1.2, k), r = lerp(5.5, 3.8, k); return { pos: [2.6 + Math.sin(an) * r, TOP + lerp(3.2, 2.2, k), 0.5 + Math.cos(an) * r], look: [2.6 + lerp(-0.5, 1.5, k), lerp(1.6, 0.6, k), lerp(2.5, 4, k)] }; });
+  dir.follow(T0(2), (t, u) => { const k = K(u), an = lerp(-2.5, -1.2, k), r = lerp(5.5, 3.8, k); return { pos: [2.6 + Math.sin(an) * r, TOP + lerp(3.2, 2.2, k), 0.5 + Math.cos(an) * r], look: [2.6 + lerp(-0.5, 0.9, k), lerp(1.6, 1.3, k), lerp(2.5, 3, k)] }; });
   dir.follow(T0(3), orbitF(0, 0, 2, 40, 28, 14, 8, 0.8, -0.6, 1));
   dir.follow(T0(4), lin([-42, 6.5, 17], [26, 5.5, 15], [-34, 1.4, 1], [34, 1.6, 1]));
   dir.follow(T0(5), lin([-14, 2.3, 7], [2, 2.7, 6], [-6, 2.8, -3], [10, 3.0, -3]));
-  dir.follow(T0(6), lin([-18, 3.4, 9.5], [4, 3.1, 8.5], [-12, 0.8, 0], [10, 0.8, 0]));
+  dir.follow(T0(6), lin([-18, 3.6, 9.5], [4, 3.3, 8.5], [-12, 2.0, -1], [10, 2.0, -1]));
   dir.follow(T0(7), orbitF(-2, 0, 3, 22, 15, 8, 5, -0.8, 0.5, -0.5));
   dir.follow(T0(8), lin([42, 2.0, 7.5], [24, 1.5, 6.2], [33, 0.4, 3], [17, 0.4, 3]));
   dir.follow(T0(9), lin([-9, TOP + 0.9, 7.5], [-2, TOP + 0.7, 6.5], [-6, TOP + 1.2, 0], [1, TOP + 1.0, 0]));
@@ -420,11 +443,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 final: Gus on the top step, front three-quarter, camera pushing in from the promenade, steps + sea behind him
   dir.follow(T0(17), (t, u) => {
     const g = GUS_END.clone(); g.y += 0.735 * GS;          // middle of Gus's bounding box
-    const a = lerp(-0.42, -0.3, u), d = lerp(6.4, 5.6, u);
+    const a = lerp(-0.25, 0.2, u), d = lerp(6.6, 5.4, u);
     const fw = V3(Math.sin(a), 0, Math.cos(a));            // horizontal view direction, toward the sea (+z)
     const pos = g.clone().addScaledVector(fw, -d); pos.y += 0.7 * d;
     const v = g.clone().sub(pos), Lh = Math.hypot(v.x, v.z);
-    const pitch = Math.atan2(v.y, Lh) + Math.atan(0.54 * Math.tan(THREE.MathUtils.degToRad(25)));
+    const pitch = Math.atan2(v.y, Lh) + Math.atan(0.44 * Math.tan(THREE.MathUtils.degToRad(25)));
     const look = pos.clone().add(V3(v.x / Lh * Math.cos(pitch), Math.sin(pitch), v.z / Lh * Math.cos(pitch)).multiplyScalar(10));
     return { pos: pos.toArray(), look: look.toArray() };
   });

@@ -16,6 +16,12 @@
    "source": "https://www.archdaily.com/777512/hear-this-croatian-seawall-sing-as-the-wind-and-waves-lap-the-shore"
   },
   {
+   "claim": "Spoken as 'about seventy metres': sources give 70 m (some say 75 m), so the script rounds to about 70",
+   "value": 70,
+   "source": "derived from the ArchDaily 70 m figure and the 75 m figure in other sources",
+   "derived": true
+  },
+  {
    "claim": "35 tubes/pipes of different lengths sit under the steps (five tubes beneath each of the seven sections)",
    "value": 35,
    "source": "https://www.croatiatraveller.com/Zadar/SeaOrgan.html"

@@ -1,0 +1,20 @@
+{
+ "building": "Tower of the Winds",
+ "city": "Athens",
+ "architect": "(not spoken)",
+ "year": "(not spoken)",
+ "facts": [
+  {"claim": "Stands in the Roman Agora, the marketplace of ancient Athens", "source": "https://www.worldhistory.org/article/1044/tower-of-the-winds/ ; https://penelope.uchicago.edu/encyclopaedia_Romana/greece/architecture/tower.html"},
+  {"claim": "Built of Pentelic marble", "source": "https://penelope.uchicago.edu/encyclopaedia_Romana/greece/architecture/tower.html"},
+  {"claim": "Octagonal tower: 8 sides, each facing a point of the compass", "value": 8, "source": "https://www.atlasobscura.com/places/tower-of-the-winds ; https://en.wikipedia.org/wiki/Tower_of_the_Winds"},
+  {"claim": "Raised on three steps, the tower is 12 metres tall (some sources give 13.5 m incl. base) with a diameter of about 8 metres; spoken as 'about twelve metres'", "value": 12, "source": "https://en.wikipedia.org/wiki/Tower_of_the_Winds"},
+  {"claim": "Each of the 8 faces carries a relief frieze of the wind figure that blows from that direction", "value": 8, "source": "https://www.worldhistory.org/article/1044/tower-of-the-winds/ ; https://en.wikipedia.org/wiki/Tower_of_the_Winds"},
+  {"claim": "8 vertical sundials, with hour lines cut beneath the wind friezes, one per face (one source counts nine incl. the annex)", "value": 8, "source": "https://www.atlasobscura.com/places/tower-of-the-winds ; https://en.wikipedia.org/wiki/Tower_of_the_Winds"},
+  {"claim": "Inside was a water clock (clepsydra) to tell the time when there was no sun; exact mechanism uncertain", "source": "https://en.wikipedia.org/wiki/Tower_of_the_Winds ; https://www.worldhistory.org/article/1044/tower-of-the-winds/"},
+  {"claim": "The clock was fed by water flowing down from a spring on the Acropolis hill into a cylindrical tank (annex) on the south side; water entered via channels cut in the floor", "source": "https://en.wikipedia.org/wiki/Tower_of_the_Winds ; https://penelope.uchicago.edu/encyclopaedia_Romana/greece/architecture/tower.html"},
+  {"claim": "An overflow outlet kept the water level (and pressure) in the tank constant, so the flow into the clock was steady", "source": "https://penelope.uchicago.edu/encyclopaedia_Romana/greece/architecture/tower.html"},
+  {"claim": "A bronze figure weather vane on top turned in the wind and pointed its rod at the direction the wind was blowing from (described by Vitruvius); now lost", "source": "https://en.wikipedia.org/wiki/Tower_of_the_Winds ; https://www.worldhistory.org/article/1044/tower-of-the-winds/"},
+  {"claim": "The roof is made of 24 tapering marble slabs meeting at a central keystone: an octagonal pyramid outside, a shallow dome inside", "value": 24, "source": "https://www.sas.upenn.edu/ancient/masons/abstracts/Agudo/H-Kienast.html ; https://penelope.uchicago.edu/encyclopaedia_Romana/greece/architecture/tower.html"},
+  {"claim": "Called the best-preserved ancient building in Greece and the only one with a completely surviving roof; it still stands today, mostly intact (vane and clock works lost)", "source": "https://www.sas.upenn.edu/ancient/masons/abstracts/Agudo/H-Kienast.html ; https://www.aol.com/news/2016-09-06-ancient-greeces-restored-tower-of-winds-keeps-its-secrets-21466598.html"}
+ ]
+}

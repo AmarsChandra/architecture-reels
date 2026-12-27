@@ -271,7 +271,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // road traffic
   const trac = tractor(kit, scene), car1 = kit.car(scene, [0, 0, 0], 0xf2f0ea, 0), car2 = kit.car(scene, [0, 0, 0], 0x4f8fd6, Math.PI);
   // courtyard life near the hero (S18-S19)
-  const yardPeople = [kit.person(scene, [0, 0, 0]), kit.person(scene, [0, 0, 0]), kit.person(scene, [0, 0, 0])];
+  const yardPeople = [0, 1, 2, 3, 4].map(() => kit.person(scene, [0, 0, 0]));
   const yardGoats = [beast(kit, scene, 0x3b3430, 0.5), beast(kit, scene, 0xe8e0d4, 0.5), beast(kit, scene, 0x6b5a48, 0.5)];
 
   // ---------------- Gus ----------------
@@ -468,7 +468,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     { const x = -60 + 4.2 * t; trac.position.set(((x + 200) % 400) - 200, 0, ROADZ - 1.3); trac.userData.roll(4.2 * t);
       car1.position.set(((140 - 11 * t) % 400 + 400) % 400 - 200, 0, ROADZ + 1.4); car1.rotation.y = Math.PI;
       car2.position.set(((9 * t + 50) % 400 + 400) % 400 - 200, 0, ROADZ - 1.4); car2.rotation.y = 0; }
-    yardPeople.forEach((p, n) => { p.position.set(-3 + n * 4.2 + Math.sin(t * 0.7 + n) * 2.2, Math.abs(Math.sin(t * 7 + n)) * 0.05, 4.6 + n * 0.6); p.rotation.y = Math.cos(t * 0.7 + n) > 0 ? Math.PI / 2 : -Math.PI / 2; p.visible = t >= T0(4); });
+    yardPeople.forEach((p, n) => { p.position.set(-3 + n * 3.2 + Math.sin(t * 1.1 + n) * 2.4, Math.abs(Math.sin(t * 7 + n)) * 0.05, 4.2 + (n % 3) * 0.7); p.rotation.y = Math.cos(t * 1.1 + n) > 0 ? Math.PI / 2 : -Math.PI / 2; p.visible = t >= T0(4); });
     yardGoats.forEach((g, n) => { g.position.set(-9 + ((t * 0.9 + n * 2.6) % 7.5), 0, 5.6 - n * 0.6); g.rotation.y = 0; g.userData.walk(t + n); g.visible = t >= T0(13); });
 
     // ---- Gus: balloon gag (S16) and final (S19)
@@ -561,7 +561,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19 Gus on the courtyard wall: Gus placed at a fixed screen spot, camera dollies toward him
   const FOVR = 25 * Math.PI / 180, GNX = -0.16, GNY = -0.44;
   const finalCam = u => {
-    const d = lerp(14.6, 13.4, u), yaw = lerp(0.62, 0.12, u), pitch = -0.26;
+    const d = lerp(14.6, 13.4, u), yaw = lerp(0.74, 0.04, u), pitch = -0.26;
     const f = V3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
     const right = V3(Math.cos(yaw), 0, -Math.sin(yaw)), up = right.clone().cross(f).normalize();
     const v = f.clone().addScaledVector(right, GNX * Math.tan(FOVR)).addScaledVector(up, GNY * Math.tan(FOVR));
