@@ -34,10 +34,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.city(scene, [130, -420, 520, 420], { seed: 21, minH: 6, maxH: 22, cell: 26, fill: 0.7 });
   const rT = rng(9);
   for (let n = 0; n < 160; n++) {
-    const x = -70 + rT() * 190, z = -400 + rT() * 800;
+    const x = -64 + rT() * 184, z = -400 + rT() * 800;
     if (x > -55 && x < 50 && Math.abs(z) < 50) continue;                         // keep the campus clear
     if (Math.abs(x - 90) < 9) continue;
     kit.tree(scene, [x, 0, z], 1.4 + rT() * 1.4);
+  }
+  // scrub bushes texture the mesa (instanced)
+  {
+    const rb = rng(55), list = [];
+    while (list.length < 1800) { const x = -78 + rb() * 200, z = -220 + rb() * 440; if (x > -50 && x < 40 && Math.abs(z) < 45) continue; if (Math.abs(x - 90) < 8 || Math.abs(x + 74.5) < 3) continue; list.push([x, z, 0.5 + rb() * 0.9]); }
+    const bush = inst(scene, new THREE.IcosahedronGeometry(1, 0), kit.mat(0xffffff, { unique: true }), list.length);
+    const o = new THREE.Object3D(), c = new THREE.Color();
+    list.forEach(([x, z, sc], i) => { o.position.set(x, sc * 0.35, z); o.scale.set(sc * 1.3, sc * 0.7, sc * 1.2); o.updateMatrix(); bush.setMatrixAt(i, o.matrix); bush.setColorAt(i, c.setHex([0x7e9a52, 0x9aa865, 0x6b8a4a, 0xa89a6a][i % 4])); });
   }
   // fence + palms + walkers along the clifftop path (hook)
   const fenceMat = kit.mat(0x7a5a3a);
@@ -94,7 +102,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pipeMats = PIPE_C.map(c => kit.mat(c, { roughness: 0.5 }));
   const ductMat = kit.mat(0xaeb6bd, { metalness: 0.3, roughness: 0.5 });
   const concMat = kit.mat(CONC), glassMat = kit.mat(GLASS, { roughness: 0.25 });
-  const OPEN = [0, 1, 2, 5, 6, 7].map(j => -8.75 + 2.5 * j);                      // truss openings used by pipes
 
   function makeBlock(out, seed) {
     const r = rng(seed);
@@ -132,6 +139,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       Q.bandO = scaler(Q.body); kit.box(Q.bandO, [LX, HP, 0.3], 0, [0, 0, out * 10.05], { material: fade });
       Q.bandI = scaler(Q.body); kit.box(Q.bandI, [LX, HP, 0.3], 0, [0, 0, -out * 10.05], { material: concMat });
       Q.endW = scaler(Q.body); kit.box(Q.endW, [0.6, HP, WZ], 0, [-37.5, 0, 0], { material: fade }); kit.box(Q.endW, [0.6, HP, WZ], 0, [37.5, 0, 0], { material: concMat });
+      const OPEN = [0, 1, 2, 5, 6, 7].filter(j => j !== (out > 0 ? 7 : 0)).map(j => -8.75 + 2.5 * j);
       OPEN.forEach((z, j) => [0, 1].forEach(lv => { const m = kit.rod(Q.body, [-37.2, 0, z], [37.2, 0, z], 0.16, 0, { material: pipeMats[(j * 2 + lv) % 6] }); m.userData.lv = lv; m.userData.z = z; Q.pipes.push(m); }));
       for (const z of [-1.25, 1.25]) Q.ducts.push(kit.box(Q.body, [LX - 0.6, 0.35, 1.0], 0, [0, 0, z], { material: ductMat }));
       for (let k = 0; k < 12; k++) {
@@ -140,7 +148,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         for (let j = 0; j <= 8; j++) kit.box(tg, [0.45, HP - 1.05, 0.4], CONC, [0, 0.65, -10 + j * 2.5]);
         tg.visible = false; Q.trusses.push(tg);
       }
-      for (let n = 0; n < 5; n++) { const w = worker(Q.body, [0, 0.25, n % 2 ? 1.25 : -1.25], 0.95); w.userData.x0 = -34 + n * 15; w.userData.v = n % 2 ? 1.6 : -1.4; w.visible = false; Q.workers.push(w); }
+      for (let n = 0; n < 7; n++) { const w = worker(Q.body, [0, 0.25, n % 2 ? out * 8.75 : -1.25], 0.95); w.userData.x0 = -34 + n * 10.5; w.userData.v = n % 2 ? 1.6 : -1.4; w.visible = false; Q.workers.push(w); }
       pipes.push(Q);
     }
     const roof = scaler(g); kit.box(roof, [LX + 0.6, 0.6, WZ + 0.6], CONC, [0, 0, 0]);
@@ -186,8 +194,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   ladderG.visible = false;
   // S5 new pipe being run by a worker (pipe floor 0 of A)
-  const newPipe = kit.rod(A.pipes[0].body, [-36, 1.3, -6.25], [36, 1.3, -6.25], 0.2, 0, { material: kit.mat(0x39d98a, { unique: true, emissive: 0x39d98a, emissiveIntensity: 0.4 }) });
-  const runner = worker(A.pipes[0].body, [0, 0.25, -6.25 + 0.9], 0.95);
+  const newPipe = kit.rod(A.pipes[0].body, [-36, 1.3, 6.25], [36, 1.3, 6.25], 0.2, 0, { material: kit.mat(0x39d98a, { unique: true, emissive: 0x39d98a, emissiveIntensity: 0.4 }) });
+  const runner = worker(A.pipes[0].body, [0, 0.25, 8.75], 0.95);
   const dim9 = new THREE.Group(); A.g.add(dim9);
   kit.rod(dim9, [0, 0, 0], [0, HP, 0], 0.07, 0xffffff); kit.box(dim9, [1.2, 0.08, 0.08], 0xffffff, [0, -0.04, 0]); kit.box(dim9, [1.2, 0.08, 0.08], 0xffffff, [0, HP - 0.04, 0]);
   dim9.position.set(-2, HL, 10.8);
@@ -251,6 +259,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const plazaWalkers = []; const rW = rng(31);
   for (let n = 0; n < 26; n++) plazaWalkers.push({ p: kit.person(scene, [0, 0, 0]), z: 1.6 + rW() * 9, x0: rW() * 76, v: (rW() < 0.5 ? -1 : 1) * (1.1 + rW() * 0.6) });
 
+  const endWalkers = []; for (let n = 0; n < 12; n++) endWalkers.push({ p: kit.person(scene, [0, 0, 0]), z: 2.2 + (n % 4) * 1.6, x0: n * 6.1, v: (n % 2 ? -1 : 1) * (1.3 + (n % 3) * 0.3) });
+  const gullMat = kit.mat(0xffffff);
+  const gulls = []; for (let n = 0; n < 7; n++) { const g = new THREE.Group(); scene.add(g); kit.box(g, [0.9, 0.3, 0.3], 0, [0, 0, 0], { material: gullMat }); const wl = []; for (const sd of [1, -1]) { const pv = new THREE.Group(); pv.position.z = sd * 0.15; g.add(pv); kit.box(pv, [0.5, 0.06, 1.1], 0, [0, 0, sd * 0.55], { material: gullMat }); pv.userData.sd = sd; wl.push(pv); } gulls.push({ g, wl }); }
+  on(t => {
+    endWalkers.forEach((w, n) => { w.p.visible = t >= T0(18); const x = -48 + (((w.x0) + w.v * t) % 40 + 40) % 40; w.p.position.set(x, 0.2 + Math.abs(Math.sin(t * 8 + n)) * 0.06, w.z); w.p.rotation.y = w.v > 0 ? Math.PI / 2 : -Math.PI / 2; });
+    gulls.forEach((g, n) => { const x = -70 + (((n * 23 + t * (7 + n)) % 90) + 90) % 90; g.g.position.set(x, 9 + n * 1.3 + Math.sin(t * 2 + n) * 0.6, 12 + n * 4); g.wl.forEach(p => (p.rotation.x = Math.sin(t * 14 + n) * 0.7 * p.userData.sd)); });
+  });
   // sun disc for the equinox sunset
   const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(48, 32, 16), new THREE.MeshBasicMaterial({ color: 0xffb347, fog: false }));
   sunDisc.position.set(-950, 60, 0); scene.add(sunDisc);
@@ -322,8 +337,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const run = t >= T0(5) ? prog(t, T0(5) + 0.3, D(5) - 0.3, ease.linear) : 0;
     kit.growRod(newPipe, t >= T0(5) && t < T0(9) ? Math.max(0.002, run) : 0);
     runner.visible = t >= T0(5) && t < T0(6) + 0.2; runner.position.x = -36 + 72 * run; runner.position.y = 0.25 + Math.abs(Math.sin(t * 9)) * 0.06; runner.rotation.y = 0;
+    const pulse = (t >= T0(2) && t < T0(3)) || (t >= T0(5) && t < T0(6));
+    pipeMats.forEach((m, n) => { m.emissive.setHex(PIPE_C[n]); m.emissiveIntensity = pulse ? 0.9 * Math.max(0, Math.sin(t * 7 - n * 1.1)) : 0; });
     newPipe.material.emissiveIntensity = 0.3 + 0.5 * Math.max(0, Math.sin(t * 8));
-    dim9.visible = t >= wt(/nine/i, 5, 0.4) && t < T0(6);
+    dim9.visible = false;
 
     // S6 columns pop up, cart bumps a column; S7 columns sink as trusses take over
     const colUp = t >= T0(6) ? 1 : 0;
@@ -431,39 +448,39 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos, look };
   });
   // S1 block rises
-  dir.add({ t0: T0(1), orbit: { center: [ax, 0, az], radius: 62, radius2: 48, height: 22, height2: 16, a0: 0.95, a1: 0.35, lookY: 6 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(1), orbit: { center: [ax, 0, az], radius: 50, radius2: 34, height: 12, height2: 20, a0: 1.75, a1: 0.25, lookY: 6 }, push: 0, drift: 0 });
   // S2 x-ray of the crammed ceiling (lab floor 1 of A)
-  dir.follow(T0(2), (t, u) => { const k = ease.cruise(u), x = lerp(-24, -6, k); return { pos: [x, NH + 3.3, az + 10 + lerp(9, 6, k)], look: [x + 5, NH + 3.0, az] }; });
+  dir.follow(T0(2), (t, u) => { const k = ease.cruise(u), x = lerp(-36, 4, k); return { pos: [x, NH + 3.2, az + 10 + lerp(7, 5, k)], look: [x + 4, NH + 2.6, az] }; });
   // S3 inside lab floor 0: ceiling swings open
-  dir.follow(T0(3), (t, u) => { const k = ease.cruise(u), x = lerp(-34, -20, k); return { pos: [ax + x, 3.0, az + 10 + lerp(8, 6, k)], look: [ax + x + 5, 2.2, az + 1] }; });
+  dir.follow(T0(3), (t, u) => { const k = ease.cruise(u), x = lerp(-36, -6, k); return { pos: [ax + x, 3.0, az + 10 + lerp(7, 5.5, k)], look: [ax + x + 5, 2.2, az + 1] }; });
   // S4 exterior: block splits, pipe floors slide in
-  dir.add({ t0: T0(4), from: { pos: [ax + 62, 10, az + 62], look: [ax, 9, az] }, to: { pos: [ax + 34, 17, az + 40], look: [ax, 11, az] }, push: 0, drift: 0.2 });
+  dir.add({ t0: T0(4), orbit: { center: [ax + 37, 6, az], radius: 44, radius2: 32, height: 0, height2: 10, a0: 2.2, a1: 0.6, lookY: 4 }, push: 0, drift: 0 });
   // S5 x-ray: walk-in pipe floor 0 with workers, lab floor 0 below
-  dir.follow(T0(5), (t, u) => { const k = ease.cruise(u), x = lerp(-32, -14, k); return { pos: [ax + x, HL + 1.25, az], look: [ax + x + 10, HL + 1.05, az - 0.6] }; });
+  dir.follow(T0(5), (t, u) => { const k = ease.cruise(u), x = lerp(-38, 6, k); return { pos: [ax + x, HL + 0.9, az + 10 + 4.8], look: [ax + x + 4, HL + 0.5, az] }; });
   // S6-S7 x-ray of lab floor 1: columns, then trusses rise in the pipe floor above
-  dir.follow(T0(6), (t, u) => { const k = ease.cruise(u), x = lerp(-28, 6, k); return { pos: [ax + x, PER + lerp(2.6, 5.4, k), az + 10 + lerp(10, 13, k)], look: [ax + x + 6, PER + lerp(2.0, 3.6, k), az] }; });
+  dir.follow(T0(6), (t, u) => { const k = ease.cruise(u), x = lerp(-34, 16, k); return { pos: [ax + x, PER + lerp(2.6, 5.4, k), az + 10 + lerp(8, 11, k)], look: [ax + x + 6, PER + lerp(2.0, 3.6, k), az] }; });
   // S8 down the length of pipe floor 2, through the truss openings
-  dir.follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [ax - 50 + 7 * k, 2 * PER + HL + lerp(1.6, 1.05, k), az + lerp(2.2, 1.25, k)], look: [ax - 20, 2 * PER + HL + 0.9, az + 1.25] }; });
+  dir.follow(T0(8), (t, u) => { const k = ease.cruise(u), a = lerp(0.15, 0.95, k), r = lerp(17, 15.5, k), c = V3(ax - 29, 2 * PER + HL + 1.1, az); return { pos: [c.x - Math.cos(a) * r, c.y + 0.4, c.z + Math.sin(a) * r], look: [c.x, c.y - 0.2, c.z] }; });
   // S9 wide: layers flash, mirror twin slides out
-  dir.add({ t0: T0(9), orbit: { center: [ax, 0, 0], radius: 120, radius2: 104, height: 52, height2: 40, a0: 1.05, a1: 0.55, lookY: 6 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(9), orbit: { center: [ax, 0, 0], radius: 85, radius2: 66, height: 40, height2: 30, a0: 1.45, a1: -0.25, lookY: 4 }, push: 0, drift: 0 });
   // S10 close on a scientist among buzzing machines (lab floor 0 of A)
-  dir.follow(T0(10), (t, u) => { const k = ease.cruise(u), c = V3(ax + sciMainP.x, 1.5, az + sciMainP.z); const a = lerp(0.9, 0.3, k), d = lerp(6.5, 4.2, k); return { pos: [c.x + Math.sin(a) * d, 2.9, c.z + Math.cos(a) * d], look: [c.x + 1.2, 1.4, c.z] }; });
+  dir.follow(T0(10), (t, u) => { const k = ease.cruise(u), c = V3(ax + sciMainP.x, 1.5, az + sciMainP.z); const a = lerp(1.5, -0.1, k), d = lerp(6, 4.2, k); return { pos: [c.x + Math.sin(a) * d, 2.9, c.z + Math.cos(a) * d], look: [c.x + 1.2, 1.4, c.z] }; });
   // S11-S12 along the plaza: towers rise, bridges, then walls turn west
-  dir.follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(40, -58, k), lerp(15, 8, k), lerp(-5, -3, k)], look: [lerp(12, -22, k), lerp(8, 9, k), 15] }; });
+  dir.follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(46, -60, k), lerp(13, 7, k), lerp(0, 3, k)], look: [lerp(18, -26, k), lerp(8, 9, k), 15] }; });
   // S13-S14 over the plaza: trees, then travertine
-  dir.add({ t0: T0(13), orbit: { center: [-5, 0, 0], radius: 58, radius2: 42, height: 30, height2: 40, a0: 1.75, a1: 1.05, lookY: 0 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(13), orbit: { center: [-5, 0, 0], radius: 50, radius2: 38, height: 34, height2: 40, a0: 2.0, a1: 1.0, lookY: 0 }, push: 0, drift: 0 });
   // S15 chase the channel front west to the sea
-  dir.follow(T0(15), (t, u) => { const g = prog(t, T0(15) + 0.15, D(15) - 0.4, ease.inOut), f = CH0 - CHL * g; return { pos: [f + 7, 1.7 + 1.2 * u, 1.1], look: [f - 12, 0.4, 0] }; });
+  dir.follow(T0(15), (t, u) => { const g = prog(t, T0(15) + 0.15, D(15) - 0.4, ease.inOut), f = CH0 - CHL * g; return { pos: [f + 7, 1.7 + 1.2 * u, 1.1], look: [f - 12, 0.4 - 3.2 * u, 0] }; });
   // S16 Gus gag, side view
   dir.follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [GG.x + lerp(3.5, -1.2, k), lerp(2.6, 1.7, k), GG.z - lerp(8, 5, k)], look: [GG.x, 1.0, GG.z + 0.3] }; });
   // S17 low along the channel toward the sinking sun
-  dir.follow(T0(17), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(40, 20, k), lerp(3.4, 2.4, k), 1.4], look: [-200, lerp(9, 3, k), 0] }; });
+  dir.follow(T0(17), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(44, 6, k), lerp(3.6, 2.4, k), -1.2 - Math.sin(u * Math.PI) * 2.5], look: [-200, lerp(9, 3, k), 0] }; });
   // S18 golden hero orbit
-  dir.add({ t0: T0(18), orbit: { center: [-4, 0, 0], radius: 150, radius2: 105, height: 70, height2: 42, a0: 1.15, a1: 1.95, lookY: 4 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(18), orbit: { center: [-4, 0, 0], radius: 115, radius2: 74, height: 55, height2: 30, a0: 0.85, a1: 2.25, lookY: 4 }, push: 0, drift: 0 });
   // S19 push in toward Gus (side view), Gus held low in the frame
   const endCam = (t, u) => {
     const g = GE.clone().add(V3(0, 0.6 * GS, 0));
-    const k = ease.cruise(u), d = lerp(9.5, 6.0, k), a = lerp(-0.35, 0.35, k);
+    const k = ease.cruise(u), d = lerp(9.0, 5.6, k), a = lerp(-0.75, 0.7, k);
     const pos = g.clone().add(V3(-Math.sin(a) * d, 0.5 * d, -Math.cos(a) * d));
     const f = g.clone().sub(pos).normalize();
     const right = f.clone().cross(V3(0, 1, 0)).normalize(), up = right.clone().cross(f).normalize();

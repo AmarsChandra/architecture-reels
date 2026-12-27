@@ -245,6 +245,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const shades = new THREE.Group(); gus.add(shades);
   kit.box(shades, [0.08, 0.13, 0.58], 0x111111, [0.86, 1.22, 0], { center: true });
   for (const s of [-1, 1]) kit.box(shades, [0.1, 0.16, 0.2], 0x111111, [0.88, 1.25, s * 0.18], { center: true });
+  const flock = [0, 1, 2, 3, 4, 5].map(n => { const b = kit.pigeon(scene, 0.8); b.visible = false; return b; });
+  on(t => flock.forEach((b, n) => {
+    b.visible = inS(t, 19); if (!b.visible) return;
+    const u = t - T0(19), x = 26 - u * (5 + n) - n * 2.5, z = 30 + n * 2.2 + Math.sin(u + n) * 1.5;
+    b.position.set(x, 7 + n * 0.8 + Math.sin(u * 2 + n) * 0.6, z); b.rotation.y = Math.PI; b.userData.flap(t + n, true);
+  }));
   const gusLight = new THREE.PointLight(0xfff4e0, 0, 7, 1); scene.add(gusLight);
   const feathers = [];
   for (let k = 0; k < 8; k++) { const f = kit.box(scene, [0.22, 0.03, 0.1], 0x8d95a3, [0, 0, 0], { center: true }); f.visible = false; feathers.push(f); }
@@ -252,7 +258,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ======================= labels =======================
   const lblSun = kit.label(scene, 'TEXAS SUN', [0, 0, 0], 1.0, { color: '#ffd23f' });
   const lblSoft = kit.label(scene, 'SOFT LIGHT ONLY', [0, 4.3, 37.5], 0.9);
-  const lblHot = kit.label(scene, 'TOO HOT!', [0, 0, 0], 1.0, { color: '#ff5a4a' });
+  const lblHot = kit.label(scene, 'TOO HOT!', [0, 0, 0], 0.7, { color: '#ff5a4a' });
   const lbl30 = kit.label(scene, '≈ 30 m', [-UA.edge - 1.6, YS + 3.2, 32], 4.4);
   const lblTall = kit.label(scene, 'TOO TALL', [midV.x, 8.9, FZ + 2.4], 1.1, { color: '#ff5a4a' });
   const lblCyc = kit.label(scene, 'CYCLOID', [midV.x, 7.6, FZ + 1.6], 1.0);
@@ -263,9 +269,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lblTight = kit.label(scene, 'PULLED TIGHT', [demoV.x, 8.2, 34], 1.6, { color: '#ff7a5c' });
   const lblSlit = kit.label(scene, 'SLIT', [0, 0, 0], 1.3);
   const lblDirect = kit.label(scene, 'DIRECT SUN!', [0, 0, 0], 0.7, { color: '#ff5a4a' });
-  const lblAlu = kit.label(scene, 'ALUMINIUM REFLECTOR', [0, 0, 0], 0.42);
+  const lblAlu = kit.label(scene, 'ALUMINIUM REFLECTOR', [0, 0, 0], 0.3);
   const lblBounce = kit.label(scene, 'BOUNCE!', [xm, 8.0, RZ], 0.9, { color: '#ffd23f' });
-  const lblSilver = kit.label(scene, 'SOFT SILVER LIGHT', [0, 0, 0], 0.5);
+  const lblSilver = kit.label(scene, 'SOFT SILVER LIGHT', [0, 0, 0], 0.8);
   const lblGlass = kit.label(scene, 'GLASS STRIP', [0, 0, 0], 0.55);
   const boing = kit.bubble(scene, 'Boing!', [0, 0, 0], 0.9);
   const lbl16 = kit.label(scene, '16 VAULTS', [0, 0, 0], 1.0);
@@ -411,7 +417,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.copy(PERCH); gus.scale.setScalar(1.0);
       gusLight.position.set(PERCH.x + 2.2, PERCH.y + 2.0, PERCH.z + 1.4);
       const u = t - T0(19);
-      gus.rotation.set(0, Math.PI / 2 - lerp(0.85, 0.15, clamp(u / (END - T0(19)))) + Math.sin(u * 1.7) * 0.08, Math.max(0, Math.sin(u * 3.1)) * 0.1);
+      gus.rotation.set(0, Math.PI / 2 - lerp(1.0, 0.0, clamp(u / (END - T0(19)))) + Math.sin(u * 1.7) * 0.08, Math.max(0, Math.sin(u * 3.1)) * 0.1);
       gus.userData.flap(t, (u > 0.3 && u < 0.9) || (u > 2.4 && u < 2.9));
     }
 
@@ -430,7 +436,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     show(lblDirect, t, T0(11) + 1.3, T0(12)); lblDirect.position.set(-10.95 + 0.2, 4.6, 27.5);
     show(lblAlu, t, T0(12) + 2.0, T0(13)); lblAlu.position.set(-10.95, 4.75, 31.5);
     show(lblBounce, t, T0(13) + 1.3, T0(14));
-    show(lblSilver, t, T0(14) + 1.2, T0(15)); lblSilver.position.set(xm, 3.4, 35.5);
+    show(lblSilver, t, T0(14) + 1.2, T0(15)); lblSilver.position.set(-6, 5.0, 26.5);
     show(lblGlass, t, T0(15) + 0.8, T0(16)); lblGlass.position.set(gagV.x - 0.6, 3.0, FZ - 0.6);
     show(boing, t, T0(16) + 2.2, T0(16) + 3.6); if (boing.visible) boing.position.set(gx + 0.5, L.REF_Y + 2.0, gz + 0.4);
     show(lbl16, t, T0(17) + 0.9, T0(18)); lbl16.position.set(4, 4.6, 31.5);
@@ -455,13 +461,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(4), orbit: { center: [-4, 2, 20], radius: 62, radius2: 44, height: 30, height2: 20, a0: -1.05, a1: -0.05, lookY: 0 }, push: 0, drift: 0 });
   // S5-S6: in front of the middle vault: ghost semicircle, then the rolling wheel
   dir.follow(T0(5), (t, u) => {
-    const k = ease.cruise(u);
-    return { pos: [lerp(midV.x - 14, midV.x + 7, k), lerp(4.6, 5.4, k), lerp(FZ + 13, FZ + 9.5, k) + Math.sin(k * Math.PI) * 1.5], look: [lerp(midV.x - 2, midV.x + 0.5, k), lerp(5.4, 5.0, k), FZ] };
+    const k = ease.cruise(u), a = lerp(-1.0, 0.9, k), r = lerp(12.5, 9.0, k);
+    return { pos: [midV.x + Math.sin(a) * r, lerp(4.6, 5.6, k), FZ + 1.2 + Math.cos(a) * r], look: [midV.x, 5.0, FZ + 1.2] };
   });
   // S7-S8: around the demo corner vault as its walls go and the loads run to the columns
   dir.follow(T0(7), (t, u) => {
-    const k = ease.cruise(u), a = lerp(-0.2, -0.95, k), r = lerp(34, 21, k), c = V3(demoV.x, 3.0, 32);
-    return { pos: [c.x + Math.sin(a) * r, lerp(10, 6.2, k), c.z + Math.cos(a) * r], look: [c.x + 2, lerp(3.2, 2.4, k), c.z] };
+    const k = ease.cruise(u), a = lerp(0.1, -1.15, k), r = lerp(32, 15, k), c = V3(lxA + 2, 2.6, FZ - 7);
+    return { pos: [c.x + Math.sin(a) * r, lerp(11, 5.0, k), c.z + Math.cos(a) * r], look: [c.x, c.y, c.z - 3 * k] };
   });
   // S9: close on the translucent demo shell, cables inside
   dir.add({ t0: T0(9), from: { pos: [demoV.x - 9, 9.5, FZ + 7], look: [demoV.x, 5, 33] }, to: { pos: [demoV.x - 5.5, 7.4, FZ - 3], look: [demoV.x + 1, 5, 26] }, push: 0.05, drift: 0.4 });
@@ -473,12 +479,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [lerp(-19, -9, k), lerp(1.7, 2.6, k), lerp(32.5, 33.6, k)], look: [lerp(-4, -10.95, k), lerp(2.6, 4.5, k), lerp(29.5, 26.5, k)] };
   });
   // S13-S14: cross-section through the open end of the middle vault, then push inside
-  dir.follow(T0(13), (t, u) => {
-    const k = ease.cruise(u);
-    return { pos: [lerp(xm + 6.5, xm + 1.0, k), lerp(5.4, 3.7, k), lerp(FZ + 10.5, FZ - 1.2, k)], look: [lerp(xm + 0.6, xm, k), lerp(4.9, 3.9, k), lerp(FZ - 6, FZ - 22, k)] };
-  });
+  dir.add({ t0: T0(13), from: { pos: [xm + 10, 6.5, FZ + 10], look: [xm + 0.5, 4.8, RZ] }, to: { pos: [xm + 1.5, 4.6, FZ + 4.2], look: [xm, 4.9, RZ] }, push: 0.03, drift: 0.35 });
+  dir.add({ t0: T0(14), from: { pos: [-19, 1.5, 34], look: [-8, 5.2, 26] }, to: { pos: [-6, 1.9, 33], look: [6, 5.4, 25] }, push: 0.02, drift: 0.3 });
   // S15: the glass lunette at the end wall (inside)
-  dir.add({ t0: T0(15), from: { pos: [gagV.x - 5.5, 2.6, FZ - 9], look: [gagV.x - 1.0, 4.6, FZ] }, to: { pos: [gagV.x + 0.5, 3.4, FZ - 5.0], look: [gagV.x + 1.2, 5.0, FZ] }, push: 0.03, drift: 0.35 });
+  dir.add({ t0: T0(15), from: { pos: [gagV.x - 10, 3.5, FZ - 7.5], look: [gagV.x - 5, 4.7, FZ] }, to: { pos: [gagV.x + 3.5, 3.5, FZ - 6.5], look: [gagV.x + 1.0, 4.9, FZ] }, push: 0.03, drift: 0.2 });
   // S16: roof level, chasing Gus
   dir.follow(T0(16), (t, u) => {
     const g = gusGag(Math.min(t, T0(16) + 3.3)).p, k = ease.cruise(u);
@@ -491,7 +495,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19: push toward Gus on the vault end; Gus low in frame, out of the caption band
   function finalCam(t) {
     const u = clamp((t - T0(19)) / (END - T0(19))), p = PERCH.clone().add(V3(0, 0.73, 0));
-    const d = lerp(11.8, 10.4, u), a = lerp(0.85, 0.15, u);
+    const d = lerp(11.8, 10.4, u), a = lerp(1.0, 0.0, u);
     const pos = V3(p.x + Math.cos(a) * d, p.y + 0.42 * d, p.z + Math.sin(a) * d);
     const v = p.clone().sub(pos).normalize(), right = v.clone().cross(V3(0, 1, 0)).normalize();
     const w = v.clone().applyAxisAngle(right, Math.atan(0.43 * Math.tan(THREE.MathUtils.degToRad(25))));
