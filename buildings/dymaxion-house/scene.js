@@ -524,8 +524,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       g.children.forEach(c => { if (c.type === 'Group') c.rotation.y = Math.sin(t * 0.8 + n) * 0.4 + 0.6; });
     });
     // fly-over plane (S8) and propeller spin
-    flyer.visible = t >= T0(8) && t < T0(9);
-    if (flyer.visible) { flyer.position.set(lerp(-90, 90, (t - T0(8)) / D(8)), 22, -6); flyer.children.forEach(c => { if (c.userData.prop) c.rotation.x = t * 30; }); }
+    const fly8 = t >= T0(8) && t < T0(9), fly20 = t >= T0(20);
+    flyer.visible = fly8 || fly20;
+    if (fly8) { flyer.position.set(lerp(-90, 90, (t - T0(8)) / D(8)), 22, -6); flyer.rotation.y = 0; }
+    if (fly20) { flyer.position.set(lerp(95, -95, (t - T0(20)) / (timing.duration - T0(20))), 17, 62); flyer.rotation.y = Math.PI; }
+    if (flyer.visible) flyer.children.forEach(c => { if (c.userData.prop) c.rotation.x = t * 30; });
 
     // ----- Gus
     let gOn = false;
@@ -647,11 +650,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S20 final: side view of Gus on the vent, camera above and pushing in, town and traffic behind
   dir.follow(T0(20), (t, u) => {
     const g = gusPerch(t).p.clone(); g.y += 0.35;
-    const k = ease.linear(u), d = lerp(3.0, 1.75, k), a = lerp(-0.5, 0.3, k);
+    const k = ease.linear(u), d = lerp(3.1, 2.3, k), a = lerp(-0.55, 0.3, k);
     const fw = V3(Math.sin(a), 0, Math.cos(a));     // horizontal view direction (toward the street, +z)
-    const pos = g.clone().addScaledVector(fw, -d); pos.y += 0.62 * d;
+    const pos = g.clone().addScaledVector(fw, -d); pos.y += 0.5 * d;
     // aim above/behind Gus so he sits in the lower third with the street behind him
-    const look = pos.clone().addScaledVector(fw, 10); look.y -= Math.tan(0.31) * 10;
+    const look = pos.clone().addScaledVector(fw, 10); look.y -= Math.tan(0.17) * 10;
     return { pos: pos.toArray(), look: look.toArray() };
   });
 

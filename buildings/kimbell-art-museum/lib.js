@@ -108,14 +108,14 @@ export function semiShape(th = 0.25) {
   s.closePath(); return s;
 }
 // cycloid end wall: fills the vault end from the floor up to `gap` under the soffit
-export function endWallShape(gap = 0.32, wx = W / 2 + CH / 2) {
+export function endWallShape(gap = 0.45, wx = W / 2 + CH / 2) {
   const s = new THREE.Shape(); s.moveTo(-wx, 0); s.lineTo(wx, 0); s.lineTo(wx, YS - 0.45 - 0.25);
   s.lineTo(W / 2, YS - 0.45 - 0.25);
   const n = 40; for (let i = n; i >= 0; i--) { const t = 2 * Math.PI * i / n, [x, y] = cyc(t); s.lineTo(x * 0.985, Math.max(YS - 0.7, y - TH - gap)); }
   s.lineTo(-wx, YS - 0.45 - 0.25); s.closePath(); return s;
 }
 // glass lunette strip: between end-wall top and the soffit
-export function lunetteShape(gap = 0.32) {
+export function lunetteShape(gap = 0.45) {
   const s = new THREE.Shape(), n = 40, pts = [];
   for (let i = 0; i <= n; i++) { const t = 2 * Math.PI * i / n, [x, y] = cyc(t); pts.push([x * 0.985, Math.max(YS - 0.7, y - TH - gap), y - TH]); }
   s.moveTo(pts[0][0], pts[0][1]); for (const p of pts) s.lineTo(p[0], p[1]);
@@ -182,3 +182,23 @@ export function sunSprite(size = 60) {
 }
 // additive light shaft material
 export const beamMat = (color = 0xfff0a0, opacity = 0.25) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+
+// ---------- procedural textures (fine detail so camera moves register as motion) ----------
+const _h = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
+// speckle noise; repeat = [u, v]
+export function speckTex(base, dark, light, repeat = [1, 1], n = 900, size = 3) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < n; i++) { g.fillStyle = _h(i, 1) > 0.5 ? dark : light; const s = 1 + _h(i, 2) * size; g.fillRect(_h(i, 3) * 256, _h(i, 4) * 256, s, s); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); t.anisotropy = 4; return t;
+}
+// panel grid: lines every tile (u) and every tile (v), light noise; repeat = [u, v]
+export function gridTex(base, line, repeat = [1, 1], { lw = 6, speck = 0.0, holes = false, planks = false } = {}) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+  if (planks) for (let k = 0; k < 8; k++) { g.fillStyle = `rgba(0,0,0,${0.03 + 0.07 * _h(k, 9)})`; g.fillRect(0, k * 32, 256, 32); g.fillStyle = line; g.fillRect(0, k * 32, 256, 2); g.fillRect(((k * 97) % 256), k * 32, 2, 32); }
+  else { g.fillStyle = line; g.fillRect(0, 0, lw, 256); g.fillRect(0, 0, 256, lw); }
+  if (holes) { g.fillStyle = line; for (const x of [64, 192]) for (const y of [64, 192]) { g.beginPath(); g.arc(x, y, 7, 0, Math.PI * 2); g.fill(); } }
+  for (let i = 0; i < 1400 * speck; i++) { g.fillStyle = _h(i, 5) > 0.5 ? 'rgba(0,0,0,0.10)' : 'rgba(255,255,255,0.12)'; g.fillRect(_h(i, 6) * 256, _h(i, 7) * 256, 2, 2); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); t.anisotropy = 4; return t;
+}
