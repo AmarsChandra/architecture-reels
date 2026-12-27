@@ -1,0 +1,18 @@
+{
+ "song": {
+  "title": "Addiction",
+  "artist": "Kanye West",
+  "year": 2005,
+  "audio": "raw/song_deezer.mp3",
+  "cover": "raw/song_cover.jpg",
+  "color": "#c4512a"
+ },
+ "sample": {
+  "title": "My Funny Valentine",
+  "artist": "Etta James",
+  "year": 1960,
+  "audio": "raw/sample_deezer.mp3",
+  "cover": "raw/sample_cover.jpg",
+  "color": "#2f5f8f"
+ }
+}

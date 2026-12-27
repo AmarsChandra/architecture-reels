@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/addiction.mp4` | Kanye West "Addiction" ← Etta James "My Funny Valentine" | Forensic (current style) | 109% speed, +1.2 st set separately |
 | `videos/drive-slow.mp4` | Kanye West "Drive Slow" ← Hank Crawford "Wildflower" | Forensic (current style) | 66% speed, +1.2 st set separately |
 | `videos/diamonds.mp4` | Kanye West "Diamonds From Sierra Leone" ← Shirley Bassey "Diamonds Are Forever" | Forensic (current style) | 67% speed, −2.8 st set separately |
 | `videos/bound-2.mp4` | Kanye West "Bound 2" ← Ponderosa Twins Plus One "Bound" | Forensic (current style) | 107% speed, −1.5 st set separately |
