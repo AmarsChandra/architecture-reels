@@ -1,6 +1,6 @@
 # All videos
 
-389 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+390 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -256,6 +256,7 @@
 | [Old Walled City of Shibam](videos/shibam.mp4) | Shibam, Wadi Hadhramaut, Yemen | 1532 | 81 s | [source](buildings/shibam/) |
 | [Olympic Stadium Montreal (Montreal Tower)](videos/montreal-olympic-tower.mp4) | Montreal | 1976 | 80 s | [source](buildings/montreal-olympic-tower/) |
 | [One Vanderbilt](videos/one-vanderbilt.mp4) | New York | 2020 | 76 s | [source](buildings/one-vanderbilt/) |
+| [Oosterscheldekering (Eastern Scheldt storm surge barrier)](videos/oosterscheldekering.mp4) | Zeeland, Netherlands (mouth of the Eastern Scheldt) | 1986 | 81 s | [source](buildings/oosterscheldekering/) |
 | [Oriental Pearl Tower](videos/oriental-pearl-tower.mp4) | Shanghai | 1994 | 73 s | [source](buildings/oriental-pearl-tower/) |
 | [Oslo Opera House](videos/oslo-opera-house.mp4) | Oslo, Norway | 2008 | 73 s | [source](buildings/oslo-opera-house/) |
 | [Palace of Versailles (fountains and the Machine de Marly)](videos/versailles.mp4) | Versailles (near Paris) | 1684 | 78 s | [source](buildings/versailles/) |

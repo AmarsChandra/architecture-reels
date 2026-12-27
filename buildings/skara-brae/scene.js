@@ -43,7 +43,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wStone17 = wAt(/stone/i, 17, 0.8), wPyr = wAt(/pyramids/i, 17, 3.6);
 
   // ---------------- palette + materials ----------------
-  const FLAG = [0xb4aea2, 0xa29d93, 0xc4beb0, 0x948f86, 0xaba496, 0x8a867e, 0xb8ab94];
+  const FLAG = [0xa9aaa6, 0x9a9b98, 0xbab9b2, 0x8c8d8a, 0xa4a198, 0x82847f, 0xb0a998];
   const flagTex = flagTexture(5);
   const flagMat = new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.92, color: 0xffffff });
   const grassTex = grassTexture(3); grassTex.repeat.set(10, 10);
@@ -70,7 +70,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     if (withPass) PASS.forEach((r, k) => {
       const d = sdBox(x, z, r, 0.6);
-      y = Math.max(y, 1.4 * (1 - sm(0, 6, d)));
+      y = Math.max(y, 1.2 * (1 - sm(0, 6, d)));
       if (sdBox(x, z, r) < -0.01) inPass = true;
     });
     // small lumps
@@ -111,7 +111,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const c = r.earth ? earthC : grassC.clone().lerp(darkGrass, 0.5 + 0.5 * Math.sin(x * 0.7 + z * 0.4));
       col.push(c.r, c.g, c.b);
     }
-    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g;
+    g.computeVertexNormals(); { const n = g.attributes.normal; for (let i = 0; i < p.count; i++) { const k = 0.62 + 0.38 * Math.pow(Math.max(0, n.getY(i)), 2); col[i * 3] *= k; col[i * 3 + 1] *= k; col[i * 3 + 2] *= k; } } g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g;
   };
   const geoFlat = patchGeo(() => ({ y: 0, earth: false }));
   const geoH1 = patchGeo((x, z) => moundH(x, z, [0], false));
@@ -142,7 +142,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const o = new THREE.Object3D(), c = new THREE.Color(); tufts.forEach((q, i) => { o.position.set(...q.p); o.rotation.set(0, q.ry, q.rz); o.scale.set(...q.s); o.updateMatrix(); tuftM.setMatrixAt(i, o.matrix); tuftM.setColorAt(i, c.set(q.c)); }); tuftM.instanceColor.needsUpdate = true; }
   tuftM.castShadow = true; tuftM.receiveShadow = true; scene.add(tuftM);
   const rocks = [];
-  for (let k = 0; k < 160; k++) { const x = -70 + rT() * 140, z = -34 + rT() * 70; if (!(z < -25.5 || tuftOK(x, z))) continue; const s = 0.3 + rT() * 0.9; rocks.push({ p: [x, Math.max(-0.4, terrH(x, z) < -0.5 ? 0 : terrH(x, z)) + s * 0.15, z], s: [s * 1.4, s * 0.4, s], ry: rT() * 3, c: FLAG[Math.floor(rT() * FLAG.length)] }); }
+  for (let k = 0; k < 160; k++) { const x = -70 + rT() * 140, z = -34 + rT() * 70; if (!(z < -25.5 || tuftOK(x, z)) || (z > -20 && z < -15)) continue; const s = 0.3 + rT() * 0.9; rocks.push({ p: [x, Math.max(-0.4, terrH(x, z) < -0.5 ? 0 : terrH(x, z)) + s * 0.15, z], s: [s * 1.4, s * 0.4, s], ry: rT() * 3, c: FLAG[Math.floor(rT() * FLAG.length)] }); }
   instBoxes(scene, flagMat, rocks);
 
   // ---------------- walls (instanced flagstone slabs) ----------------
@@ -168,7 +168,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   pw.push(...lineSlabs(-9.1, PZ - 0.5, -9.1, PZ + 0.5, { seed: 7, cols: FLAG }));
   HS.forEach((h, i) => { const [cx, cz] = h.c; const zf = h.door === 0 ? cz - A - WT + 0.1 : cz + A + WT - 0.1, zp = h.door === 0 ? PZ + 1.05 : PZ - 1.05; for (const s of [-1, 1]) pw.push(...lineSlabs(cx + s * 0.8, zf, cx + s * 0.8, zp, { seed: 20 + i * 3 + s, cols: FLAG })); });
   const passM = instBoxes(scene, flagMat, pw);
-  const lintMat = new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.92, color: 0xd8ccb4, transparent: true, opacity: 1 });
+  const lintMat = new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.92, color: 0xc8c6be, transparent: true, opacity: 1 });
   const lints = [];
   for (let x = -9.0; x < 11; x += 0.56) lints.push({ p: [x, 1.36, PZ], s: [0.52, 0.12, 2.25], o: (x + 9) / 20 });
   HS.forEach(h => { const [cx, cz] = h.c; const z0 = h.door === 0 ? cz - A - WT + 0.2 : PZ - 1.15, z1 = h.door === 0 ? PZ + 1.15 : cz + A + WT - 0.2; for (let z = z0 + 0.28; z < z1; z += 0.56) lints.push({ p: [cx, 1.36, z], s: [2.25, 0.12, 0.52], o: 0.5 + (cx + 9) / 40 + Math.abs(z - PZ) / 30 }); });
@@ -177,7 +177,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const c = new THREE.Color(); lints.forEach((q, k) => lintM.setColorAt(k, c.set(q.c))); lintM.instanceColor.needsUpdate = true; }
   const setLints = (fn) => { lints.forEach((q, k) => { const f = fn(q, k); if (f <= 0.001) { bo.position.set(0, -60, 0); bo.scale.setScalar(0.0001); } else { bo.position.set(q.p[0], q.p[1] + (1 - ease.out(f)) * 3.5, q.p[2]); bo.rotation.set(0, (1 - f) * 0.6, 0); bo.scale.set(...q.s); } bo.updateMatrix(); lintM.setMatrixAt(k, bo.matrix); }); lintM.instanceMatrix.needsUpdate = true; };
   // room + passage floors
-  const floorMat = new THREE.MeshStandardMaterial({ color: 0x9a8268, roughness: 1 });
+  const floorMat = new THREE.MeshStandardMaterial({ color: 0x6e5c4a, roughness: 1 });
   HS.forEach(h => { const sh = new THREE.Shape(); const a = A - 0.05, r = RR - WT / 2; sh.moveTo(-a + r, -a); sh.lineTo(a - r, -a); sh.quadraticCurveTo(a, -a, a, -a + r); sh.lineTo(a, a - r); sh.quadraticCurveTo(a, a, a - r, a); sh.lineTo(-a + r, a); sh.quadraticCurveTo(-a, a, -a, a - r); sh.lineTo(-a, -a + r); sh.quadraticCurveTo(-a, -a, -a + r, -a); const g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, floorMat); m.position.set(h.c[0], 0.02, h.c[1]); m.receiveShadow = true; scene.add(m); h.floor = m; });
 
   // ---------------- furniture (local frame: door at -z) ----------------
@@ -397,7 +397,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (si === 9) setLints(q => clamp((t - (wRoof9 - 0.2) - q.o * 2.2) / 0.45));
     else if (si >= 10 && !lintM.userData.full) { setLints(() => 1); lintM.userData.full = true; }
     if (si === 9) lintM.userData.full = false;
-    lintMat.opacity = si === 13 ? 0.28 : 1; lintMat.depthWrite = si !== 13; lintMat.transparent = si === 13;
+    lintMat.opacity = si === 13 ? 0.25 : 1; lintMat.depthWrite = si !== 13;
 
     // ---- furniture ----
     furn.forEach((Fu, i) => {
@@ -546,7 +546,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const c = new THREE.Vector3(); cam.getWorldDirection(c);
     const rainOn = [0, 1, 2, 8, 9].includes(si);
     rain.visible = rainOn;
-    if (rainOn) { c.multiplyScalar(si === 0 ? 3 : 4).add(cam.position); rain.userData.update(t, c, si === 0 ? 8 : 10, si === 0 ? 0.6 : 1, [si === 0 ? -9 : 5, -12, 1], 0.2); }
+    if (rainOn) { c.multiplyScalar(si === 0 ? 3 : si >= 8 ? 7 : 4).add(cam.position); rain.userData.update(t, c, si === 0 ? 8 : 10, si === 0 ? 0.6 : 1, [si === 0 ? -9 : 5, -12, 1], 0.2); }
     // wind streaks: hook (fast, past camera), hut (S2), through H1 (S5), sand storm (S16)
     streaks.forEach((m, k) => {
       streakMat.color.set(0xffffff); m.rotation.set(0, 0, 0);
@@ -589,15 +589,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S6-S7 mound rises, then cold arrows bounce off
   dir.follow(T0(6), (t, u) => { const k = clamp((t - T0(6)) / (T1(7) - T0(6))); const a = lerp(0.9, 2.6, k), R = lerp(11.5, 9.0, k); return { pos: [Math.sin(a) * R, lerp(5.0, 7.0, k), 1.8 + Math.cos(a) * R], look: [0, lerp(0.8, 0.6, k), 1.8] }; });
   // S8 storm: follow the walker along the open passage
-  dir.follow(T0(8), (t, u) => { const f = prog(t, T0(8) + 0.1, T1(8) - T0(8) + 0.3, ease.linear); const { p } = pathAt(walkPts, f); return { pos: [p.x - 1.4 + u * 0.8, 6.4, p.z + 3.4], look: [p.x + 0.4, 0.0, p.z - 0.4] }; });
+  dir.follow(T0(8), (t, u) => { const f = prog(t, T0(8) + 0.1, T1(8) - T0(8) + 0.3, ease.linear); const { p } = pathAt(walkPts, f); return { pos: [p.x - 4.0 + u * 2.0, 10.5, p.z + 7.5], look: [p.x + 0.3, 0.0, p.z - 1.0] }; });
   // S9 lintels drop: dolly along the passage
-  dir.follow(T0(9), (t, u) => ({ pos: [lerp(-6.5, 5.5, u), lerp(7.2, 6.4, u), PZ + lerp(4.2, 3.6, u)], look: [lerp(-3.5, 6.0, u), 0.3, PZ - 0.6] }));
+  dir.follow(T0(9), (t, u) => ({ pos: [lerp(-7.0, 4.0, u), lerp(9.8, 9.0, u), PZ + lerp(7.0, 6.2, u)], look: [lerp(-4.0, 5.0, u), 0.0, PZ - 1.0] }));
   // S10-S11 inside H1: furniture flies in, beds
   dir.follow(T0(10), (t, u) => { const k = clamp((t - T0(10)) / (T1(11) - T0(10))); const a = lerp(-2.6, -3.9, k), R = lerp(3.6, 2.6, k); return { pos: [Math.sin(a) * R, lerp(3.9, 3.2, k), 1.8 + Math.cos(a) * R], look: [0, 0.5, 1.9] }; });
   // S12 dresser close-up
   dir.follow(T0(12), (t, u) => ({ pos: [lerp(-1.2, 0.9, u), lerp(1.7, 1.45, u), 1.8 + lerp(0.0, 0.4, u)], look: [lerp(-0.2, 0.15, u), 0.9, 1.8 + 2.0] }));
   // S13 Gus flutters along the see-through passage and pops into H2
-  dir.follow(T0(13), (t, u) => { const f = prog(t, T0(13) + 0.05, wPops - T0(13) - 0.05, ease.linear); const { p } = pathAt(gusPts, Math.min(f, 1)); const g2 = prog(t, wPops - 0.9, 1.0, ease.inOut); const pos = [lerp(p.x + 1.5, -6.3, g2), lerp(4.0, 3.2, g2), lerp(p.z + 1.6, 4.1, g2)]; return { pos, look: [lerp(p.x - 0.8, -8, g2), lerp(0.3, 0.4, g2), lerp(p.z, 1.5, g2)] }; });
+  dir.follow(T0(13), (t, u) => { const f = prog(t, T0(13) + 0.05, wPops - T0(13) - 0.05, ease.linear); const { p } = pathAt(gusPts, Math.min(f, 1)); const g2 = prog(t, wPops - 0.9, 1.0, ease.inOut); const pos = [lerp(p.x + 1.3, -6.3, g2), lerp(4.6, 3.2, g2), lerp(p.z + 1.0, 4.1, g2)]; return { pos, look: [lerp(p.x - 0.8, -8, g2), lerp(0.3, 0.4, g2), lerp(p.z, 1.5, g2)] }; });
   // S14 hearth + drain
   dir.follow(T0(14), (t, u) => { const a = lerp(-0.4, 0.5, u), R = lerp(3.0, 2.4, u); return { pos: [lerp(-1.1, 1.2, u), lerp(3.0, 2.7, u), lerp(0.0, 0.3, u)], look: [0.3, 0.1, 1.3] }; });
   // S15 roof goes on H1

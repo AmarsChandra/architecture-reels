@@ -4,7 +4,7 @@
 // Main block on old mill piers at x -10..10, z -38..-20. Bridge (5 arches) z -20..44, gallery z -20..40 on top (deck y = 8).
 import { withFollow, screenPlace, toScreen, inst, setRod, unitRod } from './lib.js';
 
-const DEBUG = true;   // logs Gus's screen box in the final shot (console.error) when true
+const DEBUG = false;   // logs Gus's screen box in the final shot (console.error) when true
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, hemi, setGolden } = stage;
@@ -343,8 +343,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gusHop = t => {
     const u = Math.max(0, t - T0(15) - 0.3), n = Math.floor(u / HOP), f = (u % HOP) / HOP;
     const col = k => { const m = k % 10; return m <= 5 ? m : 10 - m; };   // 0..5..0
-    const c0 = col(n), c1 = col(n + 1);
-    const x = lerp(-2.5 + c0, -2.5 + c1, ease.inOut(f)), z = lerp(G0 + 2.5 + n, G0 + 3.5 + n, ease.inOut(f));
+    const c0 = col(n + 1), c1 = col(n + 2);
+    const x = lerp(-2.5 + c0, -2.5 + c1, ease.inOut(f)), z = lerp(G0 + 5.5 + n, G0 + 6.5 + n, ease.inOut(f));
     return { pos: V3(x, F1 + 0.08 + Math.sin(f * Math.PI) * 0.7, z), dx: c1 - c0, n, f };
   };
 

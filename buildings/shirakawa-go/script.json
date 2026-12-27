@@ -31,15 +31,15 @@
    "visual": "frame shakes, wind streaks, ground trembles, a nailed joint snaps"
   },
   {
-   "text": "Easy fix. No nails. Beams are lashed with straw rope, so joints flex instead of snapping.",
+   "text": "Easy fix. No nails. Beams are lashed with straw rope, so joints flex, not snap.",
    "visual": "close on a joint, rope wraps itself around the beams, NO NAILS label, then the frame sways and springs back"
   },
   {
-   "text": "But flat fields are scarce, so the giant attic becomes a silkworm farm, floor after floor.",
+   "text": "But flat fields are scarce, so the giant attic becomes a silkworm farm.",
    "visual": "steep slopes with tiny fields, then cutaway attic: floors slide in, trays of white silkworms appear, SILKWORM FARM label"
   },
   {
-   "text": "Now the fun part. Warmth and smoke from the hearth rise through slatted floors, keeping the worms dry.",
+   "text": "Now the fun part. Hearth warmth and smoke rise through slatted floors, keeping the worms dry.",
    "visual": "hearth fire flickers, warm air wisps rise through slatted floors past the trays"
   },
   {
@@ -47,7 +47,7 @@
    "visual": "beams darken, bugs fly away, thatch dries, BUG REPELLENT label"
   },
   {
-   "text": "Then you turn every house so its gable ends face north and south.",
+   "text": "Then you turn every single house so its gable ends face north and south.",
    "visual": "map view, houses rotate in place to line up along the river, compass N S"
   },
   {
