@@ -168,16 +168,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   // air streams in block A (local coordinates)
   const coolPaths = [];
-  for (let k = 0; k < 6; k++) for (let f = 0; f < 7; f++) { const x = -35 + 14 * k, y = SH + f * FH - 0.01; coolPaths.push([V3(x, 2.2, -12), V3(x, 2.2, -5.2), V3(x, y, -5.2), V3(x + 1.5, y, 5.4)]); }
-  const coolFlow = flow(A.g, coolPaths, { per: 5, r: 0.26, color: 0x4fb3ff, speed: 0.33 });
+  for (let k = 0; k < 6; k++) for (let f = 0; f < 7; f++) { const x = -35 + 14 * k, y = SH + f * FH - 0.01; coolPaths.push([V3(x, 2.2, -12), V3(x, 2.2, -5.2), V3(x, y + 0.9, -5.2), V3(x + 1.5, y + 0.9, 5.4), V3(x + 1.5, y + 2.2, 5.6)]); }
+  const coolFlow = flow(A.g, coolPaths, { per: 5, r: 0.5, color: 0xeefaff, speed: 0.3 }); coolFlow.renderOrder = 3;
   const warmPaths = [];
   for (const c of A.chims) for (const f of [1, 3, 5]) { const { x, z } = c.userData, y = SH + f * FH; warmPaths.push([V3(x + 2.2, y + 1.2, z * 1.5), V3(x, y + 2.6, z), V3(x, HB + 0.4, z), V3(x, CHIM_TOP, z), V3(x + 1.6, CHIM_TOP + 6, z)]); }
-  const warmFlow = flow(A.g, warmPaths, { per: 4, r: 0.3, color: 0xff6a2a, speed: 0.28 });
+  const warmFlow = flow(A.g, warmPaths, { per: 4, r: 0.34, color: 0xff6a2a, speed: 0.28 }); warmFlow.renderOrder = 3;
   const puffPathsB = B.chims.map(c => [V3(c.userData.x, HB + 2, c.userData.z), V3(c.userData.x, CHIM_TOP, c.userData.z), V3(c.userData.x - 1.6, CHIM_TOP + 6, c.userData.z)]);
   const puffB = flow(B.g, puffPathsB, { per: 4, r: 0.3, color: 0xff6a2a, speed: 0.4 });
   const sunPaths = [];
   for (let k = 0; k < 16; k++) for (const f of [1, 3, 5]) { const x = -37 + k * 4.9; sunPaths.push([V3(x + 8, SH + f * FH + 14, 26), V3(x + 2, SH + f * FH + 3, 9), V3(x, SH + f * FH + 0.1, 3)]); }
-  const sunFlow = flow(A.g, sunPaths, { per: 3, r: 0.32, color: 0xff4a1e, speed: 0.5 });
+  const sunFlow = flow(A.g, sunPaths, { per: 3, r: 0.32, color: 0xff4a1e, speed: 0.5 }); sunFlow.renderOrder = 3;
   const nightPaths = [];
   for (let k = 0; k < 14; k++) { const x = -39 + k * 6; nightPaths.push([V3(x + 10, 26, 80), V3(x + 4, 9, 40), V3(x, 2.4, 20), V3(x, 2.2, 13.2)]); }
   const nightFlow = flow(scene, nightPaths, { per: 8, r: 0.38, color: 0x7cc8ff, speed: 0.3 });
@@ -327,7 +327,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (c.ax === 'x') { c.c.position.set(s, 0, c.ln.z); c.c.visible = !(c.ln.z === 35 && t >= T0(18) - 0.05); }
       else c.c.position.set(c.ln.x, 0, wrap(c.x0 + c.ln.v * c.sp * t, -300, 300));
     });
-    walkers.forEach(w => { w.p.position.x = wrap(w.x0 + w.v * t, -330, 330); w.p.visible = !(inS(t, 16) && w.p.position.z > 0 && w.p.position.z < 24 && Math.abs(w.p.position.x + 4) < 9); w.p.position.y = Math.abs(Math.sin(t * 7 + w.ph)) * 0.09; });
+    walkers.forEach(w => { w.p.position.x = wrap(w.x0 + w.v * t, -330, 330); w.p.visible = !(inS(t, 16) && w.p.position.z > 0 && w.p.position.z < 28 && Math.abs(w.p.position.x + 4) < 12); w.p.position.y = Math.abs(Math.sin(t * 7 + w.ph)) * 0.09; });
 
     // glass box: rises S1, bakes S2, sinks at S5
     const gbUp = prog(t, T0(1) + 0.1, 1.5, ease.out), gbDown = prog(t, T0(5) + 0.2, 1.2, ease.in);
@@ -343,7 +343,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const rise = prog(t, T0(5) + 0.7, 2.0, ease.out), zA = zAt(t);
     [A, B].forEach((b, i) => { b.g.visible = t >= T0(5) + 0.6; b.g.scale.y = Math.max(0.001, rise); b.g.position.z = i === 0 ? zA : -zA; });
     const xr = xray(t);
-    A.shellMats.forEach(m => setTr(m, xr > 0, 1 - 0.82 * xr));
+    A.shellMats.forEach(m => setTr(m, xr > 0, 1 - 0.88 * xr));
     interior.visible = xr > 0.05;
     const h = heat(t);
     massMat.color.copy(NEU).lerp(h >= 0 ? HOT : COLD, Math.abs(h));
@@ -442,7 +442,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     y = clamp(y, -0.92, 0.9 - hh); x = clamp(x, -0.85, 0.5);
     screenPlace(b, cam_, x, y, frac, pk(t, t0, pd));
   };
-  const top = (o, t, t0, t1, frac = 0.075, oy = 0.76) => { if (t < t0 || t >= t1) { o.visible = false; return; } screenPlace(o, cam_, 0, oy, frac, pk(t, t0)); };
+  const top = (o, t, t0, t1, frac = 0.085, oy = 0.76) => { if (t < t0 || t >= t1) { o.visible = false; return; } screenPlace(o, cam_, 0, oy, frac, pk(t, t0)); };
   const post = (t, cam) => {
     cam_ = cam;
     top(Lb.cost, t, wt(/power/i, 2), T0(3), 0.1);
@@ -458,9 +458,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     top(Lb.atrium, t, T0(14) + 1.8, T0(15), 0.065);
     // bars: labels above their bar tops, out of the caption band
     if (t >= T0(15) + 0.6 && t < T0(16)) {
-      const [rx, ry] = toScreen(V3(-15, barRed.scale.y + 0.6, 27.6), cam), fr = 0.06;
+      const [rx, ry] = toScreen(V3(-15, barRed.scale.y + 0.6, 27.6), cam), fr = 0.08;
       screenPlace(Lb.acb, cam, clamp(rx, -0.6, 0.6), clamp(Math.max(ry + fr, BAND_HI + fr + 0.02), -0.9, 0.86), fr, pk(t, T0(15) + 0.6));
-      if (t >= wt(/tenth/i, 15)) { const [gx, gy] = toScreen(V3(-8, barGreen.scale.y + 0.4, 27.6), cam); screenPlace(Lb.tenth, cam, clamp(gx, -0.6, 0.6), Math.min(gy + fr, BAND_LO - fr - 0.02), 0.07, pk(t, wt(/tenth/i, 15))); } else Lb.tenth.visible = false;
+      if (t >= wt(/tenth/i, 15)) { const [gx, gy] = toScreen(V3(-8, barGreen.scale.y + 0.4, 27.6), cam); screenPlace(Lb.tenth, cam, clamp(gx, -0.6, 0.6), Math.min(gy + fr, BAND_LO - fr - 0.02), fr, pk(t, wt(/tenth/i, 15))); } else Lb.tenth.visible = false;
     } else { Lb.acb.visible = false; Lb.tenth.visible = false; }
     if (t >= T0(16) + 0.5 && t < T0(17)) top(Lb.costTenth, t, wt(/tenth/i, 16) - 0.1, T0(17), 0.06); else Lb.costTenth.visible = false;
     top(Lb.title, t, T0(17) + 0.5, T0(18), 0.085, 0.74); top(Lb.sub, t, T0(17) + 1.0, T0(18), 0.06, 0.45);
@@ -500,7 +500,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(6), lin([-46, 17, 44], [26, 12, 38], [-28, 12, 4], [40, 11, 4], ease.linear));
   dir.follow(T0(7), (t, u) => { const k = K(u), a = lerp(0.35, 1.15, k), r = lerp(52, 40, k); return { pos: [42 + Math.sin(a) * r * 0.9, lerp(9, 18, k), 6 + Math.cos(a) * r], look: [lerp(24, 34, k), 11, 4] }; });
   dir.follow(T0(8), lin([112, 24, 38], [56, 13, 36], [0, 11, 0], [-4, 8, 8]));
-  dir.follow(T0(9), lin([-38, 13, 38], [10, 17, 34], [-22, 9, 3], [20, 11, 2], ease.linear));
+  dir.follow(T0(9), lin([-62, 15, 52], [2, 20, 50], [-26, 10, 2], [12, 11, 0], ease.linear));
   dir.follow(T0(10), (t, u) => { const k = K(u); return { pos: [lerp(-14, 26, k), lerp(5, 44, k), lerp(34, 42, k)], look: [lerp(-4, 6, k), lerp(17, 31, k), lerp(5, 2, k)] }; });
   dir.add({ t0: T0(12), orbit: { center: [0, HB, 0], radius: 58, radius2: 46, height: 30, height2: 20, a0: 0.7, a1: -0.55, lookY: 3 }, push: 0 });
   dir.follow(T0(13), (t, u) => {

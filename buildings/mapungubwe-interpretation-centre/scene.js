@@ -134,6 +134,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // site visitors + game-drive cars (late beats)
   const visitors = [], rV = rng(12);
   for (let n = 0; n < 26; n++) visitors.push({ p: kit.person(scene, [0, 0, 0]), z0: rV() * 18, x: (rV() - 0.5) * 2.2, v: 0.9 + rV() * 0.6, ph: rV() * 6 });
+  const strollers = []; for (let n = 0; n < 10; n++) strollers.push({ p: kit.person(scene, [0, 0, 0]), x0: n * 3.7, z: 4.5 + (n % 3) * 1.3, v: (n % 2 ? 1 : -1) * (1.1 + (n % 4) * 0.2), ph: n });
   const parked = []; for (let k = 0; k < 5; k++) parked.push(kit.car(scene, [16 + k * 4.6, 0, 38.5], style.PALETTE.cars[k], Math.PI / 2));
   const roadCars = []; for (let k = 0; k < 4; k++) roadCars.push({ c: kit.car(scene, [0, 0, 35.6], style.PALETTE.cars[(k + 2) % 7], Math.PI), x0: k * 70 });
   // elephants
@@ -262,6 +263,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     });
     // visitors walk up the entrance path (S16 on)
     visitors.forEach((v, k) => { v.p.visible = t >= T0(16); v.p.position.set(v.x, 0.25 + Math.abs(Math.sin(t * 7 + v.ph)) * 0.07, 30 - wrap(v.z0 + v.v * t, 0, 22)); });
+    strollers.forEach(w => { w.p.visible = t >= T0(17); w.p.position.set(wrap(w.x0 + w.v * t, -14, 24), 0.12 + Math.abs(Math.sin(t * 7 + w.ph)) * 0.07, w.z + (w.p.position.x > -8 && w.p.position.x < 8 ? 6 : 0)); });
     // confetti
     conf.visible = inS(t, 16);
     if (conf.visible) { const M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(); const dt = t - T0(16); for (let i = 0; i < confN; i++) { const [x, y, ph, sp] = confSeed[i]; const yy = y - ((dt * (2 + sp * 0.3)) % 14); e.set(t * 3 + ph, t * 2 + ph, 0); q.setFromEuler(e); M.compose(V3(x + Math.sin(t * 2 + ph) * 0.6, Math.max(0.05, yy), 12 + (i % 7) * 0.8), q, V3(2.2, 2.2, 2.2)); conf.setMatrixAt(i, M); } conf.instanceMatrix.needsUpdate = true; }
@@ -284,7 +286,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(14)) tileP = TILE_ROOF.clone();
     heroTile.position.copy(tileP); heroTile.rotation.set(0, 0, tileR);
     heroTile.visible = t >= T0(4) && (t < T0(14) || false);
-    if (t >= T0(18) - 0.01) { gp = GUS_END.clone(); flap = false; rotY = gusEndRot + Math.sin(t * 1.8) * 0.1; gs = GS; }
+    if (t >= T0(18) - 0.01) { gp = GUS_END.clone(); const bob = Math.max(0, Math.sin(t * 7)); gp.x += Math.cos(gusEndRot) * bob * 0.1; gp.z -= Math.sin(gusEndRot) * bob * 0.1; flap = false; rotY = gusEndRot + Math.sin(t * 2.3) * 0.18; gs = GS; }
     gus.visible = !!gp;
     if (gp) { gus.position.copy(gp); gus.rotation.y = rotY; gus.scale.setScalar(gs); gus.userData.flap(t, flap); }
   });
@@ -295,7 +297,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const orbitF = (cx, cy, cz, r0, r1, h0, h1, a0, a1, ly = 0) => (t, u) => { const k = K(u), an = lerp(a0, a1, k), r = lerp(r0, r1, k); return { pos: [cx + Math.sin(an) * r, cy + lerp(h0, h1, k), cz + Math.cos(an) * r], look: [cx, cy + ly, cz] }; };
   const GS = 1.0;
   let gusEndRot = 0;
-  const GUS_NDC = 0.48, GUS_D0 = 9.4, GUS_D1 = 8.8, END_A0 = 0.62, END_A1 = 0.42;
+  const GUS_NDC = 0.48, GUS_D0 = 9.4, GUS_D1 = 8.8, END_A0 = 1.0, END_A1 = 0.25;
   const finalCam = (t, u) => {
     const g = GUS_END.clone(); g.y += 0.6 * GS;
     const an = lerp(END_A0, END_A1, u), d = lerp(GUS_D0, GUS_D1, u);
@@ -376,7 +378,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S2 baking box + thermometer (one shot)
   dir.follow(T0(2), lin([16, 12, 26], [-6, 6.5, 26], [0, 6, 0], [-15, 7.5, 13]));
   // S3 hilltop ruins
-  dir.follow(T0(3), orbitF(HX, 0, HZ, 60, 47, 44, 37, 0.95, 0.35, 20));
+  dir.follow(T0(3), (t, u) => { const k = K(u), an = lerp(1.25, 0.15, k), r = lerp(48, 21, k); return { pos: [HX + Math.sin(an) * r, 27 + lerp(13, 4.6, k), HZ + Math.cos(an) * r], look: [HX + Math.sin(an - 0.5) * 6, 27 + lerp(-2, 1.2, k), HZ + Math.cos(an - 0.5) * 6] }; });
   // S4-S5 soil, diggers, then the presses
   dir.follow(T0(4), (t, u) => {
     if (t < T0(5)) { const k = K((t - T0(4)) / D(4)); return { pos: [lerp(35, 40.5, k), lerp(2.4, 3.4, k), lerp(-6.5, -3.5, k)], look: [36, lerp(1.0, 1.6, k), 2] }; }

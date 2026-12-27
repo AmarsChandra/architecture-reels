@@ -210,6 +210,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cape = kit.box(royal.g, [0.5, 0.9, 0.5], 0xa3262a, [-0.3, 1.9, 0]);
   const libCart = cart(kit, tower, 0x8a5a33); const libH = horse(kit, libCart.g, 0x5a3a24); libH.g.position.x = 3.2;
   for (let k = 0; k < 4; k++) kit.box(libCart.load, [0.6, 0.5, 0.5], 0x6b3f8f, [-0.7 + k * 0.48, 0, (k % 2) * 0.4 - 0.2]);
+  const deckers = []; for (let k = 0; k < 9; k++) deckers.push({ p: kit.person(tower, [0, 0, 0]), a0: k / 9 * Math.PI * 2, v: (k % 2 ? 1 : -1) * (0.18 + (k % 3) * 0.05), r: 4.2 + (k % 3) * 0.4 });
   const patchH = horse(kit, tower, 0x9a6a3e, 1.0); const patchLead = kit.person(tower, [0, 0, 0]);
 
   // brick patch (S10): bricks set on edge pop in row by row
@@ -348,6 +349,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const inside = inS(t, 2) || inR(t, 8, 11) || inS(t, 15);
     lamp.intensity = inside ? (inS(t, 15) ? 12 : 22) : 0;
 
+    deckers.forEach((d, k) => { d.p.visible = t >= T0(16); if (!d.p.visible) return; const a = d.a0 + d.v * t; d.p.position.set(Math.cos(a) * d.r, H + Math.abs(Math.sin(t * 6 + k)) * 0.08, -Math.sin(a) * d.r); });
     // Gus: gag S14, final S18
     let gp = null, rotY = 0, flap = false;
     if (inS(t, 14)) {
@@ -359,18 +361,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.rotation.z = -lean * 0.25 + (u > 2.6 ? Math.sin(u * 14) * 0.05 * Math.max(0, 1 - (u - 2.6)) : 0);
       gp.x -= lean * 0.15;
     } else gus.rotation.z = 0;
-    if (t >= T0(18) - 0.01) { gp = GUS_END.clone(); flap = false; rotY = gusEndRot + Math.sin(t * 1.8) * 0.08; }
+    if (t >= T0(18) - 0.01) { gp = GUS_END.clone(); flap = false; rotY = gusFaceRot(t) + Math.sin(t * 1.8) * 0.08; }
     gus.visible = !!gp;
-    if (gp) { gus.position.copy(gp); gus.rotation.y = rotY; gus.userData.flap(t, flap); }
+    if (gp) { gus.position.copy(gp); gus.rotation.y = rotY; gus.userData.flap(t, flap); if (t >= T0(18)) { gus.position.y += Math.abs(Math.sin(t * 4.2)) * 0.06; gus.rotation.z = Math.sin(t * 4.2) * 0.06; } }
     if (t >= T0(18) - 0.01) gus.children.forEach(o => { if (o.userData.side) o.rotation.x = 1.3 * o.userData.side; });
     moon.visible = inS(t, 14);
     if (moon.visible) { const k = prog(t, T0(14) + 2.3, 0.6, ease.back); moon.scale.setScalar(lerp(1, 0.22, k)); }
     // flock behind Gus in the final shot
     flock.forEach((p, k) => { p.visible = t >= T0(18); if (!p.visible) return; const u = t - T0(18);
-      const base = GUS_END.clone().add(V3(Math.cos(GA) * (14 + k * 5), -2 + k * 1.8, -Math.sin(GA) * (14 + k * 5)));
-      const side = V3(Math.sin(GA), 0, Math.cos(GA));
-      p.position.copy(base).addScaledVector(side, -14 + ((u * (5 + k) + k * 9) % 28)); p.position.y += Math.sin(u * 3 + k) * 0.4;
-      p.rotation.y = GA + Math.PI / 2 + Math.PI; p.userData.flap(t + k, true); });
+      const a = finalA(t), out = V3(Math.cos(a), 0, -Math.sin(a)), side = V3(Math.sin(a), 0, Math.cos(a));
+      p.position.set(0, H + 4.5 + k * 1.3, 0).addScaledVector(out, 1 - k * 2.5).addScaledVector(side, -10 + ((u * (6 + k * 1.5) + k * 6) % 20)); p.position.y += Math.sin(u * 3 + k) * 0.4;
+      p.rotation.y = Math.atan2(-side.z, side.x); p.userData.flap(t + k, true); });
   });
 
   // ---------------- camera ----------------
@@ -382,21 +383,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const corridor = (th, r = 4.0, dy = 1.7, ahead = 0.8, lr = 4.0, ldy = 1.2) => ({ pos: P(r, th, dy).toArray(), look: P(lr, th + ahead, ldy).toArray() });
 
   let gusEndRot = 0;
-  const GUS_NDC = 0.46, GUS_D0 = 5.0, GUS_D1 = 4.5;
+  const GUS_NDC = 0.46;
+  const finalU = t => K(clamp((t - T0(18)) / (timing.duration - T0(18))));
+  const finalA = t => GA + lerp(-0.6, 0.5, finalU(t));                // camera bearing from Gus (outside the tower)
   const finalCam = (t, u) => {
     const g = GUS_END.clone(); g.y += 0.735 * GS;
-    const a = GA + Math.PI + lerp(0.32, 0.2, u), d = lerp(GUS_D0, GUS_D1, u);
-    const back = V3(Math.cos(a), 0, -Math.sin(a));          // from Gus toward the camera (into the deck)
+    const a = finalA(t), d = lerp(5.2, 4.85, finalU(t));
+    const back = V3(Math.cos(a), 0, -Math.sin(a));
     const pos = g.clone().addScaledVector(back, d); pos.y += 0.3 * d;
     const v = g.clone().sub(pos), Lh = Math.hypot(v.x, v.z);
     const pitch = Math.atan2(v.y, Lh) + Math.atan(GUS_NDC * Math.tan(THREE.MathUtils.degToRad(25)));
     const look = pos.clone().add(V3(v.x / Lh * Math.cos(pitch), Math.sin(pitch), v.z / Lh * Math.cos(pitch)).multiplyScalar(10));
     return { pos: pos.toArray(), look: look.toArray() };
   };
-  { // Gus faces ~45 degrees off the camera direction so his face and one side show
-    const a = GA + Math.PI + 0.26; const toCam = V3(Math.cos(a), 0, -Math.sin(a)); const f = toCam.clone().applyAxisAngle(V3(0, 1, 0), 0.75);
-    gusEndRot = Math.atan2(-f.z, f.x);
-  }
+  const gusFaceRot = t => { const a = finalA(t); const toCam = V3(Math.cos(a), 0, -Math.sin(a)); const f = toCam.applyAxisAngle(V3(0, 1, 0), 0.75); return Math.atan2(-f.z, f.x); };
 
   // post: cutaway plane, hall plane, screen-space labels and bubbles
   const headW = () => { gus.updateMatrixWorld(); return V3(0.68, 1.2, 0).applyMatrix4(gus.matrixWorld); };
@@ -456,15 +456,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(3), (t, u) => { const tt = clamp((t - T0(3)) / (T0(5) - T0(3))); const k = K(tt); const a = lerp(-0.3, -3.0, k), r = lerp(27, 22, k), h = lerp(6, 34, k);
     return { pos: [Math.sin(a) * r, h, Math.cos(a) * r], look: [0, lerp(10, 22, k), 0] }; });
   dir.follow(T0(5), (t, u) => { const th = 2 * Math.PI * 2.0 + 2.3 + (t - T0(5)) * 0.62; const a = th + lerp(-0.55, -0.2, K(u)); const c = P(4, th); return { pos: [Math.cos(a) * 13, c.y + 2.6, -Math.sin(a) * 13], look: [c.x, c.y + 1.2, c.z] }; });
-  dir.follow(T0(6), orbitF(0, 0, 0, 24, 19, 10, 16, -1.2, -0.3, 12));
-  dir.follow(T0(7), orbitF(0, 0, 0, 30, 24, 26, 18, -2.4, -1.5, 15));
+  dir.follow(T0(6), orbitF(0, 0, 0, 17, 15, 10, 16, -1.2, -0.3, 12));
+  dir.follow(T0(7), orbitF(0, 0, 0, 25, 19, 26, 19, -2.4, -1.5, 15));
   dir.follow(T0(8), (t, u) => { const tt = clamp((t - T0(8)) / (T0(10) - T0(8))); const th = ARW_TH - 0.9 + tt * 0.9; return corridor(th, 4.3, 1.9, 0.9, 3.0, 0.4); });
   dir.follow(T0(10), (t, u) => { const th = TB - 0.65 + K(u) * 0.55; return { pos: P(4.3, th, 0.7).toArray(), look: P(3.8, th + 0.55, 0.0).toArray() }; });
   dir.follow(T0(11), (t, u) => { const th = ROY_TH + (t - T0(11)) * 0.5 + lerp(1.1, 0.75, K(u)); const c = P(4.0, th, 1.3); const l = P(4.2, ROY_TH + (t - T0(11)) * 0.5, 1.6); return { pos: c.toArray(), look: l.toArray() }; });
   dir.follow(T0(12), lin([34, LIBY + 6, 40], [24, LIBY + 3.5, 30], [8, LIBY + 1, -1], [16, LIBY + 1.5, -1]));
-  dir.follow(T0(13), orbitF(0, 0, 0, 60, 52, 30, 36, -1.0, -0.45, 19));
+  dir.follow(T0(13), orbitF(0, 0, 0, 56, 46, 30, 36, -1.1, -0.3, 19));
   // S14 gag: from the deck looking out at Gus and the lens, moon behind
-  const gagCam = (t, u) => { const k = K(u); return { pos: [lerp(3.4, 2.5, k), H + lerp(3.3, 3.0, k), lerp(3.6, 4.4, k)], look: [-0.3, H + 2.5, 7.0] }; };
+  const gagCam = (t, u) => { const k = K(u); return { pos: [lerp(4.4, 2.2, k), H + lerp(3.6, 2.9, k), lerp(2.8, 4.7, k)], look: [-0.3, H + 2.5, 7.0] }; };
   dir.follow(T0(14), gagCam);
   { const c = gagCam(0, 0.5); const p = V3(...c.pos), l = V3(...c.look); const dv = l.clone().sub(p).normalize(); moon.position.copy(p).addScaledVector(dv, 260); moon.position.y += 55; }
   dir.follow(T0(15), (t, u) => { const k = K(u); const a = t * 0.5; return { pos: [0.15, lerp(32.5, 30.5, k), 0.12], look: [Math.cos(a) * 0.55, 0, -Math.sin(a) * 0.55] }; });
