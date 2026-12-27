@@ -116,7 +116,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     train.position.set(-400 + ((t * 22) % 800), 0.2, -53);
     boats.forEach(b => { b.g.position.set(-200 + ((((b.x0 + b.v * t) % 400) + 400) % 400), 0, b.z); b.g.rotation.y = b.v > 0 ? 0 : Math.PI; });
     walkers.forEach((w, n) => { w.p.position.set(-150 + ((((w.x0 + 150) + w.v * t) % 300) + 300) % 300, Math.abs(Math.sin(t * 8 + n)) * 0.06, w.z); });
-    plotCrowd.forEach((p, n) => { const x0 = p.userData.x0 ?? (p.userData.x0 = p.position.x); p.position.x = -20 + (((x0 + 20) + t * (0.9 + (n % 4) * 0.3) * (n % 2 ? 1 : -1)) % 50 + 50) % 50; });
+    plotCrowd.forEach((p, n) => { p.visible = !inS(t, 13); const x0 = p.userData.x0 ?? (p.userData.x0 = p.position.x); p.position.x = -20 + (((x0 + 20) + t * (0.9 + (n % 4) * 0.3) * (n % 2 ? 1 : -1)) % 50 + 50) % 50; });
   });
 
   // ---------------- naive fat tower (S0-S4) ----------------
@@ -310,10 +310,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // sun beams + breeze arrows
   const beamM = kit.mat(0xffe7a0, { unique: true, transparent: true, opacity: 0.0, emissive: 0xffd070, emissiveIntensity: 0.8 });
   const beams = [];
-  for (const s of [-1, 1]) for (const f of [0, 2]) { const b = new THREE.Mesh(new THREE.BoxGeometry(6, 1.6, 5), beamM); b.position.set(0, f * FL + 1.4, s * 5.0); b.rotation.x = s * 0.5; sec.add(b); beams.push(b); }
+  for (const s of [-1, 1]) for (const f of [0, 2]) { const b = new THREE.Mesh(new THREE.BoxGeometry(5, 0.7, 5), beamM); b.position.set(0.5, f * FL + 1.5, s * 5.0); b.rotation.x = s * 0.5; sec.add(b); beams.push(b); }
   beamM.depthWrite = false;
   const breeze = [];
-  for (let n = 0; n < 8; n++) { const a = arrow(kit, sec, 0xffffff, 0.32); a.rotation.y = Math.PI / 2; a.userData.n = n; a.visible = false; breeze.push(a); }
+  for (let n = 0; n < 8; n++) { const a = arrow(kit, sec, 0x7fd3ff, 0.36); a.rotation.y = Math.PI / 2; a.userData.n = n; a.visible = false; breeze.push(a); }
 
   // ---------------- lift cab (S12 gag) ----------------
   const cab = new THREE.Group(); scene.add(cab); cab.visible = false;
@@ -322,9 +322,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(cab, [3.4, 0.2, 3.0], 0x7d848b, [0, 2.8, 0]);
   kit.box(cab, [3.4, 2.6, 0.12], 0xd8dde2, [0, 0.2, -1.45]);
   for (const s of [-1, 1]) kit.box(cab, [0.12, 2.6, 3.0], 0xc9ced3, [s * 1.65, 0.2, 0]);
-  kit.box(cab, [1.0, 2.0, 0.08], 0x3a3e44, [0.9, 0.5, -1.38]);
+  kit.box(cab, [1.3, 2.1, 0.08], 0x3a3e44, [-0.5, 0.55, -1.38]);
+  const cabLamp = new THREE.PointLight(0xfff4dd, 6, 7, 1.2); cabLamp.position.set(0.6, 2.2, 1.0); cab.add(cabLamp);
   const btns = []; const btnOff = kit.mat(0xe9edf1);
-  for (let f = 0; f < 33; f++) { const col = f % 3, row = Math.floor(f / 3); const m = kit.box(cab, [0.2, 0.14, 0.06], 0, [0.6 + col * 0.3, 0.68 + row * 0.165, -1.32], { material: kit.mat(0xe9edf1, { unique: true, emissive: 0x000000 }) }); m.userData.f = f; btns.push(m); }
+  for (let f = 0; f < 33; f++) { const col = f % 3, row = Math.floor(f / 3); const m = kit.box(cab, [0.26, 0.13, 0.06], 0, [-0.85 + col * 0.35, 0.68 + row * 0.175, -1.32], { material: kit.mat(0xe9edf1, { unique: true, emissive: 0x000000 }) }); m.userData.f = f; btns.push(m); }
   const cabLight = kit.box(cab, [1.4, 0.06, 1.0], 0xfffbe8, [0, 2.74, 0], { emissive: 0xfff2c0, emissiveIntensity: 0.6 });
 
   // ---------------- bush-hammer close-up (S13) ----------------
@@ -342,7 +343,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rough = new THREE.Mesh(roughGeo, roughM); rough.position.set(HW.x - 4.5, 0.1, HW.z + 0.26); hammer.add(rough);
   const worker = new THREE.Group(); hammer.add(worker);
   kit.person(worker, [0, 0, 0], 1.0);
-  kit.box(worker, [0.5, 0.35, 0.5], 0xf2b632, [0, 1.62, 0]);                       // hard hat
+  kit.box(worker, [0.44, 0.16, 0.44], 0xf2b632, [0, 1.64, 0]);                       // hard hat
   kit.box(worker, [0.5, 0.6, 0.45], 0xff8a2b, [0, 0.75, 0]);                        // hi-vis
   const arm = new THREE.Group(); arm.position.set(0, 1.25, -0.2); worker.add(arm);
   kit.box(arm, [0.12, 0.12, 0.75], 0x161616, [0, 0, -0.35], { center: true });
@@ -351,8 +352,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, GS); gus.visible = false;
-  const flapRest = () => gus.children.filter(o => o.isGroup).forEach(w => (w.rotation.x = 0.15 * (w.userData.side || 1)));
-  const GUS_L = 26, GUS_END = V3((BX0 + BX1) / 2 + 0.4, GUS_L * FL + 3.1, 1.0);
+  const flapRest = () => gus.children.filter(o => o.isGroup).forEach(w => (w.rotation.x = 1.1 * (w.userData.side || 1)));
+  const GUS_END = V3(-26.2, SLAB_H + 1.0, SZ + 0.1);
   let gusEndRot = 0;
 
   // ---------------- overlays ----------------
@@ -420,7 +421,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       walkRoute(resA, routeA, kA); walkRoute(resB, routeB, kB);
       const glow = t >= T0(8) ? 0.5 + 0.5 * prog(t, T0(8) + 0.4, 0.6) * (0.75 + 0.25 * Math.sin(t * 5)) : 0;
       winMats.forEach(m => (m.emissiveIntensity = glow * 0.9));
-      beamM.opacity = t >= T0(9) ? 0.35 * prog(t, T0(9), 0.5) : 0;
+      beamM.opacity = t >= T0(9) ? 0.22 * prog(t, T0(9), 0.5) : 0;
       breeze.forEach((a, n) => { a.visible = t >= T0(9); const u = ((t - T0(9)) * 0.55 + n / 8) % 1; a.position.set(-2.2 + (n % 4) * 1.4, (n < 4 ? 2 * FL : 0) + 1.3 + Math.sin(t * 3 + n) * 0.2, lerp(-9, 9, u)); a.userData.mat.opacity = Math.sin(u * Math.PI); a.userData.mat.transparent = true; });
       curtains.forEach(({ c, s }, n) => { c.rotation.x = t >= T0(9) ? -0.15 - 0.55 * (0.6 + 0.4 * Math.sin(t * 7 + n)) : 0.0; });
     }
@@ -460,8 +461,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const row = Math.min(10, Math.floor(pk2 * 11));
       btns.forEach(b => { const r = Math.floor(b.userData.f / 3), lit = r < row || (r === row && pk2 > 0); const isStop = BR.includes(b.userData.f); b.material.emissive.setHex(lit ? (isStop ? 0xffb000 : 0x000000) : 0x000000); b.material.color.setHex(lit ? (isStop ? 0xffd24a : 0xd84a3a) : 0xe9edf1); b.material.emissiveIntensity = 0.9; });
       if (t < tFly) {
-        const hop = t < tPeck ? 0.68 + row * 0.165 - 1.0 * GS : 0;
-        gp = V3(cabBase.x + 0.9, cy + 0.2 + Math.max(0, hop), cabBase.z - 0.5);
+        const hop = t < tPeck ? 0.68 + row * 0.175 - 1.0 * GS : 0;
+        gp = V3(cabBase.x - 0.5, cy + 0.2 + Math.max(0, hop), cabBase.z - 0.5);
         rotY = Math.PI / 2 - 0.3;                      // faces -z (the panel), slightly toward camera
         pitch = t < tPeck ? Math.max(0, Math.sin(t * 22)) * 0.45 : 0;
         flap = t < tPeck && hop > 0.05;
@@ -473,7 +474,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         flap = k < 0.98; rotY = -Math.PI / 2 + 0.4;
       }
     }
-    if (t >= T0(17) - 0.01) { gp = GUS_END.clone(); flap = false; rotY = gusEndRot + Math.sin(t * 1.8) * 0.1; gp.y += Math.abs(Math.sin(t * 2.4)) * 0.02; }
+    if (t >= T0(17) - 0.01) { gp = GUS_END.clone(); flap = false; rotY = gusEndRot + Math.sin(t * 2.2) * 0.22; pitch = 0.14 * Math.max(0, Math.sin(t * 4.5)); gp.y += Math.abs(Math.sin(t * 2.4)) * 0.03; }
     gus.visible = !!gp;
     if (gp) { gus.position.copy(gp); gus.rotation.set(0, rotY, 0); gus.rotateZ(-pitch); gus.userData.flap(t, flap); if (!flap) flapRest(); }
   });
@@ -484,7 +485,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const orbitF = (cx, cy, cz, r0, r1, h0, h1, a0, a1, ly = 0) => (t, u) => { const k = K(u), a = lerp(a0, a1, k), r = lerp(r0, r1, k); return { pos: [cx + Math.sin(a) * r, cy + lerp(h0, h1, k), cz + Math.cos(a) * r], look: [cx, cy + ly, cz] }; };
 
   // final shot: Gus front three-quarter on the bridge roof, camera pushing in from the +z side
-  const GUS_NDC = 0.5, GUS_D0 = 6.6, GUS_D1 = 5.2, GA0 = 0.1, GA1 = -0.35;
+  const GUS_NDC = 0.5, GUS_D0 = 6.4, GUS_D1 = 4.6, GA0 = 0.5, GA1 = 1.55;
   const finalCam = (t, u) => {
     const g = GUS_END.clone(); g.y += 0.6 * GS;
     const a = lerp(GA0, GA1, K(u)), d = lerp(GUS_D0, GUS_D1, K(u));
@@ -520,7 +521,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     top(L.waste, t, T0(2) + 1.4, T0(3));
     top(L.svc, t, T0(4) + 1.6, T0(5));
     top(L.every3, t, T0(5) + 1.4, T0(6), 0.065);
-    worldLbl(Q[0], t, T0(6) + 0.8, T0(7), V3(BX1 + 4, 15.5 * FL, SZ + 1.5)); worldLbl(Q[1], t, T0(6) + 1.3, T0(7), V3(BX1 + 4, 12.5 * FL, SZ + 1.5));
+    worldLbl(Q[0], t, T0(6) + 0.8, T0(7), V3(BX1 + 4, 15.5 * FL, SZ + 1.5), 0.11); worldLbl(Q[1], t, T0(6) + 1.3, T0(7), V3(BX1 + 4, 12.5 * FL, SZ + 1.5), 0.11);
     // keep the two ? marks out of the band
     for (const q of Q) if (q.visible) { const [, y] = toScreen(q.position, cam); if (y > BAND_LO - 0.16 && y < BAND_HI) screenPlace(q, cam, toScreen(q.position, cam)[0], y > 0 ? BAND_HI + 0.02 : BAND_LO - 0.18, 0.08); }
     worldLbl(L.up, t, T0(7) + 1.8, T0(8), SEC.clone().add(V3(-2.75, 2 * FL + 2.2, 3.6)), 0.06);
@@ -553,35 +554,35 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   const dir = withFollow(new anim.Director(camera, { push: 0, drift: 0 }), post);
   // S0 hook: fast run along the far kerb, past parked cars and lamp posts, looking up at the tower stacking
-  dir.follow(0, (t, u) => { const x = lerp(-62, 8, u); return { pos: [x, 2.2 + u * 1.2, 27.4], look: [x * 0.4 + 4, lerp(8, 42, ease.inOut(u)), 0] }; });
+  dir.follow(0, (t, u) => { const x = lerp(-70, 5, u); return { pos: [x, 11.2 + u * 2, 37.5 - u * 3], look: [x * 0.3, lerp(12, 46, ease.inOut(u)), 0] }; });
   // S1 x-ray of the fat tower: orbit, mid height
   dir.follow(T0(1), orbitF(0, 0, 0, 78, 64, 42, 58, 0.9, 0.1, 46));
   // S2 cutaway: high, looking down onto the exposed floor
-  dir.follow(T0(2), lin([30, CUT * FL + 26, 34], [16, CUT * FL + 15, 24], [0, CUT * FL - 2, 0], [2, CUT * FL, 2]));
+  dir.follow(T0(2), orbitF(0, CUT * FL, 0, 42, 24, 28, 13, 0.25, 1.45, 0));
   // S3 close on the bed beside the lifts
-  dir.follow(T0(3), lin([BED.x + 6.5, CUT * FL + 4.2, BED.z + 6.5], [BED.x + 4.2, CUT * FL + 2.6, BED.z + 4.4], [BED.x - 1.6, CUT * FL + 0.8, BED.z - 0.2], [BED.x - 1.0, CUT * FL + 1.0, BED.z]));
+  dir.follow(T0(3), orbitF(BED.x - 0.8, CUT * FL, BED.z, 9.5, 6.0, 4.8, 2.8, 0.1, 1.35, 1.0));
   // S4 the twist: wide, from the front-left
   dir.follow(T0(4), orbitF(-12, 0, 0, 150, 125, 38, 52, -0.25, 0.25, 40));
   // S5 bridges pop: rising along the gap between the towers
-  dir.follow(T0(5), (t, u) => { const k = K(u); return { pos: [BX0 + 10 + 12 * Math.sin(k * 1.2), lerp(4, 92, k), 34 - 8 * k], look: [(BX0 + BX1) / 2, lerp(10, 86, k), 0] }; });
+  dir.follow(T0(5), (t, u) => { const k = K(u); return { pos: [BX0 + 14 + 14 * Math.sin(k * 1.2), lerp(6, 90, k), 56 - 10 * k], look: [(BX0 + BX1) / 2, lerp(10, 86, k), 0] }; });
   // S6 at a bridge, floor 14, looking along it toward the slab face
-  dir.follow(T0(6), lin([BX0 - 3, 14 * FL + 3.5, 14], [BX0 + 1, 14 * FL + 1.8, 10.5], [BX1 + 6, 14 * FL, 0], [BX1 + 9, 14 * FL + 0.5, 2]));
+  dir.follow(T0(6), lin([-33, 14 * FL + 3, 34], [-29, 14 * FL + 1.5, 25], [-30, 14 * FL + 1, 0], [-28, 14 * FL + 1, 0]));
   // S7-S8 the section slice: from the cut face (+x), drifting
   dir.follow(T0(7), (t, u) => { const k = K(clamp((t - T0(7)) / (T0(9) - T0(7)))); const a = lerp(0.55, -0.35, k), r = lerp(21, 17, k); return { pos: [SEC.x + Math.cos(a) * r, SEC.y + lerp(7.5, 5.0, k), SEC.z + Math.sin(a) * r], look: [SEC.x - 1, SEC.y + 4.2, SEC.z] }; });
   // S9 inside the upper home, low: arrows blowing past the camera
-  dir.follow(T0(9), lin([SEC.x + 6.5, SEC.y + 2 * FL + 1.4, SEC.z + 3.5], [SEC.x + 5.0, SEC.y + 2 * FL + 1.2, SEC.z - 2.0], [SEC.x - 2, SEC.y + 2 * FL + 1.2, SEC.z + 1], [SEC.x - 2.5, SEC.y + 2 * FL + 1.3, SEC.z - 2.5]));
+  dir.follow(T0(9), lin([SEC.x + 13, SEC.y + 5.2, SEC.z + 4], [SEC.x + 11.5, SEC.y + 4.6, SEC.z - 4], [SEC.x - 1, SEC.y + 4.4, SEC.z + 1.5], [SEC.x - 1, SEC.y + 4.4, SEC.z - 1.5]));
   // S10 riding up with the boiler house
   dir.follow(T0(10), (t, u) => { const y = boiler.position.y; return { pos: [TX + 16 + 6 * u, y + 7 - 3 * u, 30 - 6 * u], look: [TX, y + 4, 0] }; });
   // S11 under the crown, looking up as it slides out
-  dir.follow(T0(11), lin([TX + 10, SHAFT_H - 26, 26], [TX + 18, SHAFT_H - 16, 20], [TX, SHAFT_H + 4, 4], [TX, SHAFT_H + 4, 5]));
+  dir.follow(T0(11), orbitF(TX, SHAFT_H + 4, 3, 30, 21, -12, 0, -0.25, 1.15, 0));
   // S12 the gag: close on the cab (front wall cut away), then up with Gus
   dir.follow(T0(12), (t, u) => {
     const tFly = T0(12) + D(12) * 0.66;
-    if (t < tFly) { const cy = cabY(t), k = K(clamp((t - T0(12)) / (tFly - T0(12)))); return { pos: [TX + lerp(3.6, 2.6, k), cy + lerp(1.9, 2.3, k), cabBase.z + lerp(5.6, 4.6, k)], look: [TX + 0.6, cy + 1.2, cabBase.z - 1.0] }; }
+    if (t < tFly) { const cy = cabY(t), k = K(clamp((t - T0(12)) / (tFly - T0(12)))); return { pos: [TX + lerp(2.2, 0.4, k), cy + lerp(1.4, 1.9, k), cabBase.z + lerp(3.9, 2.8, k)], look: [TX - 0.4, cy + 1.25, cabBase.z - 1.2] }; }
     const g = gus.position; return { pos: [g.x + 6, g.y + 1.5, g.z + 9], look: [g.x, g.y + 0.5, g.z] };
   });
   // S13 the bush-hammer close-up
-  dir.follow(T0(13), (t, u) => { const k = K(u), x = HW.x - 4.5 + 9 * prog(t, T0(13) + 0.3, D(13) * 0.85, ease.linear); return { pos: [x + lerp(2.4, 1.2, k), 1.9, HW.z + lerp(3.6, 3.0, k)], look: [x - 0.6, 1.4, HW.z] }; });
+  dir.follow(T0(13), (t, u) => { const k = K(u), x = HW.x - 4.5 + 9 * prog(t, T0(13) + 0.3, D(13) * 0.85, ease.linear); return { pos: [x - lerp(3.2, 2.4, k), 2.0, HW.z + lerp(3.8, 3.2, k)], look: [x - 0.8, 1.4, HW.z] }; });
   // S14 balconies: tilt up the front face
   dir.follow(T0(14), lin([18, 6, 40], [2, 60, 48], [0, 20, 0], [-4, 70, 0]));
   // S15 orbit, high

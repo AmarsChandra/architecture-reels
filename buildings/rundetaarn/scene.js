@@ -413,7 +413,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   };
   let cam_ = camera;
   const top = (o, t, t0, t1, frac = 0.08, oy = 0.74) => { if (t < t0 || t >= t1) { o.visible = false; return; } screenPlace(o, cam_, 0, oy, frac, pk(t, t0)); };
-  const DEBUG = true;
+  const DEBUG = false;
   const cutOn = t => inR(t, 1, 7) || inS(t, 12);
   const post = (t, cam) => {
     cam_ = cam;

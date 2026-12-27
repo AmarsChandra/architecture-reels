@@ -1,0 +1,68 @@
+{
+ "building": "Amphibious houses at Maasbommel",
+ "city": "Maasbommel (Gelderland), on the river Maas / Meuse",
+ "country": "Netherlands",
+ "year": 2005,
+ "facts": [
+  {
+   "claim": "The houses stand in a recreation area outside the dikes near Maasbommel, on the river Maas (Meuse), where the floodplain floods in high-water winters",
+   "source": "https://urbangreenbluegrids.com/projects/amphibious-homes-maasbommel-the-netherlands/"
+  },
+  {
+   "claim": "First amphibious houses in the Netherlands, realised in 2005 at Maasbommel",
+   "value": 2005,
+   "source": "https://climate-adapt.eea.europa.eu/en/metadata/case-studies/amphibious-housing-in-maasbommel-the-netherlands"
+  },
+  {
+   "claim": "32 amphibious houses and 14 floating houses were built (46 in total)",
+   "value": 32,
+   "source": "https://urbangreenbluegrids.com/projects/amphibious-homes-maasbommel-the-netherlands/"
+  },
+  {
+   "claim": "14 floating houses on the water next to the amphibious ones; floating homes float permanently",
+   "value": 14,
+   "source": "https://urbangreenbluegrids.com/projects/amphibious-homes-maasbommel-the-netherlands/"
+  },
+  {
+   "claim": "Foundation is a large hollow, watertight concrete box (hull) that gives buoyancy; normally the house rests on the ground / foundation piles and floats when the water rises",
+   "source": "https://climate-adapt.eea.europa.eu/en/metadata/case-studies/amphibious-housing-in-maasbommel-the-netherlands"
+  },
+  {
+   "claim": "Concrete hulls 23 cm thick, weighing over 70 tons, prefabricated on site (spoken: 'more than seventy tons')",
+   "value": 70,
+   "source": "https://climate-adapt.eea.europa.eu/en/metadata/case-studies/amphibious-housing-in-maasbommel-the-netherlands/11310092.pdf"
+  },
+  {
+   "claim": "Each hull rests on six concrete foundation piles when the water is low",
+   "value": 6,
+   "source": "https://climate-adapt.eea.europa.eu/en/metadata/case-studies/amphibious-housing-in-maasbommel-the-netherlands/11310092.pdf"
+  },
+  {
+   "claim": "The houses can rise with water level changes of up to 5.5 m (one other source quotes a 4 m rise; the script uses the project-review figure)",
+   "value": 5.5,
+   "source": "https://climate-adapt.eea.europa.eu/en/metadata/case-studies/amphibious-housing-in-maasbommel-the-netherlands"
+  },
+  {
+   "claim": "Each pair of two houses (semi-detached) is kept in place by two mooring pylons, so the houses move vertically only (steel mooring pipes/posts)",
+   "value": 2,
+   "source": "https://climate-adapt.eea.europa.eu/en/metadata/case-studies/amphibious-housing-in-maasbommel-the-netherlands/11310092.pdf"
+  },
+  {
+   "claim": "Foundation 'moored' on large steel pipes that keep the house in place while letting it move vertically",
+   "source": "https://climate-adapt.eea.europa.eu/en/metadata/case-studies/amphibious-housing-in-maasbommel-the-netherlands"
+  },
+  {
+   "claim": "Water, electricity and sewage run through flexible pipes/connections, so utilities keep working when the house floats",
+   "source": "https://www.climatescan.nl/projects/118/detail"
+  },
+  {
+   "claim": "Design principle: a light-weight structure on top of the concrete box; the timber frame was prefabricated in a factory abroad and assembled on site",
+   "source": "https://climate-adapt.eea.europa.eu/en/metadata/case-studies/amphibious-housing-in-maasbommel-the-netherlands/11310092.pdf"
+  },
+  {
+   "claim": "First real test in the January 2011 flood (12 January 2011): all 46 houses were afloat and settled back on the ground a few days later",
+   "value": 2011,
+   "source": "https://www.buoyantfoundation.org/resources/maasbommel"
+  }
+ ]
+}
