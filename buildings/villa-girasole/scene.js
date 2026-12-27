@@ -498,7 +498,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const GUS_F = 0.54;
   const GLOW_ROT = -0.9;
   const SF_OFF = 0.25 - psi(T0(17));
-  const DEBUG_GUS = true;
 
   // ---------------- overlays in camera space ----------------
   const TOP = 0.74, BOT = -0.74;
@@ -615,7 +614,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const allowed = t >= T0(15) && t < T0(16);
     if ((inHouse && !allowed) || (drumG.visible && r < R + 0.5 && c.y < TOPY + 0.3) || c.y < hXZ(c.x, c.z) + 0.8 || (towerG.visible && r < TR + 1)) bad.push(t.toFixed(1));
   }
-  if (DEBUG_GUS) for (let t = T0(19) + 0.8; t < timing.duration; t += 0.6) { updaters.forEach(f => f(t)); dir.apply(t); camera.updateMatrixWorld(); gus.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(gus); let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (let k = 0; k < 8; k++) { const v = V3(k & 1 ? bb.max.x : bb.min.x, k & 2 ? bb.max.y : bb.min.y, k & 4 ? bb.max.z : bb.min.z).project(camera); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); } console.error(`gus t=${t.toFixed(1)} w=${((x1 - x0) / 2 * 100).toFixed(0)}% cy=${((1 - (y0 + y1) / 2) / 2 * 100).toFixed(0)}% x=${x0.toFixed(2)}..${x1.toFixed(2)} y=${y0.toFixed(2)}..${y1.toFixed(2)}`); }
   if (bad.length) console.error('villa-girasole: CAMERA INSIDE GEOMETRY at', bad.join(','));
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
 }

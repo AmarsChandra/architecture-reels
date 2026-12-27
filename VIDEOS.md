@@ -1,6 +1,6 @@
 # All videos
 
-366 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+368 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -169,6 +169,7 @@
 | [Kailasa Temple (Cave 16)](videos/kailasa-ellora.mp4) | Ellora | 8th century AD (commonly dated to Krishna I, r. c. 756-773; no dedicatory inscription) | 76 s | [source](buildings/kailasa-ellora/) |
 | [Kansai International Airport](videos/kansai-airport.mp4) | Osaka | 1994 | 79 s | [source](buildings/kansai-airport/) |
 | [Kariba Dam](videos/kariba-dam.mp4) | Kariba Gorge, Zambezi River (Zambia / Zimbabwe border) | 1959 | 81 s | [source](buildings/kariba-dam/) |
+| [Kimbell Art Museum](videos/kimbell-art-museum.mp4) | Fort Worth, Texas, USA |  | 80 s | [source](buildings/kimbell-art-museum/) |
 | [Kinderdijk Windmills](videos/kinderdijk-windmills.mp4) | Kinderdijk, Alblasserwaard, Netherlands | 1740 | 78 s | [source](buildings/kinderdijk-windmills/) |
 | [Kingdom Centre](videos/kingdom-centre.mp4) | Riyadh | 2002 | 70 s | [source](buildings/kingdom-centre/) |
 | [Kintai Bridge (Kintaikyo)](videos/kintai-bridge.mp4) | Iwakuni, Yamaguchi Prefecture | 1673 | 79 s | [source](buildings/kintai-bridge/) |
@@ -286,6 +287,7 @@
 | [Saint Peter's Basilica](videos/saint-peters-basilica.mp4) | Vatican City, Rome | 1626 | 78 s | [source](buildings/saint-peters-basilica/) |
 | [Sainte-Chapelle](videos/sainte-chapelle.mp4) | Paris | 1248 | 79 s | [source](buildings/sainte-chapelle/) |
 | [Salginatobel Bridge](videos/salginatobel-bridge.mp4) | Schiers | 1930 | 80 s | [source](buildings/salginatobel-bridge/) |
+| [Salk Institute](videos/salk-institute.mp4) | La Jolla (San Diego), California |  | 80 s | [source](buildings/salk-institute/) |
 | [Santa Justa Lift](videos/santa-justa-lift.mp4) | Lisbon | 1902 | 72 s | [source](buildings/santa-justa-lift/) |
 | [Sanzhi UFO houses](videos/sanzhi-ufo-houses.mp4) | Sanzhi, New Taipei, Taiwan | 1978 | 82 s | [source](buildings/sanzhi-ufo-houses/) |
 | [Sapporo Dome (now Daiwa House Premist Dome)](videos/sapporo-dome.mp4) | Sapporo, Hokkaido | 2001 | 77 s | [source](buildings/sapporo-dome/) |
