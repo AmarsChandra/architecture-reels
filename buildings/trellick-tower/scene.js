@@ -564,7 +564,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S4 the twist: wide, from the front-left
   dir.follow(T0(4), orbitF(-12, 0, 0, 150, 125, 38, 52, -0.25, 0.25, 40));
   // S5 bridges pop: rising along the gap between the towers
-  dir.follow(T0(5), (t, u) => { const k = K(u); return { pos: [BX0 + 14 + 14 * Math.sin(k * 1.2), lerp(6, 90, k), 56 - 10 * k], look: [(BX0 + BX1) / 2, lerp(10, 86, k), 0] }; });
+  dir.follow(T0(5), (t, u) => { const k = K(u); return { pos: [BX0 + 14 + 14 * Math.sin(k * 1.2), lerp(13, 90, k), 50 - 8 * k], look: [(BX0 + BX1) / 2, lerp(10, 86, k), 0] }; });
   // S6 at a bridge, floor 14, looking along it toward the slab face
   dir.follow(T0(6), lin([-33, 14 * FL + 3, 34], [-29, 14 * FL + 1.5, 25], [-30, 14 * FL + 1, 0], [-28, 14 * FL + 1, 0]));
   // S7-S8 the section slice: from the cut face (+x), drifting
@@ -579,7 +579,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(12), (t, u) => {
     const tFly = T0(12) + D(12) * 0.66;
     if (t < tFly) { const cy = cabY(t), k = K(clamp((t - T0(12)) / (tFly - T0(12)))); return { pos: [TX + lerp(2.2, 0.4, k), cy + lerp(1.4, 1.9, k), cabBase.z + lerp(3.9, 2.8, k)], look: [TX - 0.4, cy + 1.25, cabBase.z - 1.2] }; }
-    const g = gus.position; return { pos: [g.x + 6, g.y + 1.5, g.z + 9], look: [g.x, g.y + 0.5, g.z] };
+    const g = gus.position; return { pos: [g.x + 3.2, g.y + 0.9, g.z + 5], look: [g.x, g.y + 0.4, g.z] };
   });
   // S13 the bush-hammer close-up
   dir.follow(T0(13), (t, u) => { const k = K(u), x = HW.x - 4.5 + 9 * prog(t, T0(13) + 0.3, D(13) * 0.85, ease.linear); return { pos: [x - lerp(3.2, 2.4, k), 2.0, HW.z + lerp(3.8, 3.2, k)], look: [x - 0.8, 1.4, HW.z] }; });

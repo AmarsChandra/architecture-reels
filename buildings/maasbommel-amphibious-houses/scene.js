@@ -437,7 +437,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // final camera geometry (S18): Gus front three-quarter on the post top, camera pushing in
-  const finA = u => lerp(-2.35, -2.75, u), finD = u => lerp(5.2, 4.1, u);
+  const finA = u => lerp(-2.2, -2.95, u), finD = u => lerp(5.4, 4.0, u);
   const gusYawEnd = (() => { const ph = finA(0.6) + 0.75; return Math.atan2(-Math.cos(ph), Math.sin(ph)); })();
 
   // ---------------- overlays (screen space, after the camera moves) ----------------
@@ -494,12 +494,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(4), (t, u) => { const c = climber.position; return { pos: [c.x + lerp(7.5, 6, u), c.y + lerp(0.8, 1.8, u), c.z - lerp(3.5, 1.5, u)], look: [c.x, c.y + 1.2, c.z + 1.5] }; });
   dir.follow(T0(5), orbitF(HX, 1.5, HZ, 19, 13.5, 10, 6.5, 2.45, 3.3, 0.6));
   dir.follow(T0(6), lin([-44, 2.3, -6], [-9, 2.6, -6.5], [-34, 2.4, 6], [1, 3.0, 6]));
-  dir.follow(T0(7), (t, u) => { const k = K(u), y = Math.max(lv + 1.6, 2.2); return { pos: [lerp(-24, -20, k), y, lerp(-16, -12, k)], look: [HX - 2, Math.max(3, lv + 2.5), HZ] }; });
-  dir.follow(T0(8), (t, u) => { const k = K(u), c = H_X(), a = lerp(3.45, 2.95, k), r = lerp(25, 19, k); return { pos: [c + Math.sin(a) * r, 11, HZ + Math.cos(a) * r], look: [c + 2, 4.5, HZ] }; });
-  dir.follow(T0(9), (t, u) => { const k = K(u), y = hero.g.position.y; return { pos: [lerp(6.5, 4.2, k), y + lerp(3.0, 3.6, k), lerp(-4.5, -2.5, k)], look: [0, y + 2.0, HZ - PZ + 0.5] }; });
-  dir.follow(T0(10), (t, u) => { const k = K(u), y = hero.g.position.y; return { pos: [lerp(-8.0, -5.6, k), 2.9 + y * 0.5, lerp(18.6, 17.2, k)], look: [-3.0, 0.5 + y * 0.6, UZ - 0.5] }; });
+  dir.follow(T0(7), (t, u) => { const k = K(u), a = lerp(3.95, 2.85, k), r = lerp(21, 15, k), y = Math.max(lv + 2.4, 3.0); return { pos: [HX + Math.sin(a) * r, y, HZ + Math.cos(a) * r], look: [HX, hero.g.position.y + 2.2, HZ] }; });
+  dir.follow(T0(8), (t, u) => { const k = K(u), c = H_X(), a = lerp(3.65, 2.7, k), r = lerp(17, 13, k); return { pos: [c + Math.sin(a) * r, lerp(8.5, 6.5, k), HZ + Math.cos(a) * r], look: [c + 1, 4.8, HZ] }; });
+  dir.follow(T0(9), (t, u) => { const k = K(u), y = hero.g.position.y, a = lerp(3.75, 2.55, k), r = lerp(8.5, 6.0, k); return { pos: [Math.sin(a) * r, y + lerp(3.4, 2.8, k), HZ - PZ + Math.cos(a) * r], look: [0, y + 1.8, HZ - PZ + 0.8] }; });
+  dir.follow(T0(10), (t, u) => { const k = K(u), y = hero.g.position.y, a = lerp(-0.95, 0.55, k), r = lerp(6.8, 5.2, k); return { pos: [-3.2 + Math.sin(a) * r, Math.max(2.6 + y * 0.5, lv + 1.8), UZ - 0.4 + Math.cos(a) * r], look: [-3.2, 0.6 + y * 0.6, UZ - 0.5] }; });
   dir.follow(T0(12), (t, u) => { const k = K(u), a = lerp(2.2, 3.5, k), r = lerp(21, 13, k), hy = hero.L.hull.position.y; return { pos: [-3.2 + Math.sin(a) * r, lerp(10, 6, k) + hy * 0.3, HZ + Math.cos(a) * r], look: [-3.2, 1.5 + hy * 0.6, HZ] }; });
-  dir.follow(T0(14), (t, u) => { const k = K(u), c = V3(-0.5, POST_H + 0.6, HZ - PZ + 0.2), a = lerp(2.45, 2.8, k), r = lerp(5.0, 4.0, k); return { pos: [c.x + Math.sin(a) * r, c.y + lerp(0.9, 0.5, k), c.z + Math.cos(a) * r], look: c.toArray() }; });
+  dir.follow(T0(14), (t, u) => { const k = K(u), c = V3(-0.5, POST_H + 0.6, HZ - PZ + 0.2), a = lerp(2.3, 3.0, k), r = lerp(5.2, 3.9, k); return { pos: [c.x + Math.sin(a) * r, c.y + lerp(0.9, 0.5, k), c.z + Math.cos(a) * r], look: c.toArray() }; });
   dir.follow(T0(15), lin([-58, 4.5, -62], [-14, 5.0, -60], [-36, 1.5, -38], [8, 2.5, -30]));
   dir.follow(T0(16), orbitF(0, 0, 14, 72, 52, 40, 26, 2.55, 3.4, 0));
   dir.follow(T0(17), orbitF(0, 4, 12, 36, 25, 10, 5.5, 3.55, 2.95, 1));
@@ -508,7 +508,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const g = POST_TOP.clone(); g.y += 0.75 * GF;
     const a = finA(u), d = finD(u);
     const pos = g.clone().add(V3(Math.sin(a) * d, 0.3 * d, Math.cos(a) * d));
-    pos.add(V3(Math.sin(t * 2.3) * 0.1, Math.sin(t * 3.1) * 0.06, Math.cos(t * 1.9) * 0.1));
+    pos.add(V3(Math.sin(t * 2.3) * 0.16, Math.sin(t * 3.1) * 0.08, Math.cos(t * 1.9) * 0.16));
     const v = g.clone().sub(pos), Lh = Math.hypot(v.x, v.z);
     const pitch = Math.atan2(v.y, Lh) + Math.atan(0.46 * Math.tan(THREE.MathUtils.degToRad(25)));
     const look = pos.clone().add(V3(v.x / Lh * Math.cos(pitch), Math.sin(pitch), v.z / Lh * Math.cos(pitch)).multiplyScalar(10));

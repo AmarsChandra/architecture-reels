@@ -1,0 +1,24 @@
+{
+ "building": "Bibliotheca Alexandrina",
+ "city": "Alexandria",
+ "architect": "(not spoken)",
+ "year": 2002,
+ "facts": [
+  {"claim": "Large modern public library on the Mediterranean seafront (the Corniche, by the Eastern Harbour) of Alexandria, Egypt", "source": "https://www.archdaily.com/592824/ad-classics-bibliotheca-alexandrina-snohetta ; https://envhistnow.com/2023/10/23/the-hidden-seeds-of-the-alexandria-library/"},
+  {"claim": "Opened in October 2002 (inaugurated 16 October 2002), after an international design competition in 1989", "value": 2002, "source": "https://en.wikipedia.org/wiki/Bibliotheca_Alexandrina ; https://domusweb.it/en/architecture/2002/10/16/opening-of-the-alexandria-library.amp.html"},
+  {"claim": "Conceived as a modern revival of the ancient Library of Alexandria (spoken as one neutral line only)", "source": "https://en.wikipedia.org/wiki/Bibliotheca_Alexandrina"},
+  {"claim": "The main building is a tilted disc (inclined cylinder) about 160 m in diameter, tilted toward the sea", "value": 160, "source": "https://www.archdaily.com/592824/ad-classics-bibliotheca-alexandrina-snohetta ; https://en.wikipedia.org/wiki/Bibliotheca_Alexandrina"},
+  {"claim": "The reading room roof is tilted out toward the sea like a sundial", "source": "https://en.wikipedia.org/wiki/Bibliotheca_Alexandrina"},
+  {"claim": "The reading room is lit indirectly by north-facing skylights in the roof, so direct sunlight (glare, harmful to books and manuscripts) does not enter; the skylights are diagonal, shaded by curved 'eyebrows' (35 skylights per one trade-press source; not spoken)", "source": "https://snohetta.com/projects/bibliotheca-alexandrina ; https://www.building.co.uk/focus/temple-of-learning/1001831.article"},
+  {"claim": "One open reading room of about 20,000 m2 for 2000 readers (ICE: more than 2,000 reading spaces)", "value": 2000, "source": "https://snohetta.com/projects/bibliotheca-alexandrina ; https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/bibliotheca-alexandrina"},
+  {"claim": "The reading room cascades down in seven terraces under the sloping roof (Wikipedia mentions eleven cascading levels for the building)", "value": 7, "source": "https://snohetta.com/projects/bibliotheca-alexandrina ; https://www.building.co.uk/focus/temple-of-learning/1001831.article"},
+  {"claim": "The disc is partly sunk below ground: designed as a tilting disc rising from the ground, with levels below ground and above", "source": "https://www.studiomatrx.org/guides/bibliotheca-alexandrina ; https://www.archdaily.com/592824/ad-classics-bibliotheca-alexandrina-snohetta"},
+  {"claim": "Foundations near the sea in difficult ground and a saline environment: a circular diaphragm (concrete) wall about 110 feet (about 33.5 m) deep keeps water out; another source gives 35 m; dewatering used during construction", "value": 33.5, "source": "https://csmonitor.com/1997/0813/081397.feat.archit.2.html ; https://www.studiomatrx.org/guides/bibliotheca-alexandrina ; https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/bibliotheca-alexandrina ; https://structurae.net/en/literature/journal-article/bibliotheca-alexandrina-alexandria-egypt-foundation-and-structural-design"},
+  {"claim": "Spoken as 'more than thirty metres deep'", "value": 30, "derived": true, "source": "derived from 110 ft (33.5 m) / 35 m"},
+  {"claim": "The curved outer wall is grey Aswan granite with no windows, hand-carved (nearly 6,000 m2 of stone)", "source": "https://snohetta.com/projects/bibliotheca-alexandrina ; https://en.wikipedia.org/wiki/Bibliotheca_Alexandrina"},
+  {"claim": "The granite wall carries around 4,000 unique characters from alphabets and scripts (Wikipedia: 120 scripts), plus symbols, musical and mathematical notation, Braille and bar codes; artist Jorunn Sannes created the content", "value": 4000, "source": "https://snohetta.com/projects/bibliotheca-alexandrina ; https://en.wikipedia.org/wiki/Bibliotheca_Alexandrina"},
+  {"claim": "A reflecting pool surrounds the building; the water emphasises the angled granite walls", "source": "https://snohetta.com/projects/bibliotheca-alexandrina ; https://www.archdaily.com/592824/ad-classics-bibliotheca-alexandrina-snohetta"},
+  {"claim": "The disc is said to evoke the sun rising out of the horizon / out of the Mediterranean", "source": "https://www.lonelyplanet.com/egypt/mediterranean-coast/alexandria/attractions/bibliotheca-alexandrina/a/poi-sig/1136427/355232 ; https://www.building.co.uk/focus/temple-of-learning/1001831.article"},
+  {"claim": "The outer cylinder wall leans about 8 degrees from vertical (not spoken)", "source": "https://www.building.co.uk/focus/temple-of-learning/1001831.article"}
+ ]
+}
