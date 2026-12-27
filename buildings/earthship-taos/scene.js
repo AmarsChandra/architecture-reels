@@ -1,4 +1,4 @@
-// Earthship homes (Taos) — scene + shot list. One block per script sentence (T0(i) = start of sentence i).
+// Off-grid tyre houses (Taos) — scene + shot list. One block per script sentence (T0(i) = start of sentence i).
 // World: a high-desert mesa. Ground is a heightfield: flat plain for z > 4, a slope rising north (-z) to a plateau,
 // with rectangular "notches" dug out for each home. The hero home sits at the origin: a U of rammed-earth tyres
 // (open side facing +z / the winter sun), a sloped glass front, a roof that drains back into buried cisterns.
@@ -194,7 +194,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (let k = 0; k <= 6; k++) { const mul = new THREE.Group(); mul.position.set(-3.6 + k * 1.44, 0.85, 3.6); mul.rotation.x = -(Math.PI / 2 - GA); glass.add(mul); kit.box(mul, [0.1, GL, 0.12], 0, [0, 0, 0], { material: frameM }); }
     P.glass = glass; P.front = front;
     // solar rack on the roof front + cistern lids behind
-    const solar = new THREE.Group(); solar.position.set(-1.5, 3.05, 0.4); g.add(solar);
+    const solar = new THREE.Group(); solar.position.set(h.hero ? 0 : -1.5, 3.05, 0.4); g.add(solar);
     for (let k = 0; k < 3; k++) { const pnl = new THREE.Group(); pnl.position.set(k * 1.6 - 1.6, 0, 0); solar.add(pnl); const b = kit.box(pnl, [1.45, 0.06, 1.0], 0, [0, 0, 0], { material: panelM }); b.position.set(0, 0.05, -0.5); pnl.userData.tilt = pnl; }
     P.solar = solar;
     for (const s of [-1, 1]) kit.box(g, [1.6, 0.25, 1.6], 0x9a9488, [s * 5.6, hBase(h.zF - 3.8 - 8.6) - h.y - 0.05, -8.6]);
@@ -204,9 +204,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     instGeo(front, new THREE.CylinderGeometry(1, 1, 1, 8), kit.mat(0xffffff, { emissive: 0x332211, emissiveIntensity: 0.4 }), dots, false);
     // a wind turbine on some
     if (h.hero || R0() < 0.5) {
-      const tw = new THREE.Group(); if (h.hero) tw.position.set(8.4, hBase(-1.2) - 0.05, -1.2); else tw.position.set(6.8, hBase(h.zF - 3.8 - 9.5) - h.y, -9.5); g.add(tw);
-      const pole = kit.box(tw, [0.18, 7, 0.18], 0xdcdcdc, [0, 0, 0]);
-      const hub = new THREE.Group(); hub.position.set(0, 7, 0.25); tw.add(hub);
+      const tw = new THREE.Group(); if (h.hero) tw.position.set(2.6, hBase(-7.6) - 0.05, -7.6); else tw.position.set(6.8, hBase(h.zF - 3.8 - 9.5) - h.y, -9.5); g.add(tw);
+      const PH = h.hero ? 4.0 : 7;
+      const pole = kit.box(tw, [0.18, PH, 0.18], 0xdcdcdc, [0, 0, 0]);
+      const hub = new THREE.Group(); hub.position.set(0, PH, 0.25); tw.add(hub);
       kit.box(hub, [0.3, 0.3, 0.5], 0xeeeeee, [0, -0.15, -0.25]);
       for (let k = 0; k < 3; k++) { const b = new THREE.Group(); b.rotation.z = k * Math.PI * 2 / 3; hub.add(b); kit.box(b, [0.16, 1.7, 0.04], 0xf4f4f4, [0, 0, 0.05]); }
       P.turbine = tw; P.hub = hub; P.pole = pole;
@@ -340,7 +341,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- rolling tyres (S3) + rammed tyre (S4) ----------------
   const rollers = [];
-  for (let k = 0; k < 9; k++) { const m = new THREE.Mesh(tyreUprightGeo, rubberM); m.castShadow = true; scene.add(m); rollers.push({ m, z: 1.5 + (k % 3) * 1.1 - 1.0, delay: k * 0.18, x1: -1.6 + (k % 3) * 1.4 + Math.floor(k / 3) * 0.5, stack: Math.floor(k / 3) }); }
+  for (let k = 0; k < 9; k++) { const m = new THREE.Mesh(tyreUprightGeo, rubberM); m.castShadow = true; scene.add(m); rollers.push({ m, z: 1.5 + (k % 3) * 1.1 - 1.0, delay: k * 0.14 - 0.1, x1: -1.6 + (k % 3) * 1.4 + Math.floor(k / 3) * 0.5, stack: Math.floor(k / 3) }); }
   const ramT = new THREE.Group(); ramT.position.set(XS, 0, ZF); HG.add(ramT);
   { const t1 = new THREE.Mesh(tyreGeo, rubberM); t1.position.y = TT; t1.castShadow = true; ramT.add(t1); }
   const ramFill = new THREE.Mesh(fillGeo, heroDirt); ramFill.position.y = 0.02; ramT.add(ramFill);
@@ -370,10 +371,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // weather particles
   const snow = particleCloud(scene, 260, [0xffffff, 0xeef6ff], 7);
-  const heat = particleCloud(scene, 120, [0xffb15a, 0xffd28a, 0xff8a3a], 8);
+  const heat = particleCloud(scene, 220, [0xffb15a, 0xffd28a, 0xff8a3a], 8);
   const rain = particleCloud(scene, 360, [0x8fc8f0, 0xbfe2ff], 9, new THREE.BoxGeometry(0.25, 3.0, 0.25));
   const dust = particleCloud(scene, 120, [0xd8bf94, 0xc9a978, 0xe6d0a8], 3);
-  const waterDrop = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 10), new THREE.MeshBasicMaterial({ color: 0x2f9fff, depthTest: false, transparent: true })); waterDrop.renderOrder = 8; HG.add(waterDrop);
+  const waterDrop = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 10), new THREE.MeshBasicMaterial({ color: 0x2f9fff, depthTest: false, transparent: true })); waterDrop.renderOrder = 8; HG.add(waterDrop);
   const rings = []; for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.06, 6, 20), new THREE.MeshBasicMaterial({ color: 0x6fd0ff, depthTest: false, transparent: true })); m.rotation.x = Math.PI / 2; m.renderOrder = 8; HG.add(m); rings.push(m); }
 
   // Gus
@@ -400,7 +401,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pwL = liveHud(0, 0.74, wSolar - 0.1, T1(12) + 0.12, 1.0, '#fff0b0', 14);
   addHud('GLOWING BOTTLES', 0, 0.74, wGlow - 0.3, T1(14) + 0.12, 0.95, '#ffe2b8');
   addHud('OFF-GRID NEIGHBOURHOOD', 0, 0.74, wNeigh - 0.1, T1(15) + 0.12, 0.8, '#ffffff');
-  addHud('EARTHSHIP HOMES', 0, 0.76, T0(16) + 0.4, T1(16) + 0.12, 1.1, '#fff4e0');
+  addHud('TYRE HOUSES', 0, 0.76, T0(16) + 0.4, T1(16) + 0.12, 1.1, '#fff4e0');
   addHud('Taos, New Mexico', 0, 0.5, T0(16) + 0.9, T1(16) + 0.12, 0.72, '#ffe2b8');
   const bubbleG = kit.bubble(scene, 'Nearly done!', [0, 0, 0], 0.9);
   const bubbleN = kit.bubble(scene, 'Next?', [0, 0, 0], 0.95);
@@ -452,7 +453,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (si === 0) { trucks[0].position.set(-52 + 12.6 * t, 0, 20.0); trucks[0].rotation.y = 0; }
 
     // timber house: build in S1, day/night in S2, gone from S3
-    TH.visible = thOut.visible = si <= 2 || si >= 15;
+    TH.visible = si <= 2 || si >= 15; thOut.visible = si === 2;
     const bS = prog(t, T0(1) + 0.1, D(1) * 0.55, ease.linear);
     studs.forEach((s, k) => { const q = si >= 2 || si === 0 ? (si === 0 ? 0 : 1) : clamp(bS * studs.length * 1.0 / 1 - k * 0.9 / 1 * 1, 0, 1); const qq = si === 1 ? clamp((bS * (studs.length + 8) - k) / 8) : q; s.scale.y = Math.max(0.001, ease.out(qq)); s.visible = qq > 0.001; });
     const pK = si === 1 ? prog(t, T0(1) + D(1) * 0.55, D(1) * 0.35, ease.out) : si >= 2 ? 1 : 0;
@@ -469,10 +470,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     rollers.forEach((r, k) => {
       const vis = si === 3; r.m.visible = vis; if (!vis) return;
       const u = clamp((t - T0(3) - r.delay) / 1.6);
-      const x = lerp(18, r.x1, ease.out(u));
+      const x = lerp(9, r.x1, ease.out(u));
       const yy = TR + TT + r.stack * 0.0;
       r.m.position.set(x, yy + (u < 1 ? Math.abs(Math.sin(u * 9)) * 0.25 * (1 - u) : 0), r.z + 3.2);
-      r.m.rotation.set(0, 0, (18 - x) / (TR + TT));
+      r.m.rotation.set(0, 0, (9 - x) / (TR + TT));
       if (u >= 1) { const q = clamp((t - T0(3) - r.delay - 1.6) / 0.3); r.m.rotation.x = lerp(0, Math.PI / 2, ease.out(q)) ; r.m.position.y = lerp(yy, TT + r.stack * CH, ease.out(q)); }
     });
 
@@ -520,12 +521,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     sun.intensity = night ? 0.35 : (si === 7 && t >= wNight - 0.15 ? sunI0 * 0.45 : sunI0);
     // S8 inside: thermometer steady
     thIn.userData.set(0.55 + 0.01 * Math.sin(t * 3));
-    resident.visible = si >= 7 && si !== 13 && si !== 14; resident.userData.walk(t, false); resident.userData.arms.rotation.z = si === 8 ? 0.4 + 0.3 * Math.sin(t * 2.2) : 0;
+    resident.visible = si >= 7 && si !== 13 && si !== 14; resident.userData.walk(t, si === 8); if (si === 8) { resident.position.set(lerp(-1.6, 2.2, (t - T0(8)) / D(8)), 0, -1.6); resident.rotation.y = 0; } else { resident.position.set(1.0, 0, -1.9); resident.rotation.y = Math.PI / 2 + 0.5; } 
     // S9 tap + tumbleweeds
     tap.visible = si === 9 || si === 10;
     drip.position.set(0.27, 0.62 - ((t * 1.3) % 1) * 0.0, 0); drip.scale.setScalar(0.4 + 0.6 * ((t * 0.8) % 1));
     tumble.visible = tumble2.visible = si === 9 || si === 0;
-    if (si === 9) { const u = t - T0(9); tumble.position.set(-6 + u * 4.2, 0.55 + Math.abs(Math.sin(u * 4)) * 0.5, 9.2); tumble.rotation.set(0, 0, -u * 7); tumble2.position.set(-9 + u * 4.8, 0.4 + Math.abs(Math.sin(u * 5 + 1)) * 0.4, 11.0); tumble2.rotation.set(0, 0, -u * 9); }
+    if (si === 9) { const u = t - T0(9); tumble.position.set(-1 + u * 3.2, 0.55 + Math.abs(Math.sin(u * 4)) * 0.5, 8.6); tumble.rotation.set(0, 0, -u * 7); tumble2.position.set(0 + u * 3.0, 0.4 + Math.abs(Math.sin(u * 5 + 1)) * 0.4, 10.0); tumble2.rotation.set(0, 0, -u * 9); }
     if (si === 0) { tumble.position.set(-40 + t * 9.5, 0.55 + Math.abs(Math.sin(t * 4)) * 0.6, 22.2); tumble.rotation.set(0, 0, -t * 12); tumble2.position.set(-26 + t * 7, 0.4 + Math.abs(Math.sin(t * 5 + 1)) * 0.5, 21.4); tumble2.rotation.set(0, 0, -t * 14); }
     // S10 rain + cisterns
     const xr = si === 10 || si === 11;
@@ -567,7 +568,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     });
     // walkers in finale
     walkers.forEach((w, k) => {
-      w.visible = si >= 15;
+      w.visible = si >= 15 && si !== 17;
       if (!w.visible) return;
       const lane = k % 4, dirn = k % 2 ? 1 : -1;
       const x = dirn * (-30 + ((t * 1.3 + k * 9) % 60));
@@ -635,9 +636,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     dust.visible = si === 0 || si === 3 || si === 9 || si === 15 || si === 5;
     if (dust.visible) dust.userData.update(t, _c, 10, si === 0 ? 0.7 : 0.35, [1.4, 0.2, 0.3], 0.6);
     snow.visible = (si === 2 && t < wBake - 0.1) || (si === 10 && t > wRoof - 0.3);
-    if (snow.visible) snow.userData.update(t, si === 2 ? V3(HX, 4, HZ + 2) : V3(0, 4, -2), 16, 0.6, [0.3, -1.6, 0.1], 0.5);
+    if (snow.visible) snow.userData.update(t, si === 2 ? _c : V3(0, 4, -2), si === 2 ? 9 : 16, si === 2 ? 0.9 : 0.6, [0.6, -2.2, 0.1], 0.5);
     heat.visible = si === 2 && t >= wBake - 0.1;
-    if (heat.visible) heat.userData.update(t, V3(HX, 3, HZ + 3), 12, 0.5, [0, 1.6, 0], 0.6);
+    if (heat.visible) heat.userData.update(t, _c, 9, 0.8, [0.3, 2.2, 0], 0.6);
     if (rain.visible) rain.userData.update(t, V3(0, 6, -2.5), 14, 0.35, [0, -16, 0], 0.1);
     if (puff.visible) { const c = si === 4 ? V3(XS, 0.4, ZF).add(HG.position) : V3(5.9, 0.4, 7.0).add(HG.position); puff.userData.update(t, c, 1.6, 0.6, [0.4, 0.8, 0.2], 0.3); }
     const f = cam.position.clone().addScaledVector(_fw, 25);
@@ -650,50 +651,50 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1 timber house builds
   dir.add({ t0: T0(1), orbit: { center: [HX, 1.4, HZ], radius: 15, radius2: 11, height: 5.5, height2: 3.4, a0: 0.9, a1: 0.0, lookY: 0.6 }, ease: ease.linear, push: 0, drift: 0 })
   // S2 night / day
-    .add({ t0: T0(2), orbit: { center: [HX, 2.4, HZ], radius: 15, radius2: 12, height: 1.0, height2: 0.6, a0: 0.1, a1: -0.7, lookY: 2.6 }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: T0(2), orbit: { center: [HX, 2.4, HZ], radius: 12, radius2: 9.5, height: 1.0, height2: 0.6, a0: 0.5, a1: -1.0, lookY: 2.4 }, ease: ease.linear, push: 0, drift: 0 })
   // S3 tyres roll into the dug plot
     .add({ t0: T0(3), from: { pos: [8, 1.9, 10.5], look: [0.5, 0.6, 3.6] }, to: { pos: [4.2, 1.4, 8.2], look: [-0.5, 0.6, 3.4] }, push: 0, drift: 0.35 })
   // S4 sledgehammer close-up
     .add({ t0: T0(4), from: { pos: [XS + 2.6, 1.5, ZF + 3.0], look: [XS - 0.3, 0.6, ZF] }, to: { pos: [XS + 1.2, 1.1, ZF + 2.0], look: [XS - 0.3, 0.5, ZF] }, push: 0, drift: 0.5 })
   // S5 walls stack: high orbit over the notch
-    .add({ t0: T0(5), orbit: { center: [0, 1.0, -2.5], radius: 15, radius2: 12, height: 10, height2: 7, a0: 0.6, a1: -0.5, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: T0(5), orbit: { center: [0, 1.0, -2.5], radius: 13, radius2: 9.5, height: 9, height2: 6, a0: 1.0, a1: -0.9, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 })
   // S6 roof + glass, sun rays
-    .add({ t0: T0(6), from: { pos: [-9, 2.2, 12], look: [0, 1.8, 1.5] }, to: { pos: [-4.5, 1.8, 8.5], look: [0.5, 1.8, 1.5] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(6), from: { pos: [-10, 2.4, 12], look: [0, 1.8, 1.5] }, to: { pos: [-3.5, 1.6, 7.5], look: [0.5, 1.8, 1.5] }, push: 0, drift: 0.6 })
   // S7 x-ray thermal mass from above
-    .add({ t0: T0(7), from: { pos: [3, 14, 5], look: [0, 0.5, -2.8] }, to: { pos: [-2, 12.5, 3.5], look: [0, 0.5, -2.8] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(7), orbit: { center: [0, 0.5, -2.6], radius: 7.5, radius2: 5.5, height: 11.5, height2: 9.5, a0: 0.9, a1: -0.9, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 })
   // S8 inside, by the planters, looking at the resident + thermometer
-    .add({ t0: T0(8), from: { pos: [-1.6, 1.6, 1.9], look: [2.0, 1.1, -1.1] }, to: { pos: [-0.6, 1.5, 1.4], look: [2.0, 1.0, -1.1] }, push: 0, drift: 0.3 });
+    .add({ t0: T0(8), from: { pos: [-2.4, 1.7, 2.2], look: [2.0, 1.1, -1.1] }, to: { pos: [-0.2, 1.3, 0.9], look: [2.0, 1.0, -1.1] }, push: 0, drift: 0.7 });
   // S9-S10 dry tap, then rise to the roof as the rain comes
   dir.follow(T0(9), (t) => {
     const k1 = ease.inOut(clamp((t - T0(9)) / D(9))), k2 = ease.inOut(clamp((t - T0(10)) / D(10)));
-    const p1 = [lerp(5.3, 4.3, k1), lerp(1.1, 1.0, k1), lerp(9.6, 8.8, k1)], l1 = [3.3, 0.7, 7.6];
-    const p2 = [lerp(4.3, 9.5, k2), lerp(1.0, 9.5, k2), lerp(8.8, 7.0, k2)], l2 = [lerp(3.3, 0, k2), lerp(0.7, 1.8, k2), lerp(7.6, -5.0, k2)];
+    const a1 = lerp(1.1, -0.5, k1), r1 = lerp(2.8, 1.9, k1); const p1 = [3.2 + Math.sin(a1) * r1, lerp(1.2, 0.95, k1), 7.6 + Math.cos(a1) * r1], l1 = [3.3, 0.65, 7.6];
+    const p2 = [lerp(3.2 + Math.sin(-0.5) * 1.9, 9.5, k2), lerp(0.95, 9.5, k2), lerp(7.6 + Math.cos(-0.5) * 1.9, 7.0, k2)], l2 = [lerp(3.3, 0, k2), lerp(0.65, 1.8, k2), lerp(7.6, -5.0, k2)];
     return t < T0(10) ? { pos: p1, look: l1 } : { pos: p2, look: l2 };
   });
   // S11 x-ray water journey
-  dir.add({ t0: T0(11), from: { pos: [-7.5, 9.5, 9.5], look: [-0.5, 0.6, -1.0] }, to: { pos: [3.5, 8.5, 9.0], look: [0, 0.6, -0.6] }, push: 0, drift: 0.15 })
+  dir.add({ t0: T0(11), from: { pos: [-8, 8, 8.5], look: [-0.5, 0.6, -1.5] }, to: { pos: [4.5, 7, 8.0], look: [0, 0.6, -1.0] }, push: 0, drift: 0.2 })
   // S12 power: roof + turbine + battery
-    .add({ t0: T0(12), from: { pos: [12, 5.5, 13], look: [2.5, 3.2, -1.5] }, to: { pos: [7.5, 4.2, 11], look: [2.8, 3.0, -1.5] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(12), from: { pos: [8.5, 7.0, 9.5], look: [1.5, 3.4, -2.5] }, to: { pos: [4.0, 5.0, 6.5], look: [1.5, 3.6, -2.5] }, push: 0, drift: 0.5 })
   // S13 Gus gag, low and close
     .add({ t0: T0(13), from: { pos: [3.2, 1.35, 11.0], look: [4.95, 0.35, 8.9] }, to: { pos: [3.7, 1.15, 10.4], look: [4.95, 0.3, 8.9] }, push: 0, drift: 0.35 })
   // S14 bottle wall, inside, sliding along it
-    .add({ t0: T0(14), from: { pos: [2.4, 1.6, -1.2], look: [BW.x, 1.1, -4.6] }, to: { pos: [1.6, 1.4, -2.4], look: [BW.x, 1.1, -4.8] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(14), from: { pos: [2.2, 1.8, -0.6], look: [BW.x, 1.2, -3.6] }, to: { pos: [0.6, 1.1, -3.4], look: [BW.x, 1.0, -5.4] }, push: 0, drift: 0.6 })
   // S15 neighbourhood aerial
-    .add({ t0: T0(15), orbit: { center: [0, 3, -8], radius: 58, radius2: 46, height: 26, height2: 18, a0: 0.55, a1: -0.15, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: T0(15), orbit: { center: [0, 3, -8], radius: 46, radius2: 34, height: 22, height2: 13, a0: 0.95, a1: -0.45, lookY: 0 }, ease: ease.linear, push: 0, drift: 0 })
   // S16 golden hero
     .add({ t0: T0(16), from: { pos: [-13, 4.5, 20], look: [0, 1.8, 0] }, to: { pos: [-6, 2.6, 13], look: [0.5, 1.8, 0] }, push: 0, drift: 0.3 });
   // S17 Gus on the garden tyre wall, camera closing in alongside
   const gc = GUS_FIN.clone().add(HG.position).add(V3(0, 0.6 * GS, 0));
   dir.follow(T0(17), (t, u) => {
-    const d = lerp(3.7, 3.1, u);
-    const cd = camDirG.clone().applyAxisAngle(V3(0, 1, 0), lerp(0.35, -0.3, u));
+    const d = lerp(3.8, 3.3, u);
+    const cd = camDirG.clone().applyAxisAngle(V3(0, 1, 0), lerp(0.6, -0.45, u));
     const pos = gc.clone().addScaledVector(cd, d).add(V3(0, 0.55 + 0.1 * d, 0));
     return { pos: [pos.x, pos.y, pos.z], look: aimAt([pos.x, pos.y, pos.z], gc, -0.1, -0.5) };
   });
 
   // blocking check on fixed shots
   scene.updateMatrixWorld(true);
-  dir.shots.forEach((s, i) => { if (!s.from) return; for (const u of [0, 0.5, 1]) { const p = s.from.pos.map((v, k) => lerp(v, s.to.pos[k], u)), l = s.from.look.map((v, k) => lerp(v, s.to.look[k], u)); if (!kit.isClear(blockers, p, l, 1)) console.error(`earthship: shot ${i} blocked at u=${u}`); } });
+  dir.shots.forEach((s, i) => { if (!s.from) return; for (const u of [0, 0.5, 1]) { const p = s.from.pos.map((v, k) => lerp(v, s.to.pos[k], u)), l = s.from.look.map((v, k) => lerp(v, s.to.look[k], u)); if (!kit.isClear(blockers, p, l, 1)) console.error(`tyre-houses: shot ${i} blocked at u=${u}`); } });
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
 

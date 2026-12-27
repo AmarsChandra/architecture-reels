@@ -55,7 +55,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const palms = [];
   for (let x = -420; x < 420; x += 9) palms.push(palm(kit, scene, [x, 0, -107.5], 7 + ((x * 7) % 3 + 3) % 3, Math.abs(x)));
-  for (let x = -420; x < 420; x += 14) { kit.box(scene, [0.25, 6, 0.25], 0x3c4248, [x + 4.5, 0, -101.2]); kit.box(scene, [1.6, 0.25, 0.4], 0x3c4248, [x + 4.0, 6, -101.2]); }
+  for (let x = -420; x < 420; x += 14) { if (x > -200 && x < -50) continue; kit.box(scene, [0.25, 6, 0.25], 0x3c4248, [x + 4.5, 0, -101.2]); kit.box(scene, [1.6, 0.25, 0.4], 0x3c4248, [x + 4.0, 6, -101.2]); }
   // parasols + benches on the promenade
   const rP = rng(9);
   for (let x = -400; x < 400; x += 23) {
@@ -224,7 +224,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const seeps = [];
   for (let n = 0; n < 12; n++) { const a = Math.PI + (n - 5.5) * 0.11; const m = unitRod(pit, 0.7, seepMat, 6); seeps.push({ m, a, y: -4 - (n % 4) * 4 }); }
   const ringPanels = [];
-  for (let k = 0; k < 72; k++) { const a = k / 72 * Math.PI * 2; const m = kit.box(pit, [7.5, 34, 1.4], 0xbfbcb4, [0, 0, 0]); m.rotation.y = a; ringPanels.push({ m, a }); }
+  for (let k = 0; k < 72; k++) { const a = k / 72 * Math.PI * 2; const m = kit.box(pit, [7.5, 34, 1.4], k % 2 ? 0xc9c6be : 0x8f8c85, [0, 0, 0]); m.rotation.y = a; ringPanels.push({ m, a }); }
 
   // ---------------- S9-S10 interior terraces, desks, readers ----------------
   const inside = new THREE.Group(); scene.add(inside); inside.visible = false;
@@ -327,6 +327,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // Final perch: on the roof just inside the high south rim
   const GUS_END = FW(0, 0.9, R + 0.05);
 
+  const gulls = [];
+  for (let n = 0; n < 7; n++) { const g = new THREE.Group(); scene.add(g); kit.box(g, [0.9, 0.35, 0.35], 0xffffff, [0, 0, 0], { center: true });
+    const w = [-1, 1].map(sd => { const p = new THREE.Group(); p.position.z = 0.15 * sd; g.add(p); kit.box(p, [0.5, 0.06, 1.3], 0xf4f4f4, [0, 0, 0.65 * sd], { center: true }); return p; }); g.visible = false; gulls.push({ g, w, n }); }
   // ---------------- overlays (screen-space) ----------------
   const L = {
     glare: kit.label(scene, 'GLARE + FADING', [0, 0, 0], 1), d160: kit.label(scene, '160 m', [0, 0, 0], 1),
@@ -414,13 +417,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     pit.visible = inR(t, 7, 10);
     if (inR(t, 9, 10)) { pitWater.visible = false; seeps.forEach(s => (s.m.visible = false)); ripples.forEach(m => (m.visible = false)); trucks.forEach(c => (c.visible = false)); diggers.forEach(d => (d.g.visible = false)); ringPanels.forEach(p => { p.m.visible = true; p.m.position.set(Math.sin(p.a) * (PR - 0.8), -34, Math.cos(p.a) * (PR - 0.8)); }); }
     else if (pit.visible) {
-      const rise = prog(t, T0(7) + 0.6, D(7), ease.inOut), drain = prog(t, T0(8) + 1.8, 1.4, ease.inOut);
+      const rise = prog(t, T0(7) + 0.6, D(7), ease.inOut), drain = prog(t, T0(8) + 2.0, 1.4, ease.inOut);
       pitWater.position.y = lerp(-34, -16, rise * (1 - drain)) + Math.sin(t * 3) * 0.15; pitWater.visible = rise * (1 - drain) > 0.01;
       seeps.forEach((s, n) => { const k = inS(t, 7) ? clamp((t - T0(7) - 0.3 - n * 0.08) / 0.5) : (1 - prog(t, T0(8) + 1.0, 0.6)); s.m.visible = k > 0.01; if (s.m.visible) { const a = V3(Math.sin(s.a) * (PR - 0.5), s.y, Math.cos(s.a) * (PR - 0.5)); const b = V3(Math.sin(s.a) * (PR - 6 - (n % 3) * 2), pitWater.position.y, Math.cos(s.a) * (PR - 6 - (n % 3) * 2)); setRod(s.m, a, a.clone().lerp(b, k)); } });
       seepMat.opacity = 0.7 + 0.2 * Math.sin(t * 20);
       ringPanels.forEach((p, k) => {
         const order = ((k / 72) + 0.35) % 1;
-        const kk = prog(t, T0(8) + 0.15 + order * 1.6, 0.45, ease.in);
+        const kk = prog(t, T0(8) + 0.1 + order * 2.6, 0.5, ease.in);
         p.m.visible = t >= T0(8);
         p.m.position.set(Math.sin(p.a) * (PR - 0.8), lerp(4, -34, kk), Math.cos(p.a) * (PR - 0.8));
       });
@@ -463,6 +466,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (k >= 0.97) { gus.rotation.z = Math.sin(t * 2.2) * 0.04; }
     }
     gus.visible = gOn;
+    gulls.forEach(({ g, w, n }) => { g.visible = inS(t, 18); if (!g.visible) return; const tt = t - T0(18);
+      const base = GUS_END.clone().add(V3(-26 + n * 6 + tt * (7 + n), 3 + (n % 3) * 2 + Math.sin(tt * 2 + n) * 0.6, -10 - (n % 4) * 4)); g.position.copy(base); g.rotation.y = 0; g.scale.setScalar(1.6);
+      w.forEach((p, i) => (p.rotation.x = Math.sin(t * 9 + n) * 0.7 * (i ? 1 : -1))); });
+    if (inS(t, 18) && t > T0(18) + 0.9) { gus.position.y += Math.abs(Math.sin(t * 3.1)) * 0.04; gus.rotation.y += Math.sin(t * 1.7) * 0.12; }
   });
 
   // ---------------- camera ----------------
@@ -472,7 +479,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // final shot: camera south of Gus (outside the rim, in the air), moving in alongside him
   const GUS_NDC = -0.46;
   const finalU = t => K(clamp((t - T0(18)) / (timing.duration - T0(18))));
-  const finalA = t => lerp(1.0, -0.4, finalU(t));                       // bearing of the camera from Gus (0 = due south)
+  const finalA = t => lerp(0.3, 1.4, clamp((t - T0(18)) / (timing.duration - T0(18))));                       // bearing of the camera from Gus (0 = due south)
   const finalCam = (t, u) => {
     const g = GUS_END.clone(); g.y += 0.6 * GS;
     const a = finalA(t), d = lerp(9.6, 8.8, finalU(t));
@@ -500,7 +507,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     screenPlace(b, cam_, x, y, frac, pk(t, t0));
   };
   const top = (o, t, t0, t1, frac = 0.075, oy = 0.74) => { if (t < t0 || t >= t1) { o.visible = false; return; } screenPlace(o, cam_, 0, oy, frac, pk(t, t0)); };
-  const DEBUG = true;
+  const DEBUG = false;
   const post = (t, cam) => {
     cam_ = cam;
     top(L.glare, t, wt(/glaring/i, 2), T0(3));
@@ -549,7 +556,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(6), lin([-175, 4, -104], [-135, 6, -100], [0, 26, 0], [0, 12, 0]));
   // S7-S8 the pit, seen from above the north-east rim
   dir.follow(T0(7), orbitF(0, -10, PZ, 104, 92, 34, 26, 2.7, 1.3, -12));
-  dir.follow(T0(8), orbitF(0, -8, PZ, 112, 100, 58, 48, 1.4, 0.0, -16));
+  dir.follow(T0(8), orbitF(0, -8, PZ, 104, 94, 46, 40, 1.5, -0.2, -16));
   // S9-S10 section cut, looking into the terraces (continuous move)
   dir.follow(T0(9), (t, u) => { const tt = clamp((t - T0(9)) / (T0(11) - T0(9))); const k = K(tt); return { pos: [lerp(120, 38, k), lerp(46, 24, k), lerp(100, -45, k)], look: [-25, lerp(-4, -2, k), lerp(15, -25, k)] }; });
   // S11-S12 slide along the granite wall (south-east), glyphs appear (continuous move)

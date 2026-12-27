@@ -1,10 +1,10 @@
 {
- "building": "Earthship homes",
+ "building": "Off-grid tyre houses",
  "city": "Taos, New Mexico",
  "architect": "omitted by brief (engineering only, no names)",
  "year": null,
  "facts": [
-  {"claim": "Earthships are built to run off-grid: power from photovoltaic panels and wind turbines stored in deep-cycle batteries, water from the sky, no utility hookups", "source": "https://earthship.com/systems"},
+  {"claim": "These tyre houses are built to run off-grid: power from photovoltaic panels and wind turbines stored in deep-cycle batteries, water from the sky, no utility hookups", "source": "https://earthship.com/systems"},
   {"claim": "Taos mesa: high desert with cold winters and hot summer days; homes sit on a mesa northwest of Taos", "source": "https://taos.org/explore/landmarks/taos-earthships/"},
   {"claim": "Walls are made of used car tyres, each filled with earth and compacted (pounded) with a sledgehammer in place", "source": "https://pangeabuild.com/how-to-pound-tires-and-build-tire-walls/"},
   {"claim": "A pounded tyre weighs over 300 pounds; a fully compacted tyre holds 300-350 lb of dirt (about 136-159 kg)", "value": [300, 350], "unit": "lb", "source": "https://www.motherearthnews.com/green-homes/building-an-affordable-home-from-earthen-materials-zmaz02amzgoe"},

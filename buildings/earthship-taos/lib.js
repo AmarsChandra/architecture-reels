@@ -1,4 +1,4 @@
-// Earthship helpers: instancing, follow shots + camera-locked HUD overlays, live labels, workers, thermometer, particles.
+// Tyre-house helpers: instancing, follow shots + camera-locked HUD overlays, live labels, workers, thermometer, particles.
 import * as THREE from 'three';
 
 // instanced boxes: list of {p:[x,y,z] centre, s:[w,h,d], ry?, c?(color)}

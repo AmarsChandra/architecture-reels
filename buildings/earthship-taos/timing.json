@@ -1,5 +1,5 @@
 {
- "duration": 79.802,
+ "duration": 80.298,
  "sentences": [
   {
    "i": 0,
@@ -100,13 +100,13 @@
   {
    "i": 16,
    "t0": 72.19,
-   "t1": 75.534,
-   "text": "And that, my friend, is how you design Earthship homes in Taos."
+   "t1": 76.03,
+   "text": "And that, my friend, is how you design off-grid tyre houses in Taos."
   },
   {
    "i": 17,
-   "t0": 75.654,
-   "t1": 78.982,
+   "t0": 76.15,
+   "t1": 79.478,
    "text": "Follow, and Gus picks the next building."
   }
  ]

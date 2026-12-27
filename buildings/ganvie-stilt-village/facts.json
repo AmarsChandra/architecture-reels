@@ -1,0 +1,78 @@
+{
+ "building": "Ganvie stilt village",
+ "city": "Lake Nokoue, near Cotonou, Benin",
+ "architect": "Built by its own lake-dwelling families over centuries",
+ "year": null,
+ "facts": [
+  {
+   "claim": "Ganvie is a lake village built on stilts in Lake Nokoue, near Cotonou, Benin; often called the largest lake village in Africa",
+   "source": "https://en.wikipedia.org/wiki/Ganvie ; https://www.worldatlas.com/articles/ganvie-benin-unique-places-around-the-world.html"
+  },
+  {
+   "claim": "Population: about 20,000 (Wikipedia, WorldAtlas 'over 20,000'); other sources give 30,000 (CN Traveler) to 45,000 (ArchDaily). Script says 'more than twenty thousand', the lowest common figure",
+   "value": 20000,
+   "source": "https://en.wikipedia.org/wiki/Ganvie ; https://www.worldatlas.com/articles/ganvie-benin-unique-places-around-the-world.html ; https://www.huffingtonpost.com/entry/the-african-city-thats-bu_b_5526912.html ; https://www.archdaily.com/1000658/the-floating-village-of-ganvie-a-model-for-socio-ecological-urbanism"
+  },
+  {
+   "claim": "About 3,000 buildings (stilt houses plus a post office, bank, hospital, church and mosque); the most consistent figure across sources",
+   "value": 3000,
+   "source": "https://www.huffingtonpost.com/entry/the-african-city-thats-bu_b_5526912.html ; https://www.archdaily.com/1000658/the-floating-village-of-ganvie-a-model-for-socio-ecological-urbanism ; https://www.worldatlas.com/articles/ganvie-benin-unique-places-around-the-world.html"
+  },
+  {
+   "claim": "Lake Nokoue is very shallow: average annual depth 1.47 +/- 0.66 m; travel sources say 1-2 m deep",
+   "value": 1.47,
+   "source": "https://www.mdpi.com/2673-4133/3/4/33 ; https://amusingplanet.com/2013/12/ganvie-village-on-lake.html"
+  },
+  {
+   "claim": "Rounded: the lake is about one and a half metres deep on average",
+   "value": 1.5,
+   "derived": true,
+   "source": "rounded from the 1.47 m average annual depth"
+  },
+  {
+   "claim": "Mean depth about 1.3 m in the low-water season and 2.2 m in the high-water (rainy/flood) season, i.e. the water rises by roughly 1 m",
+   "value": [1.3, 2.2],
+   "source": "https://archimer.ifremer.fr/doc/00867/97927/107040.pdf ; https://www.mdpi.com/2073-4441/17/15/2209"
+  },
+  {
+   "claim": "Derived: seasonal rise of about a metre (2.2 - 1.3 = 0.9 m; water-level study gives 1.3-2.3 m)",
+   "value": 1,
+   "derived": true,
+   "source": "derived from the low/high-water mean depths above; https://hal.ird.fr/ird-03558970"
+  },
+  {
+   "claim": "Houses stand on wooden stilts (hardwood, often described as red ebony, which resists rot) driven into the lakebed; public buildings increasingly use concrete stilts",
+   "source": "https://www.archdaily.com/1000658/the-floating-village-of-ganvie-a-model-for-socio-ecological-urbanism ; https://www.fieldstudyoftheworld.com/ganvie-africas-largest-lake-village"
+  },
+  {
+   "claim": "Walls are typically bamboo or palm fronds; roofs were thatch and are now mostly corrugated metal",
+   "source": "https://www.fieldstudyoftheworld.com/ganvie-africas-largest-lake-village ; https://amusingplanet.com/2013/12/ganvie-village-on-lake.html"
+  },
+  {
+   "claim": "Narrow wooden canoes (pirogues) are the only means of transport; there are no cars, bicycles or streets",
+   "source": "https://www.huffingtonpost.com/entry/the-african-city-thats-bu_b_5526912.html ; https://africa.com/top-10-news/ganvie-africas-stunning-venice-where-canoes-replace-cars"
+  },
+  {
+   "claim": "Floating market: traders, mostly women, sell from their canoes boat to boat, with no fixed stalls",
+   "source": "https://guardian.ng/life/do-you-know-the-floating-market-in-ganvie/ ; https://businessday.ng/life-arts/article/ganvie-livelihood-on-africas-largest-lake-village/"
+  },
+  {
+   "claim": "Acadjas: brush parks made of branches pushed into the muddy bottom of shallow water; fish shelter, feed on growth on the branches and spawn there",
+   "source": "https://www.fao.org/4/ac181e/AC181E07.htm ; https://www.kmae-journal.org/articles/kmae/pdf/2010/04/kmae100027.pdf"
+  },
+  {
+   "claim": "An acadja is left for 6 months to 1 year, then ringed with a net, the branches are pulled out and the net closed",
+   "value": 6,
+   "unit": "months",
+   "source": "https://www.fao.org/4/ac181e/AC181E07.htm"
+  },
+  {
+   "claim": "Residents brought soil from the mainland by boat to build islands of dry land; the school sits on one, big enough for children to play football",
+   "source": "https://www.huffingtonpost.com/entry/the-african-city-thats-bu_b_5526912.html ; https://amusingplanet.com/2013/12/ganvie-village-on-lake.html"
+  },
+  {
+   "claim": "The village was founded in the 16th-17th century by families who moved onto the lake for safety",
+   "source": "https://en.wikipedia.org/wiki/Ganvie"
+  }
+ ]
+}
