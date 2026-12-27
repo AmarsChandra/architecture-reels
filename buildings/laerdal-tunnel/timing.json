@@ -1,5 +1,5 @@
 {
- "duration": 85.008,
+ "duration": 81.382,
  "sentences": [
   {
    "i": 0,
@@ -10,121 +10,121 @@
   {
    "i": 1,
    "t0": 4.693,
-   "t1": 9.269,
-   "text": "So you start simple: a road over the pass, climbing to about thirteen hundred metres."
+   "t1": 8.602,
+   "text": "So you start simple: a road over the pass, about thirteen hundred metres up."
   },
   {
    "i": 2,
-   "t0": 9.389,
-   "t1": 13.657,
-   "text": "Small problem: up there, snow buries the road and shuts it for the whole winter."
+   "t0": 8.722,
+   "t1": 12.063,
+   "text": "Small problem: up there, snow buries the road all winter long."
   },
   {
    "i": 3,
-   "t0": 13.777,
-   "t1": 16.936,
+   "t0": 12.183,
+   "t1": 15.343,
    "text": "Then you try a ferry, but it's slow, and cars pile up at the dock."
   },
   {
    "i": 4,
-   "t0": 17.056,
-   "t1": 20.869,
+   "t0": 15.463,
+   "t1": 19.276,
    "text": "Here's the twist: you go straight through the mountain, from L\u00e6rdal to Aurland."
   },
   {
    "i": 5,
-   "t0": 20.989,
-   "t1": 24.823,
-   "text": "That's twenty four and a half kilometres, the longest road tunnel in the world."
+   "t0": 19.396,
+   "t1": 23.355,
+   "text": "That's twenty four point five kilometres, the longest road tunnel in the world."
   },
   {
    "i": 6,
-   "t0": 24.943,
-   "t1": 28.568,
+   "t0": 23.475,
+   "t1": 27.1,
    "text": "Trouble is, up to fourteen hundred metres of hard rock sits on top."
   },
   {
    "i": 7,
-   "t0": 28.688,
-   "t1": 32.642,
-   "text": "So crews drill about a hundred holes at a time, load explosives, and blast."
+   "t0": 27.22,
+   "t1": 30.709,
+   "text": "So crews drill about a hundred holes, load explosives, and blast."
   },
   {
    "i": 8,
-   "t0": 32.762,
-   "t1": 36.874,
+   "t0": 30.829,
+   "t1": 34.941,
    "text": "Blast by blast, trucks haul out two and a half million cubic metres of rock."
   },
   {
    "i": 9,
-   "t0": 36.994,
-   "t1": 40.999,
-   "text": "But under that weight, the rock fights back, and sharp slabs burst off the walls."
+   "t0": 35.061,
+   "t1": 38.715,
+   "text": "But under that weight, the rock fights back, and slabs burst off the walls."
   },
   {
    "i": 10,
-   "t0": 41.119,
-   "t1": 45.615,
-   "text": "Easy fix: you pin the walls with two hundred thousand rock bolts and sprayed concrete."
+   "t0": 38.835,
+   "t1": 43.133,
+   "text": "Easy fix: two hundred thousand rock bolts pin the walls, plus sprayed concrete."
   },
   {
    "i": 11,
-   "t0": 45.735,
-   "t1": 49.669,
-   "text": "But twenty four kilometres of traffic would fill the tube with exhaust fumes."
+   "t0": 43.253,
+   "t1": 46.51,
+   "text": "But twenty four kilometres of traffic fills the tube with exhaust."
   },
   {
    "i": 12,
-   "t0": 49.789,
-   "t1": 53.561,
+   "t0": 46.63,
+   "t1": 50.402,
    "text": "So giant jet fans push the air to a cleaning plant inside the mountain."
   },
   {
    "i": 13,
-   "t0": 53.681,
-   "t1": 57.343,
-   "text": "There, filters pull the dust and the nitrogen dioxide out of the air."
+   "t0": 50.522,
+   "t1": 53.996,
+   "text": "There, filters pull the dust and nitrogen dioxide out of the air."
   },
   {
    "i": 14,
-   "t0": 57.463,
-   "t1": 61.448,
+   "t0": 54.116,
+   "t1": 58.101,
    "text": "Gus tries to fly the whole tunnel, but the jet fans blow him straight back out."
   },
   {
    "i": 15,
-   "t0": 61.568,
-   "t1": 66.45,
+   "t0": 58.221,
+   "t1": 63.103,
    "text": "Now the fun part: twenty minutes in a dark tube makes drivers bored, drowsy and anxious."
   },
   {
    "i": 16,
-   "t0": 66.57,
-   "t1": 69.868,
+   "t0": 63.223,
+   "t1": 66.521,
    "text": "So you carve three giant caves, about every six kilometres."
   },
   {
    "i": 17,
-   "t0": 69.988,
-   "t1": 74.839,
+   "t0": 66.641,
+   "t1": 71.492,
    "text": "For the grand finale, you light them blue with yellow edges, like a sunrise underground."
   },
   {
    "i": 18,
-   "t0": 74.959,
-   "t1": 78.719,
-   "text": "Drivers can pull over, stretch their legs, and reset before driving on."
+   "t0": 71.612,
+   "t1": 74.734,
+   "text": "Drivers can pull over, stretch, and reset before driving on."
   },
   {
    "i": 19,
-   "t0": 78.839,
-   "t1": 82.31,
+   "t0": 74.854,
+   "t1": 78.324,
    "text": "And that, my friend, is how you design the L\u00e6rdal Tunnel in Norway."
   },
   {
    "i": 20,
-   "t0": 82.43,
-   "t1": 84.188,
+   "t0": 78.444,
+   "t1": 80.562,
    "text": "Follow, and Gus picks the next building."
   }
  ]

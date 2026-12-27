@@ -7,11 +7,11 @@
    "visual": "low fast chase beside cars racing along a fjord-side road, trees and posts whipping past, snowy peaks ahead"
   },
   {
-   "text": "So you start simple: a road over the pass, climbing to about thirteen hundred metres.",
+   "text": "So you start simple: a road over the pass, about thirteen hundred metres up.",
    "visual": "camera follows a car up switchbacks over the mountain, 1,300 m label"
   },
   {
-   "text": "Small problem: up there, snow buries the road and shuts it for the whole winter.",
+   "text": "Small problem: up there, snow buries the road all winter long.",
    "visual": "snow falls, drifts pile on the pass road, barrier drops, CLOSED label"
   },
   {
@@ -24,7 +24,7 @@
    "visual": "cutaway: the mountain is sliced open from outside, a glowing tunnel grows from portal to portal"
   },
   {
-   "text": "That's twenty four and a half kilometres, the longest road tunnel in the world.",
+   "text": "That's twenty four point five kilometres, the longest road tunnel in the world.",
    "visual": "car speeds through the cutaway tunnel, 24.5 km bracket under the mountain"
   },
   {
@@ -32,7 +32,7 @@
    "visual": "dimension bar grows from the tunnel up to the peak, 1,400 m label, arrows press down"
   },
   {
-   "text": "So crews drill about a hundred holes at a time, load explosives, and blast.",
+   "text": "So crews drill about a hundred holes, load explosives, and blast.",
    "visual": "close on a drill rig at the rock face, booms drilling, flash of the blast"
   },
   {
@@ -40,15 +40,15 @@
    "visual": "cutaway: tunnel face advances in pulses, dump trucks stream out of the portal, rock pile grows, 2.5 million m³ label"
   },
   {
-   "text": "But under that weight, the rock fights back, and sharp slabs burst off the walls.",
+   "text": "But under that weight, the rock fights back, and slabs burst off the walls.",
    "visual": "inside: rock plates pop off the wall, dust puffs, warning flashes"
   },
   {
-   "text": "Easy fix: you pin the walls with two hundred thousand rock bolts and sprayed concrete.",
+   "text": "Easy fix: two hundred thousand rock bolts pin the walls, plus sprayed concrete.",
    "visual": "bolts shoot into the walls in a ring, spray nozzle coats the rock grey, 200,000 bolts label"
   },
   {
-   "text": "But twenty four kilometres of traffic would fill the tube with exhaust fumes.",
+   "text": "But twenty four kilometres of traffic fills the tube with exhaust.",
    "visual": "interior chase behind cars, grey exhaust haze thickens in the lights"
   },
   {
@@ -56,7 +56,7 @@
    "visual": "close on huge jet fans spinning under the roof, haze streams along; cutaway shows the plant cavern"
   },
   {
-   "text": "There, filters pull the dust and the nitrogen dioxide out of the air.",
+   "text": "There, filters pull the dust and nitrogen dioxide out of the air.",
    "visual": "inside the plant cavern: filter banks glow, dirty grey air goes in, clean blue air comes out, DUST and NO2 labels"
   },
   {
@@ -76,7 +76,7 @@
    "visual": "car drives into a cave, blue light floods the rock dome, yellow glow along the floor edges"
   },
   {
-   "text": "Drivers can pull over, stretch their legs, and reset before driving on.",
+   "text": "Drivers can pull over, stretch, and reset before driving on.",
    "visual": "cars parked in the blue cave, people stepping out and stretching, cars rolling on"
   },
   {
@@ -86,7 +86,8 @@
   },
   {
    "text": "Follow, and Gus picks the next building.",
-   "visual": "Gus perched on the tunnel portal as cars stream in, camera pushes toward him, Next? bubble"
+   "visual": "Gus perched on the tunnel portal as cars stream in, camera pushes toward him, Next? bubble",
+   "say": "Follow... and Gus... picks the next building."
   }
  ]
 }

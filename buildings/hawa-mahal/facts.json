@@ -1,0 +1,60 @@
+{
+ "building": "Hawa Mahal (Palace of Winds)",
+ "city": "Jaipur",
+ "architect": "Lal Chand Ustad",
+ "year": 1799,
+ "facts": [
+  {
+   "claim": "Jaipur's May maximum temperatures hover between 40 and 47 degrees C (spoken: 'baking past forty degrees')",
+   "value": 40,
+   "source": "https://mausam.imd.gov.in/jaipur/docs/climate.pdf"
+  },
+  {
+   "claim": "Built as a high screen wall so women of the royal household could watch street festivals and everyday life without being seen (purdah)",
+   "source": "https://en.wikipedia.org/wiki/Hawa_Mahal"
+  },
+  {
+   "claim": "Five-storey facade rising to about 15 m (50 ft)",
+   "value": 15,
+   "source": "https://en.wikipedia.org/wiki/Hawa_Mahal"
+  },
+  {
+   "claim": "The top three floors are only one room thick",
+   "source": "https://en.wikipedia.org/wiki/Hawa_Mahal"
+  },
+  {
+   "claim": "The facade has 953 small windows called jharokhas, decorated with intricate latticework",
+   "value": 953,
+   "source": "https://en.wikipedia.org/wiki/Hawa_Mahal"
+  },
+  {
+   "claim": "Lattice (jali) screens let people inside see out without being seen from the street",
+   "source": "https://www.atlasobscura.com/places/hawa-mahal-palace-of-winds"
+  },
+  {
+   "claim": "Air passing through the many small windows speeds up and cools; sources describe this as a Venturi effect, keeping it cool in summer",
+   "source": "https://edition.cnn.com/travel/article/india-hawa-mahal-palace-of-the-winds"
+  },
+  {
+   "claim": "The narrow, double funnel-like shape brought into play the Venturi effect",
+   "source": "https://www.sahapedia.org/hawa-mahal-more-just-breezy-affair"
+  },
+  {
+   "claim": "Described by the official tourism site as standing without any foundation, made possible because it is curved and leans at an angle of 87 degrees (spoken as 'said to')",
+   "value": 87,
+   "source": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/hawa-mahal"
+  },
+  {
+   "claim": "Built of red and pink sandstone",
+   "source": "https://en.wikipedia.org/wiki/Hawa_Mahal"
+  },
+  {
+   "claim": "Jaipur's old city is painted pink, the colour of hospitality, and a local rule keeps buildings there pink",
+   "source": "https://theculturetrip.com/asia/india/jaipur/articles/jaipur-the-pink-city-why-it-was-coloured-pink"
+  },
+  {
+   "claim": "Upper floors are reached by ramps; the plan is shaped like a crown (Krishna's mukut)",
+   "source": "https://en.wikipedia.org/wiki/Hawa_Mahal"
+  }
+ ]
+}

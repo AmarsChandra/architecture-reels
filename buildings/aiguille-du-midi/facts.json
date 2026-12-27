@@ -1,0 +1,22 @@
+{
+ "building": "Aiguille du Midi (cable car, summit station and glass box)",
+ "city": "Chamonix",
+ "facts": [
+  {"claim": "Summit of the Aiguille du Midi is 3842 m above sea level", "value": 3842, "source": "https://en.chamonix.com/activities/practical-information-about-the-lifts/aiguille-du-midi-cable-car"},
+  {"claim": "Valley station in Chamonix sits at about 1035 m", "value": 1035, "source": "https://hst-archive.web.cern.ch/archiv/HST2001/www/visit/visit8.htm"},
+  {"claim": "Rounded: the valley town sits at about 1000 m (1035 m)", "value": 1000, "derived": true, "source": "derived from the 1035 m valley station"},
+  {"claim": "Problem->solution: tourists must rise about 2800 m (1035 m to 3842 m); the cable car does it in about 20 minutes", "value": 2807, "source": "https://hst-archive.web.cern.ch/archiv/HST2001/www/visit/visit8.htm"},
+  {"claim": "Two-stage line: first stage climbs to the Plan de l'Aiguille middle station at 2317 m", "value": 2317, "source": "https://en.chamonix.com/activities/practical-information-about-the-lifts/aiguille-du-midi-cable-car"},
+  {"claim": "Rounded: middle station at about 2300 m", "value": 2300, "derived": true, "source": "derived from the 2317 m middle station"},
+  {"claim": "Problem->solution: no place for towers on the upper rock and ice, so the second section is a single span of 2867 m with no pylon between the stations", "value": 2867, "source": "https://hst-archive.web.cern.ch/archiv/HST2001/www/visit/visit8.htm"},
+  {"claim": "Rounded: the span is almost 3 km (2.867 km)", "value": 3, "derived": true, "source": "derived from the 2867 m span"},
+  {"claim": "The second section remains the second longest unsupported span of its kind in the world (one of the longest)", "source": "https://www.gondolaproject.com/2013/07/03/telepherique-de-laiguille-du-midi-and-the-telecabine-panoramic-mont-blanc/"},
+  {"claim": "Problem->solution: no room at the top, so workers lived on the summit while building; about 30 workers, nicknamed the Spiders of the Sky", "value": 30, "source": "https://www.snow-forecast.com/whiteroom/chamonix-celebrates-70-years-of-aiguille-du-midi-cable-car"},
+  {"claim": "Galleries were bored into the rock at the summit; the peak is hollowed into a labyrinth of rooms and corridors in mainly granite rock", "source": "https://www.seechamonix.com/sights/aiguille-du-midi-chamonix-main-town-668504"},
+  {"claim": "Problem->solution: the top station is below the summit, so a lift inside the rock rises the final 42 m to the summit terrace at 3842 m", "value": 42, "source": "https://www.seechamonix.com/sights/aiguille-du-midi-chamonix-main-town-668504"},
+  {"claim": "Glass box ('Step into the Void') suspended over a drop of about 1035 m (about 1000 m)", "value": 1000, "derived": true, "source": "https://mymodernmet.com/aiguille-du-midi-step-into-the-void"},
+  {"claim": "Box walls, ceiling and floor each use 3 laminated panes of 12 mm glass; the box is about 2 m wide, 2.45 m high and 1.70 m deep", "value": 12, "source": "https://projects.pilkington.com/global/show/5662/-Le-Pas-dans-le-Vide-Step-into-the-void-France.aspx"},
+  {"claim": "Five glass panes, each of three sheets, held by a C-shaped steel frame mounted to the rock face", "value": 3, "source": "https://gizmodo.com/this-glass-room-lets-you-float-over-of-one-of-the-alps-1488144594"},
+  {"claim": "Design loads: the box is built for high winds and a wide temperature range at altitude (thin air, cold, wind)", "source": "https://www.luxurytraveladvisor.com/destinations/new-french-alps-a-suspended-glass-cube-mont-blanc-views"}
+ ]
+}

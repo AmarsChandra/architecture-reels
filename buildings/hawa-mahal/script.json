@@ -1,0 +1,87 @@
+{
+ "slug": "hawa-mahal",
+ "title": "How Hawa Mahal was designed",
+ "sentences": [
+  {
+   "text": "You need a place to watch the street festivals of a desert city baking past forty degrees, unseen.",
+   "visual": "low fast fly down a crowded pink street: festival crowd, rickshaws, cars, flags, a thermometer shooting up to 40"
+  },
+  {
+   "text": "And with no machines to cool it, the building itself has to stay comfortable.",
+   "visual": "empty plot on the street, sun blazing, heat shimmer bars, a crossed-out fan icon label NO MACHINES"
+  },
+  {
+   "text": "Your first idea: a tall block with big open windows facing the street.",
+   "visual": "plain block rises on the plot, big window openings, people inside at the windows"
+  },
+  {
+   "text": "Small problem: big windows let in heat, glare, and every stranger's stare.",
+   "visual": "orange heat arrows pour in, crowd heads turn up toward the windows, eye labels"
+  },
+  {
+   "text": "So you swap them for a thick solid wall, and nobody can look in.",
+   "visual": "the windows seal up, block becomes solid, crowd loses interest"
+  },
+  {
+   "text": "Trouble is, with no openings the rooms become a dark, stuffy stone oven.",
+   "visual": "x-ray cutaway from outside: dark rooms, red glow, residents with Too hot bubble",
+   "say": "Trouble is, with no openings the rooms become a dark, stuffy, stone oven."
+  },
+  {
+   "text": "Here's the twist: you don't build a palace, you build a giant screen.",
+   "visual": "block flattens into a thin curved wall, camera orbits to show the edge"
+  },
+  {
+   "text": "It climbs five storeys, about fifteen metres, but the top floors are one room deep.",
+   "visual": "side view of the thin stepped section, label 5 STOREYS and 15 m, ONE ROOM DEEP",
+   "say": "It climbs five storeys, about fif-teen meters, but the top floors are one room deep."
+  },
+  {
+   "text": "Then you punch in small windows, nine hundred and fifty three of them, called jharokhas.",
+   "say": "Then you punch in small windows, nine hundred and fifty three of them, called juh-roe-kuz.",
+   "visual": "bay windows pop out across the facade in waves, counter to 953"
+  },
+  {
+   "text": "Each one gets a carved stone lattice, so you see the street, but the street can't see you.",
+   "visual": "close on a lattice window, person shape behind it, crowd below looks up and sees nothing"
+  },
+  {
+   "text": "It was built so royal women of the court could watch city life in private.",
+   "visual": "festival parade passes below, figures behind the screens watching"
+  },
+  {
+   "text": "Now the fun part: each tiny opening squeezes the breeze, so the air speeds up through it.",
+   "visual": "blue wind streaks hit the facade, squeeze into the windows and shoot out faster"
+  },
+  {
+   "text": "Sources call it a venturi effect, and that moving air cools the rooms for free.",
+   "visual": "x-ray cutaway from outside: blue air ribbons swirl through the thin rooms, red glow fades, label VENTURI"
+  },
+  {
+   "text": "But a wall this tall and thin is said to stand with no proper foundation.",
+   "visual": "camera drops to the base, ground goes transparent, no footing underneath, warning sign"
+  },
+  {
+   "text": "Easy fix: you curve the facade and lean it back at eighty seven degrees, so it braces itself.",
+   "visual": "facade curves and tilts back, angle arc label 87 degrees"
+  },
+  {
+   "text": "Gus the pigeon grabs the best seat in the house, then realizes the lattice hides him from his fans.",
+   "visual": "Gus lands in a jharokha, puffs up, crowd sees nothing, bubble Hello? Fans?"
+  },
+  {
+   "text": "For the grand finale, it's all pink sandstone, in a city whose old town is painted pink.",
+   "visual": "facade turns pink, the whole street of buildings turns pink around it"
+  },
+  {
+   "text": "And that, my friend, is how you design Hawa Mahal in Jaipur.",
+   "say": "And that, my friend, is how you design Huh-vah Muh-hal in Jaipoor.",
+   "visual": "golden hour hero shot of the facade, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... And Gus... picks... the next building.",
+   "visual": "camera pushes toward Gus perched on a jharokha, Next? bubble"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "building": "Ithaa Undersea Restaurant",
+ "city": "the Maldives",
+ "architect": "M.J. Murphy Ltd (design consultancy, New Zealand)",
+ "year": 2005,
+ "facts": [
+  {
+   "claim": "Restaurant sits 5 metres (16 ft) below sea level on a coral reef in Alif Dhaal Atoll, Maldives",
+   "value": 5,
+   "source": "https://en.wikipedia.org/wiki/Ithaa"
+  },
+  {
+   "claim": "Seats 14 diners",
+   "value": 14,
+   "source": "https://en.wikipedia.org/wiki/Ithaa"
+  },
+  {
+   "claim": "Problem: building in place would need underwater construction on a live reef; solution: prefabricated on dry land and submerged whole",
+   "source": "https://www.restaurant-hospitality.com/restaurant-design/stir-oldest-underwater-restaurant-looks-at-seafood-s-underside"
+  },
+  {
+   "claim": "Built in Singapore (about five weeks of construction) and shipped to the Maldives in one piece",
+   "value": 5,
+   "source": "https://cms.hospitalitynet.org/assets/5ea692e2-03e8-44a0-b518-921e00b2def6.pdf"
+  },
+  {
+   "claim": "Structure measures about 5 x 9 metres, enclosed in curved transparent acrylic with a transparent roof",
+   "value": [5, 9],
+   "source": "https://en.wikipedia.org/wiki/Ithaa"
+  },
+  {
+   "claim": "Steel frame plus transparent acrylic arches 125 mm thick (acrylic made in Colorado, USA)",
+   "value": 125,
+   "source": "https://www.hospitalitynet.org/news/4022883.html"
+  },
+  {
+   "claim": "Acrylic chosen over glass: thick ordinary glass takes on a green tint and acrylic gives less viewing distortion; acrylic weighs about half as much as glass of the same size",
+   "source": "https://www.piedmontplastics.com/blog/why-acrylic-is-an-excellent-alternative-to-glass-for-aquariums"
+  },
+  {
+   "claim": "Weighed 175 tonnes when lifted onto the ocean-going barge",
+   "value": 175,
+   "source": "https://en.wikipedia.org/wiki/Ithaa"
+  },
+  {
+   "claim": "Shipped on a barge carrying its own crane; the voyage from Singapore to Rangali took 16 days",
+   "value": 16,
+   "source": "https://cms.hospitalitynet.org/assets/5ea692e2-03e8-44a0-b518-921e00b2def6.pdf"
+  },
+  {
+   "claim": "Sunk with 85 tonnes of sand ballast loaded into its belly so the air-filled structure would not float",
+   "value": 85,
+   "source": "https://en.wikipedia.org/wiki/Ithaa"
+  },
+  {
+   "claim": "Lowered by crane onto 4 steel piles vibro-hammered 4 to 5 metres into the seabed",
+   "value": [4, 5],
+   "source": "https://en.wikipedia.org/wiki/Ithaa"
+  },
+  {
+   "claim": "Entrance is a spiral staircase inside a thatched pavilion at the end of a jetty",
+   "source": "https://www.atlasobscura.com/places/ithaa-undersea-restaurant"
+  },
+  {
+   "claim": "Curved acrylic gives diners about a 270 degree panoramic view of the reef",
+   "value": 270,
+   "source": "https://en.wikipedia.org/wiki/Ithaa"
+  }
+ ]
+}
