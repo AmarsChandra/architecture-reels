@@ -256,7 +256,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const shine = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 2.4), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
   scene.add(shine);
   // varnish (S16): pot of boiling pods + gloss sweep + beading drops
-  const POT = V3(5.8, 0, 10.3);
+  const POT = V3(-5.4, 0, 11.6);
   for (let k = 0; k < 3; k++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 6), kit.mat(0x6a6a66)); s.position.set(POT.x + Math.cos(k * 2.1) * 0.62, 0.18, POT.z + Math.sin(k * 2.1) * 0.62); scene.add(s); }
   const pot = new THREE.Mesh(new THREE.SphereGeometry(0.7, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), kit.mat(0x5b3424)); pot.position.set(POT.x, 0.95, POT.z); pot.rotation.x = Math.PI; pot.castShadow = true; scene.add(pot);
   const brew = new THREE.Mesh(new THREE.CircleGeometry(0.58, 20), kit.mat(0x7a3d1a, { roughness: 0.2 })); brew.rotation.x = -Math.PI / 2; brew.position.set(POT.x, 1.25, POT.z); scene.add(brew);
@@ -280,7 +280,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const RR = []; { const r = rng(77); for (let i = 0; i < NR; i++) RR.push([r(), r(), r()]); }
   const setRain = (t, cx, cy, cz, sx, sz, h) => { for (let i = 0; i < NR; i++) { const [a, b, c] = RR[i]; dm.position.set(cx + (a - 0.5) * sx, cy + h - ((t * 1.3 + c) % 1) * h, cz + (b - 0.5) * sz); dm.rotation.set(0, 0, 0.12); dm.scale.set(1, 1, 1); dm.updateMatrix(); rainMesh.setMatrixAt(i, dm.matrix); } rainMesh.instanceMatrix.needsUpdate = true; };
   const clouds = new THREE.Group(); scene.add(clouds);
-  { const r = rng(9); for (let k = 0; k < 26; k++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(6 + r() * 6, 0), kit.mat(0xa3abb5)); c.position.set((r() - 0.5) * 80, 26 + r() * 10, (r() - 0.5) * 50); c.scale.y = 0.55; clouds.add(c); } }
+  { const r = rng(9); for (let k = 0; k < 44; k++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(7 + r() * 7, 0), kit.mat(0x8c949e)); c.position.set((r() - 0.5) * 90, 34 + r() * 10, -10 + (r() - 0.5) * 60); c.scale.y = 0.45; clouds.add(c); } }
 
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 0.55); gus.visible = false;
@@ -354,7 +354,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     else if (rainNV) setRain(t, NV.x, 0, NV.z, 22, 22, 16);
     else if (rainCourt) setRain(t, 2, 0, 8, 28, 22, 14);
     clouds.visible = t >= T0(12) && t < T0(14);
-    clouds.position.set(NV.x + lerp(70, 0, prog(t, T0(12), 2.0, ease.out)), 0, NV.z - 10);
+    clouds.position.set(NV.x + lerp(35, 0, prog(t, T0(12), 2.0, ease.out)), 0, NV.z - 10);
     clouds.children.forEach((c, n) => (c.rotation.y = t * 0.1 + n));
 
     // S3 mixing + walls rise; S4 x-ray
@@ -406,7 +406,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     { const k = prog(t, T0(11) + 0.2, D(11), ease.linear); climber.visible = t >= T0(11) && t < T0(12); climber.position.set(H1.x - HW / 2 - 1.15 + k * 0.85, k * 2.9, H1.z + 0.6); climber.rotation.y = Math.PI / 2; }
 
     // court life
-    const life = t >= twistT && !(t >= T0(12) && t < T0(14)) && !(t >= T0(15) && t < T0(16)) && t < T0(19);
+    const life = t >= T0(5) && !(t >= T0(12) && t < T0(14)) && !(t >= T0(15) && t < T0(16)) && t < T0(19);
     walkers.forEach((w, n) => { w.p.visible = life; if (!life) return; const a = w.a0 + w.v * t; w.p.position.set(Math.sin(a) * w.r * 1.2, Math.abs(Math.sin(t * 7 + n)) * 0.05, w.cz + Math.cos(a) * w.r * 0.85); w.p.rotation.y = a + (w.v > 0 ? Math.PI / 2 : -Math.PI / 2); });
     chickens.forEach(c => { const on = t >= T0(3) && !(t >= T0(12) && t < T0(14)); c.g.visible = on; if (!on) return; const k = (t * 0.25 + c.ph * 0.13) % 1, x = c.x + Math.sin(k * 6.28) * 1.6, z = c.z + Math.cos(k * 6.28 * 2) * 0.8; c.g.position.set(x, 0, z); c.g.rotation.set(0, -k * 6.28, Math.max(0, Math.sin(t * 9 + c.ph)) * 0.5); });
 
@@ -527,7 +527,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S4 x-ray: orbit the house, heat outside, cool inside
   dir.follow(T0(4), orbitF(H1.x, 0, H1.z, 11, 8, 7.0, 4.5, 1.4, -0.6, 1.2));
   // S5-S6 behind the visitors walking up to the door, door shrinks
-  dir.follow(T0(5), (t, u) => { const k = ease.cruise(clamp((t - T0(5)) / span(5, 7))); return { pos: [lerp(7.5, 2.4, k), lerp(3.4, 1.5, k), lerp(H1.z + 13, H1.z + 6.0, k)], look: [lerp(-1, -0.2, k), lerp(1.0, 0.8, k), H1.z + HD / 2] }; });
+  dir.follow(T0(5), (t, u) => { const k = ease.cruise(clamp((t - T0(5)) / span(5, 7))); const a = lerp(1.25, 0.3, k), r = lerp(11, 5.8, k); return { pos: [Math.sin(a) * r, lerp(3.2, 1.6, k), H1.z + HD / 2 + Math.cos(a) * r], look: [lerp(-1.2, -0.2, k), lerp(1.0, 0.8, k), H1.z + HD / 2] }; });
   // S7 low side view of the intruder ducking
   dir.follow(T0(7), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(5.0, 1.9, k), lerp(1.6, 0.9, k), lerp(H1.z + 6.5, H1.z + 3.9, k)], look: [0, 0.7, lerp(H1.z + 4.2, H1.z + 2.4, k)] }; });
   // S8 Gus waddles in
@@ -537,13 +537,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S11 rise up the ladder to the terraces
   dir.follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-4.5, -6.5, k), lerp(2.0, 7.5, k), lerp(H1.z + 7, H1.z + 8.5, k)], look: [lerp(-1.5, 2, k), lerp(2.2, 2.6, k), lerp(H1.z + 2, H1.z - 1, k)] }; });
   // S12-S13 storm rolls in over the naive box, it melts
-  dir.follow(T0(12), (t, u) => { const k = ease.cruise(clamp((t - T0(12)) / span(12, 14))); return { pos: [NV.x + lerp(14, 7, k), lerp(4, 4.2, k), NV.z + lerp(16, 9, k)], look: [NV.x + lerp(4, 0, k), lerp(16, 1.2, ease.inOut(clamp((t - T0(12)) / span(12, 14) * 1.3))), NV.z + lerp(-6, 0, k)] }; });
+  dir.follow(T0(12), (t, u) => { const k = ease.cruise(clamp((t - T0(12)) / span(12, 14))); return { pos: [NV.x + lerp(14, 7, k), lerp(4, 4.2, k), NV.z + lerp(16, 9, k)], look: [NV.x + lerp(4, 0, k), lerp(10, 1.2, ease.inOut(clamp((t - T0(12)) / span(12, 14) * 1.3))), NV.z + lerp(-6, 0, k)] }; });
   // S14 painting the court
   dir.follow(T0(14), orbitF(4.5, 0, 6, 12.5, 8.5, 4.5, 3.0, 1.0, -0.8, 1.2));
   // S15 close burnish
   dir.follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-2.6, -0.6, k), lerp(1.7, 1.5, k), H1.z + HD / 2 + lerp(2.0, 1.6, k)], look: [lerp(-1.9, -1.2, k), 1.45, H1.z + HD / 2] }; });
   // S16 pot to the varnished wall
-  dir.follow(T0(16), (t, u) => { const k = ease.cruise(u), m = ease.inOut(clamp((t - T0(16)) / 1.6)); return { pos: [lerp(POT.x + 2.6, 2.8, m) + k * -1.6, lerp(2.4, 2.0, m), lerp(POT.z + 2.8, H1.z + HD / 2 + 5.0, m)], look: [lerp(POT.x, 0, m), lerp(1.1, 1.4, m), lerp(POT.z, H1.z + HD / 2, m)] }; });
+  dir.follow(T0(16), (t, u) => { const k = ease.cruise(u), m = ease.inOut(clamp((t - T0(16)) / 1.6)); return { pos: [lerp(POT.x + 1.4, 2.8, m) + k * -1.6, lerp(2.6, 2.0, m), lerp(POT.z + 1.7, H1.z + HD / 2 + 3.6, m)], look: [lerp(POT.x, 0, m), lerp(1.1, 1.4, m), lerp(POT.z, H1.z + HD / 2, m)] }; });
   // S17 rain then renewal
   dir.follow(T0(17), orbitF(3, 0, 6, 14, 10, 6.5, 4.0, -0.9, 0.8, 1.2));
   // S18 golden hero over the whole court

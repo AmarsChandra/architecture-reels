@@ -60,7 +60,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rD = rng(41), deckList = [];
   for (let x = CX0 + 4; x < CX1 - 4;) {
     const w = 6 + rD() * 5;
-    const skip = (x > 48 && x < 100) || (x > -4 && x < 30) || (x > -62 && x < -20) || rD() < 0.15;
+    const skip = (x > 48 && x < 172) || (x > -4 && x < 30) || (x > -62 && x < -20) || rD() < 0.15;
     if (!skip) deckList.push({ x: x + w / 2, y: 5.2, z: (rD() - 0.5) * 1.5, w: w - 0.6, h: 4 + rD() * 5, d: 6.5, c: 0xffffff });
     x += w;
   }
@@ -131,6 +131,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.box(alley, [6.4, AH, 12], aCols[n], [xc, AB, AZ - 6]);
     kit.box(alley, [6.8, 0.4, 12.4], 0xf3ece0, [xc, AB + AH, AZ - 6]);
     for (let q = 0; q < 3; q++) for (const dx of [-1.6, 1.6]) kit.box(alley, [1.0, 1.5, 0.14], 0x2f3f4f, [xc + dx, AG + 1.4 + q * 3.3, AZ + 0.04]);
+    for (let q = 0; q < 3; q++) for (const dx of [-1.6, 1.6]) {
+      kit.box(alley, [1.35, 1.85, 0.08], 0xf3ece0, [xc + dx, AG + 1.22 + q * 3.3, AZ + 0.02]);
+      kit.box(alley, [0.4, 1.6, 0.1], [0x3fae7a, 0xe85a4f][n], [xc + dx - 0.95, AG + 1.35 + q * 3.3, AZ + 0.06]);
+      kit.box(alley, [0.4, 1.6, 0.1], [0x3fae7a, 0xe85a4f][n], [xc + dx + 0.95, AG + 1.35 + q * 3.3, AZ + 0.06]);
+      kit.box(alley, [1.3, 0.15, 0.4], 0xe9e1d2, [xc + dx, AG + 1.2 + q * 3.3, AZ + 0.2]);
+      kit.box(alley, [1.0, 0.3, 0.3], 0x5f9a48, [xc + dx, AG + 1.35 + q * 3.3, AZ + 0.25]);
+    }
+    kit.box(alley, [6.8, 0.6, 0.3], 0xf3ece0, [xc, AG + 10.6, AZ + 0.15]);
     for (const by of [AG + 4.3, AG + 7.6]) {                                         // balconies into the gap
       kit.box(alley, [0.26, 0.18, 2.6], 0xe9e1d2, [x0 - sd * 0.13, by, AZ - 2.2]);
       kit.box(alley, [0.05, 0.75, 2.6], 0x3a3a3a, [x0 - sd * 0.25, by + 0.18, AZ - 2.2]);
@@ -147,6 +155,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(scene, [10.3, 0.3, 6.8], 0xf3ece0, [GH.x, GH.top - 0.3, GH.zf - 3.25]);
   for (const dx of [-3, 0, 3]) for (const y of [Hs(GH.zf) + 1, Hs(GH.zf) + 3.8]) kit.box(scene, [1.0, 1.5, 0.14], 0x2f3f4f, [GH.x + dx, y, GH.zf + 0.04]);
   const gusSpot = new THREE.Vector3(GH.x, GH.top + 0.55, GH.zf - 0.2);
+  // papel picado (cut-paper bunting) strung behind Gus's roof for the ending
+  const flags = [], bunting = new THREE.Group(); scene.add(bunting); bunting.visible = false;
+  const flagGeo = new THREE.PlaneGeometry(0.8, 0.95).translate(0, -0.48, 0);
+  const flagCols = [0xe86fa8, 0xf2b632, 0x35b5b0, 0x7c5cc4, 0xf08a3c, 0x3fae7a, 0x2f7fc1];
+  for (let j = 0; j < 3; j++) {
+    const z = GH.zf - 5 - j * 4.5, y = GH.top + 4.2 + j * 1.8, xa = GH.x - 15, xb = GH.x + 15;
+    kit.rod(bunting, [xa, y, z], [xb, y, z], 0.03, 0x444444);
+    for (let i = 0; i < 20; i++) { const m = new THREE.Mesh(flagGeo, kit.mat(flagCols[(i + j * 3) % 7], { unique: false })); m.material.side = THREE.DoubleSide; m.position.set(xa + 0.75 + i * 1.5, y - 0.02, z); bunting.add(m); flags.push({ m, i, j }); }
+  }
 
   // tunnel portal (traffic into the hill) and the mine portal (miners come out)
   const portal = (x, label) => {
@@ -212,6 +229,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(stall, [3, 1, 1.6], 0x8a6a4a, [0, 0, 0]); kit.box(stall, [3.6, 0.15, 2.2], 0xe85a4f, [0, 2.4, 0]);
   for (const [x, z] of [[-1.6, -1], [1.6, -1], [-1.6, 1], [1.6, 1]]) kit.box(stall, [0.1, 2.4, 0.1], 0x5a4a3c, [x, 0, z]);
   stall.visible = false;
+  const paving = []; for (let x = 50; x < 170; x += 3) paving.push({ x, y: 5.2, z: 0, w: 0.35, h: 0.03, d: 10, c: 0xa89478 });
+  for (const z of [-3, 0, 3]) paving.push({ x: 110, y: 5.2, z, w: 120, h: 0.03, d: 0.3, c: 0xa89478 });
+  for (let k = 0; k < 6; k++) paving.push({ x: 58 + k * 18, y: 5.2, z: 3.8, w: 1.2, h: 0.9, d: 1.2, c: 0x8a6a4a });
+  const pavMesh = iboxes(scene, paving, { cast: false }); pavMesh.visible = false;
 
   // miners leaving the mine portal
   const miners = [];
@@ -267,7 +288,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   loaf.visible = false;
   const crumbs = []; for (let k = 0; k < 14; k++) crumbs.push(kit.box(scene, [0.12, 0.1, 0.12], 0xe0b070, [0, 0, 0], { center: true }));
   crumbs.forEach(c => (c.visible = false));
-  const GUSF = 2.0, gusF = kit.pigeon(scene, GUSF); gusF.visible = false;
+  const GUSF = 1.5, gusF = kit.pigeon(scene, GUSF); gusF.visible = false;
 
   // ---------------- overlays (pinned to the frame) ----------------
   const mk = (text, h, opts) => { const s = kit.label(scene, text, [0, 0, 0], 1, opts); s.userData.aspect = s.scale.x / s.scale.y; s.visible = false; return s; };
@@ -302,7 +323,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // water levels
     let wl = 1.2;
-    if (si === 3) wl = lerp(1.2, 7.6, prog(t, T0(3) + 0.3, D(3) * 0.8));
+    if (si === 3) wl = lerp(1.2, 7.0, prog(t, T0(3) + 0.3, D(3) * 0.8));
     if (si === 5) wl = lerp(1.2, 4.7, prog(t, T0(5) + 0.3, D(5) * 0.75));
     if (si === 6) wl = 4.7;
     if (si === 7) wl = lerp(4.7, 1.6, prog(t, T0(7) + 1.2, D(7) - 1.2));
@@ -415,11 +436,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     portalCars.forEach((c, n) => { const s = (t - T0(16) + 0.4) * 12 - n * 12; const p = portalPos(Math.max(0, s)); c.visible = si === 16 && s > 0 && p.z > -13.6; c.position.set(p.x, 5, p.z); c.rotation.y = p.ry; });
     const plazaOn = si >= 16;
     plaza.forEach((o, n) => { o.p.visible = plazaOn; if (!plazaOn) return; const a = o.a + o.w * t; o.p.position.set(o.cx + Math.cos(a) * o.rr, 5.2 + Math.abs(Math.sin(t * 6 + n)) * 0.08, o.cz + Math.sin(a) * o.rr * 0.5); });
-    stall.visible = plazaOn;
+    stall.visible = plazaOn; pavMesh.visible = deck.visible && dk > 0.99;
 
-    // final Gus
+    // final Gus + bunting
+    bunting.visible = si >= 17; if (bunting.visible) flags.forEach(f => { f.m.rotation.x = Math.sin(t * 3.2 + f.i * 0.7 + f.j) * 0.5; f.m.rotation.y = Math.sin(t * 2.1 + f.i) * 0.3; });
     gusF.visible = si === 18 || (si === 17 && t > T1(17) - 0.05);
-    if (gusF.visible) { gusF.position.copy(gusSpot); gusF.rotation.y = gusFaceY + Math.sin(t * 2.2) * 0.12; gusF.userData.flap(t, false); gusF.position.y += Math.abs(Math.sin(t * 4)) * 0.03; }
+    if (gusF.visible) { gusF.position.copy(gusSpot); const fa = finA(clamp((t - T0(18)) / (DUR - T0(18)))) + 0.9; gusF.rotation.y = Math.atan2(-Math.cos(fa), Math.sin(fa)) + Math.sin(t * 2.2) * 0.12; gusF.userData.flap(t, false); gusF.position.y += Math.abs(Math.sin(t * 4)) * 0.03; }
 
     // overlays
     showPop(lbl1700, t, tw1700 ?? T0(1) + 2.5, T1(1)); showPop(lblSilver, t, T0(1) + 0.8, T1(1));
@@ -436,10 +458,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tw1700 = at(/^1700/), tw1905 = at(/^1905/), tw1908 = at(/^1908/), tw1964 = at(/^1964/), tw68 = at(/^68/), tw9 = at(/^nine/i, T0(13));
 
   // final Gus facing: three-quarter toward the camera
-  const camA0 = 0.42, camA1 = 0.22;
-  const camDir = new THREE.Vector3(Math.sin(0.3), 0, Math.cos(0.3));
-  const faceV = camDir.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.9);
-  const gusFaceY = Math.atan2(-faceV.z, faceV.x);
+  const finA = u => lerp(0.95, -0.25, ease.cruise(u));
 
   // ---------------- camera ----------------
   const dir = withScreenOverlays(withFollow(new Director(camera)), overlays);
@@ -452,9 +471,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1 mine on the ridge (orbit)
   dir.follow(T0(1), (t, u) => { const a = lerp(0.6, -0.5, C(u)), r = lerp(34, 22, C(u)), h = lerp(9, 20, C(u)); return { pos: [MX + Math.sin(a) * r, MG + h, MZ + Math.cos(a) * r], look: [MX + 2, MG + 11, MZ + 2] }; });
   // S2 naive town
-  shot(T0(2), [150, 48, 64], [60, 6, -12], [55, 30, 46], [-30, 8, -12]);
+  shot(T0(2), [150, 30, 11], [60, 6, -12], [55, 20, 11], [-30, 8, -14]);
   // S3 flood, low on the bank in the rain
-  shot(T0(3), [24, 8.2, 11.6], [-2, 6.5, -8], [-4, 10.5, 12.2], [-26, 6, -8]);
+  shot(T0(3), [24, 10.5, 11.6], [-2, 6.5, -8], [-4, 13, 12.2], [-26, 6, -8]);
   // S4 walls + deck
   shot(T0(4), [60, 26, 9], [-10, 2, 0], [22, 18, 8], [-50, 3, 0]);
   // S5 x-ray of the channel filling
@@ -469,7 +488,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: L(pB, pC, k), look: L(lB, lC, k) };
   });
   // S8 dam rising upstream
-  shot(T0(8), [-185, 26, 28], [DAM_X, 14, 0], [-208, 50, 36], [DAM_X - 20, 16, 0]);
+  shot(T0(8), [-150, 13, 9.5], [DAM_X, 14, 0], [-218, 34, 10], [DAM_X - 20, 18, 0]);
   // S9-S10 dive into the dry channel and ride the new underground street
   dir.follow(T0(9), (t) => {
     if (t < T0(10)) { const k = C((t - T0(9)) / D(9)), k2 = ease.inOut((t - T0(9)) / D(9));
@@ -479,20 +498,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S11 steep lane: follow the car up from behind
   dir.follow(T0(11), (t, u) => { const z = laneZ(t); return { pos: [LANE_X + lerp(0.6, -0.4, u), Hs(z + 8.5) + 2.3, z + 8.5], look: [LANE_X, Hs(z - 6) + 1.4, z - 6] }; });
   // S12 narrow alley: vertical rise in front of it
-  shot(T0(12), [ALLEY_X + 1.2, AG + 1.2, AZ + 8.5], [ALLEY_X, AG + 2.5, AZ - 2], [ALLEY_X - 0.6, AG + 9.5, AZ + 7.4], [ALLEY_X, AG + 8.5, AZ - 2]);
+  shot(T0(12), [ALLEY_X + 4.5, AG + 1.0, AZ + 9], [ALLEY_X, AG + 2.5, AZ - 2], [ALLEY_X - 3.5, AG + 12, AZ + 6.2], [ALLEY_X, AG + 9.5, AZ - 2]);
   // S13 tunnel network x-ray (high orbit)
-  dir.follow(T0(13), (t, u) => { const a = lerp(0.45, -0.1, C(u)), r = lerp(240, 200, C(u)); return { pos: [Math.sin(a) * r, lerp(190, 160, C(u)), Math.cos(a) * r - 20], look: [0, 0, -20] }; });
+  dir.follow(T0(13), (t, u) => { const a = lerp(0.35, -0.2, C(u)), r = lerp(120, 95, C(u)); return { pos: [Math.sin(a) * r, lerp(250, 215, C(u)), Math.cos(a) * r - 10], look: [0, 0, -25] }; });
   // S14 Gus and the loaf
-  shot(T0(14), [ALLEY_X + 6.5, GY + 1.6, AZ + 10], [ALLEY_X, GY, AZ + 1.5], [ALLEY_X + 3.4, GY + 0.6, AZ + 5.6], [ALLEY_X, GY, AZ + 0.3]);
+  dir.follow(T0(14), (t, u) => { const k = C(u), a = lerp(0.95, -0.75, k), r = lerp(9, 5.2, k), h = lerp(2.2, 0.5, k);
+    const gz = Math.max(GZ0, lerp(AZ + 18, GZ0, clamp((t - T0(14)) / (tJam - T0(14))))), G = [ALLEY_X, GY + 0.6, gz];
+    return { pos: [G[0] + Math.sin(a) * r, G[1] + h, G[2] + Math.cos(a) * r], look: [G[0], G[1], G[2] - 0.6] }; });
   // S15 colours: rise up the slope
   shot(T0(15), [8, 13, 19], [0, 16, -30], [-12, 62, 10], [-14, 64, -70]);
   // S16 cars into the hill, then the plaza
-  shot(T0(16), [132, 9, 9.5], [PORTAL_X, 7, -13], [92, 10.5, 9], [64, 6, 0]);
+  shot(T0(16), [130, 15, 10], [PORTAL_X, 5, -10], [88, 13, 10], [64, 5.5, -1]);
   // S17 reveal: golden crane up the ravine
-  shot(T0(17), [150, 12, 6], [20, 22, -30], [250, 120, 95], [-30, 26, -40], ease.inOut);
+  shot(T0(17), [150, 12, 10], [20, 22, -30], [250, 120, 95], [-30, 26, -40], ease.inOut);
   // S18 final: toward Gus
   dir.follow(T0(18), (t, u) => {
-    const k = ease.cruise(u), d = lerp(16, 12, k), a = lerp(camA0, camA1, k);
+    const k = ease.cruise(u), d = lerp(16, 12, k), a = finA(u);
     const bc = gusSpot.y + 0.65 * GUSF, tanV = Math.tan(THREE.MathUtils.degToRad(25)) / camera.aspect;
     return { pos: [gusSpot.x + Math.sin(a) * d, bc + 1.0, gusSpot.z + Math.cos(a) * d], look: [gusSpot.x, bc + 0.3 * d * tanV + 0.15, gusSpot.z] };
   });

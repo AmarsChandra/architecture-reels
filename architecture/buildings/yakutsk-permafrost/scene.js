@@ -169,6 +169,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // wooden houses + larches near the hero lot (sides)
   [[-48, -20], [-48, 18], [48, 30]].forEach(([x, z], i) => houses.push({ g: woodHouse(scene, x, z, i ? 0 : Math.PI / 2), keep: true }));
   [[-40, 50], [-52, 50], [44, 50], [52, -30], [-50, -30], [40, 12]].forEach(([x, z]) => trees.push(larch(scene, x, z, 1)));
+  { const r = rng(61); for (let x = -186; x < -34; x += 5 + r() * 3) { if (Math.abs(x + 140) < 9 || Math.abs(x + 60) < 9) continue; trees.push(larch(scene, x, 61 + r() * 1.5, 0.8 + r() * 0.5)); if (r() < 0.7) trees.push(larch(scene, x + 2, 80 + r() * 2, 0.8 + r() * 0.5)); }
+    for (let x = -180; x < -40; x += 11 + r() * 8) { if (Math.abs(x + 140) < 10 || Math.abs(x + 60) < 10) continue; kit.car(scene, [x, 0, 63.6], [0xe86a5c, 0x4f8fd6, 0xf2c14e, 0x3a3f47, 0xffffff][Math.floor(r() * 5)], 0); } }
   // far river (frozen) to the north + far hills
   kit.box(scene, [3000, 0.1, 160], 0xdbe9f2, [0, 0.03, -460]);
 
@@ -199,11 +201,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (let y = 1.5; y < 13; y += 0.9) { const f = kit.box(auger, [1.3, 0.12, 0.35], 0x8e959c, [0, y, 0]); f.rotation.y = y * 1.3; } }
   rig.visible = false;
   // wind streaks under the block
-  const windMat = kit.mat(0xffffff, { unique: true, transparent: true, opacity: 0.85, emissive: 0xdff4ff, emissiveIntensity: 0.6 });
-  const winds = []; { const r = rng(5); for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.07, 0.07), windMat); m.visible = false; scene.add(m); winds.push({ m, y: 0.2 + r() * (GAP - 0.4), z: -HZ + 0.5 + r() * (2 * HZ - 1), s0: r() }); } }
+  const windMat = kit.mat(0x5fb8ff, { unique: true, transparent: true, opacity: 0.9, emissive: 0x3aa0ff, emissiveIntensity: 0.5 });
+  const winds = []; { const r = rng(5); for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(4, 0.14, 0.14), windMat); m.visible = false; scene.add(m); winds.push({ m, y: 0.2 + r() * (GAP - 0.4), z: -HZ + 0.5 + r() * (2 * HZ - 1), s0: r() }); } }
   // buried pipe (cross-section in the face)
   const BPX = -24, BPY = -1.6;
-  const bpipe = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 30, 16), kit.mat(0xc23a22, { unique: true, emissive: 0xff3a10, emissiveIntensity: 0.6 }));
+  const bpipe = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 30, 16), kit.mat(0xc23a22, { unique: true, emissive: 0xff3a10, emissiveIntensity: 0.6 }));
   bpipe.rotation.x = Math.PI / 2; bpipe.position.set(BPX, BPY, HZ - 14.8); bpipe.visible = false; scene.add(bpipe);
   const bthaw = new THREE.Mesh(new THREE.CircleGeometry(1, 32), thawMat.clone()); bthaw.position.set(BPX, BPY, HZ + 0.13); bthaw.visible = false; scene.add(bthaw);
   // lot marker (stakes + tape) before the block exists
@@ -404,7 +406,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const inX = GAGP.x, Z = GAGP.z;
       if (u < 0.36) { const k = u / 0.36; gp = V3(inX - 1.5 + 1.5 * k, Math.abs(Math.sin(t * 12)) * 0.06, Z + 3 - 2 * k); rotY = Math.PI / 2 + 0.6 * (1 - k); }
       else if (u < 0.58) { const k = (u - 0.36) / 0.22; gp = V3(inX, Math.abs(Math.sin(t * 12)) * 0.05, Z + 1 - 4 * k); rotY = Math.PI / 2; }
-      else { const k = prog(t, T0(14) + D(14) * 0.58, D(14) * 0.2, ease.out); gp = V3(inX + 1.5 * k + Math.sin(t * 60) * 0.04, 0, lerp(Z - 2.5, Z + 2.5, k)); rotY = -Math.PI / 2 + 0.6; frosted = 1; }
+      else { const k = prog(t, T0(14) + D(14) * 0.58, D(14) * 0.2, ease.out); gp = V3(inX + 0.3 * k + Math.sin(t * 60) * 0.04, 0, lerp(Z - 2.5, Z + 1.2, k)); rotY = -Math.PI / 2 + 0.6; frosted = 1; }
     } else if (t >= T0(18) - 0.01) {
       sc = 0.7; gp = GUS_END.clone(); rotY = gusEndRot + Math.sin(t * 2.2) * 0.22; gp.y += Math.abs(Math.sin(t * 2.4)) * 0.03;
     }
@@ -491,7 +493,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new anim.Director(camera, { push: 0, drift: 0 }), post);
   const shot = (t0, fn, fov) => { dir.follow(t0, fn); if (fov) dir.shots[dir.shots.length - 1].fov = fov; };
   // S0 hook: fast low run along the z = 70 road past cars, houses and larches, swinging toward the staked lot
-  shot(0, (t, u) => { const k = ease.linear(u); return { pos: [lerp(-150, -14, k), lerp(4, 12, ease.inOut(u)), lerp(74, 50, k)], look: [lerp(-90, 0, ease.inOut(u)), lerp(3, 1, k), lerp(70, 0, ease.inOut(u))] }; });
+  shot(0, (t, u) => {
+    const a = Math.min(1, u / 0.8), x = lerp(-178, -40, a), run = { pos: [x, 2.2, 70.5], look: [x + 14, 1.6, 59] };
+    const b = ease.inOut(clamp((u - 0.72) / 0.28)), end = { pos: [-14, 12, 50], look: [0, 1, 0] };
+    return { pos: run.pos.map((v, i) => lerp(v, end.pos[i], b)), look: run.look.map((v, i) => lerp(v, end.look[i], b)) };
+  });
   // S1 down the cutaway face of frozen ground
   shot(T0(1), lin([14, 6, 26], [0, -55, 18], [6, 2, HZ], [2, -62, HZ]));
   // S2 up the thermometer, people breathing ice fog
@@ -503,19 +509,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S6 along the sparkling ice face
   shot(T0(6), lin([-30, -5, 13], [26, -2, 12], [-14, -5, HZ], [16, -3, HZ]));
   // S7+S8 low at the gap, sliding along the side of the block
-  shot(T0(7), (t, u) => { const k = K(u), x = lerp(HX + 16, -HX - 4, k); return { pos: [x, lerp(4, 0.9, ease.out(u)), lerp(14, 10, k)], look: [x - 12, lerp(3, 0.7, ease.out(u)), 1] }; });
+  shot(T0(7), (t, u) => { const k = K(u), x = lerp(HX + 16, -HX - 4, k); return { pos: [x, lerp(4, 0.9, ease.out(u)), lerp(16, 11, k)], look: [x - 6, lerp(3, 0.7, ease.out(u)), 0] }; });
   // S9 the active layer softening: close on the face top
   shot(T0(9), lin([-16, 2, 14], [12, -1, 11], [-8, -1.5, HZ], [8, -1.5, HZ]));
   // S10 drilling deep: descend with the piles
   shot(T0(10), lin([-30, 6, 22], [22, -10, 20], [-18, 0, HZ], [22, -9, HZ]));
   // S11 the buried pipe glowing in the face
-  shot(T0(11), lin([BPX + 12, 3, HZ + 10], [BPX - 4, -1, HZ + 5], [BPX + 2, BPY, HZ], [BPX, BPY, HZ]));
+  shot(T0(11), lin([BPX + 9, 2.5, HZ + 7.5], [BPX - 4, -1, HZ + 4.5], [BPX + 2, BPY, HZ], [BPX, BPY, HZ]));
   // S12 follow a car along x = 60 under the pipe arch at z = 58
   shot(T0(12), (t, u) => { const cz = lerp(-5, 115, u); return { pos: [67, lerp(2.5, 6, u), cz], look: [60, 3, cz + 20] }; });
   // S13 the city on stilts: high orbit
   shot(T0(13), orbitF(0, 0, 20, 180, 130, 95, 60, 0.9, 0.3, 0));
   // S14 Gus gag: low beside the gag block's gap
-  shot(T0(14), (t, u) => { const k = K(u); return { pos: [GAGP.x + lerp(5.5, 1.5, k), lerp(1.4, 0.8, k), GAGP.z + lerp(6.2, 4.2, k)], look: [GAGP.x + 0.4, 0.5, GAGP.z - 0.5] }; });
+  shot(T0(14), (t, u) => { const k = K(u); return { pos: [GAGP.x + lerp(5.5, 1.5, k), lerp(1.4, 0.8, k), GAGP.z + lerp(6.2, 4.2, k)], look: [GAGP.x - lerp(1.4, -0.4, k), 0.5, GAGP.z - 0.5] }; });
   // S15 warming: the face, thaw band deepening
   shot(T0(15), lin([-30, 5, 30], [-4, -3, 20], [-10, -2, HZ], [-4, -3, HZ]));
   // S16 institute: from the sensor heads down the borehole

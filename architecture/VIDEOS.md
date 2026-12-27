@@ -1,6 +1,6 @@
 # All videos
 
-406 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+407 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -367,6 +367,7 @@
 | [Tokyo Tower](videos/tokyo-tower.mp4) | Tokyo | 1958 | 81 s | [source](buildings/tokyo-tower/) |
 | [Torre Agbar (now Torre Glòries)](videos/torre-agbar.mp4) | Barcelona | 2005 | 79 s | [source](buildings/torre-agbar/) |
 | [Torre Reforma](videos/torre-reforma.mp4) | Mexico City | 2016 | 79 s | [source](buildings/torre-reforma/) |
+| [Torre Velasca](videos/torre-velasca.mp4) | Milan | 1958 | 79 s | [source](buildings/torre-velasca/) |
 | [Tower Bridge](videos/tower-bridge.mp4) | London, United Kingdom | 1894 | 69 s | [source](buildings/tower-bridge/) |
 | [Tower of Hercules](videos/tower-of-hercules.mp4) | A Coruña | late 1st / early 2nd century AD; restored 1788-1790 | 79 s | [source](buildings/tower-of-hercules/) |
 | [Tower of the Winds](videos/tower-of-the-winds.mp4) | Athens | (not spoken) | 80 s | [source](buildings/tower-of-the-winds/) |

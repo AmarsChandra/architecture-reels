@@ -1,0 +1,101 @@
+{
+ "duration": 80.152,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.798,
+   "text": "You need a desert town where July afternoons pass forty degrees, and it must stay cool without electricity."
+  },
+  {
+   "i": 1,
+   "t0": 5.918,
+   "t1": 9.235,
+   "text": "So you start simple, with neat little houses spread across the sand."
+  },
+  {
+   "i": 2,
+   "t0": 9.355,
+   "t1": 14.248,
+   "text": "Small problem: every wall faces the sun all day, so every house bakes like an oven."
+  },
+  {
+   "i": 3,
+   "t0": 14.368,
+   "t1": 17.548,
+   "text": "So you pack them wall to wall, until the houses shade each other."
+  },
+  {
+   "i": 4,
+   "t0": 17.668,
+   "t1": 20.586,
+   "text": "Trouble is, the alleys between them are still blazing hot."
+  },
+  {
+   "i": 5,
+   "t0": 20.706,
+   "t1": 25.503,
+   "text": "Here's the twist: you build rooms right over the alleys, turning streets into shaded tunnels."
+  },
+  {
+   "i": 6,
+   "t0": 25.623,
+   "t1": 29.19,
+   "text": "Little openings let in shafts of light, so nobody walks in darkness."
+  },
+  {
+   "i": 7,
+   "t0": 29.31,
+   "t1": 32.7,
+   "text": "But walls still heat up, and the rooms inside are gloomy caves."
+  },
+  {
+   "i": 8,
+   "t0": 32.82,
+   "t1": 38.99,
+   "text": "Easy fix: thick mud brick keeps the heat out, and lime plaster paints the insides white, so light bounces around."
+  },
+  {
+   "i": 9,
+   "t0": 39.11,
+   "t1": 45.558,
+   "text": "Houses stack up, with storerooms below and the family room above, lit by a roof hole no bigger than one square metre."
+  },
+  {
+   "i": 10,
+   "t0": 45.678,
+   "t1": 52.404,
+   "text": "Now the fun part: every rooftop terrace connects, making a second street network on top, traditionally used by the women."
+  },
+  {
+   "i": 11,
+   "t0": 52.524,
+   "t1": 58.065,
+   "text": "Gus the pigeon finds the roof hole and uses the sunbeam as his stage spotlight, bowing to an empty room."
+  },
+  {
+   "i": 12,
+   "t0": 58.185,
+   "t1": 66.405,
+   "text": "For the grand finale, one ancient spring feeds the canals, and each family's turn is timed by a leaking copper cup that empties in about three minutes."
+  },
+  {
+   "i": 13,
+   "t0": 66.525,
+   "t1": 72.119,
+   "text": "Families later moved to a new town, but the old one has been World Heritage since nineteen eighty six."
+  },
+  {
+   "i": 14,
+   "t0": 72.239,
+   "t1": 75.884,
+   "text": "And that, my friend, is how you design Ghadames Old Town in Libya."
+  },
+  {
+   "i": 15,
+   "t0": 76.004,
+   "t1": 79.332,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

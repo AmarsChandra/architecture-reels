@@ -1,0 +1,83 @@
+{
+ "building": "Old Town of Ghadames",
+ "city": "Ghadames, Libya",
+ "architect": "Vernacular (traditional builders of Ghadames)",
+ "year": 1986,
+ "facts": [
+  {
+   "claim": "Ghadames is an oasis town in the pre-Sahara, built around the Ain al-Faras spring; often called the 'pearl of the desert'",
+   "source": "https://whc.unesco.org/en/list/362/"
+  },
+  {
+   "claim": "Nickname 'pearl of the desert'",
+   "source": "https://www.atlasobscura.com/places/ghadames-oasis"
+  },
+  {
+   "claim": "Average high temperature is around 41 °C in July, the hottest month (1991-2020 climate table); record high 48.0 °C",
+   "value": 41,
+   "source": "https://en.wikipedia.org/wiki/Ghadames"
+  },
+  {
+   "claim": "Spoken: July afternoons 'average over forty degrees' (average July high about 41 °C, rounded down to the threshold 40)",
+   "value": 40,
+   "derived": true,
+   "source": "derived from the Ghadames July average high of about 41 °C"
+  },
+  {
+   "claim": "Problem: sun on every wall. Solution: houses are built wall-to-wall with neighbours on three sides, interlocked horizontally and vertically, in a compact fabric that maximises shade",
+   "source": "https://en.wikipedia.org/wiki/Old_town_of_Ghadames"
+  },
+  {
+   "claim": "Houses interlocked with neighbours on three sides (planning study summary)",
+   "value": 3,
+   "source": "https://www.slideshare.net/RiyaVerma238431/the-adobe-city-of-ghamedespptx-257322387"
+  },
+  {
+   "claim": "Problem: hot streets. Solution: the family floor overhangs the alleys, so the covered alleys form an almost underground network of passageways",
+   "source": "https://whc.unesco.org/en/list/362/"
+  },
+  {
+   "claim": "Openings and light wells are placed to ventilate and light the passages and dwellings",
+   "source": "https://en.wikipedia.org/wiki/Old_town_of_Ghadames"
+  },
+  {
+   "claim": "Problem: heat through the walls. Solution: thick adobe (sun-dried mud brick) walls insulate against desert heat; also stone, gypsum, lime and palm trunks",
+   "source": "https://www.witpress.com/Secure/elibrary/papers/STR05/STR05003FU.pdf"
+  },
+  {
+   "claim": "Interior walls plastered with gypsum and covered with lime whitewash; white walls and mirrors reflect the light from the roof aperture",
+   "source": "https://muslimheritage.com/interior-architecture-of-desert-climate/"
+  },
+  {
+   "claim": "Vertical division of functions: ground floor stores supplies, the family floor above, open-air terraces on top",
+   "source": "https://whc.unesco.org/en/list/362/"
+  },
+  {
+   "claim": "Problem: little daylight in a packed town. Solution: light enters the central living room through a small roof aperture not exceeding 1 square metre",
+   "value": 1,
+   "source": "https://muslimheritage.com/uploads/desertArchitecture.pdf"
+  },
+  {
+   "claim": "Problem: women's movement across town. Solution: rooftop terraces are connected across the town, a second network of routes reserved for women",
+   "source": "https://whc.unesco.org/en/list/362/"
+  },
+  {
+   "claim": "The Ain al-Faras spring water was shared out by time through canals; the unit was a perforated copper cup (qadus) whose emptying took about 3 minutes, each recorded with a knot in a palm frond",
+   "value": 3,
+   "source": "https://www.journeyman.tv/film_documents/7253/transcript/"
+  },
+  {
+   "claim": "The qadus (gaddous), a perforated cup, was the basic unit of irrigation time; flows in the five canals were proportioned 1:3:9:27:81",
+   "source": "https://www.witpress.com/Secure/elibrary/papers/STR03/STR03003FU.pdf"
+  },
+  {
+   "claim": "From the 1970s new houses were built outside the old town and inhabitants moved to the new town; many returned to the old town in summer because its architecture protects better against heat",
+   "source": "https://en.wikipedia.org/wiki/Ghadames"
+  },
+  {
+   "claim": "Old Town of Ghadames inscribed as a UNESCO World Heritage Site in 1986, criterion (v)",
+   "value": 1986,
+   "source": "https://whc.unesco.org/en/list/362/"
+  }
+ ]
+}
