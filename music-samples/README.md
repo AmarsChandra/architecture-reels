@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/good-life.mp4` | Kanye West "Good Life" ← Michael Jackson "P.Y.T." | Forensic (current style) | 68% speed, −5 st set separately |
 | `videos/touch-the-sky.mp4` | Kanye West "Touch the Sky" ← Curtis Mayfield "Move On Up" | Forensic (current style) | 77% speed, same key (time-stretched, not slowed like a record) |
 | `videos/blow-the-speaker.mp4` | fakemink "Blow the Speaker" ← you lost "Scheming" (instrumental, slowed) | Forensic (current style) | −7 st; speed not claimed (the 808 hides it) |
 | `videos/loser-monologue.mp4` | fakemink "Loser Monologue" ← Moderat "Therapy" | Forensic (current style) | 72% speed, −5.7 st, slowed like a record (the "ahh") |

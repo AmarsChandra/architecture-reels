@@ -1,0 +1,18 @@
+{
+ "song": {
+  "title": "Good Life",
+  "artist": "Kanye West",
+  "year": 2007,
+  "audio": "raw/song_deezer.mp3",
+  "cover": "raw/song_cover.jpg",
+  "color": "#c4512a"
+ },
+ "sample": {
+  "title": "P.Y.T. (Pretty Young Thing)",
+  "artist": "Michael Jackson",
+  "year": 1982,
+  "audio": "raw/sample_sc.wav",
+  "cover": "raw/sample_cover.jpg",
+  "color": "#2f5f8f"
+ }
+}
