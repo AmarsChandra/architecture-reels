@@ -1,0 +1,213 @@
+{
+ "fps": 30,
+ "brand": "SAMPLE AUTOPSY",
+ "tracks": {
+  "sample": {
+   "title": "Through the Fire",
+   "artist": "Chaka Khan",
+   "meta": "1985 \u00b7 66 BPM",
+   "year": "1985",
+   "cover": "img/sample_cover.jpg",
+   "tab": "CHAKA KHAN"
+  },
+  "song": {
+   "title": "Through the Wire",
+   "artist": "Kanye West",
+   "meta": "2003 \u00b7 83 BPM",
+   "year": "2003",
+   "cover": "img/song_cover.jpg",
+   "tab": "KANYE WEST"
+  }
+ },
+ "scenes": [
+  {
+   "track": "song",
+   "audio": "hook",
+   "dur": 7.5,
+   "step": "INTRO",
+   "head": "Can you name this sample?",
+   "sub": "That voice isn't Kanye's.",
+   "clock": [
+    197.5,
+    1
+   ],
+   "clockEnd": "3:25"
+  },
+  {
+   "track": "sample",
+   "audio": "sample_orig",
+   "dur": 8.0,
+   "step": "01  /  SAMPLE SOURCE",
+   "head": "It's Chaka Khan.",
+   "sub": "Through the Fire, at its real speed.",
+   "clockEnd": "1.00\u00d7"
+  },
+  {
+   "track": "sample",
+   "audio": "sample_fast",
+   "dur": 7.5,
+   "step": "02  /  SPEED",
+   "meta": "83 BPM",
+   "head": "Speed it up to 126%.",
+   "sub": "Faster, but still the same key.",
+   "clockEnd": "1.26\u00d7"
+  },
+  {
+   "track": "sample",
+   "audio": "sample_vari",
+   "dur": 7.5,
+   "step": "03  /  PITCH",
+   "meta": "83 BPM \u00b7 +4 st",
+   "head": "Now let the pitch rise too.",
+   "sub": "Like a record spun faster. Chipmunk soul.",
+   "clockEnd": "1.26\u00d7 \u00b7 +4 st"
+  },
+  {
+   "track": "song",
+   "audio": "build",
+   "dur": 8.633,
+   "seg": 2.8777,
+   "mode": "build",
+   "step": "04  /  ADD THE DRUMS",
+   "head": "Put Kanye's drums under it.",
+   "sub": "Bar 3 is the actual record.",
+   "clock": [
+    197.5,
+    1
+   ],
+   "clockEnd": "3:26"
+  },
+  {
+   "track": "song",
+   "audio": "ab",
+   "dur": 8.633,
+   "seg": 1.4388,
+   "mode": "ab",
+   "step": "05  /  A \u2013 B",
+   "head": "Sample or song?",
+   "sub": "It switches every two beats.",
+   "clock": [
+    197.5,
+    1
+   ],
+   "clockEnd": "3:26"
+  },
+  {
+   "track": "sample",
+   "audio": "lyric_sample",
+   "dur": 7.2,
+   "step": "06  /  THE LYRIC",
+   "head": "Now hear her next line.",
+   "words": [
+    [
+     "Right",
+     0.7
+    ],
+    [
+     "down",
+     1.34
+    ],
+    [
+     "to",
+     1.78
+    ],
+    [
+     "the",
+     2.14
+    ],
+    [
+     "wire,",
+     2.58,
+     true
+    ],
+    [
+     "even",
+     4.2
+    ],
+    [
+     "through",
+     5.2
+    ],
+    [
+     "the",
+     5.8
+    ],
+    [
+     "fire.",
+     6.18,
+     true
+    ]
+   ],
+   "clockEnd": "1.00\u00d7"
+  },
+  {
+   "track": "song",
+   "audio": "lyric_song",
+   "dur": 6.0,
+   "step": "07  /  THE TITLE",
+   "head": "That's where the title came from.",
+   "words": [
+    [
+     "Make",
+     2.38
+    ],
+    [
+     "music",
+     2.5
+    ],
+    [
+     "that's",
+     2.86
+    ],
+    [
+     "fire,",
+     3.26,
+     true
+    ],
+    [
+     "spit",
+     3.54
+    ],
+    [
+     "my",
+     3.78
+    ],
+    [
+     "soul",
+     3.98
+    ],
+    [
+     "through",
+     4.28
+    ],
+    [
+     "the",
+     4.5
+    ],
+    [
+     "wire.",
+     4.66,
+     true
+    ]
+   ],
+   "clock": [
+    174.0,
+    1
+   ],
+   "clockEnd": "3:00"
+  },
+  {
+   "track": "song",
+   "audio": "recap",
+   "dur": 8.0,
+   "step": "OUTRO",
+   "head": "126% speed. +4 semitones.",
+   "sub": "Which sample should I break down next?",
+   "clock": [
+    205.3,
+    1
+   ],
+   "clockEnd": "3:33"
+  }
+ ]
+}

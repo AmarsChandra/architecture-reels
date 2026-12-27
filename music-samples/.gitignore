@@ -1,0 +1,11 @@
+# Regenerable or not redistributable: never commit
+factory/episodes/*/raw/
+factory/episodes/*/stems/
+factory/episodes/*/public/
+factory/episodes/*/props.json
+factory/renderer/node_modules/
+factory/out/
+__pycache__/
+*.wav
+*.mp3
+*.m4a

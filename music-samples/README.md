@@ -1,3 +1,69 @@
 # music-samples
 
-Coming soon: this section is being filled in by its own Claude session.
+Vertical (9:16, 1080×1920, 30 fps, about 65 s) **sample-breakdown reels**: how a producer took an older record and
+turned it into a new song. Each video plays the song, then the sample, then the steps (speed, pitch, chops), then a
+rebuild that switches to the real record, then a recap. The numbers come from measuring the audio, not from guesses.
+
+## Videos
+
+| File | Song ← sample | Template | What it shows |
+|---|---|---|---|
+| `videos/crush.mp4` | fakemink "Crush" ← The Hellp "Caustic" | Forensic (current style) | 129% speed, +4.7 st set separately from speed, 8 chops from 4 lines |
+| `videos/stronger.mp4` | Kanye West "Stronger" ← Daft Punk "Harder, Better, Faster, Stronger" | Forensic (earlier dark style) | 84% speed, −3 st, slowed like a record; verse built on one vocoder line |
+| `videos/through-the-wire.mp4` | Kanye West "Through the Wire" ← Chaka Khan "Through the Fire" | Card | 126% speed, +4 st, slowed like a record |
+
+Each `.mp4` has a `.caption.txt` with the post caption and hashtags.
+
+## How to make one
+
+Everything is in `factory/`. `factory/WORKFLOW.md` is the full playbook: format analysis, pipeline stages, sources,
+validation rules and lessons per episode.
+
+1. **Get audio and covers:**
+   - `python3 -I factory/pipeline/fetch.py "<artist>" "<title>" factory/episodes/<slug>/raw <sample|song>`
+     tries SoundCloud (full tracks when not DRM-protected), Apple's iTunes Search API (30 s master preview +
+     3000 px cover) and Deezer (30 s master preview).
+   - TikTok official sounds (60 s) are fetched separately; WORKFLOW §5 describes how.
+   - Take speed and pitch from the master excerpts. Never bypass DRM.
+2. **Separate stems:** `demucs -n htdemucs` on `raw/sample.wav` and `raw/song.wav`, giving `stems/{sample,song}/*.wav`.
+3. **Measure:**
+   - Tempo comes from the drum stems.
+   - Pitch: `pipeline/scan.py` scans speed and pitch over short windows.
+   - Chops: `pipeline/forensics.py` maps them on the beat grid; `pipeline/chopgrid.py` handles intros with no drums.
+   - Always run the wrong-transform control.
+   - Write `analysis.json` (with `varispeed`, optional `pitch_st`) and the chop JSON.
+4. **Clips:** list them in `clips.json`. Kinds are `song`, `sample`, `sample_stretch`, `sample_proc`, `glide`,
+   `sample_vari`, `rebuild`, `chop_rebuild`, `build` and `ab`; see `pipeline/make_clips.py`.
+5. **Scenes:** write `episode.json`. The `factory/episodes/*` files are working examples.
+6. **Render:** `cd factory/renderer && npm install`, then from `factory/`:
+   - `TEMPLATE=Forensic ./make_reel.sh episodes/<slug> --stills` to check the layout;
+   - `TEMPLATE=Forensic ./make_reel.sh episodes/<slug>` for the full render.
+
+   It needs ffmpeg (with rubberband), Python with librosa, pyloudnorm, soundfile and faster-whisper, and a Chromium
+   for Remotion (the script points at `/opt/pw-browsers/chromium`).
+7. **QC:** `pipeline/qc.sh out/<slug>.mp4` checks format, a 55–75 s duration and −14 LUFS, and makes a contact sheet.
+
+Templates in `factory/renderer/src/`:
+- `forensic.jsx`: current house style. Warm paper palette, Instrument Serif/Sans + IBM Plex Mono, no gradients,
+  one spacing scale, two waveform panels per step.
+- `card.jsx`: minimal single-card layout.
+- `scenes.jsx`: v1, dense.
+- `pop.jsx`: an experiment, Warhol/Mondrian/Rothko.
+
+## How to post one
+
+1. Upload the `.mp4` to TikTok, Reels or Shorts as a 9:16 video. Keep TikTok's own music off, because the video
+   already carries its audio.
+2. Paste the matching `.caption.txt`.
+3. Check the audio by ear before posting. The rebuild scenes are reconstructions.
+4. Only claim on screen what the measurements back up; WORKFLOW.md lists strong vs moderate evidence per episode.
+
+## Not in the repo
+
+`.gitignore` keeps these out:
+- downloaded source audio, stems and rendered clips (`raw/`, `stems/`, `public/`), which can't be redistributed
+  and can all be regenerated;
+- `node_modules/`;
+- intermediate renders.
+
+The videos contain short excerpts of commercial recordings for commentary and analysis.

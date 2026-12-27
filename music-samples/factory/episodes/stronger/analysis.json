@@ -1,0 +1,15 @@
+{
+ "sample": {"title": "Harder, Better, Faster, Stronger", "artist": "Daft Punk", "album": "Discovery", "year": 2001, "bpm": 123.05,
+            "audio": "raw/sample.wav", "source": "TikTok official sound 7155213586065786882 (60 s excerpt)"},
+ "song": {"title": "Stronger", "artist": "Kanye West", "album": "Graduation", "year": 2007, "bpm": 103.36,
+          "audio": "raw/song.wav", "source": "TikTok official sound 6917578920669759490 (60 s excerpt)"},
+ "varispeed": 0.84, "pitch_st": -3.02,
+ "evidence": {
+  "tempo": "123.05 -> 103.36 BPM (drum-stem beat tracking) = 0.840",
+  "key": "sample vocoder F# minor (r=0.81); song hook 'other' stem best chroma shift -3 st (Eb minor)",
+  "control": "rebuild similarity at 0.84/-3.02 = 0.617 vs <=0.54 for 0.78, 0.90, 1.00 and other pitches",
+  "verse_source": "verse half-beats best-match sample 46.9-50.6 ('work it, make it, do it, makes us') 25% vs 6% chance; 12% under wrong transform; same words at 0:00/0:31 win 4%/1%",
+  "caveat": "word-by-word chop labels are low confidence (vocoder sustains match broadly); shown as reconstruction, not as claims"
+ },
+ "map": {"sample_t0": 39.0, "song_t0": 0}
+}
