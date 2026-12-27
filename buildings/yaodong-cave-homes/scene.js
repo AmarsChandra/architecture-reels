@@ -43,7 +43,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wRed = wordAt(/red/i, T0(13), T0(13) + 2.6);
   const wKnock = wordAt(/knock/i, T0(14), T0(14) + 1.0);
   const wPunch = wordAt(/punch/i, T0(14), T0(14) + 1.9);
-  const wThrough = wordAt(/through/i, wPunch, T0(14) + 3.4);
+  const wThrough = wPunch + 0.34;   // moment Gus bursts through the paper
   const wKang = wordAt(/kang|kahng/i, T0(15), T0(15) + 3.4);
   const wSmoke = wordAt(/smoke/i, T0(15), T0(15) + 1.6);
   const wWarms = wordAt(/warm/i, T0(16), T0(16) + 1.8);
@@ -103,20 +103,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   instBoxes(cliffG, kit.mat(0xffffff), topF, false);
 
   // strata strips on every face (avoid openings)
-  const strips = [];
+  const strips = [], stripsR = [];
   const inOpening = (T, x, y, pad = 0.25) => T.xs.concat(T === tiers[0] ? [0] : []).some(cx => Math.abs(x - cx) < 1.5 + pad && y < T.y0 + archTop(x - cx) + pad);
   tiers.forEach(T => {
     for (let n = 0; n < 900; n++) {
       const x = -XL + R0() * 2 * XL, y = T.y0 + 0.2 + R0() * (H - 0.4), w = 1 + R0() * 5, h = 0.06 + R0() * 0.16;
       if (inOpening(T, x - w / 2, y, 0.3) || inOpening(T, x + w / 2, y, 0.3) || inOpening(T, x, y, 0.3)) continue;
-      strips.push({ p: [x, y, T.zf + 0.03], s: [w, h, 0.08], c: R0() < 0.55 ? LOESS_D : LOESS_L });
+      if (T === tiers[0] && x - w / 2 < 0 && x + w / 2 > 0) continue;
+      (T === tiers[0] && x > 0 ? stripsR : strips).push({ p: [x, y, T.zf + 0.02], s: [w, h, 0.04], c: R0() < 0.55 ? LOESS_D : LOESS_L });
     }
   });
-  const stripsM = instBoxes(cliffG, kit.mat(0xffffff), strips, false);
+  instBoxes(cliffG, kit.mat(0xffffff), strips, false); instBoxes(cutG, kit.mat(0xffffff), stripsR, false);
   // vertical cracks (loess splits in vertical joints)
-  const cracks = [];
-  tiers.forEach(T => { for (let n = 0; n < 160; n++) { const x = -XL + R0() * 2 * XL, y = T.y0 + 3.6 + R0() * 4.6, h = 0.6 + R0() * 1.6; if (inOpening(T, x, y - h, 0.3)) continue; cracks.push({ p: [x, y, T.zf + 0.035], s: [0.07, h, 0.06], c: 0xa98250 }); } });
-  instBoxes(cliffG, kit.mat(0xffffff), cracks, false);
+  const cracks = [], cracksR = [];
+  tiers.forEach(T => { for (let n = 0; n < 160; n++) { const x = -XL + R0() * 2 * XL, y = T.y0 + 3.6 + R0() * 4.6, h = 0.6 + R0() * 1.6; if (inOpening(T, x, y - h, 0.3)) continue; (T === tiers[0] && x > 0 ? cracksR : cracks).push({ p: [x, y, T.zf + 0.02], s: [0.07, h, 0.04], c: 0xa98250 }); } });
+  instBoxes(cliffG, kit.mat(0xffffff), cracks, false); instBoxes(cutG, kit.mat(0xffffff), cracksR, false);
 
   // caps (earth plugs, removed in the finale) + paper/lattice facades for the other caves
   const latticeTex = paperCanvas({ lattice: true });
@@ -149,17 +150,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     (s < 0 ? heroArch : cutG).add(m); if (s > 0) m.userData.heroArch = true;
   }
   const heroArchR = cutG.children.filter(c => c.userData.heroArch);
-  kit.box(cliffG, [3, 0.04, 8], 0xb89a70, [0, 0, -4]);
-  kit.box(cliffG, [3, 3, 0.02], 0, [0, 0, -7.98], { material: plasterM });
+  for (const s of [-1, 1]) { const P = s < 0 ? cliffG : cutG; kit.box(P, [1.5, 0.04, 8], 0xb89a70, [s * 0.75, 0, -4]); kit.box(P, [1.5, 3, 0.02], 0, [s * 0.75, 0, -7.98], { material: plasterM }); }
   // flat slab (naive ceiling), split in halves
   const slabs = [-1, 1].map(s => { const g = new THREE.Group(); g.position.set(s * 0.75, 2.6, -4); (s < 0 ? cliffG : cutG).add(g); kit.box(g, [1.5, 0.4, 8], 0, [0, 0, 0], { material: earthM }); return g; });
   // hero earth plug (dug out front-to-back)
   const plugGeo = new THREE.BoxGeometry(3, 2.6, 1); plugGeo.translate(0, 1.3, 0.5);
   const plug = new THREE.Mesh(plugGeo, earthM); plug.position.set(0, 0, -8); plug.castShadow = plug.receiveShadow = true; cliffG.add(plug);
   // strata on hero face
-  const hs = [];
-  for (let n = 0; n < 60; n++) { const x = -3.2 + R0() * 6.4, y = 0.2 + R0() * 8.6, w = 0.6 + R0() * 1.6; if (Math.abs(x) < 1.5 + w / 2 + 0.25 && y < 3.3) continue; hs.push({ p: [x, y, 0.03], s: [w, 0.06 + R0() * 0.14, 0.08], c: R0() < 0.55 ? LOESS_D : LOESS_L }); }
-  instBoxes(cliffG, kit.mat(0xffffff), hs, false);
+  const hs = [], hsR = [];
+  for (let n = 0; n < 60; n++) { const x = -3.2 + R0() * 6.4, y = 0.2 + R0() * 8.6, w = 0.6 + R0() * 1.6; if (Math.abs(x) < 1.5 + w / 2 + 0.25 && y < 3.3) continue; if (x - w / 2 < 0 && x + w / 2 > 0) continue; (x > 0 ? hsR : hs).push({ p: [x, y, 0.02], s: [w, 0.06 + R0() * 0.14, 0.04], c: R0() < 0.55 ? LOESS_D : LOESS_L }); }
+  instBoxes(cliffG, kit.mat(0xffffff), hs, false); instBoxes(cutG, kit.mat(0xffffff), hsR, false);
   // section texture (x = 0 face of the left half) for cutaways
   const sec = [];
   for (let n = 0; n < 160; n++) { const y = 3.15 + R0() * 5.7, z = -7.9 + R0() * 7.8, w = 0.4 + R0() * 1.6; sec.push({ p: [0.012, y, clamp(z, -7.9 + w / 2, -0.1 - w / 2)], s: [0.02, 0.06 + R0() * 0.12, w], c: R0() < 0.55 ? LOESS_D : LOESS_L }); }
@@ -183,10 +183,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(door, [0.53, 2.1, 0.08], 0, [-0.275, 0, 0.0], { material: doorM }); kit.box(door, [0.53, 2.1, 0.08], 0, [0.275, 0, 0.0], { material: doorM });
   kit.box(door, [0.06, 0.06, 0.1], 0xe0b040, [-0.08, 1.05, 0.06]); kit.box(door, [0.06, 0.06, 0.1], 0xe0b040, [0.08, 1.05, 0.06]);
   const boards = [kit.box(facade, [0.95, 0.9, 0.08], 0, [-1.03, 0, 0], { material: boardM }), kit.box(facade, [0.95, 0.9, 0.08], 0, [1.03, 0, 0], { material: boardM })];
-  const HOLE = { x: 0.72, y: 2.3, s: 0.6 };
-  const paperTex = paperCanvas(), holeTex = paperCanvas({ hole: HOLE });
+  const HOLE = { x: 0.72, y: 2.3, s: 0.5 };
+  const paperTex = paperCanvas();
+  const pigeonPts = [[-0.72, 0.12], [-0.42, 0.02], [-0.36, 0.58], [-0.05, 0.16], [0.22, 0.2], [0.32, 0.36], [0.5, 0.38], [0.68, 0.27], [0.5, 0.2], [0.44, 0.08], [0.38, -0.12], [0.15, -0.2], [-0.02, -0.55], [-0.16, -0.18], [-0.4, -0.1], [-0.72, -0.14]];
+  const holeShape = archShape(0, 0); { const hp = new THREE.Path(); pigeonPts.forEach(([x, y], i) => (i ? hp.lineTo : hp.moveTo).call(hp, HOLE.x + x * HOLE.s, HOLE.y + y * HOLE.s)); hp.closePath(); holeShape.holes.push(hp); }
+  const paperGeo = new THREE.ShapeGeometry(archShape(0, 0), 16), paperGeoHole = new THREE.ShapeGeometry(holeShape, 16);
   const paperM = new THREE.MeshStandardMaterial({ map: paperTex, roughness: 0.95, transparent: true, opacity: 0, alphaTest: 0.02, side: THREE.DoubleSide, emissive: 0xfff0d0, emissiveMap: paperTex, emissiveIntensity: 0 });
-  const paper = new THREE.Mesh(new THREE.ShapeGeometry(archShape(0, 0), 16), paperM); paper.position.z = -0.02; facade.add(paper);
+  const paper = new THREE.Mesh(paperGeo, paperM); paper.position.z = -0.02; facade.add(paper);
   const cuts = [];
   const cutGeo = new THREE.CircleGeometry(0.12, 6);
   for (const [x, y, r] of [[-1.0, 1.55, 0.9], [1.0, 1.55, 0.9], [-0.95, 2.45, 0.8], [-0.35, 2.75, 0.7], [0.35, 2.75, 0.7], [-1.15, 1.1, 0.7], [1.15, 1.1, 0.7]]) {
@@ -276,9 +279,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // valley folk (always present)
   const folk = [];
   for (let n = 0; n < 8; n++) { const v = villager(kit, scene, [0, 0, 0], jackets[n % 6], n * 2.3, n % 2 === 0); folk.push({ v, z: 7.2 + (n % 2) * 1.4, x0: -40 + n * 11, sp: (n % 2 ? 1 : -1) * 1.1 }); }
+  const passers = [1].map(k => villager(kit, scene, [0, 0, 0], jackets[k + 2], k * 3.1, true));
   const vDonkey = donkey(kit, scene, 5); vDonkey.position.set(-8, 0, 8.6);
-  const wall = kit.box(scene, [6, 1.0, 0.5], LOESS_D, [0, 0, 3.0]);
-  kit.box(scene, [6.1, 0.12, 0.6], 0xc8a070, [0, 1.0, 3.0]);
+  const wall = new THREE.Group(); scene.add(wall); kit.box(wall, [6, 1.0, 0.5], LOESS_D, [0, 0, 3.0]);
+  kit.box(wall, [6.1, 0.12, 0.6], 0xc8a070, [0, 1.0, 3.0]);
 
   // ---------------- naive house (valley floor) ----------------
   const HX = 27, HZ = 27;
@@ -331,7 +335,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hookFarmer2 = villager(kit, scene, [0, 0, GZ + 1.2], 0x6a2f2f, 2.1);
 
   // ---------------- particles ----------------
-  const dust = particleCloud(scene, 240, [0xc49a62, 0xfff4e0, 0xe6c995], 3);
+  const dust = particleCloud(scene, 420, [0xc49a62, 0xb98c58, 0xe6c995, 0xfff4e0], 3);
   const snow = particleCloud(scene, 260, [0xffffff, 0xeef4ff], 9);
   const dustStream = particleCloud(scene, 420, [0xd8b47c, 0xe6c995, 0xb98c58], 17);
 
@@ -342,11 +346,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.22, 0.3, 10), kit.mat(0xb48a4a)); basket.position.set(0.1, 1.95, 0); carrier.add(basket);
   const soilPile = new THREE.Mesh(new THREE.ConeGeometry(1.4, 1.2, 9), earthD); soilPile.position.set(3.6, 0, 2.6); soilPile.castShadow = true; scene.add(soilPile);
   const family = [[-0.75, 0.7, -2.3, 0.2, 0x6a2f2f, true], [0.6, 0, -4.8, Math.PI * 0.75, 0x2f3f66, true], [-0.3, 0, -5.8, -0.4, 0x4a4a6a, false]].map(([x, y, z, ry, c, tw], k) => { const v = villager(kit, cliffG, [x, y, z], c, k, tw); v.rotation.y = ry; return v; });
-  const peeker = villager(kit, cliffG, [HOLE.x, 0.62, -1.15], 0x6a2f2f, 0.2);
+  const peeker = villager(kit, cliffG, [HOLE.x + 0.05, 0.72, -0.72], 0x6a2f2f, 0.2);
+  const holeBack = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.6), new THREE.MeshBasicMaterial({ color: 0x2a1a12 })); holeBack.position.set(HOLE.x, HOLE.y, -0.98); cliffG.add(holeBack);
   peeker.rotation.y = -Math.PI / 2;
   const sleeper = villager(kit, cliffG, [-0.8, 0.86, -2.6], 0x2f3f66, 0.9);
-  const thOut = thermometer(kit, scene, [2.6, 0, 2.2], 2.6), thIn = thermometer(kit, cliffG, [-0.5, 0, -6.4], 2.0);
-  thOut.scale.setScalar(0.7); thIn.scale.setScalar(0.6);
+  const thOut = thermometer(kit, scene, [4.0, 0, 0.5], 2.6), thIn = thermometer(kit, cliffG, [-0.5, 0, -6.4], 2.0);
+  thOut.scale.setScalar(0.5); thIn.scale.setScalar(0.6);
 
   // ---------------- overlays ----------------
   const hud = [];
@@ -372,7 +377,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const subtitle = addHud('Loess Plateau, China', 0.0, 0.5, T0(19) + 1.0, T1(19) + 0.12, 0.7, '#ffe2b8');
   const bubbleK = kit.bubble(scene, 'Knock softer!', [0, 0, 0], 0.9);
   const bubbleN = kit.bubble(scene, 'Next?', [0, 0, 0], 0.95);
-  const BK = { a: wThrough + 0.45, b: T1(14) + 0.12 }, BN = { a: T0(20) + 0.35, b: 1e9 };
+  const BK = { a: wThrough + 0.7, b: T1(14) + 0.12 }, BN = { a: T0(20) + 0.35, b: 1e9 };
 
   // ---------------- update ----------------
   let goldK = 0, shotI = 0;
@@ -442,8 +447,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // interior + family
     const inside = t >= T0(9);
-    kang.visible = stove.visible = t >= T0(10); lamp.intensity = t >= T0(9) ? (si === 13 ? 1.2 : 2.2) : 0;
-    family.forEach((v, k) => { v.visible = si === 10 || si === 11 || (si === 13 && k > 0) || (si === 16 && k === 1); v.userData.walk(t, false); v.userData.arms.forEach((a, i) => (a.rotation.z = Math.sin(t * 2 + k + i) * 0.3)); if (k === 1 && si === 16) { v.position.set(-0.3, 0, -3.85); v.rotation.y = Math.PI; v.userData.arms[0].rotation.z = 1.2 + Math.sin(t * 8) * 0.4; } else if (k === 1) { v.position.set(0.6, 0, -4.8); v.rotation.y = Math.PI * 0.75; } });
+    kang.visible = stove.visible = t >= T0(10); lamp.intensity = t >= T0(9) ? (si === 13 ? 0.5 : si === 14 ? 0 : 2.2) : 0;
+    family.forEach((v, k) => { v.visible = si === 10 || si === 11 || (si === 13 && k === 1) || (si === 16 && k === 1); v.userData.walk(t, false); v.userData.arms.forEach((a, i) => (a.rotation.z = Math.sin(t * 2 + k + i) * 0.3)); if (si === 13) { v.position.set(k === 1 ? 1.0 : -0.3, k === 2 ? 0.7 : 0, k === 1 ? -1.5 : -2.0); v.rotation.y = -Math.PI / 2; } else if (k === 1 && si === 16) { v.position.set(-0.3, 0, -3.85); v.rotation.y = Math.PI; v.userData.arms[0].rotation.z = 1.2 + Math.sin(t * 8) * 0.4; } else if (k === 1) { v.position.set(0.6, 0, -4.8); v.rotation.y = Math.PI * 0.75; } });
     void inside;
     const glow = si === 10 ? prog(t, T0(10) + 0.2, 0.8) * (0.3 + 0.12 * Math.sin(t * 5)) : si === 11 ? 0.22 : 0;
     glowM.opacity = glow; glowA.visible = glowB.visible = glow > 0.01;
@@ -464,16 +469,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     heroFrame.scale.setScalar(Math.max(0.001, ease.out(clamp(lk2 * 3))));
     door.visible = boards[0].visible = boards[1].visible = lk2 > 0.25;
     paperM.opacity = t >= T0(13) ? 1 : prog(t, wPaper12 - 0.2, 0.7);
-    paperM.map = paperM.emissiveMap = t >= wThrough - 0.05 ? holeTex : paperTex;
-    paperM.emissiveIntensity = si === 13 ? 0.95 : 0.12 + 0.1 * goldK;
+    paper.geometry = t >= wThrough - 0.05 ? paperGeoHole : paperGeo;
+    paperM.emissiveIntensity = si === 13 ? 1.5 : 0.12 + 0.1 * goldK;
     cuts.forEach(c => { const q = t >= T0(14) ? 1 : si === 13 ? popK(t, wRed + (c.position.x + 1.2) * 0.12, 0.3) : 0; kit.popScale(c, q); });
-    beamM.opacity = si === 13 ? 0.28 * prog(t, T0(13) + 0.2, 0.8) * (0.85 + 0.15 * Math.sin(t * 5)) : 0; beams.forEach(b => (b.visible = beamM.opacity > 0.01));
+    beamM.opacity = si === 13 ? 0.4 * prog(t, T0(13) + 0.2, 0.8) * (0.85 + 0.15 * Math.sin(t * 5)) : 0; beams.forEach(b => (b.visible = beamM.opacity > 0.01));
     facadeM.emissiveIntensity = 0.08 + 0.25 * goldK;
 
     // Gus gag (S14) and ending (S20)
     let gOn = false;
     if (si === 14) {
-      gOn = true; gus.scale.setScalar(0.42);
+      gOn = true; gus.scale.setScalar(0.5);
       const hov = new THREE.Vector3(HOLE.x + 0.05, HOLE.y - 0.52, 0.28);
       const kIn = prog(t, T0(14), wKnock - T0(14) + 0.1, ease.out);
       const p = new THREE.Vector3(lerp(3.2, hov.x, kIn), lerp(3.4, hov.y, kIn), lerp(2.6, hov.z, kIn));
@@ -485,7 +490,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.userData.flap(t, true); if (p.z < -1.0) gOn = false;
       shreds.forEach(s => { const tt = t - (wPunch + 0.35); s.m.visible = tt > 0 && tt < 1.6; if (!s.m.visible) return; s.m.position.set(HOLE.x + s.d.x * tt * 0.6, HOLE.y + s.d.y * tt - 1.2 * tt * tt, -0.47 + s.d.z * tt * 0.5); s.m.rotation.set(s.r + tt * 7, s.r + tt * 5, 0); });
     } else shreds.forEach(s => (s.m.visible = false));
-    peeker.visible = si === 14 && t > wThrough + 0.25; peeker.userData.walk(t, false); peeker.userData.body.position.y = si === 14 ? 0.0 + 0.04 * Math.sin(t * 6) : 0;
+    holeBack.visible = t >= wThrough - 0.05 && si >= 14; peeker.visible = si === 14 && t > wThrough + 0.35; peeker.userData.walk(t, false); peeker.userData.body.position.y = si === 14 ? 0.0 + 0.04 * Math.sin(t * 6) : 0;
     if (si === 20) {
       gOn = true; gus.scale.setScalar(GS); gus.position.copy(GUS); gus.position.y += Math.abs(Math.sin(t * 4.5)) * 0.03;
       gus.rotation.set(0, GUS_RY + Math.sin(t * 2.0) * 0.1, 0); gus.userData.flap(t, false);
@@ -517,10 +522,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     folk.forEach(f => { const x = f.x0 + ((t * f.sp + 400) % 80) - 40; f.v.position.set(x, 0, f.z); f.v.rotation.y = f.sp > 0 ? 0 : Math.PI; f.v.userData.walk(t); f.v.visible = !(si === 6 && Math.abs(x) < 6); });
     vDonkey.position.x = -8 + Math.sin(t * 0.2) * 6; vDonkey.rotation.y = Math.cos(t * 0.2) > 0 ? 0 : Math.PI; vDonkey.userData.walk(t);
     wall.visible = t >= T0(17);
+    passers.forEach((v) => { const k = 1; v.visible = si >= 19; const x = (k ? 7 : -7) + (k ? -1 : 1) * (t - T0(19)) * 1.3; v.position.set(x, 0, k ? 1.0 : 5.0); v.rotation.y = k ? Math.PI : 0; v.userData.walk(t); });
   });
 
   // ---------------- camera ----------------
-  const GS = 0.55;
+  const GS = 0.66;
   const GUS = new THREE.Vector3(0.7, 1.06, 3.0);
   const camDirG = new THREE.Vector3(0.55, 0, 1).normalize();
   const GUS_RY = Math.atan2(-camDirG.z, camDirG.x) - 1.0;
@@ -538,14 +544,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const _fw = new THREE.Vector3(), _c = new THREE.Vector3();
   const band = (oy, h) => (oy < 0.2 && oy + h > -0.2 ? (oy + h / 2 > 0 ? 0.22 : -0.2 - h) : oy);
   const post = (t, cam) => {
+    { const w = 0.006; cam.rotateY(Math.sin(t * 1.9) * w + Math.sin(t * 3.7 + 1) * w * 0.5); cam.rotateX(Math.sin(t * 2.3 + 2) * w * 0.7); cam.updateMatrixWorld(); }
     hud.forEach(e => e.s.visible && hudPlace(e.s, cam, e.ox, e.oy));
     if (bubbleK.visible) { const [x, y] = toNDC(cam, new THREE.Vector3(HOLE.x, HOLE.y + 0.3, -0.45)); hudPlace(bubbleK, cam, clamp(x - 0.05, -0.8, 0.25), band(y + 0.05, 0.2)); }
     if (bubbleN.visible) { gus.updateMatrixWorld(true); const [x, y] = toNDC(cam, gus.localToWorld(new THREE.Vector3(0.68, 1.2, 0))); hudPlace(bubbleN, cam, clamp(x + 0.1, -0.8, 0.45), Math.min(y - 0.02, -0.4)); }
     cam.getWorldDirection(_fw);
     _c.copy(cam.position).addScaledVector(_fw, 5);
     const si = shotI;
-    dust.visible = si !== 13; dust.userData.update(t, _c, 10, si === 0 ? 0.55 : 0.3);
-    if (snow.visible) snow.userData.update(t, new THREE.Vector3(si === 3 ? HX : 4, 4, si === 3 ? HZ + 2 : 5.5), 10, 0.9, [0.2, -1.6, 0.1], 0.5);
+    dust.visible = si !== 13; dust.userData.update(t, _c, 9, si === 0 ? 0.6 : 0.32, [0.9, 0.3, 0.2], 0.6);
+    if (snow.visible) snow.userData.update(t, new THREE.Vector3(si === 3 ? HX : 4, 4, si === 3 ? HZ + 2 : 5.5), 10, 0.5, [0.2, -1.6, 0.1], 0.5);
     dustStream.visible = si === 4; if (dustStream.visible) dustStream.userData.update(t, _c.clone().addScaledVector(_fw, 4), 22, 1.1, [7, -0.6, 0], 0.8);
     const f = cam.position.clone().addScaledVector(_fw, 25);
     sun.target.position.set(f.x, 0, f.z); sun.target.updateMatrixWorld();
@@ -553,52 +560,52 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   };
   const dir = withFollow(new Director(camera, { push: 0.12, drift: 0.22 }), post);
   // S0 hook: run low and fast up the gully, past the farmer, donkey and scrub
-  dir.follow(0, t => { const x = -34 + 10.5 * t; return { pos: [x, 1.05 + Math.sin(t * 2.4) * 0.12, GZ + 2.2], look: [x + 6, 1.1, GZ - 0.9] }; });
+  dir.follow(0, t => { const x = -40 + 13.5 * t; return { pos: [x, 1.0 + Math.sin(t * 2.4) * 0.12, GZ + 2.6], look: [x + 4.5, 1.2, GZ - 1.6] }; });
   // S1 naive house assembles
-  dir.add({ t0: T0(1), orbit: { center: [HX, 1.4, HZ], radius: 13, radius2: 9.5, height: 5, height2: 3.2, a0: 0.5, a1: -0.35, lookY: 0.4 }, ease: ease.linear, push: 0, drift: 0 })
+  dir.add({ t0: T0(1), orbit: { center: [HX, 1.4, HZ], radius: 13, radius2: 9.5, height: 5, height2: 3.2, a0: 0.75, a1: -0.55, lookY: 0.4 }, ease: ease.linear, push: 0, drift: 0 })
   // S2 bare land, one lonely tree, a log carried past
-    .add({ t0: T0(2), from: { pos: [HX - 14, 3.2, HZ + 14], look: [HX + 3, 1.2, HZ - 2] }, to: { pos: [HX - 6, 2.4, HZ + 11], look: [HX + 5, 1.4, HZ - 3] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(2), from: { pos: [HX - 17, 3.6, HZ + 13], look: [HX + 3, 1.2, HZ - 2] }, to: { pos: [HX - 4, 2.0, HZ + 9.5], look: [HX + 5, 1.4, HZ - 3] }, push: 0, drift: 0.6 })
   // S3 bake, then freeze
-    .add({ t0: T0(3), orbit: { center: [HX, 1.6, HZ], radius: 9, radius2: 7, height: 2.6, height2: 2.0, a0: -0.25, a1: -1.1, lookY: 0.8 }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: T0(3), orbit: { center: [HX, 1.6, HZ], radius: 8, radius2: 6, height: 2.6, height2: 1.8, a0: 0.1, a1: -1.6, lookY: 0.8 }, ease: ease.linear, push: 0, drift: 0 })
   // S4 the ground itself: wind-blown dust, cliff rises
-    .add({ t0: T0(4), from: { pos: [-16, 2.0, 22], look: [2, 4, 0] }, to: { pos: [-8, 3.5, 15], look: [4, 6, -2] }, push: 0, drift: 0.25 });
+    .add({ t0: T0(4), from: { pos: [-18, 1.6, 20], look: [2, 4, 0.6] }, to: { pos: [-4, 3.5, 11], look: [4, 6, 0.6] }, push: 0, drift: 0.5 });
   // S5 tilt up the gully wall: 300 m
   dir.follow(T0(5), (t, u) => { const k = ease.inOut(u); return { pos: [8 + 2.5 * k, lerp(1.6, 26, k), GZ + 3.0], look: [12 + 3 * k, lerp(5, 34, k), GZ - 4.5] }; });
   // S6 dig sideways into the cliff
-  dir.add({ t0: T0(6), from: { pos: [5.5, 2.4, 7.5], look: [0, 1.3, -1] }, to: { pos: [2.6, 1.8, 5.0], look: [0, 1.2, -2] }, push: 0, drift: 0.3 })
+  dir.add({ t0: T0(6), from: { pos: [-5.0, 2.6, 6.5], look: [0, 1.3, -1] }, to: { pos: [4.2, 1.9, 4.2], look: [0, 1.2, -2] }, push: 0, drift: 0.3 })
   // S7-S8 flat ceiling crumbles, arch carved, arrows flow
-    .add({ t0: T0(7), from: { pos: [-2.2, 1.7, 4.6], look: [0, 1.6, -2] }, to: { pos: [1.6, 1.9, 3.6], look: [0, 1.7, -2] }, push: 0, drift: 0.2 })
-    .add({ t0: T0(8), from: { pos: [3.5, 4.5, 11.5], look: [0, 3.2, 0] }, to: { pos: [-1.5, 3.6, 8.5], look: [0, 2.8, 0] }, push: 0, drift: 0.15 })
+    .add({ t0: T0(7), from: { pos: [-3.6, 1.6, 4.6], look: [0, 1.6, -2] }, to: { pos: [2.8, 2.0, 3.2], look: [0, 1.7, -2] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(8), from: { pos: [6.5, 6.0, 8.5], look: [0, 3.4, 0] }, to: { pos: [-4.5, 3.0, 6.8], look: [0, 2.8, 0] }, push: 0, drift: 0.35 })
   // S9 dimensions
-    .add({ t0: T0(9), from: { pos: [5.6, 2.8, 6.6], look: [0, 1.3, -2] }, to: { pos: [3.3, 2.2, 4.6], look: [0, 1.2, -2.6] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(9), from: { pos: [4.6, 2.9, 7.2], look: [0, 1.3, -2] }, to: { pos: [-1.0, 2.0, 4.8], look: [0, 1.2, -2.6] }, push: 0, drift: 0.3 })
   // S10-S11 cutaway: earth blanket, thermometers
-    .add({ t0: T0(10), from: { pos: [10.5, 5.0, 6.5], look: [-0.6, 3.0, -3.8] }, to: { pos: [8.0, 4.0, 4.0], look: [-0.6, 2.6, -3.8] }, push: 0, drift: 0.2 })
-    .add({ t0: T0(11), from: { pos: [6.5, 2.4, 4.6], look: [-0.2, 1.4, -2.6] }, to: { pos: [5.4, 2.1, 2.6], look: [-0.4, 1.3, -3.4] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(10), from: { pos: [11.5, 6.5, 8.5], look: [-0.6, 3.0, -3.8] }, to: { pos: [5.6, 3.2, 1.5], look: [-0.6, 2.4, -3.8] }, push: 0, drift: 0.4 })
+    .add({ t0: T0(11), from: { pos: [7.2, 3.0, 5.6], look: [-0.2, 1.4, -2.6] }, to: { pos: [3.8, 1.8, 0.8], look: [-0.4, 1.3, -3.4] }, push: 0, drift: 0.4 })
   // S12 lattice grows across the arch
-    .add({ t0: T0(12), from: { pos: [2.8, 1.9, 5.8], look: [0, 1.7, -0.5] }, to: { pos: [-1.0, 2.0, 4.0], look: [0, 1.7, -0.5] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(12), from: { pos: [4.6, 2.0, 5.6], look: [0, 1.7, -0.5] }, to: { pos: [-2.4, 2.1, 3.4], look: [0, 1.7, -0.5] }, push: 0, drift: 0.3 })
   // S13 inside looking out at the glowing paper
     .add({ t0: T0(13), from: { pos: [0.7, 1.45, -6.8], look: [0, 1.8, 0] }, to: { pos: [-0.4, 1.7, -4.4], look: [0, 1.8, 0] }, push: 0, drift: 0.15 })
   // S14 Gus knocks
-    .add({ t0: T0(14), from: { pos: [2.6, 2.3, 3.6], look: [0.5, 2.0, -0.4] }, to: { pos: [1.4, 2.4, 2.5], look: [0.6, 2.1, -0.5] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(14), from: { pos: [4.2, 2.8, 4.6], look: [0.6, 2.0, -0.4] }, to: { pos: [1.4, 2.4, 3.0], look: [0.7, 2.1, -0.5] }, push: 0, drift: 0.45 })
   // S15-S16 cutaway: kang + flue
-    .add({ t0: T0(15), from: { pos: [6.5, 3.4, 1.8], look: [-0.7, 1.2, -2.4] }, to: { pos: [3.8, 2.2, 0.4], look: [-0.7, 0.9, -2.6] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(15), from: { pos: [8.0, 4.2, 3.6], look: [-0.7, 1.2, -2.4] }, to: { pos: [3.0, 1.8, -0.8], look: [-0.7, 0.9, -2.6] }, push: 0, drift: 0.4 })
   // S17-S18 the cave village
-    .add({ t0: T0(17), orbit: { center: [0, 10, -10], radius: 54, radius2: 42, height: 22, height2: 14, a0: 0.55, a1: 0.05, lookY: 2 }, ease: ease.linear, push: 0, drift: 0 });
-  dir.follow(T0(18), (t, u) => { const x = lerp(-34, -16, u); return { pos: [x, 11.6, -3.2], look: [x + 7, 11.0, -10] }; });
+    .add({ t0: T0(17), orbit: { center: [0, 10, -8], radius: 34, radius2: 22, height: 13, height2: 6, a0: 0.95, a1: -0.25, lookY: 1 }, ease: ease.linear, push: 0, drift: 0 });
+  dir.follow(T0(18), (t, u) => { const x = lerp(-34, -16, u); return { pos: [x, 12.4, -2.4], look: [x + 7, 11.4, -9.5] }; });
   // S19 golden hero
-  dir.add({ t0: T0(19), from: { pos: [16, 9, 34], look: [0, 9, -6] }, to: { pos: [9, 6, 23], look: [0, 8, -6] }, ease: ease.inOut, push: 0, drift: 0.15 });
+  dir.add({ t0: T0(19), from: { pos: [22, 11, 34], look: [0, 9, 1] }, to: { pos: [5, 5, 17], look: [0, 7.5, 1] }, push: 0, drift: 0.3 });
   // S20 Gus on the wall, camera closing in alongside
   const gc = GUS.clone().add(new THREE.Vector3(0, 0.6 * GS, 0));
   dir.follow(T0(20), (t, u) => {
-    const d = lerp(5.6, 4.8, u);
-    const cd = camDirG.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), lerp(0.2, -0.15, u));
+    const d = lerp(5.8, 4.6, u);
+    const cd = camDirG.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), lerp(0.45, -0.4, u));
     const pos = gc.clone().addScaledVector(cd, d).add(new THREE.Vector3(0, 0.9 + 0.1 * d, 0));
     return { pos: [pos.x, pos.y, pos.z], look: aimAt([pos.x, pos.y, pos.z], gc, -0.12, -0.44) };
   });
 
   // blocking check on fixed shots
   scene.updateMatrixWorld(true);
-  dir.shots.forEach((s, i) => { if (!s.from) return; for (const u of [0, 0.5, 1]) { const p = s.from.pos.map((v, k) => lerp(v, s.to.pos[k], u)), l = s.from.look.map((v, k) => lerp(v, s.to.look[k], u)); if (!kit.isClear(blockers, p, l, 2)) console.error(`yaodong: shot ${i} blocked at u=${u}`); } });
+  dir.shots.forEach((s, i) => { if (!s.from) return; for (const u of [0, 0.5, 1]) { const p = s.from.pos.map((v, k) => lerp(v, s.to.pos[k], u)), l = s.from.look.map((v, k) => lerp(v, s.to.look[k], u)); const cut = [10, 11, 15, 16].some(j => Math.abs(s.t0 - T0(j)) < 1e-6); const bl = cut ? blockers.filter(m => { let o = m; while (o) { if (o === cutG) return false; o = o.parent; } return true; }) : blockers; if (!kit.isClear(bl, p, l, 2)) console.error(`yaodong: shot ${i} blocked at u=${u}`); } });
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
 

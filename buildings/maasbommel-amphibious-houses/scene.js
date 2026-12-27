@@ -197,6 +197,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const coils = UX.map((x, k) => { const m = new THREE.Mesh(coilGeo, pipeM[k]); m.castShadow = true; m.position.set(x, 0.6, UZ); m.visible = false; scene.add(m); return m; });
   const sprays = []; for (let n = 0; n < 30; n++) { const d = kit.box(scene, [0.13, 0.13, 0.13], [0xbfe6f7, 0xffe27a, 0x8a6a4a][n % 3], [0, 0, 0], { center: true }); d.castShadow = false; d.visible = false; sprays.push(d); }
   const dim = unitRod(scene, 0.07, kit.mat(0xff6b3d)); dim.visible = false;          // rise dimension (S7)
+  // rear garden behind the hero pair: fence, shrubs, bins, bike, washing line (S10–S11 detail)
+  const rgR = rng(41);
+  for (let x = -8; x <= 6; x += 0.9) kit.box(scene, [0.12, 1.0, 0.12], 0xf1ece2, [x, 0, UZ + 4.2]);
+  kit.rod(scene, [-8, 0.85, UZ + 4.2], [6, 0.85, UZ + 4.2], 0.05, 0xf1ece2);
+  for (let n = 0; n < 14; n++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.4 + rgR() * 0.45, 0), kit.mat(rgR() < 0.5 ? 0x6b8f3e : 0x5f9a43)); m.position.set(-8 + rgR() * 14, 0.35, UZ + 3.4 + rgR() * 0.6); m.castShadow = true; scene.add(m); }
+  for (const [x, c] of [[-9.6, 0x3a6b4a], [-8.9, 0x3a3f47]]) { kit.box(scene, [0.6, 1.0, 0.6], c, [x, 0, UZ + 3.6]); kit.box(scene, [0.64, 0.08, 0.64], 0x222222, [x, 1.0, UZ + 3.6]); }
+  const lineA = V3(1.2, 2.0, UZ + 1.2), lineB = V3(5.6, 2.0, UZ + 2.6);
+  for (const p of [lineA, lineB]) kit.box(scene, [0.1, 2.0, 0.1], 0x8e959c, [p.x, 0, p.z]);
+  kit.rod(scene, lineA.toArray(), lineB.toArray(), 0.02, 0xdddddd);
+  const cloths = [0xe86a5c, 0xffffff, 0x4f8fd6, 0xf2c14e, 0x6cc3a0, 0xffffff].map((c, i) => { const g = new THREE.Group(); g.position.copy(lineA.clone().lerp(lineB, (i + 0.7) / 6.4)); g.rotation.y = -Math.atan2(lineB.z - lineA.z, lineB.x - lineA.x); scene.add(g); const m = kit.box(g, [0.55, 0.7, 0.03], c, [0, -0.72, 0]); m.castShadow = true; return g; });
+  { const g = new THREE.Group(); g.position.set(6.6, 0, UZ + 3.2); g.rotation.y = 0.4; scene.add(g); kit.box(g, [1.7, 0.08, 0.1], 0x222222, [0, 0.55, 0]); for (const dx of [-0.65, 0.65]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.05, 6, 14), kit.mat(0x222222)); w.position.set(dx, 0.34, 0); g.add(w); } }
+  const gTuft = []; while (gTuft.length < 500) gTuft.push([-9 + rgR() * 16, UZ + 0.8 + rgR() * 6, 0.3 + rgR() * 0.4, rgR()]);
+  const gtm = inst(scene, new THREE.ConeGeometry(0.2, 0.6, 4), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), gTuft.length, false);
+  gTuft.forEach(([x, z, sc, c], i) => { _m4.compose(V3(x, 0.3 * sc, z), _q.identity(), V3(sc, sc, sc)); gtm.setMatrixAt(i, _m4); gtm.setColorAt(i, _c.set(c < 0.5 ? 0x5f9a43 : c < 0.8 ? 0x77ad52 : 0xb9c96a)); });
+  // gulls over the floodplain (final shots)
+  const gulls = []; for (let n = 0; n < 6; n++) { const g = new THREE.Group(); scene.add(g); kit.box(g, [0.7, 0.18, 0.22], 0xffffff, [0, 0, 0], { center: true }); const wl = [-1, 1].map(sd => { const w = kit.box(g, [0.3, 0.04, 0.8], 0xe8e8e8, [0, 0, 0], { center: true }); w.geometry.translate(0, 0, sd * 0.4); return w; }); gulls.push({ g, wl, ph: n * 1.7, r: 9 + n * 2.2, h: 12 + (n % 3) * 1.5 }); }
   // timber frame (S13) on the hero's left unit
   const frame = new THREE.Group(); hero.L.up.add(frame); const studs = [];
   {
@@ -304,7 +320,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (inS(t, 8)) return 3.5;
     if (inS(t, 9)) return 3.5 + 1.3 * Math.sin((t - T0(9) - 1.6) * 2.2) * prog(t, T0(9) + 1.6, 0.6);
     if (inS(t, 10)) return lerp(-1, 1.4, prog(t, T0(10) + 1.6, 1.8));
-    if (inS(t, 11)) return lerp(-1, 4.2, prog(t, T0(11) + 0.3, D(11) - 0.3, ease.inOut));
+    if (inS(t, 11)) return lerp(-1, 3.4, prog(t, T0(11) + 0.3, D(11) - 0.3, ease.inOut));
     if (inS(t, 14)) return lerp(-1, 5.0, prog(t, T0(14) + 0.3, 2.9, ease.inOut));
     if (inS(t, 16)) return lerp(-1, 3.6, prog(t, T0(16) + 0.4, D(16) - 0.4, ease.inOut));
     if (t >= T0(17)) return 2.6 + 0.15 * Math.sin((t - T0(17)) * 0.9);
@@ -419,6 +435,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     ripples.forEach(r => { const ph = ((t + r.ph) % 3) / 3, z = lv > 0.2 ? r.zf : r.z; r.m.position.set(r.x, lv + 0.02, z); r.m.scale.setScalar(0.3 + ph * r.s); r.m.material.opacity = 0.55 * (1 - ph); });
     streaks.forEach(s => { s.m.visible = inS(t, 8); if (s.m.visible) s.m.position.set(-40 + (((s.x0 + 6 * t) % 80) + 80) % 80, lv + 0.04, s.z); });
 
+    cloths.forEach((g, i) => { g.rotation.x = Math.sin(t * 3.1 + i * 0.9) * 0.35; });
+    gulls.forEach(q => { const a = q.ph + t * 0.45; q.g.visible = t >= T0(17); q.g.position.set(Math.sin(a) * q.r, q.h + Math.sin(t * 1.3 + q.ph) * 0.6, HZ - 6 + Math.cos(a) * q.r); q.g.rotation.y = -a; q.wl.forEach(w => (w.rotation.x = Math.sin(t * 9 + q.ph) * 0.6 * (w.geometry.boundingBox ? 1 : 1))); });
     // Gus: gag (S14) and final perch (S18)
     let gOn = false;
     if (inS(t, 14)) {
@@ -437,7 +455,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // final camera geometry (S18): Gus front three-quarter on the post top, camera pushing in
-  const finA = u => lerp(-2.2, -2.95, u), finD = u => lerp(5.4, 4.0, u);
+  const finA = u => lerp(-2.0, -3.05, u), finD = u => lerp(5.6, 3.9, u);
   const gusYawEnd = (() => { const ph = finA(0.6) + 0.75; return Math.atan2(-Math.cos(ph), Math.sin(ph)); })();
 
   // ---------------- overlays (screen space, after the camera moves) ----------------
@@ -497,7 +515,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(7), (t, u) => { const k = K(u), a = lerp(3.95, 2.85, k), r = lerp(21, 15, k), y = Math.max(lv + 2.4, 3.0); return { pos: [HX + Math.sin(a) * r, y, HZ + Math.cos(a) * r], look: [HX, hero.g.position.y + 2.2, HZ] }; });
   dir.follow(T0(8), (t, u) => { const k = K(u), c = H_X(), a = lerp(3.65, 2.7, k), r = lerp(17, 13, k); return { pos: [c + Math.sin(a) * r, lerp(8.5, 6.5, k), HZ + Math.cos(a) * r], look: [c + 1, 4.8, HZ] }; });
   dir.follow(T0(9), (t, u) => { const k = K(u), y = hero.g.position.y, a = lerp(3.75, 2.55, k), r = lerp(8.5, 6.0, k); return { pos: [Math.sin(a) * r, y + lerp(3.4, 2.8, k), HZ - PZ + Math.cos(a) * r], look: [0, y + 1.8, HZ - PZ + 0.8] }; });
-  dir.follow(T0(10), (t, u) => { const k = K(u), y = hero.g.position.y, a = lerp(-0.95, 0.55, k), r = lerp(6.8, 5.2, k); return { pos: [-3.2 + Math.sin(a) * r, Math.max(2.6 + y * 0.5, lv + 1.8), UZ - 0.4 + Math.cos(a) * r], look: [-3.2, 0.6 + y * 0.6, UZ - 0.5] }; });
+  dir.follow(T0(10), (t, u) => { const k = K(u), y = hero.g.position.y, a = lerp(-1.25, 0.95, k), r = lerp(7.6, 5.6, k); return { pos: [-3.2 + Math.sin(a) * r, Math.max(2.6 + y * 0.5, lv + 2.8), UZ - 0.4 + Math.cos(a) * r], look: [-3.2, 0.6 + y * 0.6, UZ - 0.5] }; });
   dir.follow(T0(12), (t, u) => { const k = K(u), a = lerp(2.2, 3.5, k), r = lerp(21, 13, k), hy = hero.L.hull.position.y; return { pos: [-3.2 + Math.sin(a) * r, lerp(10, 6, k) + hy * 0.3, HZ + Math.cos(a) * r], look: [-3.2, 1.5 + hy * 0.6, HZ] }; });
   dir.follow(T0(14), (t, u) => { const k = K(u), c = V3(-0.5, POST_H + 0.6, HZ - PZ + 0.2), a = lerp(2.3, 3.0, k), r = lerp(5.2, 3.9, k); return { pos: [c.x + Math.sin(a) * r, c.y + lerp(0.9, 0.5, k), c.z + Math.cos(a) * r], look: c.toArray() }; });
   dir.follow(T0(15), lin([-58, 4.5, -62], [-14, 5.0, -60], [-36, 1.5, -38], [8, 2.5, -30]));
