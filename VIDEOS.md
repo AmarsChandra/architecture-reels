@@ -1,6 +1,6 @@
 # All videos
 
-351 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+352 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -140,6 +140,7 @@
 | [Hanging Temple (Xuankong Temple)](videos/hanging-temple.mp4) | Hunyuan County, Datong, Shanxi | 491 | 74 s | [source](buildings/hanging-temple/) |
 | [Harbin Opera House](videos/harbin-opera-house.mp4) | Harbin | 2015 | 74 s | [source](buildings/harbin-opera-house/) |
 | [Harpa Concert Hall and Conference Centre](videos/harpa-concert-hall.mp4) | Reykjavik, Iceland | 2011 | 81 s | [source](buildings/harpa-concert-hall/) |
+| [Hawa Mahal (Palace of Winds)](videos/hawa-mahal.mp4) | Jaipur | 1799 | 81 s | [source](buildings/hawa-mahal/) |
 | [Hearst Tower](videos/hearst-tower.mp4) | New York | 2006 | 79 s | [source](buildings/hearst-tower/) |
 | [Heart of School, Green School Bali](videos/green-school-bali.mp4) | Bali (Sibang Kaja, Badung), Indonesia | 2008 | 79 s | [source](buildings/green-school-bali/) |
 | [Hemeroscopium House](videos/hemeroscopium-house.mp4) | Las Rozas, Madrid, Spain | 2008 | 76 s | [source](buildings/hemeroscopium-house/) |

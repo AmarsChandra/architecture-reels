@@ -1,0 +1,118 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your client wants
+Dialogue: 0,0:00:00.64,0:00:01.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One huge room
+Dialogue: 0,0:00:01.50,0:00:03.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With zero columns
+Dialogue: 0,0:00:03.12,0:00:03.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shaped like a
+Dialogue: 0,0:00:03.70,0:00:04.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water droplet
+Dialogue: 0,0:00:04.38,0:00:05.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On a tiny
+Dialogue: 0,0:00:05.10,0:00:05.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Island
+Dialogue: 0,0:00:05.70,0:00:06.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's 40 by
+Dialogue: 0,0:00:06.24,0:00:07.41,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}60 meters
+Dialogue: 0,0:00:07.50,0:00:07.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About four and
+Dialogue: 0,0:00:07.98,0:00:08.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A half metres
+Dialogue: 0,0:00:08.52,0:00:09.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}High
+Dialogue: 0,0:00:09.14,0:00:10.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Among hillside rice
+Dialogue: 0,0:00:10.26,0:00:10.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Terraces
+Dialogue: 0,0:00:10.88,0:00:11.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the roof
+Dialogue: 0,0:00:11.22,0:00:11.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gets two big
+Dialogue: 0,0:00:11.96,0:00:12.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Open holes
+Dialogue: 0,0:00:12.72,0:00:13.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Straight to the
+Dialogue: 0,0:00:13.56,0:00:14.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sky
+Dialogue: 0,0:00:14.08,0:00:14.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:14.50,0:00:15.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:15.18,0:00:15.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A flat steel
+Dialogue: 0,0:00:15.92,0:00:16.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Roof on a
+Dialogue: 0,0:00:16.48,0:00:17.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grid of columns
+Dialogue: 0,0:00:17.54,0:00:18.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:18.52,0:00:19.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The client said
+Dialogue: 0,0:00:19.12,0:00:20.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Zero columns
+Dialogue: 0,0:00:20.10,0:00:20.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So every one
+Dialogue: 0,0:00:20.66,0:00:21.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Has to go
+Dialogue: 0,0:00:21.58,0:00:22.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:22.34,0:00:22.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A flat roof
+Dialogue: 0,0:00:22.96,0:00:23.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That wide needs
+Dialogue: 0,0:00:23.86,0:00:24.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Beams so deep
+Dialogue: 0,0:00:24.66,0:00:25.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They'd eat the
+Dialogue: 0,0:00:25.24,0:00:25.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Room
+Dialogue: 0,0:00:25.56,0:00:26.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you curve
+Dialogue: 0,0:00:26.02,0:00:26.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It into a
+Dialogue: 0,0:00:26.52,0:00:27.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thin concrete shell
+Dialogue: 0,0:00:27.78,0:00:28.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But curves need
+Dialogue: 0,0:00:28.56,0:00:28.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A mould
+Dialogue: 0,0:00:28.92,0:00:29.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Normally that's a
+Dialogue: 0,0:00:29.94,0:00:30.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Forest of timber
+Dialogue: 0,0:00:30.80,0:00:31.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Scaffolding
+Dialogue: 0,0:00:31.78,0:00:32.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shipped in just
+Dialogue: 0,0:00:32.40,0:00:32.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To be torn
+Dialogue: 0,0:00:32.90,0:00:33.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down
+Dialogue: 0,0:00:33.50,0:00:34.49,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:34.50,0:00:34.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You build the
+Dialogue: 0,0:00:34.94,0:00:35.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mould out of
+Dialogue: 0,0:00:35.40,0:00:36.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The island's own
+Dialogue: 0,0:00:36.10,0:00:36.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Dirt
+Dialogue: 0,0:00:36.62,0:00:37.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Diggers pile up
+Dialogue: 0,0:00:37.28,0:00:38.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 6,000 cubic
+Dialogue: 0,0:00:38.38,0:00:39.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Metres of soil
+Dialogue: 0,0:00:39.78,0:00:40.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shaped just like
+Dialogue: 0,0:00:40.52,0:00:41.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The room
+Dialogue: 0,0:00:41.06,0:00:41.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Workers smooth it
+Dialogue: 0,0:00:41.78,0:00:42.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With mortar
+Dialogue: 0,0:00:42.54,0:00:43.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then tie steel
+Dialogue: 0,0:00:43.32,0:00:43.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bars over the
+Dialogue: 0,0:00:43.96,0:00:44.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top
+Dialogue: 0,0:00:44.34,0:00:44.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:44.80,0:00:45.57,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:45.58,0:00:46.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trucks pour the
+Dialogue: 0,0:00:46.08,0:00:47.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Whole shell nonstop
+Dialogue: 0,0:00:47.02,0:00:48.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For about 22
+Dialogue: 0,0:00:48.10,0:00:48.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hours
+Dialogue: 0,0:00:48.74,0:00:49.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The shell ends
+Dialogue: 0,0:00:49.32,0:00:50.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up only about
+Dialogue: 0,0:00:50.08,0:00:51.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}25 centimeters thick
+Dialogue: 0,0:00:51.78,0:00:52.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With no seams
+Dialogue: 0,0:00:52.82,0:00:53.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It cures for
+Dialogue: 0,0:00:53.42,0:00:54.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Five weeks
+Dialogue: 0,0:00:54.36,0:00:55.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then diggers spend
+Dialogue: 0,0:00:55.06,0:00:56.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Six more scooping
+Dialogue: 0,0:00:56.00,0:00:56.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The soil out
+Dialogue: 0,0:00:56.72,0:00:57.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But with the
+Dialogue: 0,0:00:57.06,0:00:57.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Dirt gone
+Dialogue: 0,0:00:57.56,0:00:58.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nothing holds that
+Dialogue: 0,0:00:58.78,0:00:59.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Roof up except
+Dialogue: 0,0:00:59.50,0:01:00.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Its own curve
+Dialogue: 0,0:01:00.44,0:01:01.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It holds because
+Dialogue: 0,0:01:01.00,0:01:01.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The curve sends
+Dialogue: 0,0:01:01.72,0:01:02.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The weight down
+Dialogue: 0,0:01:02.36,0:01:03.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To the ground
+Dialogue: 0,0:01:03.30,0:01:04.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like an eggshell
+Dialogue: 0,0:01:04.26,0:01:04.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:04.66,0:01:05.57,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:05.58,0:01:06.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tiny springs in
+Dialogue: 0,0:01:06.28,0:01:07.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The floor push
+Dialogue: 0,0:01:07.08,0:01:08.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up droplets that
+Dialogue: 0,0:01:08.00,0:01:09.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Roll and pool
+Dialogue: 0,0:01:09.08,0:01:09.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus swoops in
+Dialogue: 0,0:01:09.66,0:01:10.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Through the roof
+Dialogue: 0,0:01:10.16,0:01:10.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hole for a
+Dialogue: 0,0:01:10.76,0:01:11.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drink
+Dialogue: 0,0:01:11.22,0:01:12.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But every droplet
+Dialogue: 0,0:01:12.20,0:01:13.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rolls away
+Dialogue: 0,0:01:13.04,0:01:13.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:13.38,0:01:14.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:14.04,0:01:14.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.66,0:01:15.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Teshima Art
+Dialogue: 0,0:01:15.94,0:01:17.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Museum in Japan
+Dialogue: 0,0:01:17.16,0:01:17.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:17.18,0:01:17.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.90,0:01:18.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

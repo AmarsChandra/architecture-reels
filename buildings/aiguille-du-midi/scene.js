@@ -295,7 +295,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const basket = new THREE.Group(); scene.add(basket);
   kit.rod(basket, [0, 0, 0], [0, -4, 0], 0.15, 0x333333); kit.box(basket, [3, 2.2, 3], 0x8a6a4a, [0, -6.2, 0]);
-  const climber = kit.person(scene, [SPX, TOPY + 16.6, SPZ], 1.6);
+  const climber = kit.person(scene, [SPX, TOPY + 16.4, SPZ], 2.4);
   const tunnelMat = kit.mat(0xffa24a, { unique: true, emissive: 0xff7a1a, emissiveIntensity: 0.9 });
   const galleries = [
     [[6, 520, -622], [2, 520, -634]], [[2, 520, -634], [-8, 520, -640]], [[2, 520, -634], [6, 521, -648]], [[-8, 520, -640], [-6, 527, -650]],
@@ -517,7 +517,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: pos.toArray(), look: look.toArray() };
   });
   // S9-S10 orbit the bare needle; builders arrive
-  dir.add({ t0: T0(9), orbit: { center: [SPX, TOPY - 6, SPZ], radius: 36, radius2: 44, height: -34, height2: 16, a0: 0.45, a1: -1.25, lookY: 10 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(9), from: { pos: [SPX - 48, 498, SPZ + 20], look: [SPX, 518, SPZ] }, to: { pos: [SPX - 58, 604, SPZ - 26], look: [SPX, 562, SPZ] }, ease: ease.linear, push: 0.05, drift: 0.25 });
   // S11-S12 cutaway, camera outside
   dir.add({ t0: T0(11), orbit: { center: [2, 512, -632], radius: 92, radius2: 78, height: 30, height2: 18, a0: 1.05, a1: 1.75, lookY: 22 }, push: 0, drift: 0 });
   // S13 Gus races the cabin
@@ -543,11 +543,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19 push toward Gus on the rail, Gus held at ~72% of the frame height
   const gOut = V3(0.62, 0.0, 0.78).normalize();
   dir.follow(T0(19), (t, uu) => {
-    const d = lerp(18, 14.5, uu), a = 0.5 * (uu - 0.5);
+    const d = lerp(19, 15.5, uu), a = 0.5 * (uu - 0.5);
     const out = gOut.clone().applyAxisAngle(V3(0, 1, 0), a);
     const gc = GF.clone().add(V3(0, 0.95, 0));
     const pos = gc.clone().addScaledVector(out, d).add(V3(0, d * 0.16, 0));
-    const look = gc.clone().add(V3(0, 0.215 * d, 0));
+    const look = gc.clone().add(V3(0, 0.19 * d, 0));
     return { pos: pos.toArray(), look: look.toArray() };
   });
 
@@ -572,7 +572,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else next.visible = false;
   });
 
-  scene.traverse(o => { if (!o.isMesh) return; const a = o.geometry.attributes.position.array; if (a.some(Number.isNaN)) console.error('NANGEO', o.type, o.name, o.parent && o.parent.type); if (o.isInstancedMesh && o.instanceMatrix.array.some(Number.isNaN)) console.error('NANINST', o.count); if ([o.position.x, o.position.y, o.position.z, o.quaternion.x, o.scale.x, o.scale.y].some(Number.isNaN)) console.error('NANXF', o.type, o.userData.len, o.parent && o.parent.type); });
   // all overlays draw on top
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
 

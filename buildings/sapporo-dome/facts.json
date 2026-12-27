@@ -1,0 +1,82 @@
+{
+ "building": "Sapporo Dome (now Daiwa House Premist Dome)",
+ "city": "Sapporo, Hokkaido",
+ "architect": "Hiroshi Hara (Atelier Phi); structure Mutsuro Sasaki / Yoshio Tanno",
+ "year": 2001,
+ "facts": [
+  {
+   "claim": "Sapporo gets about 470-480 cm of snowfall per year (1991-2020 normals)",
+   "value": 470,
+   "source": "https://www.sapporo.travel/en/spot/feature/winter/"
+  },
+  {
+   "claim": "Derived: 470-480 cm of snow a year, spoken as nearly 5 metres",
+   "value": 5,
+   "derived": true,
+   "source": "rounded from ~470 cm (sapporo.travel) / ~479 cm (theweathernetwork.com)"
+  },
+  {
+   "claim": "Multi-purpose dome hosting baseball on artificial turf and football (soccer) on natural grass; the movable 'Hovering Stage' provides natural grass for soccer or artificial turf for baseball",
+   "source": "https://global.kawasaki.com/en/corp/newsroom/news/detail/ba010801.html"
+  },
+  {
+   "claim": "The dome has a fixed roof (unlike other stadiums with sliding pitches)",
+   "source": "https://en.wikipedia.org/wiki/Sapporo_Dome"
+  },
+  {
+   "claim": "Precedent: natural grass under the Houston Astrodome roof died once sunlight was blocked, leading to artificial turf",
+   "source": "https://www.sciencehistory.org/stories/magazine/turf-wars/"
+  },
+  {
+   "claim": "The natural-grass stage needs water and sunlight, so it is usually parked in the open area outside the dome and moved in just before matches",
+   "source": "https://www.staradvertiser.com/?p=740749"
+  },
+  {
+   "claim": "Natural-grass pitch measures 120 m x 85 m",
+   "value": 120,
+   "value2": 85,
+   "source": "https://www.2020games.metro.tokyo.lg.jp/eng/taikaijyunbi/taikai/kaijyou/kaijyou_35/index.html"
+  },
+  {
+   "claim": "The hovering stage weighs about 8,300 tonnes",
+   "value": 8300,
+   "source": "https://global.kawasaki.com/en/corp/newsroom/news/detail/ba010801.html"
+  },
+  {
+   "claim": "Derived: 8,300 t / ~1.9 t per average car = about 4,400 cars, spoken as 'over 4000 cars'",
+   "value": 4000,
+   "derived": true,
+   "source": "derived from 8,300 t; average new car ~1.9 t (EPA Automotive Trends Report)"
+  },
+  {
+   "claim": "Air blown underneath lifts the stage like a hovercraft by 7.5 cm, reducing its effective weight by about 90 percent",
+   "value": 7.5,
+   "value2": 90,
+   "source": "https://global.kawasaki.com/en/corp/newsroom/news/detail/ba010801.html"
+  },
+  {
+   "claim": "Lifted by air, the stage is moved and rotated on wheels at 4 m per minute; the full move takes about 2 hours",
+   "value": 4,
+   "value2": 2,
+   "source": "https://global.kawasaki.com/en/corp/newsroom/news/detail/ba010801.html"
+  },
+  {
+   "claim": "The playing field is raised, wheeled into the hall, pivoted on its axis by 90 degrees and lowered again",
+   "value": 90,
+   "source": "https://detail.de/de_en/sapporo-dome-15085"
+  },
+  {
+   "claim": "Lower-bowl bleachers rotate from an angled position for baseball to a parallel position for football",
+   "source": "https://en.wikipedia.org/wiki/Sapporo_Dome"
+  },
+  {
+   "claim": "About 2,000 retractable seats in two sets fold and stow away under the fixed seats during the transformation",
+   "value": 2000,
+   "source": "https://global.kawasaki.com/en/corp/newsroom/news/detail/ba010801.html"
+  },
+  {
+   "claim": "Off-season the stage stays outside and gets covered by snow",
+   "source": "https://en.wikipedia.org/wiki/Sapporo_Dome"
+  }
+ ]
+}

@@ -73,8 +73,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- fish schools ----------------
   const schools = [
-    { c: [-29, -4.0, 20], R: 3.2, w: 1.1, n: 60, col: 0xffd23f, s: 0.45, sp: 2.2, h: 0.7 },
-    { c: [-19, -4.2, 14], R: 3.6, w: -0.9, n: 50, col: 0xff6f91, s: 0.4, sp: 2.0, h: 0.7 },
+    { c: [-38, -4.4, 27], R: 3.0, w: 1.3, n: 60, col: 0xffd23f, s: 0.45, sp: 2.4, h: 0.7 },
+    { c: [-27, -4.2, 20], R: 3.4, w: -1.0, n: 60, col: 0xff6f91, s: 0.42, sp: 2.2, h: 0.7 },
+    { c: [-16, -4.0, 12], R: 3.2, w: 1.1, n: 50, col: 0x47d1c8, s: 0.4, sp: 2.0, h: 0.6 },
     { c: [0, -3.4, 0], R: 7.5, w: -0.32, n: 70, col: 0x3d7bff, s: 0.34, sp: 2.4, h: 1.2 },
     { c: [11, -4.6, -9], R: 5, w: 0.4, n: 40, col: 0xff8a3d, s: 0.38, sp: 1.2, h: 0.7 },
     { c: [-7, -4.4, 11], R: 4, w: -0.5, n: 45, col: 0xd9e4ec, s: 0.34, sp: 1.5, h: 0.8 },
@@ -116,7 +117,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ambient bubble columns from the reef
   for (let tt = 0; tt < END; tt += 0.2) { const k = Math.floor(tt * 5) % 7; const a = k * 0.9; bubbles.userData.add({ t0: tt, p: [Math.cos(a) * (6 + k), SEABED + 0.6, Math.sin(a) * (6 + k) + 2], dir: [0, 1, 0], n: 3, speed: 1.2, spread: 0.3, life: 4, size: 1, wobble: 0.15, ceil: -0.1 }); }
   // hook bubbles right in front of the camera
-  for (let tt = 0; tt < T0(1); tt += 0.15) bubbles.userData.add({ t0: tt, p: [lerp(-30, -14, tt / T0(1)), -6, lerp(23, 11, tt / T0(1))], dir: [0, 1, 0], n: 5, speed: 1.6, spread: 0.6, life: 3, size: 1.6, wobble: 0.2, ceil: -0.1 });
+  for (let tt = 0; tt < T0(1); tt += 0.1) bubbles.userData.add({ t0: tt, p: [lerp(-40, -12, tt / T0(1)) + (tt * 37 % 3) - 1.5, -6, lerp(30, 10, tt / T0(1)) + (tt * 53 % 3) - 1.5], dir: [0, 1, 0], n: 5, speed: 1.6, spread: 0.6, life: 3, size: 1.6, wobble: 0.2, ceil: -0.1 });
 
   // footprint outline on the sand (S0)
   const outline = new THREE.Group(); scene.add(outline);
@@ -192,6 +193,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let k = 0; k < 18; k++) { const x = Q.x - 60 + (k % 9) * 6.4, z = -24 - Math.floor(k / 9) * 2.6;
     for (let h = 0; h < 1 + (k * 7) % 3; h++) kit.box(yard, [6, 2.5, 2.4], 0, [x, QTOP + h * 2.55, z], { material: fm(kit, [0xe86a5c, 0x4f8fd6, 0xf2c14e, 0x6cc3a0, 0x9b7fd1][(k + h) % 5]) }); }
   kit.box(yard, [24, 9, 14], 0, [Q.x + 45, QTOP, -18], { material: fm(kit, 0xb8c0c8) }); kit.box(yard, [25, 0.8, 15], 0, [Q.x + 45, QTOP + 9, -18], { material: fm(kit, 0x8e959c) });
+  for (let x = -70; x <= 70; x += 7) kit.box(yard, [0.25, 0.04, 66], 0, [Q.x + x, QTOP, 0], { material: fm(kit, 0xb5ad9e) });
+  for (let z = -30; z <= 30; z += 7) kit.box(yard, [146, 0.04, 0.25], 0, [Q.x, QTOP, z], { material: fm(kit, 0xb5ad9e) });
+  for (const z of [19, 29]) kit.box(yard, [146, 0.05, 0.4], 0, [Q.x, QTOP, z], { material: fm(kit, 0xf2c14e) });
   const yardLbl = kit.label(scene, 'SINGAPORE', [Q.x, 14, -12], 3.2); yardLbl.visible = false;
   const cr1 = kit.crane(yard, [Q.x - 12, -11], 26, 22); cr1.group.position.y = QTOP;
   const cr2 = kit.crane(yard, [Q.x + 26, 13], 30, 24); cr2.group.position.y = QTOP;
@@ -473,14 +477,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else gusSay.visible = false;
     if (t >= T0(18) + 2.2) {
       gus.visible = true; const k = prog(t, T0(18) + 2.2, 1.4, ease.out);
-      gus.position.set(TX + lerp(6, 0, k), FIN_TOP + lerp(5, 0, k), lerp(8, 0.05, k)); gus.rotation.set(0, 0.9 + (k > 0.98 ? Math.sin(t * 2.2) * 0.12 : 0), 0); gus.userData.flap(t, k < 0.98);
+      gus.position.set(TX + lerp(6, 0, k), FIN_TOP + lerp(5, 0, k), lerp(8, 0.05, k)); gus.rotation.set(0, 0.9 + (k > 0.98 ? Math.sin(t * 2.6) * 0.18 : 0), k > 0.98 ? Math.sin(t * 5) * 0.06 : 0); gus.userData.flap(t, k < 0.98 || (t > T0(19) + 0.3 && t < T0(19) + 0.9));
     }
   });
 
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera));
   // A · S0 hook: race low across the reef through a fish school toward the empty patch
-  dir.add({ t0: 0, from: { pos: [-36, -4.1, 26], look: [-26, -4.9, 19] }, to: { pos: [-12.5, -3.6, 9.5], look: [0, -5.6, 0] }, ease: ease.linear, push: 0, drift: 0.25 });
+  dir.add({ t0: 0, from: { pos: [-46, -4.7, 34], look: [-36, -5.0, 26] }, to: { pos: [-10, -3.5, 7.5], look: [0, -6.3, 0] }, ease: ease.linear, push: 0, drift: 0.5 });
   // B · S1-S2 divers + formwork, concrete cloud
   dir.add({ t0: T0(1), orbit: { center: [0, SEABED, 0], radius: 15, radius2: 10, height: 4.4, height2: 3.6, a0: 0.9, a1: -0.2, lookY: 1.3 }, push: 0, drift: 0 });
   // C · S3 steel box drops
@@ -488,34 +492,34 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // D · S4 x-ray cutaway from outside
   dir.add({ t0: T0(4), from: { pos: [9, -2.8, 9.5], look: [0, -5.2, 0] }, to: { pos: [4.5, -3.6, 7.2], look: [0, -5.0, 0] }, drift: 0.3, push: 0 });
   // E · S5-S6 shipyard: quay, slab, ribs and arch
-  dir.add({ t0: T0(5), from: { pos: [Q.x - 34, 15, 36], look: [Q.x, 2, 0] }, to: { pos: [Q.x - 15, 9, 20], look: [Q.x, 2.5, 0] }, push: 0 });
+  dir.add({ t0: T0(5), from: { pos: [Q.x - 22, 6.5, 22], look: [Q.x, 2, 0] }, to: { pos: [Q.x - 9, 4.2, 11], look: [Q.x + 1, 2.2, 0] }, push: 0, drift: 0.55 });
   dir.add({ t0: T0(6), orbit: { center: [Q.x, QTOP, 0], radius: 17, radius2: 12, height: 8, height2: 5.5, a0: -0.6, a1: 0.7, lookY: 2.2 }, push: 0, drift: 0 });
   // F · S7 glass vs acrylic
-  dir.add({ t0: T0(7), from: { pos: [PX - 9, QTOP + 2.6, PZ + 5], look: [PX, QTOP + 1.6, PZ] }, to: { pos: [PX - 5.5, QTOP + 2.0, PZ + 2.0], look: [PX, QTOP + 1.6, PZ] }, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(7), from: { pos: [PX - 8, QTOP + 2.4, PZ + 6.5], look: [PX, QTOP + 1.6, PZ] }, to: { pos: [PX - 4.4, QTOP + 1.9, PZ - 1.5], look: [PX, QTOP + 1.6, PZ] }, push: 0, drift: 0.6 });
   // G · S8 close on the acrylic edge
-  dir.add({ t0: T0(8), from: { pos: [Q.x + 7.4, QTOP + 5.6, 3.2], look: [Q.x + 4.5, QTOP + 3.6, 0.8] }, to: { pos: [Q.x + 6.0, QTOP + 4.9, 1.2], look: [Q.x + 4.5, QTOP + 3.5, -0.4] }, push: 0, drift: 0.2 });
+  dir.add({ t0: T0(8), from: { pos: [Q.x + 7.4, QTOP + 5.6, 3.2], look: [Q.x + 4.5, QTOP + 3.6, 0.8] }, to: { pos: [Q.x + 6.0, QTOP + 4.9, 1.2], look: [Q.x + 4.5, QTOP + 3.5, -0.4] }, push: 0, drift: 0.45 });
   // H · S9 orbit the finished room
   dir.add({ t0: T0(9), orbit: { center: [Q.x, QTOP, 0], radius: 15, radius2: 11, height: 6.5, height2: 4.2, a0: 2.2, a1: 0.6, lookY: 2.0 }, push: 0, drift: 0 });
   // I · S10 barge voyage (follow)
-  dir.follow(T0(10), (t, u) => { const bx = VOY.x + (t - T0(10)) * 6; const a = lerp(-0.7, 0.4, u); return { pos: [bx - 6 + Math.sin(a) * 24, 7 + Math.sin(t * 1.4) * 0.3, VOY.z + Math.cos(a) * 24], look: [bx - 3, 2.5, VOY.z] }; });
+  dir.follow(T0(10), (t, u) => { const bx = VOY.x + (t - T0(10)) * 6; const a = lerp(-1.0, 0.7, u); return { pos: [bx - 6 + Math.sin(a) * 20, 5 + Math.sin(t * 1.4) * 0.3, VOY.z - Math.cos(a) * 20], look: [bx - 4, 2.0, VOY.z] }; });
   // J · S11-S12 split-level cutaway: floating, then sand
-  dir.add({ t0: T0(11), from: { pos: [15, 2.4, 14], look: [0, 0.2, -2] }, to: { pos: [12, 2.0, 11], look: [0, 0.0, -2] }, push: 0, drift: 0.2 });
-  dir.add({ t0: T0(12), from: { pos: [11, 3.6, 10], look: [-0.5, 0.4, -2.5] }, to: { pos: [8.5, 3.0, 8], look: [-0.5, 0.0, -2.5] }, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(11), orbit: { center: [0, 0, -1], radius: 17, radius2: 12.5, height: 3.0, height2: 2.3, a0: 0.3, a1: 1.15, lookY: 0.2 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(12), orbit: { center: [-0.5, 0.3, -2], radius: 13, radius2: 9.5, height: 4.0, height2: 2.8, a0: 1.3, a1: 0.45, lookY: 0 }, push: 0, drift: 0 });
   // K · S13 piles underwater
   dir.add({ t0: T0(13), from: { pos: [13, -4.6, 11], look: [0, -4.6, 0] }, to: { pos: [10, -4.4, 8.6], look: [0, -4.8, 0] }, push: 0, drift: 0.3 });
   // L · S14 lowering, from outside
   dir.add({ t0: T0(14), from: { pos: [-11, -4.8, 12], look: [0, -3.0, 0] }, to: { pos: [-8.5, -5.4, 9.5], look: [0, -3.8, 0] }, push: 0, drift: 0.25 });
   // M · S15 Gus on the pavilion deck
-  dir.add({ t0: T0(15), from: { pos: [0.6, 2.6, 7.4], look: [-4.0, 0.7, 2.8] }, to: { pos: [-1.5, 2.2, 6.0], look: [-4.1, 0.6, 2.8] }, push: 0, drift: 0.2 });
+  dir.add({ t0: T0(15), from: { pos: [0.6, 2.6, 7.4], look: [-4.0, 0.7, 2.8] }, to: { pos: [-1.5, 2.2, 6.0], look: [-4.1, 0.6, 2.8] }, push: 0, drift: 0.5 });
   // N · S16 tower cutaway (underwater)
-  dir.add({ t0: T0(16), from: { pos: [-3, -3.4, 9.5], look: [TX, -1.6, 0] }, to: { pos: [-4.5, -2.6, 7.2], look: [TX, -2.6, 0] }, push: 0, drift: 0.3 });
+  dir.add({ t0: T0(16), from: { pos: [-1.2, -4.6, 10.5], look: [TX, -3.0, 0] }, to: { pos: [-4.6, -3.5, 6.8], look: [TX, -3.4, 0] }, push: 0, drift: 0.5 });
   // O · S17 inside the room
   dir.add({ t0: T0(17), from: { pos: [-3.0, FLOOR + 1.6, 0.35], look: [-0.6, FLOOR + 1.2, -4.5] }, to: { pos: [1.4, FLOOR + 1.5, 0.35], look: [3.2, FLOOR + 1.3, -4.5] }, push: 0, drift: 0 });
   // P · S18 golden reveal
-  dir.add({ t0: T0(18), from: { pos: [26, 9, 30], look: [-3, 0, 0] }, to: { pos: [10, 6, 15], look: [-4, 1, 0] }, push: 0, drift: 0.2 });
+  dir.add({ t0: T0(18), from: { pos: [22, 6.5, 26], look: [-5, 0, 0] }, to: { pos: [5.5, 4.2, 11], look: [-5, 1, 0] }, push: 0, drift: 0.45 });
   // Q · S19 push in on Gus on the finial
   const gusTop = V(TX, FIN_TOP, 0.05);
-  dir.follow(T0(19), (t, u) => { const k = ease.cruise(u); const d = lerp(4.1, 3.0, k), a = lerp(0.5, 0.8, k), h = lerp(2.0, 1.4, k);
+  dir.follow(T0(19), (t, u) => { const k = ease.cruise(u); const d = lerp(4.3, 3.0, k), a = lerp(0.55, 2.25, k), h = lerp(2.3, 1.4, k);
     const G = V(gusTop.x, gusTop.y + 0.33, gusTop.z), C = V(G.x + Math.sin(a) * d, G.y + h, G.z + Math.cos(a) * d);
     const dG = G.clone().sub(C).normalize(), right = dG.clone().cross(V(0, 1, 0)).normalize();
     const L = dG.applyAxisAngle(right, Math.atan(0.46 * Math.tan(THREE.MathUtils.degToRad(25)))).applyAxisAngle(V(0, 1, 0), -Math.atan(0.12 * Math.tan(THREE.MathUtils.degToRad(25))));
@@ -529,8 +533,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const i = applyBase(t);
     camera.updateMatrixWorld();
     const cp = camera.position;
-    sea.userData.update(t, cp.x, cp.z, inS(t, 10) ? 0.9 : 0.45);
+    sea.userData.update(t, cp.x, cp.z, inS(t, 10) ? 1.1 : 0.5);
     farSea.position.set(cp.x, -0.05, cp.z);
+    for (const o of [...rays, shk, grouper]) { const dl = o.position.distanceTo(cp); o.visible = dl > (o === grouper ? 4 : 7.5); }
     const uw = cp.y < 0;
     if (uw) { if (scene.background !== uwBg) savedBg = scene.background; scene.background = uwBg; scene.fog.color.copy(uwFog); scene.fog.near = 3; scene.fog.far = 58; }
     else { scene.fog.color.copy(dayFog); scene.fog.near = 300; scene.fog.far = 1100; }
@@ -574,9 +579,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // keep low underwater cameras from clipping into coral: shrink any coral near a sampled camera position
   { const cams = []; for (let tt = 0; tt < END; tt += 0.1) { dir.apply(tt); if (camera.position.y < SEABED + 3.6) cams.push(camera.position.clone()); }
     let hidden = 0;
-    coralIM.forEach(im => im.userData.list.forEach((c, k) => { if (cams.some(p => Math.hypot(p.x - c.x, p.z - c.z) < 2.4)) { _o.position.set(c.x, SEABED - 5, c.z); _o.scale.setScalar(0.001); _o.updateMatrix(); im.setMatrixAt(k, _o.matrix); hidden++; } }));
+    coralIM.forEach(im => im.userData.list.forEach((c, k) => { if (cams.some(p => Math.hypot(p.x - c.x, p.z - c.z) < 1.7 && SEABED + 1.7 * c.s > p.y - 0.6)) { _o.position.set(c.x, SEABED - 5, c.z); _o.scale.setScalar(0.001); _o.updateMatrix(); im.setMatrixAt(k, _o.matrix); hidden++; } }));
     const m4 = new THREE.Matrix4(), pp = new THREE.Vector3();
-    for (let k = 0; k < rocksIM.count; k++) { rocksIM.getMatrixAt(k, m4); pp.setFromMatrixPosition(m4); if (cams.some(p => Math.hypot(p.x - pp.x, p.z - pp.z) < 5)) { _o.position.set(0, -50, 0); _o.scale.setScalar(0.001); _o.updateMatrix(); rocksIM.setMatrixAt(k, _o.matrix); } }
+    for (let k = 0; k < rocksIM.count; k++) { rocksIM.getMatrixAt(k, m4); pp.setFromMatrixPosition(m4); if (cams.some(p => Math.hypot(p.x - pp.x, p.z - pp.z) < 4.2)) { _o.position.set(0, -50, 0); _o.scale.setScalar(0.001); _o.updateMatrix(); rocksIM.setMatrixAt(k, _o.matrix); } }
     rocksIM.instanceMatrix.needsUpdate = true;
     coralIM.forEach(im => (im.instanceMatrix.needsUpdate = true)); console.error(`ithaa: cleared ${hidden} corals near camera paths`); }
 
