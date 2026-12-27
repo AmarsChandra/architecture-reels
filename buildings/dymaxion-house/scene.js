@@ -296,6 +296,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 0.55); gus.visible = false;
+  const END_P = V3(5.2, 1.5, 13.0);                    // final perch: the mailbox by the front gate, street behind
 
   // ---------------- overlays ----------------
   const lab = (txt, opt) => kit.label(scene, txt, [0, 0, 0], 4, opt);
@@ -508,7 +509,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const a = n * 1.25 + (t - T0(16)) * (0.5 + n * 0.08);
       p.position.set(Math.cos(a) * (R + 1.3), Math.abs(Math.sin(t * 8 + n)) * 0.08, Math.sin(a) * (R + 1.3));
     });
-    lotFolk.forEach((o, n) => { const a = o.a0 + o.v * t; o.p.visible = t < T0(16) || t >= T0(17); o.p.position.set(Math.cos(a) * o.r + 0.5, Math.abs(Math.sin(t * 7 + n)) * 0.06, Math.sin(a) * o.r * 0.95 - 1); });
+    lotFolk.forEach((o, n) => { const a = o.a0 + o.v * t; o.p.visible = t < T0(16) || (t >= T0(17) && t < T0(20)); o.p.position.set(Math.cos(a) * o.r + 0.5, Math.abs(Math.sin(t * 7 + n)) * 0.06, Math.sin(a) * o.r * 0.95 - 1); });
 
     // ----- factory line (S17-S18)
     const lineOn = t >= T0(17) && t < T0(19);
@@ -540,9 +541,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     if (t >= T0(20)) {
       gOn = true;
-      const per = gusPerch(t), k = prog(t, T0(20), 0.9, ease.out);
-      gus.position.set(per.p.x + lerp(-4.5, 0, k), per.p.y + lerp(0.4, 0, k) + (k >= 1 ? Math.abs(Math.sin(t * 3.1)) * 0.03 : 0), per.p.z + lerp(-0.6, 0, k));
-      gus.rotation.set(0, Math.PI + 0.25 + (k >= 1 ? Math.sin(t * 2.2) * 0.12 : 0), k >= 1 ? Math.max(0, Math.sin(t * 4.2)) * 0.15 : 0);
+      const k = prog(t, T0(20), 0.9, ease.out);
+      gus.position.set(END_P.x + lerp(4.5, 0, k), END_P.y + lerp(0.5, 0, k) + (k >= 1 ? Math.abs(Math.sin(t * 3.1)) * 0.03 : 0), END_P.z + lerp(0.8, 0, k));
+      // front three-quarter: beak toward the camera (-z) and across the frame
+      gus.rotation.set(0, (k < 1 ? Math.PI : 2.21) + (k >= 1 ? Math.sin(t * 2.2) * 0.12 : 0), k >= 1 ? Math.max(0, Math.sin(t * 4.2)) * 0.12 : 0);
       const burst = k >= 0.98 && ((t - T0(20) - 1.2) % 1.5) < 0.55 && t > T0(20) + 1.2;
       gus.userData.flap(t, k < 0.98 || burst);
     }
@@ -647,14 +649,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [x, lerp(10, 5.2, k), LINE_Z + lerp(15, 14.5, k)], look: [hx + lerp(6, 0, k), lerp(2.5, 3.2, k), LINE_Z - lerp(6, 1, k)] };
   });
   dir.follow(T0(19), (t, u) => { const k = ease.cruise(u), a = lerp(0.35, 0.95, k), r = lerp(17, 13.5, k); return { pos: [Math.sin(a) * r + 1, lerp(3.2, 4.4, k), Math.cos(a) * r - 1.5], look: [0, 3.2, 0] }; });
-  // S20 final: side view of Gus on the vent, camera above and pushing in, town and traffic behind
+  // S20 final: Gus perched on the mailbox, front three-quarter view, camera pushing in with the street behind him
   dir.follow(T0(20), (t, u) => {
-    const g = gusPerch(t).p.clone(); g.y += 0.35;
-    const k = ease.linear(u), d = lerp(3.1, 2.3, k), a = lerp(-0.55, 0.3, k);
-    const fw = V3(Math.sin(a), 0, Math.cos(a));     // horizontal view direction (toward the street, +z)
-    const pos = g.clone().addScaledVector(fw, -d); pos.y += 0.5 * d;
-    // aim above/behind Gus so he sits in the lower third with the street behind him
-    const look = pos.clone().addScaledVector(fw, 10); look.y -= Math.tan(0.17) * 10;
+    const g = END_P.clone(); g.y += 0.4;                // Gus body centre
+    const k = ease.linear(u), d = lerp(3.8, 2.8, k), a = lerp(-0.25, 0.1, k);
+    const fw = V3(Math.sin(a), 0, Math.cos(a));         // horizontal view direction (toward the street, +z)
+    const pos = g.clone().addScaledVector(fw, -d); pos.y += 0.35 * d;
+    const look = pos.clone().addScaledVector(fw, 10); look.y -= Math.tan(0.134) * 10;
     return { pos: pos.toArray(), look: look.toArray() };
   });
 

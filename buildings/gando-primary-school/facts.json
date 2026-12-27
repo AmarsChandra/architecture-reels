@@ -1,0 +1,79 @@
+{
+ "building": "Gando Primary School",
+ "city": "Gando, Burkina Faso",
+ "architect": "(not named in the script)",
+ "year": 2001,
+ "facts": [
+  {
+   "claim": "Burkina Faso classrooms face extreme heat: temperatures in the region stay around 40C (104F) in the hottest season; no air conditioning is used at the Gando school",
+   "value": 40,
+   "source": "https://www.context.news/green-cities/how-schools-are-being-built-for-extreme-heat-without-aircon"
+  },
+  {
+   "claim": "Conventional schools in Burkina Faso: heat radiates from a metal roof/ceiling into poorly ventilated classrooms, giving interior temperatures up to 40C (104F)",
+   "value": 40,
+   "source": "https://www.moma.org/interactives/exhibitions/2010/smallscalebigchange/projects/primary_school.html"
+  },
+  {
+   "claim": "The project had very little money (funded by a small fundraising association) and no money to hire or transport a crane",
+   "source": "https://www.wipo.int/en/web/wipo-magazine/articles/inspirational-creators-diebedo-francis-kere-architect-34767"
+  },
+  {
+   "claim": "Walls are stabilized compressed earth blocks: local clay with a small amount of cement added for durability, hand-pressed on site",
+   "source": "https://www.moma.org/interactives/exhibitions/2010/smallscalebigchange/projects/primary_school.html"
+  },
+  {
+   "claim": "Villagers built it themselves: training programmes taught locals to make the clay blocks, men pressed the bricks, women beat the clay floors and carried water, children carried stones, local smiths made the roof and shutters",
+   "source": "https://www.ted.com/blog/gallery-a-school-and-a-health-clinic-built-by-the-community/"
+  },
+  {
+   "claim": "Double roof: a ceiling of dry-stacked/perforated clay (earth) bricks carried on steel bars over concrete beams, with openings that let hot air escape upward",
+   "source": "https://www.archdaily.com/785955/primary-school-in-gando-kere-architecture"
+  },
+  {
+   "claim": "Above the ceiling, a raised corrugated metal (tin) roof on a light steel truss made of small rebar sections, light enough for workers to erect by hand without a crane; air flows freely between roof and ceiling",
+   "source": "https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/primary-school"
+  },
+  {
+   "claim": "Cool air enters through the windows and hot air rises out through the openings in the clay ceiling, carried off in the ventilated space under the roof",
+   "source": "https://www.archdaily.com/785955/primary-school-in-gando-kere-architecture"
+  },
+  {
+   "claim": "The large overhanging roof shades the facades and protects the earth walls from rain and heat",
+   "source": "https://www.wipo.int/en/web/wipo-magazine/articles/inspirational-creators-diebedo-francis-kere-architect-34767"
+  },
+  {
+   "claim": "Classrooms have openings at both ends, giving cross-ventilation",
+   "source": "https://www.context.news/green-cities/how-schools-are-being-built-for-extreme-heat-without-aircon"
+  },
+  {
+   "claim": "Clay walls plus the double roof of clay and tin keep the interior up to six degrees cooler than a tin-only roof would",
+   "value": 6,
+   "source": "https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/primary-school"
+  },
+  {
+   "claim": "Three classrooms in a line, separated by covered outdoor areas for teaching and play",
+   "value": 3,
+   "source": "https://www.archdaily.com/785955/primary-school-in-gando-kere-architecture"
+  },
+  {
+   "claim": "Designed for a maximum of 120 pupils",
+   "value": 120,
+   "source": "https://www.wipo.int/en/web/wipo-magazine/articles/inspirational-creators-diebedo-francis-kere-architect-34767"
+  },
+  {
+   "claim": "After just two years the school was welcoming more than 300 children; this led to an extension, teachers' housing and a library",
+   "value": 300,
+   "source": "https://www.wipo.int/en/web/wipo-magazine/articles/inspirational-creators-diebedo-francis-kere-architect-34767"
+  },
+  {
+   "claim": "Within two years of opening (time from opening to 300+ pupils)",
+   "value": 2,
+   "source": "https://www.wipo.int/en/web/wipo-magazine/articles/inspirational-creators-diebedo-francis-kere-architect-34767"
+  },
+  {
+   "claim": "Received the Aga Khan Award for Architecture",
+   "source": "https://the.akdn/en/resources-media/whats-new/news-release/seven-projects-receive-2004-aga-khan-award-architecture"
+  }
+ ]
+}

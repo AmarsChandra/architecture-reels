@@ -1,0 +1,89 @@
+{
+ "slug": "villa-girasole",
+ "title": "How Villa Girasole was designed",
+ "sentences": [
+  {
+   "text": "You're building a house on a hill near Verona, and you want sun in every room, all day.",
+   "visual": "fast low run over vineyard rows and cypresses up the hillside, a sun disc sliding across the sky"
+  },
+  {
+   "text": "So you start simple: one long two storey house, facing south.",
+   "visual": "plain long house box pops up on the hilltop, windows facing the sun"
+  },
+  {
+   "text": "Small problem: the sun moves, and by evening half your rooms sit in shade.",
+   "visual": "time-lapse sun arcs over, the shadow sweeps across the house, windows go dark one by one"
+  },
+  {
+   "text": "Here's the twist. If the sun won't sit still, neither will your house.",
+   "visual": "the house box spins on the spot, ROTATE? label"
+  },
+  {
+   "text": "First you pour a fixed round base, about forty four metres across.",
+   "visual": "a big round concrete drum rises out of the hill, 44 M dimension line"
+  },
+  {
+   "text": "Then you bend the house into an L, two storeys tall, and set it on top.",
+   "visual": "the long box folds into an L and drops onto the drum"
+  },
+  {
+   "text": "In the middle, a tower about forty two metres tall holds the stairs and the pivot.",
+   "visual": "slender tower grows from the corner of the L, spiral stair visible, 42 M label"
+  },
+  {
+   "text": "Trouble is, the whole upper house has to turn, and houses don't move.",
+   "visual": "the L tries to turn, grinds against the base, sparks and a red X"
+  },
+  {
+   "text": "Easy fix: you lay three circular rails, and park the house on fifteen wheeled trolleys.",
+   "visual": "x-ray of the base: three rings of rail draw in, fifteen trolleys pop onto them"
+  },
+  {
+   "text": "Two small diesel motors push it around at just four millimetres a second.",
+   "visual": "close on a motor trolley, wheels turning, exhaust puffs, 4 MM/S label"
+  },
+  {
+   "text": "A full circle takes nine hours and twenty minutes, so slow you'd never feel it.",
+   "visual": "clock face spins while the L sweeps around the tower, 9 H 20 MIN label"
+  },
+  {
+   "text": "But this house weighs about fifteen hundred tonnes, and that's a lot to push.",
+   "visual": "giant weight block slams onto the trolleys, 1,500 T label, trolleys squat"
+  },
+  {
+   "text": "So you build it light: a concrete frame, wrapped in thin metal sheets.",
+   "visual": "walls peel away to a concrete skeleton, then shiny metal panels clad it"
+  },
+  {
+   "text": "Now the fun part: you choose the weather. Want more sun? Just turn toward it.",
+   "visual": "sun on the left, the L swings its windows toward it, rooms light up"
+  },
+  {
+   "text": "Hot afternoon? Turn your back on the sun and sit in your own shade.",
+   "visual": "the L swings away, a cool shadow falls on the terrace where people sit"
+  },
+  {
+   "text": "And the view keeps changing: vineyards at breakfast, the valley by dinner.",
+   "visual": "window view slides from vine rows to the valley and village as the house turns"
+  },
+  {
+   "text": "Gus the pigeon lands on the roof for a thrill ride, and a beetle overtakes him.",
+   "visual": "Gus perches on the roof edge with a WHEEE? bubble, a big beetle strolls past him along the parapet"
+  },
+  {
+   "text": "For the grand finale, you name it after the sunflower: girasole.",
+   "say": "For the grand finale, you name it after the sunflower: jee-rah-SO-lay.",
+   "visual": "sunflower field sways below the house, all heads turning with the house, GIRASOLE = SUNFLOWER label"
+  },
+  {
+   "text": "And that, my friend, is how you design Villa Girasole in the hills of Verona.",
+   "say": "And that, my friend, is how you design Villa jee-rah-SO-lay in the hills of Verona.",
+   "visual": "golden hour hero shot of the L house on its drum with the tower, VILLA GIRASOLE title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "camera pushes toward Gus perched on the tower railing above the vineyards, Next? bubble"
+  }
+ ]
+}

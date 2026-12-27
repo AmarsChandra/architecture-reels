@@ -78,6 +78,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     else { const z = ((k.ph + k.v * t * 1.2) % 30 + 30) % 30 + 48; k.p.position.set(k.x, Math.abs(Math.sin(t * 7 + k.ph)) * 0.05, z); }
   }));
 
+  // strollers along the front facade
+  const strollers = [0, 1, 2, 3, 4, 5, 6].map(n => ({ p: kit.person(scene, [0, 0, 0]), z: 49.6 + (n % 3) * 0.9, v: (n % 2 ? 1 : -1) * (1.1 + n * 0.12), x0: n * 7.3 }));
+  on(t => strollers.forEach((k, n) => { const x = ((k.x0 + k.v * t) % 44 + 44) % 44 - 22; k.p.position.set(x, Math.abs(Math.sin(t * 7 + n)) * 0.05, k.z); }));
   // sun disc (hook + early beats)
   const sunDisc = L.sunSprite(70); scene.add(sunDisc);
   const SUN0 = new THREE.Vector3(-70, 170, -190).normalize();
@@ -90,7 +93,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const concrete = new THREE.MeshStandardMaterial({ map: L.gridTex('#cdc9c1', '#a9a49b', [0.8, 0.22], { lw: 7, speck: 1 }), roughness: 0.75, side: THREE.DoubleSide });
   const demoMat = concrete.clone(); demoMat.transparent = true;
   const skinMat = new THREE.MeshStandardMaterial({ map: L.gridTex('#d2d0cb', '#aeaaa3', [0.7, 0.35], { lw: 3, holes: true, speck: 0.6 }), roughness: 0.6, emissive: 0xe4ecf4, emissiveIntensity: 0, side: THREE.DoubleSide });
-  const travertine = new THREE.MeshStandardMaterial({ map: L.gridTex('#e6dcc6', '#cbbfa6', [0.5, 0.9], { lw: 4, speck: 1.5 }), roughness: 0.8 });
+  const travertine = new THREE.MeshStandardMaterial({ map: L.gridTex('#e6dcc6', '#b8ab90', [0.5, 0.9], { lw: 6, speck: 2.5 }), roughness: 0.8 });
   const glassStrip = new THREE.MeshStandardMaterial({ color: 0xdff2ff, emissive: 0xd8efff, emissiveIntensity: 0.35, roughness: 0.2, side: THREE.DoubleSide });
   const lunetteMat = glassStrip.clone(); lunetteMat.color.setHex(0xbfe6ff); lunetteMat.emissive.setHex(0x9fd8ff);
   const sideWallMat = new THREE.MeshStandardMaterial({ map: L.gridTex('#e6dcc6', '#cbbfa6', [15, 2], { lw: 4, speck: 1.5 }), roughness: 0.8 });
@@ -461,8 +464,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(4), orbit: { center: [-4, 2, 20], radius: 62, radius2: 44, height: 30, height2: 20, a0: -1.05, a1: -0.05, lookY: 0 }, push: 0, drift: 0 });
   // S5-S6: in front of the middle vault: ghost semicircle, then the rolling wheel
   dir.follow(T0(5), (t, u) => {
-    const k = ease.cruise(u), a = lerp(-1.0, 0.9, k), r = lerp(12.5, 9.0, k);
-    return { pos: [midV.x + Math.sin(a) * r, lerp(4.6, 5.6, k), FZ + 1.2 + Math.cos(a) * r], look: [midV.x, 5.0, FZ + 1.2] };
+    const k = u, a = -1.42 + 2.57 * (1 - Math.pow(1 - k, 1.5)), r = lerp(11, 8.5, k);
+    return { pos: [midV.x + Math.sin(a) * r, lerp(2.6, 5.6, Math.min(1, k * 1.4)), FZ + 1.2 + Math.cos(a) * r], look: [midV.x, 5.0, FZ + 1.2] };
   });
   // S7-S8: around the demo corner vault as its walls go and the loads run to the columns
   dir.follow(T0(7), (t, u) => {
@@ -479,7 +482,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [lerp(-19, -9, k), lerp(1.7, 2.6, k), lerp(32.5, 33.6, k)], look: [lerp(-4, -10.95, k), lerp(2.6, 4.5, k), lerp(29.5, 26.5, k)] };
   });
   // S13-S14: cross-section through the open end of the middle vault, then push inside
-  dir.add({ t0: T0(13), from: { pos: [xm + 10, 6.5, FZ + 10], look: [xm + 0.5, 4.8, RZ] }, to: { pos: [xm + 1.5, 4.6, FZ + 4.2], look: [xm, 4.9, RZ] }, push: 0.03, drift: 0.35 });
+  dir.follow(T0(13), (t, u) => { const a = lerp(1.35, 0.12, u), r = lerp(17, 6.5, u); return { pos: [xm + Math.sin(a) * r, lerp(2.8, 5.0, u), FZ + Math.cos(a) * r], look: [xm + 0.3 * (1 - u), 4.8, RZ] }; });
   dir.add({ t0: T0(14), from: { pos: [-19, 1.5, 34], look: [-8, 5.2, 26] }, to: { pos: [-6, 1.9, 33], look: [6, 5.4, 25] }, push: 0.02, drift: 0.3 });
   // S15: the glass lunette at the end wall (inside)
   dir.add({ t0: T0(15), from: { pos: [gagV.x - 10, 3.5, FZ - 7.5], look: [gagV.x - 5, 4.7, FZ] }, to: { pos: [gagV.x + 3.5, 3.5, FZ - 6.5], look: [gagV.x + 1.0, 4.9, FZ] }, push: 0.03, drift: 0.2 });

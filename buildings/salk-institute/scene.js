@@ -207,7 +207,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S8 dimension across a truss (pipe floor 2 of A, first truss)
   const dim65 = new THREE.Group(); A.pipes[2].body.add(dim65);
   kit.rod(dim65, [0, 0, -10], [0, 0, 10], 0.08, 0xffffff); kit.box(dim65, [0.1, 0.9, 0.1], 0xffffff, [0, 0, -9.95]); kit.box(dim65, [0.1, 0.9, 0.1], 0xffffff, [0, 0, 9.95]);
-  dim65.position.set(-36.6, 0.45, 0);
+  dim65.position.set(3.8, 0.45, 0);
   // S10 noise rings around the machines of lab floor 0
   const ringMat = kit.mat(0xffffff, { unique: true, transparent: true, emissive: 0xffffff, emissiveIntensity: 0.6 });
   const rings = []; for (let n = 0; n < 4; n++) { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 6, 32), ringMat); m.rotation.y = Math.PI / 2; A.labs[0].body.add(m); rings.push(m); }
@@ -298,7 +298,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- timeline ----------------
   const xrayAt = t => {
-    const wins = [[T0(2), T0(4)], [T0(5), T0(9)], [T0(10), T0(11)]];
+    const wins = [[T0(2), T0(9)], [T0(10), T0(11)]];
     return wins.some(([a, b]) => t >= a - 0.01 && t < b) ? 1 : 0;
   };
   on(t => {
@@ -433,8 +433,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const L0 = A.labs[0].scis[2];
     near(Bb.again, t, T0(3) + 1.2, T0(4), headOf(L0, 2.0), 0.075, 0.03, 0.04, cam);
     near(Bb.loud, t, T0(10) + 1.0, T0(11), headOf(sciMain, 2.0), 0.08, 0.03, 0.04, cam);
-    near(Bb.foot, t, T0(16) + 1.6, T0(17), gusHead(), 0.075, 0.06, 0.05, cam);
-    near(Bb.next, t, T0(19) + 0.8, 1e9, gusHead(), 0.07, 0.07, 0.03, cam);
+    near(Bb.foot, t, T0(16) + 1.6, T0(17), gusHead(), 0.075, 0.14, 0.05, cam);
+    near(Bb.next, t, T0(19) + 0.8, 1e9, gusHead(), 0.07, 0.2, 0.03, cam);
   };
 
   // ---------------- camera ----------------
@@ -454,13 +454,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S3 inside lab floor 0: ceiling swings open
   dir.follow(T0(3), (t, u) => { const k = ease.cruise(u), x = lerp(-36, -6, k); return { pos: [ax + x, 3.0, az + 10 + lerp(7, 5.5, k)], look: [ax + x + 5, 2.2, az + 1] }; });
   // S4 exterior: block splits, pipe floors slide in
-  dir.add({ t0: T0(4), orbit: { center: [ax + 37, 6, az], radius: 44, radius2: 32, height: 0, height2: 10, a0: 2.2, a1: 0.6, lookY: 4 }, push: 0, drift: 0 });
+  dir.follow(T0(4), (t, u) => { const k = ease.cruise(u); return { pos: [ax + lerp(-46, 22, k), lerp(6, 12, k), az + 10 + lerp(15, 18, k)], look: [ax + lerp(-30, 34, k), 9, az] }; });
   // S5 x-ray: walk-in pipe floor 0 with workers, lab floor 0 below
   dir.follow(T0(5), (t, u) => { const k = ease.cruise(u), x = lerp(-38, 6, k); return { pos: [ax + x, HL + 0.9, az + 10 + 4.8], look: [ax + x + 4, HL + 0.5, az] }; });
   // S6-S7 x-ray of lab floor 1: columns, then trusses rise in the pipe floor above
   dir.follow(T0(6), (t, u) => { const k = ease.cruise(u), x = lerp(-34, 16, k); return { pos: [ax + x, PER + lerp(2.6, 5.4, k), az + 10 + lerp(8, 11, k)], look: [ax + x + 6, PER + lerp(2.0, 3.6, k), az] }; });
   // S8 down the length of pipe floor 2, through the truss openings
-  dir.follow(T0(8), (t, u) => { const k = ease.cruise(u), a = lerp(0.15, 0.95, k), r = lerp(17, 15.5, k), c = V3(ax - 29, 2 * PER + HL + 1.1, az); return { pos: [c.x - Math.cos(a) * r, c.y + 0.4, c.z + Math.sin(a) * r], look: [c.x, c.y - 0.2, c.z] }; });
+  dir.follow(T0(8), (t, u) => { const k = ease.cruise(u), x = lerp(-40, 14, k); return { pos: [ax + x, 2 * PER + lerp(3.6, 2.4, k), az + 10 + lerp(7, 6, k)], look: [ax + x + 5, 2 * PER + 2.4, az] }; });
   // S9 wide: layers flash, mirror twin slides out
   dir.add({ t0: T0(9), orbit: { center: [ax, 0, 0], radius: 85, radius2: 66, height: 40, height2: 30, a0: 1.45, a1: -0.25, lookY: 4 }, push: 0, drift: 0 });
   // S10 close on a scientist among buzzing machines (lab floor 0 of A)
@@ -480,7 +480,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19 push in toward Gus (side view), Gus held low in the frame
   const endCam = (t, u) => {
     const g = GE.clone().add(V3(0, 0.6 * GS, 0));
-    const k = ease.cruise(u), d = lerp(9.0, 5.6, k), a = lerp(-0.75, 0.7, k);
+    const uu = clamp((t - T0(19)) / (timing.duration - T0(19))), k = ease.cruise(uu), d = lerp(9.0, 5.6, k), a = lerp(-0.6, 0.55, k);
     const pos = g.clone().add(V3(-Math.sin(a) * d, 0.5 * d, -Math.cos(a) * d));
     const f = g.clone().sub(pos).normalize();
     const right = f.clone().cross(V3(0, 1, 0)).normalize(), up = right.clone().cross(f).normalize();
@@ -501,12 +501,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // framing checks: close shots must see their subject (kit.isClear), Gus size/placement in the final shot
   {
-    const occ = []; [A.g, B.g, ...towers.map(T => T.g)].forEach(o => o.traverse(x => x.isMesh && occ.push(x)));
+    const occ = []; [A.g, B.g, ...towers.map(T => T.g)].forEach(o => o.traverse(x => x.isMesh && !rings.includes(x) && occ.push(x)));
     const chk = (name, i, target) => {
       for (const u of [0.1, 0.5, 0.9]) {
         const t = lerp(T0(i), i < S.length - 1 ? T0(i + 1) : timing.duration, u);
         updaters.forEach(f => f(t)); dir.apply(t); scene.updateMatrixWorld(true);
-        if (!kit.isClear(occ, camera.position.toArray(), target(t), 0.3)) console.error(`salk: ${name} view blocked at ${t.toFixed(1)}s`);
+        const shownOcc = occ.filter(m => { for (let o = m; o; o = o.parent) if (!o.visible) return false; return true; });
+        if (!kit.isClear(shownOcc, camera.position.toArray(), target(t), 0.3)) console.error(`salk: ${name} view blocked at ${t.toFixed(1)}s`);
       }
     };
     chk('gus gag', 16, () => gus.position.clone().add(V3(0, 1, 0)).toArray());
