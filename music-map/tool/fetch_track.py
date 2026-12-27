@@ -21,6 +21,18 @@ def get(url, binary=False):
     return data if binary else json.loads(data.decode("utf-8"))
 
 
+def norm(s):
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode() or s
+    return re.sub(r"[^0-9a-z]+", "", s.lower()) or s
+
+
+def clean_title(t):
+    t = re.sub(r"\s*[\(\[][^\)\]]*(remaster|version|mono|stereo|edit|mix|bonus|deluxe|single|電影|歌曲)[^\)\]]*[\)\]]", "", t, flags=re.I)
+    t = re.sub(r"\s+-\s+.*(remaster|version|mono|stereo|edit|mix).*$", "", t, flags=re.I)
+    return t.strip() or t
+
+
 def slugify(s):
     import hashlib, unicodedata
     a = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
@@ -36,27 +48,53 @@ def main():
     ap.add_argument("--pick", type=int, default=None, help="index of result to use (default: ask / 0)")
     ap.add_argument("--genre"); ap.add_argument("--country"); ap.add_argument("--year")
     ap.add_argument("--label")
+    ap.add_argument("--artist", help="expected artist: picks the first result by this artist, skipping live/karaoke/cover versions")
+    ap.add_argument("--album", help="preferred album title (substring)")
+    ap.add_argument("--title", help="expected song title: the result's title must contain it")
+    ap.add_argument("--blurb", help="optional one-line poetic caption")
     a = ap.parse_args()
 
-    res = get("https://api.deezer.com/search?" + urllib.parse.urlencode({"q": a.query, "limit": 10}))
-    hits = res.get("data", [])
+    res = get("https://api.deezer.com/search?" + urllib.parse.urlencode({"q": a.query, "limit": 25}))
+    hits = [h for h in res.get("data", []) if h.get("preview")]
     if not hits:
-        sys.exit("No results on Deezer for that query.")
-    for i, h in enumerate(hits):
+        print("NO_MATCH no results with a preview"); sys.exit(2)
+    for i, h in enumerate(hits[:10]):
         print(f"[{i}] {h['title']} — {h['artist']['name']}  ({h['album']['title']})")
     pick = a.pick
+    if pick is None and a.artist:
+        want = norm(a.artist)
+        bad = re.compile(r"\b(live|karaoke|instrumental|cover|tribute|remix|re-?recorded|orgel|8-bit|lullaby|demo)\b", re.I)
+        cands = [i for i, h in enumerate(hits)
+                 if (want in norm(h["artist"]["name"]) or norm(h["artist"]["name"]) in want)
+                 and not bad.search(h["title"] + " " + h["album"]["title"])
+                 and (not a.title or norm(a.title) in norm(h["title"]) or norm(h["title"]) in norm(a.title))]
+        if a.album:
+            pref = [i for i in cands if norm(a.album) in norm(hits[i]["album"]["title"])]
+            cands = pref or cands
+        if not cands:
+            print("NO_MATCH no result by", a.artist); sys.exit(2)
+        pick = cands[0]
     if pick is None:
         pick = 0
         if sys.stdin.isatty():
             s = input("Pick result [0]: ").strip()
             pick = int(s) if s else 0
     h = hits[pick]
+    # refuse duplicates of songs already on the map
+    key = norm(h["artist"]["name"]) + "|" + norm(clean_title(h["title"]))
+    tdir = os.path.join(ROOT, "tracks")
+    for d in (os.listdir(tdir) if os.path.isdir(tdir) else []):
+        p = os.path.join(tdir, d, "track.json")
+        if os.path.exists(p):
+            t = json.load(open(p, encoding="utf-8"))
+            if norm(t.get("artist", "")) + "|" + norm(clean_title(t.get("title", ""))) == key and d != slugify(f"{h['artist']['name']}-{h['title']}"):
+                print("DUPLICATE already on the map as", d); sys.exit(3)
 
     album = get(f"https://api.deezer.com/album/{h['album']['id']}")
     year = a.year or (album.get("release_date") or "")[:4]
     genres = [g["name"] for g in album.get("genres", {}).get("data", [])]
 
-    slug = slugify(f"{h['artist']['name']}-{h['title']}")
+    slug = slugify(f"{h['artist']['name']}-{clean_title(h['title'])}")
     out = os.path.join(ROOT, "tracks", slug)
     os.makedirs(out, exist_ok=True)
 
@@ -114,7 +152,7 @@ def main():
     if os.path.exists(meta_path):
         meta = json.load(open(meta_path, encoding="utf-8"))
     meta.update({
-        "title": meta.get("title") or h["title"],
+        "title": meta.get("title") or clean_title(h["title"]),
         "artist": meta.get("artist") or h["artist"]["name"],
         "label": a.label or meta.get("label") or album.get("label") or "",
         "year": a.year or meta.get("year") or year,
@@ -124,7 +162,7 @@ def main():
         "audio_start": meta.get("audio_start", 0.0),
         "cover": "cover.jpg",
         "gems": meta.get("gems"),
-        "blurb": meta.get("blurb", ""),
+        "blurb": a.blurb or meta.get("blurb", ""),
         "deezer_url": h.get("link", ""),
         "video_url": meta.get("video_url", ""),
         "_deezer_genres": genres,
@@ -132,6 +170,9 @@ def main():
     })
     json.dump(meta, open(meta_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print("✓ track.json →", meta_path)
+    print("SLUG=" + slug)
+    if not cover_ok or not os.path.exists(os.path.join(out, "audio.mp3")):
+        sys.exit(4)
     if meta["country"] == "FILL ME IN":
         print("! set \"country\" in track.json (and double-check year/genre) before rendering")
 
