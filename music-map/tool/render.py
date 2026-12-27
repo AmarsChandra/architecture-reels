@@ -262,6 +262,38 @@ class Scene:
             self.cover_cache[size] = np.asarray(self.cover_src.resize((size, size), Image.LANCZOS), np.float32)
         return self.cover_cache[size]
 
+
+    # ---- texture sampling ---------------------------------------------------
+    def _bilinear(self, lvl, u, v, sharp=None):
+        """Bilinear lookup in mip level `lvl` at tile coords (u, v) (level-0 units).
+        sharp=p (px per texel) gives 'sharp bilinear': crisp pixel-art tiles with 1-px anti-aliased edges."""
+        tex = self.pyr[lvl]; th, tw = tex.shape[:2]; f = float(2 ** lvl)
+        uu = u / f - 0.5; vv = v / f - 0.5
+        iu = np.floor(uu); iv = np.floor(vv)
+        fu = (uu - iu).astype(np.float32); fv = (vv - iv).astype(np.float32)
+        if sharp is not None and sharp > 1:
+            fu = np.clip((fu - 0.5) * sharp + 0.5, 0, 1); fv = np.clip((fv - 0.5) * sharp + 0.5, 0, 1)
+        iu = iu.astype(np.int64) % tw; iu1 = (iu + 1) % tw
+        iv = iv.astype(np.int64); iv0 = np.clip(iv, 0, th - 1); iv1 = np.clip(iv + 1, 0, th - 1)
+        fu = fu[..., None]; fv = fv[..., None]
+        a = tex[iv0, iu].astype(np.float32); b = tex[iv0, iu1]
+        top = a + (b - a) * fu
+        c = tex[iv1, iu].astype(np.float32); d = tex[iv1, iu1]
+        bot = c + (d - c) * fu
+        return top + (bot - top) * fv
+
+    def sample(self, u, v, p, trilinear=True):
+        """Colour of the world at tile coords (u, v) seen at p screen px per tile."""
+        if p >= 1:
+            return self._bilinear(0, u, v, sharp=p)
+        L = min(len(self.pyr) - 1.001, math.log2(1 / p))
+        l0 = int(L); fl = L - l0
+        if not trilinear:
+            return self._bilinear(int(round(L)), u, v)
+        a = self._bilinear(l0, u, v)
+        if fl < 0.02: return a
+        return a + (self._bilinear(l0 + 1, u, v) - a) * fl
+
     # ---- globe ------------------------------------------------------------
     def draw_globe(self, frame, cx, cy, R, lon0, lat0, blur=0.0):
         H, W = frame.shape[:2]
@@ -280,17 +312,20 @@ class Scene:
         zw = -vy * sl + z * cl
         lat = np.arcsin(np.clip(yw, -1, 1))
         lon = np.arctan2(dx, zw)
-        # texture level so one texel ~ one pixel
-        lvl = int(np.clip(math.floor(math.log2(max(1.0, WW / (TAU * R)))), 0, len(self.pyr) - 1))
-        tex = self.pyr[lvl]; th, tw = tex.shape[:2]
-        v = np.clip(((0.5 - lat / math.pi) * th).astype(np.int32), 0, th - 1)
-        n = 1 if blur < 0.01 else int(min(10, 2 + blur * 40))
-        acc = np.zeros(dx.shape + (3,), np.float32)
-        for k in range(n):
-            off = lon0 - blur * (k / max(1, n - 1))
-            u = (((lon + off) / TAU) % 1.0 * tw).astype(np.int32) % tw
-            acc += tex[v, u]
-        col = acc / n
+        if blur < 0.01: lon = lon + lon0
+        # texture coords in tile units; footprint p = screen px per tile at the disc centre
+        u = (lon / TAU) % 1.0 * WW
+        v = (0.5 - lat / math.pi) * WH
+        p = R * TAU / WW
+        if blur < 0.01:
+            col = self.sample(u, v, p)
+        else:   # fast spin: average several bilinear samples along the motion
+            n = int(min(8, 2 + blur * 30))
+            col = np.zeros(dx.shape + (3,), np.float32)
+            for k in range(n):
+                off = (lon0 - blur * (k / max(1, n - 1))) / TAU * WW
+                col += self.sample(u + off, v, p, trilinear=False)
+            col /= n
         # lighting: soft key light from the upper left + subtle rim darkening
         L = np.array([-0.35, 0.45, 0.82], np.float32); L /= np.linalg.norm(L)
         nd = dx * L[0] + vy * L[1] + z * L[2]
@@ -321,48 +356,42 @@ class Scene:
     # ---- flat tile map -----------------------------------------------------
     def draw_map(self, frame, s, ax, ay):
         """s = pixels per tile; target tile centre sits at screen (ax, ay)."""
+        key = (round(s, 6), ax, ay)
+        if getattr(self, "_map_key", None) == key:
+            frame[:] = self._map_img; return
         H, W = frame.shape[:2]
-        wx = self.tx + 0.5 + (np.arange(W, dtype=np.float64) + 0.5 - ax) / s
-        wy = self.ty + 0.5 + (np.arange(H, dtype=np.float64) + 0.5 - ay) / s
-        if s >= 1:
-            tex = self.pyr[0]
-            ix = np.floor(wx).astype(np.int64) % WW
-            iy = np.floor(wy).astype(np.int64)
-            valid = (iy >= 0) & (iy < WH)
-            img = tex[np.clip(iy, 0, WH - 1)[:, None], ix[None, :]].astype(np.float32)
-            img[~valid] = hex2rgb(self.cfg["colors"]["ocean"])
-            if s > 5:   # thin dark grid lines between tiles
-                g = clamp01((s - 5) / 25)
-                lw = max(1.0, s / 300)
-                fx = (wx - np.floor(wx)) * s; fy = (wy - np.floor(wy)) * s
-                lx = (fx < lw).astype(np.float32); ly = (fy < lw).astype(np.float32)
-                line = np.maximum(lx[None, :], ly[:, None]) * (0.32 * g)
-                img *= (1 - line[..., None])
-        else:
-            lvl = min(len(self.pyr) - 1, int(math.ceil(math.log2(1 / s))))
-            tex = self.pyr[lvl]; f = 2 ** lvl
-            th, tw = tex.shape[:2]
-            ix = np.floor(wx / f).astype(np.int64) % tw
-            iy = np.clip(np.floor(wy / f).astype(np.int64), 0, th - 1)
-            img = tex[iy[:, None], ix[None, :]].astype(np.float32)
+        wx = (self.tx + 0.5 + (np.arange(W, dtype=np.float64) + 0.5 - ax) / s)[None, :]
+        wy = (self.ty + 0.5 + (np.arange(H, dtype=np.float64) + 0.5 - ay) / s)[:, None]
+        img = self.sample(wx, wy, s)
+        if s > 8:   # thin dark grid lines between tiles, faded in as tiles grow
+            g = clamp01((s - 8) / 25)
+            lw = max(1.0, s / 300)
+            fx = (wx - np.floor(wx)) * s; fy = (wy - np.floor(wy)) * s
+            lx = np.clip(lw - fx + 0.5, 0, 1); ly = np.clip(lw - fy + 0.5, 0, 1)   # anti-aliased
+            line = np.maximum(lx, ly) * (0.32 * g)
+            img *= (1 - line[..., None])
         frame[:] = img
+        self._map_key, self._map_img = key, img
 
     def draw_cover(self, frame, s, ax, ay, k, gems_alpha):
         size = s * k
-        if size < 3: return
-        im = self.cover_img(size)
-        bw = max(1, int(round(3 * min(1.0, s / 600))))
-        x, y = ax - size / 2, ay - size / 2
+        if size < 2: return
         H, W = frame.shape[:2]
-        # gold border
+        xa_f, ya_f = ax - size / 2, ay - size / 2
+        X0, Y0 = int(round(xa_f)), int(round(ya_f))
+        X1, Y1 = int(round(xa_f + size)), int(round(ya_f + size))
+        n = max(2, X1 - X0)
+        im = self.cover_img(n)
+        bw = max(1, int(round(3 * min(1.0, s / 600))))
         gold = hex2rgb(self.cfg["colors"]["gold"])
-        X0, Y0 = int(round(x)) - bw, int(round(y)) - bw
-        X1, Y1 = X0 + im.shape[1] + 2 * bw, Y0 + im.shape[0] + 2 * bw
-        frame[max(0, Y0):max(0, min(H, Y1)), max(0, X0):max(0, min(W, X1))] = gold
-        xi, yi = int(round(x)), int(round(y))
-        xa, ya, xb, yb = max(0, xi), max(0, yi), min(W, xi + im.shape[1]), min(H, yi + im.shape[0])
-        if xa < xb and ya < yb:
-            frame[ya:yb, xa:xb] = im[ya - yi:yb - yi, xa - xi:xb - xi]
+        a = clamp01((size - 2) / 4)          # fade in tiny covers instead of popping
+        def put(x0, y0, x1, y1, src):
+            xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+            if xa >= xb or ya >= yb: return
+            blk = src if np.ndim(src) == 1 else src[ya - y0:yb - y0, xa - x0:xb - x0]
+            frame[ya:yb, xa:xb] = frame[ya:yb, xa:xb] * (1 - a) + blk * a
+        put(X0 - bw, Y0 - bw, X0 + n + bw, Y0 + n + bw, gold)
+        put(X0, Y0, X0 + n, Y0 + n, im)
         if gems_alpha > 0:
             sp = self.gems_sprite
             self.paste(frame, sp, ax - sp.size[0] / 2, ay + size / 2 + 14, gems_alpha)
@@ -374,9 +403,10 @@ class Scene:
         T = lambda x: x * sc
         fr = np.empty((H, W, 3), np.float32); fr[:] = self.bg
         AX, AY = W / 2, 940.0              # where the target tile sits on screen
-        R_END = 3000.0
-        s0 = R_END * TAU / WW              # map scale matching the globe at hand-off
-        S_TILE = 608.0
+        S_TILE = 608.0                     # px per tile when the cover fills its tile
+        P_HAND = 6.0                       # px per tile where globe and flat map swap (cross-faded)
+        R_IN, R_OUT = 470.0, 320.0
+        p_of = lambda R: R * TAU / WW      # globe radius -> px per tile at the disc centre
         # spin: fast -> settles on target at t_settle
         t_settle = T(2.6)
         A = 5 * TAU
@@ -393,39 +423,53 @@ class Scene:
         label_y = 270
         cover_k = 0.0; gems_a = 0.0
 
-        if t < T(4.6):                                         # ---- globe in
-            R = lerp(335, 470, ease_out(seg(t, 0, T(2.0))))
+        # ---- one continuous camera: p = screen px per tile at the target ---------
+        smooth = lambda x: (lambda y: y * y * y * (y * (6 * y - 15) + 10))(clamp01(x))   # smootherstep
+        if t < T(3.7):                                         # intro: globe pops in and grows
+            R = lerp(335, R_IN, ease_out(seg(t, 0, T(2.0))))
             R *= 0.85 + 0.15 * ease_out_back(seg(t, 0, T(0.35)))
-            top = 605.0
-            cy = top + R
-            z = ease_in(seg(t, T(3.7), T(4.6)))
-            if z > 0:
-                R = R * (R_END / R) ** z
-                cy = lerp(605.0 + 470, AY, ease_io(seg(t, T(3.7), T(4.5))))
-            self.draw_globe(fr, W / 2, cy, R, lon0, lat0, blur)
-            if t > T(1.6):
-                self.globe_labels(fr, W / 2, cy, R, lon0, lat0, 3, clamp01((t - T(1.6)) * 2) * (1 - z))
-        elif t < T(16.0):                                      # ---- map zoom in + hold
-            u = ease_io(seg(t, T(4.6), T(8.0)))
-            s = s0 * (S_TILE / s0) ** u
-            self.draw_map(fr, s, AX, AY)
+            p = p_of(R); cy = 605.0 + R; lon, lat = lon0, lat0; phase = "in"
+        elif t < T(16.0):                                      # dive in, then hold on the cover
+            u = smooth(seg(t, T(3.7), T(8.0)))
+            p = math.exp(lerp(math.log(p_of(R_IN)), math.log(S_TILE), u))
+            cy = lerp(605.0 + R_IN, AY, smooth(seg(t, T(3.7), T(4.7))))
+            drift = 0.02 * (T(3.7) - t_settle)          # settle the idle drift so the target is dead centre
+            lon = self.tlon + drift * (1 - smooth(seg(t, T(3.7), T(4.4)))); lat = self.tlat; phase = "in"
+        else:                                                  # pull back out to a small globe
+            u = ease_io(seg(t, T(16.0), T(19.5)))      # gentler peak speed than smootherstep
+            p = math.exp(lerp(math.log(S_TILE), math.log(p_of(R_OUT)), u))
+            cy = lerp(AY, 930.0, smooth(seg(t, T(17.8), T(19.4))))
+            # globe starts turning gently once it is small: angular speed ramps up, never jumps
+            t0, t1, vmax = T(18.5), T(19.6), 0.45
+            if t <= t0: dl = 0.0
+            elif t <= t1: x = (t - t0) / (t1 - t0); dl = vmax * (t1 - t0) * (x ** 3 - x ** 4 / 2)
+            else: dl = vmax * (t1 - t0) * 0.5 + vmax * (t - t1)
+            lon = self.tlon + dl
+            lat = self.tlat * (1 - smooth(seg(t, T(18.6), D)))
+            phase = "out"
+        R = p * WW / TAU
+        # globe <-> map cross-fade, in log-zoom so it is symmetric and brief
+        w_map = smooth((math.log(p) - math.log(P_HAND / 1.5)) / (math.log(P_HAND * 1.5) - math.log(P_HAND / 1.5)))
+        if w_map < 1:
+            self.draw_globe(fr, W / 2, cy, R, lon, lat, blur if phase == "in" and t < T(3.7) else 0.0)
+        if w_map > 0:
+            mp = np.empty_like(fr)
+            self.draw_map(mp, p, AX, cy)
+            fr[:] = mp if w_map >= 1 else fr * (1 - w_map) + mp * w_map
+        # genre names on the globe while it's small enough to read
+        la = clamp01((900 - R) / 300)
+        if phase == "in": la *= clamp01((t - T(1.6)) * 2)
+        else: la *= clamp01((t - T(18.6)) * 3)
+        if la > 0:
+            self.globe_labels(fr, W / 2, cy, R, lon, lat, 3, la)
+        # album cover sits on the target tile the whole time
+        if phase == "in":
             cover_k = lerp(0.34, 1.0, ease_out_back(seg(t, T(6.5), T(7.2)), 1.2))
-            if s * 0.34 < 3: cover_k = 3 / s
             gems_a = clamp01((t - T(7.4)) / 0.3) * (1 - clamp01((t - T(15.5)) / 0.3))
-            self.draw_cover(fr, s, AX, AY, cover_k, gems_a)
-        elif t < T(18.4):                                      # ---- map zoom out
-            u = ease_io(seg(t, T(16.0), T(18.4)))
-            s = S_TILE * (s0 / S_TILE) ** u
-            self.draw_map(fr, s, AX, AY)
-            self.draw_cover(fr, s, AX, AY, 1.0, 0)
-        else:                                                  # ---- globe out
-            u = ease_out(seg(t, T(18.4), T(19.3)))
-            R = R_END * (320 / R_END) ** u
-            cy = lerp(AY, 930, u)
-            lon = self.tlon + 0.5 * ease_in(seg(t, T(18.4), D)) * (t - T(18.4))
-            lat = self.tlat * (1 - ease_io(seg(t, T(18.6), D)))
-            self.draw_globe(fr, W / 2, cy, R, lon, lat, 0)
-            self.globe_labels(fr, W / 2, cy, R, lon, lat, 3, clamp01((t - T(18.9)) * 3))
+        else:
+            cover_k, gems_a = 1.0, 0.0
+        if t > T(4.0):
+            self.draw_cover(fr, p, AX, cy, max(cover_k, 3 / p), gems_a)
 
         # ---- overlay text
         if t < t_settle:                                       # slot-machine shuffle
@@ -444,9 +488,10 @@ class Scene:
             y = 372
             for im in self.outro:
                 self.paste(fr, im, 75, y, a); y += im.size[1] + 22
-        if t >= T(18.9):                                       # brand wordmark under the final globe
+        if t >= T(18.6):                                       # brand wordmark under the final globe
             sp = self.brand_sprite
-            self.paste(fr, sp, W / 2 - sp.size[0] / 2, 1320, clamp01((t - T(18.9)) / 0.3))
+            ba = clamp01((t - T(19.1)) / 0.4)
+            self.paste(fr, sp, W / 2 - sp.size[0] / 2, 1320 + 12 * (1 - smooth(ba)), ba)
         return fr
 
 
