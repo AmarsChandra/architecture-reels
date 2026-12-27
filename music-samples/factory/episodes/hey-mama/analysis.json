@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Today Won't Come Again",
+  "artist": "Donal Leace",
+  "year": 1972,
+  "bpm": 87.65,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Hey Mama",
+  "artist": "Kanye West",
+  "year": 2005,
+  "bpm": 95.95,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.7298,
+ "pitch_st": -1.0,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 87.65 -> 95.95 BPM",
+  "search": "best    speed 0.7298 (73%)  pitch -1.00 st  linked -5.45  -> stretch+pitch   [mix vs song music]  score 0.492",
+  "controls": "control pitch 0: 0.368, speed 1.0, pitch 0: 0.336, pitch +1.0: 0.355, pitch -3.0: 0.417   margin +0.075"
+ },
+ "map": {
+  "sample_t0": 14.596,
+  "song_t0": 7.001
+ }
+}
