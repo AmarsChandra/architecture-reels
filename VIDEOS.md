@@ -1,6 +1,6 @@
 # All videos
 
-384 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+385 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -248,6 +248,7 @@
 | [Ningbo History Museum](videos/ningbo-history-museum.mp4) | Ningbo | 2008 | 77 s | [source](buildings/ningbo-history-museum/) |
 | [Notre-Dame de Paris](videos/notre-dame.mp4) | Paris | 1163 | 80 s | [source](buildings/notre-dame/) |
 | [Notre-Dame du Haut (Ronchamp Chapel)](videos/ronchamp-chapel.mp4) | Ronchamp, France | 1955 | 70 s | [source](buildings/ronchamp-chapel/) |
+| [Off-grid tyre houses](videos/tyre-houses-taos.mp4) | Taos, New Mexico |  | 80 s | [source](buildings/tyre-houses-taos/) |
 | [Old Walled City of Shibam](videos/shibam.mp4) | Shibam, Wadi Hadhramaut, Yemen | 1532 | 81 s | [source](buildings/shibam/) |
 | [Olympic Stadium Montreal (Montreal Tower)](videos/montreal-olympic-tower.mp4) | Montreal | 1976 | 80 s | [source](buildings/montreal-olympic-tower/) |
 | [One Vanderbilt](videos/one-vanderbilt.mp4) | New York | 2020 | 76 s | [source](buildings/one-vanderbilt/) |

@@ -240,6 +240,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const t0 = s.grp ? tB + s.rank * dB : tA + s.rank * 1.6;
         let k = t < t0 ? 0 : prog(t, t0, 0.45, ease.back);
         if (cutting && s.z > -2) k = 0;
+        if (t >= T0(19) && Math.hypot(s.x - 11, s.z + 3) < 4.5) k = 0;   // keep the final frame's right edge clean
         const sc = Math.max(0.001, k);
         _p.set(s.x, (1 - Math.min(1, k)) * 3, s.z); _hq.setFromAxisAngle(_hy, s.ry); _s.set(sc, sc, sc);
         _m4.compose(_p, _hq, _s); im.setMatrixAt(n, _m4);
@@ -379,7 +380,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const w3000 = at(/^(3|three|thousand)/i, T0(16) + 2, T0(16) + 4.5);
   const cnt = H(liveLabel(scene, [0, 0, 0], 1, { maxChars: 16 }), T0(16) + 2.0, T1(16) + 0.1, 0, 0.76, 0.07);
   H(lbl('GANVIÉ'), T0(18) + 0.5, timing.duration + 1, 0, 0.78, 0.1);
-  H(lbl('Lake Nokoué · Benin', { color: '#ffe9c2' }), T0(18) + 1.0, T0(19) + 0.1, 0, -0.74, 0.065);
+  H(lbl('Lake Nokoué · Benin', { color: '#ffe9c2' }), T0(18) + 1.0, T0(19) - 0.05, 0, -0.74, 0.065);
   H(bub('Next?'), T0(19) + 0.35, timing.duration + 1, 0.26, -0.36, 0.075);
 
   const pop = (o, t, t0, dur = 0.45) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));

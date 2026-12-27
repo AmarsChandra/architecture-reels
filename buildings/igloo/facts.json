@@ -1,0 +1,22 @@
+{
+ "building": "Inuit igloo (snow house)",
+ "city": "the Arctic",
+ "architect": "traditional, anonymous Inuit builders",
+ "year": null,
+ "facts": [
+  {"claim": "The Arctic lies above the tree line, so there are no trees; on sea ice there is no stone either, only snow and ice", "source": "https://www.sfu.ca/archaeology-old/museum/danielle_longhouse/keepers/inuit.html ; https://www.newworldencyclopedia.org/entry/Igloo"},
+  {"claim": "Small temporary igloos are used for one or two nights, including on hunting trips on open sea ice", "source": "https://www.wikipedia.org/wiki/Iglu ; https://www.rcinet.ca/eye-on-the-arctic/2018/05/10/igloo-canada-nunavut-arctic-sirmilik/"},
+  {"claim": "Outside temperatures may be as low as -45 C (-49 F), while inside an igloo warmed by body heat alone may range from -7 C to 16 C (19 F to 61 F)", "source": "https://www.wikipedia.org/wiki/Iglu ; https://en.wikipedia.org/wiki/Igloo_effect", "value": [-45, -7, 16]},
+  {"claim": "Summer dwelling was a portable skin tent (tupiq) sewn from seal or caribou hides; winter needed the snow house", "source": "https://thecanadianencyclopedia.ca/en/article/igloo ; https://www.sfu.ca/archaeology-old/museum/danielle_longhouse/keepers/housing.html"},
+  {"claim": "Only wind-packed snow works: snow that settled in still weather is too loose to cut into blocks; blocks are cut with a snow knife of bone, ivory or metal", "source": "https://www.wikipedia.org/wiki/Iglu ; https://thecanadianencyclopedia.ca/en/article/igloo ; https://www.newworldencyclopedia.org/entry/Igloo"},
+  {"claim": "Blocks are laid in a rising spiral from inside the forming dome, each course leaning further inward; the dome is raised from independent blocks leaning on each other, without an additional supporting structure during construction", "source": "https://thecanadianencyclopedia.ca/en/article/igloo ; https://linguistics.byu.edu/classes/Ling480dl/igloo.htm ; https://www.wikipedia.org/wiki/Iglu"},
+  {"claim": "The igloo follows a catenary curve (an inverted hanging chain) rather than a hemisphere: a hemisphere would bulge and collapse as the snow compresses, while the catenary keeps the blocks in compression", "source": "https://www.americanscientist.org/article/the-perfect-dome ; https://www.wikipedia.org/wiki/Iglu"},
+  {"claim": "Snow is full of trapped air pockets, which makes it an excellent insulator (better than solid ice)", "source": "https://www.newworldencyclopedia.org/entry/Igloo ; https://thecanadianencyclopedia.ca/en/article/igloo"},
+  {"claim": "The entrance tunnel is dug lower than the floor; because warm air rises and cold air sinks, it acts as a cold trap while the raised sleeping platform holds the warm air", "source": "https://www.popsci.com/how-to-build-an-igloo/ ; https://webarchive.library.unt.edu/eot2008/20080916015609/http:/usap.gov/travelAndDeployment/documents/FieldManual-Chapt11SnowShelters.pdf"},
+  {"claim": "A seal-oil lamp (qulliq) warms the inside so the inner surface melts slightly and refreezes into an ice layer that adds strength and seals the walls", "source": "https://www.newworldencyclopedia.org/entry/Igloo ; https://www.wikipedia.org/wiki/Iglu"},
+  {"claim": "A small vent hole at the top lets out stale air and lamp smoke and brings in fresh air", "source": "https://www.irbnet.de/daten/iconda/CIB3909.pdf ; https://architecturelab.net/building/igloo"},
+  {"claim": "A block of clear freshwater/lake ice can be set in the wall as a window", "source": "https://thecanadianencyclopedia.ca/en/article/igloo ; https://www.wikipedia.org/wiki/Iglu"},
+  {"claim": "An experienced builder can put up a temporary igloo in about 45 minutes to an hour", "source": "https://www.nationalgeographic.com/history/article/igloo-inuit-arctic-nunavut ; https://www.wikipedia.org/wiki/Iglu", "value": 1, "derived": true},
+  {"claim": "Spoken values: minus 45 outside; minus 7 to 16 degrees inside; about an hour to build", "source": "derived from the facts above", "value": [45, 7, 16, 1], "derived": true}
+ ]
+}

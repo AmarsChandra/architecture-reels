@@ -521,7 +521,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     cook.userData.arms.forEach((a, i) => (a.rotation.z = cw7 ? -1.8 + Math.sin(t * 14 + i * 2) * 0.6 : si === 3 ? -0.6 : 0));
     cook.position.set(si === 7 ? -6.9 - (cw7 ? prog(t, T0(7) + 0.3, 2.5) * 1.2 : 0) : -6.9, 0.04, si === 7 ? -1.5 : 0.7);
     cook.rotation.y = si === 7 ? (cw7 ? 2.6 : 0.6) : 0.4;
-    yardFolk.forEach((v, k) => { v.visible = si === 12 || si === 19; v.rotation.y = -Math.PI / 2 + 0.4 * (k - 1); const fan = si === 12 && t > wSummer + 0.4; v.userData.arms[0].rotation.x = 0; v.userData.arms[0].rotation.z = fan ? -2.0 + Math.sin(t * 16 + k) * 0.5 : 0; fans[k].visible = si === 12; if (si === 19) { v.position.x = -9 + k * 4 + (t - T0(19)) * 0.8; v.position.z = 4.6 + k * 0.4; v.userData.walk(t); } else { v.position.x = -8 + k * 4.5; v.position.z = 7.5 - k * 0.6; v.userData.walk(t, false); } });
+    yardFolk.forEach((v, k) => { v.visible = si === 12 || si === 19; v.rotation.y = -Math.PI / 2 + 0.4 * (k - 1); const fan = si === 12 && t > wSummer + 0.4; v.userData.arms[0].rotation.x = 0; v.userData.arms[0].rotation.z = fan ? -2.0 + Math.sin(t * 16 + k) * 0.5 : 0; fans[k].visible = si === 12; if (si === 19) { v.position.x = -14 + k * 1.8 + (t - T0(19)) * 0.9; v.position.z = 6.0 + k * 0.5; v.rotation.y = 0; v.userData.walk(t); } else { v.position.x = -8 + k * 4.5; v.position.z = 7.5 - k * 0.6; v.userData.walk(t, false); } });
 
     // village lane (hook)
     laneFolk.forEach((f, k) => { const x = -70 + (((f.x0 + 70 + f.dir * t * 1.6) % 140) + 140) % 140; f.v.position.set(x, 0, f.z); f.v.rotation.y = f.dir > 0 ? 0 : Math.PI; f.v.userData.walk(t * 1.2); f.v.userData.body.rotation.z = -0.25; f.v.visible = si === 0; });
@@ -723,7 +723,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(20), (t, u) => {
     const d = lerp(3.15, 2.85, u), a = lerp(0.35, -0.12, u);
     const pos = [gc.x + Math.sin(a) * d, gc.y + 0.55, gc.z + Math.cos(a) * d];
-    return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.05, -0.44) };
+    return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.05, -0.48) };
   });
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
