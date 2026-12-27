@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Bound 2",
+   "artist": "Kanye West",
+   "meta": "2013 · 75 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Bound",
+   "artist": "Ponderosa Twins Plus One",
+   "meta": "1971 · 71 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 10.0,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 7.5,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 7.04,
+   "thumb": "sample",
+   "title": "Speed it up",
+   "panels": [
+    {
+     "label": "PONDEROSA TWINS PLUS ONE",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 7.5,
+     "range": "71 BPM",
+     "playhead": false
+    },
+    {
+     "label": "PONDEROSA TWINS PLUS ONE",
+     "tag": "SPED UP",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "75 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "107%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "71 → 75"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 7.04,
+   "thumb": "sample",
+   "title": "Pitch it down",
+   "panels": [
+    {
+     "label": "PONDEROSA TWINS PLUS ONE",
+     "tag": "SPED UP",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "107%",
+     "playhead": false
+    },
+    {
+     "label": "PONDEROSA TWINS PLUS ONE",
+     "tag": "AS USED",
+     "color": "song",
+     "peaks": "proc",
+     "range": "−1.5 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "107%"
+    ],
+    [
+     "PITCH",
+     "−1.5 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "PONDEROSA TWINS PLUS ONE",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "KANYE WEST",
+     "tag": "BOUND 2",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     3.191,
+     1
+    ],
+    [
+     6.383,
+     0
+    ],
+    [
+     9.574,
+     1
+    ],
+    [
+     12.766,
+     0
+    ],
+    [
+     15.957,
+     1
+    ],
+    [
+     19.149,
+     0
+    ],
+    [
+     22.34,
+     1
+    ],
+    [
+     25.532,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 10.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 9.0,
+   "thumb": "sample",
+   "title": "107% · −1.5 st",
+   "panels": [
+    {
+     "label": "PONDEROSA TWINS PLUS ONE",
+     "tag": "BOUND",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 7.5,
+     "range": "71 BPM",
+     "playhead": false
+    },
+    {
+     "label": "KANYE WEST",
+     "tag": "BOUND 2",
+     "color": "song",
+     "peaks": "outro",
+     "range": "75 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "107%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "−1.5 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

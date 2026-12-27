@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/bound-2.mp4` | Kanye West "Bound 2" ← Ponderosa Twins Plus One "Bound" | Forensic (current style) | 107% speed, −1.5 st set separately |
 | `videos/hey-mama.mp4` | Kanye West "Hey Mama" ← Donal Leace "Today Won't Come Again" | Forensic (current style) | 73% speed, −1 st set separately |
 | `videos/blood-on-the-leaves.mp4` | Kanye West "Blood on the Leaves" ← Nina Simone "Strange Fruit" | Forensic (current style) | 72% speed, +3.2 st set separately (Nina's voice slowed but raised) |
 | `videos/devil-in-a-new-dress.mp4` | Kanye West "Devil in a New Dress" ← Smokey Robinson "Will You Love Me Tomorrow" | Forensic (current style) | 108% speed, +1.2 st, slowed-record style (varispeed) |
