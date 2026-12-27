@@ -119,7 +119,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const patch = new THREE.Mesh(geoFlat, patchMat); patch.receiveShadow = true; scene.add(patch);
   // sand dune that buries the village (S16)
   const VC = V3(-1.5, 0, -4);
-  const sandGeo = patchGeo((x, z) => { const d = Math.hypot((x - VC.x) / 1.25, z - VC.z); return { y: 3.1 * (1 - sm(7, 19, d)) + 0.25 * Math.sin(x * 0.6 + z * 0.3) * (1 - sm(7, 19, d)) - 0.02, earth: false }; });
+  const sandGeo = patchGeo((x, z) => { const d = Math.hypot((x - VC.x) / 1.25, z - VC.z); return { y: (3.1 + 0.35 * Math.sin(x * 0.9 + z * 0.4) + 0.2 * Math.sin(z * 1.7 - x * 0.5)) * (1 - sm(7, 19, d)) - 0.02, earth: false }; });
   const sandDune = new THREE.Mesh(sandGeo, sandMat); sandDune.castShadow = true; sandDune.receiveShadow = true; scene.add(sandDune);
 
   // sea + foam
@@ -290,10 +290,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gus = kit.pigeon(scene, GS); gus.visible = false;
   const DEBUG_GUS = false;   // true: paint Gus flat magenta for framing measurements (keep false)
   if (DEBUG_GUS) gus.traverse(o => { if (o.isMesh) o.material = new THREE.MeshBasicMaterial({ color: 0xff00ff }); });
-  const GSF = 0.34;   // final-shot scale
+  const GSF = 0.32;   // final-shot scale
   const GF = V3(0.7, 1.93, 4.55);   // final Gus spot: on top of H1's south wall
   const gc = GF.clone().add(V3(0, 0.6 * GSF, 0));
-  const finalCam = u => { const d = lerp(3.0, 2.6, u), a = lerp(1.0, 0.3, u); return { a, pos: [gc.x + Math.sin(a) * d, gc.y + 0.45, gc.z + Math.cos(a) * d] }; };
+  const finalCam = u => { const d = lerp(3.0, 2.5, u), a = lerp(0.95, 0.3, u); return { a, pos: [gc.x + Math.sin(a) * d, gc.y + lerp(0.75, 0.55, u), gc.z + Math.cos(a) * d] }; };
   // Gus route S13: flutters west along the covered passage, then into H2 and lands on its hearth kerb
   const gusPts = [V3(1.2, 0.55, PZ), V3(-8, 0.55, PZ), V3(-8, 0.6, -0.6), V3(-8, 0.18, 1.3)];
   const pathAt = (pts, f) => { const L = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const d = pts[i].distanceTo(pts[i - 1]); L.push(d); tot += d; } let s = clamp(f) * tot; for (let i = 0; i < L.length; i++) { if (s <= L[i] || i === L.length - 1) { const k = clamp(s / L[i]); const p = pts[i].clone().lerp(pts[i + 1], k); const d = pts[i + 1].clone().sub(pts[i]); return { p, h: Math.atan2(-d.z, d.x) }; } s -= L[i]; } };
@@ -312,6 +312,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const smoke = puffs(scene, 20, 0xb0aaa4, { opacity: 0.6 });
   const pieceTrail = puffs(scene, 20, 0xc8b89a, { geo: new THREE.BoxGeometry(0.05, 0.05, 0.05) });
 
+  // drifting low clouds (S18-S19)
+  const clouds = puffs(scene, 40, 0xfff2e2, { geo: new THREE.IcosahedronGeometry(1, 0), opacity: 0.92 });
   // ---------------- skies ----------------
   const stormTex = gradTex([[0, '#5e6874'], [0.55, '#9aa4ae'], [1, '#c4cad0']]);
   let dayBg = null;
@@ -553,7 +555,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (si === 0) { m.visible = true; const f = ((t * 1.7 + k * 0.137) % 1); m.position.set(cam.position.x + 9 - f * 18, 0.25 + (k % 7) * 0.32, cam.position.z - 1.2 - ((k * 7) % 10) * 0.4); m.scale.x = 1.3; return; }
       if (si === 2) { m.visible = t > wTimber - 0.6; const f = ((t * 1.4 + k * 0.137) % 1); m.position.set(HUT.x - 5 + f * 10, HUT.y + 0.3 + (k % 9) * 0.32, HUT.z - 1.8 + ((k * 7) % 10) * 0.36); m.scale.x = 1; return; }
       if (si === 5) { m.visible = t > wBox - 0.8; streakMat.color.set(0x5ab0ff); const f = ((t * 0.9 + k * 0.137) % 1); m.position.set(lerp(-6, 6, f), 0.25 + (k % 9) * 0.2, 1.8 - 1.8 + ((k * 7) % 10) * 0.36); m.scale.x = 1; return; }
-      if (si === 16) { m.visible = t > wStrips - 0.8; streakMat.color.set(0xf2e2b8); const f = ((t * 1.2 + k * 0.137) % 1); m.position.set(VC.x - 16 + f * 32, 0.6 + (k % 9) * 0.45, VC.z - 9 + ((k * 7) % 10) * 1.8); m.scale.x = 2.4; return; }
+      if (si === 19) { m.visible = k < 26; const f = ((t * 0.9 + k * 0.173) % 1), fw = new THREE.Vector3(), rt = new THREE.Vector3(); cam.getWorldDirection(fw); rt.setFromMatrixColumn(cam.matrixWorld, 0); const dd = 3.5 + (k % 5) * 0.9; m.position.copy(cam.position).addScaledVector(fw, dd).addScaledVector(rt, (f - 0.5) * dd * 2.4); m.position.y += 0.5 + ((k * 7) % 11) * 0.22; m.lookAt(m.position.clone().add(rt)); m.rotateY(Math.PI / 2); m.scale.x = 0.5; return; }
+      if (si === 16) { m.visible = true; streakMat.color.set(0xf2e2b8); const f = ((t * 1.2 + k * 0.137) % 1); m.position.set(VC.x - 16 + f * 32, 0.6 + (k % 9) * 0.45, VC.z - 9 + ((k * 7) % 10) * 1.8); m.scale.x = 2.4; return; }
       m.visible = false;
     });
     debris.visible = si === 0 || si === 2;
@@ -575,6 +578,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     sandPuffs.visible = si === 16;
     if (si === 16) sandPuffs.userData.update(t, (i, tt) => { const a0 = i < 30 ? T0(16) + 0.4 : wStrips - 0.4; const f = ((tt - a0) * 0.45 + i / 30) % 1; if (tt < a0) return null; return [VC.x - 14 + f * 28, 0.5 + (i % 6) * 0.6 + Math.sin(f * 6 + i) * 0.4, VC.z - 9 + (i % 10) * 1.9, 0.5 + f * 0.6]; });
     pieceTrail.visible = false;
+    clouds.visible = si >= 18;
+    if (clouds.visible) clouds.userData.update(t, (i, tt) => { const g = Math.floor(i / 5), j = i % 5; const x = ((g * 37 + tt * 4.5) % 160) - 80; const z = -60 - (g % 3) * 25; return [x + j * 2.2 - 4, 16 + (g % 4) * 3 + Math.sin(j * 2) * 1.2, z + (j % 2) * 2, 2.4 + (j % 3) * 0.9]; });
   });
   // S0 hook: fast low run along the shore, grass tufts whipping past, farmers + cattle beyond, surf behind
   dir.follow(0, (t, u) => { const x = hookX(t); return { pos: [x, 1.0 + Math.sin(t * 3.3) * 0.08, -17.6], look: [x + 4.2, 0.5, -23.5] }; });
@@ -593,7 +598,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S9 lintels drop: dolly along the passage
   dir.follow(T0(9), (t, u) => ({ pos: [lerp(-7.0, 4.0, u), lerp(9.8, 9.0, u), PZ + lerp(7.0, 6.2, u)], look: [lerp(-4.0, 5.0, u), 0.0, PZ - 1.0] }));
   // S10-S11 inside H1: furniture flies in, beds
-  dir.follow(T0(10), (t, u) => { const k = clamp((t - T0(10)) / (T1(11) - T0(10))); const a = lerp(-2.6, -3.9, k), R = lerp(3.6, 2.6, k); return { pos: [Math.sin(a) * R, lerp(3.9, 3.2, k), 1.8 + Math.cos(a) * R], look: [0, 0.5, 1.9] }; });
+  dir.follow(T0(10), (t, u) => { const k = clamp((t - T0(10)) / (T1(11) - T0(10))); const a = lerp(-2.3, -4.4, k), R = lerp(3.6, 2.6, k); return { pos: [Math.sin(a) * R, lerp(3.9, 3.2, k), 1.8 + Math.cos(a) * R], look: [0, 0.5, 1.9] }; });
   // S12 dresser close-up
   dir.follow(T0(12), (t, u) => ({ pos: [lerp(-1.2, 0.9, u), lerp(1.7, 1.45, u), 1.8 + lerp(0.0, 0.4, u)], look: [lerp(-0.2, 0.15, u), 0.9, 1.8 + 2.0] }));
   // S13 Gus flutters along the see-through passage and pops into H2
@@ -603,11 +608,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S15 roof goes on H1
   dir.follow(T0(15), (t, u) => { const a = lerp(0.5, 1.6, u), R = lerp(8.5, 7.2, u); return { pos: [Math.sin(a) * R, lerp(4.4, 4.0, u), 1.8 + Math.cos(a) * R], look: [0, 1.9, 1.8] }; });
   // S16 time-lapse: sand buries the village, storm strips it
-  dir.follow(T0(16), (t, u) => { const a = lerp(0.3, 1.3, u), R = lerp(30, 25, u); return { pos: [VC.x + Math.sin(a) * R, lerp(14, 11, u), VC.z + Math.cos(a) * R], look: [VC.x, 1.0, VC.z] }; });
+  dir.follow(T0(16), (t, u) => { const a = lerp(-0.2, 1.7, u), R = lerp(19, 14, u); return { pos: [VC.x + Math.sin(a) * R, lerp(9, 6.5, u), VC.z + Math.cos(a) * R], look: [VC.x, 1.5, VC.z] }; });
   // S17 aerial over the roofless houses
   dir.follow(T0(17), (t, u) => ({ pos: [lerp(-12, 6, u), lerp(13, 11, u), lerp(6, 4, u)], look: [lerp(-6, 2, u), 0.5, lerp(-3, -4, u)] }));
   // S18 golden hero from the landward side, sea behind
-  dir.follow(T0(18), (t, u) => { const a = lerp(0.9, 0.3, u), R = lerp(19, 14, u); return { pos: [VC.x + Math.sin(a) * R, lerp(9.5, 7.0, u), VC.z + 2 + Math.cos(a) * R], look: [VC.x, 0.4, VC.z - 1] }; });
+  dir.follow(T0(18), (t, u) => { const a = lerp(1.25, 0.05, u), R = lerp(19, 13, u); return { pos: [VC.x + Math.sin(a) * R, lerp(9.5, 7.0, u), VC.z + 2 + Math.cos(a) * R], look: [VC.x, 0.4, VC.z - 1] }; });
   // S19 Gus on H1's wall top, camera gliding in alongside
   dir.follow(T0(19), (t, u) => { const { pos } = finalCam(u); return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.05, -0.46) }; });
 
