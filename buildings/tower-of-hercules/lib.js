@@ -134,3 +134,35 @@ export function mule(kit, parent) {
   g.userData.step = t => legs.forEach((l, i) => { l.rotation.z = Math.sin(t * 7 + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI / 2 : 0)) * 0.35; });
   return g;
 }
+
+// ---------- canvas textures (ashlar stone, grass) so camera moves read as motion
+export function stoneTex(rng, base, mortar, seed = 3, rows = 4, cols = 4) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'), r = rng(seed), bh = 256 / rows, bw = 256 / cols;
+  g.fillStyle = mortar; g.fillRect(0, 0, 256, 256);
+  for (let row = 0; row < rows; row++) for (let b = -1; b <= cols; b++) {
+    const x = b * bw + (row % 2 ? bw / 2 : 0) + (r() - 0.5) * 6, y = row * bh, v = (r() - 0.5) * 46;
+    g.fillStyle = `rgb(${base[0] + v | 0},${base[1] + v | 0},${base[2] + v | 0})`; g.fillRect(x + 3, y + 3, bw - 6, bh - 6);
+    for (let s = 0; s < 4; s++) { g.fillStyle = `rgba(60,50,40,${0.08 + r() * 0.12})`; g.fillRect(x + 6 + r() * (bw - 20), y + 6 + r() * (bh - 16), 4 + r() * 10, 3 + r() * 6); }
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+}
+export function grassTex(rng, seed = 5) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'), r = rng(seed);
+  g.fillStyle = '#93c472'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 90; i++) { const v = r(); g.fillStyle = v < 0.5 ? 'rgba(98,150,72,0.55)' : v < 0.85 ? 'rgba(178,214,140,0.55)' : 'rgba(150,140,110,0.5)'; g.beginPath(); g.ellipse(r() * 256, r() * 256, 6 + r() * 22, 4 + r() * 12, r() * 3, 0, Math.PI * 2); g.fill(); }
+  for (let i = 0; i < 260; i++) { g.fillStyle = r() < 0.5 ? 'rgba(70,120,50,0.7)' : 'rgba(210,230,170,0.7)'; g.fillRect(r() * 256, r() * 256, 2, 5); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+}
+export const texRep = (t, x, y) => { const c = t.clone(); c.repeat.set(x, y); c.needsUpdate = true; return c; };
+
+// ---------- gull (white V that flaps)
+export function gull(kit, parent) {
+  const g = new THREE.Group(); parent.add(g); const m = kit.mat(0xffffff, { roughness: 0.7 });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.25, 0.3), m); g.add(body);
+  const wings = [];
+  for (const s of [1, -1]) { const p = new THREE.Group(); g.add(p); const w = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 1.4), kit.mat(0xe9edf0, { roughness: 0.7 })); w.position.z = 0.7 * s; p.add(w); p.userData.s = s; wings.push(p); }
+  g.userData.flap = t => wings.forEach(p => (p.rotation.x = Math.sin(t * 9) * 0.6 * p.userData.s));
+  return g;
+}

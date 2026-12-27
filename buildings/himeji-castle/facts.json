@@ -1,0 +1,25 @@
+{
+ "building": "Himeji Castle",
+ "city": "Himeji, Japan",
+ "architect": "Ikeda Terumasa (lord who rebuilt the castle in its present form)",
+ "year": 1609,
+ "facts": [
+  {"claim": "The main keep rises about 46 m (46.3-46.4 m) including its stone base; the wooden keep itself is about 31.5 m above the base", "source": "https://www.nippon.com/en/guide-to-japan/gu900254 ; https://en.wikipedia.org/wiki/Himeji_Castle ; https://www.worldhistory.org/Himeji_Castle/", "value": 46},
+  {"claim": "The stone wall immediately beneath the main keep rises to about fifteen metres", "source": "https://www.thehistoryofart.org/architecture/landmarks/himeji-castle/", "value": 15},
+  {"claim": "Castle stone walls slope back gently at the base and become much steeper higher up, a curved profile called the fan slope (ogi no kobai); the shape is said to resist earthquakes and makes the walls hard to climb", "source": "https://himejicastle.jp/en/guide/history ; https://www.mlit.go.jp/tagengo-db/en/R1-00697.html ; https://www.mlit.go.jp/tagengo-db/en/R2-00194.html"},
+  {"claim": "The keep's frame is built around two great central pillars (East and West) about 25 metres tall and close to a metre across at the base, running up through the floors", "source": "https://www.mlit.go.jp/tagengo-db/en/R1-00695.html ; https://gov-online.go.jp/eng/publicity/book/hlj/html/201112/201112_04.html", "value": 25},
+  {"claim": "The East Pillar is a single tree trunk; the West Pillar is made of two trunks joined at the third floor", "source": "https://www.mlit.go.jp/tagengo-db/en/R1-00695.html ; https://www.mlit.go.jp/tagengo-db/en/R2-00187.html"},
+  {"claim": "The original West Pillar was replaced during the Showa-era restoration (1956-1964), when the keep was dismantled, repaired and reassembled", "source": "https://www.mlit.go.jp/tagengo-db/en/R2-00187.html ; https://www.mlit.go.jp/tagengo-db/en/R1-00680.html"},
+  {"claim": "Lime-based white plaster coats the wooden walls; it is fire resistant and seals the timber against wet rot. The keep's walls are plastered on both sides", "source": "https://www.mlit.go.jp/tagengo-db/en/R1-00696.html"},
+  {"claim": "The brilliant white walls give the castle its nickname, the White Heron Castle (Shirasagi-jo)", "source": "https://en.wikipedia.org/wiki/Himeji_Castle ; https://www.mlit.go.jp/tagengo-db/en/R1-00662.html"},
+  {"claim": "The approach to the keep is a confusing maze of paths and gates that spiral around and sometimes turn back on themselves, to slow and confuse attackers", "source": "https://www.worldhistory.org/Himeji_Castle/ ; https://www.mlit.go.jp/tagengo-db/en/R1-00693.html"},
+  {"claim": "There are 997 loopholes (sama) for guns and arrows built into the castle walls", "source": "https://www.mlit.go.jp/tagengo-db/en/R1-00666.html", "value": 997},
+  {"claim": "There are 11 stone-dropping openings (ishi-otoshi) in the first floors of the Great Keep, the Inui Keep and the Roofed Passage; they also gave gunners extra lines of sight straight down", "source": "https://www.mlit.go.jp/tagengo-db/common/001546297.docx ; https://www.mlit.go.jp/tagengo-db/en/R1-00693.html", "value": 11},
+  {"claim": "After the feudal system ended, the Meiji government disposed of most castles; Himeji Castle was auctioned and sold to a local merchant for 23 yen", "source": "https://en.wikipedia.org/wiki/Himeji_Castle ; https://www.mlit.go.jp/tagengo-db/en/R1-00692.html", "value": 23},
+  {"claim": "The buyer hoped to demolish it and reuse or resell the materials, but demolition costs were far too high and the plan was abandoned, so the castle survived", "source": "https://en.wikipedia.org/wiki/Himeji_Castle ; https://nazology.kusuguru.co.jp/archives/179022"},
+  {"claim": "The Heisei-era restoration of the main keep ran from about November 2009 to March 2015 (about five years and four months); it re-plastered about 7,800 square metres of walls and roofs with traditional lime plaster", "source": "https://www.mlit.go.jp/tagengo-db/en/R1-00679.html ; https://www.mlit.go.jp/tagengo-db/en/R1-00662.html", "value": 5},
+  {"claim": "The keep's roof has about 75,000 tiles; during the restoration they were taken off and re-laid, with about 16,000 replaced by new ones", "source": "https://gov-online.go.jp/eng/publicity/book/hlj/html/201509/201509_05_en.html ; https://www.mlit.go.jp/tagengo-db/en/R1-00662.html", "value": 75000},
+  {"claim": "Fish-shaped shachihoko ornaments sit on the ends of the keep's roof ridges", "source": "https://en.wikipedia.org/wiki/Himeji_Castle ; https://www.mlit.go.jp/tagengo-db/en/R1-00662.html"},
+  {"claim": "Himeji Castle was inscribed as one of Japan's first UNESCO World Heritage sites in 1993; its main keep is an original, never rebuilt structure", "source": "https://whc.unesco.org/en/list/661 ; https://www.unesco.emb-japan.go.jp/htm/himeji_jo.htm"}
+ ]
+}

@@ -45,7 +45,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return 0.0;
   };
   const seaA = t => inS(t, 4) ? 1.6 : t < T0(1) ? 1.15 : inS(t, 15) ? 1.2 : 0.75;
-  const spr = spray(kit, scene, s => rng(s), 1400);
+  const spr = spray(kit, scene, s => rng(s), 3200);
   const burst = (t0, p, dir, n = 40, speed = 9, o = {}) => spr.userData.add({ t0, p, dir, n, speed, ...o });
 
   // ---------------- sandbank ----------------
@@ -125,7 +125,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const crew0 = [];
   for (const [x, z] of [[-30, 16], [-27, 18], [-33, 14], [28, 15], [31, 13]]) crew0.push(kit.person(scene, [x, SAND_Y, z], 1));
-  const bubGone = kit.bubble(scene, 'Where did it go?', [0, 0, 0], 2.2); bubGone.visible = false;
+  const bubGone = kit.bubble(scene, 'Gone?!', [0, 0, 0], 1.3); bubGone.visible = false;
 
   // ---------------- cutaway diorama (S5): the swallowed stone ----------------
   const DIO = V(0, 0, -900);
@@ -266,7 +266,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   [[0.2, 1, 0], [0.5, -1, 1], [1.2, 1, 2], [1.6, -1, 0], [2.3, 1, 1], [2.7, -1, 2], [3.3, 1, 0]].forEach(([dt, side, gi], n) =>
     fire(T0(14) + dt, side, gi, -side * (30 + (n % 3) * 6), [-14, 22, 18][gi] * (n % 2 ? -1 : 1) + (gi - 1) * 30, 1.6, 40));
   // storm + hook spray
-  for (let k = 0; k < 10; k++) burst(0.15 + k * 0.4, [-8 + (k % 3) * 9, 0.5, 130 - k * 6], [0.2, 1.2, 0], 50, 9, { spread: 0.9, life: 1.3, size: 1.5 });
+  for (let k = 0; k < 10; k++) burst(1.9 + k * 0.25, [70 - k * 5, 0.5, 8 + (k % 3) * 6], [0.2, 1.2, 0], 50, 9, { spread: 0.9, life: 1.3, size: 1.5 });
   for (let k = 0; k < 14; k++) { const a = k * 1.7; burst(T0(4) + 0.2 + k * 0.32, [Math.cos(a) * 30, 0.3, Math.sin(a) * 18], [Math.cos(a) * 0.3, 1.3, Math.sin(a) * 0.3], 70, 11, { spread: 0.9, life: 1.6, size: 1.8 }); }
   for (let tt = T0(15) + 0.2; tt < T0(16); tt += 0.5) { const s = (tt * 13) % PER, p = stadiumAt(A, R + 5.2, s); burst(tt, [p.x, 0.5, p.z], [p.nx * 0.2, 1.5, p.nz * 0.2], 50, 11, { spread: 0.8, life: 1.6, size: 1.5 }); }
   for (let tt = T0(17); tt < timing.duration + 1; tt += 0.7) { const s = (tt * 29) % PER, p = stadiumAt(A, R + 5.2, s); burst(tt, [p.x, 0.5, p.z], [p.nx * 0.2, 1.3, p.nz * 0.2], 34, 9, { spread: 0.8, life: 1.4, size: 1.3 }); }
@@ -284,7 +284,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hud = (o, fx, fy, frac) => { HUD.push({ o, fx, fy, frac }); o.visible = false; o.userData.k = 0; return o; };
   const L = (txt, fy, frac, opt = {}) => hud(kit.label(scene, txt, [0, 0, 0], 4, opt), 0, fy, frac);
   const TOP = 0.72, BOT = -0.7;
-  const lblSea = L('BARE SANDBANK · OPEN SEA', TOP, 0.065);
+  const lblSea = L('OPEN SEA · SOFT SANDBANK', TOP, 0.065);
   const lblGap = L("GUNS CAN'T COVER THE GAP", TOP, 0.065);
   const lblDump = L('DUMP ROCK', TOP, 0.08);
   const lblSink = L('SOFT SAND: IT SINKS', BOT, 0.07, { color: '#ffd2c8' });
@@ -325,7 +325,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     if (t >= T0(18) - 0.1) {
       const k = prog(t, T0(18) - 0.1, 1.1, ease.out);
-      return { p: V(GUSF.x + lerp(-9, 0, k), GUSF.y + lerp(6, 0, k), GUSF.z + lerp(4, 0, k)), ry: -0.75 + Math.sin(t * 2.2) * 0.12 * (k > 0.98), flap: k < 0.98, letter: false };
+      return { p: V(GUSF.x + lerp(-10, 0, k), GUSF.y + lerp(0.8, 0, k) + Math.sin(k * Math.PI) * 0.4, GUSF.z + lerp(2.5, 0, k)), ry: -0.75 + Math.sin(t * 2.2) * 0.12 * (k > 0.98), flap: k < 0.98, letter: false };
     }
     return null;
   };
@@ -347,7 +347,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // ships
     warship.visible = t < T0(2);
-    if (t < T0(1)) { warship.position.set(-50 + 22 * t, Math.sin(t * 1.4) * 0.3, 72); warship.rotation.set(Math.sin(t * 1.1) * 0.04, 0, Math.sin(t * 0.9) * 0.03); }
+    if (t < T0(1)) { warship.position.set(55, Math.sin(t * 1.4) * 0.3, 60 - 20 * t); warship.rotation.set(Math.sin(t * 1.1) * 0.04, Math.PI / 2, Math.sin(t * 0.9) * 0.03); }
     else { const u = (t - T0(1)) / D(1); warship.position.set(-4, Math.sin(t * 1.4) * 0.3, lerp(70, -60, u)); warship.rotation.set(Math.sin(t * 1.1) * 0.04, Math.PI / 2, 0); }
     barges.forEach((b, n) => { b.visible = t >= T0(2) && t < T0(4); b.position.y = Math.sin(t * 1.3 + n) * 0.25 + (n ? 0 : 0); b.rotation.x = Math.sin(t * 1.1 + n) * 0.04; b.rotation.z = (t < T0(3) ? 0.06 : 0) * Math.sin(t * 2 + n); });
     limeBarge.visible = inS(t, 9); limeBarge.position.z = lerp(60, 4, prog(t, T0(9), 2.2, ease.out)); limeBarge.position.y = Math.sin(t * 1.3) * 0.2;
@@ -491,7 +491,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       else { const d = prog(t, T0(12) + 2.7, 0.3, ease.in); letter.position.set(COT.x - 4.9, lerp(3.4, 2.55, d), COT.z + 1.7); letter.rotation.y = 0.4; }
     }
     pop(bubNext, t, T0(18) + 0.9, 1e9);
-    bubNext.position.set(GUSF.x + 1.4, GUSF.y + 1.0, GUSF.z + 0.4);
+    bubNext.position.set(GUSF.x + 1.9, GUSF.y + 0.9, GUSF.z + 0.6);
 
     // HUD
     showHud(lblSea, t, 0.4, T0(1));
@@ -517,9 +517,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera, { push: 0.16, drift: 0.4 }));
   // S0: fast low skim over the swell, a warship crosses, toward the bare sandbank
-  dir.follow(0, (t, u) => { const z = lerp(150, 84, u); return { pos: [lerp(10, 5, u), 3.0 + Math.sin(t * 1.6) * 0.4, z], look: [lerp(2, 0, u), lerp(-2.5, -0.5, u), z - 40] }; });
+  dir.follow(0, (t, u) => { const x = lerp(235, 30, u), h = x > 92 ? 12.5 : lerp(12.5, 4, clamp((92 - x) / 30)); return { pos: [x, h + Math.sin(t * 1.6) * 0.3, lerp(26, 18, u)], look: [x - 40, lerp(1, -0.5, u), lerp(4, 2, u)] }; });
   // S1: high over the gap between the islands
-  dir.add({ t0: T0(1), from: { pos: [-20, 95, 175], look: [0, 0, 0] }, to: { pos: [25, 70, 140], look: [0, 0, -5] }, fov: 70, drift: 0.2, push: 0.05 });
+  dir.follow(T0(1), (t, u) => ({ pos: [lerp(-128, 30, u), lerp(14, 32, u), lerp(32, 72, u)], look: [lerp(-82, 20, u), 2, lerp(0, -5, u)] }));
   // S2–S3: rocks flying off the barges, then the pile sinks
   dir.add({ t0: T0(2), from: { pos: [48, 13, 4], look: [0, 0, 0] }, to: { pos: [34, 8, 14], look: [0, 0, 2] }, drift: 0.5, push: 0.1, ease: ease.linear });
   dir.add({ t0: T0(3), from: { pos: [-44, 5, 30], look: [-14, -0.5, 6] }, to: { pos: [-20, 3.2, 22], look: [-4, -1, 2] }, drift: 0.6, push: 0.12 });
@@ -543,14 +543,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S13: last stone + flag
   dir.add({ t0: T0(13), from: { pos: [LS.x + 16, PARTOP + 8, LS.z + 16], look: [LS.x, PARTOP, LS.z] }, to: { pos: [LS.x + 8, PARTOP + 4, LS.z + 9], look: [LS.x + 2, PARTOP + 1, LS.z] }, drift: 0.5, push: 0.08 });
   // S14: long shots meet over the fort
-  dir.add({ t0: T0(14), from: { pos: [10, 80, 180], look: [0, 8, 0] }, to: { pos: [-15, 58, 140], look: [0, 10, 0] }, fov: 70, drift: 0.25, push: 0.05 });
+  dir.follow(T0(14), (t, u) => ({ pos: [lerp(128, -10, u), lerp(14, 36, u), lerp(-34, -78, u)], look: [lerp(82, -5, u), 6, lerp(0, 4, u)] }));
   // S15–S16: decay, then scaffolds
   dir.add({ t0: T0(15), from: { pos: [-38, 9, 42], look: [-6, 10, 10] }, to: { pos: [-20, 12, 36], look: [0, 11, 12] }, drift: 0.4, push: 0.1 });
   dir.add({ t0: T0(16), from: { pos: [24, 6, 46], look: [2, 10, R] }, to: { pos: [-6, 12, 40], look: [-2, 12, R] }, drift: 0.3, push: 0.1 });
   // S17: golden-hour hero orbit
   dir.add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 92, radius2: 72, height: 16, height2: 22, a0: 1.1, a1: 0.2, lookY: 12 }, push: 0, drift: 0 });
   // S18: Gus lands on the parapet, camera moves in alongside
-  dir.add({ t0: T0(18), from: { pos: [GUSF.x + 5.5, GUSF.y + 3.6, GUSF.z + 9.5], look: [GUSF.x + 0.2, GUSF.y + 2.6, GUSF.z] }, to: { pos: [GUSF.x + 3.2, GUSF.y + 3.0, GUSF.z + 7.6], look: [GUSF.x + 0.1, GUSF.y + 2.3, GUSF.z] }, drift: 0.25, push: 0.04 });
+  dir.add({ t0: T0(18), from: { pos: [GUSF.x + 5.5, GUSF.y + 3.6, GUSF.z + 9.5], look: [GUSF.x - 0.6, GUSF.y + 3.2, GUSF.z] }, to: { pos: [GUSF.x + 3.2, GUSF.y + 3.0, GUSF.z + 7.6], look: [GUSF.x + 0.1, GUSF.y + 2.85, GUSF.z] }, drift: 0.25, push: 0.04 });
 
   // HUD placement + caption-band guard for bubbles (after the camera is set)
   const _f = new THREE.Vector3(), _r = new THREE.Vector3(), _u = new THREE.Vector3();

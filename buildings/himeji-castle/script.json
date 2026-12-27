@@ -1,0 +1,88 @@
+{
+ "slug": "himeji-castle",
+ "title": "How Himeji Castle was designed",
+ "sentences": [
+  {
+   "text": "You need a castle in Japan that survives quakes, fire and armies for centuries.",
+   "visual": "fast low run through a samurai-era army on the march past rice fields toward a hill, banners waving, CENTURIES label"
+  },
+  {
+   "text": "So you build the obvious, a tall wooden tower on flat ground.",
+   "visual": "plain wooden tower stacks up floor by floor on the bare hilltop, workers around it"
+  },
+  {
+   "text": "Small problem. One big quake rattles it loose, and attackers stroll right up.",
+   "visual": "ground shakes, tower wobbles and floors slide, soldiers walk straight to the door, QUAKE! label"
+  },
+  {
+   "text": "Easy fix. Perch it on a fifteen metre stone base, curved like a fan.",
+   "visual": "curved stone base rises out of the ground under the tower, fan icon, 15 M label"
+  },
+  {
+   "text": "Gentle below and steep on top, it rides out quakes and stops climbers.",
+   "visual": "close on the concave wall, ground shakes but wall holds, climbers scramble up then slide back down the steep top"
+  },
+  {
+   "text": "Trouble is, it now stands forty-six metres tall, and timber sways.",
+   "visual": "keep grows taller in tiers, dimension rod 46 M, the top sways side to side"
+  },
+  {
+   "text": "Here's the twist. Two giant pillars, twenty-five metres each, run up every floor.",
+   "visual": "x-ray of the keep, two huge timber pillars grow from the base through all floors, 25 M label"
+  },
+  {
+   "text": "Floors lock onto them, and one got a fresh trunk in a modern repair.",
+   "visual": "floor beams snap onto the pillars, then one pillar slides out and a new trunk slides in, NEW TRUNK label"
+  },
+  {
+   "text": "But wood burns, and one flaming arrow could end the whole siege.",
+   "visual": "flaming arrows arc toward the brown timber walls, small flames flicker"
+  },
+  {
+   "text": "So you coat the walls in white lime plaster that resists fire and rot.",
+   "visual": "white plaster sweeps over the walls tier by tier, arrows fizzle out, FIREPROOF label"
+  },
+  {
+   "text": "That gleaming skin is why people call it the White Heron Castle.",
+   "visual": "orbit around the now white keep with grey roofs, a white heron glides past, WHITE HERON label"
+  },
+  {
+   "text": "Now the fun part. The path in twists and doubles back, so invaders get lost.",
+   "visual": "top-down on winding walled paths and gates, a column of soldiers follows a glowing path that loops back on itself"
+  },
+  {
+   "text": "Defenders aim through nine hundred and ninety-seven openings, some pointing straight down.",
+   "visual": "close along the wall, rows of triangle, square and round gun and arrow openings pop in with counter 997, then floor hatches above the wall open and a defender looks straight down"
+  },
+  {
+   "text": "But then old castles get sold off, and yours goes for just twenty-three yen.",
+   "visual": "auction sign appears in front of the white castle, price tag 23 YEN flips up, coins drop"
+  },
+  {
+   "text": "The buyer wants the timber, but demolition costs too much, so it stays.",
+   "visual": "buyer with a wheelbarrow looks up at the giant keep, cost label grows huge, he walks away"
+  },
+  {
+   "text": "For the grand finale, a five-year makeover re-lays seventy-five thousand tiles.",
+   "visual": "scaffold wraps the keep, roof tiles fly off and back on in waves, fresh white plaster, 75,000 TILES label"
+  },
+  {
+   "text": "Gus spends it on the ridge, courting a clay fish ornament who never turns around.",
+   "visual": "Gus on the roof ridge bows, puffs his chest and offers a flower to the shachihoko fish ornament, which stays still, bubble"
+  },
+  {
+   "text": "Today it's a World Heritage site, with its original keep still standing.",
+   "visual": "rising shot over the castle complex and town of Himeji, WORLD HERITAGE label"
+  },
+  {
+   "text": "And that, my friend, is how you design Himeji Castle in Himeji.",
+   "say": "And that, my friend, is how you design Hee-meh-jee Castle in Hee-meh-jee.",
+   "visual": "golden hour hero shot of the white keep on its stone base, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the top of the stone wall beside the keep, front three-quarter, Next? bubble, camera gliding in",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

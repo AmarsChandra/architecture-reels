@@ -35,7 +35,7 @@
    "visual": "high orbit over both rings of towers, labels 3 KM and 50+ TOWERS"
   },
   {
-   "text": "For the foot of the wall, you hang wooden hoardings off the top, with holes for dropping rocks.",
+   "text": "For the wall's foot, you hang wooden hoardings off the top, with holes for dropping rocks.",
    "visual": "timber hoardings grow around tower tops, rocks drop through floor holes"
   },
   {
@@ -43,7 +43,7 @@
    "visual": "cutaway of wall: slit narrow outside, splayed inside, archer aiming"
   },
   {
-   "text": "Now the fun part: the gate sits between two huge towers, with portcullises that slam down.",
+   "text": "Now the fun part: the gate sits between two towers, behind portcullises that slam down.",
    "visual": "twin-tower gate, two portcullises drop in sequence"
   },
   {
@@ -51,12 +51,12 @@
    "visual": "castle within the city rises with its own towers and moat, label LAST LINE"
   },
   {
-   "text": "Here's the twist: centuries later, the walls crumble, and the government plans to tear them down.",
+   "text": "Here's the twist: centuries later, the walls crumble, and the state wants them gone.",
    "visual": "walls age, stones fall, wrecking crew with carts arrives"
   },
   {
-   "text": "Locals push back, and in eighteen fifty three, Viollet-le-Duc starts rebuilding the lot.",
-   "say": "Locals push back, and in eighteen fifty three, Vee-oh-lay luh Dook starts rebuilding the lot.",
+   "text": "Locals push back, and in eighteen fifty three, Viollet-le-Duc starts rebuilding.",
+   "say": "Locals push back, and in eighteen fifty three, Vee-oh-lay luh Dook starts rebuilding.",
    "visual": "scaffolding and workers rebuild walls, stones fly back into place"
   },
   {
@@ -64,7 +64,7 @@
    "visual": "blue-grey cone roofs pop onto every tower one after another"
   },
   {
-   "text": "Critics say the south used flatter red tiles, and people still debate which fits.",
+   "text": "Critics say the south used flatter red tiles, and that debate still goes on.",
    "visual": "one tower swaps between flat red tile roof and pointed slate roof"
   },
   {
@@ -78,7 +78,7 @@
   },
   {
    "text": "Follow, and Gus picks the next building.",
-   "say": "Follow... and Gus picks the next building.",
+   "say": "Follow... ... ... ... and Gus... ... picks... the next... ... building.",
    "visual": "Gus on a tower wall walk, camera moves toward him, Next? bubble"
   }
  ]

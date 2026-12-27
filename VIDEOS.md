@@ -1,6 +1,6 @@
 # All videos
 
-396 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+397 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -177,6 +177,7 @@
 | [Jeddah Tower (formerly Kingdom Tower)](videos/jeddah-tower.mp4) | Jeddah | under construction; completion targeted for 2028 | 80 s | [source](buildings/jeddah-tower/) |
 | [Jewel Changi Airport](videos/jewel-changi-airport.mp4) | Singapore | 2019 | 71 s | [source](buildings/jewel-changi-airport/) |
 | [Kailasa Temple (Cave 16)](videos/kailasa-ellora.mp4) | Ellora | 8th century AD (commonly dated to Krishna I, r. c. 756-773; no dedicatory inscription) | 76 s | [source](buildings/kailasa-ellora/) |
+| [Kampung Admiralty](videos/kampung-admiralty.mp4) | Singapore | completed 2017, opened 2018 | 79 s | [source](buildings/kampung-admiralty/) |
 | [Kansai International Airport](videos/kansai-airport.mp4) | Osaka | 1994 | 79 s | [source](buildings/kansai-airport/) |
 | [Kariba Dam](videos/kariba-dam.mp4) | Kariba Gorge, Zambezi River (Zambia / Zimbabwe border) | 1959 | 81 s | [source](buildings/kariba-dam/) |
 | [Khaju Bridge](videos/khaju-bridge.mp4) | Isfahan |  | 80 s | [source](buildings/khaju-bridge/) |
