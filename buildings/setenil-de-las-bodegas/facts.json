@@ -1,0 +1,75 @@
+{
+ "building": "Setenil de las Bodegas",
+ "city": "Setenil de las Bodegas",
+ "country": "Spain",
+ "region": "Andalusia (Cadiz province)",
+ "architect": "Traditional local builders (vernacular)",
+ "facts": [
+  {
+   "claim": "Town built along the narrow gorge of the Guadalporcun river, called the Trejo where it runs through the town",
+   "source": "https://lospueblosmasbonitosdeespana.org/en/recursos/canon-del-rio-trejo-setenil-de-las-bodegas ; https://www.atlasobscura.com/places/setenil-de-las-bodegas"
+  },
+  {
+   "claim": "Summer heat reaches about 40 C: travel sources cite the province baking at 40 C in July and up to 41 C in August; AEMET warned of 39 C maxima in nearby Ronda in July 2026",
+   "value": 40,
+   "source": "https://www.holidu.es/alquileres-vacacionales/espana/setenil-de-las-bodegas ; https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/cap/Z_CAP_C_LEMM_20260716165545_AFAZ612902ATTA1719.xml"
+  },
+  {
+   "claim": "Spoken as 'summers hit forty degrees': rounded from reported peaks of 39-41 C",
+   "value": 40,
+   "derived": true,
+   "source": "derived from the figures above"
+  },
+  {
+   "claim": "Winters are cold and wet: typical February lows about 2-4 C, about 47 mm of rain in a 31-day period, wettest chance in mid-December",
+   "source": "https://weatherspark.com/y/34090/Average-Weather-in-Setenil-de-las-Bodegas-Spain-Year-Round"
+  },
+  {
+   "claim": "The river carved overhangs/balconies into the soft (tufa / limestone) rock on the outside curves of the gorge, leaving the rock looming over the town",
+   "source": "https://visit-andalucia.com/setenil-de-las-bodegas-cadiz/ ; https://www.barcelo.com/guia-turismo/en/spain/malaga/things-to-do/setenil-de-las-bodegas-what-to-see/"
+  },
+  {
+   "claim": "Rather than building entire houses, residents only needed to build a facade (front wall) under the natural overhang; the rock forms roof and walls",
+   "source": "https://www.thedailybeast.com/the-spanish-fraggle-rock-setenil-de-las-bodegas-is-an-andalucian-town-built-under-a-rock ; https://messynessychic.com/2013/05/16/the-town-that-is-literally-living-under-a-rock"
+  },
+  {
+   "claim": "Entire rows of homes along the gorge use the rock overhang as a roof; one large overhang covers an entire block of white houses (streets Cuevas del Sol and Cuevas de la Sombra)",
+   "source": "https://www.atlasobscura.com/places/setenil-de-las-bodegas ; https://lospueblosmasbonitosdeespana.org/pueblos/setenil-de-las-bodegas/pois/calles-cuevas-del-sol-y-cuevas-de-la-sombra?lang=en"
+  },
+  {
+   "claim": "The rock insulates the houses, keeping them cool in summer and warm in winter (thermal mass / thermal inertia of the rock)",
+   "source": "https://www.pulse.ng/lifestyle/what-to-know-about-the-town-thats-literally-living-under-a-rock/jtbn7qh ; https://rua.ua.es/dspace/bitstream/10045/130140/1/Cespedes_Mora_2022_Land.pdf"
+  },
+  {
+   "claim": "Facades under the rock are whitewashed; white walls reflect sunlight (Cuevas del Sol is bright from light reflected off the white surfaces)",
+   "source": "https://lospueblosmasbonitosdeespana.org/pueblos/setenil-de-las-bodegas/pois/calles-cuevas-del-sol-y-cuevas-de-la-sombra?lang=en ; https://showcaves.com/english/es/subterranea/Setenil.html"
+  },
+  {
+   "claim": "Owners dig into the pre-made caves to make more room behind the facade; some houses were made by enlarging natural caves",
+   "source": "https://www.thedailybeast.com/the-spanish-fraggle-rock-setenil-de-las-bodegas-is-an-andalucian-town-built-under-a-rock"
+  },
+  {
+   "claim": "The steep, rocky site made the town a strong defensive position; the keep (Torre del Homenaje) of the old Nasrid fortress still stands at the top of the town",
+   "source": "https://www.andalucia.org/en/setenil-de-las-bodegas ; https://www.lonelyplanet.com/spain/setenil-de-las-bodegas/attractions/castillo/a/poi-sig/1514510/1325806"
+  },
+  {
+   "claim": "Population 2,651 (INE 2023); 2,638 per the 2023 census figure on Wikipedia",
+   "value": 2651,
+   "source": "https://citypopulation.de/en/spain/andalucia/cádiz/11034__setenil_de_las_bodegas/"
+  },
+  {
+   "claim": "Spoken as 'about two thousand six hundred people': rounded from 2,638-2,651",
+   "value": 2600,
+   "derived": true,
+   "source": "derived from the population figures above"
+  },
+  {
+   "claim": "Shops, bars and restaurants also sit beneath the overhangs",
+   "source": "https://www.atlasobscura.com/places/setenil-de-las-bodegas ; https://www.barcelo.com/guia-turismo/en/spain/malaga/things-to-do/setenil-de-las-bodegas-what-to-see/"
+  },
+  {
+   "claim": "Roofs need much material and labour (beams, tiles) - framed in the script as 'lots of material and work', not as a sourced scarcity claim",
+   "source": "framing only; no specific number"
+  }
+ ]
+}

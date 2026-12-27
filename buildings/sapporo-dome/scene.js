@@ -60,6 +60,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // pine trees around the site
   for (let n = 0; n < 160; n++) { const a = r0() * Math.PI * 2, r = 150 + r0() * 150; const x = Math.cos(a) * r, z = Math.sin(a) * r; if (x > 100 && Math.abs(z) < 150) continue; if (x > -90 && x < 100 && z > 120) continue; if (x < -150 && x > -400 && Math.abs(z) < 130) continue; const tr = kit.tree(scene, [x, 0, z], 2 + r0() * 1.5); tr.children[1].scale.set(0.7, 1.6, 0.7); }
 
+  for (let z = 135; z < 320; z += 13) for (const sx of [-1, 1]) { const tr = kit.tree(scene, [sx * (40 + (z % 3)), 0, z], 2.4); tr.children[1].scale.set(0.7, 1.6, 0.7); }
   // ---------------- stadium bowl builder ----------------
   const tierA = cmat(0xffffff, { map: seatTexture('#3d6fb4', '#5a8bd0'), side: THREE.DoubleSide });
   const tierB = cmat(0xffffff, { map: seatTexture('#c94a3a', '#e0663a'), side: THREE.DoubleSide });
@@ -381,7 +382,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     // door + retractable seats
     const dOpen = prog(t, T0(11) + 0.1, 1.4, ease.inOut) * (1 - prog(t, T0(14) + 0.2, 1.4, ease.inOut));
-    doors.forEach(d => (d.position.y = d.userData.y0 + 11.6 * dOpen));
+    doors.forEach(d => (d.position.y = d.userData.y0 - 12.3 * dOpen));
     const fA = prog(t, T0(11) + 0.1, 1.0) * (1 - prog(t, T0(14) + 0.4, 1.2));
     seatsA.scale.y = Math.max(0.03, 1 - fA); seatsA.position.x = BOWL.r0 + 18 * fA;
     const fB = prog(t, T0(14) + 1.8, 1.0);
@@ -423,10 +424,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (k >= 0.98) { const w = gus.children.filter(o => o.userData.side); w.forEach(p => (p.rotation.x = p.userData.side > 0 ? -0.4 - 0.9 * (0.5 + 0.5 * Math.sin(t * 9)) : 0.15 * p.userData.side)); gus.position.y += Math.abs(Math.sin(t * 4.5)) * 0.25; }
     } else if (t >= T0(17)) {
       gv = true; const k = prog(t, T0(17), 0.8, ease.out);
-      gus.scale.setScalar(2.0);
+      gus.scale.setScalar(2.2);
       gus.position.set(railX + lerp(-3, 0, k), railY + lerp(1.2, 0, k), lerp(-16, 0, k));
-      gus.rotation.set(0, -1.25 + (k > 0.98 ? Math.sin(t * 2.2) * 0.12 : 0), 0);
+      gus.rotation.set(0, 0.3 + (k > 0.98 ? Math.sin(t * 2.2) * 0.12 : 0), 0);
       gus.userData.flap(t, k < 0.98);
+      if (k >= 0.98) { gus.children.filter(o => o.userData.side).forEach(p => (p.rotation.x = p.userData.side * (0.2 + 0.35 * Math.max(0, Math.sin(t * 5)))));  gus.position.y += Math.abs(Math.sin(t * 3)) * 0.08; }
     }
     gus.visible = gv;
   });
@@ -447,9 +449,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(12), (t, u) => { const gx = trayX(t) - 46; return { pos: [gx + lerp(11.5, 9, u), TH + lerp(4.4, 3.8, u), lerp(4.5, 2.5, u)], look: [gx - 8, TH + 6.3, -0.5] }; })
     .follow(T0(13), (t, u) => { const a = lerp(0.3, 1.2, u); return { pos: [Math.sin(a) * 50, lerp(235, 200, u), Math.cos(a) * 50], look: [0, 0, 0] }; })
     .add({ t0: T0(14), from: { pos: [-5, 16, 72], look: [-58, 2, 0] }, to: { pos: [-22, 10, 48], look: [-62, 2, -6] }, push: 0, drift: 0.25 })
-    .add({ t0: T0(15), from: { pos: [58, 5, 250], look: [0, 22, 0] }, to: { pos: [14, 7, 168], look: [0, 26, 0] }, push: 0, drift: 0.2 })
+    .add({ t0: T0(15), from: { pos: [24, 4.6, 262], look: [0, 22, 0] }, to: { pos: [6, 4.2, 170], look: [0, 26, 0] }, push: 0, drift: 0.12 })
     .add({ t0: T0(16), orbit: { center: [0, 0, 0], radius: 320, radius2: 250, height: 70, height2: 42, a0: -0.25, a1: 0.35, lookY: 22 }, push: 0 })
-    .follow(T0(17), (t, u) => { const gp = V3(railX, railY, 0), k = ease.inOut(u); const pos = V3(railX + lerp(12, 5.8, k), railY + lerp(3.8, 2.3, k), lerp(7.5, 3.0, k)); const look = gp.clone().add(V3(-4, lerp(3.4, 2.6, k), -1)); return { pos: pos.toArray(), look: look.toArray() }; });
+    .follow(T0(17), (t, u) => { const gp = V3(railX, railY, 0), k = ease.inOut(u); const a = lerp(1.15, 0.22, k), r = lerp(17.5, 11.2, k); const pos = V3(railX + Math.cos(a) * r, railY + 2.0, Math.sin(a) * r); const look = gp.clone().add(V3(0, lerp(4.95, 4.5, k), 0)); return { pos: pos.toArray(), look: look.toArray() }; });
 
   // weather + HUD after the camera is placed
   dir.post.push(t => {
@@ -488,7 +490,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // framing sanity: Gus shots unobstructed
   const occ = []; [bowlA, endStand, outStand].forEach(g => g.traverse(x => x.isMesh && occ.push(x)));
-  if (!kit.isClear(occ, [railX + 6, railY + 2.4, 3.2], [railX, railY + 1, 0], 0.5)) console.error('sapporo: final Gus shot may be blocked');
+  if (!kit.isClear(occ, [railX + 10, railY + 2.0, 5.2], [railX, railY + 1, 0], 0.5)) console.error('sapporo: final Gus shot may be blocked');
   console.error(`sapporo: ${fans.length} fans, ${stack.length} stacked cars`);
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
 }
