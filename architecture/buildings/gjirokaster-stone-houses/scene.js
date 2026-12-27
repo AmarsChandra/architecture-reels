@@ -296,7 +296,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gusRig.position.set(GG.x - (1 - land) * 6, GG.y + (1 - land) * 4, GG.z + (1 - land) * 4);
       gusRig.rotation.set(0, Math.PI / 2, 0);
       gus.userData.flap(t, land < 0.98);
-      if (u > 1.0 && u < 3.1) { const tg = Math.max(0, Math.sin((u - 1.0) * 7)); gus.rotation.z = 0.12 + 0.32 * tg; gus.position.x = -0.12 * tg; gWings.forEach(w => (w.rotation.x = (0.2 + 0.9 * tg) * w.userData.side)); }
+      if (u > 1.0 && u < 3.1) { const tg = Math.max(0, Math.sin((u - 1.0) * 7)); gus.rotation.z = 0.12 + 0.32 * tg; gus.position.x = -0.12 * tg; gWings.forEach(w => (w.rotation.x = (0.3 + 0.7 * tg + 0.5 * Math.sin(t * 26)) * w.userData.side)); }
       if (u >= 3.1) { const k = prog(t, T0(15) + 3.1, 0.35, ease.out); gus.rotation.z = -0.25 * k + 0.1 * Math.sin(t * 3) * k; gus.position.x = -0.35 * k; }
       showPop(bub, t, T0(15) + 3.1, T0(16)); if (bub.visible) bub.position.set(GG.x + 0.35, GG.y + 1.75, GG.z + 0.5);
     } else bub.visible = false;
@@ -334,11 +334,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S2 low windows: wind + thief
   dir.add({ t0: T0(2), from: { pos: [12, 2.4, 19], look: [1, 2.6, 5] }, to: { pos: [7, 2.2, 13.5], look: [0, 2.6, 5] }, push: 0, drift: 0 });
   // S3-S4 fortress then x-ray inside
-  dir.add({ t0: T0(3), from: { pos: [-11, 4, 20], look: [0, 3, 4] }, to: { pos: [-7, 5.5, 13.5], look: [-0.5, 1.6, 1] }, push: 0, drift: 0 });
+  dir.add({ t0: T0(3), from: { pos: [-11, 4, 20], look: [0, 3, 4] }, to: { pos: [-5.5, 4.6, 10.5], look: [-0.5, 1.4, 1] }, push: 0, drift: 0.3 });
   // S5 side view: two lanes, one floor apart
-  dir.add({ t0: T0(5), from: { pos: [26, 8, 6], look: [0, 4.5, 0] }, to: { pos: [20, 6.5, 3], look: [0, 4.2, 0] }, push: 0, drift: 0 });
+  dir.add({ t0: T0(5), from: { pos: [27, 10, 12], look: [0, 4.5, 0] }, to: { pos: [15, 5.5, 1], look: [0, 4.0, 0] }, push: 0, drift: 0.35 });
   // S6 other side, goats below, people above
-  dir.add({ t0: T0(6), from: { pos: [-24, 10, 8], look: [0, 3.5, 0] }, to: { pos: [-18, 8, -1], look: [0, 3.5, 0] }, push: 0, drift: 0 });
+  dir.add({ t0: T0(6), from: { pos: [-24, 10, 10], look: [0, 3.5, 0] }, to: { pos: [-15, 6.5, -2], look: [0, 3.5, 0] }, push: 0, drift: 0.3 });
   // S7 rise and look down to the far river
   dir.add({ t0: T0(7), from: { pos: [10, 15, 22], look: [0, 4, 4] }, to: { pos: [30, 42, 52], look: [0, -50, 170] }, ease: ease.inOut, push: 0, drift: 0 });
   // S8 rain into the cistern
@@ -346,19 +346,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S9 slabs laid: high orbit over the roof
   dir.add({ t0: T0(9), orbit: { center: [0, G3, 0], radius: 19, radius2: 15, height: 9, height2: 7, a0: 1.2, a1: 2.1, lookY: 1.2 }, push: 0, drift: 0 });
   // S10-S11 the weight
-  dir.add({ t0: T0(10), from: { pos: [12, 17, 16], look: [0, 11, 0] }, to: { pos: [14, 11.5, 15], look: [0, 10.5, 0] }, push: 0, drift: 0 });
+  dir.add({ t0: T0(10), from: { pos: [12, 17, 16], look: [0, 11, 0] }, to: { pos: [12, 11.5, 12], look: [0, 10.5, 0] }, push: 0, drift: 0.35 });
   // S12 x-ray timbers
-  dir.add({ t0: T0(12), from: { pos: [-13, 17, 12], look: [0, 12.5, 0] }, to: { pos: [-10, 14.5, 9], look: [0, 12.8, 0] }, push: 0, drift: 0 });
+  dir.add({ t0: T0(12), from: { pos: [-13, 17, 12], look: [0, 12.5, 0] }, to: { pos: [-8, 14, 7], look: [0, 12.8, 0] }, push: 0, drift: 0.4 });
   // S13-S14 winter floor up to the summer floor
-  dir.add({ t0: T0(13), from: { pos: [-5, 5.5, 17], look: [0, 6.6, 5] }, to: { pos: [-3, 11.5, 19], look: [0, 10, 5] }, ease: ease.linear, push: 0, drift: 0 });
+  dir.add({ t0: T0(13), from: { pos: [-7, 4.0, 14], look: [0, 6.4, 5] }, to: { pos: [-1, 12.5, 15], look: [0, 10, 5] }, ease: ease.linear, push: 0, drift: 0.5 });
   // S15 Gus vs the slab
-  dir.add({ t0: T0(15), from: { pos: [GG.x + 4.6, GG.y + 1.1, GG.z + 1.9], look: [GG.x, GG.y + 1.0, GG.z - 0.4] }, to: { pos: [GG.x + 3.8, GG.y + 1.0, GG.z + 1.4], look: [GG.x, GG.y + 0.95, GG.z - 0.4] }, push: 0, drift: 0 });
+  dir.follow(T0(15), (t, u) => { const th = lerp(0.15, 1.05, ease.cruise(u)), r = lerp(5.0, 3.9, u); return { pos: [GG.x + Math.cos(th) * r, GG.y + 1.2 - 0.2 * u, GG.z + Math.sin(th) * r * 0.8], look: [GG.x, GG.y + 1.0, GG.z - 0.3] }; }, 55);
   // S16 grand orbit: houses pop up the hill, castle on top
   dir.add({ t0: T0(16), orbit: { center: [0, 10, -10], radius: 210, radius2: 160, height: 75, height2: 55, a0: 0.5, a1: -0.15, lookY: 8 }, push: 0, drift: 0 });
   // S17 golden hero
-  dir.add({ t0: T0(17), from: { pos: [21, 1.5, 32], look: [0, 10, -2] }, to: { pos: [15, 2.5, 25], look: [0, 10.5, -2] }, push: 0, drift: 0 });
+  dir.add({ t0: T0(17), from: { pos: [24, 1.2, 34], look: [0, 9, -2] }, to: { pos: [13, 4, 20], look: [0, 10.5, -2] }, push: 0, drift: 0.3 });
   // S18 Gus on the balcony rail, camera moving in alongside
-  dir.add({ t0: T0(18), from: { pos: [GF.x + 3.4, GF.y + 2.0, GF.z + 5.2], look: [GF.x - 0.2, GF.y + 1.9, GF.z] }, to: { pos: [GF.x + 3.0, GF.y + 1.9, GF.z + 4.5], look: [GF.x - 0.2, GF.y + 1.8, GF.z] }, ease: ease.linear, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(18), from: { pos: [GF.x + 4.4, GF.y + 2.2, GF.z + 5.6], look: [GF.x - 0.2, GF.y + 1.9, GF.z] }, to: { pos: [GF.x + 2.6, GF.y + 1.85, GF.z + 4.6], look: [GF.x - 0.2, GF.y + 1.8, GF.z] }, ease: ease.linear, push: 0, drift: 0.45 });
   dir.punch([T0(2) + 0.2, T0(3) + 2.0, T0(5) + 1.6, T0(6) + 0.8, at(/^280/), at(/^28$/), T0(12) + 0.9, T0(15) + 3.1, at(/^castle/i), at(/^heritage/i), T0(17) + 0.4].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // ---------------- sound ----------------

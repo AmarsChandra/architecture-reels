@@ -349,7 +349,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tiles = []; { const len = pathLen(ROUTE); for (let d = 0.5; d < len; d += 1.3) { const p = alongPath(ROUTE, d, new THREE.Vector3()); const m = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.06, 0.85), tileM); m.position.copy(p); m.position.y += 0.02; m.visible = false; scene.add(m); tiles.push({ m, u: d / len }); } }
   const ladders = [];   // little steps over the low parapets
   // ---------------- sun arrows (naive phase) + heat arrows (mud brick) ----------------
-  const sunArrows = [0, 1, 2, 3, 4].map(() => arrow(kit, scene, 0xffb020, 0.75));
+  const sunArrows = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(() => arrow(kit, scene, 0xffb020, 0.75));
   const heatArrows = [0, 1, 2].map(() => arrow(kit, scene, 0xff5a2a, 0.2));
 
   // ---------------- Gus ----------------
@@ -357,7 +357,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const GUSF = V(-5.2, HH + 0.35, -ROWZ + HW / 2 - 0.12);   // finale perch: south parapet of the row-A house at x = -7
 
   // ---------------- particles: heat shimmer + dust ----------------
-  const shimmer = dustCloud(scene, 700, 30, 0.13, 0xfff2d6); shimmer.material.opacity = 0.55;
+  const shimmer = dustCloud(scene, 1500, 24, 0.15, 0xfff2d6); shimmer.material.opacity = 0.55;
   const dust = dustCloud(scene, 900, 34, 0.2, 0xe8c99a);
   const motes = dustCloud(scene, 300, 6, 0.05, 0xfff6d8); motes.material.opacity = 0.9;
 
@@ -448,7 +448,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S2 sun arrows strike the spread-out houses
     sunArrows.forEach((a, k) => {
       const v = inS(t, 2); a.visible = v; if (!v) return;
-      const h = heroes[[9, 10, 2, 3, 11][k]], u = ((t - T0(2)) * 0.8 + k * 0.21) % 1;
+      const h = heroes[[9, 10, 2, 3, 11, 8, 7, 12, 1, 4][k]], u = ((t - T0(2)) * 0.9 + k * 0.137) % 1;
       const tgt = h.g.position.clone().add(V(0, 4 + (k % 2) * 1.5, 0));
       const dirv = V(-0.25, 0.92, 0.3).normalize();
       a.position.copy(tgt).addScaledVector(dirv, lerp(16, 6.5, ease.in(u)));
@@ -535,11 +535,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const fol = (t0, a, b, e = ease.cruise) => dir.follow(t0, (t, u) => { const k = e(u); return { pos: a.pos.map((v, i) => lerp(v, b.pos[i], k)), look: a.look.map((v, i) => lerp(v, b.look[i], k)) }; });
   const cz = ROWZ;   // cut house centre z
   // A · S0 hook: skim low over the palm grove toward the thermometer on the empty plot
-  fol(0, { pos: [128, 2.4, 196], look: [96, 3.4, 144] }, { pos: [14, 5.5, 30], look: [5, 7.5, 13] }, k => 1 - Math.pow(1 - k, 1.7));
+  fol(0, { pos: [128, 2.4, 196], look: [96, 3.4, 144] }, { pos: [14, 5.5, 30], look: [5, 7.5, 13] }, k => 0.45 * k + 0.55 * (1 - Math.pow(1 - k, 2)));
   // B · S1 houses pop up spread across the sand (high, swinging)
-  dir.add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 62, radius2: 50, height: 34, height2: 26, a0: 0.5, a1: 0.05, lookY: 2 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(1), orbit: { center: [4, 0, 4], radius: 44, radius2: 30, height: 22, height2: 13, a0: 0.95, a1: -0.15, lookY: 2 }, push: 0, drift: 0 });
   // C · S2 sun beats down on a lone wall
-  dir.add({ t0: T0(2), orbit: { center: [heroes[9].spread.x - 2, 0, heroes[9].spread.z - 1], radius: 25, radius2: 16, height: 12, height2: 6.5, a0: 1.25, a1: 0.05, lookY: 3.2 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(2), orbit: { center: [heroes[9].spread.x - 2, 0, heroes[9].spread.z - 1], radius: 22, radius2: 14, height: 9, height2: 5, a0: 1.1, a1: -0.35, lookY: 3.8 }, push: 0, drift: 0 });
   // D · S3 packing wall to wall, town rises
   dir.add({ t0: T0(3), orbit: { center: [0, 0, -6], radius: 58, radius2: 44, height: 46, height2: 34, a0: -0.25, a1: 0.45, lookY: 2 }, push: 0, drift: 0 });
   // E · S4 drop into the blazing alley

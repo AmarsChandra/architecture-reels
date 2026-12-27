@@ -1,6 +1,6 @@
 # All videos
 
-409 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+410 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -142,6 +142,7 @@
 | [Great Pyramid of Giza](videos/great-pyramid.mp4) | Giza | c. 2560 BC | 80 s | [source](buildings/great-pyramid/) |
 | [Great Wall of China (Ming wall at Badaling)](videos/great-wall.mp4) | Beijing (Yanqing District) | 1505 | 79 s | [source](buildings/great-wall/) |
 | [Great Zimbabwe (Great Enclosure)](videos/great-zimbabwe.mp4) | near Masvingo, southern Zimbabwe | c. 11th-15th centuries | 78 s | [source](buildings/great-zimbabwe/) |
+| [Guanajuato tunnels](videos/guanajuato-tunnels.mp4) | Guanajuato, Mexico | 1964 | 78 s | [source](buildings/guanajuato-tunnels/) |
 | [Guangzhou Circle](videos/guangzhou-circle.mp4) | Guangzhou | 2013 | 80 s | [source](buildings/guangzhou-circle/) |
 | [Guggenheim Museum Bilbao](videos/guggenheim-bilbao.mp4) | Bilbao | 1997 | 79 s | [source](buildings/guggenheim-bilbao/) |
 | [Guoliang Tunnel](videos/guoliang-tunnel.mp4) | Guoliang village, Huixian, Henan | 1977 | 80 s | [source](buildings/guoliang-tunnel/) |
