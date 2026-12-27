@@ -1,6 +1,6 @@
 # All videos
 
-398 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+399 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -363,6 +363,7 @@
 | [Torre Agbar (now Torre Glòries)](videos/torre-agbar.mp4) | Barcelona | 2005 | 79 s | [source](buildings/torre-agbar/) |
 | [Torre Reforma](videos/torre-reforma.mp4) | Mexico City | 2016 | 79 s | [source](buildings/torre-reforma/) |
 | [Tower Bridge](videos/tower-bridge.mp4) | London, United Kingdom | 1894 | 69 s | [source](buildings/tower-bridge/) |
+| [Tower of Hercules](videos/tower-of-hercules.mp4) | A Coruña | late 1st / early 2nd century AD; restored 1788-1790 | 79 s | [source](buildings/tower-of-hercules/) |
 | [Tower of the Winds](videos/tower-of-the-winds.mp4) | Athens | (not spoken) | 80 s | [source](buildings/tower-of-the-winds/) |
 | [Trellick Tower](videos/trellick-tower.mp4) | London | 1972 | 79 s | [source](buildings/trellick-tower/) |
 | [Troll A platform (concrete gravity base structure, Condeep type)](videos/troll-a-platform.mp4) | Troll gas field, Norwegian North Sea (built at Hinna near Stavanger and at Vats, Norway) | 1995 | 79 s | [source](buildings/troll-a-platform/) |

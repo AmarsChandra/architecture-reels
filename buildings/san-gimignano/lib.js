@@ -84,13 +84,14 @@ export function scroll(parent, lines, w = 30, h = 20) {
   g.fillStyle = '#f1e2bd'; g.fillRect(0, 0, 768, 512);
   g.strokeStyle = '#a8874f'; g.lineWidth = 14; g.strokeRect(20, 20, 728, 472);
   g.fillStyle = '#5b3a1c'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  lines.forEach((l, i) => { g.font = `${i === 0 ? 800 : 700} ${i === 0 ? 92 : 70}px "Poppins"`; g.fillText(l, 384, 120 + i * 112); });
+  lines.forEach((l, i) => { g.font = `${i === 0 ? 800 : 700} ${i === 0 ? 100 : 78}px "Poppins"`; g.fillText(l, 384, 130 + i * 130); });
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   const geo = new THREE.PlaneGeometry(w, h); geo.translate(0, -h / 2, 0);
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide, fog: false }));
-  const rodM = new THREE.MeshStandardMaterial({ color: 0x7a5434, roughness: 0.8 });
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, w + 3, 10), rodM); top.rotation.z = Math.PI / 2;
-  const bot = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, w + 3, 10), rodM); bot.rotation.z = Math.PI / 2;
+  const rodM = new THREE.MeshBasicMaterial({ color: 0x7a5434, fog: false });
+  const rr = h * 0.06;
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(rr, rr, w * 1.1, 10), rodM); top.rotation.z = Math.PI / 2;
+  const bot = new THREE.Mesh(new THREE.CylinderGeometry(rr, rr, w * 1.1, 10), rodM); bot.rotation.z = Math.PI / 2;
   const grp = new THREE.Group(); grp.add(m, top, bot); parent.add(grp);
   grp.userData.unroll = k => { m.scale.y = Math.max(0.001, k); bot.position.y = -h * k; };
   return grp;
