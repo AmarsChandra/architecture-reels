@@ -1,0 +1,28 @@
+{
+ "song": {
+  "title": "Blow the Speaker",
+  "artist": "fakemink",
+  "year": 2026,
+  "audio": "raw/song_tiktok.mp3",
+  "cover": "raw/song_cover.jpg",
+  "color": "#c4512a"
+ },
+ "sample": {
+  "title": "Scheming (Instrumental Slowed)",
+  "artist": "you lost",
+  "year": 2022,
+  "audio": "raw/sample_deezer.mp3",
+  "cover": "raw/sample_cover_type.jpg",
+  "color": "#2f5f8f"
+ },
+ "fixed": {
+  "speed": 1.0,
+  "pitch": -7.0,
+  "map": {
+   "sample_t0": 15.0,
+   "song_t0": 0.0
+  },
+  "evidence": "song TikTok sound, bass-free intro 0-6 s: CQT pitch -7 0.551 vs 0 0.508, +5 0.261, +2 0.235; chroma on intro: pitch class +5 (= -7) best 0.339, 0 not in top 5; speed not resolvable from spectra (0.8-1.26 all 0.545-0.566), played at original speed"
+ },
+ "speed_unverified": true
+}

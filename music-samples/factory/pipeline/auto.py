@@ -65,18 +65,22 @@ def score(sp, p, ks, kg, dec=1):
 base = M.get('speed_hint') or tg / ts
 cands = sorted({round(base * k, 4) for k in (0.5, 2 / 3, 1, 1.5, 2) if 0.6 <= base * k <= 1.7})
 lo, hi = M.get('pitch_range', [-7, 7])
+FX = M.get('fixed')   # {speed, pitch, evidence, map:{sample_t0, song_t0}}: settings measured by hand; skips the search
 best = (-1,)
-for ks, kg in (('vocals', 'vocals'), ('mix', 'music'), ('mix', 'mixg')):
+for ks, kg in (() if FX else (('vocals', 'vocals'), ('mix', 'music'), ('mix', 'mixg'))):
     for sp in cands:
         for p in np.arange(lo, hi + 0.01, 1.0):
             sc = score(sp, p, ks, kg, dec=2)
             if sc > best[0]: best = (sc, sp, p, ks, kg)
-_, SP, p0, KS, KG = best
-fine = [(score(SP, p, KS, KG), p) for p in np.arange(p0 - 1, p0 + 1.01, 1 / 6)]
-S_best, P = max(fine)
-sp_fine = [(score(s, P, KS, KG), s) for s in np.arange(SP * 0.98, SP * 1.021, SP * 0.005)]
-S_best2, SP2 = max(sp_fine)
-if S_best2 > S_best + 0.01: SP, S_best = SP2, S_best2       # only move off the tempo ratio on clear evidence
+if FX:
+    SP, P, KS, KG = float(FX['speed']), float(FX['pitch']), 'mix', 'mixg'; S_best = score(SP, P, KS, KG)
+else:
+    _, SP, p0, KS, KG = best
+    fine = [(score(SP, p, KS, KG), p) for p in np.arange(p0 - 1, p0 + 1.01, 1 / 6)]
+    S_best, P = max(fine)
+    sp_fine = [(score(s, P, KS, KG), s) for s in np.arange(SP * 0.98, SP * 1.021, SP * 0.005)]
+    S_best2, SP2 = max(sp_fine)
+    if S_best2 > S_best + 0.01: SP, S_best = SP2, S_best2       # only move off the tempo ratio on clear evidence
 linked = 12 * np.log2(SP)
 mode = 'varispeed' if abs(P - linked) < 0.35 else 'stretch+pitch'
 controls = {'pitch 0': score(SP, 0.0, KS, KG) if abs(P) > 0.5 else None,
@@ -87,7 +91,9 @@ margin = S_best - ctrl_max
 
 # ---------------------------------------------------------------- 4. locate: the best piece gives both positions
 pc = sorted(pieces(SP, P, KS, KG), reverse=True)
-_, s0, g0 = pc[0]; hits = pc; good = [x for x in pc if x[0] >= S_best * 0.85]
+_, s0, g0 = pc[0]; hits = pc
+if FX and FX.get('map'): s0, g0 = FX['map']['sample_t0'], FX['map']['song_t0']
+good = [x for x in pc if x[0] >= S_best * 0.85]
 dur_s = librosa.get_duration(path=f'{E}/raw/sample.wav'); dur_g = librosa.get_duration(path=f'{E}/raw/song.wav')
 s0 = float(max(0.0, min(s0, dur_s - 7.6))); g0 = float(max(0.0, min(g0, dur_g - 10.1)))
 
@@ -98,13 +104,14 @@ best    speed {SP:.4f} ({pct}%)  pitch {P:+.2f} st  linked {linked:+.2f}  -> {mo
 control {', '.join(f'{k}: {v:.3f}' for k, v in controls.items() if v is not None)}   margin {margin:+.3f}
 locate  sample {s0:.2f}s -> song {g0:.2f}s  ({len(good)} strong pieces of {len(hits)})"""
 print(rep)
-if margin < 0.04:
+if FX: print('FIXED settings from meta.json:', FX.get('evidence', ''))
+elif margin < 0.04:
     print('WEAK: the best transform does not clearly beat the controls. Check sources/sections before going on.'); sys.exit(2)
 
 A = {'sample': {**{k: M['sample'][k] for k in ('title', 'artist', 'year')}, 'bpm': round(ts, 2), 'audio': 'raw/sample.wav'},
      'song': {**{k: M['song'][k] for k in ('title', 'artist', 'year')}, 'bpm': round(tg, 2), 'audio': 'raw/song.wav'},
      'varispeed': round(SP, 4), 'pitch_st': round(float(P), 2), 'mode': mode,
-     'evidence': {'tempo': f'drum-stem comb fit {ts:.2f} -> {tg:.2f} BPM', 'search': rep.splitlines()[1], 'controls': rep.splitlines()[2]},
+     'evidence': {'tempo': f'drum-stem comb fit {ts:.2f} -> {tg:.2f} BPM', 'search': rep.splitlines()[1], 'controls': rep.splitlines()[2], **({'fixed': FX.get('evidence', '')} if FX else {})},
      'map': {'sample_t0': round(s0, 3), 'song_t0': round(g0, 3)}}
 json.dump(A, open(f'{E}/analysis.json', 'w'), indent=1)
 proc_kind = 'sample_vari' if mode == 'varispeed' else 'sample_proc'
@@ -143,13 +150,24 @@ scenes = [
              {'label': M['song']['artist'].upper(), 'tag': M['song']['title'].upper(), 'color': 'song', 'peaks': 'outro', 'range': bpm_g}],
   'stats': [['SPEED', f'{pct}%', 'song'], ['PITCH', st, 'song']], 'cta': 'Which beat should I take apart next?', 'fader': [[0, 1], [4, 0.5]]},
 ]
+if M.get('speed_unverified'):
+    scenes = [x for x in scenes if x.get('step') != 'STEP 1']
+    for x in scenes:
+        if 'stats' in x: x['stats'] = [k for k in x['stats'] if k[0] != 'SPEED']
+        for pn in x.get('panels', []):
+            if pn.get('range', '').endswith('%') or pn.get('range', '').endswith('BPM'): pn['range'] = ''
+            if pn.get('tag') in ('SLOWED', 'SPED UP'): pn['tag'] = 'ORIGINAL'
+        if x.get('step') == 'RECAP': x['title'] = st
+    k = 1
+    for x in scenes:
+        if str(x.get('step', '')).startswith('STEP'): x['step'] = f'STEP {k}'; k += 1
 ep = {'fps': 30, 'tracks': {w: {'title': M[w]['title'], 'artist': M[w]['artist'], 'meta': f"{M[w]['year']} · {round(ts if w == 'sample' else tg)} BPM",
                                'cover': f'img/{w}_cover.jpg', 'color': M[w].get('color', '#2f5f8f' if w == 'sample' else '#c4512a')} for w in ('song', 'sample')},
       'scenes': scenes}
 json.dump(ep, open(f'{E}/episode.json', 'w'), indent=1, ensure_ascii=False)
+speed_txt = '' if M.get('speed_unverified') else f"{pct}% speed" + (f" ({ts:.0f} → {tg:.0f} BPM)" if tempo_ok else '') + ', '
 open(f'{E}/caption.txt', 'w').write(
     f"{M['song']['artist']}'s {M['song']['title']} is built on {M['sample']['artist']}'s {M['sample']['title']} 👀 "
-    f"{pct}% speed" + (f" ({ts:.0f} → {tg:.0f} BPM)" if tempo_ok else '') + ", "
-    f"{st if not same_key else 'same key'}. Which beat should I take apart next? 👇\n\n"
+    + speed_txt + f"{st if not same_key else 'same key'}. Which beat should I take apart next? 👇\n\n"
     f"#{M['song']['artist'].replace(' ', '').lower()} #samplebreakdown #producer #beatmaking\n")
 print('wrote analysis.json, clips.json, episode.json, caption.txt')

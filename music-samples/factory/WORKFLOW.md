@@ -284,3 +284,26 @@ used once its tempo and key match those excerpts (the lesson of the 3%-fast Chak
 - **Grid chop map for intros with no drums:** eighth notes at the song's tempo + Viterbi (`chops_intro.json`). Control: the same map at the wrong pitch.
 - **New clip kinds:** `sample_stretch`, `sample_proc` (rubberband, independent pitch, from `analysis.pitch_st`) and `chop_rebuild` (chops JSON → rebuild, then the real song, levels matched).
 - **Not verifiable with this method:** reversal. CQT frame matching is time-symmetric on sustained notes.
+
+---
+
+## 10. The fakemink batch (auto.py) — lessons
+
+`pipeline/auto.py episodes/<slug>` drafts a whole episode from `meta.json`. Results this batch:
+
+| Episode | Result | What it took |
+|---|---|---|
+| Young Millionaire ← MJ "Give In to Me" | 120%, +3.2 st, varispeed, margin +0.22 | auto.py as is (after switching the search to 4 s sample pieces) |
+| Baklava ← Camera Can't Lie "Losing You" | 119%, +3.5 st stretch+pitch; loop drops 4.2 st at 1:14 | Apple preview was the wrong section (WEAK); Deezer preview worked. Drop found by per-second pitch tracking |
+| Loser Monologue ← Moderat "Therapy" | 72%, −5.7 st, varispeed | Sustained "ahh" barely constrains speed: the tempo-ratio candidates missed it; `speed_hint` at the linked speed scored higher (0.701 vs 0.670) |
+| Blow the Speaker ← you lost "Scheming" | −7 st (pitch class of fliptrace's +5); speed not claimed | 808 masks the sample in every preview; measured only in the bass-free intro of the TikTok sound; `fixed` + `speed_unverified` in meta.json |
+| 51 Ttashpel Pony Ave ← Julia Wolf "Now" | **not made** | The line fakemink loops is outside the only available 30 s preview (Deezer); Apple rate-limited |
+
+Lessons:
+- **The WEAK guard earns its keep.** It stopped three wrong drafts (wrong preview section, wrong speed candidates, masked sample).
+- **Pitch classes a 4th/5th apart tie on harmonic material.** Separate 0 from ±5/±7 with an octave-aware CQT and chroma, on sections without bass.
+- **Pads and drones give no speed information.** Show speed only when tempo or a varispeed link supports it. auto.py only shows BPM when the tempo ratio matches the speed (`tempo_ok`).
+- **Store titles differ** ("51 Ttashpel Pony Ave .", "Scheming (Instrumental Slowed)"). If fetch.py finds nothing, search Deezer loosely and read the result list.
+- **The TikTok official sound** (60 s, from any video using it; `itemStruct.music.playUrl`) is a second source when previews miss.
+- **Covers:** prefer the artist's own art (Apple album search, SoundCloud artwork of the artist's upload) over compilations; with none, use a type-only cover, never a fan upload's art.
+- meta.json options: `speed_hint`, `pitch_range`, `fixed: {speed, pitch, evidence, map}`, `speed_unverified`.
