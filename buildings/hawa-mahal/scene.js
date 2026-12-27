@@ -448,7 +448,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.scale.set(0.42 * puff, 0.42 * puff, 0.42 * puff);
       gus.userData.flap(t, k1 < 0.98);
     } else if (t >= T0(18) - 0.01) {
-      gOn = true; gus.scale.setScalar(0.62);
+      gOn = true; gus.scale.setScalar(0.82);
       const k = prog(t, T0(18), 0.45, ease.out);
       gus.position.set(lerp(1.4, 0.0, k), 0.1 + lerp(0.9, 0, k), 1.2);
       gus.rotation.y = -Math.PI / 2 + 0.55 + Math.sin(t * 2.2) * 0.12;
@@ -489,7 +489,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(18)) {
       const head = new THREE.Vector3(); gus.updateMatrixWorld(); gus.localToWorld(head.set(0.7, 1.25, 0));
       const r = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), u = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
-      next.position.copy(head).addScaledVector(r, 0.3).addScaledVector(u, -0.16);
+      next.position.copy(head).addScaledVector(r, 0.32).addScaledVector(u, -0.2);
       vis(next, t, T0(18) + 0.4, 1e9); if (next.visible) pop(next, t, T0(18) + 0.4);
     } else next.visible = false;
   };
@@ -513,10 +513,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // final: push toward Gus on the hero bay's cap, Gus low in frame (below the caption band)
   dir.follow(T0(18), (t, u) => {
     const g = new THREE.Vector3(); gus.updateMatrixWorld(); gus.getWorldPosition(g); g.y += 0.4;
-    const d = lerp(6.0, 4.2, ease.cruise(u));
+    const d = lerp(5.0, 3.8, ease.cruise(u));
     const v = V3(0.42, 0.10, 1).normalize();
     const pos = g.clone().addScaledVector(v, d);
-    const look = g.clone().add(V3(0.25, 0.25 * d, 0));
+    const look = g.clone().add(V3(0.3, 0.28 * d, 0));
     return { pos: pos.toArray(), look: look.toArray() };
   });
 

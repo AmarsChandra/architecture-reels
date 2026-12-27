@@ -19,6 +19,12 @@
    "source": "https://en.wikipedia.org/wiki/Hawa_Mahal"
   },
   {
+   "claim": "Rounded: about 50 ft is 15.2 m, spoken as 'about fifteen metres'",
+   "value": 15,
+   "source": "derived from the 50 ft (15 m) height on https://en.wikipedia.org/wiki/Hawa_Mahal",
+   "derived": true
+  },
+  {
    "claim": "The top three floors are only one room thick",
    "source": "https://en.wikipedia.org/wiki/Hawa_Mahal"
   },

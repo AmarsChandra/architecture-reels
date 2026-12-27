@@ -1,6 +1,6 @@
 # All videos
 
-350 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+351 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -195,6 +195,7 @@
 | [Louvre Abu Dhabi](videos/louvre-abu-dhabi.mp4) | Abu Dhabi |  | 78 s | [source](buildings/louvre-abu-dhabi/) |
 | [Louvre Pyramid](videos/louvre-pyramid.mp4) | Paris | 1989 | 80 s | [source](buildings/louvre-pyramid/) |
 | [Lucy the Elephant](videos/lucy-the-elephant.mp4) | Margate City, New Jersey | 1881 | 69 s | [source](buildings/lucy-the-elephant/) |
+| [Lærdal Tunnel](videos/laerdal-tunnel.mp4) | Between Lærdal and Aurland, Vestland, Norway (E16, the main Oslo–Bergen road) | 2000 | 81 s | [source](buildings/laerdal-tunnel/) |
 | [Machu Picchu](videos/machu-picchu.mp4) | Peru (near Cusco) | 1450 | 79 s | [source](buildings/machu-picchu/) |
 | [Mackinac Bridge](videos/mackinac-bridge.mp4) | Straits of Mackinac, Michigan (Mackinaw City to St. Ignace) | 1957 | 81 s | [source](buildings/mackinac-bridge/) |
 | [Maeslantkering (Maeslant storm surge barrier)](videos/maeslantkering.mp4) | Rotterdam (Hoek van Holland) | 1997 | 78 s | [source](buildings/maeslantkering/) |

@@ -263,7 +263,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const RS = 3, roadN = Math.floor(roadPath.L / RS);
   const roadMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), kit.mat(0x4a4e54), roadN); roadMesh.receiveShadow = true; scene.add(roadMesh);
   const _o = new THREE.Object3D();
-  for (let i = 0; i < roadN; i++) { const a = roadPath.at(i * RS), b = roadPath.at(i * RS + RS); _o.position.copy(a).lerp(b, 0.5); _o.lookAt(b); _o.scale.set(7, 0.5, RS + 0.6); _o.updateMatrix(); roadMesh.setMatrixAt(i, _o.matrix); }
+  for (let i = 0; i < roadN; i++) { const a = roadPath.at(i * RS), b = roadPath.at(i * RS + RS); _o.position.copy(a).lerp(b, 0.5); _o.lookAt(b); _o.scale.set(12, 0.5, RS + 0.6); _o.updateMatrix(); roadMesh.setMatrixAt(i, _o.matrix); }
   const RX = 60, railPath = makePath([[RX, H(RX, 168) + 1.2, 168], ...Array.from({ length: 60 }, (_, k) => { const z = 160 - k * 10; return [RX, H(RX, z) + 1.2, z]; }), [RX, H(RX, -428) + 1.2, -428]]);
   const RN = Math.floor(railPath.L / 2.5);
   const sleepers = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), kit.mat(0x6b5240), RN), rails = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), kit.mat(0x8e959c, { metalness: 0.5 }), RN * 2);
@@ -320,13 +320,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wrap = (v, c, C) => c - C / 2 + ((((v - c + C / 2) % C) + C) % C);
   function snowUpdate(t, cam) {
     const storm = t >= T0(14) && t < T0(15);
-    const level = cam.position.y < 190 ? 0 : storm ? 1 : 0.55;
+    const level = cam.position.y < 190 ? 0 : storm || t >= T0(15) ? 1 : 0.8;
     const n = Math.floor(SN * level); snow.count = n; if (!n) return;
     const wv = storm ? V3(70, -4, 10) : V3(20, -4, 7), len = storm ? 5 : 1.8, C = 70;
     for (let i = 0; i < n; i++) {
       const b = sb[i];
       _o.position.set(wrap(b[0] + wv.x * t * b[3], cam.position.x, C), wrap(b[1] + wv.y * t * b[3], cam.position.y, C), wrap(b[2] + wv.z * t * b[3], cam.position.z, C));
-      _o.lookAt(_o.position.clone().add(wv)); _o.scale.set(1, 1, len * b[3]); _o.updateMatrix(); snow.setMatrixAt(i, _o.matrix);
+      const near = clamp((_o.position.distanceTo(cam.position) - 3) / 3);
+      _o.lookAt(_o.position.clone().add(wv)); _o.scale.set(near + 1e-3, near + 1e-3, len * b[3] * near + 1e-3); _o.updateMatrix(); snow.setMatrixAt(i, _o.matrix);
     }
     snow.instanceMatrix.needsUpdate = true;
   }
@@ -341,13 +342,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   L('≈ 1,000 m', [0, 40, 232], 9, (wordIn(1, /^1/) ?? T0(1) + 1.5) - 0.1, T1(1) + 0.12);
   L('DEAD END', [0, 352, -438], 20, T0(2) + 2.6, T1(2) + 0.12, red);
   L('2,300 m', [0, Hl + 30, -196], 8, (wordIn(4, /^2/) ?? T0(4) + 2) - 0.1, T1(4) + 0.12);
-  L('NO FOOTING', [ITP.x, ITP.y + 27, ITP.z + 6], 6, T0(5) + 1.2, T1(5) + 0.12, red);
+  L('NO FOOTING', [ITP.x, ITP.y + 27, ITP.z + 6], 6, T0(5) + 1.2, T0(5) + 3.0, red);
   const lblKm = L('≈ 2.9 km', [0, 0, 0], 3.2, (wordIn(7, /^3/) ?? T0(7) + 1.4) - 0.1, T0(8));
   L('0 TOWERS', [3, 440, -400], 16, T0(8) + 0.4, T1(8) + 0.12);
-  L('30 WORKERS', [SPX, TOPY + 19, SPZ], 4.5, (wordIn(10, /^30/) ?? T0(10) + 0.8) - 0.1, T1(10) + 0.12);
+  L('30 WORKERS', [SPX, TOPY + 12, SPZ], 4.5, (wordIn(10, /^30/) ?? T0(10) + 0.8) - 0.1, T1(10) + 0.12);
   L('42 m', [16, 548, -634], 6, (wordIn(12, /^42/) ?? T0(12) + 2.5) - 0.1, T1(12) + 0.12);
   const huff = kit.bubble(scene, 'huff... puff...', [0, 0, 0], 2.2); huff.visible = false; huff.name = 'huff';
-  L('1,000 m DROP', [SPX - 22, TOPY + 9, SPZ], 3, (wordIn(15, /^1/) ?? T0(15) + 2.5) - 0.1, T1(15) + 0.12);
+  L('1,000 m DROP', [SPX - 22, TOPY + 6.5, SPZ], 2.6, (wordIn(15, /^1/) ?? T0(15) + 2.5) - 0.1, T1(15) + 0.12);
   L('3 × 12 mm', [SPX - 19, TOPY + 6.8, SPZ - 1], 1.3, (wordIn(16, /^12/) ?? T0(16) + 1) - 0.1, T1(16) + 0.12);
   HUDL('THIN AIR', -0.45, 0.82, 0.085, T0(14) + 0.1, T1(14) + 0.12);
   HUDL('DEEP COLD', 0.45, 0.82, 0.085, (wordIn(14, /cold/i) ?? T0(14) + 1) - 0.1, T1(14) + 0.12);
@@ -359,7 +360,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ======================= helpers =======================
   const pop = (o, t, t0, dur = 0.4) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));
   const showIf = (o, c) => { o.visible = c; };
-  const cab1Pos = (t, k) => { const n = (t - (T0(3) + 1.3)) / 5.6; let s = n <= 1 ? clamp(n) : 1 - Math.abs(((n - 1) / 3) % 2 - 1); if (k) s = 1 - s; const p = path1[k]; return p.at(ease.smooth(clamp(s)) * p.L); };
+  const cab1Pos = (t, k) => { const n = (t - (T0(3) + 1.3)) / (T1(4) - 0.3 - T0(3) - 1.3); let s = n <= 1 ? clamp(n) : 1 - Math.abs((((n - 1) / 3) + 1) % 2 - 1); if (k) s = 1 - s; const p = path1[k]; return p.at(ease.smooth(clamp(s)) * p.L); };
   function spanU(t) {
     if (t < T0(7)) return 0.02;
     if (t < T1(8)) return lerp(0.03, 0.8, (t - T0(7)) / (T1(8) - T0(7)));
@@ -483,7 +484,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera));
   const top = V3(SPX, TOPY + 10, SPZ);
   // S0 hook: skim the rooftops and forest, then rise to the needle
-  const hook = new THREE.CatmullRomCurve3([V3(70, 22, 430), V3(52, 24, 340), V3(40, 30, 240), V3(34, 66, 130), V3(34, 140, 20), V3(40, 238, -100), V3(48, 318, -250), V3(56, 410, -370), V3(62, 462, -440)]);
+  const hook = new THREE.CatmullRomCurve3([V3(70, 22, 430), V3(52, 24, 340), V3(40, 30, 240), V3(34, 66, 130), V3(34, 150, 20), V3(40, 256, -100), V3(48, 318, -250), V3(56, 410, -370), V3(62, 462, -440)]);
   dir.follow(0, (t, u) => {
     const k = 0.55 * u + 0.45 * u * u;
     const pos = hook.getPointAt(clamp(k)), ahead = hook.getPointAt(clamp(k + 0.08)).add(V3(-6, -16, 0));
@@ -505,7 +506,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S6 rope leaps the gap; camera rides behind the growing tip
   dir.follow(T0(6), t => {
     const k = prog(t, T0(6) + 0.2, D(6) * 0.8, ease.inOut), tipU = Math.max(0.05, k);
-    const pos = spanPt(Math.max(0, tipU - 0.22)).add(V3(30, 16, 26)), look = spanPt(tipU).lerp(top, 0.25 * k);
+    const pos = spanPt(Math.max(0, tipU - 0.22)).add(V3(34, 30, 40)), look = spanPt(tipU).lerp(top, 0.25 * k);
     return { pos: pos.toArray(), look: look.toArray() };
   });
   // S7-S8 ride alongside the cabin, then pull wide to see the whole span
@@ -516,13 +517,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: pos.toArray(), look: look.toArray() };
   });
   // S9-S10 orbit the bare needle; builders arrive
-  dir.add({ t0: T0(9), orbit: { center: [SPX, TOPY - 6, SPZ], radius: 46, radius2: 36, height: 20, height2: 12, a0: 0.25, a1: -0.95, lookY: 12 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(9), orbit: { center: [SPX, TOPY - 6, SPZ], radius: 36, radius2: 44, height: -34, height2: 16, a0: 0.45, a1: -1.25, lookY: 10 }, push: 0, drift: 0 });
   // S11-S12 cutaway, camera outside
   dir.add({ t0: T0(11), orbit: { center: [2, 512, -632], radius: 92, radius2: 78, height: 30, height2: 18, a0: 1.05, a1: 1.75, lookY: 22 }, push: 0, drift: 0 });
   // S13 Gus races the cabin
   dir.follow(T0(13), (t, uu) => {
     const c = spanPt(spanU(t), RO), k = sm(uu * 1.25 - 0.35);
-    const pos = c.clone().add(V3(22, 2, 22)).lerp(V3(25, 534.5, -589), k), look = c.clone().add(V3(3, -6, 0)).lerp(GUS_RAIL.clone().add(V3(-4, 0, -2)), k);
+    const pos = c.clone().add(V3(22, 2, 22)).lerp(V3(23.5, 533.5, -594), k), look = c.clone().add(V3(3, -6, 0)).lerp(GUS_RAIL.clone().add(V3(-4, 0, -2)), k);
     return { pos: pos.toArray(), look: look.toArray() };
   });
   // S14 wind on the station
@@ -532,7 +533,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S16-S17 glass layers, then from below as tourists step in
   dir.follow(T0(16), t => {
     const k1 = clamp((t - T0(16)) / (T0(17) - T0(16))), k2 = clamp((t - T0(17)) / (T0(18) - T0(17)));
-    const P0 = V3(SPX - 32, TOPY + 6, SPZ + 9), P1 = V3(SPX - 27, TOPY + 2, SPZ + 6), P2 = V3(SPX - 26.5, TOPY - 3, SPZ + 8);
+    const P0 = V3(SPX - 33, TOPY + 7, SPZ + 15), P1 = V3(SPX - 28, TOPY + 3, SPZ - 7), P2 = V3(SPX - 27, TOPY - 3.5, SPZ + 9);
     const pos = t < T0(17) ? P0.lerp(P1, k1) : P1.clone().lerp(P2, ease.smooth(k2) * 0.8 + k2 * 0.2);
     const look = V3(SPX - 18, TOPY + 2.2, SPZ).lerp(V3(SPX - 17, TOPY + 2.5, SPZ), k2);
     return { pos: pos.toArray(), look: look.toArray() };
@@ -542,7 +543,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19 push toward Gus on the rail, Gus held at ~72% of the frame height
   const gOut = V3(0.62, 0.0, 0.78).normalize();
   dir.follow(T0(19), (t, uu) => {
-    const d = lerp(18, 14.5, uu), a = 0.1 * (uu - 0.5);
+    const d = lerp(18, 14.5, uu), a = 0.5 * (uu - 0.5);
     const out = gOut.clone().applyAxisAngle(V3(0, 1, 0), a);
     const gc = GF.clone().add(V3(0, 0.95, 0));
     const pos = gc.clone().addScaledVector(out, d).add(V3(0, d * 0.16, 0));
