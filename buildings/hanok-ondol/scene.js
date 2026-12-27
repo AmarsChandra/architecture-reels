@@ -79,7 +79,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tileTex = tileTexture(), thatchTex = thatchTexture(), plankTex = plankTexture(), jangTex = jangpanTexture();
   const thatchMat = new THREE.MeshStandardMaterial({ map: thatchTex, roughness: 1, side: THREE.DoubleSide, flatShading: true });
   const snowRoofMat = new THREE.MeshStandardMaterial({ color: 0xf3f6f9, roughness: 1, side: THREE.DoubleSide, flatShading: true });
-  const tileMat = new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.8, side: THREE.DoubleSide, flatShading: true });
+  const tileMat = new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.8, side: THREE.FrontSide, flatShading: true });
+  const tileMat2 = new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.8, side: THREE.DoubleSide, flatShading: true });
   const plankMat = new THREE.MeshStandardMaterial({ map: plankTex, roughness: 0.85 });
   const jangMat = new THREE.MeshStandardMaterial({ map: jangTex, roughness: 0.6, emissive: 0xff7a1a, emissiveIntensity: 0 });
 
@@ -139,7 +140,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const perimFront = kit.box(house, [4.8, 0.55, 0.2], C.stoneD, [-2.4, 0.4, 2.3]);
   kit.box(house, [0.2, 0.55, 4.8], C.stoneD, [-4.7, 0.4, 0]); kit.box(house, [0.2, 0.55, 4.8], C.stoneD, [-0.1, 0.4, 0]);
   // flue channels (gorae): 5 rows; ridges between; sloped channel bottoms; glow segments
-  const ROWS = [-1.6, -0.8, 0, 0.8, 1.6], XA = -4.4, XB = -0.7, YA = 0.42, YB = 0.68, NSEG = 8;
+  const ROWS = [-1.6, -0.8, 0, 0.8, 1.6], XA = -4.4, XB = -0.7, YA = 0.42, YB = 0.76, NSEG = 8;
   const bottomY = x => lerp(YA, YB, clamp((x - XA) / (XB - XA)));
   const slopeA = Math.atan2(YB - YA, XB - XA);
   const ridgeList = [];
@@ -278,6 +279,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tileGeo = shortGeo.clone();
   tileGeo.morphAttributes.position = [deepGeo.getAttribute('position').clone()];
   const tileRoof = new THREE.Mesh(tileGeo, tileMat); tileRoof.castShadow = true; tileRoof.morphTargetInfluences = [0]; house.add(tileRoof);
+  const under = new THREE.Mesh(tileGeo, new THREE.MeshStandardMaterial({ color: 0x8a5a34, roughness: 0.9, side: THREE.BackSide, flatShading: true })); under.morphTargetInfluences = tileRoof.morphTargetInfluences; tileRoof.add(under);
   const ridgeCap = kit.box(house, [17.2 - 8, 0.35, 0.45], 0x3c3f44, [-2.4, 6.1, 0]);
   const EAVE_Z = 4.0, EAVE_Y = 3.4 + 0.25;
 
@@ -287,7 +289,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   wallRun(-17, -9, 12, -9); wallRun(12, -9, 12, 12); wallRun(-17, -9, -17, 12); wallRun(-17, 12, -5, 12); wallRun(1, 12, 12, 12);
   instBoxes(scene, kit.mat(0xffffff, { unique: true }), cw);
   for (const x of [-5, 1]) kit.box(scene, [0.4, 2.6, 0.4], C.wood, [x, 0, 12]);
-  const gateRoof = new THREE.Mesh(hipRoofGeo({ cx: -2, cz: 12, halfLen: 3.8, D: 1.2, ridgeY: 3.6, eaveY: 2.6, p: 1.6, lift: 0.4, nx: 20, nz: 8 }), tileMat); gateRoof.castShadow = true; scene.add(gateRoof);
+  const gateRoof = new THREE.Mesh(hipRoofGeo({ cx: -2, cz: 12, halfLen: 3.8, D: 1.2, ridgeY: 3.6, eaveY: 2.6, p: 1.6, lift: 0.4, nx: 20, nz: 8 }), tileMat2); gateRoof.castShadow = true; scene.add(gateRoof);
   kit.box(scene, [4, 0.5, 2.4], C.stone, [7.5, 0, -6]);
   for (let k = 0; k < 7; k++) { const j = new THREE.Mesh(new THREE.SphereGeometry(0.34 + (k % 3) * 0.08, 10, 8), kit.mat(0x5a3626, { roughness: 0.5 })); j.scale.set(1, 1.25, 1); j.position.set(6.1 + (k % 4) * 0.9, 0.85, -6.6 + Math.floor(k / 4) * 1.0); j.castShadow = true; scene.add(j); }
   const persimmon = mkTree(-12.5, 5.5, 1.15, true);
@@ -333,6 +335,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const steam = puffs(scene, 14, 0xffffff);
   const soot = puffs(scene, 30, 0x2a2826);
   const airWisp = puffs(scene, 30, 0xffffff, { geo: new THREE.BoxGeometry(0.06, 0.06, 0.06) });
+  const motes = puffs(scene, 40, 0xffa040, { geo: new THREE.OctahedronGeometry(0.05, 0), emissive: 0xff7a1a, ei: 1.2 });
+  const refLine = kit.rod(scene, [XA + 0.2, YA + 0.2, 0.3], [XB - 0.2, YA + 0.2, 0.3], 0.015, 0, { material: new THREE.MeshBasicMaterial({ color: 0xffffff }) });
   const rowPath = rz => [[-6.0, 0.3, 0], [-4.6, 0.5, 0], [XA, bottomY(XA) + 0.18, rz], [XB, bottomY(XB) + 0.14, rz], [-0.4, 0.5, rz], [-0.4, 0.45, -2.3], [CHX, 0.35, CHZ], [CHX, CHTOP, CHZ]];
   const rowPaths = ROWS.map(rowPath);
 
@@ -481,7 +485,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // channels visible only once ondol exists
     [ridgesBack, ridgesFront, chanBack, chanFront, glowM].forEach(o => (o.visible = ondolBuilt));
     const section = si === 8;
-    ridgesFront.visible = ondolBuilt && !section; chanFront.visible = ondolBuilt && !section; perimFront.visible = !section;
+    ridgesFront.visible = ondolBuilt && !section; chanFront.visible = ondolBuilt; perimFront.visible = !section;
     glowM.visible = ondolBuilt;
     // glow wave
     if (si === 4) { const xf = lerp(XA - 0.3, XB + 0.3, prog(t, wChannels4 - 0.2, 1.6, ease.linear)); setGlow(g => clamp((xf - g.x) / 0.6)); }
@@ -494,16 +498,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // fires
     const roomFireK = si >= 1 && si <= 3 ? (si === 3 ? 1 : 1) : 0;
     let fp = [-2.4, 1.0, 0];
-    if (si === 3) { const k = prog(t, wMove, 1.3, ease.inOut); const a = [-2.4, 1.0, 0], b = [-5.85, 0.12, 0]; fp = [lerp(a[0], b[0], k), lerp(a[1], b[1], k) + Math.sin(k * Math.PI) * 0.6, 0]; }
+    if (si === 3) { const k = prog(t, wMove, 1.3, ease.inOut); const a = [-2.4, 1.0, 0], b = [-6.12, 0.08, 0]; fp = [lerp(a[0], b[0], k), lerp(a[1], b[1], k) + Math.sin(k * Math.PI) * 0.6, 0]; }
     roomFire.visible = si >= 1 && si <= 3;
     roomFire.position.set(...fp); roomFire.userData.set(t, roomFireK * (si === 3 ? lerp(1.1, 0.75, prog(t, wMove, 1.3)) : 1.1));
     if (si === 3) roomFire.scale.setScalar(lerp(1.1, 0.6, prog(t, wMove, 1.3))); else roomFire.scale.setScalar(1.1);
     const boxOn = si >= 4 && si !== 9 && si !== 11 && si < 12 || si === 16 && t > wLit - 0.2 || si === 9 && t < T0(9) + 1.4;
-    boxFire.visible = boxOn; boxFire.position.set(-5.85, 0.12, 0); boxFire.userData.set(t, si === 9 ? 1 - prog(t, T0(9) + 0.2, 1.2) : 1);
+    boxFire.visible = boxOn; boxFire.position.set(-6.12, 0.08, 0); boxFire.userData.set(t, si === 9 ? 1 - prog(t, T0(9) + 0.2, 1.2) : 1);
     if (si === 3 && t > wMove + 1.3) roomFire.visible = false;
     if (si === 3 && t > wMove + 1.2) { boxFire.visible = true; boxFire.userData.set(t, 1); }
     fireLight.position.set(roomFire.visible ? fp[0] : -6.2, (roomFire.visible ? fp[1] : 0.3) + 0.6, 0.3);
-    fireLight.intensity = (roomFire.visible ? 3.0 : boxFire.visible ? 1.6 : 0) * (1 + 0.15 * Math.sin(t * 17));
+    fireLight.intensity = (roomFire.visible ? 3.0 : boxFire.visible ? 0.9 : 0) * (1 + 0.15 * Math.sin(t * 17));
     warmDisc.visible = si === 2 || si === 1; warmDisc.material.opacity = si === 2 ? 0.35 + 0.15 * prog(t, wOne2 - 0.3, 0.5) + 0.06 * Math.sin(t * 9) : 0.3;
     frostMat.opacity = si === 2 ? 0.55 * prog(t, wOne2 - 0.3, 0.6) : 0;
     frosts.forEach(f => (f.visible = si === 2));
@@ -513,11 +517,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     table.visible = si === 6;
     sleepers.forEach(v => (v.visible = si === 11)); quilts.forEach((q, k) => { q.visible = si === 11; q.scale.y = 1 + 0.08 * Math.sin(t * 1.5 + k); });
     cook.visible = si === 3 || si === 7 || si === 4 || si === 5;
-    const cw7 = si === 7 && t > wPour ? 1 : 0;
+    const cw7 = si === 7 && t > T0(7) + 0.3 ? 1 : 0;
     cook.userData.arms.forEach((a, i) => (a.rotation.z = cw7 ? -1.8 + Math.sin(t * 14 + i * 2) * 0.6 : si === 3 ? -0.6 : 0));
-    cook.position.set(si === 7 ? -6.9 - (cw7 ? prog(t, wPour, 1.0) * 1.2 : 0) : -6.9, 0.04, si === 7 ? -1.5 : 0.7);
+    cook.position.set(si === 7 ? -6.9 - (cw7 ? prog(t, T0(7) + 0.3, 2.5) * 1.2 : 0) : -6.9, 0.04, si === 7 ? -1.5 : 0.7);
     cook.rotation.y = si === 7 ? (cw7 ? 2.6 : 0.6) : 0.4;
-    yardFolk.forEach((v, k) => { v.visible = si === 12 || si === 19; v.rotation.y = -Math.PI / 2 + 0.4 * (k - 1); const fan = si === 12 && t > wSummer + 0.4; v.userData.arms[0].rotation.x = 0; v.userData.arms[0].rotation.z = fan ? -2.0 + Math.sin(t * 16 + k) * 0.5 : 0; fans[k].visible = si === 12; if (si === 19) { v.position.x = -9 + k * 4 + (t - T0(19)) * 0.8; v.userData.walk(t); } else { v.position.x = -8 + k * 4.5; v.userData.walk(t, false); } });
+    yardFolk.forEach((v, k) => { v.visible = si === 12 || si === 19; v.rotation.y = -Math.PI / 2 + 0.4 * (k - 1); const fan = si === 12 && t > wSummer + 0.4; v.userData.arms[0].rotation.x = 0; v.userData.arms[0].rotation.z = fan ? -2.0 + Math.sin(t * 16 + k) * 0.5 : 0; fans[k].visible = si === 12; if (si === 19) { v.position.x = -9 + k * 4 + (t - T0(19)) * 0.8; v.position.z = 4.6 + k * 0.4; v.userData.walk(t); } else { v.position.x = -8 + k * 4.5; v.position.z = 7.5 - k * 0.6; v.userData.walk(t, false); } });
 
     // village lane (hook)
     laneFolk.forEach((f, k) => { const x = -70 + (((f.x0 + 70 + f.dir * t * 1.6) % 140) + 140) % 140; f.v.position.set(x, 0, f.z); f.v.rotation.y = f.dir > 0 ? 0 : Math.PI; f.v.userData.walk(t * 1.2); f.v.userData.body.rotation.z = -0.25; f.v.visible = si === 0; });
@@ -553,12 +557,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const flowStart = si === 4 ? wChannels4 - 0.6 : -100;
     chanSmoke.visible = flowing && [4, 5, 8].includes(si);
     chanSmoke.userData.update(t, (i, tt) => {
-      const r = i % 5, ph = Math.floor(i / 5) / 14;
+      const r = si === 8 ? 2 : i % 5, ph = si === 8 ? i / 70 : Math.floor(i / 5) / 14;
       const sp = si === 8 ? 0.16 : 0.22;
       const f = ((tt * sp + ph) % 1);
       const age = tt - flowStart; if (age < f / sp) return null;
       const p = along(rowPaths[r], f * 0.86);
-      if (si === 8 && r !== 2) return null;
       return [p[0], p[1], p[2], (si === 8 ? 0.2 : 0.17) + 0.05 * Math.sin(i + tt * 3)];
     });
     const chimOn = (si === 5 || si === 4 && t > wChannels4 + 1.6) || si === 9 || (si === 16 && t > wLit) || si === 19 || si === 20 || si === 12 || si === 13 || si === 14;
@@ -582,13 +585,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // backdraft
     backSmoke.visible = si === 7;
     backSmoke.userData.update(t, (i, tt) => {
-      const born = wLazy + 0.2 + i * 0.07; if (tt < born) return null;
+      const born = T0(7) + 0.15 + i * 0.075; if (tt < born) return null;
       const age = tt - born, f = Math.min(1, age / 2.2);
-      return [-6.15 - f * 2.0 - Math.sin(i) * 0.3 * f, 0.35 + f * 1.6 + Math.sin(i * 1.7) * 0.4 * f, Math.sin(i * 2.3) * 0.9 * f + f * 0.8, 0.18 + f * 0.45];
+      return [-6.15 - f * 2.2 - Math.sin(i) * 0.4 * f, 0.35 + f * 1.8 + Math.sin(i * 1.7) * 0.5 * f + Math.sin(tt * 3 + i) * 0.08, Math.sin(i * 2.3) * 1.1 * f + f * 0.6, 0.18 + f * 0.55];
     });
     // steam from the pot
     steam.visible = si === 3 && t > wCook - 0.3 || si === 4 || si === 7;
     steam.userData.update(t, (i, tt) => { const f = ((tt * 0.5 + i / 14) % 1); return [-5.45 + Math.sin(i * 2 + tt) * 0.15, 1.1 + f * 1.8, Math.cos(i * 3 + tt) * 0.15, 0.1 + f * 0.25]; });
+    motes.visible = (si === 5 && t > wRadiator - 0.3) || si === 6 || si === 11;
+    motes.userData.update(t, (i, tt) => { const f = ((tt * 0.3 + i / 40) % 1); return [FX0 + 0.2 + ((i * 0.37) % 1) * (FX1 - FX0 - 0.4) + Math.sin(tt + i) * 0.1, 1.05 + f * 1.6, FZ0 + 0.2 + ((i * 0.61) % 1) * (FZ1 - FZ0 - 0.4), 1 - f * 0.7]; });
+    refLine.visible = si === 8 && t > wSlope + 0.2;
     // soot cloud off Gus
     soot.visible = si === 16 && t > wSoot;
     // air wisps through paper doors (S17)
@@ -648,7 +654,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.popScale(bGus, t >= BG.a && t < BG.b ? popK(t, BG.a, 0.3) : 0);
     bGus.position.set(CHX + 0.35, CHTOP + 0.85, CHZ + 0.1);
     kit.popScale(bNext, t >= BN.a ? popK(t, BN.a, 0.3) : 0);
-    bNext.position.set(GUS_FINAL.x + 0.42, GUS_FINAL.y + 0.32, GUS_FINAL.z + 0.05);
+    bNext.position.set(GUS_FINAL.x + 0.45, GUS_FINAL.y + 0.2, GUS_FINAL.z + 0.05);
   });
 
   // ---------------- camera ----------------
@@ -682,9 +688,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S6 family on the warm floor
   dir.follow(T0(6), (t, u) => { const a = lerp(0.75, -0.55, u); return { pos: [-2.4 + Math.sin(a) * 3.3, 2.05 - 0.2 * u, Math.cos(a) * 3.3], look: [-2.4, 1.35, 0] }; });
   // S7 backdraft in the kitchen
-  dir.follow(T0(7), (t, u) => ({ pos: seg([-8.9, 1.5, 3.4], [-8.2, 1.2, 2.2], u), look: seg([-6.0, 0.6, 0], [-6.3, 0.9, 0.2], u) }));
+  dir.follow(T0(7), (t, u) => { const a = lerp(-0.25, -1.25, u), R = lerp(3.0, 2.1, u); return { pos: [-6.1 - Math.cos(a) * R, lerp(1.5, 1.0, u), -Math.sin(a) * R], look: [-6.4, lerp(0.7, 0.85, u), lerp(0.2, -0.3, u)] }; });
   // S8 section through the floor: smoke drifts uphill
-  dir.follow(T0(8), (t, u) => ({ pos: seg([-4.6, 1.15, 3.1], [-0.9, 1.0, 2.3], u), look: seg([-4.0, 0.5, 0], [-1.2, 0.68, 0], u) }));
+  dir.follow(T0(8), (t, u) => ({ pos: seg([-3.9, 1.25, 3.3], [-1.6, 1.2, 2.9], u), look: seg([-3.2, 0.5, 0], [-1.9, 0.56, 0], u) }));
   // S9 winter night outside, the fire dies
   dir.follow(T0(9), (t, u) => ({ pos: seg([9, 3.0, 13], [3.5, 2.2, 9.0], u), look: seg([-3.5, 2.2, 0], [-3.0, 2.0, 0], u) }));
   // S10-S11 slabs + clay from above, then down to the sleepers
@@ -709,13 +715,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 paper doors
   dir.follow(T0(17), (t, u) => ({ pos: seg([-5.8, 2.0, 5.8], [-0.6, 1.9, 5.2], ease.inOut(u)), look: seg([-3.6, 2.0, 2.4], [-1.6, 1.9, 2.4], ease.inOut(u)) }));
   // S18 modern apartments: rise up the x-rayed block
-  dir.follow(T0(18), (t, u) => ({ pos: [CX - 14 + u * 22, lerp(3, 30, ease.inOut(u)), lerp(34, 40, u)], look: [CX - 6 + u * 10, lerp(10, 28, ease.inOut(u)), 0] }));
+  dir.follow(T0(18), (t, u) => ({ pos: [CX - 30 + u * 34, lerp(4, 18, ease.inOut(u)), lerp(46, 58, u)], look: [CX - 8 + u * 10, lerp(14, 20, ease.inOut(u)), 0] }));
   // S19 golden hero
-  dir.follow(T0(19), (t, u) => { const a = lerp(-0.8, 0.25, u), R = lerp(20, 10.5, u); return { pos: [-2.4 + Math.sin(a) * R, lerp(7.5, 3.4, u), 1 + Math.cos(a) * R], look: [-2.0, lerp(3.0, 2.6, u), 0] }; });
+  dir.follow(T0(19), (t, u) => { const a = lerp(-0.8, 0.25, u), R = lerp(19, 8.5, u); return { pos: [-2.4 + Math.sin(a) * R, lerp(7.5, 3.4, u), 1 + Math.cos(a) * R], look: [-2.0, lerp(3.0, 2.6, u), 0] }; });
   // S20 Gus on the maru edge, camera gliding in alongside
   const gc = GUS_FINAL.clone().add(new THREE.Vector3(0, 0.6 * GS, 0));
   dir.follow(T0(20), (t, u) => {
-    const d = lerp(2.75, 2.45, u), a = lerp(0.35, -0.12, u);
+    const d = lerp(3.15, 2.85, u), a = lerp(0.35, -0.12, u);
     const pos = [gc.x + Math.sin(a) * d, gc.y + 0.55, gc.z + Math.cos(a) * d];
     return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.05, -0.44) };
   });

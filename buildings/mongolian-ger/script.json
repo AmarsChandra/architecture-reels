@@ -1,0 +1,92 @@
+{
+ "slug": "mongolian-ger",
+ "title": "How the Mongolian ger was designed",
+ "sentences": [
+  {
+   "text": "You herd animals on the steppe, and move house several times a year.",
+   "visual": "fast low run alongside a galloping herd of horses and sheep on rolling grassland, riders, grass tufts whipping past"
+  },
+  {
+   "text": "Winter nights hit minus forty, and out here the wind never stops.",
+   "visual": "steppe turns to snow, blizzard streaks, herder hunched, label -40 °C"
+  },
+  {
+   "text": "So you start simple, with a light cloth tent you can pitch anywhere.",
+   "visual": "small ridge tent pops up on the snowy steppe, pegs hammered"
+  },
+  {
+   "text": "Small problem. The first gust rips it loose, and the cold walks right in.",
+   "visual": "tent flaps violently, rips free and tumbles away, family shivers"
+  },
+  {
+   "text": "So you build a solid wooden hut instead, warm and heavy and strong.",
+   "visual": "log hut rises log by log, smoke from chimney"
+  },
+  {
+   "text": "Trouble is, when the grass runs out, your house can't follow the herd.",
+   "visual": "herd walks off into the distance, hut stays put, grass turns brown, bubble 'Wait!'"
+  },
+  {
+   "text": "Here's the twist. Your wall is a lattice that folds flat and opens like a gate.",
+   "visual": "close: folded bundle of crossed laths scissors open into a long lattice, label KHANA"
+  },
+  {
+   "text": "Five of them stand in a circle, tied to a wooden door frame.",
+   "visual": "five lattice panels stand up one by one into a ring, orange door frame, label 5 WALLS"
+  },
+  {
+   "text": "Then thin roof poles lean in, up to a crown ring at the top.",
+   "visual": "crown ring lifted, red roof poles slot in one by one like spokes"
+  },
+  {
+   "text": "But the poles all push outward, and try to shove the walls apart.",
+   "visual": "walls bulge outward, red arrows, frame wobbles"
+  },
+  {
+   "text": "Easy fix. A tight band wraps the lattice top, so the walls can't spread.",
+   "visual": "band wraps around wall top, glows, walls snap back; labels COMPRESSION ring / TENSION band"
+  },
+  {
+   "text": "Then you wrap it in thick felt, with waterproof canvas on top.",
+   "visual": "felt panels wrap the frame, white canvas cover drops over, ropes tied"
+  },
+  {
+   "text": "Its round, low shape lets wind slide around it, not slam into it.",
+   "visual": "blizzard wind streaks curve around the dome, flat hut next to it gets hammered"
+  },
+  {
+   "text": "Now the fun part. A stove sits in the middle, its chimney poking through the crown.",
+   "visual": "x-ray interior: stove glows, chimney rises through crown, smoke puffs, warm glow spreads"
+  },
+  {
+   "text": "The crown lets in light and air, and its sunbeam creeps around like a clock.",
+   "visual": "crown flap pulls open, sunbeam patch sweeps around the floor"
+  },
+  {
+   "text": "In winter you add felt, and in summer you roll the wall bottoms up.",
+   "visual": "felt layers stack on, snow; then summer grass, wall skirt rolls up, breeze streaks through"
+  },
+  {
+   "text": "Gus the pigeon perches on a folded wall, and when it opens, so do his legs.",
+   "visual": "Gus on folded lattice, lattice opens, his feet slide apart into the splits, bubble 'Ow!'"
+  },
+  {
+   "text": "For the grand finale, no nails, no foundations, so it packs onto three camels, and goes back up in an hour or two.",
+   "visual": "ger collapses into bundles that stack onto three camels, caravan walks to a new camp, ger pops back up, label 1-2 HRS"
+  },
+  {
+   "text": "Even today, nearly four in ten households here still live in one.",
+   "visual": "many gers dotted across the valley, smoke, herds, label 4 IN 10 HOMES"
+  },
+  {
+   "text": "And that, my friend, is how you design a Mongolian ger in Mongolia.",
+   "visual": "golden hour hero orbit of the ger, title MONGOLIAN GER",
+   "say": "And that, my friend, is how you design a Mongolian gair in Mongolia."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a felt bundle near the door, camera glides in, bubble Next?",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}
