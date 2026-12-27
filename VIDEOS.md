@@ -1,6 +1,6 @@
 # All videos
 
-359 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+361 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -176,6 +176,7 @@
 | [Kunsthaus Graz](videos/kunsthaus-graz.mp4) | Graz | 2003 | 81 s | [source](buildings/kunsthaus-graz/) |
 | [Kurobe Dam](videos/kurobe-dam.mp4) | Toyama Prefecture (Kurobe River gorge, Northern Alps / Hida Mountains), Japan | 1963 | 80 s | [source](buildings/kurobe-dam/) |
 | [Kuwait Towers](videos/kuwait-towers.mp4) | Kuwait City | 1979 | 80 s | [source](buildings/kuwait-towers/) |
+| [Kyoto Station](videos/kyoto-station.mp4) | Kyoto |  | 80 s | [source](buildings/kyoto-station/) |
 | [L'Hemisfèric](videos/hemisferic.mp4) | Valencia | 1998 | 68 s | [source](buildings/hemisferic/) |
 | [La Grande Arche de la Défense](videos/grande-arche.mp4) | Puteaux (La Défense), near Paris, France | 1989 | 72 s | [source](buildings/grande-arche/) |
 | [La Muralla Roja](videos/la-muralla-roja.mp4) | Manzanera, Calpe, Spain | 1973 | 74 s | [source](buildings/la-muralla-roja/) |
@@ -360,6 +361,7 @@
 | [Winchester Mystery House](videos/winchester-mystery-house.mp4) | San Jose, California, USA | 1886 | 72 s | [source](buildings/winchester-mystery-house/) |
 | [Windcatchers of Yazd](videos/yazd-windcatchers.mp4) | Yazd, Iran | 2017 | 80 s | [source](buildings/yazd-windcatchers/) |
 | [Xanadu House (Kissimmee)](videos/xanadu-house.mp4) | Kissimmee, Florida, USA | 1983 | 71 s | [source](buildings/xanadu-house/) |
+| [Yokohama International Passenger Terminal (Osanbashi Pier)](videos/yokohama-osanbashi-terminal.mp4) | Yokohama |  | 80 s | [source](buildings/yokohama-osanbashi-terminal/) |
 | [Zeitz MOCAA (Zeitz Museum of Contemporary Art Africa)](videos/zeitz-mocaa.mp4) | Cape Town | 2017 | 79 s | [source](buildings/zeitz-mocaa/) |
 | [Zhangjiajie Grand Canyon Glass Bridge](videos/zhangjiajie-glass-bridge.mp4) | Zhangjiajie (Hunan, China) | 2016 | 79 s | [source](buildings/zhangjiajie-glass-bridge/) |
 | [Øresund Bridge (Øresund Fixed Link: bridge, Peberholm island and Drogden tunnel)](videos/oresund-bridge.mp4) | Copenhagen (Denmark) - Malmö (Sweden) | 2000 | 80 s | [source](buildings/oresund-bridge/) |

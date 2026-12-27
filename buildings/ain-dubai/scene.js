@@ -338,7 +338,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   H('1,750 PEOPLE', at(/^1$|^1,?750/, T0(16) + 2.5, T0(16)), T0(17), 0.74, 0.11);
   H('PER TURN', at(/^1$|^1,?750/, T0(16) + 2.5, T0(16)) + 0.3, T0(17), -0.62, 0.075);
   H('AIN DUBAI', T0(17) + 0.4, T0(18), 0.78, 0.14);
-  H('Dubai', T0(17) + 0.9, T0(18), 0.58, 0.07);
+  H('Dubai', T0(17) + 0.9, T0(18), 0.4, 0.07);
 
   // ---------------- timeline ----------------
   const pop = (o, t, t0, dur = 0.45) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));
@@ -354,7 +354,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // ---- hook ----
     const hook = t < T0(1);
     buoys.forEach((b, n) => { b.visible = hook; b.position.y = WY + 0.3 + Math.sin(t * 2.4 + n) * 0.3; b.rotation.z = Math.sin(t * 1.7 + n) * 0.15; });
-    racers.forEach((r, n) => { r.visible = hook; r.position.set(HX + [-4, 4, 0][n], WY + 1.2 + Math.sin(t * 3 + n) * 0.2, -470 + t * (40 + n * 9) + n * 30); r.rotation.y = -Math.PI / 2; });
+    racers.forEach((r, n) => { r.visible = hook; r.position.set(HX + [-5.5, 5.5, -5.5][n], WY + 1.2 + Math.sin(t * 3 + n) * 0.2, -405 + t * (44 + n * 6) + n * 40); r.rotation.y = -Math.PI / 2; });
     const ph = prog(t, 0.8, 2.0, ease.out);
     pole.visible = t < T0(1) + 0.2; pole.scale.set(1, Math.max(0.01, 252 * ph), 1);
     pole.material.map.repeat.set(1, Math.max(0.05, 252 * ph / 160));
@@ -418,7 +418,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     yard.visible = t >= T0(6) && t < T0(8);
     yardWorkers.forEach((p, n) => { p.position.y = 1.5 + Math.abs(Math.sin(t * 7 + n)) * 0.2; p.position.x = -215 + ((n * 7 + t * 1.5) % 50); });
     yardTrucks.forEach((c, n) => { c.position.x = -230 + ((n * 30 + t * 6) % 110); });
-    cranes.visible = t >= T0(7) + 1.0 && t < T0(10);
+    cranes.visible = t >= T0(8) - 0.2 && t < T0(10);
     if (cranes.visible) {
       const hp = HUBPOS(t);
       setBoom(booms[0], hp.clone().add(V3(-6, 40, 0)), hp.clone().add(V3(-6, 6, 0)));
@@ -447,7 +447,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const c = camera.position;
       sandP.forEach(([a, b, cc, sp], n) => {
         const x = -260 + (((a * 520 + t * 90 * sp) % 520) + 520) % 520;
-        sand.userData.put(n, x, 2 + b * 120, -200 + cc * 260, 9 * sp * stormK, 0.35, 0.35);
+        sand.userData.put(n, x * 0.6 - 30, 2 + b * 110, -170 + cc * 70, 7 * sp * stormK, 0.8, 0.8);
       });
     }
 
@@ -465,20 +465,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     let gOn = false;
     if (gagOn) {
       gOn = true;
-      const perch = gagPt(t, GUSF).add(V3(0, 0.35, 0));
+      const perch = gagPt(t, GUSF).add(V3(0, -0.12, 0));
       const kL = prog(t, T0(15), 1.1, ease.out);
       if (kL < 1) { gus.position.copy(perch.clone().add(V3(lerp(26, 0, kL), lerp(10, 0, kL), lerp(14, 0, kL)))); gus.userData.flap(t, true); gus.rotation.set(0, Math.PI * 0.85, 0); }
       else {
         gus.position.copy(perch); gus.rotation.set(0, Math.PI * 0.5 + 0.35 + (t > strumT - 0.4 && t < strumT + 0.2 ? -0.3 : 0), 0);
         gus.userData.flap(t, between(t, strumT - 0.25, strumT + 0.1));
-        if (t > strumT) gus.position.y += Math.abs(Math.sin((t - strumT) * 19)) * 0.5 * Math.exp(-(t - strumT) * 1.4);
+        if (t > strumT) gus.position.y += Math.abs(Math.sin((t - strumT) * 19)) * 0.18 * Math.exp(-(t - strumT) * 1.4);
       }
     }
     notes.forEach((n, q) => {
       const tq = strumT + 0.1 + q * 0.35; n.visible = gagOn && t >= tq;
-      if (n.visible) { const g = gagPt(t, GUSF - 0.12 - q * 0.08); n.position.copy(g.add(V3(q * 1.5 - 2, 2 + (t - tq) * 3.5, 1.5))); pop(n, t, tq); }
+      if (n.visible) { n.position.copy(gus.position.clone().add(V3(-3.2 - q * 1.5, 1.6 + q * 0.9 + (t - tq) * 1.2, 0.6))); pop(n, t, tq); }
     });
-    twang.visible = gagOn && t >= strumT + 0.05; if (twang.visible) { twang.position.copy(gagPt(t, GUSF - 0.2).add(V3(-3, 4, 2))); pop(twang, t, strumT + 0.05); }
+    twang.visible = gagOn && t >= strumT + 0.05; if (twang.visible) { twang.position.copy(gus.position.clone().add(V3(1.2, 2.2, 0.4))); pop(twang, t, strumT + 0.05); }
     // ---- Gus on the cabin roof (S18) ----
     if (t >= T0(18) - 0.02) {
       gOn = true; gus.position.copy(endRoof(t)); gus.rotation.set(0, -0.35 + Math.sin(t * 2.0) * 0.18, 0); gus.userData.flap(t, false);
@@ -493,9 +493,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: race low down the buoy lane beside the speedboats, then tilt up the growing pole
   dir.follow(0, (t, u) => {
     const k = clamp(t / T1(0));
-    const z = lerp(-430, -150, ease.cruise(k)), y = lerp(2.2, 14, ease.in(k));
+    const z = lerp(-430, -170, ease.cruise(k)), y = lerp(2.2, 30, ease.in(k));
     const sway = Math.sin(t * 2.2) * 2.5;
-    const lookY = lerp(4, 150, ease.inOut(clamp((t - 2.2) / 3.4)));
+    const lookY = lerp(4, 62, ease.inOut(clamp((t - 2.2) / 3.4)));
     return { pos: [HX + sway, y, z], look: [lerp(HX + 6, 0, k), lookY, lerp(z + 60, 0, ease.inOut(clamp((t - 2.0) / 3.0)))] };
   });
   // S1 classic wheel rises: swing in from over the channel
@@ -529,9 +529,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(17), (t, u) => { const k = ease.cruise(u), a = lerp(-0.25, -0.6, k), r = lerp(260, 330, k); return { pos: [Math.sin(a) * r, lerp(20, 45, k), -Math.cos(a) * r], look: [0, lerp(118, 128, k), 0] }; });
   // S18 push toward Gus on his cabin roof (Gus low in frame, skyline behind)
   dir.follow(T0(18), (t, u) => {
-    const g = endRoof(t).add(V3(0, 0.9, 0)), k = ease.cruise(u), d = lerp(24, 13, k), a = lerp(0.45, 0.2, k);
+    const g = endRoof(t).add(V3(0, 0.9, 0)), k = ease.cruise(u), d = lerp(15, 8.5, k), a = lerp(0.45, 0.2, k);
     const pos = V3(g.x + Math.sin(a) * d, g.y + 0.6, g.z + Math.cos(a) * d);
-    return { pos: pos.toArray(), look: [g.x - 0.12 * d, g.y + 0.2 * d, g.z] };
+    return { pos: pos.toArray(), look: [g.x - 0.12 * d, g.y + 0.27 * d, g.z] };
   });
 
   // post-camera overlays: HUD labels, Gus bubbles kept out of the caption band
@@ -540,7 +540,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(18) + 0.5) {
       gus.updateMatrixWorld(); const head = V3(); gus.localToWorld(head.set(0.75, 1.35, 0));
       const [hx, hy] = toScreen(head, cam);
-      placeHud(next, cam, hx + 0.1, Math.min(hy - 0.02, -0.38), 0.075, prog(t, T0(18) + 0.5, 0.4, ease.back));
+      placeHud(next, cam, hx + 0.1, Math.min(hy - 0.02, -0.38), 0.09, prog(t, T0(18) + 0.5, 0.4, ease.back));
     } else next.visible = false;
     [twang, warn, ...notes].forEach(b => bandGuard(cam, b));
   });

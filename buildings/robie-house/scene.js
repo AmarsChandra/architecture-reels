@@ -124,7 +124,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 8; n++) { const lane = n % 2, c = kit.car(scene, [0, 0, 0], P.cars[(n * 5 + 1) % 7], lane ? Math.PI / 2 : -Math.PI / 2); cross.push({ c, lane, z0: n * 61, v: 9 + (n % 3) * 1.5 }); }
   on(t => {
     traffic.forEach(o => { const s = ((o.x0 + o.v * t) % 460 + 460) % 460 - 230; o.c.position.set(o.lane ? -s : s, 0, o.lane ? 18.6 : 21.4); o.c.rotation.y = o.lane ? Math.PI : 0; });
-    cross.forEach(o => { const s = ((o.z0 + o.v * t) % 460 + 460) % 460 - 230; o.c.position.set(o.lane ? -36.4 : -39.6, 0, o.lane ? s : -s); o.c.visible = !(t >= T0(10) - 0.1 && t < T0(11) && Math.abs(s) < 16); });
+    cross.forEach(o => { const s = ((o.z0 + o.v * t) % 460 + 460) % 460 - 230; o.c.position.set(o.lane ? -36.4 : -39.6, 0, o.lane ? s : -s); o.c.visible = !(((t >= T0(10) - 0.1 && t < T0(11)) || (t >= T0(8) - 0.1 && t < T0(9))) && Math.abs(s) < 22); });
   });
   // pedestrians on the sidewalks
   const peds = [];
@@ -422,11 +422,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(4), (t, u) => { const a = lerp(-0.95, 0.55, ease.cruise(u)), r = lerp(30, 24, u); return { pos: [2 + Math.sin(a) * r, lerp(34, 24, u), 4 + Math.cos(a) * r], look: [2, 0, 1] }; });
   dir.add({ t0: T0(5), from: { pos: [-3.2, 1.4, -8.6], look: [-0.5, 1.9, -13.4] }, to: { pos: [1.5, 2.3, -10.6], look: [0.8, 2.1, -13.4] }, push: 0.04, drift: 0.2 });
   dir.follow(T0(6), (t, u) => { const x = lerp(-5.4, 1.2, ease.cruise(u)), z = lerp(-10.8, -12.3, u * u), y = lerp(2.4, 1.8, u); return { pos: [x, y, z], look: [x + lerp(1.0, 2.2, u * u), lerp(2.2, 1.9, u), -13.4] }; });
-  dir.add({ t0: T0(8), from: { pos: [-31.5, 0.9, 16.5], look: [-25, 3.2, 3] }, to: { pos: [-33, 1.3, 9.5], look: [-24, 3.5, 1] }, push: 0.05, drift: 0.25 });
+  dir.follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-43, -31.5, k), lerp(1.0, 1.6, k), lerp(15.5, 9.0, k)], look: [lerp(-27, -24, k), lerp(3.0, 3.4, k), lerp(4, 1, k)] }; });
   dir.add({ t0: T0(9), orbit: { center: [-4, 0, 0], radius: 40, radius2: 30, height: 22, height2: 15, a0: -0.9, a1: -0.25, lookY: 1.5 }, push: 0 });
-  dir.add({ t0: T0(10), from: { pos: [-45, 3.6, 8.5], look: [-18, 1.6, 3.2] }, to: { pos: [-37.5, 2.3, 3.6], look: [-18, 1.4, 3.0] }, push: 0.03, drift: 0.12 });
+  dir.follow(T0(10), (t, u) => { const k = ease.cruise(u), a = lerp(0.6, 0.08, k), r = lerp(22, 14.5, k); return { pos: [-19 - Math.cos(a) * r, lerp(4.2, 2.3, k), 2.5 + Math.sin(a) * r], look: [-19, 1.4, 2.8] }; });
   dir.add({ t0: T0(11), orbit: { center: [-5, 0, 0], radius: 28, radius2: 18, height: 20, height2: 11, a0: 1.0, a1: -0.35, lookY: 0.6 }, push: 0 });
-  dir.add({ t0: T0(13), from: { pos: [7, 1.6, 16.6], look: [-3, 2.0, 2] }, to: { pos: [-1, 4.2, 15.6], look: [7, 1.6, 3] }, push: 0.04, drift: 0.1 });
+  dir.follow(T0(13), (t, u) => { const k = ease.out(u), m = ease.smooth(u); return { pos: [lerp(14, -1, k), lerp(1.6, 4.2, m), lerp(16.8, 15.6, u)], look: [lerp(-4, 7, m), lerp(2.0, 1.6, m), lerp(2, 3, m)] }; });
   dir.follow(T0(15), (t, u) => { const x = lerp(-21, 11, ease.cruise(u)); return { pos: [x, 5.3, 10.5], look: [x + 6.5, 5.1, 4.3] }; });
   dir.follow(T0(16), (t, u) => { const g = perch; const a = lerp(-1.25, -0.2, ease.cruise(u)), d = lerp(8.5, 4.2, ease.cruise(u)); return { pos: [g.x + Math.sin(a) * d, g.y + lerp(2.4, 1.1, u), g.z + Math.cos(a) * d], look: [g.x, g.y + 0.8, g.z] }; });
   dir.follow(T0(17), (t, u) => { const x = lerp(-33, 6, ease.cruise(u)); return { pos: [x, 4.6, 23.2], look: [x + 7, 4.4, 2] }; });
@@ -434,7 +434,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19: push in toward Gus, side view, camera north of him looking south over the street; Gus held at ~74% height
   const endCam = (t, u) => {
     const g = perch.clone().add(V3(0, 0.55 * GS, 0));
-    const d = lerp(7.4, 4.3, ease.cruise(u)), a = lerp(1.0, 0.5, u);
+    const d = lerp(9.0, 4.3, ease.cruise(u)), a = lerp(-0.3, 0.55, ease.cruise(u));
     const pos = g.clone().add(V3(Math.sin(a) * d * -1, 0.24 * d, -Math.cos(a) * d));
     const f = g.clone().sub(pos).normalize();
     const right = f.clone().cross(V3(0, 1, 0)).normalize(), up = right.clone().cross(f).normalize();
