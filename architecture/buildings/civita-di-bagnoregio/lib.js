@@ -53,7 +53,7 @@ export function height(x, z) {
   return y;
 }
 
-const TUFFC = [0xd4a86a, 0xc39a5f, 0xdcb57a, 0xb88c55, 0xcda36b, 0xe0bd85].map(h => new THREE.Color(h));
+const TUFFC = [0xdcae6c, 0xa47a46, 0xe8c78e, 0x8f653a, 0xcf9e5e, 0xf0d39e].map(h => new THREE.Color(h));
 const CLAY = [0xbdb8ad, 0xaeaaa0, 0xc8c4ba, 0xa19e95, 0xb6b2a6].map(h => new THREE.Color(h));
 const SCRUB = [0x8a9a5c, 0x7c8f52, 0x96a464].map(h => new THREE.Color(h));
 const FIELD = [0xb9c27a, 0xa7b96a, 0x9fb064, 0xc8c288, 0x93a95e].map(h => new THREE.Color(h));

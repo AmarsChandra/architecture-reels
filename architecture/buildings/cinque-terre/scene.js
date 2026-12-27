@@ -157,7 +157,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cracks = [];
   crackPts.forEach(line => { for (let k = 0; k < line.length - 1; k++) cracks.push({ r: kit.rod(wallPiv, [-0.03, line[k][0], line[k][1]], [-0.03, line[k + 1][0], line[k + 1][1]], 0.06, 0, { material: crackM }), k }); });
   const chunks = [0, 1, 2, 3, 4].map(i => kit.box(wallPiv, [0.7, 0.6, 0.8], 0, [0, 0, 0], { material: morWall.material }));
-  const jets = L.puffs(rig, 140, 0x58b4f4, { geo: new THREE.SphereGeometry(0.11, 6, 4), emissive: 0x2f80d0, ei: 0.5 });
+  const jets = L.puffs(rig, 220, 0x58b4f4, { geo: new THREE.SphereGeometry(0.13, 6, 4), emissive: 0x2f80d0, ei: 0.5 });
   const refLineM = kit.mat(0xffffff, { unique: true, emissive: 0xffffff, emissiveIntensity: 0.6 });
   const refLine = []; for (let k = 0; k < 6; k++) refLine.push(kit.rod(rig, [-0.85, 0.2 + k * 0.8, 2.7], [-0.85, 0.6 + k * 0.8, 2.7], 0.05, 0, { material: refLineM }));
   const angRod = kit.rod(rig, [-0.85, 0.05, 2.7], [-0.05, 4.4, 2.7], 0.07, 0, { material: kit.mat(0xffd84a, { unique: true, emissive: 0xffc020, emissiveIntensity: 0.6 }) });
@@ -350,7 +350,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       jets.visible = !s4 || burst > 0;
       if (jets.visible) jets.userData.update(t, (i) => {
         if (s4) { const tt = ((t - T0(4) - 2.45) * 1.2 + i * 0.013) % 1; if (t < T0(4) + 2.45) return null; return [-0.8 - tt * 3.5, 1.5 + (i % 7) * 0.35 - tt * tt * 3, -2.2 + (i % 11) * 0.42, 0.9 + (1 - tt)]; }
-        const stoneI = i % 18, r = Math.floor(stoneI / 3), c = stoneI % 3; const gy = 0.75 + r * 0.75 * 0.75; if (gy > lvl - 0.1) return null;
+        const stoneI = i % 30, r = Math.floor(stoneI / 3), c = stoneI % 3; const gy = 0.75 + r * 0.75 * 0.75; if (gy > lvl - 0.1) return null;
         const tt = ((t * 1.5 + i * 0.137) % 1);
         return [-0.85 - tt * 1.1, gy - tt * tt * 1.6, -1.7 + c * 1.6 + (i % 2) * 0.3, 1.1 - tt * 0.4];
       });
@@ -485,7 +485,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(2), from: { pos: [-22, 12, 8], look: [12, 14, -2] }, to: { pos: [-16, 5, 2], look: [4, 6, -4] }, ease: ease.inOut, push: 0, drift: 0.3 })
     .add({ t0: T0(3), from: { pos: [-14, 10, 22], look: [14, 18, 2] }, to: { pos: [-6, 22, 16], look: [20, 26, -2] }, ease: ease.inOut, push: 0, drift: 0.3 })
     .add({ t0: T0(4), from: { pos: [-46, 7.5, 46.5], look: [-34, 6, 53.3] }, to: { pos: [-43.5, 6.6, 47.8], look: [-34, 5.8, 53.3] }, ease: ease.linear, push: 0, drift: 0.35 })
-    .add({ t0: T0(5), orbit: { center: [-34, 4, 53], radius: 12, radius2: 8.5, height: 2.0, height2: 3.6, a0: -2.75, a1: -1.55, lookY: 2.2 }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: T0(5), orbit: { center: [-34, 4, 53], radius: 10, radius2: 8, height: 1.6, height2: 3.6, a0: -3.05, a1: -1.55, lookY: 2.2 }, ease: ease.linear, push: 0, drift: 0 })
     .add({ t0: T0(7), from: { pos: [8, 30, 26], look: [22, 24, 6] }, to: { pos: [2, 24, 8], look: [18, 22, 0] }, ease: ease.inOut, push: 0, drift: 0.3 })
     .add({ t0: T0(8), orbit: { center: [30, 20, 0], radius: 190, radius2: 160, height: 60, height2: 95, a0: -1.0, a1: -1.9, lookY: 6 }, push: 0 })
     .add({ t0: T0(9), from: { pos: [-4, 13.5, -20], look: [6, 13.5, -12] }, to: { pos: [5, 19, -21], look: [14, 18.5, -12] }, ease: ease.linear, push: 0, drift: 0.15 })

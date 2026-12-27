@@ -384,7 +384,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.set(GF.x, GF.y + Math.abs(Math.sin(t * 4)) * 0.03, GF.z);
       gus.rotation.set(0, 1.15 + Math.sin(t * 2.1) * 0.08, 0);
       gWings.forEach(w => (w.rotation.x = (0.15 + 0.1 * Math.max(0, Math.sin(t * 5))) * w.userData.side));
-      nextB.position.set(GF.x - 0.2, GF.y + 0.95, GF.z - 1.2); showPop(nextB, t, T0(17) + 0.5, 1e9);
+      nextB.position.set(GF.x - 0.1, GF.y + 0.62, GF.z - 1.3); showPop(nextB, t, T0(17) + 0.5, 1e9);
     }
     gus.visible = gOn;
   });
@@ -396,7 +396,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.shake = t => { const k = shakeK(t); return [k * 1.2 * Math.sin(t * 47), k * 0.9 * Math.sin(t * 53 + 1), k * 1.2 * Math.sin(t * 41 + 2)]; };
   const cp = (th, y, off) => cliffAt(th, y, off).toArray();
   // S0 hook: fast low run along the crumbling south face
-  dir.follow(0, (t, u) => { const th = hookTh(t); return { pos: cp(th, -26 + 8 * u, 13), look: cp(th + 0.4, -16, 0) }; }, 62);
+  dir.follow(0, (t, u) => { const th = hookTh(t), r = rimR(th) + 3.5, th2 = th + 0.42, r2 = rimR(th2) - 4; return { pos: [Math.cos(th) * r, 7 - 3 * u, Math.sin(th) * r], look: [Math.cos(th2) * r2, -9, Math.sin(th2) * r2] }; }, 64);
   // S1 wide orbit of the mesa
   dir.add({ t0: T0(1), orbit: { center: [0, -40, 0], radius: 225, radius2: 170, height: 45, height2: 32, a0: 3.85, a1: 2.9, lookY: -30 }, push: 0 });
   // S2 aerial over the town as it grows
@@ -428,7 +428,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S16 golden hero: up the bridge to the town
   dir.add({ t0: T0(16), from: { pos: [GX + 140, 4, -70], look: [GX - 30, -8, 0] }, to: { pos: [GX + 70, 0, -40], look: [GX - 30, -3, 0] }, push: 0, drift: 0.3 });
   // S17 Gus on the parapet, camera moving in alongside him
-  dir.add({ t0: T0(17), from: { pos: [GF.x + 7.2, GF.y + 3.4, GF.z - 4.4], look: [GF.x - 1.5, GF.y + 2.0, GF.z + 0.4] }, to: { pos: [GF.x + 6.0, GF.y + 3.1, GF.z - 3.6], look: [GF.x - 1.5, GF.y + 1.9, GF.z + 0.4] }, ease: ease.linear, push: 0, drift: 0.4 });
+  dir.add({ t0: T0(17), from: { pos: [GF.x + 8.9, GF.y + 3.9, GF.z - 5.4], look: [GF.x - 1.5, GF.y + 3.3, GF.z + 0.4] }, to: { pos: [GF.x + 7.8, GF.y + 3.6, GF.z - 4.7], look: [GF.x - 1.5, GF.y + 3.1, GF.z + 0.4] }, ease: ease.linear, push: 0, drift: 0.4 });
   dir.punch([T0(3), T0(4), at(/1695/), T0(8), at(/1963/), at(/1965/), at(/^300/), at(/^seven/i), T0(14) + 1.3, at(/^150/), T0(16) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // ---------------- sound ----------------

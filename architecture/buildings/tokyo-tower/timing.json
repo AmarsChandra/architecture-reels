@@ -1,0 +1,119 @@
+{
+ "duration": 80.781,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.209,
+   "text": "Your job: send one TV signal to a whole megacity, from one mast."
+  },
+  {
+   "i": 1,
+   "t0": 4.329,
+   "t1": 8.478,
+   "text": "In the nineteen fifties, Tokyo fears TV masts sprouting on every rooftop."
+  },
+  {
+   "i": 2,
+   "t0": 8.598,
+   "t1": 11.714,
+   "text": "So you start simple: one tall steel pole in the middle of town."
+  },
+  {
+   "i": 3,
+   "t0": 11.834,
+   "t1": 17.073,
+   "text": "Small problem: to reach homes a hundred and fifty kilometers away, the antenna must sit high."
+  },
+  {
+   "i": 4,
+   "t0": 17.193,
+   "t1": 20.418,
+   "text": "And a pole that skinny would snap like a breadstick in the first typhoon."
+  },
+  {
+   "i": 5,
+   "t0": 20.538,
+   "t1": 24.3,
+   "text": "So you spread it onto four wide legs, with a lattice the wind blows through."
+  },
+  {
+   "i": 6,
+   "t0": 24.42,
+   "t1": 30.24,
+   "text": "Trouble is, Tokyo gets typhoons, so it must handle winds of two hundred and twenty kilometers an hour."
+  },
+  {
+   "i": 7,
+   "t0": 30.36,
+   "t1": 33.947,
+   "text": "And earthquakes twice as strong as the great one of nineteen twenty three."
+  },
+  {
+   "i": 8,
+   "t0": 34.067,
+   "t1": 37.627,
+   "text": "Each leg is anchored deep in the ground, like the roots of a giant tree."
+  },
+  {
+   "i": 9,
+   "t0": 37.747,
+   "t1": 42.773,
+   "text": "Here's the twist: it rises three hundred and thirty three meters, taller than the tower in Paris."
+  },
+  {
+   "i": 10,
+   "t0": 42.893,
+   "t1": 47.187,
+   "text": "Yet it uses about four thousand tons of steel, roughly three thousand tons less."
+  },
+  {
+   "i": 11,
+   "t0": 47.307,
+   "t1": 50.426,
+   "text": "But something this tall is hard for pilots to spot on a hazy day."
+  },
+  {
+   "i": 12,
+   "t0": 50.546,
+   "t1": 54.76,
+   "text": "Easy fix: bands of international orange and white, so no pilot can miss it."
+  },
+  {
+   "i": 13,
+   "t0": 54.88,
+   "t1": 59.086,
+   "text": "Every five years or so, crews repaint it by hand, since spray would blow away."
+  },
+  {
+   "i": 14,
+   "t0": 59.206,
+   "t1": 63.669,
+   "text": "Now the fun part: decks at about one hundred fifty and two hundred fifty meters."
+  },
+  {
+   "i": 15,
+   "t0": 63.789,
+   "t1": 68.17,
+   "text": "Gus perches on the antenna for the view, and every TV in Tokyo shows a pigeon."
+  },
+  {
+   "i": 16,
+   "t0": 68.29,
+   "t1": 72.891,
+   "text": "For the grand finale, a newer, taller tower takes the signal, and yours keeps glowing."
+  },
+  {
+   "i": 17,
+   "t0": 73.011,
+   "t1": 76.513,
+   "text": "And that, my friend, is how you design Tokyo Tower in Tokyo."
+  },
+  {
+   "i": 18,
+   "t0": 76.633,
+   "t1": 79.961,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

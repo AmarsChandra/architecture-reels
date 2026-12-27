@@ -476,7 +476,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(16), from: { pos: [A.x + 4, LIM - 0.3, A.z - 11], look: [A.x, LIM + 3.0, A.z] }, to: { pos: [A.x + 2.2, LIM - 0.6, A.z - 8], look: [A.x, LIM + 2.4, A.z] }, ease: ease.linear, push: 0, drift: 0.5 })
     .add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 150, radius2: 125, height: 125, height2: 85, a0: 1.3, a1: 0.3, lookY: 10 }, push: 0 })
     .add({ t0: T0(18), from: { pos: [70, 22, -175], look: [-10, 40, 0] }, to: { pos: [35, 16, -125], look: [-10, 42, 0] }, ease: ease.linear, push: 0, drift: 0.35 })
-    .add({ t0: T0(19), from: { pos: [G.x + 2.2, G.y + 2.1, G.z - 15.5], look: [G.x + 0.2, G.y + 4.55, G.z] }, to: { pos: [G.x + 1.6, G.y + 2.0, G.z - 12.5], look: [G.x + 0.15, G.y + 3.95, G.z] }, ease: ease.linear, push: 0, drift: 0.25 });
+    .add({ t0: T0(19), from: { pos: [G.x + 2.2, G.y + 2.1, G.z - 15.5], look: [G.x + 0.2, G.y + 4.95, G.z] }, to: { pos: [G.x + 1.6, G.y + 2.0, G.z - 12.5], look: [G.x + 0.15, G.y + 4.3, G.z] }, ease: ease.linear, push: 0, drift: 0.25 });
   dir.punch([T0(2), T0(3), T0(7), at(/^72/), at(/^1311/), at(/^54/), T0(16) + 2.0, at(/^14$/), T0(18) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // sound cues

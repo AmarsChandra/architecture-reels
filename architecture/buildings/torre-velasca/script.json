@@ -1,0 +1,84 @@
+{
+ "slug": "torre-velasca",
+ "title": "How Torre Velasca was designed",
+ "sentences": [
+  {
+   "text": "You have one cramped plot in old Milan, and it must hold offices and lots of homes.",
+   "visual": "fast low swoop down a street past a tram and cars to a tiny glowing empty plot, label TINY PLOT"
+  },
+  {
+   "text": "So you start simple, with one plain box that rises straight up.",
+   "visual": "plain glass box rises floor by floor from the plot"
+  },
+  {
+   "text": "Small problem: homes need deep floors, but offices are happy on narrow ones.",
+   "visual": "x-ray: narrow office desks low, top floor beds and sofas poking out past the walls, label HOMES NEED DEPTH"
+  },
+  {
+   "text": "Go skinny and families get squeezed, go fat and you swallow the plot.",
+   "visual": "box squeezes thin then balloons wide, bumping the neighbours"
+  },
+  {
+   "text": "Here's the twist: keep the bottom slim for offices, and let the top floors bulge out.",
+   "visual": "top floors slide outward into a mushroom shape, labels OFFICES and HOMES"
+  },
+  {
+   "text": "Now homes get extra space in the sky, without an inch more ground.",
+   "visual": "camera rises past the bulge, homes light up, footprint outline on the ground stays the same"
+  },
+  {
+   "text": "Trouble is, all those heavy top floors are hanging out over thin air.",
+   "visual": "overhang flashes red and wobbles, warning sign"
+  },
+  {
+   "text": "Easy fix: slanted concrete struts lean out from the shaft and catch the overhang.",
+   "visual": "diagonal struts grow out from the shaft and meet the overhang"
+  },
+  {
+   "text": "Each strut is three storeys tall, carrying the weight down into the columns.",
+   "visual": "close on struts, glowing load dots run down struts and columns, label 3 STOREYS"
+  },
+  {
+   "text": "But back then in Italy, a steel frame would have cost about a quarter more.",
+   "visual": "grey steel frame flickers up, price tag +25% pops, frame fades"
+  },
+  {
+   "text": "So you pour the whole tower in reinforced concrete, columns, ribs and all.",
+   "visual": "mixer trucks circle, concrete fills the tower bottom to top"
+  },
+  {
+   "text": "Now the fun part: that top heavy shape echoes old castle towers.",
+   "visual": "camera from behind the castle gate tower, its overhanging top lines up with the skyscraper beyond"
+  },
+  {
+   "text": "Milan's own castle has a tower just like it, and your skyscraper nods back.",
+   "visual": "push past the castle tower toward the skyscraper, label CASTLE TOWER"
+  },
+  {
+   "text": "In the rain, Gus the pigeon stays dry under the overhang, until one drip finds his head.",
+   "visual": "rain falls, Gus on a strut under the bulge, a single drip hits him, bubble"
+  },
+  {
+   "text": "For the grand finale: twenty six floors, one hundred and six metres, right by the cathedral.",
+   "visual": "tilt up the full tower, labels 26 FLOORS and 106 m, cathedral in the background"
+  },
+  {
+   "text": "The wide top holds seventy two homes, looking over the rooftops.",
+   "visual": "windows in the top block light up one by one, label 72 HOMES"
+  },
+  {
+   "text": "Critics hated it in nineteen fifty eight, fans loved it, and a three year makeover finished in twenty twenty five.",
+   "visual": "crowd bubbles UGLY and LOVE IT, scaffolding wraps the tower then drops away, labels 1958 and 2025"
+  },
+  {
+   "text": "And that, my friend, is how you design Torre Velasca in Milan.",
+   "say": "And that, my friend, is how you design Tor-ray Veh-lass-kah in Milan.",
+   "visual": "golden hour hero shot, title TORRE VELASCA, subtitle Milan 1958"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on a bollard in the piazza, camera pushes in alongside him, Next? bubble"
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "slug": "tokyo-tower",
+ "title": "How Tokyo Tower was designed",
+ "sentences": [
+  {
+   "text": "Your job: send one TV signal to a whole megacity, from one mast.",
+   "visual": "low skim over dense Tokyo rooftops, TV aerials on every roof, signal rings pulse out from a centre"
+  },
+  {
+   "text": "In the nineteen fifties, Tokyo fears TV masts sprouting on every rooftop.",
+   "visual": "dozens of little red masts pop up all over the roofs"
+  },
+  {
+   "text": "So you start simple: one tall steel pole in the middle of town.",
+   "visual": "masts sink away, one thin pole rises in a park"
+  },
+  {
+   "text": "Small problem: to reach homes a hundred and fifty kilometers away, the antenna must sit high.",
+   "visual": "signal rings from the pole top spread, label 150 km, pole stretches up"
+  },
+  {
+   "text": "And a pole that skinny would snap like a breadstick in the first typhoon.",
+   "visual": "wind streaks, pole bends and snaps"
+  },
+  {
+   "text": "So you spread it onto four wide legs, with a lattice the wind blows through.",
+   "visual": "four legs grow out, lattice bars fill in, wind streaks pass through"
+  },
+  {
+   "text": "Trouble is, Tokyo gets typhoons, so it must handle winds of two hundred and twenty kilometers an hour.",
+   "visual": "close on lattice in storm, wind streaks and rain, label 220 km/h"
+  },
+  {
+   "text": "And earthquakes twice as strong as the great one of nineteen twenty three.",
+   "visual": "ground shakes, cars and people wobble, tower sways and settles, label 2x 1923"
+  },
+  {
+   "text": "Each leg is anchored deep in the ground, like the roots of a giant tree.",
+   "visual": "x-ray ground cut: concrete footings grow down under each leg like roots"
+  },
+  {
+   "text": "Here's the twist: it rises three hundred and thirty three meters, taller than the tower in Paris.",
+   "visual": "tower grows to full 333 m, ghost Paris-style tower beside it, label 333 m"
+  },
+  {
+   "text": "Yet it uses about four thousand tons of steel, roughly three thousand tons less.",
+   "visual": "two steel piles on scales: 4,000 t vs larger pile, label"
+  },
+  {
+   "text": "But something this tall is hard for pilots to spot on a hazy day.",
+   "visual": "haze rolls in, small plane flies toward grey tower"
+  },
+  {
+   "text": "Easy fix: bands of international orange and white, so no pilot can miss it.",
+   "visual": "bands sweep up the tower orange and white, plane banks away"
+  },
+  {
+   "text": "Every five years or so, crews repaint it by hand, since spray would blow away.",
+   "visual": "painters on lattice with brushes, a spray puff blowing off, label every 5 yrs"
+  },
+  {
+   "text": "Now the fun part: decks at about one hundred fifty and two hundred fifty meters.",
+   "visual": "two decks slide up the tower, lift cars, labels 150 m and 250 m"
+  },
+  {
+   "text": "Gus perches on the antenna for the view, and every TV in Tokyo shows a pigeon.",
+   "visual": "Gus lands on antenna tip; cut to street TV screens all showing Gus"
+  },
+  {
+   "text": "For the grand finale, a newer, taller tower takes the signal, and yours keeps glowing.",
+   "visual": "distant taller silhouette takes the signal rings, our tower lights up"
+  },
+  {
+   "text": "And that, my friend, is how you design Tokyo Tower in Tokyo.",
+   "visual": "golden hour hero orbit, title TOKYO TOWER"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on main deck roof, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

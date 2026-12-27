@@ -1,0 +1,88 @@
+{
+ "building": "Valparaíso funiculars (ascensores)",
+ "city": "Valparaíso, Chile",
+ "architect": "various builders, 1883 onward",
+ "year": 1883,
+ "facts": [
+  {
+   "claim": "Tourist material says the city is formed from 42 hills; other counts differ (one study: at least 42 hills; another source: 44 cerros)",
+   "value": 42,
+   "source": "https://en.wikipedia.org/wiki/Hills_of_Valpara%C3%ADso"
+  },
+  {
+   "claim": "Rounded for narration: 'more than forty hills'",
+   "value": 40,
+   "derived": true,
+   "source": "derived from the 42-44 hill counts above"
+  },
+  {
+   "claim": "Narrow coastal plain (the 'Plan') with steep hills and deep ravines rising behind it; most residents settled on the hills and ravines",
+   "source": "https://webarchive.unesco.org/web/20180708020923/http://whc.unesco.org/uploads/nominations/959rev.pdf"
+  },
+  {
+   "claim": "The city has had up to 30 funiculars (ascensores); a tourism source gives 31 at the peak",
+   "value": 30,
+   "source": "https://en.wikipedia.org/wiki/Valpara%C3%ADso_funiculars"
+  },
+  {
+   "claim": "16 surviving ascensores are declared National Monuments; only a handful operate at any one time (7 in 2018)",
+   "value": 16,
+   "source": "https://en.wikipedia.org/wiki/Valpara%C3%ADso_funiculars"
+  },
+  {
+   "claim": "Ascensor Concepción, the oldest, opened on 1 December 1883",
+   "value": 1883,
+   "source": "https://en.wikipedia.org/wiki/Ascensor_Concepci%C3%B3n"
+  },
+  {
+   "claim": "Concepción originally ran two wooden cars moved by a water counterbalance (water-ballast) system; later converted to electricity with metal cars",
+   "source": "https://en.wikipedia.org/wiki/Ascensor_Concepci%C3%B3n"
+  },
+  {
+   "claim": "Many of Valparaíso's funiculars were converted over time from steam or water power to electric power",
+   "source": "https://matadornetwork.com/read/valparaiso-funiculars-heritage/"
+  },
+  {
+   "claim": "Water-ballast funicular: the top car's tank is filled with water so gravity pulls it down and hauls the lower car up, with no prime mover",
+   "source": "https://en.wikipedia.org/wiki/Waterbalast_railway"
+  },
+  {
+   "claim": "Funicular principle: two counterbalanced cars on opposite ends of one cable looped over a pulley at the top; the motor only overcomes friction and the difference in weight between the cars",
+   "value": 2,
+   "source": "https://en.wikipedia.org/wiki/Funicular"
+  },
+  {
+   "claim": "El Peral gradient 45.2 degrees (another source: 48); Espiritu Santo nearly 45 degrees",
+   "value": 45.2,
+   "source": "https://www.gpsmycity.com/attractions/ascensor-el-peral-(el-peral-elevator)-62520.html"
+  },
+  {
+   "claim": "Rounded for narration: 'about 45 degrees'",
+   "value": 45,
+   "derived": true,
+   "source": "https://www.moontravelguides.com/travel/trip-ideas/the-hills-of-valparaiso-chile/"
+  },
+  {
+   "claim": "Ascensor Polanco is the only true vertical elevator of the group: reached through a ground-level access tunnel, its cabin rises vertically about 60 m inside Cerro Polanco, then through a tower to a lookout",
+   "value": 60,
+   "source": "https://chile.travel/blog/magicos-ascensores-de-valparaiso-tesoros-patrimoniales-2/"
+  },
+  {
+   "claim": "Buildings in the ravines sit on stilts or are cantilevered off the slopes",
+   "source": "https://monocle.com/affairs/urbanism/qol/valparaiso-chile-travel-guide/"
+  },
+  {
+   "claim": "Corrugated metal cladding is common; it was often imported as ballast on ships that returned loaded to Europe",
+   "source": "https://webarchive.unesco.org/web/20180708020923/http://whc.unesco.org/uploads/nominations/959rev.pdf"
+  },
+  {
+   "claim": "Houses painted in bright colours; stairways often painted with murals",
+   "source": "https://ai.stanford.edu/~latombe/mountain/photo/chile-2015/valparaiso-2015.htm"
+  },
+  {
+   "claim": "Historic Quarter of the Seaport City of Valparaíso inscribed as World Heritage in 2003; covers promenades, alleyways, stairways and top stations of funiculars",
+   "value": 2003,
+   "source": "https://whc.unesco.org/en/list/959"
+  }
+ ]
+}
