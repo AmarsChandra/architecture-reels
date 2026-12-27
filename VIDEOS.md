@@ -1,6 +1,6 @@
 # All videos
 
-373 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+374 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -297,6 +297,7 @@
 | [Sea Organ](videos/zadar-sea-organ.mp4) | Zadar, Croatia |  | 81 s | [source](buildings/zadar-sea-organ/) |
 | [Seagram Building](videos/seagram-building.mp4) | New York | 1958 | 80 s | [source](buildings/seagram-building/) |
 | [Seattle Central Library](videos/seattle-central-library.mp4) | Seattle | 2004 | 79 s | [source](buildings/seattle-central-library/) |
+| [Seed Cathedral (nickname of one country's pavilion at the Shanghai world expo)](videos/seed-cathedral.mp4) | Shanghai |  | 82 s | [source](buildings/seed-cathedral/) |
 | [Seikan Tunnel](videos/seikan-tunnel.mp4) | Tsugaru Strait, between Honshu (Aomori) and Hokkaido, Japan | 1988 | 81 s | [source](buildings/seikan-tunnel/) |
 | [Selfridges Birmingham](videos/selfridges-birmingham.mp4) | Birmingham | 2003 | 74 s | [source](buildings/selfridges-birmingham/) |
 | [Sendai Mediatheque](videos/sendai-mediatheque.mp4) | Sendai | 2001 | 79 s | [source](buildings/sendai-mediatheque/) |
