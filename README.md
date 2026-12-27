@@ -1,8 +1,18 @@
-# Architecture Reels
+# Claude-made videos
 
-Short videos about famous and weird buildings, made automatically.
+Short-form videos (Shorts / Reels / TikTok) made automatically by Claude. Each kind of video has its own section with its own tools and finished videos.
 
-- **[VIDEOS.md](VIDEOS.md)**: every finished video.
-- **`videos/`**: the `.mp4` files, plus a ready-to-post caption (`.caption.txt`) for each.
+| Section | What it is |
+|---|---|
+| [architecture/](architecture/) | 3D explainers on famous and weird buildings, with Gus the pigeon |
+| [music-map/](music-map/) | Music map reels |
+| [music-samples/](music-samples/) | Music sample reels |
+| [rhythm-music/](rhythm-music/) | Rhythm music reels |
 
-To post one: upload `videos/<building>.mp4` and paste its `.caption.txt` as the caption.
+Every section follows the same shape:
+
+- `README.md`: what the videos are and how to post one.
+- `videos/`: finished `.mp4` files, each with a ready-to-post `.caption.txt` where the section has captions.
+- Everything else in the section (tools, project files) is that section's own business.
+
+Videos are vertical 9:16 (1080×1920).
