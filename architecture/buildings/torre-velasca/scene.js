@@ -163,15 +163,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(9, 9.5, 26, 16), kit.mat(brick)); c.position.set(CASTLE.x + sx * Hs, 13, CASTLE.z + sz * Hs); c.castShadow = true; scene.add(c); }
   }
   // the gate tower (overhanging tiers on corbels)
+  const ovM = kit.mat(0xb4573a, { unique: true, emissive: 0xff8a3a, emissiveIntensity: 0 });
+  const castleWalkers = kit.crowd(scene, 30, [-272, -70, -215, 20], 0, 44);
   const gate = new THREE.Group(); gate.position.copy(GATE); scene.add(gate);
   {
-    const brick = kit.mat(0xb4573a), dk = kit.mat(0x8f412c), stone = kit.mat(0xe9dfcc);
+    const brick = kit.mat(0xb4573a), dk = kit.mat(0x8f412c), stone = kit.mat(0xe9dfcc), ov = ovM;
     const tier = (w, y0, h, ow, m) => {
       kit.box(gate, [w, h, w], 0, [0, y0, 0], { material: m });
       const c = MB(), r = MB();
       for (let u = -ow / 2 + 0.8; u <= ow / 2 - 0.8; u += 1.6) for (const s of [-1, 1]) { c.add([0.7, 1.6, (ow - w) / 2 + 0.2], [u, y0 + h - 0.2, s * (w / 2 + (ow - w) / 4)]); c.add([(ow - w) / 2 + 0.2, 1.6, 0.7], [s * (w / 2 + (ow - w) / 4), y0 + h - 0.2, u]); r.add([0.9, 1.4, 0.6], [u, y0 + h + 4.6, s * (ow / 2 - 0.3)]); r.add([0.6, 1.4, 0.9], [s * (ow / 2 - 0.3), y0 + h + 4.6, u]); }
       c.mesh(gate, dk); r.mesh(gate, dk);
-      kit.box(gate, [ow, 4.6, ow], 0, [0, y0 + h + 1.4, 0], { material: brick });     // the overhanging tier
+      kit.box(gate, [ow, 4.6, ow], 0, [0, y0 + h + 1.4, 0], { material: ov });     // the overhanging tier
     };
     tier(16, 0, 28, 19.5, brick);
     tier(11, 34, 8, 13.5, brick);
@@ -339,6 +341,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   on(t => {
     const atCastle = t >= T0(11) && t < T0(13);
     focusSun(atCastle ? GATE.x : 0, atCastle ? GATE.z : 0);
+    ovM.emissiveIntensity = atCastle ? 0.45 * (0.5 + 0.5 * Math.sin((t - T0(11)) * 6)) : 0;
+    castleWalkers.forEach((p, n) => { const z0 = p.userData.z0 ?? (p.userData.z0 = p.position.z); p.position.z = -70 + (((z0 + 70) + t * (1.2 + (n % 4) * 0.3) * (n % 2 ? 1 : -1)) % 90 + 90) % 90; });
     setGolden(prog(t, T0(17) - 0.3, 1.6));
 
     // S0-S3 plot outline + naive box
@@ -520,9 +524,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S10 riding up with the pour
   shot(T0(10), (t, u) => { const h = clamp(towerClip.constant, 4, 104); return { pos: [lerp(58, 44, u), h * 0.85 + 8, lerp(62, 52, u)], look: [0, h * 0.85, 0] }; });
   // S11 the castle gate tower's overhanging tiers
-  shot(T0(11), orbitF(GATE.x, 0, GATE.z, 50, 40, 34, 44, 0.9, 1.9, 38));
+  shot(T0(11), orbitF(GATE.x, 0, GATE.z, 44, 27, 28, 46, 0.55, 2.4, 40));
   // S12 long lens from behind the castle: its tower beside your skyscraper
-  shot(T0(12), lin([-450, 30, -112], [-405, 36, -100], [-130, 52, 2], [-120, 56, 4]), 34);
+  shot(T0(12), lin([-475, 26, -120], [-385, 40, -84], [-150, 50, -4], [-120, 56, 6]), 34);
   // S13 Gus under the overhang in the rain
   shot(T0(13), (t, u) => { const k = K(u), g = GUS_LEDGE; return { pos: [g.x + lerp(5.5, 3.2, k), g.y + lerp(2.6, 1.6, k), g.z + lerp(9, 6, k)], look: [g.x - 0.2, g.y + lerp(2.2, 1.7, k), g.z] }; });
   // S14 tilt up the full tower, cathedral beyond
