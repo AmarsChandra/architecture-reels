@@ -58,7 +58,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.city(scene, [-430, 330, -75, 1000], { seed: 12, minH: 8, maxH: 40, cell: 30, fill: 0.7 });
   kit.city(scene, [75, 330, 380, 1000], { seed: 13, minH: 8, maxH: 40, cell: 30, fill: 0.7 });
   // pine trees around the site
-  for (let n = 0; n < 160; n++) { const a = r0() * Math.PI * 2, r = 150 + r0() * 150; const x = Math.cos(a) * r, z = Math.sin(a) * r; if (x > 100 && Math.abs(z) < 150) continue; if (Math.abs(x) < 20 && z > 100) continue; if (x < -150 && x > -400 && Math.abs(z) < 130) continue; const tr = kit.tree(scene, [x, 0, z], 2 + r0() * 1.5); tr.children[1].scale.set(0.7, 1.6, 0.7); }
+  for (let n = 0; n < 160; n++) { const a = r0() * Math.PI * 2, r = 150 + r0() * 150; const x = Math.cos(a) * r, z = Math.sin(a) * r; if (x > 100 && Math.abs(z) < 150) continue; if (x > -90 && x < 100 && z > 120) continue; if (x < -150 && x > -400 && Math.abs(z) < 130) continue; const tr = kit.tree(scene, [x, 0, z], 2 + r0() * 1.5); tr.children[1].scale.set(0.7, 1.6, 0.7); }
 
   // ---------------- stadium bowl builder ----------------
   const tierA = cmat(0xffffff, { map: seatTexture('#3d6fb4', '#5a8bd0'), side: THREE.DoubleSide });
@@ -97,10 +97,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const turf = new THREE.Mesh(new THREE.CircleGeometry(BOWL.r0 + 0.5, 72), turfMat); turf.rotation.x = -Math.PI / 2; turf.position.y = 0.03; turf.receiveShadow = true; scene.add(turf);
   const HP = V3(-52, 0, 0);
   const dirt = kit.mat(0xc99a68);
+  const diamond = [];
   const inf = new THREE.Mesh(new THREE.CircleGeometry(30, 4), dirt); inf.rotation.x = -Math.PI / 2; inf.position.set(HP.x + 21, 0.06, 0); scene.add(inf);
   const infG = new THREE.Mesh(new THREE.CircleGeometry(17, 4), turfMat); infG.rotation.x = -Math.PI / 2; infG.position.set(HP.x + 19.4, 0.09, 0); scene.add(infG);
   [[0, 0], [19.4, 19.4], [38.8, 0], [19.4, -19.4]].forEach(([dx, dz]) => kit.box(scene, [1.2, 0.25, 1.2], 0xffffff, [HP.x + dx, 0.08, dz]));
   kit.box(scene, [4.5, 0.6, 4.5], 0xc99a68, [HP.x + 18.4, 0, 0]);
+  scene.children.slice(-7).forEach(o => diamond.push(o));
   const players = [[0, 0], [18.4, 0], [19, 20], [30, 6], [19, -20], [2, 1], [62, -38], [78, 0], [62, 38]].map(([dx, dz]) => tint(kit, kit.person(scene, [HP.x + dx, 0, dz], 1.5), 0xf6f2e6, 0x2b2b2b));
   // fans
   const fans = [], rF = rng(77);
@@ -150,6 +152,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // in-dome grass that dies (S4-S5)
   const inGrassMat = new THREE.MeshStandardMaterial({ map: pitchTexture(), roughness: 0.95, color: 0xffffff });
   const inGrass = new THREE.Mesh(new THREE.PlaneGeometry(120, 85), inGrassMat); inGrass.rotation.x = -Math.PI / 2; inGrass.position.y = 0.2; inGrass.receiveShadow = true; scene.add(inGrass);
+  const deadMat = new THREE.MeshStandardMaterial({ map: pitchTexture('#8a6a3a', '#a07e48'), roughness: 1, transparent: true, opacity: 0, depthWrite: false });
+  const dead = new THREE.Mesh(new THREE.PlaneGeometry(120, 85), deadMat); dead.rotation.x = -Math.PI / 2; dead.position.y = 0.25; scene.add(dead);
   const tufts = [], rT = rng(14);
   for (let n = 0; n < 700; n++) tufts.push({ x: (rT() - 0.5) * 116, z: (rT() - 0.5) * 82, s: 0.6 + rT() * 0.6, ph: rT() * 6 });
   const tuftMat = kit.mat(0x5fae3c, { unique: true });
@@ -226,7 +230,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const jets = [], rJ = rng(8); for (let n = 0; n < 1500; n++) { const e = rJ(); jets.push({ e, u: rJ(), sp: 0.7 + rJ() * 0.6, h: rJ() }); }
   const jetMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.3, 0), new THREE.MeshBasicMaterial({ color: 0xdff0ff, transparent: true, opacity: 0.9 }), jets.length); jetMesh.frustumCulled = false; scene.add(jetMesh);
   // air blowers along the edge (S9-S11)
-  const comps = [OX - 50, OX - 25, OX, OX + 25].map(x => { const g = new THREE.Group(); g.position.set(x, 0, 54); scene.add(g); kit.box(g, [4.5, 2.6, 3.2], 0x2f6fb4, [0, 0, 0]); kit.box(g, [4.7, 0.3, 3.4], 0x1f4f8a, [0, 2.6, 0]); for (let k = 0; k < 5; k++) kit.box(g, [0.15, 1.6, 3.3], 0x1d2a38, [-1.6 + k * 0.8, 0.5, 0]); const fan = kit.box(g, [2.2, 0.12, 0.3], 0x222222, [0, 2.95, 0], { center: true }); kit.rod(scene, [x, 0.6, 52.4], [x, 0.35, 42.9], 0.35, 0x30363c); return { g, fan }; });
+  const comps = [OX - 50, OX - 25, OX, OX + 25].map(x => { const g = new THREE.Group(); g.position.set(x, 0, 54); scene.add(g); kit.box(g, [4.5, 2.6, 3.2], 0x2f6fb4, [0, 0, 0]); kit.box(g, [4.7, 0.3, 3.4], 0x1f4f8a, [0, 2.6, 0]); for (let k = 0; k < 5; k++) kit.box(g, [0.15, 1.6, 3.3], 0x1d2a38, [-1.6 + k * 0.8, 0.5, 0]); const fan = kit.box(g, [2.2, 0.12, 0.3], 0x222222, [0, 2.95, 0], { center: true }); const hose = kit.rod(scene, [x, 0.6, 52.4], [x, 0.35, 42.9], 0.35, 0x30363c); return { g, fan, hose }; });
   // yellow gap marker (S10)
   const gapBar = kit.rod(scene, [OX + 14, 0.02, 43.2], [OX + 14, 0.5, 43.2], 0.09, 0, { material: dimMat });
   const gapCaps = [0, 1].map(() => kit.box(scene, [0.9, 0.06, 0.25], 0, [OX + 14, 0, 43.2], { material: dimMat, center: true }));
@@ -320,6 +324,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // baseball players (S3)
     players.forEach((p, n) => { p.visible = t >= T0(3) + 2.0 && t < T0(4); p.scale.setScalar(1.5 * prog(t, T0(3) + 2.0 + n * 0.06, 0.4, ease.back) + 0.001); p.position.y = Math.abs(Math.sin(t * 6 + n)) * 0.3; });
 
+    diamond.forEach(o => (o.visible = t < T0(13) + 3.2));
     // cutaway on interior shots
     cut.constant = (t >= T0(4) && t < T0(7)) || (t >= T0(14) && t < T0(15)) ? 0 : 1e4;
 
@@ -327,9 +332,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const gOn = t >= T0(4) && t < T0(6) + 1.4;
     inGrass.visible = tuftMesh.visible = gOn;
     const gin = prog(t, T0(4) + 0.2, 0.8, ease.back) * (1 - prog(t, T0(6) + 0.2, 1.0, ease.in));
-    inGrass.scale.set(Math.max(0.001, gin), Math.max(0.001, gin), 1);
+    inGrass.scale.set(Math.max(0.001, gin), Math.max(0.001, gin), 1); dead.scale.copy(inGrass.scale); dead.visible = gOn;
     const die = prog(t, T0(5) + 0.2, D(5) - 0.4);
-    inGrassMat.color.set(0xffffff).lerp(_c.set(0xb08a52), die); tuftMat.color.set(0x5fae3c).lerp(_c.set(0x8b6a3a), die);
+    deadMat.opacity = die; tuftMat.color.set(0x5fae3c).lerp(_c.set(0x8b6a3a), die);
     if (gOn) { tufts.forEach((f, i) => { const h = f.s * (1 - 0.7 * die) * gin; _o.position.set(f.x * gin, 0.2 + h * 0.45, f.z * gin); _o.rotation.set(die * 1.0 * Math.sin(f.ph), 0, die * 1.0 * Math.cos(f.ph) + Math.sin(t * 2 + f.ph) * 0.15); _o.scale.set(1, Math.max(0.01, h), 1); _o.updateMatrix(); tuftMesh.setMatrixAt(i, _o.matrix); }); tuftMesh.instanceMatrix.needsUpdate = true; }
     // rain + clouds + sun above the dome (S4-S5)
     const rOn = t >= T0(4) && t < T0(6);
@@ -399,7 +404,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     outBody.instanceMatrix.needsUpdate = outHead.instanceMatrix.needsUpdate = true;
     const gOnB = t >= T0(10) && t < T0(11); gapBar.visible = gapCaps[0].visible = gapCaps[1].visible = gOnB;
     if (gOnB) { const h = Math.max(0.02, body.position.y); gapBar.scale.y = h; gapCaps[0].position.y = 0.02; gapCaps[1].position.y = h; }
-    comps.forEach((c, n) => { c.g.visible = t >= T0(9) && t < T0(11); c.g.position.y = t >= T0(9) ? Math.abs(Math.sin(t * 37 + n)) * 0.06 : 0; c.fan.rotation.y = t * (t >= T0(9) ? 25 : 1) + n; });
+    comps.forEach((c, n) => { c.g.visible = c.hose.visible = t >= T0(9) && t < T0(11); c.g.position.y = t >= T0(9) ? Math.abs(Math.sin(t * 37 + n)) * 0.06 : 0; c.fan.rotation.y = t * (t >= T0(9) ? 25 : 1) + n; });
     const crewOn = t >= T0(9) && t < T0(13) && !(t >= T0(10) && t < T0(11));
     crew.forEach((c, n) => { c.p.visible = crewOn; c.p.position.set(trayX(t) + c.dx, Math.abs(Math.sin(t * 7 + n)) * 0.15, c.s * 45.5); c.p.rotation.y = -Math.PI / 2; });
     // plaza crowd
@@ -436,15 +441,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(6), (t, u) => { const k = ease.inOut(u); return { pos: V3(-20, 40, 175).lerp(V3(160, 46, 175), k).toArray(), look: V3(0, 4, -10).lerp(V3(OX, 0, 0), k).toArray() }; })
     .add({ t0: T0(7), orbit: { center: [OX, 0, 0], radius: 98, radius2: 74, height: 24, height2: 10, a0: -0.6, a1: 0.75, lookY: 0 }, push: 0 })
     .add({ t0: T0(8), from: { pos: [OX - 70, 12, 118], look: [OX - 4, 6, 52] }, to: { pos: [OX + 34, 16, 112], look: [OX + 2, 5, 48] }, push: 0, drift: 0.15 })
-    .add({ t0: T0(9), from: { pos: [OX - 84, 5, 52], look: [OX - 34, 0.8, 42] }, to: { pos: [OX - 63, 3.2, 48], look: [OX - 26, 0.8, 41] }, push: 0, drift: 0.1 })
-    .add({ t0: T0(10), from: { pos: [OX + 4, 1.1, 50], look: [OX + 11, 0.6, 42.5] }, to: { pos: [OX + 13, 0.9, 47.4], look: [OX + 13.5, 0.55, 42.5] }, push: 0, drift: 0.1 })
-    .follow(T0(11), (t, u) => { const fx = trayX(t) - 60; return { pos: [fx + lerp(16, 5, u), lerp(5, 3.6, u), lerp(64, 57, u)], look: [fx - 22, 3.5, 6] }; })
+    .add({ t0: T0(9), from: { pos: [OX - 98, 6, 57], look: [OX - 36, 0.8, 42] }, to: { pos: [OX - 60, 2.6, 47.5], look: [OX - 24, 0.8, 41] }, push: 0, drift: 0.1 })
+    .add({ t0: T0(10), from: { pos: [OX + 4, 1.1, 50], look: [OX + 11, 0.6, 42.5] }, to: { pos: [OX + 15.5, 0.8, 45.8], look: [OX + 14, 0.4, 43] }, push: 0, drift: 0.1 })
+    .follow(T0(11), (t, u) => { const fx = trayX(t) - 60; return { pos: [fx + lerp(18, 9, u), lerp(5, 3.8, u), lerp(66, 60, u)], look: [fx - 22, 3.5, 6] }; })
     .follow(T0(12), (t, u) => { const gx = trayX(t) - 46; return { pos: [gx + lerp(11.5, 9, u), TH + lerp(4.4, 3.8, u), lerp(4.5, 2.5, u)], look: [gx - 8, TH + 6.3, -0.5] }; })
     .follow(T0(13), (t, u) => { const a = lerp(0.3, 1.2, u); return { pos: [Math.sin(a) * 50, lerp(235, 200, u), Math.cos(a) * 50], look: [0, 0, 0] }; })
     .add({ t0: T0(14), from: { pos: [-5, 16, 72], look: [-58, 2, 0] }, to: { pos: [-22, 10, 48], look: [-62, 2, -6] }, push: 0, drift: 0.25 })
     .add({ t0: T0(15), from: { pos: [58, 5, 250], look: [0, 22, 0] }, to: { pos: [14, 7, 168], look: [0, 26, 0] }, push: 0, drift: 0.2 })
     .add({ t0: T0(16), orbit: { center: [0, 0, 0], radius: 320, radius2: 250, height: 70, height2: 42, a0: -0.25, a1: 0.35, lookY: 22 }, push: 0 })
-    .follow(T0(17), (t, u) => { const gp = V3(railX, railY, 0), k = ease.inOut(u); const pos = V3(railX + lerp(10, 6, k), railY + lerp(3.4, 2.4, k), lerp(5.5, 3.2, k)); const look = gp.clone().add(V3(-4, lerp(3.4, 2.6, k), -1)); return { pos: pos.toArray(), look: look.toArray() }; });
+    .follow(T0(17), (t, u) => { const gp = V3(railX, railY, 0), k = ease.inOut(u); const pos = V3(railX + lerp(12, 5.8, k), railY + lerp(3.8, 2.3, k), lerp(7.5, 3.0, k)); const look = gp.clone().add(V3(-4, lerp(3.4, 2.6, k), -1)); return { pos: pos.toArray(), look: look.toArray() }; });
 
   // weather + HUD after the camera is placed
   dir.post.push(t => {

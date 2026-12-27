@@ -49,9 +49,9 @@ const canvasTex = (w, h, draw, rep = [1, 1]) => {
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); return t;
 };
 // football pitch: mown stripes + white markings (u along the 120 m length)
-export function pitchTexture() {
+export function pitchTexture(c1 = '#3f9e3a', c2 = '#52b648') {
   return canvasTex(1200, 850, (g, W, H) => {
-    for (let k = 0; k < 16; k++) { g.fillStyle = k % 2 ? '#3f9e3a' : '#52b648'; g.fillRect(k * W / 16, 0, W / 16 + 1, H); }
+    for (let k = 0; k < 16; k++) { g.fillStyle = k % 2 ? c1 : c2; g.fillRect(k * W / 16, 0, W / 16 + 1, H); }
     g.strokeStyle = '#f4f7f0'; g.lineWidth = 9; const m = 40;
     g.strokeRect(m, m, W - 2 * m, H - 2 * m);
     g.beginPath(); g.moveTo(W / 2, m); g.lineTo(W / 2, H - m); g.stroke();

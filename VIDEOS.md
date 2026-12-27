@@ -1,6 +1,6 @@
 # All videos
 
-353 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+354 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -158,6 +158,7 @@
 | [The Interlace](videos/the-interlace.mp4) | Singapore | 2013 | 78 s | [source](buildings/the-interlace/) |
 | [The Iron Bridge](videos/iron-bridge.mp4) | Coalbrookdale / Ironbridge Gorge, Shropshire | 1779 | 78 s | [source](buildings/iron-bridge/) |
 | [Itaipu Dam](videos/itaipu-dam.mp4) | Foz do Iguaçu (Brazil) / Hernandarias (Paraguay), on the Paraná River | 1984 | 80 s | [source](buildings/itaipu-dam/) |
+| [Ithaa Undersea Restaurant](videos/ithaa-undersea-restaurant.mp4) | the Maldives | 2005 | 79 s | [source](buildings/ithaa-undersea-restaurant/) |
 | [Jantar Mantar](videos/jantar-mantar.mp4) | Jaipur | 1734 | 80 s | [source](buildings/jantar-mantar/) |
 | [Jean-Marie Tjibaou Cultural Centre](videos/tjibaou-cultural-centre.mp4) | Nouméa, New Caledonia | 1998 | 79 s | [source](buildings/tjibaou-cultural-centre/) |
 | [Jeddah Tower (formerly Kingdom Tower)](videos/jeddah-tower.mp4) | Jeddah | under construction; completion targeted for 2028 | 80 s | [source](buildings/jeddah-tower/) |

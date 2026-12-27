@@ -399,7 +399,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(2), from: { pos: [-4, TH - 6, 24], look: [-GH - 4, TH - 9, 4] }, to: { pos: [-12, TH - 9, 17], look: [-GH - 4, TH - 10, 4] }, push: 0.04, drift: 0.2 })
     .add({ t0: T0(3), from: { pos: [0, TH + 70, 34], look: [0, 0, -4] }, to: { pos: [0, TH + 22, 16], look: [0, 0, -6] }, push: 0, drift: 0.12 })
     .add({ t0: T0(4), from: { pos: [-95, TH + 30, 105], look: [0, TH - 4, 0] }, to: { pos: [-66, TH + 18, 78], look: [0, TH, 0] }, drift: 0.2 })
-    .add({ t0: T0(5), from: { pos: [-46, TH + SH + 7, 40], look: [8, TH + SH + 1, 0] }, to: { pos: [-38, TH + SH + 5, 30], look: [12, TH + SH + 1, 0] }, push: 0.03, drift: 0.12 })
+    .add({ t0: T0(5), from: { pos: [-46, TH + SH + 7, 40], look: [8, TH + SH + 1, 0] }, to: { pos: [-38, TH + SH + 5, 30], look: [12, TH + SH + 1, 0] }, push: 0.05, drift: 0.3 })
     .add({ t0: T0(6), from: { pos: [-72, 36, 96], look: [0, 6, 0] }, to: { pos: [-26, 13, 54], look: [4, 4, 0] }, drift: 0.3 })
     .add({ t0: T0(8), from: { pos: [52, 22, 92], look: [0, 6, 28] }, to: { pos: [30, 13, 70], look: [-2, 6, 30] }, drift: 0.2 })
     .add({ t0: T0(9), from: { pos: [34, 9, 52], look: [0, 8, 0] }, to: { pos: [20, 5, 40], look: [0, 100, 0] }, ease: ease.inOut, push: 0, drift: 0.2 })
