@@ -15,8 +15,9 @@
    "visual": "ground shakes, tower wobbles and floors slide, soldiers walk straight to the door, QUAKE! label"
   },
   {
-   "text": "Easy fix. Perch it on a fifteen metre stone base, curved like a fan.",
-   "visual": "curved stone base rises out of the ground under the tower, fan icon, 15 M label"
+   "text": "Easy fix. Perch it on a stone base fifteen metres high, curved like a fan.",
+   "visual": "curved stone base rises out of the ground under the tower, fan icon, 15 M label",
+   "say": "Easy fix. Perch it on a stone base, fif-teen metres high, curved like a fan."
   },
   {
    "text": "Gentle below and steep on top, it rides out quakes and stops climbers.",
@@ -51,7 +52,7 @@
    "visual": "top-down on winding walled paths and gates, a column of soldiers follows a glowing path that loops back on itself"
   },
   {
-   "text": "Defenders aim through nine hundred and ninety-seven openings, some pointing straight down.",
+   "text": "Defenders aim through nine hundred and ninety-seven openings, some pointing down.",
    "visual": "close along the wall, rows of triangle, square and round gun and arrow openings pop in with counter 997, then floor hatches above the wall open and a defender looks straight down"
   },
   {

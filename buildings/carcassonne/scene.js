@@ -568,8 +568,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S15-S16 hero tower: tile vs slate, then Gus's slide
   { const c = HERO_I.outP, tg = tanE(IA, IB, HERO_I.th);
     dir.follow(T0(15), (t, u) => {
-      const k = ease.inOut(u);
-      const p = c.clone().addScaledVector(inG, lerp(20, 14, k)).addScaledVector(tg, lerp(-16, 7, k)).setY(Y0 + HERO_I.h + lerp(7, 3, k));
+      const k = u;
+      const p = c.clone().addScaledVector(inG, lerp(17, 13, k)).addScaledVector(tg, lerp(-24, 8, k)).setY(Y0 + HERO_I.h + lerp(7, 3, k));
       const gt = t >= SL0 - 0.9 ? gus.position.clone().add(V3(0, 1, 0)) : c.clone().setY(Y0 + HERO_I.h + 3);
       const lk = c.clone().setY(Y0 + HERO_I.h + 3).lerp(gt, clamp((t - SL0 + 0.9) / 1.5) * 0.6);
       return { pos: p.toArray(), look: lk.toArray() };
@@ -579,8 +579,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18 move in toward Gus on the wall walk (Gus low in frame, below the caption band)
   const PITCH = Math.atan(0.44 * Math.tan(25 * Math.PI / 180));
   dir.follow(T0(18), (t, u) => {
-    const k = ease.inOut(u), gc = GUS_SPOT.clone().add(V3(0, 0.75 * GS, 0));
-    const yaw = lerp(0.62, 0.02, k), d = lerp(14, 11.5, k), h = lerp(2.4, 1.5, k);
+    const k = u, gc = GUS_SPOT.clone().add(V3(0, 0.75 * GS, 0));
+    const yaw = lerp(0.75, 0.0, k), d = lerp(13, 11, k), h = lerp(2.3, 1.5, k);
     const dv = inG.clone().applyAxisAngle(V3(0, 1, 0), yaw);
     const C = gc.clone().addScaledVector(dv, d).add(V3(0, h, 0));
     const to = gc.clone().sub(C), hor = Math.hypot(to.x, to.z), pitch = Math.atan2(to.y, hor) + PITCH;

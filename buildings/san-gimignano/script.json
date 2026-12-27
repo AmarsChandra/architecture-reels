@@ -3,7 +3,7 @@
  "title": "How San Gimignano's towers were designed",
  "sentences": [
   {
-   "text": "You're a rich family in medieval Tuscany, and the neighbours just built a taller tower than yours.",
+   "text": "You're a rich medieval family, and the neighbours just built a taller tower.",
    "visual": "fast low fly through a hilltop town street, stone towers shooting up one after another, people and carts"
   },
   {
@@ -11,11 +11,11 @@
    "visual": "family tower stacks up course by course, same thin walls throughout"
   },
   {
-   "text": "Small problem, every stone up top presses down, until the bottom starts to crack.",
+   "text": "Small problem, all that stone presses down, and the bottom starts to crack.",
    "visual": "red load arrows push down, base cracks, dust puffs"
   },
   {
-   "text": "Easy fix, the first five or six metres are solid stone, with no room inside.",
+   "text": "Easy fix, the first five or six metres are solid stone, no room inside.",
    "visual": "x-ray cut: solid block fills the base, label SOLID 5-6 m"
   },
   {
@@ -27,11 +27,11 @@
    "visual": "masons on top of a half tower, crane wheel, nowhere to stand"
   },
   {
-   "text": "So builders slot wooden beams into holes in the wall, and the scaffold climbs with the tower.",
+   "text": "So builders slot wooden beams into holes in the wall, and the scaffold climbs too.",
    "visual": "beams poke out of putlog holes, planks laid on them, scaffold rises with the courses"
   },
   {
-   "text": "Here's the twist, those holes stay, and later hold wooden balconies around the tower.",
+   "text": "Here's the twist, the holes stay, and later hold wooden balconies.",
    "visual": "scaffold vanishes, holes remain, wooden balconies slide out on beams"
   },
   {
@@ -43,36 +43,36 @@
    "visual": "stairs to a raised doorway retract, night tint"
   },
   {
-   "text": "Wooden walkways even link neighbours, high above the street.",
+   "text": "Wooden walkways even link neighbouring towers, high above the street.",
    "visual": "plank walkways slide out between towers, people cross"
   },
   {
-   "text": "Now the fun part, every family wants the tallest tower, and the skyline becomes a race.",
+   "text": "Now the fun part, every family wants the tallest tower, and it becomes a race.",
    "visual": "towers across town grow in a race, height bars"
   },
   {
-   "text": "At its peak, this hilltop town has as many as seventy two towers.",
+   "text": "At its peak, this hilltop town has up to seventy two towers.",
    "visual": "aerial orbit of the bristling town, counter 72"
   },
   {
-   "text": "So the town writes a rule, no private tower may top the town's own tower.",
+   "text": "So the town writes a rule, no private tower may top the town's tower.",
    "visual": "giant scroll unrolls, red limit line across the skyline"
   },
   {
-   "text": "It finishes the Torre Grossa in thirteen eleven, fifty four metres tall, and that sets the ceiling.",
-   "say": "It finishes the Torreh Grossa in thirteen eleven, fifty four metres tall, and that sets the ceiling.",
+   "text": "It finishes the Torre Grossa in thirteen eleven, fifty four metres tall.",
+   "say": "It finishes the Torreh Grossa in thirteen eleven, fifty four metres tall.",
    "visual": "town hall tower rises to the red line, label 54 m, 1311"
   },
   {
-   "text": "Two rival families answer with matching pairs of towers, parked just under the limit.",
+   "text": "Two rival families answer with twin towers, parked just under the limit.",
    "visual": "twin towers rise and stop just below the line"
   },
   {
-   "text": "Gus the pigeon lands on a family tower, puffs up his feathers, and pokes his head over the limit.",
+   "text": "Gus the pigeon lands on a tower, puffs up his feathers, and pokes his head over the limit.",
    "visual": "Gus on a tower top, puffs up huge, head crosses red line, warning, deflates"
   },
   {
-   "text": "For the grand finale, later towers get cut down or crumble, and just fourteen still stand today.",
+   "text": "For the grand finale, towers get cut down or crumble, and fourteen survive today.",
    "visual": "many towers shrink to house height, survivors remain, counter 14"
   },
   {
@@ -82,7 +82,8 @@
   },
   {
    "text": "Follow, and Gus picks the next building.",
-   "visual": "Gus on a rooftop beside the towers, Next? bubble"
+   "visual": "Gus on a rooftop beside the towers, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
   }
  ]
 }
