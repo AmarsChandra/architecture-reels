@@ -108,8 +108,8 @@ export function makeGer(kit, parent, { lathColor = 0xc9622b, poleColor = 0xd9772
   const fireWin = kit.box(stove, [0.3, 0.18, 0.04], 0, [0, 0.12, 0.28], { material: new THREE.MeshBasicMaterial({ color: 0xff8a2a }) });
   kit.box(stove, [0.22, 0.16, 0.22], 0x6b6f75, [0.12, 0.5, 0.05]);
   const pipe = kit.rod(inside, [-0.12, 0.5, -0.05], [-0.12, HC + 0.75, -0.05], 0.06, 0x3a3a3e);
-  const rug = new THREE.Mesh(new THREE.CircleGeometry(R - 0.05, 40), M(0xa8322a)); rug.rotation.x = -Math.PI / 2; rug.position.y = 0.02; rug.receiveShadow = true; inside.add(rug);
-  const rug2 = new THREE.Mesh(new THREE.RingGeometry(R * 0.55, R * 0.62, 40), M(0xf2b632)); rug2.rotation.x = -Math.PI / 2; rug2.position.y = 0.025; inside.add(rug2);
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(R - 0.05, 40), M(0xa8322a)); rug.rotation.x = -Math.PI / 2; rug.position.y = 0.07; rug.receiveShadow = true; inside.add(rug);
+  const rug2 = new THREE.Mesh(new THREE.RingGeometry(R * 0.55, R * 0.62, 40), M(0xf2b632)); rug2.rotation.x = -Math.PI / 2; rug2.position.y = 0.08; inside.add(rug2);
   const chestMat = M(0xd9772e), chestDeco = M(0x2f6fb0);
   for (const [a, wdt] of [[Math.PI, 1.2], [Math.PI * 0.82, 0.9], [Math.PI * 1.18, 0.9]]) {
     const c = new THREE.Group(); c.position.set(Math.sin(a) * (R - 0.45), 0, Math.cos(a) * (R - 0.45)); c.rotation.y = a; inside.add(c);
@@ -119,7 +119,9 @@ export function makeGer(kit, parent, { lathColor = 0xc9622b, poleColor = 0xd9772
     const b = new THREE.Group(); b.position.set(Math.sin(a) * (R - 0.55), 0, Math.cos(a) * (R - 0.55)); b.rotation.y = a + Math.PI / 2; inside.add(b);
     kit.box(b, [1.8, 0.45, 0.8], 0, [0, 0, 0], { material: chestMat }); kit.box(b, [1.7, 0.12, 0.72], 0xe8dcc0, [0, 0.45, 0]);
   }
-  const fireLight = new THREE.PointLight(0xff9a4a, 0, 7, 1.6); fireLight.position.set(0, 0.8, 0.5); inside.add(fireLight);
+  // warm glow on the rug in front of the stove (no point light: keeps the light count fixed)
+  const fireLight = new THREE.Mesh(new THREE.CircleGeometry(1.3, 32), new THREE.MeshBasicMaterial({ color: 0xff8a2a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+  fireLight.rotation.x = -Math.PI / 2; fireLight.position.set(0, 0.095, 0.6); inside.add(fireLight);
 
   // ---- state -> geometry ----
   const st = { rise: [1, 1, 1, 1, 1], door: 1, crown: 1, posts: 1, poles: 1, band: 1, bandGlow: 0, bulge: 0, wob: 0,
@@ -184,7 +186,7 @@ export function makeGer(kit, parent, { lathColor = 0xc9622b, poleColor = 0xd9772
     extra.forEach((m, k) => { const e = Math.min(1, Math.max(0, st.extra * 2 - k)); m.visible = e > 0.01; m.scale.set(1, Math.max(0.01, e), 1); m.position.y = HW * 0.49 * e + (1 - e) * HW; });
     flapPiv.visible = st.canvas > 0.99; flapPiv.rotation.x = -st.flap * 2.2; flapPiv.position.y = HC + 0.12 + drop;
     inside.visible = st.interior;
-    fireLight.intensity = st.fire;
+    fireLight.material.opacity = Math.min(0.3, st.fire * 0.3); fireLight.visible = st.fire > 0.01;
     g.scale.y = st.scaleY;
   }
   apply();

@@ -1,124 +1,118 @@
 {
- "duration": 88.025,
+ "duration": 81.132,
  "sentences": [
   {
    "i": 0,
    "t0": 0.0,
-   "t1": 4.657,
-   "text": "You must guard a wide sea inlet from storm surges, without stopping the tide that feeds it."
+   "t1": 4.296,
+   "text": "You must protect a wide sea inlet from storm surges, but keep its tide flowing."
   },
   {
    "i": 1,
-   "t0": 4.777,
-   "t1": 9.272,
+   "t0": 4.416,
+   "t1": 8.91,
    "text": "After a terrible storm flood, the obvious answer is a solid dam straight across."
   },
   {
    "i": 2,
-   "t0": 9.392,
-   "t1": 14.345,
-   "text": "Small problem. Behind a dam, the salty tide stops, and the oyster and mussel beds die."
+   "t0": 9.03,
+   "t1": 13.911,
+   "text": "Small problem. Behind a dam the tide stops, so the oyster beds die, and the fishing too."
   },
   {
    "i": 3,
-   "t0": 14.465,
-   "t1": 17.923,
-   "text": "No tide means no fishing, so the boats sit tied up in the harbour."
+   "t0": 14.031,
+   "t1": 17.909,
+   "text": "Here's the twist. Build a dam full of doors that are almost always open."
   },
   {
    "i": 4,
-   "t0": 18.043,
-   "t1": 22.181,
-   "text": "Here's the twist. Build a dam full of doors that stay open almost all the time."
+   "t0": 18.029,
+   "t1": 22.735,
+   "text": "It's about nine kilometres long, and the deep channels get sixty-five concrete pillars."
   },
   {
    "i": 5,
-   "t0": 22.301,
-   "t1": 27.595,
-   "text": "It runs about nine kilometres, and across the deep channels stand sixty-five concrete pillars."
+   "t0": 22.855,
+   "t1": 26.784,
+   "text": "Between them hang sixty-two steel gates, every gate forty-two metres wide."
   },
   {
    "i": 6,
-   "t0": 27.715,
-   "t1": 31.518,
-   "text": "Between them hang sixty-two steel gates, each one forty-two metres wide."
-  },
-  {
-   "i": 7,
-   "t0": 31.638,
-   "t1": 36.594,
+   "t0": 26.904,
+   "t1": 31.859,
    "text": "Trouble is, each pillar is as tall as an apartment block and weighs eighteen thousand tonnes."
   },
   {
-   "i": 8,
-   "t0": 36.714,
-   "t1": 40.017,
+   "i": 7,
+   "t0": 31.979,
+   "t1": 35.282,
    "text": "So you cast them in a giant dry pit, then let the sea pour in."
   },
   {
-   "i": 9,
-   "t0": 40.136,
-   "t1": 43.288,
+   "i": 8,
+   "t0": 35.402,
+   "t1": 38.553,
    "text": "A special ship straddles each pillar, lifts it, and sails it out."
   },
   {
-   "i": 10,
-   "t0": 43.408,
-   "t1": 47.539,
-   "text": "But the seabed is soft sand, and racing tides would scour it out from under them."
+   "i": 9,
+   "t0": 38.673,
+   "t1": 42.12,
+   "text": "But the seabed is soft sand, and racing tides would wash it away."
   },
   {
-   "i": 11,
-   "t0": 47.659,
-   "t1": 52.023,
+   "i": 10,
+   "t0": 42.24,
+   "t1": 46.604,
    "text": "Easy fix. A ship shakes the sand with vibrating needles, so it packs down tight."
   },
   {
-   "i": 12,
-   "t0": 52.143,
-   "t1": 56.447,
+   "i": 11,
+   "t0": 46.724,
+   "t1": 51.028,
    "text": "Then you roll out giant mats, two hundred metres long, stuffed with sand and gravel."
   },
   {
+   "i": 12,
+   "t0": 51.148,
+   "t1": 55.81,
+   "text": "Now the fun part. In a storm, every gate slides down in about seventy-five minutes."
+  },
+  {
    "i": 13,
-   "t0": 56.567,
-   "t1": 61.654,
-   "text": "Now the fun part. When a storm comes, every gate slides down in about seventy-five minutes."
+   "t0": 55.93,
+   "t1": 60.237,
+   "text": "Gus races the last gate, dives under like an action hero, and loses a feather."
   },
   {
    "i": 14,
-   "t0": 61.774,
-   "t1": 66.412,
-   "text": "Gus races the last gate, dives under like an action hero, and loses a tail feather."
-  },
-  {
-   "i": 15,
-   "t0": 66.532,
-   "t1": 70.946,
+   "t0": 60.357,
+   "t1": 64.77,
    "text": "For the grand finale, once the storm passes, the gates rise and the tide rushes in."
   },
   {
+   "i": 15,
+   "t0": 64.89,
+   "t1": 68.797,
+   "text": "Most days they stay open, so about three quarters of the tide still flows."
+  },
+  {
    "i": 16,
-   "t0": 71.066,
-   "t1": 75.336,
-   "text": "Most days they stay open, so about three quarters of the tide still flows in and out."
+   "t0": 68.917,
+   "t1": 72.652,
+   "text": "So oyster beds, mussel farms and fishing boats stay busy behind it."
   },
   {
    "i": 17,
-   "t0": 75.456,
-   "t1": 79.545,
-   "text": "So oyster beds, mussel farms and fishing boats stay busy behind the barrier."
-  },
-  {
-   "i": 18,
-   "t0": 79.665,
-   "t1": 83.757,
+   "t0": 72.772,
+   "t1": 76.864,
    "text": "And that, my friend, is how you design the Oosterscheldekering in Zeeland."
   },
   {
-   "i": 19,
-   "t0": 83.877,
-   "t1": 87.205,
+   "i": 18,
+   "t0": 76.984,
+   "t1": 80.312,
    "text": "Follow, and Gus picks the next building."
   }
  ]

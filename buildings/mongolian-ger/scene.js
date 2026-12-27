@@ -59,7 +59,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tuftGeo = new THREE.ConeGeometry(0.09, 0.38, 4);
   const tuftPos = []; const rT = rng(5);
   for (let i = 0; i < 5200; i++) tuftPos.push([-70 + rT() * 160, 49 + rT() * 22]);           // hook strip
-  for (let i = 0; i < 2600; i++) { const a = rT() * 6.283, r = 3.6 + Math.pow(rT(), 0.7) * 26; tuftPos.push([Math.sin(a) * r, Math.cos(a) * r]); }   // around the ger
+  for (let i = 0; i < 2600; i++) { const a = rT() * 6.283, r = 3.6 + Math.pow(rT(), 0.7) * 26, x = Math.sin(a) * r, z = Math.cos(a) * r; if (Math.hypot(x - 1.6, z - 4.6) < 1.3) continue; tuftPos.push([x, z]); }   // around the ger
   for (let i = 0; i < 900; i++) tuftPos.push([-78 + rT() * 36, 74 + rT() * 30]);            // blizzard spot
   for (let i = 0; i < 1500; i++) tuftPos.push([-60 + rT() * 40, -55 + rT() * 30]);          // tent
   for (let i = 0; i < 1500; i++) tuftPos.push([25 + rT() * 40, -55 + rT() * 30]);           // hut
@@ -176,7 +176,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- particles: snow, wind streaks, smoke ----------------
   const snow = particleCloud(scene, 1100, [0xffffff, 0xf2f6ff], 5, new THREE.BoxGeometry(0.06, 0.06, 0.06));
-  const streakMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75, fog: false });
+  const streakMat = new THREE.MeshBasicMaterial({ color: 0x4f9be8, transparent: true, opacity: 0.85, fog: false });
   const NSTR = 90;
   const streaks = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.035, 0.035), streakMat, NSTR); streaks.frustumCulled = false; scene.add(streaks);
   const _o = new THREE.Object3D();
@@ -188,8 +188,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // sunbeam (S14)
   const beamMat = new THREE.MeshBasicMaterial({ color: 0xfff0b0, transparent: true, opacity: 0.28, depthWrite: false, fog: false });
   const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1, 16, 1, true), beamMat); scene.add(beam);
-  const patchMat = new THREE.MeshBasicMaterial({ color: 0xffe9a0, transparent: true, opacity: 0.85, depthWrite: false });
-  const patch = new THREE.Mesh(new THREE.CircleGeometry(0.48, 24), patchMat); patch.rotation.x = -Math.PI / 2; patch.renderOrder = 2; scene.add(patch);
+  const patchMat = new THREE.MeshBasicMaterial({ color: 0xfff2b8, transparent: true, opacity: 0.95, depthWrite: false });
+  const patch = new THREE.Mesh(new THREE.CircleGeometry(0.6, 24), patchMat); patch.rotation.x = -Math.PI / 2; patch.renderOrder = 2; scene.add(patch);
   // push arrows (S9)
   const arrowMat = new THREE.MeshBasicMaterial({ color: 0xff3b2a });
   const arrows = [];
@@ -252,7 +252,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (si === 12 || si === 13 || si === 14) sk = 1;
     if (si === 15) sk = 1 - prog(t, wSummer - 0.1, 0.6);
     groundCol.copy(C.green).lerp(C.brown, bk).lerp(C.snow, sk);
-    groundMat.color.copy(groundCol);
+    groundMat.color.copy(groundCol); ground.visible = !(si === 13 || si === 14);   // camera inside: the huge ground quad z-fights with the rug
     tuftMat.color.copy(groundCol).multiplyScalar(sk > 0.5 ? 0.92 : 0.82);
     const goldK = prog(t, T0(19) - 0.2, 1.4, ease.inOut);
     setGolden(goldK);
@@ -350,7 +350,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     st.roll = si === 15 ? prog(t, wRoll - 0.2, 0.8, ease.inOut) : 0;
     st.flap = si === 14 ? prog(t, T0(14) + 0.1, 0.8, ease.out) : 0;
     st.interior = si >= 11;
-    st.fire = si === 13 || si === 14 ? (prog(t, wStove - 0.4, 0.5) * 2.4 + Math.sin(t * 17) * 0.25) : si >= 19 ? 0 : 0;
+    st.fire = si === 13 || si === 14 ? (prog(t, wStove - 0.4, 0.5) * 0.9 + Math.sin(t * 17) * 0.12) : 0;
     ger.fireWin.material.color.setRGB(1, 0.5 + 0.1 * Math.sin(t * 19), 0.15);
     // packing (S17): parts collapse in reverse order
     if (si === 17) {
@@ -365,7 +365,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // builders (S7-S11)
     builders.forEach((b, k) => {
-      b.visible = si >= 7 && si <= 11; if (!b.visible) return;
+      b.visible = si >= 7 && si <= 8; if (!b.visible) return;
       const a = Math.PI + (k - 1) * 0.95 + (t - T0(7)) * 0.12 * (k % 2 ? -1 : 1), r = R + 1.0 + (k % 2) * 0.4;
       b.position.set(Math.sin(a) * r, 0, Math.cos(a) * r); b.rotation.y = a + Math.PI / 2 * (k % 2 ? 1 : -1); b.userData.walk(t, true, k);
       b.userData.arms.forEach((ar, i) => (ar.rotation.z = (si === 8 || si === 11) ? -2.2 + Math.sin(t * 6 + k + i) * 0.3 : ar.rotation.z));
@@ -437,7 +437,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (beamOn) {
       const ang = lerp(-1.4, 1.6, prog(t, wLight - 0.2, T1(14) - wLight + 0.2, ease.linear));
       const px = Math.sin(ang) * 1.6, pz = Math.cos(ang) * 1.6;
-      const top = new THREE.Vector3(0, HC, 0), bot = new THREE.Vector3(px, 0.06, pz);
+      const top = new THREE.Vector3(0, HC, 0), bot = new THREE.Vector3(px, 0.1, pz);
       beam.position.copy(top).add(bot).multiplyScalar(0.5); beam.scale.set(1, top.distanceTo(bot), 1);
       beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), top.clone().sub(bot).normalize());
       patch.position.copy(bot); patch.scale.set(1.25, 1, 1); patch.rotation.z = -ang;
@@ -484,13 +484,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.visible = true;
       const k = prog(t, T0(20) - 0.05, 0.7, ease.out);
       gus.position.set(GF.x + lerp(-1.5, 0, k), GF.y + lerp(1.2, 0, k), GF.z + lerp(0.6, 0, k));
-      gus.rotation.set(0, GF_ROT + Math.sin(t * 2.2) * 0.05, 0);
+      gus.rotation.set(0, GF_ROT + Math.sin(t * 2.6) * 0.14, 0);
       gus.userData.flap(t, k < 0.97);
       if (k >= 0.97) gus.position.y = GF.y + Math.abs(Math.sin(t * 3.4)) * 0.01;
       kit.popScale(bNext, t > T0(20) + 0.5 ? popK(t, T0(20) + 0.5, 0.3) : 0);
     }
   });
-  const GF = new THREE.Vector3(1.75, 0, 4.25), GF_ROT = 0.55;
+  const GF = new THREE.Vector3(1.6, 0.5, 4.6), GF_ROT = -0.3;
+  const stool = new THREE.Group(); stool.position.set(1.6, 0, 4.6); stool.rotation.y = 0.3; scene.add(stool);
+  kit.box(stool, [0.75, 0.42, 0.55], 0xd9772e, [0, 0, 0]); kit.box(stool, [0.8, 0.08, 0.6], 0xb85a22, [0, 0.42, 0]); kit.box(stool, [0.5, 0.18, 0.02], 0x2f6fb0, [0, 0.12, 0.28]);
+  on(t => (stool.visible = curSi >= 11 && curSi !== 13 && curSi !== 14 && curSi !== 17));
 
   // ---------------- camera ----------------
   const snowCfg = () => {
@@ -541,16 +544,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S2-S3 tent pitched, then torn away
   dir.follow(T0(2), (t, u) => {
     const k = clamp((t - T0(2)) / (T1(3) - T0(2)));
-    const a = lerp(1.45, 0.65, ease.inOut(k)), r = lerp(7.5, 6.0, k);
+    const k2 = clamp((t - T0(2)) / (T1(2) - T0(2)));
+    const a = t < T0(3) ? lerp(2.5, 1.35, k2) : lerp(1.3, 0.6, ease.inOut(clamp((t - T0(3)) / (T1(3) - T0(3)))));
+    const r = t < T0(3) ? lerp(7.0, 5.0, k2) : lerp(6.6, 6.0, k), y = t < T0(3) ? lerp(3.0, 1.5, k2) : lerp(2.4, 1.9, k);
     const fly = prog(t, wRips, 1.6, ease.in);
-    return { pos: orbit([TP.x, 0, TP.z], a, r, lerp(2.6, 1.9, k)), look: [TP.x + fly * 10, 1.0 + fly * 2.5, TP.z + 0.6] };
+    return { pos: orbit([TP.x - 1.2, 0, TP.z], a, r, y), look: [TP.x - 1.2 + fly * 2.2, 1.0 + fly * 1.2, TP.z + 0.6] };
   });
   // S4-S5 the log hut rises, then the herd leaves it behind
   dir.follow(T0(4), (t, u) => {
     const k = clamp((t - T0(4)) / (T1(5) - T0(4)));
     if (t < T0(5)) { const a = lerp(-0.9, -0.1, k * 2); return { pos: orbit([HP.x, 0, HP.z], a, 9.5, 4.0), look: [HP.x, 1.6, HP.z] }; }
     const v = clamp((t - T0(5)) / (T1(5) - T0(5)));
-    return { pos: [HP.x - 3 + v * 3, 2.4, HP.z + 11.5 - v * 1.5], look: [HP.x + 2.5 + v * 4, 1.3, HP.z + 1] };
+    return { pos: [HP.x - 6 + v * 2.5, 3.0 - v * 0.6, HP.z + 13 - v * 1.0], look: [HP.x + 2.5 + v * 3.5, 1.2, HP.z + 2.5] };
   });
   // S6 the lattice opens like a gate
   dir.follow(T0(6), (t, u) => ({ pos: seg([-3.2, 1.7, 20.6], [1.6, 1.45, 20.3], ease.inOut(u)), look: seg([-1.4, 1.1, 16], [0.6, 0.95, 16], ease.inOut(u)) }));
@@ -559,7 +564,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S8 crown up, poles slot in (from low inside the door, looking up)
   dir.follow(T0(8), (t, u) => ({ pos: orbit([0, 0, 0], lerp(-0.5, 0.5, u), lerp(5.6, 4.4, u), lerp(2.0, 2.6, u)), look: [0, lerp(2.0, 2.4, u), 0] }));
   // S9-S10 walls bulge, the band ties them back (orbit around the wall top)
-  dir.follow(T0(9), (t, u) => { const k = clamp((t - T0(9)) / (T1(10) - T0(9))); return { pos: orbit([0, 0, 0], lerp(1.2, -0.5, ease.inOut(k)), lerp(7.0, 5.6, k), lerp(4.2, 3.0, k)), look: [0, lerp(1.6, 1.5, k), 0] }; });
+  dir.follow(T0(9), (t, u) => { const k = clamp((t - T0(9)) / (T1(10) - T0(9))); return { pos: orbit([0, 0, 0], lerp(1.2, -0.5, ease.inOut(k)), lerp(7.4, 6.6, k), lerp(4.4, 3.7, k)), look: [0, lerp(1.7, 1.9, k), 0] }; });
   // S11 felt wraps, canvas drops
   dir.follow(T0(11), (t, u) => ({ pos: orbit([0, 0, 0], lerp(-0.8, 0.15, u), lerp(9.0, 7.0, u), lerp(3.0, 2.4, u)), look: [0, 1.5, 0] }));
   // S12 wind slides around (from the side, streaks curving round)
@@ -576,9 +581,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S16 Gus on the spare lattice: close, front three-quarter
   const gusMid = new THREE.Vector3(4.2, 1.9, 4.6);
   on(t => { if (curSi === 16 && gus.visible) gusMid.copy(gus.position); });
-  dir.follow(T0(16), (t, u) => { const a = lerp(-0.5, -0.2, u), r = lerp(3.6, 2.6, u); const m = gusMid; return { pos: [m.x + Math.sin(a) * r, m.y + lerp(0.5, 0.2, u), m.z + Math.cos(a) * r], look: [m.x, m.y - lerp(0.35, 0.3, u), m.z] }; });
+  dir.follow(T0(16), (t, u) => { const a = lerp(-0.5, -0.2, u), r = lerp(3.6, 2.7, u); const m = gusMid; return { pos: [m.x + Math.sin(a) * r, m.y + lerp(0.5, 0.25, u), m.z + Math.cos(a) * r], look: [m.x, m.y - 0.05, m.z] }; });
   // S17 pack up onto three camels, walk, the new camp goes up
-  dir.follow(T0(17), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-1.0, NC.x - 6.5, k), lerp(3.0, 3.4, k), lerp(14.0, 15.0, k)], look: [lerp(0, NC.x - 1.5, k), 1.2, lerp(3, 4, k)] }; });
+  dir.follow(T0(17), (t, u) => { const walk = prog(t, T0(17) + 1.8, 2.8, ease.inOut); const mid = lerp(-4.1, NC.x - 8.6, walk); const lk = lerp(mid + 2.2, NC.x - 3.5, prog(t, wHour - 1.8, 1.4)); return { pos: [lk - 1.0 + (t - T0(17)) * 0.3, lerp(3.2, 3.6, u), lerp(12.5, 16.0, u)], look: [lk, 1.4, lerp(3.5, 4.5, u)] }; });
   // S18 high fly over the valley of gers
   dir.follow(T0(18), (t, u) => ({ pos: seg([-34, 15, 44], [-9, 7.5, 21], ease.inOut(u)), look: seg([4, 0, -6], [0, 1.5, 0], u) }));
   // S19 golden hero orbit
@@ -586,7 +591,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S20 Gus by the door, camera gliding in alongside him
   const gc = GF.clone().add(new THREE.Vector3(0, 0.6 * GS, 0));
   dir.follow(T0(20), (t, u) => {
-    const d = lerp(4.1, 3.6, u), a = lerp(1.45, 1.15, u);
+    const d = lerp(4.6, 3.5, u), a = lerp(1.15, 0.15, u);
     const pos = [gc.x + Math.sin(a) * d, gc.y + 0.65, gc.z + Math.cos(a) * d];
     return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.02, -0.46) };
   });
