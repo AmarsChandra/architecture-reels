@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/young-millionaire.mp4` | fakemink "Young Millionaire" ← Michael Jackson "Give In to Me" | Forensic (current style) | 120% speed, +3.2 st, slowed like a record; made with `auto.py` |
 | `videos/crush.mp4` | fakemink "Crush" ← The Hellp "Caustic" | Forensic (current style) | 129% speed, +4.7 st set separately from speed, 8 chops from 4 lines |
 | `videos/stronger.mp4` | Kanye West "Stronger" ← Daft Punk "Harder, Better, Faster, Stronger" | Forensic (earlier dark style) | 84% speed, −3 st, slowed like a record; verse built on one vocoder line |
 | `videos/through-the-wire.mp4` | Kanye West "Through the Wire" ← Chaka Khan "Through the Fire" | Card | 126% speed, +4 st, slowed like a record |
@@ -25,6 +26,11 @@ validation rules and lessons per episode.
      3000 px cover) and Deezer (30 s master preview).
    - TikTok official sounds (60 s) are fetched separately; WORKFLOW §5 describes how.
    - Take speed and pitch from the master excerpts. Never bypass DRM.
+   **Shortcut for a single-sample song:** write `episodes/<slug>/meta.json` (song and sample title, artist, year,
+   audio, cover) and run `python3 -I factory/pipeline/auto.py factory/episodes/<slug>`. It does steps 2–5 on its
+   own: stems, tempo, a speed/pitch search over 4 s pieces of the sample, the controls (it stops with "WEAK" if the
+   match is not clearly better than the wrong settings), and a draft `clips.json`, `episode.json` and caption.
+   Check the draft with stills before rendering.
 2. **Separate stems:** `demucs -n htdemucs` on `raw/sample.wav` and `raw/song.wav`, giving `stems/{sample,song}/*.wav`.
 3. **Measure:**
    - Tempo comes from the drum stems.

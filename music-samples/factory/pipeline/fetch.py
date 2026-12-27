@@ -57,17 +57,17 @@ def deezer(artist, title, out, role, rep):
             return
 
 def soundcloud(artist, title, out, role, rep):
-    lines = subprocess.run(['yt-dlp', '--flat-playlist', '--print', '%(url)s\t%(uploader)s\t%(title)s\t%(duration)s',
+    lines = subprocess.run(['yt-dlp', '--flat-playlist', '--print', '%(url)s\t%(uploader)s\t%(title)s\t%(duration)s\t%(thumbnails.-1.url)s',
                             f'scsearch8:{artist} {title}'], capture_output=True, text=True, timeout=120).stdout.splitlines()
     tried = []
     for ln in lines:
-        url, up, t, dur = (ln.split('\t') + ['', '', ''])[:4]
+        url, up, t, dur, art = (ln.split('\t') + ['', '', '', ''])[:5]
         if not match(artist, title, up, t):
             continue
         p = subprocess.run(['yt-dlp', '-q', '--no-progress', '-f', 'bestaudio[format_id!*=preview]', '-x', '--audio-format', 'wav', '-o', f'{out}/{role}_sc.%(ext)s', url],
                            capture_output=True, text=True, timeout=300)
         ok = p.returncode == 0 and os.path.exists(f'{out}/{role}_sc.wav')
-        tried.append({'url': url, 'uploader': up, 'title': t, 'duration': dur,
+        tried.append({'url': url, 'uploader': up, 'title': t, 'duration': dur, 'artwork': art if art.startswith('https://i1.sndcdn.com/') else '',
                       'result': 'ok' if ok else ('drm' if 'DRM' in p.stderr else 'preview-only' if 'format is not available' in p.stderr else p.stderr.strip()[-120:])})
         if ok:
             break
@@ -82,6 +82,12 @@ if __name__ == '__main__':
             fn(artist, title, out, role, rep)
         except Exception as e:
             rep[fn.__name__ + '_error'] = repr(e)
+    if not os.path.exists(f'{out}/{role}_cover.jpg'):       # cover fallback: SoundCloud artwork (served even for DRM tracks)
+        for x in rep.get('soundcloud', []):
+            if not x.get('artwork'): continue
+            download(x['artwork'], f'{out}/{role}_cover_src')
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{out}/{role}_cover_src', f'{out}/{role}_cover.jpg'], check=True)
+            os.remove(f'{out}/{role}_cover_src'); rep['cover'] = 'soundcloud:' + x['artwork']; break
     json.dump(rep, open(f'{out}/{role}_sources.json', 'w'), indent=1)
     sc = [x for x in rep.get('soundcloud', []) if x['result'] == 'ok']
     print(f"{role}: soundcloud={'FULL' if sc else 'no (' + ','.join(x['result'] for x in rep.get('soundcloud', [])) + ')'}"

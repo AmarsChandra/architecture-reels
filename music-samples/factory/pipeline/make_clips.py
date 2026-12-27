@@ -88,7 +88,7 @@ for c in spec:
         y[:, cut - xf:cut + xf] *= np.abs(np.linspace(-1, 1, 2 * xf))
     elif k in ("build", "ab"):
         seg = c["seg"]; s0 = c["t0"]; g0 = song_t(s0)
-        vari = fit(varispeed(load(S, s0, s0 + d * r + 0.1)), d)
+        vari = fit((rb(load(S, s0, s0 + d * r + 0.1), r, P_ST) if A.get("mode") == "stretch+pitch" else varispeed(load(S, s0, s0 + d * r + 0.1))), d)
         song = fit(load(G, g0, g0 + d), d)
         drums = fit(load(f"stems/song/drums.wav", g0, g0 + d), d)
         y = np.zeros_like(song); n = int(seg * SR); xf = int(0.015 * SR)
