@@ -138,7 +138,7 @@ scenes = [
  {'theme': 'sample', 'step': 'STEP 2', 'audio': 'proc', 'dur': round(7.5 / SP, 2), 'thumb': 'sample',
   'title': 'Same key' if same_key else f'Pitch it {pdir}',
   'panels': [{'label': M['sample']['artist'].upper(), 'tag': slowed, 'color': 'sample', 'peaks': 'stretch', 'range': f'{pct}%', 'playhead': False},
-             {'label': M['sample']['artist'].upper(), 'tag': f'AS {M["song"]["artist"].upper()} USES IT', 'color': 'song', 'peaks': 'proc', 'range': st}],
+             {'label': M['sample']['artist'].upper(), 'tag': f'AS {M["song"]["artist"].upper()} USES IT' if len(M['sample']['artist'] + M['song']['artist']) <= 22 else 'AS USED', 'color': 'song', 'peaks': 'proc', 'range': st}],
   'stats': [['SPEED', f'{pct}%'], ['PITCH', 'same key' if same_key else st, 'song']], 'fader': 0.6},
  {'theme': 'song', 'step': 'STEP 3', 'audio': 'ab', 'dur': 8.0, 'thumb': 'song', 'title': 'Side by side',
   'panels': [{'label': M['sample']['artist'].upper(), 'tag': 'PROCESSED', 'color': 'sample', 'peaks': 'proc', 'range': ''},
