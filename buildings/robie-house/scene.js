@@ -106,7 +106,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   for (let z = -220; z < 230; z += 9) if (Math.abs(z - 20) > 10) for (const x of [-46.6, -29.4]) if (!(z > -14 && z < 12)) trees.push(kit.tree(scene, [x, 0, z], 1.6));
   // lamp posts
-  for (let x = -220; x < 230; x += 18) for (const z of [13.6, 26.4]) { if (z < 20 && x + 2 > -37 && x + 2 < 27) continue; kit.box(scene, [0.22, 5.2, 0.22], 0x2f343a, [x + 2, 0, z]); kit.box(scene, [0.5, 0.4, 0.5], 0xf6efd8, [x + 2, 5.2, z]); }
+  for (let x = -220; x < 230; x += 18) for (const z of [13.6, 26.4]) { if (z < 20 && x + 2 > -48 && x + 2 < 27) continue; kit.box(scene, [0.22, 5.2, 0.22], 0x2f343a, [x + 2, 0, z]); kit.box(scene, [0.5, 0.4, 0.5], 0xf6efd8, [x + 2, 5.2, z]); }
   // parked cars
   const rC = rng(12);
   for (let x = -224; x < 230; x += 6.4) {
@@ -434,8 +434,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19: push in toward Gus, side view, camera north of him looking south over the street; Gus held at ~74% height
   const endCam = (t, u) => {
     const g = perch.clone().add(V3(0, 0.55 * GS, 0));
-    const d = lerp(9.0, 4.3, ease.cruise(u)), a = lerp(-0.3, 0.55, ease.cruise(u));
-    const pos = g.clone().add(V3(Math.sin(a) * d * -1, 0.24 * d, -Math.cos(a) * d));
+    const d = lerp(7.0, 4.0, ease.cruise(u)), a = lerp(-0.1, 0.75, ease.cruise(u));
+    const pos = g.clone().add(V3(Math.sin(a) * d * -1, 0.62 * d, -Math.cos(a) * d));
     const f = g.clone().sub(pos).normalize();
     const right = f.clone().cross(V3(0, 1, 0)).normalize(), up = right.clone().cross(f).normalize();
     const tanH = Math.tan(25 * Math.PI / 180);

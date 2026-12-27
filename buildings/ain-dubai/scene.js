@@ -183,6 +183,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hubC = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 18, 24), white); hubC.rotation.x = Math.PI / 2; hubC.castShadow = true; hubAsm.add(hubC);
   for (const z of [-FL, FL]) { const f = new THREE.Mesh(new THREE.CylinderGeometry(10.5, 10.5, 1.4, 28), steelM); f.rotation.x = Math.PI / 2; f.position.z = z; f.castShadow = true; hubAsm.add(f); }
   for (const z of [-21, 21]) { const f = new THREE.Mesh(new THREE.BoxGeometry(9, 9, 3), white); f.position.z = z; f.castShadow = true; hubAsm.add(f); }
+  { const anc = instMesh(hubAsm, new THREE.BoxGeometry(1, 1, 1), kit.mat(0x2f353b), 192 + 96, false); let n = 0;
+    for (const z of [-FL, FL]) for (let k = 0; k < 96; k++) { const a = k / 96 * TAU; anc.userData.put(n++, Math.cos(a) * 10.2, Math.sin(a) * 10.2, z + Math.sign(z) * 0.9, 0.7, 0.7, 0.9); }
+    for (let k = 0; k < 96; k++) { const a = k / 96 * TAU, z = (k % 4 - 1.5) * 3.6; anc.userData.put(n++, Math.cos(a) * 7.05, Math.sin(a) * 7.05, z, 0.35, 0.35, 2.2); } }
 
   // four legs = two leg pairs (one pair each side of the rim)
   const legs = new THREE.Group(); scene.add(legs);
@@ -209,7 +212,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const ringQ = new THREE.Quaternion();
 
   // wheel spin θ(t): piecewise-constant speed, integrated in closed form
-  const SPD = [[0, 0.05], [T0(3), 0.035], [T0(6), 0], [T0(11), 0.03], [T0(12), 0.045], [T0(14) + 2.6, 0], [T0(16), 0.04], [T0(18), 0.03]];
+  const SPD = [[0, 0.05], [T0(3), 0.035], [T0(6), 0], [T0(11), 0.03], [T0(12), 0.045], [T0(14) + 2.6, 0], [T0(16), 0.04], [T0(18), 0.055]];
   const theta = t => { let a = 0; for (let i = 0; i < SPD.length; i++) { const s0 = SPD[i][0], s1 = SPD[i + 1] ? SPD[i + 1][0] : 1e9; if (t <= s0) break; a += SPD[i][1] * (Math.min(t, s1) - s0); } return a; };
   const capAng = (i, t) => i / NC * TAU + theta(t);
   const capWorld = (i, t) => { const a = capAng(i, t); return V3(RC * Math.cos(a), HUBY + RC * Math.sin(a), 0); };
@@ -481,7 +484,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     twang.visible = gagOn && t >= strumT + 0.05; if (twang.visible) { twang.position.copy(gus.position.clone().add(V3(1.2, 2.2, 0.4))); pop(twang, t, strumT + 0.05); }
     // ---- Gus on the cabin roof (S18) ----
     if (t >= T0(18) - 0.02) {
-      gOn = true; gus.position.copy(endRoof(t)); gus.rotation.set(0, -0.35 + Math.sin(t * 2.0) * 0.18, 0); gus.userData.flap(t, false);
+      gOn = true; gus.position.copy(endRoof(t)); gus.rotation.set(0, 0.25 + Math.sin(t * 2.0) * 0.12, 0); gus.userData.flap(t, false);
       gus.position.y += Math.abs(Math.sin(t * 2.6)) * 0.05;
     }
     gus.visible = gOn;
@@ -509,29 +512,29 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S5 fly out along the spokes toward the rim
   dir.follow(T0(5), (t, u) => { const k = ease.cruise(u), a = -0.35 + theta(t); const p = r => V3(Math.cos(a) * r, HUBY + Math.sin(a) * r, 16); const c = p(lerp(18, 80, k)); const l = p(lerp(70, 140, k)); return { pos: [c.x, c.y + 5, c.z], look: [l.x, l.y - 8, 0] }; });
   // S6-S7 hub on its barge at the yard, then ride along across the channel
-  dir.follow(T0(6), (t, u) => { const b = BARGE(t), q = t < T0(7) ? (t - T0(6)) / D(6) : 1 + (t - T0(7)) / D(7); const a = lerp(-2.2, -0.7, q / 2), r = lerp(46, 62, q / 2); return { pos: [b.x + Math.sin(a) * r, lerp(9, 16, q / 2), b.z + Math.cos(a) * r], look: [b.x, 9, b.z] }; });
+  dir.follow(T0(6), (t, u) => { const b = BARGE(t), q = t < T0(7) ? (t - T0(6)) / D(6) : 1 + (t - T0(7)) / D(7); const a = q < 1 ? lerp(-2.25, -1.25, q) : lerp(-1.25, -0.6, q - 1), r = q < 1 ? lerp(34, 40, q) : lerp(40, 60, q - 1); return { pos: [b.x + Math.sin(a) * r, q < 1 ? lerp(6, 12, q) : lerp(12, 16, q - 1), b.z + Math.cos(a) * r], look: [b.x, 9, b.z] }; });
   // S8 the tandem lift: from the quay looking up as the hub climbs
-  dir.follow(T0(8), (t, u) => { const h = HUBPOS(t), k = ease.cruise(u); return { pos: [lerp(-120, -165, k), lerp(16, 70, k), lerp(-210, -190, k)], look: [h.x * 0.5, h.y * 0.85, h.z * 0.6 - 30] }; });
+  dir.follow(T0(8), (t, u) => { const h = HUBPOS(t), k = ease.cruise(u); return { pos: [lerp(-150, -205, k), lerp(45, 105, k), lerp(-250, -225, k)], look: [h.x * 0.5, h.y * 0.62, h.z * 0.6 - 30] }; });
   // S9-S10 the rim goes up in sections, then the cables take over: slow orbit from the island side
-  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u), a = lerp(0.95, 0.15, k), r = lerp(300, 255, k); return { pos: [Math.sin(a) * r, lerp(70, 115, k), Math.cos(a) * r], look: [0, HUBY - 15, 0] }; });
+  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u), a = lerp(1.3, -0.1, k), r = lerp(215, 175, k); return { pos: [Math.sin(a) * r, lerp(40, 85, k), Math.cos(a) * r], look: [0, HUBY - 25, 0] }; });
   // S11 cabins pop on: close along the lower-right rim, channel and skyline behind
   dir.follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(150, 105, k), lerp(28, 55, k), lerp(70, 55, k)], look: [lerp(80, 40, k), lerp(55, 70, k), -20] }; });
   // S12 ride with a cabin over the top, looking out at the coast
   const rideI = idxNear(145, T0(12) + D(12) * 0.5);
-  dir.follow(T0(12), (t, u) => { const c = capWorld(rideI, t), a = -0.6 + 1.2 * u; return { pos: [c.x + 8 + Math.sin(a) * 6, c.y + 4, c.z + 14 + Math.cos(a) * 3], look: [c.x - 60 - 40 * u, c.y - 55, c.z - 160] }; });
+  dir.follow(T0(12), (t, u) => { const c = capWorld(rideI, t), a = -1.1 + 2.0 * u; return { pos: [c.x + 6 + Math.sin(a) * 9, c.y + 3 + 3 * u, c.z + 13 + Math.cos(a) * 4], look: [c.x - 90 + 60 * u, c.y - 60, c.z - 160] }; });
   // S13-S14 heat and paint: from the channel side, sun overhead, then the sandstorm
   dir.follow(T0(13), (t, u) => { const k = ease.cruise(u), a = lerp(-0.55, -0.15, k), r = lerp(230, 190, k); return { pos: [Math.sin(a) * r, lerp(30, 50, k), -Math.cos(a) * r], look: [0, lerp(130, 115, k), 0] }; });
   // S15 Gus on a spoke cable: island side, skyline behind
-  dir.follow(T0(15), (t, u) => { const g = gagPt(t, GUSF), a = lerp(0.55, 0.15, ease.cruise(u)), r = lerp(19, 12.5, ease.cruise(u)); return { pos: [g.x + Math.sin(a) * r, g.y + 2.4 - 1.2 * u, g.z + Math.cos(a) * r], look: [g.x - 1.5, g.y + 1.2, g.z] }; });
+  dir.follow(T0(15), (t, u) => { const g = gagPt(t, GUSF), a = lerp(0.55, 0.15, ease.cruise(u)), r = lerp(13, 8, ease.cruise(u)); return { pos: [g.x + Math.sin(a) * r, g.y + 2.4 - 1.2 * u, g.z + Math.cos(a) * r], look: [g.x - 1.5, g.y + 1.2, g.z] }; });
   // S16 grand finale: low over the water, boats in front, full wheel turning
   dir.follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(0.5, -0.1, k), r = lerp(330, 290, k); return { pos: [Math.sin(a) * r, lerp(12, 40, k), -Math.cos(a) * r], look: [0, lerp(115, 125, k), 0] }; });
   // S17 golden hour hero shot
   dir.follow(T0(17), (t, u) => { const k = ease.cruise(u), a = lerp(-0.25, -0.6, k), r = lerp(260, 330, k); return { pos: [Math.sin(a) * r, lerp(20, 45, k), -Math.cos(a) * r], look: [0, lerp(118, 128, k), 0] }; });
   // S18 push toward Gus on his cabin roof (Gus low in frame, skyline behind)
   dir.follow(T0(18), (t, u) => {
-    const g = endRoof(t).add(V3(0, 0.9, 0)), k = ease.cruise(u), d = lerp(15, 8.5, k), a = lerp(0.45, 0.2, k);
+    const g = endRoof(t).add(V3(0, 0.9, 0)), k = ease.cruise(u), d = lerp(12, 8, k), a = lerp(0.75, 0.1, k);
     const pos = V3(g.x + Math.sin(a) * d, g.y + 0.6, g.z + Math.cos(a) * d);
-    return { pos: pos.toArray(), look: [g.x - 0.12 * d, g.y + 0.27 * d, g.z] };
+    return { pos: pos.toArray(), look: [g.x - 0.12 * d, g.y + 0.23 * d, g.z] };
   });
 
   // post-camera overlays: HUD labels, Gus bubbles kept out of the caption band

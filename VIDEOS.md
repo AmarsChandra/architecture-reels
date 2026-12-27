@@ -1,6 +1,6 @@
 # All videos
 
-361 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+362 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -270,6 +270,7 @@
 | [Rietveld Schröder House](videos/rietveld-schroder-house.mp4) | Utrecht, the Netherlands | 1924 | 72 s | [source](buildings/rietveld-schroder-house/) |
 | [Rion-Antirion Bridge (officially the Charilaos Trikoupis Bridge)](videos/rion-antirion-bridge.mp4) | Rion - Antirion, across the Gulf of Corinth (Greece) | 2004 | 76 s | [source](buildings/rion-antirion-bridge/) |
 | [Rjukan sun mirrors (Solspeilet)](videos/rjukan-sun-mirrors.mp4) | Rjukan, Norway | 2013 | 80 s | [source](buildings/rjukan-sun-mirrors/) |
+| [Robie House](videos/robie-house.mp4) | Chicago |  | 79 s | [source](buildings/robie-house/) |
 | [Robot Building (Bank of Asia headquarters, now UOB)](videos/robot-building.mp4) | Bangkok, Thailand | 1986 | 69 s | [source](buildings/robot-building/) |
 | [Rolex Learning Center](videos/rolex-learning-center.mp4) | Lausanne | 2010 | 80 s | [source](buildings/rolex-learning-center/) |
 | [The Rolling Bridge](videos/rolling-bridge.mp4) | London (Paddington Basin) | 2004 | 75 s | [source](buildings/rolling-bridge/) |

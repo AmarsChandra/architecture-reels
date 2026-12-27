@@ -1,0 +1,20 @@
+{
+ "building": "Kimbell Art Museum",
+ "city": "Fort Worth, Texas, USA",
+ "facts": [
+  {"claim": "The client's programme stated that natural light should play a vital part in illumination of the galleries", "source": "https://archeyes.com/kimbell-art-museum-louis-kahn/"},
+  {"claim": "Ultraviolet in direct sunlight injures paintings, so daylight is bounced before it reaches the art; direct noon sun on south walls would injure art hung there", "source": "https://www.acsa-arch.org/proceedings/Annual Meeting Proceedings/ACSA.AM.86/ACSA.AM.86.20.pdf"},
+  {"claim": "Roof made of post-tensioned concrete cycloid shells, each about 100 ft (30.5 m) long", "value": [100, 30.5], "source": "https://archeyes.com/kimbell-art-museum-louis-kahn/"},
+  {"claim": "Vault length spoken as about thirty metres (30.5 m rounded)", "value": 30, "derived": true, "source": "rounded from 30.5 m above"},
+  {"claim": "Sixteen cycloid vaults, arranged in three parallel units of six, four and six", "value": [16, 6, 4, 6], "source": "https://archeyes.com/kimbell-art-museum-louis-kahn/"},
+  {"claim": "Each vaulted unit is roughly 20 ft high, 20 ft wide (some sources 23 ft) and 100 ft long", "value": [20, 23, 100], "source": "https://www.slideshare.net/slideshow/kimbell-report/16651288"},
+  {"claim": "The vault profile is a cycloid, the curve traced by a point on the rim of a circle rolling along a straight line; flatter than a semicircle, with gently rising sides", "source": "https://bdt.degruyter.com/?p=18921"},
+  {"claim": "Each shell acts as a curved beam (barrel-shell typology detailed to act as a beam) and carries its load to only four corner columns, each about two feet square", "value": [4, 2], "source": "https://www.architecturelab.net/kimbell-art-museum-louis-kahn/"},
+  {"claim": "Post-tensioning cables run the length of each shell, keeping the concrete in compression and allowing the skylight slot to interrupt the crown; concrete struts tie the two halves across the slot at about ten-foot intervals", "value": [10], "source": "https://www.slideshare.net/riniagrawal10/kimbell-report"},
+  {"claim": "A narrow skylight runs along the crown of each vault", "source": "https://archeyes.com/kimbell-art-museum-louis-kahn/"},
+  {"claim": "Under each skylight hangs a curved, perforated aluminium reflector; its central portion is unperforated to block direct sun, and it bounces daylight up onto the concrete underside of the vault, which spreads it into the gallery", "source": "https://www.acsa-arch.org/proceedings/Annual Meeting Proceedings/ACSA.AM.86/ACSA.AM.86.20.pdf"},
+  {"claim": "The light on the vaults is described as silvery (compared to a silvery powdered moth's wing)", "source": "https://bdt.degruyter.com/?p=18921"},
+  {"claim": "Walls are non-load-bearing infill clad in travertine; they are detached from the vaults and the gap is glazed, with a thin arc of glass (lunette) between end wall and vault", "source": "https://www.slideshare.net/slideshow/kimbell-report/16651288"},
+  {"claim": "Single spoken numbers: four corner columns, sixteen vaults, about thirty metres, not one sunbeam", "value": [4, 16, 30, 1], "derived": true, "source": "from the facts above"}
+ ]
+}

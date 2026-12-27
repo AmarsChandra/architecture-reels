@@ -1,0 +1,88 @@
+{
+ "slug": "kimbell-art-museum",
+ "title": "How the Kimbell Art Museum was designed",
+ "sentences": [
+  {
+   "text": "Your client wants paintings lit by real daylight, but Texas sun would wreck them.",
+   "visual": "fast low flight over a hot Texas street and lawn to a ghost museum plot, blazing sun, blank frames on easels"
+  },
+  {
+   "text": "Raw sunlight fades and bakes old canvases, so the light must arrive soft.",
+   "visual": "close on blank frames on easels, harsh sun beam sweeps across, frames flash and darken, SOFT label"
+  },
+  {
+   "text": "So you start simple: a flat roof full of big glass skylights.",
+   "visual": "flat box roof slides on over the gallery, skylight panes pop in one by one"
+  },
+  {
+   "text": "Small problem: at noon, the sun blasts straight through onto the canvases.",
+   "visual": "inside: hard yellow light shafts hit the frames, red warning flashes, visitors shield eyes"
+  },
+  {
+   "text": "So you swap the flat roof for long concrete vaults, about thirty metres each.",
+   "visual": "flat roof sinks away, a row of long concrete vaults grows along the site, 30 m dimension rod"
+  },
+  {
+   "text": "But half-circle vaults would tower over the rooms, so you pick a flatter curve.",
+   "visual": "tall semicircle ghost vault rises then squashes down into a cycloid"
+  },
+  {
+   "text": "It's a cycloid, the path a dot on a rolling wheel traces through the air.",
+   "visual": "a big wheel rolls along the vault end, red dot leaves a glowing cycloid trail"
+  },
+  {
+   "text": "Here's the twist: these aren't really vaults, and the walls hold nothing up.",
+   "visual": "side walls under one vault slide out, vault stays floating"
+  },
+  {
+   "text": "Each one is a curved concrete beam, resting on just four corner columns.",
+   "visual": "orange load arrows run along the shell to four corner columns, 4 labels pop"
+  },
+  {
+   "text": "Hidden steel cables are pulled tight, so the thin shell stays stiff along its length.",
+   "visual": "cutaway shell, red cables tension with a ping, shell lifts slightly"
+  },
+  {
+   "text": "That lets the very top split open, leaving a long slit down the crown.",
+   "visual": "crown of each vault splits apart into a slit, small struts bridge across it"
+  },
+  {
+   "text": "Trouble is, now the noon sun drops straight through that slit onto the floor.",
+   "visual": "inside under a vault: a hard sun stripe falls through the slit onto the floor and frames"
+  },
+  {
+   "text": "Easy fix: under every slit you hang a curved sheet of perforated aluminium.",
+   "visual": "curved wing-shaped reflectors slide in under the slits, tiny holes sparkle"
+  },
+  {
+   "text": "Its solid middle blocks the direct sun and bounces it up onto the concrete.",
+   "visual": "sun rays hit the reflector, bounce upward as yellow lines onto the vault underside"
+  },
+  {
+   "text": "Then the curved ceiling spreads it around the room as soft, silvery light.",
+   "visual": "vault underside brightens, soft light spills over frames and visitors"
+  },
+  {
+   "text": "Thin glass strips between vault and end walls prove the walls just stand there.",
+   "visual": "at the vault end, a glowing arc of glass appears between wall and vault, label"
+  },
+  {
+   "text": "Now the fun part: Gus dives through a slit to sunbathe, and the reflector flips him out.",
+   "visual": "Gus flies along the roof, dives into slit, bounces off the curved reflector and tumbles back out the top"
+  },
+  {
+   "text": "For the grand finale: sixteen glowing vaults, and not one sunbeam on a painting.",
+   "visual": "camera glides through the long gallery, light glows on the vaults, visitors walk past blank frames"
+  },
+  {
+   "text": "And that, my friend, is how you design Kimbell Art Museum in Fort Worth.",
+   "say": "And that, my friend, is how you design Kim-bell Art Museum in Fort Worth.",
+   "visual": "golden hour hero over the vault rows, lawn and trees, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow!!! ... ... ... and Gus ... ... ... picks the next ... ... ... building.",
+   "visual": "Gus perched on a vault end, camera pushes in, Next? bubble"
+  }
+ ]
+}
