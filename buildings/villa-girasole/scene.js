@@ -49,7 +49,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // cypresses along the hill road and the plateau rim, scattered olive trees
   const rT = rng(9), cyL = [];
-    for (let z = -320; z < 170; z += 9) cyL.push([-33 + rT(), z, 0.9 + rT() * 0.5], [-21 + rT(), z + 4, 0.9 + rT() * 0.5]);
+    for (let z = -320; z < 170; z += 9) cyL.push([-66 + rT(), z, 0.9 + rT() * 0.5], [-54 + rT(), z + 4, 0.9 + rT() * 0.5]);
   for (let x = -300; x < 300; x += 11) cyL.push([x, 176 - 6, 1 + rT() * 0.4]);
   const cyF = cyL.filter(([x, z]) => Math.hypot(x, z) > RP || Math.hypot(x, z) > RP - 0.5);
   const cyp = inst(scene, new THREE.ConeGeometry(1.3, 11, 7), kit.mat(0x2f5a34), cyF.length);
@@ -57,7 +57,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 30; n++) { const a = rT() * 6.28, r = 170 + rT() * 120, x = Math.cos(a) * r, z = Math.sin(a) * r; if (inVillage(x, z)) continue; kit.tree(scene, [x, hXZ(x, z), z], 1.6 + rT()); }
   // hill road (gravel strip) from the plateau down to the village road
   const gravel = kit.mat(0xe0d3b6);
-  for (let z = -2; z < 176; z += 6) { const x = -27; const m = kit.box(scene, [5, 0.2, 6.4], 0, [x, hXZ(x, z) - 0.05, z], { material: gravel }); m.rotation.x = -Math.atan2(hXZ(x, z + 3) - hXZ(x, z - 3), 6); }
+  for (let z = -2; z < 176; z += 6) { const x = -60; const m = kit.box(scene, [5, 0.2, 6.4], 0, [x, hXZ(x, z) - 0.05, z], { material: gravel }); m.rotation.x = -Math.atan2(hXZ(x, z + 3) - hXZ(x, z - 3), 6); }
 
   // village (south), road, distant city, far hills
   const rH = rng(17), houseL = [];
@@ -87,7 +87,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- sunflower field (ring on the plateau) ----------------
   const rS = rng(31), sfL = [];
-  for (let r = 25.5; r < 45.5; r += 1.25) { const n = Math.floor(2 * Math.PI * r / 1.3); for (let k = 0; k < n; k++) { const a = (k + rS() * 0.6) / n * Math.PI * 2; if (Math.abs(Math.cos(a) * r + 27) < 3.5 && Math.sin(a) > 0) continue; sfL.push({ x: Math.cos(a) * (r + rS() * 0.5), z: Math.sin(a) * (r + rS() * 0.5), h: 1.7 + rS() * 0.7, ph: rS() * 6.28 }); } }
+  for (let r = 25.5; r < 45.5; r += 1.25) { const n = Math.floor(2 * Math.PI * r / 1.3); for (let k = 0; k < n; k++) { const a = (k + rS() * 0.6) / n * Math.PI * 2; if (Math.abs(Math.cos(a) * r + 60) < 3.5 && Math.sin(a) > 0) continue; sfL.push({ x: Math.cos(a) * (r + rS() * 0.5), z: Math.sin(a) * (r + rS() * 0.5), h: 1.7 + rS() * 0.7, ph: rS() * 6.28 }); } }
   const sfStem = inst(scene, new THREE.CylinderGeometry(0.05, 0.07, 1, 5), kit.mat(0x4f8a35), sfL.length);
   const petalGeo = new THREE.CylinderGeometry(0.5, 0.5, 0.06, 12); petalGeo.rotateX(Math.PI / 2);
   const discGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.08, 10); discGeo.rotateX(Math.PI / 2); discGeo.translate(0, 0, 0.03);
@@ -181,7 +181,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         else { clad.push({ x: cx, z: cz, y: y0 + 0.6, w: bw, h: 1.2, f }); clad.push({ x: cx, z: cz, y: y0 + 3.45, w: bw, h: 0.7, f }); glassL.push({ x: cx, z: cz, y: y0 + 2.15, w: bw - 0.3, h: 1.9, f, fi, st }); }
       }
       clad.push({ x: cx, z: cz, y: HH + PAR / 2, w: bw, h: PAR, f });
-      colL.push({ x: f.o[0] + f.u[0] * b * bw + f.n[0] * -0.25, z: f.o[1] + f.u[1] * b * bw + f.n[1] * -0.25 });
+      if (!f.end) colL.push({ x: f.o[0] + f.u[0] * b * bw + f.n[0] * -0.25, z: f.o[1] + f.u[1] * b * bw + f.n[1] * -0.25 });
     }
   });
   clad.forEach((c, i) => { c.k0 = i; });
@@ -199,8 +199,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // interior props near the wing A end (window view, S15)
   const deco = new THREE.Group(); rot.add(deco);
   kit.box(deco, [1.6, 0.8, 1], 0x8a6a4a, [16.5, FL + ST, 2]);
-  { const p = new THREE.Mesh(new THREE.IcosahedronGeometry(0.6, 0), kit.mat(0x5f9a48)); p.position.set(18.6, FL + ST + 0.9, -3.4); deco.add(p); kit.box(deco, [0.5, 0.6, 0.5], 0xc9653c, [18.6, FL + ST, -3.4]); }
-  const insider = kit.person(deco, [18.9, FL + ST, 3.2]);
+  { const p = new THREE.Mesh(new THREE.IcosahedronGeometry(0.6, 0), kit.mat(0x5f9a48)); p.position.set(18.9, FL + ST + 0.9, 3.9); deco.add(p); kit.box(deco, [0.5, 0.6, 0.5], 0xc9653c, [18.9, FL + ST, 3.9]); }
+  const insider = kit.person(deco, [18.6, FL + ST, 2.4]);
   // panel state: k = 1 in place, 0 = flown off
   const putClad = (mesh, list, i, k, color) => {
     const c = list[i], f = c.f, off = (1 - k) * 7;
@@ -255,8 +255,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
 
   // ---------------- props: sparks, weight, clock, sun disc, dust ----------------
-  const sparkL = []; for (let n = 0; n < 60; n++) sparkL.push({ a: n * 2.4, v: 3 + (n % 5), u: 2 + (n % 4), ph: (n % 7) / 7 });
-  const sparks = inst(scene, new THREE.BoxGeometry(0.3, 0.3, 0.3), new THREE.MeshBasicMaterial({ color: 0xffb02e }), sparkL.length, false);
+  const sparkL = []; for (let n = 0; n < 140; n++) sparkL.push({ a: n * 2.4, v: 3 + (n % 5), u: 2 + (n % 4), ph: (n % 7) / 7 });
+  const sparks = inst(scene, new THREE.BoxGeometry(0.55, 0.55, 0.55), new THREE.MeshBasicMaterial({ color: 0xffc23a }), sparkL.length, false);
   const weight = new THREE.Group(); scene.add(weight);
   { const b = kit.box(weight, [8, 4.5, 7], 0x3d4248, [0, 0, 0]); const tb = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.35, 8, 20, Math.PI), kit.mat(0x3d4248)); tb.position.y = 4.5; weight.add(tb); kit.box(weight, [8.1, 0.6, 7.1], 0xf2c14e, [0, 3.2, 0]); }
   const dustL = []; for (let n = 0; n < 40; n++) dustL.push({ a: n / 40 * 6.28, v: 2 + (n % 4) });
@@ -340,6 +340,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const sunArc = k => { const a = lerp(-0.25, Math.PI + 0.35, k); return V3(Math.cos(a) * 260, 60 + Math.sin(a) * 150, Math.sin(a) * 200 + 40); };
   const SUN13 = V3(-210, 120, 150);
   const _hd = V3();
+  const SPK = [V3(8, 0, -4.8), V3(16, 0, -4.8), V3(20.3, 0, 1), V3(4.8, 0, 12), V3(1, 0, 20.3), V3(-4.8, 0, 8), V3(12, 0, -4.8), V3(-4.8, 0, -2)];
+  const GLOW = V3(1, 0, 0);
   on(t => {
     // golden hour + sun position (set every frame: renders may jump in time)
     const gk = t >= T0(18) ? prog(t, T0(18) - 0.2, 1.2) : 0;
@@ -412,8 +414,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       putClad(glassI, glassL, i, k);
       const nx = c.f.n[0], nz = c.f.n[1], a = rot.rotation.y;
       const wx = nx * Math.cos(a) + nz * Math.sin(a), wz = -nx * Math.sin(a) + nz * Math.cos(a);
-      const lit = wx * lightDir.x + wz * lightDir.z;
-      glassI.setColorAt(i, _c.copy(C_DARK).lerp(C_LIT, smooth((lit + 0.1) / 0.5)));
+      const lit = (t >= T0(13) && t < T0(15)) ? wx * GLOW.x + wz * GLOW.z : wx * lightDir.x + wz * lightDir.z;
+      const gk = t >= T0(13) && t < T0(14) ? lerp(0.25, 1, prog(t, T0(13) + 1.0, D(13) - 1.1)) : t >= T0(14) && t < T0(15) ? lerp(1, 0.15, prog(t, T0(14) + 0.3, D(14) - 0.4)) : 1;
+      glassI.setColorAt(i, _c.copy(C_DARK).lerp(C_LIT, smooth((lit + 0.1) / 0.5) * gk));
     });
     cladI.instanceMatrix.needsUpdate = glassI.instanceMatrix.needsUpdate = true; glassI.instanceColor.needsUpdate = true;
     // x-ray (S8)
@@ -428,7 +431,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const spOn = t >= T0(7) + 1.2 && t < T0(8);
     sparks.visible = spOn;
     if (spOn) {
-      sparkL.forEach((q, n) => { const s = ((t * 1.6 + q.ph) % 1); const base = n % 2 ? V3(19.5, 0, -3) : V3(3, 0, 19.5); const a = rot.rotation.y; const bx = base.x * Math.cos(a) + base.z * Math.sin(a), bz = -base.x * Math.sin(a) + base.z * Math.cos(a);
+      sparkL.forEach((q, n) => { const s = ((t * 1.6 + q.ph) % 1); const base = SPK[n % SPK.length]; const a = rot.rotation.y; const bx = base.x * Math.cos(a) + base.z * Math.sin(a), bz = -base.x * Math.sin(a) + base.z * Math.cos(a);
         _o.position.set(bx + Math.cos(q.a) * q.v * s, TOPY + 0.3 + q.u * s - 4.9 * s * s * 1.5, bz + Math.sin(q.a) * q.v * s); _o.rotation.set(s * 5, n, 0); _o.scale.setScalar(Math.max(0.05, 1 - s)); _o.updateMatrix(); sparks.setMatrixAt(n, _o.matrix); });
       sparks.instanceMatrix.needsUpdate = true;
     }
@@ -453,7 +456,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     terrace.forEach(({ p, a }, n) => { p.visible = t >= T0(13) && !(t >= T0(19) - 0.01 && Math.abs(Math.atan2(Math.sin(a - PA), Math.cos(a - PA))) < 0.7); p.position.y = TOPY + Math.abs(Math.sin(t * 2 + n)) * 0.04; p.rotation.y = Math.sin(t * 0.7 + n) * 0.6; });
     chairs.forEach((c, n) => (c.visible = terrace[n].p.visible));
     // ---- sunflowers: heads follow the house's main facing (S17+), otherwise face the sun
-    if (t >= T0(16)) { setSunflowers(rot.rotation.y + Math.PI * 0.75 + Math.PI, t); sfLastYaw = null; }
+    if (t >= T0(16)) { setSunflowers(rot.rotation.y + SF_OFF, t); sfLastYaw = null; }
     else { const y = Math.atan2(sunDefault.x, sunDefault.z); if (sfLastYaw !== y || true) { setSunflowers(y, t); sfLastYaw = y; } }
     // ---- Gus + beetle
     gus.visible = false; beetle.visible = false;
@@ -481,7 +484,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.scale.setScalar(GUS_F);
       gus.position.set(P0.x + TANG.x * lerp(-3, 0, k), P0.y + lerp(2.5, 0, k) + (k >= 1 ? Math.abs(Math.sin(t * 3.1)) * 0.02 : 0), P0.z + TANG.z * lerp(-3, 0, k));
       gus.rotation.set(0, Math.atan2(-TANG.z, TANG.x) + (k >= 1 ? Math.sin(t * 2.2) * 0.12 : 0), 0);
-      const burst = k >= 0.98 && t > T0(19) + 1.0 && ((t - T0(19) - 1.0) % 1.3) < 0.4;
+      const burst = k >= 0.98 && t > T0(19) + 0.9 && ((t - T0(19) - 0.9) % 0.9) < 0.4;
       gus.userData.flap(t, k < 0.98 || burst);
     }
   });
@@ -492,7 +495,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const PA = lc;
   const RAD = V3(Math.cos(PA), 0, Math.sin(PA)), TANG = V3(-Math.sin(PA), 0, Math.cos(PA));
   const PERCH = V3(Math.cos(PA) * RR, TOPY + 1.1, Math.sin(PA) * RR);
-  const GUS_F = 0.6;
+  const GUS_F = 0.54;
+  const GLOW_ROT = -0.9;
+  const SF_OFF = 0.25 - psi(T0(17));
   const DEBUG_GUS = true;
 
   // ---------------- overlays in camera space ----------------
@@ -520,7 +525,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     shown(Lb.shadeL, t, wt(/shade/i, 14, 2.4) - 0.3, T0(15), 0, TOP, 0.085, cam);
     shown(Lb.sunflower, t, wt(/sunflower/i, 17, 2.4), T0(18), 0, TOP, 0.07, cam);
     shown(Lb.title, t, T0(18) + 0.4, T0(19), 0, 0.78, 0.1, cam);
-    shown(Lb.sub, t, T0(18) + 0.9, T0(19), 0, 0.56, 0.055, cam);
+    shown(Lb.sub, t, T0(18) + 0.9, T0(19), 0, 0.56, 0.062, cam);
     // clock (S10)
     if (t >= T0(10) && t < T0(11)) { drawClock(psi(t) * 12 * 0 + (t - T0(10)) * 6.0); screenPlace(clock, cam, 0, 0.6, 0.26, pk(t, T0(10) + 0.2)); } else clock.visible = false;
     if (t >= landT + 0.25 && t < T0(17)) {
@@ -542,7 +547,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const orbitF = (cx, cy, cz, r0, r1, h0, h1, a0, a1, ly = 0) => (t, u) => { const k = ease.cruise(u), a = lerp(a0, a1, k), r = lerp(r0, r1, k); return { pos: [cx + Math.sin(a) * r, cy + lerp(h0, h1, k), cz + Math.cos(a) * r], look: [cx, cy + ly, cz] }; };
   // S0 hook: fast low run across the vine rows up the hill
   dir.follow(0, (t, u) => {
-    const z = lerp(-330, -62, ease.linear(u)), x = -8 + Math.sin(t * 1.3) * 1.2;
+    const z = lerp(-300, -62, ease.linear(u)), x = -8 + Math.sin(t * 1.3) * 1.2;
     const y = Math.max(hXZ(x, z), hXZ(x, z + 8)) + 4.4 + Math.sin(t * 2.3) * 0.3;
     return { pos: [x, y, z], look: [x + 3, hXZ(x, z + 30) + lerp(-2, 6, smooth(u)), z + 30] };
   });
@@ -550,7 +555,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(1), (t, u) => { const k = ease.cruise(clamp((t - T0(1)) / (T0(3) - T0(1)))); const a = lerp(0.35, -0.45, k), r = lerp(60, 50, k); return { pos: [Math.sin(a) * r, G + lerp(20, 13, k), Math.cos(a) * r], look: [0, G + 4, 0] }; });
   dir.follow(T0(3), orbitF(0, G, 0, 36, 30, 9, 13, 1.0, 1.9, 4));
   // S4 drum rises: low, from the south-east
-  dir.follow(T0(4), path([46, G + 4, 38], [36, G + 10, 34], [0, G + 6, 0], [0, G + 7, 0]));
+  dir.follow(T0(4), path([46, G + 7, 38], [36, G + 11, 34], [0, G + 6, 0], [0, G + 7, 0]));
   // S5 fold + drop: high wide
   dir.follow(T0(5), path([-52, G + 42, 50], [-40, G + 30, 52], [0, G + 10, 4], [0, G + 6, 4]));
   // S6 tower grows: tilt up from the terrace edge
@@ -562,7 +567,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [Math.sin(a) * r, TOPY + lerp(4, 30, smooth(k * 1.6)), Math.cos(a) * r], look: [lerp(8, 4, k), TOPY + lerp(1.5, 0, k), lerp(4, 6, k)] };
   });
   // S9 close on a motor trolley (follows the house)
-  dir.follow(T0(9), (t, u) => { rot.updateMatrixWorld(); const a = rot.rotation.y; const p = toW(lerp(27.5, 25.5, u), 0, lerp(-5, -2.5, u), a), l = toW(19.5, 0, 0, a); return { pos: [p[0], TOPY + lerp(2.3, 1.6, u), p[2]], look: [l[0], TOPY + 0.75, l[2]] }; });
+  dir.follow(T0(9), (t, u) => { rot.updateMatrixWorld(); const a = rot.rotation.y; const p = toW(lerp(27, 24.6, u), 0, lerp(-11, -2.2, u), a), l = toW(19.5, 0, lerp(-1.5, 0, u), a); return { pos: [p[0], TOPY + lerp(3.2, 1.5, u), p[2]], look: [l[0], TOPY + 0.6, l[2]] }; });
   // S10 time-lapse sweep, wide
   dir.follow(T0(10), orbitF(0, G, 0, 82, 70, 46, 38, -0.3, 0.3, 10));
   // S11-S12 weight slam, then skeleton + cladding
@@ -570,17 +575,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S13-S14 choose sun or shade: wide from the south-west, sun on the left
   dir.follow(T0(13), (t, u) => { const k = ease.cruise(clamp((t - T0(13)) / (T0(15) - T0(13)))); const a = lerp(0.15, 0.7, k), r = lerp(62, 52, k); return { pos: [Math.sin(a) * r, G + lerp(14, 10, k), Math.cos(a) * r], look: [-4, G + 8, 0] }; });
   // S15 window view from inside wing A (turns with the house)
-  dir.follow(T0(15), (t, u) => { rot.updateMatrixWorld(); const a = rot.rotation.y; const p = toW(lerp(15.6, 17.8, u), 0, -2.25, a), l = toW(40, 0, lerp(-4, 0, u), a); return { pos: [p[0], FL + ST + 1.7 + rot.position.y, p[2]], look: [l[0], FL + ST - 4, l[2]] }; });
+  dir.follow(T0(15), (t, u) => { rot.updateMatrixWorld(); const a = rot.rotation.y; const p = toW(lerp(15.6, 17.8, u), 0, -2.25, a), l = toW(40, 0, lerp(-4, 0, u), a); return { pos: [p[0], FL + ST + 1.7 + rot.position.y, p[2]], look: [l[0], FL + ST - 1.2, l[2]] }; });
   // S16 Gus gag: side-on at roof level, outside the south face of wing A
   dir.follow(T0(16), (t, u) => { rot.updateMatrixWorld(); const a = rot.rotation.y; const p = toW(lerp(9.5, 11.5, u), 0, lerp(-11.5, -9.5, u), a), l = toW(lerp(13, 12, u), 0, -HW, a); return { pos: [p[0], FL + HH + PAR + lerp(2.6, 2.0, u), p[2]], look: [l[0], FL + HH + PAR + 0.6, l[2]] }; });
   // S17 low in the sunflowers looking up at the house
-  dir.follow(T0(17), (t, u) => { const k = ease.cruise(u), a = lerp(0.2, 0.75, k), r = lerp(38, 33, k); return { pos: [Math.sin(a) * r, G + lerp(3.4, 4.6, k), Math.cos(a) * r], look: [0, G + lerp(13, 17, k), 0] }; });
+  dir.follow(T0(17), (t, u) => { const k = ease.cruise(u), a = lerp(0.2, 0.75, k), r = lerp(53, 45, k); return { pos: [Math.sin(a) * r, hR(r) + lerp(5.5, 6.5, k), Math.cos(a) * r], look: [0, G + lerp(8, 12, k), 0] }; });
   // S18 golden hero
   dir.follow(T0(18), (t, u) => { const k = ease.cruise(u), a = lerp(0.9, 0.35, k), r = lerp(100, 86, k); return { pos: [Math.sin(a) * r, G + lerp(12, 20, k), Math.cos(a) * r], look: [0, G + 18, 0] }; });
   // S19 final: push toward Gus on the railing, looking outward over sunflowers + vineyards
   dir.follow(T0(19), (t, u) => {
     const g = PERCH.clone(); g.y += 0.55;
-    const d = lerp(5.3, 4.4, ease.linear(u)), side = lerp(0.85, 0.7, u), h = lerp(1.5, 1.25, u);
+    const d = lerp(5.2, 3.9, ease.linear(u)), side = lerp(1.0, 0.62, u), h = lerp(1.45, 1.1, u);
     const back = RAD.clone().multiplyScalar(-Math.cos(side)).addScaledVector(TANG, Math.sin(side));
     const pos = g.clone().addScaledVector(back, d); pos.y += h;
     const pitch = Math.atan2(h, d) - 0.2;
@@ -589,6 +594,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   { const sh = dir.shots.find(x => Math.abs(x.t0 - T0(13)) < 1e-6); const { pos, look } = sh.fn(T0(13) + D(13) / 2, 0.25);
     const f = V3(look[0] - pos[0], 0, look[2] - pos[2]).normalize().applyAxisAngle(V3(0, 1, 0), 0.38); SUN13.set(f.x * 300, Math.tan(0.3) * 300, f.z * 300); }
+  { const sh = dir.shots.find(x => Math.abs(x.t0 - T0(13)) < 1e-6); const { pos } = sh.fn(T0(13) + 1, 0.3); GLOW.set(pos[0], 0, pos[2]).normalize().applyAxisAngle(V3(0, 1, 0), GLOW_ROT); }
   dir.punch([wt(/south/i, 1, 2.2), wt(/shade/i, 2, 3.2), wt(/neither/i, 3, 2), wt(/forty/i, 4, 2.2), wt(/forty/i, 6, 1.5), wt(/move/i, 7, 3.4), wt(/fifteen/i, 8, 2.6), wt(/four/i, 9, 2.2), wt(/nine/i, 10, 1), wt(/fifteen|1,500|1500/i, 11, 1.2), wt(/metal/i, 12, 2.6), wt(/sun/i, 13, 2.0), wt(/beetle/i, 16, 3), wt(/sunflower/i, 17, 2.4), T0(18) + 0.4].map(t => ({ t, amount: 6 })));
 
   // ---------------- sound ----------------

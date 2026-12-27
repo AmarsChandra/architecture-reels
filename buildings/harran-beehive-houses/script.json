@@ -1,0 +1,88 @@
+{
+ "slug": "harran-beehive-houses",
+ "title": "How the Harran beehive houses were designed",
+ "sentences": [
+  {
+   "text": "You need a home on a scorching, treeless plain, with no wood for a roof.",
+   "visual": "fast low run past rows of mud domes and bare cracked earth, heat shimmer, label NO TIMBER"
+  },
+  {
+   "text": "So you start simple: four mud brick walls, waiting for a flat wooden roof.",
+   "visual": "square mud brick walls rise brick by brick, ghost outline of timber beams hovering above"
+  },
+  {
+   "text": "Small problem: no trees grow out here, so those beams never arrive.",
+   "visual": "camera swings over the empty plain, a cart rolls up empty, ghost beams flicker and vanish"
+  },
+  {
+   "text": "Trouble is, a flat roof would bake in the sun and cook the room below.",
+   "visual": "flat roof slab glows red under sun rays, heat drips into the room, label OVEN"
+  },
+  {
+   "text": "Here's the twist: you roof it with bricks alone, laid in rings that climb upward.",
+   "visual": "flat roof collapses away, first brick rings start climbing on the square walls"
+  },
+  {
+   "text": "Each new ring sits a little further inward than the one below.",
+   "visual": "close on the rings, a builder sets bricks, step-in arrows show each ring creeping inward"
+  },
+  {
+   "text": "That's corbelling: every finished ring holds itself up, so you need no wooden frame.",
+   "visual": "ghost wooden frame pops in, gets crossed out and flies away, cone keeps rising unsupported"
+  },
+  {
+   "text": "Thirty to forty rings later, the cone closes, up to five metres high inside.",
+   "visual": "rings race to the top, dimension line grows, labels 30-40 RINGS and UP TO 5 M"
+  },
+  {
+   "text": "But you leave one small hole at the very top, open to the sky.",
+   "visual": "camera rises to the tip, the last bricks stop short leaving an open ring"
+  },
+  {
+   "text": "Easy fix: hot air rises up the tall cone and escapes through that hole.",
+   "visual": "cutaway, glowing orange air particles rise and pour out of the top hole"
+  },
+  {
+   "text": "Cooler air slips in low through the doorway, like a chimney that never stops.",
+   "visual": "blue particles enter at the door, loop up and out as orange, a resident relaxes"
+  },
+  {
+   "text": "Now the fun part: mud walls fifty to sixty centimetres thick soak up the heat.",
+   "visual": "section through the wall, sun rays hit, heat glow sinks into the thick wall and stops, label 50-60 CM"
+  },
+  {
+   "text": "Measured: over thirty five degrees outside, around twenty five to twenty eight inside.",
+   "visual": "thermometers outside red and inside blue, labels 35+ C OUTSIDE and 25-28 C INSIDE"
+  },
+  {
+   "text": "Need more space? Build a dome next door and knock an archway through.",
+   "visual": "second dome rises ring by ring beside the first, an archway punches through in a puff of dust"
+  },
+  {
+   "text": "Row after row, the domes link up room to room into one long house.",
+   "visual": "tracking shot along a long row of linked domes, people and goats in the lane"
+  },
+  {
+   "text": "Many of the bricks were simply collected from the ancient ruins nearby.",
+   "visual": "broken ruin walls and a lone tower on the plain, bricks hop from the ruins onto a cart"
+  },
+  {
+   "text": "Gus perches over the top hole, and the rising warm air floats him up like a balloon.",
+   "visual": "Gus lands on the dome tip, warm air puffs his feathers round, he floats up, bubble"
+  },
+  {
+   "text": "For the grand finale, cone after cone fills the village, a town roofed without one beam.",
+   "visual": "sweeping flight over the whole village of domes, people, cars, a tractor"
+  },
+  {
+   "text": "And that, my friend, is how you design the Harran beehive houses in Turkey.",
+   "say": "And that, my friend, is how you design the Har-rahn beehive houses in Turkey.",
+   "visual": "golden hour hero shot of the domes, title HARRAN BEEHIVE HOUSES, subtitle Turkey"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on a low wall in front of the domes, camera pushes in, Next? bubble"
+  }
+ ]
+}

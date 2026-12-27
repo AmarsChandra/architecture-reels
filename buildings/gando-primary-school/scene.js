@@ -16,8 +16,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const W = words || [];
   const wt = (re, i, fb = 0.5) => { const w = W.find(w => w.s >= T0(i) - 0.05 && w.s < T1(i) + 0.1 && re.test(w.w)); return w ? w.s : T0(i) + fb; };
   const dm = new THREE.Object3D();
-  let gusMask = false;
-  try { const r = await fetch('/projects/gando-primary-school/gusmask.json'); gusMask = r.ok; } catch (e) {}
 
   // ---------------- materials ----------------
   const hutTex = [0, 1, 2, 3, 4, 5].map(hutTexture);
@@ -67,14 +65,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   baobab(kit, scene, [-44, -30], 1.3); acacia(kit, scene, [40, -34], 1.2); acacia(kit, scene, [-50, 22], 1.1); baobab(kit, scene, [50, 20], 1.1);
   // millet stalks along the alley (instanced, sway)
   const MIL = [];
-  for (let x = -305; x < -112; x += 0.55) for (const sd of [1, -1]) if (tr() < 0.55) MIL.push({ x: x + tr() * 0.4, z: sd * (2.25 + tr() * 0.7), h: 1.4 + tr() * 1.1, ph: tr() * 6 });
+  for (let x = -315; x < -112; x += 0.4) for (const sd of [1, -1]) if (tr() < 0.7) MIL.push({ x: x + tr() * 0.4, z: sd * (2.25 + tr() * 0.7), h: 1.4 + tr() * 1.1, ph: tr() * 6 });
   const milMesh = inst(scene, new THREE.BoxGeometry(0.05, 1, 0.05).translate(0, 0.5, 0), kit.mat(0xb9a14e), MIL.length, false);
   const milHead = inst(scene, new THREE.SphereGeometry(0.09, 6, 4), kit.mat(0x8d6a33), MIL.length, false);
   const setMillet = t => { MIL.forEach((m, n) => { const sw = Math.sin(t * 2.1 + m.ph) * 0.12; dm.position.set(m.x, 0, m.z); dm.rotation.set(sw, 0, sw * 0.6); dm.scale.set(1, m.h, 1); dm.updateMatrix(); milMesh.setMatrixAt(n, dm.matrix); dm.position.set(m.x + sw * 0.6 * -m.h, m.h, m.z + sw * m.h); dm.scale.set(1, 2.2, 1); dm.rotation.set(0, 0, 0); dm.updateMatrix(); milHead.setMatrixAt(n, dm.matrix); }); milMesh.instanceMatrix.needsUpdate = true; milHead.instanceMatrix.needsUpdate = true; };
   setMillet(0);
   // alley people + goats + kids running
   const alley = [];
-  for (let n = 0; n < 34; n++) { const kid = n % 3 === 0; alley.push({ p: kit.person(scene, [0, 0, 0], kid ? 0.6 : 0.95), x0: -300 + n * 5.6 + rv() * 3, z: (n % 2 ? 1 : -1) * (1.35 + rv() * 0.5), v: kid ? 3.2 : -1.1, kid, jar: null }); }
+  for (let n = 0; n < 50; n++) { const kid = n % 3 === 0; alley.push({ p: kit.person(scene, [0, 0, 0], kid ? 0.6 : 0.95), x0: -300 + n * 3.0 + rv() * 2, z: (n % 2 ? 1 : -1) * (1.35 + rv() * 0.5), v: kid ? 3.2 : -1.1, kid, jar: null }); }
   alley.forEach((a, n) => { if (!a.kid && n % 2) { const j = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), kit.mat(0xb8643a)); j.position.y = 1.95; a.p.add(j); } });
   const goats = [];
   for (let n = 0; n < 8; n++) { const g = new THREE.Group(); scene.add(g); kit.box(g, [0.8, 0.4, 0.3], 0xeae2d2, [0, 0.4, 0]); kit.box(g, [0.25, 0.25, 0.22], 0x3a2e24, [0.48, 0.75, 0]); for (const [dx, dz] of [[0.3, 0.1], [0.3, -0.1], [-0.3, 0.1], [-0.3, -0.1]]) kit.box(g, [0.07, 0.4, 0.07], 0x3a2e24, [dx, 0, dz]); goats.push({ g, x0: -290 + n * 22, z: (n % 2 ? 1.6 : -1.7) }); }
@@ -134,6 +132,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const thA = thermo(TS.x + 4.6, TS.z + 3.2), thB = thermo(-21.5, 8.2);
   const lblTin = kit.label(scene, 'BARE TIN', [TS.x + 4.6, 0.35, TS.z + 3.5], 0.5), lblGando = kit.label(scene, 'DOUBLE ROOF', [-21.5, 0.35, 8.5], 0.5);
 
+  const playKids = []; for (let n = 0; n < 12; n++) playKids.push(kit.person(scene, [0, 0, 0], 0.6));
+  on(t => playKids.forEach((p, n) => { const on14 = t >= T0(14) - 0.05 && t < T0(15); p.visible = on14; if (!on14) return; const a = t * (1.6 + (n % 3) * 0.3) + n * 0.52, r = 1.6 + (n % 4) * 0.7; p.position.set(-26.5 + Math.cos(a) * r * 1.6, Math.abs(Math.sin(t * 9 + n)) * 0.12, 21 + Math.sin(a) * r); }));
   // ---------------- brick workshop (S4-S5) ----------------
   const WK = V3(30, 0, 22);
   const clay = new THREE.Mesh(new THREE.ConeGeometry(2.3, 1.7, 12), kit.mat(0x9c5a34)); clay.position.set(WK.x - 3.2, 0.85, WK.z - 0.5); clay.castShadow = true; scene.add(clay);
@@ -262,9 +262,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const sheets = [1, -1].map(s => { const m = new THREE.Mesh(sheetGeo(s), roofMat); m.castShadow = m.receiveShadow = true; roofG.add(m); return m; });
   const ridgeCap = kit.box(roofG, [2 * RX, 0.1, 0.5], 0x9aa2a8, [0, RY - 0.02, 0]);
   // ghost "two roofs" (S6)
-  const ghostMat1 = new THREE.MeshBasicMaterial({ color: 0xff9a55, transparent: true, opacity: 0.6, depthWrite: false });
-  const ghostMat2 = new THREE.MeshBasicMaterial({ color: 0x9fd0ff, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide });
-  const ghostCeil = new THREE.Mesh(new THREE.BoxGeometry(36, 0.2, 7.6), ghostMat1); school.add(ghostCeil);
+  const ghostMat1 = new THREE.MeshBasicMaterial({ color: 0xff9a55, transparent: true, opacity: 0.75, depthWrite: false });
+  const ghostMat2 = new THREE.MeshBasicMaterial({ color: 0x9fd0ff, transparent: true, opacity: 0.75, depthWrite: false, side: THREE.DoubleSide });
+  const ghostCeil = new THREE.Mesh(new THREE.BoxGeometry(9, 0.3, 7.6), ghostMat1); school.add(ghostCeil);
   const ghostRoof = new THREE.Mesh(sheetGeo(1), ghostMat2), ghostRoof2 = new THREE.Mesh(sheetGeo(-1), ghostMat2); school.add(ghostRoof, ghostRoof2);
   // roof workers (S8)
   const roofWorkers = []; for (let n = 0; n < 8; n++) roofWorkers.push(kit.person(school, [-17 + n * 4.7, ceilY + 0.14, (n % 2 ? 1.2 : -1.6)], 0.95));
@@ -278,9 +278,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const NS = 60, streaks = [];
   const streakMesh = inst(school, new THREE.BoxGeometry(2.4, 0.06, 0.06), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, fog: false }), NS, false);
   for (let n = 0; n < NS; n++) streaks.push({ y: ceilY + 0.45 + (n % 5) * 0.22, z: -3.8 + ((n * 7) % 23) * 0.34, ph: hr(), v: 7 + hr() * 4 });
-  const NCOOL = 48, cool = [];
+  const NCOOL = 110, cool = [];
   const coolMesh = inst(school, new THREE.BoxGeometry(0.06, 0.06, 1.6), new THREE.MeshBasicMaterial({ color: 0x8fd6ff, transparent: true, opacity: 0.9, fog: false }), NCOOL, false);
-  for (let n = 0; n < NCOOL; n++) { const r = Math.floor(hr() * 3), o = openingsLong[n % 3]; cool.push({ x: ROOMX[r] + o[0] + (hr() - 0.5) * 1.0, y: PL + 1.0 + hr() * 1.1, ph: hr(), v: 3.5 + hr() * 2 }); }
+  for (let n = 0; n < NCOOL; n++) { const r = Math.floor(hr() * 3), o = openingsLong[n % 3]; cool.push({ x: ROOMX[r] + o[0] + (hr() - 0.5) * 1.0, y: PL + 1.0 + hr() * 1.1, ph: hr(), v: 5 + hr() * 3 }); }
   const setAir = (t, hot, brz, cl, onlyRoom = -1) => {
     puffs.forEach((p, n) => {
       const ok = hot > 0 && (onlyRoom < 0 || Math.abs(p.h.x - ROOMX[onlyRoom]) < 4.5);
@@ -316,7 +316,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const NK = 300, kids = instCrowd(kit, scene, NK);
   const KD = []; const kr = rng(88);
   for (let n = 0; n < NK; n++) KD.push({ x0: -30 + kr() * 60, z0: 8 + kr() * 16, ph: kr() * 6, sp: 0.6 + kr() * 0.8, s: 0.55 + kr() * 0.12, arr: n < 120 ? 0 : 1, rx: kr(), rz: kr() });
-  const villagers = []; for (let n = 0; n < 26; n++) { const p = kit.person(scene, [0, 0, 0], 1); villagers.push({ p, a: n / 26 * Math.PI * 2, r: 13 + (n % 3) * 2.5, v: (n % 2 ? 1 : -1) * 0.12 }); if (n % 2) { const j = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), kit.mat(0xb8643a)); j.position.y = 1.95; p.add(j); } else kit.box(p, [0.32, 0.15, 0.16], 0, [0, 1.75, 0], { material: brickMat }); }
+  const villagers = []; for (let n = 0; n < 26; n++) { const p = kit.person(scene, [0, 0, 0], 1); villagers.push({ p, a: n / 26 * Math.PI * 2, r: 9 + (n % 3) * 2.0, v: (n % 2 ? 1 : -1) * 0.25 }); if (n % 2) { const j = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), kit.mat(0xb8643a)); j.position.y = 1.95; p.add(j); } else kit.box(p, [0.32, 0.15, 0.16], 0, [0, 1.75, 0], { material: brickMat }); }
 
   // extensions that pop up as the school grows (S16)
   const exts = [];
@@ -337,7 +337,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const crest = new THREE.Group(); crest.position.set(0.62, 1.38, 0); gus.add(crest);
   const crestFs = []; for (let k = 0; k < 6; k++) { const piv = new THREE.Group(); piv.position.set(-0.2 + k * 0.08, 0, 0); crest.add(piv); const f = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.5, 0.05), kit.mat(k % 2 ? 0xff6b3d : 0xffb03a)); f.position.y = 0.25; piv.add(f); crestFs.push(piv); }
   const GUS10 = V3(0, ceilY + 0.14, 2.9);
-  if (gusMask) { const mm = new THREE.MeshBasicMaterial({ color: 0xff00ff, fog: false }); gus.traverse(o => { if (o.isMesh) o.material = mm; }); }
 
   // ---------------- overlays ----------------
   const lab = (txt, opt) => kit.label(scene, txt, [0, 0, 0], 4, opt);
@@ -399,7 +398,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // rain
     const rainNV = t >= T0(2) && t < T0(3), rainSc = t >= T0(11) && t < T0(13);
     rainMesh.visible = rainNV || rainSc;
-    if (rainNV) setRain(t, NV.x, NV.z + 3, 24, 24, 0.12, null);
+    if (rainNV) setRain(t, NV.x, NV.z, 17, 17, 0.12, null);
     if (rainSc) {
       const ov = prog(t, overT, 1.2, ease.out);
       const ez = lerp(4.25, RZ, ov), ex = lerp(18.3, RX, ov);
@@ -433,7 +432,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     pressers.forEach((p, n) => { p.position.y = -0.18 * Math.sin(ph * Math.PI); p.rotation.z = -0.2 * Math.sin(ph * Math.PI); });
     eject.visible = ph > 0.55; eject.position.set(PR.x + 0.4 + (ph - 0.55) * 2.6, 0.6, PR.z);
     pBricks.forEach((b, n) => { b.visible = n < Math.min(24, 6 + nDone); b.position.set(pallet.x - 0.6 + (n % 4) * 0.34, 0.12 + Math.floor(n / 8) * 0.15, pallet.z - 0.35 + (Math.floor(n / 4) % 2) * 0.4 + (n % 8 >= 4 ? 0.3 : 0)); });
-    chain.forEach((p, n) => { p.rotation.y = Math.sin(t * 5 + n) * 0.6; });
+    chain.forEach((p, n) => { p.rotation.y = Math.sin(t * 5 + n) * 0.6; p.visible = t < T0(6); });
     flyBricks.forEach((b, n) => { const s = ((t * 0.55 + n / 10) % 1); b.visible = t >= T0(4) && t < T0(6) + 0.5; b.position.set(lerp(chainA.x, chainB.x, s), 1.2 + Math.abs(Math.sin(s * 8 * Math.PI)) * 0.35, lerp(chainA.z, chainB.z, s)); b.rotation.y = s * 6; });
     wallWorkers.forEach((p, n) => { p.visible = t >= walls0 - 1 && t < T0(6); p.rotation.y = Math.sin(t * 3 + n) * 0.5; });
 
@@ -461,7 +460,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const gOn = t >= T0(6) && t < T0(7) + 0.4, gk = pk(t, T0(6) + 0.6, 0.6) * (1 - prog(t, T0(7), 0.4));
     ghostCeil.visible = ghostRoof.visible = ghostRoof2.visible = gOn && gk > 0.01;
     ghostCeil.position.set(0, ceilY + 0.1 + 0.9 * gk + Math.sin(t * 3) * 0.12, 0); ghostCeil.scale.set(1, 1, Math.max(0.01, gk));
-    [ghostRoof, ghostRoof2].forEach(g => { g.position.y = 2.6 * gk + Math.sin(t * 3 + 1) * 0.2; g.scale.set(sx0, 1, Math.max(0.01, gk) * sz0); });
+    [ghostRoof, ghostRoof2].forEach(g => { g.position.y = 2.6 * gk + Math.sin(t * 3 + 1) * 0.2; g.scale.set(11 / (2 * RX), 1, Math.max(0.01, gk) * sz0); });
 
     // airflow
     const hotK = t >= T0(9) && t < T0(11) ? prog(t, T0(9) + 0.3, 0.6) : 0;
@@ -484,10 +483,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const kidsOn = t >= T0(15);
     kids.visible = kidsOn;
     if (kidsOn) {
-      const a120 = wt(/120|hundred/i, 15, 3.4) - 1.2, a300 = wt(/300|three/i, 16, 1.4) - 0.8;
+      const a120 = T0(15) + 0.5, a300 = wt(/300|three/i, 16, 1.4) - 0.8;
       KD.forEach((k, n) => {
         const at = k.arr ? a300 + k.rx * 2.4 : a120 + k.rx * 2.2;
-        const e = prog(t, at, 2.2, ease.out);
+        const e = prog(t, at, k.arr ? 2.2 : 3.4, ease.out);
         const fx = k.x0 + Math.sin(t * k.sp + k.ph) * 2.2, fz = k.z0 + Math.cos(t * k.sp * 0.8 + k.ph) * 1.4;
         const x = lerp(-50 + k.rx * 100, fx, e), z = lerp(34 + (k.rz - 0.5) * 3, fz, e);
         const show = t >= at;
@@ -546,7 +545,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else B.phew.visible = false;
     shown(Lb.mix, t, wt(/cement/i, 4, 2.0) - 0.15, T0(5), 0, TOP, 0.07, cam);
     shown(Lb.press, t, wt(/press/i, 5, 0.8) - 0.1, T0(6), 0, TOP, 0.08, cam);
-    shown(Lb.two, t, wt(/two/i, 6, 2.6) - 0.1, T0(7), 0, TOP, 0.09, cam);
+    shown(Lb.two, t, T0(6) + 0.7, T0(7), 0, TOP, 0.09, cam);
     shown(Lb.ceil, t, wt(/ceiling/i, 7, 0.8) - 0.05, T0(8), 0, TOP, 0.07, cam);
     shown(Lb.steel, t, wt(/steel/i, 8, 2.0) - 0.1, T0(9), 0, TOP, 0.075, cam);
     shown(Lb.hotout, t, T0(9) + 0.5, T0(10), 0, TOP, 0.08, cam);
@@ -575,7 +574,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new anim.Director(camera, { push: 0.1, drift: 0.14 }), post);
   const orbitF = (cx, cy, cz, r0, r1, h0, h1, a0, a1, ly = 0, e = ease.cruise) => (t, u) => { const k = e(u), a = lerp(a0, a1, k), r = lerp(r0, r1, k); return { pos: [cx + Math.sin(a) * r, cy + lerp(h0, h1, k), cz + Math.cos(a) * r], look: [cx, cy + ly, cz] }; };
   // S0 hook: fast low run down the village alley
-  dir.follow(0, (t, u) => { const x = lerp(-292, -196, u); return { pos: [x, 1.65 + Math.sin(t * 2.6) * 0.18, Math.sin(t * 1.9) * 0.35], look: [x + 12, 2.3, Math.sin(t * 1.9 + 0.6) * 0.6] }; });
+  dir.follow(0, (t, u) => { const x = lerp(-302, -172, u); return { pos: [x, 1.45 + Math.sin(t * 2.6) * 0.2, Math.sin(t * 1.9) * 0.6], look: [x + 12, 2.0, Math.sin(t * 1.9 + 0.6) * 1.1] }; });
   // S1 naive house builds
   dir.follow(T0(1), orbitF(NV.x, 0, NV.z, 13, 10, 3.4, 4.2, 0.5, 1.15, 1.5));
   // S2 rain melts it
@@ -589,11 +588,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S6-S7 rise past the new walls, ghosts of two roofs, then the ceiling bricks slot in
   dir.follow(T0(6), (t, u) => {
     const tt = t - T0(6), Dd = T0(8) - T0(6), k = ease.cruise(clamp(tt / Dd));
-    const a = lerp(0.55, -0.35, k), r = lerp(9.5, 12.5, k), y = lerp(1.2, 10.5, ease.inOut(clamp(tt / Dd * 1.25)));
-    return { pos: [Math.sin(a) * r + 2, y, Math.cos(a) * r + 1], look: [lerp(3, 0.5, k), lerp(2.2, 3.6, k), 0] };
+    const a = lerp(0.75, -0.3, k), r = lerp(21, 12.5, k), y = lerp(3.2, 10.5, ease.inOut(clamp(tt / Dd)));
+    return { pos: [Math.sin(a) * r + 2, y, Math.cos(a) * r + 1], look: [lerp(1, 0.5, k), lerp(5.4, 3.6, k), 0] };
   });
   // S8 trusses rise, sheets slide on
-  dir.follow(T0(8), orbitF(0, 0, 0, 30, 23, 9, 7, -0.85, -0.25, 3.5));
+  dir.follow(T0(8), orbitF(-4, 0, 0, 19, 14, 6.5, 5.5, -1.15, -0.1, 4.2));
   // S9 x-ray side view of the middle classroom: hot air out, breeze through the gap
   dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-4.5, 4.0, k), lerp(3.1, 3.7, k), lerp(11.5, 10.0, k)], look: [lerp(-1.5, 1.8, k), 3.1, 0] }; });
   // S10 Gus in the gap
@@ -601,24 +600,24 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S11-S12 storm, then the overhang grows
   dir.follow(T0(11), (t, u) => { const tt = t - T0(11), Dd = T0(13) - T0(11), k = ease.cruise(clamp(tt / Dd)); return { pos: [lerp(-7, 7, k), lerp(2.0, 4.6, k), lerp(11, 17, k)], look: [lerp(-12, -1, k), lerp(2.0, 3.2, k), lerp(3.7, 2.5, k)] }; });
   // S13 inside a classroom, breeze through both sides
-  dir.follow(T0(13), (t, u) => { const k = ease.cruise(u), cx = ROOMX[0]; return { pos: [cx + lerp(3.55, 2.1, k), lerp(2.15, 2.05, k), lerp(1.2, -0.6, k)], look: [cx - 3.8, 1.3, lerp(-0.4, 0.3, k)] }; });
+  dir.follow(T0(13), (t, u) => { const k = ease.cruise(u), cx = ROOMX[0]; return { pos: [cx + lerp(3.55, 2.0, k), lerp(2.2, 2.0, k), lerp(1.9, -1.7, k)], look: [cx - 3.8, 1.3, lerp(-1.2, 1.2, k)] }; });
   // S14 the tin shed vs the school, thermometers
   dir.follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-30, -22.5, k), lerp(2.6, 2.3, k), lerp(27, 15.5, k)], look: [lerp(-31.4, -21.8, k), 1.9, lerp(20, 8.2, k)] }; });
   // S15-S16 orbit: villagers, classrooms glow, kids pour in, the school grows
-  dir.follow(T0(15), (t, u) => { const tt = t - T0(15), Dd = T0(17) - T0(15), k = ease.cruise(clamp(tt / Dd)); const a = lerp(0.35, -0.75, k), r = lerp(30, 48, k); return { pos: [Math.sin(a) * r, lerp(9, 24, k), 2 + Math.cos(a) * r], look: [0, lerp(1.5, 0, k), lerp(4, -6, k)] }; });
+  dir.follow(T0(15), (t, u) => { const tt = t - T0(15), Dd = T0(17) - T0(15), k = ease.cruise(clamp(tt / Dd)); const a = lerp(0.7, -1.0, k), r = lerp(20, 42, k); return { pos: [Math.sin(a) * r, lerp(6, 22, k), 4 + Math.cos(a) * r], look: [0, lerp(2.0, 0, k), lerp(5, -6, k)] }; });
   // S17 golden hero
   dir.follow(T0(17), orbitF(0, 0, 0, 34, 27, 8, 6, 1.0, 0.25, 3.2));
   // S18 Gus on the brick stack, camera pushes toward him (front three-quarter), yard + school behind
-  const FIN_A0 = 0.55, FIN_A1 = 0.35, FIN_E = 0.33;
+  const FIN_A0 = 0.5, FIN_A1 = 0.44, FIN_E = 0.33;
   const FIN_YAW = (() => { const a = (FIN_A0 + FIN_A1) / 2 + 0.8; return Math.atan2(-Math.cos(a), Math.sin(a)); })();
   dir.follow(T0(18), (t, u) => {
     const G = GP.clone(); G.y = 1.05 + 0.33;
-    const k = ease.linear(u), d = lerp(4.6, 3.3, k), a = lerp(FIN_A0, FIN_A1, k);
+    const k = ease.linear(u), d = lerp(6.2, 4.8, k), a = lerp(FIN_A0, FIN_A1, k);
     const fw = V3(Math.sin(a) * Math.cos(FIN_E), Math.sin(FIN_E), Math.cos(a) * Math.cos(FIN_E));
     const pos = G.clone().addScaledVector(fw, d);
     const toG = G.clone().sub(pos).normalize();
     const right = toG.clone().cross(V3(0, 1, 0)).normalize();
-    const look = pos.clone().addScaledVector(toG.applyAxisAngle(right, 0.215), 10);
+    const look = pos.clone().addScaledVector(toG.applyAxisAngle(right, 0.25), 10);
     return { pos: pos.toArray(), look: look.toArray() };
   });
 
@@ -626,7 +625,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- sound ----------------
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
-  [wt(/forty|40/i, 0, 2), T0(1) + 0.4, wt(/wash/i, 2, 2.6), wt(/ovens?/i, 3, 3.4), wt(/cement/i, 4, 2), wt(/press/i, 5, 0.8), wt(/two/i, 6, 2.6), wt(/ceiling/i, 7, 0.8), wt(/steel/i, 8, 2), T0(9) + 0.5, wt(/mohawk/i, 10, 3), overT + 0.3, wt(/breeze/i, 13, 2), wt(/six/i, 14, 1.2), wt(/three/i, 15, 2.6), wt(/300|three/i, 16, 1.4), T0(17) + 0.5, T0(18) + 0.6].forEach(t => sfx.push({ t, type: 'pop' }));
+  [wt(/forty|40/i, 0, 2), T0(1) + 0.4, wt(/wash/i, 2, 2.6), wt(/ovens?/i, 3, 3.4), wt(/cement/i, 4, 2), wt(/press/i, 5, 0.8), T0(6) + 0.7, wt(/ceiling/i, 7, 0.8), wt(/steel/i, 8, 2), T0(9) + 0.5, wt(/mohawk/i, 10, 3), overT + 0.3, wt(/breeze/i, 13, 2), wt(/six/i, 14, 1.2), wt(/three/i, 15, 2.6), wt(/300|three/i, 16, 1.4), T0(17) + 0.5, T0(18) + 0.6].forEach(t => sfx.push({ t, type: 'pop' }));
   sfx.push({ t: T0(1) + 1.65, type: 'thud' }, { t: T0(6), type: 'ding' }, { t: T0(11) + 1.2, type: 'thud' }, { t: T1(8) - 0.2, type: 'thud' }, { t: wt(/six/i, 14, 1.2) + 1.2, type: 'ding' });
   for (let i = 0; i < 4; i++) sfx.push({ t: T0(5) + 0.4 + i * 1.1, type: 'thud' });
 

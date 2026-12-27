@@ -1,0 +1,67 @@
+{
+ "building": "Harran beehive houses (domed houses of Harran)",
+ "city": "Harran, Sanliurfa province, Turkey",
+ "architect": "vernacular (local builders)",
+ "year": "existing examples are generally dated to roughly the last two to three centuries; the tradition is older (not spoken)",
+ "facts": [
+  {
+   "claim": "There is no timber in the Harran region (dry, treeless plain); the lack of wood made brick domes the way to roof the houses, and brick material was plentiful",
+   "source": "https://kureansiklopedi.com/tr/detay/harran-kumbet-evleri-e2bc6 ; https://sanliurfa.bel.tr/lang/en/icerik/204/7/-dome-houses- ; https://www.ancientpages.com/2018/12/28/beehive-adobe-houses-of-ancient-city-of-harran-upper-mesopotamia"
+  },
+  {
+   "claim": "Summers on the Harran plain / Sanliurfa province are extremely hot (provincial temperatures approach 50 C); the heat is cited as the main reason the domed houses were preferred",
+   "source": "https://www.hurriyetdailynews.com/harrans-beehive-houses-offer-cool-refuge-in-scorching-heat-212844 ; https://www.haberler.com/haberler-harran-s-iconic-houses-are-cool-in-summer-warm-in-14468524-haberi/"
+  },
+  {
+   "claim": "A conical roof transfers about 30% less heat indoors than a flat roof on a typical summer day (numerical analysis); used qualitatively: a flat roof soaks up more sun heat",
+   "source": "https://dergipark.org.tr/tr/download/article-file/400525 ; https://openaccess.iyte.edu.tr/bitstream/11147/4944/1/4944.pdf"
+  },
+  {
+   "claim": "The domes are corbelled: each course of bricks is slid slightly inward over the one below until the cone closes",
+   "source": "https://webthesis.biblio.polito.it/36586/1/tesi.pdf ; https://www.researchgate.net/publication/229341982_Vernacular_domed_houses_of_Harran_Turkey ; https://kureansiklopedi.com/tr/detay/harran-kumbet-evleri-e2bc6"
+  },
+  {
+   "claim": "Earthen corbelled domes of this region are built without centering: builders rely on self-supporting rings, so no wooden formwork is needed",
+   "source": "https://www.researchgate.net/publication/251312998_Structural_behaviour_of_earthen_corbelled_domes_in_the_Aleppo's_region ; https://en.wikipedia.org/wiki/History_of_early_and_simple_domes ; https://www.ancientpages.com/2018/12/28/beehive-adobe-houses-of-ancient-city-of-harran-upper-mesopotamia"
+  },
+  {
+   "claim": "Each dome is made of about 30-40 rows (courses) of bricks (spoken as 'thirty to forty rings')",
+   "value": "30-40",
+   "values": [30, 40],
+   "source": "https://sanliurfa.bel.tr/lang/en/icerik/204/7/-dome-houses- ; https://kureansiklopedi.com/tr/detay/harran-kumbet-evleri-e2bc6"
+  },
+  {
+   "claim": "The domes are at most 5 metres high from the inside (spoken as 'up to five metres high inside')",
+   "value": 5,
+   "source": "https://sanliurfa.bel.tr/lang/en/icerik/204/7/-dome-houses- ; https://www.dailysabah.com/life/travel/made-of-mud-the-historical-conical-dome-houses-of-harran"
+  },
+  {
+   "claim": "The tops of the domes are left open (a small opening / oculus) for light and ventilation; the tall dome works as a solar chimney, drawing hot air up and out",
+   "source": "https://www.haberler.com/haberler-harran-s-iconic-houses-are-cool-in-summer-warm-in-14468524-haberi/ ; https://openaccess.iyte.edu.tr/bitstream/11147/4944/1/4944.pdf (Basaran 2011, Thermal Analysis of the Domed Vernacular Houses of Harran, Indoor and Built Environment)"
+  },
+  {
+   "claim": "Walls average about 50-60 cm thick (stone, brick, mud mortar); the dome shell is about 20-30 cm; the thermal mass of the walls plus the top opening keep the interior comfortable",
+   "value": "50-60 cm",
+   "values": [50, 60],
+   "source": "https://openaccess.iyte.edu.tr/bitstream/11147/4944/1/4944.pdf"
+  },
+  {
+   "claim": "Measured in summer: indoor temperature ranges between 25-28 C even when the outdoor air temperature is above 35 C (Yildirim, Firatoglu, Yesilata)",
+   "value": "outdoor above 35 C, indoor 25-28 C",
+   "values": [35, 25, 28],
+   "source": "https://dergipark.org.tr/tr/download/article-file/400525"
+  },
+  {
+   "claim": "A house grows by building another dome beside the first and knocking an archway through; inside, domes are connected by arches, and houses form rows of linked domes",
+   "source": "https://atlasobscura.com/places/harran-beehive-houses ; https://grandsirkeci.com/articles/beehive-houses-in-harran ; https://www.researchgate.net/publication/229341982_Vernacular_domed_houses_of_Harran_Turkey"
+  },
+  {
+   "claim": "Many of the bricks were collected from the nearby ancient ruins (oren yerleri) and reused",
+   "source": "https://kureansiklopedi.com/tr/detay/harran-kumbet-evleri-e2bc6 ; https://grandsirkeci.com/articles/beehive-houses-in-harran ; https://www.researchgate.net/publication/229341982_Vernacular_domed_houses_of_Harran_Turkey"
+  },
+  {
+   "claim": "Walls and domes are plastered inside and out with mud plaster (not spoken in detail)",
+   "source": "https://sanliurfa.bel.tr/lang/en/icerik/204/7/-dome-houses- ; https://kureansiklopedi.com/tr/detay/harran-kumbet-evleri-e2bc6"
+  }
+ ]
+}

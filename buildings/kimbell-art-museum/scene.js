@@ -80,7 +80,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // strollers along the front facade
   const strollers = [0, 1, 2, 3, 4, 5, 6].map(n => ({ p: kit.person(scene, [0, 0, 0]), z: 49.6 + (n % 3) * 0.9, v: (n % 2 ? 1 : -1) * (1.1 + n * 0.12), x0: n * 7.3 }));
-  on(t => strollers.forEach((k, n) => { const x = ((k.x0 + k.v * t) % 44 + 44) % 44 - 22; k.p.position.set(x, Math.abs(Math.sin(t * 7 + n)) * 0.05, k.z); }));
+  on(t => strollers.forEach((k, n) => { k.p.visible = t < T0(19); const x = ((k.x0 + k.v * t) % 44 + 44) % 44 - 22; k.p.position.set(x, Math.abs(Math.sin(t * 7 + n)) * 0.05, k.z); }));
   // sun disc (hook + early beats)
   const sunDisc = L.sunSprite(70); scene.add(sunDisc);
   const SUN0 = new THREE.Vector3(-70, 170, -190).normalize();
@@ -248,11 +248,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const shades = new THREE.Group(); gus.add(shades);
   kit.box(shades, [0.08, 0.13, 0.58], 0x111111, [0.86, 1.22, 0], { center: true });
   for (const s of [-1, 1]) kit.box(shades, [0.1, 0.16, 0.2], 0x111111, [0.88, 1.25, s * 0.18], { center: true });
-  const flock = [0, 1, 2, 3, 4, 5].map(n => { const b = kit.pigeon(scene, 0.8); b.visible = false; return b; });
+  const flock = [0, 1, 2, 3, 4, 5].map(n => { const b = kit.pigeon(scene, 0.9); b.visible = false; return b; });
   on(t => flock.forEach((b, n) => {
     b.visible = inS(t, 19); if (!b.visible) return;
-    const u = t - T0(19), x = 26 - u * (5 + n) - n * 2.5, z = 30 + n * 2.2 + Math.sin(u + n) * 1.5;
-    b.position.set(x, 7 + n * 0.8 + Math.sin(u * 2 + n) * 0.6, z); b.rotation.y = Math.PI; b.userData.flap(t + n, true);
+    const u = t - T0(19), z = 66 - u * (4.5 + n * 0.6) - n * 2.6, x = 3 - n * 1.6;
+    b.position.set(x, 2.8 + ((n * 2) % 5) * 0.55 + Math.sin(u * 2 + n) * 0.35, z); b.rotation.y = Math.PI / 2; b.userData.flap(t + n, true);
   }));
   const gusLight = new THREE.PointLight(0xfff4e0, 0, 7, 1); scene.add(gusLight);
   const feathers = [];
@@ -280,7 +280,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lbl16 = kit.label(scene, '16 VAULTS', [0, 0, 0], 1.0);
   const title = kit.label(scene, 'KIMBELL ART MUSEUM', [0, 0, 0], 6);
   const sub = kit.label(scene, 'Fort Worth · Texas', [0, 0, 0], 3.4);
-  const next = kit.bubble(scene, 'Next?', [0, 0, 0], 0.95);
+  const next = kit.bubble(scene, 'Next?', [0, 0, 0], 0.62);
   const allLabels = [lblSun, lblSoft, lblHot, lbl30, lblTall, lblCyc, lblNot, lbl4, ...colNums, lblTight, lblSlit, lblDirect, lblAlu, lblBounce, lblSilver, lblGlass, boing, lbl16, title, sub, next];
 
   // ======================= helpers =======================
@@ -302,7 +302,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   };
   // final perch (S19)
   const finV = vaults[5];
-  const PERCH = V3(finV.x + 1.05, L.yAt(1.05) - 0.02, FZ - 0.9);
+  const PERCH = V3(13.5, 0.5, 50.05);   // on the near rim of the east reflecting pool
 
   // ======================= update =======================
   on(t => {
@@ -408,7 +408,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     rayMat.opacity = inS(t, 14) ? lerp(0.95, 0.35, prog(t, T0(14), 1.2)) : 0.95;
 
     // ---- Gus ----
-    gus.visible = inS(t, 16) || inS(t, 19); gusLight.intensity = inS(t, 19) ? 6 : 0;
+    gus.visible = inS(t, 16) || inS(t, 19); gusLight.intensity = inS(t, 19) ? 9 : 0;
     shades.visible = inS(t, 16);
     feathers.forEach(f => (f.visible = false));
     if (inS(t, 16)) {
@@ -418,9 +418,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (fu > 0 && fu < 1.4) feathers.forEach((f, n) => { const a = n * 0.8; f.visible = true; f.position.set(gx + Math.cos(a) * fu * 1.4, L.REF_Y + 0.4 + fu * 1.6 - fu * fu * 1.1, gz + Math.sin(a) * fu * 1.4); f.rotation.set(fu * 5 + n, n, fu * 3); });
     } else if (inS(t, 19)) {
       gus.position.copy(PERCH); gus.scale.setScalar(1.0);
-      gusLight.position.set(PERCH.x + 2.2, PERCH.y + 2.0, PERCH.z + 1.4);
+      gusLight.position.set(PERCH.x + 2.6, PERCH.y + 2.2, PERCH.z - 0.6);
       const u = t - T0(19);
-      gus.rotation.set(0, Math.PI / 2 - lerp(1.0, 0.0, clamp(u / (END - T0(19)))) + Math.sin(u * 1.7) * 0.08, Math.max(0, Math.sin(u * 3.1)) * 0.1);
+      gus.rotation.set(0, finB(clamp(u / (END - T0(19)))) + 0.87 + Math.sin(u * 1.7) * 0.07, Math.max(0, Math.sin(u * 3.1)) * 0.06);
       gus.userData.flap(t, (u > 0.3 && u < 0.9) || (u > 2.4 && u < 2.9));
     }
 
@@ -496,12 +496,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18: golden-hour hero
   dir.add({ t0: T0(18), orbit: { center: [0, 3, 6], radius: 84, radius2: 70, height: 28, height2: 20, a0: -0.75, a1: 0.15, lookY: 4 }, push: 0, drift: 0 });
   // S19: push toward Gus on the vault end; Gus low in frame, out of the caption band
+  const finB = u => lerp(0.27, -0.3, u);
   function finalCam(t) {
     const u = clamp((t - T0(19)) / (END - T0(19))), p = PERCH.clone().add(V3(0, 0.73, 0));
-    const d = lerp(11.8, 10.4, u), a = lerp(1.0, 0.0, u);
-    const pos = V3(p.x + Math.cos(a) * d, p.y + 0.42 * d, p.z + Math.sin(a) * d);
+    const d = lerp(8.4, 6.9, u), b = finB(u);
+    const pos = V3(p.x + Math.cos(b) * d, p.y + 2.1, p.z - Math.sin(b) * d);
     const v = p.clone().sub(pos).normalize(), right = v.clone().cross(V3(0, 1, 0)).normalize();
-    const w = v.clone().applyAxisAngle(right, Math.atan(0.43 * Math.tan(THREE.MathUtils.degToRad(25))));
+    const w = v.clone().applyAxisAngle(right, Math.atan(0.42 * Math.tan(THREE.MathUtils.degToRad(25))));
     return { pos: pos.toArray(), look: pos.clone().add(w.multiplyScalar(10)).toArray() };
   }
   dir.follow(T0(19), t => finalCam(t));
@@ -512,15 +513,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const i = base(t);
     if (next.visible) {
       camera.updateMatrixWorld();
-      const hd = gus.localToWorld(V3(0.75, 1.15, 0));
-      next.position.copy(hd).addScaledVector(camRight(), 0.42).add(V3(0, -0.55, 0));
+      const hd = gus.localToWorld(V3(1.05, 1.2, 0));
+      next.position.copy(hd).addScaledVector(camRight(), 0.3).add(V3(0, -0.3, 0));
       next.updateMatrixWorld();
     }
     if (inS(t, 19) && (Math.abs(t - T0(19) - 0.6) < 0.017 || Math.abs(t - END + 0.3) < 0.017)) {
       camera.updateMatrixWorld();
       gus.updateMatrixWorld(true); const xs = [], ys = [];
-      gus.traverse(o => { if (!o.isMesh || !o.visible || shades === o.parent || o.parent === shades) return; const pa = o.geometry.attributes.position; for (let n = 0; n < pa.count; n++) { const q = V3().fromBufferAttribute(pa, n).applyMatrix4(o.matrixWorld).project(camera); xs.push(q.x); ys.push(q.y); } });
-      console.error(`gus t=${t.toFixed(2)} width ${(50 * (Math.max(...xs) - Math.min(...xs))).toFixed(1)}% y ${(50 * (1 - Math.max(...ys))).toFixed(1)}-${(50 * (1 - Math.min(...ys))).toFixed(1)}%`);
+      gus.children.forEach(o => { if (!o.isMesh) return; const pa = o.geometry.attributes.position; for (let n = 0; n < pa.count; n++) { const q = V3().fromBufferAttribute(pa, n).applyMatrix4(o.matrixWorld).project(camera); xs.push(q.x); ys.push(q.y); } });
+      const bc = V3(0, 0.6, 0).applyMatrix4(gus.matrixWorld).project(camera), nb = next.position.clone().project(camera);
+      console.error(`gus t=${t.toFixed(2)} body width ${(50 * (Math.max(...xs) - Math.min(...xs))).toFixed(1)}% y ${(50 * (1 - Math.max(...ys))).toFixed(1)}-${(50 * (1 - Math.min(...ys))).toFixed(1)}% centre ${(50 * (1 - bc.y)).toFixed(1)}% next-anchor ${(50 * (1 - nb.y)).toFixed(1)}%`);
     }
     return i;
   };

@@ -75,6 +75,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const g = new THREE.Group(); g.position.set(18, SB, -70); scene.add(g); const m = new THREE.Mesh(new THREE.ConeGeometry(1.2, 7, 4), kit.mat(0xf2b632)); m.position.y = 3.5; m.castShadow = true; g.add(m); sculpts.push(m); }
   const walkers = [];
   for (let n = 0; n < 40; n++) walkers.push({ p: kit.person(scene, [0, 0, 0]), kind: n % 4, x0: (n * 37) % 120, v: (n % 2 ? 1 : -1) * (1.1 + (n % 3) * 0.3), off: (n % 5) * 0.5 });
+  const streamers = [];
+  for (let n = 0; n < 30; n++) streamers.push({ p: kit.person(scene, [0, 0, 0]), x0: n * 2.9, z: 21.2 + (n % 4) * 0.7, v: 1.4 + (n % 3) * 0.25 });
   const lawnFolk = [];
   for (let n = 0; n < 14; n++) lawnFolk.push({ p: kit.person(scene, [0, 0, 0]), c: [[24, -44], [-24, -40], [-14, -66], [18, -70]][n % 4], r: 4.5 + (n % 3), a0: n * 1.3, v: (n % 2 ? 0.15 : -0.12) });
 
@@ -255,8 +257,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // final perch: a railing post on the north bank, downstream of the bridge
   const PERCH = V3(60, 1.25, RZ + 1.4);
   kit.box(scene, [0.3, 1.25, 0.3], 0x6b4a33, [PERCH.x, 0, PERCH.z]);
-  for (let x = 40; x < 80; x += 2.5) if (Math.abs(x - PERCH.x) > 0.5) kit.box(scene, [0.2, 1.1, 0.2], 0x6b4a33, [x, 0, PERCH.z]);
-  kit.box(scene, [40, 0.15, 0.15], 0x6b4a33, [60, 1.0, PERCH.z]);
+  for (let x = 8; x < 80; x += 2.5) if (Math.abs(x - PERCH.x) > 0.5) kit.box(scene, [0.2, 1.1, 0.2], 0x6b4a33, [x, 0, PERCH.z]);
+  kit.box(scene, [72, 0.15, 0.15], 0x6b4a33, [44, 1.0, PERCH.z]);
 
   // ---------------- labels / bubbles ----------------
   const Lb = {
@@ -296,6 +298,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       else w.p.position.set(0.5 - w.off, Math.abs(Math.sin(t * 8 + n)) * 0.06, 30 + u * 0.35);
       w.p.rotation.y = w.v > 0 ? 0 : Math.PI;
     });
+    streamers.forEach((o, n) => { o.p.visible = t >= T0(16); const x = 8 + ((((o.x0 - o.v * t) % 87) + 87) % 87); o.p.position.set(x, Math.abs(Math.sin(t * 8 + n)) * 0.07, o.z); });
     lawnFolk.forEach((o, n) => { const a = o.a0 + o.v * t; o.p.position.set(o.c[0] + Math.cos(a) * o.r, SB + Math.abs(Math.sin(t * 7 + n)) * 0.05, o.c[1] + Math.sin(a) * o.r); });
     sculpts[0].rotation.y = t * 0.5; sculpts.forEach((s, n) => { if (n > 0 && s.geometry.type === 'IcosahedronGeometry') s.rotation.y = t * 0.8 + n; });
     sculpts[5] && (sculpts[5].rotation.y = t * 0.3);
@@ -385,7 +388,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.scale.setScalar(0.8);
       gus.position.set(PERCH.x + lerp(3, 0, k), PERCH.y + lerp(2.2, 0, k) + (k >= 1 ? Math.abs(Math.sin(t * 3.1)) * 0.03 : 0), PERCH.z + lerp(1.5, 0, k));
       gus.rotation.set(0, 1.07 + (k >= 1 ? Math.sin(t * 2.2) * 0.15 : 0), 0);
-      const burst = k >= 0.98 && ((t - T0(19) - 1.1) % 1.4) < 0.45 && t > T0(19) + 1.1;
+      const burst = k >= 0.98 && ((t - T0(19) - 1.0) % 1.0) < 0.4 && t > T0(19) + 1.0;
       gus.userData.flap(t, k < 0.98 || burst);
     }
     gus.visible = gOn;
@@ -449,7 +452,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S4 fly along the long box, close on its east side
   dir.follow(T0(4), (t, u) => { const k = ease.cruise(u), z = lerp(-44, 20, k); return { pos: [16 + Math.sin(u * 3) * 1.5, lerp(10, 15, k), z], look: [0, 8, z + 20] }; });
   dir.follow(T0(5), path([70, 12, -8], [58, 13, 4], [0, 11, 0], [0, 11, 0]));
-  dir.follow(T0(6), orbitF(0, 8, 0, 46, 38, 12, 9, 0.3, 0.85, 0));
+  dir.follow(T0(6), orbitF(0, 8, 0, 34, 27, 9, 6, 0.2, 1.0, 0));
   // S7-S8 cutaway: from the dark tall room in the south to the bright wide room in the north
   dir.follow(T0(7), path([10, 8.5, -27], [8.5, 9.5, -20], [-3, 7.5, -25], [-3, 7, -21]));
   dir.follow(T0(8), (t, u) => {
@@ -478,12 +481,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const look = [g.x, g.y + lerp(0.5, -2.5, after), g.z];
     return { pos, look };
   });
-  dir.follow(T0(17), path([34, 13, 42], [18, 8, 30], [0, 5, 10], [-2, 5, 2]));
+  dir.follow(T0(17), path([46, 2.6, 25.5], [13, 4.2, 27], [0, 6, 6], [0, 7, -4]));
   dir.follow(T0(18), path([50, 1.8, 10], [34, 3.4, -7], [0, 7, 2], [0, 8, -2]));
   // S19 final: side view of Gus on the post, camera east of him pushing in, river + trees + bridge behind
   dir.follow(T0(19), (t, u) => {
     const g = PERCH.clone(); g.y += 0.7;
-    const d = lerp(6.2, 4.3, ease.linear(u)), a = lerp(-0.42, -0.58, u);
+    const d = lerp(6.4, 4.2, ease.linear(u)), a = lerp(-0.2, -0.75, u);
     const fw = V3(-Math.cos(a), 0, Math.sin(a));
     const pos = g.clone().addScaledVector(fw, -d); pos.y += 2.0;
     const pitch = Math.atan2(2.0, d) - 0.19;

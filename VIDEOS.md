@@ -1,6 +1,6 @@
 # All videos
 
-365 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+366 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -115,6 +115,7 @@
 | [Fuji Television Headquarters (Fuji Broadcasting Center)](videos/fuji-tv-building.mp4) | Odaiba, Tokyo, Japan | 1996 | 69 s | [source](buildings/fuji-tv-building/) |
 | [Fujian tulou (Hakka earth buildings)](videos/fujian-tulou.mp4) | south-west Fujian province, China | 12th-20th century | 79 s | [source](buildings/fujian-tulou/) |
 | [Galaxy SOHO](videos/galaxy-soho.mp4) | Beijing | 2012 | 79 s | [source](buildings/galaxy-soho/) |
+| [Gando Primary School](videos/gando-primary-school.mp4) | Gando, Burkina Faso | 2001 | 80 s | [source](buildings/gando-primary-school/) |
 | [Ganter Bridge](videos/ganter-bridge.mp4) | Ried-Brig | 1980 | 79 s | [source](buildings/ganter-bridge/) |
 | [Gardens by the Bay Supertrees](videos/gardens-by-the-bay-supertrees.mp4) | Singapore | 2012 | 68 s | [source](buildings/gardens-by-the-bay-supertrees/) |
 | [Gasometer City Vienna](videos/vienna-gasometers.mp4) | Vienna (Simmering, 11th district) | 2001 | 79 s | [source](buildings/vienna-gasometers/) |

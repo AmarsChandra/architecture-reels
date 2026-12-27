@@ -1,0 +1,80 @@
+{
+ "slug": "puente-de-la-mujer",
+ "title": "How Puente de la Mujer was designed",
+ "sentences": [
+  {
+   "text": "Your footbridge must cross an old dock in Buenos Aires, and tall ships need to sail through.",
+   "visual": "low and fast along the brick dock edge past cranes and walkers, a tall sailing ship slides across the basin"
+  },
+  {
+   "text": "So you start simple, with a classic drawbridge that tips its deck straight up.",
+   "visual": "a long bascule leaf spans the dock, then tips up on its hinge"
+  },
+  {
+   "text": "Small problem: the moving deck is about a hundred metres long, a steel wall in the clouds.",
+   "visual": "camera climbs the raised leaf, 100 m label, birds circle the top"
+  },
+  {
+   "text": "Trouble is, a flap that long needs a monster counterweight in a deep pit.",
+   "visual": "x-ray cut under the quay: giant counterweight swings down into a wet pit"
+  },
+  {
+   "text": "Here's the twist: you don't lift the bridge at all, you swing it sideways, like a gate.",
+   "visual": "leaf and pit vanish, a flat deck appears and swings sideways"
+  },
+  {
+   "text": "The middle section sits on one pivot, a white concrete cone in the water.",
+   "visual": "white cone rises out of the water, deck lands on it, ring glows"
+  },
+  {
+   "text": "It turns ninety degrees until it lies along the dock, and ships glide straight past.",
+   "visual": "deck rotates 90 deg, ship passes through the gap, 90 deg label"
+  },
+  {
+   "text": "But a hundred metres of deck balanced on one point wants to droop at the far end.",
+   "visual": "long arm sags, tip dips toward the water, red warning"
+  },
+  {
+   "text": "Easy fix: you plant a tall steel mast over the pivot, leaning out above the long arm.",
+   "visual": "leaning white mast grows up from the pivot"
+  },
+  {
+   "text": "Cables run down from the mast and hold the deck up, like the arm of a crane.",
+   "visual": "cables grow from mast to deck, deck lifts level, crane comparison"
+  },
+  {
+   "text": "Behind the pivot, a short heavy tail balances the mast, so nothing wants to tip.",
+   "visual": "tail block pulses, seesaw balance arrows around the pivot"
+  },
+  {
+   "text": "Now the fun part: motors in the pivot turn the bridge, and it opens in about two minutes.",
+   "visual": "x-ray of pivot: gear ring spins, bridge swings open, 2 MIN timer"
+  },
+  {
+   "text": "A computer at the end of the bridge runs the swing, so nobody has to push.",
+   "visual": "control cabin at the bridge end, screen blinks, bridge closes"
+  },
+  {
+   "text": "Gus the pigeon plucks the cables like harp strings, and the whole dock gets a free concert.",
+   "visual": "Gus on a cable, cables vibrate, music notes float, walkers look up"
+  },
+  {
+   "text": "When it closes, the deck locks in line with both banks, and walkers stroll across.",
+   "visual": "deck swings shut and locks between fixed spans, crowd walks across"
+  },
+  {
+   "text": "For the grand finale, the old wooden deck boards become planks of recycled plastic.",
+   "visual": "close low along the deck, planks flip from wood to grey recycled plastic"
+  },
+  {
+   "text": "And that, my friend, is how you design Puente de la Mujer in Buenos Aires.",
+   "say": "And that, my friend, is how you design Pwen-teh deh lah Moo-hair in Buenos Aires.",
+   "visual": "golden hour hero shot, bridge swinging, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow!... ...And, Gus... ...picks... ...the next... ...building.",
+   "visual": "Gus on the deck railing near the mast, camera pushes in, Next? bubble"
+  }
+ ]
+}

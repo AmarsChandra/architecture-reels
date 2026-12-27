@@ -259,12 +259,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const plazaWalkers = []; const rW = rng(31);
   for (let n = 0; n < 26; n++) plazaWalkers.push({ p: kit.person(scene, [0, 0, 0]), z: 1.6 + rW() * 9, x0: rW() * 76, v: (rW() < 0.5 ? -1 : 1) * (1.1 + rW() * 0.6) });
 
-  const endWalkers = []; for (let n = 0; n < 12; n++) endWalkers.push({ p: kit.person(scene, [0, 0, 0]), z: 2.2 + (n % 4) * 1.6, x0: n * 6.1, v: (n % 2 ? -1 : 1) * (1.3 + (n % 3) * 0.3) });
+  const endWalkers = []; for (let n = 0; n < 26; n++) endWalkers.push({ p: kit.person(scene, [0, 0, 0]), z: 1.4 + (n % 5) * 1.3, x0: n * 3.1, v: (n % 2 ? -1 : 1) * (1.7 + (n % 3) * 0.4) });
   const gullMat = kit.mat(0xffffff);
   const gulls = []; for (let n = 0; n < 7; n++) { const g = new THREE.Group(); scene.add(g); kit.box(g, [0.9, 0.3, 0.3], 0, [0, 0, 0], { material: gullMat }); const wl = []; for (const sd of [1, -1]) { const pv = new THREE.Group(); pv.position.z = sd * 0.15; g.add(pv); kit.box(pv, [0.5, 0.06, 1.1], 0, [0, 0, sd * 0.55], { material: gullMat }); pv.userData.sd = sd; wl.push(pv); } gulls.push({ g, wl }); }
   on(t => {
     endWalkers.forEach((w, n) => { w.p.visible = t >= T0(18); const x = -48 + (((w.x0) + w.v * t) % 40 + 40) % 40; w.p.position.set(x, 0.2 + Math.abs(Math.sin(t * 8 + n)) * 0.06, w.z); w.p.rotation.y = w.v > 0 ? Math.PI / 2 : -Math.PI / 2; });
-    gulls.forEach((g, n) => { const x = -70 + (((n * 23 + t * (7 + n)) % 90) + 90) % 90; g.g.position.set(x, 9 + n * 1.3 + Math.sin(t * 2 + n) * 0.6, 12 + n * 4); g.wl.forEach(p => (p.rotation.x = Math.sin(t * 14 + n) * 0.7 * p.userData.sd)); });
+    gulls.forEach((g, n) => { const x = -70 + (((n * 23 + t * (7 + n)) % 90) + 90) % 90; g.g.position.set(x, (t >= T0(19) ? 4.5 : 9) + n * 1.1 + Math.sin(t * 2 + n) * 0.6, (t >= T0(19) ? 5 : 12) + n * 2.5); g.wl.forEach(p => (p.rotation.x = Math.sin(t * 14 + n) * 0.7 * p.userData.sd)); });
   });
   // sun disc for the equinox sunset
   const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(48, 32, 16), new THREE.MeshBasicMaterial({ color: 0xffb347, fog: false }));
@@ -406,6 +406,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.set(GE.x + lerp(-4, 0, k), GE.y + lerp(4, 0, k), GE.z + lerp(2, 0, k));
       gus.rotation.set(0, Math.PI + (k >= 1 ? Math.sin(t * 2.6) * 0.12 : 0), k >= 1 ? Math.max(0, Math.sin(t * 4.2)) * 0.12 : 0);
       gus.userData.flap(t, k < 0.98);
+      if (k >= 0.98) gus.children.forEach(c => { if (c.userData.side) c.rotation.x = c.userData.side * 0.7; });   // wings folded: standing upright
     }
     gus.visible = gOn;
   });
@@ -478,14 +479,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18 golden hero orbit
   dir.add({ t0: T0(18), orbit: { center: [-4, 0, 0], radius: 115, radius2: 74, height: 55, height2: 30, a0: 0.85, a1: 2.25, lookY: 4 }, push: 0, drift: 0 });
   // S19 push in toward Gus (side view), Gus held low in the frame
+  // S19: front three-quarter view from the west end of the plaza, near eye level, pushing in; Gus held low in frame
   const endCam = (t, u) => {
     const g = GE.clone().add(V3(0, 0.6 * GS, 0));
-    const uu = clamp((t - T0(19)) / (timing.duration - T0(19))), k = ease.cruise(uu), d = lerp(9.0, 5.6, k), a = lerp(-0.6, 0.55, k);
-    const pos = g.clone().add(V3(-Math.sin(a) * d, 0.5 * d, -Math.cos(a) * d));
+    const uu = clamp((t - T0(19)) / (timing.duration - T0(19))), k = ease.cruise(uu), d = lerp(14.6, 11.4, k), b = lerp(1.45, 0.92, k);
+    const pos = g.clone().add(V3(-Math.cos(b) * d, 1.3, -Math.sin(b) * d));
     const f = g.clone().sub(pos).normalize();
     const right = f.clone().cross(V3(0, 1, 0)).normalize(), up = right.clone().cross(f).normalize();
     const tanH = Math.tan(25 * Math.PI / 180);
-    const look = pos.clone().add(f).addScaledVector(up, 0.46 * tanH).addScaledVector(right, 0.12 * tanH);
+    const look = pos.clone().add(f).addScaledVector(up, 0.6 * tanH).addScaledVector(right, 0.1 * tanH);
     return { pos: pos.toArray(), look: look.toArray() };
   };
   dir.follow(T0(19), endCam);
@@ -513,10 +515,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     chk('gus gag', 16, () => gus.position.clone().add(V3(0, 1, 0)).toArray());
     chk('gus end', 19, () => gus.position.clone().add(V3(0, 1, 0)).toArray());
     chk('scientist', 10, () => headOf(sciMain, 1.5).toArray());
-    updaters.forEach(f => f(T1(19) - 0.3)); dir.apply(T1(19) - 0.3);
-    gus.updateMatrixWorld(); const cs = [[1.1, 1.2, 0], [-1.05, 0.62, 0], [0.05, 0, 0], [0.68, 1.47, 0]].map(([x, y, z]) => gus.localToWorld(V3(x, y, z)).project(camera));
-    const xs = cs.map(v => v.x), ys = cs.map(v => v.y);
-    console.error(`salk: Gus end width ${(50 * (Math.max(...xs) - Math.min(...xs))).toFixed(1)}% of frame, centre at ${(50 * (1 - (Math.max(...ys) + Math.min(...ys)) / 2)).toFixed(1)}% height`);
+    for (const tt of [T0(19) + 1.0, T0(19) + 2.0, T1(19) - 0.3, timing.duration - 0.05]) {
+      updaters.forEach(f => f(tt)); dir.apply(tt);
+      gus.updateMatrixWorld(); const cs = [[1.1, 1.2, 0], [-1.05, 0.62, 0], [0.05, 0, 0], [0.68, 1.47, 0], [0.68, 1.2, 0.27], [0.68, 1.2, -0.27]].map(([x, y, z]) => gus.localToWorld(V3(x, y, z)).project(camera));
+      const xs = cs.map(v => v.x), ys = cs.map(v => v.y);
+      console.error(`salk: t=${tt.toFixed(1)} Gus width ${(50 * (Math.max(...xs) - Math.min(...xs))).toFixed(1)}%, centre ${(50 * (1 - (Math.max(...ys) + Math.min(...ys)) / 2)).toFixed(1)}% height, head top ${(50 * (1 - Math.max(...ys))).toFixed(1)}%`);
+    }
   }
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
 }
