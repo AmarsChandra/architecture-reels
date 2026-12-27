@@ -476,11 +476,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else bGus.visible = false;
     if (t >= T0(17) - 0.02) {
       gOn = true; gus.scale.setScalar(1.0);
-      gus.position.set(GF.x, GF.y + Math.abs(Math.sin(t * 4)) * 0.03, GF.z);
-      gus.rotation.set(0, -Math.PI / 2 + 0.75 + Math.sin(t * 2.2) * 0.07, 0);
+      gus.position.set(GF.x, GF.y + Math.max(0, Math.sin(t * 5.5)) * 0.22, GF.z);
+      gus.rotation.set(0, -Math.PI / 2 + 0.75 + Math.sin(t * 3.1) * 0.3, 0);
       gWings.forEach(w => (w.rotation.x = (0.95 + 0.1 * Math.max(0, Math.sin(t * 5))) * w.userData.side));
       const cr = V3().setFromMatrixColumn(camera.matrixWorld, 0), cu = V3().setFromMatrixColumn(camera.matrixWorld, 1);
-      nextB.position.copy(gus.position).addScaledVector(cr, 0.9).addScaledVector(cu, 1.1);
+      nextB.position.copy(gus.position).addScaledVector(cr, 0.8).addScaledVector(cu, 1.0);
       showPop(nextB, t, T0(17) + 0.5, 1e9);
     } else nextB.visible = false;
     gus.visible = gOn;
@@ -498,7 +498,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dc = V3(-43, demo[4].yb + 2, demo[4].q.z);
   dir.follow(0, (t, u) => { const y = lerp(14, 50, u), x = lerp(-36, -50, u), sh = slope(x), zf = -12 - y / sh; return { pos: [x + 6, y + 1, zf + 25 - u * 6], look: [x, y + 4, zf] }; })
     .follow(T0(1), (t, u) => { const d = lerp(-6, 30, ease.cruise(u)); const p = st0.pos(d), q = st0.pos(d + 26); return { pos: [p.x + 1.5, p.y + 9, p.z], look: [q.x, q.y + 2, q.z] }; })
-    .follow(T0(2), (t, u) => { const c = climbers[3], p = c.f.position; return { pos: [p.x + 2.2 - u * 0.8, p.y + 1.9 + u * 0.6, p.z + 4.6 - u * 1.2], look: [p.x, p.y + 1.2, p.z - 1.5] }; })
+    .follow(T0(2), (t, u) => { const c = climbers[3], p = c.f.position, a = lerp(0.75, -0.55, ease.cruise(u)), R = 5.2 - u * 1.2; return { pos: [p.x + Math.sin(a) * R, p.y + 2.4 + u * 0.8, p.z + Math.cos(a) * R], look: [p.x, p.y + 1.1, p.z - 1.0] }; })
     .add({ t0: T0(3), from: { pos: [26, 18, 12], look: [0, 22, -34] }, to: { pos: [20, 44, -14], look: [0, 40, -50] }, drift: 0.1 })
     .add({ t0: T0(4), from: { pos: [EP.x + 18, EP.y + 9, EP.z + 18], look: [EP.x + 4, EP.y + 3, EP.z] }, to: { pos: [EP.x + 10, EP.y + 5, EP.z + 11], look: [EP.x + 3, EP.y + 3, EP.z] }, push: 0.05 })
     .follow(T0(5), (t, u) => { const k = 0.02 + 0.96 * prog(t, T0(5) + 0.6, D(5) + D(6) - 1.0, ease.inOut); const p = ML.at(k); return { pos: [p.x + 16 - u * 5, p.y + 13 - u * 4, p.z + 8], look: [0, p.y + 1, p.z - 1] }; })
@@ -513,7 +513,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(14), (t, u) => { const p = gus.position; return { pos: [p.x + 4.5 - u * 2, p.y + 3.5, p.z + 9.5 - u * 2], look: [p.x, p.y + 0.3, p.z] }; })
     .add({ t0: T0(15), orbit: { center: [0, 20, -50], radius: 190, radius2: 150, height: 80, height2: 55, a0: 0.55, a1: -0.35, lookY: 35 }, push: 0 })
     .add({ t0: T0(16), from: { pos: [55, 26, 50], look: [0, 42, -40] }, to: { pos: [28, 40, 22], look: [0, 46, -44] }, push: 0, drift: 0.15 })
-    .add({ t0: T0(17), from: { pos: [GF.x + 3.2, GF.y + 1.6, GF.z + 6.2], look: [GF.x, GF.y + 1.25, GF.z] }, to: { pos: [GF.x + 1.6, GF.y + 1.3, GF.z + 5.0], look: [GF.x, GF.y + 1.15, GF.z] }, ease: ease.linear, push: 0, drift: 0.35 });
+    .add({ t0: T0(17), from: { pos: [GF.x + 2.6, GF.y + 1.5, GF.z + 5.0], look: [GF.x, GF.y + 2.3, GF.z] }, to: { pos: [GF.x + 1.3, GF.y + 1.3, GF.z + 4.1], look: [GF.x, GF.y + 2.2, GF.z] }, ease: ease.linear, push: 0, drift: 0.9 });
 
   const W = words || [];
   const at = (re, a = 0, b = 1e9) => (W.find(w => re.test(w.w) && w.s >= a - 0.2 && w.s < b) || {}).s;

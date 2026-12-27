@@ -409,13 +409,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // S0 hook: race down a street canyon toward the pulsing centre
   dir.follow(0, (t, u) => {
-    const x = -470 + 98 * t, y = 11 + 2 * u;
-    return { pos: [x, y, 131], look: [x + 60, 18 + 8 * u, 131 - 14 - 14 * u] };
+    const x = -505 + 120 * t, y = 10 + 3 * u;
+    return { pos: [x, y, 130], look: [x + 60, 17 + 8 * u, 130 - 12 - 16 * u] };
   })
     // S1 masts popping up over the rooftops
     .add({ t0: T0(1), from: { pos: [-330, 78, 300], look: [-190, 18, 150] }, to: { pos: [-255, 62, 250], look: [-130, 20, 110] }, ease: ease.linear, push: 0, drift: 0.25 })
     // S2 one pole rises in the park
-    .add({ t0: T0(2), from: { pos: [62, 4, 74], look: [0, 25, 0] }, to: { pos: [34, 9, 40], look: [0, 35, 0] }, ease: ease.linear, push: 0, drift: 0.25 })
+    .follow(T0(2), (t) => { const u = clamp((t - T0(2)) / D(2)), a = 0.35 + 1.1 * u, r = lerp(72, 50, u);
+      return { pos: [Math.sin(a) * r, lerp(18, 12, u), Math.cos(a) * r], look: [0, lerp(22, 34, u), 0] }; })
     // S3-S4 rise with the pole, then the typhoon snaps it
     .follow(T0(3), (t) => {
       const H = poleH(t), w = prog(t, T0(4), 0.8);
@@ -458,7 +459,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S17 golden-hour reveal
     .add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 330, radius2: 300, height: 150, height2: 190, a0: 0.2, a1: 0.9, lookY: 205 }, ease: ease.linear, push: 0 })
     // S18 Gus on the deck roof
-    .add({ t0: T0(18), from: { pos: [GF.x + 11.5, GF.y + 3.6, GF.z + 18], look: [GF.x, GF.y + 6.2, GF.z] }, to: { pos: [GF.x + 5.5, GF.y + 3.3, GF.z + 15.5], look: [GF.x, GF.y + 6.0, GF.z] }, ease: ease.linear, push: 0, drift: 0.7 });
+    .add({ t0: T0(18), from: { pos: [GF.x + 11.5, GF.y + 3.6, GF.z + 18], look: [GF.x, GF.y + 6.2, GF.z] }, to: { pos: [GF.x + 5.5, GF.y + 3.3, GF.z + 15.5], look: [GF.x, GF.y + 6.0, GF.z] }, ease: ease.linear, push: 0, drift: 0.9 });
 
   dir.punch([at(/mast/, 0, T1(0)), at(/^150/, T0(3), T1(3)), tSnap + 0.3, at(/^220/, T0(6), T1(6)), at(/^19/, T0(7), T1(7)), at(/^333/, T0(9), T1(9)),
     at(/^4/, T0(10), T1(10)), at(/^3/, T0(10), T1(10)), T0(12) + 0.2, T0(15) + 2.75, T0(17) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
