@@ -37,7 +37,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wM20 = wordAt(/minus/i, T0(11), T0(11) + 0.4);
   const wTen = wordAt(/ten|10/i, T0(11), T0(11) + 1.9);
   const wSummer = wordAt(/summer/i, T0(11), T0(11) + 2.8);
-  const w22 = wordAt(/twenty|22/i, wSummer, T0(11) + 3.9);
+  const w22 = wordAt(/cool/i, wSummer, T0(11) + 3.2);
   const wLattice = wordAt(/lattice/i, T0(12), T0(12) + 2.3);
   const wPaper12 = wordAt(/paper/i, T0(12), T0(12) + 2.9);
   const wRed = wordAt(/red/i, T0(13), T0(13) + 2.6);
@@ -183,7 +183,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(door, [0.53, 2.1, 0.08], 0, [-0.275, 0, 0.0], { material: doorM }); kit.box(door, [0.53, 2.1, 0.08], 0, [0.275, 0, 0.0], { material: doorM });
   kit.box(door, [0.06, 0.06, 0.1], 0xe0b040, [-0.08, 1.05, 0.06]); kit.box(door, [0.06, 0.06, 0.1], 0xe0b040, [0.08, 1.05, 0.06]);
   const boards = [kit.box(facade, [0.95, 0.9, 0.08], 0, [-1.03, 0, 0], { material: boardM }), kit.box(facade, [0.95, 0.9, 0.08], 0, [1.03, 0, 0], { material: boardM })];
-  const HOLE = { x: 0.72, y: 2.3, s: 0.5 };
+  const HOLE = { x: 0.66, y: 2.3, s: 0.6 };
   const paperTex = paperCanvas();
   const pigeonPts = [[-0.72, 0.12], [-0.42, 0.02], [-0.36, 0.58], [-0.05, 0.16], [0.22, 0.2], [0.32, 0.36], [0.5, 0.38], [0.68, 0.27], [0.5, 0.2], [0.44, 0.08], [0.38, -0.12], [0.15, -0.2], [-0.02, -0.55], [-0.16, -0.18], [-0.4, -0.1], [-0.72, -0.14]];
   const holeShape = archShape(0, 0); { const hp = new THREE.Path(); pigeonPts.forEach(([x, y], i) => (i ? hp.lineTo : hp.moveTo).call(hp, HOLE.x + x * HOLE.s, HOLE.y + y * HOLE.s)); hp.closePath(); holeShape.holes.push(hp); }
@@ -392,7 +392,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     hud.forEach(e => { const k = t >= e.a && t < e.b ? popK(t, e.a, 0.3) : 0; kit.popScale(e.s, k); });
     hotL.userData.set(t < wWinter - 0.1 ? 'BAKING' : 'FREEZING');
     outL.userData.set(t < wSummer - 0.1 ? '-20°C OUT' : 'HOT OUT');
-    inL.userData.set(t < w22 - 0.1 ? '10°C IN' : 'UNDER 22°C');
+    inL.userData.set(t < w22 - 0.1 ? '10°C IN' : 'COOLER IN');
     kit.popScale(bubbleK, t >= BK.a && t < BK.b ? popK(t, BK.a, 0.3) : 0);
     kit.popScale(bubbleN, t >= BN.a ? popK(t, BN.a, 0.3) : 0);
 
@@ -448,7 +448,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // interior + family
     const inside = t >= T0(9);
     kang.visible = stove.visible = t >= T0(10); lamp.intensity = t >= T0(9) ? (si === 13 ? 0.5 : si === 14 ? 0 : 2.2) : 0;
-    family.forEach((v, k) => { v.visible = si === 10 || si === 11 || (si === 13 && k === 1) || (si === 16 && k === 1); v.userData.walk(t, false); v.userData.arms.forEach((a, i) => (a.rotation.z = Math.sin(t * 2 + k + i) * 0.3)); if (si === 13) { v.position.set(k === 1 ? 1.0 : -0.3, k === 2 ? 0.7 : 0, k === 1 ? -1.5 : -2.0); v.rotation.y = -Math.PI / 2; } else if (k === 1 && si === 16) { v.position.set(-0.3, 0, -3.85); v.rotation.y = Math.PI; v.userData.arms[0].rotation.z = 1.2 + Math.sin(t * 8) * 0.4; } else if (k === 1) { v.position.set(0.6, 0, -4.8); v.rotation.y = Math.PI * 0.75; } });
+    family.forEach((v, k) => { v.visible = si === 10 || si === 11 || (si === 13 && k === 1) || (si === 16 && k === 1); v.userData.walk(t, false); v.userData.arms.forEach((a, i) => (a.rotation.z = Math.sin(t * 2 + k + i) * 0.3)); if (si === 13) { v.position.set(k === 1 ? 1.0 : -0.3, k === 2 ? 0.7 : 0, k === 1 ? -1.5 : -2.0); v.rotation.y = -Math.PI / 2; } else if (k === 1 && (si === 15 || si === 16)) { v.position.set(-0.3, 0, -3.85); v.rotation.y = Math.PI; v.userData.arms[0].rotation.z = 1.2 + Math.sin(t * 8) * 0.4; } else if (k === 1) { v.position.set(0.6, 0, -4.8); v.rotation.y = Math.PI * 0.75; } });
     void inside;
     const glow = si === 10 ? prog(t, T0(10) + 0.2, 0.8) * (0.3 + 0.12 * Math.sin(t * 5)) : si === 11 ? 0.22 : 0;
     glowM.opacity = glow; glowA.visible = glowB.visible = glow > 0.01;
@@ -464,7 +464,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // lattice + paper (S12+)
     const lk2 = prog(t, T0(12) + 0.2, 1.6, ease.linear);
     const facadeOn = t >= T0(12);
-    facade.visible = facadeOn;
+    facade.visible = facadeOn && si !== 15 && si !== 16;
     bars.forEach(b => { const q = t >= T0(13) ? 1 : ease.out(clamp((lk2 - b.userData.o) * 3)); b.scale.copy(b.userData.base).multiplyScalar(Math.max(0.001, q)); b.visible = q > 0.01; });
     heroFrame.scale.setScalar(Math.max(0.001, ease.out(clamp(lk2 * 3))));
     door.visible = boards[0].visible = boards[1].visible = lk2 > 0.25;
@@ -490,7 +490,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.userData.flap(t, true); if (p.z < -1.0) gOn = false;
       shreds.forEach(s => { const tt = t - (wPunch + 0.35); s.m.visible = tt > 0 && tt < 1.6; if (!s.m.visible) return; s.m.position.set(HOLE.x + s.d.x * tt * 0.6, HOLE.y + s.d.y * tt - 1.2 * tt * tt, -0.47 + s.d.z * tt * 0.5); s.m.rotation.set(s.r + tt * 7, s.r + tt * 5, 0); });
     } else shreds.forEach(s => (s.m.visible = false));
-    holeBack.visible = t >= wThrough - 0.05 && si >= 14; peeker.visible = si === 14 && t > wThrough + 0.35; peeker.userData.walk(t, false); peeker.userData.body.position.y = si === 14 ? 0.0 + 0.04 * Math.sin(t * 6) : 0;
+    holeBack.visible = t >= wThrough - 0.05 && si >= 14 && si !== 15 && si !== 16; peeker.visible = si === 14 && t > wThrough + 0.35; peeker.userData.walk(t, false); peeker.userData.body.position.y = si === 14 ? 0.0 + 0.04 * Math.sin(t * 6) : 0;
     if (si === 20) {
       gOn = true; gus.scale.setScalar(GS); gus.position.copy(GUS); gus.position.y += Math.abs(Math.sin(t * 4.5)) * 0.03;
       gus.rotation.set(0, GUS_RY + Math.sin(t * 2.0) * 0.1, 0); gus.userData.flap(t, false);
@@ -522,11 +522,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     folk.forEach(f => { const x = f.x0 + ((t * f.sp + 400) % 80) - 40; f.v.position.set(x, 0, f.z); f.v.rotation.y = f.sp > 0 ? 0 : Math.PI; f.v.userData.walk(t); f.v.visible = !(si === 6 && Math.abs(x) < 6); });
     vDonkey.position.x = -8 + Math.sin(t * 0.2) * 6; vDonkey.rotation.y = Math.cos(t * 0.2) > 0 ? 0 : Math.PI; vDonkey.userData.walk(t);
     wall.visible = t >= T0(17);
-    passers.forEach((v) => { const k = 1; v.visible = si >= 19 || si === 9; if (si === 9) { v.position.set(4.5 - (t - T0(9)) * 2.2, 0, 2.4); v.rotation.y = Math.PI; v.userData.walk(t * 1.4); return; } const x = (k ? 7 : -7) + (k ? -1 : 1) * (t - T0(19)) * 1.3; v.position.set(x, 0, k ? 1.0 : 5.0); v.rotation.y = k ? Math.PI : 0; v.userData.walk(t); });
+    passers.forEach((v) => { const k = 1; v.visible = si === 19 || si === 9; if (si === 9) { v.position.set(4.5 - (t - T0(9)) * 2.2, 0, 2.4); v.rotation.y = Math.PI; v.userData.walk(t * 1.4); return; } const x = -3.8 - Math.max(0, t - T0(20)) * 1.3 + (t < T0(20) ? 6 - (t - T0(19)) * 1.3 : 0); v.position.set(x, 0, k ? 1.0 : 5.0); v.rotation.y = k ? Math.PI : 0; v.userData.walk(t); });
   });
 
   // ---------------- camera ----------------
-  const GS = 0.66;
+  const GS = 0.64;
   const GUS = new THREE.Vector3(0.7, 1.06, 3.0);
   const camDirG = new THREE.Vector3(0.55, 0, 1).normalize();
   const GUS_RY = Math.atan2(-camDirG.z, camDirG.x) - 1.0;
@@ -547,7 +547,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     { const w = [8, 9, 11, 15].includes(shotI) ? 0.012 : 0.006; cam.rotateY(Math.sin(t * 1.9) * w + Math.sin(t * 3.7 + 1) * w * 0.5); cam.rotateX(Math.sin(t * 2.3 + 2) * w * 0.7); cam.updateMatrixWorld(); }
     hud.forEach(e => e.s.visible && hudPlace(e.s, cam, e.ox, e.oy));
     if (bubbleK.visible) { const [x, y] = toNDC(cam, new THREE.Vector3(HOLE.x, HOLE.y + 0.3, -0.45)); hudPlace(bubbleK, cam, clamp(x - 0.05, -0.8, 0.25), band(y + 0.05, 0.2)); }
-    if (bubbleN.visible) { gus.updateMatrixWorld(true); const [x, y] = toNDC(cam, gus.localToWorld(new THREE.Vector3(0.68, 1.2, 0))); hudPlace(bubbleN, cam, clamp(x + 0.1, -0.8, 0.45), Math.min(y - 0.02, -0.4)); }
+    if (bubbleN.visible) { gus.updateMatrixWorld(true); const [x, y] = toNDC(cam, gus.localToWorld(new THREE.Vector3(0.68, 1.2, 0))); hudPlace(bubbleN, cam, clamp(x - 0.27, -0.85, 0.45), Math.min(y - 0.08, -0.36)); }
     cam.getWorldDirection(_fw);
     _c.copy(cam.position).addScaledVector(_fw, 5);
     const si = shotI;
@@ -563,34 +563,45 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(0, t => { const x = -40 + 13.5 * t; return { pos: [x, 1.0 + Math.sin(t * 2.4) * 0.12, GZ + 2.6], look: [x + 4.5, 1.2, GZ - 1.6] }; });
   // S1 naive house assembles
   dir.add({ t0: T0(1), orbit: { center: [HX, 1.4, HZ], radius: 13, radius2: 9.5, height: 5, height2: 3.2, a0: 0.75, a1: -0.55, lookY: 0.4 }, ease: ease.linear, push: 0, drift: 0 })
-  // S2 bare land, one lonely tree, a log carried past
-    .add({ t0: T0(2), from: { pos: [HX - 17, 3.6, HZ + 13], look: [HX + 3, 1.2, HZ - 2] }, to: { pos: [HX - 4, 2.0, HZ + 9.5], look: [HX + 5, 1.4, HZ - 3] }, push: 0, drift: 0.6 })
-  // S3 bake, then freeze
-    .add({ t0: T0(3), orbit: { center: [HX, 1.6, HZ], radius: 8, radius2: 6, height: 2.6, height2: 1.8, a0: 0.1, a1: -1.6, lookY: 0.8 }, ease: ease.linear, push: 0, drift: 0 })
+  // two-phase follow shots (one shot spanning two sentences): Director-style segments blended at tb
+  const segCam = (t, a, b, F, Tt, drift = 0.3, push = 0.12) => {
+    const u = clamp((t - a) / (b - a)), k = ease.cruise(u);
+    const pos = new THREE.Vector3(...F.pos).lerp(new THREE.Vector3(...Tt.pos), k), look = new THREE.Vector3(...F.look).lerp(new THREE.Vector3(...Tt.look), k);
+    const rel = pos.clone().sub(look).applyAxisAngle(new THREE.Vector3(0, 1, 0), drift * (u - 0.5)).multiplyScalar(1 - push * u);
+    return [look.clone().add(rel), look];
+  };
+  const dual = (A, B, tb) => (t) => {
+    const [pa, la] = segCam(t, ...A), [pb, lb] = segCam(t, ...B), k = prog(t, tb - 0.2, 0.8, ease.inOut);
+    return { pos: pa.lerp(pb, k).toArray(), look: la.lerp(lb, k).toArray() };
+  };
+  // S2-S3 bare land and the log; then the house bakes and freezes
+  dir.follow(T0(2), dual([T0(2), T1(2), { pos: [HX - 17, 3.6, HZ + 13], look: [HX + 3, 1.2, HZ - 2] }, { pos: [HX - 4, 2.0, HZ + 9.5], look: [HX + 5, 1.4, HZ - 3] }, 0.6],
+    [T0(3) - 0.3, T1(3), { pos: [HX - 7, 3.6, HZ + 12], look: [HX, 1.8, HZ] }, { pos: [HX + 11, 3.0, HZ + 6], look: [HX, 1.6, HZ] }, 0.5], T0(3)));
   // S4 the ground itself: wind-blown dust, cliff rises
-    .add({ t0: T0(4), from: { pos: [-18, 1.6, 20], look: [2, 4, 0.6] }, to: { pos: [-4, 3.5, 11], look: [4, 6, 0.6] }, push: 0, drift: 0.5 });
+  dir.add({ t0: T0(4), from: { pos: [-18, 1.6, 20], look: [2, 4, 0.6] }, to: { pos: [-4, 3.5, 11], look: [4, 6, 0.6] }, push: 0, drift: 0.5 });
   // S5 tilt up the gully wall: 300 m
   dir.follow(T0(5), (t, u) => { const k = ease.inOut(u); return { pos: [8 + 2.5 * k, lerp(1.6, 26, k), GZ + 3.0], look: [12 + 3 * k, lerp(5, 34, k), GZ - 4.5] }; });
   // S6 dig sideways into the cliff
-  dir.add({ t0: T0(6), from: { pos: [-5.0, 2.6, 6.5], look: [0, 1.3, -1] }, to: { pos: [4.2, 1.9, 4.2], look: [0, 1.2, -2] }, push: 0, drift: 0.3 })
-  // S7-S8 flat ceiling crumbles, arch carved, arrows flow
-    .add({ t0: T0(7), from: { pos: [-3.6, 1.6, 4.6], look: [0, 1.6, -2] }, to: { pos: [2.8, 2.0, 3.2], look: [0, 1.7, -2] }, push: 0, drift: 0.3 })
-    .add({ t0: T0(8), from: { pos: [5.5, 5.0, 6.2], look: [0, 3.4, 0] }, to: { pos: [-4.6, 2.6, 4.8], look: [0, 2.8, 0] }, push: 0, drift: 0.5 })
+  dir.add({ t0: T0(6), from: { pos: [-5.0, 2.6, 6.5], look: [0, 1.3, -1] }, to: { pos: [4.2, 1.9, 4.2], look: [0, 1.2, -2] }, push: 0, drift: 0.3 });
+  // S7-S8 flat ceiling crumbles; arch carved, arrows flow
+  dir.follow(T0(7), dual([T0(7), T1(7), { pos: [-3.6, 1.6, 4.6], look: [0, 1.6, -2] }, { pos: [2.8, 2.0, 3.2], look: [0, 1.7, -2] }, 0.3],
+    [T0(8) - 0.3, T1(8), { pos: [5.0, 4.4, 6.0], look: [0, 3.3, 0] }, { pos: [-4.6, 2.6, 4.8], look: [0, 2.8, 0] }, 0.5], T0(8)));
   // S9 dimensions
-    .add({ t0: T0(9), from: { pos: [5.0, 3.0, 7.0], look: [0, 1.3, -2] }, to: { pos: [-2.4, 1.9, 4.6], look: [0, 1.2, -2.6] }, push: 0, drift: 0.45 })
-  // S10-S11 cutaway: earth blanket, thermometers
-    .add({ t0: T0(10), from: { pos: [11.5, 6.5, 8.5], look: [-0.6, 3.0, -3.8] }, to: { pos: [5.6, 3.2, 1.5], look: [-0.6, 2.4, -3.8] }, push: 0, drift: 0.4 })
-    .add({ t0: T0(11), from: { pos: [7.6, 3.4, 6.0], look: [-0.2, 1.4, -2.6] }, to: { pos: [4.6, 2.0, 2.2], look: [-0.4, 1.3, -3.4] }, push: 0, drift: 0.65 })
+  dir.add({ t0: T0(9), from: { pos: [5.0, 3.0, 7.0], look: [0, 1.3, -2] }, to: { pos: [-2.4, 1.9, 4.6], look: [0, 1.2, -2.6] }, push: 0, drift: 0.45 });
+  // S10-S11 cutaway: earth blanket, then thermometers
+  dir.follow(T0(10), dual([T0(10), T1(10), { pos: [11.5, 6.5, 8.5], look: [-0.6, 3.0, -3.8] }, { pos: [6.4, 3.6, 3.0], look: [-0.6, 2.4, -3.8] }, 0.4],
+    [T0(11) - 0.3, T1(11), { pos: [7.4, 3.4, 5.6], look: [-0.2, 1.4, -2.6] }, { pos: [4.6, 2.0, 2.2], look: [-0.4, 1.3, -3.4] }, 0.65], T0(11)));
   // S12 lattice grows across the arch
-    .add({ t0: T0(12), from: { pos: [4.6, 2.0, 5.6], look: [0, 1.7, -0.5] }, to: { pos: [-2.4, 2.1, 3.4], look: [0, 1.7, -0.5] }, push: 0, drift: 0.3 })
+  dir.add({ t0: T0(12), from: { pos: [4.6, 2.0, 5.6], look: [0, 1.7, -0.5] }, to: { pos: [-2.4, 2.1, 3.4], look: [0, 1.7, -0.5] }, push: 0, drift: 0.3 })
   // S13 inside looking out at the glowing paper
     .add({ t0: T0(13), from: { pos: [0.7, 1.45, -6.8], look: [0, 1.8, 0] }, to: { pos: [-0.4, 1.7, -4.4], look: [0, 1.8, 0] }, push: 0, drift: 0.15 })
   // S14 Gus knocks
-    .add({ t0: T0(14), from: { pos: [4.2, 2.8, 4.6], look: [0.6, 2.0, -0.4] }, to: { pos: [1.4, 2.4, 3.0], look: [0.7, 2.1, -0.5] }, push: 0, drift: 0.45 })
-  // S15-S16 cutaway: kang + flue
-    .add({ t0: T0(15), from: { pos: [8.4, 4.4, 4.0], look: [-0.7, 1.2, -2.4] }, to: { pos: [2.8, 1.7, -1.0], look: [-0.7, 0.9, -2.6] }, push: 0, drift: 0.7 })
+    .add({ t0: T0(14), from: { pos: [4.2, 2.8, 4.6], look: [0.6, 2.0, -0.4] }, to: { pos: [1.2, 2.4, 2.3], look: [0.7, 2.1, -0.5] }, push: 0, drift: 0.45 });
+  // S15-S16 cutaway: track along the kang and flue, then back to the warm bed
+  dir.follow(T0(15), dual([T0(15), T1(15), { pos: [2.5, 2.1, -0.5], look: [-0.8, 0.8, -1.5] }, { pos: [1.7, 1.6, -5.2], look: [-0.8, 0.8, -4.3] }, 0.15, 0],
+    [T0(16) - 0.3, T1(16), { pos: [2.2, 2.0, -5.0], look: [-0.8, 0.9, -2.8] }, { pos: [3.2, 1.9, -0.2], look: [-0.8, 0.8, -2.2] }, 0.3, 0], T0(16)));
   // S17-S18 the cave village
-    .add({ t0: T0(17), orbit: { center: [0, 10, -8], radius: 34, radius2: 22, height: 13, height2: 6, a0: 0.95, a1: -0.25, lookY: 1 }, ease: ease.linear, push: 0, drift: 0 });
+  dir.add({ t0: T0(17), orbit: { center: [0, 10, -8], radius: 34, radius2: 22, height: 13, height2: 6, a0: 0.95, a1: -0.25, lookY: 1 }, ease: ease.linear, push: 0, drift: 0 });
   dir.follow(T0(18), (t, u) => { const x = lerp(-34, -16, u); return { pos: [x, 12.4, -2.4], look: [x + 7, 11.4, -9.5] }; });
   // S19 golden hero
   dir.add({ t0: T0(19), from: { pos: [22, 11, 34], look: [0, 9, 1] }, to: { pos: [5, 5, 17], look: [0, 7.5, 1] }, push: 0, drift: 0.3 });
@@ -600,7 +611,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const d = lerp(5.8, 4.6, u);
     const cd = camDirG.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), lerp(0.45, -0.4, u));
     const pos = gc.clone().addScaledVector(cd, d).add(new THREE.Vector3(0, 0.9 + 0.1 * d, 0));
-    return { pos: [pos.x, pos.y, pos.z], look: aimAt([pos.x, pos.y, pos.z], gc, -0.12, -0.44) };
+    return { pos: [pos.x, pos.y, pos.z], look: aimAt([pos.x, pos.y, pos.z], gc, -0.12, -0.47) };
   });
 
   // blocking check on fixed shots

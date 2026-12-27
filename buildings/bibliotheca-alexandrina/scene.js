@@ -362,7 +362,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const heat = prog(t, wt(/cooking/i, 2) - 0.3, 1.2);
       glassMat.color.copy(GL).lerp(HOT, heat); glassMat.opacity = 0.32 + 0.2 * heat;
       const fade = prog(t, wt(/fading/i, 2) - 0.2, 1.6);
-      const c = new THREE.Color(); bookBase.forEach((cc, i) => books.setColorAt(i, c.copy(cc).lerp(PALE, fade * 0.85))); books.instanceColor.needsUpdate = true;
+      const c = new THREE.Color(); bookBase.forEach((cc, i) => books.setColorAt(i, c.copy(cc).lerp(PALE, fade * 0.55))); books.instanceColor.needsUpdate = true;
       boxReaders.forEach((p, n) => { p.rotation.z = heat * Math.sin(t * 12 + n) * 0.12; p.position.y = (n % 2 ? 0.3 : 12.75) + heat * Math.abs(Math.sin(t * 8 + n)) * 0.25; });
     }
     const beamK = inS(t, 2) ? prog(t, T0(2) + 0.2, 0.9, ease.out) : 0;
@@ -393,8 +393,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (cutOn) {
       TERR.forEach((tr, k) => { const kk = prog(t, T0(9) + 0.5 + wt(/seven/i, 9) * 0 + k * 0.32, 0.4, ease.back); tr.m.scale.set(1, 1, Math.max(0.001, kk)); tr.m.visible = kk > 0.002; tr.m.position.y = -34; });
       const dk = (p) => clamp(prog(t, T0(10) + 0.1 + (p[3] / 7) * 1.6 + ((p[0] + 80) / 80) * 0.25, 0.35, ease.back), 0, 1.2);
-      setInstances(desks, deskList, p => t < T0(10) ? (t > T0(9) + 3.2 ? 1 : 0) : 1);
-      setInstances(lampsG, deskList, p => t < T0(9) + 3.2 ? 0 : 1);
+      setInstances(desks, deskList, p => clamp(prog(t, T0(9) + 0.9 + p[3] * 0.32, 0.4, ease.back), 0, 1.2));
+      setInstances(lampsG, deskList, p => t < T0(9) + 3.4 ? 0 : 1);
       setInstances(rBody, readerList, p => t < T0(10) ? 0 : dk(p));
       setInstances(rHead, readerList, p => t < T0(10) ? 0 : dk(p));
       shaftMat.opacity = 0.16 * prog(t, T0(10) + 0.8, 1.0) + 0.05 * Math.sin(t * 3) * prog(t, T0(10) + 0.8, 1.0);
@@ -472,7 +472,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // final shot: camera south of Gus (outside the rim, in the air), moving in alongside him
   const GUS_NDC = -0.46;
   const finalU = t => K(clamp((t - T0(18)) / (timing.duration - T0(18))));
-  const finalA = t => lerp(0.95, 0.2, finalU(t));                       // bearing of the camera from Gus (0 = due south)
+  const finalA = t => lerp(1.0, -0.4, finalU(t));                       // bearing of the camera from Gus (0 = due south)
   const finalCam = (t, u) => {
     const g = GUS_END.clone(); g.y += 0.6 * GS;
     const a = finalA(t), d = lerp(9.6, 8.8, finalU(t));
@@ -537,7 +537,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1 box rises (high three-quarter from the north-east, over the road)
   dir.follow(T0(1), lin([150, 30, -150], [110, 38, -120], [0, 8, 0], [0, 10, 0]));
   // S2 close: beams into the glass, bleaching shelves
-  dir.follow(T0(2), lin([100, 20, -78], [84, 17, -62], [20, 8, -10], [8, 9, -5]));
+  dir.follow(T0(2), (t, u) => { const k = ease.linear(u); const x = lerp(-56, 14, k); return { pos: [x, 5.5 + Math.sin(t * 2) * 0.3, -28], look: [x + 14, 5 + 2 * k, -22 + 4 * k] }; });
   // S3 disc spins up and tilts (wide, low from the north-east)
   dir.follow(T0(3), orbitF(0, 0, 0, 215, 190, 62, 80, 2.75, 2.25, 22));
   // S4 skim over the roof as the panels pop up
@@ -548,10 +548,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S6 from the Corniche looking up at the looming disc, it sinks
   dir.follow(T0(6), lin([-175, 4, -104], [-135, 6, -100], [0, 26, 0], [0, 12, 0]));
   // S7-S8 the pit, seen from above the north-east rim
-  dir.follow(T0(7), orbitF(0, -10, PZ, 108, 96, 36, 28, 2.35, 1.75, -12));
-  dir.follow(T0(8), orbitF(0, -8, PZ, 112, 98, 60, 50, 1.5, 0.75, -16));
+  dir.follow(T0(7), orbitF(0, -10, PZ, 104, 92, 34, 26, 2.7, 1.3, -12));
+  dir.follow(T0(8), orbitF(0, -8, PZ, 112, 100, 58, 48, 1.4, 0.0, -16));
   // S9-S10 section cut, looking into the terraces (continuous move)
-  dir.follow(T0(9), (t, u) => { const tt = clamp((t - T0(9)) / (T0(11) - T0(9))); const k = K(tt); return { pos: [lerp(140, 70, k), lerp(52, 32, k), lerp(95, -20, k)], look: [-25, lerp(-4, -6, k), lerp(10, -15, k)] }; });
+  dir.follow(T0(9), (t, u) => { const tt = clamp((t - T0(9)) / (T0(11) - T0(9))); const k = K(tt); return { pos: [lerp(120, 38, k), lerp(46, 24, k), lerp(100, -45, k)], look: [-25, lerp(-4, -2, k), lerp(15, -25, k)] }; });
   // S11-S12 slide along the granite wall (south-east), glyphs appear (continuous move)
   dir.follow(T0(11), (t, u) => { const tt = clamp((t - T0(11)) / (T0(13) - T0(11))); const k = K(tt); const a = lerp(1.25, 0.65, k); const p = wallPt(a, 0); const o = V3(Math.sin(a), 0, Math.cos(a)); const tan = V3(-Math.cos(a), 0, Math.sin(a));
     const pos = p.clone().addScaledVector(o, lerp(30, 20, k)).addScaledVector(tan, -8); pos.y = lerp(6, 9, k); const look = p.clone().addScaledVector(tan, 14); look.y = 12; return { pos: pos.toArray(), look: look.toArray() }; });
