@@ -1,6 +1,6 @@
 # All videos
 
-371 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+372 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -357,6 +357,7 @@
 | [Vehicle Assembly Building](videos/vehicle-assembly-building.mp4) | Kennedy Space Center, Merritt Island, Florida | 1966 | 79 s | [source](buildings/vehicle-assembly-building/) |
 | [Venice (the city on wooden piles)](videos/venice.mp4) | Venice | c. 5th-17th century | 78 s | [source](buildings/venice/) |
 | [Vessel](videos/the-vessel.mp4) | New York | 2019 | 80 s | [source](buildings/the-vessel/) |
+| [Villa Girasole](videos/villa-girasole.mp4) | Marcellise (San Martino Buon Albergo), in the hills just east of Verona, Italy |  | 78 s | [source](buildings/villa-girasole/) |
 | [Villa Savoye](videos/villa-savoye.mp4) | Poissy, near Paris, France | 1931 | 67 s | [source](buildings/villa-savoye/) |
 | [Vizcaya Bridge (Puente de Bizkaia / Puente Colgante)](videos/vizcaya-bridge.mp4) | Portugalete and Getxo, near Bilbao | 1893 | 79 s | [source](buildings/vizcaya-bridge/) |
 | [Waldspirale](videos/waldspirale.mp4) | Darmstadt | 2000 | 68 s | [source](buildings/waldspirale/) |

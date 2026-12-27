@@ -62,7 +62,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // banners on poles (they stream downwind; flip in S13)
   const banners = [];
-  for (const [x, z] of [[-60, -6], [-40, 6], [-22, -6], [-30, 6], [6, -12], [-75, 6], [12, 8]]) {
+  for (const [x, z] of [[-60, -6], [-40, 6], [-50, -6], [-30, 6], [6, -12], [-75, 6], [12, 8]]) {
     kit.box(scene, [0.15, 7, 0.15], 0x6d5236, [x, 0, z]);
     const piv = new THREE.Group(); piv.position.set(x, 6.2, z); scene.add(piv);
     const f = kit.box(piv, [2.4, 1.1, 0.05], [0xe0533a, 0x3d7fc4, 0xf2b632][banners.length % 3], [1.25, 0, 0], { center: true });
@@ -78,8 +78,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     walkers.push({ p: kit.person(scene, [0, 0, 0]), kind: 'lane', z: lane + (rW() - 0.5) * 0.8, x0: rW() * 120, v: (rW() < 0.5 ? -1 : 1) * (1.1 + rW() * 0.9), ph: rW() * 6 });
   }
   // strollers circling the tower
-  for (let n = 0; n < 46; n++) walkers.push({ p: kit.person(scene, [0, 0, 0]), kind: 'ring', r: 7.5 + rW() * 9, a0: rW() * 6.28, v: (rW() < 0.5 ? -1 : 1) * (0.08 + rW() * 0.08), ph: rW() * 6 });
-  const laneX = w => -96 + (((w.x0 + w.v * (w.tt || 0)) % 130) + 130) % 130;
+  for (let n = 0; n < 46; n++) walkers.push({ p: kit.person(scene, [0, 0, 0]), kind: 'ring', r: 6.6 + rW() * 4.6, a0: rW() * 6.28, v: (rW() < 0.5 ? -1 : 1) * (0.08 + rW() * 0.08), ph: rW() * 6 });
+  const laneX = w => -96 + (((w.x0 + w.v * (w.tt || 0)) % 86) + 86) % 86;
   const carts = [];
   for (let n = 0; n < 4; n++) carts.push({ c: cart(kit, scene, [0xb5653a, 0x8a6a4a, 0x9a7a55, 0xa0522d][n]), z: [-4.8, 3.6, -19, 19.5][n], v: [2.4, -2.0, 1.8, -2.2][n], x0: n * 37 });
 
@@ -95,7 +95,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tower = new THREE.Group(); scene.add(tower);
   const shellMats = [];
   const um = (c, o = {}) => { const m = kit.mat(c, { unique: true, ...o }); shellMats.push(m); return m; };
-  const marble = um(0xf1ebe0), marble2 = um(0xe7decd), frieze = um(0xe4d7bf), relief = um(0xb09a76), lineM = um(0x6b5f50), roofM = um(0xe9e1d2);
+  const doorM = um(0x3b342c), marble = um(0xf1ebe0), marble2 = um(0xe7decd), frieze = um(0xe4d7bf), relief = um(0xb09a76), lineM = um(0x6b5f50), roofM = um(0xe9e1d2);
   for (let s = 0; s < 3; s++) octo(tower, R + 1.2 - s * 0.4, 0.3, s * 0.3, marble2);
   const wall = octo(tower, R, YW - Y0, Y0, marble);
   octo(tower, R + 0.28, YC - YW, YW, marble2);
@@ -116,7 +116,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // porches on NE and NW faces
   for (const k of [1, 7]) {
     const g = faces[k].g;
-    kit.box(g, [1.3, 2.6, 0.1], 0x3b342c, [0, Y0, 0.03]);
+    kit.box(g, [1.3, 2.6, 0.1], 0, [0, Y0, 0.03], { material: doorM });
     for (const sx of [-1.15, 1.15]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 3.6, 8), marble); c.position.set(sx, Y0 + 1.8, 1.9); c.castShadow = true; g.add(c); }
     kit.box(g, [2.9, 0.35, 2.2], 0, [0, Y0 + 3.6, 1.0], { material: marble2 });
     const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 2.2, 3), marble2); ped.rotation.set(Math.PI / 2, 0, Math.PI / 2); ped.scale.set(1, 1, 0.65); ped.position.set(0, Y0 + 4.2, 1.0); ped.castShadow = true; g.add(ped);
@@ -220,7 +220,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // wind streaks (S14)
   const streaks = [];
   const streakM = kit.mat(0xffffff, { transparent: true, opacity: 0.75, emissive: 0xffffff, emissiveIntensity: 0.4 });
-  for (let k = 0; k < 40; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 2.6), streakM); scene.add(m); m.visible = false; streaks.push({ m, x: (rW() - 0.5) * 9, y: 6 + rW() * 5.5, z0: rW() * 30, v: 16 + rW() * 10 }); }
+  for (let k = 0; k < 40; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 3.4), streakM); scene.add(m); m.visible = false; streaks.push({ m, x: (rW() - 0.5) * 9, y: 6 + rW() * 5.5, z0: rW() * 30, v: 16 + rW() * 10 }); }
   const feathers = [];
   for (let k = 0; k < 8; k++) { const m = kit.box(scene, [0.25, 0.03, 0.12], 0x8d95a3, [0, 0, 0], { center: true }); m.visible = false; feathers.push(m); }
 
@@ -273,7 +273,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       else { const a = w.a0 + w.v * t; w.p.position.set(Math.sin(a) * w.r, Math.abs(Math.sin(t * 7 + w.ph)) * 0.09, Math.cos(a) * w.r); }
     });
     // keep the ring strollers out of the tower and tank
-    carts.forEach(c => { const x = -96 + (((c.x0 + c.v * t) % 130) + 130) % 130; c.c.g.position.set(x, 0, c.z); c.c.g.rotation.y = c.v > 0 ? 0 : Math.PI; c.c.wheels.forEach(w => (w.rotation.y = x * 1.8)); c.c.legs.forEach((l, k) => (l.rotation.z = Math.sin(t * 8 + k * Math.PI / 2) * 0.4)); });
+    carts.forEach(c => { const x = -96 + (((c.x0 + c.v * t) % 84) + 84) % 84; c.c.g.position.set(x, 0, c.z); c.c.g.rotation.y = c.v > 0 ? 0 : Math.PI; c.c.wheels.forEach(w => (w.rotation.y = x * 1.8)); c.c.legs.forEach((l, k) => (l.rotation.z = Math.sin(t * 8 + k * Math.PI / 2) * 0.4)); });
 
     // awnings flutter; S2: snap shut then pop open one by one at random moments
     stalls.forEach(s => {
@@ -292,14 +292,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // tower rise (S3)
     tower.visible = t >= T0(3);
-    const rise = prog(t, T0(3) + 0.1, 1.8, ease.out);
+    const rise = 0.04 + 0.96 * prog(t, T0(3), 1.8, ease.out);
     tower.scale.set(1, Math.max(0.001, rise), 1);
     dimRod.visible = inS(t, 3); if (dimRod.visible) setRod(dimRod, V3(-AP - 3.2, 0, 3.2), V3(-AP - 3.2, Math.max(0.01, YA * prog(t, T0(3) + 0.5, 1.6, ease.out)), 3.2));
     // S4 arrows pop out
     arrows.visible = inS(t, 4); arrowList.forEach((a, k) => kit.popScale(a, arrows.visible ? pk(t, T0(4) + 0.3 + k * 0.18, 0.4) : 0));
     // S5 friezes appear face by face (before S5: blank panels)
     faces.forEach((f, k) => {
-      const kf = t < T0(5) ? 0 : pk(t, T0(5) + 0.2 + ((k + 3) % 8) * 0.22, 0.45);
+      const kf = t < T0(5) ? 0 : pk(t, T0(5) + 0.02 + ((k + 7) % 8) * 0.2, 0.4);
       f.fig.visible = kf > 0.001; f.fig.scale.setScalar(Math.max(0.001, kf * 1.45));
       f.fig.position.x = (1 - clamp(kf)) * 1.2 * (k % 2 ? -1 : 1) + Math.sin(t * 2 + k) * 0.04;
       const kd = t < T0(6) ? 0 : prog(t, T0(6) + 0.3 + (k === 3 ? 0 : 0.6), 0.8, ease.out);
@@ -332,9 +332,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     inDrops.forEach((d, k) => { const u = (t * 2.2 + k / 8) % 1; d.visible = cut > 0.1; d.position.set(0, 7.4 - u * 1.3, TK.z + 0.2); });
 
     // S12 vane drops onto the keystone; S13 it swings to the north wind
-    const vDrop = t < T0(12) ? 1 : prog(t, T0(12) + 0.6, 0.9, ease.out);
-    vane.visible = t >= T0(12) + 0.6;
-    vane.position.y = YA + 0.2 + (1 - vDrop) * 9 + (t > T0(12) + 1.5 && t < T0(12) + 1.9 ? Math.sin((t - T0(12) - 1.5) / 0.4 * Math.PI) * 0.25 : 0);
+    const vDrop = t < T0(12) ? 1 : prog(t, T0(12) + 0.1, 0.9, ease.out);
+    vane.visible = t >= T0(12) + 0.1;
+    vane.position.y = YA + 0.2 + (1 - vDrop) * 3.5 + (t > T0(12) + 1.0 && t < T0(12) + 1.4 ? Math.sin((t - T0(12) - 1.0) / 0.4 * Math.PI) * 0.25 : 0);
     vane.rotation.y = vaneDir(t);
 
     // S15 roof: 24 slabs lift off, then settle back one by one, keystone (with vane) last
@@ -346,7 +346,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     });
     const kOff = inS(t, 15) ? prog(t, T0(15) + 0.1, 0.7, ease.out) * (1 - prog(t, T0(15) + 1.2 + 24 * 0.1 + 0.1, 0.4, ease.in)) : 0;
     key.position.y = keyHome + kOff * 6.5;
-    if (t >= T0(12) + 0.6) vane.position.y += kOff * 6.5;
+    if (t >= T0(12) + 0.1) vane.position.y += kOff * 6.5;
 
     // S14 wind streaks + Gus fighting the north wind
     streaks.forEach(s => { s.m.visible = inS(t, 14); if (!s.m.visible) return; const z = -AP - 26 + ((s.z0 + s.v * t) % 30); s.m.position.set(s.x, s.y, z); });
@@ -438,23 +438,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: fast, low run right along the stall fronts (north row faces +z at z=-13)
   dir.follow(0, (t, u) => { const x = lerp(-90, -30, u); return { pos: [x, 2.0 + Math.sin(t * 3.1) * 0.2, -7.6], look: [x + 6, 1.5, -12.5] }; });
   // place the hook walkers just ahead of the camera so their bubbles read
-  hookW[0].x0 = 26 - hookW[0].v * 1.4; hookW[1].x0 = 130 + 60 - hookW[1].v * 3.6;
+  hookW[0].x0 = 26 - hookW[0].v * 1.4; hookW[1].x0 = 172 + 63 - hookW[1].v * 3.6;
   // S1-S2: the crier, then up over the stalls as they open at random
   dir.follow(T0(1), (t, u) => {
     if (t < T0(2)) { const k = K((t - T0(1)) / D(1)); const a = lerp(-0.9, 0.2, k); return { pos: [crier.position.x + Math.sin(a) * 6.5, 2.6 + k * 0.6, crier.position.z + Math.cos(a) * 6.5], look: [crier.position.x, 2.2, crier.position.z] }; }
     const k = K((t - T0(2)) / (T0(3) - T0(2))); return { pos: [lerp(-46, -62, k), lerp(7, 9, k), lerp(4, -2, k)], look: [lerp(-56, -70, k), 1.5, -13] };
   });
-  dir.follow(T0(3), lin([-17, 2.2, 13], [-10, 3.4, 9], [0, 7, 0], [0, 6.5, 0]));
+  dir.follow(T0(3), lin([-15, 2.4, 7.6], [-9.5, 3.4, 7.2], [0, 2.5, 0], [0, 6.5, 0]));
   dir.follow(T0(4), orbitF(0, 0, 0, 17, 14, 30, 25, 0.6, -0.7, 0));
-  dir.follow(T0(5), orbitF(0, 8.4, 0, 9.5, 8.2, 0.9, 0.4, 2.4, 0.6, 0.1));
+  dir.follow(T0(5), orbitF(0, 8.2, 0, 8.2, 7.0, 1.4, -0.2, 2.55, 0.3, 0.2));
   // S6-S7 close on the SE sundial, then pull back as clouds and night roll in
   const se = nrm(3);
   dir.follow(T0(6), (t, u) => {
     const c = V3(0, 6.8, 0).addScaledVector(se, AP);
     const tt = clamp((t - T0(6)) / (T0(8) - T0(6)));
     const k = K(tt), side = V3(se.z, 0, -se.x);
-    const d = lerp(3.6, 9.5, ease.inOut(clamp((tt - 0.45) / 0.55)));
-    const pos = c.clone().addScaledVector(se, d).addScaledVector(side, lerp(-1.4, 1.6, k)); pos.y += lerp(-0.4, 1.5, k);
+    const d = lerp(3.3, 9.5, ease.inOut(clamp((tt - 0.45) / 0.55)));
+    const pos = c.clone().addScaledVector(se, d).addScaledVector(side, lerp(-3.0, 3.2, k)); pos.y += lerp(-1.0, 1.5, k);
     return { pos: pos.toArray(), look: c.clone().add(V3(0, lerp(0, 1.2, k), 0)).toArray() };
   });
   dir.follow(T0(8), orbitF(0, 0, 0, 12, 9.5, 6.5, 5.5, 2.5, 3.5, 4.2));
@@ -463,19 +463,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(11), orbitF(TK.x, 0, TK.z, 8.5, 6.8, 5.8, 4.8, 0.9, 0.1, 4.2));
   dir.follow(T0(12), orbitF(0, YA, 0, 7.5, 5.8, 1.8, 0.8, -0.5, 0.6, 0.6));
   dir.follow(T0(13), lin([-26, 2.0, -4], [-17, 2.6, -11], [0, 11, 0], [0, 12, 0]));
-  dir.follow(T0(14), (t, u) => { const k = K(u); return { pos: [lerp(-10.5, -8, k), lerp(9.8, 9.0, k), lerp(-9.5, -6.8, k)], look: [0.6, 8.5, -6.4] }; });
+  dir.follow(T0(14), (t, u) => { const k = K(u); return { pos: [lerp(-8.2, -6.2, k), lerp(9.6, 9.0, k), lerp(-9.2, -6.6, k)], look: [0.8, 8.5, -6.2] }; });
   dir.follow(T0(15), orbitF(0, YC, 0, 18, 15, 8, 6, -0.4, 0.9, 2.0));
   dir.follow(T0(16), orbitF(0, 0, 0, 30, 21, 9, 6, 1.9, 0.5, 6));
   dir.follow(T0(17), lin([40, 4, -32], [24, 3.2, -22], [0, 9.5, 0], [0, 9, 0], ease.inOut));
   dir.follow(T0(18), finalCam);
 
-  dir.punch([T0(2) + 0.1, wt(/twelve|12/i, 3), wt(/eight|8/i, 4), T0(7) + 0.1, T0(8) + 0.1, T0(9) + 0.1, T0(12) + 1.5, T0(14) + 2.6, wt(/twenty|24/i, 15), T0(17) + 0.5].map(t => ({ t, amount: 6 })));
+  dir.punch([T0(2) + 0.1, wt(/twelve|12/i, 3), wt(/eight|8/i, 4), T0(7) + 0.1, T0(8) + 0.1, T0(9) + 0.1, T0(12) + 1.0, T0(14) + 2.6, wt(/twenty|24/i, 15), T0(17) + 0.5].map(t => ({ t, amount: 6 })));
 
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
   [0.35, 2.7, T0(1) + 0.6, T0(2) + 0.8, T0(3) + 1.4, T0(4) + 0.4, T0(6) + 0.6, T0(8) + 0.5, T0(9) + 1.2, T0(11) + 0.6, T0(13) + 1.0, T0(14) + 2.6, wt(/twenty/i, 15), T0(17) + 0.5, T0(18) + 0.7].forEach(t => sfx.push({ t, type: 'pop' }));
   for (let k = 0; k < 24; k += 3) sfx.push({ t: T0(15) + 1.2 + k * 0.1 + 0.35, type: 'thud' });
-  sfx.push({ t: T0(3) + 1.8, type: 'thud' }, { t: T0(12) + 1.5, type: 'thud' }, { t: T0(13) + 0.9, type: 'ding' }, { t: T0(15) + 4.0, type: 'ding' });
+  sfx.push({ t: T0(3) + 1.8, type: 'thud' }, { t: T0(12) + 1.0, type: 'thud' }, { t: T0(13) + 0.9, type: 'ding' }, { t: T0(15) + 4.0, type: 'ding' });
 
   // framing checks
   scene.updateMatrixWorld(true);
