@@ -2,7 +2,7 @@
 // One block per script sentence (T0(i) = start of sentence i).
 import { withFollow, screenPlace, toScreen, inst, setRod, unitRod } from './lib.js';
 
-const DEBUG = true;   // logs Gus's screen box in the final shot (console.error) when true
+const DEBUG = false;   // logs Gus's screen box in the final shot (console.error) when true
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, hemi, setGolden } = stage;
@@ -332,7 +332,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   };
   on(t => {
     const gk = prog(t, T0(17) - 0.3, 1.6); setGolden(gk);
-    lv = levelAt(t); water.position.y = lv;
+    lv = levelAt(t); water.position.y = lv; waterM.opacity = inS(t, 10, 11) ? 0.55 : 0.8;
     const r0 = riseOf(lv);
 
     // naive houses (S1–S4)
@@ -466,7 +466,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     shownL(L.rise, t, wt(/five/i, 7, 3), T0(8), 0, 0.72, 0.07, cam);
     shownL(L.posts, t, wt(/posts/i, 9, 2.5), T0(10), 0, 0.72, 0.06, cam);
     shownL(L.util, t, wt(/water/i, 10, 1), T0(10) + 2.6, 0, 0.72, 0.055, cam);
-    if (inS(t, 10)) bubbleAt(L.warn, t, T0(10) + 2.4, T0(11), V3(-3.2, 2.6, UZ), cam, 0.1);
+    if (inS(t, 10)) bubbleAt(L.warn, t, T0(10) + 2.65, T0(11), V3(-3.2, 2.6, UZ), cam, 0.1);
     shownL(L.flex, t, wt(/flexible/i, 11, 0.8), T0(12), 0, 0.72, 0.06, cam);
     shownL(L.tons, t, wt(/^70|seventy/i, 12, 2.5), T0(13), 0, 0.72, 0.07, cam);
     shownL(L.timber, t, wt(/timber/i, 13, 1.5), T0(14), 0, 0.72, 0.06, cam);
@@ -515,7 +515,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(7), (t, u) => { const k = K(u), a = lerp(3.95, 2.85, k), r = lerp(21, 15, k), y = Math.max(lv + 2.4, 3.0); return { pos: [HX + Math.sin(a) * r, y, HZ + Math.cos(a) * r], look: [HX, hero.g.position.y + 2.2, HZ] }; });
   dir.follow(T0(8), (t, u) => { const k = K(u), c = H_X(), a = lerp(3.65, 2.7, k), r = lerp(17, 13, k); return { pos: [c + Math.sin(a) * r, lerp(8.5, 6.5, k), HZ + Math.cos(a) * r], look: [c + 1, 4.8, HZ] }; });
   dir.follow(T0(9), (t, u) => { const k = K(u), y = hero.g.position.y, a = lerp(3.75, 2.55, k), r = lerp(8.5, 6.0, k); return { pos: [Math.sin(a) * r, y + lerp(3.4, 2.8, k), HZ - PZ + Math.cos(a) * r], look: [0, y + 1.8, HZ - PZ + 0.8] }; });
-  dir.follow(T0(10), (t, u) => { const k = K(u), y = hero.g.position.y, a = lerp(-1.25, 0.95, k), r = lerp(7.6, 5.6, k); return { pos: [-3.2 + Math.sin(a) * r, Math.max(2.6 + y * 0.5, lv + 2.8), UZ - 0.4 + Math.cos(a) * r], look: [-3.2, 0.6 + y * 0.6, UZ - 0.5] }; });
+  dir.follow(T0(10), (t, u) => { const k = K(u), y = hero.g.position.y, a = lerp(-1.25, 1.45, k), r = u < 0.5 ? lerp(7.6, 5.8, u * 2) : lerp(5.8, 10.5, ease.inOut((u - 0.5) * 2)); return { pos: [-3.2 + Math.sin(a) * r, Math.max(2.6 + y * 0.5, lv + 3.2), UZ - 0.4 + Math.cos(a) * r], look: [-3.2, 0.6 + y * 0.6, UZ - 0.5] }; });
   dir.follow(T0(12), (t, u) => { const k = K(u), a = lerp(2.2, 3.5, k), r = lerp(21, 13, k), hy = hero.L.hull.position.y; return { pos: [-3.2 + Math.sin(a) * r, lerp(10, 6, k) + hy * 0.3, HZ + Math.cos(a) * r], look: [-3.2, 1.5 + hy * 0.6, HZ] }; });
   dir.follow(T0(14), (t, u) => { const k = K(u), c = V3(-0.5, POST_H + 0.6, HZ - PZ + 0.2), a = lerp(2.3, 3.0, k), r = lerp(5.2, 3.9, k); return { pos: [c.x + Math.sin(a) * r, c.y + lerp(0.9, 0.5, k), c.z + Math.cos(a) * r], look: c.toArray() }; });
   dir.follow(T0(15), lin([-58, 4.5, -62], [-14, 5.0, -60], [-36, 1.5, -38], [8, 2.5, -30]));

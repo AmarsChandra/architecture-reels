@@ -84,6 +84,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     cars.push({ c: kit.car(scene, [0, 0, z], style.PALETTE.cars[n % 7], dirn > 0 ? 0 : Math.PI), x0: (n * 53) % 800, v: dirn * (11 + (n % 5) * 1.5), z });
   }
   on(t => cars.forEach(c => { c.c.position.x = -400 + ((((c.x0 + c.v * t) % 800) + 800) % 800); }));
+  // boats on the sea
+  const boats = [];
+  for (let n = 0; n < 12; n++) {
+    const g = new THREE.Group(); scene.add(g);
+    kit.box(g, [10, 1.8, 3.4], [0xffffff, 0xe86a5c, 0x4f8fd6, 0xf2c14e][n % 4], [0, -0.7, 0]);
+    kit.box(g, [3.8, 2, 2.8], 0xf4f1ea, [-1.5, 1.1, 0]);
+    if (n % 3 === 0) { kit.box(g, [0.25, 9, 0.25], 0xdddddd, [1, 1, 0]); const sail = kit.box(g, [3.6, 7, 0.1], 0xffffff, [2.8, 2, 0]); }
+    const wake = kit.box(g, [16, 0.05, 2.4], 0xe8f4fa, [-13, -0.72, 0]); wake.castShadow = false;
+    boats.push({ g, z: -135 - (n * 23) % 160, v: (n % 2 ? 1 : -1) * (5 + (n % 4) * 1.5), x0: n * 67 });
+  }
+  on(t => boats.forEach((b, n) => { b.g.position.set(-400 + ((((b.x0 + b.v * t) % 800) + 800) % 800), Math.sin(t * 1.6 + n) * 0.15, b.z); b.g.rotation.y = b.v > 0 ? 0 : Math.PI; b.g.rotation.z = Math.sin(t * 1.3 + n) * 0.03; }));
   // promenade walkers
   const walkers = [];
   for (let n = 0; n < 70; n++) walkers.push({ p: kit.person(scene, [0, 0, -104.3 - (n % 4) * 1.2]), x0: (n * 37) % 600, v: (n % 2 ? 1 : -1) * (1.1 + (n % 4) * 0.25) });
@@ -162,7 +173,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const setPanels = (k, t0, tt) => {
     if (k === panelK && k >= 0) return; panelK = k;
     panelPos.forEach(([x, z], i) => {
-      const d = (x + 80) / 160 * 0.55 + (z + 80) / 160 * 0.45;   // wave from the south-west
+      const d = Math.hypot(x + 55, z + 40) / 150;   // wave outward from where the camera starts looking
       const kk = k < 0 ? clamp(prog(tt, t0 + d * 2.2, 0.45, ease.back), 0, 1.3) : k;
       _p.set(x, 0.05, z); _s.set(1, Math.max(0.001, kk), 1); _m.compose(_p, _q, _s);
       plates.setMatrixAt(i, _m); glasses.setMatrixAt(i, _m);
@@ -184,7 +195,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const discPose = t => {
     if (t < T0(3)) return null;
     const grow = prog(t, T0(3) + 0.15, 1.3, ease.out);
-    const tilt = TILT * prog(t, wt(/sloping/i, 3) - 0.2, 1.4, ease.inOut);
+    const tilt = TILT * prog(t, Math.max(wt(/tilted/i, 3), T0(3) + 1.2), 1.6, ease.inOut);
     const sink = prog(t, wt(/sink/i, 6), 1.8, ease.inOut);
     return { s: grow, spin: (1 - grow) * 2.4, tilt, y: lerp(Y_HIGH, Y_FINAL, t >= T0(7) ? 1 : sink) };
   };
@@ -203,6 +214,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (const y of [-6, -13, -21, -28]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(PR - 0.1, PR - 0.1, 1.2, 96, 1, true), kit.mat(0x8c6f4a, { unique: true })); b.material.side = THREE.BackSide; b.position.y = y; pit.add(b); }
   const diggers = [];
   for (let n = 0; n < 5; n++) { const g = new THREE.Group(); g.position.set(-40 + n * 20, -34, 10 - n * 6); pit.add(g); kit.box(g, [5, 2.2, 3], 0xf2b632, [0, 0.4, 0]); kit.box(g, [2, 1.8, 2.4], 0x333a40, [-1, 2.6, 0]); const arm = kit.box(g, [6, 0.6, 0.6], 0xf2b632, [3, 3, 0]); diggers.push({ g, arm }); }
+  const trucks = [];
+  for (let n = 0; n < 6; n++) { const c = kit.car(pit, [0, -34, 0], [0xf2b632, 0xe86a5c, 0xffffff][n % 3], 0); c.scale.setScalar(1.5); trucks.push(c); }
+  const ripples = [];
+  for (let n = 0; n < 14; n++) { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.18, 4, 24), kit.mat(0xe6f6ff, { unique: true, transparent: true, opacity: 0.8 })); m.rotation.x = Math.PI / 2; pit.add(m); ripples.push(m); }
   const pitWater = new THREE.Mesh(new THREE.CircleGeometry(PR - 0.2, 96), kit.mat(0x4f97bd, { unique: true, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.88 }));
   pitWater.rotation.x = -Math.PI / 2; pitWater.position.y = -34; pit.add(pitWater);
   const seepMat = kit.mat(0x6fc3e8, { unique: true, transparent: true, opacity: 0.85, emissive: 0x3aa0d0, emissiveIntensity: 0.4 });
@@ -227,7 +242,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     TERR.push({ m, z0, z1, top });
   }
   const baseFloor = new THREE.Mesh(new THREE.CircleGeometry(R + 12, 96), new THREE.MeshStandardMaterial({ color: 0x9c8a70, clippingPlanes: clip }));
-  baseFloor.rotation.x = -Math.PI / 2; baseFloor.scale.y = RZ / (R - 0.8); baseFloor.position.set(0, -33.9, zcAt(-34)); inside.add(baseFloor);
+  baseFloor.rotation.x = -Math.PI / 2; baseFloor.position.set(0, -33.9, zcAt(-34)); baseFloor.visible = false; inside.add(baseFloor);
+  // section cap: staircase profile on the cut plane (clipping leaves the solids hollow)
+  { const sh = new THREE.Shape(); const P = (z, y) => [-z, y]; const pts = [P(ZN, -34)];
+    for (let k = 6; k >= 0; k--) { const tr = TERR[k]; pts.push(P(tr.z0, tr.top), P(tr.z1, tr.top)); }
+    pts.push(P(ZS, -34)); pts.forEach(([a, b], i) => (i ? sh.lineTo(a, b) : sh.moveTo(a, b))); sh.closePath();
+    const cap = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshStandardMaterial({ color: 0xcdb48c, roughness: 0.9, side: THREE.DoubleSide }));
+    cap.rotation.y = Math.PI / 2; cap.position.x = -0.05; inside.add(cap);
+    for (let k = 0; k < 7; k++) { const tr = TERR[k]; const e = kit.box(inside, [0.3, 0.9, tr.z1 - tr.z0], 0x8f7552, [0.1, tr.top - 0.9, (tr.z0 + tr.z1) / 2]); } }
   // desks and readers on the visible (x <= 0) half
   const deskList = [], readerList = [];
   { const rr = rng(77);
@@ -354,7 +376,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     disc.visible = !!discOn;
     if (ps) { disc.scale.setScalar(Math.max(0.001, ps.s)); disc.rotation.set(ps.tilt, ps.spin, 0); disc.position.set(0, ps.y, 0); }
     // roof panels
-    if (t < T0(4)) setPanels(0, 0, 0); else if (t < T0(4) + 3.4) setPanels(-1, T0(4) + 0.1, t); else setPanels(1, 0, 0);
+    if (t < T0(4)) setPanels(0, 0, 0); else if (t < T0(4) + 3.4) setPanels(-1, T0(4) - 0.25, t); else setPanels(1, 0, 0);
     // dimension line
     const dimK = inS(t, 3) ? prog(t, wt(/hundred/i, 3) - 0.1, 0.8, ease.out) : 0;
     dimRod.visible = dimK > 0.01; if (dimRod.visible) setRod(dimRod, V3(-R * dimK, 6, 0), V3(R * dimK, 6, 0));
@@ -389,8 +411,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
 
     // S7-S8 pit
-    pit.visible = inR(t, 7, 8);
-    if (pit.visible) {
+    pit.visible = inR(t, 7, 10);
+    if (inR(t, 9, 10)) { pitWater.visible = false; seeps.forEach(s => (s.m.visible = false)); ripples.forEach(m => (m.visible = false)); trucks.forEach(c => (c.visible = false)); diggers.forEach(d => (d.g.visible = false)); ringPanels.forEach(p => { p.m.visible = true; p.m.position.set(Math.sin(p.a) * (PR - 0.8), -34, Math.cos(p.a) * (PR - 0.8)); }); }
+    else if (pit.visible) {
       const rise = prog(t, T0(7) + 0.6, D(7), ease.inOut), drain = prog(t, T0(8) + 1.8, 1.4, ease.inOut);
       pitWater.position.y = lerp(-34, -16, rise * (1 - drain)) + Math.sin(t * 3) * 0.15; pitWater.visible = rise * (1 - drain) > 0.01;
       seeps.forEach((s, n) => { const k = inS(t, 7) ? clamp((t - T0(7) - 0.3 - n * 0.08) / 0.5) : (1 - prog(t, T0(8) + 1.0, 0.6)); s.m.visible = k > 0.01; if (s.m.visible) { const a = V3(Math.sin(s.a) * (PR - 0.5), s.y, Math.cos(s.a) * (PR - 0.5)); const b = V3(Math.sin(s.a) * (PR - 6 - (n % 3) * 2), pitWater.position.y, Math.cos(s.a) * (PR - 6 - (n % 3) * 2)); setRod(s.m, a, a.clone().lerp(b, k)); } });
@@ -399,8 +422,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const order = ((k / 72) + 0.35) % 1;
         const kk = prog(t, T0(8) + 0.15 + order * 1.6, 0.45, ease.in);
         p.m.visible = t >= T0(8);
-        p.m.position.set(Math.sin(p.a) * (PR - 0.8), lerp(30, -34, kk), Math.cos(p.a) * (PR - 0.8));
+        p.m.position.set(Math.sin(p.a) * (PR - 0.8), lerp(4, -34, kk), Math.cos(p.a) * (PR - 0.8));
       });
+      trucks.forEach((c, n) => { const a = (t * 0.12 + n / 6) * Math.PI * 2; const r = 40 + (n % 2) * 18; c.position.set(Math.cos(a) * r, -34, Math.sin(a) * r); c.rotation.y = -a - Math.PI / 2; c.visible = pitWater.position.y < -32.5 || !pitWater.visible; });
+      ripples.forEach((m, n) => { const s = seeps[n % seeps.length]; const ph = ((t * 0.9 + n * 0.37) % 1); const r0 = PR - 6 - (n % 3) * 2; m.visible = pitWater.visible && pitWater.position.y > -32; m.position.set(Math.sin(s.a) * r0, pitWater.position.y + 0.1, Math.cos(s.a) * r0); m.scale.setScalar(1 + ph * 7); m.material.opacity = 0.8 * (1 - ph); });
       diggers.forEach((d, n) => { d.arm.rotation.z = Math.sin(t * 3 + n) * 0.35; d.g.visible = t < T0(7) + 0.4 + 99 * 0 && pitWater.position.y < -32.5; });
     }
 
@@ -433,7 +458,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else stars.forEach(s => (s.visible = false));
     if (inS(t, 18)) {
       gOn = true; const k = prog(t, T0(18), 0.9, ease.out);
-      gus.position.copy(GUS_END).add(V3(lerp(-6, 0, k), lerp(5, 0, k), lerp(4, 0, k)));
+      gus.position.copy(GUS_END).add(V3(lerp(-7, 0, k), lerp(-0.6, 0, k), lerp(1.5, 0, k)));
       gus.rotation.set(0, gusFaceRot(t), 0); gus.userData.flap(t, k < 0.97);
       if (k >= 0.97) { gus.rotation.z = Math.sin(t * 2.2) * 0.04; }
     }
@@ -447,7 +472,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // final shot: camera south of Gus (outside the rim, in the air), moving in alongside him
   const GUS_NDC = -0.46;
   const finalU = t => K(clamp((t - T0(18)) / (timing.duration - T0(18))));
-  const finalA = t => lerp(0.75, 0.35, finalU(t));                       // bearing of the camera from Gus (0 = due south)
+  const finalA = t => lerp(0.95, 0.2, finalU(t));                       // bearing of the camera from Gus (0 = due south)
   const finalCam = (t, u) => {
     const g = GUS_END.clone(); g.y += 0.6 * GS;
     const a = finalA(t), d = lerp(9.6, 8.8, finalU(t));
@@ -512,21 +537,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1 box rises (high three-quarter from the north-east, over the road)
   dir.follow(T0(1), lin([150, 30, -150], [110, 38, -120], [0, 8, 0], [0, 10, 0]));
   // S2 close: beams into the glass, bleaching shelves
-  dir.follow(T0(2), lin([95, 18, -70], [72, 16, -52], [20, 8, -10], [10, 9, -5]));
+  dir.follow(T0(2), lin([100, 20, -78], [84, 17, -62], [20, 8, -10], [8, 9, -5]));
   // S3 disc spins up and tilts (wide, low from the north-east)
   dir.follow(T0(3), orbitF(0, 0, 0, 215, 190, 62, 80, 2.75, 2.25, 22));
   // S4 skim over the roof as the panels pop up
   const RF = (x, z, dy) => { const p = FW(x, dy, z); p.y += Y_HIGH - Y_FINAL; return p.toArray(); };   // disc still high during S4-S5
   dir.follow(T0(4), (t, u) => { const k = K(u); return { pos: RF(lerp(-70, -10, k), lerp(-55, -10, k), 9), look: RF(lerp(-30, 25, k), lerp(-5, 30, k), 1) }; });
   // S5 side view of one panel column: sun bounces off, north light gets in
-  dir.follow(T0(5), (t, u) => { const k = K(u); const c = FW(DEMO_X, 0, lerp(14, 4, k)); c.y += Y_HIGH - Y_FINAL; return { pos: [c.x + lerp(34, 27, k), c.y + lerp(5, 3.5, k), c.z + lerp(6, -2, k)], look: [c.x, c.y + 2, c.z] }; });
+  dir.follow(T0(5), (t, u) => { const k = K(u); const c = FW(DEMO_X, 0, lerp(18, 2, k)); c.y += Y_HIGH - Y_FINAL; return { pos: [c.x + lerp(30, 19, k), c.y + lerp(6, 3.2, k), c.z + lerp(16, -8, k)], look: [c.x, c.y + 2, c.z] }; });
   // S6 from the Corniche looking up at the looming disc, it sinks
   dir.follow(T0(6), lin([-175, 4, -104], [-135, 6, -100], [0, 26, 0], [0, 12, 0]));
   // S7-S8 the pit, seen from above the north-east rim
-  dir.follow(T0(7), lin([120, 55, -95], [95, 40, -72], [0, -24, 0], [0, -22, 0]));
-  dir.follow(T0(8), orbitF(0, -10, 0, 150, 125, 55, 42, 1.9, 1.2, -10));
+  dir.follow(T0(7), orbitF(0, -10, PZ, 108, 96, 36, 28, 2.35, 1.75, -12));
+  dir.follow(T0(8), orbitF(0, -8, PZ, 112, 98, 60, 50, 1.5, 0.75, -16));
   // S9-S10 section cut, looking into the terraces (continuous move)
-  dir.follow(T0(9), (t, u) => { const tt = clamp((t - T0(9)) / (T0(11) - T0(9))); const k = K(tt); return { pos: [lerp(130, 75, k), lerp(48, 34, k), lerp(75, -5, k)], look: [-25, lerp(-4, -6, k), lerp(5, -10, k)] }; });
+  dir.follow(T0(9), (t, u) => { const tt = clamp((t - T0(9)) / (T0(11) - T0(9))); const k = K(tt); return { pos: [lerp(140, 70, k), lerp(52, 32, k), lerp(95, -20, k)], look: [-25, lerp(-4, -6, k), lerp(10, -15, k)] }; });
   // S11-S12 slide along the granite wall (south-east), glyphs appear (continuous move)
   dir.follow(T0(11), (t, u) => { const tt = clamp((t - T0(11)) / (T0(13) - T0(11))); const k = K(tt); const a = lerp(1.25, 0.65, k); const p = wallPt(a, 0); const o = V3(Math.sin(a), 0, Math.cos(a)); const tan = V3(-Math.cos(a), 0, Math.sin(a));
     const pos = p.clone().addScaledVector(o, lerp(30, 20, k)).addScaledVector(tan, -8); pos.y = lerp(6, 9, k); const look = p.clone().addScaledVector(tan, 14); look.y = 12; return { pos: pos.toArray(), look: look.toArray() }; });

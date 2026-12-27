@@ -253,7 +253,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const arrowPath = s => { const pts = [[-0.45, 8.4], [-0.45, 3.75]]; for (let k = 0; k <= 10; k++) { const a = Math.PI * (0.53 + 0.47 * k / 10); pts.push([Math.cos(a) * 2.15, 1.5 + Math.sin(a) * 2.15]); } pts.push([-2.15, 0.15]); return pts.map(([x, y]) => new THREE.Vector3(x * s, y, 0.3)); };
   const paths = [arrowPath(1), arrowPath(-1)].map(P => { const L = [0]; for (let k = 1; k < P.length; k++) L.push(L[k - 1] + P[k].distanceTo(P[k - 1])); return { P, L, len: L[L.length - 1] }; });
   const pathAt = (pp, d) => { let k = 1; while (k < pp.L.length - 1 && pp.L[k] < d) k++; const a = pp.P[k - 1], b = pp.P[k]; const f = (d - pp.L[k - 1]) / (pp.L[k] - pp.L[k - 1]); return [a.clone().lerp(b, clamp(f)), b.clone().sub(a).normalize()]; };
-  const arrows = []; for (let k = 0; k < 18; k++) { const m = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.55, 6), kit.mat(0xff5a1e, { emissive: 0xff5a1e, emissiveIntensity: 0.9 })); cliffG.add(m); arrows.push({ m, pp: paths[k % 2], ph: Math.floor(k / 2) / 9 }); }
+  const arrows = []; for (let k = 0; k < 28; k++) { const m = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.6, 6), kit.mat(0xff5a1e, { emissive: 0xff5a1e, emissiveIntensity: 0.9 })); cliffG.add(m); arrows.push({ m, pp: paths[k % 2], ph: Math.floor(k / 2) / 14 }); }
 
   // rubble chunks (S7)
   const chunks = []; for (let k = 0; k < 16; k++) { const s = 0.15 + R0() * 0.25; const m = kit.box(cliffG, [s, s * 0.8, s], LOESS_D, [0, 0, 0], { center: true }); chunks.push({ m, x: -1.3 + R0() * 2.6, z: -0.3 - R0() * 3.5, t: R0() * 1.1, r: R0() * 5, s }); }
@@ -350,7 +350,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const holeBack = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.6), new THREE.MeshBasicMaterial({ color: 0x2a1a12 })); holeBack.position.set(HOLE.x, HOLE.y, -0.98); cliffG.add(holeBack);
   peeker.rotation.y = -Math.PI / 2;
   const sleeper = villager(kit, cliffG, [-0.8, 0.86, -2.6], 0x2f3f66, 0.9);
-  const thOut = thermometer(kit, scene, [4.0, 0, 0.5], 2.6), thIn = thermometer(kit, cliffG, [-0.5, 0, -6.4], 2.0);
+  const thOut = thermometer(kit, scene, [2.6, 0, 1.9], 2.6), thIn = thermometer(kit, cliffG, [-0.5, 0, -6.4], 2.0);
   thOut.scale.setScalar(0.5); thIn.scale.setScalar(0.6);
 
   // ---------------- overlays ----------------
@@ -522,7 +522,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     folk.forEach(f => { const x = f.x0 + ((t * f.sp + 400) % 80) - 40; f.v.position.set(x, 0, f.z); f.v.rotation.y = f.sp > 0 ? 0 : Math.PI; f.v.userData.walk(t); f.v.visible = !(si === 6 && Math.abs(x) < 6); });
     vDonkey.position.x = -8 + Math.sin(t * 0.2) * 6; vDonkey.rotation.y = Math.cos(t * 0.2) > 0 ? 0 : Math.PI; vDonkey.userData.walk(t);
     wall.visible = t >= T0(17);
-    passers.forEach((v) => { const k = 1; v.visible = si >= 19; const x = (k ? 7 : -7) + (k ? -1 : 1) * (t - T0(19)) * 1.3; v.position.set(x, 0, k ? 1.0 : 5.0); v.rotation.y = k ? Math.PI : 0; v.userData.walk(t); });
+    passers.forEach((v) => { const k = 1; v.visible = si >= 19 || si === 9; if (si === 9) { v.position.set(4.5 - (t - T0(9)) * 2.2, 0, 2.4); v.rotation.y = Math.PI; v.userData.walk(t * 1.4); return; } const x = (k ? 7 : -7) + (k ? -1 : 1) * (t - T0(19)) * 1.3; v.position.set(x, 0, k ? 1.0 : 5.0); v.rotation.y = k ? Math.PI : 0; v.userData.walk(t); });
   });
 
   // ---------------- camera ----------------
@@ -544,7 +544,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const _fw = new THREE.Vector3(), _c = new THREE.Vector3();
   const band = (oy, h) => (oy < 0.2 && oy + h > -0.2 ? (oy + h / 2 > 0 ? 0.22 : -0.2 - h) : oy);
   const post = (t, cam) => {
-    { const w = 0.006; cam.rotateY(Math.sin(t * 1.9) * w + Math.sin(t * 3.7 + 1) * w * 0.5); cam.rotateX(Math.sin(t * 2.3 + 2) * w * 0.7); cam.updateMatrixWorld(); }
+    { const w = [8, 9, 11, 15].includes(shotI) ? 0.012 : 0.006; cam.rotateY(Math.sin(t * 1.9) * w + Math.sin(t * 3.7 + 1) * w * 0.5); cam.rotateX(Math.sin(t * 2.3 + 2) * w * 0.7); cam.updateMatrixWorld(); }
     hud.forEach(e => e.s.visible && hudPlace(e.s, cam, e.ox, e.oy));
     if (bubbleK.visible) { const [x, y] = toNDC(cam, new THREE.Vector3(HOLE.x, HOLE.y + 0.3, -0.45)); hudPlace(bubbleK, cam, clamp(x - 0.05, -0.8, 0.25), band(y + 0.05, 0.2)); }
     if (bubbleN.visible) { gus.updateMatrixWorld(true); const [x, y] = toNDC(cam, gus.localToWorld(new THREE.Vector3(0.68, 1.2, 0))); hudPlace(bubbleN, cam, clamp(x + 0.1, -0.8, 0.45), Math.min(y - 0.02, -0.4)); }
@@ -552,7 +552,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     _c.copy(cam.position).addScaledVector(_fw, 5);
     const si = shotI;
     dust.visible = si !== 13; dust.userData.update(t, _c, 9, si === 0 ? 0.6 : 0.32, [0.9, 0.3, 0.2], 0.6);
-    if (snow.visible) snow.userData.update(t, new THREE.Vector3(si === 3 ? HX : 4, 4, si === 3 ? HZ + 2 : 5.5), 10, 0.5, [0.2, -1.6, 0.1], 0.5);
+    if (snow.visible) snow.userData.update(t, si === 3 ? new THREE.Vector3(HX, 4, HZ + 2) : new THREE.Vector3(_c.x, 3, Math.max(4.2, _c.z)), si === 3 ? 10 : 7, 0.55, [0.2, -1.6, 0.1], 0.5);
     dustStream.visible = si === 4; if (dustStream.visible) dustStream.userData.update(t, _c.clone().addScaledVector(_fw, 4), 22, 1.1, [7, -0.6, 0], 0.8);
     const f = cam.position.clone().addScaledVector(_fw, 25);
     sun.target.position.set(f.x, 0, f.z); sun.target.updateMatrixWorld();
@@ -575,12 +575,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(6), from: { pos: [-5.0, 2.6, 6.5], look: [0, 1.3, -1] }, to: { pos: [4.2, 1.9, 4.2], look: [0, 1.2, -2] }, push: 0, drift: 0.3 })
   // S7-S8 flat ceiling crumbles, arch carved, arrows flow
     .add({ t0: T0(7), from: { pos: [-3.6, 1.6, 4.6], look: [0, 1.6, -2] }, to: { pos: [2.8, 2.0, 3.2], look: [0, 1.7, -2] }, push: 0, drift: 0.3 })
-    .add({ t0: T0(8), from: { pos: [6.5, 6.0, 8.5], look: [0, 3.4, 0] }, to: { pos: [-4.5, 3.0, 6.8], look: [0, 2.8, 0] }, push: 0, drift: 0.35 })
+    .add({ t0: T0(8), from: { pos: [5.5, 5.0, 6.2], look: [0, 3.4, 0] }, to: { pos: [-4.6, 2.6, 4.8], look: [0, 2.8, 0] }, push: 0, drift: 0.5 })
   // S9 dimensions
-    .add({ t0: T0(9), from: { pos: [4.6, 2.9, 7.2], look: [0, 1.3, -2] }, to: { pos: [-1.0, 2.0, 4.8], look: [0, 1.2, -2.6] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(9), from: { pos: [5.0, 3.0, 7.0], look: [0, 1.3, -2] }, to: { pos: [-2.4, 1.9, 4.6], look: [0, 1.2, -2.6] }, push: 0, drift: 0.45 })
   // S10-S11 cutaway: earth blanket, thermometers
     .add({ t0: T0(10), from: { pos: [11.5, 6.5, 8.5], look: [-0.6, 3.0, -3.8] }, to: { pos: [5.6, 3.2, 1.5], look: [-0.6, 2.4, -3.8] }, push: 0, drift: 0.4 })
-    .add({ t0: T0(11), from: { pos: [7.2, 3.0, 5.6], look: [-0.2, 1.4, -2.6] }, to: { pos: [3.8, 1.8, 0.8], look: [-0.4, 1.3, -3.4] }, push: 0, drift: 0.4 })
+    .add({ t0: T0(11), from: { pos: [7.6, 3.4, 6.0], look: [-0.2, 1.4, -2.6] }, to: { pos: [4.6, 2.0, 2.2], look: [-0.4, 1.3, -3.4] }, push: 0, drift: 0.65 })
   // S12 lattice grows across the arch
     .add({ t0: T0(12), from: { pos: [4.6, 2.0, 5.6], look: [0, 1.7, -0.5] }, to: { pos: [-2.4, 2.1, 3.4], look: [0, 1.7, -0.5] }, push: 0, drift: 0.3 })
   // S13 inside looking out at the glowing paper
@@ -588,7 +588,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S14 Gus knocks
     .add({ t0: T0(14), from: { pos: [4.2, 2.8, 4.6], look: [0.6, 2.0, -0.4] }, to: { pos: [1.4, 2.4, 3.0], look: [0.7, 2.1, -0.5] }, push: 0, drift: 0.45 })
   // S15-S16 cutaway: kang + flue
-    .add({ t0: T0(15), from: { pos: [8.0, 4.2, 3.6], look: [-0.7, 1.2, -2.4] }, to: { pos: [3.0, 1.8, -0.8], look: [-0.7, 0.9, -2.6] }, push: 0, drift: 0.4 })
+    .add({ t0: T0(15), from: { pos: [8.4, 4.4, 4.0], look: [-0.7, 1.2, -2.4] }, to: { pos: [2.8, 1.7, -1.0], look: [-0.7, 0.9, -2.6] }, push: 0, drift: 0.7 })
   // S17-S18 the cave village
     .add({ t0: T0(17), orbit: { center: [0, 10, -8], radius: 34, radius2: 22, height: 13, height2: 6, a0: 0.95, a1: -0.25, lookY: 1 }, ease: ease.linear, push: 0, drift: 0 });
   dir.follow(T0(18), (t, u) => { const x = lerp(-34, -16, u); return { pos: [x, 12.4, -2.4], look: [x + 7, 11.4, -9.5] }; });
