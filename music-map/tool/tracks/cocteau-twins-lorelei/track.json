@@ -1,0 +1,19 @@
+{
+  "title": "Lorelei",
+  "artist": "Cocteau Twins",
+  "label": "4AD",
+  "year": "1984",
+  "genre": "Dream Pop",
+  "country": "Scotland",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/105292190",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "1984-11-01"
+}

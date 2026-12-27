@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>music map</title>
+<meta name="claude:search" content="An explorable pixel-art world map of music where every song is a tile on an island, grouped into genre archipelagos. Pan and zoom the map, spin the globe to land on a random song, or type the coordinates from a video caption to visit it. Shows album covers, release year, country and listening links, in a retro slab-serif style with blue ocean and green tiles. Companion site for short music discovery videos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#14181b);--ink:light-dark(#141414,#ececec);--muted:light-dark(#6f6f6f,#a3a3a3);--card:light-dark(#ffffff,#1e2428);--line:light-dark(#d6d6d6,#2e363b);
+--sea:#86c3df;--grass:#56803f;--red:#e2573b;--gold:#e9b93a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arvo,Rockwell,"Roboto Slab",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+button,input{font:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px);max-width:none}
+.mark{font-weight:700;font-size:24px;letter-spacing:-.5px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a9d8ee,var(--sea) 55%,#5d9cb9);position:relative;overflow:hidden;flex:none}
+.mark i:before,.mark i:after{content:"";position:absolute;background:var(--grass)}
+.mark i:before{width:8px;height:6px;left:4px;top:7px;border-radius:2px}
+.mark i:after{width:6px;height:5px;left:12px;top:12px;border-radius:2px}
+nav{display:flex;gap:18px;margin-inline-start:auto;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-size:15px}
+nav a:hover{color:var(--ink)}
+.spin{background:var(--red);color:#fff;border:0;border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:700;white-space:nowrap}
+.spin:hover{filter:brightness(1.07)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:720px){nav{display:none}.spin{margin-inline-start:auto}}
+
+/* hero: the map */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 360px;background:var(--sea)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;min-height:max(420px,min(74vh,720px));touch-action:none;overflow:hidden}
+canvas#map{position:absolute;inset:0}
+canvas#map{display:block;width:100%;height:100%;cursor:grab;background:var(--sea)}
+canvas#map.drag{cursor:grabbing}
+.label{position:absolute;left:50%;top:22px;transform:translateX(-50%);background:#fff;color:#111;border:2px solid #111;border-radius:6px;padding:8px 22px;text-align:center;line-height:1.12;font-size:clamp(20px,2.6vw,28px);pointer-events:none;min-width:200px}
+.label .g{color:var(--red)}.label .m{color:#8a8a8a}.label b{font-weight:700}
+.label.shuffle,.label.shuffle .g,.label.shuffle b{color:#8a8a8a;font-weight:400}
+.label.shuffle{background:rgba(255,255,255,.75);border-color:transparent}
+.hud{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;right:70px}
+.hud form{display:flex;background:#fff;border:2px solid #111;border-radius:6px;overflow:hidden}
+.hud input{border:0;width:150px;padding:8px 10px;font-size:16px;color:#111;background:#fff}
+.hud button{border:0;border-left:2px solid #111;background:#111;color:#fff;padding:0 14px;min-height:40px;cursor:pointer}
+.coord{background:rgba(255,255,255,.85);color:#111;border-radius:4px;padding:4px 8px;font-size:14px}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border:2px solid #111;border-radius:6px;background:#fff;color:#111;font-size:22px;cursor:pointer;line-height:1}
+.loading{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.85);color:#111;border-radius:4px;padding:4px 10px;font-size:14px}
+
+/* song panel */
+aside{background:var(--card);padding:22px;display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--line)}
+@media(max-width:900px){aside{border-left:0;border-top:1px solid var(--line)}}
+.cover{aspect-ratio:1;width:100%;max-width:316px;border:3px solid var(--gold);display:block;background:#ccc;object-fit:cover}
+@media(max-width:900px){.panelgrid{display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px;align-items:start}.cover{max-width:160px}}
+.gems{color:var(--gold);font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.gems:before{content:"";width:9px;height:9px;border:2px solid var(--gold);transform:rotate(45deg)}
+aside h2{margin:0;font-size:clamp(24px,2.4vw,30px);line-height:1.08}
+aside .by{margin:2px 0 0;color:var(--muted)}
+.facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+.facts dt{color:var(--muted)}.facts dd{margin:0}
+.blurb{font-style:italic;margin:0;color:var(--muted);font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;font-size:15px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+
+/* intro strip */
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+@media(max-width:800px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0}
+.intro p{margin:0;max-width:60ch;color:var(--muted)}
+h3{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 18px}
+
+/* voyages */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card strong{font-size:15px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0;text-align:start;cursor:pointer;color:inherit;display:flex;flex-direction:column;overflow:hidden}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-bottom:3px solid var(--gold)}
+.card div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}
+.card strong{font-size:17px;line-height:1.2}
+.card span{color:var(--muted);font-size:14px}
+.card em{font-style:normal;font-size:13px;color:var(--red);margin-top:6px}
+.card:hover{border-color:var(--ink)}
+
+/* archipelagos */
+.arch{background:var(--grass);color:#fff}
+.arch p{margin:0 0 18px;max-width:60ch;color:#e3eedb}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.chip b{background:var(--gold);color:#1b1b1b;border-radius:4px;padding:0 7px;font-size:14px}
+.chip.empty{opacity:.7;border-style:dashed}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{border-top:4px solid var(--ink);padding-top:12px}
+.step strong{display:block;font-size:20px;margin-bottom:4px}
+.step p{margin:0;color:var(--muted)}
+.step code{font-family:inherit;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}
+.note{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="mark" href="#top" aria-label="music map home"><i></i>music map</a>
+  <nav><a href="#voyages">Voyages</a><a href="#archipelagos">Archipelagos</a><a href="#how">How it works</a></nav>
+  <button class="spin" id="spin" type="button">Spin the globe</button>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="mapbox" id="mapbox">
+    <canvas id="map" aria-label="Explorable world map of music. Drag to pan, scroll or pinch to zoom, click a cover to open a song."></canvas>
+    <div class="label" id="label" aria-live="polite"><span class="g">music map</span><br><span class="m">charting the</span> <b>world</b></div>
+    <div class="loading" id="loading">Charting the map…</div>
+    <div class="hud">
+      <form id="jump" autocomplete="off"><input id="coords" inputmode="numeric" placeholder="3038, 2140" aria-label="Coordinates from a video caption"><button type="submit">Go</button></form>
+      <span class="coord" id="hover">x —, y —</span>
+    </div>
+    <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
+  </div>
+  <aside id="panel" aria-live="polite">
+    <div class="panelgrid">
+      <div><img class="cover" id="pcover" alt=""><div class="gems" id="pgems" style="margin-top:10px"></div></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div><h2 id="ptitle">Pick a tile</h2><p class="by" id="partist">Click a cover on the map, or spin the globe.</p></div>
+        <dl class="facts" id="pfacts"></dl>
+        <p class="blurb" id="pblurb"></p>
+        <div class="acts" id="pacts"></div>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<section class="band intro"><div class="wrap">
+  <h1>A world map of music, one tile per song</h1>
+  <p>Every video ends on a tile of this map. The caption gives its coordinates. Type them in the box on the map to visit the song, or spin the globe and see where you land.</p>
+</div></section>
+
+<section class="band" id="voyages"><div class="wrap">
+  <h3>Latest voyages</h3>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band arch" id="archipelagos"><div class="wrap">
+  <h3>Archipelagos</h3>
+  <p>Each genre is a cluster of islands. Tap one to fly there. Dashed ones are still uncharted, with no songs placed yet.</p>
+  <div class="chips" id="chips"></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h3>How it works</h3>
+  <div class="steps">
+    <div class="step"><strong>Spin</strong><p>The globe spins and the label shuffles through genres, countries and years until it settles.</p></div>
+    <div class="step"><strong>Land</strong><p>The camera dives down to one tile. Each song keeps its tile for good, so its coordinates never change.</p></div>
+    <div class="step"><strong>Listen</strong><p>Captions read like <code id="capex">4:00 A.M. ~ Taeko Ohnuki Released on RVC in 1978 coordinates: 3038, 2140</code>. Bring the numbers here.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <span><b style="color:var(--ink)">music map</b> · <span id="dom">new voyages every few days</span></span>
+  <span class="note">Album art belongs to its owners. Listening links go to Deezer.</span>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const cv = $('map'), ctx = cv.getContext('2d'), box = $('mapbox');
+let W = 0, H = 0, dpr = 1;
+let D = null, WW = 8000, WH = 4000, kind = null, overview = null;
+const covers = {};
+let view = {x: 4000, y: 2000, s: 0.15};
+let sel = null, anim = null, hoverSong = null;
+
+const PAL = [[134,195,223],[86,128,63],[217,200,153],[124,117,101]];
+const hash = (x, y) => { let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263)) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295; };
+const vnoise = (x, y, c) => { const gx = Math.floor(x / c), gy = Math.floor(y / c), fx = x / c - gx, fy = y / c - gy;
+  const a = hash(gx, gy), b = hash(gx + 1, gy), d = hash(gx, gy + 1), e = hash(gx + 1, gy + 1);
+  const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+  return (a + (b - a) * ux) * (1 - uy) + (d + (e - d) * ux) * uy; };
+
+function resize() {
+  dpr = Math.min(2, devicePixelRatio || 1);
+  W = box.clientWidth; H = box.clientHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  draw();
+}
+
+const wrapDx = dx => ((dx % WW) + WW * 1.5) % WW - WW / 2;
+const toScreen = (x, y) => [W / 2 + wrapDx(x - view.x) * view.s, H / 2 + (y - view.y) * view.s];
+const toWorld = (px, py) => [view.x + (px - W / 2) / view.s, view.y + (py - H / 2) / view.s];
+const clampView = () => { view.s = Math.min(200, Math.max(W / WW * 0.9 || 0.05, view.s)); view.y = Math.max(0, Math.min(WH, view.y)); view.x = ((view.x % WW) + WW) % WW; };
+
+const buf = document.createElement('canvas'), bctx = buf.getContext('2d');
+function drawTiles() {
+  const s = view.s;
+  const x0 = Math.floor(view.x - W / 2 / s), x1 = Math.ceil(view.x + W / 2 / s);
+  const y0 = Math.floor(view.y - H / 2 / s), y1 = Math.ceil(view.y + H / 2 / s);
+  const cw = x1 - x0 + 1, ch = y1 - y0 + 1;
+  if (buf.width !== cw || buf.height !== ch) { buf.width = cw; buf.height = ch; }
+  const img = bctx.createImageData(cw, ch), p = img.data;
+  let o = 0;
+  for (let y = y0; y <= y1; y++) {
+    const inside = y >= 0 && y < WH, row = y * WW;
+    for (let x = x0; x <= x1; x++, o += 4) {
+      const xm = ((x % WW) + WW) % WW;
+      const k = inside ? kind[row + xm] : 0, c = PAL[k];
+      const j = hash(xm, y) - 0.5;
+      let v;
+      if (k === 0) v = j * 4;
+      else v = (vnoise(xm, y, 9) - 0.5) * 50 + j * 22;
+      const t = k === 1 ? [0.55, 1, 0.45] : k === 0 ? [1, 1, 1] : [0.6, 0.6, 0.6];
+      p[o] = c[0] + v * t[0]; p[o + 1] = c[1] + v * t[1]; p[o + 2] = c[2] + v * t[2]; p[o + 3] = 255;
+    }
+  }
+  bctx.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  const dx = W / 2 + (x0 - view.x) * s, dy = H / 2 + (y0 - view.y) * s;
+  ctx.drawImage(buf, dx, dy, cw * s, ch * s);
+  if (s > 6) {
+    ctx.strokeStyle = `rgba(20,30,20,${Math.min(0.3, (s - 6) / 30)})`; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = x0; x <= x1 + 1; x++) { const px = Math.round(dx + (x - x0) * s) + 0.5; ctx.moveTo(px, 0); ctx.lineTo(px, H); }
+    for (let y = y0; y <= y1 + 1; y++) { const py = Math.round(dy + (y - y0) * s) + 0.5; ctx.moveTo(0, py); ctx.lineTo(W, py); }
+    ctx.stroke();
+  }
+}
+
+function drawOverview() {
+  const s = view.s, f = WW / overview.width;
+  ctx.imageSmoothingEnabled = true;
+  const w = WW * s, h = WH * s, y = H / 2 - view.y * s;
+  let x = W / 2 - view.x * s;
+  x = ((x % w) + w) % w - w;
+  for (; x < W; x += w) ctx.drawImage(overview, x, y, w, h);
+}
+
+function draw() {
+  if (!W) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#86c3df'; ctx.fillRect(0, 0, W, H);
+  if (!D) return;
+  if (kind && view.s >= 1.1) drawTiles(); else if (overview) drawOverview();
+  const s = view.s;
+  // genre names
+  if (s < 5) {
+    ctx.font = `${s < 0.5 ? 13 : 15}px Arvo, Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const g of D.genres) {
+      const [px, py] = toScreen(g.x, g.y);
+      if (px < -80 || px > W + 80 || py < -20 || py > H + 20) continue;
+      ctx.fillStyle = 'rgba(30,40,50,.55)'; ctx.fillText(g.name, px + 1, py + 1);
+      ctx.fillStyle = '#fff'; ctx.fillText(g.name, px, py);
+    }
+  }
+  // songs
+  for (const so of D.songs) {
+    const [px, py] = toScreen(so.x + 0.5, so.y + 0.5);
+    const size = s < 3 ? 9 : Math.max(16, s * (s >= 14 ? 1 : 0.9));
+    if (px < -size || px > W + size || py < -size || py > H + size) continue;
+    const isSel = sel && sel.id === so.id;
+    if (s < 3) {
+      ctx.fillStyle = '#1b1b1b'; ctx.fillRect(px - size / 2 - 1.5, py - size / 2 - 1.5, size + 3, size + 3);
+      ctx.fillStyle = isSel ? '#e2573b' : '#e9b93a'; ctx.fillRect(px - size / 2, py - size / 2, size, size);
+      continue;
+    }
+    const bw = Math.max(1.5, Math.min(3, size / 120));
+    ctx.fillStyle = '#e9b93a'; ctx.fillRect(px - size / 2 - bw, py - size / 2 - bw, size + 2 * bw, size + 2 * bw);
+    const im = covers[so.id];
+    ctx.imageSmoothingEnabled = true;
+    if (im && im.complete && im.naturalWidth) ctx.drawImage(im, px - size / 2, py - size / 2, size, size);
+    else { ctx.fillStyle = '#333'; ctx.fillRect(px - size / 2, py - size / 2, size, size); }
+    if (isSel) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(px - size / 2 - bw - 3, py - size / 2 - bw - 3, size + 2 * bw + 6, size + 2 * bw + 6); }
+    if (isSel && size >= 90) {
+      ctx.font = `bold ${Math.min(22, 10 + size / 30)}px Arvo, Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      const ty = py + size / 2 + bw + 10;
+      ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillText(`◇ ${so.gems} gems`, px + 2, ty + 2);
+      ctx.fillStyle = '#e9b93a'; ctx.fillText(`◇ ${so.gems} gems`, px, ty);
+    }
+  }
+}
+
+// --- camera animation ------------------------------------------------------
+const ease = u => u < .5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
+function flyTo(x, y, s1, ms = 2200, done) {
+  if (anim) cancelAnimationFrame(anim.raf);
+  const x0 = view.x, y0 = view.y, s0 = view.s, dx = wrapDx(x - x0), dy = y - y0;
+  if (reduce) { view = {x, y, s: s1}; clampView(); draw(); done && done(); return; }
+  const dist = Math.hypot(dx, dy);
+  const sMid = Math.min(s0, s1, Math.max(W / WW, W / (dist * 1.6 + 1)));
+  const l0 = Math.log(s0), l1 = Math.log(s1), lm = Math.log(sMid);
+  const t0 = performance.now();
+  anim = {};
+  const step = now => {
+    const u = Math.min(1, (now - t0) / ms), e = ease(u);
+    const zoomU = u < .5 ? ease(u * 2) : ease((u - .5) * 2);
+    const ls = u < .5 ? l0 + (lm - l0) * zoomU : lm + (l1 - lm) * zoomU;
+    view.x = x0 + dx * e; view.y = y0 + dy * e; view.s = Math.exp(ls);
+    clampView(); draw();
+    if (u < 1) anim.raf = requestAnimationFrame(step); else { anim = null; done && done(); }
+  };
+  anim.raf = requestAnimationFrame(step);
+}
+
+// --- label box (echoes the videos) ------------------------------------------
+function setLabel(g, c, y, shuffle) {
+  const L = $('label');
+  L.className = 'label' + (shuffle ? ' shuffle' : '');
+  L.innerHTML = `<span class="g">${esc(g)}</span><br><span class="m">from</span> <b>${esc(c)}</b><br><span class="m">Year</span> <b>${esc(y)}</b>`;
+}
+
+// --- song panel -------------------------------------------------------------
+function select(so, fly = true) {
+  sel = so;
+  setLabel(so.genre, so.country, so.year, false);
+  $('pcover').src = 'covers/' + encodeURIComponent(so.id) + '.jpg';
+  $('pcover').alt = `Cover of ${so.title} by ${so.artist}`;
+  $('pgems').textContent = `${so.gems} gems`;
+  $('ptitle').textContent = so.title;
+  $('partist').textContent = so.artist;
+  const facts = [['Released', `${so.year}${so.label ? ' on ' + so.label : ''}`], ['From', so.country], ['Genre', so.genre], ['Coordinates', `${so.x}, ${so.y}`]];
+  $('pfacts').innerHTML = facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  $('pblurb').textContent = so.blurb || '';
+  $('pblurb').hidden = !so.blurb;
+  const acts = [];
+  if (so.deezer) acts.push(`<a class="btn solid" href="${esc(so.deezer)}" target="_blank" rel="noopener">Listen on Deezer</a>`);
+  if (so.video) acts.push(`<a class="btn" href="${esc(so.video)}" target="_blank" rel="noopener">Watch the video</a>`);
+  acts.push(`<button class="btn" type="button" id="copy">Copy coordinates</button>`);
+  $('pacts').innerHTML = acts.join('');
+  $('copy').onclick = async e => { try { await navigator.clipboard.writeText(`${so.x}, ${so.y}`); e.target.textContent = 'Copied'; } catch { e.target.textContent = `${so.x}, ${so.y}`; } };
+  if (location.hash.slice(1) !== so.id) history.replaceState(null, '', '#' + so.id);
+  if (fly) flyTo(so.x + 0.5, so.y + 0.5, 48);
+  draw();
+}
+
+function songAt(px, py) {
+  const s = view.s, r = s < 3 ? 9 : Math.max(16, s) / 2 + 3;
+  let best = null, bd = 1e9;
+  for (const so of D.songs) {
+    const [x, y] = toScreen(so.x + 0.5, so.y + 0.5);
+    const d = Math.max(Math.abs(x - px), Math.abs(y - py));
+    if (d <= r && d < bd) { bd = d; best = so; }
+  }
+  return best;
+}
+
+// --- spin the globe ------------------------------------------------------------
+const COUNTRIES = ['Iceland','Canada','Taiwan','Japan','Brazil','France','Poland','Argentina','Mexico','Portugal','Nigeria','Sweden','Italy','Korea','Turkey','Chile','Hungary','Finland','Indonesia','Ghana','Peru'];
+let spinning = false;
+function spin() {
+  if (!D || !D.songs.length || spinning) return;
+  spinning = true;
+  const pool = D.songs.filter(s => !sel || s.id !== sel.id), target = pool[Math.floor(Math.random() * pool.length)] || D.songs[0];
+  const ms = reduce ? 0 : 2600, t0 = performance.now();
+  let last = 0;
+  const tick = now => {
+    const u = (now - t0) / ms;
+    if (u < 1) {
+      const gap = 70 + 380 * u * u;
+      if (now - last > gap) { last = now; const g = D.genres[Math.floor(Math.random() * D.genres.length)].name;
+        setLabel(g, COUNTRIES[Math.floor(Math.random() * COUNTRIES.length)], 1955 + Math.floor(Math.random() * 68), true); }
+      requestAnimationFrame(tick);
+    } else { spinning = false; select(target, false); }
+  };
+  requestAnimationFrame(tick);
+  flyTo(target.x + 0.5, target.y + 0.5, 48, reduce ? 0 : 2900);
+}
+
+// --- input ------------------------------------------------------------------------
+const ptrs = new Map();
+let dragged = false, pinch0 = null;
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x: e.offsetX, y: e.offsetY}); dragged = false; if (anim) { cancelAnimationFrame(anim.raf); anim = null; }
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = {d: Math.hypot(a.x - b.x, a.y - b.y), s: view.s}; } });
+cv.addEventListener('pointermove', e => {
+  const p = ptrs.get(e.pointerId);
+  if (D) { const [wx, wy] = toWorld(e.offsetX, e.offsetY); $('hover').textContent = `x ${((Math.floor(wx) % WW) + WW) % WW}, y ${Math.floor(wy)}`;
+    const h = songAt(e.offsetX, e.offsetY); if (h !== hoverSong) { hoverSong = h; cv.style.cursor = h ? 'pointer' : ''; } }
+  if (!p) return;
+  const dx = e.offsetX - p.x, dy = e.offsetY - p.y;
+  if (Math.abs(dx) + Math.abs(dy) > 3) dragged = true;
+  p.x = e.offsetX; p.y = e.offsetY;
+  if (ptrs.size === 2 && pinch0) { const [a, b] = [...ptrs.values()]; view.s = pinch0.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch0.d; }
+  else if (ptrs.size === 1) { view.x -= dx / view.s; view.y -= dy / view.s; cv.classList.add('drag'); }
+  clampView(); draw();
+});
+const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = null; cv.classList.remove('drag');
+  if (!dragged && e.type === 'pointerup' && D) { const so = songAt(e.offsetX, e.offsetY); if (so) select(so); } };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('wheel', e => { e.preventDefault(); if (anim) { cancelAnimationFrame(anim.raf); anim = null; }
+  const [wx, wy] = toWorld(e.offsetX, e.offsetY); view.s *= Math.exp(-e.deltaY * 0.0015); clampView();
+  view.x = wx - (e.offsetX - W / 2) / view.s; view.y = wy - (e.offsetY - H / 2) / view.s; clampView(); draw(); }, {passive: false});
+cv.addEventListener('dblclick', e => { const [wx, wy] = toWorld(e.offsetX, e.offsetY); flyTo(wx, wy, view.s * 3, 500); });
+$('zin').onclick = () => flyTo(view.x, view.y, view.s * 2.5, 450);
+$('zout').onclick = () => flyTo(view.x, view.y, view.s / 2.5, 450);
+$('spin').onclick = spin;
+$('jump').addEventListener('submit', e => { e.preventDefault();
+  const m = $('coords').value.match(/(\d+)\D+(\d+)/); if (!m || !D) return;
+  const x = +m[1] % WW, y = Math.min(WH - 1, +m[2]);
+  const so = D.songs.find(s => s.x === x && s.y === y);
+  if (so) select(so); else flyTo(x + 0.5, y + 0.5, 48);
+});
+addEventListener('hashchange', () => { const so = D && D.songs.find(s => s.id === location.hash.slice(1)); if (so && so !== sel) { select(so); $('top').scrollIntoView(); } });
+const ro = new ResizeObserver(resize); ro.observe(box);
+
+// --- lists ---------------------------------------------------------------------------
+function renderLists() {
+  $('cards').innerHTML = D.songs.map(s => `<button class="card" type="button" data-id="${esc(s.id)}"><img loading="lazy" src="covers/${esc(encodeURIComponent(s.id))}.jpg" alt="Cover of ${esc(s.title)}"><div><strong>${esc(s.title)}</strong><span>${esc(s.artist)}</span><span>${esc(s.genre)} · ${esc(s.country)} · ${esc(s.year)}</span><em>coordinates: ${esc(s.x)}, ${esc(s.y)}</em></div></button>`).join('');
+  $('cards').onclick = e => { const b = e.target.closest('.card'); if (!b) return; const so = D.songs.find(s => s.id === b.dataset.id); $('top').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); select(so); };
+  const count = {}; D.songs.forEach(s => count[s.genre] = (count[s.genre] || 0) + 1);
+  const gs = [...D.genres].sort((a, b) => (count[b.name] || 0) - (count[a.name] || 0) || a.name.localeCompare(b.name));
+  $('chips').innerHTML = gs.map(g => `<button class="chip${count[g.name] ? '' : ' empty'}" type="button" data-g="${esc(g.name)}">${esc(g.name)}${count[g.name] ? `<b>${count[g.name]}</b>` : ''}</button>`).join('');
+  $('chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; const g = D.genres.find(x => x.name === b.dataset.g);
+    $('top').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); setLabel(g.name, 'archipelago', '—', true); flyTo(g.x, g.y, 1.6, 2000); };
+  const s0 = D.songs[0];
+  if (s0) $('capex').textContent = `${s0.title} ~ ${s0.artist} Released on ${s0.label || 'an unknown label'} in ${s0.year} coordinates: ${s0.x}, ${s0.y}`;
+  if (D.domain) $('dom').textContent = D.domain;
+}
+
+// --- load ---------------------------------------------------------------------------
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+async function boot() {
+  try {
+    D = await (await fetch('data/songs.json')).json();
+  } catch { $('loading').textContent = 'Could not load the map data.'; return; }
+  WW = D.world.w; WH = D.world.h;
+  view = {x: WW / 2, y: WH / 2, s: W / WW};
+  D.songs.forEach(s => { const i = new Image(); i.onload = draw; i.src = 'covers/' + encodeURIComponent(s.id) + '.jpg'; covers[s.id] = i; });
+  renderLists();
+  overview = await loadImg('data/overview.jpg');
+  draw();
+  const start = D.songs.find(s => s.id === location.hash.slice(1)) || D.songs[0];
+  if (start) select(start);
+  // tile-level terrain, in chunks
+  const C = D.world.chunk, nx = WW / C, ny = WH / C, k = new Uint8Array(WW * WH);
+  const tmp = document.createElement('canvas'); tmp.width = C; tmp.height = C;
+  const tctx = tmp.getContext('2d', {willReadFrequently: true});
+  let n = 0;
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const im = await loadImg(`data/world_${i}_${j}.png`);
+    tctx.drawImage(im, 0, 0);
+    const px = tctx.getImageData(0, 0, C, C).data;
+    for (let y = 0; y < C; y++) { const row = (j * C + y) * WW + i * C; for (let x = 0; x < C; x++) k[row + x] = Math.round(px[(y * C + x) * 4] / 80); }
+    $('loading').textContent = `Charting the map… ${++n}/${nx * ny}`;
+  }
+  kind = k; $('loading').hidden = true; draw();
+}
+boot();
+}
+</script>
+</body>
+</html>

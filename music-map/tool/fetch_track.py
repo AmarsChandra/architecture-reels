@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Fetch a song's 30 s preview, cover art and metadata into tracks/<slug>/.
+
+    python3 fetch_track.py "Kit Chan 我愛你" --genre Lounge --country Taiwan --year 2002
+
+Search + preview come from the Deezer API. Cover art comes from Apple (iTunes lookup by the
+album's UPC barcode -> mzstatic 1000x1000); if that fails, you're asked to drop a cover.jpg in the folder.
+Writes track.json — open it and fix anything wrong (streaming services often list the
+reissue year, not the original release year).
+"""
+import argparse, json, os, re, sys, urllib.parse, urllib.request
+
+UA = {"User-Agent": "Mozilla/5.0 (music-globe-video-tool)"}
+ROOT = os.path.dirname(os.path.abspath(__file__))
+
+
+def get(url, binary=False):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = r.read()
+    return data if binary else json.loads(data.decode("utf-8"))
+
+
+def slugify(s):
+    import hashlib, unicodedata
+    a = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    a = re.sub(r"[^A-Za-z0-9]+", "-", a).strip("-").lower()[:60]
+    if len(a) < 3:   # e.g. all-CJK names -> short hash
+        a = (a + "-" if a else "") + hashlib.md5(s.encode()).hexdigest()[:8]
+    return a
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("query", help="search text, e.g. 'artist title'")
+    ap.add_argument("--pick", type=int, default=None, help="index of result to use (default: ask / 0)")
+    ap.add_argument("--genre"); ap.add_argument("--country"); ap.add_argument("--year")
+    ap.add_argument("--label")
+    a = ap.parse_args()
+
+    res = get("https://api.deezer.com/search?" + urllib.parse.urlencode({"q": a.query, "limit": 10}))
+    hits = res.get("data", [])
+    if not hits:
+        sys.exit("No results on Deezer for that query.")
+    for i, h in enumerate(hits):
+        print(f"[{i}] {h['title']} — {h['artist']['name']}  ({h['album']['title']})")
+    pick = a.pick
+    if pick is None:
+        pick = 0
+        if sys.stdin.isatty():
+            s = input("Pick result [0]: ").strip()
+            pick = int(s) if s else 0
+    h = hits[pick]
+
+    album = get(f"https://api.deezer.com/album/{h['album']['id']}")
+    year = a.year or (album.get("release_date") or "")[:4]
+    genres = [g["name"] for g in album.get("genres", {}).get("data", [])]
+
+    slug = slugify(f"{h['artist']['name']}-{h['title']}")
+    out = os.path.join(ROOT, "tracks", slug)
+    os.makedirs(out, exist_ok=True)
+
+    # preview audio
+    if h.get("preview"):
+        with open(os.path.join(out, "audio.mp3"), "wb") as f:
+            f.write(get(h["preview"], binary=True))
+        print("✓ audio.mp3 (30 s preview)")
+    else:
+        print("! no preview available — put your own audio file in the folder as audio.mp3")
+
+    # cover via iTunes UPC lookup
+    cover_ok = os.path.exists(os.path.join(out, "cover.jpg"))
+    if cover_ok:
+        print("✓ cover.jpg already present, keeping it")
+    upc = album.get("upc")
+    isrc = None
+    try:
+        isrc = get(f"https://api.deezer.com/track/{h['id']}").get("isrc")
+    except Exception:
+        pass
+    queries = []
+    for store in ("us", "jp", "gb", "fr", "de", "br", "tw", "kr", "mx"):
+        if upc:
+            queries.append(f"upc={upc}&entity=album&country={store}")
+        if isrc:
+            queries.append(f"isrc={isrc}&country={store}")
+    for q in ([] if cover_ok else queries):
+        try:
+            lk = get(f"https://itunes.apple.com/lookup?{q}")
+        except Exception:
+            continue
+        art = next((r.get("artworkUrl100") for r in lk.get("results", []) if r.get("artworkUrl100")), None)
+        if art:
+            art = re.sub(r"/\d+x\d+bb\.(jpg|png)$", "/1000x1000bb.jpg", art)
+            with open(os.path.join(out, "cover.jpg"), "wb") as f:
+                f.write(get(art, binary=True))
+            cover_ok = True
+            print("✓ cover.jpg (1000x1000, Apple)")
+            break
+    if not cover_ok and h["album"].get("cover_xl"):
+        try:  # Deezer's image CDN (needs cdn-images.dzcdn.net reachable)
+            with open(os.path.join(out, "cover.jpg"), "wb") as f:
+                f.write(get(h["album"]["cover_xl"], binary=True))
+            cover_ok = True
+            print("✓ cover.jpg (1000x1000, Deezer)")
+        except Exception:
+            try: os.remove(os.path.join(out, "cover.jpg"))
+            except OSError: pass
+    if not cover_ok:
+        print("! couldn't fetch cover automatically — save a square image as", os.path.join(out, "cover.jpg"))
+
+    meta_path = os.path.join(out, "track.json")
+    meta = {}
+    if os.path.exists(meta_path):
+        meta = json.load(open(meta_path, encoding="utf-8"))
+    meta.update({
+        "title": meta.get("title") or h["title"],
+        "artist": meta.get("artist") or h["artist"]["name"],
+        "label": a.label or meta.get("label") or album.get("label") or "",
+        "year": a.year or meta.get("year") or year,
+        "genre": a.genre or meta.get("genre") or (genres[0] if genres else "Pop"),
+        "country": a.country or meta.get("country") or "FILL ME IN",
+        "audio": "audio.mp3",
+        "audio_start": meta.get("audio_start", 0.0),
+        "cover": "cover.jpg",
+        "gems": meta.get("gems"),
+        "blurb": meta.get("blurb", ""),
+        "deezer_url": h.get("link", ""),
+        "video_url": meta.get("video_url", ""),
+        "_deezer_genres": genres,
+        "_deezer_release_date": album.get("release_date"),
+    })
+    json.dump(meta, open(meta_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print("✓ track.json →", meta_path)
+    if meta["country"] == "FILL ME IN":
+        print("! set \"country\" in track.json (and double-check year/genre) before rendering")
+
+
+if __name__ == "__main__":
+    main()
