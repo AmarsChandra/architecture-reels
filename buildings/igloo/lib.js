@@ -182,7 +182,7 @@ export function snowTexture(seed = 3) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d');
   g.fillStyle = '#eef3f8'; g.fillRect(0, 0, 256, 256);
   let s = seed; const R = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  for (let k = 0; k < 260; k++) { g.fillStyle = `rgba(${150 + R() * 40},${175 + R() * 40},${205 + R() * 30},${0.08 + R() * 0.12})`; g.fillRect(R() * 256, R() * 256, 20 + R() * 70, 1 + R() * 3); }
+  for (let k = 0; k < 260; k++) { g.fillStyle = `rgba(${130 + R() * 40},${160 + R() * 40},${200 + R() * 30},${0.16 + R() * 0.2})`; g.fillRect(R() * 256, R() * 256, 20 + R() * 70, 1 + R() * 3); }
   for (let k = 0; k < 140; k++) { g.fillStyle = `rgba(255,255,255,${0.4 + R() * 0.5})`; g.fillRect(R() * 256, R() * 256, 10 + R() * 40, 1 + R() * 2); }
   return mkTex(c);
 }

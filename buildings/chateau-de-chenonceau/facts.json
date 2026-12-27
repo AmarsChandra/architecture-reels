@@ -1,0 +1,19 @@
+{
+ "building": "Château de Chenonceau",
+ "city": "Chenonceaux, Indre-et-Loire (Loire Valley), France",
+ "country": "France",
+ "year": 1576,
+ "facts": [
+  {"claim": "The château spans the river Cher; the main block stands in the river and the gallery crosses to the opposite (south) bank", "source": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Chenonceau ; https://www.worldhistory.org/Chateau_de_Chenonceau"},
+  {"claim": "The main block was built in the river on the piers (piles) of an earlier fortified mill, reused as its foundations", "source": "https://www.chenonceau.com/wp-content/uploads/2024/02/guide-UK.pdf ; https://www.worldhistory.org/Chateau_de_Chenonceau ; https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Chenonceau"},
+  {"claim": "A stone bridge with 5 arches was built across the Cher from the main block to the far bank (1556-1559); cofferdams were built for the pier foundations. Count of five arches is the common figure; one source (Structurae) lists 7 spans", "source": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Chenonceau ; https://www.masterclass.com/articles/chenonceau-architecture-and-history-guide ; https://www.european-traveler.com/france/touring-chateau-de-chenonceau-cher", "value": 5},
+  {"claim": "The bridge piers have pointed cutwaters (avant-becs) on their upstream faces; a cutwater divides the current and deflects floating debris away from the pier", "source": "https://www.waymarking.com/waymarks/WMV8ZJ_Le_Chteau_de_Chenonceau_France ; https://en.wikipedia.org/wiki/Cutwater"},
+  {"claim": "Boats and canoes pass under the arches of the château on the Cher today", "source": "https://www.tourainevaldeloire.com/en/activities/all-visits/a-day-at-the-castle/chenonceau-by-boat/ ; https://loirebybike.co.uk/must-sees/a-few-favourites/the-chateau-of-chenonceau-from-the-water"},
+  {"claim": "A gallery of 2 storeys (two superimposed galleries) was built on top of the bridge (1570-1576)", "source": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Chenonceau ; https://www.worldhistory.org/Chateau_de_Chenonceau", "value": 2},
+  {"claim": "The gallery is about 60 m long (197 ft) and about 6 m wide", "source": "https://www.worldhistory.org/Chateau_de_Chenonceau ; https://france-voyage.com/tourism/chenonceau-castle-904.htm ; https://www.lonelyplanet.com/france/attractions/chateau-de-chenonceau/a/poi-sig/1196827/359219", "value": 60},
+  {"claim": "The gallery is lit by 18 large windows", "source": "https://france-voyage.com/tourism/chenonceau-castle-904.htm ; https://www.lonelyplanet.com/france/attractions/chateau-de-chenonceau/a/poi-sig/1196827/359219", "value": 18},
+  {"claim": "The gallery floor is tiled in a black and white checkerboard pattern (slate and tufa)", "source": "https://www.worldhistory.org/image/18771/gallery-of-the-chateau-de-chenonceau ; https://www.european-traveler.com/france/touring-chateau-de-chenonceau-cher"},
+  {"claim": "Chenonceau is one of the most visited châteaux in France (often cited as second after Versailles); around 800,000 visitors in 2007, with recent estimates of 850,000-900,000 a year", "source": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Chenonceau ; https://www.france.fr/en/article/chateau-chenonceau/", "value": 800000},
+  {"claim": "The château is approached by a long tree-lined avenue and flanked by formal gardens on the north bank", "source": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Chenonceau"}
+ ]
+}

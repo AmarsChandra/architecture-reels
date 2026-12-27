@@ -1,0 +1,88 @@
+{
+ "slug": "skara-brae",
+ "title": "How Skara Brae was designed",
+ "sentences": [
+  {
+   "text": "Five thousand years ago, you farm a windswept island with barely a tree, and gales are coming.",
+   "visual": "fast low run over a stormy treeless island, waves and grass whipping, farmers and cattle, 5,000 YEARS AGO label"
+  },
+  {
+   "text": "So you try the obvious, a cosy wooden hut, just like back home.",
+   "visual": "timber hut pops up on the bare grass, farmer carries in a pot"
+  },
+  {
+   "text": "Small problem. There's hardly any timber, and the first gale flattens it anyway.",
+   "visual": "hut shakes, roof poles fly off, planks tumble across grass, NO TREES label"
+  },
+  {
+   "text": "Here's the twist. The shore is full of flagstone that splits into flat slabs.",
+   "visual": "close on layered rock on the shore, a slab splits off and slides free, FLAGSTONE label"
+  },
+  {
+   "text": "Stack them like books, and a thick, solid wall rises in no time.",
+   "visual": "slabs fly in and stack into a curved wall, builder placing them"
+  },
+  {
+   "text": "Trouble is, a stone box on open ground still lets the icy wind through.",
+   "visual": "blue wind streaks whistle through gaps in the freestanding wall, shivering farmer"
+  },
+  {
+   "text": "Easy fix. Sink the house into a mound of old rubbish, shells, bones and ash.",
+   "visual": "midden mound with shells and bones, house sinks into it, MIDDEN label"
+  },
+  {
+   "text": "The packed midden hugs the walls like a blanket, so the heat stays inside.",
+   "visual": "cutaway, midden wraps walls, orange warmth inside, blue cold stopped outside, INSULATION label"
+  },
+  {
+   "text": "But now, visiting the neighbours means stepping right out into the storm.",
+   "visual": "farmer leaves a door into rain streaks and wind, struggles to next house"
+  },
+  {
+   "text": "So you roof the paths between houses into covered stone passages.",
+   "visual": "lintel slabs drop onto a passage linking houses, farmer walks through dry, COVERED PASSAGE label"
+  },
+  {
+   "text": "Now the fun part. No wood for furniture, so you build it all from slabs.",
+   "visual": "inside the house, slabs fly into place forming furniture"
+  },
+  {
+   "text": "Two stone box beds stand on either side, with stone boxes for storage.",
+   "visual": "two box beds rise either side of the room, small stone boxes in floor, BOX BEDS label"
+  },
+  {
+   "text": "And facing the door, the star of the house, a stone dresser with shelves.",
+   "visual": "close on the stone dresser growing shelf by shelf, pots placed on it, STONE DRESSER label"
+  },
+  {
+   "text": "Gus tries the passages, takes one wrong turn, and pops up next door.",
+   "visual": "Gus waddles through the passage, emerges into the wrong house where a family stares, bubble"
+  },
+  {
+   "text": "A central hearth keeps everyone warm, and drains run under the floor.",
+   "visual": "hearth flames flicker, cutaway floor shows drain channel with water flowing, DRAINS label"
+  },
+  {
+   "text": "The roofs are gone, but were probably turf over whalebone or driftwood.",
+   "visual": "whalebone and driftwood rafters arc over a house, turf squares laid on top, PROBABLY label"
+  },
+  {
+   "text": "For the grand finale, sand buries the village, until a storm in eighteen fifty strips it away.",
+   "visual": "time-lapse: sand dune covers houses, storm wind blows it away revealing walls, 1850 label"
+  },
+  {
+   "text": "Out comes a Stone Age village, furniture still standing, older than the pyramids.",
+   "visual": "aerial over roofless houses with dressers and beds visible, OLDER THAN THE PYRAMIDS label"
+  },
+  {
+   "text": "And that, my friend, is how you design Skara Brae in Orkney.",
+   "say": "And that, my friend, is how you design Skarra Bray in Orkney.",
+   "visual": "golden hour hero shot of the village in its grassy mound by the bay, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on top of a passage roof slab beside the houses, front three-quarter, Next? bubble, camera gliding in"
+  }
+ ]
+}

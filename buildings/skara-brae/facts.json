@@ -1,0 +1,20 @@
+{
+ "building": "Skara Brae Neolithic village",
+ "city": "Orkney, Scotland",
+ "architect": "anonymous Neolithic farming community",
+ "year": "c. 3180 BC",
+ "facts": [
+  {"claim": "Skara Brae is a Neolithic stone-built settlement on the Bay of Skaill, Mainland, Orkney; occupation began about 3180 BC (some re-dating suggests c. 3300 BC) and lasted until about 2500 BC, i.e. roughly 5,000 years ago", "source": "https://www.worldhistory.org/Skara_Brae/ ; https://www.nessofbrodgar.co.uk/skarabrae-date-and-extent/ ; https://www.livescience.com/43783-skara-brae.html", "value": 5000, "derived": true},
+  {"claim": "Orkney was largely treeless at the time, so the builders used the local flagstone, which naturally splits into flat slabs, for walls and furniture (timber was available only in small amounts, e.g. driftwood)", "source": "https://www.nessofbrodgar.co.uk/skarabrae-houses/ ; https://www.nessofbrodgar.co.uk/where-are-the-trees-gathering-and-using-timber-in-neolithic-orkney"},
+  {"claim": "The houses are well built of flat stone slabs, set into large mounds of midden (household refuse), and linked by covered passageways", "source": "https://www.historicenvironment.scot/visit-a-place/places/skara-brae/history/ ; https://www.worldhistory.org/Skara_Brae/"},
+  {"claim": "The midden provided stability and acted as insulation against Orkney's harsh winter climate", "source": "https://www.worldhistory.org/Skara_Brae/ ; https://en.wikipedia.org/wiki/Skara_Brae"},
+  {"claim": "Midden consists of household waste such as shells, animal bones and ash", "source": "https://www.worldhistory.org/Skara_Brae/ ; https://www.livescience.com/43783-skara-brae.html"},
+  {"claim": "Each house is a single room with a stone dresser (built against the wall opposite the door), two stone box-beds either side of a central square hearth", "source": "https://www.historicenvironment.scot/visit-a-place/places/skara-brae/history/ ; https://www.nessofbrodgar.co.uk/skarabrae-houses/", "value": 2},
+  {"claim": "Furniture (beds, dressers, storage boxes, shelves) was made of stone slabs because wood was scarce", "source": "https://www.nessofbrodgar.co.uk/skarabrae-houses/ ; https://www.worldhistory.org/Skara_Brae/"},
+  {"claim": "A drainage system runs beneath the houses, with drains under small wall cells that may have been toilets", "source": "https://en.wikipedia.org/wiki/Skara_Brae ; https://www.nessofbrodgar.co.uk/skarabrae-houses/"},
+  {"claim": "No roofs survive; they were probably turf (or thatch/skins) laid over timber or whalebone rafters", "source": "https://www.worldhistory.org/Skara_Brae/ ; https://www.nessofbrodgar.co.uk/neolithic-roof-tiles/"},
+  {"claim": "The site lay under sand dunes until a severe storm in the winter of 1850 stripped the sand from the knoll and exposed the stone houses", "source": "https://canmore.org.uk/site/1663 ; https://www.visitscotland.com/info/see-do/skara-brae-prehistoric-village-p247671 ; https://www.worldhistory.org/Skara_Brae/", "value": 1850},
+  {"claim": "It is the best-preserved Neolithic settlement in Western Europe and was a thriving village long before Stonehenge or even the Egyptian pyramids were built", "source": "https://www.historicenvironment.scot/visit-a-place/places/skara-brae/ ; https://www.countrylife.co.uk/out-and-about/skara-brae-the-prehistoric-village-on-orkney-thats-older-than-great-pyramid-of-giza-251242"},
+  {"claim": "Spoken values: about five thousand years ago; storm of eighteen fifty; two box beds", "source": "derived from the facts above", "value": [5000, 1850, 2], "derived": true}
+ ]
+}

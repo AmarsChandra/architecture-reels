@@ -545,10 +545,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(2), (t, u) => {
     const k = clamp((t - T0(2)) / (T1(3) - T0(2)));
     const k2 = clamp((t - T0(2)) / (T1(2) - T0(2)));
-    const a = t < T0(3) ? lerp(2.5, 1.35, k2) : lerp(1.3, 0.6, ease.inOut(clamp((t - T0(3)) / (T1(3) - T0(3)))));
+    const a = t < T0(3) ? lerp(2.5, 1.35, k2) : lerp(1.3, 0.85, ease.inOut(clamp((t - T0(3)) / (T1(3) - T0(3)))));
     const r = t < T0(3) ? lerp(7.0, 5.0, k2) : lerp(6.6, 6.0, k), y = t < T0(3) ? lerp(3.0, 1.5, k2) : lerp(2.4, 1.9, k);
     const fly = prog(t, wRips, 1.6, ease.in);
-    return { pos: orbit([TP.x - 1.2, 0, TP.z], a, r, y), look: [TP.x - 1.2 + fly * 2.2, 1.0 + fly * 1.2, TP.z + 0.6] };
+    return { pos: orbit([TP.x - 1.2, 0, TP.z], a, r, y), look: [TP.x - 1.2 - fly * 1.0, 1.0 + fly * 0.8, TP.z + 0.6 + fly * 0.6] };
   });
   // S4-S5 the log hut rises, then the herd leaves it behind
   dir.follow(T0(4), (t, u) => {

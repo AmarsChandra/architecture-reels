@@ -42,11 +42,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- palette + materials ----------------
   const C = { snow: 0xeef3f8, ice: 0xcfe6f2, iceD: 0xa8cde2, hide: 0x8a6442, coatA: 0x7a5236, coatB: 0x4f5f78, coatC: 0xa07850 };
-  const snowTex = snowTexture(3); snowTex.repeat.set(220, 220);
+  const snowTex = snowTexture(3); snowTex.repeat.set(600, 600);
   const blockTex = blockTexture(5);
   const hideTex = hideTexture(7);
   const groundMat = new THREE.MeshStandardMaterial({ map: snowTex, roughness: 0.95 });
-  const patchTex = snowTexture(11); patchTex.repeat.set(3, 3);
+  const patchTex = snowTexture(11); patchTex.repeat.set(6, 6);
   const patchMat = new THREE.MeshStandardMaterial({ map: patchTex, roughness: 0.95 });
   const blockMat = new THREE.MeshStandardMaterial({ map: blockTex, roughness: 0.85, color: 0xffffff });
   const iceMat = new THREE.MeshStandardMaterial({ color: C.ice, roughness: 0.35, flatShading: true });
@@ -154,8 +154,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lampLight = new THREE.PointLight(0xffa040, 0, 5, 1.5); lampLight.position.set(0.65, PH + 0.5, 0.2); scene.add(lampLight);
 
   // window: clear ice block that slides into the WIN slot
-  const winMat = new THREE.MeshStandardMaterial({ color: 0x9ad8ff, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.9, emissive: 0xff9a30, emissiveIntensity: 0.0 });
+  const winMat = new THREE.MeshStandardMaterial({ color: 0x7cc8f0, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.7, emissive: 0x2a80c0, emissiveIntensity: 0.3, depthWrite: false });
   const winMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), winMat); scene.add(winMesh);
+  const winGlow = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.75, 0.5), new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0 })); winMesh.add(winGlow);
   const wb = blocks[WIN];
 
   // thermometers (S8)
@@ -239,17 +240,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- Gus + mini igloo ----------------
   const GS = 0.34;
   const gus = kit.pigeon(scene, GS); gus.visible = false;
+  const DEBUG_GUS = false;   // true: paint Gus flat magenta for framing measurements (keep false)
+  if (DEBUG_GUS) gus.traverse(o => { if (o.isMesh) o.material = new THREE.MeshBasicMaterial({ color: 0xff00ff }); });
   const MINI = V3(3.9, 0, 3.4);
   const mini = spiralBlocks({ R0: 0.74, H: 0.95, bh: 0.13, len: 0.2, T: 0.1, rMin: 0.19 });
   const miniM = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), blockMat, mini.blocks.length); miniM.castShadow = true; miniM.frustumCulled = false; scene.add(miniM);
   const GF = V3(2.25, 0.45, 4.7);   // final Gus spot: on a spare block right of the tunnel
   const gc = GF.clone().add(new THREE.Vector3(0, 0.6 * GS, 0));
-  const finalCam = u => { const d = lerp(3.0, 2.65, u), a = lerp(0.75, 0.45, u); return { a, pos: [gc.x + Math.sin(a) * d, gc.y + 0.45, gc.z + Math.cos(a) * d] }; };
+  const finalCam = u => { const d = lerp(3.0, 2.6, u), a = lerp(1.0, 0.3, u); return { a, pos: [gc.x + Math.sin(a) * d, gc.y + 0.45, gc.z + Math.cos(a) * d] }; };
   const spare = kit.box(scene, [0.75, 0.45, 0.5], 0, [GF.x, 0, GF.z], { material: blockMat }); spare.rotation.y = 0.3;
   const spare2 = kit.box(scene, [0.7, 0.42, 0.46], 0, [GF.x + 0.9, 0, GF.z - 0.7], { material: blockMat }); spare2.rotation.y = -0.4;
 
   // ---------------- particles ----------------
-  const snow = particleCloud(scene, 1100, [0xffffff, 0xeaf2ff], 5, new THREE.BoxGeometry(0.05, 0.05, 0.05));
+  const snow = particleCloud(scene, 1100, [0xffffff, 0xdbe9fb, 0xc6dcf5], 5, new THREE.BoxGeometry(0.05, 0.05, 0.05));
   const streaks = []; const streakMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
   for (let k = 0; k < 40; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.035, 0.035), streakMat); scene.add(m); streaks.push(m); }
   const powder = puffs(scene, 40, 0xffffff);
@@ -351,7 +354,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const out = (1 - k) * 1.6;
       winMesh.position.set(wb.x + Math.sin(wb.th) * out, wb.y + (1 - k) * 0.4, wb.z + Math.cos(wb.th) * out);
       winMesh.rotation.order = 'YXZ'; winMesh.rotation.set(-wb.lean, wb.th, 0); winMesh.scale.set(wb.len * 0.98, wb.h * 0.98, wb.t * 1.02);
-      winMat.emissiveIntensity = si === 15 ? 0.2 + 1.2 * k + 0.1 * Math.sin(t * 4) * k : 1.3 + 0.2 * goldK;
+      winGlow.material.opacity = (si === 15 ? clamp(k * 1.2 - 0.2) : 1) * (0.85 + 0.1 * Math.sin(t * 4));
       if (si === 16) winMesh.visible = n >= NB - 0.5;
     }
 
@@ -379,7 +382,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     ghost.visible = s6 && t < wCopy + 0.8;
     if (ghost.visible) { const k = prog(t, wSags - 0.3, 1.0, ease.inOut), wob = Math.sin(t * 5) * 0.02; ghost.scale.set(1 + 0.14 * k + wob, 1 - 0.32 * k, 1 + 0.14 * k + wob); ghostMat.opacity = 0.45 * (1 - prog(t, wCopy + 0.2, 0.6)); }
     sagArrows.forEach((m, k) => { m.visible = s6 && t > wSags - 0.1 && t < wCopy + 0.3; if (k === 0) { m.position.set(0, H * 0.75 + 0.6 - 0.25 * Math.abs(Math.sin(t * 5)), 0); m.rotation.set(Math.PI, 0, 0); } else { const a = k * Math.PI / 2 + 0.6; m.position.set(Math.sin(a) * (R0 + 0.7 + 0.12 * Math.sin(t * 6)), 0.8, Math.cos(a) * (R0 + 0.7 + 0.12 * Math.sin(t * 6))); m.rotation.set(0, 0, 0); m.lookAt(Math.sin(a) * 10, 0.8, Math.cos(a) * 10); m.rotateX(Math.PI / 2); } });
-    const chainOn = s6 && t > wChain - 0.9;
+    const chainOn = s6 && t > wCopy - 0.25;
     chainG.visible = chainOn; pegs.forEach(p => (p.visible = chainOn && t < wCopy + 0.1 + 99 && prog(t, wChain + 0.2, 0.9) < 0.6));
     if (chainOn) {
       const flip = prog(t, wChain + 0.2, 1.0, ease.inOut);
@@ -555,7 +558,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else if (si === 18) {
       gus.visible = true;
       const k = prog(t, T0(18) - 0.05, 0.6, ease.out);
-      gus.position.set(GF.x + lerp(-1.2, 0, k), GF.y + lerp(1.0, 0, k), GF.z);
+      gus.position.set(GF.x + lerp(-0.9, 0, k), GF.y + Math.sin(k * Math.PI) * 0.06, GF.z + lerp(0.25, 0, k));
       gus.rotation.set(0, -0.15 + Math.sin(t * 2.2) * 0.06, 0);
       gus.userData.flap(t, k < 0.97);
       if (k >= 0.97) gus.position.y = GF.y + Math.abs(Math.sin(t * 3.2)) * 0.012;
@@ -569,11 +572,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera, { push: 0.1, drift: 0.12 }), (t, cam) => {
     hud.forEach(e => { const k = t >= e.a && t < e.b ? popK(t, e.a, 0.3) : 0; kit.popScale(e.s, k); if (k > 0) hudPlace(e.s, cam, e.ox, e.oy); });
-    const snowOn = curSi <= 3 || curSi === 12 || curSi === 15;
-    snow.visible = snowOn;
-    if (snowOn) {
-      const c = new THREE.Vector3(); cam.getWorldDirection(c); c.multiplyScalar(curSi === 0 ? 3.5 : 6).add(cam.position);
-      snow.userData.update(t, c, curSi === 0 ? 8 : 14, curSi === 0 ? 1.15 : 1.0, curSi === 0 ? [-16, -1.5, 2.5] : curSi === 2 ? [7, -1.2, 0.5] : [2.5, -1.4, 0.4], 0.5);
+    snow.visible = true;
+    {
+      const near = [4, 7, 9, 10, 12, 13, 18].includes(curSi);
+      const c = new THREE.Vector3(); cam.getWorldDirection(c); c.multiplyScalar(curSi === 0 ? 3.5 : near ? 2.6 : 4.5).add(cam.position);
+      snow.userData.update(t, c, curSi === 0 ? 8 : near ? 6 : 10, curSi === 0 ? 1.15 : near ? 0.55 : 0.9, curSi === 0 ? [-16, -1.5, 2.5] : curSi === 2 ? [7, -1.2, 0.5] : [2.2, -1.3, 0.6], 0.5);
     }
   });
   const seg = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
@@ -586,25 +589,25 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S4 knife close-up
   dir.follow(T0(4), (t, u) => { const a = lerp(0.7, -0.2, u), R = lerp(2.3, 1.9, u); return { pos: [KN.x + Math.sin(a) * R, lerp(1.45, 1.35, u), KN.z + Math.cos(a) * R], look: [KN.x, lerp(0.55, 0.85, u), KN.z] }; });
   // S5 the spiral rises: orbit up around the growing dome
-  dir.follow(T0(5), (t, u) => { const a = lerp(0.3, 1.9, u), R = lerp(5.2, 6.4, u); return { pos: [Math.sin(a) * R, lerp(1.4, 4.4, u), Math.cos(a) * R], look: [0, lerp(0.6, 1.3, u), 0] }; });
+  dir.follow(T0(5), (t, u) => { const a = lerp(0.1, 2.6, u), R = lerp(4.6, 6.0, u); return { pos: [Math.sin(a) * R, lerp(1.4, 4.4, u), Math.cos(a) * R], look: [0, lerp(0.6, 1.3, u), 0] }; });
   // S6 front view: ghost sags, chain flips onto the dome
-  dir.follow(T0(6), (t, u) => ({ pos: [lerp(-1.2, 1.0, u), lerp(2.6, 2.2, u), lerp(10.5, 8.6, u)], look: [0, lerp(2.2, 1.5, u), 0] }));
+  dir.follow(T0(6), (t, u) => ({ pos: [lerp(-3.4, 2.6, u), lerp(3.0, 2.0, u), lerp(10.0, 7.4, u)], look: [0, lerp(2.4, 1.4, u), 0] }));
   // S7 trapped-air block close-up
-  dir.follow(T0(7), (t, u) => { const a = lerp(0.2, 1.0, u) + 0.5, R = lerp(2.6, 1.7, u); return { pos: [BLK.x + Math.sin(a) * R, lerp(1.3, 0.85, u), BLK.z + Math.cos(a) * R], look: [BLK.x - 0.2, 0.35, BLK.z] }; });
+  dir.follow(T0(7), (t, u) => { const a = lerp(-0.2, 1.4, u) + 0.5, R = lerp(2.5, 1.5, u); return { pos: [BLK.x + Math.sin(a) * R, lerp(1.4, 0.8, u), BLK.z + Math.cos(a) * R], look: [BLK.x - 0.2, 0.35, BLK.z] }; });
   // S8 front cutaway with thermometers
-  dir.follow(T0(8), (t, u) => { const a = lerp(-0.35, 0.3, u), R = lerp(7.6, 6.0, u); return { pos: [-0.6 + Math.sin(a) * R, lerp(2.4, 1.9, u), Math.cos(a) * R], look: [-0.9, 0.95, 0] }; });
+  dir.follow(T0(8), (t, u) => { const a = lerp(-0.6, 0.45, u), R = lerp(7.2, 5.2, u); return { pos: [-0.6 + Math.sin(a) * R, lerp(2.6, 1.7, u), Math.cos(a) * R], look: [-0.9, 0.95, 0] }; });
   // S9-S10 side section: door at floor level, then the tunnel cold trap
-  dir.follow(T0(9), (t, u) => { const k = clamp((t - T0(9)) / (T1(10) - T0(9))); const k2 = ease.inOut(clamp((t - T0(10) + 0.2) / 1.2)); return { pos: [lerp(8.2, 6.2, k2) - k * 0.4, lerp(2.0, 2.9, k2), lerp(1.4, 4.0, k2)], look: [0, lerp(0.6, -0.3, k2), lerp(0.9, 3.4, k2)] }; });
+  dir.follow(T0(9), (t, u) => { const k = clamp((t - T0(9)) / (T1(10) - T0(9))); const k2 = ease.inOut(clamp((t - T0(10) + 0.2) / 1.2)), k9 = clamp((t - T0(9)) / (T1(9) - T0(9))); const p9 = [lerp(6.6, 4.6, k9), lerp(1.5, 1.2, k9), lerp(-0.6, 3.8, k9)]; return { pos: seg(p9, [lerp(5.8, 5.0, k) , 2.9, lerp(3.4, 4.6, k)], k2), look: [0, lerp(0.5, -0.3, k2), lerp(lerp(1.0, 2.0, k9), 3.4, k2)] }; });
   // S11 platform rises inside
-  dir.follow(T0(11), (t, u) => { const a = lerp(0.45, -0.25, u), R = lerp(5.4, 4.4, u); return { pos: [Math.sin(a) * R, lerp(1.6, 2.1, u), Math.cos(a) * R], look: [0, lerp(0.9, 1.4, u), -0.4] }; });
+  dir.follow(T0(11), (t, u) => { const a = lerp(0.7, -0.45, u), R = lerp(5.2, 3.8, u); return { pos: [Math.sin(a) * R, lerp(1.5, 2.2, u), Math.cos(a) * R], look: [0, lerp(0.9, 1.4, u), -0.4] }; });
   // S12 Gus builds his own
-  dir.follow(T0(12), (t, u) => { const a = lerp(0.9, 0.3, u), R = lerp(3.0, 2.3, u); return { pos: [MINI.x + Math.sin(a) * R, lerp(1.05, 1.15, u), MINI.z + Math.cos(a) * R], look: [MINI.x, lerp(0.45, 0.75, u), MINI.z] }; });
+  dir.follow(T0(12), (t, u) => { const a = lerp(1.3, 0.2, u), R = lerp(3.0, 2.1, u); return { pos: [MINI.x + Math.sin(a) * R, lerp(1.05, 1.15, u), MINI.z + Math.cos(a) * R], look: [MINI.x, lerp(0.45, 0.75, u), MINI.z] }; });
   // S13 lamp close
-  dir.follow(T0(13), (t, u) => { const a = lerp(0.1, -0.5, u), R = lerp(2.4, 1.9, u); return { pos: [0.65 + Math.sin(a) * R, lerp(1.35, 1.15, u), 0.1 + Math.cos(a) * R], look: [0.2, lerp(0.85, 1.05, u), -0.6] }; });
+  dir.follow(T0(13), (t, u) => { const a = lerp(0.35, -0.7, u), R = lerp(2.4, 1.7, u); return { pos: [0.65 + Math.sin(a) * R, lerp(1.35, 1.15, u), 0.1 + Math.cos(a) * R], look: [0.2, lerp(0.85, 1.05, u), -0.6] }; });
   // S14 glaze + drafts: pull back to see the shell
-  dir.follow(T0(14), (t, u) => { const a = lerp(-0.25, 0.2, u), R = lerp(5.2, 7.0, u); return { pos: [-1.2 + Math.sin(a) * R, lerp(1.6, 2.2, u), Math.cos(a) * R], look: [-1.3, 1.0, -0.3] }; });
+  dir.follow(T0(14), (t, u) => { const a = lerp(-0.6, 0.35, u), R = lerp(4.6, 6.6, u); return { pos: [-1.2 + Math.sin(a) * R, lerp(1.6, 2.2, u), Math.cos(a) * R], look: [-1.3, 1.0, -0.3] }; });
   // S15 vent + window from outside
-  dir.follow(T0(15), (t, u) => { const a = lerp(0.35, 0.95, u), R = lerp(6.4, 5.0, u); return { pos: [Math.sin(a) * R, lerp(3.6, 2.4, u), Math.cos(a) * R], look: [Math.sin(0.75) * 1.0, lerp(2.2, 1.3, u), Math.cos(0.75) * 1.0] }; });
+  dir.follow(T0(15), (t, u) => { const a = lerp(-0.1, 1.2, u), R = lerp(6.8, 4.8, u); return { pos: [Math.sin(a) * R, lerp(3.9, 2.3, u), Math.cos(a) * R], look: [Math.sin(0.75) * 1.0, lerp(2.2, 1.3, u), Math.cos(0.75) * 1.0] }; });
   // S16 time-lapse: fast orbit while the dome builds
   dir.follow(T0(16), (t, u) => { const a = lerp(-1.4, 1.2, u), R = lerp(7.4, 6.2, u); return { pos: [Math.sin(a) * R, lerp(3.4, 2.2, u), Math.cos(a) * R], look: [0, 1.0, 0] }; });
   // S17 golden hero
