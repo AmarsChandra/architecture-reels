@@ -1,0 +1,66 @@
+{
+ "building": "Hanging Houses of Cuenca (Casas Colgadas)",
+ "city": "Cuenca",
+ "architect": "unknown (vernacular)",
+ "year": "14th-15th century",
+ "facts": [
+  {
+   "claim": "Problem: no room. The old town sits on a narrow rocky spur between the gorges of the Huecar and Jucar rivers, with sheer sides; space was scarce, so houses grew together several storeys high or deep.",
+   "source": "https://www.fodors.com/world/europe/spain/castile-leon-and-castile-la-mancha/places/cuenca ; https://www.worldheritagesite.org/community/hubert/cuenca"
+  },
+  {
+   "claim": "From about the 15th century space in Cuenca began to run out, so houses were built right up to and over the cliff edge.",
+   "source": "https://atlasobscura.com/places/hanging-houses-of-cuenca"
+  },
+  {
+   "claim": "Solution: the houses are built straight onto the wall of the Huecar river gorge; the whole gorge face once had hanging houses.",
+   "source": "https://www.spain.info/en/places-of-interest/hanging-houses"
+  },
+  {
+   "claim": "Stacked masonry bases rooted into the rock, topped by timber frameworks that step outward; stonework with ashlar corners resting on corbels.",
+   "source": "https://en.www.turismocastillalamancha.es/patrimonio/casas-colgadas-27664 ; https://www.amusingplanet.com/2017/06/the-hanging-houses-of-cuenca.html"
+  },
+  {
+   "claim": "Upper construction uses grid-based lightweight timber framing filled with adobe, rubble, brick and sometimes stone.",
+   "source": "https://www.Wikipedia.org/wiki/Hanging_houses_of_Cuenca"
+  },
+  {
+   "claim": "The projecting beams (almojayas) are cantilevers; internal walls bear on them and counterbalance the weight of the wooden balconies.",
+   "source": "https://www.Wikipedia.org/wiki/Hanging_houses_of_Cuenca"
+  },
+  {
+   "claim": "Houses date from the 14th century (Lonely Planet); records confirm them by the 15th century.",
+   "value": 14,
+   "source": "https://www.lonelyplanet.com/points-of-interest/casas-colgadas/1080193 ; https://blog.wego.com/houses-by-the-edge-of-the-cliffs/"
+  },
+  {
+   "claim": "Some of the hanging houses rise around 7 storeys over the ravine, like ancient skyscrapers.",
+   "value": 7,
+   "source": "https://www.amusingplanet.com/2017/06/the-hanging-houses-of-cuenca.html"
+  },
+  {
+   "claim": "Only a few original houses survive; 3 can be visited today.",
+   "value": 3,
+   "source": "https://www.spain.info/en/places-of-interest/hanging-houses"
+  },
+  {
+   "claim": "Restored in the 20th century: cantilevered balconies rebuilt in 1927; restoration by municipal architects for the museum.",
+   "value": 20,
+   "source": "https://www.Wikipedia.org/wiki/Hanging_houses_of_Cuenca ; https://cvc.cervantes.es/artes/ciudades_patrimonio/cuenca/paseo/museo_abstracto.htm"
+  },
+  {
+   "claim": "One of the houses holds a museum of abstract art, opened in 1966.",
+   "source": "https://spain.info/en/places-of-interest/museum-spanish-abstract-art"
+  },
+  {
+   "claim": "Iron footbridge (Puente de San Pablo) across the Huecar gorge facing the houses, built 1902 (opened 1903), replacing a 16th-century stone bridge that collapsed; iron piers and truss with wooden deck.",
+   "value": 1902,
+   "source": "https://www.waymarking.com/waymarks/WM19TQ3_Puente_de_San_Pablo_Cuenca_Cuenca_Castilla_La_Mancha_Espaa ; https://blogs.upm.es/puma/2015/05/25/bridge-of-san-pablo/"
+  },
+  {
+   "claim": "Historic Walled Town of Cuenca inscribed as UNESCO World Heritage in 1996; it highlights the hanging houses suspended from sheer cliffs over the Huecar.",
+   "value": 1996,
+   "source": "https://whc.unesco.org/en/list/781"
+  }
+ ]
+}

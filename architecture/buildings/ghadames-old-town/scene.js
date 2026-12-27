@@ -68,7 +68,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- the old town (filler, merged in three rings so it can rise in waves) ----------------
   const R = rng(1986), rings = [[], [], []];
-  for (let cx = -66.5; cx <= 66.5; cx += HW) for (let cz = -74.3; cz <= ROWZ + 0.01; cz += HW) {
+  const ROWS = [ROWZ]; for (let z = -ROWZ; z > -78; z -= HW) ROWS.push(z);
+  for (let cx = -70; cx <= 70.01; cx += HW) for (const cz of ROWS) {
     const hero = Math.abs(cx) < AX && Math.abs(cz) < 8.3;
     if (hero) continue;
     if (R() < 0.05) continue;                       // the odd little square
@@ -76,6 +77,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (edge && R() < 0.35) continue;               // ragged outer edge
     const h = 6.2 + R() * 3.2 - (R() < 0.12 ? 2.4 : 0);
     const L = rings[Math.hypot(cx, cz) < 40 ? 0 : Math.hypot(cx, cz) < 62 ? 1 : 2];
+    if (cz === ROWZ) pb(L, [HW + 0.02, h - 0.3, 2 * AWH + 0.04], [cx, 0, 0], MUD[Math.floor(R() * 5)]);   // alley continues covered beyond the hero stretch
     houseParts(L, cx, cz, HW + 0.02, HW + 0.02, h, R, { door: cz > 4 ? '+z' : null });
     if (R() < 0.06) palmParts(L, cx + 1, cz + 1, 9 + R() * 3, R() * 6, 0, h);   // palms poking out of small courts
   }
@@ -175,7 +177,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(CH, [3.6, 0.04, 3.0], 0, [0, 3.6, -0.3], { material: fm(kit, 0xa8382c) });
   kit.box(CH, [2.8, 0.05, 2.2], 0, [0, 3.61, -0.3], { material: fm(kit, 0xe0a83a) });
   for (const [x, z, r] of [[-2.2, -1.2, 0], [-2.2, 0.6, 0], [2.2, -1.2, 0], [-0.6, -2.3, 1.57], [0.8, -2.3, 1.57]]) { const c = kit.box(CH, [0.55, 0.35, 1.3], 0, [x, 3.6, z], { material: fm(kit, [0x3f6fa8, 0x2f6f4f, 0xd9a23a][Math.abs(Math.round(x + z)) % 3]) }); c.rotation.y = r; }
-  kit.box(CH, [0.9, 0.3, 0.9], 0, [1.0, 3.6, 0.8], { material: woodM });
+  kit.box(CH, [0.9, 0.3, 0.9], 0, [-1.2, 3.6, -1.9], { material: woodM });
   const potM = kit.mat(0xd97a3a, { unique: true, metalness: 0.6, roughness: 0.35 });
   for (const [x, y, z] of [[-1.6, 5.6, -IN + 0.15], [-0.9, 5.4, -IN + 0.15], [1.2, 5.6, -IN + 0.15]]) { const p = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), potM); p.position.set(x, y, z); CH.add(p); }
   const mirrorM = kit.mat(0xcfe8f5, { unique: true, metalness: 0.7, roughness: 0.1, emissive: 0x334455, emissiveIntensity: 0.3 });
@@ -272,14 +274,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const L = [], rN = rng(44);
     for (let x = -60; x <= 60; x += 14) for (let z = -50; z <= 50; z += 14) {
       if (rN() < 0.2) continue;
-      const h = 6 + rN() * 9;
+      const h = 10 + rN() * 22;
       pb(L, [10, h, 9], [NEWT[0] + x, 0, NEWT[1] + z], [0xe8e2d6, 0xd9d2c4, 0xefe9dd][Math.floor(rN() * 3)]);
       for (let y = 2; y < h - 1; y += 3) pb(L, [10.05, 0.8, 4], [NEWT[0] + x, y, NEWT[1] + z], 0x7d8ea0);
     }
     pb(L, [10, 0.05, 2000], [NEWT[0] + 80, 0.02, 0], 0x6a6a6a);   // highway north-south past the new town
     mergeParts(scene, L);
-    const road = new THREE.Mesh(new THREE.PlaneGeometry(9, Math.hypot(NEWT[0] + 80 + 70, NEWT[1] + 20)), fm(kit, 0x707070));
-    road.rotation.x = -Math.PI / 2; road.rotation.z = Math.atan2(NEWT[0] + 80 + 70, NEWT[1] + 20) * -1; road.position.set((NEWT[0] + 80 - 70) / 2, 0.03, (NEWT[1] - 20) / 2); scene.add(road);
+    const ax = -70, az = -20, bx = NEWT[0] + 80, bz = NEWT[1], dx = bx - ax, dz = bz - az;
+    const road = new THREE.Mesh(new THREE.BoxGeometry(9, 0.06, Math.hypot(dx, dz)), fm(kit, 0x707070));
+    road.rotation.y = Math.atan2(dx, dz); road.position.set((ax + bx) / 2, 0.03, (az + bz) / 2); road.receiveShadow = true; scene.add(road);
   }
   const cars = [0, 1, 2, 3, 4].map(k => kit.car(scene, [0, 0, 0], style.PALETTE.cars[k], 0));
   const camels = [0, 1, 2].map(k => donkey(kit, scene, k));
@@ -294,7 +297,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const thermFill = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1, 12), fm(kit, 0xe8402f)); thermFill.geometry.translate(0, 0.5, 0); thermFill.position.y = 2.2; therm.add(thermFill);
   const heroPalms = [];
   { const rr = rng(31); for (let k = 0; k < 14; k++) { const z = 30 + k * 9 + rr() * 4, x = z * 0.62 + 6 + (k % 2 ? 9 : -9) + (rr() - 0.5) * 3; heroPalms.push(palm(scene, x, z, 7 + rr() * 5, k)); } }
-  [[-9, 18], [10, 21], [-16, 24], [16, 14], [-26, 15], [28, 20]].forEach(([x, z], k) => heroPalms.push(palm(scene, x, z, 8 + k % 3, 20 + k)));
+  [[-9, 18], [22, 12], [-16, 24], [-26, 15], [30, 22]].forEach(([x, z], k) => heroPalms.push(palm(scene, x, z, 8 + k % 3, 20 + k)));
 
   // ---------------- people ----------------
   const walkers = [];
@@ -315,10 +318,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   walker([V(8, 0, 20), V(14, 0, -20)], 1.2, 9, { when: naiveT });
   // alley walkers
   const alleyT = t => t >= T0(4) && t < T0(7);
-  walker([V(24, 0, 0.45), V(-24, 0, 0.45)], 1.3, 18, { when: alleyT });
-  walker([V(-24, 0, -0.5), V(24, 0, -0.5)], 1.2, 25, { when: alleyT });
-  walker([V(24, 0, -0.4), V(-24, 0, -0.4)], 1.0, 6, { when: alleyT });
-  walker([V(-24, 0, 0.5), V(24, 0, 0.5)], 1.4, 31, { when: alleyT });
+  walker([V(24, 0, 0.75), V(-24, 0, 0.75)], 1.3, 18, { when: alleyT });
+  walker([V(-24, 0, -0.75), V(24, 0, -0.75)], 1.2, 25, { when: alleyT });
+  walker([V(24, 0, -0.7), V(-24, 0, -0.7)], 1.0, 6, { when: alleyT });
+  walker([V(-24, 0, 0.7), V(24, 0, 0.7)], 1.4, 31, { when: alleyT });
   // rooftop network walkers (women)
   const ROUTE = [V(-24, HH + 0.02, 4.7), V(-10.5, HH + 0.02, 4.7), V(-10.5, HH + 0.02, -4.7), V(10.5, HH + 0.02, -4.7), V(10.5, HH + 0.02, 4.7), V(24, HH + 0.02, 4.7)];
   const roofT = t => t >= T0(10) && t < T0(11) || inS(t, 14);
@@ -342,12 +345,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tiles = []; { const len = pathLen(ROUTE); for (let d = 0.5; d < len; d += 1.3) { const p = alongPath(ROUTE, d, new THREE.Vector3()); const m = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.06, 0.85), tileM); m.position.copy(p); m.position.y += 0.02; m.visible = false; scene.add(m); tiles.push({ m, u: d / len }); } }
   const ladders = [];   // little steps over the low parapets
   // ---------------- sun arrows (naive phase) + heat arrows (mud brick) ----------------
-  const sunArrows = [0, 1, 2, 3, 4].map(() => arrow(kit, scene, 0xffb020, 0.55));
-  const heatArrows = [0, 1, 2].map(() => arrow(kit, scene, 0xff5a2a, 0.35));
+  const sunArrows = [0, 1, 2, 3, 4].map(() => arrow(kit, scene, 0xffb020, 0.75));
+  const heatArrows = [0, 1, 2].map(() => arrow(kit, scene, 0xff5a2a, 0.2));
 
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 0.55); gus.visible = false;
-  const GUSF = V(-7, HH + 0.35, -AWH - 0.3);   // finale perch: south parapet of the row-A house at x = -7
+  const GUSF = V(-5.2, HH + 0.35, -ROWZ + HW / 2 - 0.12);   // finale perch: south parapet of the row-A house at x = -7
 
   // ---------------- particles: heat shimmer + dust ----------------
   const shimmer = dustCloud(scene, 700, 30, 0.13, 0xfff2d6); shimmer.material.opacity = 0.55;
@@ -368,7 +371,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lShafts = L('LIGHT SHAFTS', TOP, 0.085, GOLD);
   const lGloom = L('HOT + GLOOMY', TOP, 0.085, HOT);
   const lMud = L('THICK MUD BRICK', TOP, 0.075), lLime = L('WHITE LIME PLASTER', BOT, 0.065);
-  const lStore = L('STOREROOMS BELOW', BOT, 0.065), lHole = L('ROOF HOLE ≤ 1 M²', TOP, 0.075, GOLD);
+  const lStore = L('STOREROOMS BELOW', BOT, 0.065), lHole = L('ROOF HOLE, MAX 1 M²', TOP, 0.075, GOLD);
   const lRoofs = L('ROOFTOP STREETS', TOP, 0.08, GOLD);
   const lSpring = L('ONE SPRING, MANY TURNS', TOP, 0.06, COOL), lCup = L('1 CUP ≈ 3 MIN', BOT, 0.09, COOL);
   const lHeritage = L('WORLD HERITAGE', TOP, 0.08), l1986 = L('1986', BOT, 0.11);
@@ -376,7 +379,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const showHud = (o, t, a, b) => { const v = a != null && t >= a && t < b; o.visible = v; o.userData.k = v ? Math.max(0.001, prog(t, a, 0.45, ease.back)) : 0; };
   const pop = (o, t, a, b) => { o.visible = t >= a && t < b; if (o.visible) kit.popScale(o, prog(t, a, 0.45, ease.back)); };
   const bPhew = kit.bubble(scene, 'Phew!', [0, 0, 0], 1.0);
-  const bDark = kit.bubble(scene, 'Who turned off the sun?', [0, 0, 0], 0.55);
+  const bDark = kit.bubble(scene, 'Who turned off the sun?', [0, 0, 0], 0.85);
   const bThanks = kit.bubble(scene, 'Thank you, thank you!', [0, 0, 0], 0.45);
   const bNext = kit.bubble(scene, 'Next?', [0, 0, 0], 0.75);
   const BUBS = [bPhew, bDark, bThanks, bNext]; BUBS.forEach(b => (b.visible = false));
@@ -443,15 +446,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const v = inS(t, 2); a.visible = v; if (!v) return;
       const h = heroes[[9, 10, 2, 3, 11][k]], u = ((t - T0(2)) * 0.8 + k * 0.21) % 1;
       const tgt = h.g.position.clone().add(V(0, 4 + (k % 2) * 1.5, 0));
-      const dirv = V(0.55, 0.75, 0.38).normalize();
-      a.position.copy(tgt).addScaledVector(dirv, lerp(14, 3.6, ease.in(u)));
-      a.quaternion.setFromUnitVectors(V(1, 0, 0), dirv.clone().negate()); a.scale.setScalar(0.55 * Math.min(1, u * 5));
+      const dirv = V(-0.25, 0.92, 0.3).normalize();
+      a.position.copy(tgt).addScaledVector(dirv, lerp(16, 6.5, ease.in(u)));
+      a.quaternion.setFromUnitVectors(V(1, 0, 0), dirv.clone().negate()); a.scale.setScalar(0.75 * Math.min(1, u * 5));
     });
     // S8 heat arrows bounce off the thick wall (first half)
     heatArrows.forEach((a, k) => {
       const v = inS(t, 8) && t < T0(8) + 2.6; a.visible = v; if (!v) return;
-      const u = ((t - T0(8)) * 0.9 + k * 0.33) % 1, wall = V(-HW / 2 - 0.05, 2.5 + k * 1.6, ROWZ + HW / 2 + 0.5);
-      const inDir = V(1, -0.5, 0).normalize(), outDir = V(-1, -0.5, 0).normalize().multiply(V(1, -1, 1));
+      const u = ((t - T0(8)) * 0.9 + k * 0.33) % 1, wall = V(-HW / 2 + T / 2, 1.8 + k * 1.7, ROWZ + HW / 2 + 0.15);
+      const inDir = V(0.25, -0.45, -1).normalize(), outDir = V(-0.5, 0.45, 1).normalize();
       if (u < 0.5) { a.position.copy(wall).addScaledVector(inDir, -lerp(4, 0.2, u * 2)); a.quaternion.setFromUnitVectors(V(1, 0, 0), inDir); }
       else { a.position.copy(wall).addScaledVector(outDir, lerp(0.2, 4, (u - 0.5) * 2)); a.quaternion.setFromUnitVectors(V(1, 0, 0), outDir); }
     });
@@ -485,9 +488,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (inS(t, 11)) {
       gOn = true; const u = t - T0(11);
       const wx = lerp(-1.9, 0.45, ease.out(clamp((u - 0.2) / 1.3)));
-      gus.position.set(wx, 3.62, 0.3); gus.scale.setScalar(0.55);
+      gus.position.set(wx, 3.62, ROWZ + 0.3); gus.scale.setScalar(0.7);
       const bow = u > 1.9 ? Math.max(0, Math.sin((u - 1.9) * 3.4)) : 0;
-      gus.rotation.set(0, -0.7 + (u > 1.6 ? 0.55 : 0), -bow * 0.65);
+      gus.rotation.set(0, u > 1.6 ? -1.1 : -0.3, -bow * 0.65);
       gus.position.x += Math.abs(Math.sin(u * 9)) * 0.03 * (u < 1.5);
       gus.userData.flap(t, u > 1.5 && u < 1.9);
       if (u > 1.9) { for (const w of gus.children) if (w.userData.side) w.rotation.x = 0.15 * w.userData.side + bow * 0.6 * w.userData.side; }
@@ -497,7 +500,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.set(GUSF.x + lerp(-3, 0, k), GUSF.y + lerp(2.5, 0, k), GUSF.z);
       gus.rotation.set(0, -0.55 + Math.sin(t * 2.2) * 0.12 * (k > 0.98), 0);
       gus.userData.flap(t, k < 0.98);
-      if (k >= 0.98) gus.children.forEach(c => { if (c.geometry && c.geometry.type === 'SphereGeometry' && c.position.y > 1.1 && c.position.x > 0.6) {} });
     }
     gus.visible = gOn;
 
@@ -515,12 +517,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     showHud(lRoofs, t, T0(10) + 1.6, T0(11));
     showHud(lSpring, t, T0(12) + 0.5, T0(13)); showHud(lCup, t, t3min - 0.2, T0(13));
     showHud(lHeritage, t, T0(13) + 1.6, T0(14)); showHud(l1986, t, t1986 - 0.1, T0(14));
-    showHud(title, t, T0(14) + 0.5, END + 1); showHud(sub, t, T0(14) + 1.0, END + 1);
+    showHud(title, t, T0(14) + 0.5, END + 1); showHud(sub, t, T0(14) + 1.0, T0(15));
 
     // bubbles
     pop(bPhew, t, T0(4) + 1.0, T0(5)); if (bPhew.visible) { const w = walkers[3].p.position; bPhew.position.set(w.x + 0.2, 2.2, w.z); }
     pop(bDark, t, T0(7) + 0.7, T0(8)); bDark.position.set(-1.3, 3.6 + 1.65, ROWZ - 0.2);
-    pop(bThanks, t, T0(11) + 2.1, T0(12)); bThanks.position.set(0.9, 3.62 + 1.05, ROWZ + 0.4);
+    pop(bThanks, t, T0(11) + 2.1, T0(12)); bThanks.position.set(0.9, 3.62 + 1.3, ROWZ + 0.4);
     pop(bNext, t, T0(15) + 0.6, END + 1); bNext.position.set(GUSF.x + 1.15, GUSF.y + 0.95, GUSF.z + 0.15);
   });
 
@@ -533,7 +535,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // B · S1 houses pop up spread across the sand (high, swinging)
   dir.add({ t0: T0(1), orbit: { center: [0, 0, 0], radius: 62, radius2: 50, height: 34, height2: 26, a0: 0.5, a1: 0.05, lookY: 2 }, push: 0, drift: 0 });
   // C · S2 sun beats down on a lone wall
-  fol(T0(2), { pos: [heroes[9].spread.x + 14, 6, heroes[9].spread.z + 12], look: [heroes[9].spread.x, 4, heroes[9].spread.z] }, { pos: [heroes[9].spread.x + 6, 3.2, heroes[9].spread.z + 7.5], look: [heroes[9].spread.x - 1, 4.2, heroes[9].spread.z] });
+  fol(T0(2), { pos: [heroes[9].spread.x + 26, 11, heroes[9].spread.z + 24], look: [heroes[9].spread.x - 3, 4, heroes[9].spread.z - 2] }, { pos: [heroes[9].spread.x + 15, 5.5, heroes[9].spread.z + 15], look: [heroes[9].spread.x - 2, 4.5, heroes[9].spread.z - 1] });
   // D · S3 packing wall to wall, town rises
   dir.add({ t0: T0(3), orbit: { center: [0, 0, -6], radius: 58, radius2: 44, height: 46, height2: 34, a0: -0.25, a1: 0.45, lookY: 2 }, push: 0, drift: 0 });
   // E · S4 drop into the blazing alley
@@ -541,10 +543,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // F · S5 rooms drop over the alley (outside, above roofs), then sink to the covered alley
   dir.follow(T0(5), (t, u) => {
     const k = ease.cruise(u);
-    return { pos: [lerp(30, 14, k), lerp(15, 9.5, k), lerp(16, 9, k)], look: [lerp(2, -6, k), lerp(4, 3.5, k), 0] };
+    return { pos: [lerp(36, 27, k), lerp(17, 9.5, k), lerp(5, 2.5, k)], look: [lerp(4, -6, k), lerp(2, 3.5, k), 0] };
   });
   // G · S6 glide down the shaded tunnel
-  fol(T0(6), { pos: [22, 1.7, 0.1], look: [10, 2.4, -0.1] }, { pos: [-12, 1.7, -0.1], look: [-24, 2.6, 0.1] }, ease.linear);
+  fol(T0(6), { pos: [22, 1.75, 0], look: [10, 2.6, 0] }, { pos: [-12, 1.75, 0], look: [-24, 2.8, 0] }, ease.linear);
   // H · S7 doll-house: gloomy room
   fol(T0(7), { pos: [4.5, 6.2, cz + 12], look: [0, 4.6, cz - 1] }, { pos: [1.5, 5.2, cz + 8.5], look: [-0.6, 4.6, cz - 1] });
   // I · S8 close on the thick wall, then pull into the whitening room
@@ -560,10 +562,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // K · S10 rise out onto the rooftops and fly along the women's route
   dir.follow(T0(10), (t, u) => {
     const k = ease.cruise(u);
-    return { pos: [lerp(4, -22, k), lerp(11, 15, k), lerp(cz + 12, 16, k)], look: [lerp(0, -4, k), HH, lerp(cz - 2, -2, k)] };
+    return { pos: [lerp(6, -17, k), lerp(11.5, 11, k), lerp(cz + 9, 11, k)], look: [lerp(-2, -10.5, k), HH + 0.6, lerp(cz - 3, -2, k)] };
   });
   // L · S11 Gus in the spotlight
-  fol(T0(11), { pos: [-1.8, 4.6, cz + 5.6], look: [0, 4.15, cz + 0.2] }, { pos: [0.6, 4.4, cz + 4.0], look: [0.3, 4.2, cz + 0.2] });
+  fol(T0(11), { pos: [-1.6, 5.4, cz + 5.8], look: [0, 4.3, cz + 0.2] }, { pos: [0.7, 5.0, cz + 4.2], look: [0.4, 4.3, cz + 0.2] });
   // M · S12 the cup, then rise over the spring and canals
   dir.follow(T0(12), (t, u) => {
     const k1 = ease.cruise(clamp((t - T0(12)) / 3.6)), k2 = ease.inOut(clamp((t - T0(12) - 3.4) / (NX(12) - T0(12) - 3.4)));
@@ -572,14 +574,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return k2 > 0 ? b : a;
   });
   // N · S13 aerial over the old town, new town on the horizon
-  dir.add({ t0: T0(13), orbit: { center: [-10, 0, -30], radius: 120, radius2: 95, height: 55, height2: 70, a0: 0.25, a1: -0.45, lookY: 0 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(13), orbit: { center: [-10, 0, -30], radius: 115, radius2: 90, height: 50, height2: 62, a0: 1.15, a1: 0.65, lookY: 0 }, push: 0, drift: 0 });
   // O · S14 golden hour sweep over the rooftops
   fol(T0(14), { pos: [40, 22, 30], look: [-5, 6, -20] }, { pos: [8, 14, 18], look: [-12, 6, -12] });
   // P · S15 Gus on the parapet, camera moving in alongside him
   dir.follow(T0(15), (t, u) => {
     const k = ease.cruise(u), d = lerp(9.0, 7.6, k), a = lerp(0.35, 0.05, k);
     const gc = V(GUSF.x, GUSF.y + 0.55, GUSF.z);
-    return { pos: [gc.x + Math.sin(a) * d, gc.y + 0.4, gc.z + Math.cos(a) * d], look: [gc.x + Math.sin(a) * 0.5, gc.y + 0.25 * d, gc.z] };
+    return { pos: [gc.x + Math.sin(a) * d, gc.y + 1.2, gc.z + Math.cos(a) * d], look: [gc.x + Math.sin(a) * 0.5, gc.y + 0.27 * d + 0.25, gc.z] };
   });
 
   // HUD placement + caption-band guard for bubbles + particles around the camera

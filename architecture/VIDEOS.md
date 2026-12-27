@@ -1,6 +1,6 @@
 # All videos
 
-407 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+408 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -269,6 +269,7 @@
 | [Oosterscheldekering (Eastern Scheldt storm surge barrier)](videos/oosterscheldekering.mp4) | Zeeland, Netherlands (mouth of the Eastern Scheldt) | 1986 | 81 s | [source](buildings/oosterscheldekering/) |
 | [Oriental Pearl Tower](videos/oriental-pearl-tower.mp4) | Shanghai | 1994 | 73 s | [source](buildings/oriental-pearl-tower/) |
 | [Oslo Opera House](videos/oslo-opera-house.mp4) | Oslo, Norway | 2008 | 73 s | [source](buildings/oslo-opera-house/) |
+| [Painted houses of the Royal Court of Tiébélé](videos/tiebele-painted-houses.mp4) | Tiébélé, Burkina Faso | 16th century onward | 79 s | [source](buildings/tiebele-painted-houses/) |
 | [Palace of Versailles (fountains and the Machine de Marly)](videos/versailles.mp4) | Versailles (near Paris) | 1684 | 78 s | [source](buildings/versailles/) |
 | [Palace of Westminster](videos/palace-of-westminster.mp4) | London, United Kingdom | 1859 | 73 s | [source](buildings/palace-of-westminster/) |
 | [Palais Bulles (Bubble Palace)](videos/bubble-palace.mp4) | Théoule-sur-Mer, near Cannes, France | 1989 | 71 s | [source](buildings/bubble-palace/) |
