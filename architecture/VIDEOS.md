@@ -1,6 +1,6 @@
 # All videos
 
-414 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+415 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -153,6 +153,7 @@
 | [Hall of Supreme Harmony (Taihedian), Forbidden City](videos/forbidden-city.mp4) | Beijing | 1420 | 80 s | [source](buildings/forbidden-city/) |
 | [Halley VI Research Station](videos/halley-vi-station.mp4) | Brunt Ice Shelf, Antarctica | 2012 | 79 s | [source](buildings/halley-vi-station/) |
 | [Hallgrímskirkja](videos/hallgrimskirkja.mp4) | Reykjavík | 1986 | 80 s | [source](buildings/hallgrimskirkja/) |
+| [Hallstatt](videos/hallstatt.mp4) | Hallstatt, Upper Austria | 1997 | 79 s | [source](buildings/hallstatt/) |
 | [Hang Nga Guesthouse (Crazy House)](videos/crazy-house.mp4) | Da Lat, Vietnam | 1990 | 68 s | [source](buildings/crazy-house/) |
 | [Hanging Houses of Cuenca (Casas Colgadas)](videos/cuenca-hanging-houses.mp4) | Cuenca | 14th-15th century | 80 s | [source](buildings/cuenca-hanging-houses/) |
 | [Hanging Temple (Xuankong Temple)](videos/hanging-temple.mp4) | Hunyuan County, Datong, Shanxi | 491 | 74 s | [source](buildings/hanging-temple/) |

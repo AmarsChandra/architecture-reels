@@ -61,6 +61,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const topCrowd = []; const rTc = rng(33);
   for (let n = 0; n < 14; n++) { const a = -1.9 + rTc() * 1.6, d = 10 + rTc() * 14; topCrowd.push(kit.person(top, [Math.sin(a) * d, TOP, Math.cos(a) * d])); }
 
+  const topW = []; const rTw = rng(35);
+  for (let n = 0; n < 22; n++) topW.push({ p: kit.person(top, [0, 0, 0]), a0: rTw() * 6.28, r: 4 + rTw() * 9, v: (rTw() - 0.5) * 0.5 });
   // ---------------- stairs ----------------
   const UPF = 19, PER = 36;
   const up = stairPlan({ flights: UPF, per: PER, off: 1.2, dir0: 1 });
@@ -141,7 +143,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   watch.visible = false;
   const GA = 0.16, GR = RT - 6;
   const GS = [Math.sin(GA) * GR, TOP, Math.cos(GA) * GR];
-  const tsk = kit.bubble(scene, 'Tsk tsk!', [GS[0] + 0.6, TOP + 2.1, GS[2] + 0.3], 1.0); tsk.visible = false;
+  const tsk = kit.bubble(scene, 'Tsk tsk!', [GS[0] + 0.6, TOP + 4.2, GS[2] + 0.3], 1.0); tsk.visible = false;
   const arrivers = [0, 1, 2].map(() => kit.person(scene, [0, 0, 0])); arrivers.forEach(a => (a.visible = false));
   const sTop = up.steps[nUp - 1];
   // final perch on the parapet, facing the camera with the lake behind
@@ -222,6 +224,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // ambient life: cars on the ring road, plaza crowd
     cars.forEach(c => { const a = c.a0 + c.v * t, d = 140 + (c.v > 0 ? 1.6 : -1.6); c.c.position.set(Math.sin(a) * d, height(Math.sin(a) * d, Math.cos(a) * d) - 0.2, Math.cos(a) * d); c.c.rotation.y = a + (c.v > 0 ? 0 : Math.PI); });
     plaza.forEach(q => { const x = q.x0 + Math.sin(t * 0.4 * q.v + q.ph) * 4; q.p.position.set(x, Math.abs(Math.sin(t * 7 + q.ph)) * 0.06, q.z0 + Math.cos(t * 0.3 * q.v + q.ph) * 2); q.p.rotation.y = t * 0.3 + q.ph; });
+    topW.forEach((w, n) => { const a = w.a0 + w.v * t; w.p.position.set(GS[0] - 14 + Math.sin(a) * w.r * 0.6, TOP + Math.abs(Math.sin(t * 7 + n)) * 0.06, GS[2] - 12 + Math.cos(a) * w.r * 0.5); w.p.rotation.y = a + Math.PI / 2; });
     topCrowd.forEach((p, n) => { p.rotation.y = t * 0.4 + n; p.position.y = TOP + Math.abs(Math.sin(t * 3 + n)) * 0.05; });
 
     // S1 gauge
@@ -318,14 +321,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.set(lerp(from[0], GS[0], k), lerp(from[1], GS[1], k) + Math.sin(k * Math.PI) * 3, lerp(from[2], GS[2], k));
       gus.scale.setScalar(1.0); gus.userData.flap(t, k < 0.98);
       const shake = u > 2.0 ? Math.sin(u * 9) * 0.35 : 0;
-      gus.rotation.set(0, Math.PI / 2 + 0.35 + shake, 0);
+      gus.rotation.set(0, (k < 0.98 ? Math.PI / 2 : -1.2) + shake, 0);
       if (u > 1.0) { watch.visible = true; const kw = prog(t, T0(14) + 1.0, 0.35, ease.back);
         const gr = gus.rotation.y; watch.position.set(gus.position.x + Math.cos(gr) * 1.25, gus.position.y + 1.15 + 0.15 * kw, gus.position.z - Math.sin(gr) * 1.25); watch.scale.setScalar(Math.max(0.01, kw)); watch.rotation.set(0, gr + Math.PI / 2, Math.sin(u * 4) * 0.08);
         watch.userData.hand.rotation.z = -u * 6; }
     } else if (t >= T0(18) - 0.05) {
       gOn = true; const k = prog(t, T0(18) - 0.05, 0.9, ease.out);
       gus.position.set(lerp(gPer.x - 4, gPer.x, k), lerp(gPer.y + 3, gPer.y, k), gPer.z);
-      const ca = PA + Math.PI + lerp(0.2, 1.25, ease.cruise(clamp((t - T0(18)) / 6))); gus.rotation.set(0, ca - 0.8 - Math.PI / 2 + Math.sin(t * 2.6) * 0.2 * (k > 0.98), 0); gus.scale.setScalar(1.3);
+      const ca = PA + Math.PI + lerp(-0.1, 1.5, ease.cruise(clamp((t - T0(18)) / (T1(18) + 0.7 - T0(18))))); gus.rotation.set(0, ca - 0.8 - Math.PI / 2 + Math.sin(t * 2.6) * 0.2 * (k > 0.98), 0); gus.scale.setScalar(1.3);
       if (k > 0.98) gus.position.y += Math.abs(Math.sin(t * 5.2)) * 0.06;
       gus.userData.flap(t, k < 0.97);
     }
@@ -371,17 +374,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(7), (t, u) => { const k = ease.cruise(u); const p = crackPt(lerp(9, -7, k), lerp(12, 22, k), DP + 30), l = crackPt(0, 20, 1); return { pos: p, look: l }; })
     .follow(T0(8), (t, u) => { const k = ease.cruise(u); const p = crackPt(lerp(-34, 22, k), lerp(30, 78, k), DP + lerp(34, 48, k)), l = crackPt(0, lerp(55, 85, k), 0); return { pos: p, look: l }; })
     .follow(T0(9), (t, u) => { const y = buildY(t); const p = crackPt(lerp(-10, 10, u), y - 2, DP + 30), l = crackPt(0, y + 4, 1); return { pos: p, look: l }; })
-    .follow(T0(10), (t, u) => { const k = ease.cruise(u); const c = crackPt((pf0.u + pf1.u) / 2, (pf0.y + pf1.y) / 2, 1.2); const p = crackPt(lerp(-9, 8, k), lerp(pf0.y + 11, pf0.y + 5, k), DP + lerp(12, 8, k)); return { pos: p, look: [c[0], c[1] + 0.5, c[2]] }; })
-    .follow(T0(11), (t, u) => { const k = ease.cruise(u); const l = upWalk(sMeet); const p = crackPt(lerp(16, -16, k), l[1] + lerp(4, 12, k), DP + lerp(15, 12, k)); return { pos: p, look: [l[0], l[1] + 1.5, l[2]] }; })
+    .follow(T0(10), (t, u) => { const k = ease.cruise(u); const c = crackPt((pf0.u + pf1.u) / 2, (pf0.y + pf1.y) / 2, 1.2); const p = crackPt(lerp(-15, 13, k), lerp(pf0.y + 12, pf0.y + 4, k), DP + lerp(11, 8, k)); return { pos: p, look: [c[0], c[1] + 0.5, c[2]] }; })
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u); const l = upWalk(sMeet); const p = crackPt(lerp(12, -12, k), l[1] + lerp(3, 13, k), DP + lerp(19, 15, k)); return { pos: p, look: [l[0], l[1] + 1.5, l[2]] }; })
     .follow(T0(13), (t, u) => { const k = 0.3 * u + 0.7 * ease.inOut(u), s = lerp(0.1, 0.93, k); const q = upWalk(s), a = upWalk(Math.min(1, s + 0.04)); return { pos: [q[0] * 0.5, q[1] + 6, q[2] + 17], look: [a[0] * 0.5, a[1] + 1, a[2]] }; })
-    .follow(T0(14), (t, u) => { const k = ease.cruise(u), a = lerp(0.75, -0.05, k), d = lerp(19, 15, k); return { pos: [Math.sin(a) * d, TOP + lerp(3.4, 2.8, k), Math.cos(a) * d], look: [GS[0], TOP + 1.6, GS[2]] }; })
+    .follow(T0(14), (t, u) => { const k = ease.cruise(u), a = lerp(1.1, -0.35, k), d = lerp(9.5, 7.5, k); return { pos: [GS[0] + Math.sin(a) * d, TOP + lerp(3.4, 3.0, k), GS[2] + Math.cos(a) * d], look: [GS[0], TOP + 3.0, GS[2]] }; })
     .follow(T0(15), (t, u) => { const k = ease.cruise(u), a = lerp(-0.7, 0.1, k), d = lerp(24, 120, k); return { pos: [Math.sin(a) * d, TOP + 6 - 40 * k, Math.cos(a) * d], look: [Math.sin(a + 0.5) * 520, LAKE - 20, Math.cos(a + 0.5) * 520] }; })
-    .follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(-0.85, -1.55, k), d = lerp(230, 165, k); return { pos: [Math.sin(a) * d, lerp(70, 95, k), Math.cos(a) * d], look: [Math.sin(-1.27) * 60, 104, Math.cos(-1.27) * 60] }; })
+    .follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(-1.1, -1.42, k), d = lerp(155, 125, k); return { pos: [Math.sin(a) * d, lerp(72, 96, k), Math.cos(a) * d], look: surfPt(-1.27, 104, 0) }; })
     .add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 330, radius2: 235, height: 40, height2: 120, a0: 1.25, a1: -0.15, lookY: 105 }, push: 0, drift: 0 })
     .follow(T0(18), (t, u) => {
       const k = ease.cruise(u), a = PA + lerp(-0.6, -0.15, k) * 0 , d = lerp(9.8, 8.1, k);
       // camera stands on the platform side of Gus, looking out over the lake through him
-      const ang = PA + Math.PI + lerp(0.2, 1.25, k);   // around Gus, starting inside the platform
+      const kk = ease.cruise(clamp((t - T0(18)) / (T1(18) + 0.7 - T0(18)))); const ang = PA + Math.PI + lerp(-0.1, 1.5, kk);   // around Gus, starting inside the platform
       return { pos: [gPer.x + Math.sin(ang) * d, gPer.y + lerp(2.9, 2.6, k), gPer.z + Math.cos(ang) * d], look: [gPer.x + 0.3, gPer.y + 3.0, gPer.z] };
     });
   dir.punch([t200, t1954, t5, t1970, T0(6) + 0.2, T0(9) + 0.7, t650, t740, T0(14) + 2.1, T0(17) + 0.4].filter(x => x != null).map(t => ({ t, amount: 6 })));
@@ -389,7 +392,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // framing check for close shots
   scene.updateMatrixWorld(true);
   const occ = [rk];
-  [[crackPt(-4, pf0.y + 9, DP + 13), crackPt(0, pf0.y + 4, 1.2)], [[Math.sin(0.36) * 21, TOP + 3.4, Math.cos(0.36) * 21], [GS[0], TOP + 1.6, GS[2]]]].forEach(([a, b], n) => { if (!kit.isClear(occ, a, b, 1)) console.error('blocked shot check', n); });
+  [[crackPt(-4, pf0.y + 9, DP + 13), crackPt(0, pf0.y + 4, 1.2)], [[GS[0] + Math.sin(1.1) * 9.5, TOP + 2.6, GS[2] + Math.cos(1.1) * 9.5], [GS[0], TOP + 1.6, GS[2]]]].forEach(([a, b], n) => { if (!kit.isClear(occ, a, b, 1)) console.error('blocked shot check', n); });
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
 
