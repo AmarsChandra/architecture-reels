@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/loser-monologue.mp4` | fakemink "Loser Monologue" ← Moderat "Therapy" | Forensic (current style) | 72% speed, −5.7 st, slowed like a record (the "ahh") |
 | `videos/baklava.mp4` | fakemink "Baklava" ← Camera Can't Lie "Losing You" | Forensic (current style) | 119% speed, +3.5 st set separately; the loop drops 4.2 st at 1:14 |
 | `videos/young-millionaire.mp4` | fakemink "Young Millionaire" ← Michael Jackson "Give In to Me" | Forensic (current style) | 120% speed, +3.2 st, slowed like a record; made with `auto.py` |
 | `videos/crush.mp4` | fakemink "Crush" ← The Hellp "Caustic" | Forensic (current style) | 129% speed, +4.7 st set separately from speed, 8 chops from 4 lines |

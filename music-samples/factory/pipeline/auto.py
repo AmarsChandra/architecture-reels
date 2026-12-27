@@ -118,16 +118,19 @@ json.dump(clips, open(f'{E}/clips.json', 'w'), indent=1)
 st = f'{P:+.1f} st'.replace('-', '−')
 up = 'up' if SP > 1 else 'down'; pdir = 'up' if P > 0 else 'down'
 same_key = abs(P) < 0.25
+tempo_ok = abs(tg / ts / SP - 1) < 0.03   # the BPM numbers only tell the story when the beat itself was sped up/down
+verb, slowed = ('Speed it up', 'SPED UP') if SP > 1 else ('Slow it down', 'SLOWED')
+bpm_s = f'{ts:.0f} BPM' if tempo_ok else ''; bpm_g = f'{tg:.0f} BPM' if tempo_ok else ''
 scenes = [
  {'type': 'card', 'track': 'song', 'audio': 'intro', 'dur': 10.0, 'step': 'THE SONG'},
  {'type': 'card', 'track': 'sample', 'audio': 'sample_src', 'dur': 7.5, 'step': 'THE SAMPLE'},
- {'theme': 'sample', 'step': 'STEP 1', 'audio': 'stretch', 'dur': round(7.5 / SP, 2), 'thumb': 'sample', 'title': f'Speed it {up}' if abs(SP - 1) > 0.02 else 'Same speed',
-  'panels': [{'label': M['sample']['artist'].upper(), 'tag': 'ORIGINAL', 'color': 'sample', 'peaks': 'sample_src', 'len': 7.5, 'range': f'{ts:.0f} BPM', 'playhead': False},
-             {'label': M['sample']['artist'].upper(), 'tag': f'SPED {up.upper()}' if SP != 1 else 'SAME SPEED', 'color': 'song', 'peaks': 'stretch', 'range': f'{tg:.0f} BPM'}],
-  'stats': [['SPEED', f'{pct}%', 'song'], ['TEMPO', f'{ts:.0f} → {tg:.0f}']], 'fader': 0.3},
+ {'theme': 'sample', 'step': 'STEP 1', 'audio': 'stretch', 'dur': round(7.5 / SP, 2), 'thumb': 'sample', 'title': verb if abs(SP - 1) > 0.02 else 'Same speed',
+  'panels': [{'label': M['sample']['artist'].upper(), 'tag': 'ORIGINAL', 'color': 'sample', 'peaks': 'sample_src', 'len': 7.5, 'range': bpm_s, 'playhead': False},
+             {'label': M['sample']['artist'].upper(), 'tag': slowed if abs(SP - 1) > 0.02 else 'SAME SPEED', 'color': 'song', 'peaks': 'stretch', 'range': bpm_g}],
+  'stats': [['SPEED', f'{pct}%', 'song']] + ([['TEMPO', f'{ts:.0f} → {tg:.0f}']] if tempo_ok else []), 'fader': 0.3},
  {'theme': 'sample', 'step': 'STEP 2', 'audio': 'proc', 'dur': round(7.5 / SP, 2), 'thumb': 'sample',
   'title': 'Same key' if same_key else f'Pitch it {pdir}',
-  'panels': [{'label': M['sample']['artist'].upper(), 'tag': f'SPED {up.upper()}', 'color': 'sample', 'peaks': 'stretch', 'range': f'{pct}%', 'playhead': False},
+  'panels': [{'label': M['sample']['artist'].upper(), 'tag': slowed, 'color': 'sample', 'peaks': 'stretch', 'range': f'{pct}%', 'playhead': False},
              {'label': M['sample']['artist'].upper(), 'tag': f'AS {M["song"]["artist"].upper()} USES IT', 'color': 'song', 'peaks': 'proc', 'range': st}],
   'stats': [['SPEED', f'{pct}%'], ['PITCH', st, 'song']], 'fader': 0.6},
  {'theme': 'song', 'step': 'STEP 3', 'audio': 'ab', 'dur': 8.0, 'thumb': 'song', 'title': 'Side by side',
@@ -136,8 +139,8 @@ scenes = [
   'fader': [[round(4 * 60 / tg * k, 3), k % 2] for k in range(0, 9)]},
  {'type': 'card', 'track': 'song', 'audio': 'outro', 'dur': 10.0, 'step': 'IN THE SONG'},
  {'theme': 'song', 'step': 'RECAP', 'audio': 'outro', 'dur': 9.0, 'thumb': 'sample', 'title': f'{pct}% · {st}',
-  'panels': [{'label': M['sample']['artist'].upper(), 'tag': M['sample']['title'].upper(), 'color': 'sample', 'peaks': 'sample_src', 'len': 7.5, 'range': f'{ts:.0f} BPM', 'playhead': False},
-             {'label': M['song']['artist'].upper(), 'tag': M['song']['title'].upper(), 'color': 'song', 'peaks': 'outro', 'range': f'{tg:.0f} BPM'}],
+  'panels': [{'label': M['sample']['artist'].upper(), 'tag': M['sample']['title'].upper(), 'color': 'sample', 'peaks': 'sample_src', 'len': 7.5, 'range': bpm_s, 'playhead': False},
+             {'label': M['song']['artist'].upper(), 'tag': M['song']['title'].upper(), 'color': 'song', 'peaks': 'outro', 'range': bpm_g}],
   'stats': [['SPEED', f'{pct}%', 'song'], ['PITCH', st, 'song']], 'cta': 'Which beat should I take apart next?', 'fader': [[0, 1], [4, 0.5]]},
 ]
 ep = {'fps': 30, 'tracks': {w: {'title': M[w]['title'], 'artist': M[w]['artist'], 'meta': f"{M[w]['year']} · {round(ts if w == 'sample' else tg)} BPM",
@@ -146,6 +149,7 @@ ep = {'fps': 30, 'tracks': {w: {'title': M[w]['title'], 'artist': M[w]['artist']
 json.dump(ep, open(f'{E}/episode.json', 'w'), indent=1, ensure_ascii=False)
 open(f'{E}/caption.txt', 'w').write(
     f"{M['song']['artist']}'s {M['song']['title']} is built on {M['sample']['artist']}'s {M['sample']['title']} 👀 "
-    f"{pct}% speed ({ts:.0f} → {tg:.0f} BPM), {st if not same_key else 'same key'}. Which beat should I take apart next? 👇\n\n"
+    f"{pct}% speed" + (f" ({ts:.0f} → {tg:.0f} BPM)" if tempo_ok else '') + ", "
+    f"{st if not same_key else 'same key'}. Which beat should I take apart next? 👇\n\n"
     f"#{M['song']['artist'].replace(' ', '').lower()} #samplebreakdown #producer #beatmaking\n")
 print('wrote analysis.json, clips.json, episode.json, caption.txt')
