@@ -18,10 +18,10 @@ function skyTexture(top, horizon) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
-export function createStage(size = 1080) {
+export function createStage(size = 1080, height = size) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1);
-  renderer.setSize(size, size);
+  renderer.setSize(size, height);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -45,7 +45,7 @@ export function createStage(size = 1080) {
   Object.assign(sun.shadow.camera, { left: -230, right: 230, top: 230, bottom: -230, near: 10, far: 700 });
   scene.add(sun, sun.target);
 
-  const camera = new THREE.PerspectiveCamera(50, 1, 0.3, 3000);
+  const camera = new THREE.PerspectiveCamera(50, size / height, 0.3, 3000);
 
   // time-of-day blend: 0 = midday, 1 = golden hour
   const day = { sky: new THREE.Color(PALETTE.sky), hor: new THREE.Color(PALETTE.skyHorizon), sun: new THREE.Color(0xfff6e8) };

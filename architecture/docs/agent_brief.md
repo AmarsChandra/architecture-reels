@@ -5,7 +5,7 @@ You are building one reel project in an existing video factory at /home/user/ree
 **First, check for duplicates:** if `buildings/` already has this same building under another name (e.g. `casa-mila` vs `la-pedrera`), stop immediately and report that instead of building it.
 
 ## Context
-The factory makes 60–80 s square "you are the architect" explainer reels in low-poly 3D: fast TTS voiceover, 1–3 word captions, the building revealed only at the end. Read these first, closely:
+The factory makes 60–80 s vertical 9:16 (1080×1920, YouTube Shorts) "you are the architect" explainer reels in low-poly 3D: fast TTS voiceover, 1–3 word captions, the building revealed only at the end. Read these first, closely:
 - `docs/how-it-works.md`: pipeline, retention rules, how to make the next video.
 - Example projects (copy their structure: world setup, per-sentence beats via `T0(i)`, Director shot list, punches, sfx): `buildings/habitat-67/` (reference), `buildings/morpheus-hotel/`, `buildings/the-interlace/`, `buildings/copenhill/`, `buildings/louvre-pyramid/`. Their `lib.js` files have helpers you may copy.
 - `factory/engine/kit.js`, `factory/engine/anim.js`, `factory/engine/style.js`: parts, camera, house style.
@@ -38,10 +38,11 @@ Create `buildings/SLUG/` with `facts.json`, `script.json`, `scene.js` (+ optiona
    - Use `kit.isClear()` so close shots aren't blocked.
    - Labels and bubbles must stay inside the frame and readable. The engine slides overlays back in, but oversized or detached labels are your problem; `render.js` warns about clipping.
    - Labels must never be hidden behind geometry or overlap each other. After building the scene, run `scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; })` so labels draw on top, and give any two labels that are visible at the same time at least one label-height of vertical gap. Check every label moment in your stills.
-   - The final render burns captions into a band across the middle of the frame (about 42–58% of the height). Keep titles, subtitles, labels and speech bubbles out of that band, above or below it. The reveal subtitle especially must not sit on the caption line. The same goes for Gus in the final shot (from "Follow" to the end): keep him large (at least about 15% of frame width) and above or below the band, with the camera moving toward or alongside him, never pulling away, and the "Next?" bubble beside his head.
+   - **Frame is 9:16 portrait (1080×1920).** The fov you set (Director shots, `cam.fov`) is the HORIZONTAL field of view; the engine widens the vertical view to fill the tall frame. So a framing that worked in a square is fully visible, with extra sky above and ground below. Use that height: tall subjects, towers and vertical camera moves read best. Make sure sets don't show unfinished edges or empty voids above or below (extend ground/dioramas, keep the sky clean), and put labels in the upper part of the frame (about 12–35% height).
+   - The final render burns captions into a band across the middle of the frame (about 45–55% of the height). Keep titles, subtitles, labels and speech bubbles out of that band, above or below it. The reveal subtitle especially must not sit on the caption line. The same goes for Gus in the final shot (from "Follow" to the end): keep him large (18–30% of frame width, body centre at about 58–72% of frame height, feet visible) and with his head below the band, with the camera moving toward or alongside him, never pulling away, and the "Next?" bubble beside his head.
    - Don't edit `factory/` or other projects. Don't import across projects. Prefix shared-scratchpad files with `SLUG-`.
 5. **Check**
-   - Framing stills: `node factory/tools/render.js SLUG --stills <times> --size 540`. Tile them with ffmpeg and look with Read; fix anything off-screen, blocked, tiny or unreadable.
+   - Framing stills: `node factory/tools/render.js SLUG --stills <times> --size 540` (gives 540×960 portrait stills). Tile them with ffmpeg and look with Read; fix anything off-screen, blocked, tiny or unreadable.
    - Motion preview: `node factory/tools/render.js SLUG --size 360 --out /tmp/claude-0/s/133926855684/scratchpad/prev-SLUG.mp4`, then `python3 -I factory/tools/preview_qa.py SLUG <that file>`.
    - Targets: mean ≥ 4.5, dead ≤ 6%, first 3 s ≥ 5.0 (the 1080 render measures lower than 360 previews), no sentence flagged, no clip warnings.
    - At most 3 preview rounds, and only one render at a time.

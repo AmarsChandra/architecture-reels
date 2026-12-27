@@ -1,0 +1,75 @@
+{
+ "building": "Cinque Terre terraces",
+ "city": "Liguria, Italy",
+ "architect": "Generations of local farmers and builders",
+ "year": "terracing mostly from the 12th century onward",
+ "facts": [
+  {
+   "claim": "Five villages (Monterosso, Vernazza, Corniglia, Manarola, Riomaggiore) on a steep stretch of the Ligurian coast; UNESCO World Heritage cultural landscape since 1997",
+   "value": 5,
+   "source": "https://whc.unesco.org/en/list/826/"
+  },
+  {
+   "claim": "Problem: slopes too steep to farm. Solution: the hillsides were almost completely reshaped into narrow terraces held up by dry-stone walls; terraces run from near sea level up to about 400 m",
+   "source": "https://whc.unesco.org/en/list/826/ ; https://rd.springer.com/chapter/10.1007/978-3-319-26194-2_20"
+  },
+  {
+   "claim": "The Cinque Terre National Park describes the terraces as a network of about 6,729 km of dry-stone walls (older estimates range from 2,000 to 6,700 km)",
+   "value": 6729,
+   "source": "https://www.parconazionale5terre.it/page.php?id=103 ; https://www.irishtimes.com/news/saving-paradise-from-itself-1.493908"
+  },
+  {
+   "claim": "Spoken as 'about six thousand seven hundred kilometres' (rounded from the park's 6,729 km)",
+   "value": 6700,
+   "derived": true,
+   "source": "https://www.parconazionale5terre.it/page.php?id=103"
+  },
+  {
+   "claim": "Walls are dry stone: local sandstone stacked without mortar; if not continuously maintained the system declines fast",
+   "source": "https://www.parconazionale5terre.it/page.php?id=103"
+  },
+  {
+   "claim": "Problem: water pressure behind a retaining wall. Solution: in a mortarless (dry-stack) wall water passes freely through the joints, relieving pressure",
+   "source": "https://www.jlconline.com/how-to/foundations/building-a-stone-retaining-wall_o ; https://www.finehomebuilding.com/project-guides/foundations-and-masonry-work/general-prep-for-a-dry-stack-retaining-wall"
+  },
+  {
+   "claim": "Problem: the soil pushes the wall outward. Solution: dry-stone retaining walls are built with a batter, leaning back into the slope they hold",
+   "source": "https://www.jlconline.com/how-to/foundations/building-a-stone-retaining-wall_o"
+  },
+  {
+   "claim": "Problem: rain runs off steep slopes and erodes soil. Solution: terraces cut the slope into flat steps that slow runoff and hold soil; terraced landscapes act as nature-based solutions against erosion",
+   "source": "https://www.mdpi.com/2071-1050/11/1/235 ; https://webgate.ec.europa.eu/life/publicWebsite/project/LIFE18-CCA-IT-001145/using-dry-stone-walls-as-a-multi-purpose-climate-change-adaptation-tool"
+  },
+  {
+   "claim": "Problem: carrying grapes up and down the terraces on foot. Solution: small rack-and-pinion monorails (a single toothed rail with a motor cart) were installed from about the 1980s",
+   "source": "https://atlasobscura.com/articles/cinque-terre-terraces ; https://frametoframe.ca/2019/03/cinque-terre-grape-harvest-by-monorail-amazed-us/ ; https://www.nationalgeographic.com/travel/article/cinque-terre-vineyards-ecotourism-overtourism"
+  },
+  {
+   "claim": "Problem: no flat land in the villages. Solution: tall, slender 'tower houses' in pastel colours, packed tightly and stacked up the rock along narrow stepped lanes",
+   "source": "https://www.summerinitaly.com/guide/vernazza ; https://www.italia.it/en/liguria/la-spezia/vernazza"
+  },
+  {
+   "claim": "Farming declined over the 20th century and most terraces were abandoned (a local winemaker quoted by National Geographic: 95 percent over the past century)",
+   "value": 95,
+   "source": "https://www.nationalgeographic.com/travel/article/cinque-terre-vineyards-ecotourism-overtourism"
+  },
+  {
+   "claim": "On 25 October 2011 more than 500 mm of rain fell in just six hours over the La Spezia area; Vernazza and Monterosso were worst hit by floods and debris flows",
+   "value": 2011,
+   "source": "https://www.vigilfuoco.it/chi-siamo/memoria-storica/notizie-storiche/alluvione-delle-cinque-terre-del-2011 ; https://whc.unesco.org/en/soc/1908"
+  },
+  {
+   "claim": "Rainfall figure used: over 500 mm in 6 hours",
+   "value": 500,
+   "source": "https://www.vigilfuoco.it/chi-siamo/memoria-storica/notizie-storiche/alluvione-delle-cinque-terre-del-2011"
+  },
+  {
+   "claim": "Abandoned, poorly maintained terraces were the most susceptible to shallow landslides in the 2011 event; lack of maintenance of dry-stone terraces was identified as a main cause of failure",
+   "source": "https://meetingorganizer.copernicus.org/EGU2015/EGU2015-6656-1.pdf ; https://iris.unimore.it/bitstream/11380/1000313/6/Galve_et_al_2015_Accepted%20manuscript.pdf"
+  },
+  {
+   "claim": "Restoring and maintaining dry-stone walls is now promoted as slope protection and climate adaptation (EU LIFE project in the Cinque Terre National Park)",
+   "source": "https://webgate.ec.europa.eu/life/publicWebsite/project/LIFE18-CCA-IT-001145/using-dry-stone-walls-as-a-multi-purpose-climate-change-adaptation-tool"
+  }
+ ]
+}

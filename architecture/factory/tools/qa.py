@@ -78,5 +78,5 @@ if os.path.exists(cf):
     secs=sorted({int(x) for x in json.load(open(cf))})
     chk(len(secs)<=3,f"labels clipped at frame edge in {len(secs)} s (<=3)"+(f": {secs}" if secs else ""))
 sheet=f"{p}/qa_sheet.jpg"
-subprocess.run(["ffmpeg","-v","error","-y","-i",v,"-vf",f"fps={30/d:.4f},scale=300:300,tile=6x5","-frames:v","1",sheet])
+subprocess.run(["ffmpeg","-v","error","-y","-i",v,"-vf",f"fps={30/d:.4f},scale=300:-2,tile=6x5","-frames:v","1",sheet])
 print("contact sheet:",sheet);sys.exit(0 if ok else 1)

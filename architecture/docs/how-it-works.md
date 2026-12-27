@@ -9,7 +9,7 @@ python3 factory/make.py habitat-67                 # lint → voice → captions
 python3 factory/make.py habitat-67 --from render   # re-run from a stage after editing scene.js
 python3 factory/make.py habitat-67 --handle @you   # adds the corner watermark
 ```
-Output: `videos/<slug>.mp4` (1080×1080, 30 fps, −15 LUFS) and `videos/<slug>.caption.txt` (caption + hashtags).
+Output: `videos/<slug>.mp4` (1080×1920 vertical 9:16, 30 fps, −15 LUFS) and `videos/<slug>.caption.txt` (caption + hashtags).
 
 ## Batch rendering
 

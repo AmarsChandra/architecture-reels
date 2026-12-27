@@ -9,7 +9,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const T0 = i => S[i].t0, T1 = i => S[i].t1, D = i => S[i].t1 - S[i].t0;
   const updaters = [], sfx = [];
   const on = f => updaters.push(f);
-  const DEBUG = true;
+  const DEBUG = false;
 
   // ---------------- textures / materials ----------------
   const stTower = L.stoneTex(rng, [196, 176, 142], '#6a5a46', 11, 6, 3);
@@ -64,13 +64,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const addT = (x, z, W, h1, h2, kind = 'gen', extra = {}) => { const t = { x, z, W, h1, h2, kind, ...extra }; towers.push(t); return t; };
   const N1 = addT(27.5, 7, 7, 38, 38, 'n1'), N2 = addT(14, 20, 6, 34, 34, 'n2');
   const TGt = addT(TG.x, TG.z, TG.W, 24, 24, 'tg');
-  const RG = addT(-40, -80, 7, 45, 51, 'gen', { surv: true });
+  const RG = addT(-20, -78, 7, 45, 51, 'gen', { surv: true });
   const TA = addT(40, -40, 6, 30, 30, 'twin'), TB = addT(50, -40, 6, 30, 30, 'twin');
   // hook risers along the main street
   const hookXs = [-92, -80, -66, -48, -34, -20];
   hookXs.forEach((x, i) => addT(x, i % 2 ? -11 : 11, 6.5, 0, 34 + (i * 7) % 18, 'hook', { h1: 36 + (i * 5) % 12, rise: 0.15 + i * 0.42 }));
   const rT = rng(72);
-  const keepOut = [[[-10, -24], [6, -7]], [[2, -9], [1, -11]], [[18, -80], [30, -70]], [[44, -51], [42, -48]], [[70, -175], [35, -125]], [[-28, -66], [-29, -60]]];
+  const keepOut = [[[-10, -24], [6, -7]], [[2, -9], [1, -11]], [[18, -80], [30, -70]], [[44, -51], [42, -48]], [[70, -175], [35, -125]], [[-28, -66], [-29, -60]], [[-28, -115], [-58, -55]], [[60, -175], [-28, -115]]];
   const segD = (x, z, [a, b]) => { const dx = b[0] - a[0], dz = b[1] - a[1], L2 = dx * dx + dz * dz || 1; const k = clamp(((x - a[0]) * dx + (z - a[1]) * dz) / L2); return Math.hypot(x - a[0] - k * dx, z - a[1] - k * dz); };
   let guard = 0;
   while (towers.length < 71 && guard++ < 5000) {
@@ -152,7 +152,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // street life
   const walkers = [];
   for (let i = 0; i < 46; i++) { const side = i % 2 ? 1 : -1; walkers.push({ p: kit.person(scene, [0, 0, 0]), x0: (i * 41) % 240, z: side * (1.6 + (i % 3) * 0.8), v: side * (1.1 + (i % 4) * 0.25) }); }
-  const plazaPeople = kit.crowd(scene, 22, [PZ.x - 18, PZ.z - 16, PZ.x + 18, PZ.z + 18], 0, 8).filter(p => Math.hypot(p.position.x - PZ.x, p.position.z - PZ.z) > 5 && !(Math.abs(p.position.x - PZ.x) < 6 && p.position.z < PZ.z));
+  const plazaPeople = kit.crowd(scene, 22, [PZ.x - 18, PZ.z - 16, PZ.x + 18, PZ.z + 18], 0, 8).filter(p => { const ok = Math.hypot(p.position.x - PZ.x, p.position.z - PZ.z) > 5 && !(Math.abs(p.position.x - PZ.x) < 11 && p.position.z < PZ.z); if (!ok) p.parent.remove(p); return ok; });
   const carts = [];
   for (let i = 0; i < 5; i++) carts.push({ c: L.cart(kit, scene, i % 2 ? 0xd9c9a8 : 0xc9b48a), x0: i * 52, v: i % 2 ? -2.2 : 2.6, z: i % 2 ? 2.6 : -2.6 });
 
@@ -252,11 +252,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const limPlane = new THREE.Mesh(new THREE.CircleGeometry(120, 32), limM); limPlane.rotation.x = -Math.PI / 2; limPlane.position.y = LIM; limit.add(limPlane);
   const limLineM = kit.mat(0xff3b2e, { unique: true, emissive: 0xff2a1a, emissiveIntensity: 0.8 });
   for (let k = -100; k <= 100; k += 25) { const half = Math.sqrt(Math.max(0, 120 * 120 - k * k)); kit.rod(limit, [-half, LIM, k], [half, LIM, k], 0.18, 0, { material: limLineM }); kit.rod(limit, [k, LIM, -half], [k, LIM, half], 0.18, 0, { material: limLineM }); }
-  kit.rod(limit, [TA.x - 30, LIM, TA.z], [TA.x + 30, LIM, TA.z], 0.12, 0, { material: limLineM });
+  const gagLine = kit.rod(scene, [TA.x - 40, LIM, TA.z + 2.5], [TA.x + 40, LIM, TA.z + 2.5], 0.16, 0, { material: limLineM }); gagLine.visible = false;
   limit.visible = false;
   scene.add(camera);
-  const scr = L.scroll(camera, ['TOWN RULE', 'No tower taller', "than the town's"], 8.4, 4.6);
-  scr.position.set(0, 7.9, -20); scr.visible = false;
+  const scr = L.scroll(camera, ['TOWN RULE', 'No tower taller', "than the town's"], 13, 7.2);
+  scr.position.set(0, 12.6, -20); scr.visible = false;
 
   // Gus
   const gus = kit.pigeon(scene, 1.4); gus.visible = false;
@@ -267,18 +267,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lab = (txt, p, h, o) => { const s = kit.label(scene, txt, p, h, o); s.visible = false; return s; };
   const warn2 = lab('!', [HX - 4.5, 7, HZ - HW / 2 - 1], 2.6, { color: '#ff4a2e', stroke: '#ffffff' });
   const lSolid = lab('SOLID  5–6 m', [HX, 9.5, HZ - HW / 2 - 1], 1.5);
-  const lWall = lab('WALLS 2 m+', [HX - 1.8, 15.8, HZ - 3], 0.75);
-  const lRoom = lab('ROOM ~1 m', [HX, 15.0, HZ + 2.2], 0.75);
-  const bWhat = kit.bubble(scene, 'Now what?', [HX + 1.2, 23.3, HZ - 1], 1.5); bWhat.visible = false;
-  const warn8 = lab('!', [HX, 5.2, HZ - HW / 2 - 0.5], 1.6, { color: '#ff4a2e', stroke: '#ffffff' });
+  const lWall = lab('WALLS 2 m+', [HX - 1.2, 17.0, HZ - 1.5], 1.0);
+  const lRoom = lab('ROOM ~1 m', [HX + 0.3, 19.3, HZ], 1.0);
+  const bWhat = kit.bubble(scene, 'Now what?', [HX + 1.2, 24.6, HZ - 1], 1.5); bWhat.visible = false;
+  const warn8 = lab('!', [HX, 7.6, HZ - HW / 2 - 0.5], 1.6, { color: '#ff4a2e', stroke: '#ffffff' });
   const bKnock = kit.bubble(scene, 'Knock knock!', [0, 0, 0], 0.9); bKnock.visible = false;
   const l72 = lab('72 TOWERS', [0, 100, 0], 18);
   const lLimit = lab('LIMIT', [10, LIM + 8, -80], 9, { color: '#ff6a55' });
-  const l54 = lab('54 m', [TG.x, LIM + 10, TG.z], 9);
-  const l1311 = lab('1311', [TG.x, LIM + 22, TG.z], 8);
+  const l54 = lab('54 m', [TG.x, LIM + 12, TG.z], 13);
+  const l1311 = lab('1311', [TG.x, LIM + 27, TG.z], 11);
   const lUnder = lab('JUST UNDER', [(TA.x + TB.x) / 2, LIM + 7, TA.z], 4.5);
   const warnG = lab('!', [0, 0, 0], 1.4, { color: '#ff4a2e', stroke: '#ffffff' });
-  const l14 = lab('14 LEFT', [0, 90, 0], 16);
+  const l14 = lab('14 LEFT', [0, 60, 0], 16);
   const title = lab('SAN GIMIGNANO', [0, 0, 0], 24);
   const sub = lab('Tuscany · Italy', [0, 0, 0], 11);
   const nextB = kit.bubble(scene, 'Next?', [0, 0, 0], 0.9); nextB.visible = false;
@@ -323,7 +323,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // street life (hide anything right in front of the lens)
     dir.apply(t); const cp = camera.position;
-    walkers.forEach((w, i) => { w.p.position.set(wrap(w.x0 + w.v * t, -118, 118), Math.abs(Math.sin(t * 8 + i)) * 0.08, w.z); w.p.visible = w.p.position.distanceTo(cp) > 4.5; });
+    walkers.forEach((w, i) => { w.p.position.set(wrap(w.x0 + w.v * t, -118, 118), Math.abs(Math.sin(t * 8 + i)) * 0.08, w.z); w.p.visible = w.p.position.distanceTo(cp) > 7; });
     carts.forEach((c, i) => { c.c.position.set(wrap(c.x0 + c.v * t, -115, 115), 0, c.z); c.c.rotation.y = c.v > 0 ? 0 : Math.PI; c.c.userData.step(t + i); c.c.visible = c.c.position.distanceTo(cp) > 7; });
     plazaPeople.forEach((p, i) => { p.position.y = Math.abs(Math.sin(t * 6 + i)) * 0.1; });
     family.forEach((p, i) => { p.position.y = Math.abs(Math.sin(t * 7 + i)) * 0.12; });
@@ -352,7 +352,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const shown = c < Math.ceil(top - 1e-6);
       cc.g.visible = shown;
       if (!shown) return;
-      const drop = c >= top - 1 && t < T0(7) + 0.1 && t >= T0(1) ? (1 - (top - c)) * 3 : 0;
+      const drop = c >= top - 1 && t < T0(7) + 0.1 && t >= T0(1) ? (1 - (top - c)) * 1.5 : 0;
       cc.g.position.y = c * CH + Math.max(0, drop);
       setThick(cc, lerp(0.5, cc.fin, thickK));
       cc.walls.forEach(w => (w.material = c < 3 && t >= T0(3) && t < T0(5) ? solidM : heroM));
@@ -407,7 +407,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       p.position.set(x, Math.abs(Math.sin(t * 8 + i)) * 0.12, 1.2 + (i % 2) * 1.0); p.rotation.y = 0;
     });
     showPop(warn8, t, T0(8) + 1.6, T0(9));
-    bKnock.position.set(rivals[0].position.x - 0.4, 2.3, rivals[0].position.z); showPop(bKnock, t, T0(8) + 2.0, T0(9));
+    bKnock.position.set(rivals[0].position.x - 0.4, 4.6, rivals[0].position.z); showPop(bKnock, t, T0(8) + 2.0, T0(9));
     upDoor.visible = t >= T0(9);
     stairPiv.visible = t >= T0(9) && t < T0(10) + 0.1;
     const pull = prog(t, T0(9) + 1.4, 1.4, ease.inOut);
@@ -424,7 +424,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     showPop(l72, t, (at(/^72/) ?? T0(12) + 1.5) - 0.2, T0(13));
     scr.visible = t >= T0(13) + 0.1 && t < T0(14);
     scr.userData.unroll(prog(t, T0(13) + 0.2, 1.0, ease.out));
-    limit.visible = t >= T0(13) + 0.8 && t < T0(17) + 1.5;
+    limit.visible = t >= T0(13) + 0.8 && t < T0(17) + 1.5; limPlane.visible = !(t >= T0(16) && t < T0(17)); if (t >= T0(16) && t < T0(17)) limit.visible = false; gagLine.visible = t >= T0(16) && t < T0(17);
     limM.opacity = 0.13 * prog(t, T0(13) + 0.8, 0.5) * (1 - prog(t, T0(17) + 0.5, 1.0));
     limLineM.emissiveIntensity = 0.8 + (t >= T0(16) ? 2.2 * Math.max(0, Math.sin((t - T0(16) - 2.0) * 9)) * (t < T0(16) + 3.2 ? 1 : 0) : 0);
     lLimit.visible = false;
@@ -439,8 +439,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.scale.setScalar(1.4 * (1 + 0.95 * puff));
       gus.position.set(TA.x + (1 - land) * 8, 51 + (1 - land) * 6, TA.z - 0.6 - (1 - land) * 3);
       gus.rotation.set(0, 1.0 + Math.sin(t * 3) * 0.08 * (land >= 1), 0);
-      if (land < 0.98) gus.userData.flap(t, true); else gWings.forEach(w => (w.rotation.x = (0.15 + 0.6 * puff) * w.userData.side));
-      warnG.position.set(TA.x + 2.2, LIM + 1.4, TA.z - 1); showPop(warnG, t, T0(16) + 2.0, T0(16) + 3.3);
+      if (land < 0.98) gus.userData.flap(t, true); else gWings.forEach(w => (w.rotation.x = (1.05 - 0.9 * puff) * w.userData.side));
+      warnG.position.set(TA.x + 2.2, LIM + 5.6, TA.z - 1); showPop(warnG, t, T0(16) + 2.0, T0(16) + 3.3);
     } else if (t >= T0(19) - 0.02) {
       gOn = true; gus.scale.setScalar(1.8);
       gus.position.set(GF.x, GF.y + Math.abs(Math.sin(t * 4)) * 0.04, GF.z);
@@ -460,10 +460,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   function at(re) { return (Wd.find(w => re.test(w.w)) || {}).s; }
   const dir = new Director(camera);
   const G = GF, A = TA;
-  dir.add({ t0: 0, from: { pos: [-100, 3.0, 0], look: [-70, 8, 0.5] }, to: { pos: [-8, 4.5, -1], look: [N1.x, 18, N1.z] }, ease: ease.linear, push: 0, drift: 0 })
-    .add({ t0: T0(1), from: { pos: [-10, 20, -24], look: [HX, 24, HZ] }, to: { pos: [6, 3.2, -7], look: [HX, 3, HZ] }, ease: ease.inOut, push: 0, drift: 0.35 })
+  dir.add({ t0: 0, from: { pos: [-114, 2.7, 1.3], look: [-84, 7, 1.6] }, to: { pos: [-8, 4.5, -1], look: [N1.x, 18, N1.z] }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: T0(1), from: { pos: [3, 22, -26], look: [HX, 24, HZ] }, to: { pos: [7, 3.2, -6.5], look: [HX, 3, HZ] }, ease: ease.inOut, push: 0, drift: 0.35 })
     .add({ t0: T0(3), orbit: { center: [HX, 0, HZ], radius: 17, radius2: 13, height: 9, height2: 11, a0: 2.3, a1: 3.9, lookY: 5 }, push: 0 })
-    .add({ t0: T0(4), from: { pos: [HX + 7, 27, HZ - 10], look: [HX, 12.5, HZ] }, to: { pos: [HX + 2.5, 22, HZ - 4.5], look: [HX, 12.5, HZ] }, push: 0, drift: 0.6 })
+    .add({ t0: T0(4), from: { pos: [HX + 6, 22, HZ - 12], look: [HX, 12.8, HZ] }, to: { pos: [HX + 3, 20, HZ - 8.5], look: [HX, 12.6, HZ] }, push: 0, drift: 0.6 })
     .add({ t0: T0(5), orbit: { center: [HX, 20, HZ], radius: 13, radius2: 10, height: 3, height2: 5, a0: 3.7, a1: 2.6, lookY: 1.5 }, push: 0 })
     .add({ t0: T0(6), from: { pos: [HX - 12, 14, HZ - 16], look: [HX, 20, HZ] }, to: { pos: [HX - 13, 46, HZ - 17], look: [HX, 46, HZ] }, ease: ease.inOut, push: 0, drift: 0.4 })
     .add({ t0: T0(7), orbit: { center: [HX, 0, HZ], radius: 24, radius2: 19, height: 9, height2: 22, a0: 3.4, a1: 2.3, lookY: 17 }, push: 0 })
@@ -473,10 +473,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(11), orbit: { center: [0, 0, 0], radius: 175, radius2: 150, height: 25, height2: 135, a0: 2.7, a1: 3.9, lookY: 26 }, push: 0 })
     .add({ t0: T0(13), from: { pos: [60, 62, -175], look: [-15, 56, -40] }, to: { pos: [-28, 34, -115], look: [TG.x, 44, TG.z] }, ease: ease.inOut, push: 0, drift: 0.3 })
     .add({ t0: T0(15), from: { pos: [A.x - 22, 34, A.z - 40], look: [A.x + 4, 38, A.z] }, to: { pos: [A.x - 10, 50, A.z - 30], look: [A.x + 4, 50, A.z] }, push: 0, drift: 0.4 })
-    .add({ t0: T0(16), from: { pos: [A.x + 4, LIM - 0.6, A.z - 11], look: [A.x, LIM - 1.6, A.z] }, to: { pos: [A.x + 2.2, LIM - 1.2, A.z - 8], look: [A.x, LIM - 1.4, A.z] }, ease: ease.linear, push: 0, drift: 0.5 })
+    .add({ t0: T0(16), from: { pos: [A.x + 4, LIM - 0.3, A.z - 11], look: [A.x, LIM + 3.0, A.z] }, to: { pos: [A.x + 2.2, LIM - 0.6, A.z - 8], look: [A.x, LIM + 2.4, A.z] }, ease: ease.linear, push: 0, drift: 0.5 })
     .add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 150, radius2: 125, height: 125, height2: 85, a0: 1.3, a1: 0.3, lookY: 10 }, push: 0 })
     .add({ t0: T0(18), from: { pos: [70, 22, -175], look: [-10, 40, 0] }, to: { pos: [35, 16, -125], look: [-10, 42, 0] }, ease: ease.linear, push: 0, drift: 0.35 })
-    .add({ t0: T0(19), from: { pos: [G.x + 2.2, G.y + 2.1, G.z - 15.5], look: [G.x + 0.2, G.y + 4.0, G.z] }, to: { pos: [G.x + 1.6, G.y + 2.0, G.z - 12.5], look: [G.x + 0.15, G.y + 3.45, G.z] }, ease: ease.linear, push: 0, drift: 0.25 });
+    .add({ t0: T0(19), from: { pos: [G.x + 2.2, G.y + 2.1, G.z - 15.5], look: [G.x + 0.2, G.y + 4.55, G.z] }, to: { pos: [G.x + 1.6, G.y + 2.0, G.z - 12.5], look: [G.x + 0.15, G.y + 3.95, G.z] }, ease: ease.linear, push: 0, drift: 0.25 });
   dir.punch([T0(2), T0(3), T0(7), at(/^72/), at(/^1311/), at(/^54/), T0(16) + 2.0, at(/^14$/), T0(18) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // sound cues

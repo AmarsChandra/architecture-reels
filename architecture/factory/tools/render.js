@@ -1,4 +1,5 @@
 // Render a project frame-by-frame in headless Chromium and pipe to ffmpeg.
+// Frames are 9:16: --size is the width, height defaults to size*16/9 (1080 -> 1920).
 // node factory/tools/render.js <slug> [--size 1080] [--fps 30] [--from 0] [--to end] [--out file.mp4]
 // node factory/tools/render.js <slug> --stills 1.2,5,9.5 --size 540   -> buildings/<slug>/stills/*.jpg
 const { chromium } = require('playwright');
@@ -9,6 +10,7 @@ const MAP = { '/engine/': 'factory/engine/', '/assets/': 'factory/assets/', '/no
 const args = process.argv.slice(2), slug = args[0];
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i > 0 ? args[i + 1] : d; };
 const size = +opt('size', 1080), fps = +opt('fps', 30);
+const height = +opt('height', Math.round(size * 16 / 9 / 2) * 2); // 9:16 portrait by default
 const types = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.ttf': 'font/ttf' };
 const server = http.createServer((req, res) => {
   let u = decodeURIComponent(req.url.split('?')[0]); for (const [k, v] of Object.entries(MAP)) if (u.startsWith(k)) { u = '/' + v + u.slice(k.length); break; }
@@ -19,10 +21,10 @@ const server = http.createServer((req, res) => {
 (async () => {
   await new Promise(r => server.listen(0, r)); const port = server.address().port;
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const page = await browser.newPage({ viewport: { width: size, height: size } });
+  const page = await browser.newPage({ viewport: { width: size, height } });
   page.on('console', m => { if (m.type() === 'error') console.error('[page]', m.text()); });
   page.on('pageerror', e => console.error('[pageerror]', e.message));
-  await page.goto(`http://localhost:${port}/engine/index.html?project=${slug}&size=${size}`);
+  await page.goto(`http://localhost:${port}/engine/index.html?project=${slug}&size=${size}&height=${height}`);
   await page.waitForFunction('window.ready || window.loadError', null, { timeout: 120000 });
   const err = await page.evaluate('window.loadError'); if (err) { console.error(err); process.exit(1); }
   const meta = await page.evaluate('window.meta');

@@ -1,0 +1,73 @@
+{
+ "building": "Civita di Bagnoregio",
+ "city": "Bagnoregio (Viterbo), Lazio, central Italy",
+ "architect": "none (Etruscan-founded hill town); footbridge 1965",
+ "year": 1965,
+ "facts": [
+  {
+   "claim": "The town sits on a plateau of volcanic tuff (compacted volcanic ash / ignimbrite) over a bed of soft clay and sand",
+   "source": "https://www.npr.org/sections/parallels/2017/10/08/555849964/in-italy-a-medieval-town-confronts-a-double-threat-erosion-and-too-many-tourists"
+  },
+  {
+   "claim": "Problem: the marine clay beneath the tuff slowly slides downhill when wet; exposure of the clay layer intensified erosion in the 19th century",
+   "source": "https://en.wikipedia.org/wiki/Civita_di_Bagnoregio"
+  },
+  {
+   "claim": "Problem: tuff is soft and easily worked (quarried for centuries since Etruscan times) but weak; retreat of the plateau comes from clay deposits plus rock falls and brittle fracturing in the stratified tuff and ignimbrite",
+   "source": "https://rosa.uniroma1.it/rosa02/engineering_geology_environment/article/view/1982"
+  },
+  {
+   "claim": "Two valleys flank the town: the Fossato del Rio Torbido and the Fossato del Rio Chiaro; the badlands (calanchi) are reshaped year after year by erosion",
+   "source": "https://www.italia.it/en/lazio/bagnoregio/valley-of-the-calanchi"
+  },
+  {
+   "claim": "An earthquake on 11 June 1695 triggered a major landslide below the town; the bishop and municipal government relocated to neighbouring Bagnoregio",
+   "source": "https://blogs.agu.org/landslideblog/2016/12/08/civita-di-bagnoregio/"
+  },
+  {
+   "claim": "Landslides, in particular the one after the 1695 earthquake, isolated Civita from the plateau to which it was once united",
+   "source": "https://www.romeartlover.it/Bagnoregio.html"
+  },
+  {
+   "claim": "More than 150 landslide events have been documented from the 15th century to the present day (Margottini and Di Buduo 2016: over 150 events since 1373)",
+   "value": 150,
+   "source": "https://www.isprambiente.gov.it/en/news/civita-di-bagnoregio-ispra-inaugurates-the-new-cliff-monitoring-system"
+  },
+  {
+   "claim": "Problem->solution: the earlier wooden walkway collapsed in 1963 together with the under-scarp wall; a new pre-stressed reinforced-concrete pedestrian bridge was completed in September 1965 (opened 12 September 1965)",
+   "value": [1963, 1965],
+   "source": "https://link.springer.com/article/10.1007/s13349-022-00628-7"
+  },
+  {
+   "claim": "The footbridge is about 300 metres long and is the only way into the town (no cars)",
+   "value": 300,
+   "source": "https://www.italia.it/en/lazio/bagnoregio/bridge-of-civita-di-bagnoregio"
+  },
+  {
+   "claim": "The bridge has 14 simply supported spans of about 19 m; the first five spans from Civita climb at a 20% slope",
+   "value": 20,
+   "source": "https://link.springer.com/article/10.1007/s13349-022-00628-7"
+  },
+  {
+   "claim": "Solution: stabilisation at the cliff edge based on anchored hollow wells underpinned on micropiles, guided by a 1993 rock-fall analysis",
+   "source": "https://flore.unifi.it/handle/2158/383693"
+  },
+  {
+   "claim": "Solution: seven 'structural wells' built underground around the town's perimeter, with hundreds of steel rods attached into the hillside rock to stop it collapsing",
+   "value": 7,
+   "source": "https://news.yahoo.com/italys-dying-town-seeks-unesco-155105193.html"
+  },
+  {
+   "claim": "Solution: anchoring and nailing works at the Casa Greco area carried out from inside the cliff, from deep shafts",
+   "source": "https://www.italianostra.org/wp-content/uploads/Locandina-Civita-singole.pdf"
+  },
+  {
+   "claim": "Solution: a ground-based interferometric radar (GBInSAR) measures changes in surface displacement of the cliff and surrounding slopes over time, for continuous landslide monitoring",
+   "source": "https://www.isprambiente.gov.it/en/news/civita-di-bagnoregio-ispra-inaugurates-the-new-cliff-monitoring-system"
+  },
+  {
+   "claim": "Nicknamed 'the dying town' (la citta che muore)",
+   "source": "https://www.nationalgeographic.com/history/article/tourism-save-italy-dying-town"
+  }
+ ]
+}

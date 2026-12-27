@@ -6,9 +6,14 @@ import * as style from './style.js';
 
 const q = new URLSearchParams(location.search);
 const slug = q.get('project'), size = +(q.get('size') || 1080);
+// Frames are 9:16 portrait (YouTube Shorts / Reels / TikTok). Scenes were written for a square frame:
+// the fov a scene sets is treated as the HORIZONTAL field of view, so everything a square frame showed
+// is still in view, with extra sky and ground above and below. Scene code always sees that logical fov.
+const height = +(q.get('height') || Math.round(size * 16 / 9 / 2) * 2), ASPECT = size / height;
+const realFov = f => THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(f / 2)) / ASPECT));
 try {
   await kit.loadFonts('');
-  const stage = style.createStage(size);
+  const stage = style.createStage(size, height);
   const timing = await (await fetch(`/projects/${slug}/timing.json`)).json();
   const words = await (await fetch(`/projects/${slug}/words.json`)).json().catch(() => []);
   const mod = await import(`/projects/${slug}/scene.js`);
@@ -18,9 +23,12 @@ try {
     restoreOverlays();
     S.update(t);
     S.director.apply(t);
+    const cam = stage.camera, logicalFov = cam.fov;
+    cam.fov = realFov(logicalFov); cam.updateProjectionMatrix();
     keepInFrame();
     stage.renderer.render(stage.scene, stage.camera);
     checkClipping(t);
+    cam.fov = logicalFov; cam.updateProjectionMatrix();
     return stage.renderer.domElement.toDataURL('image/jpeg', quality);
   };
   // Safety net: slide/shrink overlay sprites (labels, bubbles: renderOrder 10) that would stick out of the frame.
@@ -41,16 +49,16 @@ try {
       const wp = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld);
       v.copy(wp).sub(cam.position);
       const d = v.dot(f); if (d <= cam.near) return;
-      const half = d * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), lim = M * half;
+      const halfY = d * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), halfX = halfY * cam.aspect, limX = M * halfX, limY = M * halfY;
       const ws = new THREE.Vector3().setFromMatrixScale(o.matrixWorld);
       let w = ws.x, h = ws.y; const cx = o.center.x, cy = o.center.y;
-      const k = Math.min(1, 2 * lim / w, 2 * lim / h);
+      const k = Math.min(1, 2 * limX / w, 2 * limY / h);
       const x = v.dot(r), y = v.dot(u);
       let L = x - cx * w * k, R = x + (1 - cx) * w * k, B = y - cy * h * k, T = y + (1 - cy) * h * k;
-      if (!(R > -half && L < half && T > -half && B < half)) return; // fully off-screen: leave it
+      if (!(R > -halfX && L < halfX && T > -halfY && B < halfY)) return; // fully off-screen: leave it
       let dx = 0, dy = 0;
-      if (L < -lim) dx = -lim - L; else if (R > lim) dx = lim - R;
-      if (B < -lim) dy = -lim - B; else if (T > lim) dy = lim - T;
+      if (L < -limX) dx = -limX - L; else if (R > limX) dx = limX - R;
+      if (B < -limY) dy = -limY - B; else if (T > limY) dy = limY - T;
       if (k === 1 && !dx && !dy) return;
       const U = o.userData; U._kfP = o.position.clone(); U._kfS = o.scale.clone(); _moved.add(o);
       if (k < 1) o.scale.multiplyScalar(k);

@@ -580,7 +580,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const PITCH = Math.atan(0.44 * Math.tan(25 * Math.PI / 180));
   dir.follow(T0(18), (t, u) => {
     const k = u, gc = GUS_SPOT.clone().add(V3(0, 0.75 * GS, 0));
-    const yaw = lerp(0.75, 0.0, k), d = lerp(13, 11, k), h = lerp(2.3, 1.5, k);
+    const yaw = lerp(0.92, -0.06, k), d = lerp(13, 11.2, k), h = lerp(2.4, 1.5, k);
     const dv = inG.clone().applyAxisAngle(V3(0, 1, 0), yaw);
     const C = gc.clone().addScaledVector(dv, d).add(V3(0, h, 0));
     const to = gc.clone().sub(C), hor = Math.hypot(to.x, to.z), pitch = Math.atan2(to.y, hor) + PITCH;

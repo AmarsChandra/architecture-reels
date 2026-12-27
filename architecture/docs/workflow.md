@@ -10,7 +10,7 @@ Based on a frame-by-frame and transcript teardown of all 26 videos on @architect
 | Attribute | Measured value |
 |---|---|
 | Length | 60–91 s (most are 70–85 s) |
-| Aspect ratio | **1080×1080 square**, 30 fps (not 9:16) |
+| Aspect ratio | **1080×1920 vertical 9:16** (YouTube Shorts), 30 fps. Reels made before Dec 27 were square and were converted: square centred with a blurred fill |
 | Voiceover | 235–325 words at **~205–225 wpm**. That is fast, with almost no pauses. |
 | Average shot length | **~4.4 s** median. The camera is always moving, and cuts land on beats. |
 | Captions | **1–3 words** per caption, centred, small white bold rounded sans (Poppins Bold style) with a soft shadow |
@@ -116,7 +116,7 @@ topics.csv → [1 Pick] → [2 Research] → [3 Script] → [4 Voice] → [5 Tim
 - Style lock lives in one shared `style.js`: palette, lighting, fog, soft shadows (PCFSoft), field of view 50, and eased camera moves (no linear motion).
 
 ### Stage 8: Render (automatic)
-- 1080×1080, 30 fps, and the renderer is deterministic (time is passed in, not taken from the clock), so renders are repeatable.
+- 1080×1920, 30 fps, and the renderer is deterministic (time is passed in, not taken from the clock), so renders are repeatable.
 - Measured speed: **about 0.2 s per frame**, so an 80 s video takes about 8 minutes on this machine's 4 CPU cores.
 - Stitch the frames with ffmpeg: `-c:v libx264 -crf 18 -pix_fmt yuv420p`.
 

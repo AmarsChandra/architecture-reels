@@ -84,7 +84,7 @@ for k,c in enumerate(chunks):
 hdr="""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
-PlayResY: 1080
+PlayResY: 1920
 WrapStyle: 2
 
 [V4+ Styles]
