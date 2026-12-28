@@ -1,0 +1,19 @@
+{
+  "title": "Electric Relaxation",
+  "artist": "A Tribe Called Quest",
+  "label": "Jive",
+  "year": "1993",
+  "genre": "Hip Hop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/13159670",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rap/Hip Hop"
+  ],
+  "_deezer_release_date": "1993-11-08"
+}
