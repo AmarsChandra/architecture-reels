@@ -1,0 +1,23 @@
+{
+  "title": "Dancer",
+  "artist": "Gino Soccio",
+  "label": "RFC",
+  "year": "1979",
+  "genre": "Disco",
+  "country": "Canada",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Silver heels on a lit-up floor.",
+  "deezer_url": "https://www.deezer.com/track/6641733",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2008-06-03",
+  "target": [
+    3625,
+    3460
+  ]
+}
