@@ -1,0 +1,23 @@
+{
+  "title": "Moskow Diskow",
+  "artist": "Telex",
+  "label": "RKM",
+  "year": "1979",
+  "genre": "Synth-pop",
+  "country": "Belgium",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1212817002",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2021-01-21",
+  "target": [
+    332,
+    1592
+  ]
+}
