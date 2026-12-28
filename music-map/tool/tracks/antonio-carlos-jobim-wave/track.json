@@ -1,0 +1,19 @@
+{
+  "title": "Wave",
+  "artist": "Antonio Carlos Jobim",
+  "label": "A&M",
+  "year": "1967",
+  "genre": "Bossa Nova",
+  "country": "Brazil",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Blue water, white sails, nowhere to be.",
+  "deezer_url": "https://www.deezer.com/track/548585982",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2018-08-31"
+}
