@@ -1,0 +1,101 @@
+{
+ "building": "Stoos funicular (Stoosbahn)",
+ "city": "Schwyz (Schlattli) to Stoos, canton of Schwyz, Switzerland",
+ "architect": "engineering design (no brand named)",
+ "year": 2017,
+ "facts": [
+  {
+   "claim": "Billed and certified as the world's steepest funicular, maximum gradient 110% (1,100 per mille), about 47.7 degrees",
+   "source": "https://www.guinnessworldrecords.com/world-records/553751-steepest-funicular"
+  },
+  {
+   "claim": "Maximum gradient 110%",
+   "value": 110,
+   "source": "https://en.wikipedia.org/wiki/Stoosbahn"
+  },
+  {
+   "claim": "Spoken as 'nearly forty-eight degrees': 47.7 degrees rounded",
+   "value": 48,
+   "source": "derived from the 47.7 degree maximum gradient",
+   "derived": true
+  },
+  {
+   "claim": "The gradient changes along the line: near-flat at the stations, up to 110% between them, easing again before the upper station",
+   "source": "https://en.wikipedia.org/wiki/Stoosbahn"
+  },
+  {
+   "claim": "Each car has four cylindrical (barrel-shaped) passenger compartments that rotate hydraulically to match the gradient so the floor stays horizontal",
+   "value": 4,
+   "source": "https://www.wikiwand.com/en/articles/Stoosbahn"
+  },
+  {
+   "claim": "Level boarding at both stations in all compartments, including for prams and wheelchairs",
+   "source": "https://www.wikiwand.com/en/articles/Stoosbahn"
+  },
+  {
+   "claim": "Each cylindrical compartment holds 34 passengers, so 136 per car",
+   "value": 34,
+   "source": "https://en.wikipedia.org/wiki/Stoosbahn"
+  },
+  {
+   "claim": "136 passengers per car (4 x 34)",
+   "value": 136,
+   "source": "https://en.wikipedia.org/wiki/Stoosbahn"
+  },
+  {
+   "claim": "The compact cylinder cabins matter because the line runs through tunnels",
+   "source": "https://www.wikiwand.com/en/articles/Stoosbahn"
+  },
+  {
+   "claim": "The line runs through three tunnels and over two bridges",
+   "value": 3,
+   "source": "https://www.myswitzerland.com/en-gb/experiences/stoosbahn/"
+  },
+  {
+   "claim": "Two bridges on the line",
+   "value": 2,
+   "source": "https://www.myswitzerland.com/en-gb/experiences/stoosbahn/"
+  },
+  {
+   "claim": "Right after the valley station the line crosses the Muota river on a bridge about 90 m long",
+   "value": 90,
+   "source": "https://www.wikiwand.com/en/articles/Stoosbahn"
+  },
+  {
+   "claim": "Track length about 1.74 km, height difference 744 m",
+   "value": 744,
+   "source": "https://en.wikipedia.org/wiki/Stoosbahn"
+  },
+  {
+   "claim": "Maximum speed 10 m/s (36 km/h)",
+   "value": 10,
+   "source": "https://en.wikipedia.org/wiki/Stoosbahn"
+  },
+  {
+   "claim": "Journey time about 4 minutes",
+   "value": 4,
+   "source": "https://en.wikipedia.org/wiki/Stoosbahn"
+  },
+  {
+   "claim": "Opened 15 December 2017, about two years later than planned",
+   "value": 2017,
+   "source": "https://www.swissinfo.ch/eng/sci-tech/high-point_world-s-steepest-funicular-railway-opens-in-switzerland/43758880"
+  },
+  {
+   "claim": "Replaced the older Schwyz-Stoos funicular, in service since 1933 on a different route, with a journey of about 5 to 7.5 minutes (slower than the new line)",
+   "value": 1933,
+   "source": "https://en.wikipedia.org/wiki/Drahtseilbahn_Schwyz%E2%80%93Stoos"
+  },
+  {
+   "claim": "Stoos is a car-free mountain village on a plateau at about 1,300 m above sea level",
+   "value": 1300,
+   "source": "https://www.myswitzerland.com/en-gb/destinations/stoos/"
+  },
+  {
+   "claim": "Spoken 'about thirteen hundred metres' for 1,305 m",
+   "value": 1300,
+   "source": "derived from 1,305 m (Swissactivities) / 1,300 m (MySwitzerland)",
+   "derived": true
+  }
+ ]
+}

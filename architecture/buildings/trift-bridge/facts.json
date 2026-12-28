@@ -1,0 +1,29 @@
+{
+ "building": "Trift Bridge",
+ "city": "Gadmen, Bernese Oberland, Switzerland",
+ "architect": "Built by the alpine construction firm x-alpin for the regional hydropower company (KWO); not named in narration",
+ "year": "2004 (first bridge), 2009 (replacement)",
+ "facts": [
+  {"claim": "Pedestrian-only suspension bridge near Gadmen in the Swiss Alps, spanning the lake (Triftsee) formed by the retreat of the Trift Glacier", "source": "https://en.wikipedia.org/wiki/Trift_Bridge"},
+  {"claim": "The Trift Hut (Swiss Alpine Club) was once reached by crossing the tongue of the Trift Glacier; as the glacier retreated and left a lake in the gorge, that route became impassable and a bridge was built to restore access", "source": "https://en.wikipedia.org/wiki/Trift_Bridge; https://en.wikipedia.org/wiki/Trift_Glacier"},
+  {"claim": "The first bridge was built in 2004", "value": 2004, "source": "https://en.wikipedia.org/wiki/Trift_Bridge; https://structurae.net/en/structures/trift-bridge", "note": "highestbridges.com gives 2005; Wikipedia, Structurae and the 2004 Plattform J article (https://www.plattformj.ch/artikel/46768/) give 2004"},
+  {"claim": "The first bridge was based on simple suspension bridge designs used in Nepal (modelled after Nepalese high-wire bridges)", "source": "https://en.wikipedia.org/wiki/Trift_Bridge; https://www.myswitzerland.com/en/experiences/route/trift-bridge-a-spectacular-pedestrian-bridge/"},
+  {"claim": "First (2004) bridge: total length 101.6 m, about 70 m high, 6 cables", "value": 101.6, "source": "https://structurae.net/de/bauwerke/triftbruecke; https://structurae.net/fr/ouvrages/pont-de-trift"},
+  {"claim": "First bridge length spoken as 'about a hundred metres' (rounded from 101.6 m)", "value": 100, "derived": true, "source": "derived from Structurae 101.6 m"},
+  {"claim": "First bridge about 70 m above the gorge", "value": 70, "source": "https://structurae.net/de/bauwerke/triftbruecke; https://www.highestbridges.com/wiki/index.php/Trift_Footbridge"},
+  {"claim": "The first bridge was designed for wind speeds up to 120 km/h (based on a nearby measuring station), but gusts in the gorge reached up to 200 km/h", "value": 120, "source": "https://www.detail.de/de_en/suspension-bridge-trift-glacier-16050"},
+  {"claim": "Gusts in the gorge up to 200 km/h", "value": 200, "source": "https://www.detail.de/de_en/suspension-bridge-trift-glacier-16050"},
+  {"claim": "In strong wind (foehn storms funnelled through the narrow gorge) the first bridge could be twisted by up to 90 degrees, lying horizontal in the wind; the wind conditions had been underestimated", "value": 90, "source": "https://www.plattformj.ch/artikel/91470/; https://www.plattformj.ch/artikel/95334/"},
+  {"claim": "A replacement bridge opened on 12 June 2009 (works began May 2009)", "value": 2009, "source": "https://structurae.net/en/structures/trift-bridge-2009-gadmen; https://en.wikipedia.org/wiki/Trift_Bridge"},
+  {"claim": "The 2009 bridge is about 170 m long", "value": 170, "source": "https://structurae.net/en/structures/trift-bridge-2009-gadmen; https://en.wikipedia.org/wiki/Trift_Bridge"},
+  {"claim": "The 2009 bridge is about 100 m above the water/valley floor, about 30 m higher than the old one and slightly offset", "value": 100, "source": "https://structurae.net/en/structures/trift-bridge-2009-gadmen; https://structurae.net/de/bauwerke/triftbruecke"},
+  {"claim": "The new bridge has cable guying (Seilabspannungen) and wind bracing to withstand extreme winds, plus side planks and a higher reinforced handrail", "source": "https://structurae.net/de/bauwerke/triftbruecke; https://en.wikipedia.org/wiki/Trift_Bridge", "note": "the scene shows the guying as lateral wind cables under the deck anchored at both banks; sources describe the guying, not its exact geometry"},
+  {"claim": "Six thick steel cables, each about 180 m long, were flown by helicopter across the gorge to the bridgehead; one 180 m cable hung under the helicopter weighed 750 kg", "value": 180, "source": "https://www.beobachter.ch/umwelt/forschung-innovation/mutige-manner-am-abgrund-6967"},
+  {"claim": "One main cable weighed 750 kg", "value": 750, "source": "https://www.beobachter.ch/umwelt/forschung-innovation/mutige-manner-am-abgrund-6967"},
+  {"claim": "The crew built the new suspension bridge in six weeks", "value": 6, "source": "https://www.plattformj.ch/artikel/94888/; https://en.wikipedia.org/wiki/Trift_Bridge"},
+  {"claim": "The old bridge was used during installation so the gorge did not have to be crossed by helicopter every time", "source": "https://www.plattformj.ch/artikel/91470/"},
+  {"claim": "The new bridge uses about 5 km of steel cable; deck 0.80 m wide", "value": 5, "source": "https://structurae.net/en/structures/trift-bridge-2009-gadmen; https://www.plattformj.ch/artikel/94888/"},
+  {"claim": "The old bridge was dismantled in 2009 and rebuilt in 2010 as the Salbit bridge in the Goescheneralp area (canton of Uri)", "source": "https://structurae.net/de/bauwerke/triftbruecke; https://en.wikipedia.org/wiki/Trift_Bridge"},
+  {"claim": "General engineering: a suspension cable is given sag because the cable tension needed to carry a load grows sharply as the sag shrinks; a perfectly straight cable would need unlimited tension", "source": "standard cable statics (T = wL^2/8d); e.g. https://www.fhwa.dot.gov/publications/research/infrastructure/structures/bridge/14049/14049.pdf", "derived": true}
+ ]
+}

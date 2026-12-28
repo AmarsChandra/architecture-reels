@@ -1,0 +1,113 @@
+{
+ "duration": 79.874,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 3.879,
+   "text": "You must run a train up a Swiss cliff that climbs at one hundred and ten percent."
+  },
+  {
+   "i": 1,
+   "t0": 3.999,
+   "t1": 7.956,
+   "text": "So you start simple, with a cabin built like a staircase, pulled up on a cable."
+  },
+  {
+   "i": 2,
+   "t0": 8.075,
+   "t1": 13.473,
+   "text": "Small problem, the slope keeps changing, flat at the stations, nearly forty-eight degrees in the middle."
+  },
+  {
+   "i": 3,
+   "t0": 13.593,
+   "t1": 17.551,
+   "text": "On the flat bits, that staircase tips everyone backwards like a dentist's chair."
+  },
+  {
+   "i": 4,
+   "t0": 17.671,
+   "t1": 21.776,
+   "text": "Trouble is, build it flat instead, and on the cliff everyone slides into a heap."
+  },
+  {
+   "i": 5,
+   "t0": 21.896,
+   "t1": 26.7,
+   "text": "Here's the twist, split each car into four barrel-shaped rooms, each on its own axle."
+  },
+  {
+   "i": 6,
+   "t0": 26.82,
+   "t1": 31.611,
+   "text": "As the slope changes, hydraulics turn every barrel, so the floors stay perfectly level."
+  },
+  {
+   "i": 7,
+   "t0": 31.731,
+   "t1": 35.265,
+   "text": "So boarding is level at both ends, even for a pram or a wheelchair."
+  },
+  {
+   "i": 8,
+   "t0": 35.385,
+   "t1": 39.835,
+   "text": "Each barrel holds thirty-four people, so one car carries one hundred and thirty-six."
+  },
+  {
+   "i": 9,
+   "t0": 39.955,
+   "t1": 43.41,
+   "text": "But this cliff is not a clean slope, it's rock, gullies and a river."
+  },
+  {
+   "i": 10,
+   "t0": 43.53,
+   "t1": 47.613,
+   "text": "Easy fix, three tunnels punch through the rock, and two bridges leap the gaps."
+  },
+  {
+   "i": 11,
+   "t0": 47.733,
+   "t1": 51.443,
+   "text": "Bridge one leaps the river right below the station, ninety metres long."
+  },
+  {
+   "i": 12,
+   "t0": 51.563,
+   "t1": 57.382,
+   "text": "Now the fun part, cars race up at ten metres a second, climbing seven hundred and forty-four metres."
+  },
+  {
+   "i": 13,
+   "t0": 57.502,
+   "t1": 62.214,
+   "text": "Gus the pigeon checks every floor with a spirit level, desperate for a tilt to complain about."
+  },
+  {
+   "i": 14,
+   "t0": 62.334,
+   "t1": 66.55,
+   "text": "It opened in twenty seventeen, replacing a slower line from nineteen thirty-three."
+  },
+  {
+   "i": 15,
+   "t0": 66.67,
+   "t1": 71.534,
+   "text": "For the grand finale, it lands you in Stoos, a car-free village thirteen hundred metres up."
+  },
+  {
+   "i": 16,
+   "t0": 71.654,
+   "t1": 75.606,
+   "text": "And that, my friend, is how you design the Stoos funicular in Schwyz."
+  },
+  {
+   "i": 17,
+   "t0": 75.726,
+   "t1": 79.054,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}
