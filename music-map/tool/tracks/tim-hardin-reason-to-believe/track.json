@@ -1,0 +1,23 @@
+{
+  "title": "Reason To Believe",
+  "artist": "Tim Hardin",
+  "label": "Verve Forecast",
+  "year": "1966",
+  "genre": "Folk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2301588",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "1994-01-01",
+  "target": [
+    5432,
+    1363
+  ]
+}
