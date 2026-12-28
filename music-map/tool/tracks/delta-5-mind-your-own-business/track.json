@@ -1,0 +1,23 @@
+{
+  "title": "Mind Your Own Business",
+  "artist": "Delta 5",
+  "label": "Rough Trade",
+  "year": "1979",
+  "genre": "Post Punk",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1407518852",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2009-11-10",
+  "target": [
+    3378,
+    503
+  ]
+}
