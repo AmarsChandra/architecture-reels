@@ -1,0 +1,112 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You must guard
+Dialogue: 0,0:00:00.52,0:00:01.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A desert oasis
+Dialogue: 0,0:00:01.44,0:00:02.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Oman with
+Dialogue: 0,0:00:02.34,0:00:03.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant fortress
+Dialogue: 0,0:00:03.60,0:00:04.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Made mostly of
+Dialogue: 0,0:00:04.42,0:00:04.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mud
+Dialogue: 0,0:00:04.84,0:00:05.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}This is Bahla
+Dialogue: 0,0:00:05.68,0:00:06.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A palm oasis
+Dialogue: 0,0:00:06.58,0:00:07.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At the foot
+Dialogue: 0,0:00:07.02,0:00:08.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the mountains
+Dialogue: 0,0:00:08.08,0:00:08.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water arrives by
+Dialogue: 0,0:00:08.86,0:00:09.97,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Falaj
+Dialogue: 0,0:00:10.22,0:00:11.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Channels running underground
+Dialogue: 0,0:00:11.10,0:00:11.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And along the
+Dialogue: 0,0:00:11.76,0:00:12.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Surface
+Dialogue: 0,0:00:12.48,0:00:13.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}By gravity alone
+Dialogue: 0,0:00:13.66,0:00:14.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The quick plan?
+Dialogue: 0,0:00:14.62,0:00:15.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stack sun-dried mud
+Dialogue: 0,0:00:15.78,0:00:16.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bricks straight onto
+Dialogue: 0,0:00:16.56,0:00:17.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The dirt
+Dialogue: 0,0:00:17.14,0:00:18.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:18.14,0:00:18.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mud on damp
+Dialogue: 0,0:00:18.80,0:00:19.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ground soaks up
+Dialogue: 0,0:00:19.72,0:00:20.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water and crumbles
+Dialogue: 0,0:00:20.60,0:00:21.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From the bottom
+Dialogue: 0,0:00:21.44,0:00:22.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:22.38,0:00:23.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stone foundations
+Dialogue: 0,0:00:23.06,0:00:23.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}First
+Dialogue: 0,0:00:23.68,0:00:24.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then mud and
+Dialogue: 0,0:00:24.34,0:00:25.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Straw brick
+Dialogue: 0,0:00:25.14,0:00:25.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}All coated in
+Dialogue: 0,0:00:25.94,0:00:26.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Smooth mud plaster
+Dialogue: 0,0:00:26.84,0:00:27.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:27.58,0:00:28.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:28.30,0:00:28.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wrap the whole
+Dialogue: 0,0:00:28.90,0:00:29.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Oasis in a
+Dialogue: 0,0:00:29.70,0:00:30.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wall about 12
+Dialogue: 0,0:00:30.58,0:00:31.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Kilometers long
+Dialogue: 0,0:00:31.48,0:00:31.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}If at 15
+Dialogue: 0,0:00:31.98,0:00:33.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gates and 132
+Dialogue: 0,0:00:33.60,0:00:34.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Watched hours
+Dialogue: 0,0:00:34.82,0:00:35.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus launches a
+Dialogue: 0,0:00:35.50,0:00:36.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Leaf boat down
+Dialogue: 0,0:00:36.16,0:00:37.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The falaj
+Dialogue: 0,0:00:37.14,0:00:38.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It ducks underground
+Dialogue: 0,0:00:38.10,0:00:38.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And he waits
+Dialogue: 0,0:00:38.96,0:00:39.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At the wrong
+Dialogue: 0,0:00:39.44,0:00:40.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hole
+Dialogue: 0,0:00:40.04,0:00:40.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:40.80,0:00:41.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rain is rare
+Dialogue: 0,0:00:41.36,0:00:41.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here
+Dialogue: 0,0:00:41.90,0:00:42.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But one storm
+Dialogue: 0,0:00:42.60,0:00:43.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Can dump a
+Dialogue: 0,0:00:43.16,0:00:44.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Whole year's worth
+Dialogue: 0,0:00:44.16,0:00:45.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each downpour washes
+Dialogue: 0,0:00:45.20,0:00:45.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mud off the
+Dialogue: 0,0:00:45.66,0:00:45.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walls
+Dialogue: 0,0:00:45.98,0:00:46.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the tops
+Dialogue: 0,0:00:46.82,0:00:47.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Soften and slump
+Dialogue: 0,0:00:47.94,0:00:48.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the plaster
+Dialogue: 0,0:00:48.48,0:00:49.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is a sacrificial
+Dialogue: 0,0:00:49.24,0:00:50.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Skin
+Dialogue: 0,0:00:50.06,0:00:50.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Worn away and
+Dialogue: 0,0:00:50.96,0:00:51.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Renewed again and
+Dialogue: 0,0:00:51.78,0:00:52.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Again
+Dialogue: 0,0:00:52.08,0:00:53.27,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:53.28,0:00:54.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1988 the
+Dialogue: 0,0:00:54.64,0:00:55.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crumbling fort goes
+Dialogue: 0,0:00:55.52,0:00:56.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the endangered
+Dialogue: 0,0:00:56.32,0:00:57.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}List
+Dialogue: 0,0:00:57.00,0:00:57.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}After one spell
+Dialogue: 0,0:00:57.64,0:00:58.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of heavy rain
+Dialogue: 0,0:00:58.64,0:00:59.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A whole tower
+Dialogue: 0,0:00:59.30,0:01:00.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Comes crashing down
+Dialogue: 0,0:01:00.42,0:01:01.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But early repairs
+Dialogue: 0,0:01:01.28,0:01:02.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Add cement and
+Dialogue: 0,0:01:02.08,0:01:02.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stone
+Dialogue: 0,0:01:02.84,0:01:03.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And experts warn
+Dialogue: 0,0:01:03.74,0:01:04.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's the wrong
+Dialogue: 0,0:01:04.28,0:01:05.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fix for mud
+Dialogue: 0,0:01:05.22,0:01:06.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So from 1995
+Dialogue: 0,0:01:06.06,0:01:07.71,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's earth only
+Dialogue: 0,0:01:07.74,0:01:08.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mud brick
+Dialogue: 0,0:01:08.44,0:01:09.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mud plaster
+Dialogue: 0,0:01:09.08,0:01:09.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}New roofs and
+Dialogue: 0,0:01:09.64,0:01:10.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Drains
+Dialogue: 0,0:01:10.30,0:01:10.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:10.72,0:01:11.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:11.44,0:01:12.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 2004
+Dialogue: 0,0:01:12.84,0:01:13.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The fort comes
+Dialogue: 0,0:01:13.44,0:01:14.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Off the endangered
+Dialogue: 0,0:01:14.24,0:01:14.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}List
+Dialogue: 0,0:01:14.92,0:01:15.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:15.16,0:01:15.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:15.84,0:01:16.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:16.42,0:01:17.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Bahla Fort
+Dialogue: 0,0:01:17.46,0:01:18.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Oman
+Dialogue: 0,0:01:18.08,0:01:18.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:18.56,0:01:19.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:19.94,0:01:21.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

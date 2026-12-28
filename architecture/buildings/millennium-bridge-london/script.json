@@ -7,16 +7,16 @@
    "visual": "fast low skim along the Thames past boats and embankment trees toward the river, crowds on the bank"
   },
   {
-   "text": "So you start simple: two tall towers, with cables swooping high above the deck.",
+   "text": "So you start simple: two tall towers, with cables swooping high above.",
    "visual": "two tall towers pop up on the piers, big cables drape high, deck slides across"
   },
   {
-   "text": "Small problem: those towers would hide a great domed cathedral and an old power station turned gallery.",
+   "text": "Small problem: they'd hide a great domed cathedral and an old power station turned gallery.",
    "visual": "view from the south bank: towers sit right in front of the dome, warning marks, then the chimney view"
   },
   {
-   "text": "So you flatten it: across a hundred and forty four metres, the cables sag just two point three metres.",
-   "visual": "towers sink, cables pull almost flat, 144 m and 2.3 m sag dimension labels"
+   "text": "So you flatten it: the cables sag just two point three metres across the main span.",
+   "visual": "towers sink, cables pull almost flat, 2.3 m sag dimension label over the 144 m main span"
   },
   {
    "text": "They run beside the deck, not above it, so the bridge looks like a blade of light.",
@@ -27,11 +27,11 @@
    "visual": "glowing tension arrows race along cables into the abutments, 2,000 t label"
   },
   {
-   "text": "In June two thousand it opens, and about ninety thousand people pour across on day one.",
+   "text": "In June two thousand it opens, and about ninety thousand people cross on day one.",
    "visual": "crowds flood onto the deck from both banks, 90,000 counter label"
   },
   {
-   "text": "But almost at once, the deck starts swaying sideways, up to seven centimetres.",
+   "text": "But almost at once, the deck sways sideways, up to seven centimetres.",
    "visual": "deck sways side to side under the crowd, people lean, 7 cm label"
   },
   {
@@ -43,11 +43,11 @@
    "visual": "studio close: walkers with legs widen stance, footsteps fall into sync"
   },
   {
-   "text": "Every step now shoves the deck the same way, so it sways more, and even more walkers fall into step.",
+   "text": "Every step shoves the deck the same way, so it sways more, and more walkers fall into step.",
    "visual": "push arrows on the deck all point the same way, feedback loop ring spins, sway grows"
   },
   {
-   "text": "Two days after opening, the bridge closes, and Londoners nickname it the Wobbly Bridge.",
+   "text": "Two days later, the bridge closes, and Londoners nickname it the Wobbly Bridge.",
    "visual": "barriers slide across the empty deck, WOBBLY BRIDGE label wobbling"
   },
   {
@@ -55,19 +55,19 @@
    "visual": "close on a car wheel bouncing over a bump with a pumping shock absorber"
   },
   {
-   "text": "Now the fun part: thirty seven viscous dampers tucked under the deck squeeze away the sideways motion.",
+   "text": "Now the fun part: thirty seven viscous dampers under the deck squeeze away the sideways motion.",
    "visual": "under the deck: diagonal damper pistons pump and the sway fades, 37 label"
   },
   {
-   "text": "Then fifty two tuned mass dampers, heavy weights on springs, calm the bouncing up and down.",
+   "text": "Then fifty two tuned mass dampers, weights on springs, calm the bounce.",
    "visual": "weights bounce on springs under the deck, 52 label"
   },
   {
-   "text": "Gus the pigeon carries a jelly across to prove it's steady, but his own waddle sets the jelly wobbling.",
+   "text": "Gus the pigeon carries a jelly across to prove it's steady, but his waddle sets the jelly wobbling.",
    "visual": "Gus waddles along the deck with a jelly on his back, jelly wobbles, bubble 'Oh. It's me.'"
   },
   {
-   "text": "For the grand finale, it reopens in two thousand and two, and has stayed steady ever since.",
+   "text": "For the grand finale, it reopens in two thousand and two, steady ever since.",
    "visual": "golden crowd strolls across a still deck, 2002 label"
   },
   {
@@ -76,7 +76,8 @@
   },
   {
    "text": "Follow, and Gus picks the next building.",
-   "visual": "Gus on the deck facing camera with the dome behind, Next? bubble, camera glides alongside"
+   "visual": "Gus on the deck facing camera with the dome behind, Next? bubble, camera glides alongside",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
   }
  ]
 }

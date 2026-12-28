@@ -1,0 +1,85 @@
+{
+ "slug": "eltz-castle",
+ "title": "How Eltz Castle was designed",
+ "sentences": [
+  {
+   "text": "You need a castle that one family can keep for over eight hundred and fifty years.",
+   "visual": "hook: fast low flight up a dark wooded gorge, river flashing below, towers glimpsed through trees, 850 YEARS label"
+  },
+  {
+   "text": "So you do the obvious, a big fortress on a hilltop above the main river.",
+   "visual": "a chunky fortress pops up on a bare hilltop over the wide Moselle, barges sliding past"
+  },
+  {
+   "text": "Small problem. Every army marching along that river can see it from miles away.",
+   "visual": "columns of soldiers with banners march along the riverbank, all turn and point up at the fortress, TARGET label"
+  },
+  {
+   "text": "Easy fix. Tuck it into a quiet side valley, on a rock about seventy metres high.",
+   "visual": "fortress vanishes, camera swoops into a forested side valley as a rock spur rises, 70 M label"
+  },
+  {
+   "text": "A little river called the Elzbach wraps around three sides, like a free moat.",
+   "say": "A little river called the Elts-bahk wraps around three sides, like a free moat.",
+   "visual": "top view: the stream draws itself in a loop around the rock, 3 SIDES label"
+  },
+  {
+   "text": "Trouble is, the family keeps growing, and in twelve sixty-eight it splits into three branches.",
+   "visual": "three groups of people in red, blue and gold step apart on the rock, 1268 label"
+  },
+  {
+   "text": "Three households, one tiny rock, and nobody wants to leave.",
+   "visual": "the three groups crowd the rock edge, arms folded, pebbles tumbling off"
+  },
+  {
+   "text": "Here's the twist. Each branch builds its own houses, squeezed around one shared courtyard.",
+   "visual": "red, blue and gold houses pop up in a ring around a small courtyard with a well"
+  },
+  {
+   "text": "Now the fun part. There's no room to spread out, so the only way is up.",
+   "visual": "houses telescope upward floor by floor, camera rising with them"
+  },
+  {
+   "text": "Floors stack on floors, up to eight storeys, topped with towers and pointy turrets.",
+   "visual": "close climb up a tall house as floors slot in, turrets and spires sprout, 8 FLOORS label"
+  },
+  {
+   "text": "One house is finished in fourteen seventy-two, and the last ones in sixteen sixty-one.",
+   "visual": "half-timbered upper storeys and roofs drop onto houses in order, 1472 then 1661 labels"
+  },
+  {
+   "text": "At its busiest, about a hundred family members share over a hundred rooms.",
+   "visual": "dozens of windows light up one after another across the houses, 100 PEOPLE and 100+ ROOMS labels"
+  },
+  {
+   "text": "Gus the pigeon folds a paper plane to say hello across the courtyard, and three planes come back.",
+   "visual": "Gus on a high windowsill launches a paper plane across the courtyard, three planes fly back from three windows, Gus ducks as they whoosh past, bubble 'Chatty neighbours!'"
+  },
+  {
+   "text": "But the real test is war, and most castles along these rivers end up as ruins.",
+   "visual": "other hilltop castles along the river crumble into broken walls one by one, RUINS label"
+  },
+  {
+   "text": "This one sits hidden in its forest valley, well away from the busy main river.",
+   "visual": "high shot: marching columns pass the valley mouth, the castle tucked out of sight in the trees"
+  },
+  {
+   "text": "For the grand finale, diplomacy. A family member serving on the other side gets it crossed off the destruction list.",
+   "visual": "a big scroll unrolls listing castle icons, a quill draws a line through the Eltz icon, SPARED label"
+  },
+  {
+   "text": "So it has never been destroyed, and the same family still owns it today.",
+   "visual": "rising orbit around the full many-towered castle on its rock, visitors crossing the bridge, NEVER DESTROYED label"
+  },
+  {
+   "text": "And that, my friend, is how you design Eltz Castle in Germany.",
+   "say": "And that, my friend, is how you design Elts Castle in Germany.",
+   "visual": "golden hour hero shot of the castle on its rock above the looping stream, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus standing on the bridge parapet in front of the castle, front three-quarter, Next? bubble, camera gliding alongside"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "building": "Eltz Castle (Burg Eltz)",
+ "city": "Wierschem, Moselle region, Rhineland-Palatinate, Germany",
+ "architect": "Built and extended over about 500 years by branches of one family (a Ganerbenburg)",
+ "year": 1157,
+ "facts": [
+  {
+   "claim": "First documented in 1157; the castle has been owned by the same family ever since (spoken: 'over eight hundred and fifty years')",
+   "value": 1157,
+   "source": "https://www.ancient-history-sites.com/sites/eltz-castle"
+  },
+  {
+   "claim": "2026 - 1157 = 869 years of ownership by the same family, so 'over 850 years' is safe; several sources say its history stretches back over 850 years",
+   "value": 850,
+   "derived": true,
+   "source": "https://great-castles.com/eltz.php"
+  },
+  {
+   "claim": "Stands on a rock spur about 70 m high (one source: up to 60 m), spoken as 'about seventy metres'",
+   "value": 70,
+   "source": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/Eltz_Castle"
+  },
+  {
+   "claim": "The rock is bounded on 3 sides by the river Elzbach, a tributary on the north side of the Moselle",
+   "value": 3,
+   "source": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/Eltz_Castle"
+  },
+  {
+   "claim": "Sited in a side valley on a trade route linking the Moselle with the Eifel and the Maifeld, rather than on the main river",
+   "source": "https://www.ancient-history-sites.com/sites/eltz-castle"
+  },
+  {
+   "claim": "In 1268 the castle and estate were divided into three equal parts between three branches of the family",
+   "value": [1268, 3],
+   "source": "https://www.ancient-history-sites.com/sites/eltz-castle"
+  },
+  {
+   "claim": "A Ganerbenburg: a castle held by several family lines at once; each branch built its own residential houses around a shared courtyard and well",
+   "source": "https://www.burgenwelt.org/deutschland/eltz/burgenwelt-eltz-deutschland.pdf"
+  },
+  {
+   "claim": "Building continued for about 500 years, mainly upwards, because space on the rock was so limited",
+   "value": 500,
+   "source": "https://great-castles.com/eltz.php"
+  },
+  {
+   "claim": "The residential houses reach up to 8 storeys; the Rübenach house is an eight-storey building (Kulturatlas gives six to seven storeys for the houses generally)",
+   "value": 8,
+   "source": "https://www.discoverwalks.com/blog/germany/top-10-fascinating-facts-about-eltz-castle/"
+  },
+  {
+   "claim": "The Rübenach house was completed in 1472",
+   "value": 1472,
+   "source": "https://www.burgenwelt.org/deutschland/eltz/burgenwelt-eltz-deutschland.pdf"
+  },
+  {
+   "claim": "The Rodendorf houses were built 1490-1540 and the Kempenich houses 1604-1661, the last of the houses",
+   "value": [1490, 1540, 1604, 1661],
+   "source": "https://www.burgenwelt.org/deutschland/eltz/burgenwelt-eltz-deutschland.pdf"
+  },
+  {
+   "claim": "About 100 members of the owning families lived in the castle's over 100 rooms (room counts vary by source: 80-120)",
+   "value": 100,
+   "source": "https://www.discoverwalks.com/blog/germany/top-10-fascinating-facts-about-eltz-castle/"
+  },
+  {
+   "claim": "One of only three castles on the left bank of the Rhine in Rhineland-Palatinate never destroyed (most Rhine and Moselle castles were ruined)",
+   "value": 3,
+   "source": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/Eltz_Castle"
+  },
+  {
+   "claim": "During the war of the late 1680s, a family member serving as a senior officer in the French army had the castle removed from the list of fortifications to be destroyed",
+   "source": "https://en.wikipedia.org/wiki/Eltz_Castle"
+  },
+  {
+   "claim": "The family still owns the castle; one branch still lives in its part, while other parts are open to visitors",
+   "source": "https://www.aol.com/family-owned-same-castle-over-164446474.html"
+  }
+ ]
+}
