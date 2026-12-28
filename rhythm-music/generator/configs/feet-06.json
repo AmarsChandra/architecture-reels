@@ -1,0 +1,88 @@
+{
+  "seed": 77,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "font": "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf",
+  "hook_title": "CURL ON THE BEAT",
+  "hook_subtitle": "DON'T MISS ONE",
+  "outro_title": [
+    "WHAT LEVEL",
+    "GOT YOU?"
+  ],
+  "outro_subtitle": "COMMENT IT",
+  "outro_seconds": 4.0,
+  "lanes": [
+    {
+      "name": "left",
+      "color": "#ff6fae"
+    },
+    {
+      "name": "right",
+      "color": "#4fd8ff"
+    }
+  ],
+  "levels": [
+    {
+      "name": "LEVEL 1",
+      "subtitle": "WARM UP",
+      "bpm": 100,
+      "bars": 5,
+      "difficulty": 0,
+      "lead_time": 1.35,
+      "bg_top": "#7a1f5c",
+      "bg_bottom": "#24061a",
+      "accent": "#ffb3e6",
+      "subtitle_color": "#ffb3e6"
+    },
+    {
+      "name": "LEVEL 2",
+      "subtitle": "WIGGLE",
+      "bpm": 120,
+      "bars": 6,
+      "difficulty": 1,
+      "lead_time": 1.15,
+      "bg_top": "#1f5f7a",
+      "bg_bottom": "#061c24",
+      "accent": "#9af2ff",
+      "subtitle_color": "#9af2ff"
+    },
+    {
+      "name": "LEVEL 3",
+      "subtitle": "TROLL SPEED",
+      "bpm": 140,
+      "bars": 6,
+      "difficulty": 2,
+      "lead_time": 1.0,
+      "bg_top": "#5f7a1f",
+      "bg_bottom": "#18200a",
+      "accent": "#e3ff8a",
+      "subtitle_color": "#e3ff8a"
+    },
+    {
+      "name": "LEVEL 4",
+      "subtitle": "DON'T LAUGH",
+      "bpm": 165,
+      "bars": 8,
+      "difficulty": 3,
+      "lead_time": 0.88,
+      "bg_top": "#7a4a1f",
+      "bg_bottom": "#241606",
+      "accent": "#ffd08a",
+      "subtitle_color": "#ffd08a"
+    },
+    {
+      "name": "LEVEL 5",
+      "subtitle": "IMPOSSIBLE",
+      "bpm": 190,
+      "bars": 8,
+      "difficulty": 4,
+      "lead_time": 0.78,
+      "bg_top": "#7a1f1f",
+      "bg_bottom": "#240606",
+      "accent": "#ff8a8a",
+      "subtitle_color": "#ff8a8a"
+    }
+  ],
+  "body": "feet"
+}

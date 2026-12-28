@@ -11,7 +11,7 @@ Rhythm-reel factory.
   python3 factory.py render NAME ...   -> (re)renders just those configs
   python3 factory.py list              -> configs and whether each has a video
 
-Videos land in ../videos/NAME.mp4 with NAME.caption.txt (post text) and, for song
+Videos land in ../videos/BODY/NAME.mp4 (BODY = feet, cheeks, eyes) and, for licensed-song
 reels, NAME.sound.txt (which official sound to add and how to line it up).
 Song reels contain only a guide click, never the song itself.
 """
@@ -77,8 +77,6 @@ def cmd_song(a):
         lanes=[{"name": "left", "color": LANE_COLORS[a.theme][0]},
                {"name": "right", "color": LANE_COLORS[a.theme][1]}],
         song=dict(title=a.title, artist=a.artist, bpm=a.bpm, offset=0.0),
-        caption=(f"{hook.capitalize()} to {a.title} {EMOJI[a.body]} What level broke you? "
-                 f"#rhythmgame #challenge #{slug(a.title).replace('-', '')} #{a.body}challenge #fyp"),
         levels=levels,
     )
     path = os.path.join(CONFIGS, name + ".json")
@@ -97,7 +95,7 @@ def cmd_pd(a):
     sys.path.insert(0, HERE)
     from pd_songs import SONGS
     ids = sorted(SONGS) if a.song == "all" else [a.song]
-    bodies = ["feet", "cheeks"] if a.song == "all" and a.body is None else [a.body or "feet"]
+    bodies = [a.body or "feet"]                      # feet is the default format
     for sid in ids:
         song = SONGS[sid]
         for body in bodies:
@@ -128,9 +126,6 @@ def cmd_pd(a):
                 lanes=[{"name": "left", "color": LANE_COLORS[theme_name][0]},
                        {"name": "right", "color": LANE_COLORS[theme_name][1]}],
                 pd_song=sid,
-                caption=(f"{hook.capitalize()} to {song['title']} {EMOJI[body]} It gets faster… "
-                         f"what level broke you? #rhythmgame #challenge #{slug(song['title']).replace('-', '')} "
-                         f"#{body}challenge #fyp"),
                 levels=levels,
             )
             json.dump(cfg, open(path, "w"), indent=2, ensure_ascii=False)
@@ -153,14 +148,12 @@ def sound_note(cfg):
 def render(name):
     cfg_path = os.path.join(CONFIGS, name + ".json")
     cfg = json.load(open(cfg_path))
-    os.makedirs(VIDEOS, exist_ok=True)
-    out = os.path.join(VIDEOS, name + ".mp4")
+    out = video_path(name)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     subprocess.run([sys.executable, os.path.join(HERE, "generate.py"), cfg_path, "-o", out], check=True)
     wav = out.replace(".mp4", ".wav")
     if os.path.exists(wav):
         os.remove(wav)
-    if cfg.get("caption"):
-        open(out.replace(".mp4", ".caption.txt"), "w").write(cfg["caption"] + "\n")
     if "song" in cfg:
         open(out.replace(".mp4", ".sound.txt"), "w").write(sound_note(cfg))
     mb = os.path.getsize(out) / 1e6
@@ -169,12 +162,17 @@ def render(name):
     print(f"done {name}  ({mb:.0f} MB)")
 
 
+def video_path(name):
+    cfg = json.load(open(os.path.join(CONFIGS, name + ".json")))
+    return os.path.join(VIDEOS, cfg.get("body", "feet"), name + ".mp4")
+
+
 def all_configs():
     return sorted(f[:-5] for f in os.listdir(CONFIGS) if f.endswith(".json"))
 
 
 def cmd_render(a):
-    names = a.names or [n for n in all_configs() if not os.path.exists(os.path.join(VIDEOS, n + ".mp4"))]
+    names = a.names or [n for n in all_configs() if not os.path.exists(video_path(n))]
     if not names:
         print("nothing to render: every config has a video")
     for n in names:
@@ -183,7 +181,7 @@ def cmd_render(a):
 
 def cmd_list(a):
     for n in all_configs():
-        has = os.path.exists(os.path.join(VIDEOS, n + ".mp4"))
+        has = os.path.exists(video_path(n))
         print(f"{'✓' if has else '·'} {n}")
 
 

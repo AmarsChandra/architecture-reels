@@ -6,38 +6,27 @@ All art and music are generated from code (no samples, no copyrighted audio). Th
 
 ## Videos
 
-**Public-domain song reels** (the song is in the video: my own arrangement of an out-of-copyright tune; every falling note is a melody note, and the tempo rises each level):
+Feet is the main format: new videos are foot videos unless decided otherwise.
 
-| Song | Files |
+```
+videos/
+  feet/     16 videos  <- the main series
+  cheeks/   12 videos  (paused)
+  eyes/      1 video   (paused)
+  butt/      2 videos  (dropped)
+```
+
+**Foot videos (`videos/feet/`)**
+
+| Kind | Files |
 |---|---|
-| Jingle Bells | `pd-jingle-bells-feet.mp4`, `pd-jingle-bells-cheeks.mp4` |
-| Deck the Halls | `pd-deck-the-halls-feet.mp4`, `pd-deck-the-halls-cheeks.mp4` |
-| We Wish You a Merry Christmas | `pd-we-wish-you-a-merry-christmas-feet.mp4`, `-cheeks.mp4` |
-| Carol of the Bells (Shchedryk, Leontovych 1916) | `pd-carol-of-the-bells-feet.mp4`, `-cheeks.mp4` |
-| God Rest Ye Merry Gentlemen | `pd-god-rest-ye-merry-gentlemen-feet.mp4`, `-cheeks.mp4` |
-| Auld Lang Syne (for New Year's Eve) | `pd-auld-lang-syne-feet.mp4`, `-cheeks.mp4` |
-| Ode to Joy (Beethoven) | `pd-ode-to-joy-feet.mp4`, `-cheeks.mp4` |
+| Original music, tempo rises each level | `feet-01` … `feet-06` (03–06 are foot remakes of cheeks-01, cheeks-02, butt-01, butt-02) |
+| Public-domain songs, my own arrangement built in | `pd-jingle-bells-feet`, `pd-deck-the-halls-feet`, `pd-we-wish-you-a-merry-christmas-feet`, `pd-carol-of-the-bells-feet`, `pd-god-rest-ye-merry-gentlemen-feet`, `pd-auld-lang-syne-feet`, `pd-ode-to-joy-feet` |
+| Licensed songs, add the official sound when posting (see the `.sound.txt`) | `song-last-christmas-feet`, `song-all-i-want-for-christmas-is-you-feet`, `song-gonna-make-you-sweat-feet` |
 
-These are ready to post as-is, with no sound to add.
+For the public-domain videos, every falling note is a melody note (pitch up = right lane, down = left) and the tempo rises each level. Carol of the Bells is Leontovych's "Shchedryk" (1916); Auld Lang Syne is for New Year's Eve.
 
-**New format, eyes (test):** `pd-jingle-bells-eyes.mp4`. One cartoon eyeball stands under each lane, like the feet. Its lane-colored lid closes on each note, stays shut through hold notes, and both eyes close on double notes. Make one for any song with `--body eyes`.
-
-**Licensed-song reels** (chart locked to a real song's BPM; add the official sound when posting, see below):
-
-| File | Body | Song | BPM |
-|---|---|---|---|
-| `videos/song-last-christmas-feet.mp4` | feet | Last Christmas – Wham! | 107 |
-| `videos/song-last-christmas-cheeks.mp4` | cheeks | Last Christmas – Wham! | 107 |
-| `videos/song-all-i-want-for-christmas-is-you-feet.mp4` | feet | All I Want for Christmas Is You – Mariah Carey | 150 |
-| `videos/song-all-i-want-for-christmas-is-you-cheeks.mp4` | cheeks | All I Want for Christmas Is You – Mariah Carey | 150 |
-| `videos/song-gonna-make-you-sweat-feet.mp4` | feet | Gonna Make You Sweat – C+C Music Factory | 114.7 |
-| `videos/song-gonna-make-you-sweat-cheeks.mp4` | cheeks | Gonna Make You Sweat – C+C Music Factory | 114.7 |
-
-**Original-music reels** (built-in synth soundtrack, tempo rises every level): `feet-01`, `feet-02`, `cheeks-01`, `cheeks-02`.
-`butt-01` and `butt-02` are on hold: the format didn't land, so the factory doesn't make new ones.
-
-Every video is about 60 s, 1080×1920 (9:16), 30 fps, H.264 + AAC, with a ready-to-post `.caption.txt`.
-Song reels also have a `.sound.txt` that says which sound to add and how to line it up.
+Every video is about 60 s, 1080×1920 (9:16), 30 fps, H.264 + AAC. New videos come without caption files; older ones still have a `.caption.txt`.
 
 ## Song reels and copyright
 
@@ -56,7 +45,7 @@ python3 generate.py configs/song-last-christmas-feet.json --audio ~/Music/last-c
 Write the tune into `generator/pd_songs.py`: one `NOTE:BEATS` token per note, bars split by `|`, one chord per bar, plus meter, base BPM, octave and color theme. `python3 pd_songs.py` checks that every bar adds up. Then:
 
 ```bash
-python3 factory.py pd my-song-id --body feet     # or: python3 factory.py pd all
+python3 factory.py pd my-song-id     # feet by default; or: python3 factory.py pd all
 python3 factory.py render
 ```
 
@@ -71,14 +60,14 @@ Needs Python 3 with `numpy` and `Pillow` (plus `librosa` for `--audio`), and `ff
 python3 factory.py song "Song Title" "Artist" 120 --body feet   --theme neon
 python3 factory.py song "Song Title" "Artist" 120 --body cheeks --theme candy --skin "#c9b6ff"
 
-# 2. render every config that has no video yet (about 40 s each); writes the mp4, caption and sound note
+# 2. render every config that has no video yet (about 40 s each) into videos/<body>/
 python3 factory.py render
 
 python3 factory.py list                  # which configs have videos
 python3 factory.py render NAME           # re-render one, e.g. after nudging its bpm
 ```
 
-Options: `--body feet|cheeks|eyes`, `--theme neon|ice|candy|xmas`, `--length` (seconds, default 56), `--hook "TAP YOUR TOES"`, `--variant 2` (a second version of the same song), `--seed`.
+Options: `--body feet|cheeks|eyes` (default feet), `--theme neon|ice|candy|xmas`, `--length` (seconds, default 56), `--hook "TAP YOUR TOES"`, `--variant 2` (a second version of the same song), `--seed`.
 Song reels keep one tempo, so each level gets harder by adding notes and scrolling faster. Fast songs (135+ BPM) get capped density so level 5 stays possible to follow.
 
 See `generator/WORKFLOW.md` for how the reference video works, the pipeline, and every config field.
@@ -87,6 +76,6 @@ See `generator/WORKFLOW.md` for how the reference video works, the pipeline, and
 
 1. Song reels: follow the steps in the video's `.sound.txt` (add the official sound, line a strong downbeat up with "GO!", set the original volume to 0).
 2. Watch it once while playing along. If a level is unplayable in a fun way, keep it; if it is just noise, raise that level's `lead_time` or lower its `difficulty`.
-3. Paste the `.caption.txt` text as the caption.
+3. Write a caption (older videos have one in `.caption.txt`).
 4. Pin a comment with your own result ("level 4 got me 💀") to start replies.
-5. Alternate feet and cheeks, and lean on seasonal or trending songs (check a TikTok chart such as tokchart.com for what's trending).
+5. Lean on seasonal or trending songs (check a TikTok chart such as tokchart.com for what's trending).
