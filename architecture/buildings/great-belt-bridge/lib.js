@@ -180,8 +180,8 @@ export function ship(kit, parent, hull = 0x2c3e50, seed = 1, L = 30, hs = null) 
   kit.box(g, [1.1 * h, 2.6 * h, 1.1 * h], 0x2b2b2b, [0, 5.0 * h, -L / 2 + 1.6 * h]);
   const byColor = CC.map(() => []); let k = seed;
   for (let z = -L / 2 + 6.6 * h; z <= L / 2 - 2.2 * h; z += 2.3 * h) for (let y = 0; y < 3; y++) for (const x of [-1.9, -0.63, 0.63, 1.9]) {
-    k = (k * 7 + 3) % CC.length; if (y === 2 && (k % 3 === 0)) continue;
-    byColor[k].push([[1.2 * h, 1.15 * h, 2.15 * h], [x * h, (0.2 + y * 1.2) * h, z], 0]);
+    k = (k * 5 + 3) % 11; const ci = (k + y + Math.abs(Math.round(z * 3))) % CC.length; if (y === 2 && (k % 4 === 0)) continue;
+    byColor[ci].push([[1.2 * h, 1.15 * h, 2.15 * h], [x * h, (0.2 + y * 1.2) * h, z], 0]);
   }
   byColor.forEach((list, i) => { if (list.length) g.add(mergedBoxes(list, kit.mat(CC[i]))); });
   parent.add(g); return g;

@@ -1,0 +1,125 @@
+{
+ "duration": 82.297,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.003,
+   "text": "Your client uses a wheelchair, and wants a family house where he can reach everything."
+  },
+  {
+   "i": 1,
+   "t0": 4.123,
+   "t1": 8.036,
+   "text": "The easy version: one long, flat bungalow, with every room on one level."
+  },
+  {
+   "i": 2,
+   "t0": 8.156,
+   "t1": 12.211,
+   "text": "Small problem: this hilltop is steep, so a flat house sprawls down the slope."
+  },
+  {
+   "i": 3,
+   "t0": 12.331,
+   "t1": 16.679,
+   "text": "Trouble is, a normal lift is a tiny closed box that hides you between floors."
+  },
+  {
+   "i": 4,
+   "t0": 16.799,
+   "t1": 20.189,
+   "text": "Here's the twist: you turn the lift itself into a whole, open room."
+  },
+  {
+   "i": 5,
+   "t0": 20.309,
+   "t1": 24.747,
+   "text": "An open platform, three by three and a half meters, becomes his moving office."
+  },
+  {
+   "i": 6,
+   "t0": 24.867,
+   "t1": 29.001,
+   "text": "It glides through all three levels, and the room around it changes at every floor."
+  },
+  {
+   "i": 7,
+   "t0": 29.121,
+   "t1": 33.042,
+   "text": "Beside it, a bookshelf wall runs the full height, so every book is within reach."
+  },
+  {
+   "i": 8,
+   "t0": 33.162,
+   "t1": 36.515,
+   "text": "Now the fun part: instead of one house, you stack three different ones."
+  },
+  {
+   "i": 9,
+   "t0": 36.635,
+   "t1": 40.066,
+   "text": "At the bottom, a cave cut into the hill, for private family life."
+  },
+  {
+   "i": 10,
+   "t0": 40.186,
+   "t1": 43.978,
+   "text": "In the middle, a glass room, half inside, half outside, almost invisible."
+  },
+  {
+   "i": 11,
+   "t0": 44.098,
+   "t1": 48.296,
+   "text": "On top, a heavy, closed box for bedrooms, with round porthole windows."
+  },
+  {
+   "i": 12,
+   "t0": 48.416,
+   "t1": 51.964,
+   "text": "But now that heavy box seems to float on nothing but thin glass walls."
+  },
+  {
+   "i": 13,
+   "t0": 52.084,
+   "t1": 55.373,
+   "text": "Easy fix: hang the whole box from a big steel beam on the roof."
+  },
+  {
+   "i": 14,
+   "t0": 55.493,
+   "t1": 59.782,
+   "text": "One end sits on a round stair tower, off centre; a steel frame holds the other."
+  },
+  {
+   "i": 15,
+   "t0": 59.902,
+   "t1": 64.245,
+   "text": "The beam wants to seesaw, so a steel cable ties it down to a block in the ground."
+  },
+  {
+   "i": 16,
+   "t0": 64.365,
+   "t1": 69.277,
+   "text": "Down in the cave, Gus puts on a shadow puppet show, and his giant eagle sends a cat running."
+  },
+  {
+   "i": 17,
+   "t0": 69.397,
+   "t1": 74.206,
+   "text": "For the grand finale: finished in nineteen ninety eight, the house wraps around one moving room."
+  },
+  {
+   "i": 18,
+   "t0": 74.326,
+   "t1": 78.028,
+   "text": "And that, my friend, is how you design Maison \u00e0 Bordeaux in France."
+  },
+  {
+   "i": 19,
+   "t0": 78.148,
+   "t1": 81.477,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

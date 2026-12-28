@@ -197,7 +197,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const whiteGlow = kit.mat(0xffffff, { unique: true, emissive: 0xffffff, emissiveIntensity: 0.6 });
   const yelGlow = kit.mat(0xffd23a, { unique: true, emissive: 0xffb000, emissiveIntensity: 0.6 });
   const hBar = kit.rod(world, [-XT - 9, 0, 6], [-XT - 9, TH, 6], 0.35, 0, { material: yelGlow }); hBar.visible = false;
-  const clrBar = kit.rod(world, [-60, -0.4, 10], [-60, DY - DD, 10], 0.55, 0, { material: yelGlow }); clrBar.visible = false;
+  const clrBar = kit.rod(world, [-60, -0.4, 10], [-60, DY - DD, 10], 0.3, 0, { material: yelGlow }); clrBar.visible = false;
   const laneM = kit.mat(0x9fe8ff, { unique: true, emissive: 0x6fd8ff, emissiveIntensity: 0.8, transparent: true, opacity: 0.85 });
   const chevrons = []; for (let n = 0; n < 26; n++) { const g = new THREE.Group(); world.add(g); for (const s of [-1, 1]) { const m = kit.box(g, [0.9, 0.2, 5], 0, [0, 0, 0], { material: laneM, center: true }); m.position.set(s * 1.6, 0, 0); m.rotation.y = s * 0.6; m.castShadow = false; } g.visible = false; chevrons.push({ g, n }); }
   const dashM = kit.mat(0xff3b2f, { unique: true, emissive: 0xff3b2f, emissiveIntensity: 0.8 });
@@ -217,35 +217,35 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     rows.forEach((row, ri) => row.forEach(dx => { const pv = new THREE.Group(); pv.position.set(PINS0.x + dx, PINS0.y, PINS0.z - ri * 0.75); world.add(pv);
       for (const [gg, c] of [[pinGeoB, 0xf6f4ee], [pinGeoH, 0xf6f4ee], [pinGeoS, 0xd8452f]]) { const m = new THREE.Mesh(gg, kit.mat(c)); m.castShadow = true; pv.add(m); }
       pv.visible = false; pins.push({ pv, dx, ri, ph: pins.length * 1.7 }); })); }
-  const toyShip = ship(kit, world, 0xd8452f, 3, 30); toyShip.scale.set(0.17, 0.13, 0.075); toyShip.visible = false;
+  const toyShip = ship(kit, world, 0xd8452f, 3, 30); toyShip.scale.set(0.1, 0.085, 0.06); toyShip.visible = false;
   const gus = kit.pigeon(scene, 1.2); gus.visible = false;
 
   // ---------------- map diorama (S3, S4, S15): 1 unit = 50 m ----------------
   const DIO = V(0, 0, 5200);
   const dio = new THREE.Group(); dio.position.copy(DIO); scene.add(dio);
   const dGrass = kit.mat(0x9cc27a); dGrass.side = THREE.DoubleSide;
-  { const fu = new THREE.Mesh(islandGeo(200, 260, 1.0, 6, 16, rng(31)), dGrass); fu.position.set(-345, -0.6, 0); dio.add(fu);
-    const ze = new THREE.Mesh(islandGeo(200, 260, 1.0, 6, 16, rng(32)), dGrass); ze.position.set(345, -0.6, 0); dio.add(ze);
+  { const fu = new THREE.Mesh(islandGeo(200, 260, 1.0, 6, 16, rng(31)), dGrass); fu.position.set(-270, -0.6, 0); dio.add(fu);
+    const ze = new THREE.Mesh(islandGeo(200, 260, 1.0, 6, 16, rng(32)), dGrass); ze.position.set(270, -0.6, 0); dio.add(ze);
     const rr = rng(33);
-    for (let n = 0; n < 260; n++) { const s = n % 2 ? 1 : -1, x = s * (165 + rr() * 140), z = (rr() - 0.5) * 300; if (Math.abs(z) < 3) continue; kit.tree(dio, [x, 0.4, z], 0.9 + rr() * 0.8); }
-    kit.city(dio, [-260, -60, -175, -6], { seed: 2, minH: 1, maxH: 3, cell: 4, fill: 0.6 });
-    kit.city(dio, [175, 6, 260, 70], { seed: 3, minH: 1, maxH: 3.5, cell: 4, fill: 0.6 }); }
+    for (let n = 0; n < 260; n++) { const s = n % 2 ? 1 : -1, x = s * (95 + rr() * 140), z = (rr() - 0.5) * 300; if (Math.abs(z) < 3) continue; kit.tree(dio, [x, 0.4, z], 0.9 + rr() * 0.8); }
+    kit.city(dio, [-190, -60, -105, -6], { seed: 2, minH: 1, maxH: 3, cell: 4, fill: 0.6 });
+    kit.city(dio, [105, 6, 190, 70], { seed: 3, minH: 1, maxH: 3.5, cell: 4, fill: 0.6 }); }
   // Sprogø (grows in S15)
   const sprogo = new THREE.Group(); sprogo.position.set(-4, -0.6, 0); dio.add(sprogo);
   { const m = new THREE.Mesh(islandGeo(6, 5, 1.0, 1.2, 12, rng(41)), dGrass); sprogo.add(m); kit.box(sprogo, [0.8, 2.4, 0.8], 0xf4f1ea, [1, 1, 1.5]); kit.box(sprogo, [0.9, 0.5, 0.9], 0xd8452f, [1, 3.4, 1.5]); kit.tree(sprogo, [-2, 1, -1], 0.7); kit.tree(sprogo, [-1, 1, 1.5], 0.6); }
   const sprogoNew = new THREE.Mesh(islandGeo(12.5, 9, 1.0, 1.4, 14, rng(42)), kit.mat(0xd9c9a0)); sprogoNew.material.side = THREE.DoubleSide; sprogoNew.position.set(-4, -0.65, 0); dio.add(sprogoNew); sprogoNew.visible = false;
   // West Bridge model: Sprogø (x -10) -> Funen (x -146), 63 piers
   const westBr = new THREE.Group(); dio.add(westBr);
-  { const pl = []; for (let k = 0; k < 63; k++) { const x = -10 - (k + 0.5) * (136 / 63); pl.push([[0.35, 1.5, 0.7], [x, 0.15, 0], 0]); }
+  { const pl = []; for (let k = 0; k < 63; k++) { const x = -10 - (k + 0.5) * (62 / 63); pl.push([[0.3, 1.5, 0.7], [x, 0.15, 0], 0]); }
     westBr.add(mergedBoxes(pl, concM)); }
-  const westDeck = kit.box(westBr, [136, 0.4, 1.1], DECKC, [-78, 0.9, 0]);
+  const westDeck = kit.box(westBr, [62, 0.4, 1.1], DECKC, [-41, 0.9, 0]);
   const westPierMesh = westBr.children[0];
   const miniTrain = []; for (let n = 0; n < 4; n++) { const m = kit.box(dio, [2.2, 0.5, 0.45], n ? 0xd8452f : 0xf4f1ea, [0, 1.3, -0.22]); miniTrain.push(m); }
   const dioCars = []; for (let n = 0; n < 10; n++) { const m = kit.box(dio, [0.8, 0.35, 0.36], P.cars[n % 7], [0, 1.3, 0.25]); dioCars.push({ m, x0: n * 14, v: n % 2 ? 10 : -9, z: n % 2 ? 0.28 : 0.05 }); }
   // East Bridge model (appears with S15 — already built by then) + glowing route line (S3)
   const eastMini = new THREE.Group(); dio.add(eastMini); eastMini.visible = false;
-  { kit.box(eastMini, [126, 0.4, 1.0], DECKC, [73, 1.4, 0]); for (const x of [57, 89]) { kit.box(eastMini, [0.6, 5.2, 0.4], CONC, [x, 0, -0.5]); kit.box(eastMini, [0.6, 5.2, 0.4], CONC, [x, 0, 0.5]); }
-    const pts = []; for (let x = 46; x <= 100; x += 2) { const ax = Math.abs(x - 73); pts.push([x, ax <= 16 ? 1.9 + 3.2 * (ax / 16) ** 2 : 5.1 - (ax - 16) / 11 * 3.6, 0]); } eastMini.add(curveTube(pts, 0.1, cableM, 60)); }
+  { kit.box(eastMini, [60, 0.4, 1.0], DECKC, [38, 1.4, 0]); for (const x of [30, 46]) { kit.box(eastMini, [0.6, 5.2, 0.4], CONC, [x, 0, -0.5]); kit.box(eastMini, [0.6, 5.2, 0.4], CONC, [x, 0, 0.5]); }
+    const pts = []; for (let x = 24; x <= 52; x += 1) { const ax = Math.abs(x - 38); pts.push([x, ax <= 8 ? 1.9 + 3.2 * (ax / 8) ** 2 : 5.1 - (ax - 8) / 6 * 3.6, 0]); } eastMini.add(curveTube(pts, 0.1, cableM, 60)); }
   const routeM = kit.mat(0xffd23a, { unique: true, emissive: 0xffb000, emissiveIntensity: 0.9 });
   const routeW = kit.box(dio, [1, 0.5, 0.8], 0, [0, 3.2, 0], { material: routeM, center: true }); routeW.visible = false;
   const routeE = kit.box(dio, [1, 0.5, 0.8], 0, [0, 3.2, 0], { material: glowM, center: true }); routeE.visible = false;
@@ -383,15 +383,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       routeW.visible = routeE.visible = t < T0(4);
       if (routeW.visible) {
         const y = lerp(30, 3.2, kr);
-        if (ks <= 0) { routeW.scale.x = 290; routeW.position.set(0, y, 0); routeE.visible = false; }
-        else { routeW.scale.x = 136; routeW.position.set(-78, y + ks * 1.5, 0); routeE.scale.x = 136; routeE.position.set(73, y + ks * 1.5, 0); routeE.visible = true; }
+        if (ks <= 0) { routeW.scale.x = 150; routeW.position.set(0, y, 0); routeE.visible = false; }
+        else { routeW.scale.x = 62; routeW.position.set(-41, y + ks * 1.5, 0); routeE.scale.x = 62; routeE.position.set(37, y + ks * 1.5, 0); routeE.visible = true; }
       }
       const wk = t < T0(4) ? 0 : t < T0(5) ? prog(t, T0(4) + 0.1, 1.6, ease.inOut) : 1;
       westPierMesh.visible = wk > 0; westPierMesh.scale.set(1, Math.max(0.01, wk), 1);
-      westDeck.visible = wk > 0.02; westDeck.scale.x = Math.max(0.01, wk); westDeck.position.x = -10 - 68 * wk;
-      const trX = -12 - ((t - T0(4)) * 14) % 140;
-      miniTrain.forEach((m, n) => { m.visible = t >= T0(4) + 1.2 && t < T0(5); m.position.x = trX + n * 2.4; });
-      dioCars.forEach(o => { o.m.visible = wk >= 1 || t >= T0(15); const x = -146 + ((o.x0 + o.v * t) % 136 + 136) % 136; o.m.position.set(x, 1.3, o.z); });
+      westDeck.visible = wk > 0.02; westDeck.scale.x = Math.max(0.01, wk); westDeck.position.x = -10 - 31 * wk;
+      const trX = -12 - ((t - T0(4)) * 9) % 64;
+      miniTrain.forEach((m, n) => { m.visible = t >= T0(4) + 0.8 && t < T0(5); m.position.x = trX + n * 2.4; });
+      dioCars.forEach(o => { o.m.visible = wk >= 1 || t >= T0(15); const x = -72 + ((o.x0 * 0.45 + o.v * 0.5 * t) % 62 + 62) % 62; o.m.position.set(x, 1.3, o.z); });
       eastMini.visible = t >= T0(15);
       const kg = t >= T0(15) ? prog(t, T0(15) + 0.4, D(15) - 0.8, ease.inOut) : 0;
       sprogoNew.visible = kg > 0.01; sprogoNew.scale.set(Math.max(0.05, kg), 1, Math.max(0.05, kg));
@@ -454,8 +454,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const F = (t0, fn, fov) => dir.follow(t0, (t, u) => { const r = fn(t, u); const dx = r.look[0] - r.pos[0], dz = r.look[2] - r.pos[2], dl = Math.hypot(dx, dz) || 1, k = Math.min(90, dl); chopAt.x = r.pos[0] + dx / dl * k; chopAt.z = r.pos[2] + dz / dl * k; return r; }, fov);
   // S0 hook: skim along the container ship's flank, against its motion, then lift to see the strait full of ships
   F(0, (t, u) => {
-    const sz = 60 - t * 9, k = smooth(0.62, 1, u), cz = -12 + 30 * t;
-    const pos = L3([-26.5 + Math.sin(t * 1.7) * 1.2, 12, cz], [-4, 24, sz + 75], k);
+    const sz = 60 - t * 9, k = smooth(0.5, 1, u), cz = -25 + 28 * t;
+    const pos = L3([-26.5 + Math.sin(t * 1.7) * 1.2, 12, cz], [-4, 26, sz + 100], k);
     const look = L3([-31, 5.5, cz + 9], [-32, 3, sz + 10], k);
     return { pos, look };
   }, 58);
@@ -465,9 +465,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   F(T0(2), (t, u) => { const z = stopShip.position.z; return { pos: [lerp(34, 26, u), lerp(14, 10, u), z + lerp(44, 36, u)], look: [8, 5, z - 30] }; });
   // S3-S4: diorama — high over the strait, then low along the West Bridge with the train
   F(T0(3), (t, u) => {
-    if (t < T0(4)) { const k = (t - T0(3)) / D(3); return { pos: [DIO.x + lerp(-40, 10, k), lerp(250, 200, k), DIO.z + lerp(250, 200, k)], look: [DIO.x + lerp(-10, 0, k), 0, DIO.z + lerp(-30, -20, k)] }; }
-    const k = (t - T0(4)) / D(4), x = lerp(-20, -95, k);
-    return { pos: [DIO.x + x + 10, lerp(7, 9, k), DIO.z + lerp(16, 12, k)], look: [DIO.x + x - 14, 1, DIO.z] };
+    if (t < T0(4)) { const k = (t - T0(3)) / D(3); return { pos: [DIO.x + lerp(-30, 10, k), lerp(150, 125, k), DIO.z + lerp(150, 125, k)], look: [DIO.x + lerp(-8, 0, k), 0, DIO.z + lerp(-20, -12, k)] }; }
+    const k = (t - T0(4)) / D(4), x = lerp(-14, -50, k);
+    return { pos: [DIO.x + x + 8, lerp(5, 7, k), DIO.z + lerp(11, 9, k)], look: [DIO.x + x - 10, 1, DIO.z] };
   });
   // S5: down the channel between the approach viaducts as ships queue through
   F(T0(5), (t, u) => ({ pos: [lerp(40, 20, u), lerp(34, 24, u), lerp(260, 200, u)], look: [0, 4, lerp(40, 0, u)] }));
@@ -485,8 +485,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   F(T0(11), (t, u) => { const p = strayShip.position; return { pos: [p.x + lerp(-24, -20, u), lerp(5, 7, u), p.z - lerp(6, 10, u)], look: [p.x, 2, p.z - 16] }; });
   // S12-S13: Gus on his rock bowling toward the pier island; then he storms across the island
   F(T0(12), (t, u) => {
-    if (t < T0(13)) { const k = (t - T0(12)) / D(12), f = smooth(tThrow - 0.1, tThrow + 1.2, t), lz = lerp(ROCK.z - 0.5, toyShip.visible ? toyShip.position.z + 1.5 : ROCK.z - 6, f); return { pos: [ROCK.x + lerp(7, 6, k) + f * 3, lerp(2.4, 2.8, k) + f, lz + lerp(1.5, 0.5, k)], look: [ROCK.x - 0.3, 1.0, lz] }; }
-    const k = (t - T0(13)) / D(13), f = smooth(tHop - 0.2, tLandI + 0.5, t), lz = lerp(19, 6.5, f); return { pos: [GX - 3 + lerp(14, 9, f), ISL_Y + lerp(3.2, 2.6, f), lz + lerp(1, 2.5, k)], look: [GX - 3, ISL_Y + 0.6, lz] };
+    if (t < T0(13)) { const k = (t - T0(12)) / D(12), f = smooth(tThrow - 0.1, tThrow + 1.2, t), lz = lerp(ROCK.z - 0.5, toyShip.visible ? toyShip.position.z + 1.5 : ROCK.z - 6, f); return { pos: [ROCK.x + lerp(7, 6, k) + f * 3, lerp(2.4, 2.8, k) + f * 3.2, lz + lerp(1.5, 0.5, k)], look: [ROCK.x - 0.3, 0.6, lz] }; }
+    const k = (t - T0(13)) / D(13), f = smooth(tHop - 0.2, tLandI + 0.5, t), lz = lerp(20, 6.5, f); return { pos: [GX - 3 + lerp(18, 9, f), ISL_Y + lerp(3.2, 2.6, f), lz + lerp(1, 2.5, k)], look: [GX - 3, ISL_Y + 0.6, lz] };
   }, 58);
   // S14: anchor cutaway: drift past the open side of the block
   F(T0(14), (t, u) => ({ pos: [XA + 4 + lerp(-12, 10, u), lerp(17, 13, u), lerp(24, 19, u)], look: [XA + 4 + lerp(-5, 3, u), 6.5, 0] }), 60);
@@ -498,7 +498,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   F(T0(17), (t, u) => ({ pos: [XT + lerp(40, 30, u), lerp(14, 70, u), lerp(80, 120, u)], look: [lerp(XT - 40, XT - 120, u), lerp(30, 36, u), 0] }));
   // S18: Gus on the deck railing, camera glides alongside (no push-in)
   F(T0(18), (t, u) => endCam(t));
-  function endCam(t) { const u = clamp((t - T0(18)) / (END - T0(18))); const p = endSeat(), d = 9.5, a = lerp(-0.55, -0.15, u); return { pos: [p.x + Math.sin(a) * d, p.y + 1.6, p.z + Math.cos(a) * d], look: [p.x + 1.5, p.y + 4.2, p.z - 1] }; }
+  function endCam(t) { const u = clamp((t - T0(18)) / (END - T0(18))); const p = endSeat(), d = 9.5, a = lerp(-0.55, -0.15, u); return { pos: [p.x + Math.sin(a) * d, p.y + 1.6, p.z + Math.cos(a) * d], look: [p.x + 1.5, p.y + 3.9, p.z - 1] }; }
 
   // punches
   dir.punch([t25, T0(1) + 0.3, tWay, tSpr, t66, T0(5) + 1.0, t1624, t254, t65, tRam, t7, tAground, tBowl, tHalf, tKnock, t325, tFour, t1997, tCars, tTen, T0(17) + 0.2]
@@ -517,7 +517,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     bubbleAt(bStrike, gus, 2.2, tWind, tThrow + 0.9, t);
     bubbleAt(bHmph, gus, 2.2, tStop + 0.1, tHop, t);
     bubbleAt(bOops, gus, 2.2, tTrip + 0.9, T0(14), t);
-    if (t >= T0(18) + 0.6) { _v.copy(gus.position).add(V(0, 1.5 * gus.scale.y, 0)).project(cam); placeHud(bNext, cam, clamp(_v.x + 0.3, -0.6, 0.5), Math.min(_v.y * 1.78 - 0.05, -0.36), 0.07, prog(t, T0(18) + 0.6, 0.4, ease.back)); } else bNext.visible = false;
+    if (t >= T0(18) + 0.6) { _v.copy(gus.position).add(V(0, 1.5 * gus.scale.y, 0)).project(cam); placeHud(bNext, cam, clamp(_v.x + 0.42, -0.6, 0.55), Math.min(_v.y * 1.78 - 0.05, -0.36), 0.07, prog(t, T0(18) + 0.6, 0.4, ease.back)); } else bNext.visible = false;
   });
 
   // sound cues
