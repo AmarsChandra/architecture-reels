@@ -68,6 +68,9 @@ def main():
                  if (want in norm(h["artist"]["name"]) or norm(h["artist"]["name"]) in want)
                  and not bad.search(h["title"] + " " + h["album"]["title"])
                  and (not a.title or norm(a.title) in norm(h["title"]) or norm(h["title"]) in norm(a.title))]
+        if a.title:   # an exact title beats one that merely contains it ("Un día" vs "Un día punk")
+            exact = [i for i in cands if norm(clean_title(hits[i]["title"])) == norm(a.title)]
+            cands = exact or cands
         if a.album:
             pref = [i for i in cands if norm(a.album) in norm(hits[i]["album"]["title"])]
             cands = pref or cands
