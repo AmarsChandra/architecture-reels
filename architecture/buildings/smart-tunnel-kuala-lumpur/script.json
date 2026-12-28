@@ -1,0 +1,80 @@
+{
+ "slug": "smart-tunnel-kuala-lumpur",
+ "title": "How the SMART Tunnel was designed",
+ "sentences": [
+  {
+   "text": "Your brief: keep flash floods out of central Kuala Lumpur, with no room for a bigger river.",
+   "visual": "fast low skim along the swelling river through the city in the rain, water rising past bank railings and cars"
+  },
+  {
+   "text": "So you try widening the river, but towers, roads and homes crowd both banks.",
+   "visual": "channel walls slide outward and bump into buildings that shake, NO ROOM label"
+  },
+  {
+   "text": "So you go underground: a tunnel grabs floodwater upstream and lets it out downstream.",
+   "visual": "aerial: glowing tunnel line grows under the city from the river intake to a storage pond, arrows flow"
+  },
+  {
+   "text": "It runs nine point seven kilometres, and it's thirteen metres across.",
+   "visual": "cutaway of the bore with a person for scale, 13 m dimension, 9.7 km label"
+  },
+  {
+   "text": "Two boring machines start in the middle and chew outward in opposite directions.",
+   "visual": "two boring machines with spinning cutterheads drive apart, rings appear behind them"
+  },
+  {
+   "text": "Trouble is, the limestone is full of hidden caves, and the slurry keeps leaking into them.",
+   "visual": "cutterhead close, caves in the rock face, grey slurry drains into the voids"
+  },
+  {
+   "text": "But on dry days, a tunnel that big just sits there, empty.",
+   "visual": "camera flies through the empty finished tunnel, lights and ring joints racing past"
+  },
+  {
+   "text": "Here's the twist: the roads are jammed too, so you run a motorway through it.",
+   "visual": "surface traffic jam, arrow points down into the ground"
+  },
+  {
+   "text": "In the middle stretch, you stack two road decks, one for each direction, and leave the floor for water.",
+   "visual": "cutaway: two deck slabs slide into the bore, cars drive opposite ways, WATER CHANNEL below"
+  },
+  {
+   "text": "On a dry day that's mode one: no water at all, just traffic.",
+   "visual": "cutaway wide: both decks busy, channel dry, MODE 1 label"
+  },
+  {
+   "text": "In a moderate storm, mode two: water rushes along the bottom while cars drive above.",
+   "visual": "water surges through the bottom channel under the moving cars, MODE 2 label"
+  },
+  {
+   "text": "For a huge storm, mode three: the road closes and every car is cleared out.",
+   "visual": "barrier arms drop at the portal, last cars drive out, MODE 3 label"
+  },
+  {
+   "text": "Then automated watertight gates swing open, and the whole tunnel floods.",
+   "visual": "gates swing open, water fills the bore to the crown"
+  },
+  {
+   "text": "Now the fun part: crews pressure wash the mud away, and the road reopens within forty eight hours.",
+   "visual": "crews spraying muddy deck, clean stripes appear, 48 HOURS label"
+  },
+  {
+   "text": "Gus the pigeon grabs a pressure washer to help, and the kick sends him skidding backwards down the tunnel.",
+   "visual": "Gus with a lance, spray kicks him backwards along the deck, leaving a clean stripe"
+  },
+  {
+   "text": "For the grand finale, it opened in two thousand seven, the first tunnel built for cars and floods.",
+   "visual": "golden hour at the portal, cars stream in, 2007 label"
+  },
+  {
+   "text": "And that, my friend, is how you design the SMART Tunnel in Kuala Lumpur.",
+   "say": "And that, my friend, is how you design the Smart Tunnel in Kuala Lumpur.",
+   "visual": "golden fly over the portal toward the skyline, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the portal kerb facing camera, cars behind, Next? bubble, camera glides alongside",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

@@ -58,7 +58,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const eT = earthTexture(21); eT.repeat.set(14, 3);
   const bareClip = BOWLS.map(() => new THREE.Plane(V3(0, -1, 0), 50));
   const bareMat = bareClip.map(p => new THREE.MeshStandardMaterial({ map: eT, roughness: 1, side: THREE.DoubleSide, clippingPlanes: [p], clipShadows: true }));
-  const stepMat = kit.mat(0x9a8a70, { roughness: 1 });
+  const stepMat = kit.mat(0x9a8a70, { roughness: 1 }), flyMat = kit.mat(0xd9c9a4, { roughness: 1 });
 
   // ---------------- bowl builder ----------------
   for (const [bi, b] of BOWLS.entries()) {
@@ -85,7 +85,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const lines = bi === 0 ? STAIR_A : [0.4, 0.4 + Math.PI];
     for (const a0 of lines) for (let L = 1; L <= b.NL; L++) for (let j = 0; j < 4; j++) {
       const R = b.Rw(L), a = a0 + j * 0.62 / R, y = b.yL(L) + 0.42 + j * 0.55;
-      const m = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.2, 0.5), stepMat); m.castShadow = true; m.receiveShadow = true;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.22, 0.6), flyMat); m.castShadow = true; m.receiveShadow = true;
       m.userData = { a, R, y, L, j, line: a0 }; m.position.set(Math.cos(a) * (R - 0.3), y, Math.sin(a) * (R - 0.3)); m.rotation.y = -a; g.add(m); b.steps.push(m);
     }
   }
@@ -118,9 +118,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // terrace crops (S11 on): one colour per ring
   const RING_COL = [0xe2b93b, 0xb8344a, 0x5fa040, 0x8e4fa8, 0xe07a2e, 0x3f8f5a, 0xd8d05a, 0xa83a6a, 0x6db04a, 0xc9602e, 0x7a5ab8, 0x58a86a];
   const TC = []; { const r = rng(15);
-    for (let L = 1; L <= 12; L++) { const ro = B1.Rw(L) - 0.9, ri = L < 12 ? B1.Rw(L + 1) + 0.5 : 3; const n = Math.round((ro * ro - ri * ri) * 0.09);
+    for (let L = 1; L <= 12; L++) { const ro = B1.Rw(L) - 0.9, ri = L < 12 ? B1.Rw(L + 1) + 0.5 : 3; const n = Math.round((ro * ro - ri * ri) * 0.5);
       for (let k = 0; k < n; k++) { const a = r() * TAU; if (STAIR_A.some(s => Math.abs(Math.atan2(Math.sin(a - s), Math.cos(a - s))) < 0.06)) continue; const rr = Math.sqrt(ri * ri + r() * (ro * ro - ri * ri)); TC.push([Math.cos(a) * rr, B1.yL(L), Math.sin(a) * rr, L, 0.7 + r() * 0.6, r()]); } } }
-  const cropM = inst(scene, new THREE.ConeGeometry(0.45, 1.3, 5), new THREE.MeshStandardMaterial({ roughness: 0.9 }), TC.length);
+  const cropM = inst(scene, new THREE.ConeGeometry(0.6, 1.6, 5), new THREE.MeshStandardMaterial({ roughness: 0.9 }), TC.length);
   TC.forEach((c, i) => cropM.setColorAt(i, col.setHex(RING_COL[c[3] - 1])));
   cropM.instanceColor.needsUpdate = true;
 
@@ -184,6 +184,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- Gus (with scarf + sun hat) ----------------
   const gus = kit.pigeon(scene, 0.55); gus.visible = false;
+  const gWings = gus.children.filter(c => c.userData && c.userData.side);
   const scarf = new THREE.Group(); gus.add(scarf); scarf.position.set(0.52, 0.92, 0);
   { const tor = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.09, 8, 20), kit.mat(0xd8342e)); tor.rotation.set(Math.PI / 2, 0.5, 0); tor.rotation.y = Math.PI / 2 - 0.4; scarf.add(tor);
     const tail = kit.box(scarf, [0.12, 0.42, 0.16], 0xd8342e, [-0.2, -0.45, 0.22]); tail.rotation.z = 0.3; const st = kit.box(scarf, [0.13, 0.05, 0.17], 0xf2e6c8, [-0.2, -0.3, 0.22]); st.rotation.z = 0.3; }
@@ -194,7 +195,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- overlays ----------------
   const lab = (txt, opt) => kit.label(scene, txt, [0, 0, 0], 4, opt);
   const Lb = {
-    sv: lab('SACRED VALLEY · PERU', { color: '#bfe3ff' }), peaks: lab('FROZEN PEAKS → WARM VALLEYS', { color: '#fff2c8' }),
+    sv: lab('PERU', { color: '#bfe3ff' }), peaks: lab('PEAKS TO VALLEYS', { color: '#fff2c8' }),
     alt: lab('≈ 3,500 M UP', { color: '#ffcf7a' }), one: lab('ONE FIELD = ONE CLIMATE', { color: '#ff9a7a' }),
     bowl: lab('NATURAL HOLLOWS', { color: '#c8ff8a' }), d30: lab('≈ 30 M DEEP', { color: '#ffcf7a' }),
     slump: lab('SLUMP!', { color: '#ff9a7a' }), ret: lab('RETAINING WALLS', { color: '#fff2c8' }), fill: lab('+ FLAT TERRACE', { color: '#c8ff8a' }),
@@ -269,7 +270,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S1-S2 potato field pops up in a wave, then sways in sync
     const fbOn = t >= T0(1) - 0.05 && t < T0(3);
     potM.visible = fbOn;
-    if (fbOn) { potato.forEach(([x, z], i) => { const ti = T0(1) + 0.1 + ((x - FB.x0) / (FB.x1 - FB.x0)) * 0.8 + ((z - FB.z0) / (FB.z1 - FB.z0)) * 1.6; const k = Math.max(0.001, pk(t, ti, 0.5)); const w = t >= T0(2) ? 0.35 * Math.sin(t * 3.2) : 0; dm.position.set(x, 0.35 * k, z); dm.rotation.set(0, 0, w); dm.scale.set(k, k * 0.9, k); dm.updateMatrix(); potM.setMatrixAt(i, dm.matrix); }); potM.instanceMatrix.needsUpdate = true; }
+    if (fbOn) { potato.forEach(([x, z], i) => { const ti = T0(1) + 0.05 + Math.hypot(x - 50, z - 244) / 70 * 1.8; const k = Math.max(0.001, pk(t, ti, 0.5)); const w = t >= T0(2) ? 0.35 * Math.sin(t * 3.2) : 0; dm.position.set(x, 0.35 * k, z); dm.rotation.set(0, 0, w); dm.scale.set(k, k * 0.9, k); dm.updateMatrix(); potM.setMatrixAt(i, dm.matrix); }); potM.instanceMatrix.needsUpdate = true; }
     fieldFolk.forEach((p, k) => { p.visible = fbOn; if (!fbOn) return; p.position.set(FB.x0 + 6 + k * 8.5, 0, 175 + (k % 3) * 22 + Math.sin(t + k) * 0.5); p.rotation.y = Math.PI / 2 + (t >= T0(2) ? 0.3 * Math.sin(t * 3.2) : 0); p.userData.walk(t, false); p.userData.arms[0].rotation.z = -0.6 + 0.9 * Math.abs(Math.sin(t * 4 + k)); });
 
     // bowls: bare hollow until terraces are built
@@ -280,10 +281,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         w.visible = k > 0.001; w.scale.y = Math.max(0.001, k); w.userData.cap.visible = k > 0.98;
         const kt = clamp((k - 0.5) / 0.5); tr.visible = kt > 0.001; tr.position.y = b.yL(L) + 0.02 - (1 - kt) * 1.5;
       }
-      let c = 50; for (let L = 1; L <= b.NL; L++) { const k = bi === 0 ? ringK(t, L) : prog(t, T0(7) - 0.6 + L * 0.05, 0.4, ease.out); if (k > 0) c = lerp(b.yL(L - 1) + 0.3, b.yL(L) + 0.3, k); }
+      let c = 50; for (let L = 1; L <= b.NL; L++) { const k = bi === 0 ? ringK(t, L) : prog(t, T0(7) - 0.6 + L * 0.05, 0.4, ease.out); const kt = clamp((k - 0.5) / 0.5); if (kt > 0) c = lerp(b.yL(L - 1) + 0.3, b.yL(L) + 0.3, kt); }
       bareClip[bi].constant = c; b.bare.visible = c > b.yL(b.NL) + 0.4;
       // flying stairs: slide out in S8 (main bowl), already present for the others
-      b.steps.forEach(m => { const { a, R, L, j, line } = m.userData; const k = bi === 0 ? (t < T0(8) ? 0 : prog(t, stoneT - 0.3 + (line === A_ST ? 0 : 0.4) + Math.abs(L - 3) * 0.06 + j * 0.08, 0.5, ease.back)) : prog(t, T0(7), 0.5); m.visible = k > 0.001; const rr = R + 0.25 - 0.55 * k; m.position.x = Math.cos(a) * rr; m.position.z = Math.sin(a) * rr; });
+      b.steps.forEach(m => { const { a, R, L, j, line } = m.userData; const k = bi === 0 ? (t < T0(8) ? 0 : prog(t, stoneT - 0.3 + (line === A_ST ? 0 : 0.4) + Math.abs(L - 3) * 0.06 + j * 0.08, 0.5, ease.back)) : prog(t, T0(7), 0.5); m.visible = k > 0.001; const rr = R + 0.3 - 0.65 * k; m.position.x = Math.cos(a) * rr; m.position.z = Math.sin(a) * rr; });
     });
     // slump wedge (S4)
     const sk = t < T0(4) ? 0 : prog(t, slumpT - 0.2, 1.6, ease.in);
@@ -298,7 +299,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // crops on the rings (S11 on)
     const cOn = t >= T0(11);
     cropM.visible = cOn;
-    if (cOn) { const perk = t >= T0(15) ? 0.15 * prog(t, chanT, 1.2) : 0; TC.forEach(([x, y, z, L, s, v], i) => { const k = Math.max(0.001, pk(t, T0(11) + 0.2 + (L - 1) * 0.16 + v * 0.25, 0.5)); dm.position.set(x, y + 0.6 * s * k, z); dm.rotation.set(0.08 * Math.sin(t * 2 + v * 9), v * 6, 0); dm.scale.set(s * k, s * k * (1 + perk + 0.05 * Math.sin(t * 3 + v * 7)), s * k); dm.updateMatrix(); cropM.setMatrixAt(i, dm.matrix); }); cropM.instanceMatrix.needsUpdate = true; }
+    if (cOn) { const perk = t >= T0(15) ? 0.15 * prog(t, chanT, 1.2) : 0; TC.forEach(([x, y, z, L, s, v], i) => { const k = Math.max(0.001, pk(t, T0(11) + 0.2 + (L - 1) * 0.16 + v * 0.25, 0.5)); dm.position.set(x, y + 0.75 * s * k, z); dm.rotation.set(0.08 * Math.sin(t * 2 + v * 9), v * 6, 0); dm.scale.set(s * k, s * k * (1 + perk + 0.05 * Math.sin(t * 3 + v * 7)), s * k); dm.updateMatrix(); cropM.setMatrixAt(i, dm.matrix); }); cropM.instanceMatrix.needsUpdate = true; }
     // farmers on the rings (S6-S16)
     ringFolk.forEach((p, k) => { const [L, a0, R, dirn] = RF[k]; const v = t >= ringT(L) + RDUR && t < T0(17) && !(t >= T0(13) && t < T0(15)); p.visible = v; if (!v) return; const a = a0 + dirn * t * 0.9 / R; p.position.copy(polar(R, a, B1.yL(L))); p.rotation.y = Math.atan2(-Math.cos(a) * dirn, -Math.sin(a) * dirn); p.userData.walk(t, true); });
     // S7-S8 climber: stands at the foot of wall 3, looks up, then climbs the stones to tread 2
@@ -318,7 +319,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // thermometers (S10): readings swing out of phase (day/night), never equal
     const thOn = t >= T0(10) && t < T0(11); thermoTop.visible = thermoBot.visible = thOn;
-    if (thOn) { const s = prog(t, T0(10), 0.6); thermoTop.userData.set(s * (0.62 + 0.28 * Math.sin((t - T0(10)) * 2.2))); thermoBot.userData.set(s * (0.38 - 0.24 * Math.sin((t - T0(10)) * 2.2))); thermoTop.scale.setScalar(Math.max(0.01, pk(t, T0(10)))); thermoBot.scale.setScalar(Math.max(0.01, pk(t, T0(10) + 0.2))); }
+    if (thOn) { const s = prog(t, T0(10), 0.6); thermoTop.userData.set(s * (0.62 + 0.28 * Math.sin((t - T0(10)) * 2.2))); thermoBot.userData.set(s * (0.38 - 0.24 * Math.sin((t - T0(10)) * 2.2))); thermoTop.scale.setScalar(Math.max(0.01, 1.8 * pk(t, T0(10)))); thermoBot.scale.setScalar(Math.max(0.01, 1.8 * pk(t, T0(10) + 0.2))); }
     // wind streaks across the rim (S9)
     const wOn = t >= T0(9) && t < T0(10); windM.visible = wOn;
     if (wOn) { for (let i = 0; i < 40; i++) { const [zx, yy, ph] = WN[i]; const c = ((t - T0(9)) * 0.45 + ph) % 1; dm.position.set(lerp(-110, 110, c), 2 + yy * 10, zx * 70); dm.rotation.set(0, 0, 0); dm.scale.set(1, 1, 1); dm.updateMatrix(); windM.setMatrixAt(i, dm.matrix); } windM.instanceMatrix.needsUpdate = true; }
@@ -331,7 +332,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const pOn = t >= T0(13) && t < T0(14); pond.visible = pOn; pond.position.y = FLOOR + 0.05 + 2.2 * prog(t, T0(13) + 0.2, D(13) - 0.2, ease.inOut);
     ripples.forEach((m, k) => { m.visible = pOn; if (!pOn) return; const c = ((t * 0.9 + k * 0.137) % 1); const a = k * 2.4, rr = 3 + (k * 5.3) % 15; m.position.set(Math.cos(a) * rr, pond.position.y + 0.03, Math.sin(a) * rr); m.scale.setScalar(0.3 + c * 2.2); m.material.opacity = 0.7 * (1 - c); });
     // channels flow (S15 on)
-    const chOn = t >= T0(15) && t < T0(17);
+    const chOn = t >= T0(15);
     chans.forEach((m, L) => { m.visible = chOn && t >= T0(15) + 0.1 + L * 0.08; m.material.map.offset.x = -t * 0.8; });
     casc.forEach(m => { const { L, k } = m.userData; m.visible = chOn && t >= T0(15) + 0.4 + L * 0.08; if (!m.visible) return; const c = ((t * 1.3 + k / 6) % 1); const R = B1.Rw(L) - 0.45 - c * 0.6, a = A_ST + 0.2 + 0.14 * 12 / B1.Rw(L); m.position.copy(polar(R, a, B1.yL(L - 1) + 0.1 - c * c * (B1.DY - 0.1))); });
     // diorama (S14)
@@ -343,7 +344,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // Gus: S12 down the flying stairs; S17 on the rim facing the camera
     let gOn = false;
     if (t >= T0(12) && t < T0(13)) {
-      gOn = true; gus.scale.setScalar(0.55);
+      gOn = true; gus.scale.setScalar(0.7);
       const { p, dir: d } = gusAt(t); gus.position.copy(p); gus.rotation.set(0, Math.atan2(-d.z, d.x), 0);
       gus.userData.flap(t, ((t - G0) / GDT) % 1 > 0.2 && ((t - G0) / GDT) % 1 < 0.7);
       const hk = prog(t, hatT - 0.5, 0.45, ease.in); hat.visible = t >= hatT - 0.5; hat.position.copy(HAT_REST).add(V3(0, (1 - hk) * 5, 0)); hat.rotation.set(0, 0, (1 - hk) * 1.5 + (hk >= 1 ? 0.12 * Math.sin((t - hatT) * 14) * Math.max(0, 1 - (t - hatT)) : 0));
@@ -351,11 +352,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(17)) {
       gOn = true; gus.scale.setScalar(0.55);
       const k = prog(t, T0(17), 0.6, ease.out);
-      gus.position.set(GP.x, GP.y + (1 - k) * 2.2, GP.z);
-      const cp = camera.position, yaw = Math.atan2(-(cp.z - GP.z), cp.x - GP.x);
-      gus.rotation.set(0, yaw + 0.55 + Math.sin(t * 2.1) * 0.08, 0);
-      const burst = k >= 0.98 && t > T0(17) + 1.2 && ((t - T0(17) - 1.2) % 1.0) < 0.3;
-      gus.userData.flap(t, k < 0.98 || burst);
+      gus.position.set(GP.x, GP.y + (1 - k) * 0.8, GP.z);
+      const cp = endCam(t).pos, yaw = Math.atan2(-(cp[2] - GP.z), cp[0] - GP.x);
+      gus.rotation.set(0, yaw + 0.55 + Math.sin(t * 2.1) * 0.08, 0.06 * Math.sin(t * 5.5)); if (k >= 1) gus.position.y += Math.max(0, Math.sin(t * 5.5)) * 0.12;
+      gus.userData.flap(t, k < 0.98);
+      if (k >= 0.98) gWings.forEach(w => (w.rotation.x = 1.25 * w.userData.side));
       hat.visible = true; hat.position.copy(HAT_REST); hat.rotation.set(0, 0, 0.05);
     }
     gus.visible = gOn;
@@ -377,7 +378,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     shown(Lb.ret, t, retT - 0.1, T0(6), 0, TOP, 0.1, cam);
     shown(Lb.fill, t, fillT - 0.3, T0(6), 0, T2, 0.09, cam);
     { let n = 0; for (let L = 1; L <= 12; L++) if (t >= ringT(L) + 0.3) n = L; const v = t >= T0(6) && t < T0(7) && n >= 1; rings.forEach((o, i) => { if (v && i === n - 1) screenPlace(o, cam, 0, TOP, fit(o, 0.1), n === 12 ? pk(t, ringT(12) + 0.3) : 1); else o.visible = false; }); }
-    if (t >= ladT - 0.3 && t < flyT) { const hd = V3(); climber.updateMatrixWorld(); climber.localToWorld(hd.set(0, 2.0, 0)); const [hx, hy] = toScreen(hd, cam); screenPlace(B.ladder, cam, clamp(hx * ASP + 0.04, -0.75, 0.2), clamp(hy * 1.78 + 0.15, 0.25, 1.2), fit(B.ladder, 0.085), pk(t, ladT - 0.3)); } else B.ladder.visible = false;
+    if (t >= ladT - 0.3 && t < flyT) { const hd = V3(); climber.updateMatrixWorld(); climber.localToWorld(hd.set(0, 2.0, 0)); const [hx, hy] = toScreen(hd, cam); screenPlace(B.ladder, cam, clamp(hx * ASP + 0.04, -0.75, 0.2), clamp(hy * 1.78 + 0.15, 0.25, 1.2), fit(B.ladder, 0.11), pk(t, ladT - 0.3)); } else B.ladder.visible = false;
     shown(Lb.fly, t, flyT - 0.1, T0(9), 0, TOP, 0.1, cam);
     shown(Lb.micro, t, sunT - 0.3, T0(10), 0, TOP, 0.1, cam);
     shown(Lb.micro2, t, windT - 0.2, T0(10), 0, T2, 0.08, cam);
@@ -385,7 +386,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     shown(Lb.t15, t, t15T - 0.1, T0(11), 0, T2, 0.1, cam);
     shown(Lb.theory, t, thT - 0.2, T0(12), 0, TOP, 0.09, cam);
     shown(Lb.lab2, t, labT - 0.2, T0(12), 0, T2, 0.1, cam);
-    if (t >= bothT - 0.15 && t < T0(13)) { const hd = V3(); gus.updateMatrixWorld(); gus.localToWorld(hd.set(0.68, 1.7, 0)); const [hx, hy] = toScreen(hd, cam); screenPlace(B.both, cam, clamp(hx * ASP + 0.05, -0.8, 0.1), clamp(hy * 1.78 + 0.2, 0.35, 1.2), fit(B.both, 0.085), pk(t, bothT - 0.15)); } else B.both.visible = false;
+    if (t >= bothT - 0.15 && t < T0(13)) { const hd = V3(); gus.updateMatrixWorld(); gus.localToWorld(hd.set(0.68, 1.7, 0)); const [hx, hy] = toScreen(hd, cam); screenPlace(B.both, cam, clamp(hx * ASP + 0.05, -0.8, 0.1), clamp(hy * 1.78 + 0.2, 0.35, 1.2), fit(B.both, 0.11), pk(t, bothT - 0.15)); } else B.both.visible = false;
     shown(Lb.tub, t, tubT - 0.6, T0(14), 0, TOP, 0.1, cam);
     shown(Lb.drain, t, T0(14) + 0.4, T0(15), 0, TOP, 0.1, cam);
     shown(Lb.drain2, t, gravT - 0.2, T0(15), 0, T2, 0.085, cam);
@@ -396,7 +397,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(17) + 0.6) {
       const hd = V3(); gus.updateMatrixWorld(); gus.localToWorld(hd.set(0.68, 1.3, 0));
       let [hx, hy] = toScreen(hd, cam); hx *= ASP;
-      screenPlace(B.next, cam, clamp(hx + 0.1, -0.8, 0.5), Math.min(hy * 1.78 + 0.02, -0.3), 0.085, pk(t, T0(17) + 0.6));
+      screenPlace(B.next, cam, clamp(hx + 0.1, -0.8, 0.5), Math.min(hy * 1.78 - 0.05, -0.42), 0.085, pk(t, T0(17) + 0.6));
     } else B.next.visible = false;
   };
 
@@ -405,22 +406,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: low fast run down a maize aisle, farmers hoeing either side, snowy peaks ahead
   dir.follow(0, (t, u) => { const z = lerp(306, 214, u); return { pos: [-37.6 + Math.sin(t * 1.7) * 0.25, 1.7 + Math.sin(t * 2.4) * 0.15, z], look: [-37.6 + Math.sin(t * 1.7 + 0.6) * 0.6, 1.5, z - 14] }; });
   // S1+S2 over field B as it pops up, then low along the rows
-  dir.follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(70, 40, k), lerp(16, 3.2, k), lerp(268, 236, k)], look: [lerp(42, 30, k), lerp(0, 1, k), lerp(226, 196, k)] }; });
+  dir.follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(52, 40, k), lerp(7, 3.0, k), lerp(246, 228, k)], look: [lerp(36, 30, k), lerp(0, 0.8, k), lerp(222, 200, k)] }; });
   dir.follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(12, 52, k), 2.2, 196 + Math.sin(t) * 0.3], look: [lerp(18, 58, k), 0.6, 186] }; });
   // S3 toward the rim, over it and down into the hollow
-  dir.follow(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(10, 6, k), lerp(6, -12, k), lerp(108, 40, k)], look: [lerp(4, 0, k), lerp(-6, -24, k), lerp(50, 0, k)] }; });
+  dir.follow(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(10, 6, k), lerp(14, -8, k), lerp(118, 34, k)], look: [lerp(4, 0, k), lerp(-10, -26, k), lerp(40, 0, k)] }; });
   // S4 inside the hollow in rain, the slope slumps
   dir.follow(T0(4), (t, u) => { const k = ease.cruise(u), a = slumpA + lerp(-0.9, -0.6, k); return { pos: [Math.cos(a) * 30, lerp(-18, -21, k), Math.sin(a) * 30], look: [Math.cos(slumpA) * 42, lerp(-14, -22, k), Math.sin(slumpA) * 42] }; });
   // S5 close on the upper wall as rings 1-3 rise
-  dir.follow(T0(5), (t, u) => { const k = ease.cruise(u), a = A_ST + Math.PI + lerp(0.25, -0.1, k); const R = lerp(52, 50, k); return { pos: [Math.cos(a) * R, lerp(-3, -5, k), Math.sin(a) * R], look: [Math.cos(a + 0.35) * 66, lerp(-4, -5.5, k), Math.sin(a + 0.35) * 66] }; });
+  dir.follow(T0(5), (t, u) => { const k = ease.cruise(u), a = A_ST + Math.PI + lerp(0.25, -0.1, k); const R = lerp(59, 57, k); return { pos: [Math.cos(a) * R, lerp(-1.0, -3.6, k), Math.sin(a) * R], look: [Math.cos(a + 0.45) * 68, lerp(-2.2, -5.2, k), Math.sin(a + 0.45) * 68] }; });
   // S6 high over the bowl, descending in a spiral as rings fill to the bottom
   dir.follow(T0(6), (t, u) => { const k = ease.cruise(u), a = lerp(1.9, 2.6, k); return { pos: [Math.cos(a) * lerp(70, 48, k), lerp(52, 16, k), Math.sin(a) * lerp(70, 48, k)], look: [0, lerp(-26, -24, k), 0] }; });
   // S7+S8 low on tread 3 behind the climber, then rising with him past the flying stairs
-  dir.follow(T0(7), (t, u) => { const k = ease.cruise(u); const R = B1.Rw(3); const c0 = polar(R - 7.5, A_ST - lerp(3.6, 1.2, k) / R, B1.yL(3) + lerp(1.4, 3.4, k)); const lk = polar(R, A_ST + 0.6 / R, B1.yL(3) + lerp(1.4, 2.2, k)); return { pos: c0.toArray(), look: lk.toArray() }; });
+  dir.follow(T0(7), (t, u) => { const k = ease.cruise(u); const R = B1.Rw(3); const c0 = polar(R - 4.6, A_ST - lerp(2.6, 0.6, k) / R, B1.yL(3) + lerp(1.5, 3.2, k)); const lk = polar(R, A_ST + 0.6 / R, B1.yL(3) + lerp(1.2, 2.3, k)); return { pos: c0.toArray(), look: lk.toArray() }; });
   // S9 high over the bowl as the sun sweeps and wind streaks cross
   dir.follow(T0(9), (t, u) => { const k = ease.cruise(u), a = lerp(0.9, 1.5, k); return { pos: [Math.cos(a) * 92, lerp(62, 54, k), Math.sin(a) * 92], look: [0, -20, 0] }; });
   // S10 vertical: from the rim thermometer down the rings to the floor thermometer
-  dir.follow(T0(10), (t, u) => { const k = ease.inOut(u); const R = lerp(B1.R0 + 12, 20, k), y = lerp(6, FLOOR + 5.5, k); const a = thA + 0.18; const lr = lerp(B1.R0 + 3, 8, clamp(k * 1.1)); return { pos: polar(R, a, y).toArray(), look: polar(lr, thA, lerp(3.2, FLOOR + 3.2, clamp(k * 1.1))).toArray() }; });
+  dir.follow(T0(10), (t, u) => { const k = ease.inOut(u); const R = lerp(B1.R0 + 14, 32, k), y = lerp(8, FLOOR + 11, k); const a = thA + 0.18; const lr = lerp(B1.R0 + 3, 8, clamp(k * 1.1)); return { pos: polar(R, a, y).toArray(), look: polar(lr, thA, lerp(5, FLOOR + 6, clamp(k * 1.1))).toArray() }; });
   // S11 low orbit inside the bowl as crops pop ring by ring
   dir.follow(T0(11), (t, u) => { const k = ease.cruise(u), a = lerp(0.4, 1.0, k); return { pos: [Math.cos(a) * 34, lerp(-17, -14, k), Math.sin(a) * 34], look: [Math.cos(a + 2.4) * 40, -14, Math.sin(a + 2.4) * 40] }; });
   // S12 side view tracking Gus down the stairs
@@ -428,20 +429,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S13 storm: looking down at the floor as the pond rises
   dir.follow(T0(13), (t, u) => { const k = ease.cruise(u), a = lerp(2.3, 2.7, k); return { pos: [Math.cos(a) * 30, lerp(-12, -18, k), Math.sin(a) * 30], look: [0, FLOOR + 1, 0] }; });
   // S14 drainage cutaway diorama
-  dir.follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [DP.x + lerp(-9, 5, k), lerp(9, 6.5, k), DP.z + lerp(22, 17, k)], look: [DP.x + lerp(-2, 1, k), lerp(7.5, 6, k), DP.z] }; });
+  dir.follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [DP.x + lerp(-12, 6, k), lerp(13, 10, k), DP.z + lerp(33, 29, k)], look: [DP.x + lerp(-2, 1, k), 6.5, DP.z] }; });
   // S15 skim along a water channel on a ring
   dir.follow(T0(15), (t, u) => { const k = ease.cruise(u), L = 5, R = B1.Rw(L) - 2.6, a = A_ST + 0.2 + lerp(0.6, 0.12, k); return { pos: polar(R, a, B1.yL(L) + lerp(2.4, 3.6, k)).toArray(), look: polar(B1.Rw(L) - 0.8, a - 0.25, B1.yL(L) + 0.6).toArray() }; });
   // S16 golden reveal: rising orbit over all three bowls
-  dir.follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(1.25, 1.7, k), r = lerp(150, 175, k); return { pos: [Math.cos(a) * r + 10, lerp(70, 120, k), Math.sin(a) * r], look: [0, -18, -30] }; });
+  dir.follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(1.15, 1.65, k), r = lerp(112, 128, k); return { pos: [Math.cos(a) * r, lerp(48, 82, k), Math.sin(a) * r], look: [0, -16, -12] }; });
   // S17 Gus on the rim facing camera; camera tracks alongside at constant distance
-  dir.follow(T0(17), (t, u) => {
+  dir.follow(T0(17), (t, u) => endCam(t));
+  function endCam(t) {
+    const u = clamp((t - T0(17)) / 6);
     const G = GP.clone();
     const out = polar(1, GA, 0), tan = V3(-Math.sin(GA), 0, Math.cos(GA));
-    const s = lerp(-0.35, 0.15, u), d = 3.9;
+    const s = lerp(-0.8, 0.5, u), d = 3.65;
     const fw = out.clone().multiplyScalar(Math.cos(s)).addScaledVector(tan, Math.sin(s)).normalize();
-    const pos = G.clone().addScaledVector(fw, d).add(V3(0, 1.55, 0));
-    return { pos: pos.toArray(), look: G.clone().add(V3(0, 1.05, 0)).addScaledVector(fw, -0.6).toArray() };
-  });
+    const pos = G.clone().addScaledVector(fw, d).add(V3(0, 1.6, 0));
+    return { pos: pos.toArray(), look: G.clone().add(V3(0, 1.38, 0)).addScaledVector(fw, -0.6).toArray() };
+  }
 
   const punchT = [pkT, altT, oneT, d30T, slumpT, retT, r12T, flyT, t15T, labT, tubT, gravT, chanT, T0(16) + 0.3];
   dir.punch(punchT.map(t => ({ t, amount: 6 })));

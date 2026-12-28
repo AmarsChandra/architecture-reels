@@ -1,6 +1,6 @@
 # All videos
 
-461 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+462 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -141,6 +141,7 @@
 | [Gando Primary School](videos/gando-primary-school.mp4) | Gando, Burkina Faso | 2001 | 80 s | [source](buildings/gando-primary-school/) |
 | [Ganter Bridge](videos/ganter-bridge.mp4) | Ried-Brig | 1980 | 79 s | [source](buildings/ganter-bridge/) |
 | [Ganvie stilt village](videos/ganvie-stilt-village.mp4) | Lake Nokoue, near Cotonou, Benin |  | 81 s | [source](buildings/ganvie-stilt-village/) |
+| [Garabit Viaduct](videos/garabit-viaduct.mp4) | Ruynes-en-Margeride, Cantal, France | 1884 | 83 s | [source](buildings/garabit-viaduct/) |
 | [Gardens by the Bay Supertrees](videos/gardens-by-the-bay-supertrees.mp4) | Singapore | 2012 | 68 s | [source](buildings/gardens-by-the-bay-supertrees/) |
 | [Gasometer City Vienna](videos/vienna-gasometers.mp4) | Vienna (Simmering, 11th district) | 2001 | 79 s | [source](buildings/vienna-gasometers/) |
 | [Gassho-zukuri farmhouses of Shirakawa-go](videos/shirakawa-go.mp4) | Shirakawa-go, Japan |  | 80 s | [source](buildings/shirakawa-go/) |

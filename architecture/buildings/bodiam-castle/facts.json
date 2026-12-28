@@ -1,0 +1,24 @@
+{
+ "building": "Bodiam Castle",
+ "city": "Bodiam, near Robertsbridge, East Sussex, England",
+ "architect": "Built for its 14th-century owner after a licence to fortify granted in October 1385",
+ "year": 1385,
+ "facts": [
+  {"claim": "A licence to fortify (crenellate) the manor of Bodiam was granted in October 1385; the castle was built new on a fresh site near the River Rother", "value": 1385, "source": "https://www.historyhit.com/locations/bodiam-castle/"},
+  {"claim": "Construction is generally dated 1385 to about 1388-1390 (sources differ on the completion year, so it is not spoken)", "value": 1385, "source": "https://britainexpress.com/counties/eastsussex/castles/bodiam.htm"},
+  {"claim": "The river Rother was then navigable by sea-going ships as far as Bodiam, near the Channel coast; the castle is traditionally linked to fear of raids on the coast", "source": "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/bodiam-castle"},
+  {"claim": "Plan: a hollow, roughly square courtyard castle with no keep; the domestic ranges (hall, kitchen, lodgings) are built against the inside of the curtain walls", "source": "https://historicengland.org.uk/listing/the-list/list-entry/1044134"},
+  {"claim": "Four round (circular) corner towers; square towers project from the middle of the south, east and west sides, and the north side has the twin-towered gatehouse", "value": 4, "source": "https://historicengland.org.uk/listing/the-list/list-entry/1044134"},
+  {"claim": "Spoken 'one tall stone tower' for the naive keep-on-a-hill version (illustrative, not a claim about Bodiam)", "value": 1, "derived": true, "source": "https://historicengland.org.uk/listing/the-list/list-entry/1044134"},
+  {"claim": "The castle stands in a broad, artificial, sub-rectangular moat about 155 m by 115 m and around 2 m deep", "value": [155, 115, 2], "source": "https://www.gatehouse-gazetteer.info/English sites/1081.html"},
+  {"claim": "When drained in 1919 the moat was on average about 5 ft (1.5 m) deep; spoken as 'about two metres deep' following the gazetteer figure", "value": 2, "source": "https://www.gatehouse-gazetteer.info/English sites/1081.html"},
+  {"claim": "The moat has been drained twice in the 20th century, in 1919 and in 1970", "value": [2, 1919, 1970], "source": "https://www.gatehouse-gazetteer.info/English sites/1081.html"},
+  {"claim": "The original approach: a bridge from the western bank turned through a right angle at an octagonal island (the Octagon), then ran north-south via a barbican island and a drawbridge to the gatehouse, exposing anyone on the bridge to fire from the north-west tower", "source": "https://www.timeref.com/castles/virtual_bodiam_castle.htm"},
+  {"claim": "The gatehouse originally had three portcullises (the outermost survives), murder holes in the vaulted passage ceiling, and keyhole-shaped gunports for hand-held guns", "value": 3, "source": "https://www.nationaltrust.org.uk/visit/sussex/bodiam-castle/exploring-bodiam-castle"},
+  {"claim": "Keyhole gunports described as an early/rare feature for hand guns", "source": "https://www.historic-uk.com/HistoryMagazine/DestinationsUK/Bodiam-Castle"},
+  {"claim": "Historians debate whether Bodiam was a serious fortress or chiefly a status symbol: one side points to an easily drained moat, poorly sited gunports and thin walls; others stress its military purpose; some move beyond the war-or-status framing", "source": "https://www.medievalists.net/2014/04/edward-dallingridge-builder-bodiam-castle/"},
+  {"claim": "Landscape reading: the castle sat in a designed landscape where an indirect approach through the moat and satellite ponds gave visitors time to view the castle, a theatrical display of prestige", "source": "https://www.gatehouse-gazetteer.info/English sites/1081.html"},
+  {"claim": "A string of ponds to the north-west helped feed the moat and, with an overflow pond to the east, guarded and ornamented the north side; a mill pond about 160 m by 65 m powered a 14th-century watermill", "value": [160, 65], "source": "https://www.gatehouse-gazetteer.info/English sites/1081.html"},
+  {"claim": "Walls described as too thin to withstand artillery, though no siege of that kind took place", "source": "https://www.thegeographicalcure.com/post/guide-bodiam-castle"}
+ ]
+}

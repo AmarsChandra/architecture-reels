@@ -1,0 +1,24 @@
+{
+ "building": "SMART Tunnel (Stormwater Management and Road Tunnel)",
+ "city": "Kuala Lumpur",
+ "year": 2007,
+ "facts": [
+  {"claim": "Dual-purpose tunnel: a stormwater bypass that also carries a motorway; described as the world's first tunnel that both carries vehicles and channels stormwater", "source": "https://ingenia.org.uk/articles/a-dual-purpose-tunnel/"},
+  {"claim": "Built to ease flash flooding in central Kuala Lumpur and to cut rush-hour traffic congestion", "source": "https://roadtraffic-technology.com/projects/smart"},
+  {"claim": "The river corridor through the city centre is built up, so the floodwater is diverted from the Klang River upstream (Kampung Berembang holding pond) through the tunnel to the Taman Desa storage pond and on to the Kerayong River", "source": "https://www.mottmac.com/article/2316/smart-malaysia"},
+  {"claim": "Stormwater tunnel length 9.7 km", "value": 9.7, "source": "https://www.mottmac.com/article/2316/smart-malaysia"},
+  {"claim": "Tunnel outer diameter 13.2 m (internal diameter about 11.8 m)", "value": 13.2, "source": "https://gamuda.com/?p=54343"},
+  {"claim": "13.2 m outer diameter rounded and spoken as thirteen metres across", "value": 13, "derived": true, "source": "https://gamuda.com/?p=54343"},
+  {"claim": "Ground conditions dictated construction by tunnel boring machine: two slurry TBMs worked in opposite directions from the middle of the tunnel alignment", "value": 2, "source": "https://www.mottmac.com/article/2316/smart-malaysia"},
+  {"claim": "The limestone ground had fissures, caverns, filled sinkholes and sudden voids; slurry (bentonite) was lost into the fissures and voids, and sinkholes and settlement occurred above", "source": "https://allaround.herrenknecht.com/en/issue-1.html"},
+  {"claim": "Slurry TBMs on the project suffered extensive slurry loss in the fissures", "source": "https://enr.com/articles/9538-variable-density-slurry-tbms-debut-in-kuala-lumpur"},
+  {"claim": "In the central section the bore holds a double-deck motorway: two road levels, each carrying one direction of traffic, with the lowest level kept as a water channel (motorway section given as 3 km by ITA/Ingenia and 4 km by other sources, so the length is not spoken)", "source": "https://herrenknecht.com/en/references/referencesdetail/stormwater-management-and-road-tunnel-smart"},
+  {"claim": "Mode 1: no storm, no floodwater diverted into the system; the motorway runs normally", "value": 1, "source": "https://en.wikipedia.org/wiki/SMART_Tunnel"},
+  {"claim": "Mode 2: floodwater is diverted into the bypass channel underneath the motorway decks while the motorway stays open to traffic", "value": 2, "source": "https://www.mottmac.com/article/2316/smart-malaysia"},
+  {"claim": "Mode 3 (original three-mode design): the motorway is closed to all traffic and floodwater uses the full tunnel (current operating practice splits this into a road-closed stage and a full-flood stage)", "value": 3, "source": "https://www.mottmac.com/article/2316/smart-malaysia"},
+  {"claim": "After making sure all vehicles have exited the motorway, automated water-tight gates are opened to let the floodwater pass through", "source": "https://en.wikipedia.org/wiki/SMART_Tunnel"},
+  {"claim": "After a full flood the tunnel is checked and cleaned by pressure washing, and the motorway is reopened to traffic within 48 hours of closure", "value": 48, "source": "https://en.wikipedia.org/wiki/SMART_Tunnel"},
+  {"claim": "The motorway opened to traffic in May 2007 (14 or 15 May); the full stormwater tunnel was officially opened about a month later", "value": 2007, "source": "https://www.wwdmag.com/kuala-lumpur-smart-tunnel-open-may-14"},
+  {"claim": "Total storage of about three million cubic metres: holding pond 600,000 m3, tunnel 1 million m3, Taman Desa pond 1.4 million m3 (not spoken)", "value": 3000000, "source": "https://malaymail.com/news/malaysia/2026/10/29/a-road-when-its-dry-a-river-when-it-pours-how-kls-smart-tunnel-switches-from-highway-to-flood-channel/240340"}
+ ]
+}

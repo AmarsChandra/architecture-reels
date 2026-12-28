@@ -1,0 +1,80 @@
+{
+ "slug": "bodiam-castle",
+ "title": "How Bodiam Castle was designed",
+ "sentences": [
+  {
+   "text": "You need a Sussex castle that looks impossible to attack, starting in thirteen eighty-five.",
+   "visual": "hook: fast low flight between reeds and willows along a river, skimming over water toward towers rising out of the haze, 1385 label"
+  },
+  {
+   "text": "So you do the obvious, and plonk one tall stone tower on a hill.",
+   "visual": "a lone square keep pops up on a bare green hill, camera rising up its face"
+  },
+  {
+   "text": "Small problem. A lone tower is easy to surround, with barely room for a household.",
+   "visual": "a ring of attackers closes round the hill while servants and carts squeeze at the tiny door, NO ROOM label"
+  },
+  {
+   "text": "Easy fix. Down in the valley, raise a near-square ring of walls around a courtyard.",
+   "visual": "the keep vanishes, camera swoops into the valley as four curtain walls rise out of the meadow around a courtyard"
+  },
+  {
+   "text": "No keep at all. The rooms are built right against the walls.",
+   "visual": "inside the courtyard, ranges of rooms with roofs and chimneys slide in against the inner faces of the walls, NO KEEP label"
+  },
+  {
+   "text": "Four round towers hold the corners, and square towers guard the middle of each side.",
+   "visual": "round towers pop up at the four corners, square towers in the middle of the sides, orbiting shot, 4 ROUND TOWERS label"
+  },
+  {
+   "text": "Trouble is, anyone can still walk up to the walls with a ladder.",
+   "visual": "attackers carrying ladders march across the meadow and lean ladders on the wall, LADDERS label"
+  },
+  {
+   "text": "So you wrap it in a wide artificial moat, about a hundred and fifty-five metres long.",
+   "visual": "top view: water floods in around the castle, attackers scramble back, 155 M label"
+  },
+  {
+   "text": "But a straight bridge leads straight to the gate, so yours turns a sharp corner on an octagonal island.",
+   "visual": "a straight bridge draws itself to the gate with a red arrow racing along it, STRAIGHT IN label; it vanishes and a new bridge grows from the west bank to an octagonal island, turning ninety degrees toward the gate, OCTAGON label"
+  },
+  {
+   "text": "Now the fun part. Visitors walk the last stretch side-on to the towers, in full view of the defenders.",
+   "visual": "camera tracks a line of visitors along the bridge, defenders on the towers turn to watch them, SIDE-ON label"
+  },
+  {
+   "text": "At the gate, three portcullises, murder holes overhead, and keyhole-shaped gun-ports.",
+   "visual": "dolly into the gate passage as three portcullises drop one after another, holes glow in the vault, keyhole loops on the towers, 3 PORTCULLISES label"
+  },
+  {
+   "text": "Gus the pigeon juggles berries for arriving guests, but at the corner, every head turns to the walls.",
+   "visual": "Gus juggles three red berries on the octagon island parapet; the line of guests reaches the corner and all swivel to face the castle, backs to Gus, bubble 'Tough crowd!'"
+  },
+  {
+   "text": "Here's the twist. Historians still argue whether this was a real fortress, or mostly a show.",
+   "visual": "high orbit of the castle as FORTRESS? and SHOWPIECE? labels flip back and forth"
+  },
+  {
+   "text": "Some walls are thin, and the shallow moat, about two metres deep, has been drained twice.",
+   "visual": "a slice of wall glows to show it is thin, then the water drains away twice revealing the muddy moat floor and a depth pole, 2 M DEEP and DRAINED TWICE labels"
+  },
+  {
+   "text": "And the winding approach gives guests a long look at the towers across the water.",
+   "visual": "guest-eye view walking the bridge, the castle sliding across the frame over the water, THE VIEW label"
+  },
+  {
+   "text": "For the grand finale, a chain of ponds feeds the moat, so the walls seem to float.",
+   "visual": "a string of ponds fills one after another down the slope into the moat, high sweeping orbit, PONDS label"
+  },
+  {
+   "text": "And that, my friend, is how you design Bodiam Castle in East Sussex.",
+   "say": "And that, my friend, is how you design Bodium Castle in East Sussex.",
+   "visual": "golden hour hero shot of the castle on its moat, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus standing on the moat bank in front of the castle, front three-quarter, Next? bubble, camera gliding alongside"
+  }
+ ]
+}
