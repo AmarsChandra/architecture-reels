@@ -1,0 +1,88 @@
+{
+ "slug": "shali-fortress-siwa",
+ "title": "How Shali in Siwa was designed",
+ "sentences": [
+  {
+   "text": "You must build a raider-proof town on a desert hill in Egypt, using almost nothing.",
+   "visual": "fast low flight over rippling dunes toward a green palm oasis, a camel caravan, label WESTERN DESERT"
+  },
+  {
+   "text": "This is Siwa, an oasis about five hundred and sixty kilometres west of Cairo, ringed by sand.",
+   "say": "This is See-wah, an oasis about five hundred and sixty kilometres west of Cairo, ringed by sand.",
+   "visual": "rise over palm groves, salt lakes glinting, label SIWA OASIS and 560 KM FROM CAIRO"
+  },
+  {
+   "text": "The usual way? Quarry stone, cut timber, or bake bricks in a hot kiln.",
+   "visual": "on a bare hill: stone blocks, timber logs and a kiln pop up as ghost options"
+  },
+  {
+   "text": "Small problem. There's no forest out here, and hardly any fuel to burn.",
+   "visual": "the options cross out one by one, red X labels, wind blows sand across"
+  },
+  {
+   "text": "But Siwa has salt lakes, and their shores are crusted with hard, salty mud.",
+   "visual": "skim low over a white crusted lake shore, salt plates crack, label SALT CRUST"
+  },
+  {
+   "text": "Easy fix. Cut lumps of that crust, called kershef, and stack them like rough bricks.",
+   "say": "Easy fix. Cut lumps of that crust, called ker-shef, and stack them like rough bricks.",
+   "visual": "workers chop lumps, lumps fly onto a wall that rises course by course, label KERSHEF"
+  },
+  {
+   "text": "Glue them with clay mud, and lay split palm trunks across for the floor beams.",
+   "visual": "mud mortar smears, palm log beams slide in across the top, label PALM BEAMS"
+  },
+  {
+   "text": "With only about ten millimetres of rain a year, the salty mud dries rock hard.",
+   "visual": "sun blazes, a timer of a year shows a single drop, wall darkens to hard, label 10 MM / YEAR"
+  },
+  {
+   "text": "And those thick walls keep the rooms cool through the blazing summer.",
+   "visual": "cutaway room: hot orange arrows bounce off the thick wall, inside goes blue, label COOL INSIDE"
+  },
+  {
+   "text": "Now the fun part. About eight hundred years ago, the town of Shali starts climbing a rocky hill.",
+   "say": "Now the fun part. About eight hundred years ago, the town of Shah-lee starts climbing a rocky hill.",
+   "visual": "houses pop up in waves up the hill, label 800 YEARS AGO"
+  },
+  {
+   "text": "Houses stack on houses, up to five storeys high, all wrapped in one defensive wall.",
+   "visual": "vertical rise up the stacked houses, outer wall rings the base, label 5 STOREYS"
+  },
+  {
+   "text": "Trouble is, every gate is a weak spot, so at first there's just one way in.",
+   "visual": "close fly toward the single gate, people walking in single file, label JUST 1 GATE"
+  },
+  {
+   "text": "Gus the pigeon builds his own castle from dry desert sand, lifts the bucket, and gets a flat heap.",
+   "visual": "Gus packs a tiny bucket, flips it, lifts it: dry sand slumps flat, 'Huh?' bubble"
+  },
+  {
+   "text": "Here's the twist. Salt has a weakness, and it's water.",
+   "visual": "dark clouds roll over the town, the sky dims, label SALT + WATER = ?"
+  },
+  {
+   "text": "In nineteen twenty six, rain pours down for three days straight, and the walls start to melt.",
+   "visual": "heavy rain, a three-day counter, house tops slump and soften, label 1926 · 3 DAYS"
+  },
+  {
+   "text": "Whole houses slump like sandcastles, so families move to new homes on the flat ground below.",
+   "visual": "people carry bundles down the hill to new houses at the foot, ruins look melted"
+  },
+  {
+   "text": "For the grand finale, between twenty eighteen and twenty twenty, local builders repair parts of Shali with the same salty mud.",
+   "say": "For the grand finale, between twenty eighteen and twenty twenty, local builders repair parts of Shah-lee with the same salty mud.",
+   "visual": "builders on scaffolds, patched walls turn fresh, label RESTORED 2018-2020"
+  },
+  {
+   "text": "And that, my friend, is how you design the Shali fortress in Siwa.",
+   "say": "And that, my friend, is how you design the Shah-lee fortress in See-wah.",
+   "visual": "golden hour hero orbit of the melted hill town, title SHALI"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on a wall top facing camera, camera moves alongside, Next? bubble"
+  }
+ ]
+}

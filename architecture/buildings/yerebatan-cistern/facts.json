@@ -1,0 +1,23 @@
+{
+ "building": "Yerebatan Cistern (Yerebatan Sarnıcı)",
+ "city": "Istanbul",
+ "architect": "Unknown (built in the reign of Justinian I)",
+ "year": 532,
+ "facts": [
+  {"claim": "Built in the 6th century, around 532 CE, during the reign of Justinian I, below a large public hall (the Stoa Basilica) on the First Hill of the city", "value": 532, "source": "https://en.wikipedia.org/wiki/Basilica_Cistern"},
+  {"claim": "Derived: 2026 - 532 = 1494 years, spoken as 'nearly fifteen hundred years'", "value": 1500, "derived": true, "source": "derived from https://en.wikipedia.org/wiki/Basilica_Cistern"},
+  {"claim": "Problem: Constantinople also used large open-air reservoirs (Aetius, Aspar, Mocius); open water is exposed to sun, dirt and tampering, and drinking water was more likely stored in covered underground cisterns", "source": "https://www.thebyzantinelegacy.com/cisterns"},
+  {"claim": "Underground chamber about 138 m by 65 m, roughly 9,800 m2", "value": [138, 65], "source": "https://en.wikipedia.org/wiki/Basilica_Cistern"},
+  {"claim": "Derived/rounded: length spoken as 'about a hundred and forty metres' (138 m)", "value": 140, "derived": true, "source": "derived from https://en.wikipedia.org/wiki/Basilica_Cistern"},
+  {"claim": "Capacity about 80,000 cubic metres of water", "value": 80000, "source": "https://www.inyourpocket.com/istanbul/basilica-cistern_175658v"},
+  {"claim": "Derived: an Olympic pool holds about 2,500 m3, so 80,000 m3 is about 32 pools, spoken as 'over thirty'", "value": 30, "derived": true, "source": "derived from https://en.wikipedia.org/wiki/Olympic-size_swimming_pool"},
+  {"claim": "336 marble columns, each about 9 m high, in 12 rows of 28, holding up cross-vaulted brick ceilings", "value": [336, 12, 28, 9], "source": "https://en.wikipedia.org/wiki/Basilica_Cistern"},
+  {"claim": "Most columns were reused from older ruined buildings, so they differ in marble or granite, shaft and capital style", "source": "https://en.wikipedia.org/wiki/Basilica_Cistern"},
+  {"claim": "Two column bases in the north-west corner rest on blocks carved with the face of Medusa, one placed sideways and one upside down; their origin and the reason for the orientation are unknown", "value": 2, "source": "https://www.worldhistory.org/image/20714/medusa-head-in-the-basilica-cistern-istanbul/"},
+  {"claim": "In Greek myth Medusa's gaze turned onlookers to stone", "source": "https://www.worldhistory.org/Medusa/"},
+  {"claim": "Surrounded by a firebrick wall about 4 m thick, coated with waterproofing mortar", "value": 4, "source": "https://en.wikipedia.org/wiki/Basilica_Cistern"},
+  {"claim": "Water came by aqueduct from forests north of the city (Belgrade Forest area / Valens aqueduct system)", "source": "https://en.wikipedia.org/wiki/Basilica_Cistern"},
+  {"claim": "After falling out of use it was forgotten by outsiders; around 1545 the scholar Petrus Gyllius learned that locals lowered buckets through holes in their basement floors to draw water, and some even caught fish", "value": 1545, "source": "https://istanbul-su.rich.ru.nl/event/details/48/"},
+  {"claim": "Restored in the 1980s; visitors now walk on raised walkways above the water among lit columns", "source": "https://www.historyhit.com/locations/the-basilica-cistern/"}
+ ]
+}

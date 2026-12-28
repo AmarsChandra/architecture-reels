@@ -1,5 +1,5 @@
 {
- "duration": 78.992,
+ "duration": 78.508,
  "sentences": [
   {
    "i": 0,
@@ -94,25 +94,25 @@
   {
    "i": 15,
    "t0": 61.257,
-   "t1": 66.725,
-   "text": "Gus the pigeon sprinkles seeds on the rails for grip, then eats every one before the engine arrives."
+   "t1": 66.241,
+   "text": "Gus the pigeon polishes the rails until they gleam, and the winning engine slips straight back down."
   },
   {
    "i": 16,
-   "t0": 66.845,
-   "t1": 71.109,
+   "t0": 66.361,
+   "t1": 70.625,
    "text": "For the grand finale, it becomes the first railway ever on the World Heritage list."
   },
   {
    "i": 17,
-   "t0": 71.229,
-   "t1": 74.724,
+   "t0": 70.745,
+   "t1": 74.24,
    "text": "And that, my friend, is how you design the Semmering Railway in Austria."
   },
   {
    "i": 18,
-   "t0": 74.844,
-   "t1": 78.172,
+   "t0": 74.36,
+   "t1": 77.688,
    "text": "Follow, and Gus picks the next building."
   }
  ]

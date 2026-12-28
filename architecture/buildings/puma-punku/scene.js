@@ -438,6 +438,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.rotation.set(0, GEND + lerp(0.55, -0.75, clamp((t - T0(18)) / D(18))) + Math.sin(t * 2.3) * 0.1 * (k > 0.98), 0);
       gus.userData.flap(t, k < 0.98);
       if (k > 0.98) gus.position.y += Math.abs(Math.sin(t * 4)) * 0.06;
+      if (k > 0.98) gus.children.forEach(c => { if (c.userData.side) c.rotation.x = c.userData.side * lerp(0.15, 1.0, prog(t, T0(17) + 2.8, 0.4)); });
     }
     gus.visible = gOn;
 
@@ -547,7 +548,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18 alongside Gus on his slab
   const GEND = -1.0;  // Gus yaw for the end (three-quarter toward the camera)
   const gTopEnd = V3(gusSlab.b.x, gusSlab.b.y + 0.6, gusSlab.b.z);
-  const ENDD = 8.2;
+  const ENDD = 7.3;
   dir.add({ t0: T0(18), path: (u) => { const a = lerp(1.0, -0.75, u), d = lerp(ENDD, ENDD * 0.96, u);
     const c = gTopEnd.clone().setY(gTopEnd.y + 0.7);
     const pos = V3(c.x + Math.sin(a) * d, c.y + 0.25, c.z + Math.cos(a) * d);
