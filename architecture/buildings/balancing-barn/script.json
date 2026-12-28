@@ -1,0 +1,84 @@
+{
+ "slug": "balancing-barn",
+ "title": "How the Balancing Barn was designed",
+ "sentences": [
+  {
+   "text": "You must build a country holiday house where half of it floats in thin air.",
+   "visual": "fly low over hedges and sheep up a grassy hill; a plain barn slides out over the slope"
+  },
+  {
+   "text": "So you start simple: a classic barn, thirty metres long, sitting flat on a hilltop.",
+   "visual": "plain wooden barn on the hilltop, 30 m dimension rod grows"
+  },
+  {
+   "text": "Here's the twist: you slide it forward until fifteen metres, half, hangs over the slope.",
+   "visual": "barn slides out over the slope, 15 m label, air under it"
+  },
+  {
+   "text": "Small problem: a box hanging off a hill wants to tip, nose first, down the slope.",
+   "visual": "barn tips nose-down around the edge, warning sign"
+  },
+  {
+   "text": "Easy fix: you make the back half heavy, with a big concrete core underneath.",
+   "visual": "concrete block pours into the ground under the land half, barn levels"
+  },
+  {
+   "text": "Trouble is, weight alone won't do it, because a floppy box would sag in the middle.",
+   "visual": "overhang droops bay by bay"
+  },
+  {
+   "text": "So you hide a steel truss in the walls and roof, a stiff cage of diagonals, like a bridge.",
+   "visual": "x-ray: orange steel truss grows through every bay"
+  },
+  {
+   "text": "Now the whole barn acts like one rigid beam, pinned at the back and balanced at the middle.",
+   "visual": "truss glows, push arrow on the tip, nothing moves"
+  },
+  {
+   "text": "You build it in ten bays, three metres each, and only five touch the ground.",
+   "visual": "bays light up one by one, land bays green, overhang bays orange"
+  },
+  {
+   "text": "But when guests stroll to the far end, the overhang could bounce like a diving board.",
+   "visual": "x-ray people walk to the tip, overhang bobs"
+  },
+  {
+   "text": "So the engineers work out how the barn vibrates, so footsteps never set it bouncing.",
+   "visual": "wave graph shrinks, people jump, tip stays still, tick"
+  },
+  {
+   "text": "Now the fun part: you wrap it in shiny steel tiles, a nod to an old metal farm shed.",
+   "visual": "steel tiles sweep along the barn bay by bay"
+  },
+  {
+   "text": "They pick up the sky, grass and trees, so the barn almost melts into the landscape.",
+   "visual": "tiles take on sky blue on top, grass green below"
+  },
+  {
+   "text": "In the living room, part of the floor is glass, so you look straight down at the grass.",
+   "visual": "inside view looking down through the glass floor at sheep"
+  },
+  {
+   "text": "Gus the pigeon waves a twig under the overhang and tells the sheep he's levitating it.",
+   "visual": "Gus with a wand twig under the overhang, sparkles, sheep amazed"
+  },
+  {
+   "text": "For the grand finale, you hang a swing from the very tip, fifteen metres out.",
+   "visual": "swing at the far end, person swinging high"
+  },
+  {
+   "text": "It opened in twenty ten, designed by MVRDV with Mole Architects.",
+   "say": "It opened in twenty ten, designed by M V R D V, with Mole Architects.",
+   "visual": "2010 label, orbit the barn"
+  },
+  {
+   "text": "And that, my friend, is how you design the Balancing Barn in Thorington.",
+   "say": "And that, my friend, is how you design the Balancing Barn in Thorr-ing-tun.",
+   "visual": "golden hour hero shot, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the grass beside the barn, Next? bubble"
+  }
+ ]
+}

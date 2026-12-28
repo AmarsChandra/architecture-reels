@@ -55,7 +55,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(scene, [BY.x1 - BY.x0 + 4, 0.04, BY.z1 - BY.z0 + 4], 0, [(BY.x0 + BY.x1) / 2, 0, (BY.z0 + BY.z1) / 2], { material: wetM }).castShadow = false;
   const brickList = [];
   for (let z = BY.z0, row = 0; z < BY.z1; z += 0.46, row++) {
-    if (row % 7 === 6) continue;                // walkways + the camera lane
+    if (row % 7 === 3) continue;                // walkways + the camera lane
     for (let x = BY.x0; x < BY.x1; x += 0.66) if (R() > 0.06) brickList.push({ p: [x + (R() - 0.5) * 0.06, 0.07, z], s: [0.5, 0.13, 0.3], r: (R() - 0.5) * 0.06, c: [0xc99a68, 0xbf8f5c, 0xd4a774, 0xb8885a][Math.floor(R() * 4)] });
   }
   inst(scene, new THREE.MeshStandardMaterial({ roughness: 0.95 }), brickList, null, false);
@@ -397,7 +397,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       map.rotation.z = mapTurn(t);
       if (k >= 0.98) gus.position.y = Math.abs(Math.sin(t * 5)) * 0.05;
     } else if (t >= T0(17) - 0.2) {
-      gus.visible = true; gus.scale.setScalar(1.45);
+      gus.visible = true; gus.scale.setScalar(1.3);
       const k = prog(t, T0(17) - 0.2, 1.0, ease.out);
       gus.position.copy(GE).add(V3(10 * (1 - k), 5 * (1 - k), -6 * (1 - k)));
       gus.rotation.set(0, 0.55 + 0.12 * Math.sin(t * 1.8), 0); gus.userData.flap(t, k < 0.98);
@@ -410,7 +410,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const mv = (p0, p1, l0, l1, e = cr) => (t, u) => ({ pos: LP(p0, p1, e(u)), look: LP(l0, l1, e(u)) });
   const orb = (c, r0, r1, h0, h1, a0, a1, ly) => (t, u) => { const k = cr(u), a = lerp(a0, a1, k), r = lerp(r0, r1, k); return { pos: [c[0] + Math.sin(a) * r, c[1] + lerp(h0, h1, k), c[2] + Math.cos(a) * r], look: [c[0], c[1] + ly, c[2]] }; };
   // S0 hook: low fast run over the brickyard toward the Pacific
-  dir.follow(0, (t, u) => { const x = lerp(-105, -300, u), z = 150 + 0.9 * Math.sin(t * 1.3); return { pos: [x, 1.25 + 0.25 * Math.sin(t * 2.1) + 2.4 * u * u, z], look: [x - 12, -1.6 + 3.6 * u * u, z + 3.5 * Math.sin(t * 1.1 + 0.5)] }; }, 64);
+  dir.follow(0, (t, u) => { const x = -90 - 45.7 * t + 14 * Math.max(0, t - 3.4) ** 2, z = 150 + 0.9 * Math.sin(t * 1.3); return { pos: [x, 1.1 + 0.2 * Math.sin(t * 2.1) + 2.4 * u * u, z], look: [x - 12, -3.2 + 6.5 * u * u * u, z + lerp(9, -10, clamp(t / 3.4)) + 2 * Math.sin(t * 1.2)] }; }, 64);
   dir.follow(T0(1), orb([-195, 0, 0], 40, 24, 18, 8, 2.8, 0.9, 0), 52);
   dir.follow(T0(2), mv([-190, 2.0, 125.5], [-214, 1.8, 126.5], [-206, 0.9, 132], [-208, 0.9, 132]), 50);
   dir.follow(T0(3), (t, u) => { const z = lerp(-50, 25, cr(u)); return { pos: [-176, 2.6 + 0.5 * u, z], look: [-169, 0.4, z + 20] }; }, 58);
@@ -421,7 +421,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(8), mv([-42, 2.5, -17.2], [2, 2.9, -17.6], [-38, 2.2, FF], [2, 2.2, FF], ease.linear), 52);
   dir.follow(T0(9), orb([-21, 1.2, 12], 15, 10.5, 4.5, 2.6, -1.1, 1.1, 0.6), 50);
   dir.follow(T0(10), mv([60, 25, 40], [62, -7, 13], [60, -12, 2], [58, -15, -12], ease.inOut), 55);
-  dir.follow(T0(11), orb([60, -PIT.d, 0], 11.5, 10, 2.2, 3.6, 0.0, 2.8, 3.2), 55);
+  dir.follow(T0(11), orb([60, -PIT.d, 0], 11.5, 10, 5.5, 6.5, 0.0, 2.8, 1.5), 55);
   dir.follow(T0(12), (t, u) => { const k = cr(u), a = lerp(0.9, -0.4, k), r = lerp(11, 7.5, k), c = [GJ.x, 0.8, GJ.z + 2.5]; return { pos: [c[0] + Math.sin(a) * r, lerp(8.5, 5.5, k), c[2] + Math.cos(a) * r], look: c }; }, 50);
   dir.follow(T0(13), mv([-38, 6, 0], [-2, 7, -8], [-24, 2.6, FF], [-24, 3.5, FF + 2]), 54);
   dir.follow(T0(15), (t, u) => { const k = cr(u), x = lerp(-120, 175, k); return { pos: [x, lerp(26, 34, k), 55 + 6 * Math.sin(u * 3)], look: [x + 60, 0, 30 - 30 * u] }; }, 58);
@@ -464,11 +464,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t < tTall) { hp(lblBig1, t, T0(15) + 0.3, tTall, 0, 1.15, 0.07); hp(lblBig2, t, T0(15) + 0.6, tTall, 0, 0.72, 0.07); }
     hp(lblWH, t, tTall, T0(16), 0, 1.05, 0.075);
     hp(title, t, T0(16) + 0.5, T0(17), 0, 1.2, 0.15); hp(sub, t, T0(16) + 1.0, T0(17), 0, 0.62, 0.07);
-    if (t >= T0(17) + 0.9) { const [x, y] = toScreen(camera, [gus.position.x, gus.position.y + 2.3, gus.position.z]); hp(bNext, t, T0(17) + 0.9, END + 1, clamp(x + 0.22, -0.6, 0.45), clamp(y - 0.1, -0.9, -0.38), 0.1); }
+    if (t >= T0(17) + 0.9) { const [x, y] = toScreen(camera, [gus.position.x, gus.position.y + 2.3, gus.position.z]); hp(bNext, t, T0(17) + 0.9, END + 1, clamp(x + 0.22, -0.6, 0.45), clamp(y - 0.16, -0.9, -0.44), 0.1); }
   };
   const clampCam = () => { if (camera.position.y < 0.9 && !(camera.position.x > PIT.x0 && camera.position.x < PIT.x1 && camera.position.z > PIT.z0 && camera.position.z < PIT.z1)) camera.position.y = 0.9; };
 
-  dir.punch([T0(2), at(/eighteen/i, T0(2)), T0(3), at(/nine/i, T0(4)), tNine + 0.3, T0(5), T0(6), T0(8), at(/fifteen/i, T0(10)), at(/rectangles/i, T0(12)), T0(13), at(/largest/i, T0(15)), tTall, T0(16) + 0.5]
+  dir.punch([at(/city/i, 0, 1.4), at(/mud/i, 0, 2.6), T0(2), at(/eighteen/i, T0(2)), T0(3), at(/nine/i, T0(4)), tNine + 0.3, T0(5), T0(6), T0(8), at(/fifteen/i, T0(10)), at(/rectangles/i, T0(12)), T0(13), at(/largest/i, T0(15)), tTall, T0(16) + 0.5]
     .filter(x => x != null).map(t => ({ t, amount: 8 })));
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });

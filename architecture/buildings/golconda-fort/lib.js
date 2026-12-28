@@ -61,7 +61,8 @@ export function terrainMesh(size = 240, seg = 120) {
   }
   g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
   g.computeVertexNormals();
-  const m = new THREE.Mesh(g.toNonIndexed(), new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95 }));
+  const tex = speckTex('#c8c0b4', ['#8f857a', '#6f665e', '#e4dccd', '#7d8a4a', '#a3978a'], { n: 700, rmin: 3, rmax: 12, seed: 4 }); tex.repeat.set(size / 10, size / 10);
+  const m = new THREE.Mesh(g.toNonIndexed(), new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95, map: tex }));
   m.geometry.computeVertexNormals(); m.receiveShadow = true; m.castShadow = true;
   return m;
 }
@@ -112,4 +113,28 @@ export function elephant(kit, parent) {
     },
   };
   return g;
+}
+
+// ---------- textures (stoneTex / speckTex adapted from carcassonne/lib.js) ----------
+const rnd = seed => { let s = seed; return () => ((s = (s * 16807) % 2147483647) / 2147483647); };
+export function stoneTex(base, seed = 3, rows = 4) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'), r = rnd(seed), bh = 256 / rows, bw = bh * 1.6;
+  g.fillStyle = '#6a5e50'; g.fillRect(0, 0, 256, 256);
+  for (let row = 0; row < rows; row++) for (let b = -1; b < 256 / bw + 1; b++) {
+    const x = b * bw + (row % 2 ? bw / 2 : 0), y = row * bh, v = (r() - 0.5) * 44;
+    g.fillStyle = `rgb(${base[0] + v | 0},${base[1] + v | 0},${base[2] + v * 0.9 | 0})`; g.fillRect(x + 4, y + 4, bw - 8, bh - 8);
+    for (let s = 0; s < 5; s++) { g.fillStyle = `rgba(80,70,60,${0.1 + r() * 0.15})`; g.fillRect(x + 6 + r() * (bw - 20), y + 6 + r() * (bh - 20), 3 + r() * 8, 2 + r() * 5); }
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+}
+export function speckTex(base, cols, { n = 600, rmin = 4, rmax = 16, seed = 1 } = {}) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = rnd(seed);
+  g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+  for (let k = 0; k < n; k++) {
+    const x = r() * 256, y = r() * 256, rad = rmin + r() * (rmax - rmin); g.fillStyle = cols[k % cols.length];
+    for (const [dx, dy] of [[0, 0], [256, 0], [-256, 0], [0, 256], [0, -256]]) { g.beginPath(); g.ellipse(x + dx, y + dy, rad, rad * 0.7, r() * 3, 0, 6.3); g.fill(); }
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
 }

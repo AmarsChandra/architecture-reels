@@ -1,5 +1,5 @@
 // Golconda Fort (Hyderabad) — scene + shot list. One block per script sentence (T0(i) = start of sentence i).
-import { withFollow, screenPlace, toScreen, inst, HILL, hillH, terrainMesh, distToPoly, elephant } from './lib.js';
+import { withFollow, screenPlace, toScreen, inst, HILL, hillH, terrainMesh, distToPoly, elephant, stoneTex, speckTex } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, setGolden } = stage;
@@ -18,13 +18,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const TAU = Math.PI * 2;
 
   // ---------------- materials ----------------
-  const stone = kit.mat(0xc9b597), stoneD = kit.mat(0xae9b80), stoneL = kit.mat(0xd9c9ab);
+  const sMat = (rgb, seed, rx = 2, ry = 2) => { const t = stoneTex(rgb, seed); t.repeat.set(rx, ry); return new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }); };
+  const stone = sMat([206, 186, 152], 3), stoneD = sMat([176, 156, 128], 5), stoneL = sMat([222, 206, 176], 7, 3, 1);
   const darkM = kit.mat(0x2a211b), woodM = kit.mat(0x6b4a2e), ironM = kit.mat(0x3a3a40, { metalness: 0.5, roughness: 0.5 });
   const waterM = kit.mat(0x5fa8cc, { roughness: 0.25, metalness: 0.1 });
   const clayM = kit.mat(0xc8643c);
 
   // ---------------- world ----------------
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), kit.mat(0xcdb68c, { roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.03; ground.receiveShadow = true; scene.add(ground);
+  const gTex = speckTex('#cdb68c', ['#6f7f3a', '#5a6a2e', '#a88a5e', '#e8d9b4', '#7e8f44'], { n: 650, rmin: 3, rmax: 11, seed: 9 }); gTex.repeat.set(3000 / 14, 3000 / 14);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({ map: gTex, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.03; ground.receiveShadow = true; scene.add(ground);
   const terrain = terrainMesh(240, 120); scene.add(terrain);
 
   // path from the main gate up to the summit pavilion (xz)
@@ -235,15 +237,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const courtFolk = kit.crowd(scene, 4, [FT.x, FT.z + 3, FT.x + 7, FT.z + 6], FT.y + 0.6, 31);
 
   // ---------------- boulders ----------------
-  const keep = (x, z) => (z > 78 && Math.abs(x) < 34) || distToPoly(x, z, PATH) < 5.5 || Math.hypot(x, z) < 13 || (x < -34 && x > -110 && Math.abs(z - TZ) < 18) || distToPoly(x, z, [[PA.x, PA.z], [PB.x, PB.z]]) < 3 || Math.hypot(x - FT.x - 5, z - FT.z - 2) < 10 || [74, 46, 24].some(r => Math.abs(Math.hypot(x, z) - r) < 2.6);
+  const keep = (x, z) => (z > 78 && Math.abs(x) < 34) || distToPoly(x, z, PATH) < 5.5 || Math.hypot(x, z) < 13 || (x < -34 && x > -110 && Math.abs(z - TZ) < 18) || distToPoly(x, z, [[PA.x, PA.z], [PB.x, PB.z]]) < 10 || Math.hypot(x - FT.x - 5, z - FT.z - 2) < 10 || [74, 46, 24].some(r => Math.abs(Math.hypot(x, z) - r) < 2.6);
   const bP = [];
   { const r = rng(5); let tries = 0; while (bP.length < 1100 && tries++ < 20000) { const a = r() * TAU, d = 8 + Math.sqrt(r()) * 88, x = Math.sin(a) * d, z = Math.cos(a) * d; if (keep(x, z)) continue; bP.push([x, z, 1.0 + Math.pow(r(), 2) * 4.5, r() * 6, r()]); } }
   const boulders = inst(scene, new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), bP.length);
-  { const cs = [0xa89a8c, 0xbba593, 0x988b80, 0xc2b19e].map(c => new THREE.Color(c));
+  { const cs = [0x8a8076, 0xbfae98, 0x6f675f, 0xd6c8b2].map(c => new THREE.Color(c));
     bP.forEach(([x, z, s, a, c], i) => { dm.position.set(x, hillH(x, z) + s * 0.25, z); dm.rotation.set(a, a * 1.7, a * 0.6); dm.scale.set(s * 1.2, s * 0.8, s); dm.updateMatrix(); boulders.setMatrixAt(i, dm.matrix); boulders.setColorAt(i, cs[Math.floor(c * 4)]); }); }
 
   // ---------------- plain, city, road, trees ----------------
-  const trees = []; { const r = rng(8); for (let k = 0; k < 160; k++) { const a = r() * TAU, d = 116 + r() * 50, x = Math.sin(a) * d, z = Math.cos(a) * d; if (Math.abs(x) < 40 && z > 100) continue; if (Math.abs(z - 172) < 8) continue; trees.push(kit.tree(scene, [x, 0, z], 0.9 + r() * 0.8)); } }
+  const trees = []; { const r = rng(8); for (let k = 0; k < 160; k++) { const a = r() * TAU, d = 116 + r() * 50, x = Math.sin(a) * d, z = Math.cos(a) * d; if (Math.abs(x) < 40 && z > 100) continue; if (Math.abs(x - 30) < 12) continue; if (Math.abs(z - 172) < 8) continue; trees.push(kit.tree(scene, [x, 0, z], 0.9 + r() * 0.8)); } }
   { const r = rng(4), N = 1500, hm = inst(scene, new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ roughness: 0.9 }), N, true); let n = 0;
     const cs = [0xefe4cf, 0xe8d3b0, 0xd9e0e4, 0xf2d7c4, 0xe4e8d0, 0xcfc4b4].map(c => new THREE.Color(c));
     for (let i = 0; i < N * 3 && n < N; i++) { const a = r() * TAU, d = 182 + Math.pow(r(), 0.7) * 380, x = Math.sin(a) * d, z = Math.cos(a) * d; if (Math.abs(z - 172) < 9) continue; const w = 6 + r() * 10; dm.position.set(x, 0, z); dm.rotation.set(0, r() * 0.3, 0); dm.scale.set(w, 4 + Math.pow(r(), 2.5) * (d > 300 ? 40 : 18), w * (0.7 + r() * 0.5)); dm.updateMatrix(); hm.setMatrixAt(n, dm.matrix); hm.setColorAt(n, cs[n % 6]); n++; }
@@ -283,7 +285,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const famOrder = spikes.map((_, i) => i).filter(i => i !== GUS_SPIKE).sort((a, b) => ((a * 7919) % 31) - ((b * 7919) % 31));
   // finale perch: low stone block in front of the gate
   const GP = V3(2.6, 1.1, 116.5);
-  kit.box(scene, [2.4, 1.1, 1.4], 0, [GP.x, 0, GP.z], { material: stoneL });
+  const perch = kit.box(scene, [2.4, 1.1, 1.4], 0, [GP.x, 0, GP.z], { material: stoneL });
 
   // ---------------- overlays ----------------
   const lab = (txt, opt) => kit.label(scene, txt, [0, 0, 0], 4, opt);
@@ -415,7 +417,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const ang = idx * 2.4;
       p.position.set(tip.x + Math.cos(ang) * 6 * (1 - e), tip.y + 0.05 + 5 * (1 - e), tip.z + 5 + Math.sin(ang) * 2 * (1 - e) - 5 * e);
       p.rotation.set(0, -Math.PI / 2 + Math.sin(idx) * 0.5 + (f >= 1 ? Math.sin(t * 3 + idx) * 0.15 : 0), 0);
-      p.userData.flap(t + idx, f < 1);
+      p.userData.flap(t + idx, f < 1 || (t >= T0(16) && ((t * 1.3 + idx * 0.37) % 1.6) < 0.35));
     });
     // finale
     if (t >= T0(17)) {
@@ -429,7 +431,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     gus.visible = gOn;
 
     // S15 market
-    const mk = t >= T0(15);
+    const mk = t >= T0(15); perch.visible = mk;
     stalls.forEach(g => { const s = mk ? (t < T0(16) ? pk(t, T0(15) + 0.1 + g.userData.k * 0.09, 0.4) : 1) : 0; g.visible = s > 0.01; g.scale.setScalar(Math.max(0.01, s)); });
     gems.forEach((m, k) => { m.rotation.y = t * 2 + k; m.scale.setScalar(1 + 0.35 * Math.max(0, Math.sin(t * 6 + k * 1.3))); });
     shoppers.forEach((p, k) => { p.visible = mk; p.position.x += Math.sin(t * 0.9 + k) * 0.01; p.rotation.y = Math.sin(t * 0.7 + k) * 1.2; });
@@ -473,7 +475,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     shown(B.guard, t, famT + 0.7, T0(15), -0.35, -0.75, 0.085, cam);
     shown(Lb.gems, t, gemT - 0.1, T0(16), 0, TOP, 0.1, cam);
     shown(Lb.title, t, T0(16) + 0.5, T0(17), 0, 1.22, 0.1, cam);
-    shown(Lb.sub, t, T0(16) + 1.0, T0(17), 0, 0.8, 0.065, cam);
+    shown(Lb.sub, t, T0(16) + 1.0, T0(17), 0, 0.8, 0.085, cam);
     if (t >= T0(17) + 0.6) {
       const hd = V3(), bk = V3(); gus.updateMatrixWorld(); gus.localToWorld(hd.set(0.68, 1.25, 0)); gus.localToWorld(bk.set(1.1, 1.2, 0));
       const [hx, hy] = camXY(hd, cam), [bx] = camXY(bk, cam);
@@ -487,50 +489,56 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const span = (i, j) => T0(j) - T0(i);
   const orbitF = (cx, cy, cz, r0, r1, h0, h1, a0, a1, ly = 0, e = ease.cruise) => (t, u) => { const k = e(u), a = lerp(a0, a1, k), r = lerp(r0, r1, k); return { pos: [cx + Math.sin(a) * r, cy + lerp(h0, h1, k), cz + Math.cos(a) * r], look: [cx, cy + ly, cz] }; };
   // S0 hook: fast low climb up the boulder slope toward the summit
-  dir.follow(0, (t, u) => { const k = ease.linear(u), x = lerp(34, 9, k), z = lerp(96, 16, k); const y = Math.max(hillH(x, z), hillH(x - 2, z - 5), hillH(x - 4, z - 10)) + 3.6 + 6 * k * k; return { pos: [x, y, z], look: [lerp(20, 0, k), hillH(0, 0) * lerp(0.35, 1, k) + 6 * k, lerp(70, -2, k)] }; });
+  const hookH = (x, z) => { const r = Math.hypot(x, z); return Math.max(hillH(x, z) + 1.5, Math.abs(r - RW - 1) < 7 ? 12.5 : 0); };
+  dir.follow(0, (t, u) => {
+    const k = ease.linear(u), x = lerp(32, 12, k), z = lerp(300, 34, Math.pow(k, 0.85));
+    let y = 0; for (let j = 0; j < 6; j++) y = Math.max(y, hookH(lerp(32, 12, k + j * 0.01), z - j * 3));
+    y += 3.2 + 4 * k * k;
+    return { pos: [x, y, z], look: [x - 4 - 6 * k * k, y - 5 + 14 * k * k, z - 30] };
+  });
   // S1 skim along the outer wall as it grows and bastions pop
   dir.follow(T0(1), (t, u) => { const k = ease.cruise(u), a = lerp(0.55, 1.5, k), r = RW + 26; return { pos: [Math.sin(a) * r, lerp(10, 16, k), Math.cos(a) * r], look: [Math.sin(a + 0.35) * RW, 4, Math.cos(a + 0.35) * RW] }; });
   // S2 rush from the gate up the path to the lookout
-  dir.follow(T0(2), (t, u) => { const k = ease.inOut(u), s = k * pathLen, { p } = pathAt(s), { p: q } = pathAt(s + 14); return { pos: [p.x + 7, p.y + 9, p.z + 10], look: [q.x, q.y + 1, q.z] }; });
+  dir.follow(T0(2), (t, u) => { const k = ease.inOut(u), s = k * pathLen, { p } = pathAt(s), { p: q } = pathAt(s + 14); return { pos: [p.x + 4, p.y + 15, p.z + 12], look: [q.x, q.y + 1, q.z] }; });
   // S3 at the gate: visitors arriving, look up toward the far summit
-  dir.follow(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-9, -4, k), lerp(2.5, 3.5, k), lerp(128, 121, k)], look: [lerp(0, 0, k), lerp(5, 22, k), lerp(108, 60, k)] }; });
+  dir.follow(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-14, -3, k), lerp(2.2, 4.5, k), lerp(138, 120, k)], look: [lerp(2, 0, k), lerp(5, 24, k), lerp(108, 60, k)] }; });
   // S4 inside the gate: orbit the portico as the dome rises
-  dir.follow(T0(4), orbitF(0, 0, DZ, 21, 17, 9, 11, 3.75, 2.75, 7.5));
+  dir.follow(T0(4), orbitF(0, 0, DZ, 19, 14, 8, 11, 4.1, 2.3, 7.5));
   // S5 clap: start under the dome, chase the rings up the hill to the lookout
   dir.follow(T0(5), (t, u) => {
     if (t < clapT + 0.4) { const k = clamp((t - T0(5)) / (clapT + 0.4 - T0(5))); return { pos: [lerp(3.2, 2.6, k), lerp(2.2, 2.0, k), DZ + lerp(5, 4, k)], look: [0, 1.6 + 2 * k, DZ] }; }
-    const k = ease.inOut(clamp((t - clapT - 0.4) / (T1(5) - clapT - 0.2))), s = s0 + k * (pathLen - s0 - 6), { p } = pathAt(s), { p: q } = pathAt(Math.min(pathLen, s + 10));
+    const k = ease.inOut(clamp((t - clapT - 0.4) / (T1(5) - clapT - 0.2))), s = s0 + k * (pathLen - s0 - 16), { p } = pathAt(s), { p: q } = pathAt(Math.min(pathLen, s + 10));
     return { pos: [p.x + 4, p.y + 5, p.z + 6], look: [q.x, q.y + 2.5, q.z] };
   });
   // S6 cutaway side view of the dome, rays bounce
-  dir.follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-17, -15, k), lerp(6, 8, k), DZ + lerp(5, -3, k)], look: [0, lerp(5.5, 6, k), DZ - lerp(1, 3, k)] }; });
+  dir.follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-15, -11, k), lerp(5, 8, k), DZ + lerp(12, -10, k)], look: [0, lerp(5.5, 6, k), DZ - lerp(0, 3, k)] }; });
   // S7 low between the path walls, rings flowing uphill
   dir.follow(T0(7), (t, u) => { const k = ease.cruise(u), s = lerp(34, 92, k), { p } = pathAt(s), { p: q } = pathAt(s + 16); return { pos: [p.x, p.y + 2.2, p.z], look: [q.x, q.y + 1.8, q.z] }; });
   // S8 lookout raises the flag
-  dir.follow(T0(8), orbitF(0, ROOF, 0, 16, 12, 2, 4, 0.2, 1.0, 1.5));
+  dir.follow(T0(8), orbitF(0, ROOF, 0, 15, 10, 1, 4, -0.3, 1.3, 1.5));
   // S9 thirsty folk beside the empty top tank
-  dir.follow(T0(9), orbitF(TX[2], tankTop[2], TZ + 2, 15, 12, 5, 6.5, 0.6, -0.1, 0));
+  dir.follow(T0(9), orbitF(TX[2], tankTop[2], TZ + 2, 14, 10, 4, 7, 1.2, -0.6, 0));
   // S10 crane up the cascade of wheels and tanks
   dir.follow(T0(10), (t, u) => { const k = ease.cruise(u), x = lerp(WELL.x + 2, TX[2] - 2, k), y = lerp(4, tankTop[2] + 4, k); return { pos: [x - 4, y + 5, TZ + 22], look: [x + 4, y - 1, TZ] }; });
   // S11 x-ray wall: track the pulses down to the fountain
   dir.follow(T0(11), (t, u) => { const k = ease.cruise(u), p = pipeAt(lerp(0.15, 0.95, k)); return { pos: [p.x + 7, p.y + 3.5, p.z + 3], look: [p.x - 1, p.y - 0.4, p.z + 3] }; });
   // S12-S13 elephant walks up to the gate, spikes pop, it backs off
-  dir.follow(T0(12), (t, u) => { const k = ease.cruise(clamp((t - T0(12)) / span(12, 14))), ez = Math.min(ele.position.z, 140); return { pos: [lerp(4.5, 6.5, k), lerp(3.6, 5, k), ez + lerp(11, 13, k)], look: [lerp(-1, -1.5, k), lerp(3, 4.5, k), Math.min(ez - 3, GZ + 7)] }; });
+  dir.follow(T0(12), (t, u) => { const k = ease.cruise(clamp((t - T0(12)) / span(12, 14))), ez = Math.min(ele.position.z, 140); const a = lerp(0.15, 1.25, k), r = lerp(12, 9, k); return { pos: [Math.sin(a) * r, lerp(3.2, 4.5, k), ez + Math.cos(a) * r], look: [0, lerp(3, 4.2, k), Math.min(ez - 2, GZ + 6)] }; });
   // S14 Gus on a spike, then the whole family moves in (pull back)
-  dir.follow(T0(14), (t, u) => { const tip = spikeWorld(spikes[GUS_SPIKE], 0.5), m = ease.inOut(clamp((t - famT + 1.2) / (T1(14) - famT + 1.0))); return { pos: [tip.x + lerp(2.6, 4, m), tip.y + lerp(0.6, 2.0, m), tip.z + lerp(3.2, 13, m)], look: [lerp(tip.x, 0, m), lerp(tip.y + 0.3, 4.2, m), lerp(tip.z - 0.4, GZ + 3, m)] }; });
+  dir.follow(T0(14), (t, u) => { const tip = spikeWorld(spikes[GUS_SPIKE], 0.5), m = ease.inOut(clamp((t - famT + 1.2) / (T1(14) - famT + 1.0))); return { pos: [tip.x + lerp(2.6, 6, m) - 1.5 * u, tip.y + lerp(0.6, 2.0, m), tip.z + lerp(3.2, 15, m)], look: [lerp(tip.x, 0, m), lerp(tip.y + 0.3, 4.2, m), lerp(tip.z - 0.4, GZ + 3, m)] }; });
   // S15 diamond market: low glide through the stalls
-  dir.follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-2.5, 2, k), lerp(4.5, 5.5, k), lerp(150, 134, k)], look: [lerp(-1, 0, k), lerp(2.5, 4.5, k), lerp(136, 120, k)] }; });
+  dir.follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-8, 3, k), lerp(3.5, 5.5, k), lerp(156, 132, k)], look: [lerp(-4, 0, k), lerp(2, 4.5, k), lerp(140, 118, k)] }; });
   // S16 golden hero orbit of fort and hill
   dir.follow(T0(16), orbitF(0, 0, 10, 205, 175, 60, 85, 0.35, -0.25, 28));
   // S17 Gus on the stone block in front of the spiked gate, camera pushes in
-  const FIN_A0 = 0.75, FIN_A1 = 0.3, FIN_E = 0.3;
+  const FIN_A0 = 1.05, FIN_A1 = 0.1, FIN_E = 0.3;
   const FIN_YAW = (() => { const a = (FIN_A0 + FIN_A1) / 2 + 0.55; return Math.atan2(-Math.cos(a), Math.sin(a)); })();
   dir.follow(T0(17), (t, u) => {
     const G = GP.clone(); G.y += 0.45;
     const k = ease.linear(u), d = lerp(3.9, 3.2, k), a = lerp(FIN_A0, FIN_A1, k);
     const fw = V3(Math.sin(a) * Math.cos(FIN_E), Math.sin(FIN_E), Math.cos(a) * Math.cos(FIN_E));
     const pos = G.clone().addScaledVector(fw, d);
-    const look = G.clone().add(V3(0, 0.5, 0));
+    const look = G.clone().add(V3(0, 0.62, 0));
     return { pos: pos.toArray(), look: look.toArray() };
   });
 

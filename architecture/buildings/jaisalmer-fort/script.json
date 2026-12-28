@@ -20,7 +20,7 @@
    "visual": "close on a wall stretch near the edge, it tilts outward, arrows push, warning label"
   },
   {
-   "text": "Easy fix: bulge out ninety nine round bastions, each one bracing the wall.",
+   "text": "Easy fix: ninety nine round bastions, each one bracing the wall.",
    "visual": "round bastions pop out in a wave around the ring, counter to 99"
   },
   {
@@ -33,28 +33,24 @@
    "visual": "a water pot is set aside, a small trickle channel only, label NO BIG DRAINS"
   },
   {
-   "text": "Many blocks interlock, dry stacked, or sit in lime.",
+   "text": "Many blocks interlock and are dry stacked; others sit in lime.",
    "visual": "exploded close-up of sandstone blocks sliding together with interlocking joints, a lime-set course below"
   },
   {
-   "text": "Inside, you pack houses, lanes and temples, and nobody moves out.",
-   "visual": "houses fill the hilltop inside the walls, lanes, people walking"
+   "text": "Inside go houses and temples, and roughly two to four thousand people still live there today.",
+   "visual": "houses rise in a wave inside the walls, then crowds pop into the lanes, label 2,000-4,000 PEOPLE, A LIVING FORT"
   },
   {
-   "text": "Today, roughly two to four thousand people still live inside.",
-   "visual": "crowds in the lanes, label 2,000 to 4,000 PEOPLE, LIVING FORT"
-  },
-  {
-   "text": "Mansions called havelis get carved stone screens, jali, that block glare but let breezes through.",
+   "text": "Havelis, the mansions, get carved stone jali screens: glare out, breeze in.",
    "visual": "close on a haveli facade, jali screens slide over the windows, sun rays bounce off, blue breeze streaks pass through",
-   "say": "Mansions called hah-vay-lees get carved stone screens, jah-lee, that block glare but let breezes through."
+   "say": "Hah-vay-lees, the mansions, get carved stone jah-lee screens: glare out, breeze in."
   },
   {
    "text": "Here's the twist: modern life pipes water all the way up the hill.",
    "visual": "pipes snake up the hill and into the houses, taps appear"
   },
   {
-   "text": "Homes, cafes and guest houses use about fifty thousand gallons a day, by one estimate.",
+   "text": "Homes and guest houses use about fifty thousand gallons a day, one estimate says.",
    "visual": "taps running, tanks filling, label 50,000 GALLONS A DAY"
   },
   {
@@ -66,7 +62,7 @@
    "visual": "a bastion cracks, sags and spills blocks down the slope, dust"
   },
   {
-   "text": "One survey blamed it for eighty seven collapsed structures, landing the fort on endangered watch lists.",
+   "text": "One survey tied it to eighty seven collapses; the fort hit endangered watch lists.",
    "visual": "top-down map of the fort with red markers popping on houses, label 87 COLLAPSED, WATCH LIST stamp"
   },
   {
@@ -89,7 +85,7 @@
   {
    "text": "Follow, and Gus picks the next building.",
    "visual": "camera pushes toward Gus on a bastion parapet, Next? bubble",
-   "say": "Follow! ... ... And Gus... ... picks... ... the next building."
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
   }
  ]
 }

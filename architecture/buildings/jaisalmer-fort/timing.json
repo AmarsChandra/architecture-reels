@@ -1,136 +1,124 @@
 {
- "duration": 90.455,
+ "duration": 79.984,
  "sentences": [
   {
    "i": 0,
    "t0": 0.0,
-   "t1": 4.056,
-   "text": "You need a home for a whole town, on one hill, in a desert where it barely rains."
+   "t1": 3.705,
+   "text": "You need a home for a whole town, on one desert hill, where it barely rains."
   },
   {
    "i": 1,
-   "t0": 4.176,
-   "t1": 8.681,
-   "text": "Around eleven hundred and fifty six, you pick a ridge about seventy six metres high."
+   "t0": 3.825,
+   "t1": 7.494,
+   "text": "In the twelfth century, you pick a ridge about seventy six metres high."
   },
   {
    "i": 2,
-   "t0": 8.8,
-   "t1": 11.853,
+   "t0": 7.614,
+   "t1": 10.667,
    "text": "Your first idea: a plain ring wall of yellow sandstone."
   },
   {
    "i": 3,
-   "t0": 11.973,
-   "t1": 16.161,
-   "text": "Small problem: a long thin wall on a crumbly slope wants to topple outward."
+   "t0": 10.787,
+   "t1": 14.264,
+   "text": "Small problem: a thin wall on a crumbly slope wants to topple."
   },
   {
    "i": 4,
-   "t0": 16.281,
-   "t1": 21.019,
-   "text": "Easy fix: bulge out round towers, ninety nine bastions, each one bracing the wall."
+   "t0": 14.384,
+   "t1": 17.974,
+   "text": "Easy fix: ninety nine round bastions, each one bracing the wall."
   },
   {
    "i": 5,
-   "t0": 21.139,
-   "t1": 25.354,
-   "text": "Trouble is, there's no river, and only about eighteen centimetres of rain a year."
+   "t0": 18.095,
+   "t1": 21.937,
+   "text": "Trouble is, there's no river, and about eighteen centimetres of rain a year."
   },
   {
    "i": 6,
-   "t0": 25.474,
-   "t1": 28.739,
+   "t0": 22.057,
+   "t1": 25.322,
    "text": "So water is too precious for mortar, and you barely need drains."
   },
   {
    "i": 7,
-   "t0": 28.859,
-   "t1": 32.221,
-   "text": "Many blocks are dry stacked, carved to interlock, or set in lime."
+   "t0": 25.442,
+   "t1": 28.633,
+   "text": "Many blocks interlock and are dry stacked; others sit in lime."
   },
   {
    "i": 8,
-   "t0": 32.341,
-   "t1": 36.133,
-   "text": "Inside, you pack in houses, lanes and temples, and nobody moves out."
+   "t0": 28.753,
+   "t1": 33.665,
+   "text": "Inside go houses and temples, and roughly two to four thousand people still live there today."
   },
   {
    "i": 9,
-   "t0": 36.253,
-   "t1": 40.192,
-   "text": "Even today, roughly two to four thousand people live inside the walls."
+   "t0": 33.785,
+   "t1": 38.152,
+   "text": "Havelis, the mansions, get carved stone jali screens: glare out, breeze in."
   },
   {
    "i": 10,
-   "t0": 40.312,
-   "t1": 44.136,
-   "text": "The mansions, called havelis, get carved stone screens called jali."
+   "t0": 38.272,
+   "t1": 41.603,
+   "text": "Here's the twist: modern life pipes water all the way up the hill."
   },
   {
    "i": 11,
-   "t0": 44.255,
-   "t1": 46.581,
-   "text": "Tiny holes cut the glare but let the breeze through."
+   "t0": 41.723,
+   "t1": 46.267,
+   "text": "Homes and guest houses use about fifty thousand gallons a day, one estimate says."
   },
   {
    "i": 12,
-   "t0": 46.701,
-   "t1": 49.404,
-   "text": "Here's the twist: modern life pipes water up the hill."
-  },
-  {
-   "i": 13,
-   "t0": 49.524,
-   "t1": 55.163,
-   "text": "Homes, cafes and guest houses now use, by one local estimate, fifty thousand gallons a day."
-  },
-  {
-   "i": 14,
-   "t0": 55.283,
-   "t1": 59.207,
+   "t0": 46.387,
+   "t1": 50.312,
    "text": "Trouble is, the old drains can't cope, so waste water soaks into the hill."
   },
   {
+   "i": 13,
+   "t0": 50.432,
+   "t1": 53.581,
+   "text": "The clay soil softens, blocks shift, and bastions collapse."
+  },
+  {
+   "i": 14,
+   "t0": 53.701,
+   "t1": 58.359,
+   "text": "One survey tied it to eighty seven collapses; the fort hit endangered watch lists."
+  },
+  {
    "i": 15,
-   "t0": 59.327,
-   "t1": 62.704,
-   "text": "The clay rich soil softens, blocks shift, and bastions collapse."
+   "t0": 58.479,
+   "t1": 62.45,
+   "text": "Easy fix: sealed, separate pipes for rain and sewage, and less water running."
   },
   {
    "i": 16,
-   "t0": 62.824,
-   "t1": 69.398,
-   "text": "One survey counted eighty seven of its four hundred and sixty nine structures collapsed, and it hit endangered watch lists."
+   "t0": 62.57,
+   "t1": 67.831,
+   "text": "Now the fun part: Gus lectures a camel on saving water, and it drains the trough in one gulp."
   },
   {
    "i": 17,
-   "t0": 69.518,
-   "t1": 73.781,
-   "text": "Easy fix: sealed, separate pipes for rain and sewage, and far less water running."
-  },
-  {
-   "i": 18,
-   "t0": 73.901,
-   "t1": 79.261,
-   "text": "Now the fun part: Gus lectures a camel about saving water, and it drains the trough in one gulp."
-  },
-  {
-   "i": 19,
-   "t0": 79.381,
-   "t1": 82.913,
+   "t0": 67.951,
+   "t1": 71.483,
    "text": "For the grand finale, the sun drops and the sandstone glows gold."
   },
   {
-   "i": 20,
-   "t0": 83.033,
-   "t1": 87.145,
+   "i": 18,
+   "t0": 71.603,
+   "t1": 75.715,
    "text": "And that, my friend, is how you design Jaisalmer Fort in the Golden City."
   },
   {
-   "i": 21,
-   "t0": 87.265,
-   "t1": 89.635,
+   "i": 19,
+   "t0": 75.835,
+   "t1": 79.164,
    "text": "Follow, and Gus picks the next building."
   }
  ]
