@@ -1,0 +1,23 @@
+{
+  "title": "Summer Samba",
+  "artist": "Walter Wanderley",
+  "label": "Verve",
+  "year": "1966",
+  "genre": "Bossa Nova",
+  "country": "Brazil",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Sunlight through the blinds, a drink sweating on the table.",
+  "deezer_url": "https://www.deezer.com/track/7697684",
+  "video_url": "",
+  "_deezer_genres": [
+    "Brazilian Music",
+    "Electro",
+    "Chill Out/Trip-Hop/Lounge",
+    "Pop",
+    "Rock"
+  ],
+  "_deezer_release_date": "1995-08-28"
+}
