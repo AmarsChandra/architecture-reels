@@ -1,0 +1,24 @@
+{
+  "title": "Those Were the Days",
+  "artist": "Mary Hopkin",
+  "label": "Apple",
+  "year": "1968",
+  "genre": "Folk",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Candlelit tavern, a song everyone half remembers.",
+  "deezer_url": "https://www.deezer.com/track/545605902",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop",
+    "Folk"
+  ],
+  "_deezer_release_date": "2018-08-30",
+  "target": [
+    5515,
+    1424
+  ]
+}
