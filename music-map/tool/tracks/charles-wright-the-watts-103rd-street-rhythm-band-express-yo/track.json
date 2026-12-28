@@ -1,0 +1,24 @@
+{
+  "title": "Express Yourself",
+  "artist": "Charles Wright & The Watts 103rd. Street Rhythm Band",
+  "label": "Warner Bros.",
+  "year": "1970",
+  "genre": "Funk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/767430",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop",
+    "Rock"
+  ],
+  "_deezer_release_date": "2007-10-22",
+  "target": [
+    2987,
+    1034
+  ]
+}
