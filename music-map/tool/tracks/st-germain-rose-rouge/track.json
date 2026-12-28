@@ -1,0 +1,23 @@
+{
+  "title": "Rose rouge",
+  "artist": "St Germain",
+  "label": "Blue Note",
+  "year": "2000",
+  "genre": "Downtempo",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Late table at a café, cigarette smoke curling.",
+  "deezer_url": "https://www.deezer.com/track/35946821",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro"
+  ],
+  "_deezer_release_date": "2012-06-25",
+  "target": [
+    4323,
+    2095
+  ]
+}
