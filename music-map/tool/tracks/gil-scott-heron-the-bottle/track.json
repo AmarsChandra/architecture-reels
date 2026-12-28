@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "R&B"
   ],
-  "_deezer_release_date": "1974-05-02"
+  "_deezer_release_date": "1974-05-02",
+  "target": [
+    6777,
+    2672
+  ]
 }

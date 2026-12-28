@@ -16,5 +16,9 @@
     "Pop",
     "Latin Music"
   ],
-  "_deezer_release_date": "2007-09-01"
+  "_deezer_release_date": "2007-09-01",
+  "target": [
+    3373,
+    1031
+  ]
 }

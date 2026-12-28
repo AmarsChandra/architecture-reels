@@ -17,5 +17,9 @@
     "Indie Pop/Folk",
     "Folk"
   ],
-  "_deezer_release_date": "2019-03-22"
+  "_deezer_release_date": "2019-03-22",
+  "target": [
+    5402,
+    1330
+  ]
 }

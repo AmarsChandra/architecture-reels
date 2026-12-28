@@ -16,5 +16,9 @@
     "Rock",
     "R&B"
   ],
-  "_deezer_release_date": "1972-06-29"
+  "_deezer_release_date": "1972-06-29",
+  "target": [
+    6785,
+    2567
+  ]
 }

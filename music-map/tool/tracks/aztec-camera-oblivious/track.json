@@ -16,5 +16,9 @@
     "Rock",
     "Singer & Songwriter"
   ],
-  "_deezer_release_date": "1991-07-09"
+  "_deezer_release_date": "1991-07-09",
+  "target": [
+    1147,
+    2939
+  ]
 }

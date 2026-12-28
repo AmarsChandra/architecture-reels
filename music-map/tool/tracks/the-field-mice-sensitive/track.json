@@ -17,5 +17,9 @@
     "Indie Rock",
     "Rock"
   ],
-  "_deezer_release_date": "1991-01-01"
+  "_deezer_release_date": "1991-01-01",
+  "target": [
+    1139,
+    2962
+  ]
 }

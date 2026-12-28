@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "Electro"
   ],
-  "_deezer_release_date": "2011-12-05"
+  "_deezer_release_date": "2011-12-05",
+  "target": [
+    1316,
+    1379
+  ]
 }

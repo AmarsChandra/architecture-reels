@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "Singer & Songwriter"
   ],
-  "_deezer_release_date": "1971-02-10"
+  "_deezer_release_date": "1971-02-10",
+  "target": [
+    5481,
+    1260
+  ]
 }

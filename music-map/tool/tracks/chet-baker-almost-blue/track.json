@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "Jazz"
   ],
-  "_deezer_release_date": "2026-06-26"
+  "_deezer_release_date": "2026-06-26",
+  "target": [
+    6558,
+    1296
+  ]
 }

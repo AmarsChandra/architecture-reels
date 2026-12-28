@@ -15,5 +15,9 @@
   ],
   "_deezer_release_date": "2008-07-16",
   "deezer_url": "https://www.deezer.com/track/3697978582",
-  "video_url": ""
+  "video_url": "",
+  "target": [
+    3020,
+    2125
+  ]
 }

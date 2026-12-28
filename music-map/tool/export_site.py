@@ -41,7 +41,10 @@ def main():
         cov = os.path.join(tdir, slug, t.get("cover", "cover.jpg"))
         if not os.path.exists(cov) or t.get("country") in (None, "", "FILL ME IN"):
             print("skip (missing cover/country):", slug); continue
-        x, y = R.pick_target(kind, centers, t["genre"], t["title"] + t["artist"])
+        if t.get("target"):
+            x, y = int(t["target"][0]), int(t["target"][1])
+        else:
+            x, y = R.pick_target(kind, centers, t["genre"], t["title"] + t["artist"])
         gems = t.get("gems") or random.Random(R.stable_int(t["title"])).randint(6, 42)
         Image.open(cov).convert("RGB").resize((480, 480), Image.LANCZOS).save(
             os.path.join(SITE, "covers", slug + ".jpg"), quality=84)

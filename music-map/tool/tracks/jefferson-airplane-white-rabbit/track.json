@@ -17,5 +17,9 @@
     "Rock",
     "Indie Rock/Rock Pop"
   ],
-  "_deezer_release_date": "1987-09-07"
+  "_deezer_release_date": "1987-09-07",
+  "target": [
+    261,
+    2778
+  ]
 }

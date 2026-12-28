@@ -13,5 +13,9 @@
   "deezer_url": "https://www.deezer.com/track/17956922",
   "video_url": "",
   "_deezer_genres": [],
-  "_deezer_release_date": "2010-10-25"
+  "_deezer_release_date": "2010-10-25",
+  "target": [
+    3840,
+    2357
+  ]
 }

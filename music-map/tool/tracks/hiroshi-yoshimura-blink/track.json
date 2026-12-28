@@ -13,5 +13,9 @@
   "deezer_url": "https://www.deezer.com/track/3047305501",
   "video_url": "",
   "_deezer_genres": [],
-  "_deezer_release_date": "2017-11-03"
+  "_deezer_release_date": "2017-11-03",
+  "target": [
+    1309,
+    1383
+  ]
 }

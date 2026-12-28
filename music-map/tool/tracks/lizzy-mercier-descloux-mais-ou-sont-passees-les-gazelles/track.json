@@ -13,5 +13,9 @@
   "deezer_url": "https://www.deezer.com/track/1730389527",
   "video_url": "",
   "_deezer_genres": [],
-  "_deezer_release_date": "1984-05-01"
+  "_deezer_release_date": "1984-05-01",
+  "target": [
+    2524,
+    2765
+  ]
 }

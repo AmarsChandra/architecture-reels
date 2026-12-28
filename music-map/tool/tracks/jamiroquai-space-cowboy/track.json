@@ -16,5 +16,9 @@
     "Pop",
     "R&B"
   ],
-  "_deezer_release_date": "2013-03-08"
+  "_deezer_release_date": "2013-03-08",
+  "target": [
+    2731,
+    1355
+  ]
 }

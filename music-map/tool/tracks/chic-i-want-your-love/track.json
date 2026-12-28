@@ -16,5 +16,9 @@
     "Dance",
     "Disco"
   ],
-  "_deezer_release_date": "1978-08-11"
+  "_deezer_release_date": "1978-08-11",
+  "target": [
+    3386,
+    2842
+  ]
 }

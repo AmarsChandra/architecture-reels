@@ -16,5 +16,9 @@
     "Electro",
     "Dance"
   ],
-  "_deezer_release_date": "2007-06-19"
+  "_deezer_release_date": "2007-06-19",
+  "target": [
+    5515,
+    1846
+  ]
 }

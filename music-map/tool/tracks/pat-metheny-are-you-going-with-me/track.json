@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "Jazz"
   ],
-  "_deezer_release_date": "1982-05-03"
+  "_deezer_release_date": "1982-05-03",
+  "target": [
+    6561,
+    1244
+  ]
 }

@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "Latin Music"
   ],
-  "_deezer_release_date": "2016-04-11"
+  "_deezer_release_date": "2016-04-11",
+  "target": [
+    3390,
+    1014
+  ]
 }

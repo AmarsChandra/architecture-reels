@@ -19,5 +19,9 @@
     "Pop",
     "Rock"
   ],
-  "_deezer_release_date": "1995-08-28"
+  "_deezer_release_date": "1995-08-28",
+  "target": [
+    6244,
+    2424
+  ]
 }

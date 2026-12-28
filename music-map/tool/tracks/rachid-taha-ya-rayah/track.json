@@ -13,5 +13,9 @@
   "deezer_url": "https://www.deezer.com/track/10186720",
   "video_url": "",
   "_deezer_genres": [],
-  "_deezer_release_date": "1998-03-09"
+  "_deezer_release_date": "1998-03-09",
+  "target": [
+    4604,
+    1089
+  ]
 }

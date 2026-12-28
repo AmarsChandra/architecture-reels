@@ -16,5 +16,9 @@
     "Dance",
     "Pop"
   ],
-  "_deezer_release_date": "2013-07-05"
+  "_deezer_release_date": "2013-07-05",
+  "target": [
+    3347,
+    2822
+  ]
 }

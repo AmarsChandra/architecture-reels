@@ -13,5 +13,9 @@
   "deezer_url": "https://www.deezer.com/track/539703",
   "video_url": "",
   "_deezer_genres": [],
-  "_deezer_release_date": "1966-06-30"
+  "_deezer_release_date": "1966-06-30",
+  "target": [
+    2006,
+    2143
+  ]
 }

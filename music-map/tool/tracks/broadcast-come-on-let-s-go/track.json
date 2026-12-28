@@ -16,5 +16,9 @@
     "Alternative",
     "Rock"
   ],
-  "_deezer_release_date": "2000-03-20"
+  "_deezer_release_date": "2000-03-20",
+  "target": [
+    1144,
+    2942
+  ]
 }

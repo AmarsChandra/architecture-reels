@@ -16,5 +16,9 @@
     "Films/Games",
     "Film Scores"
   ],
-  "_deezer_release_date": "2010-09-01"
+  "_deezer_release_date": "2010-09-01",
+  "target": [
+    1297,
+    1269
+  ]
 }

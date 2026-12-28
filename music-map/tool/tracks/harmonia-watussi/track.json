@@ -16,5 +16,9 @@
     "Alternative",
     "Electro"
   ],
-  "_deezer_release_date": "2015-10-23"
+  "_deezer_release_date": "2015-10-23",
+  "target": [
+    4605,
+    959
+  ]
 }

@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "R&B"
   ],
-  "_deezer_release_date": "2021-12-17"
+  "_deezer_release_date": "2021-12-17",
+  "target": [
+    2761,
+    1319
+  ]
 }

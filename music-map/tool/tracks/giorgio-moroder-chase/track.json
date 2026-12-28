@@ -16,5 +16,9 @@
     "Films/Games",
     "Film Scores"
   ],
-  "_deezer_release_date": "1978-01-01"
+  "_deezer_release_date": "1978-01-01",
+  "target": [
+    3376,
+    2855
+  ]
 }

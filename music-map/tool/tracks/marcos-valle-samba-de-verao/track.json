@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "Brazilian Music"
   ],
-  "_deezer_release_date": "2022-01-07"
+  "_deezer_release_date": "2022-01-07",
+  "target": [
+    6235,
+    2399
+  ]
 }

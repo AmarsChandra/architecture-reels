@@ -17,5 +17,9 @@
     "Techno/House",
     "Dance"
   ],
-  "_deezer_release_date": "1991-10-04"
+  "_deezer_release_date": "1991-10-04",
+  "target": [
+    983,
+    1518
+  ]
 }

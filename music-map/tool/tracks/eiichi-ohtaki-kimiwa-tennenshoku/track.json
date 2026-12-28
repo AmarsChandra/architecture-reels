@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "Asian Music"
   ],
-  "_deezer_release_date": "2021-03-21"
+  "_deezer_release_date": "2021-03-21",
+  "target": [
+    3104,
+    2094
+  ]
 }

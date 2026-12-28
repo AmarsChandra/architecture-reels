@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "Latin Music"
   ],
-  "_deezer_release_date": "2020-05-22"
+  "_deezer_release_date": "2020-05-22",
+  "target": [
+    5540,
+    1291
+  ]
 }

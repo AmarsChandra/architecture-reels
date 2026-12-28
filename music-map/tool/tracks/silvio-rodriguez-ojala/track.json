@@ -16,5 +16,9 @@
     "Pop",
     "Singer & Songwriter"
   ],
-  "_deezer_release_date": "1978-01-01"
+  "_deezer_release_date": "1978-01-01",
+  "target": [
+    5545,
+    1293
+  ]
 }

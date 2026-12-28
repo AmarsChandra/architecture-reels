@@ -15,5 +15,9 @@
   ],
   "_deezer_release_date": "1978-09-21",
   "deezer_url": "https://www.deezer.com/track/1567106462",
-  "video_url": ""
+  "video_url": "",
+  "target": [
+    3038,
+    2140
+  ]
 }

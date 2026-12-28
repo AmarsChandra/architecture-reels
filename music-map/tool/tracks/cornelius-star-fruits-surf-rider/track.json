@@ -17,5 +17,9 @@
     "Rock",
     "Indie Rock/Rock Pop"
   ],
-  "_deezer_release_date": "2016-06-10"
+  "_deezer_release_date": "2016-06-10",
+  "target": [
+    4640,
+    922
+  ]
 }

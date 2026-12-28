@@ -16,5 +16,9 @@
     "Alternative",
     "Rock"
   ],
-  "_deezer_release_date": "2018-05-25"
+  "_deezer_release_date": "2018-05-25",
+  "target": [
+    307,
+    1277
+  ]
 }

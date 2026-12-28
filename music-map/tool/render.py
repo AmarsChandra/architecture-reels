@@ -140,6 +140,53 @@ def pick_target(kind, centers, genre, key):
     return int(cx) % WW, int(cy)
 
 
+def taken_targets(tracks_dir, skip=None):
+    """Landing tiles already used by other reels (stored as "target" in their track.json)."""
+    out = []
+    for d in os.listdir(tracks_dir) if os.path.isdir(tracks_dir) else []:
+        p = os.path.join(tracks_dir, d, "track.json")
+        if d == skip or not os.path.exists(p):
+            continue
+        try:
+            t = json.load(open(p, encoding="utf-8")).get("target")
+        except Exception:
+            continue
+        if t:
+            out.append((int(t[0]), int(t[1])))
+    return out
+
+
+def pick_spread(kind, centers, genre, key, taken, rmax=700.0):
+    """Pick a grass tile anywhere in the genre's archipelago (uniform over a disc around the genre
+    centre), preferring coastlines and staying clear of tiles other reels already landed on."""
+    if genre not in centers:
+        return pick_target(kind, centers, genre, key)
+    rng = random.Random(stable_int("spread:" + key))
+    cx, cy = centers[genre]
+    tk = np.array(taken, np.float64).reshape(-1, 2)
+    for attempt in range(8000):
+        min_d = 60 if attempt < 3000 else 30 if attempt < 6000 else 0
+        r = rmax * math.sqrt(rng.random())
+        a = rng.uniform(0, TAU)
+        x = int(cx + r * math.cos(a)) % WW
+        y = int(cy + r * math.sin(a))
+        if not 2 <= y <= WH - 3:
+            continue
+        blk = kind[y - 1:y + 2, (np.arange(x - 1, x + 2)) % WW]
+        if kind[y, x] != 1 or not (blk == 1).all():
+            continue
+        if attempt < 5000:
+            near = kind[max(0, y - 7):y + 8, (np.arange(x - 7, x + 8)) % WW]
+            if not (near != 1).any():
+                continue
+        if min_d and len(tk):
+            dx = np.abs(tk[:, 0] - x); dx = np.minimum(dx, WW - dx)
+            if (dx ** 2 + (tk[:, 1] - y) ** 2).min() < min_d ** 2:
+                continue
+        return x, y
+    return pick_target(kind, centers, genre, key)
+
+
 # --------------------------------------------------------------------------- renderers
 class Scene:
     def __init__(self, cfg, track, tdir):
@@ -149,8 +196,12 @@ class Scene:
         self.bg = hex2rgb(C["bg"])
         color, self.kind, self.centers = build_world(cfg)
         self.pyr = mip_pyramid(color)
-        self.tx, self.ty = pick_target(self.kind, self.centers, track["genre"],
-                                       track["title"] + track["artist"])
+        if track.get("target"):                        # published reels keep their landing spot
+            self.tx, self.ty = int(track["target"][0]), int(track["target"][1])
+        else:
+            self.tx, self.ty = pick_spread(self.kind, self.centers, track["genre"],
+                                           track["title"] + track["artist"],
+                                           taken_targets(os.path.dirname(tdir), os.path.basename(tdir)))
         self.tlon = (self.tx + 0.5) / WW * TAU
         self.tlat = (0.5 - (self.ty + 0.5) / WH) * math.pi
         self.fonts = {}
@@ -523,6 +574,9 @@ def main():
         sys.exit("cover image missing — put a square cover.jpg in " + tdir)
 
     sc = Scene(cfg, track, tdir)
+    if not track.get("target"):                        # remember the landing spot (site + re-renders)
+        track["target"] = [sc.tx, sc.ty]
+        json.dump(track, open(os.path.join(tdir, "track.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     cap = caption(track, sc)
     open(os.path.join(tdir, "caption.txt"), "w", encoding="utf-8").write(cap + "\n")
     print("caption:", cap)

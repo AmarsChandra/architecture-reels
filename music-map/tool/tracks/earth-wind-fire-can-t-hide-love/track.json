@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "Pop"
   ],
-  "_deezer_release_date": "1975-11-11"
+  "_deezer_release_date": "1975-11-11",
+  "target": [
+    6777,
+    2526
+  ]
 }

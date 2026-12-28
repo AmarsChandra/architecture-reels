@@ -13,5 +13,9 @@
   "deezer_url": "https://www.deezer.com/track/3783361092",
   "video_url": "",
   "_deezer_genres": [],
-  "_deezer_release_date": "1994-03-28"
+  "_deezer_release_date": "1994-03-28",
+  "target": [
+    5565,
+    1300
+  ]
 }

@@ -16,5 +16,9 @@
     "Alternative",
     "Rock"
   ],
-  "_deezer_release_date": "1988-02-15"
+  "_deezer_release_date": "1988-02-15",
+  "target": [
+    1315,
+    2097
+  ]
 }

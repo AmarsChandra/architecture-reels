@@ -17,5 +17,9 @@
     "Indie Pop",
     "Indie Rock"
   ],
-  "_deezer_release_date": "2008-10-03"
+  "_deezer_release_date": "2008-10-03",
+  "target": [
+    5632,
+    3025
+  ]
 }

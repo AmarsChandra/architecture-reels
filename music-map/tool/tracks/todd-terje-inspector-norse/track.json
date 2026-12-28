@@ -16,5 +16,9 @@
     "Electro",
     "Dance"
   ],
-  "_deezer_release_date": "2012-01-09"
+  "_deezer_release_date": "2012-01-09",
+  "target": [
+    982,
+    1532
+  ]
 }

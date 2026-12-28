@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "Singer & Songwriter"
   ],
-  "_deezer_release_date": "2026-01-28"
+  "_deezer_release_date": "2026-01-28",
+  "target": [
+    5727,
+    857
+  ]
 }

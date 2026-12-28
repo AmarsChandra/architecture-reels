@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "Dance"
   ],
-  "_deezer_release_date": "1983-01-01"
+  "_deezer_release_date": "1983-01-01",
+  "target": [
+    3433,
+    999
+  ]
 }

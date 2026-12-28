@@ -16,5 +16,9 @@
     "Classical",
     "Pop"
   ],
-  "_deezer_release_date": "1991-12-30"
+  "_deezer_release_date": "1991-12-30",
+  "target": [
+    1269,
+    1338
+  ]
 }

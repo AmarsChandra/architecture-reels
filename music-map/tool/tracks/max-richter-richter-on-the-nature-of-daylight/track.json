@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "Classical"
   ],
-  "_deezer_release_date": "2018-05-11"
+  "_deezer_release_date": "2018-05-11",
+  "target": [
+    1311,
+    1376
+  ]
 }

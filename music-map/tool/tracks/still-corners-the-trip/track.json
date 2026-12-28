@@ -16,5 +16,9 @@
     "Alternative",
     "Indie Pop"
   ],
-  "_deezer_release_date": "2013-03-22"
+  "_deezer_release_date": "2013-03-22",
+  "target": [
+    1299,
+    2076
+  ]
 }

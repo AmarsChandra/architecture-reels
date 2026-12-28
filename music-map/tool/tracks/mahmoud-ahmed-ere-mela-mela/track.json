@@ -13,5 +13,9 @@
   "deezer_url": "https://www.deezer.com/track/2904177951",
   "video_url": "",
   "_deezer_genres": [],
-  "_deezer_release_date": "2024-07-22"
+  "_deezer_release_date": "2024-07-22",
+  "target": [
+    6554,
+    1260
+  ]
 }

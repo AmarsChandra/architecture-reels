@@ -16,5 +16,9 @@
     "R&B",
     "Soul & Funk"
   ],
-  "_deezer_release_date": "2013-04-29"
+  "_deezer_release_date": "2013-04-29",
+  "target": [
+    6558,
+    1259
+  ]
 }

@@ -15,5 +15,9 @@
   "_deezer_genres": [
     "Pop"
   ],
-  "_deezer_release_date": "2026-02-06"
+  "_deezer_release_date": "2026-02-06",
+  "target": [
+    2006,
+    2093
+  ]
 }

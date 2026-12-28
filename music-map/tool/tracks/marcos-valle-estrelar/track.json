@@ -16,5 +16,9 @@
     "Brazilian Music",
     "Latin Music"
   ],
-  "_deezer_release_date": "1983-01-01"
+  "_deezer_release_date": "1983-01-01",
+  "target": [
+    2784,
+    1300
+  ]
 }
