@@ -1,0 +1,23 @@
+{
+  "title": "Time in a Bottle",
+  "artist": "Jim Croce",
+  "label": "ABC",
+  "year": "1972",
+  "genre": "Folk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3785932022",
+  "video_url": "",
+  "_deezer_genres": [
+    "Singer & Songwriter"
+  ],
+  "_deezer_release_date": "2013-03-18",
+  "target": [
+    6176,
+    221
+  ]
+}
