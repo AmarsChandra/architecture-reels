@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Woods",
+  "artist": "Bon Iver",
+  "year": 2009,
+  "bpm": 71.1,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Lost in the World",
+  "artist": "Kanye West",
+  "year": 2010,
+  "bpm": 117.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.8228,
+ "pitch_st": 2.0,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 71.10 -> 117.00 BPM",
+  "search": "best    speed 0.8228 (82%)  pitch +2.00 st  linked -3.38  -> stretch+pitch   [vocals vs song vocals]  score 0.388",
+  "controls": "control pitch 0: 0.280, speed 1.0, pitch 0: 0.236, pitch +4.0: 0.241, pitch +0.0: 0.280   margin +0.108"
+ },
+ "map": {
+  "sample_t0": 18.102,
+  "song_t0": 18.007
+ }
+}

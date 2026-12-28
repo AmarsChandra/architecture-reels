@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/lost-in-the-world.mp4` | Kanye West "Lost in the World" ← Bon Iver "Woods" | Map | 82% speed, +2 st set separately (Bon Iver's voice slowed but raised) |
 | `videos/gone.mp4` | Kanye West "Gone" ← Otis Redding "It's Too Late" | Map | 78% speed, same key (time-stretched) |
 | `videos/champion.mp4` | Kanye West "Champion" ← Steely Dan "Kid Charlemagne" | Map | 105% speed, +0.8 st, slowed-record style (varispeed) |
 | `videos/i-wonder.mp4` | Kanye West "I Wonder" ← Labi Siffre "My Song" | Map | 101% speed, same key: the loop is used essentially as recorded |
