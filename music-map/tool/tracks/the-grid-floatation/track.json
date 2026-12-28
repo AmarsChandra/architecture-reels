@@ -1,0 +1,19 @@
+{
+  "title": "Floatation",
+  "artist": "The Grid",
+  "label": "East West",
+  "year": "1990",
+  "genre": "Balearic",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/111482358",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2015-10-16"
+}
