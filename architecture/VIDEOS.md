@@ -1,6 +1,6 @@
 # All videos
 
-445 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+446 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -63,6 +63,7 @@
 | [Burj Al Arab](videos/burj-al-arab.mp4) | Dubai | 1999 | 79 s | [source](buildings/burj-al-arab/) |
 | [Burj Khalifa](videos/burj-khalifa.mp4) | Dubai | 2010 | 79 s | [source](buildings/burj-khalifa/) |
 | [Busan Cinema Center](videos/busan-cinema-center.mp4) | Busan | 2011 | 77 s | [source](buildings/busan-cinema-center/) |
+| [Caminito del Rey](videos/caminito-del-rey.mp4) | Málaga (Desfiladero de los Gaitanes, near El Chorro) | 1905 | 80 s | [source](buildings/caminito-del-rey/) |
 | [Canal du Midi](videos/canal-du-midi.mp4) | southern France (Toulouse to the Étang de Thau) | 1681 | 79 s | [source](buildings/canal-du-midi/) |
 | [Canton Tower](videos/canton-tower.mp4) | Guangzhou | 2010 | 78 s | [source](buildings/canton-tower/) |
 | [Capital Gate](videos/capital-gate.mp4) | Abu Dhabi | 2011 | 76 s | [source](buildings/capital-gate/) |

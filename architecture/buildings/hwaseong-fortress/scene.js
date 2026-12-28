@@ -73,10 +73,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const pk = h >= 1 ? parapetFn(s) * (1 - dm) : 0;
       const po = s.nrm.clone().multiplyScalar(WT / 2 - 0.3);
       D0.position.set(s.c.x + po.x, WH * hh, s.c.z + po.z); D0.scale.set(s.len, Math.max(0.001, 0.9 * pk), 0.6);
-      D0.position.y += 0.45 * pk; D0.updateMatrix(); parIM.setMatrixAt(n, D0.matrix);
+      D0.position.y += 0.45 * pk; if (pk < 0.001) D0.scale.set(0, 0, 0); D0.updateMatrix(); parIM.setMatrixAt(n, D0.matrix);
       for (const f of [-0.25, 0.25]) {
         const mk = clamp(pk * 2 - 1);
-        D0.position.set(s.c.x + po.x + s.dir.x * f * s.len, WH * hh + 0.9 + 0.4 * mk, s.c.z + po.z + s.dir.z * f * s.len); D0.scale.set(s.len * 0.3, Math.max(0.001, 0.8 * mk), 0.6);
+        D0.position.set(s.c.x + po.x + s.dir.x * f * s.len, WH * hh + 0.9 + 0.4 * mk, s.c.z + po.z + s.dir.z * f * s.len); D0.scale.set(s.len * 0.3, Math.max(0.001, 0.8 * mk), 0.6); if (mk < 0.001) D0.scale.set(0, 0, 0);
         D0.updateMatrix(); merIM.setMatrixAt(m++, D0.matrix);
       }
       n++;
@@ -207,7 +207,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const rC = rng(77), list = [];
     for (let k = 0; k < 900 && list.length < 260; k++) {
       const a = rC() * Math.PI * 2, r = 1.75 + rC() * 2.4, x = Math.cos(a) * RX * r, z = Math.sin(a) * RZ * r;
-      if (Math.abs(x - gC.x) < 30 && z > 0 && z < 300) continue;      // keep the lawn + gate road open
+      if (Math.abs(x - gC.x) < 90 && z > 60) continue;      // keep the lawn + gate road open
       if (list.some(b => Math.hypot(b.p[0] - x, b.p[2] - z) < 16)) continue;
       const h = 8 + Math.pow(rC(), 2) * 55, w = 10 + rC() * 6;
       list.push({ p: [x, h / 2, z], s: [w, h, w * (0.7 + rC() * 0.4)], ry: rC() * 0.4, c: rC() < 0.5 ? 0xc3c9d0 : 0xd8d2c6 });
@@ -222,10 +222,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- people ----------------
   const jackets = [0xf1ede2, 0xe6dcc4, 0xd8cdb4, 0xc9b48e, 0xf4f0e6];
   const workers = [];
+  const puzzled = []; for (let k = 0; k < 3; k++) puzzled.push(villager(kit, scene, jackets[k + 1], k * 2, { band: true }));
   const rW = rng(55);
   for (let k = 0; k < 40; k++) { const v = villager(kit, scene, jackets[k % 5], k, { band: k % 3 === 0 }); workers.push({ v, s: rW(), sp: 0.004 + rW() * 0.004, side: rW() < 0.5 ? 1 : -1, off: 5 + rW() * 6 }); }
 
-  const hookFolk = []; { const rH2 = rng(66); for (let k = 0; k < 16; k++) { const v = villager(kit, scene, jackets[k % 5], k * 0.9, { band: k % 2 === 0 }); if (k % 3 === 0) kit.box(v.userData.body, [0.7, 0.45, 0.6], 0xbdb5a5, [0, 1.75, 0]); hookFolk.push({ v, f: rH2(), o: 1.2 + rH2() * 7 }); } }
+  const hookFolk = []; { const rH2 = rng(66); for (let k = 0; k < 26; k++) { const v = villager(kit, scene, jackets[k % 5], k * 0.9, { band: k % 2 === 0 }); if (k % 3 === 0) kit.box(v.userData.body, [0.7, 0.45, 0.6], 0xbdb5a5, [0, 1.75, 0]); hookFolk.push({ v, f: rH2(), o: k % 2 ? 0.4 + rH2() * 0.6 : 9.5 + rH2() * 3 }); } }
   // ---------------- construction front: hauling crew, crane, carts, lifting pole ----------------
   const jFr = Math.round(0.40 * (N - 2)) + 1;           // front segment while WP = 0.40
   const sFr = seg[jFr];
@@ -296,14 +297,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- rubble for the damage beat ----------------
   const dmgSet = Wsegs.filter(s => s.j >= 1 && s.j <= 6 || s.j >= N - 7 && s.j <= N - 2);
-  const rubN = 220, rubIM = inst(scene, new THREE.IcosahedronGeometry(0.9, 0), kit.mat(0x9a9080), rubN);
+  const rubN = 280, rubIM = inst(scene, new THREE.IcosahedronGeometry(0.9, 0), kit.mat(0x9a9080), rubN);
   const rR2 = rng(19), rub = [];
-  for (let k = 0; k < rubN; k++) { const s = dmgSet[k % dmgSet.length]; rub.push({ p: s.c.clone().addScaledVector(s.nrm, (rR2() - 0.3) * 7).addScaledVector(s.dir, (rR2() - 0.5) * 5), sc: 0.5 + rR2() * 1.1, r: rR2() * 6 }); }
-  const gateRub = []; for (let k = 0; k < 60; k++) gateRub.push({ p: gC.clone().addScaledVector(gOut, 4 + rR2() * 22).addScaledVector(gDir, (rR2() - 0.5) * 34), sc: 0.6 + rR2() * 1.3, r: rR2() * 6 });
+  for (let k = 0; k < rubN; k++) { const s = dmgSet[k % dmgSet.length]; rub.push({ p: s.c.clone().addScaledVector(s.nrm, (rR2() - 0.3) * 7).addScaledVector(s.dir, (rR2() - 0.5) * 5), sc: 1.3 + rR2() * 1.5, r: rR2() * 6 }); }
+  const gateRub = []; for (let k = 0; k < 60; k++) gateRub.push({ p: gC.clone().addScaledVector(gOut, 4 + rR2() * 22).addScaledVector(gDir, (rR2() - 0.5) * 34), sc: 1.2 + rR2() * 1.6, r: rR2() * 6 });
 
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 1.0); gus.visible = false;
-  const GUS_S_FIN = 0.95;
+  const GUS_S_FIN = 0.84;
 
   // ---------------- labels (HUD) ----------------
   const L = (txt, opt) => { const s = kit.label(scene, txt, [0, 0, 0], 1, opt); s.visible = false; return s; };
@@ -320,16 +321,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const H = (s, a, b, ox, oy, frac = 0.075) => hudList.push([s, a, b, ox, oy, frac]);
 
   // ---------------- key times ----------------
-  const kmT = wordT(/five/i, 0, 2.4), tenT = wordT(/^ten/i, T0(1), T0(1) + 2.4);
+  const kmT = wordT(/five|^5/i, 0, 2.4), tenT = wordT(/^ten|^10/i, T0(1), T0(1) + 2.4);
   const slowT = T0(3) + 0.3, craneT = wordT(/geojunggi|guh|crane/i, T0(4), T0(4) + 1.5);
   const floatT = wordT(/float/i, T0(4), T0(4) + D(4) * 0.7);
   const brickT0 = wordT(/brick/i, T0(6), T0(6) + 1.8);
-  const moonT = T0(8) + 0.3, t48 = wordT(/forty/i, T0(9), T0(9) + 1.6);
+  const moonT = T0(8) + 0.3, t48 = wordT(/forty|48/i, T0(9), T0(9) + 1.6);
   const archT = wordT(/arches|seven/i, T0(11), T0(11) + 1.8);
   const wageT = wordT(/wages/i, T0(12), T0(12) + 2.4);
   const y96T = wordT(/seventeen|1796/i, T0(13), T0(13) + 1.0), u3T = wordT(/under/i, T0(13), T0(13) + 2.4);
   const dropT = wordT(/drops/i, T0(15), T0(15) + D(15) * 0.55);
-  const c20T = wordT(/twentieth/i, T0(16), T0(16) + 2.0), r70T = wordT(/nineteen|1970/i, T0(17), T0(17) + 0.6);
+  const c20T = wordT(/twentieth|20th/i, T0(16), T0(16) + 2.0), dmgT = wordT(/damaged/i, T0(16), T0(16) + 1.6), r70T = wordT(/nineteen|1970/i, T0(17), T0(17) + 0.6);
   H(lab.km, kmT, T1(0) + 0.1, 0, 1.12, 0.09);
   H(lab.ten, tenT, T1(1) + 0.1, 0, 1.12, 0.08);
   H(lab.slow, slowT + 0.5, T1(3) + 0.1, 0, 1.12, 0.08);
@@ -382,7 +383,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // wall
     WP = WPat(t);
     FRONT_PART = t >= T0(4) && t < T0(5) ? lerp(0.55, 0.75, prog(t, floatT + 1.0, 0.4)) : 0.55;
-    const dmgK = t >= T0(16) ? prog(t, c20T + 0.2, 1.1, ease.in) : 0;
+    const dmgK = t >= T0(16) ? prog(t, dmgT - 0.2, 0.8, ease.out) : 0;
     const rebuild = j => (t >= T0(17) ? prog(t, r70T + 0.8 + (Math.abs(j < 60 ? j : j - N)) * 0.18, 0.7, ease.out) : 0);
     dmgSet.forEach(s => (s.dmg = t >= T0(16) && t < T0(18) ? dmgK * (1 - rebuild(s.j)) : 0));
     updateWall(t, parapetAt(t));
@@ -427,7 +428,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // workers walking along the inside/outside of the ring (before the record era)
     workers.forEach((w, i) => {
-      const on = t < T0(14);
+      const on = t >= T0(1) && t < T0(14);
       w.v.visible = on; if (!on) return;
       const s = ((w.s + t * w.sp) % 1 + 1) % 1, th = thG + s * Math.PI * 2;
       const p = Pt(th), q = Pt(th + 0.01), dd = q.clone().sub(p).normalize();
@@ -461,7 +462,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // carts + lifting pole (S5)
     const cartOn = t >= T0(5) - 0.01 && t < T0(7);
-    if (t < T0(1)) { carts.forEach((c, k) => { c.visible = true; const A = hookP(0.25 + k * 0.28 - t * 0.02); const q = hookP(0.26 + k * 0.28 - t * 0.02); c.position.copy(A.p).addScaledVector(A.n, WT / 2 + 4.5); const d = q.p.clone().sub(A.p); c.rotation.y = Math.atan2(d.z, -d.x); c.userData.roll(t, true); }); }
+    if (t < T0(1)) { carts.forEach((c, k) => { c.visible = true; const A = hookP(0.25 + k * 0.28 - t * 0.02); const q = hookP(0.26 + k * 0.28 - t * 0.02); c.position.copy(A.p).addScaledVector(A.n, WT / 2 + 7.6); const d = q.p.clone().sub(A.p); c.rotation.y = Math.atan2(d.z, -d.x); c.userData.roll(t, true); }); }
     else carts.forEach((c, k) => {
       c.visible = cartOn;
       const u = (t - T0(5)) * 3.2 - k * 7;
@@ -488,6 +489,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       planner.position.set(gC.x + 6, 0, gC.z + 14); planner.rotation.y = Math.PI * 0.75; planner.userData.walk(t, false); planner.userData.arms[0].rotation.z = 1.2 + Math.sin(t * 4) * 0.15;
     }
 
+    puzzled.forEach((v, k) => { v.visible = t >= T0(10) && t < T0(11) + 0.5; if (!v.visible) return; const n = seg[jF].nrm; const p = fC.clone().addScaledVector(n, -5 - k * 1.6).addScaledVector(fDir, 7.8 + (k % 2) * 1.3); v.position.copy(p); v.rotation.y = Math.atan2(-(fC.z - p.z), fC.x - p.x); v.userData.walk(t, false); v.userData.arms[0].rotation.z = 2.4 + Math.sin(t * 3 + k) * 0.2; v.userData.body.rotation.x = Math.sin(t * 1.5 + k) * 0.08; });
     // pay table (S12)
     const payOn = t >= T0(12) && t < T0(13);
     payG.visible = payOn;
@@ -561,7 +563,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const GV = sG.dir.clone().multiplyScalar(Math.cos(0.33)).addScaledVector(sG.nrm, -Math.sin(0.33)); const GYAW = Math.atan2(-GV.z, GV.x) + 0.8;     // facing back along the wall toward the gate, three-quarter to camera
 
   const visitors = []; for (let k = 0; k < 6; k++) visitors.push(villager(kit, scene, [0x4f8fd6, 0xe86a5c, 0xf2c14e, 0x6cc3a0, 0xffffff, 0x9b7fd1][k], k * 1.9, { pants: 0x3a3f47 }));
-  on(t => visitors.forEach((v, k) => { v.visible = t >= T0(18); if (!v.visible) return; const s = seg[1 + (k % 2)], f = ((k * 0.37 + t * 0.07 * (k % 2 ? 1 : -1)) % 1 + 1) % 1; const p = s.a.clone().lerp(s.b, f).addScaledVector(s.nrm, (k % 3 - 1) * 0.8); p.y = WH + 0.12; v.position.copy(p); v.rotation.y = s.ry + (k % 2 ? 0 : Math.PI); v.userData.walk(t, true, 6); }));
+  on(t => visitors.forEach((v, k) => { v.visible = t >= T0(18); if (!v.visible) return; const s = seg[1 + (k % 2)], f = ((k * 0.37 + t * 0.07 * (k % 2 ? 1 : -1)) % 1 + 1) % 1; const p = s.a.clone().lerp(s.b, f).addScaledVector(s.nrm, -1.25 + (k % 2) * 0.35); p.y = WH + 0.12; v.position.copy(p); v.rotation.y = s.ry + (k % 2 ? 0 : Math.PI); v.userData.walk(t, true, 6); }));
   // ---------------- camera ----------------
   const dir = withFollow(new anim.Director(camera), (t, cam) => {
     hudList.forEach(([s, a, b, ox, oy, frac]) => {
@@ -581,11 +583,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // S0 hook: fast low run along the outer wall face near the construction front
   const HK0 = seg[jFr - 24], HK1 = seg[jFr - 3];
-  const hookP = k => { const th = thOf(jFr - 31 + k * 28 + 0.5), p = Pt(th), q = Pt(th + 0.002), d = q.clone().sub(p).normalize(); let n = V3(d.z, 0, -d.x); if (n.dot(V3(p.x, 0, p.z)) < 0) n.negate(); return { p, n }; };
+  const hookP = k => { const th = thOf(jFr - 38 + k * 35 + 0.5), p = Pt(th), q = Pt(th + 0.002), d = q.clone().sub(p).normalize(); let n = V3(d.z, 0, -d.x); if (n.dot(V3(p.x, 0, p.z)) < 0) n.negate(); return { p, n }; };
+  const piles = (() => { const rP = rng(88), list = []; for (let k = -0.05; k < 1.15; k += 0.032) { const A = hookP(k + rP() * 0.01), d = hookP(k + 0.01).p.clone().sub(A.p).normalize(), o = 1.5 + rP() * 0.9; const ry = Math.atan2(-d.z, d.x);
+      const n = 2 + Math.floor(rP() * 4); for (let i = 0; i < n; i++) { const w = 0.8 + rP() * 0.7, h = 0.5 + rP() * 0.4; const c = A.p.clone().addScaledVector(A.n, WT / 2 + o + (rP() - 0.5) * 0.8).addScaledVector(d, (rP() - 0.5) * 1.6); list.push({ p: [c.x, h / 2 + (i > 2 ? 0.6 : 0), c.z], s: [w, h, w * 0.8], ry: ry + (rP() - 0.5) * 0.5 }); } }
+    return instBoxes(scene, stoneMat, list); })();
+  on(t => (piles.visible = t < T0(1)));
   dir.follow(0, (t, u) => {
-    const k = ease.linear(u), A = hookP(k), B = hookP(Math.min(1.1, k + 0.12));
-    const p = A.p.clone().addScaledVector(A.n, WT / 2 + 5.2); p.y = 1.7 + Math.sin(t * 2.5) * 0.25;
-    const l = B.p.clone().addScaledVector(B.n, WT / 2 + 1.2); l.y = 1.0;
+    const k = ease.linear(u), A = hookP(k), B = hookP(Math.min(1.1, k + 0.09));
+    const p = A.p.clone().addScaledVector(A.n, WT / 2 + 3.8); p.y = 1.8 + Math.sin(t * 2.5) * 0.25;
+    const l = B.p.clone().addScaledVector(B.n, WT / 2 + 0.6); l.y = 1.0;
     return { pos: p.toArray(), look: l.toArray() };
   });
   // S1 procession approaching the gate
