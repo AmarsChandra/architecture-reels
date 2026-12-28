@@ -4,6 +4,7 @@ import {Glow, Chrome} from './ui';
 import {Hook, Track, SpeedPitch, Stack, AB, Lyric, Recap} from './scenes';
 import {CardEpisode} from './card';
 import {ForensicEpisode} from './forensic';
+import {MapEpisode, OUTRO_S} from './map';
 import {PopEpisode} from './pop';
 
 const sceneFrames = (ep) => ep.scenes.map(s => Math.round(s.dur * ep.fps));
@@ -52,6 +53,9 @@ const Root = () => (<>
   <Composition id="Pop" component={PopEpisode} width={1080} height={1920} fps={30} durationInFrames={300}
     defaultProps={{ep: {fps: 30, scenes: [], tracks: {}}, peaks: {}}}
     calculateMetadata={async ({props}) => ({durationInFrames: Math.max(1, sceneFrames(props.ep).reduce((a, b) => a + b, 0)), fps: props.ep.fps})} />
+  <Composition id="Map" component={MapEpisode} width={1080} height={1920} fps={30} durationInFrames={300}
+    defaultProps={{ep: {fps: 30, scenes: [], tracks: {}}, peaks: {}}}
+    calculateMetadata={async ({props}) => ({durationInFrames: Math.max(1, sceneFrames(props.ep).reduce((a, b) => a + b, 0) + OUTRO_S * props.ep.fps), fps: props.ep.fps})} />
   <Composition id="Forensic" component={ForensicEpisode} width={1080} height={1920} fps={30} durationInFrames={300}
     defaultProps={{ep: {fps: 30, scenes: [], tracks: {}}, peaks: {}}}
     calculateMetadata={async ({props}) => ({durationInFrames: Math.max(1, sceneFrames(props.ep).reduce((a, b) => a + b, 0)), fps: props.ep.fps})} />

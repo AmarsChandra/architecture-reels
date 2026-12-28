@@ -8,23 +8,23 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
-| `videos/i-wonder.mp4` | Kanye West "I Wonder" ← Labi Siffre "My Song" | Forensic (current style) | 101% speed, same key: the loop is used essentially as recorded |
-| `videos/addiction.mp4` | Kanye West "Addiction" ← Etta James "My Funny Valentine" | Forensic (current style) | 109% speed, +1.2 st set separately |
-| `videos/drive-slow.mp4` | Kanye West "Drive Slow" ← Hank Crawford "Wildflower" | Forensic (current style) | 66% speed, +1.2 st set separately |
-| `videos/diamonds.mp4` | Kanye West "Diamonds From Sierra Leone" ← Shirley Bassey "Diamonds Are Forever" | Forensic (current style) | 67% speed, −2.8 st set separately |
-| `videos/bound-2.mp4` | Kanye West "Bound 2" ← Ponderosa Twins Plus One "Bound" | Forensic (current style) | 107% speed, −1.5 st set separately |
-| `videos/hey-mama.mp4` | Kanye West "Hey Mama" ← Donal Leace "Today Won't Come Again" | Forensic (current style) | 73% speed, −1 st set separately |
-| `videos/blood-on-the-leaves.mp4` | Kanye West "Blood on the Leaves" ← Nina Simone "Strange Fruit" | Forensic (current style) | 72% speed, +3.2 st set separately (Nina's voice slowed but raised) |
-| `videos/devil-in-a-new-dress.mp4` | Kanye West "Devil in a New Dress" ← Smokey Robinson "Will You Love Me Tomorrow" | Forensic (current style) | 108% speed, +1.2 st, slowed-record style (varispeed) |
-| `videos/good-life.mp4` | Kanye West "Good Life" ← Michael Jackson "P.Y.T." | Forensic (current style) | 68% speed, −5 st set separately |
-| `videos/touch-the-sky.mp4` | Kanye West "Touch the Sky" ← Curtis Mayfield "Move On Up" | Forensic (current style) | 77% speed, same key (time-stretched, not slowed like a record) |
-| `videos/blow-the-speaker.mp4` | fakemink "Blow the Speaker" ← you lost "Scheming" (instrumental, slowed) | Forensic (current style) | −7 st; speed not claimed (the 808 hides it) |
-| `videos/loser-monologue.mp4` | fakemink "Loser Monologue" ← Moderat "Therapy" | Forensic (current style) | 72% speed, −5.7 st, slowed like a record (the "ahh") |
-| `videos/baklava.mp4` | fakemink "Baklava" ← Camera Can't Lie "Losing You" | Forensic (current style) | 119% speed, +3.5 st set separately; the loop drops 4.2 st at 1:14 |
-| `videos/young-millionaire.mp4` | fakemink "Young Millionaire" ← Michael Jackson "Give In to Me" | Forensic (current style) | 120% speed, +3.2 st, slowed like a record; made with `auto.py` |
-| `videos/crush.mp4` | fakemink "Crush" ← The Hellp "Caustic" | Forensic (current style) | 129% speed, +4.7 st set separately from speed, 8 chops from 4 lines |
-| `videos/stronger.mp4` | Kanye West "Stronger" ← Daft Punk "Harder, Better, Faster, Stronger" | Forensic (earlier dark style) | 84% speed, −3 st, slowed like a record; verse built on one vocoder line |
-| `videos/through-the-wire.mp4` | Kanye West "Through the Wire" ← Chaka Khan "Through the Fire" | Card | 126% speed, +4 st, slowed like a record |
+| `videos/i-wonder.mp4` | Kanye West "I Wonder" ← Labi Siffre "My Song" | Map | 101% speed, same key: the loop is used essentially as recorded |
+| `videos/addiction.mp4` | Kanye West "Addiction" ← Etta James "My Funny Valentine" | Map | 109% speed, +1.2 st set separately |
+| `videos/drive-slow.mp4` | Kanye West "Drive Slow" ← Hank Crawford "Wildflower" | Map | 66% speed, +1.2 st set separately |
+| `videos/diamonds.mp4` | Kanye West "Diamonds From Sierra Leone" ← Shirley Bassey "Diamonds Are Forever" | Map | 67% speed, −2.8 st set separately |
+| `videos/bound-2.mp4` | Kanye West "Bound 2" ← Ponderosa Twins Plus One "Bound" | Map | 107% speed, −1.5 st set separately |
+| `videos/hey-mama.mp4` | Kanye West "Hey Mama" ← Donal Leace "Today Won't Come Again" | Map | 73% speed, −1 st set separately |
+| `videos/blood-on-the-leaves.mp4` | Kanye West "Blood on the Leaves" ← Nina Simone "Strange Fruit" | Map | 72% speed, +3.2 st set separately (Nina's voice slowed but raised) |
+| `videos/devil-in-a-new-dress.mp4` | Kanye West "Devil in a New Dress" ← Smokey Robinson "Will You Love Me Tomorrow" | Map | 108% speed, +1.2 st, slowed-record style (varispeed) |
+| `videos/good-life.mp4` | Kanye West "Good Life" ← Michael Jackson "P.Y.T." | Map | 67% speed, −1 st set separately (corrected: an earlier version used a fan upload and said −5 st) |
+| `videos/touch-the-sky.mp4` | Kanye West "Touch the Sky" ← Curtis Mayfield "Move On Up" | Map | 77% speed, same key (time-stretched, not slowed like a record) |
+| `videos/blow-the-speaker.mp4` | fakemink "Blow the Speaker" ← you lost "Scheming" (instrumental, slowed) | Map | −7 st; speed not claimed (the 808 hides it) |
+| `videos/loser-monologue.mp4` | fakemink "Loser Monologue" ← Moderat "Therapy" | Map | 72% speed, −5.7 st, slowed like a record (the "ahh") |
+| `videos/baklava.mp4` | fakemink "Baklava" ← Camera Can't Lie "Losing You" | Map | 119% speed, +3.5 st set separately; the loop drops 4.2 st at 1:14 |
+| `videos/young-millionaire.mp4` | fakemink "Young Millionaire" ← Michael Jackson "Give In to Me" | Map | 120% speed, +3.2 st, slowed like a record; made with `auto.py` |
+| `videos/crush.mp4` | fakemink "Crush" ← The Hellp "Caustic" | Map | 129% speed, +4.7 st set separately from speed, 8 chops from 4 lines |
+| `videos/stronger.mp4` | Kanye West "Stronger" ← Daft Punk "Harder, Better, Faster, Stronger" | Map | 84% speed, −3 st, slowed like a record; verse built on one vocoder line |
+| `videos/through-the-wire.mp4` | Kanye West "Through the Wire" ← Chaka Khan "Through the Fire" | Map | 127% speed, +4.2 st, slowed like a record |
 
 Each `.mp4` has a `.caption.txt` with the post caption and hashtags.
 
@@ -63,7 +63,8 @@ validation rules and lessons per episode.
 7. **QC:** `pipeline/qc.sh out/<slug>.mp4` checks format, a 55–75 s duration and −14 LUFS, and makes a contact sheet.
 
 Templates in `factory/renderer/src/`:
-- `forensic.jsx`: current house style. Warm paper palette, Instrument Serif/Sans + IBM Plex Mono, no gradients,
+- `map.jsx`: current house style. The music-map look (light grey, Arvo, white label boxes, gold covers, globe, outro), Forensic layout.
+- `forensic.jsx`: previous house style. Warm paper palette, Instrument Serif/Sans + IBM Plex Mono, no gradients,
   one spacing scale, two waveform panels per step.
 - `card.jsx`: minimal single-card layout.
 - `scenes.jsx`: v1, dense.

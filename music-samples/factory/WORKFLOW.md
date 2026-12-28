@@ -307,3 +307,26 @@ Lessons:
 - **The TikTok official sound** (60 s, from any video using it; `itemStruct.music.playUrl`) is a second source when previews miss.
 - **Covers:** prefer the artist's own art (Apple album search, SoundCloud artwork of the artist's upload) over compilations; with none, use a type-only cover, never a fan upload's art.
 - meta.json options: `speed_hint`, `pitch_range`, `fixed: {speed, pitch, evidence, map}`, `speed_unverified`.
+
+---
+
+## 11. Map template (current house style) and the Kanye batch
+
+**Map template** (`renderer/src/map.jsx`, now the default in `make_reel.sh`). It's the Forensic layout in the music-map look, so both series sit on one page:
+- Light grey `#EEEEEE`, Arvo slab serif. Grey regular for words, bold black for values.
+- Song is red-orange `#E2573B`, sample is map-grass green `#56803F`.
+- Titles sit in white boxes with a 2 px black border and 10 px radius. Covers get a gold `#E9B93A` border.
+- A spinning pixel-map globe (`renderer/assets/globe.png`, copied into each episode's `public/img`) replaces the vinyl.
+- A 4 s outro is added automatically: "Discover music by navigating" / "Follow for more !" on white strips, big globe, "music map" wordmark. The original sample fades out under it.
+- Same scene JSON as Forensic. The old Card-format episode (Through the Wire) was redrafted with auto.py.
+
+**Source vetting (big lesson).** SoundCloud search returned fan uploads and different songs that shared a title:
+- "Otis the Season", an 11-minute P.Y.T. upload, "Lost In The World (Extended)", an "Unreleased Version" of Famous.
+- fetch.py now runs Deezer/Apple first and rejects any SoundCloud upload more than 6 s off the store length, or whose title adds words like unreleased/version/extended/remix.
+- Good Life had been published at −5 st from the fan upload. Both store previews give −1 st, so it was corrected.
+
+**Publishing bar.** auto.py's WEAK guard is a margin of 0.04. Publish only at a margin of at least 0.06, or when two independent sources agree. Skipped:
+- Otis (0.046–0.050)
+- Spaceship (half-speed vs 125% unresolved)
+
+**Half-speed ambiguity.** On loops, the CQT search can lock to half speed. auto.py now checks 2× and 0.5× when the pitch equals that speed's varispeed pitch. Trust the drum-stem tempo ratio only when it's backed by the spectral scores too.

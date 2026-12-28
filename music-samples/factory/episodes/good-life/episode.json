@@ -35,7 +35,7 @@
    "theme": "sample",
    "step": "STEP 1",
    "audio": "stretch",
-   "dur": 11.06,
+   "dur": 11.23,
    "thumb": "sample",
    "title": "Slow it down",
    "panels": [
@@ -59,7 +59,7 @@
    "stats": [
     [
      "SPEED",
-     "68%",
+     "67%",
      "song"
     ],
     [
@@ -73,7 +73,7 @@
    "theme": "sample",
    "step": "STEP 2",
    "audio": "proc",
-   "dur": 11.06,
+   "dur": 11.23,
    "thumb": "sample",
    "title": "Pitch it down",
    "panels": [
@@ -82,25 +82,25 @@
      "tag": "SLOWED",
      "color": "sample",
      "peaks": "stretch",
-     "range": "68%",
+     "range": "67%",
      "playhead": false
     },
     {
      "label": "MICHAEL JACKSON",
-     "tag": "AS KANYE WEST USES IT",
+     "tag": "AS USED",
      "color": "song",
      "peaks": "proc",
-     "range": "−5.0 st"
+     "range": "−1.0 st"
     }
    ],
    "stats": [
     [
      "SPEED",
-     "68%"
+     "67%"
     ],
     [
      "PITCH",
-     "−5.0 st",
+     "−1.0 st",
      "song"
     ]
    ],
@@ -181,7 +181,7 @@
    "audio": "outro",
    "dur": 9.0,
    "thumb": "sample",
-   "title": "68% · −5.0 st",
+   "title": "67% · −1.0 st",
    "panels": [
     {
      "label": "MICHAEL JACKSON",
@@ -203,12 +203,12 @@
    "stats": [
     [
      "SPEED",
-     "68%",
+     "67%",
      "song"
     ],
     [
      "PITCH",
-     "−5.0 st",
+     "−1.0 st",
      "song"
     ]
    ],

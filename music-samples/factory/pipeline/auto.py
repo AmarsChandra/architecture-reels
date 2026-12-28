@@ -81,6 +81,12 @@ else:
     sp_fine = [(score(s, P, KS, KG), s) for s in np.arange(SP * 0.98, SP * 1.021, SP * 0.005)]
     S_best2, SP2 = max(sp_fine)
     if S_best2 > S_best + 0.01: SP, S_best = SP2, S_best2       # only move off the tempo ratio on clear evidence
+if not FX:   # loops match at half/double speed too: if the pitch is exactly the varispeed pitch of 2x or 0.5x, prefer that
+    for alt in (SP * 2, SP / 2):
+        if 0.5 <= alt <= 2.0 and abs(P - 12 * np.log2(alt)) < 0.35:
+            sa = score(alt, P, KS, KG)
+            print(f'octave-speed check: {alt:.4f} scores {sa:.3f} vs {S_best:.3f}')
+            if sa >= S_best - 0.03: SP, S_best = alt, max(sa, S_best) if sa >= S_best else sa
 linked = 12 * np.log2(SP)
 mode = 'varispeed' if abs(P - linked) < 0.35 else 'stretch+pitch'
 controls = {'pitch 0': score(SP, 0.0, KS, KG) if abs(P) > 0.5 else None,
