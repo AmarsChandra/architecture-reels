@@ -1,6 +1,6 @@
 # All videos
 
-421 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+422 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -386,6 +386,7 @@
 | [Tower of the Winds](videos/tower-of-the-winds.mp4) | Athens | (not spoken) | 80 s | [source](buildings/tower-of-the-winds/) |
 | [Towers of San Gimignano](videos/san-gimignano.mp4) | San Gimignano, Tuscany, Italy | 1311 | 79 s | [source](buildings/san-gimignano/) |
 | [Trellick Tower](videos/trellick-tower.mp4) | London | 1972 | 79 s | [source](buildings/trellick-tower/) |
+| [Trift Bridge](videos/trift-bridge.mp4) | Gadmen, Bernese Oberland, Switzerland | 2004 (first bridge), 2009 (replacement) | 80 s | [source](buildings/trift-bridge/) |
 | [Troll A platform (concrete gravity base structure, Condeep type)](videos/troll-a-platform.mp4) | Troll gas field, Norwegian North Sea (built at Hinna near Stavanger and at Vats, Norway) | 1995 | 79 s | [source](buildings/troll-a-platform/) |
 | [Trollstigen](videos/trollstigen.mp4) | Rauma, Norway (between Åndalsnes and Valldal) | 1936 | 77 s | [source](buildings/trollstigen/) |
 | [Tropical Islands Resort (former airship hangar, Aerium)](videos/tropical-islands-hangar.mp4) | Brand / Krausnick, Brandenburg (south of Berlin) | 2000 | 80 s | [source](buildings/tropical-islands-hangar/) |
