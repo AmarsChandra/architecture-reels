@@ -484,7 +484,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else if (si === 18) {
       const k = prog(t, T0(18) - 0.05, 0.5, ease.out);
       gus.position.set(GF.x - (1 - k) * 2.5, GF.y + Math.sin(k * Math.PI) * 0.6 + (k >= 0.97 ? Math.abs(Math.sin(t * 3.2)) * 0.02 : 0), GF.z);
-      gus.rotation.set(0, 0.95 + Math.sin(t * 2.0) * 0.06, 0);
+      const aCam = lerp(1.15, -0.4, clamp((t - T0(18)) / 6)); gus.rotation.set(0, aCam - Math.PI / 2 - 0.6 + Math.sin(t * 2.0) * 0.06, 0);   // three-quarter toward the camera, beak to screen-left
       gus.userData.flap(t, k < 0.97); if (k >= 0.97) foldWings();
     }
   });
@@ -543,7 +543,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18: Gus on the corridor, camera gliding in alongside
   const gc = new THREE.Vector3(GF.x, GF.y + 0.86 * GS, GF.z);
   dir.follow(T0(18), (t, u) => {
-    const a = lerp(1.15, -0.4, u), d = lerp(4.2, 3.95, u);
+    const a = lerp(1.15, -0.4, u), d = lerp(3.8, 3.55, u);
     const pos = [gc.x + Math.sin(a) * d, gc.y + 0.15, gc.z + Math.cos(a) * d];
     return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.1, -0.57) };
   });

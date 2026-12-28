@@ -1,5 +1,5 @@
 {
- "duration": 87.383,
+ "duration": 76.983,
  "sentences": [
   {
    "i": 0,
@@ -10,121 +10,91 @@
   {
    "i": 1,
    "t0": 5.68,
-   "t1": 9.742,
-   "text": "So you start down on the valley floor, beside the river, where flat land is easy."
+   "t1": 9.068,
+   "text": "So you start on the valley floor, beside the river, where the land is flat."
   },
   {
    "i": 2,
-   "t0": 9.862,
-   "t1": 10.74,
-   "text": "Small problem."
+   "t0": 9.188,
+   "t1": 14.075,
+   "text": "Small problem. Rain turns the streets to mud, and anyone on the slopes looks straight in."
   },
   {
    "i": 3,
-   "t0": 10.86,
-   "t1": 15.891,
-   "text": "Down here the rain turns your streets to mud, and anyone on the slopes can look straight into your town."
+   "t0": 14.195,
+   "t1": 19.319,
+   "text": "Here's the twist. You move the city up onto a limestone ridge, about three thousand metres high."
   },
   {
    "i": 4,
-   "t0": 16.011,
-   "t1": 16.788,
-   "text": "Here's the twist."
-  },
-  {
-   "i": 5,
-   "t0": 16.907,
-   "t1": 21.328,
-   "text": "You move the whole city up onto a limestone ridge, about three thousand metres high."
-  },
-  {
-   "i": 6,
-   "t0": 21.448,
-   "t1": 24.94,
+   "t0": 19.439,
+   "t1": 22.931,
    "text": "Trouble is, a ridge top is narrow, lumpy and anything but flat."
   },
   {
+   "i": 5,
+   "t0": 23.051,
+   "t1": 27.926,
+   "text": "Easy fix. Build a giant stone box along it, about six hundred metres long, and fill it."
+  },
+  {
+   "i": 6,
+   "t0": 28.046,
+   "t1": 32.207,
+   "text": "Around six hundred thousand cubic metres of rubble become one level platform."
+  },
+  {
    "i": 7,
-   "t0": 25.06,
-   "t1": 25.77,
-   "text": "Easy fix."
+   "t0": 32.327,
+   "t1": 36.257,
+   "text": "So the outer wall is also a retaining wall, up to nineteen metres tall."
   },
   {
    "i": 8,
-   "t0": 25.89,
-   "t1": 31.326,
-   "text": "You build a giant stone box along the ridge, about six hundred metres long, and pack it with rubble."
+   "t0": 36.377,
+   "t1": 42.208,
+   "text": "But doors are weak spots, so you build just three, each narrowing into a funnel for one person at a time."
   },
   {
    "i": 9,
-   "t0": 31.446,
-   "t1": 36.229,
-   "text": "That's around six hundred thousand cubic metres of fill, levelled into one huge platform."
+   "t0": 42.328,
+   "t1": 47.823,
+   "text": "Now the fun part. Over four hundred round stone houses fill the platform, each on a round base."
   },
   {
    "i": 10,
-   "t0": 36.349,
-   "t1": 41.389,
-   "text": "So the outer wall isn't just for defence, it's a retaining wall, up to nineteen metres tall."
+   "t0": 47.943,
+   "t1": 52.29,
+   "text": "Zigzag and diamond friezes wrap their walls, and tall thatched cones shed the rain."
   },
   {
    "i": 11,
-   "t0": 41.509,
-   "t1": 43.609,
-   "text": "But a wall is only as strong as its doors."
+   "t0": 52.41,
+   "t1": 57.176,
+   "text": "Gus plays hopscotch on a diamond frieze, but the house is round, so the game never ends."
   },
   {
    "i": 12,
-   "t0": 43.729,
-   "t1": 49.867,
-   "text": "So you give it just three entrances, and each one narrows into a deep funnel, wide enough for one person at a time."
+   "t0": 57.296,
+   "t1": 63.243,
+   "text": "For the grand finale, building here began about fifteen hundred years ago, centuries before Machu Picchu."
   },
   {
    "i": 13,
-   "t0": 49.987,
-   "t1": 50.932,
-   "text": "Now the fun part."
+   "t0": 63.363,
+   "t1": 69.129,
+   "text": "Today a cable car, opened in twenty seventeen, lifts visitors up from the valley in about twenty minutes."
   },
   {
    "i": 14,
-   "t0": 51.052,
-   "t1": 56.637,
-   "text": "Inside, you fill the platform with over four hundred round stone houses, each on its own round base."
-  },
-  {
-   "i": 15,
-   "t0": 56.757,
-   "t1": 62.284,
-   "text": "You wrap them in zigzag and diamond friezes, and top them with tall cone roofs of thatch to shed the rain."
-  },
-  {
-   "i": 16,
-   "t0": 62.404,
-   "t1": 69.032,
-   "text": "Gus plays hopscotch along a diamond frieze, one diamond per hop, but the house is round, so the game never ends."
-  },
-  {
-   "i": 17,
-   "t0": 69.152,
-   "t1": 75.245,
-   "text": "For the grand finale, people started building here about fifteen hundred years ago, centuries before Machu Picchu."
-  },
-  {
-   "i": 18,
-   "t0": 75.365,
-   "t1": 81.099,
-   "text": "Today, a cable car opened in twenty seventeen lifts visitors up from the valley in about twenty minutes."
-  },
-  {
-   "i": 19,
-   "t0": 81.219,
-   "t1": 84.685,
+   "t0": 69.249,
+   "t1": 72.715,
    "text": "And that, my friend, is how you design the Kuelap fortress in Peru."
   },
   {
-   "i": 20,
-   "t0": 84.805,
-   "t1": 86.563,
+   "i": 15,
+   "t0": 72.835,
+   "t1": 76.163,
    "text": "Follow, and Gus picks the next building."
   }
  ]
