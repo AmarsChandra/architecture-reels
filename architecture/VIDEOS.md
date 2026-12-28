@@ -1,6 +1,6 @@
 # All videos
 
-437 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+438 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -41,6 +41,7 @@
 | [Barbican Estate](videos/barbican-estate.mp4) | London | 1976 | 78 s | [source](buildings/barbican-estate/) |
 | [Bastei Bridge (Basteibrücke)](videos/bastei-bridge.mp4) | Saxon Switzerland, near Rathen, Germany | 1851 | 80 s | [source](buildings/bastei-bridge/) |
 | [Baths of Caracalla](videos/baths-of-caracalla.mp4) | Rome | 216 | 79 s | [source](buildings/baths-of-caracalla/) |
+| [Battersea Power Station](videos/battersea-power-station.mp4) | London | 1955 | 80 s | [source](buildings/battersea-power-station/) |
 | [Beijing Daxing International Airport](videos/daxing-airport.mp4) | Beijing | 2019 | 80 s | [source](buildings/daxing-airport/) |
 | [Beijing National Aquatics Center (Water Cube)](videos/water-cube.mp4) | Beijing | 2008 | 78 s | [source](buildings/water-cube/) |
 | [Beijing National Stadium (Bird's Nest)](videos/birds-nest.mp4) | Beijing | 2008 | 80 s | [source](buildings/birds-nest/) |

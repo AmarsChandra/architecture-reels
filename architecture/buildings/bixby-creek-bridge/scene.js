@@ -226,7 +226,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wallTop = padY + 1.1;
   kit.box(scene, [24, 1.1, 1.0], 0xa39684, [-123, padY, 45.5]);
   const parked = []; for (let n = 0; n < 5; n++) parked.push(kit.car(scene, [-146 + n * 5.5, padY, 23], P.cars[(n + 3) % P.cars.length], Math.PI / 2));
-  const viewers = []; for (let n = 0; n < 12; n++) { const p = kit.person(scene, n < 6 ? [-114.5, padY, 26 + n * 3.3] : [-138 + (n - 6) * 2.6, padY, 35 + (n % 2) * 1.5], 1); kit.box(p, [0.35, 0.25, 0.2], 0x222222, [0.3, 1.25, 0], { center: true }); p.rotation.y = n < 6 ? 0.3 : -0.6; viewers.push(p); }
+  const viewers = []; for (let n = 0; n < 12; n++) { const p = kit.person(scene, n < 6 ? [-114.5, padY, 26 + n * 3.3] : [-124 + (n - 6) * 2.4, padY, 32 + (n % 2) * 1.5], 1); kit.box(p, [0.35, 0.25, 0.2], 0x222222, [0.3, 1.25, 0], { center: true }); p.rotation.y = n < 6 ? 0.3 : -0.6; viewers.push(p); }
   const gulls = [];
   for (let n = 0; n < 7; n++) {
     const g = new THREE.Group(); scene.add(g);
@@ -236,6 +236,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const confetti = []; const rc = rng(55);
   for (let n = 0; n < 160; n++) { const m = kit.box(scene, [0.35, 0.05, 0.25], [0xe8402f, 0xf2c14e, 0x4f8fd6, 0x6cc3a0, 0xffffff, 0x9b7fd1][n % 6], [0, 0, 0], { center: true }); m.castShadow = false; confetti.push({ m, x: -6 + rc() * 22, z: -3.5 + rc() * 7, ph: rc(), sp: 2 + rc() * 3 }); }
+  { // gravel, pebbles and grass tufts on the turnout (ground detail for the final shot)
+    const rp = rng(83), N = 1400, peb = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }), N);
+    const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), Sv = new THREE.Vector3(), Pv = new THREE.Vector3(), cc = new THREE.Color();
+    for (let n = 0; n < N; n++) {
+      const tuft = n % 4 === 0, x = -152 + rp() * 44, z = 17 + rp() * 32, sz = tuft ? 0.25 + rp() * 0.3 : 0.15 + rp() * 0.25;
+      E.set(rp() * 0.6, rp() * 3, rp() * 0.6); Q.setFromEuler(E); Sv.set(sz * (tuft ? 0.7 : 1.3), sz * (tuft ? 1.6 : 0.5), sz); Pv.set(x, PADY + Sv.y * 0.35, z);
+      M.compose(Pv, Q, Sv); peb.setMatrixAt(n, M); peb.setColorAt(n, cc.setHex(tuft ? [0x8fa052, 0xa7a65a, 0x6b8a4a][n % 3] : [0x9c9078, 0xb8ab90, 0x7f7462, 0xd8ccb2][n % 4]));
+    }
+    peb.receiveShadow = true; peb.castShadow = true; scene.add(peb);
+  }
   const gusEnd = kit.pigeon(scene, 1.9);
   const GT = V(-127, wallTop, 45.5);
 
@@ -452,7 +462,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     })
     .follow(T0(16), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(70, 30, k), lerp(-56, -18, k), lerp(170, 120, k)], look: [0, lerp(-34, -20, k), 0] }; })            // S16 golden reveal
     .follow(T0(17), (t, u) => {                                                                                                                                                   // S17 Gus CTA
-      const d = lerp(19.5, 15, u), a = lerp(-1.8, -1.3, u), c = new THREE.Vector3(GT.x, GT.y + 1.15, GT.z);
+      const d = lerp(18, 15, u), a = lerp(-2.25, -0.95, ease.inOut(u)), c = new THREE.Vector3(GT.x, GT.y + 1.15, GT.z);
       return { pos: [c.x + Math.sin(a) * d, c.y + 0.6, c.z + Math.cos(a) * d], look: [c.x, c.y + 0.31 * d, c.z] };
     });
   dir.punch([wWinter, w85, wDam, wCost, wConc, wFlip, wSq, wHund, wFlat, wMould, wBF, w90, w825, wApp, w1932, w200, wQuake, T0(16) + 0.3].map(t => ({ t, amount: 6 })));

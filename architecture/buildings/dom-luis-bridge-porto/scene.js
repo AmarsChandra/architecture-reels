@@ -119,7 +119,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const flat = new THREE.Group(); flat.position.set(-46, 0, 0); scene.add(flat);
   kit.box(flat, [92, 0.9, 5.6], 0xb8bec4, [46, 2.4, 0]); kit.box(flat, [92, 0.5, 0.25], 0xe9e5dc, [46, 3.3, 2.7]); kit.box(flat, [92, 0.5, 0.25], 0xe9e5dc, [46, 3.3, -2.7]);
   for (let k = 1; k < 6; k++) kit.box(flat, [1.6, 5, 4], 0xcfc8bb, [k * 15.3, -2.6, 0]);
-  const flatCars = []; for (let n = 0; n < 10; n++) { const c = miniCar(kit, flat, P.cars[n % 7]); flatCars.push(c); }
+  const flatCars = []; for (let n = 0; n < 18; n++) { const c = miniCar(kit, flat, P.cars[n % 7]); flatCars.push(c); }
 
   // ---------------- old suspension bridge, upstream at z = -34 (S3 .. S17) ----------------
   const OZ = -34;
@@ -307,7 +307,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const loco = steamTrain(kit, mp);
   const puffs = []; const puffGeo = new THREE.IcosahedronGeometry(0.8, 0), puffMat = kit.mat(0xf3f3ef, { unique: true });
   for (let n = 0; n < 6; n++) { const m = new THREE.Mesh(puffGeo, puffMat); mp.add(m); puffs.push({ m, ph: n / 6 }); }
-  const lblSE = L('SEYRIG + EIFFEL', [0, MDY + 13, MZ], 6);
+  const lblSE = L('SEYRIG + EIFFEL', [0, MDY + 9, MZ], 3.2);
 
   // ---------------- Gus, umbrella, the applauding tram (S15-S16, S19) ----------------
   const gus = kit.pigeon(scene, 1.15); gus.visible = false;
@@ -418,9 +418,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // S12 steam train crosses the upstream arch
     mp.visible = t >= T0(12) - 0.1 && t < T0(13);
-    const lx = -110 + (t - T0(12)) * 22; loco.position.set(lx, MDY, MZ);
+    const lx = -60 + (t - T0(12)) * 14; loco.position.set(lx, MDY, MZ);
     puffs.forEach(p => { const u = (t * 1.1 + p.ph) % 1; p.m.position.set(lx + 2.1 - u * 4, MDY + 3 + u * 4, MZ); p.m.scale.setScalar(0.4 + u * 0.9); });
-    show(lblSE, t, T0(12) + 0.5, T0(13));
+    lblSE.position.set(loco.position.x - 4, MDY + 7, MZ); show(lblSE, t, T0(12) + 0.5, T0(13));
 
     // traffic on the finished bridge
     const lowOn = t >= T0(6) + 1;
@@ -437,7 +437,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     let tx;
     if (t < T0(16)) tx = lerp(-80, tramStop - 9, clamp((t - T0(13)) / (T0(16) - T0(13)))) ;
     else if (t < T0(17)) tx = lerp(tramStop - 9, tramStop, ease.out(clamp((t - T0(16)) / 0.9)));
-    else tx = -60 + (t - T0(18)) * 6;
+    else tx = t < T0(19) ? -60 + (t - T0(18)) * 6 : GUSF.x - 20 + (t - T0(19)) * 11;
     lrt.position.set(tx, UDY + 0.1, 1.0);
     lrt.userData.riders.forEach((r, n) => (r.position.y = 0.9 + (t >= T0(16) + 0.9 && t < T0(17) ? Math.abs(Math.sin(t * 11 + n * 1.3)) * 0.35 : 0)));
 
@@ -454,7 +454,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const k = prog(t, T0(16), 0.7, ease.out), p0 = gusPath(GX1), p1 = V3(tramStop - 8.2, UDY + 0.05, 2.6);
         gus.position.set(lerp(p0.x, p1.x, k), lerp(p0.y, p1.y, k) + Math.sin(k * Math.PI) * 2.5, lerp(p0.z, p1.z, k));
         const bow = t > T0(16) + 1.3 ? Math.max(0, Math.sin((t - T0(16) - 1.3) * 5)) * 0.55 : 0;
-        gus.rotation.set(0, Math.PI / 2 + 0.25, -bow); gus.userData.flap(t, k < 0.98);
+        gus.rotation.set(0, 0.67, -bow); gus.userData.flap(t, k < 0.98);
         umb.rotation.x = 0;
       }
     } else if (t >= T0(19) - 0.05) {
@@ -486,7 +486,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       return { pos: [x, y, z], look: [lerp(x - 16, -106, e), lerp(Math.max(ground(x - 16) + 3, y - 2), UDY + 1, e), lerp(26, 6, e)] };
     }, 58)
     // S1 the flat bridge slides across, low over the water
-    .add({ t0: T0(1), from: { pos: [18, 4, 22], look: [-6, 2.5, 0] }, to: { pos: [-8, 5, 18], look: [-18, 2.5, 0] }, drift: 0.25 })
+    .add({ t0: T0(1), from: { pos: [30, 4.2, 9], look: [8, 2.6, 0] }, to: { pos: [-4, 4.8, 7.5], look: [-24, 2.6, 0] }, push: 0, drift: 0.3, ease: ease.linear })
     // S2 alongside a walker zigzagging down the stairs
     .follow(T0(2), (t, u) => { const p = heroWalker.p.position; return { pos: [p.x + lerp(10, 7.5, u), p.y + lerp(5.5, 4.5, u), lerp(24, 22, u)], look: [p.x, p.y + 1.6, p.z] }; })
     // S3 the old suspension bridge jams and sags
@@ -506,7 +506,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S11 cars rain onto the barge
     .add({ t0: T0(11), from: { pos: [12, 8, 54], look: [-6, 6, 30] }, to: { pos: [4, 12, 50], look: [-6, 8, 30] }, drift: 0.3 })
     // S12 upstream: the railway arch with a steam train
-    .add({ t0: T0(12), from: { pos: [30, 26, -150], look: [-6, 20, MZ] }, to: { pos: [12, 34, -180], look: [-14, 24, MZ] }, drift: 0.15 })
+    .follow(T0(12), (t, u) => { const x = loco.position.x; return { pos: [x + lerp(16, 6, u), MDY + lerp(2, 6, u), MZ + lerp(22, 18, u)], look: [x - 4, MDY - lerp(4, 6, u), MZ] }; })
     // S13-S14 track the light rail on the top deck, then drop down to the lower deck traffic and the cafes
     .follow(T0(13), (t, u) => {
       const k = smooth(0.4, 1, u), tx = lrt.position.x;
@@ -523,7 +523,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S18 golden hour: rise up the arch from the river
     .add({ t0: T0(18), from: { pos: [36, 3, 64], look: [0, 14, 0] }, to: { pos: [26, 38, 70], look: [0, 28, 0] }, push: 0, drift: 0.25, ease: ease.linear })
     // S19 moving in on Gus on the railing
-    .add({ t0: T0(19), from: { pos: [GUSF.x + 3.8, GUSF.y + 2.2, GUSF.z + 8.2], look: [GUSF.x + 0.3, GUSF.y + 2.5, GUSF.z] }, to: { pos: [GUSF.x + 2.9, GUSF.y + 1.9, GUSF.z + 6.6], look: [GUSF.x + 0.2, GUSF.y + 2.2, GUSF.z] }, push: 0, drift: 0.12, ease: ease.linear });
+    .add({ t0: T0(19), from: { pos: [GUSF.x + 5.2, GUSF.y + 2.4, GUSF.z + 8.4], look: [GUSF.x + 0.4, GUSF.y + 2.5, GUSF.z] }, to: { pos: [GUSF.x + 2.4, GUSF.y + 1.9, GUSF.z + 6.7], look: [GUSF.x + 0.2, GUSF.y + 2.2, GUSF.z] }, push: 0, drift: 0.3, ease: ease.linear });
   dir.punch([at(/172/), T0(5) + 1.6, at(/^45/), at(/^395/), at(/^3$|^3,|three/, T0(11)), T0(16) + 1.0, at(/1886/), T0(18) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // keep labels on top of geometry

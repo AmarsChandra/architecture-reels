@@ -44,7 +44,8 @@
   },
   {
    "text": "At the base it's fifteen metres across, but the room inside is only about six.",
-   "visual": "top-down: dimension rods 15 m outer, 6 m courtyard"
+   "visual": "top-down: dimension rods 15 m outer, 6 m courtyard",
+   "say": "At the base it's fif-TEEN metres across, but the room inside is only about six."
   },
   {
    "text": "But there's just one way in: a low tunnel about five metres long.",
