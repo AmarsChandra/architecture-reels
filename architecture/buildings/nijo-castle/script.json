@@ -1,0 +1,85 @@
+{
+ "slug": "nijo-castle",
+ "title": "How Nijo Castle was designed",
+ "sentences": [
+  {
+   "text": "You need a palace in Kyoto where nobody can creep up on the boss unheard.",
+   "visual": "hook: fast low dolly along a dim palace corridor at night, a shadowy figure creeps toward a glowing paper door, UNHEARD? label"
+  },
+  {
+   "text": "So you do the obvious, and post a guard at every single door.",
+   "visual": "long corridor of doors, guards pop in one by one beside each door as the camera tracks along"
+  },
+  {
+   "text": "Small problem. Guards get sleepy, and a big palace needs an army of them.",
+   "visual": "guards yawn and slump, heads nodding, the line of guards stretches out of sight, ZZZ label"
+  },
+  {
+   "text": "Easy fix. Keep trouble far away, with two rings of stone walls and moats.",
+   "visual": "high shot: outer moat ring and stone wall rise around the empty compound, then an inner ring rises, 2 RINGS label"
+  },
+  {
+   "text": "Moats run ten to twenty metres wide, and the walls stand six to ten metres tall.",
+   "visual": "low skim over the moat water along the sloped stone wall with a white wall and gate on top, 20 M WIDE and 10 M TALL labels"
+  },
+  {
+   "text": "The castle goes up in sixteen oh three, built for the ruler of the time.",
+   "say": "The castle goes up in sixteen-oh-three, built for the ruler of the time.",
+   "visual": "big gatehouse assembles, a procession of people and an ox cart passes through, 1603 label"
+  },
+  {
+   "text": "Here's the twist. Instead of one giant hall, you build six, stepped in a diagonal line.",
+   "visual": "top-down: six hall roofs drop in one by one along a diagonal, stepped corner to corner, 6 HALLS label"
+  },
+  {
+   "text": "Thirty-three rooms and over eight hundred tatami mats, all linked by covered corridors.",
+   "visual": "cutaway glide over halls with roofs lifted, tatami mats tile in across the floors, 33 ROOMS and 800 TATAMI labels"
+  },
+  {
+   "text": "Inside the cypress halls, painted sliding screens let whole walls glide open.",
+   "visual": "inside a cypress hall, rows of gold painted screens slide open in sequence revealing room after room"
+  },
+  {
+   "text": "Trouble is, paper screens and dark corridors are perfect for a silent intruder.",
+   "visual": "night, a dark figure slips along the outer corridor past paper screens, guard asleep"
+  },
+  {
+   "text": "Now the fun part. You turn the floor itself into an alarm system.",
+   "visual": "floorboards of the corridor glow one by one as an alarm bell icon pops up, ALARM label"
+  },
+  {
+   "text": "Every step makes the boards chirp like a bird, so they're called nightingale floors.",
+   "visual": "walker on the corridor, little musical chirp marks pop under each footstep, NIGHTINGALE FLOOR label"
+  },
+  {
+   "text": "Under each board, metal clamps grip nails, and as the board flexes, they rub and squeak.",
+   "visual": "x-ray under the floor: boards dip under a foot, clamp slides along a nail, spark of sound, CLAMP + NAIL labels"
+  },
+  {
+   "text": "Whether on purpose or from ageing, nobody gets down that corridor unheard.",
+   "visual": "intruder freezes mid-step as chirps ring, guards wake and turn, lanterns swing toward him"
+  },
+  {
+   "text": "Gus the pigeon walks in backwards, so the floor thinks he's leaving. But it chirps anyway.",
+   "visual": "Gus waddles backwards down the corridor, chirp marks pop under each step, guard turns and points, bubble 'I was leaving!'"
+  },
+  {
+   "text": "For the grand finale, a sixteen twenty-six makeover gives the palace its present shape.",
+   "visual": "roofs lift and widen, halls grow, gold fittings glint, 1626 label"
+  },
+  {
+   "text": "Today it's a World Heritage site, and visitors still make the floors sing.",
+   "visual": "rising shot over the compound with the modern city of Kyoto around it, tourists walk the corridor, WORLD HERITAGE label"
+  },
+  {
+   "text": "And that, my friend, is how you design Nijo Castle in Kyoto.",
+   "say": "And that, my friend, is how you design Nee-joe Castle in Kyoto.",
+   "visual": "golden hour hero shot of the palace halls stepping diagonally behind the gate, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus standing on the corridor floor beside the palace, front three-quarter, Next? bubble, camera gliding in"
+  }
+ ]
+}

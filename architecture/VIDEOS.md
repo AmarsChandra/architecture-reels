@@ -1,6 +1,6 @@
 # All videos
 
-441 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+443 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -104,6 +104,7 @@
 | [Derinkuyu Underground City](videos/derinkuyu.mp4) | Derinkuyu, Cappadocia (Nevsehir Province, Turkey) | Origins uncertain (Phrygian period, c. 8th-7th century BCE, is often proposed); greatly expanded in the Byzantine era; rediscovered 1963, opened to visitors 1969 | 79 s | [source](buildings/derinkuyu/) |
 | [Dog Bark Park Inn (Sweet Willy)](videos/dog-bark-park-inn.mp4) | Cottonwood, Idaho, USA | 2003 | 64 s | [source](buildings/dog-bark-park-inn/) |
 | [Dogon cliff villages of the Bandiagara Escarpment](videos/bandiagara-cliff-villages.mp4) | Bandiagara Escarpment, Mali | Tellem 11th-16th c.; Dogon from about the 14th-15th c. | 80 s | [source](buildings/bandiagara-cliff-villages/) |
+| [Dom Luís I Bridge](videos/dom-luis-bridge-porto.mp4) | Porto | 1886 | 80 s | [source](buildings/dom-luis-bridge-porto/) |
 | [Dr Chau Chak Wing Building (UTS Business School)](videos/dr-chau-chak-wing-building.mp4) | Sydney, Australia | 2014 | 65 s | [source](buildings/dr-chau-chak-wing-building/) |
 | [Dragon Bridge (Cau Rong)](videos/dragon-bridge.mp4) | Da Nang, Vietnam | 2013 | 66 s | [source](buildings/dragon-bridge/) |
 | [Dubai Frame](videos/dubai-frame.mp4) | Dubai | 2018 | 76 s | [source](buildings/dubai-frame/) |
@@ -186,6 +187,7 @@
 | [Hotel Marqués de Riscal](videos/hotel-marques-de-riscal.mp4) | Elciego, Álava, Spain | 2006 | 68 s | [source](buildings/hotel-marques-de-riscal/) |
 | [Houston Astrodome (Harris County Domed Stadium)](videos/houston-astrodome.mp4) | Houston | 1965 | 80 s | [source](buildings/houston-astrodome/) |
 | [Hovenring](videos/hovenring.mp4) | Eindhoven (on the Eindhoven / Veldhoven border), Netherlands |  | 80 s | [source](buildings/hovenring/) |
+| [Humber Bridge](videos/humber-bridge.mp4) | Hessle and Barton-upon-Humber, near Hull, England | 1981 | 80 s | [source](buildings/humber-bridge/) |
 | [Hundertwasserhaus](videos/hundertwasserhaus.mp4) | Vienna, Austria | 1985 | 64 s | [source](buildings/hundertwasserhaus/) |
 | [ICEHOTEL](videos/icehotel.mp4) | Jukkasjärvi, Swedish Lapland, Sweden | 1989 | 71 s | [source](buildings/icehotel/) |
 | [Inntel Hotel Amsterdam-Zaandam](videos/inntel-hotel-zaandam.mp4) | Zaandam, Netherlands | 2010 | 69 s | [source](buildings/inntel-hotel-zaandam/) |

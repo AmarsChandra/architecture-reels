@@ -486,7 +486,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gOn = true; gus.scale.setScalar(GS);
       const k = prog(t, T0(17), 0.7, ease.out);
       gus.position.set(GP.x + lerp(-1.6, 0, k), GP.y + lerp(2.2, 0, k) * 1, GP.z + lerp(-1.0, 0, k));
-      gus.rotation.set(0, FIN_YAW + Math.sin(t * 2.1) * 0.12 * (k >= 1), 0);
+      const ac = lerp(FIN_A0, FIN_A1, clamp((t - T0(17)) / (timing.duration - T0(17)))); gus.rotation.set(0, ac - 0.45 + Math.sin(t * 2.1) * 0.08 * (k >= 1), 0);
       const burst = k >= 0.98 && t > T0(17) + 1.2 && ((t - T0(17) - 1.2) % 1.4) < 0.4;
       gus.userData.flap(t, k < 0.98 || burst);
       gusLegs.forEach((l, j) => { l.position.y = l.userData.y0 + (k >= 1 && Math.floor(t * 3) % 2 === j ? 0.06 : 0); });
@@ -499,7 +499,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     cityHouses.forEach(h => { for (const st of streets) { tmp.copy(h.position); st.g.worldToLocal(tmp); const s = -tmp.z; if (s > 14 && s < st.LR + 4 && Math.abs(tmp.x) < st.w / 2 + st.depth * 1.8 + h.userData.w / 2) { if (!h.userData.victim || s < h.userData.victim.s) h.userData.victim = { st, s }; } } }); }
 
   // ---------------- finale Gus spot ----------------
-  const GS = 0.8, GP = V3(1.6, SH, -1.0);
+  const GS = 0.56, GP = V3(1.6, SH, -1.0);
   const FIN_A0 = 0.95, FIN_A1 = -0.05, FIN_E = 0.1;
   const FIN_YAW = (() => { const a = (FIN_A0 + FIN_A1) / 2 + 0.6; return Math.atan2(-Math.cos(a), Math.sin(a)); })();
 
@@ -598,9 +598,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 Gus finale on the stage front, camera pushes in
   dir.follow(T0(17), (t, u) => {
     const G = GP.clone().add(V3(0, 0.6 * GS, 0));
-    const k = ease.linear(u), d = lerp(4.6, 3.8, k), a = lerp(FIN_A0, FIN_A1, k);
+    const k = ease.linear(u), d = lerp(5.1, 4.85, k), a = lerp(FIN_A0, FIN_A1, k);
     const fw = V3(Math.sin(a) * Math.cos(FIN_E), Math.sin(FIN_E), Math.cos(a) * Math.cos(FIN_E));
-    return { pos: G.clone().addScaledVector(fw, d).toArray(), look: G.clone().add(V3(0, 0.249 * d, 0)).toArray() };
+    return { pos: G.clone().addScaledVector(fw, d).toArray(), look: G.clone().add(V3(0, 0.29 * d, 0)).toArray() };
   });
 
   const punchT = [hookT, y1580T, fiveT, sevenT, scaT, hundT, twelveT, fakeT, avT, giantT, monT, woodT, y1585T, oldT, T0(16) + 0.5];

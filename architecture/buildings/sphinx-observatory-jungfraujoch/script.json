@@ -1,0 +1,92 @@
+{
+ "slug": "sphinx-observatory-jungfraujoch",
+ "title": "How the Sphinx Observatory was designed",
+ "sentences": [
+  {
+   "text": "Your brief: a domed lab on a knife-edge summit, three thousand five hundred seventy one metres up.",
+   "visual": "fast rise up the snowy rock fin through blowing snow to the bare summit, label 3,571 m"
+  },
+  {
+   "text": "Scientists want clean air, high above the hazy valleys.",
+   "visual": "valley haze layer with town and cars far below, clean blue air above the peaks"
+  },
+  {
+   "text": "So you start simple: trucks haul steel and concrete up a mountain road.",
+   "visual": "a road zigzags up, trucks crawl uphill with steel beams"
+  },
+  {
+   "text": "Small problem, there's no road, just a glacier full of crevasses.",
+   "visual": "road ends at the glacier, crevasses crack open, truck slides back, red X"
+  },
+  {
+   "text": "Trouble is, the summit is a bare fin of rock with sheer sides.",
+   "visual": "orbit around the bare rock fin, cliffs on both sides"
+  },
+  {
+   "text": "Here's the twist: you don't climb the mountain, you go straight through it.",
+   "visual": "mountain turns see-through, glowing tunnel line appears inside"
+  },
+  {
+   "text": "A railway already tunnels over seven kilometres through two neighbouring peaks.",
+   "visual": "x-ray mountain, train runs inside the glowing tunnel, label 7 km"
+  },
+  {
+   "text": "Crews blasted it for sixteen years, with windows cut into the cliffs.",
+   "visual": "blasting flashes along the tunnel, window openings light up in the cliff face, 16 YEARS label"
+  },
+  {
+   "text": "It ends inside the saddle at three thousand four hundred fifty four metres.",
+   "visual": "train pulls into the underground station hall, label 3,454 m"
+  },
+  {
+   "text": "But the summit still towers far above the station, out of reach.",
+   "visual": "camera tilts from station up the rock fin to the empty summit"
+  },
+  {
+   "text": "Easy fix: bore a shaft straight up and drop in an elevator.",
+   "visual": "x-ray fin, drill bit bores a vertical shaft up from the station"
+  },
+  {
+   "text": "It climbs one hundred and eight metres in about twenty five seconds.",
+   "visual": "cabin shoots up the glowing shaft, label 108 m and 25 s"
+  },
+  {
+   "text": "Working from the inside out, crews fit a two storey lab onto the rock by nineteen thirty seven.",
+   "visual": "workers push carts through the rock tunnel, lab floors snap together on the summit ledge, label 1937"
+  },
+  {
+   "text": "Now the fun part: up here, ice glues the rock together.",
+   "visual": "x-ray rock with glowing blue ice veins between the blocks"
+  },
+  {
+   "text": "When the shaft was rebuilt, the building heat threatened to thaw that ice.",
+   "visual": "red heat glow spreads from the shaft, ice veins dim, rocks wobble"
+  },
+  {
+   "text": "So the crew chills the site to minus one degree to keep it frozen.",
+   "visual": "cooling pipes coil round the shaft, frost spreads, label -1 degree"
+  },
+  {
+   "text": "Gus boils a kettle, but thin air makes it bubble early, so his tea is lukewarm.",
+   "visual": "Gus with a tiny kettle on the terrace, early steam, sips, frowns, bubble Lukewarm?"
+  },
+  {
+   "text": "For the grand finale, a silver dome lands on the roof in nineteen fifty.",
+   "visual": "dome drops onto the roof and its slit opens, label 1950"
+  },
+  {
+   "text": "Today, its intakes sniff the sky for dust and greenhouse gases.",
+   "visual": "air streaks flow into the intakes, particles glow, day to night"
+  },
+  {
+   "text": "And that, my friend, is how you design the Sphinx Observatory on the Jungfraujoch.",
+   "visual": "golden hour hero orbit around the summit, title",
+   "say": "And that, my friend, is how you design the Sphinx Observatory on the Yoong-frow-yokh."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "push in on Gus on the terrace, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}
