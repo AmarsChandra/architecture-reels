@@ -1,0 +1,23 @@
+{
+  "title": "Case of the P.T.A.",
+  "artist": "Leaders Of The New School",
+  "label": "Elektra",
+  "year": "1991",
+  "genre": "Hip Hop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/72397065",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rap/Hip Hop"
+  ],
+  "_deezer_release_date": "2004-03-16",
+  "target": [
+    2571,
+    1981
+  ]
+}
