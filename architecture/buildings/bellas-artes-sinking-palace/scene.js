@@ -385,11 +385,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       w.flow.forEach((m, k) => { m.visible = si === 12; const u = ((t - T0(12)) * 0.9 + k / w.flow.length) % 1; m.position.set(w.s * 60, lerp(-54, 2 - cq, u), BD / 2 + 1.6); if (u > 0.92) m.position.x += w.s * (u - 0.92) * 60; });
     });
     // sponge
-    const pk = si === 5 ? prog(t, T0(5) + 0.6, 1.2, ease.inOut) : 0;
+    const PC = 1.05, pu = t - (T0(5) + 0.5), pk = si === 5 && pu > 0 ? (0.55 + 0.45 * prog(t, T0(5) + 0.5, 2.5, ease.linear)) * Math.abs(Math.sin(Math.PI * pu / PC)) : 0;
     const sh = 8 * (1 - 0.5 * pk);
     sponge.scale.set(1 + 0.08 * pk, 1 - 0.5 * pk, 1 + 0.08 * pk);
-    press.position.y = FL + sh + 5 + (si === 5 ? 12 * (1 - prog(t, T0(5), 0.6, ease.in)) : 12);
-    spongeDrops.forEach(d => { const u = t - (T0(5) + 0.6 + d.d0); d.m.visible = si === 5 && u > 0 && u < 2.2; if (!d.m.visible) return; d.m.position.set(SPX + Math.cos(d.a) * (9 + d.v * u), FL + d.y0 * (1 - 0.5 * pk) + d.up * u - 9.8 * u * u, 10 + Math.sin(d.a) * (6 + d.v * u)); if (d.m.position.y < FL + 0.3) d.m.position.y = FL + 0.3; });
+    press.position.y = FL + sh + 5 + (si === 5 ? (pu < 0 ? 6 * (1 - prog(t, T0(5), 0.5, ease.in)) : 0) : 12);
+    spongeDrops.forEach(d => { const u = pu < 0 ? -1 : ((pu - d.d0 * 0.5) % PC + PC) % PC; d.m.visible = si === 5 && pu > 0.1 && u > 0 && u < PC; if (!d.m.visible) return; d.m.position.set(SPX + Math.cos(d.a) * (9 + d.v * u), FL + d.y0 * (1 - 0.5 * pk) + d.up * u - 9.8 * u * u, 10 + Math.sin(d.a) * (6 + d.v * u)); if (d.m.position.y < FL + 0.3) d.m.position.y = FL + 0.3; });
 
     // ---- Gus ----
     gus.visible = false; bscale.visible = false; flyNeedle.visible = false;
@@ -398,7 +398,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const u = t - T0(17), push = prog(t, T0(17) + 0.3, 1.4, ease.inOut);
       const sx = GX, sz = lerp(GZ + 0.2, PD / 2 + 1.4, push);
       bscale.position.set(sx, -dep, sz); bscale.rotation.y = 0;
-      gus.scale.setScalar(0.9); gus.rotation.y = Math.PI / 2 * (1 - prog(t, T0(17) + 3.3, 0.5));
+      gus.scale.setScalar(0.9); gus.rotation.y = Math.PI / 2 * (1 - 2 * prog(t, T0(17) + 3.3, 0.7));
       gus.position.set(sx, -dep + Math.abs(Math.sin(u * 9)) * 0.15 * (push < 1), sz + 1.55);
       const spinT = T0(17) + 1.9, spin = Math.max(0, t - spinT);
       needleP.rotation.y = -spin * spin * 9;
@@ -433,6 +433,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // =============== camera ===============
   const dir = withBandGuard(withFollow(new Director(camera)), scene);
+  { const f0 = dir.follow;   // gentle hand-held sway, scaled by distance to the subject
+    dir.follow = (t0, fn, fov, amp = 0.018) => f0(t0, (t, u) => { const r = fn(t, u), [x, y, z] = r.pos, [a, b, c] = r.look;
+      const d = Math.hypot(x - a, y - b, z - c) * amp; return { pos: [x + Math.sin(t * 2.3) * d, y + Math.sin(t * 3.1 + 1) * d * 0.5, z + Math.cos(t * 1.9) * d], look: r.look }; }, fov); }
   const V = (x, y, z) => [x, y, z];
   const st = (x, y, z) => [x, y, z + DZ];
   // S0 hook: fast low run along the avenue tree row, then the ghost palace slams down and splashes
@@ -444,23 +447,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S4 studio: palace drops on the clay; water squeezes out
   dir.follow(T0(4), (t, u) => ({ pos: st(lerp(-34, -12, u), lerp(-2, -10, u), lerp(76, 60, u)), look: st(lerp(-4, 0, u), lerp(-6, -10, u), 20) }));
   // S5 sponge press
-  dir.follow(T0(5), (t, u) => ({ pos: st(SPX + lerp(26, 10, u), FL + lerp(16, 8, u), lerp(40, 30, u)), look: st(SPX, FL + 4, 10) }));
+  dir.follow(T0(5), (t, u) => { const a = 1.1 - 1.9 * u, r = 30 - 8 * u; return { pos: st(SPX + Math.sin(a) * r, FL + 10 - 3 * u, 10 + Math.cos(a) * r), look: st(SPX, FL + 4, 10) }; });
   // S6-S7 time-lapse sinking, ending close on the measuring pole
   dir.follow(T0(6), (t, u) => { const k = ease.inOut(u); return { pos: V(lerp(-92, -47, k), lerp(16, 3.6, k), lerp(78, 54, k)), look: V(lerp(-24, -36, k), lerp(4, -1.4, k), lerp(20, 39, k)) }; });
   // S8-S9 studio: grout pipes
-  dir.follow(T0(8), (t, u) => ({ pos: st(lerp(38, 12, u), lerp(2, -10, u), lerp(78, 60, u)), look: st(lerp(6, 0, u), lerp(-8, -14, u), 20) }));
+  dir.follow(T0(8), (t, u) => ({ pos: st(lerp(52, -26, u), lerp(2, -10, u), lerp(68, 56, u)), look: st(lerp(14, -6, u), lerp(-8, -14, u), 20) }));
   // S10 dome rises: climb past the cornice
   dir.follow(T0(10), (t, u) => ({ pos: V(lerp(52, 26, u), lerp(16, 40, u) - sink(t), lerp(66, 44, u)), look: V(0, 24 - sink(t) + 8 * u, 0) }));
   // S11-S12 studio: whole city sinks, wells pump
-  dir.follow(T0(11), (t, u) => ({ pos: st(lerp(-8, -44, u), lerp(-2, -8, u), lerp(110, 84, u)), look: st(lerp(-4, -48, u), lerp(-12, -14, u), 20) }));
+  dir.follow(T0(11), (t, u) => ({ pos: st(lerp(46, -62, u), lerp(-2, -8, u), lerp(84, 70, u)), look: st(lerp(20, -52, u), lerp(-12, -14, u), 20) }));
   // S13 street patch drops in steps around the well casing
-  dir.follow(T0(13), (t, u) => ({ pos: V(lerp(41, 47, u), lerp(5.5, 3.2, u), lerp(34, 42, u)), look: V(lerp(57, 59, u), -1.2, lerp(50, 52, u)) }));
+  dir.follow(T0(13), (t, u) => ({ pos: V(lerp(34, 49, u), lerp(7, 3.4, u), lerp(30, 43, u)), look: V(lerp(55, 59, u), -1.2, lerp(48, 52, u)) }));
   // S14-S15 palace sinks below the plaza: east side, down at the pit corner
   dir.follow(T0(14), (t, u) => { const k = ease.inOut(u); return { pos: V(lerp(84, 49, k), lerp(14, 3.2, k), lerp(78, 49, k)), look: V(lerp(20, 34, k), lerp(4, -2.5, k), lerp(14, 32, k)) }; });
   // S16 down the steps with the visitors
-  dir.follow(T0(16), (t, u) => ({ pos: V(lerp(19, 14, u), lerp(1.2, -0.6, u), lerp(40, 36.5, u)), look: V(lerp(2, 0, u), lerp(-2.2, -2.6, u), lerp(36, 35, u)) }));
+  dir.follow(T0(16), (t, u) => ({ pos: V(lerp(23, 15, u), lerp(2.6, 0.4, u), lerp(41, 37, u)), look: V(lerp(2, 0, u), lerp(-2.2, -2.6, u), lerp(36, 35, u)) }));
   // S17 Gus and the bathroom scale
-  dir.follow(T0(17), (t, u) => { const y = -sink(t); return { pos: V(GX + 3.8 - 0.9 * u, y + 1.7 - 0.3 * u, GZ + 1.2 - 0.4 * u), look: V(GX, y + 0.45, GZ - 0.6) }; });
+  dir.follow(T0(17), (t, u) => { const y = -sink(t), a = 1.35 - 1.75 * u, r = 3.6 - 0.6 * u; return { pos: V(GX + Math.sin(a) * r, y + 2.1 - 0.6 * u, GZ - 0.3 + Math.cos(a) * r), look: V(GX, y + 0.45, GZ - 0.3) }; });
   // S18 golden orbit
   dir.follow(T0(18), (t, u) => { const a = -0.7 + 1.3 * u, r = 118 - 28 * u; return { pos: V(Math.sin(a) * r, 34 - 12 * u, Math.cos(a) * r), look: V(0, 12, 0) }; });
   // S19 hero rise from the plaza

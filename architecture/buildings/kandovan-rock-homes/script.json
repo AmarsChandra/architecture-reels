@@ -7,9 +7,9 @@
    "visual": "hook: fast low flight weaving between textured stone cones with carved windows, villagers on paths, a donkey; labels STONE CONES"
   },
   {
-   "text": "Long ago, Mount Sahand erupted and buried this valley under more than a hundred metres of ash.",
+   "text": "Long ago, Mount Sahand buried this valley under more than a hundred metres of ash.",
    "visual": "volcano in the background puffs, ash layer rises over the valley floor; label 100+ M OF ASH",
-   "say": "Long ago, Mount sah-HAND erupted and buried this valley under more than a hundred metres of ash."
+   "say": "Long ago, Mount sah-HAND buried this valley under more than a hundred metres of ash."
   },
   {
    "text": "The ash settled into a soft rock called tuff, and rain and frost carved it into spires.",
@@ -24,12 +24,8 @@
    "visual": "snow and wind streaks blast the hut, a villager shivers; label LONG COLD WINTERS"
   },
   {
-   "text": "Here's the twist: don't build a house at all.",
-   "visual": "hut collapses into a pile and vanishes; camera whips up to a big cone"
-  },
-  {
-   "text": "Carve one, straight into the cone, with picks and chisels.",
-   "visual": "a doorway opens in the cone face, chips fly as a figure digs; label CARVED BY HAND"
+   "text": "Here's the twist: don't build a house, carve one straight into the cone with picks and chisels.",
+   "visual": "hut collapses and vanishes; cut to a big cone, a doorway opens in the face as chips fly from a digging figure; label CARVED BY HAND"
   },
   {
    "text": "The rock above simply stays put, and becomes your roof for free.",
@@ -48,16 +44,12 @@
    "visual": "cutaway: stair steps appear linking the floors, a figure climbs; label CARVED STAIRS"
   },
   {
-   "text": "The bottom floor goes to the animals, the middle to the family, and the top to storage.",
+   "text": "Animals get the bottom floor, the family the middle, and storage the top.",
    "visual": "cutaway: sheep in the bottom, people in the middle, sacks on top; labels"
   },
   {
-   "text": "Easy fix for the gloom: carve windows and doors into the cone's face.",
-   "visual": "windows pop open across the cone face, light spills in; label WINDOWS"
-  },
-  {
-   "text": "These days, many have glass panes and painted wooden doors set into the openings.",
-   "visual": "glass panes and blue doors slot into the openings"
+   "text": "Easy fix for the gloom: carve windows and doors into the face, now often fitted with glass.",
+   "visual": "windows and doors pop open across the cone face, then glass panes and blue doors slot in; label WINDOWS"
   },
   {
    "text": "Now the fun part: that thick rock wall works like a giant blanket.",
@@ -72,7 +64,7 @@
    "visual": "Gus at a honey stall dunks his beak in a honey jar, beak sticks, he tugs; bubble 'Mmmf!'"
   },
   {
-   "text": "For the grand finale, winding steps are said to break the wind, with doors turned away from it.",
+   "text": "For the grand finale, winding steps are said to break the wind.",
    "visual": "wind streaks swirl along winding steps between cones and die out; doors face downwind; label WIND BREAK"
   },
   {

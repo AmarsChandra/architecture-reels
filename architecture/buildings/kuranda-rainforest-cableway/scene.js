@@ -412,7 +412,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     villagers.forEach((p, n) => { const x0 = p.userData.x0 ?? (p.userData.x0 = p.position.x); const x = 450 + wrap(x0 - 450 + t * (1 + (n % 3) * 0.3) * (n % 2 ? 1 : -1), 0, 190); p.position.x = x; p.position.y = H(x, p.position.z); });
 
     // birds (hook)
-    birds.forEach((b, n) => { b.g.visible = t < T0(1) + 0.01; if (!b.g.visible) return; const x = -478 + t * 30 + 14 + b.o[0] * 22 + Math.sin(t * 1.3 + n) * 2, z = -6 + b.o[1] * 14; b.g.position.set(x, H(x, 0) + 31 + b.o[2] * 6 + Math.sin(t * 2 + n) * 0.8, z); b.g.userData.ws.forEach(w => (w.rotation.x = Math.sin(t * 16 + n) * 0.8 * w.userData.s)); });
+    birds.forEach((b, n) => { b.g.visible = t < T0(1) + 0.01; if (!b.g.visible) return; const x = -500 + t * 52 + 9 + b.o[0] * 16 + Math.sin(t * 1.3 + n) * 2, z = -6 + b.o[1] * 14; b.g.position.set(x, H(x, 0) + 25 + b.o[2] * 4 + Math.sin(t * 2 + n) * 0.8, z); b.g.userData.ws.forEach(w => (w.rotation.x = Math.sin(t * 16 + n) * 0.8 * w.userData.s)); });
 
     // road + scar
     roadPieces.forEach(({ m, sc, s }) => {
@@ -570,7 +570,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const V = (x, y, z) => [x, y, z];
   const Hs = (x, z) => (H(x - 18, z) + H(x, z) + H(x + 18, z) + H(x + 36, z)) / 4;
   // S0 hook: skim fast over the canopy, rising up the range with a cockatoo flock
-  dir.follow(0, (t, u) => { const x = -478 + t * 30, z = 2 + 4 * Math.sin(t * 0.8); return { pos: V(x, Hs(x, z) + 33, z), look: V(x + 34, Hs(x + 34, 0) + 22 - 2 * u, z - 3) }; }, 62);
+  dir.follow(0, (t, u) => { const x = -500 + t * 52, z = 2 + 5 * Math.sin(t * 1.3); return { pos: V(x, Hs(x, z) + 26, z), look: V(x + 26, Hs(x + 26, 0) + 13, z - 4 * Math.cos(t * 1.3)) }; }, 72);
   // S1 coast (Cairns) rising toward the range and Kuranda
   dir.follow(T0(1), (t, u) => { const k = ease.inOut(u) * 0.7 + u * 0.3; return { pos: V(-830 + 210 * k, 26 + 120 * k, 150 - 40 * k), look: V(lerp(-640, 80, k), lerp(20, 170, k), lerp(40, 0, k)) }; });
   // S2 road draws itself (track the head, smoothed)
