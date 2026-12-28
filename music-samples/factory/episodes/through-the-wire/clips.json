@@ -1,71 +1,39 @@
 [
  {
-  "name": "hook",
+  "name": "intro",
   "kind": "song",
-  "t0": 197.5,
-  "dur": 7.5
+  "t0": 191.11,
+  "dur": 10.0
  },
  {
-  "name": "sample_orig",
+  "name": "sample_src",
   "kind": "sample",
-  "t0": 32.3,
-  "dur": 8.0
- },
- {
-  "name": "sample_fast",
-  "kind": "sample_fast",
-  "t0": 32.3,
+  "t0": 24.09,
   "dur": 7.5
  },
  {
-  "name": "sample_vari",
+  "name": "stretch",
+  "kind": "sample_stretch",
+  "t0": 24.09,
+  "dur": 5.91
+ },
+ {
+  "name": "proc",
   "kind": "sample_vari",
-  "t0": 32.3,
-  "dur": 7.5
- },
- {
-  "name": "build",
-  "kind": "build",
-  "t0": 32.3,
-  "dur": 8.633,
-  "seg": 2.8777
+  "t0": 24.09,
+  "dur": 5.91
  },
  {
   "name": "ab",
   "kind": "ab",
-  "t0": 32.3,
-  "dur": 8.633,
-  "seg": 1.4388
+  "t0": 24.09,
+  "dur": 8.0,
+  "seg": 2.892
  },
  {
-  "name": "lyric_sample",
-  "kind": "sample",
-  "t0": 35.8,
-  "dur": 7.2
- },
- {
-  "name": "lyric_song",
+  "name": "outro",
   "kind": "song",
-  "t0": 174.0,
-  "dur": 6.0
- },
- {
-  "name": "recap",
-  "kind": "song",
-  "t0": 205.3,
-  "dur": 8.0
- },
- {
-  "name": "vis_drums",
-  "kind": "stem",
-  "stem": "stems/song/drums.wav",
-  "t0": 197.5,
-  "dur": 8.633
- },
- {
-  "name": "vis_song",
-  "kind": "song",
-  "t0": 197.5,
-  "dur": 8.633
+  "t0": 207.11,
+  "dur": 10.0
  }
 ]

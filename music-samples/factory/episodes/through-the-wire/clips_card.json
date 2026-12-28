@@ -1,0 +1,71 @@
+[
+ {
+  "name": "hook",
+  "kind": "song",
+  "t0": 197.5,
+  "dur": 7.5
+ },
+ {
+  "name": "sample_orig",
+  "kind": "sample",
+  "t0": 32.3,
+  "dur": 8.0
+ },
+ {
+  "name": "sample_fast",
+  "kind": "sample_fast",
+  "t0": 32.3,
+  "dur": 7.5
+ },
+ {
+  "name": "sample_vari",
+  "kind": "sample_vari",
+  "t0": 32.3,
+  "dur": 7.5
+ },
+ {
+  "name": "build",
+  "kind": "build",
+  "t0": 32.3,
+  "dur": 8.633,
+  "seg": 2.8777
+ },
+ {
+  "name": "ab",
+  "kind": "ab",
+  "t0": 32.3,
+  "dur": 8.633,
+  "seg": 1.4388
+ },
+ {
+  "name": "lyric_sample",
+  "kind": "sample",
+  "t0": 35.8,
+  "dur": 7.2
+ },
+ {
+  "name": "lyric_song",
+  "kind": "song",
+  "t0": 174.0,
+  "dur": 6.0
+ },
+ {
+  "name": "recap",
+  "kind": "song",
+  "t0": 205.3,
+  "dur": 8.0
+ },
+ {
+  "name": "vis_drums",
+  "kind": "stem",
+  "stem": "stems/song/drums.wav",
+  "t0": 197.5,
+  "dur": 8.633
+ },
+ {
+  "name": "vis_song",
+  "kind": "song",
+  "t0": 197.5,
+  "dur": 8.633
+ }
+]
