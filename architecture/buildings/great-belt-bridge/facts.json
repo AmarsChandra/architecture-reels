@@ -1,0 +1,128 @@
+{
+ "building": "Great Belt Bridge (Storebaelt fixed link)",
+ "city": "Great Belt strait between Zealand and Funen, Denmark",
+ "architect": "Owner: the state-owned link company; architects and engineers not named on screen",
+ "year": 1998,
+ "facts": [
+  {
+   "claim": "The fixed link crosses the Great Belt between Zealand and Funen via the small island of Sprogo: a road suspension bridge (East Bridge) and a bored rail tunnel (East Tunnel) between Zealand and Sprogo, and a combined road and rail box-girder bridge (West Bridge) between Sprogo and Funen",
+   "source": "https://simple.wikipedia.com/wiki/Great_Belt_Bridge"
+  },
+  {
+   "claim": "Around 25,000 ships pass under the Storebaelt bridges each year (operator); the Danish Maritime Authority says more than 26,000 ships pass through the Great Belt every year. Script says 'over twenty five thousand ships every year'",
+   "value": 25000,
+   "source": "https://www.dma.dk/safety-at-sea/navigational-information/ais-data/transit-routes"
+  },
+  {
+   "claim": "Danish Maritime Authority: more than 26,000 ships a year pass through the Great Belt",
+   "value": 26000,
+   "source": "https://www.dma.dk/safety-at-sea/navigational-information/ais-data/transit-routes"
+  },
+  {
+   "claim": "Approximately 95 per cent of ships pass under the East Bridge, which has a navigational clearance of 65 m; the eastern channel is an international waterway. Script says 'almost every ship'",
+   "value": 95,
+   "source": "https://sundogbaelt.dk/en/road-and-rail-links/storebaelt/"
+  },
+  {
+   "claim": "The East Bridge has a navigational clearance of 65 m",
+   "value": 65,
+   "source": "https://sundogbaelt.dk/en/road-and-rail-links/storebaelt/"
+  },
+  {
+   "claim": "West Bridge: a 6.6 km combined road and rail bridge on 63 piers and two abutments (VisitDenmark gives 6,611 m)",
+   "value": 6.6,
+   "source": "https://www.visitdenmark.com/denmark/explore/great-belt-bridge-gdk718689"
+  },
+  {
+   "claim": "West Bridge length 6,611 m",
+   "value": 6611,
+   "source": "https://www.visitdenmark.com/denmark/explore/great-belt-bridge-gdk718689"
+  },
+  {
+   "claim": "East Bridge: suspension bridge 6,790 m long with a free main span of 1,624 m between the pylons",
+   "value": 1624,
+   "source": "https://structurae.net/en/structures/great-belt-east-bridge"
+  },
+  {
+   "claim": "East Bridge total length 6,790 m",
+   "value": 6790,
+   "source": "https://bridges.eng.monash.edu/?p=16"
+  },
+  {
+   "claim": "The two concrete pylons are 254 m tall above sea level (and reach 27 m below); the operator calls them among the highest points in Denmark, and they are the tallest self-supporting structures in Denmark (some guyed radio masts are taller). Script says 'the tallest free-standing structures in Denmark'",
+   "value": 254,
+   "source": "https://hochtief.com/about-hochtief/history/east-bridge-over-the-great-belt"
+  },
+  {
+   "claim": "The two pylons, two anchor blocks and 19 bridge piers are made from reinforced concrete",
+   "source": "https://sundogbaelt.dk/en/road-and-rail-links/storebaelt/"
+  },
+  {
+   "claim": "Ship collision: the five most exposed piers and the anchor blocks of the East Bridge are protected by artificial islands; extensive analytical and experimental investigations verified their efficiency; the design case is ship grounding on the island slopes",
+   "source": "https://orbit.dtu.dk/en/publications/ship-impact-against-protection-islands-2/"
+  },
+  {
+   "claim": "Seven protection islands around the anchor blocks and the nearest side-span piers",
+   "value": 7,
+   "source": "https://liceng.dk/?p=1195"
+  },
+  {
+   "claim": "The pylons, anchor blocks and the piers nearest the navigation span are constructed so that a collision would not cause critical damage to the bridge",
+   "source": "https://sundogbaelt.dk/en/road-and-rail-links/storebaelt/"
+  },
+  {
+   "claim": "Each anchor block is around 63 m tall; with ballast of sand and iron ore its total weight is 325,000 tonnes; each main cable's 37 wire bundles are anchored at the base of the anchor block",
+   "value": 325000,
+   "source": "https://storebaelt.dk/en/facts-and-history/"
+  },
+  {
+   "claim": "Each main cable contains 18,648 wires (37 strands x 504 wires), wires 5.38 mm thick, cable about 83 cm in diameter",
+   "value": 18648,
+   "source": "https://structurae.net/en/structures/great-belt-east-bridge"
+  },
+  {
+   "claim": "Main cables are made of 37 strands",
+   "value": 37,
+   "source": "https://structurae.net/en/structures/great-belt-east-bridge"
+  },
+  {
+   "claim": "Seabed dredging was carried out to compensate for the bridge's blocking effect on the water flow (keeping the flow into the Baltic unchanged); the spoil, mostly Ice Age deposits from the tunnel excavation and the dredging, was used to enlarge Sprogo",
+   "source": "https://sundogbaelt.dk/en/road-and-rail-links/storebaelt/sprogo/sprogo-was-formed-by-the-last-ice-age/"
+  },
+  {
+   "claim": "Sprogo quadrupled in size during construction, from about 38 to 154 hectares. Script says 'four times bigger'",
+   "value": 4,
+   "source": "https://sundogbaelt.dk/en/road-and-rail-links/storebaelt/sprogo"
+  },
+  {
+   "claim": "Sprogo today measures 154 hectares (originally about 38)",
+   "value": 154,
+   "source": "https://sundogbaelt.dk/en/road-and-rail-links/storebaelt/sprogo"
+  },
+  {
+   "claim": "Rail traffic opened on 1 June 1997",
+   "value": 1997,
+   "source": "https://simple.wikipedia.com/wiki/Great_Belt_Bridge"
+  },
+  {
+   "claim": "Road traffic opened on 14 June 1998",
+   "value": 1998,
+   "source": "https://simple.wikipedia.com/wiki/Great_Belt_Bridge"
+  },
+  {
+   "claim": "The ferry crossing took about an hour; driving across the link now takes about ten minutes",
+   "value": 10,
+   "source": "https://www.wikipedia.com/wiki/Great_Belt_Link"
+  },
+  {
+   "claim": "Pylon foundation and anchor block caissons were prefabricated at Kalundborg and towed to site by seagoing tugs, placed to a 200 mm tolerance",
+   "value": 200,
+   "source": "https://www.wf-ib.de/en/about-us/history/from-1975/1998/the-bridge-over-the-great-belt"
+  },
+  {
+   "claim": "The East Tunnel (rail) is a bored tunnel about 8 km long (8,024 m)",
+   "value": 8024,
+   "source": "https://www.visitdenmark.com/denmark/explore/great-belt-bridge-gdk718689"
+  }
+ ]
+}

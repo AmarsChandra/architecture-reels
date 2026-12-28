@@ -10,114 +10,105 @@ Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:00.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You need a
-Dialogue: 0,0:00:00.34,0:00:01.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Castle near the
-Dialogue: 0,0:00:01.02,0:00:01.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sussex coast that
-Dialogue: 0,0:00:01.88,0:00:02.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Looks impossible to
-Dialogue: 0,0:00:02.92,0:00:03.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Attack
-Dialogue: 0,0:00:03.74,0:00:05.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Starting in 1385
-Dialogue: 0,0:00:05.50,0:00:05.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you do
-Dialogue: 0,0:00:05.78,0:00:06.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The obvious
-Dialogue: 0,0:00:06.70,0:00:07.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One tall stone
-Dialogue: 0,0:00:07.44,0:00:08.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tower on a
-Dialogue: 0,0:00:08.04,0:00:08.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hill
-Dialogue: 0,0:00:08.56,0:00:09.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
-Dialogue: 0,0:00:09.44,0:00:10.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A lone tower
-Dialogue: 0,0:00:10.14,0:00:10.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is easy to
-Dialogue: 0,0:00:10.84,0:00:11.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Surround
-Dialogue: 0,0:00:11.22,0:00:12.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And there's barely
-Dialogue: 0,0:00:12.16,0:00:12.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Room for a
-Dialogue: 0,0:00:12.84,0:00:13.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Household
-Dialogue: 0,0:00:13.52,0:00:14.45,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
-Dialogue: 0,0:00:14.48,0:00:15.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down in the
-Dialogue: 0,0:00:15.00,0:00:15.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Valley
-Dialogue: 0,0:00:15.28,0:00:16.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You raise a
-Dialogue: 0,0:00:16.00,0:00:16.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Near-square ring of
-Dialogue: 0,0:00:16.92,0:00:17.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walls around a
-Dialogue: 0,0:00:17.66,0:00:18.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Courtyard
-Dialogue: 0,0:00:18.30,0:00:18.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No keep at
-Dialogue: 0,0:00:18.84,0:00:19.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}All
-Dialogue: 0,0:00:19.42,0:00:20.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The rooms are
-Dialogue: 0,0:00:20.00,0:00:20.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Built right against
-Dialogue: 0,0:00:20.76,0:00:21.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The walls
-Dialogue: 0,0:00:21.64,0:00:22.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Four round towers
-Dialogue: 0,0:00:22.34,0:00:23.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hold the corners
-Dialogue: 0,0:00:23.10,0:00:24.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And square towers
-Dialogue: 0,0:00:24.38,0:00:25.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Guard the middle
-Dialogue: 0,0:00:25.00,0:00:25.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of each side
-Dialogue: 0,0:00:25.82,0:00:26.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
-Dialogue: 0,0:00:26.72,0:00:27.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Anyone can still
-Dialogue: 0,0:00:27.42,0:00:27.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walk up to
-Dialogue: 0,0:00:27.94,0:00:28.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The walls with
-Dialogue: 0,0:00:28.50,0:00:29.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A ladder
-Dialogue: 0,0:00:29.10,0:00:29.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you surround
-Dialogue: 0,0:00:29.70,0:00:30.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It with a
-Dialogue: 0,0:00:30.22,0:00:31.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wide artificial moat
-Dialogue: 0,0:00:31.92,0:00:33.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 155 meters
-Dialogue: 0,0:00:33.48,0:00:34.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Long
-Dialogue: 0,0:00:34.02,0:00:34.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But a straight
-Dialogue: 0,0:00:34.44,0:00:35.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge is a
-Dialogue: 0,0:00:35.30,0:00:36.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Straight road to
-Dialogue: 0,0:00:36.02,0:00:36.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your front door
-Dialogue: 0,0:00:36.86,0:00:37.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
-Dialogue: 0,0:00:37.30,0:00:37.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
-Dialogue: 0,0:00:37.98,0:00:38.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The bridge leaves
-Dialogue: 0,0:00:38.72,0:00:39.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The side bank
-Dialogue: 0,0:00:39.78,0:00:40.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then turns a
-Dialogue: 0,0:00:40.44,0:00:41.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sharp corner on
-Dialogue: 0,0:00:41.26,0:00:42.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}An octagonal island
-Dialogue: 0,0:00:42.44,0:00:43.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So visitors walk
-Dialogue: 0,0:00:43.12,0:00:43.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The last stretch
-Dialogue: 0,0:00:43.86,0:00:44.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Side-on to the
-Dialogue: 0,0:00:44.64,0:00:44.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Towers
-Dialogue: 0,0:00:44.96,0:00:46.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In full view
-Dialogue: 0,0:00:46.00,0:00:47.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the defenders
-Dialogue: 0,0:00:47.00,0:00:47.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At the gate
-Dialogue: 0,0:00:47.54,0:00:48.83,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Three portcullises
-Dialogue: 0,0:00:48.92,0:00:49.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Murder holes overhead
-Dialogue: 0,0:00:49.80,0:00:50.73,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And keyhole-shaped
-Dialogue: 0,0:00:50.73,0:00:51.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gun-ports
-Dialogue: 0,0:00:51.68,0:00:52.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
-Dialogue: 0,0:00:52.26,0:00:53.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Juggles berries for
-Dialogue: 0,0:00:53.34,0:00:54.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The arriving guests
-Dialogue: 0,0:00:54.54,0:00:54.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But at the
-Dialogue: 0,0:00:54.96,0:00:56.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Corner every head
-Dialogue: 0,0:00:56.08,0:00:56.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Turns to the
-Dialogue: 0,0:00:56.72,0:00:57.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walls
-Dialogue: 0,0:00:57.00,0:00:58.39,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
-Dialogue: 0,0:00:58.82,0:00:59.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Historians still argue
-Dialogue: 0,0:00:59.54,0:01:00.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Whether this was
-Dialogue: 0,0:01:00.16,0:01:00.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A real fortress
-Dialogue: 0,0:01:00.96,0:01:02.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Or mostly a
-Dialogue: 0,0:01:02.02,0:01:02.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Show
-Dialogue: 0,0:01:02.58,0:01:03.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Some walls are
-Dialogue: 0,0:01:03.14,0:01:03.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fairly thin
-Dialogue: 0,0:01:03.76,0:01:04.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the moat
-Dialogue: 0,0:01:04.64,0:01:05.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is only about
-Dialogue: 0,0:01:05.32,0:01:06.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Two metres deep
-Dialogue: 0,0:01:06.42,0:01:07.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Last century
-Dialogue: 0,0:01:07.24,0:01:07.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It was drained
-Dialogue: 0,0:01:07.80,0:01:08.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Completely
-Dialogue: 0,0:01:08.34,0:01:08.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Twice
-Dialogue: 0,0:01:08.72,0:01:09.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that winding
-Dialogue: 0,0:01:09.62,0:01:10.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Approach gives every
-Dialogue: 0,0:01:10.74,0:01:11.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Guest a long
-Dialogue: 0,0:01:11.64,0:01:12.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Look at the
-Dialogue: 0,0:01:12.10,0:01:12.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Towers across the
-Dialogue: 0,0:01:12.94,0:01:13.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water
-Dialogue: 0,0:01:13.30,0:01:13.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
-Dialogue: 0,0:01:13.74,0:01:14.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
-Dialogue: 0,0:01:14.52,0:01:15.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A chain of
-Dialogue: 0,0:01:15.06,0:01:15.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ponds feeds the
-Dialogue: 0,0:01:15.84,0:01:16.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Moat
-Dialogue: 0,0:01:16.10,0:01:16.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the walls
-Dialogue: 0,0:01:16.94,0:01:17.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Float on a
-Dialogue: 0,0:01:17.56,0:01:18.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mirror of water
-Dialogue: 0,0:01:18.40,0:01:18.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
-Dialogue: 0,0:01:18.74,0:01:19.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
-Dialogue: 0,0:01:19.28,0:01:20.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
-Dialogue: 0,0:01:20.00,0:01:21.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Bodiam Castle
-Dialogue: 0,0:01:21.10,0:01:22.37,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In East Sussex
-Dialogue: 0,0:01:22.44,0:01:22.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
-Dialogue: 0,0:01:22.88,0:01:23.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
-Dialogue: 0,0:01:23.92,0:01:25.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building
+Dialogue: 0,0:00:00.00,0:00:00.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You need a
+Dialogue: 0,0:00:00.36,0:00:01.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sussex castle that
+Dialogue: 0,0:00:01.30,0:00:02.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Looks impossible to
+Dialogue: 0,0:00:02.34,0:00:03.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Attack
+Dialogue: 0,0:00:03.14,0:00:04.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Starting in 1385
+Dialogue: 0,0:00:04.84,0:00:05.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you do
+Dialogue: 0,0:00:05.12,0:00:05.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The obvious
+Dialogue: 0,0:00:05.66,0:00:06.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And plonk one
+Dialogue: 0,0:00:06.64,0:00:07.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tall stone tower
+Dialogue: 0,0:00:07.58,0:00:08.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On a hill
+Dialogue: 0,0:00:08.38,0:00:09.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.24,0:00:09.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A lone tower
+Dialogue: 0,0:00:09.96,0:00:10.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is easy to
+Dialogue: 0,0:00:10.64,0:00:11.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Surround
+Dialogue: 0,0:00:11.02,0:00:12.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With barely room
+Dialogue: 0,0:00:12.04,0:00:13.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For a household
+Dialogue: 0,0:00:13.10,0:00:14.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:14.02,0:00:14.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down in the
+Dialogue: 0,0:00:14.58,0:00:15.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Valley
+Dialogue: 0,0:00:15.08,0:00:15.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Raise a near-square
+Dialogue: 0,0:00:15.92,0:00:16.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ring of walls
+Dialogue: 0,0:00:16.64,0:00:17.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around a courtyard
+Dialogue: 0,0:00:17.74,0:00:18.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No keep at
+Dialogue: 0,0:00:18.28,0:00:18.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}All
+Dialogue: 0,0:00:18.92,0:00:19.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The rooms are
+Dialogue: 0,0:00:19.44,0:00:20.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Built right against
+Dialogue: 0,0:00:20.18,0:00:21.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The walls
+Dialogue: 0,0:00:21.08,0:00:21.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Four round towers
+Dialogue: 0,0:00:21.76,0:00:22.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hold the corners
+Dialogue: 0,0:00:22.56,0:00:23.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And square towers
+Dialogue: 0,0:00:23.82,0:00:24.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Guard the middle
+Dialogue: 0,0:00:24.44,0:00:25.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of each side
+Dialogue: 0,0:00:25.26,0:00:26.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:26.14,0:00:26.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Anyone can still
+Dialogue: 0,0:00:26.86,0:00:27.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walk up to
+Dialogue: 0,0:00:27.38,0:00:27.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The walls with
+Dialogue: 0,0:00:27.94,0:00:28.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A ladder
+Dialogue: 0,0:00:28.34,0:00:29.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you wrap
+Dialogue: 0,0:00:29.00,0:00:29.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It in a
+Dialogue: 0,0:00:29.42,0:00:31.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wide artificial moat
+Dialogue: 0,0:00:31.10,0:00:32.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 155 meters
+Dialogue: 0,0:00:32.64,0:00:33.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Long
+Dialogue: 0,0:00:33.20,0:00:33.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But a straight
+Dialogue: 0,0:00:33.58,0:00:34.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge leads straight
+Dialogue: 0,0:00:34.58,0:00:35.53,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To the gate
+Dialogue: 0,0:00:35.58,0:00:36.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So yours turns
+Dialogue: 0,0:00:36.26,0:00:37.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A sharp corner
+Dialogue: 0,0:00:37.06,0:00:37.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On an octagonal
+Dialogue: 0,0:00:37.90,0:00:38.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Island
+Dialogue: 0,0:00:38.58,0:00:38.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:38.96,0:00:39.73,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:39.76,0:00:40.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Visitors walk the
+Dialogue: 0,0:00:40.44,0:00:41.27,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Last stretch side-on
+Dialogue: 0,0:00:41.27,0:00:42.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To the towers
+Dialogue: 0,0:00:42.12,0:00:43.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In full view
+Dialogue: 0,0:00:43.14,0:00:44.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the defenders
+Dialogue: 0,0:00:44.14,0:00:44.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At the gate
+Dialogue: 0,0:00:44.70,0:00:45.97,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Three portcullises
+Dialogue: 0,0:00:46.08,0:00:46.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Murder holes overhead
+Dialogue: 0,0:00:46.96,0:00:47.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And keyhole-shaped
+Dialogue: 0,0:00:47.88,0:00:48.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gun-ports
+Dialogue: 0,0:00:48.84,0:00:49.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:00:49.42,0:00:50.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Juggles berries for
+Dialogue: 0,0:00:50.52,0:00:51.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Arriving guests
+Dialogue: 0,0:00:51.68,0:00:52.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But at the
+Dialogue: 0,0:00:52.02,0:00:52.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Corner
+Dialogue: 0,0:00:52.72,0:00:53.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every head turns
+Dialogue: 0,0:00:53.46,0:00:54.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To the walls
+Dialogue: 0,0:00:54.42,0:00:55.39,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:55.54,0:00:56.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Historians still argue
+Dialogue: 0,0:00:56.64,0:00:57.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Whether this was
+Dialogue: 0,0:00:57.24,0:00:58.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A real fortress
+Dialogue: 0,0:00:58.04,0:00:59.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Or mostly a
+Dialogue: 0,0:00:59.12,0:00:59.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Show
+Dialogue: 0,0:00:59.64,0:01:00.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Some walls are
+Dialogue: 0,0:01:00.14,0:01:00.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thin
+Dialogue: 0,0:01:00.46,0:01:01.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the shallow
+Dialogue: 0,0:01:01.34,0:01:01.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Moat
+Dialogue: 0,0:01:01.72,0:01:02.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About two metres
+Dialogue: 0,0:01:02.30,0:01:02.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Deep
+Dialogue: 0,0:01:02.64,0:01:03.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Has been drained
+Dialogue: 0,0:01:03.58,0:01:04.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Twice
+Dialogue: 0,0:01:04.30,0:01:04.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the winding
+Dialogue: 0,0:01:04.72,0:01:06.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Approach gives guests
+Dialogue: 0,0:01:06.10,0:01:06.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A long look
+Dialogue: 0,0:01:06.80,0:01:07.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At the towers
+Dialogue: 0,0:01:07.32,0:01:08.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across the water
+Dialogue: 0,0:01:08.24,0:01:08.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:08.66,0:01:09.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:09.44,0:01:09.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A chain of
+Dialogue: 0,0:01:09.92,0:01:10.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ponds feeds the
+Dialogue: 0,0:01:10.70,0:01:11.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Moat
+Dialogue: 0,0:01:11.00,0:01:11.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the walls
+Dialogue: 0,0:01:11.82,0:01:12.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Seem to float
+Dialogue: 0,0:01:12.48,0:01:12.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:12.94,0:01:13.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:13.50,0:01:14.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.20,0:01:15.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Bodiam Castle
+Dialogue: 0,0:01:15.30,0:01:16.57,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In East Sussex
+Dialogue: 0,0:01:16.64,0:01:17.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:17.08,0:01:18.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:18.12,0:01:19.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

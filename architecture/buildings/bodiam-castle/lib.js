@@ -144,12 +144,24 @@ export function rockTexture() {
   for (let k = 0; k < 40; k++) { const x = R() * 256, y = R() * 256; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (R() - 0.5) * 30, y + 10 + R() * 30); g.stroke(); }
   return mkTex(c, 3, 2);
 }
-// moving-water ripples
+// moving-water ripples (high contrast so camera moves over water still read as motion)
 export function waterTexture() {
   const c = document.createElement('canvas'); c.width = 128; c.height = 128; const g = c.getContext('2d');
-  g.fillStyle = '#4f93a8'; g.fillRect(0, 0, 128, 128);
+  g.fillStyle = '#3d7f99'; g.fillRect(0, 0, 128, 128);
   let s = 3; const R = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  for (let k = 0; k < 60; k++) { g.fillStyle = `rgba(220,240,250,${0.25 + R() * 0.4})`; g.fillRect(R() * 128, R() * 128, 6 + R() * 16, 2); }
+  for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(20,60,80,${0.3 + R() * 0.3})`; g.fillRect(R() * 128, R() * 128, 10 + R() * 20, 3); }
+  for (let k = 0; k < 90; k++) { g.fillStyle = `rgba(225,245,252,${0.45 + R() * 0.45})`; g.fillRect(R() * 128, R() * 128, 5 + R() * 14, 2); }
+  return mkTex(c, 1, 1);
+}
+// meadow grass: mottled light/dark patches and tufts
+export function grassTexture() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#86b45e'; g.fillRect(0, 0, 256, 256);
+  let s = 13; const R = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let k = 0; k < 60; k++) { const v = R(); g.fillStyle = v < 0.5 ? `rgba(70,110,40,${0.35 + R() * 0.3})` : `rgba(190,215,120,${0.3 + R() * 0.3})`; g.beginPath(); g.ellipse(R() * 256, R() * 256, 10 + R() * 30, 6 + R() * 16, R() * 3, 0, 6.3); g.fill(); }
+  g.strokeStyle = 'rgba(50,85,30,0.75)'; g.lineWidth = 2;
+  for (let k = 0; k < 500; k++) { const x = R() * 256, y = R() * 256; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (R() - 0.5) * 4, y - 4 - R() * 5); g.stroke(); }
+  g.fillStyle = 'rgba(245,240,200,0.9)'; for (let k = 0; k < 40; k++) g.fillRect(R() * 256, R() * 256, 2, 2);
   return mkTex(c, 1, 1);
 }
 // sandstone ashlar: warm blocks with dark mortar joints (one texture tile = 4 m x 4 m)
