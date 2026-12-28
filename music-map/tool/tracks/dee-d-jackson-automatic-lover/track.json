@@ -1,0 +1,24 @@
+{
+  "title": "Automatic Lover",
+  "artist": "Dee D. Jackson",
+  "label": "Jupiter",
+  "year": "1978",
+  "genre": "Disco",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3091914011",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop",
+    "Disco"
+  ],
+  "_deezer_release_date": "2024-11-19",
+  "target": [
+    3505,
+    3075
+  ]
+}
