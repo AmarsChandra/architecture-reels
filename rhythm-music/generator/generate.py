@@ -262,11 +262,38 @@ def render_song_audio(cfg, intro, segs, notes, outro_start, total, path, audio=N
         w.writeframes(pcm.tobytes())
 
 
-def track_beats(audio, start, seconds):
-    """Beat-track a clip of a user-supplied song; returns beat times relative to the clip start."""
+def track_beats(audio, start, seconds, bpm=None):
+    """Beat-track a clip of a user-supplied song; returns beat times relative to the clip start.
+    With `bpm` (the config's tempo) the tracker is guided to that pulse: it tries the tempo and
+    double the tempo, keeps whichever grid is steadier, and halves a double-time grid by keeping
+    the stronger of its two phases."""
     import librosa
     y, sr = librosa.load(audio, sr=22050, mono=True, offset=start, duration=seconds)
-    tempo, beats = librosa.beat.beat_track(y=y, sr=sr, units="time")
+    oe = librosa.onset.onset_strength(y=y, sr=sr)
+    if bpm is None:
+        tempo, beats = librosa.beat.beat_track(onset_envelope=oe, sr=sr, units="time")
+    else:
+        best = None
+        for mult in (1, 2):
+            _, bt = librosa.beat.beat_track(onset_envelope=oe, sr=sr, start_bpm=bpm * mult, tightness=300,
+                                            units="time")
+            if len(bt) < 8:
+                continue
+            iv = np.diff(bt)
+            got = 60 / np.median(iv)
+            if mult == 2 and got > bpm * 1.6:              # double-time grid: keep the stronger phase
+                frames = librosa.time_to_frames(bt, sr=sr)
+                frames = np.clip(frames, 0, len(oe) - 1)
+                ph = max((0, 1), key=lambda p: oe[frames[p::2]].mean())
+                bt = bt[ph::2]
+                iv = np.diff(bt)
+            cv = iv.std() / iv.mean()
+            if abs(60 / np.median(iv) / bpm - 1) < 0.15 and (best is None or cv < best[0]):
+                best = (cv, bt)
+        if best is None:
+            raise SystemExit(f"could not lock onto ~{bpm} BPM in this clip; check the config's bpm")
+        beats = best[1]
+        tempo = 60 / np.median(np.diff(beats))
     print(f"tracked {len(beats)} beats, ~{float(np.atleast_1d(tempo)[0]):.1f} BPM")
     # librosa reports beats about one analysis hop late (measured +25 ms on a known drum track)
     return np.maximum(0.0, beats - 512 / sr)
@@ -859,7 +886,7 @@ def main():
     if args.audio:
         if "song" not in cfg:
             raise SystemExit("--audio needs a song-mode config (one with a \"song\" block)")
-        beat_times = track_beats(args.audio, args.start, 120)
+        beat_times = track_beats(args.audio, args.start, 120, cfg["song"].get("bpm"))
     if "pd_song" in cfg:                               # public-domain melody mode
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import pd_engine

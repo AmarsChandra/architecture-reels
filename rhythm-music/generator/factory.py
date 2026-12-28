@@ -66,7 +66,8 @@ def cmd_song(a):
         levels.append(dict(name=f"LEVEL {i + 1}", subtitle=LEVEL_NAMES[i], bpm=a.bpm, bars=bars[i],
                            difficulty=diff, lead_time=LEAD[i], bg_top=top, bg_bottom=bot,
                            accent=acc, subtitle_color=acc))
-    name = a.name or f"song-{slug(a.title)}-{a.body}" + (f"-{a.variant}" if a.variant > 1 else "")
+    base = f"{slug(a.artist)}-{slug(a.title)}" if a.audio else slug(a.title)
+    name = a.name or f"song-{base}-{a.body}" + (f"-{a.variant}" if a.variant > 1 else "")
     cfg = dict(
         seed=a.seed if a.seed is not None else sum(map(ord, name)) % 1000,
         fps=30, width=1080, height=1920,
@@ -76,7 +77,9 @@ def cmd_song(a):
         outro_title=["WHAT LEVEL", "BROKE YOU?"], outro_subtitle="COMMENT IT", outro_seconds=4.0,
         lanes=[{"name": "left", "color": LANE_COLORS[a.theme][0]},
                {"name": "right", "color": LANE_COLORS[a.theme][1]}],
-        song=dict(title=a.title, artist=a.artist, bpm=a.bpm, offset=0.0),
+        song=dict(title=a.title, artist=a.artist, bpm=a.bpm, offset=0.0,
+                  **({"audio": {"branch": a.branch, "path": a.audio, "start": a.start}} if a.audio else {})),
+        **({"song_label": f"{a.artist.upper()} - {a.title.upper()}"} if a.audio else {}),
         levels=levels,
     )
     path = os.path.join(CONFIGS, name + ".json")
@@ -145,16 +148,39 @@ def sound_note(cfg):
             "   python3 generate.py configs/NAME.json --audio song.mp3 --start 45 -o out/NAME-synced.mp4\n")
 
 
+AUDIO_CACHE = os.path.join(HERE, "out", "audio")      # git-ignored
+
+
+def fetch_audio(spec):
+    """Pull a track from the repo's audio branch into the local cache, as WAV."""
+    os.makedirs(AUDIO_CACHE, exist_ok=True)
+    wav = os.path.join(AUDIO_CACHE, slug(spec["path"]) + ".wav")
+    if not os.path.exists(wav):
+        repo = os.path.abspath(os.path.join(HERE, "..", ".."))
+        subprocess.run(["git", "-C", repo, "fetch", "-q", "origin", spec["branch"]], check=True)
+        raw = subprocess.run(["git", "-C", repo, "show", f"origin/{spec['branch']}:{spec['path']}"],
+                             capture_output=True, check=True).stdout
+        tmp = wav + ".src"
+        open(tmp, "wb").write(raw)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-ar", "44100", wav], check=True)
+        os.remove(tmp)
+    return wav
+
+
 def render(name):
     cfg_path = os.path.join(CONFIGS, name + ".json")
     cfg = json.load(open(cfg_path))
     out = video_path(name)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    subprocess.run([sys.executable, os.path.join(HERE, "generate.py"), cfg_path, "-o", out], check=True)
+    cmd = [sys.executable, os.path.join(HERE, "generate.py"), cfg_path, "-o", out]
+    audio = cfg.get("song", {}).get("audio")
+    if audio:                                   # the song itself goes in the video
+        cmd += ["--audio", fetch_audio(audio), "--start", str(audio["start"])]
+    subprocess.run(cmd, check=True)
     wav = out.replace(".mp4", ".wav")
     if os.path.exists(wav):
         os.remove(wav)
-    if "song" in cfg:
+    if "song" in cfg and not audio:
         open(out.replace(".mp4", ".sound.txt"), "w").write(sound_note(cfg))
     mb = os.path.getsize(out) / 1e6
     if mb > 95:
@@ -196,6 +222,8 @@ def main():
     s.add_argument("--hook", default=None); s.add_argument("--skin", default="#ffd6b0")
     s.add_argument("--variant", type=int, default=1); s.add_argument("--seed", type=int, default=None)
     s.add_argument("--name", default=None); s.add_argument("--force", action="store_true")
+    s.add_argument("--audio", default=None, help="path of the track on the audio branch: puts the song in the video")
+    s.add_argument("--branch", default="audio-files"); s.add_argument("--start", type=float, default=0.0)
     s.set_defaults(fn=cmd_song)
     p = sub.add_parser("pd", help="config(s) for public-domain songs with built-in arrangement")
     p.add_argument("song", help="song id from pd_songs.py, or 'all'")
