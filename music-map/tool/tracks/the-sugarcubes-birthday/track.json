@@ -1,0 +1,24 @@
+{
+  "title": "Birthday",
+  "artist": "The Sugarcubes",
+  "label": "One Little Indian",
+  "year": "1987",
+  "genre": "Indie Pop",
+  "country": "Iceland",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Frozen harbour, a party in the next room.",
+  "deezer_url": "https://www.deezer.com/track/14639495",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Rock"
+  ],
+  "_deezer_release_date": "1988-04-05",
+  "target": [
+    1609,
+    3202
+  ]
+}
