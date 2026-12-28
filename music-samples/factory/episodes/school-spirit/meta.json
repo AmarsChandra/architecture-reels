@@ -1,0 +1,18 @@
+{
+ "song": {
+  "title": "School Spirit",
+  "artist": "Kanye West",
+  "year": 2004,
+  "audio": "raw/song_deezer.mp3",
+  "cover": "raw/song_cover.jpg",
+  "color": "#c4512a"
+ },
+ "sample": {
+  "title": "Spirit in the Dark",
+  "artist": "Aretha Franklin",
+  "year": 1970,
+  "audio": "raw/sample_apple.m4a",
+  "cover": "raw/sample_cover.jpg",
+  "color": "#2f5f8f"
+ }
+}

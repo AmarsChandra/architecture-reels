@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/school-spirit.mp4` | Kanye West "School Spirit" ← Aretha Franklin "Spirit in the Dark" | Map | 144% speed, +5 st set separately |
 | `videos/heard-em-say.mp4` | Kanye West "Heard 'Em Say" ← Natalie Cole "Someone That I Used to Love" | Map | 66% speed, −2.8 st set separately |
 | `videos/new-slaves.mp4` | Kanye West "New Slaves" ← Omega "Gyöngyhajú lány" | Map | 82% speed, −4 st set separately |
 | `videos/lost-in-the-world.mp4` | Kanye West "Lost in the World" ← Bon Iver "Woods" | Map | 82% speed, +2 st set separately (Bon Iver's voice slowed but raised) |
