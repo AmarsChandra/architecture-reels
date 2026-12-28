@@ -9,3 +9,4 @@ generator/output/
 *.m4a
 *.flac
 *-synced.mp4
+!brand/*.png
