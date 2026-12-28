@@ -10,7 +10,7 @@ Feet is the main format: new videos are foot videos unless decided otherwise.
 
 ```
 videos/
-  feet/     33 videos  <- the main series
+  feet/     29 videos  <- the main series
   cheeks/   12 videos  (paused)
   eyes/      1 video   (paused)
   butt/      2 videos  (dropped)
