@@ -1,0 +1,23 @@
+{
+  "title": "Rivers Of Babylon",
+  "artist": "The Melodians",
+  "label": "Beverley's",
+  "year": "1970",
+  "genre": "Reggae",
+  "country": "Jamaica",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Riverbank at dusk, voices carrying over the water.",
+  "deezer_url": "https://www.deezer.com/track/3813131452",
+  "video_url": "",
+  "_deezer_genres": [
+    "Reggae"
+  ],
+  "_deezer_release_date": "1997-09-23",
+  "target": [
+    501,
+    2202
+  ]
+}
