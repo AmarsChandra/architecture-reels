@@ -1,0 +1,19 @@
+{
+  "title": "Mad World",
+  "artist": "Tears For Fears",
+  "label": "Mercury",
+  "year": "1982",
+  "genre": "New Wave",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1090633",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1999-06-28"
+}
