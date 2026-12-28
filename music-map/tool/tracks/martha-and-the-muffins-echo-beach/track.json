@@ -1,0 +1,19 @@
+{
+  "title": "Echo Beach",
+  "artist": "Martha And The Muffins",
+  "label": "Dindisc",
+  "year": "1980",
+  "genre": "New Wave",
+  "country": "Canada",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2160247147",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2023-03-01"
+}
