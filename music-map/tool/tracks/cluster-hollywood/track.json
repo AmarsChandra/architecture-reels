@@ -1,0 +1,19 @@
+{
+  "title": "Hollywood",
+  "artist": "Cluster",
+  "label": "Sky",
+  "year": "1976",
+  "genre": "Ambient",
+  "country": "Germany",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2547914",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2004-10-18"
+}
