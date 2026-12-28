@@ -1,0 +1,19 @@
+{
+  "title": "Roads",
+  "artist": "Portishead",
+  "label": "Go! Beat",
+  "year": "1994",
+  "genre": "Trip Hop",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/982668",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "1994-10-18"
+}
