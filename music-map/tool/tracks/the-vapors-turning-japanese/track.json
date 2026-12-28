@@ -1,0 +1,23 @@
+{
+  "title": "Turning Japanese",
+  "artist": "The Vapors",
+  "label": "United Artists",
+  "year": "1980",
+  "genre": "New Wave",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/457364672",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "1980-07-01",
+  "target": [
+    2159,
+    2670
+  ]
+}
