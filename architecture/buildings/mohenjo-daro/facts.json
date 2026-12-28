@@ -1,0 +1,23 @@
+{
+ "building": "Mohenjo-daro",
+ "city": "Indus Valley (Sindh, present-day Pakistan)",
+ "architect": "Unknown planners of the Indus (Harappan) civilisation",
+ "year": "c. 2500 BCE",
+ "facts": [
+  {"claim": "Mohenjo-daro was built around 2500 BCE (Mature Harappan phase, c. 2600-1900 BCE), i.e. about four and a half thousand (4,500) years ago", "source": "https://en.wikipedia.org/wiki/Mohenjo-daro ; https://www.harappa.com/mohenjodaroessay.html", "value": 2500},
+  {"claim": "Derived: 2500 BCE is about 4,500 years before today (four and a half thousand years ago)", "source": "derived from c. 2500 BCE", "derived": true, "value": 4500},
+  {"claim": "Population estimated at around / at least 40,000 (forty thousand) at its peak; a rough estimate (Oxford Handbook of Cities in World History)", "source": "https://en.wikipedia.org/wiki/Mohenjo-daro", "value": 40000},
+  {"claim": "The city sits beside the Indus River, which flooded; the city is laid out on a grid plan with main streets at right angles and rectilinear blocks", "source": "https://en.wikipedia.org/wiki/Mohenjo-daro ; https://www.worldhistory.org/article/430/harappan-cities/"},
+  {"claim": "Harappan bricks were made in standard moulds in a fixed ratio of thickness:width:length = 1:2:4 (one, two, four); e.g. fired bricks about 7 x 14 x 28 cm", "source": "https://arxiv.org/pdf/1303.1426 ; https://en.wikipedia.org/wiki/Harappan_architecture ; https://sathee.iitk.ac.in/ncert-books/class-12/themes-in-indian-history/chapter-01-bricks-beads-and-bones-the-harappan-civilisation", "value": [1, 2, 4]},
+  {"claim": "Fired (baked) bricks were used in quantity in the Mature Harappan phase, especially for walls, floors and drains exposed to water", "source": "https://arxiv.org/pdf/1303.1426"},
+  {"claim": "Mohenjo-daro is called the 'city of wells'; Michael Jansen calculated from excavated areas that the city may have had over 700 (seven hundred) wells", "source": "https://www.harappa.com/blog/mohenjo-daro-city-wells", "value": 700},
+  {"claim": "Wells were lined with wedge-shaped fired bricks to form a strong circular shaft", "source": "https://www.harappa.com/category/slide-subject/wells ; https://en.wikipedia.org/wiki/Great_Bath"},
+  {"claim": "Nearly every house had a bathing area; several courtyard houses also had a dedicated toilet / waste disposal hole", "source": "https://www.nationalgeographic.com/history/article/mohenjo-daro ; https://en.wikipedia.org/wiki/Sanitation_of_the_Indus_Valley_civilisation"},
+  {"claim": "House drains fed covered brick drains (brick slabs or corbelled covers) that ran along the main streets; holes at regular intervals allowed cleaning and inspection", "source": "https://en.wikipedia.org/wiki/Sanitation_of_the_Indus_Valley_civilisation ; https://www.harappa.com/blog/mohenjo-daro-street-drains"},
+  {"claim": "Its plumbing has been called the ancient world's best, in some ways surpassing later Roman systems; many later cities lacked comparable covered street drainage", "source": "https://www.nationalgeographic.com/history/article/mohenjo-daro ; https://humanprogress.org/centers-of-progress-pt-3-mohenjo-daro-2/"},
+  {"claim": "Massive mud-brick platforms raised parts of the city, interpreted (George Dales) as attempts to keep the city above Indus flood waters", "source": "https://www.penn.museum/sites/expedition/civilization-and-floods-in-the-indus-valley/ ; https://www.harappa.com/blog/mohenjo-daro-deep-soundings-and-flood-damage"},
+  {"claim": "The 'Great Bath': a brick tank about 12 m (twelve) by 7 m (seven), with a maximum depth of about 2.4 m (two point four), with steps at each end", "source": "https://en.wikipedia.org/wiki/Great_Bath ; https://www.harappa.com/blog/great-bath-mohenjo-daro-b", "value": [12, 7, 2.4]},
+  {"claim": "The tank was made watertight with finely fitted bricks and gypsum plaster, with a thick layer of bitumen (natural tar) along the sides; its purpose is still debated", "source": "https://en.wikipedia.org/wiki/Great_Bath ; https://www.harappa.com/blog/great-bath-mohenjo-daro-b"},
+  {"claim": "The city was abandoned around 1900 BCE (the reasons are uncertain) and rediscovered by R. D. Banerji in 1922; excavations ran in the 1920s (nineteen twenties)", "source": "https://en.wikipedia.org/wiki/Mohenjo-daro ; https://www.newworldencyclopedia.org/entry/Mohenjo-daro", "value": [1922, 1920]}
+ ]
+}

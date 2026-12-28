@@ -1,6 +1,6 @@
 # All videos
 
-446 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+447 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -373,6 +373,7 @@
 | [Solomon R. Guggenheim Museum](videos/guggenheim-new-york.mp4) | New York City, USA | 1959 | 77 s | [source](buildings/guggenheim-new-york/) |
 | [Space Needle](videos/space-needle.mp4) | Seattle | 1962 | 68 s | [source](buildings/space-needle/) |
 | [Sphere](videos/the-sphere.mp4) | Las Vegas | 2023 | 76 s | [source](buildings/the-sphere/) |
+| [Sphinx Observatory (Jungfraujoch research station, Sphinx elevator and Jungfrau Railway access)](videos/sphinx-observatory-jungfraujoch.mp4) | Jungfraujoch, Bernese Alps, Switzerland | 1937 | 79 s | [source](buildings/sphinx-observatory-jungfraujoch/) |
 | [St Paul's Cathedral](videos/st-pauls-cathedral.mp4) | London, England | 1710 | 77 s | [source](buildings/st-pauls-cathedral/) |
 | [Statue of Liberty (Liberty Enlightening the World)](videos/statue-of-liberty.mp4) | New York | 1886 | 78 s | [source](buildings/statue-of-liberty/) |
 | [Steinway Tower (111 West 57th Street)](videos/steinway-tower.mp4) | New York | 2021 | 77 s | [source](buildings/steinway-tower/) |
