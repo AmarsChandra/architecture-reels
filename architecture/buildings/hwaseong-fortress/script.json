@@ -1,0 +1,89 @@
+{
+ "slug": "hwaseong-fortress",
+ "title": "How Hwaseong Fortress in Suwon was designed",
+ "sentences": [
+  {
+   "text": "Your brief: wrap a city in walls five point seven kilometres long, and build fast.",
+   "visual": "hook: fast low run along a half-built wall ring around a little town, workers and ox carts whipping past; label 5.7 KM"
+  },
+  {
+   "text": "A king builds it to honour his father; planners guess ten years.",
+   "visual": "royal procession with banners on the road; a planner holds a scroll, label 10 YEARS? pops"
+  },
+  {
+   "text": "So you start the old way, dragging every huge stone by hand.",
+   "visual": "crew hauls a big block on rollers with ropes, straining, slow"
+  },
+  {
+   "text": "Small problem. At that speed, ten years starts to sound optimistic.",
+   "visual": "wall barely grows, block crawls; calendar pages fly; label TOO SLOW"
+  },
+  {
+   "text": "Easy fix. A young scholar designs a pulley crane, the geojunggi, and stones float up.",
+   "say": "Easy fix. A young scholar designs a pulley crane, the guh-joong-ghee, and stones float up.",
+   "visual": "wooden crane frame with pulley wheels, winches turn, a block rises onto the wall; label GEOJUNGGI"
+  },
+  {
+   "text": "Ox carts haul blocks, and a lifting pole swings them into place.",
+   "visual": "ox carts roll in with stones; tall pole derrick swings a block onto the wall"
+  },
+  {
+   "text": "Here's the twist. You mix stone walls with fired brick for the battlements.",
+   "visual": "wall section: stone courses, then grey brick battlements stack on top"
+  },
+  {
+   "text": "Trouble is, a gate is always the weakest spot in any wall.",
+   "visual": "big gatehouse, enemy-free red warning ring pulses around the gate doors"
+  },
+  {
+   "text": "Easy fix. Wrap a half-moon wall around it, so anyone at the door is surrounded.",
+   "visual": "curved outer wall rises around the gate front from above; label HALF-MOON WALL"
+  },
+  {
+   "text": "Then add watchtowers along the ring, forty-eight structures in all.",
+   "visual": "towers pop up all around the ring, counter label 48"
+  },
+  {
+   "text": "But a stream runs right through the city, where the wall has to go.",
+   "visual": "stream flows across the gap in the wall; workers stand puzzled at the water"
+  },
+  {
+   "text": "So the wall turns into a bridge, a floodgate with seven stone arches.",
+   "visual": "seven arches rise over the stream, water flows through, pavilion on top; label 7 ARCHES"
+  },
+  {
+   "text": "Now the fun part. Nobody is forced to build; workers earn daily wages.",
+   "visual": "pay table, clerk hands coins to a line of workers, each nods"
+  },
+  {
+   "text": "The walls are done in seventeen ninety-six, under three years instead of ten.",
+   "visual": "whole ring completes in a sweep from above; labels 1794 to 1796, UNDER 3 YEARS"
+  },
+  {
+   "text": "The court records everything: materials, costs, workers' names and wages, plus drawings.",
+   "visual": "giant book opens on the field, pages flip past drawings of the crane, gate, name lists and coins"
+  },
+  {
+   "text": "Gus the pigeon enters a kite contest, and when the wind drops, he's the last one flying.",
+   "visual": "kites over the lawn by the wall, Gus among them; wind stops, kites flop down, Gus hovers smugly; bubble STILL FLYING"
+  },
+  {
+   "text": "For the grand finale, the fortress is badly damaged in the twentieth century.",
+   "visual": "gate pavilion and wall sections crumble into rubble piles"
+  },
+  {
+   "text": "In the nineteen seventies, builders rebuild the lost parts straight from that book.",
+   "visual": "the book opens beside the ruins; gate and wall rebuild themselves piece by piece"
+  },
+  {
+   "text": "And that, my friend, is how you design Hwaseong Fortress in Suwon.",
+   "say": "And that, my friend, is how you design Hwasung Fortress in Soo-won.",
+   "visual": "golden-hour hero shot of the gate and wall ring, title HWASEONG FORTRESS"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the wall walk beside a battlement, camera pushes toward him, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

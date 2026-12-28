@@ -29,7 +29,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(scene, [3000, 0.2, 2.6], 0x5f8a48, [0, -2.2, HAZ + 1.3]);                       // ditch bottom
   const slope = new THREE.Mesh(new THREE.PlaneGeometry(3000, Math.hypot(2.5, 2)), grassM); slope.rotation.x = -Math.PI / 2 + Math.atan2(2, 2.5); slope.position.set(0, -1, HAZ + 3.75); slope.receiveShadow = true; scene.add(slope);
   const wallTex = ashlarTex(false); wallTex.repeat.set(900, 0.5);
-  kit.box(scene, [3000, 2.35, 0.7], 0, [0, -2.2, HAZ - 0.7], { material: new THREE.MeshStandardMaterial({ color: 0xead6aa, map: wallTex, roughness: 0.9 }) });
+  kit.box(scene, [3000, 2.22, 0.7], 0, [0, -2.2, HAZ - 0.7], { material: new THREE.MeshStandardMaterial({ color: 0xead6aa, map: wallTex, roughness: 0.9 }) });
   const cover = kit.box(scene, [3000, 2.3, 5.2], 0, [0, -2.3, HAZ + 2.5], { material: grassM });   // hides the ditch until S10
   // distant hills
   for (const [x, z, r, h] of [[-700, -900, 500, 140], [300, -1000, 600, 180], [900, -600, 420, 120], [-900, 500, 500, 110], [600, 900, 520, 130], [-200, 1100, 600, 150]]) {
@@ -57,7 +57,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const walkers = [];
   for (let n = 0; n < 40; n++) walkers.push({ p: kit.person(scene, [0, 0, 0]), x0: -60 + ((n * 47) % 120), z: HAZ + 14 + ((n * 29) % 70), v: (n % 2 ? 1 : -1) * (1.1 + (n % 4) * 0.25) });
   const hookCrowd = [];
-  for (let n = 0; n < 26; n++) { const u = 0.08 + (n / 26) * 0.55, p = P0.clone().lerp(P1, u); hookCrowd.push({ p: kit.person(scene, [0, 0, 0]), x: p.x + (n % 2 ? 2.2 : -2.0), z: p.z, v: n % 3 ? 1.2 : -1.0 }); }
+  for (let n = 0; n < 90; n++) { const u = 0.04 + (n / 90) * 1.15, p = P0.clone().lerp(P1, u); hookCrowd.push({ p: kit.person(scene, [0, 0, 0]), x: p.x + (n % 2 ? 1 : -1) * (2.3 + (n % 5) * 0.7), z: p.z, v: n % 3 ? 1.2 : -1.0 }); }
 
   // ---------------- the facade (instanced; bends with k) ----------------
   const fac = new THREE.Group(); scene.add(fac);
@@ -358,7 +358,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const land = prog(t, T0(18) - 0.1, 0.6, ease.out);
       gus.scale.setScalar(1.5);
       gus.position.set(G.x - (1 - land) * 4, 1.2 + (1 - land) * 3, G.z);
-      gus.rotation.set(0, 0.35 + Math.sin(t * 2.2) * 0.12 * (land > 0.98), 0); gus.userData.flap(t, land < 0.98);
+      gus.rotation.set(0, -0.55 + Math.sin(t * 2.2) * 0.12 * (land > 0.98), 0); gus.userData.flap(t, land < 0.98);
     }
     if (t < T0(18) - 0.1) gus.scale.setScalar(1.4);
     gus.visible = gOn;
@@ -384,7 +384,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = new Director(camera);
   const fp = (s, off, y, k = 0) => { const f = frame(s, k), c = Math.cos(f.ang), sn = Math.sin(f.ang); return [f.x + off * sn, y, f.z + off * c]; };
   const N0 = frame(naiveS(0), 0), N5 = frame(naiveS(5), 0);
-  dir.add({ t0: 0, from: { pos: [P0.x, 2.0, P0.z], look: [P0.x + 8, 2.6, P0.z - 40] }, to: { pos: [-12, 6.5, 2], look: [0, 5, -40] }, ease: ease.linear, push: 0, drift: 0.12 })
+  dir.add({ t0: 0, from: { pos: [P0.x - 1, 1.5, P0.z + 6], look: [P0.x + 22, 2.2, P0.z - 34] }, to: { pos: [-16, 4.5, -20], look: [-2, 4, -48] }, ease: ease.linear, push: 0, drift: 0.12 })
     .add({ t0: T0(1), from: { pos: [N5.x + 10, 5, -17], look: [N5.x - 6, 6, -40] }, to: { pos: [N0.x + 8, 3.5, -22], look: [N0.x - 6, 6, -40] }, push: 0.05 })
     .add({ t0: T0(2), from: { pos: [CX + 9, 3.5, CZ + 10], look: [CX - 2, 2.5, CZ] }, to: { pos: [CX + 3, 2.6, CZ + 6], look: [CX - 3, 2.4, CZ] }, push: 0, drift: 0.3 })
     .add({ t0: T0(3), from: { pos: [48, 5, 12], look: [10, 7, -37] }, to: { pos: [26, 12, -6], look: [-6, 8, -37] } })
@@ -393,20 +393,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(6), from: { pos: [-60, 4, -24], look: [-45, 8, -37] }, to: { pos: [42, 4, -24], look: [57, 8, -37] }, ease: ease.linear, push: 0, drift: 0 })
     .add({ t0: T0(7), from: { pos: [10, 120, 95], look: [0, 0, -18] }, to: { pos: [-6, 95, 62], look: [0, 0, -20] }, drift: 0.25 })
     .add({ t0: T0(8), from: { pos: fp(18, 13, 4, 1), look: fp(28, 0, 9, 1) }, to: { pos: fp(52, 12, 6, 1), look: fp(66, 0, 10, 1) }, push: 0, drift: 0.05 })
-    .add({ t0: T0(9), from: { pos: [30, 4, 94], look: [6, 4, 25] }, to: { pos: [9, 7.5, 63], look: [0, -1.6, 45.5] }, ease: ease.inOut, push: 0, drift: 0.1 })
+    .add({ t0: T0(9), from: { pos: [28, 2.6, 78], look: [-2, 3, 32] }, to: { pos: [9, 7.5, 63], look: [0, -1.6, 45.5] }, ease: ease.inOut, push: 0, drift: 0.1 })
     .add({ t0: T0(11), from: { pos: fp(60, 22, 3, 1), look: fp(70, 0, 8, 1) }, to: { pos: fp(76, 14, 11, 1), look: fp(80, 0, 10, 1) } })
     .add({ t0: T0(12), orbit: { center: [0, 0, -30], radius: 82, radius2: 62, height: 30, height2: 18, a0: 2.3, a1: 3.85, lookY: 8 }, push: 0, drift: 0.1 })
     .add({ t0: T0(14), from: { pos: [64, 34, 36], look: [52, 6, -14] }, to: { pos: [70, 26, 18], look: [54, 6, -26] }, drift: 0.2 })
     .add({ t0: T0(15), orbit: { center: [G.x, 0, G.z], radius: 6.2, radius2: 5.4, height: 2.6, height2: 2.9, a0: 0.15, a1: Math.PI - 0.2, lookY: 2.1 }, push: 0, drift: 0 })
     .add({ t0: T0(16), from: { pos: fp(20, 16, 2.5, 1), look: fp(34, 0, 7, 1) }, to: { pos: fp(64, 18, 4, 1), look: fp(80, 0, 8, 1) }, push: 0, drift: 0.05 })
     .add({ t0: T0(17), from: { pos: [-8, 22, 100], look: [0, -2, 10] }, to: { pos: [-2, 12, 46], look: [0, 0, -2] }, ease: ease.inOut, push: 0, drift: 0.15 })
-    .add({ t0: T0(18), from: { pos: [G.x - 2.5, 5.3, G.z + 14], look: [G.x + 0.4, 5.3, G.z] }, to: { pos: [G.x + 1.5, 5.1, G.z + 12], look: [G.x + 0.4, 5.1, G.z] }, ease: ease.linear, push: 0, drift: 0 });
+    .add({ t0: T0(18), from: { pos: [G.x - 5.5, 5.3, G.z + 13.5], look: [G.x - 0.6, 5.3, G.z] }, to: { pos: [G.x + 3.5, 5.0, G.z + 12.2], look: [G.x + 1.0, 5.0, G.z] }, ease: ease.linear, push: 0, drift: 0 });
 
   dir.punch([tThirty, T0(2), T0(3), t150, t114 + 2.1, T0(9) + 1.6, T0(10), t1767, T0(12), tMary, t250, T0(17) + 0.4].filter(x => x != null).map(t => ({ t, amount: 5 })));
 
   // sanity: final camera sees Gus
   { const occ = []; fac.traverse(o => o.isMesh && occ.push(o)); scene.updateMatrixWorld(true);
-    if (!kit.isClear(occ, [G.x + 1.5, 5.1, G.z + 12], [G.x, 2.1, G.z], 0.5)) console.error('WARN final Gus shot blocked'); }
+    if (!kit.isClear(occ, [G.x + 3.5, 5.0, G.z + 12.2], [G.x, 2.1, G.z], 0.5)) console.error('WARN final Gus shot blocked'); }
 
   // labels draw on top
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
