@@ -1,0 +1,23 @@
+{
+  "title": "Hair",
+  "artist": "Graham Central Station",
+  "label": "Warner Bros.",
+  "year": "1974",
+  "genre": "Funk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/5743764",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2010-03-30",
+  "target": [
+    3038,
+    1128
+  ]
+}
