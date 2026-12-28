@@ -1,6 +1,6 @@
 # All videos
 
-456 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+457 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -367,6 +367,7 @@
 | [Semmering Railway](videos/semmering-railway.mp4) | Semmering, Austria | 1854 | 78 s | [source](buildings/semmering-railway/) |
 | [Sendai Mediatheque](videos/sendai-mediatheque.mp4) | Sendai | 2001 | 79 s | [source](buildings/sendai-mediatheque/) |
 | [Setenil de las Bodegas](videos/setenil-de-las-bodegas.mp4) | Setenil de las Bodegas |  | 80 s | [source](buildings/setenil-de-las-bodegas/) |
+| [Shali (Shali Fortress), the old fortified town of Siwa](videos/shali-fortress-siwa.mp4) | Siwa Oasis, Western Desert, Egypt | founded about 1203 AD (600 AH); largely abandoned after heavy rain in 1926; restored 2018-2020 | 80 s | [source](buildings/shali-fortress-siwa/) |
 | [Shanghai Tower](videos/shanghai-tower.mp4) | Shanghai | 2015 | 78 s | [source](buildings/shanghai-tower/) |
 | [The Shard](videos/the-shard.mp4) | London | 2012 | 73 s | [source](buildings/the-shard/) |
 | [Sharp Centre for Design](videos/sharp-centre-for-design.mp4) | Toronto | 2004 | 70 s | [source](buildings/sharp-centre-for-design/) |

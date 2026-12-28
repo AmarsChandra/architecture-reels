@@ -518,13 +518,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hook = t => along(STREAM, lerp(0.0, 0.2, t));
   // S0 hook: fast low flight up the gorge along the stream, trees whipping past, rising to the bare rock
   dir.follow(0, (t, u) => {
-    const f = lerp(0.015, 0.205, ease.inOut(u) * 0.6 + u * 0.4), p = along(STREAM, f), q = along(STREAM, f + 0.03);
-    const y = lerp(3.0, 14, ease.in(u)) + Math.sin(t * 4.3) * 0.3;
-    return { pos: [p[0] + Math.sin(t * 2.1) * 1.0, y, p[2]], look: [q[0] * (1 - u * 0.6), lerp(4, RT * 0.9, ease.in(u)), q[2] * (1 - u * 0.5)] };
+    const f = lerp(0.0, 0.215, u), p = along(STREAM, f), q = along(STREAM, f + 0.025);
+    const y = lerp(2.2, 12, ease.in(u)) + Math.sin(t * 4.3) * 0.35, sway = Math.sin(t * 2.6) * 1.7;
+    return { pos: [p[0] + sway, y, p[2]], look: [q[0] * (1 - u * 0.6) + sway * 3, lerp(3, RT * 0.9, ease.in(u)), q[2] * (1 - u * 0.5)] };
   });
   // S1: low over the Moselle road toward the hilltop fortress popping up
   const F0 = hilltops[0];
-  dir.follow(T0(1), (t, u) => ({ pos: seg([F0.x - 70, 6, roadZ + 14], [F0.x - 25, 10, roadZ - 6], u), look: seg([F0.x, F0.y + 14, F0.z], [F0.x, F0.y + 20, F0.z], u) }));
+  dir.follow(T0(1), (t, u) => ({ pos: seg([F0.x - 95, 3.2, roadZ + 22], [F0.x - 30, 9, roadZ - 4], u), look: seg([F0.x - 10, F0.y + 4, F0.z], [F0.x, F0.y + 20, F0.z], u) }));
   // S2: tracking beside the marching column, which stops and points up at the fortress
   dir.follow(T0(2), (t, u) => { const x = lerp(-165, -140, u); return { pos: [x, 2.6, roadZ + 7], look: [x + 9, lerp(2.5, 14, ease.inOut(clamp(u * 1.6 - 0.4))), roadZ - lerp(2, 40, ease.inOut(clamp(u * 1.6 - 0.4)))] }; });
   // S3: swoop down into the side valley as the rock rises
@@ -532,16 +532,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S4: near top-down, stream drawing round the rock
   dir.follow(T0(4), (t, u) => { const a = lerp(-0.6, 0.5, u); return { pos: [Math.sin(a) * 30, lerp(150, 125, u), 20 + Math.cos(a) * 30], look: [0, 0, 0] }; });
   // S5: on the bare rock top, close on the family as it splits into three
-  dir.follow(T0(5), (t, u) => ({ pos: seg([6, RT + 1.9, 8.5], [2.5, RT + 4.2, 12.5], u), look: seg([0, RT + 1.1, 0], [0, RT + 0.6, 0], u) }));
+  dir.follow(T0(5), (t, u) => { const a = lerp(1.2, -0.9, u), R = lerp(6.5, 9.5, u); return { pos: [Math.sin(a) * R, RT + lerp(1.4, 3.6, u), Math.cos(a) * R], look: [0, RT + lerp(1.2, 0.6, u), 0] }; });
   // S6: at the rock edge with the red group, pebbles tumbling off
   const E0 = famEdge(0, 1);
-  dir.follow(T0(6), (t, u) => ({ pos: [E0[0] + lerp(9, 7, u), RT + lerp(1.0, 2.6, u), E0[1] + lerp(9, 6, u)], look: [E0[0] - 1, RT + lerp(0.2, -2, u), E0[1] - 1] }));
+  dir.follow(T0(6), (t, u) => { const k = ease.inOut(u); return { pos: [E0[0] + lerp(5, 9, k), RT + lerp(1.6, -12, k), E0[1] + lerp(7, 9, k)], look: [E0[0] + lerp(-2, 2, k), RT + lerp(0.6, -8, k), E0[1] + lerp(-1, 1.5, k)] }; });
   // S7: orbit as the houses pop up around the courtyard
   dir.follow(T0(7), (t, u) => { const a = lerp(0.9, -0.2, u), R = lerp(58, 48, u); return { pos: [Math.sin(a) * R, RT + lerp(26, 18, u), Math.cos(a) * R], look: [0, RT + 2, 0] }; });
   // S8-S9: rising close along the west house (8 floors) as everything telescopes up, turrets sprouting
   dir.follow(T0(8), (t, u) => {
     const k = clamp((t - T0(8)) / (T0(10) - T0(8))), y = RT + lerp(3, 30, ease.inOut(k));
-    return { pos: [lerp(-48, -46, k), y, lerp(16, 9, k)], look: [lerp(-20, -18, k), y - lerp(1, 7, k), lerp(-2, 0, k)] };
+    return { pos: [lerp(-38, -40, k), y, lerp(14, 4, k)], look: [lerp(-22, -20, k), y - lerp(0, 6, k), lerp(-4, 0, k)] };
   });
   // S10: wide arc as roofs drop on in order
   dir.follow(T0(10), (t, u) => { const a = lerp(-0.9, 0.3, u), R = lerp(78, 66, u); return { pos: [Math.sin(a) * R, RT + lerp(30, 22, u), Math.cos(a) * R], look: [0, RT + 14, 0] }; });
@@ -549,15 +549,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(11), (t, u) => ({ pos: seg([-12, RT + 4, 3.5], [12, RT + 7, 3.0], u), look: seg([-4, RT + 12, -14], [14, RT + 13, -12], u) }));
   // S12: on the ledge beside Gus, looking across the courtyard
   dir.follow(T0(12), (t, u) => {
-    const pos = [LEDGE.x + lerp(1.6, 0.7, u), LEDGE.y + lerp(0.6, 0.35, u), LEDGE.z + lerp(3.6, 3.1, u)];
-    return { pos, look: aimAt(pos, [LEDGE.x, LEDGE.y + 0.45, LEDGE.z], lerp(0.05, -0.05, u), -0.1) };
+    const a = lerp(0.75, -0.55, u), R = lerp(3.6, 3.0, u);
+    const pos = [LEDGE.x + Math.sin(a) * R, LEDGE.y + lerp(0.8, 0.35, u), LEDGE.z + Math.cos(a) * R];
+    const lk = aimAt(pos, [LEDGE.x, LEDGE.y + 0.45, LEDGE.z], 0, -0.1);
+    const w = Math.sin(clamp((t - tThrow) / 1.5) * Math.PI) * 0.8;          // glance after the thrown plane
+    return { pos, look: seg(lk, [LEDGE.x + 2, LEDGE.y + 2.5, LEDGE.z + 12], w) };
   });
   // S13: tracking along the Moselle as hilltop castles crumble
   dir.follow(T0(13), (t, u) => ({ pos: [lerp(-200, 60, u), 24, MZ + 8], look: [lerp(-130, 130, u), 46, -470] }));
   // S14: high above the valley mouth, the column passing by, castle tucked deep in the trees
   dir.follow(T0(14), (t, u) => ({ pos: seg([238, 118, -330], [105, 88, -112], ease.inOut(u)), look: seg([200, 4, -360], [0, RT + 8, 0], ease.inOut(u)) }));
   // S15: over the parchment
-  dir.follow(T0(15), (t, u) => { const z = rowZ(4); return { pos: [PX + lerp(-3, 2.5, u), lerp(13, 8.5, u), PZ + lerp(9, 6.5, u)], look: [PX + lerp(-0.5, 0.8, u), 0, PZ + lerp(0, z, u)] }; });
+  dir.follow(T0(15), (t, u) => { const z = rowZ(4); return { pos: [PX + lerp(-5, 3.5, u), lerp(12, 6.5, u), PZ + lerp(9, 5.5, u)], look: [PX + lerp(-0.5, 0.8, u), 0, PZ + lerp(0, z, u)] }; });
   // S16-S17: one long orbit round the whole castle, visitors on the path, sliding into the golden hero view
   dir.follow(T0(16), (t, u) => { const k = ease.inOut(clamp((t - T0(16)) / (T0(18) - T0(16)))); const a = lerp(1.3, -0.45, k), R = lerp(64, 96, k); return { pos: [Math.sin(a) * R, RT + lerp(14, -6, k), Math.cos(a) * R], look: [0, RT + lerp(12, 8, k), 0] }; });
   // S18: Gus on the parapet, camera gliding alongside (constant distance, no push)

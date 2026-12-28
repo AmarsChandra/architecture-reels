@@ -336,7 +336,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const placeSlots = t => { for (const [o, s] of lblSlots) { if (!o.visible) continue; const c = camAt(t), d = 20, hh = d * HF(c.fov); o.position.copy(camRel(c, d, (1 - 2 * s.fy) * hh)); const base = o.userData.base0 || (o.userData.base0 = o.scale.clone().divideScalar(o.scale.y)); const target = 2 * hh * s.hFrac; const k = o.scale.y / (o.userData.baseScale.y || 1); o.userData.baseScale = base.clone().multiplyScalar(target); o.scale.copy(o.userData.baseScale).multiplyScalar(k); } };
 
   // ---------------- final-shot geometry ----------------
-  const GX = -118, GS = 1.0;
+  const GX = -118, GS = 0.62;
   const GZ = 1.95, GYF = DY + 1.14;
   const gusFinal = V(GX, GYF, GZ);
   const finCam = u => { const a = lerp(1.15, 0.12, u), d = lerp(4.7, 4.55, u); const cx = GX + Math.cos(a) * d, cz = GZ + Math.sin(a) * d; const ly = GYF + 0.62 * GS + 0.31 * d; return { pos: [cx, ly + 0.05, cz], look: [GX - Math.cos(a) * 0.6, ly - 0.1, GZ - Math.sin(a) * 0.6] }; };
@@ -518,7 +518,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S3 towers sink, cables flatten
   F(T0(3), (t, u) => ({ pos: [lerp(P1 - 22, P1 - 10, u), lerp(30, 15, u), lerp(20, 11, u)], look: [lerp(P1 + 15, P1 + 55, u), lerp(24, DY + 1, ease.inOut(u)), 0] }));
   // S4 low glide along the deck edge
-  F(T0(4), (t, u) => { const x = lerp(-70, -20, u); return { pos: [x, DY + 0.6, 6.2], look: [x + 26, DY + 0.2, 1.2] }; }, 54);
+  F(T0(4), (t, u) => { const x = lerp(-70, -25, u); return { pos: [x, DY + 1.3, 3.6], look: [x + 22, DY + 0.4, -0.6] }; }, 54);
   // S5 tension into the abutment
   F(T0(5), (t, u) => ({ pos: [lerp(-92, -116, u), DY + 1.5, 6.2], look: [lerp(-124, -150, u), DY - 0.2, 2.0] }));
   // S6 crowds pour on

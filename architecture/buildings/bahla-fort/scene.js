@@ -192,6 +192,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const htPlaster = new THREE.Mesh(new THREE.CylinderGeometry(TOW_R - 0.6, TOW_R + 0.2, 1, 20).translate(0, 0.5, 0), plaster); htPlaster.castShadow = htPlaster.receiveShadow = true; ht.add(htPlaster); htPlaster.position.y = PL_H + 0.4;
   const htCap = new THREE.Group(); ht.add(htCap); capRing(htCap, 0, TOW_R - 1.0); htCap.position.y = PL_H + 0.4 + NR_C * 0.5 + 0.55;
   const wetPatch = new THREE.Mesh(new THREE.CircleGeometry(7, 24), new THREE.MeshBasicMaterial({ color: 0x3a2a1a, transparent: true, opacity: 0, depthWrite: false })); wetPatch.rotation.x = -Math.PI / 2; wetPatch.position.y = 0.08; ht.add(wetPatch);
+  const piles = new THREE.Group(); scene.add(piles); piles.position.copy(HTP);
+  { const r = rng(55), L = [], LS = [];
+    for (let p = 0; p < 16; p++) { const a = r() * TAU, rr = 7 + r() * 6; const cx = Math.sin(a) * rr, cz = Math.cos(a) * rr, ry = r() * 3;
+      if (p % 4 === 3) { LS.push({ p: [cx, 0.35, cz], s: [1.6, 0.7, 1.0], ry, c: 0xd8c070 }); continue; }
+      for (let k = 0; k < 12; k++) { const lx = (k % 3) * 0.72 - 0.72, ly = Math.floor(k / 6) * 0.3 + 0.15, lz = (Math.floor(k / 3) % 2) * 0.45; const c = Math.cos(ry), sn = Math.sin(ry);
+        L.push({ p: [cx + lx * c + lz * sn, ly, cz - lx * sn + lz * c], s: [0.68, 0.28, 0.42], ry, c: new THREE.Color().setHSL(0.07, 0.42, 0.34 + r() * 0.12).getHex() }); } }
+    instBoxes(piles, new THREE.MeshStandardMaterial({ roughness: 0.95 }), L); instBoxes(piles, new THREE.MeshStandardMaterial({ roughness: 1 }), LS); }
   const NCR = 24, crumbs = inst(ht, new THREE.DodecahedronGeometry(0.3, 0), kit.mat(0x6a4a30), NCR, false);
 
   // ---------------- erosion / repair props ----------------
@@ -402,6 +409,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     drains.forEach((g, k) => { const v = t >= T0(15); g.visible = v; if (v) g.scale.setScalar(Math.max(0.001, pk(t, roofT + 0.3 + k * 0.05, 0.4))); });
     crew.forEach((p, k) => { const v = t >= T0(15) && t < T0(17); p.visible = v; if (!v) return; const e = EDGES[(k + 2) % 6]; const f = 0.3 + 0.12 * k + 0.04 * Math.sin(t + k); p.position.set(lerp(e.v[0], e.w[0], f) + e.n[0] * 3.2, 0, lerp(e.v[1], e.w[1], f) + e.n[1] * 3.2); p.rotation.y = Math.atan2(e.n[1], -e.n[0]) + Math.PI; p.userData.walk(t, false); p.userData.arms[0].rotation.z = 1.2 + 0.6 * Math.sin(t * 6 + k); });
 
+    piles.visible = t >= T0(3) && t < T0(6);
     carriers.forEach((p, k) => { const v = t >= T0(3) && t < T0(6); p.visible = v; if (!v) return; const a = -t * 0.32 + k / 5 * TAU, r = 7.8 + (k % 2) * 1.6; p.position.set(HTP.x + Math.sin(a) * r, 0, HTP.z + Math.cos(a) * r); p.rotation.y = a + Math.PI; p.userData.walk(t, true, 8); p.userData.arms.forEach(q => { q.rotation.z = Math.PI * 0.9; }); });
     // ----- S8 Gus + leaf boat -----
     let gOn = false;
@@ -506,7 +514,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S2 alongside the underground falaj (x-ray), toward the portal
   fol(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-51, -53.5, k), lerp(6.5, 4.6, k), lerp(-215, -136, k)], look: [FX, lerp(-1.5, 0.3, k), lerp(-192, -110, k)] }; });
   // S3-S4 orbit the naive tower on the dirt
-  fol(T0(3), (t, u) => { const k = ease.linear(u), a = lerp(2.3, 0.1, k), r = lerp(13, 10.5, k); return { pos: htW(Math.sin(a) * r, lerp(5.5, 3.6, k), Math.cos(a) * r), look: htW(0, lerp(2.6, 2.0, k), 0) }; });
+  fol(T0(3), (t, u) => { const k = ease.linear(u), a = lerp(2.6, 0.1, k), r = t < T0(4) ? lerp(9.5, 10.5, (t - T0(3)) / D(3)) : lerp(10.5, 11, k); return { pos: htW(Math.sin(a) * r, t < T0(4) ? lerp(2.4, 3.4, (t - T0(3)) / D(3)) : lerp(3.4, 3.8, k), Math.cos(a) * r), look: htW(0, lerp(1.6, 2.2, k), 0) }; });
   // S5 rise up the new tower: stone base, bricks, plaster; fort walls rise around it
   fol(T0(5), (t, u) => { const k = ease.cruise(u), a = lerp(0.6, 2.0, k), r = lerp(12, 21, k); return { pos: htW(Math.sin(a) * r, lerp(3.5, 15, k), Math.cos(a) * r), look: htW(lerp(0, -8, k), lerp(2.5, 9, k), lerp(0, -4, k)) }; });
   // S6 high orbit while the oasis wall snakes around
@@ -536,7 +544,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18 Gus on the boulder; camera slides alongside (constant distance, never pulls away)
   fol(T0(18), (t, u) => {
     const G = GP.clone(); G.y += 0.3;
-    const k = ease.linear(u), d = 4.5, a = lerp(0.55, 0.15, k), e = 0.28;
+    const k = ease.linear(u), d = 4.9, a = lerp(0.55, 0.15, k), e = 0.28;
     const fw = V3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
     return { pos: G.clone().addScaledVector(fw, d).toArray(), look: G.clone().add(V3(0, 1.0, 0)).toArray() };
   });

@@ -1,0 +1,81 @@
+{
+ "building": "Garabit Viaduct",
+ "city": "Ruynes-en-Margeride, Cantal, France",
+ "architect": "Engineer Leon Boyer (design); built by the firm that later built the Paris iron tower (not named on screen)",
+ "year": 1884,
+ "facts": [
+  {
+   "claim": "Wrought-iron railway arch bridge over the Truyere gorge near Ruynes-en-Margeride, Cantal, in the Massif Central; built 1882-1884, opened to traffic in November 1885",
+   "source": "https://en.wikipedia.org/wiki/Garabit_viaduct"
+  },
+  {
+   "claim": "Opened in November 1885",
+   "value": 1885,
+   "source": "https://en.wikipedia.org/wiki/Garabit_viaduct"
+  },
+  {
+   "claim": "Deck about 122 m above the river (originally; some sources say 124 m); the height above water was reduced after the Grandval dam created a reservoir",
+   "value": 122,
+   "source": "https://structurae.net/en/structures/garabit-viaduct"
+  },
+  {
+   "claim": "Total length 565 m (564.69 m per Structurae)",
+   "value": 565,
+   "source": "https://structurae.net/en/structures/garabit-viaduct"
+  },
+  {
+   "claim": "Main arch span 165 m, rise (fleche) about 52 m; parabolic two-rib truss arch",
+   "value": 165,
+   "source": "https://patrimoine.auvergnerhonealpes.fr/dossier/pdf/8ae7a390-2144-4420-aa4c-52d4d867cf84/viaduc-de-garabit.pdf"
+  },
+  {
+   "claim": "Deck carried on 10 lattice piers; the two tallest, standing on the arch springings, reach 80 m",
+   "value": 80,
+   "source": "https://patrimoine.auvergnerhonealpes.fr/dossier/pdf/8ae7a390-2144-4420-aa4c-52d4d867cf84/viaduc-de-garabit.pdf"
+  },
+  {
+   "claim": "Metal weight about 3,326 t (Structurae, archiweb); a French source says more than 3,100 t of iron. Script says 'over three thousand tonnes'",
+   "value": 3326,
+   "source": "https://www.archiweb.cz/en/b/zeleznicni-viadukt-garabit"
+  },
+  {
+   "claim": "Derived: every source gives more than 3000 t of iron, so 'over three thousand tonnes' is safe",
+   "value": 3000,
+   "derived": true,
+   "source": "derived from 3,100-3,326 t"
+  },
+  {
+   "claim": "Initial government studies proposed a conventional route through the valleys; crossing the Truyere that way meant a long detour with ramps and tunnels. Boyer proposed bridging the gorge at plateau level instead",
+   "source": "https://patrimoine.auvergnerhonealpes.fr/dossier/pdf/8ae7a390-2144-4420-aa4c-52d4d867cf84/viaduc-de-garabit.pdf"
+  },
+  {
+   "claim": "The arch was erected by cantilevering: built without props or scaffolding from below, each new segment carried by the one before; each half projected over the void held by steel cables temporarily fixed to the deck; construction completed when the two halves met and the key piece was fitted",
+   "source": "https://reflexscience.univ-gustave-eiffel.fr/en/read/articles/gustave-eiffel-and-his-construction-of-metal-arch-bridges"
+  },
+  {
+   "claim": "Central arch keyed (closed) on 26 April 1884; structure completed 17 September 1884",
+   "value": 1884,
+   "source": "https://structurae.net/en/structures/garabit-viaduct"
+  },
+  {
+   "claim": "Because of the high wind loads at the site, an open truss (lattice) construction was chosen; the designers paid particular attention to wind study",
+   "source": "https://www.archiweb.cz/en/b/zeleznicni-viadukt-garabit"
+  },
+  {
+   "claim": "When completed in 1884 it had the longest arch span in the world (surpassed in 1886)",
+   "source": "https://en.wikipedia.org/wiki/Garabit_viaduct"
+  },
+  {
+   "claim": "Built by the engineering firm that later built Paris's famous iron tower (1887-1889). Script only says 'the same engineers'",
+   "source": "https://www.toureiffel.paris/en/news/events/garabit-viaduct"
+  },
+  {
+   "claim": "Repainted in its original red colour; it stands above the Garabit-Grandval reservoir lake",
+   "source": "https://www.lonelyplanet.fr/poi/auvergne-lecantalauvergneexp-viaduc-de-garabit"
+  },
+  {
+   "claim": "NOT USED (unverified): 'highest railway bridge in the world' (sources disagree; one lists it as the third highest at the time) and a crescent plan widening at the springings for wind (no source found)",
+   "source": "https://www.highestbridges.com/wiki/index.php/Garabit_Viaduct"
+  }
+ ]
+}
