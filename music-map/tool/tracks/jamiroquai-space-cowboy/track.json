@@ -1,0 +1,20 @@
+{
+  "title": "Space Cowboy",
+  "artist": "Jamiroquai",
+  "label": "Sony Soho Square",
+  "year": "1994",
+  "genre": "Funk",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/64607951",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop",
+    "R&B"
+  ],
+  "_deezer_release_date": "2013-03-08"
+}
