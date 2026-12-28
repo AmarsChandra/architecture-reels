@@ -1,0 +1,26 @@
+{
+ "building": "Glaumbær turf farmhouse (Icelandic turf house tradition)",
+ "city": "Glaumbær, Skagafjörður, North Iceland",
+ "architect": "Vernacular Icelandic builders",
+ "year": "Oldest parts mid-18th century (c. 1750); newest 1879; inhabited until 1947",
+ "facts": [
+  {"claim": "Locally available timber was scarce in Iceland; the main sources were driftwood and timber obtained through trade", "source": "https://whc.unesco.org/en/tentativelists/5589/ (The Turf House Tradition, UNESCO tentative list)"},
+  {"claim": "Stone was scarce on Glaumbær's land, so turf was the primary building material there", "source": "https://www.glaumbaer.is/en/visit/protected-and-listed-buildings/glaumbaer"},
+  {"claim": "Turf was sliced into slabs to make thick outer walls around a structure typically of timber (driftwood or traded); the timber frame carries the load of the turf roof", "source": "https://whc.unesco.org/en/tentativelists/5589/; https://hurstwic.org/history/articles/daily_living/text/Turf_Houses.htm"},
+  {"claim": "Turf walls are generally 1 to 1.2 m thick (reconstructed medieval farm, Thjorsardalur); a Stong reconstruction wall is about 2 m. Spoken: 'a metre or more thick' (no digit spoken)", "value": 1, "source": "https://www.canadianmysteries.ca/sites/vinland/archives/books/4537en.html; https://hurstwic.org/history/articles/daily_living/text/Turf_Houses.htm"},
+  {"claim": "The thick walls were needed for stability and also provided insulation, important in the Icelandic climate", "source": "https://whc.unesco.org/en/tentativelists/5589/"},
+  {"claim": "Klömbruhnaus (klambra, 'clamped block') is a wedge-shaped turf block cut with a spade, about 60 cm long, 20 cm high and 30 cm wide, tapering at one end; laid at alternating angles it gives a herringbone pattern", "value": 60, "source": "https://www.glaumbaer.is/static/files/Skjol/ix-turf.pdf"},
+  {"claim": "Strengur is a long strip of turf about 1 m long and no more than 5-10 cm thick, cut with a turf scythe; used in layers or as a binder between courses", "value": 1, "source": "https://www.glaumbaer.is/static/files/Skjol/ix-turf.pdf"},
+  {"claim": "Turf roofs grow grass on the outside", "source": "https://www.nationalgeographic.com/travel/article/things-to-see-traditional-houses"},
+  {"claim": "Glaumbær is a corridor-style (passage) turf farmhouse of the largest kind, of thirteen interconnected buildings, each with its own function", "value": 13, "source": "https://www.glaumbaer.is/en/visit/protected-and-listed-buildings/glaumbaer; https://thjodminjasafn.is/en/soguleg-husasofn/glaumbaer-i-skagafirdi"},
+  {"claim": "Six of the buildings face the farmyard with their (wooden) gable ends", "value": 6, "source": "https://www.glaumbaer.is/en/visit/protected-and-listed-buildings/glaumbaer; https://en.wikipedia.org/wiki/Glaumb%C3%A6r"},
+  {"claim": "The back houses are connected by an interior passageway running from the main entrance through the complex to the baðstofa (communal living room) at the far end, where people sat for handiwork", "source": "https://www.glaumbaer.is/en/visit/protected-and-listed-buildings/glaumbaer; https://thjodminjasafn.is/en/soguleg-husasofn/glaumbaer-i-skagafirdi"},
+  {"claim": "Turf walls were replaced as often as every 20 years in some regions (UNESCO: in the south, with more freeze-thaw, every 20-25 years); elsewhere they could last up to 70 years", "value": 20, "source": "https://whc.unesco.org/en/tentativelists/5589/; https://www.glaumbaer.is/static/files/Skjol/ix-turf.pdf"},
+  {"claim": "Upper figure for turf wall life: up to 70 years", "value": 70, "source": "https://www.glaumbaer.is/static/files/Skjol/ix-turf.pdf"},
+  {"claim": "The farmhouse was lived in until 1947, when the National Museum of Iceland took it over and it was declared protected", "value": 1947, "source": "https://thjodminjasafn.is/en/soguleg-husasofn/glaumbaer-i-skagafirdi; https://guidetoiceland.is/connect-with-locals/regina/glaumbaer-in-skagafjorur-in-north--iceland"},
+  {"claim": "Whisper parse guard for 'nineteen forty seven' (19+40+7 if read as separate words)", "value": 66, "derived": true, "source": "same as above"},
+  {"claim": "The oldest parts of the farmhouse date from about 1750; the newest from 1879", "value": 1750, "source": "https://www.glaumbaer.is/en/visit/protected-and-listed-buildings/glaumbaer"},
+  {"claim": "Whisper parse guard for 'seventeen fifty' (17+50)", "value": 67, "derived": true, "source": "same as above"},
+  {"claim": "The farmhouse covers approximately 730 square metres (not spoken)", "value": 730, "source": "https://www.glaumbaer.is/en/visit/protected-and-listed-buildings/glaumbaer"}
+ ]
+}

@@ -74,7 +74,8 @@ export function plainTexture(seed = 11) {
   g.fillStyle = '#c9a77a'; g.fillRect(0, 0, 256, 256); const R = seeded(seed);
   for (let k = 0; k < 160; k++) { const v = (R() - 0.5) * 40; g.fillStyle = `rgba(${200 + v},${165 + v},${118 + v},0.5)`; g.beginPath(); g.ellipse(R() * 256, R() * 256, 6 + R() * 22, 3 + R() * 10, R() * 3, 0, 7); g.fill(); }
   for (let k = 0; k < 900; k++) { g.strokeStyle = `rgba(${120 + R() * 60},${120 + R() * 50},${60 + R() * 30},0.55)`; g.lineWidth = 1; const x = R() * 256, y = R() * 256; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (R() - 0.5) * 3, y - 2 - R() * 4); g.stroke(); }
-  for (let k = 0; k < 200; k++) { const v = 90 + R() * 60; g.fillStyle = `rgb(${v + 40},${v + 20},${v})`; g.beginPath(); g.arc(R() * 256, R() * 256, 0.8 + R() * 1.6, 0, 7); g.fill(); }
+  for (let k = 0; k < 500; k++) { const v = 50 + R() * 140; g.fillStyle = `rgb(${v + 40},${v + 20},${v})`; g.beginPath(); g.arc(R() * 256, R() * 256, 0.8 + R() * 2.6, 0, 7); g.fill(); }
+  for (let k = 0; k < 60; k++) { g.fillStyle = `rgba(90,70,40,${0.2 + R() * 0.25})`; g.beginPath(); g.ellipse(R() * 256, R() * 256, 4 + R() * 12, 2 + R() * 5, R() * 3, 0, 7); g.fill(); }
   return mkTex(c);
 }
 // smooth mud plaster with faint hand-smoothing strokes
@@ -83,6 +84,8 @@ export function mudTexture(seed = 3, base = [176, 128, 86]) {
   g.fillStyle = `rgb(${base})`; g.fillRect(0, 0, 256, 256); const R = seeded(seed);
   for (let k = 0; k < 260; k++) { const v = (R() - 0.5) * 26; g.fillStyle = `rgba(${base[0] + v},${base[1] + v},${base[2] + v},0.45)`; g.beginPath(); g.ellipse(R() * 256, R() * 256, 8 + R() * 26, 2 + R() * 5, (R() - 0.5) * 0.5, 0, 7); g.fill(); }
   for (let k = 0; k < 200; k++) { const v = 60 + R() * 40; g.fillStyle = `rgba(${v + 50},${v + 25},${v},0.5)`; g.fillRect(R() * 256, R() * 256, 1.5, 1.5); }
+  for (let k = 0; k < 900; k++) { const v = (R() - 0.5) * 90; g.strokeStyle = `rgba(${base[0] + v},${base[1] + v * 0.8},${base[2] + v * 0.6},0.55)`; g.lineWidth = 1 + R() * 2.5; const x = R() * 256, y = R() * 256, l = 6 + R() * 18; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y + (R() - 0.5) * 6, x + l, y + (R() - 0.5) * 4); g.stroke(); }
+  for (let y = 0; y < 256; y += 32) { g.fillStyle = 'rgba(70,40,20,0.35)'; g.fillRect(0, y, 256, 3); g.fillStyle = 'rgba(255,230,190,0.25)'; g.fillRect(0, y + 3, 256, 2); }
   return mkTex(c);
 }
 
