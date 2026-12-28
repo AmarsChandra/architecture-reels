@@ -27,7 +27,9 @@ while true; do
     [ -n "$slug" ] && [ ! -f "$REPO/music-map/videos/$slug.mp4" ] && [ $rc -eq 4 ] && rm -rf "tracks/$slug"
     continue
   fi
-  if [ -f "$REPO/music-map/videos/$slug.mp4" ]; then log "SKIP $slug: already published"; continue; fi
+  if [ -f "$REPO/music-map/videos/$slug.mp4" ]; then
+    git -C "$REPO" checkout -q -- "music-map/tool/tracks/$slug" 2>/dev/null   # undo any re-fetch rewrite
+    log "SKIP $slug: already published"; continue; fi
   if ! python3 render.py "tracks/$slug" > "tracks/$slug/render.log" 2>&1; then log "FAIL render $slug"; continue; fi
   (
     flock 9
@@ -40,7 +42,7 @@ while true; do
       -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01QH9MzxYpzsg7u1sueEGjGz"
     for i in 1 2 3 4 5 6; do
-      if git -c user.name=Claude -c user.email=noreply@anthropic.com pull -q --rebase origin claude/reels-factory && git push -q origin claude/reels-factory; then
+      if git -c user.name=Claude -c user.email=noreply@anthropic.com pull -q --rebase --autostash origin claude/reels-factory && git push -q origin claude/reels-factory; then
         log "PUSHED $slug $(git rev-parse --short HEAD)"; rm -f "$TOOL/tracks/$slug/video.mp4"; exit 0
       fi
       git rebase --abort 2>/dev/null; sleep $((i * 10))
