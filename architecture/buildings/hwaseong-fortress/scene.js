@@ -50,7 +50,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const brickT = brickTexture(8); brickT.repeat.set(4, 1);
   const brickMat = new THREE.MeshStandardMaterial({ map: brickT, roughness: 0.9 });
   const wallIM = inst(scene, new THREE.BoxGeometry(1, 1, 1), stoneMat, N);
-  const walkIM = inst(scene, new THREE.BoxGeometry(1, 1, 1), kit.mat(0xb7ad98), N);      // wall-walk paving
+  const walkT = graniteTexture(7); walkT.repeat.set(2, 1.2); const walkIM = inst(scene, new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ map: walkT, color: 0xd8d0c0, roughness: 0.95 }), N);      // wall-walk paving
   const parIM = inst(scene, new THREE.BoxGeometry(1, 1, 1), brickMat, N);                 // brick parapet strip
   const merIM = inst(scene, new THREE.BoxGeometry(1, 1, 1), brickMat, N * 2);             // merlons
   const D0 = new THREE.Object3D();
@@ -225,6 +225,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rW = rng(55);
   for (let k = 0; k < 40; k++) { const v = villager(kit, scene, jackets[k % 5], k, { band: k % 3 === 0 }); workers.push({ v, s: rW(), sp: 0.004 + rW() * 0.004, side: rW() < 0.5 ? 1 : -1, off: 5 + rW() * 6 }); }
 
+  const hookFolk = []; { const rH2 = rng(66); for (let k = 0; k < 16; k++) { const v = villager(kit, scene, jackets[k % 5], k * 0.9, { band: k % 2 === 0 }); if (k % 3 === 0) kit.box(v.userData.body, [0.7, 0.45, 0.6], 0xbdb5a5, [0, 1.75, 0]); hookFolk.push({ v, f: rH2(), o: 1.2 + rH2() * 7 }); } }
   // ---------------- construction front: hauling crew, crane, carts, lifting pole ----------------
   const jFr = Math.round(0.40 * (N - 2)) + 1;           // front segment while WP = 0.40
   const sFr = seg[jFr];
@@ -434,6 +435,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       w.v.position.copy(p).addScaledVector(n, w.side * w.off); w.v.rotation.y = Math.atan2(-dd.z, dd.x); w.v.userData.walk(t, true);
     });
 
+    hookFolk.forEach(({ v, f, o }, i) => { v.visible = t < T0(1); if (!v.visible) return; const k = f * 1.1 - t * 0.012, A = hookP(k), B = hookP(k - 0.01); v.position.copy(A.p).addScaledVector(A.n, WT / 2 + o); const d = B.p.clone().sub(A.p); v.rotation.y = Math.atan2(-d.z, d.x); v.userData.walk(t + i, true, 8); });
     // hauling crew (S0-S3): block on rollers crawling toward the front
     const haulOn = t < T0(4);
     const crawl = t < T0(2) ? 0.4 + t * 0.05 : 0.4 + (t - T0(2)) * 0.12;
@@ -556,8 +558,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // final perch on the wall walk near the gate
   const sG = seg[3];
   const GP = sG.c.clone().addScaledVector(sG.nrm, -0.4); GP.y = WH + 0.12;
-  const GYAW = sG.ry - 0.17 + 0.8;     // facing back along the wall toward the gate, three-quarter to camera
+  const GV = sG.dir.clone().multiplyScalar(Math.cos(0.33)).addScaledVector(sG.nrm, -Math.sin(0.33)); const GYAW = Math.atan2(-GV.z, GV.x) + 0.8;     // facing back along the wall toward the gate, three-quarter to camera
 
+  const visitors = []; for (let k = 0; k < 6; k++) visitors.push(villager(kit, scene, [0x4f8fd6, 0xe86a5c, 0xf2c14e, 0x6cc3a0, 0xffffff, 0x9b7fd1][k], k * 1.9, { pants: 0x3a3f47 }));
+  on(t => visitors.forEach((v, k) => { v.visible = t >= T0(18); if (!v.visible) return; const s = seg[1 + (k % 2)], f = ((k * 0.37 + t * 0.07 * (k % 2 ? 1 : -1)) % 1 + 1) % 1; const p = s.a.clone().lerp(s.b, f).addScaledVector(s.nrm, (k % 3 - 1) * 0.8); p.y = WH + 0.12; v.position.copy(p); v.rotation.y = s.ry + (k % 2 ? 0 : Math.PI); v.userData.walk(t, true, 6); }));
   // ---------------- camera ----------------
   const dir = withFollow(new anim.Director(camera), (t, cam) => {
     hudList.forEach(([s, a, b, ox, oy, frac]) => {
@@ -577,28 +581,28 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // S0 hook: fast low run along the outer wall face near the construction front
   const HK0 = seg[jFr - 24], HK1 = seg[jFr - 3];
-  const hookP = k => { const th = thOf(jFr - 24 + k * 21 + 0.5), p = Pt(th), q = Pt(th + 0.002), d = q.clone().sub(p).normalize(); let n = V3(d.z, 0, -d.x); if (n.dot(V3(p.x, 0, p.z)) < 0) n.negate(); return { p, n }; };
+  const hookP = k => { const th = thOf(jFr - 31 + k * 28 + 0.5), p = Pt(th), q = Pt(th + 0.002), d = q.clone().sub(p).normalize(); let n = V3(d.z, 0, -d.x); if (n.dot(V3(p.x, 0, p.z)) < 0) n.negate(); return { p, n }; };
   dir.follow(0, (t, u) => {
-    const k = ease.linear(u), A = hookP(k), B = hookP(Math.min(1, k + 0.16));
-    const p = A.p.clone().addScaledVector(A.n, WT / 2 + 8.5); p.y = 2.6 + Math.sin(t * 2) * 0.3;
-    const l = B.p.clone().addScaledVector(B.n, WT / 2 + 2.5); l.y = 3.4;
+    const k = ease.linear(u), A = hookP(k), B = hookP(Math.min(1.1, k + 0.12));
+    const p = A.p.clone().addScaledVector(A.n, WT / 2 + 5.2); p.y = 1.7 + Math.sin(t * 2.5) * 0.25;
+    const l = B.p.clone().addScaledVector(B.n, WT / 2 + 1.2); l.y = 1.0;
     return { pos: p.toArray(), look: l.toArray() };
   });
   // S1 procession approaching the gate
-  dir.follow(T0(1), (t, u) => { const k = ease.cruise(u), pz = gC.z + 46 - (t - T0(1)) * 3.2; return { pos: [gC.x + lerp(7, 4, k), lerp(2.4, 3.4, k), pz + lerp(13, 10, k)], look: [gC.x - 4.5, lerp(2.2, 3.4, k), pz - 5] }; });
+  dir.follow(T0(1), (t, u) => { const k = ease.cruise(u), pz = gC.z + 46 - (t - T0(1)) * 3.2; return { pos: [gC.x + lerp(9, -14, k), lerp(2.0, 3.0, k), pz + lerp(7, 9, k)], look: [gC.x - 4.5, 2.0, pz - 3] }; });
   // S2-S3 crew dragging a stone by hand
   { const c = sFr.c.clone().addScaledVector(inward, WT / 2 + 3).addScaledVector(sFr.dir, -10);
-    dir.follow(T0(2), (t, u) => { const k = ease.linear(u); const a = lerp(-0.9, 0.9, k); const p = c.clone().addScaledVector(inward, 9 * Math.cos(a)).addScaledVector(sFr.dir, 9 * Math.sin(a)); p.y = lerp(3.5, 6, k);
+    dir.follow(T0(2), (t, u) => { const k = ease.linear(u); const a = lerp(-1.4, 1.2, k); const p = c.clone().addScaledVector(inward, 8 * Math.cos(a)).addScaledVector(sFr.dir, 8 * Math.sin(a)); p.y = lerp(3.0, 5.5, k);
       return { pos: p.toArray(), look: [c.x, 1.6, c.z] }; }); }
   // S4 crane
   { const c = cranePos.clone();
-    dir.follow(T0(4), (t, u) => { const k = ease.cruise(u); const a = lerp(0.9, -0.3, k);
-      const p = c.clone().addScaledVector(inward, 14 * Math.cos(a)).addScaledVector(sFr.dir, 14 * Math.sin(a)); p.y = lerp(4, 9, k);
+    dir.follow(T0(4), (t, u) => { const k = ease.cruise(u); const a = lerp(1.0, -0.7, k);
+      const p = c.clone().addScaledVector(inward, 12 * Math.cos(a)).addScaledVector(sFr.dir, 12 * Math.sin(a)); p.y = lerp(3.5, 8.5, k);
       return { pos: p.toArray(), look: [c.x + sFr.nrm.x * 1.5, lerp(4, 6.5, k), c.z + sFr.nrm.z * 1.5] }; }); }
   // S5 carts + lifting pole
   { const c = nkPos.clone();
-    dir.follow(T0(5), (t, u) => { const k = ease.cruise(u); const p = c.clone().addScaledVector(inward, lerp(24, 19, k)).addScaledVector(sNk.dir, lerp(14, 4, k)); p.y = lerp(4, 8, k);
-      const l = c.clone().addScaledVector(inward, 3).addScaledVector(sNk.dir, lerp(6, 3, k)); l.y = lerp(4.5, 6, k); return { pos: p.toArray(), look: l.toArray() }; }); }
+    dir.follow(T0(5), (t, u) => { const k = ease.cruise(u); const p = c.clone().addScaledVector(inward, lerp(15, 10, k)).addScaledVector(sNk.dir, lerp(16, 1, k)); p.y = lerp(3, 5.5, k);
+      const l = c.clone().addScaledVector(inward, 3.5).addScaledVector(sNk.dir, lerp(8, 3, k)); l.y = lerp(2.5, 4.5, k); return { pos: p.toArray(), look: l.toArray() }; }); }
   // S6 brick battlements: close along the wall top
   { const s0 = seg[jB - 5], s1 = seg[jB + 5];
     dir.follow(T0(6), (t, u) => { const k = ease.linear(u); const p = s0.c.clone().lerp(s1.c, k).addScaledVector(s0.nrm, WT / 2 + 5); p.y = WH + lerp(1.5, 3.2, k);
@@ -611,11 +615,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); const a = lerp(2.3, 1.2, k), r = lerp(190, 160, k); return { pos: [Math.cos(a) * r, lerp(95, 120, k), Math.sin(a) * r], look: [0, 0, 0] }; });
   // S10-S11 stream, then floodgate
   { const n = seg[jF].nrm.clone().negate();
-    dir.follow(T0(10), (t, u) => { const k = ease.cruise(u); const a = lerp(-0.7, 0.5, k);
-      const p = fC.clone().addScaledVector(n, Math.cos(a) * lerp(30, 24, k)).addScaledVector(fDir, Math.sin(a) * 24); p.y = lerp(9, 6, k);
-      return { pos: p.toArray(), look: [fC.x, lerp(1.5, 4, k), fC.z] }; }); }
+    dir.follow(T0(10), (t, u) => { const k = ease.cruise(u); const a = lerp(-0.9, 0.85, k), r = lerp(30, 15, k);
+      const p = fC.clone().addScaledVector(n, Math.cos(a) * r).addScaledVector(fDir, Math.sin(a) * r); p.y = lerp(8, 3.2, k);
+      return { pos: p.toArray(), look: [fC.x, lerp(1.0, 3.0, k), fC.z] }; }); }
   // S12 pay table
-  dir.follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: [payC.x + lerp(6, 2, k), lerp(4.5, 3.2, k), payC.z + lerp(9, 7, k)], look: [payC.x - 0.5, 1.4, payC.z + 0.6] }; });
+  dir.follow(T0(12), (t, u) => { const k = ease.cruise(u), a = lerp(1.1, -0.4, k), r = lerp(9, 6, k); return { pos: [payC.x + Math.sin(a) * r, lerp(3.8, 2.4, k), payC.z + 1 + Math.cos(a) * r], look: [payC.x - 0.3, 1.1, payC.z + 0.8] }; });
   // S13 the ring completes: high sweep
   dir.follow(T0(13), (t, u) => { const k = ease.cruise(u); const a = lerp(-0.4, 0.9, k), r = lerp(150, 175, k); return { pos: [Math.sin(a) * r, lerp(150, 115, k), Math.cos(a) * r], look: [0, 0, -5] }; });
   // S14 construction record
@@ -637,11 +641,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19 Gus on the wall walk: camera alongside, gentle push
   dir.follow(T0(19), (t, u) => {
     const k = ease.linear(u), G = GP.clone(); G.y += 0.6 * GUS_S_FIN;
-    const a = sG.ry + lerp(-0.25, -0.1, k);     // view from along the wall-walk, a little outside
-    const d = lerp(8.6, 8.0, k);
-    const fw = V3(Math.cos(a), 0, -Math.sin(a));
-    const side = sG.nrm.clone().multiplyScalar(1.3);
-    const p = G.clone().addScaledVector(fw, d).add(side); p.y = G.y + 0.9;
+    const ph = lerp(0.62, 0.05, k), d = lerp(8.5, 8.1, k);
+    const p = G.clone().addScaledVector(sG.dir, d * Math.cos(ph)).addScaledVector(sG.nrm, -d * Math.sin(ph) + 0.9); p.y = G.y + 0.9;
     const l = G.clone(); l.y += 1.75;
     return { pos: p.toArray(), look: l.toArray() };
   });

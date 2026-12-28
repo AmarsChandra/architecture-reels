@@ -1,0 +1,87 @@
+{
+ "slug": "pamban-bridge",
+ "title": "How the Pamban Bridge was designed",
+ "sentences": [
+  {
+   "text": "You need a railway across open sea to an island, and ships must still sail through.",
+   "visual": "low over choppy sea, fishing boats and a ship cross the strait towards a low sandy island"
+  },
+  {
+   "text": "So you start simple, with one bridge high enough for every mast.",
+   "visual": "tall bridge rises out of the sea, a ship slides under it"
+  },
+  {
+   "text": "Small problem: the land is flat and low, and trains only climb gently.",
+   "visual": "steep ramp down to flat sandy island, train strains and slides back, label TOO STEEP"
+  },
+  {
+   "text": "So the ramps stretch for kilometres, costing more than the bridge.",
+   "visual": "ramps grow and grow along the flat island, price label climbs"
+  },
+  {
+   "text": "Here's the twist: keep the bridge low, and make one piece move.",
+   "visual": "high bridge sinks to a low bridge just above the waves, middle span glows"
+  },
+  {
+   "text": "Back in nineteen fourteen, engineers split the middle span into two leaves.",
+   "visual": "old steel bridge on stone piers, middle span splits in two, label 1914"
+  },
+  {
+   "text": "Each leaf rocks back on a curved heel, like a rocking chair.",
+   "visual": "close on curved heel rolling, both leaves tilt up, fishing boat passes"
+  },
+  {
+   "text": "Trouble is, it's opened by hand: sixteen workers, cranking for about forty five minutes.",
+   "visual": "workers turn crank wheels, clock label 45 MIN, sixteen workers counter"
+  },
+  {
+   "text": "But this sea is salty, and cyclones roar straight through.",
+   "visual": "storm sky, big waves crash over the low deck, rust patches spread"
+  },
+  {
+   "text": "In nineteen sixty four, a cyclone swept away most girders, yet the rolling span held.",
+   "visual": "girders tumble into the sea one after another, the bascule span stays standing, label 1964"
+  },
+  {
+   "text": "Crews rebuilt it, and it served for over a century, until salt wore it out.",
+   "visual": "girders fly back into place, trains cross, then rust creeps over everything"
+  },
+  {
+   "text": "Easy fix: a new bridge beside it, about two kilometres long, on ninety nine spans.",
+   "visual": "new concrete piers march across the sea beside the old bridge, counter 99 SPANS"
+  },
+  {
+   "text": "Now the fun part: the middle span, over seventy metres long, lifts straight up between two towers.",
+   "visual": "two towers rise, the lift span climbs straight up, still level"
+  },
+  {
+   "text": "Counterweights balance it, so motors raise it seventeen metres in under six minutes.",
+   "visual": "counterweights drop inside towers as span rises, label 17 m, ship passes below"
+  },
+  {
+   "text": "It's billed as India's first vertical lift sea bridge.",
+   "visual": "wide shot of the lifted span over the strait, label FIRST"
+  },
+  {
+   "text": "Gus the pigeon won't wait for the lift, so he limbos under the deck on a fishing boat's mast.",
+   "visual": "Gus on a mast top leans way back as the boat slips under the closed span, then the span lifts anyway; bubble"
+  },
+  {
+   "text": "For the grand finale, you armour it against salt, with layered coatings and stainless steel.",
+   "visual": "coating layers sweep over the girders, x-ray of piers shows shiny rebar"
+  },
+  {
+   "text": "It opens in twenty twenty five, three metres higher, with room for two tracks.",
+   "visual": "train crosses the new bridge beside the old one, label 2025, +3 m"
+  },
+  {
+   "text": "And that, my friend, is how you design the Pamban Bridge in southern India.",
+   "visual": "golden hour hero shot of both bridges, lift span raised, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on the new bridge parapet, camera moving toward him, Next? bubble"
+  }
+ ]
+}
