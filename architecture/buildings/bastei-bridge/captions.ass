@@ -1,0 +1,110 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You need a
+Dialogue: 0,0:00:00.34,0:00:01.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Walkway between sandstone
+Dialogue: 0,0:00:01.72,0:00:02.65,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Needles
+Dialogue: 0,0:00:02.66,0:00:03.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nearly 200 meters
+Dialogue: 0,0:00:03.72,0:00:04.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Above the river
+Dialogue: 0,0:00:04.48,0:00:04.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Elbe
+Dialogue: 0,0:00:04.98,0:00:05.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For centuries
+Dialogue: 0,0:00:05.98,0:00:06.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Painters and hikers
+Dialogue: 0,0:00:06.86,0:00:07.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Have climbed up
+Dialogue: 0,0:00:07.56,0:00:08.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here for the
+Dialogue: 0,0:00:08.02,0:00:08.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}View
+Dialogue: 0,0:00:08.52,0:00:09.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.30,0:00:10.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The best lookouts
+Dialogue: 0,0:00:10.04,0:00:10.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sit on separate
+Dialogue: 0,0:00:10.70,0:00:11.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Towers
+Dialogue: 0,0:00:11.46,0:00:12.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Split by a
+Dialogue: 0,0:00:12.12,0:00:13.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}40-meter gorge
+Dialogue: 0,0:00:13.42,0:00:14.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So in 1824
+Dialogue: 0,0:00:14.32,0:00:15.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You start simple
+Dialogue: 0,0:00:15.24,0:00:15.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a wooden
+Dialogue: 0,0:00:15.92,0:00:16.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge
+Dialogue: 0,0:00:16.82,0:00:17.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:17.16,0:00:18.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Timber on damp
+Dialogue: 0,0:00:18.30,0:00:19.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Exposed rock weathers
+Dialogue: 0,0:00:19.44,0:00:19.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fast
+Dialogue: 0,0:00:19.68,0:00:20.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the crowds
+Dialogue: 0,0:00:20.38,0:00:21.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Keep growing
+Dialogue: 0,0:00:21.24,0:00:22.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:22.10,0:00:23.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1851
+Dialogue: 0,0:00:23.16,0:00:23.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You rebuild in
+Dialogue: 0,0:00:23.80,0:00:24.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Local sandstone
+Dialogue: 0,0:00:24.86,0:00:25.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But a long
+Dialogue: 0,0:00:25.30,0:00:26.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stone slab laid
+Dialogue: 0,0:00:26.24,0:00:26.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across a gap
+Dialogue: 0,0:00:26.92,0:00:28.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Would simply snap
+Dialogue: 0,0:00:28.08,0:00:28.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:28.66,0:00:29.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The rock needles
+Dialogue: 0,0:00:29.84,0:00:30.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Become your piers
+Dialogue: 0,0:00:30.96,0:00:31.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you only
+Dialogue: 0,0:00:31.40,0:00:32.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge the gaps
+Dialogue: 0,0:00:32.58,0:00:33.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each arch starts
+Dialogue: 0,0:00:33.12,0:00:33.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On a curved
+Dialogue: 0,0:00:33.74,0:00:34.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Timber frame
+Dialogue: 0,0:00:34.64,0:00:35.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Called centring
+Dialogue: 0,0:00:35.52,0:00:36.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Propped from below
+Dialogue: 0,0:00:36.72,0:00:37.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wedge shaped blocks
+Dialogue: 0,0:00:37.50,0:00:38.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Climb it from
+Dialogue: 0,0:00:38.10,0:00:38.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Both sides
+Dialogue: 0,0:00:38.76,0:00:39.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Until a keystone
+Dialogue: 0,0:00:39.86,0:00:40.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Locks the top
+Dialogue: 0,0:00:40.76,0:00:41.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pull the frame
+Dialogue: 0,0:00:41.36,0:00:42.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the arch
+Dialogue: 0,0:00:42.18,0:00:42.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pushes its weight
+Dialogue: 0,0:00:42.90,0:00:44.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sideways and down
+Dialogue: 0,0:00:44.30,0:00:45.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into the rock
+Dialogue: 0,0:00:45.14,0:00:45.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Repeat that seven
+Dialogue: 0,0:00:45.86,0:00:46.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Times
+Dialogue: 0,0:00:46.30,0:00:47.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For about 76
+Dialogue: 0,0:00:47.52,0:00:48.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meters of stone
+Dialogue: 0,0:00:48.54,0:00:49.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The rock itself
+Dialogue: 0,0:00:49.10,0:00:50.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is ancient sea
+Dialogue: 0,0:00:50.12,0:00:51.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Floor sand
+Dialogue: 0,0:00:51.06,0:00:52.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Carved into towers
+Dialogue: 0,0:00:52.04,0:00:52.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}By water and
+Dialogue: 0,0:00:52.74,0:00:53.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Weather
+Dialogue: 0,0:00:53.18,0:00:53.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:53.64,0:00:54.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:54.38,0:00:55.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Next door sit
+Dialogue: 0,0:00:55.10,0:00:55.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The remains of
+Dialogue: 0,0:00:55.86,0:00:56.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Neurathen
+Dialogue: 0,0:00:56.82,0:00:57.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A medieval rock
+Dialogue: 0,0:00:57.76,0:00:58.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Castle
+Dialogue: 0,0:00:58.20,0:00:59.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meanwhile
+Dialogue: 0,0:00:59.02,0:00:59.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:00:59.54,0:01:00.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sets up an
+Dialogue: 0,0:01:00.16,0:01:00.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easel
+Dialogue: 0,0:01:00.92,0:01:01.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like the old
+Dialogue: 0,0:01:01.26,0:01:02.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Painters
+Dialogue: 0,0:01:02.16,0:01:02.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hours later
+Dialogue: 0,0:01:02.58,0:01:03.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}He proudly turns
+Dialogue: 0,0:01:03.34,0:01:04.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It around
+Dialogue: 0,0:01:04.18,0:01:05.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A perfect portrait
+Dialogue: 0,0:01:05.12,0:01:05.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of a hiker's
+Dialogue: 0,0:01:05.78,0:01:06.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sandwich
+Dialogue: 0,0:01:06.46,0:01:06.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:06.90,0:01:07.77,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:07.92,0:01:08.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crowds still stream
+Dialogue: 0,0:01:08.68,0:01:09.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across it
+Dialogue: 0,0:01:09.64,0:01:11.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}175 years on
+Dialogue: 0,0:01:11.36,0:01:11.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:11.68,0:01:12.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:12.36,0:01:12.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:12.96,0:01:13.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Bastei
+Dialogue: 0,0:01:13.90,0:01:15.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bridge in Saxon
+Dialogue: 0,0:01:15.02,0:01:15.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Switzerland
+Dialogue: 0,0:01:15.64,0:01:16.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:16.10,0:01:17.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.16,0:01:18.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

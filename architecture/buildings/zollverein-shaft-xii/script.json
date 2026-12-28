@@ -11,11 +11,11 @@
    "visual": "vertical section through ground strata, camera dives down the shaft, 640 m rod"
   },
   {
-   "text": "So you start simple, with the usual winding tower: a spiky tangle of iron and sheds.",
+   "text": "So you start simple, with the usual winding tower: a spiky tangle of iron girders.",
    "visual": "lattice tower grows, random sheds pop up around it"
   },
   {
-   "text": "Small problem: this mine must lift twelve thousand tons a day, three to four times a normal mine.",
+   "text": "Small problem: it must lift twelve thousand tons a day, three to four times a normal mine.",
    "visual": "carts of coal pile up and jam among the sheds, label 12,000 t / day"
   },
   {
@@ -23,19 +23,15 @@
    "visual": "sheds fly away, glowing line draws, plain blocks rise along it"
   },
   {
-   "text": "Coal comes up, gets tipped, sorted, washed and stored, then rolls straight onto waiting trains.",
+   "text": "Coal comes up, gets tipped, sorted and washed, then rolls straight onto trains.",
    "visual": "coal cubes ride conveyor bridges through the blocks to a train, labels pop"
   },
   {
-   "text": "Now the tower itself: one steel frame over the shaft, fifty five meters tall.",
-   "visual": "steel frame rises over shaft, camera tilts up, 55 m rod"
+   "text": "Trouble is, your fifty five meter steel tower gets yanked sideways by cables running to two engine houses.",
+   "visual": "steel frame rises over shaft with 55 m rod, engine houses pop, cables pull, tower wobbles"
   },
   {
-   "text": "Trouble is, the cables run off at an angle to two engine houses, and they pull hard.",
-   "visual": "engine houses pop, cables stretch, tower wobbles, red arrows"
-  },
-  {
-   "text": "So you give the tower two giant legs, each leaning toward its engine, bracing against the pull.",
+   "text": "So you give the tower two giant legs, each one leaning toward its engine.",
    "visual": "two leaning legs grow, wobble stops"
   },
   {
@@ -43,7 +39,7 @@
    "visual": "close on spinning wheels, cages run up and down, 6.5 m label"
   },
   {
-   "text": "But a dozen halls could still look messy, so every building gets the same kit: steel frame, red brick, plain cubes.",
+   "text": "But a dozen halls could look messy, so every building gets the same kit: steel frame, red brick, plain cubes.",
    "visual": "wave turns every block into brick and steel grid, camera slides along facade"
   },
   {
@@ -51,26 +47,26 @@
    "visual": "orbit with visitors, label MOST BEAUTIFUL MINE?"
   },
   {
-   "text": "Now the fun part: Gus the pigeon mistakes the place for a gallery, and gives a lump of coal five stars.",
+   "text": "Now the fun part: Gus the pigeon thinks it's a gallery, and gives a lump of coal five stars.",
    "visual": "Gus inspects coal lump on a white plinth, bubble Five stars!"
   },
   {
-   "text": "The last coal came up in nineteen eighty six, and by two thousand and one, it was a World Heritage site.",
+   "text": "The last coal came up in nineteen eighty six; by two thousand and one, it was a World Heritage site.",
    "visual": "wheels slow and stop, labels 1986 then 2001 WORLD HERITAGE"
   },
   {
-   "text": "For the grand finale, the coal washery becomes a museum, with an orange escalator climbing twenty four meters.",
+   "text": "For the grand finale, the washery becomes a museum, with an orange escalator climbing twenty four meters.",
    "visual": "orange escalator grows up the washery, people ride it, 24 m label"
   },
   {
    "text": "And that, my friend, is how you design Zollverein Shaft XII in Essen.",
    "visual": "golden hour crane up the twin-legged headframe, title label",
-   "say": "And that, my friend, is how you design Tsoll-fer-ine Shaft Twelve in Essen."
+   "say": "And that, my friend, is how you design Tsoll-fair-ine Shaft Twelve in Essen."
   },
   {
    "text": "Follow, and Gus picks the next building.",
    "visual": "Gus on a ledge, camera pushes in, Next? bubble",
-   "say": "Follow... and Gus picks the next building."
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
   }
  ]
 }

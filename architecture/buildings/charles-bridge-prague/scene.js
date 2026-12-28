@@ -253,6 +253,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const masons = [];
   for (const [dx, dz] of [[-1.2, 1.5], [1.3, -1.5]]) { const p = kit.person(trough, [dx, 0, dz]); const pad = kit.rod(p, [0, 1.2, 0], [0, 1.2, dz > 0 ? -1.5 : 1.5], 0.06, 0x6e4a2c); masons.push({ p, pad, dx, dz }); }
   trough.visible = false;
+  const TRG = V3(214, 4, 38), RIM = V3(216.1, 4.9, 38);
+  const meringue = new THREE.Group(); meringue.position.set(TRG.x, 4.8, TRG.z); scene.add(meringue); meringue.visible = false;
+  { const mm = kit.mat(0xfff8ec, { roughness: 0.7 });
+    for (let i = 0; i < 6; i++) { const r = 1.55 * (1 - i * 0.15); const b = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), mm); b.scale.y = 0.7; b.position.set(Math.sin(i * 1.7) * 0.18, i * 0.82, Math.cos(i * 1.7) * 0.18); b.castShadow = true; meringue.add(b); }
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.4, 1.3, 10), mm); tip.position.set(0.15, 5.05, 0); tip.rotation.z = -0.35; meringue.add(tip); }
+  const whisk = new THREE.Group(); scene.add(whisk); whisk.visible = false;
+  kit.rod(whisk, [0, 0.35, 0], [0, 1.25, 0], 0.05, 0x8a5a36);
+  for (let k = 0; k < 3; k++) { const lp = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.018, 6, 16), kit.mat(0xc9ccd1, { metalness: 0.6, roughness: 0.3 })); lp.scale.y = 1.7; lp.position.y = 0.2; lp.rotation.y = k * Math.PI / 3; whisk.add(lp); }
   const GC = V3(228, 4, 36);
   const boiled = cart(kit, scene, 0x8a5a36); eggHeap(boiled, 52, [-0.6, 1.3, 0], [1.15, 0.62], 77); boiled.rotation.y = Math.PI / 2; boiled.visible = false;
   const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.38, 0.6, 12), kit.mat(0x2a2a2c)); pot.position.set(0.55, 1.5, 0.45); boiled.add(pot);
@@ -309,7 +317,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const l16 = L('16 ARCHES', 6);
   const title = L('CHARLES BRIDGE', 16), sub = L('Prague · begun 1357', 8);
   const BB = s => { const b = kit.bubble(scene, s, [0, 0, 0], 1); b.visible = false; return b; };
-  const bBreak = BB("Won't break!"), bHatch = BB('Hatch!'), bBoiled = BB('Boiled?!'), bNext = BB('Next?');
+  const bBreak = BB("Won't break!"), bMix = BB('Mixing!'), bDessert = BB('Dessert?!'), bNext = BB('Next?');
 
   // ---------------- helpers ----------------
   const pop = (o, t, t0, dur = 0.45) => kit.popScale(o, t < t0 ? 0 : prog(t, t0, dur, ease.back));
@@ -323,7 +331,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tW1890 = at(/1890/, T0(14)) ?? T0(14) + 1, tFall = at(/fall/i, T0(14)) ?? T0(14) + 4;
   const tW1892 = at(/1892/, T0(15)) ?? T0(15) + 0.8, tStat = at(/statues/i, T0(15)) ?? T0(15) + 2.6;
   const tW516 = at(/516|five/i, T0(16)) ?? T0(16) + 2;
-  const tCrack = at(/cracks/i, T0(12)) ?? T0(12) + 0.8, tStares = at(/stares/i, T0(12)) ?? T0(12) + 1.8;
+  const tWhisks = at(/whisks/i, T0(12)) ?? T0(12) + 0.3, tMer = at(/meringue/i, T0(12)) ?? T0(12) + 1.6;
   const tBridgeStart = T0(4) + 0.1, bayStep = (D(4) - 0.9) / 13;
   const bayRise = i => tBridgeStart + Math.max(0, i - 3) * bayStep;
   const tNose = T0(7) + 0.5, tRel = T0(7) + 1.4;
@@ -334,7 +342,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   on(t => {
     const si = sIdx(t);
     setGolden(prog(t, T0(17) - 0.2, 1.4));
-    const sunAt = [[160, -200], [0, 0], [-60, 0], [0, 0], [xk, 0], [XP, 0], [XP, 0], [XP, 0], [TX, 0], [215, 45], [215, 45], [GC.x, GC.z], [GC.x, GC.z], [LAB.x, LAB.z], [48, 0], [48, 0], [0, 0], [100, 0], [230, 0]][si] || [0, 0];
+    const sunAt = [[160, -200], [0, 0], [-60, 0], [0, 0], [xk, 0], [XP, 0], [XP, 0], [XP, 0], [TX, 0], [215, 45], [215, 45], [TRG.x, TRG.z], [TRG.x, TRG.z], [LAB.x, LAB.z], [48, 0], [48, 0], [0, 0], [100, 0], [230, 0]][si] || [0, 0];
     focusSun(sunAt[0], sunAt[1]);
 
     // water level: floods in S1 and S14
@@ -421,7 +429,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     hook.visible = si === 0; hook.position.set(170, 4, -150 + 5 * t); hook.rotation.y = -Math.PI / 2; hook.userData.anim(t, true);
 
     // S9-S10 egg carts converge, masons mix
-    const stOn = si === 9 || si === 10;
+    const stOn = si >= 9 && si <= 12;
     trough.visible = stOn;
     masons.forEach((m, n) => { m.p.rotation.y = Math.sin(t * 5 + n * 2) * 0.5; m.p.position.y = Math.abs(Math.sin(t * 5 + n)) * 0.1; });
     eggCarts.forEach((e, n) => {
@@ -430,37 +438,39 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       e.c.position.set(e.x, 4, lerp(e.zEnd + 60, e.zEnd, k)); e.c.userData.anim(t, k < 0.98);
     });
     // boiled cart: rolls in during S10, parked for the gag
-    boiled.visible = si >= 10 && si <= 12;
+    boiled.visible = si === 10;
     { const k = si === 10 ? prog(t, T0(10) + 0.1, 2.4, ease.out) : 1; boiled.position.set(GC.x, 4, lerp(GC.z + 34, GC.z, k)); boiled.userData.anim(t, k < 0.98); }
     steam.forEach((m, n) => { const u = ((t * 0.6 + n / 8) % 1); m.position.set(0.55 + Math.sin(n * 2 + t) * 0.2, 1.8 + u * 2.4, 0.45 + Math.cos(n * 3) * 0.2); m.scale.setScalar(0.5 + u * 1.4); m.material.opacity = 0.75 * (1 - u); });
     villager.visible = si === 10; if (villager.visible) { villager.position.set(GC.x + 1.6, 4 + Math.abs(Math.sin(t * 8)) * 0.08, boiled.position.z - 1.2); }
 
-    // S11-S12 Gus gag
-    const bed = V3(GC.x, 4 + 1.3 + 0.62, GC.z + 0.6);
+    // S11-S12 Gus gag: whisks the egg mortar into a towering meringue
     gus.visible = si === 11 || si === 12 || si === 18;
+    meringue.visible = whisk.visible = si === 11 || si === 12;
+    const tPuff = tWhisks + 0.15;
     if (si === 11 || si === 12) {
       gus.scale.setScalar(0.9);
-      const k = prog(t, T0(11) + 0.1, 1.2, ease.out);
-      const settle = prog(t, T0(11) + 1.3, 0.4);
-      gus.position.set(bed.x + lerp(-6, 0, k), bed.y + lerp(7, 0, k) - 0.12 * settle, bed.z + lerp(5, 0, k));
-      gus.rotation.set(0, lerp(-0.6, 0.9, k), 0);
-      gus.userData.flap(t, k < 0.98);
-      if (si === 11 && settle > 0) { gus.rotation.z = Math.sin(t * 14) * 0.08; gus.position.x += Math.sin(t * 14) * 0.05; }
-      if (si === 12) { const tilt = prog(t, tStares, 0.35, ease.back); gus.rotation.y = 0.9 + 0.7 * tilt; gus.rotation.x = -0.35 * tilt; }
+      const k = prog(t, T0(11) + 0.1, 1.1, ease.out);
+      const push = si === 12 ? prog(t, tPuff + 0.2, 0.7, ease.out) : 0;
+      const hop = Math.sin(push * Math.PI) * 1.3;
+      gus.position.set(RIM.x + lerp(-5, 0, k) + 1.1 * push, RIM.y + lerp(6, 0, k) - 0.9 * push + hop, RIM.z + lerp(4, 0, k));
+      gus.rotation.set(0, Math.PI + 0.5 + Math.sin(t * 11) * 0.06 * (k > 0.98 && push < 0.01 ? 1 : 0), 0);
+      gus.userData.flap(t, k < 0.98 || (push > 0.01 && push < 0.95));
+      if (k > 0.98 && push < 0.01) gus.position.y += Math.abs(Math.sin(t * 22)) * 0.06;   // whisking jiggle
+      if (si === 12) { const look = prog(t, tPuff + 0.9, 0.4, ease.back); gus.rotation.z = 0.45 * look; }
+      // whisk: spins in the trough, then gets stuck in the meringue
+      const stuck = si === 12 ? prog(t, tPuff, 0.6) : 0;
+      whisk.position.set(lerp(RIM.x - 1.05, TRG.x + 0.9, stuck), lerp(4.75 + Math.sin(t * 18) * 0.08, 6.4, stuck), lerp(RIM.z, TRG.z + 0.6, stuck));
+      whisk.rotation.set(lerp(0.35, 1.1, stuck), t * 26 * (1 - stuck), lerp(0, 0.5, stuck));
+      // foam: froth while whisking, then puffs up past the masons
+      const froth = 0.06 + 0.06 * prog(t, T0(11) + 1.2, 2);
+      const grow = si === 12 ? prog(t, tPuff, 1.1, ease.back) : 0;
+      const sy = lerp(froth, 1, grow), sxz = lerp(0.85, 1, grow);
+      meringue.scale.set(sxz * (1 + Math.sin(t * 9) * 0.03 * grow), Math.max(0.02, sy), sxz);
+      meringue.rotation.y = 1.2 * grow + Math.sin(t * 3) * 0.08;
     }
-    show(bHatch, t, T0(11) + 1.7, T0(12), [bed.x + 0.5, bed.y + 1.6, bed.z]);
-    mason.visible = si === 12;
-    egg.visible = si === 12;
-    if (si === 12) {
-      const kUp = prog(t, T0(12) + 0.1, 0.6, ease.inOut), kc = prog(t, tCrack + 0.3, 0.5, ease.out);
-      egg.position.set(lerp(bed.x + 0.6, GC.x + 1.45, kUp), lerp(bed.y - 0.2, 4 + 2.3, kUp), lerp(bed.z, GC.z + 1.1, kUp));
-      egg.rotation.set(0, -0.6, 0);
-      eggWhole.visible = kc <= 0.01; shellA.visible = shellB.visible = inner.visible = kc > 0.01;
-      shellA.position.set(0, 0.25 * kc, 0.05); shellA.rotation.z = 0.6 * kc; shellB.position.set(0, -0.25 * kc, 0.05); shellB.rotation.z = Math.PI - 0.6 * kc;
-      inner.rotation.y = 0.5;
-      mason.position.set(GC.x + 1.9, 4, GC.z + 0.3); mason.rotation.y = Math.sin(t * 3) * 0.2;
-    }
-    show(bBoiled, t, tStares + 0.2, T0(13), [bed.x - 0.2, bed.y + 1.7, bed.z]);
+    masons.forEach((m, n) => { if (si === 12) { const lean = prog(t, tPuff + 0.1, 0.5, ease.back); m.p.rotation.x = (n ? 1 : -1) * 0.45 * lean; } else m.p.rotation.x = 0; });
+    show(bMix, t, T0(11) + 1.5, T0(12), [RIM.x + 0.2, RIM.y + 1.6, RIM.z]);
+    show(bDessert, t, tPuff + 1.0, T0(13), [TRG.x - 2.6, 6.3, TRG.z + 1.6]);
 
     // S13 lab
     lab.visible = si === 13;
@@ -512,9 +522,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     gus.scale.setScalar(1.15);
     const land = prog(t, T0(18), 0.45, ease.out);
     gus.position.set(GX, GY + 1.2 * (1 - land), GZ);
-    const a = 1.0 - 0.8 * clamp(u / D(18));
+    const a = 1.2 - 1.2 * clamp(u / D(18));
     gus.rotation.set(0, Math.atan2(-Math.cos(a + 0.75), Math.sin(a + 0.75)) + Math.sin(u * 2.4) * 0.1, 0);
-    gus.userData.flap(t, u < 0.45 || (u > 1.3 && u < 1.8) || (u > 2.5 && u < 2.9)); gus.position.y += Math.abs(Math.sin(u * 5)) * 0.12 * (u > 0.45 ? 1 : 0);
+    gus.userData.flap(t, u < 0.45 || (u > 0.9 && u < 1.4) || (u > 1.8 && u < 2.3) || (u > 2.7 && u < 3.4)); gus.position.y += Math.abs(Math.sin(u * 5)) * 0.2 * (u > 0.45 ? 1 : 0);
     const rt = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
     bNext.visible = u > 0.5; if (bNext.visible) { bNext.position.set(GX, GY + 0.5, GZ).addScaledVector(rt, 1.9); pop(bNext, t, T0(18) + 0.5); }
   });
@@ -543,7 +553,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(9), (t, u) => ({ pos: V(lerp(190, 208, u), lerp(9, 6.5, u), lerp(84, 64, u)), look: V(211, 4.2, lerp(58, 50, u)) }));
   dir.follow(T0(10), (t, u) => { const cz = lerp(GC.z + 34, GC.z, prog(t, T0(10) + 0.1, 2.4, ease.out)); return { pos: V(lerp(220, 223, u), lerp(6.2, 5.6, u), cz - lerp(9, 6, u)), look: V(228, 4.8, cz + 1) }; });
   // S11-S12 Gus on the egg heap
-  dir.follow(T0(11), (t, u) => { const a = lerp(1.1, -0.6, u), r = lerp(6.4, 5.0, u); return { pos: V(GC.x + Math.sin(a) * r, GC.y + 3.2 - 0.6 * u, GC.z + 0.6 + Math.cos(a) * r), look: V(GC.x + 0.6 * u, GC.y + 1.9, GC.z + 0.6) }; });
+  dir.follow(T0(11), (t, u) => { const g = prog(t, tWhisks, 1.4), a = lerp(0.95, 0.05, u), r = lerp(6.6, 7.8, g); return { pos: V(TRG.x + 0.9 + Math.sin(a) * r, lerp(6.4, 6.0, u) + 0.8 * g, TRG.z + Math.cos(a) * r), look: V(TRG.x + 1.0 + 0.4 * g, lerp(5.6, 7.3, g), TRG.z) }; });
   // S13 the lab bench
   dir.follow(T0(13), (t, u) => { const a = lerp(-1.1, 0.9, u), r = lerp(7.5, 5.8, u); return { pos: V(LAB.x + Math.sin(a) * r, LAB.y + 2.6, LAB.z - Math.cos(a) * r), look: V(LAB.x, LAB.y + 1.9, LAB.z) }; });
   // S14 the 1890 flood
@@ -555,21 +565,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 golden hero rise
   dir.follow(T0(17), (t, u) => ({ pos: V(lerp(40, 70, u), lerp(10, 34, u), lerp(80, 66, u)), look: V(lerp(170, 190, u), lerp(10, 18, u), 0) }));
   // S18 Gus on the parapet: arc in toward him
-  dir.follow(T0(18), (t, u) => { const a = 1.0 - 0.8 * u, d = 6.9 - 0.9 * u; return { pos: V(GX + Math.sin(a) * d, GY + 1.6, GZ + Math.cos(a) * d), look: V(GX, GY + 2.2, GZ) }; });
+  dir.follow(T0(18), (t, u) => { const a = 1.2 - 1.2 * u, d = 7.0 - 1.4 * u; return { pos: V(GX + Math.sin(a) * d, GY + 4.0 - 0.3 * u, GZ + Math.cos(a) * d), look: V(GX, GY + 2.4 - 0.15 * u, GZ) }; }, 50, 0.035);
 
-  const PU = [T0(0) + 2.2, tW1342, T0(3), tW16, T0(6), T0(7) + 0.5, T0(8) + 1.2, T0(11) + 1.5, tCrack, tW2008, tOthers, tW1890, tFall, tW1892, tW516, T0(17) + 0.6];
+  const tPuffP = tWhisks + 0.25;
+  const PU = [T0(0) + 2.2, tW1342, T0(3), tW16, T0(6), T0(7) + 0.5, T0(8) + 1.2, T0(11) + 1.5, tPuffP, tMer, tW2008, tOthers, tW1890, tFall, tW1892, tW516, T0(17) + 0.6];
   dir.punch(PU.filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
-  [T0(0) + 1.2, tW1342, bayRise(15) + 0.9, T0(5) + 0.6, tNose + 0.3, T0(8) + 1.2, T0(9) + 1.2, T0(10) + 2.3, T0(11) + 1.7, tStares + 0.2, tW2008, tOthers, tW1890, tW1892, tW516, T0(17) + 0.6, T0(18) + 0.5].filter(x => x != null).forEach(t => sfx.push({ t, type: 'pop' }));
-  sfx.push({ t: T0(3) + 1.6, type: 'thud' }, { t: T0(6) + 1.0, type: 'thud' }, { t: tFall - 0.5, type: 'thud' }, { t: tFall, type: 'thud' }, { t: tCrack + 0.3, type: 'ding' }, { t: T0(5) + 0.35 + 8 * 0.32 + 0.6, type: 'ding' });
+  [T0(0) + 1.2, tW1342, bayRise(15) + 0.9, T0(5) + 0.6, tNose + 0.3, T0(8) + 1.2, T0(9) + 1.2, T0(10) + 2.3, T0(11) + 1.5, tWhisks + 1.15, tW2008, tOthers, tW1890, tW1892, tW516, T0(17) + 0.6, T0(18) + 0.5].filter(x => x != null).forEach(t => sfx.push({ t, type: 'pop' }));
+  sfx.push({ t: T0(3) + 1.6, type: 'thud' }, { t: T0(6) + 1.0, type: 'thud' }, { t: tFall - 0.5, type: 'thud' }, { t: tFall, type: 'thud' }, { t: tWhisks + 0.15, type: 'thud' }, { t: tMer, type: 'ding' }, { t: T0(5) + 0.35 + 8 * 0.32 + 0.6, type: 'ding' });
   for (let i = 0; i < NB; i += 3) sfx.push({ t: bayRise(i) + 0.4, type: 'thud' });
 
   // camera clearance checks for the close shots
   scene.updateMatrixWorld(true);
   const occ = []; bridge.traverse(o => o.isMesh && occ.push(o));
-  if (!kit.isClear(occ, [GX + Math.sin(1.0) * 6.9, GY + 2, GZ + Math.cos(1.0) * 6.9], [GX, GY + 0.6, GZ], 0.5)) console.error('charles: final Gus shot blocked');
+  if (!kit.isClear(occ, [GX + Math.sin(1.2) * 7.0, GY + 4.0, GZ + Math.cos(1.2) * 7.0], [GX, GY + 0.6, GZ], 0.5)) console.error('charles: final Gus shot blocked');
   if (!kit.isClear(occ, [xk + 24, 4.5, 36], [xk, 7, 5.6], 0.5)) console.error('charles: S5 arch shot blocked');
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });

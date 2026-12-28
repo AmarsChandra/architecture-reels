@@ -1,6 +1,6 @@
 # All videos
 
-432 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+433 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -75,6 +75,7 @@
 | [Chand Baori](videos/chand-baori.mp4) | Abhaneri (Dausa district, Rajasthan, India) | 8th-9th century CE (estimated from style and the neighbouring Harshat Mata Temple) | 79 s | [source](buildings/chand-baori/) |
 | [Chankillo solar observatory (Chankillo Archaeoastronomical Complex)](videos/chankillo.mp4) | Casma Valley, Ancash, Peru | c. 250-200 BC | 80 s | [source](buildings/chankillo/) |
 | [Channel Tunnel](videos/channel-tunnel.mp4) | Folkestone (UK) to Coquelles near Calais (France) | 1994 | 79 s | [source](buildings/channel-tunnel/) |
+| [Chapel Bridge (Kapellbruecke) and Water Tower (Wasserturm)](videos/lucerne-chapel-bridge.mp4) | Lucerne, Switzerland | 1365 | 80 s | [source](buildings/lucerne-chapel-bridge/) |
 | [Chateau de Chambord](videos/chateau-de-chambord.mp4) | Chambord, Loire Valley (Loir-et-Cher), France | 1519 | 80 s | [source](buildings/chateau-de-chambord/) |
 | [Chemosphere (Malin House)](videos/chemosphere.mp4) | Los Angeles, California, USA | 1960 | 80 s | [source](buildings/chemosphere/) |
 | [Chesapeake Bay Bridge-Tunnel (Lucius J. Kellam Jr. Bridge-Tunnel)](videos/chesapeake-bay-bridge-tunnel.mp4) | Mouth of the Chesapeake Bay, Virginia (Virginia Beach to the Eastern Shore) | 1964 | 80 s | [source](buildings/chesapeake-bay-bridge-tunnel/) |

@@ -1,0 +1,24 @@
+{
+ "building": "Battersea Power Station",
+ "city": "London",
+ "architect": "J. Theo Halliday (engineering/structure, London Power Company); Giles Gilbert Scott (consulting architect for the exterior)",
+ "year": 1955,
+ "facts": [
+  {"claim": "Coal-fired power station on the south bank of the Thames at Nine Elms, Battersea, London; site chosen for river access (coal delivery and cooling water)", "source": "https://en.wikipedia.org/wiki/Battersea_Power_Station ; https://historicengland.org.uk/listing/the-list/list-entry/1357620"},
+  {"claim": "Public concern about pollution from a huge power station in central London; gas-washing developed in response to concern over sulphur pollution", "source": "https://vauxhallhistory.org/battersea-power-station/ ; https://discovery.ucl.ac.uk/10201582/1/Chapter%209%20Battersea%20Power%20Station.pdf"},
+  {"claim": "Burned about a million tons of coal a year, mostly delivered by colliers (ships) on the Thames from South Wales and Tyneside", "value": 1000000, "source": "https://www.historytoday.com/node/49574 ; https://www.imeche.org/news/news-article/powerful-landmark"},
+  {"claim": "Steel frame (built by Sir William Arrol and Co) clad in brick; steel frame construction began 1930", "source": "https://www.gracesguide.co.uk/Battersea_Power_Station ; https://en.wikipedia.org/wiki/Battersea_Power_Station"},
+  {"claim": "About six million bricks used in the original building", "value": 6000000, "value_spoken": "six million", "source": "https://batterseapowerstation.co.uk/news/bricks/ ; https://brick.org.uk/brick-bulletin/battersea-power-station"},
+  {"claim": "Giles Gilbert Scott commissioned in 1929 as consulting architect to refashion the exterior; Art Deco detailing; Control Room A has an Art Deco interior", "value": 1929, "source": "https://historicengland.org.uk/listing/the-list/list-entry/1357620"},
+  {"claim": "Chimneys designed as fluted classical (Doric) columns on stepped pedestals", "source": "https://historicengland.org.uk/listing/the-list/list-entry/1357620 ; https://wandsworth.gov.uk/business-and-licensing/regeneration-projects/nine-elms/history-of-battersea-power-station/"},
+  {"claim": "Described as a 'temple of power' and cathedral-like; one of the largest brick buildings in Europe/the world (hedged in script as 'some called it')", "source": "https://www.historytoday.com/node/49574 ; https://en.wikipedia.org/wiki/Battersea_Power_Station"},
+  {"claim": "Gas-washing towers beneath the chimneys sprayed the flue gases with water to remove sulphur; one account says more than 90 percent was removed (script says 'most')", "value": 90, "source": "https://vauxhallhistory.org/battersea-power-station/ ; https://batterseapowerstation.co.uk/about/heritage-history/"},
+  {"claim": "Built as two stations in one building: Station A 1929-1935 (two chimneys), Station B 1937-1955 (two more chimneys); fourth chimney completed 1955", "value": 1955, "value_chimneys": 4, "value_pairs": 2, "source": "https://discovery.ucl.ac.uk/10201582/1/Chapter%209%20Battersea%20Power%20Station.pdf ; https://www.designingbuildings.co.uk/wiki/Battersea_power_station"},
+  {"claim": "Top of the western pair of chimneys is 101 m from the ground (chimneys 50 m on wash towers 51 m)", "value": 101, "source": "https://batterseapowerstation.co.uk/about/heritage-history/"},
+  {"claim": "Spare heat piped under the Thames to heat homes in Pimlico", "source": "https://batterseapowerstation.co.uk/about/heritage-history/"},
+  {"claim": "Station A closed March 1975; Station B stopped generating in October 1983; building then stood empty/derelict for decades", "value": 1983, "source": "https://en.wikipedia.org/wiki/Battersea_Power_Station ; https://historicengland.org.uk/listing/the-list/list-entry/1357620"},
+  {"claim": "All four chimneys were dismantled (from 2014) because they were structurally unsafe, and rebuilt 2015-2017 visibly identical with improved concrete and reinforcement", "value": 4, "source": "https://www.constructionenquirer.com/2017/06/05/two-year-rebuild-complete-of-battersea-chimneys/ ; https://www.designboom.com/architecture/battersea-power-station-dismantling-chimneys-08-20-2014/"},
+  {"claim": "Redeveloped into homes, shops, restaurants and offices; opened to the public in 2022 (no brand names used in script)", "source": "https://en.wikipedia.org/wiki/Battersea_Power_Station"},
+  {"claim": "Gus gag (fiction): 'fluted' chimneys -> Gus tries to play one like a flute", "source": "gag, not a factual claim"}
+ ]
+}
