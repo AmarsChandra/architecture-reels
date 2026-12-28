@@ -1,0 +1,19 @@
+{
+  "title": "Lujon",
+  "artist": "Henry Mancini",
+  "label": "RCA Victor",
+  "year": "1961",
+  "genre": "Lounge",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/370999901",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1961-01-01"
+}
