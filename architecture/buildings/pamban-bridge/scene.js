@@ -240,7 +240,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const g = new THREE.Group(); scene.add(g);
     kit.box(g, [1.2, 0.32, 0.38], 0xf6f6f2, [0, 0, 0], { center: true }); kit.box(g, [0.3, 0.12, 0.24], 0xf2b632, [0.7, 0, 0], { center: true });
     const wl = []; for (const sd of [1, -1]) { const pv = new THREE.Group(); pv.position.set(0, 0.1, 0.18 * sd); g.add(pv); const w = kit.box(pv, [0.55, 0.05, 1.4], 0xe9e9e4, [0, 0, 0.7 * sd], { center: true }); w.castShadow = false; pv.userData.sd = sd; wl.push(pv); }
-    gulls.push({ g, wl, ph: n * 0.83, r: 14 + (n % 5) * 6, y: 9 + (n % 4) * 4, cx: n < 8 ? -70 : -60, cz: n < 8 ? 22 : ZN - 20, v: 0.35 + (n % 3) * 0.08 });
+    gulls.push({ g, wl, ph: n * 0.83, r: n < 8 ? 14 + (n % 5) * 6 : 6 + (n % 5) * 3.5, y: n < 8 ? 9 + (n % 4) * 4 : 11 + (n % 4) * 2.5, cx: n < 8 ? -70 : -77, cz: n < 8 ? 22 : ZN + 10, v: 0.35 + (n % 3) * 0.08 });
   }
 
   // ---------------- storm: dark dome, rain, spray ----------------
@@ -253,6 +253,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const spray = []; const rsp = rng(91);
   for (let n = 0; n < 90; n++) { const m = kit.box(scene, [0.6, 0.6, 0.6], 0xf4fbff, [0, 0, 0], { center: true }); m.castShadow = false; spray.push({ m, x: -150 + rsp() * 120, ph: rsp(), h: 3 + rsp() * 5 }); }
 
+  const hookSpray = new THREE.Group(); scene.add(hookSpray);
+  const hsd = []; const rh = rng(17);
+  for (let n = 0; n < 340; n++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.8), rainMat); hookSpray.add(m); hsd.push({ m, x: (rh() < 0.5 ? -1 : 1) * (0.8 + rh() * 6), y: -4.5 + rh() * 5, ph: rh() }); }
+  const hookGulls = [];
+  for (let n = 0; n < 7; n++) {
+    const g = new THREE.Group(); hookSpray.add(g);
+    kit.box(g, [0.38, 0.32, 1.2], 0xf6f6f2, [0, 0, 0], { center: true }); kit.box(g, [0.24, 0.12, 0.3], 0xf2b632, [0, 0, -0.7], { center: true });
+    const wl = []; for (const sd of [1, -1]) { const pv = new THREE.Group(); pv.position.set(0.18 * sd, 0.1, 0); g.add(pv); const w = kit.box(pv, [1.4, 0.05, 0.55], 0xe9e9e4, [0.7 * sd, 0, 0], { center: true }); w.castShadow = false; pv.userData.sd = sd; wl.push(pv); }
+    hookGulls.push({ g, wl, x: [-2.6, 2.2, -1.2, 3.0, -3.2, 1.0, 0.2][n], y: [0.9, 1.6, -0.6, 0.4, 2.0, 1.2, -1.2][n], ph: n / 7 });
+  }
   // ---------------- Gus (gag + ending) ----------------
   const gusYaw = new THREE.Group(); scene.add(gusYaw);
   const gus = kit.pigeon(gusYaw, 1.3);
@@ -388,8 +398,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     leafMat.emissive.setHex(0xff8a2b); leafMat.emissiveIntensity = glow * 0.6;
     glowSeam.visible = t >= wSplit - 0.1 && t < T0(6); glowSeam.material.opacity = 0.5 + 0.4 * Math.sin(t * 14); glowSeam.position.y = 2 + leafTh(t) * 10;
     crankG.visible = t >= T0(7) && t < T0(8);
-    wheels.forEach((w, n) => (w.rotation.z = -(t - T0(7)) * 3.2 - n));
-    workers.forEach(w => { w.p.rotation.z = 0.18 * Math.sin((t - T0(7)) * 3.2 + w.ph); w.p.position.y = 4.2 + Math.abs(Math.sin((t - T0(7)) * 3.2 + w.ph)) * 0.08; });
+    wheels.forEach((w, n) => (w.rotation.z = -(t - T0(7)) * 5 - n));
+    workers.forEach(w => { w.p.rotation.z = 0.35 * Math.sin((t - T0(7)) * 5 + w.ph); w.p.position.y = 4.2 + Math.abs(Math.sin((t - T0(7)) * 5 + w.ph)) * 0.15; });
     // girders: rust (S8), fall (S9), fly back (S10)
     const fall0 = wGird - 0.4;
     oldSegs.forEach(sg => {
@@ -480,7 +490,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = prog(t, T0(18) + 1.2, 1.4, ease.out);
       gusEnd.position.set(GT.x + lerp(20, 0, k), GT.y + lerp(14, 0, k) + (k > 0.98 ? Math.abs(Math.sin(t * 6)) * 0.1 : 0), GT.z + lerp(-12, 0, k));
       gusEnd.rotation.y = lerp(-1.5, 0.75, k) + (k > 0.98 ? Math.sin(t * 2.2) * 0.15 : 0);
-      gusEnd.userData.flap(t, k < 0.98 || (t > T0(19) + 0.1 && t < T0(19) + 0.7) || (t > T0(19) + 1.4 && t < T0(19) + 2.0));
+      gusEnd.userData.flap(t, k < 0.98 || (t > T0(19) && t < T0(19) + 0.9) || (t > T0(19) + 1.2 && t < T0(19) + 2.1) || (t > T0(19) + 2.4 && t < T0(19) + 3.1));
       if (k > 0.98) gusEnd.position.y += Math.max(0, Math.sin((t - T0(19)) * 2.6)) * 0.4;
     }
     showAt(nextB, t, T0(19) + 0.4, 1e9);
@@ -490,17 +500,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera));
   const B = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
-  dir.follow(0, (t, u) => { const k = ease.out(u) * 0.6 + u * 0.4; return { pos: [lerp(-160, -40, k), 2.1 + Math.sin(t * 2) * 0.25, lerp(24, 22, k)], look: [lerp(-110, 30, k), 1.8, lerp(22, 8, k)] }; }, 56)        // S0 skim the sea past fishing boats
-    .follow(T0(1), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-46, -24, k), lerp(3, 5, k), lerp(62, 44, k)], look: [lerp(-10, 0, k), lerp(10, 18, k), 0] }; })                                        // S1 high bridge rises, ship under
+  dir.follow(0, (t, u) => { const d = ease.out(clamp(t / 1.5)), x = lerp(-178, -35, u * 0.85 + ease.out(u) * 0.15), bob = d * Math.sin(t * 7) * 0.9; return { pos: [x, lerp(48, 2.3, d) + bob, lerp(40, 22, d)], look: [x + lerp(22, 60, d), lerp(0, 1.5, d) + Math.sin(t * 7 + 0.8) * 2.2 * d, lerp(22, 14, d) + 26 * Math.sin(t * 3.6) * d] }; }, 58)        // S0 dive to the sea, skim past boats
+    .follow(T0(1), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-70, -14, k), lerp(2.5, 7, k), lerp(40, 22, k)], look: [lerp(-20, 0, k), lerp(8, 18, k), 0] }; })                                        // S1 high bridge rises, ship under
     .follow(T0(2), (t, u) => {                                                                                                                                                                                      // S2-S3 steep ramp, then the long ramps
-      const k = sm(0.47, 1, u), a = [lerp(150, 140, u * 2), 30, 38], b = [lerp(50, 30, k), lerp(46, 80, k), lerp(46, 70, k)];
-      const la = [118, 14, 0], lb = [lerp(600, 1600, k), 0, 0];
+      const k = sm(0.47, 1, u), u2 = clamp(u * 2.1), tp = nTrain.g.position, a = [tp.x + lerp(-16, 18, u2), tp.y + lerp(10, 6, u2), lerp(22, 12, u2)], b = [lerp(50, 30, k), lerp(46, 80, k), lerp(46, 70, k)];
+      const la = [tp.x - 4, tp.y + 1, 0], lb = [lerp(600, 1600, k), 0, 0];
       return { pos: B(a, b, k), look: B(la, lb, k) };
     })
-    .follow(T0(4), (t, u) => { const a = lerp(0.5, 1.15, u), r = lerp(120, 95, u); return { pos: [Math.sin(a) * r * 0.9, lerp(22, 12, u), Math.cos(a) * r], look: [0, lerp(14, 4, u), 0] }; })                              // S4 sink to low, span glows
-    .follow(T0(5), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-150, -62, k), lerp(6.5, 8, k), lerp(11, 14, k)], look: [lerp(-90, -10, k), lerp(4, 5, k), 0] }; })                                         // S5 along the 1914 girders
+    .follow(T0(4), (t, u) => { const a = lerp(-0.2, 1.7, u), r = lerp(46, 34, u); return { pos: [Math.sin(a) * r, lerp(14, 7, u), Math.cos(a) * r], look: [0, lerp(14, 4, u), 0] }; })                              // S4 sink to low, span glows
+    .follow(T0(5), (t, u) => { const k = ease.inOut(u) * 0.5 + u * 0.5; return { pos: [lerp(-150, -55, k), 5.8, 5.5], look: [lerp(-120, -10, k), 4.2, -1] }; })                                         // S5 along the 1914 girders
     .follow(T0(6), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-27, -20, k), lerp(4.5, 9, k), lerp(11, 16, k)], look: [lerp(-36, -24, k), lerp(3, 12, k), 0] }; })                                             // S6 the rolling heel
-    .follow(T0(7), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-31, -36, k), lerp(7.6, 6.8, k), lerp(11, 9.5, k)], look: [lerp(-38, -40, k), 5.2, 3.6] }; })                                              // S7 crank crew
+    .follow(T0(7), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-30, -45, k), lerp(7.8, 6.6, k), lerp(11.5, 8.5, k)], look: [lerp(-37, -41, k), 5.0, 3.8] }; })                                              // S7 crank crew
     .follow(T0(8), (t, u) => {                                                                                                                                                                                       // S8-S9 storm, girders fall
       const k = sm(0.38, 0.55, u), q = Math.sin(t * 31) * 0.25 * (1 - k * 0.5);
       const a = [lerp(-170, -130, u * 2), 6.5 + q, 6.5], b = [lerp(-36, -46, u), lerp(8, 10, u), lerp(20, 25, u)];
@@ -508,22 +518,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       return { pos: B(a, b, k), look: B(la, lb, k) };
     })
     .follow(T0(10), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-175, -120, k), lerp(8, 10, k), lerp(17, 15, k)], look: [lerp(-110, -40, k), 4.5, 0] }; })                                                     // S10 rebuilt, train, rust
-    .follow(T0(11), (t, u) => { const k = ease.inOut(u) * 0.7 + u * 0.3; return { pos: [lerp(-260, -95, k), lerp(6, 10, k), -12.5], look: [lerp(-200, -20, k), 5, ZN + 2] }; })                                              // S11 new piers march
+    .follow(T0(11), (t, u) => { const k = ease.inOut(u) * 0.7 + u * 0.3; return { pos: [lerp(-260, -90, k), lerp(4.0, 8.5, k), -18], look: [lerp(-215, -30, k), 4.5, ZN + 1] }; })                                              // S11 new piers march
     .follow(T0(12), (t, u) => {                                                                                                                                                                                      // S12-S13 span rises; up to the tower top
       const k = sm(0.5, 0.75, u);
       const a = [lerp(-28, -6, u * 2), lerp(2.6, 4, u * 2), lerp(-64, -56, u * 2)], b = [lerp(-74, -66, u), lerp(40, 34, u), lerp(-58, -52, u)];
       const la = [0, lerp(12, 18, u), ZN], lb = [-TX, lerp(24, 18, u), ZN];
       return { pos: B(a, b, k), look: B(la, lb, k) };
     })
-    .follow(T0(14), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(120, 95, k), lerp(28, 22, k), lerp(-130, -112, k)], look: [0, 12, lerp(-20, 0, k)] }; })                                                   // S14 wide, ship through
+    .follow(T0(14), (t, u) => { const sz = shipZ(t) ?? 0; return { pos: [lerp(22, 18, u), lerp(17, 21, u), sz - 30], look: [0, lerp(17, 20, u), sz + 6] }; })                                                   // S14 ride along the ship under the span
     .follow(T0(15), (t, u) => { const z = gz(t); const k = sm(0.62, 1, u); return { pos: [lerp(14.8, 18.5, k), lerp(5.5, 7, k), z + lerp(1.2, -1, k)], look: [8, lerp(5.7, 7.5, k), z + lerp(0.3, -5, k)] }; }, 54)                                                                             // S15 Gus limbo
     .follow(T0(16), (t, u) => { const k = prog(t, wSteel - 0.6, 0.9, ease.inOut); return { pos: [lerp(-20 - 3 * u, -33, k), lerp(4.6, 3.4, k), lerp(ZN - 9, ZN - 17, k)], look: [lerp(-24 - 2 * u, -40, k), lerp(6.4, 2.4, k), lerp(ZN - 3.7, ZN, k)] }; })     // S16 coatings, rebar
     .follow(T0(17), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-92, -72, k), lerp(13, 15, k), lerp(16, 12, k)], look: [lerp(-46, -30, k), 6, -14] }; })                                                          // S17 train on the new bridge, +3 m
-    .add({ t0: T0(18), orbit: { center: [0, 8, -14], radius: 120, radius2: 100, height: 22, height2: 16, a0: 0.5, a1: 0.95, lookY: 6 }, push: 0, drift: 0 })                                                          // S18 golden reveal
+    .add({ t0: T0(18), orbit: { center: [0, 8, -14], radius: 85, radius2: 65, height: 16, height2: 11, a0: 0.2, a1: 1.25, lookY: 8 }, push: 0, drift: 0 })                                                          // S18 golden reveal
     .follow(T0(19), (t, u) => {                                                                                                                                                                                      // S19 Gus CTA
-      const d = lerp(18, 15.5, u), a = lerp(Math.PI + 0.45, Math.PI + 0.1, u), c = new THREE.Vector3(GT.x, GT.y + 1.15, GT.z);
+      const d = lerp(17, 15.5, u), a = lerp(Math.PI + 0.75, Math.PI - 0.05, u), c = new THREE.Vector3(GT.x, GT.y + 1.15, GT.z);
       return { pos: [c.x + Math.sin(a) * d, c.y + 0.6, c.z + Math.cos(a) * d], look: [c.x, c.y + 0.31 * d, c.z] };
     });
+  { const ap = dir.apply; dir.apply = t => { const i = ap(t); if (t < T0(1)) camera.rotateZ(0.22 * Math.sin(t * 3.6 + 0.9) * clamp(t / 1.2)); return i; }; }
   dir.punch([wSea, wHigh, wGently, wCost, wMove, w1914, wHeel, w16, w45, wCyc, w1964, wHeld, wCentury, w2km, w99, w70, w17, w6, wFirst, wLimbo, wLayer, w2025, w3m, T0(18) + 0.3].map(t => ({ t, amount: 6 })));
 
   // sound cues
@@ -540,6 +551,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), tanV = tanH * 16 / 9, Dd = 40;
     huds.forEach(h => { if (!h.o.visible) return; h.o.position.copy(camera.position).addScaledVector(fwd, Dd).addScaledVector(up, h.y * Dd * tanV).addScaledVector(right, h.x * Dd * tanH); });
     if (nextB.visible) nextB.position.copy(gusEnd.position).add(new THREE.Vector3(0, 2.6, 0)).addScaledVector(right, 1.6);
+    hookSpray.visible = t < T0(1);
+    if (hookSpray.visible) { hookSpray.position.copy(camera.position); hookSpray.quaternion.copy(camera.quaternion); hsd.forEach(d => { const u = (t * 1.9 + d.ph) % 1; d.m.position.set(d.x * (0.3 + u), d.y + 1.2 * Math.sin(u * Math.PI), -24 + 21.5 * u); }); hookGulls.forEach(g => { const u = (t * 0.55 + g.ph) % 1; g.g.position.set(g.x * (0.6 + 0.6 * u), g.y + Math.sin(t * 3 + g.ph * 6) * 0.3, -26 + 27 * u); g.g.rotation.set(0, Math.PI, Math.sin(t * 2 + g.ph * 9) * 0.3); g.wl.forEach(w => (w.rotation.z = w.userData.sd * Math.sin(t * 11 + g.ph * 7) * 0.8)); }); }
     if (rain.visible) {
       rain.position.copy(camera.position); rain.quaternion.copy(camera.quaternion);
       drops.forEach(d => { const u = (t * 2.2 + d.ph) % 1; d.m.position.set(d.x * (0.4 + 0.6 * (-d.z / 24)), 9 - 18 * u, d.z); d.m.rotation.z = 0.3; });
