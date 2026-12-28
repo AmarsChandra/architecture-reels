@@ -34,7 +34,7 @@ export function rippleTexture() {
   let seed = 11; const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   for (let n = 0; n < 160; n++) {
     const x = r() * 256, y = r() * 256, w = 10 + r() * 30, light = r() > 0.45;
-    g.strokeStyle = light ? 'rgba(255,255,255,0.95)' : 'rgba(140,150,140,0.55)'; g.lineWidth = 2 + r() * 3; g.lineCap = 'round';
+    g.strokeStyle = light ? 'rgba(255,255,255,1)' : 'rgba(70,90,80,0.8)'; g.lineWidth = 3 + r() * 4; g.lineCap = 'round';
     for (const dx of [-256, 0, 256]) for (const dy of [-256, 0, 256]) { g.beginPath(); g.moveTo(x + dx, y + dy); g.quadraticCurveTo(x + dx + w / 2, y + dy - 4, x + dx + w, y + dy); g.stroke(); }
   }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(140, 140); t.anisotropy = 4;
@@ -202,4 +202,13 @@ export function bandCheck(THREE, scene, camera, tag = '') {
       if (bot > 0.43 && top < 0.57) { const k = (o.userData.name || '?') + '@' + Math.floor(t * 2) / 2; if (!seen.has(k)) { seen.add(k); console.error(`BAND ${tag} ${o.userData.name || '?'} t=${t.toFixed(1)} ${(top * 100).toFixed(0)}-${(bot * 100).toFixed(0)}%`); } }
     });
   };
+}
+
+// high-contrast speckle texture (rock, clay, magma) for studio surfaces
+export function speckleTexture(base, dots, n = 260, seed = 3, rep = 4) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+  let sd = seed; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  for (let k = 0; k < n; k++) { g.fillStyle = dots[k % dots.length]; const x = r() * 256, y = r() * 256, w = 6 + r() * 20, h = 4 + r() * 12; g.beginPath(); g.ellipse(x, y, w / 2, h / 2, r() * 3, 0, Math.PI * 2); g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); return t;
 }

@@ -1,6 +1,6 @@
 // Bixby Creek Bridge — scene + shot list. One block per script sentence (T0(i) = start of sentence i).
 // 1 unit = 1 m. Bridge along X (deck top y = 0), canyon along Z, Pacific towards +Z, creek 84 m below.
-import { XS, YS, YCR, XE, FLOOR, SEA, DECK_W, PADY, sm, archY, ribD, archSlope, coast, xr, height, roadY, dirtY, terrain, conifers, beams, withFollow, truck, seaLion } from './lib.js';
+import { XS, YS, YCR, XE, FLOOR, SEA, DECK_W, PADY, sm, archY, ribD, archSlope, coast, xr, height, roadY, dirtY, terrain, conifers, beams, withFollow, truck } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, setGolden } = stage;
@@ -40,6 +40,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (y < SEA + 6 || jz > coast(jx) - 6) continue;
     if (Math.abs(jz) < 14 && Math.abs(jx) < 300) continue;                    // bridge, falsework, highway
     if (jx > -190 && jx < -90 && jz > -4 && jz < 60) continue;               // viewpoint turnout
+    if (Math.abs(jx) < 62 && Math.abs(jz) < 32) continue;                     // clear sightlines under the bridge
+    if (jx > 105 && jx < 180 && jz > -55 && jz < -8) continue;               // east-rim camera (S12)
+    if (Math.hypot(jx - (xr(-150) + 5), jz - (-150 + 9)) < 13) continue;       // hook end framing at the stuck car
     const sl = Math.abs(height(jx + 2, jz) - height(jx - 2, jz)) + Math.abs(height(jx, jz + 2) - height(jx, jz - 2));
     if (sl > 5) continue;
     const dRoad = jz < -4 && jz > -360 ? Math.abs(jx - xr(jz)) : 99;
@@ -202,20 +205,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const convoy = []; for (let n = 0; n < 6; n++) { const tr = truck(kit, scene, [0x4f8fd6, 0x6cc3a0, 0xe86a5c][n % 3]); convoy.push(tr); }
   const ghostRod = kit.rod(scene, [-20, FLOOR, -9], [-20, cableY(-20), -9], 0.5, 0, { material: rodMat });
 
-  // ---------------- S13 Gus surfs, sea lions ----------------
+  // ---------------- S13 Gus leads the first tour of the deck ----------------
   const gus = kit.pigeon(scene, 1.5);
-  const plank = kit.box(scene, [3.2, 0.22, 0.9], 0x9b7448, [0, 0, 0], { center: true });
-  const waveMat = kit.mat(0x5fb0d4, { roughness: 0.3, unique: true });
-  const wave = new THREE.Group(); scene.add(wave);
-  const wv = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 70, 14, 1, false, 0, Math.PI), waveMat); wv.rotation.z = Math.PI / 2; wv.rotation.y = 0; wave.add(wv);
-  const foam = []; for (let n = 0; n < 40; n++) { const m = kit.box(wave, [1.4, 0.5, 1.0], 0xffffff, [-34 + n * 1.75, 3.1, 0.6], { center: true }); m.castShadow = false; foam.push(m); }
-  const lions = [];
-  for (let n = 0; n < 5; n++) {
-    const x = [-13, -8, 6, 11, 16][n], z = 30 + (n % 2) * 3, ry = SEA + 0.4 + (n % 2) * 0.8;
-    const rk = new THREE.Mesh(new THREE.IcosahedronGeometry(2.6, 0), kit.mat(0x7d7366)); rk.position.set(x, ry - 1.4, z); rk.scale.set(1.3, 0.7, 1); scene.add(rk);
-    const L = seaLion(kit, scene, 1.25); L.g.position.set(x, ry, z); L.g.rotation.y = 2.4 + n * 0.15; lions.push(L);
-  }
-  const arf = kit.bubble(scene, 'ARF! ARF!', [0, 0, 0], 3.4);
+  const flag = new THREE.Group(); gus.add(flag); flag.position.set(0.35, 0.9, 0.55);
+  kit.rod(flag, [0, 0, 0], [0, 2.6, 0], 0.05, 0x6b4a2e);
+  const cloth = kit.box(flag, [0.9, 0.6, 0.05], 0xe8402f, [0.45, 2.0, 0]); kit.box(flag, [0.9, 0.2, 0.06], 0xf2c14e, [0.45, 2.2, 0]);
+  const crew = []; const rcw = rng(19);
+  for (let n = 0; n < 22; n++) { const p = kit.person(scene, [0, 0, 0], 1); if (n % 3 === 0) kit.box(p, [0.55, 0.22, 0.55], 0xf2c14e, [0, 1.62, 0]); crew.push({ p, off: 3.2 + n * 1.25 + rcw() * 0.4, dz: (n % 2 ? -0.7 : 0.7) + (rcw() - 0.5) * 0.4, ph: rcw() * 6 }); }
+  const thisWay = kit.bubble(scene, 'This way!', [0, 0, 0], 1.6);
 
   // ---------------- S14-S15 opening day, viewpoint ----------------
   const ribbon = [-1, 1].map(s => { const g = new THREE.Group(); g.position.set(0, 1.0, s * 3.6); scene.add(g); kit.box(g, [0.25, 0.3, 3.6], 0xe8402f, [0, 0, -s * 1.8], { center: true }); return g; });
@@ -276,7 +273,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wScaf = tw(/scaffold/i, 10, T0(10) + 1.5), wBF = tw(/300|three/i, 10, T0(10) + 2.4);
   const wBuck = tw(/buckets/i, 11, T0(11) + 2.2), w90 = tw(/90|ninety/i, 11, T0(11) + 3.6);
   const w825 = tw(/825|eight/i, 12, T0(12) + 0.1), wDown = tw(/down/i, 12, T0(12) + 2.9);
-  const wSurf = tw(/surfs/i, 13, T0(13) + 1.4), wApp = tw(/applaud/i, 13, T0(13) + 3.9);
+  const wWave = tw(/waving/i, 13, T0(13) + 2.3), wFlag = tw(/flag/i, 13, T0(13) + 2.9), wTow = tw(/tow/i, 13, T0(13) + 4.4);
   const w1932 = tw(/1932|nineteen/i, 14, T0(14) + 1.7), w200 = tw(/200|two/i, 14, T0(14) + 3.3);
   const wQuake = tw(/earthquake/i, 15, T0(15) + 1.4), wStare = tw(/stare/i, 15, T0(15) + 3.8);
   hud(lblCut, wWinter - 0.1, T0(1), 0.6);
@@ -302,8 +299,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tDrop = wDown - 0.6;
   const tBuilt = tDrop + 1.6;
   const tWave0 = T0(13), tWaveD = D(13) + 0.1;
-  const zWave = t => lerp(98, 40, clamp((t - tWave0) / tWaveD));
-  const gx = t => 1 + 4 * Math.sin((t - tWave0) * 1.4);
+  const GZ = 1.6;
+  const gx = t => lerp(-62, -8, clamp((t - tWave0) / tWaveD));
   on(t => {
     setGolden(prog(t, T0(16) - 0.2, 1.4));
     const golden = t >= T0(16);
@@ -378,7 +375,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       b.grp.position.y = 4 * (1 - inK) - 70 * dropK * dropK;
     });
     // S11 aerial cable + buckets
-    const cabOn = t >= T0(10) && t < tBuilt;
+    const cabOn = t >= T0(10) && t < Math.min(tBuilt, T0(13));
     aerial.forEach(a => (a.visible = cabOn)); towers.forEach(g => (g.visible = cabOn || (t >= T0(6) && t < T0(7))));
     buckets.forEach((b, n) => {
       const u = (t - b.st) / 2.2, tip = clamp((t - b.st - 2.2) / 0.35);
@@ -392,20 +389,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S12 convoy along the highway approach
     convoy.forEach((c, n) => { c.g.visible = t >= T0(12) && t < T0(13); const x = 200 - (t - T0(12)) * 20 + n * 13; c.g.position.set(x, roadY(x), 1.8); c.g.rotation.y = Math.PI; c.bed.rotation.z = 0; });
 
-    // S13 Gus surfs
-    const surfOn = t >= T0(13) && t < T0(14);
-    wave.visible = surfOn; gus.visible = surfOn; plank.visible = surfOn;
-    if (surfOn) {
-      const zw = zWave(t), x = gx(t), k = clamp((t - tWave0) / tWaveD);
-      wave.position.set(0, SEA - 1.6 + 0.8 * Math.sin(k * Math.PI), zw);
-      foam.forEach((f, n) => { f.position.y = 3.0 + Math.sin(t * 8 + n) * 0.35; f.rotation.y = t * 2 + n; });
-      plank.position.set(x, SEA + 2.0 + Math.sin(t * 5) * 0.15, zw - 1.8); plank.rotation.set(0.2 * Math.sin(t * 3), Math.PI / 2 + 0.3 * Math.cos((t - tWave0) * 1.4), -0.18);
-      gus.position.set(x, SEA + 2.15 + Math.sin(t * 5) * 0.15, zw - 1.8); gus.rotation.set(0, Math.PI / 2 + 0.35 * Math.cos((t - tWave0) * 1.4) + 0.6, Math.sin(t * 4) * 0.1);
-      gus.userData.flap(t, false); gus.children.forEach(c => { if (c.userData.side) c.rotation.x = c.userData.side * (0.9 + 0.3 * Math.sin(t * 6)); });
+    // S13 Gus leads the first tour across the new deck, flag up, crew in tow
+    const tourOn = t >= T0(13) && t < T0(14);
+    gus.visible = tourOn;
+    if (tourOn) {
+      const x = gx(t), hop = Math.abs(Math.sin(t * 9)) * 0.25;
+      gus.position.set(x, 0.05 + hop, GZ); gus.rotation.set(0, 0.25 * Math.sin(t * 4.5) - 0.35, 0);
+      gus.userData.flap(t, false); flag.rotation.z = 0.25 * Math.sin(t * 6); cloth.rotation.y = 0.4 * Math.sin(t * 11);
     }
-    lions.forEach((Lr, n) => { const clap = t >= wApp - 0.6 && t < T0(14) ? Math.abs(Math.sin(t * 12 + n)) : 0.1; Lr.flips.forEach(f => (f.rotation.x = f.userData.sd * (-0.2 + 1.2 * clap))); Lr.neck.rotation.z = 0.15 * Math.sin(t * 3 + n) + (clap > 0.2 ? 0.25 : 0); });
-    showAt(arf, t, wApp - 0.3, T0(14));
-    if (arf.visible) arf.position.set(-11, SEA + 6.5, 31);
+    crew.forEach((c, n) => { c.p.visible = tourOn; if (tourOn) { c.p.position.set(gx(t) - c.off, Math.abs(Math.sin(t * 8 + c.ph)) * 0.18, GZ - 1.2 + c.dz); c.p.rotation.z = 0.06 * Math.sin(t * 8 + c.ph); } });
+    showAt(thisWay, t, wWave - 0.2, T0(14));
+    if (thisWay.visible) thisWay.position.set(gx(t) + 0.8, 4.2, GZ);
 
     // S14 opening day
     const cut = prog(t, T0(14) + 0.9, 0.5, ease.out);
@@ -451,25 +445,25 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(7), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-72, 56, k), lerp(-55, -52, k), lerp(38, 26, k)], look: [lerp(-24, 20, k), lerp(-28, -20, k), 0] }; })     // S7 fly under the arch
     .follow(T0(8), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(70, 16, k), lerp(-62, -2, k), lerp(56, 34, k)], look: [lerp(10, -8, k), lerp(-30, -6, k), 0] }; })                    // S8 columns + deck
     .follow(T0(9), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-34, -12, k), lerp(10, -66, k), lerp(34, 30, k)], look: [lerp(-6, 4, k), lerp(-30, -80, k), 0] }; })       // S9 dive through the ghost
-    .follow(T0(10), (t, u) => { const k = ease.inOut(u), y = lerp(-78, -16, k); return { pos: [lerp(36, 20, k), y + 4, lerp(24, 22, k)], look: [lerp(8, 0, k), y + 1, 0] }; })        // S10 falsework rises
+    .follow(T0(10), (t, u) => { const k = ease.inOut(u), y = lerp(-77, -16, k); return { pos: [lerp(10, 24, k), y + 5, lerp(26, 24, k)], look: [lerp(-6, 0, k), y + 2, 0] }; })        // S10 falsework rises
     .follow(T0(11), (t, u) => { const hxx = lerp(-130, -14, ease.out(clamp((t - T0(11)) / (D(11) + 0.2)))), y = cableY(hxx); return { pos: [hxx - 12, y + 3, 17], look: [hxx + 8, y - 22, 0] }; })   // S11 ride along with a bucket
     .follow(T0(12), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(160, 122, k), lerp(14, 24, k), lerp(-22, -36, k)], look: [lerp(70, 0, k), lerp(-8, -34, k), 0] }; })    // S12 convoy, falsework drops
-    .follow(T0(13), (t, u) => { const zw = zWave(t), x = gx(t); return { pos: [x + lerp(6, 4, u), SEA + 3.6, zw + lerp(12, 11, u)], look: [x - 3, SEA + 12, zw - 24] }; })            // S13 Gus surfs
+    .follow(T0(13), (t, u) => { const x = gx(t); return { pos: [x + lerp(9, 5, u), lerp(5.2, 4.4, u), lerp(10, 8.5, u)], look: [x - 2.5, 2.0, 0.5] }; })            // S13 Gus leads the tour
     .follow(T0(14), (t, u) => { const x = lerp(-34, -4, u); return { pos: [x, lerp(2.0, 3.2, u), -2.8], look: [x + 20, 2.2, 0.6] }; })                                                        // S14 opening day on the deck
     .follow(T0(15), (t, u) => {                                                                                                                                                   // S15 quake, viewpoint
       const q = t < wQuake + 1.6 ? 0.5 * (1 - prog(t, wQuake + 0.6, 1.0)) : 0, sx = Math.sin(t * 37) * q, sy = Math.cos(t * 43) * q;
-      const k = ease.inOut(u); return { pos: [lerp(-127, -120, k) + sx, padY + 2.4 + sy, lerp(29, 36, k)], look: [lerp(-40, -10, k), lerp(-22, -28, k), 0] };
+      const k = ease.inOut(u); return { pos: [lerp(-127, -120, k) + sx, padY + 5 + sy, lerp(29, 36, k)], look: [lerp(-40, -10, k), lerp(-22, -28, k), 0] };
     })
     .follow(T0(16), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(70, 30, k), lerp(-56, -18, k), lerp(170, 120, k)], look: [0, lerp(-34, -20, k), 0] }; })            // S16 golden reveal
     .follow(T0(17), (t, u) => {                                                                                                                                                   // S17 Gus CTA
       const d = lerp(18, 15, u), a = lerp(-2.25, -0.95, ease.inOut(u)), c = new THREE.Vector3(GT.x, GT.y + 1.15, GT.z);
       return { pos: [c.x + Math.sin(a) * d, c.y + 0.6, c.z + Math.cos(a) * d], look: [c.x, c.y + 0.31 * d, c.z] };
     });
-  dir.punch([wWinter, w85, wDam, wCost, wConc, wFlip, wSq, wHund, wFlat, wMould, wBF, w90, w825, wApp, w1932, w200, wQuake, T0(16) + 0.3].map(t => ({ t, amount: 6 })));
+  dir.punch([wWinter, w85, wDam, wCost, wConc, wFlip, wSq, wHund, wFlat, wMould, wBF, w90, w825, wFlag, w1932, w200, wQuake, T0(16) + 0.3].map(t => ({ t, amount: 6 })));
 
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
-  [wWinter, w85, wDam, wCost, wClash, wConc, wColour, wFlip, wSq, wHund, wFlat, wMould, wBF, w90, w825, wApp, w1932, w200, wQuake, T0(16) + 0.3, T0(17) + 0.4].forEach(t => sfx.push({ t, type: 'pop' }));
+  [wWinter, w85, wDam, wCost, wClash, wConc, wColour, wFlip, wSq, wHund, wFlat, wMould, wBF, w90, w825, wFlag, w1932, w200, wQuake, T0(16) + 0.3, T0(17) + 0.4].forEach(t => sfx.push({ t, type: 'pop' }));
   sfx.push({ t: tFill1, type: 'thud' }, { t: tFall + 1.2, type: 'thud' }, { t: wFlip + 1.4, type: 'ding' }, { t: T0(7) + 2.1, type: 'ding' }, { t: tDrop + 1.0, type: 'thud' }, { t: T0(14) + 0.9, type: 'ding' }, { t: wQuake, type: 'thud' });
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
