@@ -1,6 +1,6 @@
 # All videos
 
-466 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+467 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -158,6 +158,7 @@
 | [Gotthard Base Tunnel](videos/gotthard-base-tunnel.mp4) | Swiss Alps, between Erstfeld (canton Uri) and Bodio (canton Ticino), Switzerland | 2016 | 79 s | [source](buildings/gotthard-base-tunnel/) |
 | [Grand Coulee Dam](videos/grand-coulee-dam.mp4) | Columbia River, Washington State (USA) | 1942 | 79 s | [source](buildings/grand-coulee-dam/) |
 | [Grand Lisboa](videos/grand-lisboa.mp4) | Macau | 2008 | 79 s | [source](buildings/grand-lisboa/) |
+| [Great Belt Bridge (Storebaelt fixed link)](videos/great-belt-bridge.mp4) | Great Belt strait between Zealand and Funen, Denmark | 1998 | 84 s | [source](buildings/great-belt-bridge/) |
 | [Great Pyramid of Giza](videos/great-pyramid.mp4) | Giza | c. 2560 BC | 80 s | [source](buildings/great-pyramid/) |
 | [Great Wall of China (Ming wall at Badaling)](videos/great-wall.mp4) | Beijing (Yanqing District) | 1505 | 79 s | [source](buildings/great-wall/) |
 | [Great Zimbabwe (Great Enclosure)](videos/great-zimbabwe.mp4) | near Masvingo, southern Zimbabwe | c. 11th-15th centuries | 78 s | [source](buildings/great-zimbabwe/) |

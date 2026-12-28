@@ -66,7 +66,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rT = rockTex(); rT.repeat.set(12, 1.2); const rockMat = stdMat(0xffffff, { map: rT });
   const rT2 = rockTex(); rT2.repeat.set(5, 1); const caveMat = stdMat(0xffffff, { map: rT2, transparent: true, opacity: 1 });
   const bT = boxTex(); bT.repeat.set(5, 1); const boxMat = stdMat(0xffffff, { map: bT, roughness: 0.85, transparent: true, opacity: 1 });
-  const paveT = canvasTex((g, r, S) => { g.fillStyle = '#d9d2c4'; g.fillRect(0, 0, S, S); for (let y = 0; y < S; y += 32) for (let x = 0; x < S; x += 32) { const v = Math.floor(200 + r() * 40); g.fillStyle = `rgb(${v},${v - 5},${v - 14})`; g.fillRect(x + 1.5, y + 1.5, 29, 29); } }, 4);
+  const paveT = canvasTex((g, r, S) => { g.fillStyle = '#8f887c'; g.fillRect(0, 0, S, S); for (let y = 0; y < S; y += 32) for (let x = 0; x < S; x += 32) { const v = Math.floor(165 + r() * 75); g.fillStyle = `rgb(${v},${v - 6},${v - 16})`; g.fillRect(x + 2.5, y + 2.5, 27, 27); } }, 4);
   paveT.repeat.set(10, 8); const paveMat = stdMat(0xffffff, { map: paveT });
   const slabMat = stdMat(0xe9e4da);
   const glassMat = new THREE.MeshStandardMaterial({ color: 0xbfe0f0, transparent: true, opacity: 0.28, roughness: 0.05, metalness: 0.4, depthWrite: false, side: THREE.DoubleSide });
@@ -255,6 +255,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const beamCone = new THREE.Mesh(new THREE.ConeGeometry(2.2, 4.6, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe2a8, transparent: true, opacity: 0.0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
   beamCone.geometry.translate(0, -2.3, 0); beamCone.position.set(0, 0.8, 0); beamCone.rotation.x = -Math.PI / 2 + 0.22; beamCone.rotation.z = 0.12; lamp.add(beamCone);
   const WALLZ = BZ - 0.04;
+  { const t2 = rockTex(); t2.repeat.set(7, 1); const wall = new THREE.Mesh(new THREE.PlaneGeometry(23.4, 2.7), stdMat(0xffffff, { map: t2 })); wall.rotation.y = Math.PI; wall.position.set(0, 1.35, BZ - 0.01); wall.receiveShadow = true; house.add(wall); }
   const glowSpot = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 3.4), new THREE.MeshBasicMaterial({ map: glowTex(), transparent: true, opacity: 0, depthWrite: false })); glowSpot.rotation.y = Math.PI; glowSpot.position.set(GUSC.x + 0.1, 1.45, WALLZ - 0.02); gagG.add(glowSpot);
   const eagleMat = new THREE.MeshBasicMaterial({ map: eagleTex(), color: 0x1a1410, transparent: true, opacity: 0, depthWrite: false });
   const pigMat = new THREE.MeshBasicMaterial({ map: pigeonSilTex(), color: 0x1a1410, transparent: true, opacity: 0, depthWrite: false });
@@ -484,37 +485,37 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [x, y, z], look: look.toArray(), roll: 0.12 * Math.sin(t * 2.2) * (1 - sm((u - 0.7) / 0.3)) };
   } });
   // S1 bungalow slides out
-  dir.add({ t0: T0(1), fov: 58, path: u => { const k = C(u), a = lerp(0.75, 0.25, k), r = lerp(30, 24, k); return { pos: [Math.sin(a) * r, lerp(10, 7, k), 12 + Math.cos(a) * r], look: [0, 4, 12] }; } });
+  dir.add({ t0: T0(1), fov: 58, path: u => { const k = C(u), a = lerp(1.15, -0.15, k), r = lerp(26, 19, k); return { pos: [Math.sin(a) * r, lerp(9, 5.5, k), 12 + Math.cos(a) * r], look: [0, 4, 12] }; } });
   // S2 the bungalow sprawls down the slope (side view)
   dir.add({ t0: T0(2), fov: 60, path: u => { const k = C(u); return { pos: [lerp(46, 40, k), lerp(8, -2, k), lerp(26, 62, k)], look: [8, lerp(0, -10, k), lerp(30, 56, k)] }; } });
   // S3 tiny lift box rising in its shaft
-  dir.add({ t0: T0(3), fov: 52, path: (u, t) => { const k = C(u), cy = cabin.position.y; return { pos: [PLX + lerp(5.5, 3.5, k), cy + lerp(1.0, 2.0, k), lerp(-5, -6.5, k)], look: [PLX, cy + 1.1, 0] }; } });
+  dir.add({ t0: T0(3), fov: 52, path: (u, t) => { const k = C(u), cy = cabin.position.y, a = lerp(-0.2, 1.3, k), r = lerp(5.5, 4.4, k); return { pos: [PLX + Math.sin(a) * r, cy + lerp(0.6, 2.2, k), -Math.cos(a) * r], look: [PLX, cy + 1.1, 0] }; } });
   // S4 walls fall away, the open platform rises
-  dir.add({ t0: T0(4), fov: 58, path: (u, t) => { const k = C(u), a = lerp(-0.9, -0.2, k), r = lerp(8.5, 7.0, k), py = platY(t); return { pos: [PLX + Math.sin(a) * r, py + lerp(1.2, 3.2, k), Math.cos(a) * -r], look: [PLX, py + 0.7, 0] }; } });
+  dir.add({ t0: T0(4), fov: 58, path: (u, t) => { const k = C(u), a = lerp(-1.6, 0.3, k), r = lerp(7.5, 5.8, k), py = platY(t); return { pos: [PLX + Math.sin(a) * r, py + lerp(0.8, 3.4, k), Math.cos(a) * -r], look: [PLX, py + 0.7, 0] }; } });
   // S5 from above: 3 x 3.5 m
-  dir.add({ t0: T0(5), fov: 58, path: u => { const k = C(u), a = lerp(0.5, -0.3, k); return { pos: [PLX + Math.sin(a) * 4.5, lerp(11.5, 9.5, k), -Math.cos(a) * 4.5 - 0.5], look: [PLX, 3, 0] }; } });
+  dir.add({ t0: T0(5), fov: 58, path: u => { const k = C(u), a = lerp(1.2, -1.2, k), r = lerp(5.5, 3.6, k); return { pos: [PLX + Math.sin(a) * r, lerp(12, 7.2, k), -Math.cos(a) * r], look: [PLX, 3, 0] }; } });
   // S6 cutaway from the courtyard: follow the platform up through three floors
   dir.add({ t0: T0(6), fov: 60, path: (u, t) => { const k = C(u), py = platY(t); return { pos: [lerp(10, 6, k), py + 1.9, lerp(-11, -9.5, k)], look: [PLX, py + 0.9, 0.5] }; } });
   // S7 climb the full-height bookshelf
   dir.add({ t0: T0(7), fov: 56, path: (u, t) => { const k = C(u); return { pos: [lerp(1.0, 5.5, k), lerp(0.9, 9.4, k), -5.2], look: [lerp(2.4, 4.0, k), lerp(1.1, 8.0, k), SHZ] }; } });
   // S8 three houses drop in, one above the other
-  dir.add({ t0: T0(8), fov: 60, path: u => { const k = C(u), a = lerp(2.35, 2.75, k), r = lerp(36, 31, k); return { pos: [Math.sin(a) * r, lerp(13, 10, k), Math.cos(a) * r], look: [0, lerp(5, 6, k), 0] }; } });
+  dir.add({ t0: T0(8), fov: 60, path: u => { const k = C(u), a = lerp(2.2, 2.95, k), r = lerp(33, 26, k); return { pos: [Math.sin(a) * r, lerp(13, 8, k), Math.cos(a) * r], look: [0, lerp(5, 6, k), 0] }; } });
   // S9-S11 one rising crane shot: cave -> glass -> box with portholes
-  dir.add({ t0: T0(9), fov: 58, path: (u, t) => { const k = C(u); return { pos: [lerp(-9, 7, k), lerp(1.6, 9.4, sm(u)), lerp(-13, -14.5, k)], look: [lerp(-5, 4, k), lerp(1.4, 8.0, sm(u)), -BZ] }; } });
+  dir.add({ t0: T0(9), fov: 56, path: (u, t) => { const k = C(u); return { pos: [lerp(-11, 10, k), lerp(1.4, 9.6, sm(u)), lerp(-10.5, -11.5, k) + Math.sin(u * 9) * 0.6], look: [lerp(-6, 5, k), lerp(1.3, 8.0, sm(u)), -BZ] }; } });
   // S12 low in the courtyard looking up: the heavy box sags onto the glass
-  dir.add({ t0: T0(12), fov: 60, path: (u, t) => { const k = C(u); return { pos: [lerp(9, 2, k), lerp(0.9, 1.3, k), lerp(-12.5, -11, k)], look: [lerp(4, 0, k), 6.6, -BZ] }; } });
+  dir.add({ t0: T0(12), fov: 60, path: (u, t) => { const k = C(u); return { pos: [lerp(11, -4, k), lerp(0.8, 1.6, k), lerp(-10.5, -9, k)], look: [lerp(5, -2, k), 6.6, -BZ] }; } });
   // S13 above the roof: the beam slides in, hangers grab the box
-  dir.add({ t0: T0(13), fov: 60, path: u => { const k = C(u); return { pos: [lerp(-22, -14, k), lerp(17, 15, k), lerp(-17, -20, k)], look: [lerp(-2, -4, k), 9.5, 0] }; } });
+  dir.add({ t0: T0(13), fov: 60, path: u => { const k = C(u), a = lerp(-2.0, -1.0, k), r = lerp(20, 15, k); return { pos: [-3 + Math.sin(a) * r, lerp(16, 13.5, k), Math.cos(a) * r], look: [-3, 9.5, 0] }; } });
   // S14 x-ray: stair tower, then the steel frame on the far side
   dir.add({ t0: T0(14), fov: 58, path: (u, t) => { const k = C(u); return { pos: [lerp(-15, 18, k), lerp(6.5, 9.5, k), lerp(-15, -13, k)], look: [lerp(CYL.x, LF.x, sm(u)), lerp(5.5, 7.5, k), lerp(CYL.z, 2, k)] }; } });
   // S15 west end: the beam tips, the cable ties it down to the block
-  dir.add({ t0: T0(15), fov: 60, path: u => { const k = C(u); return { pos: [lerp(-9, -15.5, k), lerp(1.8, 2.8, k), lerp(-19, -15.5, k)], look: [lerp(-12.5, -13.5, k), lerp(5.2, 6.4, k), 0] }; } });
+  dir.add({ t0: T0(15), fov: 60, path: u => { const k = C(u); return { pos: [lerp(-5, -16, k), lerp(1.6, 3.2, k), lerp(-18, -12.5, k)], look: [lerp(-11, -14, k), lerp(4.8, 6.6, k), 0] }; } });
   // S16 Gus in the cave: shadow show
-  dir.add({ t0: T0(16), fov: 54, path: (u, t) => { const k = C(u); return { pos: [GUSC.x + lerp(0.7, -0.3, k), lerp(1.1, 0.95, k), lerp(-2.0, -1.6, k)], look: [GUSC.x - 0.4, 1.25, GUSC.z + 1.0] }; } });
+  dir.add({ t0: T0(16), fov: 54, path: (u, t) => { const k = C(u); return { pos: [GUSC.x + lerp(1.9, -1.9, k), lerp(1.35, 0.85, k) + Math.sin(t * 3) * 0.05, lerp(-2.3, -1.3, k)], look: [GUSC.x + lerp(0.2, -0.9, k), 1.25, GUSC.z + 1.0] }; } });
   // S17 x-ray orbit: the platform rides through the house
-  dir.add({ t0: T0(17), fov: 58, path: (u, t) => { const k = C(u), a = lerp(Math.PI - 0.75, Math.PI - 0.15, k), r = lerp(27, 22, k); return { pos: [2 + Math.sin(a) * r, lerp(9, 7, k), Math.cos(a) * r], look: [2, 4.8, 0] }; } });
+  dir.add({ t0: T0(17), fov: 58, path: (u, t) => { const k = C(u), a = lerp(Math.PI - 1.1, Math.PI + 0.2, k), r = lerp(21, 15, k); return { pos: [2 + Math.sin(a) * r, lerp(9, 5.5, k), Math.cos(a) * r], look: [2, 4.8, 0] }; } });
   // S18 golden reveal from behind the house, city and river below
-  dir.add({ t0: T0(18), fov: 58, path: u => { const k = C(u), a = lerp(Math.PI + 0.55, Math.PI + 0.2, k), r = lerp(38, 30, k); return { pos: [Math.sin(a) * r, lerp(15, 10, k), Math.cos(a) * r], look: [0, lerp(3, 5, k), 6] }; } });
+  dir.add({ t0: T0(18), fov: 58, path: u => { const k = C(u), a = lerp(Math.PI + 0.8, Math.PI + 0.05, k), r = lerp(34, 26, k); return { pos: [Math.sin(a) * r, lerp(14, 9, k), Math.cos(a) * r], look: [0, lerp(3, 5, k), 6] }; } });
   // S19 alongside Gus on the lawn (house behind him), he faces the camera
   const ENDD = 7.8;
   dir.add({ t0: T0(19), fov: 50, path: (u, t) => {
