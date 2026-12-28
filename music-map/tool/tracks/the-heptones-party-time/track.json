@@ -1,0 +1,23 @@
+{
+  "title": "Party Time",
+  "artist": "The Heptones",
+  "label": "Island",
+  "year": "1977",
+  "genre": "Reggae",
+  "country": "Jamaica",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2330279815",
+  "video_url": "",
+  "_deezer_genres": [
+    "Reggae"
+  ],
+  "_deezer_release_date": "2009-07-14",
+  "target": [
+    612,
+    2388
+  ]
+}
