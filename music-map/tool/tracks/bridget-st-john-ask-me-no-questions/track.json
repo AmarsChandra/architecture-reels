@@ -1,0 +1,20 @@
+{
+  "title": "Ask Me No Questions",
+  "artist": "Bridget St. John",
+  "label": "Dandelion",
+  "year": "1969",
+  "genre": "Folk",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4216905992",
+  "video_url": "",
+  "_deezer_genres": [
+    "Folk",
+    "Singer & Songwriter"
+  ],
+  "_deezer_release_date": "1969-01-01"
+}
