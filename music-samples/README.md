@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/champion.mp4` | Kanye West "Champion" ← Steely Dan "Kid Charlemagne" | Forensic (current style) | 105% speed, +0.8 st, slowed-record style (varispeed) |
 | `videos/i-wonder.mp4` | Kanye West "I Wonder" ← Labi Siffre "My Song" | Map | 101% speed, same key: the loop is used essentially as recorded |
 | `videos/addiction.mp4` | Kanye West "Addiction" ← Etta James "My Funny Valentine" | Map | 109% speed, +1.2 st set separately |
 | `videos/drive-slow.mp4` | Kanye West "Drive Slow" ← Hank Crawford "Wildflower" | Map | 66% speed, +1.2 st set separately |
