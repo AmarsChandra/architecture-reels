@@ -84,13 +84,17 @@ export function groundTexture(base = '#d4ab78') {
   for (let n = 0; n < 500; n++) { g.fillStyle = n % 2 ? 'rgba(110,75,40,0.4)' : 'rgba(250,230,190,0.5)'; g.fillRect(r() * 256, r() * 256, 2, 2); }
   return texOf(c);
 }
-// Sandstone face: horizontal strata bands, vertical joints, dark weathering streaks. One tile = one cliff column.
-export function cliffTexture(seed = 1) {
+// Sandstone: soft horizontal strata (shared band pattern, shifted per seed); front faces add dark rain streaks.
+export function cliffTexture(seed = 1, streaks = true) {
   const c = document.createElement('canvas'); c.width = 128; c.height = 512; const g = c.getContext('2d');
-  let s = seed * 977 + 3; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  const cols = ['#c98a55', '#b8784a', '#d39a63', '#a86c42', '#c4824f', '#dca673'];
-  let y = 0; while (y < 512) { const h = 8 + r() * 34; g.fillStyle = cols[Math.floor(r() * cols.length)]; g.fillRect(0, y, 128, h); g.fillStyle = 'rgba(70,40,20,0.35)'; g.fillRect(0, y + h - 2, 128, 2); y += h; }
-  for (let n = 0; n < 5; n++) { const x = r() * 128; g.fillStyle = 'rgba(60,35,20,0.45)'; g.fillRect(x, 0, 2 + r() * 2, 512); }
-  for (let n = 0; n < 9; n++) { const x = r() * 128, w = 4 + r() * 10, y0 = r() * 300; const gr = g.createLinearGradient(0, y0, 0, y0 + 260); gr.addColorStop(0, 'rgba(50,35,30,0.5)'); gr.addColorStop(1, 'rgba(50,35,30,0)'); g.fillStyle = gr; g.fillRect(x, y0, w, 260); }
+  let s = 4242; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const cols = ['#c98d5a', '#c18452', '#cf9662', '#b97b4b', '#c88a56', '#d49d68'];
+  const shift = seed * 37;
+  let y = -shift; while (y < 512) { const h = 14 + r() * 40; g.fillStyle = cols[Math.floor(r() * cols.length)]; g.fillRect(0, y, 128, h); g.fillStyle = 'rgba(90,55,30,0.22)'; g.fillRect(0, y + h - 2, 128, 2); y += h; }
+  if (streaks) {
+    let q = seed * 977 + 3; const rq = () => ((q = (q * 16807) % 2147483647) / 2147483647);
+    for (let n = 0; n < 4; n++) { const x = rq() * 120, w = 6 + rq() * 14, y0 = rq() * 200; const gr = g.createLinearGradient(0, y0, 0, y0 + 300); gr.addColorStop(0, 'rgba(60,40,32,0.45)'); gr.addColorStop(1, 'rgba(60,40,32,0)'); g.fillStyle = gr; g.fillRect(x, y0, w, 300); }
+    g.fillStyle = 'rgba(70,45,25,0.35)'; g.fillRect(rq() * 126, 0, 2, 512);
+  }
   return texOf(c);
 }

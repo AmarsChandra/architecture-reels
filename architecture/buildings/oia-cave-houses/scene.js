@@ -241,7 +241,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   H_('NO BEAMS', T0(8) + 1.6, T1(8), 0.2, 0.06);
   H_('COOL INSIDE', T0(9) + 2.2, T1(9), 0.2, 0.055, { color: '#cfe9ff' });
   H_('REFLECTS HEAT', T0(11) + 1.6, T1(11), 0.2, 0.05);
-  H_('FEW SPRINGS', T0(12) + 1.2, T1(12), 0.2, 0.055);
+  H_('SCARCE WATER', T0(12) + 1.2, T1(12), 0.2, 0.055);
   H_('ROOF  >  CISTERN', T0(13) + 0.6, T1(13), 0.2, 0.045);
   H_('ROOF = TERRACE', T0(14) + 2.2, T1(14), 0.2, 0.05);
   H_('≈ 2 km', T0(16) + 0.8, T1(16), 0.2, 0.065);
@@ -261,7 +261,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   on(t => {
     setGolden(prog(t, T0(17) - 0.2, 1.4));
     // shadow camera near the action
-    if (t < T0(1)) focusSun(-60, 40); else if (t < T0(2)) focusSun(ROD_U * 0.9, 0); else if (t < T0(3)) focusSun(0, -30); else if (t < T0(4)) focusSun(0, 90); else focusSun(0, 0);
+    if (t < T0(1)) focusSun(0, 0); else if (t < T0(2)) focusSun(ROD_U * 0.9, 0); else if (t < T0(3)) focusSun(0, -30); else if (t < T0(4)) focusSun(0, 90); else focusSun(0, 0);
     // fog opens for the high caldera view
     const high = t >= T0(1) && t < T0(1) + 2.6;
     scene.fog.near = high ? 1500 : 380; scene.fog.far = high ? 5000 : 1500;
@@ -287,7 +287,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       naiveWallM.opacity = 1;
     });
     tBoat.visible = t >= T0(3) && t < T1(3);
-    if (tBoat.visible) { const u = (t - T0(3)) / D(3); tBoat.position.set(lerp(-40, 40, u), Math.sin(t * 2) * 0.2, 58); tBoat.rotation.y = 0; tBoat.rotation.z = Math.sin(t * 1.7) * 0.05; }
+    if (tBoat.visible) { const u = (t - T0(3)) / D(3); tBoat.position.set(lerp(-62, 72, u), Math.sin(t * 2) * 0.2, 59); tBoat.rotation.y = 0; tBoat.rotation.z = Math.sin(t * 1.7) * 0.05; }
 
     // S4 ash layers settle into the plug
     plug.visible = t >= T0(4) && t < T0(6) + 0.3;
@@ -300,7 +300,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     rubble.forEach(r => { const onR = t >= T0(5) && t < T0(6) + 0.4; r.m.visible = onR; if (!onR) return; const u = ((t - T0(5)) * 1.3 + r.ph) % 1; r.m.position.set(Math.sin(r.a) * u * 3.4, 1.4 + r.v * u - 9 * u * u + 0.4, 0.4 + Math.cos(r.a) * u * 3); r.m.rotation.set(t * 4, t * 3, 0); });
     rubPile.visible = t >= T0(5) && t < T0(14); rubPile.scale.set(1, Math.max(0.05, 0.3 + dig * 1.2), 1); rubPile.position.y = rubPile.scale.y / 2;
     // S6 front block rises
-    front.visible = t >= T0(6);
+    const teaser = t < T0(1);
+    front.visible = t >= T0(6) || teaser;
     front.scale.y = Math.max(1e-3, prog(t, T0(6) + 0.1, 0.9, ease.out));
     // x-ray
     const x = xr(t);
@@ -337,7 +338,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     whiteSheet.visible = whiteCap.visible = t >= T0(11) + 0.2;
     whiteSheet.scale.x = Math.max(1e-3, wash); whiteSheet.position.x = -HW_ / 2 * (1 - wash);
     whiteCap.scale.x = Math.max(1e-3, HW_ * 0.93 * clamp(wash * 1.4 - 0.4));
-    if (t >= T0(11) + 1.8) frontM.color.setHex(0xf7f5ef); else frontM.color.setHex(0xd8c3a0);
+    if (t >= T0(11) + 1.8 || teaser) frontM.color.setHex(0xf7f5ef); else frontM.color.setHex(0xd8c3a0);
     painter.visible = t >= T0(11) && t < T1(11); painter.position.set(-HW_ / 2 + wash * HW_, 0, 1.0); brush.rotation.z = Math.sin(t * 10) * 0.5;
     rays.forEach(r => {
       const onR = t >= T0(10) + 0.4 && t < T1(11); r.a.visible = onR; r.b.visible = onR && t >= T0(11) + 1.2; if (!onR) return;
@@ -376,16 +377,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       }
       k = t < T0(14) ? 0 : prog(t, T0(14) + 0.2 + o.k * 0.32 + (o.u + TW) / (2 * TW) * 0.5, 0.45, ease.back);
       if (HERO_NEIGH.includes(i) && t >= T0(14)) k = 1;
+      if (teaser) k = 1;
       setHouse(i, o, k, t >= T0(14) && t < T0(14) + 0.1 ? o.c : null);
     });
     hBody.instanceMatrix.needsUpdate = hCap.instanceMatrix.needsUpdate = hDoor.instanceMatrix.needsUpdate = hWin.instanceMatrix.needsUpdate = hPar.instanceMatrix.needsUpdate = true;
     hBody.instanceColor.needsUpdate = hCap.instanceColor.needsUpdate = true;
-    stepL.forEach((o, i) => { const k = t < T0(14) ? 0 : prog(t, T0(14) + 0.4 + o.k * 0.32, 0.4, ease.out); setI(stepM, i, o.p, [o.s[0] * k, o.s[1] * k, o.s[2] * k], o.r); });
-    paveL.forEach((o, i) => { const near = Math.abs(o.k - HERO_K) <= 1 && Math.abs(o.p.x) < 28; const k = near && t >= T0(5) ? 1 : (t < T0(14) ? 0 : prog(t, T0(14) + 0.2 + o.k * 0.32, 0.4, ease.out)); setI(paveM, i, o.p, [o.s[0] * k, o.s[1], o.s[2] * k], o.r); });
+    stepL.forEach((o, i) => { const k = teaser ? 1 : t < T0(14) ? 0 : prog(t, T0(14) + 0.4 + o.k * 0.32, 0.4, ease.out); setI(stepM, i, o.p, [o.s[0] * k, o.s[1] * k, o.s[2] * k], o.r); });
+    paveL.forEach((o, i) => { const near = Math.abs(o.k - HERO_K) <= 1 && Math.abs(o.p.x) < 28; const k = (near && t >= T0(5)) || teaser ? 1 : (t < T0(14) ? 0 : prog(t, T0(14) + 0.2 + o.k * 0.32, 0.4, ease.out)); setI(paveM, i, o.p, [o.s[0] * k, o.s[1], o.s[2] * k], o.r); });
     stepM.instanceMatrix.needsUpdate = paveM.instanceMatrix.needsUpdate = true;
-    domes.forEach(d => { d.g.visible = t >= T0(14) + 0.3 + d.k * 0.32; if (d.g.visible) kit.popScale(d.g, prog(t, T0(14) + 0.3 + d.k * 0.32, 0.45, ease.back)); });
+    domes.forEach(d => { d.g.visible = teaser || t >= T0(14) + 0.3 + d.k * 0.32; if (d.g.visible) kit.popScale(d.g, teaser ? 1 : prog(t, T0(14) + 0.3 + d.k * 0.32, 0.45, ease.back)); });
     strollers.forEach((s, n) => {
-      s.p.visible = t >= T0(14) + 2.4; if (!s.p.visible) return;
+      s.p.visible = teaser || t >= T0(14) + 2.4; if (!s.p.visible) return;
       const L = 2 * TW - 8, u = -TW + 4 + (((s.u0 + TW + s.v * t * 1.3) % L) + L) % L, y = yTier(s.k);
       s.p.position.copy(W(u, y + Math.abs(Math.sin(t * 8 + n)) * 0.08, Fbase(u, y) - 1.3 + (n % 2) * 0.5));
       s.p.rotation.y = rotAt(u) + (s.v > 0 ? 0 : Math.PI);
@@ -436,7 +438,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const lookF0 = [GUSF.x, GUSF.y + 1.8 + 7.4, GUSF.z], lookF1 = [GUSF.x, GUSF.y + 1.8 + 5.4, GUSF.z];
   dir
     // S0 hook: race low along the cliff foot, rock wall filling the frame
-    .add({ t0: 0, from: { pos: Wa(-270, 2.5, fz(-270, 2.5) - 5), look: Wa(-235, 10, fz(-235, 10) - 0.5) }, to: { pos: Wa(-60, 14, fz(-60, 14) - 6), look: Wa(-28, 48, fz(-28, 48)) }, ease: ease.linear, push: 0, drift: 0 })
+    .add({ t0: 0, from: { pos: Wa(-100, TOP + 6, Fbase(-100, TOP) - 12), look: Wa(-75, YT + 22, Fbase(-75, YT + 22)) }, to: { pos: Wa(72, YT + 8, Fbase(72, YT + 8) - 15), look: Wa(96, YT + 14, Fbase(96, YT + 14)) }, ease: ease.linear, push: 0, drift: 0 })
     // S1 high above the bowl, then down to the 300 m rod
     .add({ t0: T0(1), from: { pos: [300, 1500, R + 1100], look: [0, 0, R] }, to: { pos: Wa(ROD_U + 60, 70, fz(ROD_U, 0) - 150), look: Wa(ROD_U, 70, fz(ROD_U, 60)) }, ease: ease.inOut, push: 0, drift: 1.3 })
     // S2 naive village on the rim
