@@ -522,7 +522,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gBrush.rotation.z = painting ? Math.sin(t * 16) * 0.5 : 0.2; gBrush.rotation.y = painting ? Math.sin(t * 11) * 0.4 : 0;
       gus.userData.flap(t, land < 0.98 || hop > 0.02);
     } else if (t >= T0(19) - 0.05) {
-      gOn = true; gus.scale.setScalar(0.68); gBrush.visible = false;
+      gOn = true; gus.scale.setScalar(0.8); gBrush.visible = false;
       const k = prog(t, T0(19) - 0.05, 0.6, ease.out), s = gusRail(), p = GF.p;
       gus.position.set(s.x + p.nx * 2.5 * (1 - k), s.y + 1.6 * (1 - k), s.z + p.nz * 2.5 * (1 - k));
       // three-quarter view toward the lake-side camera
@@ -578,7 +578,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17-S18: golden orbit around the tower and the bend, title
   dir.follow(T0(17), (t, u) => { const a = lerp(-2.75, -1.15, u), r = lerp(64, 50, u); return { pos: [B.x + Math.sin(a) * r, lerp(19, 10, u), B.z + Math.cos(a) * r], look: [B.x, lerp(12, 11, u), B.z] }; });
   // S19: Gus on the rail; camera moves in from the water
-  dir.follow(T0(19), (t, u) => { const g = gusRail(), p = GF.p, d = lerp(6.3, 4.9, u), al = lerp(-3.4, 0.2, u);
+  dir.follow(T0(19), (t, u) => { const g = gusRail(), p = GF.p, d = lerp(6.6, 5.15, u), al = lerp(-6.5, 0.6, u);
     return { pos: [g.x + p.nx * d + p.hx * al, g.y + 1.0, g.z + p.nz * d + p.hz * al], look: [g.x + p.hx * 0.2, g.y + 2.1, g.z + p.hz * 0.2] }; });
 
   dir.punch([t20, t100, t200, T0(8) + 2.0, t35, tPris, t17, tHund, tCrown, t1993, t1994, T0(18) + 0.2].filter(x => x != null).map(t => ({ t, amount: 6 })));
@@ -589,7 +589,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const bub = (b, w, t0, t1, dx, sy, frac) => { if (t >= t0 && t < t1) { const q = screenOf(w, cam); placeHud(b, cam, clamp(q.sx + dx, -0.85, 0.3), sy, frac, prog(t, t0, 0.4, ease.back)); } else b.visible = false; };
     bub(bGus, gus.position.clone().add(V3(0, 0.6, 0)), T0(13) + 2.6, T0(14), -0.2, SY(0.3), 0.11);
     bub(bPaint, painter.position.clone().add(V3(0, 3.8, 0)), tFrown + 0.1, tCrown - 0.1, -0.35, SY(0.3), 0.11);
-    if (t >= T0(19) + 0.5) { const q = screenOf(gus.position.clone().add(V3(0, 0.75, 0)), cam); placeHud(bNext, cam, clamp(q.sx + 0.2, -0.6, 0.45), clamp(q.sy, SY(0.66), SY(0.585)), 0.09, prog(t, T0(19) + 0.5, 0.4, ease.back)); }
+    if (t >= T0(19) + 0.5) { const q = screenOf(gus.position.clone().add(V3(0, 0.75, 0)), cam); placeHud(bNext, cam, clamp(q.sx + 0.2, -0.6, 0.45), clamp(q.sy, SY(0.68), SY(0.62)), 0.09, prog(t, T0(19) + 0.5, 0.4, ease.back)); }
     else bNext.visible = false;
     // interior light rides with the camera
     ilight.position.copy(cam.position).add(V3(0, 0.6, 0));
