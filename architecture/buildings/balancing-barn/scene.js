@@ -426,12 +426,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (nextBubble.visible) { const rt = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0); nextBubble.position.set(FGX, H(FGX, FGZ) + 0.62, FGZ).addScaledVector(rt, 0.55); pop(nextBubble, t, T0(18) + 0.5); }
 
     // HUD
-    show(L30, t, at(/thirty/i, T0(1)) ?? T0(1) + 1.2, T0(2));
-    show(L15, t, at(/fifteen/i, T0(2)) ?? T0(2) + 2.4, T0(3));
+    show(L30, t, at(/thirty|^30/i, T0(1)) ?? T0(1) + 1.2, T0(2));
+    show(L15, t, at(/fifteen|^15/i, T0(2)) ?? T0(2) + 2.4, T0(3));
     show(Lcore, t, at(/concrete/i, T0(4)) ?? T0(4) + 2, T0(5));
     show(Ltruss, t, at(/truss/i, T0(6)) ?? T0(6) + 1.2, T0(7));
     show(Lbeam, t, at(/rigid/i, T0(7)) ?? T0(7) + 1.2, T0(8));
-    show(Lbays, t, at(/^ten$/i, T0(8)) ?? T0(8) + 0.8, T0(9));
+    show(Lbays, t, at(/^ten$|^10$/i, T0(8)) ?? T0(8) + 0.8, T0(9));
     show(L5, t, at(/^five$/i, T0(8)) ?? T0(8) + 2.6, T0(9));
     show(Lbounce, t, at(/bounce/i, T0(9)) ?? T0(9) + 2.8, T0(10));
     show(Lsteady, t, T0(10) + 2.4, T0(11));
@@ -479,11 +479,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18 Gus close: arcing in toward him (front three-quarter view, level)
   dir.follow(T0(18), (t, u) => { const d = 3.2 - 0.7 * u, a = 1.25 - 1.05 * u, gy = H(FGX, FGZ); return { pos: V(FGX + Math.sin(a) * d, gy + 1.15, FGZ + Math.cos(a) * d), look: V(FGX + 0.1, gy + 1.12, FGZ) }; });
 
-  const P = [T0(2), T0(3), T0(5), T0(9), at(/thirty/i), at(/fifteen/i, T0(2)), at(/^ten$/i), at(/^five$/i, T0(8)), at(/rigid/i), T0(14) + 2.6, at(/twenty/i, T0(16)), T0(17) + 0.6];
+  const P = [T0(2), T0(3), T0(5), T0(9), at(/thirty|^30/i), at(/fifteen|^15/i, T0(2)), at(/^ten$|^10$/i), at(/^five$/i, T0(8)), at(/rigid/i), T0(14) + 2.6, at(/twenty|^2010/i, T0(16)), T0(17) + 0.6];
   dir.punch(P.filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
-  [at(/thirty/i), at(/fifteen/i, T0(2)), at(/concrete/i), at(/truss/i), at(/^ten$/i), at(/tiles/i), T0(14) + 0.9, T0(14) + 2.6, T0(17) + 0.6, T0(18) + 0.5].filter(x => x != null).forEach(t => sfx.push({ t, type: 'pop' }));
+  [at(/thirty|^30/i), at(/fifteen|^15/i, T0(2)), at(/concrete/i), at(/truss/i), at(/^ten$|^10$/i), at(/tiles/i), T0(14) + 0.9, T0(14) + 2.6, T0(17) + 0.6, T0(18) + 0.5].filter(x => x != null).forEach(t => sfx.push({ t, type: 'pop' }));
   sfx.push({ t: T0(3) + 1.8, type: 'thud' }, { t: T0(4) + 1.6, type: 'thud' }, { t: T0(7) + 0.9, type: 'ding' }, { t: T0(10) + 2.4, type: 'ding' });
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });

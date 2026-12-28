@@ -418,7 +418,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 golden hero
   dir.add({ t0: T0(17), orbit: { center: [0, QY + 4, -HW + 3], radius: 24, radius2: 16, height: 5, height2: 3, a0: -0.6, a1: -1.6, lookY: 3 }, push: 0 });
   // S18 Gus close, moving toward him
-  dir.follow(T0(18), (t, u) => { const g = gusEnd.position; const a = aEnd(t), r = 7.6 - u * 1.0, ly = QY + 0.6 + 0.3 * 0.83 * r; return { pos: [g.x + Math.cos(a) * r, QY + 2.2, g.z + Math.sin(a) * r], look: [g.x, ly, g.z] }; });
+  dir.follow(T0(18), (t, u) => { const g = gusEnd.position; const a = aEnd(t), r = 10.3 - u * 1.0, ly = QY + 0.6 + 0.3 * 0.83 * r; return { pos: [g.x + Math.cos(a) * r, QY + 2.2, g.z + Math.sin(a) * r], look: [g.x, ly, g.z] }; });
   dir.punch([at(/twenty/i, 1), at(/mast/i, 2), T0(5), at(/three/i, 5), at(/sags/i, 7), T0(10), at(/letter/i, 11), at(/minutes/i, 12), at(/twenty/i, 12), T0(15) + 1.6, at(/nineteen/i, 16), at(/twelve/i, 16), T0(17) + 0.4].map(t => ({ t, amount: 6 })));
 
   const base = dir.apply.bind(dir);

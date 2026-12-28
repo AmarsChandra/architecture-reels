@@ -1,0 +1,24 @@
+{
+ "building": "Palacio de Bellas Artes",
+ "city": "Mexico City",
+ "architect": "Adamo Boari (begun); Federico Mariscal (completed) - not named in the video",
+ "year": 1934,
+ "facts": [
+  {"claim": "Construction began in 1904 under Adamo Boari", "value": 1904, "source": "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes"},
+  {"claim": "Work halted around 1913 amid soft-subsoil complications and the turmoil of the period; resumed in 1932 and completed in 1934 (roughly two decades stalled; spoken as 'nearly twenty years')", "value": 1934, "source": "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes"},
+  {"claim": "Originally planned to take four years, it took about thirty", "value": 30, "source": "https://theculturetrip.com/north-america/central-america/mexico/articles/a-guide-to-the-palacio-de-bellas-artes"},
+  {"claim": "Stalled from about 1913 to 1932 = about 19 years, spoken as nearly 20", "value": 20, "derived": true, "source": "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes"},
+  {"claim": "Exterior clad in white Carrara marble; the heavy marble shell sinks into the spongy subsoil", "source": "https://www.lonelyplanet.com/pois/1146839"},
+  {"claim": "Mexico City sits on the clays of drained former lakes (Texcoco lake system); repeated drainage shrank the lakes", "source": "https://www.redalyc.org/pdf/943/94348265013.pdf"},
+  {"claim": "Lake-zone clay has very high water content: about 270% (upper layer) and 191% (lower layer) of dry weight in a typical borehole, often exceeding 500%; i.e. more water than solid by weight (spoken as 'mostly water')", "value": 270, "source": "https://www.issmge.org/uploads/publications/84/52/GEO11Paper1204.pdf"},
+  {"claim": "Clay compaction and regional subsidence are inevitable when groundwater is depleted", "source": "https://www.emgs.org.uk/uploads/1/4/9/1/149143154/mg18_3_2014_194_holidaygeol-waltham_ground_subsidence_in_mexico_city_1.pdf"},
+  {"claim": "Groundwater pumping identified as a main driver of subsidence (Khorrami et al. 2023, via Eos); compaction of the clay is irreversible (Chaussard et al. 2021)", "source": "https://eos.org/articles/groundwater-pumping-is-causing-mexico-city-to-sink"},
+  {"claim": "Subsidence in Mexico City reaches about 50 cm per year in the worst areas and has been roughly constant since 1950", "value": 50, "source": "https://eos.org/research-spotlights/the-looming-crisis-of-sinking-ground-in-mexico-city"},
+  {"claim": "By around 1921 the building had sunk about 1.80 m; cement-and-lime injections were then pumped into the subsoil and appeared to slow the sinking (accounts vary)", "value": 1.8, "year": 1921, "source": "https://mexicodailypost.news/2024/10/09/el-palacio-de-bellas-artes-in-mexico-is-collapsing-due-to-a-fight/"},
+  {"claim": "Injections into the ground had to be applied repeatedly after parts of the site sank months after work began; the same mortar-injection technique was later used at the Metropolitan Cathedral", "source": "https://horacerotam.com/vida-y-cultura/al-rescate-de-bellas-artes"},
+  {"claim": "Since construction began in 1904 the theatre has sunk some four metres into the soft soil (some sources give more; hedged as 'roughly four')", "value": 4, "source": "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes"},
+  {"claim": "Some of the heaviest stone buildings, such as the Palace of Fine Arts, have sunk 13 feet in a century", "source": "https://www.heraldnet.com/news/mexico-city-sinking-into-its-own-aquifer"},
+  {"claim": "The access steps now descend from the plaza to the entrance rather than climbing up to it", "source": "https://culturacolectiva.com/arte/como-visitar-el-palacio-de-bellas-artes/"},
+  {"claim": "Sinking continues today, at about the same rate as the surrounding city", "source": "https://www.tvazteca.com/azteca7/arquitectura/el-misterio-del-palacio-bellas-artes-por-que-se-esta-hundiendo/"}
+ ]
+}
