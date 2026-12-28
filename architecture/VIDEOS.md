@@ -1,6 +1,6 @@
 # All videos
 
-473 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+474 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -151,6 +151,7 @@
 | [Gateshead Millennium Bridge](videos/gateshead-millennium-bridge.mp4) | Newcastle-Gateshead | 2001 | 80 s | [source](buildings/gateshead-millennium-bridge/) |
 | [Gateway Arch](videos/gateway-arch.mp4) | St. Louis | 1965 | 77 s | [source](buildings/gateway-arch/) |
 | [Gjirokaster stone houses (kule tower houses)](videos/gjirokaster-stone-houses.mp4) | Gjirokaster, Albania | 17th-19th century | 80 s | [source](buildings/gjirokaster-stone-houses/) |
+| [Glaumbær turf farmhouse (Icelandic turf house tradition)](videos/icelandic-turf-houses.mp4) | Glaumbær, Skagafjörður, North Iceland | Oldest parts mid-18th century (c. 1750); newest 1879; inhabited until 1947 | 81 s | [source](buildings/icelandic-turf-houses/) |
 | [Glenfinnan Viaduct](videos/glenfinnan-viaduct.mp4) | Glenfinnan, Scottish Highlands | 1901 | 80 s | [source](buildings/glenfinnan-viaduct/) |
 | [Gol Gumbaz](videos/gol-gumbaz.mp4) | Bijapur (Vijayapura), Karnataka, India | c. 1626-1656 | 80 s | [source](buildings/gol-gumbaz/) |
 | [Golconda Fort](videos/golconda-fort.mp4) | Hyderabad | 1518 | 79 s | [source](buildings/golconda-fort/) |

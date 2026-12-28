@@ -223,6 +223,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- Gus + drawing compass (S14-S15) ----------------
   const gus = kit.pigeon(R, 1.2); gus.visible = false;
+  const gusWings = []; gus.traverse(o => { if (o.userData && o.userData.side) gusWings.push(o); });
+  const foldWings = () => gusWings.forEach(w => (w.rotation.x = 1.35 * w.userData.side));
   const ZC = DW / 2 + 1.8, CY = 0.6, RTR = RO + 0.55, LEG = 6.2;   // trace circle centre (0, CY, ZC), radius RTR
   const compM = kit.mat(0xc9ced4, { metalness: 0.5, roughness: 0.4 }), compDark = kit.mat(0x3a3f47);
   const cylG = new THREE.CylinderGeometry(1, 1, 1, 8); cylG.translate(0, 0.5, 0);
@@ -277,7 +279,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const FIN = { x: 1.6, z: 9.5, y: 0.32 };
   const fd = V3(0.22, 0, 1).normalize();
   const finRock = new THREE.Mesh(icoG, fieldM[2]); finRock.scale.set(1.1, 0.5, 0.95); finRock.position.set(FIN.x, -0.15, FIN.z); finRock.castShadow = true; R.add(finRock);
-  const finalCam = u => { const d = lerp(6.4, 5.9, u), side = lerp(-0.9, 0.4, u); const px = FIN.x + fd.x * d + fd.z * side, pz = FIN.z + fd.z * d - fd.x * side; return { pos: [px, FIN.y + 1.7, pz], look: [FIN.x - fd.x * 1.0, FIN.y + 2.75, FIN.z - fd.z * 1.0] }; };
+  const finalCam = u => { const d = lerp(7.1, 6.5, u), side = lerp(-0.9, 0.4, u); const px = FIN.x + fd.x * d + fd.z * side, pz = FIN.z + fd.z * d - fd.x * side; return { pos: [px, FIN.y + 1.7, pz], look: [FIN.x - fd.x * 1.0, FIN.y + 2.6, FIN.z - fd.z * 1.0] }; };
   // ---------------- mirror world ----------------
   scene.updateMatrixWorld(true);
   const M = R.clone(true); M.scale.y = -1; scene.add(M);
@@ -430,7 +432,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const f = prog(t, tPerch - 0.3, 0.8, ease.inOut), A = V3(RTR, CY + 0.4, ZC + 0.5), B = V3(0.3, RO + 0.5, 0.3);
         gus.position.copy(A.clone().lerp(B, f)).add(V3(0, Math.sin(Math.PI * f) * 2.2, 0));
         gus.rotation.set(0, lerp(Math.PI, Math.PI * 1.5 + 0.35, f), 0);
-        gus.userData.flap(t, f > 0.02 && f < 0.98);
+        gus.userData.flap(t, f > 0.02 && f < 0.98); if (f >= 0.98) foldWings();
         const st = prog(t, tPerch + 0.6, 0.4, ease.back); gus.scale.set(1.2, 1.2 * (1 + 0.35 * st), 1.2);
         if (f >= 1) gus.position.y += Math.abs(Math.sin(t * 5)) * 0.04;
       }
@@ -442,7 +444,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       // face the camera (three-quarter view)
       const cp = finalCam(clamp((t - T0(19)) / Math.max(0.1, END - T0(19)))).pos, dx = cp[0] - gus.position.x, dz = cp[2] - gus.position.z;
       gus.rotation.set(0, Math.atan2(-dz, dx) - 0.55 + Math.sin(t * 3) * 0.12 * (k > 0.98), 0);
-      gus.userData.flap(t, k < 0.98);
+      gus.userData.flap(t, k < 0.98); if (k >= 0.98) foldWings();
     }
     gus.visible = gOn;
     finRock.visible = t >= T0(19) - 0.1;

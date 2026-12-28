@@ -468,9 +468,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [q[0] + 4 + Math.sin(t * 2.3) * 1.5, y, z], look: [lerp(-20, -4, k), lerp(4, 58, ease.in(u)), z - 45] };
   });
   // S1: low orbit round the naive castle as walls and towers pop (cliff behind the camera)
-  dir.follow(T0(1), (t, u) => { const a = lerp(2.5, 3.1, u), R = lerp(62, 46, ease.inOut(u)); return { pos: [N[0] + Math.sin(a) * R, lerp(26, 14, u), N[2] + Math.cos(a) * R], look: [N[0], 7, N[2]] }; });
+  dir.follow(T0(1), (t, u) => { const a = lerp(2.3, 3.3, u), R = lerp(60, 44, ease.inOut(u)); return { pos: [N[0] + Math.sin(a) * R, lerp(26, 14, u), N[2] + Math.cos(a) * R], look: [N[0], 7, N[2]] }; });
   // S2: high orbit as the four columns close in
-  dir.follow(T0(2), (t, u) => { const a = lerp(3.3, 3.9, u), R = lerp(92, 76, u); return { pos: [N[0] + Math.sin(a) * R, lerp(62, 48, u), N[2] + Math.cos(a) * R], look: [N[0], 4, N[2]] }; });
+  dir.follow(T0(2), (t, u) => { const a = lerp(3.1, 4.1, u), R = lerp(88, 70, u); return { pos: [N[0] + Math.sin(a) * R, lerp(62, 48, u), N[2] + Math.cos(a) * R], look: [N[0], 4, N[2]] }; });
   // S3: castle sinks, camera tilts up and rises toward the cliff (height bar)
   dir.follow(T0(3), (t, u) => ({ pos: seg([-95, 6, 150], [-30, 30, 130], ease.inOut(u)), look: seg([-110, 4, 170], [5, 82, 0], ease.inOut(clamp(u * 1.5))) }));
   // S4: close on the empty cave mouth, floor slab slides in
@@ -496,7 +496,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S14: terrace close-up → crane up the shaft (x-ray) → at the plateau hole
   dir.follow(T0(14), (t, u) => {
     const g1 = wSlips - 0.1, g2 = wNever - 0.3;
-    if (t < g1) { const v = clamp((t - T0(14)) / (g1 - T0(14))); return { pos: seg([8.5, TER + 4.4, 6.5], [10, TER + 4.0, 4.5], v), look: seg([1.5, TER + 0.8, -4], [6, TER + 0.8, -9], v) }; }
+    if (t < g1) { const v = clamp((t - T0(14)) / (g1 - T0(14))); return { pos: seg([6.5, TER + 2.8, 5.0], [8.5, TER + 2.6, 3.0], v), look: seg([0.5, TER + 1.2, -3], [6.5, TER + 0.9, -9], v) }; }
     if (t < g2) { const v = ease.inOut(clamp((t - g1) / (g2 - g1))); const y = lerp(BTOP + 2, TOP + 2, v); return { pos: [SX + 14, y + 2, SZ + 14], look: [SX, y, SZ] }; }
     const v = clamp((t - g2) / (S[15].t0 - g2));
     return { pos: seg([SX + 5.5, TOP + 2.4, SZ + 7.5], [SX + 6.5, TOP + 2.0, SZ + 6], v), look: seg([SX + 1, TOP + 0.6, SZ], [SX + 2.2, TOP + 0.8, SZ + 1], v) };

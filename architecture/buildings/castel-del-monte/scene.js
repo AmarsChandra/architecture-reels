@@ -75,6 +75,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const yardMat = new THREE.MeshStandardMaterial({ map: limestoneTexture(1, 1, [200, 190, 165]), roughness: 0.95, transparent: false, opacity: 1 });
   const yard = new THREE.Mesh(polyGeo(octPts(AI), 0.03), yardMat); { const uv = yard.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 4, uv.getY(i) / 4); }
   yard.receiveShadow = true; scene.add(yard);
+  const yard0 = new THREE.Mesh(polyGeo(octPts(AI + 0.2), 0.02), plateau.material); scene.add(yard0);
   // road: straight ramp up the east slope to the portal, ring road round the foot
   const roadMat = kit.mat(0x6d6a64);
   { const pos = [], xs = [46, 55, 170, 175]; for (let i = 0; i < xs.length - 1; i++) { const a = xs[i], b = xs[i + 1], ya = hillY(a) + 0.15, yb = hillY(b) + 0.15; pos.push(a, ya, -3, a, ya, 3, b, yb, 3, a, ya, -3, b, yb, 3, b, yb, -3); }
@@ -234,6 +235,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const w = new THREE.Mesh(octPrism(AI - 0.02, 8, -8, true), new THREE.MeshStandardMaterial({ map: rockTexture(4, 2), side: THREE.BackSide, roughness: 1 })); pit.add(w);
     const f = new THREE.Mesh(polyGeo(octPts(AI), -8), kit.mat(0x6a5d4a)); pit.add(f); }
   const pitWater = new THREE.Mesh(octPrism(AI - 0.1, 1, 0), kit.mat(0x3a8fc4, { roughness: 0.2, transparent: true, opacity: 0.85 })); pitWater.position.y = -8; pit.add(pitWater);
+  const dropsN = 120, drops = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.5, 0.12), chanMat, dropsN); drops.frustumCulled = false; pit.add(drops);
   const pipes = [1, 3, 5, 7].map(k => { const a = vAng(k), r = (AI) / C8 - 0.4; return kit.rod(pit, [Math.cos(a) * r, -0.5, Math.sin(a) * r], [Math.cos(a) * r * 0.8, -6, Math.sin(a) * r * 0.8], 0.25, 0, { material: chanMat }); });
 
   // ---------------- red crosses (S14) ----------------
@@ -361,9 +363,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   H('Apulia · 1240s', T0(18) + 0.9, T0(19), 0.74, 0.75);
 
   // ---------------- shot paths that Gus needs to face ----------------
-  const gagCam = (t, u) => { const a = lerp(0.55, 0.15, u), d = lerp(4.6, 3.9, u); const c = [GG.x - 0.6, 0.55, GG.z - 0.3]; const pos = [c[0] + Math.cos(a) * d, lerp(1.9, 1.6, u), c[2] + Math.sin(a) * d]; return { pos, look: aimAt(pos, c, 0.0, 0.42) }; };
+  const gagCam = (t, u) => { const a = lerp(0.95, -0.05, u), d = lerp(4.4, 3.7, u); const c = [GG.x - 0.6, 0.55, GG.z - 0.3]; const pos = [c[0] + Math.cos(a) * d, lerp(1.9, 1.6, u), c[2] + Math.sin(a) * d]; return { pos, look: aimAt(pos, c, 0.0, 0.42) }; };
   const gc = new THREE.Vector3(GF.x, GF.y + 0.86 * GS, GF.z);
-  const finCam = (t, u) => { const a = lerp(-0.42, 0.38, u), d = 3.5; const pos = [gc.x + Math.cos(a) * d, gc.y + 0.35, gc.z + Math.sin(a) * d]; return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.08, -0.56) }; };
+  const finCam = (t, u) => { const a = lerp(-0.62, 0.5, u), d = 3.5; const pos = [gc.x + Math.cos(a) * d, gc.y + 0.35, gc.z + Math.sin(a) * d]; return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.08, -0.56) }; };
   const uOf = (t, i) => clamp((t - T0(i)) / ((S[i + 1] ? T0(i + 1) : END) - T0(i)));
   const faceTo = (from, to, extra = 0) => Math.atan2(-(to[2] - from.z), to[0] - from.x) + extra;
 
@@ -431,8 +433,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const yk = p10 ? prog(t, T0(10) + 0.1, 0.6) : 0;
     if ((yk > 0) !== yardMat.transparent) { yardMat.transparent = yk > 0; yardMat.depthWrite = !(yk > 0); yardMat.needsUpdate = true; }
     yardMat.opacity = 1 - 0.85 * yk;
-    pit.visible = p10;
-    if (p10) { pitWater.scale.set(1, 0.2 + 5.2 * prog(t, wDrains - 0.2, 2.6, ease.out), 1); pipes.forEach((p, i) => kit.growRod(p, prog(t, wDrains - 0.4 + i * 0.1, 0.5, ease.out))); }
+    pit.visible = p10; yard.visible = si >= 3; yard0.visible = si < 3;
+    if (p10) { pitWater.scale.set(1, 0.2 + 5.2 * prog(t, wDrains - 0.2, 2.6, ease.out), 1); pipes.forEach((p, i) => kit.growRod(p, prog(t, wDrains - 0.4 + i * 0.1, 0.5, ease.out)));
+      for (let n = 0; n < dropsN; n++) { const k = [1, 3, 5, 7][n % 4], a = vAng(k), r = AI / C8 - 0.4; const f = ((t * 1.3 + n * 0.137) % 1); _m.position.set(Math.cos(a) * r * lerp(1, 0.8, f) + Math.sin(n) * 0.15, lerp(-0.5, -6, f), Math.sin(a) * r * lerp(1, 0.8, f) + Math.cos(n) * 0.15); _m.updateMatrix(); drops.setMatrixAt(n, _m.matrix); } drops.instanceMatrix.needsUpdate = true; }
     // S11 latrine
     const sk = si === 11 ? popK(t, wLatr - 0.3, 0.45) : 0, bk = si === 11 ? popK(t, wBasin - 0.3, 0.45) : 0;
     seat.scale.setScalar(Math.max(0.01, sk)); basin.scale.setScalar(Math.max(0.01, bk));
@@ -507,18 +510,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   // S0 hook: fast low run up the ramp road over the olive groves, swinging onto the bare plateau as the blocks land
   dir.follow(0, (t, u) => {
-    const x = lerp(166, 40, ease.out(u) * 0.6 + u * 0.4), z = 9 + Math.sin(t * 1.7) * 1.2;
+    const x = lerp(176, 40, ease.out(u) * 0.75 + u * 0.25), z = 9.4 + Math.sin(t * 1.7) * 1.0;
     const sw = ease.inOut(clamp((u - 0.6) / 0.4));
-    const pos = [x, hillY(Math.hypot(x, z)) + lerp(3.2, 5.5, sw) + Math.sin(t * 5) * 0.12, z];
+    const pos = [x, hillY(Math.hypot(x, z)) + lerp(2.3, 5.5, sw) + Math.sin(t * 5) * 0.12, z];
     const look = seg([x - 30, hillY(Math.max(0, x - 30)) + 3.5, 4], [28, 1.0, 3], sw);
     return { pos, look };
   });
   // S1-S2: arc round the fort as it pops up, then rises as the corners are sliced off
-  dir.follow(T0(1), (t, u) => { const k = clamp((t - T0(1)) / (T0(3) - T0(1))), e = ease.inOut(k); const a = lerp(0.75, -0.55, e), r = lerp(58, 50, e); return { pos: [Math.cos(a) * r, lerp(16, 46, e), Math.sin(a) * r], look: [0, lerp(9, 4, e), 0] }; });
+  dir.follow(T0(1), (t, u) => { const k = clamp((t - T0(1)) / (T0(3) - T0(1))), e = ease.inOut(k); const a = lerp(1.35, -0.75, e), r = lerp(50, 45, e); return { pos: [Math.cos(a) * r, lerp(15, 42, e), Math.sin(a) * r], look: [0, lerp(8, 4, e), 0] }; });
   // S3: orbit as the eight towers pop up
   dir.follow(T0(3), (t, u) => { const a = lerp(-0.2, 0.9, u), r = lerp(52, 45, u); return { pos: [Math.cos(a) * r, lerp(36, 28, u), Math.sin(a) * r], look: [0, 9, 0] }; });
   // S4: close round the top of tower 0
-  dir.follow(T0(4), (t, u) => { const a = lerp(-0.9, 0.5, u), r = lerp(11, 8.5, u); return { pos: [T0p.x + Math.cos(a) * r, HT + lerp(7, 5, u), T0p.z + Math.sin(a) * r], look: [T0p.x, HT, T0p.z] }; });
+  dir.follow(T0(4), (t, u) => { const a = lerp(-1.2, 0.8, u), r = lerp(10, 7.5, u); return { pos: [T0p.x + Math.cos(a) * r, HT + lerp(7, 5, u), T0p.z + Math.sin(a) * r], look: [T0p.x, HT, T0p.z] }; });
   // S5: drop into the courtyard as the plug sinks out
   dir.follow(T0(5), (t, u) => { const e = ease.inOut(u); return { pos: [lerp(3, -2, u), lerp(46, 13, e), lerp(16, 8, e)], look: [0, 0, lerp(0, -2, e)] }; });
   // S6-S7: high orbit over the cutaway rooms
@@ -529,9 +532,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S9: rain over the roof, close past the east towers
   dir.follow(T0(9), (t, u) => { const a = lerp(-0.75, 0.35, u), r = lerp(32, 28, u); return { pos: [Math.cos(a) * r, lerp(31, 26, u), Math.sin(a) * r], look: [Math.cos(a) * 14, 19, Math.sin(a) * 14] }; });
   // S10: inside the courtyard, looking down through the floor at the cistern
-  dir.follow(T0(10), (t, u) => { const a = lerp(0.3, 1.5, u), r = lerp(6.5, 5.5, u); return { pos: [Math.cos(a) * r, lerp(7.5, 5.0, u), Math.sin(a) * r], look: [0, -4.5, 0] }; });
+  dir.follow(T0(10), (t, u) => { const a = lerp(-0.2, 2.0, u), r = lerp(7.2, 6.2, u); return { pos: [Math.cos(a) * r, lerp(9.5, 4.5, u), Math.sin(a) * r], look: [-Math.cos(a) * 2, -3.0, -Math.sin(a) * 2] }; });
   // S11: inside the latrine tower room
-  dir.follow(T0(11), (t, u) => { const pos = [LAT.x + lerp(-1.0, 0.9, u), lerp(2.5, 1.9, u), LAT.z + lerp(1.5, 1.1, u)]; return { pos, look: [LAT.x + lerp(-0.4, 0.4, u), 0.9, LAT.z - 2.3] }; });
+  dir.follow(T0(11), (t, u) => { const pos = [LAT.x + lerp(-1.7, 1.6, u), lerp(2.9, 1.7, u), LAT.z + lerp(0.6, 0.2, u)]; return { pos, look: [LAT.x + lerp(-1.6, 1.8, u), lerp(0.8, 1.2, u), LAT.z - 2.3] }; });
   // S12: slide along the east facade to the coral breccia portal
   dir.follow(T0(12), (t, u) => { const e = ease.inOut(u); return { pos: [lerp(27, 24.5, e), lerp(6.5, 3.6, e), lerp(-13, 1.5, e)], look: [AO, lerp(6, 3.6, e), lerp(-7, 0.2, e)] }; });
   // S13: inside the upper room, rising up a marble column cluster to the ribbed vault
@@ -543,7 +546,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17: alongside the rolling coin, castle behind
   dir.follow(T0(17), (t, u) => { const x = coin.position.x; return { pos: [x + lerp(5, 1, u), lerp(3.6, 4.2, u), -40 - lerp(11, 9.5, u)], look: [x - 0.6, CR + 0.6, -40] }; });
   // S18: golden orbit
-  dir.follow(T0(18), (t, u) => { const a = lerp(0.95, 0.15, u), r = lerp(70, 62, u); return { pos: [Math.cos(a) * r, lerp(14, 22, u), Math.sin(a) * r], look: [0, lerp(7, 10, u), 0] }; });
+  dir.follow(T0(18), (t, u) => { const a = lerp(1.25, -0.05, u), r = lerp(52, 46, u); return { pos: [Math.cos(a) * r, lerp(8, 20, u), Math.sin(a) * r], look: [0, lerp(9, 11, u), 0] }; });
   // S19: Gus on a stone block, camera gliding alongside at constant distance (no push)
   dir.follow(T0(19), finCam);
 
