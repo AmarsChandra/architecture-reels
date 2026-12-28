@@ -1,0 +1,23 @@
+{
+  "title": "Temptation",
+  "artist": "Heaven 17",
+  "label": "Virgin",
+  "year": "1983",
+  "genre": "Synth-pop",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Shoulder pads and a skyline lit up pink.",
+  "deezer_url": "https://www.deezer.com/track/79333927",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2012-10-19",
+  "target": [
+    106,
+    1521
+  ]
+}
