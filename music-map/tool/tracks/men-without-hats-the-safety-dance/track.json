@@ -1,0 +1,23 @@
+{
+  "title": "The Safety Dance",
+  "artist": "Men Without Hats",
+  "label": "Statik",
+  "year": "1982",
+  "genre": "Synth-pop",
+  "country": "Canada",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/755375732",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2019-09-20",
+  "target": [
+    35,
+    1239
+  ]
+}
