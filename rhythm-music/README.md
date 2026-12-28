@@ -20,6 +20,8 @@ All art and music are generated from code (no samples, no copyrighted audio). Th
 
 These are ready to post as-is, with no sound to add.
 
+**New format, eyes (test):** `pd-jingle-bells-eyes.mp4`. A cartoon face winks its left or right eye on each note, keeps the eye shut through hold notes, and blinks both eyes on double notes. Make one for any song with `--body eyes`.
+
 **Licensed-song reels** (chart locked to a real song's BPM; add the official sound when posting, see below):
 
 | File | Body | Song | BPM |
@@ -76,7 +78,7 @@ python3 factory.py list                  # which configs have videos
 python3 factory.py render NAME           # re-render one, e.g. after nudging its bpm
 ```
 
-Options: `--body feet|cheeks`, `--theme neon|ice|candy|xmas`, `--length` (seconds, default 56), `--hook "TAP YOUR TOES"`, `--variant 2` (a second version of the same song), `--seed`.
+Options: `--body feet|cheeks|eyes`, `--theme neon|ice|candy|xmas`, `--length` (seconds, default 56), `--hook "TAP YOUR TOES"`, `--variant 2` (a second version of the same song), `--seed`.
 Song reels keep one tempo, so each level gets harder by adding notes and scrolling faster. Fast songs (135+ BPM) get capped density so level 5 stays possible to follow.
 
 See `generator/WORKFLOW.md` for how the reference video works, the pipeline, and every config field.

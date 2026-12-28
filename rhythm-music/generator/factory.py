@@ -39,8 +39,9 @@ LANE_COLORS = {
 HOOKS = {
     "feet": ("CURL YOUR TOES", "TAP YOUR TOES"),
     "cheeks": ("PUFF YOUR CHEEKS", "PUFF YOUR CHEEKS"),
+    "eyes": ("BLINK ON THE BEAT", "WINK ON THE BEAT"),
 }
-EMOJI = {"feet": "🦶", "cheeks": "🐹"}
+EMOJI = {"feet": "🦶", "cheeks": "🐹", "eyes": "👀"}
 LEVEL_NAMES = ["WARM UP", "GETTING HARDER", "TROLL MODE", "PANIC", "IMPOSSIBLE"]
 LEAD = [1.35, 1.15, 1.0, 0.88, 0.78]
 
@@ -200,7 +201,7 @@ def main():
     s.set_defaults(fn=cmd_song)
     p = sub.add_parser("pd", help="config(s) for public-domain songs with built-in arrangement")
     p.add_argument("song", help="song id from pd_songs.py, or 'all'")
-    p.add_argument("--body", choices=sorted(HOOKS), default=None)
+    p.add_argument("--body", choices=sorted(HOOKS), default=None, help="feet, cheeks or eyes")
     p.add_argument("--theme", choices=sorted(THEMES), default=None)
     p.add_argument("--skin", default=None); p.add_argument("--force", action="store_true")
     p.set_defaults(fn=cmd_pd)
