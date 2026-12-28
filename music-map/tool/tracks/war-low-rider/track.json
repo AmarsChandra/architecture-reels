@@ -1,0 +1,19 @@
+{
+  "title": "Low Rider",
+  "artist": "War",
+  "label": "United Artists",
+  "year": "1975",
+  "genre": "Funk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/143043352",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "1975-01-01"
+}
