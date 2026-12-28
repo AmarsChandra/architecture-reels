@@ -465,7 +465,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S2 hot: low at the glass, people sweltering inside
   dir.add({ t0: T0(2), fov: 58, path: u => { const k = C(u); return { pos: [lerp(-16, 6, k), lerp(5, 7, k), lerp(36, 32, k)], look: [lerp(-4, 10, k), 7.5, 18] }; } });
   // S3 solid walls slam up around it
-  dir.add({ t0: T0(3), fov: 60, path: orbit(V3(0, 6, 0), -0.7, -0.2, 70, 60, 10, 22, 2) });
+  dir.add({ t0: T0(3), fov: 60, path: u => { const k = C(u); return { pos: [lerp(-34, 18, k), lerp(3, 11, k), lerp(46, 43, k)], look: [lerp(-22, 8, k), 8, OUT] }; } });
   // S4 the twist: lace sweeps up (close, rising along the south face)
   dir.add({ t0: T0(4), fov: 60, path: u => { const k = C(u); return { pos: [lerp(30, 8, k), lerp(4, 16, k), lerp(52, 47, k)], look: [lerp(14, -4, k), lerp(6, 10, k), OUT] }; } });
   // S5 top view: a perfect square
@@ -479,7 +479,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S9 x-ray: rebar out, fibres in
   dir.add({ t0: T0(9), fov: 56, path: u => { const k = C(u); const a = lerp(-0.7, 0.7, k); return { pos: [STAGE.x + Math.sin(a) * 6.2, lerp(3.2, 5.0, k), STAGE.z + Math.cos(a) * 6.2], look: [STAGE.x, 5.3, STAGE.z] }; } });
   // S10 inside: tree columns shoot up, row by row
-  dir.add({ t0: T0(10), fov: 62, path: (u, t) => { const k = C(u); return { pos: [lerp(-20, -4, k), lerp(1.6, 2.6, k), lerp(23.4, 20.2, k)], look: [lerp(-6, 8, k), 3.2, lerp(6, 2, k)] }; } });
+  dir.add({ t0: T0(10), fov: 62, path: (u, t) => { const k = C(u); return { pos: [lerp(-23, 9, k), lerp(1.5, 3.3, k), lerp(23.6, 21.0, k)], look: [lerp(-10, 18, k), 3.0, lerp(6, 2, k)] }; } });
   // S11 x-ray of one column: cables tension it
   dir.add({ t0: T0(11), fov: 56, path: (u, t) => { const k = C(u), a = lerp(-0.7, 0.5, k), r = lerp(4.6, 3.6, k); return { pos: [HERO.x + Math.sin(a) * r, lerp(1.8, 3.0, k), HERO.z - Math.cos(a) * r], look: [HERO.x, 2.6, HERO.z] }; } });
   // S12 Gus on the ramp in the lace shadows
@@ -491,7 +491,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S15 under the bridge: 19 m above the sea
   dir.add({ t0: T0(15), fov: 62, path: (u, t) => { const k = C(u); return { pos: [lerp(-70, -100, k), lerp(-1.2, 1.5, k), lerp(14, 10, k)], look: [lerp(-82, -96, k), 12, BR1.z] }; } });
   // S16 second bridge into the old town
-  dir.add({ t0: T0(16), fov: 60, path: (u, t) => { const k = C(u); return { pos: [lerp(-150, -160, k), lerp(30, 26, k), lerp(-178, -170, k)], look: [BR2.x, 15, lerp(-118, -100, k)] }; } });
+  dir.add({ t0: T0(16), fov: 60, path: (u, t) => { const k = C(u); return { pos: [lerp(-158, -166, k), lerp(25, 22, k), lerp(-92, -128, k)], look: [BR2.x - 2, 15, lerp(-120, -160, k)] }; } });
   // S17 the ramps today: moving lace shadows
   dir.add({ t0: T0(17), fov: 60, path: (u, t) => { const k = C(u); const x = lerp(-18, 6, k); return { pos: [x, rampY(RA[1], x) + 1.7, 32.4], look: [x + 12, rampY(RA[1], x + 12) - 2.2, 26] }; } });
   // S18 golden reveal
@@ -500,7 +500,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const ENDD = 7.8;
   dir.add({ t0: T0(19), fov: 50, path: (u, t) => {
     const a = lerp(Math.PI + 0.7, Math.PI - 0.15, u), d = ENDD, c = V3(GP.x, GP.y + 0.55, GP.z);
-    return { pos: [c.x + Math.sin(a) * d, c.y + 2.6, c.z + Math.cos(a) * d], look: [c.x, c.y + 1.25, c.z] };
+    return { pos: [c.x + Math.sin(a) * d, c.y + 2.6, c.z + Math.cos(a) * d], look: [c.x, c.y + 1.5, c.z] };
   } });
 
   dir.punch([wHot, wOven, wView, wLace, w72, w400, wSnap, w5, wFibres, w300, wSqueeze, wTan + 0.25, w115, w19, w2013, wName].filter(x => x != null).map(t => ({ t, amount: 6 })));

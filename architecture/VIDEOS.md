@@ -1,6 +1,6 @@
 # All videos
 
-460 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+461 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -122,6 +122,7 @@
 | [Elbphilharmonie](videos/elbphilharmonie.mp4) | Hamburg | 2017 | 80 s | [source](buildings/elbphilharmonie/) |
 | [Elephant Building (Chang Building)](videos/elephant-building.mp4) | Bangkok, Thailand | 1997 | 70 s | [source](buildings/elephant-building/) |
 | [Elephant Tower](videos/elephant-tower.mp4) | Bangkok | 1997 | 69 s | [source](buildings/elephant-tower/) |
+| [Eltz Castle (Burg Eltz)](videos/eltz-castle.mp4) | Wierschem, Moselle region, Rhineland-Palatinate, Germany | 1157 | 83 s | [source](buildings/eltz-castle/) |
 | [Empire State Building](videos/empire-state-building.mp4) | New York | 1931 | 80 s | [source](buildings/empire-state-building/) |
 | [Erasmus Bridge (Erasmusbrug)](videos/erasmus-bridge.mp4) | Rotterdam | 1996 | 79 s | [source](buildings/erasmus-bridge/) |
 | [Evergreen Point Floating Bridge (SR 520)](videos/evergreen-point-floating-bridge.mp4) | Seattle | 2016 | 80 s | [source](buildings/evergreen-point-floating-bridge/) |

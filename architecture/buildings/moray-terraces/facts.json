@@ -1,0 +1,20 @@
+{
+ "building": "Moray (Muray), Inca circular agricultural terraces",
+ "city": "Maras district, Sacred Valley, Cusco region, Peru",
+ "architect": "Inca builders",
+ "year": "Inca period (commonly placed in the 15th century; exact date uncertain)",
+ "facts": [
+  {"claim": "Moray sits on a high plateau about 3,500 m above sea level, west of the village of Maras (Wikipedia infobox gives 3,385 m)", "value": 3500, "source": "https://www.ancient-origins.net/ancient-places-americas/moray-0016004; https://en.wikipedia.org/wiki/Moray_(Inca_ruin)"},
+  {"claim": "Spoken: 'about three thousand five hundred metres up'", "value": 3500, "derived": true, "source": "same as above"},
+  {"claim": "The terraces were built into several large natural depressions in the ground (sources describe them as karst sinkholes in limestone, three or four bowls)", "source": "https://en.wikipedia.org/wiki/Moray_(Inca_ruin); http://lacgeo.com/moray-inca-ruins-peru; https://aguayagricultura.iica.int/en/tecnologias-1/moray-inca"},
+  {"claim": "The largest depression is approximately 30 m deep (some travel sites give much larger figures; 30 m is the best-supported)", "value": 30, "source": "https://en.wikipedia.org/wiki/Moray_(Inca_ruin); http://lacgeo.com/moray-inca-ruins-peru"},
+  {"claim": "The largest bowl's sides are arranged in 12 terraces (about a dozen fully circular levels)", "value": 12, "source": "https://archive.archaeology.org/0709/abstracts/letter.html (Archaeology magazine, 2007); https://assets.atlasobscura.com/places/moray"},
+  {"claim": "Terraces are held by stone retaining walls and filled with soil", "source": "https://www.peruforless.com/blog/moray; https://aguayagricultura.iica.int/en/tecnologias-1/moray-inca"},
+  {"claim": "Projecting stones set into the terrace walls form steps (sarunas, 'flying stairs') to move between levels", "source": "https://www.ancient-history-sites.com/?p=133764; https://www.peruforless.com/blog/moray"},
+  {"claim": "The depth, design and orientation to wind and sun create a temperature difference of up to about 15 C between the top and bottom (a 2026 Heritage study gives 12-15 C across levels)", "value": 15, "source": "https://en.wikipedia.org/wiki/Moray_(Inca_ruin); https://mdpi-res.com/d_attachment/heritage/heritage-09-00056/article_deploy/heritage-09-00056.pdf"},
+  {"claim": "Purpose is uncertain; a widely repeated theory is that it was an agricultural experiment station for testing crops in different microclimates", "source": "https://en.wikipedia.org/wiki/Moray_(Inca_ruin); https://interestingengineering.com/culture/the-moray-terraces-were-a-15th-century-incan-agricultural-research-station; https://assets.atlasobscura.com/places/moray"},
+  {"claim": "Each terrace was built with its irrigation channels, and each constitutes a microclimate", "source": "https://aguayagricultura.iica.int/en/tecnologias-1/moray-inca"},
+  {"claim": "The bowl floors are so well drained that they do not flood even in heavy rain; water filters down through gravel and stone layers into the porous limestone below, with a covered subsurface drainage feature at the bottom of each bowl", "source": "https://www.amusingplanet.com/2013/03/the-mysterious-moray-agricultural.html; https://www.peruforless.com/blog/moray; https://vdoc.pub/documents/moray-inca-engineering-mystery-ik8rlbq0sec0 (Wright, Moray: Inca Engineering Mystery, ASCE)"},
+  {"claim": "Heavy rain in 2010 caused part of the eastern side to collapse (not spoken; drainage is not perfect)", "value": 2010, "source": "https://en.wikipedia.org/wiki/Moray_(Inca_ruin)"}
+ ]
+}

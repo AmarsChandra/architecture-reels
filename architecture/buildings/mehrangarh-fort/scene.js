@@ -272,7 +272,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const GBRAKE = bendGT - 0.35;        // Gus reaches the corner
 
   let skyTex = null;
+  const camEnd = u => {
+    const G = GP.clone(); G.y += 0.45;
+    const k = clamp(u), d = 5.3, a = lerp(Math.PI - 0.6, Math.PI + 0.12, k), e = 0.32 + 0.04 * Math.sin(k * Math.PI);
+    const fw = V3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
+    return { pos: G.clone().addScaledVector(fw, d).toArray(), look: G.clone().add(V3(0, 1.5, 0)).toArray() };
+  };
+
   const GP = V3(-6, WTOP + 1.6, 0); GP.z = WB * Math.sqrt(1 - (GP.x / WA) ** 2) + WT / 2 - 0.4;   // finale perch on a south merlon
+  kit.box(scene, [1.7, 1.6, 1.1], 0, [GP.x, WTOP, GP.z], { material: stoneMat });
   on(t => {
     // light: day; quick sun sweep in S15; golden for the reveal + ending
     const gold = prog(t, T0(16) - 0.4, 1.4);
@@ -378,13 +386,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       sk.userData.wheels.forEach(w => (w.rotation.y = t * 30));
     }
     if (t >= T0(17)) {
-      gOn = true; gus.scale.setScalar(0.68);
+      gOn = true; gus.scale.setScalar(0.52);
       const k = prog(t, T0(17), 0.7, ease.out);
       gus.position.set(GP.x + lerp(2.5, 0, k), GP.y + lerp(2.2, 0, k), GP.z + lerp(-1.5, 0, k));
       // face the camera (camera sits north of him, slightly to the east)
-      const cp = camera.position, a = Math.atan2(-(cp.z - GP.z), cp.x - GP.x);
-      gus.rotation.set(0, a + 0.55 + Math.sin(t * 2.1) * 0.08 * (k >= 1), 0);
-      const burst = k >= 0.98 && t > T0(17) + 1.0 && ((t - T0(17) - 1.0) % 1.0) < 0.3;
+      const cpa = camEnd((t - T0(17)) / (timing.duration - T0(17))).pos, a = Math.atan2(-(cpa[2] - GP.z), cpa[0] - GP.x);
+      gus.rotation.set(0, a + 0.55 + Math.sin(t * 3.1) * 0.12 * (k >= 1), 0.06 * Math.sin(t * 6.2) * (k >= 1));
+      const burst = k >= 0.98 && t > T0(17) + 0.9 && t < timing.duration - 0.6 && ((t - T0(17) - 0.9) % 0.8) < 0.3;
       gus.userData.flap(t, k < 0.98 || burst);
     }
     gus.visible = gOn;
@@ -450,7 +458,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S5 outside the wall by the height rod, rising to show the top width
   dir.follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-12, -18, k), lerp(H + 6, WTOP + 16, k), HROD.z + lerp(34, 22, k)], look: [HROD.x - 1, lerp(H + 9, WTOP, k), HROD.z - 2] }; });
   // S6 low tracking ahead of the charging elephant
-  dir.follow(T0(6), (t, u) => { const ex = lerp(340, 268, u); return { pos: [ex - 12 + Math.sin(t * 9) * 0.15, 3.4 + Math.sin(t * 11) * 0.12, 2.6], look: [ex, 3.0, -0.6] }; });
+  dir.follow(T0(6), (t, u) => { const ex = lerp(340, 268, u); const cx = lerp(327, 260, u); return { pos: [cx + Math.sin(t * 9) * 0.2, 3.4 + Math.sin(t * 11) * 0.18, 2.6], look: [ex, 3.0, -0.6] }; });
   // S7-S8 high three-quarter: the road folds into a dog-leg, then the elephant strolls round it
   dir.follow(T0(7), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(282, 270, k), lerp(26, 19, k), lerp(46, 36, k)], look: [lerp(248, 245, k), 1, lerp(14, 8, k)] }; });
   // S8 close beside the elephant as it slows at the corner and strolls to the gate
@@ -470,12 +478,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S15-S16 one long orbit: sun sweeps, then golden hero framing of the fort on its cliff above the blue city
   dir.follow(T0(15), (t, u) => { const k = ease.cruise(u), a = lerp(0.75, -0.1, k), r = lerp(215, 170, k); return { pos: [Math.sin(a) * r, lerp(120, 82, k), Math.cos(a) * r], look: [0, lerp(32, 48, k), 0] }; });
   // S17 Gus on the parapet facing the camera; camera glides alongside (no push-in)
-  dir.follow(T0(17), (t, u) => {
-    const G = GP.clone(); G.y += 0.45;
-    const k = ease.linear(u), d = 5.3, a = lerp(Math.PI - 0.35, Math.PI - 0.05, k), e = 0.32;
-    const fw = V3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
-    return { pos: G.clone().addScaledVector(fw, d).toArray(), look: G.clone().add(V3(0, 1.5, 0)).toArray() };
-  });
+  dir.follow(T0(17), t => camEnd((t - T0(17)) / (timing.duration - T0(17))));
 
   const punchT = [h120T, straightT, foreverT, cutT, seamT, h36T, w21T, fullT, bendT, norunT, spikeT, sevenT, jaliT, coolT, crawlT, blueT, y1459T, y550T, T0(16) + 0.3];
   dir.punch(punchT.map(t => ({ t, amount: 6 })));

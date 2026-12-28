@@ -1,0 +1,80 @@
+{
+ "slug": "moray-terraces",
+ "title": "How the Moray terraces were designed",
+ "sentences": [
+  {
+   "text": "Your brief: grow crops from freezing peaks to warm valleys, and test them all in one place.",
+   "visual": "fast low fly over the high plain toward snowy peaks, farmers with hoes, label SACRED VALLEY"
+  },
+  {
+   "text": "So you start simple: one flat field, about three thousand five hundred metres up.",
+   "visual": "rows of crop plants pop up across a flat field, label 3,500 M"
+  },
+  {
+   "text": "Small problem. One field has one climate, so every plant gets the same weather.",
+   "visual": "identical plants sway in identical wind, one weather icon over all of them, label SAME WEATHER"
+  },
+  {
+   "text": "Here's the twist. Nature already dug giant bowls into this plain, the biggest about thirty metres deep.",
+   "visual": "camera tips over the rim and dives down into a huge round hollow beside a depth rod, label 30 M"
+  },
+  {
+   "text": "Trouble is, bare earth slopes slump and slide when the rains come.",
+   "visual": "rain streaks, a chunk of the bowl slope slides down"
+  },
+  {
+   "text": "Easy fix. Ring the slope with stone retaining walls, and backfill each ring into a flat terrace.",
+   "visual": "a ring of stone wall rises around the slope, soil fills in behind it, flat"
+  },
+  {
+   "text": "Repeat it all the way down, and the biggest bowl gets twelve rings.",
+   "visual": "rings rise one after another down the bowl, counter label 12"
+  },
+  {
+   "text": "But how do farmers climb from ring to ring without carrying a ladder?",
+   "visual": "farmer stares up at a tall terrace wall, bubble"
+  },
+  {
+   "text": "Stick long stones out of every wall, and you get flying stairs.",
+   "visual": "stones slide out of the wall in a diagonal line, farmer climbs them, label FLYING STAIRS"
+  },
+  {
+   "text": "Now the fun part. Each ring sits at a different depth, so it gets its own sun and wind.",
+   "visual": "sun sweeps across the bowl, shadow line slides over the rings, wind streaks over the top"
+  },
+  {
+   "text": "Between the top and the bottom, the temperature can differ by up to fifteen degrees.",
+   "visual": "thermometer rides down the rings, bars change colour, label UP TO 15 C"
+  },
+  {
+   "text": "One popular theory: it was a crop lab, testing plants for different heights in one place.",
+   "visual": "different crops pop onto each ring, label THEORY: CROP LAB"
+  },
+  {
+   "text": "Gus the pigeon packs a scarf and a sun hat for the walk down, and ends up wearing both.",
+   "visual": "Gus hops down the flying stairs in a scarf, a sun hat drops onto his head, bubble"
+  },
+  {
+   "text": "Trouble is, a giant bowl in the rainy season should fill up like a bathtub.",
+   "visual": "storm clouds, rain pours into the bowl, water starts rising"
+  },
+  {
+   "text": "Yet the floor doesn't flood, because the water soaks away through gravel and porous rock below.",
+   "visual": "cutaway: water level drops, droplets sink through gravel layers into rock, label DRAINS"
+  },
+  {
+   "text": "For the grand finale, little channels carry water onto the rings, so every level can be irrigated.",
+   "visual": "water glints along stone channels around the rings, crops perk up"
+  },
+  {
+   "text": "And that, my friend, is how you design the Moray terraces in the Sacred Valley.",
+   "say": "And that, my friend, is how you design the Mo-rye terraces in the Sacred Valley.",
+   "visual": "golden hour rising orbit over the concentric rings, title MORAY"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus stands on a terrace rim in scarf and sun hat facing camera, camera tracks alongside, Next? bubble"
+  }
+ ]
+}
