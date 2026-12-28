@@ -10,7 +10,7 @@ Feet is the main format: new videos are foot videos unless decided otherwise.
 
 ```
 videos/
-  feet/     16 videos  <- the main series
+  feet/     33 videos  <- the main series
   cheeks/   12 videos  (paused)
   eyes/      1 video   (paused)
   butt/      2 videos  (dropped)
@@ -22,7 +22,7 @@ videos/
 |---|---|
 | Original music, tempo rises each level | `feet-01` … `feet-06` (03–06 are foot remakes of cheeks-01, cheeks-02, butt-01, butt-02) |
 | Public-domain songs, my own arrangement built in | `pd-jingle-bells-feet`, `pd-deck-the-halls-feet`, `pd-we-wish-you-a-merry-christmas-feet`, `pd-carol-of-the-bells-feet`, `pd-god-rest-ye-merry-gentlemen-feet`, `pd-auld-lang-syne-feet`, `pd-ode-to-joy-feet` |
-| Licensed songs with the song in the video (audio from the `audio-files` branch, notes on the song's tracked beats) | `song-fakemink-baklava-feet`, `song-fakemink-blow-the-speaker-feet`, `song-fakemink-pony-ave-feet`, `song-fakemink-loser-monologue-feet` |
+| Licensed songs with the song in the video (audio from the `audio-files` branch, notes on the song's tracked beats) | `song-fakemink-baklava-feet`, `song-fakemink-blow-the-speaker-feet`, `song-fakemink-pony-ave-feet`, `song-fakemink-loser-monologue-feet`, plus the 9 songs from @blink_sync's videos: `song-jhene-aiko-mirrors-feet`, `song-jodeci-come-talk-to-me-feet`, `song-pinkpantheress-attracted-to-you-feet`, `song-bryson-tiller-sorrows-feet`, `song-bobby-v-slow-down-feet`, `song-mella-tang-feet` (title from hashtags, unconfirmed), `song-santana-maria-maria-feet`, `song-cuffem-wazzam-feet`, `song-jjrisks-pay-attention-feet` |
 | Licensed songs, add the official sound when posting (see the `.sound.txt`) | `song-last-christmas-feet`, `song-all-i-want-for-christmas-is-you-feet`, `song-gonna-make-you-sweat-feet` |
 
 For the public-domain videos, every falling note is a melody note (pitch up = right lane, down = left) and the tempo rises each level. Carol of the Bells is Leontovych's "Shchedryk" (1916); Auld Lang Syne is for New Year's Eve.
@@ -61,7 +61,7 @@ python3 factory.py song "Pony Ave" "fakemink" 95.7 --audio "fakemink/fakemink - 
 python3 factory.py render
 ```
 
-`--audio` is the file's path on that branch (the factory fetches it into `generator/out/audio/`), `--start` is where the clip starts in the song, and the BPM guides the beat tracker (it also handles double-time grids). Get the BPM and a good start point by analyzing the track first; a 60 s TikTok sound can use `--start 0 --length 54`.
+`--audio` is the file's path on that branch (the factory fetches it into `generator/out/audio/`), `--start` is where the clip starts in the song, and the BPM guides the beat tracker (it also handles double-time grids). Get the BPM and a good start point by analyzing the track first. Slow R&B and trap often have a half-time or triplet feel, so test a few tempo candidates against the audio: the true beat lines up with hits while the half-beats don't. Start the clip at the first beat so the countdown isn't left waiting; a 60 s TikTok sound can use `--start 0 --length 54`.
 
 ## The factory
 
