@@ -93,16 +93,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const blocked = (x, z) => Math.hypot(x - 10, z + 31) < 9 || (Math.abs(x) < 36 && z > -96 && z < -44) || Math.hypot(x + 30, z - 12) < 7 || Math.hypot(x + 8, z - 20) < 5 || (Math.abs(x) < 12 && z > -19 && z < -7) || (Math.abs(x) < 8 && z < -100 && z > -440) || (x > 20 && x < 52 && z > 115 && z < 165);
     for (let n = 0; n < 6500; n++) {
       const x = (rG() - 0.5) * 520, z = -440 + rG() * 900; if (blocked(x, z)) continue;
-      if (z < -140 && z > -350 && Math.abs(x) < 130) continue;
+      if (z < -100 && z > -350 && Math.abs(x) < 130) continue;
       const s = 0.6 + rG() * 0.9; clumps.push({ p: [x, H(x, z) + 0.18 * s, z], s: [s * 1.2, s * 0.55, s * 1.2], r: rG() * 6, c: cols[Math.floor(rG() * 4)] });
     }
+    for (let n = 0; n < 900; n++) { const x = 2 + rG() * 26, z = -100 + rG() * 75; if (blocked(x, z)) continue; const s = 0.6 + rG() * 0.9; clumps.push({ p: [x, H(x, z) + 0.18 * s, z], s: [s * 1.2, s * 0.55, s * 1.2], r: rG() * 6, c: cols[Math.floor(rG() * 4)] }); }
     const cg = new THREE.IcosahedronGeometry(0.45, 0); instanced(scene, cg, stdMat(0xffffff, { flat: true }), clumps, { cast: false });
   }
 
   // ---------------- village + road ----------------
   const walls = [], roofs = [], hboxes = [];
   { const rH = rng(77), WALLC = [0xd8b68a, 0xcda57a, 0xe2c59c, 0xc29870, 0xd9bfa0], ROOFC = [0x9aa3ab, 0xb3542f, 0x8d969e, 0xa9472b, 0xc0c4c6];
-    for (let gx = -130; gx < 130; gx += 12) for (let gz = -340; gz < -160; gz += 12) {
+    for (let gx = -130; gx < 130; gx += 12) for (let gz = -340; gz < -112; gz += 12) {
       if (Math.abs(gx + 6) < 12) continue;
       if (((gz + 340) / 12) % 4 === 3) continue;
       const x = gx + 6 + (rH() - 0.5) * 1.5, z = gz + 6 + (rH() - 0.5) * 1.5; if (rH() < 0.18) continue;
@@ -260,6 +261,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   loose.forEach(o => { const yb = mound(o.b.x, o.b.z) * 0.35; o.b.y = yb + (Math.abs(o.rb.x) > 1 ? 0.31 : 0); });
   // tourists
   const tourists = []; { const rT = rng(88); for (let i = 0; i < 16; i++) { const p = kit.person(scene, [0, 0, 0]); tourists.push({ p, a0: rT() * 6.28, r: 30 + rT() * 8, v: (rT() < 0.5 ? -1 : 1) * (0.05 + rT() * 0.04) }); } }
+
+  const endWalk = []; { for (let i = 0; i < 5; i++) endWalk.push(kit.person(scene, [0, 0, 0])); }
+  const endLl = [llama(kit, scene, 0xf1ebe0), llama(kit, scene, 0x8a5a3a)];
 
   // ---------------- 3D-print table (S16) ----------------
   const TB = V3(-30, 0, 12);
@@ -431,7 +435,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gOn = true; const k = prog(t, T0(17) + 1.6, 1.2, ease.out);
       const top = V3(gusSlab.b.x, gusSlab.b.y + 0.6, gusSlab.b.z);
       gus.position.set(top.x + lerp(-6, 0, k), top.y + lerp(6, 0, k), top.z + lerp(-4, 0, k));
-      gus.rotation.set(0, GEND + lerp(0.5, -0.5, clamp((t - T0(18)) / D(18))) + Math.sin(t * 2.3) * 0.1 * (k > 0.98), 0);
+      gus.rotation.set(0, GEND + lerp(0.55, -0.75, clamp((t - T0(18)) / D(18))) + Math.sin(t * 2.3) * 0.1 * (k > 0.98), 0);
       gus.userData.flap(t, k < 0.98);
       if (k > 0.98) gus.position.y += Math.abs(Math.sin(t * 4)) * 0.06;
     }
@@ -452,6 +456,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       o.m.position.copy(p); o.m.rotation.set(o.rb.x * ks, o.rb.y * ks, o.rb.z * ks); o.m.scale.setScalar(Math.max(0.01, kp));
     });
     tourists.forEach((tp, n) => { tp.p.visible = t >= T0(15) + 2.5; const a = tp.a0 + tp.v * t; tp.p.position.set(P.x + Math.cos(a) * tp.r * 1.2, Math.abs(Math.sin(t * 7 + n)) * 0.06, P.z + Math.sin(a) * tp.r * 0.95); tp.p.rotation.y = -a; });
+
+    // walkers behind Gus at the end
+    endWalk.forEach((p, n) => { p.visible = t >= T0(18) - 0.2; const dz = 7 + n * 2.6, v = n % 2 ? 1.3 : -1.3; p.position.set(7 - 8 + ((((t * v + n * 5) % 16) + 16) % 16), Math.abs(Math.sin(t * 7 + n)) * 0.06, -36 - dz); p.rotation.y = v > 0 ? 0 : Math.PI; });
+    endLl.forEach((l, n) => { l.visible = t >= T0(18) - 0.2; l.position.set(-6 + n * 5 + (t - T0(18)) * 1.1, 0, -60 + n * 3); l.rotation.y = 0; l.userData.walk(t + n); });
 
     // table (S16)
     const s16 = t >= T0(16) && t < T0(17);
@@ -499,9 +507,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const orbitPath = (c, a0, a1, r0, r1, h0, h1, lookY = 0) => (u) => { const k = ease.cruise(u), a = lerp(a0, a1, k), r = lerp(r0, r1, k); return { pos: [c.x + Math.sin(a) * r, c.y + lerp(h0, h1, k), c.z + Math.cos(a) * r], look: [c.x, c.y + lookY, c.z] }; };
   // S0 hook: dive off the lake, skim the village roofs and the road, arrive at the empty site
   dir.add({ t0: 0, path: (u, t) => {
-    const k = 1 - Math.pow(1 - u, 1.35), z = lerp(-500, -40, k), x = 9.5 + Math.sin(u * 9) * 2.2;
-    const y = 8.6 + 14 * (1 - sm(u / 0.12)) + 1.5 * sm((u - 0.85) / 0.15);
-    const ahead = V3(x * 0.2 - 3 * Math.sin(t * 2.4), 1.0, z + 55), site = V3(-24, 1.6, 10);
+    const k = 1 - Math.pow(1 - u, 1.4), z = lerp(-345, -40, k), x = 9.5 + Math.sin(u * 9) * 2.0;
+    const y = lerp(8.7, 3.0, sm((z + 108) / 40)) + 1.3 * sm((u - 0.85) / 0.15);
+    const ahead = V3(x * 0.2 - 3 * Math.sin(t * 2.4), 0.8, z + 50), site = V3(-24, 1.6, 10);
     const look = ahead.lerp(site, sm((u - 0.7) / 0.3));
     return { pos: [x, y, z], look: look.toArray(), roll: 0.3 * Math.sin(t * 3.6 + 0.6) * (1 - sm((u - 0.75) / 0.25)) };
   }, fov: 62 });
@@ -540,7 +548,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const GEND = -1.0;  // Gus yaw for the end (three-quarter toward the camera)
   const gTopEnd = V3(gusSlab.b.x, gusSlab.b.y + 0.6, gusSlab.b.z);
   const ENDD = 8.2;
-  dir.add({ t0: T0(18), path: (u) => { const a = lerp(0.95, -0.25, u), d = lerp(ENDD, ENDD * 0.96, u);
+  dir.add({ t0: T0(18), path: (u) => { const a = lerp(1.0, -0.75, u), d = lerp(ENDD, ENDD * 0.96, u);
     const c = gTopEnd.clone().setY(gTopEnd.y + 0.7);
     const pos = V3(c.x + Math.sin(a) * d, c.y + 0.25, c.z + Math.cos(a) * d);
     return { pos: pos.toArray(), look: [c.x, c.y + 0.25 + 0.25 * d, c.z] }; }, fov: 50 });

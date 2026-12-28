@@ -59,7 +59,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (Math.abs(x - TRAIL_X) < 4 && z > 30 && z < 175) return false;  // hook trail
     if (Math.abs(x - 30) < 12 && z > 20 && z < 60) return false;       // entrance approach
     if (x > 112 && x < 210 && z > -75 && z < 75) return false;         // east-end wall shot
-    { const ax = 104, az = 22, bx = 150, bz = 168, vx = bx - ax, vz = bz - az, f = clamp(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)); if (Math.hypot(x - ax - f * vx, z - az - f * vz) < 10) return false; }  // cable line
+    { const ax = 104, az = 22, bx = 150, bz = 168, vx = bx - ax, vz = bz - az, f = clamp(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)); if (Math.hypot(x - ax - f * vx, z - az - f * vz) < 17) return false; }  // cable line
     return true;
   };
   const TREES = [];
