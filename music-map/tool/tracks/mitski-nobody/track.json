@@ -1,0 +1,19 @@
+{
+  "title": "Nobody",
+  "artist": "Mitski",
+  "label": "Dead Oceans",
+  "year": "2018",
+  "genre": "Indie Pop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/526540822",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2018-08-17"
+}
