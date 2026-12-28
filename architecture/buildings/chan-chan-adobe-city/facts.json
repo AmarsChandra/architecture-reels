@@ -1,0 +1,87 @@
+{
+ "building": "Chan Chan Archaeological Zone",
+ "city": "Trujillo, La Libertad, Peru",
+ "architect": "unknown (Chimú builders)",
+ "year": "c. 9th-15th century AD (founding often given as about 850 AD; Chimú kingdom ended about 1470)",
+ "facts": [
+  {
+   "claim": "Chan Chan is described as the largest adobe city in the Americas (UNESCO: largest earthen-architecture city of pre-Columbian America); the site covers about 20 square kilometres",
+   "source": "https://whc.unesco.org/en/list/366"
+  },
+  {
+   "claim": "Capital of the Chimú kingdom; founding dates vary by source, commonly about 850 AD (some say 900 or 1000), so 'from around the ninth century' is hedged; Inca conquest about 1470 led to its decline",
+   "value": 9,
+   "derived": true,
+   "source": "https://www.worldhistory.org/Chan_Chan/"
+  },
+  {
+   "claim": "Population estimates range from about 40,000 to 60,000 people (spoken only as 'thousands of people')",
+   "source": "https://www.worldhistory.org/Chan_Chan/"
+  },
+  {
+   "claim": "Trujillo has a hot desert climate (Koppen BWh) with roughly 18 mm of precipitation per year (1970-2000 normals, WorldClim 2.1)",
+   "value": 18,
+   "source": "https://www.populationreview.org/climate/peru/trujillo"
+  },
+  {
+   "claim": "Trujillo climate: subtropical desert, BWh; rain essentially does not fall April-December",
+   "source": "https://www.weather-atlas.com/en/peru/trujillo-climate"
+  },
+  {
+   "claim": "The city's monumental core is divided into nine large rectangular walled compounds (citadels / ciudadelas / palaces), each an autonomous unit",
+   "value": 9,
+   "source": "https://smarthistory.org/chan-chan"
+  },
+  {
+   "claim": "Ciudadelas are enclosed by adobe walls up to nine metres high (Kent Day); other sources give about 10 m double exterior walls, or parts of Nik-An walls more than 10 m; 'up to about nine metres' is the hedged spoken figure",
+   "value": 9,
+   "source": "https://ehrafarchaeology.yale.edu/traditions/se75/documents/006"
+  },
+  {
+   "claim": "Parts of the Nik-An (Tschudi) walls once stood more than 10 m high; interior courtyard walls about 4 m thick; outer wall friezes show waves of fish above a row of seabirds",
+   "source": "https://www.lonelyplanet.com/points-of-interest/chan-chan/1165434"
+  },
+  {
+   "claim": "Walls are tapered, wider at the base (about 2.5 m) than at the top, which is thought to help stability",
+   "source": "https://www.machupicchu.org/explore-chan-chan-the-largest-mud-brick-city-in-the-americas.htm"
+  },
+  {
+   "claim": "Wind tunnel experiments (Virginia Tech, 1988) found high exterior walls, high interior transverse walls and walls with a triangular cross section kept out blowing sand, reduced wind speeds at pedestrian level and kept dust out of the enclosures",
+   "source": "https://vtechworks.lib.vt.edu/items/8e13a9e2-3a05-4a9e-98d3-0f7f3cfced70"
+  },
+  {
+   "claim": "Wind erosion is described by conservation staff as one of the most degrading agents at the site",
+   "source": "https://tapestry.cyark.org/content/chan-chan/transcripts"
+  },
+  {
+   "claim": "Relief friezes of seabirds and fish (sea motifs) decorate the adobe walls, showing the importance of the sea",
+   "source": "https://artsandculture.google.com/story/egUx0eGMSg-VDA"
+  },
+  {
+   "claim": "Chan Chan has large wells entered by ramps; the coast's high water table let people dig 'sunken gardens' (huachaques) down to just above it",
+   "source": "https://journals.maine.edu/andean_past/article/download/2826/2819/2821"
+  },
+  {
+   "claim": "Some walk-in wells at Chan Chan were deeper than fifteen metres (Kolata 1990); sunken gardens were a main farming method",
+   "value": 15,
+   "source": "https://ehrafarchaeology.yale.edu/traditions/se75/documents/022"
+  },
+  {
+   "claim": "Huachaque at the Tschudi compound served as a water reservoir / source of drinking water",
+   "source": "https://precolombino.cl/wp/en/?p=34000"
+  },
+  {
+   "claim": "El Niño events bring intense rain that erodes the earthen walls and raises groundwater; Chan Chan slowly dissolves from brick into mud when rains come",
+   "source": "https://www.smithsonianmag.com/travel/endangered-site-chan-chan-peru-51748031/"
+  },
+  {
+   "claim": "Before the 2015 El Niño, workers erected roofs, installed rain gutters and reinforced adobe walls; 2014 preventive programme included a 4,270 m2 roof; drainage systems and coverings are maintained",
+   "source": "https://whc.unesco.org/en/activities/1309"
+  },
+  {
+   "claim": "Inscribed as a World Heritage site in 1986 and placed on the List of World Heritage in Danger the same year",
+   "value": 1986,
+   "source": "https://whc.unesco.org/en/list/366"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 // Hoern Bridge (Kiel) - three-section folding footbridge. One block per script sentence (T0(i) = start of sentence i).
 // World: harbour end runs along X (water z = -HW..HW, ends at x = XEND), bridge spans along +Z from the south quay at x = 0.
-import { QY, HW, SL, DW, MH, withFollow, bandGuard, hud, setRod, sailboat, cruiser, camAudit } from './lib.js';
+import { QY, HW, SL, DW, MH, withFollow, bandGuard, hud, setRod, sailboat, cruiser } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, setGolden } = stage;
@@ -15,6 +15,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const at = (re, i, d = 0) => { const lo = T0(i) - 0.05, hi = T1(i) + 0.05; const w = W.find(w => w.s >= lo && w.s <= hi && re.test(w.w)); return w ? w.s : T0(i) + d; };
   const D2R = Math.PI / 180;
   const XEND = 46;
+  const aEnd = t => 1.25 - 1.2 * Math.min(1, Math.max(0, (t - S[18].t0) / 6));
   const GX = 23, GZ = HW + 4.5;   // Gus gag spot on the north promenade
 
   // ---------------- bridge pose over time ----------------
@@ -315,7 +316,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     rails.forEach(r => { r.rg.rotation.z = -r.s * 0.55 * Math.sin(Math.min(1, fk) * Math.PI) * (r.idx === 1 ? 1 : 0.7); });
     // winch drums spin with the fold rate (and during S10)
     const rate = (foldK(t + 0.05) - foldK(t - 0.05)) / 0.1;
-    drums.forEach(d => (d.rotation.x = -(foldK(t) * 14 + (t >= T0(10) ? (t - T0(10)) * 0.6 : 0))));
+    drums.forEach(d => (d.rotation.x = -(foldK(t) * 14 + (t >= T0(10) ? Math.min(t - T0(10), 4) * 3.5 + Math.max(0, t - T0(10) - 4) * 0.6 : 0))));
     // swing ring S4
     ring.visible = t >= T0(4) + 1.2 && t < T0(5);
     if (ring.visible) { const k = prog(t, T0(4) + 1.2, 0.8, ease.out); ring.scale.set(k, k, 1); ring.material.opacity = 0.55 + 0.35 * Math.sin(t * 9); }
@@ -369,12 +370,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     gusEnd.visible = eOn;
     if (eOn) {
       const fl = prog(t, T0(18) - 0.2, 0.9, ease.out);
-      gusEnd.position.set(lerp(1, 8.5, fl), QY + 0.02 + 3 * (1 - fl), -HW - 2.3);
-      gusEnd.rotation.set(0, 0.1 + Math.sin(t * 2.2) * 0.12 * fl, 0);
+      gusEnd.position.set(lerp(0, 7, fl), QY + 0.02 + 3 * (1 - fl) + (fl > 0.99 ? 0.18 * Math.max(0, Math.sin((t - T0(18)) * 7)) : 0), -HW - 2.3);
+      gusEnd.rotation.set(0, -aEnd(t) + 0.8 + Math.sin(t * 2.2) * 0.15 * fl, 0);
       gusEnd.userData.flap(t, fl < 0.97);
     }
     bubNext.visible = t >= T0(18) + 0.6;
-    if (bubNext.visible) { bubNext.position.copy(gusEnd.position).add(V3(0.4, 1.5, 0.3)); pop(bubNext, t, T0(18) + 0.6); }
+    if (bubNext.visible) { const ua = aEnd(t); bubNext.position.copy(gusEnd.position).add(V3(Math.sin(ua) * 0.8, 1.15, -Math.cos(ua) * 0.8)); pop(bubNext, t, T0(18) + 0.6); }
   });
 
   // ---------------- camera ----------------
@@ -383,25 +384,25 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: fast low skim along the north quay, past moored masts and walkers, towards the gap
   dir.follow(0, (t, u) => { const x = lerp(-120, -30, ease.out(u) * 0.4 + u * 0.6); return { pos: [x, 3.3 + 2.5 * ease.in(u), HW - 1.0 - 3 * ease.in(u)], look: [x + 20, 2.9 + u * 1.5, HW - 3.5 - 9 * ease.in(u)] }; });
   // S1 deck drops in
-  cutTo(T0(1), [[-22, 9, 22], [0, QY, 0]], [[-14, 6, 15], [0, QY, 0]], { drift: 0.3 });
+  dir.add({ t0: T0(1), orbit: { center: [0, QY, 0], radius: 17, radius2: 11, height: 7, height2: 3.5, a0: -0.7, a1: -1.6, lookY: 0.5 }, push: 0 });
   // S2 sailboat mast vs deck
-  cutTo(T0(2), [[-16, 3, -3], [-6, 5, 4]], [[-11, 3.5, -6], [-6, 6, 4]], { push: 0.05, drift: 0.25 });
+  cutTo(T0(2), [[-20, 3, -4], [-8, 5, 4]], [[-13, 3.5, -5], [-8, 6, 4]], { push: 0.08, drift: 0.6 });
   // S3 drawbridge leaf towers over the quay
-  cutTo(T0(3), [[16, 4, -HW - 15], [0, 12, -HW]], [[11, 3, -HW - 11], [0, 16, -HW]], { push: 0.05, drift: 0.25 });
+  cutTo(T0(3), [[16, 4, -HW - 15], [0, 12, -HW]], [[10, 3, -HW - 10], [0, 16, -HW]], { push: 0.1, drift: 0.6 });
   // S4 swing: high over the quay, ring hits the kiosk and crowd
-  cutTo(T0(4), [[-30, 26, -HW - 30], [-4, QY, -HW + 4]], [[-22, 21, -HW - 25], [-6, QY, -HW]], { drift: 0.3 });
+  cutTo(T0(4), [[-30, 26, -HW - 30], [-4, QY, -HW + 4]], [[-16, 16, -HW - 20], [-6, QY, -HW]], { drift: 0.5 });
   // S5 three sections
-  dir.add({ t0: T0(5), orbit: { center: [0, QY, 0], radius: 22, radius2: 16, height: 9, height2: 5, a0: -0.9, a1: -1.9, lookY: 0.5 }, push: 0 });
+  dir.add({ t0: T0(5), orbit: { center: [0, QY, 0], radius: 18, radius2: 11, height: 8, height2: 3.5, a0: -0.6, a1: -2.0, lookY: 0.5 }, push: 0 });
   // S6 ruler
-  cutTo(T0(6), [[-13, 6, HW + 9], [-5, QY + 2, HW + 1]], [[-10, 4.5, HW + 7], [-5, QY + 2.5, HW]], { push: 0.04, drift: 0.3 });
+  cutTo(T0(6), [[-13, 6, HW + 9], [-5, QY + 2, HW + 1]], [[-10, 4.5, HW + 7], [-5, QY + 2.5, HW]], { push: 0.1, drift: 0.7 });
   // S7 sag
-  cutTo(T0(7), [[-18, 4, 4], [0, 1, 0]], [[-12, 2.5, 2], [0, 0.6, 0]], { push: 0.05, drift: 0.25 });
+  dir.follow(T0(7), (t, u) => ({ pos: [lerp(-15, -7, u), lerp(2.6, 1.7, u), lerp(8, -2, u)], look: [0, 0.9 - 0.3 * u, lerp(2, -1, u)] }));
   // S8 masts + cables
-  dir.add({ t0: T0(8), orbit: { center: [0, QY + 3, -2], radius: 19, radius2: 14, height: 3, height2: 6, a0: -2.2, a1: -1.2, lookY: 0 }, push: 0 });
+  dir.add({ t0: T0(8), orbit: { center: [0, QY + 3, -2], radius: 19, radius2: 12, height: 3, height2: 6, a0: -2.4, a1: -1.0, lookY: 0 }, push: 0 });
   // S9 commuters on the deck
-  cutTo(T0(9), [[3.5, QY + 2.2, HW + 6], [-0.5, QY + 1.2, -4]], [[2.5, QY + 2, HW - 3], [-0.5, QY + 1.5, -8]], { push: 0, drift: 0.1 });
+  dir.follow(T0(9), (t, u) => { const z = lerp(HW + 4, -6, u); return { pos: [5.0, QY + 2.1 - 0.3 * u, z], look: [-0.3, QY + 1.3, z - 12] }; });
   // S10 winch close-up
-  cutTo(T0(10), [[7, QY + 3.5, -HW - 14], [0, QY + 1.4, -HW - 7.5]], [[5, QY + 2.4, -HW - 10.5], [0, QY + 1.3, -HW - 7.5]], { push: 0.05, drift: 0.4 });
+  cutTo(T0(10), [[8, QY + 3.5, -HW - 14], [0, QY + 1.4, -HW - 7.5]], [[4.5, QY + 2.2, -HW - 10.5], [0, QY + 1.3, -HW - 7.5]], { push: 0.05, drift: 0.8 });
   // S11 the fold
   cutTo(T0(11), [[-15, QY + 3.0, -HW + 6], [0, QY + 4.2, -HW + 4]], [[-12.5, QY + 4.2, -HW + 4.8], [0, QY + 4.8, -HW + 3.5]], { push: 0, drift: 0.2 });
   // S12 boat through the gap
@@ -409,15 +410,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S13 railings close-up
   cutTo(T0(13), [[13, QY + 6, -HW + 8], [0, QY + 3, -HW + 4]], [[9.5, QY + 4.5, -HW + 7], [0, QY + 3.5, -HW + 4]], { push: 0.04, drift: 0.3 });
   // S14 cable + meter
-  cutTo(T0(14), [[-8, QY + 3, -HW - 12], [-1, QY + 4, -HW - 4]], [[-6.5, QY + 2.5, -HW - 9.5], [0, QY + 5, -HW - 3]], { push: 0.04, drift: 0.35 });
+  cutTo(T0(14), [[-8, QY + 3, -HW - 12], [-1, QY + 4, -HW - 4]], [[-6.5, QY + 2.5, -HW - 9.5], [0, QY + 5, -HW - 3]], { push: 0.06, drift: 0.6 });
   // S15 Gus gag (low, close)
-  cutTo(T0(15), [[GX + 0.3, QY + 1.4, GZ - 3.4], [GX - 0.7, QY + 0.4, GZ + 0.1]], [[GX + 0.05, QY + 1.0, GZ - 2.4], [GX - 0.7, QY + 0.3, GZ + 0.1]], { push: 0, drift: 0.5 });
+  cutTo(T0(15), [[GX + 0.3, QY + 1.4, GZ - 3.4], [GX - 0.7, QY + 0.4, GZ + 0.1]], [[GX + 0.05, QY + 1.0, GZ - 2.4], [GX - 0.7, QY + 0.3, GZ + 0.1]], { push: 0.1, drift: 0.9 });
   // S16 finale: unfold + fold with crowds
-  dir.add({ t0: T0(16), orbit: { center: [0, QY + 2, -2], radius: 34, radius2: 26, height: 12, height2: 7, a0: 0.9, a1: -0.2, lookY: 1 }, push: 0 });
+  dir.add({ t0: T0(16), orbit: { center: [0, QY + 2, -2], radius: 30, radius2: 18, height: 10, height2: 5, a0: 1.0, a1: -0.7, lookY: 1 }, push: 0 });
   // S17 golden hero
-  dir.add({ t0: T0(17), orbit: { center: [0, QY + 4, -HW + 3], radius: 30, radius2: 25, height: 5, height2: 3, a0: -0.9, a1: -1.45, lookY: 3 }, push: 0 });
+  dir.add({ t0: T0(17), orbit: { center: [0, QY + 4, -HW + 3], radius: 24, radius2: 16, height: 5, height2: 3, a0: -0.6, a1: -1.6, lookY: 3 }, push: 0 });
   // S18 Gus close, moving toward him
-  dir.follow(T0(18), (t, u) => { const g = gusEnd.position; const a = 1.0 - u * 0.35, r = 6.2 - u * 1.0, ly = QY + 0.6 + 0.3 * 0.83 * r; return { pos: [g.x + Math.cos(a) * r, QY + 2.2, g.z + Math.sin(a) * r], look: [g.x, ly, g.z] }; });
+  dir.follow(T0(18), (t, u) => { const g = gusEnd.position; const a = aEnd(t), r = 7.6 - u * 1.0, ly = QY + 0.6 + 0.3 * 0.83 * r; return { pos: [g.x + Math.cos(a) * r, QY + 2.2, g.z + Math.sin(a) * r], look: [g.x, ly, g.z] }; });
   dir.punch([at(/twenty/i, 1), at(/mast/i, 2), T0(5), at(/three/i, 5), at(/sags/i, 7), T0(10), at(/letter/i, 11), at(/minutes/i, 12), at(/twenty/i, 12), T0(15) + 1.6, at(/nineteen/i, 16), at(/twelve/i, 16), T0(17) + 0.4].map(t => ({ t, amount: 6 })));
 
   const base = dir.apply.bind(dir);
@@ -436,9 +437,5 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
 
   const upd = t => updaters.forEach(f => f(t));
-  if (globalThis.process === undefined && false) {
-    const hits = camAudit(THREE, scene, camera, dir, upd, DUR, [rootG, gus, gusEnd, boatA, boatB, boatC, boatD]);
-    console.error(`kiel: camera audit ${hits.length} hits ${hits.slice(0, 40).join(' | ')}`);
-  }
   return { director: dir, update: upd, sfx };
 }

@@ -210,7 +210,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     box: lab('POLE BOX'), dozen: lab('FITS A DOZEN', { color: '#ffcf7a' }), need: lab('NEED: MOUNTAINS', { color: '#ff9a7a' }),
     brick: lab('SUN-DRIED MUD BRICK'), wasted: lab('WASTED SPACE', { color: '#ff9a7a' }),
     honey: lab('HONEYCOMB WALLS'), holes: lab('NEST HOLES', { color: '#ffe08a' }), nested: lab('NESTED CYLINDERS'),
-    n1: lab('5,000–7,000 HOLES'), n2: lab('UP TO 14,000 BIRDS?', { color: '#ffe08a' }),
+    n1: lab('5,000–7,000 HOLES'), n2: lab('14,000 BIRDS?', { color: '#ffe08a' }),
     timber: lab('NO TIMBER', { color: '#ff9a7a' }), domes: lab('MUD BRICK DOMES'), top: lab('ENTRANCES ON TOP', { color: '#bfe3ff' }),
     snake: lab('SNAKE!', { color: '#c6ff7a' }), panic: lab('PANIC', { color: '#ff9a7a' }),
     high: lab('TINY, HIGH ENTRANCES'), smooth: lab('SMOOTH PLASTER BAND', { color: '#fff2c8' }),
@@ -308,7 +308,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // flock
     for (let i = 0; i < NF; i++) {
-      if (t < T0(1)) { const x = lerp(HOOK.x0, HOOK.x1, ease.linear(t / T0(1))); swirl(i, t, x + 9, 1.8, HOOK.z - 3, 8, 4.5, 1.3); }
+      if (t < T0(1)) { const x = lerp(HOOK.x0, HOOK.x1, ease.linear(t / T0(1))); swirl(i, t, x + 8, 1.6, HOOK.z - 3, 6.5, 4.0, 1.9); }
       else if (t < T0(2)) swirl(i, t, -60, 4.5, 40, 11, 7, 0.9);
       else if (t >= T0(10) && t < panicT) { const k = i % 8, tk = streamT + (i / NF) * (panicT - streamT - 0.6), f = clamp((t - tk) / 1.2); if (f >= 1) { hideBird(i); continue; } const [a0, rk, hk] = fp[i], a = a0 + t * 0.6, from = _q.set(Math.cos(a) * (12 + rk * 6), H + 4 + hk * 3, Math.sin(a) * (12 + rk * 6)); const to = turretTop(k); _p.lerpVectors(from, to, ease.in(f)); setBird(i, _p, -a - Math.PI, t, 1 - 0.4 * f); }
       else if (t >= panicT && t < T0(12)) { const k = i % 8, to = turretTop(k), f = clamp((t - panicT - (i % 20) * 0.03) / 1.6), [a0, rk, hk] = fp[i]; const a = Math.atan2(to.z, to.x) + (rk - 0.5) * 1.4; _p.set(to.x + Math.cos(a) * f * (8 + rk * 10), to.y + f * (3 + hk * 4) + Math.sin(t * 9 + i) * 0.2, to.z + Math.sin(a) * f * (8 + rk * 10)); setBird(i, _p, -a, t, 1); }
@@ -425,7 +425,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const orbitF = (cx, cy, cz, r0, r1, h0, h1, a0, a1, ly = 0, e = ease.cruise) => (t, u) => { const k = e(u), a = lerp(a0, a1, k), r = lerp(r0, r1, k); return { pos: [cx + Math.sin(a) * r, cy + lerp(h0, h1, k), cz + Math.cos(a) * r], look: [cx, cy + ly, cz] }; };
   const span = (i, j) => T0(j) - T0(i);
   // S0 hook: fast low run along the melon rows, flock overhead
-  dir.follow(0, (t, u) => { const x = lerp(HOOK.x0, HOOK.x1 - 8, u); return { pos: [x, 0.8 + Math.sin(t * 2.6) * 0.12, HOOK.z + Math.sin(t * 1.3) * 0.3], look: [x + 7, 1.2 + 2.2 * u, HOOK.z - 4.5] }; });
+  dir.follow(0, (t, u) => { const x = lerp(HOOK.x0, HOOK.x1 - 8, u); return { pos: [x, 0.7 + Math.sin(t * 2.6) * 0.12, HOOK.z + Math.sin(t * 1.3) * 0.3], look: [x + 6, 1.1 + 2.2 * u, HOOK.z - 5] }; });
   // S1 inside the swirling flock, tilting up
   dir.follow(T0(1), (t, u) => { const k = ease.cruise(u), a = lerp(0.2, 1.6, k); return { pos: [-60 + Math.sin(a) * 7, lerp(2.5, 5.5, k), 40 + Math.cos(a) * 7], look: [-60, lerp(4, 8, k), 40] }; });
   // S2-S3 pole box: close, then pull back to show the huge fields

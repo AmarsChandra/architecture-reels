@@ -1,0 +1,19 @@
+{
+ "building": "Golconda Fort",
+ "city": "Hyderabad",
+ "architect": "Kakatiya mud fort, rebuilt in granite by the Qutb Shahi rulers",
+ "year": 1518,
+ "facts": [
+  {"claim": "The fortress is built on a granite hill about 120 metres (400 ft) high, ringed by crenellated ramparts", "value": 120, "source": "https://telanganatourism.gov.in/partials/destinations/heritage-spots/hyderabad/golconda-fort.html"},
+  {"claim": "Hill about 400 ft (122 m) high", "source": "https://theculturetrip.com/asia/india/articles/golconda-a-testimony-of-the-chronicles-of-south-india"},
+  {"claim": "A hand clap under the dome at the Fateh Darwaza entrance can reputedly be heard at the Bala Hisar hilltop pavilion, almost a kilometre away; used as a warning system", "value": 1, "source": "https://www.incredibleindia.gov.in/en/telangana/hyderabad/golconda-fort"},
+  {"claim": "Clap carries about a kilometre (acoustic alarm)", "source": "https://thebetterindia.com/484526/hidden-secrets-indian-monuments"},
+  {"claim": "Explanation offered: the curved dome surface focuses and reflects the clap, and walls/arches along the slope carry it up (plausible, not proven)", "source": "https://www.remotelands.com/travelogues/golconda-the-eerie-acoustics-of-a-hyderabad-fort/"},
+  {"claim": "Outer walls carry more than 80 (87) semicircular bastions; eight gateways", "value": 80, "source": "https://www.studiomatrx.org/guides/golconda-fort-hyderabad-architecture"},
+  {"claim": "Persian wheels raised water into overhead tanks at three different levels; distributed by gravity through aqueducts and earthen/clay pipes", "value": 3, "source": "https://theculturetrip.com/asia/india/articles/golconda-a-testimony-of-the-chronicles-of-south-india"},
+  {"claim": "Clay pipes can still be seen in the walls of the fort", "source": "https://byjus.com/question-answer/the-golconda-fort-had-pipes-to-carry-water-to-different-places-in-the-palace-plasticbronzecopperclay"},
+  {"claim": "Fateh Darwaza, the outer gate, is studded with giant iron spikes to stop elephants battering it", "source": "https://theculturetrip.com/asia/india/articles/golconda-a-testimony-of-the-chronicles-of-south-india"},
+  {"claim": "Golconda was the market city of the diamond trade, selling stones from nearby mines (Golconda diamonds)", "source": "https://www.thenationalnews.com/news/asia/2024/04/26/hyderabad-kohinoor-golconda-fort"},
+  {"claim": "Name from Telugu 'golla konda', shepherd's hill", "source": "https://www.deccanherald.com/features/ruins-golconda-2111933"}
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "slug": "jaisalmer-fort",
+ "title": "How Jaisalmer Fort was designed",
+ "sentences": [
+  {
+   "text": "You need a home for a whole town, on one desert hill, where it barely rains.",
+   "visual": "fast low skim over desert dunes and camels toward a bare flat-topped hill rising out of the sand"
+  },
+  {
+   "text": "In the twelfth century, you pick a ridge about seventy six metres high.",
+   "visual": "camera climbs the steep hill face, height bar grows with label 76 m, 12TH CENTURY label",
+   "say": "In the twelfth century, you pick a ridge about seventy-six meters high."
+  },
+  {
+   "text": "Your first idea: a plain ring wall of yellow sandstone.",
+   "visual": "a thin straight wall ring rises block by block around the hilltop"
+  },
+  {
+   "text": "Small problem: a thin wall on a crumbly slope wants to topple.",
+   "visual": "close on a wall stretch near the edge, it tilts outward, arrows push, warning label"
+  },
+  {
+   "text": "Easy fix: bulge out ninety nine round bastions, each one bracing the wall.",
+   "visual": "round bastions pop out in a wave around the ring, counter to 99"
+  },
+  {
+   "text": "Trouble is, there's no river, and about eighteen centimetres of rain a year.",
+   "visual": "rain gauge on a bastion with a tiny sliver of blue, label about 18 cm a year, dust blowing",
+   "say": "Trouble is, there's no river, and about eighteen centimeters of rain a year."
+  },
+  {
+   "text": "So water is too precious for mortar, and you barely need drains.",
+   "visual": "a water pot is set aside, a small trickle channel only, label NO BIG DRAINS"
+  },
+  {
+   "text": "Many blocks interlock, dry stacked, or sit in lime.",
+   "visual": "exploded close-up of sandstone blocks sliding together with interlocking joints, a lime-set course below"
+  },
+  {
+   "text": "Inside, you pack houses, lanes and temples, and nobody moves out.",
+   "visual": "houses fill the hilltop inside the walls, lanes, people walking"
+  },
+  {
+   "text": "Today, roughly two to four thousand people still live inside.",
+   "visual": "crowds in the lanes, label 2,000 to 4,000 PEOPLE, LIVING FORT"
+  },
+  {
+   "text": "Mansions called havelis get carved stone screens, jali, that block glare but let breezes through.",
+   "visual": "close on a haveli facade, jali screens slide over the windows, sun rays bounce off, blue breeze streaks pass through",
+   "say": "Mansions called hah-vay-lees get carved stone screens, jah-lee, that block glare but let breezes through."
+  },
+  {
+   "text": "Here's the twist: modern life pipes water all the way up the hill.",
+   "visual": "pipes snake up the hill and into the houses, taps appear"
+  },
+  {
+   "text": "Homes, cafes and guest houses use about fifty thousand gallons a day, by one estimate.",
+   "visual": "taps running, tanks filling, label 50,000 GALLONS A DAY"
+  },
+  {
+   "text": "Trouble is, the old drains can't cope, so waste water soaks into the hill.",
+   "visual": "x-ray cutaway of the hill: blue water spreading down through the soil under the walls"
+  },
+  {
+   "text": "The clay soil softens, blocks shift, and bastions collapse.",
+   "visual": "a bastion cracks, sags and spills blocks down the slope, dust"
+  },
+  {
+   "text": "One survey blamed it for eighty seven collapsed structures, landing the fort on endangered watch lists.",
+   "visual": "top-down map of the fort with red markers popping on houses, label 87 COLLAPSED, WATCH LIST stamp"
+  },
+  {
+   "text": "Easy fix: sealed, separate pipes for rain and sewage, and less water running.",
+   "visual": "two new coloured pipe lines laid along the lanes, taps turn off, cutaway water drains away"
+  },
+  {
+   "text": "Now the fun part: Gus lectures a camel on saving water, and it drains the trough in one gulp.",
+   "visual": "Gus on the edge of a stone trough with a SAVE WATER sign, camel lowers its head, the trough empties in one go, Gus stares"
+  },
+  {
+   "text": "For the grand finale, the sun drops and the sandstone glows gold.",
+   "visual": "golden hour, fort turns gold, camera rises along the bastions"
+  },
+  {
+   "text": "And that, my friend, is how you design Jaisalmer Fort in the Golden City.",
+   "visual": "golden hero shot of the whole fort on its hill, title label",
+   "say": "And that, my friend, is how you design Jai-sull-mare Fort in the Golden City."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "camera pushes toward Gus on a bastion parapet, Next? bubble",
+   "say": "Follow! ... ... And Gus... ... picks... ... the next building."
+  }
+ ]
+}

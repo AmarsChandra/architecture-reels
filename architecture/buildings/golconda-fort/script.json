@@ -1,0 +1,79 @@
+{
+ "slug": "golconda-fort",
+ "title": "How Golconda Fort was designed",
+ "sentences": [
+  {
+   "text": "Your brief: guard a fortress on a granite hill about one hundred and twenty metres high, in Hyderabad.",
+   "visual": "hook: fast rising flight up the boulder-strewn granite hill, city traffic below; label 120 M"
+  },
+  {
+   "text": "So you start simple: wrap the hill in thick walls, with more than eighty round bastions.",
+   "visual": "walls grow around the hill, bastions pop out one after another; label 80+ BASTIONS"
+  },
+  {
+   "text": "Small problem: the gate sits at the bottom, and the lookout sits at the top, about a kilometre away.",
+   "visual": "camera rushes from gate up the path to the pavilion; label 1 KM"
+  },
+  {
+   "text": "If trouble shows up at the gate, how do you warn the top in seconds?",
+   "visual": "cart and people arrive at gate, lookout at top unaware, question mark"
+  },
+  {
+   "text": "Here's the twist: you build a tall stone dome right over the gate.",
+   "visual": "dome rises over the gate portico"
+  },
+  {
+   "text": "Clap your hands under it, and the sound reputedly carries all the way up to the lookout.",
+   "visual": "guard claps under the dome, sound rings race up the hill, lookout turns; label CLAP"
+  },
+  {
+   "text": "The curved dome works like a mirror for sound, gathering the clap and firing it one way.",
+   "visual": "cutaway dome, ray lines bounce off curved ceiling and leave as a beam"
+  },
+  {
+   "text": "Then the walls lining the path stop it spreading out, steering it uphill like a speaking tube.",
+   "visual": "low along walled path, rings travel between walls uphill"
+  },
+  {
+   "text": "No bells, no runners, just an alarm built right into the stone.",
+   "visual": "lookout raises flag at pavilion, guards wave"
+  },
+  {
+   "text": "Trouble is, a hilltop full of people needs water, and water hates climbing.",
+   "visual": "thirsty people at top, empty tank"
+  },
+  {
+   "text": "Easy fix: Persian wheels lift it uphill in stages, filling tanks at three levels.",
+   "visual": "oxen turn Persian wheels, pot chains lift water, three tanks fill in a cascade; label 3 LEVELS"
+  },
+  {
+   "text": "Then gravity takes over, sending it through clay pipes tucked inside the walls.",
+   "visual": "x-ray wall, water pulses down terracotta pipes to fountains"
+  },
+  {
+   "text": "But a wooden gate has one natural enemy here: an elephant used as a battering ram.",
+   "visual": "elephant walks up toward the wooden gate"
+  },
+  {
+   "text": "So you stud the gates with long iron spikes, and suddenly no elephant wants to push.",
+   "visual": "iron spikes pop out of gate, elephant backs off"
+  },
+  {
+   "text": "Now the fun part: spikes stop elephants, but Gus the pigeon sees perches, and moves his whole family in.",
+   "visual": "Gus lands on a spike, dozens of pigeons land on every spike, guard stares"
+  },
+  {
+   "text": "For the grand finale, the fort becomes a famous diamond market.",
+   "visual": "market stalls glittering with diamonds below the walls, traders, big floating diamond"
+  },
+  {
+   "text": "And that, my friend, is how you design Golconda Fort in Hyderabad.",
+   "visual": "golden hour hero orbit of the fort on the hill, title"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a spiked gate, camera pushes in, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "building": "Jaisalmer Fort (Sonar Qila, the Golden Fort)",
+ "city": "Jaisalmer (the Golden City), Rajasthan, India",
+ "architect": "Built for Rawal Jaisal; later rulers added most bastions",
+ "year": 1156,
+ "facts": [
+  {
+   "claim": "Founded in 1155 or 1156 AD by Rawal Jaisal (sources differ by a year; spoken hedged as 'in the twelfth century')",
+   "value": 1156,
+   "source": "https://www.wmf.org/node/13855"
+  },
+  {
+   "claim": "Stands on Trikuta Hill, rising about 250 ft (76 m) above the surrounding desert",
+   "value": 76,
+   "source": "https://en.wikipedia.org/wiki/Jaisalmer_Fort"
+  },
+  {
+   "claim": "Built of yellow (golden Jurassic) sandstone that glows gold at sunset; hence 'Sonar Qila' and Jaisalmer's nickname 'the Golden City'",
+   "source": "https://en.wikipedia.org/wiki/Jaisalmer_Fort"
+  },
+  {
+   "claim": "The fort walls have 99 bastions (92 built or rebuilt 1633-1647); bastions project from and strengthen the curtain wall",
+   "value": 99,
+   "source": "https://en.wikipedia.org/wiki/Jaisalmer_Fort"
+  },
+  {
+   "claim": "Jaisalmer district normal rainfall about 181 mm a year (1951-2000), among the lowest in India",
+   "value": 181,
+   "source": "https://cgwb.gov.in/sites/default/files/2022-11/jaisalmer.pdf"
+  },
+  {
+   "claim": "Rounded: about 181 mm is about 18 cm of rain a year (spoken 'about eighteen centimetres')",
+   "value": 18,
+   "source": "derived from 181 mm on https://cgwb.gov.in/sites/default/files/2022-11/jaisalmer.pdf",
+   "derived": true
+  },
+  {
+   "claim": "Mortar was not commonly used because water was scarce; blocks were carved to interlock (with metal pieces between some); lime mortar used in other work and repairs",
+   "source": "https://artsandculture.google.com/story/tQXR32-tnkRzKA"
+  },
+  {
+   "claim": "WMF: the need for extensive water-management infrastructure could not have been foreseen by the builders of this desert city, built for a dry, arid climate",
+   "source": "https://www.wmf.org/node/13855"
+  },
+  {
+   "claim": "A 'living fort': about a quarter of the town's population lives inside; estimates range from about 2,000 to about 4,000 residents (spoken 'roughly two to four thousand people still live inside')",
+   "value": 4000,
+   "source": "https://www.thebetterindia.com/195430/rajasthan-jaisalmer-fort-unesco-world-heritage-rent-free-residents-history-india/"
+  },
+  {
+   "claim": "Lower estimate: some 2,000 residents",
+   "value": 2000,
+   "source": "https://nbcnewyork.com/news/business/money-report/a-unesco-world-heritage-site-with-thousands-of-people-living-inside-it/4855562"
+  },
+  {
+   "claim": "Jaisalmer havelis are carved from yellow sandstone with jharokhas and jali screens; jali lets light and air in while cutting sun, giving passive ventilation",
+   "source": "https://en.wikipedia.org/wiki/Jali"
+  },
+  {
+   "claim": "Piped water arrived and tourism converted homes to guest houses; drainage became a real problem",
+   "source": "https://www.wmf.org/node/13855"
+  },
+  {
+   "claim": "Local estimates: hotels, restaurants and shops import nearly 50,000 gallons of water daily into overstressed open drains",
+   "value": 50000,
+   "source": "https://www.smithsonianmag.com/travel/endangered-site-jaisalmer-fort-india-52453028/"
+  },
+  {
+   "claim": "Water seepage destabilised the clay-rich soils under the fortifications, causing the collapse of 87 of its 469 structures",
+   "value": 87,
+   "source": "https://www.wmf.org/node/13855"
+  },
+  {
+   "claim": "Total structures surveyed: 469",
+   "value": 469,
+   "source": "https://www.wmf.org/node/13855"
+  },
+  {
+   "claim": "On the World Monuments Watch list of endangered sites in 1996, 1998 and 2000",
+   "value": 1996,
+   "source": "https://en.wikipedia.org/wiki/1996_World_Monuments_Watch"
+  },
+  {
+   "claim": "Top recommendation: an integrated water system with separate storm water and sewage lines, plus stabilisation; residents and tourists urged to cut water use",
+   "source": "https://www.wmf.org/node/13855"
+  },
+  {
+   "claim": "Camels can drink very large amounts of water quickly (gag context, no number spoken)",
+   "source": "https://en.wikipedia.org/wiki/Camel"
+  }
+ ]
+}
