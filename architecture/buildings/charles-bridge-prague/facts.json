@@ -1,0 +1,24 @@
+{
+ "building": "Charles Bridge",
+ "city": "Prague",
+ "architect": "Peter Parler (workshop of)",
+ "year": 1357,
+ "facts": [
+  {"claim": "The predecessor stone bridge, the Judith Bridge (built 1158-1172), was badly damaged / collapsed in the flood of 1342", "value": 1342, "source": "https://www.expats.cz/czech-news/article/on-this-day-the-medieval-judith-bridge-collapsed-in-1342"},
+  {"claim": "Construction of the new stone bridge began in 1357 under Charles IV and was finished in the early 1400s (1402)", "value": 1357, "source": "https://www.prague.eu/en/object/places/6/charles-bridge-karluv-most"},
+  {"claim": "Designed by Peter Parler", "source": "https://structurae.net/en/structures/charles-bridge"},
+  {"claim": "The bridge has 16 arches and is built of Bohemian sandstone", "value": 16, "source": "https://en.wikipedia.org/wiki/Charles_Bridge"},
+  {"claim": "The 16 arches are shielded by ice guards in front of the piers; ice guards were repaired after the 2002 floods", "source": "https://en.wikipedia.org/wiki/Charles_Bridge"},
+  {"claim": "Length about 515.76 m (often rounded to 516 m); width about 9.5-10 m", "value": 515.76, "source": "https://www.historyhit.com/locations/charles-bridge/"},
+  {"claim": "Spoken rounded length: about five hundred sixteen metres", "value": 516, "derived": true, "source": "https://www.historyhit.com/locations/charles-bridge/"},
+  {"claim": "The Old Town Bridge Tower, a Gothic gate tower at the Old Town end, was built as part of the city's fortifications, completed before about 1380", "source": "https://prague.eu/en/objevujte/old-town-bridge-tower/"},
+  {"claim": "Legend: Charles IV ordered villages to send eggs for the mortar; the town of Velvary supposedly sent hard-boiled eggs so they would not break (legend, re-enacted yearly)", "source": "https://www.expats.cz/czech-news/article/charles-bridge-egg-festival-cracks-open-an-old-prague-legend"},
+  {"claim": "In autumn 2008, chemists at Prague's Institute of Chemical Technology (VSCHT) reported finding egg proteins in mortar samples; Charles University's Richard Prikryl found no organic additives by infrared spectroscopy; the question is still disputed", "value": 2008, "source": "https://medievalnews.blogspot.com/2010/01/eggs-not-used-to-build-medieval-bridge.html"},
+  {"claim": "Egg legend has never been fully confirmed; evidence divided", "source": "https://prague.eu/en/about-the-bridge-made-of-eggs-and-cottage-cheese/"},
+  {"claim": "Flood of September 1890: logs and rafts jammed against the piers; three arches (and two piers) collapsed on 4 September 1890", "value": 1890, "source": "https://expats.cz/czech-news/article/flood-of-1890-pragues-charles-bridge-partly-collapsed-130-years-ago"},
+  {"claim": "Three arches destroyed in 1890", "value": 3, "source": "https://english.radio.cz/1890-flood-destroyed-three-arches-pragues-famous-charles-bridge-8064852"},
+  {"claim": "Reconstruction after the 1890 flood was completed in 1892", "value": 1892, "source": "https://www.praguego.com/mag/charles-bridge-collapse"},
+  {"claim": "A row of (mostly Baroque) statues was later added along the parapets", "source": "https://www.prague.eu/en/object/places/6/charles-bridge-karluv-most"},
+  {"claim": "Vehicles were excluded from the bridge from 1965 (major repair 1965-1978); it has been pedestrian-only since", "value": 1965, "source": "https://en.wikipedia.org/wiki/Charles_Bridge"}
+ ]
+}

@@ -380,7 +380,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.rotation.y = -0.35 + Math.sin(u * 4.5) * 0.12; gus.userData.flap(t, false);
     } else if (si >= 17 && t >= T0(18) - 0.01) {
       gus.visible = true; const u = t - T0(18);
-      gus.position.set(96, NY + (u < 0.5 ? 0.6 * (1 - prog(t, T0(18), 0.5, ease.out)) : 0), -14.5);
+      gus.position.set(96, NY + (u < 0.5 ? 0.2 * (1 - prog(t, T0(18), 0.5, ease.out)) : 0), -14.5);
       gus.rotation.y = 0.6 + Math.sin(u * 2.5) * 0.08; gus.userData.flap(t, u < 0.5);
     }
     const g = gus.position;

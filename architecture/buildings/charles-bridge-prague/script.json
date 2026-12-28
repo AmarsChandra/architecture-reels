@@ -1,0 +1,83 @@
+{
+ "slug": "charles-bridge-prague",
+ "title": "How Charles Bridge in Prague was designed",
+ "sentences": [
+  {
+   "text": "You must bridge Prague's wild river in stone, and legend says the glue is eggs.",
+   "visual": "fast low run along the river past ice floes and boats toward the Old Town bank, a cart full of eggs rolls along the embankment, label EGG GLUE?"
+  },
+  {
+   "text": "The old Judith Bridge here was wrecked by a flood in thirteen forty two.",
+   "visual": "old low stone bridge with a cart on it, a flood wave surges in and its arches tumble into the water, label 1342"
+  },
+  {
+   "text": "So you start simple: a cheap wooden bridge on skinny posts.",
+   "visual": "timber deck on spindly posts pops up across the river, a horse cart rattles across"
+  },
+  {
+   "text": "Small problem: spring ice floes slam into those posts like battering rams.",
+   "visual": "ice floes race downstream and snap the posts, the wooden deck sags and drops into the water"
+  },
+  {
+   "text": "Easy fix: you build in stone, with sixteen arches striding across the water.",
+   "visual": "sixteen sandstone arches rise one after another across the river, counter label 16 ARCHES"
+  },
+  {
+   "text": "Each arch is made of wedge shaped sandstone blocks that squeeze each other tight.",
+   "visual": "close on one arch: wedge blocks drop in from both sides, keystone lands, squeeze arrows, label SANDSTONE"
+  },
+  {
+   "text": "Trouble is, every pier in the river becomes a wall for ice and floodwater.",
+   "visual": "close at waterline: blunt pier, ice floes pile up against it and the water heaps up, red warning"
+  },
+  {
+   "text": "So you shield each pier with a pointed ice guard that splits the floes apart.",
+   "visual": "pointed ice guards grow in front of every pier, floes split and slide past on both sides, label ICE GUARD"
+  },
+  {
+   "text": "Here's the twist: the bridge is the city's front door, so you guard it with a tower.",
+   "visual": "tall Gothic gate tower rises at the Old Town end, carts and walkers pass through its gate, label BRIDGE TOWER"
+  },
+  {
+   "text": "Now the fun part: the mortar, and legend says villages were told to send eggs.",
+   "visual": "carts piled with eggs roll in from the countryside onto the bridge site, masons mixing mortar in a trough, label EGGS?"
+  },
+  {
+   "text": "One town supposedly sent theirs hard boiled, so they wouldn't break on the road.",
+   "visual": "one cart arrives steaming with a pot of boiled eggs, bubble 'Boiled!', label LEGEND"
+  },
+  {
+   "text": "Gus the pigeon climbs onto that cart and sits on the whole load to hatch it.",
+   "visual": "Gus flaps onto the egg cart and settles on top of the heap of eggs, wiggling proudly, bubble 'Hatch!'"
+  },
+  {
+   "text": "A mason cracks one open, and Gus stares down at a perfectly boiled egg.",
+   "visual": "a mason picks an egg out from under Gus, cracks it to show a white boiled egg, Gus's head tilts, bubble '...boiled?'"
+  },
+  {
+   "text": "In two thousand eight, one lab reported egg traces in the old mortar, but others found none.",
+   "visual": "lab bench beside the bridge: a mortar sample under a magnifier, flask bubbling, label 2008 EGG?, then a balance scale tips between EGG and NO EGG"
+  },
+  {
+   "text": "Trouble is, in eighteen ninety a flood jams logs against the piers, and three arches fall.",
+   "visual": "flood water rises, logs and rafts pile up against the piers, three arches drop into the river, label 1890"
+  },
+  {
+   "text": "They're rebuilt by eighteen ninety two, and later, statues line the parapets.",
+   "visual": "the missing arches rebuild block by block, then dark statues pop up along the parapets, label 1892"
+  },
+  {
+   "text": "For the grand finale, it runs about five hundred sixteen metres, and today it's all for walkers.",
+   "visual": "long fly along the full bridge with crowds of walkers, dimension line label 516 m"
+  },
+  {
+   "text": "And that, my friend, is how you design Charles Bridge in Prague.",
+   "visual": "golden-hour hero rise over the river toward the bridge and tower, title CHARLES BRIDGE"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus perched on the parapet close up, camera arcing toward him, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

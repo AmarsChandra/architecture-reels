@@ -200,7 +200,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // =============== soil cutaway studio ===============
   const DZ = -1500, FL = -70;
   const studio = new THREE.Group(); studio.position.set(0, 0, DZ); scene.add(studio);
-  kit.plane(studio, [1600, 1600], 0xcdd6dc, [0, FL, 0]);
+  { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+    g.fillStyle = '#d3dce2'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#a7b7c3'; g.fillRect(0, 0, 32, 32); g.fillRect(32, 32, 32, 32);
+    g.fillStyle = '#7f909c'; g.fillRect(0, 0, 64, 2); g.fillRect(0, 0, 2, 64);
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(200, 200); tx.anisotropy = 4;
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.9 })); fl.rotation.x = -Math.PI / 2; fl.position.y = FL; fl.receiveShadow = true; studio.add(fl); }
   { const r = rng(2); for (let n = 0; n < 160; n++) kit.box(studio, [6, 0.05, 6], r() < 0.5 ? 0xbfc9d0 : 0xd8e0e5, [-200 + Math.floor(r() * 60) * 7, FL, -120 + Math.floor(r() * 40) * 7]); }
   const BW = 140, BD = 40, CT = -2, CB = -38, NC = 14, CW = BW / NC, CH0 = CT - CB;
   const aqTex = bandTexture(['#c9a56e', '#bf9b62', '#cfae7a', '#b89662'], { bands: 8, specks: 1400, speck: '#5d87a8', seed: 4 });
@@ -250,7 +254,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const sponge = new THREE.Group(); studio.add(sponge); sponge.position.set(SPX, FL, 10);
   kit.box(sponge, [18, 8, 12], 0xf5d84a, [0, 0, 0]);
   { const r = rng(55); for (let k = 0; k < 40; k++) kit.box(sponge, [0.9 + r(), 0.7 + r() * 0.6, 0.2], 0xc9a62c, [-8 + r() * 16, 0.6 + r() * 6.6, 6.02]); for (let k = 0; k < 20; k++) kit.box(sponge, [0.2, 0.7 + r() * 0.6, 0.9 + r()], 0xc9a62c, [9.02, 0.6 + r() * 6.6, -5 + r() * 10]); }
-  const press = kit.box(studio, [20, 10, 14], MARBLE, [SPX, 0, 10]);
+  const press = kit.box(studio, [20, 10, 14], 0, [SPX, 0, 10], { material: new THREE.MeshStandardMaterial({ map: bandTexture(['#f1ede4', '#e2dbcd', '#f6f2ea'], { bands: 9, specks: 700, speck: '#8e8a84', seed: 11 }), roughness: 0.6 }) });
   const spongeDrops = []; { const r = rng(66); for (let k = 0; k < 40; k++) { const m = new THREE.Mesh(dropGeo, dropMat); m.scale.setScalar(0.5 + r() * 0.4); studio.add(m); spongeDrops.push({ m, a: r() * Math.PI * 2, v: 6 + r() * 9, up: 4 + r() * 7, d0: r() * 0.4, y0: 1 + r() * 5 }); } }
 
   // =============== HUD labels (pinned to the camera, upper part of the frame) ===============
@@ -405,13 +409,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const off = T0(17) + 3.1;
       needle.visible = t < off;
       if (t >= off) { const v = t - off; flyNeedle.visible = v < 1.6; flyNeedle.position.set(sx + v * 1.2, -dep + 0.35 + 6 * v - 4.9 * v * v * 1.5, sz + 0.5 + v * 0.8); flyNeedle.rotation.set(v * 20, v * 14, 0); }
-      gus.userData.flap(t, t > off && t < off + 0.5);
+      gus.userData.flap(t, (push > 0 && push < 1 && Math.sin(u * 5) > 0.2) || (t > off && t < off + 0.8));
       bDiet.visible = t > off + 0.4; if (bDiet.visible) { bDiet.position.set(gus.position.x + 0.3, gus.position.y + 1.6, gus.position.z); pop(bDiet, t, off + 0.4); }
     } else if (si === 20) {
       gus.visible = true; const u = t - T0(20);
       gus.scale.setScalar(0.55);
       gus.position.set(FGX, (u < 0.4 ? 0.6 * (1 - prog(t, T0(20), 0.4, ease.out)) : 0), FGZ);
-      gus.rotation.y = -Math.PI / 2 + 0.75 + Math.sin(u * 2.4) * 0.08; gus.userData.flap(t, u < 0.4);
+      gus.rotation.y = -Math.PI / 2 + 0.75 + Math.sin(u * 2.4) * 0.12; gus.userData.flap(t, u < 0.4 || (u > 1.3 && u < 1.8));
     }
     if (si !== 17) bDiet.visible = false;
     nextB.visible = si === 20 && t > T0(20) + 0.5;
@@ -434,7 +438,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // =============== camera ===============
   const dir = withBandGuard(withFollow(new Director(camera)), scene);
   { const f0 = dir.follow;   // gentle hand-held sway, scaled by distance to the subject
-    dir.follow = (t0, fn, fov, amp = 0.018) => f0(t0, (t, u) => { const r = fn(t, u), [x, y, z] = r.pos, [a, b, c] = r.look;
+    dir.follow = (t0, fn, fov, amp = 0.024) => f0(t0, (t, u) => { const r = fn(t, u), [x, y, z] = r.pos, [a, b, c] = r.look;
       const d = Math.hypot(x - a, y - b, z - c) * amp; return { pos: [x + Math.sin(t * 2.3) * d, y + Math.sin(t * 3.1 + 1) * d * 0.5, z + Math.cos(t * 1.9) * d], look: r.look }; }, fov); }
   const V = (x, y, z) => [x, y, z];
   const st = (x, y, z) => [x, y, z + DZ];
@@ -447,7 +451,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S4 studio: palace drops on the clay; water squeezes out
   dir.follow(T0(4), (t, u) => ({ pos: st(lerp(-34, -12, u), lerp(-2, -10, u), lerp(76, 60, u)), look: st(lerp(-4, 0, u), lerp(-6, -10, u), 20) }));
   // S5 sponge press
-  dir.follow(T0(5), (t, u) => { const a = 1.1 - 1.9 * u, r = 30 - 8 * u; return { pos: st(SPX + Math.sin(a) * r, FL + 10 - 3 * u, 10 + Math.cos(a) * r), look: st(SPX, FL + 4, 10) }; });
+  dir.follow(T0(5), (t, u) => { const a = 1.2 - 2.2 * u, r = 36 - 7 * u; return { pos: st(SPX + Math.sin(a) * r, FL + 13 - 4 * u, 10 + Math.cos(a) * r), look: st(SPX, FL + 5, 10) }; });
   // S6-S7 time-lapse sinking, ending close on the measuring pole
   dir.follow(T0(6), (t, u) => { const k = ease.inOut(u); return { pos: V(lerp(-92, -47, k), lerp(16, 3.6, k), lerp(78, 54, k)), look: V(lerp(-24, -36, k), lerp(4, -1.4, k), lerp(20, 39, k)) }; });
   // S8-S9 studio: grout pipes
@@ -463,13 +467,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S16 down the steps with the visitors
   dir.follow(T0(16), (t, u) => ({ pos: V(lerp(23, 15, u), lerp(2.6, 0.4, u), lerp(41, 37, u)), look: V(lerp(2, 0, u), lerp(-2.2, -2.6, u), lerp(36, 35, u)) }));
   // S17 Gus and the bathroom scale
-  dir.follow(T0(17), (t, u) => { const y = -sink(t), a = 1.35 - 1.75 * u, r = 3.6 - 0.6 * u; return { pos: V(GX + Math.sin(a) * r, y + 2.1 - 0.6 * u, GZ - 0.3 + Math.cos(a) * r), look: V(GX, y + 0.45, GZ - 0.3) }; });
+  dir.follow(T0(17), (t, u) => { const y = -sink(t), a = 1.35 - 2.25 * u, r = 3.3 - 0.5 * u, cz = lerp(GZ + 0.2, PD / 2 + 1.4, prog(t, T0(17) + 0.3, 1.4, ease.inOut)) + 0.8; return { pos: V(GX + Math.sin(a) * r, y + 2.1 - 0.6 * u, Math.max(cz + Math.cos(a) * r, 25.2)), look: V(GX, y + 0.45, cz) }; });
   // S18 golden orbit
   dir.follow(T0(18), (t, u) => { const a = -0.7 + 1.3 * u, r = 118 - 28 * u; return { pos: V(Math.sin(a) * r, 34 - 12 * u, Math.cos(a) * r), look: V(0, 12, 0) }; });
   // S19 hero rise from the plaza
   dir.follow(T0(19), (t, u) => ({ pos: V(lerp(-46, -18, u), lerp(2.5, 14, u), lerp(96, 74, u)), look: V(0, 16, 0) }));
   // S20 Gus close: arcing in toward him
-  dir.follow(T0(20), (t, u) => { const d = 5.4 - 0.9 * u, a = 1.25 - 1.05 * u; return { pos: V(FGX + Math.sin(a) * d, 1.15, FGZ + Math.cos(a) * d), look: V(FGX + 0.1, 1.4, FGZ) }; });
+  dir.follow(T0(20), (t, u) => { const d = 5.6 - 0.7 * u, a = 1.5 - 1.6 * u; return { pos: V(FGX + Math.sin(a) * d, 1.15, FGZ + Math.cos(a) * d), look: V(FGX + 0.1, 1.4, FGZ) }; });
 
   const PU = [T0(0) + 2.0, T0(4), T0(6), t18, at(/nineteen|1904/i, T0(2)), at(/heavy/i, T0(3)), at(/nineteen|1934/i, T0(10) + 1.5), T0(11), at(/fifty|^50/i, T0(13)), T0(14), at(/four|^4/i, T0(15)), T0(17) + 3.1, T0(19) + 0.5];
   dir.punch(PU.filter(x => x != null).map(t => ({ t, amount: 6 })));

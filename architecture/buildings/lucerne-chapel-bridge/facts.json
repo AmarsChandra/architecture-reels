@@ -1,0 +1,85 @@
+{
+ "building": "Chapel Bridge (Kapellbruecke) and Water Tower (Wasserturm)",
+ "city": "Lucerne, Switzerland",
+ "architect": "Unknown medieval town builders; paintings by Hans Heinrich Waegmann (17th century)",
+ "year": 1365,
+ "facts": [
+  {
+   "claim": "Covered wooden footbridge crossing the river Reuss diagonally where it leaves Lake Lucerne",
+   "source": "https://www.luzern.com/en/poi/chapel-bridge"
+  },
+  {
+   "claim": "Built around 1365 (dendrochronology: not before 1356) as part of Lucerne's fortifications, securing the town from attack from the south, i.e. from the lake",
+   "value": 1365,
+   "source": "https://en.wikipedia.org/wiki/Kapellbr%C3%BCcke"
+  },
+  {
+   "claim": "Runs at a peculiar diagonal across the mouth of the Reuss, with a bend; no reliable source found for WHY, so the script only shows the slant and states no reason",
+   "source": "https://www.inyourpocket.com/venue/chapel-bridge/125651"
+  },
+  {
+   "claim": "Current length 204.7 m (official site: 205 m), spoken as about two hundred metres",
+   "value": 205,
+   "source": "https://en.wikipedia.org/wiki/Kapellbr%C3%BCcke"
+  },
+  {
+   "claim": "Spoken rounding of the length",
+   "value": 200,
+   "derived": true,
+   "source": "https://en.wikipedia.org/wiki/Kapellbr%C3%BCcke"
+  },
+  {
+   "claim": "Often described as the oldest covered wooden bridge in Europe (script hedges: one of the oldest)",
+   "source": "https://en.wikipedia.org/wiki/Kapellbr%C3%BCcke"
+  },
+  {
+   "claim": "The roof's primary function on covered timber bridges is to protect the structural timbers from repeated wetting; uncovered timber bridges failed from rot within a few years to decades",
+   "source": "https://www.fhwa.dot.gov/publications/research/infrastructure/structures/04098/02.cfm"
+  },
+  {
+   "claim": "Uncovered wooden bridges typically last only about 20 years; covered ones can last over 100 years",
+   "value": 20,
+   "source": "https://en.wikipedia.org/wiki/Covered_bridge"
+  },
+  {
+   "claim": "Covered wooden bridges can last over 100 years",
+   "value": 100,
+   "source": "https://en.wikipedia.org/wiki/Covered_bridge"
+  },
+  {
+   "claim": "Water Tower (Wasserturm): octagonal stone tower, about 34.5 m tall, built c.1290-1300, before the bridge, as part of the town wall",
+   "value": 34.5,
+   "source": "https://www.kapellbruecke.com/en/stories/the-water-tower-is-a-special-monument/"
+  },
+  {
+   "claim": "Tower height spoken as about thirty five metres",
+   "value": 35,
+   "derived": true,
+   "source": "https://www.kapellbruecke.com/en/stories/the-water-tower-is-a-special-monument/"
+  },
+  {
+   "claim": "Tower used as a lookout/watchtower, treasury and archive, and later as a prison",
+   "source": "https://www.inyourpocket.com/switzerland/lucerne/venues/wasserturm"
+  },
+  {
+   "claim": "Triangular paintings in the roof trusses, painted in the 17th century by Hans Heinrich Waegmann, depicting scenes of Lucerne's history; 111 (official site) to 158 (Wikipedia) panels originally, so 'more than a hundred'",
+   "value": 111,
+   "source": "https://en.wikipedia.org/wiki/Kapellbr%C3%BCcke"
+  },
+  {
+   "claim": "Fire on 18 August 1993 destroyed much of the bridge and about two thirds of the paintings (81 of 111 per one source)",
+   "value": 1993,
+   "source": "https://en.wikipedia.org/wiki/Kapellbr%C3%BCcke"
+  },
+  {
+   "claim": "Rebuilt and reopened on 14 April 1994, under a year after the fire",
+   "value": 1994,
+   "source": "https://en.wikipedia.org/wiki/Kapellbr%C3%BCcke"
+  },
+  {
+   "claim": "The paintings date from the 17th century (spoken 'seventeenth', transcribed as 17th)",
+   "value": 17,
+   "source": "https://en.wikipedia.org/wiki/Kapellbr%C3%BCcke"
+  }
+ ]
+}

@@ -393,12 +393,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   hud('COOL IN SUMMER', coolT - 0.1, warmT - 0.1, L1, 0.11, { color: '#bfe3ff' });
   hud('WARM IN WINTER', warmT - 0.1, T0(14), L1, 0.11, { color: '#ffc68a' });
   hud('little heating', warmT + 0.8, T0(14), L2, 0.085, { color: '#ffffff' });
-  hud('VILLAGE HONEY', honeyT - 0.1, T0(15), L1, 0.11, { color: '#ffd27a' });
+  hud('VILLAGE HONEY', honeyT - 0.1, gluedT + 0.05, L1, 0.11, { color: '#ffd27a' });
   hud('WIND BREAK', windT - 0.4, T0(16), L1, 0.125);
   hud('said: ~700 years', yrsT - 0.3, T0(17), L1, 0.085, { color: '#ffe08a' });
-  hud('KANDOVAN', T0(17) + 0.5, T0(18), 0.13, 0.15);
+  hud('KANDOVAN', T0(17) + 0.5, T0(18), 0.11, 0.15);
   hud('rock homes · Iran', T0(17) + 1.0, T0(18), 0.225, 0.075, { color: '#fff2c8' });
-  hud('carved into volcanic tuff', T0(17) + 1.5, T0(18), 0.29, 0.06, { color: '#fff2c8' });
+  hud('carved into volcanic tuff', T0(17) + 1.5, T0(18), 0.32, 0.06, { color: '#fff2c8' });
   const bMm = kit.bubble(scene, 'Mmmf!', [0, 0, 0], 1); bMm.visible = false; bMm.name = 'Mmmf';
   const bNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1); bNext.visible = false; bNext.name = 'Next';
   [bMm, bNext].forEach(b => (b.userData.baseScale = b.scale.clone()));
@@ -417,9 +417,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S5: the hut collapses, swing to the hero cone where the door is carved
   dir.follow(T0(5), (t, u) => { const k = ease.inOut(clamp(u * 1.4)); return { pos: [lerp(HUT.x + 5, 4.5, k), lerp(3.0, 2.4, k), lerp(HUT.z + 8, rad(1.2) + 6.5, k)], look: [lerp(HUT.x, 1.0, k), lerp(1.6, 1.6, k), lerp(HUT.z, rad(1.2), k)] }; });
   // S6: cutaway, first room hollowed under its rock roof
-  dir.follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(6, -4, k), lerp(3.0, 5.5, k), lerp(17, 15, k)], look: [lerp(0.5, -0.5, k), lerp(2.2, 4.0, k), -0.5] }; });
+  dir.follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(7, -5, k), lerp(2.6, 4.6, k), lerp(10.5, 9.5, k)], look: [lerp(0.8, -0.8, k), lerp(1.8, 3.4, k), -0.8] }; });
   // S7-S8: rooms stack upward; camera rises then pulls back for the whole stack
-  dir.follow(T0(7), (t, u) => { const k = ease.cruise(clamp((t - T0(7)) / span(7, 9))), m = ease.inOut(clamp((t - T0(8)) / D(8))); return { pos: [lerp(-5, 5, k), lerp(5, 8.5, k) + m * 1.5, lerp(15, 17, k) + m * 7], look: [0, lerp(4.2, 7, k), -0.5] }; });
+  dir.follow(T0(7), (t, u) => { const k = ease.cruise(clamp((t - T0(7)) / span(7, 9))), m = ease.inOut(clamp((t - T0(8)) / D(8))); return { pos: [lerp(-6, 6, k), lerp(4, 8.5, k) + m * 1.5, lerp(10, 12, k) + m * 8], look: [lerp(-0.6, 0.6, k), lerp(3.6, 7, k), -0.5] }; });
   // S9: close on the carved stairs, climbing with the climber
   dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(6, 3.0, k), lerp(4.0, 8.5, k), lerp(8.5, 7.0, k)], look: [lerp(2.0, 1.2, k), lerp(4.2, 8.2, k), -0.6] }; });
   // S10: tilt from the animals up to the store
@@ -427,7 +427,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S11: outside, orbiting the face as windows and doors appear
   dir.follow(T0(11), (t, u) => { const k = ease.cruise(u), a = lerp(-0.6, 0.45, k), r = lerp(17, 13.5, k); return { pos: [Math.sin(a) * r, lerp(4.5, 8, k), Math.cos(a) * r], look: [0, lerp(4.5, 6.5, k), 0] }; });
   // S12: cutaway in a snowstorm, the thick wall glowing warm inside
-  dir.follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(10, 6, k), lerp(5.5, 5.2, k), lerp(14, 11, k)], look: [lerp(3.0, 3.6, k), 5.2, -0.3] }; });
+  dir.follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(8.5, 3.5, k), lerp(5.8, 5.0, k), lerp(10.5, 8.5, k)], look: [lerp(3.2, 3.8, k), 5.0, -0.3] }; });
   // S13: summer to winter, wide orbit with the village
   dir.follow(T0(13), (t, u) => { const k = ease.cruise(u), a = lerp(0.75, -0.25, k), r = lerp(24, 18, k); return { pos: [Math.sin(a) * r, lerp(4, 7.5, k), Math.cos(a) * r], look: [0, 6.5, 0] }; });
   // S14: Gus at the honey stall
@@ -439,7 +439,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17: golden hero orbit
   dir.follow(T0(17), (t, u) => { const k = ease.cruise(u), a = lerp(1.0, -0.2, k), r = lerp(36, 27, k); return { pos: [Math.sin(a) * r, lerp(5, 13, k), Math.cos(a) * r], look: [0, lerp(11, 9, k), 0] }; });
   // S18: Gus on the wall, camera moves in alongside
-  dir.follow(T0(18), (t, u) => { const G = V3(WALL.x - 1.2, 1.0, WALL.z), k = ease.linear(u), d = lerp(6.4, 5.3, k), a = lerp(0.35, 0.05, k);
+  dir.follow(T0(18), (t, u) => { const G = V3(WALL.x - 1.2, 1.0, WALL.z), k = ease.linear(u), d = lerp(6.6, 5.7, k), a = lerp(0.6, -0.1, k);
     return { pos: [G.x + Math.sin(a) * d, G.y + 2.15, G.z + Math.cos(a) * d], look: [G.x + 0.15, G.y + 2.0, G.z] }; });
   dir.punch([coneT, termT, sahT, ashWT, tuffT_, hutT, winT, colT, pickT, roofT, c1, twoT, c3, stairT, aniT, famT, stoT, winDT, glassT, thickT, blankT, coolT, warmT, honeyT, gluedT, windT, yrsT, T0(17) + 0.5].map(t => ({ t, amount: 6 })));
 
@@ -448,9 +448,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.post.push((t, cam) => {
     particles(t, cam);
     HUD.forEach(h => { const k = t >= h.t0 && t < h.t1 ? prog(t, h.t0, 0.45, ease.back) : 0; placeHud(h.s, cam, h.sx, h.sy, h.frac, k); });
-    if (t >= gluedT + 0.1 && t < T0(15)) { gus.updateMatrixWorld(); _v.copy(gus.localToWorld(V3(0.6, 1.4, 0))).project(cam); placeHud(bMm, cam, clamp(_v.x + 0.08, -0.8, 0.3), clamp(_v.y * 16 / 9 + 0.35, SY(0.36), SY(0.2)), 0.08, prog(t, gluedT + 0.1, 0.4, ease.back)); }
+    if (t >= gluedT + 0.1 && t < T0(15)) { gus.updateMatrixWorld(); _v.copy(gus.localToWorld(V3(0.6, 1.4, 0))).project(cam); placeHud(bMm, cam, clamp(_v.x + 0.08, -0.8, 0.3), clamp(_v.y * 16 / 9 + 0.35, SY(0.36), SY(0.2)), 0.1, prog(t, gluedT + 0.1, 0.4, ease.back)); }
     else bMm.visible = false;
-    if (t >= T0(18) + 0.6) { _v.copy(gus.position).add(V3(0, 1.0, 0)).project(cam); placeHud(bNext, cam, clamp(_v.x + 0.3, -0.6, 0.6), Math.min(_v.y * 16 / 9 + 0.05, SY(0.62)), 0.075, prog(t, T0(18) + 0.6, 0.4, ease.back)); }
+    if (t >= T0(18) + 0.6) { _v.copy(gus.position).add(V3(0, 1.0, 0)).project(cam); placeHud(bNext, cam, clamp(_v.x + 0.3, -0.6, 0.6), Math.min(_v.y * 16 / 9 + 0.05, SY(0.62)), 0.09, prog(t, T0(18) + 0.6, 0.4, ease.back)); }
     else bNext.visible = false;
   });
 

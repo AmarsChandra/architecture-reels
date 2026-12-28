@@ -373,6 +373,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   let runBest = [0, 0]; { let st = 0; for (let i = 1; i <= bwLen; i++) { if (i === bwLen || bwS[i].ang !== bwS[st].ang) { if (i - st > runBest[1] - runBest[0]) runBest = [st, i]; st = i; } } }
   const GUS_U = ((runBest[0] + runBest[1]) / 2) / bwLen, gusSpot = bwAt(GUS_U);
 
+  // blue rainforest butterflies around the boardwalk (S14, S17)
+  const flies = [];
+  for (let n = 0; n < 30; n++) { const g = new THREE.Group(); const ws = [1, -1].map(sd => { const p = new THREE.Group(); const w = new THREE.Mesh(new THREE.CircleGeometry(0.1, 8), kit.mat(0x1e7bff, { emissive: 0x0a4cff, emissiveIntensity: 0.5 })); w.material.side = THREE.DoubleSide; w.rotation.x = -Math.PI / 2; w.position.z = 0.09 * sd; w.scale.set(1.2, 1, 1); p.add(w); g.add(p); p.userData.s = sd; return p; }); g.userData.ws = ws; g.visible = false; scene.add(g); flies.push({ g, o: [hash(n, 11), hash(n, 12), hash(n, 13)] }); }
   // ---------------- HUD labels (pinned to camera, upper part of frame) ----------------
   const hud = (text, frac, h, opts) => { const d = 10, half = d * Math.tan(THREE.MathUtils.degToRad(25)) / camera.aspect; const s = kit.label(camera, text, [0, (1 - 2 * frac) * half, -d], h, opts); s.material.depthTest = false; s.visible = false; return s; };
   const L75 = hud('7.5 km', 0.15, 1.4), Lwh = hud('WORLD HERITAGE', 0.31, 0.7, { color: '#c8f5b0' });
@@ -506,12 +509,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.copy(GP); gus.rotation.set(0, 3 * Math.PI / 4, 0);
       gWings.forEach(w => (w.rotation.x = w.userData.side * (0.5 + 0.8 * Math.abs(Math.sin(t * 7)))));
     } else if (si === 17) {
-      gus.visible = true; gus.scale.setScalar(0.28); const u = t - T0(17);
+      gus.visible = true; gus.scale.setScalar(0.3); const u = t - T0(17);
       gus.position.set(gusSpot.x, gusSpot.y + (u < 0.5 ? 0.6 * (1 - prog(t, T0(17), 0.5, ease.out)) : 0), gusSpot.z);
       gus.rotation.set(0, -gusSpot.ang + Math.PI + 0.65 + Math.sin(u * 2.5) * 0.08, 0); gus.userData.flap(t, u < 0.5);
     }
     gusBubble.visible = si === 10 && t >= T0(10) + 0.5 && t < T0(10) + D(10) * 0.46; if (gusBubble.visible) { gusBubble.position.set(GP.x + 0.1, GP.y + 1.0, GP.z + 0.1); pop(gusBubble, t, T0(10) + 0.5); }
-    nextBubble.visible = si === 17 && t >= T0(17) + 0.6; if (nextBubble.visible) { nextBubble.position.set(gusSpot.x + Math.sin(gusSpot.ang) * 0.22, gusSpot.y + 0.6, gusSpot.z - Math.cos(gusSpot.ang) * 0.22); pop(nextBubble, t, T0(17) + 0.6); }
+    nextBubble.visible = si === 17 && t >= T0(17) + 0.6; if (nextBubble.visible) { { const fa = -gusSpot.ang + Math.PI + 0.65, ua = clamp((t - T0(17)) / 6), aa = fa - 0.32 - 0.73 * ua; nextBubble.position.set(gusSpot.x - Math.sin(aa) * 0.32, gusSpot.y + 0.52, gusSpot.z - Math.cos(aa) * 0.32); }; pop(nextBubble, t, T0(17) + 0.6); }
 
     // site outline (S7)
     outline.forEach((o, n) => { o.visible = si === 7 && t >= T0(7) + 0.6 + n * 0.25; if (o.visible) kit.growRod(o, prog(t, T0(7) + 0.6 + n * 0.25, 0.3, ease.out)); });
@@ -555,6 +558,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       w.p.position.set(p.x - sn * w.side, p.y + Math.abs(Math.sin(t * 7 + n)) * 0.04, p.z + c * w.side); w.p.rotation.y = -p.ang;
     });
 
+    // butterflies
+    flies.forEach((f, n) => {
+      const on = si === 17 || si === 14; f.g.visible = on; if (!on) return;
+      const fa17 = -gusSpot.ang + Math.PI + 0.65; const c = si === 17 ? { x: gusSpot.x - Math.cos(fa17) * 2.6, y: gusSpot.y, z: gusSpot.z + Math.sin(fa17) * 2.6 } : bwAt(0.08 + 0.09 * clamp((t - T0(14)) / D(14)) + 0.04);
+      const R = si === 17 ? 0.5 + f.o[0] * 2.0 : 2 + f.o[0] * 4, ph = t * (0.9 + f.o[1]) + n * 1.7;
+      f.g.position.set(c.x + Math.cos(ph) * R, c.y + 0.6 + f.o[2] * 1.4 + Math.sin(t * 3 + n) * 0.3, c.z + Math.sin(ph * 1.3) * R);
+      f.g.rotation.y = -ph; f.g.userData.ws.forEach(w => (w.rotation.x = w.userData.s * (0.2 + 1.1 * Math.abs(Math.sin(t * 18 + n)))));
+    });
     // HUD
     show(L75, t, (at(/^7/) ?? 1.0) - 0.05, T0(1)); show(Lwh, t, at(/^World/i) ?? 2.7, T0(1));
     const atK = at(/uranda/i, T0(1)) ?? T0(1) + 3;
@@ -618,8 +629,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 Gus on the boardwalk, camera arcing in (front three-quarter)
   dir.follow(T0(17), (t, u) => {
     const fa = -gusSpot.ang + Math.PI + 0.65;   // Gus facing angle (rotation.y); facing vector (cos, -sin)
-    const a = fa - 0.25 - 0.8 * u, d = 2.9 - 0.55 * u;
-    return { pos: V(gusSpot.x + Math.cos(a) * d, gusSpot.y + 0.85, gusSpot.z - Math.sin(a) * d), look: V(gusSpot.x, gusSpot.y + 0.9, gusSpot.z) };
+    const a = fa - 0.32 - 0.73 * u, d = 2.95 - 0.8 * u;
+    return { pos: V(gusSpot.x + Math.cos(a) * d, gusSpot.y + 0.85 + 0.85 * (1 - u), gusSpot.z - Math.sin(a) * d), look: V(gusSpot.x, gusSpot.y + 0.9, gusSpot.z) };
   });
   function s4aG() { return roadS.filter(q => q.seg === 4)[0].p; }
   function s4bG() { const a = roadS.filter(q => q.seg === 4); return a[a.length - 1].p; }
