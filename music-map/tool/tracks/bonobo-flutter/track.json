@@ -1,0 +1,19 @@
+{
+  "title": "Flutter",
+  "artist": "Bonobo",
+  "label": "Ninja Tune",
+  "year": "2003",
+  "genre": "Chill",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/75535360",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro"
+  ],
+  "_deezer_release_date": "2003-06-09"
+}
