@@ -1,0 +1,24 @@
+{
+  "title": "Life in a Northern Town",
+  "artist": "The Dream Academy",
+  "label": "Blanco y Negro",
+  "year": "1985",
+  "genre": "New Wave",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/675713",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Pop"
+  ],
+  "_deezer_release_date": "2005-02-08",
+  "target": [
+    2664,
+    2983
+  ]
+}
