@@ -12,3 +12,64 @@ Source audio used by the reel factories, one folder per artist.
 | `fakemink - * (preview).mp3` | 30 s Deezer store previews (Young Millionaire, Baklava, Loser Monologue, Blow the Speaker, Pony Ave) |
 
 No full-length Young Millionaire or Blow the Speaker yet.
+
+## Songs from @blink_sync (TikTok rhythm-game videos)
+
+Official TikTok sounds are ~60 s excerpts of the studio master (`itemStruct.music.playUrl`). Three videos used a user's
+"original sound" instead; those are re-uploads that haven't been verified against the master, and the songs were identified from the video's hashtags.
+
+### santana/
+| File | What it is |
+|---|---|
+| `Santana - Maria Maria (preview).mp3` | 30 s Deezer store preview |
+| `Santana - Maria Maria (TikTok sound).m4a` | TikTok official sound, 60 s |
+
+### jjrisks/
+| File | What it is |
+|---|---|
+| `JJrisks - Pay Attention (full).wav` | full track (SoundCloud upload by the artist's account, 2:57, matches store length) |
+| `JJrisks - Pay Attention (preview).mp3` | 30 s Deezer store preview |
+| `JJrisks - Pay Attention (TikTok sound).m4a` | TikTok official sound, 60 s |
+
+### bobby-v/
+| File | What it is |
+|---|---|
+| `Bobby V - Slow Down (preview).mp3` | 30 s Deezer store preview (the 12" Version, as on the store) |
+| `Bobby V - Slow Down (TikTok sound).m4a` | TikTok official sound, 60 s |
+
+### bryson-tiller/
+| File | What it is |
+|---|---|
+| `Bryson Tiller - Sorrows (preview).mp3` | 30 s Deezer store preview |
+| `Bryson Tiller - Sorrows (TikTok sound).m4a` | TikTok official sound, 60 s |
+
+### pinkpantheress/
+| File | What it is |
+|---|---|
+| `PinkPantheress - Attracted to You (preview).mp3` | 25 s Deezer store preview |
+| `PinkPantheress - Attracted to You (TikTok sound).m4a` | TikTok official sound, 60 s (the song is only 67 s long) |
+
+### cuffem/
+| File | What it is |
+|---|---|
+| `Cuffem - WAZZAM (preview).mp3` | 30 s Deezer store preview (WAZZAM feat. 595Kebo) |
+| `Cuffem - WAZZAM (TikTok sound).m4a` | TikTok official sound, 60 s |
+
+### jodeci/
+| File | What it is |
+|---|---|
+| `Jodeci - Come & Talk To Me (preview).mp3` | 30 s Deezer store preview |
+| `Jodeci - Come & Talk To Me (TikTok sound).mp3` | TikTok user "original sound", 61 s, not verified |
+
+### jhene-aiko/
+| File | What it is |
+|---|---|
+| `Jhene Aiko - Mirrors (preview).mp3` | 30 s Deezer store preview ("mirrors (Bonus)") |
+| `Jhene Aiko - Mirrors (TikTok sound).mp3` | TikTok user "original sound", 58 s, not verified |
+
+### mella/
+| File | What it is |
+|---|---|
+| `Mella - Tang (TikTok sound).mp3` | TikTok user "original sound", 64 s. **Song not confirmed**: only the hashtags #tang #mella; not found on Deezer/Apple |
+
+Full tracks for Santana, Bobby V, Jodeci (SoundCloud: 30 s preview only), Bryson Tiller, PinkPantheress, Jhené Aiko (SoundCloud: DRM) and Cuffem (no SoundCloud match) were not available.
