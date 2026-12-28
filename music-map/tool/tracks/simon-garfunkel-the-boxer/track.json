@@ -1,0 +1,19 @@
+{
+  "title": "The Boxer",
+  "artist": "Simon & Garfunkel",
+  "label": "Columbia",
+  "year": "1969",
+  "genre": "Folk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/13174769",
+  "video_url": "",
+  "_deezer_genres": [
+    "Folk"
+  ],
+  "_deezer_release_date": "1970-01-26"
+}
