@@ -1,0 +1,69 @@
+{
+ "building": "Shushtar Historical Hydraulic System",
+ "city": "Shushtar, Khuzestan, Iran",
+ "architect": "Unknown; credited to Sasanian-era builders",
+ "year": "3rd century AD (main works, credited)",
+ "facts": [
+  {
+   "claim": "Shushtar sits on high ground above the Karun river; the weir raised the river by a few metres (most likely about 3-4 m) so water could feed irrigation canals in the dry season",
+   "problem": "River too low to irrigate the fields", "solution": "Raise the water level with a weir",
+   "source": "https://en.wikipedia.org/wiki/Band-e_Kaisar"
+  },
+  {
+   "claim": "Most of the system is credited to the Sasanian era, with major works around the 3rd century AD (some sources trace earlier canals to Darius the Great)",
+   "value": 3, "hedge": "credited / around",
+   "source": "https://en.wikipedia.org/wiki/Shushtar_Historical_Hydraulic_System"
+  },
+  {
+   "claim": "Band-e Kaisar: a weir with a bridge on top across the Karun at Shushtar, roughly 500 m long, originally on about 40 arches; usually dated ca. 260-270 AD",
+   "value": 500,
+   "source": "https://en.wikipedia.org/wiki/Band-e_Kaisar"
+  },
+  {
+   "claim": "Tradition (Tabari, Masudi) says Roman prisoners captured with Emperor Valerian helped build Band-e Kaisar; the attribution is uncertain",
+   "hedge": "legend",
+   "source": "https://en.wikipedia.org/wiki/Band-e_Kaisar"
+  },
+  {
+   "claim": "Water flowed permanently over the top, so Band-e Kaisar is classed as a weir rather than a dam",
+   "source": "https://en.wikipedia.org/wiki/Band-e_Kaisar"
+  },
+  {
+   "claim": "The Gargar canal is an artificial diversion channel taken from the Karun; its intake is controlled by the Band-e Mizan weir",
+   "problem": "Water needs a route around the town", "solution": "Dig a man-made canal with a regulating weir",
+   "source": "https://archnet.org/sites/18173"
+  },
+  {
+   "claim": "At the cliff, the Band-i Gargar barrage blocks the Gargar canal and diverts its water through a series of narrow channels and three tunnels to drive the mills",
+   "value": 3,
+   "problem": "Canal water has height but no use", "solution": "Force it through tunnels into mills",
+   "source": "https://archnet.org/sites/18170"
+  },
+  {
+   "claim": "After passing through the mills, the water spills back into the river channel as waterfalls / cascades into the downstream basin",
+   "source": "https://archnet.org/sites/18170"
+  },
+  {
+   "claim": "Mills and waterfalls sit downstream of tunnels bored into the cliff (UNESCO nomination counts fourteen mills; other sources give different counts, so no count is spoken)",
+   "source": "https://webarchive.unesco.org/web/20180714044610/https://whc.unesco.org/uploads/nominations/1315.pdf"
+  },
+  {
+   "claim": "The property comprises 13 dams, bridges, canals and other structures working together as one hydraulic system",
+   "value": 13,
+   "source": "https://en.wikipedia.org/wiki/Shushtar_Historical_Hydraulic_System"
+  },
+  {
+   "claim": "Inscribed on the UNESCO World Heritage List in 2009",
+   "value": 2009,
+   "source": "https://en.wikipedia.org/wiki/Band-e_Kaisar"
+  },
+  {
+   "claim": "Band-e Kaisar remained in use into the late 19th century and collapsed in 1885",
+   "source": "https://en.wikipedia.org/wiki/Band-e_Kaisar"
+  },
+  {
+   "claim": "The Gargar canal is still in use, supplying the town via tunnels that feed the mills",
+   "source": "https://whc.unesco.org/en/list/1315/"
+  }
+ ]
+}

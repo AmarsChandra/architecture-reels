@@ -37,14 +37,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const h1 = hash(c * 3 + (side > 0 ? 7 : 0), L), h2 = hash(Math.floor(c / 3) + (side > 0 ? 91 : 0), L * 5 + 2);
         let j = band(l0, l1) ? 0.1 + h1 * 1.0 : -2.6 + h2 * 3.2 + h1 * 2.4;   // + = recessed, - = protruding into the gorge
         if (side > 0 && Math.abs(x0 - BX) < 12 && band(l0, l1)) j = 0.1 + h1 * 0.8;
-        const face = FZ + j, col = ROCK[(L * 3 + Math.floor(h2 * 3)) % ROCK.length].clone().multiplyScalar(0.9 + 0.16 * h1);
+        const face = FZ + j, col = ROCK[(L * 3 + Math.floor(h2 * 3)) % ROCK.length].clone().multiplyScalar(0.8 + 0.34 * h1);
         const topc = L === layers.length - 1 ? TOPC : (h1 > 0.7 ? 0x8fa060 : col.clone().multiplyScalar(1.07).getHex());
         if (side < 0 && band(l0, l1) && x0 >= -110 && x0 < 170) {          // fine relief where the camera gets close
           const rows = Math.max(1, Math.round((l1 - l0) / 1.3));
           for (let a = 0; a < 3; a++) for (let b = 0; b < rows; b++) {
             const xa = x0 + a * CW / 3, ya = l0 + b * (l1 - l0) / rows, hh = hash(c * 3 + a, L * 17 + b);
             const jj = 0.15 + hh * 1.25 + (hash(Math.floor((c * 3 + a) / 2), L * 7 + Math.floor(b / 2)) > 0.8 ? 0.8 : 0);
-            const cc = col.clone().multiplyScalar(0.84 + 0.3 * hh);
+            const cc = col.clone().multiplyScalar(0.72 + 0.5 * hh);
             wallGeo.push(cbox(xa, xa + CW / 3, ya, ya + (l1 - l0) / rows, -90, -(FZ + jj), cc.getHex(), cc.clone().multiplyScalar(1.1).getHex()));
           }
         } else if (side < 0) wallGeo.push(cbox(x0, x1, l0, l1, -90, -face, col.getHex(), topc));
@@ -381,7 +381,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else if (si >= 17 && t >= T0(18) - 0.01) {
       gus.visible = true; const u = t - T0(18);
       gus.position.set(96, NY + (u < 0.5 ? 0.6 * (1 - prog(t, T0(18), 0.5, ease.out)) : 0), -14.5);
-      gus.rotation.y = 0.15 + Math.sin(u * 2.5) * 0.08; gus.userData.flap(t, u < 0.5);
+      gus.rotation.y = 0.6 + Math.sin(u * 2.5) * 0.08; gus.userData.flap(t, u < 0.5);
     }
     const g = gus.position;
     fan.visible = si === 15; fan.position.set(g.x - 1.3, NY, -15.25); fan.rotation.y = -0.3;
@@ -415,46 +415,48 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const V = (x, y, z) => [x, y, z];
   // S0 hook: plunge from above the rim down the gorge toward the river
   dir.follow(0, (t, u) => { const k = ease.inOut(u) * 0.85 + u * 0.15; return { pos: V(-70 + 70 * k, 205 - 185 * k, 4 + 2 * k), look: V(-40 + 60 * k, 150 - 140 * k + 0 * u, -12) }; }, 56);
-  // S1 channel from the Gaitanejo waterfall (camera looks back at the falls, channel runs toward camera)
-  dir.follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: V(-150 - 30 * k, 97 - 6 * k, 9), look: V(-262, 66 + 6 * k, -13) }; });
-  // S2 workers on the bank, naive path draws
-  dir.follow(T0(2), (t, u) => { const wx = -116 + (t - T0(2)) * 1.2; return { pos: V(wx + 9 - 2 * u, 3.2 + 0.6 * u, -6 + 1.5 * u), look: V(wx + 1 - 3 * u, 1.4, -FZ + 2.4) }; });
-  // S3 small problem: looking down at the bank as the river swallows the stepping stones
-  dir.follow(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: V(-96 - 8 * k, 7.5 - 2 * k, -3 - 1 * k), look: V(-112 - 6 * k, 0.4, -FZ + 2) }; });
+  const lin = u => u;
+  // S1 fly fast along the wall toward the Gaitanejo waterfall, channel below
+  dir.follow(T0(1), (t, u) => { const k = lin(u); return { pos: V(-110 - 100 * k, 99 - 10 * k, -4 + 2 * k), look: V(-262, 70 + 4 * k, -13) }; });
+  // S2 orbit the workers on the bank while the stepping stones appear
+  dir.follow(T0(2), (t, u) => { const wx = -113 + (t - T0(2)) * 1.2, a = 1.0 - 1.5 * u, r = 7 - 2 * u; return { pos: V(wx + Math.sin(a) * r, 2.6 + 1.6 * u, -11.5 + Math.cos(a) * r), look: V(wx, 1.2, -12) }; });
+  // S3 small problem: fast low sweep along the flooded bank
+  dir.follow(T0(3), (t, u) => { const k = lin(u); return { pos: V(-86 - 44 * k, 4.2 + 1.2 * Math.sin(u * 3), -7), look: V(-100 - 44 * k, 0.4, -FZ + 2) }; });
   // S4 twist: vertical rise up the wall to the path line
-  dir.follow(T0(4), (t, u) => { const k = ease.inOut(u) * 0.8 + u * 0.2; return { pos: V(-30 + 14 * k, 6 + 104 * k, 9 - 2 * k), look: V(-10 + 4 * k, 30 + 72 * k, -FZ) }; });
-  // S5-S6 close on the build head (rails, then slabs)
+  dir.follow(T0(4), (t, u) => { const k = ease.inOut(u) * 0.6 + u * 0.4; return { pos: V(-34 + 22 * k, 6 + 104 * k, 8 - 3 * k), look: V(-10 + 4 * k, 30 + 72 * k, -FZ) }; });
+  // S5-S6 close on the build head (rails, then slabs), camera swinging past
   dir.follow(T0(5), (t, u) => {
     const hx = t < T0(6) ? lerp(RA, RB, clamp((t - T0(5) - 0.4) / (D(5) - 0.8))) : lerp(RA, RB, clamp((t - T0(6) - 0.2) / (D(6) - 0.9)));
-    const s6 = t >= T0(6);
-    return s6 ? { pos: V(hx + 5.5, PY + 3.2, -FZ + 6.5), look: V(hx - 1, PY - 0.2, -FZ) } : { pos: V(hx + 6, PY - 1.6, -FZ + 6.5), look: V(hx - 0.5, PY - 0.6, -FZ) };
+    if (t >= T0(6)) { const v = (t - T0(6)) / D(6); return { pos: V(hx + 7 - 10 * v, PY + 3.4 - 0.8 * v, -FZ + 5.5), look: V(hx - 1, PY - 0.2, -FZ) }; }
+    const v = (t - T0(5)) / D(5); return { pos: V(hx + 7 - 9 * v, PY - 1.4 + 1.2 * v, -FZ + 5.5), look: V(hx, PY - 0.6, -FZ) };
   });
-  // S7 1905: tracking ahead of the workers, channel below
-  dir.follow(T0(7), (t, u) => { const lx = -32 + (t - T0(7)) * 1.4; return { pos: V(lx + 9 - 3 * u, PY + 1.6 + 1.0 * u, -FZ + 6.5), look: V(lx + 1, PY + 0.2, -FZ + 0.2) }; });
-  // S8 1921 procession toward the dam
-  dir.follow(T0(8), (t, u) => { const lx = -56 - (t - T0(8)) * 1.3; return { pos: V(lx - 9 + 2 * u, PY + 1.8 + 0.8 * u, -FZ + 7), look: V(lx - 1, PY + 0.9, -FZ) }; });
-  // S9 decay: from below the path, pieces drop, barrier
-  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: V(50 - 26 * k, PY - 4 + 3 * k, -FZ + 10 - 2 * k), look: V(38 - 22 * k, PY - 0.5, -FZ) }; });
-  // S10-S11 crumbling slab close, then rise to the new boardwalk assembling
+  // S7 1905: camera sweeps past the walking workers, rock close behind
+  dir.follow(T0(7), (t, u) => { const lx = -32 + (t - T0(7)) * 1.4; return { pos: V(lx + 16 - 22 * u, PY + 2.4 - 0.6 * u, -FZ + 5.5), look: V(lx + 2 - 4 * u, PY + 0.6, -FZ) }; });
+  // S8 1921 procession toward the dam, camera sweeping past
+  dir.follow(T0(8), (t, u) => { const lx = -56 - (t - T0(8)) * 1.3; return { pos: V(lx - 16 + 22 * u, PY + 2.6 - 0.6 * u, -FZ + 5.5), look: V(lx - 2 + 4 * u, PY + 0.8, -FZ) }; });
+  // S9 decay: from below the path, fast track as pieces drop, barrier
+  dir.follow(T0(9), (t, u) => { const k = lin(u); return { pos: V(62 - 46 * k, PY - 4.5 + 4 * k, -FZ + 7.5), look: V(50 - 40 * k, PY - 0.3, -FZ) }; });
+  // S10-S11 orbit the crumbling slab, then rise to the new boardwalk assembling
   dir.follow(T0(10), (t, u) => {
-    if (t < T0(11)) { const k = (t - T0(10)) / D(10); return { pos: V(9 - 3 * k, PY + 1.6 + 0.4 * k, -FZ + 4.5), look: V(4, PY, -FZ) }; }
-    const k = ease.cruise((t - T0(11)) / (T0(12) - T0(11)));
-    return { pos: V(8 + 10 * k, PY + 2.5 + 4 * k, -FZ + 7 + 4 * k), look: V(lerp(-4, 20, k), NY - 0.5, -FZ) };
+    if (t < T0(11)) { const v = (t - T0(10)) / D(10), a = 1.1 - 1.6 * v; return { pos: V(4 + Math.sin(a) * 4.5, PY + 1.8, -FZ + Math.cos(a) * 4.5 + 0.5), look: V(4, PY, -FZ - 0.4) }; }
+    const k = (t - T0(11)) / (T0(12) - T0(11));
+    return { pos: V(-2 + 26 * k, PY + 2 + 5 * k, -FZ + 6 + 3 * k), look: V(lerp(-10, 26, k), NY - 0.5, -FZ) };
   });
   // S12 macro on brackets + planks
-  dir.follow(T0(12), (t, u) => { const k = ease.cruise(u); const x = FEAT0 + 1 + (FEAT1 - FEAT0 - 4) * k; return { pos: V(x + 3.4, NY + 1.4 - 0.6 * k, -FZ + 5.2), look: V(x - 0.5, NY - 0.6, -FZ + 0.8) }; });
+  dir.follow(T0(12), (t, u) => { const k = lin(u); const x = FEAT0 + 1 + (FEAT1 - FEAT0 - 4) * k; return { pos: V(x + 3.4 - 2 * Math.sin(u * 3), NY + 1.6 - 1.0 * k, -FZ + 4.8), look: V(x - 0.5, NY - 0.6, -FZ + 0.8) }; });
   // S13 helicopter coming up the gorge
-  dir.follow(T0(13), (t, u) => { const k = ease.cruise(u); const hx = lerp(150, 104, ease.out(Math.min(1, (t - T0(13)) / (D(13) + 0.3)))); return { pos: V(80 - 4 * k, NY + 1 + 3 * k, -FZ + 8), look: V(hx, lerp(118, 112, k), -3) }; });
-  // S14 2015: hikers on the boardwalk, crumbling old path right below
-  dir.follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: V(4 + 14 * k, NY - 2.4 + 0.8 * k, -FZ + 6.5), look: V(14 + 12 * k, NY - 1.4, -FZ) }; });
-  // S15 Gus gag (camera on the deck, low, beside him)
-  dir.follow(T0(15), (t, u) => { const gx = 20 + (t - T0(15)) * 0.35; return { pos: V(gx + 2.3 - 0.5 * u, NY + 0.95, -13.0), look: V(gx + 0.2, NY + 0.62, -14.4) }; });
+  dir.follow(T0(13), (t, u) => { const k = lin(u); const hx = lerp(150, 104, ease.out(Math.min(1, (t - T0(13)) / (D(13) + 0.3)))); return { pos: V(84 - 14 * k, NY - 1 + 6 * k, -FZ + 6), look: V(hx, lerp(118, 112, k), -3) }; });
+  // S14 2015: fast track along hikers, crumbling old path right below
+  dir.follow(T0(14), (t, u) => { const k = lin(u); return { pos: V(-8 + 34 * k, NY - 2.6 + 1.0 * k, -FZ + 5.8), look: V(4 + 34 * k, NY - 1.2, -FZ) }; });
+  // S15 Gus gag: orbit on the deck around Gus and the hiker
+  dir.follow(T0(15), (t, u) => { const gx = 20 + (t - T0(15)) * 0.35, a = 1.25 - 1.0 * u, r = 2.6 - 0.3 * u; return { pos: V(gx - 0.5 + Math.cos(a) * r, NY + 1.0, -14.5 + Math.sin(a) * r * 0.62), look: V(gx - 0.4, NY + 0.75, -14.6) }; });
   // S16 bridge: rise from low in the gorge
-  dir.follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: V(BX - 48 + 14 * k, 50 + 58 * k, 4 - 2 * k), look: V(BX, 70 + 28 * k, 0) }; });
+  dir.follow(T0(16), (t, u) => { const k = lin(u); return { pos: V(BX - 54 + 22 * k, 44 + 66 * k, 5 - 3 * k), look: V(BX, 66 + 32 * k, 0) }; });
   // S17 reveal: golden sweep down the gorge toward the boardwalk and bridge
-  dir.follow(T0(17), (t, u) => { const k = ease.cruise(u); return { pos: V(-10 + 60 * k, 150 - 38 * k, 6 - 2 * k), look: V(70 + 30 * k, NY - 10 + 6 * k, -4) }; });
-  // S18 Gus close, camera moving toward him (level, front three-quarter view)
-  dir.follow(T0(18), (t, u) => { const k = ease.cruise(u); const d = 2.6 - 0.45 * k, a = 0.5 - 0.12 * k; return { pos: V(96 + Math.cos(a) * d, NY + 0.8, -14.5 + Math.sin(a) * d), look: V(96, NY + 0.86, -14.5) }; });
+  dir.follow(T0(17), (t, u) => { const k = lin(u); return { pos: V(-20 + 80 * k, 150 - 40 * k, 6 - 2 * k), look: V(70 + 30 * k, NY - 10 + 6 * k, -4) }; });
+  // S18 Gus close: camera along the deck, arcing in toward him (level, front three-quarter view)
+  dir.follow(T0(18), (t, u) => { const d = 3.1 - 0.6 * u, a = 0.5 - 0.42 * u; return { pos: V(96 + Math.cos(a) * d, NY + 0.85, -14.5 + Math.sin(a) * d), look: V(96, NY + 0.9, -14.5) }; });
+
   const P = [T0(3), T0(4), T0(9), T0(11), at(/^100/), at(/1901/), at(/1905/), at(/1921/), at(/2015/), at(/105/), T0(15) + 2.0, T0(17) + 0.6];
   dir.punch(P.filter(x => x != null).map(t => ({ t, amount: 6 })));
 

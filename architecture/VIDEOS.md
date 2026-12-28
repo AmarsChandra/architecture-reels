@@ -1,6 +1,6 @@
 # All videos
 
-419 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+420 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -97,6 +97,7 @@
 | [Dancing House (Tančící dům, 'Ginger and Fred'), Nationale-Nederlanden building](videos/dancing-house.mp4) | Prague | 1996 | 76 s | [source](buildings/dancing-house/) |
 | [Derinkuyu Underground City](videos/derinkuyu.mp4) | Derinkuyu, Cappadocia (Nevsehir Province, Turkey) | Origins uncertain (Phrygian period, c. 8th-7th century BCE, is often proposed); greatly expanded in the Byzantine era; rediscovered 1963, opened to visitors 1969 | 79 s | [source](buildings/derinkuyu/) |
 | [Dog Bark Park Inn (Sweet Willy)](videos/dog-bark-park-inn.mp4) | Cottonwood, Idaho, USA | 2003 | 64 s | [source](buildings/dog-bark-park-inn/) |
+| [Dogon cliff villages of the Bandiagara Escarpment](videos/bandiagara-cliff-villages.mp4) | Bandiagara Escarpment, Mali | Tellem 11th-16th c.; Dogon from about the 14th-15th c. | 80 s | [source](buildings/bandiagara-cliff-villages/) |
 | [Dr Chau Chak Wing Building (UTS Business School)](videos/dr-chau-chak-wing-building.mp4) | Sydney, Australia | 2014 | 65 s | [source](buildings/dr-chau-chak-wing-building/) |
 | [Dragon Bridge (Cau Rong)](videos/dragon-bridge.mp4) | Da Nang, Vietnam | 2013 | 66 s | [source](buildings/dragon-bridge/) |
 | [Dubai Frame](videos/dubai-frame.mp4) | Dubai | 2018 | 76 s | [source](buildings/dubai-frame/) |

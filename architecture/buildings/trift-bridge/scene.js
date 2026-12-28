@@ -310,7 +310,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gOn = true; gus.scale.setScalar(2.3);
       const k = prog(t, T0(18), 0.6, ease.out), u = t - T0(18);
       gus.position.set(GF.x + lerp(-5, 0, k), GF.y + lerp(4, 0, k) + Math.abs(Math.sin(t * 5)) * 0.3, GF.z);
-      const cu = clamp((t - T0(18)) / 6), cx = lerp(GF.x - 14, GF.x + 3.0, cu), cz = lerp(GF.z + 12, GF.z + 9.3, cu);
+      const cu = clamp((t - T0(18)) / 6), cx = lerp(GF.x - 14, GF.x + 4.0, cu), cz = lerp(GF.z + 12, GF.z + 9.3, cu);
       gus.rotation.set(0, Math.atan2(-(cz - GF.z), cx - GF.x) + 0.55 + Math.sin(t * 2.2) * 0.15, 0);
       gus.userData.flap(t, k < 0.98 || (u > 0.9 && (u % 0.9) < 0.6));
     }
@@ -330,9 +330,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S0 hook: race up the gorge close to the west wall, rise to the hikers on the rim
     .add({ t0: 0, from: { pos: [-8, 12, 250], look: [-16, 18, 160] }, to: { pos: [-79.5, 106.5, 48.5], look: [-89, 102.6, 40] }, ease: ease.linear, push: 0, drift: 0 })
     // S1-S2 glacier era, then the glacier slides back and the lake appears
-    .add({ t0: T0(1), from: { pos: [10, 68, 40], look: [-2, 62, 20] }, to: { pos: [42, 118, 150], look: [0, 40, -40] }, push: 0, drift: 0.5 })
+    .add({ t0: T0(1), from: { pos: [10, 68, 40], look: [-2, 62, 20] }, to: { pos: [42, 118, 150], look: [0, 40, -40] }, push: 0, drift: 0.8 })
     // S3 cables shoot across (old bridge)
-    .add({ t0: T0(3), from: { pos: [-54, 72, 47], look: [0, 64, 40] }, to: { pos: [10, 70, 48], look: [55, 63, 40] }, ease: ease.linear, push: 0, drift: 0.3 })
+    .add({ t0: T0(3), from: { pos: [-56, 72, 47], look: [0, 64, 40] }, to: { pos: [32, 70, 48], look: [70, 63, 40] }, ease: ease.linear, push: 0, drift: 0.3 })
     // S4 track the helicopter
     .add({ t0: T0(4), from: { pos: [h4a.x - 4, 84, 64], look: [h4a.x, h4a.y - 6, 40] }, to: { pos: [h4b.x - 4, 80, 64], look: [h4b.x, h4b.y - 6, 40] }, ease: ease.linear, push: 0, drift: 0.1 })
     // S5 sag demo
@@ -356,9 +356,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S16 old bridge leaves for another valley
     .add({ t0: T0(16), from: { pos: [40, 78, 66], look: [0, 70, 40] }, to: { pos: [-20, 84, 62], look: [-50, 80, 30] }, ease: ease.linear, push: 0, drift: 0.4 })
     // S17 golden reveal sweep
-    .add({ t0: T0(17), from: { pos: [56, 74, 30], look: [9, 99, 0] }, to: { pos: [4, 79, 35], look: [-38, 97, 0] }, ease: ease.linear, push: 0, drift: 0.3 })
+    .add({ t0: T0(17), from: { pos: [60, 74, 28], look: [12, 99, 0] }, to: { pos: [-6, 80, 36], look: [-48, 97, 0] }, ease: ease.linear, push: 0, drift: 0.3 })
     // S18 Gus on the anchor block, camera moves in
-    .add({ t0: T0(18), from: { pos: [GF.x - 14, GF.y + 5.9, GF.z + 12], look: [GF.x - 0.4, GF.y + 5.1, GF.z] }, to: { pos: [GF.x + 3.0, GF.y + 4.8, GF.z + 9.3], look: [GF.x + 0.2, GF.y + 4.5, GF.z] }, ease: ease.linear, push: 0, drift: 0 });
+    .add({ t0: T0(18), from: { pos: [GF.x - 14, GF.y + 5.9, GF.z + 12], look: [GF.x - 0.4, GF.y + 5.1, GF.z] }, to: { pos: [GF.x + 4.0, GF.y + 4.8, GF.z + 9.3], look: [GF.x + 0.2, GF.y + 4.5, GF.z] }, ease: ease.linear, push: 0, drift: 0 });
 
   // hook roll + HUD labels locked to the camera
   const ap = dir.apply.bind(dir), _r = V(0, 0, 0), _u = V(0, 0, 0), _f = V(0, 0, 0);
@@ -366,17 +366,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const i = ap(t);
     if (t < T0(1)) {
       // hook: low fast swoop along the finished bridge (flash-forward), then swing round to the stranded hikers
-      const tA = 3.0;
+      const tA = 2.7;
       if (t < tA) {
         const k = t / tA, u = lerp(0.985, 0.04, k), d = NEW.deckAt(u), u2 = Math.max(0, u - 0.09), d2 = NEW.deckAt(u2);
-        camera.position.set(d.x, d.y + 1.9 + 0.6 * Math.sin(k * Math.PI), 3.0);
-        camera.lookAt(d2.x, d2.y - 2.5, -2.2);
-        camera.rotateZ(lerp(0.35, -0.35, k) + Math.sin(t * 7) * 0.05);
+        camera.position.set(d.x, d.y + 1.6 + 0.6 * Math.sin(k * Math.PI), 2.5);
+        camera.lookAt(d2.x, d2.y - 2.5, -3.6);
+        camera.rotateZ(lerp(0.4, -0.4, k) + Math.sin(t * 7) * 0.08);
       } else {
         const k = ease.inOut(clamp((t - tA) / (T0(1) - tA))), d = NEW.deckAt(0.04);
-        camera.position.set(lerp(d.x, -79.5, k), lerp(d.y + 1.9, 106.5, k), lerp(3.0, 48.5, k));
-        camera.lookAt(lerp(d.x - 14, -89, k), lerp(d.y - 2.5, 102.6, k), lerp(-2.2, 40, k));
-        camera.rotateZ(lerp(-0.35, 0, k));
+        camera.position.set(lerp(d.x, -79.5, k), lerp(d.y + 1.6, 106.5, k), lerp(2.5, 48.5, k));
+        camera.lookAt(lerp(d.x - 14, -89, k), lerp(d.y - 2.5, 102.6, k), lerp(-3.6, 40, k));
+        camera.rotateZ(lerp(-0.4, 0, k));
       }
     } else camera.rotateZ(Math.sin(t * 2.7) * 0.03);
     if (t >= T0(7) && t < T0(10)) camera.rotateZ(Math.sin(t * 2.3) * 0.06);

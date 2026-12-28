@@ -3,9 +3,9 @@
  "title": "How the pigeon towers of Isfahan were designed",
  "sentences": [
   {
-   "text": "Your brief: grow sweet melons on a dry plain near Isfahan, where the soil begs for fertiliser.",
+   "text": "Your brief: grow melons on a dry plain near Isfahan, where the soil begs for fertiliser.",
    "visual": "hook: fast low run over cracked dry melon field with farmers and a donkey cart, wilting melons, pigeons flocking overhead; labels DRY PLAIN, MELONS",
-   "say": "Your brief: grow sweet melons on a dry plain near Is-fah-HAHN, where the soil begs for fertiliser."
+   "say": "Your brief: grow melons on a dry plain near Is-fah-HAHN, where the soil begs for fertiliser."
   },
   {
    "text": "Luckily, wild pigeons are everywhere, and their droppings are great fertiliser.",
@@ -20,8 +20,8 @@
    "visual": "box crowded with twelve pigeons; tiny pile vs huge field; label 12 BIRDS"
   },
   {
-   "text": "So you go big: a fat round tower of sun-dried mud brick and lime plaster.",
-   "visual": "massive round mud-brick drum rises course by course out of the ground, plaster sweeps up; labels MUD BRICK, LIME PLASTER"
+   "text": "So you go big: a fat round tower of sun-dried mud brick.",
+   "visual": "massive round mud-brick drum rises course by course out of the ground; label SUN-DRIED MUD BRICK"
   },
   {
    "text": "Trouble is, a hollow tower wastes all that space in the middle.",
@@ -36,7 +36,7 @@
    "visual": "top-down: concentric cylinders rise one by one inside the drum; label NESTED CYLINDERS"
   },
   {
-   "text": "Big towers had roughly five to seven thousand nest holes; some say room for fourteen thousand birds.",
+   "text": "Big towers had roughly five to seven thousand nest holes; some say up to fourteen thousand birds.",
    "visual": "nest holes fill with pigeons in a wave; counter labels 5,000-7,000 HOLES, UP TO 14,000 BIRDS?"
   },
   {
@@ -56,7 +56,7 @@
    "visual": "smooth plaster band wraps the tower, the snake slides back down, entrances high above; label SMOOTH BAND"
   },
   {
-   "text": "Gus the pigeon sends the farmer an invoice for his fertiliser, and gets paid one melon seed.",
+   "text": "Gus the pigeon invoices the farmer for his fertiliser, and gets paid one melon seed.",
    "visual": "Gus hands the farmer a scroll INVOICE bubble; farmer drops a single seed in front of Gus; Gus stares, bubble '...one?'"
   },
   {

@@ -1,0 +1,21 @@
+{
+ "building": "Hoern Bridge (Hoernbruecke)",
+ "city": "Kiel, Germany",
+ "architect": "(no names spoken in the reel)",
+ "year": 1997,
+ "facts": [
+  {"claim": "Pedestrian bridge across the Hoern, the inner end of the Kiel Fjord / Kiel harbour, next to the main station; it must open for small and medium ships", "source": "https://www.atlasobscura.com/places/hornbrucke"},
+  {"claim": "Three-segment folding (bascule) bridge: the folding deck is divided into thirds by hinges and folds into an 'N' shape to let ships pass", "source": "https://structurae.net/en/structures/foldable-bridge-in-kiel"},
+  {"claim": "Described as the world's first and only three-segment bascule bridge", "source": "https://www.atlasobscura.com/places/hornbrucke"},
+  {"claim": "Main span 25.5 m when lowered (Structurae: length 25.6 m, width 5 m, steel)", "source": "https://en.wikipedia.org/wiki/H%C3%B6rn_Bridge"},
+  {"claim": "Spoken as 'about twenty five and a half metres' = 25.5 m", "value": 25.5, "derived": true, "source": "https://en.wikipedia.org/wiki/H%C3%B6rn_Bridge"},
+  {"claim": "When folded it leaves a 22 m wide passage for shipping", "value": 22, "source": "https://en.wikipedia.org/wiki/H%C3%B6rn_Bridge"},
+  {"claim": "On each side the deck hangs from cables that run over two portal masts and are anchored in the quay foundation; lowered, it works like a one-sided cable-stayed bridge with movable portal masts", "source": "https://www.sbp.de/en/project/three-segment-folding-bridge-kieler-hoern/"},
+  {"claim": "Folding is driven by winches (a pair of single-speed winches to which all cable drums are connected); during the fold all the cables are wound onto the winch; railings fold and unfold automatically", "source": "https://structurae.net/en/literature/journal-article/folding-mechanism-of-the-kiel-horn-footbridge-germany"},
+  {"claim": "The mechanism was deliberately designed without hidden dynamics; the cable routing works without hydraulic cylinders or spring elements", "source": "https://www.detail.de/de_en/pedestrian-bridge-in-hoern-kiel-15888"},
+  {"claim": "Geometric tolerances had to be very tight to avoid uncontrolled increases in cable force", "source": "https://www.detail.de/de_en/pedestrian-bridge-in-hoern-kiel-15888"},
+  {"claim": "Opening and closing each take approx. 2 minutes (spoken hedged as 'about two minutes'); folding part weighs about 54 t", "value": 2, "source": "https://www.sbp.de/en/project/three-segment-folding-bridge-kieler-hoern/"},
+  {"claim": "Scheduled to open about 12 times a day, for about a quarter of an hour each time, plus on demand", "value": 12, "source": "https://structurae.net/de/bauwerke/20000604"},
+  {"claim": "Completed / opened in 1997, after a delayed start: miscalculations during construction and frequent malfunctions in testing earned it a mocking nickname", "value": 1997, "source": "https://www.atlasobscura.com/places/hornbrucke"}
+ ]
+}

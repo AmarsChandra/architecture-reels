@@ -344,7 +344,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // car A arc length by sentence
   const TG = T0(13);
-  const sH = t => lerp(40, 114, clamp(t / T0(1)));
+  const sH = t => lerp(40, 110, clamp(t / T0(1)));
   const sA = t => {
     if (t < T0(1)) return sH(t);
     if (inS(t, 5)) return 112;
@@ -475,7 +475,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera, { push: 0.14, drift: 0.3 }));
   const carPt = (s, al = 0, up = 0, z = 0) => P(s, al, up, z - 2.2 * loopW(s));
   // S0 hook: race low up the empty line, then tilt up the cliff
-  dir.follow(0, (t, u) => { const s = sH(t); return { pos: P(s + lerp(-2, 6, u), 0, lerp(1.3, 1.9, u), lerp(3.8, 3.4, u)), look: P(s + lerp(6, 14, u), 0, lerp(0.4, 1.4, u), 0.6) }; });
+  dir.follow(0, (t, u) => { const s = sH(t) + lerp(-12, 6, u); return { pos: P(s, 0, 2.4, 4.3), look: P(s + 4.5, 0, 1.1, -0.2) }; });
   // S1 stepped car climbing
   dir.follow(T0(1), (t, u) => { const s = sStep(t); return { pos: P(s + lerp(11, -7, u), 0, lerp(3.5, 6.5, u), lerp(10, 8, u)), look: P(s, 0, 2.5, 0) }; });
   // S2 profile: rise along the side of the spur from the flat station to the steep middle
