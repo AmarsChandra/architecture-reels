@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "21st Century Schizoid Man",
+  "artist": "King Crimson",
+  "year": 1969,
+  "bpm": 140.5,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "POWER",
+  "artist": "Kanye West",
+  "year": 2010,
+  "bpm": 77.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.8221,
+ "pitch_st": 1.5,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 140.50 -> 77.00 BPM",
+  "search": "best    speed 0.8221 (82%)  pitch +1.50 st  linked -3.39  -> stretch+pitch   [mix vs song mixg]  score 0.505",
+  "controls": "control pitch 0: 0.406, speed 1.0, pitch 0: 0.402, pitch +3.5: 0.203, pitch -0.5: 0.276   margin +0.099"
+ },
+ "map": {
+  "sample_t0": 21.375,
+  "song_t0": 96.502
+ }
+}
