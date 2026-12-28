@@ -1,0 +1,23 @@
+{
+  "title": "Sweet Honey Bee",
+  "artist": "Duke Pearson",
+  "label": "Blue Note",
+  "year": "1967",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/125542132",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2016-05-27",
+  "target": [
+    6534,
+    1412
+  ]
+}
