@@ -1,0 +1,19 @@
+{
+  "title": "Comme à la radio",
+  "artist": "Brigitte Fontaine",
+  "label": "Saravah",
+  "year": "1969",
+  "genre": "Experimental",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3805467502",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2006-07-19"
+}
