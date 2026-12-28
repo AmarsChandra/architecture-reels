@@ -1,0 +1,19 @@
+{
+  "title": "Marcus Garvey",
+  "artist": "Burning Spear",
+  "label": "Island",
+  "year": "1975",
+  "genre": "Reggae",
+  "country": "Jamaica",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/555654712",
+  "video_url": "",
+  "_deezer_genres": [
+    "Reggae"
+  ],
+  "_deezer_release_date": "2016-02-12"
+}
