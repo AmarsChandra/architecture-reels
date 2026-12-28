@@ -1,0 +1,22 @@
+{
+ "building": "Palais Idéal du Facteur Cheval",
+ "city": "Hauterives, Drôme, France",
+ "architect": "Ferdinand Cheval (village postman, self-taught)",
+ "year": 1879,
+ "facts": [
+  {"claim": "Cheval was a rural postman; on 19 April 1879, on his round, he tripped over a stone of unusual shape, which started the project", "value": 1879, "source": "https://www.ecoticias.com/en/a-french-mail-carrier-tripped-over-a-stone-on-his-route-spent-93000-hours-building-a-palace-in-his-vegetable-garden-and-the-culture-minister-protected-it-against-the-advice-of-most-officials-in-his/53933/"},
+  {"claim": "He collected stones during his daily mail rounds and built the palace alone, by hand, in his garden in Hauterives", "source": "https://www.slate.com/blogs/atlas_obscura/2013/10/08/the_patient_postman_s_self_built_palace_inspired_by_a_single_stone.html"},
+  {"claim": "He carried stones first in his pockets, then in a basket, and eventually with a wheelbarrow", "source": "https://www.wikiwand.com/en/articles/Palais_Ideal"},
+  {"claim": "He worked largely at night by the light of a lamp, after his delivery round; at night he dug foundations and bound the stones he had gathered", "source": "https://www.slate.fr/story/123337/folle-histoire-palais-ideal-facteur-cheval"},
+  {"claim": "Stones bound with lime, mortar and cement; sculptural forms reinforced with iron/metal rods and wire, with stones pressed into the wet lime and cement", "source": "https://spacesarchives.org/explore/collection/environment/palais-ideal"},
+  {"claim": "Google Arts & Culture (palace's own partner page) describes the sculptures as limestone reinforced with iron", "source": "https://artsandculture.google.com/story/rwWx3w3GWDNx0A"},
+  {"claim": "By Cheval's own count, the work used 4000 bags of lime and cement and about 1000 cubic metres of masonry (other sources give 3,500 sacks)", "value": 4000, "source": "https://www.letribunaldunet.fr/insolite/facteur-cheval-palais-ideal-hauterives-1879.html"},
+  {"claim": "Cheval's inscription on the palace: 1879-1912, 10000 days, 93000 hours, 33 years of toil", "values": [1912, 10000, 93000, 33], "source": "https://www.ecoticias.com/en/?p=53933"},
+  {"claim": "The palace is 26 metres long, and about 12 metres wide and 12 metres high (French Ministry of Culture figures)", "values": [26, 12], "source": "https://www.letribunaldunet.fr/insolite/facteur-cheval-palais-ideal-hauterives-1879.html"},
+  {"claim": "Cheval carved sayings and inscriptions into the walls throughout the palace", "source": "https://www.wikiwand.com/en/articles/Palais_Ideal"},
+  {"claim": "The palace is decorated with a bestiary of sculpted animals, plus towers and arches", "source": "https://artsandculture.google.com/story/once-upon-a-time-the-bestiary-of-postman-cheval-palais-ideal-facteur-cheval/rwWx3w3GWDNx0A?hl=en-US"},
+  {"claim": "Locals considered him an 'idiot' / madman while he built", "source": "https://www.slate.fr/story/123337/folle-histoire-palais-ideal-facteur-cheval"},
+  {"claim": "Culture minister André Malraux had it classified as a historic monument in 1969, against officials who called it hideous", "value": 1969, "source": "https://www.banquedesterritoires.fr/le-palais-du-facteur-cheval-vise-linscription-au-patrimoine-mondial-de-lunesco"},
+  {"claim": "Gus trips three times in the gag (scripted, not a fact claim)", "value": 3, "derived": true, "source": "script"}
+ ]
+}

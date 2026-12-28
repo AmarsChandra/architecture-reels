@@ -1,6 +1,6 @@
 # All videos
 
-465 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+466 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -55,6 +55,7 @@
 | [Biosphere 2](videos/biosphere-2.mp4) | Oracle, Arizona | 1991 | 79 s | [source](buildings/biosphere-2/) |
 | [Bixby Creek Bridge](videos/bixby-creek-bridge.mp4) | Big Sur, California | 1932 | 80 s | [source](buildings/bixby-creek-bridge/) |
 | [Bloukrans Bridge](videos/bloukrans-bridge.mp4) | Tsitsikamma, on the Eastern Cape / Western Cape border, South Africa | built February 1980 to June 1983 (not spoken; some sources give 1984 as the opening year) | 80 s | [source](buildings/bloukrans-bridge/) |
+| [Bodiam Castle](videos/bodiam-castle.mp4) | Bodiam, near Robertsbridge, East Sussex, England | 1385 | 81 s | [source](buildings/bodiam-castle/) |
 | [Bonifacio old town (Haute Ville)](videos/bonifacio-cliff-town.mp4) | Bonifacio, Corsica, France |  | 80 s | [source](buildings/bonifacio-cliff-town/) |
 | [Bosco Verticale (Vertical Forest)](videos/bosco-verticale.mp4) | Milan | 2014 | 81 s | [source](buildings/bosco-verticale/) |
 | [Bosjes Chapel](videos/bosjes-chapel.mp4) | Bosjes Farm, Witzenberg district, Western Cape, South Africa | 2016 | 77 s | [source](buildings/bosjes-chapel/) |
