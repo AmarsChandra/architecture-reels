@@ -442,7 +442,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const sag = t => (t >= T0(8) && t < T0(9) + 0.6) ? (t < T0(9) ? 0.035 * smooth(T0(8) + 0.8, T0(9), t) : 0.035 * (1 - prog(t, T0(9) + 0.15, 0.45, ease.back))) : 0;
   const keyY = t => { const t0 = (tKey ?? T0(12) + 2.2) - 0.9; return 26 * (1 - prog(t, t0, 0.9, ease.in)); };
   const lakeY = t => t < T0(17) ? 0.2 : lerp(0.2, 22, prog(t, T0(17) + 0.6, 3.6, ease.inOut));
-  const uHook = t => -410 + 24 * t;                                         // train front on the plateau (S0)
+  const uHook = t => -420 + 34 * t;                                         // train front on the plateau (S0)
   on(t => {
     setGolden(prog(t, T0(17) - 0.2, 1.6));
     water.position.y = lakeY(t);
@@ -555,11 +555,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const clampCam = (p, m = 2.5) => { p[1] = Math.max(p[1], H(p[0], p[2]) + m); return p; };
   // S0 hook: low beside the steam train, fence posts flashing past, then fly out over the cliff edge and dive into the gorge
   dir.follow(0, (t, u) => {
-    const k1 = smooth(0.5, 0.7, u), k2 = smooth(0.68, 1, u), camX = -395 + 15 * t;
+    const k1 = smooth(0.5, 0.7, u), k2 = smooth(0.68, 1, u), camX = -400 + 22 * t;
     const L3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
-    const beside = [camX, YT + 1.9, 3.9], edge = [-236, YT + 16, 9], dive = [-30, 36, 30];
+    const fx = Math.min(uHook(t), -268), ang = lerp(-1.0, 2.2, Math.min(1, u / 0.44)), R = lerp(6.5, 9, u);
+    const beside = [fx - 4.5 + Math.cos(ang) * R, YT + lerp(1.6, 3.2, u), Math.sin(ang) * R], edge = [-236, YT + 16, 9], dive = [-30, 36, 30];
     const pos = L3(L3(beside, edge, k1), dive, k2);
-    const look = L3(L3([camX + lerp(-22, 25, smooth(0.26, 0.5, u)), YT + 2.2, 0], [-60, 50, 0], k1), [40, 18, -10], k2);
+    const look = L3(L3([fx - 3, YT + 2.4, 0], [-60, 50, 0], k1), [40, 18, -10], k2);
     return { pos: clampCam(pos, 3), look };
   });
   // S1-S2: high three-quarter view of the gorge, zigzag grows; then follow the little train on the zigzag
@@ -587,7 +588,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(10), (t, u) => { const k = smooth(0.45, 0.85, u); return { pos: [lerp(-6.5, -3.4, k) + u * 0.8, platY + lerp(1.9, 2.8, k), lerp(8.0, 15.5, k)], look: [lerp(-7.6, -2.2, k), platY + lerp(1.5, 1.2, k), lerp(1.4, 0.8, k)], fov: 64 }; });
   dir.shots.find(s => s.t0 === T0(10)).fov = 64;
   // S11: wider side view, follows Gus across the gap
-  dir.follow(T0(11), (t, u) => { const gx = gus.position.x; return { pos: [lerp(-2, 2, u) + gx * 0.25, platY + lerp(1.0, 2.2, u), lerp(17, 15, u)], look: [gx * 0.6, platY + 0.6, 0.5] }; });
+  dir.follow(T0(11), (t, u) => { const gx = gus.position.x; return { pos: [gx + lerp(3.5, 1.5, u), platY + lerp(1.4, 2.0, u), lerp(11, 10, u)], look: [gx + lerp(3.2, 1.2, u), platY + 0.4, 0.8] }; });
   // S12: close on the crown, key piece drops in
   dir.follow(T0(12), (t, u) => ({ pos: [lerp(-16, 10, u), lerp(124, 118, u), lerp(22, 20, u)], look: [0, lerp(112, 109, u), 0] }));
   // S13-S14: wind down the gorge at the solid plate, then close on the open lattice

@@ -1,6 +1,6 @@
 # All videos
 
-459 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+460 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -32,6 +32,7 @@
 | [Atlantis The Royal](videos/atlantis-the-royal.mp4) | Dubai | 2023 | 78 s | [source](buildings/atlantis-the-royal/) |
 | [Atomium](videos/atomium.mp4) | Brussels | 1958 | 73 s | [source](buildings/atomium/) |
 | [Aït Benhaddou](videos/ait-benhaddou.mp4) | Ouarzazate Province, Morocco | oldest standing buildings from the 17th century | 80 s | [source](buildings/ait-benhaddou/) |
+| [Bahla Fort](videos/bahla-fort.mp4) | Bahla oasis, Ad Dakhiliyah, Oman | medieval fort; UNESCO World Heritage 1987; List in Danger 1988-2004; earthen-only conservation from 1995 | 82 s | [source](buildings/bahla-fort/) |
 | [Bahrain World Trade Center](videos/bahrain-world-trade-center.mp4) | Manama | 2008 | 76 s | [source](buildings/bahrain-world-trade-center/) |
 | [Bailong Elevator](videos/bailong-elevator.mp4) | Zhangjiajie | 2002 | 78 s | [source](buildings/bailong-elevator/) |
 | [Balancing Barn](videos/balancing-barn.mp4) | Thorington, Suffolk, England | 2010 | 79 s | [source](buildings/balancing-barn/) |
