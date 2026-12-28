@@ -1,0 +1,19 @@
+{
+  "title": "Birdland",
+  "artist": "Weather Report",
+  "label": "Columbia",
+  "year": "1977",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/30685421",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2012-04-17"
+}
