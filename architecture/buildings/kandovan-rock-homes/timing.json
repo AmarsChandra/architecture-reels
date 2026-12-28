@@ -1,5 +1,5 @@
 {
- "duration": 84.767,
+ "duration": 78.35,
  "sentences": [
   {
    "i": 0,
@@ -10,121 +10,109 @@
   {
    "i": 1,
    "t0": 5.022,
-   "t1": 10.176,
-   "text": "Long ago, Mount Sahand erupted and buried this valley under more than a hundred metres of ash."
+   "t1": 9.651,
+   "text": "Long ago, Mount Sahand buried this valley under more than a hundred metres of ash."
   },
   {
    "i": 2,
-   "t0": 10.296,
-   "t1": 14.984,
+   "t0": 9.771,
+   "t1": 14.459,
    "text": "The ash settled into a soft rock called tuff, and rain and frost carved it into spires."
   },
   {
    "i": 3,
-   "t0": 15.104,
-   "t1": 18.702,
+   "t0": 14.579,
+   "t1": 18.177,
    "text": "So you start the usual way: a little stone hut out on the open slope."
   },
   {
    "i": 4,
-   "t0": 18.822,
-   "t1": 23.212,
+   "t0": 18.297,
+   "t1": 22.686,
    "text": "Small problem: winters up here are long and bitter, and the wind cuts straight through."
   },
   {
    "i": 5,
-   "t0": 23.332,
-   "t1": 25.41,
-   "text": "Here's the twist: don't build a house at all."
+   "t0": 22.806,
+   "t1": 27.323,
+   "text": "Here's the twist: don't build a house, carve one straight into the cone with picks and chisels."
   },
   {
    "i": 6,
-   "t0": 25.53,
-   "t1": 28.13,
-   "text": "Carve one, straight into the cone, with picks and chisels."
-  },
-  {
-   "i": 7,
-   "t0": 28.25,
-   "t1": 31.428,
+   "t0": 27.443,
+   "t1": 30.62,
    "text": "The rock above simply stays put, and becomes your roof for free."
   },
   {
-   "i": 8,
-   "t0": 31.548,
-   "t1": 35.042,
+   "i": 7,
+   "t0": 30.74,
+   "t1": 34.235,
    "text": "But one room isn't enough for a whole family, so you keep going up."
   },
   {
-   "i": 9,
-   "t0": 35.162,
-   "t1": 38.59,
+   "i": 8,
+   "t0": 34.355,
+   "t1": 37.782,
    "text": "Most homes are two to four floors, stacked inside a single cone."
   },
   {
-   "i": 10,
-   "t0": 38.709,
-   "t1": 42.915,
+   "i": 9,
+   "t0": 37.902,
+   "t1": 42.108,
    "text": "Trouble is, the floors need connecting, so you carve stairs right through the rock."
   },
   {
+   "i": 10,
+   "t0": 42.228,
+   "t1": 46.158,
+   "text": "Animals get the bottom floor, the family the middle, and storage the top."
+  },
+  {
    "i": 11,
-   "t0": 43.035,
-   "t1": 47.677,
-   "text": "The bottom floor goes to the animals, the middle to the family, and the top to storage."
+   "t0": 46.278,
+   "t1": 51.26,
+   "text": "Easy fix for the gloom: carve windows and doors into the face, now often fitted with glass."
   },
   {
    "i": 12,
-   "t0": 47.797,
-   "t1": 51.501,
-   "text": "Easy fix for the gloom: carve windows and doors into the cone's face."
-  },
-  {
-   "i": 13,
-   "t0": 51.621,
-   "t1": 55.993,
-   "text": "These days, many have glass panes and painted wooden doors set into the openings."
-  },
-  {
-   "i": 14,
-   "t0": 56.113,
-   "t1": 59.637,
+   "t0": 51.38,
+   "t1": 54.904,
    "text": "Now the fun part: that thick rock wall works like a giant blanket."
   },
   {
-   "i": 15,
-   "t0": 59.757,
-   "t1": 63.602,
+   "i": 13,
+   "t0": 55.024,
+   "t1": 58.869,
    "text": "It keeps rooms cool in summer and warm in winter, with little extra heating."
   },
   {
-   "i": 16,
-   "t0": 63.722,
-   "t1": 67.951,
+   "i": 14,
+   "t0": 58.989,
+   "t1": 63.218,
    "text": "Gus the pigeon tries the famous village honey, and now his beak is glued shut."
   },
   {
-   "i": 17,
-   "t0": 68.071,
-   "t1": 73.021,
-   "text": "For the grand finale, winding steps are said to break the wind, with doors turned away from it."
+   "i": 15,
+   "t0": 63.338,
+   "t1": 66.603,
+   "text": "For the grand finale, winding steps are said to break the wind."
   },
   {
-   "i": 18,
-   "t0": 73.141,
-   "t1": 76.533,
+   "i": 16,
+   "t0": 66.724,
+   "t1": 70.115,
    "text": "People have lived here for what's said to be around seven hundred years."
   },
   {
-   "i": 19,
-   "t0": 76.653,
-   "t1": 80.499,
+   "i": 17,
+   "t0": 70.235,
+   "t1": 74.082,
    "text": "And that, my friend, is how you design the Kandovan rock homes in Iran."
   },
   {
-   "i": 20,
-   "t0": 80.619,
-   "t1": 83.947,
+   "i": 18,
+   "t0": 74.202,
+   "t1": 77.53,
    "text": "Follow, and Gus picks the next building."
   }
  ]

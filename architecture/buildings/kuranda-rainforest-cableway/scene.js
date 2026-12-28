@@ -348,22 +348,26 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const birds = [];
   for (let n = 0; n < 9; n++) { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.SphereGeometry(0.5, 8, 6), kit.mat(0xffffff)); b.scale.set(1.5, 0.8, 0.8); g.add(b); kit.box(g, [0.25, 0.5, 0.12], 0xf2d23a, [0.6, 0.35, 0]); const ws = [1, -1].map(s => { const p = new THREE.Group(); p.position.set(0, 0.1, 0.3 * s); const w = kit.box(p, [0.9, 0.08, 1.6], 0xf4f4f0, [0, 0, 0.8 * s], { center: true }); p.userData.s = s; g.add(p); return p; }); g.userData.ws = ws; scene.add(g); birds.push({ g, o: [hash(n, 1), hash(n, 2), hash(n, 3)] }); }
 
-  // boardwalk (merged) + walkers
+  // boardwalk (merged, smoothed deck height) + walkers
+  const bwN = bwS.length;
+  { const raw0 = bwS.map(q => H(q.x, q.z)); bwS.forEach((q, k) => { let a = 0; for (let j = -4; j <= 4; j++) a += raw0[(k + j + bwN) % bwN]; q.y = a / 9 + 2.2; }); }
+  const bwEnd = (k, e) => { const q = bwS[k], o = bwS[(k + e + bwN) % bwN]; return { x: q.x + Math.cos(q.ang) * q.len / 2 * e, z: q.z + Math.sin(q.ang) * q.len / 2 * e, y: (q.y + o.y) / 2 }; };
   { const G = [];
     bwS.forEach((s, k) => {
-      const y = H(s.x, s.z) + 2.2, c = Math.cos(s.ang), sn = Math.sin(s.ang), px = -sn, pz = c;
-      const deck = new THREE.BoxGeometry(s.len + 0.15, 0.2, 2.4).toNonIndexed(); deck.rotateY(-s.ang); deck.translate(s.x, y, s.z); deck.deleteAttribute('uv');
+      const A = bwEnd(k, -1), B = bwEnd(k, 1), c = Math.cos(s.ang), sn = Math.sin(s.ang), px = -sn, pz = c;
+      const pitch = Math.atan2(B.y - A.y, s.len);
+      const deck = new THREE.BoxGeometry(s.len + 0.12, 0.2, 2.4).toNonIndexed(); deck.rotateZ(pitch); deck.rotateY(-s.ang); deck.translate(s.x, (A.y + B.y) / 2, s.z); deck.deleteAttribute('uv');
       const col = new THREE.Color(k % 2 ? 0xa57a4f : 0xb08657), C = new Float32Array(deck.attributes.position.count * 3); for (let i = 0; i < C.length; i += 3) C.set([col.r, col.g, col.b], i); deck.setAttribute('color', new THREE.BufferAttribute(C, 3)); G.push(deck);
       for (const sd of [-1, 1]) {
-        const ex = s.x + px * 1.15 * sd, ez = s.z + pz * 1.15 * sd;
-        G.push(rodGeo([ex - c * s.len / 2, y + 1.0, ez - sn * s.len / 2], [ex + c * s.len / 2, y + 1.0, ez + sn * s.len / 2], 0.05, 0x6b5440, 4));
-        G.push(rodGeo([ex, y, ez], [ex, y + 1.0, ez], 0.05, 0x6b5440, 4));
-        if (k % 2 === 0) G.push(rodGeo([ex, H(ex, ez) - 0.3, ez], [ex, y - 0.1, ez], 0.1, 0x8e959c, 5));
+        const ox = px * 1.15 * sd, oz = pz * 1.15 * sd;
+        G.push(rodGeo([A.x + ox, A.y + 1.0, A.z + oz], [B.x + ox, B.y + 1.0, B.z + oz], 0.05, 0x6b5440, 4));
+        G.push(rodGeo([A.x + ox, A.y, A.z + oz], [A.x + ox, A.y + 1.0, A.z + oz], 0.05, 0x6b5440, 4));
+        if (k % 2 === 0) G.push(rodGeo([A.x + ox, H(A.x + ox, A.z + oz) - 0.3, A.z + oz], [A.x + ox, A.y - 0.1, A.z + oz], 0.1, 0x8e959c, 5));
       }
     });
     const m = new THREE.Mesh(merge(G), vcMat({ flatShading: false, roughness: 0.8 })); m.castShadow = m.receiveShadow = true; scene.add(m); }
   const bwLen = bwS.length;
-  const bwAt = u => { const k = wrap(u, 0, 1) * bwLen, i = Math.floor(k) % bwLen, j = (i + 1) % bwLen, f = k - Math.floor(k); const a = bwS[i], b = bwS[j]; const x = lerp(a.x, b.x, f), z = lerp(a.z, b.z, f); return { x, z, y: lerp(H(a.x, a.z), H(b.x, b.z), f) + 2.32, ang: a.ang }; };
+  const bwAt = u => { const k = wrap(u, 0, 1) * bwLen, i = Math.floor(k) % bwLen, j = (i + 1) % bwLen, f = k - Math.floor(k); const a = bwS[i], b = bwS[j]; const x = lerp(a.x, b.x, f), z = lerp(a.z, b.z, f); return { x, z, y: lerp(a.y, b.y, f) + 0.12, ang: a.ang }; };
   const hats = [0xe86a5c, 0x4f8fd6, 0xf2c14e, 0x6cc3a0, 0xffffff, 0x9b7fd1];
   const bwWalkers = []; for (let n = 0; n < 12; n++) bwWalkers.push({ p: walker(kit, scene, { cap: hats[n % 6], pack: n % 3 ? null : 0x3a6ea5 }), u0: n / 12 + hash(n, 4) * 0.03, v: 0.006 + hash(n, 6) * 0.003, side: n % 2 ? 0.45 : -0.45 });
   let runBest = [0, 0]; { let st = 0; for (let i = 1; i <= bwLen; i++) { if (i === bwLen || bwS[i].ang !== bwS[st].ang) { if (i - st > runBest[1] - runBest[0]) runBest = [st, i]; st = i; } } }
@@ -545,7 +549,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // boardwalk walkers
     bwWalkers.forEach((w, n) => {
       const u = w.u0 + w.v * t; const p = bwAt(u);
-      const nearGus = si >= 16 && Math.abs(wrap(u - GUS_U + 0.5, 0, 1) - 0.5) < 0.06;
+      const nearGus = si >= 16 && Math.abs(wrap(u - GUS_U + 0.5, 0, 1) - 0.5) < 0.018;
       w.p.visible = !nearGus;
       const c = Math.cos(p.ang), sn = Math.sin(p.ang);
       w.p.position.set(p.x - sn * w.side, p.y + Math.abs(Math.sin(t * 7 + n)) * 0.04, p.z + c * w.side); w.p.rotation.y = -p.ang;
@@ -582,7 +586,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S5 ghost towers pop along the line, marching away
   dir.follow(T0(5), (t, u) => { const k = u; return { pos: V(-630 + 170 * k, 70 + 110 * k, 70 - 25 * k), look: V(-330 + 150 * k, H(-330 + 150 * k, 0) + 30, 0) }; });
   // S6 under the canopy: follow the crew on the footpath
-  dir.follow(T0(6), (t, u) => { const z = 64 - (t - T0(6)) * 1.5; const x = FTX; return { pos: V(x + 2.2 - 3.4 * u, H(x, z + 7) + 2.6, z + 7.5), look: V(x, H(x, z - 6) + 1.2, z - 6) }; });
+  dir.follow(T0(6), (t, u) => { const z = 64 - (t - T0(6)) * 1.5; const x = FTX; const cz = z + 16 - 19 * u, cx = x + 2.4 * Math.cos(u * 3.2); return { pos: V(cx, Math.max(H(cx, cz), H(x, cz)) + 1.7 + 0.8 * u, cz), look: V(x, H(x, z - 3) + 1.1, z - 3) }; }, 58);
   // S7 rise straight up out of the tiny clearing
   dir.follow(T0(7), (t, u) => { const k = ease.inOut(u) * 0.6 + u * 0.4; return { pos: V(FTX + 2.5 + 2 * k, GFT + 3 + 62 * k, 6 + 6 * k), look: V(FTX, GFT + 1.2 * (1 - k), 0) }; }, 54);
   // S8-S9 helicopter flies in over the canopy, then lowers the section onto the stack
@@ -604,7 +608,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S12 helicopter strings the haul rope toward the ridge; cabins start rolling
   dir.follow(T0(12), (t, u) => { const x = ropeX(t), y = cableAtX(x); return { pos: V(x - 32 + 4 * u, y + 26, 30 - 6 * u), look: V(x - 2, y + 4, 0) }; });
   // S13 cabin glides into the mid station; riders step off
-  dir.follow(T0(13), (t, u) => { return { pos: V(RX + 12 - 6 * u, GR + 3.6 - 0.8 * u, 13 - 3 * u), look: V(RX - 22 + 14 * u, GR + 3.2, 3) }; });
+  dir.follow(T0(13), (t, u) => { const a = 0.35 + 1.5 * u, r = 15 - 4 * u, cx = RX - 8, cz = 4; return { pos: V(cx + Math.cos(a) * r, GR + 3.4, cz + Math.sin(a) * r), look: V(lerp(RX - 26, RX - 5, Math.min(1, u * 1.6)), GR + 3.0, 3) }; });
   // S14 along the raised boardwalk among trunks and ferns
   dir.follow(T0(14), (t, u) => { const p = bwAt(0.08 + 0.09 * u), q = bwAt(0.08 + 0.09 * u + 0.05); return { pos: V(p.x, p.y + 1.7, p.z), look: V(q.x, q.y + 0.9, q.z) }; }, 58);
   // S15 alongside a cabin over the gorge, waterfall far below
@@ -614,7 +618,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 Gus on the boardwalk, camera arcing in (front three-quarter)
   dir.follow(T0(17), (t, u) => {
     const fa = -gusSpot.ang + Math.PI + 0.65;   // Gus facing angle (rotation.y); facing vector (cos, -sin)
-    const a = fa - 0.45 - 0.3 * u, d = 2.6 - 0.3 * u;
+    const a = fa - 0.25 - 0.8 * u, d = 2.9 - 0.55 * u;
     return { pos: V(gusSpot.x + Math.cos(a) * d, gusSpot.y + 0.85, gusSpot.z - Math.sin(a) * d), look: V(gusSpot.x, gusSpot.y + 0.9, gusSpot.z) };
   });
   function s4aG() { return roadS.filter(q => q.seg === 4)[0].p; }

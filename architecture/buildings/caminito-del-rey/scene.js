@@ -414,14 +414,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withBandGuard(withFollow(new Director(camera)), scene);
   const V = (x, y, z) => [x, y, z];
   // S0 hook: plunge from above the rim down the gorge toward the river
-  dir.follow(0, (t, u) => { const k = ease.inOut(u) * 0.85 + u * 0.15; return { pos: V(-70 + 70 * k, 205 - 185 * k, 4 + 2 * k), look: V(-40 + 60 * k, 150 - 140 * k + 0 * u, -12) }; }, 56);
+  dir.follow(0, (t, u) => {   // fast dive hugging the north wall, yawing from down-gorge onto the rock
+    const k = 1 - Math.pow(1 - u, 1.7), th = 0.35 - 1.55 * u;
+    const px = -70 + 78 * k, py = 186 - 172 * k, pz = -8.5 + 2.5 * u;
+    return { pos: V(px, py, pz), look: V(px + 14 * Math.cos(th), py - 13 + 6 * u, pz + 14 * Math.sin(th)) };
+  }, 58);
   const lin = u => u;
   // S1 fly fast along the wall toward the Gaitanejo waterfall, channel below
   dir.follow(T0(1), (t, u) => { const k = lin(u); return { pos: V(-70 - 150 * k, 101 - 14 * k, -7 + 3 * k), look: V(-262, 72 + 2 * k, -13) }; });
   // S2 orbit the workers on the bank (camera low, looking at the wall) while the stepping stones appear
-  dir.follow(T0(2), (t, u) => { const wx = -113 + (t - T0(2)) * 1.2, a = 1.25 - 2.3 * u, r = 6.2 - 1.6 * u; return { pos: V(wx + 9 - 18 * u + Math.sin(a) * r, 1.9 + 0.5 * u, -12.2 + Math.abs(Math.cos(a)) * r), look: V(wx + 4 - 8 * u, 2.6, -FZ) }; });
+  dir.follow(T0(2), (t, u) => { const wx = -113 + (t - T0(2)) * 1.2, a = 1.25 - 2.3 * u, r = 6.2 - 1.6 * u; return { pos: V(wx + 16 - 32 * u + Math.sin(a) * r, 1.8 + 0.5 * u, -12.2 + Math.abs(Math.cos(a)) * r), look: V(wx + 7 - 14 * u, 2.6, -FZ) }; });
   // S3 small problem: fast low sweep along the flooded bank, close to the wall
-  dir.follow(T0(3), (t, u) => { const k = lin(u); return { pos: V(-80 - 62 * k, 3.0 + 0.8 * Math.sin(u * 3), -9.5), look: V(-88 - 62 * k, 2.2, -FZ) }; });
+  dir.follow(T0(3), (t, u) => { const k = lin(u); return { pos: V(-76 - 95 * k, 2.8 + 0.8 * Math.sin(u * 3), -10.5), look: V(-84 - 95 * k, 2.4, -FZ) }; });
   // S4 twist: vertical rise up the wall to the path line
   dir.follow(T0(4), (t, u) => { const k = ease.inOut(u) * 0.6 + u * 0.4; return { pos: V(-34 + 22 * k, 6 + 104 * k, 8 - 3 * k), look: V(-10 + 4 * k, 30 + 72 * k, -FZ) }; });
   // S5-S6 close on the build head (rails, then slabs), camera swinging past
@@ -438,7 +442,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(9), (t, u) => { const k = lin(u); return { pos: V(62 - 46 * k, PY - 4.5 + 4 * k, -FZ + 7.5), look: V(50 - 40 * k, PY - 0.3, -FZ) }; });
   // S10-S11 orbit the crumbling slab, then rise to the new boardwalk assembling
   dir.follow(T0(10), (t, u) => {
-    if (t < T0(11)) { const v = (t - T0(10)) / D(10), a = 1.3 - 2.4 * v; return { pos: V(8 + Math.sin(a) * 3.6 - 13 * v, PY + 1.6 + 0.8 * v, -FZ + Math.abs(Math.cos(a)) * 3.6 + 1.2), look: V(7 - 11 * v, PY, -FZ - 0.4) }; }
+    if (t < T0(11)) { const v = (t - T0(10)) / D(10), a = 1.3 - 2.4 * v; return { pos: V(12 + Math.sin(a) * 3.6 - 22 * v, PY + 1.6 + 0.8 * v, -FZ + Math.abs(Math.cos(a)) * 3.6 + 1.2), look: V(11 - 20 * v, PY, -FZ - 0.4) }; }
     const k = (t - T0(11)) / (T0(12) - T0(11));
     return { pos: V(-2 + 26 * k, PY + 2 + 5 * k, -FZ + 6 + 3 * k), look: V(lerp(-10, 26, k), NY - 0.5, -FZ) };
   });
@@ -455,7 +459,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 reveal: golden sweep down the gorge toward the boardwalk and bridge
   dir.follow(T0(17), (t, u) => { const k = lin(u); return { pos: V(-20 + 80 * k, 150 - 40 * k, 6 - 2 * k), look: V(70 + 30 * k, NY - 10 + 6 * k, -4) }; });
   // S18 Gus close: camera along the deck, arcing in toward him (level, front three-quarter view)
-  dir.follow(T0(18), (t, u) => { const d = 2.9 - 0.6 * u, a = 0.55 - 0.5 * u; return { pos: V(96 + Math.cos(a) * d, NY + 0.85, -14.5 + Math.min(1.45, Math.sin(a) * d)), look: V(96, NY + 0.9, -14.5) }; });
+  dir.follow(T0(18), (t, u) => { const d = 3.9 - 0.6 * u, a = 0.42 - 0.38 * u; return { pos: V(96 + Math.cos(a) * d, NY + 0.97, -14.5 + Math.min(1.45, Math.sin(a) * d)), look: V(96, NY + 1.03, -14.5) }; });
 
   const P = [T0(3), T0(4), T0(9), T0(11), at(/^100/), at(/1901/), at(/1905/), at(/1921/), at(/2015/), at(/105/), T0(15) + 2.0, T0(17) + 0.6];
   dir.punch(P.filter(x => x != null).map(t => ({ t, amount: 6 })));
