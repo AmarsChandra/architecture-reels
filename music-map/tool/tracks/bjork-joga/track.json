@@ -1,0 +1,19 @@
+{
+  "title": "Joga",
+  "artist": "Björk",
+  "label": "One Little Indian",
+  "year": "1997",
+  "genre": "Experimental",
+  "country": "Iceland",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4306224",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1997-09-22"
+}
