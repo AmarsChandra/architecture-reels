@@ -1,0 +1,23 @@
+{
+  "title": "(Feels Like) Heaven",
+  "artist": "Fiction Factory",
+  "label": "CBS",
+  "year": "1983",
+  "genre": "Synth-pop",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Fogged-up bus window, a song stuck on repeat.",
+  "deezer_url": "https://www.deezer.com/track/13162291",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1984-05-15",
+  "target": [
+    7973,
+    1384
+  ]
+}
