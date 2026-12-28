@@ -1,0 +1,21 @@
+{
+  "title": "Tugboat",
+  "artist": "Galaxie 500",
+  "label": "Aurora",
+  "year": "1988",
+  "genre": "Dream Pop",
+  "country": "USA",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/16312920",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Indie Rock",
+    "Rock"
+  ],
+  "_deezer_release_date": "1988-02-14"
+}
