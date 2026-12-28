@@ -1,5 +1,5 @@
 {
- "duration": 80.883,
+ "duration": 81.622,
  "sentences": [
   {
    "i": 0,
@@ -64,49 +64,49 @@
   {
    "i": 10,
    "t0": 44.009,
-   "t1": 46.688,
-   "text": "But walk too far in, and actors look like giants."
+   "t1": 47.352,
+   "text": "But walk too far in, and every actor suddenly looks like a giant."
   },
   {
    "i": 11,
-   "t0": 46.808,
-   "t1": 50.743,
-   "text": "Gus tries it, struts to the far end, and towers over the city like a monster."
+   "t0": 47.472,
+   "t1": 51.482,
+   "text": "Gus tries it, struts to the far end, and suddenly he's taller than the whole city."
   },
   {
    "i": 12,
-   "t0": 50.863,
-   "t1": 54.574,
+   "t0": 51.602,
+   "t1": 55.313,
    "text": "Easy fix: actors stay out front, and the streets are just for looking."
   },
   {
    "i": 13,
-   "t0": 54.694,
-   "t1": 60.602,
+   "t0": 55.433,
+   "t1": 61.341,
    "text": "Now the fun part: it's all wood and stucco painted as stone, lit by hidden lamps like a town at dusk."
   },
   {
    "i": 14,
-   "t0": 60.722,
-   "t1": 65.777,
+   "t0": 61.461,
+   "t1": 66.516,
    "text": "For the grand finale, it opens in fifteen eighty five with Oedipus, set in ancient Thebes."
   },
   {
    "i": 15,
-   "t0": 65.897,
-   "t1": 71.657,
+   "t0": 66.636,
+   "t1": 72.396,
    "text": "The set was built for opening night, nobody took it down, and it's now the oldest surviving one on Earth."
   },
   {
    "i": 16,
-   "t0": 71.777,
-   "t1": 76.615,
+   "t0": 72.516,
+   "t1": 77.354,
    "text": "And that, my friend, is how you design the Teatro Olimpico in Vicenza."
   },
   {
    "i": 17,
-   "t0": 76.735,
-   "t1": 80.063,
+   "t0": 77.474,
+   "t1": 80.802,
    "text": "Follow, and Gus picks the next building."
   }
  ]
