@@ -3,7 +3,7 @@
  "title": "How the Garabit Viaduct was designed",
  "sentences": [
   {
-   "text": "You need a railway to cross a French mountain gorge, a hundred and twenty two metres above the river.",
+   "text": "You need a railway across a French mountain gorge, a hundred and twenty two metres above the river.",
    "visual": "hook: steam train races along the plateau edge, the line ends at a cliff, camera tips over the edge and plunges down the gorge wall to the river"
   },
   {
@@ -11,7 +11,7 @@
    "visual": "glowing zigzag track snakes down one slope, crosses a low bridge and climbs back up"
   },
   {
-   "text": "Small problem, that means a huge detour, with steep ramps and extra tunnels.",
+   "text": "Small problem, that's a huge detour, with steep ramps and tunnels.",
    "visual": "train crawls the zigzag, tunnel portals pop, puffing, detour label"
   },
   {
@@ -27,7 +27,7 @@
    "visual": "camera drops into the empty middle gap down to the river, warning"
   },
   {
-   "text": "So you leap it in one go, with an iron arch a hundred and sixty five metres across.",
+   "text": "So you leap it with one iron arch, a hundred and sixty five metres across.",
    "visual": "outline of the arch sweeps across the gap, 165 m label"
   },
   {
@@ -44,26 +44,27 @@
   },
   {
    "text": "Now the fun part, Gus thinks the halves are too slow, so he lassos the far side.",
-   "visual": "Gus on the tip of one half arch swings a little lasso and loops it over the other tip, heaves"
+   "visual": "Gus on the tip of one half arch swings a little lasso and loops it over the other tip, heaves",
+   "say": "Now the fun part, Gus thinks the halves are too slow, so he lass-ooze the far side."
   },
   {
-   "text": "The iron doesn't budge, but a worker winds his winch and reels Gus across like a fish.",
+   "text": "The iron doesn't budge, but a worker cranks his winch and reels Gus in like a fish.",
    "visual": "worker cranks a winch, the rope shortens, Gus skids off and swings across the gap flapping, lands at the worker's feet"
   },
   {
-   "text": "In April eighteen eighty four, the two halves meet, and the final key piece slots in.",
+   "text": "In April eighteen eighty four, the halves meet, and the key piece slots in.",
    "visual": "halves close the gap, key segment drops in, sparks, 1884 label"
   },
   {
-   "text": "Trouble is, fierce winds come howling down this gorge, shoving everything sideways.",
+   "text": "Trouble is, fierce winds howl down this gorge, shoving everything sideways.",
    "visual": "wind streaks blast down the gorge, trees bend, a solid plate wall would wobble"
   },
   {
-   "text": "Easy fix, everything is an open iron lattice, so the wind whistles straight through.",
+   "text": "Easy fix, it's all open iron lattice, so the wind whistles straight through.",
    "visual": "close on lattice members as wind streaks pass through the gaps"
   },
   {
-   "text": "That's over three thousand tonnes of iron, and the longest arch on Earth at the time.",
+   "text": "That's over three thousand tonnes of iron, and the world's longest arch at the time.",
    "visual": "sweep along the finished arch, 3,000 t label, longest arch label"
   },
   {
