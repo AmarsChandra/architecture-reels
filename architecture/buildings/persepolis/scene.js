@@ -388,7 +388,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // finale Gus on a stump
     if (t >= T0(19)) {
-      gOn = true; gus.scale.setScalar(0.52);
+      gOn = true; gus.scale.setScalar(0.4);
       const c = cols[FIN_COL], top = V3(c.position.x, PY + BASEH + STUMP, c.position.z);
       const k = prog(t, T0(19), 0.75, ease.out);
       gus.position.set(top.x + lerp(-2.5, 0, k), top.y + lerp(1.8, 0, k), top.z + lerp(-1.5, 0, k));

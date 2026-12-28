@@ -1,6 +1,6 @@
 # All videos
 
-436 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+437 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -39,6 +39,7 @@
 | [Bank of China Tower](videos/bank-of-china-tower.mp4) | Hong Kong | 1990 | 78 s | [source](buildings/bank-of-china-tower/) |
 | [Bank of Georgia Headquarters (former Ministry of Highway Construction)](videos/bank-of-georgia.mp4) | Tbilisi, Georgia | 1975 | 74 s | [source](buildings/bank-of-georgia/) |
 | [Barbican Estate](videos/barbican-estate.mp4) | London | 1976 | 78 s | [source](buildings/barbican-estate/) |
+| [Bastei Bridge (Basteibrücke)](videos/bastei-bridge.mp4) | Saxon Switzerland, near Rathen, Germany | 1851 | 80 s | [source](buildings/bastei-bridge/) |
 | [Baths of Caracalla](videos/baths-of-caracalla.mp4) | Rome | 216 | 79 s | [source](buildings/baths-of-caracalla/) |
 | [Beijing Daxing International Airport](videos/daxing-airport.mp4) | Beijing | 2019 | 80 s | [source](buildings/daxing-airport/) |
 | [Beijing National Aquatics Center (Water Cube)](videos/water-cube.mp4) | Beijing | 2008 | 78 s | [source](buildings/water-cube/) |

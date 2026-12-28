@@ -146,6 +146,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.box(fortBody, [16, 4.5, 12], 0xd8ccb0, [0, 0, zc0 - 10]); kit.box(fortBody, [17, 0.6, 13], 0, [0, 4.5, zc0 - 10], { material: roofMat });
     for (const s of [1, -1]) { kit.box(fortBody, [7, 3.6, 14], 0xc0b292, [s * 18, 0, zc0 - 10]); kit.box(fortBody, [7.6, 0.5, 14.6], 0, [s * 18, 3.6, zc0 - 10], { material: roofMat }); }
     kit.box(fortBody, [3, 0.15, 56], 0xb8ab90, [0, 0.05, zc0]); kit.box(fortBody, [76, 0.15, 3], 0xb8ab90, [0, 0.05, zc0 - 2]); }
+  const roofs = []; scene.traverse(o => { if (o.isMesh && o.material === roofMat) roofs.push(o); });
   const fortInside = (x) => { const [u] = fLocal(x, zw(x)); return Math.abs(u) < 40; };
 
   // ---------------- Whin Sill crag face: dark columns ----------------
@@ -180,8 +181,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- people, animals, carts ----------------
   const stakes = new THREE.Group(); scene.add(stakes);
-  for (let x = -205; x < 30; x += 7) { const z = zw(x), y = gH(x, z); kit.box(stakes, [0.12, 1.7, 0.12], 0x7a5a3a, [x, y, z]); kit.box(stakes, [0.7, 0.45, 0.04], 0xff8a2b, [x + 0.38, y + 1.25, z]); }
-  const rope = []; for (let x = -205; x < 30; x += 7) { const xa = x, xb = x + 7; rope.push(kit.rod(stakes, [xa, gH(xa, zw(xa)) + 0.9, zw(xa)], [xb, gH(xb, zw(xb)) + 0.9, zw(xb)], 0.03, 0xe8e0c8)); }
+  for (let x = -205; x < 30; x += 4) { const z = zw(x), y = gH(x, z); kit.box(stakes, [0.12, 1.7, 0.12], 0x7a5a3a, [x, y, z]); kit.box(stakes, [0.7, 0.45, 0.04], 0xff8a2b, [x + 0.38, y + 1.25, z]); }
+  const rope = []; for (let x = -205; x < 30; x += 4) { const xa = x, xb = x + 4; rope.push(kit.rod(stakes, [xa, gH(xa, zw(xa)) + 0.9, zw(xa)], [xb, gH(xb, zw(xb)) + 0.9, zw(xb)], 0.03, 0xe8e0c8)); }
   const surveyors = [-150, -118, -96, -71, -52, -30].map((x, k) => { const s = soldier(kit, scene, k * 2.1, { shield: k % 2 === 0, spear: k % 2 === 0 }); s.userData.hx = x; s.userData.hz = (k % 2 ? 1.8 : -2.2); return s; });
   const flockA = []; { const r = rng(23); for (let k = 0; k < 14; k++) { const sh = sheep(kit, scene, k); const x = -135 + r() * 80; sh.userData.home = [x, zw(x) - 7 - r() * 9]; sh.userData.ph = r() * TAU; flockA.push(sh); } }
   const flockB = []; { const r = rng(29); for (let k = 0; k < 8; k++) { const sh = sheep(kit, scene, k + 30); sh.userData.home = [-14 + r() * 9, zw(0) - 5 - r() * 6]; sh.userData.ph = r() * TAU; flockB.push(sh); } }
@@ -225,6 +226,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 1); gus.visible = false;
   const bread = loaf(kit, scene); bread.visible = false;
+  const birds = []; for (let k = 0; k < 9; k++) { const b = kit.pigeon(scene, 0.32); b.visible = false; birds.push(b); }
 
   // ---------------- overlays ----------------
   const lab = (txt, opt) => kit.label(scene, txt, [0, 0, 0], 4, opt);
@@ -321,6 +323,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     turrets.forEach(tr => { const t0 = turPopT(tr); tr.visible = t >= t0; if (!tr.visible) return; const k = prog(t, t0, 0.5, ease.back); const r = t >= RUIN0 ? lerp(1, 0.4, ruinK(tr.userData.x, t)) : 1; tr.userData.body.scale.set(1, Math.max(0.01, k * r), 1); });
     fort.visible = t >= T0(5) - 0.01; if (fort.visible) { const d = prog(t, T0(5) + 0.1, fortLand - T0(5) - 0.1, ease.in); const bounce = t > fortLand ? Math.sin(clamp((t - fortLand) / 0.5) * Math.PI) * 1.5 * (1 - clamp((t - fortLand) / 0.5)) : 0; fort.position.y = FH + (1 - d) * 70 + bounce; const r = t >= RUIN0 ? lerp(1, 0.4, ruinK(FX, t)) : 1; fortBody.scale.set(1, r, 1); }
 
+    roofs.forEach(o => { o.visible = t < RUIN0 + 0.6; });
     // ---- diorama ----
     dio.visible = CUT.dio(t);
     if (dio.visible) clouds.forEach(c => { const u = c.userData; c.position.set(-220 + ((u.x0 + 220 + u.v * t) % 440), u.y, u.z); });
@@ -381,6 +384,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.userData.flap(t, k < 0.98 || burst);
     }
     gus.visible = gOn;
+    birds.forEach((b, k) => { b.visible = t >= T0(15); if (!b.visible) return; const cA = (FIN_A0 + FIN_A1) / 2, cx = GP.x - Math.sin(cA) * 16, cz = GP.z - Math.cos(cA) * 16; const a = t * (0.9 + (k % 3) * 0.15) + k * 0.7, r = 4 + (k % 4) * 1.6;
+      b.position.set(cx + Math.cos(a) * r, GP.y + 4.5 + (k % 3) * 1.4 + Math.sin(t * 2 + k) * 0.4, cz + Math.sin(a) * r * 0.6); b.rotation.set(0, -a - Math.PI / 2, 0); b.userData.flap(t + k, true); });
   });
 
   // ---------------- screen-space overlays ----------------
@@ -439,16 +444,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const P = (x, dz = 0, dy = 0) => [x, gH(x, zw(x) + dz) + dy, zw(x) + dz];
   const span = (i, j) => T0(j) - T0(i);
   // S0 hook: fast, low skim along the surveyed line (stakes and rope whip past)
-  dir.follow(0, (t, u) => { const x = lerp(-198, -30, u); const p = P(x, 1.9 + Math.sin(t * 1.3) * 0.45, 1.15 + Math.sin(t * 2.4) * 0.15); const l = P(x + 12, -0.4, 1.0); return { pos: p, look: l }; });
+  dir.follow(0, (t, u) => { const x = lerp(-198, -30, u); const p = P(x, 1.9 + Math.sin(t * 1.3) * 0.45, 1.5 + Math.sin(t * 2.4) * 0.15); const l = P(x + 9, -0.6, -0.9); return { pos: p, look: l }; });
   // S1 diorama: the country, line grows west to east
-  dir.follow(T0(1), (t, u) => { const k = ease.cruise(u); const a = lerp(-0.75, 0.55, k), rh = lerp(135, 108, k); return { pos: [DIO.x + Math.sin(a) * rh, lerp(215, 182, k), DIO.z + Math.cos(a) * rh], look: [DIO.x + lerp(-4, 14, k), 0, DIO.z + lerp(-8, -4, k)] }; });
+  dir.follow(T0(1), (t, u) => { const k = ease.cruise(u); const a = lerp(-0.4, 0.4, k), rh = lerp(140, 112, k); return { pos: [DIO.x + 14 + Math.sin(a) * rh, lerp(225, 190, k), DIO.z + Math.cos(a) * rh], look: [DIO.x + lerp(6, 20, k), 0, DIO.z + lerp(-8, -4, k)] }; });
   // S2 low along the north face toward the blocked crowd
   dir.follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-42, -13, k), gH(-20, zw(-20) - 14) + lerp(3.6, 2.2, k), zw(0) - lerp(16, 12, k)], look: [lerp(-8, 3, k), gH(0, zw(0) - 4) + 2.2, zw(0) - 4] }; });
   // S3 orbit the new milecastle; cart rolls through
   dir.follow(T0(3), (t, u) => { const k = ease.cruise(u), a = lerp(2.55, 1.35, k), r = lerp(42, 30, k), c = MC0.position; return { pos: [c.x + Math.sin(a) * r, c.y + lerp(20, 13, k), c.z + 8 + Math.cos(a) * r], look: [c.x, c.y + 2.5, c.z + 8] }; });
   // S4 close on a turret, then rise high over the repeating kit
   dir.follow(T0(4), (t, u) => { const k = ease.inOut(clamp((t - (twistT - 0.4)) / (T1(4) - twistT + 0.4))), k0 = ease.cruise(u); const tp = P(50, 0, 6), a0 = lerp(0.2, 1.3, k0);
-    return { pos: [lerp(50 + Math.sin(a0) * 20, 40, k), lerp(tp[1] + 3, 115, k), lerp(tp[2] + Math.cos(a0) * 20, 165, k)], look: [lerp(50, 0, k), lerp(tp[1], 0, k), lerp(tp[2], zw(0), k)] }; });
+    return { pos: [lerp(50 + Math.sin(a0) * 20, 40, k), lerp(tp[1] + 3, 78, k), lerp(tp[2] + Math.cos(a0) * 20, 112, k)], look: [lerp(50, 0, k), lerp(tp[1], 0, k), lerp(tp[2], zw(0), k)] }; });
   // S5 the fort drops in
   dir.follow(T0(5), (t, u) => { const k = ease.cruise(u); const a = lerp(1.0, 0.15, k), r = lerp(125, 80, k); return { pos: [FX + Math.sin(a) * r, FH + lerp(55, 28, k), FZ + 22 + Math.cos(a) * r], look: [FX, FH + 2, FZ + 22] }; });
   // S6 aerial over the stretches of the building teams
@@ -466,11 +471,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S11 along the line: ditch (north) and vallum (south) dig out
   dir.follow(T0(11), (t, u) => { const k = ease.cruise(u); const x = lerp(-142, -108, k); return { pos: [x, wallY(x) + lerp(15, 11, k), zw(x) - lerp(32, 24, k)], look: [x + 34, wallY(x + 34) - 1, zw(x + 34) + 12] }; });
   // S12 the gate from the north: queue of carts and people
-  dir.follow(T0(12), (t, u) => { const k = ease.cruise(u), c = MC0.position; return { pos: [c.x + lerp(-18, -3, k), c.y + lerp(4.4, 3.2, k), c.z - lerp(30, 17, k)], look: [c.x + lerp(-3, 1.5, k), c.y + 2.4, c.z - lerp(9, 3, k)] }; });
+  dir.follow(T0(12), (t, u) => { const k = ease.cruise(u), c = MC0.position; return { pos: [c.x + lerp(-22, 0, k), c.y + lerp(4.8, 3.2, k), c.z - lerp(30, 16, k)], look: [c.x + lerp(-3, 1.5, k), c.y + 2.4, c.z - lerp(9, 3, k)] }; });
   // S13 Gus and the loaf over the gate
   dir.follow(T0(13), (t, u) => { const k = ease.cruise(u), c = MC0.position, g = gus.position; return { pos: [c.x + lerp(7, 5, k), c.y + lerp(4.5, 7.5, k), c.z - lerp(17, 14, k)], look: [lerp(c.x - 3, g.x * 0.6 + c.x * 0.4, clamp(u * 3)), lerp(c.y + 4, g.y * 0.7 + (c.y + 6) * 0.3, clamp(u * 3)), lerp(c.z - 10, g.z, clamp(u * 3)) * 1] }; });
   // S14 the farm takes the stones, wall drops to ruin, rise to the crags
-  dir.follow(T0(14), (t, u) => { const k = ease.inOut(clamp((u - 0.32) / 0.68)), k0 = ease.cruise(clamp(u / 0.4)); const f = V3(FMX, FMY, FMZ);
+  dir.follow(T0(14), (t, u) => { const k = ease.inOut(clamp((u - 0.5) / 0.5)), k0 = ease.cruise(clamp(u / 0.55)); const f = V3(FMX, FMY, FMZ);
     const p0 = [f.x + lerp(20, 12, k0), f.y + lerp(7, 9, k0), f.z + lerp(24, 18, k0)], l0 = [f.x - 6, f.y + 2.5, f.z - 10];
     const p1 = [CX - 40, gRaw(CX, zw(CX)) + 42, zw(CX) + 75], l1 = [CX + 10, gRaw(CX, zw(CX)), zw(CX) - 5];
     return { pos: p0.map((v, i) => lerp(v, p1[i], k)), look: l0.map((v, i) => lerp(v, l1[i], k)) }; });
