@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "It's Too Late",
+  "artist": "Otis Redding",
+  "year": 1965,
+  "bpm": 118.5,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Gone",
+  "artist": "Kanye West",
+  "year": 2005,
+  "bpm": 92.8,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.7831,
+ "pitch_st": -0.17,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 118.50 -> 92.80 BPM",
+  "search": "best    speed 0.7831 (78%)  pitch -0.17 st  linked -4.23  -> stretch+pitch   [mix vs song music]  score 0.477",
+  "controls": "control speed 1.0, pitch 0: 0.397, pitch +1.8: 0.338, pitch -2.2: 0.351   margin +0.081"
+ },
+ "map": {
+  "sample_t0": 0.0,
+  "song_t0": 16.672
+ }
+}

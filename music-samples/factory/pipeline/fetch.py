@@ -69,7 +69,7 @@ def soundcloud(artist, title, out, role, rep):
         ref = (rep.get('deezer') or {}).get('duration') or ((rep.get('apple') or {}).get('trackTimeMillis') or 0) / 1000
         try:
             if ref and abs(float(dur) - ref) > 6:                   # a different upload (unreleased/extended/fan edit)
-                tried.append({'url': url, 'uploader': up, 'title': t, 'duration': dur, 'artwork': '', 'result': f'length {dur} vs {ref:.0f}'}); continue
+                tried.append({'url': url, 'uploader': up, 'title': t, 'duration': dur, 'artwork': art if art.startswith('https://i1.sndcdn.com/') else '', 'result': f'length {dur} vs {ref:.0f}'}); continue
         except ValueError:
             pass
         p = subprocess.run(['yt-dlp', '-q', '--no-progress', '-f', 'bestaudio[format_id!*=preview]', '-x', '--audio-format', 'wav', '-o', f'{out}/{role}_sc.%(ext)s', url],
