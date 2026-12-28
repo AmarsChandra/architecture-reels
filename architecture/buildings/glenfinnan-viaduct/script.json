@@ -1,0 +1,85 @@
+{
+ "slug": "glenfinnan-viaduct",
+ "title": "How the Glenfinnan Viaduct was designed",
+ "sentences": [
+  {
+   "text": "You need to carry a railway across a Highland valley, thirty metres above the river.",
+   "visual": "camera rushes low up the glen over the river and pines, valley ahead, 30 m label"
+  },
+  {
+   "text": "So you start the classic way, with a grand viaduct of carved stone.",
+   "visual": "stone piers stack up block by block"
+  },
+  {
+   "text": "Small problem, the local rock is mica schist, so hard that masons can't shape it.",
+   "say": "Small problem, the local rock is mica shist, so hard that masons can't shape it.",
+   "visual": "mason chisels a block, sparks, it splits into flakes"
+  },
+  {
+   "text": "Easy fix, you skip the carving and pour cheap concrete instead.",
+   "visual": "stone vanishes, mixer drum turns, grey concrete pours into a timber mould"
+  },
+  {
+   "text": "Trouble is, concrete cracks when you bend it, and there are no steel bars inside.",
+   "visual": "a flat concrete beam sags under a load and cracks open underneath"
+  },
+  {
+   "text": "Here's the twist. Concrete loves being squeezed, so every span becomes an arch.",
+   "visual": "beam is replaced by a round arch, squeeze arrows"
+  },
+  {
+   "text": "A train's weight flows around each arch and down into the piers, squeezing them tighter.",
+   "visual": "glowing load lines flow round the arch into the piers as a train crosses"
+  },
+  {
+   "text": "You repeat it twenty one times, for about three hundred and eighty metres.",
+   "visual": "arches pop one by one across the valley, labels 21 arches and 380 m"
+  },
+  {
+   "text": "But the line must swing around the valley, so the whole viaduct bends into a curve.",
+   "visual": "straight row of arches bends into a sweeping curve, radius line"
+  },
+  {
+   "text": "Each arch is poured over a curved timber frame that comes out once it sets.",
+   "visual": "timber centring under an arch, concrete fills, frame drops away"
+  },
+  {
+   "text": "The builder used so much concrete that everyone called him Concrete Bob.",
+   "visual": "workers with buckets, bubble Concrete Bob, mixers everywhere"
+  },
+  {
+   "text": "Now the fun part. Legend says a horse and cart fell into a hollow pier.",
+   "visual": "cartoon cart tips over the top of a pier, puff of dust"
+  },
+  {
+   "text": "In nineteen eighty seven, an engineer lowered a camera inside, and found nothing.",
+   "visual": "probe lowers into the pier, scope view empty, question mark"
+  },
+  {
+   "text": "Later, radar scans reportedly found one, but in a different viaduct down the line.",
+   "visual": "scan beam sweeps another viaduct by the sea, cart silhouette glows"
+  },
+  {
+   "text": "Meanwhile Gus the pigeon braces on an arch, sure he's the one holding it up.",
+   "visual": "Gus braced like a strongman on the arch crown, workers shoo him"
+  },
+  {
+   "text": "Then a train thunders over him, and the arch manages perfectly well on its own.",
+   "visual": "train passes over, Gus flaps off, arch steady"
+  },
+  {
+   "text": "For the grand finale, steam trains still cross Scotland's longest concrete railway bridge.",
+   "visual": "steam train puffs across the curve, orbit"
+  },
+  {
+   "text": "And that, my friend, is how you design the Glenfinnan Viaduct in the Scottish Highlands.",
+   "say": "And that, my friend, is how you design the Glen finnan Viaduct in the Scottish Highlands.",
+   "visual": "golden hour hero shot, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the parapet, camera moves in",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

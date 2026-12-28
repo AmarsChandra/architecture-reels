@@ -7,7 +7,7 @@
    "visual": "fly low over hedges and sheep up a grassy hill; a plain barn slides out over the slope"
   },
   {
-   "text": "So you start simple: a classic barn, thirty metres long, sitting flat on a hilltop.",
+   "text": "So you start simple: a classic barn, thirty metres long, on a hilltop.",
    "visual": "plain wooden barn on the hilltop, 30 m dimension rod grows"
   },
   {
@@ -27,11 +27,11 @@
    "visual": "overhang droops bay by bay"
   },
   {
-   "text": "So you hide a steel truss in the walls and roof, a stiff cage of diagonals, like a bridge.",
+   "text": "So you hide a steel truss in the walls and roof, a stiff cage, like a bridge.",
    "visual": "x-ray: orange steel truss grows through every bay"
   },
   {
-   "text": "Now the whole barn acts like one rigid beam, pinned at the back and balanced at the middle.",
+   "text": "Now the barn acts like one rigid beam, pinned at the back, balanced in the middle.",
    "visual": "truss glows, push arrow on the tip, nothing moves"
   },
   {
@@ -39,23 +39,23 @@
    "visual": "bays light up one by one, land bays green, overhang bays orange"
   },
   {
-   "text": "But when guests stroll to the far end, the overhang could bounce like a diving board.",
+   "text": "But when guests stroll to the far end, it could bounce like a diving board.",
    "visual": "x-ray people walk to the tip, overhang bobs"
   },
   {
-   "text": "So the engineers work out how the barn vibrates, so footsteps never set it bouncing.",
+   "text": "So engineers work out how the barn vibrates, so footsteps never set it bouncing.",
    "visual": "wave graph shrinks, people jump, tip stays still, tick"
   },
   {
-   "text": "Now the fun part: you wrap it in shiny steel tiles, a nod to an old metal farm shed.",
+   "text": "Now the fun part: you wrap it in shiny steel tiles, a nod to an old farm shed.",
    "visual": "steel tiles sweep along the barn bay by bay"
   },
   {
-   "text": "They pick up the sky, grass and trees, so the barn almost melts into the landscape.",
+   "text": "They pick up the sky, grass and trees, so the barn melts into the landscape.",
    "visual": "tiles take on sky blue on top, grass green below"
   },
   {
-   "text": "In the living room, part of the floor is glass, so you look straight down at the grass.",
+   "text": "In the living room, part of the floor is glass, so you look straight down.",
    "visual": "inside view looking down through the glass floor at sheep"
   },
   {
@@ -78,7 +78,8 @@
   },
   {
    "text": "Follow, and Gus picks the next building.",
-   "visual": "Gus on the grass beside the barn, Next? bubble"
+   "visual": "Gus on the grass beside the barn, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
   }
  ]
 }

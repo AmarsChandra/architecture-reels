@@ -10,6 +10,12 @@
    "source": "https://www.wmf.org/node/13855"
   },
   {
+   "claim": "1155/1156 AD falls in the 12th century (spoken 'in the twelfth century')",
+   "value": 12,
+   "source": "derived from the 1156 founding date on https://www.wmf.org/node/13855",
+   "derived": true
+  },
+  {
    "claim": "Stands on Trikuta Hill, rising about 250 ft (76 m) above the surrounding desert",
    "value": 76,
    "source": "https://en.wikipedia.org/wiki/Jaisalmer_Fort"

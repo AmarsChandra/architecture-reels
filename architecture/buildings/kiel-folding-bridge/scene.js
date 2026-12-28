@@ -15,7 +15,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const at = (re, i, d = 0) => { const lo = T0(i) - 0.05, hi = T1(i) + 0.05; const w = W.find(w => w.s >= lo && w.s <= hi && re.test(w.w)); return w ? w.s : T0(i) + d; };
   const D2R = Math.PI / 180;
   const XEND = 46;
-  const aEnd = t => 1.25 - 1.2 * Math.min(1, Math.max(0, (t - S[18].t0) / 6));
+  const aEnd = t => 1.9 - 0.9 * Math.min(1, Math.max(0, (t - S[18].t0) / 4.2));
   const GX = 23, GZ = HW + 4.5;   // Gus gag spot on the north promenade
 
   // ---------------- bridge pose over time ----------------
@@ -371,7 +371,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (eOn) {
       const fl = prog(t, T0(18) - 0.2, 0.9, ease.out);
       gusEnd.position.set(lerp(0, 7, fl), QY + 0.02 + 3 * (1 - fl) + (fl > 0.99 ? 0.18 * Math.max(0, Math.sin((t - T0(18)) * 7)) : 0), -HW - 2.3);
-      gusEnd.rotation.set(0, -aEnd(t) + 0.8 + Math.sin(t * 2.2) * 0.15 * fl, 0);
+      gusEnd.rotation.set(0, -aEnd(t) - 0.5 + Math.sin(t * 2.2) * 0.1 * fl, 0);
       gusEnd.userData.flap(t, fl < 0.97);
     }
     bubNext.visible = t >= T0(18) + 0.6;

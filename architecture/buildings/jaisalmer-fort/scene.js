@@ -387,8 +387,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const flock = [0, 1, 2, 3, 4, 5].map(i => { const p = kit.pigeon(scene, 0.8); p.visible = false; return p; });
   on(t => flock.forEach((p, i) => {
     p.visible = t >= T0(19) - 0.1; if (!p.visible) return;
-    const a = t * 0.9 + i * 1.05, r = 7 + (i % 3) * 2.5;
-    p.position.set(B0.x + Math.sin(a) * r, HT + BH + 3 + Math.sin(t * 1.7 + i) * 1.2 + (i % 2) * 2, B0.z - 6 + Math.cos(a) * r * 0.6);
+    const a = t * 1.6 + i * 1.05, r = 5 + (i % 3) * 2;
+    p.position.set(B0.x + Math.sin(a) * r, HT + BH + 5 + Math.sin(t * 1.7 + i) * 1.2 + (i % 2) * 2, B0.z - 9 + Math.cos(a) * r * 0.6);
     p.rotation.y = -a; p.userData.flap(t + i);
   }));
   // ---------------- overlays ----------------
@@ -513,7 +513,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S13 x-ray
   on(t => {
     const xr = t >= T0(12) && t < T0(13);
-    const want = xr ? 0.22 : 1; rocks.visible = !xr;
+    const want = xr ? 0.45 : 1; rocks.visible = !xr;
     if (hillMat.opacity !== want) { hillMat.opacity = want; hillMat.transparent = want < 1; hillMat.depthWrite = want >= 1; hillMat.needsUpdate = true; }
     stains.forEach(m => { m.visible = xr; if (!xr) return; const k = prog(t, T0(12) + 0.6 + m.userData.dl * 2.2, 1.0, ease.out); m.scale.copy(m.userData.s).multiplyScalar(Math.max(1e-3, k)); });
     seepDrops.forEach(({ m, a, r, ph }) => { m.visible = xr && t > T0(12) + 0.3; if (!m.visible) return; const u = ((t * 1.3 + ph) % 1); const y = HT - u * 14; const pp = hillPt(a, Math.max(0, y), -6 - u * 4); m.position.copy(pp); });
@@ -618,7 +618,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       return { pos: pos.toArray(), look: tip.clone().add(V3(0, 1, 0)).toArray() };
     }
     const u = clamp((t - T0(11)) / D(11)), k = ease.cruise(u);
-    const pos = V3(lerp(8, -10, k), HT + lerp(10, 7, k), lerp(26, 14, k));
+    const pos = V3(lerp(10, -12, k), HT + lerp(14, 11, k), lerp(30, 17, k));
     const look = V3(lerp(-2, -10, k), HT + 2, lerp(2, -6, k));
     return { pos: pos.toArray(), look: look.toArray() };
   });
@@ -631,16 +631,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17-S18: golden hour — rise past the south bastions and pull back to the hero view (one continuous shot)
   dir.follow(T0(17), (t, u) => {
     const k = ease.inOut(u), C = V3(0, HT * 0.7, 0);
-    const a = lerp(0.2, 1.05, u), r = lerp(36, 120, k);
-    const pos = V3(Math.sin(a) * r * 1.15, lerp(11, 50, k), Math.cos(a) * r + lerp(2, 0, k));
+    const a = lerp(-0.1, 1.05, u), r = lerp(38, 120, k);
+    const pos = V3(Math.sin(a) * r * 1.15, lerp(HT + 3, 50, k), Math.cos(a) * r);
     const look = V3(B0.x, HT + 3, B0.z).lerp(C.clone().add(V3(0, 9, 0)), ease.smooth(clamp(u * 1.6)));
     return { pos: pos.toArray(), look: look.toArray() };
   });
   // S20 final: push toward Gus on the south bastion; Gus low in frame, below the caption band
   dir.follow(T0(19), (t, u) => {
     const g = V3(B0.x, HT + BH + 1.25, B0.z + 1.0);
-    const d = lerp(9.0, 7.8, ease.cruise(u));
-    const ang = lerp(0.85, 0.2, ease.cruise(u));
+    const d = lerp(9.4, 7.8, ease.cruise(u));
+    const ang = lerp(1.15, 0.05, ease.cruise(u));
     const v = V3(Math.sin(ang), 0.16, Math.cos(ang)).normalize();
     const pos = g.clone().addScaledVector(v, d);
     const look = g.clone().add(V3(0, 0.33 * d, 0));

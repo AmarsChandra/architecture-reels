@@ -1,6 +1,6 @@
 # All videos
 
-423 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+424 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -70,6 +70,7 @@
 | [Cayan Tower](videos/cayan-tower.mp4) | Dubai |  | 77 s | [source](buildings/cayan-tower/) |
 | [CCTV Headquarters](videos/cctv-headquarters.mp4) | Beijing | 2012 | 80 s | [source](buildings/cctv-headquarters/) |
 | [Centre Pompidou](videos/centre-pompidou.mp4) | Paris | 1977 | 81 s | [source](buildings/centre-pompidou/) |
+| [Chan Chan Archaeological Zone](videos/chan-chan-adobe-city.mp4) | Trujillo, La Libertad, Peru | c. 9th-15th century AD (founding often given as about 850 AD; Chimú kingdom ended about 1470) | 80 s | [source](buildings/chan-chan-adobe-city/) |
 | [Chand Baori](videos/chand-baori.mp4) | Abhaneri (Dausa district, Rajasthan, India) | 8th-9th century CE (estimated from style and the neighbouring Harshat Mata Temple) | 79 s | [source](buildings/chand-baori/) |
 | [Chankillo solar observatory (Chankillo Archaeoastronomical Complex)](videos/chankillo.mp4) | Casma Valley, Ancash, Peru | c. 250-200 BC | 80 s | [source](buildings/chankillo/) |
 | [Channel Tunnel](videos/channel-tunnel.mp4) | Folkestone (UK) to Coquelles near Calais (France) | 1994 | 79 s | [source](buildings/channel-tunnel/) |
