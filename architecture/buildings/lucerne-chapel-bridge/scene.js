@@ -542,7 +542,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: skim low past the row of bare posts toward the town
   dir.follow(0, (t, u) => { const x = 64 - 22 * t; return { pos: [x, 1.25 + 0.15 * Math.sin(t * 3), ZS + 0.3 * Math.sin(t * 1.3)], look: [x - 20, 1.9, ZS + lerp(2.5, -1.5, u)] }; });
   // S1: planks roll out across; camera chases the front
-  dir.follow(T0(1), (t, u) => { const f = -QX + 2 * QX * prog(t, T0(1) + 0.15, D(1) - 0.3, ease.linear); return { pos: [f - 10, 6.5 + 2 * u, ZS - 11], look: [f + 3, DY, ZS] }; });
+  dir.follow(T0(1), (t, u) => { const f = -QX + 2 * QX * prog(t, T0(1) + 0.15, D(1) - 0.3, ease.linear); return { pos: [Math.max(f - 10, -76), 6.5 + 2 * u, ZS - 11], look: [Math.max(f + 3, -66), DY, ZS] }; });
   // S2: behind the raider boats, rowing toward the river mouth
   dir.follow(T0(2), (t, u) => { const z = Math.min(-150 + (t - T0(2)) * 15, -48); const cz = z + lerp(-27, -9, u); return { pos: [lerp(-1, 1.5, u), lerp(5.5, 3.2, u), cz], look: [lerp(-2, 3, u), 0.6, cz + 22] }; });
   // S3: from the town side, walls rise on the straight bridge, boats beyond turn back
@@ -552,7 +552,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S5: open plank bridge rotting in the rain
   dir.follow(T0(5), (t, u) => { const a = 1.5 - 2.0 * u, r = lerp(9.5, 6.5, u); return { pos: [DX + Math.sin(a) * r, lerp(4.8, 3.4, u), DZ + Math.cos(a) * r], look: [DX, 2.4, DZ] }; });
   // S6: the roof sweeps along; camera runs beside the front on the lake side
-  dir.follow(T0(6), (t, u) => { const f = LTOT * clamp(0.3 / D(6) + (t - T0(6) - 0.3) / 3.2 * 0.98); return { pos: bp(clamp(f - 10, 0, LTOT), 24, 12.5), look: bp(clamp(f + 6, 0, LTOT + 10), 0, 4.5) }; });
+  dir.follow(T0(6), (t, u) => { const f = LTOT * clamp(0.3 / D(6) + (t - T0(6) - 0.3) / 3.2 * 0.98); return { pos: bp(clamp(f - 10, 22, LTOT), 24, 12.5), look: bp(clamp(f + 6, 36, LTOT + 10), 0, 4.5) }; });
   // S7: fly the length of the roof
   dir.follow(T0(7), (t, u) => { const s = lerp(18, 165, u); return { pos: bp(s, -10, lerp(9.5, 7.5, u)), look: bp(s + 20, 0, 5.2) }; });
   // S8: the tower rises out of the river; camera tilts up its height
@@ -574,9 +574,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S15: fire from the river, lake side
   dir.follow(T0(15), (t, u) => { const s = lerp(bays[FC].s - 30, bays[FC].s + 6, u); return { pos: bp(s, -30, lerp(9, 12, u)), look: bp(bays[FC].s, 0, 6) }; });
   // S16: rebuild, closer along the roof, people return
-  dir.follow(T0(16), (t, u) => { const s = lerp(bays[FC].s + 18, bays[FC].s - 14, u); return { pos: bp(s, 13, lerp(10.5, 8, u)), look: bp(bays[FC].s + lerp(4, -4, u), 0, 6) }; });
+  dir.follow(T0(16), (t, u) => { const s = lerp(bays[FC].s + 18, bays[FC].s - 14, u); return { pos: bp(s, -14, lerp(10.5, 8, u)), look: bp(bays[FC].s + lerp(4, -4, u), 0, 6) }; });
   // S17-S18: golden orbit around the tower and the bend, title
-  dir.follow(T0(17), (t, u) => { const a = lerp(-2.6, -0.7, u), r = lerp(66, 46, u); return { pos: [B.x + Math.sin(a) * r, lerp(20, 9, u), B.z + Math.cos(a) * r], look: [B.x, lerp(12, 11, u), B.z] }; });
+  dir.follow(T0(17), (t, u) => { const a = lerp(-2.75, -1.15, u), r = lerp(64, 50, u); return { pos: [B.x + Math.sin(a) * r, lerp(19, 10, u), B.z + Math.cos(a) * r], look: [B.x, lerp(12, 11, u), B.z] }; });
   // S19: Gus on the rail; camera moves in from the water
   dir.follow(T0(19), (t, u) => { const g = gusRail(), p = GF.p, d = lerp(6.3, 4.9, u), al = lerp(-3.4, 0.2, u);
     return { pos: [g.x + p.nx * d + p.hx * al, g.y + 1.0, g.z + p.nz * d + p.hz * al], look: [g.x + p.hx * 0.2, g.y + 2.1, g.z + p.hz * 0.2] }; });

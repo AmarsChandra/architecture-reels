@@ -1,6 +1,6 @@
 # All videos
 
-431 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+432 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -290,6 +290,7 @@
 | [Painted houses of the Royal Court of Tiébélé](videos/tiebele-painted-houses.mp4) | Tiébélé, Burkina Faso | 16th century onward | 79 s | [source](buildings/tiebele-painted-houses/) |
 | [Palace of Versailles (fountains and the Machine de Marly)](videos/versailles.mp4) | Versailles (near Paris) | 1684 | 78 s | [source](buildings/versailles/) |
 | [Palace of Westminster](videos/palace-of-westminster.mp4) | London, United Kingdom | 1859 | 73 s | [source](buildings/palace-of-westminster/) |
+| [Palacio de Bellas Artes](videos/bellas-artes-sinking-palace.mp4) | Mexico City | 1934 | 80 s | [source](buildings/bellas-artes-sinking-palace/) |
 | [Palais Bulles (Bubble Palace)](videos/bubble-palace.mp4) | Théoule-sur-Mer, near Cannes, France | 1989 | 71 s | [source](buildings/bubble-palace/) |
 | [Palais Garnier (Paris Opera House)](videos/palais-garnier.mp4) | Paris | 1875 | 80 s | [source](buildings/palais-garnier/) |
 | [Palm Jumeirah](videos/palm-jumeirah.mp4) | Dubai | 2001 | 78 s | [source](buildings/palm-jumeirah/) |

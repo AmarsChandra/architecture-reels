@@ -32,7 +32,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 260; i++) { const x = hash(i, 1) * 256, y = hash(i, 2) * 256, w = 3 + hash(i, 3) * 5, l = 14 + hash(i, 4) * 40;
-      g.fillStyle = i % 3 ? 'rgba(255,255,255,0.0)' : 'rgba(40,90,120,0.22)'; g.fillRect(x, y, w, l);
+      g.fillStyle = i % 2 ? 'rgba(30,80,115,0.30)' : 'rgba(40,90,120,0.45)'; g.fillRect(x, y, w, l);
       g.fillStyle = 'rgba(235,250,255,0.9)'; g.fillRect(x + w, y + 4, 2, l * 0.7); g.fillRect(x - 256, y, 2, l * 0.6); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4000 / 14, 4000 / 14); return t; })();
   water.material = new THREE.MeshStandardMaterial({ color: P.water, map: ripTex, roughness: 0.35, metalness: 0.1 });
@@ -45,6 +45,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.box(scene, [1.2, 0.6, 3000], 0xb3a48c, [s * (RX + 0.6), 4, 0]);       // coping
     const pw = new THREE.Mesh(new THREE.PlaneGeometry(3000, 8), wallMat); pw.position.set(s * 268, 8, 0); pw.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; scene.add(pw);
   }
+  { const ct = stoneTex.clone(); ct.needsUpdate = true; ct.repeat.set(108 / 2.5, 3000 / 2.5);
+    const cm = new THREE.MeshStandardMaterial({ map: ct, color: 0xe9dfcc, roughness: 0.95 });
+    const ct2 = stoneTex.clone(); ct2.needsUpdate = true; ct2.repeat.set(640 / 2.5, 3000 / 2.5);
+    const cm2 = new THREE.MeshStandardMaterial({ map: ct2, color: 0xe9dfcc, roughness: 0.95 });
+    for (const s of [1, -1]) {
+      const a = new THREE.Mesh(new THREE.PlaneGeometry(108, 3000), cm); a.rotation.x = -Math.PI / 2; a.position.set(s * 214, 4.03, 0); a.receiveShadow = true; scene.add(a);
+      const b = new THREE.Mesh(new THREE.PlaneGeometry(640, 3000), cm2); b.rotation.x = -Math.PI / 2; b.position.set(s * 588, 12.03, 0); b.receiveShadow = true; scene.add(b);
+    } }
   // trees along both riverside streets
   for (let z = -420; z <= 420; z += 13) for (const s of [1, -1]) if (Math.abs(z) > 14) kit.tree(scene, [s * 166, 4, z + (s > 0 ? 0 : 6)], 1.6 + hash(z, s + 5) * 0.6);
 
@@ -331,7 +339,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // water level: floods in S1 and S14
     const wl = 2.8 * prog(t, T0(1) + 0.2, 1.6) * (t < T0(2) ? 1 : 0) + 3.4 * prog(t, T0(14) + 0.1, 1.6) * (1 - prog(t, T0(15) + 0.5, 1.5)) * (t >= T0(14) ? 1 : 0);
     const floodOn = si === 1 || si === 14 || (si === 15 && t < T0(15) + 2);
-    water.position.y = wl; ripTex.offset.y = (t * (floodOn ? 0.9 : 0.35)) % 1;
+    water.position.y = wl; ripTex.offset.y = (t * (floodOn ? 1.4 : 0.7)) % 1;
     foam.forEach((f, n) => { f.m.visible = floodOn; if (floodOn) f.m.position.set(f.x + Math.sin(t * 2 + n) * 2, wl + 0.08, wrap(f.z0 + t * 16, -90, 90)); });
     boats.forEach(b => { b.g.position.set(b.x, wl, wrap(b.z0 + b.v * t, -420, 420)); b.g.rotation.y = b.v > 0 ? 0 : Math.PI; b.g.visible = !floodOn && si !== 6 && si !== 7; });
 
@@ -350,7 +358,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
           if (jam) { y += (f.k % 3) * 0.35; tilt = 0.18 * ((f.k % 3) - 1); }
           if (t >= tNose) { const side = (f.lane - XP) >= 0 ? 1 : -1; const kk = smooth((z + 18) / 10); x = f.lane + side * Math.max(0, 6.8 + f.r * 0.5 - Math.abs(f.lane - XP)) * kk; }
         } else if (upNoses.some(nn => Math.abs(nn.x - f.lane) < 7)) { f.m.visible = false; }
-      } else if (si === 0) { x = 112 + hash(f.k, 7) * 46; z = wrap(f.z0 + f.v * t, -360, -60); }
+      } else if (si === 0) { x = 118 + hash(f.k, 7) * 38; z = wrap(f.z0 * 0.7 + f.v * t, -440, -120); }
       else { x = -135 + hash(f.k, 8) * 150; }
       f.m.position.set(x, y, z); f.m.rotation.x = tilt;
     });
@@ -503,9 +511,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     gus.scale.setScalar(1.15);
     const land = prog(t, T0(18), 0.45, ease.out);
     gus.position.set(GX, GY + 1.2 * (1 - land), GZ);
-    const a = 0.95 - 0.45 * clamp(u / D(18));
+    const a = 1.35 - 1.15 * clamp(u / D(18));
     gus.rotation.set(0, Math.atan2(-Math.cos(a + 0.75), Math.sin(a + 0.75)) + Math.sin(u * 2.4) * 0.1, 0);
-    gus.userData.flap(t, u < 0.45 || (u > 1.5 && u < 1.9));
+    gus.userData.flap(t, u < 0.45 || (u > 1.3 && u < 1.8) || (u > 2.5 && u < 2.9)); gus.position.y += Math.abs(Math.sin(u * 5)) * 0.12 * (u > 0.45 ? 1 : 0);
     const rt = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
     bNext.visible = u > 0.5; if (bNext.visible) { bNext.position.set(GX, GY + 0.35, GZ).addScaledVector(rt, 1.15); pop(bNext, t, T0(18) + 0.5); }
   });
@@ -517,9 +525,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const d = Math.hypot(x - a, y - b, z - c) * amp; return { pos: [x + Math.sin(t * 2.3) * d, y + Math.sin(t * 3.1 + 1) * d * 0.5, z + Math.cos(t * 1.9) * d], look: r.look }; }, fov); }
   const V = (x, y, z) => [x, y, z];
   // S0 hook: skim low along the embankment wall past floes, trees and the egg cart
-  dir.follow(0, (t, u) => { const z = -335 + 200 * (0.8 * u + 0.2 * ease.out(u)), k = smooth((u - 0.45) / 0.55); return { pos: V(147 - 3 * u, 3.2 + 3.5 * k, z), look: V(lerp(150, 171, k), lerp(-1.5, 7, k), z + lerp(24, 22, k)) }; }, 58);
+  dir.follow(0, (t, u) => { const z = -420 + 280 * (0.75 * u + 0.25 * ease.out(u)), k = smooth((u - 0.5) / 0.5); return { pos: V(lerp(154, 150, k), 1.9 + 4.5 * k, z), look: V(lerp(158, 172, k), lerp(-2.5, 7, k), z + lerp(16, 20, k)) }; }, 58);
   // S1 Judith bridge and the 1342 flood
-  dir.follow(T0(1), (t, u) => ({ pos: V(lerp(22, 12, u), lerp(4.5, 3.5, u), lerp(24, 17, u)), look: V(lerp(-4, -8, u), 4.5, 0) }));
+  dir.follow(T0(1), (t, u) => ({ pos: V(lerp(30, 6, u), lerp(5, 3.5, u), lerp(26, 17, u)), look: V(lerp(0, -10, u), 4.5, 0) }));
   // S2-S3 wooden bridge, then the ice
   dir.follow(T0(2), (t, u) => ({ pos: V(lerp(-28, -48, u), lerp(13, 9, u), lerp(-40, -27, u)), look: V(lerp(-62, -72, u), 1.5, 0) }));
   // S4 tracking shot as the sixteen arches rise
@@ -527,16 +535,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S5 close on one arch: blocks drop in
   dir.follow(T0(5), (t, u) => ({ pos: V(xk + lerp(24, 6, u), lerp(4.5, 7.5, u), lerp(36, 24, u)), look: V(xk + lerp(4, 0, u), 7, 5) }));
   // S6-S7 the pier at the waterline, upstream side
-  dir.follow(T0(6), (t, u) => ({ pos: V(XP + lerp(27, 15, u), lerp(8, 5.5, u), lerp(-40, -24, u)), look: V(XP, 1.2, -9) }));
+  dir.follow(T0(6), (t, u) => ({ pos: V(XP + lerp(34, 10, u), lerp(8.5, 5, u), lerp(-46, -22, u)), look: V(XP, 1.2, -9) }));
   // S8 the bridge tower rises: walk along the deck toward the gate, tilt up
   dir.follow(T0(8), (t, u) => ({ pos: V(lerp(196, 228, u), lerp(15.5, 19, u), lerp(17, 11, u)), look: V(TX, lerp(28, 46, u), 0) }));
   // S9-S10 egg carts and the mortar trough
-  dir.follow(T0(9), (t, u) => ({ pos: V(lerp(196, 205, u), lerp(9, 7, u), lerp(76, 67, u)), look: V(211, 4.2, lerp(56, 50, u)) }));
-  dir.follow(T0(10), (t, u) => ({ pos: V(lerp(220, 222, u), lerp(6.5, 6, u), lerp(24, 28, u)), look: V(228, 4.6, lerp(62, 40, u)) }));
+  dir.follow(T0(9), (t, u) => ({ pos: V(lerp(190, 208, u), lerp(9, 6.5, u), lerp(84, 64, u)), look: V(211, 4.2, lerp(58, 50, u)) }));
+  dir.follow(T0(10), (t, u) => { const cz = lerp(GC.z + 34, GC.z, prog(t, T0(10) + 0.1, 2.4, ease.out)); return { pos: V(lerp(220, 223, u), lerp(6.2, 5.6, u), cz - lerp(9, 6, u)), look: V(228, 4.8, cz + 1) }; });
   // S11-S12 Gus on the egg heap
-  dir.follow(T0(11), (t, u) => { const a = lerp(0.55, -0.45, u), r = lerp(6.4, 5.0, u); return { pos: V(GC.x + Math.sin(a) * r, GC.y + 3.2 - 0.6 * u, GC.z + 0.6 + Math.cos(a) * r), look: V(GC.x + 0.6 * u, GC.y + 1.9, GC.z + 0.6) }; });
+  dir.follow(T0(11), (t, u) => { const a = lerp(1.1, -0.6, u), r = lerp(6.4, 5.0, u); return { pos: V(GC.x + Math.sin(a) * r, GC.y + 3.2 - 0.6 * u, GC.z + 0.6 + Math.cos(a) * r), look: V(GC.x + 0.6 * u, GC.y + 1.9, GC.z + 0.6) }; });
   // S13 the lab bench
-  dir.follow(T0(13), (t, u) => { const a = lerp(-0.55, 0.45, u), r = lerp(7.5, 6.0, u); return { pos: V(LAB.x + Math.sin(a) * r, LAB.y + 2.6, LAB.z - Math.cos(a) * r), look: V(LAB.x, LAB.y + 1.9, LAB.z) }; });
+  dir.follow(T0(13), (t, u) => { const a = lerp(-1.1, 0.9, u), r = lerp(7.5, 5.8, u); return { pos: V(LAB.x + Math.sin(a) * r, LAB.y + 2.6, LAB.z - Math.cos(a) * r), look: V(LAB.x, LAB.y + 1.9, LAB.z) }; });
   // S14 the 1890 flood
   dir.follow(T0(14), (t, u) => ({ pos: V(lerp(38, 62, u), lerp(24, 17, u), lerp(-62, -42, u)), look: V(60, 2, -6) }));
   // S15 rebuilt arches + statues
@@ -546,7 +554,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 golden hero rise
   dir.follow(T0(17), (t, u) => ({ pos: V(lerp(40, 70, u), lerp(10, 34, u), lerp(80, 66, u)), look: V(lerp(170, 190, u), lerp(10, 18, u), 0) }));
   // S18 Gus on the parapet: arc in toward him
-  dir.follow(T0(18), (t, u) => { const a = 0.95 - 0.45 * u, d = 9.4 - 1.2 * u; return { pos: V(GX + Math.sin(a) * d, GY + 2.0, GZ + Math.cos(a) * d), look: V(GX, GY + 2.75, GZ) }; });
+  dir.follow(T0(18), (t, u) => { const a = 1.35 - 1.15 * u, d = 8.8 - 1.4 * u; return { pos: V(GX + Math.sin(a) * d, GY + 2.0, GZ + Math.cos(a) * d), look: V(GX, GY + 2.75, GZ) }; });
 
   const PU = [T0(0) + 2.2, tW1342, T0(3), tW16, T0(6), T0(7) + 0.5, T0(8) + 1.2, T0(11) + 1.5, tCrack, tW2008, tOthers, tW1890, tFall, tW1892, tW516, T0(17) + 0.6];
   dir.punch(PU.filter(x => x != null).map(t => ({ t, amount: 6 })));
@@ -560,7 +568,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // camera clearance checks for the close shots
   scene.updateMatrixWorld(true);
   const occ = []; bridge.traverse(o => o.isMesh && occ.push(o));
-  if (!kit.isClear(occ, [GX + Math.sin(0.95) * 9.4, GY + 2, GZ + Math.cos(0.95) * 9.4], [GX, GY + 0.6, GZ], 0.5)) console.error('charles: final Gus shot blocked');
+  if (!kit.isClear(occ, [GX + Math.sin(1.35) * 8.8, GY + 2, GZ + Math.cos(1.35) * 8.8], [GX, GY + 0.6, GZ], 0.5)) console.error('charles: final Gus shot blocked');
   if (!kit.isClear(occ, [xk + 24, 4.5, 36], [xk, 7, 5.6], 0.5)) console.error('charles: S5 arch shot blocked');
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
