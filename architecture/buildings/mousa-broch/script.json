@@ -59,12 +59,12 @@
    "visual": "Norse ship pulls up, two figures walk into the broch; label NORSE SAGAS"
   },
   {
-   "text": "Today storm petrels nest in its walls and purr all night, so Gus joins the choir.",
-   "visual": "dusk: tiny petrel heads in wall gaps, Gus lands and coos; bubble 'Coo!'"
+   "text": "Today storm petrels nest in its walls, so Gus brings a lantern for a midnight peek.",
+   "visual": "night: Gus lands by the broch wall holding a glowing lantern in his beak, dark nest gaps; label STORM PETRELS"
   },
   {
-   "text": "One loud coo later, dozens of tiny heads pop out and shush him.",
-   "visual": "petrel heads pop out of every gap, bubbles 'Shh!', Gus shrinks"
+   "text": "Dozens of tiny eyes blink back from every crack, and Gus leaves. Fast.",
+   "visual": "petrel heads pop out of every gap with shining eyes; Gus bolts off flapping, lantern swinging; bubble 'Nope!'"
   },
   {
    "text": "For the grand finale, about two thousand years later, it still stands around thirteen metres tall.",

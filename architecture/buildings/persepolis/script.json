@@ -1,0 +1,87 @@
+{
+ "slug": "persepolis",
+ "title": "How Persepolis was designed",
+ "sentences": [
+  {
+   "text": "Your brief: a palace for kings, set on a giant stone platform at the foot of a mountain.",
+   "visual": "hook: fast low rush over the plain and up the huge terrace wall to a forest of columns, people and carts below; label PALACE ON A PLATFORM"
+  },
+  {
+   "text": "So you start simple, and drop the palace onto the bumpy ground.",
+   "visual": "little palace drops onto uneven rocky slope, tilts"
+  },
+  {
+   "text": "Small problem. The ground slopes, the rock sticks out, and nothing lines up.",
+   "visual": "columns lean, rocks poke through floor, label NOTHING LINES UP"
+  },
+  {
+   "text": "Easy fix. You build a terrace about the size of seventeen football pitches.",
+   "visual": "terrace slab extrudes out of the ground against the mountain; label ≈ 17 PITCHES"
+  },
+  {
+   "text": "Half is cut from the mountain, and half is built up with stone.",
+   "visual": "cutaway: rock part and built part colour coded; labels CUT / BUILT"
+  },
+  {
+   "text": "Trouble is, those walls hold back tons of fill, with no mortar.",
+   "visual": "close on wall of huge blocks, blocks wobble; label NO MORTAR"
+  },
+  {
+   "text": "So each block is cut to fit like a puzzle, then locked with iron clamps.",
+   "visual": "polygonal blocks slide together, dovetail clamps drop in, glow; label IRON CLAMPS"
+  },
+  {
+   "text": "But guests need a way up, so you add a double staircase: one hundred and eleven steps, each about ten centimetres high.",
+   "visual": "crowd at the foot of the wall; double stair rises step by step; labels 111 STEPS, 10 CM"
+  },
+  {
+   "text": "Some say it's gentle enough for horses, others say it's for gliding up in robes.",
+   "visual": "horse rider and robed people climb the stair"
+  },
+  {
+   "text": "Gus the pigeon tests the horse theory, and prances up like a royal stallion.",
+   "visual": "Gus high-steps up the stair like a dressage horse, rider stares; bubble"
+  },
+  {
+   "text": "Now the fun part. You raise a hall with seventy two stone columns.",
+   "visual": "columns shoot up row by row in the audience hall; counter 72"
+  },
+  {
+   "text": "Each stands around twenty metres tall, slim enough to keep the hall open.",
+   "visual": "vertical rise up one column from base to capital; label ≈ 20 M"
+  },
+  {
+   "text": "But stone beams spanning that far would crack under their own weight.",
+   "visual": "stone beam across columns cracks and falls; label STONE BEAM?"
+  },
+  {
+   "text": "So the roof is cedar, and each column ends in two back to back bull heads, cradling the beams between them.",
+   "visual": "double bull capitals pop on top; cedar beams drop into the saddle between the heads; labels CEDAR ROOF, BULL CAPITAL"
+  },
+  {
+   "text": "Here's the twist. Every storm floods the roofs and the terrace.",
+   "visual": "rain over the terrace, puddles grow"
+  },
+  {
+   "text": "So you hide about two kilometres of channels underneath, some cut into the rock.",
+   "visual": "x-ray terrace: glowing channels network under floor, water pulses; label ≈ 2 KM"
+  },
+  {
+   "text": "For the grand finale, you carve processions on the stairs: twenty three delegations bringing gifts.",
+   "visual": "low tracking shot along relief frieze, little figures marching with gifts; label 23 DELEGATIONS"
+  },
+  {
+   "text": "It burned in three hundred and thirty BC, but the terrace and some columns still stand.",
+   "visual": "roof fades away leaving columns standing on terrace"
+  },
+  {
+   "text": "And that, my friend, is how you design Persepolis in Iran.",
+   "visual": "golden-hour hero orbit of terrace, stair and columns; title PERSEPOLIS"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the top step, camera pushes in, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

@@ -195,8 +195,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     d13: lab('13 M TALL', { color: '#ffcf7a' }), yrs: lab('≈ 2,000 YEARS', { color: '#fff2c8' }),
     title: lab('MOUSA BROCH'), sub: lab('Shetland, Scotland'), sub2: lab('Iron Age dry-stone tower', { color: '#fff2c8' }),
   };
-  const B = { coo: kit.bubble(scene, 'Coo! COO!', [0, 0, 0], 3), shh: [0, 1, 2].map(() => kit.bubble(scene, 'Shh!', [0, 0, 0], 3)), oops: kit.bubble(scene, '…sorry', [0, 0, 0], 3), next: kit.bubble(scene, 'Next?', [0, 0, 0], 3) };
-  [...Object.values(Lb), B.coo, B.oops, B.next, ...B.shh].forEach(o => (o.visible = false));
+  const B = { nope: kit.bubble(scene, 'Nope!', [0, 0, 0], 3), next: kit.bubble(scene, 'Next?', [0, 0, 0], 3) };
+  [...Object.values(Lb), B.nope, B.next].forEach(o => (o.visible = false));
+  // Gus's lantern: wooden frame, glowing core and a warm point light
+  const lantern = new THREE.Group(); scene.add(lantern);
+  { const fr = kit.mat(0x5a3e26); kit.box(lantern, [0.04, 0.32, 0.04], 0, [0.1, -0.32, 0.1], { material: fr }); kit.box(lantern, [0.04, 0.32, 0.04], 0, [-0.1, -0.32, 0.1], { material: fr }); kit.box(lantern, [0.04, 0.32, 0.04], 0, [0.1, -0.32, -0.1], { material: fr }); kit.box(lantern, [0.04, 0.32, 0.04], 0, [-0.1, -0.32, -0.1], { material: fr });
+    kit.box(lantern, [0.28, 0.05, 0.28], 0, [0, -0.02, 0], { material: fr }); kit.box(lantern, [0.28, 0.05, 0.28], 0, [0, -0.36, 0], { material: fr });
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), kit.mat(0xffd27a, { emissive: 0xffb040, emissiveIntensity: 1.6 })); core.position.y = -0.18; lantern.add(core);
+    const pl = new THREE.PointLight(0xffc070, 6, 7, 1.6); pl.position.y = -0.18; lantern.add(pl); lantern.userData.pl = pl; }
+  lantern.visible = false;
 
   // ---------------- key times ----------------
   const mortT = wt(/mortar/i, 0, 3.4), timbT = wt(/timber/i, 0, 4.6);
@@ -211,7 +218,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const doorT = wt(/way/i, 11, 1.0), tunT = wt(/tunnel/i, 11, 2.0);
   const refT = wt(/refuge/i, 12, 1.6), statT = wt(/status/i, 12, 2.4), farmT = wt(/farmhouse/i, 12, 3.2);
   const sagaT = wt(/sagas/i, 13, 0.4);
-  const petT = wt(/petrels/i, 14, 0.8), gusT = wt(/gus/i, 14, 3.4), cooT = wt(/coo/i, 15, 0.6), popT = wt(/heads/i, 15, 1.6), shhT = wt(/shush/i, 15, 2.6);
+  const petT = wt(/petrels/i, 14, 0.8), gusT = wt(/gus/i, 14, 2.4), lantT = wt(/lantern/i, 14, 3.0), popT = wt(/eyes/i, 15, 0.8), fleeT = wt(/leaves/i, 15, 3.0);
   const yrsT = wt(/thousand/i, 16, 2.2), d13T = wt(/thirteen/i, 16, 3.8);
   const CUT = t => (t >= T0(3) && t < T0(8)) || (t >= T0(10) && t < T0(11));
   const DUSK = t => t >= T0(14) && t < T0(16);
@@ -297,19 +304,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     boat.visible = t >= T0(16); boat.position.set(-31, -0.35 + Math.sin(t * 1.4) * 0.07, 32); boat.rotation.y = 0.05 * Math.sin(t * 0.7);
     visitors.forEach((p, k) => { p.visible = t >= T0(16) && t < T0(18); const c = ((t - T0(16)) * 0.05 + k * 0.16) % 1; p.position.set(lerp(-22, -11, c), 0, lerp(30, 10, c) + (k % 2) * 1.2); p.rotation.y = Math.atan2(20, 11) - Math.PI / 2; p.userData.walk(t, true); });
 
-    // Gus gag: petrels peek, Gus coos, heads pop out and shush him
+    // Gus gag: midnight lantern peek; dozens of eyes blink back; Gus bolts
     const v14 = t >= T0(14) && t < T0(16);
     heads.forEach((h, k) => { const [a, y, ph] = GAPS[k]; const peek = t < popT ? (k % 3 === 0 ? 0.4 + 0.2 * Math.sin(t * 3 + k) : 0) : clamp((t - popT - ph * 0.5) / 0.25); h.visible = v14 && peek > 0.01; const p = face(a, y, -0.12 + 0.3 * peek); h.position.copy(p); h.rotation.set(0, a + (t > popT ? Math.atan2(GUS_GAG.x - p.x, 3) * 0.5 : 0), 0); });
     rock.visible = v14; rock.position.set(GUS_GAG.x, 0.15, GUS_GAG.z);
-    let gOn = false;
+    let gOn = false; lantern.visible = false;
     if (v14 && t >= gusT - 0.9) {
       gOn = true; const land = prog(t, gusT - 0.9, 0.8, ease.out);
       gus.position.set(GUS_GAG.x + 2.5 * (1 - land), 0.58 + 2.2 * (1 - land) ** 2, GUS_GAG.z + 1.5 * (1 - land));
-      const shrink = t > shhT ? prog(t, shhT, 0.4, ease.out) : 0;
-      const coo = t >= cooT - 0.2 && t < popT ? Math.max(0, Math.sin((t - cooT) * 12)) : 0;
-      gus.scale.set(0.55, 0.55 * (1 + 0.12 * coo - 0.22 * shrink), 0.55);
-      gus.rotation.set(0, Math.PI * 0.62 + (t > shhT ? 0.35 * shrink : 0), coo * -0.25);
-      gus.userData.flap(t, land < 1 || (coo > 0.5));
+      const lift = prog(t, popT - 0.7, 0.6, ease.inOut), freeze = t >= popT && t < fleeT ? 1 : 0, flee = prog(t, fleeT - 0.1, 1.5, ease.in);
+      gus.position.x -= flee * 5.0; gus.position.y += flee * 3.0 + lift * 0.35 * (1 - flee); gus.position.z += flee * 0.6;
+      gus.scale.set(0.55, 0.55 * (1 + 0.1 * freeze * Math.abs(Math.sin(t * 30))), 0.55);
+      gus.rotation.set(0, lerp(Math.PI * 0.62, Math.PI * 0.95, clamp(flee * 3)), -0.35 * lift * (1 - flee));
+      gus.userData.flap(t, land < 1 || flee > 0.01);
+      lantern.visible = true; gus.updateMatrixWorld(); const bk = V3(1.05, 1.05, 0); gus.localToWorld(bk); lantern.position.copy(bk); lantern.rotation.set(Math.sin(t * (flee > 0 ? 14 : 2.5)) * (flee > 0 ? 0.6 : 0.12), 0, Math.cos(t * 3) * 0.08);
     }
     // finale: Gus on the dyke
     if (t >= T0(18)) {
@@ -370,9 +378,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     shown(Lb.farm, t, farmT - 0.1, T0(13), 0, TOP, 0.1, cam);
     shown(Lb.saga, t, sagaT - 0.1, T0(14), 0, TOP, 0.1, cam);
     shown(Lb.petrel, t, petT - 0.1, gusT - 0.2, 0, TOP, 0.1, cam);
-    if (t >= cooT - 0.2 && t < popT) nearHead(B.coo, cam, gus, V3(0.68, 1.4, 0), t, cooT - 0.2, -0.1, 0.095, 0.45); else B.coo.visible = false;
-    B.shh.forEach((b, k) => { const t0 = popT + 0.15 + k * 0.25; shown(b, t, t0, T0(16), [-0.6, 0.05, 0.42][k], [1.2, 0.9, 1.36][k], 0.085, cam); });
-    if (t >= shhT + 0.5 && t < T0(16)) nearHead(B.oops, cam, gus, V3(0.68, 1.2, 0), t, shhT + 0.5, -0.15, 0.06, 0.3); else B.oops.visible = false;
+    if (t >= fleeT - 0.15 && t < Math.min(T0(16), fleeT + 0.9)) nearHead(B.nope, cam, gus, V3(0.68, 1.4, 0), t, fleeT - 0.15, -0.1, 0.095, 0.45); else B.nope.visible = false;
     shown(Lb.yrs, t, yrsT - 0.2, T0(17), 0, TOP, 0.1, cam);
     shown(Lb.d13, t, d13T - 0.1, T0(17), 0, T2, 0.1, cam);
     shown(Lb.title, t, T0(17) + 0.4, T0(18), 0, 1.28, 0.1, cam);
@@ -431,13 +437,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: G.clone().addScaledVector(fw, d).toArray(), look: G.clone().add(V3(0, 1.0, 0)).toArray() };
   });
 
-  const punchT = [mortT, timbT, stoneT1, allT, roomT, splitT, slabT, galT, stairT, leanT, curveT, d15T, d6T, doorT, tunT, refT, statT, farmT, sagaT, cooT, shhT, yrsT, d13T, T0(17) + 0.4];
+  const punchT = [mortT, timbT, stoneT1, allT, roomT, splitT, slabT, galT, stairT, leanT, curveT, d15T, d6T, doorT, tunT, refT, statT, farmT, sagaT, lantT, fleeT, yrsT, d13T, T0(17) + 0.4];
   dir.punch(punchT.map(t => ({ t, amount: 6 })));
 
   // ---------------- sound ----------------
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
-  [mortT, timbT, stoneT1, allT, roomT, outT, inT, slabT, galT, stairT, leanT, curveT, linT, d15T, d6T, doorT, tunT, refT, statT, farmT, sagaT, petT, cooT, popT, yrsT, d13T, T0(17) + 0.4, T0(18) + 0.6].forEach(t => sfx.push({ t, type: 'pop' }));
-  sfx.push({ t: riseT1, type: 'thud' }, { t: splitT + 1.1, type: 'thud' }, { t: shhT, type: 'ding' }, { t: curveT + 1.4, type: 'ding' }, { t: d13T + 0.4, type: 'ding' });
+  [mortT, timbT, stoneT1, allT, roomT, outT, inT, slabT, galT, stairT, leanT, curveT, linT, d15T, d6T, doorT, tunT, refT, statT, farmT, sagaT, petT, lantT, popT, yrsT, d13T, T0(17) + 0.4, T0(18) + 0.6].forEach(t => sfx.push({ t, type: 'pop' }));
+  sfx.push({ t: riseT1, type: 'thud' }, { t: splitT + 1.1, type: 'thud' }, { t: fleeT, type: 'ding' }, { t: curveT + 1.4, type: 'ding' }, { t: d13T + 0.4, type: 'ding' });
   for (let i = 0; i < 4; i++) sfx.push({ t: slabT + i * 0.32, type: 'thud' });
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });

@@ -1,5 +1,5 @@
 {
- "duration": 79.121,
+ "duration": 79.645,
  "sentences": [
   {
    "i": 0,
@@ -88,31 +88,31 @@
   {
    "i": 14,
    "t0": 58.097,
-   "t1": 62.721,
-   "text": "Today storm petrels nest in its walls and purr all night, so Gus joins the choir."
+   "t1": 62.701,
+   "text": "Today storm petrels nest in its walls, so Gus brings a lantern for a midnight peek."
   },
   {
    "i": 15,
-   "t0": 62.841,
-   "t1": 66.208,
-   "text": "One loud coo later, dozens of tiny heads pop out and shush him."
+   "t0": 62.821,
+   "t1": 66.733,
+   "text": "Dozens of tiny eyes blink back from every crack, and Gus leaves. Fast."
   },
   {
    "i": 16,
-   "t0": 66.328,
-   "t1": 71.491,
+   "t0": 66.853,
+   "t1": 72.015,
    "text": "For the grand finale, about two thousand years later, it still stands around thirteen metres tall."
   },
   {
    "i": 17,
-   "t0": 71.611,
-   "t1": 74.852,
+   "t0": 72.135,
+   "t1": 75.377,
    "text": "And that, my friend, is how you design Mousa Broch in Shetland."
   },
   {
    "i": 18,
-   "t0": 74.972,
-   "t1": 78.3,
+   "t0": 75.497,
+   "t1": 78.825,
    "text": "Follow, and Gus picks the next building."
   }
  ]

@@ -232,7 +232,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   const aLayer = (H, m) => m.userData.kind === 'block' ? (H === A ? T0(5) + 0.9 + m.userData.k * 0.2 : wStB + m.userData.k * 0.1) : (H === A ? T0(5) + 0.9 + m.userData.k * 0.16 : wStB + m.userData.k * 0.08);
   const decoAt = (H, m) => H === A ? T0(6) + 0.3 + m.userData.k * 0.13 : -1;
-  const chimGrow = (H, n) => H === A ? T0(7) + 0.3 + n * 0.3 : wStB + 1.3 + n * 0.3;
+  const chimGrow = (H, n) => H === A ? T0(7) + 0.1 + n * 0.3 : wStB + 1.3 + n * 0.3;
   const runA = T0(7) + 1.8, runB = wStB + 2.6, stopAll = T0(13) + 0.8;
   const tDecay0 = T0(13) + 0.8, tLit = T0(15) + 0.4;
 
@@ -430,7 +430,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(3), (t, u) => { const k = prog(t, T0(3), 3.4, ease.out), sx = lerp(-230, -18, k); return { pos: [sx - 22 + u * 10, 8 + u * 4, 108 - u * 4], look: [sx + 16, 4, 84] }; })   // S3 colliers
     .add({ t0: T0(4), from: { pos: [96, 3, 62], look: [0, 22, 0] }, to: { pos: [82, 5, 58], look: [0, 42, 0] }, push: 0.04 })                     // S4 tin box
     .follow(T0(5), (t, u) => ({ pos: [lerp(22, -4, u), lerp(7, 56, ease.inOut(u)), lerp(74, 70, u)], look: [-25, lerp(12, 38, ease.inOut(u)), 0] }))     // S5+S6 bricks, then Art Deco
-    .add({ t0: T0(7), orbit: { center: [-45, 0, 35], radius: 30, radius2: 22, height: 54, height2: 64, a0: 0.4, a1: 1.3, lookY: 84 }, push: 0 })            // S7 fluted columns
+    .follow(T0(7), (t, u) => { const a = lerp(0.2, 1.4, u), r = lerp(24, 20, u), y = lerp(40, 92, ease.inOut(u)); return { pos: [-45 + Math.sin(a) * r, y, 35 + Math.cos(a) * r], look: [-45, y + 10, 35] }; })            // S7 fluted columns
     .add({ t0: T0(8), from: { pos: [-4, 26, -146], look: [-30, 40, -30] }, to: { pos: [-18, 30, -152], look: [-28, 26, -60] }, push: 0.04 })                   // S8 sulphur over the terraces
     .follow(T0(9), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-14, -18, k), lerp(6, 92, k), lerp(64, 70, k)], look: [-45, lerp(18, 98, k), 35] }; })   // S9 wash tower x-ray
     .add({ t0: T0(10), orbit: { center: [0, 0, 0], radius: 150, radius2: 128, height: 36, height2: 58, a0: -0.3, a1: 0.25, lookY: 46 }, push: 0 })         // S10 two halves
@@ -441,7 +441,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       return { pos: blend(near, far, k), look: blend(nearL, farL, k) };
     })
     .follow(T0(13), (t, u) => { const a = lerp(0.3, -0.35, u), r = lerp(150, 122, u); return { pos: [Math.sin(a) * r, lerp(16, 44, ease.inOut(u)), Math.cos(a) * r], look: [0, lerp(40, 56, u), 0] }; })   // S13+S14 decay, rebuild
-    .follow(T0(15), (t, u) => { const x = lerp(-78, -8, u); return { pos: [x, 5, 62], look: [x + 18, 22, 18] }; })                                       // S15 homes, shops, offices
+    .follow(T0(15), (t, u) => { const x = lerp(-58, 6, u); return { pos: [x, 5, 62], look: [x + 18, 22, 18] }; })                                       // S15 homes, shops, offices
     .add({ t0: T0(16), from: { pos: [46, 3, 112], look: [0, 30, 0] }, to: { pos: [26, 44, 124], look: [0, 62, 0] }, push: 0.04 })                            // S16 reveal
     .follow(T0(17), (t, u) => {                                                                                                                                 // S17 Gus CTA
       const d = lerp(22, 16.5, u), a = lerp(0.95, 0.5, u), c = new THREE.Vector3(GT.x, GT.y + 1.15, GT.z);
