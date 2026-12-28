@@ -202,7 +202,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   cellFrame.receiveShadow = cellIn.receiveShadow = true; c2G.add(cellFrame, cellIn);
   const _o = new THREE.Object3D(), _c = new THREE.Color();
   cells.forEach(c => { _o.position.copy(c.p); _o.lookAt(c.p.clone().add(c.n)); c.q = _o.quaternion.clone(); });
-  const placeCell = (i, c, s, out = 0) => { _o.position.copy(c.p).addScaledVector(c.n, out); _o.quaternion.copy(c.q); _o.scale.setScalar(Math.max(0.001, s)); _o.updateMatrix(); return _o.matrix; };
+  const placeCell = (i, c, s, out = 0) => { _o.position.copy(c.p).addScaledVector(c.n, out + Math.max(0, s - 1) * 0.3); _o.quaternion.copy(c.q); _o.scale.setScalar(Math.max(0.001, s)); _o.updateMatrix(); return _o.matrix; };
   const COL = { open: new THREE.Color(0x2c3240), brickF: new THREE.Color(0x8e4634), clay: new THREE.Color(0xb88a5e), stucF: new THREE.Color(0xddd5c5), plug: new THREE.Color(0xe6dfd1) };
 
   // ---------------- cutaway set (S9-S11), in place of C2 ----------------
@@ -481,9 +481,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos, look };
   });
   // S1-S2: arc round the brick box, closing in on the draining pile
-  dir.follow(T0(1), (t, u) => { const k = clamp((t - T0(1)) / (T0(3) - T0(1))); const e = ease.inOut(k); return { pos: seg([-14, 7, 24], [17.5, 4.2, 20], e), look: seg([0, 3.5, 0], [8.5, 1.4, 10], e) }; });
+  dir.follow(T0(1), (t, u) => { const k = clamp((t - T0(1)) / (T0(3) - T0(1))); const e = ease.inOut(k); return { pos: seg([-7, 5.5, 20], [17.5, 4.0, 19.5], e), look: seg([0, 3.5, 0], [8.5, 1.4, 10], e) }; });
   // S3: high three-quarter top view rotating as the box turns round
-  dir.follow(T0(3), (t, u) => { const a = lerp(0.2, 1.0, u), r = lerp(12, 9, u); return { pos: [Math.sin(a) * r, lerp(32, 26, u), 3.5 + Math.cos(a) * r], look: [0, 0, 2.5] }; });
+  dir.follow(T0(3), (t, u) => { const a = lerp(0.1, 1.5, u), r = lerp(13, 8, u); return { pos: [Math.sin(a) * r, lerp(31, 22, u), 3.5 + Math.cos(a) * r], look: [0, 0, 2.5] }; });
   // S4: side view, the taller cylinder slides in from behind
   dir.follow(T0(4), (t, u) => ({ pos: seg([13.5, 4.0, 8], [13, 7.5, -11], u), look: seg([0, 4.5, -3], [0, 5.5, -7], u) }));
   // S5-S6: close on the rear wall, rising with the lattice, then easing out to show the spare bricks
@@ -498,7 +498,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S8: very close on the swapping cells
   const swC = swaps.length ? swaps.reduce((a, p) => a.add(p[0].p).add(p[1].p), new THREE.Vector3()).multiplyScalar(1 / (2 * swaps.length)) : new THREE.Vector3(0, 5, -3.5 - R);
   const swTh = Math.atan2(swC.x - C2.x, swC.z - C2.z);
-  dir.follow(T0(8), (t, u) => { const th = swTh - 0.3 + 0.6 * u, r = R + 7.5; return { pos: [C2.x + Math.sin(th) * r, swC.y + lerp(0.8, -0.3, u), C2.z + Math.cos(th) * r], look: [swC.x, swC.y, swC.z] }; });
+  dir.follow(T0(8), (t, u) => { const th = swTh - 0.5 + 1.0 * u, r = R + lerp(7.5, 6, u); return { pos: [C2.x + Math.sin(th) * r, swC.y + lerp(1.6, -1.0, u), C2.z + Math.cos(th) * r], look: [swC.x, swC.y, swC.z] }; });
   // S9: cutaway, high orbit
   dir.follow(T0(9), (t, u) => { const a = lerp(0.5, 1.2, u), r = lerp(11.5, 10, u); return { pos: [C2.x + Math.sin(a) * r, lerp(9, 7.5, u), C2.z + Math.cos(a) * r], look: [C2.x, 2.0, C2.z] }; });
   // S10-S11: orbit as the grid drops in and the deck covers it
@@ -508,18 +508,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S13: bedroom, looking across the beds on the north side
   dir.follow(T0(13), (t, u) => { const a = lerp(-0.45, 0.45, u); return { pos: [C2.x + Math.sin(a) * 3.4, lerp(3.0, 2.3, u), C2.z + Math.cos(a) * 3.4], look: [C2.x - Math.sin(a) * 1.5, 0.4, C2.z - 2.0] }; });
   // S14: Gus and the sofa against the north wall
-  dir.follow(T0(14), (t, u) => { const a = lerp(-0.35, 0.3, u); const pos = [C2.x + Math.sin(a) * 1.4, lerp(2.0, 1.7, u), C2.z - RR + lerp(5.6, 5.0, u)]; return { pos, look: [C2.x + lerp(-0.2, 0.6, u), 0.65, C2.z - RR + 0.6] }; });
+  dir.follow(T0(14), (t, u) => { const a = lerp(-0.7, 0.55, u); const dd = lerp(5.4, 3.9, u); const pos = [C2.x + Math.sin(a) * dd, lerp(2.1, 1.5, u), C2.z - RR + 0.6 + Math.cos(a) * dd]; return { pos, look: [lerp(gus.position.x, C2.x + 0.5, 0.4), 0.75, C2.z - RR + 0.8] }; });
   // S15: front facade, tilting up as the giant window opens
   const FZ = fz + 0.24;
-  dir.follow(T0(15), (t, u) => ({ pos: seg([-3.2, 1.4, FZ + 8.5], [2.6, 3.4, FZ + 7.2], u), look: seg([0, 2.4, FZ], [0, 7.2, FZ], ease.inOut(u)) }));
+  dir.follow(T0(15), (t, u) => ({ pos: seg([-4.2, 1.2, FZ + 8.8], [3.6, 5.2, FZ + 5.6], u), look: seg([0, 1.8, FZ], [0, 7.8, FZ], ease.inOut(u)) }));
   // S16: golden orbit round the twin cylinders
   dir.follow(T0(16), (t, u) => { const a = lerp(0.55, -0.35, u), r = lerp(30, 26, u); return { pos: [Math.sin(a) * r, lerp(5, 8, u), Math.cos(a) * r], look: [0, lerp(6.5, 6, u), -0.5] }; });
   // S17: Gus on the garden wall, camera gliding alongside (constant distance, no push)
   const gc = new THREE.Vector3(GF.x, GF.y + 0.86 * GS, GF.z);
   dir.follow(T0(17), (t, u) => {
-    const a = lerp(-0.45, 0.6, u), d = 3.4;
+    const a = lerp(-0.45, 0.6, u), d = 3.1;
     const pos = [gc.x + Math.sin(a) * d, gc.y + 0.15, gc.z + Math.cos(a) * d];
-    return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.1, -0.72) };
+    return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.1, -0.6) };
   });
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });

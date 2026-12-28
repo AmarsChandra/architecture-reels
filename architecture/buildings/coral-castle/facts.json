@@ -1,0 +1,26 @@
+{
+ "building": "Coral Castle",
+ "city": "Homestead, Florida, USA",
+ "architect": "Built single-handedly by one Latvian-born immigrant, about 1923 to 1951 (first at Florida City, then at Homestead)",
+ "year": 1923,
+ "facts": [
+  {"claim": "One man quarried, carved and set the stones alone, from about 1923 to 1951", "value": [1, 1923, 1951], "source": "https://coralcastle.com/whos-ed/"},
+  {"claim": "The site holds roughly 1,100 short tons of stone; Live Science says more than 1,000 tons", "value": [1000, 1100], "source": "https://www.livescience.com/41075-coral-castle.html"},
+  {"claim": "The stone is not coral but oolite (oolitic limestone), commonly called coral rock", "source": "https://www.mentalfloss.com/article/52440/floridas-incredible-coral-castle"},
+  {"claim": "The newer castle's blocks were quarried on the property, a few feet from the walls", "source": "https://ipfs.ssi.eecc.de/ipns/en.wikipedia-on-ipfs.org/wiki/Coral_Castle"},
+  {"claim": "His tool room holds simple hand tools: chains, saws, drills, wedges, hammers, chisels and crowbars", "source": "https://www.livescience.com/41075-coral-castle.html"},
+  {"claim": "He said he could move the blocks because he understood the laws of weight and leverage", "source": "https://coralcastle.com/whos-ed/"},
+  {"claim": "Photographs show him lifting blocks with a tripod of telephone poles about 25 feet tall, with chains and a block and tackle", "value": 25, "source": "https://skeptoid.com/episodes/149"},
+  {"claim": "A chain hoist hung from a wooden lifting tripod plus log rollers is visible in his own photographs and a 1944 newsreel", "value": 1944, "source": "https://www.monstertalk.org/224-coral-castle-roundtable/"},
+  {"claim": "Wall sections are about 8 feet tall", "value": 8, "source": "https://www.todayifoundout.com/index.php/2013/10/mystery-coral-castle/"},
+  {"claim": "He worked mostly at night by lantern light, for privacy, which fed rumours of secret methods (magnetism, levitation)", "source": "https://www.livescience.com/41075-coral-castle.html"},
+  {"claim": "In 1936 a subdivision was planned near his Florida City site, so he moved the stones about 10 miles to Homestead, a job that took about three years, using a truck and trailer", "value": [1936, 10, 3], "source": "https://www.mentalfloss.com/article/52440/floridas-incredible-coral-castle"},
+  {"claim": "The revolving gate weighs about 9 short tons, is about 8 feet tall, and fits between wall segments with about a quarter inch of clearance each side", "value": [9, 8, 0.25], "source": "https://www.todayifoundout.com/index.php/2013/10/mystery-coral-castle/"},
+  {"claim": "The gate turned on a metal shaft through a drilled hole, resting on an old truck bearing; it was reportedly balanced enough to push with one finger", "value": 1, "source": "https://www.todayifoundout.com/index.php/2013/10/mystery-coral-castle/"},
+  {"claim": "In 1986 the gate stopped turning because the bearing had rusted; a crane and a crew removed it and reset it with a new shaft and bearing (reset July 23, 1986). It was repaired again in 2005", "value": [1986, 2005], "source": "https://www.roadsideamerica.com/attract/FLHOMcoral.html"},
+  {"claim": "The obelisk is widely reported to weigh about 28 tons (heights quoted vary, so height is not spoken)", "value": 28, "source": "https://abcnews.go.com/GMA/story?id=4225517"},
+  {"claim": "The Polaris telescope is a stone about 25 feet tall, aligned on the North Star", "value": 25, "source": "https://www.mentalfloss.com/article/52440/floridas-incredible-coral-castle"},
+  {"claim": "A stone table is carved in the shape of Florida, with a bowl for Lake Okeechobee", "source": "https://fcit.usf.edu/florida/photos/recreate/tour/coral/coral1/coral1.htm"},
+  {"claim": "Listed on the National Register of Historic Places on May 10, 1984 (as Rock Gate)", "value": 1984, "source": "https://npgallery.nps.gov/AssetDetail/NRIS/84000840"}
+ ]
+}

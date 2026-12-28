@@ -1,0 +1,122 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your job
+Dialogue: 0,0:00:00.80,0:00:01.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stack over a
+Dialogue: 0,0:00:01.48,0:00:02.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thousand tons of
+Dialogue: 0,0:00:02.30,0:00:02.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rock with no
+Dialogue: 0,0:00:02.98,0:00:03.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crane
+Dialogue: 0,0:00:03.30,0:00:04.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And make it
+Dialogue: 0,0:00:04.18,0:00:05.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Look like magic
+Dialogue: 0,0:00:05.16,0:00:05.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you do
+Dialogue: 0,0:00:05.44,0:00:06.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The obvious
+Dialogue: 0,0:00:06.00,0:00:06.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And hire a
+Dialogue: 0,0:00:06.88,0:00:07.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Big crew with
+Dialogue: 0,0:00:07.46,0:00:08.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A big crane
+Dialogue: 0,0:00:08.46,0:00:09.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.16,0:00:09.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You're one man
+Dialogue: 0,0:00:09.86,0:00:10.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With no crew
+Dialogue: 0,0:00:10.50,0:00:11.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And no crane
+Dialogue: 0,0:00:11.32,0:00:12.23,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:12.24,0:00:13.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your yard sits
+Dialogue: 0,0:00:13.02,0:00:13.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On oolite
+Dialogue: 0,0:00:13.84,0:00:14.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A soft limestone
+Dialogue: 0,0:00:14.70,0:00:15.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}People call coral
+Dialogue: 0,0:00:15.82,0:00:16.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rock
+Dialogue: 0,0:00:16.40,0:00:16.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You cut blocks
+Dialogue: 0,0:00:16.90,0:00:17.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Straight out of
+Dialogue: 0,0:00:17.42,0:00:17.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The yard with
+Dialogue: 0,0:00:17.98,0:00:18.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wedges
+Dialogue: 0,0:00:18.84,0:00:20.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chisels and saws
+Dialogue: 0,0:00:20.02,0:00:20.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:20.90,0:00:21.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One wall section
+Dialogue: 0,0:00:21.58,0:00:22.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stands eight feet
+Dialogue: 0,0:00:22.40,0:00:23.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tall
+Dialogue: 0,0:00:23.04,0:00:23.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Far too heavy
+Dialogue: 0,0:00:23.74,0:00:24.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To lift
+Dialogue: 0,0:00:24.42,0:00:24.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you build
+Dialogue: 0,0:00:24.84,0:00:25.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A tripod of
+Dialogue: 0,0:00:25.60,0:00:26.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Telephone poles
+Dialogue: 0,0:00:26.76,0:00:27.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 25 feet
+Dialogue: 0,0:00:27.82,0:00:28.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}High
+Dialogue: 0,0:00:28.32,0:00:28.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hang a chain
+Dialogue: 0,0:00:28.82,0:00:29.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hoist from the
+Dialogue: 0,0:00:29.44,0:00:30.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top
+Dialogue: 0,0:00:30.00,0:00:30.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And every pull
+Dialogue: 0,0:00:30.70,0:00:31.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lifts a little
+Dialogue: 0,0:00:31.22,0:00:31.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}More
+Dialogue: 0,0:00:31.68,0:00:32.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then levers and
+Dialogue: 0,0:00:32.38,0:00:33.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Log rollers walk
+Dialogue: 0,0:00:33.52,0:00:34.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each block across
+Dialogue: 0,0:00:34.34,0:00:35.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The yard
+Dialogue: 0,0:00:35.08,0:00:36.07,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:36.08,0:00:36.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You work mostly
+Dialogue: 0,0:00:36.74,0:00:37.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At night
+Dialogue: 0,0:00:37.12,0:00:37.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}By lantern
+Dialogue: 0,0:00:37.88,0:00:38.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So nobody sees
+Dialogue: 0,0:00:38.72,0:00:39.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The trick
+Dialogue: 0,0:00:39.36,0:00:39.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the rumours
+Dialogue: 0,0:00:39.76,0:00:41.01,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Write themselves
+Dialogue: 0,0:00:41.08,0:00:41.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Magnets
+Dialogue: 0,0:00:41.54,0:00:42.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Levitation
+Dialogue: 0,0:00:42.20,0:00:43.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Secret powers
+Dialogue: 0,0:00:43.14,0:00:43.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
+Dialogue: 0,0:00:43.68,0:00:44.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stakes out the
+Dialogue: 0,0:00:44.32,0:00:45.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Yard one night
+Dialogue: 0,0:00:45.08,0:00:45.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To catch the
+Dialogue: 0,0:00:45.68,0:00:46.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Magic
+Dialogue: 0,0:00:46.28,0:00:46.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And his notebook
+Dialogue: 0,0:00:46.92,0:00:47.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Says
+Dialogue: 0,0:00:47.74,0:00:48.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pulleys
+Dialogue: 0,0:00:48.28,0:00:49.67,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But in 1936
+Dialogue: 0,0:00:49.92,0:00:50.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Houses crowd in
+Dialogue: 0,0:00:50.94,0:00:51.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you truck
+Dialogue: 0,0:00:51.50,0:00:52.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The lot about
+Dialogue: 0,0:00:52.10,0:00:52.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}10 miles to
+Dialogue: 0,0:00:52.94,0:00:53.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Homestead
+Dialogue: 0,0:00:53.52,0:00:54.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:54.02,0:00:54.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:54.64,0:00:55.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A nine-ton gate
+Dialogue: 0,0:00:55.58,0:00:56.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eight feet tall
+Dialogue: 0,0:00:56.50,0:00:57.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a quarter-inch
+Dialogue: 0,0:00:57.24,0:00:58.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gap each side
+Dialogue: 0,0:00:58.02,0:00:58.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You drill it
+Dialogue: 0,0:00:58.58,0:00:59.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Through and set
+Dialogue: 0,0:00:59.20,0:00:59.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It on a
+Dialogue: 0,0:00:59.54,0:01:00.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shaft and an
+Dialogue: 0,0:01:00.06,0:01:01.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Old truck bearing
+Dialogue: 0,0:01:01.08,0:01:01.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So one push
+Dialogue: 0,0:01:01.82,0:01:02.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Turns it
+Dialogue: 0,0:01:02.46,0:01:03.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1986
+Dialogue: 0,0:01:03.54,0:01:04.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The bearing rusted
+Dialogue: 0,0:01:04.56,0:01:04.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And it took
+Dialogue: 0,0:01:04.98,0:01:05.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A crane and
+Dialogue: 0,0:01:05.76,0:01:06.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A crew to
+Dialogue: 0,0:01:06.24,0:01:06.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fix what one
+Dialogue: 0,0:01:06.92,0:01:07.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Man built
+Dialogue: 0,0:01:07.54,0:01:07.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:07.98,0:01:08.83,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:08.90,0:01:09.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A 28 ton
+Dialogue: 0,0:01:09.68,0:01:10.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Obelisk
+Dialogue: 0,0:01:10.64,0:01:11.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A telescope stone
+Dialogue: 0,0:01:11.56,0:01:12.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Aimed at the
+Dialogue: 0,0:01:12.12,0:01:12.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}North Star
+Dialogue: 0,0:01:12.94,0:01:13.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a Florida-shaped
+Dialogue: 0,0:01:13.84,0:01:14.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Table
+Dialogue: 0,0:01:14.30,0:01:14.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:14.78,0:01:15.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:15.36,0:01:16.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:16.04,0:01:17.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Coral Castle
+Dialogue: 0,0:01:17.04,0:01:17.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Homestead
+Dialogue: 0,0:01:17.96,0:01:18.67,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:18.72,0:01:19.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:19.58,0:01:21.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

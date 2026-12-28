@@ -1,0 +1,83 @@
+{
+ "slug": "coral-castle",
+ "title": "How Coral Castle was designed",
+ "sentences": [
+  {
+   "text": "Your job: stack over a thousand tons of rock with no crane, and make it look like magic.",
+   "visual": "hook: fast low flight between palms and scrub toward giant stone blocks lifting off the ground by themselves, 1,000+ TONS label, MAGIC? label"
+  },
+  {
+   "text": "So you do the obvious, and hire a big crew with a big crane.",
+   "visual": "a yellow crane rolls in with a crowd of workers, block swinging on the hook"
+  },
+  {
+   "text": "Small problem. You're one man, with no crew and no crane.",
+   "visual": "crane and workers vanish, one small figure alone in an empty yard, NO CREW / NO CRANE labels"
+  },
+  {
+   "text": "Easy fix. Your yard sits on oolite, a soft limestone people call coral rock.",
+   "visual": "camera dives to ground, the soil peels back to show pale pitted oolite bedrock, OOLITE label"
+  },
+  {
+   "text": "You cut blocks straight out of the yard with wedges, chisels and saws.",
+   "visual": "a quarry pit opens, wedges hammered, a block splits free, tools flash"
+  },
+  {
+   "text": "Trouble is, one wall section stands eight feet tall, far too heavy to lift.",
+   "visual": "a tall wall block stands up, the tiny man pushes it, nothing happens, 8 FT label"
+  },
+  {
+   "text": "So you build a tripod of telephone poles, about twenty-five feet high.",
+   "visual": "three poles swing up and lock into a tripod over the pit, camera rising up a leg, 25 FT label"
+  },
+  {
+   "text": "Hang a chain hoist from the top, and every pull lifts a little more.",
+   "visual": "close on the pulley and chain clacking, block rising in steps, CHAIN HOIST label"
+  },
+  {
+   "text": "Then levers and log rollers walk each block across the yard.",
+   "visual": "block slides on rolling logs, a lever pries it forward, logs moved from back to front"
+  },
+  {
+   "text": "Here's the twist. You work mostly at night, by lantern, so nobody sees the trick.",
+   "visual": "night falls, a lantern glows beside the tripod, neighbours' windows light up, ROPES? hidden"
+  },
+  {
+   "text": "So the rumours write themselves: magnets, levitation, secret powers.",
+   "visual": "MAGNETS? LEVITATION? labels pop over the night yard, a block appears to float in lantern light"
+  },
+  {
+   "text": "Gus the pigeon stakes out the yard one night to catch the magic, and his notebook says: pulleys.",
+   "visual": "Gus on the wall top at night with a tiny notebook and pencil, scribbling, flips it to show PULLEYS, bubble 'Pulleys.'"
+  },
+  {
+   "text": "But in nineteen thirty-six, houses crowd in, so you truck the lot about ten miles to Homestead.",
+   "visual": "houses pop up around the old yard, then a truck with a stone-laden trailer drives along a long road, 10 MILES label, 1936"
+  },
+  {
+   "text": "Now the fun part. A nine-ton gate, eight feet tall, with a quarter-inch gap each side.",
+   "visual": "the big rough stone gate slides into its slot in the wall, close on the thin gaps, 9 TONS label"
+  },
+  {
+   "text": "You drill it through and set it on a shaft and an old truck bearing, so one push turns it.",
+   "visual": "x-ray: shaft and bearing glow inside, a visitor's hand pushes and the gate swings round"
+  },
+  {
+   "text": "In nineteen eighty-six the bearing rusted, and it took a crane and a crew to fix what one man built.",
+   "visual": "gate jams, rust label, a crane lifts it out while a crew watches, 1986 label"
+  },
+  {
+   "text": "For the grand finale, a twenty-eight-ton obelisk, a telescope stone aimed at the North Star, and a Florida-shaped table.",
+   "visual": "obelisk rises, the tall telescope stone with its eyehole, the Florida-shaped table, 28 TONS and POLARIS labels"
+  },
+  {
+   "text": "And that, my friend, is how you design Coral Castle in Homestead.",
+   "visual": "golden-hour hero orbit over the walled garden of stone, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus standing on the lawn before the castle wall, front three-quarter, Next? bubble, camera gliding alongside"
+  }
+ ]
+}

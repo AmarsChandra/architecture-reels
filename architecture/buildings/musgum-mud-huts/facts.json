@@ -1,0 +1,68 @@
+{
+ "building": "Musgum mud huts (teleuk, French: cases obus, 'shell houses')",
+ "city": "Logone river floodplain, Far North Region, Cameroon (e.g. around Pouss and Maga)",
+ "architect": "Musgum (Mousgoum) builders, traditional vernacular knowledge",
+ "year": "traditional; documented in the 1920s (Gide/Allegret film of Pouss)",
+ "facts": [
+  {
+   "claim": "The Musgum live in the Far North of Cameroon (Maga area), on the plain between the Chari and Logone rivers; the case obus are found among the Mousgoum on the banks of the Logone",
+   "source": "https://en.wikipedia.org/wiki/Musgum_people; https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_2/memoires/15528.pdf"
+  },
+  {
+   "claim": "They are built in plains where wood and stone are relatively scarce, from locally available earth (largely treeless setting)",
+   "source": "https://www.designboom.com/architecture/musgum-earth-architecture; https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_2/memoires/15528.pdf"
+  },
+  {
+   "claim": "Dwellings are tall shell- (artillery shell) or bullet-shaped domes of compressed sun-dried mud; French name 'case obus'",
+   "source": "https://www.designboom.com/architecture/musgum-earth-architecture; https://en.wikipedia.org/wiki/Musgum_mud_hut"
+  },
+  {
+   "claim": "Height up to about 9 m (30 ft); other sources give 3 to 9 m. A French source cites up to 10 m and 7 m diameter (not spoken)",
+   "value": 9,
+   "source": "https://en.wikipedia.org/wiki/Musgum_mud_hut; https://bibalex.org/SCIplanet/en/Article/Details?id=13530; https://fiona-meadows.com/LES-CASES-MUSGUMS"
+  },
+  {
+   "claim": "Spoken: 'up to nine metres tall'",
+   "value": 9,
+   "derived": true,
+   "source": "same as above"
+  },
+  {
+   "claim": "Walls are built with a coil technique: mud laid spirally in lifts of about half a metre (0.5 m), each lift allowed to dry before the next is added",
+   "value": 0.5,
+   "source": "https://en.wikipedia.org/wiki/Musgum_mud_hut; https://panafrocore.com/2024/03/20/musgum-mud-huts-traditional-architecture-of-the-musgum-people-in-cameroon/"
+  },
+  {
+   "claim": "The walls are thicker at the base and thin out toward the top; straw is mixed into the mud up to waist height in the thicker lower section",
+   "source": "https://en.wikipedia.org/wiki/Musgum_mud_hut; https://bibalex.org/SCIplanet/en/Article/Details?id=13530"
+  },
+  {
+   "claim": "The profile approximates an inverted catenary arch; architect Ronald Rael (Earth Architecture) notes the form can 'withstand the load of the building with minimum use of material'",
+   "source": "https://eartharchitecture.org/?cat=143; https://en.wikipedia.org/wiki/Musgum_mud_hut"
+  },
+  {
+   "claim": "An inverted catenary carrying only its own weight is in pure compression (no bending); a hanging chain is the same curve in pure tension (Hooke)",
+   "source": "https://en.wikipedia.org/wiki/Catenary_arch"
+  },
+  {
+   "claim": "The raised geometric relief patterns (inverted Vs or straight grooves) give footholds so workers can stand on them during construction and later maintenance (re-applying mud); described as built-in scaffolding",
+   "source": "https://eartharchitecture.org/?cat=143; https://en.wikipedia.org/wiki/Musgum_mud_hut"
+  },
+  {
+   "claim": "The relief ridges also help rainwater run off / drain quickly from the surface",
+   "source": "https://en.wikipedia.org/wiki/Musgum_mud_hut; https://panafrocore.com/2024/03/20/musgum-mud-huts-traditional-architecture-of-the-musgum-people-in-cameroon/"
+  },
+  {
+   "claim": "A small circular opening at the top, a few inches across, helps air circulation and is closed with a slab or pot during the rains (also used as an escape hatch in floods)",
+   "source": "https://en.wikipedia.org/wiki/Musgum_mud_hut; https://bibalex.org/SCIplanet/en/Article/Details?id=13530"
+  },
+  {
+   "claim": "The huts are maintained by repeatedly re-applying mud to the surface, using the relief as footholds",
+   "source": "https://eartharchitecture.org/?cat=143"
+  },
+  {
+   "claim": "The catenary is the curve of a hanging chain; flipping it gives an arch in pure compression (used for the Gus necklace gag: a chain/necklace cannot carry compression, so flipped upright it collapses)",
+   "source": "https://en.wikipedia.org/wiki/Catenary_arch"
+  }
+ ]
+}
