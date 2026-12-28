@@ -225,7 +225,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const parked = []; for (let n = 0; n < 5; n++) parked.push(kit.car(scene, [-146 + n * 5.5, padY, 23], P.cars[(n + 3) % P.cars.length], Math.PI / 2));
   const viewers = []; for (let n = 0; n < 12; n++) { const p = kit.person(scene, n < 6 ? [-114.5, padY, 26 + n * 3.3] : [-124 + (n - 6) * 2.4, padY, 32 + (n % 2) * 1.5], 1); kit.box(p, [0.35, 0.25, 0.2], 0x222222, [0.3, 1.25, 0], { center: true }); p.rotation.y = n < 6 ? 0.3 : -0.6; viewers.push(p); }
   const gulls = [];
-  for (let n = 0; n < 7; n++) {
+  for (let n = 0; n < 14; n++) {
     const g = new THREE.Group(); scene.add(g);
     kit.box(g, [1.3, 0.35, 0.4], 0xf6f6f2, [0, 0, 0], { center: true }); kit.box(g, [0.3, 0.12, 0.25], 0xf2b632, [0.75, 0, 0], { center: true });
     const wl = []; for (const sd of [1, -1]) { const pv = new THREE.Group(); pv.position.set(0, 0.1, 0.2 * sd); g.add(pv); const w = kit.box(pv, [0.6, 0.06, 1.5], 0xe9e9e4, [0, 0, 0.75 * sd], { center: true }); w.castShadow = false; pv.userData.sd = sd; wl.push(pv); }
@@ -421,7 +421,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = prog(t, T0(16) + 1.0, 1.6, ease.out);
       gusEnd.position.set(GT.x + lerp(30, 0, k), GT.y + lerp(16, 0, k) + (k > 0.98 ? Math.abs(Math.sin(t * 6)) * 0.12 : 0), GT.z + lerp(-10, 0, k));
       gusEnd.rotation.y = lerp(0.6, 2.6, k) + (k > 0.98 ? Math.sin(t * 2.2) * 0.15 : 0);
-      gusEnd.userData.flap(t, k < 0.98 || (t > T0(17) + 0.1 && t < T0(17) + 0.8) || (t > T0(17) + 2.2 && t < T0(17) + 2.7));
+      gusEnd.userData.flap(t, k < 0.98 || (t > T0(17) + 0.1 && t < T0(17) + 0.8) || (t > T0(17) + 1.3 && t < T0(17) + 1.9) || (t > T0(17) + 2.4 && t < T0(17) + 3.1));
       if (k > 0.98) gusEnd.position.y += Math.max(0, Math.sin((t - T0(17)) * 2.6)) * 0.5;
     }
     showAt(nextB, t, T0(17) + 0.4, 1e9);
@@ -456,7 +456,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     })
     .follow(T0(16), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(70, 30, k), lerp(-56, -18, k), lerp(170, 120, k)], look: [0, lerp(-34, -20, k), 0] }; })            // S16 golden reveal
     .follow(T0(17), (t, u) => {                                                                                                                                                   // S17 Gus CTA
-      const d = lerp(18, 15, u), a = lerp(-2.25, -0.95, ease.inOut(u)), c = new THREE.Vector3(GT.x, GT.y + 1.15, GT.z);
+      const d = lerp(18, 15, u), a = lerp(-2.25, -0.95, u), c = new THREE.Vector3(GT.x, GT.y + 1.15, GT.z);
       return { pos: [c.x + Math.sin(a) * d, c.y + 0.6, c.z + Math.cos(a) * d], look: [c.x, c.y + 0.31 * d, c.z] };
     });
   dir.punch([wWinter, w85, wDam, wCost, wConc, wFlip, wSq, wHund, wFlat, wMould, wBF, w90, w825, wFlag, w1932, w200, wQuake, T0(16) + 0.3].map(t => ({ t, amount: 6 })));

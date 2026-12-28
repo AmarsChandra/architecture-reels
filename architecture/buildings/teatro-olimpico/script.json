@@ -1,0 +1,82 @@
+{
+ "slug": "teatro-olimpico",
+ "title": "How the Teatro Olimpico was designed",
+ "sentences": [
+  {
+   "text": "Your brief: build a theatre in Vicenza with a whole city behind its stage.",
+   "say": "Your brief: build a theatre in vee-CHEN-zah with a whole city behind its stage.",
+   "visual": "hook: fast rush from the seats through the central arch and down a street of shrinking houses; label A CITY ON STAGE"
+  },
+  {
+   "text": "It's fifteen eighty, and your clients are local scholars who adore ancient Rome.",
+   "visual": "Vicenza streets, scholars in robes gather at an empty hall, 1580 label"
+  },
+  {
+   "text": "So you copy the Romans: a half oval of steep steps, facing a wall of columns and statues.",
+   "visual": "tiers rise ring by ring, then the stage wall builds up with columns and statues popping on"
+  },
+  {
+   "text": "You punch five openings through that wall, and the scholars want seven streets behind them.",
+   "visual": "five arches cut open, seven arrows fan back; labels 5 OPENINGS, 7 STREETS"
+  },
+  {
+   "text": "Your designer, Palladio, dies that year, and a younger architect, Scamozzi, takes over.",
+   "say": "Your designer, Pa-LAH-dee-oh, dies that year, and a younger architect, ska-MOT-see, takes over.",
+   "visual": "drawing board, compass passes to a second figure; label SCAMOZZI TAKES OVER"
+  },
+  {
+   "text": "So you start simple, with real streets running deep into town.",
+   "visual": "long straight streets extrude backward out of the hall"
+  },
+  {
+   "text": "Small problem: to look right, they'd run over a hundred metres, straight through the neighbours.",
+   "visual": "streets plough through neighbouring houses, which topple; label 100+ M"
+  },
+  {
+   "text": "Trouble is, you've got about twelve metres back there, and stone streets cost a fortune.",
+   "visual": "back wall slams down at 12 m, streets cut off; coins pile up; label 12 M"
+  },
+  {
+   "text": "Here's the twist: you fake it, tilting each street floor up while the rooftops tilt down.",
+   "visual": "long streets squash toward the stage wall; side cutaway: floor ramps up, roofline ramps down, guide lines meet"
+  },
+  {
+   "text": "Every house shrinks a bit more, so twelve metres looks like an avenue.",
+   "visual": "audience view through the central arch, houses shrink in sequence; labels REAL 12 M / LOOKS 100+ M"
+  },
+  {
+   "text": "But walk too far in, and actors look like giants.",
+   "visual": "actor walks up the street, ends up head-high with the rooftops"
+  },
+  {
+   "text": "Gus tries it, struts to the far end, and towers over the city like a monster.",
+   "visual": "Gus struts up the tilted street, ends bigger than the tiny houses, monster bubble ROAR"
+  },
+  {
+   "text": "Easy fix: actors stay out front, and the streets are just for looking.",
+   "visual": "actors line up on the stage front, street behind stays empty"
+  },
+  {
+   "text": "Now the fun part: it's all wood and stucco painted as stone, lit by hidden lamps like a town at dusk.",
+   "visual": "house facade swings open to show a wooden frame; label WOOD + STUCCO; then the room dims and tiny lamps light every street"
+  },
+  {
+   "text": "For the grand finale, it opens in fifteen eighty five with Oedipus, set in ancient Thebes.",
+   "visual": "crowd fills the tiers, actors on stage, 1585 label, OEDIPUS label"
+  },
+  {
+   "text": "The set was built for opening night, nobody took it down, and it's now the oldest surviving one on Earth.",
+   "visual": "time lapse: days flicker, set stays; labels NEVER TAKEN DOWN, OLDEST SURVIVING STAGE SET"
+  },
+  {
+   "text": "And that, my friend, is how you design the Teatro Olimpico in Vicenza.",
+   "say": "And that, my friend, is how you design the Teh-AH-tro oh-LIM-pee-co in vee-CHEN-zah.",
+   "visual": "golden hour hero orbit over the open theatre, title TEATRO OLIMPICO"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus standing on the stage front, camera pushes in, Next? bubble"
+  }
+ ]
+}

@@ -464,7 +464,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera, { push: 0.12, drift: 0.22 }));
   const s9 = t => { const x = wheelX(t), y = cableY(x); return { pos: [x - 9, y + 4.5, LZ + 13], look: [x + 6, y + 0.5, LZ - 1] }; };
-  dir.follow(0, (t, u) => { const k = ease.in(u); return { pos: [lerp(-174.6, -170, u), lerp(2.3, 7, u * u), lerp(200, 30, u)], look: [lerp(-178, -176, k), lerp(1.5, 34, k), lerp(140, 0, Math.sqrt(u))] }; })
+  dir.follow(0, (t, u) => { const k = ease.in(u); return { pos: [lerp(-174.6, -170, u), lerp(2.0, 7, u * u), lerp(245, 30, u)], look: [lerp(-178, -176, k), lerp(1.5, 34, k), lerp(140, 0, Math.sqrt(u))] }; })
     .follow(T0(1), (t, u) => { const x = lerp(-275, -60, u); return { pos: [x, 10 - 2 * u, 20], look: [x + 36, 4, -2] }; })
     .follow(T0(2), (t, u) => { const a = lerp(-0.6, 0.5, u); return { pos: [60 + Math.sin(a) * 34, lerp(15, 10, u), -20 - Math.cos(a) * 34], look: [60, 2, -12] }; })
     .follow(T0(3), (t, u) => ({ pos: [lerp(-430, -300, u), lerp(11.5, 15, u), lerp(130, 95, u)], look: [lerp(-20, 10, u), 38, 0] }))

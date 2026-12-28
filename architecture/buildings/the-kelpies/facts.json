@@ -1,0 +1,25 @@
+{
+ "building": "The Kelpies",
+ "city": "Falkirk (The Helix park, beside the Forth and Clyde Canal), Scotland",
+ "architect": "Andy Scott (sculptor); engineering and fabrication firms not named in narration",
+ "year": 2013,
+ "facts": [
+  {"claim": "Two horse heads, each about 30 m tall", "value": 30, "source": "https://en.wikipedia.org/wiki/The_Kelpies"},
+  {"claim": "Each head weighs about 300 tonnes", "value": 300, "source": "https://www.designingbuildings.co.uk/wiki/The_Kelpies"},
+  {"claim": "Naive comparison: a solid metal head of that size would be far heavier and costlier than a hollow framed one (qualitative, no number spoken)", "derived": true, "source": "derived: steel density about 7.85 t per cubic metre versus a hollow frame plus thin skin"},
+  {"claim": "Structure: internal structural steel frame (tubular trusses, triangular column structures front and back linked by braced frames) with a stainless steel skin; the heads are hollow", "source": "https://www.eng.cam.ac.uk/node/2626"},
+  {"claim": "Skin of 928 unique laser-cut stainless steel panels (other sources give 959 sheets or 990 plates); all counts exceed 900", "value": 928, "source": "https://www.cambridgenetwork.co.uk/news/challenge-engineering-kelpies"},
+  {"claim": "Spoken as 'over nine hundred' plates", "value": 900, "derived": true, "source": "https://www.outokumpu.com/en/expertise/2016/equine-art-on-an-enormous-scale"},
+  {"claim": "Each plate is a unique flat shape, so the curved horse surface is faceted", "source": "https://www.outokumpu.com/en/expertise/2016/equine-art-on-an-enormous-scale"},
+  {"claim": "Sculptor made 1:10 (one tenth) scale maquettes about 3 m high", "value": 3, "source": "https://en.wikipedia.org/wiki/The_Kelpies"},
+  {"claim": "The maquettes were laser-scanned and scaled up 10 times to the 30 m sculptures", "value": 10, "source": "https://www.eng.cam.ac.uk/node/2626"},
+  {"claim": "Wind tunnel tests on early models and computer simulations showed large and fluctuating wind loads; each panel was designed to withstand them", "source": "https://phys.org/news/2014-08-kelpies.pdf"},
+  {"claim": "Each head stands on a concrete foundation supported by piles about 32 m long fixed to bedrock", "value": 32, "source": "https://www.scottish-places.info/features/featurefirst90802.html"},
+  {"claim": "Steel frames fabricated off site in sections (up to about 10 t, 4.5 m by 12 m), lifted into place with mobile cranes and cherry pickers, no scaffolding", "value": 10, "source": "https://steelconstruction.info/The_Kelpies,_Falkirk"},
+  {"claim": "Construction on site began in June 2013 and the structures were completed in late 2013", "value": 2013, "source": "https://collections.falkirk.gov.uk/objects/146290/sites-and-monument-record-kelpies-smr-2081"},
+  {"claim": "Opened to the public in April 2014", "value": 2014, "source": "https://en.wikipedia.org/wiki/The_Kelpies"},
+  {"claim": "They stand either side of a specially constructed canal lock and basin on a new extension of the Forth and Clyde Canal (part of a canal link project)", "source": "https://www.designingbuildings.co.uk/wiki/The_Kelpies"},
+  {"claim": "Named after kelpies, shape-shifting water spirits of Scottish folklore", "source": "https://www.atlasobscura.com/places/the-kelpies"},
+  {"claim": "Modelled on two Clydesdale horses, Duke and Baron; the breed once pulled barges along Scotland's canals", "source": "https://www.pbs.org/newshour/arts/worlds-largest-horse-sculptures-open-today-scotland"}
+ ]
+}

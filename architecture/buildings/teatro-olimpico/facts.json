@@ -1,0 +1,23 @@
+{
+ "building": "Teatro Olimpico",
+ "city": "Vicenza",
+ "architect": "Andrea Palladio; completed by Vincenzo Scamozzi",
+ "year": 1585,
+ "facts": [
+  {"claim": "Commissioned in February 1580 by the Olympic Academy (Accademia Olimpica) of Vicenza; Palladio began the design the same year", "value": 1580, "source": "https://www.museicivicivicenza.it/en/to"},
+  {"claim": "Palladio died in 1580, soon after starting; Vincenzo Scamozzi completed the theatre and designed the stage scenery", "value": 1580, "source": "https://en.wikipedia.org/wiki/Teatro_Olimpico"},
+  {"claim": "Design inspired by ancient Roman theatres described by Vitruvius; Palladio had illustrated Barbaro's Vitruvius translation", "source": "https://www.museicivicivicenza.it/en/to"},
+  {"claim": "Semi-elliptical (half-oval) stepped auditorium crowned by a colonnade with statues, facing a three-tier scaenae frons with columns and statues", "source": "https://smarthistory.org/?p=3556"},
+  {"claim": "Seven streets of Thebes seen through five openings in the stage wall", "value_streets": 7, "value_openings": 5, "source": "https://en.wikipedia.org/wiki/Teatro_Olimpico"},
+  {"claim": "Seven trompe-l'oeil false perspectives give the illusion of long streets, though the sets recede only a few metres", "value": 7, "source": "https://en.wikipedia.org/wiki/Teatro_Olimpico"},
+  {"claim": "The perspective streets are about 12 metres deep (official theatre site; Rick Steves gives about 40 feet for the main street)", "value": 12, "source": "https://www.teatroolimpico.vicenza.it/en/teatro/architettura.php"},
+  {"claim": "From the seats the streets appear to run for over 100 metres / hundreds of metres", "value": 100, "source": "https://canonbase.eu/wiki/Item:Q650"},
+  {"claim": "Illusion made by a rising street floor and rooftops that descend, with buildings rapidly diminishing in height toward the back", "source": "https://www.ricksteves.com/watch-read-listen/read/articles/vicenza-palladian-paradise"},
+  {"claim": "Forced perspective: an actor walking deep into the receding scenery would look like a giant next to the buildings, so acting happens on the stage in front", "source": "https://smarthistory.org/?p=3556"},
+  {"claim": "Scenery built of wood and stucco, finished to imitate stone and marble", "source": "https://en.wikipedia.org/wiki/Teatro_Olimpico"},
+  {"claim": "Scamozzi designed a lighting system for the perspective streets (reused for the 1997 Oedipus Rex production)", "source": "https://en.wikipedia.org/wiki/Teatro_Olimpico"},
+  {"claim": "Inaugurated on 3 March 1585 with Sophocles' Oedipus Rex (Oedipus Tyrannus); the streets represent Thebes", "value": 1585, "source": "https://en.wikipedia.org/wiki/Teatro_Olimpico"},
+  {"claim": "The scenery, built for the opening production, was never removed and is the oldest surviving stage set still in existence", "source": "https://en.wikipedia.org/wiki/Teatro_Olimpico"},
+  {"claim": "Often called the oldest surviving indoor (covered) theatre in the world", "source": "https://ita.travel/en/teatro-olimpico-in-vicenza-the-oldest-indoor-theatre-in-the-world-1430.htm"}
+ ]
+}
