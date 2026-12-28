@@ -1,0 +1,119 @@
+{
+ "duration": 88.475,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.261,
+   "text": "You're an architect, and you need a home and studio for your own family, using only brick and wood."
+  },
+  {
+   "i": 1,
+   "t0": 5.381,
+   "t1": 9.128,
+   "text": "So you do the obvious, a big brick box with rows of square windows."
+  },
+  {
+   "i": 2,
+   "t0": 9.248,
+   "t1": 13.419,
+   "text": "Small problem. Bricks are scarce, and a solid box swallows a mountain of them."
+  },
+  {
+   "i": 3,
+   "t0": 13.539,
+   "t1": 17.806,
+   "text": "Easy fix. Make it round, because a circle wraps the most floor with the least wall."
+  },
+  {
+   "i": 4,
+   "t0": 17.926,
+   "t1": 22.512,
+   "text": "Then push a second, taller cylinder into it, so two round towers lock into one house."
+  },
+  {
+   "i": 5,
+   "t0": 22.632,
+   "t1": 27.097,
+   "text": "Here's the twist. The walls become a brick honeycomb, a lattice of six-sided cells."
+  },
+  {
+   "i": 6,
+   "t0": 27.217,
+   "t1": 32.22,
+   "text": "Bricks only frame each cell, so it needs far fewer of them, but the wall still stands rigid."
+  },
+  {
+   "i": 7,
+   "t0": 32.34,
+   "t1": 37.48,
+   "text": "Now the fun part. You glaze about sixty cells as windows, and stuff the rest with clay and scrap."
+  },
+  {
+   "i": 8,
+   "t0": 37.6,
+   "t1": 42.768,
+   "text": "And since every cell matches, a window can move later, just by swapping which cells stay open."
+  },
+  {
+   "i": 9,
+   "t0": 42.888,
+   "t1": 47.303,
+   "text": "Trouble is, beams across a round floor usually want a column right in the middle."
+  },
+  {
+   "i": 10,
+   "t0": 47.423,
+   "t1": 52.4,
+   "text": "Easy fix. Lay each floor as a criss-cross grid of timber boards, stiff in both directions."
+  },
+  {
+   "i": 11,
+   "t0": 52.52,
+   "t1": 57.186,
+   "text": "That grid spans the whole circle, so the column disappears and the rooms stay wide open."
+  },
+  {
+   "i": 12,
+   "t0": 57.306,
+   "t1": 62.704,
+   "text": "Up top, the studio gets thirty-eight hexagonal windows, so soft light pours in from every side."
+  },
+  {
+   "i": 13,
+   "t0": 62.824,
+   "t1": 67.207,
+   "text": "Downstairs, the whole family sleeps in one big room, split by slim partitions."
+  },
+  {
+   "i": 14,
+   "t0": 67.327,
+   "t1": 71.671,
+   "text": "Gus the pigeon shoves a straight sofa against the round wall, and it rocks like a seesaw."
+  },
+  {
+   "i": 15,
+   "t0": 71.791,
+   "t1": 76.171,
+   "text": "For the grand finale, the front gets one giant window, nearly five metres tall."
+  },
+  {
+   "i": 16,
+   "t0": 76.291,
+   "t1": 80.489,
+   "text": "It was finished by nineteen twenty-nine, and today it's a freshly restored museum."
+  },
+  {
+   "i": 17,
+   "t0": 80.609,
+   "t1": 84.207,
+   "text": "And that, my friend, is how you design the Melnikov House in Moscow."
+  },
+  {
+   "i": 18,
+   "t0": 84.327,
+   "t1": 87.655,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}
