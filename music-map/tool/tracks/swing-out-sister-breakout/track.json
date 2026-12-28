@@ -1,0 +1,19 @@
+{
+  "title": "Breakout",
+  "artist": "Swing Out Sister",
+  "label": "Mercury",
+  "year": "1986",
+  "genre": "Synth-pop",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/813407612",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1987-01-01"
+}
