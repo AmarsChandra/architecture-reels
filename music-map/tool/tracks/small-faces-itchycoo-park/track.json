@@ -1,0 +1,23 @@
+{
+  "title": "Itchycoo Park",
+  "artist": "Small Faces",
+  "label": "Immediate",
+  "year": "1967",
+  "genre": "Psychedelic",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Dandelion seeds drifting over a city park.",
+  "deezer_url": "https://www.deezer.com/track/551687532",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2018-08-03",
+  "target": [
+    255,
+    2605
+  ]
+}
