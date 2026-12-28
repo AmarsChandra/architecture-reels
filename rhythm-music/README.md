@@ -6,7 +6,21 @@ All art and music are generated from code (no samples, no copyrighted audio). Th
 
 ## Videos
 
-**Song reels** (chart locked to a real song's BPM; add the official sound when posting, see below):
+**Public-domain song reels** (the song is in the video: my own arrangement of an out-of-copyright tune; every falling note is a melody note, and the tempo rises each level):
+
+| Song | Files |
+|---|---|
+| Jingle Bells | `pd-jingle-bells-feet.mp4`, `pd-jingle-bells-cheeks.mp4` |
+| Deck the Halls | `pd-deck-the-halls-feet.mp4`, `pd-deck-the-halls-cheeks.mp4` |
+| We Wish You a Merry Christmas | `pd-we-wish-you-a-merry-christmas-feet.mp4`, `-cheeks.mp4` |
+| Carol of the Bells (Shchedryk, Leontovych 1916) | `pd-carol-of-the-bells-feet.mp4`, `-cheeks.mp4` |
+| God Rest Ye Merry Gentlemen | `pd-god-rest-ye-merry-gentlemen-feet.mp4`, `-cheeks.mp4` |
+| Auld Lang Syne (for New Year's Eve) | `pd-auld-lang-syne-feet.mp4`, `-cheeks.mp4` |
+| Ode to Joy (Beethoven) | `pd-ode-to-joy-feet.mp4`, `-cheeks.mp4` |
+
+These are ready to post as-is, with no sound to add.
+
+**Licensed-song reels** (chart locked to a real song's BPM; add the official sound when posting, see below):
 
 | File | Body | Song | BPM |
 |---|---|---|---|
@@ -34,6 +48,17 @@ python3 generate.py configs/song-last-christmas-feet.json --audio ~/Music/last-c
 ```
 
 `--start` is the second in the song where the clip begins (say, just before the chorus).
+
+## Adding a public-domain song
+
+Write the tune into `generator/pd_songs.py`: one `NOTE:BEATS` token per note, bars split by `|`, one chord per bar, plus meter, base BPM, octave and color theme. `python3 pd_songs.py` checks that every bar adds up. Then:
+
+```bash
+python3 factory.py pd my-song-id --body feet     # or: python3 factory.py pd all
+python3 factory.py render
+```
+
+Only use tunes that are clearly out of copyright (traditional, or the composer died more than 70 years ago), and write the melody yourself rather than copying a modern arrangement.
 
 ## The factory
 

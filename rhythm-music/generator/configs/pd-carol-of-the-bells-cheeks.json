@@ -1,0 +1,92 @@
+{
+  "seed": 657,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "font": "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf",
+  "body": "cheeks",
+  "skin": "#ffd6b0",
+  "hook_title": "PUFF YOUR CHEEKS",
+  "hook_subtitle": "IT GETS FASTER",
+  "song_label": "CAROL OF THE BELLS",
+  "outro_title": [
+    "WHAT LEVEL",
+    "BROKE YOU?"
+  ],
+  "outro_subtitle": "COMMENT IT",
+  "outro_seconds": 4.0,
+  "lanes": [
+    {
+      "name": "left",
+      "color": "#ffa62b"
+    },
+    {
+      "name": "right",
+      "color": "#2be4ff"
+    }
+  ],
+  "pd_song": "carol-of-the-bells",
+  "caption": "Puff your cheeks to Carol of the Bells 🐹 It gets faster… what level broke you? #rhythmgame #challenge #carolofthebells #cheekschallenge #fyp",
+  "levels": [
+    {
+      "name": "LEVEL 1",
+      "subtitle": "WARM UP",
+      "bpm": 130,
+      "bars": 6,
+      "difficulty": 0,
+      "lead_time": 1.35,
+      "bg_top": "#123a6b",
+      "bg_bottom": "#050f20",
+      "accent": "#9fd8ff",
+      "subtitle_color": "#9fd8ff"
+    },
+    {
+      "name": "LEVEL 2",
+      "subtitle": "FASTER",
+      "bpm": 146,
+      "bars": 10,
+      "difficulty": 1,
+      "lead_time": 1.15,
+      "bg_top": "#1f2f7a",
+      "bg_bottom": "#080b24",
+      "accent": "#b6a6ff",
+      "subtitle_color": "#b6a6ff"
+    },
+    {
+      "name": "LEVEL 3",
+      "subtitle": "TROLL SPEED",
+      "bpm": 162,
+      "bars": 10,
+      "difficulty": 2,
+      "lead_time": 1.0,
+      "bg_top": "#0b5a6e",
+      "bg_bottom": "#021820",
+      "accent": "#6ff5ff",
+      "subtitle_color": "#6ff5ff"
+    },
+    {
+      "name": "LEVEL 4",
+      "subtitle": "PANIC",
+      "bpm": 179,
+      "bars": 10,
+      "difficulty": 3,
+      "lead_time": 0.88,
+      "bg_top": "#3d1a7a",
+      "bg_bottom": "#0e0522",
+      "accent": "#e59bff",
+      "subtitle_color": "#e59bff"
+    },
+    {
+      "name": "LEVEL 5",
+      "subtitle": "IMPOSSIBLE",
+      "bpm": 198,
+      "bars": 11,
+      "difficulty": 4,
+      "lead_time": 0.78,
+      "bg_top": "#7a0f3d",
+      "bg_bottom": "#22030f",
+      "accent": "#ff9ec7",
+      "subtitle_color": "#ff9ec7"
+    }
+  ]
+}

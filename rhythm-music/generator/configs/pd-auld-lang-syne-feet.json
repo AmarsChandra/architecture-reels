@@ -1,0 +1,92 @@
+{
+  "seed": 99,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "font": "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf",
+  "body": "feet",
+  "skin": "#ffd6b0",
+  "hook_title": "CURL YOUR TOES",
+  "hook_subtitle": "IT GETS FASTER",
+  "song_label": "AULD LANG SYNE",
+  "outro_title": [
+    "WHAT LEVEL",
+    "BROKE YOU?"
+  ],
+  "outro_subtitle": "COMMENT IT",
+  "outro_seconds": 4.0,
+  "lanes": [
+    {
+      "name": "left",
+      "color": "#ff3d9a"
+    },
+    {
+      "name": "right",
+      "color": "#7dff4f"
+    }
+  ],
+  "pd_song": "auld-lang-syne",
+  "caption": "Curl your toes to Auld Lang Syne 🦶 It gets faster… what level broke you? #rhythmgame #challenge #auldlangsyne #feetchallenge #fyp",
+  "levels": [
+    {
+      "name": "LEVEL 1",
+      "subtitle": "WARM UP",
+      "bpm": 96,
+      "bars": 3,
+      "difficulty": 0,
+      "lead_time": 1.35,
+      "bg_top": "#2b1157",
+      "bg_bottom": "#0e0620",
+      "accent": "#7fe7ff",
+      "subtitle_color": "#7fe7ff"
+    },
+    {
+      "name": "LEVEL 2",
+      "subtitle": "FASTER",
+      "bpm": 108,
+      "bars": 6,
+      "difficulty": 1,
+      "lead_time": 1.15,
+      "bg_top": "#0c4450",
+      "bg_bottom": "#04161b",
+      "accent": "#5effc8",
+      "subtitle_color": "#5effc8"
+    },
+    {
+      "name": "LEVEL 3",
+      "subtitle": "TROLL SPEED",
+      "bpm": 120,
+      "bars": 6,
+      "difficulty": 2,
+      "lead_time": 1.0,
+      "bg_top": "#561060",
+      "bg_bottom": "#1a0420",
+      "accent": "#ff8af0",
+      "subtitle_color": "#ff8af0"
+    },
+    {
+      "name": "LEVEL 4",
+      "subtitle": "PANIC",
+      "bpm": 132,
+      "bars": 6,
+      "difficulty": 3,
+      "lead_time": 0.88,
+      "bg_top": "#6a3008",
+      "bg_bottom": "#1e0b02",
+      "accent": "#ffc14a",
+      "subtitle_color": "#ffc14a"
+    },
+    {
+      "name": "LEVEL 5",
+      "subtitle": "IMPOSSIBLE",
+      "bpm": 146,
+      "bars": 6,
+      "difficulty": 4,
+      "lead_time": 0.78,
+      "bg_top": "#6a0a16",
+      "bg_bottom": "#1c0205",
+      "accent": "#ffd34a",
+      "subtitle_color": "#ffd34a"
+    }
+  ]
+}

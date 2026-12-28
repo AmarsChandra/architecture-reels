@@ -4,6 +4,9 @@ Rhythm-reel factory.
 
   python3 factory.py song "Last Christmas" "Wham!" 107 --body feet --theme xmas
         -> writes configs/song-last-christmas-feet.json (chart locked to the song's BPM)
+  python3 factory.py pd jingle-bells --body feet
+        -> configs/pd-jingle-bells-feet.json (public-domain melody, own arrangement, song in the video)
+  python3 factory.py pd all            -> feet + cheeks configs for every song in pd_songs.py
   python3 factory.py render            -> renders every config that has no video yet
   python3 factory.py render NAME ...   -> (re)renders just those configs
   python3 factory.py list              -> configs and whether each has a video
@@ -85,6 +88,54 @@ def cmd_song(a):
     print(f"wrote {path}  ({sum(bars)} bars, ~{secs:.0f} s)")
 
 
+PD_SPEED = [1.0, 1.12, 1.25, 1.38, 1.52]        # tempo multiplier per level
+PD_SECONDS = [8.5, 12.5, 11.5, 10.5, 10.0]     # target length per level
+
+
+def cmd_pd(a):
+    sys.path.insert(0, HERE)
+    from pd_songs import SONGS
+    ids = sorted(SONGS) if a.song == "all" else [a.song]
+    bodies = ["feet", "cheeks"] if a.song == "all" and a.body is None else [a.body or "feet"]
+    for sid in ids:
+        song = SONGS[sid]
+        for body in bodies:
+            name = f"pd-{sid}-{body}"
+            path = os.path.join(CONFIGS, name + ".json")
+            if os.path.exists(path) and not a.force:
+                print(f"skip {name} (exists)")
+                continue
+            theme_name = a.theme or song.get("theme", "xmas")
+            theme = THEMES[theme_name]
+            levels = []
+            for i in range(5):
+                bpm = round(song["bpm"] * PD_SPEED[i])
+                bars = max(2, round(PD_SECONDS[i] * bpm / 60 / song["meter"]))
+                top, bot, acc = theme[i]
+                levels.append(dict(name=f"LEVEL {i + 1}", subtitle=["WARM UP", "FASTER", "TROLL SPEED", "PANIC",
+                                                                    "IMPOSSIBLE"][i],
+                                   bpm=bpm, bars=bars, difficulty=i, lead_time=LEAD[i],
+                                   bg_top=top, bg_bottom=bot, accent=acc, subtitle_color=acc))
+            hook = HOOKS[body][0]
+            cfg = dict(
+                seed=sum(map(ord, name)) % 1000, fps=30, width=1080, height=1920,
+                font="/usr/share/fonts/opentype/inter/InterDisplay-Black.otf",
+                body=body, skin=a.skin or ("#ffd6b0" if theme_name != "candy" else "#c9b6ff"),
+                hook_title=hook, hook_subtitle="IT GETS FASTER",
+                song_label=song["title"].upper(),
+                outro_title=["WHAT LEVEL", "BROKE YOU?"], outro_subtitle="COMMENT IT", outro_seconds=4.0,
+                lanes=[{"name": "left", "color": LANE_COLORS[theme_name][0]},
+                       {"name": "right", "color": LANE_COLORS[theme_name][1]}],
+                pd_song=sid,
+                caption=(f"{hook.capitalize()} to {song['title']} {EMOJI[body]} It gets faster… "
+                         f"what level broke you? #rhythmgame #challenge #{slug(song['title']).replace('-', '')} "
+                         f"#{body}challenge #fyp"),
+                levels=levels,
+            )
+            json.dump(cfg, open(path, "w"), indent=2, ensure_ascii=False)
+            print(f"wrote {path}")
+
+
 def sound_note(cfg):
     s = cfg["song"]
     return (f"Sound: \"{s['title']}\" by {s['artist']} (official sound from the TikTok/Reels library)\n"
@@ -147,6 +198,12 @@ def main():
     s.add_argument("--variant", type=int, default=1); s.add_argument("--seed", type=int, default=None)
     s.add_argument("--name", default=None); s.add_argument("--force", action="store_true")
     s.set_defaults(fn=cmd_song)
+    p = sub.add_parser("pd", help="config(s) for public-domain songs with built-in arrangement")
+    p.add_argument("song", help="song id from pd_songs.py, or 'all'")
+    p.add_argument("--body", choices=sorted(HOOKS), default=None)
+    p.add_argument("--theme", choices=sorted(THEMES), default=None)
+    p.add_argument("--skin", default=None); p.add_argument("--force", action="store_true")
+    p.set_defaults(fn=cmd_pd)
     r = sub.add_parser("render", help="render configs that have no video yet (or the named ones)")
     r.add_argument("names", nargs="*"); r.set_defaults(fn=cmd_render)
     l = sub.add_parser("list"); l.set_defaults(fn=cmd_list)

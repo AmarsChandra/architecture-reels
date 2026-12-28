@@ -735,6 +735,10 @@ def render_frame(fi):
                   outline=dc, width=3)
         text_c(img, d, str(i + 1), x, y + 1, 30 if cur else 24, (15, 8, 20) if (cur or done) else dc)
 
+    # song name under the level dots
+    if cfg.get("song_label"):
+        text_c(img, d, cfg["song_label"], W // 2, 162, 36, (255, 255, 255), 5, (10, 5, 15), 0.9)
+
     # ── overlays: intro countdown / level banner / outro ──
     yellow = (255, 211, 74)
     if in_intro:
@@ -789,8 +793,14 @@ def main():
         if "song" not in cfg:
             raise SystemExit("--audio needs a song-mode config (one with a \"song\" block)")
         beat_times = track_beats(args.audio, args.start, 120)
-    intro, segs, outro_start, total = build_timeline(cfg, beat_times)
-    notes = build_chart(cfg, segs, HIT_Y, SPAWN_Y)
+    if "pd_song" in cfg:                               # public-domain melody mode
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import pd_engine
+        intro, segs, outro_start, total = pd_engine.build_pd_timeline(cfg)
+        notes = pd_engine.build_pd_chart(cfg, segs, HIT_Y, SPAWN_Y)
+    else:
+        intro, segs, outro_start, total = build_timeline(cfg, beat_times)
+        notes = build_chart(cfg, segs, HIT_Y, SPAWN_Y)
     print(f"duration {total:.1f}s  notes {len(notes)}  levels "
           + ", ".join(f"{60 / s['spb']:.0f}bpm@{s['start']:.1f}s" for s in segs))
     init_args = (cfg, segs, intro, notes, outro_start, total)
@@ -804,7 +814,9 @@ def main():
         return
 
     wav = out.replace(".mp4", ".wav")
-    if "song" in cfg:
+    if "pd_song" in cfg:
+        pd_engine.render_pd_audio(cfg, intro, segs, notes, outro_start, total, wav)
+    elif "song" in cfg:
         render_song_audio(cfg, intro, segs, notes, outro_start, total, wav, args.audio, args.start)
     else:
         render_audio(cfg, intro, segs, notes, outro_start, total, wav)
