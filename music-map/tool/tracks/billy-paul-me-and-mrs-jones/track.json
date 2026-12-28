@@ -1,0 +1,23 @@
+{
+  "title": "Me and Mrs. Jones",
+  "artist": "Billy Paul",
+  "label": "Philadelphia International",
+  "year": "1972",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/723870922",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "1972-10-25",
+  "target": [
+    6760,
+    2366
+  ]
+}
