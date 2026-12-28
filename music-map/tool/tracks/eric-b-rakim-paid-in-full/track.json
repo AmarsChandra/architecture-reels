@@ -1,0 +1,23 @@
+{
+  "title": "Paid In Full",
+  "artist": "Eric B. & Rakim",
+  "label": "4th & B'way",
+  "year": "1987",
+  "genre": "Hip Hop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/25858061",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rap/Hip Hop"
+  ],
+  "_deezer_release_date": "2005-04-26",
+  "target": [
+    2516,
+    1863
+  ]
+}
