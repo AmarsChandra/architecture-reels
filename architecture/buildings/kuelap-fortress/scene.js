@@ -65,7 +65,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const TREES = [];
   { const r = rng(9);
     for (let k = 0; k < 4200 && TREES.length < 2600; k++) { const x = (r() * 2 - 1) * 420, z = -320 + r() * 650; if (!treeOK(x, z)) continue; TREES.push([x, z, 0.8 + r() * 0.9, r()]); }
-    for (let z = 32; z < 175; z += 3.2) for (const s of [-1, 1]) { const x = TRAIL_X + s * (5 + r() * 6); TREES.push([x, z + r() * 2, 0.7 + r() * 0.5, r()]); }
+    for (let z = 32; z < 178; z += 2.4) for (const s of [-1, 1]) { const x = TRAIL_X + s * (3.6 + r() * 5); TREES.push([x, z + r() * 2, 0.7 + r() * 0.5, r()]); }
   }
   { const NT = TREES.length;
     const trunks = inst(scene, new THREE.CylinderGeometry(0.25, 0.4, 1, 6), kit.mat(0x6a5038), NT);
@@ -80,11 +80,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     });
     [trunks, crowns, crowns2].forEach(m => { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
     // bromeliad / fern tufts along the trail (close detail for the hook)
-    const r = rng(12), NF = 900, ferns = inst(scene, new THREE.ConeGeometry(0.35, 1.2, 4), kit.mat(0x5d9443), NF, false);
-    for (let i = 0; i < NF; i++) { const s = r() < 0.5 ? -1 : 1; dm.position.set(TRAIL_X + s * (2.2 + r() * 5), 0.5, 30 + r() * 145); dm.rotation.set((r() - 0.5) * 0.8, r() * 3, (r() - 0.5) * 0.8); dm.scale.setScalar(0.6 + r() * 1.2); dm.updateMatrix(); ferns.setMatrixAt(i, dm.matrix); }
+    const r = rng(12), NF = 1600, ferns = inst(scene, new THREE.ConeGeometry(0.35, 1.2, 4), kit.mat(0x5d9443), NF, false);
+    for (let i = 0; i < NF; i++) { const s = r() < 0.5 ? -1 : 1; dm.position.set(TRAIL_X + s * (1.9 + r() * 4), 0.5, 30 + r() * 150); dm.rotation.set((r() - 0.5) * 0.8, r() * 3, (r() - 0.5) * 0.8); dm.scale.setScalar(0.6 + r() * 1.2); dm.updateMatrix(); ferns.setMatrixAt(i, dm.matrix); }
     ferns.instanceMatrix.needsUpdate = true;
   }
-  const trailM = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 150), kit.mat(0x9a7a56)); trailM.rotation.x = -Math.PI / 2; trailM.position.set(TRAIL_X, 0.05, 102); trailM.receiveShadow = true; scene.add(trailM);
+  const trailTex = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#8f6f4c'; g.fillRect(0, 0, 128, 512); const r = rng(77);
+    for (let k = 0; k < 700; k++) { const v = 90 + r() * 90; g.fillStyle = `rgb(${v + 20},${v},${v - 25})`; g.beginPath(); g.ellipse(r() * 128, r() * 512, 1.5 + r() * 5, 1 + r() * 3, r() * 3, 0, 7); g.fill(); }
+    for (let k = 0; k < 40; k++) { g.strokeStyle = 'rgba(70,45,25,0.8)'; g.lineWidth = 3 + r() * 4; g.beginPath(); const y = r() * 512; g.moveTo(0, y); g.bezierCurveTo(40, y + 10, 80, y - 10, 128, y + r() * 20); g.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 20); return t; })();
+  const trailM = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 150), new THREE.MeshStandardMaterial({ map: trailTex, roughness: 1 })); trailM.rotation.x = -Math.PI / 2; trailM.position.set(TRAIL_X, 0.05, 102); trailM.receiveShadow = true; scene.add(trailM);
 
   // clouds (big soft puffs around the ridge flanks) + low mist in the forest
   const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.82, depthWrite: false });
@@ -283,7 +287,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     mist.instanceMatrix.needsUpdate = true; mist.visible = t < T0(1);
 
     // S0 porters walk the trail (camera overtakes them)
-    porters.forEach((p, k) => { p.visible = t < T0(1); if (!p.visible) return; p.position.set(TRAIL_X + (k % 2 ? 0.6 : -0.6), 0, 140 - k * 11 - t * 1.4); p.rotation.y = Math.PI / 2; p.userData.walk(t, true); p.userData.arms.forEach(a => (a.rotation.z = Math.PI * 0.8)); });
+    porters.forEach((p, k) => { p.visible = t < T0(1); if (!p.visible) return; p.position.set(TRAIL_X + (k % 2 ? 0.6 : -0.6), 0, 150 - k * 13 - t * 1.4); p.rotation.y = Math.PI / 2; p.userData.walk(t, true); p.userData.arms.forEach(a => (a.rotation.z = Math.PI * 0.8)); });
     // S1-S2 valley town
     const vOn = t >= T0(1) - 0.05 && t < T0(3);
     valley.forEach((h, k) => { h.visible = vOn; if (!vOn) return; const s = pk(t, T0(1) + 0.15 + k * 0.12, 0.5); h.scale.set(0.95, 0.95 * Math.max(0.01, s), 0.95); });
@@ -350,7 +354,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       else { const f = (c - 0.7) / 0.3; m.position.set(HH.x + Math.sin(a) * (3.4 + f * 0.4), HH.y + 3.8 - f * f * 4, HH.z + Math.cos(a) * (3.4 + f * 0.4)); } });
     // townsfolk walk the platform from S9 to the finale
     town.forEach((p, k) => { const [x, z, a0, rr] = TOWN[k]; p.visible = t >= T0(9) + 1 && t < T0(13); if (!p.visible) return; const a = a0 + t * 0.35 * (k % 2 ? 1 : -1); p.position.set(x + Math.cos(a) * rr * 0.4, PT, z + Math.sin(a) * rr * 0.4); p.rotation.y = -a + (k % 2 ? -Math.PI / 2 : Math.PI / 2); p.userData.walk(t, true); });
-    tourists.forEach((p, k) => { p.visible = t >= T0(14) && t < T0(15); if (!p.visible) return; const c = ((t - T0(14)) * 0.05 + k * 0.17) % 1; p.position.set(lerp(-60, 40, c), PT, -6 + (k % 3) * 4); p.rotation.y = 0; p.userData.walk(t, true); });
+    tourists.forEach((p, k) => { p.visible = t >= T0(14); if (!p.visible) return; const c = ((t - T0(14)) * 0.05 + k * 0.17) % 1; p.position.set(t >= T0(15) ? GP.x - 14 + c * 26 : lerp(-60, 40, c), PT, t >= T0(15) ? GP.z - 5.5 - (k % 3) * 2.5 : -6 + (k % 3) * 4); p.rotation.y = 0; p.userData.walk(t, true); });
     // cable cabins
     cc.visible = t >= T0(13);
     cabins.forEach((cb, k) => { const v = t >= T0(13); cb.visible = v; if (!v) return; const u = t < T0(14) ? cabU((t - T0(13)) * 2.4 + 2, k) : cabU(t, k); const p = cablePath.getPointAt(u), tg = cablePath.getTangentAt(u); cb.position.copy(p); cb.rotation.set(0, Math.atan2(-tg.z, tg.x), 0); cb.children.forEach(c => (c.rotation.z = 0)); cb.rotation.z = 0.04 * Math.sin(t * 2 + k); });
@@ -373,7 +377,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = prog(t, T0(15), 0.75, ease.out);
       gus.position.set(GP.x + lerp(-2.5, 0, k), GP.y + lerp(1.8, 0, k), GP.z + lerp(1.2, 0, k));
       gus.rotation.set(0, -0.55 + Math.sin(t * 2.1) * 0.1 * (k >= 1), 0);
-      const burst = k >= 0.98 && t > T0(15) + 1.2 && ((t - T0(15) - 1.2) % 1.4) < 0.4;
+      const burst = k >= 0.98 && t > T0(15) + 1.0 && ((t - T0(15) - 1.0) % 0.9) < 0.35;
       gus.userData.flap(t, k < 0.98 || burst);
     }
     gus.visible = gOn;
@@ -426,7 +430,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new anim.Director(camera, { push: 0.1, drift: 0.14 }), post);
   // S0 hook: fast low flight along the forest trail, overtaking porters, through mist
-  dir.follow(0, (t, u) => { const z = lerp(165, 72, u); return { pos: [TRAIL_X + Math.sin(t * 1.3) * 1.2, 2.4 + Math.sin(t * 2.2) * 0.3, z], look: [TRAIL_X + Math.sin(t * 1.3 + 0.6) * 1.5, 2.0, z - 14] }; });
+  dir.follow(0, (t, u) => { const z = lerp(176, 62, u); return { pos: [TRAIL_X + Math.sin(t * 1.9) * 1.1, 1.5 + Math.sin(t * 2.6) * 0.25, z], look: [TRAIL_X + Math.sin(t * 1.9 + 0.7) * 1.6, 0.9, z - 11] }; });
   // S1 over the river toward the valley town as it pops up
   dir.follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-42, -14, k), lerp(14, 8, k), lerp(226, 206, k)], look: [lerp(-2, 4, k), 2, lerp(178, 176, k)] }; });
   // S2 in the rainy street, tilting up to the watchers on the slope
@@ -458,9 +462,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S15 Gus on the wall top, camera pushes toward him
   dir.follow(T0(15), (t, u) => {
     const G = GP.clone(); G.y += 0.3;
-    const k = ease.linear(u), d = lerp(5.4, 4.8, k), a = lerp(0.42, 0.18, k), e = 0.3;
+    const k = ease.linear(u), d = lerp(5.3, 4.7, k), a = lerp(0.62, 0.02, k), e = 0.4;
     const fw = V3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
-    return { pos: G.clone().addScaledVector(fw, d).toArray(), look: G.clone().add(V3(0, 0.95, 0)).toArray() };
+    return { pos: G.clone().addScaledVector(fw, d).toArray(), look: G.clone().add(V3(0, 1.2, 0)).toArray() };
   });
 
   const punchT = [peruT, mudT, slopeT, altT, lumpT, lenT, fillT, h19T, threeT, oneT, h400T, frzT, roofT, endGT, yrsT, mpT, cabT, minT, T0(14) + 0.3];

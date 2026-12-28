@@ -42,7 +42,7 @@ export function makeDirector(anim, camera, shake = () => 0) {
       const i = super.apply(t), s = this.shots[i];
       if (s.path) {
         const t1 = this.shots[i + 1] ? this.shots[i + 1].t0 : s.t0 + 6, u = Math.min(1, Math.max(0, (t - s.t0) / (t1 - s.t0)));
-        const { pos, look } = s.path(u, t); this.cam.position.set(...pos); this.cam.lookAt(...look);
+        const { pos, look, roll } = s.path(u, t); this.cam.position.set(...pos); this.cam.lookAt(...look); if (roll) this.cam.rotateZ(roll);
       }
       const a = shake(t);
       if (a > 0) {
