@@ -27,7 +27,7 @@
   "song": {
     "title": "Mirrors",
     "artist": "Jhene Aiko",
-    "bpm": 92.3,
+    "bpm": 68.0,
     "offset": 0.0,
     "audio": {
       "branch": "audio-files",
@@ -40,8 +40,8 @@
     {
       "name": "LEVEL 1",
       "subtitle": "WARM UP",
-      "bpm": 92.3,
-      "bars": 4,
+      "bpm": 68.0,
+      "bars": 3,
       "difficulty": 0,
       "lead_time": 1.35,
       "bg_top": "#123a6b",
@@ -52,8 +52,8 @@
     {
       "name": "LEVEL 2",
       "subtitle": "GETTING HARDER",
-      "bpm": 92.3,
-      "bars": 4,
+      "bpm": 68.0,
+      "bars": 3,
       "difficulty": 1,
       "lead_time": 1.15,
       "bg_top": "#1f2f7a",
@@ -64,8 +64,8 @@
     {
       "name": "LEVEL 3",
       "subtitle": "TROLL MODE",
-      "bpm": 92.3,
-      "bars": 4,
+      "bpm": 68.0,
+      "bars": 3,
       "difficulty": 2,
       "lead_time": 1.0,
       "bg_top": "#0b5a6e",
@@ -76,8 +76,8 @@
     {
       "name": "LEVEL 4",
       "subtitle": "PANIC",
-      "bpm": 92.3,
-      "bars": 4,
+      "bpm": 68.0,
+      "bars": 3,
       "difficulty": 3,
       "lead_time": 0.88,
       "bg_top": "#3d1a7a",
@@ -88,8 +88,8 @@
     {
       "name": "LEVEL 5",
       "subtitle": "IMPOSSIBLE",
-      "bpm": 92.3,
-      "bars": 3,
+      "bpm": 68.0,
+      "bars": 2,
       "difficulty": 4,
       "lead_time": 0.78,
       "bg_top": "#7a0f3d",
