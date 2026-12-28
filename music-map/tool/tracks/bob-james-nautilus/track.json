@@ -1,0 +1,23 @@
+{
+  "title": "Nautilus",
+  "artist": "Bob James",
+  "label": "CTI",
+  "year": "1974",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Deep water, sunlight wavering far above.",
+  "deezer_url": "https://www.deezer.com/track/512466312",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2013-05-01",
+  "target": [
+    6515,
+    1124
+  ]
+}
