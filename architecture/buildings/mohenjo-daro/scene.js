@@ -68,7 +68,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         n: { x: x + (rC() - 0.5) * 11, z: z + (rC() - 0.5) * 11, w: 4.5 + rC() * 2.5, d: 4 + rC() * 2.5, h: 2.4 + rC() * 1.2, ry: (rC() - 0.5) * 1.8 },
         ruin: 0.9 + rC() * 2.2, side: rC() < 0.5 ? 1 : -1,
       });
-      { const n = houses[houses.length - 1].n; for (const [cx, cz, R] of [[-39, 32, 10], [-30, 26, 15]]) { const dx = n.x - cx, dz = n.z - cz, dd = Math.hypot(dx, dz); if (dd < R) { n.x = cx + dx / (dd || 1) * R; n.z = cz + dz / (dd || 1) * R; } } }
+      { const n = houses[houses.length - 1].n; for (const [cx, cz, R] of [[-39, 32, 10], [-30, 26, 15]]) { const dx = n.x - cx, dz = n.z - cz, dd = Math.hypot(dx, dz); if (dd < R) { n.x = cx + dx / (dd || 1) * R; n.z = cz + dz / (dd || 1) * R; } } if (n.x > -36 && n.x < 12 && n.z > 39 && n.z < 54) n.z = n.z > 47 ? 58 : 34; }
     }
   }
   const NH = houses.length;
@@ -79,21 +79,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const OD = new THREE.Object3D(), M0 = new THREE.Matrix4(), M1 = new THREE.Matrix4(), CC = new THREE.Color();
   const mudC = new THREE.Color(0xc9b08a), brC = new THREE.Color(0xffffff);
   function setHouses(t) {
-    const ruinK = t >= T0(16) + D(16) * 0.38 && t < T0(17) ? 1 : 0;
+    const ruinK = t < T0(17) ? clamp((t - T0(16) - D(16) * 0.22) / 0.7) : 0;
     for (let i = 0; i < NH; i++) {
       const H = houses[i];
       const k = ease.inOut(clamp((t - (T0(3) + 0.25 + (i % 19) * 0.045 + Math.floor(i / 19) * 0.12)) / 1.3));
       const lerpA = (a, b) => lerp(a, b, k);
       const x = lerpA(H.n.x, H.g.x), z = lerpA(H.n.z, H.g.z), w = lerpA(H.n.w, H.g.w), d = lerpA(H.n.d, H.g.d), ry = lerpA(H.n.ry, H.g.ry);
-      let h = lerpA(H.n.h, H.g.h); if (ruinK) h = H.ruin;
+      let h = lerpA(H.n.h, H.g.h); if (ruinK > 0) h = lerp(h, H.ruin, ease.inOut(ruinK));
       OD.position.set(x, h / 2, z); OD.rotation.set(0, ry, 0); OD.scale.set(w, h, d); OD.updateMatrix(); hBody.setMatrixAt(i, OD.matrix);
       hBody.setColorAt(i, CC.copy(mudC).lerp(brC, k));
-      OD.position.set(x, h + 0.1, z); OD.scale.set(w - 0.5, ruinK ? 0.001 : 0.2, d - 0.5); OD.updateMatrix(); hRoof.setMatrixAt(i, OD.matrix);
+      OD.position.set(x, h + 0.1, z); OD.scale.set(w - 0.5, ruinK > 0.5 ? 0.001 : 0.2, d - 0.5); OD.updateMatrix(); hRoof.setMatrixAt(i, OD.matrix);
       // parapets (two sides) and door, in house-local space
       M0.makeRotationY(ry).setPosition(x, 0, z);
       for (let s = 0; s < 2; s++) {
         const sg = s ? 1 : -1;
-        OD.position.set(0, h + 0.3, sg * (d / 2 - 0.15)); OD.rotation.set(0, 0, 0); OD.scale.set(w, ruinK ? 0.001 : 0.6 * k + 0.001, 0.3); OD.updateMatrix();
+        OD.position.set(0, h + 0.3, sg * (d / 2 - 0.15)); OD.rotation.set(0, 0, 0); OD.scale.set(w, ruinK > 0.5 ? 0.001 : 0.6 * k + 0.001, 0.3); OD.updateMatrix();
         M1.multiplyMatrices(M0, OD.matrix); hPar.setMatrixAt(i * 2 + s, M1);
       }
       OD.position.set(H.side * (w / 2 + 0.01), 0.95, 0); OD.scale.set(0.06, 1.9, 1.0); OD.updateMatrix(); M1.multiplyMatrices(M0, OD.matrix); hDoor.setMatrixAt(i, M1);
@@ -279,7 +279,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const naive = new THREE.Group(); city.add(naive);
   const puddles = []; const rP = rng(55);
   const pudM = new THREE.MeshStandardMaterial({ color: 0x6b4f34, roughness: 0.15, metalness: 0.1 });
-  for (let k = 0; k < 90; k++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 14), pudM); m.rotation.x = -Math.PI / 2; const s = 0.8 + rP() * 2.2; m.scale.set(s, s * (0.5 + rP() * 0.6), 1); const near = k < 45; m.position.set(near ? -32 + rP() * 44 : -60 + rP() * 120, 0.04 + k * 0.0004, near ? 30 + rP() * 22 : -60 + rP() * 120); naive.add(m); puddles.push(m); }
+  for (let k = 0; k < 90; k++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 14), pudM); m.rotation.x = -Math.PI / 2; const s = 0.8 + rP() * 2.2; m.scale.set(s, s * (0.5 + rP() * 0.6), 1); const near = k < 45; m.position.set(near ? -32 + rP() * 44 : -60 + rP() * 120, 0.04 + k * 0.0004, near ? 34 + rP() * 9 : -60 + rP() * 120); naive.add(m); puddles.push(m); }
   const trash = []; for (let k = 0; k < 60; k++) { const m = kit.box(naive, [0.3 + rP() * 0.4, 0.2, 0.3 + rP() * 0.3], [0x6b5a3a, 0x8a7a50, 0x4a3a28][k % 3], [-60 + rP() * 120, 0, -60 + rP() * 120]); m.rotation.y = rP() * 3; trash.push(m); }
   const flies = inst(naive, new THREE.SphereGeometry(0.07, 5, 4), kit.mat(0x111111), 120, false);
   const flyC = []; for (let k = 0; k < 120; k++) { const p = puddles[k % puddles.length].position; flyC.push({ x: p.x, z: p.z, r: 0.4 + rP() * 0.9, s: 3 + rP() * 5, ph: rP() * 6, h: 0.6 + rP() * 1.2 }); }
@@ -295,7 +295,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const slopPot = pot(kit, slopHut, 1.1);
   const slop = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6), kit.mat(0x5e4a2c, { roughness: 0.3 })); naive.add(slop);
   const slopPud = new THREE.Mesh(new THREE.CircleGeometry(1, 16), pudM); slopPud.rotation.x = -Math.PI / 2; naive.add(slopPud);
-  const naiveWalk = []; for (let k = 0; k < 14; k++) { const v = villager(kit, naive, [0xe9dfc8, 0xd9b26a, 0xc9704a, 0xf2ece0][k % 4], k * 1.3, { bun: k % 2 === 0 }); naiveWalk.push({ v, x: -30 + rP() * 50, z: 36 + rP() * 18, a: rP() * 6, sp: 0.6 + rP() * 0.6 }); }
+  const naiveWalk = []; for (let k = 0; k < 14; k++) { const v = villager(kit, naive, [0xe9dfc8, 0xd9b26a, 0xc9704a, 0xf2ece0][k % 4], k * 1.3, { bun: k % 2 === 0 }); naiveWalk.push({ v, x: -26 + rP() * 40, z: 33 + rP() * 5, a: rP() * 6, sp: 0.6 + rP() * 0.6 }); }
 
   // ---------------- hook set: riverbank huts, porters, boats ----------------
   const hook = new THREE.Group(); scene.add(hook);
@@ -310,9 +310,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (rH() < 0.6) { const p = pot(kit, g, 1.0); p.position.set(-w / 2 - 0.6, 0, d / 2 - 0.3); }
     hookHuts.push(g);
   }
-  for (let z = -10; z < 135; z += 2.2 + rH() * 2) { const k = rH(); if (k < 0.4) { const p = pot(kit, hook, 1 + rH() * 0.5); p.position.set(-94 + rH() * 5, 0, z); } else if (k < 0.7) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.3, 0.5, 10), kit.mat(0xb8955a)); b.position.set(-94 + rH() * 5, 0.25, z); b.castShadow = true; hook.add(b); } else { const m = kit.box(hook, [1.6, 0.05, 1.0], [0xc9a46a, 0xa8703e, 0xd8c08a][Math.floor(rH() * 3)], [-92.5 + rH() * 3, 0, z]); m.rotation.y = rH() * 3; } }
+  for (let z = -10; z < 135; z += 1.3 + rH() * 1.2) { const k = rH(); if (k < 0.4) { const p = pot(kit, hook, 1 + rH() * 0.5); p.position.set(-94 + rH() * 5, 0, z); } else if (k < 0.7) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.3, 0.5, 10), kit.mat(0xb8955a)); b.position.set(-94 + rH() * 5, 0.25, z); b.castShadow = true; hook.add(b); } else { const m = kit.box(hook, [1.6, 0.05, 1.0], [0xc9a46a, 0xa8703e, 0xd8c08a][Math.floor(rH() * 3)], [-92.5 + rH() * 3, 0, z]); m.rotation.y = rH() * 3; } }
+  { const sl = []; for (let k = 0; k < 500; k++) sl.push({ p: [-96 + rH() * 9, 0.04, -20 + rH() * 160], s: [0.2 + rH() * 0.4, 0.12, 0.2 + rH() * 0.4], ry: rH() * 3, c: [0x7d6a52, 0xe6d6b8, 0x5a4a3a, 0xb09a78][k % 4] }); instBoxes(hook, kit.mat(0xffffff), sl, false); }
   const reeds = []; for (let z = -10; z < 135; z += 1.6) { const m = new THREE.Mesh(new THREE.ConeGeometry(0.25, 1.6 + rH(), 5), kit.mat(rH() < 0.5 ? 0x8fa04f : 0xa8a45c)); m.position.set(-93.5 - rH() * 1.5, 0.3, z + rH()); m.rotation.z = (rH() - 0.5) * 0.3; hook.add(m); reeds.push(m); }
-  const porters = []; for (let k = 0; k < 26; k++) { const v = villager(kit, hook, [0xe9dfc8, 0xd9b26a, 0xc9704a, 0xf2ece0, 0x8fb3c9][k % 5], k * 0.9, { bun: k % 3 === 0 }); const p = pot(kit, v.userData.body, 0.9); p.position.y = 1.84; porters.push({ v, z0: rH() * 150 - 10, x: -91.6 + (k % 4) * 1.25, dir: k % 2 ? 1 : -1, sp: 1.2 + rH() * 0.6 }); }
+  const porters = []; for (let k = 0; k < 40; k++) { const v = villager(kit, hook, [0xe9dfc8, 0xd9b26a, 0xc9704a, 0xf2ece0, 0x8fb3c9][k % 5], k * 0.9, { bun: k % 3 === 0 }); const p = pot(kit, v.userData.body, 0.9); p.position.y = 1.84; porters.push({ v, z0: rH() * 160 - 20, x: [-91.8, -90.6, -89.3, -95.2][k % 4], dir: k % 2 ? 1 : -1, sp: 1.2 + rH() * 0.6 }); }
   const boats = []; for (let k = 0; k < 7; k++) { const b = reedBoat(kit, scene, [0xe9e0cc, 0xd9b26a, 0xc9704a][k % 3], k); b.position.set(-104 - rH() * 22, -0.45, rH() * 140 - 10); b.rotation.y = k % 2 ? Math.PI : 0; boats.push({ b, z0: b.position.z, dir: k % 2 ? 1 : -1 }); }
   const bankCarts = []; for (let k = 0; k < 2; k++) { const c = oxCart(kit, hook); c.rotation.y = Math.PI / 2; bankCarts.push(c); }
 
@@ -401,12 +402,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const sludge = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), kit.mat(0x3e3020, { roughness: 0.3 })); city.add(sludge);
   const sludgePile = new THREE.Mesh(new THREE.SphereGeometry(0.33, 8, 6, 0, Math.PI * 2, 0, Math.PI / 2), kit.mat(0x3e3020, { roughness: 0.3 })); sludgePile.position.set(basket.position.x, 0.42, basket.position.z); city.add(sludgePile);
 
+  const visitors = []; for (let k = 0; k < 6; k++) visitors.push(villager(kit, bathG, [0xe9dfc8, 0xd9b26a, 0xc9704a, 0xf2ece0, 0x8fb3c9, 0xb9566a][k], k * 1.3, { bun: k % 2 === 0 }));
+  const tankLoop = f => { const P = 2 * (8.6 + 14.6), q = ((f % 1) + 1) % 1 * P; const hw = 4.3, hl = 7.3;
+    if (q < 8.6) return [-hw + q, hl, 0]; if (q < 8.6 + 14.6) return [hw, hl - (q - 8.6), Math.PI / 2]; if (q < 17.2 + 14.6) return [hw - (q - 23.2), -hl, Math.PI]; return [-hw, -hl + (q - 31.8), -Math.PI / 2]; };
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 1.0); gus.visible = false;
   const pebble = new THREE.Mesh(new THREE.IcosahedronGeometry(0.12, 1), kit.mat(0xffd34a, { emissive: 0x8a5a00, emissiveIntensity: 0.6, metalness: 0.3, roughness: 0.3 })); scene.add(pebble); pebble.visible = false;
   const GUS_G = 0.8, GUS_F = 1.0;
   // final perch: top of the bath enclosure's south-west wall segment
-  const GPL = V3(BATH.x - 6.0, EH + 0.02, BATH.z + 9.5);
+  const GPL = V3(BATH.x - 6.0, EH + 0.02, BATH.z - 9.5);
+  const finA = t => lerp(-0.8, -0.3, clamp((t - T0(18)) / (END - T0(18))));
+  const finTC = t => { const a = finA(t); return V3(Math.sin(a), 0, -Math.cos(a)); };
+  const finYaw = t => { const tc = finTC(t), f = V3(tc.z, 0, -tc.x).multiplyScalar(0.75).addScaledVector(tc, 0.66).normalize(); return Math.atan2(-f.z, f.x); };
 
   // ---------------- labels ----------------
   const L = (txt, opt) => { const s = kit.label(scene, txt, [0, 0, 0], 1, opt); s.visible = false; return s; };
@@ -463,7 +470,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // flood water
     let fy = -1;
     if (t >= T0(13) && t < T0(14)) fy = lerp(-0.6, 1.4, ease.out(clamp((t - T0(13) - 0.2) / 1.6))) + lerp(0, 1.0, clamp((t - T0(13) - 1.8) / 2.5));
-    flood.position.y = fy; flood.visible = fy > -0.5; fT.offset.set(t * 0.05, t * 0.02);
+    flood.position.y = fy; flood.visible = fy > -0.5; fT.offset.set(t * 0.25, t * 0.08);
     wT.offset.set(t * 0.02, -t * (t < T0(1) ? 0.35 : 0.12));
     river.position.y = -0.45 + 0.06 * Math.sin(t * 2.4);
     // houses / streets / naive props
@@ -495,7 +502,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // hook set
     hook.visible = t < T0(1);
     if (hook.visible) {
-      const cz = 115 - 17 * t;
+      const cz = 128 - 22 * t;
       hookHuts.forEach(g => { const d = cz - g.position.z; const k = ease.back(clamp((40 - d) / 4.5)); g.scale.set(1, Math.max(0.001, k), 1); g.visible = k > 0.001 || d < 0; if (d < 0) g.scale.y = 1; });
       porters.forEach(p => { let z = p.z0 + p.dir * p.sp * t; p.v.position.set(p.x, 0, z); p.v.rotation.y = p.dir > 0 ? -Math.PI / 2 : Math.PI / 2; p.v.userData.walk(t, true, 7); });
       reeds.forEach((m, k) => (m.rotation.z = Math.sin(t * 3 + k) * 0.15));
@@ -505,7 +512,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     setWorkshop(t);
     // grid-phase people
     const crowdOn = gridOn && !(t >= T0(16) + D(16) * 0.2 && t < T0(17));
-    walkers.forEach(w => { w.v.visible = crowdOn; if (!crowdOn) return; let q = w.q0 + w.dir * w.sp * t; q = ((q + 66) % 132 + 132) % 132 - 66; if (w.axis === 'z') { w.v.position.set(w.s, 0, q); w.v.rotation.y = w.dir > 0 ? -Math.PI / 2 : Math.PI / 2; } else { w.v.position.set(q, 0, w.s); w.v.rotation.y = w.dir > 0 ? 0 : Math.PI; } w.v.userData.walk(t, true, 6.5); });
+    walkers.forEach(w => { w.v.visible = crowdOn; if (!crowdOn) return; if (t >= T0(18) && w.axis === 'x' && w.s < -60) { w.v.visible = false; return; } let q = w.q0 + w.dir * w.sp * t; q = ((q + 66) % 132 + 132) % 132 - 66; if (w.axis === 'z') { w.v.position.set(w.s, 0, q); w.v.rotation.y = w.dir > 0 ? -Math.PI / 2 : Math.PI / 2; } else { w.v.position.set(q, 0, w.s); w.v.rotation.y = w.dir > 0 ? 0 : Math.PI; } w.v.userData.walk(t, true, 6.5); });
     carts.forEach(o => { o.c.visible = crowdOn; if (!crowdOn) return; let q = o.q0 + o.dir * 1.6 * t; q = ((q + 60) % 120 + 120) % 120 - 60; if (o.axis === 'z') { o.c.position.set(o.s, 0, q); o.c.rotation.y = o.dir > 0 ? -Math.PI / 2 : Math.PI / 2; } else { o.c.position.set(q, 0, o.s); o.c.rotation.y = o.dir > 0 ? 0 : Math.PI; } o.c.userData.roll(t); });
     carriers.forEach((c, k) => { const on6 = t >= T0(6) - 0.2 && t < T0(7); c.v.visible = on6; if (!on6) return; c.v.position.set(c.x0 - 1.7 * (t - T0(6)), 0, c.lane); c.v.userData.walk(t, true, 7); c.v.userData.arms[0].rotation.z = Math.PI; });
     // wells
@@ -586,28 +593,30 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gOn = true; gus.scale.setScalar(GUS_F);
       const k = prog(t, T0(18), 0.8, ease.out);
       const P = GPL.clone(); P.y += ph;
-      gus.position.set(P.x + lerp(-2.5, 0, k), P.y + lerp(2.2, 0, k), P.z);
-      gus.rotation.set(0, -1.1 + Math.sin(t * 1.7) * 0.06, 0);
+      const u18 = t - T0(18) - 0.8, st = u18 > 0 ? Math.sin(u18 * 4.2) : 0;
+      gus.position.set(P.x + lerp(-2.5, 0, k) + st * 0.35, P.y + lerp(2.2, 0, k) + Math.abs(Math.sin(u18 * 8.4)) * 0.12 * (u18 > 0 ? 1 : 0), P.z);
+      gus.rotation.set(0, finYaw(t) + st * 0.25, 0);
       gus.userData.flap(t, k < 0.97);
       pebble.visible = false;
     }
     if (!(t >= gT0 && t < T0(13))) pebble.visible = false;
     gus.visible = gOn;
     // tank
-    bathG.visible = true; setTank(t); tbT.offset.set(t * 0.03, t * 0.02);
+    bathG.visible = true; setTank(t); tbT.offset.set(t * 0.12, t * 0.06);
     // sand burial + ruins + diggers (S16)
     const s16 = t >= T0(16) && t < T0(17);
     sand.visible = false;
     if (s16) {
       const u = (t - T0(16)) / D(16);
       const up = ease.inOut(clamp(u / 0.35)), down = ease.inOut(clamp((u - 0.42) / 0.3));
-      const top = ph - 0.5 + 8 * up - 8.0 * down;
+      const top = ph - 0.5 + 3.2 * up - 3.2 * down;
       sand.position.set(0, top - 5, 0); sand.visible = top > ph - 0.2;
     }
     diggers.forEach((v, k) => { const on16 = s16 && t >= T0(16) + D(16) * 0.62; v.visible = on16; digBaskets[k].visible = on16; if (!on16) return;
       const a = k * 0.9; const x = -26 + (k % 4) * 4.5 - 6, z = -26 + 13 + (k > 3 ? 2.8 : -1.5);
       v.position.set(x, 0, z); v.rotation.y = a; v.userData.walk(t, false); v.userData.body.rotation.z = -0.5; v.userData.arms.forEach((ar, i) => (ar.rotation.z = 1.2 + Math.sin(t * 10 + i + k) * 0.4));
       digBaskets[k].position.set(x + 0.8, 0.17, z + 0.6); });
+    visitors.forEach((v, k) => { const vOn = t >= T0(17); v.visible = vOn; if (!vOn) return; const [x, z, ry] = tankLoop(k / 6 + t * 0.035); v.position.set(x, 0.08, z); v.rotation.y = ry; v.userData.walk(t, true, 6); });
     // golden hour
     setGolden(clamp(prog(t, T0(17) - 0.05, 0.9)));
   });
@@ -628,8 +637,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // S0 hook: fast low run along the riverbank
   dir.follow(0, (t, u) => {
-    const cz = 115 - 17 * t;
-    return { pos: [-94.2 + Math.sin(t * 1.3) * 0.3, 2.6 + Math.sin(t * 2.2) * 0.15, cz], look: [-90.5, 1.2, cz - 12] };
+    const cz = 128 - 22 * t;
+    return { pos: [-93.6 + Math.sin(t * 1.3) * 0.5, 1.75 + Math.sin(t * 2.6) * 0.2, cz], look: [-90.8 + Math.sin(t * 1.9) * 1.2, 1.0, cz - 10] };
   });
   // S1 naive town: the slop throw
   dir.follow(T0(1), (t, u) => {
@@ -640,7 +649,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S2 low weave through the muddy maze
   dir.follow(T0(2), (t, u) => {
     const k = ease.linear(u), x = lerp(-28, 2, k), z = 40 + Math.sin(k * 5) * 3;
-    return { pos: [x, 2.0 + Math.sin(t * 3) * 0.2, z + 8], look: [x + 6, 0.8, z] };
+    return { pos: [x, 2.4 + Math.sin(t * 3) * 0.2, z + 7], look: [x + 6, 0.8, z - 2] };
   });
   // S3 grid draws (top-down)
   dir.follow(T0(3), (t, u) => {
@@ -660,7 +669,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(7), (t, u) => {
     const P = V3(HWELL.x, 0, HWELL.z), a = lerp(0.2, 1.6, ease.linear(u));
     const rise = ease.inOut(clamp((u - 0.42) / 0.58));
-    const r = lerp(5.2, 70, rise), y = lerp(2.8, 62, rise);
+    const r = lerp(5.2, 70, ease.in(rise) * 0.6 + rise * 0.4), y = lerp(2.8, 62, ease.out(rise));
     const look = V3(lerp(P.x, 0, rise), lerp(1.4, 0, rise), lerp(P.z, 10, rise));
     return { pos: [look.x + Math.sin(a) * r, y, look.z + Math.cos(a) * r], look: look.toArray() };
   });
@@ -690,20 +699,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [DRX - 4.2, 1.7, zc + 1.6], look: [DRX - 0.2, 0.75, zc] };
   });
   // S13 flood and platform
-  dir.follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-104, -94, k), lerp(11, 15, k), lerp(52, 40, k)], look: [-64, lerp(1.5, 4.5, k), lerp(26, 18, k)] }; });
+  dir.follow(T0(13), (t, u) => { const k = ease.linear(u); return { pos: [lerp(-92, -84, k), lerp(5, 11, k), lerp(64, 8, k)], look: [-66, lerp(2.0, 5.0, k), lerp(46, -8, k)] }; });
   // S14-S15 tank orbit
   dir.follow(T0(14), (t, u) => {
     const k = ease.linear(u), P = V3(BATH.x, ph(t) - 0.8, BATH.z), a = lerp(0.55, 1.9, k), r = lerp(15, 11.5, ease.inOut(k));
     return { pos: [P.x + Math.sin(a) * r, P.y + lerp(10, 7.5, k), P.z + Math.cos(a) * r], look: P.toArray() };
   });
   // S16 sand and diggers
-  dir.follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(-0.6, 0.1, k); const c = V3(-30, ph(t), -12); return { pos: [c.x + Math.sin(a) * lerp(30, 17, k), c.y + lerp(19, 9, k), c.z + Math.cos(a) * lerp(30, 17, k)], look: [c.x, c.y + 0.5, c.z] }; });
+  dir.follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(-0.6, 0.1, k); const c = V3(-30, ph(t), -12); return { pos: [c.x + Math.sin(a) * lerp(34, 17, k), c.y + lerp(24, 9, k), c.z + Math.cos(a) * lerp(34, 17, k)], look: [c.x, c.y + 0.5, c.z] }; });
   // S17 golden reveal orbit
   dir.follow(T0(17), (t, u) => { const k = ease.cruise(u), a = lerp(-0.25, 0.45, k), r = lerp(135, 112, k); return { pos: [Math.sin(a) * r, PHMAX + lerp(62, 50, k), Math.cos(a) * r], look: [0, PHMAX, -8] }; });
   // S18 Gus on the bath enclosure wall: camera pushes in alongside
   dir.follow(T0(18), (t, u) => {
     const k = ease.linear(u), G = GPL.clone(); G.y += ph(t) + 0.7 * GUS_F;
-    const a = lerp(-0.55, -0.4, k), d = lerp(8.0, 7.6, k), tc = V3(Math.sin(a), 0, Math.cos(a));
+    const d = lerp(8.0, 7.6, k), tc = finTC(t);
     const p = G.clone().addScaledVector(tc, d); p.y += 0.41 * d;
     const l = G.clone().addScaledVector(tc, -0.63 * d); l.y += 0.16 * d;
     return { pos: p.toArray(), look: l.toArray() };

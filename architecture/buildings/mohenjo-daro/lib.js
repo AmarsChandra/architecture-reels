@@ -135,7 +135,7 @@ export function groundTexture(seed = 3, base = '#cdb48c') {
   g.fillStyle = base; g.fillRect(0, 0, 256, 256);
   const R = RNG(seed);
   for (let k = 0; k < 90; k++) { g.fillStyle = `rgba(${150 + R() * 60},${120 + R() * 50},${80 + R() * 40},${0.25 + R() * 0.3})`; g.beginPath(); g.arc(R() * 256, R() * 256, 6 + R() * 22, 0, 7); g.fill(); }
-  for (let k = 0; k < 900; k++) { const v = R(); g.fillStyle = v < 0.5 ? 'rgba(90,70,45,0.55)' : 'rgba(245,230,200,0.6)'; g.fillRect(R() * 256, R() * 256, 1 + R() * 2.5, 1 + R() * 2.5); }
+  for (let k = 0; k < 1400; k++) { const v = R(); g.fillStyle = v < 0.5 ? 'rgba(80,60,40,0.75)' : 'rgba(250,238,210,0.8)'; g.fillRect(R() * 256, R() * 256, 1.5 + R() * 3, 1.5 + R() * 3); }
   for (let k = 0; k < 60; k++) { g.strokeStyle = 'rgba(110,130,60,0.6)'; g.lineWidth = 1.5; const x = R() * 256, y = R() * 256; for (let j = 0; j < 4; j++) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + (R() - 0.5) * 8, y - 4 - R() * 6); g.stroke(); } }
   return mkTex(c);
 }
@@ -160,4 +160,4 @@ export function waterTexture(seed = 6, base = '#5f9fb8', al = 1) {
   return mkTex(c);
 }
 // muddy brown flood/sludge water
-export function mudWaterTexture(seed = 9) { return waterTexture(seed, '#8f7550', 0.45); }
+export function mudWaterTexture(seed = 9) { return waterTexture(seed, '#8f7550', 0.75); }

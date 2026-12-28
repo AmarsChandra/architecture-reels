@@ -255,13 +255,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   const hookSpray = new THREE.Group(); scene.add(hookSpray);
   const hsd = []; const rh = rng(17);
-  for (let n = 0; n < 340; n++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.8), rainMat); hookSpray.add(m); hsd.push({ m, x: (rh() < 0.5 ? -1 : 1) * (0.8 + rh() * 6), y: -4.5 + rh() * 5, ph: rh() }); }
+  for (let n = 0; n < 650; n++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.8), rainMat); hookSpray.add(m); hsd.push({ m, x: (rh() < 0.5 ? -1 : 1) * (0.8 + rh() * 6), y: -4.5 + rh() * 5, ph: rh() }); }
   const hookGulls = [];
-  for (let n = 0; n < 7; n++) {
+  for (let n = 0; n < 12; n++) {
     const g = new THREE.Group(); hookSpray.add(g);
     kit.box(g, [0.38, 0.32, 1.2], 0xf6f6f2, [0, 0, 0], { center: true }); kit.box(g, [0.24, 0.12, 0.3], 0xf2b632, [0, 0, -0.7], { center: true });
     const wl = []; for (const sd of [1, -1]) { const pv = new THREE.Group(); pv.position.set(0.18 * sd, 0.1, 0); g.add(pv); const w = kit.box(pv, [1.4, 0.05, 0.55], 0xe9e9e4, [0.7 * sd, 0, 0], { center: true }); w.castShadow = false; pv.userData.sd = sd; wl.push(pv); }
-    hookGulls.push({ g, wl, x: [-2.6, 2.2, -1.2, 3.0, -3.2, 1.0, 0.2][n], y: [0.9, 1.6, -0.6, 0.4, 2.0, 1.2, -1.2][n], ph: n / 7 });
+    hookGulls.push({ g, wl, x: [-2.6, 2.2, -1.2, 3.0, -3.2, 1.0, 0.2, -1.8, 2.8, -3.6, 1.6, -0.6][n], y: [0.9, 1.6, -0.6, 0.4, 2.0, 1.2, -1.2, 2.4, -0.2, 0.2, 2.6, 1.8][n], ph: n / 12 });
   }
   // ---------------- Gus (gag + ending) ----------------
   const gusYaw = new THREE.Group(); scene.add(gusYaw);
@@ -500,14 +500,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera));
   const B = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
-  dir.follow(0, (t, u) => { const d = ease.out(clamp(t / 1.5)), x = lerp(-178, -35, u * 0.85 + ease.out(u) * 0.15), bob = d * Math.sin(t * 7) * 0.9; return { pos: [x, lerp(48, 2.3, d) + bob, lerp(40, 22, d)], look: [x + lerp(22, 60, d), lerp(0, 1.5, d) + Math.sin(t * 7 + 0.8) * 2.2 * d, lerp(22, 14, d) + 26 * Math.sin(t * 3.6) * d] }; }, 58)        // S0 dive to the sea, skim past boats
+  dir.follow(0, (t, u) => { const d = ease.out(clamp(t / 1.1)), x = lerp(-178, -35, u * 0.85 + ease.out(u) * 0.15), bob = d * Math.sin(t * 7) * 0.9; return { pos: [x, lerp(48, 2.3, d) + bob, lerp(40, 22, d)], look: [x + lerp(22, 60, d), lerp(0, 1.5, d) + Math.sin(t * 7 + 0.8) * 2.2 * d, lerp(22, 14, d) + 30 * Math.sin(t * 4.6) * d] }; }, 58)        // S0 dive to the sea, skim past boats
     .follow(T0(1), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-70, -14, k), lerp(2.5, 7, k), lerp(40, 22, k)], look: [lerp(-20, 0, k), lerp(8, 18, k), 0] }; })                                        // S1 high bridge rises, ship under
     .follow(T0(2), (t, u) => {                                                                                                                                                                                      // S2-S3 steep ramp, then the long ramps
       const k = sm(0.47, 1, u), u2 = clamp(u * 2.1), tp = nTrain.g.position, a = [tp.x + lerp(-16, 18, u2), tp.y + lerp(10, 6, u2), lerp(22, 12, u2)], b = [lerp(50, 30, k), lerp(46, 80, k), lerp(46, 70, k)];
       const la = [tp.x - 4, tp.y + 1, 0], lb = [lerp(600, 1600, k), 0, 0];
       return { pos: B(a, b, k), look: B(la, lb, k) };
     })
-    .follow(T0(4), (t, u) => { const a = lerp(-0.2, 1.7, u), r = lerp(46, 34, u); return { pos: [Math.sin(a) * r, lerp(14, 7, u), Math.cos(a) * r], look: [0, lerp(14, 4, u), 0] }; })                              // S4 sink to low, span glows
+    .follow(T0(4), (t, u) => { const a = lerp(-0.25, 1.25, u), r = lerp(46, 38, u); return { pos: [Math.sin(a) * r, lerp(14, 7, u), Math.cos(a) * r], look: [0, lerp(14, 4, u), 0] }; })                              // S4 sink to low, span glows
     .follow(T0(5), (t, u) => { const k = ease.inOut(u) * 0.5 + u * 0.5; return { pos: [lerp(-150, -55, k), 5.8, 5.5], look: [lerp(-120, -10, k), 4.2, -1] }; })                                         // S5 along the 1914 girders
     .follow(T0(6), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-27, -20, k), lerp(4.5, 9, k), lerp(11, 16, k)], look: [lerp(-36, -24, k), lerp(3, 12, k), 0] }; })                                             // S6 the rolling heel
     .follow(T0(7), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-30, -45, k), lerp(7.8, 6.6, k), lerp(11.5, 8.5, k)], look: [lerp(-37, -41, k), 5.0, 3.8] }; })                                              // S7 crank crew
@@ -534,7 +534,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const d = lerp(17, 15.5, u), a = lerp(Math.PI + 0.75, Math.PI - 0.05, u), c = new THREE.Vector3(GT.x, GT.y + 1.15, GT.z);
       return { pos: [c.x + Math.sin(a) * d, c.y + 0.6, c.z + Math.cos(a) * d], look: [c.x, c.y + 0.31 * d, c.z] };
     });
-  { const ap = dir.apply; dir.apply = t => { const i = ap(t); if (t < T0(1)) camera.rotateZ(0.22 * Math.sin(t * 3.6 + 0.9) * clamp(t / 1.2)); return i; }; }
+  { const ap = dir.apply; dir.apply = t => { const i = ap(t); if (t < T0(1)) camera.rotateZ(0.3 * Math.sin(t * 4.6 + 0.9) * clamp(0.4 + t)); return i; }; }
   dir.punch([wSea, wHigh, wGently, wCost, wMove, w1914, wHeel, w16, w45, wCyc, w1964, wHeld, wCentury, w2km, w99, w70, w17, w6, wFirst, wLimbo, wLayer, w2025, w3m, T0(18) + 0.3].map(t => ({ t, amount: 6 })));
 
   // sound cues
@@ -552,7 +552,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     huds.forEach(h => { if (!h.o.visible) return; h.o.position.copy(camera.position).addScaledVector(fwd, Dd).addScaledVector(up, h.y * Dd * tanV).addScaledVector(right, h.x * Dd * tanH); });
     if (nextB.visible) nextB.position.copy(gusEnd.position).add(new THREE.Vector3(0, 2.6, 0)).addScaledVector(right, 1.6);
     hookSpray.visible = t < T0(1);
-    if (hookSpray.visible) { hookSpray.position.copy(camera.position); hookSpray.quaternion.copy(camera.quaternion); hsd.forEach(d => { const u = (t * 1.9 + d.ph) % 1; d.m.position.set(d.x * (0.3 + u), d.y + 1.2 * Math.sin(u * Math.PI), -24 + 21.5 * u); }); hookGulls.forEach(g => { const u = (t * 0.55 + g.ph) % 1; g.g.position.set(g.x * (0.6 + 0.6 * u), g.y + Math.sin(t * 3 + g.ph * 6) * 0.3, -26 + 27 * u); g.g.rotation.set(0, Math.PI, Math.sin(t * 2 + g.ph * 9) * 0.3); g.wl.forEach(w => (w.rotation.z = w.userData.sd * Math.sin(t * 11 + g.ph * 7) * 0.8)); }); }
+    if (hookSpray.visible) { hookSpray.position.copy(camera.position); hookSpray.quaternion.copy(camera.quaternion); hsd.forEach(d => { const u = (t * 2.4 + d.ph) % 1; d.m.position.set(d.x * (0.3 + u), d.y + 1.2 * Math.sin(u * Math.PI), -24 + 21.5 * u); }); hookGulls.forEach(g => { const u = (t * 0.55 + g.ph) % 1; g.g.position.set(g.x * (0.6 + 0.6 * u), g.y + Math.sin(t * 3 + g.ph * 6) * 0.3, -26 + 27 * u); g.g.rotation.set(0, Math.PI, Math.sin(t * 2 + g.ph * 9) * 0.3); g.wl.forEach(w => (w.rotation.z = w.userData.sd * Math.sin(t * 11 + g.ph * 7) * 0.8)); }); }
     if (rain.visible) {
       rain.position.copy(camera.position); rain.quaternion.copy(camera.quaternion);
       drops.forEach(d => { const u = (t * 2.2 + d.ph) % 1; d.m.position.set(d.x * (0.4 + 0.6 * (-d.z / 24)), 9 - 18 * u, d.z); d.m.rotation.z = 0.3; });

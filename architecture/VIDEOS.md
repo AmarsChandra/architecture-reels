@@ -1,6 +1,6 @@
 # All videos
 
-448 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+449 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -338,6 +338,7 @@
 | [Rolex Learning Center](videos/rolex-learning-center.mp4) | Lausanne | 2010 | 80 s | [source](buildings/rolex-learning-center/) |
 | [The Rolling Bridge](videos/rolling-bridge.mp4) | London (Paddington Basin) | 2004 | 75 s | [source](buildings/rolling-bridge/) |
 | [Royal Albert Hall](videos/royal-albert-hall.mp4) | London, United Kingdom | 1871 | 71 s | [source](buildings/royal-albert-hall/) |
+| [Royal Crescent](videos/royal-crescent-bath.mp4) | Bath, England | 1774 | 79 s | [source](buildings/royal-crescent-bath/) |
 | [Rundetaarn (Round Tower)](videos/rundetaarn.mp4) | Copenhagen | (not spoken; tower completed 1642) | 79 s | [source](buildings/rundetaarn/) |
 | [Ryugyong Hotel](videos/ryugyong-hotel.mp4) | Pyongyang | 1987 | 76 s | [source](buildings/ryugyong-hotel/) |
 | [Sacsayhuamán](videos/sacsayhuaman.mp4) | Cusco | 1440 | 80 s | [source](buildings/sacsayhuaman/) |

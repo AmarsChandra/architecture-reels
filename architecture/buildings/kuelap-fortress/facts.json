@@ -1,0 +1,26 @@
+{
+ "building": "Kuelap (Kuélap), walled settlement of the Chachapoya",
+ "city": "Amazonas region, northern Peru (above the Utcubamba valley, near Chachapoyas)",
+ "architect": "Chachapoya builders",
+ "year": "earliest dates around AD 500 (main entrance); most construction around AD 800 and later",
+ "facts": [
+  {"claim": "Kuelap sits on a limestone ridge above the Utcubamba valley at about 3,000 m above sea level", "value": 3000, "source": "https://www.historytoday.com/archive/history-matters/story-perus-cloud-warriors; https://www.lonelyplanet.com/pois/1408541"},
+  {"claim": "The walled platform is about 584 m long north to south and up to 110 m wide; often described as roughly 600 m long", "value": 584, "source": "https://www.wikiwand.com/en/articles/Kuelap; https://www.ancient-history-sites.com/?p=122991"},
+  {"claim": "Spoken rounding: 'about six hundred metres long' for 584 m", "value": 600, "derived": true, "source": "derived from 584 m (Wikipedia/Wikiwand)"},
+  {"claim": "The limestone perimeter walls enclose about 600,000 cubic metres of stone and clay fill that form a level surface for hundreds of stone structures (an artificial platform)", "value": 600000, "source": "https://www.preprints.org/manuscript/202401.0341 (2024 preprint on La Fortaleza de Kuelap); https://www.wikiwand.com/en/articles/Kuelap (artificial platform, drainage)"},
+  {"claim": "Outer walls rise up to about 19 m high (sources range 18.5 to 20 m)", "value": 19, "source": "https://www.wikiwand.com/en/articles/Kuelap; https://www.historytoday.com/archive/history-matters/story-perus-cloud-warriors (20 m)"},
+  {"claim": "Three entrances: two through the eastern wall and one through the western wall", "value": 3, "source": "https://www.lonelyplanet.com/pois/1408541; https://www.wikiwand.com/en/articles/Kuelap"},
+  {"claim": "Each entrance corridor narrows (funnel/trapezoid) until only one person can pass at a time", "value": 1, "source": "https://www.wikiwand.com/en/articles/Kuelap; https://www.lonelyplanet.com/pois/1408541"},
+  {"claim": "All but five of the 421 structures in the site are circular; over 400 round buildings", "value": 421, "source": "https://www.wikiwand.com/en/articles/Kuelap; https://www.lonelyplanet.com/pois/1408541"},
+  {"claim": "Spoken: 'over four hundred round stone houses' (416 circular of 421)", "value": 400, "derived": true, "source": "derived from 421 structures minus 5 non-circular"},
+  {"claim": "Some circular walls carry rhomboid (diamond) and zigzag friezes, with projecting cornices that protected them from rain", "source": "https://www.wikiwand.com/en/articles/Kuelap"},
+  {"claim": "The round buildings were covered with steep, conical thatched roofs", "source": "https://www.lonelyplanet.com/pois/1408541; https://popular-archaeology.com/article/warriors-of-the-clouds-kuelap-a-chachapoya-citadel/"},
+  {"claim": "Radiocarbon dating: most dates around AD 800, the main entrance about AD 500; other sources give a 6th-century AD start", "value": 500, "source": "https://www.pbs.org/wnet/secrets/carthages-lost-warriors-video-kuelap-the-giant-fortress-built-by-the-chachapoya/1159; https://www.wikiwand.com/en/articles/Kuelap"},
+  {"claim": "Spoken: building began 'about fifteen hundred years ago' (AD 500 to 2026 = about 1,526 years)", "value": 1500, "derived": true, "source": "derived from the AD 500 date above"},
+  {"claim": "Kuelap predates Machu Picchu by centuries (History Today: at least 700 years; National Geographic: almost a millennium older)", "source": "https://www.historytoday.com/archive/history-matters/story-perus-cloud-warriors; https://www.nationalgeographic.com/travel/best-of-the-world-2027/article/kuelap-peru"},
+  {"claim": "Often nicknamed 'the Machu Picchu of the north' (not spoken in the script)", "source": "https://www.abc.com.py/viajes/kuelap-el-machu-picchu-del-norte-1730289.html; https://www.lonelyplanet.com/pois/1408541"},
+  {"claim": "Peru's first cable-car system, from Nuevo Tingo in the valley up to Kuelap, opened in March 2017", "value": 2017, "source": "https://andina.pe/ingles/noticia-president-kuczynski-opens-perus-first-cablecar-system-in-kuelap-656244.aspx"},
+  {"claim": "The cable-car ride is about 4 km and takes about 20 minutes", "value": 20, "source": "https://andina.pe/ingles/noticia-peru-cablecar-system-to-bring-over-75000-visitors-to-kuelap-in-2017-656292.aspx; https://www.fertur-travel.com/blog/wp-content/uploads/2017/01/infographic-KUELAP-telecabinas-english-info.pdf"},
+  {"claim": "Partly obstructed drainage lets water pressure push on the artificial platform and loosen facing stones (wet climate)", "source": "https://www.wikiwand.com/en/articles/Kuelap"}
+ ]
+}
