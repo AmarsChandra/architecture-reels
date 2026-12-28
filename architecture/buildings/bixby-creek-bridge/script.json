@@ -1,0 +1,79 @@
+{
+ "slug": "bixby-creek-bridge",
+ "title": "How Bixby Creek Bridge was designed",
+ "sentences": [
+  {
+   "text": "You need a road across a canyon so deep the old road ducked inland, and winter cut it off.",
+   "visual": "dive over the cliff edge into the canyon, surf below; old dirt road loops inland, car stuck in mud with spinning wheels"
+  },
+  {
+   "text": "It meets the ocean right here, and your road must cross about eighty five metres up.",
+   "visual": "camera rises up the canyon from the beach, a height rod grows to the rim, label 85 m"
+  },
+  {
+   "text": "So you start simple, and fill the whole canyon to the brim with dirt.",
+   "visual": "dump trucks tip dirt, an earth embankment rises up the canyon"
+  },
+  {
+   "text": "Small problem: the creek still needs to reach the sea, so your pile becomes a dam.",
+   "visual": "water rises behind the embankment into a lake, label DAM?"
+  },
+  {
+   "text": "Trouble is, a steel bridge costs more to build and maintain, and clashes with the rock.",
+   "visual": "dirt sinks, a steel truss slides across the canyon, rust blotches creep over it, price label climbs"
+  },
+  {
+   "text": "Easy fix: reinforced concrete, cheaper here and almost the colour of the cliffs.",
+   "visual": "steel drops away, concrete-coloured swatch matches the cliff rock"
+  },
+  {
+   "text": "Here's the twist: hang a chain across the canyon, flip it over, and you get the perfect arch.",
+   "visual": "a bead chain sags between the rims, then swings over and up into an arch curve"
+  },
+  {
+   "text": "That shape only gets squeezed, which concrete loves, so one arch about a hundred metres wide leaps the canyon.",
+   "visual": "beads squash together as the curve hardens into a concrete arch, camera flies under it, label 100 m"
+  },
+  {
+   "text": "Then slim columns stand on its back and hold the road dead flat.",
+   "visual": "vertical columns pop up from the arch, the deck slides across on top"
+  },
+  {
+   "text": "But wet concrete needs a mould, and out here there's only air.",
+   "visual": "arch vanishes, empty canyon, a dangling bucket of concrete over the void"
+  },
+  {
+   "text": "So crews first build a giant timber scaffold, from three hundred thousand board feet of fir.",
+   "visual": "timber lattice tower stacks up floor by floor from the creek bed, workers on each level"
+  },
+  {
+   "text": "Now the fun part: concrete flies across in buckets on a cable, about ninety metres up.",
+   "visual": "buckets zip along a high cable and tip concrete onto the scaffold"
+  },
+  {
+   "text": "Eight hundred and twenty five truckloads later, the scaffold comes down.",
+   "visual": "truck convoy counter, scaffold timbers drop away under the finished arch"
+  },
+  {
+   "text": "Gus the pigeon skips the view and surfs under the arch on a plank, as sea lions applaud.",
+   "visual": "Gus surfing a wave on a plank under the arch, sea lions on rocks flapping flippers"
+  },
+  {
+   "text": "For the grand finale, it opens in nineteen thirty two, for under two hundred thousand dollars.",
+   "visual": "ribbon on the deck, label 1932, cars start crossing"
+  },
+  {
+   "text": "Decades later it's stiffened for earthquakes, and drivers still pull over just to stare.",
+   "visual": "ground shakes, bridge holds; cars parked at the viewpoint, people with cameras"
+  },
+  {
+   "text": "And that, my friend, is how you design Bixby Creek Bridge in Big Sur.",
+   "visual": "golden hour hero shot of the arch over the surf, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on the viewpoint wall, camera moving toward him, Next? bubble"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "building": "Bixby Creek Bridge",
+ "city": "Big Sur, California",
+ "architect": "California Division of Highways (state bridge department)",
+ "year": 1932,
+ "facts": [
+  {"claim": "Before the bridge, the coast route had to swing inland around the deep Bixby Creek canyon on the Old Coast Road, which was often impassable in winter, leaving Big Sur residents virtually cut off", "source": "https://en.wikipedia.org/wiki/Bixby_Bridge ; https://en.wikipedia.org/wiki/Old_Coast_Road_(Big_Sur)"},
+  {"claim": "The bridge crosses the canyon at the mouth of Bixby Creek where it meets the Pacific Ocean", "source": "https://en.wikipedia.org/wiki/Bixby_Bridge"},
+  {"claim": "Structure height about 280 ft (85.3 m) above the creek (Wikipedia gives 260 ft / 79 m clearance below the deck); script says 'about 85 metres up'", "value": 85, "derived": true, "source": "https://info.mysticstamp.com/bixby-creek-bridge-opens_tdih/ ; https://www.enr.com/blogs/18-crossing-that-bridge-when-we-come-to-it/post/15814-bixby-canyon-bridge-at-dusk"},
+  {"claim": "Reinforced-concrete open-spandrel arch bridge; vertical spandrel columns carry the deck on the arch", "source": "https://en.wikipedia.org/wiki/Bixby_Bridge"},
+  {"claim": "Concrete was chosen to reduce construction and maintenance costs, and so the bridge would match the colour of the surrounding natural rock", "source": "https://www.enr.com/blogs/18-crossing-that-bridge-when-we-come-to-it/post/15814-bixby-canyon-bridge-at-dusk ; https://info.mysticstamp.com/bixby-creek-bridge-opens_tdih/"},
+  {"claim": "Main arch span reported as 320 ft (98 m) by several sources and 360 ft (110 m) by Wikipedia; script hedges as 'about a hundred metres'", "value": 100, "derived": true, "source": "https://info.mysticstamp.com/bixby-creek-bridge-opens_tdih/ ; https://en.wikipedia.org/wiki/Bixby_Bridge"},
+  {"claim": "Total length 714 ft (218 m)", "value": 714, "source": "https://info.mysticstamp.com/bixby-creek-bridge-opens_tdih/"},
+  {"claim": "Timber falsework of more than 300,000 board feet of Douglas fir, about 250 ft high, built from the canyon floor; took about two months because of high winds and loads", "value": 300000, "source": "https://en.wikipedia.org/wiki/Bixby_Bridge ; https://issuu.com/byways/docs/byways_vol_39_issue_6_2022_pub_2/s/17714377"},
+  {"claim": "Concrete was carried across the canyon on platforms in slings hung from a cable about 300 ft (91 m) above the creek; script says 'about 90 metres up'", "value": 90, "derived": true, "source": "https://en.wikipedia.org/wiki/Bixby_Bridge"},
+  {"claim": "825 trucks brought in 6,600 cubic yards of concrete and 600,000 pounds of reinforcing steel", "value": 825, "source": "https://en.wikipedia.org/wiki/Bixby_Bridge ; https://info.mysticstamp.com/bixby-creek-bridge-opens_tdih/"},
+  {"claim": "Construction began August 1931; completed October 15, 1932; dedicated/opened November 27, 1932", "value": 1932, "source": "https://en.wikipedia.org/wiki/Bixby_Bridge ; https://info.mysticstamp.com/wp-content/uploads/11-27-1932-Bixby-Bridge.pdf"},
+  {"claim": "Cost $199,861, i.e. under $200,000", "value": 199861, "source": "https://en.wikipedia.org/wiki/Bixby_Bridge ; https://noehill.com/monterey/poi_bixby_bridge.asp"},
+  {"claim": "Rounded: under 200,000 dollars", "value": 200000, "derived": true, "source": "derived from the $199,861 cost"},
+  {"claim": "Seismically retrofitted starting in the 1990s (Caltrans Phase II seismic retrofit program; sources give 1996 start or 1998-2000 work)", "source": "https://en.wikipedia.org/wiki/Bixby_Bridge ; https://trid.trb.org/View/645408"},
+  {"claim": "One of the most photographed bridges on the California coast; drivers stop at turnouts to view it", "source": "https://www.lonelyplanet.com/usa/attractions/bixby-bridge/a/poi-sig/1470617/361720"},
+  {"claim": "General engineering principle: an inverted hanging chain (catenary) gives an arch shape that carries its own weight in pure compression; concrete is strong in compression", "source": "general structural engineering (Hooke's hanging-chain principle)"}
+ ]
+}

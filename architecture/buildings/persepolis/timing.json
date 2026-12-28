@@ -1,5 +1,5 @@
 {
- "duration": 83.369,
+ "duration": 80.001,
  "sentences": [
   {
    "i": 0,
@@ -16,121 +16,109 @@
   {
    "i": 2,
    "t0": 7.921,
-   "t1": 10.787,
-   "text": "Small problem. The ground slopes, and nothing lines up."
+   "t1": 11.804,
+   "text": "Small problem. The ground slopes, the rock sticks out, and nothing lines up."
   },
   {
    "i": 3,
-   "t0": 10.907,
-   "t1": 14.833,
+   "t0": 11.924,
+   "t1": 15.85,
    "text": "Easy fix. You build a terrace about the size of seventeen football pitches."
   },
   {
    "i": 4,
-   "t0": 14.953,
-   "t1": 17.649,
-   "text": "Half is cut from the mountain, half built up with stone."
+   "t0": 15.97,
+   "t1": 19.445,
+   "text": "Half is cut from the mountain, and half is built up with stone blocks."
   },
   {
    "i": 5,
-   "t0": 17.769,
-   "t1": 21.234,
+   "t0": 19.565,
+   "t1": 23.03,
    "text": "Trouble is, those walls hold back tons of fill, with no mortar."
   },
   {
    "i": 6,
-   "t0": 21.354,
-   "t1": 25.213,
+   "t0": 23.15,
+   "t1": 27.009,
    "text": "So each block is cut to fit like a puzzle, then locked with iron clamps."
   },
   {
    "i": 7,
-   "t0": 25.333,
-   "t1": 26.874,
-   "text": "But your guests still need a way up."
+   "t0": 27.129,
+   "t1": 32.717,
+   "text": "For guests, you add a double staircase: one hundred and eleven steps, each about ten centimetres high."
   },
   {
    "i": 8,
-   "t0": 26.994,
-   "t1": 32.505,
-   "text": "So you add a grand double staircase, one hundred and eleven steps, each about ten centimetres high."
+   "t0": 32.837,
+   "t1": 37.016,
+   "text": "Some say it's gentle enough for horses, others say it's for gliding up in robes."
   },
   {
    "i": 9,
-   "t0": 32.625,
-   "t1": 37.537,
-   "text": "Some say that's gentle enough to ride up on horseback, others say it's for gliding up in robes."
-  },
-  {
-   "i": 10,
-   "t0": 37.657,
-   "t1": 41.518,
+   "t0": 37.136,
+   "t1": 40.997,
    "text": "Gus the pigeon tests the horse theory, and prances up like a royal stallion."
   },
   {
-   "i": 11,
-   "t0": 41.638,
-   "t1": 45.695,
-   "text": "Now the fun part. Up top, you raise a hall with seventy two stone columns."
+   "i": 10,
+   "t0": 41.117,
+   "t1": 44.576,
+   "text": "Now the fun part. You raise a hall with seventy two stone columns."
   },
   {
-   "i": 12,
-   "t0": 45.815,
-   "t1": 49.372,
+   "i": 11,
+   "t0": 44.696,
+   "t1": 48.253,
    "text": "Each stands around twenty metres tall, slim enough to keep the hall open."
   },
   {
+   "i": 12,
+   "t0": 48.373,
+   "t1": 51.813,
+   "text": "But stone beams spanning that far would simply crack under their own weight."
+  },
+  {
    "i": 13,
-   "t0": 49.492,
-   "t1": 52.07,
-   "text": "But stone beams that long would crack under their own weight."
+   "t0": 51.933,
+   "t1": 55.965,
+   "text": "So the roof is cedar, resting between back to back bull heads on every column."
   },
   {
    "i": 14,
-   "t0": 52.19,
-   "t1": 55.933,
-   "text": "So the roof is cedar, and each column ends in two back to back bulls."
-  },
-  {
-   "i": 15,
-   "t0": 56.053,
-   "t1": 58.461,
-   "text": "The beams sit right in the saddle between their heads."
-  },
-  {
-   "i": 16,
-   "t0": 58.581,
-   "t1": 61.745,
+   "t0": 56.085,
+   "t1": 59.249,
    "text": "Here's the twist. Every storm floods the roofs and the terrace."
   },
   {
-   "i": 17,
-   "t0": 61.865,
-   "t1": 65.888,
+   "i": 15,
+   "t0": 59.369,
+   "t1": 63.392,
    "text": "So you hide about two kilometres of channels underneath, some cut into the rock."
   },
   {
-   "i": 18,
-   "t0": 66.008,
-   "t1": 71.216,
+   "i": 16,
+   "t0": 63.512,
+   "t1": 68.72,
    "text": "For the grand finale, you carve processions on the stairs: twenty three delegations bringing gifts."
   },
   {
-   "i": 19,
-   "t0": 71.336,
-   "t1": 75.909,
-   "text": "It burned in three hundred and thirty BC, yet the terrace and some columns still stand."
+   "i": 17,
+   "t0": 68.84,
+   "t1": 72.54,
+   "text": "It burned in three hundred and thirty BC, but the terrace still stands."
   },
   {
-   "i": 20,
-   "t0": 76.029,
-   "t1": 79.101,
+   "i": 18,
+   "t0": 72.66,
+   "t1": 75.733,
    "text": "And that, my friend, is how you design Persepolis in Iran."
   },
   {
-   "i": 21,
-   "t0": 79.221,
-   "t1": 82.549,
+   "i": 19,
+   "t0": 75.853,
+   "t1": 79.181,
    "text": "Follow, and Gus picks the next building."
   }
  ]

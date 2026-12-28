@@ -19,7 +19,7 @@
    "visual": "terrace slab extrudes out of the ground against the mountain; label ≈ 17 PITCHES"
   },
   {
-   "text": "Half is cut from the mountain, and half is built up with stone.",
+   "text": "Half is cut from the mountain, and half is built up with stone blocks.",
    "visual": "cutaway: rock part and built part colour coded; labels CUT / BUILT"
   },
   {
@@ -31,7 +31,7 @@
    "visual": "polygonal blocks slide together, dovetail clamps drop in, glow; label IRON CLAMPS"
   },
   {
-   "text": "But guests need a way up, so you add a double staircase: one hundred and eleven steps, each about ten centimetres high.",
+   "text": "For guests, you add a double staircase: one hundred and eleven steps, each about ten centimetres high.",
    "visual": "crowd at the foot of the wall; double stair rises step by step; labels 111 STEPS, 10 CM"
   },
   {
@@ -51,11 +51,11 @@
    "visual": "vertical rise up one column from base to capital; label ≈ 20 M"
   },
   {
-   "text": "But stone beams spanning that far would crack under their own weight.",
+   "text": "But stone beams spanning that far would simply crack under their own weight.",
    "visual": "stone beam across columns cracks and falls; label STONE BEAM?"
   },
   {
-   "text": "So the roof is cedar, and each column ends in two back to back bull heads, cradling the beams between them.",
+   "text": "So the roof is cedar, resting between back to back bull heads on every column.",
    "visual": "double bull capitals pop on top; cedar beams drop into the saddle between the heads; labels CEDAR ROOF, BULL CAPITAL"
   },
   {
@@ -71,8 +71,8 @@
    "visual": "low tracking shot along relief frieze, little figures marching with gifts; label 23 DELEGATIONS"
   },
   {
-   "text": "It burned in three hundred and thirty BC, but the terrace and some columns still stand.",
-   "visual": "roof fades away leaving columns standing on terrace"
+   "text": "It burned in three hundred and thirty BC, but the terrace still stands.",
+   "visual": "roof fades away leaving the terrace and a few columns standing"
   },
   {
    "text": "And that, my friend, is how you design Persepolis in Iran.",

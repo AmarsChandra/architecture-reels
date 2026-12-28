@@ -1,0 +1,91 @@
+{
+ "slug": "dom-luis-bridge-porto",
+ "title": "How the Dom Luís I Bridge was designed",
+ "sentences": [
+  {
+   "text": "You need one bridge for two cliff towns: busy quays below, busy streets on top.",
+   "visual": "hook: fast low fly up the Douro gorge between stacked cliff towns, boats and quay crowds, camera rises up the cliff face to the rooftops",
+   "say": "You need one bridge for two cliff towns: busy keys below, busy streets on top."
+  },
+  {
+   "text": "So you start simple, with one flat bridge, right down by the water.",
+   "visual": "low flat deck slides across the river, cars roll on"
+  },
+  {
+   "text": "Small problem, everyone up top must zigzag down to cross.",
+   "visual": "walkers trudge down zigzag stairs from the cliff top, sweat bubble"
+  },
+  {
+   "text": "But the old suspension bridge here is already jammed with traffic.",
+   "visual": "old suspension bridge sags and wobbles under a queue of carts and cars, honk bubble"
+  },
+  {
+   "text": "So you go big: one iron arch, a hundred and seventy two metres across.",
+   "visual": "iron arch ribs sweep across the gorge, 172 M label"
+  },
+  {
+   "text": "Here's the twist: one arch, two roads, stacked on top of each other.",
+   "visual": "two road decks slide in: one low, one high, the arch between"
+  },
+  {
+   "text": "The bottom deck hangs from the arch, just above the water, linking the quays.",
+   "say": "The bottom deck hangs from the arch, just above the water, linking the keys.",
+   "visual": "hangers drop from the arch, lower deck lifts in on them, boats pass under"
+  },
+  {
+   "text": "The top deck rides on the arch's back, linking the cliff tops.",
+   "visual": "upper deck lowers onto the crown, rooftop walkers stroll straight across"
+  },
+  {
+   "text": "The arch stands about forty five metres tall, like fifteen storeys.",
+   "visual": "stack of fifteen floor slabs rises beside the arch, 45 M label"
+  },
+  {
+   "text": "Trouble is, the top deck runs three hundred and ninety five metres, over twice the arch.",
+   "visual": "upper deck stretches out past both ends of the arch, ends droop, 395 M label"
+  },
+  {
+   "text": "Easy fix: tall iron towers march up both cliffs to carry the ends.",
+   "visual": "lattice iron towers grow up from the slopes under the deck ends"
+  },
+  {
+   "text": "In total, about three thousand tonnes, as heavy as two thousand cars.",
+   "visual": "giant scale: bridge on one side, a mountain of cars on the other, 3,000 T label"
+  },
+  {
+   "text": "Its designer, Théophile Seyrig, had worked with Eiffel on an arch just upstream.",
+   "say": "Its designer, Tay-oh-feel Say-reeg, had worked with Eiffel on an arch just upstream.",
+   "visual": "camera swings upstream to a second slender iron arch with a steam train crossing"
+  },
+  {
+   "text": "Now the fun part: light rail trains and walkers share the top deck.",
+   "visual": "light-rail train glides across the top deck, crowds walking beside it"
+  },
+  {
+   "text": "Below, cars, buses and cyclists rumble past the cafes.",
+   "visual": "lower deck traffic and cyclists, cafe umbrellas on the quay"
+  },
+  {
+   "text": "Gus skips the stairs and tightrope walks up the arch, with a tiny umbrella.",
+   "visual": "Gus on the arch rib, little umbrella, wobbling as he climbs the curve"
+  },
+  {
+   "text": "At the top, a tram full of passengers presses to the windows and applauds.",
+   "visual": "Gus arrives at the top deck, tram stops, passengers clap, Gus bows, bravo bubble"
+  },
+  {
+   "text": "For the grand finale, it opens in eighteen eighty six, and the old bridge comes down.",
+   "visual": "opening crowds pour onto the deck, old suspension bridge sinks away, 1886 label"
+  },
+  {
+   "text": "And that, my friend, is how you design the Dom Luís I Bridge in Porto.",
+   "say": "And that, my friend, is how you design the Dom Loo-eesh the First Bridge in Porto.",
+   "visual": "golden hour hero shot rising up the arch, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on the top deck railing, Next? bubble, camera moving in"
+  }
+ ]
+}
