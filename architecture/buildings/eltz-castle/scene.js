@@ -134,13 +134,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const H = castleHills.reduce((b, h) => (Math.abs(h.x - x) < Math.abs(b.x - x) ? h : b), castleHills[0]);
     const top = H.h * 0.82, cx = H.x + (x - H.x) * 0, cz = H.z + H.r * 0.1;
     const yTop = H.h * (1 - Math.hypot(cx - H.x, cz - H.z) / H.r) - 0.5;
-    const g = new THREE.Group(); g.position.set(cx, yTop - 2.5, cz); scene.add(g);
+    const g = new THREE.Group(); g.position.set(cx, yTop - 6, cz); scene.add(g);
     const lower = [], upper = [];
     const sc = n === 0 ? 1.6 : 1.4;
     // walls: square ring
     for (const [w, d, x2, z2] of [[30, 3, 0, 15], [30, 3, 0, -15], [3, 30, 15, 0], [3, 30, -15, 0]]) {
       lower.push(kit.box(g, [w * sc, 8 * sc, d * sc], stoneC, [x2 * sc, 0, z2 * sc]));
-      for (let k = -2; k <= 2; k++) upper.push(kit.box(g, w > d ? [2.4, 2, d * sc + 0.2] : [d * sc + 0.2, 2, 2.4], stoneC, w > d ? [k * 6 * sc, 8 * sc, z2 * sc] : [x2 * sc, 8 * sc, k * 6 * sc]));
+      for (let k = -2; k <= 2; k++) upper.push(kit.box(g, w > d ? [2.4, 2, d * sc + 0.2] : [w * sc + 0.2, 2, 2.4], stoneC, w > d ? [k * 6 * sc, 8 * sc, z2 * sc] : [x2 * sc, 8 * sc, k * 6 * sc]));
     }
     // keep + corner towers with roofs
     lower.push(kit.box(g, [11 * sc, 16 * sc, 11 * sc], 0xb8ac96, [2, 0, -2]));
@@ -566,7 +566,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18: Gus on the parapet, camera gliding alongside (constant distance, no push)
   const gc = new THREE.Vector3(GF.x, GF.y + 0.86 * GS, GF.z);
   dir.follow(T0(18), (t, u) => {
-    const a = lerp(-0.45, 0.6, u), d = lerp(3.75, 3.6, u);
+    const a = lerp(-0.45, 0.6, u), d = 3.7;
     const pos = [gc.x + Math.sin(a) * d, gc.y + 0.15, gc.z + Math.cos(a) * d];
     return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.1, -0.62) };
   });

@@ -1,0 +1,22 @@
+{
+ "building": "MuCEM (Museum of European and Mediterranean Civilisations)",
+ "city": "Marseille",
+ "architect": "not named in the reel",
+ "year": 2013,
+ "facts": [
+  {"claim": "The museum is a concrete cube forming a perfect square, 72 m on each side, on the J4 pier at the harbour entrance beside Fort Saint-Jean", "value": 72, "source": "https://mucem.org/en/the-architecture-of-the-mucem/"},
+  {"claim": "Opened in 2013, the year Marseille was European Capital of Culture; about 15,000 m2 of floor area", "value": 2013, "source": "https://ribaj.com/buildings/mucem-marseilles-architect-rudi-ricclitti"},
+  {"claim": "The glass box is wrapped in a concrete lattice ('lace') of about 400 panels (museum figure: 400 panels of 6 x 3 m; other sources give 384) covering facades and the roof", "value": 400, "source": "https://mucem.org/en/what-concrete-latticework-made"},
+  {"claim": "Problem/solution: the lattice acts as a filter, protecting the interior cube and the peripheral promenade from sun and wind; it plays no structural role", "source": "https://mucem.org/en/what-concrete-latticework-made"},
+  {"claim": "Lattice and structure are ultra-high-performance fibre-reinforced concrete (UHPFRC); in the lattice, rebar is replaced with steel fibres", "source": "https://inspiration.detail.de/en/article/technology-mucem-in-marseille-diaphanous-and-structural-applications-of-uhpc-1490"},
+  {"claim": "UHPC compressive strength is as high as five times that of normal concrete (MuCEM mix characteristic strength 150 MPa vs ordinary concrete ~20-40 MPa)", "value": 5, "source": "https://sri.cce.iastate.edu/uhpc/UHPC.htm"},
+  {"claim": "MuCEM UHPFRC characteristic compressive strength 150 MPa", "value": 150, "source": "https://afgc.asso.fr/app/uploads/2014/01/pp-3-16-Mazzacane.pdf"},
+  {"claim": "309 precast UHPFRC tree-shaped columns (another source: 308), in straight, V, Y and N shapes; each tree is three precast units stacked, up to 21 m / three floors tall", "value": 309, "source": "https://www.freyssinet.com/case-study/mucem-post-tensioning"},
+  {"claim": "Derived: 308-309 columns spoken as 'more than three hundred'", "value": 300, "derived": true, "source": "derived from https://www.freyssinet.com/case-study/mucem-post-tensioning"},
+  {"claim": "The columns are prestressed: sheathed greased strands run from the base of each tree-column up through its branches and are tensioned", "source": "https://www.scia.net/en/user-stories/mucem"},
+  {"claim": "Ramps between the glass box and the lattice wind up the facade to the roof terrace", "source": "https://ribaj.com/buildings/mucem-marseilles-architect-rudi-ricclitti"},
+  {"claim": "A UHPFRC footbridge about 115 m long links the roof terrace to Fort Saint-Jean (contractor gives 112 m; main span 76.5 m, the longest in this material at the time)", "value": 115, "source": "https://afgc.asso.fr/app/uploads/2014/01/pp-3-16-Mazzacane.pdf"},
+  {"claim": "The bridge is a simple line of black concrete suspended 19 m above the ground, with no arches or guy wires", "value": 19, "source": "https://www.mucem.org/en/what-holds-two-bridges"},
+  {"claim": "A second footbridge, about 69-70 m, links Fort Saint-Jean to the old town (Saint-Laurent esplanade, Le Panier)", "value": 70, "source": "https://www.mucem.org/en/what-holds-two-bridges"}
+ ]
+}

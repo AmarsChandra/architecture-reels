@@ -1,0 +1,25 @@
+{
+ "building": "Mehrangarh Fort",
+ "city": "Jodhpur, Rajasthan, India",
+ "architect": "unknown builders; begun 1459, most of the standing fort dates from the 17th century",
+ "year": "founded 1459",
+ "facts": [
+  {"claim": "The fort stands on a rocky hilltop about 122 m (400 ft) above the surrounding plain/city; Lonely Planet gives about 120 m", "value": 122, "source": "https://wikiwand.com/en/Mehrangarh; https://www.lonelyplanet.com/points-of-interest/mehrangarh/1148426; https://www.historyhit.com/locations/mehrangarh-fort/"},
+  {"claim": "Spoken rounding: 'about one hundred and twenty metres' above the city", "value": 120, "derived": true, "source": "rounded from 122 m (Wikiwand); Lonely Planet gives about 120 m"},
+  {"claim": "The hill is a rhyolite outcrop (Malani Igneous Suite) capped by Jodhpur sandstone; the contact below the fort is a National Geological Monument (GSI, 1976)", "value": 1976, "source": "https://wikiwand.com/en/Jodhpur_Group_%E2%80%93_Malani_Igneous_Suite_Contact; https://youngintach.org/files/Malani-Igneous-Jodhpur.pdf"},
+  {"claim": "Building materials were chiselled from the rock on which the fort stands, so the structure merges with its base", "source": "https://www.lonelyplanet.com/points-of-interest/mehrangarh/1148426; https://atlasobscura.com/places/mehrangarh-fort (walls 'soaring above the rocky plateau from which they were carved')"},
+  {"claim": "The walls rise directly from the sandstone ridge; rock and masonry blur so the hill and fortifications are hard to tell apart; the structure 'seems to both stand out against, and blend into the surrounding rocky terrain'", "source": "https://www.indiahighlight.com/attraction/jodhpur/mehrangarh-fort; https://www.indianculture.gov.in/node/2801043"},
+  {"claim": "Walls are up to 36 m (about 118-120 ft) high", "value": 36, "source": "https://wikiwand.com/en/Mehrangarh; https://www.lonelyplanet.com/points-of-interest/mehrangarh/1148426 (battlements 6 m to 36 m high); https://www.historyhit.com/locations/mehrangarh-fort/ (120 ft)"},
+  {"claim": "Walls are up to 21 m (about 69-70 ft) wide in places", "value": 21, "source": "https://wikiwand.com/en/Mehrangarh; https://www.indiahighlight.com/attraction/jodhpur/mehrangarh-fort (69 feet thick); https://www.indianetzone.com/3/mehrangarh_fort.htm"},
+  {"claim": "Entry to the fort is through a series of seven gates (pols), e.g. Jai Pol, Fateh Pol, Loha Pol, Amrita Pol, Dedh Kangra Pol, Gopal Pol, Bheru Pol", "value": 7, "source": "https://www.indianculture.gov.in/node/2801043; https://wikiwand.com/en/Mehrangarh; https://thrillingtravel.in/mehrangarh-fort-jodhpur-part-3.html"},
+  {"claim": "The approach road bends sharply (dog-leg / right-angle turns) between gates so a war elephant cannot build up speed before reaching the timber doors", "source": "https://bldgblog.com/2012/11/mehrangarh-fort/ ; https://www.studiomatrx.org/guides/mehrangarh-fort-jodhpur-architecture"},
+  {"claim": "Gates such as Loha Pol carry iron spikes set in the wooden doors to deter enemy elephants", "source": "https://atlasobscura.com/places/mehrangarh-fort; https://www.lonelyplanet.com/points-of-interest/mehrangarh/1148426"},
+  {"claim": "The palace apartments have windows filled with jali, pierced stone lattice screens, carved from sandstone", "source": "https://www.studiomatrx.org/guides/mehrangarh-fort-jodhpur-architecture; https://tutorialspoint.com/mehrangarh_fort/mehrangarh_fort_palaces.htm"},
+  {"claim": "Jali openwork lets light and air in while shielding the interior from the sun's heat; air passing through the small openings speeds up, and faster air carries heat away from skin so the space feels cooler", "source": "https://artsandculture.google.com/asset/pierced-screen-jali/5AFdM7cJv1fhJQ; https://www.scienceabc.com/eyeopeners/how-did-our-ancestors-keep-cool-in-hot-climates-without-air-conditioners.html; https://www.architectmagazine.com/design/learning-from-india_o/"},
+  {"claim": "The old town at the foot of the fort is painted mainly in shades of blue, giving Jodhpur the nickname 'Blue City'; the reason for the colour has no definitive explanation (not stated in the script)", "source": "https://atlasobscura.com/places/the-blue-city-of-jodhpur; https://theculturetrip.com/asia/india/articles/why-is-indias-jodhpur-called-the-blue-city"},
+  {"claim": "The blue houses are best seen from the fort's ramparts", "source": "https://www.historyhit.com/locations/mehrangarh-fort/; https://atlasobscura.com/places/the-blue-city-of-jodhpur"},
+  {"claim": "The fort was founded in 1459", "value": 1459, "source": "https://wikiwand.com/en/Mehrangarh; https://www.historyhit.com/locations/mehrangarh-fort/"},
+  {"claim": "Spoken: 'more than five hundred and fifty years ago' (1459 to 2026 = 567 years)", "value": 550, "derived": true, "source": "derived from 1459"},
+  {"claim": "The hill's old name, Bhakurcheeria, is translated as 'mountain of birds' (not spoken)", "source": "https://wikiwand.com/en/Mehrangarh; https://www.deccanherald.com/archives/jewel-marwar-2304311"}
+ ]
+}

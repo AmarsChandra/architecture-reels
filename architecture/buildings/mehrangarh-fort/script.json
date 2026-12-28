@@ -1,0 +1,81 @@
+{
+ "slug": "mehrangarh-fort",
+ "title": "How Mehrangarh Fort in Jodhpur was designed",
+ "sentences": [
+  {
+   "text": "Your brief: crown a rocky desert hill, about one hundred and twenty metres above Jodhpur, with a fortress.",
+   "visual": "hook: fast climb up the sheer rock face from the city roofs to the bare hilltop, people and carts in lanes below; label 120 M"
+  },
+  {
+   "text": "Your first idea: a neat wall on top, and a straight road up to one gate.",
+   "visual": "thin toy wall pops up on the hilltop, a straight ramp rolls out to a single gate"
+  },
+  {
+   "text": "Small problem. Dragging every stone up a hill this steep takes forever.",
+   "visual": "workers haul a block on a sledge up the slope, crawling; label UPHILL"
+  },
+  {
+   "text": "Easy fix. You cut the blocks from the hill itself, so the wall is made of the cliff it stands on.",
+   "visual": "blocks lift out of the hilltop rock and stack into wall courses on the edge; label CUT FROM THE HILL"
+  },
+  {
+   "text": "Rock and wall share one colour, and from below, you can't tell where the hill stops.",
+   "visual": "camera slides up the cliff into the wall face, seam invisible; label WHERE'S THE SEAM?"
+  },
+  {
+   "text": "Then you stack it up to thirty six metres high, and in places twenty one metres wide.",
+   "visual": "wall rises beside a height rod, then a width rod across the top; labels 36 M and 21 M"
+  },
+  {
+   "text": "Trouble is, the classic way to smash a gate is an elephant charging at full speed.",
+   "visual": "on the straight ramp an armoured elephant gallops toward the gate, speed lines; label FULL SPEED"
+  },
+  {
+   "text": "Here's the twist. You put the gate right after a sharp bend in the road.",
+   "visual": "the straight ramp folds into a dog-leg, gate set just past the corner; label SHARP BEND"
+  },
+  {
+   "text": "No straight run-up means no speed, so the elephant arrives at a gentle stroll.",
+   "visual": "elephant slows at the corner and ambles up to the gate; speed meter drops; label NO RUN-UP"
+  },
+  {
+   "text": "But just in case, the doors also get rows of iron spikes.",
+   "visual": "close on the gate doors: iron spikes pop out row by row"
+  },
+  {
+   "text": "Then you repeat the trick, seven gates in all, zigzagging up the hill.",
+   "visual": "gates pop up one by one along the zigzag road, counter label 7 GATES"
+  },
+  {
+   "text": "Now the fun part. The palaces get stone screens called jali, carved like lace.",
+   "say": "Now the fun part. The palaces get stone screens called jah-lee, carved like lace.",
+   "visual": "palace block rises, carved lattice windows appear across its face; label JALI"
+  },
+  {
+   "text": "Air squeezing through the tiny holes speeds up, and fast air feels cooler on your skin.",
+   "visual": "breeze streaks squeeze through the lattice and speed up inside, a person sits in the cool room; label BREEZE IN"
+  },
+  {
+   "text": "Gus straps on roller skates to test your road, and the sharp bend slows him to a crawl, just like that elephant.",
+   "visual": "Gus zooms up the ramp on skates, hits the bend, brakes and waddles round the corner; bubble 'Hmph.'"
+  },
+  {
+   "text": "For the grand finale, look down from the walls at the old city, painted in shades of blue.",
+   "visual": "camera tips over the rampart and dives toward a sea of blue houses below"
+  },
+  {
+   "text": "Building began in fourteen fifty nine, more than five hundred and fifty years ago.",
+   "visual": "sun sweeps over the fort and city, labels 1459 and 550+ YEARS"
+  },
+  {
+   "text": "And that, my friend, is how you design Mehrangarh Fort in Jodhpur.",
+   "say": "And that, my friend, is how you design Meh-run-gar Fort in Jodhpur.",
+   "visual": "golden-hour hero shot of the fort on its cliff above the blue city, title MEHRANGARH FORT"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on the rampart facing camera, blue city behind, camera moves alongside, Next? bubble"
+  }
+ ]
+}
