@@ -335,7 +335,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     puddles.forEach(p => (p.visible = t >= T0(7) && t < T0(9)));
     rats.forEach((g, k) => {
       g.visible = pestOn;
-      if (t < T0(9)) { const a = k * 2.1 + t * 0.6, rr = lerp(4.5, 1.6, prog(t, T0(7), 2.5)) + Math.sin(t * 3 + k) * 0.2; g.position.set(HG.x + Math.cos(a) * rr, 0.15, HG.z + Math.sin(a) * rr); g.rotation.set(0, -a - Math.PI / 2, 0); }
+      if (t < T0(9)) { const a = k * 2.1 + t * 1.5, rr = lerp(4.5, 1.6, prog(t, T0(7), 2.5)) + Math.sin(t * 3 + k) * 0.2; g.position.set(HG.x + Math.cos(a) * rr, 0.15, HG.z + Math.sin(a) * rr); g.rotation.set(0, -a - Math.PI / 2, 0); }
       else { // S9: one rat tries the stone foot and slides back
         const c = ((t - T0(9)) * 0.7 + k * 0.33) % 1, up = c < 0.5 ? c * 2 : 1 - (c - 0.5) * 2;
         g.position.set(HG.x + 1.4 + k * 0.6 + up * 0.0, 0.15 + up * 0.7 * (k === 0), HG.z + 1.6 - up * 0.5 + k * 0.5); g.rotation.set(0, Math.PI * 0.75, k === 0 ? up * 0.9 : 0);
@@ -470,9 +470,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S6 up the face to the Tellem ledges
   dir.follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [A1.x + lerp(-9, 7, k), lerp(36, 52, k), A1.f + lerp(16, 12, k)], look: [A1.x + lerp(-2, 1, k), lerp(44, 48, k), A1.f] }; });
   // S7-S8 low on the ground heap, rise as the granary grows
-  dir.follow(T0(7), (t, u) => { const k = ease.cruise(clamp((t - T0(7)) / span(7, 9))), m = ease.inOut(clamp((t - T0(8)) / D(8))); return { pos: [HG.x + lerp(5.5, 4.5, k) + m * 2, lerp(0.8, 1.0, k) + m * 3.2, HG.z + lerp(5.5, 4.2, k) + m * 4], look: [HG.x, lerp(0.4, 0.6, k) + m * 2.4, HG.z] }; });
+  dir.follow(T0(7), (t, u) => { const k = ease.cruise(clamp((t - T0(7)) / span(7, 9))), m = ease.inOut(clamp((t - T0(8)) / D(8))); const a = lerp(-0.9, 1.3, k), r = lerp(3.6, 4.2, k) + m * 3.5; return { pos: [HG.x + Math.sin(a) * r, 0.55 + m * 3.4 + Math.sin(t * 3) * 0.05, HG.z + Math.cos(a) * r], look: [HG.x, 0.45 + m * 2.4, HG.z] }; });
   // S9 low under the granary, water flowing under, rat sliding off a foot
-  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [HG.x + lerp(4.2, 2.8, k), lerp(0.55, 0.45, k), HG.z + lerp(4.4, 3.4, k)], look: [HG.x - 0.6, 0.6, HG.z - 0.2] }; });
+  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u), a = lerp(1.25, 0.35, k), r = lerp(5.0, 3.6, k); return { pos: [HG.x + Math.sin(a) * r, lerp(0.6, 0.45, k), HG.z + Math.cos(a) * r], look: [HG.x - 0.4, 0.65, HG.z - 0.2] }; });
   // S10 orbit the granary as the hats drop, rain sheds off
   dir.follow(T0(10), orbitF(HG.x, 0, HG.z, 10, 7.5, 2.4, 4.0, 0.2, 1.3, 3.6));
   // S11 Gus at the hatch

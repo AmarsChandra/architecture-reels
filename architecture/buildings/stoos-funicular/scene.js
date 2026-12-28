@@ -116,7 +116,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const PLAT = YTOP + 1.9;
   const roofM = kit.mat(0x8a4a3a), wallM = kit.mat(0xe9dcc3), glassM = kit.mat(0x2d3a46, { roughness: 0.3 });
   // valley station (x -18..0)
-  kit.box(scene, [20, 1.9, 5.2], 0xd9d4cb, [-8, 0, 4.4]);
+  kit.box(scene, [20, 0.9, 5.2], 0xd9d4cb, [-8, 0, 4.6]);
   kit.box(scene, [22, 7.5, 3], 0, [-8, 0, -4.6], { material: wallM });
   kit.box(scene, [22.4, 1.2, 3.1], 0, [-8, 4.5, -4.6], { material: glassM });
   kit.box(scene, [23, 0.5, 15], 0, [-8, 7.5, 0], { material: roofM });
@@ -127,7 +127,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(tg, [20, 8, 3], 0, [257, YTOP, -4.6], { material: wallM });
   kit.box(tg, [20.4, 1.4, 3.1], 0, [257, YTOP + 5, -4.6], { material: glassM });
   kit.box(tg, [21, 0.5, 17], 0, [257, YTOP + 8.6, 0.8], { material: roofM });
-  for (const x of [248.5, 257, 265.5]) kit.box(tg, [0.4, 8.6 - (PLAT - YTOP), 0.4], 0x6f757c, [x, PLAT, 8.2]);
+  for (const x of [248.5, 265.5]) kit.box(tg, [0.4, 8.6 - (PLAT - YTOP), 0.4], 0x6f757c, [x, PLAT, 8.2]);
   // railing on the platform edge (Gus's perch at the end)
   const RAILY = PLAT + 1.1, RAILZ = 8.0;
   kit.box(tg, [17, 0.12, 0.12], 0x4a4e55, [257, RAILY - 0.06, RAILZ]);
@@ -154,9 +154,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const BX = [-5.1, -1.7, 1.7, 5.1], BY = 2.65;
   function barrelCar() {
     const g = new THREE.Group(); scene.add(g);
-    const wheels = chassis(g), barrels = [], ppl = [], wins = [];
+    const wheels = chassis(g), barrels = [], ppl = [], wins = [], near = [];
     BX.forEach((bx, i) => {
-      for (const zz of [-1.74, 1.74]) { kit.box(g, [0.55, BY - 0.8, 0.14], 0, [bx, 0.8, zz], { material: darkMetal }); const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.2, 10), redM); hub.rotation.x = Math.PI / 2; hub.position.set(bx, BY, zz * 1.03); g.add(hub); }
+      for (const zz of [-1.74, 1.74]) { const pl = kit.box(g, [0.3, BY - 0.8, 0.12], 0x6f757c, [bx, 0.8, zz]); const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.2, 10), darkMetal); hub.rotation.x = Math.PI / 2; hub.position.set(bx, BY, zz * 1.03); g.add(hub); if (zz > 0) near.push(pl, hub); }
       const b = new THREE.Group(); b.position.set(bx, BY, 0); g.add(b); barrels.push(b);
       const sh = new THREE.Mesh(shellG, shellM); sh.castShadow = true; sh.receiveShadow = true; b.add(sh);
       for (const zz of [-1.38, 1.38]) { const bd = new THREE.Mesh(bandG, redM); bd.position.z = zz; bd.castShadow = true; b.add(bd); }
@@ -170,7 +170,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       for (const [px, pz] of [[-0.75, -0.6], [0.1, -0.2], [0.85, -0.7], [-0.3, 0.45]]) pp.push(kit.person(b, [px, -0.79, pz], 0.78));
       ppl.push(pp);
     });
-    return { g, wheels, barrels, ppl };
+    return { g, wheels, barrels, ppl, near };
   }
   function placeCar(c, s, br, extra = 0) {
     const x = xOfS(s), th = thAt(x); c.g.position.set(x, Y(x), br * 2.2 * loopW(s)); c.g.rotation.z = th;
@@ -213,12 +213,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const placeRigid = (c, s) => { const x = xOfS(s), th = thAt(x); c.g.position.set(x, Y(x), 0); c.g.rotation.z = th; c.wheels.forEach(w => (w.rotation.z = -s / 0.42)); };
 
   // old 1933 line on a different route (z = -70), shown in S14
-  const OLDZ = -72, oldG = new THREE.Group(); scene.add(oldG);
+  const OLDZ = 70, oldG = new THREE.Group(); scene.add(oldG);
   const oldPts = []; for (let x = -24; x <= 262; x += 2) oldPts.push([x, Hf(x, OLDZ) + 0.35, OLDZ]);
   const oldLen = []; { let L = 0; oldPts.forEach((p, i) => { if (i) L += Math.hypot(p[0] - oldPts[i - 1][0], p[1] - oldPts[i - 1][1]); oldLen.push(L); }); }
   const oldAt = s => { let i = 1; while (i < oldLen.length - 1 && oldLen[i] < s) i++; const k = clamp((s - oldLen[i - 1]) / (oldLen[i] - oldLen[i - 1])); const a = oldPts[i - 1], b = oldPts[i]; return { p: [lerp(a[0], b[0], k), lerp(a[1], b[1], k), OLDZ], th: Math.atan2(b[1] - a[1], b[0] - a[0]) }; };
   { const sl = []; for (let s = 0; s < oldLen[oldLen.length - 1]; s += 1.2) { const o = oldAt(s); sl.push({ p: o.p, s: [0.3, 0.14, 2.2], rz: o.th }); } inst(oldG, sleeperM, sl, boxG);
     for (const rz of [-0.6, 0.6]) tube(oldG, oldPts.map(p => [p[0], p[1] + 0.12, p[2] + rz]), 0.06, railM); }
+  let oldS0 = 0; while (oldS0 < oldLen[oldLen.length - 1] && oldAt(oldS0).p[0] < 95) oldS0 += 2;
   const oldCar = new THREE.Group(); oldG.add(oldCar);
   kit.box(oldCar, [6, 2.6, 2.4], 0x7a4a2c, [0, 0.4, 0]); kit.box(oldCar, [6.05, 0.8, 2.45], 0, [0, 1.6, 0], { material: glassM }); kit.box(oldCar, [6.4, 0.2, 2.7], 0xf1ece0, [0, 3.0, 0]);
   oldG.visible = false;
@@ -340,7 +341,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (inS(t, 5)) return 112;
     if (inS(t, 6)) return lerp(24, 104, prog(t, T0(6) + 0.2, D(6) + 0.2, ease.inOut));
     if (inS(t, 7, 8)) return S_TOP;
-    if (inS(t, 11)) return lerp(S_BOT, 54, prog(t, T0(11), D(11) + 0.4, ease.in));
+    if (inS(t, 11)) return lerp(S_BOT, 54, prog(t, T0(11), D(11) + 0.4, ease.inOut));
     if (inS(t, 12)) return lerp(146, 206, prog(t, T0(12), D(12) + 0.3, ease.linear));
     if (inS(t, 13)) return 200;
     if (inS(t, 14)) return lerp(100, 160, prog(t, T0(14), D(14), ease.linear));
@@ -352,7 +353,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // Gus gag: hop down the four barrels of car A (paused at s = 200)
   const GS = 200;
-  const floorPt = i => { const c = P(GS, BX[i], BY, -2.2 * loopW(GS)); return new THREE.Vector3(c[0] - 0.2, c[1] - 0.79, c[2] + 0.95); };
+  const floorPt = i => { const c = P(GS, BX[i], BY, -2.2 * loopW(GS)); return new THREE.Vector3(c[0] - 0.35, c[1] - 0.79, c[2] + 1.15); };
   const HOPS = [TG + 0.2, TG + 1.35, TG + 2.3, TG + 3.15];   // landing on barrel 3, 2, 1, 0
   const gusGag = t => {
     const u = t - TG;
@@ -376,7 +377,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     valleyCrowd.forEach((p, n) => { const x0 = p.userData.x0 ?? (p.userData.x0 = p.position.x); p.position.x = -17 + (((x0 + 17) + t * (1 + (n % 3) * 0.4) * (n % 2 ? 1 : -1)) % 16 + 16) % 16; });
     streetCrowd.forEach((p, n) => { const z0 = p.userData.z0 ?? (p.userData.z0 = p.position.z); p.position.z = -60 + (((z0 + 60) + t * (1.2 + (n % 3) * 0.3) * (n % 2 ? 1 : -1)) % 120 + 120) % 120; });
     topCrowd.forEach((p, n) => { const x0 = p.userData.x0 ?? (p.userData.x0 = p.position.x); p.position.x = 268 + (((x0 - 268) + t * (1.0 + (n % 3) * 0.35) * (n % 2 ? 1 : -1)) % 122 + 122) % 122; p.position.y = YTOP - 0.4 + Math.abs(Math.sin(t * 6 + n)) * 0.06; });
-    valleyCrowd.forEach(p => (p.visible = !inS(t, 3))); platCrowd.forEach(p => (p.visible = !inS(t, 7, 8)));
+    valleyCrowd.forEach(p => (p.visible = !inS(t, 3))); platCrowd.forEach(p => (p.visible = !inS(t, 7, 8) && !inS(t, 17)));
     platCrowd.forEach((p, n) => { const x0 = p.userData.x0 ?? (p.userData.x0 = p.position.x); p.position.x = 250 + (((x0 - 250) + t * 0.8 * (n % 2 ? 1 : -1)) % 13 + 13) % 13; });
 
     // bridges + portals: hidden in S9, rebuilt in S10 (they exist in every other shot)
@@ -405,7 +406,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // barrel car A
     carA.g.visible = t >= T0(5) && !inS(t, 9, 10);
     if (carA.g.visible) {
-      placeCar(carA, sA(t), -1);
+      placeCar(carA, sA(t), -1); carA.near.forEach(m => (m.visible = !inS(t, 13)));
       // S5: barrels pop onto the chassis one by one
       carA.barrels.forEach((b, i) => kit.popScale(b, inS(t, 5) ? prog(t, T0(5) + 0.9 + i * 0.35, 0.45, ease.back) : 1));
       // passengers: S7-S8 fill the barrels
@@ -431,12 +432,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // old line (S14)
     oldG.visible = inS(t, 14);
-    if (oldG.visible) { const o = oldAt(40 + 22 * prog(t, T0(14), D(14), ease.linear)); oldCar.position.set(...o.p); oldCar.rotation.z = o.th; }
+    if (oldG.visible) { const o = oldAt(oldS0 + 22 * prog(t, T0(14), D(14), ease.linear)); oldCar.position.set(...o.p); oldCar.rotation.z = o.th; }
 
     // Gus
     let gOn = false;
     if (inS(t, 13)) {
-      gOn = true; gus.scale.setScalar(0.5);
+      gOn = true; gus.scale.setScalar(0.6);
       const g = gusGag(t); gus.position.copy(g.p); gus.userData.flap(t, g.flap);
       const peer = !g.flap ? Math.sin(t * 7) * 0.25 : 0;
       gus.rotation.set(0, -0.45 + peer, g.flap ? 0 : 0.35);
@@ -458,7 +459,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     warn.position.set(st[0] + 1, st[1], st[2]); vis(warn, t, T0(3) + 1.0, T0(4)); if (warn.visible) pop(warn, t, T0(3) + 1.0);
     const of = P(110, -4.2, 4.6, 1.0); oof.position.set(...of); vis(oof, t, T0(4) + 2.3, T0(5)); if (oof.visible) pop(oof, t, T0(4) + 2.3);
     hmph.position.copy(gus.position).add(new THREE.Vector3(0.05, 0.75, 0.1)); vis(hmph, t, TG + 3.7, T0(14)); if (hmph.visible) pop(hmph, t, TG + 3.7);
-    nextB.position.copy(gus.position).add(new THREE.Vector3(0.6, 1.45, 0.2)); vis(nextB, t, T0(17) + 1.0, 1e9); if (nextB.visible) pop(nextB, t, T0(17) + 1.0);
+    nextB.position.copy(gus.position).add(new THREE.Vector3(1.0, 1.75, 0.2)); vis(nextB, t, T0(17) + 1.0, 1e9); if (nextB.visible) pop(nextB, t, T0(17) + 1.0);
   });
 
   // ---------------- camera ----------------
@@ -471,7 +472,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S2 profile: rise along the side of the spur from the flat station to the steep middle
   dir.follow(T0(2), (t, u) => { const k = ease.inOut(u); const x = lerp(-10, 120, k), ty = Y(x); return { pos: [x - 30, ty + lerp(6, 18, k), 62], look: [x + 18, Y(x + 18) + 4, 0] }; });
   // S3 tipped stepped car at the valley station
-  dir.add({ t0: T0(3), from: { pos: [3, 3.6, 9], look: [-8, 2.2, 0] }, to: { pos: [-3, 3.2, 8], look: [-8, 2.4, 0] }, push: 0.05, drift: 0.2 });
+  dir.add({ t0: T0(3), from: { pos: [9, 4.6, 7.5], look: [-7, 2.6, 0] }, to: { pos: [4.5, 4.0, 6], look: [-8, 2.6, 0] }, push: 0.05, drift: 0.2 });
   // S4 flat car on the cliff
   dir.add({ t0: T0(4), from: { pos: P(116, 0, 3.5, 11), look: P(110, 0, 1.6, 0) }, to: { pos: P(111, 0, 2.6, 8.5), look: P(109, 0, 1.8, 0) }, push: 0.04, drift: 0.16 });
   // S5 barrels pop on
@@ -481,21 +482,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S7-S8 top station boarding
   dir.add({ t0: T0(7), from: { pos: [264, PLAT + 3.2, 14], look: [255, PLAT + 0.6, 1] }, to: { pos: [252, PLAT + 2.6, 11], look: [256, PLAT + 0.8, 0.5] }, ease: ease.inOut, push: 0.05, drift: 0.16 });
   // S9-S10 wide of the cliff: river, rock, gully; tunnels pop and bridges grow
-  dir.add({ t0: T0(9), orbit: { center: [110, 70, 0], radius: 230, radius2: 200, height: 40, height2: 70, a0: 0.75, a1: 0.35, lookY: 15 }, fov: 52, push: 0, drift: 0 });
+  dir.add({ t0: T0(9), from: { pos: [-75, 35, 125], look: [100, 80, 0] }, to: { pos: [-35, 70, 105], look: [120, 105, 0] }, ease: ease.inOut, fov: 55, push: 0.06, drift: 0.1 });
   // S11 river bridge from the bank
-  dir.follow(T0(11), (t, u) => { const s = sA(t), c = carPt(s); return { pos: [lerp(27, 30, u), lerp(2.5, 4.5, u), lerp(15, 12, u)], look: [c[0] - 1, c[1] + 2.5, 0] }; });
+  dir.follow(T0(11), (t, u) => { const s = sA(t), c = carPt(s); return { pos: [lerp(28, 30, u), lerp(2.5, 4.0, u), lerp(11, 9, u)], look: [c[0] - 1, c[1] + 2.5, 0] }; });
   // S12 race: car emerges from the tunnel and passes the other car in the loop
   dir.follow(T0(12), (t, u) => { const s = sA(t); return { pos: P(s + lerp(-10, 10, u), lerp(11, 9, u), lerp(20, 17, u)), look: P(s + 4, 2, 0) }; });
   // S13 Gus gag, close on the barrel ends, tracking him down
-  dir.follow(T0(13), (t, u) => { const g = gusGag(t).p; const l = floorPt(3).lerp(floorPt(0), ease.inOut(clamp((t - TG - 0.6) / 3.0))); const L = l.clone().lerp(g, 0.5); return { pos: [L.x + lerp(1.5, -0.5, u), L.y + 1.6, L.z + lerp(6.5, 5.6, u)], look: [L.x, L.y + 0.45, L.z] }; });
+  dir.follow(T0(13), (t, u) => { const g = gusGag(t).p; const l = floorPt(3).lerp(floorPt(0), ease.inOut(clamp((t - TG - 0.6) / 3.0))); const L = l.clone().lerp(g, 0.5); return { pos: [L.x + lerp(1.2, -0.4, u), L.y + 1.2, L.z + lerp(4.4, 3.8, u)], look: [L.x, L.y + 0.35, L.z] }; });
   // S14 old line vs new line
-  dir.add({ t0: T0(14), from: { pos: [40, 70, 80], look: [110, 75, -36] }, to: { pos: [70, 95, 70], look: [125, 95, -36] }, ease: ease.inOut, push: 0.05, drift: 0.12, fov: 55 });
+  dir.add({ t0: T0(14), from: { pos: [5, 40, 150], look: [100, 50, 25] }, to: { pos: [35, 62, 140], look: [115, 65, 25] }, ease: ease.inOut, push: 0.05, drift: 0.12, fov: 55 });
   // S15 arriving at car-free Stoos
-  dir.add({ t0: T0(15), from: { pos: [300, YTOP + 10, 42], look: [262, YTOP + 3, 4] }, to: { pos: [286, YTOP + 8, 30], look: [258, YTOP + 3, 2] }, ease: ease.inOut, push: 0.05, drift: 0.2 });
+  dir.add({ t0: T0(15), from: { pos: [250, YTOP + 12, 40], look: [258, YTOP + 2, 0] }, to: { pos: [264, YTOP + 9, 34], look: [300, YTOP + 3, 0] }, ease: ease.inOut, push: 0.05, drift: 0.2 });
   // S16 golden reveal: rise up beside the line
-  dir.add({ t0: T0(16), from: { pos: [120, 60, 120], look: [150, 110, 0] }, to: { pos: [165, 120, 115], look: [190, 140, 0] }, ease: ease.inOut, push: 0.04, drift: 0.12, fov: 55 });
+  dir.add({ t0: T0(16), from: { pos: [130, 85, 85], look: [165, 125, 0] }, to: { pos: [168, 132, 80], look: [200, 160, 0] }, ease: ease.inOut, push: 0.04, drift: 0.12, fov: 55 });
   // S17 Gus on the railing
-  dir.follow(T0(17), (t, u) => { const g = gus.position; return { pos: [g.x + lerp(3.4, 2.4, u), g.y + lerp(2.6, 2.1, u), g.z + lerp(6.8, 5.4, u)], look: [g.x + 0.2, g.y + 1.25, g.z] }; });
+  dir.follow(T0(17), (t, u) => { const g = gus.position; return { pos: [g.x + lerp(3.0, 2.2, u), g.y + lerp(2.8, 2.4, u), g.z + lerp(8.8, 7.4, u)], look: [g.x + 0.2, g.y + 2.3, g.z] }; });
 
   dir.punch([at(/110/, 0), t48, T0(3) + 1.0, T0(4) + 2.3, tFour, t34, t136, tTun, tBri, t90, t10, t744, TG + 3.7, t2017, t1933, tCF, t1300, T0(16) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

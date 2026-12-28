@@ -1,6 +1,6 @@
 # All videos
 
-417 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+418 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -107,6 +107,7 @@
 | [The Eden Project (Biomes)](videos/eden-project.mp4) | St Austell, Cornwall, UK | 2001 | 68 s | [source](buildings/eden-project/) |
 | [Eiffel Tower](videos/eiffel-tower.mp4) | Paris | 1889 | 80 s | [source](buildings/eiffel-tower/) |
 | [El Castillo (Temple of Kukulcan), Chichen Itza](videos/chichen-itza.mp4) | Chichen Itza, Yucatan, Mexico | final stage about 900-1000 AD | 77 s | [source](buildings/chichen-itza/) |
+| [El Penol stairway (Piedra del Penol / El Penon de Guatape)](videos/el-penol-stairway.mp4) | Guatape, Antioquia, Colombia | 1954 | 80 s | [source](buildings/el-penol-stairway/) |
 | [Elbphilharmonie](videos/elbphilharmonie.mp4) | Hamburg | 2017 | 80 s | [source](buildings/elbphilharmonie/) |
 | [Elephant Building (Chang Building)](videos/elephant-building.mp4) | Bangkok, Thailand | 1997 | 70 s | [source](buildings/elephant-building/) |
 | [Elephant Tower](videos/elephant-tower.mp4) | Bangkok | 1997 | 69 s | [source](buildings/elephant-tower/) |
