@@ -1,0 +1,19 @@
+{
+  "title": "Harley Davidson",
+  "artist": "Brigitte Bardot",
+  "label": "Disc'AZ",
+  "year": "1967",
+  "genre": "Yé-yé",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1101462",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2007-10-29"
+}
