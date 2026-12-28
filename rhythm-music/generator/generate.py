@@ -441,7 +441,7 @@ def curl_amount(lane, t):
     return c
 
 
-def draw_foot(d, cx, lane, c, col, t):
+def draw_foot(d, cx, lane, c, col, t, leg_to=None):
     """Cartoon foot seen from above: sole + 5 toes. Curling pulls the toes down/in."""
     outline = mix(col, (0, 0, 0), 0.55)
     light = mix(col, (255, 255, 255), 0.45)
@@ -450,8 +450,9 @@ def draw_foot(d, cx, lane, c, col, t):
     top = FOOT_Y - 70 + 30 * c + bob
     bw, bh = 250, 250 - 30 * c
     # ankle cuff
-    d.rounded_rectangle([cx - 95, FLOOR_Y - 40, cx + 95, FLOOR_Y + 10], 22, fill=outline)
-    d.rounded_rectangle([cx - 88, FLOOR_Y - 34, cx + 88, FLOOR_Y + 2], 18, fill=dark)
+    bottom = FLOOR_Y + 10 if leg_to is None else leg_to       # leg_to: run the ankle off-frame
+    d.rounded_rectangle([cx - 95, FLOOR_Y - 40, cx + 95, bottom], 22, fill=outline)
+    d.rounded_rectangle([cx - 88, FLOOR_Y - 34, cx + 88, bottom - 8], 18, fill=dark)
     # sole
     d.rounded_rectangle([cx - bw / 2 - 7, top - 7, cx + bw / 2 + 7, top + bh + 7], 110, fill=outline)
     d.rounded_rectangle([cx - bw / 2, top, cx + bw / 2, top + bh], 104, fill=col)

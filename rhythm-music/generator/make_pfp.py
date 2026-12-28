@@ -61,7 +61,9 @@ def make(foot, c1, c2, path, size=1080, zoom=2.4, ss=2):
     k = zoom * ss * size / 1080
     span = n / k
     cx = g.LANE_X[0]
-    g.draw_foot(Scaled(ImageDraw.Draw(img), k, cx - span / 2, 1268 - span / 2), cx, 0, 0.0, g.rgb(foot), 0.0)
+    oy = 1268 - span / 2
+    g.draw_foot(Scaled(ImageDraw.Draw(img), k, cx - span / 2, oy), cx, 0, 0.0, g.rgb(foot), 0.0,
+                leg_to=oy + span + 60)                    # ankle runs off the bottom edge
     img.convert("RGB").resize((size, size), Image.LANCZOS).save(path)
     print("wrote", path)
 
