@@ -540,79 +540,66 @@ def draw_face(d, curls, cols, skin, t):
 
 
 def draw_eyes(d, curls, cols, skin, t):
-    """Big cartoon face; each eye blinks (winks) on its lane's notes, holds keep it shut."""
-    outline = mix(skin, (0, 0, 0), 0.6)
-    shade = mix(skin, (0, 0, 0), 0.12)
-    cx, cy = W // 2, 1300 + 4 * math.sin(t * 2.5)
-    fw, fh = 410, 222
-    for sx in (-1, 1):                                       # ears
-        ex = cx + sx * (fw - 6)
-        d.ellipse([ex - 46, cy - 40, ex + 46, cy + 60], fill=outline)
-        d.ellipse([ex - 38, cy - 32, ex + 38, cy + 52], fill=shade)
-    d.ellipse([cx - fw - 8, cy - fh - 8, cx + fw + 8, cy + fh + 8], fill=outline)
-    d.ellipse([cx - fw, cy - fh, cx + fw, cy + fh], fill=skin)
-    for k in range(-3, 4):                                   # hair tuft
-        hx = cx + k * 44
-        d.polygon([(hx - 38, cy - fh + 26), (hx + 38, cy - fh + 26),
-                   (hx + 9 * k, cy - fh - 40 - 10 * (3 - abs(k)))], fill=outline)
-    ey = cy - 35
-    rx, ry = 118, 98
+    """Two standalone cartoon eyeballs, one under each lane (like the feet).
+    The lane-colored lid closes on that lane's notes and stays shut through holds."""
     for lane, ex in enumerate(LANE_X):
         c = curls[lane]
         col = cols[lane]
-        # blush
-        d.ellipse([ex - 70, ey + ry + 8, ex + 70, ey + ry + 48], fill=mix(skin, col, 0.35))
-        # eyeball
+        outline = mix(col, (0, 0, 0), 0.55)
+        dark = mix(col, (0, 0, 0), 0.25)
+        light = mix(col, (255, 255, 255), 0.45)
+        bob = 5 * math.sin(t * 3 + lane * 1.3)
+        rx, ry = 122, 118
+        ey = FOOT_Y - 10 + bob + 10 * c
+        # stand / cuff on the floor, like the feet's ankle
+        d.rounded_rectangle([ex - 70, FLOOR_Y - 40, ex + 70, FLOOR_Y + 10], 22, fill=outline)
+        d.rounded_rectangle([ex - 63, FLOOR_Y - 34, ex + 63, FLOOR_Y + 2], 18, fill=dark)
+        d.rectangle([ex - 26, ey + ry - 10, ex + 26, FLOOR_Y - 34], fill=outline)
+        d.rectangle([ex - 18, ey + ry - 10, ex + 18, FLOOR_Y - 34], fill=dark)
         box = [ex - rx, ey - ry, ex + rx, ey + ry]
-        d.ellipse([box[0] - 8, box[1] - 8, box[2] + 8, box[3] + 8], fill=outline)
+        d.ellipse([box[0] - 9, box[1] - 9, box[2] + 9, box[3] + 9], fill=outline)
         d.ellipse(box, fill=(255, 255, 255))
-        lx = 10 * math.sin(t * 1.3 + lane)                    # pupils drift a little
-        ly = -14 + 6 * math.sin(t * 1.7)
-        ir = 60
-        d.ellipse([ex + lx - ir - 5, ey + ly - ir - 5, ex + lx + ir + 5, ey + ly + ir + 5], fill=mix(col, (0, 0, 0), 0.5))
-        d.ellipse([ex + lx - ir, ey + ly - ir, ex + lx + ir, ey + ly + ir], fill=col)
-        d.ellipse([ex + lx - 28, ey + ly - 28, ex + lx + 28, ey + ly + 28], fill=(20, 12, 25))
-        d.ellipse([ex + lx - 30, ey + ly - 38, ex + lx - 8, ey + ly - 16], fill=(255, 255, 255))
-        d.ellipse([ex + lx + 14, ey + ly + 10, ex + lx + 24, ey + ly + 20], fill=(255, 255, 255))
-        # eyelid: a chord of the eye ellipse from the top down to the lid line
-        if c > 0.02:
-            sv = clamp(-1 + 2 * c, -1, 1)
-            a = math.degrees(math.asin(sv))
-            d.chord(box, 180 - a, 360 + a, fill=shade if c < 0.98 else skin)
-            ly2 = ey + ry * sv
-            half = rx * math.sqrt(max(0.0, 1 - sv * sv))
-            if c < 0.98:
-                d.line([ex - half, ly2, ex + half, ly2], fill=outline, width=8)
-        if c >= 0.98:                                          # closed: lash curve + lashes
-            d.ellipse([box[0] - 8, box[1] - 8, box[2] + 8, box[3] + 8], fill=skin)
-            d.arc([ex - rx, ey - 50, ex + rx, ey + 40], 15, 165, fill=outline, width=12)
+        # iris + pupil (drift a little, look up toward the notes)
+        lx = 10 * math.sin(t * 1.3 + lane)
+        ly = -18 + 6 * math.sin(t * 1.7)
+        ir = 62
+        d.ellipse([ex + lx - ir - 6, ey + ly - ir - 6, ex + lx + ir + 6, ey + ly + ir + 6], fill=outline)
+        d.ellipse([ex + lx - ir, ey + ly - ir, ex + lx + ir, ey + ly + ir], fill=mix(col, (255, 255, 255), 0.15))
+        d.ellipse([ex + lx - 30, ey + ly - 30, ex + lx + 30, ey + ly + 30], fill=(20, 12, 25))
+        d.ellipse([ex + lx - 34, ey + ly - 44, ex + lx - 10, ey + ly - 20], fill=(255, 255, 255))
+        d.ellipse([ex + lx + 16, ey + ly + 12, ex + lx + 27, ey + ly + 23], fill=(255, 255, 255))
+        # bottom shading on the eyeball
+        d.chord(box, 30, 150, fill=(228, 232, 240))
+        # lid: lane-colored chord from the top down; rests slightly open (sleepy-cute)
+        lid = 0.12 + 0.88 * c
+        sv = clamp(-1 + 2 * lid, -1, 1)
+        a = math.degrees(math.asin(sv))
+        d.chord(box, 180 - a, 360 + a, fill=col)
+        hl = [box[0] + 30, box[1] + 12, box[2] - 30, box[1] + 12 + 50 * lid]
+        if lid > 0.2:
+            d.chord(hl, 180, 360, fill=light)
+        ly2 = ey + ry * sv
+        half = rx * math.sqrt(max(0.0, 1 - sv * sv))
+        if c < 0.97:
+            d.line([ex - half, ly2, ex + half, ly2], fill=outline, width=9)
+            for k in (-1, 0, 1):                                # lashes on the lid edge
+                lx2 = ex + k * half * 0.6
+                d.line([lx2, ly2, lx2 + k * 12, ly2 + 22], fill=outline, width=7)
+        else:                                                    # fully shut: lash curve
+            d.arc([ex - rx + 10, ey - 30, ex + rx - 10, ey + 50], 15, 165, fill=outline, width=11)
             for k in (-1, 0, 1):
-                bx = ex + k * 60
-                by = ey + 40 - 8 * (1 - abs(k))
-                d.line([bx, by, bx + k * 16, by + 30], fill=outline, width=8)
-            # sparkle by the outer corner
-            sx = ex + (-1 if lane == 0 else 1) * (rx + 40)
-            for dx, dy in ((0, -26), (0, 26), (-26, 0), (26, 0)):
-                d.line([sx, ey - 60, sx + dx, ey - 60 + dy], fill=(255, 255, 255), width=6)
-        else:
-            d.ellipse([box[0] - 8, box[1] - 8, box[2] + 8, box[3] + 8], outline=outline, width=8)
-        # brow: drops when that eye closes
-        by = ey - ry - 34 + 26 * c
-        inner = 1 if lane == 0 else -1
-        d.line([ex - 80, by + (8 if inner < 0 else -4) * (1 - c), ex + 80, by + (8 if inner > 0 else -4) * (1 - c)],
-               fill=outline, width=16)
-    # nose + mouth (smirk while winking)
-    d.arc([cx - 22, cy + 40, cx + 22, cy + 72], 20, 160, fill=outline, width=7)
-    my = cy + 120
-    wink = curls[0] - curls[1]
-    if abs(wink) > 0.4:
-        off = -40 if wink > 0 else 40
-        d.arc([cx - 70 + off, my - 50, cx + 70 + off, my + 20], 20, 160, fill=outline, width=10)
-    elif min(curls) > 0.4:
-        d.chord([cx - 60, my - 40, cx + 60, my + 40], 0, 180, fill=outline)
-        d.chord([cx - 34, my + 4, cx + 34, my + 36], 0, 180, fill=(230, 90, 110))
-    else:
-        d.arc([cx - 80, my - 60, cx + 80, my + 20], 25, 155, fill=outline, width=10)
+                bx = ex + k * 62
+                by = ey + 48 - 9 * (1 - abs(k))
+                d.line([bx, by, bx + k * 18, by + 30], fill=outline, width=8)
+            sx = ex + (-1 if lane == 0 else 1) * (rx + 34)
+            for dx, dy in ((0, -24), (0, 24), (-24, 0), (24, 0)):
+                d.line([sx, ey - 80, sx + dx, ey - 80 + dy], fill=(255, 255, 255), width=6)
+        d.ellipse([box[0] - 9, box[1] - 9, box[2] + 9, box[3] + 9], outline=outline, width=9)
+        # floating brow, drops when the eye closes
+        by = ey - ry - 58 + 30 * c
+        tilt = (10 if lane == 0 else -10) * c
+        d.line([ex - 85, by - tilt, ex + 85, by + tilt], fill=outline, width=20)
+        d.line([ex - 80, by - tilt, ex + 80, by + tilt], fill=dark, width=10)
 
 
 def draw_butt(d, curls, cols, shorts, t):
@@ -779,7 +766,7 @@ def render_frame(fi):
     body = cfg.get("body", "feet")
     if body == "eyes":
         draw_eyes(d, curls, G["lane_cols"], rgb(cfg.get("skin", "#ffd6b0")), t)
-        combo_y = 1590
+        combo_y = FOOT_Y - 10
     elif body == "cheeks":
         draw_face(d, curls, G["lane_cols"], rgb(cfg.get("skin", "#ffd6b0")), t)
         combo_y = 1530

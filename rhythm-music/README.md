@@ -20,7 +20,7 @@ All art and music are generated from code (no samples, no copyrighted audio). Th
 
 These are ready to post as-is, with no sound to add.
 
-**New format, eyes (test):** `pd-jingle-bells-eyes.mp4`. A cartoon face winks its left or right eye on each note, keeps the eye shut through hold notes, and blinks both eyes on double notes. Make one for any song with `--body eyes`.
+**New format, eyes (test):** `pd-jingle-bells-eyes.mp4`. One cartoon eyeball stands under each lane, like the feet. Its lane-colored lid closes on each note, stays shut through hold notes, and both eyes close on double notes. Make one for any song with `--body eyes`.
 
 **Licensed-song reels** (chart locked to a real song's BPM; add the official sound when posting, see below):
 
