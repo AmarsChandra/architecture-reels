@@ -1,6 +1,6 @@
 # All videos
 
-425 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+426 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -139,6 +139,7 @@
 | [Gateway Arch](videos/gateway-arch.mp4) | St. Louis | 1965 | 77 s | [source](buildings/gateway-arch/) |
 | [Gjirokaster stone houses (kule tower houses)](videos/gjirokaster-stone-houses.mp4) | Gjirokaster, Albania | 17th-19th century | 80 s | [source](buildings/gjirokaster-stone-houses/) |
 | [Gol Gumbaz](videos/gol-gumbaz.mp4) | Bijapur (Vijayapura), Karnataka, India | c. 1626-1656 | 80 s | [source](buildings/gol-gumbaz/) |
+| [Golconda Fort](videos/golconda-fort.mp4) | Hyderabad | 1518 | 79 s | [source](buildings/golconda-fort/) |
 | [Golden Bridge](videos/golden-bridge-ba-na.mp4) | Ba Na Hills, near Da Nang |  | 80 s | [source](buildings/golden-bridge-ba-na/) |
 | [Golden Gate Bridge](videos/golden-gate-bridge.mp4) | San Francisco | 1937 | 79 s | [source](buildings/golden-gate-bridge/) |
 | [Gotthard Base Tunnel](videos/gotthard-base-tunnel.mp4) | Swiss Alps, between Erstfeld (canton Uri) and Bodio (canton Ticino), Switzerland | 2016 | 79 s | [source](buildings/gotthard-base-tunnel/) |

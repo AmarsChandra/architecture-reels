@@ -319,7 +319,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     addTree(x, z, 8 + rT() * 9, 2.2 + rT() * 1.6);
   }
   // dense banks along the river for the hook
-  for (let z = 60; z < 300; z += 4.2) for (const s of [-1, 1]) { const x = s * (11 + ((z * 7.3) % 6)); if (nearRoad(x, z)) continue; addTree(x, z, 9 + ((z * 13) % 7), 2.6); if ((z | 0) % 3 === 0) addTree(s * (20 + ((z * 3.1) % 8)), z + 2, 10 + ((z * 5) % 6), 2.8); }
+  for (let z = 60; z < 320; z += 3.0) for (const s of [-1, 1]) { const x = s * (10.5 + ((z * 7.3) % 5)); if (nearRoad(x, z)) continue; addTree(x, z, 9 + ((z * 13) % 7), 2.6); if ((z | 0) % 3 === 0) addTree(s * (20 + ((z * 3.1) % 8)), z + 2, 10 + ((z * 5) % 6), 2.8); }
   inst(scene, kit.mat(0xffffff), treeList, coneG); inst(scene, kit.mat(0x7a5a3a), trunkList, trunkG);
   // heather/shrub dots on open slopes
   const shrubs = []; const rS = rng(8);
@@ -408,7 +408,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   hud('nothing inside', T0(12) + 2.4, T0(13), 0.31, 0.08, { color: '#ffd2c8' });
   hud('a different viaduct', T0(13) + 1.6, T0(14), 0.2, 0.085);
   hud('(reportedly)', T0(13) + 2.4, T0(14), 0.31, 0.06, { color: '#fff1c4' });
-  hud('arch: totally fine', T0(15) + 2.4, T0(16), 0.2, 0.085);
+  hud('arch: totally fine', T0(15) + 2.4, T0(16), 0.7, 0.085);
   hud("Scotland's longest", T0(16) + 1.8, T0(17), 0.2, 0.085);
   hud('concrete railway bridge', T0(16) + 2.4, T0(17), 0.31, 0.075, { color: '#fff1c4' });
   const title = hud('GLENFINNAN VIADUCT', T0(17) + 0.5, T0(18), 0.17, 0.1);
@@ -590,8 +590,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pv = (p, y) => [p.x, y, p.z];
   // S0 hook: race low up the river between the pines, then rise to see the empty valley and the 30 m line
   dir.follow(0, (t, u) => {
-    const z = 300 - 62 * t, k = smooth(0.55, 1, u);
-    return { pos: [Math.sin(t * 1.3) * 2.2, lerp(3.2, 16, k), z], look: [Math.sin(t * 1.3 + 0.6) * 1.5, lerp(3.0, 18, k), z - 40] };
+    const z = 300 - 58 * t, k = smooth(0.62, 1, u), sw = 1 - k;
+    // look diagonally into the bank pines so they stream across the frame, then swing forward and rise
+    return { pos: [-3.5 * sw, lerp(4.0, 16, k), z], look: [lerp(-28, 0, k) + Math.sin(t * 2.2) * 3 * sw, lerp(3.5, 18, k), z - lerp(14, 45, k)] };
   });
   // S1: stone piers rising, camera low between them
   { const a = pierBy(8).p, b = pierBy(12).p;
@@ -601,7 +602,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S3: mixer and pour
   dir.follow(T0(3), (t, u) => { const a = -0.3 + 0.9 * u, r = lerp(13, 8.5, u); return { pos: [MIX.x + 2 + Math.sin(a) * r, mg + lerp(5.5, 4, u), MIX.z + Math.cos(a) * r], look: [MIX.x + 2.5, mg + 1.6, MIX.z] }; });
   // S4-S5: test rig
-  dir.follow(T0(4), (t, u) => { const a = -0.5 + 0.8 * u, r = lerp(19, 14, u); return { pos: [RIG.x + Math.sin(a) * r, rgY + lerp(5, 7, u), RIG.z + Math.cos(a) * r], look: [RIG.x, rgY + 4.2, RIG.z] }; });
+  dir.follow(T0(4), (t, u) => { const a = -0.9 + 1.5 * u, r = lerp(19, 14, u); return { pos: [RIG.x + Math.sin(a) * r, rgY + lerp(5, 7, u), RIG.z + Math.cos(a) * r], look: [RIG.x, rgY + 4.2, RIG.z] }; });
   // S6: side-on to the single arch, loco rolling over, load dots flowing
   { const s = spans[10]; const c = s.p, o = outw(s.uc);
     dir.follow(T0(6), (t, u) => ({ pos: [c.x - o.x * lerp(34, 26, u) + c.hx * lerp(-8, 6, u), lerp(14, 22, u), c.z - o.z * lerp(34, 26, u) + c.hz * lerp(-8, 6, u)], look: [c.x, lerp(14, 20, u), c.z] })); }
@@ -620,17 +621,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const lk = lerp(hh + 0.5, KP.gy + KP.h * 0.55, smooth(0.45, 0.6, tt));
       return { pos: [kp.x - o.x * Math.cos(a) * r + kp.hx * Math.sin(a) * r, lerp(hh + 3.5, KP.gy + KP.h * 0.6 + 4, smooth(0.45, 0.6, tt)), kp.z - o.z * Math.cos(a) * r + kp.hz * Math.sin(a) * r], look: [kp.x, lk, kp.z] }; }); }
   // S13: the other viaduct by the sea, scanner sweeping
-  dir.follow(T0(13), (t, u) => ({ pos: [X2 + lerp(-45, 30, u), lerp(20, 17, u), Z2 + lerp(62, 52, u)], look: [X2 + lerp(-22, 12, u), 13, Z2] }));
+  dir.follow(T0(13), (t, u) => ({ pos: [X2 + lerp(-62, 30, u), lerp(13, 16, u), Z2 + lerp(24, 30, u)], look: [X2 + lerp(-30, 8, u), 13, Z2] }));
   // S14-S15: Gus braced on the parapet; the train thunders by behind him
   { const s = gusSeat(), o = outw(gS.uc), p = P(gS.uc);
-    dir.follow(T0(14), (t, u) => { const tt = (t - T0(14)) / (T0(16) - T0(14)); const d = lerp(6.5, 9.5, smooth(0.5, 1, tt)), al = lerp(-2.5, 2.5, tt);
+    dir.follow(T0(14), (t, u) => { const tt = (t - T0(14)) / (T0(16) - T0(14)); const d = lerp(6.0, 9.5, smooth(0.5, 1, tt)), al = lerp(-5, 5, tt);
       return { pos: [s.x - o.x * d + p.hx * al, s.y + lerp(0.6, 2.2, tt), s.z - o.z * d + p.hz * al], look: [s.x + p.hx * 0.3, s.y + lerp(1.1, 2.2, smooth(0.5, 1, tt)), s.z + p.hz * 0.3] }; }); }
   // S16: steam train across the whole curve, orbit from the loch side
   dir.add({ t0: T0(16), orbit: { center: [0, 20, 40], radius: 150, radius2: 125, height: 22, height2: 34, a0: -0.65, a1: 0.15, lookY: 6 }, push: 0, drift: 0 });
   // S17: golden hero sweep past the monument
   dir.add({ t0: T0(17), from: { pos: [MON.x - 30, 22, MON.z + 30], look: [0, 26, 20] }, to: { pos: [MON.x + 30, 32, MON.z - 60], look: [0, 30, 10] }, ease: ease.linear, push: 0, drift: 0.2 });
   // S18: Gus on the parapet, camera moves in
-  { dir.follow(T0(18), (t, u) => { const g = finalSeat(), o = outw(fS.uc), p = P(fS.uc); const d = lerp(8.2, 6.0, u), al = lerp(-3.0, 1.5, u);
+  { dir.follow(T0(18), (t, u) => { const g = finalSeat(), o = outw(fS.uc), p = P(fS.uc); const d = lerp(8.4, 6.0, u), al = lerp(-4.5, 1.8, u);
       return { pos: [g.x - o.x * d + p.hx * al, g.y + 2.6, g.z - o.z * d + p.hz * al], look: [g.x + o.x * 1.5 + p.hx * 0.6, g.y + 2.1, g.z + o.z * 1.5 + p.hz * 0.6] }; }); }
 
   dir.punch([t30, T0(2) + 2.4, T0(4) + 2.2, T0(5), t21, t380, T0(8) + 0.9, T0(10) + 1.4, T0(11) + 2.4, t1987, T0(13) + 1.6, T0(15), T0(17) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
@@ -638,7 +639,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // HUD + bubbles after the camera is placed
   const _v = new THREE.Vector3();
   const bubbleAt = (b, w, t0, t1, t, dx = 0.12, dy = 0.1, frac = 0.07) => {
-    if (t >= t0 && t < t1) { _v.copy(w).project(camera); placeHud(b, camera, clamp(_v.x * 1 + dx, -0.8, 0.35), Math.max(_v.y * 16 / 9 + dy, SY(0.36)), frac, prog(t, t0, 0.4, ease.back)); }
+    if (t >= t0 && t < t1) { _v.copy(w).project(camera); placeHud(b, camera, clamp(_v.x * 1 + dx, -0.8, 0.35), clamp(_v.y * 16 / 9 + dy, SY(0.36), SY(0.16)), frac, prog(t, t0, 0.4, ease.back)); }
     else b.visible = false;
   };
   dir.post.push((t, cam) => {
@@ -647,7 +648,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     bubbleAt(bBob, bob.position.clone().add(V3(0, 2.4, 0)), T0(10) + 0.4, T0(11), t, -0.3, 0.3, 0.075);
     bubbleAt(bQ, hollow.localToWorld(V3(0, KP.h + 2, 0)), T0(12) + 2.6, T0(13), t, 0.1, 0.2, 0.06);
     // "Next?" beside Gus's head, kept below the caption band
-    if (t >= T0(18) + 0.6) { _v.copy(gus.position).add(V3(0, 1.3, 0)).project(cam); placeHud(bNext, cam, clamp(_v.x + 0.26, -0.6, 0.55), Math.min(_v.y * 16 / 9 - 0.02, SY(0.62)), 0.075, prog(t, T0(18) + 0.6, 0.4, ease.back)); }
+    if (t >= T0(18) + 0.6) { _v.copy(gus.position).add(V3(0, 1.3, 0)).project(cam); placeHud(bNext, cam, clamp(_v.x + 0.38, -0.6, 0.62), Math.min(_v.y * 16 / 9 - 0.02, SY(0.62)), 0.075, prog(t, T0(18) + 0.6, 0.4, ease.back)); }
     else bNext.visible = false;
     avoidBand(cam, xMark, 0.40, 0.60);
   });
