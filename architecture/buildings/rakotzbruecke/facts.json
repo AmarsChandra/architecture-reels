@@ -1,0 +1,62 @@
+{
+ "building": "Rakotzbrücke (Rakotz Bridge)",
+ "city": "Kromlau Azalea and Rhododendron Park, Gablenz, Saxony, Germany",
+ "architect": "Commissioned by estate owner Friedrich Hermann Rötschke (1805-1893); no separate architect reliably named",
+ "year": 1860,
+ "facts": [
+  {
+   "claim": "Commissioned around 1860 by Friedrich Hermann Rötschke (1805-1893), owner of the Kromlau estate; spoken as 'the eighteen sixties'",
+   "value": 1860,
+   "source": "https://en.wikipedia.org/wiki/Kromlau_Azalea_and_Rhododendron_Park"
+  },
+  {
+   "claim": "Built roughly 1863 to 1882 (some sources 1883) from fieldstone and basalt under Rötschke's direction; build dates vary between sources",
+   "value": 1863,
+   "source": "https://www.urlaubstracker.de/rakotzbruecke-kromlau/"
+  },
+  {
+   "claim": "Rötschke bought the Kromlau estate in 1842 and laid the grounds out as a landscape park",
+   "value": 1842,
+   "source": "https://www.urlaubstracker.de/rakotzbruecke-kromlau/"
+  },
+  {
+   "claim": "The bridge was built so that its arch and its reflection in the still lake below form a circle",
+   "source": "https://www.atlasobscura.com/places/rakotzbrucke-devils-bridge"
+  },
+  {
+   "claim": "The circle effect depends on still water; the reflection works on calm days",
+   "source": "https://mymodernmet.com/circle-bridge-photography/"
+  },
+  {
+   "claim": "Built of fieldstone and basalt; the Lusatian fieldstones are mostly greywacke, gneiss, granite and granodiorite",
+   "source": "https://www.zobodat.at/pdf/Ber-Naturforsch-Ges-Oberlausitz_31_0075-0088.pdf"
+  },
+  {
+   "claim": "Thin, slender spires of basalt columns stand at each end of the bridge; basalt columns in the lake are grouped into an 'organ' (Orgel)",
+   "source": "https://www.atlasobscura.com/places/rakotzbrucke-devils-bridge"
+  },
+  {
+   "claim": "Columnar basalt forms when thick lava cools and contracts, cracking into long many-sided columns",
+   "source": "https://www.usgs.gov/media/images/columnar-jointing-basalt-lava-flow"
+  },
+  {
+   "claim": "The basalt was shipped from distant quarries (sources name Saxon Switzerland or elsewhere; origin not settled)",
+   "source": "https://en.wikipedia.org/wiki/Kromlau_Azalea_and_Rhododendron_Park"
+  },
+  {
+   "claim": "The bridge became structurally endangered and was extensively restored between 2018 and 2021; spoken as 'finished around twenty twenty one'",
+   "value": 2021,
+   "source": "https://www.urlaubstracker.de/rakotzbruecke-kromlau/"
+  },
+  {
+   "claim": "The bridge is a protected (listed) monument and crossing it on foot is prohibited to preserve it",
+   "source": "https://www.atlasobscura.com/places/rakotzbrucke-devils-bridge"
+  },
+  {
+   "claim": "A semicircular arch starts vertical at its springings (tangent is vertical where it meets the water line), so a walkway over a half-circle arch is very steep",
+   "derived": true,
+   "source": "https://en.wikipedia.org/wiki/Arch"
+  }
+ ],
+ "notes": "Dimensions are left out on purpose: sources disagree (length 7.8 m vs 19.8 m; span 7 m vs 35 m). The folk nickname is not used. An unverified claim about a worker's death is ignored."
+}

@@ -410,7 +410,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = prog(t, T0(19), 0.7, ease.out);
       gus.position.set(GP.x + lerp(-2.0, 0, k), GP.y + lerp(1.6, 0, k), GP.z + lerp(1.0, 0, k));
       const c = camera.position; const yaw = Math.atan2(-(c.z - GP.z), c.x - GP.x);
-      gus.rotation.set(0, yaw + 0.55 + Math.sin(t * 2.1) * 0.08 * (k >= 1), 0);
+      gus.rotation.set(0, yaw + 0.85 + Math.sin(t * 2.1) * 0.08 * (k >= 1), 0);
       const burst = k >= 0.98 && t > T0(19) + 1.0 && t < timing.duration - 1.0 && ((t - T0(19) - 1.0) % 0.7) < 0.3;
       gus.userData.flap(t, k < 0.98 || burst); }
     gus.visible = gOn;
