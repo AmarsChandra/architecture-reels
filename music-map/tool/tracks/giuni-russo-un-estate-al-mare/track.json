@@ -1,0 +1,23 @@
+{
+  "title": "Un'estate al mare",
+  "artist": "Giuni Russo",
+  "label": "CGD",
+  "year": "1982",
+  "genre": "New Wave",
+  "country": "Italy",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Striped umbrellas and a transistor radio.",
+  "deezer_url": "https://www.deezer.com/track/14666596",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2011-06-21",
+  "target": [
+    2097,
+    2628
+  ]
+}
