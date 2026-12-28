@@ -1,0 +1,23 @@
+{
+  "title": "Typical Girls",
+  "artist": "The Slits",
+  "label": "Island",
+  "year": "1979",
+  "genre": "Post Punk",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1140837",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2000-10-23",
+  "target": [
+    3533,
+    984
+  ]
+}
