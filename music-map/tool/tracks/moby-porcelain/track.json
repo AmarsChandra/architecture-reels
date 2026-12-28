@@ -1,0 +1,19 @@
+{
+  "title": "Porcelain",
+  "artist": "Moby",
+  "label": "Mute",
+  "year": "1999",
+  "genre": "Chill",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1857696727",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro"
+  ],
+  "_deezer_release_date": "2008-06-02"
+}
