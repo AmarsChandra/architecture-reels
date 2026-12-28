@@ -1,0 +1,20 @@
+{
+  "title": "The Sun Rising",
+  "artist": "The Beloved",
+  "label": "WEA",
+  "year": "1989",
+  "genre": "Balearic",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3404700041",
+  "video_url": "",
+  "_deezer_genres": [
+    "Dance",
+    "Pop"
+  ],
+  "_deezer_release_date": "2010-08-30"
+}
