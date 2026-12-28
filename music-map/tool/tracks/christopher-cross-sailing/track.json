@@ -1,0 +1,19 @@
+{
+  "title": "Sailing",
+  "artist": "Christopher Cross",
+  "label": "Warner Bros.",
+  "year": "1979",
+  "genre": "Folk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Open water, the mast creaking, the coast a thin line.",
+  "deezer_url": "https://www.deezer.com/track/3727364452",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2023-01-01"
+}
