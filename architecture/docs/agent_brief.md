@@ -44,7 +44,7 @@ Create `buildings/SLUG/` with `facts.json`, `script.json`, `scene.js` (+ optiona
 5. **Check**
    - Framing stills: `node factory/tools/render.js SLUG --stills <times> --size 540` (gives 540×960 portrait stills). Tile them with ffmpeg and look with Read; fix anything off-screen, blocked, tiny or unreadable.
    - Motion preview: `node factory/tools/render.js SLUG --size 360 --out /tmp/claude-0/s/133926855684/scratchpad/prev-SLUG.mp4`, then `python3 -I factory/tools/preview_qa.py SLUG <that file>`.
-   - Targets: mean ≥ 4.5, dead ≤ 6%, first 3 s ≥ 5.0 (the 1080 render measures lower than 360 previews), no sentence flagged, no clip warnings.
+   - Targets: mean ≥ 5.0, dead ≤ 6%, first 3 s ≥ 12 (the 1080 render measures lower than 360 previews), no sentence flagged, no clip warnings.
    - At most 3 preview rounds, and only one render at a time.
 
 ## Report back (concise)

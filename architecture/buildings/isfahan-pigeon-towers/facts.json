@@ -1,0 +1,82 @@
+{
+ "building": "Pigeon towers (dovecotes, borj-e kabutar) of Isfahan",
+ "city": "Isfahan",
+ "country": "Iran",
+ "architect": "Anonymous local builders",
+ "year": "mostly Safavid era (c. 16th-17th century), with later towers",
+ "facts": [
+  {
+   "claim": "Problem: poor soil in a dry region needs fertiliser. Solution: towers built to attract wild pigeons and collect their droppings, prized as nitrogen- and phosphorus-rich fertiliser for melon, cucumber and fruit fields around Isfahan",
+   "source": "https://archive.aramcoworld.com/issue/201102/castles.of.the.fields.htm"
+  },
+  {
+   "claim": "Pigeons were kept not for meat but for their droppings, used to fertilise melon and cucumber fields",
+   "source": "https://www.amusingplanet.com/2014/11/the-pigeon-towers-of-iran.html"
+  },
+  {
+   "claim": "Typical tower: cylindrical outside, built of unfired (sun-dried) mud brick with lime plaster and gypsum",
+   "source": "https://archive.aramcoworld.com/issue/201102/castles.of.the.fields.htm"
+  },
+  {
+   "claim": "Problem: maximum nests from minimum material. Solution: honeycombed interior of inner walls lined with nest holes in a checkerboard pattern",
+   "source": "https://www.Gwern.net/doc/technology/1966-beazley.pdf"
+  },
+  {
+   "claim": "Towers are topped with domes with crevices that give access to the honeycombed interiors",
+   "source": "https://www.archnet.org/sites/2888"
+  },
+  {
+   "claim": "Isfahan dovecote study relates tower height and number of floors to diameter and the middle (inner) cylinders",
+   "source": "https://sanad.iau.ir/en/Article/838177"
+  },
+  {
+   "claim": "A large tower may have contained an estimated 5000 to 7000 pigeonholes (spoken: 'roughly five to seven thousand')",
+   "value": [5000, 7000],
+   "source": "https://archive.aramcoworld.com/issue/201102/castles.of.the.fields.htm"
+  },
+  {
+   "claim": "Some sources say a tower could house up to 14000 pigeons (spoken hedged: 'some sources claim room for fourteen thousand')",
+   "value": 14000,
+   "source": "https://atlasobscura.com/places/pigeon-towers-iran"
+  },
+  {
+   "claim": "Problem: timber is scarce on the Iranian plateau. Solution: domes and vaults of mud brick roof buildings without large timbers",
+   "source": "https://en.wikipedia.org/wiki/Gonbad"
+  },
+  {
+   "claim": "Problem: snakes. Locals attributed structural cracks to the vibration of thousands of terrified birds' wings when a snake got into a tower",
+   "source": "https://www.Gwern.net/doc/technology/1966-beazley.pdf"
+  },
+  {
+   "claim": "Solution (hedged, 'thought to'): small, high entrances, and bands of smooth gach plaster that snakes would find difficult to negotiate; one tower had no entrance below roof level, almost certainly to reduce the danger of snakes",
+   "source": "https://www.Gwern.net/doc/technology/1966-beazley.pdf"
+  },
+  {
+   "claim": "Entrance openings were small (about 7 x 7 cm at the Mardavij tower) to keep out larger predators",
+   "source": "https://isfahaninfo.com/?p=4680"
+  },
+  {
+   "claim": "Inward-slanting walls let droppings fall to a collection area at the foot of the tower, where they dried",
+   "source": "https://archive.aramcoworld.com/issue/201102/castles.of.the.fields.htm"
+  },
+  {
+   "claim": "Towers were opened once a year to harvest the droppings (no source confirms a specific base door, so the script says 'open the tower up')",
+   "source": "https://financialtribune.com//node/3808"
+  },
+  {
+   "claim": "17th-century traveller Chardin estimated more than 3000 pigeon towers in and around Isfahan (spoken hedged: 'one old estimate put over three thousand')",
+   "value": 3000,
+   "source": "https://archive.aramcoworld.com/issue/201102/castles.of.the.fields.htm"
+  },
+  {
+   "claim": "Chemical fertilisers made the towers largely obsolete; a few hundred survive (estimates vary, about 250-300)",
+   "source": "https://archive.aramcoworld.com/issue/201102/castles.of.the.fields.htm"
+  },
+  {
+   "claim": "Gag only (fiction): Gus is 'paid one melon seed'; 'a dozen birds' is an illustrative size for a small pole box",
+   "value": 1,
+   "derived": true,
+   "source": "script gag, not a factual claim"
+  }
+ ]
+}

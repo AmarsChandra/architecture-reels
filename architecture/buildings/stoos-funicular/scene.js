@@ -120,7 +120,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(scene, [22, 7.5, 3], 0, [-8, 0, -4.6], { material: wallM });
   kit.box(scene, [22.4, 1.2, 3.1], 0, [-8, 4.5, -4.6], { material: glassM });
   kit.box(scene, [23, 0.5, 15], 0, [-8, 7.5, 0], { material: roofM });
-  for (const x of [-18, -8, 2]) kit.box(scene, [0.4, 7.5, 0.4], 0x6f757c, [x, 0, 6.8]);
   // top station (x 248..266)
   const tg = new THREE.Group(); scene.add(tg);
   kit.box(tg, [17, PLAT - YTOP + 0.5, 6.6], 0xd9d4cb, [257, YTOP - 0.5, 5.1]);
@@ -280,6 +279,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const x = 30 + tr() * 220, z = (tr() < 0.5 ? -1 : 1) * (5 + tr() * 40), sc = 0.4 + tr() * tr() * 2.2;
     rocks.push({ p: [x, Hf(x, z) + sc * 0.3, z], s: [sc * 1.3, sc, sc], r: tr() * 3, rx: tr() });
   }
+  // hook corridor: dense rocks and shrubs close to the line so the low chase has detail whipping past
+  const shrubs = [];
+  for (let n = 0; n < 520; n++) {
+    const sx = 30 + tr() * 100, side = tr() < 0.75 ? 1 : -1, z = side * (4.6 + tr() * 6), q = P(sx, 0, 0, 0);
+    if (tr() < 0.55) { const sc = 0.25 + tr() * 0.7; rocks.push({ p: [q[0], Hf(q[0], z) + sc * 0.3, z], s: [sc * 1.3, sc, sc], r: tr() * 3, rx: tr() }); }
+    else { const sc = 0.35 + tr() * 0.45; shrubs.push({ p: [q[0], Hf(q[0], z) + 1.4 * sc, z], s: [sc, sc, sc], r: tr() * 3 }); }
+  }
+  inst(scene, kit.mat(0x2f6b3a), shrubs, new THREE.ConeGeometry(1.4, 3.6, 6));
   inst(scene, kit.mat(0x9a948c), rocks, new THREE.IcosahedronGeometry(1, 0));
 
   // wheelchair + pram for S7
@@ -337,7 +344,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // car A arc length by sentence
   const TG = T0(13);
+  const sH = t => lerp(40, 114, clamp(t / T0(1)));
   const sA = t => {
+    if (t < T0(1)) return sH(t);
     if (inS(t, 5)) return 112;
     if (inS(t, 6)) return lerp(24, 104, prog(t, T0(6) + 0.2, D(6) + 0.2, ease.inOut));
     if (inS(t, 7, 8)) return S_TOP;
@@ -349,7 +358,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (inS(t, 16)) return lerp(268, 290, prog(t, T0(16), D(16) + 0.4, ease.linear));
     return S_TOP;
   };
-  const sStep = t => inS(t, 1) ? lerp(96, 118, prog(t, T0(1), D(1) + 0.2, ease.linear)) : inS(t, 3) ? S_BOT : 0;
+  const sStep = t => inS(t, 1) ? lerp(96, 118, prog(t, T0(1), D(1) + 0.2, ease.linear)) : inS(t, 3) ? lerp(17, S_BOT, prog(t, T0(3), 2.0, ease.out)) : inS(t, 4) ? lerp(100, 114, prog(t, T0(4), D(4) + 0.2, ease.linear)) : 0;
 
   // Gus gag: hop down the four barrels of car A (paused at s = 200)
   const GS = 200;
@@ -396,7 +405,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // flat car (S4): passengers slide into a heap
     flatC.g.visible = inS(t, 4);
     if (flatC.g.visible) {
-      placeRigid(flatC, 110);
+      placeRigid(flatC, sStep(t));
       flatC.ppl.forEach((p, i) => {
         const k = prog(t, T0(4) + 1.2 + (9 - i) * 0.1, 1.1, ease.in);
         p.position.set(lerp(p.userData.x0, -5.9 + (i % 4) * 0.45, k), 0.99 + (i >= 4 ? k * (i >= 8 ? 1.4 : 0.7) : 0), lerp(p.userData.z0, (i % 2 ? -0.6 : 0.6), k));
@@ -404,7 +413,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       });
     }
     // barrel car A
-    carA.g.visible = t >= T0(5) && !inS(t, 9, 10);
+    carA.g.visible = t < T0(1) || (t >= T0(5) && !inS(t, 9, 10));
     if (carA.g.visible) {
       placeCar(carA, sA(t), -1); carA.near.forEach(m => (m.visible = !inS(t, 13)));
       // S5: barrels pop onto the chassis one by one
@@ -450,53 +459,54 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(17) - 0.05) {
       gOn = true; gus.scale.setScalar(1.15); const k = prog(t, T0(17) - 0.05, 1.1, ease.out);
       const a = new THREE.Vector3(247, RAILY + 5, RAILZ + 6), b = new THREE.Vector3(253, RAILY, RAILZ);
-      gus.position.copy(a.lerp(b, k)); gus.rotation.set(0, -0.6 + Math.sin(t * 2) * 0.15 * (k > 0.98), 0); gus.userData.flap(t, k < 0.98);
+      gus.position.copy(a.lerp(b, k)); if (k > 0.98) gus.position.y += Math.abs(Math.sin(t * 4.5)) * 0.08; gus.rotation.set(0, -0.6 + Math.sin(t * 2) * 0.15 * (k > 0.98), 0); gus.userData.flap(t, k < 0.98);
     }
     gus.visible = gOn;
 
     // world overlays
     const st = P(S_BOT, 0, 4.6, 1.2);
     warn.position.set(st[0] + 1, st[1], st[2]); vis(warn, t, T0(3) + 1.0, T0(4)); if (warn.visible) pop(warn, t, T0(3) + 1.0);
-    const of = P(110, -4.2, 4.6, 1.0); oof.position.set(...of); vis(oof, t, T0(4) + 2.3, T0(5)); if (oof.visible) pop(oof, t, T0(4) + 2.3);
+    const of = P(sStep(t) || 110, -4.2, 4.6, 1.0); oof.position.set(...of); vis(oof, t, T0(4) + 2.3, T0(5)); if (oof.visible) pop(oof, t, T0(4) + 2.3);
     hmph.position.copy(gus.position).add(new THREE.Vector3(0.05, 0.75, 0.1)); vis(hmph, t, TG + 3.7, T0(14)); if (hmph.visible) pop(hmph, t, TG + 3.7);
     nextB.position.copy(gus.position).add(new THREE.Vector3(1.0, 1.75, 0.2)); vis(nextB, t, T0(17) + 1.0, 1e9); if (nextB.visible) pop(nextB, t, T0(17) + 1.0);
   });
 
   // ---------------- camera ----------------
-  const dir = withFollow(new Director(camera, { push: 0.12, drift: 0.18 }));
+  const dir = withFollow(new Director(camera, { push: 0.14, drift: 0.3 }));
   const carPt = (s, al = 0, up = 0, z = 0) => P(s, al, up, z - 2.2 * loopW(s));
   // S0 hook: race low up the empty line, then tilt up the cliff
-  dir.follow(0, (t, u) => { const s = lerp(56, 118, ease.inOut(u) * 0.6 + u * 0.4); return { pos: P(s, 0, lerp(2.2, 5.5, u), lerp(3.4, 6.5, u)), look: P(s + lerp(14, 40, u), lerp(1, 8, u), 0) }; });
+  dir.follow(0, (t, u) => { const s = sH(t); return { pos: P(s + lerp(-2, 6, u), 0, lerp(1.3, 1.9, u), lerp(3.8, 3.4, u)), look: P(s + lerp(6, 14, u), 0, lerp(0.4, 1.4, u), 0.6) }; });
   // S1 stepped car climbing
-  dir.follow(T0(1), (t, u) => { const s = sStep(t); return { pos: P(s + lerp(6, -1, u), 0, lerp(4.5, 6.5, u), lerp(12, 10, u)), look: P(s, 0, 2.5, 0) }; });
+  dir.follow(T0(1), (t, u) => { const s = sStep(t); return { pos: P(s + lerp(11, -7, u), 0, lerp(3.5, 6.5, u), lerp(10, 8, u)), look: P(s, 0, 2.5, 0) }; });
   // S2 profile: rise along the side of the spur from the flat station to the steep middle
   dir.follow(T0(2), (t, u) => { const k = ease.inOut(u); const x = lerp(-10, 120, k), ty = Y(x); return { pos: [x - 30, ty + lerp(6, 18, k), 62], look: [x + 18, Y(x + 18) + 4, 0] }; });
   // S3 tipped stepped car at the valley station
-  dir.add({ t0: T0(3), from: { pos: [9, 4.6, 7.5], look: [-7, 2.6, 0] }, to: { pos: [4.5, 4.0, 6], look: [-8, 2.6, 0] }, push: 0.05, drift: 0.2 });
+  dir.add({ t0: T0(3), orbit: { center: [-8, 2.4, 0], radius: 11.5, radius2: 7.5, height: 3.6, height2: 2.4, a0: 1.5, a1: -0.1, lookY: 0.4 }, push: 0, drift: 0 });
   // S4 flat car on the cliff
-  dir.add({ t0: T0(4), from: { pos: P(116, 0, 3.5, 11), look: P(110, 0, 1.6, 0) }, to: { pos: P(111, 0, 2.6, 8.5), look: P(109, 0, 1.8, 0) }, push: 0.04, drift: 0.16 });
+  dir.follow(T0(4), (t, u) => { const s = sStep(t); return { pos: P(s + lerp(-10, 5, u), 0, lerp(3.4, 2.4, u), lerp(9.5, 8, u)), look: P(s, 0, 1.8, 0) }; });
   // S5 barrels pop on
-  dir.add({ t0: T0(5), from: { pos: carPt(112, 9, 4, 10), look: carPt(112, 0, 2.6) }, to: { pos: carPt(112, 2, 3.5, 9), look: carPt(112, 0, 2.6) }, push: 0.06, drift: 0.2 });
+  { const c = carPt(112, 0, 2.4); dir.add({ t0: T0(5), orbit: { center: c, radius: 13, radius2: 9, height: 3.5, height2: 2.0, a0: -0.8, a1: 0.05, lookY: 0.3 }, push: 0, drift: 0 }); }
   // S6 follow the car from flat to steep, close on the barrels
-  dir.follow(T0(6), (t, u) => { const s = sA(t); return { pos: carPt(s, lerp(5, 1, u), lerp(2.6, 3.4, u), lerp(9, 8.5, u)), look: carPt(s, 0, 2.6, 0) }; });
+  dir.follow(T0(6), (t, u) => { const s = sA(t); return { pos: carPt(s, lerp(7, -3, u), lerp(2.2, 3.6, u), lerp(8.5, 7.5, u)), look: carPt(s, 0, 2.6, 0) }; });
   // S7-S8 top station boarding
-  dir.add({ t0: T0(7), from: { pos: [264, PLAT + 3.2, 14], look: [255, PLAT + 0.6, 1] }, to: { pos: [252, PLAT + 2.6, 11], look: [256, PLAT + 0.8, 0.5] }, ease: ease.inOut, push: 0.05, drift: 0.16 });
+  dir.add({ t0: T0(7), from: { pos: [266, PLAT + 2.4, 12.5], look: [258, PLAT + 0.8, 1] }, to: { pos: [256, PLAT + 2.0, 9.5], look: [253, PLAT + 0.8, 0.5] }, push: 0.08, drift: 0.35 });
+  dir.add({ t0: T0(8), orbit: { center: [255, PLAT + 0.6, 0], radius: 10, radius2: 6.5, height: 3.4, height2: 2.6, a0: -0.95, a1: 0.65, lookY: 0.3 }, push: 0, drift: 0 });
   // S9-S10 wide of the cliff: river, rock, gully; tunnels pop and bridges grow
-  dir.add({ t0: T0(9), from: { pos: [-75, 35, 125], look: [100, 80, 0] }, to: { pos: [-35, 70, 105], look: [120, 105, 0] }, ease: ease.inOut, fov: 55, push: 0.06, drift: 0.1 });
+  dir.follow(T0(9), (t, u) => { const k = ease.inOut(u); const x = lerp(-35, 175, k); return { pos: [x - 25, Y(Math.max(x, 0)) + lerp(16, 26, k), lerp(55, 42, k)], look: [x + 28, Y(x + 28) + 2, 0] }; });
   // S11 river bridge from the bank
   dir.follow(T0(11), (t, u) => { const s = sA(t), c = carPt(s); return { pos: [lerp(28, 30, u), lerp(2.5, 4.0, u), lerp(11, 9, u)], look: [c[0] - 1, c[1] + 2.5, 0] }; });
   // S12 race: car emerges from the tunnel and passes the other car in the loop
-  dir.follow(T0(12), (t, u) => { const s = sA(t); return { pos: P(s + lerp(-10, 10, u), lerp(11, 9, u), lerp(20, 17, u)), look: P(s + 4, 2, 0) }; });
+  dir.follow(T0(12), (t, u) => { const s = sA(t); return { pos: P(s + lerp(-12, 12, u), lerp(9, 7, u), lerp(17, 14, u)), look: P(s + 4, 2, 0) }; });
   // S13 Gus gag, close on the barrel ends, tracking him down
   dir.follow(T0(13), (t, u) => { const g = gusGag(t).p; const l = floorPt(3).lerp(floorPt(0), ease.inOut(clamp((t - TG - 0.6) / 3.0))); const L = l.clone().lerp(g, 0.5); return { pos: [L.x + lerp(1.2, -0.4, u), L.y + 1.2, L.z + lerp(4.4, 3.8, u)], look: [L.x, L.y + 0.35, L.z] }; });
   // S14 old line vs new line
-  dir.add({ t0: T0(14), from: { pos: [5, 40, 150], look: [100, 50, 25] }, to: { pos: [35, 62, 140], look: [115, 65, 25] }, ease: ease.inOut, push: 0.05, drift: 0.12, fov: 55 });
+  dir.add({ t0: T0(14), from: { pos: [-5, 32, 140], look: [95, 45, 25] }, to: { pos: [60, 78, 118], look: [125, 72, 25] }, ease: ease.inOut, push: 0.05, drift: 0.3, fov: 55 });
   // S15 arriving at car-free Stoos
-  dir.add({ t0: T0(15), from: { pos: [250, YTOP + 12, 40], look: [258, YTOP + 2, 0] }, to: { pos: [264, YTOP + 9, 34], look: [300, YTOP + 3, 0] }, ease: ease.inOut, push: 0.05, drift: 0.2 });
+  dir.add({ t0: T0(15), from: { pos: [250, YTOP + 12, 40], look: [258, YTOP + 2, 0] }, to: { pos: [268, YTOP + 7, 30], look: [300, YTOP + 3, 0] }, ease: ease.inOut, push: 0.06, drift: 0.35 });
   // S16 golden reveal: rise up beside the line
-  dir.add({ t0: T0(16), from: { pos: [130, 85, 85], look: [165, 125, 0] }, to: { pos: [168, 132, 80], look: [200, 160, 0] }, ease: ease.inOut, push: 0.04, drift: 0.12, fov: 55 });
+  dir.add({ t0: T0(16), from: { pos: [115, 70, 70], look: [160, 118, 0] }, to: { pos: [178, 145, 62], look: [205, 165, 0] }, ease: ease.inOut, push: 0.04, drift: 0.3, fov: 55 });
   // S17 Gus on the railing
-  dir.follow(T0(17), (t, u) => { const g = gus.position; return { pos: [g.x + lerp(3.0, 2.2, u), g.y + lerp(2.8, 2.4, u), g.z + lerp(8.8, 7.4, u)], look: [g.x + 0.2, g.y + 2.3, g.z] }; });
+  dir.follow(T0(17), (t, u) => { const g = gus.position; return { pos: [g.x + lerp(5.0, 1.4, u), g.y + lerp(2.9, 2.4, u), g.z + lerp(8.6, 7.4, u)], look: [g.x + 0.2, g.y + 2.3, g.z] }; });
 
   dir.punch([at(/110/, 0), t48, T0(3) + 1.0, T0(4) + 2.3, tFour, t34, t136, tTun, tBri, t90, t10, t744, TG + 3.7, t2017, t1933, tCF, t1300, T0(16) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

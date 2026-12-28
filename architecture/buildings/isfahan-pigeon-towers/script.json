@@ -1,0 +1,86 @@
+{
+ "slug": "isfahan-pigeon-towers",
+ "title": "How the pigeon towers of Isfahan were designed",
+ "sentences": [
+  {
+   "text": "Your brief: grow sweet melons on a dry plain near Isfahan, where the soil begs for fertiliser.",
+   "visual": "hook: fast low run over cracked dry melon field with farmers and a donkey cart, wilting melons, pigeons flocking overhead; labels DRY PLAIN, MELONS",
+   "say": "Your brief: grow sweet melons on a dry plain near Is-fah-HAHN, where the soil begs for fertiliser."
+  },
+  {
+   "text": "Luckily, wild pigeons are everywhere, and their droppings are great fertiliser.",
+   "visual": "flock of wild pigeons swirls over the fields; label PIGEON FERTILISER"
+  },
+  {
+   "text": "So you start simple: a little wooden pigeon box up on a pole.",
+   "visual": "small wooden box on a pole pops up in the field, a few pigeons land"
+  },
+  {
+   "text": "Small problem: it fits a dozen birds, and you need mountains of the stuff.",
+   "visual": "box crowded with twelve pigeons; tiny pile vs huge field; label 12 BIRDS"
+  },
+  {
+   "text": "So you go big: a fat round tower of sun-dried mud brick and lime plaster.",
+   "visual": "massive round mud-brick drum rises course by course out of the ground, plaster sweeps up; labels MUD BRICK, LIME PLASTER"
+  },
+  {
+   "text": "Trouble is, a hollow tower wastes all that space in the middle.",
+   "visual": "cutaway: camera dives inside an empty hollow drum, a few lonely birds; label WASTED SPACE"
+  },
+  {
+   "text": "Here's the twist: fill it with a honeycomb of thin walls, lined with nest holes.",
+   "visual": "cutaway: radial thin walls grow up inside the drum, each studded with dark nest holes; label HONEYCOMB"
+  },
+  {
+   "text": "Smaller cylinders nest inside the drum, like rings in a tree trunk.",
+   "visual": "top-down: concentric cylinders rise one by one inside the drum; label NESTED CYLINDERS"
+  },
+  {
+   "text": "Big towers had roughly five to seven thousand nest holes; some say room for fourteen thousand birds.",
+   "visual": "nest holes fill with pigeons in a wave; counter labels 5,000-7,000 HOLES, UP TO 14,000 BIRDS?"
+  },
+  {
+   "text": "Timber is scarce, so you roof it with mud brick domes instead of beams.",
+   "visual": "wooden beams fall away, mud brick domes close over the cylinders brick ring by ring; label NO TIMBER"
+  },
+  {
+   "text": "Small gaps in the domes and little turrets let the birds in from the top.",
+   "visual": "turrets pop up on the roof, pigeons stream in through small gaps; label TOP ENTRANCES"
+  },
+  {
+   "text": "But snakes love eggs, and one snake inside sends thousands of birds into a panic.",
+   "visual": "a snake slithers toward the tower base, birds burst out in a panic, tower shakes; label SNAKE!"
+  },
+  {
+   "text": "Easy fix: tiny entrances up high, and smooth plaster bands thought to give snakes no grip.",
+   "visual": "smooth plaster band wraps the tower, the snake slides back down, entrances high above; label SMOOTH BAND"
+  },
+  {
+   "text": "Gus the pigeon sends the farmer an invoice for his fertiliser, and gets paid one melon seed.",
+   "visual": "Gus hands the farmer a scroll INVOICE bubble; farmer drops a single seed in front of Gus; Gus stares, bubble '...one?'"
+  },
+  {
+   "text": "Now the fun part: droppings fall to the floor all year and pile up.",
+   "visual": "cutaway: little pellets drift down through the honeycomb and a pile grows at the base; label FERTILISER"
+  },
+  {
+   "text": "Once a year, farmers open the tower and haul the fertiliser out to the melons.",
+   "visual": "door opens at the base, farmers shovel into baskets, donkey cart rolls to green melon fields; label ONCE A YEAR"
+  },
+  {
+   "text": "For the grand finale, build lots: one old estimate put over three thousand around Isfahan.",
+   "visual": "towers pop up across the plain to the horizon; label 3,000+ TOWERS?",
+   "say": "For the grand finale, build lots: one old estimate put over three thousand around Is-fah-HAHN."
+  },
+  {
+   "text": "And that, my friend, is how you design the Isfahan pigeon towers in Iran.",
+   "visual": "golden-hour hero orbit around the finished tower, pigeons circling; title ISFAHAN PIGEON TOWERS",
+   "say": "And that, my friend, is how you design the Is-fah-HAHN pigeon towers in Iran."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus lands on a dome turret, camera moves toward him, 'Next?' bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}
