@@ -156,34 +156,47 @@ def taken_targets(tracks_dir, skip=None):
     return out
 
 
+def nearest_genre(centers, x, y):
+    def d2(c):
+        dx = abs(c[0] - x); dx = min(dx, WW - dx)
+        return dx ** 2 + (c[1] - y) ** 2
+    return min(centers, key=lambda g: d2(centers[g]))
+
+
 def pick_spread(kind, centers, genre, key, taken, rmax=700.0):
     """Pick a grass tile anywhere in the genre's archipelago (uniform over a disc around the genre
-    centre), preferring coastlines and staying clear of tiles other reels already landed on."""
+    centre, inside the genre's own territory), preferring coastlines and staying clear of tiles
+    other reels already landed on. Constraints relax in stages for genres with little land."""
     if genre not in centers:
         return pick_target(kind, centers, genre, key)
     rng = random.Random(stable_int("spread:" + key))
     cx, cy = centers[genre]
     tk = np.array(taken, np.float64).reshape(-1, 2)
-    for attempt in range(8000):
-        min_d = 60 if attempt < 3000 else 30 if attempt < 6000 else 0
-        r = rmax * math.sqrt(rng.random())
-        a = rng.uniform(0, TAU)
-        x = int(cx + r * math.cos(a)) % WW
-        y = int(cy + r * math.sin(a))
-        if not 2 <= y <= WH - 3:
-            continue
-        blk = kind[y - 1:y + 2, (np.arange(x - 1, x + 2)) % WW]
-        if kind[y, x] != 1 or not (blk == 1).all():
-            continue
-        if attempt < 5000:
-            near = kind[max(0, y - 7):y + 8, (np.arange(x - 7, x + 8)) % WW]
-            if not (near != 1).any():
+    #          attempts, own territory, coast, min gap, radius
+    stages = [(12000, True, True, 60, rmax), (10000, True, False, 40, rmax),
+              (10000, False, True, 40, rmax * 1.4), (6000, False, False, 15, rmax * 1.4)]
+    for n, own, coast, min_d, rad in stages:
+        for _ in range(n):
+            r = rad * math.sqrt(rng.random())
+            a = rng.uniform(0, TAU)
+            x = int(cx + r * math.cos(a)) % WW
+            y = int(cy + r * math.sin(a))
+            if not 2 <= y <= WH - 3:
                 continue
-        if min_d and len(tk):
-            dx = np.abs(tk[:, 0] - x); dx = np.minimum(dx, WW - dx)
-            if (dx ** 2 + (tk[:, 1] - y) ** 2).min() < min_d ** 2:
+            blk = kind[y - 1:y + 2, (np.arange(x - 1, x + 2)) % WW]
+            if kind[y, x] != 1 or not (blk == 1).all():
                 continue
-        return x, y
+            if coast:
+                near = kind[max(0, y - 7):y + 8, (np.arange(x - 7, x + 8)) % WW]
+                if not (near != 1).any():
+                    continue
+            if len(tk):
+                dx = np.abs(tk[:, 0] - x); dx = np.minimum(dx, WW - dx)
+                if (dx ** 2 + (tk[:, 1] - y) ** 2).min() < min_d ** 2:
+                    continue
+            if own and nearest_genre(centers, x, y) != genre:
+                continue
+            return x, y
     return pick_target(kind, centers, genre, key)
 
 
