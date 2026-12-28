@@ -1,0 +1,23 @@
+{
+  "title": "Babe, We're Gonna Love Tonight",
+  "artist": "Lime",
+  "label": "Prism",
+  "year": "1982",
+  "genre": "Disco",
+  "country": "Canada",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/68486213",
+  "video_url": "",
+  "_deezer_genres": [
+    "Dance"
+  ],
+  "_deezer_release_date": "1982-01-01",
+  "target": [
+    3607,
+    3062
+  ]
+}
