@@ -39,7 +39,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.plane(scene, [150, 56], 0xcfc6b5, [0, -0.01, 36]);            // entrance plaza
   kit.plane(scene, [700, 14], 0x6d6f73, [0, 0.0, 100]);             // road
   kit.plane(scene, [700, 20], 0xbdb6a8, [0, 0.0, 78]);              // rail bed (hook)
-  for (const z of [71.3, 72.7, 83.3, 84.7]) kit.box(scene, [700, 0.2, 0.25], 0x8e959c, [0, 0, z]);
+  for (const z of [73.3, 74.7, 77.3, 78.7, 81.3, 82.7]) kit.box(scene, [700, 0.2, 0.25], 0x8e959c, [0, 0, z]);
   kit.plane(scene, [400, 12], 0xbdb6a8, [0, 0.0, -176]);            // rail yard behind the bunker
   for (const z of [-176.7, -175.3]) kit.box(scene, [400, 0.2, 0.25], 0x8e959c, [0, 0, z]);
   kit.city(scene, [-320, 112, 320, 320], { seed: 11, minH: 10, maxH: 40, cell: 24, fill: 0.85 });
@@ -55,14 +55,27 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   function wagon(parent, color) {
     const g = new THREE.Group(); parent.add(g);
     kit.box(g, [8.6, 2.6, 2.9], color, [0, 0.9, 0]);
-    for (let k = -3; k <= 3; k++) kit.box(g, [0.25, 2.7, 3.0], 0x2a2a2f, [k * 1.2, 0.9, 0]);
+    for (let k = -4; k <= 4; k++) kit.box(g, [0.45, 2.7, 3.0], 0x1d1d20, [k * 0.95, 0.9, 0]);
+    kit.box(g, [8.7, 0.35, 3.0], 0x1d1d20, [0, 2.2, 0]);
     const heap = new THREE.Mesh(new THREE.IcosahedronGeometry(1.0, 0), coalMat); heap.scale.set(3.8, 0.8, 1.3); heap.position.y = 3.5; g.add(heap);
     for (const dx of [-3, 3]) for (const dz of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.3, 10), ironMat); w.rotation.x = Math.PI / 2; w.position.set(dx, 0.45, dz * 1.2); g.add(w); }
     return g;
   }
-  for (const [z, v, col] of [[72, 15, 0x5a4a3f], [84, -13, 0x4b5560]]) {
-    const ws = []; for (let n = 0; n < 34; n++) ws.push(wagon(scene, n % 5 === 0 ? 0x6e5848 : col));
+  for (const [z, v, col] of [[74, 15, 0xc9c2b4], [82, -13, 0xb8bcc0]]) {
+    const ws = []; for (let n = 0; n < 34; n++) ws.push(wagon(scene, n % 4 === 0 ? 0xd98a3a : col));
     trains.push({ z, v, ws });
+  }
+  // sleepers under the hook tracks + overhead gantries (dense detail for the opening seconds)
+  {
+    const geo = new THREE.BoxGeometry(0.5, 0.18, 3.4), n = 540, im = new THREE.InstancedMesh(geo, kit.mat(0x2e2a28), n * 3), M = new THREE.Matrix4();
+    for (let k = 0; k < n; k++) for (const [j, z] of [[0, 74], [1, 78], [2, 82]]) { M.makeTranslation(-260 + k * 0.6, 0.05, z); im.setMatrixAt(k * 3 + j, M); }
+    im.receiveShadow = true; scene.add(im);
+    for (let x = -240; x <= 60; x += 11) {
+      for (const z of [66.5, 89.5]) kit.box(scene, [0.7, 10, 0.7], 0, [x, 0, z], { material: steelDark });
+      kit.box(scene, [0.8, 0.9, 24], 0, [x, 9.6, 78], { material: steelDark });
+      for (const z of [74, 82]) kit.box(scene, [0.25, 3.2, 0.25], 0, [x, 6.6, z], { material: steelDark });
+    }
+    kit.rod(scene, [-260, 6.6, 74], [60, 6.6, 74], 0.06, 0x222222); kit.rod(scene, [-260, 6.6, 82], [60, 6.6, 82], 0.06, 0x222222);
   }
   // rail-yard train (behind the bunker)
   const yardTrain = []; for (let n = 0; n < 12; n++) yardTrain.push(wagon(scene, 0x5a4a3f));
@@ -228,10 +241,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- Gus gag: the art critic ----------------
   const PL = new THREE.Vector3(14, 0, 34);
-  kit.box(scene, [2.2, 2.4, 2.2], 0xf7f5f0, [PL.x, 0, PL.z]);
-  const lump = new THREE.Mesh(new THREE.DodecahedronGeometry(0.75, 0), coalMat); lump.scale.set(1.2, 0.9, 1); lump.position.set(PL.x, 3.05, PL.z); lump.castShadow = true; scene.add(lump);
-  for (const [dx, dz] of [[-2.6, -2.6], [2.6, -2.6], [2.6, 2.6]]) { kit.box(scene, [0.18, 1.1, 0.18], 0xc9a227, [PL.x + dx, 0, PL.z + dz]); kit.box(scene, [0.4, 0.1, 0.4], 0xc9a227, [PL.x + dx, 0, PL.z + dz]); }
-    kit.rod(scene, [PL.x + 2.6, 1.0, PL.z - 2.6], [PL.x + 2.6, 1.0, PL.z + 2.6], 0.05, 0xb3263a);
+  const gallery = new THREE.Group(); scene.add(gallery);
+  kit.box(gallery, [2.2, 2.4, 2.2], 0xf7f5f0, [PL.x, 0, PL.z]);
+  const lump = new THREE.Mesh(new THREE.DodecahedronGeometry(0.75, 0), coalMat); lump.scale.set(1.2, 0.9, 1); lump.position.set(PL.x, 3.05, PL.z); lump.castShadow = true; gallery.add(lump);
+  for (const [dx, dz] of [[-2.6, -2.6], [2.6, -2.6], [2.6, 2.6]]) { kit.box(gallery, [0.18, 1.1, 0.18], 0xc9a227, [PL.x + dx, 0, PL.z + dz]); kit.box(gallery, [0.4, 0.1, 0.4], 0xc9a227, [PL.x + dx, 0, PL.z + dz]); }
+    kit.rod(gallery, [PL.x + 2.6, 1.0, PL.z - 2.6], [PL.x + 2.6, 1.0, PL.z + 2.6], 0.05, 0xb3263a);
   const stars = []; for (let k = 0; k < 5; k++) { const s = starMesh(0.45, goldMat); scene.add(s); stars.push(s); }
   const gus = kit.pigeon(scene, 1.3);
   const gusBub = kit.bubble(scene, 'Five stars!', [0, 0, 0], 1.0);
@@ -411,13 +425,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       s.rotation.set(0, t * 2.5 + n, 0);
     });
 
+    gallery.visible = t < T0(14) + 1.0;
     // final Gus
     gusTop.visible = t >= T0(14) + 1.2;
     if (gusTop.visible) {
       const k = prog(t, T0(14) + 1.2, 1.6, ease.out);
       gusTop.position.set(GT.x + lerp(-20, 0, k), lerp(14, 0, k) + (k > 0.98 ? Math.abs(Math.sin(t * 6)) * 0.12 : 0), GT.z + lerp(-14, 0, k));
-      gusTop.rotation.y = lerp(0.6, -0.35, k) + (k > 0.98 ? Math.sin(t * 2.2) * 0.15 : 0);
-      gusTop.userData.flap(t, k < 0.98 || (t > T0(15) + 0.1 && t < T0(15) + 0.9));
+      const aC = lerp(1.6, 0.25, clamp((t - T0(15)) / 6));
+      gusTop.rotation.y = (t < T0(15) ? lerp(0.6, 0.25, k) : aC - Math.PI / 2 + 0.8) + (k > 0.98 ? Math.sin(t * 2.2) * 0.12 : 0);
+      gusTop.userData.flap(t, k < 0.98 || (t > T0(15) + 0.1 && t < T0(15) + 0.9) || (t > T0(15) + 1.8 && t < T0(15) + 2.4));
     }
     showAt(nextB, t, T0(15) + 0.4, 1e9);
 
@@ -430,24 +446,24 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dioFn = (t, u) => { const y = lerp(232, 22, ease.inOut(u)); return { pos: [DX + 10, y, 40], look: [DX - 2, y - 9, 0] }; };
   const gusFn = (t, u) => { const th = lerp(-0.55, 0.35, u), d = lerp(7.5, 6.0, u); return { pos: [PL.x - 1 + Math.sin(th) * d, 1.7, PL.z + 1 + Math.cos(th) * d], look: [PL.x - 1.2, 3.6, PL.z] }; };
   const ctaFn = (t, u) => {
-    const d = lerp(22, 16.5, u), a = lerp(0.95, 0.5, u), c = new THREE.Vector3(GT.x, 1.8, GT.z);
+    const d = lerp(22, 17, u), a = lerp(1.6, 0.25, u), c = new THREE.Vector3(GT.x, 1.8, GT.z);
     return { pos: [c.x + Math.sin(a) * d, c.y + 0.6, c.z + Math.cos(a) * d], look: [c.x, c.y + 0.31 * d, c.z] };
   };
-  dir.follow(0, (t, u) => { const x = lerp(-150, 20, u); return { pos: [x, 3.0, 78], look: [x + 30, 5.0, 75] }; })                                                // S0 hook: between coal trains
+  dir.follow(0, (t, u) => { const x = lerp(-150, 20, u); return { pos: [x, 2.6 + 0.25 * Math.sin(t * 9), 78], look: [x + 24, 1.4, 77.5] }; })                                                // S0 hook: between coal trains
     .follow(T0(1), dioFn)                                                                                                                                          // S1 dive 640 m
-    .add({ t0: T0(2), orbit: { center: [0, 0, -4], radius: 62, radius2: 48, height: 28, height2: 20, a0: 0.55, a1: 1.25, lookY: 14 }, push: 0 })                      // S2 naive
-    .add({ t0: T0(3), from: { pos: [44, 32, 50], look: [0, 2, -8] }, to: { pos: [28, 24, 36], look: [-4, 2, -10] }, push: 0.05 })                                            // S3 jam
+    .add({ t0: T0(2), orbit: { center: [0, 0, -4], radius: 44, radius2: 32, height: 20, height2: 12, a0: 0.2, a1: 1.5, lookY: 14 }, push: 0 })                      // S2 naive
+    .add({ t0: T0(3), from: { pos: [46, 30, 30], look: [0, 2, -8] }, to: { pos: [8, 20, 44], look: [-4, 2, -10] }, push: 0.05 })                                            // S3 jam
     .add({ t0: T0(4), from: { pos: [80, 70, 46], look: [0, 6, -60] }, to: { pos: [62, 86, -6], look: [0, 6, -92] }, push: 0.05 })                                           // S4 plan
     .follow(T0(5), (t, u) => { const z = lerp(12, -172, u); return { pos: [52, 46, z], look: [0, 16, z - 50] }; })                                                    // S5 path of coal
     .add({ t0: T0(6), from: { pos: [20, 3, 30], look: [0, 10, 0] }, to: { pos: [34, 30, 62], look: [0, 46, 0] }, fov: 56, push: 0.04 })                                // S6 55 m + pull
-    .add({ t0: T0(7), from: { pos: [-34, 12, 72], look: [0, 28, 0] }, to: { pos: [24, 22, 74], look: [0, 30, 0] }, push: 0.06 })                                         // S7 legs
+    .add({ t0: T0(7), from: { pos: [-40, 8, 40], look: [0, 26, 0] }, to: { pos: [30, 20, 44], look: [0, 30, 0] }, push: 0.06 })                                         // S7 legs
     .add({ t0: T0(8), orbit: { center: [0, 52, 0], radius: 20, radius2: 15, height: 7, height2: 3, a0: -0.7, a1: 0.5, lookY: 3 }, push: 0 })                           // S8 wheels
     .follow(T0(9), (t, u) => { const z = lerp(-8, -138, u); return { pos: [30, 44, z], look: [0, 20, z - 40] }; })                                            // S9 brick kit
-    .add({ t0: T0(10), orbit: { center: [0, 0, -40], radius: 118, radius2: 100, height: 40, height2: 52, a0: 0.95, a1: 0.45, lookY: 26 }, push: 0 })                  // S10 beauty
+    .add({ t0: T0(10), orbit: { center: [0, 0, -30], radius: 78, radius2: 64, height: 30, height2: 40, a0: 1.3, a1: 0.25, lookY: 24 }, push: 0 })                  // S10 beauty
     .follow(T0(11), gusFn)                                                                                                                                         // S11 Gus critic
     .add({ t0: T0(12), from: { pos: [44, 5, 16], look: [16, 24, 0] }, to: { pos: [20, 34, 16], look: [0, 54, 0] }, push: 0.04 })                                        // S12 1986/2001
     .add({ t0: T0(13), from: { pos: [56, 5, -58], look: [21, 10, -86] }, to: { pos: [50, 30, -82], look: [21, 24, -108] }, push: 0.05 })                                 // S13 escalator
-    .add({ t0: T0(14), from: { pos: [52, 3, 62], look: [0, 22, 0] }, to: { pos: [32, 40, 68], look: [0, 40, -10] }, push: 0.04 })                                      // S14 reveal
+    .add({ t0: T0(14), from: { pos: [50, 3, 44], look: [0, 22, 0] }, to: { pos: [28, 40, 74], look: [0, 38, -10] }, push: 0.04 })                                      // S14 reveal
     .follow(T0(15), ctaFn);                                                                                                                                        // S15 Gus CTA
   dir.punch([w12, w34, w55, wPull, w65, wKit, wStars, w86, w01, w24, T0(4) + 0.1, T0(14) + 0.3].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

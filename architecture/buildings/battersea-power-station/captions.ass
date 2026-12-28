@@ -39,8 +39,8 @@ Dialogue: 0,0:00:17.08,0:00:17.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fs
 Dialogue: 0,0:00:17.86,0:00:18.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
 Dialogue: 0,0:00:18.66,0:00:19.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A steel shed
 Dialogue: 0,0:00:19.38,0:00:19.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}This big would
-Dialogue: 0,0:00:19.98,0:00:20.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Look like a
-Dialogue: 0,0:00:20.52,0:00:21.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tin box dumped
+Dialogue: 0,0:00:19.98,0:00:20.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Look like a
+Dialogue: 0,0:00:20.50,0:00:21.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tin box dumped
 Dialogue: 0,0:00:21.26,0:00:22.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}By the river
 Dialogue: 0,0:00:22.02,0:00:23.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
 Dialogue: 0,0:00:23.00,0:00:23.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You hide the
@@ -49,71 +49,68 @@ Dialogue: 0,0:00:24.44,0:00:25.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fs
 Dialogue: 0,0:00:25.64,0:00:26.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then a famous
 Dialogue: 0,0:00:26.50,0:00:27.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Architect turns the
 Dialogue: 0,0:00:27.54,0:00:28.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Plain walls into
-Dialogue: 0,0:00:28.46,0:00:29.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Soaring Art Deco
-Dialogue: 0,0:00:29.62,0:00:30.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Brickwork
-Dialogue: 0,0:00:30.20,0:00:30.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Instead of skinny
-Dialogue: 0,0:00:30.74,0:00:31.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pipes
-Dialogue: 0,0:00:31.52,0:00:32.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The chimneys become
-Dialogue: 0,0:00:32.28,0:00:33.97,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant fluted columns
-Dialogue: 0,0:00:33.98,0:00:34.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And some people
-Dialogue: 0,0:00:34.64,0:00:35.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Start calling it
-Dialogue: 0,0:00:35.46,0:00:35.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A temple of
-Dialogue: 0,0:00:35.98,0:00:36.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Power
-Dialogue: 0,0:00:36.46,0:00:37.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But smoke full
-Dialogue: 0,0:00:37.02,0:00:37.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of sulphur would
-Dialogue: 0,0:00:37.86,0:00:38.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still rain down
-Dialogue: 0,0:00:38.68,0:00:39.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the city
-Dialogue: 0,0:00:39.44,0:00:39.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So under the
-Dialogue: 0,0:00:39.82,0:00:40.69,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chimneys
-Dialogue: 0,0:00:40.86,0:00:41.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wash towers spray
-Dialogue: 0,0:00:41.58,0:00:42.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The smoke with
-Dialogue: 0,0:00:42.24,0:00:43.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water and scrub
-Dialogue: 0,0:00:43.02,0:00:43.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out most of
-Dialogue: 0,0:00:43.62,0:00:44.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sulphur
-Dialogue: 0,0:00:44.22,0:00:44.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
-Dialogue: 0,0:00:44.68,0:00:45.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
-Dialogue: 0,0:00:45.34,0:00:45.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You build it
-Dialogue: 0,0:00:45.80,0:00:46.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In two halves
-Dialogue: 0,0:00:46.68,0:00:47.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Station A
-Dialogue: 0,0:00:47.30,0:00:48.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then Station B
-Dialogue: 0,0:00:48.28,0:00:48.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each with two
-Dialogue: 0,0:00:48.92,0:00:49.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chimneys
-Dialogue: 0,0:00:49.54,0:00:49.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}When the fourth
-Dialogue: 0,0:00:49.96,0:00:50.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chimney is done
-Dialogue: 0,0:00:50.76,0:00:52.05,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1955
-Dialogue: 0,0:00:52.28,0:00:52.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The tops stand
-Dialogue: 0,0:00:52.98,0:00:53.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A hundred and
-Dialogue: 0,0:00:53.64,0:00:54.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One meters up
-Dialogue: 0,0:00:54.34,0:00:55.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus the pigeon
-Dialogue: 0,0:00:55.06,0:00:55.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hears the chimneys
-Dialogue: 0,0:00:55.92,0:00:56.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Are fluted
-Dialogue: 0,0:00:56.66,0:00:57.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So he tries
-Dialogue: 0,0:00:57.26,0:00:58.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To play one
-Dialogue: 0,0:00:58.24,0:00:58.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the whole
-Dialogue: 0,0:00:58.78,0:00:59.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Riverbank covers its
-Dialogue: 0,0:00:59.80,0:01:00.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ears
-Dialogue: 0,0:01:00.48,0:01:01.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The last power
-Dialogue: 0,0:01:01.10,0:01:01.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Was made in
-Dialogue: 0,0:01:01.68,0:01:02.79,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1983
-Dialogue: 0,0:01:02.88,0:01:03.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the empty
-Dialogue: 0,0:01:03.50,0:01:04.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shell slowly crumbled
-Dialogue: 0,0:01:04.62,0:01:05.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For decades
-Dialogue: 0,0:01:05.58,0:01:06.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
-Dialogue: 0,0:01:06.02,0:01:06.91,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
-Dialogue: 0,0:01:07.06,0:01:07.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crews take all
-Dialogue: 0,0:01:07.70,0:01:08.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Four chimneys down
-Dialogue: 0,0:01:08.64,0:01:09.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And rebuild them
-Dialogue: 0,0:01:09.40,0:01:10.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To look exactly
-Dialogue: 0,0:01:10.12,0:01:10.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The same
-Dialogue: 0,0:01:10.88,0:01:11.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Today the old
-Dialogue: 0,0:01:11.44,0:01:12.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Power station is
-Dialogue: 0,0:01:12.28,0:01:13.43,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Full of homes
-Dialogue: 0,0:01:13.48,0:01:14.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shops and offices
-Dialogue: 0,0:01:14.14,0:01:14.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
-Dialogue: 0,0:01:14.58,0:01:15.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
-Dialogue: 0,0:01:15.28,0:01:15.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
-Dialogue: 0,0:01:15.98,0:01:17.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Battersea Power
-Dialogue: 0,0:01:17.08,0:01:18.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Station in London
-Dialogue: 0,0:01:18.20,0:01:18.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
-Dialogue: 0,0:01:18.80,0:01:19.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
-Dialogue: 0,0:01:19.84,0:01:21.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building
+Dialogue: 0,0:00:28.46,0:00:29.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Soaring Art Deco
+Dialogue: 0,0:00:29.60,0:00:30.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Brickwork
+Dialogue: 0,0:00:30.22,0:00:30.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Instead of skinny
+Dialogue: 0,0:00:30.72,0:00:31.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pipes
+Dialogue: 0,0:00:31.46,0:00:32.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The chimneys become
+Dialogue: 0,0:00:32.22,0:00:33.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fluted columns
+Dialogue: 0,0:00:33.44,0:00:34.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And people call
+Dialogue: 0,0:00:34.20,0:00:34.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It a temple
+Dialogue: 0,0:00:34.62,0:00:35.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of power
+Dialogue: 0,0:00:35.34,0:00:35.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But smoke full
+Dialogue: 0,0:00:35.90,0:00:36.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of sulphur would
+Dialogue: 0,0:00:36.78,0:00:37.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still drift down
+Dialogue: 0,0:00:37.56,0:00:38.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Over the homes
+Dialogue: 0,0:00:38.20,0:00:38.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nearby
+Dialogue: 0,0:00:38.86,0:00:39.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So under the
+Dialogue: 0,0:00:39.26,0:00:40.11,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chimneys
+Dialogue: 0,0:00:40.28,0:00:41.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wash towers spray
+Dialogue: 0,0:00:41.02,0:00:41.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The smoke with
+Dialogue: 0,0:00:41.68,0:00:42.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water and scrub
+Dialogue: 0,0:00:42.44,0:00:43.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out most of
+Dialogue: 0,0:00:43.04,0:00:43.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sulphur
+Dialogue: 0,0:00:43.66,0:00:44.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:44.12,0:00:44.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:44.76,0:00:45.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You build it
+Dialogue: 0,0:00:45.24,0:00:46.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In two halves
+Dialogue: 0,0:00:46.12,0:00:46.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Station A
+Dialogue: 0,0:00:46.76,0:00:47.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then Station B
+Dialogue: 0,0:00:47.70,0:00:48.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each with two
+Dialogue: 0,0:00:48.36,0:00:48.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chimneys
+Dialogue: 0,0:00:48.98,0:00:49.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}When the fourth
+Dialogue: 0,0:00:49.40,0:00:50.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chimney is done
+Dialogue: 0,0:00:50.20,0:00:51.47,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1955
+Dialogue: 0,0:00:51.64,0:00:52.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The tops stand
+Dialogue: 0,0:00:52.42,0:00:53.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A hundred and
+Dialogue: 0,0:00:53.06,0:00:53.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One meters up
+Dialogue: 0,0:00:53.96,0:00:54.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus hears the
+Dialogue: 0,0:00:54.48,0:00:55.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Chimneys are fluted
+Dialogue: 0,0:00:55.62,0:00:56.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So he tries
+Dialogue: 0,0:00:56.16,0:00:57.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To play one
+Dialogue: 0,0:00:57.12,0:00:57.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the whole
+Dialogue: 0,0:00:57.58,0:00:58.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Riverbank covers its
+Dialogue: 0,0:00:58.60,0:00:59.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ears
+Dialogue: 0,0:00:59.26,0:00:59.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The last power
+Dialogue: 0,0:00:59.88,0:01:00.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Was made in
+Dialogue: 0,0:01:00.46,0:01:01.57,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1983
+Dialogue: 0,0:01:01.60,0:01:02.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the shell
+Dialogue: 0,0:01:02.14,0:01:03.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crumbled for decades
+Dialogue: 0,0:01:03.50,0:01:03.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:03.90,0:01:04.79,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:04.96,0:01:05.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crews take all
+Dialogue: 0,0:01:05.54,0:01:06.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Four chimneys down
+Dialogue: 0,0:01:06.46,0:01:07.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And rebuild them
+Dialogue: 0,0:01:07.20,0:01:08.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Exactly the same
+Dialogue: 0,0:01:08.26,0:01:08.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Today the old
+Dialogue: 0,0:01:08.80,0:01:09.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Power station is
+Dialogue: 0,0:01:09.66,0:01:10.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Full of homes
+Dialogue: 0,0:01:10.80,0:01:11.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shops and offices
+Dialogue: 0,0:01:11.52,0:01:11.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:11.96,0:01:12.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:12.82,0:01:13.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:13.36,0:01:14.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design Battersea Power
+Dialogue: 0,0:01:14.46,0:01:15.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Station in London
+Dialogue: 0,0:01:15.58,0:01:16.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:16.18,0:01:17.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.22,0:01:18.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

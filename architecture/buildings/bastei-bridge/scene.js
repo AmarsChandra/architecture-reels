@@ -417,7 +417,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const title = hud('BASTEI BRIDGE', T0(17) + 0.5, T0(18), 0.17, 0.1);
   const sub = hud('Saxon Switzerland · 1851', T0(17) + 1.0, T0(18), 0.32, 0.06, { color: '#fff1c4' });
   const bGus = kit.bubble(scene, 'Masterpiece!', [0, 0, 0], 1); bGus.visible = false; bGus.name = 'gus';
-  const bHiker = kit.bubble(scene, 'Hey!', [0, 0, 0], 1); bHiker.visible = false; bHiker.name = 'hiker';
   const bNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1); bNext.visible = false; bNext.name = 'next';
   const rodM = kit.mat(0xe8402f, { unique: true, emissive: 0xe8402f, emissiveIntensity: 0.5 });
   const rod40 = kit.rod(scene, [BX + 3.5, DECK, 0], [BX + 3.5, GF, 0], 0.35, 0, { material: rodM }); rod40.visible = false;
@@ -555,7 +554,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // spur visitors + hiker with sandwich
     const spurOn = t >= T0(14) && t < T0(16);
     hiker.visible = spurPeople[0].visible = spurPeople[1].visible = spurPeople[2].visible = spurOn;
-    spurPeople.forEach((p, k) => (p.rotation.y = Math.sin(t * 0.9 + k) * 1.2));
+    spurPeople.forEach((p, k) => { if (k < 2) { const f = ((t * 0.55 + k * 0.5) % 1); p.position.set(GE.x - 4.2 + k * 1.2, DECK + Math.abs(Math.sin(t * 7 + k)) * 0.1, GE.z - 6 + f * 12); p.rotation.y = 0; } else p.rotation.y = Math.sin(t * 0.9 + k) * 1.2; });
     hiker.rotation.y = -0.9 + Math.sin(t * 1.3) * 0.2; sandwich.position.y = 1.12 + Math.sin(t * 2.2) * 0.05;
     gEasel.visible = canvasPivot.visible = spurOn;
 
@@ -600,35 +599,35 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: clampCam([p.x + lerp(9, 4, u), H(p.x, p.z) + lerp(4, 7, u), p.z + lerp(10, 12, u)], 3), look: [lerp(p.x, PP.x, u * 0.8), lerp(H(p.x, p.z) + 1.2, ppY + 1.5, u * 0.8), lerp(p.z, PP.z, u * 0.8)] };
   });
   // S2: hanging between the towers, looking down into the gorge as the 40 m line grows
-  dir.follow(T0(2), (t, u) => ({ pos: [BX + lerp(20, 13, u), lerp(176, 166, u), lerp(-14, 6, u)], look: [BX, lerp(150, 140, u), lerp(-4, 2, u)] }));
+  dir.follow(T0(2), (t, u) => ({ pos: [BX + lerp(20, 11, u), lerp(178, 152, u), lerp(-16, 10, u)], look: [BX, lerp(150, 132, u), lerp(-4, 4, u)] }));
   // S3-S4: wooden bridge goes in, then weathers and fills with people
-  dir.follow(T0(3), (t, u) => { const tt = clamp((t - T0(3)) / (T0(5) - T0(3))); return { pos: [BX + lerp(30, 15, tt), lerp(170, 166, tt), lerp(-34, 12, tt)], look: [BX, DECK - lerp(3, 1, tt), lerp(-8, 10, tt)] }; });
+  dir.follow(T0(3), (t, u) => { const tt = clamp((t - T0(3)) / (T0(5) - T0(3))); return { pos: [BX + lerp(30, 12, tt), lerp(172, 165.5, tt), lerp(-42, 18, tt)], look: [BX, DECK - lerp(3, 1, tt), lerp(-10, 14, tt)] }; });
   // S5: close on the masons at the quarry, blocks lobbing toward the gorge
-  dir.follow(T0(5), (t, u) => { const a = 0.9 + 0.9 * u, r = lerp(9, 6.5, u); return { pos: [QX + Math.sin(a) * r, QY + lerp(3.5, 2.6, u), QZ + Math.cos(a) * r], look: [QX + 0.5 + 3 * u, QY + 1.2 + u, QZ - 0.5 + 6 * u] }; });
+  dir.follow(T0(5), (t, u) => ({ pos: [QX + lerp(-5, -1, u), QY + lerp(2.6, 4.2, u), QZ + lerp(6.5, 9.5, u)], look: [lerp(QX - 0.5, BX - 2, smooth(0.25, 1, u)), lerp(QY + 1.2, QY - 4, smooth(0.25, 1, u)), lerp(QZ - 1.5, -28, smooth(0.25, 1, u))] }));
   // S6: side-on to the slab across the big gap
-  dir.follow(T0(6), (t, u) => ({ pos: [BX + lerp(15, 12, u), slabY - lerp(2.5, 4.5, u), (sp2 + sp3) / 2 + lerp(-5, 3, u)], look: [BX, slabY + lerp(1.5, -2.5, u), (sp2 + sp3) / 2] }));
+  dir.follow(T0(6), (t, u) => ({ pos: [BX + lerp(15, 10, u), slabY - lerp(2.0, 5.0, u), (sp2 + sp3) / 2 + lerp(-8, 6, u)], look: [BX, slabY + lerp(1.5, -2.5, u), (sp2 + sp3) / 2] }));
   // S7: tracking along the needle tops as the pier caps pop on
   dir.follow(T0(7), (t, u) => ({ pos: [BX + lerp(16, 12, u), DECK + lerp(4, 1, u), lerp(-34, 26, u)], look: [BX, needleTop(2) + 1, lerp(-22, 32, u)] }));
   // S8-S9: the big arch: centring rises, voussoirs climb, keystone
-  dir.follow(T0(8), (t, u) => { const tt = clamp((t - T0(8)) / (T0(10) - T0(8))); return { pos: [BX + lerp(25, 15, tt), lerp(150, 160, tt), bS.z + lerp(-10, 6, tt)], look: [BX, lerp(152, bS.ys + 5.5, tt), bS.z] }; });
+  dir.follow(T0(8), (t, u) => { const tt = clamp((t - T0(8)) / (T0(10) - T0(8))); return { pos: [BX + lerp(26, 13, tt), lerp(148, 161, tt), bS.z + lerp(-15, 10, tt)], look: [BX, lerp(152, bS.ys + 5.5, tt), bS.z] }; });
   // S10: low under the arch, looking up then down the glowing needles
   dir.follow(T0(10), (t, u) => ({ pos: [BX + lerp(16, 20, u), lerp(146, 134, u), bS.z + lerp(9, -7, u)], look: [BX, lerp(156, 142, u), bS.z] }));
   // S11: flyby down the length of the bridge as the arches pop
   dir.follow(T0(11), (t, u) => ({ pos: [BX + lerp(34, 40, u), lerp(160, 168, u), lerp(-50, 34, u)], look: [BX, 158, lerp(-14, 8, u)] }));
   // S12: diorama orbit
-  dir.add({ t0: T0(12), orbit: { center: [X2, 8, Z2], radius: 44, radius2: 36, height: 28, height2: 22, a0: -0.3, a1: 0.4, lookY: 5 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(12), orbit: { center: [X2, 8, Z2], radius: 42, radius2: 33, height: 28, height2: 20, a0: -0.8, a1: 0.8, lookY: 5 }, push: 0, drift: 0 });
   // S13: from the end of the bridge toward the castle rocks
-  dir.follow(T0(13), (t, u) => ({ pos: [lerp(-8, 2, u), lerp(178, 182, u), lerp(52, 76, u)], look: [-40, lerp(156, 152, u), lerp(100, 104, u)] }));
+  dir.follow(T0(13), (t, u) => ({ pos: [lerp(-10, 6, u), lerp(181, 171, u), lerp(46, 80, u)], look: [-40, lerp(158, 150, u), lerp(98, 110, u)] }));
   // S14: Gus at his easel on the viewpoint spur
-  dir.follow(T0(14), (t, u) => { const a = lerp(0.5, 0.95, u), r = lerp(5.6, 4.4, u); return { pos: [GE.x - 1 + Math.cos(a) * r, DECK + lerp(2.2, 1.9, u), GE.z + 0.6 + Math.sin(a) * r], look: [GE.x - 0.9, DECK + 1.1, GE.z + 0.6] }; });
+  dir.follow(T0(14), (t, u) => { const a = lerp(0.15, 1.25, u), r = lerp(5.4, 4.0, u); return { pos: [GE.x - 1 + Math.cos(a) * r, DECK + lerp(2.2, 1.9, u), GE.z + 0.6 + Math.sin(a) * r], look: [GE.x - 0.9, DECK + 1.1, GE.z + 0.6] }; });
   // S15: the reveal — push in on the painting, the hiker and his sandwich beside it
-  dir.follow(T0(15), (t, u) => { const a = lerp(-0.22, 0.02, u), r = lerp(7.4, 5.8, u); return { pos: [GE.x + Math.cos(a) * r, DECK + lerp(2.2, 1.9, u), GE.z - 0.3 + Math.sin(a) * r], look: [GE.x + 0.8, DECK + 1.2, GE.z - 0.3] }; });
+  dir.follow(T0(15), (t, u) => { const a = lerp(-0.6, 0.15, u), r = lerp(6.0, 4.5, u); return { pos: [GE.x + Math.cos(a) * r, DECK + lerp(2.2, 1.9, u), GE.z - 0.3 + Math.sin(a) * r], look: [GE.x + 0.8, DECK + 1.2, GE.z - 0.3] }; });
   // S16: alongside the walkers at deck level
-  dir.follow(T0(16), (t, u) => ({ pos: [BX + lerp(6.5, 5, u), DECK + lerp(2.4, 1.9, u), lerp(-24, 6, u)], look: [BX, DECK + 1.1, lerp(-12, 18, u)] }));
+  dir.follow(T0(16), (t, u) => ({ pos: [BX + lerp(5.5, 4.2, u), DECK + lerp(2.6, 1.8, u), lerp(-34, 12, u)], look: [BX, DECK + 1.1, lerp(-20, 24, u)] }));
   // S17: golden sweep round the bridge from the valley side
-  dir.add({ t0: T0(17), orbit: { center: [BX, 152, 0], radius: 70, radius2: 56, height: 10, height2: 22, a0: 0.7, a1: 1.5, lookY: 6 }, push: 0, drift: 0, ease: ease.linear });
+  dir.add({ t0: T0(17), orbit: { center: [BX, 152, 0], radius: 56, radius2: 44, height: 8, height2: 18, a0: 0.55, a1: 1.75, lookY: 6 }, push: 0, drift: 0, ease: ease.linear });
   // S18: Gus on the parapet, camera moves in
-  dir.follow(T0(18), (t, u) => { const g = finalSeat(); const d = lerp(6.4, 4.7, u), al = lerp(-3.0, 1.2, u); return { pos: [g.x + d, g.y + 2.4, g.z + al], look: [g.x - 1.4, g.y + 2.2, g.z + 0.5] }; });
+  dir.follow(T0(18), (t, u) => { const g = finalSeat(); const d = lerp(6.4, 4.6, u), al = lerp(-4.5, 2.0, u); return { pos: [g.x + d, g.y + 2.4, g.z + al], look: [g.x - 1.4, g.y + 2.2, g.z + 0.5] }; });
 
   dir.punch([t200, t40, t1824, t1851, tSnap, tKey, t7, t76, tCanvas, t175, T0(17) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

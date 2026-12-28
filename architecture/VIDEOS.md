@@ -1,6 +1,6 @@
 # All videos
 
-433 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+434 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -316,6 +316,7 @@
 | [Qeswachaka Rope Bridge](videos/qeswachaka-bridge.mp4) | Canas province, Cusco region, Peru | Inca era, renewed every year | 81 s | [source](buildings/qeswachaka-bridge/) |
 | [Qinghai-Tibet Railway (permafrost engineering)](videos/qinghai-tibet-railway.mp4) | Tibetan Plateau (Golmud to Lhasa section) | 2006 | 78 s | [source](buildings/qinghai-tibet-railway/) |
 | [Raffles City Chongqing](videos/raffles-city-chongqing.mp4) | Chongqing | 2019 | 78 s | [source](buildings/raffles-city-chongqing/) |
+| [Rainforest cableway, Cairns to Kuranda](videos/kuranda-rainforest-cableway.mp4) | Cairns (Smithfield) to Kuranda, Queensland, Australia | 1995 | 80 s | [source](buildings/kuranda-rainforest-cableway/) |
 | [The raising of Chicago](videos/raising-of-chicago.mp4) | Chicago, Illinois | 1856-1860s | 80 s | [source](buildings/raising-of-chicago/) |
 | [Reichstag](videos/reichstag.mp4) | Berlin, Germany | 1999 | 84 s | [source](buildings/reichstag/) |
 | [Rietveld Schröder House](videos/rietveld-schroder-house.mp4) | Utrecht, the Netherlands | 1924 | 72 s | [source](buildings/rietveld-schroder-house/) |
