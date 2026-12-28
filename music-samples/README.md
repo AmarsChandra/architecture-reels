@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/good-morning.mp4` | Kanye West "Good Morning" ← Elton John "Someone Saved My Life Tonight" | Map | 66% speed, same key (time-stretched); Apple preview agrees |
 | `videos/school-spirit.mp4` | Kanye West "School Spirit" ← Aretha Franklin "Spirit in the Dark" | Map | 144% speed, +5 st set separately |
 | `videos/heard-em-say.mp4` | Kanye West "Heard 'Em Say" ← Natalie Cole "Someone That I Used to Love" | Map | 66% speed, −2.8 st set separately |
 | `videos/new-slaves.mp4` | Kanye West "New Slaves" ← Omega "Gyöngyhajú lány" | Map | 82% speed, −4 st set separately |
