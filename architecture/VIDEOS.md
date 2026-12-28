@@ -1,6 +1,6 @@
 # All videos
 
-420 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+421 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -354,6 +354,7 @@
 | [Statue of Liberty (Liberty Enlightening the World)](videos/statue-of-liberty.mp4) | New York | 1886 | 78 s | [source](buildings/statue-of-liberty/) |
 | [Steinway Tower (111 West 57th Street)](videos/steinway-tower.mp4) | New York | 2021 | 77 s | [source](buildings/steinway-tower/) |
 | [Stonehenge](videos/stonehenge.mp4) | Wiltshire (Salisbury Plain, near Amesbury) | sarsen circle and trilithons c. 2500 BC (c. 2600-2400 BC) | 81 s | [source](buildings/stonehenge/) |
+| [Stoos funicular (Stoosbahn)](videos/stoos-funicular.mp4) | Schwyz (Schlattli) to Stoos, canton of Schwyz, Switzerland | 2017 | 80 s | [source](buildings/stoos-funicular/) |
 | [Strépy-Thieu boat lift](videos/strepy-thieu-boat-lift.mp4) | Strépy-Bracquegnies (La Louvière) / Thieu (Le Rœulx), Belgium | 2002 | 77 s | [source](buildings/strepy-thieu-boat-lift/) |
 | [Suez Canal](videos/suez-canal.mp4) | Egypt | 1869 | 81 s | [source](buildings/suez-canal/) |
 | [Sutong Bridge (Sutong Yangtze River Bridge)](videos/sutong-bridge.mp4) | Across the lower Yangtze between Nantong and Changshu (Suzhou), Jiangsu, China | 2008 | 79 s | [source](buildings/sutong-bridge/) |

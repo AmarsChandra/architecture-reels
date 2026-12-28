@@ -324,10 +324,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       puff.forEach((m, k) => { const u = clamp((t - pf) / 0.6); m.visible = u > 0 && u < 1; m.position.set(HX + Math.cos(k) * 0.35 * u, ty + 2.7 + u * 0.5, -3.8 + Math.sin(k) * 0.35 * u); m.scale.setScalar(1 - u); });
       speck.visible = t >= pf; speck.position.set(HX, ty + 2.56, -3.75);
     } else if (t >= T0(17) + 0.4) {
-      gusOn = true; gus.scale.setScalar(1.5);
+      gusOn = true; gus.scale.setScalar(1.6);
       const k = prog(t, T0(17) + 0.4, Math.min(2.0, D(17) - 0.5), ease.out);
       gus.position.set(LEDGE.x + lerp(14, 0, k), LEDGE.y + lerp(10, 0, k), LEDGE.z + lerp(8, 0, k));
-      gus.rotation.set(0, lerp(Math.PI * 1.1, 0.9, k) + (k > 0.98 ? Math.sin(t * 2.2) * 0.12 : 0), 0);
+      gus.rotation.set(0, lerp(Math.PI * 1.1, -0.45, k) + (k > 0.98 ? Math.sin(t * 2.2) * 0.12 : 0), 0);
       gus.userData.flap(t, k < 0.97);
     }
     gus.visible = gusOn;
@@ -371,7 +371,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S3 low on the water looking at the cliff as the river rises
   dir.follow(T0(3), (t, u) => { const x = lerp(-50, -150, u); return { pos: [x, 5 + 2 * u, 19], look: [x - 16, 8 + 3 * u, 1] }; }, 55);
   // S4 weir builds across: from downstream, sweeping along it
-  dir.follow(T0(4), (t, u) => { const f = clamp(prog(t, T0(4) + 0.3, D(4) - 0.6, ease.linear)) * WLEN; return { pos: [WEIR_X + 13, 9 + 2 * u, Math.max(6, f - 20)], look: [WEIR_X, 4, Math.max(f, 22)] }; }, 55);
+  dir.follow(T0(4), (t, u) => { const f = clamp(prog(t, T0(4) + 0.3, D(4) - 0.6, ease.linear)) * WLEN; return { pos: [WEIR_X + lerp(16, 7, u), lerp(5, 8, u), Math.max(7, f - 11)], look: [WEIR_X - 1, 4.5, Math.max(f + 3, 14)] }; }, 55);
   // S5-S6 over the bridge deck with carts, then down along the arches with the workers
   dir.follow(T0(5), (t, u) => {
     const k = clamp((t - T0(5)) / (T0(7) - T0(5)));
