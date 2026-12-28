@@ -1,0 +1,23 @@
+{
+  "title": "My Philosophy",
+  "artist": "Boogie Down Productions",
+  "label": "Jive",
+  "year": "1988",
+  "genre": "Hip Hop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/710537712",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rap/Hip Hop"
+  ],
+  "_deezer_release_date": "2015-05-27",
+  "target": [
+    2471,
+    1948
+  ]
+}
