@@ -1,0 +1,23 @@
+{
+  "title": "Always Something There to Remind Me",
+  "artist": "Naked Eyes",
+  "label": "EMI",
+  "year": "1982",
+  "genre": "Synth-pop",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1787681317",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "1983-03-16",
+  "target": [
+    169,
+    1301
+  ]
+}
