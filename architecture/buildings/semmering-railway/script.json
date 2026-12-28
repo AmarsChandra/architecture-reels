@@ -1,0 +1,92 @@
+{
+ "slug": "semmering-railway",
+ "title": "How the Semmering Railway was designed",
+ "sentences": [
+  {
+   "text": "You need to run steam trains over a pass in the Alps, and the experts say it's impossible.",
+   "visual": "steam train charges along the valley floor toward a wall of mountains, experts shaking heads"
+  },
+  {
+   "text": "So you start simple, and point the track straight uphill.",
+   "visual": "a straight steep track shoots up the slope"
+  },
+  {
+   "text": "Small problem, steam engines grip with smooth iron wheels, and on a steep slope they just spin.",
+   "visual": "close on spinning wheels with sparks, train slides back down"
+  },
+  {
+   "text": "So you try a cog rail, or haul each train up on a rope.",
+   "visual": "toothed rack appears, then a winch house and rope pulls a wagon"
+  },
+  {
+   "text": "Trouble is, both are painfully slow for a busy main line.",
+   "visual": "wagon crawls, queue of freight wagons piles up at the bottom"
+  },
+  {
+   "text": "Here's the twist, the climb never gets steeper than three metres in every hundred.",
+   "visual": "gradient wedge 3 m over 100 m flattens the steep track"
+  },
+  {
+   "text": "The wheels keep their grip, but now you need a much longer route.",
+   "visual": "gentle line runs out of mountain, label longer route"
+  },
+  {
+   "text": "So the line winds along the valley sides, on curves as tight as one hundred and ninety metres.",
+   "visual": "winding line grows along the slopes, radius label"
+  },
+  {
+   "text": "When a ridge is in the way, you tunnel through it, more than a dozen times.",
+   "visual": "tunnel portals pop up along the line, train dives in"
+  },
+  {
+   "text": "But deep side gorges keep slicing across your path.",
+   "visual": "gorge opens under the line, warning"
+  },
+  {
+   "text": "Easy fix, you stack stone arches into sixteen viaducts, some two storeys tall.",
+   "visual": "viaduct arches pop up tier by tier"
+  },
+  {
+   "text": "The tallest, over the Kalte Rinne gorge, rises forty six metres.",
+   "say": "The tallest, over the Kahl-tuh Rin-uh gorge, rises forty six metres.",
+   "visual": "height bar beside the two tier viaduct"
+  },
+  {
+   "text": "Add over a hundred stone bridges, and the route winds on for about forty one kilometres.",
+   "visual": "aerial over the whole winding line, small bridges pop"
+  },
+  {
+   "text": "Up to twenty thousand workers blast the tunnels with black powder, since dynamite doesn't exist yet.",
+   "visual": "workers with picks at a tunnel face, powder puff"
+  },
+  {
+   "text": "The summit tunnel crosses the pass nearly nine hundred metres up.",
+   "visual": "camera climbs to the summit tunnel portal, altitude label"
+  },
+  {
+   "text": "Now the fun part, no engine can climb it yet, so you hold a locomotive competition.",
+   "visual": "four locomotives line up at a start banner, judges"
+  },
+  {
+   "text": "Four engines enter, and in eighteen fifty one, one named Bavaria wins.",
+   "visual": "engines climb, the winner reaches the flag, prize label"
+  },
+  {
+   "text": "Gus the pigeon sprinkles seeds on the rails for extra grip, then eats every one before the engine arrives.",
+   "visual": "Gus sprinkles seeds along the rail, then pecks them all up as the engine looms"
+  },
+  {
+   "text": "For the grand finale, in nineteen ninety eight, it becomes the first railway named a World Heritage Site.",
+   "visual": "golden hour sweep over the two tier viaduct and winding line, title"
+  },
+  {
+   "text": "And that, my friend, is how you design the Semmering Railway in Austria.",
+   "visual": "hero shot with title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow, and Gus picks... the next building.",
+   "visual": "Gus on the viaduct parapet facing camera, camera moves alongside"
+  }
+ ]
+}

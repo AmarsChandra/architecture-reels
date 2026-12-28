@@ -1,0 +1,85 @@
+{
+ "building": "Semmering Railway",
+ "city": "Semmering, Austria",
+ "architect": "Carl Ritter von Ghega (chief engineer)",
+ "year": 1854,
+ "facts": [
+  {
+   "claim": "Mountain railway over the Semmering Pass between Gloggnitz and Mürzzuschlag, built 1848-1854, opened to passengers on 17 July 1854; widely called the first true mountain (high-mountain main line) railway",
+   "source": "https://whc.unesco.org/en/list/785/"
+  },
+  {
+   "claim": "Before construction, crossing the Semmering by an adhesion (smooth-wheel) steam railway was not believed possible; the project went ahead despite massive reservations from some experts. Ghega's 1844 plan used locomotives without a gear (rack) rail",
+   "source": "https://www.derstandard.at/story/3000000275731/meilenstein-im-gebirge-die-semmeringbahn"
+  },
+  {
+   "claim": "Steam locomotives grip by friction (adhesion) between smooth iron wheels and rails; on steep gradients the driving wheels slip, which is why rack (cog) railways or rope/cable haulage were the alternatives for steep inclines, both slow and low-capacity",
+   "source": "https://en.wikipedia.org/wiki/Adhesion_railway"
+  },
+  {
+   "claim": "Maximum gradient 25 per mille (25 m per 1000 m, 1 in 40) per several sources, 28 per mille per others; about 60% of the length runs at 2.0-2.5%",
+   "source": "https://structurae.net/en/structures/semmering-railway"
+  },
+  {
+   "claim": "Derived: whether 25 or 28 per mille, the climb never exceeds 3 m in every 100 m (under 3 percent)",
+   "value": 3,
+   "source": "derived from the 25-28 per mille maximum gradient",
+   "derived": true
+  },
+  {
+   "claim": "Minimum curve radius 190 m; about 16 percent of the length has curves of only 190 m radius",
+   "source": "https://structurae.net/en/structures/semmering-railway"
+  },
+  {
+   "claim": "Route length about 41 km (some sources 42 km), climbing about 457-460 m",
+   "source": "https://whc.unesco.org/en/list/785/"
+  },
+  {
+   "claim": "14 tunnels (some sources 15), so the script only says 'more than a dozen'",
+   "source": "https://whc.unesco.org/en/list/785/"
+  },
+  {
+   "claim": "16 viaducts, several of them two-storey, and more than 100 curved stone bridges (plus 11 small iron bridges)",
+   "source": "https://whc.unesco.org/en/list/785/"
+  },
+  {
+   "claim": "Kalte Rinne viaduct: two-storey, 184 m long, 46 m high, 5 lower and 10 upper arches; the highest viaduct on the line; it appeared on the back of an Austrian 20-schilling note",
+   "source": "https://www.wieneralpen.at/en/a-blickplatz-20-schilling-blick"
+  },
+  {
+   "claim": "Up to 20,000 workers (20000) were employed on construction, with only a few machines",
+   "source": "https://austria-forum.org/af/AustriaWiki/Semmeringbahn"
+  },
+  {
+   "claim": "Tunnels were blasted with black powder because dynamite did not yet exist (dynamite was patented by Nobel in 1867)",
+   "source": "https://austria-forum.org/af/AustriaWiki/Semmeringbahn"
+  },
+  {
+   "claim": "Summit tunnel about 1430 m long; highest point of the line about 897-898 m above sea level inside the summit tunnel",
+   "source": "https://structurae.net/en/structures/semmering-railway"
+  },
+  {
+   "claim": "Derived: 897-898 m is nearly 900 m",
+   "value": 900,
+   "source": "rounded from 897-898 m",
+   "derived": true
+  },
+  {
+   "claim": "No locomotive able to work the line existed, so the Semmering Trials (locomotive competition) were held from 20 August to 16 September 1851 with four entries: Bavaria, Neustadt, Seraing and Vindobona. All four met the conditions; Bavaria won the first prize",
+   "source": "https://www.wikiwand.com/en/articles/Semmering_Trials"
+  },
+  {
+   "claim": "1851: year of the locomotive competition (eighteen fifty one)",
+   "value": 1851,
+   "source": "https://www.wikiwand.com/en/articles/Semmering_Trials"
+  },
+  {
+   "claim": "Locomotives used sand on the rails to improve wheel grip (background for the Gus gag, not stated as fact)",
+   "source": "https://en.wikipedia.org/wiki/Sandbox_(locomotive)"
+  },
+  {
+   "claim": "In 1998 it became the first railway line inscribed on the UNESCO World Heritage List",
+   "source": "https://www.unesco.at/en/communication/documentary-heritage/memory-of-the-world-in-austria/the-documents-on-the-semmering-railway-from-the-imperial-and-royal-historical-museum-of-austrian-railways"
+  }
+ ]
+}

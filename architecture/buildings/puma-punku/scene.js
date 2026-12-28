@@ -90,7 +90,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- ichu grass tufts ----------------
   const clumps = [];
   { const rG = rng(31), cols = [0xa99a55, 0x9a8f4c, 0xb3a462, 0x8c8a48];
-    const blocked = (x, z) => (Math.abs(x) < 36 && z > -96 && z < -44) || Math.hypot(x + 30, z - 12) < 7 || Math.hypot(x + 8, z - 20) < 5 || (Math.abs(x) < 12 && z > -19 && z < -7) || (Math.abs(x) < 8 && z < -100 && z > -440) || (x > 20 && x < 52 && z > 115 && z < 165);
+    const blocked = (x, z) => Math.hypot(x - 10, z + 31) < 9 || (Math.abs(x) < 36 && z > -96 && z < -44) || Math.hypot(x + 30, z - 12) < 7 || Math.hypot(x + 8, z - 20) < 5 || (Math.abs(x) < 12 && z > -19 && z < -7) || (Math.abs(x) < 8 && z < -100 && z > -440) || (x > 20 && x < 52 && z > 115 && z < 165);
     for (let n = 0; n < 6500; n++) {
       const x = (rG() - 0.5) * 520, z = -440 + rG() * 900; if (blocked(x, z)) continue;
       if (z < -140 && z > -350 && Math.abs(x) < 130) continue;
@@ -360,7 +360,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     softBlock.visible = s8; hardPiece.visible = s8 && t >= wAnd - 0.3;
     softBlock.position.set(B.x - 1.0, 0.5, B.z); softCorner.visible = s8 && t < wSoft + 0.8;
     { const kf = prog(t, wSoft + 0.1, 0.7, ease.in); softCorner.position.set(B.x - 0.5 + kf * 0.5, 0.82 - kf * 0.62 + Math.sin(kf * 3) * 0.2, B.z + 0.3 + kf * 0.6); softCorner.rotation.set(kf * 2, 0, kf * 1.5); }
-    redChips.forEach((c, n) => { const k = (t - wSoft - n * 0.04) / 0.9; c.visible = s8 && k > 0 && k < 1; if (!c.visible) return; const a = n * 2.1; c.position.set(B.x - 0.4 + Math.cos(a) * k * 0.9, 0.9 + Math.sin(k * Math.PI) * 0.5 - k * 0.8, B.z + 0.4 + Math.sin(a) * k * 0.7); });
+    redChips.forEach((c, n) => { const k = (((t - T0(8) - 0.3 - n * 0.05) % 1.2) + 1.2) % 1.2 / 0.9; c.visible = s8 && k > 0 && k < 1; if (!c.visible) return; const a = n * 2.1; c.position.set(B.x - 0.4 + Math.cos(a) * k * 0.9, 0.9 + Math.sin(k * Math.PI) * 0.5 - k * 0.8, B.z + 0.4 + Math.sin(a) * k * 0.7); });
     if (hardPiece.visible) { const k = prog(t, wAnd - 0.3, 0.5, ease.back); hardPiece.position.set(B.x + 1.0, 0, B.z); hardPiece.scale.setScalar(Math.max(0.01, k)); hardPiece.rotation.y = -0.4 + (1 - k) * 1.5; }
 
     // B: socket + pour (S9-S10)
@@ -431,7 +431,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gOn = true; const k = prog(t, T0(17) + 1.6, 1.2, ease.out);
       const top = V3(gusSlab.b.x, gusSlab.b.y + 0.6, gusSlab.b.z);
       gus.position.set(top.x + lerp(-6, 0, k), top.y + lerp(6, 0, k), top.z + lerp(-4, 0, k));
-      gus.rotation.set(0, GEND + Math.sin(t * 2.3) * 0.12 * (k > 0.98), 0);
+      gus.rotation.set(0, GEND + lerp(0.5, -0.5, clamp((t - T0(18)) / D(18))) + Math.sin(t * 2.3) * 0.1 * (k > 0.98), 0);
       gus.userData.flap(t, k < 0.98);
       if (k > 0.98) gus.position.y += Math.abs(Math.sin(t * 4)) * 0.06;
     }
@@ -490,8 +490,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     let hp = null;
     if (gus.visible) { const lf = camera.fov; camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(lf / 2)) / camera.aspect)); camera.updateProjectionMatrix();
       gus.updateMatrixWorld(true); hp = gus.localToWorld(V3(0.7, 1.4, 0)).project(camera); camera.fov = lf; camera.updateProjectionMatrix(); }
-    if (hp && t >= wTopple + 0.35 && t < T0(14)) hudP(best, camera, clamp(hp.x - 0.1, -0.85, 0.2), clamp(hp.y + 0.15, 0.22, 0.6), 0.045, prog(t, wTopple + 0.35, 0.35, ease.back)); else best.visible = false;
-    if (hp && t >= T0(18) + 0.4) hudP(nextB, camera, clamp(hp.x + 0.12, -0.8, 0.45), -0.29, 0.058, prog(t, T0(18) + 0.4, 0.35, ease.back)); else nextB.visible = false;
+    if (hp && t >= wTopple + 0.35 && t < T0(14)) hudP(best, camera, clamp(hp.x - 0.1, -0.85, 0.2), clamp(hp.y + 0.15, 0.22, 0.6), 0.055, prog(t, wTopple + 0.35, 0.35, ease.back)); else best.visible = false;
+    if (hp && t >= T0(18) + 0.4) hudP(nextB, camera, clamp(hp.x + 0.17, -0.8, 0.45), -0.29, 0.058, prog(t, T0(18) + 0.4, 0.35, ease.back)); else nextB.visible = false;
   });
 
   // ---------------- camera ----------------
@@ -499,12 +499,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const orbitPath = (c, a0, a1, r0, r1, h0, h1, lookY = 0) => (u) => { const k = ease.cruise(u), a = lerp(a0, a1, k), r = lerp(r0, r1, k); return { pos: [c.x + Math.sin(a) * r, c.y + lerp(h0, h1, k), c.z + Math.cos(a) * r], look: [c.x, c.y + lookY, c.z] }; };
   // S0 hook: dive off the lake, skim the village roofs and the road, arrive at the empty site
   dir.add({ t0: 0, path: (u, t) => {
-    const k = 1 - Math.pow(1 - u, 1.5), z = lerp(-700, -38, k), x = 10 + Math.sin(u * 7) * 2.5;
-    const y = 9.5 + 58 * (1 - sm(u / 0.33)) + 1.5 * sm((u - 0.8) / 0.2);
-    const ahead = V3(x * 0.4, 1.5, z + 70), site = V3(-24, 1.6, 10);
-    const look = ahead.lerp(site, sm((u - 0.62) / 0.38));
-    return { pos: [x, y, z], look: look.toArray(), roll: 0.22 * Math.sin(t * 3.2 + 0.6) * (1 - sm((u - 0.7) / 0.3)) };
-  }, fov: 60 });
+    const k = 1 - Math.pow(1 - u, 1.35), z = lerp(-500, -40, k), x = 9.5 + Math.sin(u * 9) * 2.2;
+    const y = 8.6 + 14 * (1 - sm(u / 0.12)) + 1.5 * sm((u - 0.85) / 0.15);
+    const ahead = V3(x * 0.2 - 3 * Math.sin(t * 2.4), 1.0, z + 55), site = V3(-24, 1.6, 10);
+    const look = ahead.lerp(site, sm((u - 0.7) / 0.3));
+    return { pos: [x, y, z], look: look.toArray(), roll: 0.3 * Math.sin(t * 3.6 + 0.6) * (1 - sm((u - 0.75) / 0.25)) };
+  }, fov: 62 });
   // S1-S2 the naive wall builds, frosts, shakes, slumps
   dir.add({ t0: T0(1), path: orbitPath(V3(A.x, 1.2, A.z), 0.75, -0.55, 10.5, 7.2, 3.4, 1.8, 0.2) });
   // S3 rough boulder becomes a crisp block (close orbit)
@@ -519,7 +519,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S7 the giant slab on its sledge + the car stack
   dir.add({ t0: T0(7), path: (u) => { const k = ease.cruise(u); return { pos: [lerp(22, 21, k), lerp(2.0, 5.0, k), lerp(SL.z - 13, SL.z - 17, k)], look: [lerp(33, 39, k), lerp(2.6, 8.5, k), SL.z + 1] }; }, fov: 58 });
   // S8 soft sandstone vs hard andesite
-  dir.add({ t0: T0(8), path: orbitPath(V3(B.x, 0.5, B.z), -0.5, 0.4, 3.9, 3.1, 1.5, 0.9, 0.45) });
+  dir.add({ t0: T0(8), path: orbitPath(V3(B.x, 0.5, B.z), -0.8, 0.75, 3.7, 3.0, 1.7, 0.8, 0.45) });
   // S9-S10 socket across the seam, then the pour
   dir.add({ t0: T0(9), path: (u) => { const k = ease.cruise(u), a = lerp(-0.9, 0.8, k), r = lerp(2.9, 2.2, k); return { pos: [B.x + Math.sin(a) * r, lerp(2.6, 1.9, k), B.z + Math.cos(a) * r], look: [B.x - 0.05, lerp(0.9, 1.15, k), B.z] }; } });
   // S11 the hero H-block, then the row
@@ -539,8 +539,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18 alongside Gus on his slab
   const GEND = -1.0;  // Gus yaw for the end (three-quarter toward the camera)
   const gTopEnd = V3(gusSlab.b.x, gusSlab.b.y + 0.6, gusSlab.b.z);
-  const ENDD = 7.6;
-  dir.add({ t0: T0(18), path: (u) => { const a = lerp(0.55, 0.15, u), d = lerp(ENDD, ENDD * 0.94, u);
+  const ENDD = 8.2;
+  dir.add({ t0: T0(18), path: (u) => { const a = lerp(0.95, -0.25, u), d = lerp(ENDD, ENDD * 0.96, u);
     const c = gTopEnd.clone().setY(gTopEnd.y + 0.7);
     const pos = V3(c.x + Math.sin(a) * d, c.y + 0.25, c.z + Math.cos(a) * d);
     return { pos: pos.toArray(), look: [c.x, c.y + 0.25 + 0.25 * d, c.z] }; }, fov: 50 });
