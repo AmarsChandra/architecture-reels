@@ -1,6 +1,6 @@
 # All videos
 
-470 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+471 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -319,6 +319,7 @@
 | [Palacio de Bellas Artes](videos/bellas-artes-sinking-palace.mp4) | Mexico City | 1934 | 80 s | [source](buildings/bellas-artes-sinking-palace/) |
 | [Palais Bulles (Bubble Palace)](videos/bubble-palace.mp4) | Théoule-sur-Mer, near Cannes, France | 1989 | 71 s | [source](buildings/bubble-palace/) |
 | [Palais Garnier (Paris Opera House)](videos/palais-garnier.mp4) | Paris | 1875 | 80 s | [source](buildings/palais-garnier/) |
+| [Palais Idéal du Facteur Cheval](videos/palais-ideal.mp4) | Hauterives, Drôme, France | 1879 | 82 s | [source](buildings/palais-ideal/) |
 | [Palm Jumeirah](videos/palm-jumeirah.mp4) | Dubai | 2001 | 78 s | [source](buildings/palm-jumeirah/) |
 | [Pamban Bridge (old 1914 bridge and New Pamban Bridge, 2025)](videos/pamban-bridge.mp4) | Pamban Island, Tamil Nadu, southern India | 1914 | 80 s | [source](buildings/pamban-bridge/) |
 | [Panama Canal (locks)](videos/panama-canal.mp4) | Panama | 1914 | 81 s | [source](buildings/panama-canal/) |

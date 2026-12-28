@@ -384,7 +384,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       oldB.instanceMatrix.needsUpdate = newB.instanceMatrix.needsUpdate = true; oldB.instanceColor.needsUpdate = newB.instanceColor.needsUpdate = true;
       crew.forEach((c, k) => { const on2 = t > y20T - 1.4; c.visible = on2; c.position.set(RX - 1.4 - k * 0.3, 0, -2.5 - k * 3.2 + Math.sin(t * 2 + k) * 0.3); c.rotation.y = 0; c.userData.walk(t, false); c.userData.arms[0].rotation.z = 1.3 + 0.7 * Math.sin(t * 7 + k); c.userData.arms[1].rotation.z = 1.0 + 0.5 * Math.sin(t * 7 + k + 1); }); }
     // ----- people in the yard (S17+) -----
-    folks.forEach((p, k) => { const v = t >= T0(17); p.visible = v; if (!v) return; const lane = 4 + (k % 4) * 2.4, c = ((t * 0.05 + k / 7) % 1); const x = k % 2 ? lerp(-22, 16, c) : lerp(16, -22, c); p.position.set(x, 0, lane); p.rotation.y = k % 2 ? 0 : Math.PI; p.userData.walk(t, true); });
+    folks.forEach((p, k) => { const v = t >= T0(17); p.visible = v; if (!v) return; const lane = 2.5 + (k % 3) * 1.8, c = ((t * 0.05 + k / 7) % 1); const x = k % 2 ? lerp(-22, 16, c) : lerp(16, -22, c); p.position.set(x, 0, lane); p.rotation.y = k % 2 ? 0 : Math.PI; p.userData.walk(t, true); });
 
     // ----- Gus golf (S13) -----
     let gOn = false;
@@ -411,7 +411,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.set(GP.x + lerp(-2.0, 0, k), GP.y + lerp(1.6, 0, k), GP.z + lerp(1.0, 0, k));
       const c = camera.position; const yaw = Math.atan2(-(c.z - GP.z), c.x - GP.x);
       gus.rotation.set(0, yaw + 0.55 + Math.sin(t * 2.1) * 0.08 * (k >= 1), 0);
-      const burst = k >= 0.98 && t > T0(19) + 1.0 && t < timing.duration - 1.0 && ((t - T0(19) - 1.0) % 0.9) < 0.3;
+      const burst = k >= 0.98 && t > T0(19) + 1.0 && t < timing.duration - 1.0 && ((t - T0(19) - 1.0) % 0.7) < 0.3;
       gus.userData.flap(t, k < 0.98 || burst); }
     gus.visible = gOn;
 
@@ -481,13 +481,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new anim.Director(camera, { push: 0.1, drift: 0.14 }), post);
   const fol = (t0, fn) => dir.follow(t0, fn);
   // S0 hook: fast low skim over tussocks and rocks, snow streaming past, chasing running sheep
-  fol(0, (t, u) => { const z = lerp(HOOK.z0, HOOK.z0 - 30, u); return { pos: [HOOK.x + Math.sin(t * 2.2) * 0.45, 0.95 + Math.sin(t * 3.1) * 0.2, z], look: [HOOK.x + Math.sin(t * 2.2 + 0.9) * 2.0, 0.55, z - 9] }; });
+  fol(0, (t, u) => { const z = lerp(HOOK.z0, HOOK.z0 - 38, u); return { pos: [HOOK.x + Math.sin(t * 2.6) * 0.5, 0.85 + Math.sin(t * 3.4) * 0.22, z], look: [HOOK.x + Math.sin(t * 2.6 + 0.9) * 2.6, 0.5, z - 8] }; });
   // S1 rise over the valley: horses, sheep, mountains
-  fol(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(40, 30, k), lerp(4, 34, k), lerp(46, 70, k)], look: [lerp(20, -10, k), lerp(2, 6, k), lerp(10, -60, k)] }; });
+  fol(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(56, 40, k), lerp(1.6, 30, k), lerp(26, 60, k)], look: [lerp(52, -5, k), lerp(0.6, 6, k), lerp(8, -40, k)] }; });
   // S2 orbit the stone hut as it stacks up
   fol(T0(2), (t, u) => { const k = ease.linear(u), a = lerp(0.9, 0.2, k); return { pos: [Math.sin(a) * 9, lerp(2.6, 4.2, k), -4.3 + Math.cos(a) * 9], look: [0, 2.0, -4.3] }; });
   // S3 stones fly off; driftwood rolls in; a trade ship sails up behind
-  fol(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(7, 10, k), lerp(3.2, 2.4, k), lerp(8, 5, k)], look: [lerp(1, 4, k), 1.0, lerp(-2, -6, k)] }; });
+  fol(T0(3), (t, u) => { const k = ease.linear(u), a = lerp(1.25, -0.35, k), r = lerp(9, 7, k); return { pos: [1.5 + Math.sin(a) * r, lerp(2.8, 1.7, k), -3 + Math.cos(a) * r], look: [lerp(0.5, 2.5, k), 1.0, -3] }; });
   // S4 skim the waving meadow grass
   fol(T0(4), (t, u) => { const k = ease.linear(u); return { pos: [lerp(29.5, 20.5, k), 0.7 + Math.sin(t * 2.5) * 0.08, lerp(22, 12, k)], look: [lerp(24, 15, k), 0.25, lerp(15, 6, k)] }; });
   // S5 close on the spade cutting and lifting the sod
@@ -516,13 +516,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S16 storm on the west end wall, blocks slump, crew rebuilds
   fol(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-25.6, -24.8, k), lerp(1.9, 1.6, k), lerp(1.2, -5.5, k)], look: [RX, 1.1, lerp(-2.6, -5.2, k)] }; });
   // S17 golden rise over the farm with people in the yard
-  fol(T0(17), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-14, -4, k), lerp(3, 22, k), lerp(16, 30, k)], look: [lerp(-6, -3, k), lerp(2, 2, k), lerp(0, -10, k)] }; });
+  fol(T0(17), (t, u) => { const k = ease.linear(u), x = lerp(-22, 12, k); return { pos: [x, lerp(1.9, 6.5, k), lerp(8.5, 13, k)], look: [x - 2, lerp(2.4, 2.8, k), -3] }; });
   // S18 golden hero orbit
-  fol(T0(18), (t, u) => { const k = ease.cruise(u), a = lerp(0.6, 0.05, k), r = lerp(48, 40, k); return { pos: [-3 + Math.sin(a) * r, lerp(20, 15, k), -12 + Math.cos(a) * r], look: [-3, 2, -12] }; });
+  fol(T0(18), (t, u) => { const k = ease.linear(u), a = lerp(1.0, -0.35, k), r = lerp(31, 26, k); return { pos: [-3 + Math.sin(a) * r, lerp(15, 10, k), -10 + Math.cos(a) * r], look: [-3, 2.5, -10] }; });
   // S19 Gus on the yard wall; camera slides alongside at constant distance
   fol(T0(19), (t, u) => {
     const G = GP.clone(); G.y += 0.3;
-    const k = ease.linear(u), d = 4.4, a = lerp(0.55, 0.15, k), e = 0.28;
+    const k = ease.linear(u), d = 4.4, a = lerp(0.95, -0.1, k), e = 0.28;
     const fw = V3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
     return { pos: G.clone().addScaledVector(fw, d).toArray(), look: G.clone().add(V3(0, 1.0, 0)).toArray() };
   });

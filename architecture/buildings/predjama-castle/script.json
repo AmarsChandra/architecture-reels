@@ -1,0 +1,84 @@
+{
+ "slug": "predjama-castle",
+ "title": "How Predjama Castle was designed",
+ "sentences": [
+  {
+   "text": "You need a fortress in a Slovenian valley that no army can storm or starve.",
+   "visual": "hook: fast low flight along the stream and up a towering grey cliff face, the cave castle front flashing past, STORM? / STARVE? labels"
+  },
+  {
+   "text": "So you do the obvious: four thick walls and towers out on the open valley floor.",
+   "visual": "a square walled castle pops up in the green valley meadow, walls rising one by one"
+  },
+  {
+   "text": "Small problem. Four walls means four sides to guard, from every direction.",
+   "visual": "soldier columns with banners march in from four directions and surround the square castle, 4 SIDES label"
+  },
+  {
+   "text": "Easy fix. Look up. A sheer cliff, about a hundred and twenty-three metres tall.",
+   "visual": "the square castle vanishes, camera tilts and climbs up the huge cliff, height bar grows, 123 M label"
+  },
+  {
+   "text": "Partway up, the rock opens into a huge cave mouth. Build right inside it.",
+   "visual": "close on the dark cave arch in the cliff, the castle front slides out of the cave mouth"
+  },
+  {
+   "text": "Here's the twist. The cliff becomes your back wall, and the cave becomes your roof.",
+   "visual": "cutaway side view: cliff glows as BACK WALL, cave ceiling glows as ROOF"
+  },
+  {
+   "text": "Now you only need one side, a tall front wall pressed against the rock.",
+   "visual": "the white front wall rises storey by storey, windows and battlements popping in, 1 WALL label"
+  },
+  {
+   "text": "Trouble is, enemies could climb onto the plateau above and drop rocks on you.",
+   "visual": "soldiers on the clifftop plateau heave boulders to the edge, DANGER label"
+  },
+  {
+   "text": "But the overhang sticks out past your wall, so anything thrown from above sails clear.",
+   "visual": "boulders tumble off the edge and arc out past the castle front, splashing into the meadow, OVERHANG label"
+  },
+  {
+   "text": "Below, a stream vanishes into the cliff, and the only way in is a drawbridge.",
+   "visual": "stream flows into a hole at the cliff foot, a drawbridge lowers to the tower gate, ONE WAY IN label"
+  },
+  {
+   "text": "Now the fun part. The cave behind runs four levels deep, in a system about fourteen kilometres long.",
+   "visual": "x-ray cutaway of the rock: four cave levels light up one after another snaking back, 4 LEVELS and 14 KM labels"
+  },
+  {
+   "text": "A natural shaft climbs to the top, coming out about twenty-five metres from the edge.",
+   "visual": "a glowing shaft draws itself up from the castle through the rock to a hidden hole on the plateau, 25 M label"
+  },
+  {
+   "text": "Widen it, add ladders, and supplies sneak in while the army camps below.",
+   "visual": "ladders slot into the shaft, sacks and baskets descend it, tents and campfires in the valley below"
+  },
+  {
+   "text": "Legend says a rebel knight held out here through a siege, tossing fresh cherries to the hungry army.",
+   "visual": "red cherries rain down from the castle onto the besiegers' camp, soldiers look up, LEGEND label"
+  },
+  {
+   "text": "Gus the pigeon plays hide and seek with the guards, slips up the shaft, and is never found.",
+   "visual": "guards cover their eyes on the castle balcony, Gus waddles into the shaft, pops out on the plateau, guards search and give up, bubble 'Still hiding!'"
+  },
+  {
+   "text": "First recorded in twelve seventy-four, today's front was rebuilt in fifteen seventy.",
+   "visual": "older gothic castle bits in the cave give way to the Renaissance front sliding in, 1274 then 1570 labels"
+  },
+  {
+   "text": "For the grand finale, the older castle still hides in the cave right above it.",
+   "visual": "camera climbs past the main castle into a higher cave hollow, old ruined walls inside, OLD CASTLE label"
+  },
+  {
+   "text": "And that, my friend, is how you design Predjama Castle in Slovenia.",
+   "say": "And that, my friend, is how you design Pred-yah-mah Castle in Slovenia.",
+   "visual": "golden hour hero shot of the white castle in the cliff, rising crane, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... And Gus... picks... the next... ... building.",
+   "visual": "Gus on the meadow fence post in front of the cliff castle, front three-quarter, Next? bubble, camera gliding alongside"
+  }
+ ]
+}

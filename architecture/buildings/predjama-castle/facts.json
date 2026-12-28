@@ -1,0 +1,77 @@
+{
+ "building": "Predjama Castle (Predjamski grad)",
+ "city": "Predjama, near Postojna, Slovenia",
+ "architect": "Medieval cave castle; present Renaissance front built in 1570 under the Cobenzl family",
+ "year": 1570,
+ "facts": [
+  {
+   "claim": "The castle sits inside the mouth of a cave in a 123 m high limestone cliff (one magazine source says 135 m; most give 123 m). Spoken: 'about a hundred and twenty-three metres'",
+   "value": 123,
+   "source": "https://www.heritagedaily.com/2020/08/predjama-the-castle-in-a-cave/134896"
+  },
+  {
+   "claim": "Cliff height also given as about 400 feet (123 m) and the castle as perched partway up the cliff",
+   "value": 123,
+   "source": "https://amp.cnn.com/cnn/travel/article/predjama-castle-slovenia/index.html"
+  },
+  {
+   "claim": "A conventional free-standing castle has four walls (naive version used for comparison: 'four thick walls', 'four sides to guard')",
+   "value": 4,
+   "derived": true,
+   "source": "https://www.castles.nl/predjama-castle"
+  },
+  {
+   "claim": "The cliff itself acts as the rear wall and a massive rock overhang forms a natural roof; the castle is walled at the front, with only one narrow entrance",
+   "source": "https://merlinandrebecca.blogspot.com/2011/07/castle-hunting-grad-predjama.html"
+  },
+  {
+   "claim": "The contour of the wall was fitted beneath the hollow so the overhang shields the walls from missiles launched from the cliff top",
+   "source": "https://merlinandrebecca.blogspot.com/2011/07/castle-hunting-grad-predjama.html"
+  },
+  {
+   "claim": "The castle is reached over a drawbridge across a small stream-fed moat leading to a fortified gate tower",
+   "source": "https://ermakvagus.com/Europe/Slovenia/Predjama%20Castle/predjama_castle.html"
+  },
+  {
+   "claim": "The Lokva stream sinks into a cave at the foot of the cliff face, right below the cave castle",
+   "source": "https://showcaves.com/english/si/showcaves/Predjamska.html"
+  },
+  {
+   "claim": "The cave under the castle extends over four floors (levels) and is part of a cave system about 14 km long",
+   "value": [4, 14],
+   "source": "https://www.postojnska-jama.eu/en/attractions-in-the-park/cave-under-predjama-castle/"
+  },
+  {
+   "claim": "A vertical natural shaft, which was enlarged and fitted with wooden ladders, leads from the original castle to an exit on top of the cliff, 25 m from the cliff's edge; it was used to bring food in during sieges",
+   "value": 25,
+   "source": "https://en.wikipedia.org/wiki/Predjama_Castle"
+  },
+  {
+   "claim": "Shaft exit 25 metres from the edge confirmed by a second source describing hidden exits atop the cliff",
+   "value": 25,
+   "source": "https://www.futura-sciences.com/en/hidden-in-a-cliff-for-centuries-this-breathtaking-medieval-castle-is-one-of-europes-most-incredible-sites_28358/"
+  },
+  {
+   "claim": "Legend: during a siege in the 1480s the robber knight of the castle taunted the besiegers by throwing down fresh cherries brought in through the secret passage (told as legend only; knight unnamed in narration)",
+   "source": "https://messynessychic.com/2015/06/03/the-cliff-hanging-castle-at-the-mouth-of-a-hidden-cave-network"
+  },
+  {
+   "claim": "The castle was first mentioned in 1274, under the German name Luegg, as a Gothic castle (some sources claim an earlier record from 1202)",
+   "value": 1274,
+   "source": "https://culture.si/en/Predjama_Castle"
+  },
+  {
+   "claim": "In 1570 the present castle was built in Renaissance style, pressed against the vertical cliff under the original medieval fortification; its appearance has changed little since",
+   "value": 1570,
+   "source": "https://mymodernmet.com/predjama-castle-slovenia"
+  },
+  {
+   "claim": "The remains of the older medieval castle (Erasmus's hideout) survive in the cave above the Renaissance castle",
+   "source": "https://www.postojnska-jama.eu/en/predjama-castle/"
+  },
+  {
+   "claim": "The cave under the castle is home to a colony of bats (fourteen species recorded) and closes in winter while they hibernate (not used in the gag)",
+   "source": "https://www.slovenia.info/en/press-centre/news-of-the-tourism-press-agency/8608-everything-you-wanted-to-know-about-bats-in-postojna-cave-park"
+  }
+ ]
+}

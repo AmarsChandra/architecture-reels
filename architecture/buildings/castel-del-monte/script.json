@@ -1,0 +1,89 @@
+{
+ "slug": "castel-del-monte",
+ "title": "How Castel del Monte was designed",
+ "sentences": [
+  {
+   "text": "You're building a hilltop castle for a medieval emperor who's obsessed with the number eight.",
+   "visual": "hook: fast low swoop up the hillside over olive groves to the empty plateau, stone blocks slam down, BARE HILLTOP + NUMBER 8 labels"
+  },
+  {
+   "text": "So you do the obvious, a square fort with four corner towers and a moat.",
+   "visual": "a square fort pops up with four square towers, a moat ring floods around it, SQUARE FORT label"
+  },
+  {
+   "text": "Small problem. He wants eight, so you slice off the corners, and the square becomes an octagon.",
+   "visual": "the square corners slide inward, the plan morphs into an octagon, square towers sink, moat drains, OCTAGON label"
+  },
+  {
+   "text": "Then you plant a tower on each of the eight corners, like a stone crown.",
+   "visual": "eight towers pop up one by one round the octagon, counter, 8 TOWERS label"
+  },
+  {
+   "text": "Here's the twist. Each tower is an octagon too, about eight metres across.",
+   "visual": "close on one tower top, its eight sides flash, a dimension rod spans it, 8 SIDES + about 8 M labels"
+  },
+  {
+   "text": "In the middle, you hollow out an octagonal courtyard, about eighteen metres wide.",
+   "visual": "camera drops into the courtyard as the centre is carved out, dimension rod across, about 18 M label"
+  },
+  {
+   "text": "The ring around it splits into eight rooms per floor, each one a trapezoid.",
+   "visual": "roof lifts off, eight radial walls rise, trapezoid floors light up one by one, 8 ROOMS label"
+  },
+  {
+   "text": "Stack a second floor, and you get sixteen rooms, all the same shape.",
+   "visual": "a second storey drops onto the first, rooms flash, 16 ROOMS label"
+  },
+  {
+   "text": "Trouble is, there's no river up here, so where does the water come from?",
+   "visual": "wide shot down the dry hillside, a worker with an empty bucket, NO RIVER label"
+  },
+  {
+   "text": "Easy fix. The roof catches rain and sends it into tanks inside the towers.",
+   "visual": "rain falls, blue channels light up across the roof, tower walls go see-through and tanks fill, RAIN TANKS label"
+  },
+  {
+   "text": "Extra water drains to a big cistern cut into the rock under the courtyard.",
+   "visual": "courtyard floor goes see-through, a rock-cut cistern below fills with water, ROCK CISTERN label"
+  },
+  {
+   "text": "Some towers even hold latrines with washbasins, fancy for the twelve-forties.",
+   "visual": "inside a small tower room: stone latrine seat and washbasin pop in, light through a slit window, LATRINE + BASIN label"
+  },
+  {
+   "text": "Now the fun part. Walls of pale limestone, and doorways of pink coral breccia.",
+   "say": "Now the fun part. Walls of pale limestone, and doorways of pink coral bretch-ya.",
+   "visual": "slide along the limestone facade to the main portal, the frame turns pink stone, LIMESTONE + CORAL BRECCIA labels"
+  },
+  {
+   "text": "Upstairs, the columns holding up the ribbed vaults switch to marble.",
+   "visual": "inside an upper room, camera rises up clustered marble columns to a ribbed vault, MARBLE label"
+  },
+  {
+   "text": "But here's the puzzle. No moat, no drawbridge, and hardly any spots for archers.",
+   "visual": "low orbit round the base, red crosses pop on the bare ground, NO MOAT + NO DRAWBRIDGE labels"
+  },
+  {
+   "text": "So was it a fortress, a hunting lodge, or a showpiece? Historians still argue.",
+   "visual": "rising orbit, three question cards pop in turn: FORTRESS? LODGE? STATEMENT?"
+  },
+  {
+   "text": "Gus the pigeon installs a tiny drawbridge and cranks it shut, but a sheep strolls out behind him.",
+   "visual": "Gus at the main portal cranking a toy plank drawbridge up, proud; a sheep wanders out of the doorway behind him, bubble 'Back door?!'"
+  },
+  {
+   "text": "For the grand finale, it's so iconic that it ended up on a coin.",
+   "visual": "a giant copper disc rolls across the plateau and stops, an octagon relief on its face, ON A COIN label"
+  },
+  {
+   "text": "And that, my friend, is how you design Castel del Monte in Apulia.",
+   "say": "And that, my friend, is how you design Castel del Monte in Apulia.",
+   "visual": "golden hour orbit of the octagonal castle on its hill, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus standing on a stone block facing camera, castle behind, Next? bubble, camera gliding alongside"
+  }
+ ]
+}
