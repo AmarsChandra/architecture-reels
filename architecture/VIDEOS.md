@@ -1,6 +1,6 @@
 # All videos
 
-472 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+473 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -294,6 +294,7 @@
 | [Munich Olympic Park roof (Olympiadach)](videos/munich-olympic-roof.mp4) | Munich | 1972 | 79 s | [source](buildings/munich-olympic-roof/) |
 | [Museum of Pop Culture (MoPOP, formerly Experience Music Project)](videos/museum-of-pop-culture.mp4) | Seattle, Washington, USA | 2000 | 73 s | [source](buildings/museum-of-pop-culture/) |
 | [Museum of the Future](videos/museum-of-the-future.mp4) | Dubai | 2022 | 73 s | [source](buildings/museum-of-the-future/) |
+| [Musgum mud huts (teleuk, French: cases obus, 'shell houses')](videos/musgum-mud-huts.mp4) | Logone river floodplain, Far North Region, Cameroon (e.g. around Pouss and Maga) | traditional; documented in the 1920s (Gide/Allegret film of Pouss) | 82 s | [source](buildings/musgum-mud-huts/) |
 | [Nakagin Capsule Tower](videos/nakagin-capsule-tower.mp4) | Ginza, Tokyo, Japan | 1972 | 74 s | [source](buildings/nakagin-capsule-tower/) |
 | [Nan Madol](videos/nan-madol.mp4) | Pohnpei, Federated States of Micronesia | megalithic construction c. 1200-1600 CE | 79 s | [source](buildings/nan-madol/) |
 | [National Centre for the Performing Arts ("The Egg")](videos/national-centre-performing-arts.mp4) | Beijing | 2007 | 80 s | [source](buildings/national-centre-performing-arts/) |
