@@ -1,0 +1,20 @@
+{
+  "title": "Primitive Painters",
+  "artist": "Felt",
+  "label": "Cherry Red",
+  "year": "1985",
+  "genre": "Indie Pop",
+  "country": "England",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/904581822",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Indie Rock"
+  ],
+  "_deezer_release_date": "1992-01-01"
+}
