@@ -1,0 +1,23 @@
+{
+  "title": "Fly-day Chinatown",
+  "artist": "Yasuha",
+  "label": "Victor",
+  "year": "1981",
+  "genre": "City Pop",
+  "country": "Japan",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1799359847",
+  "video_url": "",
+  "_deezer_genres": [
+    "Asian Music"
+  ],
+  "_deezer_release_date": "2022-06-29",
+  "target": [
+    3166,
+    2076
+  ]
+}
