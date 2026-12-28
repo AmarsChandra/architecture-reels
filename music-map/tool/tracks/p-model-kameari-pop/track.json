@@ -1,0 +1,19 @@
+{
+  "title": "Kameari Pop",
+  "artist": "P-MODEL",
+  "label": "Warner Pioneer",
+  "year": "1979",
+  "genre": "New Wave",
+  "country": "Japan",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2328724405",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "1979-08-25"
+}
