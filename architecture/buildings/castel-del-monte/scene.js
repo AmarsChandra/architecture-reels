@@ -77,7 +77,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   yard.receiveShadow = true; scene.add(yard);
   // road: straight ramp up the east slope to the portal, ring road round the foot
   const roadMat = kit.mat(0x6d6a64);
-  { const len = Math.hypot(115, 30), g = new THREE.Mesh(new THREE.PlaneGeometry(len, 6), roadMat); g.rotation.order = 'YXZ'; g.rotation.x = -Math.PI / 2; g.rotation.y = 0; g.position.set(55 + 57.5, -15 + 0.25, 0); g.rotateOnWorldAxis(new THREE.Vector3(0, 0, 1), -Math.atan2(30, 115)); g.receiveShadow = true; scene.add(g);
+  { const pos = [], xs = [46, 55, 170, 175]; for (let i = 0; i < xs.length - 1; i++) { const a = xs[i], b = xs[i + 1], ya = hillY(a) + 0.15, yb = hillY(b) + 0.15; pos.push(a, ya, -3, a, ya, 3, b, yb, 3, a, ya, -3, b, yb, 3, b, yb, -3); }
+    const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); rg.computeVertexNormals(); const g = new THREE.Mesh(rg, roadMat); g.receiveShadow = true; scene.add(g);
     const f = new THREE.Mesh(new THREE.PlaneGeometry(24, 6), roadMat); f.rotation.x = -Math.PI / 2; f.position.set(44, 0.06, 0); f.receiveShadow = true; scene.add(f);
     const ring = new THREE.Mesh(new THREE.RingGeometry(172, 178, 96), roadMat); ring.rotation.x = -Math.PI / 2; ring.position.y = -29.9; scene.add(ring);
     for (let k = -1; k <= 1; k += 2) for (let x = 58; x < 170; x += 4) kit.box(scene, [1.2, 0.5, 0.35], 0xe8e2d4, [x, hillY(x) + 0.05, k * 3.6]);   // kerb stones
@@ -86,10 +87,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   {
     const rT = rng(7), trunks = [], crowns = [];
     const add = (x, z, s) => { const y = groundY(x, z); trunks.push({ p: [x, y + 0.6 * s, z], s: [0.35 * s, 1.2 * s, 0.35 * s], ry: rT() * 3 }); crowns.push({ p: [x, y + 1.9 * s, z], s: [2.6 * s, 1.5 * s, 2.6 * s], ry: rT() * 3, c: [0x8a9a6a, 0x7d8f60, 0x95a375, 0x6f8456][(rT() * 4) | 0] }); };
-    for (let n = 0; n < 2600; n++) {
+    for (let x = 60; x < 172; x += 5.5) for (const z of [-6.5, -12, -17.5, 6.8, 12.5, 18]) add(x + (rT() - 0.5) * 1.5, z + (rT() - 0.5) * 1.2, 0.9 + rT() * 0.35);
+    for (let n = 0; n < 5000; n++) {
       const r = 58 + Math.sqrt(rT()) * 112, a = rT() * Math.PI * 2, x = Math.cos(a) * r, z = Math.sin(a) * r;
-      if (x > 30 && Math.abs(z) < 6.5) continue;
-      if (rT() < 0.35) continue;
+      if (x > 30 && Math.abs(z) < 21) continue;
+      if (rT() < 0.15) continue;
       add(x, z, 0.85 + rT() * 0.4);
     }
     for (let i = -60; i <= 60; i++) for (let j = -60; j <= 60; j++) {
@@ -118,7 +120,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   // parked cars + a few parasol pines at the top of the ramp
   for (let k = 0; k < 7; k++) kit.car(scene, [38 + k * 2.6, 0.05, -9], carCols[(k + 1) % 6], Math.PI / 2);
-  for (const [x, z] of [[36, 14], [48, -18], [-40, 22], [-30, -38], [20, 44], [-46, -8]]) { const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g); kit.box(g, [0.5, 6, 0.5], 0x7a5c44, [0, 0, 0]); const c = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 2.4, 2.0, 9), kit.mat(0x5f7a48, { flatShading: true })); c.position.y = 6.6; c.castShadow = true; g.add(c); }
+  for (const [x, z] of [[40, 26], [-40, 22], [-30, -38], [20, 44], [-46, -8]]) { const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g); kit.box(g, [0.5, 6, 0.5], 0x7a5c44, [0, 0, 0]); const c = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 2.4, 2.0, 9), kit.mat(0x5f7a48, { flatShading: true })); c.position.y = 6.6; c.castShadow = true; g.add(c); }
 
   // ---------------- tourists on the plateau ----------------
   const peds = []; { const rp = rng(41); for (let n = 0; n < 34; n++) { const p = kit.person(scene, [0, 0, 0], 0.95 + rp() * 0.1); peds.push({ p, r: 27 + rp() * 16, a0: rp() * Math.PI * 2, v: (rp() < 0.5 ? -1 : 1) * (0.03 + rp() * 0.02), ph: rp() * 6 }); } }
@@ -221,7 +223,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- rain + roof channels + rock cistern ----------------
   const rainN = 700, rainR = rng(99), rainD = [];
-  const rain = new THREE.InstancedMesh(new THREE.BoxGeometry(0.04, 1.4, 0.04), new THREE.MeshBasicMaterial({ color: 0xdde9f5, transparent: true, opacity: 0.7 }), rainN);
+  const rain = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 2.0, 0.09), new THREE.MeshBasicMaterial({ color: 0xe8f2ff, transparent: true, opacity: 0.8 }), rainN);
   for (let n = 0; n < rainN; n++) rainD.push([(rainR() - 0.5) * 70, rainR() * 40, (rainR() - 0.5) * 70, 0.8 + rainR() * 0.4]);
   rain.frustumCulled = false; scene.add(rain);
   const chanMat = new THREE.MeshBasicMaterial({ color: 0x47b4ff });
@@ -241,15 +243,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- interior set 1: tower latrine room (S11) ----------------
   const LAT = new THREE.Vector3(2000, 0, 0);
   const lat = new THREE.Group(); lat.position.copy(LAT); scene.add(lat);
-  { const w = new THREE.Mesh(octPrism(2.8, 4.6, 0, true), new THREE.MeshStandardMaterial({ map: limestoneTexture(2, 1.2), side: THREE.BackSide, roughness: 0.9 })); lat.add(w);
+  { const w = new THREE.Mesh(octPrism(2.8, 4.6, 0, true), new THREE.MeshStandardMaterial({ map: limestoneTexture(2, 1.2, [176, 160, 134]), side: THREE.BackSide, roughness: 0.9 })); lat.add(w);
     const f = new THREE.Mesh(polyGeo(octPts(2.8), 0.01), new THREE.MeshStandardMaterial({ map: limestoneTexture(1, 1, [190, 176, 150]) })); lat.add(f);
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(octR(2.8), 1.8, 8, 1, true, Math.PI / 8), new THREE.MeshStandardMaterial({ map: limestoneTexture(2, 1), side: THREE.BackSide })); cone.position.y = 5.5; lat.add(cone);
-    const slit = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 1.6), new THREE.MeshBasicMaterial({ color: 0xfff4d8 })); slit.position.set(0, 2.6, -2.75); lat.add(slit);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(octR(2.8), 1.8, 8, 1, true, Math.PI / 8), new THREE.MeshStandardMaterial({ map: limestoneTexture(2, 1, [170, 155, 130]), side: THREE.BackSide })); cone.position.y = 5.5; lat.add(cone);
+    const slit = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 1.6), new THREE.MeshBasicMaterial({ color: 0xfff4d8 })); slit.position.set(0.05, 3.0, -2.75); lat.add(slit);
     const door = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 2.3), new THREE.MeshBasicMaterial({ color: 0x1e1a16 })); door.position.set(0, 1.15, 2.75); door.rotation.y = Math.PI; lat.add(door);
-    const L = new THREE.PointLight(0xfff0d8, 30, 14, 1.5); L.position.set(0, 3.6, 0); lat.add(L); }
-  const seat = new THREE.Group(); seat.position.set(-1.65, 0, -0.9); seat.rotation.y = Math.PI / 4 + Math.PI / 2; lat.add(seat);
+    const L = new THREE.PointLight(0xffe2b0, 5, 9, 1.5); L.position.set(0, 3.6, 0); lat.add(L); }
+  const seat = new THREE.Group(); seat.position.set(-0.95, 0, -2.25); lat.add(seat);
   kit.box(seat, [1.5, 0.55, 0.9], 0, [0, 0, 0], { material: limeMat2 }); { const hole = new THREE.Mesh(new THREE.CircleGeometry(0.22, 16), darkMat); hole.rotation.x = -Math.PI / 2; hole.position.set(0, 0.56, 0); seat.add(hole); }
-  const basin = new THREE.Group(); basin.position.set(1.75, 0, -0.95); basin.rotation.y = -Math.PI / 4 - Math.PI / 2; lat.add(basin);
+  const basin = new THREE.Group(); basin.position.set(1.0, 0, -2.45); lat.add(basin);
   kit.box(basin, [1.1, 1.6, 0.35], 0, [0, 0.9, -0.1], { material: brecciaMat });
   kit.box(basin, [0.8, 0.12, 0.55], 0, [0, 0.95, 0.2], { material: limeMat2 });
   { const b = new THREE.Mesh(new THREE.SphereGeometry(0.33, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), kit.mat(0xe8e0d0, { side: THREE.DoubleSide })); b.position.set(0, 1.08, 0.2); basin.add(b);
@@ -260,9 +262,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- interior set 2: upper room with marble columns + ribbed vault (S13) ----------------
   const VR = new THREE.Vector3(2000, 0, 80);
   const vr = new THREE.Group(); vr.position.copy(VR); scene.add(vr);
-  { const w = new THREE.Mesh(new THREE.BoxGeometry(9, 7, 9), new THREE.MeshStandardMaterial({ map: limestoneTexture(2.2, 1.8), side: THREE.BackSide, roughness: 0.9 })); w.position.y = 3.5; vr.add(w);
+  { const w = new THREE.Mesh(new THREE.BoxGeometry(9, 7, 9), new THREE.MeshStandardMaterial({ map: limestoneTexture(2.2, 1.8, [178, 162, 136]), side: THREE.BackSide, roughness: 0.9 })); w.position.y = 3.5; vr.add(w);
     const f = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshStandardMaterial({ map: limestoneTexture(2, 2, [196, 182, 156]) })); f.rotation.x = -Math.PI / 2; f.position.y = 0.01; vr.add(f);
-    const vault = new THREE.Mesh(new THREE.ConeGeometry(4.5 * Math.SQRT2, 2.8, 4, 1, true, Math.PI / 4), new THREE.MeshStandardMaterial({ map: limestoneTexture(2, 1, [236, 226, 204]), side: THREE.DoubleSide, roughness: 0.9 })); vault.position.y = 7 + 1.4; vr.add(vault);
+    const vault = new THREE.Mesh(new THREE.ConeGeometry(4.5 * Math.SQRT2, 2.8, 4, 1, true, Math.PI / 4), new THREE.MeshStandardMaterial({ map: limestoneTexture(2, 1, [200, 188, 164]), side: THREE.DoubleSide, roughness: 0.9 })); vault.position.y = 7 + 1.4; vr.add(vault);
     const ribMat = limeMat2;
     for (const [sx, sz] of [[1, 1], [-1, 1], [-1, -1], [1, -1]]) { const c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(sx * 4.3, 6.2, sz * 4.3), new THREE.Vector3(sx * 2.6, 9.4, sz * 2.6), new THREE.Vector3(0, 9.7, 0)); const m = new THREE.Mesh(new THREE.TubeGeometry(c, 16, 0.2, 6), ribMat); vr.add(m); }
     for (const [sx, sz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) { const c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(sx * 4.4 + sz * 4.3, 6.6, sz * 4.4 + sx * 4.3), new THREE.Vector3(sx * 4.4, 8.8, sz * 4.4), new THREE.Vector3(sx * 4.4 - sz * 4.3, 6.6, sz * 4.4 - sx * 4.3)); const m = new THREE.Mesh(new THREE.TubeGeometry(c, 16, 0.17, 6), ribMat); vr.add(m); }
@@ -270,7 +272,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 2.2), new THREE.MeshBasicMaterial({ color: 0xfff4d8 })); m.position.x = s * 0.55; win.add(m); }
     const fire = new THREE.Group(); fire.position.set(4.45, 0, 1.2); fire.rotation.y = -Math.PI / 2; vr.add(fire);
     kit.box(fire, [2.0, 2.2, 0.5], 0, [0, 0, 0], { material: limeMat2 }); kit.box(fire, [1.3, 1.3, 0.2], 0x1e1a16, [0, 0, 0.2]);
-    const L = new THREE.PointLight(0xfff0d8, 50, 22, 1.4); L.position.set(0, 5, 0); vr.add(L); }
+    const L = new THREE.PointLight(0xffe2b0, 6, 16, 1.4); L.position.set(0, 5, 0); vr.add(L); }
   const colMatSwap = new THREE.MeshStandardMaterial({ map: limestoneTexture(1, 2), roughness: 0.9 });
   const vCols = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([sx, sz]) => { const g = new THREE.Group(); g.position.set(sx * 3.9, 0, sz * 3.9); vr.add(g);
     for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2; const c = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.19, 6.0, 12), colMatSwap); c.position.set(Math.cos(a) * 0.2, 3.0, Math.sin(a) * 0.2); c.castShadow = true; g.add(c); }
@@ -279,12 +281,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- coin (S17): copper disc with an octagon relief, no text or symbols ----------------
   const coin = new THREE.Group(); scene.add(coin);
   const CR = 3.4;
-  const copper = kit.mat(0xc8774a, { roughness: 0.35, metalness: 0.65 });
+  const copper = kit.mat(0xd08850, { roughness: 0.45, metalness: 0.25 });
   { const d = new THREE.Mesh(new THREE.CylinderGeometry(CR, CR, 0.5, 48), copper); d.rotation.x = Math.PI / 2; d.castShadow = true; coin.add(d);
     const rim = new THREE.Mesh(new THREE.TorusGeometry(CR - 0.12, 0.12, 6, 48), copper); rim.position.z = -0.26; coin.add(rim);
     const rel = new THREE.Group(); rel.position.z = -0.25; rel.rotation.x = -Math.PI / 2; coin.add(rel);
-    const r1 = new THREE.Mesh(ringGeo(octPts(1.55), octPts(0.8), 0.18, 0), copper); r1.rotation.x = Math.PI; rel.add(r1);
-    octPts(1.55).forEach(([x, z]) => { const m = new THREE.Mesh(octPrism(0.36, 0.28, 0), copper); m.position.set(x, -0.28, z); rel.add(m); }); }
+    const r1 = new THREE.Mesh(ringGeo(octPts(1.55), octPts(0.8), 0.18, 0), copper); rel.add(r1);
+    octPts(1.55).forEach(([x, z]) => { const m = new THREE.Mesh(octPrism(0.36, 0.28, 0), copper); m.position.set(x, 0, z); rel.add(m); }); }
 
   // ---------------- toy drawbridge + sheep (S16) ----------------
   const GG = new THREE.Vector3(19.9, 0, 1.1);                // Gus spot in the gag
@@ -359,9 +361,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   H('Apulia · 1240s', T0(18) + 0.9, T0(19), 0.74, 0.75);
 
   // ---------------- shot paths that Gus needs to face ----------------
-  const gagCam = (t, u) => { const a = lerp(0.55, 0.15, u), d = lerp(6.4, 5.4, u); const c = [GG.x - 0.6, 0.55, GG.z - 0.3]; const pos = [c[0] + Math.cos(a) * d, lerp(1.9, 1.6, u), c[2] + Math.sin(a) * d]; return { pos, look: aimAt(pos, c, 0.0, 0.42) }; };
+  const gagCam = (t, u) => { const a = lerp(0.55, 0.15, u), d = lerp(4.6, 3.9, u); const c = [GG.x - 0.6, 0.55, GG.z - 0.3]; const pos = [c[0] + Math.cos(a) * d, lerp(1.9, 1.6, u), c[2] + Math.sin(a) * d]; return { pos, look: aimAt(pos, c, 0.0, 0.42) }; };
   const gc = new THREE.Vector3(GF.x, GF.y + 0.86 * GS, GF.z);
-  const finCam = (t, u) => { const a = lerp(-0.42, 0.38, u), d = 4.6; const pos = [gc.x + Math.cos(a) * d, gc.y + 0.35, gc.z + Math.sin(a) * d]; return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.08, -0.48) }; };
+  const finCam = (t, u) => { const a = lerp(-0.42, 0.38, u), d = 3.5; const pos = [gc.x + Math.cos(a) * d, gc.y + 0.35, gc.z + Math.sin(a) * d]; return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.08, -0.56) }; };
   const uOf = (t, i) => clamp((t - T0(i)) / ((S[i + 1] ? T0(i + 1) : END) - T0(i)));
   const faceTo = (from, to, extra = 0) => Math.atan2(-(to[2] - from.z), to[0] - from.x) + extra;
 
@@ -520,7 +522,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S5: drop into the courtyard as the plug sinks out
   dir.follow(T0(5), (t, u) => { const e = ease.inOut(u); return { pos: [lerp(3, -2, u), lerp(46, 13, e), lerp(16, 8, e)], look: [0, 0, lerp(0, -2, e)] }; });
   // S6-S7: high orbit over the cutaway rooms
-  dir.follow(T0(6), (t, u) => { const k = clamp((t - T0(6)) / (T0(8) - T0(6))); const a = lerp(0.5, 1.9, k), r = lerp(36, 40, k); return { pos: [Math.cos(a) * r, lerp(44, 40, k), Math.sin(a) * r], look: [0, lerp(2, 9, k), 0] }; });
+  dir.follow(T0(6), (t, u) => { const k = clamp((t - T0(6)) / (T0(8) - T0(6))); const a = lerp(0.5, 1.9, k), r = lerp(24, 30, k); return { pos: [Math.cos(a) * r, lerp(46, 40, k), Math.sin(a) * r], look: [0, lerp(0, 8, k), 0] }; });
   // S8: plateau edge, a worker tips an empty bucket, looking out over dry slopes
   const WK = new THREE.Vector3(49, 0, -20);
   dir.follow(T0(8), (t, u) => ({ pos: [lerp(40, 44, u), lerp(3.4, 2.6, u), lerp(-12, -24, u)], look: [lerp(80, 90, u), -16, lerp(-34, -42, u)] }));
@@ -529,7 +531,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S10: inside the courtyard, looking down through the floor at the cistern
   dir.follow(T0(10), (t, u) => { const a = lerp(0.3, 1.5, u), r = lerp(6.5, 5.5, u); return { pos: [Math.cos(a) * r, lerp(7.5, 5.0, u), Math.sin(a) * r], look: [0, -4.5, 0] }; });
   // S11: inside the latrine tower room
-  dir.follow(T0(11), (t, u) => { const a = lerp(1.15, 2.0, u); const pos = [LAT.x + Math.cos(a) * 1.9, lerp(2.4, 1.8, u), LAT.z + Math.sin(a) * 1.9]; return { pos, look: [LAT.x + lerp(-0.6, 0.6, u), 1.0, LAT.z - 1.3] }; });
+  dir.follow(T0(11), (t, u) => { const pos = [LAT.x + lerp(-1.0, 0.9, u), lerp(2.5, 1.9, u), LAT.z + lerp(1.5, 1.1, u)]; return { pos, look: [LAT.x + lerp(-0.4, 0.4, u), 0.9, LAT.z - 2.3] }; });
   // S12: slide along the east facade to the coral breccia portal
   dir.follow(T0(12), (t, u) => { const e = ease.inOut(u); return { pos: [lerp(27, 24.5, e), lerp(6.5, 3.6, e), lerp(-13, 1.5, e)], look: [AO, lerp(6, 3.6, e), lerp(-7, 0.2, e)] }; });
   // S13: inside the upper room, rising up a marble column cluster to the ribbed vault
