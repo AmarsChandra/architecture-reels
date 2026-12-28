@@ -141,6 +141,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const p = kit.person(scene, [0, 0, zz], 1);
     walkers.push({ p, x0: -260 + R() * 520, v: (R() < 0.5 ? -1 : 1) * (1.2 + R() * 0.6), ph: R() * 6, front: zz > HZ + WT });
   }
+  // people crossing the plaza above the hall
+  for (let n = 0; n < 16; n++) { const zz = 21 + R() * 11; const p = kit.person(scene, [0, 0, zz], 1); walkers.push({ p, x0: R() * 46, v: (R() < 0.5 ? -1 : 1) * (1.3 + R() * 0.5), ph: R() * 6, front: false, plaza: true }); }
   // boats
   const boats = [];
   for (let n = 0; n < 14; n++) {
@@ -189,6 +191,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wallSection = kit.box(hall, [WT, CROWN - FL, 0.08], 0, [-HX - WT / 2, FL, HZ + WT + 0.05], { material: stdMat(0xf0c09a, { map: secTex }) });
   const mortar = kit.box(hall, [0.35, CROWN - FL, 2 * HZ], 0xe58a6a, [-HX + 0.18, FL, 0], { unique: true }); mortar.visible = false;
   const mortarCut = kit.box(hall, [0.45, CROWN - FL, 0.3], 0xe58a6a, [-HX + 0.22, FL, HZ + 3.8], { unique: true }); mortarCut.visible = false;
+  const drops = instanced(hall, new THREE.SphereGeometry(0.22, 6, 4), stdMat(0x7fd0ff, { emissive: 0x2a8fd0, ei: 0.5 }), Array.from({ length: 40 }, () => ({ p: [0, (R() * 6) - 14, HZ - R() * 10], s: [1, 1, 1], ph: R() })), { cast: false });
+  drops.visible = false;
   // flat ceiling sheet that sags (S8)
   const sheetGeo = new THREE.PlaneGeometry(2 * HX, 2 * HZ, 40, 20); sheetGeo.rotateX(Math.PI / 2);
   const sheetTex = bTex.clone(); sheetTex.needsUpdate = true; sheetTex.repeat.set(30, 14);
@@ -414,7 +418,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     walkers.forEach(w => { if (w.front) w.p.visible = !xray; });
 
     // --- city life ---
-    walkers.forEach(w => { const x = -270 + ((((w.x0 + w.v * t) + 270) % 540) + 540) % 540; w.p.position.x = x; w.p.position.y = Math.abs(Math.sin(t * 6 + w.ph)) * 0.08; });
+    walkers.forEach(w => { const x = w.plaza ? -28 + ((((w.x0 + w.v * t)) % 46) + 46) % 46 : -270 + ((((w.x0 + w.v * t) + 270) % 540) + 540) % 540; w.p.position.x = x; w.p.position.y = Math.abs(Math.sin(t * 6 + w.ph)) * 0.08; });
     boats.forEach(b => { b.g.position.set(-420 + ((((b.x0 + b.v * t) + 420) % 840) + 840) % 840, Math.sin(t * 1.3 + b.ph) * 0.2, b.z); b.g.rotation.set(Math.sin(t * 1.1 + b.ph) * 0.05, b.v > 0 ? 0 : Math.PI, 0); });
 
     // --- pond (S1-S4) ---
@@ -489,6 +493,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const mk = mortarK(t);
     mortar.visible = mk > 0.001; mortar.scale.y = Math.max(0.001, mk);
     mortarCut.visible = mortar.visible; mortarCut.scale.y = mortar.scale.y;
+    drops.visible = inS(t, 12);
+    if (drops.visible) reinstance(drops, (o, i, d) => { const a = (t * 1.3 + o.ph) % 1, hit = a < 0.6 ? a / 0.6 : 1 - (a - 0.6) / 0.4; d.position.x = -HX + 0.6 + (1 - hit) * 7; d.scale.setScalar(hit > 0.9 && mk > 0.5 ? 1.5 : 1); });
     // dimension rods (S6-S7)
     kit.growRod(dimL, t >= T0(6) && t < T0(8) ? prog(t, w140 - 0.2, 0.8) : 0);
     kit.growRod(dimWall, inS(t, 12) ? prog(t, w4 - 0.2, 0.6) : 0);
@@ -573,7 +579,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (gus.visible && t >= T0(18) + 0.5) {
       const lf = cam.fov; cam.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(lf / 2)) / cam.aspect)); cam.updateProjectionMatrix();
       gus.updateMatrixWorld(true); const hp = gus.localToWorld(V3(0.7, 1.4, 0)).project(cam); cam.fov = lf; cam.updateProjectionMatrix();
-      hudP(nextB, cam, clamp(hp.x + 0.12, -0.8, 0.45), -0.27, 0.056, prog(t, T0(18) + 0.5, 0.35, ease.back));
+      hudP(nextB, cam, clamp(hp.x + 0.2, -0.8, 0.45), -0.25, 0.056, prog(t, T0(18) + 0.5, 0.35, ease.back));
     } else nextB.visible = false;
   };
   const dir = makeDirector(anim, camera, post);
@@ -595,7 +601,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S5 the twist: dive from above the plaza, down the cut face into the hall
   dir.add({ t0: T0(5), path: u => { const k = ease.inOut(u); return { pos: [lerp(10, -6, k), lerp(34, -6, k), lerp(70, 64, k)], look: [lerp(0, 0, k), lerp(0, -9, k), lerp(5, 0, k)] }; } });
   // S6-S7 the empty hall in section: dims, then water rises
-  dir.add({ t0: T0(6), fov: 60, path: u => { const k = C(u); return { pos: [lerp(-56, 40, k), lerp(-2, -5, k), lerp(70, 62, k)], look: [lerp(-12, 10, k), -11, 0] }; } });
+  dir.add({ t0: T0(6), fov: 60, path: u => { const k = C(u); return { pos: [lerp(-52, 46, k), lerp(-8.5, -9.8, k), lerp(53, 49, k)], look: [lerp(-24, 20, k), -10.5, 0] }; } });
   // S8 inside: ceiling sags, columns shoot up out of the water
   dir.add({ t0: T0(8), fov: 64, path: (u, t) => { const k = C(u); return { pos: [colX(22) + 2.45, lerp(-8.2, -8.8, k), lerp(colZ(0) + 1.0, colZ(3) + 2.45, k)], look: [lerp(14, 2, k), lerp(-6, -7.5, k), lerp(10, 12, k)] }; } });
   // S9 dolly down a lane of mismatched columns
@@ -605,21 +611,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S11 Gus struts past with shades, bonks into the column
   dir.add({ t0: T0(11), fov: 54, path: (u, t) => { const g = gusPath(t).p; return { pos: [g.x - lerp(2.4, 1.9, u), WALK_Y + 1.15, g.z - lerp(2.3, 2.0, u)], look: [g.x - 0.2, WALK_Y + 0.5, g.z] }; } });
   // S12 the west wall in section: 4 m of brick, mortar coat
-  dir.add({ t0: T0(12), fov: 56, path: u => { const k = C(u); return { pos: [lerp(-60, -64, k), lerp(-8.6, -9.4, k), lerp(46.5, 44, k)], look: [-70.5, -9.6, HZ + 2] }; } });
+  dir.add({ t0: T0(12), fov: 56, path: u => { const k = C(u); return { pos: [lerp(-55, -66.5, k), lerp(-6.5, -10.5, k), lerp(48, 44, k)], look: [lerp(-69, -71, k), -9.6, HZ + 2] }; } });
   // S13 along the aqueduct toward the city
   dir.add({ t0: T0(13), fov: 60, path: (u, t) => { const k = C(u); const z = lerp(AQ.z0 + 40, AQ.z0 + 300, k); return { pos: [AQ.x + 16, lerp(20, 30, k), z], look: [AQ.x - 4, AQ.h - 2, z + 50] }; } });
   // S14 houses above, buckets down through the floors (ghosted lid + vaults)
   dir.add({ t0: T0(14), fov: 58, path: u => { const k = C(u); return { pos: [lerp(-60, -26, k), lerp(4, 2, k), lerp(52, 46, k)], look: [lerp(-46, -38, k), lerp(-3, -4.5, k), 22] }; } });
   // S15 the fish comes up
-  dir.add({ t0: T0(15), fov: 52, path: (u, t) => { const b = bHouses[1]; const k = C(u); return { pos: [b.x + lerp(3.5, 2.2, k), lerp(1.8, 3.2, k), b.z + lerp(7.5, 6.2, k)], look: [b.x + 0.5, lerp(0.6, 2.2, k), b.z + 0.5] }; } });
+  dir.add({ t0: T0(15), fov: 54, path: (u, t) => { const b = bHouses[1]; const k = C(u), by = b.bucket.position.y, a = lerp(0.7, -0.35, k), r = lerp(7.5, 6.0, k); return { pos: [b.x + 0.6 + Math.sin(a) * r, by + lerp(1.2, 1.6, k), b.z + 0.6 + Math.cos(a) * r], look: [b.x + 0.6, by + 0.2, b.z + 0.6] }; } });
   // S16 today: glide along the walkway between glowing columns
-  dir.add({ t0: T0(16), fov: 60, path: (u, t) => { const k = C(u); const x = lerp(44, 14, k); return { pos: [x, -11.2 + Math.sin(t * 1.1) * 0.15, lerp(-1.8, 1.6, k)], look: [x - 14, -10.8, lerp(2.5, -2.5, k)] }; } });
+  dir.add({ t0: T0(16), fov: 60, path: (u, t) => { const k = C(u); const x = lerp(44, 14, k); return { pos: [x, -10.2 + Math.sin(t * 1.1) * 0.15, lerp(-1.9, 1.7, k)], look: [x - 14, -10.6, lerp(2.5, -2.5, k)] }; } });
   // S17 golden reveal: the city with the hall in section below it
   dir.add({ t0: T0(17), fov: 58, path: u => { const k = C(u); return { pos: [lerp(-24, 14, k), lerp(-2, -4.5, k), lerp(64, 46, k)], look: [lerp(-4, 6, k), -8, 0] }; } });
   // S18 alongside Gus on the parapet
-  const ENDD = 7.4;
+  const ENDD = 7.8;
   dir.add({ t0: T0(18), fov: 50, path: (u, t) => {
-    const a = lerp(0.55, 0.15, u), d = ENDD * lerp(1.0, 0.97, u), c = V3(GP.x, GP.y + 0.55, GP.z);
+    const a = lerp(0.95, 0.05, u), d = ENDD * lerp(1.0, 0.97, u), c = V3(GP.x, GP.y + 0.55, GP.z);
     return { pos: [c.x + Math.sin(a) * d, c.y + 1.45 + 0.1, c.z + Math.cos(a) * d], look: [c.x, c.y + 1.45, c.z] };
   } });
 

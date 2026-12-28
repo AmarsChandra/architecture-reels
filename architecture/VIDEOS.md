@@ -1,6 +1,6 @@
 # All videos
 
-454 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+455 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -219,6 +219,7 @@
 | [Kiruna relocation](videos/kiruna-relocation.mp4) | Kiruna, Sweden | 2025 | 79 s | [source](buildings/kiruna-relocation/) |
 | [Kowloon Walled City](videos/kowloon-walled-city.mp4) | Hong Kong | 1993 | 77 s | [source](buildings/kowloon-walled-city/) |
 | [Krzywy Domek (Crooked House)](videos/krzywy-domek.mp4) | Sopot | 2004 | 69 s | [source](buildings/krzywy-domek/) |
+| [Kuelap (Kuélap), walled settlement of the Chachapoya](videos/kuelap-fortress.mp4) | Amazonas region, northern Peru (above the Utcubamba valley, near Chachapoyas) | earliest dates around AD 500 (main entrance); most construction around AD 800 and later | 77 s | [source](buildings/kuelap-fortress/) |
 | [Kunsthaus Graz](videos/kunsthaus-graz.mp4) | Graz | 2003 | 81 s | [source](buildings/kunsthaus-graz/) |
 | [Kurobe Dam](videos/kurobe-dam.mp4) | Toyama Prefecture (Kurobe River gorge, Northern Alps / Hida Mountains), Japan | 1963 | 80 s | [source](buildings/kurobe-dam/) |
 | [Kuwait Towers](videos/kuwait-towers.mp4) | Kuwait City | 1979 | 80 s | [source](buildings/kuwait-towers/) |

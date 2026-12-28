@@ -5,7 +5,6 @@
 // straight up the slope at x = 0. Locomotive trials take place on four parallel ramp lanes on the valley floor.
 import { withFollow, placeHud, avoidBand, checkLabels, terrain, inst, setInst } from './lib.js';
 const LABELCHECK = false;
-const DEBUGT = 0;
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, setGolden } = stage;
@@ -558,7 +557,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.children.forEach(c => { if (!c.userData.side) return; const w = c.children[0], f = k >= 0.98; if (f) c.rotation.x = 1.25 * c.userData.side; w.scale.z = f ? 0.62 : 1; w.position.z = (f ? 0.27 : 0.42) * c.userData.side; });
     }
     gus.visible = gOn;
-    if (DEBUGT && Math.abs(t - DEBUGT) < 0.01) console.error('DBG gus', gus.position.toArray().map(v => v.toFixed(1)), 'loco', trial[0].cars[0].g.position.toArray().map(v => v.toFixed(1)), 'cam', camera.position.toArray().map(v => v.toFixed(1)));
     sparkAt(sparkCar || trainA.cars[0], t, !!sparkCar);
   });
   // Gus's seat on the outer parapet of the viaduct (end shot)
@@ -588,7 +586,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S6: behind and beside the train as it dives into tunnel A
   dir.follow(T0(6), (t, u) => { const s = uS6(t) - 8, p = MP(s), tn = TAN(s); const lat = lerp(9, 14, u); return { pos: clampCam([p.x - tn.x * 16 + tn.z * lat, p.y + lerp(6, 9, u), p.z - tn.z * 16 - tn.x * lat]), look: [p.x + tn.x * 14, p.y + 2, p.z + tn.z * 14] }; });
   // S7-S8: up the gorge from below, line over the void, then arches pop and the camera rises
-  dir.follow(T0(7), (t, u) => { const k = (t - T0(7)) / (T1(8) - T0(7)); const c = V3(GX + lerp(-34, 30, k), 0, -92 + lerp(74, 50, k)); return { pos: clampCam([c.x, lerp(74, 50, k), c.z], 4), look: [GX + lerp(-8, 8, k), lerp(24, 30, k), -92] }; });
+  dir.follow(T0(7), (t, u) => { const k = u * 0.6; const c = V3(GX + lerp(-34, 30, k), 0, -92 + lerp(74, 50, k)); return { pos: clampCam([c.x, lerp(74, 50, k), c.z], 4), look: [GX + lerp(-8, 8, k), lerp(24, 30, k), -92] }; });
+  // S8: close sweep along the arches as they pop, rising from the gorge floor to the deck
+  dir.follow(T0(8), (t, u) => { const c = via.localToWorld(V3(lerp(VL * 0.18, VL * 0.78, u), 0, lerp(24, 32, u))), l = via.localToWorld(V3(lerp(VL * 0.3, VL * 0.66, u), 0, 0)); return { pos: clampCam([c.x, lerp(12, 54, u), c.z], 3), look: [l.x, lerp(16, 44, u), l.z] }; });
   // S9: beside the height bar
   dir.follow(T0(9), (t, u) => { const c = V3(vMid.x + lerp(-30, -8, u), lerp(10, 50, u), vMid.z + lerp(24, 18, u)); return { pos: clampCam(c.toArray(), 3), look: [vMid.x + 4, lerp(12, 44, u), vMid.z - 8] }; });
   // S10: high aerial sweep over the winding line

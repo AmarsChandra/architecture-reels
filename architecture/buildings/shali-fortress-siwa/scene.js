@@ -385,7 +385,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.set(GP.x + lerp(-2.0, 0, k), GP.y + lerp(1.6, 0, k), GP.z + lerp(1.0, 0, k));
       const c = camera.position; const yaw = Math.atan2(-(c.z - GP.z), c.x - GP.x);
       gus.rotation.set(0, yaw + 0.55 + Math.sin(t * 2.1) * 0.08 * (k >= 1), 0);
-      const burst = k >= 0.98 && t > T0(18) + 1.0 && ((t - T0(18) - 1.0) % 0.9) < 0.3;
+      const burst = k >= 0.98 && t > T0(18) + 1.0 && t < timing.duration - 1.0 && ((t - T0(18) - 1.0) % 0.9) < 0.3;
       gus.userData.flap(t, k < 0.98 || burst);
     }
     gus.visible = gOn;
@@ -435,12 +435,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     shown(Lb.same, t, sameT - 0.2, T0(17), 0, T2, 0.09, cam);
     shown(Lb.title, t, T0(17) + 0.3, T0(18), 0, 1.28, 0.11, cam);
     shown(Lb.sub, t, T0(17) + 0.8, T0(18), 0, 0.9, 0.06, cam);
-    shown(Lb.sub2, t, T0(17) + 1.3, T0(18), 0, 0.64, 0.05, cam);
+    shown(Lb.sub2, t, T0(17) + 1.3, T0(18), 0, 0.64, 0.07, cam);
     if (t >= T0(18) + 0.6) {
       const hd = V3(), bk = V3(); gus.updateMatrixWorld(); gus.localToWorld(hd.set(0.68, 1.25, 0)); gus.localToWorld(bk.set(1.1, 1.2, 0));
       let [hx, hy] = toScreen(hd, cam), [bx] = toScreen(bk, cam); hx *= ASP; bx *= ASP;
       const side = bx >= hx ? 1 : -1;
-      screenPlace(B.next, cam, clamp(hx + side * 0.13 - (side < 0 ? 0.3 : 0), -0.8, 0.55), Math.min(hy * 1.78 - 0.06, -0.45), 0.085, pk(t, T0(18) + 0.6));
+      screenPlace(B.next, cam, clamp(hx + side * 0.13 - (side < 0 ? 0.3 : 0), -0.8, 0.55), Math.min(hy * 1.78 - 0.06, -0.45), 0.1, pk(t, T0(18) + 0.6));
     } else B.next.visible = false;
   };
 
@@ -473,7 +473,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S13-S14 storm rolls in, rain, the town melts
   fol(T0(13), (t, u) => { const k = ease.cruise(u), a = lerp(0.65, 0.05, k), r = lerp(92, 62, k); return { pos: [Math.sin(a) * r, lerp(34, 20, k), Math.cos(a) * r], look: [0, lerp(14, 10, k), 0] }; });
   // S15 families walk down to new homes, melted town behind
-  fol(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(17, 24, k), lerp(2.6, 3.4, k), lerp(72, 76, k)], look: [lerp(5, 13, k), lerp(2.6, 3.4, k), lerp(54, 60, k)] }; });
+  fol(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(11, 17, k), lerp(2.2, 2.8, k), lerp(67, 70, k)], look: [lerp(2, 9, k), lerp(2.0, 2.6, k), lerp(52, 58, k)] }; });
   // S16 orbit the scaffolded house as the restored set firms up
   fol(T0(16), (t, u) => { const k = ease.cruise(u), a = hero.ry + lerp(0.6, -0.3, k), r = lerp(17, 13, k); return { pos: [hero.x + Math.sin(a) * r, hero.y + lerp(10, 7.5, k), hero.z + Math.cos(a) * r], look: [hero.x, hero.y + 3.5, hero.z] }; });
   // S17 golden hero orbit
@@ -481,7 +481,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18 Gus on the wall top; camera slides alongside (constant distance, never pulls away)
   fol(T0(18), (t, u) => {
     const G = GP.clone(); G.y += 0.3;
-    const k = ease.linear(u), d = 4.2, a = lerp(0.55, 0.15, k), e = 0.32;
+    const k = ease.linear(u), d = 4.65, a = lerp(0.55, 0.15, k), e = 0.32;
     const fw = V3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
     return { pos: G.clone().addScaledVector(fw, d).toArray(), look: G.clone().add(V3(0, 1.2, 0)).toArray() };
   });
