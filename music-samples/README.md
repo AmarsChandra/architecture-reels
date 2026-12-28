@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/new-slaves.mp4` | Kanye West "New Slaves" ← Omega "Gyöngyhajú lány" | Map | 82% speed, −4 st set separately |
 | `videos/lost-in-the-world.mp4` | Kanye West "Lost in the World" ← Bon Iver "Woods" | Map | 82% speed, +2 st set separately (Bon Iver's voice slowed but raised) |
 | `videos/gone.mp4` | Kanye West "Gone" ← Otis Redding "It's Too Late" | Map | 78% speed, same key (time-stretched) |
 | `videos/champion.mp4` | Kanye West "Champion" ← Steely Dan "Kid Charlemagne" | Map | 105% speed, +0.8 st, slowed-record style (varispeed) |
