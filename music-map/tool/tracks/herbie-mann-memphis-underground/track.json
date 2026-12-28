@@ -1,0 +1,23 @@
+{
+  "title": "Memphis Underground",
+  "artist": "Herbie Mann",
+  "label": "Atlantic",
+  "year": "1969",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/711142",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "1987-08-15",
+  "target": [
+    6784,
+    1346
+  ]
+}
