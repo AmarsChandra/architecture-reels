@@ -1,0 +1,19 @@
+{
+  "title": "The Tide Is High",
+  "artist": "The Paragons",
+  "label": "Treasure Isle",
+  "year": "1967",
+  "genre": "Reggae",
+  "country": "Jamaica",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/12074401",
+  "video_url": "",
+  "_deezer_genres": [
+    "Reggae"
+  ],
+  "_deezer_release_date": "2009-01-16"
+}
