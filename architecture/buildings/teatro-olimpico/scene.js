@@ -72,10 +72,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wallR = wallBox(1, HH, HZF - HZB + 1, HX + 0.5, (HZF + HZB) / 2, [8, 4]);
   const wallF = wallBox(2 * HX + 2, HH, 1, 0, HZF + 0.5, [8, 4]);
   const wallB = wallBox(2 * HX + 2, HH, 1, 0, HZB - 0.5, [8, 4]);
+  const pil = { F: new THREE.Group(), B: new THREE.Group(), L: new THREE.Group(), R: new THREE.Group() }; Object.values(pil).forEach(g => hall.add(g));
+  for (let x = -HX + 2; x <= HX - 2; x += 4) { kit.box(pil.F, [1.0, HH - 0.6, 0.5], 0, [x, 0, HZF + 1.1], { material: stoneD }); kit.box(pil.B, [1.0, HH - 0.6, 0.5], 0, [x, 0, HZB - 1.1], { material: stoneD }); }
+  for (let z = HZB + 2; z <= HZF - 2; z += 4) { kit.box(pil.L, [0.5, HH - 0.6, 1.0], 0, [-HX - 1.1, 0, z], { material: stoneD }); kit.box(pil.R, [0.5, HH - 0.6, 1.0], 0, [HX + 1.1, 0, z], { material: stoneD }); }
+  for (let x = -HX + 4; x <= HX - 4; x += 4) if (Math.abs(x) > 3) kit.box(hall, [1.4, 2.4, 0.3], 0x3a2f2a, [x, 9.5, HZF + 1.05]);
   const door = kit.box(hall, [3.2, 4.8, 0.3], 0x4a3324, [0, 0, HZF + 1.05]);
   kit.box(hall, [4.2, 0.6, 0.5], 0xf1e8d4, [0, 4.8, HZF + 1.1]);
   // cornice on top of walls
-  for (const [w, d, x, z] of [[2 * HX + 2.4, 1.4, 0, HZF + 0.5], [2 * HX + 2.4, 1.4, 0, HZB - 0.5], [1.4, HZF - HZB + 2.4, -HX - 0.5, (HZF + HZB) / 2], [1.4, HZF - HZB + 2.4, HX + 0.5, (HZF + HZB) / 2]]) kit.box(hall, [w, 0.6, d], 0, [x, HH, z], { material: stoneD });
+  const corn = [];
+  for (const [w, d, x, z] of [[2 * HX + 2.4, 1.4, 0, HZF + 0.5], [2 * HX + 2.4, 1.4, 0, HZB - 0.5], [1.4, HZF - HZB + 2.4, -HX - 0.5, (HZF + HZB) / 2], [1.4, HZF - HZB + 2.4, HX + 0.5, (HZF + HZB) / 2]]) corn.push(kit.box(hall, [w, 0.6, d], 0, [x, HH, z], { material: stoneD }));
   const orch = new THREE.Mesh(new THREE.PlaneGeometry(2 * HX, HZF - HZB), texM(pT, 2 * HX / 3, (HZF - HZB) / 3)); orch.rotation.x = -Math.PI / 2; orch.position.set(0, 0.03, (HZF + HZB) / 2); orch.receiveShadow = true; hall.add(orch);
 
   // ---------------- cavea: 13 half-oval wooden tiers ----------------
@@ -120,9 +125,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.box(colonnade, [2 * AC + 1, 0.3, 0.1], 0, [0, -10, 0]); }
   // back of the cavea: solid fill to the wall
   let caveaFill;
-  { const s = new THREE.Shape(); s.moveTo(-HX, 0); s.lineTo(HX, 0); s.lineTo(HX, HZF - CZ); s.lineTo(-HX, HZF - CZ); s.lineTo(-HX, 0);
-    const hole = new THREE.Path(); const n = 40; for (let k = 0; k <= n; k++) { const th = Math.PI * k / n; const x = (AC - 0.3) * Math.cos(th), y = (BC - 0.3) * Math.sin(th); k ? hole.lineTo(x, y) : hole.moveTo(x, y); }
-    s.holes.push(hole);
+  { const s = new THREE.Shape(), ea = AC - 0.3, eb = BC - 0.3; s.moveTo(ea, 0); s.lineTo(HX, 0); s.lineTo(HX, HZF - CZ); s.lineTo(-HX, HZF - CZ); s.lineTo(-HX, 0); s.lineTo(-ea, 0);
+    const n = 40; for (let k = n - 1; k >= 1; k--) { const th = Math.PI * k / n; s.lineTo(ea * Math.cos(th), eb * Math.sin(th)); } s.lineTo(ea, 0);
     const geo = new THREE.ExtrudeGeometry(s, { depth: TOPY, bevelEnabled: false }); geo.rotateX(Math.PI / 2); geo.translate(0, TOPY, 0);
     caveaFill = shadowed(new THREE.Mesh(geo, texM(ashT2, 0.3, 0.3))); caveaFill.position.set(0, 0, CZ); cavea.add(caveaFill); }
 
@@ -257,9 +261,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- naive extras: back wall slam, coins ----------------
   const backWall = new THREE.Mesh(new THREE.BoxGeometry(2 * HX, HH, 0.8), texM(ashT2, 8, 4)); backWall.position.set(0, HH / 2, FZ - 12.4); hall.add(shadowed(backWall));
-  const coinGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.16, 14);
+  const coinGeo = new THREE.CylinderGeometry(0.9, 0.9, 0.26, 14);
   const coins = inst(scene, coinGeo, goldM, 120);
-  const coinP = []; { const r = rng(77); for (let s = 0; s < 8; s++) { const x = 21 + (s % 4) * 1.5, z = -12 + Math.floor(s / 4) * 1.5; for (let k = 0; k < 15; k++) coinP.push([x + (r() - 0.5) * 0.1, k * 0.17 + 0.08, z + (r() - 0.5) * 0.1, s * 0.12 + k * 0.05]); } }
+  const coinP = []; { const r = rng(77); for (let s = 0; s < 8; s++) { const x = 18 + (s % 4) * 2.1, z = -15.5 + Math.floor(s / 4) * 2.1; for (let k = 0; k < 15; k++) coinP.push([x + (r() - 0.5) * 0.1, k * 0.27 + 0.13, z + (r() - 0.5) * 0.1, s * 0.12 + k * 0.05]); } }
 
   // ---------------- people ----------------
   // scholars at the door (S1)
@@ -384,6 +388,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     backWall.position.y = HH / 2 + 30 * (1 - slam);
     wallL.visible = !(longSt || cut8);
     wallR.visible = !longSt;
+    pil.L.visible = wallL.visible; pil.R.visible = wallR.visible; pil.B.visible = wallB.visible; corn[1].visible = wallB.visible; corn[2].visible = wallL.visible; corn[3].visible = wallR.visible;
     // neighbours ploughed by the long streets (S6), back up from S8
     cityHouses.forEach(h => {
       const U = h.userData; if (!U.victim) return;
@@ -442,18 +447,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       // frame drawn in street local coords
       if (!frame.userData.built) {
         frame.userData.built = true;
-        const fm = kit.mat(0xa0703c);
-        const N = 5; for (let k = 0; k <= N; k++) kit.box(frame, [0.12, 1, 0.12], 0, [0, 0, -0.5 + k / N], { material: fm }).userData.stud = true;
-        for (const y of [0, 0.33, 0.66, 0.98]) kit.box(frame, [0.12, 0.03, 1], 0, [0, y, 0], { material: fm });
+        const fm = kit.mat(0xc08a4a);
+        const N = 5; for (let k = 0; k <= N; k++) kit.box(frame, [0.2, 1, 0.07], 0, [0, 0, -0.5 + k / N], { material: fm }).userData.stud = true;
+        for (const y of [0, 0.33, 0.66, 0.97]) kit.box(frame, [0.2, 0.03, 1], 0, [0, y, 0], { material: fm });
         const br = kit.box(frame, [0.08, 1.3, 0.08], 0, [0, -0.1, 0], { material: fm }); br.rotation.x = 0.8;
       }
       st.g.updateMatrixWorld();
-      const base = st.g.localToWorld(h.hg.position.clone());
+      const base = st.g.localToWorld(V3(h.side * (h.hw + 0.25), h.y, h.hg.position.z));
       frame.position.copy(base); frame.rotation.set(0, -st.phi, 0); frame.scale.set(1, h.hgt, len);
-      const sw = prog(t, woodT - 0.5, 0.8, ease.out);
-      const hinge = st.g.localToWorld(V3(h.side * h.hw, h.y, -h.s0));
-      panelPivot.position.copy(hinge); panelPivot.rotation.set(0, -st.phi + h.side * sw * 1.7, 0);
-      panel.scale.set(1, h.hgt, len); panel.position.set(0, h.hgt / 2, -len / 2);
+      const sw = prog(t, woodT - 0.9, 0.8, ease.out);
+      const hinge = st.g.localToWorld(V3(h.side * h.hw, h.y, -h.s1));
+      panelPivot.position.copy(hinge); panelPivot.rotation.set(0, -st.phi - h.side * sw * 1.3, 0);
+      panel.scale.set(1, h.hgt, len); panel.position.set(0, h.hgt / 2, len / 2);
     }
     // lamps visible from the lamp beat on
     const lampsOn = t >= lampT - 0.5 && t < T0(14);
@@ -463,9 +468,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     let gOn = false; gus.rotation.set(0, 0, 0);
     gusLegs.forEach(l => { l.position.y = l.userData.y0; });
     if (t >= T0(11) && t < T0(12)) {
-      gOn = true; gus.scale.setScalar(1.25);
+      gOn = true; gus.scale.setScalar(2.0);
       const f = prog(t, T0(11) + 0.3, towT - T0(11) - 0.1, ease.inOut);
-      const s = lerp(0.4, C.total - 1.0, f);
+      const s = lerp(0.6, C.total - 1.3, f);
       const p = streetPt(C, s, 0, 0); gus.position.copy(p);
       const walking = f > 0 && f < 1;
       gus.rotation.y = walking ? Math.PI / 2 : Math.PI / 2 + Math.PI * prog(t, towT, 0.5); // walk away (-z), then turn to face the audience
@@ -494,8 +499,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     cityHouses.forEach(h => { for (const st of streets) { tmp.copy(h.position); st.g.worldToLocal(tmp); const s = -tmp.z; if (s > 14 && s < st.LR + 4 && Math.abs(tmp.x) < st.w / 2 + st.depth * 1.8 + h.userData.w / 2) { if (!h.userData.victim || s < h.userData.victim.s) h.userData.victim = { st, s }; } } }); }
 
   // ---------------- finale Gus spot ----------------
-  const GS = 0.55, GP = V3(1.6, SH, -1.0);
-  const FIN_A0 = 0.55, FIN_A1 = 0.05, FIN_E = 0.1;
+  const GS = 0.8, GP = V3(1.6, SH, -1.0);
+  const FIN_A0 = 0.95, FIN_A1 = -0.05, FIN_E = 0.1;
   const FIN_YAW = (() => { const a = (FIN_A0 + FIN_A1) / 2 + 0.6; return Math.atan2(-Math.cos(a), Math.sin(a)); })();
 
   // ---------------- screen-space overlays ----------------
@@ -531,13 +536,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     shown(Lb.sub, t, T0(16) + 0.9, T0(17), 0, 0.8, 0.075, cam);
     if (t >= monT - 0.3 && t < T0(12)) {
       const hd = V3(); gus.updateMatrixWorld(); gus.localToWorld(hd.set(0.68, 1.4, 0)); const [hx, hy] = camXY(hd, cam);
-      screenPlace(B.roar, cam, clamp(hx + 0.08, -0.75, 0.2), clamp(hy + 0.25, 0.4, 1.2), fit(B.roar, 0.1), pk(t, monT - 0.3));
+      screenPlace(B.roar, cam, clamp(hx + 0.08, -0.75, 0.2), clamp(hy + 0.25, 0.4, 1.2), fit(B.roar, 0.14), pk(t, monT - 0.3));
     } else B.roar.visible = false;
     if (t >= T0(17) + 0.6) {
       const hd = V3(), bk = V3(); gus.updateMatrixWorld(); gus.localToWorld(hd.set(0.68, 1.25, 0)); gus.localToWorld(bk.set(1.1, 1.2, 0));
       const [hx, hy] = camXY(hd, cam), [bx] = camXY(bk, cam);
       const side = bx >= hx ? 1 : -1;
-      screenPlace(B.next, cam, clamp(hx + side * 0.13 - (side < 0 ? 0.3 : 0), -0.8, 0.55), Math.min(hy - 0.05, -0.55), 0.09, pk(t, T0(17) + 0.6));
+      screenPlace(B.next, cam, clamp(hx + side * 0.13 - (side < 0 ? 0.3 : 0), -0.8, 0.55), Math.min(hy - 0.05, -0.55), 0.13, pk(t, T0(17) + 0.6));
     } else B.next.visible = false;
   };
 
@@ -548,8 +553,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: rush from the back of the seats, over the audience, through the arch and down the shrinking street
   dir.follow(0, (t, u) => {
     const k = ease.linear(u), kz = Math.pow(k, 0.85);
-    const z = lerp(11, -15.2, kz), x = Math.sin(k * 3) * 0.35;
-    const y = z > -6 ? lerp(7.2, 3.6, clamp((11 - z) / 17)) : lerp(3.6, 4.5, clamp((-6 - z) / 9));
+    const z = lerp(8.5, -15.2, kz), x = Math.sin(k * 3) * 0.35;
+    const y = z > -6 ? lerp(7.4, 3.6, clamp((8.5 - z) / 14.5)) : lerp(3.6, 4.5, clamp((-6 - z) / 9));
     return { pos: [x, y, z], look: [x * 0.3, y - 0.6 + (z > -6 ? 0 : 0.3), z - 8] };
   });
   // S1 Vicenza street, scholars at the empty hall; rise up to look inside
@@ -563,19 +568,29 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S5-S6 high view from behind: streets push out through the neighbourhood
   dir.follow(T0(5), lin([-48, 34, -2], [-40, 26, -58], [0, 2, -24], [6, 2, -60]));
   // S7 back wall slams down, coins pile up
-  dir.follow(T0(7), lin([36, 18, -40], [40, 10, -24], [8, 5, -18], [14, 2, -12]));
+  dir.follow(T0(7), lin([30, 34, -44], [27, 27, -30], [6, 5, -18], [16, 3, -12]));
   // S8 squash (from the left), then side view with guide lines
   dir.follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: L3([-30, 30, -10], [-13.5, 6.5, -10.8], k), look: L3([0, 3, -16], [1.5, 3.4, -12.5], k) }; });
   // S9-S10 audience view: the avenue illusion, then the walker turns giant
   dir.follow(T0(9), lin([0.4, 5.2, 9.5], [0.1, 4.1, -2.0], [0, 4.2, -14], [0, 3.6, -18]));
   // S11 Gus gag: from the stage, looking down the street over his shoulder, then he looms
-  dir.follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: L3([0.9, 3.6, -3.2], [0.4, 3.0, -6.0], k), look: L3([0, 2.8, -12], [0, 3.6, -17.5], k) }; });
+  dir.follow(T0(11), (t, u) => {
+    const g = gus.visible ? gus.position : C.g.position, k = prog(t, towT - 0.2, 0.8, ease.inOut);
+    const back = V3(g.x + 0.6, g.y + 2.4, g.z + 4.8), low = V3(0.3 + 0.3 * (t - towT), SH + 3.4, -10.2 - 0.4 * (t - towT));
+    const p = back.clone().lerp(low, k), l = V3(g.x, g.y + lerp(1.0, 1.3, k), g.z - lerp(3, 0, k));
+    return { pos: p.toArray(), look: l.toArray() };
+  });
   // S12 actors out front: low track along the stage edge
   dir.follow(T0(12), lin([-8, 2.4, 4.5], [4, 3.2, 4.0], [-4, 2.2, -2], [3, 2.6, -4]));
   // S13 inside the central street: facade swings, then lamps glow
-  dir.follow(T0(13), lin([-0.8, SH + 1.9, -5.6], [-0.2, SH + 2.4, -8.6], [1.6, SH + 1.5, -10.5], [0.3, SH + 2.0, -17]));
+  dir.follow(T0(13), (t, u) => {
+    const a = prog(t, T0(13), lampT - 0.4 - T0(13), ease.cruise), b = prog(t, lampT - 0.5, T1(13) + 0.15 - lampT, ease.cruise);
+    const pos = L3(L3([-1.8, SH + 1.8, -4.6], [-1.1, SH + 2.1, -6.4], a), [-0.4, SH + 2.5, -8.8], b);
+    const look = L3(L3([2.4, SH + 1.7, -9.4], [2.2, SH + 1.8, -9.8], a), [0.3, SH + 2.0, -17], b);
+    return { pos, look };
+  });
   // S14 opening night: over the crowd toward the stage
-  dir.follow(T0(14), lin([-8, 8.0, 9], [6, 6.5, 8.5], [0, 4, -3], [0, 4.5, -6]));
+  dir.follow(T0(14), lin([-6.5, SH + 3.6, -4.8], [5.5, SH + 2.6, -3.8], [1, 2.6, 7], [-1, 3.2, 7]));
   // S15 time lapse from above
   dir.follow(T0(15), orbitF(0, 2, -6, 32, 26, 38, 30, -0.4, 0.4, 0));
   // S16 golden hero orbit

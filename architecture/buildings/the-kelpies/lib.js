@@ -109,12 +109,14 @@ export function rippleTexture(rep = 60) {
 // ---------------- the horse head ----------------
 const interp = (tbl, s) => { for (let i = 1; i < tbl.length; i++) if (s <= tbl[i][0]) { const [s0, v0] = tbl[i - 1], [s1, v1] = tbl[i]; const k = (s - s0) / (s1 - s0); return v0 + (v1 - v0) * (k * k * (3 - 2 * k)); } return tbl[tbl.length - 1][1]; };
 export const SPECS = {
-  // head up (about 30 m to the ear tips)
-  up: { pts: [[0, 0], [0.4, 8], [1.6, 15.5], [3.4, 20.5], [6, 23.6], [9.4, 24.0], [12.2, 22.2], [13.6, 19.8]],
-    a: [[0, 6.2], [0.3, 4.4], [0.55, 4.0], [0.68, 4.3], [0.85, 3.0], [1, 2.0]], b: [[0, 3.7], [0.3, 2.6], [0.6, 2.9], [0.85, 2.1], [1, 1.5]], ear: 0.6 },
-  // head down (nose tucked towards the ground)
-  down: { pts: [[0, 0], [0.8, 7.5], [2.4, 14.5], [4.4, 19.6], [7.2, 22.4], [9.8, 21.6], [11.4, 18.4], [12.0, 14.6]],
-    a: [[0, 6.0], [0.3, 4.3], [0.55, 3.9], [0.7, 4.2], [0.86, 3.0], [1, 2.0]], b: [[0, 3.6], [0.3, 2.5], [0.6, 2.8], [0.86, 2.0], [1, 1.45]], ear: 0.6 },
+  // head up: neck rises, head thrown up and forward, muzzle to the sky (about 30 m to the top)
+  up: { pts: [[0, 0], [0.6, 6], [1.6, 11.5], [3.0, 15.5], [5.0, 18.5], [7.6, 21.2], [10.2, 23.8], [12.4, 26.2]],
+    a: [[0, 6.2], [0.3, 4.5], [0.48, 4.2], [0.6, 5.3], [0.78, 4.0], [0.92, 2.9], [1, 2.3]], b: [[0, 3.8], [0.3, 2.6], [0.5, 2.8], [0.62, 3.2], [0.85, 2.3], [1, 1.8]],
+    jaw: 0.63, ear: 0.52, eye: 0.68, mane: 0.5 },
+  // head down: neck arches over, muzzle tucked down towards the water
+  down: { pts: [[0, 0], [1.0, 6], [2.8, 11], [5.2, 15], [8.0, 17.4], [10.4, 16.4], [11.8, 13.0], [12.6, 9.6]],
+    a: [[0, 6.0], [0.3, 4.4], [0.6, 4.0], [0.73, 5.1], [0.88, 3.6], [1, 2.3]], b: [[0, 3.7], [0.3, 2.6], [0.62, 2.8], [0.74, 3.1], [0.9, 2.2], [1, 1.75]],
+    jaw: 0.75, ear: 0.66, eye: 0.79, mane: 0.64 },
 };
 
 // Returns geometry pieces for one head. M sections, N facets around.
@@ -125,7 +127,7 @@ export function headModel(spec, { M = 30, N = 12, seed = 5 } = {}) {
     const c = curve.getPointAt(s), t = curve.getTangentAt(s), n = new THREE.Vector3(-t.y, t.x, 0).normalize();
     return { c, t, n, a: interp(spec.a, s), b: interp(spec.b, s) };
   };
-  const jaw = s => 1 + 0.32 * Math.exp(-((s - 0.7) ** 2) / 0.006);
+  const jaw = s => 1 + 0.45 * Math.exp(-((s - spec.jaw) ** 2) / 0.005);
   const P = (s, th, k = 1) => {
     const R = ring(s), cs = Math.cos(th), sn = Math.sin(th);
     const aa = R.a * (cs < 0 ? jaw(s) : 1);
@@ -140,17 +142,17 @@ export function headModel(spec, { M = 30, N = 12, seed = 5 } = {}) {
     const s0 = S(i), s1 = S(i + 1), shift = (i % 2) * 0.5;
     const a0 = TH(j) + shift * (Math.PI * 2 / N) * 0.35, a1 = TH(j + 1) + shift * (Math.PI * 2 / N) * 0.35;
     const p00 = P(s0, a0), p01 = P(s0, a1), p10 = P(s1, a0), p11 = P(s1, a1);
-    pos.push(...p00.toArray(), ...p10.toArray(), ...p11.toArray(), ...p00.toArray(), ...p11.toArray(), ...p01.toArray());
+    pos.push(...p00.toArray(), ...p11.toArray(), ...p10.toArray(), ...p00.toArray(), ...p01.toArray(), ...p11.toArray());
     const k1 = 0.8 + rnd() * 0.28, k2 = k1 * (0.94 + rnd() * 0.08);
     const c1 = cBase.clone().multiplyScalar(k1), c2 = cBase.clone().multiplyScalar(k2);
     for (let v = 0; v < 3; v++) col.push(c1.r, c1.g, c1.b); for (let v = 0; v < 3; v++) col.push(c2.r, c2.g, c2.b);
-    const ctr = p00.clone().add(p01).add(p10).add(p11).multiplyScalar(0.25), nrm = new THREE.Vector3().crossVectors(p10.clone().sub(p00), p01.clone().sub(p00)).normalize();
+    const ctr = p00.clone().add(p01).add(p10).add(p11).multiplyScalar(0.25), nrm = new THREE.Vector3().crossVectors(p01.clone().sub(p00), p10.clone().sub(p00)).normalize();
     plates.push({ ctr, nrm, ring: i });
   }
   // muzzle cap
   { const e = ring(1), tip = e.c.clone().addScaledVector(e.t, 0.6);
     for (let j = 0; j < N; j++) { const a0 = TH(j) + ((M - 2) % 2) * 0.5 * (Math.PI * 2 / N) * 0.35, a1 = TH(j + 1) + ((M - 2) % 2) * 0.5 * (Math.PI * 2 / N) * 0.35;
-      pos.push(...P(1, a0).toArray(), ...tip.toArray(), ...P(1, a1).toArray()); const k = 0.75 + rnd() * 0.2; for (let v = 0; v < 3; v++) col.push(cBase.r * k, cBase.g * k, cBase.b * k); } }
+      pos.push(...P(1, a0).toArray(), ...P(1, a1).toArray(), ...tip.toArray()); const k = 0.75 + rnd() * 0.2; for (let v = 0; v < 3; v++) col.push(cBase.r * k, cBase.g * k, cBase.b * k); } }
   const skin = new THREE.BufferGeometry();
   skin.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   skin.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
@@ -174,7 +176,7 @@ export function headModel(spec, { M = 30, N = 12, seed = 5 } = {}) {
   }
   // mane fins along the back of the neck (+n side)
   const fins = [];
-  for (let s = 0.07; s < 0.54; s += 0.021) {
+  for (let s = 0.07; s < spec.mane; s += 0.021) {
     const R = ring(s), len = 1.3 + ((Math.round(s * 1000) * 7) % 5) * 0.18;
     const ctr = R.c.clone().addScaledVector(R.n, R.a + len * 0.4);
     const m = new THREE.Matrix4().makeBasis(R.t, R.n, Z); m.setPosition(ctr);
@@ -183,7 +185,7 @@ export function headModel(spec, { M = 30, N = 12, seed = 5 } = {}) {
   }
   // ears, eyes, nostrils
   const ears = [-1, 1].map(sg => { const R = ring(spec.ear), base = R.c.clone().addScaledVector(R.n, R.a * 0.9).addScaledVector(Z, sg * R.b * 0.5); const dir = R.n.clone().multiplyScalar(0.9).addScaledVector(R.t, 0.35).addScaledVector(Z, sg * 0.15).normalize(); return { base, dir }; });
-  const eyes = [-1, 1].map(sg => P(0.71, sg * 1.2, 1.0));
+  const eyes = [-1, 1].map(sg => P(spec.eye, sg * 1.2, 1.0));
   const nostrils = [-1, 1].map(sg => P(0.985, sg * 2.4, 1.0));
   return { curve, ring, P, skin, trisPerRing, totalTris, buckets, fins, ears, eyes, nostrils, plates, M, N };
 }
