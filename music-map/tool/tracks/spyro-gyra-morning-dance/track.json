@@ -1,0 +1,23 @@
+{
+  "title": "Morning Dance",
+  "artist": "Spyro Gyra",
+  "label": "Infinity",
+  "year": "1979",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Steel drums over a quiet harbour at dawn.",
+  "deezer_url": "https://www.deezer.com/track/1586982012",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "1979-01-01",
+  "target": [
+    6793,
+    1501
+  ]
+}
