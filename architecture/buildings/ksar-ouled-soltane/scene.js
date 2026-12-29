@@ -333,7 +333,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   H('RAIDERS', wRaiders - 0.1, T0(3), UP, 1.15, 0, RED);
   H('RATS', wRats - 0.1, T0(3), LO, 1.25, 0, RED);
   H('HILLTOP', wHill - 0.1, wKm - 0.1, LO, 1.25, 0, GOLD);
-  H('20 KM S OF TATAOUINE', wKm - 0.1, T0(4), LO, 0.72, 0, GOLD);
+  H('20 KM S OF TATAOUINE', wKm - 0.1, T0(4), LO, 0.82, 0, GOLD);
   H('BUILD UP', wUp - 0.1, T0(4), UP, 1.0);
   H('NO TIMBER', wTimber - 0.1, T0(5), LO, 1.2, 0, RED);
   H('RUBBLE STONE WALLS', wRaise - 0.1, wTwoM - 0.1, UP, 0.75);
@@ -567,18 +567,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(3), (t, u) => ({ pos: seg([6, 2.5, 92], [10, HY + 22, 58], ease.inOut(u)), look: seg([0, 6, 40], [-4, HY + 2, 0], ease.inOut(u)) }));
   // S4: low glide over the stony hilltop toward one scrawny tree; a beam shrinks to a twig
   const TREE = new THREE.Vector3(-8, HY, -6);
-  { const t0 = new THREE.Group(); t0.position.copy(TREE); scene.add(t0); kit.box(t0, [0.14, 2.2, 0.14], 0, [0, 0, 0], { material: woodDark }).rotation.z = 0.15; for (let k = 0; k < 5; k++) { const b = kit.box(t0, [0.05, 0.9, 0.05], 0, [0.15, 1.8, 0], { material: woodDark }); b.rotation.set(0.3 * Math.sin(k * 2), k, 0.6 + k * 0.1); } const lv = []; for (let k = 0; k < 7; k++) lv.push({ p: [Math.sin(k) * 0.6 + 0.2, 2.2 + Math.cos(k * 3) * 0.3, Math.cos(k) * 0.6], s: [0.3, 0.2, 0.3], ry: k, c: 0x6a7a3a }); instBoxes(t0, kit.mat(0xffffff, { unique: true }), lv); }
+  const treeG = new THREE.Group(); { const t0 = treeG; t0.position.copy(TREE); scene.add(t0); kit.box(t0, [0.14, 2.2, 0.14], 0, [0, 0, 0], { material: woodDark }).rotation.z = 0.15; for (let k = 0; k < 5; k++) { const b = kit.box(t0, [0.05, 0.9, 0.05], 0, [0.15, 1.8, 0], { material: woodDark }); b.rotation.set(0.3 * Math.sin(k * 2), k, 0.6 + k * 0.1); } const lv = []; for (let k = 0; k < 7; k++) lv.push({ p: [Math.sin(k) * 0.6 + 0.2, 2.2 + Math.cos(k * 3) * 0.3, Math.cos(k) * 0.6], s: [0.3, 0.2, 0.3], ry: k, c: 0x6a7a3a }); instBoxes(t0, kit.mat(0xffffff, { unique: true }), lv); }
   const beamProp = kit.box(scene, [4, 0.3, 0.3], 0, [0, 0, 0], { material: wood, center: true });
   on(t => { const si = sidx(t); beamProp.visible = si === 4; if (si === 4) { const k = prog(t, wBeams - 0.3, 0.7, ease.in); beamProp.position.set(TREE.x + 2.2, HY + 3.2 + Math.sin(t * 3) * 0.15 - k * 1.2, TREE.z + 1.5); beamProp.rotation.set(0, t * 0.6, Math.sin(t * 2) * 0.1); beamProp.scale.set(Math.max(0.03, 1 - k * 0.93), Math.max(0.15, 1 - k * 0.7), Math.max(0.15, 1 - k * 0.7)); } });
   dir.follow(T0(4), (t, u) => ({ pos: seg([TREE.x + 5.2, HY + 0.5, TREE.z + 5.0], [TREE.x + 3.2, HY + 1.6, TREE.z + 3.6], ease.inOut(u)), look: seg([TREE.x + 0.6, HY + 1.0, TREE.z], [TREE.x + 1.4, HY + 2.4, TREE.z + 1], ease.inOut(u)) }));
-  { const fl = [], rf = rng(201); for (let k = 0; k < 220; k++) { const x = TREE.x - 2 + rf() * 10, z = TREE.z - 3 + rf() * 10, s = 0.08 + rf() * rf() * 0.6; fl.push({ p: [x, HY + s * 0.3, z], s: [s * 1.4, s * 0.8, s], ry: rf() * 6, c: [0xa87e56, 0x8f6a48, 0xbf966a, 0x7a5a40][k % 4] }); } instBoxes(scene, kit.mat(0xffffff, { unique: true, flatShading: true }), fl); }
+  { const fl = [], rf = rng(201); for (let k = 0; k < 220; k++) { const x = TREE.x - 2 + rf() * 10, z = TREE.z - 3 + rf() * 10, s = 0.08 + rf() * rf() * 0.6; fl.push({ p: [x, HY + s * 0.3, z], s: [s * 1.4, s * 0.8, s], ry: rf() * 6, c: [0xa87e56, 0x8f6a48, 0xbf966a, 0x7a5a40][k % 4] }); } const flM = instBoxes(scene, kit.mat(0xffffff, { unique: true, flatShading: true }), fl); on(t => { const v = sidx(t) < 11; flM.visible = v; treeG.visible = v; }); }
   // S5–S6: build site — walls rise, sacks drop, mat + clay
   const BS = [BX, 0, BZ];
   dir.follow(T0(5), (t, u) => { const k = (t - T0(5)) / (D(5) + D(6)); const a = lerp(0.1, 2.9, ease.linear(k)), R = lerp(6.8, 5.6, k); return { pos: [BX + Math.sin(a) * R, lerp(4.2, 2.8, k), BZ + Math.cos(a) * R], look: [BX + 0.4, lerp(0.8, 1.3, k), BZ] }; });
   // S7: inside the fresh vault looking out of the open end while sacks are dragged out
   dir.follow(T0(7), (t, u) => ({ pos: seg([BX - CD / 2 + 0.35, 1.05, BZ + 0.45], [BX - CD / 2 + 0.9, 0.95, BZ - 0.35], ease.inOut(u)), look: seg([BX + CD, 1.35, BZ - 0.2], [BX + CD, 1.1, BZ + 0.4], ease.inOut(u)) }), 0.3);
   // S8: outside front, dimension bars draw, door swings shut
-  dir.follow(T0(8), (t, u) => ({ pos: seg([BX - 4.5, 1.0, BZ + 4.6], [BX + 7.2, 2.0, BZ + 3.6], ease.linear(u)), look: seg([BX - 1.2, 1.0, BZ], [BX + 2.0, 1.1, BZ], ease.linear(u)) }));
+  dir.follow(T0(8), (t, u) => ({ pos: seg([BX - 5.0, 0.9, BZ + 4.2], [BX + 7.6, 2.0, BZ + 3.4], ease.linear(u)), look: seg([BX - 1.6, 1.0, BZ], [BX + 2.4, 1.1, BZ], ease.linear(u)) }));
   // S9: cutaway — camera close to the open front looking into the grain, heat outside
   dir.follow(T0(9), (t, u) => { const a = lerp(2.3, 0.75, ease.linear(u)), R = lerp(5.5, 3.6, u); return { pos: [BX + CD / 2 + Math.sin(a) * R, lerp(2.4, 1.5, u), BZ + Math.cos(a) * R], look: [BX + 0.5, 0.9, BZ] }; });
   // S10: low angle tilt up as the stack grows to four storeys

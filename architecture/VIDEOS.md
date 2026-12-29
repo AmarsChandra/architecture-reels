@@ -1,6 +1,6 @@
 # All videos
 
-478 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+479 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -170,6 +170,7 @@
 | [Guangzhou Circle](videos/guangzhou-circle.mp4) | Guangzhou | 2013 | 80 s | [source](buildings/guangzhou-circle/) |
 | [Guggenheim Museum Bilbao](videos/guggenheim-bilbao.mp4) | Bilbao | 1997 | 79 s | [source](buildings/guggenheim-bilbao/) |
 | [Guoliang Tunnel](videos/guoliang-tunnel.mp4) | Guoliang village, Huixian, Henan | 1977 | 80 s | [source](buildings/guoliang-tunnel/) |
+| [Guédelon Castle](videos/guedelon-castle.mp4) | Treigny, Yonne, Burgundy, France | 1997 | 81 s | [source](buildings/guedelon-castle/) |
 | [Habitat 67](videos/habitat-67.mp4) | Montreal | 1967 | 72 s | [source](buildings/habitat-67/) |
 | [Hadrian's Wall](videos/hadrians-wall.mp4) | northern England (Wallsend on the Tyne to Bowness-on-Solway) | 122 | 80 s | [source](buildings/hadrians-wall/) |
 | [Hagia Sophia](videos/hagia-sophia.mp4) | Istanbul (Constantinople) | 537 | 81 s | [source](buildings/hagia-sophia/) |

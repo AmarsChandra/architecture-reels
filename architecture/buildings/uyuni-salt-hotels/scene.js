@@ -419,7 +419,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S5 dive down to the crust near the pit
   dir.follow(T0(5), (t, u) => { const k = ease.inOut(u); return { pos: [Q.x - 4 + k * 2, lerp(26, 1.4, k), Q.z + lerp(22, 5.5, k)], look: [Q.x - 1, lerp(0, -0.2, k), Q.z] }; });
   // S6 into the pit: layered walls
-  dir.follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [Q.x + lerp(-2.4, 1.6, k), lerp(1.4, -0.3, k), Q.z + 1.4], look: [Q.x + lerp(-1.6, 2.2, k), lerp(-0.1, -0.6, k), Q.z - 1.7] }; });
+  dir.follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [Q.x + lerp(-2.0, 1.2, k), lerp(1.8, -0.35, k), Q.z - lerp(0.6, 0.2, k)], look: [Q.x + lerp(-1.2, 1.6, k), lerp(-0.2, -0.6, k), Q.z + 1.7] }; });
   // S7 workers saw blocks, blocks arc up to the pallet
   dir.follow(T0(7), (t, u) => { const k = ease.cruise(u); const a = lerp(2.3, 0.7, k); return { pos: [Q.x + 2 + Math.cos(a) * 7, lerp(3.5, 5.5, k), Q.z + Math.sin(a) * 9], look: [Q.x + lerp(0, 3, k), lerp(-0.4, 0.8, k), Q.z + lerp(0, 1.5, k)] }; });
   // S8-S9 the wobbly test wall, then the mixer
