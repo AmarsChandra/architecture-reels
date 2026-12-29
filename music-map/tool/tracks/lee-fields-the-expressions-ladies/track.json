@@ -1,0 +1,23 @@
+{
+  "title": "Ladies",
+  "artist": "Lee Fields & The Expressions",
+  "label": "Truth & Soul",
+  "year": "2009",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3850996",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2009-06-02",
+  "target": [
+    6518,
+    3014
+  ]
+}
