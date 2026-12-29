@@ -70,7 +70,11 @@ def main():
                  and (not a.title or norm(a.title) in norm(h["title"]) or norm(h["title"]) in norm(a.title))]
         if a.title:   # an exact title beats one that merely contains it ("Un día" vs "Un día punk")
             exact = [i for i in cands if norm(clean_title(hits[i]["title"])) == norm(a.title)]
-            cands = exact or cands
+            starts = [i for i in cands if norm(clean_title(hits[i]["title"])).startswith(norm(a.title))]
+            # a title that only *contains* the wanted one must not be much longer
+            # ("The Monkey Is A Spy (Sinsemilla)" is a different song from "Sinsemilla")
+            loose = [i for i in cands if len(norm(a.title)) * 2 >= len(norm(clean_title(hits[i]["title"])))]
+            cands = exact or starts or loose
         if a.album:
             pref = [i for i in cands if norm(a.album) in norm(hits[i]["album"]["title"])]
             cands = pref or cands
