@@ -1,0 +1,25 @@
+{
+  "title": "Ever Fallen in Love (With Someone You Shouldn't've?)",
+  "artist": "Buzzcocks",
+  "label": "United Artists",
+  "year": "1978",
+  "genre": "Post Punk",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/376014231",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Indie Rock",
+    "Rock"
+  ],
+  "_deezer_release_date": "1988-05-03",
+  "target": [
+    3524,
+    871
+  ]
+}
