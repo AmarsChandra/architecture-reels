@@ -1,0 +1,23 @@
+{
+  "title": "Walk On By",
+  "artist": "Isaac Hayes",
+  "label": "Enterprise",
+  "year": "1969",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/142342517",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2017-02-17",
+  "target": [
+    6604,
+    2550
+  ]
+}
