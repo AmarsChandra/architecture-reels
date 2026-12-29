@@ -1,0 +1,23 @@
+{
+  "title": "Before I Let Go",
+  "artist": "Maze",
+  "label": "Capitol",
+  "year": "1981",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Backyard barbecue, smoke curling into dusk.",
+  "deezer_url": "https://www.deezer.com/track/3340198",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "1989-11-08",
+  "target": [
+    6728,
+    2168
+  ]
+}
