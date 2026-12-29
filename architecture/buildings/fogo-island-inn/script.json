@@ -27,8 +27,9 @@
    "visual": "x-ray: steel columns drill down into the rock, building lifts up onto them; label STEEL STILTS"
   },
   {
-   "text": "The rock, and the moss underneath, barely get touched at all.",
-   "visual": "low crawl under the building between the stilts, moss and rock intact; label ROCK UNTOUCHED"
+   "text": "The rock and the moss underneath barely get touched at all.",
+   "visual": "low crawl under the building between the stilts, moss and rock intact; label ROCK UNTOUCHED",
+   "say": "The rock... and the moss... underneath... barely get touched at all."
   },
   {
    "text": "Trouble is, every single guest wants a big view of the ocean.",

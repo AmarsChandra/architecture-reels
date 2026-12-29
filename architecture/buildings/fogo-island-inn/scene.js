@@ -58,6 +58,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const moss = inst(scene, kit.mat(0xffffff, { flatShading: true }), mossL.map(m => ({ p: [m.x, m.y + 0.1, m.z], s: [m.s * 1.4, m.s * 0.4, m.s], c: m.c })), ico, false);
 
+  // dense rocks + moss right under the inn footprint (seen from below in S6)
+  { const ul = [];
+    for (let n = 0; n < 420; n++) { const x = INN.x + (rP() - 0.5) * 16, z = INN.z - 30 + rP() * 54; const y = H(x, z); const s = 0.25 + rP() * 0.9;
+      ul.push({ p: [x, Math.max(y, -0.4) + s * 0.15, z], s: [s * 1.4, s * (n % 3 ? 0.35 : 0.8), s], r: rP() * 6, c: [0x6f8a3e, 0x8a9a4a, 0x7a746b, 0x8c867c, 0xa08f4f, 0x9a5a4a, 0x5f7a3a][n % 7] }); }
+    inst(scene, kit.mat(0xffffff, { flatShading: true }), ul, ico); }
   // wave caps + shore foam (animated)
   const capL = [];
   for (let n = 0; n < 3600; n++) {
@@ -75,7 +80,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const swell = inst(scene, kit.mat(0xeaf4f8, { roughness: 0.5 }), swellL.map(s => ({ p: [s.x, 0.12, s.z], s: [s.w, 0.06, 0.35] })), null, false);
   const _o = new THREE.Object3D();
   on(t => {
-    capL.forEach((c, i) => { const k = Math.max(0.05, Math.sin(t * 1.4 + c.ph)); setInst(caps, i, [c.x - ((t * 2.2 + c.ph * 3) % 10), 0.08, c.z], [c.s * k, 0.05, c.s * 0.4 * k], c.r); });
+    capL.forEach((c, i) => { const k = Math.max(0.05, Math.sin(t * 1.4 + c.ph)); setInst(caps, i, [c.x - ((t * 2.2 + c.ph * 3) % 10), 0.08, c.z], [c.s * 0.8 * k, 0.05, c.s * 0.5 * k], c.r); });
     caps.instanceMatrix.needsUpdate = true;
     foamL.forEach((f, i) => { const k = 0.5 + 0.5 * Math.sin(t * 2.1 + f.ph); setInst(foam, i, [f.x, 0.06, f.z - k * 0.8], [f.s * (0.4 + k), 0.08, f.s * 0.5], f.ph); });
     foam.instanceMatrix.needsUpdate = true;
@@ -110,7 +115,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const boat = (c) => { const g = new THREE.Group(); scene.add(g); kit.box(g, [6, 1.1, 2.2], c, [0, -0.3, 0]); kit.box(g, [6.1, 0.2, 2.3], 0xf4f2ec, [0, 0.8, 0]); kit.box(g, [1.6, 1.2, 1.4], 0xf4f2ec, [-0.8, 0.8, 0]); const p = local(kit, g, [1.4, 0.8, 0], 0xf2c14e, 0.9); return g; };
   for (let n = 0; n < 7; n++) boats.push({ g: boat([0x2f6fb3, 0xd8362f, 0x3a9a6a, 0xf2c14e][n % 4]), n });
   on(t => boats.forEach(({ g, n }) => {
-    if (n < 4) { const x = -150 + n * 22 + Math.sin(t * 0.3 + n) * 2; g.position.set(x, 0.1 * Math.sin(t * 2 + n), zs(x) + 12 + n % 2 * 5); g.rotation.set(0.05 * Math.sin(t * 1.7 + n), 0.4 * n, 0.06 * Math.sin(t * 2.1 + n)); }
+    if (n < 4) { const x = -150 + n * 22 + Math.sin(t * 0.3 + n) * 2; g.position.set(x, 0.1 * Math.sin(t * 2 + n), zs(x) + 30 + n % 2 * 6); g.rotation.set(0.05 * Math.sin(t * 1.7 + n), 0.4 * n, 0.06 * Math.sin(t * 2.1 + n)); }
     else { const x = -120 + ((t * (5 + n) + n * 90) % 260); g.position.set(x, 0.1 * Math.sin(t * 2 + n), 30 + (n - 4) * 14); g.rotation.set(0, 0, 0.06 * Math.sin(t * 2.4 + n)); }
   }));
 
@@ -161,7 +166,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // gravel road from the village to the inn
   { const rd = []; for (let x = 20; x < 220; x += 3) { const z = -32 - 6 * Math.sin(x * 0.03); rd.push({ p: [x, H(x, z) + 0.06, z], s: [3.4, 0.12, 6], r: 0.2 * Math.cos(x * 0.03) }); } inst(scene, kit.mat(0xb7ab92), rd, null, false); }
   const cars = []; for (let n = 0; n < 4; n++) cars.push({ c: kit.car(scene, [0, 0, 0], style.PALETTE.cars[n + 1], 0), ph: n * 0.25 });
-  on(t => cars.forEach(c => { const x = 30 + ((t * 0.05 + c.ph) % 1) * 180, z = -32 - 6 * Math.sin(x * 0.03); c.c.position.set(x, H(x, z), z + (c.ph * 4 % 2 ? 1 : -1)); c.c.rotation.y = Math.PI + 0.2 * Math.cos(x * 0.03); }));
+  on(t => cars.forEach(c => { c.c.visible = !(t >= T0(12) && t < T0(14)); const x = 30 + ((t * 0.05 + c.ph) % 1) * 180, z = -32 - 6 * Math.sin(x * 0.03); c.c.position.set(x, H(x, z), z + (c.ph * 4 % 2 ? 1 : -1)); c.c.rotation.y = Math.PI + 0.2 * Math.cos(x * 0.03); }));
 
   // ---------------- the naive concrete box (S1-S2) ----------------
   const naive = new THREE.Group(); scene.add(naive); naive.visible = false;
@@ -281,7 +286,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- coins (S15) ----------------
-  const coins = []; for (let n = 0; n < 46; n++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.2, 14), kit.mat(0xf2c14e, { metalness: 0.6, roughness: 0.3, emissive: 0xb07a10, emissiveIntensity: 0.4 })); m.visible = false; scene.add(m); coins.push({ m, to: villageSpots[(n * 7) % villageSpots.length], t0: n * 0.07 }); }
+  const coins = []; for (let n = 0; n < 46; n++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.0, 0.4, 14), kit.mat(0xf2c14e, { metalness: 0.6, roughness: 0.3, emissive: 0xb07a10, emissiveIntensity: 0.4 })); m.visible = false; scene.add(m); coins.push({ m, to: villageSpots[(n * 7) % villageSpots.length], t0: n * 0.055 }); }
 
   // ---------------- visiting guests on the path (S16-S17) ----------------
   const visitors = []; for (let n = 0; n < 14; n++) { const p = local(kit, scene, [0, 0, 0], CLOTH[(n + 2) % 8]); p.visible = false; visitors.push({ p, ph: n / 14 }); }
@@ -291,7 +296,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const head = headPivot(gus);
   const wingPivots = gus.children.filter(c => c.isGroup && c.userData.side);
   const fold = () => wingPivots.forEach(w => (w.rotation.x = w.userData.side * 1.45));
-  const GSG = 0.95;
+  const GSG = 1.2;
   const GUSF = V3(-6, 0, -1.5), GSF = 3.4;
   GUSF.y = Math.max(H(GUSF.x, GUSF.z), 0) + 2.2;
   const rockF = new THREE.Mesh(ico, kit.mat(0x8c867c, { flatShading: true })); rockF.scale.set(3.4, GUSF.y + 0.4, 3.0); rockF.position.set(GUSF.x, -0.4, GUSF.z); rockF.castShadow = true; scene.add(rockF);
@@ -426,7 +431,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // workshop chairs pop in
     chairs.forEach((c, n) => { const ta = at(wn.chairs, 13, 1.4) - 0.8 + n * 0.22; c.visible = t >= Math.min(ta, T0(12) + 1.2 + n * 0.3); if (c.visible) { const k = prog(t, Math.min(ta, T0(12) + 1.2 + n * 0.3), 0.35, ease.back); c.scale.setScalar(Math.max(0.01, k)); } });
     // coins S15
-    coins.forEach(c => { const ta = T0(15) + 0.4 + c.t0; c.m.visible = t >= ta && t < T0(16); if (!c.m.visible) return; const u = prog(t, ta, 1.4, ease.inOut); const a = V3(INN.x, BY + 4 * SH + 1, INN.z); c.m.position.lerpVectors(a, c.to, u); c.m.position.y += Math.sin(u * Math.PI) * 30; c.m.rotation.set(t * 5, 0, t * 3); if (u >= 1) c.m.visible = t < ta + 1.8; });
+    coins.forEach(c => { const ta = T0(15) + 0.4 + c.t0; c.m.visible = t >= ta && t < T0(16); if (!c.m.visible) return; const u = prog(t, ta, 1.6, ease.inOut); const a = V3(INN.x, BY + 4 * SH + 1, INN.z); c.m.position.lerpVectors(a, c.to, u); c.m.position.y += Math.sin(u * Math.PI) * 30; c.m.rotation.set(t * 5, 0, t * 3); if (u >= 1) c.m.visible = t < ta + 1.8; });
     // visitors walk up the path at golden hour
     visitors.forEach(v => { v.p.visible = t >= T0(16); if (!v.p.visible) return; const u = (t * 0.035 + v.ph) % 1; const x = lerp(70, 14, u), z = -32 - 6 * Math.sin(x * 0.03) + (v.ph * 10 % 2 > 1 ? 1 : -1); v.p.position.set(x, H(x, z) + Math.abs(Math.sin(t * 8 + v.ph * 20)) * 0.06, z); v.p.rotation.y = Math.PI; });
     // stilts glow in the gag
@@ -440,8 +445,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const dw = deck.getWorldPosition(V3(0, 0, 0));
       const lt = t - T0(14);
       const hop = prog(t, T0(14), 0.5, ease.out);
-      gus.position.set(dw.x - 0.3, dw.y + 0.08 + 2.5 * (1 - hop), dw.z + 0.2);
-      gus.rotation.y = 0.35;
+      gus.position.set(dw.x + 0.05, dw.y + 0.08 + 2.5 * (1 - hop), dw.z);
+      gus.rotation.y = 0;
       const spin = lt > 0.5 && t < at(wn.stilts, 14, 3.5);
       wheel.rotation.x = -Math.max(0, Math.min(lt, at(wn.stilts, 14, 3.5) - T0(14)) - 0.5) * 7;
       gus.userData.flap(t, hop < 0.98 || spin && Math.sin(t * 3) > 0.3); if (!(hop < 0.98 || spin && Math.sin(t * 3) > 0.3)) fold();
@@ -485,11 +490,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S2 crawl along the foot of the box (cracks, flying rock), then up and over to the car park behind
     .follow(T0(2), (t, u) => {
       const r = sm((u - 0.45) / 0.55);
-      return { pos: [lerp(-30, 14, u), lerp(3.2, 30, r), lerp(8, 6, r)], look: [lerp(-18, 4, u), lerp(2, 0, r), lerp(-8, -40, r)] };
+      const ry = sm(r * 2.2), rz = sm((r - 0.3) / 0.7);
+      return { pos: [lerp(-30, 10, u), lerp(3.2, 26, ry), lerp(8, -27, rz)], look: [lerp(-18, 2, u), lerp(2, 0, r), lerp(-8, -48, r)] };
     })
     // S3-S4 glide along the fishing stages, closing in on their legs
     .follow(T0(3), (t, u) => {
-      const x = lerp(-175, -78, u), z = zs(x) + lerp(22, 12, u);
+      const x = lerp(-175, -80, u), z = zs(x) + lerp(24, 15, u);
       return { pos: [x, lerp(7, 2.6, sm(u * 1.3)), z], look: [x + 9, lerp(2.5, 1.6, u), zs(x + 9) + 4] };
     })
     // S5 stilts drill down: low orbit beside the hovering wing
@@ -501,7 +507,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }, { fov: 58 })
     // S7 guests crowd the one sea end
     .follow(T0(7), (t, u) => {
-      return { pos: [INN.x + lerp(18, 10, u), BY + 2 * SH + lerp(9, 6, u), INN.z + 28 + lerp(16, 10, u)], look: [INN.x, BY + 2 * SH, INN.z + 22] };
+      return { pos: [INN.x + lerp(9, 5, u), BY + 2 * SH + lerp(6, 4.5, u), INN.z + 22 + lerp(14, 9, u)], look: [INN.x, BY + 2 * SH + 0.5, INN.z + 19] };
     })
     // S8 high orbit: the wing swings along the shore, the second wing crosses into an X
     .add({ t0: T0(8), orbit: { center: [INN.x, 0, INN.z - 4], radius: 50, radius2: 40, height: 74, height2: 62, a0: 0.5, a1: -0.2, lookY: 4 }, push: 0, drift: 0 })
@@ -528,8 +534,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(14), (t, u) => {
       const k = sm((u - 0.55) / 0.45);
       const g = V3(INN.x + LA / 2 - 3, roofTop, INN.z);
-      const near = [g.x + 6.0, g.y + 2.4, g.z + 4.2], far = [g.x + 30, g.y + 4, g.z + 36];
-      return { pos: [lerp(near[0], far[0], k), lerp(near[1], far[1], k), lerp(near[2], far[2], k)], look: [lerp(g.x - 0.4, g.x - 8, k), lerp(g.y + 1.2, g.y - 7, k), lerp(g.z, g.z, k)] };
+      const near = [g.x + 2.2, g.y + 2.3, g.z + 6.2], far = [g.x + 44, g.y + 3, g.z + 56];
+      return { pos: [lerp(near[0], far[0], k), lerp(near[1], far[1], k), lerp(near[2], far[2], k)], look: [lerp(g.x + 0.6, g.x - 16, k), lerp(g.y + 1.3, g.y - 9, k), lerp(g.z, g.z, k)] };
     }, { fov: 50 })
     // S15 profits fly back to the village
     .follow(T0(15), (t, u) => {

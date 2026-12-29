@@ -375,7 +375,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     });
 
     // ---- Gus ----
-    gus.visible = false; gus.rotation.set(0, 0, 0); gus.userData.flap(t, false);
+    gus.visible = false; gus.rotation.set(0, 0, 0); gus.userData.flap(t, false); gus.children.forEach(c => { if (c.userData.side) c.scale.z = 1; });
     ribbon.visible = false; ott.visible = t >= T0(11); card.visible = false;
     barge.visible = (t >= T0(2) && t < T0(3) + 0.5) || (t >= T0(8) && t < T0(9));
     waiting.forEach((o, n) => { o.p.visible = t < T0(2); o.p.position.set(o.x, Y, o.z); o.p.rotation.y = 0.3 * Math.sin(n); o.p.userData.pose(n % 4 === 1 ? 0.3 + 0.2 * Math.sin(t * 4 + n) : 0, 0); });
@@ -403,6 +403,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
       const hop = t > T0(16) + 1.3 ? Math.abs(Math.sin((t - T0(16) - 1.3) * 4.2)) * 0.06 : 0; gus.position.y += hop;
       gus.userData.flap(t, k < 0.98);
+      gus.children.forEach(c => { if (c.userData.side) c.scale.z = 1; });
+      if (k >= 0.98) gus.children.forEach(c => { if (c.userData.side) { c.rotation.x = c.userData.side * 0.55; c.scale.z = 0.38; } });
     }
   });
 
@@ -419,7 +421,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: pos.toArray(), look: look.toArray() };
   });
   // S1 girder slams across
-  dir.add({ t0: T0(1), from: { pos: [-75, 5, 36], look: [-30, Y - 2, 0] }, to: { pos: [-38, 9, 17], look: [0, Y - 1, 0] }, drift: 0.45, push: 0.1 });
+  dir.follow(T0(1), (t, u) => { const k = ease.cruise(u), x = lerp(-128, -58, k); return { pos: [x, lerp(Y - 5, Y + 1, k), 15], look: [x + 18, Y - 2, -6] }; });
   // S2 steel mountain + trudging walkers
   dir.add({ t0: T0(2), from: { pos: [-82, Y + 8, 62], look: [-42, Y - 1, 18] }, to: { pos: [-62, Y + 4, 50], look: [-40, Y, 14] }, drift: 0.25 });
   // S3 chase the winding front of the first spiral
@@ -477,11 +479,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(15), from: { pos: [-42, 15, 28], look: [12, Y + 5, -6] }, to: { pos: [-26, 12.5, 20], look: [12, Y + 4, -6] }, push: 0, drift: 0.3 });
   // S16 move in beside Gus on the pod rail; he sits low in frame and faces the lens
   dir.follow(T0(16), (t, u) => {
-    const k = ease.cruise(u), dist = lerp(5.2, 4.6, k), ang = lerp(0.95, 0.15, k);
+    const k = ease.cruise(u), dist = lerp(3.8, 3.2, k), ang = lerp(0.95, 0.15, k);
     const pos = V(GE.x + Math.sin(ang) * dist, GE.y + lerp(1.1, 0.95, k), GE.z + Math.cos(ang) * dist);
     const g = GE.clone().add(V(0, 0.45, 0));
     const dv = g.clone().sub(pos).normalize(), ax = dv.clone().cross(V(0, 1, 0)).normalize();
-    dv.applyAxisAngle(ax, Math.atan(0.3 * 0.829));
+    dv.applyAxisAngle(ax, Math.atan(0.35 * 0.829));
     return { pos: pos.toArray(), look: pos.clone().addScaledVector(dv, 10).toArray() };
   });
 
@@ -512,7 +514,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     H(lbl16k, at(/^16/, T0(13)) ?? T0(13) + 2.5, T0(14), 0.29, 0.06);
     H(title, T0(15) + 0.4, T0(16), 0.14, 0.06);
     H(sub, T0(15) + 0.9, T0(16), 0.26, 0.04);
-    if (card.visible) { card.lookAt(camera.position); card.rotateZ(Math.PI); }
+    if (card.visible) { rightV.setFromMatrixColumn(camera.matrixWorld, 0); const lift = card.scale.x; card.position.copy(ott.position).add(V(0, 1.55 + 0.5 * lift, 0)).addScaledVector(rightV, 0.55); card.lookAt(camera.position); card.rotateZ(Math.PI); }
     if (gus.visible && t >= T0(16)) { const c = camera.position; gus.rotation.y = Math.atan2(-(c.z - gus.position.z), c.x - gus.position.x) + 0.5 + 0.1 * Math.sin(t * 3.1); }
     if (t >= T0(16) + 0.6) {
       rightV.setFromMatrixColumn(camera.matrixWorld, 0);

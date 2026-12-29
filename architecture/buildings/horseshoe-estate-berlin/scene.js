@@ -95,7 +95,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const r = rng(12), L = []; for (let i = 0; i < 46; i++) { const a = r() * Math.PI * 2, d = 25 + r() * 20; if (Math.cos(a) > 0.86 && d > 30) continue; const x = Math.sin(a) * d, z = Math.cos(a) * d; L.push({ p: [x, groundY(d), z], s: 1.3 + r() * 0.8 }); } forest(gardenTrees, kit, L, crownM, trunkM); }
   // allotment-style beds inside the ring path
   const beds = new THREE.Group(); scene.add(beds);
-  { const r = rng(14), L = [], V = []; for (let k = 0; k < 30; k++) { const a = PH0 + 0.1 + k * (PH1 - PH0 - 0.2) / 29, d = 46; const x = Math.sin(a) * d, z = Math.cos(a) * d; L.push({ p: [x, 0.05, z], s: [2.6, 0.25, 1.4], r: a }); V.push({ p: [x, 0.3, z], s: [2.0, 0.35, 0.9], r: a }); } instBoxes(beds, bedM, L, false); instBoxes(beds, vegM, V, false); }
+  { const r = rng(14), L = [], V = []; for (let k = 0; k < 30; k++) { const a = PH0 + 0.1 + k * (PH1 - PH0 - 0.2) / 29, d = 37; const x = Math.sin(a) * d, z = Math.cos(a) * d, gy = groundY(d); L.push({ p: [x, gy + 0.02, z], s: [2.6, 0.25, 1.4], r: a }); V.push({ p: [x, gy + 0.27, z], s: [2.0, 0.35, 0.9], r: a }); } instBoxes(beds, bedM, L, false); instBoxes(beds, vegM, V, false); }
 
   // ---------------- naive courtyard blocks (S1-S3) ----------------
   const naive = [];
@@ -112,8 +112,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.box(g, [cw - 2 * t, 0.06, cw - 2 * t], 0x6f6a62, [0, 0.02, 0]);   // dark paved yard
     naive.push({ g, d: Math.hypot(gx, gz) });
   }
+  const naiveRoads = new THREE.Group(); scene.add(naiveRoads);
+  for (const c of [-24, 24]) { const a = new THREE.Mesh(new THREE.PlaneGeometry(12, 170), roadM); a.rotation.x = -Math.PI / 2; a.position.set(c, 0.05, 0); naiveRoads.add(a); const b = new THREE.Mesh(new THREE.PlaneGeometry(170, 12), roadM); b.rotation.x = -Math.PI / 2; b.position.set(0, 0.05, c); naiveRoads.add(b); }
   const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(9, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffe07a, fog: false })); scene.add(sunDisc);
-  const kids = [0, 1, 2].map(k => local(kit, scene, [24, 0, -6 + k * 5], CLOTH[k + 1], 0.75));
+  const kids = [0, 1, 2].map(k => local(kit, scene, [24, 0, -6 + k * 5], CLOTH[k + 1], 0.9));
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), kit.mat(0xffffff)); scene.add(ball);
 
   // ---------------- the long straight block ("the long rows") ----------------
@@ -299,6 +301,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- timeline ----------------
   const winsT = (wn.wins ?? T0(12) + 3.4);
   const _c = new THREE.Color();
+  const s2pos = u => [21.6, lerp(2.4, 1.8, u), lerp(46, 4, u)];
   on(t => {
     setGolden(prog(t, T0(16) - 0.2, 1.4));
     camera.near = 0.3;
@@ -306,15 +309,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const nUp = i => t < T0(1) ? 0 : prog(t, T0(1) + 0.2 + naive[i].d * 0.35, 0.7, ease.back);
     const nDown = t < T0(3) ? 1 : 1 - prog(t, T0(3) + 0.1, 0.9, ease.inOut);
     naive.forEach((n, i) => { const k = Math.min(nUp(i), nDown); n.g.visible = k > 0.01; n.g.scale.set(1, Math.max(0.01, k), 1); });
-    cover.visible = t < T0(3) + 0.6;
+    cover.visible = t < T0(3) + 0.6; naiveRoads.visible = t >= T0(1) && t < T0(3) + 0.6;
     gardenTrees.visible = t >= T0(3) + 0.5; beds.visible = t >= T0(4);
     { const k = t >= T0(4) ? 1 : prog(t, T0(3) + 0.5, 1.2, ease.back); gardenTrees.scale.set(1, Math.max(0.01, k), 1); }
     // sun disc behind the courtyard wall (S2)
     sunDisc.visible = t >= T0(2) && t < T0(3);
-    { const k = prog(t, T0(2) + 0.3, 2.6, ease.inOut); sunDisc.position.set(-30, lerp(118, 55, k), -60); }
+    { const k = prog(t, T0(2) + 0.3, 2.6, ease.inOut), p = s2pos(clamp((t - T0(2)) / (T0(3) - T0(2)))); sunDisc.position.set(p[0] + lerp(0, 55, k), lerp(110, 40, k), p[2] - 90); }
     // kids with the ball on the street (S2)
-    kids.forEach((p, i) => { p.visible = t >= T0(1) && t < T0(3); p.position.set(24 + 1.6 * Math.sin(t * 2 + i * 2), Math.abs(Math.sin(t * 7 + i)) * 0.25, 8 + i * 4); });
-    ball.visible = kids[0].visible; { const u = (t * 0.8) % 1, a = Math.floor(t * 0.8) % 3, b = (a + 1) % 3; ball.position.set(lerp(kids[a].position.x, kids[b].position.x, u) + 0.5, 0.28 + 1.5 * Math.sin(Math.PI * u), lerp(8 + a * 4, 8 + b * 4, u)); }
+    kids.forEach((p, i) => { p.visible = t >= T0(1) && t < T0(3); p.position.set(26 + 1.4 * Math.sin(t * 2 + i * 2), Math.abs(Math.sin(t * 7 + i)) * 0.25, -16 + i * 4); });
+    ball.visible = kids[0].visible; { const u = (t * 0.8) % 1, a = Math.floor(t * 0.8) % 3, b = (a + 1) % 3; ball.position.set(lerp(kids[a].position.x, kids[b].position.x, u) + 0.5, 0.28 + 1.5 * Math.sin(Math.PI * u), lerp(-16 + a * 4, -16 + b * 4, u)); }
     // horseshoe grows (S4), segment by segment from one end round to the other
     segs.forEach(s => { const k = t < T0(4) ? 0 : prog(t, T0(4) + 0.2 + s.i * ((T1(4) - T0(4) - 1.2) / NSEG), 0.55, ease.back); s.g.visible = k > 0.01; s.g.scale.set(1, Math.max(0.01, k), 1); });
     // measuring line (S5)
@@ -420,8 +423,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(0, (t, u) => { const x = lerp(150, -70, u); return { pos: [ox + x, 3.2 + 1.5 * u, oz + 5.5 + 1.2 * Math.sin(u * 5)], look: [ox + x - 22, 5.5, oz - 3] }; })
     // S1 naive blocks grow: descend toward the centre courtyard
     .follow(T0(1), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(70, 10, k), lerp(46, 22, k), lerp(90, 30, k)], look: [lerp(10, 0, k), lerp(4, 6, k), lerp(0, -4, k)] }; })
-    // S2 down in the street between the blocks: kids with a ball, the sun sinking behind the roofs
-    .follow(T0(2), (t, u) => ({ pos: [lerp(27.5, 26, u), lerp(1.8, 1.5, u), lerp(36, 25, u)], look: [lerp(14, 10, u), lerp(22, 14, u), lerp(-20, -30, u)] }), { fov: 56 })
+    // S2 down in the street between the blocks: fast track close past the facade, kids with a ball, the sun sinking behind the roofs
+    .follow(T0(2), (t, u) => { const p = s2pos(u); return { pos: p, look: [lerp(15, 13, u), lerp(15, 11, u), p[2] - 40] }; }, { fov: 56 })
     // S3 fields on the city edge: sweep low toward the pond in its hollow
     .follow(T0(3), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-60, -26, k), lerp(9, 6, k), lerp(70, 26, k)], look: [lerp(-10, 0, k), PY, lerp(10, 0, k)] }; })
     // S4 the horseshoe grows: high orbit over the pond
@@ -442,13 +445,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S12 Gus and the deckchair by the pond
     .follow(T0(12), (t, u) => { const a = lerp(0.9, 0.35, u), d = lerp(8, 7, u); return { pos: [CH.x + Math.sin(a) * d, CH.y + lerp(2.6, 2.2, u), CH.z + Math.cos(a) * d], look: [CH.x - 0.5, CH.y + 1.0, CH.z - 0.6] }; }, { fov: 50 })
     // S13 close along the loggias, residents stepping out
-    .follow(T0(13), (t, u) => { const phi = lerp(segs[LOGI - 4].phi, segs[LOGI + 4].phi, u); return { pos: arcPos(phi - 0.05, R - D / 2 - 10, lerp(5, 6.5, u)), look: arcPos(phi + 0.1, R - D / 2, 4.5) }; }, { fov: 50 })
+    .follow(T0(13), (t, u) => { const phi = lerp(segs[LOGI - 4].phi, segs[LOGI + 4].phi, u); return { pos: arcPos(phi - 0.05, R - D / 2 - 8, lerp(5, 6.5, u)), look: arcPos(phi + 0.1, R - D / 2, 4.5) }; }, { fov: 50 })
     // S14 the estate grows phase by phase: high diagonal flight
     .follow(T0(14), (t, u) => ({ pos: [lerp(250, 120, u), lerp(80, 60, u), lerp(120, 150, u)], look: [lerp(90, 20, u), 0, lerp(-30, -20, u)] }), { fov: 54 })
     // S15 wide flight over the whole estate
     .follow(T0(15), (t, u) => ({ pos: [lerp(-150, 40, u), lerp(60, 70, u), lerp(160, 140, u)], look: [lerp(-30, 10, u), 0, lerp(-10, -20, u)] }), { fov: 54 })
     // S16 golden hour hero: rise over the pond toward the horseshoe
-    .add({ t0: T0(16), from: { pos: [8, 2, 40], look: [0, 4, -20] }, to: { pos: [-10, 26, 62], look: [0, 6, -40] }, ease: ease.linear, push: 0.05, drift: 0.25, fov: 54 })
+    .follow(T0(16), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(16, -12, u), lerp(0.4, 24, k), lerp(27, 60, k)], look: [lerp(2, 0, u), lerp(1, 6, k), lerp(-10, -45, k)] }; }, { fov: 54 })
     // S17 Gus on the pond shore, camera gliding alongside
     .follow(T0(17), (t, u) => {
       const d = 12.5, a = lerp(0.42, 0.12, clamp((t - T0(17)) / (END - T0(17)))), cy = GUSF.y + 0.75 * GSF;
