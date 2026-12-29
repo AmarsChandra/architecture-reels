@@ -1,0 +1,27 @@
+{
+  "title": "Lost in the Supermarket",
+  "artist": "The Clash",
+  "label": "CBS",
+  "year": "1979",
+  "genre": "Post Punk",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/69924606",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Indie Rock",
+    "Pop",
+    "International Pop",
+    "Rock"
+  ],
+  "_deezer_release_date": "2001-11-05",
+  "target": [
+    3085,
+    909
+  ]
+}
