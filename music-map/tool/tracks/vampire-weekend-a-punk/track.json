@@ -1,0 +1,23 @@
+{
+  "title": "A-Punk",
+  "artist": "Vampire Weekend",
+  "label": "XL",
+  "year": "2008",
+  "genre": "Indie Pop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/66537484",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2008-01-29",
+  "target": [
+    1138,
+    3108
+  ]
+}
