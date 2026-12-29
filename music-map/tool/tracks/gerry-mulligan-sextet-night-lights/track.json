@@ -1,0 +1,23 @@
+{
+  "title": "Night Lights",
+  "artist": "Gerry Mulligan Sextet",
+  "label": "Philips",
+  "year": "1963",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "City windows blinking out one by one.",
+  "deezer_url": "https://www.deezer.com/track/609309512",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2012-12-18",
+  "target": [
+    6849,
+    1092
+  ]
+}
