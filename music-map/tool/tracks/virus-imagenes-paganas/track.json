@@ -1,0 +1,23 @@
+{
+  "title": "Imágenes Paganas",
+  "artist": "Virus",
+  "label": "CBS",
+  "year": "1985",
+  "genre": "New Wave",
+  "country": "Argentina",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/14135619",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1986-04-29",
+  "target": [
+    2289,
+    2614
+  ]
+}
