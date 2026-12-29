@@ -294,9 +294,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const c0 = MAS.clone().add(V3(-0.35, 1.3, -0.35)), c1 = MAS.clone().add(V3(-0.85, 1.5, -0.8)); chisel.position.copy(c0); chisel.quaternion.setFromUnitVectors(V3(0, 1, 0), c1.clone().sub(c0).normalize()); chisel.scale.set(1, c0.distanceTo(c1), 1);
     }
     // ---- visitors (S8 strolling past the statues, S16-S17 streaming in)
-    const vOn = inS(t, 8) || inS(t, 16, 17);
+    const vOn = inS(t, 8) || inS(t, 16, 18);
     visitors.forEach((v, n) => {
-      v.p.visible = vOn && (inS(t, 8) ? n < 9 : true); if (!v.p.visible) return;
+      v.p.visible = vOn && (inS(t, 8) ? n < 9 : inS(t, 18) ? n < 7 : true); if (!v.p.visible) return;
+      if (inS(t, 18)) { const sp = (t - T0(18)) * 1.5 + n * 2.6 - 4; let x, z, y = 0, ry; if (sp < 11) { x = -11 + sp; z = -12.6 - sp * 0.05; ry = 0; } else { x = 0 + (n % 2 ? 0.5 : -0.5); z = -13.15 - (sp - 11); y = clamp((-14.0 - z) / 2.4) * 1.2; ry = Math.PI / 2; } v.p.visible = sp > 0 && z > -18.5; v.p.position.set(x, y + Math.abs(Math.sin(t * 7 + v.ph)) * 0.07, z); v.p.rotation.set(0, ry - Math.PI / 2 + Math.PI / 2, 0); return; }
       const base = inS(t, 8) ? (t - T0(8)) * 0.05 + n * 0.055 : (t - T0(16)) * 0.045 + n * 0.06 - 0.25;
       const [x, z, ry] = visitorPath(n, clamp(base)); const look = inS(t, 8) && n % 3 === 0 ? Math.sin(t * 2 + n) * 0.6 : 0;
       v.p.position.set(x + v.lane * Math.sin(ry + 1.57), Math.abs(Math.sin(t * 7 + v.ph)) * 0.07, z + v.lane * Math.cos(ry + 1.57)); v.p.rotation.set(0, ry - Math.PI / 2 + look, 0);
@@ -349,7 +350,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1 hedges grow: high orbit over the parterre
   dir.follow(T0(1), orbit(V3(0, 0, 0), 0.8, -0.3, 30, 25, 15, 11, 0));
   // S2 workers tug the ogre boulder: low over their shoulders
-  dir.follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(6, 3.0, k), lerp(3.4, 3.0, k), lerp(-3.5, -6.0, k)], look: [0, 2.6, OG.z + 1] }; });
+  dir.follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(8, 1.5, k), lerp(3.6, 2.6, k), lerp(-2.5, -6.5, k)], look: [lerp(1.5, -0.5, k), 2.6, OG.z + 1] }; });
   // S3 hedges sink, chips fly off every boulder: sweeping track across the valley
   dir.follow(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-22, 18, k), lerp(4.5, 5.5, k), lerp(9, 6, k) + Math.sin(k * 3.14) * 6], look: [lerp(-10, 9, k), 2.2, lerp(-6, -6, k)] }; });
   // S4 the mason at work: tight circle round the chisel
@@ -363,27 +364,27 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S8 visitors stroll past: track alongside them
   dir.follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-14, 4, k), 2.4, lerp(11, 6, k)], look: [lerp(-6, 4, k), 1.8, lerp(-3, -6, k)] }; });
   // S9 the ogre face appears: push in up the axis
-  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(6, 1.5, k), lerp(2.0, 2.8, k), lerp(-1, -7.5, k)], look: [0, 4.0, OG.z + 3] }; });
+  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(10, 1.0, k), lerp(1.4, 3.0, k), lerp(1, -8.0, k)], look: [lerp(2, 0, k), 4.0, OG.z + 3] }; });
   // S10 walk up the steps into the mouth
   dir.follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(0.5, 0, k), lerp(1.7, 2.65, k), lerp(OG.z + 8.5, OG.z + 2.1, k)], look: [0, lerp(2.6, 2.1, k), OG.z - 1.6] }; });
   // S11 house builds on the sloping boulder: orbit from the front-left
-  dir.follow(T0(11), orbit(HOU, -0.6, 0.5, 18, 15, 3.5, 5, 3.5, 4.2));
+  dir.follow(T0(11), orbit(HOU, -0.9, 0.7, 18, 13.5, 2.5, 5, 3.5, 4.2));
   // S12 inside (front wall ghosted): close, the camera rolls with the floor
-  dir.follow(T0(12), (t, u) => { const k = ease.cruise(u); const c = HOU.clone().add(V3(0, 3.0, 0)); return { pos: [c.x + lerp(-3.0, 1.5, k), c.y + 1.0, c.z + lerp(9.5, 8.3, k)], look: [c.x + lerp(-1, 0.6, k), c.y, c.z], roll: TILT * 0.7 * Math.sin((t - T0(12)) * 1.7) }; });
+  dir.follow(T0(12), (t, u) => { const k = ease.cruise(u); const c = HOU.clone().add(V3(0, 3.0, 0)); return { pos: [c.x + lerp(-4.5, 3.0, k), c.y + lerp(0.4, 1.4, k), c.z + lerp(9.5, 8.0, k)], look: [c.x + lerp(-1, 0.6, k), c.y, c.z], roll: TILT * 0.7 * Math.sin((t - T0(12)) * 1.7) }; });
   // S13 Gus gag: side-on tracking; the camera rolls to Gus's tilt, so the straight trees look crooked
   dir.follow(T0(13), (t, u) => { const g = gusTilt.position, rk = prog(t, gagT() + 3.2, 0.7); return { pos: [g.x + 0.9, g.y + 0.75, g.z + lerp(3.4, 2.7, u)], look: [g.x - 0.3, g.y + 0.65, g.z], roll: GT * rk }; });
   // S14 aerial over the whole park
   dir.follow(T0(14), orbit(V3(2, 0, -8), -0.5, 0.5, 40, 34, 30, 24, 0));
   // S15 forgotten: slow push toward the ogre as the wood swallows it
-  dir.follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(9, 3, k), lerp(4, 3.4, k), lerp(-1, -7, k)], look: [0, 4.3, OG.z + 2] }; });
+  dir.follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-7, 6, k), lerp(3.2, 3.8, k), lerp(-1, -6.5, k) + Math.sin(k * 3.14) * 1.5], look: [0, 4.3, OG.z + 2] }; });
   // S16 1954: vines retreat, golden light, visitors stream in
-  dir.follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-12, -3, k), lerp(3, 4, k), lerp(14, 4, k)], look: [lerp(-4, 0, k), 2.5, lerp(-2, -12, k)] }; });
+  dir.follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-14, -2, k), lerp(2.2, 4, k), lerp(15, 2, k)], look: [lerp(-5, 0, k), 2.5, lerp(-2, -12, k)] }; });
   // S17 golden hero orbit + title
   dir.follow(T0(17), orbit(V3(3, 0, -12), -0.9, 0.35, 30, 24, 12, 7, 4));
   // S18 Gus on a mossy stone in front of the ogre, camera glides alongside
   const GD = 5.6, GH = 0.85, GL = 1.35;
   dir.follow(T0(18), (t, u) => {
-    const a = lerp(0.85, 0.1, u), d = lerp(GD, GD - 0.3, u), c = GEND.clone().add(V3(0, 0.4, 0));
+    const a = lerp(1.25, -0.35, u), d = lerp(GD, GD - 0.35, u), c = GEND.clone().add(V3(0, 0.4, 0));
     return { pos: [c.x + Math.sin(a) * d, c.y + GH, c.z + Math.cos(a) * d], look: c.clone().add(V3(0, GL, 0)).toArray() };
   });
 
