@@ -1,6 +1,6 @@
 # All videos
 
-476 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+477 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -352,6 +352,7 @@
 | [Raffles City Chongqing](videos/raffles-city-chongqing.mp4) | Chongqing | 2019 | 78 s | [source](buildings/raffles-city-chongqing/) |
 | [Rainforest cableway, Cairns to Kuranda](videos/kuranda-rainforest-cableway.mp4) | Cairns (Smithfield) to Kuranda, Queensland, Australia | 1995 | 80 s | [source](buildings/kuranda-rainforest-cableway/) |
 | [The raising of Chicago](videos/raising-of-chicago.mp4) | Chicago, Illinois | 1856-1860s | 80 s | [source](buildings/raising-of-chicago/) |
+| [Rakotzbrücke (Rakotz Bridge)](videos/rakotzbruecke.mp4) | Kromlau Azalea and Rhododendron Park, Gablenz, Saxony, Germany | 1860 | 82 s | [source](buildings/rakotzbruecke/) |
 | [Reichstag](videos/reichstag.mp4) | Berlin, Germany | 1999 | 84 s | [source](buildings/reichstag/) |
 | [Rietveld Schröder House](videos/rietveld-schroder-house.mp4) | Utrecht, the Netherlands | 1924 | 72 s | [source](buildings/rietveld-schroder-house/) |
 | [Rion-Antirion Bridge (officially the Charilaos Trikoupis Bridge)](videos/rion-antirion-bridge.mp4) | Rion - Antirion, across the Gulf of Corinth (Greece) | 2004 | 76 s | [source](buildings/rion-antirion-bridge/) |

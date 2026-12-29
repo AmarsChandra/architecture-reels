@@ -45,7 +45,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   forest(scene, trees);
   // roadside trees for the hook (close parallax)
-  for (let z = -300; z < 300; z += 11) for (const sx of [-1, 1]) { const x = sx * (13 + ((z * 7) % 5 + 5) % 5); trees.length; kit.tree(scene, [x, height(x, z), z], 2.2 + ((z * 13) % 7 + 7) % 7 * 0.12); }
+  for (let z = -300; z < 300; z += 6.5) for (const sx of [-1, 1]) { const x = sx * (12.6 + ((Math.round(z) * 7) % 5 + 5) % 5 * 0.6); kit.tree(scene, [x, height(x, z), z], 2.2 + ((z * 13) % 7 + 7) % 7 * 0.12); }
 
   // traffic
   const cars = [], headM = kit.mat(0xfff2c0, { unique: true, emissive: 0xfff2c0, emissiveIntensity: 0 }), tailM = kit.mat(0xff3b30, { unique: true, emissive: 0xff3b30, emissiveIntensity: 0 });
@@ -122,7 +122,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1 trail walkers (west terrace), S3 sprinters (bare deck)
   const trailers = []; for (let n = 0; n < 6; n++) trailers.push({ p: mk(n), z: -2.5 + (n % 3) * 2.2, x0: -186 - n * 3.2 - (n % 2) * 1.5, stop: -139.5 - (n % 3) * 1.3 - Math.floor(n / 3) * 2.2 });
   const runners = []; for (let n = 0; n < 9; n++) runners.push({ p: mk(n + 3), z: -2.8 + (n % 4) * 1.8, x0: -128 + n * 5.5 + (n % 2) * 2, v: 5.2 + (n % 3) * 0.7 });
-  const tunnelers = []; for (let n = 0; n < 8; n++) tunnelers.push({ p: mk(n + 1), z: -2 + (n % 3) * 1.8, x0: -74 + n * 5, v: 0.6 + (n % 3) * 0.2 });
+  const tunnelers = []; for (let n = 0; n < 8; n++) tunnelers.push({ p: mk(n + 1), z: -2 + (n % 3) * 1.8, x0: -74 + n * 5, v: 0.9 + (n % 3) * 0.2 });
   // strollers + joggers on the finished bridge
   const strollers = []; for (let n = 0; n < 36; n++) strollers.push({ p: mk(n), z: -1 + (n % 4) * 1.3, x0: X0 + 8 + rP() * 258, v: (n % 2 ? 1 : -1) * (1.0 + rP() * 0.5) });
   const joggers = []; for (let n = 0; n < 5; n++) joggers.push({ p: mk(n + 5), z: 0.2 + (n % 2) * 1.6, x0: 84 + n * 5, v: 3.4 });
@@ -313,10 +313,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera));
   // S0 hook: low along the road against oncoming traffic, then crane up into the gap
   dir.follow(0, (t, u) => {
-    const up = prog(t, 2.4, 3.4, ease.inOut);
-    const z = lerp(-250, -125, ease.linear(u));
-    const pos = V(lerp(8.3, 6, up), lerp(2.0, Y + 8, up), z);
-    const look = V(lerp(4, 0, up), lerp(3.2, Y - 8, up), lerp(z + 40, 0, up));
+    const up = prog(t, 2.7, 3.2, ease.inOut);
+    const z = -262 + 31 * t;
+    const yaw = lerp(0.75, -0.45, clamp(t / 2.7)) + 0.12 * Math.sin(t * 5);     // whip from the tree line to the buses
+    const pos = V(lerp(9.3, 6, up), lerp(1.7, Y + 8, up), z);
+    const near = V(pos.x + Math.sin(yaw) * 12, 2.6, z + Math.cos(yaw) * 12);
+    const look = near.lerp(V(0, Y - 8, 0), up);
     return { pos: pos.toArray(), look: look.toArray() };
   });
   // S1 trail walkers reach the edge
@@ -331,13 +333,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S3 run with the sprinters
   dir.follow(T0(3), (t, u) => {
     const lead = runners[4].x0 + runners[4].v * (t - T0(3));
-    return { pos: [lead + 4.2, Y + 1.7, 4.6], look: [lead - 5, Y + 0.8, -0.8] };
+    const cx = -60 - 5.5 * (t - T0(3)) + 1.0 * Math.sin(t * 2);
+    return { pos: [cx, Y + 1.35, 3.45], look: [cx - 9, Y + 0.9, -0.6] };
   });
   // S4 roof drops
   dir.add({ t0: T0(4), from: { pos: [-60, Y + 10, 34], look: [-30, Y + 1, 0] }, to: { pos: [-40, Y + 5, 24], look: [-18, Y + 2, 0] }, drift: 0.2 });
   // S5 inside the tunnel
   dir.follow(T0(5), (t, u) => {
-    const x = lerp(-80, -62, ease.cruise(u));
+    const x = lerp(-80, -72, ease.cruise(u));
     return { pos: [x, Y + 2.0, 1.6], look: [x + 10, Y + 1.2, -0.6] };
   });
   // S6 the ribs sweep in
@@ -385,7 +388,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S16 move in alongside Gus on the big bench; he sits low in frame and faces the lens
   const GE = gusSeat(END_X);
   dir.follow(T0(16), (t, u) => {
-    const k = ease.cruise(u), dist = lerp(5.0, 4.5, k), ang = lerp(0.75, 0.5, k);   // angle from +z toward +x
+    const k = ease.cruise(u), dist = lerp(5.2, 4.5, k), ang = lerp(1.05, 0.35, k);   // angle from +z toward +x
     const pos = V(GE.x + Math.sin(ang) * dist, GE.y + 0.4 + lerp(1.5, 1.3, k), GE.z + Math.cos(ang) * dist);
     const g = GE.clone().add(V(0, 0.4, 0));
     const dv = g.clone().sub(pos).normalize(), ax = dv.clone().cross(V(0, 1, 0)).normalize();

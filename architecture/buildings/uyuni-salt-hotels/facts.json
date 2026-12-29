@@ -1,0 +1,91 @@
+{
+ "building": "Salt hotels of the Salar de Uyuni",
+ "city": "Uyuni",
+ "country": "Bolivia",
+ "architect": "local salt builders (no hotel or company named in the reel)",
+ "year": 1993,
+ "facts": [
+  {
+   "claim": "Salar de Uyuni is the world's largest salt flat, about 10,582 square kilometres",
+   "value": 10582,
+   "source": "https://en.wikipedia.org/wiki/Salar_de_Uyuni"
+  },
+  {
+   "claim": "Spoken as 'over ten thousand square kilometres' (10,582 rounded down; Guinness gives roughly 9,500-10,000 km2, other estimates up to 12,000)",
+   "value": 10000,
+   "derived": true,
+   "source": "https://www.guinnessworldrecords.com/world-records/82679-largest-salt-flat"
+  },
+  {
+   "claim": "The salt flat lies at about 3,656 m above sea level",
+   "value": 3656,
+   "source": "https://en.wikipedia.org/wiki/Salar_de_Uyuni"
+  },
+  {
+   "claim": "Spoken as 'almost three thousand seven hundred metres up' (3,656 rounded)",
+   "value": 3700,
+   "derived": true,
+   "source": "https://en.wikipedia.org/wiki/Salar_de_Uyuni"
+  },
+  {
+   "claim": "The flat is covered by a solid salt crust from tens of centimetres to a few metres thick (up to about 10-11 m in the thickest areas)",
+   "value": 10,
+   "source": "https://www.livescience.com/planet-earth/geology/salar-de-uyuni-the-world-s-largest-salt-desert-and-lithium-reservoir-surrounded-by-volcanoes"
+  },
+  {
+   "claim": "In the dry season the surface, to a depth of 10-20 cm, becomes extremely hard and dry",
+   "source": "https://roughguides.com/bolivia/the-southern-altiplano/the-far-southwest/salar-de-uyuni"
+  },
+  {
+   "claim": "For lack of conventional construction materials, many buildings around the salar are almost entirely built with salt blocks cut from the flat",
+   "source": "https://www.uniqhotels.com/hotel-de-sal-luna-salada/"
+  },
+  {
+   "claim": "Local salt workers chop and saw blocks straight from the crust",
+   "source": "https://www.aljazeera.com/gallery/2017/5/3/the-changing-landscape-of-bolivias-salt-flats/"
+  },
+  {
+   "claim": "Hotel built from about one million 35 cm salt blocks used for floor, walls, ceiling and furniture (beds, tables, chairs)",
+   "value": 35,
+   "source": "https://www.guinnessworldrecords.com/world-records/107404-largest-salt-hotel"
+  },
+  {
+   "claim": "About one million blocks",
+   "value": 1000000,
+   "source": "https://www.guinnessworldrecords.com/world-records/107404-largest-salt-hotel"
+  },
+  {
+   "claim": "The blocks weigh about 10,000 tonnes in total (largest salt hotel)",
+   "value": 10000,
+   "source": "https://www.guinnessworldrecords.com/world-records/107404-largest-salt-hotel"
+  },
+  {
+   "claim": "Blocks are bonded with a paste of ground salt and water that hardens into a cement-like substance",
+   "source": "https://www.guinnessworldrecords.com/world-records/107404-largest-salt-hotel"
+  },
+  {
+   "claim": "Rooms have igloo-style domed salt ceilings",
+   "source": "https://www.jacadatravel.com/latin-america/bolivia/uyuni-salt-flats/accommodation/palacio-de-sal/"
+  },
+  {
+   "claim": "House rule prohibits licking the walls, to prevent their degradation",
+   "source": "https://atlasobscura.com/places/palacio-de-sal"
+  },
+  {
+   "claim": "After each rainy season the hotel loses about 10% of its material and starts a reconstruction process with fresh salt",
+   "value": 10,
+   "source": "https://travelcourier.ca/?p=72439"
+  },
+  {
+   "claim": "Spoken as 'about a tenth' (10%)",
+   "value": 0.1,
+   "derived": true,
+   "source": "https://travelcourier.ca/?p=72439"
+  },
+  {
+   "claim": "The first salt hotel was built in 1993-1995 in the middle of the salt flat; the current largest one was rebuilt at the edge in 2007 (years not spoken)",
+   "value": 1993,
+   "source": "https://en.wikipedia.org/wiki/Palacio_de_Sal"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "slug": "uyuni-salt-hotels",
+ "title": "How the salt hotels of Uyuni were designed",
+ "sentences": [
+  {
+   "text": "Your brief: build a hotel in a white desert, with no trees, no clay, no quarry. Only salt.",
+   "visual": "fast low flight over hexagon salt crust ridges, a jeep zips past, label ONLY SALT"
+  },
+  {
+   "text": "This is the Salar de Uyuni in Bolivia, the biggest salt flat on Earth.",
+   "say": "This is the Salar de Oo-yoo-nee in Bolivia, the biggest salt flat on Earth.",
+   "visual": "rise high over the endless white flat with jeeps, volcano ring on the horizon, label SALAR DE UYUNI"
+  },
+  {
+   "text": "It covers over ten thousand square kilometres, almost three thousand seven hundred metres up.",
+   "visual": "map-like grid lines spread across the flat, altitude bar rises, labels 10,000+ KM2 and ~3,700 M"
+  },
+  {
+   "text": "So you start simple: truck in bricks, cement and timber from far away.",
+   "visual": "a convoy of trucks with bricks and planks crawls across the flat, label THE QUICK PLAN"
+  },
+  {
+   "text": "Small problem. Every load rides for hours, and the bill piles up fast.",
+   "visual": "trucks bounce on and on, a bill stack grows, label THE BILL"
+  },
+  {
+   "text": "Here's the twist. Your building material is already under your feet.",
+   "visual": "camera dives to the crust, the trucks fade, label LOOK DOWN"
+  },
+  {
+   "text": "The crust is solid salt, metres thick in places, and rock hard when it's dry.",
+   "visual": "cutaway of the crust showing thick layered salt, label SOLID SALT"
+  },
+  {
+   "text": "So workers saw it into blocks, about thirty five centimetres long, right where they stand.",
+   "visual": "workers with saws, blocks pop up out of the crust and stack, label ~35 CM BLOCKS"
+  },
+  {
+   "text": "Trouble is, blocks need mortar, and there's no cement out here.",
+   "visual": "walls of loose blocks wobble, a crossed-out cement bag, label NO CEMENT"
+  },
+  {
+   "text": "Easy fix. Grind up more salt, mix it with water, and spread the paste.",
+   "visual": "worker mixes a bucket of salt paste, trowels it on the joints, label SALT + WATER"
+  },
+  {
+   "text": "As it dries, the salt crystallises again and locks the blocks together.",
+   "visual": "close on joints sparkling as crystals grow, walls rise course by course, label LOCKED TIGHT"
+  },
+  {
+   "text": "But there's no timber for roof beams, so the rooms get salt domes, like igloos.",
+   "visual": "domes of salt blocks spiral up and close over the rooms, label SALT DOMES"
+  },
+  {
+   "text": "Now the fun part. The furniture is salt too: beds, tables, chairs, all of it.",
+   "visual": "inside a room, salt bed, table and chairs pop up out of the floor, label SALT FURNITURE"
+  },
+  {
+   "text": "There's even a strict house rule for guests: please don't lick the walls.",
+   "visual": "a sign pops up by the wall, a guest leans in then backs off, label NO LICKING"
+  },
+  {
+   "text": "Gus decides the place needs seasoning, grinds some pepper, and sneezes himself off the dome.",
+   "visual": "Gus on a dome with a pepper grinder, black specks fly, a huge sneeze blasts him off backwards"
+  },
+  {
+   "text": "Trouble is, rain. Each wet season washes away about a tenth of the hotel.",
+   "visual": "rain sheets over the domes, wall tops melt down and shrink, label -10% A YEAR"
+  },
+  {
+   "text": "So every year, crews cut fresh blocks and patch it all back.",
+   "visual": "workers carry new white blocks, the melted courses refill, label RE-SALTED"
+  },
+  {
+   "text": "For the grand finale, the biggest one used about a million blocks, ten thousand tonnes of salt.",
+   "visual": "golden hour rising orbit over the full salt hotel, block counter, labels 1,000,000 BLOCKS and 10,000 T"
+  },
+  {
+   "text": "And that, my friend, is how you design the Uyuni salt hotels in Bolivia.",
+   "say": "And that, my friend, is how you design the Oo-yoo-nee salt hotels in Bolivia.",
+   "visual": "golden reveal of the domed salt hotel on the mirror-white flat, title SALT HOTELS, sub Salar de Uyuni, Bolivia"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the salt in front of the hotel, facing camera, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}
