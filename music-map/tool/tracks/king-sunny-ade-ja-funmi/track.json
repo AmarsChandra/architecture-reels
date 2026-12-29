@@ -1,0 +1,23 @@
+{
+  "title": "Ja Funmi",
+  "artist": "King Sunny Ade",
+  "label": "Mango",
+  "year": "1982",
+  "genre": "Afrobeat",
+  "country": "Nigeria",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Talking drums rolling through a Lagos night.",
+  "deezer_url": "https://www.deezer.com/track/1762364957",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1990-10-26",
+  "target": [
+    3547,
+    1900
+  ]
+}
