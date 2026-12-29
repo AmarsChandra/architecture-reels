@@ -1,0 +1,24 @@
+{
+  "title": "Lucretia My Reflection",
+  "artist": "The Sisters Of Mercy",
+  "label": "Merciful Release",
+  "year": "1987",
+  "genre": "Post Punk",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/112715670",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock",
+    "Hard Rock"
+  ],
+  "_deezer_release_date": "2015-09-25",
+  "target": [
+    3130,
+    828
+  ]
+}
