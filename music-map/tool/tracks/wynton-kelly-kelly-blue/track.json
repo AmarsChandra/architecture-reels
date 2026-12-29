@@ -1,0 +1,23 @@
+{
+  "title": "Kelly Blue",
+  "artist": "Wynton Kelly",
+  "label": "Riverside",
+  "year": "1959",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2150434",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2008-01-01",
+  "target": [
+    6615,
+    1324
+  ]
+}
