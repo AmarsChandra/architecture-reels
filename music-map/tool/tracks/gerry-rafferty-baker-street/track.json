@@ -1,0 +1,23 @@
+{
+  "title": "Baker Street",
+  "artist": "Gerry Rafferty",
+  "label": "United Artists",
+  "year": "1978",
+  "genre": "Folk",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Saxophone echoing down a rainy London street.",
+  "deezer_url": "https://www.deezer.com/track/3169189",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "1989-07-24",
+  "target": [
+    6206,
+    1060
+  ]
+}
