@@ -1,0 +1,24 @@
+{
+  "title": "Remember Summer Days",
+  "artist": "Anri",
+  "label": "For Life",
+  "year": "1983",
+  "genre": "City Pop",
+  "country": "Japan",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Convertible on a coastal road, sun in the mirror.",
+  "deezer_url": "https://www.deezer.com/track/951927482",
+  "video_url": "",
+  "_deezer_genres": [
+    "Asian Music",
+    "Folk"
+  ],
+  "_deezer_release_date": "2011-07-27",
+  "target": [
+    2959,
+    2343
+  ]
+}
