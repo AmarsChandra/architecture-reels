@@ -1,0 +1,23 @@
+{
+  "title": "Knock On Wood",
+  "artist": "Amii Stewart",
+  "label": "Ariola",
+  "year": "1979",
+  "genre": "Disco",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Strobe light flickering in a hall of mirrors.",
+  "deezer_url": "https://www.deezer.com/track/10370275",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2011-01-17",
+  "target": [
+    3149,
+    3028
+  ]
+}
