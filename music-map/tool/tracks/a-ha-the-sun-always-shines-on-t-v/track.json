@@ -1,0 +1,23 @@
+{
+  "title": "The Sun Always Shines on T.V.",
+  "artist": "a-ha",
+  "label": "Warner Bros.",
+  "year": "1985",
+  "genre": "Synth-pop",
+  "country": "Norway",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/664115",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2007-01-29",
+  "target": [
+    7998,
+    1171
+  ]
+}
