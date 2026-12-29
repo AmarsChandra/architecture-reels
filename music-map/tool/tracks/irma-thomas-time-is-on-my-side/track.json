@@ -1,0 +1,23 @@
+{
+  "title": "Time Is On My Side",
+  "artist": "Irma Thomas",
+  "label": "Imperial",
+  "year": "1964",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/11219987",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2011-05-06",
+  "target": [
+    6478,
+    2822
+  ]
+}
