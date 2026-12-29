@@ -54,7 +54,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const s = 0.8 + rh() * 0.9; cones.push({ p: [x, 2.6 * s, z], s: [s, s, s] }); trunks.push({ p: [x, 0.6 * s, z], s: [0.5 * s, 1.2 * s, 0.5 * s] });
     }
     instGeo(scene, new THREE.ConeGeometry(2.2, 5.5, 7), kit.mat(0x3f6f4a), cones); instBoxes(scene, kit.mat(0x6b4f36), trunks); }
-  for (const [x, z] of [[HL + 10, -20], [HL + 48, -18], [HL + 50, 26], [-HL - 8, 18], [-HL - 6, -18]]) pine(kit, scene, x, z, 1.1);
+  for (const [x, z] of [[HL + 10, -20], [HL + 48, -18], [HL + 50, 26], [-HL - 12, 26], [-HL - 6, -18]]) pine(kit, scene, x, z, 1.1);
 
   // parked and moving cars
   const parked = [];

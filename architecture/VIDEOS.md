@@ -1,6 +1,6 @@
 # All videos
 
-504 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+505 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -507,4 +507,5 @@
 | [Zeitz MOCAA (Zeitz Museum of Contemporary Art Africa)](videos/zeitz-mocaa.mp4) | Cape Town | 2017 | 79 s | [source](buildings/zeitz-mocaa/) |
 | [Zhangjiajie Grand Canyon Glass Bridge](videos/zhangjiajie-glass-bridge.mp4) | Zhangjiajie (Hunan, China) | 2016 | 79 s | [source](buildings/zhangjiajie-glass-bridge/) |
 | [Zollverein Coal Mine, Shaft XII](videos/zollverein-shaft-xii.mp4) | Essen | 1932 | 80 s | [source](buildings/zollverein-shaft-xii/) |
+| [Zytglogge](videos/zytglogge-bern.mp4) | Bern | 1530 | 79 s | [source](buildings/zytglogge-bern/) |
 | [Øresund Bridge (Øresund Fixed Link: bridge, Peberholm island and Drogden tunnel)](videos/oresund-bridge.mp4) | Copenhagen (Denmark) - Malmö (Sweden) | 2000 | 80 s | [source](buildings/oresund-bridge/) |

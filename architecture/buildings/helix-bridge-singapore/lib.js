@@ -10,7 +10,7 @@ export const DECK_Y = 10, X0 = -140, X1 = 140, HW = 3;            // deck top, e
 export const SPANS = [44, 64, 64, 64, 44];                        // five spans, 280 m in all
 export const PIER_X = []; { let x = X0; for (let i = 0; i < 4; i++) { x += SPANS[i]; PIER_X.push(x); } }
 export const AX_Y = DECK_Y + 2.2;                                 // helix axis height
-export const RA = 5.4, RB = 4.7, PITCH = 20;                      // major / minor helix radius, pitch (visual)
+export const RA = 5.4, RB = 4.7, PITCH = 12;                      // major / minor helix radius, pitch (visual)
 
 // point on a helix at x: dir = +1 major, -1 minor (opposite hand)
 export function helixPt(x, r, dir, phase = 0) {
@@ -117,21 +117,25 @@ export function skyline(parent, rects, material, seed = 3) {
 // low-poly otter, sitting upright, facing +x. userData.arm = pivot that holds things
 export function otter(kit, parent) {
   const g = new THREE.Group();
-  const brown = kit.mat(0x7a5232), belly = kit.mat(0xc9a27a), dark = kit.mat(0x2a1c12);
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.55, 4, 10), brown); body.position.y = 0.55; body.castShadow = true;
-  const bel = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), belly); bel.scale.set(0.6, 1.4, 1); bel.position.set(0.12, 0.55, 0);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), brown); head.position.set(0.05, 1.12, 0); head.castShadow = true;
-  const snout = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), belly); snout.position.set(0.22, 1.07, 0);
-  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), dark); nose.position.set(0.33, 1.1, 0);
+  const brown = kit.mat(0x5e3d24), belly = kit.mat(0xcdb08a), dark = kit.mat(0x1a120c);
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.75, 4, 10), brown); body.position.set(-0.05, 0.55, 0); body.rotation.z = 0.12; body.castShadow = true;
+  const bel = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), belly); bel.scale.set(0.55, 2.0, 0.9); bel.position.set(0.09, 0.72, 0);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), brown); head.scale.set(1.35, 0.85, 1.0); head.position.set(0.04, 1.2, 0); head.castShadow = true;
+  const snout = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), belly); snout.scale.set(1.2, 0.75, 1.1); snout.position.set(0.22, 1.16, 0);
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), dark); nose.position.set(0.33, 1.19, 0);
   for (const s of [1, -1]) {
-    const e = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), dark); e.position.set(0.2, 1.2, 0.1 * s); g.add(e);
-    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), brown); ear.position.set(0.0, 1.3, 0.15 * s); g.add(ear);
+    const e = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), dark); e.position.set(0.16, 1.26, 0.085 * s); g.add(e);
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 5), brown); ear.scale.set(0.6, 1, 1); ear.position.set(-0.04, 1.29, 0.13 * s); g.add(ear);
+    for (const k of [-1, 1]) kit.rod(g, [0.27, 1.14, 0.06 * s], [0.34, 1.13 + 0.03 * k, 0.24 * s], 0.006, 0xeeeeee);
   }
-  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.8, 8), brown); tail.rotation.z = Math.PI / 2 + 0.3; tail.position.set(-0.55, 0.2, 0);
-  const arm = new THREE.Group(); arm.position.set(0.15, 0.8, 0); g.add(arm);
-  const fore = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.32, 3, 6), brown); fore.position.set(0, 0.18, 0); arm.add(fore);
+  const tailGeo = new THREE.ConeGeometry(0.13, 1.0, 8); tailGeo.rotateZ(Math.PI / 2);
+  const tail = new THREE.Mesh(tailGeo, brown); tail.position.set(-0.62, 0.12, 0); tail.castShadow = true;
+  for (const s of [1, -1]) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), brown); f.scale.set(1.6, 0.5, 1); f.position.set(0.12, 0.05, 0.12 * s); g.add(f); }
+  const arm = new THREE.Group(); arm.position.set(0.12, 0.88, 0.1); g.add(arm);
+  const fore = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.3, 3, 6), brown); fore.position.set(0, 0.17, 0); arm.add(fore);
+  const tip = new THREE.Object3D(); tip.position.set(0, 0.42, 0); arm.add(tip);
   g.add(body, bel, head, snout, nose, tail);
-  g.userData.arm = arm; parent.add(g); return g;
+  g.userData.arm = arm; g.userData.tip = tip; parent.add(g); return g;
 }
 
 // flat card with text drawn on it (a mesh, not an overlay sprite)

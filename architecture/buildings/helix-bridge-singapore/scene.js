@@ -36,18 +36,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   skyline(scene, [[-520, -300, -190, 420, 28, 12, 70, 0.7], [190, -300, 520, 420, 28, 12, 90, 0.7]], bldM, 9);
   skyline(scene, [[-300, 480, 300, 900, 34, 10, 50, 0.6]], bldM, 13);
   // promenade trees, lamps, benches along both quays
-  for (const sx of [-1, 1]) for (let z = -255; z < 420; z += 7) {
-    const x = sx * (158 + ((Math.round(z) * 7) % 3));
-    kit.tree(scene, [x, 2.5, z], 1.6 + (((z * 13) % 5) + 5) % 5 * 0.12);
+  for (const sx of [-1, 1]) for (let z = -255; z < 420; z += 5) {
+    const x = sx * (154 + ((Math.round(z) * 7) % 2));
+    kit.tree(scene, [x, 2.5, z], 1.5 + (((z * 13) % 5) + 5) % 5 * 0.12);
+    kit.tree(scene, [sx * (166 + (z % 3)), 2.5, z + 3.5], 1.9);
   }
   const lampG = [];
-  for (const sx of [-1, 1]) for (let z = -255; z < 420; z += 9) { lampG.push(boxGeo(0.18, 5, 0.18, sx * 153.2, 2.5, z)); lampG.push(boxGeo(0.9, 0.25, 0.4, sx * 152.9, 7.5, z)); }
+  for (const sx of [-1, 1]) for (let z = -255; z < 420; z += 9) { lampG.push(boxGeo(0.18, 5, 0.18, sx * 151.6, 2.5, z + 4)); lampG.push(boxGeo(0.9, 0.25, 0.4, sx * 151.3, 7.5, z + 4)); }
   merged(kit, scene, lampG, 0x4a5058);
   const lampHeadM = kit.mat(0xfff1c8, { unique: true, emissive: 0xfff1c8, emissiveIntensity: 0.2 });
-  const lh = []; for (const sx of [-1, 1]) for (let z = -255; z < 420; z += 9) lh.push(boxGeo(0.7, 0.12, 0.3, sx * 152.9, 7.38, z));
+  const lh = []; for (const sx of [-1, 1]) for (let z = -255; z < 420; z += 9) lh.push(boxGeo(0.7, 0.12, 0.3, sx * 151.3, 7.38, z + 4));
   merged(kit, scene, lh, 0, { material: lampHeadM, cast: false });
-  const benchG = []; for (const sx of [-1, 1]) for (let z = -250; z < 420; z += 18) { benchG.push(boxGeo(0.6, 0.45, 2.2, sx * 155.2, 2.5, z + 4)); }
+  const benchG = []; for (const sx of [-1, 1]) for (let z = -250; z < 420; z += 18) { benchG.push(boxGeo(0.6, 0.45, 2.2, sx * 157.5, 2.5, z + 4)); benchG.push(boxGeo(2.4, 2.6, 2.4, sx * 161, 2.5, z + 11)); }
   merged(kit, scene, benchG, 0xb98b4e);
+  const tileG = []; for (const sx of [-1, 1]) for (let z = -255; z < 420; z += 1.6) tileG.push(boxGeo(13, 0.04, 0.7, sx * 157, 2.5, z));
+  merged(kit, scene, tileG, 0x6f655a, { cast: false });
+  const bedG = []; for (const sx of [-1, 1]) for (let z = -255; z < 420; z += 5) bedG.push(boxGeo(1.6, 0.35, 1.6, sx * (154 + ((Math.round(z) * 7) % 2)), 2.5, z));
+  merged(kit, scene, bedG, 0x5f8f3f, { cast: false });
   // railings at the quay edge
   const qr = []; for (const sx of [-1, 1]) { qr.push(boxGeo(0.1, 0.1, 3000, sx * 150.2, 3.6, 0)); for (let z = -1500; z < 1500; z += 3) qr.push(boxGeo(0.08, 1.1, 0.08, sx * 150.2, 2.5, z)); }
   merged(kit, scene, qr, 0x6d747c);
@@ -88,7 +93,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const grow = (o, k) => { o.m.visible = k > 0.001; o.m.geometry.setDrawRange(0, Math.floor(o.n * clamp(k) / 6) * 6); };
   // night light strips along the outer helix
   const strips = [-0.2, 0, 0.2].map(ph => {
-    const g = helixTube(RA + 0.2, 1, ph, 0.07, X0, X1, 3, 4);
+    const g = helixTube(RA + 0.22, 1, ph, 0.12, X0, X1, 3, 4);
     g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
     const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true })); m.visible = false; scene.add(m); return m;
   });
@@ -112,7 +117,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const PL = 3.6, panelX = []; for (let x = X0 + PL / 2; x < X1; x += PL + 0.3) panelX.push(x);
   const arc = (r) => new THREE.CylinderGeometry(r, r, PL, 10, 1, true, Math.PI / 2 - 0.95, 1.9).rotateZ(Math.PI / 2);
   const glassM = new THREE.MeshStandardMaterial({ color: 0x9fd0e8, transparent: true, opacity: 0.55, roughness: 0.15, metalness: 0.2, side: THREE.DoubleSide, emissive: 0xbfe8ff, emissiveIntensity: 0 });
-  const meshM = new THREE.MeshStandardMaterial({ color: 0x7d858d, transparent: true, opacity: 0.8, roughness: 0.6, metalness: 0.4, side: THREE.DoubleSide, emissive: 0xffe0b0, emissiveIntensity: 0 });
+  const meshM = new THREE.MeshStandardMaterial({ color: 0xb4bbc2, transparent: true, opacity: 0.7, roughness: 0.6, metalness: 0.4, side: THREE.DoubleSide, emissive: 0xffe0b0, emissiveIntensity: 0 });
   const panelsG = new THREE.InstancedMesh(arc(3.7), glassM, panelX.length), panelsM = new THREE.InstancedMesh(arc(3.75), meshM, panelX.length);
   panelsG.castShadow = panelsM.castShadow = true; scene.add(panelsG, panelsM);
   const _E = new THREE.Euler();
@@ -143,7 +148,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   // steel mountain on a barge (S2, S8)
   const BARGE = V(-42, 0, 32);
-  kit.box(scene, [26, 1.6, 14], 0x5a6068, [BARGE.x, -0.4, BARGE.z]);
+  const barge = kit.box(scene, [26, 1.6, 14], 0x5a6068, [BARGE.x, -0.4, BARGE.z]);
   const plates = []; { const r = rng(4); let n = 0; for (let lay = 0; lay < 14; lay++) { const w = 12 - lay * 0.8; for (let i = 0; i < 14 - lay; i++) { plates.push([BARGE.x + (r() - 0.5) * w * 1.5, 1.2 + lay * 0.9, BARGE.z + (r() - 0.5) * w * 0.8, r() * 3, n++]); } } }
   const NPl = plates.length;
   const plateM = new THREE.InstancedMesh(new THREE.BoxGeometry(5, 0.6, 1.8), kit.mat(0x8e959c, { metalness: 0.4, roughness: 0.5 }), NPl); plateM.castShadow = true; scene.add(plateM);
@@ -154,13 +159,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const mkBoat = (col) => { const g = new THREE.Group(); kit.box(g, [2.6, 1.2, 9], col, [0, -0.3, 0]); kit.box(g, [2.2, 1.3, 5], 0xf4efe4, [0, 0.9, -0.5]); kit.box(g, [2.6, 0.15, 6], 0x9b3b2a, [0, 2.2, -0.5]); for (const z of [-2.5, 1.5]) for (const s of [-1, 1]) kit.box(g, [0.12, 1.3, 0.12], 0x3a3f47, [s * 1.1, 0.9, z]); scene.add(g); return g; };
   [[-120, 1], [-60, -1], [12, 1], [70, -1], [125, 1], [-100, -1], [40, 1]].forEach(([x, d], n) => boats.push({ g: mkBoat([0xe86a5c, 0x4f8fd6, 0xf2c14e, 0x6cc3a0][n % 4]), x, d, z0: n * 83, v: 4 + (n % 3) }));
   // hook boats: close lane beside the west quay, coming toward the camera
-  const hookBoats = []; for (let n = 0; n < 6; n++) hookBoats.push({ g: mkBoat([0xf2c14e, 0x4f8fd6, 0xe86a5c][n % 3]), z0: -60 - n * 34 });
+  const hookBoats = []; for (let n = 0; n < 10; n++) hookBoats.push({ g: mkBoat([0xf2c14e, 0x4f8fd6, 0xe86a5c, 0x6cc3a0][n % 4]), z0: -40 - n * 22, x: n % 2 ? -144.5 : -137 });
   const buoyG = []; for (let z = -250; z < 0; z += 12) buoyG.push(new THREE.CylinderGeometry(0.4, 0.5, 1.2, 8).translate(-141 + (z % 24 ? 1.5 : 0), 0.4, z));
   merged(kit, scene, buoyG, 0xf08a4b);
 
   // people ---------------------------------------------------------------
   const rP = rng(8), mk = n => personArms(kit, scene, n);
-  const quay = []; for (let n = 0; n < 34; n++) quay.push({ p: mk(n), x: (n % 2 ? -1 : 1) * (154.5 + (n % 3) * 1.4), z0: -250 + rP() * 600, v: (n % 4 < 2 ? 1 : -1) * (1.1 + rP() * 0.5) });
+  const quay = []; for (let n = 0; n < 60; n++) quay.push({ p: mk(n), x: (n % 2 ? -1 : 1) * (152.6 + (n % 4) * 1.6), z0: -250 + rP() * 600, v: (n % 4 < 2 ? 1 : -1) * (1.1 + rP() * 0.5) });
   const walkers = []; for (let n = 0; n < 34; n++) walkers.push({ p: mk(n + 3), z: -2.1 + (n % 4) * 1.4, x0: X0 + 4 + rP() * 272, v: (n % 2 ? 1 : -1) * (1.0 + rP() * 0.4) });
   const sag = []; for (let n = 0; n < 16; n++) sag.push({ p: mk(n + 1), z: -2 + (n % 4) * 1.3, x: -26 + n * 3.4 });
   const sunGroup = []; for (let n = 0; n < 7; n++) sunGroup.push({ p: mk(n + 2), x: 14 + n * 1.9, z: -1.8 + (n % 3) * 1.6 });
@@ -192,7 +197,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.6, 0), kit.mat(0x8a8378)); rock.scale.set(1.3, 0.55, 1.1); rock.position.copy(ROCK); rock.castShadow = rock.receiveShadow = true; scene.add(rock);
   const rock2 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.1, 0), kit.mat(0x7a7468)); rock2.scale.set(1.2, 0.5, 1); rock2.position.copy(ROCK).add(V(-2.2, 0, 0.8)); scene.add(rock2);
   const ott = otter(kit, scene); ott.scale.setScalar(1.25); ott.position.copy(ROCK).add(V(0, 0.75, 0));
-  const card = textCard(ott.userData.arm, '10', 0.62, 0.46); card.position.set(0.05, 0.5, 0);
+  const card = textCard(scene, '10', 1.0, 0.75); card.visible = false;
+  const waiting = []; for (let n = 0; n < 10; n++) waiting.push({ p: mk(n + 6), x: -148 + (n % 5) * 1.3, z: -3.5 + (n / 5 | 0) * 2.2 + (n % 2) * 0.6 });
   const ENDPOD = POD[0], GE = V(ENDPOD.x + 0.6, Y + 1.15, PZ + PRZ - 0.05);     // Gus on the outer rail of the first pod
 
   // bubbles & labels
@@ -228,7 +234,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (!savedBg) setGolden(gk);
     hemi.intensity = (1.5 - 0.5 * gk) * (1 - 0.75 * nightK) * (1 - 0.35 * rainK) * (1 + 0.25 * hotK);
     sun.intensity = 2.6 * (1 - 0.9 * nightK) * (1 - 0.6 * rainK) * (1 + 0.3 * hotK);
-    bldM.emissiveIntensity = bldM2.emissiveIntensity = nightK * 0.55; lampHeadM.emissiveIntensity = 0.2 + nightK * 2;
+    bldM.emissiveIntensity = bldM2.emissiveIntensity = nightK * 0.22; lampHeadM.emissiveIntensity = 0.2 + nightK * 2;
     minorM.emissiveIntensity = nightK * 0.9; steelM.emissiveIntensity = 0;
     glassM.emissiveIntensity = nightK * 0.5; meshM.emissiveIntensity = nightK * 0.35;
     girderM.emissiveIntensity = t >= T0(2) && t < T0(3) ? 0.2 + 0.12 * Math.sin(t * 9) : 0;
@@ -261,7 +267,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const sagK = t >= T0(4) && t < T0(5) + 0.4 ? prog(t, T0(4) + 0.5, 1.2, ease.out) * (1 - prog(t, T0(5) + 0.2, 0.4)) : 0;
     const wob = sagK * (1 + 0.18 * Math.sin((t - T0(4)) * 7));
     if (sagK > 0.001) {
-      const A = 1.9 * wob, TW = 0.5 * wob;
+      const A = 3.6 * wob, TW = 0.5 * wob;
       const fn = (x, y, z, out) => {
         const s = spanSag(x), ang = TW * s, dy = y - AX_Y, c = Math.cos(ang), sn = Math.sin(ang), st = 1 + 0.12 * s * wob;
         out.set(x, AX_Y + (dy * c - z * sn) * st - A * s, (dy * sn + z * c) * st);
@@ -308,7 +314,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       m.visible = nightK > 0.01;
       if (!m.visible) return;
       const pos = m.geometry.attributes.position, c = m.geometry.attributes.color;
-      for (let i = 0; i < pos.count; i++) { const h = ((pos.getX(i) / 70 - t * 0.5) % 1 + 1) % 1; col.setHSL(h, 0.9, 0.6); c.setXYZ(i, col.r * nightK, col.g * nightK, col.b * nightK); }
+      for (let i = 0; i < pos.count; i++) { const h = ((pos.getX(i) / 70 - t * 0.5) % 1 + 1) % 1; col.setHSL(h, 1.0, 0.5); c.setXYZ(i, col.r * nightK, col.g * nightK, col.b * nightK); }
       c.needsUpdate = true;
     });
 
@@ -331,7 +337,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // boats
     boats.forEach(b => { const z = -240 + (((b.z0 + b.d * b.v * t) % 480) + 480) % 480; b.g.position.set(b.x, 0, z); b.g.rotation.y = b.d > 0 ? 0 : Math.PI; });
-    hookBoats.forEach((b, n) => { b.g.visible = t < T0(1); b.g.position.set(-136 - (n % 2) * 3, 0.1 + 0.15 * Math.sin(t * 3 + n), b.z0 - 7 * t); b.g.rotation.y = Math.PI; b.g.rotation.z = 0.05 * Math.sin(t * 2 + n); });
+    hookBoats.forEach((b, n) => { b.g.visible = t < T0(1); b.g.position.set(b.x, 0.1 + 0.15 * Math.sin(t * 3 + n), b.z0 - 7 * t); b.g.rotation.y = Math.PI; b.g.rotation.z = 0.05 * Math.sin(t * 2 + n); });
 
     // ---- people ----
     quay.forEach((o, n) => { o.p.visible = t < T0(1) || t >= T0(13); const z = -250 + (((o.z0 + o.v * t + 250) % 640) + 640) % 640; o.p.position.set(o.x, 2.7 + Math.abs(Math.sin(t * 7 + n)) * 0.05, z); o.p.rotation.y = o.v > 0 ? -Math.PI / 2 : Math.PI / 2; });
@@ -345,7 +351,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     });
     sag.forEach((o, n) => {
       o.p.visible = t >= T0(4) && t < T0(5) + 0.4;
-      const A = 1.9 * wob; o.p.position.set(o.x + 0.4 * (t - T0(4)), Y - A * spanSag(o.x) + 0.02, o.z); faceX(o.p, 1);
+      const A = 3.6 * wob; o.p.position.set(o.x + 0.4 * (t - T0(4)), Y - A * spanSag(o.x) + 0.02, o.z); faceX(o.p, 1);
       o.p.userData.pose(sagK > 0.5 && n % 2 ? 0.8 + 0.2 * Math.sin(t * 9 + n) : 0, 0);
     });
     sunGroup.forEach((o, n) => {
@@ -370,7 +376,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // ---- Gus ----
     gus.visible = false; gus.rotation.set(0, 0, 0); gus.userData.flap(t, false);
-    ribbon.visible = false; ott.visible = t >= T0(11);
+    ribbon.visible = false; ott.visible = t >= T0(11); card.visible = false;
+    barge.visible = (t >= T0(2) && t < T0(3) + 0.5) || (t >= T0(8) && t < T0(9));
+    waiting.forEach((o, n) => { o.p.visible = t < T0(2); o.p.position.set(o.x, Y, o.z); o.p.rotation.y = 0.3 * Math.sin(n); o.p.userData.pose(n % 4 === 1 ? 0.3 + 0.2 * Math.sin(t * 4 + n) : 0, 0); });
     const arm = ott.userData.arm;
     arm.rotation.set(0, 0, 0); card.rotation.set(0, 0, 0);
     if (t >= T0(12) && t < T0(13)) {
@@ -386,12 +394,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       // otter lifts the card, upside down
       const tc = at(/^score/i, T0(12)) ?? T0(12) + 5.2;
       const lift = prog(t, tc - 0.9, 0.5, ease.back);
-      arm.rotation.z = lift * 2.2; card.rotation.z = Math.PI;
-      ott.rotation.y = -0.9;
+      arm.rotation.z = lift * 2.4;
+      ott.rotation.y = -0.75; ott.updateMatrixWorld(true);
+      if (lift > 0.01) { card.visible = true; ott.userData.tip.getWorldPosition(card.position); card.position.y += 0.3; card.scale.setScalar(Math.max(0.01, lift)); }
     } else if (t >= T0(16)) {
       gus.visible = true; const k = prog(t, T0(16) - 0.05, 0.6, ease.out);
       gus.position.copy(GE).add(V(lerp(2.5, 0, k), lerp(2.2, 0, k), lerp(1.5, 0, k)));
-      const c = camera.position; gus.rotation.y = Math.atan2(-(c.z - gus.position.z), c.x - gus.position.x) + 0.5 + 0.1 * Math.sin(t * 3.1);
+
       const hop = t > T0(16) + 1.3 ? Math.abs(Math.sin((t - T0(16) - 1.3) * 4.2)) * 0.06 : 0; gus.position.y += hop;
       gus.userData.flap(t, k < 0.98);
     }
@@ -401,16 +410,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera));
   // S0 hook: skim low beside the west quay past oncoming boats, then swing out toward the empty gap
   dir.follow(0, (t, u) => {
-    const sw = prog(t, 2.6, 3.0, ease.inOut);
-    const z = -235 + 30 * t;
-    const pos = V(lerp(-145.5, -132, sw), lerp(2.6, 15, sw), z);
-    const yaw = 0.35 * Math.sin(t * 2.2);
-    const near = V(pos.x - 3 + Math.sin(yaw) * 6, 2.2, z + 14);
-    const look = near.lerp(V(-30, Y, 0), sw);
+    const sw = prog(t, 3.2, 2.6, ease.inOut);
+    const z = -250 + 36 * t;
+    const pos = V(lerp(-158.6, -146, sw), lerp(3.9, 14, sw), z);
+    const yaw = 0.45 * Math.sin(t * 2.4);
+    const near = V(pos.x + Math.sin(yaw) * 6, 3.0, z + 12);
+    const look = near.lerp(V(-128, Y - 2, 0), sw);
     return { pos: pos.toArray(), look: look.toArray() };
   });
   // S1 girder slams across
-  dir.add({ t0: T0(1), from: { pos: [-95, 30, 85], look: [-10, 6, 0] }, to: { pos: [-60, 22, 62], look: [0, 7, 0] }, drift: 0.22 });
+  dir.add({ t0: T0(1), from: { pos: [-75, 5, 36], look: [-30, Y - 2, 0] }, to: { pos: [-38, 9, 17], look: [0, Y - 1, 0] }, drift: 0.45, push: 0.1 });
   // S2 steel mountain + trudging walkers
   dir.add({ t0: T0(2), from: { pos: [-82, Y + 8, 62], look: [-42, Y - 1, 18] }, to: { pos: [-62, Y + 4, 50], look: [-40, Y, 14] }, drift: 0.25 });
   // S3 chase the winding front of the first spiral
@@ -420,7 +429,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [cx, AX_Y + 2.5, 14], look: [cx + 12, AX_Y - 1, 0] };
   });
   // S4 sag at mid-span, low from the water side
-  dir.add({ t0: T0(4), from: { pos: [18, Y - 2, 30], look: [-2, Y - 1, 0] }, to: { pos: [10, Y - 1, 22], look: [-4, Y - 1, 0] }, drift: 0.2 });
+  dir.follow(T0(4), (t, u) => { const x = lerp(26, -8, ease.cruise(u)); return { pos: [x, Y - 1.5, 21], look: [x - 9, Y - 2.5, 0] }; });
   // S5 follow the second spiral winding in from the east
   dir.follow(T0(5), (t, u) => {
     const kB = prog(t, T0(5) + 0.25, D(5) * 0.8, ease.inOut), fx = lerp(X1, X0, kB);
@@ -440,35 +449,35 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S8 the steel pile shrinks
   dir.add({ t0: T0(8), from: { pos: [-12, 20, 66], look: [-42, 7, 28] }, to: { pos: [-22, 15, 54], look: [-42, 6, 28] }, drift: 0.25 });
   // S9 sun then rain, orbiting a group on the deck
-  dir.add({ t0: T0(9), orbit: { center: [20, Y + 1.4, 0], radius: 9, radius2: 7, height: 1.6, height2: 1.0, a0: 0.9, a1: -0.4, lookY: 0.4 }, push: 0 });
+  dir.add({ t0: T0(9), orbit: { center: [20, Y + 1.2, 0], radius: 3.4, radius2: 2.6, height: 0.6, height2: 0.4, a0: 2.2, a1: 0.6, lookY: 0.3 }, push: 0 });
   // S10 canopy panels flip in overhead
   dir.follow(T0(10), (t, u) => {
     const x = lerp(-34, -14, ease.cruise(u));
     return { pos: [x, Y + 1.6, -1.4], look: [x + 10, Y + 3.6, 0.8] };
   });
   // S11 pods slide out, people fill one
-  dir.add({ t0: T0(11), from: { pos: [82, Y + 10, 36], look: [50, Y + 1, 8] }, to: { pos: [66, Y + 5, 27], look: [50, Y + 1, 9] }, drift: 0.2 });
+  dir.add({ t0: T0(11), from: { pos: [74, Y + 5, 27], look: [50, Y + 1, 8] }, to: { pos: [60, Y + 2.8, 19.5], look: [49, Y + 1, 9] }, drift: 0.35 });
   // S12 Gus's ribbon routine, then whip down to the otter judge
   dir.follow(T0(12), (t, u) => {
     const to = (at(/^otter/i, T0(12)) ?? T0(12) + 4.2) - 0.3;
     const k = prog(t, to, 0.6, ease.inOut), lt = t - T0(12);
     const g = GAG_P;
-    const posA = V(g.x + 2.4 + 0.25 * lt, g.y + 1.5, g.z + 3.4 - 0.1 * lt), lookA = V(g.x, g.y + 1.0, g.z);
+    const posA = V(g.x + 1.6 + 0.12 * lt, g.y + 0.9, g.z + 2.3 - 0.05 * lt), lookA = V(g.x, g.y + 1.25, g.z);
     const posB = V(ROCK.x + 2.8 - 0.2 * (t - to), 2.4, ROCK.z + 3.2), lookB = V(ROCK.x, 1.8, ROCK.z);
     return { pos: posA.lerp(posB, k).toArray(), look: lookA.lerp(lookB, k).toArray() };
   });
   // S13 crowds stream on, high pass
-  dir.add({ t0: T0(13), from: { pos: [-125, 42, 75], look: [-20, Y, 0] }, to: { pos: [-60, 30, 55], look: [10, Y, 0] }, drift: 0.15, push: 0 });
+  dir.follow(T0(13), (t, u) => { const x = lerp(-128, -84, ease.cruise(u)); return { pos: [x, Y + 4.5, 15], look: [x + 16, Y + 1, -1] }; });
   // S14 night: track alongside the glowing outer helix
   dir.follow(T0(14), (t, u) => {
     const x = lerp(-80, -30, ease.cruise(u));
     return { pos: [x, AX_Y + 2, 13], look: [x + 14, AX_Y, 0] };
   });
   // S15 golden hero
-  dir.add({ t0: T0(15), from: { pos: [-120, 34, 120], look: [0, Y + 8, -20] }, to: { pos: [-80, 22, 80], look: [0, Y + 6, -20] }, push: 0, drift: 0.3 });
+  dir.add({ t0: T0(15), from: { pos: [-42, 15, 28], look: [12, Y + 5, -6] }, to: { pos: [-26, 12.5, 20], look: [12, Y + 4, -6] }, push: 0, drift: 0.3 });
   // S16 move in beside Gus on the pod rail; he sits low in frame and faces the lens
   dir.follow(T0(16), (t, u) => {
-    const k = ease.cruise(u), dist = lerp(5.6, 5.0, k), ang = lerp(0.75, 0.25, k);
+    const k = ease.cruise(u), dist = lerp(5.2, 4.6, k), ang = lerp(0.95, 0.15, k);
     const pos = V(GE.x + Math.sin(ang) * dist, GE.y + lerp(1.1, 0.95, k), GE.z + Math.cos(ang) * dist);
     const g = GE.clone().add(V(0, 0.45, 0));
     const dv = g.clone().sub(pos).normalize(), ax = dv.clone().cross(V(0, 1, 0)).normalize();
@@ -476,7 +485,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: pos.toArray(), look: pos.clone().addScaledVector(dv, 10).toArray() };
   });
 
-  dir.punch([T0(3), T0(6), at(/^280/, T0(1)), at(/^650/, T0(8)), at(/^fifth/i, T0(8)), at(/^hundred/i, T0(11)), at(/^2010/, T0(13)), at(/^16/, T0(13)), at(/^upside/i, T0(12)), T0(15) + 0.6].filter(x => x != null).map(t => ({ t, amount: 6 })));
+  dir.punch([T0(3), T0(6), at(/^280/, T0(1)), at(/^650/, T0(8)), at(/^fifth/i, T0(8)), at(/^(hundred|100)/i, T0(11)), at(/^2010/, T0(13)), at(/^16/, T0(13)), at(/^upside/i, T0(12)), T0(15) + 0.6].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // ---------------- post-camera: HUD labels, bubbles ----------------
   const fwd = V(0, 0, 0), upV = V(0, 0, 0), rightV = V(0, 0, 0);
@@ -498,11 +507,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     H(lbl5, (at(/^five/i, T0(7)) ?? T0(7) + 3) - 0.1, T0(8), 0.18, 0.06);
     H(lblFifth, (at(/^fifth/i, T0(8)) ?? T0(8) + 1) - 0.1, T0(9), 0.17, 0.045);
     H(lbl650, at(/^650/, T0(8)) ?? T0(8) + 2.5, T0(9), 0.28, 0.06);
-    H(lbl100, (at(/^hundred/i, T0(11)) ?? T0(11) + 4) - 0.2, T0(12), 0.18, 0.05);
+    H(lbl100, (at(/^(hundred|100)/i, T0(11)) ?? T0(11) + 4) - 0.2, T0(12), 0.18, 0.05);
     H(lbl2010, at(/^2010/, T0(13)) ?? T0(13) + 1.2, T0(14), 0.17, 0.06);
     H(lbl16k, at(/^16/, T0(13)) ?? T0(13) + 2.5, T0(14), 0.29, 0.06);
     H(title, T0(15) + 0.4, T0(16), 0.14, 0.06);
     H(sub, T0(15) + 0.9, T0(16), 0.26, 0.04);
+    if (card.visible) { card.lookAt(camera.position); card.rotateZ(Math.PI); }
+    if (gus.visible && t >= T0(16)) { const c = camera.position; gus.rotation.y = Math.atan2(-(c.z - gus.position.z), c.x - gus.position.x) + 0.5 + 0.1 * Math.sin(t * 3.1); }
     if (t >= T0(16) + 0.6) {
       rightV.setFromMatrixColumn(camera.matrixWorld, 0);
       bubNext.position.copy(gus.position).add(V(0, 0.5, 0)).addScaledVector(rightV, 0.55);
@@ -512,7 +523,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
-  [at(/^280/, T0(1)), at(/^650/, T0(8)), at(/^hundred/i, T0(11)), at(/^2010/, T0(13)), at(/^16/, T0(13)), at(/^five/i, T0(7)), T0(15) + 0.4, T0(16) + 0.6, at(/^upside/i, T0(12))].filter(x => x != null).forEach(t => sfx.push({ t, type: 'pop' }));
+  [at(/^280/, T0(1)), at(/^650/, T0(8)), at(/^(hundred|100)/i, T0(11)), at(/^2010/, T0(13)), at(/^16/, T0(13)), at(/^five/i, T0(7)), T0(15) + 0.4, T0(16) + 0.6, at(/^upside/i, T0(12))].filter(x => x != null).forEach(t => sfx.push({ t, type: 'pop' }));
   sfx.push({ t: T0(1) + 1.05, type: 'thud' }, { t: T0(6) + 0.6, type: 'ding' }, { t: T0(14) + 0.5, type: 'ding' }, { t: T0(10) + 0.6, type: 'ding' });
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });

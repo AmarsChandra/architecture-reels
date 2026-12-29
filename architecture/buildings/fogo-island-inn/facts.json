@@ -1,0 +1,29 @@
+{
+ "building": "Fogo Island Inn",
+ "city": "Fogo Island, Newfoundland",
+ "country": "Canada",
+ "architect": "an architect who grew up in Newfoundland (not named in narration)",
+ "year": 2013,
+ "facts": [
+  {"claim": "Inn sits on Fogo Island's Back Western Shore near Joe Batt's Arm, hugging the North Atlantic coastline", "source": "https://www.architecturalrecord.com/articles/5826-on-the-edge-of-the-world"},
+  {"claim": "Fogo Island lies off the northeast coast of Newfoundland and is reached by a car ferry from Farewell", "source": "https://en.wikipedia.org/wiki/Fogo_Island,_Newfoundland_and_Labrador"},
+  {"claim": "Construction completed June 2013; the inn opened in 2013", "value": 2013, "source": "https://en.wikipedia.org/wiki/Fogo_Island_Inn"},
+  {"claim": "Opening reported in 2013 press release 'The Fogo Island Inn, Newfoundland - Now Open'", "value": 2013, "source": "https://www.hospitalitynet.org/news/4060690/the-fogo-island-inn-newfoundland-now-open"},
+  {"claim": "29 guest rooms", "value": 29, "source": "https://www.dezeen.com/2013/10/29/fogo-island-inn-by-saunders-architecture/"},
+  {"claim": "X-shaped plan: a two-storey volume crossed by a four-storey block; guest rooms in the four-storey wing that runs parallel to the sea", "value": 4, "source": "https://www.dezeen.com/2013/10/29/fogo-island-inn-by-saunders-architecture/"},
+  {"claim": "Raised on slender steel columns (stilts) drilled into the bedrock, minimising impact on the coastal rock and plants", "source": "https://www.architizer.com/projects/fogo-island-inn"},
+  {"claim": "The stilts are a nod to traditional outport fishing stages", "source": "https://forbestravelguide.com/hotels/newfoundland-newfoundland-and-labrador/fogo-island-inn"},
+  {"claim": "Fishing stages are overwater sheds on posts where cod was prepared for salting and drying", "source": "https://www.afar.com/hotels/fogo-island-inn-newfoundland-canada-review"},
+  {"claim": "Fishing on Fogo Island goes back about 500 years (multi-generational outport fishery)", "value": 500, "source": "https://oceana.org/blog/can-eco-friendly-cod-trap-revive-500-year-old-fishing-community-0/"},
+  {"claim": "Rooms have floor-to-ceiling windows onto sea and sky", "source": "https://www.hospitalitynet.org/news/4060690/the-fogo-island-inn-newfoundland-now-open"},
+  {"claim": "Rainwater collected from the roof into a 40,000-litre cistern used for toilets", "value": 40000, "source": "https://fogoislandinn.ca/our-inn/our-radical-approach/regenerative-practices/"},
+  {"claim": "Water heated by solar thermal panels (69 per the inn; number not spoken)", "source": "https://fogoislandinn.ca/our-inn/our-radical-approach/regenerative-practices/"},
+  {"claim": "Most guest rooms have a wood-burning stove", "source": "https://www.dezeen.com/2013/10/29/fogo-island-inn-by-saunders-architecture/"},
+  {"claim": "Furniture primarily handcrafted on Fogo Island in island workshops", "source": "https://fogoislandinn.ca/our-inn/our-radical-approach/architecture-design/"},
+  {"claim": "Quilts, rugs and pillows handmade by local women; each bed topped with a handmade patchwork quilt", "source": "https://www.mrandmrssmith.com/luxury-hotels/fogo-island-inn"},
+  {"claim": "Island women made 220 quilts by hand for the inn (not spoken)", "source": "https://monocle.com/affairs/urbanism/fogo-island-community-revival/"},
+  {"claim": "Built by an island-born founder's charitable trust; inn profits are reinvested in the island community", "source": "https://www.cbsnews.com/news/fogo-island-60-minutes-2022-08-07/"},
+  {"claim": "Architect is Newfoundland-born (grew up in Gander), based in Norway", "source": "https://www.bloomberg.com/features/2016-fogo-island-inn/"},
+  {"claim": "Steel-frame structure with timber cladding", "source": "https://www.architecturalrecord.com/articles/5826-on-the-edge-of-the-world"}
+ ]
+}

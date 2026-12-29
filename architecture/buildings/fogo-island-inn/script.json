@@ -1,0 +1,83 @@
+{
+ "slug": "fogo-island-inn",
+ "title": "How Fogo Island Inn was designed",
+ "sentences": [
+  {
+   "text": "You must build a hotel on a bare, windswept North Atlantic island, reached by ferry.",
+   "visual": "fast low skim over waves past a ferry and icebergs to a rocky island shore; label FOGO ISLAND, CANADA"
+  },
+  {
+   "text": "So you start simple: one big concrete box, poured straight onto the shore.",
+   "visual": "grey concrete block slams onto the rocks; label CONCRETE BOX"
+  },
+  {
+   "text": "Small problem. You'd blast the rock, and half the rooms would face a car park.",
+   "visual": "rocks crack, moss vanishes under the block, car park behind; labels BLASTED ROCK, CAR PARK VIEW"
+  },
+  {
+   "text": "Here's the twist. Look at the old fishing stages down by the water.",
+   "visual": "block vanishes; camera glides along red and white fishing stages on posts over the water; label FISHING STAGES"
+  },
+  {
+   "text": "For generations, fishermen built these sheds on skinny legs over the sea.",
+   "visual": "close on stage legs, fishermen carry cod, boats bob; label ON STILTS"
+  },
+  {
+   "text": "So you raise your hotel on slender steel stilts, drilled deep into the bedrock.",
+   "visual": "x-ray: steel columns drill down into the rock, building lifts up onto them; label STEEL STILTS"
+  },
+  {
+   "text": "The rock, and the moss underneath, barely get touched at all.",
+   "visual": "low crawl under the building between the stilts, moss and rock intact; label ROCK UNTOUCHED"
+  },
+  {
+   "text": "Trouble is, every single guest wants a big view of the ocean.",
+   "visual": "crowd of guests all crowd one window side; bubble 'Sea view?'"
+  },
+  {
+   "text": "Easy fix. Cross two wooden wings into an X, and run the room wing along the shore.",
+   "visual": "top view: two wings swing into an X; label X PLAN"
+  },
+  {
+   "text": "Stack it four storeys high, and all twenty nine rooms get floor to ceiling sea views.",
+   "visual": "floors stack up, windows light one by one, counter 29 ROOMS; label 4 STOREYS"
+  },
+  {
+   "text": "But out on a lonely rock, fresh water and heat are precious.",
+   "visual": "snow blows across the inn; label WATER + HEAT"
+  },
+  {
+   "text": "So roof rain fills a forty thousand litre tank, sun heats the water, and wood stoves warm the rooms.",
+   "visual": "x-ray: rain drops run into a tank, solar panels glow, stove chimneys puff; label 40,000 L"
+  },
+  {
+   "text": "Now the fun part. Instead of shopping for furniture, you hire the island.",
+   "visual": "workshop shed on the island, woodworkers at benches; label MADE ON THE ISLAND"
+  },
+  {
+   "text": "Local woodworkers build the chairs, and island quilters stitch every bed's quilt.",
+   "visual": "chairs pop out of the workshop, colourful patchwork quilts on clothes lines flapping; label HANDMADE QUILTS"
+  },
+  {
+   "text": "Gus grabs a ship's wheel and yells, full speed ahead! But stilts in bedrock don't sail.",
+   "visual": "Gus on the prow deck spins a ship's wheel, bubble FULL SPEED AHEAD!, inn doesn't budge, stilts glow in the rock, a fishing boat chugs past"
+  },
+  {
+   "text": "For the grand finale, the profits stay, and go back into the island itself.",
+   "visual": "coins flow from the inn back to the village houses; label PROFITS STAY"
+  },
+  {
+   "text": "It opened in two thousand thirteen, by an architect who grew up in Newfoundland.",
+   "visual": "golden hour, ferry arrives, guests walk up; label OPENED 2013"
+  },
+  {
+   "text": "And that, my friend, is how you design Fogo Island Inn in Newfoundland.",
+   "visual": "golden-hour hero orbit of the white X on stilts over the rocks; title FOGO ISLAND INN"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a rock by the stilts, facing camera, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}
