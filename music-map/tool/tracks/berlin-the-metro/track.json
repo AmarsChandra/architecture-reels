@@ -1,0 +1,23 @@
+{
+  "title": "The Metro",
+  "artist": "Berlin",
+  "label": "Geffen",
+  "year": "1983",
+  "genre": "New Wave",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1761060297",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "1983-01-26",
+  "target": [
+    2508,
+    3099
+  ]
+}
