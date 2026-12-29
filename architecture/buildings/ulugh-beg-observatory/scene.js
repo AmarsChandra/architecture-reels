@@ -455,8 +455,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S2 macro: swing around the crammed scale
     .follow(T0(2), (t, u) => {
       const a = DEG(lerp(6, 48, u)); arcG.updateMatrixWorld(true);
-      const p = arcG.localToWorld(arcLocal(a, R)), w = lerp(0.7, 2.3, u);
-      return { pos: [p.x + Math.sin(w) * 0.24, p.y + 0.13, p.z + Math.cos(w) * 0.24], look: p.toArray() };
+      const p = arcG.localToWorld(arcLocal(a, R)), w = lerp(0.5, 2.9, u);
+      return { pos: [p.x + Math.sin(w) * 0.22, p.y + 0.2, p.z + Math.cos(w) * 0.22], look: p.toArray() };
     })
     // S3 it grows: camera swings back as the arc balloons
     .follow(T0(3), (t, u) => {
@@ -475,13 +475,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(6), orbit: { center: [0, HH - 3, 0], radius: 22, radius2: 14, height: 25, height2: 17, a0: 0.15, a1: 1.25, lookY: 0 }, push: 0, drift: 0 })
     // S7 run along the meridian line while a star peaks over it
     .follow(T0(7), (t, u) => {
-      const z = lerp(44, 2, u), y = HH + 2.0 + 1.5 * u;
-      return { pos: [2.6 - 0.6 * u, y, z], look: [0, y + 24, z - 46] };
+      const z = lerp(52, -8, u), y = HH + 1.6 + 1.2 * u;
+      return { pos: [2.4 - 0.8 * u, y, z], look: [0, y + 13, z - 46] };
     })
     // S8 Gus and his "compass": orbit round him with the loft in view
     .follow(T0(8), (t, u) => {
-      const a = lerp(-0.55, 0.3, u), d = lerp(7.6, 6.0, u), c = GUS8.clone().add(V3(0.6, 0, 0));
-      return { pos: [c.x + Math.sin(a) * d, HH + 2.4, c.z + Math.cos(a) * d], look: [GUS8.x + 2.6, HH + 0.9, GUS8.z - 1.6] };
+      const a = lerp(-0.9, 0.25, u), d = lerp(6.8, 6.2, u), c = GUS8.clone().add(V3(0.6, 0, 0));
+      return { pos: [c.x + Math.sin(a) * d, HH + 2.4, c.z + Math.cos(a) * d], look: [GUS8.x + lerp(0.8, 2.0, u), HH + 1.1, GUS8.z - lerp(0.5, 1.4, u)] };
     })
     // S9 marble lining and carved degrees: fast dolly low over the trench
     .follow(T0(9), (t, u) => {
@@ -501,14 +501,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(13), orbit: { center: [0, HH, BZ], radius: 70, radius2: 52, height: 34, height2: 22, a0: 3.5, a1: 4.8, lookY: 6 }, push: 0, drift: 0 })
     // S14 the archaeologist digs it out
     .follow(T0(14), (t, u) => {
-      const z = lerp(TZS - 0.5, TZS - 1.45 * 4.5, u), a = lerp(0.15, 1.15, u), c = V3(1.2, HH, z - 1.5);
+      const z = lerp(TZS - 0.5, TZS - 1.45 * 4.5, u), a = lerp(-0.1, 1.5, u), c = V3(1.2, HH, z - 1.5);
       return { pos: [c.x + Math.sin(a) * 7.5, HH + 6.0 - 1.2 * u, c.z + Math.cos(a) * 7.5], look: [0.4, HH - 3.5, z - 2.5] };
     })
     // S15 golden hour hero: crane up from the slope to the hill
-    .add({ t0: T0(15), from: { pos: [56, HH - 4, 86], look: [0, HH + 12, BZ] }, to: { pos: [30, HH + 22, 52], look: [0, HH + 14, BZ] }, ease: ease.linear, push: 0, drift: 0.35 })
+    .add({ t0: T0(15), from: { pos: [56, HH - 4, 86], look: [0, HH + 12, BZ] }, to: { pos: [30, HH + 22, 52], look: [0, HH + 14, BZ] }, ease: ease.linear, push: 0.1, drift: 0.6 })
     // S16 Gus on his plinth, camera gliding alongside
     .follow(T0(16), (t, u) => {
-      const d = 24, a = lerp(-0.62, -0.02, u), cy = GUSF.y + 0.75 * GSF;
+      const d = 30, a = lerp(-0.62, -0.02, u), cy = GUSF.y + 0.75 * GSF;
       return { pos: [GUSF.x + Math.sin(a) * d, cy + 0.163 * d, GUSF.z + Math.cos(a) * d], look: [GUSF.x, cy + 0.163 * d, GUSF.z] };
     }, { fov: 34 });
   // fovs for follow shots

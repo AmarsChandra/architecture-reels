@@ -1,0 +1,24 @@
+{
+ "building": "Zytglogge",
+ "city": "Bern",
+ "architect": "medieval town builders; clockwork by Kaspar Brunner",
+ "year": 1530,
+ "facts": [
+  {"claim": "Built around 1218-1220 as the gate tower of Bern's western fortifications (some sources say 1191)", "value": 1220, "source": "https://structurae.net/en/structures/zytglogge"},
+  {"claim": "Originally a squat gate tower only 16 metres high", "value": 16, "source": "https://en.wikipedia.org/wiki/Zytglogge"},
+  {"claim": "As Bern expanded westward, new walls and gates pushed past the old gate, which lost its gate role", "source": "https://en.wikipedia.org/wiki/Zytglogge"},
+  {"claim": "The tower was then used as a prison (earlier name 'kebie', i.e. cage)", "source": "https://en.wikipedia.org/wiki/Zytglogge"},
+  {"claim": "In 1405 a fire destroyed most of the town and gutted the tower; it was rebuilt and a clock and bell were installed; the bell is dated October 1405", "value": 1405, "source": "https://worldinstruments.org/instruments/zytglogge/"},
+  {"claim": "Its name means 'time bell'; it became the town's official timekeeper", "source": "https://www.myswitzerland.com/en/experiences/clock-tower/"},
+  {"claim": "Hour stones along Bern's roads gave walking hours measured from the Zytglogge", "source": "https://de.wikipedia.org/wiki/Stundensteine_der_Stadt_und_Republik_Bern"},
+  {"claim": "The earlier clockwork failed; in 1527 the council commissioned Kaspar Brunner (a blacksmith, not a trained clockmaker) to build a new one", "value": 1527, "source": "https://en.wikipedia.org/wiki/Kaspar_Brunner"},
+  {"claim": "Brunner built the mechanism over three years, 1527-1530; it still drives the clock today", "value": 1530, "source": "https://en.wikipedia.org/wiki/Zytglogge"},
+  {"claim": "Three years of work (1527 to 1530)", "value": 3, "derived": true, "source": "https://en.wikipedia.org/wiki/Kaspar_Brunner"},
+  {"claim": "The gateway was overarched (vaulted) to give a secure foundation for the heavy machinery", "source": "https://en.wikipedia.org/wiki/Zytglogge"},
+  {"claim": "Astronomical calendar clock showing months, moon phases and the signs of the zodiac", "source": "https://www.myswitzerland.com/en/experiences/clock-tower/"},
+  {"claim": "The figure play starts about four minutes before every hour: rooster crows, jester rings bells, bears parade, a gilded figure strikes the hour bell", "value": 4, "source": "https://www.bern.com/en/detail/clock-tower-zytglogge"},
+  {"claim": "Clockwork still purely mechanical and wound by hand daily", "source": "https://clocks.fyi/zytglogge/"},
+  {"claim": "Derived: 1530 to 2026 = 496 years, 'nearly five hundred'", "value": 500, "derived": true, "source": "https://en.wikipedia.org/wiki/Zytglogge"},
+  {"claim": "Decade of the old clockwork's failure: the 1520s", "value": 1520, "derived": true, "source": "https://en.wikipedia.org/wiki/Kaspar_Brunner"}
+ ]
+}
