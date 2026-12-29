@@ -1,0 +1,23 @@
+{
+  "title": "Run Into Flowers",
+  "artist": "M83",
+  "label": "Gooom",
+  "year": "2003",
+  "genre": "Shoegaze",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/527550811",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2016-10-01",
+  "target": [
+    5313,
+    3447
+  ]
+}
