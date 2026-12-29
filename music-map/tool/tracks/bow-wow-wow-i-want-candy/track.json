@@ -1,0 +1,23 @@
+{
+  "title": "I Want Candy",
+  "artist": "Bow Wow Wow",
+  "label": "RCA",
+  "year": "1982",
+  "genre": "New Wave",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/75574938",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2014-03-03",
+  "target": [
+    2672,
+    2924
+  ]
+}
