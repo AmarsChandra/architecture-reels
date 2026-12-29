@@ -1,0 +1,23 @@
+{
+  "title": "Cosmic Dancer",
+  "artist": "T. Rex",
+  "label": "Fly",
+  "year": "1971",
+  "genre": "Psychedelic",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Glitter on the floor of an empty ballroom.",
+  "deezer_url": "https://www.deezer.com/track/14619138",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2003-02-25",
+  "target": [
+    230,
+    2639
+  ]
+}
