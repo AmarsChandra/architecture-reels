@@ -1,0 +1,23 @@
+{
+  "title": "Kanashii Iroyane",
+  "artist": "Masaki Ueda",
+  "label": "CBS/Sony",
+  "year": "1982",
+  "genre": "City Pop",
+  "country": "Japan",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Harbour lights blurring through rain.",
+  "deezer_url": "https://www.deezer.com/track/976598782",
+  "video_url": "",
+  "_deezer_genres": [
+    "Asian Music"
+  ],
+  "_deezer_release_date": "2017-04-12",
+  "target": [
+    3109,
+    1975
+  ]
+}
