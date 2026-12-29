@@ -1,0 +1,24 @@
+{
+  "title": "You're the One for Me",
+  "artist": "D Train",
+  "label": "Prelude",
+  "year": "1981",
+  "genre": "Disco",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/73236802",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B",
+    "Soul & Funk"
+  ],
+  "_deezer_release_date": "1982-01-01",
+  "target": [
+    3318,
+    2997
+  ]
+}
