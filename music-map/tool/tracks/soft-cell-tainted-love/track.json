@@ -1,0 +1,23 @@
+{
+  "title": "Tainted Love",
+  "artist": "Soft Cell",
+  "label": "Some Bizzare",
+  "year": "1981",
+  "genre": "Synth-pop",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2202860",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2008-11-18",
+  "target": [
+    113,
+    1434
+  ]
+}
