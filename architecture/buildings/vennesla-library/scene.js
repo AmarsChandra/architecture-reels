@@ -159,6 +159,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const airDots = []; for (let n = 0; n < 10; n++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), kit.mat(0xffffff, { emissive: 0xbfe6ff, emissiveIntensity: 0.9 })); d.visible = false; scene.add(d); airDots.push(d); }
   const ductCurve = new THREE.CatmullRomCurve3(ductPts);
 
+  // plank decking on the plot (texture for the plot shots)
+  { const pl = []; for (let z = -HW - 2.5; z <= HW + 2.5; z += 0.55) pl.push({ p: [0, 0.062, z], s: [2 * HL + 5, 0.02, 0.3] });
+    const m = instBoxes(scene, kit.mat(0xffffff), pl, false); const c = new THREE.Color(); pl.forEach((o, i) => m.setColorAt(i, c.set([0xcdb58e, 0xb89a70, 0xd9c29c][i % 3]))); m.instanceColor.needsUpdate = true;
+    const cones = []; for (let n = 0; n < 30; n++) cones.push({ p: [-HL - 2 + (n * 7.3) % (2 * HL + 4), 0.35, (n % 2 ? 1 : -1) * (HW + 2.2)], s: [0.4, 0.7, 0.4] });
+    instBoxes(scene, kit.mat(0xe8762e), cones); }
+  const stream = [];
+  for (let n = 0; n < 30; n++) { const p = local(kit, scene, [0, 0, 0], CLOTH[(n + 1) % 8]); p.visible = false; stream.push({ p, ph: n / 30, z: n % 2 ? -4 - (n % 5) * 1.8 : 9 + (n % 4) * 1.6 }); }
+  on(t => stream.forEach(w => { w.p.visible = t >= T0(18); if (!w.p.visible) return; const u = ((t - T0(18)) * 0.07 + w.ph) % 1; w.p.position.set(HL + 42 - 41 * u, Math.abs(Math.sin(t * 8 + w.ph * 30)) * 0.06, w.z * (1 - 0.3 * u)); }));
+
   // construction crew and timber stacks around the plot (S4-S9)
   const crew = new THREE.Group(); scene.add(crew); crew.visible = false;
   const crewP = [];
@@ -184,7 +193,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (let z = -HW; z <= HW + 0.01; z += 2.5) kit.box(g, [0.18, HH, 0.12], 0x2f3337, [0, 0, z]);
     kit.box(g, [0.18, 0.12, 2 * HW], 0x2f3337, [0, HH * 0.5, 0]);
   }
-  const floor = kit.box(scene, [2 * HL, 0.06, 2 * HW], 0xe2c9a0, [0, 0.0, 0]); floor.visible = false;
+  const floor = kit.box(scene, [2 * HL, 0.1, 2 * HW], 0xe2c9a0, [0, 0.0, 0]); floor.visible = false;
 
   // ---------------- rib furniture: shelves, nooks, lights, air ----------------
   const furn = new THREE.Group(); scene.add(furn);
@@ -286,8 +295,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(book, [0.3, 0.035, 0.2], 0xfafafa, [0.15, 0.02, 0]).rotation.z = -0.25;
   const whaleIcon = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), kit.mat(0x4f86c6)); whaleIcon.scale.set(1.8, 0.8, 1); whaleIcon.position.set(0.15, 0.05, 0); book.add(whaleIcon);
   // final perch: a stone bollard on the square, glass end behind
-  const GUSF = V3(HL + 15, 0, 3.0), GSF = 2.6;
-  kit.box(scene, [3.2, 1.0, 3.2], 0x9c9488, [GUSF.x, 0, GUSF.z]); kit.box(scene, [3.5, 0.16, 3.5], 0xbab2a5, [GUSF.x, 1.0, GUSF.z]);
+  const GUSF = V3(HL + 15, 0, 3.0), GSF = 3.4;
+  const bollard = new THREE.Group(); scene.add(bollard); bollard.visible = false;
+  kit.box(bollard, [3.2, 1.0, 3.2], 0x9c9488, [GUSF.x, 0, GUSF.z]); kit.box(bollard, [3.5, 0.16, 3.5], 0xbab2a5, [GUSF.x, 1.0, GUSF.z]);
   GUSF.y = 1.16;
 
   // ---------------- overlays (HUD) ----------------
@@ -337,11 +347,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   H(lbl('VENNESLA'), T0(19) + 0.3, END + 1, 0, 1.24, 0.12);
   H(lbl('LIBRARY'), T0(19) + 0.5, END + 1, 0, 0.98, 0.1);
   H(lbl('Norway · 2011', { color: '#ffe9c2' }), T0(19) + 1.0, T0(20), 0, 0.72, 0.065);
-  H(kit.bubble(scene, 'Next?', [0, 0, 0], 1), T0(20) + 0.5, END + 1, 0.3, -0.58, 0.12);
+  H(kit.bubble(scene, 'Next?', [0, 0, 0], 1), T0(20) + 0.5, END + 1, 0.42, -0.58, 0.12);
   // world overlays for the gag
   const bang = kit.label(scene, '!', [0, 0, 0], 0.7, { color: '#ffd34a' }); bang.visible = false;
   const uhoh = kit.bubble(scene, 'Uh-oh.', [0, 0, 0], 0.55); uhoh.visible = false;
-  const cosy = kit.bubble(scene, 'Cramped!', [0, 0, 0], 1.6); cosy.visible = false;
+  H(kit.bubble(scene, 'Cramped!', [0, 0, 0], 1), T0(3) + 0.6, T0(4), -0.4, 0.36, 0.13);
 
   // ---------------- timeline ----------------
   const ribIn = i => T0(7) + 0.25 + (i / (NR - 1)) * (D(7) * 0.7);     // S7: ribs pop in one after another
@@ -368,7 +378,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       });
       squeezed.forEach((p, n) => { p.visible = t >= T0(3); p.position.x = -HL + 4 + n * 2.7 + Math.sin(t * 6 + n) * 0.25; });
     }
-    vis(cosy, t, T0(3) + 0.6, T0(4)); if (cosy.visible) { cosy.position.set(2, 2.6, 8.6); kit.popScale(cosy, prog(t, T0(3) + 0.6, 0.4, ease.back)); }
 
     // hero rib S4 (spins up), bending strip S5, hollow x-ray S6
     hero.visible = (t >= T0(4) + 0.6 && t < T0(5)) || (t >= T0(5) + 3.0 && t < T0(7) + 0.1);
@@ -378,7 +387,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       hero.rotation.y = t < T0(5) ? (1 - prog(t, T0(4) + 0.6, 1.6, ease.out)) * 5 : 0;
       glowMat.emissiveIntensity = t < T0(5) ? 0.35 + 0.3 * Math.sin(t * 6) : 0.12;
       hero.position.x = 0;
-      glowMat.opacity = t >= T0(6) ? 1 - 0.55 * prog(t, T0(6) + 0.2, 0.5) : 1; glowMat.depthWrite = t < T0(6) + 0.3;
+      glowMat.opacity = t >= T0(6) ? 1 - 0.4 * prog(t, T0(6) + 0.2, 0.5) : 1; glowMat.depthWrite = t < T0(6) + 0.3;
     }
     const sOn = t >= T0(5) && t < T0(5) + 3.0;
     layersStrip.forEach(m => (m.visible = sOn));
@@ -404,7 +413,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     ribCount.userData.set(`${Math.min(NR, ribs.filter((r, i) => t >= ribIn(i)).length)} RIBS`);
 
     // envelope + floor: on from S10 (interior beats), off for x-rays
-    const inside = t >= T0(10) && t < T0(15) || (t >= T0(16) && t < T0(17)) || t >= T0(18);
+    const inside = t >= T0(10) && t < T0(15) || (t >= T0(16) && t < T0(17)) || t >= T0(18);  // S15: envelope off -> ribcage against the sky
     env.visible = inside || (t >= T0(17) && t < T0(18));
     floor.visible = t >= T0(7);
     roof.visible = !(t >= T0(17) && t < T0(18));
@@ -492,12 +501,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const land = prog(t, T0(20), 0.7, ease.out);
       gus.position.copy(GUSF).add(V3(0, 3 * (1 - land), 0));
       gus.userData.flap(t, land < 0.98); if (land >= 0.98) fold();
-      const c = camera.position, faceAng = Math.atan2(-(c.z - GUSF.z), c.x - GUSF.x);
+      const ac = lerp(1.0, 1.9, clamp((t - T0(20)) / 6)), faceAng = Math.atan2(-Math.cos(ac), Math.sin(ac));
       gus.rotation.y = faceAng + 0.55;
       head.rotation.y = -0.35 + 0.25 * Math.sin(t * 2.2);
       gus.position.y += Math.abs(Math.sin(t * 3.1)) * 0.05 * (land >= 0.98);
     }
-    gus.visible = gOn;
+    gus.visible = gOn; bollard.visible = t >= T0(20) - 0.01;
   });
 
   // ---------------- camera ----------------
@@ -512,23 +521,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir
     // S0 hook: fast low run down the main street, then swing up over the square to the empty plot
     .follow(0, (t, u) => {
-      const k = clamp(u / 0.7), r = clamp((u - 0.7) / 0.3);
-      const x = lerp(250, HL + 70, ease.linear(k)) - 25 * ease.in(r), y = 2.6 + 15.5 * ease.inOut(r), z = 32.9 - 5.5 * ease.inOut(r) + 0.15 * Math.sin(u * 9);
-      return { pos: [x, y, z], look: [lerp(x - 40, 0, ease.inOut(r)), lerp(2.2, 1, ease.inOut(r)), lerp(32, 0, ease.inOut(r))] };
+      const k = clamp(u / 0.72), r = clamp((u - 0.72) / 0.28);
+      const x0 = lerp(300, 140, k), x = lerp(x0, HL + 46, ease.inOut(r)), y = 2.3 + 0.25 * Math.sin(u * 23) + 15 * ease.inOut(r), z = lerp(34.2, 30, ease.inOut(r));
+      return { pos: [x, y, z], look: [lerp(x0 - 7, 0, ease.inOut(r)), lerp(2.4, 1, ease.inOut(r)), lerp(21, 0, ease.inOut(r))] };
     })
     // S1 box slams down, then the front comes off
     .add({ t0: T0(1), from: { pos: [40, 12, 52], look: [0, 4, 0] }, to: { pos: [14, 6, 34], look: [-4, 3.5, 0] }, push: 0, drift: 0.25 })
     // S2-S3 cutaway: clutter stacks in, then a close crawl past the squeezed readers
     .follow(T0(2), (t, u) => {
-      const x = lerp(-18, 14, u), z = lerp(15, 10.5, u);
-      return { pos: [x, lerp(4.6, 2.6, u), z], look: [x + 4, 2.0, -3] };
+      const x = lerp(-22, 20, u), z = lerp(13, 8.5, u);
+      return { pos: [x, lerp(4.8, 2.4, u), z], look: [x + 3, 1.6, -2] };
     })
     // S4 one rib spins up alone on the plot
-    .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 17, radius2: 12, height: 1.4, height2: 2.2, a0: 0.35, a1: 1.0, lookY: 4.2 }, push: 0, drift: 0 })
+    .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 17, radius2: 12, height: 3.5, height2: 3.0, a0: 0.1, a1: 1.45, lookY: 3.2 }, push: 0, drift: 0 })
     // S5-S6 the strip bends into the rib, then x-ray: duct inside
     .follow(T0(5), (t, u) => {
-      const a = lerp(0.95, 0.45, u), r = lerp(19, 12, ease.inOut(u));
-      return { pos: [Math.sin(a) * r, lerp(2.4, 1.5, u), Math.cos(a) * r], look: [0, lerp(2.6, 4.6, u), lerp(2, -1, u)] };
+      const a = lerp(0.15, 1.75, u), r = lerp(20, 14, ease.inOut(u));
+      return { pos: [Math.sin(a) * r, lerp(7.5, 5.0, u), Math.cos(a) * r], look: [0, lerp(2.6, 4.0, u), 0] };
     })
     // S7 ribs pop in down the row: fly along beside them
     .follow(T0(7), (t, u) => {
@@ -536,7 +545,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       return { pos: [x - 2, 4.5 + 2 * u, 19 - 3 * u], look: [x + 6, 3, 0] };
     })
     // S8 wonky: high orbit, every rib flexes into its own curve
-    .add({ t0: T0(8), orbit: { center: [0, 0, 0], radius: 32, radius2: 25, height: 8, height2: 6, a0: -0.55, a1: 0.45, lookY: 2.5 }, push: 0, drift: 0 })
+    .add({ t0: T0(8), orbit: { center: [0, 0, 0], radius: 30, radius2: 22, height: 8, height2: 5, a0: -0.9, a1: 0.8, lookY: 2.5 }, push: 0, drift: 0 })
     // S9 factory: the cutter at work
     .follow(T0(9), (t, u) => {
       const a = lerp(0.6, -0.6, u), r = lerp(13, 9, u);
@@ -565,19 +574,25 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       return { pos: [c.x + Math.sin(a) * d, 1.3 + 0.2 * u, c.z - Math.cos(a) * d], look: [c.x, c.y + 2.6 * lookUp, c.z] };
     }, { fov: 52 })
     // S15 whale ghost: outside, x-ray, orbit close
-    .add({ t0: T0(15), orbit: { center: [0, 0, 0], radius: 54, radius2: 44, height: 7, height2: 5, a0: 2.7, a1: 3.25, lookY: 4 }, push: 0, drift: 0 })
+    .follow(T0(15), (t, u) => {
+      const x = lerp(-HL + 3, HL - 4, ease.inOut(u));
+      return { pos: [x, 1.6, -5.5], look: [x + 6, 6.5, 3.5] };
+    })
     // S16 glass ends + daylight: inside looking to the glass end
     .follow(T0(16), (t, u) => {
-      const x = lerp(-HL + 4, -2, u);
-      return { pos: [x, 2.0 + 0.8 * u, -4 + 3 * u], look: [HL, 2.8, 1] };
+      const x = lerp(-HL + 3, 8, u);
+      return { pos: [x, 2.0 + 0.6 * u, -6.2], look: [HL + 4, 2.6, 2] };
     })
     // S17 ground heat: x-ray down into the soil
-    .add({ t0: T0(17), orbit: { center: [0, -8, 0], radius: 58, radius2: 46, height: 30, height2: 20, a0: 2.4, a1: 2.95, lookY: -2 }, push: 0, drift: 0 })
+    .add({ t0: T0(17), orbit: { center: [0, -8, 0], radius: 42, radius2: 32, height: 24, height2: 15, a0: 2.2, a1: 3.4, lookY: -3 }, push: 0, drift: 0 })
     // S18-S19 golden hour: people stream in across the square, rise to the glass end
-    .add({ t0: T0(18), from: { pos: [HL + 58, 2.5, 20], look: [0, 4, 0] }, to: { pos: [HL + 32, 10, 11], look: [0, 5, 0] }, ease: ease.linear, push: 0.08, drift: 0.4 })
+    .follow(T0(18), (t, u) => {
+      const a = lerp(0.55, 1.75, u), r = lerp(27, 22, u);
+      return { pos: [HL + Math.sin(a) * r, lerp(2.0, 8.5, ease.inOut(u)), 2 + Math.cos(a) * r], look: [HL - 6, lerp(3.5, 4.5, u), 0] };
+    })
     // S20 Gus on his bollard, camera gliding alongside
     .follow(T0(20), (t, u) => {
-      const d = 30, a = lerp(1.25, 1.75, u), cy = GUSF.y + 0.75 * GSF;
+      const d = 30, a = lerp(1.0, 1.9, u), cy = GUSF.y + 0.75 * GSF;
       return { pos: [GUSF.x + Math.sin(a) * d, cy + 0.163 * d, GUSF.z + Math.cos(a) * d], look: [GUSF.x, cy + 0.163 * d, GUSF.z] };
     }, { fov: 34 });
   dir.shots.forEach(s => { if (s.fn && s.fov == null) s.fov = 50; });
