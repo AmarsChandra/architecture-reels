@@ -1,0 +1,24 @@
+{
+  "title": "Young Adult Friction",
+  "artist": "The Pains Of Being Pure At Heart",
+  "label": "Slumberland",
+  "year": "2009",
+  "genre": "Shoegaze",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/436032242",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Rock"
+  ],
+  "_deezer_release_date": "2009-02-03",
+  "target": [
+    5804,
+    3041
+  ]
+}
