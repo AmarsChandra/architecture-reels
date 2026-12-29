@@ -1,0 +1,23 @@
+{
+  "title": "Reach for It",
+  "artist": "George Duke",
+  "label": "Epic",
+  "year": "1977",
+  "genre": "Funk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/82697618",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "1991-01-22",
+  "target": [
+    2704,
+    1207
+  ]
+}
