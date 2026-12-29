@@ -1,0 +1,23 @@
+{
+  "title": "Word Up",
+  "artist": "Cameo",
+  "label": "Atlanta Artists",
+  "year": "1986",
+  "genre": "Funk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2600934",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "1986-01-01",
+  "target": [
+    2784,
+    1214
+  ]
+}
