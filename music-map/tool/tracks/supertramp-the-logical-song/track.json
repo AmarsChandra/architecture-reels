@@ -1,0 +1,23 @@
+{
+  "title": "The Logical Song",
+  "artist": "Supertramp",
+  "label": "A&M",
+  "year": "1979",
+  "genre": "Prog Rock",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/7087537",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2010-10-04",
+  "target": [
+    2207,
+    1981
+  ]
+}
