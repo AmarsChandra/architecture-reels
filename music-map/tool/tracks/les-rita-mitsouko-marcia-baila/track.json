@@ -1,0 +1,23 @@
+{
+  "title": "Marcia Baïla",
+  "artist": "Les Rita Mitsouko",
+  "label": "Virgin",
+  "year": "1984",
+  "genre": "New Wave",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/355774881",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "1984-01-04",
+  "target": [
+    2607,
+    2916
+  ]
+}
