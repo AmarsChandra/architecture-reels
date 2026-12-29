@@ -1,0 +1,119 @@
+{
+ "duration": 84.019,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.531,
+   "text": "Your job: build an art museum on the city's best lookout, without blocking the view."
+  },
+  {
+   "i": 1,
+   "t0": 4.651,
+   "t1": 10.17,
+   "text": "This is Avenida Paulista in S\u00e3o Paulo, and the land comes with one rule: keep the valley view open."
+  },
+  {
+   "i": 2,
+   "t0": 10.29,
+   "t1": 13.502,
+   "text": "So you start simple, with a big solid block right on the plot."
+  },
+  {
+   "i": 3,
+   "t0": 13.622,
+   "t1": 17.49,
+   "text": "Small problem. It slams the lookout shut, and the valley view disappears."
+  },
+  {
+   "i": 4,
+   "t0": 17.61,
+   "t1": 21.201,
+   "text": "Easy fix. Lift the whole museum up, about eight metres into the air."
+  },
+  {
+   "i": 5,
+   "t0": 21.321,
+   "t1": 25.54,
+   "text": "Trouble is, a forest of columns underneath would clutter the square and block the view."
+  },
+  {
+   "i": 6,
+   "t0": 25.66,
+   "t1": 29.203,
+   "text": "Here's the twist. You keep just four pillars, pushed out to the very ends."
+  },
+  {
+   "i": 7,
+   "t0": 29.323,
+   "t1": 33.776,
+   "text": "Across them you lay two giant concrete beams, and hang the museum box from them."
+  },
+  {
+   "i": 8,
+   "t0": 33.896,
+   "t1": 37.948,
+   "text": "The gap between the pillars is about seventy four metres, with nothing in between."
+  },
+  {
+   "i": 9,
+   "t0": 38.068,
+   "t1": 41.357,
+   "text": "But a span that long, carrying a whole museum, wants to sag in the middle."
+  },
+  {
+   "i": 10,
+   "t0": 41.477,
+   "t1": 45.4,
+   "text": "So the beams are prestressed, with steel cables pulled tight inside the concrete."
+  },
+  {
+   "i": 11,
+   "t0": 45.52,
+   "t1": 49.213,
+   "text": "Underneath, you get a free, shaded square for markets, concerts and people."
+  },
+  {
+   "i": 12,
+   "t0": 49.333,
+   "t1": 53.441,
+   "text": "Now the fun part. Inside, you skip the walls: one big open gallery."
+  },
+  {
+   "i": 13,
+   "t0": 53.561,
+   "t1": 58.148,
+   "text": "Each painting stands on a sheet of glass, set in a concrete block, so it seems to float."
+  },
+  {
+   "i": 14,
+   "t0": 58.268,
+   "t1": 62.039,
+   "text": "The labels go on the back, so you meet the art first, and read about it later."
+  },
+  {
+   "i": 15,
+   "t0": 62.159,
+   "t1": 67.592,
+   "text": "Gus volunteers as goalkeeper in the square, dives dramatically, and the ball rolls slowly past him."
+  },
+  {
+   "i": 16,
+   "t0": 67.712,
+   "t1": 75.267,
+   "text": "For the grand finale, years after the nineteen sixty eight opening, the beams were painted red, the colour the architect always wanted."
+  },
+  {
+   "i": 17,
+   "t0": 75.387,
+   "t1": 79.751,
+   "text": "And that, my friend, is how you design the S\u00e3o Paulo Museum of Art in S\u00e3o Paulo."
+  },
+  {
+   "i": 18,
+   "t0": 79.871,
+   "t1": 83.199,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}
