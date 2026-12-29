@@ -1,0 +1,24 @@
+{
+  "title": "Na Rua, na Chuva, na Fazenda",
+  "artist": "Hyldon",
+  "label": "Polydor",
+  "year": "1975",
+  "genre": "Soul",
+  "country": "Brazil",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2434936565",
+  "video_url": "",
+  "_deezer_genres": [
+    "Brazilian Music",
+    "Pop"
+  ],
+  "_deezer_release_date": "2023-12-08",
+  "target": [
+    6728,
+    2671
+  ]
+}
