@@ -1,0 +1,23 @@
+{
+  "title": "Day Dreaming",
+  "artist": "Aretha Franklin",
+  "label": "Atlantic",
+  "year": "1972",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/904815",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "1972-01-24",
+  "target": [
+    6503,
+    2976
+  ]
+}
