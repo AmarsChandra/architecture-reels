@@ -1,0 +1,23 @@
+{
+  "title": "Watching The Detectives",
+  "artist": "Elvis Costello",
+  "label": "Stiff",
+  "year": "1977",
+  "genre": "New Wave",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/925458",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2007-01-01",
+  "target": [
+    2637,
+    3015
+  ]
+}
