@@ -1,0 +1,23 @@
+{
+  "title": "Now That We Found Love",
+  "artist": "Third World",
+  "label": "Island",
+  "year": "1978",
+  "genre": "Reggae",
+  "country": "Jamaica",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/554111392",
+  "video_url": "",
+  "_deezer_genres": [
+    "Reggae"
+  ],
+  "_deezer_release_date": "2018-09-07",
+  "target": [
+    556,
+    2170
+  ]
+}
