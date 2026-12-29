@@ -1,0 +1,24 @@
+{
+  "title": "Someday We'll All Be Free",
+  "artist": "Donny Hathaway",
+  "label": "Atco",
+  "year": "1973",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/23262791",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock",
+    "R&B"
+  ],
+  "_deezer_release_date": "1973-01-01",
+  "target": [
+    6866,
+    2210
+  ]
+}
