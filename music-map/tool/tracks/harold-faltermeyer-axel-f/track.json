@@ -1,0 +1,24 @@
+{
+  "title": "Axel F",
+  "artist": "Harold Faltermeyer",
+  "label": "MCA",
+  "year": "1985",
+  "genre": "Synth-pop",
+  "country": "Germany",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1559186472",
+  "video_url": "",
+  "_deezer_genres": [
+    "Films/Games",
+    "Film Scores"
+  ],
+  "_deezer_release_date": "2021-11-26",
+  "target": [
+    363,
+    1522
+  ]
+}
