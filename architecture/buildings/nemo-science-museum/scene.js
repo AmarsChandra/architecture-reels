@@ -72,6 +72,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const waterMat = new THREE.MeshStandardMaterial({ map: harbourTex, roughness: 0.25, metalness: 0.15, transparent: true, opacity: 1 });
   harbourTex.repeat.set(120, 120);
   const concrete = kit.mat(0xb9b6ae, { unique: true });
+  const wallMat = new THREE.MeshStandardMaterial({ map: panelTexture('#bdb9b0', 'rgba(70,70,70,0.6)', 3, 2, 4), roughness: 0.9 }); wallMat.map.repeat.set(12, 1);
   const blackMat = new THREE.MeshBasicMaterial({ color: 0x0d0f12 });
   const tubeMat = new THREE.MeshBasicMaterial({ color: 0x7ff0ff, transparent: true, opacity: 0, depthWrite: false });
   const greyMat = new THREE.MeshStandardMaterial({ map: panelTexture('#9ea2a6', 'rgba(60,62,66,0.5)', 4, 3, 3), roughness: 0.9, transparent: true, opacity: 1 });
@@ -87,7 +88,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- water, bed, land ----------------
   const water = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), waterMat); water.rotation.x = -Math.PI / 2; water.position.y = -1.2; water.receiveShadow = true; water.renderOrder = 1; scene.add(water);
-  { const b = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), kit.mat(0x5a5546, { unique: true })); b.rotation.x = -Math.PI / 2; b.position.y = -13; scene.add(b); }
+  const bedMat = kit.mat(0x5a5546, { unique: true }); { const b = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), bedMat); b.rotation.x = -Math.PI / 2; b.position.y = -13; scene.add(b); }
   const land = (x0, x1, z0, z1, parent = scene) => { const g = new THREE.Group(); parent.add(g);
     kit.box(g, [x1 - x0, 4, z1 - z0], 0, [(x0 + x1) / 2, -4, (z0 + z1) / 2], { material: quayMat });
     const p = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), pavMat); p.rotation.x = -Math.PI / 2; p.position.set((x0 + x1) / 2, 0.01, (z0 + z1) / 2); p.receiveShadow = true; g.add(p); return g; };
@@ -102,8 +103,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // the ramp: from (z 100, y 0) down to the portal (z 56, y -5.5)
   const RZ0 = 100, RZ1 = 56, RY1 = -5.5;
   { const len = Math.hypot(RZ0 - RZ1, RY1); const r = new THREE.Mesh(new THREE.PlaneGeometry(14.4, len), rampMat); r.rotation.x = -Math.PI / 2 - Math.atan2(-RY1, RZ0 - RZ1); r.position.set(0, RY1 / 2 + 0.03, (RZ0 + RZ1) / 2); r.receiveShadow = true; scene.add(r); }
-  const trenchW = kit.box(scene, [0.5, 6.6, RZ0 - RZ1], 0, [7.2, -5.8, (RZ0 + RZ1) / 2], { material: concrete });
-  kit.box(scene, [0.5, 6.6, RZ0 - RZ1], 0, [-7.2, -5.8, (RZ0 + RZ1) / 2], { material: concrete });
+  const trenchW = kit.box(scene, [0.5, 6.6, RZ0 - RZ1], 0, [7.2, -5.8, (RZ0 + RZ1) / 2], { material: wallMat });
+  kit.box(scene, [0.5, 6.6, RZ0 - RZ1], 0, [-7.2, -5.8, (RZ0 + RZ1) / 2], { material: wallMat });
+  { const bl = []; for (let z = 101; z < 360; z += 2.2) for (const x of [-7.6, 7.6]) bl.push({ p: [x, 0.45, z], s: [0.22, 0.9, 0.22], c: (Math.round(z / 2.2) % 2) ? 0x7a2a22 : 0x2e3238 }); for (let z = 104; z < 360; z += 9) for (const x of [-8.8, 8.8]) bl.push({ p: [x, 0.35, z], s: [0.9, 0.7, 2.4], c: 0x6a5040 }, { p: [x, 0.85, z], s: [0.8, 0.5, 2.2], c: [0xe86a5c, 0xf2c14e, 0xb58ad6, 0x6aa84a][Math.round(z) % 4] });
+    instBoxes(scene, kit.mat(0xffffff, { unique: true }), bl, false); }
   for (const x of [7.2, -7.2]) kit.box(scene, [0.15, 0.9, RZ0 - RZ1], 0x6a6f75, [x, 0.8, (RZ0 + RZ1) / 2]);
   // portal headwall + dark tunnel mouth
   const slab = kit.box(scene, [15, 0.8, 56], 0, [0, -0.8, 28], { material: concrete });
@@ -257,7 +260,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const drops = [];
   { const dm = new THREE.MeshStandardMaterial({ color: 0x5ab8ff, roughness: 0.1, emissive: 0x1a4a7a }); for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), dm); crateG.add(m); drops.push(m); } }
   const rain = [];
-  { const rm = new THREE.MeshBasicMaterial({ color: 0xcfe8ff, transparent: true, opacity: 0.8 }); const rr = rng(5); for (let i = 0; i < 90; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.9, 0.04), rm); crateG.add(m); rain.push({ m, x: (rr() - 0.5) * 26, z: -4 + rr() * 9, ph: rr() }); } }
+  { const rm = new THREE.MeshBasicMaterial({ color: 0xcfe8ff, transparent: true, opacity: 0.8 }); const rr = rng(5); for (let i = 0; i < 260; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.1, 0.05), rm); crateG.add(m); rain.push({ m, x: (rr() - 0.5) * 30, z: -4 + rr() * 15, ph: rr() }); } }
 
   // ---------------- people ----------------
   const CLOTH = [0x2e3440, 0xf4efe4, 0x5a7a9a, 0x3e5a7a, 0xc0563f, 0x6a8a5a, 0xe6dcc6, 0x44506a, 0xe2a33a, 0x8a6ab0];
@@ -326,7 +329,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     harbourTex.offset.set(t * 0.012, t * 0.02);
     setGolden(si >= TITLE ? prog(t, T0(TITLE) - 0.2, 0.8) : 0);
     // x-ray: see-through water, glowing tube, hide the near peninsula half
-    waterMat.opacity = 1 - 0.72 * xray; waterMat.depthWrite = xray < 0.05;
+    waterMat.opacity = 1 - 0.8 * xray; bedMat.color.setHex(xray > 0.05 ? 0x1c2836 : 0x5a5546); waterMat.depthWrite = xray < 0.05;
     tubeMat.opacity = 0.75 * xray; tubeEdge.material.opacity = 0.8 * xray;
     landE.visible = trenchW.visible = !(si === 4 || si === 5); mouth.visible = slab.visible = xray < 0.5;
     // naive box
@@ -360,7 +363,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       crateWater.forEach((c, k) => { const f = prog(t, wRain + 0.2 + k * 0.55, 0.8); c.m.scale.y = Math.max(0.02, 0.1 + 0.55 * f); c.m.position.y = c.base - 0.35 + 0.5 * Math.max(0.02, 0.1 + 0.55 * f) / 2 + 0.25; });
       drops.forEach((m, i) => { const k = i % (NC - 1), ph = ((t - T0(15)) * 0.9 + i / drops.length * 3) % 1; const x0 = -NC * CT / 2 + (k + 1) * CT - 0.15, top = (NC - k) * CR;
         const x = x0 + ph * 0.8, y = top - 0.9 - ph * ph * CR; m.position.set(x, y, 2.1 + ((i * 7) % 5) * 0.2 - 0.5); m.visible = t > wCrate - 0.6; });
-      rain.forEach(r => { const ph = ((t * 0.9 + r.ph) % 1); r.m.position.set(r.x, 16 - ph * 14, r.z); });
+      rain.forEach(r => { const ph = ((t * 1.6 + r.ph) % 1); r.m.position.set(r.x, 16 - ph * 15, r.z); });
       cratePlants.forEach((m, i) => (m.rotation.y = Math.sin(t * 2 + i) * 0.15));
     }
 
@@ -392,6 +395,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = clamp((t - (wTod - 1.0)) / 3.0); if (t > wTod - 1.0) { tod.visible = true; tod.position.set(lerp(GX - 5, GX + 4, k), YT, ZT - 2.4); tod.rotation.y = 0; tod.scale.setScalar(0.56); resetPose(tod.userData); tod.userData.walk(t, true, 9); tod.userData.arms[0].rotation.z = 1.25; }
     } else if (si === LAST) {
       for (let i = 0; i < 10; i++) { const [a, b] = FR[i]; const x = (i % 2 ? 1 : -1) * (6 + a * 8), z = -21 - b * 5; put(F(i), x + Math.sin(t * 0.5 + i) * 1.0, z, i % 2 ? 0 : Math.PI, true, t, YT); }
+      for (let i = 10; i < 40; i++) { const [a, b, c] = FR[i]; const L = ZS - ZT; const s2 = ((a * L + t * 1.3) % L + L) % L; const z = ZT + s2; if (z < ZT + 3) continue; put(F(i), (c - 0.5) * 2 * (halfW(roofY(z), z) - 2.4), z, i % 3 ? -Math.PI / 2 : Math.PI / 2, true, t, stepTop(z)); }
     }
 
     // --- Gus ---
@@ -454,9 +458,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: chase low and fast behind the in-bound traffic, swoop down the ramp, then lift over the empty spot
   dir.follow(0, (t, u) => {
     const k = clamp(t / D(0)), m = clamp(k / 0.72), e = ease.inOut(clamp((k - 0.62) / 0.38));
-    const z = lerp(235, 62, m * (1.25 - 0.25 * m)), y0 = carY(z) + 1.7;
-    const pos = [lerp(-1.2, 26, e), lerp(y0, 30, e * e), lerp(z, 92, e)];
-    const look = [lerp(-3, 0, e), lerp(carY(z - 14) + 1.0, 4, e), lerp(z - 16, 10, e)];
+    const z = lerp(250, 62, m * (1.25 - 0.25 * m)), y0 = carY(z) + 1.25;
+    const pos = [lerp(-5.4, 26, e), lerp(y0, 30, e * e), lerp(z, 92, e)];
+    const look = [lerp(-4.2, 0, e), lerp(carY(z - 14) + 1.0, 4, e), lerp(z - 16, 10, e)];
     return { pos, look };
   }, 0.35);
   // S1: the box drops on the peninsula tip — orbit from over the water
@@ -480,14 +484,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S11: rise beside the bow from the water to the terrace
   dir.follow(T0(11), (t, u) => ({ pos: seg([58, 4, -62], [48, 22, -52], ease.inOut(u)), look: seg([5, 8, -26], [5, 13, -26], ease.inOut(u)) }));
   // S12: glide along the terrace past people, view west over the old town and the harbour
-  dir.follow(T0(12), (t, u) => ({ pos: seg([12, YT + 2.0, -22.5], [-10, YT + 2.4, -26], ease.linear(u)), look: seg([-60, YT - 4, -90], [-120, YT - 6, -20], u) }));
+  dir.follow(T0(12), (t, u) => ({ pos: seg([9, YT + 2.0, -22.5], [-8, YT + 2.4, -26], ease.linear(u)), look: seg([-60, YT - 4, -90], [-120, YT - 6, -20], u) }));
   // S13: Gus climbing — low beside him on the steps, moving up with him
   dir.follow(T0(13), (t, u) => { const zg = gus.position.z, yg = gus.position.y;
     return { pos: [GX + 2.4, yg + 0.9, zg + 1.3], look: [GX - 0.3, yg + 0.35, zg - 0.6] }; }, 0.15);
   // S14: high orbit over the roof as the plants sprout
   dir.follow(T0(14), (t, u) => ({ pos: orb([0, 10, 10], lerp(0.9, 0.2, u), lerp(52, 42, u), lerp(36, 28, u)), look: [0, 12, 8] }));
   // S15: crate cutaway — slide down the section with the water
-  dir.follow(T0(15), (t, u) => ({ pos: [CX + lerp(-6, 5, ease.inOut(u)), lerp(10, 7, ease.inOut(u)), 21], look: [CX + lerp(-5, 4, ease.inOut(u)), lerp(7.5, 5, ease.inOut(u)), -1] }));
+  dir.follow(T0(15), (t, u) => ({ pos: [CX + lerp(-11, 9, ease.cruise(u)), lerp(12, 5.5, ease.cruise(u)), lerp(19, 15, u)], look: [CX + lerp(-6, 5, ease.cruise(u)), lerp(7.5, 4.5, ease.cruise(u)), -1] }));
   // S16: crowds swarm up — orbit rising
   dir.follow(T0(16), (t, u) => ({ pos: orb([0, 8, 15], lerp(0.3, -0.6, u), lerp(46, 70, u), lerp(14, 34, u)), look: [0, 11, 12] }));
   // S17: golden-hour hero from over the harbour
@@ -495,7 +499,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // LAST: Gus on the terrace, camera gliding alongside at a constant distance (city and steps behind him)
   const gc = new THREE.Vector3(GF.x, GF.y + 0.6 * GSF, GF.z);
   dir.follow(T0(LAST), (t, u) => {
-    const a = Math.PI + lerp(-0.9, 0.7, u), d = 2.7;
+    const a = Math.PI + lerp(-1.25, 1.05, u), d = 2.7;
     const pos = [gc.x + Math.sin(a) * d, gc.y + 0.32, gc.z + Math.cos(a) * d];
     return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.12, -0.65) };
   }, 0.7);
