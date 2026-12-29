@@ -212,9 +212,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const bubbles = []; for (let i = 0; i < 10; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), kit.mat(0x4a3a26, { roughness: 0.3 })); BG.add(b); bubbles.push(b); }
   const mud = kit.box(BG, [8, 0.04, 4.5], 0x2e2418, [0, 0.1, 0]);
   // hearth (S3)
-  const HE = V3(8, 0, 10);
+  const HE = V3(8, 0, 10), PB0x = 5.4, PB0z = 12.2;
   colorMesh(BG, [...Array(10)].map((_, i) => ({ geo: new THREE.IcosahedronGeometry(0.35, 0), s: [1, 0.7, 1], p: [HE.x + Math.cos(i / 10 * 6.28) * 1.0, 0.2, HE.z + Math.sin(i / 10 * 6.28) * 1.0], c: 0x8a8a84 })), vcMat({ flat: true }));
   kit.rod(BG, [HE.x - 1.2, 0, HE.z - 0.8], [HE.x, 2.4, HE.z], 0.05, 0x5a3b26); kit.rod(BG, [HE.x + 1.2, 0, HE.z - 0.8], [HE.x, 2.4, HE.z], 0.05, 0x5a3b26); kit.rod(BG, [HE.x, 0, HE.z + 1.3], [HE.x, 2.4, HE.z], 0.05, 0x5a3b26);
+  { const r = rng(43), L = [];
+    for (let q = 0; q < 900; q++) { const a = r() * 6.28, d = 2.2 + Math.pow(r(), 0.7) * 14, x = HE.x - 3 + Math.cos(a) * d, z = HE.z + 3 + Math.sin(a) * d * 0.7; if (Math.hypot(x - PB0x, z - PB0z) < 1.2) continue;
+      const k = r(); if (k < 0.55) { const h = 0.3 + r() * 0.8; L.push({ s: [0.05, h, 0.05], p: [x, h / 2, z], rz: (r() - 0.5) * 0.6, rx: (r() - 0.5) * 0.5, c: r() < 0.5 ? 0x8a9a4a : 0xb7a862 }); }
+      else if (k < 0.85) L.push({ geo: new THREE.IcosahedronGeometry(0.3, 0), s: [1, 0.55, 1], p: [x, 0.1, z], c: r() < 0.5 ? 0x8a5a7a : 0x6f7f3a });
+      else L.push({ s: [0.5, 0.25, 0.35], p: [x, 0.13, z], ry: r() * 3, c: 0x3a281a }); }
+    colorMesh(BG, L, vcMat({ flat: true })); }
   const kettle = kit.box(BG, [0.6, 0.5, 0.6], 0x333333, [HE.x, 1.3, HE.z]);
   const flames = [0, 1, 2, 3, 4].map(i => { const m = new THREE.Mesh(new THREE.ConeGeometry(0.28, 1.0, 6), kit.mat(i % 2 ? 0xffb43c : 0xff6a2a, { emissive: i % 2 ? 0xffa020 : 0xff4a10, emissiveIntensity: 1.2, unique: true })); m.position.set(HE.x + Math.cos(i * 1.3) * 0.35, 0.5, HE.z + Math.sin(i * 1.3) * 0.35); BG.add(m); return m; });
   const peatBlockMat = kit.mat(0x2e2014, { unique: true });
@@ -402,13 +408,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const HX = heroH.h.position.x, HZ = heroH.h.position.z;
   dir
     // S0 hook: skim low and fast down the main canal, under footbridges, punters sliding past
-    .follow(0, (t, u) => { const x = -78 + t * 9.5; return { pos: [x, 0.95 + Math.sin(t * 2.2) * 0.08, 0.3 + Math.sin(t * 0.9) * 0.4], look: [x + 12, 2.0, -0.4 + Math.sin(t * 0.7) * 1.2] }; })
+    .follow(0, (t, u) => { const x = -82 + t * 12.5; return { pos: [x, 0.95 + Math.sin(t * 2.2) * 0.1, 0.3 + Math.sin(t * 1.3) * 0.7], look: [x + 12, 2.0, -0.4 + Math.sin(t * 0.7) * 1.2] }; })
     // S1 naive road: track along the road as it draws itself, houses pop
     .follow(T0(1), (t, u) => { const x = lerp(-34, -12, u); return { pos: [B.x + x, lerp(3.2, 2.6, u), B.z + 9], look: [B.x + x + 8, 1.4, B.z - 2] }; })
     // S2 sinking cart: close and low on the wheels
     .follow(T0(2), (t, u) => ({ pos: [B.x + lerp(-13.5, -10.5, u), lerp(1.3, 0.8, u), B.z + lerp(5.5, 4.3, u)], look: [B.x - 7.5, 0.5, B.z] }))
     // S3 peat = fuel: low by the hearth, the block rises in the foreground then flies into the fire
-    .follow(T0(3), (t, u) => ({ pos: [B.x + lerp(3.2, 4.6, u), lerp(1.5, 1.8, u), B.z + lerp(15.4, 14.6, u)], look: [B.x + lerp(5.4, 7.6, u), lerp(1.2, 0.8, u), B.z + lerp(12.2, 10.4, u)] }))
+    .follow(T0(3), (t, u) => ({ pos: [B.x + lerp(1.4, 6.8, u), lerp(1.2, 1.7, u), B.z + lerp(15.6, 14.4, u)], look: [B.x + lerp(5.4, 7.6, u), lerp(1.2, 0.8, u), B.z + lerp(12.2, 10.4, u)] }))
     // S4 digging: over the diggers, blocks flying onto the strips
     .follow(T0(4), (t, u) => ({ pos: [F.x + lerp(-9, 3, u), lerp(5.5, 4.2, u), F.z + FZ + lerp(5, 2, u)], look: [F.x + lerp(-2, 4, u), 0, F.z + FZ - 8] }))
     // S5-S6 cutaway: front of the section, pits flood, person for scale
@@ -435,7 +441,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const p0 = [DIG.x + Math.sin(a) * 3.1, 1.25, DIG.z + Math.cos(a) * 3.1];
       return { pos: [lerp(p0[0], -40, k), lerp(p0[1], 48, k), lerp(p0[2], 70, k)], look: [lerp(DIG.x, 10, k), lerp(0.75, 0, k), lerp(DIG.z, -10, k)] }; })
     // S18 Gus on the hero bridge, camera moves alongside and toward him
-    .follow(T0(18), (t, u) => { const c = gusSpot(); const a = lerp(-1.25, -1.05, u), d = lerp(7.6, 7.2, u), h = lerp(1.2, 1.1, u);
+    .follow(T0(18), (t, u) => { const c = gusSpot(); const a = lerp(-1.6, -0.85, u), d = lerp(7.6, 7.2, u), h = lerp(1.35, 1.0, u);
       return { pos: [c.x + d * Math.sin(a), c.y + h, c.z + d * Math.cos(a)], look: [c.x, c.y + 0.6 + 0.27 * d, c.z] }; });
   function gusSpot() { return V3(heroBridgeX - 0.7, 2.0 + 0.985, 0); }
 

@@ -151,21 +151,6 @@ export function hut(kit, parent, color = 0xb08a62) {
   kit.box(g, [1, 1.8, 0.1], 0x4a3322, [0, 0, 2.02]);
   return g;
 }
-// powdered wig: a mop of white curls (radius ~1), hangs from y = 0 downward to about -1.2
-export function wig(kit, parent) {
-  const g = new THREE.Group(); parent.add(g);
-  const m = kit.mat(0xf6f2ea, { roughness: 1 });
-  const geo = new THREE.IcosahedronGeometry(0.42, 0);
-  const pts = [];
-  for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; pts.push([Math.cos(a) * 0.55, 0.25, Math.sin(a) * 0.55]); }
-  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; pts.push([Math.cos(a) * 0.95, -0.35, Math.sin(a) * 0.95]); pts.push([Math.cos(a + 0.2) * 1.05, -0.95, Math.sin(a + 0.2) * 1.05]); }
-  pts.push([0, 0.55, 0]);
-  for (const p of pts) { const c = new THREE.Mesh(geo, m); c.position.set(...p); c.rotation.set(p[0] * 3, p[1] * 2, p[2] * 3); c.castShadow = true; g.add(c); }
-  // ponytail with a black bow at the back (-x)
-  const bow = kit.box(g, [0.25, 0.4, 0.7], 0x1a1a1a, [-1.15, -0.2, 0]); bow.position.y = -0.4;
-  return g;
-}
-
 // ---------- procedural textures (detail = on-screen motion) ----------
 const _tex = {};
 export function tex(kind) {

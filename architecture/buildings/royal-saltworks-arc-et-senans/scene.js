@@ -123,7 +123,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const o = new THREE.Object3D(); for (let i = 0; i < NPIPE; i++) { const a = pipePts[i], b = pipePts[i + 1], d = b.clone().sub(a);
       o.position.copy(a).add(b).multiplyScalar(0.5); o.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize()); o.scale.set(1, d.length(), 1); o.updateMatrix(); pipeI.setMatrixAt(i, o.matrix);
       o.position.copy(a); o.scale.set(1, 1, 1); o.updateMatrix(); ringI.setMatrixAt(i, o.matrix); } }
-  for (let i = 0; i < 4; i++) { const p = pipePts[i]; }
   const spring = new THREE.Group(); spring.position.copy(pipePts[0]).setY(0); scene.add(spring);
   kit.box(spring, [10, 1.2, 10], 0xbdb19a, [0, 0, 0]); kit.box(spring, [8, 0.1, 8], 0, [0, 1.15, 0], { material: kit.mat(0x6fb3d2, { roughness: 0.2 }) });
   const beads = []; for (let k = 0; k < 60; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.45, 8, 6), new THREE.MeshStandardMaterial({ color: 0x9fe0ff, emissive: 0x2f7fb0, roughness: 0.2 })); scene.add(m); beads.push(m); }
