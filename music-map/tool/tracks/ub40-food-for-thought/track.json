@@ -1,0 +1,23 @@
+{
+  "title": "Food For Thought",
+  "artist": "UB40",
+  "label": "Graduate",
+  "year": "1980",
+  "genre": "Reggae",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/7369378",
+  "video_url": "",
+  "_deezer_genres": [
+    "Reggae"
+  ],
+  "_deezer_release_date": "2010-10-29",
+  "target": [
+    554,
+    2273
+  ]
+}
