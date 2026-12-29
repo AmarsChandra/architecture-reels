@@ -1,0 +1,23 @@
+{
+  "title": "Little Wing",
+  "artist": "Jimi Hendrix",
+  "label": "Track",
+  "year": "1967",
+  "genre": "Psychedelic",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4952834",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2009-05-11",
+  "target": [
+    54,
+    2693
+  ]
+}
