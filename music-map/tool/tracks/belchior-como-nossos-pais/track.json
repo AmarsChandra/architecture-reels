@@ -1,0 +1,23 @@
+{
+  "title": "Como nossos pais",
+  "artist": "Belchior",
+  "label": "Philips",
+  "year": "1976",
+  "genre": "Folk",
+  "country": "Brazil",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Hot asphalt and a radio in a passing bus.",
+  "deezer_url": "https://www.deezer.com/track/375242241",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2017-05-12",
+  "target": [
+    6317,
+    1225
+  ]
+}
