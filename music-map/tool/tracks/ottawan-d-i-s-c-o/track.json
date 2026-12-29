@@ -1,0 +1,23 @@
+{
+  "title": "D.I.S.C.O.",
+  "artist": "Ottawan",
+  "label": "Carrere",
+  "year": "1979",
+  "genre": "Disco",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1436213772",
+  "video_url": "",
+  "_deezer_genres": [
+    "Disco"
+  ],
+  "_deezer_release_date": "1980-01-01",
+  "target": [
+    3530,
+    2724
+  ]
+}
