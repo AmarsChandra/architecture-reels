@@ -1,0 +1,23 @@
+{
+  "title": "Vamos a la Playa",
+  "artist": "Righeira",
+  "label": "CGD",
+  "year": "1983",
+  "genre": "Synth-pop",
+  "country": "Italy",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Sunburnt beach under a strange orange sky.",
+  "deezer_url": "https://www.deezer.com/track/367624571",
+  "video_url": "",
+  "_deezer_genres": [
+    "Dance"
+  ],
+  "_deezer_release_date": "2017-05-30",
+  "target": [
+    432,
+    1442
+  ]
+}
