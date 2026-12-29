@@ -1,0 +1,24 @@
+{
+  "title": "Exodus",
+  "artist": "Ferrante & Teicher",
+  "label": "United Artists",
+  "year": "1960",
+  "genre": "Lounge",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3460050",
+  "video_url": "",
+  "_deezer_genres": [
+    "Films/Games",
+    "Film Scores"
+  ],
+  "_deezer_release_date": "1993-02-09",
+  "target": [
+    5539,
+    2369
+  ]
+}
