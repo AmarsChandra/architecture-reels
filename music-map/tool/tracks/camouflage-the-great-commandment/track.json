@@ -1,0 +1,23 @@
+{
+  "title": "The Great Commandment",
+  "artist": "Camouflage",
+  "label": "Metronome",
+  "year": "1987",
+  "genre": "Synth-pop",
+  "country": "Germany",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2536136",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1988-01-01",
+  "target": [
+    291,
+    1144
+  ]
+}
