@@ -1,6 +1,6 @@
 # All videos
 
-524 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+525 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -305,6 +305,7 @@
 | [Millennium Dome](videos/millennium-dome.mp4) | London | 1999 | 74 s | [source](buildings/millennium-dome/) |
 | [Milwaukee Art Museum, Quadracci Pavilion](videos/milwaukee-art-museum.mp4) | Milwaukee, Wisconsin, USA | 2001 | 68 s | [source](buildings/milwaukee-art-museum/) |
 | [Mirador Building (Edificio Mirador)](videos/mirador-building.mp4) | Madrid | 2005 | 80 s | [source](buildings/mirador-building/) |
+| [The Mirrorcube (tree room at a tree hotel in Swedish Lapland)](videos/mirrorcube-tree-room.mp4) | Harads, Swedish Lapland, Sweden | 2010 | 81 s | [source](buildings/mirrorcube-tree-room/) |
 | [Mohenjo-daro](videos/mohenjo-daro.mp4) | Indus Valley (Sindh, present-day Pakistan) | c. 2500 BCE | 80 s | [source](buildings/mohenjo-daro/) |
 | [Monemvasia](videos/monemvasia.mp4) | Laconia, Peloponnese, Greece | 583 | 81 s | [source](buildings/monemvasia/) |
 | [Mongolian ger (yurt)](videos/mongolian-ger.mp4) | Mongolia |  | 81 s | [source](buildings/mongolian-ger/) |

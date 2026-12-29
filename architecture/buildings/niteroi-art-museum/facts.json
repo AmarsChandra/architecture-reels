@@ -1,0 +1,22 @@
+{
+ "building": "Niterói Contemporary Art Museum (MAC Niterói)",
+ "city": "Niterói",
+ "architect": "Oscar Niemeyer",
+ "year": 1996,
+ "facts": [
+  {"claim": "Opened (inaugurated) in 1996 at the Mirante da Boa Viagem, Niterói", "value": 1996, "source": "https://www.marinha.mil.br/dphdm/node/1093"},
+  {"claim": "Opened in 1996 (second source)", "value": 1996, "source": "https://roughguides.com/brazil/rio-janeiro/east-niteroi-and-the-costa-do-sol"},
+  {"claim": "Site: a small promontory / headland above Boa Viagem beach, surrounded by the sea, facing Guanabara Bay and Rio de Janeiro", "source": "https://www.inexhibit.com/mymuseum/niteroi-contemporary-art-museum-rio-de-janeiro-oscar-niemeyer/amp/"},
+  {"claim": "Niemeyer: the site was narrow and surrounded by the sea; the starting point was the central support", "source": "https://www.scribd.com/document/474803019/Structural-system-study"},
+  {"claim": "Single central cylindrical support about 9 m in diameter (MAC project text). NOTE: ArchDaily and Designing Buildings give 2.7 m; 9 m matches photos and the museum's project text", "value": 9, "unit": "m", "source": "https://www.architectmagazine.com/?p=281154"},
+  {"claim": "Cupola / bowl about 50 m in diameter", "value": 50, "unit": "m", "source": "https://www.archdaily.com/417751/ad-classics-niteroi-contemporary-art-museum-oscar-niemeyer"},
+  {"claim": "Building height about 16 m", "value": 16, "unit": "m", "source": "https://www.architectmagazine.com/?p=281154"},
+  {"claim": "Reflecting pool of 817 m2 around the base", "value": 817, "unit": "m2", "source": "https://artsandculture.google.com/asset/niterói-contemporary-art-museum-rio-de-janeiro-carioca-landscapes-between-the-mountain-and-the-sea/igEdvwXnPnWCHA"},
+  {"claim": "Reflecting pool 60 cm deep", "value": 60, "unit": "cm", "source": "https://www.architectmagazine.com/?p=281154"},
+  {"claim": "Access by a swirling red 98 m long ramp", "value": 98, "unit": "m", "source": "https://www.archdaily.com/417751/ad-classics-niteroi-contemporary-art-museum-oscar-niemeyer"},
+  {"claim": "98 m ramp (second source)", "value": 98, "unit": "m", "source": "https://www.designingbuildings.co.uk/wiki/Niteroi_Contemporary_Art_Museum"},
+  {"claim": "Main hall encircled by a viewing gallery with a continuous band of outward-tilted windows looking over Guanabara Bay, Rio and Sugarloaf Mountain", "source": "https://www.architecturelab.net/niteroi-contemporary-art-museum-oscar-niemeyer/"},
+  {"claim": "Niemeyer described it as a flower rising from the rock", "source": "https://artsandculture.google.com/asset/niterói-contemporary-art-museum-rio-de-janeiro-carioca-landscapes-between-the-mountain-and-the-sea/igEdvwXnPnWCHA"},
+  {"claim": "Structural engineer Bruno Contarini (not spoken)", "source": "https://en.wikipedia.org/wiki/Niter%C3%B3i_Contemporary_Art_Museum"}
+ ]
+}

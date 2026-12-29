@@ -10,114 +10,99 @@ Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:00.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You're designing a
-Dialogue: 0,0:00:00.82,0:00:01.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Country's pavilion
-Dialogue: 0,0:00:01.62,0:00:02.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the 1929
-Dialogue: 0,0:00:02.88,0:00:03.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Barcelona fair
-Dialogue: 0,0:00:03.90,0:00:04.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With nothing to
-Dialogue: 0,0:00:04.90,0:00:05.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Exhibit
-Dialogue: 0,0:00:05.52,0:00:06.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The easy version
-Dialogue: 0,0:00:06.48,0:00:07.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A big closed
-Dialogue: 0,0:00:07.14,0:00:07.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hall with doors
-Dialogue: 0,0:00:07.98,0:00:09.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And glass cases
-Dialogue: 0,0:00:09.40,0:00:10.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
-Dialogue: 0,0:00:10.18,0:00:10.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With nothing to
-Dialogue: 0,0:00:10.86,0:00:11.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Put in the
-Dialogue: 0,0:00:11.26,0:00:11.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cases
-Dialogue: 0,0:00:11.82,0:00:12.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's just an
-Dialogue: 0,0:00:12.34,0:00:13.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Empty box
-Dialogue: 0,0:00:13.30,0:00:14.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
-Dialogue: 0,0:00:14.20,0:00:15.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The building itself
-Dialogue: 0,0:00:15.02,0:00:16.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Becomes the exhibit
-Dialogue: 0,0:00:16.34,0:00:16.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Start with a
-Dialogue: 0,0:00:16.72,0:00:17.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Low platform of
-Dialogue: 0,0:00:17.58,0:00:18.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Creamy travertine
-Dialogue: 0,0:00:18.82,0:00:19.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Raised above the
-Dialogue: 0,0:00:19.60,0:00:20.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fairground
-Dialogue: 0,0:00:20.18,0:00:20.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then float one
-Dialogue: 0,0:00:20.72,0:00:21.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thin
-Dialogue: 0,0:00:21.02,0:00:21.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Flat roof on
-Dialogue: 0,0:00:21.80,0:00:22.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just eight slim
-Dialogue: 0,0:00:22.50,0:00:23.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steel columns
-Dialogue: 0,0:00:23.56,0:00:24.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each column is
-Dialogue: 0,0:00:24.34,0:00:24.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shaped like a
-Dialogue: 0,0:00:24.92,0:00:25.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cross and wrapped
-Dialogue: 0,0:00:25.64,0:00:26.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In polished chrome
-Dialogue: 0,0:00:26.80,0:00:27.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So it almost
-Dialogue: 0,0:00:27.50,0:00:27.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Vanishes
-Dialogue: 0,0:00:27.98,0:00:28.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the walls
-Dialogue: 0,0:00:28.74,0:00:29.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Don't hold anything
-Dialogue: 0,0:00:29.66,0:00:30.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up
-Dialogue: 0,0:00:30.20,0:00:30.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So they can
-Dialogue: 0,0:00:30.62,0:00:31.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stand wherever you
-Dialogue: 0,0:00:31.52,0:00:32.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like
-Dialogue: 0,0:00:32.14,0:00:32.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slide them past
-Dialogue: 0,0:00:32.58,0:00:33.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The roof's edge
-Dialogue: 0,0:00:33.66,0:00:34.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And space flows
-Dialogue: 0,0:00:34.30,0:00:35.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From inside to
-Dialogue: 0,0:00:35.16,0:00:35.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Outside
-Dialogue: 0,0:00:35.98,0:00:36.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No doors needed
-Dialogue: 0,0:00:36.98,0:00:37.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But plain walls
-Dialogue: 0,0:00:37.64,0:00:38.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Would look cheap
-Dialogue: 0,0:00:38.70,0:00:39.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you dress
-Dialogue: 0,0:00:39.20,0:00:39.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Them in green
-Dialogue: 0,0:00:39.90,0:00:40.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Marble and tinted
-Dialogue: 0,0:00:40.86,0:00:41.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glass
-Dialogue: 0,0:00:41.44,0:00:42.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the centrepiece
-Dialogue: 0,0:00:42.42,0:00:43.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The architect
-Dialogue: 0,0:00:43.26,0:00:43.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mies van der
-Dialogue: 0,0:00:43.80,0:00:44.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rohe
-Dialogue: 0,0:00:44.54,0:00:45.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finds a block
-Dialogue: 0,0:00:45.18,0:00:46.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of golden onyx
-Dialogue: 0,0:00:46.16,0:00:46.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Hamburg
-Dialogue: 0,0:00:46.78,0:00:47.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cut into polished
-Dialogue: 0,0:00:47.54,0:00:48.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slabs
-Dialogue: 0,0:00:48.34,0:00:49.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It becomes one
-Dialogue: 0,0:00:49.04,0:00:49.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glowing wall at
-Dialogue: 0,0:00:49.96,0:00:50.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The heart of
-Dialogue: 0,0:00:50.38,0:00:51.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The pavilion
-Dialogue: 0,0:00:51.04,0:00:51.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
-Dialogue: 0,0:00:51.50,0:00:52.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
-Dialogue: 0,0:00:52.10,0:00:52.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A wide
-Dialogue: 0,0:00:52.62,0:00:53.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shallow pool stretches
-Dialogue: 0,0:00:53.70,0:00:54.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across the open
-Dialogue: 0,0:00:54.60,0:00:55.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Terrace
-Dialogue: 0,0:00:55.18,0:00:55.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And behind green
-Dialogue: 0,0:00:55.96,0:00:56.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Marble walls
-Dialogue: 0,0:00:56.76,0:00:57.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A smaller pool
-Dialogue: 0,0:00:57.90,0:00:58.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lined in black
-Dialogue: 0,0:00:58.60,0:00:59.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glass holds a
-Dialogue: 0,0:00:59.64,0:01:01.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Single bronze statue
-Dialogue: 0,0:01:01.10,0:01:01.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus ties a
-Dialogue: 0,0:01:01.60,0:01:02.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grand opening ribbon
-Dialogue: 0,0:01:02.64,0:01:03.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across the entrance
-Dialogue: 0,0:01:03.86,0:01:04.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But with no
-Dialogue: 0,0:01:04.38,0:01:05.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Doors
-Dialogue: 0,0:01:05.16,0:01:06.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Everyone just strolls
-Dialogue: 0,0:01:06.28,0:01:07.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Around the wall
-Dialogue: 0,0:01:07.22,0:01:07.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
-Dialogue: 0,0:01:07.90,0:01:08.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It was only
-Dialogue: 0,0:01:08.36,0:01:09.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Temporary
-Dialogue: 0,0:01:09.30,0:01:10.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And in 1930
-Dialogue: 0,0:01:10.34,0:01:11.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole pavilion
-Dialogue: 0,0:01:11.08,0:01:12.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Was taken apart
-Dialogue: 0,0:01:12.08,0:01:12.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For decades
-Dialogue: 0,0:01:12.94,0:01:13.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}People knew it
-Dialogue: 0,0:01:13.52,0:01:14.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mostly from black
-Dialogue: 0,0:01:14.36,0:01:15.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And white photos
-Dialogue: 0,0:01:15.46,0:01:15.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
-Dialogue: 0,0:01:15.90,0:01:16.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
-Dialogue: 0,0:01:16.80,0:01:17.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Builders found the
-Dialogue: 0,0:01:17.60,0:01:18.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Old footings
-Dialogue: 0,0:01:18.58,0:01:19.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And in 1986
-Dialogue: 0,0:01:19.82,0:01:20.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rebuilt it on
-Dialogue: 0,0:01:20.50,0:01:21.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The very same
-Dialogue: 0,0:01:21.18,0:01:21.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Spot
-Dialogue: 0,0:01:21.72,0:01:22.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
-Dialogue: 0,0:01:22.08,0:01:22.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
-Dialogue: 0,0:01:22.78,0:01:23.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
-Dialogue: 0,0:01:23.40,0:01:24.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Barcelona
-Dialogue: 0,0:01:24.40,0:01:25.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pavilion in Barcelona
-Dialogue: 0,0:01:25.64,0:01:26.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
-Dialogue: 0,0:01:26.64,0:01:27.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
-Dialogue: 0,0:01:27.66,0:01:29.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building
+Dialogue: 0,0:00:00.00,0:00:00.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design a country's
+Dialogue: 0,0:00:00.98,0:00:01.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pavilion for the
+Dialogue: 0,0:00:01.72,0:00:03.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}1929 Barcelona fair
+Dialogue: 0,0:00:03.62,0:00:04.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With nothing to
+Dialogue: 0,0:00:04.62,0:00:05.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Exhibit
+Dialogue: 0,0:00:05.22,0:00:06.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The easy version
+Dialogue: 0,0:00:06.22,0:00:06.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A closed hall
+Dialogue: 0,0:00:06.92,0:00:07.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Full of glass
+Dialogue: 0,0:00:07.62,0:00:08.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Display cases
+Dialogue: 0,0:00:08.86,0:00:09.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.76,0:00:10.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With nothing to
+Dialogue: 0,0:00:10.34,0:00:10.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Show
+Dialogue: 0,0:00:10.72,0:00:11.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's just an
+Dialogue: 0,0:00:11.10,0:00:12.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Empty box
+Dialogue: 0,0:00:12.00,0:00:13.03,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:13.06,0:00:13.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The building itself
+Dialogue: 0,0:00:13.74,0:00:14.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Becomes the whole
+Dialogue: 0,0:00:14.56,0:00:15.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Exhibit
+Dialogue: 0,0:00:15.16,0:00:15.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On a travertine
+Dialogue: 0,0:00:15.78,0:00:16.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Platform
+Dialogue: 0,0:00:16.56,0:00:17.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Float one thin
+Dialogue: 0,0:00:17.70,0:00:18.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Flat roof on
+Dialogue: 0,0:00:18.40,0:00:19.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just eight slim
+Dialogue: 0,0:00:19.18,0:00:20.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steel columns
+Dialogue: 0,0:00:20.28,0:00:21.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each column is
+Dialogue: 0,0:00:21.02,0:00:22.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cross-shaped and wrapped
+Dialogue: 0,0:00:22.00,0:00:22.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In chrome
+Dialogue: 0,0:00:22.80,0:00:23.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So it almost
+Dialogue: 0,0:00:23.40,0:00:24.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Vanishes
+Dialogue: 0,0:00:24.08,0:00:24.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the walls
+Dialogue: 0,0:00:24.58,0:00:25.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hold nothing up
+Dialogue: 0,0:00:25.52,0:00:26.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So they can
+Dialogue: 0,0:00:26.18,0:00:27.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stand wherever you
+Dialogue: 0,0:00:27.04,0:00:27.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Like
+Dialogue: 0,0:00:27.58,0:00:28.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slide them past
+Dialogue: 0,0:00:28.10,0:00:28.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The roof's edge
+Dialogue: 0,0:00:28.84,0:00:29.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And space flows
+Dialogue: 0,0:00:29.84,0:00:30.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Outside with no
+Dialogue: 0,0:00:30.80,0:00:31.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Doors
+Dialogue: 0,0:00:31.48,0:00:32.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But plain walls
+Dialogue: 0,0:00:32.08,0:00:33.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Look cheap
+Dialogue: 0,0:00:33.00,0:00:33.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So dress them
+Dialogue: 0,0:00:33.62,0:00:34.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In green marble
+Dialogue: 0,0:00:34.48,0:00:35.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And tinted glass
+Dialogue: 0,0:00:35.72,0:00:36.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The architect
+Dialogue: 0,0:00:36.52,0:00:37.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mies van der
+Dialogue: 0,0:00:37.12,0:00:37.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rohe
+Dialogue: 0,0:00:37.74,0:00:38.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finds a block
+Dialogue: 0,0:00:38.46,0:00:39.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of golden onyx
+Dialogue: 0,0:00:39.40,0:00:40.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In Hamburg
+Dialogue: 0,0:00:40.00,0:00:40.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cut into polished
+Dialogue: 0,0:00:40.74,0:00:41.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slabs
+Dialogue: 0,0:00:41.50,0:00:42.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It becomes one
+Dialogue: 0,0:00:42.22,0:00:43.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Glowing wall at
+Dialogue: 0,0:00:43.12,0:00:43.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The heart
+Dialogue: 0,0:00:43.62,0:00:44.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:44.06,0:00:44.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:44.62,0:00:45.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A wide
+Dialogue: 0,0:00:45.34,0:00:46.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shallow pool stretches
+Dialogue: 0,0:00:46.24,0:00:47.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across the terrace
+Dialogue: 0,0:00:47.34,0:00:48.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Behind green marble
+Dialogue: 0,0:00:48.62,0:00:49.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A smaller black-glass
+Dialogue: 0,0:00:49.74,0:00:50.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pool holds a
+Dialogue: 0,0:00:50.56,0:00:51.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Single bronze statue
+Dialogue: 0,0:00:51.94,0:00:52.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus ties an
+Dialogue: 0,0:00:52.48,0:00:53.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Opening ribbon across
+Dialogue: 0,0:00:53.44,0:00:54.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The entrance
+Dialogue: 0,0:00:54.18,0:00:54.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But with no
+Dialogue: 0,0:00:54.86,0:00:55.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Doors
+Dialogue: 0,0:00:55.64,0:00:56.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Everyone strolls around
+Dialogue: 0,0:00:56.70,0:00:57.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The wall
+Dialogue: 0,0:00:57.14,0:00:58.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:58.12,0:00:59.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It was temporary
+Dialogue: 0,0:00:59.20,0:01:00.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And in 1930
+Dialogue: 0,0:01:00.32,0:01:00.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The pavilion was
+Dialogue: 0,0:01:00.98,0:01:01.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Taken apart
+Dialogue: 0,0:01:01.78,0:01:02.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For decades
+Dialogue: 0,0:01:02.60,0:01:03.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}People knew it
+Dialogue: 0,0:01:03.20,0:01:04.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Mostly from black
+Dialogue: 0,0:01:04.04,0:01:05.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And white photos
+Dialogue: 0,0:01:05.16,0:01:05.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:05.60,0:01:06.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:06.00,0:01:07.47,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1986
+Dialogue: 0,0:01:07.68,0:01:08.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It was rebuilt
+Dialogue: 0,0:01:08.14,0:01:08.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On its old
+Dialogue: 0,0:01:08.76,0:01:09.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Footings
+Dialogue: 0,0:01:09.26,0:01:09.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the very
+Dialogue: 0,0:01:09.96,0:01:10.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Same spot
+Dialogue: 0,0:01:10.86,0:01:11.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:11.22,0:01:11.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:11.90,0:01:12.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:12.54,0:01:13.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Barcelona
+Dialogue: 0,0:01:13.54,0:01:15.23,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pavilion in Barcelona
+Dialogue: 0,0:01:15.26,0:01:15.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:15.74,0:01:16.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:16.78,0:01:18.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

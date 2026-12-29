@@ -25,7 +25,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- ground: water, banks, terraces ----------------
   const ground = new THREE.Group(); scene.add(ground);
-  let cloudMat = null;
+  let cloudMat = null, finalCam = null;
   // canvas textures: streaky water, speckled grass and paving (give the camera something to move against)
   const texOf = (base, dots, n, wmin, wmax, hgt, seed) => {
     const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, 256, 256);
@@ -425,11 +425,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (gusF.visible) {
       const kk = prog(t, T0(19) - 0.05, 0.7, ease.out);
       gusF.position.set(GF.x + lerp(-2, 0, kk), GF.y + lerp(2.5, 0, kk), GF.z);
-      const cp = camera.position, dx = cp.x - GF.x, dz = cp.z - GF.z;
+      const cp = finalCam ? V(finalCam(t, clamp((t - T0(19)) / 6)).pos) : camera.position, dx = cp.x - GF.x, dz = cp.z - GF.z;
       gusF.rotation.set(0, Math.atan2(-dz, dx) + 0.5 + Math.sin(t * 2.2) * 0.05, 0);
       gusF.userData.flap(t, kk < 0.97); if (kk >= 0.97) fold(gusF);
     }
-    { gusF.updateMatrixWorld(true); const cr = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0); const b = GF.clone().addScaledVector(cr, 1.5); bubNext.position.set(b.x, GF.y + 0.75, b.z); }
+    { gusF.updateMatrixWorld(true); let cr = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0); if (finalCam && t >= T0(19)) { const fc = finalCam(t, clamp((t - T0(19)) / 6)); cr = V(fc.look).sub(V(fc.pos)).cross(new THREE.Vector3(0, 1, 0)).normalize(); } const b = GF.clone().addScaledVector(cr, 1.5); bubNext.position.set(b.x, GF.y + 0.75, b.z); }
     vis(bubNext, t, T0(19) + 0.6, 1e9); if (bubNext.visible) pop(bubNext, t, T0(19) + 0.6);
   });
 
@@ -476,11 +476,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S17-S18 crowds then golden hero
     .follow(T0(17), (t, u) => { const k = 0.3 * ease.inOut(u) + 0.7 * u; return { pos: [lerp(72, -56, k), lerp(10, 28, k), lerp(34, 80, k)], look: [lerp(30, 0, k), lerp(8, 12, k), 0] }; }, 58)
     // S19 Gus on strand A, camera arcs in toward him
-    .follow(T0(19), (t, u) => {
+    .follow(T0(19), finalCam = (t, u) => {
       const a = lerp(-0.45, 0.32, u), r = lerp(6.3, 5.6, u);
       const out = GFf.T.clone().multiplyScalar(Math.cos(a)).addScaledVector(GFf.S, Math.sin(a));
       const pos = GF.clone().addScaledVector(out, r).add(new THREE.Vector3(0, 2.35, 0));
-      return { pos: pos.toArray(), look: [GF.x, GF.y + 2.75, GF.z] };
+      return { pos: pos.toArray(), look: [GF.x, GF.y + 2.8, GF.z] };
     }, 50);
   const punchAt = [at(/^banks/i, T0(2)), at(/^stairs/i, T0(3)), at(/^noodles/i, T0(5)), at(/^knot/i, T0(6)), at(/^three/i, T0(7)), at(/^swap/i, T0(8)), at(/^side/i, T0(10)), at(/^underside/i, T0(11)), at(/^24/, T0(12)), at(/^185/, T0(13)), at(/^catwalk/i, T0(14)), at(/^cat$/i, T0(15)), at(/^LED/i, T0(16)), at(/^2016/, T0(17)), T0(18) + 0.3];
   dir.punch(punchAt.filter(x => x != null).map(t => ({ t, amount: 6 })));
