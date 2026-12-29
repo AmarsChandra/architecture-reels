@@ -1,0 +1,80 @@
+{
+ "slug": "ndsm-shipyard-crane",
+ "title": "NDSM SHIPYARD CRANE",
+ "sentences": [
+  {
+   "text": "Your shipyard closed and left a fifty metre crane rusting by the river. Now give it a new job.",
+   "visual": "hook: fast low rise up the rusty crane tower by the river, workers walk out of the yard gate, CLOSED label, 50 M label"
+  },
+  {
+   "text": "It was built in the nineteen fifties, and its long arm swung forty ton loads onto brand new ships.",
+   "visual": "flashback: the jib swings a steel hull block onto a ship on the slipway, sparks, 1950s + 40 TONS labels"
+  },
+  {
+   "text": "Then the yard shut in nineteen eighty four, and the crane sat idle for nearly thirty years.",
+   "visual": "ship slides away, yard empties, weeds grow, crane goes rusty, 1984 label, counter to 30 YEARS"
+  },
+  {
+   "text": "So you start with the obvious plan: cut the whole thing up for scrap.",
+   "visual": "wrecking crew with cutting torches, scrap truck, SCRAP IT? label"
+  },
+  {
+   "text": "Small problem. It's a protected national monument, and the skyline wouldn't be the same without it.",
+   "visual": "big MONUMENT stamp label, torch crew backs off, crane silhouette against the river skyline"
+  },
+  {
+   "text": "Here's the twist. Instead of scrapping it, you move people into it.",
+   "visual": "little glowing room boxes float up into the tower, people with suitcases arrive"
+  },
+  {
+   "text": "Trouble is, a crane tower is a skinny steel frame, not a building.",
+   "visual": "x-ray close up the open lattice tower, wind blows through, NO FLOORS label"
+  },
+  {
+   "text": "So you slot three small suites inside the frame, at thirty five, forty and forty five metres.",
+   "visual": "three glass boxes slide into the tower one above the other, 35 M / 40 M / 45 M labels"
+  },
+  {
+   "text": "Each one spans two levels: living room and bathroom below, bed upstairs.",
+   "visual": "cutaway of one suite: sofa and bath below, bed above, guest walks up a stair"
+  },
+  {
+   "text": "But decades of rain and river air have eaten into the old steel.",
+   "visual": "close on rusty flaking beams, rust spreads, RUST label"
+  },
+  {
+   "text": "Easy fix. You take the whole crane apart, ship it to a shipyard up north, and restore every part.",
+   "visual": "mobile cranes lift the top off, pieces ride a barge away, sparks of restoration, beams turn fresh"
+  },
+  {
+   "text": "In twenty fourteen, the restored crane is lifted back onto its old spot.",
+   "visual": "the clean top section lowers back onto the tower, 2014 label"
+  },
+  {
+   "text": "Now the fun part. Big windows turn the walls into views over the river and the city.",
+   "visual": "inside a suite looking out through glass at the river with ferries and the skyline"
+  },
+  {
+   "text": "And nobody climbs fifty metres of ladders: you bolt a lift onto the outside of the tower.",
+   "visual": "a glass lift car runs up the outside of the tower with guests, LIFT label"
+  },
+  {
+   "text": "Gus treats the old crane like an arcade claw machine, and wins a guest's suitcase instead of a teddy.",
+   "visual": "Gus at the crane's control lever with a joystick, the hook drops toward a teddy, misses, grabs a suitcase, guest stares, bubble"
+  },
+  {
+   "text": "For the grand finale, the top deck gets an outdoor hot tub, fifty metres above the river.",
+   "visual": "rise over the machine house to a steaming hot tub on the top deck with guests, 50 M label"
+  },
+  {
+   "text": "And that, my friend, is how you design the NDSM shipyard crane in Amsterdam.",
+   "say": "And that, my friend, is how you design the en dee ess em shipyard crane in Amsterdam.",
+   "visual": "golden-hour hero orbit of the crane over the river, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on the deck by the crane, front three-quarter, Next? bubble, camera gliding alongside"
+  }
+ ]
+}

@@ -335,11 +335,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       star.g.rotation.y = Math.atan2(-(gusAt.z - star.g.position.z), gusAt.x - star.g.position.x);
       star.head.rotation.z = t > tw - 0.6 ? 0.35 : star.head.rotation.z;
     } else if (t >= T0(17)) {
-      gus.visible = true; const k = prog(t, T0(17) - 0.05, 0.6, ease.out);
+      gus.visible = true; const k = 1;
       gus.position.copy(gusEnd).add(V(eDir.x * 2.5 * (1 - k), 2.2 * (1 - k), eDir.z * 2.5 * (1 - k)));
       const c = camera.position; gus.rotation.set(0, Math.atan2(-(c.z - gus.position.z), c.x - gus.position.x) + 0.3 + 0.08 * Math.sin(t * 3.1), 0);
-      gus.position.y += t > T0(17) + 1.2 ? Math.abs(Math.sin((t - T0(17) - 1.2) * 4.2)) * 0.06 : 0;
+      gus.position.y += t > T0(17) + 1.2 ? Math.abs(Math.sin((t - T0(17) - 1.2) * 5)) * 0.1 : 0;
       gus.userData.flap(t, k < 0.98);
+      gus.children.filter(c => c.isGroup).forEach(w => (w.rotation.x = w.userData.side === 1 && t > T0(17) + 0.5 ? -1.0 + 0.25 * Math.sin(t * 14) : w.userData.side * 1.3));
     }
     const cp = star.g.position; bubCow.position.set(cp.x + 0.6, 2.8, cp.z); bubCow.visible = t >= T0(7) + D_(7) * 0.66 && t < T0(8); if (bubCow.visible) pop(bubCow, t, T0(7) + D_(7) * 0.66);
   });
@@ -349,8 +350,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: race under the metro viaduct against an oncoming train, then crane up over the empty field
   dir.follow(0, (t, u) => {
     const up = prog(t, 2.9, 2.1, ease.inOut);
-    const z = -170 + 40 * t;
-    const yaw = 0.55 * Math.sin(t * 2.6 + 0.3);                               // weave between the train and the tree row
+    const z = -190 + 48 * t;
+    const yaw = 0.6 * Math.sin(t * 3.0 + 0.3);                               // weave between the train and the tree row
     const pos = V(lerp(MX + 6.2, -80, up), lerp(8.6 + 0.6 * Math.sin(t * 3.1), 36, up), z + lerp(0, 20, up));
     const near = V(pos.x + Math.sin(yaw) * 12 - 3, lerp(7.5, 8, up), z + Math.cos(yaw) * 12);
     const look = near.lerp(V(0, 2, -20), up);
@@ -368,7 +369,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S4 high from the south-east, the bend begins
   dir.add({ t0: T0(4), orbit: { center: [0, 8, 0], radius: 105, radius2: 85, height: 80, height2: 66, a0: 1.0, a1: 0.2, lookY: 0 }, push: 0 });
   // S5 straight down: they spell their name
-  dir.follow(T0(5), (t, u) => { const a = lerp(-0.45, 0.4, u); return { pos: [0, lerp(158, 128, ease.cruise(u)), 1], look: [0, 0, 0], up: [Math.sin(a), 0, -Math.cos(a)] }; });
+  dir.follow(T0(5), (t, u) => { const a = lerp(-1.15, 0.12, ease.out(u)); return { pos: [0, lerp(160, 130, ease.cruise(u)), 1], look: [0, 0, 0], up: [Math.sin(a), 0, -Math.cos(a)] }; });
   // S6 views slide past the neighbours
   dir.add({ t0: T0(6), orbit: { center: [20, 8, 0], radius: 85, radius2: 62, height: 46, height2: 34, a0: 1.35, a1: 0.35, lookY: 0 }, push: 0 });
   // S7 Gus and his binoculars, then along his sight line to the cows
@@ -429,12 +430,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(16), orbit: { center: [0, 10, 0], radius: 150, radius2: 128, height: 70, height2: 52, a0: -0.9, a1: -0.35, lookY: 0 }, push: 0 });
   // S17 alongside Gus on a balcony tip; he sits low in frame and faces the lens
   dir.follow(T0(17), (t, u) => {
-    const k = ease.cruise(u), dist = lerp(2.5, 2.3, k), ang = lerp(1.05, 0.15, k);
+    const k = ease.linear(u), dist = lerp(3.25, 3.0, k), ang = lerp(1.6, -0.4, k);
     const side = V(-eDir.z, 0, eDir.x);
-    const pos = gusEnd.clone().addScaledVector(eDir, Math.cos(ang) * dist).addScaledVector(side, Math.sin(ang) * dist).add(V(0, lerp(0.75, 0.6, k), 0));
+    const pos = gusEnd.clone().addScaledVector(eDir, Math.cos(ang) * dist).addScaledVector(side, Math.sin(ang) * dist).add(V(0, lerp(1.05, 0.45, k), 0));
     const g = gusEnd.clone().add(V(0, 0.32, 0));
     const dv = g.clone().sub(pos).normalize(), ax = dv.clone().cross(V(0, 1, 0)).normalize();
-    dv.applyAxisAngle(ax, Math.atan(0.32 * 0.829));
+    dv.applyAxisAngle(ax, Math.atan(0.38 * 0.829));
     return { pos: pos.toArray(), look: pos.clone().addScaledVector(dv, 10).toArray() };
   });
 
@@ -443,7 +444,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- post-camera: HUD labels, bubble guards ----------------
   const fwd = V(0, 0, 0), upV = V(0, 0, 0), rightV = V(0, 0, 0), v = V(0, 0, 0);
-  dir.post.push(t => { if (t < T0(1)) { const r = 0.16 * Math.sin(t * 3.6) * (1 - prog(t, 2.9, 1.4)); camera.rotateZ(r); camera.updateMatrixWorld(); } });
+  dir.post.push(t => { if (t < T0(1)) { const r = 0.2 * Math.sin(t * 3.8) * (1 - prog(t, 3.0, 1.3)); camera.rotateZ(r); camera.updateMatrixWorld(); } });
   dir.post.push(t => {
     const halfV = Math.tan(Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 16 / 9));
     const Hd = (o, t0, t1, fy, hf, fx = 0.5) => { if (t0 == null || t < t0 || t >= t1) { o.visible = false; return; }
@@ -460,6 +461,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     Hd(lbl80, (t80 ?? T0(11) + 1.3) - 0.1, T0(12), 0.2, 0.06);
     Hd(title, T0(15) + 0.4, T0(16), 0.15, 0.065);
     Hd(sub, T0(15) + 0.9, T0(16), 0.25, 0.04);
+    // Gus faces the lens in the final shot (camera is final here)
+    if (t >= T0(17)) { const c = camera.position; gus.rotation.set(0, Math.atan2(-(c.z - gus.position.z), c.x - gus.position.x) + 0.3 + 0.08 * Math.sin(t * 3.1), 0); }
     // Next? bubble beside Gus, kept below the caption band
     if (t >= T0(17) + 0.6) {
       rightV.setFromMatrixColumn(camera.matrixWorld, 0);

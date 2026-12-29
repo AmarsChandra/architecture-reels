@@ -64,12 +64,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       col.push(c.r, c.g, c.b);
     }
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
-    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1 })); m.receiveShadow = true; m.castShadow = true; scene.add(m);
+    const sp = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#e6e6e6'; x.fillRect(0, 0, 128, 128); let sd = 11; const R_ = () => ((sd = (sd * 16807) % 2147483647) / 2147483647); for (let k = 0; k < 260; k++) { const v = 150 + R_() * 105 | 0; x.fillStyle = `rgb(${v},${v},${v})`; x.beginPath(); x.ellipse(R_() * 128, R_() * 128, 2 + R_() * 6, 1.5 + R_() * 4, R_() * 3, 0, 6.3); x.fill(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(220, 220); return t; })();
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: sp, vertexColors: true, flatShading: true, roughness: 1 })); m.receiveShadow = true; m.castShadow = true; scene.add(m);
   }
   { const g = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), kit.mat(0x8fae6a, { roughness: 1 })); g.rotation.x = -Math.PI / 2; g.position.y = -0.1; g.receiveShadow = true; scene.add(g); }
   const seaTex = waterTexture(); seaTex.repeat.set(60, 140);
   { const m = new THREE.Mesh(new THREE.PlaneGeometry(2600, 6000), new THREE.MeshStandardMaterial({ map: seaTex, color: 0xcfe6ee, roughness: 0.3, metalness: 0.1 })); m.rotation.x = -Math.PI / 2; m.position.set(-430 - 1300, 0.4, 0); scene.add(m); }
 
+  { const c = document.createElement('canvas'); c.width = 128; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#8e887e'; x.fillRect(0, 0, 128, 128); let sd = 21; const R_ = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    for (let r = 0; r < 8; r++) for (let k = -1; k < 9; k++) { const v = 175 + R_() * 50 | 0; x.fillStyle = `rgb(${v},${v - 4},${v - 12})`; x.fillRect(k * 16 + (r % 2) * 8 + 1, r * 16 + 1, 14, 14); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(12, 12);
+    const pv = new THREE.Mesh(new THREE.CircleGeometry(27.5, 40), new THREE.MeshStandardMaterial({ map: t, roughness: 1 })); pv.rotation.x = -Math.PI / 2; pv.position.y = Y0 + 0.05; pv.receiveShadow = true; scene.add(pv); }
   // ---------------- granite boulders ----------------
   const rockBase = rockTexture();
   const graniteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true });
@@ -95,10 +100,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
 
   // ---------------- palace ----------------
+  const masonTex = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#b9b9b9'; g.fillRect(0, 0, 128, 128); let sd = 3; const R_ = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    for (let r = 0; r < 6; r++) for (let k = -1; k < 5; k++) { const v = 222 + R_() * 33 | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(k * 32 + (r % 2) * 16 + 2, r * 21.33 + 2, 28, 17.3); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; })();
+  const worldUV = (mesh, sc = 0.32) => { const g = mesh.geometry.clone(), p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv, k = mesh.scale; if (!uv || !n) return;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i) * k.x, y = p.getY(i) * k.y, z = p.getZ(i) * k.z, ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i)); let u, v; if (ay > ax && ay > az) { u = x; v = z; } else if (ax > az) { u = z; v = y; } else { u = x; v = y; } uv.setXY(i, u * sc, v * sc); } mesh.geometry = g; };
   const GREY = new THREE.Color(0xa29c92), RED = new THREE.Color(0xbf4a3d), YEL = new THREE.Color(0xf2bf30);
-  const redM = [0, 1, 2].map(() => new THREE.MeshStandardMaterial({ color: GREY.clone(), roughness: 0.85 }));
-  const yelM = [0, 1, 2].map(() => new THREE.MeshStandardMaterial({ color: GREY.clone(), roughness: 0.85 }));
-  const stoneM = kit.mat(0xb7af9f, { roughness: 0.95 }), trimM = kit.mat(0xefe8d8), darkM = kit.mat(0x2a2420, { roughness: 0.6 });
+  const redM = [0, 1, 2].map(() => new THREE.MeshStandardMaterial({ map: masonTex, color: GREY.clone(), roughness: 0.85 }));
+  const yelM = [0, 1, 2].map(() => new THREE.MeshStandardMaterial({ map: masonTex, color: GREY.clone(), roughness: 0.85 }));
+  const stoneM = new THREE.MeshStandardMaterial({ map: masonTex, color: 0xc7bfaf, roughness: 0.95 }), trimM = kit.mat(0xefe8d8), darkM = kit.mat(0x2a2420, { roughness: 0.6 });
   const domeM = kit.mat(0x6f8ea4, { roughness: 0.5, flatShading: true });
   const tileTex = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 32; const g = c.getContext('2d'); g.fillStyle = '#f4f0e4'; g.fillRect(0, 0, 128, 32); for (let k = 0; k < 8; k++) { g.fillStyle = '#2f6fb0'; g.beginPath(); g.moveTo(k * 16 + 8, 4); g.lineTo(k * 16 + 14, 16); g.lineTo(k * 16 + 8, 28); g.lineTo(k * 16 + 2, 16); g.closePath(); g.fill(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(6, 1); return t; })();
   const tileM = new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.4 });
@@ -213,6 +223,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
   }
   const palaceMeshes = []; palace.traverse(o => o.isMesh && palaceMeshes.push(o));
+  { const MS = new Set([...redM, ...yelM, stoneM]); palace.traverse(o => { if (o.isMesh && !o.isInstancedMesh && MS.has(o.material)) worldUV(o); }); }
   // scaffolds (S12) round the big tower and the clock tower
   const scafG = new THREE.Group(); palace.add(scafG); scafG.visible = false;
   {
@@ -309,7 +320,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const mistM = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, roughness: 1, depthWrite: false });
   const mist = []; { const rm = rng(77); for (let k = 0; k < 26; k++) { const z = 70 + rm() * 180, x = HOOK(z) + (rm() - 0.5) * 16; const m = new THREE.Mesh(puffGeo, mistM); const s = 2 + rm() * 3; m.position.set(x, Hn(x, z) + 1.5 + rm() * 4, z); m.scale.set(s * 1.6, s * 0.6, s); scene.add(m); mist.push(m); } }
   // big fog banks rolling up the west slope (S15, clearing in S17)
-  const banks = []; { const rb = rng(55); for (let k = 0; k < 90; k++) { const a = Math.PI + (rb() - 0.5) * 2.4, r1 = 25 + rb() * 70, r0 = r1 + 90 + rb() * 60; const s = 7 + rb() * 9; const m = new THREE.Mesh(puffGeo, fogM); m.scale.set(s * 1.5, s * 0.7, s); scene.add(m); m.visible = false; const x1 = Math.cos(a) * r1, z1 = Math.sin(a) * r1, x0 = Math.cos(a) * r0, z0 = Math.sin(a) * r0; banks.push({ m, p0: [x0, Hn(x0, z0) + 4, z0], p1: [x1, Math.max(Hn(x1, z1), Y0 - 14) + rb() * 14, z1], d: rb() * 0.5 }); } }
+  const banks = []; { const rb = rng(55); for (let k = 0; k < 90; k++) { const a = Math.PI + (rb() - 0.5) * 2.4, r1 = 22 + rb() * 48, r0 = r1 + 90 + rb() * 60; const s = 6 + rb() * 7; const m = new THREE.Mesh(puffGeo, fogM); m.scale.set(s * 1.5, s * 0.7, s); scene.add(m); m.visible = false; const x1 = Math.cos(a) * r1, z1 = Math.sin(a) * r1, x0 = Math.cos(a) * r0, z0 = Math.sin(a) * r0; banks.push({ m, p0: [x0, Hn(x0, z0) + 4, z0], p1: [x1, Math.max(Hn(x1, z1), Y0 - 14) + rb() * 14, z1], d: rb() * 0.5 }); } }
   // terrace fog for the Gus gag (S16)
   const GUS_P = new THREE.Vector3(TX - 6, PARY, TZ - 1);
   const tfog = []; { const rf = rng(66); for (let k = 0; k < 46; k++) { const m = new THREE.Mesh(puffGeo, fogM); const s = 1.2 + rf() * 2.2; m.scale.set(s * 1.4, s * 0.8, s); scene.add(m); m.visible = false;
@@ -368,7 +379,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   H('ORIGINAL TONES', wOrig - 0.1, T0(13), 0.74, 1.05);
   H('BARE ROCK', wBare - 0.1, T0(14), 1.12, 1.3, 0, RED_L);
   H('≈85 HECTARES', w85 - 0.1, T0(15), 1.12, 1.2, 0, GOLD);
-  H('TREES FROM EVERY CONTINENT', wCont - 0.3, T0(15), 0.74, 0.72);
+  H('TREES FROM EVERY CONTINENT', wCont - 0.3, T0(15), 0.74, 0.8);
   H('ATLANTIC FOG', wFog - 0.1, T0(16), 0.74, 1.2, 0, BLUE);
   H('≈1854', w1854 - 0.1, T0(TITLE), 1.12, 1.4, 0, GOLD);
   H('PENA PALACE', T0(TITLE) + 0.4, T0(LAST), 1.12, 1.25);
@@ -468,7 +479,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     { const vis = si === 15 || si === 17; banks.forEach(b => { b.m.visible = vis; if (!vis) return;
         let k; if (si === 15) k = prog(t, T0(15) - 0.3 + b.d, D(15) * 0.95, ease.out); else k = 1;
         const p = seg(b.p0, b.p1, k); let y = p[1], fade = 1;
-        if (si === 17) { const c = prog(t, T0(17) + b.d * 0.8, 1.6, ease.in); y -= c * 40; fade = 1 - c; }
+        if (si === 17) { const c = prog(t, T0(17) - 0.2 + b.d * 0.5, 1.0, ease.inOut); y -= c * 40; fade = 1 - c; }
         b.m.position.set(p[0] + Math.sin(t * 0.4 + b.d * 9) * 2, y, p[2]); b.m.scale.y = b.m.scale.x * 0.47 * Math.max(0.05, fade); b.m.visible = fade > 0.02; }); }
     fogM.opacity = si === 16 ? 0.85 : 0.72;
     { const vis = si === 16; tfog.forEach(f => { f.m.visible = vis; if (!vis) return;
@@ -500,7 +511,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const lastA = u => lerp(-Math.PI / 2 - 0.75, -Math.PI / 2 + 0.55, u);
+  const lastA = u => lerp(-Math.PI / 2 - 0.85, -Math.PI / 2 + 0.75, u);
   const _r = new THREE.Vector3(), _u = new THREE.Vector3();
   const dir = withFollow(new Director(camera, { push: 0.1, drift: 0.12 }), (t, cam) => {
     hud.forEach(e => { const k = t >= e.a && t < e.b ? popK(t, e.a, 0.3) : 0; kit.popScale(e.s, k); if (k > 0) hudPlace(e.s, cam, e.ox, e.oy); });
@@ -523,7 +534,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   const follow0 = dir.follow.bind(dir);
   dir.follow = (t0, fn, amt = 1) => follow0(t0, (t, u) => {
-    const r = fn(t, u), d = Math.hypot(r.pos[0] - r.look[0], r.pos[1] - r.look[1], r.pos[2] - r.look[2]), A = 0.022 * Math.min(d, 60) * amt;
+    const r = fn(t, u), d = Math.hypot(r.pos[0] - r.look[0], r.pos[1] - r.look[1], r.pos[2] - r.look[2]), A = 0.03 * Math.min(d, 60) * amt;
     return { pos: [r.pos[0] + Math.sin(t * 1.9) * A, r.pos[1] + Math.sin(t * 2.7 + 1) * A * 0.6, r.pos[2] + Math.cos(t * 1.6) * A], look: [r.look[0] + Math.sin(t * 2.3 + 2) * A * 0.8, r.look[1] + Math.cos(t * 2.9) * A * 0.5, r.look[2] + Math.sin(t * 1.4) * A * 0.8] };
   });
   const span = (a, b) => (S[b + 1] ? S[b + 1].t0 : END) - T0(a);
@@ -538,13 +549,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1: rise around Ferdinand on the summit, ruin behind him
   dir.follow(T0(1), (t, u) => { const a = lerp(-0.35, 0.75, ease.inOut(u)), R = lerp(2.7, 4.6, u); return { pos: [2 + Math.sin(a) * R, Y0 + lerp(1.5, 3.0, ease.inOut(u)), 16 + Math.cos(a) * R], look: [lerp(2, 3, u), Y0 + lerp(1.3, 2.2, u), lerp(16, 14, u)] }; });
   // S2: the summit from above: boulders flatten, the box drops
-  dir.follow(T0(2), (t, u) => { const a = lerp(0.75, 0.35, u), R = lerp(62, 50, u); return { pos: [Math.sin(a) * R, Y0 + lerp(30, 20, u), Math.cos(a) * R], look: [0, Y0 + 3, 0] }; });
+  dir.follow(T0(2), (t, u) => { const a = lerp(1.1, 0.1, u), R = lerp(50, 40, u); return { pos: [Math.sin(a) * R, Y0 + lerp(24, 14, u), Math.cos(a) * R], look: [0, Y0 + 3, 0] }; });
   // S3: the box cracks off; camera drops down the granite slope looking back up at the peak
   dir.follow(T0(3), (t, u) => { const r = lerp(58, 135, ease.inOut(u)), a = lerp(0.55, 0.8, u); const x = Math.sin(a) * r, z = Math.cos(a) * r; return { pos: [x, Math.max(Hn(x, z) + 6, lerp(Y0 - 8, Y0 - 38, ease.inOut(u))), z], look: [0, Y0 - lerp(4, 10, u), 0] }; });
   // S4: tracking along the rim as wall segments climb the boulders
   dir.follow(T0(4), (t, u) => { const a = lerp(-0.55, 1.05, ease.inOut(u)), r = 52; const x = Math.cos(a) * r, z = Math.sin(a) * r; return { pos: [x, Math.max(Hn(x, z) + 6, Y0 + 2), z], look: [Math.cos(a + 0.25) * 25, Y0 - 1, Math.sin(a + 0.25) * 25] }; });
   // S5-S6: orbit round the ruin, then the new wings slide out and wrap round it
-  dir.follow(T0(5), (t, u) => { const k = (t - T0(5)) / span(5, 6); const a = lerp(1.0, -0.15, ease.inOut(k)), R = lerp(24, 36, k); return { pos: [6 + Math.sin(a) * R, Y0 + lerp(6, 14, k), Math.cos(a) * R], look: [lerp(10, 0, k), Y0 + 5, 0] }; });
+  dir.follow(T0(5), (t, u) => { const k = (t - T0(5)) / span(5, 6); const a = lerp(1.6, -0.9, ease.inOut(k)), R = lerp(24, 30, k); return { pos: [6 + Math.sin(a) * R, Y0 + lerp(4, 12, k), Math.cos(a) * R], look: [lerp(10, 0, k), Y0 + 5, 0] }; });
   // S7: whip across the palace as the towers pop up
   dir.follow(T0(7), (t, u) => ({ pos: seg([-48, Y0 + 9, 34], [30, Y0 + 16, 40], ease.inOut(u)), look: seg([-22, Y0 + 12, 2], [12, Y0 + 12, -2], ease.inOut(u)) }));
   // S8: close passes: dome → battlements → Manueline windows → clock tower
@@ -556,21 +567,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const e = ease.inOut(clamp((k - 0.55) / 0.45)); return { pos: seg(P[i], P[j], i === 3 ? k * 0.3 : e).map((v, q) => v + (q === 0 ? (k - 0.5) * 3 : 0)), look: seg(L[i], L[j], i === 3 ? k * 0.3 : e) }; }, 0.6);
   }
   // S9: low push up to the Triton over the gate, visitors walking through below
-  dir.follow(T0(9), (t, u) => ({ pos: seg([-1.5, Y0 + 1.7, -21], [-4.2, Y0 + 4.5, -12.5], ease.inOut(u)), look: seg([-6, Y0 + 5, -6], [-6, Y0 + 8, -6.5], ease.inOut(u)) }));
+  dir.follow(T0(9), (t, u) => ({ pos: seg([5, Y0 + 1.5, -19], [-11, Y0 + 5, -12.5], ease.inOut(u)), look: seg([-6, Y0 + 5, -6], [-6, Y0 + 8, -6.5], ease.inOut(u)) }));
   // S10: orbit as the colours sweep in
-  dir.follow(T0(10), (t, u) => { const a = lerp(0.35, 1.25, ease.inOut(u)), R = lerp(66, 56, u); return { pos: [Math.sin(a) * R, Y0 + lerp(14, 20, u), Math.cos(a) * R], look: [0, Y0 + 9, 0] }; });
+  dir.follow(T0(10), (t, u) => { const a = lerp(0.0, 1.6, ease.inOut(u)), R = lerp(46, 38, u); return { pos: [Math.sin(a) * R, Y0 + lerp(10, 18, u), Math.cos(a) * R], look: [0, Y0 + 9, 0] }; });
   // S11-S12: time-lapse orbit closing in on the big tower; scaffolds and restorers in S12
-  dir.follow(T0(11), (t, u) => { const k = (t - T0(11)) / span(11, 12); const a = lerp(-0.2, -1.2, ease.inOut(k)), R = lerp(58, 26, ease.inOut(k)); return { pos: [-19 + Math.sin(a) * R, Y0 + lerp(18, 12, k), 5 + Math.cos(a) * R], look: [lerp(-5, -19, k), Y0 + lerp(10, 12, k), lerp(0, 5, k)] }; });
+  dir.follow(T0(11), (t, u) => { const k = (t - T0(11)) / span(11, 12); const a = lerp(0.6, -1.6, ease.inOut(k)), R = lerp(48, 20, ease.inOut(k)); return { pos: [-19 + Math.sin(a) * R, Y0 + lerp(18, 12, k), 5 + Math.cos(a) * R], look: [lerp(-5, -19, k), Y0 + lerp(10, 12, k), lerp(0, 5, k)] }; });
   // S13-S14: pull back from the palace over bare slopes, then the park pops in
-  dir.follow(T0(13), (t, u) => { const k = (t - T0(13)) / span(13, 14); const a = lerp(0.2, 0.9, ease.inOut(k)), R = lerp(70, 260, ease.inOut(k)); return { pos: [Math.sin(a) * R, Y0 + lerp(15, 95, ease.inOut(k)), Math.cos(a) * R], look: [0, lerp(Y0 + 6, Y0 - 25, k), 0] }; });
+  dir.follow(T0(13), (t, u) => { const k = (t - T0(13)) / span(13, 14); const a = lerp(0.2, 1.3, ease.inOut(k)), R = lerp(32, 250, ease.inOut(k)); return { pos: [Math.sin(a) * R, Y0 + lerp(8, 95, ease.inOut(k)), Math.cos(a) * R], look: [0, lerp(Y0 + 6, Y0 - 25, k), 0] }; });
   // S15: from the west slope, fog rolls up toward the palace
-  dir.follow(T0(15), (t, u) => ({ pos: seg([-150, 52, 70], [-105, 78, 48], ease.inOut(u)), look: seg([-30, Y0 + 2, 5], [-20, Y0 + 8, 0], ease.inOut(u)) }));
+  dir.follow(T0(15), (t, u) => ({ pos: seg([-165, 50, 80], [-128, 72, 58], ease.inOut(u)), look: seg([-30, Y0 + 2, 5], [-20, Y0 + 8, 0], ease.inOut(u)) }));
   // S16: Gus on the terrace parapet, side-on, fog beyond
-  dir.follow(T0(16), (t, u) => ({ pos: seg([GUS_P.x + 1.6, PARY + 0.9, GUS_P.z + 4.4], [GUS_P.x + 1.0, PARY + 0.7, GUS_P.z + 3.4], ease.inOut(u)), look: seg([GUS_P.x - 2.6, PARY - 0.1, GUS_P.z - 1.4], [GUS_P.x - 2.2, PARY + 0.2, GUS_P.z - 1.0], ease.inOut(u)) }), 0.5);
+  dir.follow(T0(16), (t, u) => ({ pos: seg([GUS_P.x + 2.8, PARY + 1.3, GUS_P.z + 5.0], [GUS_P.x + 0.3, PARY + 0.6, GUS_P.z + 3.0], ease.inOut(u)), look: seg([GUS_P.x - 2.6, PARY - 0.1, GUS_P.z - 1.4], [GUS_P.x - 2.2, PARY + 0.2, GUS_P.z - 1.0], ease.inOut(u)) }), 0.5);
   // S17: fog clears; crane up the west slope to the finished palace
   dir.follow(T0(17), (t, u) => ({ pos: seg([-70, 48, 85], [-62, Y0 + 22, 62], ease.inOut(u)), look: seg([-20, Y0 - 6, 5], [-2, Y0 + 10, 0], ease.inOut(u)) }));
   // TITLE: golden-hour orbit from the east (sea behind)
-  dir.follow(T0(TITLE), (t, u) => { const a = lerp(1.2, 1.75, u), R = lerp(62, 52, u); return { pos: [Math.sin(a) * R, Y0 + lerp(18, 11, u), Math.cos(a) * R], look: [-4, Y0 + 9, 0] }; });
+  dir.follow(T0(TITLE), (t, u) => { const a = lerp(0.9, 2.1, u), R = lerp(50, 42, u); return { pos: [Math.sin(a) * R, Y0 + lerp(18, 11, u), Math.cos(a) * R], look: [-4, Y0 + 9, 0] }; });
   // LAST: Gus on the parapet, camera gliding alongside at a constant distance
   const gc = new THREE.Vector3(GF.x, GF.y + 0.86 * GS, GF.z);
   dir.follow(T0(LAST), (t, u) => {

@@ -1,0 +1,30 @@
+{
+ "building": "A former shipyard tower crane (crane no. 13) at the NDSM wharf, converted into a three-suite hotel. The hotel, its operator and all companies involved are deliberately not named in the reel.",
+ "city": "Amsterdam (Amsterdam-Noord, on the IJ river), Netherlands",
+ "architect": "Not named in the reel (conversion architects and structural engineers credited in sources).",
+ "year": "crane built in the 1950s (sources give 1951, 1952 or 1954); idle from 1984; dismantled July 2013, restored, reopened as a hotel on 4 April 2014",
+ "facts": [
+  {"claim": "The crane is about 50 m tall; the hotel describes the suites as up to fifty metres above the IJ (spoken: 'a fifty metre crane')", "value": 50, "source": "https://www.transport-online.nl/site/42043/50-meter-hoge-kraanhotel-kraan-13-op-zijn-plek-gezet-fotos/"},
+  {"claim": "Second source: the crane is 164 ft (about 50 m) high with three suites", "value": 50, "source": "https://inshorts.com/en/news/worlds-tallest-crane-hotel-is-164ft-high-with-3-luxury-suites-1573135818896"},
+  {"claim": "Built in the 1950s; sources disagree on the exact year (1951 / 1952 / 1954), so the reel only says 'the nineteen fifties'", "value": 1950, "derived": true, "source": "https://nl.wikipedia.org/wiki/Crane_Hotel_Faralda"},
+  {"claim": "Dating given as 1927 / 1952 by Amsterdam op de Kaart; heritage crane specification gives build year 1954 (not spoken)", "value": 1952, "source": "https://amsterdamopdekaart.nl/1850-1940/NDSM-plein/Hellingen_met_kraan"},
+  {"claim": "Hensen tower crane; lifting capacity 40 t at 19 m reach and 14 t at 45 m; main hoist in two ranges 0-15 t and 15-40 t (spoken: 'forty ton loads')", "value": 40, "source": "https://www.kranenprojekt.nl/Resources/Specificatie%20NDSM%20Hensen%20Torenkraan%2013%20rev%20B.pdf"},
+  {"claim": "The crane once helped build ships on the slipway (Y-Helling) of the shipyard", "source": "https://www.ndsm.nl/en/lees-kijk-x-luister/vroeger-op-vrijdag"},
+  {"claim": "The crane has a jib of about 67 m and weighs about 250 t (not spoken)", "value": 67, "source": "https://www.transport-online.nl/site/42043/50-meter-hoge-kraanhotel-kraan-13-op-zijn-plek-gezet-fotos/"},
+  {"claim": "The shipyard went bankrupt in 1984 and the crane fell out of use; idle until it was dismantled in July 2013 (spoken: 'the yard shut in nineteen eighty four')", "value": 1984, "source": "https://trucks-cranes.nl/english/cranes/cranejobs/saanndsm.html"},
+  {"claim": "Idle from 1984 to 2013 = 29 years (spoken: 'nearly thirty years')", "value": 30, "derived": true, "source": "https://trucks-cranes.nl/english/cranes/cranejobs/saanndsm.html"},
+  {"claim": "The crane is a listed national monument (rijksmonument no. 528255)", "value": 528255, "source": "https://nl.wikipedia.org/wiki/Crane_Hotel_Faralda"},
+  {"claim": "The 2012 permit covered restoring and conserving the harbour crane and adding building parts for 3 hotel rooms, an office/reception, a meeting room, plus stairs and lifts", "value": 3, "source": "https://zoek.officielebekendmakingen.nl/stcrt-2012-24900.pdf"},
+  {"claim": "Three suites stacked in the crane: at about 35 m, 40 m and 45 m above the ground (spoken: 'thirty five, forty and forty five metres')", "value": 35, "source": "https://faralda.com/suites/free-spirit/"},
+  {"claim": "Suite heights 40 m and 45 m (second and third suite)", "value": 45, "source": "https://faralda.com/suites/free-spirit/"},
+  {"claim": "Each suite spans two levels: living room and bathroom below, sleeping area above (spoken: 'two levels')", "value": 2, "source": "https://archello.com/project/faralda-ndsm-crane-hotel"},
+  {"claim": "Suites are about 35 m2 each (not spoken)", "source": "https://iaa-architecten.com/projects/6-faralda-crane-hotel"},
+  {"claim": "In 2013 the crane was taken down and shipped in parts by pontoon to a shipyard in Franeker (in the north of the Netherlands), where its steel structure was restored (spoken: 'ship the pieces to a shipyard up north and restore every part')", "value": 2013, "source": "https://trucks-cranes.nl/english/cranes/cranejobs/saanndsm.html"},
+  {"claim": "The 50 m crane was fully disassembled, its components restored and reassembled; the original structure was kept", "source": "https://www.archilovers.com/projects/146412/faralda-ndsm-crane-hotel-amsterdam.html"},
+  {"claim": "The restored crane was put back in place and opened as a hotel on 4 April 2014 (spoken: 'in twenty fourteen')", "value": 2014, "source": "https://nl.wikipedia.org/wiki/Crane_Hotel_Faralda"},
+  {"claim": "An exterior lift on the crane tower connects the levels; guests ride lifts up instead of climbing the old steel ladders (spoken: 'you bolt a lift onto the outside of the tower')", "source": "https://archello.com/project/faralda-ndsm-crane-hotel"},
+  {"claim": "Large windows frame views of the IJ river, the historic centre and the harbour (spoken: 'big windows')", "source": "https://boutiquehotelclub.com/hotels/faralda-crane-hotel"},
+  {"claim": "An outdoor spa pool / hot tub sits on the upper deck of the crane at about 50 m (spoken: 'an outdoor hot tub, fifty metres above the river')", "value": 50, "source": "https://iaa-architecten.com/projects/6-faralda-crane-hotel"},
+  {"claim": "Rooms are partly located in the crane's former machine room (spoken: machine housing beat)", "source": "https://nl.wikipedia.org/wiki/Crane_Hotel_Faralda"}
+ ]
+}
