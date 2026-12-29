@@ -1,0 +1,23 @@
+{
+  "title": "Daylight",
+  "artist": "Ramp",
+  "label": "ABC",
+  "year": "1977",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/954681",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2007-01-01",
+  "target": [
+    6562,
+    1495
+  ]
+}
