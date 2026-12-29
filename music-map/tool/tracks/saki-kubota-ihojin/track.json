@@ -1,0 +1,23 @@
+{
+  "title": "Ihojin",
+  "artist": "Saki Kubota",
+  "label": "CBS/Sony",
+  "year": "1979",
+  "genre": "Kayokyoku",
+  "country": "Japan",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Desert wind across a Tokyo crossing.",
+  "deezer_url": "https://www.deezer.com/track/976373202",
+  "video_url": "",
+  "_deezer_genres": [
+    "Asian Music"
+  ],
+  "_deezer_release_date": "2007-11-28",
+  "target": [
+    7543,
+    888
+  ]
+}
