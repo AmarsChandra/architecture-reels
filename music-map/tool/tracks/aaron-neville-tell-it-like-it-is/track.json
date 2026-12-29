@@ -1,0 +1,23 @@
+{
+  "title": "Tell It Like It Is",
+  "artist": "Aaron Neville",
+  "label": "Par-Lo",
+  "year": "1966",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/10682513",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2008-02-01",
+  "target": [
+    7119,
+    1971
+  ]
+}
