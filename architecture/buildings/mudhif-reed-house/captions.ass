@@ -1,0 +1,117 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.85,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your brief
+Dialogue: 0,0:00:00.86,0:00:01.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A grand guest
+Dialogue: 0,0:00:01.50,0:00:02.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hall for the
+Dialogue: 0,0:00:02.06,0:00:02.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Village
+Dialogue: 0,0:00:02.38,0:00:03.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Built from one
+Dialogue: 0,0:00:03.14,0:00:03.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Plant and nothing
+Dialogue: 0,0:00:03.88,0:00:04.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Else
+Dialogue: 0,0:00:04.50,0:00:04.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you reach
+Dialogue: 0,0:00:04.78,0:00:05.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the usual
+Dialogue: 0,0:00:05.36,0:00:06.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Kit
+Dialogue: 0,0:00:06.00,0:00:06.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Timber posts
+Dialogue: 0,0:00:06.88,0:00:07.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Iron nails and
+Dialogue: 0,0:00:07.64,0:00:08.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A stone wall
+Dialogue: 0,0:00:08.58,0:00:09.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.44,0:00:09.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out here in
+Dialogue: 0,0:00:09.92,0:00:10.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The marshes
+Dialogue: 0,0:00:10.70,0:00:11.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}There are no
+Dialogue: 0,0:00:11.14,0:00:12.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Forests and no
+Dialogue: 0,0:00:12.04,0:00:12.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Quarries
+Dialogue: 0,0:00:12.66,0:00:13.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But there is
+Dialogue: 0,0:00:13.18,0:00:13.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reed
+Dialogue: 0,0:00:13.84,0:00:14.69,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A giant grass
+Dialogue: 0,0:00:14.69,0:00:15.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Called qasab that
+Dialogue: 0,0:00:15.62,0:00:16.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Grows over seven
+Dialogue: 0,0:00:16.50,0:00:17.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Metres tall
+Dialogue: 0,0:00:17.32,0:00:17.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One stalk is
+Dialogue: 0,0:00:17.90,0:00:18.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Flimsy
+Dialogue: 0,0:00:18.64,0:00:19.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you bind
+Dialogue: 0,0:00:19.24,0:00:20.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Armfuls into a
+Dialogue: 0,0:00:20.12,0:00:20.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bundle as thick
+Dialogue: 0,0:00:20.84,0:00:21.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}As a tree
+Dialogue: 0,0:00:21.52,0:00:22.53,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:22.58,0:00:23.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Plant a bundle
+Dialogue: 0,0:00:23.12,0:00:23.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On each side
+Dialogue: 0,0:00:23.98,0:00:24.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bend the tips
+Dialogue: 0,0:00:24.50,0:00:24.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Together
+Dialogue: 0,0:00:24.86,0:00:25.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And tie them
+Dialogue: 0,0:00:25.70,0:00:26.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That bend makes
+Dialogue: 0,0:00:26.32,0:00:27.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A parabolic arch
+Dialogue: 0,0:00:27.62,0:00:28.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Which sends the
+Dialogue: 0,0:00:28.32,0:00:29.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Weight down into
+Dialogue: 0,0:00:29.02,0:00:29.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The ground
+Dialogue: 0,0:00:29.42,0:00:30.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now repeat it
+Dialogue: 0,0:00:30.22,0:00:31.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down the line
+Dialogue: 0,0:00:31.12,0:00:31.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Always an odd
+Dialogue: 0,0:00:31.64,0:00:32.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Number
+Dialogue: 0,0:00:32.26,0:00:33.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here 11 arches
+Dialogue: 0,0:00:33.52,0:00:34.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That gives you
+Dialogue: 0,0:00:34.02,0:00:34.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A hall about
+Dialogue: 0,0:00:34.68,0:00:35.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}15 meters long
+Dialogue: 0,0:00:35.64,0:00:36.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And 5 meters
+Dialogue: 0,0:00:36.52,0:00:37.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}High
+Dialogue: 0,0:00:37.10,0:00:37.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:37.92,0:00:38.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bare ribs keep
+Dialogue: 0,0:00:38.48,0:00:39.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out no sun
+Dialogue: 0,0:00:39.34,0:00:40.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you unroll
+Dialogue: 0,0:00:40.08,0:00:41.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Woven reed mats
+Dialogue: 0,0:00:41.02,0:00:41.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On top
+Dialogue: 0,0:00:41.64,0:00:41.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And to keep
+Dialogue: 0,0:00:41.92,0:00:43.05,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The hall cool
+Dialogue: 0,0:00:43.08,0:00:43.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lattice screens let
+Dialogue: 0,0:00:43.78,0:00:44.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The breeze blow
+Dialogue: 0,0:00:44.48,0:00:45.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Straight through
+Dialogue: 0,0:00:45.30,0:00:46.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Not one plank
+Dialogue: 0,0:00:46.12,0:00:47.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nail or stone
+Dialogue: 0,0:00:47.34,0:00:47.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Even the ropes
+Dialogue: 0,0:00:47.88,0:00:48.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Are twisted from
+Dialogue: 0,0:00:48.62,0:00:49.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reed
+Dialogue: 0,0:00:49.10,0:00:49.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With neighbours pitching
+Dialogue: 0,0:00:49.86,0:00:50.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In
+Dialogue: 0,0:00:50.44,0:00:51.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The whole hall
+Dialogue: 0,0:00:51.08,0:00:51.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rises in just
+Dialogue: 0,0:00:51.86,0:00:52.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Several days
+Dialogue: 0,0:00:52.92,0:00:53.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:53.34,0:00:54.13,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:54.26,0:00:55.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus challenges a
+Dialogue: 0,0:00:55.04,0:00:55.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Kid behind the
+Dialogue: 0,0:00:55.66,0:00:56.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lattice to noughts
+Dialogue: 0,0:00:56.54,0:00:57.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And crosses
+Dialogue: 0,0:00:57.02,0:00:57.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A few games
+Dialogue: 0,0:00:57.86,0:00:58.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Later
+Dialogue: 0,0:00:58.36,0:00:58.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The kid is
+Dialogue: 0,0:00:58.82,0:00:59.77,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Undefeated
+Dialogue: 0,0:00:59.82,0:01:00.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus is
+Dialogue: 0,0:01:00.44,0:01:01.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Demanding a rematch
+Dialogue: 0,0:01:01.70,0:01:02.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}This shape is
+Dialogue: 0,0:01:02.26,0:01:03.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ancient
+Dialogue: 0,0:01:03.14,0:01:03.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A carving over
+Dialogue: 0,0:01:03.84,0:01:05.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}5,000 years old
+Dialogue: 0,0:01:05.10,0:01:05.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shows the same
+Dialogue: 0,0:01:05.80,0:01:06.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Arched reed house
+Dialogue: 0,0:01:06.96,0:01:07.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:07.42,0:01:08.29,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:08.46,0:01:09.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The marshes became
+Dialogue: 0,0:01:09.24,0:01:10.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}World Heritage in
+Dialogue: 0,0:01:10.28,0:01:11.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}2016
+Dialogue: 0,0:01:11.44,0:01:11.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That
+Dialogue: 0,0:01:11.78,0:01:12.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:12.46,0:01:13.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:13.10,0:01:14.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the mudhif
+Dialogue: 0,0:01:14.18,0:01:14.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Reed house in
+Dialogue: 0,0:01:14.88,0:01:15.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Southern Iraq
+Dialogue: 0,0:01:15.64,0:01:16.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:16.34,0:01:17.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.28,0:01:19.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

@@ -56,10 +56,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
           sh.push({ p: [x + w / 2, 1.5, zf + face * 0.1], s: [w - 2, 2.6, 0.2], c: [0x3a4a5a, 0x5a3a2a, 0x2f5a4a][Math.floor(r0() * 3)] }); }
         x += w; } };
     row(STZ + 15, -1, -420, 420, () => false);
-    row(STZ - 15, 1, -420, 420, x => Math.abs(x) < 85);
+    row(STZ - 15, 1, -420, 420, x => Math.abs(x) < 118);
     const bm = instBoxes(scene, kit.mat(0xffffff), bl); bl.forEach((o, i) => bm.setColorAt(i, col.set(o.c))); bm.instanceColor.needsUpdate = true;
     instBoxes(scene, kit.mat(0x34404c), wi, false);
     const sm = instBoxes(scene, kit.mat(0xffffff), sh, false); sh.forEach((o, i) => sm.setColorAt(i, col.set(o.c))); sm.instanceColor.needsUpdate = true; }
+  const ringTrees = new THREE.Group(); scene.add(ringTrees);   // shown in S4 only (foreground parallax around the plain cube)
+  for (let n = 0; n < 22; n++) { const a = 0.9 + n / 22 * (2 * Math.PI - 1.8); kit.tree(ringTrees, [Math.sin(a) * 45, 0, Math.cos(a) * 45], 1.6 + (n % 3) * 0.25); }
+  on(t => { ringTrees.visible = t >= T0(4) && t < T0(5); });
   // city blocks around (Stuttgart sits in a green valley ringed by hills)
   kit.city(scene, [-420, 114, 420, 420], { seed: 5, minH: 10, maxH: 34, cell: 22, fill: 0.85 });
   kit.city(scene, [-420, -420, 420, -90], { seed: 7, minH: 10, maxH: 40, cell: 22, fill: 0.85 });
@@ -76,7 +79,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tram = (len) => { const g = new THREE.Group(); scene.add(g);
     for (let k = 0; k < 3; k++) { kit.box(g, [len / 3 - 0.4, 2.9, 2.5], 0xf2c14e, [(k - 1) * len / 3, 0.35, 0]); kit.box(g, [len / 3 - 0.8, 0.9, 2.56], 0x2d3a46, [(k - 1) * len / 3, 1.7, 0]); kit.box(g, [len / 3 - 0.4, 0.25, 2.5], 0xf6f2e8, [(k - 1) * len / 3, 3.25, 0]); }
     kit.rod(g, [0, 3.5, 0], [1.6, 5.2, 0], 0.05, 0x333333); return g; };
-  const trams = [{ g: tram(30), x0: 120, v: -9, z: STZ - 3 }, { g: tram(30), x0: -260, v: 8, z: STZ + 1 }];
+  const trams = [{ g: tram(30), x0: 20, v: -9, z: STZ - 3 }, { g: tram(30), x0: -260, v: 8, z: STZ + 1 }];
   on(t => trams.forEach(m => m.g.position.set(-400 + (((m.x0 + 400 + m.v * t) % 800) + 800) % 800, 0, m.z)));
   { const wire = []; for (const z of [STZ - 3, STZ + 1]) wire.push({ p: [0, 5.6, z], s: [1600, 0.04, 0.04] }); instBoxes(scene, kit.mat(0x333333), wire, false); }
   // pedestrians
@@ -320,7 +323,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const par = []; for (let x = -HW; x <= HW; x += 1.1) for (const s of [-1, 1]) { par.push({ p: [x, HT + 0.55, s * (HW - 0.3)], s: [0.06, 1.1, 0.06] }); par.push({ p: [s * (HW - 0.3), HT + 0.55, x], s: [0.06, 1.1, 0.06] }); }
     for (const s of [-1, 1]) { par.push({ p: [0, HT + 1.1, s * (HW - 0.3)], s: [2 * HW, 0.08, 0.1] }); par.push({ p: [s * (HW - 0.3), HT + 1.1, 0], s: [0.1, 0.08, 2 * HW] }); }
     instBoxes(roof, kit.mat(0x5d6670), par, false);
-    for (const [x, z] of [[-19, 19.5], [16, 19.6], [19.5, -14], [-19.6, -8]]) kit.box(roof, [2.4, 0.5, 1.2], 0xb08a5a, [x, HT, z]); }
+    for (const [x, z] of [[-19, 19.5], [-16, -19.6], [19.5, -14], [-19.6, -8]]) kit.box(roof, [2.4, 0.5, 1.2], 0xb08a5a, [x, HT, z]); }
   const roofFolk = [];
   for (let n = 0; n < 16; n++) { const s = n % 4, u = -16 + (n * 7.3) % 32; const p = local(kit, roof, [0, HT, 0], CLOTH[(n + 4) % 8]); const a = s * Math.PI / 2; p.position.set(Math.sin(a) * (HW - 1.4) + Math.cos(a) * u, HT, Math.cos(a) * (HW - 1.4) - Math.sin(a) * u); roofFolk.push(p); }
 
@@ -537,7 +540,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S3 the cube spins in
     .add({ t0: T0(3), orbit: { center: [0, 0, 0], radius: 72, radius2: 58, height: 8, height2: 20, a0: 1.5, a1: -0.1, lookY: 17 }, push: 0, drift: 0 })
     // S4 rise up the face
-    .follow(T0(4), (t, u) => { const a = lerp(-0.7, 1.9, u), r = lerp(50, 42, u); return { pos: [Math.sin(a) * r, lerp(2, 24, ease.inOut(u)), Math.cos(a) * r], look: [0, lerp(13, 24, ease.inOut(u)), 0] }; })
+    .follow(T0(4), (t, u) => { const a = lerp(0.3, 2.4, u), r = lerp(60, 54, u); return { pos: [Math.sin(a) * r, lerp(2.5, 14, ease.inOut(u)), Math.cos(a) * r], look: [0, lerp(19, 21, ease.inOut(u)), 0] }; }, { fov: 70 })
     // S5 close sweep across the tiling glass blocks
     .follow(T0(5), (t, u) => { const x = lerp(-26, 14, u); return { pos: [x, lerp(6, 16, u), 34], look: [x + 4, lerp(10, 18, u), 0] }; })
     // S6 orbit: windows punch out, all sides the same

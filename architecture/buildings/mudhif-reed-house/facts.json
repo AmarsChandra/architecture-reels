@@ -1,0 +1,26 @@
+{
+ "building": "Mudhif (reed guest house) of the southern Iraqi marshes",
+ "city": "Marshes of southern Iraq (Ahwar), between the Tigris and Euphrates",
+ "architect": "Marsh Arab master reed builders with volunteer neighbours (vernacular tradition)",
+ "year": "Tradition traceable to Uruk-period depictions, c. 3300-3000 BC; marshes World Heritage 2016",
+ "facts": [
+  {"claim": "A mudhif is built from bundles of common reed (Phragmites), which grows in the marshes between the Tigris and Euphrates; bundles of reeds make up the thick columns that form the arches", "source": "https://www.aramcoworld.com/articles/2024/meet-me-at-the-mudhif"},
+  {"claim": "The common reed of the permanent marshes, Phragmites communis (P. australis), called 'gasab' (qasab) locally, grows to a height of over seven metres", "value": 7, "unit": "m", "source": "https://satoyamainitiative.org/?p=3792"},
+  {"claim": "Reeds in the marshes grow up to 7.5 metres tall", "value": 7.5, "unit": "m", "source": "https://www.aramcoworld.com/articles/2024/meet-me-at-the-mudhif"},
+  {"claim": "Traditionally the halls are built entirely of marsh reeds; no wood or metal is used in the structure, and even the ropes that tie the reed bundles are made of reeds", "source": "https://thecela.org/wp-content/uploads/AL-TAMEEMI.pdf"},
+  {"claim": "Larger reed bundles are bent across and tied together at the top to form parabolic arches, the spine of the building; the arch bases are set into holes in the ground", "source": "https://craftsofiraq.uvic.ca/iraqi-marshes-reed-house-builders/"},
+  {"claim": "Hand-woven reed mats are tied over and between the arches to form the roof", "source": "https://thecela.org/wp-content/uploads/AL-TAMEEMI.pdf"},
+  {"claim": "Open lattice screens (mshebbech) can be covered or uncovered to control airflow through the hall", "source": "https://thecela.org/wp-content/uploads/AL-TAMEEMI.pdf"},
+  {"claim": "A finished mudhif must have an uneven (odd) number of arches", "source": "https://craftsofiraq.uvic.ca/al-hiba-reed-building-makers/"},
+  {"claim": "A mudhif described in 1982: after several days of work, 11 arches curving over an area five metres (16 ft) high and 15 metres (50 ft) long", "value": 11, "source": "https://archive.aramcoworld.com/issue/198202/the.marsh.arabs.revisited.htm"},
+  {"claim": "Length of that 11-arch mudhif: 15 metres", "value": 15, "unit": "m", "source": "https://archive.aramcoworld.com/issue/198202/the.marsh.arabs.revisited.htm"},
+  {"claim": "Height of that 11-arch mudhif: 5 metres", "value": 5, "unit": "m", "source": "https://archive.aramcoworld.com/issue/198202/the.marsh.arabs.revisited.htm"},
+  {"claim": "Arches are roughly 5.5 m high and 5 m wide (outer); shortest mudhifs have 7 arches, the longest up to 19 arches and 30-35 m long", "value": 19, "source": "https://brill.com/view/journals/mcmw/6/1-2/article-p124_6.xml?language=en"},
+  {"claim": "Build time: the 1982 mudhif took shape after several days; a local builder gives about a week to 50 days depending on size", "source": "https://www.thenationalnews.com/weekend/2022/03/04/the-ancient-reed-houses-linking-iraqis-to-the-past/"},
+  {"claim": "Construction is a major undertaking requiring skilled specialists and a body of volunteers", "source": "https://thecela.org/wp-content/uploads/AL-TAMEEMI.pdf"},
+  {"claim": "The mudhif is used as a guest house and for gatherings and ceremonial occasions", "source": "https://craftsofiraq.uvic.ca/iraqi-marshes-reed-house-builders/"},
+  {"claim": "The Uruk Trough (British Museum), 3300-3000 BC, is carved with a reed hut 'of a type still found in southern Iraq', with sheep and lambs", "value": 3300, "source": "https://www.britishmuseum.org/collection/object/W_1928-0714-1"},
+  {"claim": "3300-3000 BC is over five thousand years ago (spoken as 'over five thousand years old')", "value": 5000, "derived": true, "source": "https://www.britishmuseum.org/collection/object/W_1928-0714-1"},
+  {"claim": "The Ahwar of Southern Iraq (marshes and three ancient cities) were inscribed on the World Heritage List in 2016", "value": 2016, "source": "https://whc.unesco.org/en/list/1481/"}
+ ]
+}

@@ -7,7 +7,7 @@
 import { withFollow, hudPlace, aimAt, soldier, instBoxes, pavingTexture, roadTexture, panelTexture } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
-  const DEBUG_GUS = true;
+  const DEBUG_GUS = false;
   const { scene, camera, sun, setGolden } = stage;
   if (stage.renderer) stage.renderer.localClippingEnabled = true;
   const { prog, ease, lerp, clamp, rng, Director } = anim;
@@ -203,7 +203,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     steps.push({ p: [0, (top + bot) / 2, (z0 + z1) / 2], s: [hw * 2, top - bot, RUN] }); }
   instBoxes(nemo, stepMat, steps);
   // terrace deck + side upstands + benches
-  kit.box(nemo, [halfW(YT, -24) * 2 - 1.2, 0.3, 9], 0, [0, YT - 0.2, -24.4], { material: stepMat });
+  const deckMat = new THREE.MeshStandardMaterial({ map: pavingTexture('#cbb796', 13), roughness: 0.9 }); deckMat.map.repeat.set(14, 4);
+  kit.box(nemo, [halfW(YT, -24) * 2 - 1.2, 0.3, 9], 0, [0, YT - 0.2, -24.4], { material: deckMat });
   { const up = []; for (let k = 0; k < NSTEP; k++) { const z = ZS - (k + 0.5) * RUN, y = roofY(z); for (const s of [-1, 1]) up.push({ p: [s * (halfW(y, z) - 0.3), y + 0.6, z], s: [0.6, 1.4, RUN + 0.05], c: 0x6fae98 }); }
     instBoxes(nemo, new THREE.MeshStandardMaterial({ map: copperTex, color: 0xe0fff4, roughness: 0.55, metalness: 0.2 }), up); }
   const benches = new THREE.Group(); nemo.add(benches);
@@ -284,6 +285,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const coil = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.05, 6, 14), kit.mat(0xf2b632)); coil.position.set(-0.52, 1.0, 0); coil.rotation.y = Math.PI / 2; pack.add(coil);
   const flag = new THREE.Group(); scene.add(flag);
   kit.box(flag, [0.05, 1.3, 0.05], 0x5a3a1c, [0, 0, 0]); kit.box(flag, [0.04, 0.4, 0.6], 0xf2c14e, [0, 0.9, 0.32]);
+  const gulls = [];
+  for (let i = 0; i < 7; i++) { const g = new THREE.Group(); scene.add(g); kit.box(g, [0.7, 0.2, 0.22], 0xf6f6f2, [0, -0.1, 0]); kit.box(g, [0.2, 0.08, 0.2], 0xf2b632, [0.42, -0.04, 0]); const ws = []; for (const sd of [1, -1]) { const pv = new THREE.Group(); pv.position.set(0, 0.05, 0.1 * sd); g.add(pv); kit.box(pv, [0.35, 0.04, 0.9], 0xdfe3e6, [0, 0, 0.45 * sd]); pv.userData.sd = sd; ws.push(pv); } g.visible = false; gulls.push({ g, ws, ph: i * 0.37, r: 9 + (i % 4) * 3.5, h: 3 + (i % 3) * 2.2, sp: 0.35 + (i % 3) * 0.08 }); }
   const GS = 0.5, GSF = 0.55;
   const GX = 9.5;                                      // S13: Gus climbs the steps on this line
   const GF = new THREE.Vector3(0, YT + 0.05, -23.4); // LAST: Gus on the terrace
@@ -385,7 +388,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (si === 16) for (let i = 0; i < 0; i++);
     } else if (si === 11 || si === 12 || si === TITLE) {
       // people on the terrace and the upper steps, a few at the balustrade
-      for (let i = 0; i < 26; i++) { const [a, b, c] = FR[i]; const x = -13 + a * 26, z = i < 12 ? -27.6 : -21 - b * 5; const walking = i >= 12;
+      for (let i = 0; i < 26; i++) { const [a, b, c] = FR[i]; const x = -13 + a * 26, z = i < 12 ? -27.7 : -20.4 - b * 0.6; const walking = i >= 12;
         put(F(i), walking ? x + Math.sin(t * 0.4 + i) * 2 : x, z, i < 12 ? Math.PI / 2 : (i % 2 ? 0 : Math.PI), walking, t, YT);
         if (!walking) { F(i).userData.arms[0].rotation.z = i % 3 === 0 ? -2.3 + Math.sin(t * 3 + i) * 0.2 : 0; } }
       for (let i = 26; i < 50; i++) { const [a, b, c] = FR[i]; const L = ZS - ZT; const s = ((a * L + t * 1.2) % L + L) % L; const z = ZS - s; put(F(i), (c - 0.5) * 2 * (halfW(roofY(z), z) - 2.4), z, Math.PI / 2, true, t, stepTop(z)); }
@@ -394,11 +397,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       for (let i = 0; i < 6; i++) { const [a] = FR[i]; put(F(i), -12 + a * 10, -27.6, Math.PI / 2, false, t, YT); }
       const k = clamp((t - (wTod - 1.0)) / 3.0); if (t > wTod - 1.0) { tod.visible = true; tod.position.set(lerp(GX - 5, GX + 4, k), YT, ZT - 2.4); tod.rotation.y = 0; tod.scale.setScalar(0.56); resetPose(tod.userData); tod.userData.walk(t, true, 9); tod.userData.arms[0].rotation.z = 1.25; }
     } else if (si === LAST) {
-      for (let i = 0; i < 10; i++) { const [a, b] = FR[i]; const x = (i % 2 ? 1 : -1) * (6 + a * 8), z = -21 - b * 5; put(F(i), x + Math.sin(t * 0.5 + i) * 1.0, z, i % 2 ? 0 : Math.PI, true, t, YT); }
+      for (let i = 0; i < 10; i++) { const [a, b] = FR[i]; const x = (i % 2 ? 1 : -1) * (3.8 + a * 9), z = -20.6 - b * 1.8; put(F(i), x + Math.sin(t * 0.7 + i) * 1.6, z, i % 2 ? 0 : Math.PI, true, t, YT); }
       for (let i = 10; i < 40; i++) { const [a, b, c] = FR[i]; const L = ZS - ZT; const s2 = ((a * L + t * 1.3) % L + L) % L; const z = ZT + s2; if (z < ZT + 3) continue; put(F(i), (c - 0.5) * 2 * (halfW(roofY(z), z) - 2.4), z, i % 3 ? -Math.PI / 2 : Math.PI / 2, true, t, stepTop(z)); }
     }
 
     // --- Gus ---
+    gulls.forEach((o, i) => { o.g.visible = si === LAST || si === 12; if (!o.g.visible) return; const a = (i % 2 ? 1 : -1) * (t * o.sp) + o.ph * 6; const cx = si === LAST ? GF.x : 0, cz = si === LAST ? GF.z + 14 : -60;
+      o.g.position.set(cx + Math.cos(a) * o.r * 1.4, YT + o.h + Math.sin(t * 1.5 + i) * 0.4, cz + Math.sin(a) * o.r * 0.6); o.g.rotation.y = Math.atan2(-Math.cos(a) * (i % 2 ? 1 : -1) * 0.6, -Math.sin(a) * (i % 2 ? 1 : -1) * 1.4); o.ws.forEach(w => (w.rotation.x = Math.sin(t * 9 + i) * 0.7 * w.userData.sd)); });
     gus.visible = si === 13 || si === LAST; flag.visible = si === 13;
     pack.visible = si === 13;
     if (gHead) gHead.rotation.set(0, 0, 0);
@@ -484,7 +489,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S11: rise beside the bow from the water to the terrace
   dir.follow(T0(11), (t, u) => ({ pos: seg([58, 4, -62], [48, 22, -52], ease.inOut(u)), look: seg([5, 8, -26], [5, 13, -26], ease.inOut(u)) }));
   // S12: glide along the terrace past people, view west over the old town and the harbour
-  dir.follow(T0(12), (t, u) => ({ pos: seg([9, YT + 2.0, -22.5], [-8, YT + 2.4, -26], ease.linear(u)), look: seg([-60, YT - 4, -90], [-120, YT - 6, -20], u) }));
+  dir.follow(T0(12), (t, u) => ({ pos: seg([7, YT + 2.0, -22.5], [-6, YT + 2.4, -26], ease.linear(u)), look: seg([-60, YT - 4, -90], [-120, YT - 6, -20], u) }));
   // S13: Gus climbing — low beside him on the steps, moving up with him
   dir.follow(T0(13), (t, u) => { const zg = gus.position.z, yg = gus.position.y;
     return { pos: [GX + 2.4, yg + 0.9, zg + 1.3], look: [GX - 0.3, yg + 0.35, zg - 0.6] }; }, 0.15);

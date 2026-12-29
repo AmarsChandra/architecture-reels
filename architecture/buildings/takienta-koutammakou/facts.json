@@ -1,0 +1,25 @@
+{
+ "building": "Takienta (Tata Somba) tower houses of Koutammakou",
+ "city": "Koutammakou, Land of the Batammariba (Togo and Benin)",
+ "architect": "Batammariba families: men raise the walls, women prepare and apply the plaster",
+ "year": "World Heritage List 2004 (Togo); extended into Benin 2023",
+ "facts": [
+  {"claim": "Koutammakou, the Land of the Batammariba, was inscribed on the UNESCO World Heritage List in 2004 (criteria v and vi), in north-eastern Togo on the border with Benin", "value": 2004, "source": "https://whc.unesco.org/en/list/1140/"},
+  {"claim": "The property was extended in 2023 to include the Benin part of Koutammakou", "value": 2023, "source": "https://whc.unesco.org/en/list/1140/"},
+  {"claim": "The inscribed landscape covers about 50,000 ha (fifty thousand hectares)", "value": 50000, "unit": "ha", "source": "https://whc.unesco.org/document/151851"},
+  {"claim": "The landscape includes houses, fields, forests, sacred rocks, springs and sources of building materials; the takienta (plural sikien) are its emblem", "source": "https://whc.unesco.org/en/list/1140/"},
+  {"claim": "Many of the tower houses are two storeys high; those with granaries have an almost spherical form above a cylindrical base; some roofs are flat, others conical thatch", "value": 2, "source": "https://whc.unesco.org/en/list/1140/"},
+  {"claim": "Ground floor shelters livestock; the family's sleeping quarters are on the upper level / roof terrace", "source": "https://www.youngpioneertours.com/tata-houses-togo-benin/"},
+  {"claim": "A typical takienta is a cluster of around eight mud structures (towers) girdled by a continuous mud wall", "value": 8, "source": "https://www.wmf.org/node/18017"},
+  {"claim": "The house is a group of turrets joined by a surrounding wall, with a footprint of roughly 12 m in diameter; fortress-like appearance", "value": 12, "unit": "m", "source": "https://www.construction21.org/case-studies/h/the-takienta.html"},
+  {"claim": "The upper floor / roof is a terrace of tamped earth carried on wooden posts and beams (beams, branches, then a thick layer of earth)", "source": "https://www.construction21.org/case-studies/h/the-takienta.html"},
+  {"claim": "The terrace gives access to the upper rooms and to the granaries built at that level", "source": "https://www.construction21.org/case-studies/h/the-takienta.html"},
+  {"claim": "The mud walls are built up in layers, which give them a pronounced effect of horizontal stripes", "source": "https://whc.unesco.org/document/151851"},
+  {"claim": "Men raise the walls; women prepare, apply and decorate the earthen plaster", "source": "https://www.wmf.org/node/18017"},
+  {"claim": "The plaster is the main protection against the weather; local additives include a decoction of nere pods and shea butter residue", "source": "https://ojs.uclouvain.be/index.php/lieuxdits/article/view/67153"},
+  {"claim": "A takienta must be re-plastered every two years to stay standing for its typical lifetime of about 15 years, after which it is rebuilt", "value": 15, "unit": "years", "source": "https://www.wmf.org/node/18017"},
+  {"claim": "Re-plastering interval: every 2 years", "value": 2, "unit": "years", "source": "https://www.wmf.org/node/18017"},
+  {"claim": "The main entrance is a single door on the west side (WMF: aligned with the winter-solstice sunset); houses have one entrance", "value": 1, "source": "https://www.wmf.org/node/17657"},
+  {"claim": "Each part of the house carries meaning for the Batammariba (one neutral line only in the script)", "source": "https://www.wmf.org/node/18017"}
+ ]
+}

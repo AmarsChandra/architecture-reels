@@ -1,6 +1,6 @@
 # All videos
 
-516 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+517 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -440,6 +440,7 @@
 | [Stonehenge](videos/stonehenge.mp4) | Wiltshire (Salisbury Plain, near Amesbury) | sarsen circle and trilithons c. 2500 BC (c. 2600-2400 BC) | 81 s | [source](buildings/stonehenge/) |
 | [Stoos funicular (Stoosbahn)](videos/stoos-funicular.mp4) | Schwyz (Schlattli) to Stoos, canton of Schwyz, Switzerland | 2017 | 80 s | [source](buildings/stoos-funicular/) |
 | [Strépy-Thieu boat lift](videos/strepy-thieu-boat-lift.mp4) | Strépy-Bracquegnies (La Louvière) / Thieu (Le Rœulx), Belgium | 2002 | 77 s | [source](buildings/strepy-thieu-boat-lift/) |
+| [Stuttgart City Library (Stadtbibliothek am Mailaender Platz)](videos/stuttgart-city-library.mp4) | Stuttgart | 2011 | 81 s | [source](buildings/stuttgart-city-library/) |
 | [Su Nuraxi di Barumini](videos/su-nuraxi.mp4) | Barumini, Sardinia, Italy | c. 1500 BC (central tower; some sources say 17th century BC) | 81 s | [source](buildings/su-nuraxi/) |
 | [Suez Canal](videos/suez-canal.mp4) | Egypt | 1869 | 81 s | [source](buildings/suez-canal/) |
 | [Sutong Bridge (Sutong Yangtze River Bridge)](videos/sutong-bridge.mp4) | Across the lower Yangtze between Nantong and Changshu (Suzhou), Jiangsu, China | 2008 | 79 s | [source](buildings/sutong-bridge/) |
