@@ -1,0 +1,20 @@
+{
+ "building": "Helix Bridge",
+ "city": "Singapore",
+ "architect": "Design team of architects and engineers (names left out of the narration)",
+ "year": 2010,
+ "facts": [
+  {"claim": "Pedestrian bridge across Marina Bay, about 280 m long (designer's figure 285 m)", "value": 280, "source": "https://en.wikipedia.org/wiki/Helix_Bridge"},
+  {"claim": "Five spans: three 65 m central spans and two 45 m end spans", "value": 5, "source": "https://www.coxarchitecture.com.au/project/the-helix-bridge/"},
+  {"claim": "Structure is two helices (major and minor) running in opposite directions, linked by struts and tie rods, acting together as a tubular truss", "source": "https://nickelinstitute.org/media/2870/case-study-helix-pedestrian-bridge.pdf"},
+  {"claim": "A single helix would untwist when loaded; two helices running in opposite directions and interconnected by struts and ties form the bridge", "source": "https://nickelinstitute.org/media/2870/case-study-helix-pedestrian-bridge.pdf"},
+  {"claim": "Form inspired by the DNA double helix", "source": "https://www.archdaily.com/185400/helix-bridge-cox-architecture-with-architects-61"},
+  {"claim": "Design studies found the dual helix used about five times less steel than a conventional box girder bridge (i.e. about a fifth / 1/5 of the steel)", "value": "1/5", "source": "https://www.archdaily.com/185400/helix-bridge-cox-architecture-with-architects-61"},
+  {"claim": "About 650 tonnes of duplex stainless steel in the permanent structure (plus about 1000 tonnes of carbon steel for temporary works)", "value": 650, "source": "https://www.outokumpu.com/en/expertise/2016/embodying-essence-of-life"},
+  {"claim": "Canopies of fritted glass and perforated steel mesh shade the walkway inside the helix", "source": "https://www.archdaily.com/185400/helix-bridge-cox-architecture-with-architects-61"},
+  {"claim": "Ovular viewing pods extend from the structure over the water; each designed for about 100 people (sources disagree on the pod count, 4 vs 5, so no count is spoken)", "value": 100, "source": "https://www.archdaily.com/185400/helix-bridge-cox-architecture-with-architects-61"},
+  {"claim": "At night coloured LED lights on the outer helix accentuate the curves; the inner helix uses white light over the walkway", "source": "https://www.dezeen.com/2015/12/08/dezeen-a-z-advent-calendar-helix-bridge-singapore-cox-architecture/"},
+  {"claim": "Officially opened in 2010 (half on 24 April 2010, whole bridge on 18 July 2010)", "value": 2010, "source": "https://en.wikipedia.org/wiki/Helix_Bridge"},
+  {"claim": "Can hold up to 16000 people at a time", "value": 16000, "source": "https://www.nlb.gov.sg/main/article-detail?cmsuuid=40fb2a37-ebfd-4d9b-8a6c-2a0759bc9b59"}
+ ]
+}

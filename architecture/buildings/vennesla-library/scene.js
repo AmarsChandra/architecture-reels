@@ -54,7 +54,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const s = 0.8 + rh() * 0.9; cones.push({ p: [x, 2.6 * s, z], s: [s, s, s] }); trunks.push({ p: [x, 0.6 * s, z], s: [0.5 * s, 1.2 * s, 0.5 * s] });
     }
     instGeo(scene, new THREE.ConeGeometry(2.2, 5.5, 7), kit.mat(0x3f6f4a), cones); instBoxes(scene, kit.mat(0x6b4f36), trunks); }
-  for (const [x, z] of [[HL + 10, -20], [HL + 48, -18], [HL + 50, 26], [-HL - 8, 18], [-HL - 6, -18], [HL + 8, 24]]) pine(kit, scene, x, z, 1.1);
+  for (const [x, z] of [[HL + 10, -20], [HL + 48, -18], [HL + 50, 26], [-HL - 8, 18], [-HL - 6, -18]]) pine(kit, scene, x, z, 1.1);
 
   // parked and moving cars
   const parked = [];
@@ -165,7 +165,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const cones = []; for (let n = 0; n < 30; n++) cones.push({ p: [-HL - 2 + (n * 7.3) % (2 * HL + 4), 0.35, (n % 2 ? 1 : -1) * (HW + 2.2)], s: [0.4, 0.7, 0.4] });
     instBoxes(scene, kit.mat(0xe8762e), cones); }
   const stream = [];
-  for (let n = 0; n < 30; n++) { const p = local(kit, scene, [0, 0, 0], CLOTH[(n + 1) % 8]); p.visible = false; stream.push({ p, ph: n / 30, z: n % 2 ? -4 - (n % 5) * 1.8 : 9 + (n % 4) * 1.6 }); }
+  for (let n = 0; n < 50; n++) { const p = local(kit, scene, [0, 0, 0], CLOTH[(n + 1) % 8]); p.visible = false; stream.push({ p, ph: n / 50, z: n % 2 ? -4 - (n % 5) * 1.8 : 9 + (n % 4) * 1.6 }); }
   on(t => stream.forEach(w => { w.p.visible = t >= T0(18); if (!w.p.visible) return; const u = ((t - T0(18)) * 0.07 + w.ph) % 1; w.p.position.set(HL + 42 - 41 * u, Math.abs(Math.sin(t * 8 + w.ph * 30)) * 0.06, w.z * (1 - 0.3 * u)); }));
 
   // construction crew and timber stacks around the plot (S4-S9)
@@ -536,7 +536,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 17, radius2: 12, height: 3.5, height2: 3.0, a0: 0.1, a1: 1.45, lookY: 3.2 }, push: 0, drift: 0 })
     // S5-S6 the strip bends into the rib, then x-ray: duct inside
     .follow(T0(5), (t, u) => {
-      const a = lerp(0.15, 1.75, u), r = lerp(20, 14, ease.inOut(u));
+      const a = lerp(0.1, 2.5, u), r = lerp(18, 12.5, ease.inOut(u));
       return { pos: [Math.sin(a) * r, lerp(7.5, 5.0, u), Math.cos(a) * r], look: [0, lerp(2.6, 4.0, u), 0] };
     })
     // S7 ribs pop in down the row: fly along beside them
@@ -587,8 +587,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(17), orbit: { center: [0, -8, 0], radius: 42, radius2: 32, height: 24, height2: 15, a0: 2.2, a1: 3.4, lookY: -3 }, push: 0, drift: 0 })
     // S18-S19 golden hour: people stream in across the square, rise to the glass end
     .follow(T0(18), (t, u) => {
-      const a = lerp(0.55, 1.75, u), r = lerp(27, 22, u);
-      return { pos: [HL + Math.sin(a) * r, lerp(2.0, 8.5, ease.inOut(u)), 2 + Math.cos(a) * r], look: [HL - 6, lerp(3.5, 4.5, u), 0] };
+      const a = lerp(0.25, 2.1, u), r = lerp(23, 18, u);
+      return { pos: [HL + Math.sin(a) * r, lerp(1.7, 7.5, ease.inOut(u)), 2 + Math.cos(a) * r], look: [HL - 5, lerp(3.2, 4.5, u), 0] };
     })
     // S20 Gus on his bollard, camera gliding alongside
     .follow(T0(20), (t, u) => {

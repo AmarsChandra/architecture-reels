@@ -205,8 +205,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- the pressure diagram set (S3, S7) ----------------
   const DG = new THREE.Group(); DG.position.set(-520, 0, 120); scene.add(DG);
-  { const m = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), kit.mat(0xece4d2)); m.rotation.x = -Math.PI / 2; m.position.set(0, 0.04, 0); DG.add(m);
-    const r = rng(2), L = []; for (let i = 0; i < 70; i++) { const a = r() * Math.PI * 2, d = 75 + r() * 30; L.push({ p: [Math.cos(a) * d, 0, Math.sin(a) * d - 20], s: 1.5 + r() }); } forest(DG, kit, L, crownM, trunkM); }
+  { const g1 = [], g2 = []; for (let x = -70; x < 70; x += 2.5) for (let z = -70; z < 70; z += 2.5) (((x + z) / 2.5) % 2 ? g1 : g2).push({ p: [x, 0.03, z], s: [2.5, 0.05, 2.5] }); instBoxes(DG, kit.mat(0xece4d2), g1, false); instBoxes(DG, kit.mat(0xcdbf9f), g2, false);
+    const r = rng(2), L = []; for (let i = 0; i < 160; i++) { const a = r() * Math.PI * 2, d = 42 + r() * 28; L.push({ p: [Math.cos(a) * d, 0, Math.sin(a) * d], s: 1.5 + r() }); } forest(DG, kit, L, crownM, trunkM); }
   const TKH = 14;                                     // tank bottom height
   kit.box(DG, [1, TKH, 1], 0, [-13.5, 0, -1.5], { material: stoneDarkM }); kit.box(DG, [1, TKH, 1], 0, [-10.5, 0, -1.5], { material: stoneDarkM });
   kit.box(DG, [1, TKH, 1], 0, [-13.5, 0, 1.5], { material: stoneDarkM }); kit.box(DG, [1, TKH, 1], 0, [-10.5, 0, 1.5], { material: stoneDarkM });
@@ -252,7 +252,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const AS = arcSystem(scene, arcs, 6, 0.16);
 
   // ---------------- snow (S13) ----------------
-  const snowN = 500, snow = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.22, 0), kit.mat(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.4 }), snowN); snow.frustumCulled = false; scene.add(snow);
+  const snowN = 900, snow = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.22, 0), kit.mat(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.4 }), snowN); snow.frustumCulled = false; scene.add(snow);
   const snowSeed = (() => { const r = rng(44); return Array.from({ length: snowN }, () => [r(), r(), r(), r()]); })();
   const _o = new THREE.Object3D();
 
@@ -444,39 +444,39 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }));
   const D = DG.position;
   dir
-    // S0 hook: fast low flight between the tree rows of the lower park toward the sea, past basins and people
-    .follow(0, (t, u) => { const z = lerp(22, 150, u), x = 20 + 1.5 * Math.sin(u * 5); return { pos: [x, 3.2 + 2 * u, z], look: [x + 18 + 10 * Math.sin(u * 3), 1.5, z + 30] }; })
-    // S1 the ridge and palace: low in the lower park looking up at the ridge, rising
-    .follow(T0(1), (t, u) => ({ pos: [lerp(60, 30, u), lerp(4, 14, u), lerp(70, 48, u)], look: [lerp(10, 0, u), lerp(10, 16, u), -30] }))
-    // S2 close on a dry nozzle
-    .follow(T0(2), (t, u) => { const a = lerp(-0.9, 0.5, u), d = lerp(7.5, 5.2, u); return { pos: [55 + Math.sin(a) * d, lerp(3.4, 2.3, u), 60 + Math.cos(a) * d], look: [55, 1.6, 60] }; })
-    // S3 the diagram: side view tracking along the pipe
-    .follow(T0(3), (t, u) => ({ pos: [D.x + lerp(-6, 6, u), lerp(7, 10, u), D.z + lerp(40, 35, u)], look: [D.x + lerp(-1, 1, u), 9, D.z] }))
+    // S0 hook: fast sideways sweep across the tree alleys of the lower park, people and basins flashing past
+    .follow(0, (t, u) => { const x = lerp(162, -78, u), z = 27 + 2 * Math.sin(u * 4); return { pos: [x, 2.6 + 1.2 * u, z], look: [x - 16, 1.8, z + 26] }; })
+    // S1 the ridge and palace: sweep low along the tree row, rising to reveal the ridge
+    .follow(T0(1), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(95, 25, u), lerp(2.4, 15, k), lerp(19, 46, k)], look: [lerp(40, 0, u), lerp(4, 16, k), lerp(-10, -30, k)] }; })
+    // S2 close on a dry nozzle, fast orbit
+    .follow(T0(2), (t, u) => { const a = lerp(-1.6, 1.0, u), d = lerp(9, 5.5, u); return { pos: [55 + Math.sin(a) * d, lerp(3.6, 2.3, u), 60 + Math.cos(a) * d], look: [55, 1.6, 60] }; })
+    // S3 the diagram: fast arc around the set, trees passing behind
+    .follow(T0(3), (t, u) => { const a = lerp(-1.25, 0.85, u), d = lerp(39, 34, u); return { pos: [D.x + Math.sin(a) * d, lerp(5, 9, u), D.z + Math.cos(a) * d], look: [D.x, 9, D.z] }; })
     // S4 inland: low over the forest canopy toward the spring hills
-    .follow(T0(4), (t, u) => { const z = lerp(-150, -420, ease.inOut(u)); return { pos: [lerp(-6, -30, u), RH + 10 + 3 * Math.sin(u * 3), z], look: [-40, RH + 4, z - 70] }; })
+    .follow(T0(4), (t, u) => { const z = lerp(-150, -430, ease.inOut(u)); return { pos: [lerp(-6, -30, u), RH + 8 + 2 * Math.sin(u * 3), z], look: [-40, RH + 3, z - 60] }; })
     // S5 chase the head of the canal from the springs to the upper garden
     .follow(T0(5), (t, u) => { const h = clamp(prog(t, T0(5) + 0.2, (wn.ponds5 ?? T0(5) + 3.2) - T0(5) - 0.2, ease.linear)), d = h * canalSegs.total; let px = 0, pz = -134; for (const s of canalSegs) { if (d >= s.s0 && d <= s.s0 + s.L) { const f = (d - s.s0) / s.L; px = lerp(s.a[0], s.b[0], f); pz = lerp(s.a[1], s.b[1], f); } } if (d <= 0) { px = CAN[0][0]; pz = CAN[0][1]; } return { pos: [px + 16, RH + 9, pz - 26], look: [px, RH + 1, pz + 14] }; })
-    // S6 x-ray of the ridge from the side
-    .follow(T0(6), (t, u) => ({ pos: [XX + lerp(36, 28, u), lerp(13, 9, u), lerp(34, 24, u)], look: [XX, lerp(8, 5, u), lerp(-30, -8, u)] }))
-    // S7 diagram again, from the other side, dashed pond line
-    .follow(T0(7), (t, u) => ({ pos: [D.x + lerp(8, -2, u), lerp(12, 11, u), D.z + lerp(40, 44, u)], look: [D.x + lerp(1, -1, u), lerp(11, 10, u), D.z] }))
+    // S6 x-ray of the ridge: fast lateral track alongside the pipe
+    .follow(T0(6), (t, u) => { const z = lerp(50, -62, u); return { pos: [XX + 22, lerp(9, 16, u), z], look: [XX, lerp(4, 10, u), z - 14] }; })
+    // S7 diagram again, opposite arc, dashed pond line
+    .follow(T0(7), (t, u) => { const a = lerp(1.35, -0.9, u), d = lerp(39, 35, u); return { pos: [D.x + Math.sin(a) * d, lerp(8, 11, u), D.z + Math.cos(a) * d], look: [D.x, 11, D.z] }; })
     // S8 + S9 the cascade rises and starts splashing: low orbit in front, rising past statues
-    .add({ t0: T0(8), orbit: { center: [0, 6, 4], radius: 48, radius2: 34, height: 2, height2: 9, a0: -0.75, a1: 0.05, lookY: 2 }, push: 0, drift: 0, fov: 52 })
-    .follow(T0(9), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(30, 8, k), lerp(5, 12, k), lerp(24, 16, k)], look: [lerp(14, 4, k), lerp(8, 10, k), lerp(-10, -14, k)] }; })
+    .add({ t0: T0(8), orbit: { center: [0, 6, 4], radius: 40, radius2: 27, height: 2, height2: 9, a0: -1.15, a1: 0.25, lookY: 2 }, push: 0, drift: 0, fov: 52 })
+    .follow(T0(9), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(34, -6, u), lerp(4, 12, k), lerp(22, 15, k)], look: [lerp(14, -4, u), lerp(8, 10, k), lerp(-10, -14, k)] }; })
     // S10 tilt up the central jet from the lion's mouth
-    .follow(T0(10), (t, u) => { const a = lerp(0.5, -0.2, u), d = lerp(13, 15, u); const top = MOUTH.y + 20 * clamp(prog(t, T0(10) + 0.6, 1.8, ease.out)); return { pos: [MOUTH.x + Math.sin(a) * d, lerp(4, 12, u), MOUTH.z + Math.cos(a) * d], look: [MOUTH.x, lerp(MOUTH.y + 1, top - 4, ease.inOut(u)), MOUTH.z] }; }, { fov: 56 })
-    // S11 Gus refereeing on the basin rim, strongman behind
-    .follow(T0(11), (t, u) => ({ pos: [GUS11.x + lerp(4.6, 3.0, u), lerp(3.0, 2.6, u), GUS11.z + lerp(5.6, 4.6, u)], look: [GUS11.x - lerp(1.0, 0.6, u), lerp(2.6, 2.3, u), GUS11.z - 3] }), { fov: 50 })
-    // S12 chase the water front down the sea canal
-    .follow(T0(12), (t, u) => { const zf = CZ0 + (canalWater.visible ? canalWater.scale.z : 0); return { pos: [7.5, 4.5, zf - 12], look: [0, 0.5, zf + 18] }; })
-    // S13 winter: orbit over the parterre fountain
-    .add({ t0: T0(13), orbit: { center: [-55, 2, 60], radius: 24, radius2: 18, height: 10, height2: 6, a0: 0.4, a1: 1.6, lookY: 1 }, push: 0, drift: 0 })
-    // S14 trick fountain path, low and close
-    .follow(T0(14), (t, u) => ({ pos: [TX + lerp(5.5, 4.2, u), lerp(2.4, 3.0, u), TSTEP + lerp(-14, -8.5, u)], look: [TX, 1.0, TSTEP - lerp(2.5, 1.5, u)] }))
-    // S15 wide flight over the whole garden
-    .follow(T0(15), (t, u) => ({ pos: [lerp(-60, 40, u), lerp(34, 44, u), lerp(140, 110, u)], look: [lerp(-10, 5, u), 6, -6] }))
+    .follow(T0(10), (t, u) => { const a = lerp(0.8, -0.5, u), d = lerp(12, 15, u); const top = MOUTH.y + 20 * clamp(prog(t, T0(10) + 0.6, 1.8, ease.out)); return { pos: [MOUTH.x + Math.sin(a) * d, lerp(3, 12, u), MOUTH.z + Math.cos(a) * d], look: [MOUTH.x, lerp(MOUTH.y + 1, top - 4, ease.inOut(u)), MOUTH.z] }; }, { fov: 56 })
+    // S11 Gus refereeing on the basin rim, camera arcing around him, strongman and jets behind
+    .follow(T0(11), (t, u) => { const a = lerp(1.0, -0.15, u), d = lerp(7.4, 6.0, u); return { pos: [GUS11.x + Math.sin(a) * d, lerp(3.0, 2.6, u), GUS11.z + Math.cos(a) * d], look: [GUS11.x - 0.6 * Math.sin(a), lerp(2.6, 2.3, u), GUS11.z - 2.5] }; }, { fov: 50 })
+    // S12 chase the water front down the sea canal, low beside the tree row
+    .follow(T0(12), (t, u) => { const zf = CZ0 + (canalWater.visible ? canalWater.scale.z : 0); return { pos: [10.5, 2.8, zf - 9], look: [1, 0.5, zf + 16] }; })
+    // S13 winter: fast low orbit around the parterre fountain
+    .add({ t0: T0(13), orbit: { center: [-55, 2, 60], radius: 13, radius2: 10, height: 5, height2: 3.5, a0: 0.0, a1: 3.0, lookY: 1 }, push: 0, drift: 0 })
+    // S14 trick fountain path: track along with the walker, then swing round
+    .follow(T0(14), (t, u) => { const vz = victim.position.z; const a = lerp(0.9, 0.2, u); return { pos: [TX + Math.sin(a) * 7, lerp(2.4, 3.2, u), vz - Math.cos(a) * 7 + 1], look: [TX, 1.2, vz + 1] }; })
+    // S15 sweeping flight over the whole garden
+    .follow(T0(15), (t, u) => ({ pos: [lerp(-90, 60, u), lerp(22, 30, u), lerp(120, 85, u)], look: [lerp(-20, 15, u), 4, lerp(10, -8, u)] }))
     // S16 golden hour hero: rise from the sea canal toward the cascade and palace
-    .add({ t0: T0(16), from: { pos: [0, 4, 92], look: [0, 12, 0] }, to: { pos: [0, 22, 62], look: [0, 18, -30] }, ease: ease.linear, push: 0.05, drift: 0.25 })
+    .add({ t0: T0(16), from: { pos: [-22, 4, 92], look: [0, 12, 0] }, to: { pos: [14, 22, 58], look: [0, 18, -30] }, ease: ease.linear, push: 0.05, drift: 0.3 })
     // S17 Gus on the basin rim, camera gliding alongside
     .follow(T0(17), (t, u) => {
       const d = 12.5, a = lerp(0.42, 0.12, clamp((t - T0(17)) / (END - T0(17)))), cy = GUSF.y + 0.75 * GSF;
