@@ -1,6 +1,6 @@
 # All videos
 
-519 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+520 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -454,6 +454,7 @@
 | [Taipei 101](videos/taipei-101.mp4) | Taipei | 2004 | 78 s | [source](buildings/taipei-101/) |
 | [Taipei Performing Arts Center](videos/taipei-performing-arts-center.mp4) | Taipei | 2022 | 79 s | [source](buildings/taipei-performing-arts-center/) |
 | [Taj Mahal](videos/taj-mahal.mp4) | Agra | 1648 | 79 s | [source](buildings/taj-mahal/) |
+| [Takienta (Tata Somba) tower houses of Koutammakou](videos/takienta-koutammakou.mp4) | Koutammakou, Land of the Batammariba (Togo and Benin) | World Heritage List 2004 (Togo); extended into Benin 2023 | 80 s | [source](buildings/takienta-koutammakou/) |
 | [Teapot Dome Service Station](videos/teapot-dome-service-station.mp4) | Zillah, Washington, USA | 1922 | 69 s | [source](buildings/teapot-dome-service-station/) |
 | [Teatro Olimpico](videos/teatro-olimpico.mp4) | Vicenza | 1585 | 80 s | [source](buildings/teatro-olimpico/) |
 | [Temple of Heaven (Hall of Prayer for Good Harvests)](videos/temple-of-heaven.mp4) | Beijing, China | 1420 | 66 s | [source](buildings/temple-of-heaven/) |

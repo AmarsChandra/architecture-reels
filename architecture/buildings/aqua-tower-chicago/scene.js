@@ -266,6 +266,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const p = local(kit, piv, [0, 0, 0], CLOTH[k], 1.0); kit.box(p, [0.12, 0.6, 0.12], 0x161616, [0, 1.68, 0]); kit.box(p, [0.5, 0.12, 0.12], 0x161616, [0.18, 0.75, 0]);
     YOGA.push({ piv, ph: k * 1.7 }); }
   const yogaGroup = YOGA.map(y => y.piv);
+  const strollers = []; for (let k = 0; k < 4; k++) { const p = local(kit, park, [0, 0, 0], CLOTH[(k * 3 + 1) % CLOTH.length], 1.0); p.visible = false; strollers.push({ p, x0: -14 + k * 8, v: k % 2 ? 1.3 : -1.1, z: 13.6 + (k % 2) * 1.1 }); }
 
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 1); gus.visible = false;
@@ -275,7 +276,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const GUSY = V3(14.2, RY + 0.25, 24);      // yoga spot: end of the row, on a mat
   kit.box(park, [1.0, 0.06, 2.2], 0, [14.2, 0.13, 24], { material: kit.mat(0xffd34a) });
   const GUSF = V3(2, RY + 0.27, 18);         // final spot on the green roof
-  const GSF = 1.6;
+  const GSF = 1.3;
 
   // ---------------- overlays ----------------
   const hud = [];
@@ -408,6 +409,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     joggers.forEach(o => { const v = t >= T0(13) + 1.2 && t < T0(15); o.p.visible = v; if (!v) return; const a = o.a0 + t * o.v; const [x, z] = trackR(a); o.p.position.set(x, 0.3 + Math.abs(Math.sin(t * 9 + o.a0)) * 0.12, z); o.p.rotation.y = -a; });
     YOGA.forEach((y, k) => { y.piv.visible = t >= T0(13) + 1.0 && t < T0(15); y.piv.rotation.z = t >= T0(14) ? yogaWob(k, t) : 0.03 * Math.sin(t * 2 + k); y.piv.rotation.x = t >= T0(14) ? 0.08 * Math.sin(t * 2.3 + y.ph) : 0; });
     peeps.forEach(o => { o.p.rotation.z = 0.25 * Math.sin(t * 6 + o.ph); });
+    strollers.forEach(o => { const v = t >= T0(17) - 0.05; o.p.visible = v; if (!v) return; const x = ((o.x0 + (t - T0(17)) * o.v + 18) % 36 + 36) % 36 - 18; o.p.position.set(x, 0.25 + Math.abs(Math.sin(t * 6 + o.x0)) * 0.06, o.z); o.p.rotation.y = o.v > 0 ? Math.PI / 2 : -Math.PI / 2; });
     // streets
     walkers.forEach(o => { const s = ((o.s0 + t * o.v + 400) % 800 + 800) % 800 - 400; const b = Math.abs(Math.sin(t * 6 + o.ph)) * 0.06; if (o.along) { o.p.position.set(s, b, o.c); o.p.rotation.y = o.v > 0 ? Math.PI / 2 : -Math.PI / 2; } else { o.p.position.set(o.c, b, s); o.p.rotation.y = o.v > 0 ? 0 : Math.PI; } });
     cars.forEach(o => { const s = ((o.s0 + t * o.v + 400) % 800 + 800) % 800 - 400; if (o.along) { o.c.position.set(s, 0, o.c0); o.c.rotation.y = o.v > 0 ? 0 : Math.PI; } else { o.c.position.set(o.c0, 0, s); o.c.rotation.y = o.v > 0 ? -Math.PI / 2 : Math.PI / 2; } o.c.visible = true; });
@@ -436,7 +438,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.copy(GUSF).add(V3(1.5 * (1 - land), 3 * (1 - land), 0));
       gus.userData.flap(t, land < 0.98);
       if (land >= 0.98) fold();
-      gus.rotation.y = finalFace(t) + 0.55;
+      gus.rotation.y = finalFace(t) + 0.8;
       head.rotation.y = -0.3 + 0.2 * Math.sin(t * 2.2);
       gus.position.y += Math.abs(Math.sin(t * 3.1)) * 0.04 * (land >= 0.98);
     }
@@ -444,7 +446,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const finalA = t => lerp(0.32, 0.12, clamp((t - T0(17)) / (END - T0(17))));
+  const finalA = t => lerp(0.75, 0.05, clamp((t - T0(17)) / (END - T0(17))));
   const camDirF = t => { const a = finalA(t); return [Math.sin(a), Math.cos(a)]; };   // camera sits south (+z) of Gus, swinging slightly
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 
@@ -459,7 +461,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const yAt = f => PODH + f * FH;
   dir
     // S0 hook: fast low flight along the south street, then tilt up over the empty lot
-    .follow(0, (t, u) => { const x = lerp(240, 70, u); return { pos: [x, 3 + 4 * u * u, 47 + 1.2 * Math.sin(u * 6)], look: [x - 30, 6 + 40 * Math.pow(u, 2.2), 52 - 20 * Math.pow(u, 2)] }; }, { fov: 64 })
+    .follow(0, (t, u) => { const x = lerp(250, 60, u); return { pos: [x, 2.2 + 4 * u * u, 45 + 1.0 * Math.sin(u * 7)], look: [x - 26, 5 + 40 * Math.pow(u, 2.2), 44 - 14 * Math.pow(u, 2)] }; }, { fov: 64 })
     // S1 the glass box rises: the camera climbs with the top
     .follow(T0(1), (t, u) => { const top = PODH + prog(t, T0(1) + 0.4, (T1(1) - T0(1)) - 0.8, ease.inOut) * TOWH; return { pos: [lerp(62, 48, u), Math.max(20, top - 10), lerp(70, 58, u)], look: [0, Math.max(14, top - 30), 0] }; }, { fov: 56 })
     // S2 staring into the neighbour's windows (east)
@@ -467,9 +469,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S3 balconies stretch, view lines shoot out between towers
     .follow(T0(3), (t, u) => { const a = lerp(0.45, 1.05, u), r = lerp(80, 66, u); return { pos: [Math.sin(a) * r, lerp(128, 140, u), Math.cos(a) * r], look: [20, 132, 0] }; }, { fov: 56 })
     // S4 floors get their own outlines, bottom to top: the camera rises with the wave
-    .follow(T0(4), (t, u) => { const y = yAt(lerp(4, 80, ease.inOut(u))); return { pos: [lerp(-34, 30, u), y + 8, 44], look: [0, y + 2, 4] }; }, { fov: 56 })
+    .follow(T0(4), (t, u) => { const y = yAt(lerp(10, 70, ease.inOut(u))); return { pos: [lerp(-40, 30, u), y + 10, 78], look: [0, y + 4, 4] }; }, { fov: 56 })
     // S5 climb close along the rippling face
-    .follow(T0(5), (t, u) => { const y = lerp(30, 230, ease.inOut(u)); return { pos: [26, y, 28], look: [-4, y + 14, 8] }; }, { fov: 58 })
+    .follow(T0(5), (t, u) => { const y = lerp(60, 170, ease.inOut(u)); return { pos: [38, y, 42], look: [-4, y + 16, 6] }; }, { fov: 58 })
     // S6+S7 hot sun, then shade: low, looking up the south face toward the sun side
     .follow(T0(6), (t, u) => ({ pos: [lerp(-30, 26, u), lerp(40, 90, u), lerp(56, 46, u)], look: [0, lerp(110, 140, u), 8] }), { fov: 60 })
     // S8 wind from the west hits the face and scatters

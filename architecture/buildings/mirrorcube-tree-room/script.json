@@ -31,8 +31,9 @@
    "visual": "cube walls rise around the frame, a dimension line on one edge, 4 M label, trunk pokes out top and bottom"
   },
   {
-   "text": "But a plain wooden box, hanging in the trees, still looks exactly like a box.",
-   "visual": "plain plywood cube in the forest, camera orbits, it reads as a box"
+   "text": "But a plain wooden box in the trees still looks like a box.",
+   "visual": "plain plywood cube in the forest, camera orbits, it reads as a box",
+   "say": "But a plain, wooden box, in the trees... still looks like a box."
   },
   {
    "text": "Here's the twist: clad every single side in mirror glass.",
@@ -44,7 +45,7 @@
    "visual": "slow orbit: the mirror faces show pines and sky, the cube blends into the forest, NEARLY GONE label"
   },
   {
-   "text": "Small problem: an invisible box in a forest is bad news for birds.",
+   "text": "Small problem: an invisible box in the woods is bad news for birds.",
    "visual": "a flock of small birds heads toward the cube, warning label, birds flare upward early"
   },
   {

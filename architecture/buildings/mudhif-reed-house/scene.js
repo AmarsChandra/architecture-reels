@@ -570,7 +570,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S7-S8 arches pop down the line, then dimensions: diagonal glide
   dir.follow(T0(7), (t, u) => { const k = ease.cruise(clamp((t - T0(7)) / span(7, 9))); return { pos: [lerp(-14, 13, k), lerp(4.2, 3.0, k), lerp(9.5, 11.0, k)], look: [lerp(-4, 2.5, k), 2.4, 0] }; });
   // S9 inside the hall looking up as mats unroll
-  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-5.0, -1.2, k), lerp(1.3, 1.7, k), 0.9], look: [lerp(-1.0, 4.5, k), 3.6, -0.3] }; });
+  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-4.6, -2.2, k), lerp(1.4, 1.6, k), 0.9], look: [lerp(-0.5, 3.0, k), 3.4, -0.3] }; });
   // S10 end-on 3/4 as lattices rise and the breeze passes through
   dir.follow(T0(10), (t, u) => { const k = ease.cruise(u); return orb(V3(L / 2, 0, 0), lerp(1.1, 0.55, k), lerp(9.5, 7.5, k), lerp(2.0, 2.8, k), 2.2); });
   // S11 close on the rope rings at the front corner arch base
@@ -583,7 +583,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(13), (t, u) => { const k = ease.cruise(clamp((t - T0(13)) / span(13, 15))); const a = lerp(1.1, 0.8, k), d = lerp(2.6, 1.9, k); return { pos: [BW.x - Math.cos(a) * d, lerp(1.15, 0.85, k), BW.z - 0.2 + Math.sin(a) * d], look: [BW.x - 0.25, 0.42, BW.z - 0.25] }; });
   // S15 glide across the relief
   const RN = V3(Math.sin(0.5), 0, Math.cos(0.5)), RT = V3(Math.cos(0.5), 0, -Math.sin(0.5));
-  dir.follow(T0(15), (t, u) => { const k = ease.cruise(u); const c = RS.clone().add(V3(0, 2.3, 0)); const p = c.clone().addScaledVector(RN, lerp(4.6, 3.6, k)).addScaledVector(RT, lerp(-3.6, 3.4, k)); return { pos: [p.x, lerp(1.6, 3.0, k), p.z], look: c.clone().addScaledVector(RT, lerp(-1.0, 0.8, k)).toArray() }; });
+  dir.follow(T0(15), (t, u) => { const k = ease.cruise(u); const c = RS.clone().add(V3(0, 2.3, 0)); const p = c.clone().addScaledVector(RN, lerp(3.9, 3.0, k)).addScaledVector(RT, lerp(-4.2, 4.0, k)); return { pos: [p.x, lerp(1.5, 3.1, k), p.z], look: c.clone().addScaledVector(RT, lerp(-1.0, 0.8, k)).toArray() }; });
   // S16 golden aerial pull-up over the marsh
   dir.follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(22, 30, k), lerp(5, 15, k), lerp(12, 22, k)], look: [lerp(4, 0, k), lerp(2.6, 2.0, k), 0] }; });
   // S17 golden orbit
