@@ -1,0 +1,23 @@
+{
+  "title": "I'm Not In Love",
+  "artist": "10cc",
+  "label": "Mercury",
+  "year": "1975",
+  "genre": "Prog Rock",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1581601",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1997-07-14",
+  "target": [
+    2069,
+    1762
+  ]
+}
