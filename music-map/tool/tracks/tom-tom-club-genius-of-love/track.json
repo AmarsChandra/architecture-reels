@@ -1,0 +1,23 @@
+{
+  "title": "Genius of Love",
+  "artist": "Tom Tom Club",
+  "label": "Sire",
+  "year": "1981",
+  "genre": "New Wave",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Cartoon colours dripping off a sunny wall.",
+  "deezer_url": "https://www.deezer.com/track/14618035",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1981-09-09",
+  "target": [
+    2637,
+    2951
+  ]
+}
