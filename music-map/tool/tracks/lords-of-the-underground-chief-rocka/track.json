@@ -1,0 +1,23 @@
+{
+  "title": "Chief Rocka",
+  "artist": "Lords Of The Underground",
+  "label": "Pendulum",
+  "year": "1993",
+  "genre": "Hip Hop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3130706",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rap/Hip Hop"
+  ],
+  "_deezer_release_date": "1993-09-27",
+  "target": [
+    2449,
+    1736
+  ]
+}
