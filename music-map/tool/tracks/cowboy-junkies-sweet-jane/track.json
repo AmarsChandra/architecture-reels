@@ -1,0 +1,23 @@
+{
+  "title": "Sweet Jane",
+  "artist": "Cowboy Junkies",
+  "label": "Latent",
+  "year": "1988",
+  "genre": "Folk",
+  "country": "Canada",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Church hall at midnight, one microphone.",
+  "deezer_url": "https://www.deezer.com/track/14886841",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1989-02-06",
+  "target": [
+    6486,
+    1032
+  ]
+}
