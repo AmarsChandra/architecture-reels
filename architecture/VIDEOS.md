@@ -1,6 +1,6 @@
 # All videos
 
-488 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+489 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -89,6 +89,7 @@
 | [Chateau de Chambord](videos/chateau-de-chambord.mp4) | Chambord, Loire Valley (Loir-et-Cher), France | 1519 | 80 s | [source](buildings/chateau-de-chambord/) |
 | [Chemosphere (Malin House)](videos/chemosphere.mp4) | Los Angeles, California, USA | 1960 | 80 s | [source](buildings/chemosphere/) |
 | [Chesapeake Bay Bridge-Tunnel (Lucius J. Kellam Jr. Bridge-Tunnel)](videos/chesapeake-bay-bridge-tunnel.mp4) | Mouth of the Chesapeake Bay, Virginia (Virginia Beach to the Eastern Shore) | 1964 | 80 s | [source](buildings/chesapeake-bay-bridge-tunnel/) |
+| [Chichu Art Museum](videos/chichu-art-museum.mp4) | Naoshima island, Kagawa, Japan |  | 83 s | [source](buildings/chichu-art-museum/) |
 | [Chrysler Building](videos/chrysler-building.mp4) | New York | 1930 | 79 s | [source](buildings/chrysler-building/) |
 | [Château de Chenonceau](videos/chateau-de-chenonceau.mp4) | Chenonceaux, Indre-et-Loire (Loire Valley), France | 1576 | 80 s | [source](buildings/chateau-de-chenonceau/) |
 | [Cinque Terre terraces](videos/cinque-terre.mp4) | Liguria, Italy | terracing mostly from the 12th century onward | 79 s | [source](buildings/cinque-terre/) |

@@ -100,19 +100,20 @@ export function arcSlab(parent, r0, r1, a0, a1, y0, h, material, N = 16) {
 export function arcBuilding(kit, parent, R, a0, a1, depth, h, wall = 0xeadfc8, roof = 0x8a5a44) {
   const g = new THREE.Group(); parent.add(g);
   const r0 = R - depth / 2, r1 = R + depth / 2;
-  arcSlab(g, r0, r1, a0, a1, 0, h, kit.mat(wall));
+  arcSlab(g, r0, r1, a0, a1, 0, h, tmat('stone', 0.25, 0.5));
   arcSlab(g, r0 - 0.05, r1 + 0.05, a0 + 0.004, a1 - 0.004, h * 0.45, 1.4, kit.mat(0x3d4650));        // window band (reads as a row of windows)
   arcSlab(g, r0 - 0.08, r1 + 0.08, a0 + 0.002, a1 - 0.002, 0, 0.9, kit.mat(0xcdbf9f));                // plinth
-  arcSlab(g, r0 - 0.9, r1 + 0.9, a0 - 0.003, a1 + 0.003, h, 0.6, kit.mat(roof));
-  arcSlab(g, r0 + depth * 0.15, r1 - depth * 0.15, a0 + 0.01, a1 - 0.01, h + 0.6, 2.2, kit.mat(roof));
-  arcSlab(g, r0 + depth * 0.33, r1 - depth * 0.33, a0 + 0.02, a1 - 0.02, h + 2.8, 1.8, kit.mat(0x7a4c3a));
+  const rm = tmat('roof', 0.33, 0.33);
+  arcSlab(g, r0 - 0.9, r1 + 0.9, a0 - 0.003, a1 + 0.003, h, 0.6, rm);
+  arcSlab(g, r0 + depth * 0.15, r1 - depth * 0.15, a0 + 0.01, a1 - 0.01, h + 0.6, 2.2, rm);
+  arcSlab(g, r0 + depth * 0.33, r1 - depth * 0.33, a0 + 0.02, a1 - 0.02, h + 2.8, 1.8, rm);
   return g;
 }
 // triangular prism (gable roof / pediment): width w along x, height h, length d along z
-export function prism(parent, w, h, d, color, [x, y, z], kit) {
+export function prism(parent, w, h, d, color, [x, y, z], kit, material = null) {
   const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(0, h); s.closePath();
   const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }); g.translate(0, 0, -d / 2);
-  const m = new THREE.Mesh(g, kit.mat(color)); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+  const m = new THREE.Mesh(g, material || kit.mat(color)); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
 }
 // Ledoux's banded column: drums alternating with square blocks
 export function bandedColumn(kit, parent, [x, y, z], h = 9, r = 0.7, color = 0xf1e8d6) {
@@ -163,4 +164,40 @@ export function wig(kit, parent) {
   // ponytail with a black bow at the back (-x)
   const bow = kit.box(g, [0.25, 0.4, 0.7], 0x1a1a1a, [-1.15, -0.2, 0]); bow.position.y = -0.4;
   return g;
+}
+
+// ---------- procedural textures (detail = on-screen motion) ----------
+const _tex = {};
+export function tex(kind) {
+  if (_tex[kind]) return _tex[kind];
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  let s = { grass: 11, lawn: 23, gravel: 37, stone: 41, roof: 53, wood: 67 }[kind] || 1; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  if (kind === 'grass' || kind === 'lawn') {
+    const base = kind === 'grass' ? [143, 191, 98] : [166, 207, 120];
+    g.fillStyle = `rgb(${base})`; g.fillRect(0, 0, 256, 256);
+    for (let n = 0; n < 60; n++) { const k = 0.78 + r() * 0.4; g.fillStyle = `rgba(${base.map(v => Math.min(255, v * k) | 0)},0.55)`; g.beginPath(); g.ellipse(r() * 256, r() * 256, 10 + r() * 30, 6 + r() * 18, r() * 3, 0, 7); g.fill(); }
+    for (let n = 0; n < 1400; n++) { const d = r() < 0.6; g.fillStyle = d ? 'rgba(60,110,40,0.55)' : 'rgba(220,240,170,0.45)'; g.fillRect(r() * 256, r() * 256, 2, 3 + r() * 4); }
+  } else if (kind === 'gravel') {
+    g.fillStyle = '#d8c8a4'; g.fillRect(0, 0, 256, 256);
+    for (let n = 0; n < 2200; n++) { g.fillStyle = r() < 0.5 ? 'rgba(140,120,90,0.5)' : 'rgba(250,240,220,0.6)'; g.fillRect(r() * 256, r() * 256, 2 + r() * 3, 2 + r() * 3); }
+  } else if (kind === 'stone') {          // ashlar courses: 1 texture = 4 m wide x 2 m tall, 4 courses
+    g.fillStyle = '#efe5d0'; g.fillRect(0, 0, 256, 256);
+    for (let row = 0; row < 4; row++) { const off = row % 2 ? 32 : 0; for (let x = -64; x < 256; x += 64) { const k = 0.9 + r() * 0.12; g.fillStyle = `rgb(${[239, 229, 208].map(v => Math.min(255, v * k) | 0)})`; g.fillRect(x + off + 2, row * 64 + 2, 60, 60); } }
+    g.strokeStyle = 'rgba(120,100,80,0.75)'; g.lineWidth = 4;
+    for (let row = 0; row <= 4; row++) { g.beginPath(); g.moveTo(0, row * 64); g.lineTo(256, row * 64); g.stroke(); }
+    for (let row = 0; row < 4; row++) { const off = row % 2 ? 32 : 0; for (let x = off; x < 256 + 64; x += 64) { g.beginPath(); g.moveTo(x % 256, row * 64); g.lineTo(x % 256, row * 64 + 64); g.stroke(); } }
+  } else if (kind === 'roof') {           // tile rows
+    g.fillStyle = '#9a5c44'; g.fillRect(0, 0, 256, 256);
+    for (let row = 0; row < 16; row++) for (let x = 0; x < 256; x += 16) { const k = 0.8 + r() * 0.35; g.fillStyle = `rgb(${[154, 92, 68].map(v => Math.min(255, v * k) | 0)})`; g.fillRect(x + (row % 2) * 8, row * 16, 14, 13); }
+  } else if (kind === 'wood') {
+    g.fillStyle = '#8a6040'; g.fillRect(0, 0, 256, 256);
+    for (let n = 0; n < 90; n++) { g.fillStyle = r() < 0.5 ? 'rgba(60,40,20,0.5)' : 'rgba(180,140,100,0.4)'; g.fillRect(0, r() * 256, 256, 1 + r() * 3); }
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  return (_tex[kind] = t);
+}
+// material with a tiled texture; rx, ry = repeats (for BoxGeometry faces use size / tile)
+export function tmat(kind, rx = 1, ry = 1, opts = {}) {
+  const t = tex(kind).clone(); t.needsUpdate = true; t.repeat.set(rx, ry);
+  return new THREE.MeshStandardMaterial({ map: t, roughness: opts.roughness ?? 0.9, color: opts.color ?? 0xffffff });
 }

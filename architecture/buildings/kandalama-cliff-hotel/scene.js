@@ -541,7 +541,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [x, y, z], look: [lerp(x + 4, RK[0], rise), lerp(y - 26, 100, rise), lerp(z - 60, RK[2], rise)] };
   }, 0.7);
   // S1 tower slams up at the foot of the rock: low, looking up
-  dir.follow(T0(1), (t, u) => ({ pos: [TP1[0] + lerp(-48, 24, u), lerp(5, 16, u), TP1[2] + lerp(80, 66, u)], look: [TP1[0] - 10, lerp(35, 75, u), TP1[2] - 40] }), 0.8);
+  dir.follow(T0(1), (t, u) => ({ pos: [TP1[0] + lerp(-34, 30, u), lerp(5, 16, u), TP1[2] + lerp(80, 66, u)], look: [TP1[0] - 10, lerp(35, 75, u), TP1[2] - 40] }), 0.8);
   // S2 tourists' viewpoint, photo frame
   dir.follow(T0(2), (t, u) => ({ pos: [TP1[0] + lerp(16, -16, u), 2.6 + u * 0.8, TP1[2] + 90 - u * 8], look: [TP1[0] - 25 + lerp(6, -6, u), 66, TP1[2] - 90] }), 0.6);
   // S3 chase the flying tower to the cliff
@@ -568,12 +568,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(8), (t, u) => { const x = lerp(-4, -46, u); return { pos: A3(x, -3.8, SITE + FH + 1.7), look: A3(-60, -6.0, SITE + FH + 1.2) }; }, 0.5);
   // S9-S10 the gully: behind the animals, then low beside the lifting building
   dir.follow(T0(9), (t, u) => {
-    const k = ease.inOut(clamp((t - wLift + 0.2) / 1.6));
     const p9 = A3(GX + lerp(-3, 1.5, u), lerp(-42, -27, u), 0), l9 = A3(GX + 0.5, -12, 0);
     p9[1] = gH(p9[0], p9[2]) + 2.4; l9[1] = gH(l9[0], l9[2]) + 2.5;
-    const p10 = A3(GX + lerp(12, 6, clamp((t - T0(10)) / D(10))), 30, 0), l10 = A3(GX - 2, -4, 0);
+    return { pos: p9, look: l9 };
+  }, 0.4);
+  dir.follow(T0(10), (t, u) => {
+    const p10 = A3(GX + lerp(14, 5, u), lerp(34, 28, u), 0), l10 = A3(GX - 2, -4, 0);
     p10[1] = gH(p10[0], p10[2]) + 2.2; l10[1] = SITE + 3.5;
-    return { pos: p9.map((v, i) => lerp(v, p10[i], k)), look: l9.map((v, i) => lerp(v, l10[i], k)) };
+    return { pos: p10, look: l10 };
   }, 0.4);
   // S11-S12 over the roof, planters then vines spreading; rise in front of the facade
   dir.follow(T0(11), (t, u) => {

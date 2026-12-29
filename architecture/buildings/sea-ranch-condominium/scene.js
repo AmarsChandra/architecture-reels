@@ -358,7 +358,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       s.m.visible = !!mode && t > (si === 6 ? T0(6) + 1.6 : 0);
       if (!s.m.visible) return;
       let x = -60 + (((s.x0 + s.v * t) % 120) + 120) % 120, z = s.z, y, x2 = x + 0.8, y2;
-      if (mode === 'free') { const cx = camera.position.x, cz = camera.position.z; x = cx - 50 + (((s.x0 + s.v * t) % 100) + 100) % 100; z = cz + s.z * 0.8; y = Math.max(H(x, z), SEA) + 0.6 + s.y * (si === 18 ? 3.5 : 7); if (si === 18 && Math.hypot(x - FG.x, z - FG.z) < 1.5) y += 2; if (inBldg(x, z) && si >= 8) y = Math.max(y, roofY(x) + 0.6 + s.y * 3); y2 = y; }
+      if (mode === 'free') { const cx = camera.position.x, cz = camera.position.z; const vv = si === 0 ? s.v * 2.4 : s.v; x = cx - (si === 0 ? 25 : 50) + (((s.x0 + vv * t) % 100) + 100) % 100; z = cz + s.z * (si === 0 ? 0.45 : 0.8); y = Math.max(H(x, z), SEA) + 0.6 + s.y * (si === 18 ? 3.5 : 7); if (si === 18 && Math.hypot(x - FG.x, z - FG.z) < 1.5) y += 2; if (inBldg(x, z) && si >= 8) y = Math.max(y, roofY(x) + 0.6 + s.y * 3); y2 = y; }
       else if (mode === 'gust') { z = s.z * 0.9; const jit = Math.sin(t * 9 + s.ph) * 1.2; y = 0.6 + s.y * 5 + (x > -9 && x < -3 ? 1.5 * Math.sin((x + 9) / 6 * Math.PI) : 0) + jit * 0.3; z += x > -9 ? Math.sin(x * 2 + s.ph) * 0.8 : 0; y2 = y; }
       else if (mode === 'hedge') { z = HZ - 1.3 + (s.z / 30) * 4; y = hedgeProfile(x) + s.y * 2.5; y2 = hedgeProfile(x2) + s.y * 2.5; }
       else { z = s.z * 0.4; y = roofProfile(x, z) + s.y * 2.2; y2 = roofProfile(x2, z) + s.y * 2.2; }
@@ -464,9 +464,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withBandGuard(withFollow(new anim.Director(camera)), scene);
   const V = (x, y, z) => [x, y, z];
   { const base = dir.apply.bind(dir); dir.apply = t => { const i = base(t); const si = sentAt(t); const amp = si === 18 ? 0.35 : si === 10 ? 0.5 : 1;
-      camera.rotateX(amp * (0.006 * Math.sin(t * 6.3) + 0.004 * Math.sin(t * 13.7))); camera.rotateY(amp * (0.006 * Math.sin(t * 5.1 + 1) + 0.004 * Math.sin(t * 11.3))); return i; }; }
+      if (si === 0) camera.rotateZ(0.1 * Math.sin(t * 2.4)); camera.rotateX(amp * (0.006 * Math.sin(t * 6.3) + 0.004 * Math.sin(t * 13.7))); camera.rotateY(amp * (0.006 * Math.sin(t * 5.1 + 1) + 0.004 * Math.sin(t * 11.3))); return i; }; }
   // S0 hook: skim the waves, rise up the cliff face and over the edge onto the empty headland
-  dir.follow(0, (t, u) => { const z = -42 + 3 * Math.sin(u * 4); const x = -60 + 90 * u; const e = edge(z); const climb = smooth(clamp((x - (e - 24)) / 13)); const y = lerp(SEA + 1.2, 2.8, climb) - 1.4 * smooth(clamp((x - e) / 12)); return { pos: V(x, Math.max(y, H(x, z) + 1.1), z), look: V(x + 20, lerp(SEA + 4, 1.6, climb), -44 + 6 * Math.sin(u * 2.5)) }; }, 64);
+  dir.follow(0, (t, u) => { const z = -42 + 3 * Math.sin(u * 4); const x = -62 + 94 * u; const e = edge(z); const climb = smooth(clamp((x - (e - 22)) / 12)); const y = lerp(SEA + 1.0, 2.4, climb) - 1.3 * smooth(clamp((x - e) / 10)); return { pos: V(x, Math.max(y, H(x, z) + 1.0), z), look: V(x + 20, lerp(SEA + 4, 1.6, climb), -44 + 6 * Math.sin(u * 2.5)) }; }, 64);
   // S1 naive row: track along the cottages from the sea side
   dir.follow(T0(1), (t, u) => ({ pos: V(-17 + 2 * u, 3.2 + 1 * u, -30 + 34 * u), look: V(-6, 2.2, -18 + 34 * u) }), 52);
   // S2 wind slams in: low, from the seaward lawns, shaking
