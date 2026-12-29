@@ -1,0 +1,23 @@
+{
+  "title": "O Trem Azul",
+  "artist": "Lô Borges",
+  "label": "Odeon",
+  "year": "1972",
+  "genre": "Folk",
+  "country": "Brazil",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/716531382",
+  "video_url": "",
+  "_deezer_genres": [
+    "Brazilian Music"
+  ],
+  "_deezer_release_date": "2019-07-26",
+  "target": [
+    6004,
+    267
+  ]
+}
