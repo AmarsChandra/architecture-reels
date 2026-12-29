@@ -1,6 +1,6 @@
 # All videos
 
-480 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+481 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -375,6 +375,7 @@
 | [Sainte-Chapelle](videos/sainte-chapelle.mp4) | Paris | 1248 | 79 s | [source](buildings/sainte-chapelle/) |
 | [Salginatobel Bridge](videos/salginatobel-bridge.mp4) | Schiers | 1930 | 80 s | [source](buildings/salginatobel-bridge/) |
 | [Salk Institute](videos/salk-institute.mp4) | La Jolla (San Diego), California |  | 80 s | [source](buildings/salk-institute/) |
+| [Salt hotels of the Salar de Uyuni](videos/uyuni-salt-hotels.mp4) | Uyuni | 1993 | 83 s | [source](buildings/uyuni-salt-hotels/) |
 | [Santa Justa Lift](videos/santa-justa-lift.mp4) | Lisbon | 1902 | 72 s | [source](buildings/santa-justa-lift/) |
 | [Sanzhi UFO houses](videos/sanzhi-ufo-houses.mp4) | Sanzhi, New Taipei, Taiwan | 1978 | 82 s | [source](buildings/sanzhi-ufo-houses/) |
 | [Sapporo Dome (now Daiwa House Premist Dome)](videos/sapporo-dome.mp4) | Sapporo, Hokkaido | 2001 | 77 s | [source](buildings/sapporo-dome/) |
