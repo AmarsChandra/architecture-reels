@@ -1,0 +1,23 @@
+{
+  "title": "Flash Light",
+  "artist": "Parliament",
+  "label": "Casablanca",
+  "year": "1977",
+  "genre": "Funk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/549275382",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "1990-03-06",
+  "target": [
+    2643,
+    1616
+  ]
+}
