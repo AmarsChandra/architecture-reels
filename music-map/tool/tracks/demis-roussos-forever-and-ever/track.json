@@ -1,0 +1,23 @@
+{
+  "title": "Forever and ever",
+  "artist": "Demis Roussos",
+  "label": "Philips",
+  "year": "1973",
+  "genre": "Folk",
+  "country": "Greece",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/94475176",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2015-01-29",
+  "target": [
+    5323,
+    1473
+  ]
+}
