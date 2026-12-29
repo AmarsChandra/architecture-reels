@@ -1,0 +1,23 @@
+{
+  "title": "Una Mas (One More Time)",
+  "artist": "Kenny Dorham",
+  "label": "Blue Note",
+  "year": "1963",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3521583",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2013-04-07",
+  "target": [
+    6660,
+    1359
+  ]
+}
