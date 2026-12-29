@@ -1,0 +1,24 @@
+{
+  "title": "Patricia",
+  "artist": "Perez Prado",
+  "label": "RCA Victor",
+  "year": "1958",
+  "genre": "Lounge",
+  "country": "Mexico",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2387323375",
+  "video_url": "",
+  "_deezer_genres": [
+    "Salsa",
+    "Latin Music"
+  ],
+  "_deezer_release_date": "2023-08-11",
+  "target": [
+    5511,
+    2301
+  ]
+}
