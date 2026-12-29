@@ -174,7 +174,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hotel = new THREE.Group(); scene.add(hotel);
   const BAY = 6, bays = [];
   for (let x = -HALF; x < HALF - 0.1; x += BAY) bays.push(x + BAY / 2);
-  const L = { slabs: [], cols: [], glassP: [], walls: [], rails: [], back: [], paraF: [], stilts: [], lit: [] };
+  const L = { doors: [], slabs: [], cols: [], glassP: [], walls: [], rails: [], back: [], paraF: [], stilts: [], lit: [] };
   const put = (list, x, v, y, s, extra = {}) => { const a = along(x, v, y); list.push({ p: [a.p.x, y, a.p.z], s, ry: a.ry, ...extra }); };
   bays.forEach((x, i) => {
     for (let f = 0; f <= NF; f++) put(L.slabs, x, 0, f * FH, [BAY + 0.05, f === NF ? 0.7 : 0.45, 15]);
@@ -186,13 +186,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       put(L.rails, x, 7.1, f * FH + 1.2, [BAY, 0.12, 0.12]);
       put(L.rails, x, -7.1, f * FH + 1.2, [BAY, 0.12, 0.12]);
       put(L.back, x, -3.2, y, [BAY, FH - 0.5, 0.3]);
+      put(L.doors, x - 1.2, -3.4, f * FH + 0.22 + 1.1, [1.1, 2.2, 0.12]);
+      put(L.doors, x + 1.6, -3.4, f * FH + 0.22 + 1.5, [1.4, 0.9, 0.12], { c: 0x6f8a92 });
       put(L.lit, x - 0.9, 8.1, y - 0.3, [1.7, 1.0, 0.08], { k: r() });
     }
     for (const v of [7.35, -7.35]) put(L.paraF, x, v, BH + 0.8, [BAY + 0.05, 1.0, 0.3]);
     for (const v of [5, -5]) put(L.stilts, x, v, -LIFT / 2, [0.9, LIFT, 0.9]);
   });
-  instBoxes(hotel, concrete, L.slabs); instBoxes(hotel, concreteDark, L.cols); instBoxes(hotel, glass, L.glassP); instBoxes(hotel, cream, L.walls);
-  instBoxes(hotel, concreteDark, L.rails, false); instBoxes(hotel, cream, L.back); instBoxes(hotel, concrete, L.paraF);
+  const tileTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#e2dccf'; g.fillRect(0, 0, 128, 128); g.strokeStyle = '#a89f8e'; g.lineWidth = 3; for (let i = 0; i <= 128; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 128); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(128, i); g.stroke(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; })();
+  instBoxes(hotel, new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.85 }), L.slabs); instBoxes(hotel, concreteDark, L.cols); instBoxes(hotel, glass, L.glassP); instBoxes(hotel, cream, L.walls);
+  instBoxes(hotel, concreteDark, L.rails, false); instBoxes(hotel, cream, L.back); instBoxes(hotel, kit.mat(0xffffff), L.doors.map(o => ({ ...o, c: o.c ?? 0x7a5236 })), false); instBoxes(hotel, concrete, L.paraF);
   const cylGeo = new THREE.CylinderGeometry(0.5, 0.5, 1, 10);
   instGeo(hotel, cylGeo, concreteDark, L.stilts);
   L.lit.sort((a, b) => a.k - b.k);
@@ -562,7 +565,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S7 behind/above the corridor line: boulders in the way
   dir.follow(T0(7), (t, u) => { const x = lerp(35, -30, u); return { pos: A3(x, 2, SITE + 40), look: A3(x - 40, -8.5, SITE + 6) }; }, 0.7);
   // S8 inside the back corridor (floor 2), gliding past a boulder
-  dir.follow(T0(8), (t, u) => { const x = lerp(-6, -45, ease.out(u)); return { pos: A3(x, -3.8, SITE + FH + 1.7), look: A3(-60, -6.0, SITE + FH + 1.2) }; }, 0.5);
+  dir.follow(T0(8), (t, u) => { const x = lerp(-4, -46, u); return { pos: A3(x, -3.8, SITE + FH + 1.7), look: A3(-60, -6.0, SITE + FH + 1.2) }; }, 0.5);
   // S9-S10 the gully: behind the animals, then low beside the lifting building
   dir.follow(T0(9), (t, u) => {
     const k = ease.inOut(clamp((t - wLift + 0.2) / 1.6));
@@ -576,7 +579,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(11), (t, u) => {
     const k = clamp((t - T0(11)) / (D(11) + D(12))), out = ease.inOut(clamp((t - T0(12) + 0.3) / 1.4));
     const x = lerp(-330, -200, k);
-    const pA = A3(x, lerp(3.2, 4.2, k), SITE + LIFT + BH + 3.2), lA = A3(x + 24, 5.6, SITE + LIFT + BH + 0.6);
+    const pA = A3(x, lerp(13, 10, k), SITE + LIFT + BH + lerp(6, 4, k)), lA = A3(x + 22, 3, SITE + LIFT + BH - 3);
     const pB = A3(x + 20, 46, SITE + LIFT + lerp(8, 26, clamp((t - T0(12)) / D(12)))), lB = A3(x + 40, 0, SITE + LIFT + BH * 0.5);
     return { pos: pA.map((v, i) => lerp(v, pB[i], out)), look: lA.map((v, i) => lerp(v, lB[i], out)) };
   }, 0.4);

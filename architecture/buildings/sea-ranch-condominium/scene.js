@@ -276,7 +276,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- wind streaks ----------------
   const streakMat = new THREE.MeshBasicMaterial({ color: 0x4aa6e8, transparent: true, opacity: 0.9, depthWrite: false, fog: false });
-  const streaks = []; { const r = rng(88); for (let n = 0; n < 70; n++) { const m = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.16, 0.16), streakMat); m.visible = false; scene.add(m); streaks.push({ m, x0: r() * 120, z: -30 + r() * 60, y: r(), v: 20 + r() * 10, ph: r() * 6 }); } }
+  const streaks = []; { const r = rng(88); for (let n = 0; n < 170; n++) { const m = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.16, 0.16), streakMat); m.visible = false; scene.add(m); streaks.push({ m, x0: r() * 120, z: -30 + r() * 60, y: r(), v: 20 + r() * 10, ph: r() * 6 }); } }
   // the "slides over" profile for the roof: ramp up to the low eave, over the roof, gently down
   const roofProfile = (x, z) => {
     if (Math.abs(z) > 12.5) return 0.4;
@@ -323,7 +323,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const sentAt = t => { let i = 0; for (let k = 0; k < S.length; k++) if (S[k].t0 <= t) i = k; return i; };
   const FG = new THREE.Vector3(FGX, 0, FGZ); FG.y = H(FG.x, FG.z);
   const _v = new THREE.Vector3();
-  const camF = t => { const u = clamp((t - T0(18)) / (timing.duration - T0(18))), d = 4.1 - 0.3 * u, a = 0.85 - 0.3 * u; return new THREE.Vector3(FG.x - d * Math.cos(a), FG.y + 1.3, FG.z - d * Math.sin(a)); };
+  const camF = t => { const u = clamp((t - T0(18)) / (timing.duration - T0(18))), d = 4.1 - 0.35 * u, a = 1.15 - 0.75 * u; return new THREE.Vector3(FG.x - d * Math.cos(a), FG.y + 1.3, FG.z - d * Math.sin(a)); };
 
   // ---------------- timeline ----------------
   on(t => {
@@ -353,17 +353,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // wind streaks
     let mode = null;
     if (si === 0) mode = 'free'; else if (si === 2) mode = 'gust'; else if (si === 5) mode = 'hedge';
-    else if (si === 6 || si === 7 || si === 10) mode = 'roof';
+    else if (si === 6 || si === 7 || si === 10) mode = 'roof'; else mode = 'free';
     streaks.forEach((s, n) => {
       s.m.visible = !!mode && t > (si === 6 ? T0(6) + 1.6 : 0);
       if (!s.m.visible) return;
       let x = -60 + (((s.x0 + s.v * t) % 120) + 120) % 120, z = s.z, y, x2 = x + 0.8, y2;
-      if (mode === 'free') { z = -10 + s.z * 0.6; y = H(x, z) + 1 + s.y * 6; y2 = y; if (x < edge(z)) { y = SEA + 1 + s.y * 4; y2 = y; } }
+      if (mode === 'free') { const cx = camera.position.x, cz = camera.position.z; x = cx - 50 + (((s.x0 + s.v * t) % 100) + 100) % 100; z = cz + s.z * 0.8; y = Math.max(H(x, z), SEA) + 0.6 + s.y * (si === 18 ? 3.5 : 7); if (si === 18 && Math.hypot(x - FG.x, z - FG.z) < 1.5) y += 2; if (inBldg(x, z) && si >= 8) y = Math.max(y, roofY(x) + 0.6 + s.y * 3); y2 = y; }
       else if (mode === 'gust') { z = s.z * 0.9; const jit = Math.sin(t * 9 + s.ph) * 1.2; y = 0.6 + s.y * 5 + (x > -9 && x < -3 ? 1.5 * Math.sin((x + 9) / 6 * Math.PI) : 0) + jit * 0.3; z += x > -9 ? Math.sin(x * 2 + s.ph) * 0.8 : 0; y2 = y; }
       else if (mode === 'hedge') { z = HZ - 1.3 + (s.z / 30) * 4; y = hedgeProfile(x) + s.y * 2.5; y2 = hedgeProfile(x2) + s.y * 2.5; }
       else { z = s.z * 0.4; y = roofProfile(x, z) + s.y * 2.2; y2 = roofProfile(x2, z) + s.y * 2.2; }
       s.m.position.set(x, y, z); s.m.rotation.set(0, 0, Math.atan2(y2 - y, 0.8));
-      const fade = Math.min(1, (x + 60) / 8, (60 - x) / 8);
+      const fade = mode === 'free' ? 1 : Math.min(1, (x + 60) / 8, (60 - x) / 8);
       s.m.scale.set(Math.max(0.01, fade), 1, 1);
     });
 
@@ -463,26 +463,28 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withBandGuard(withFollow(new anim.Director(camera)), scene);
   const V = (x, y, z) => [x, y, z];
+  { const base = dir.apply.bind(dir); dir.apply = t => { const i = base(t); const si = sentAt(t); const amp = si === 18 ? 0.35 : si === 10 ? 0.5 : 1;
+      camera.rotateX(amp * (0.006 * Math.sin(t * 6.3) + 0.004 * Math.sin(t * 13.7))); camera.rotateY(amp * (0.006 * Math.sin(t * 5.1 + 1) + 0.004 * Math.sin(t * 11.3))); return i; }; }
   // S0 hook: skim the waves, rise up the cliff face and over the edge onto the empty headland
-  dir.follow(0, (t, u) => { const x = -95 + 90 * u, z = -8 + 4 * Math.sin(u * 3); const y = lerp(SEA + 1.8, 6, smooth(clamp((u - 0.22) / 0.4))) - 3.4 * smooth(clamp((u - 0.7) / 0.3)); return { pos: V(x, Math.max(y, H(x, z) + 1.3), z), look: V(x + 30, lerp(SEA + 3, 2.5, smooth(clamp((u - 0.2) / 0.5))), z * 0.5 + 2) }; }, 62);
+  dir.follow(0, (t, u) => { const z = -42 + 3 * Math.sin(u * 4); const x = -60 + 90 * u; const e = edge(z); const climb = smooth(clamp((x - (e - 24)) / 13)); const y = lerp(SEA + 1.2, 2.8, climb) - 1.4 * smooth(clamp((x - e) / 12)); return { pos: V(x, Math.max(y, H(x, z) + 1.1), z), look: V(x + 20, lerp(SEA + 4, 1.6, climb), -44 + 6 * Math.sin(u * 2.5)) }; }, 64);
   // S1 naive row: track along the cottages from the sea side
   dir.follow(T0(1), (t, u) => ({ pos: V(-17 + 2 * u, 3.2 + 1 * u, -30 + 34 * u), look: V(-6, 2.2, -18 + 34 * u) }), 52);
   // S2 wind slams in: low, from the seaward lawns, shaking
   dir.follow(T0(2), (t, u) => ({ pos: V(-16 + 5 * u + 0.06 * Math.sin(t * 31), 1.4 + 0.06 * Math.sin(t * 27), 5 - 4 * u), look: V(-4, 2.6, -1 - 2 * u) }), 58);
   // S3 behind the row: neighbours' blocked view toward the sea
-  dir.follow(T0(3), (t, u) => ({ pos: V(16 - 9 * u, 1.8, -4 + 5 * u), look: V(-30, 2.6, -2 + 3 * u) }), 52);
+  dir.follow(T0(3), (t, u) => ({ pos: V(11 - 3 * u, 1.7, -18 + 30 * u), look: V(-30, 2.4, -8 + 22 * u) }), 52);
   // S4 barn + hedgerow with sheep
   dir.follow(T0(4), (t, u) => ({ pos: V(16 + 14 * u, 2.6, -36 - 3 * u), look: V(46, 3.2, -44) }), 54);
   // S5 along the wind-combed hedgerow, from the sea end
   dir.follow(T0(5), (t, u) => ({ pos: V(-24 + 26 * u, 2.2 + 3.6 * u, HZ + 8.5 - 1.5 * u), look: V(-4 + 26 * u, 2.2 + 3.0 * u, HZ) }), 56);
   // S6-S7 the roof comes down, wind glides over it; then close along the bare eave
-  dir.follow(T0(6), (t, u) => { const k = (t - T0(6)) / (T1(7) - T0(6)); if (t < T0(7)) { const a = 2.2 - 0.6 * k; return { pos: V(3 + Math.sin(a) * 34, 6 + 4 * k, Math.cos(a) * 34), look: V(2, 5 + 4 * (1 - prog(t, T0(6), 2)), 0) }; } const w = clamp((t - T0(7)) / (T1(7) - T0(7))); return { pos: V(-16 + 2 * w, roofY(-11) + 0.6 + 0.3 * w, -14 + 16 * w), look: V(-9, roofY(-9), -2 + 12 * w) }; }, 54);
+  dir.follow(T0(6), (t, u) => { const k = (t - T0(6)) / (T1(7) - T0(6)); if (t < T0(7)) { const a = 2.4 - 1.1 * k; return { pos: V(3 + Math.sin(a) * 26, 3 + 5 * k, Math.cos(a) * 26), look: V(2, 5 + 4 * (1 - prog(t, T0(6), 2)), 0) }; } const w = clamp((t - T0(7)) / (T1(7) - T0(7))); return { pos: V(-16 + 2 * w, roofY(-11) + 0.6 + 0.3 * w, -14 + 16 * w), look: V(-9, roofY(-9), -2 + 12 * w) }; }, 54);
   // S8 blocks slide together: high wide
-  dir.follow(T0(8), (t, u) => ({ pos: V(-32 + 10 * u, 26 - 4 * u, 34 - 8 * u), look: V(3, 2, 0) }), 52);
+  dir.follow(T0(8), (t, u) => { const a = -0.9 - 1.3 * u; return { pos: V(3 + Math.sin(a) * 30, 15 - 5 * u, Math.cos(a) * 30), look: V(3, 2, 0) }; }, 52);
   // S9-S10 one 24 ft block, then dip over the roof into the calm courtyard
-  dir.follow(T0(9), (t, u) => { if (t < T0(10)) { const k = clamp((t - T0(9)) / (T0(10) - T0(9))); return { pos: V(-24 + 6 * k, 6 + 2 * k, -24 + 4 * k), look: V(-7, 3.5, -7) }; } const w = clamp((t - T0(10)) / (T1(10) - T0(10))); return { pos: V(-2.4 + 4 * w, 1.7 + 0.5 * w, 2.6), look: V(10, 3.2, -1.5) }; }, 56);
+  dir.follow(T0(9), (t, u) => { if (t < T0(10)) { const k = clamp((t - T0(9)) / (T0(10) - T0(9))); return { pos: V(-22 + 14 * k, 4 + 2 * k, -21 + 2 * k), look: V(-8 + 5 * k, 3.5, -7) }; } const w = clamp((t - T0(10)) / (T1(10) - T0(10))); return { pos: V(-2.6 + 6 * w, 1.6 + 0.8 * w, 2.8 - 4.5 * w), look: V(10, 3.0 + 3 * w, -2.5 + 7 * w) }; }, 56);
   // S11 the stark new building sticks out: low across the meadow
-  dir.follow(T0(11), (t, u) => ({ pos: V(-26 + 4 * u, 1.6 + 1.5 * u, 22 - 8 * u), look: V(3, 4, 0) }), 50);
+  dir.follow(T0(11), (t, u) => ({ pos: V(-24 + 12 * u, 1.2 + 1.5 * u, 20 - 2 * u), look: V(3, 4, 0) }), 50);
   // S12 redwood sweeps on, then greys: close track along the south face toward the barn
   dir.follow(T0(12), (t, u) => ({ pos: V(-16 + 30 * u, 2.4 + 1.5 * u, -18 + 1 * u), look: V(-4 + 30 * u, 3.4, -9) }), 54);
   // S13 meadow rises: ground-level glide through the grass
