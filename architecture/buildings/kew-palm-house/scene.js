@@ -428,7 +428,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const colMat = kit.mat(0x4a5058, { roughness: 0.5, metalness: 0.3 }); const cols = []; for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 1, 10), colMat); c.geometry.translate(0, 0.5, 0); c.position.set(WXc - 8.25 + i * 5.5, 0, -5 + j * 5); c.castShadow = true; c.visible = false; scene.add(c); cols.push({ c, i, j }); }
   // snowfall around the hook camera
   const SNOW_N = 2600, snowI = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.16, 0.16), kit.mat(0xffffff, { unique: true, emissive: 0x999999 }), SNOW_N);
-  const snowD = []; { const rs = rng(111); for (let k = 0; k < SNOW_N; k++) snowD.push([WXc - 40 + rs() * 80, rs() * 16, -16 + rs() * 56, rs() * 6]); } snowI.frustumCulled = false; scene.add(snowI);
+  const snowD = []; { const rs = rng(111); for (let k = 0; k < SNOW_N; k++) snowD.push([WXc - 12 + rs() * 52, rs() * 10, -8 + rs() * 30, rs() * 6]); } snowI.frustumCulled = false; scene.add(snowI);
   // people in coats + a horse carriage passing (context, animated)
   const winterPeople = [0, 1, 2, 3, 4, 5].map(k => person(scene, [0, 0.04, 0], k, { hat: true }));
   const carriage = new THREE.Group(); scene.add(carriage);
@@ -542,7 +542,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // --- winter set ---
     const winterOn = si <= 4;
     winterG.visible = winterOn; snowI.visible = winterOn && si !== 2;
-    if (snowI.visible) { for (let k = 0; k < SNOW_N; k++) { const d = snowD[k]; const y = ((d[1] - t * 1.6) % 16 + 16) % 16; _p.set(d[0] + Math.sin(t * 0.9 + d[3]) * 0.8 - t * 0.6, y, d[2] + Math.cos(t * 0.7 + d[3]) * 0.4); _m.compose(_p, _q, _s.set(1, 1, 1)); snowI.setMatrixAt(k, _m); } snowI.instanceMatrix.needsUpdate = true; }
+    if (snowI.visible) { for (let k = 0; k < SNOW_N; k++) { const d = snowD[k]; const y = ((d[1] - t * 2.2) % 10 + 10) % 10; _p.set(d[0] + Math.sin(t * 0.9 + d[3]) * 0.8 - t * 0.6, y, d[2] + Math.cos(t * 0.7 + d[3]) * 0.4); _m.compose(_p, _q, _s.set(1, 1, 1)); snowI.setMatrixAt(k, _m); } snowI.instanceMatrix.needsUpdate = true; }
     // palms shiver in the cold, droop in the dark hall
     nPalms.forEach((P, k) => { const shiver = si === 0 ? 0.06 : si === 1 ? 0.03 : 0.01; const droop = si === 2 ? prog(t, T0(2) + 0.3, 2.5) * 0.55 : si >= 3 ? 0.1 : 0.12;
       P.p.fronds.forEach((f, j) => { f.rotation.z = f.userData.z0 - droop + Math.sin(t * 31 + j + k) * shiver; });
@@ -673,7 +673,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   const E = ease;
   // S0 hook: fast low sweep along the snowy walk, through the falling snow, ending close on the shivering palms
-  dir.follow(0, (t, u) => ({ pos: seg([WXc + 34, 1.3, 15], [WXc + 3.5, 2.6, 7.5], E.out(u)), look: seg([WXc + 14, 2.0, 6], [WXc - 1.5, 3.8, 0], E.out(u)) }));
+  dir.follow(0, (t, u) => ({ pos: seg([WXc + 30, 1.6, 8.5], [WXc + 2, 2.4, 7.2], E.out(u)), look: seg([WXc + 26, 2.6, -3], [WXc - 2, 3.8, -2], E.out(u)) }));
   // S1: outside, the brick hall walls rise around the palms
   dir.follow(T0(1), (t, u) => { const a = lerp(0.35, -0.25, u), R = lerp(30, 24, u); return { pos: [WXc + Math.sin(a) * R, lerp(5, 9, u), Math.cos(a) * R], look: [WXc, 3.2, 0] }; });
   // S2: inside the dim hall, past drooping fronds
