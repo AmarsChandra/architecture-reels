@@ -1,0 +1,21 @@
+{
+  "title": "Supernatural Thing",
+  "artist": "Ben E. King",
+  "label": "Atlantic",
+  "year": "1975",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/136710430",
+  "video_url": "",
+  "_deezer_genres": [],
+  "_deezer_release_date": "2016-11-25",
+  "target": [
+    6732,
+    2264
+  ]
+}
