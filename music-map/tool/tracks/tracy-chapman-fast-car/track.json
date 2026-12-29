@@ -1,0 +1,23 @@
+{
+  "title": "Fast Car",
+  "artist": "Tracy Chapman",
+  "label": "Elektra",
+  "year": "1988",
+  "genre": "Folk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2271563",
+  "video_url": "",
+  "_deezer_genres": [
+    "Folk"
+  ],
+  "_deezer_release_date": "1988-01-01",
+  "target": [
+    5482,
+    1770
+  ]
+}
