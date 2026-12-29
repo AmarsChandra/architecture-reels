@@ -1,0 +1,23 @@
+{
+  "title": "Napule È",
+  "artist": "Pino Daniele",
+  "label": "EMI",
+  "year": "1977",
+  "genre": "Folk",
+  "country": "Italy",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3306276",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2008-03-24",
+  "target": [
+    5171,
+    1369
+  ]
+}
