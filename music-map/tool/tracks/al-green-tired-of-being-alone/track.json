@@ -1,0 +1,23 @@
+{
+  "title": "Tired of Being Alone",
+  "artist": "Al Green",
+  "label": "Hi",
+  "year": "1971",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/140302333",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2014-07-01",
+  "target": [
+    6646,
+    2836
+  ]
+}
