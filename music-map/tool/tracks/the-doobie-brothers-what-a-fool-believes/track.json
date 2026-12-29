@@ -1,0 +1,24 @@
+{
+  "title": "What a Fool Believes",
+  "artist": "The Doobie Brothers",
+  "label": "Warner Bros.",
+  "year": "1978",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3821913",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop",
+    "Rock"
+  ],
+  "_deezer_release_date": "2008-02-05",
+  "target": [
+    6613,
+    2868
+  ]
+}
