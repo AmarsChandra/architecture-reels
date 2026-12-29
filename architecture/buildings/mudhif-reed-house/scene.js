@@ -209,7 +209,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const xMat = new THREE.MeshBasicMaterial({ color: 0xff5a3a, depthTest: false, transparent: true });
   const xMarks = bannedItems.map(() => { const g = new THREE.Group(); for (const s of [1, -1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.1, 0.02), xMat); b.rotation.z = s * Math.PI / 4; b.renderOrder = 9; g.add(b); } banned.add(g); return g; });
   // S12: volunteers carrying bundles
-  const carriers = [0, 1, 2, 3, 4, 5].map(k => { const p = folk(kit, scene, robes[k], k + 40, { head: heads[k % 4] }); const b = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, 3.6, 8), bundleMat)); b.rotation.z = Math.PI / 2; b.position.set(0, 1.75, 0.22); p.add(b); return p; });
+  const carriers = [0, 1, 2, 3, 4, 5].map(k => { const p = folk(kit, scene, robes[k], k + 40, { head: heads[k % 4] }); const b = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, 3.6, 8), bundleMat)); b.rotation.set(0.5, 0, Math.PI / 2 - 0.35); b.position.set(0, 1.7, 0.26); p.add(b); return p; });
 
   // ---------------- Gus + the game (S13-S14) ----------------
   const GS = 0.65;
@@ -493,13 +493,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const lastX = moves.filter(m => m[1] === 'x').pop();
       if (lastX) { const d = t - lastX[0] + 0.25; if (d > 0 && d < 0.5) { gus.rotation.z = -Math.sin(d / 0.5 * Math.PI) * 0.35; const c = cell(lastX[2], lastX[3]); gus.position.y += Math.max(0, (c.y - 0.6)) * Math.sin(d / 0.5 * Math.PI); } }
       // after losing: stamping and flapping
-      if (t > undT - 0.1) { const c = t - undT; gus.position.y = Math.abs(Math.sin(c * 9)) * 0.22; gus.userData.flap(t, Math.sin(c * 9) > 0.3); if (!(Math.sin(c * 9) > 0.3)) fold(); gus.rotation.y = Math.sin(c * 4) * 0.5 + 0.6; }
+      if (t > undT - 0.1) { const c = t - undT; gus.position.y = Math.abs(Math.sin(c * 9)) * 0.22; gus.userData.flap(t, Math.sin(c * 9) > 0.3); if (!(Math.sin(c * 9) > 0.3)) fold(); gus.rotation.y = -1.6 * prog(t, undT - 0.1, 0.45) + Math.sin(c * 6) * 0.12; }
     }
     if (t >= T0(18)) {
       gOn = true;
       const k = prog(t, T0(18), 0.6, ease.out);
       gus.position.set(GF.x + (1 - k) * 1.2, GF.y + (1 - k) * 1.8, GF.z + (1 - k) * 0.8);
-      gus.rotation.set(0, Math.atan2(-(camera.position.z - GF.z), camera.position.x - GF.x) - 0.35, 0);
+      gus.rotation.set(0, Math.atan2(-(camera.position.z - GF.z), camera.position.x - GF.x) - 0.7, 0);
       const bob = t > T0(18) + 0.8 && t < T1(18) - 0.6 ? Math.sin((t - T0(18)) * 6) * 0.1 : 0;
       gus.rotation.y += bob;
       gus.userData.flap(t, k < 0.97); if (k >= 0.97) fold();
@@ -538,7 +538,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     shown(Lb.days, t, daysT - 0.2, T0(13), 0, TOP, 0.1, cam);
     shown(Lb.game, t, nouT - 0.2, T0(14), 0, TOP, 0.1, cam);
     shown(Lb.undef, t, undT - 0.1, T0(15), 0, TOP, 0.1, cam);
-    if (t >= remT - 0.2 && t < T0(15)) { const hd = V3(); gus.updateMatrixWorld(); gus.localToWorld(hd.set(0.68, 1.6, 0)); const [hx, hy] = toScreen(hd, cam); screenPlace(B.rematch, cam, clamp(hx * ASP + 0.05, -0.6, 0.3), clamp(hy * 1.78 + 0.25, -1.2, -0.3), fit(B.rematch, 0.12), pk(t, remT - 0.2)); } else B.rematch.visible = false;
+    if (t >= remT - 0.2 && t < T0(15)) { const hd = V3(); gus.updateMatrixWorld(); gus.localToWorld(hd.set(0.68, 1.6, 0)); const [hx, hy] = toScreen(hd, cam); screenPlace(B.rematch, cam, clamp(hx * ASP + 0.05, -0.6, 0.3), 0.5, fit(B.rematch, 0.12), pk(t, remT - 0.2)); } else B.rematch.visible = false;
     shown(Lb.ancient, t, thouT - 0.2, T0(16), 0, TOP, 0.1, cam);
     shown(Lb.wh, t, whT - 0.1, T0(17), 0, TOP, 0.09, cam);
     shown(Lb.y16, t, y16T - 0.1, T0(17), 0, T2, 0.09, cam);
@@ -570,7 +570,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S7-S8 arches pop down the line, then dimensions: diagonal glide
   dir.follow(T0(7), (t, u) => { const k = ease.cruise(clamp((t - T0(7)) / span(7, 9))); return { pos: [lerp(-14, 13, k), lerp(4.2, 3.0, k), lerp(9.5, 11.0, k)], look: [lerp(-4, 2.5, k), 2.4, 0] }; });
   // S9 inside the hall looking up as mats unroll
-  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-6.5, 3.5, k), 1.4, 0.9], look: [lerp(-2.5, 7.5, k), 3.6, -0.3] }; });
+  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-5.0, -1.2, k), lerp(1.3, 1.7, k), 0.9], look: [lerp(-1.0, 4.5, k), 3.6, -0.3] }; });
   // S10 end-on 3/4 as lattices rise and the breeze passes through
   dir.follow(T0(10), (t, u) => { const k = ease.cruise(u); return orb(V3(L / 2, 0, 0), lerp(1.1, 0.55, k), lerp(9.5, 7.5, k), lerp(2.0, 2.8, k), 2.2); });
   // S11 close on the rope rings at the front corner arch base
@@ -580,10 +580,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(12), (t, u) => { const k = ease.cruise(u); return orb(HERO, lerp(-0.6, 0.7, k), lerp(22, 19, k), lerp(9, 7, k), 1.8); });
   // S13-S14 the game at the front lattice: Gus in profile, kid behind
   const BW = fw(BC);
-  dir.follow(T0(13), (t, u) => { const k = ease.cruise(clamp((t - T0(13)) / span(13, 15))); return { pos: [BW.x - lerp(1.95, 1.6, k), lerp(1.0, 0.9, k), BW.z + lerp(1.5, 1.1, k)], look: [BW.x - 0.25, 0.42, BW.z - 0.2] }; });
+  dir.follow(T0(13), (t, u) => { const k = ease.cruise(clamp((t - T0(13)) / span(13, 15))); const a = lerp(1.1, 0.8, k), d = lerp(2.6, 1.9, k); return { pos: [BW.x - Math.cos(a) * d, lerp(1.15, 0.85, k), BW.z - 0.2 + Math.sin(a) * d], look: [BW.x - 0.25, 0.42, BW.z - 0.25] }; });
   // S15 glide across the relief
   const RN = V3(Math.sin(0.5), 0, Math.cos(0.5)), RT = V3(Math.cos(0.5), 0, -Math.sin(0.5));
-  dir.follow(T0(15), (t, u) => { const k = ease.cruise(u); const c = RS.clone().add(V3(0, 2.3, 0)); const p = c.clone().addScaledVector(RN, lerp(5.6, 4.6, k)).addScaledVector(RT, lerp(-2.6, 2.2, k)); return { pos: [p.x, lerp(2.0, 2.6, k), p.z], look: c.clone().addScaledVector(RT, lerp(-1.0, 0.8, k)).toArray() }; });
+  dir.follow(T0(15), (t, u) => { const k = ease.cruise(u); const c = RS.clone().add(V3(0, 2.3, 0)); const p = c.clone().addScaledVector(RN, lerp(4.6, 3.6, k)).addScaledVector(RT, lerp(-3.6, 3.4, k)); return { pos: [p.x, lerp(1.6, 3.0, k), p.z], look: c.clone().addScaledVector(RT, lerp(-1.0, 0.8, k)).toArray() }; });
   // S16 golden aerial pull-up over the marsh
   dir.follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(22, 30, k), lerp(5, 15, k), lerp(12, 22, k)], look: [lerp(4, 0, k), lerp(2.6, 2.0, k), 0] }; });
   // S17 golden orbit
@@ -592,9 +592,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const FA0 = Math.PI / 2 + 0.75, FA1 = Math.PI / 2 + 0.35, FE = 0.1;
   dir.follow(T0(18), (t, u) => {
     const G = GF.clone(); G.y += 0.45;
-    const k = ease.linear(u), d = lerp(3.95, 3.65, k), a = lerp(FA0, FA1, k);
+    const k = ease.linear(u), d = lerp(3.1, 2.9, k), a = lerp(FA0, FA1, k);
     const f = V3(Math.sin(a) * Math.cos(FE), Math.sin(FE), Math.cos(a) * Math.cos(FE));
-    return { pos: G.clone().addScaledVector(f, d).toArray(), look: G.clone().add(V3(0, 0.27 * d, 0)).toArray() };
+    return { pos: G.clone().addScaledVector(f, d).toArray(), look: G.clone().add(V3(0, 0.305 * d, 0)).toArray() };
   });
 
   const punchT = [plantT, nailT, forT, sevenT, bunT, tieT, parT, elevT, lenT, matT, latT, ropeT, daysT, nouT, undT, thouT, whT, T0(17) + 0.1];

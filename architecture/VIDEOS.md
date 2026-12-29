@@ -1,6 +1,6 @@
 # All videos
 
-517 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+518 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -373,6 +373,7 @@
 | [Price Tower](videos/price-tower.mp4) | Bartlesville, Oklahoma |  | 80 s | [source](buildings/price-tower/) |
 | [Puente de la Mujer](videos/puente-de-la-mujer.mp4) | Buenos Aires |  | 79 s | [source](buildings/puente-de-la-mujer/) |
 | [Puente Nuevo](videos/puente-nuevo-ronda.mp4) | Ronda | 1793 | 78 s | [source](buildings/puente-nuevo-ronda/) |
+| [Pulteney Bridge](videos/pulteney-bridge.mp4) | Bath, England | 1774 | 77 s | [source](buildings/pulteney-bridge/) |
 | [Puma Punku (Pumapunku)](videos/puma-punku.mp4) | Tiwanaku, Bolivia | begun after AD 536 (c. 536-600 CE) | 80 s | [source](buildings/puma-punku/) |
 | [Puzzling World (Leaning Tower of Wanaka)](videos/puzzling-world.mp4) | Wanaka, New Zealand | 1999 | 72 s | [source](buildings/puzzling-world/) |
 | [Qeswachaka Rope Bridge](videos/qeswachaka-bridge.mp4) | Canas province, Cusco region, Peru | Inca era, renewed every year | 81 s | [source](buildings/qeswachaka-bridge/) |
