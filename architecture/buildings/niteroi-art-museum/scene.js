@@ -94,7 +94,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // gallery floor + interior
   const floor = new THREE.Mesh(new THREE.CylinderGeometry(24.0, 24.0, 0.3, 48), kit.mat(0xd9d6cf)); floor.position.y = 10.2; floor.receiveShadow = true; bowl.add(floor);
   const FY = 10.35;
-  for (let x = -22; x <= 22; x += 2.2) { const h = Math.sqrt(Math.max(0, 23.6 * 23.6 - x * x)); kit.box(bowl, [0.06, 0.02, 2 * h], 0xb9b4aa, [x, FY - 0.01, 0]); kit.box(bowl, [2 * h, 0.02, 0.06], 0xb9b4aa, [0, FY - 0.01, x]); }
+  {   // gallery floor: checker of light and dark stone with a dark border ring; ceiling: coffer grid
+    const m4 = new THREE.Matrix4(), col = new THREE.Color(), cells = [];
+    for (let x = -22.4; x <= 22.4; x += 1.6) for (let z = -22.4; z <= 22.4; z += 1.6) if (Math.hypot(x, z) < 22.6) cells.push([x, z]);
+    const fl = new THREE.InstancedMesh(new THREE.BoxGeometry(1.56, 0.04, 1.56), kit.mat(0xffffff), cells.length);
+    cells.forEach(([x, z], i) => { m4.makeTranslation(x, FY - 0.0, z); fl.setMatrixAt(i, m4); col.setHex(((Math.round(x / 1.6) + Math.round(z / 1.6)) & 1) ? 0x8f877a : 0xf2efe8); fl.setColorAt(i, col); });
+    fl.receiveShadow = true; bowl.add(fl);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(22.7, 23.9, 64), kit.mat(0x4a4540)); ring.rotation.x = -Math.PI / 2; ring.position.y = FY + 0.03; bowl.add(ring);
+    const cof = [];
+    for (let x = -21; x <= 21; x += 3) for (let z = -21; z <= 21; z += 3) if (Math.hypot(x, z) < 22 && Math.hypot(x, z) > 5.5) cof.push([x, z]);
+    const cm = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 0.5, 2.3), kit.mat(0x8c867c), cof.length);
+    cof.forEach(([x, z], i) => { m4.makeTranslation(x, 15.05, z); cm.setMatrixAt(i, m4); });
+    roof.add(cm);
+    for (let x = -22.5; x <= 22.5; x += 3) { const h = Math.sqrt(Math.max(0, 23 * 23 - x * x)); if (h < 1) continue; kit.box(roof, [0.35, 0.35, 2 * h], 0xf4f1ea, [x - 1.5, 14.75, 0]); kit.box(roof, [2 * h, 0.35, 0.35], 0xf4f1ea, [0, 14.75, x - 1.5]); }
+  }
   const core = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 5.8, 32), kit.mat(0xf1efe9)); core.position.y = FY + 2.9; bowl.add(core);
   const artCols = [0xe8402f, 0x2f6fd6, 0xf2c14e, 0x2aa37a, 0x9b5fd1, 0xff8a3d, 0x1d2a3a, 0x6cc3d8];
   for (let n = 0; n < 8; n++) {
@@ -120,7 +133,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hutGuy = kit.person(hut, [2.5, 0, 4.6]);
 
   // the red ramp
-  const curve = new THREE.CatmullRomCurve3([[16, 0.05, 66], [0, 0.9, 76], [-22, 2.5, 72], [-36, 4.3, 54], [-35, 5.9, 33], [-27, 7.0, 18], [-17.5, 7.55, 8]].map(p => V(p)));
+  const curve = new THREE.CatmullRomCurve3([[4, 0.05, 73], [-18, 1.5, 71], [-33, 3.6, 55], [-34, 5.6, 34], [-27, 6.9, 19], [-17.5, 7.55, 8]].map(p => V(p)));
   const RAMP_N = 90, rampSegs = [], RED = 0xc8343a;
   const rampMat = kit.mat(RED), parMat = kit.mat(0xa8282f);
   for (let i = 0; i < RAMP_N; i++) {
@@ -175,13 +188,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.rod(frame, [-1.3, 1.3, 0], [-0.4, 3.4, 0], 0.03, 0x333333); kit.rod(frame, [1.3, 1.3, 0], [0.4, 3.4, 0], 0.03, 0x333333);
   const gus = kit.pigeon(scene, 0.75); gus.visible = false;
   const fans = [];
-  for (let n = 0; n < 6; n++) fans.push(kit.person(bowl, [2.3 + n * 0.5, FY, FZ + 0.4 + n * 0.3]));
+  for (let n = 0; n < 6; n++) fans.push(kit.person(bowl, [2.4 + n * 0.55, FY, FZ + 0.3 + n * 0.12]));
   fans.forEach(f => (f.visible = false));
   const bubArt = kit.bubble(scene, 'My art!', [-2.2, FY + 1.9, FZ + 0.7], 0.75); bubArt.visible = false;
   const bubOoh = kit.bubble(scene, 'Ooh!', [2.8, FY + 2.5, FZ + 0.9], 0.75); bubOoh.visible = false;
   const bubHey = kit.bubble(scene, 'Hey!', [-2.2, FY + 1.6, FZ + 0.7], 0.7); bubHey.visible = false;
   // tall ship that sails through the framed view (direction from the shot's mid camera through the frame)
-  const gagCamAt = u => { const a = lerp(-0.85, 0.5, u), r = lerp(7.6, 6.4, u); return V([Math.sin(a) * r, lerp(12.4, 12.1, u), FZ + Math.cos(a) * r]); };
+  const gagCamAt = u => { const a = lerp(-1.3, 0.85, u), r = lerp(6.6, 5.4, u); return V([Math.sin(a) * r, lerp(12.5, 11.9, u), FZ + Math.cos(a) * r]); };
   const gagMid = gagCamAt(0.8), fC = V([0, FCY, FZ]);
   const rayD = fC.clone().sub(gagMid).normalize();
   const shipBase = gagMid.clone().addScaledVector(rayD, 210);
@@ -190,7 +203,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- ending Gus ----------------
   const GF = V([7.5, 0.08, 21.0]);
-  const gusF = kit.pigeon(scene, 2.2); gusF.visible = false;
+  const gusF = kit.pigeon(scene, 1.85); gusF.visible = false;
   const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1.0); bubNext.visible = false;
   let finalCam = null;
 
@@ -284,7 +297,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       frame.position.y = FCY + (1 - k) * 3; frame.rotation.z = Math.sin(t * 2) * 0.02 * (1 - k * 0.5);
     } else gus.visible = false;
     show(bubArt, t, T0(14) + 1.6, T0(15));
-    fans.forEach((f, n) => { f.visible = t >= T0(15) + n * 0.12 && t < T0(16); if (!f.visible) return; const k = prog(t, T0(15) + n * 0.12, 0.6, ease.out); f.position.z = FZ + 0.4 + n * 0.3 + (1 - k) * 4; f.position.x = 2.3 + n * 0.5; f.position.y = FY + (t > T0(15) + 2.0 ? Math.abs(Math.sin(t * 9 + n)) * 0.25 : 0); f.rotation.y = t > T0(15) + 2.0 ? Math.sin(t * 7 + n) * 0.3 : 0; });
+    fans.forEach((f, n) => { f.visible = t >= T0(15) + n * 0.12 && t < T0(16); if (!f.visible) return; const k = prog(t, T0(15) + n * 0.12, 0.6, ease.out); f.position.z = FZ + 0.3 + n * 0.12 + (1 - k) * 3; f.position.x = 2.4 + n * 0.55; f.position.y = FY + (t > T0(15) + 2.0 ? Math.abs(Math.sin(t * 9 + n)) * 0.25 : 0); f.rotation.y = t > T0(15) + 2.0 ? Math.sin(t * 7 + n) * 0.3 : 0; });
     ship.visible = t >= T0(15) && t < T0(16);
     if (ship.visible) { const k = prog(t, T0(15) + 0.3, D(15) + 0.2, ease.linear); const p = shipBase.clone().addScaledVector(perp, lerp(-70, 55, k)); ship.position.set(p.x, SEA + 0.8, p.z); ship.rotation.y = Math.atan2(-perp.z, perp.x); }
     show(bubOoh, t, T0(15) + 1.9, T0(16)); show(bubHey, t, T0(15) + 2.8, T0(16));
@@ -303,7 +316,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = prog(t, T0(18), 0.9, ease.out);
       gusF.position.set(GF.x + lerp(-6, 0, k), GF.y + lerp(6, 0, k), GF.z + lerp(-3, 0, k));
       const cp = finalCam ? V(finalCam(t, clamp((t - T0(18)) / D(18))).pos) : camera.position;
-      gusF.rotation.set(0, Math.atan2(-(cp.z - GF.z), cp.x - GF.x) + 0.85 + Math.sin(t * 2.2) * 0.05, 0);
+      gusF.rotation.set(0, Math.atan2(-(cp.z - GF.z), cp.x - GF.x) + 1.25 + Math.sin(t * 2.2) * 0.05, 0);
       unfold(gusF); gusF.userData.flap(t, k < 0.97); if (k >= 0.97) fold(gusF);
       const fc = finalCam ? finalCam(t, clamp((t - T0(18)) / D(18))) : null;
       const cr = fc ? V(fc.look).sub(V(fc.pos)).cross(new THREE.Vector3(0, 1, 0)).normalize() : new THREE.Vector3(1, 0, 0);
@@ -353,7 +366,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S13 inside, looking out at the bay
     .follow(T0(13), (t, u) => ({ pos: [lerp(11, -9, u), 12.2, lerp(-11.5, -17, u)], look: [lerp(-24, -60, u), lerp(9, 4, u), lerp(-70, -140, u)] }), 58)
     // S14-S15 Gus' masterpiece
-    .follow(T0(14), (t, u) => ({ pos: gagCamAt(u).toArray(), look: [lerp(-0.8, 0.2, u), 11.35, FZ] }), 52)
+    .follow(T0(14), (t, u) => ({ pos: gagCamAt(u).toArray(), look: [lerp(-0.9, 0.3, u), 11.35, FZ] }), 56)
     // S16 grand finale: rise alongside
     .follow(T0(16), orbitF([0, 0, 0], 58, 46, 0.1, 1.9, 1, 28, 10), 56)
     // S17 golden hero from the bay

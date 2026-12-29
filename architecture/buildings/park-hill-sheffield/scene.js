@@ -202,7 +202,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const roofLine = kit.box(scene, [1, 0.5, 0.5], 0xffe14a, [0, ROOF + 0.9, 5.1], { emissive: 0xffd23a, emissiveIntensity: 1.2 }); roofLine.visible = false;
   // street name boards hanging under the deck-4 ceiling band (S14)
   const boards = [];
-  for (let n = 0; n < 6; n++) { const g = new THREE.Group(); const x = 54 + n * 9; g.position.set(x, 14.55, 5.1); scene.add(g); g.visible = false;
+  for (let n = 0; n < 6; n++) { const g = new THREE.Group(); const x = 54 + n * 9; g.position.set(x, 14.95, 5.1); scene.add(g); g.visible = false;
     kit.box(g, [2.6, 0.62, 0.06], 0xffffff, [0, -0.31, 0], { center: true }); kit.box(g, [2.4, 0.46, 0.08], 0x1f3f7a, [0, -0.31, 0.0], { center: true });
     const L = []; for (let k = 0; k < 4 + (n % 3); k++) L.push({ p: [-0.85 + k * 0.38, -0.31, 0.05], s: [0.26, 0.2, 0.02] }); instBoxes(g, kit.mat(0xf4f4f4), L, false);
     boards.push(g); }
@@ -368,7 +368,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     float.visible = t >= T0(5) - 0.2 && t < T0(6);
     if (float.visible) { float.position.set(floatX(t), GF * FH + 0.35 + 0.02 * Math.sin(t * 20), 3.2); fWheels.forEach(w => (w.rotation.y = t * 8)); }
     // street boards
-    boards.forEach((b, n) => { b.visible = t >= T0(14) && t < T0(15); if (b.visible) { const k = prog(t, (wn.name ?? T0(14) + 1.2) - 0.4 + n * 0.22, 0.35, ease.back); b.scale.set(Math.max(0.01, k), Math.max(0.01, k), 1); b.rotation.z = 0.08 * Math.sin(t * 3 + n) * k; } });
+    boards.forEach((b, n) => { b.visible = t >= T0(14) && t < T0(15); if (b.visible) { const k = prog(t, (wn.name ?? T0(14) + 1.2) - 0.4 + n * 0.22, 0.35, ease.back); b.scale.set(Math.max(0.01, k) * 1.7, Math.max(0.01, k) * 1.7, 1); b.rotation.z = 0.08 * Math.sin(t * 3 + n) * k; } });
     weeds.visible = t >= tDecl + 0.5 && t < tOut + 0.6;
     if (weeds.visible) weeds.scale.y = prog(t, tDecl + 0.5, 0.8, ease.back);
     // ---- Gus gag S15 ----
@@ -428,9 +428,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir
     // S0-S1 hook: fast low run down a terrace street, then lift over the roofs
     .follow(0, (t) => {
-      if (t < T0(1)) { const u = t / T0(1), x = lerp(132, -18, u);
+      if (t < T0(1)) { const u = t / T0(1), x = lerp(120, -10, u);
         return { pos: [x, 1.9 + 0.25 * Math.sin(u * 20) + 1.2 * u, 13.6], look: [x - 11, 2.6, 7.2] }; }
-      const u = clamp((t - T0(1)) / D(1)), e = ease.inOut(u), x = lerp(-18, -52, u);
+      const u = clamp((t - T0(1)) / D(1)), e = ease.inOut(u), x = lerp(-10, -36, u);
       return { pos: [x, lerp(3.4, 21, e), lerp(13.6, 2, e)], look: [x - 16, lerp(2.6, 6, e), lerp(7.2, -26, e)] };
     }, { fov: 62 })
     // S2 slab rises as the terraces sink
@@ -446,21 +446,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S8 aerial: second block rises, windows light up
     .follow(T0(8), (t, u) => ({ pos: [lerp(70, 20, u), lerp(46, 40, u), lerp(68, 50, u)], look: [lerp(-25, -45, u), 14, -24] }), { fov: 55 })
     // S9-S10 the hill tilts in; level roof line
-    .follow(T0(9), (t) => { const u = clamp((t - T0(9)) / (T0(11) - T0(9))); const x = lerp(150, 30, u); return { pos: [x, lerp(8, 30, u), lerp(34, 40, u)], look: [x - 45, lerp(16, 26, u), 0] }; }, { fov: 55 })
+    .follow(T0(9), (t) => { const u = clamp((t - T0(9)) / (T0(11) - T0(9))); const x = lerp(150, 85, u); return { pos: [x, lerp(8, 30, u), lerp(38, 46, u)], look: [x - 45, lerp(16, 26, u), 0] }; }, { fov: 55 })
     // S11 glide down the facade from the top of the hill to the bottom
-    .follow(T0(11), (t, u) => { const e = ease.inOut(u), x = lerp(-150, 105, u * 0.92 + e * 0.08); const g = Gk(x, 1); return { pos: [x, (g + ROOF) / 2 + 6, 52], look: [x + 8, (g + ROOF) / 2 + 1, 4] }; }, { fov: 58 })
+    .follow(T0(11), (t, u) => { const e = ease.inOut(u), x = lerp(-140, 60, u * 0.92 + e * 0.08); const g = Gk(x, 1); return { pos: [x, (g + ROOF) / 2 + 6, 62], look: [x + 8, (g + ROOF) / 2 + 1, 4] }; }, { fov: 58 })
     // S12 decks glow and meet the hill (from uphill)
     .follow(T0(12), (t, u) => ({ pos: [lerp(-128, -112, u), lerp(32, 29, u), lerp(40, 32, u)], look: [lerp(-62, -50, u), 20, 0] }), { fov: 55 })
     // S13 follow a resident off the end of a deck onto the grass
     .follow(T0(13), (t, u) => { const x = walkerX(t); return { pos: [x + lerp(6.5, 3.5, u), lerp(24.0, 23.6, u), lerp(9.5, 8.0, u)], look: [x - 2.5, 22, 3.0] }; }, { fov: 58 })
     // S14 street name boards along deck 4
-    .follow(T0(14), (t, u) => { const x = lerp(96, 66, u); return { pos: [x, 15.6, lerp(13.5, 11, u)], look: [x - 8, 14.0, 4] }; }, { fov: 55 })
+    .follow(T0(14), (t, u) => { const x = lerp(92, 74, u); return { pos: [x, 15.6, lerp(13.5, 11.5, u)], look: [x - 8, 14.0, 4] }; }, { fov: 55 })
     // S15 Gus on the deck
     .follow(T0(15), (t, u) => { const x = gusX(t); return { pos: [x + lerp(3.6, 3.0, u), GY + 1.35, 4.35], look: [x + 0.2, GY + 1.15, GZ - 0.2] }; }, { fov: 52 })
     // S16 decline: wide oblique from the foot of the hill
-    .follow(T0(16), (t, u) => ({ pos: [lerp(125, 70, u), lerp(18, 26, u), lerp(30, 26, u)], look: [lerp(95, 40, u) - 30, 20, 0] }), { fov: 55 })
+    .follow(T0(16), (t, u) => ({ pos: [lerp(122, 92, u), lerp(18, 26, u), lerp(34, 30, u)], look: [lerp(95, 60, u) - 30, 20, 0] }), { fov: 55 })
     // S17 renovation: medium front view
-    .follow(T0(17), (t, u) => ({ pos: [lerp(50, -5, u), lerp(22, 28, u), lerp(32, 28, u)], look: [lerp(30, -20, u), 23, 0] }), { fov: 58 })
+    .follow(T0(17), (t, u) => ({ pos: [lerp(40, 10, u), lerp(22, 28, u), lerp(36, 32, u)], look: [lerp(22, -8, u), 23, 0] }), { fov: 58 })
     // S18-S19 golden hour: low on the hillside, rising into a hero orbit
     .follow(T0(18), (t) => { const u = clamp((t - T0(18)) / (T0(20) - T0(18))), e = ease.inOut(u); const a = lerp(1.15, -0.55, u), r = lerp(70, 175, e);
       return { pos: [Math.sin(a) * r, lerp(14, 70, e), 5 + Math.cos(a) * r], look: [lerp(10, -10, u), lerp(24, 18, u), lerp(0, -20, u)] }; }, { fov: 55 })

@@ -1,6 +1,6 @@
 # All videos
 
-528 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+529 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -44,6 +44,7 @@
 | [Bank of China Tower](videos/bank-of-china-tower.mp4) | Hong Kong | 1990 | 78 s | [source](buildings/bank-of-china-tower/) |
 | [Bank of Georgia Headquarters (former Ministry of Highway Construction)](videos/bank-of-georgia.mp4) | Tbilisi, Georgia | 1975 | 74 s | [source](buildings/bank-of-georgia/) |
 | [Barbican Estate](videos/barbican-estate.mp4) | London | 1976 | 78 s | [source](buildings/barbican-estate/) |
+| [Barcelona Pavilion (German Pavilion, 1929 International Exposition)](videos/barcelona-pavilion.mp4) | Barcelona | 1929 | 79 s | [source](buildings/barcelona-pavilion/) |
 | [Bastei Bridge (Basteibrücke)](videos/bastei-bridge.mp4) | Saxon Switzerland, near Rathen, Germany | 1851 | 80 s | [source](buildings/bastei-bridge/) |
 | [Baths of Caracalla](videos/baths-of-caracalla.mp4) | Rome | 216 | 79 s | [source](buildings/baths-of-caracalla/) |
 | [Battersea Power Station](videos/battersea-power-station.mp4) | London | 1955 | 80 s | [source](buildings/battersea-power-station/) |
