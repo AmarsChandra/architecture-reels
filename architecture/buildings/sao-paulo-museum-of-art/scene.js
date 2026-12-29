@@ -369,7 +369,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S14 orbit around the hero easel: front, then the label on the back
     .add({ t0: T0(14), orbit: { center: [EK.x, GF + 1.5, EK.z], radius: 3.6, radius2: 2.9, height: 0.4, height2: 0.25, a0: Math.PI / 2 + 0.5, a1: -Math.PI / 2 - 0.35, lookY: 0 }, push: 0, drift: 0, ease: ease.inOut })
     // S15 Gus in goal: side tracking with the ball
-    .follow(T0(15), (t, u) => { const k = ease.inOut(clamp((t - tKick + 0.1) / 1.2)); return { pos: [lerp(GZx - 9.5, GZx - 4.2, ease.cruise(u)), lerp(1.9, 1.5, u), lerp(-8.5, -5.0, u)], look: [lerp(kick.x + 1, GZx + 0.3, k), lerp(0.9, 0.95, k), lerp(kick.z, 0.6, k)] }; })
+    .follow(T0(15), (t, u) => { const k = ease.inOut(clamp((t - tKick + 0.1) / 1.2)); return { pos: [lerp(GZx - 7.5, GZx - 3.3, ease.cruise(u)), lerp(1.7, 1.3, u), lerp(-6.8, -3.9, u)], look: [lerp(kick.x + 1, GZx + 0.3, k), lerp(0.9, 0.95, k), lerp(kick.z, 0.6, k)] }; })
     // S16 golden finale: crane from a pillar foot up and out as the red runs along the beams
     .follow(T0(16), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(52, 72, k), lerp(4, 30, k), lerp(30, 62, k)], look: [lerp(30, 4, k), lerp(14, 14, k), lerp(8, 0, k)] }; })
     // S17-S18 reveal from the avenue, settling beside Gus on the plaza

@@ -3,15 +3,15 @@
  "title": "How the Mannheim Multihalle was designed",
  "sentences": [
   {
-   "text": "Your brief: one giant, wavy roof for a garden show, light enough to float over the flowers.",
+   "text": "Your brief: a huge, wavy roof for a garden show, that looks like it floats.",
    "visual": "fast low skim over rows of bright flowerbeds and paths, visitors whip past, toward an empty lawn, label GARDEN SHOW"
   },
   {
-   "text": "It's Mannheim, Germany, nineteen seventy-five, and the hall only has to last the show.",
+   "text": "Mannheim, Germany, nineteen seventy-five. The hall only has to last the show.",
    "visual": "rise over the park: lake, show tents, city blocks beyond, a little tram, label MANNHEIM 1975"
   },
   {
-   "text": "So you start simple, with a flat steel box on columns.",
+   "text": "So you start simple, with a flat steel box on lots of columns.",
    "visual": "a grey flat-roofed shed slams down on the lawn on a forest of columns"
   },
   {
@@ -23,15 +23,15 @@
    "visual": "box vanishes; under a frame on the lawn, a square net of glowing chains drops and sags, label UPSIDE DOWN"
   },
   {
-   "text": "Gravity pulls every link tight, so the net settles into a pure tension shape.",
+   "text": "Gravity pulls every single link tight, into a pure tension shape.",
    "visual": "close on the swaying chain links, they settle, arrows pull outward, label PURE TENSION"
   },
   {
-   "text": "Flip it over, and every strand is now pushed instead, in pure compression.",
+   "text": "Flip it over, and every strand is pushed instead, in pure compression.",
    "visual": "the sagging net flips over into a domed net, arrows press inward, label PURE COMPRESSION"
   },
   {
-   "text": "But you won't use concrete. You use thin wooden laths, just five centimetres thick.",
+   "text": "But not in concrete. You use thin wooden laths, just five centimetres thick.",
    "visual": "close on a stack of slender wooden laths, one slides out, dimension label 5 CM"
   },
   {
@@ -39,15 +39,11 @@
    "visual": "laths roll out across the lawn in two directions forming a big flat square grid, workers bolt joints, label 50 CM GRID"
   },
   {
-   "text": "Trouble is, a flat grid lying on the grass is not a roof yet.",
-   "visual": "low pass over the flat grid, a worker scratches his head, bubble"
+   "text": "Trouble is, it's flat. Easy fix: scaffolding towers push it up from below, on forklifts.",
+   "visual": "towers on forklifts roll under the flat grid and rise, lifting it in bumps, label PUSH FROM BELOW"
   },
   {
-   "text": "Easy fix. Scaffolding towers push it up from below, raised by forklifts.",
-   "visual": "towers on forklifts rise under the grid, lifting it in bumps, label PUSH FROM BELOW"
-  },
-  {
-   "text": "As it rises, every square shears into a diamond, and the grid bends into the dome.",
+   "text": "As it rises, every square shears into a diamond, and the grid bends into shape.",
    "visual": "close on the grid cells skewing from squares into diamonds as the surface curves up, label SQUARES TO DIAMONDS"
   },
   {
@@ -55,36 +51,38 @@
    "visual": "close on joints, bolts spin tight with a flash, towers drop away, shell stands, label LOCKED"
   },
   {
-   "text": "Gus pole vaults at the roof with a spare lath, but it just bends and sets him back down.",
+   "text": "Gus pole vaults at the roof with a spare lath. It just bends, and sets him back down.",
    "visual": "Gus runs with a long lath, plants it, it bends into an arc, slowly lowers him back to the grass, bubble"
   },
   {
-   "text": "Now the fun part. To test it, you hang two hundred and five bins full of water underneath.",
+   "text": "Now the fun part. To test it, you hang two hundred and five bins of water underneath.",
    "visual": "inside the shell, rows of bins swing up on wires under the grid, label 205 BINS"
   },
   {
-   "text": "Under all that weight, the roof dips just seventy-eight millimetres.",
+   "text": "But under all that weight, the roof dips just seventy-eight millimetres.",
    "visual": "close on the grid sagging a tiny bit, a dial gauge needle twitches, label 78 MM"
   },
   {
-   "text": "For the grand finale, you wrap it in a skin that lets daylight glow through.",
+   "text": "For the grand finale, you add a skin that lets daylight glow through.",
    "visual": "translucent membrane sweeps over the shell, inside light glows through, visitors walk in"
   },
   {
-   "text": "About seventy-two kilometres of laths, covering roughly seven thousand four hundred square metres.",
+   "text": "That's seventy-two kilometres of laths, over about seven thousand four hundred square metres.",
    "visual": "aerial: the long wavy roof with its domes and tunnels across the park, labels 72 KM, 7,400 M2"
   },
   {
-   "text": "Built for one summer, it was nearly torn down, and now it's being restored.",
+   "text": "Built for one summer, it nearly came down. Now it's being restored.",
    "visual": "a few people in hard hats inside, fresh laths being fitted, scaffold props"
   },
   {
    "text": "And that, my friend, is how you design the Mannheim Multihalle in Germany.",
-   "visual": "golden hour rising orbit over the wavy gridshell in the park, title MULTIHALLE"
+   "visual": "golden hour rising orbit over the wavy gridshell in the park, title MULTIHALLE",
+   "say": "And that, my friend, is how you design the Mannheim Multi-hah-leh in Germany."
   },
   {
    "text": "Follow, and Gus picks the next building.",
-   "visual": "Gus stands on the lawn by the hall facing camera, camera glides alongside, Next? bubble"
+   "visual": "Gus stands on the lawn by the hall facing camera, camera glides alongside, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
   }
  ]
 }
