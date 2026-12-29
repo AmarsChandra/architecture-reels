@@ -1,6 +1,6 @@
 # All videos
 
-475 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+476 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -73,6 +73,7 @@
 | [Casa da Música](videos/casa-da-musica.mp4) | Porto | 2005 | 79 s | [source](buildings/casa-da-musica/) |
 | [Casa do Penedo (Stone House)](videos/casa-do-penedo.mp4) | Fafe / Celorico de Basto, northern Portugal | 1974 | 65 s | [source](buildings/casa-do-penedo/) |
 | [Casa Milà (La Pedrera)](videos/casa-mila.mp4) | Barcelona, Spain | 1912 | 69 s | [source](buildings/casa-mila/) |
+| [Castel del Monte](videos/castel-del-monte.mp4) | Andria, Apulia, Italy | 1240 | 82 s | [source](buildings/castel-del-monte/) |
 | [Cathedral of Brasília (Metropolitan Cathedral of Our Lady of Aparecida)](videos/cathedral-of-brasilia.mp4) | Brasília, Brazil | 1970 | 75 s | [source](buildings/cathedral-of-brasilia/) |
 | [Cayan Tower](videos/cayan-tower.mp4) | Dubai |  | 77 s | [source](buildings/cayan-tower/) |
 | [CCTV Headquarters](videos/cctv-headquarters.mp4) | Beijing | 2012 | 80 s | [source](buildings/cctv-headquarters/) |

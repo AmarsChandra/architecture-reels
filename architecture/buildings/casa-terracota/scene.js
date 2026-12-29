@@ -187,9 +187,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- interior diorama (S14-S15) ----------------
   const IP = V3(70, 0, 40);
   const intG = new THREE.Group(); intG.position.copy(IP); scene.add(intG);
-  { const fl = new THREE.Mesh(new THREE.CircleGeometry(7, 40), new THREE.MeshStandardMaterial({ map: clayT, color: 0xc8704a, roughness: 0.9 })); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.02; fl.receiveShadow = true; intG.add(fl);
+  { const fl = new THREE.Mesh(new THREE.CircleGeometry(7, 40), new THREE.MeshStandardMaterial({ map: clayT, color: 0xc8704a, roughness: 0.9 })); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.1; fl.receiveShadow = true; intG.add(fl);
+    { const r = rng(31); const N = 300, ft = inst(intG, new THREE.BoxGeometry(0.62, 0.06, 0.62), new THREE.MeshStandardMaterial({ roughness: 0.7 }), N, false); let i = 0; for (let gx = -7; gx <= 7 && i < N; gx++) for (let gz = -7; gz <= 7 && i < N; gz++) { const x = gx * 0.7, z = gz * 0.7; if (Math.hypot(x, z) > 6.6) continue; dm.position.set(x, 0.13, z); dm.rotation.set(0, 0, 0); dm.scale.setScalar(1); dm.updateMatrix(); ft.setMatrixAt(i, dm.matrix); const v = r(); ft.setColorAt(i, col.setRGB(0.42 + v * 0.18, 0.14 + v * 0.07, 0.06 + v * 0.03)); i++; } ft.count = i; ft.instanceMatrix.needsUpdate = true; ft.instanceColor.needsUpdate = true; }
     const shell = new THREE.Mesh(new THREE.SphereGeometry(7, 36, 20, Math.PI * 0.95, Math.PI * 1.1, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ map: clayT, color: FIRED, roughness: 0.85, side: THREE.DoubleSide })); shell.scale.y = 0.85; shell.receiveShadow = true; intG.add(shell);
-    for (const [a, e, r] of [[-1.25, 0.35, 0.55], [-0.75, 0.95, 0.4], [0.35, 0.7, 0.75], [1.2, 0.3, 0.5], [0.95, 1.05, 0.35]]) { const p = V3(Math.sin(a + Math.PI) * 0, 0, 0); const th = -Math.PI / 2 + a; const pos = V3(Math.cos(th) * Math.cos(e) * 6.95, Math.sin(e) * 6.95 * 0.85, Math.sin(th) * Math.cos(e) * 6.95); const w = new THREE.Mesh(new THREE.CircleGeometry(r, 16), new THREE.MeshBasicMaterial({ color: 0xfff2c8 })); w.position.copy(pos); w.lookAt(0, pos.y, 0); intG.add(w); const rim = new THREE.Mesh(new THREE.TorusGeometry(r, 0.07, 6, 16), metalMat); rim.position.copy(pos); rim.lookAt(0, pos.y, 0); intG.add(rim); } }
+    for (const [a, e, r] of [[-1.25, 0.35, 0.55], [-0.75, 0.95, 0.4], [0.35, 0.7, 0.75], [1.2, 0.3, 0.5], [0.95, 1.05, 0.35]]) { const p = V3(Math.sin(a + Math.PI) * 0, 0, 0); const th = -Math.PI / 2 + a; const pos = V3(Math.cos(th) * Math.cos(e) * 6.45, Math.sin(e) * 6.6 * 0.85, Math.sin(th) * Math.cos(e) * 6.45); const w = new THREE.Mesh(new THREE.CircleGeometry(r, 16), new THREE.MeshBasicMaterial({ color: 0xfff2c8 })); w.position.copy(pos); w.lookAt(0, pos.y, 0); intG.add(w); const rim = new THREE.Mesh(new THREE.TorusGeometry(r, 0.07, 6, 16), metalMat); rim.position.copy(pos); rim.lookAt(0, pos.y, 0); intG.add(rim); } }
   const furn = [];
   const mkF = (build, x, z, ry = 0) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; intG.add(g); build(g); furn.push(g); return g; };
   const fm = new THREE.MeshStandardMaterial({ map: clayT, color: 0xd87a48, roughness: 0.85 });
@@ -204,6 +205,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (let i = 0; i < NT; i++) { const a = -0.55 + r() * 1.1, e = 0.08 + r() * 0.5; const th = -Math.PI / 2 + a * 0.6 - 0.08; const R = 6.9; const p = V3(Math.cos(th) * Math.cos(e) * R, Math.sin(e) * R * 0.85, Math.sin(th) * Math.cos(e) * R); TL.push({ p, d: Math.hypot(a, e - 0.3) }); tiles.setColorAt(i, col.setHex(pal[i % pal.length])); } tiles.instanceColor.needsUpdate = true; }
   const lamps = [-2.4, 0, 2.4].map((x, k) => { const g = new THREE.Group(); g.position.set(x, 5.2, -1.2 + k * 0.6); intG.add(g); const wire = kit.box(g, [0.03, 1.5, 0.03], 0x222222, [0, -0.75, 0], { center: true }); const f = fishLamp(kit, g); f.position.y = -1.6; f.scale.setScalar(1.5); return { g, f }; });
   const beamI = kit.box(intG, [7, 0.25, 0.25], 0x6a4a30, [0, 5.2, -0.6], { center: true });
+  const intFolk = [0, 1, 2].map(k => mkV(k + 5, k === 2 ? 0.65 : 1, intG));
   const lampLight = new THREE.PointLight(0xffc070, 0, 12); lampLight.position.set(0, 3.4, 0); intG.add(lampLight);
 
   // ---------------- footprint ring + timelapse ----------------
@@ -369,7 +371,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     { const v = inS(t, 14, 15); intG.visible = v; lampLight.intensity = v ? 12 : 0;
       if (v) { furn.forEach((g, k) => { const s = pk(t, inS(t, 14) ? T0(14) + 0.15 + k * 0.3 : -1, 0.45); g.scale.setScalar(Math.max(0.01, s)); });
         tiles.visible = t >= mosT - 0.4; if (tiles.visible) { TL.forEach(({ p, d }, i) => { const s = Math.max(0.001, pk(t, mosT - 0.4 + d * 1.6, 0.3)); dm.position.copy(p); dm.lookAt(0, p.y, 0); dm.scale.setScalar(s); dm.updateMatrix(); tiles.setMatrixAt(i, dm.matrix); }); tiles.instanceMatrix.needsUpdate = true; }
-        lamps.forEach((l, k) => { const s = t >= fishT - 0.4 ? pk(t, fishT - 0.4 + k * 0.15, 0.4) : 0; l.g.visible = s > 0.01; l.g.scale.setScalar(Math.max(0.01, s)); l.g.rotation.z = 0.35 * Math.sin(t * 2.6 + k); l.f.rotation.y = t * 0.8 + k; }); } }
+        intFolk.forEach((p, k) => { const a = -Math.PI / 2 + 1.6 * Math.sin(t * 0.35 + k * 2.1); const R = 3.2 + k * 0.7; p.position.set(Math.cos(a) * R, 0.1, Math.sin(a) * R * 0.8); p.rotation.y = -a - Math.PI / 2 * Math.sign(Math.cos(t * 0.35 + k * 2.1)); p.userData.walk(t, true); });
+        lamps.forEach((l, k) => { const s = t >= fishT - 0.4 ? pk(t, fishT - 0.4 + k * 0.15, 0.4) : 0; l.g.visible = s > 0.01; l.g.scale.setScalar(Math.max(0.01, s)); l.g.rotation.z = 0.5 * Math.sin(t * 3.2 + k); l.g.rotation.x = 0.25 * Math.sin(t * 2.3 + k * 2); l.f.rotation.y = t * 0.8 + k; }); } }
 
     // footprint ring (S17) and pot silhouette (S18)
     { const v = inS(t, 17); const k = v ? prog(t, areaT - 1.0, 1.4, ease.inOut) : 0; ringSegs.forEach((m, i) => { m.visible = v && i < k * NRG; }); fillDisc.visible = v && t >= areaT; if (fillDisc.visible) fillDisc.material.opacity = 0.28 * prog(t, areaT, 0.6) * (0.8 + 0.2 * Math.sin(t * 6)); }
@@ -458,7 +461,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new anim.Director(camera, { push: 0.1, drift: 0.14 }), post);
   // S0 hook: low fast run through the scrub beside the fence, rising at the end over the red valley
-  dir.follow(0, (t, u) => { const z = lerp(236, 150, u); const up = Math.max(0, u - 0.7) / 0.3; return { pos: [-40 + Math.sin(t * 2.4) * 0.5, 0.9 + Math.sin(t * 3.3) * 0.15 + up * up * 3, z], look: [-40 + Math.sin(t * 2.4 + 0.8) * 1.4, 0.8 + up * 1.5, z - 12] }; });
+  dir.follow(0, (t, u) => { const z = lerp(238, 140, u); const up = Math.max(0, u - 0.75) / 0.25; return { pos: [-40 + Math.sin(t * 3.0) * 0.6, 0.75 + Math.sin(t * 3.3) * 0.15 + up * up * 2.5, z], look: [-40 + Math.sin(t * 3.0 + 0.8) * 2.0, 0.7 + up * 1.2, z - 10] }; });
   // S1 town: skim the roofs then rise over the plaza
   dir.follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [TOWN.x + lerp(-30, -12, k), lerp(13, 28, k), TOWN.z + lerp(52, 40, k)], look: [TOWN.x + lerp(-6, 0, k), lerp(4, 0, k), TOWN.z + lerp(10, 0, k)] }; });
   // S2-S3 naive walls: close orbit while courses stack, then rain melts them
@@ -480,7 +483,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S13 Gus gag: side view, slow arc
   dir.follow(T0(13), (t, u) => { const k = ease.cruise(u); const out = V3(Math.cos(GWa), 0, Math.sin(GWa)), tan = V3(-out.z, 0, out.x); const s = lerp(-1, 1, k); const pos = GG.clone().addScaledVector(tan, 3.4 + s * 0.3).addScaledVector(out, -0.15 - s * 0.2).add(V3(0, 1.1, 0)); const look = GG.clone().addScaledVector(out, -0.6).add(V3(0, 0.8, 0)); return { pos: pos.toArray(), look: look.toArray() }; });
   // S14-S15 interior diorama: from the furniture to the mosaic and the swinging fish lamps
-  dir.follow(T0(14), (t, u) => { const k = ease.cruise(clamp((t - T0(14)) / (T1(15) - T0(14)))); const a = Math.PI / 2 + lerp(0.6, -0.35, k); const R = lerp(9.5, 7.5, k); return { pos: [IP.x + Math.cos(a) * R, lerp(4.5, 3.6, k), IP.z + Math.sin(a) * R], look: [IP.x, lerp(1.2, 2.6, k), IP.z + lerp(-0.5, -2.5, k)] }; });
+  dir.follow(T0(14), (t, u) => { const k = clamp((t - T0(14)) / (T1(15) - T0(14))); const a = Math.PI / 2 + lerp(1.15, -0.95, k); const R = lerp(6.2, 5.2, k); return { pos: [IP.x + Math.cos(a) * R, lerp(2.4, 2.9, k) + 0.15 * Math.sin(t * 2), IP.z + Math.sin(a) * R], look: [IP.x + lerp(-1.6, 0.4, k), lerp(1.0, 2.6, k), IP.z + lerp(-1.6, -3.4, k)] }; });
   // S16-S17 timelapse then rising orbit with the footprint ring
   dir.follow(T0(16), (t, u) => { const k = ease.cruise(clamp((t - T0(16)) / (T1(17) - T0(16)))); const a = lerp(1.0, 2.4, k), R = lerp(24, 30, k); return { pos: [Math.cos(a) * R, lerp(6, 24, k), Math.sin(a) * R], look: [0, lerp(4, 1, k), 0] }; });
   // S18 giant pot silhouette over the house
