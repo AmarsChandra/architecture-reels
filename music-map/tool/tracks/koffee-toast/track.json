@@ -1,0 +1,23 @@
+{
+  "title": "Toast",
+  "artist": "Koffee",
+  "label": "Columbia",
+  "year": "2018",
+  "genre": "Reggae",
+  "country": "Jamaica",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2508133561",
+  "video_url": "",
+  "_deezer_genres": [
+    "Reggae"
+  ],
+  "_deezer_release_date": "2019-02-15",
+  "target": [
+    939,
+    1443
+  ]
+}
