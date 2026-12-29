@@ -1,0 +1,25 @@
+{
+  "title": "Freak Scene",
+  "artist": "Dinosaur Jr.",
+  "label": "SST",
+  "year": "1988",
+  "genre": "Indie Pop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/764758202",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Rock",
+    "Indie Rock/Rock Pop"
+  ],
+  "_deezer_release_date": "2005-03-21",
+  "target": [
+    1254,
+    2630
+  ]
+}
