@@ -1,6 +1,6 @@
 # All videos
 
-490 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+493 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -155,6 +155,7 @@
 | [Gate of the Orient (Gate to the East)](videos/gate-of-the-orient.mp4) | Suzhou, China | 2016 | 66 s | [source](buildings/gate-of-the-orient/) |
 | [Gateshead Millennium Bridge](videos/gateshead-millennium-bridge.mp4) | Newcastle-Gateshead | 2001 | 80 s | [source](buildings/gateshead-millennium-bridge/) |
 | [Gateway Arch](videos/gateway-arch.mp4) | St. Louis | 1965 | 77 s | [source](buildings/gateway-arch/) |
+| [Giethoorn canal village](videos/giethoorn.mp4) | Giethoorn, Overijssel, Netherlands |  | 79 s | [source](buildings/giethoorn/) |
 | [Gjirokaster stone houses (kule tower houses)](videos/gjirokaster-stone-houses.mp4) | Gjirokaster, Albania | 17th-19th century | 80 s | [source](buildings/gjirokaster-stone-houses/) |
 | [Glaumbær turf farmhouse (Icelandic turf house tradition)](videos/icelandic-turf-houses.mp4) | Glaumbær, Skagafjörður, North Iceland | Oldest parts mid-18th century (c. 1750); newest 1879; inhabited until 1947 | 81 s | [source](buildings/icelandic-turf-houses/) |
 | [Glenfinnan Viaduct](videos/glenfinnan-viaduct.mp4) | Glenfinnan, Scottish Highlands | 1901 | 80 s | [source](buildings/glenfinnan-viaduct/) |
@@ -220,6 +221,7 @@
 | [Jewel Changi Airport](videos/jewel-changi-airport.mp4) | Singapore | 2019 | 71 s | [source](buildings/jewel-changi-airport/) |
 | [Kailasa Temple (Cave 16)](videos/kailasa-ellora.mp4) | Ellora | 8th century AD (commonly dated to Krishna I, r. c. 756-773; no dedicatory inscription) | 76 s | [source](buildings/kailasa-ellora/) |
 | [Kampung Admiralty](videos/kampung-admiralty.mp4) | Singapore | completed 2017, opened 2018 | 79 s | [source](buildings/kampung-admiralty/) |
+| [Kandalama Cliff Hotel (the hotel at Kandalama)](videos/kandalama-cliff-hotel.mp4) | near Dambulla, Sri Lanka | 1994 | 82 s | [source](buildings/kandalama-cliff-hotel/) |
 | [Kandovan rock-cone village (karan cliff dwellings)](videos/kandovan-rock-homes.mp4) | Kandovan, near Tabriz (Osku County) | said to be inhabited for about 700 years (sources vary) | 78 s | [source](buildings/kandovan-rock-homes/) |
 | [Kansai International Airport](videos/kansai-airport.mp4) | Osaka | 1994 | 79 s | [source](buildings/kansai-airport/) |
 | [Kariba Dam](videos/kariba-dam.mp4) | Kariba Gorge, Zambezi River (Zambia / Zimbabwe border) | 1959 | 81 s | [source](buildings/kariba-dam/) |
@@ -374,6 +376,7 @@
 | [The Rolling Bridge](videos/rolling-bridge.mp4) | London (Paddington Basin) | 2004 | 75 s | [source](buildings/rolling-bridge/) |
 | [Royal Albert Hall](videos/royal-albert-hall.mp4) | London, United Kingdom | 1871 | 71 s | [source](buildings/royal-albert-hall/) |
 | [Royal Crescent](videos/royal-crescent-bath.mp4) | Bath, England | 1774 | 79 s | [source](buildings/royal-crescent-bath/) |
+| [Royal Saltworks at Arc-et-Senans](videos/royal-saltworks-arc-et-senans.mp4) | Arc-et-Senans | 1779 | 80 s | [source](buildings/royal-saltworks-arc-et-senans/) |
 | [Rundetaarn (Round Tower)](videos/rundetaarn.mp4) | Copenhagen | (not spoken; tower completed 1642) | 79 s | [source](buildings/rundetaarn/) |
 | [Ryugyong Hotel](videos/ryugyong-hotel.mp4) | Pyongyang | 1987 | 76 s | [source](buildings/ryugyong-hotel/) |
 | [Sacsayhuamán](videos/sacsayhuaman.mp4) | Cusco | 1440 | 80 s | [source](buildings/sacsayhuaman/) |

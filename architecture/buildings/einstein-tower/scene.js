@@ -39,23 +39,42 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     cones.push({ p: [x, y + 6.2 * s, z], s: [3.6 * s, 6.5 * s, 3.6 * s], c: [0x3e6b3a, 0x4a7a43, 0x37603a][Math.floor(rP() * 3)] });
     cones.push({ p: [x, y + 9.2 * s, z], s: [2.5 * s, 4.6 * s, 2.5 * s], c: [0x4a7a43, 0x3e6b3a][Math.floor(rP() * 2)] });
   };
-  const hookA = V3(44, 0, 70), hookB = V3(12, 0, 24);
-  for (let n = 0; n < 2600 && trunks.length < 620; n++) {
+  // hook corridor: a low, fast flight up the wooded slope to the clearing
+  const hookA = V3(132, 0, 168), hookB = V3(15, 0, 19), hookLen = hookA.distanceTo(hookB);
+  const hookDir = hookB.clone().sub(hookA).normalize(), hookSide = V3(-hookDir.z, 0, hookDir.x);
+  const hookAt = k => hookA.clone().lerp(hookB, k).addScaledVector(hookSide, Math.sin(k * 9) * 2.2);
+  const hookLat = (x, z) => { const ap = V3(x, 0, z).sub(hookA), k = clamp(ap.dot(hookDir) / hookLen); return { k, d: V3(x, 0, z).distanceTo(hookAt(k)) }; };
+  for (let n = 0; n < 3000 && trunks.length < 640; n++) {
     const x = -260 + rP() * 520, z = -260 + rP() * 520, r = Math.hypot(x, z);
     if (r < 38 || (Math.abs(z - ROADZ) < 9) || (Math.abs(z) < 7 && x > 0 && x < 70)) continue;
-    // keep a corridor for the hook camera
-    const ab = hookB.clone().sub(hookA), ap = V3(x, 0, z).sub(hookA), k = clamp(ap.dot(ab) / ab.lengthSq());
-    const dl = V3(x, 0, z).distanceTo(hookA.clone().addScaledVector(ab, k));
-    if (dl < 5.5) continue;
+    if (hookLat(x, z).d < 5) continue;
     if (r > 120 && rP() > 0.55) continue;
     addPine(x, z, 0.8 + rP() * 0.5);
   }
-  // extra pines lining the hook corridor (close to camera = motion)
-  for (let k = 0; k < 1; k += 0.07) for (const s of [-1, 1]) {
-    const p = hookA.clone().lerp(hookB, k), side = V3(-(hookB.z - hookA.z), 0, hookB.x - hookA.x).normalize();
-    const q = p.addScaledVector(side, s * (6.5 + rP() * 2.5));
-    if (Math.hypot(q.x, q.z) > 36) addPine(q.x, q.z, 0.8 + rP() * 0.3);
+  // dense pines + undergrowth lining the hook corridor (close to the camera = motion)
+  const bushes = [];
+  for (let k = 0; k < 0.93; k += 0.012) for (const sd of [-1, 1]) {
+    const p = hookAt(k), q = p.clone().addScaledVector(hookSide, sd * (4.2 + rP() * 7));
+    if (Math.abs(q.z - ROADZ) > 6 && Math.hypot(q.x, q.z) > 36) addPine(q.x, q.z, 0.7 + rP() * 0.4);
+    for (let b = 0; b < 2; b++) {
+      const kk = k + rP() * 0.012, pb = hookAt(kk).addScaledVector(hookSide, sd * (1.9 + rP() * 4)), sc = 0.5 + rP() * 0.9;
+      if (Math.abs(pb.z - ROADZ) < 5 || Math.hypot(pb.x, pb.z) < 30) continue;
+      bushes.push({ p: [pb.x, H(pb.x, pb.z) + sc * 0.3, pb.z], s: [sc * 1.5, sc, sc * 1.3], r: rP() * 6, c: [0x4f7d3a, 0x5f8f42, 0x41703a, 0x6f9a48, 0x86b84a][Math.floor(rP() * 5)] });
+    }
   }
+  outdoor.push(inst(scene, kit.mat(0xffffff, { flatShading: true }), bushes, new THREE.IcosahedronGeometry(1, 0)));
+  // grass tufts, flowers and stones on the hilltop (detail for low shots)
+  const tufts = [];
+  for (let n = 0; n < 2600; n++) { const a = rP() * 6.28, r = 9 + Math.sqrt(rP()) * 75, x = Math.cos(a) * r * 1.1, z = Math.sin(a) * r; if (Math.abs(r - 32) < 2.5 || (Math.abs(z) < 2.5 && x > 12)) continue; const sc = 0.25 + rP() * 0.35; tufts.push({ p: [x, H(x, z) + sc * 0.4, z], s: [sc, sc * 1.6, sc], r: rP() * 6, c: [0x5f9a45, 0x6faa4f, 0x4f8a3e, 0xf2e6a0, 0xffffff, 0x8a8278][n % 9 < 6 ? n % 3 : 3 + (n % 3)] }); }
+  outdoor.push(inst(scene, kit.mat(0xffffff, { flatShading: true }), tufts, new THREE.ConeGeometry(0.5, 1, 5), false));
+  // drifting clouds
+  const clouds = [], rCl = rng(15);
+  for (let n = 0; n < 16; n++) {
+    const g = new THREE.Group(); scene.add(g); outdoor.push(g);
+    for (let k = 0; k < 5; k++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(30 + rCl() * 22, 1), kit.mat(0xffffff, { roughness: 1 })); m.position.set(k * 40 - 80, rCl() * 10, rCl() * 30); g.add(m); } g.scale.set(1, 0.38, 1);
+    clouds.push({ g, a: rCl() * 6.28, r: 650 + rCl() * 300, y: 230 + rCl() * 90, v: 0.012 + rCl() * 0.01 });
+  }
+  on(t => clouds.forEach(c => { const a = c.a + c.v * t; c.g.position.set(Math.cos(a) * c.r, c.y, Math.sin(a) * c.r); c.g.rotation.y = -a; }));
   const cyl = new THREE.CylinderGeometry(0.5, 0.5, 1, 6), cone = new THREE.ConeGeometry(0.5, 1, 7);
   outdoor.push(inst(scene, kit.mat(0xffffff), trunks, cyl), inst(scene, kit.mat(0xffffff), cones, cone));
   // neighbouring observatory buildings: brick with grey domes
@@ -249,6 +268,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const ray = inst(space, new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }), rayList, new THREE.BoxGeometry(1.6, 0.9, 0.9), false);
   const stars = [], rS = rng(77);
   for (let n = 0; n < 260; n++) { const a = rS() * 6.28, b = (rS() - 0.5) * 3, r = 260 + rS() * 300; stars.push({ p: [Math.cos(a) * r, Math.sin(b) * r * 0.6, Math.sin(a) * r], s: [1.4, 1.4, 1.4], c: 0xffffff }); }
+  for (let n = 0; n < 700; n++) { const z = -140 + rS() * 165; if (Math.abs(z) < 8) continue; const sc = 0.35 + rS() * 0.6; stars.push({ p: [-70 + rS() * 340, (rS() - 0.5) * 150, z], s: [sc, sc, sc], c: rS() > 0.8 ? 0xffd9a0 : 0xffffff }); }
   inst(space, new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }), stars, new THREE.OctahedronGeometry(1, 0), false);
   const rayX = s => 34 + s, rayCol = new THREE.Color(), cY = new THREE.Color(0xfff07a), cR = new THREE.Color(0xff3020);
   const _o = new THREE.Object3D();
@@ -289,7 +309,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const p0 = V3(Math.cos(a) * r * SX, y, Math.sin(a) * r);
     planks.push({ m, p0, a, tier, ph: rPl(), vx: Math.cos(a) * (2 + rPl() * 3), vz: Math.sin(a) * (2 + rPl() * 3), spin: (rPl() - 0.5) * 8, slope: (rB(y + 1) - rB(y - 1)) / 2 });
   }
-  const craneC = kit.crane(scene, [-14, 14], 30, 22);
+  const craneC = kit.crane(scene, [6, -18], 30, 22);
   const bucket = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 0.7, 2, 12), kit.mat(0x6b6f75)); scene.add(bucket);
   const stream = new THREE.Mesh(bvGeo, kit.mat(0x9a978f)); scene.add(stream);
   const sacks = [];
@@ -517,11 +537,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera));
   // S0 hook: fast rise between pines to the clearing where sunlight slams down
   dir.follow(0, (t, u) => {
-    const k = 0.5 * u + 0.5 * sm(u);
-    const p = hookA.clone().lerp(hookB, k);
-    const pos = V3(p.x, lerp(2.0, 21, Math.pow(k, 1.3)), p.z);
-    const look = V3(lerp(20, 0, sm(u * 1.3)), lerp(5, 4, u), lerp(34, 0, sm(u * 1.3)));
-    return { pos: pos.toArray(), look: look.toArray() };
+    const k = u < 0.8 ? 0.9 * u / 0.8 : 0.9 + 0.1 * ease.out((u - 0.8) / 0.2);
+    const p = hookAt(k), rise = sm((u - 0.72) / 0.28);
+    const pos = V3(p.x + Math.sin(t * 2.3) * 0.3, H(p.x, p.z) + 2.0 + rise * 15 + Math.sin(t * 4.1) * 0.12, p.z);
+    const la = hookAt(Math.min(1, k + 0.12)), lk = V3(la.x, H(la.x, la.z) + 2.5, la.z).lerp(V3(0, 5, 0), rise);
+    return { pos: pos.toArray(), look: lk.toArray() };
   });
   // S1 space: fly alongside the stretching ray
   dir.follow(T0(1), (t, u) => {
@@ -530,14 +550,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   // S2-S3 telescope on a pole: orbit close to the head
   dir.follow(T0(2), (t, u) => {
-    const k = clamp((t - T0(2)) / (T1(3) - T0(2))), a = lerp(0.2, 1.9, k), d = lerp(19, 11, k);
-    return { pos: [Math.cos(a) * d, lerp(6, 12.5, sm(k * 1.5)), Math.sin(a) * d], look: [0, lerp(8, 11, k), 0] };
+    const k = clamp((t - T0(2)) / (T1(3) - T0(2))), a = lerp(0.2, 3.9, k), d = lerp(13, 8.5, k);
+    return { pos: [Math.cos(a) * d, lerp(3, 12.5, sm(k * 1.5)), Math.sin(a) * d], look: [0, lerp(7, 11, k), 0] };
   });
   // S4 tower rises, dome drops and opens
-  dir.add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 26, radius2: 13, height: 9, height2: 21, a0: 0.6, a1: 1.5, lookY: 15 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(4), orbit: { center: [0, 0, 0], radius: 24, radius2: 13, height: 6, height2: 21, a0: 0.4, a1: 2.4, lookY: 14 }, push: 0, drift: 0 });
   // S5 follow the beam down the ghost tower
   dir.follow(T0(5), (t, u) => {
-    const y = TOPY + 1.6 - beamLen(t), a = lerp(0.9, 1.3, u);
+    const y = TOPY + 1.6 - beamLen(t), a = lerp(0.5, 2.1, u);
     return { pos: [Math.sin(a) * 16, y + 4, Math.cos(a) * 16], look: [0, y, 0] };
   });
   // S6-S7 shell lifts off; orbit close to the wooden tower and the climbers
@@ -546,7 +566,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [Math.sin(a) * d * 1.1, y, Math.cos(a) * d], look: [0, lerp(10, 6, k), 0] };
   });
   // S8 shimmer, then the lab sinks under its mound (west side)
-  dir.add({ t0: T0(8), from: { pos: [-6, 9, 34], look: [-10, 3, 0] }, to: { pos: [-24, 7, 22], look: [-12, 2, 0] }, push: 0.05, drift: 0.2 });
+  dir.add({ t0: T0(8), orbit: { center: [-11, 0, 0], radius: 26, radius2: 17, height: 9, height2: 4, a0: 0.2, a1: -1.3, lookY: 3 }, push: 0, drift: 0 });
   // S9 inside the lab: chase the beam front along the bench line
   dir.follow(T0(9), (t, u) => {
     const hK = prog(t, T0(9) + 0.9, 1.7, ease.inOut), fx = GRX * hK;
@@ -557,15 +577,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S10 close on the spectrum
   dir.add({ t0: T0(10), from: { pos: [-21.5, 1.6, -0.6], look: [-19.5, 0.5, SCZ] }, to: { pos: [-17.2, 1.0, -1.9], look: [-17.8, 0.5, SCZ] }, push: 0.04, drift: 0.15 });
   // S11 the tube squeezes the curvy shell
-  dir.add({ t0: T0(11), orbit: { center: [0, 0, 0], radius: 34, radius2: 25, height: 16, height2: 10, a0: 0.3, a1: 1.3, lookY: 11 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(11), orbit: { center: [0, 0, 0], radius: 30, radius2: 21, height: 18, height2: 8, a0: -0.2, a1: 2.0, lookY: 11 }, push: 0, drift: 0 });
   // S12-S13 formwork + concrete, then it all falls apart
   dir.follow(T0(12), (t, u) => {
-    const k = clamp((t - T0(12)) / (T1(13) - T0(12))), a = lerp(0.6, 1.7, k), d = lerp(20, 27, k);
+    const k = clamp((t - T0(12)) / (T1(13) - T0(12))), a = lerp(0.1, 2.7, k), d = lerp(18, 25, k);
     return { pos: [Math.cos(a) * d * 1.1, lerp(14, 8, k), Math.sin(a) * d], look: [0, lerp(8, 5, k), 0] };
   });
   // S14 rise with the brick and render courses
   dir.follow(T0(14), (t, u) => {
-    const y = lerp(3, 15, ease.cruise(u)), a = lerp(2.0, 1.3, u);
+    const y = lerp(3, 15, ease.cruise(u)), a = lerp(2.7, 0.9, u);
     return { pos: [Math.cos(a) * 25, y + 4, Math.sin(a) * 22], look: [0, y - 1, 0] };
   });
   // S15 cracks, damp, scaffold
@@ -576,12 +596,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [gx + lerp(1.6, 0.6, u), 0.75, SCZ + 3.4], look: [gx + 0.2, 0.25, SCZ + 0.5] };
   });
   // S17 the dome opens and sunlight pours in; crowd cheers
-  dir.add({ t0: T0(17), from: { pos: [24, 2.2, 14], look: [0, 14, 0] }, to: { pos: [15, 3.5, 9], look: [0, 17, 0] }, push: 0, drift: 0.25 });
+  dir.add({ t0: T0(17), orbit: { center: [0, 0, 0], radius: 25, radius2: 17, height: 2, height2: 4, a0: 1.9, a1: 0.5, lookY: 12 }, push: 0, drift: 0 });
   // S18 golden hero orbit
-  dir.add({ t0: T0(18), orbit: { center: [0, 0, 0], radius: 52, radius2: 38, height: 10, height2: 14, a0: 1.6, a1: 0.7, lookY: 14 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(18), orbit: { center: [0, 0, 0], radius: 46, radius2: 33, height: 8, height2: 14, a0: 2.3, a1: 0.6, lookY: 13 }, push: 0, drift: 0 });
   // S19 Gus in front of the entrance, camera glides in alongside
   dir.follow(T0(19), (t, u) => {
-    const a = lerp(0.95, 0.7, u), d = lerp(7.4, 6.6, u), c = GEND.clone().add(V3(0, 0.6, 0));
+    const a = lerp(1.6, 0.3, u), d = lerp(7.2, 6.9, u), c = GEND.clone().add(V3(0, 0.6, 0));
     const pos = V3(c.x + Math.cos(a) * d, c.y + 1.7, c.z + Math.sin(a) * d);
     const look = c.clone().add(V3(-0.2, 1.45, 0));
     return { pos: pos.toArray(), look: look.toArray() };

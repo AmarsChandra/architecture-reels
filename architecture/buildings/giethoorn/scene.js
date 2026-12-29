@@ -441,7 +441,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const p0 = [DIG.x + Math.sin(a) * 3.1, 1.25, DIG.z + Math.cos(a) * 3.1];
       return { pos: [lerp(p0[0], -40, k), lerp(p0[1], 48, k), lerp(p0[2], 70, k)], look: [lerp(DIG.x, 10, k), lerp(0.75, 0, k), lerp(DIG.z, -10, k)] }; })
     // S18 Gus on the hero bridge, camera moves alongside and toward him
-    .follow(T0(18), (t, u) => { const c = gusSpot(); const a = lerp(-1.6, -0.85, u), d = lerp(7.6, 7.2, u), h = lerp(1.35, 1.0, u);
+    .follow(T0(18), (t, u) => { const c = gusSpot(); const a = lerp(-1.85, -0.8, u), d = lerp(7.6, 7.2, u), h = lerp(1.6, 0.95, u);
       return { pos: [c.x + d * Math.sin(a), c.y + h, c.z + d * Math.cos(a)], look: [c.x, c.y + 0.6 + 0.27 * d, c.z] }; });
   function gusSpot() { return V3(heroBridgeX - 0.7, 2.0 + 0.985, 0); }
 

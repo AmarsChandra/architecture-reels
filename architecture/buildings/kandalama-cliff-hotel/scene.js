@@ -480,7 +480,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       // shock: Gus leans back after
       if (t > wSwallow + 0.1) { gus.rotation.z = -0.18; gus.position.y += Math.abs(Math.sin((t - wSwallow) * 9)) * 0.06 * Math.max(0, 1 - (t - wSwallow)); }
     } else if (si === LAST) {
-      const k = prog(t, T0(LAST) - 0.05, 0.5, ease.out), ry = roofY() + 0.5;
+      const k = prog(t, T0(LAST) - 0.05, 0.5, ease.out), ry = roofY() + 0.95;  // parapet top (BH+1.3)
       const GF = GFa.p.clone().setY(ry);
       gus.position.set(GF.x - GFa.n.x * (1 - k) * 2.5, GF.y + Math.sin(k * Math.PI) * 0.6 + (k >= 0.97 ? Math.abs(Math.sin(t * 3.2)) * 0.02 : 0), GF.z - GFa.n.z * (1 - k) * 2.5);
       const ac = finalCamAng(t);
@@ -600,7 +600,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // TITLE: golden hero sweep
   dir.follow(T0(TITLE), (t, u) => ({ pos: [lerp(260, 60, u), lerp(70, 55, u), lerp(330, 270, u)], look: [lerp(60, -40, u), SITE + 14, 0] }), 0.4);
   // LAST: Gus on the front parapet, camera gliding round him outside the building
-  const gc = () => new THREE.Vector3(GFa.p.x, SITE + LIFT + BH + 0.85 + 0.86 * GS, GFa.p.z);
+  const gc = () => new THREE.Vector3(GFa.p.x, SITE + LIFT + BH + 1.3 + 0.86 * GS, GFa.p.z);
   dir.follow(T0(LAST), (t, u) => {
     const a = finalCamAng(t), d = 4.4, c = gc();
     const pos = [c.x + Math.cos(a) * d, c.y + 2.2, c.z - Math.sin(a) * d];

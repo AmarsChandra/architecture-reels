@@ -1,0 +1,81 @@
+{
+ "slug": "kotor-city-walls",
+ "title": "How the Kotor city walls were designed",
+ "sentences": [
+  {
+   "text": "Your brief: protect a tiny town squeezed between a deep bay and a sheer mountain.",
+   "visual": "hook: fast low flight over the rippling bay between towering cliffs, boats sliding past, toward a tiny town at the foot of a grey mountain; KOTOR, MONTENEGRO label"
+  },
+  {
+   "text": "The plot is a triangle: sea on one side, a river on another, mountain on the third.",
+   "visual": "orbit high over the town plot; glowing triangle edges trace sea, river and cliff, with SEA, RIVER, MOUNTAIN labels"
+  },
+  {
+   "text": "So you start simple: a stone wall around the town, along the shore.",
+   "visual": "a low wall rises around the triangle at the water line, camera tracks along it, boats bob"
+  },
+  {
+   "text": "Small problem. The mountain looms over your rooftops, so anyone up there can walk right in.",
+   "visual": "camera tilts from rooftops up the cliff; little cloaked hikers appear on the slope above, red arrows sweep down over the wall into the town"
+  },
+  {
+   "text": "Here's the twist. You don't stop at the town. You send the walls up the mountain.",
+   "visual": "the wall grows off the town corners and starts climbing the slope, camera rising with it"
+  },
+  {
+   "text": "They zigzag across the slope to the summit, so nobody can ever get above you.",
+   "visual": "zigzag ramparts snake up the mountain leg by leg, camera following the growing tip"
+  },
+  {
+   "text": "Up there, about two hundred and sixty metres above the sea, sits Saint John's fortress.",
+   "visual": "fortress pops up on the peak with towers and flag, 260 M label and altitude bar"
+  },
+  {
+   "text": "Trouble is, a wall on a slope this steep wants to slide right downhill.",
+   "visual": "a wall section on the slope shudders and slips, dust puffs, a few stones roll"
+  },
+  {
+   "text": "Easy fix. Make it heavy: two to sixteen metres thick, up to twenty metres tall.",
+   "visual": "cutaway of a thick wall slice with width and height gauges, 2-16 M THICK and UP TO 20 M labels"
+  },
+  {
+   "text": "In all, about four and a half kilometres of wall, and roughly thirteen hundred and fifty steps.",
+   "visual": "glowing line runs the whole circuit, then close low tracking up the stone steps with walkers; 4.5 KM and 1350 STEPS labels"
+  },
+  {
+   "text": "Partway up, a little church perches on a ledge, a handy spot for a breather.",
+   "visual": "small chapel on a rock ledge beside the steps, hikers resting, camera drifts past"
+  },
+  {
+   "text": "But what if someone sneaks past the walls, through one of the three town gates?",
+   "visual": "three gates in the town wall pop out, sea gate, river gate and south gate, GATES x3 label"
+  },
+  {
+   "text": "Down in the town, the lanes twist like a maze, so strangers get lost.",
+   "visual": "top-down over the maze of lanes, a lost visitor with a map turns at dead ends, MAZE label"
+  },
+  {
+   "text": "Now the fun part. People kept building here for about a thousand years, from the ninth century to the nineteenth.",
+   "visual": "time-lapse: wall sections stack up layer by layer in different stone colours, sun racing, IX to XIX label, 1000 YEARS label"
+  },
+  {
+   "text": "Gus strings a tin-can phone down the zigzag to order seeds, and a flock of seagulls turns up instead.",
+   "visual": "Gus on a fortress parapet shouting into a tin can, the string zigzags down the walls to the town; seagulls swoop in and circle him, bubble 'I said SEEDS!'"
+  },
+  {
+   "text": "For the grand finale, in nineteen seventy-nine, Kotor becomes a World Heritage Site.",
+   "visual": "rising crane shot from the bay up to the whole zigzag and fortress, 1979 label",
+   "say": "For the grand finale, in nineteen seventy-nine, Koh-tor becomes a World Heritage Site."
+  },
+  {
+   "text": "And that, my friend, is how you design the Kotor city walls in Montenegro.",
+   "visual": "golden-hour orbit of the town, zigzag walls and fortress, title KOTOR CITY WALLS",
+   "say": "And that, my friend, is how you design the Koh-tor city walls in Montenegro."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on a parapet of the zigzag wall, bay behind, front three-quarter, Next? bubble, camera gliding alongside"
+  }
+ ]
+}
