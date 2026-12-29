@@ -1,0 +1,23 @@
+{
+  "title": "Don't You Want Me",
+  "artist": "The Human League",
+  "label": "Virgin",
+  "year": "1981",
+  "genre": "Synth-pop",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3092940",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2003-03-01",
+  "target": [
+    200,
+    1117
+  ]
+}
