@@ -1,0 +1,23 @@
+{
+  "title": "Apparently Nothin'",
+  "artist": "Young Disciples",
+  "label": "Talkin' Loud",
+  "year": "1991",
+  "genre": "Soul",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Sunday market, a sound system on the corner.",
+  "deezer_url": "https://www.deezer.com/track/2279319827",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2006-08-14",
+  "target": [
+    6682,
+    2211
+  ]
+}
