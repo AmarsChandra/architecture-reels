@@ -1,6 +1,6 @@
 # All videos
 
-522 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+523 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -258,6 +258,7 @@
 | [La Grande Arche de la Défense](videos/grande-arche.mp4) | Puteaux (La Défense), near Paris, France | 1989 | 72 s | [source](buildings/grande-arche/) |
 | [La Muralla Roja](videos/la-muralla-roja.mp4) | Manzanera, Calpe, Spain | 1973 | 74 s | [source](buildings/la-muralla-roja/) |
 | [Laguna Garzón Bridge](videos/laguna-garzon-bridge.mp4) | Laguna Garzón, between the departments of Maldonado and Rocha, Uruguay | 2015 | 82 s | [source](buildings/laguna-garzon-bridge/) |
+| [Lake Palace (Jag Niwas)](videos/lake-palace-udaipur.mp4) | Udaipur, Rajasthan, India | 1746 | 80 s | [source](buildings/lake-palace-udaipur/) |
 | [Lake Pontchartrain Causeway](videos/lake-pontchartrain-causeway.mp4) | Metairie to Mandeville, Louisiana (New Orleans area) | 1956 | 81 s | [source](buildings/lake-pontchartrain-causeway/) |
 | [Lakhta Center](videos/lakhta-center.mp4) | Saint Petersburg | 2019 | 79 s | [source](buildings/lakhta-center/) |
 | [Landschaftspark Duisburg-Nord (Duisburg-Nord Landscape Park)](videos/landschaftspark-duisburg.mp4) | Duisburg (Meiderich), North Rhine-Westphalia, Germany | ironworks closed 1985; first park areas opened 17 June 1994 | 83 s | [source](buildings/landschaftspark-duisburg/) |

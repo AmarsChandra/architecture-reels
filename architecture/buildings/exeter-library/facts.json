@@ -1,0 +1,24 @@
+{
+ "building": "Phillips Exeter Academy Library (Class of 1945 Library)",
+ "city": "Exeter, New Hampshire",
+ "country": "USA",
+ "architect": "Louis I. Kahn",
+ "year": 1971,
+ "facts": [
+  {"claim": "Kahn was chosen in 1965; construction 1967-1971; ready for occupancy in 1971 (Wikipedia gives an establishment date of 21 October 1972)", "value": 1971, "source": "https://en.wikipedia.org/wiki/Phillips_Exeter_Academy_Library"},
+  {"claim": "Organised as three nested square rings ('doughnuts'): outer load-bearing brick ring with the carrels, middle reinforced-concrete ring with the book stacks, inner atrium", "value": 3, "source": "https://en.wikipedia.org/wiki/Phillips_Exeter_Academy_Library"},
+  {"claim": "210 study carrels, mostly beside the windows in the outer brick ring; carrels sit between the bookshelves and the windows", "value": 210, "source": "https://www.archdaily.com/63683/ad-classics-exeter-library-class-of-1945-library-louis-kahn"},
+  {"claim": "Carrels are of natural wood (teak and white oak used in the building); teak panels at windows mark pairs of carrels", "source": "https://exeter.edu/about/our-campus/facilities/class-of-1945-library/"},
+  {"claim": "Outer brick walls are load-bearing; the brick piers are noticeably thicker at the bottom where they carry more weight, and windows are correspondingly wider toward the top", "source": "https://en.wikipedia.org/wiki/Phillips_Exeter_Academy_Library"},
+  {"claim": "Natural light was important to Kahn; carrels by the windows, stacks in the concrete middle ring away from direct light", "source": "https://www.atomic-ranch.com/architecture-design/road-trip/philips-exeter-academy-library/"},
+  {"claim": "Shelf capacity of 250,000 volumes on nine levels (about 160,000 held)", "value": 250000, "source": "https://en.wikipedia.org/wiki/Phillips_Exeter_Academy_Library"},
+  {"claim": "A quarter of a million = 250,000 volumes", "value": 0.25, "derived": true, "source": "derived from 250,000"},
+  {"claim": "Nine levels", "value": 9, "source": "https://www.archdaily.com/63683/ad-classics-exeter-library-class-of-1945-library-louis-kahn"},
+  {"claim": "Central atrium: each of the four concrete walls has one huge circular opening revealing several floors of book stacks", "value": 4, "source": "https://en.wikipedia.org/wiki/Phillips_Exeter_Academy_Library"},
+  {"claim": "Atrium ceiling dominated by a heavy pair of concrete cross-beams (a giant X) under clerestory/skylight light", "value": 2, "source": "https://www.atomic-ranch.com/architecture-design/road-trip/philips-exeter-academy-library/"},
+  {"claim": "Corners of the brick exterior are cut away (chamfered) so the plate-walls read as separate and the inner structure is visible", "source": "https://en.wikipedia.org/wiki/Phillips_Exeter_Academy_Library"},
+  {"claim": "Square plan about 111 ft (33 m) per side and 80 ft (24 m) tall (not spoken)", "value": 111, "source": "https://en.wikipedia.org/wiki/Phillips_Exeter_Academy_Library"},
+  {"claim": "Each brick plate-wall housing the carrels is 16 ft (4.9 m) deep (not spoken)", "value": 16, "source": "https://en.wikipedia.org/wiki/Phillips_Exeter_Academy_Library"},
+  {"claim": "Gus gag date (fictional overdue stamp) reuses the opening year 1971", "value": 1971, "derived": true, "source": "derived from opening year"}
+ ]
+}
