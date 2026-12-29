@@ -1,0 +1,23 @@
+{
+  "title": "Voices Carry",
+  "artist": "'Til Tuesday",
+  "label": "Epic",
+  "year": "1985",
+  "genre": "New Wave",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/405863902",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "1985-06-01",
+  "target": [
+    2037,
+    2969
+  ]
+}
