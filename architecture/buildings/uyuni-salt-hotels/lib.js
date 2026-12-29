@@ -10,7 +10,8 @@ export function withFollow(dir, post = () => {}) {
       const t1 = dir.shots[i + 1] ? dir.shots[i + 1].t0 : s.t0 + 6;
       const u = Math.min(1, Math.max(0, (t - s.t0) / (t1 - s.t0)));
       const { pos, look } = s.fn(t, u);
-      dir.cam.position.set(...pos); dir.cam.lookAt(new THREE.Vector3(...look));
+      const d = Math.hypot(look[0] - pos[0], look[1] - pos[1], look[2] - pos[2]) * (dir.sway ?? 0);
+      dir.cam.position.set(...pos); dir.cam.lookAt(new THREE.Vector3(look[0] + Math.sin(t * 1.9) * d, look[1] + Math.sin(t * 2.7 + 1) * d * 0.6, look[2] + Math.cos(t * 1.6) * d));
     }
     dir.cam.updateMatrixWorld();
     post(t, dir.cam);
@@ -64,40 +65,44 @@ export function villager(kit, parent, cloth = 0xd9c7a0, seed = 0, { skin = 0x6b4
 
 const mkTex = (c, rx = 1, ry = 1) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; return t; };
 const seeded = seed => { let s = seed; return () => ((s = (s * 16807) % 2147483647) / 2147483647); };
-// white salt crust with polygon (hexagon) ridges, tileable
+// white salt crust with hexagonal ridges, tileable (canvas 512 x 444 = 4 x 4 pointy-top hexes)
 export function crustTexture(seed = 5) {
-  const N = 512, c = document.createElement('canvas'); c.width = N; c.height = N; const g = c.getContext('2d'); const R = seeded(seed);
-  g.fillStyle = '#f4f3ef'; g.fillRect(0, 0, N, N);
-  for (let k = 0; k < 400; k++) { const v = 225 + R() * 25; g.fillStyle = `rgba(${v - 6},${v - 3},${v},0.35)`; g.beginPath(); g.ellipse(R() * N, R() * N, 4 + R() * 20, 3 + R() * 10, R() * 3, 0, 7); g.fill(); }
-  // hex grid with jitter; 4 columns x 4 rows per tile (tileable because jitter is periodic)
-  const cols = 4, rows = 4, w = N / cols, h = N / rows; const J = []; for (let i = 0; i <= cols * 2 + 2; i++) { J.push([]); for (let j = 0; j <= rows * 2 + 2; j++) J[i].push([(R() - 0.5) * 18, (R() - 0.5) * 18]); }
-  const jit = (i, j) => J[((i % (cols * 2)) + cols * 2) % (cols * 2)][((j % (rows * 2)) + rows * 2) % (rows * 2)];
-  const pt = (i, j) => { const x = i * w / 2, y = j * h / 2 + ((i % 2) ? h / 4 : 0); const d = jit(i, j); return [x + d[0], y + d[1]]; };
-  g.lineCap = 'round';
+  const W = 512, H = 444, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); const R = seeded(seed);
+  g.fillStyle = '#f4f3ef'; g.fillRect(0, 0, W, H);
+  for (let k = 0; k < 400; k++) { const v = 225 + R() * 25; g.fillStyle = `rgba(${v - 6},${v - 3},${v},0.35)`; g.beginPath(); g.ellipse(R() * W, R() * H, 4 + R() * 20, 3 + R() * 10, R() * 3, 0, 7); g.fill(); }
+  const s = W / (4 * Math.sqrt(3)), dx = Math.sqrt(3) * s, dy = 1.5 * s;
+  const hsh = (x, y) => { const X = Math.round(((x % W) + W) % W), Y = Math.round(((y % H) + H) % H); const v = Math.sin(X * 12.9898 + Y * 78.233) * 43758.5453; return v - Math.floor(v); };
+  g.lineCap = 'round'; g.lineJoin = 'round';
   for (let pass = 0; pass < 2; pass++) {
-    g.strokeStyle = pass ? 'rgba(255,255,255,0.95)' : 'rgba(150,160,175,0.55)'; g.lineWidth = pass ? 3 : 7;
-    for (let i = -1; i <= cols * 2 + 1; i++) for (let j = -1; j <= rows * 2 + 1; j++) {
-      if ((i + j) % 2) continue;
-      const a = pt(i, j), b = pt(i + 1, j), d = pt(i, j + 1);
-      for (const q of [b, d]) { g.beginPath(); g.moveTo(a[0] + (pass ? -1 : 1.5), a[1] + (pass ? -1.5 : 2)); g.lineTo(q[0] + (pass ? -1 : 1.5), q[1] + (pass ? -1.5 : 2)); g.stroke(); }
+    g.strokeStyle = pass ? 'rgba(255,255,255,1)' : 'rgba(96,108,130,0.85)'; g.lineWidth = pass ? 5 : 11;
+    const ox = pass ? -1.5 : 2, oy = pass ? -2 : 3;
+    for (let j = -1; j <= 5; j++) for (let i = -1; i <= 5; i++) {
+      const cx = i * dx + ((j % 2 + 2) % 2) * dx / 2, cy = j * dy;
+      for (let k = 0; k < 6; k++) {
+        const a1 = Math.PI / 6 + k * Math.PI / 3, a2 = a1 + Math.PI / 3;
+        const x1 = cx + Math.cos(a1) * s, y1 = cy + Math.sin(a1) * s, x2 = cx + Math.cos(a2) * s, y2 = cy + Math.sin(a2) * s;
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, w = (hsh(mx, my) - 0.5) * 14;
+        const nx = -(y2 - y1) / s, ny = (x2 - x1) / s;
+        g.beginPath(); g.moveTo(x1 + ox, y1 + oy); g.quadraticCurveTo(mx + nx * w + ox, my + ny * w + oy, x2 + ox, y2 + oy); g.stroke();
+      }
     }
   }
-  for (let k = 0; k < 2500; k++) { const v = 200 + R() * 55; g.fillStyle = `rgb(${v},${v},${v + 3})`; g.fillRect(R() * N, R() * N, 1.5, 1.5); }
+  for (let k = 0; k < 2500; k++) { const v = 200 + R() * 55; g.fillStyle = `rgb(${v},${v},${v + 3})`; g.fillRect(R() * W, R() * H, 1.5, 1.5); }
   return mkTex(c);
 }
 // salt block face: off-white with faint grey/beige strata lines (rainy-season layers)
 export function blockTexture(seed = 9) {
   const c = document.createElement('canvas'); c.width = 128; c.height = 128; const g = c.getContext('2d'); const R = seeded(seed);
-  g.fillStyle = '#efece4'; g.fillRect(0, 0, 128, 128);
+  g.fillStyle = '#f2ede2'; g.fillRect(0, 0, 128, 128);
   for (let y = 4; y < 128; y += 6 + R() * 10) { g.fillStyle = `rgba(${150 + R() * 40},${140 + R() * 40},${125 + R() * 30},${0.25 + R() * 0.35})`; g.fillRect(0, y, 128, 1 + R() * 3); }
   for (let k = 0; k < 500; k++) { const v = 215 + R() * 40; g.fillStyle = `rgba(${v},${v},${v},0.7)`; g.fillRect(R() * 128, R() * 128, 1.2, 1.2); }
-  g.strokeStyle = 'rgba(120,110,100,0.35)'; g.lineWidth = 3; g.strokeRect(1, 1, 126, 126);
+  g.strokeStyle = 'rgba(105,95,85,0.6)'; g.lineWidth = 7; g.strokeRect(0, 0, 128, 128);
   return mkTex(c);
 }
 // thick layered salt seen in a cut face (strata)
 export function strataTexture(seed = 13) {
   const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d'); const R = seeded(seed);
   g.fillStyle = '#ebe7dc'; g.fillRect(0, 0, 64, 256);
-  for (let y = 0; y < 256; y += 4 + R() * 14) { const v = R(); g.fillStyle = v < 0.3 ? 'rgba(120,105,90,0.45)' : v < 0.6 ? 'rgba(200,190,175,0.6)' : 'rgba(255,255,255,0.7)'; g.fillRect(0, y, 64, 1 + R() * 5); }
+  for (let y = 0; y < 256; y += 4 + R() * 14) { const v = R(); g.fillStyle = v < 0.3 ? 'rgba(110,95,80,0.75)' : v < 0.6 ? 'rgba(200,190,175,0.6)' : 'rgba(255,255,255,0.7)'; g.fillRect(0, y, 64, 1 + R() * 5); }
   return mkTex(c);
 }
