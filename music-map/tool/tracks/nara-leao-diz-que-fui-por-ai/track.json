@@ -1,0 +1,23 @@
+{
+  "title": "Diz Que Fui Por Ai",
+  "artist": "Nara Leão",
+  "label": "Elenco",
+  "year": "1964",
+  "genre": "Bossa Nova",
+  "country": "Brazil",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/65394415",
+  "video_url": "",
+  "_deezer_genres": [
+    "Brazilian Music"
+  ],
+  "_deezer_release_date": "1964-01-01",
+  "target": [
+    6426,
+    2255
+  ]
+}
