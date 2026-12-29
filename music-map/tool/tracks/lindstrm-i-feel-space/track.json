@@ -1,0 +1,25 @@
+{
+  "title": "I Feel Space",
+  "artist": "Lindstrøm",
+  "label": "Feedelity",
+  "year": "2005",
+  "genre": "Balearic",
+  "country": "Norway",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Neon reflections on a midnight fjord.",
+  "deezer_url": "https://www.deezer.com/track/581164962",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro",
+    "Dance",
+    "Disco"
+  ],
+  "_deezer_release_date": "2005-04-01",
+  "target": [
+    904,
+    1926
+  ]
+}
