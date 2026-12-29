@@ -1,0 +1,23 @@
+{
+  "title": "Perfect Day",
+  "artist": "Lou Reed",
+  "label": "RCA",
+  "year": "1972",
+  "genre": "Psychedelic",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/97081740",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "1972-11-08",
+  "target": [
+    168,
+    2898
+  ]
+}
