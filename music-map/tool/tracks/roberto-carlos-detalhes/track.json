@@ -1,0 +1,23 @@
+{
+  "title": "Detalhes",
+  "artist": "Roberto Carlos",
+  "label": "CBS",
+  "year": "1971",
+  "genre": "Folk",
+  "country": "Brazil",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/72317936",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1971-04-07",
+  "target": [
+    5619,
+    1854
+  ]
+}
