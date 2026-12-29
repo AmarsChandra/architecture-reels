@@ -1,0 +1,23 @@
+{
+  "title": "Cannonball",
+  "artist": "The Breeders",
+  "label": "4AD",
+  "year": "1993",
+  "genre": "Indie Pop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/378817711",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "1993-08-10",
+  "target": [
+    828,
+    2958
+  ]
+}
