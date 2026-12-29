@@ -1,0 +1,23 @@
+{
+  "title": "St. Thomas",
+  "artist": "Sonny Rollins",
+  "label": "Prestige",
+  "year": "1956",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4229026",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2011-03-07",
+  "target": [
+    6449,
+    1428
+  ]
+}
