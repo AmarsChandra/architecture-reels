@@ -1,6 +1,6 @@
 # All videos
 
-506 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+507 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -483,6 +483,7 @@
 | [Vancouver House](videos/vancouver-house.mp4) | Vancouver | 2020 | 79 s | [source](buildings/vancouver-house/) |
 | [Vehicle Assembly Building](videos/vehicle-assembly-building.mp4) | Kennedy Space Center, Merritt Island, Florida | 1966 | 79 s | [source](buildings/vehicle-assembly-building/) |
 | [Venice (the city on wooden piles)](videos/venice.mp4) | Venice | c. 5th-17th century | 78 s | [source](buildings/venice/) |
+| [Vennesla Library and Culture House](videos/vennesla-library.mp4) | Vennesla | 2011 | 81 s | [source](buildings/vennesla-library/) |
 | [Vessel](videos/the-vessel.mp4) | New York | 2019 | 80 s | [source](buildings/the-vessel/) |
 | [Villa Girasole](videos/villa-girasole.mp4) | Marcellise (San Martino Buon Albergo), in the hills just east of Verona, Italy |  | 78 s | [source](buildings/villa-girasole/) |
 | [Villa Savoye](videos/villa-savoye.mp4) | Poissy, near Paris, France | 1931 | 67 s | [source](buildings/villa-savoye/) |

@@ -451,7 +451,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S8 the steel pile shrinks
   dir.add({ t0: T0(8), from: { pos: [-12, 20, 66], look: [-42, 7, 28] }, to: { pos: [-22, 15, 54], look: [-42, 6, 28] }, drift: 0.25 });
   // S9 sun then rain, orbiting a group on the deck
-  dir.add({ t0: T0(9), orbit: { center: [20, Y + 1.2, 0], radius: 3.4, radius2: 2.6, height: 0.6, height2: 0.4, a0: 2.2, a1: 0.6, lookY: 0.3 }, push: 0 });
+  dir.follow(T0(9), (t, u) => { const x = lerp(6, 10, ease.cruise(u)); return { pos: [x, Y + 1.8, 0.3 + 0.4 * Math.sin(t * 1.5)], look: [x + 12, Y + 1.6, -0.2] }; });
   // S10 canopy panels flip in overhead
   dir.follow(T0(10), (t, u) => {
     const x = lerp(-34, -14, ease.cruise(u));
@@ -472,7 +472,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(13), (t, u) => { const x = lerp(-128, -84, ease.cruise(u)); return { pos: [x, Y + 4.5, 15], look: [x + 16, Y + 1, -1] }; });
   // S14 night: track alongside the glowing outer helix
   dir.follow(T0(14), (t, u) => {
-    const x = lerp(-80, -30, ease.cruise(u));
+    const x = lerp(-60, -14, ease.cruise(u));
     return { pos: [x, AX_Y + 2, 13], look: [x + 14, AX_Y, 0] };
   });
   // S15 golden hero
