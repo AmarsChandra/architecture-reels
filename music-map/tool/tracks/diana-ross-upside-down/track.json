@@ -1,0 +1,23 @@
+{
+  "title": "Upside Down",
+  "artist": "Diana Ross",
+  "label": "Motown",
+  "year": "1980",
+  "genre": "Disco",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4677572",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2003-08-05",
+  "target": [
+    3675,
+    3424
+  ]
+}
