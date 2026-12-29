@@ -1,0 +1,23 @@
+{
+  "title": "Heavy Water/I'd Rather Be Sleeping",
+  "artist": "Grouper",
+  "label": "Type",
+  "year": "2008",
+  "genre": "Ambient",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Fog rolling down a pine hillside.",
+  "deezer_url": "https://www.deezer.com/track/64428756",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2007-04-30",
+  "target": [
+    1360,
+    1105
+  ]
+}
