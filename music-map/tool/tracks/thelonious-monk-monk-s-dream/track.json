@@ -1,0 +1,23 @@
+{
+  "title": "Monk's Dream",
+  "artist": "Thelonious Monk",
+  "label": "Columbia",
+  "year": "1963",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Late lamplight on an upright piano.",
+  "deezer_url": "https://www.deezer.com/track/2449970085",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2018-09-28",
+  "target": [
+    6845,
+    1453
+  ]
+}
