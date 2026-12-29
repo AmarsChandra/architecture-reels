@@ -1,0 +1,23 @@
+{
+  "title": "Refugees",
+  "artist": "Van Der Graaf Generator",
+  "label": "Charisma",
+  "year": "1970",
+  "genre": "Prog Rock",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3189584",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2005-05-30",
+  "target": [
+    1290,
+    1951
+  ]
+}
