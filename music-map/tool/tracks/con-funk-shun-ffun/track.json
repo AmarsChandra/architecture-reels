@@ -1,0 +1,23 @@
+{
+  "title": "Ffun",
+  "artist": "Con Funk Shun",
+  "label": "Mercury",
+  "year": "1977",
+  "genre": "Funk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1758878607",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "1995-04-11",
+  "target": [
+    2661,
+    909
+  ]
+}
