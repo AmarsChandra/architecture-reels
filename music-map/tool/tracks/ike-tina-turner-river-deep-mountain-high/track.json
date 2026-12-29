@@ -1,0 +1,23 @@
+{
+  "title": "River Deep - Mountain High",
+  "artist": "Ike & Tina Turner",
+  "label": "Philles",
+  "year": "1966",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/10214155",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2011-04-15",
+  "target": [
+    6685,
+    2125
+  ]
+}
