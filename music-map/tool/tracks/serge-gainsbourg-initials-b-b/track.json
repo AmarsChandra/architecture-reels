@@ -1,0 +1,23 @@
+{
+  "title": "Initials B.B.",
+  "artist": "Serge Gainsbourg",
+  "label": "Philips",
+  "year": "1968",
+  "genre": "Yé-yé",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/119874072",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1968-01-01",
+  "target": [
+    2254,
+    2466
+  ]
+}
