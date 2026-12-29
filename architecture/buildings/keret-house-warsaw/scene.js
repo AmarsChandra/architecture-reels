@@ -210,7 +210,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { bath.position.set(0, Y2, -1.2); const w = 2 * hh(-1.2) - 2 * WT - 0.06;
     kit.box(bath, [w, 2.1, 0.06], 0, [0, 0, -0.75], { material: kit.mat(0x9fd0d8) }); kit.box(bath, [0.4, 0.42, 0.5], 0xffffff, [0.15, 0, -0.2]); kit.box(bath, [0.34, 0.15, 0.3], 0xffffff, [-0.2, 0.85, 0.3]);
     kit.box(bath, [0.06, 0.6, 0.06], 0xb0b6bc, [-0.2, 1.7, 0.4]); }
-  const tank = new THREE.Group(); house.add(tank); tank.position.set(0.05, Y2, -4.6);
+  const tank = new THREE.Group(); house.add(tank); tank.position.set(0.05, Y2, -6.0);
   { const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 1.4, 16, 1, true), new THREE.MeshStandardMaterial({ color: 0xd8e6ee, transparent: true, opacity: 0.45, side: THREE.DoubleSide })); sh.position.y = 0.7; tank.add(sh); }
   const tankWater = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 1, 16), kit.mat(0x2f8fd0, { emissive: 0x0a3a6a, emissiveIntensity: 0.5 })); tankWater.position.y = 0.05; tank.add(tankWater);
   // living room props on the stair flap
@@ -241,7 +241,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const ring = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.018, 6, 20), kit.mat(0xff7a1a)); ring.rotation.x = Math.PI / 2; ring.position.z = 0.18; hoop.add(ring);
     kit.box(hoop, [0.5, 0.36, 0.03], 0xffffff, [0, -0.05, 0], { center: true }); kit.box(hoop, [0.2, 0.15, 0.035], 0xff7a1a, [0, 0.02, 0.0], { center: true });
     const net = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.09, 0.2, 10, 1, true), new THREE.MeshStandardMaterial({ color: 0xffffff, wireframe: true })); net.position.set(0, -0.1, 0.18); hoop.add(net); }
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 10), kit.mat(0xe8742a)); scene.add(ball); ball.visible = false;
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), kit.mat(0xff7a1a, { emissive: 0x7a2a00, emissiveIntensity: 0.8 })); scene.add(ball); ball.visible = false;
   const GSF = 0.62, GUSF = V3(0.9, 0.035, 0.9);
 
   // ---------------- overlays ----------------
@@ -374,7 +374,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     ladder.visible = interiorOn;
     ladM.emissiveIntensity = t >= T0(11) && t < T0(12) ? 0.9 * prog(t, tLadder, 0.3) * (0.7 + 0.3 * Math.sin(t * 8)) : 0;
     const bedK = t < T0(11) ? 0 : prog(t, tBed, 0.6, ease.back);
-    bed.visible = bedK > 0.001; bed.position.set(lerp(2.4, 0.02, bedK), Y2, -6.75);
+    bed.visible = bedK > 0.001; bed.position.set(lerp(2.4, 0.02, bedK), Y2, -4.35);
     const kitK = t < T0(14) ? 0 : prog(t, tKit, 0.45, ease.back); kitchen.visible = kitK > 0.001; kitchen.scale.setScalar(Math.max(0.01, kitK));
     const bathK = t < T0(14) ? 0 : prog(t, tBath, 0.45, ease.back); bath.visible = bathK > 0.001; bath.scale.setScalar(Math.max(0.01, bathK));
     const tankK = t < T0(14) ? 0 : prog(t, tWater - 0.3, 0.35, ease.back); tank.visible = tankK > 0.001; tank.scale.setScalar(Math.max(0.01, tankK));
@@ -516,7 +516,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     { t: tFold + 0.7, type: 'thud' }, { t: tGlow + 0.6, type: 'ding' }, { t: tShot1 + FLY, type: 'ding' }, { t: tShot2 + FLY, type: 'ding' }, { t: tArt, type: 'thud' });
 
   scene.updateMatrixWorld(true);
-  { const [dx, dz] = camDirF(END); if (!kit.isClear(occ, [GUSF.x + dx * 5.05, GUSF.y + 1.2, GUSF.z + dz * 4.45], [GUSF.x, GUSF.y + 0.4, GUSF.z], 0.5)) console.error('keret: blocked final view'); }
+  { const [dx, dz] = camDirF(END); if (!kit.isClear(occ, [GUSF.x + dx * 5.05, GUSF.y + 1.2, GUSF.z + dz * 5.05], [GUSF.x, GUSF.y + 0.4, GUSF.z], 0.5)) console.error('keret: blocked final view'); }
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };

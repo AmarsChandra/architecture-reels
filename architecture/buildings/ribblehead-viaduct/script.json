@@ -1,0 +1,84 @@
+{
+ "slug": "ribblehead-viaduct",
+ "title": "How the Ribblehead Viaduct was designed",
+ "sentences": [
+  {
+   "text": "You need to carry a railway across a bare, boggy moor, thirty two metres above the ground.",
+   "visual": "fast low hook skimming over heather and bog pools toward the empty valley, a red 32 m pole shoots up"
+  },
+  {
+   "text": "So you start cheap, piling a huge earth bank straight across.",
+   "visual": "tipper wagons dump earth, an embankment grows across the moor"
+  },
+  {
+   "text": "Small problem. The ground is soft, wet peat, and a bank that heavy would sink right in.",
+   "visual": "embankment sags and sinks into the dark peat, bubbles, SINKING label"
+  },
+  {
+   "text": "Easy fix. You build a viaduct instead, twenty four stone arches, about four hundred metres long.",
+   "visual": "arches pop up one by one across the moor, labels 24 arches and 400 m"
+  },
+  {
+   "text": "Trouble is, a pier on peat would lean like a fence post in mud.",
+   "visual": "cutaway: a lone pier on peat tilts over"
+  },
+  {
+   "text": "So from eighteen seventy, workers dig up to seven and a half metres down, to solid rock.",
+   "visual": "cutaway ground section: shaft digs down through peat and clay to grey bedrock, workers and buckets, 7.5 m label"
+  },
+  {
+   "text": "Each pier starts on limestone bedrock, then climbs in big blocks of local stone.",
+   "visual": "stone blocks stack up from the bedrock into a pier, a crane swings blocks"
+  },
+  {
+   "text": "By eighteen seventy four, brick lined arches about fourteen metres wide leap between them.",
+   "visual": "timber centring, red brick arch ring closes over it, 14 m span label"
+  },
+  {
+   "text": "But here's the twist. Arches lean on each other, so if one fell, the next could follow, all down the line.",
+   "visual": "x-ray test: one arch drops and the neighbours tip one after another, red push arrows"
+  },
+  {
+   "text": "So every sixth pier is built much thicker, a so called king pier.",
+   "visual": "three king piers swell wider and glow gold, KING PIER labels"
+  },
+  {
+   "text": "If an arch ever fails, only its group of six comes down.",
+   "visual": "rerun test: a section of six falls but stops at the king piers"
+  },
+  {
+   "text": "Now the fun part. The wind here is so fierce, it reportedly blew new cars off a freight train.",
+   "visual": "wind streaks, freight train on the deck, a car on a wagon lifts off and tumbles away"
+  },
+  {
+   "text": "Meanwhile, Gus climbs a king pier and crowns himself king of the moor.",
+   "visual": "Gus on the parapet above a king pier puts on a tiny gold crown, cape, fanfare"
+  },
+  {
+   "text": "His loyal subjects bow their heads deeply, and keep eating grass.",
+   "visual": "flock of sheep below lower their heads; reveal they are just grazing, Gus deflates"
+  },
+  {
+   "text": "By the nineteen eighties, rain had soaked the piers, and the line was nearly closed.",
+   "visual": "rain, piers darken with damp streaks, a CLOSED barrier swings across the track"
+  },
+  {
+   "text": "But thousands of people campaigned, and in nineteen eighty nine, the line was saved.",
+   "visual": "crowd of people with blank placards gathers under the arches, barrier lifts, 1989 label"
+  },
+  {
+   "text": "For the grand finale, the viaduct was repaired, and trains still cross the windswept moor.",
+   "visual": "scaffold comes off a pier, passenger train crosses the whole viaduct, orbit"
+  },
+  {
+   "text": "And that, my friend, is how you design the Ribblehead Viaduct in the Yorkshire Dales.",
+   "visual": "golden hour hero shot with the mountain behind, title label",
+   "say": "And that, my friend, is how you design the Ribble head Viaduct in the Yorkshire Dales."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the parapet with the arches behind, camera moves in",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

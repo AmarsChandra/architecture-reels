@@ -1,0 +1,22 @@
+{
+ "building": "Siheyuan (traditional Beijing courtyard house)",
+ "city": "Beijing",
+ "architect": "traditional, anonymous builders",
+ "year": null,
+ "facts": [
+  {"claim": "Beijing climate: hot, humid summers (July mean about 27 C) and cold, dry winters (January mean about -3 C); in winter cold, dry currents from the northwest (Siberian/Mongolian high) prevail; dust from the Gobi and Mongolian deserts blows in, especially in spring", "source": "https://www.climatestotravel.com/climate/china/beijing ; https://en.climate-data.org/asia/china/beijing/beijing-134/ ; https://www.chinahighlights.com/beijing/weather.htm"},
+  {"claim": "A siheyuan is a courtyard surrounded by buildings on all four sides (si = four, he = enclose, yuan = courtyard): a main house on the north, side houses (xiangfang) on the east and west, and a reverse-facing house (daozuofang) on the south whose back wall is on the lane", "source": "https://en.wikipedia.org/wiki/Siheyuan ; https://raider.pressbooks.pub/chineseculture/chapter/5-residential-buildings/", "value": 4},
+  {"claim": "Rooms open onto the courtyard with large windows; the outer walls facing the lane have no or only small high windows, and the front gate is usually the only opening to the outside; privacy was a main concern", "source": "https://raider.pressbooks.pub/chineseculture/chapter/5-residential-buildings/ ; https://www.thehistoryofart.org/architecture/building-types/siheyuan/"},
+  {"claim": "Outer walls are grey brick; north/northwest walls are built high to shelter the inner buildings from the harsh winter winds of northern China", "source": "https://en.wikipedia.org/wiki/Siheyuan ; https://depts.washington.edu/chinaciv/home/3intrhme.htm"},
+  {"claim": "The building on the north side facing south is the main house (zhengfang), the largest, home of the head of the family; it gets the most sunlight and is sheltered from the wind", "source": "https://en.wikipedia.org/wiki/Siheyuan ; https://repository.kulib.kyoto-u.ac.jp/dspace/bitstream/2433/276496/1/ciasdp116_43.pdf"},
+  {"claim": "Beijing latitude about 39.9 N. Noon sun altitude at the winter solstice: 90 - 39.9 - 23.44 = 26.7, about 27 degrees", "source": "derived from Beijing latitude (https://en.wikipedia.org/wiki/Beijing) and axial tilt 23.44", "value": 27, "derived": true},
+  {"claim": "Noon sun altitude at the summer solstice in Beijing: 90 - 39.9 + 23.44 = 73.5 degrees, i.e. past 70 degrees", "source": "derived from Beijing latitude and axial tilt 23.44", "value": 70, "derived": true},
+  {"claim": "Overhanging eaves block the steep rays of the summer sun while the low winter sun reaches into the south-facing rooms", "source": "https://raider.pressbooks.pub/chineseculture/chapter/5-residential-buildings/ ; https://en.wikipedia.org/wiki/Siheyuan"},
+  {"claim": "Nearly all siheyuan had their main buildings and gates facing south, so a majority of hutongs run from east to west; hutongs are alleys formed by lines of siheyuan", "source": "https://en.wikipedia.org/wiki/Hutong"},
+  {"claim": "The main gate is usually placed at the southeastern corner of the house, not on the central axis", "source": "https://en.wikipedia.org/wiki/Siheyuan ; https://www.travelchinaguide.com/cityguides/beijing/hutong/yard.htm"},
+  {"claim": "Just inside the gate stands a screen wall (yingbi) that blocks the view into the courtyard and preserves privacy; visitors walk around it", "source": "https://raider.pressbooks.pub/chineseculture/chapter/5-residential-buildings/ ; https://en.wikipedia.org/wiki/Spirit_screen"},
+  {"claim": "The courtyard is the family's shared outdoor space: owners plant trees and flowers (pomegranate trees are a favourite), keep goldfish in large bowls/tanks and keep birds", "source": "https://www.chinatravel.com/guide/siheyuan ; https://www.travelchinaguide.com/cityguides/beijing/hutong/yard.htm"},
+  {"claim": "The word hutong first appeared in the Yuan dynasty, when the capital Dadu was laid out from 1267 with courtyard houses along its lanes; 2026 - 1267 = 759, so over 700 years", "source": "https://en.wikipedia.org/wiki/Hutong ; https://en.wikipedia.org/wiki/Khanbaliq", "value": 700, "derived": true},
+  {"claim": "Xiangqi (Chinese chess) is a popular pastime in Beijing's hutongs and courtyards", "source": "https://english.visitbeijing.com.cn/article/47ONO3YGLKU"}
+ ]
+}

@@ -1,4 +1,4 @@
-// MOSE barrier helpers. mergeItems/house/islandItems/vaporetto copied from venice/lib.js; withFollow/movRod/setRod/ship/waveWater/placeHud copied from thames-barrier/lib.js (copied, not imported). Gate builder is new.
+// MOSE barrier helpers. mergeItems/house/islandItems/vaporetto copied from venice/lib.js; withFollow/movRod/setRod/ship/waveWater/rain/placeHud copied from thames-barrier/lib.js (copied, not imported). Gate builder is new.
 import * as THREE from 'three';
 // ---- merge many boxes / geometries into one vertex-coloured mesh ----
 // item: {s:[w,h,d], p:[x,y,z] (bottom centre), c:hex, rx, ry, rz}  or  {geo, p, c, rx, ry, rz} (geo is centred as given)
@@ -169,4 +169,24 @@ export function placeHud(cam, sprite, nx, ny, hFrac, k = 1, dist = 20) {
   const b = sprite.userData.hudBase || (sprite.userData.hudBase = sprite.scale.clone().divideScalar(sprite.scale.y));
   const s = Math.max(0.001, hFrac * 2 * th * k);
   sprite.scale.copy(b).multiplyScalar(s); sprite.visible = k > 0.001;
+}
+// Rain streaks around the camera (instanced). update(t, camPos, k) k=0..1 intensity.
+export function rain(parent, n, rng) {
+  const geo = new THREE.BoxGeometry(0.12, 3.6, 0.12);
+  const mat = new THREE.MeshBasicMaterial({ color: 0xf2f6fa, transparent: true, opacity: 0.8, fog: false });
+  const im = new THREE.InstancedMesh(geo, mat, n); im.frustumCulled = false; parent.add(im);
+  const r = rng(99), seeds = Array.from({ length: n }, () => {
+    let sx = r() * 2 - 1, sz = r() * 2 - 1; const d = Math.hypot(sx, sz); if (d < 0.4) { const k = 0.4 / Math.max(d, 1e-3); sx *= k; sz *= k; }
+    return [sx, r(), sz, 30 + r() * 20]; });
+  const o = new THREE.Object3D();
+  im.userData.update = (t, c, k) => {
+    im.visible = k > 0.02; if (!im.visible) return;
+    seeds.forEach(([sx, sy, sz, v], i) => {
+      const y = 30 - ((sy * 60 + t * v) % 60);
+      o.position.set(c.x + sx * 45, c.y + y, c.z + sz * 45); o.rotation.set(0.25, 0, 0.12);
+      o.scale.setScalar(i < n * k ? 1 : 0.0001); o.updateMatrix(); im.setMatrixAt(i, o.matrix);
+    });
+    im.instanceMatrix.needsUpdate = true;
+  };
+  return im;
 }

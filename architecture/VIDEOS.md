@@ -1,6 +1,6 @@
 # All videos
 
-536 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+537 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -252,6 +252,7 @@
 | [Kolmanskop](videos/kolmanskop.mp4) | near Lüderitz, Namibia | 1908 | 79 s | [source](buildings/kolmanskop/) |
 | [Kowloon Walled City](videos/kowloon-walled-city.mp4) | Hong Kong | 1993 | 77 s | [source](buildings/kowloon-walled-city/) |
 | [Krzywy Domek (Crooked House)](videos/krzywy-domek.mp4) | Sopot | 2004 | 69 s | [source](buildings/krzywy-domek/) |
+| [Krämerbrücke (Merchants' Bridge)](videos/kraemerbruecke-erfurt.mp4) | Erfurt, Germany | 1325 | 80 s | [source](buildings/kraemerbruecke-erfurt/) |
 | [Ksar Ouled Soltane](videos/ksar-ouled-soltane.mp4) | near Tataouine, Tataouine Governorate, southern Tunisia | oldest courtyard usually dated to the 15th century; second courtyard 19th century | 81 s | [source](buildings/ksar-ouled-soltane/) |
 | [Kuelap (Kuélap), walled settlement of the Chachapoya](videos/kuelap-fortress.mp4) | Amazonas region, northern Peru (above the Utcubamba valley, near Chachapoyas) | earliest dates around AD 500 (main entrance); most construction around AD 800 and later | 77 s | [source](buildings/kuelap-fortress/) |
 | [Kunsthaus Graz](videos/kunsthaus-graz.mp4) | Graz | 2003 | 81 s | [source](buildings/kunsthaus-graz/) |

@@ -1,0 +1,89 @@
+{
+ "slug": "beijing-siheyuan",
+ "title": "How the Beijing siheyuan courtyard house was designed",
+ "sentences": [
+  {
+   "text": "Your family needs a Beijing home, with baking summers, icy winds, and noisy, dusty lanes.",
+   "visual": "fast low run down a busy hutong lane: bikes, a cart, vendors, dust swirling, sun shimmer"
+  },
+  {
+   "text": "So you start simple, with one house in the middle and windows on every side.",
+   "visual": "a plain house pops up on an empty walled plot, windows on all four sides"
+  },
+  {
+   "text": "Small problem. Winter wind from the north blows grit through those windows.",
+   "visual": "snow and dust streaks blast from the north through the windows, family inside shivers"
+  },
+  {
+   "text": "And everyone walking down the lane can look straight into your living room.",
+   "visual": "passers-by in the lane stop and stare through the windows, label NO PRIVACY"
+  },
+  {
+   "text": "Here's the twist. Turn the whole house inside out, and hide it from the street.",
+   "visual": "the house splits into four pieces that slide out to the edges of the plot"
+  },
+  {
+   "text": "Four buildings wrap around a square courtyard, and every window faces in.",
+   "visual": "four buildings settle around the courtyard, windows glow on the inner faces, label 4 SIDES"
+  },
+  {
+   "text": "Toward the lane, you show nothing but plain grey brick, with no windows at all.",
+   "visual": "camera in the lane: blank grey brick wall rises, label BLANK WALL"
+  },
+  {
+   "text": "Now the wind skims over the roofs, and the street noise stays outside.",
+   "visual": "wind streaks pass over the roofs, courtyard calm, noise rings bounce off the wall"
+  },
+  {
+   "text": "Trouble is, the buildings aren't equal. Which one gets the best spot?",
+   "visual": "top view: four buildings highlight one by one, question mark"
+  },
+  {
+   "text": "Easy fix. The main hall goes on the north side, facing south.",
+   "visual": "north hall grows taller, compass arrow, label MAIN HALL"
+  },
+  {
+   "text": "In midwinter, the noon sun is only twenty-seven degrees up, so it reaches deep inside.",
+   "visual": "low winter sun beam slides deep into the hall, label 27°"
+  },
+  {
+   "text": "But summer sun climbs past seventy degrees, and deep eaves keep it off the floor.",
+   "visual": "sun rises high, eaves extend, shadow line pulls back to the door, label 70°+"
+  },
+  {
+   "text": "Since every house faces south, most lanes, the hutongs, run east to west.",
+   "say": "Since every house faces south, most lanes, the hoo-tongs, run east to west.",
+   "visual": "pull up to a grid of courtyards along east-west lanes, label EAST-WEST"
+  },
+  {
+   "text": "Now the gate. Not in the middle, but tucked into the southeast corner.",
+   "visual": "gate slides from the centre of the south wall to the southeast corner, label SE CORNER"
+  },
+  {
+   "text": "Just inside, a screen wall blocks the view, so passers-by see only bricks.",
+   "visual": "screen wall rises behind the gate; a passer-by looks in and sees only the wall"
+  },
+  {
+   "text": "Now the fun part. The courtyard becomes your outdoor room, with trees, goldfish and birds.",
+   "visual": "courtyard fills with pomegranate tree, goldfish bowls, family, birds flitting"
+  },
+  {
+   "text": "Gus the pigeon challenges grandpa to Chinese chess, scatters every piece, and declares victory.",
+   "visual": "Gus at a little table under the tree vs grandpa; Gus flaps, pieces fly, he struts across the board, bubble I WIN!"
+  },
+  {
+   "text": "For the grand finale, homes like this have lined Beijing's lanes for over seven hundred years.",
+   "visual": "golden hour sweep over rows of courtyard houses and lanes, label 700+ YEARS"
+  },
+  {
+   "text": "And that, my friend, is how you design a siheyuan courtyard house in Beijing.",
+   "say": "And that, my friend, is how you design a suh-huh-yoo-en courtyard house in Beijing.",
+   "visual": "golden hero shot of the courtyard house, title SIHEYUAN"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on the courtyard paving by the tree, Next? bubble"
+  }
+ ]
+}
