@@ -1,0 +1,23 @@
+{
+  "title": "Tick Of The Clock",
+  "artist": "Chromatics",
+  "label": "Italians Do It Better",
+  "year": "2007",
+  "genre": "Synth-pop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Tail lights pulsing on an empty freeway.",
+  "deezer_url": "https://www.deezer.com/track/882602352",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro"
+  ],
+  "_deezer_release_date": "2007-08-28",
+  "target": [
+    116,
+    1073
+  ]
+}
