@@ -7,7 +7,7 @@
    "visual": "fast low chase along busy Avenida Paulista traffic to an open lookout terrace, the valley and skyline opening up beyond"
   },
   {
-   "text": "This is Avenida Paulista in São Paulo, and the land comes with one rule: keep the valley view open.",
+   "text": "This is Avenida Paulista in São Paulo, and the land has one rule: keep the valley view open.",
    "visual": "crane up over the empty lookout with people at the railing, label AVENIDA PAULISTA, label VIEW STAYS OPEN"
   },
   {
@@ -23,7 +23,7 @@
    "visual": "the block rises, dimension bar 8 m, valley visible underneath"
   },
   {
-   "text": "Trouble is, a forest of columns underneath would clutter the square and block the view.",
+   "text": "Trouble is, extra columns underneath would clutter the square and block the view.",
    "visual": "many grey columns pop in under the box, cluttering the view, label TOO MANY COLUMNS"
   },
   {
@@ -31,7 +31,7 @@
    "visual": "columns drop away, four big pillars rise at the ends"
   },
   {
-   "text": "Across them you lay two giant concrete beams, and hang the museum box from them.",
+   "text": "Across them you lay two giant concrete beams, and hang the box from them.",
    "visual": "two long beams slide across the pillar tops, the box hangs from them on tie rods"
   },
   {
@@ -44,18 +44,19 @@
   },
   {
    "text": "So the beams are prestressed, with steel cables pulled tight inside the concrete.",
-   "visual": "x-ray of a beam: glowing cables tighten and the beam straightens"
+   "visual": "x-ray of a beam: glowing cables tighten and the beam straightens",
+   "say": "So the beams are pre-stressed, with steel cables pulled tight inside the concrete."
   },
   {
    "text": "Underneath, you get a free, shaded square for markets, concerts and people.",
    "visual": "market stalls pop up, a little stage, crowd fills the square under the box"
   },
   {
-   "text": "Now the fun part. Inside, you skip the walls: one big open gallery.",
+   "text": "Now the fun part. Inside, you skip the walls, for one big open gallery.",
    "visual": "cutaway into the box: a long open room, walls slide away"
   },
   {
-   "text": "Each painting stands on a sheet of glass, set in a concrete block, so it seems to float.",
+   "text": "Each painting stands on glass, set in a concrete block, so it seems to float.",
    "visual": "rows of glass easels pop up across the floor, paintings hovering"
   },
   {
@@ -63,12 +64,12 @@
    "visual": "orbit around one easel to see the label on the back"
   },
   {
-   "text": "Gus volunteers as goalkeeper in the square, dives dramatically, and the ball rolls slowly past him.",
-   "say": "Gus volunteers as goalkeeper in the square, dives dramatically... and the ball rolls slowly past him.",
+   "text": "Gus plays goalkeeper in the square, dives dramatically, and the ball rolls slowly past him.",
+   "say": "Gus plays goalkeeper in the square, dives dramatically... and the ball rolls slowly past him.",
    "visual": "kids kick a ball, Gus dives one way, the ball trickles past on the other side between two cones"
   },
   {
-   "text": "For the grand finale, years after the nineteen sixty eight opening, the beams were painted red, the colour the architect always wanted.",
+   "text": "For the grand finale, years after it opened in nineteen sixty eight, the beams went red, just as the architect always wanted.",
    "visual": "golden hour, the grey beams and pillars flood red, label 1968"
   },
   {
