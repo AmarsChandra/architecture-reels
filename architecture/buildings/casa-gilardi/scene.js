@@ -116,7 +116,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   petals.frustumCulled = false; scene.add(petals);
   const petalD = []; { const r = rng(31); for (let k = 0; k < PET; k++) petalD.push({ a: r() * 6.28, d: 0.5 + r() * 3.6, ph: r(), sp: 0.12 + r() * 0.1, sw: r() * 6 }); }
   const _o = new THREE.Object3D();
-  const setPetals = (t, vis, c = TREE, sc = 1) => { petals.visible = vis; if (!vis) return; petalD.forEach((p, i) => { const u = (t * p.sp + p.ph) % 1; _o.position.set(c.x + (Math.cos(p.a + u * 1.5) * p.d + 0.3 * Math.sin(t * 2 + p.sw)) * sc, 8.5 * (1 - u) + 0.05, c.z + Math.sin(p.a + u * 1.5) * p.d * sc * 0.6); _o.rotation.set(t * 2 + p.sw, t * 1.3 + p.sw, 0); _o.updateMatrix(); petals.setMatrixAt(i, _o.matrix); }); petals.instanceMatrix.needsUpdate = true; };
+  const setPetals = (t, vis, c = TREE, sc = 1) => { petals.visible = vis; if (!vis) return; petalD.forEach((p, i) => { const u = (t * p.sp + p.ph) % 1; _o.position.set(c.x + (Math.cos(p.a + u * 1.5) * p.d + 0.3 * Math.sin(t * 2 + p.sw)) * sc, 8.5 * (1 - u) + 0.05, c.z + Math.sin(p.a + u * 1.5) * p.d * (sc > 1 ? 0.45 : 1)); _o.rotation.set(t * 2 + p.sw, t * 1.3 + p.sw, 0); _o.updateMatrix(); petals.setMatrixAt(i, _o.matrix); }); petals.instanceMatrix.needsUpdate = true; };
   // the clients who love the tree (S3)
   const clients = [0xd9a441, 0x2f4f7a].map((c, k) => ({ p: local(kit, scene, [0, 0, 0], c, 1), ph: k * Math.PI }));
   // light shafts in the courtyard (S5)
@@ -224,7 +224,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const head = headPivot(gus);
   const wings = gus.children.filter(c => c.userData.side);
   const GI = V3(2.4, 0, -8.85), GSI = 0.5, GSF = 1.4, GUSF = V3(-1.2, 0.15, 19.9);
-  const desk = new THREE.Group(); desk.position.set(GI.x, 0, GI.z - 0.5); back.add(desk); desk.visible = false;
+  const desk = new THREE.Group(); desk.position.set(GI.x + 0.6, 0, GI.z - 0.3); back.add(desk); desk.visible = false;
   kit.box(desk, [0.9, 0.05, 0.36], 0x8a6a4a, [0, 0.55, 0]); for (const [x, z] of [[-0.4, -0.14], [0.4, -0.14], [-0.4, 0.14], [0.4, 0.14]]) kit.box(desk, [0.05, 0.55, 0.05], 0x5a4030, [x, 0, z]);
   kit.box(desk, [0.32, 0.03, 0.42], 0x9a6a3a, [0.12, 0.6, 0.02]); kit.box(desk, [0.28, 0.02, 0.36], 0xffffff, [0.12, 0.63, 0.02]);
   const stamp = new THREE.Group(); desk.add(stamp); kit.box(stamp, [0.14, 0.08, 0.14], 0x30343a, [0, 0, 0]); kit.box(stamp, [0.05, 0.16, 0.05], 0x8a6a4a, [0, 0.08, 0]);
@@ -380,7 +380,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const fk = t < tFly ? 0 : prog(t, tFly, 1.1, ease.inOut);
       const p = GI.clone().lerp(top, fk); p.y += Math.sin(fk * Math.PI) * 1.4;
       gus.position.copy(p);
-      gus.rotation.y = fk >= 1 ? -1.7 + 0.15 * Math.sin(t * 1.5) : Math.PI / 2 - 0.6;
+      gus.rotation.y = fk >= 1 ? -1.7 + 0.15 * Math.sin(t * 1.5) : Math.PI / 2 - 1.2;
       if (fk > 0 && fk < 1) { gus.userData.flap(t, true); }
       else fold();
       if (t < tFly) { head.rotation.z = t < tHire ? -0.15 + 0.12 * Math.sin(t * 5) : 0.35 * Math.abs(Math.sin(t * 9)); head.rotation.x = 0.2 * Math.sin(t * 2.7); }
@@ -399,7 +399,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const finalA = t => lerp(0.7, -0.35, clamp((t - T0(18)) / (END - T0(18))));
+  const finalA = t => lerp(0.85, -0.45, clamp((t - T0(18)) / (END - T0(18))));
   const camDirF = t => { const a = finalA(t); return [Math.sin(a), Math.cos(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 
@@ -419,7 +419,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S0 hook
     .follow(0, (t, u) => { const k = ease.out(clamp(u * 1.0)); const kk = clamp(0.55 * u + 0.45 * k); return { pos: P(hookP.getPoint(kk)), look: P(hookL.getPoint(Math.min(1, kk + 0.05))) }; }, { fov: 66 })
     // S1-S2 tree falls, the long box slides in; rise to a top-down view as the middle goes dark
-    .follow(T0(1), (t, u) => { const k = clamp((t - T0(1)) / (T1(2) - T0(1))), e = ease.inOut(k); const a = lerp(0.5, -0.7, e);
+    .follow(T0(1), (t, u) => { const k = clamp((t - T0(1)) / (T1(2) - T0(1))), e = ease.inOut(k); const a = lerp(0.5, -1.2, e);
       return { pos: [Math.sin(a) * lerp(26, 6, e), lerp(14, 52, e), lerp(2, 0, e) + Math.cos(a) * lerp(26, 6, e)], look: [0, lerp(3, 0, e), lerp(0, -1, e)] }; }, { fov: 62 })
     // S3 close on the tree springing back, clients circling
     .follow(T0(3), (t, u) => { const a = lerp(0.5, -1.1, u), r = lerp(5.2, 4.6, u); return { pos: [TREE.x + Math.sin(a) * r, lerp(2.4, 4.2, u), TREE.z + Math.cos(a) * r], look: [TREE.x, lerp(3.5, 5.0, u), TREE.z] }; }, { fov: 66 })
@@ -436,24 +436,24 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S9 out of the corridor into the dining room, the pool ahead
     .follow(T0(9), (t, u) => ({ pos: [lerp(-3.7, -2.7, u), lerp(1.8, 2.1, u), lerp(-3.2, -8.4, u)], look: [lerp(-3.7, 1.2, u), lerp(1.6, 1.4, u), lerp(-10, -14.5, u)] }), { fov: 68 })
     // S10 overhead, roof off: the room sits at the back, far from the street
-    .follow(T0(10), (t, u) => ({ pos: [lerp(17, 5, u), lerp(22, 30, u), lerp(27, 5, u)], look: [0, 0, lerp(-4, -10, u)] }), { fov: 60 })
+    .follow(T0(10), (t, u) => ({ pos: [lerp(19, 3, u), lerp(20, 27, u), lerp(29, 0, u)], look: [0, 0, lerp(-4, -10, u)] }), { fov: 60 })
     // S11 inside, tilt up to the hidden slot
-    .follow(T0(11), (t, u) => ({ pos: [lerp(-3.5, -2.6, u), lerp(1.6, 1.4, u), lerp(-7.0, -8.6, u)], look: [lerp(0, 0.5, u), lerp(2.2, 5.2, ease.inOut(u)), lerp(-14, -16.8, u)] }), { fov: 70 })
+    .follow(T0(11), (t, u) => ({ pos: [lerp(-3.8, -1.4, u), lerp(1.6, 1.4, u), lerp(-6.9, -9.0, u)], look: [lerp(0, 0.5, u), lerp(2.2, 5.2, ease.inOut(u)), lerp(-14, -16.8, u)] }), { fov: 70 })
     // S12-S13 the column rises; then a low orbit at water level
     .follow(T0(12), (t, u) => {
       const a0 = 0.9, r0 = 2.8, start = V3(COL.x + Math.sin(a0) * r0, 0.35, COL.z + Math.cos(a0) * r0);
       if (t < T0(13)) { const k = ease.cruise(clamp((t - T0(12)) / (T0(13) - T0(12)))); const p = V3(4.0, 2.4, -7.2).lerp(start, k); return { pos: P(p), look: [COL.x, lerp(1.2, 2.0, k), COL.z] }; }
-      const k = clamp((t - T0(13)) / (T0(14) - T0(13))), a = lerp(a0, -0.7, ease.cruise(k));
+      const k = clamp((t - T0(13)) / (T0(14) - T0(13))), a = lerp(a0, -2.0, ease.cruise(k));
       return { pos: [COL.x + Math.sin(a) * r0, lerp(0.35, 0.6, k), COL.z + Math.cos(a) * r0], look: [COL.x, lerp(2.0, 3.0, k), COL.z] };
     }, { fov: 70 })
     // S14 the job interview, then Gus flies to the top of the column
-    .follow(T0(14), (t, u) => { const fk = t < tFly ? 0 : prog(t, tFly, 1.1, ease.inOut); return { pos: [lerp(4.55, 4.3, u), lerp(1.8, 2.4, fk), lerp(-6.55, -7.0, u)], look: [lerp(1.9, COL.x + 0.2, fk), lerp(1.2, 3.8, fk), lerp(-10.8, -13.2, fk)] }; }, { fov: 52 })
+    .follow(T0(14), (t, u) => { const fk = t < tFly ? 0 : prog(t, tFly, 1.1, ease.inOut); return { pos: [lerp(4.55, 3.5, u), lerp(1.8, 2.4, fk), lerp(-6.55, -7.4, u)], look: [lerp(1.9, COL.x + 0.2, fk), lerp(1.2, 3.8, fk), lerp(-10.8, -13.2, fk)] }; }, { fov: 52 })
     // S15 time-lapse: the light slides across the blue wall and the red column
     .follow(T0(15), (t, u) => ({ pos: [lerp(-4.2, -1.8, u), lerp(1.6, 3.4, u), lerp(-6.7, -9.2, u)], look: [lerp(-1, 2.5, u), lerp(2.0, 3.4, u), -16] }), { fov: 70 })
     // S16 rise over the house
     .follow(T0(16), (t, u) => ({ pos: [lerp(13, 7, u), lerp(9, 30, u), lerp(30, 22, u)], look: [0, lerp(5, 2, u), lerp(8, -4, u)] }), { fov: 62 })
     // S17 golden hour reveal from the street
-    .follow(T0(17), (t, u) => ({ pos: [lerp(-24, -7, u), lerp(2.7, 3.0, u), 27.6], look: [lerp(-6, 0, u), lerp(5, 6.5, u), 18] }), { fov: 64 })
+    .follow(T0(17), (t, u) => ({ pos: [lerp(-32, -5, u), lerp(2.7, 3.0, u), 27.6], look: [lerp(-6, 0, u), lerp(5, 6.5, u), 18] }), { fov: 64 })
     // S18 Gus on the pavement, camera gliding toward him
     .follow(T0(18), (t, u) => {
       const d = lerp(11.0, 10.4, clamp((t - T0(18)) / (END - T0(18)))), cy = GUSF.y + 0.6 * GSF;

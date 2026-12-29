@@ -1,6 +1,6 @@
 # All videos
 
-534 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+535 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -369,6 +369,7 @@
 | [Park Hill](videos/park-hill-sheffield.mp4) | Sheffield | 1961 | 84 s | [source](buildings/park-hill-sheffield/) |
 | [Parthenon](videos/parthenon.mp4) | Athens, Greece | -447 | 70 s | [source](buildings/parthenon/) |
 | [Pena Palace (Palácio Nacional da Pena)](videos/pena-palace.mp4) | Sintra, Portugal | 1854 | 82 s | [source](buildings/pena-palace/) |
+| [Perlan](videos/perlan-reykjavik.mp4) | Reykjavik | 1991 | 80 s | [source](buildings/perlan-reykjavik/) |
 | [Persepolis](videos/persepolis.mp4) | near Shiraz, Iran | -518 | 80 s | [source](buildings/persepolis/) |
 | [Peterhof fountains (Lower Park water system)](videos/peterhof-fountains.mp4) | Saint Petersburg (Peterhof) | 1721 | 80 s | [source](buildings/peterhof-fountains/) |
 | [Petronas Towers](videos/petronas-towers.mp4) | Kuala Lumpur | 1998 | 80 s | [source](buildings/petronas-towers/) |

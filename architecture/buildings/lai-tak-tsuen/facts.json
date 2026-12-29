@@ -1,0 +1,26 @@
+{
+ "building": "Lai Tak Tsuen",
+ "city": "Hong Kong",
+ "country": "China (Hong Kong SAR)",
+ "architect": "Hong Kong Housing Society (estate developer); individual architect not verified",
+ "year": 1975,
+ "facts": [
+  {"claim": "Public rental housing estate of the Hong Kong Housing Society on Lai Tak Tsuen Road, Tai Hang, on the hillside above Causeway Bay", "source": "https://www.hkhs.com/en/housing_archive/id/22"},
+  {"claim": "The first building (Tsuen Wing Lau) was completed in 1975; the rest of the estate followed in 1976", "value": 1975, "source": "https://en.wikipedia.org/wiki/Lai_Tak_Tsuen"},
+  {"claim": "The remaining buildings were completed in 1976, a year after the first", "value": 1976, "source": "https://en.wikipedia.org/wiki/Lai_Tak_Tsuen"},
+  {"claim": "Originally due for completion around 1972; difficult terrain held up site formation (and a landslip occurred during construction), so the first block was only finished in 1975", "value": 1972, "source": "https://zh.wikipedia.org/zh-hk/%E5%8B%B5%E5%BE%B7%E9%82%A8"},
+  {"claim": "8 blocks in 3 buildings; four of the eight blocks are cylindrical", "value": 8, "source": "https://www.hkhs.com/en/housing_archive/id/22"},
+  {"claim": "Four cylindrical blocks (Blocks 1-4: Lai Kit Lau and Tak Chuen Lau), each building a pair of cylinders", "value": 4, "source": "https://www.hkhs.com/en/housing_archive/id/22"},
+  {"claim": "Each pair of round towers is joined by a central lift lobby; each tower has a large round open atrium in the middle to improve air flow and natural daylight (Government Records Service description)", "source": "https://news.mingpao.com/ins/%E7%86%B1%E9%BB%9E/article/20221003/s00024/1664452697346"},
+  {"claim": "The cylindrical blocks are 27 storeys tall", "value": 27, "source": "https://www.hadplushuluhk.org/y2-i08"},
+  {"claim": "Cylindrical blocks 27 storeys (second source)", "value": 27, "source": "https://hk.on.cc/hk/bkn/cnt/lifestyle/20181112/bkn-20181112080022090-1112_00982_001.html"},
+  {"claim": "Total of 2,675 flats (Hong Kong Housing Society archive; Wikipedia gives 2,677)", "value": 2675, "source": "https://www.hkhs.com/en/housing_archive/id/22"},
+  {"claim": "Flats are arranged around the cylinder, each flat plan fan-shaped (wedge), forming a round atrium in the centre", "source": "https://www.am730.com.hk/column/%E6%96%B0%E8%81%9E/%E5%BB%BA%E4%BA%BA%E5%BB%BA%E5%AE%B6%E5%8B%B5%E5%BE%B7%E9%82%A8/244239"},
+  {"claim": "According to the Housing Society's annual report of the time, the round design was chosen so that as many residents as possible could look out over Victoria Harbour", "source": "https://zh.wikipedia.org/zh-hk/%E5%8B%B5%E5%BE%B7%E9%82%A8"},
+  {"claim": "The hollow atrium is credited with helping ventilation and reducing damp", "source": "https://zh.wikipedia.org/zh-hk/%E5%8B%B5%E5%BE%B7%E9%82%A8"},
+  {"claim": "Corridors run around the inner atrium; looking up from the ground floor the balconies frame a circle of sky", "source": "https://www.timeout.com/hong-kong/things-to-do/unconventional-buildings-unusual-places-hong-kong"},
+  {"claim": "The only cylindrical public rental housing blocks in Hong Kong", "source": "https://hk.on.cc/hk/bkn/cnt/lifestyle/20181112/bkn-20181112080022090-1112_00982_001.html"},
+  {"claim": "Geometry: for a given floor area, a circle has the shortest perimeter of any shape, so a round plan wraps the most floor inside the least outer wall (general geometric fact, not a documented design intent)", "source": "https://en.wikipedia.org/wiki/Isoperimetric_inequality"}
+ ],
+ "unverified_not_spoken": ["tower diameter", "flats per floor (one source says 17)", "named architect", "BEAM Plus lists 28 storeys"]
+}

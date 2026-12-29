@@ -224,7 +224,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   function unfold(g) { g.children.forEach(c => { if (c.isGroup && c.userData.side) c.scale.set(1, 1, 1); }); }
 
   // pendulum angle (S14-S15): apex on the + side at the word "river"
-  const AMAX = 1.9, OM = 2 * Math.PI / 2.4;
+  const AMAX = 1.9, OM = 2 * Math.PI / 3.2;
   const swingA = t => (t < wGrabs + 0.5 ? 0 : AMAX * ease.inOut(clamp((t - (wGrabs + 0.5)) / Math.max(0.5, wRiver - wGrabs - 0.6))));
   const theta = t => swingA(t) * Math.cos(OM * (t - wRiver));
   const gusSwingPos = t => { const th = theta(t); return new THREE.Vector3(PIV.x + Math.sin(th) * (CH - 0.1), PIV.y - Math.cos(th) * (CH - 0.1), 0); };
@@ -315,8 +315,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       else { const sp = gusSwingPos(t); gus.position.copy(sp); gus.rotation.order = 'YXZ'; gus.rotation.set(0, -Math.PI / 2, 0); gus.rotation.z = 0; gus.rotateOnWorldAxis(new THREE.Vector3(0, 0, 1), theta(t) * 0.35); gus.userData.flap(t, false); fold(gus); }
     }
     { gus.updateMatrixWorld(true); const hp = gus.localToWorld(new THREE.Vector3(0.7, 1.3, 0)); const cr = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), cu = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
-      bubRiver.position.copy(hp).addScaledVector(cr, 0.5).addScaledVector(cu, 0.4); vis(bubRiver, t, wRiver - 0.15, wRiver + 0.5); if (bubRiver.visible) pop(bubRiver, t, wRiver - 0.15);
-      bubGone.position.set(GX + 1.0, BANK + 14.4, 0.6); vis(bubGone, t, wDown - 0.05, wDown + 0.55); if (bubGone.visible) pop(bubGone, t, wDown - 0.05); }
+      bubRiver.position.copy(hp).addScaledVector(cr, 0.5).addScaledVector(cu, 0.75); vis(bubRiver, t, wRiver - 0.15, wRiver + 0.5); if (bubRiver.visible) pop(bubRiver, t, wRiver - 0.15);
+      bubGone.position.set(GX + 1.0, BANK + 15.0, 0.6); vis(bubGone, t, wDown - 0.05, wDown + 1.0); if (bubGone.visible) pop(bubGone, t, wDown - 0.05); }
 
     // S18 final Gus on the promenade balustrade, three-quarter to camera
     gusF.visible = t >= T0(18) - 0.05;
@@ -344,11 +344,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S4: high diagonal, banners pop, planks fly off
   dir.follow(T0(4), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-62, -34, k), lerp(42, 30, k), lerp(-58, -44, k)], look: [lerp(-8, 4, k), BANK, 0] }; });
   // S5: downstream, low over the water, arches rise one by one
-  dir.follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-40, 16, k), lerp(3.6, 7, k), lerp(70, 62, k)], look: [lerp(-14, 8, k), 4.5, 0] }; }, 64);
+  dir.follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-42, 26, k), lerp(2.6, 6.5, k), lerp(30, 46, k)], look: [lerp(-30, 6, k), 3.8, 0] }; }, 62);
   // S6: on the stone deck among the stalls, they burn
   dir.follow(T0(6), (t, u) => { const x = lerp(-50, -18, ease.cruise(u)); return { pos: [x, BANK + lerp(3.2, 5.5, u), -0.6], look: [x + 14, BANK + 1.2, 1.5] }; }, 60);
   // S7: south-east elevated, houses rise in a wave
-  dir.follow(T0(7), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(62, 34, k), BANK + lerp(22, 15, k), lerp(52, 40, k)], look: [lerp(14, -6, k), BANK + 5, 0] }; });
+  dir.follow(T0(7), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(38, 12, k), BANK + lerp(22, 15, k), lerp(60, 44, k)], look: [lerp(10, -10, k), BANK + 5, 0] }; });
   // S8: over the rooftops along the bridge
   dir.follow(T0(8), (t, u) => { const x = lerp(-56, 22, ease.cruise(u)); return { pos: [x, BANK + 24, -20], look: [x + 20, BANK + 9, 3] }; }, 56);
   // S9: in the lane, rising slightly: awnings out, windows light

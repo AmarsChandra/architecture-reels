@@ -1,0 +1,93 @@
+{
+ "slug": "venice-mose-barrier",
+ "title": "How the Venice flood barrier was designed",
+ "sentences": [
+  {
+   "text": "Your job: keep the sea out of Venice, without ever closing the lagoon it sits in.",
+   "visual": "low fast run over the lagoon toward the city as a high tide swells over the quays"
+  },
+  {
+   "text": "In twenty nineteen, a freak high tide hit one hundred and eighty seven centimetres, and flooded most of the city.",
+   "visual": "flooded square, people wading, rising tide gauge label 187 cm"
+  },
+  {
+   "text": "So you start simple, with a solid concrete wall across every gap to the sea.",
+   "visual": "walls rise across the three inlets in the barrier island strip"
+  },
+  {
+   "text": "Small problem.",
+   "visual": "push in on a ship heading straight for the wall"
+  },
+  {
+   "text": "Ships need to sail in and out, and the lagoon needs the tide to wash it clean.",
+   "visual": "ships queue at the wall, lagoon water turns murky green"
+  },
+  {
+   "text": "So the wall has to vanish on normal days, and only appear for tides over one hundred and ten centimetres.",
+   "visual": "wall sinks away, water clears, label 110 cm"
+  },
+  {
+   "text": "Trouble is, there are three inlets: Lido, Malamocco and Chioggia.",
+   "say": "Trouble is, there are three inlets: Lee-doh, Mah-lah-moh-koh and Kyoh-jah.",
+   "visual": "map view sweeping over the three inlets, each labelled"
+  },
+  {
+   "text": "Here's the twist.",
+   "visual": "the sea is cut away, revealing the seabed of one inlet"
+  },
+  {
+   "text": "You line each one with hollow steel gates, lying flat in concrete boxes on the seabed.",
+   "visual": "cutaway: gates drop into housings on the seabed one after another"
+  },
+  {
+   "text": "Seventy eight gates in all, each one twenty metres wide and up to about thirty metres long.",
+   "visual": "row of gates with dimension rods, labels 78, 20 m, 30 m"
+  },
+  {
+   "text": "Normally they're full of water, so they stay down, and ships glide right over them.",
+   "visual": "cutaway: a ship sails over the sleeping gates"
+  },
+  {
+   "text": "But how on earth do you lift a steel slab that big, from under the sea?",
+   "visual": "close on one gate lying in its housing"
+  },
+  {
+   "text": "Easy fix.",
+   "visual": "air hose lights up"
+  },
+  {
+   "text": "You pump in compressed air, which pushes the water out, and the gate floats up on its hinges.",
+   "visual": "cutaway: bubbles fill the gate, water drains, gate rotates up on its hinge"
+  },
+  {
+   "text": "In about thirty minutes, the whole row stands up and holds back the sea.",
+   "visual": "whole row rises in sequence, sea level higher on the outside"
+  },
+  {
+   "text": "Now the fun part.",
+   "visual": "storm waves slap the raised gates, lagoon side calm"
+  },
+  {
+   "text": "When the tide drops, you let the water back in, and the gates sink flat and disappear again.",
+   "visual": "gates fold back down into their housings, boats resume"
+  },
+  {
+   "text": "Gus the pigeon sweeps a metal detector along the inlet, and it will not stop beeping.",
+   "visual": "Gus on the inlet jetty with a metal detector, BEEP bubbles, cutaway reveals the gates below"
+  },
+  {
+   "text": "For the grand finale, in October twenty twenty, the gates rose for real, and Venice stayed dry.",
+   "visual": "all rows rise across the inlets, then the dry square with people walking"
+  },
+  {
+   "text": "And that, my friend, is how you design the Venice MOSE barrier in Italy.",
+   "say": "And that, my friend, is how you design the Venice Moh-zeh barrier in Italy.",
+   "visual": "golden hour hero shot of a raised row, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the gate housing at golden hour, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}
