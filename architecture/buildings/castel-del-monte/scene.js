@@ -75,7 +75,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const yardMat = new THREE.MeshStandardMaterial({ map: limestoneTexture(1, 1, [200, 190, 165]), roughness: 0.95, transparent: false, opacity: 1 });
   const yard = new THREE.Mesh(polyGeo(octPts(AI), 0.03), yardMat); { const uv = yard.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 4, uv.getY(i) / 4); }
   yard.receiveShadow = true; scene.add(yard);
-  const yard0 = new THREE.Mesh(polyGeo(octPts(AI + 0.2), 0.02), plateau.material); scene.add(yard0);
+  const yard0 = new THREE.Mesh(polyGeo(octPts(AI + 0.2), 0.02), plateau.material); { const uv = yard0.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 12, uv.getY(i) / 12); } yard0.receiveShadow = true; scene.add(yard0);
   // road: straight ramp up the east slope to the portal, ring road round the foot
   const roadMat = kit.mat(0x6d6a64);
   { const pos = [], xs = [46, 55, 170, 175]; for (let i = 0; i < xs.length - 1; i++) { const a = xs[i], b = xs[i + 1], ya = hillY(a) + 0.15, yb = hillY(b) + 0.15; pos.push(a, ya, -3, a, ya, 3, b, yb, 3, a, ya, -3, b, yb, 3, b, yb, -3); }
@@ -88,10 +88,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   {
     const rT = rng(7), trunks = [], crowns = [];
     const add = (x, z, s) => { const y = groundY(x, z); trunks.push({ p: [x, y + 0.6 * s, z], s: [0.35 * s, 1.2 * s, 0.35 * s], ry: rT() * 3 }); crowns.push({ p: [x, y + 1.9 * s, z], s: [2.6 * s, 1.5 * s, 2.6 * s], ry: rT() * 3, c: [0x8a9a6a, 0x7d8f60, 0x95a375, 0x6f8456][(rT() * 4) | 0] }); };
-    for (let x = 60; x < 172; x += 5.5) for (const z of [-6.5, -12, -17.5, 6.8, 12.5, 18]) add(x + (rT() - 0.5) * 1.5, z + (rT() - 0.5) * 1.2, 0.9 + rT() * 0.35);
+    for (let x = 60; x < 190; x += 4.6) for (let z = -30; z <= 30; z += 4.4) { if (Math.abs(z) < 5) continue; add(x + (rT() - 0.5) * 1.5, z + (rT() - 0.5) * 1.2, 0.9 + rT() * 0.35); }
     for (let n = 0; n < 5000; n++) {
       const r = 58 + Math.sqrt(rT()) * 112, a = rT() * Math.PI * 2, x = Math.cos(a) * r, z = Math.sin(a) * r;
-      if (x > 30 && Math.abs(z) < 21) continue;
+      if (x > 30 && Math.abs(z) < 32) continue;
       if (rT() < 0.15) continue;
       add(x, z, 0.85 + rT() * 0.4);
     }
@@ -121,7 +121,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   // parked cars + a few parasol pines at the top of the ramp
   for (let k = 0; k < 7; k++) kit.car(scene, [38 + k * 2.6, 0.05, -9], carCols[(k + 1) % 6], Math.PI / 2);
-  for (const [x, z] of [[40, 26], [-40, 22], [-30, -38], [20, 44], [-46, -8]]) { const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g); kit.box(g, [0.5, 6, 0.5], 0x7a5c44, [0, 0, 0]); const c = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 2.4, 2.0, 9), kit.mat(0x5f7a48, { flatShading: true })); c.position.y = 6.6; c.castShadow = true; g.add(c); }
+  for (const [x, z] of [[40, 26], [-40, 22], [-30, -38], [-46, -8]]) { const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g); kit.box(g, [0.5, 6, 0.5], 0x7a5c44, [0, 0, 0]); const c = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 2.4, 2.0, 9), kit.mat(0x5f7a48, { flatShading: true })); c.position.y = 6.6; c.castShadow = true; g.add(c); }
 
   // ---------------- tourists on the plateau ----------------
   const peds = []; { const rp = rng(41); for (let n = 0; n < 34; n++) { const p = kit.person(scene, [0, 0, 0], 0.95 + rp() * 0.1); peds.push({ p, r: 27 + rp() * 16, a0: rp() * Math.PI * 2, v: (rp() < 0.5 ? -1 : 1) * (0.03 + rp() * 0.02), ph: rp() * 6 }); } }
@@ -365,7 +365,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- shot paths that Gus needs to face ----------------
   const gagCam = (t, u) => { const a = lerp(0.95, -0.05, u), d = lerp(4.4, 3.7, u); const c = [GG.x - 0.6, 0.55, GG.z - 0.3]; const pos = [c[0] + Math.cos(a) * d, lerp(1.9, 1.6, u), c[2] + Math.sin(a) * d]; return { pos, look: aimAt(pos, c, 0.0, 0.42) }; };
   const gc = new THREE.Vector3(GF.x, GF.y + 0.86 * GS, GF.z);
-  const finCam = (t, u) => { const a = lerp(-0.62, 0.5, u), d = 3.5; const pos = [gc.x + Math.cos(a) * d, gc.y + 0.35, gc.z + Math.sin(a) * d]; return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.08, -0.56) }; };
+  const finCam = (t, u) => { const a = lerp(-0.62, 0.5, u), d = 3.15; const pos = [gc.x + Math.cos(a) * d, gc.y + 0.35, gc.z + Math.sin(a) * d]; return { pos, look: aimAt(pos, [gc.x, gc.y, gc.z], -0.08, -0.56) }; };
   const uOf = (t, i) => clamp((t - T0(i)) / ((S[i + 1] ? T0(i + 1) : END) - T0(i)));
   const faceTo = (from, to, extra = 0) => Math.atan2(-(to[2] - from.z), to[0] - from.x) + extra;
 
@@ -512,8 +512,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(0, (t, u) => {
     const x = lerp(176, 40, ease.out(u) * 0.75 + u * 0.25), z = 9.4 + Math.sin(t * 1.7) * 1.0;
     const sw = ease.inOut(clamp((u - 0.6) / 0.4));
-    const pos = [x, hillY(Math.hypot(x, z)) + lerp(2.3, 5.5, sw) + Math.sin(t * 5) * 0.12, z];
-    const look = seg([x - 30, hillY(Math.max(0, x - 30)) + 3.5, 4], [28, 1.0, 3], sw);
+    const pos = [x, hillY(Math.hypot(x, z)) + lerp(5.5, 5.5, sw) + Math.sin(t * 5) * 0.12, z];
+    const look = seg([x - 16, hillY(Math.max(0, x - 16)) - 1.0, 6], [28, 1.0, 3], sw);
     return { pos, look };
   });
   // S1-S2: arc round the fort as it pops up, then rises as the corners are sliced off

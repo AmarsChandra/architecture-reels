@@ -1,0 +1,28 @@
+{
+ "building": "Guédelon Castle",
+ "city": "Treigny, Yonne, Burgundy, France",
+ "architect": "Plans drawn up by a chief architect of French historic monuments; an experimental-archaeology project begun in 1997",
+ "year": 1997,
+ "facts": [
+  {"claim": "Guédelon is a castle being built from scratch in Burgundy using only 13th-century techniques, tools and materials (no power tools, trucks or modern cranes)", "source": "https://www.smithsonianmag.com/travel/a-medieval-castle-in-the-making-101292837/"},
+  {"claim": "The ceremonial first stone was laid on 20 June 1997; construction began in 1997", "value": 1997, "source": "https://www.Wikipedia.org/wiki/Guedelon"},
+  {"claim": "The founder planned the build to take twenty-five years", "value": 25, "source": "https://www.easyjet.com/en/traveller/france/paris/fit-for-a-king-25-years-guedelon-castle-france-living-archaeology"},
+  {"claim": "Spoken 'twenty-five-year calendar' in the Gus gag refers to the same 25-year plan", "value": 25, "derived": true, "source": "https://www.easyjet.com/en/traveller/france/paris/fit-for-a-king-25-years-guedelon-castle-france-living-archaeology"},
+  {"claim": "Completion has slipped: earlier targets (around 2020-2023) passed; recent sources expect completion around 2029-2030, 'not until 2030 at the earliest'. Spoken as 'around twenty thirty'", "value": 2030, "source": "https://www.ancient-history-sites.com/sites/guedelon-castle/"},
+  {"claim": "Timeline graphic: 1997 + 25 years = 2022 (the original target end)", "value": 2022, "derived": true, "source": "https://www.easyjet.com/en/traveller/france/paris/fit-for-a-king-25-years-guedelon-castle-france-living-archaeology"},
+  {"claim": "The site was chosen because it had an abandoned stone quarry, an oak forest, sand, clay and water (a pond) on hand; materials are sourced locally", "source": "https://www.Wikipedia.org/wiki/Guedelon"},
+  {"claim": "The castle is built of sandstone from the on-site quarry, split and dressed by hand by quarrymen and stonemasons", "source": "https://www.zmescience.com/science/medieval-castle-chateau-guedelon"},
+  {"claim": "Mortar is made the medieval way from lime, sand and water; the lime is produced in a lime kiln (non-hydraulic lime mortar)", "source": "https://www.smithsonianmag.com/travel/a-medieval-castle-in-the-making-101292837/"},
+  {"claim": "Timber (oak) comes from the surrounding forest and is worked with hand tools by woodcutters and carpenters", "source": "https://www.archdaily.com/963416/castle-in-france-built-in-the-21st-century-using-only-medieval-techniques"},
+  {"claim": "Loads are lifted by human-powered treadwheel cranes: workers walk inside a large wooden wheel, which winds the rope round the axle; the direction they walk raises or lowers the load and the crane can pivot", "source": "https://www.npr.org/2023/10/01/1200546214/france-medieval-guedelon-castle-burgundy"},
+  {"claim": "The treadwheel crane can lift about 1,000 lb (about 450 kg); spoken as 'about four hundred and fifty kilos'", "value": 1000, "source": "https://www.openculture.com/2022/10/behold-a-21st-century-medieval-castle-being-built-with-only-tools-materials-from-the-middle-ages.html"},
+  {"claim": "1,000 lb converted to kilograms = 453.6 kg, rounded to 450", "value": 450, "derived": true, "source": "https://www.openculture.com/2022/10/behold-a-21st-century-medieval-castle-being-built-with-only-tools-materials-from-the-middle-ages.html"},
+  {"claim": "The only modern addition to the treadwheel cranes is a safety brake", "source": "https://www.npr.org/2023/10/01/1200546214/france-medieval-guedelon-castle-burgundy"},
+  {"claim": "The project's scenario sets the start of construction in the year 1228, for a fictional minor lord", "value": 1228, "source": "https://www.amusingplanet.com/2016/11/guedelon-castle-frances-brand-new.html"},
+  {"claim": "The design follows the architectural canons of King Philip Augustus (the standard royal 'Philippian' plan of the early 13th century): a quadrangular plan with curtain walls and round towers", "source": "https://www.amusingplanet.com/2016/11/guedelon-castle-frances-brand-new.html"},
+  {"claim": "The castle has a great tower (main keep tower, planned at 28.5 m) and a gatehouse, both still being finished", "source": "https://francetoday.com/culture/cha%cc%82teau-de-guedelon-a-showcase-of-medieval-castle-building/"},
+  {"claim": "Around 40 paid builders work on site (sources range from about three dozen to 40); trades include quarrymen, stonemasons, woodcutters, carpenters, blacksmiths, tile makers, carters and rope makers", "value": 40, "source": "https://www.easyjet.com/en/traveller/?p=10719"},
+  {"claim": "The workers are paid staff, not volunteers", "source": "https://www.npr.org/2023/10/01/1200546214/france-medieval-guedelon-castle-burgundy"},
+  {"claim": "The working site is open to visitors, who walk through and watch the craftspeople at work", "source": "https://www.smithsonianmag.com/travel/a-medieval-castle-in-the-making-101292837/"}
+ ]
+}
