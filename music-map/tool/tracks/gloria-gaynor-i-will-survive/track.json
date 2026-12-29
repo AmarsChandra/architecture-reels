@@ -1,0 +1,23 @@
+{
+  "title": "I Will Survive",
+  "artist": "Gloria Gaynor",
+  "label": "Polydor",
+  "year": "1978",
+  "genre": "Disco",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/725636482",
+  "video_url": "",
+  "_deezer_genres": [
+    "Disco"
+  ],
+  "_deezer_release_date": "2019-08-09",
+  "target": [
+    3299,
+    3129
+  ]
+}
