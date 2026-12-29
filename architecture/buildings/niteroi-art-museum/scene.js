@@ -203,7 +203,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- ending Gus ----------------
   const GF = V([7.5, 0.08, 21.0]);
-  const gusF = kit.pigeon(scene, 1.85); gusF.visible = false;
+  const gusF = kit.pigeon(scene, 1.95); gusF.visible = false;
   const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1.0); bubNext.visible = false;
   let finalCam = null;
 
@@ -364,7 +364,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S12 roof lifts, look down into the gallery
     .follow(T0(12), orbitF([0, 0, 0], 40, 29, 0.2, 1.9, 48, 36, 9), 56)
     // S13 inside, looking out at the bay
-    .follow(T0(13), (t, u) => ({ pos: [lerp(11, -9, u), 12.2, lerp(-11.5, -17, u)], look: [lerp(-24, -60, u), lerp(9, 4, u), lerp(-70, -140, u)] }), 58)
+    .follow(T0(13), (t, u) => ({ pos: [lerp(5, -4, u), 12.2, lerp(-13, -17, u)], look: [lerp(-24, -60, u), lerp(9, 4, u), lerp(-70, -140, u)] }), 58)
     // S14-S15 Gus' masterpiece
     .follow(T0(14), (t, u) => ({ pos: gagCamAt(u).toArray(), look: [lerp(-0.9, 0.3, u), 11.35, FZ] }), 56)
     // S16 grand finale: rise alongside
@@ -375,7 +375,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(18), finalCam = (t, u) => {
       const a = lerp(1.15, 0.05, u), r = lerp(13.9, 12.7, u);
       const pos = [GF.x + Math.sin(a) * r, GF.y + lerp(3.0, 2.8, u), GF.z + Math.cos(a) * r];
-      return { pos, look: [GF.x, GF.y + 5.7, GF.z] };
+      return { pos, look: [GF.x, GF.y + 5.35, GF.z] };
     });
 
   const nums = [/^9$/, /^50/, /^98/, /^60/, /^1996/, /^16/].map(re => at(re)).filter(x => x != null);

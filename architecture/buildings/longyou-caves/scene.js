@@ -43,7 +43,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const y0 = b * bh; g.fillStyle = b % 2 ? '#a9654a' : '#9f5d44'; g.fillRect(0, y0, w, bh);
       g.save(); g.beginPath(); g.rect(0, y0 + 2, w, bh - 4); g.clip();
       const dx = bh / Math.tan(Math.PI / 3), dir = b % 2 ? 1 : 1;
-      for (let x = -bh; x < w + bh; x += 5) { g.strokeStyle = 'rgba(50,20,14,0.8)'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x, y0 + bh); g.lineTo(x + dx * dir, y0); g.stroke();
+      for (let x = -bh; x < w + bh; x += 8) { g.strokeStyle = 'rgba(50,20,14,0.8)'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x, y0 + bh); g.lineTo(x + dx * dir, y0); g.stroke();
         g.strokeStyle = 'rgba(240,190,150,0.55)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x + 2, y0 + bh); g.lineTo(x + 2 + dx * dir, y0); g.stroke(); }
       g.restore(); g.fillStyle = 'rgba(40,15,10,0.9)'; g.fillRect(0, y0, w, 4);
     }
@@ -433,11 +433,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     dim30.visible = t >= T0(13) && t < T0(14);
     if (dim30.visible) { const k = prog(t, (wn.m30 ?? T0(13) + 2.5) - 0.9, 0.9, ease.out); kit.growRod(dimRod, k); dimT1.position.y = CEIL * k; dimT1.visible = k > 0.02; }
     // pottery (S14)
-    shards.forEach(s => { const v = t >= T0(14) && t < T0(15); s.m.visible = v; if (!v) return; const k = prog(t, (wn.pottery ?? T0(14)) + s.d, 0.5, ease.back); s.m.scale.setScalar(Math.max(0.01, k)); s.m.position.y = 0.22 + 0.6 * Math.sin(Math.PI * clamp((t - (wn.pottery ?? T0(14)) - s.d) / 0.5)); });
+    shards.forEach(s => { const v = t >= T0(14) && t < T0(15); s.m.visible = v; if (!v) return; const k = prog(t, (wn.pottery ?? T0(14)) + s.d, 0.5, ease.back); s.m.scale.setScalar(Math.max(0.01, 1.7 * k)); s.m.position.y = 0.3 + 0.6 * Math.sin(Math.PI * clamp((t - (wn.pottery ?? T0(14)) - s.d) / 0.5)); });
     // posters + passer-by (S16)
     posters.forEach((p, i) => { const tp = i === 0 ? tPoster : tPoster + 1.25; const v = t >= T0(16) && t < T0(18) && t >= tp; p.visible = v; if (!v) return; const k = prog(t, tp, 0.35, ease.back); p.scale.set(k, k, 1); p.rotation.z = 0.06 * (i ? -1 : 1); });
     passer.visible = t >= T0(16) && t < T0(17);
-    if (passer.visible) { const u = prog(t, tPass - 0.6, 1.2, ease.out); passer.position.set(lerp(-0.5, -4.4, u), Math.abs(Math.sin(t * 7)) * 0.06 * (u < 1), lerp(-4.0, -5.4, u)); passer.rotation.y = 0.4 * Math.sin(clamp(t - tPass - 0.6) * 6);
+    if (passer.visible) { const u = prog(t, tPass - 0.6, 1.2, ease.out); passer.position.set(lerp(-0.5, -4.8, u), Math.abs(Math.sin(t * 7)) * 0.06 * (u < 1), lerp(-3.8, -5.1, u)); passer.rotation.y = 0.4 * Math.sin(clamp(t - tPass - 0.6) * 6);
       passer.position.y += t > tPass + 0.7 ? Math.abs(Math.sin((t - tPass) * 9)) * 0.12 * (t < tPass + 1.6) : 0; }
     nope.visible = t >= tPass + 0.7 && t < T0(17);
     if (nope.visible) { nope.position.set(passer.position.x + 0.1, 2.0, passer.position.z + 0.2); kit.popScale(nope, ease.back(clamp((t - tPass - 0.7) / 0.3))); }
@@ -462,7 +462,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.copy(GUSF).add(V3(-1.6 * (1 - land), 3 * (1 - land), 0));
       gus.userData.flap(t, land < 0.98);
       if (land >= 0.98) fold();
-      gus.rotation.y = finalFace(t) + 0.6;
+      gus.rotation.y = finalFace(t) + 0.8;
       head.rotation.y = -0.25 + 0.2 * Math.sin(t * 2.2);
       gus.position.y += Math.abs(Math.sin(t * 3.1)) * 0.04 * (land >= 0.98);
     }
@@ -470,7 +470,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const finalA = t => lerp(0.42, 0.1, clamp((t - T0(19)) / (END - T0(19))));
+  const finalA = t => lerp(0.55, 0.05, clamp((t - T0(19)) / (END - T0(19))));
   const camDirF = t => { const a = finalA(t); return [Math.sin(a), Math.cos(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 
@@ -494,9 +494,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S1 naive: the whole hall scooped out, camera sliding back from inside
     .follow(T0(1), (t, u) => ({ pos: [lerp(4, -6, u), lerp(4, 12, u), lerp(-6, 20, u)], look: [0, lerp(6, 14, u), -16] }), { fov: 66 })
     // S2 under the sagging roof
-    .follow(T0(2), (t, u) => ({ pos: [lerp(-12, 6, u), lerp(14, 20, u), lerp(46, 36, u)], look: [lerp(-2, 1, u), lerp(20, 24, u), -10] }), { fov: 62 })
+    .follow(T0(2), (t, u) => ({ pos: [lerp(-20, 10, u), lerp(10, 22, u), lerp(40, 30, u)], look: [lerp(-3, 2, u), lerp(18, 25, u), -10] }), { fov: 62 })
     // S3 pillars rise back up (seen through the cutaway)
-    .follow(T0(3), (t, u) => ({ pos: [lerp(8, -4, u), lerp(18, 12, u), lerp(38, 26, u)], look: [lerp(1, -2, u), lerp(20, 15, u), -12] }), { fov: 62 })
+    .follow(T0(3), (t, u) => ({ pos: [lerp(14, -8, u), lerp(22, 8, u), lerp(34, 20, u)], look: [lerp(2, -3, u), lerp(20, 13, u), -12] }), { fov: 62 })
     // S4 up the shaft of a pillar to its fish-tail top
     .follow(T0(4), (t, u) => { const e = ease.inOut(u), a = lerp(0.9, -0.3, u), r = lerp(9, 7, e);
       return { pos: [PIL[0][0] + Math.sin(a) * r, lerp(14, 26, e), PIL[0][1] + Math.cos(a) * r], look: [PIL[0][0], lerp(22, 28.8, e), PIL[0][1]] }; }, { fov: 64 })
@@ -506,7 +506,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(6), (t, u) => ({ pos: [lerp(-8, -4, u), lerp(8, 14, u), lerp(2, -2, u)], look: [lerp(10, 12, u), lerp(24, 16, u), lerp(-22, -12, u)] }), { fov: 66 })
     // S7-S8 carriers climb; follow them up and out, then pull up high over the growing heap
     .follow(T0(7), (t, u) => { const k = clamp((t - T0(7)) / (T1(8) - T0(7))), e = ease.inOut(k);
-      return { pos: [lerp(4, -30, e), lerp(14, 98, e), lerp(-4, 72, e)], look: [lerp(14, 40, e), lerp(18, HT + 10, e), lerp(-12, -40, e)] }; }, { fov: 66 })
+      return { pos: [lerp(4, -36, e), lerp(14, 84, e), lerp(-4, 40, e) + 30 * Math.sin(e * Math.PI) ], look: [lerp(14, 60, e), lerp(18, HT + 12, e), lerp(-12, -60, e)] }; }, { fov: 66 })
     // S9-S10 dressing crews on the back wall, then close on the chisel bands and the 60 cm bracket
     .follow(T0(9), (t, u) => { const k = clamp((t - T0(9)) / (T1(10) - T0(9))), e = ease.inOut(k);
       return { pos: [lerp(6, -1.6, e), lerp(7, 6.8, e), lerp(-8, -24.6, e)], look: [lerp(-2, -3, e), lerp(8, 6.3, e), ZB] }; }, { fov: 64 })
@@ -522,16 +522,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S15 glide through the empty hall between the pillars
     .follow(T0(15), (t, u) => ({ pos: [lerp(-12, 10, u), lerp(3, 7, u), lerp(-2, -6, u)], look: [lerp(-3, 4, u), lerp(10, 14, u), -20] }), { fov: 66 })
     // S16 Gus and the posters
-    .follow(T0(16), (t, u) => ({ pos: [lerp(-3.6, -5.2, u), lerp(2.3, 2.0, u), lerp(-0.6, -1.4, u)], look: [lerp(-6.6, -6.4, u), 1.3, -7.2] }), { fov: 60 })
+    .follow(T0(16), (t, u) => ({ pos: [lerp(-3.9, -5.1, u), lerp(2.0, 1.8, u), lerp(-2.0, -2.6, u)], look: [lerp(-6.7, -6.3, u), 1.25, -7.2] }), { fov: 60 })
     // S17 grand finale: rise through the hall and up the entrance to the sky
     .follow(T0(17), (t, u) => { const e = ease.inOut(u); return { pos: [lerp(-4, 9, e), lerp(3, 50, e), lerp(-10, -24, e)], look: [lerp(6, -4, e), lerp(24, HT - 6, e), lerp(-22, -70, e)] }; }, { fov: 66 })
     // S18 golden-hour reveal of the cutaway from the valley
-    .follow(T0(18), (t, u) => ({ pos: [lerp(-30, -18, u), lerp(26, 36, u), lerp(64, 52, u)], look: [lerp(-2, 1, u), lerp(17, 16, u), -12] }), { fov: 62 })
+    .follow(T0(18), (t, u) => { const a = lerp(-0.75, 0.15, u), r = lerp(50, 40, u); return { pos: [Math.sin(a) * r, lerp(12, 32, u), -10 + Math.cos(a) * r], look: [0, lerp(18, 16, u), -12] }; }, { fov: 62 })
     // S19 Gus in front of the cutaway, camera gliding toward him
     .follow(T0(19), (t, u) => {
       const d = lerp(11.6, 11.0, clamp((t - T0(19)) / (END - T0(19)))), cy = GUSF.y + 0.6 * GSE;
       const [dx, dz] = camDirF(t);
-      return { pos: [GUSF.x + dx * d, cy + 0.215 * d, GUSF.z + dz * d], look: [GUSF.x, cy + 0.215 * d, GUSF.z] };
+      return { pos: [GUSF.x + dx * d, cy + 0.207 * d, GUSF.z + dz * d], look: [GUSF.x, cy + 0.207 * d, GUSF.z] };
     }, { fov: 34 });
 
   dir.punch([wn.hand, wn.enorm, wn.sag, wn.pillars, wn.fish, wn.dark, wn.stairs, wn.million, wn.hand9, wn.sixty, wn.y1992, wn.d17, wn.c24, wn.m30, wn.y2000, wn.who, wn.missing, wn.quarry, T0(18) + 0.3]

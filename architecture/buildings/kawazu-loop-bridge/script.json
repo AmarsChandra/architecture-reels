@@ -1,0 +1,76 @@
+{
+ "slug": "kawazu-loop-bridge",
+ "title": "How the Kawazu-Nanadaru Loop Bridge was designed",
+ "sentences": [
+  {
+   "text": "Your job: drop a mountain road forty five metres down a steep, narrow valley, with no room to spare.",
+   "visual": "fast dive down a forested gorge past a waterfall, road ends at the cliff top, height bar 45 m"
+  },
+  {
+   "text": "In nineteen seventy eight, an earthquake shook the hillside loose, and the old zigzag road slid away.",
+   "visual": "hairpin road on the slope shakes and slides down in chunks, dust"
+  },
+  {
+   "text": "So you start simple: one straight ramp from the top of the valley to the bottom.",
+   "visual": "a straight ramp shoots from the top edge to the valley floor"
+  },
+  {
+   "text": "Small problem: in a gap this short, that ramp is a ski jump, way too steep for a bus.",
+   "visual": "a bus tips over the top edge, brakes, backs away, label TOO STEEP"
+  },
+  {
+   "text": "Trouble is, the usual fix, hairpin bends on the slope, is exactly what just fell down.",
+   "visual": "ghost hairpins appear on the slope, crack and crumble, red X"
+  },
+  {
+   "text": "Here's the twist: if you can't zigzag sideways, you go around and around.",
+   "visual": "the ramp bends into a curve, camera circles"
+  },
+  {
+   "text": "You curl the road into a circle eighty metres across, so every lap adds length, not land.",
+   "visual": "a ring of road draws itself, dimension line 80 m"
+  },
+  {
+   "text": "But one lap doesn't lose enough height, so you stack a second loop underneath.",
+   "visual": "second ring spirals down under the first"
+  },
+  {
+   "text": "Now the road corkscrews down like a spiral staircase, two full turns, passing over itself.",
+   "visual": "chase a car round both loops and under its own deck, label 2 LOOPS"
+  },
+  {
+   "text": "But a road that crosses its own path can't simply lie on the ground.",
+   "visual": "the spiral sags into the slope, warning"
+  },
+  {
+   "text": "Easy fix: lift the whole spiral onto tall concrete piers, high above the crumbly slope.",
+   "visual": "piers grow up under the deck one by one, loose rocks trickle on the slope far below"
+  },
+  {
+   "text": "Now the fun part: unroll the spiral, and you get one thousand and sixty four metres of road.",
+   "visual": "the spiral unrolls into a long straight ribbon along the valley, label 1,064 m, then rolls back up"
+  },
+  {
+   "text": "Gus the pigeon sees two perfect loops and decides he can hula hoop too.",
+   "visual": "Gus on the railing with a tiny ring, bubble Easy."
+  },
+  {
+   "text": "He manages exactly two wobbly spins, then the hoop drops around his feet.",
+   "visual": "hoop wobbles twice and clatters down around his feet"
+  },
+  {
+   "text": "For the grand finale, it opens in nineteen eighty one, and wins a national engineering award that year.",
+   "visual": "cars and buses stream round the spiral, label 1981 and an award ribbon"
+  },
+  {
+   "text": "And that, my friend, is how you design the Kawazu-Nanadaru Loop Bridge in Japan.",
+   "say": "And that, my friend, is how you design the Kah-wah-zoo Nah-nah-dah-roo Loop Bridge in Japan.",
+   "visual": "golden hour hero shot of the double spiral, title label"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on the railing facing camera, camera moves toward him, Next? bubble"
+  }
+ ]
+}

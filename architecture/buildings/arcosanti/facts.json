@@ -1,0 +1,30 @@
+{
+ "building": "Arcosanti",
+ "city": "Yavapai County, Arizona (about 70 miles north of Phoenix)",
+ "architect": "Paolo Soleri",
+ "year": 1970,
+ "facts": [
+  {"claim": "Physical construction of Arcosanti began in 1970", "value": 1970, "source": "https://en.wikipedia.org/wiki/Arcosanti"},
+  {"claim": "Since 1970 Soleri has been building his alternative to sprawl (second source for 1970)", "value": 1970, "source": "https://www.smithsonianmag.com/travel/the-anti-burb-2507856/"},
+  {"claim": "Prototype community designed to house 5,000 people on 25 acres", "value": 5000, "unit": "people", "source": "https://www.smithsonianmag.com/travel/the-anti-burb-2507856/"},
+  {"claim": "Projected to house 5,000 people on only 25 acres of a 4,060-acre land preserve", "value": 5000, "unit": "people", "source": "https://www.architectmagazine.com/technology/arcosanti-is-an-experiment-in-urban-implosion_o"},
+  {"claim": "Town footprint: 25 acres", "value": 25, "unit": "acres", "source": "https://www.architectmagazine.com/technology/arcosanti-is-an-experiment-in-urban-implosion_o"},
+  {"claim": "Arcology idea: pack housing, work, culture and gardens into one compact, walkable structure instead of sprawl ('urban implosion')", "source": "https://www.architectmagazine.com/technology/arcosanti-is-an-experiment-in-urban-implosion_o"},
+  {"claim": "Several south-facing apses (half-domes / quarter-spheres) maximise winter sun warmth and give summer shade", "source": "https://www.phoenixnewtimes.com/news/arcosanti-todayin-the-shadow-of-the-biosphere-paolo-soleris-dream-shuffles-along-6411699/"},
+  {"claim": "An apse is a quarter-sphere or semi-dome; the Foundry Apse faces south for passive solar heating and shade", "source": "https://www.arcosanti.org/foundry-ceramics/"},
+  {"claim": "Ceramics Apse designed to work with the changing sun angles through the seasons; south-facing microclimate lets artisans work outdoors most of the year", "source": "https://www.arcosanti.org/arcosanti-silt-casting/"},
+  {"claim": "Silt-casting / earth-casting: a mound of silt (from the Agua Fria River on the property) is shaped and decorated, concrete is poured over it, then the earth is dug out once it sets", "source": "https://www.arcosanti.org/arcosanti-silt-casting/"},
+  {"claim": "Earth casting: concrete sprayed over molded mounds of moist earth, the earth then excavated", "source": "https://www.phoenixnewtimes.com/news/arcosanti-todayin-the-shadow-of-the-biosphere-paolo-soleris-dream-shuffles-along-6411699/"},
+  {"claim": "Greenhouse placed below the buildings on the slope so heated air rises to warm the buildings in winter ('energy apron')", "source": "https://www.vice.com/en/article/arcosanti-city-future-paolo-soleri-arcology/"},
+  {"claim": "More than 8,000 workshop participants have helped build Arcosanti (five-week workshops)", "value": 8000, "unit": "participants", "source": "https://arcosanti.org/alumni/"},
+  {"claim": "Close to 8,000 people have given their time and talents (second source)", "value": 8000, "source": "https://arcosanti.org/about/"},
+  {"claim": "Funded partly by selling handmade bronze and ceramic wind bells cast on site", "source": "https://www.arcosanti.org/foundry-ceramics/"},
+  {"claim": "Only about 4 percent of the planned town is complete", "value": 4, "unit": "percent", "source": "https://www.smithsonianmag.com/travel/the-anti-burb-2507856/"},
+  {"claim": "Journalists are told 4 percent of the work is done (second source); estimates elsewhere range 3-10 percent", "value": 4, "unit": "percent", "source": "https://www.phoenixnewtimes.com/news/arcosanti-todayin-the-shadow-of-the-biosphere-paolo-soleris-dream-shuffles-along-6411699/"},
+  {"claim": "Permanent population fluctuates between 70 and 80 people a year (2019)", "value": 80, "unit": "people", "source": "https://cronkitenews.azpbs.org/2019/05/03/arcosanti-project/"},
+  {"claim": "About 45 full-time, year-round residents on average", "value": 45, "unit": "people", "source": "https://www.arcosanti.org/arcosanti-life"},
+  {"claim": "Fewer than a hundred residents (all sources give 45-80)", "value": 100, "unit": "people", "derived": true, "source": "https://cronkitenews.azpbs.org/2019/05/03/arcosanti-project/"},
+  {"claim": "More than fifty years under construction (1970 to 2026)", "value": 50, "unit": "years", "derived": true, "source": "https://en.wikipedia.org/wiki/Arcosanti"}
+ ],
+ "unverified_not_spoken": ["apse dimensions (no source found)", "exact current population (sources range 45-80)"]
+}

@@ -1,0 +1,25 @@
+{
+ "building": "Kawazu-Nanadaru Loop Bridge",
+ "city": "Kawazu, Shizuoka Prefecture (Izu Peninsula), Japan",
+ "architect": "Shizuoka Prefecture road authority (not named in the video)",
+ "year": 1981,
+ "facts": [
+  {"claim": "The old Route 414 climbed the mountain with hairpin turns; the 1978 Izu-Oshima-kinkai earthquake (14 Jan 1978) triggered landslides that cut the hillside road", "value": 1978, "source": "https://en.wikipedia.org/wiki/Kawazu-Nanadaru_Loop_Bridge"},
+  {"claim": "Restoring the old road on the same slope risked it being cut again, so a loop viaduct was adopted, a construction method stemming from lessons learned from the earthquake landslides", "source": "https://kuruma-news.jp/post/562382"},
+  {"claim": "The bridge overcomes a 45 m height difference", "value": 45, "source": "https://www.guidoor.jp/places/1852"},
+  {"claim": "Double spiral (two stacked loops); height 45 m, diameter 80 m, total length 1,064 m", "value": 80, "source": "https://en.wikipedia.org/wiki/Kawazu-Nanadaru_Loop_Bridge"},
+  {"claim": "Total length 1,064 m", "value": 1064, "source": "https://en.wikipedia.org/wiki/Kawazu-Nanadaru_Loop_Bridge"},
+  {"claim": "Two full loops (double loop / 2-layer loop); stacking two loops gains distance and makes the slope gentler within a limited site", "value": 2, "source": "https://kuruma-news.jp/post/562382"},
+  {"claim": "Derived: 1,064 m is more than one kilometre (travel sites round it to 1.1 km)", "value": 1, "derived": true, "source": "derived from the 1,064 m total length; https://www.amusingplanet.com/2013/02/kawazu-nanadaru-loop-bridge-japan.html"},
+  {"claim": "Opened (completed) in 1981; official name Nanadaru Viaduct (七滝高架橋)", "value": 1981, "source": "https://www.guidoor.jp/places/1852"},
+  {"claim": "Won the Tanaka Award of the Japan Society of Civil Engineers in 1981, the year it opened", "value": 1981, "source": "https://en.wikipedia.org/wiki/Kawazu-Nanadaru_Loop_Bridge"},
+  {"claim": "The name Kawazu-Nanadaru comes from the seven waterfalls (Nanadaru) nearby on the Kawazu river", "value": 7, "source": "https://en.wikipedia.org/wiki/Kawazu-Nanadaru_Loop_Bridge"},
+  {"claim": "On National Route 414 in Kawazu town, Kamo District, Shizuoka Prefecture, on the Izu Peninsula", "source": "https://tabi-mag.jp/loopbridge01/"},
+  {"claim": "Elevated viaduct on piers; Shizuoka later strengthened the piers and added unseating-prevention chains", "source": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/034/353/kamon201501.pdf"}
+ ],
+ "not_spoken_uncertain": [
+  "Gradient: no source gives a percentage (45 m / 1,064 m = about 4.2% average, derived only, not spoken)",
+  "Pier count (one site says 6 piers with four 3-span continuous curved box girders; inconsistent span count, not spoken)",
+  "Some sources give 1982 as the completion year; most say 1981"
+ ]
+}
