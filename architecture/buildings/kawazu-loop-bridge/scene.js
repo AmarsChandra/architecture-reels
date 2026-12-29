@@ -4,7 +4,7 @@
 // entry straight along z = -44 from x = -260, two loops (plan radius 44 -> 36, so the coil is a corkscrew),
 // exit straight along z = -36 into a tunnel portal at x ~ 288. Road falls 45 m over 1,064 m.
 import { withFollow, placeHud, headPivot, terrain, inst, setInst } from './lib.js';
-const CAMCHECK = true, GUSCHECK = true;
+const CAMCHECK = false, GUSCHECK = false;
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, setGolden } = stage;
@@ -236,7 +236,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const s = 1.0 + tr() * 1.1;
     crowns.push({ p: [x, y + 1.0 * s + 3.0 * s, z], s: [s, s * (1 + tr() * 0.5), s], r: tr() * 3 }); trunks.push({ p: [x, y + 0.6 * s, z], s: [s, s, s] });
   }
-  for (let x = -110; x < 280; x += 6) for (const sd of [-1, 1]) { const z = zr(x) + sd * (10 + tr() * 5); if (tr() < 0.35 || !freeAt(x, z, 0.5) && Math.abs(z - zr(x)) < 9) continue; const y = ground(x, z), s = 0.8 + tr() * 0.5; blos.push({ p: [x, y + 2.6 * s, z], s: [1.6 * s, 1.3 * s, 1.6 * s], r: tr() * 3 }); trunks.push({ p: [x, y + 0.8 * s, z], s: [s, 1.4 * s, s] }); }
+  for (let x = -320; x < 280; x += x < -110 ? 4 : 6) for (const sd of [-1, 1]) { const z = zr(x) + sd * (9.5 + tr() * 5); if (tr() < (x < -110 ? 0.1 : 0.35) || !freeAt(x, z, 0.5) && Math.abs(z - zr(x)) < 9) continue; const y = ground(x, z), s = 0.8 + tr() * 0.5; blos.push({ p: [x, y + 2.6 * s, z], s: [1.6 * s, 1.3 * s, 1.6 * s], r: tr() * 3 }); trunks.push({ p: [x, y + 0.8 * s, z], s: [s, 1.4 * s, s] }); }
   inst(scene, kit.mat(0x3f7046), crowns, new THREE.ConeGeometry(1.7, 6, 6));
   inst(scene, kit.mat(0xf3b3c6), blos, new THREE.IcosahedronGeometry(1, 0));
   inst(scene, kit.mat(0x8a6a4a), trunks, new THREE.CylinderGeometry(0.25, 0.3, 1.2, 5));
@@ -274,6 +274,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   };
   // bus for the naive ramp (S3)
   const rampBus = makeBus(); rampBus.visible = false;
+  { const rs = rng(71), list = []; for (let n = 0; n < 2000 && list.length < 380; n++) { const x = -128 + rs() * 76, z = -62 + rs() * 120; if (Math.abs(z - RZ) < 5.5 || Math.abs(z - zr(x)) < 7) continue; const sc = 0.4 + rs() * rs() * 2.2; list.push({ p: [x, base(x, z) + sc * 0.3, z], s: [sc * 1.3, sc, sc * 1.1], r: rs() * 3, rx: rs() }); }
+    for (let n = 0; n < 160; n++) { const x = -330 + rs() * 380, z = zr(x) + (rs() - 0.5) * 7; const sc = 0.4 + rs() * 0.9; list.push({ p: [x, bed(x) + 0.6, z], s: [sc * 1.3, sc, sc], r: rs() * 3 }); }
+    inst(scene, kit.mat(0x9b9288), list, new THREE.IcosahedronGeometry(1, 0)); }
 
   // ---------------- overlays ----------------
   const hud = [];
@@ -323,6 +326,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.07, 8, 28), kit.mat(0xff9a3c, { emissive: 0x7a3000, emissiveIntensity: 0.25 })); hoop.castShadow = true; hoop.visible = false; scene.add(hoop);
 
   // ---------------- helpers ----------------
+  const rampK = t => prog(t, T0(2) + 0.15, D(2) - 0.3, ease.inOut);
+  const busPos = t => { const a = prog(t, T0(3), 1.6, ease.out), back = prog(t, T0(3) + 2.7, 1.6, ease.inOut); return lerp(-152, -129.5, a) - 14 * back; };
   const vis = (o, t, a, b) => (o.visible = t >= a && t < b);
 
   // ---------------- timeline ----------------
@@ -364,18 +369,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     rocks.forEach((r, i) => {
       let k = -1;
       if (t >= tQuake && t < T0(2)) k = prog(t, tQuake + r.d * 1.2, 1.8 * r.sp, ease.in);
-      else if (t >= T0(10) && t < T0(11) && i % 3 === 0) k = ((t - T0(10)) * 0.25 * r.sp + r.d) % 1;
+      else if (((t >= T0(10) && t < T0(11)) || (t >= T0(2) && t < T0(3))) && i % 3 === 0) k = ((t - (t >= T0(10) ? T0(10) : T0(2))) * 0.25 * r.sp + r.d) % 1;
       r.m.visible = k >= 0 && k < 1; if (r.m.visible) placeRock(r, k);
     });
 
     // naive ramp S2-S4, bus S3
     const rOn = t >= T0(2) && t < T0(5);
     ramp.visible = rampLine.visible = rOn;
-    if (rOn) { const k = prog(t, T0(2) + 0.2, 1.4, ease.out); ramp.count = Math.max(1, Math.round(rampSegs.length * k)); rampLine.count = Math.max(1, Math.round(Math.ceil(rampSegs.length / 2) * k)); }
+    if (rOn) { const k = rampK(t); ramp.count = Math.max(1, Math.round(rampSegs.length * k)); rampLine.count = Math.max(1, Math.round(Math.ceil(rampSegs.length / 2) * k)); }
     rampBus.visible = t >= T0(3) && t < T0(4);
     if (rampBus.visible) {
       const a = prog(t, T0(3), 1.6, ease.out), back = prog(t, T0(3) + 2.7, 1.6, ease.inOut), tip = prog(t, T0(3) + 1.4, 0.5, ease.out) * (1 - back);
-      const x = lerp(-152, -129.5, a) - 14 * back;
+      const x = busPos(t);
       rampBus.position.set(x, 50 - 0.35 * tip, RZ - 1.5); rampBus.rotation.set(0, 0, -0.16 * tip + Math.sin(t * 30) * 0.004 * tip);
     }
     // ghost hairpins S4
@@ -449,14 +454,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- camera ----------------
   function heroU(t) { return lerp(LIN + 215, LIN + 400, clamp((t - T0(8)) / (T0(9) + 0.4 - T0(8)))); }
-  const finalA = t => lerp(0.42, 0.24, clamp((t - T0(16)) / (END - T0(16))));
+  const finalA = t => lerp(0.72, 0.12, clamp((t - T0(16)) / (END - T0(16))));
   function camDirF(t) { const a = finalA(t), o = FIN.out, ang = Math.atan2(o.x, o.z) + a; return [Math.sin(ang), Math.cos(ang)]; }
 
   const dir = withFollow(new Director(camera, { push: 0.12, drift: 0.2 }));
   // quake shake + tiny handheld wobble
   dir.post.push((t, cam) => {
     const q = t >= tQuake - 0.4 && t < tQuake + 1.6 ? 0.012 * (1 - clamp((t - tQuake) / 1.6)) : 0;
-    cam.rotateZ((t < T0(1) ? 0.05 * Math.sin(t * 1.7) : 0) + q * Math.sin(t * 47));
+    cam.rotateZ((t < T0(1) ? 0.11 * Math.sin(t * 1.9) : 0) + q * Math.sin(t * 47));
     cam.rotateX(q * Math.sin(t * 39 + 1) + 0.003 * Math.sin(t * 5.9 + 1)); cam.rotateY(0.004 * Math.sin(t * 4.7));
     cam.updateMatrixWorld();
   });
@@ -472,40 +477,40 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const A = v => [v.x, v.y, v.z];
   // S0 hook: skim the plateau, over the edge and dive down the falls
   dir.follow(0, (t, u) => {
-    const k = ease.cruise(u), x = lerp(-185, -20, k), z = zr(x) - 3;
-    const y = F(x) + lerp(9, 6, k);
-    const lx = x + 30, lz = zr(lx) - 6; return { pos: [x, y, z], look: [lx, F(lx) - 2, lz] };
+    const x = t < 3.2 ? -238 + 56 * t : -58.8 + 38 * (1 - Math.pow(1 - clamp((t - 3.2) / 2.6), 2)) + 6 * (t - 3.2), z = zr(x) - 2 + 1.5 * Math.sin(t * 2.3);
+    const y = F(x) + 4.2 + 5 * Math.sin(Math.PI * clamp((x + 135) / 90));
+    const lx = x + 24, lz = zr(lx) - 5 + 4 * Math.sin(t * 1.6); return { pos: [x, y, z], look: [lx, F(lx) - 2, lz] };
   }, { fov: 66 });
   // S1 the old zigzag road on the step face, then the quake
-  dir.follow(T0(1), (t, u) => ({ pos: [lerp(-18, -30, u), lerp(34, 30, u), lerp(-38, -18, u)], look: [-92, lerp(26, 20, u), lerp(-6, -2, u)] }), { fov: 60 });
+  dir.follow(T0(1), (t, u) => ({ pos: [lerp(-30, -42, u), lerp(32, 26, u), lerp(-52, -6, u)], look: [-95, lerp(28, 20, u), lerp(-14, 4, u)] }), { fov: 60 });
   // S2 the straight ramp shoots down the slope
-  dir.follow(T0(2), (t, u) => ({ pos: [lerp(-35, -48, u), lerp(16, 22, u), lerp(34, 26, u)], look: [lerp(-100, -96, u), lerp(26, 30, u), RZ] }), { fov: 60 });
+  dir.follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-22, -70, k), lerp(11, 30, k), lerp(46, 14, k)], look: [lerp(-90, -104, k), lerp(22, 36, k), RZ] }; }, { fov: 60 });
   // S3 the bus at the edge, looking over the lip
-  dir.follow(T0(3), (t, u) => ({ pos: [lerp(-100, -108, u), lerp(46, 50, u), lerp(6, 2, u)], look: [-126, 51, RZ - 1.5] }), { fov: 62 });
+  dir.follow(T0(3), (t, u) => { const bx = busPos(t) + 5, a = lerp(1.45, 0.35, u), r = lerp(13, 10, u); return { pos: [bx + Math.sin(a) * r, 51 + lerp(2.5, 4.5, u), RZ - 1.5 + Math.cos(a) * r], look: [bx + 2, 50.5, RZ - 1.5] }; }, { fov: 62 });
   // S4 ghost hairpins crumble
-  dir.follow(T0(4), (t, u) => ({ pos: [lerp(-10, -28, u), lerp(22, 30, u), lerp(-46, -30, u)], look: [-95, 24, lerp(-8, 0, u)] }), { fov: 62 });
+  dir.follow(T0(4), (t, u) => ({ pos: [-70, lerp(24, 30, u), lerp(-50, 32, u)], look: [-100, lerp(26, 22, u), lerp(-38, 42, u)] }), { fov: 62 });
   // S5 the road bends round (aerial orbit)
   dir.add({ t0: T0(5), orbit: { center: [-30, 30, -10], radius: 135, radius2: 110, height: 60, height2: 45, a0: -2.2, a1: -1.4, lookY: 0 }, push: 0, fov: 58 });
   // S6 the first loop draws itself, 80 m across
-  dir.add({ t0: T0(6), from: { pos: [70, 125, 110], look: [0, 38, 0] }, to: { pos: [25, 112, 78], look: [0, 38, -4] }, fov: 58 });
+  dir.add({ t0: T0(6), orbit: { center: [0, 36, 0], radius: 70, radius2: 52, height: 70, height2: 58, a0: 0.2, a1: 1.4, lookY: 0 }, push: 0, fov: 60 });
   // S7 the second loop under the first
-  dir.add({ t0: T0(7), from: { pos: [92, 26, 48], look: [0, 28, -4] }, to: { pos: [74, 34, 24], look: [0, 30, -6] }, fov: 58 });
+  dir.add({ t0: T0(7), orbit: { center: [0, 0, 0], radius: 70, radius2: 58, height: 22, height2: 34, a0: 0.9, a1: 2.3, lookY: 28 }, push: 0, fov: 60 });
   // S8 chase the hero car round the lower loop, under its own deck
   dir.follow(T0(8), (t, u) => { const uh = heroU(t), p = P(uh - 13), q = P(uh + 12); return { pos: [p.x, p.y + 3.6, p.z], look: [q.x, q.y + 1.0, q.z] }; }, { fov: 66 });
   // S9 the spiral slumps onto the ground
-  dir.add({ t0: T0(9), from: { pos: [140, 42, 95], look: [0, 18, 0] }, to: { pos: [112, 30, 74], look: [0, 16, 0] }, fov: 58 });
+  dir.add({ t0: T0(9), from: { pos: [120, 40, 90], look: [0, 18, 0] }, to: { pos: [70, 24, 70], look: [0, 12, 0] }, fov: 58 });
   // S10 low among the rising piers
   dir.add({ t0: T0(10), orbit: { center: [0, 2, 0], radius: 66, radius2: 60, height: 4, height2: 9, a0: 0.25, a1: 0.95, lookY: 26 }, push: 0, drift: 0, fov: 64 });
   // S11 unroll: along the ribbon from behind its start
-  dir.follow(T0(11), (t, u) => ({ pos: [lerp(-305, -290, u), lerp(80, 84, u), lerp(-36, -34, u)], look: [lerp(-60, 60, u), lerp(56, 60, u), -44] }), { fov: 60 });
+  dir.follow(T0(11), (t, u) => ({ pos: [lerp(-290, 40, ease.cruise(u)), lerp(76, 82, u), -31], look: [lerp(-200, 160, ease.cruise(u)), 62, -44] }), { fov: 60 });
   // S12-S13 Gus and the hoop on the outer railing of the top loop
   const gagCam = (d, a, h) => { const o = GAG.out, ang = Math.atan2(o.x, o.z) + a; return V3(GAG.pos.x + Math.sin(ang) * d, GAG.pos.y + h, GAG.pos.z + Math.cos(ang) * d); };
-  dir.follow(T0(12), (t, u) => ({ pos: A(gagCam(lerp(9.5, 7.5, u), lerp(0.75, 0.45, u), lerp(2.6, 1.8, u))), look: [GAG.pos.x, GAG.pos.y + 1.1, GAG.pos.z] }), { fov: 52 });
-  dir.follow(T0(13), (t, u) => ({ pos: A(gagCam(lerp(6.2, 5.4, u), lerp(0.2, 0.05, u), lerp(1.6, 1.4, u))), look: [GAG.pos.x, GAG.pos.y + lerp(1.0, 0.7, u), GAG.pos.z] }), { fov: 52 });
+  dir.follow(T0(12), (t, u) => ({ pos: A(gagCam(lerp(10.5, 7.0, u), lerp(1.0, 0.25, u), lerp(3.2, 1.7, u))), look: [GAG.pos.x, GAG.pos.y + 1.1, GAG.pos.z] }), { fov: 52 });
+  dir.follow(T0(13), (t, u) => ({ pos: A(gagCam(lerp(6.6, 5.2, u), lerp(-0.25, 0.35, u), lerp(1.9, 1.3, u))), look: [GAG.pos.x, GAG.pos.y + lerp(1.0, 0.7, u), GAG.pos.z] }), { fov: 52 });
   // S14 traffic streams round the spiral
   dir.add({ t0: T0(14), orbit: { center: [0, 0, 0], radius: 72, radius2: 62, height: 30, height2: 42, a0: 2.1, a1: 1.3, lookY: 24 }, push: 0, fov: 60 });
   // S15 golden hero sweep
-  dir.add({ t0: T0(15), from: { pos: [120, 46, 62], look: [0, 24, 0] }, to: { pos: [84, 36, 46], look: [0, 27, -4] }, drift: 0.3, push: 0, fov: 58 });
+  dir.add({ t0: T0(15), from: { pos: [130, 50, 66], look: [0, 24, 0] }, to: { pos: [72, 30, 50], look: [0, 27, -4] }, drift: 0.5, push: 0, fov: 58 });
   // S16 Gus on the railing, camera gliding toward and alongside him
   dir.follow(T0(16), (t, u) => {
     const d = lerp(11.6, 10.9, clamp((t - T0(16)) / (END - T0(16)))), cy = FIN.pos.y + 0.6 * GS2;

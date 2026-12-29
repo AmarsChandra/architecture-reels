@@ -1,6 +1,6 @@
 # All videos
 
-529 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+530 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -338,6 +338,7 @@
 | [Newgrange passage tomb](videos/newgrange.mp4) | Brú na Bóinne, Boyne Valley, County Meath, Ireland | -3200 | 81 s | [source](buildings/newgrange/) |
 | [Nijo Castle (Ninomaru Palace)](videos/nijo-castle.mp4) | Kyoto | 1603 | 80 s | [source](buildings/nijo-castle/) |
 | [Ningbo History Museum](videos/ningbo-history-museum.mp4) | Ningbo | 2008 | 77 s | [source](buildings/ningbo-history-museum/) |
+| [Niterói Contemporary Art Museum (MAC Niterói)](videos/niteroi-art-museum.mp4) | Niterói | 1996 | 81 s | [source](buildings/niteroi-art-museum/) |
 | [Notre-Dame de Paris](videos/notre-dame.mp4) | Paris | 1163 | 80 s | [source](buildings/notre-dame/) |
 | [Notre-Dame du Haut (Ronchamp Chapel)](videos/ronchamp-chapel.mp4) | Ronchamp, France | 1955 | 70 s | [source](buildings/ronchamp-chapel/) |
 | [Off-grid tyre houses](videos/tyre-houses-taos.mp4) | Taos, New Mexico |  | 80 s | [source](buildings/tyre-houses-taos/) |
