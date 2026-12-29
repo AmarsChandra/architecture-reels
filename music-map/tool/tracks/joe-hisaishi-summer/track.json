@@ -1,0 +1,24 @@
+{
+  "title": "Summer",
+  "artist": "Joe Hisaishi",
+  "label": "Polydor",
+  "year": "1999",
+  "genre": "Chill",
+  "country": "Japan",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/879779942",
+  "video_url": "",
+  "_deezer_genres": [
+    "Films/Games",
+    "Film Scores"
+  ],
+  "_deezer_release_date": "2003-01-01",
+  "target": [
+    213,
+    1620
+  ]
+}
