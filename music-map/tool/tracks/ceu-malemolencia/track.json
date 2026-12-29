@@ -1,0 +1,24 @@
+{
+  "title": "Malemolencia",
+  "artist": "Céu",
+  "label": "Urban Jungle",
+  "year": "2005",
+  "genre": "Bossa Nova",
+  "country": "Brazil",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1643805",
+  "video_url": "",
+  "_deezer_genres": [
+    "Brazilian Music",
+    "Latin Music"
+  ],
+  "_deezer_release_date": "2005-06-21",
+  "target": [
+    6409,
+    2912
+  ]
+}
