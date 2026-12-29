@@ -1,0 +1,23 @@
+{
+  "title": "Lust For Life",
+  "artist": "Girls",
+  "label": "True Panther",
+  "year": "2009",
+  "genre": "Indie Pop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3492523011",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2015-06-15",
+  "target": [
+    1500,
+    3286
+  ]
+}
