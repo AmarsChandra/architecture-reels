@@ -309,7 +309,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wings = gus.children.filter(c => c.userData.side);
   const fold = () => wings.forEach(c => { c.rotation.x = 0.75 * c.userData.side; c.scale.set(1, 1, 0.5); });
   // final perch: low parapet wall on A1's podium edge, downhill side
-  const GSF = 0.62, GUSF = V3(-17 + 3.0, PA + 0.95, PODR - 0.6);
+  const GSF = 0.59, GUSF = V3(-17 + 3.0, PA + 0.95, PODR - 0.6);
   kit.box(A1.grp, [9, 0.95, 0.5], 0xd9d1bf, [3.0, 0, PODR - 0.6]);
   kit.box(A1.grp, [9.2, 0.08, 0.6], 0xbdb5a5, [3.0, 0.95, PODR - 0.6]);
 
@@ -474,7 +474,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const finalA = t => lerp(0.42, 0.2, clamp((t - T0(18)) / (END - T0(18))));
+  const finalA = t => lerp(1.7, 1.15, clamp((t - T0(18)) / (END - T0(18))));
   const camDirF = t => { const a = finalA(t); return [Math.sin(a), Math.cos(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 
@@ -512,7 +512,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S7 top-down on the wedge flats
     .follow(T0(7), (t, u) => ({ pos: rel(lerp(3, -1.5, u), H + lerp(27, 22, u), lerp(8, 5, u)), look: rel(0, H, 0) }), { fov: 62, drift: 0.6 })
     // S8 skim the outer facade, harbour beyond
-    .follow(T0(8), (t, u) => { const a = lerp(-0.6, 0.55, u); const p = orbitA1(a, R + 3.4, lerp(64, 58, u)); return { pos: p, look: [p[0] + Math.sin(a + 1.42) * 60, p[1] - 11, p[2] + Math.cos(a + 1.42) * 60] }; }, { fov: 68, push: 0, drift: 0 })
+    .follow(T0(8), (t, u) => { const a = lerp(-2.0, -1.35, u); const p = orbitA1(a, R + 3.4, lerp(64, 58, u)); return { pos: p, look: [p[0] + Math.sin(a + 1.95) * 60, p[1] - 12, p[2] + Math.cos(a + 1.95) * 60] }; }, { fov: 68, push: 0, drift: 0 })
     // S9 inside the atrium among the ring corridors
     .follow(T0(9), (t, u) => { const a = 0.4 * u; return { pos: rel(Math.sin(a) * 1.2, lerp(22, 32, u), Math.cos(a) * 1.2), look: rel(Math.sin(a + 3.14) * 5, lerp(26, 33, u), Math.cos(a + 3.14) * 5) }; }, { fov: 74, push: 0, drift: 0 })
     // S10 the second ring + lift lobby
@@ -540,7 +540,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(18), (t, u) => {
       const d = lerp(4.9, 4.45, clamp((t - T0(18)) / (END - T0(18)))), cy = GUSF.y + 0.6 * GSF;
       const [dx, dz] = camDirF(t);
-      return { pos: [GUSF.x + dx * d, cy + 0.205 * d, GUSF.z + dz * d], look: [GUSF.x, cy + 0.205 * d, GUSF.z] };
+      return { pos: [GUSF.x + dx * d, cy + 0.215 * d, GUSF.z + dz * d], look: [GUSF.x, cy + 0.215 * d, GUSF.z] };
     }, { fov: 34, push: 0, drift: 0 });
 
   dir.punch([wn.hill, wn.slab, wn.shelf, wn.round3, wn.shortest, wn.dark, wn.hollow, wn.wedge, wn.harbour, wn.wave, wn.lift, wn.n27, wn.n2675, tHit, wn.fights, wn.circle15, wn.n1975]

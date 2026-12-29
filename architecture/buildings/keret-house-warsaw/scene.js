@@ -455,11 +455,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 
   // hook: low and fast along the pavement, then swing in to face the gap
-  const hookP = new THREE.CatmullRomCurve3([V3(-46, 1.7, 3.6), V3(-24, 1.8, 3.8), V3(-9, 2.2, 4.6), V3(-2.5, 2.6, 5.4), V3(0.4, 2.9, 5.0)]);
-  const hookL = new THREE.CatmullRomCurve3([V3(-30, 1.8, 2.0), V3(-12, 2.0, 1.4), V3(-2, 2.4, 0.2), V3(0, 2.8, -2.5), V3(0, 3.2, -5)]);
+  const hookP = new THREE.CatmullRomCurve3([V3(-44, 2.4, 1.45), V3(-24, 2.4, 1.45), V3(-9, 2.5, 1.7), V3(-2.6, 2.7, 3.0), V3(0.3, 2.9, 3.4)]);
+  const hookL = new THREE.CatmullRomCurve3([V3(-32, 2.3, -0.4), V3(-13, 2.3, -0.4), V3(-2, 2.5, -0.2), V3(0, 2.8, -2.5), V3(0, 3.2, -5)]);
 
   const dir = withFollow(new Director(camera, { push: 0.12, drift: 0.16 }));
-  dir.post.push((t, cam) => { cam.rotateY(0.006 * Math.sin(t * 4.7) + 0.0035 * Math.sin(t * 11.3)); cam.rotateX(0.005 * Math.sin(t * 5.9 + 1)); cam.updateMatrixWorld(); });
+  dir.post.push((t, cam) => { cam.rotateY(0.008 * Math.sin(t * 4.7) + 0.0045 * Math.sin(t * 11.3)); cam.rotateX(0.0065 * Math.sin(t * 5.9 + 1)); cam.updateMatrixWorld(); });
   dir.post.push((t, cam) => hud.forEach(h => {
     const vis = t >= h.a && t < h.b;
     if (!vis) { h.s.visible = false; return; }
@@ -470,34 +470,34 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S0 hook
     .follow(0, (t, u) => { const k = clamp(0.5 * u + 0.5 * ease.out(u)); return { pos: P(hookP.getPoint(k)), look: P(hookL.getPoint(Math.min(1, k + 0.04))) }; }, { fov: 64 })
     // S1-S2 the naive shed, from the pavement, rising
-    .follow(T0(1), (t, u) => { const k = clamp((t - T0(1)) / (T0(3) - T0(1))); return { pos: [lerp(2.6, -1.6, k), lerp(2.2, 4.4, k), lerp(6.8, 6.0, k)], look: [0, lerp(2.8, 4.2, k), -1.5] }; }, { fov: 66 })
+    .follow(T0(1), (t, u) => { const k = clamp((t - T0(1)) / (T0(3) - T0(1))); const e = ease.inOut(k); return { pos: [lerp(3.2, -2.6, e) + 0.3 * Math.sin(t * 1.7), lerp(2.2, 4.6, k), lerp(4.6, 3.0, k)], look: [0, lerp(2.8, 4.2, k), -1.5] }; }, { fov: 66 })
     // S3 the cage slides down: high, looking into the gap from the front
     .follow(T0(3), (t, u) => ({ pos: [lerp(3.2, 2.0, u), lerp(13, 8.5, u), lerp(7.5, 6.0, u)], look: [0, lerp(8, 3.4, u), -4] }), { fov: 62 })
     // S4 low over the gap floor: pipes under the x-ray ground
     .follow(T0(4), (t, u) => ({ pos: [lerp(0.9, 0.35, u), lerp(1.4, 1.1, u), lerp(4.2, 1.2, u)], look: [0, -0.5, lerp(-3, -6, u)] }), { fov: 70 })
     // S5 side section: the feet drop in, the cage settles
-    .follow(T0(5), (t, u) => ({ pos: [lerp(4.6, 3.6, u), lerp(0.7, 1.4, u), lerp(-0.2, -2.4, u)], look: [0, lerp(0.4, 1.4, u), lerp(-3.4, -5.0, u)] }), { fov: 72 })
+    .follow(T0(5), (t, u) => ({ pos: [lerp(4.2, 2.4, u), lerp(0.7, 1.6, u), lerp(0.6, -3.4, u)], look: [0, lerp(0.4, 1.4, u), lerp(-3.4, -6.2, u)] }), { fov: 72 })
     // S6-S7 above the cut-open house, roof off: measuring (narrow end, then the wide end)
     .follow(T0(6), (t, u) => { const k = clamp((t - T0(6)) / (T0(8) - T0(6))), e = ease.inOut(k);
       return { pos: [0.02 * Math.sin(t), lerp(10.5, 8.6, k), lerp(-6.2, -3.2, e)], look: [0, Y2, lerp(-6.0, -3.0, e) - 0.25] }; }, { fov: 60 })
     // S8 under the raised house, side section, low
-    .follow(T0(8), (t, u) => ({ pos: [lerp(3.3, 2.8, u), lerp(0.6, 0.9, u), lerp(2.6, 0.6, u)], look: [0, lerp(1.3, 2.0, u), -2.2] }), { fov: 70 })
+    .follow(T0(8), (t, u) => ({ pos: [lerp(3.4, 2.0, u), lerp(0.5, 1.0, u), lerp(2.8, -0.6, u)], look: [0, lerp(1.3, 2.0, u), lerp(-1.6, -2.8, u)] }), { fov: 70 })
     // S9-S10 the stair: section view, close
-    .follow(T0(9), (t, u) => { const k = clamp((t - T0(9)) / (T0(11) - T0(9))); return { pos: [lerp(3.0, 2.6, k), lerp(1.5, 2.7, k), lerp(1.4, -0.6, k)], look: [0, lerp(1.2, 2.1, k), lerp(-1.2, -2.8, k)] }; }, { fov: 70 })
+    .follow(T0(9), (t, u) => { const k = clamp((t - T0(9)) / (T0(11) - T0(9))); const e = ease.inOut(k); return { pos: [lerp(3.4, 2.3, e), lerp(0.8, 2.7, e), lerp(1.2, -1.4, e)], look: [0, lerp(1.0, 2.2, e), lerp(-1.6, -3.0, e)] }; }, { fov: 70 })
     // S11 tilt up: ladder and bed
     .follow(T0(11), (t, u) => ({ pos: [lerp(2.7, 2.4, u), lerp(2.4, 5.4, u), lerp(-1.6, -3.4, u)], look: [0, lerp(2.8, 4.5, ease.inOut(u)), lerp(-3.4, -6.4, u)] }), { fov: 70 })
     // S12 from above the roofs, dropping toward the dark slot
     .follow(T0(12), (t, u) => ({ pos: [0, lerp(30, 15.5, ease.inOut(u)), lerp(-3.0, -4.2, u)], look: [0, 6, lerp(-3.3, -4.6, u)] }), { fov: 64, push: 0, drift: 0.6 })
     // S13 section: panels light up
-    .follow(T0(13), (t, u) => ({ pos: [lerp(4.4, 3.4, u), lerp(4.6, 3.6, u), lerp(1.8, -1.0, u)], look: [0, lerp(4.0, 3.6, u), lerp(-4.5, -5.5, u)] }), { fov: 72 })
+    .follow(T0(13), (t, u) => ({ pos: [lerp(3.6, 2.2, u), lerp(5.2, 3.2, u), lerp(1.6, -4.4, u)], look: [0, lerp(4.0, 3.4, u), lerp(-3.5, -7.6, u)] }), { fov: 72 })
     // S14 kitchen, bathroom, tank: rise from L1 to L2
     .follow(T0(14), (t, u) => ({ pos: [lerp(2.6, 2.4, u), lerp(2.6, 5.2, u), lerp(-1.6, -0.6, u)], look: [0, lerp(2.6, 4.9, ease.inOut(u)), lerp(-4.4, -2.6, u)] }), { fov: 70 })
     // S15 Gus basketball: along the living room from the cut side
-    .follow(T0(15), (t, u) => ({ pos: [lerp(1.5, 1.3, u), lerp(2.75, 3.0, u), lerp(-1.0, -1.9, u)], look: [0, lerp(2.5, 2.8, u), lerp(-4.6, -6.0, u)] }), { fov: 66 })
+    .follow(T0(15), (t, u) => ({ pos: [lerp(1.9, 1.2, u), lerp(2.6, 3.1, u), lerp(-0.2, -2.2, u)], look: [0, lerp(2.5, 2.8, u), lerp(-4.4, -6.4, u)] }), { fov: 66 })
     // S16 pull out of the section
     .follow(T0(16), (t, u) => ({ pos: [lerp(3.0, 5.6, u), lerp(3.6, 11.5, u), lerp(-1.0, 13.0, u)], look: [0, lerp(3.6, 5.0, u), lerp(-4.5, -3.5, u)] }), { fov: 66 })
     // S17 dusk, from the street: the writer climbs in
-    .follow(T0(17), (t, u) => ({ pos: [lerp(-1.7, -0.6, u), lerp(1.5, 2.1, u), lerp(3.2, 2.0, u)], look: [0, lerp(1.4, 2.6, u), -2.0] }), { fov: 68 })
+    .follow(T0(17), (t, u) => ({ pos: [lerp(-2.6, 0.9, u), lerp(1.3, 2.3, u), lerp(3.3, 1.4, u)], look: [0, lerp(1.4, 2.6, u), -2.0] }), { fov: 68 })
     // S18 golden-hour swoop up the street to the glowing sliver
     .follow(T0(18), (t, u) => ({ pos: [lerp(-22, 3.5, u), lerp(3.6, 7.5, u), lerp(8.0, 9.8, u)], look: [lerp(-6, 0, u), lerp(4, 4.6, u), -1] }), { fov: 62 })
     // S19 Gus on the pavement, camera gliding toward him
