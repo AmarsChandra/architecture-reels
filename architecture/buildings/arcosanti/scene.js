@@ -98,7 +98,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const sprawlCars = [];
   for (let n = 0; n < 30; n++) { const lane = -315 + (n % 11) * 30; sprawlCars.push({ c: kit.car(scene, [0, 0.05, lane + (n % 2 ? 1.5 : -1.5)], [0xe86a5c, 0x4f8fd6, 0xf2c14e, 0x6cc3a0, 0xffffff, 0x3a3f47][n % 6], n % 2 ? Math.PI : 0), x0: n * 41, v: (n % 2 ? -1 : 1) * (9 + (n % 4) * 2) }); }
   sprawlCars.forEach(o => (o.c.visible = false));
-  const bubMilk = kit.bubble(scene, 'Just milk?', [0, 0, 0], 3.0); bubMilk.visible = false;
+  const bubMilk = kit.bubble(scene, 'Just milk?', [-42, 2.6, -193.5], 2.6); bubMilk.visible = false;
+  const milkCar = kit.car(scene, [-42, 0.05, -193.5], 0xe86a5c, 0); milkCar.visible = false;
 
   // ---------------- the town ----------------
   const tex = patternTexture(7);
@@ -284,7 +285,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const weed = tumbleweed(kit, scene, 0.75); weed.visible = false;
   const GZ = 21.5;
   const GF = V([-9, 0.1, 22]);
-  const gusF = kit.pigeon(scene, 1.95); gusF.visible = false;
+  const gusF = kit.pigeon(scene, 2.15); gusF.visible = false;
   const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1.3); bubNext.visible = false;
   let finalCam = null;
 
@@ -332,7 +333,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     roads.scale.set(Math.max(0.01, prog(t, T0(1) + 0.2, 2.2, ease.out)), 1, 1);
     sprawlCars.forEach(o => { o.c.visible = roads.visible && t >= T0(1) + 1.5; o.c.position.x = -320 + (((o.x0 + o.v * t) % 640) + 640) % 640; });
     show(bubMilk, t, T0(2) + 0.7, T0(3));
-    if (bubMilk.visible) { const c = sprawlCars[4].c; bubMilk.position.set(c.position.x, 3.0, c.position.z); }
+    milkCar.visible = t >= T0(1) + 1.5 && imp < 0.6;
     // town grows during S3
     parts.forEach(p => { const k = t < T0(3) ? 0 : prog(t, T0(3) + 1.6 + (p.d / 60) * 1.2, 0.6, ease.back); p.o.visible = k > 0.01; p.o.scale.set(1, Math.max(0.01, k), 1); });
     show(lbl25, t, at(/^25/, T0(3)) ?? T0(3) + 4.6, T0(4));
@@ -440,7 +441,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gusF.rotation.set(0, Math.atan2(-(cp.z - GF.z), cp.x - GF.x) + GUSOFF + Math.sin(t * 2.2) * 0.04, 0);
       unfold(gusF); gusF.userData.flap(t, k < 0.97); if (k >= 0.97) fold(gusF);
       const cr = fc ? V(fc.look).sub(V(fc.pos)).cross(new THREE.Vector3(0, 1, 0)).normalize() : new THREE.Vector3(1, 0, 0);
-      const b = GF.clone().addScaledVector(cr, 1.9); bubNext.position.set(b.x, GF.y + 2.5, b.z);
+      const b = GF.clone().addScaledVector(cr, 2.1); bubNext.position.set(b.x, GF.y + 2.6, b.z);
     }
     show(bubNext, t, T0(19) + 0.9, 1e9);
   });
@@ -479,12 +480,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(5), orbitF([0, 0, 6], 64, 46, 0.7, -0.6, 5, 12, 5), 56)
     // S6-S7 winter / summer sun
     .follow(T0(6), seasonCam, 56)
+    .follow(T0(7), (t, u) => { const x = A1.x + lerp(9, -9, u); return { pos: [x, lerp(2.3, 3.0, u), A1.z + 9.5], look: [x + lerp(-2, 2, u), 3.6, A1.z - 3] }; }, 58)
     // S8 formwork
     .follow(T0(8), orbitF([A3.x, 0, A3.z], 18, 12, 1.1, -0.1, 3, 6, 3.5), 56)
     // S9-S10 earth casting, then dig out
     .follow(T0(9), orbitF([A3.x, 0, A3.z], 20, 12, -0.8, 0.9, 9, 3, 3.5, 3), 56)
     // S11 greenhouses and warm air (from over the valley)
-    .follow(T0(11), (t, u) => { const x = lerp(42, -34, u), z = lerp(76, 60, u); return { pos: [x, terrainY(x, z) + 6.5, z], look: [x - 8, lerp(-8, 2, u), 26] }; }, 58)
+    .follow(T0(11), (t, u) => { const x = lerp(36, -28, u), z = lerp(76, 60, u); return { pos: [x, terrainY(x, z) + 6.5, z], look: [x - 8, lerp(-8, 2, u), 26] }; }, 58)
     // S12-S13 Gus vs tumbleweed
     .follow(T0(12), smoothGagCam, 58)
     // S14 volunteers

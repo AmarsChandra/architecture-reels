@@ -322,7 +322,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const unfold = () => wings.forEach(c => { c.rotation.set(0.15 * c.userData.side, 0, 0); c.scale.set(1, 1, 1); });
   const parapetSpot = th => { const s = LIN + sOf(th), p = P(s), [rx, rz] = right(p); return { p, pos: V3(p.x - rx * 3.5, p.y + 1.0, p.z - rz * 3.5), out: V3(-rx, 0, -rz) }; };
   const GAG = parapetSpot(Math.PI * 0.5), FIN = parapetSpot(Math.PI * 1.0);
-  const GS1 = 1.15, GS2 = 1.38;
+  const GS1 = 1.15, GS2 = 1.36;
   const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.07, 8, 28), kit.mat(0xff9a3c, { emissive: 0x7a3000, emissiveIntensity: 0.25 })); hoop.castShadow = true; hoop.visible = false; scene.add(hoop);
 
   // ---------------- helpers ----------------
@@ -445,8 +445,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.copy(FIN.pos).addScaledVector(FIN.out, 2.5 * (1 - land)).add(V3(0, 2.5 * (1 - land), 0));
       gus.userData.flap(t, land < 0.98); if (land >= 0.98) fold();
       const [dx, dz] = camDirF(t);
-      gus.rotation.y = Math.atan2(-dz, dx) + 0.75;
-      head.rotation.y = -0.35 + 0.1 * Math.sin(t * 2.2);
+      gus.rotation.y = Math.atan2(-dz, dx) + 0.95;
+      head.rotation.y = -0.45 + 0.1 * Math.sin(t * 2.2);
       gus.position.y += Math.abs(Math.sin(t * 3.1)) * 0.03 * (land >= 0.98);
     }
     gus.visible = gOn;

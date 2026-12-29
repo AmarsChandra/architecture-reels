@@ -3,7 +3,7 @@
  "title": "How Casa Gilardi in Mexico City was designed",
  "sentences": [
   {
-   "text": "Your clients want a house on a lot just ten metres wide, with an old tree right in the middle.",
+   "text": "Your clients want a house on a lot ten metres wide, with an old tree right in the middle.",
    "visual": "fast swoop down a busy street of pastel houses and purple jacarandas to a narrow empty lot with one old tree; width bar, label 10 M WIDE"
   },
   {
@@ -11,7 +11,7 @@
    "visual": "the tree topples, a long grey box slides in and fills the lot, label ONE LONG BOX"
   },
   {
-   "text": "Small problem: the lot is over three times deeper than it is wide, so the middle stays dark.",
+   "text": "Small problem: the lot is over three times deeper than wide, so the middle stays dark.",
    "visual": "top-down: the box stretches back, its middle fades to dark, labels 3x DEEPER / DARK MIDDLE"
   },
   {
@@ -28,12 +28,8 @@
    "visual": "crane down into the courtyard past the jacaranda, petals drifting, sun shafts, label COURTYARD"
   },
   {
-   "text": "But the two halves still need joining.",
-   "visual": "gap between the blocks, a person looks across, label GAP"
-  },
-  {
-   "text": "Easy fix: a long corridor runs along the courtyard, from front to back.",
-   "visual": "a corridor slides in along the courtyard side and links the blocks, label CORRIDOR"
+   "text": "But the halves need joining, so a long corridor runs along the courtyard, front to back.",
+   "visual": "gap between the blocks, then a corridor slides in along the courtyard side and links them, labels GAP / CORRIDOR"
   },
   {
    "text": "Now the fun part: its windows are tall thin slits, and the glass is painted yellow.",
@@ -48,11 +44,11 @@
    "visual": "out of the corridor end into the dining room, the indoor pool rippling, label INDOOR POOL"
   },
   {
-   "text": "But this room sits deep inside the lot, far from the street.",
+   "text": "But this room sits at the very back of the lot, a long way from the street.",
    "visual": "pull up above the cut-away roof: the pool room at the back of the lot, street far away, label FAR FROM STREET"
   },
   {
-   "text": "So you hide a skylight up above, where nobody can see it.",
+   "text": "Easy fix: hide a skylight up above, where nobody can see it.",
    "visual": "inside, tilt up: a slot opens in the ceiling and a shaft of light falls on the water, label HIDDEN SKYLIGHT"
   },
   {
@@ -60,8 +56,8 @@
    "visual": "a red column rises out of the pool with ripples, a gap above it, label HOLDS UP NOTHING"
   },
   {
-   "text": "The architect, Luis Barragán, called it a piece of colour placed in the water, just for pleasure.",
-   "say": "The architect, Lwees Bah-rah-GAHN, called it a piece of colour placed in the water, just for pleasure.",
+   "text": "The architect, Luis Barragán, called it colour placed in the water, just for pleasure.",
+   "say": "The architect, Lwees Bah-rah-GAHN, called it colour placed in the water, just for pleasure.",
    "visual": "low orbit around the column at water level, ripples ringing out, label JUST FOR PLEASURE"
   },
   {
@@ -69,11 +65,11 @@
    "visual": "Gus at the pool edge with a clipboard, bubble Skills?, label HIRED!, he flies up and sits on top of the column"
   },
   {
-   "text": "For the grand finale, sunlight from the hidden skylight shifts those blue and red colours all day long.",
+   "text": "For the grand finale, the hidden skylight shifts those blue and red colours all day long.",
    "visual": "time-lapse: the light shaft sweeps across the blue wall and red column, colours warming, label CHANGES ALL DAY"
   },
   {
-   "text": "It was his last house, built around one tree.",
+   "text": "It was his very last house, and the whole thing is built around one tree.",
    "visual": "rise over the house: courtyard, jacaranda, pink facade, label HIS LAST HOUSE"
   },
   {
