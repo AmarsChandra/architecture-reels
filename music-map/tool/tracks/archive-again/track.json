@@ -1,0 +1,23 @@
+{
+  "title": "Again",
+  "artist": "Archive",
+  "label": "Hut",
+  "year": "2002",
+  "genre": "Trip Hop",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/474290632",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro"
+  ],
+  "_deezer_release_date": "2002-02-04",
+  "target": [
+    4057,
+    2839
+  ]
+}
