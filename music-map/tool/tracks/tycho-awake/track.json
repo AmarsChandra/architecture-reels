@@ -1,0 +1,24 @@
+{
+  "title": "Awake",
+  "artist": "Tycho",
+  "label": "Ghostly International",
+  "year": "2014",
+  "genre": "Chill",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/71452919",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Electro"
+  ],
+  "_deezer_release_date": "2013-10-14",
+  "target": [
+    7300,
+    1758
+  ]
+}
