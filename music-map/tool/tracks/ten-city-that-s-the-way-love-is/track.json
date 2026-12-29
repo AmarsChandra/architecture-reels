@@ -1,0 +1,23 @@
+{
+  "title": "That's the Way Love Is",
+  "artist": "Ten City",
+  "label": "Atlantic",
+  "year": "1989",
+  "genre": "Balearic",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2813243",
+  "video_url": "",
+  "_deezer_genres": [
+    "Dance"
+  ],
+  "_deezer_release_date": "2009-02-24",
+  "target": [
+    912,
+    1343
+  ]
+}
