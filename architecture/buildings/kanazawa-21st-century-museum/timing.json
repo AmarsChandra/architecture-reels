@@ -1,112 +1,112 @@
 {
- "duration": 87.306,
+ "duration": 80.389,
  "sentences": [
   {
    "i": 0,
    "t0": 0.0,
-   "t1": 5.127,
-   "text": "You need an art museum in central Kanazawa, with streets on three sides and a park next door."
+   "t1": 4.682,
+   "text": "You need an art museum in central Kanazawa, on a block with streets on three sides."
   },
   {
    "i": 1,
-   "t0": 5.247,
-   "t1": 9.621,
-   "text": "So you start simple: one big box, one grand front door, and a long queue outside."
+   "t0": 4.802,
+   "t1": 8.364,
+   "text": "So you start simple: one big box, one grand front door, and a queue."
   },
   {
    "i": 2,
-   "t0": 9.741,
-   "t1": 14.596,
-   "text": "Small problem: everyone coming from the other two streets just walks into a blank back wall."
+   "t0": 8.484,
+   "t1": 12.213,
+   "text": "Small problem: people from the other streets just hit a blank back wall."
   },
   {
    "i": 3,
-   "t0": 14.716,
-   "t1": 20.869,
-   "text": "Architects Kazuyo Sejima and Ryue Nishizawa have an easy fix: no front and no back at all."
+   "t0": 12.333,
+   "t1": 18.01,
+   "text": "Architects Kazuyo Sejima and Ryue Nishizawa have an easy fix: no front, and no back."
   },
   {
    "i": 4,
-   "t0": 20.989,
-   "t1": 25.124,
+   "t0": 18.13,
+   "t1": 22.266,
    "text": "You make it one low glass circle, a hundred and twelve and a half metres across."
   },
   {
    "i": 5,
-   "t0": 25.244,
-   "t1": 28.747,
+   "t0": 22.386,
+   "t1": 25.888,
    "text": "Now people can stroll in from any side, like walking into a park."
   },
   {
    "i": 6,
-   "t0": 28.867,
-   "t1": 32.208,
+   "t0": 26.008,
+   "t1": 29.35,
    "text": "Trouble is, art needs solid walls, and a glass ring has none."
   },
   {
    "i": 7,
-   "t0": 32.328,
-   "t1": 36.594,
+   "t0": 29.47,
+   "t1": 33.735,
    "text": "So you drop in separate white boxes, fourteen galleries, each its own size."
   },
   {
    "i": 8,
-   "t0": 36.714,
-   "t1": 42.51,
-   "text": "Here's the twist: their heights run from four to twelve metres, so they poke up through the roof like sugar cubes."
+   "t0": 33.855,
+   "t1": 39.303,
+   "text": "Here's the twist: they range from four to twelve metres tall, poking up through the roof like sugar cubes."
   },
   {
    "i": 9,
-   "t0": 42.63,
-   "t1": 47.443,
-   "text": "Between the boxes run corridors and glass light courts, so daylight reaches the very middle."
+   "t0": 39.423,
+   "t1": 43.582,
+   "text": "Between them run corridors and glass light courts, so daylight reaches the middle."
   },
   {
    "i": 10,
-   "t0": 47.563,
-   "t1": 50.941,
+   "t0": 43.702,
+   "t1": 47.079,
    "text": "But the city wants everyone inside, not just people with tickets."
   },
   {
    "i": 11,
-   "t0": 51.061,
-   "t1": 56.501,
-   "text": "So a free zone wraps right round the ticketed galleries, with a library, a cafe and plenty of seats."
+   "t0": 47.199,
+   "t1": 51.6,
+   "text": "So a free zone wraps round the ticketed galleries, with a library, a cafe and seats."
   },
   {
    "i": 12,
-   "t0": 56.621,
-   "t1": 62.014,
-   "text": "Now the fun part: one courtyard holds a pool you can stand under, waving up at the people above."
+   "t0": 51.72,
+   "t1": 56.861,
+   "text": "Now the fun part: one courtyard has a pool you can stand under, waving up at people above."
   },
   {
    "i": 13,
-   "t0": 62.134,
-   "t1": 67.616,
-   "text": "Gus the pigeon tiptoes round to sneak in the back door, but there is no back, and this bit was free anyway."
+   "t0": 56.981,
+   "t1": 62.164,
+   "text": "Gus the pigeon tiptoes round to sneak in the back, but there is no back, and this bit is free anyway."
   },
   {
    "i": 14,
-   "t0": 67.736,
-   "t1": 73.715,
-   "text": "It opens in two thousand four, and welcomes its first million visitors in just two hundred and forty seven days."
+   "t0": 62.284,
+   "t1": 67.564,
+   "text": "It opens in two thousand four, and hits a million visitors in two hundred and forty seven days."
   },
   {
    "i": 15,
-   "t0": 73.835,
-   "t1": 78.528,
-   "text": "For the grand finale, in its busiest year, more than two and a half million people wander through."
+   "t0": 67.684,
+   "t1": 71.611,
+   "text": "For the grand finale, its busiest year tops two and a half million visitors."
   },
   {
    "i": 16,
-   "t0": 78.648,
-   "t1": 83.038,
+   "t0": 71.731,
+   "t1": 76.12,
    "text": "And that, my friend, is how you design the Twenty-First Century Museum in Kanazawa."
   },
   {
    "i": 17,
-   "t0": 83.158,
-   "t1": 86.486,
+   "t0": 76.24,
+   "t1": 79.569,
    "text": "Follow, and Gus picks the next building."
   }
  ]

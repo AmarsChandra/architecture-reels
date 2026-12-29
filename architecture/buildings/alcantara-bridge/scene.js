@@ -50,19 +50,28 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const ground = terrain(scene);
   mountains(scene, 7);
   const river = kit.water(scene, [700, 3200], [0, 0, 0]);
-  const rapids = [], rR = rng(4);
-  for (let n = 0; n < 700; n++) { const m = kit.box(scene, [2.2, 0.14, 0.9], 0xeaf6fb, [0, 0.08, 0]); m.castShadow = false; rapids.push({ m, z0: rR() * 900, dx: (rR() - 0.5) * 46, v: 8 + rR() * 6 }); }
-  on(t => rapids.forEach(f => { const z = -450 + ((f.z0 + t * f.v) % 900); const x = xc(z) + f.dx; f.m.position.set(x, 0.08, z); f.m.visible = height(x, z) < -0.5; }));
+  const rR = rng(4), DM = new THREE.Object3D();
+  const inst = (geo, color, N) => { const m = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.8 }), N); m.frustumCulled = false; scene.add(m); return m; };
+  const NRA = 2600, rapM = inst(new THREE.BoxGeometry(1.6, 0.12, 0.6), 0xf2fafd, NRA), rapids = [];
+  for (let n = 0; n < NRA; n++) rapids.push({ z0: rR() * 900, dx: (rR() - 0.5) * 46, v: 9 + rR() * 7, s: 0.5 + rR() * 1.1, r: rR() * 3 });
+  on(t => { rapids.forEach((f, n) => { const z = -450 + ((f.z0 + t * f.v) % 900), x = xc(z) + f.dx, ok = height(x, z) < -0.5 && !(t >= T0(3) && t < T0(4) && floodY(t) > 0.5); DM.position.set(x, 0.07, z); DM.rotation.set(0, f.r, 0); DM.scale.setScalar(ok ? f.s : 0); DM.updateMatrix(); rapM.setMatrixAt(n, DM.matrix); }); rapM.instanceMatrix.needsUpdate = true; });
+  // dense bank strip for the hook skim: boulders (light and dark) + scrub tufts on the west bank
+  { const r = rng(55), NB2 = 2400, bm = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, flatShading: true }), NB2), col = new THREE.Color();
+    bm.castShadow = bm.receiveShadow = true; bm.frustumCulled = false; scene.add(bm);
+    for (let i = 0; i < NB2; i++) { const z = 40 + r() * 330, a = 27 + r() * 14, x = xc(z) - a; const sc = 0.25 + Math.pow(r(), 2) * 1.3; if (Math.abs(a - 30.5) < 2.0 + sc) continue; DM.position.set(x, height(x, z) + sc * 0.2, z); DM.rotation.set(r() * 3, r() * 3, 0); DM.scale.set(sc * 1.2, sc * 0.8, sc); DM.updateMatrix(); bm.setMatrixAt(i, DM.matrix); bm.setColorAt(i, col.setHex([0x4f4b45, 0xb8b0a0, 0x6e685e, 0xd2cab8][i % 4])); }
+    const tm = new THREE.InstancedMesh(new THREE.ConeGeometry(0.22, 0.9, 4), new THREE.MeshStandardMaterial({ color: 0x6f8a3c, roughness: 0.9, flatShading: true }), 2600); tm.frustumCulled = false; scene.add(tm);
+    for (let i = 0; i < 2600; i++) { const z = 40 + r() * 330, a = 29 + r() * 16, x = xc(z) - a; if (Math.abs(a - 30.5) < 1.0) continue; DM.position.set(x, height(x, z) + 0.3, z); DM.rotation.set((r() - 0.5) * 0.5, 0, (r() - 0.5) * 0.5); DM.scale.setScalar(0.6 + r()); DM.updateMatrix(); tm.setMatrixAt(i, DM.matrix); } }
   // boulders in the river bed and on the banks
   const rB = rng(11), bould = new THREE.Group(); scene.add(bould);
   for (let n = 0; n < 650; n++) {
-    const z = -420 + rB() * 840, s = rB() < 0.5 ? -1 : 1, a = n < 400 ? 17 + rB() * 14 : 12 + rB() * 34, x = xc(z) + s * a, r = 0.8 + rB() * 2.2;
+    const z = -420 + rB() * 840, s = rB() < 0.5 ? -1 : 1, a = n < 400 ? 14 + rB() * 13 : (rB() < 0.5 ? 12 + rB() * 14 : 37 + rB() * 10), x = xc(z) + s * a, r = 0.8 + rB() * 2.2;
     if (Math.abs(z) < 9) continue;
     const m = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), kit.mat([0x8f8a7c, 0x7f7a6d, 0x9a9384][n % 3], { roughness: 0.95 })); m.position.set(x, height(x, z) + r * 0.35, z); m.rotation.set(rB() * 3, rB() * 3, 0); m.castShadow = m.receiveShadow = true; bould.add(m);
   }
   // flood water (S3)
   const flood = new THREE.Mesh(new THREE.PlaneGeometry(500, 3200), kit.mat(0x9a7b55, { roughness: 0.5, unique: true })); flood.rotation.x = -Math.PI / 2; scene.add(flood); flood.visible = false;
-  const foam = []; for (let n = 0; n < 420; n++) { const m = kit.box(scene, [2.6, 0.2, 1.2], 0xe6d6b4, [0, 0, 0]); m.castShadow = false; m.visible = false; foam.push({ m, z0: rR() * 600, dx: (rR() - 0.5) * 70, v: 14 + rR() * 8 }); }
+  const NFO = 2200, foamM = inst(new THREE.BoxGeometry(2.0, 0.18, 0.9), 0xeee0c0, NFO), foam = [];
+  for (let n = 0; n < NFO; n++) foam.push({ z0: rR() * 500, dx: (rR() - 0.5), v: 16 + rR() * 10, s: 0.5 + rR() * 1.2, r: rR() * 3 });
   const floodY = t => (t < T0(3) ? 0 : t < T0(4) ? lerp(0, 24, prog(t, wFlood - 0.2, wVanish - wFlood + 0.6, ease.inOut)) : 0);
 
   // plateau: Roman road on both rims, trees, later the town
@@ -215,7 +224,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const M4 = new THREE.Matrix4(), Q0 = new THREE.Quaternion(), V0 = new THREE.Vector3(), S0 = new THREE.Vector3();
 
   // ---------------- timeline ----------------
-  const finA = u => lerp(0.55, 0.15, u);
+  const finA = u => lerp(0.95, -0.15, u);
   on(t => {
     // sun: time-lapse sweep in S12
     const tl12 = t >= T0(12) && t < T0(13) ? prog(t, T0(12), D(12), ease.linear) : 0;
@@ -228,7 +237,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     town.visible = modern; dam.visible = t >= T0(13) - 0.01;
     // water / flood
     const fy = floodY(t); flood.visible = fy > 0.3; flood.position.set(0, fy, 0);
-    foam.forEach(f => { f.m.visible = flood.visible; if (!f.m.visible) return; const z = -300 + ((f.z0 + t * f.v) % 600); f.m.position.set(xc(z) + f.dx * (0.5 + fy / 30), fy + 0.08, z); f.m.rotation.y = Math.sin(t * 2 + f.z0) * 0.4; });
+    foam.forEach((f, n) => { const z = -200 + ((f.z0 + t * f.v) % 500), wd = 60 + fy * 2.6; DM.position.set(xc(z) + f.dx * wd, fy + 0.08, z); DM.rotation.set(0, f.r + Math.sin(t * 2 + n) * 0.4, 0); DM.scale.setScalar(flood.visible ? f.s : 0); DM.updateMatrix(); foamM.setMatrixAt(n, DM.matrix); }); foamM.instanceMatrix.needsUpdate = true;
     // low bridge + walkers
     lowB.visible = t >= T0(2) && t < T0(4);
     if (lowB.visible) { pop(lowB, t, T0(2) + 0.1, 0.6); lowB.rotation.z = fy > 3 ? Math.sin(t * 7) * 0.015 * clamp(fy / 6) : 0; lowB.position.z = fy > 6 ? (fy - 6) * 1.2 : 0;
@@ -305,15 +314,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // labels
     lbl104.position.set(-112, height(-112, 0) + 9, 0); vis(lbl104, t, w104 - 0.1, T0(2)); if (lbl104.visible) pop(lbl104, t, w104 - 0.1);
-    const d45 = t >= w45 - 0.2 && t < T0(5); dim45.visible = d45; dim45.position.set(PIERS[1] + 6, 0, BZ + 3); if (d45) kit.growRod(dim45, prog(t, w45 - 0.2, 0.7, ease.out));
-    lbl45.position.set(PIERS[1] + 6, DECK + 2, BZ + 3); vis(lbl45, t, w45, T0(5)); if (lbl45.visible) pop(lbl45, t, w45);
+    const d45 = t >= w45 - 0.2 && t < T0(5); dim45.visible = d45; dim45.position.set(PIERS[2] + 7, 0, BZ + 3); if (d45) kit.growRod(dim45, prog(t, w45 - 0.2, 0.7, ease.out));
+    lbl45.position.set(PIERS[2] + 7, DECK - 5, BZ + 3); vis(lbl45, t, w45, T0(5)); if (lbl45.visible) pop(lbl45, t, w45);
     lblCent.position.set(ARCH[2].cx, ARCH[2].crown + 6, BZ + 1); vis(lblCent, t, wCentring, wKey - 0.2); if (lblCent.visible) pop(lblCent, t, wCentring);
     lblKey.position.set(ARCH[2].cx, ARCH[2].crown + 5.5, BZ + 1); vis(lblKey, t, wKey + 0.6, T0(8)); if (lblKey.visible) pop(lblKey, t, wKey + 0.6);
-    lblNo.position.set(-46, 24.9, BZ + 1.2); vis(lblNo, t, wMortar - 0.1, T0(9)); if (lblNo.visible) pop(lblNo, t, wMortar - 0.1);
-    lbl14.position.set(ARCH[5].cx, DECK + 12, 0); vis(lbl14, t, w14 - 0.1, T0(10)); if (lbl14.visible) pop(lbl14, t, w14 - 0.1);
-    lbl29.position.set(ARCH[2].cx, DECK + 12, 0); vis(lbl29, t, w29 - 0.1, T0(10)); if (lbl29.visible) pop(lbl29, t, w29 - 0.1);
+    lblNo.position.set(-47, 24.4, BZ + 1.2); vis(lblNo, t, wMortar - 0.1, T0(9)); if (lblNo.visible) pop(lblNo, t, wMortar - 0.1);
+    lbl14.position.set(ARCH[5].cx, DECK + 9, 0); vis(lbl14, t, w14 - 0.1, T0(10)); if (lbl14.visible) pop(lbl14, t, w14 - 0.1);
+    lbl29.position.set(ARCH[2].cx, DECK + 9, 0); vis(lbl29, t, w29 - 0.1, T0(10)); if (lbl29.visible) pop(lbl29, t, w29 - 0.1);
     lblYears.position.set(0, DECK + 34, 0); vis(lblYears, t, w1900 - 0.1, T0(13)); if (lblYears.visible) pop(lblYears, t, w1900 - 0.1);
-    title.position.set(0, DECK + 70, 0); vis(title, t, T0(14) + 0.4, T0(15)); if (title.visible) pop(title, t, T0(14) + 0.4);
+    title.position.set(0, DECK + 72, 0); vis(title, t, T0(14) + 0.4, T0(15)); if (title.visible) pop(title, t, T0(14) + 0.4);
     sub.position.set(0, DECK + 50, 0); vis(sub, t, T0(14) + 1.0, T0(15)); if (sub.visible) pop(sub, t, T0(14) + 1.0);
 
     // S11 Gus in a swim ring on the parapet
@@ -337,7 +346,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (gusF.visible) {
       const k = prog(t, T0(15) - 0.05, 0.6, ease.out), u = clamp((t - T0(15)) / (END - T0(15)));
       gusF.position.set(GFX + lerp(-2, 0, k), DECK + 1.1 + lerp(2, 0, k), GFZ);
-      gusF.rotation.set(0, finA(u) - Math.PI / 2 + 0.55 + Math.sin(t * 2.4) * 0.06, 0);
+      gusF.rotation.set(0, finA(ease.cruise(u)) - Math.PI / 2 + 0.45 + Math.sin(t * 2.4) * 0.06, 0);
       gusF.userData.flap(t, k < 0.97);
       if (k >= 0.97) gusF.children.forEach(c => { if (c.isGroup && c.userData.side) c.rotation.x = 1.4 * c.userData.side; });
     }
@@ -350,27 +359,28 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const dir = withFollow(new Director(camera));
   // S0 hook: race up the gorge, low over the rapids, then tilt up at the empty gap between the rims
   dir.follow(0, (t, u) => {
-    const z = lerp(330, 60, ease.cruise(u)), turn = prog(t, T1(0) - 2.0, 2.0, ease.inOut);
-    return { pos: [xc(z) - 21 + 3 * Math.sin(u * 5), lerp(3.2, 7, u), z], look: [lerp(xc(z - 50) - 12, -10, turn), lerp(2, 40, turn), lerp(z - 50, 0, turn)] };
-  }, 58);
+    const z = lerp(350, 75, u), turn = prog(t, T1(0) - 1.6, 1.6, ease.inOut), x = xc(z) - 30.5 + Math.sin(t * 1.9) * 0.6;
+    const y = Math.max(height(x, z), height(x, z - 3), height(x, z - 6), height(x, z - 9), 0.3) + 1.6 + Math.sin(t * 3.1) * 0.15 + turn * 6;
+    return { pos: [x, y, z], look: [lerp(xc(z - 10) - 29 + Math.sin(t * 1.9 + 0.6) * 1.2, -10, turn), lerp(y - 0.5, 40, turn), lerp(z - 8, 0, turn)] };
+  }, 60);
   // S1: on the west rim, carts and surveyors at the end of the road
-  dir.add({ t0: T0(1), from: { pos: [-118, 52, 26], look: [-104, 47, 0] }, to: { pos: [-92, 51, 22], look: [-110, 47, -1] }, push: 0.05, drift: 0 });
+  dir.follow(T0(1), (t, u) => { const a = lerp(0.2, 1.5, ease.cruise(u)), c = [-110, 47, 0]; return { pos: [c[0] + Math.sin(a) * 15, 51 - u * 1.5, c[2] + Math.cos(a) * 15], look: [c[0] - 2, 47.5, c[2]] }; });
   // S2: low bridge appears, people walk over
   dir.add({ t0: T0(2), from: { pos: [-28, 7, 62], look: [0, 1.5, 30] }, to: { pos: [22, 6, 58], look: [2, 1.5, 30] }, push: 0.1, drift: 0 });
   // S3: flood rises, camera rides up with the water
-  dir.follow(T0(3), (t, u) => { const fy = floodY(t); return { pos: [lerp(34, 22, u), lerp(18, 34, u), lerp(74, 66, u)], look: [lerp(-2, -10, u), lerp(4, 22, u), lerp(26, 6, u)] }; });
+  dir.follow(T0(3), (t, u) => { const fy = floodY(t); return { pos: [lerp(24, -14, ease.cruise(u)), Math.max(6, fy + 5), lerp(48, 44, u)], look: [lerp(0, -22, ease.cruise(u)), fy + 1, 20] }; });
   // S4: piers climb; camera rises with them
-  dir.follow(T0(4), (t, u) => { const y = Math.max(pierY(t), 0); return { pos: [lerp(30, 8, u), y * 0.55 + 10, lerp(92, 78, u)], look: [lerp(-14, -6, u), y * 0.75 + 4, 0] }; });
+  dir.follow(T0(4), (t, u) => { const y = Math.max(pierY(t), 0), a = lerp(0.9, -0.2, ease.cruise(u)), r = lerp(30, 34, u); return { pos: [PIERS[2] + Math.sin(a) * r, y + 5, Math.cos(a) * r], look: [PIERS[2] - 6, y - 2, 0] }; });
   // S5: the unsupported half rings wobble and slip
-  dir.add({ t0: T0(5), from: { pos: [-6, 30, 34], look: [-6, 33, 0] }, to: { pos: [4, 26, 28], look: [-4, 33, 0] }, push: 0, drift: 0 });
+  dir.follow(T0(5), (t, u) => { const a = lerp(-0.7, 0.5, ease.cruise(u)), r = lerp(30, 24, u); return { pos: [PIERS[2] + Math.sin(a) * r, lerp(36, 28, u), Math.cos(a) * r], look: [PIERS[2], 33, 0] }; });
   // S6: centring and voussoirs, close on the central arch
   dir.follow(T0(6), (t, u) => { const a = ARCH[2], ang = lerp(0.35, 1.5, prog(t, T0(6), D(6), ease.cruise)); const rr = a.r + 2; const tx = a.cx + Math.cos(ang) * rr, ty = a.spring + Math.sin(ang) * rr; return { pos: [tx + lerp(-14, 6, u), ty + 4, 24 - u * 4], look: [lerp(tx, a.cx, 0.4), ty - 2, 0] }; });
   // S7: keystone drops in, the wood comes out
   dir.follow(T0(7), (t, u) => { const a = ARCH[2]; return { pos: [a.cx + lerp(10, -12, u), a.crown + lerp(6, -8, u), lerp(16, 30, u)], look: [a.cx, lerp(a.crown + 1, a.crown - 10, u), 0] }; });
   // S8: slide along the dry granite joints
-  dir.add({ t0: T0(8), from: { pos: [-60, 24, BZ + 4.5], look: [-50, 23, 0] }, to: { pos: [-40, 23, BZ + 3.6], look: [-36, 22.5, 0] }, ease: ease.linear, push: 0, drift: 0 });
+  dir.add({ t0: T0(8), from: { pos: [-64, 25, BZ + 4.2], look: [-54, 23, 0] }, to: { pos: [-34, 22, BZ + 3.4], look: [-28, 21.5, 0] }, ease: ease.linear, push: 0, drift: 0 });
   // S9: the whole bridge from downstream, arches light up end to middle
-  dir.add({ t0: T0(9), orbit: { center: [0, 26, 0], radius: 150, radius2: 128, height: 0, height2: 4, a0: -0.25, a1: 0.22, lookY: 2 }, push: 0, drift: 0, fov: 52 });
+  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u), x = lerp(92, -10, k), z = lerp(66, 74, u); return { pos: [x + 8, Math.max(lerp(14, 10, u), height(x + 8, z) + 8), z], look: [x - 4, 30, 0] }; });
   // S10: fly along the deck from the shrine to the triumphal arch
   dir.follow(T0(10), (t, u) => { const x = lerp(-100, XA - 18, ease.cruise(u)); return { pos: [x, DECK + lerp(10, 4.5, u), lerp(14, 9, u)], look: [x + 16, DECK + 2, 0] }; });
   // S11: Gus gag: parapet, drop down 45 m to the river, back up
@@ -384,13 +394,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S12: time-lapse orbit
   dir.add({ t0: T0(12), orbit: { center: [40, 24, 0], radius: 115, radius2: 95, height: 36, height2: 30, a0: 0.55, a1: 0.05, lookY: 2 }, push: 0, drift: 0 });
   // S13: on the deck, walkers, the dam upstream
-  dir.add({ t0: T0(13), from: { pos: [-30, DECK + 5, 9], look: [2, DECK - 22, -560] }, to: { pos: [-12, DECK + 3.2, 5], look: [-2, DECK - 22, -560] }, push: 0, drift: 0, fov: 36 });
+  dir.follow(T0(13), (t, u) => { const x = lerp(-70, -25, ease.cruise(u)); return { pos: [x, DECK + 1.2, -BZ - 2.6], look: [x * 0.3 - 10, DECK - 16, -560] }; }, 46);
   // S14: golden hero from the river, downstream
-  dir.add({ t0: T0(14), from: { pos: [40, 6, 240], look: [0, 34, 0] }, to: { pos: [14, 12, 175], look: [0, 36, 0] }, push: 0, drift: 0.1 });
+  dir.follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(18, 6, k), lerp(4, 9, k), lerp(250, 150, k)], look: [lerp(4, 0, k), lerp(36, 40, k), 0] }; });
   // S15: Gus final, camera eases toward him
   dir.follow(T0(15), (t, u) => {
-    const g = new THREE.Vector3(GFX, DECK + 1.1 + 0.6, GFZ), a = finA(u), r = lerp(6.7, 6.2, u);
-    return { pos: [g.x + Math.sin(a) * r, g.y + 0.8, g.z + Math.cos(a) * r], look: [g.x, g.y + 1.18, g.z] };
+    const g = new THREE.Vector3(GFX, DECK + 1.1 + 0.6, GFZ), a = finA(ease.cruise(u)), r = lerp(6.8, 6.3, u);
+    return { pos: [g.x + Math.sin(a) * r, g.y + 0.8, g.z + Math.cos(a) * r], look: [g.x, g.y + 1.12, g.z] };
   });
   dir.punch([w104, wVanish, w45, wKey + 0.9, wMortar, w14, w29, w190, wWait, w1900, T0(14) + 0.4].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
