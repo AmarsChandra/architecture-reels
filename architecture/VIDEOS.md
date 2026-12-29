@@ -1,6 +1,6 @@
 # All videos
 
-510 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+511 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -241,6 +241,7 @@
 | [Kintai Bridge (Kintaikyo)](videos/kintai-bridge.mp4) | Iwakuni, Yamaguchi Prefecture | 1673 | 79 s | [source](buildings/kintai-bridge/) |
 | [Kinzua Bridge (Kinzua Viaduct)](videos/kinzua-bridge.mp4) | Mount Jewett, McKean County, Pennsylvania | 1882 | 79 s | [source](buildings/kinzua-bridge/) |
 | [Kiruna relocation](videos/kiruna-relocation.mp4) | Kiruna, Sweden | 2025 | 79 s | [source](buildings/kiruna-relocation/) |
+| [Kolmanskop](videos/kolmanskop.mp4) | near Lüderitz, Namibia | 1908 | 79 s | [source](buildings/kolmanskop/) |
 | [Kowloon Walled City](videos/kowloon-walled-city.mp4) | Hong Kong | 1993 | 77 s | [source](buildings/kowloon-walled-city/) |
 | [Krzywy Domek (Crooked House)](videos/krzywy-domek.mp4) | Sopot | 2004 | 69 s | [source](buildings/krzywy-domek/) |
 | [Ksar Ouled Soltane](videos/ksar-ouled-soltane.mp4) | near Tataouine, Tataouine Governorate, southern Tunisia | oldest courtyard usually dated to the 15th century; second courtyard 19th century | 81 s | [source](buildings/ksar-ouled-soltane/) |

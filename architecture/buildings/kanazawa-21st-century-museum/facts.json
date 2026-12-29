@@ -1,0 +1,30 @@
+{
+ "building": "21st Century Museum of Contemporary Art, Kanazawa",
+ "city": "Kanazawa, Ishikawa, Japan",
+ "architect": "Kazuyo Sejima and Ryue Nishizawa",
+ "year": 2004,
+ "facts": [
+  {"claim": "The museum opened on 9 October 2004", "value": 2004, "source": "https://www.kanazawa21.jp/data_list.php?g=78&d=30"},
+  {"claim": "Opening date 9 October 2004 (architecture review)", "value": 2004, "source": "https://archeyes.com/21st-century-museum-contemporary-art-kanazawa-sanaa/"},
+  {"claim": "The site is bordered by roads on three sides; a circular form was chosen so people could enter from any side", "value": 3, "source": "https://www.gov-online.go.jp/hlj/en/february_2025/february_2025-04.html"},
+  {"claim": "The museum sits next to Kenrokuen garden and Kanazawa Castle Park, in the city centre", "source": "https://japan-guide.com/e/e4209.html"},
+  {"claim": "A circular glass building 112.5 m in diameter with no front or back", "value": 112.5, "source": "https://archeyes.com/21st-century-museum-contemporary-art-kanazawa-sanaa/"},
+  {"claim": "Diameter 112.5 m (second source)", "value": 112.5, "source": "https://mdwiki.org/wiki/21st_Century_Museum_of_Contemporary_Art,_Kanazawa"},
+  {"claim": "Spoken as 'a hundred and twelve and a half metres'; Whisper may transcribe the whole part only", "value": 112, "derived": true, "source": "https://archeyes.com/21st-century-museum-contemporary-art-kanazawa-sanaa/"},
+  {"claim": "Designed by Kazuyo Sejima and Ryue Nishizawa; concept of a museum open to the city like a park, with multi-directionality, horizontality and transparency", "source": "https://www.japan.travel/en/spot/1407"},
+  {"claim": "No main entrance: visitors can enter through several entrances spaced around the circle", "source": "https://www.gov-online.go.jp/hlj/en/february_2025/february_2025-04.html"},
+  {"claim": "The exhibition zone has 14 exhibition rooms (galleries), separate boxes set apart from the public zone", "value": 14, "source": "https://www.gov-online.go.jp/hlj/en/february_2025/february_2025-04.html"},
+  {"claim": "Galleries of different sizes and heights are scattered inside the circle like independent boxes, separated by corridors and courtyards", "source": "https://archeyes.com/21st-century-museum-contemporary-art-kanazawa-sanaa/"},
+  {"claim": "Gallery ceiling heights range from 4 to 12 metres; some galleries get daylight through glass ceilings", "value": "4-12", "source": "https://www.gov-online.go.jp/hlj/en/february_2025/february_2025-04.html"},
+  {"claim": "Gallery minimum height 4 m", "value": 4, "source": "https://www.gov-online.go.jp/hlj/en/february_2025/february_2025-04.html"},
+  {"claim": "Gallery maximum height 12 m", "value": 12, "source": "https://www.gov-online.go.jp/hlj/en/february_2025/february_2025-04.html"},
+  {"claim": "Four fully glazed internal courtyards bring daylight to the centre and soften the border between public and museum zones", "value": 4, "source": "https://dac.dk/en/magazine/places/21st-century-museum-of-contemporary-art-524"},
+  {"claim": "The building is split into a free public zone (library, citizens' gallery, cafe, some permanent works) and a ticketed exhibition zone", "source": "https://japan-guide.com/e/e4209.html"},
+  {"claim": "A permanent work in a courtyard is a pool that visitors can look into from above and also stand beneath, in a room under the water surface", "source": "https://japan-guide.com/e/e4209.html"},
+  {"claim": "Museum chronology: 1,000,000 visitors reached 247 days after opening (June 2005)", "value": 1000000, "source": "https://kanazawa21.jp/data_list.php?g=50&lng=e"},
+  {"claim": "Days to the first million visitors", "value": 247, "source": "https://kanazawa21.jp/data_list.php?g=50&lng=e"},
+  {"claim": "Highest annual attendance in the museum's annual reports: fiscal 2018, 2,580,591 visitors (fiscal 2016: 2,554,157)", "value": 2580591, "source": "https://www.kanazawa21.jp/tmpImages/videoFiles/file-52-15-file-40.pdf"},
+  {"claim": "Spoken as 'more than two and a half million' (rounded down from 2,580,591)", "value": 2500000, "derived": true, "source": "https://www.kanazawa21.jp/tmpImages/videoFiles/file-52-15-file-40.pdf"},
+  {"claim": "Same rounded figure as Whisper may write it ('2.5 million')", "value": 2.5, "derived": true, "source": "https://www.kanazawa21.jp/tmpImages/videoFiles/file-52-15-file-40.pdf"}
+ ]
+}
