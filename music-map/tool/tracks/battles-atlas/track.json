@@ -1,0 +1,24 @@
+{
+  "title": "Atlas",
+  "artist": "Battles",
+  "label": "Warp",
+  "year": "2007",
+  "genre": "Experimental",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/5785866",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Rock"
+  ],
+  "_deezer_release_date": "2007-05-14",
+  "target": [
+    5068,
+    1018
+  ]
+}
