@@ -1,0 +1,23 @@
+{
+  "title": "Hearts On Fire",
+  "artist": "Cut Copy",
+  "label": "Modular",
+  "year": "2008",
+  "genre": "Synth-pop",
+  "country": "Australia",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/8238367",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro"
+  ],
+  "_deezer_release_date": "2008-01-01",
+  "target": [
+    190,
+    1399
+  ]
+}
