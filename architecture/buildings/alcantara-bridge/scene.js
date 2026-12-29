@@ -353,9 +353,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (gusF.visible) {
       const k = prog(t, T0(15) - 0.05, 0.6, ease.out), u = clamp((t - T0(15)) / (END - T0(15)));
       gusF.position.set(GFX + lerp(-2, 0, k), DECK + 1.1 + lerp(2, 0, k), GFZ);
-      gusF.rotation.set(0, finA(ease.cruise(u)) - Math.PI / 2 + 0.45 + Math.sin(t * 2.4) * 0.06, 0);
+      gusF.rotation.set(0, finA(ease.cruise(u)) - Math.PI / 2 + 0.95 + Math.sin(t * 2.4) * 0.06, 0);
       gusF.userData.flap(t, k < 0.97);
-      if (k >= 0.97) gusF.children.forEach(c => { if (c.isGroup && c.userData.side) c.rotation.x = 1.4 * c.userData.side; });
+      if (k >= 0.97) gusF.children.forEach(c => { if (c.userData.side) { c.rotation.x = 0.75 * c.userData.side; c.scale.set(1, 1, 0.5); } });
     }
     { gusF.updateMatrixWorld(true); const hp = gusF.localToWorld(new THREE.Vector3(0.7, 1.2, 0)); bubNext.position.set(hp.x + 0.75, hp.y - 0.62, hp.z + 0.2); }
     vis(bubNext, t, T0(15) + 0.45, 1e9); if (bubNext.visible) pop(bubNext, t, T0(15) + 0.45);
@@ -406,8 +406,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(18, 6, k), lerp(4, 9, k), lerp(250, 150, k)], look: [lerp(4, 0, k), lerp(36, 40, k), 0] }; });
   // S15: Gus final, camera eases toward him
   dir.follow(T0(15), (t, u) => {
-    const g = new THREE.Vector3(GFX, DECK + 1.1 + 0.6, GFZ), a = finA(ease.cruise(u)), r = lerp(6.8, 6.3, u);
-    return { pos: [g.x + Math.sin(a) * r, g.y + 0.8, g.z + Math.cos(a) * r], look: [g.x, g.y + 1.12, g.z] };
+    const g = new THREE.Vector3(GFX, DECK + 1.1 + 0.6, GFZ), a = finA(ease.cruise(u)), r = lerp(4.5, 4.2, u);
+    return { pos: [g.x + Math.sin(a) * r, g.y + 0.7, g.z + Math.cos(a) * r], look: [g.x, g.y + 1.25, g.z] };
   });
   dir.punch([w104, wVanish, w45, wKey + 0.9, wMortar, w14, w29, w190, wWait, w1900, T0(14) + 0.4].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

@@ -47,6 +47,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     instBoxes(scene, kit.mat(0x40454b), posts); instBoxes(scene, kit.mat(0xfff1c4), heads, false);
     for (let x = -390; x < 420; x += 24) if (Math.abs(x) > 80) kit.tree(scene, [x, 0, STZ - 12], 1.3); }
   for (const [x, z] of [[-60, -40], [-62, 30], [62, 34], [60, -44], [-40, 66], [44, 68], [-66, 0], [66, 0]]) kit.tree(scene, [x, 0, z], 1.6);
+  // pastel street fronts with window grids along the tram street (close detail for the hook)
+  { const PAST = [0xf1e3c6, 0xe8c9a9, 0xd9e2d0, 0xf4efe6, 0xe6d3d8, 0xcfdbe6, 0xf2d7a6, 0xe0e0d8];
+    const bl = [], wi = [], sh = [];
+    const row = (zf, face, xmin, xmax, skip) => { for (let x = xmin; x < xmax;) { const w = 12 + r0() * 8, h = 14 + r0() * 12, d = 16;
+        if (!skip(x + w / 2)) { bl.push({ p: [x + w / 2, h / 2, zf - face * d / 2], s: [w - 0.4, h, d], c: PAST[Math.floor(r0() * PAST.length)] });
+          for (let yy = 4.2; yy < h - 1.5; yy += 3.2) for (let xx = x + 1.6; xx < x + w - 1.4; xx += 2.4) wi.push({ p: [xx, yy, zf + face * 0.05], s: [1.2, 1.6, 0.2] });
+          sh.push({ p: [x + w / 2, 1.5, zf + face * 0.1], s: [w - 2, 2.6, 0.2], c: [0x3a4a5a, 0x5a3a2a, 0x2f5a4a][Math.floor(r0() * 3)] }); }
+        x += w; } };
+    row(STZ + 15, -1, -420, 420, () => false);
+    row(STZ - 15, 1, -420, 420, x => Math.abs(x) < 85);
+    const bm = instBoxes(scene, kit.mat(0xffffff), bl); bl.forEach((o, i) => bm.setColorAt(i, col.set(o.c))); bm.instanceColor.needsUpdate = true;
+    instBoxes(scene, kit.mat(0x34404c), wi, false);
+    const sm = instBoxes(scene, kit.mat(0xffffff), sh, false); sh.forEach((o, i) => sm.setColorAt(i, col.set(o.c))); sm.instanceColor.needsUpdate = true; }
   // city blocks around (Stuttgart sits in a green valley ringed by hills)
   kit.city(scene, [-420, 114, 420, 420], { seed: 5, minH: 10, maxH: 34, cell: 22, fill: 0.85 });
   kit.city(scene, [-420, -420, 420, -90], { seed: 7, minH: 10, maxH: 40, cell: 22, fill: 0.85 });
@@ -206,6 +219,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const hw = []; hw.push({ p: [0, HTOP / 2, HH], s: [2 * HH + 0.5, HTOP, 0.5] }, { p: [0, HTOP / 2, -HH], s: [2 * HH + 0.5, HTOP, 0.5] }, { p: [HH, HTOP / 2, 0], s: [0.5, HTOP, 2 * HH] }, { p: [-HH, HTOP / 2, 0], s: [0.5, HTOP, 2 * HH] });
     instBoxes(heart, wMat, hw, false);
     ring(heart, HTOP + 0.3, 3, HH + 0.25, 0.6, wMat); }
+  { const j = [];
+    for (let s = 0; s < 4; s++) { const a = s * Math.PI / 2, ca = Math.cos(a), sa = Math.sin(a);
+      for (let u = -HH + 0.97; u < HH; u += 0.97 * 2) j.push({ p: [sa * (HH - 0.27) + ca * u, HTOP / 2, ca * (HH - 0.27) - sa * u], s: s % 2 ? [0.03, HTOP, 0.04] : [0.04, HTOP, 0.03] });
+      for (let y = 0.97 * 2; y < HTOP; y += 0.97 * 2) j.push({ p: [sa * (HH - 0.27), y, ca * (HH - 0.27)], s: s % 2 ? [0.03, 0.04, 2 * HH - 0.5] : [2 * HH - 0.5, 0.04, 0.03] }); }
+    for (let u = -HH + 0.97; u < HH; u += 0.97) { j.push({ p: [u, 0.07, 0], s: [0.03, 0.02, 2 * HH - 0.5] }); j.push({ p: [0, 0.07, u], s: [2 * HH - 0.5, 0.02, 0.03] }); }
+    instBoxes(heart, kit.mat(0xc9c9c4), j, false);
+    const sk = []; for (let u = -3; u <= 3.01; u += 1) { sk.push({ p: [u, HTOP + 0.15, 0], s: [0.08, 0.12, 6] }); sk.push({ p: [0, HTOP + 0.15, u], s: [6, 0.12, 0.08] }); } instBoxes(heart, kit.mat(0x9aa0a6), sk, false); }
+  const heartFolk = []; for (let n = 0; n < 5; n++) { const p = local(kit, heart, [0, 0, 0], CLOTH[(n + 3) % 8]); heartFolk.push({ p, a0: n * 1.25, r: 3.6 + (n % 2) * 1.6 }); }
+  on(t => heartFolk.forEach((f, n) => { const a = f.a0 + t * 0.12 * (n % 2 ? 1 : -1); f.p.position.set(Math.cos(a) * f.r, 0.06, Math.sin(a) * f.r); f.p.rotation.y = -a; }));
+  const motes = []; for (let n = 0; n < 60; n++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 4), kit.mat(0xffffff, { emissive: 0xfff4d0, emissiveIntensity: 1 })); heart.add(m); motes.push({ m, x: (r0() - 0.5) * 6, z: (r0() - 0.5) * 6, ph: r0() }); }
+  on(t => motes.forEach(o => { const u = (o.ph + t * 0.03) % 1; o.m.position.set(o.x + Math.sin(t * 0.7 + o.ph * 9) * 0.4, HTOP * (1 - u), o.z + Math.cos(t * 0.6 + o.ph * 7) * 0.4); }));
   const skyMat = kit.mat(0xffffff, { unique: true, emissive: 0xdbeaff, emissiveIntensity: 1.0 });
   const skylight = kit.box(heart, [6, 0.2, 6], 0, [0, HTOP + 0.3, 0], { material: skyMat });
   const beamMat = new THREE.MeshBasicMaterial({ color: 0xf4f8ff, transparent: true, opacity: 0.0, depthWrite: false, side: THREE.DoubleSide });
@@ -217,8 +241,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wareList = [], wareBooks = [];
   for (let x = -17; x <= 17; x += 3.4) for (let z = -17; z <= 17; z += 2.6) { const c = Math.abs(x) < HH + 1 && Math.abs(z) < HH + 1;
     wareList.push({ p: [x, 1.1, z], s: [2.8, 2.2, 0.6], c });
-    for (let rr = 0; rr < 3; rr++) wareBooks.push({ p: [x, 0.55 + rr * 0.68, z + 0.32], s: [2.6, 0.46, 0.05], c, col: BOOKC[(rr + Math.round(x * 3 + z)) % BOOKC.length] }); }
-  const wareM = instBoxes(ware, kit.mat(0xa7adb3), wareList, false), wareBM = instBoxes(ware, kit.mat(0xffffff), wareBooks, false);
+    for (let rr = 0; rr < 3; rr++) for (const sz of [-1, 1]) wareBooks.push({ p: [x, 0.55 + rr * 0.68, z + sz * 0.32], s: [2.6, 0.46, 0.05], c, col: BOOKC[(rr + Math.round(x * 3 + z) + (sz > 0 ? 0 : 4)) % BOOKC.length] }); }
+  const wareM = instBoxes(ware, kit.mat(0xb9bec4), wareList, false), wareBM = instBoxes(ware, kit.mat(0xffffff), wareBooks, false);
   wareBooks.forEach((b, i) => wareBM.setColorAt(i, col.set(b.col))); wareBM.instanceColor.needsUpdate = true;
   const poseWare = k => { [[wareList, wareM], [wareBooks, wareBM]].forEach(([L, m]) => { L.forEach((o, i) => { const s = o.c ? 1 - k : 1; _o.position.set(o.p[0] * (o.c ? 1 + k * 0.6 : 1), o.p[1] - (o.c ? k * 2.4 : 0), o.p[2]); _o.rotation.set(0, 0, 0); _o.scale.set(o.s[0], o.s[1] * Math.max(0.01, s), o.s[2]); _o.updateMatrix(); m.setMatrixAt(i, _o.matrix); }); m.instanceMatrix.needsUpdate = true; }); };
   const wareFolk = []; for (let n = 0; n < 12; n++) { const p = local(kit, ware, [0, 0, 0], CLOTH[n % 8]); wareFolk.push({ p, z: -15.7 + (n % 6) * 5.2, x0: n * 6, v: n % 2 ? 0.8 : -0.7 }); }
@@ -284,7 +308,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const poseFlight = (F, k) => { F.steps.forEach((o, i) => { const s = clamp(k * F.steps.length - i, 0, 1); _o.position.set(o.p[0], o.p[1] + (1 - s) * 0.8, o.p[2]); _o.rotation.set(0, 0, 0); _o.scale.set(o.s[0], o.s[1], o.s[2] * Math.max(0.01, s)); _o.updateMatrix(); F.m.setMatrixAt(i, _o.matrix); }); F.m.instanceMatrix.needsUpdate = true; };
   // readers in the galleries
   const galFolk = [];
-  for (let n = 0; n < 22; n++) { const k = n % 5; const p = local(kit, inner, [0, 0, 0], CLOTH[(n + 1) % 8]); galFolk.push({ p, k, s: n % 4, u0: (n * 3.7) % 10 - 5, v: n % 2 ? 0.5 : -0.45 }); }
+  for (let n = 0; n < 22; n++) { const k = n % 5; const p = local(kit, inner, [0, 0, 0], CLOTH[(n + 1) % 8]); galFolk.push({ p, k, s: (k === 1 && n % 4 === 0) ? 2 : n % 4, u0: (n * 3.7) % 10 - 5, v: n % 2 ? 0.5 : -0.45 }); }
   on(t => galFolk.forEach(f => { const a = f.s * Math.PI / 2, d = (GWk[f.k] + GWk[f.k + 1]) / 2 + 0.6, u = f.u0 + Math.sin(t * f.v + f.u0) * 3;
     f.p.position.set(Math.sin(a) * d + Math.cos(a) * u, GY[f.k] + 0.22, Math.cos(a) * d - Math.sin(a) * u); }));
   // roof: slab with a glass skylight over the funnel + terrace
@@ -320,7 +344,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const slotX = j => -1.15 + j * 0.15;
   const BY = GYF + 0.5;
   // the reader who borrows the red book
-  const reader = local(kit, inner, [-2.4, GYF, GZ - 1.0], 0x2f6fb3); reader.rotation.y = 0;
+  const reader = local(kit, inner, [-2.3, GYF, GZ + 0.25], 0x2f6fb3); reader.rotation.y = 0;
   // final perch: a stone bench on the square
   const GUSF = V3(24, 0, 50), GSF = 2.7;
   const perch = new THREE.Group(); scene.add(perch); perch.visible = false;
@@ -422,7 +446,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     mass.visible = mOn;
     if (mOn) { const k = prog(t, T0(3) + 0.7, 1.0, ease.back); mass.scale.set(Math.max(0.01, k), Math.max(0.01, k), Math.max(0.01, k)); mass.position.y = HT / 2 * Math.max(0.01, k); mass.rotation.y = (1 - prog(t, T0(3) + 0.7, 1.6, ease.out)) * 3.2;
       massMat.color.set(t >= T0(6) ? 0x3d4f60 : 0xd9d6cf); }
-    floorBands.forEach((b, i) => { b.visible = t >= T0(4) && t < T0(5) + 0.4 && t >= (wn.nine ?? T0(4) + 2.2) - 1.4 + i * 0.12; });
+    floorBands.forEach((b, i) => { const ta = T0(4) + 0.3 + i * 0.32; b.visible = t >= ta && t < T0(5) + 0.4; if (b.visible) { const k = prog(t, ta, 0.3, ease.back); b.scale.set(Math.max(0.01, k), 1 + 2 * (1 - Math.min(1, k)), Math.max(0.01, k)); } });
     // facade
     if (t < tileT) setFacade('off');
     else if (t < T0(6)) setFacade('tile', prog(t, tileT, 2.2, x => x));
@@ -458,13 +482,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const from = startOrder.indexOf(i), to = i;
       const step = clamp(sortK * 10 - Math.abs(from - to) * 0.0 - (9 - to) * 0.6, 0, 1);
       let x = lerp(slotX(from), slotX(to), ease.inOut(step)), y = BY + 0.3, z = GZ + Math.sin(step * Math.PI) * 0.32, rz = 0;
-      if (i === 0 && t >= gagPull) { const k = prog(t, gagPull, 0.6, ease.inOut); x = lerp(slotX(0), -2.25, k); y += k * 1.0; z = lerp(GZ, GZ - 0.7, k); }
+      if (i === 0 && t >= gagPull) { const k = prog(t, gagPull, 0.6, ease.inOut); x = lerp(slotX(0), -1.95, k); y += k * 1.0; z = lerp(GZ, GZ + 0.1, k); }
       if (i > 0 && t >= gagFall) { rz = (Math.PI / 2 - 0.25 - (i > 1 ? 0.35 : 0)) * prog(t, gagFall + (i - 1) * 0.1, 0.22, ease.in); }
       b.piv.position.set(x, BY, z); b.b.position.set(0.065, 0.3, 0); b.piv.rotation.set(0, 0, rz);
       b.piv.visible = t >= T0(13) || t < T0(9);
     });
     reader.visible = t >= T0(13);
-    if (reader.visible) { const k = t >= gagPull ? prog(t, gagPull - 0.3, 0.4) : 0; reader.position.set(-2.4 + 0.4 * k, GYF, GZ - 1.0); }
+    if (reader.visible) { const k = t >= gagPull ? prog(t, gagPull - 0.3, 0.4) : 0; reader.position.set(-2.3 + 0.25 * k, GYF, GZ + 0.25); }
     if (t >= gagA && t < T0(17)) {
       gOn = true; gus.scale.setScalar(GS);
       // Gus walks along the bench pushing books, then stands proudly at the right end
@@ -483,7 +507,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const land = prog(t, T0(20), 0.7, ease.out);
       gus.position.copy(GUSF).add(V3(0, 2.5 * (1 - land), 0));
       gus.userData.flap(t, land < 0.98); if (land >= 0.98) fold();
-      const ac = lerp(-0.25, 0.25, clamp((t - T0(20)) / 6));
+      const ac = lerp(-0.4, 0.4, clamp((t - T0(20)) / 6));
       gus.rotation.y = -Math.PI / 2 + ac + 0.6;                           // beak toward the camera, three-quarter
       head.rotation.y = -0.25 + 0.2 * Math.sin(t * 2.2);
       gus.position.y += Math.abs(Math.sin(t * 3.1)) * 0.04 * (land >= 0.98);
@@ -503,17 +527,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S0 hook: fast low run along the tram street, then swing up over the square to the book piles
     .follow(0, (t, u) => {
       const k = clamp(u / 0.62), r = clamp((u - 0.62) / 0.38);
-      const x0 = lerp(260, 70, k), x = lerp(x0, 10, ease.inOut(r)), y = 2.2 + 0.25 * Math.sin(u * 23) + 16 * ease.inOut(r), z = lerp(STZ - 5.2, 46, ease.inOut(r));
-      return { pos: [x, y, z], look: [lerp(x0 - 9, 0, ease.inOut(r)), lerp(2.4, 1, ease.inOut(r)), lerp(STZ - 6, -2, ease.inOut(r))] };
+      const x0 = lerp(225, 95, k), x = lerp(x0, 10, ease.inOut(r)), y = 2.0 + 0.3 * Math.sin(u * 23) + 16 * ease.inOut(r), z = lerp(STZ - 4.4, 46, ease.inOut(r));
+      return { pos: [x, y, z], look: [lerp(x0 - 7, 0, ease.inOut(r)), lerp(2.6, 1, ease.inOut(r)), lerp(STZ - 12, -2, ease.inOut(r))] };
     })
     // S1 glass box slams down and fills
     .add({ t0: T0(1), from: { pos: [50, 14, 62], look: [0, 16, 0] }, to: { pos: [34, 10, 46], look: [0, 18, 0] }, push: 0, drift: 0.25 })
     // S2 close along the glass: sun rays, fading spines
     .follow(T0(2), (t, u) => { const x = lerp(-20, 12, u); return { pos: [x, lerp(10, 14, u), 30], look: [x + 6, lerp(8, 12, u), 12] }; })
     // S3 the cube spins in
-    .add({ t0: T0(3), orbit: { center: [0, 0, 0], radius: 88, radius2: 76, height: 22, height2: 24, a0: 0.9, a1: 0.3, lookY: 18 }, push: 0, drift: 0 })
+    .add({ t0: T0(3), orbit: { center: [0, 0, 0], radius: 72, radius2: 58, height: 8, height2: 20, a0: 1.5, a1: -0.1, lookY: 17 }, push: 0, drift: 0 })
     // S4 rise up the face
-    .follow(T0(4), (t, u) => ({ pos: [lerp(30, 20, u), lerp(2, 36, ease.inOut(u)), lerp(52, 46, u)], look: [0, lerp(12, 30, ease.inOut(u)), 0] }))
+    .follow(T0(4), (t, u) => { const a = lerp(-0.5, 1.5, u), r = lerp(66, 56, u); return { pos: [Math.sin(a) * r, lerp(2.5, 26, ease.inOut(u)), Math.cos(a) * r], look: [0, lerp(14, 22, ease.inOut(u)), 0] }; })
     // S5 close sweep across the tiling glass blocks
     .follow(T0(5), (t, u) => { const x = lerp(-26, 14, u); return { pos: [x, lerp(6, 16, u), 34], look: [x + 4, lerp(10, 18, u), 0] }; })
     // S6 orbit: windows punch out, all sides the same
@@ -523,13 +547,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S8 night glow from the square
     .add({ t0: T0(8), orbit: { center: [0, 0, 0], radius: 84, radius2: 72, height: 6, height2: 12, a0: 0.55, a1: -0.15, lookY: 20 }, push: 0, drift: 0 })
     // S9 warehouse crawl on the ground floor
-    .follow(T0(9), (t, u) => { const x = lerp(-18, 8, u); return { pos: [x, 3.3, -7.9], look: [x + 7, 0.9, -4.5] }; }, { fov: 60 })
+    .follow(T0(9), (t, u) => { const x = lerp(-18, 8, u); return { pos: [x, 3.9, -7.9], look: [x + 6, 0.6, -6.5] }; }, { fov: 60 })
     // S10 section view (front skin off): the heart rises out of the shelves
     .add({ t0: T0(10), from: { pos: [12, 7, 48], look: [0, 6, 0] }, to: { pos: [4, 9, 36], look: [0, 7, 0] }, push: 0, drift: 0.2 })
     // S11 inside the heart, looking up at the skylight
-    .follow(T0(11), (t, u) => { const a = u * 1.4; return { pos: [Math.sin(a) * 4.5, lerp(1.6, 4.5, u), Math.cos(a) * 4.5], look: [0, lerp(8, HTOP, ease.inOut(u)), 0] }; }, { fov: 64 })
+    .follow(T0(11), (t, u) => { const a = u * 3.0; return { pos: [Math.sin(a) * 5.2, lerp(1.6, 6.5, u), Math.cos(a) * 5.2], look: [0, lerp(8, HTOP, ease.inOut(u)), 0] }; }, { fov: 64 })
     // S12 glide down to the pool
-    .follow(T0(12), (t, u) => { const a = 2.2 + u * 0.9; return { pos: [Math.sin(a) * lerp(5.5, 3.4, u), lerp(7, 1.5, ease.inOut(u)), Math.cos(a) * lerp(5.5, 3.4, u)], look: [0, lerp(3, 0.2, u), 0] }; }, { fov: 58 })
+    .follow(T0(12), (t, u) => { const a = 2.2 + u * 3.6; return { pos: [Math.sin(a) * lerp(5.6, 2.8, u), lerp(7, 1.1, ease.inOut(u)), Math.cos(a) * lerp(5.6, 2.8, u)], look: [0, lerp(2.5, 0.2, u), 0] }; }, { fov: 58 })
     // S13 in the funnel: rise from the heart roof as the levels step out
     .follow(T0(13), (t, u) => { const a = 0.4 + u * 1.2; return { pos: [Math.sin(a) * 4, lerp(16, 21, u), Math.cos(a) * 4], look: [Math.sin(a + 2.4) * 8, lerp(24, 31, u), Math.cos(a + 2.4) * 8] }; }, { fov: 66 })
     // S14 climb the zigzag stairs
@@ -537,17 +561,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S15 colour wave across the white galleries
     .follow(T0(15), (t, u) => { const a = 4.0 + u * 1.3; return { pos: [Math.sin(a) * 3, lerp(36, 28, u), Math.cos(a) * 3], look: [Math.sin(a + 0.4) * 16, lerp(24, 20, u), Math.cos(a + 0.4) * 16] }; }, { fov: 66 })
     // S16 Gus at the low shelf
-    .follow(T0(16), (t, u) => { const x = lerp(-0.6, 0.5, u); return { pos: [x + 0.3, GYF + 1.3, GZ - lerp(3.6, 3.0, u)], look: [x, GYF + 0.75, GZ] }; }, { fov: 50 })
+    .follow(T0(16), (t, u) => { const x = lerp(-0.5, -0.1, u), a = lerp(-0.5, 0.6, u), d = lerp(3.9, 3.3, u); return { pos: [x + Math.sin(a) * d, GYF + 1.15 + 0.3 * Math.sin(u * 3), GZ - Math.cos(a) * d], look: [x, GYF + 0.85, GZ] }; }, { fov: 50 })
     // S17 rise out of the funnel to the roof terrace and the city
     .follow(T0(17), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(2, 30, k), lerp(30, 50, k), lerp(2, 34, k)], look: [lerp(0, -10, k), lerp(42, 40, k), lerp(-10, -8, k)] }; }, { fov: 58 })
     // S18 golden hour, visitors stream across the square
-    .follow(T0(18), (t, u) => { const a = lerp(0.6, 0.15, u), r = lerp(60, 70, u); return { pos: [Math.sin(a) * r, lerp(1.8, 6, u), 10 + Math.cos(a) * r], look: [0, lerp(14, 18, u), 0] }; }, { fov: 55 })
+    .follow(T0(18), (t, u) => { const a = lerp(0.75, -0.05, u), r = lerp(52, 66, u); return { pos: [Math.sin(a) * r, lerp(1.4, 7, u), 10 + Math.cos(a) * r], look: [0, lerp(14, 19, u), 0] }; }, { fov: 55 })
     // S19 hero orbit
     .add({ t0: T0(19), orbit: { center: [0, 0, 0], radius: 92, radius2: 84, height: 10, height2: 16, a0: -0.55, a1: 0.25, lookY: 22 }, push: 0, drift: 0 })
     // S20 Gus on the stone bench, camera gliding alongside
     .follow(T0(20), (t, u) => {
-      const d = lerp(26, 24, u), a = lerp(-0.25, 0.25, u), cy = GUSF.y + 0.62 * GSF;
-      return { pos: [GUSF.x + Math.sin(a) * d, cy + 0.19 * d, GUSF.z + Math.cos(a) * d], look: [GUSF.x, cy + 0.19 * d, GUSF.z] };
+      const d = lerp(26, 23.5, u), a = lerp(-0.4, 0.4, u), cy = GUSF.y + 0.62 * GSF;
+      return { pos: [GUSF.x + Math.sin(a) * d, cy + 0.18 * d, GUSF.z + Math.cos(a) * d], look: [GUSF.x, cy + 0.18 * d, GUSF.z] };
     }, { fov: 34 });
   dir.shots.forEach(s => { if (s.fn && s.fov == null) s.fov = 50; });
 
@@ -568,7 +592,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   scene.updateMatrixWorld(true);
   const occ = []; inner.traverse(o => o.isMesh && o !== bench && !gb.some(b => b.b === o) && occ.push(o));
   const chk = (name, from, to) => { if (!kit.isClear(occ, from, to, 0.5)) console.error(`stuttgart: blocked view in ${name}`); };
-  chk('gus', [0.3, GYF + 1.3, GZ - 3.3], [0, GYF + 0.75, GZ]);
+  chk('gus', [0.0, GYF + 1.15, GZ - 3.6], [-0.3, GYF + 0.85, GZ]);
 
   inner.traverse(o => { if (o.isMesh) o.receiveShadow = false; }); skin.traverse(o => { if (o.isMesh) o.receiveShadow = false; });
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });

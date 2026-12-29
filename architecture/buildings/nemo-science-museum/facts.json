@@ -1,0 +1,27 @@
+{
+ "building": "NEMO Science Museum",
+ "city": "Amsterdam, Netherlands",
+ "architect": "Renzo Piano",
+ "year": 1997,
+ "facts": [
+  {"claim": "The building stands on top of the IJtunnel, a road tunnel under the IJ harbour water", "source": "https://www.lonelyplanet.com/pois/387445"},
+  {"claim": "It sits on a finger of land at the end of the road that dips into the IJ Tunnel, rising up like the prow of a ship", "source": "https://manchesterhistory.net/architecture/1990/nemo.html"},
+  {"claim": "The building sits above the tunnel entrance, supported by pilings; it does not stand but floats above the entrance on a structure of underwater pilings", "source": "https://www.archiweb.cz/en/b/nemo-narodni-centrum-pro-vedu-a-techniku"},
+  {"claim": "The tunnel's approach ramp dictated the shape; Piano conceived the design as the inverse of the IJ Tunnel below", "source": "https://www.lonelyplanet.com/pois/387445"},
+  {"claim": "Opened in 1997 (as newMetropolis), designed by Renzo Piano Building Workshop; built 1994-1997", "value": 1997, "source": "https://bdt.degruyter.com/?p=18931"},
+  {"claim": "Opening year 1997 (second source)", "value": 1997, "source": "https://www.e-architect.com/amsterdam/nemo"},
+  {"claim": "Ship-like form with pre-oxidised green copper-clad facades, referencing the surrounding port; copper chosen for low maintenance, durability, lightness and strength", "source": "https://www.rpbw.com/project/nemo-national-center-for-science-and-technology"},
+  {"claim": "A pedestrian ramp leads up onto the building's sloping roof, which serves as a public piazza for visitors and the neighbourhood", "source": "https://www.rpbw.com/project/nemo-national-center-for-science-and-technology"},
+  {"claim": "A broad stepped terrace leads up to the bow of the green 'ship'", "source": "https://manchesterhistory.net/architecture/1990/nemo.html"},
+  {"claim": "The roof is free to enter for everyone, even non-visitors, via the stairs on the east side", "source": "https://www.amsterdamtips.com/nemo-terrace"},
+  {"claim": "The rooftop square is 22 metres above sea level, the highest city square in the Netherlands", "value": 22, "source": "https://amsterdam750.nl/en/article/a-gift-to-the-city-the-highest-urban-square-in-the-netherlands-opens-on-the-rooftop-of-nemo"},
+  {"claim": "Roof terrace about 22 m above water level (second source)", "value": 22, "source": "https://museums.eu/museum/details/1042"},
+  {"claim": "The redeveloped green rooftop square reopened in May 2025", "value": 2025, "source": "https://www.iamexpat.nl/lifestyle/lifestyle-news/nemo-science-museum-unveils-highest-rooftop-garden-amsterdam"},
+  {"claim": "The new green roof has more than 75 plant species", "value": 75, "source": "https://www.nhnieuws.nl/nieuws/348903/nemo-nieuw-groen-dak-amsterdam"},
+  {"claim": "The roof slopes, so the plants needing least water sit at the top; surplus water flows from each retention crate to the next lower one to water the plants below", "source": "https://www.iamexpat.nl/lifestyle/lifestyle-news/nemo-science-museum-unveils-highest-rooftop-garden-amsterdam"},
+  {"claim": "More than 300,000 people visited the renovated roof terrace in 2025", "value": 300000, "source": "https://www.nemosciencemuseum.nl/en/press/press-releases/nemo-science-museum-attracts-640-000-visitors-in-2025"},
+  {"claim": "NEMO expected 640,000 museum visitors in 2025 (press release, 18 December 2025)", "value": 640000, "source": "https://www.nemosciencemuseum.nl/en/press/press-releases/nemo-science-museum-attracts-640-000-visitors-in-2025"},
+  {"claim": "Interior conceived as a 'noble factory' with exposed services", "source": "https://www.lonelyplanet.com/pois/387445"},
+  {"claim": "The IJtunnel opened on 30 October 1968", "value": 1968, "source": "https://en.wikipedia.org/wiki/IJtunnel"}
+ ]
+}

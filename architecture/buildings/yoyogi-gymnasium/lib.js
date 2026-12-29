@@ -60,7 +60,7 @@ export function paveTexture(seed = 5, tone = [214, 206, 192]) {
 export function waterTexture(seed = 9) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d'); const R = rnd(seed);
   g.fillStyle = '#3fa6cf'; g.fillRect(0, 0, 256, 256);
-  for (let k = 0; k < 260; k++) { g.strokeStyle = `rgba(${200 + R() * 55},${240},${255},${0.18 + R() * 0.3})`; g.lineWidth = 1 + R() * 2.5; const x = R() * 256, y = R() * 256, w = 10 + R() * 30; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + w / 2, y - 4 - R() * 4, x + w, y); g.stroke(); }
+  for (let k = 0; k < 340; k++) { g.strokeStyle = `rgba(${200 + R() * 55},${240},${255},${0.35 + R() * 0.4})`; g.lineWidth = 1 + R() * 2.5; const x = R() * 256, y = R() * 256, w = 10 + R() * 30; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + w / 2, y - 4 - R() * 4, x + w, y); g.stroke(); }
   for (let k = 0; k < 140; k++) { g.fillStyle = `rgba(20,90,140,${0.12 + R() * 0.15})`; g.beginPath(); g.ellipse(R() * 256, R() * 256, 4 + R() * 10, 2 + R() * 4, 0, 0, 7); g.fill(); }
   return mkTex(c);
 }

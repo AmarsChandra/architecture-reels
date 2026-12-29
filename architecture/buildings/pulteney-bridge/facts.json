@@ -1,0 +1,24 @@
+{
+ "building": "Pulteney Bridge",
+ "city": "Bath, England",
+ "architect": "Robert Adam (named once in narration)",
+ "year": 1774,
+ "facts": [
+  {"claim": "Before the bridge, the Bathwick estate across the River Avon from Bath could only be reached by a small ferry; the bridge replaced the Bathwick ferry", "source": "https://en.wikipedia.org/wiki/Pulteney_Bridge ; https://issuu.com/mcpublishing/docs/the_bath_magazine_april_2021/s/11981430"},
+  {"claim": "Frances Pulteney inherited the Bathwick estate in 1767; her husband William (Johnstone) Pulteney wanted to develop it as a new town and in 1768 obtained an Act to bridge the river", "value": 1767, "source": "https://issuu.com/mcpublishing/docs/the_bath_magazine_april_2021/s/11981430 ; https://en.wikipedia.org/wiki/Pulteney_Bridge"},
+  {"claim": "Designed by Robert Adam (with his brother James, reworking an abandoned 1769 scheme by Thomas Paty); built 1769-1774", "source": "https://en.wikipedia.org/wiki/Pulteney_Bridge ; https://historicengland.org.uk/listing/the-list/list-entry/1394514"},
+  {"claim": "Three segmental arches of equal span, two piers in the water, built of Bath stone", "value": 3, "source": "https://en.wikipedia.org/wiki/Pulteney_Bridge ; https://structurae.net/en/structures/pulteney-bridge"},
+  {"claim": "Lined with shops across its full span on both sides, a feature shared with very few bridges (Ponte Vecchio, Rialto; often Kramerbrucke as a fourth); Adam's shop-lined design is thought to echo the Ponte Vecchio and Rialto", "source": "https://en.wikipedia.org/wiki/Pulteney_Bridge ; https://www.visitbath.co.uk/things-to-do/pulteney-bridge-p56151__"},
+  {"claim": "Because of the shops, it is easy to cross without realising you are on a bridge", "source": "https://englandrover.com/listing/pulteney-bridge ; https://www.fodors.com/community/europe/pulteney-sp-bridge-in-bath-199021-printthread/"},
+  {"claim": "Total length 45 m (spoken as about forty five metres)", "value": 45, "source": "https://en.wikipedia.org/wiki/Pulteney_Bridge ; https://structurae.net/en/structures/pulteney-bridge"},
+  {"claim": "Over the following century the shops were altered, including cantilevered extensions on the north (upstream) face", "source": "https://en.wikipedia.org/wiki/Pulteney_Bridge ; https://historicengland.org.uk/listing/the-list/list-entry/1394514"},
+  {"claim": "South (downstream, weir-side) front is Palladian: pedimented central bay with a Venetian window, wings, and end pavilions roofed by lead domes", "source": "https://historicengland.org.uk/listing/the-list/list-entry/1394514 ; https://wikishire.co.uk/wiki/Pulteney_Bridge"},
+  {"claim": "Completed in 1774", "value": 1774, "source": "https://en.wikipedia.org/wiki/Pulteney_Bridge ; https://historicengland.org.uk/listing/the-list/list-entry/1394514"},
+  {"claim": "The Bathwick estate was then developed, e.g. Great Pulteney Street (from 1789)", "source": "https://en.wikipedia.org/wiki/Great_Pulteney_Street"},
+  {"claim": "Floods in 1799 and 1800 badly damaged the north side of the bridge", "value": 1799, "source": "https://en.wikipedia.org/wiki/Pulteney_Bridge ; https://historicengland.org.uk/listing/the-list/list-entry/1394514"},
+  {"claim": "Second flood year spoken: 1800", "value": 1800, "source": "https://en.wikipedia.org/wiki/Pulteney_Bridge"},
+  {"claim": "The north side was rebuilt from about 1802 (repairs complete 1804, western pier rebuilt) by estate surveyor John Pinch, in a less ambitious version of Adam's design", "source": "https://en.wikipedia.org/wiki/Pulteney_Bridge ; https://historicengland.org.uk/listing/the-list/list-entry/1394514"},
+  {"claim": "Pulteney Weir, a horseshoe-shaped stepped weir just downstream of the bridge, was built 1968-1972 as part of the Bath flood prevention scheme; plaque records its opening on 2 June 1972", "value": 1972, "source": "https://en.wikipedia.org/wiki/Pulteney_Bridge ; https://www.waymarking.com/waymarks/WMWM34_Pulteney_Weir_Sluice_Grand_Parade_Bath_Somerset"},
+  {"claim": "Grade I listed building", "source": "https://historicengland.org.uk/listing/the-list/list-entry/1394514"}
+ ]
+}

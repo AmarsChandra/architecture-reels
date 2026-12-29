@@ -1,11 +1,12 @@
 # All videos
 
-513 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+515 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
 | [20 Fenchurch Street (the Walkie-Talkie)](videos/walkie-talkie.mp4) | London | 2014 | 78 s | [source](buildings/walkie-talkie/) |
 | [200 Clarendon Street (formerly the John Hancock Tower)](videos/200-clarendon-boston.mp4) | Boston | 1976 | 79 s | [source](buildings/200-clarendon-boston/) |
+| [21st Century Museum of Contemporary Art, Kanazawa](videos/kanazawa-21st-century-museum.mp4) | Kanazawa, Ishikawa, Japan | 2004 | 80 s | [source](buildings/kanazawa-21st-century-museum/) |
 | [30 St Mary Axe (The Gherkin)](videos/the-gherkin.mp4) | London | 2004 | 80 s | [source](buildings/the-gherkin/) |
 | [56 Leonard Street](videos/56-leonard.mp4) | New York (Tribeca) | 2017 | 80 s | [source](buildings/56-leonard/) |
 | [8 House (8Tallet)](videos/8-house.mp4) | Copenhagen | 2010 | 79 s | [source](buildings/8-house/) |
@@ -19,6 +20,7 @@
 | [Akashi Kaikyo Bridge](videos/akashi-kaikyo-bridge.mp4) | Kobe | 1998 | 79 s | [source](buildings/akashi-kaikyo-bridge/) |
 | [Al Bahr Towers (Al Bahar Towers)](videos/al-bahr-towers.mp4) | Abu Dhabi, UAE | 2012 | 67 s | [source](buildings/al-bahr-towers/) |
 | [Al-Khazneh (the Treasury)](videos/petra-treasury.mp4) | Petra | early 1st century AD (likely reign of Aretas IV; not directly dated) | 79 s | [source](buildings/petra-treasury/) |
+| [Alcantara Bridge](videos/alcantara-bridge.mp4) | Alcantara | 106 | 78 s | [source](buildings/alcantara-bridge/) |
 | [Aldar Headquarters](videos/aldar-headquarters.mp4) | Abu Dhabi, UAE | 2010 | 65 s | [source](buildings/aldar-headquarters/) |
 | [Alhambra](videos/alhambra.mp4) | Granada | 1238 | 80 s | [source](buildings/alhambra/) |
 | [Amphibious houses at Maasbommel](videos/maasbommel-amphibious-houses.mp4) | Maasbommel (Gelderland), on the river Maas / Meuse | 2005 | 82 s | [source](buildings/maasbommel-amphibious-houses/) |

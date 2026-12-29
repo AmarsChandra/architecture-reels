@@ -437,11 +437,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [x, y, z], look };
   }, 0.5);
   // S1: box drops, the queue forms at the front door (north)
-  dir.follow(T0(1), (t, u) => ({ pos: orb([0, 0, -40], lerp(Math.PI + 1.5, Math.PI - 0.5, ease.inOut(u)), lerp(40, 27, u), lerp(14, 5, u)), look: [0, lerp(6, 3, u), -48] }));
+  dir.follow(T0(1), (t, u) => ({ pos: orb([0, 0, -40], lerp(Math.PI + 1.5, Math.PI - 0.6, ease.inOut(u)), lerp(35, 23, u), lerp(12, 4.5, u)), look: [0, lerp(6, 3, u), -48] }));
   // S2: west street — people meet the blank wall (low dolly behind them)
   dir.follow(T0(2), (t, u) => ({ pos: seg([-84, 2.6, 18], [-55, 1.5, -2], ease.inOut(u)), look: seg([-40, 3.0, -10], [-38, 4.5, 8], ease.inOut(u)) }));
   // S3: orbit while the box sinks and the glass ring sweeps round
-  dir.follow(T0(3), (t, u) => ({ pos: orb([0, 0, 0], lerp(-0.9, 1.7, u), lerp(96, 74, u), lerp(50, 32, u)), look: [0, 0, 0] }));
+  dir.follow(T0(3), (t, u) => ({ pos: orb([0, 0, 0], lerp(-1.2, 2.1, u), lerp(92, 70, u), lerp(48, 30, u)), look: [0, 0, 0] }));
   // S4: fast track along the outside of the glass, mullions racing past, rising to see the diameter line
   dir.follow(T0(4), (t, u) => { const a = lerp(3.0, 1.6, u); return { pos: orb([0, 0, 0], a, lerp(R + 4.5, R + 16, ease.in(u)), lerp(1.8, 14, ease.in(u))), look: orb([0, 0, 0], a - 0.55, R - 6, lerp(2.5, 3, u)) }; });
   // S5: low on the lawn, people strolling in from every side
@@ -455,7 +455,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S7: above the roof — boxes drop in
   dir.follow(T0(7), (t, u) => ({ pos: orb([0, 0, 0], lerp(0.1, 1.8, u), lerp(58, 48, u), lerp(25, 17, u)), look: [0, 3, 0] }));
   // S8: roof level round the free-zone ring as the boxes rise like sugar cubes
-  dir.follow(T0(8), (t, u) => { const a = lerp(-0.8, 1.8, ease.inOut(u)); return { pos: orb([0, 0, 0], a, lerp(47, 44.5, u), lerp(5.3, 6.0, u)), look: orb([0, 0, 0], a - 0.5, 14, lerp(7, 9, u)) }; });
+  dir.follow(T0(8), (t, u) => { const a = lerp(-1.1, 2.3, ease.inOut(u)); return { pos: orb([0, 0, 0], a, lerp(51, 50, u), lerp(6.4, 7.0, u)), look: orb([0, 0, 0], a - 0.5, 14, lerp(7, 9, u)) }; });
   // S9: fly down the central corridor (x = 0) between the boxes and light courts
   dir.follow(T0(9), (t, u) => ({ pos: [lerp(0.6, -0.2, u), lerp(1.6, 2.4, u), lerp(50, 0, ease.linear(u))], look: [lerp(-3.5, -7, u), lerp(2.0, 3.2, u), lerp(32, -20, u)] }));
   // S10: slide along the inside of the glass to the ticket gate, crowd outside
@@ -464,7 +464,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(11), (t, u) => { const a = lerp(0.0, 2.6, u); return { pos: [Math.sin(a) * 18, lerp(112, 84, ease.inOut(u)), Math.cos(a) * 18], look: [0, 0, 0] }; });
   // S12: pool cutaway — crane from above the water down to the room below, swinging sideways
   dir.follow(T0(12), (t, u) => { const e = ease.inOut(clamp((t - T0(12) - 0.3) / (D(12) - 0.3)));
-    return { pos: [PX + lerp(8.0, -5.0, e), lerp(PH + 7.5, 1.3, e), lerp(3.0, 8.5, e)], look: [PX + lerp(0.5, 0, e), lerp(PH, 1.6, e), lerp(-0.6, -0.8, e)] }; });
+    return { pos: [PX + lerp(10.0, -6.5, e), lerp(PH + 7.5, 1.3, e), lerp(2.5, 8.5, e)], look: [PX + lerp(0.5, 0, e), lerp(PH, 1.6, e), lerp(-0.6, -0.8, e)] }; });
   // S13: Gus tiptoeing round the glass — camera low beside him, moving with him
   dir.follow(T0(13), (t, u) => { const a = GA + 0.13 - u * 0.11, r = R + 3.6; const g = [Math.sin(a - 0.01) * (R + 1.4), 0.5, Math.cos(a - 0.01) * (R + 1.4)];
     return { pos: [Math.sin(a + 0.04) * r, lerp(0.7, 1.0, u), Math.cos(a + 0.04) * r], look: [g[0], lerp(0.75, 0.95, u), g[2]] }; });
@@ -472,7 +472,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(14), (t, u) => { const k = clamp((t - T0(14)) / (D(14) + D(15))), e = ease.inOut(k);
     return { pos: orb([0, 0, 0], lerp(-0.05, 4.0, k), lerp(R + 10, 104, e), lerp(2.2, 70, e * e)), look: [lerp(Math.sin(0.25) * R, 0, e), lerp(2.2, 0, e), lerp(Math.cos(0.25) * R, 0, e)] }; });
   // S16: golden-hour hero
-  dir.follow(T0(TITLE), (t, u) => ({ pos: orb([0, 0, 0], lerp(-0.1, 1.5, u), lerp(92, 76, u), lerp(28, 20, u)), look: [0, 6, 0] }));
+  dir.follow(T0(TITLE), (t, u) => ({ pos: orb([0, 0, 0], lerp(-0.3, 1.9, u), lerp(88, 72, u), lerp(27, 19, u)), look: [0, 6, 0] }));
   // LAST: Gus on the lawn, camera gliding alongside at a constant distance
   const gc = new THREE.Vector3(GF.x, GF.y + 0.6 * GSF, GF.z);
   dir.follow(T0(LAST), (t, u) => {

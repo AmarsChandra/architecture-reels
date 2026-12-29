@@ -1,0 +1,84 @@
+{
+ "slug": "nemo-science-museum",
+ "title": "How Amsterdam built a museum on top of a tunnel",
+ "sentences": [
+  {
+   "text": "You need a science museum in Amsterdam, and the only spot left sits on top of a road tunnel.",
+   "visual": "hook: fast low chase behind cars along the waterfront road, swooping down the ramp as they dive into the dark tunnel mouth; AMSTERDAM label"
+  },
+  {
+   "text": "So you start simple: one plain box, dropped beside the harbour.",
+   "visual": "grey box drops onto the peninsula with a thud, water and boats around; PLAIN BOX label"
+  },
+  {
+   "text": "Small problem: right underneath, a busy road dives into a tunnel under the water.",
+   "visual": "x-ray: ground fades, the ramp and tunnel tube glow under the box, cars streaming down; TUNNEL label"
+  },
+  {
+   "text": "Trouble is, you can't block the cars, so the building stands on piles in the harbour.",
+   "visual": "piles punch down into the harbour floor around the ramp, the box lifts onto them; PILES label"
+  },
+  {
+   "text": "Here's the twist: architect Renzo Piano follows the ramp instead of fighting it.",
+   "visual": "side view: the box morphs into a wedge, the road ramp line drawn underneath; FOLLOW THE RAMP label"
+  },
+  {
+   "text": "As the road dives down, the building rises up, the exact opposite of the tunnel.",
+   "visual": "cars go down the ramp while the roof line climbs up the other way, arrows down and up"
+  },
+  {
+   "text": "It opens in nineteen ninety seven, a tilted wedge like the bow of a giant ship.",
+   "visual": "low over the water toward the prow, it towers overhead; 1997 label, SHIP'S BOW label"
+  },
+  {
+   "text": "But a huge blank wall right by the water could look grim and grey.",
+   "visual": "grey slab facade, dull, a boat passes; GRIM label"
+  },
+  {
+   "text": "Easy fix: you wrap it in copper that's already turned green, tough and low maintenance.",
+   "visual": "copper panels flip from grey to green in a wave along the hull; GREEN COPPER label"
+  },
+  {
+   "text": "Now the fun part: that sloping roof isn't really a roof, it's a public square.",
+   "visual": "crane up over the edge onto the roof slope; ROOF = SQUARE label"
+  },
+  {
+   "text": "Wide steps climb up from the street, and anyone can walk up for free.",
+   "visual": "people stream up the wide steps; FREE label"
+  },
+  {
+   "text": "At the top you're twenty two metres up, the highest city square in the Netherlands.",
+   "visual": "rise up alongside the bow to the top terrace, dimension line; 22 M label"
+  },
+  {
+   "text": "In such a flat city, that's a rare view over rooftops and harbour.",
+   "visual": "pan from the terrace across gabled canal houses and the harbour, boats moving"
+  },
+  {
+   "text": "Gus the pigeon tackles the steps like a mountaineer, plants a tiny flag at the summit, and a toddler strolls past.",
+   "visual": "Gus with a little backpack hops up step by step, plants a flag, a toddler walks by; Gus bubble 'Hmph.'"
+  },
+  {
+   "text": "Then the roof turns green, with more than seventy five kinds of plants.",
+   "visual": "planters sprout plants along the roof; 75+ PLANTS label"
+  },
+  {
+   "text": "Rain trickles down from crate to crate, so the thirsty plants sit lower down.",
+   "visual": "cutaway of the stepped crates, blue water dripping from one to the next downhill; rain"
+  },
+  {
+   "text": "For the grand finale, over three hundred thousand people climb up there in one year.",
+   "visual": "time-lapse crowds swarm up the steps; 300,000 label"
+  },
+  {
+   "text": "And that, my friend, is how you design NEMO Science Museum in Amsterdam.",
+   "visual": "golden-hour hero: green copper prow over the water, tunnel traffic below; title label",
+   "say": "And that, my friend, is how you design Nemo Science Museum in Amsterdam."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the roof terrace facing camera, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}
