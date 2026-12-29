@@ -1,0 +1,23 @@
+{
+  "title": "Chicago",
+  "artist": "Sufjan Stevens",
+  "label": "Asthmatic Kitty",
+  "year": "2005",
+  "genre": "Folk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/62743219",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2005-07-04",
+  "target": [
+    5105,
+    499
+  ]
+}
