@@ -1,0 +1,23 @@
+{
+  "title": "Yes Sir, I Can Boogie",
+  "artist": "Baccara",
+  "label": "RCA",
+  "year": "1977",
+  "genre": "Disco",
+  "country": "Spain",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Red satin, a spotlight, two silhouettes.",
+  "deezer_url": "https://www.deezer.com/track/2522777851",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2023-11-10",
+  "target": [
+    3217,
+    2915
+  ]
+}
