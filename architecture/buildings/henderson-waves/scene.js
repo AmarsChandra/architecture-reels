@@ -50,7 +50,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // traffic
   const cars = [], headM = kit.mat(0xfff2c0, { unique: true, emissive: 0xfff2c0, emissiveIntensity: 0 }), tailM = kit.mat(0xff3b30, { unique: true, emissive: 0xff3b30, emissiveIntensity: 0 });
   const LANES = [[-5.25, -1], [-1.75, -1], [1.75, 1], [5.25, 1]];
-  for (let n = 0; n < 64; n++) {
+  for (let n = 0; n < 128; n++) {
     const [x, dirz] = LANES[n % 4], bus = n % 9 === 4;
     const g = new THREE.Group(); scene.add(g);
     if (bus) { kit.box(g, [11, 3, 2.5], [0xf2c14e, 0xe86a5c, 0x6cc3a0, 0xffffff][n % 4], [0, 0.4, 0]); kit.box(g, [11.05, 1, 2.55], 0x2d3a46, [0, 2, 0], { roughness: 0.3 }); }
@@ -59,7 +59,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.box(g, [0.1, 0.35, 1.5], 0, [L + 0.05, 0.6, 0], { material: headM });
     kit.box(g, [0.1, 0.35, 1.5], 0, [-L - 0.05, 0.6, 0], { material: tailM });
     g.rotation.y = dirz > 0 ? -Math.PI / 2 : Math.PI / 2;
-    cars.push({ g, x, dirz, z0: (n * 97.3) % 900, v: 13 + (n % 5) * 1.6 });
+    cars.push({ g, x, dirz, z0: (n * 97.3 + (n % 4) * 13) % 900, v: 13 + (n % 5) * 1.6 });
   }
   on(t => cars.forEach(c => { const z = -450 + (((c.z0 + c.dirz * c.v * t) % 900) + 900) % 900; c.g.position.set(c.x, 0.05, z); }));
 
@@ -111,8 +111,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const roofPosts = []; for (let x = X0 + 2; x < X1; x += 6) for (const z of [-HW + 0.3, HW - 0.3]) roofPosts.push(boxGeo(0.3, 3.3, 0.3, x, Y, z));
   merged(kit, roof, roofPosts, 0x8e959c);
   const walls = new THREE.Group(); scene.add(walls);
-  for (const z of [-HW - 0.2, HW + 0.2]) kit.box(walls, [X1 - X0, 3.3, 0.25], 0xa3a9b0, [0, 0, z]);
-  const lamps = []; for (let x = X0 + 4; x < X1; x += 8) lamps.push(boxGeo(1.6, 0.08, 0.5, x, 3.12, 0));
+  for (const z of [-HW + 0.12, HW - 0.12]) kit.box(walls, [X1 - X0, 3.3, 0.25], 0xa3a9b0, [0, -0.3, z]);
+  const wallRibs = []; for (let x = X0 + 1; x < X1; x += 3) for (const z of [-HW + 0.3, HW - 0.3]) wallRibs.push(boxGeo(0.7, 3.6, 0.2, x, -0.3, z));
+  merged(kit, walls, wallRibs, 0x3f454c);
+  const lamps = []; for (let x = X0 + 2; x < X1; x += 4) lamps.push(boxGeo(1.6, 0.08, 0.5, x, 3.12, 0));
   const lampM = merged(kit, walls, lamps, 0, { material: kit.mat(0xfff3d6, { emissive: 0xfff3d6, emissiveIntensity: 0.6 }) });
   walls.position.y = Y;
 
@@ -134,7 +136,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // bubbles & labels ------------------------------------------------------
   const bubHot = kit.bubble(scene, 'So hot!', [0, 0, 0], 1.3); bubHot.visible = false;
-  const bubView = kit.bubble(scene, 'The view?', [0, 0, 0], 1.0); bubView.visible = false;
+  const bubView = kit.bubble(scene, 'The view?', [0, 0, 0], 1.7); bubView.visible = false;
   const L = (txt, h = 5, o) => { const s = kit.label(scene, txt, [0, 0, 0], h, o); s.visible = false; return s; };
   const lbl36 = L('36 m'), lbl274 = L('274 m'), lbl7 = L('7 WAVES'), lbl57 = L('57 m'), lbl6 = L('6 m TALL'), lbl2008 = L('2008'), lblHigh = L("SINGAPORE'S HIGHEST FOOTBRIDGE");
   const lblBalau = L('YELLOW BALAU');
@@ -289,8 +291,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S5 bubble, S3 bubble
     const r0 = runners[2].p.position;
     bubHot.position.set(r0.x + 0.5, Y + 2.3, r0.z); vis(bubHot, t, T0(3) + 1.2, T0(4)); if (bubHot.visible) pop(bubHot, t, T0(3) + 1.2);
-    const tp = tunnelers[1].p.position;
-    bubView.position.set(tp.x + 0.3, Y + 2.0, tp.z); vis(bubView, t, T0(5) + 1.0, T0(6)); if (bubView.visible) pop(bubView, t, T0(5) + 1.0);
+    const tp = tunnelers[5].p.position;
+    bubView.position.set(tp.x + 0.3, Y + 1.95, tp.z); vis(bubView, t, T0(5) + 1.0, T0(6)); if (bubView.visible) pop(bubView, t, T0(5) + 1.0);
 
     // Gus: gag on bench 1 (S13), ending on the big bench (S16)
     gus.visible = false; gus.rotation.set(0, 0, 0);
@@ -304,7 +306,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     } else if (t >= T0(16)) {
       gus.visible = true; const p = gusSeat(END_X), k = prog(t, T0(16) - 0.05, 0.6, ease.out);
       gus.position.copy(p).add(V(lerp(2.5, 0, k), lerp(2.2, 0, k), lerp(2.5, 0, k)));
-      const c = camera.position; gus.rotation.y = Math.atan2(-(c.z - gus.position.z), c.x - gus.position.x) + 0.45;
+      const c = camera.position; gus.rotation.y = Math.atan2(-(c.z - gus.position.z), c.x - gus.position.x) + 0.45 + 0.12 * Math.sin(t * 3.1);
+      const hop = t > T0(16) + 1.3 ? Math.abs(Math.sin((t - T0(16) - 1.3) * 4.2)) * 0.12 : 0; gus.position.y += hop;
       gus.userData.flap(t, k < 0.98);
     }
   });
@@ -314,10 +317,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0 hook: low along the road against oncoming traffic, then crane up into the gap
   dir.follow(0, (t, u) => {
     const up = prog(t, 2.7, 3.2, ease.inOut);
-    const z = -262 + 31 * t;
-    const yaw = lerp(0.75, -0.45, clamp(t / 2.7)) + 0.12 * Math.sin(t * 5);     // whip from the tree line to the buses
-    const pos = V(lerp(9.3, 6, up), lerp(1.7, Y + 8, up), z);
-    const near = V(pos.x + Math.sin(yaw) * 12, 2.6, z + Math.cos(yaw) * 12);
+    const z = -262 + 33 * t;
+    const yaw = 0.5 * Math.sin(t * 2.4 + 0.4);                                // weave between the two carriageways
+    const pos = V(lerp(0, 6, up), lerp(4.0, Y + 8, up), z);
+    const near = V(pos.x + Math.sin(yaw) * 12, 1.6, z + Math.cos(yaw) * 12);
     const look = near.lerp(V(0, Y - 8, 0), up);
     return { pos: pos.toArray(), look: look.toArray() };
   });
@@ -340,8 +343,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(4), from: { pos: [-60, Y + 10, 34], look: [-30, Y + 1, 0] }, to: { pos: [-40, Y + 5, 24], look: [-18, Y + 2, 0] }, drift: 0.2 });
   // S5 inside the tunnel
   dir.follow(T0(5), (t, u) => {
-    const x = lerp(-80, -72, ease.cruise(u));
-    return { pos: [x, Y + 2.0, 1.6], look: [x + 10, Y + 1.2, -0.6] };
+    const x = lerp(-84, -54, ease.cruise(u));
+    return { pos: [x, Y + 1.9, 2.3 + 0.5 * Math.sin(t * 2.2)], look: [x + 10, Y + 1.3, -0.4] };
   });
   // S6 the ribs sweep in
   dir.add({ t0: T0(6), from: { pos: [-122, Y + 18, 26], look: [-70, Y, 0] }, to: { pos: [-98, Y + 11, 18], look: [-40, Y + 1, 0] }, push: 0.05, drift: 0.12 });
@@ -388,7 +391,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S16 move in alongside Gus on the big bench; he sits low in frame and faces the lens
   const GE = gusSeat(END_X);
   dir.follow(T0(16), (t, u) => {
-    const k = ease.cruise(u), dist = lerp(5.2, 4.5, k), ang = lerp(1.05, 0.35, k);   // angle from +z toward +x
+    const k = ease.cruise(u), dist = lerp(5.3, 4.5, k), ang = lerp(1.2, 0.3, k);   // angle from +z toward +x
     const pos = V(GE.x + Math.sin(ang) * dist, GE.y + 0.4 + lerp(1.5, 1.3, k), GE.z + Math.cos(ang) * dist);
     const g = GE.clone().add(V(0, 0.4, 0));
     const dv = g.clone().sub(pos).normalize(), ax = dv.clone().cross(V(0, 1, 0)).normalize();
@@ -411,6 +414,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // fov here is the logical (horizontal) fov; vertical half-extent is larger by 1/aspect-ish: use real fov helper
   const BAND = 0.2;
   const v = V(0, 0, 0);
+  dir.post.push(t => { if (t < T0(1)) { const r = 0.17 * Math.sin(t * 3.4) * (1 - prog(t, 2.7, 1.5)); camera.rotateZ(r); camera.updateMatrixWorld(); } });
   dir.post.push(t => {
     const vf = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 16 / 9);   // real vertical fov (9:16 frame)
     const halfV = Math.tan(vf / 2), hudFix = halfV / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));

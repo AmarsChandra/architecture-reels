@@ -349,13 +349,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       }
     }
     if (t >= T0(19)) {
-      gOn2 = true; gus.scale.setScalar(0.62);
+      gOn2 = true; gus.scale.setScalar(0.7); gWings.forEach(w => w.children[0].scale.set(1, 1, t >= T0(19) + 0.6 ? 0.55 : 1));
       const k = prog(t, T0(19), 0.6, ease.out);
       gus.position.set(GE.x, (1 - k) * 0.8, GE.z);
       const cp = endCam(t).pos, yaw = Math.atan2(-(cp[2] - GE.z), cp[0] - GE.x);
       gus.rotation.set(0, yaw + 0.45 + Math.sin(t * 2.1) * 0.06, 0.05 * Math.sin(t * 5.5)); if (k >= 1) gus.position.y += Math.max(0, Math.sin(t * 5.5)) * 0.1;
       gus.userData.flap(t, k < 0.98);
-      if (k >= 0.98) gWings.forEach(w => (w.rotation.x = 0.15 * w.userData.side));
+      if (k >= 0.98) gWings.forEach(w => (w.rotation.x = 1.35 * w.userData.side));
     }
     gus.visible = gOn2;
   });
@@ -446,7 +446,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const s = lerp(-0.45, 0.35, u), d = 4.1;
     const fw = out.clone().multiplyScalar(Math.cos(s)).addScaledVector(tan, Math.sin(s)).normalize();
     const pos = GE.clone().addScaledVector(fw, d).add(V3(0, 1.6, 0));
-    return { pos: pos.toArray(), look: GE.clone().add(V3(0, 1.52, 0)).addScaledVector(fw, -0.6).toArray() };
+    return { pos: pos.toArray(), look: GE.clone().add(V3(0, 1.62, 0)).addScaledVector(fw, -0.6).toArray() };
   }
 
   const punchT = [onlyT, bolT, areaT, altT, billT, feetT, solidT, cmT, cemT, waterT, lockT, domeT, furnT, lickT, snzT, tenthT, freshT, milT, tonT, T0(18) + 0.3];

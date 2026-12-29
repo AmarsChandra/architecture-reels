@@ -1,0 +1,22 @@
+{
+ "building": "Laguna Garzón Bridge",
+ "city": "Laguna Garzón, between the departments of Maldonado and Rocha, Uruguay",
+ "architect": "Not named in this reel (editorial choice); built for Uruguay's Ministry of Transport and Public Works with private funding",
+ "year": 2015,
+ "facts": [
+  {"claim": "The bridge replaced a small two-vehicle raft ferry that only operated in daylight and good weather", "value": 2, "source": "https://en.wikipedia.org/wiki/Laguna_Garz%C3%B3n_Bridge"},
+  {"claim": "Opened to traffic on 22 December 2015 (spoken as 'twenty fifteen')", "value": 2015, "source": "https://www.montevideo.com.uy/Noticias/Se-inaugura-el-puente-sobre-Laguna-Garzon-uc294476"},
+  {"claim": "Ministry of Transport: the circular central section has a radius of 51.5 m and a length of 323 m (2 x pi x 51.5 = 323.6 m, consistent)", "value": 51.5, "source": "https://www.gub.uy/ministerio-transporte-obras-publicas/comunicacion/noticias/habilitado-transito-puente-sobre-laguna-garzon"},
+  {"claim": "Horizontal radius of curvature 51.5 m (Structurae; also lists a total length of 202 m, a different measure not used in narration)", "value": 51.5, "source": "https://structurae.net/structures/laguna-garzon-bridge"},
+  {"claim": "Ring diameter = 2 x 51.5 m = 103 m, spoken as 'about a hundred metres across'", "value": 100, "derived": true, "source": "https://www.gub.uy/ministerio-transporte-obras-publicas/comunicacion/noticias/habilitado-transito-puente-sobre-laguna-garzon"},
+  {"claim": "Ring road length 323 m, spoken as 'over three hundred metres of road'", "value": 300, "derived": true, "source": "https://www.gub.uy/ministerio-transporte-obras-publicas/comunicacion/noticias/habilitado-transito-puente-sobre-laguna-garzon"},
+  {"claim": "The circular layout makes drivers slow down and gives them panoramic views of the lagoon", "source": "https://interestingengineering.com/circular-bridge-slows-down-drivers/"},
+  {"claim": "Carries 2 lanes of roadway, 1 on either side of the circle (each half is one-way), plus pedestrians and bicycles", "value": 1, "source": "https://en.wikipedia.org/wiki/Laguna_Garz%C3%B3n_Bridge"},
+  {"claim": "Pedestrian walkways on the inner and outer edges of the ring, reached by crosswalks; visitors sit, fish and take in the views", "source": "https://mymodernmet.com/uruguay-circular-bridge"},
+  {"claim": "The deck stands on round concrete pillars in the lagoon; foundations reach 4-14 m depending on location (depth figure not spoken; lagoon depth itself not sourced, so not spoken)", "source": "https://bft-international.com/en/artikel/bft_Circular_reinforced_concrete_bridge_for_Uruguay_s_Atlantic_coast-2568044.html"},
+  {"claim": "The circular shape ('a lagoon within a lagoon') reduces shadow on the water below; the section profile and reduced number of columns shrink its visual footprint", "source": "https://www.arch2o.com/?p=153870"},
+  {"claim": "The bridge carries up to about 1,000 vehicles a day", "value": 1000, "source": "https://en.wikipedia.org/wiki/Laguna_Garz%C3%B3n_Bridge"},
+  {"claim": "Laguna Garzón is a coastal lagoon linked to the Atlantic by a sandbar that opens periodically; a protected area popular for birdwatching", "source": "https://turismorocha.gub.uy/en/attractions/lagoons/garzon-lagoon-between-rocha-and-maldonado-a-wonderful-landscape-of-uruguay"},
+  {"claim": "Cost about US$10-11 million, privately funded (not spoken)", "source": "https://www.iflscience.com/laguna-garzon-bridge-the-most-subtly-weird-bridge-in-the-world-76284"}
+ ]
+}
