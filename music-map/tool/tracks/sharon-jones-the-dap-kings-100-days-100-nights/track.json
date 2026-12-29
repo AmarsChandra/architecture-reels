@@ -1,0 +1,23 @@
+{
+  "title": "100 Days, 100 Nights",
+  "artist": "Sharon Jones & The Dap-Kings",
+  "label": "Daptone",
+  "year": "2007",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/779443622",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2007-10-02",
+  "target": [
+    6696,
+    2070
+  ]
+}
