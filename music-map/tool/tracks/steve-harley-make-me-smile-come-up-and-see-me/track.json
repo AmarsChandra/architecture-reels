@@ -1,0 +1,23 @@
+{
+  "title": "Make Me Smile (Come up and See Me)",
+  "artist": "Steve Harley",
+  "label": "EMI",
+  "year": "1975",
+  "genre": "Psychedelic",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1798616887",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "1975-03-22",
+  "target": [
+    296,
+    2603
+  ]
+}
