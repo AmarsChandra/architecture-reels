@@ -3,7 +3,7 @@
  "title": "How the Ribblehead Viaduct was designed",
  "sentences": [
   {
-   "text": "You need to carry a railway across a bare, boggy moor, thirty two metres above the ground.",
+   "text": "You need to carry a railway over a boggy moor, thirty two metres above the ground.",
    "visual": "fast low hook skimming over heather and bog pools toward the empty valley, a red 32 m pole shoots up"
   },
   {
@@ -11,11 +11,11 @@
    "visual": "tipper wagons dump earth, an embankment grows across the moor"
   },
   {
-   "text": "Small problem. The ground is soft, wet peat, and a bank that heavy would sink right in.",
+   "text": "Small problem. The ground is soft, wet peat, and a heavy bank would sink right in.",
    "visual": "embankment sags and sinks into the dark peat, bubbles, SINKING label"
   },
   {
-   "text": "Easy fix. You build a viaduct instead, twenty four stone arches, about four hundred metres long.",
+   "text": "Easy fix. Build a viaduct instead, twenty four stone arches, about four hundred metres long.",
    "visual": "arches pop up one by one across the moor, labels 24 arches and 400 m"
   },
   {
@@ -27,7 +27,7 @@
    "visual": "cutaway ground section: shaft digs down through peat and clay to grey bedrock, workers and buckets, 7.5 m label"
   },
   {
-   "text": "Each pier starts on limestone bedrock, then climbs in big blocks of local stone.",
+   "text": "Each pier starts on bedrock, then climbs in big blocks of local limestone.",
    "visual": "stone blocks stack up from the bedrock into a pier, a crane swings blocks"
   },
   {
