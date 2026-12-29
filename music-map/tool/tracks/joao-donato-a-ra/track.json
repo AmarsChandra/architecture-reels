@@ -1,0 +1,23 @@
+{
+  "title": "A Rã",
+  "artist": "João Donato",
+  "label": "Odeon",
+  "year": "1973",
+  "genre": "Bossa Nova",
+  "country": "Brazil",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/424087742",
+  "video_url": "",
+  "_deezer_genres": [
+    "Brazilian Music"
+  ],
+  "_deezer_release_date": "2017-11-03",
+  "target": [
+    6609,
+    2120
+  ]
+}
