@@ -1,0 +1,24 @@
+{
+  "title": "Shelter Song (Beyond the Wizard's Sleeve Reanimation)",
+  "artist": "Temples",
+  "label": "Heavenly",
+  "year": "2013",
+  "genre": "Psychedelic",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/140307669",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Rock"
+  ],
+  "_deezer_release_date": "2014-11-10",
+  "target": [
+    7582,
+    3389
+  ]
+}
