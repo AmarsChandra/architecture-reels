@@ -137,7 +137,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- sun (S5) ----------------
   const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(14, 20, 14), new THREE.MeshBasicMaterial({ color: 0xfff0a0, fog: false })); scene.add(sunDisc);
   const rays = []; for (let k = 0; k < 10; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(2.4, 10, 0.5), new THREE.MeshBasicMaterial({ color: 0xffd060, fog: false })); scene.add(m); rays.push(m); }
-  const heat = []; for (let k = 0; k < 30; k++) { const m = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.18, 6, 16), new THREE.MeshBasicMaterial({ color: 0xffa060, transparent: true, opacity: 0.6, depthWrite: false })); scene.add(m); heat.push({ m, s: 0.1 + k * 0.026, y: 10 + (k * 37) % 90, ph: k * 0.7 }); }
+  const heat = []; for (let k = 0; k < 60; k++) { const m = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.3, 6, 16), new THREE.MeshBasicMaterial({ color: 0xffa060, transparent: true, opacity: 0.6, depthWrite: false })); scene.add(m); heat.push({ m, s: 0.06 + k * 0.007, y: 10 + (k * 37) % 90, ph: k * 0.7 }); }
 
   // ---------------- construction (S14) ----------------
   const site = new THREE.Group(); scene.add(site);
@@ -366,7 +366,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const look = (s, off, y) => P(s, off, y);
   dir
     // S0 hook: fast low flight down a busy downtown street
-    .follow(0, (t, u) => { const x = lerp(170, -40, u); return { pos: [ox + x, 4 + 3 * u, 3.5 * Math.sin(u * 4)], look: [ox + x - 26, 7 + 2 * u, -2] }; }, { fov: 58 })
+    .follow(0, (t, u) => { const x = lerp(270, -90, u); return { pos: [ox + x, 2.8 + 2.5 * u, 8.0 + 1.2 * Math.sin(u * 7)], look: [ox + x - 20, 8 + 2 * u, 1.5 + 2 * Math.sin(u * 5)] }; }, { fov: 62 })
     // S1+S2 the plain slab pops up: start low beside it, then rise high to see the curved lot and the wasted corners
     .follow(T0(1), (t, u) => { const c = (T0(2) - T0(1)) / (T1(2) - T0(1));
       if (u < c) { const v = u / c; return { pos: [lerp(-150, -60, v), lerp(6, 40, v), lerp(70, 95, v)], look: [lerp(-60, 0, v), lerp(20, 40, v), 0] }; }
@@ -376,7 +376,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S4 climb the bulging facade, floors ticking past
     .follow(T0(4), (t, u) => { const y = lerp(8, 125, ease.inOut(u)); return { pos: P(0.7, 46, y), look: P(0.76, 0, y + 6) }; }, { fov: 54 })
     // S5 hot sun: low, looking up at the glowing glass with the sun in the sky
-    .follow(T0(5), (t, u) => ({ pos: P(lerp(0.22, 0.28, u), 62, lerp(6, 14, u)), look: P(0.36, 0, lerp(70, 80, u)) }), { fov: 60 })
+    .follow(T0(5), (t, u) => ({ pos: P(lerp(0.12, 0.36, u), 34, lerp(8, 40, u)), look: P(lerp(0.2, 0.44, u), 0, lerp(40, 70, u)) }), { fov: 60 })
     // S6 fins grow floor by floor: rise alongside the facade
     .follow(T0(6), (t, u) => { const y = lerp(10, 110, ease.inOut(u)); return { pos: P(lerp(0.42, 0.5, u), 34, y + 6), look: P(lerp(0.5, 0.56, u), 0, y) }; }, { fov: 56 })
     // S7 fast close track along the stripes

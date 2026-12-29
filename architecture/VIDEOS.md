@@ -1,6 +1,6 @@
 # All videos
 
-509 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+510 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -141,6 +141,7 @@
 | [Farnsworth House](videos/farnsworth-house.mp4) | Plano, Illinois | 1951 | 79 s | [source](buildings/farnsworth-house/) |
 | [Flatiron Building](videos/flatiron-building.mp4) | New York | 1902 | 78 s | [source](buildings/flatiron-building/) |
 | [Florence Cathedral dome (Brunelleschi's Dome)](videos/florence-cathedral-dome.mp4) | Florence | 1436 | 78 s | [source](buildings/florence-cathedral-dome/) |
+| [Fogo Island Inn](videos/fogo-island-inn.mp4) | Fogo Island, Newfoundland | 2013 | 78 s | [source](buildings/fogo-island-inn/) |
 | [Fondation Louis Vuitton](videos/fondation-louis-vuitton.mp4) | Paris | 2014 | 81 s | [source](buildings/fondation-louis-vuitton/) |
 | [Fort Bourtange](videos/fort-bourtange.mp4) | Bourtange, Groningen, Netherlands | 1593 | 79 s | [source](buildings/fort-bourtange/) |
 | [Fort Boyard](videos/fort-boyard.mp4) | Off Ile d'Aix, Charente-Maritime, France | 1857 | 78 s | [source](buildings/fort-boyard/) |

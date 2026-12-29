@@ -46,13 +46,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (let i = 0; i < N; i++) {
       let x, z, s;
       if (i < 1500) { x = 72 + r() * 18; z = 40 + r() * 200; if (Math.abs(x - 80) < 1.6) x += 3.5 * Math.sign(x - 80 || 1); s = 0.25 + Math.pow(r(), 2) * 1.1; }
-      else { const a = r() * TAU, d = 55 + r() * 300; x = Math.cos(a) * d; z = Math.sin(a) * d; s = 0.3 + Math.pow(r(), 3) * 1.4; }
+      else { const a = r() * TAU, d = 55 + r() * 300; x = Math.cos(a) * d; z = Math.sin(a) * d; s = 0.3 + Math.pow(r(), 3) * 1.4; if (Math.hypot(x + 70, z - 40) < 7) x += 16; }
       dm.position.set(x, s * 0.25, z); dm.rotation.set(r() * 3, r() * 3, 0); dm.scale.set(s * 1.2, s * 0.75, s); dm.updateMatrix(); bm.setMatrixAt(i, dm.matrix); bm.setColorAt(i, col.set(BOULDER_C[i % 4]));
     }
     bm.instanceMatrix.needsUpdate = true; bm.instanceColor.needsUpdate = true; }
   // grass / asphodel tufts
   { const r = rng(19), N = 4200, tm = inst(scene, new THREE.ConeGeometry(0.14, 0.6, 4), kit.mat(0x7f9440), N, false);
-    for (let i = 0; i < N; i++) { let x, z; if (i < 2400) { x = 70 + r() * 22; z = 40 + r() * 200; } else { const a = r() * TAU, d = 8 + r() * 140; x = Math.cos(a) * d; z = Math.sin(a) * d; } dm.position.set(x, 0.25, z); dm.rotation.set((r() - 0.5) * 0.4, 0, (r() - 0.5) * 0.4); dm.scale.setScalar(0.7 + r() * 0.9); dm.updateMatrix(); tm.setMatrixAt(i, dm.matrix); }
+    for (let i = 0; i < N; i++) { let x, z; if (i < 2400) { x = 70 + r() * 22; z = 40 + r() * 200; } else { const a = r() * TAU, d = 8 + r() * 140; x = Math.cos(a) * d; z = Math.sin(a) * d; if (Math.hypot(x + 70, z - 40) < 5) x += 12; } dm.position.set(x, 0.25, z); dm.rotation.set((r() - 0.5) * 0.4, 0, (r() - 0.5) * 0.4); dm.scale.setScalar(0.7 + r() * 0.9); dm.updateMatrix(); tm.setMatrixAt(i, dm.matrix); }
     tm.instanceMatrix.needsUpdate = true; }
   { const r = rng(29), N = 500, fm = inst(scene, new THREE.SphereGeometry(0.12, 5, 4), kit.mat(0xf2e6c0), N, false);
     for (let i = 0; i < N; i++) { const x = 70 + r() * 22, z = 40 + r() * 200; dm.position.set(x, 0.55, z); dm.rotation.set(0, 0, 0); dm.scale.setScalar(0.8 + r()); dm.updateMatrix(); fm.setMatrixAt(i, dm.matrix); }
@@ -71,7 +71,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const corb = k => (k < 3 ? R0 : Math.max(0, R0 - (k - 2) * 0.34));
   const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.8, 0.45, 9), kit.mat(0x5a5650)); cap.castShadow = true; demo.add(cap);
   const lintelD = kit.box(demo, [1.3, 0.45, 1.8], 0x6a655c, [0, 0, 0], { center: true });
-  const floorD = new THREE.Mesh(new THREE.CircleGeometry(R0 + 0.6, 30), kit.mat(0x7a6c58)); floorD.rotation.x = -Math.PI / 2; floorD.position.y = 0.02; demo.add(floorD);
+  const floorD = new THREE.Mesh(new THREE.CircleGeometry(R0 + 0.6, 30), new THREE.MeshStandardMaterial({ map: (() => { const t = dryStoneTexture(37, [150, 132, 108]); t.repeat.set(3, 4); return t; })(), roughness: 1 })); floorD.rotation.x = -Math.PI / 2; floorD.position.y = 0.02; demo.add(floorD);
   const demoState = { n: 0, morph: 0, cut: false, door: false };
   const _c = new THREE.Color();
   const layDemo = () => {
@@ -176,7 +176,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const GS = 0.6;
   const gus = kit.pigeon(scene, GS); gus.visible = false;
   const hat = veilHat(kit, gus, 1); hat.position.set(0.66, 1.52, 0); hat.visible = false;
-  const beeG = bee(kit, scene, 0.9); const beeHat = veilHat(kit, beeG, 0.38); beeHat.position.set(0.25, 0.2, 0);
+  const beeG = bee(kit, scene, 0.7); const beeHat = veilHat(kit, beeG, 0.42); beeHat.position.set(0.25, 0.2, 0);
+  const fold = (on = true) => gus.children.forEach(c => { if (c.userData.side) { if (on) c.rotation.x = 0.95 * c.userData.side; c.scale.set(on ? 0.9 : 1, 1, on ? 0.5 : 1); } });
   const GP = V3(26, 1.3, 18); // finale perch (top of a basalt block)
   const perch = kit.box(scene, [2.0, 1.3, 1.6], 0, [GP.x, 0, GP.z], { material: smallMat });
 
@@ -220,15 +221,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const digT = wt(/fifties/i, 18, 1.6), whT = wt(/ninety/i, 18, 2.8);
   const GOLD0 = T0(19);
 
+  let skyTex = scene.background;
   on(t => {
     // light
     const gold = prog(t, GOLD0 - 0.3, 1.4);
+    if (scene.background && scene.background.isColor) scene.background = skyTex;
     setGolden(gold);
+    skyTex = scene.background;
     sun.intensity = 2.6; hemi.intensity = 1.5 - 0.5 * gold;
     const wet = IN(t, 17, 18) ? 1 : 0;
     if (wet) { scene.background = rainSky; scene.fog.color.copy(rainSky); sun.intensity = 1.0; hemi.intensity = 1.3; }
-    else if (gold < 0.001) { if (scene.background && scene.background.isColor && stage._sky) scene.background = stage._sky; scene.fog.color.set(style.PALETTE.skyHorizon); }
-    if (scene.background && !scene.background.isColor) stage._sky = scene.background;
+    else if (gold < 0.001) scene.fog.color.set(style.PALETTE.skyHorizon);
     const focus = t < T0(1) ? V3(80, 0, lerp(200, 90, t / T0(1))) : (t < T0(7) || IN(t, 13, 15)) ? DM : V3(0, 0, 0);
     sun.target.position.copy(focus); sun.position.set(focus.x + 90 + 120 * gold, 160 - 110 * gold, focus.z + 120);
 
@@ -286,7 +289,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     walls.forEach((g, k) => { const f = t < T0(11) ? 0 : prog(t, curT - 0.4 + k * 0.25, 0.8, ease.out); g.visible = f > 0.001; g.scale.set(1, Math.max(0.001, f), 1); });
     // village
     huts.forEach((h, k) => { const f = t < T0(12) ? 0 : pk(t, vilT - 0.6 + (h.userData.d - 21) / 26 * 1.6 + (k % 3) * 0.05, 0.4); h.visible = f > 0.001; h.scale.setScalar(Math.max(0.001, f) * h.userData.s); });
-    villagers.forEach((p, k) => { p.visible = t >= vilT && !IN(t, 13, 15) && !IN(t, 15, 16) && t < T0(16); if (!p.visible) return; const a = k * 0.63 + t * 0.06 * (k % 2 ? 1 : -1), d = 17.5 + (k % 3) * 0.9; p.position.set(Math.cos(a) * d, 0, Math.sin(a) * d); p.rotation.y = -a + (k % 2 ? -Math.PI : 0); p.userData.walk(t, true); });
+    villagers.forEach((p, k) => { p.visible = (t >= vilT && !IN(t, 13, 15) && !IN(t, 15, 16) && t < T0(16)) || t >= T0(19); if (!p.visible) return; const a = k * 0.63 + t * 0.06 * (k % 2 ? 1 : -1), d = 17.5 + (k % 3) * 0.9; p.position.set(Math.cos(a) * d, 0, Math.sin(a) * d); p.rotation.y = -a + (k % 2 ? -Math.PI : 0); p.userData.walk(t, true); });
 
     // ---- island of nuraghi only in S15
     nur.visible = IN(t, 15, 16);
@@ -304,7 +307,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     diggers.forEach((p, k) => { p.visible = IN(t, 18, 19); if (!p.visible) return; const a = 0.2 + k * 0.42, d = 19 + (k % 2) * 2.5; p.position.set(Math.cos(a) * d, 0, Math.sin(a) * d); p.rotation.y = -a + Math.PI; p.userData.walk(t, false); p.userData.arms[0].rotation.z = -0.6 + 0.9 * Math.abs(Math.sin(t * 4 + k)); p.userData.body.rotation.z = -0.25 * Math.abs(Math.sin(t * 4 + k)); });
 
     // ---- Gus gag: veil at the doorway, then face to face with the bee inside
-    let gOn = false; hat.visible = false; beeG.visible = false;
+    let gOn = false; hat.visible = false; beeG.visible = false; fold(false);
     const DOOR = V3(DM.x + R0 + 3.2, 0, DM.z);
     if (IN(t, 13, 15) && t >= T0(13)) {
       gOn = true; gus.scale.setScalar(GS);
@@ -314,7 +317,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const tip = prog(t, veilT + 0.3, D(13) - (veilT - T0(13)) - 0.2, ease.linear);
         gus.position.x -= tip * 2.2;
         gus.rotation.set(0, Math.PI + Math.sin(t * 2) * 0.15 * (land >= 1 && tip === 0), 0);
-        gus.userData.flap(t, land < 1);
+        gus.userData.flap(t, land < 1); if (land >= 1) fold();
         if (tip > 0) { gus.position.y = 0.06 * Math.abs(Math.sin(t * 9)); gus.rotation.z = 0.05 * Math.sin(t * 9); }
         // hat drops from above onto his head
         const hk = prog(t, veilT - 0.6, 0.5, ease.in);
@@ -328,7 +331,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         gus.children.forEach(c => { if (c.userData.side) c.rotation.x = (0.15 + 0.6 * shrug) * c.userData.side; });
         beeG.visible = t >= beeT - 0.7;
         const bin = prog(t, beeT - 0.7, 0.7, ease.out);
-        beeG.position.set(DM.x - 0.4 + Math.sin(t * 3) * 0.12 - (1 - bin) * 3, 1.1 + Math.sin(t * 5) * 0.08 + (1 - bin) * 1.5, DM.z - 0.8 + Math.cos(t * 4) * 0.08);
+        const zip = 1 - prog(t, beeT + 0.2, 1.4, ease.inOut), za = (t - beeT) * 7;
+        beeG.position.set(DM.x - 0.4 + Math.sin(t * 3) * 0.12 - (1 - bin) * 3 + zip * (Math.cos(za) * 0.9 + 1.0), 1.1 + Math.sin(t * 5) * 0.08 + (1 - bin) * 1.5 + zip * 0.3 * Math.sin(za * 2), DM.z - 0.8 + Math.cos(t * 4) * 0.08 + zip * Math.sin(za) * 0.9);
         beeG.rotation.set(0, 0, Math.sin(t * 7) * 0.1); beeG.userData.buzz(t);
       }
     }
@@ -338,9 +342,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gOn = true; gus.scale.setScalar(GS);
       const k = prog(t, T0(20), 0.7, ease.out);
       gus.position.set(GP.x + lerp(2.5, 0, k), GP.y + lerp(2.0, 0, k), GP.z + lerp(-1.5, 0, k));
-      const bob = t > T0(20) + 1.0 && t < T1(20) - 0.6 ? Math.sin((t - T0(20) - 1.0) * 6) * 0.08 : 0;
-      gus.rotation.set(0, FIN_YAW + bob, 0);
+      const bob = t > T0(20) + 1.0 && t < T1(20) - 0.6 ? Math.sin((t - T0(20) - 1.0) * 6) * 0.15 : 0;
+      const ca = lerp(FIN_A0, FIN_A1, clamp((t - T0(20)) / 6)) + 0.4;
+      gus.rotation.set(0, Math.atan2(-Math.cos(ca), Math.sin(ca)) + bob, 0);
       gus.userData.flap(t, k < 0.97);
+      if (k >= 0.97) fold();
     }
     gus.visible = gOn;
   });
@@ -397,7 +403,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S2 straight tube rises: low orbit climbing with it
   dir.follow(T0(2), (t, u) => { const k = ease.cruise(u); return orb(DM.x, 0, DM.z, lerp(0.9, 1.9, k), lerp(9.5, 8, k), lerp(1.2, 6.5, k), lerp(2, 4, k)); });
   // S3 inside the tube looking up at open sky; the log fails
-  dir.follow(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: [DM.x + lerp(1.4, 0.6, k), lerp(1.4, 1.8, k), DM.z + lerp(1.5, 0.8, k)], look: [DM.x - 0.4, 7.5, DM.z - lerp(0.6, 0.2, k)] }; });
+  dir.follow(T0(3), (t, u) => { const k = ease.cruise(u), a = lerp(0, 2.6, k); return { pos: [DM.x + Math.cos(a) * 1.6, lerp(1.2, 3.2, k), DM.z + Math.sin(a) * 1.6], look: [DM.x - Math.cos(a) * 1.6, lerp(4.6, 5.6, k), DM.z - Math.sin(a) * 1.6] }; });
   // S4-S5 cutaway: rings step in and close
   dir.follow(T0(4), (t, u) => { const k = ease.cruise(clamp((t - T0(4)) / span(4, 6))); return orb(DM.x, 0, DM.z, lerp(1.25, 1.75, k), lerp(11.5, 10, k), lerp(3, 6.5, k), lerp(2.8, 3.6, k)); });
   // S6 tholos: close on the corbelled rings, weight arrows
@@ -412,25 +418,25 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(12), (t, u) => { const k = ease.cruise(u), a = lerp(2.2, 2.9, k); return { pos: [Math.cos(a) * lerp(44, 34, k), lerp(3.5, 6, k), Math.sin(a) * lerp(44, 34, k)], look: [0, lerp(5, 7, k), 0] }; });
   // S13 Gus at the demo dome doorway
   const DOORP = V3(DM.x + R0 + 3.2, 0, DM.z);
-  dir.follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [DOORP.x + lerp(1.6, 0.4, k), lerp(1.2, 1.0, k), DOORP.z + lerp(2.6, 2.0, k)], look: [DOORP.x - lerp(0.0, 1.6, k), lerp(0.9, 0.8, k), DOORP.z] }; });
+  dir.follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [DOORP.x + lerp(1.2, 2.6, k), lerp(1.2, 1.35, k), DOORP.z + lerp(3.0, 1.0, k)], look: [lerp(DOORP.x - 0.3, DM.x + 1.2, k), 0.9, DOORP.z] }; });
   // S14 inside the cutaway dome: face to face
-  dir.follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [DM.x + lerp(0.7, 0.3, k), lerp(1.45, 1.3, k), DM.z + lerp(2.0, 1.4, k)], look: [DM.x + 0.35, 1.0, DM.z - 0.8] }; });
+  dir.follow(T0(14), (t, u) => { const k = ease.cruise(u); const a = lerp(0.6, 1.95, k), r = lerp(2.9, 2.5, k); return { pos: [DM.x + 0.4 + Math.cos(a) * r, lerp(1.25, 1.1, k) + Math.sin(t * 3) * 0.06, DM.z - 0.8 + Math.sin(a) * r], look: [DM.x + 0.35, 0.95, DM.z - 0.8] }; });
   // S15 fast aerial sweep over the island dotted with nuraghi
   dir.follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-260, -120, k), lerp(34, 26, k), lerp(240, 120, k)], look: [lerp(-200, -60, k), 4, lerp(170, 40, k)] }; });
   // S16-S17 the mound buries everything, then rain
-  dir.follow(T0(16), (t, u) => { const k = ease.cruise(clamp((t - T0(16)) / span(16, 18))); return orb(0, 0, 0, lerp(0.2, 1.3, k), lerp(105, 88, k), lerp(26, 34, k), lerp(6, 10, k)); });
+  dir.follow(T0(16), (t, u) => { const k = ease.cruise(clamp((t - T0(16)) / span(16, 18))); return orb(0, 0, 0, lerp(0.2, 1.3, k), lerp(105, 62, k), lerp(26, 25, k), lerp(6, 14, k)); });
   // S18 diggers peel the hill away
   dir.follow(T0(18), (t, u) => { const k = ease.cruise(u); return orb(0, 0, 0, lerp(0.15, 0.75, k), lerp(32, 27, k), lerp(5, 11, k), lerp(4, 7, k)); });
   // S19 golden hero orbit
   dir.follow(T0(19), (t, u) => { const k = ease.cruise(u); return orb(0, 0, 0, lerp(1.2, 0.2, k), lerp(52, 42, k), lerp(9, 16, k), 8); });
   // S20 Gus on his perch; camera moves toward and around him (never away)
-  const FIN_A0 = 0.95, FIN_A1 = 0.65, FIN_E = 0.12;
+  const FIN_A0 = 1.3, FIN_A1 = 0.45, FIN_E = 0.12;
   const FIN_YAW = (() => { const a = (FIN_A0 + FIN_A1) / 2 + 0.55; return Math.atan2(-Math.cos(a), Math.sin(a)); })();
   dir.follow(T0(20), (t, u) => {
     const G = GP.clone(); G.y += 0.36;
-    const k = ease.linear(u), d = lerp(2.75, 2.4, k), a = lerp(FIN_A0, FIN_A1, k);
+    const k = ease.linear(u), d = lerp(3.2, 2.85, k), a = lerp(FIN_A0, FIN_A1, k);
     const fw = V3(Math.sin(a) * Math.cos(FIN_E), Math.sin(FIN_E), Math.cos(a) * Math.cos(FIN_E));
-    return { pos: G.clone().addScaledVector(fw, d).toArray(), look: G.clone().add(V3(0, 0.335 * d, 0)).toArray() };
+    return { pos: G.clone().addScaledVector(fw, d).toArray(), look: G.clone().add(V3(0, 0.30 * d, 0)).toArray() };
   });
 
   const punchT = [mortT, basT, strT, roofT, twistT, domeT, tholT, threeT, stairT, yrsT, tallT, fourT, curT, vilT, veilT, beeT, nurT, hillT, rainT, digT, whT, T0(19) + 0.4];
@@ -447,6 +453,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // framing sanity
   scene.updateMatrixWorld(true);
   const occ = []; scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && o !== ground && o !== mound && o.geometry && o.visible) occ.push(o); });
-  { const G = GP.clone(); G.y += 0.36; const a = FIN_A1; const p = G.clone().add(V3(Math.sin(a) * 2.4, 0.3, Math.cos(a) * 2.4)); if (!kit.isClear(occ.filter(o => o !== perch && !gus.getObjectById(o.id)), p.toArray(), G.toArray(), 0.3)) console.error('su-nuraxi: finale shot blocked'); }
+  { const G = GP.clone(); G.y += 0.36; const a = FIN_A1; const p = G.clone().add(V3(Math.sin(a) * 2.85, 0.3, Math.cos(a) * 2.85)); if (!kit.isClear(occ.filter(o => o !== perch && !gus.getObjectById(o.id)), p.toArray(), G.toArray(), 0.3)) console.error('su-nuraxi: finale shot blocked'); }
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
 }

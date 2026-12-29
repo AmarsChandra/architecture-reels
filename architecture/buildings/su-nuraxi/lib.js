@@ -129,7 +129,7 @@ export function veilHat(kit, parent, s = 1) {
   const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.42 * s, 0.42 * s, 0.04 * s, 20), kit.mat(0xe8d29a)); brim.castShadow = true; g.add(brim);
   const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.2 * s, 0.24 * s, 0.22 * s, 16), kit.mat(0xe8d29a)); crown.position.y = 0.12 * s; crown.castShadow = true; g.add(crown);
   const band = new THREE.Mesh(new THREE.CylinderGeometry(0.245 * s, 0.245 * s, 0.05 * s, 16), kit.mat(0x3a3a3a)); band.position.y = 0.04 * s; g.add(band);
-  const net = new THREE.Mesh(new THREE.CylinderGeometry(0.4 * s, 0.4 * s, 0.42 * s, 20, 1, true), new THREE.MeshStandardMaterial({ color: 0xf4f4f0, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false }));
+  const net = new THREE.Mesh(new THREE.CylinderGeometry(0.4 * s, 0.4 * s, 0.42 * s, 20, 1, true), new THREE.MeshStandardMaterial({ color: 0xf4f4f0, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
   net.position.y = -0.21 * s; g.add(net);
   return g;
 }

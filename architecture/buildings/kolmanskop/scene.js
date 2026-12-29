@@ -319,8 +319,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- X-ray room (x = -300) ----------------
   const XR = new THREE.Vector3(-300, 0, 0);
   const xrG = new THREE.Group(); xrG.position.copy(XR); scene.add(xrG);
-  { const fl = new THREE.Mesh(new THREE.PlaneGeometry(10, 8), kit.mat(0xd8d0c0)); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.02; fl.receiveShadow = true; xrG.add(fl);
-    { const tl = []; for (let i = -10; i < 10; i++) for (let j = -6; j < 10; j++) if ((i + j) % 2 === 0) tl.push({ p: [i * 0.5 + 0.25, 0.025, j * 0.5 + 0.25 - 1], s: [0.5, 0.01, 0.5], c: 0x4f7f78 });
+  { const fl = new THREE.Mesh(new THREE.PlaneGeometry(10, 16), kit.mat(0xd8d0c0)); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.02, 4.5); fl.receiveShadow = true; xrG.add(fl);
+    { const tl = []; for (let i = -10; i < 10; i++) for (let j = -4; j < 26; j++) tl.push({ p: [i * 0.5 + 0.25, 0.025, j * 0.5 + 0.25 - 1], s: [0.5, 0.01, 0.5], c: (i + j + 100) % 2 === 0 ? 0x4f7f78 : 0xe8e4da });
       for (let i = 0; i < 64; i++) for (let j = 0; j < 6; j++) tl.push({ p: [-4.8 + i * 0.15, 0.1 + j * 0.15 + 0.07, -2.83], s: [0.14, 0.14, 0.02], c: (i + j) % 2 ? 0xffffff : 0x6aa8a0 });
       for (const sx of [-4.83, 4.83]) for (let i = 0; i < 48; i++) for (let j = 0; j < 6; j++) tl.push({ p: [sx, 0.1 + j * 0.15 + 0.07, -2.8 + i * 0.15], s: [0.02, 0.14, 0.14], c: (i + j) % 2 ? 0xffffff : 0x6aa8a0 });
       for (let k = 0; k < 3; k++) { tl.push({ p: [-3.8 + 0, 1.9 + k * 0.5, -2.6], s: [1.4, 0.05, 0.4], c: 0x8a6a4a }); for (let b = 0; b < 7; b++) tl.push({ p: [-4.4 + b * 0.2, 2.02 + k * 0.5, -2.6], s: [0.08, 0.22, 0.08], c: [0x8a4a2a, 0x3a7a5a, 0xd8d0c0, 0x2a4a8a][(b + k) % 4] }); }
@@ -449,12 +449,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     campG.visible = si === 2 || si === 3; bigDune.visible = campG.visible;
     const storm = si === 3 ? prog(t, T0(3), 0.6) : 0, duneK = si === 3 ? prog(t, wDunes3 - 0.5, D(3) - (wDunes3 - 0.5 - T0(3)), ease.inOut) : 0;
     if (campG.visible) {
-      tents.forEach(o => { const k = si === 2 ? popK(t, wTents - 0.5 + o.ord, 0.35) : 1; o.g.scale.set(Math.max(0.001, k), Math.max(0.001, k), Math.max(0.001, k)); o.g.rotation.z = storm * Math.sin(t * 9 + o.k) * 0.06; const cov = clamp((CX - 30 + duneK * 44) - (CX + o.g.position.x) + 6, 0, 6) / 6; o.g.position.y = -cov * 2.2; });
-      shacks.forEach(o => { const k = si === 2 ? popK(t, wShacks - 0.5 + o.ord * 0.5, 0.35) : 1; o.g.scale.setScalar(Math.max(0.001, k)); const cov = clamp((CX - 30 + duneK * 44) - (CX + o.g.position.x) + 6, 0, 6) / 6; o.g.position.y = -cov * 2.6; });
+      tents.forEach(o => { const k = si === 2 ? popK(t, wTents - 0.5 + o.ord, 0.35) : 1; o.g.scale.set(Math.max(0.001, k), Math.max(0.001, k), Math.max(0.001, k)); o.g.rotation.z = storm * Math.sin(t * 9 + o.k) * 0.06; const cov = clamp((CX - 30 + duneK * 26) - (CX + o.g.position.x) + 6, 0, 6) / 6; o.g.position.y = -cov * 2.2; });
+      shacks.forEach(o => { const k = si === 2 ? popK(t, wShacks - 0.5 + o.ord * 0.5, 0.35) : 1; o.g.scale.setScalar(Math.max(0.001, k)); const cov = clamp((CX - 30 + duneK * 26) - (CX + o.g.position.x) + 6, 0, 6) / 6; o.g.position.y = -cov * 2.6; });
       tarps.forEach(o => { if (si === 3 && t > wBlast - 0.2 + o.k * 0.2) { const f = t - (wBlast - 0.2 + o.k * 0.2); o.sheet.position.set(f * 5, 2.35 + f * 2.2 + Math.sin(f * 6) * 0.3, f * 0.8); o.sheet.rotation.set(f * 3, f * 2, f * 5); } else { o.sheet.position.set(0, 2.35, 0); o.sheet.rotation.set(0, 0, 0.12); } });
-      crawlers.forEach((p, k) => { const ud = p.userData; resetPose(ud); ud.body.rotation.z = -1.2; ud.body.position.y = -0.55; ud.arms.forEach((a, i) => (a.rotation.z = -1.6 + Math.sin(t * 6 + i * 3 + k) * 0.4)); p.position.x = -6 + k * 4 + Math.sin(t * 0.8 + k) * 0.8; p.visible = si === 2 || t < wBlast; });
+      crawlers.forEach((p, k) => { const ud = p.userData; resetPose(ud); ud.body.rotation.z = -0.55 + Math.sin(t * 3 + k) * 0.12; ud.legs.forEach(l => (l.rotation.z = 0.5)); ud.arms.forEach((a, i) => (a.rotation.z = -0.9 + Math.sin(t * 6 + i * 3 + k) * 0.5)); p.position.x = -6 + k * 4 + Math.sin(t * 0.8 + k) * 0.8; p.visible = si === 2 || t < wBlast; });
       oxWagon.position.y = -0.8 * duneK; oxWagon.rotation.z = 0.08 * duneK;
-      bigDune.position.set(CX - 38 + duneK * 40, -1, 0); bigDune.scale.set(26, 9 + duneK * 2, 30);
+      bigDune.position.set(CX - 38 + duneK * 24, -1, 0); bigDune.scale.set(26, 9 + duneK * 2, 30);
     }
     streamers.forEach(s => { const v = si === 3 && storm > 0.05; s.m.visible = v; if (!v) return; const ph = (t * s.sp * 0.6 + s.x) % 1; s.m.position.set(CX - 30 + ph * 60, 0.2 + s.y * 4, -16 + s.z * 32); s.m.scale.set(s.len * (1 + storm), 1, 1); });
 
@@ -572,9 +572,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const x = lerp(-96, XW - 3.0, e), y = lerp(0.5, 1.6, m) + Math.sin(t * 6) * 0.06, z = lerp(56.0, 52.6, m);
     const look = [lerp(x + 4.5, XW, m), lerp(-1.0, 1.2, m), lerp(57.6, 55.5, m)];
     return { pos: [x, y, z], look };
-  }, 0.6);
+  }, 1.1);
   // S2: camp pops up — orbit low around the tents
-  dir.follow(T0(2), (t, u) => { const a = lerp(-0.5, 1.6, u), R = lerp(19, 12, u); return { pos: [CX + 2 + Math.sin(a) * R, lerp(5, 2.4, u), Math.cos(a) * R], look: [CX - 1, 1.0, 0] }; });
+  dir.follow(T0(2), (t, u) => { const a = lerp(-0.35, 1.15, u), R = lerp(20, 16, u); return { pos: [CX + Math.sin(a) * R, lerp(5.5, 3.6, u), Math.cos(a) * R], look: [CX - 1, 1.0, 0] }; }, 1.2);
   // S3: storm — low, the dune pushes in from the left
   dir.follow(T0(3), (t, u) => ({ pos: seg([CX + 24, 2.2, 20], [CX + 18, 4.0, 14], ease.inOut(u)), look: seg([CX - 2, 1.5, 2], [CX - 10, 3.0, 0], ease.inOut(u)) }));
   // S4: town rises — high crane descending onto the main street
