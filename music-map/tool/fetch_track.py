@@ -63,7 +63,7 @@ def main():
     pick = a.pick
     if pick is None and a.artist:
         want = norm(a.artist)
-        bad = re.compile(r"\b(live|karaoke|instrumental|cover|tribute|remix|re-?recorded|orgel|8-bit|lullaby|demo|vivo|ao vivo|en vivo|concert|unplugged|in concert)\b", re.I)
+        bad = re.compile(r"\b(live|karaoke|instrumental|cover|tribute|remix|re-?recorded|orgel|8-bit|lullaby|demo|vivo|ao vivo|en vivo|concert|unplugged|in concert|soundtrack version|film version)\b", re.I)
         cands = [i for i, h in enumerate(hits)
                  if (want in norm(h["artist"]["name"]) or norm(h["artist"]["name"]) in want)
                  and not bad.search(h["title"] + " " + h["album"]["title"])
