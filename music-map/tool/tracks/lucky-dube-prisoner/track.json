@@ -1,0 +1,23 @@
+{
+  "title": "Prisoner",
+  "artist": "Lucky Dube",
+  "label": "Gallo",
+  "year": "1989",
+  "genre": "Reggae",
+  "country": "South Africa",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1789025147",
+  "video_url": "",
+  "_deezer_genres": [
+    "Reggae"
+  ],
+  "_deezer_release_date": "1989-11-27",
+  "target": [
+    1027,
+    1475
+  ]
+}
