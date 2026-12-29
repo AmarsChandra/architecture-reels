@@ -1,0 +1,23 @@
+{
+  "title": "So Many Details",
+  "artist": "Toro Y Moi",
+  "label": "Carpark",
+  "year": "2013",
+  "genre": "Chill",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2112074597",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro"
+  ],
+  "_deezer_release_date": "2013-07-29",
+  "target": [
+    7929,
+    1014
+  ]
+}
