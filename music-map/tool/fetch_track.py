@@ -110,7 +110,10 @@ def main():
         print("! no preview available — put your own audio file in the folder as audio.mp3")
 
     # cover via iTunes UPC lookup
-    cover_ok = os.path.exists(os.path.join(out, "cover.jpg"))
+    cp = os.path.join(out, "cover.jpg")
+    if os.path.exists(cp) and os.path.getsize(cp) < 1000:   # leftover from an interrupted download
+        os.remove(cp)
+    cover_ok = os.path.exists(cp)
     if cover_ok:
         print("✓ cover.jpg already present, keeping it")
     upc = album.get("upc")
@@ -133,15 +136,24 @@ def main():
         art = next((r.get("artworkUrl100") for r in lk.get("results", []) if r.get("artworkUrl100")), None)
         if art:
             art = re.sub(r"/\d+x\d+bb\.(jpg|png)$", "/1000x1000bb.jpg", art)
-            with open(os.path.join(out, "cover.jpg"), "wb") as f:
-                f.write(get(art, binary=True))
+            try:
+                data = get(art, binary=True)
+            except Exception:
+                continue
+            if len(data) < 1000:
+                continue
+            with open(cp, "wb") as f:
+                f.write(data)
             cover_ok = True
             print("✓ cover.jpg (1000x1000, Apple)")
             break
     if not cover_ok and h["album"].get("cover_xl"):
         try:  # Deezer's image CDN (needs cdn-images.dzcdn.net reachable)
-            with open(os.path.join(out, "cover.jpg"), "wb") as f:
-                f.write(get(h["album"]["cover_xl"], binary=True))
+            data = get(h["album"]["cover_xl"], binary=True)
+            if len(data) < 1000:
+                raise ValueError("empty cover")
+            with open(cp, "wb") as f:
+                f.write(data)
             cover_ok = True
             print("✓ cover.jpg (1000x1000, Deezer)")
         except Exception:
