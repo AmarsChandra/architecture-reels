@@ -1,0 +1,23 @@
+{
+  "title": "Relight My Fire",
+  "artist": "Dan Hartman",
+  "label": "Blue Sky",
+  "year": "1979",
+  "genre": "Disco",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/486747042",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1979-06-01",
+  "target": [
+    3371,
+    2978
+  ]
+}
