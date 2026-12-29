@@ -6,7 +6,7 @@
 import { withFollow, hudPlace, aimAt, soldier, instBoxes, sandTexture, stuccoTexture, wallpaperTexture, tinTexture, glintTexture, dinoTexture } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
-  const DEBUG_GUS = true;
+  const DEBUG_GUS = false;
   const { scene, camera, sun, setGolden } = stage;
   const { prog, ease, lerp, clamp, rng, Director } = anim;
   Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110 }); sun.shadow.camera.updateProjectionMatrix();
@@ -74,7 +74,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     im.receiveShadow = true; im.castShadow = false; scene.add(im); }
   // pebbles near the hook track (high-frequency detail for the low skim)
   { const pl = [], rp = rng(5);
-    for (let k = 0; k < 9000; k++) { const near = k < 6000; const x = near ? -75 + rp() * 100 : -110 + rp() * 220, z = near ? 49 + rp() * 9.5 : 36 + rp() * 22; const s = 0.025 + rp() * rp() * (near ? 0.16 : 0.3); pl.push({ p: [x, s * 0.25, z], s: [s * 1.4, s * 0.7, s], ry: rp() * 6, c: [0x9a7048, 0x6a5040, 0xe8d0a8, 0xb08860][k % 4] }); }
+    for (let k = 0; k < 11000; k++) { const near = k < 8000; const x = near ? -105 + rp() * 130 : -110 + rp() * 220, z = near ? 49 + rp() * 9.5 : 36 + rp() * 22; const s = 0.025 + rp() * rp() * (near ? 0.16 : 0.3); pl.push({ p: [x, s * 0.25, z], s: [s * 1.4, s * 0.7, s], ry: rp() * 6, c: [0x9a7048, 0x6a5040, 0xe8d0a8, 0xb08860][k % 4] }); }
     instBoxes(scene, kit.mat(0xffffff, { unique: true, flatShading: true }), pl, false); }
 
   // ---------------- railway (z = 60) + train ----------------
@@ -320,7 +320,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const XR = new THREE.Vector3(-300, 0, 0);
   const xrG = new THREE.Group(); xrG.position.copy(XR); scene.add(xrG);
   { const fl = new THREE.Mesh(new THREE.PlaneGeometry(10, 8), kit.mat(0xd8d0c0)); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.02; fl.receiveShadow = true; xrG.add(fl);
-    for (let i = -5; i < 5; i++) for (let j = -4; j < 4; j++) if ((i + j) % 2 === 0) kit.box(xrG, [1, 0.01, 1], 0x8aa6a0, [i + 0.5, 0.025, j + 0.5]);
+    { const tl = []; for (let i = -10; i < 10; i++) for (let j = -6; j < 10; j++) if ((i + j) % 2 === 0) tl.push({ p: [i * 0.5 + 0.25, 0.025, j * 0.5 + 0.25 - 1], s: [0.5, 0.01, 0.5], c: 0x4f7f78 });
+      for (let i = 0; i < 64; i++) for (let j = 0; j < 6; j++) tl.push({ p: [-4.8 + i * 0.15, 0.1 + j * 0.15 + 0.07, -2.83], s: [0.14, 0.14, 0.02], c: (i + j) % 2 ? 0xffffff : 0x6aa8a0 });
+      for (const sx of [-4.83, 4.83]) for (let i = 0; i < 48; i++) for (let j = 0; j < 6; j++) tl.push({ p: [sx, 0.1 + j * 0.15 + 0.07, -2.8 + i * 0.15], s: [0.02, 0.14, 0.14], c: (i + j) % 2 ? 0xffffff : 0x6aa8a0 });
+      for (let k = 0; k < 3; k++) { tl.push({ p: [-3.8 + 0, 1.9 + k * 0.5, -2.6], s: [1.4, 0.05, 0.4], c: 0x8a6a4a }); for (let b = 0; b < 7; b++) tl.push({ p: [-4.4 + b * 0.2, 2.02 + k * 0.5, -2.6], s: [0.08, 0.22, 0.08], c: [0x8a4a2a, 0x3a7a5a, 0xd8d0c0, 0x2a4a8a][(b + k) % 4] }); }
+      instBoxes(xrG, kit.mat(0xffffff, { unique: true }), tl, false); }
     const wm = stucco(0xcfe8e0); kit.box(xrG, [10, 4, 0.3], 0, [0, 0, -3], { material: wm }); kit.box(xrG, [0.3, 4, 8], 0, [-5, 0, 1], { material: wm }); kit.box(xrG, [0.3, 4, 8], 0, [5, 0, 1], { material: wm });
     kit.box(xrG, [10, 0.9, 0.32], 0, [0, 0, -2.98], { material: stucco(0x8ab0a6) });
     // cabinet, bed, lamp
@@ -565,12 +569,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0–S1 hook: skimming low and fast over the glittering sand beside the line as a train thunders past, arriving at the worker
   dir.follow(0, (t, u) => {
     const k = clamp(t / T0(2)), e = ease.out(k), m = ease.inOut(clamp((k - 0.4) / 0.6));
-    const x = lerp(-80, XW - 3.0, e), y = lerp(0.6, 1.6, m) + Math.sin(t * 6) * 0.06, z = lerp(55.6, 52.6, m);
-    const look = [lerp(x + 5, XW, m), lerp(-0.6, 1.2, m), lerp(57.2, 55.5, m)];
+    const x = lerp(-96, XW - 3.0, e), y = lerp(0.5, 1.6, m) + Math.sin(t * 6) * 0.06, z = lerp(56.0, 52.6, m);
+    const look = [lerp(x + 4.5, XW, m), lerp(-1.0, 1.2, m), lerp(57.6, 55.5, m)];
     return { pos: [x, y, z], look };
   }, 0.6);
   // S2: camp pops up — orbit low around the tents
-  dir.follow(T0(2), (t, u) => { const a = lerp(-0.2, 1.4, u), R = lerp(22, 15, u); return { pos: [CX + 2 + Math.sin(a) * R, lerp(6, 3.0, u), Math.cos(a) * R], look: [CX - 1, 1.0, 0] }; });
+  dir.follow(T0(2), (t, u) => { const a = lerp(-0.5, 1.6, u), R = lerp(19, 12, u); return { pos: [CX + 2 + Math.sin(a) * R, lerp(5, 2.4, u), Math.cos(a) * R], look: [CX - 1, 1.0, 0] }; });
   // S3: storm — low, the dune pushes in from the left
   dir.follow(T0(3), (t, u) => ({ pos: seg([CX + 24, 2.2, 20], [CX + 18, 4.0, 14], ease.inOut(u)), look: seg([CX - 2, 1.5, 2], [CX - 10, 3.0, 0], ease.inOut(u)) }));
   // S4: town rises — high crane descending onto the main street
@@ -599,7 +603,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const along = lerp(-6, 7, ease.inOut(u)), dist = lerp(18, 7, ease.inOut(u));
     return { pos: [c.x + fwd[0] * dist + side[0] * along, lerp(5, 2.8, u), c.z + fwd[1] * dist + side[1] * along], look: [c.x + side[0] * along * 0.7 + fwd[0] * 4, lerp(4.0, 2.2, u), c.z + side[1] * along * 0.7 + fwd[1] * 4] }; });
   // S10: X-ray gag
-  dir.follow(T0(10), (t, u) => { const a = lerp(0.75, -0.45, ease.inOut(u)), R = lerp(4.4, 3.4, u); return { pos: [XR.x + Math.sin(a) * R, lerp(1.7, 1.15, u), Math.cos(a) * R], look: [XR.x + lerp(0.5, -0.5, u), 1.0, 0] }; }, 0.8);
+  dir.follow(T0(10), (t, u) => { const a = lerp(1.1, -0.7, ease.inOut(u)), R = lerp(4.6, 3.3, u); return { pos: [XR.x + Math.sin(a) * R, lerp(1.9, 1.15, u), Math.cos(a) * R], look: [XR.x + lerp(0.6, -0.6, u), 1.0, 0] }; }, 1.0);
   // S11: hall interior dolly
   dir.follow(T0(11), (t, u) => ({ pos: seg([HI.x - 10, 3.4, HI.z - 4.2], [HI.x - 4.5, 2.6, HI.z - 2.6], ease.inOut(u)), look: seg([HI.x + 6, 2.0, HI.z + 0.5], [HI.x + 7, 1.0, HI.z + 4.0], ease.inOut(u)) }));
   // S12–S13: busy street with the tram, then crane up and look south
