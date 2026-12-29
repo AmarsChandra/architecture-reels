@@ -1,0 +1,23 @@
+{
+  "title": "Feels So Good",
+  "artist": "Chuck Mangione",
+  "label": "A&M",
+  "year": "1977",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/548725882",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "1986-06-30",
+  "target": [
+    6726,
+    1609
+  ]
+}
