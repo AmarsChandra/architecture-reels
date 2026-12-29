@@ -407,38 +407,38 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S1 naive: piers shoot up, straight deck drops in
     .add({ t0: T0(1), from: { pos: [115, -30, 75], look: [10, -18, 0] }, to: { pos: [85, -18, 62], look: [-20, -10, 0] }, push: 0.05, drift: 0.15 })
     // S2 joint at the west end: close, low over the deck end
-    .add({ t0: T0(2), from: { pos: [-HALF + 9, 7.5, 9], look: [-HALF - 1.5, -0.5, 0] }, to: { pos: [-HALF + 6, 5.5, 7], look: [-HALF - 1.5, -1, 0] }, push: 0.05, drift: 0.35 })
+    .follow(T0(2), (t, u) => { const a = lerp(-0.95, 0.95, u), r = lerp(12, 9, u); return { pos: [-HALF - 1 + Math.cos(a) * r, 6.2, Math.sin(a) * r], look: [-HALF - 1, -1, 0] }; }, 56)
     // S3 top view: bends into the curve
     .add({ t0: T0(3), orbit: { center: [0, -40, 40], radius: 170, radius2: 140, height: 430, height2: 400, a0: 0.2, a1: -0.25, lookY: 0 }, push: 0, drift: 0 })
     // S4 bows sideways, ends lock: along the deck from above the west end
     .add({ t0: T0(4), from: { pos: [-HALF - 25, 34, 120], look: [-80, -10, -15] }, to: { pos: [-HALF + 20, 26, 105], look: [-40, -8, -10] }, push: 0.05, drift: 0.12 })
     // S5 under the long span, deck sags
-    .add({ t0: T0(5), from: { pos: [-70, -34, 34], look: [-30, -6, 0] }, to: { pos: [40, -28, 30], look: [70, -6, 0] }, ease: ease.inOut, push: 0, drift: 0.1 })
+    .add({ t0: T0(5), from: { pos: [-100, -34, 32], look: [-60, -6, 0] }, to: { pos: [60, -27, 30], look: [95, -6, 0] }, ease: ease.linear, push: 0, drift: 0.1 })
     // S6 tall towers loom, then shrink and fork
-    .add({ t0: T0(6), from: { pos: [p3.x + 70, 12, p3.z + 95], look: [p3.x, 30, p3.z] }, to: { pos: [p3.x + 42, 6, p3.z + 60], look: [p3.x, 4, p3.z] }, push: 0.05, drift: 0.25 })
+    .add({ t0: T0(6), from: { pos: [p3.x + 80, -2, p3.z + 85], look: [p3.x, 28, p3.z] }, to: { pos: [p3.x + 30, 10, p3.z + 38], look: [p3.x, 4, p3.z] }, ease: ease.linear, push: 0, drift: 0.8 })
     // S7 cables grow, deck slims: close at pier 2 pylon
-    .follow(T0(7), (t, u) => { const a = at3(-76 + lerp(34, 22, u), 20, lerp(9, 5, u)); return { pos: a, look: at3(-76, 0, 5) }; }, 56)
+    .follow(T0(7), (t, u) => { const f = frame(-76, 1), a = lerp(-1.0, 0.5, u), r = lerp(26, 19, u); return { pos: [f.x + (f.nx * Math.cos(a) + f.dx * Math.sin(a)) * r, lerp(10, 5, u), f.z + (f.nz * Math.cos(a) + f.dz * Math.sin(a)) * r], look: [f.x, 5, f.z] }; }, 56)
     // S8 tilt down from the deck to the river
     .add({ t0: T0(8), from: { pos: [40, 4, 70], look: [10, -4, 25] }, to: { pos: [44, -50, 72], look: [12, -58, 30] }, ease: ease.inOut, push: 0, drift: 0.2 })
     // S9 tunnel site at the east end
-    .follow(T0(9), (t, u) => ({ pos: at3(HALF - lerp(40, 22, u), 10, lerp(9, 6, u)), look: PORT_LOOK }), 56)
+    .follow(T0(9), (t, u) => ({ pos: at3(HALF - lerp(80, 24, u), lerp(14, 8, u), lerp(10, 6, u)), look: PORT_LOOK }), 56)
     // S10 dump trucks over the curve
     .follow(T0(10), (t, u) => { const s = truckS(0, t); return { pos: at3(s - 13, 3.2, 6.5), look: at3(s + 12, -2.3, 1.2) }; }, 56)
     // S11 Gus curling, camera alongside
-    .follow(T0(11), (t, u) => { const s = stoneS(t); return { pos: at3(s - 3.8, LAT + 3.6, 1.45), look: at3(s + 1.2, LAT, 1.9) }; }, 54)
+    .follow(T0(11), (t, u) => { const s = (stoneS(t) + gusS(t)) / 2, f = frame(s, 1), a = lerp(-1.45, 0.65, u), r = 4.8; return { pos: [f.x + f.nx * LAT + (f.nx * Math.cos(a) - f.dx * Math.sin(a) * -1) * r, 1.45, f.z + f.nz * LAT + (f.nz * Math.cos(a) + f.dz * Math.sin(a)) * r], look: [f.x + f.nx * LAT, 1.5, f.z + f.nz * LAT] }; }, 54)
     // S12 Gus overtakes and waits
-    .follow(T0(12), (t, u) => ({ pos: at3(lerp(-13.5, -10.5, u), LAT + lerp(2.6, 2.0, u), 1.3), look: at3(-3, LAT, 1.6) }), 50)
+    .follow(T0(12), (t, u) => { const f = frame(-7, 1), a = lerp(-1.35, -0.5, u), r = lerp(8.5, 7.5, u); return { pos: [f.x + f.nx * LAT + (f.nx * Math.cos(a) + f.dx * Math.sin(a)) * r, 1.4, f.z + f.nz * LAT + (f.nz * Math.cos(a) + f.dz * Math.sin(a)) * r], look: [f.x + f.nx * LAT, 1.4, f.z + f.nz * LAT] }; }, 52)
     // S13 finale: follow a car toward the tunnel
     .follow(T0(13), (t, u) => { const s = lerp(60, 225, u); return { pos: at3(s - 14, 0, 6), look: at3(s + 20, -1, 1) }; }, 56)
     // S14 wide golden aerial
-    .add({ t0: T0(14), from: { pos: [-120, 30, 190], look: [10, -12, 0] }, to: { pos: [-60, 22, 170], look: [30, -10, 0] }, push: 0.06, drift: 0.12 })
+    .add({ t0: T0(14), from: { pos: [-160, 32, 210], look: [0, -12, 0] }, to: { pos: [-40, 16, 150], look: [40, -10, 0] }, ease: ease.linear, push: 0, drift: 0.4 })
     // S15 hero from below, the forks against the sky
-    .add({ t0: T0(15), from: { pos: [150, -6, 150], look: [10, -4, 0] }, to: { pos: [115, -2, 120], look: [0, 0, 0] }, push: 0.05, drift: 0.15 })
+    .add({ t0: T0(15), from: { pos: [170, -6, 160], look: [10, -4, 0] }, to: { pos: [95, 4, 100], look: [0, 0, 0] }, ease: ease.linear, push: 0, drift: 0.4 })
     // S16 Gus on the deck, camera eases toward him
     .follow(T0(16), (t, u) => {
-      const a = lerp(-0.55, -0.25, ease.cruise(u)), r = lerp(9.2, 8.6, u), c = V(GF);
+      const a = lerp(-1.35, -0.15, u), r = lerp(9.2, 8.1, u), c = V(GF);
       const pos = [c.x - fG.nx * Math.cos(a) * r + fG.dx * Math.sin(a) * r, 2.0, c.z - fG.nz * Math.cos(a) * r + fG.dz * Math.sin(a) * r];
-      return { pos, look: [c.x, 3.4, c.z] };
+      return { pos, look: [c.x, 3.6, c.z] };
     }, 50);
   dir.punch([at(/^five$/i, T0(3)), T0(4) + 1.4, at(/^one$/i, T0(5)), at(/^fifteen/i, T0(6)), at(/^sixty/i, T0(8)), at(/^nineteen/i, T0(9)), at(/^seven/i, T0(10)), T0(12) + 0.7, at(/^two$/i, T0(13)), at(/^five$/i, T0(14)), T0(15) + 0.4].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

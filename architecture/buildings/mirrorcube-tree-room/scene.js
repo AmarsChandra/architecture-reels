@@ -115,7 +115,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const heroHut = makeHut(scene, true); heroHut.visible = false;
 
   // ---------------- the Mirrorcube ----------------
-  const cubeCamRT = new THREE.WebGLCubeRenderTarget(256, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+  const cubeCamRT = new THREE.WebGLCubeRenderTarget(512, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
   const cubeCam = new THREE.CubeCamera(0.5, 1200, cubeCamRT); cubeCam.position.set(0, CY, 0); scene.add(cubeCam);
   const cubeG = new THREE.Group(); cubeG.position.set(0, CB, 0); scene.add(cubeG);
   const liningG = new THREE.Group(); cubeG.add(liningG);

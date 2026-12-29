@@ -31,7 +31,7 @@
    "visual": "camera drops to the water line, the lake drains away to show an old river valley, label MAN-MADE"
   },
   {
-   "text": "It was made by damming a river more than six hundred years ago, long before your palace.",
+   "text": "It was made by damming a river over six hundred years ago, long before your palace.",
    "visual": "a stone dam rises across the valley at the end of the lake, water fills back in behind it, label 600+ YEARS"
   },
   {
@@ -76,7 +76,8 @@
   },
   {
    "text": "And that, my friend, is how you design the Lake Palace in Udaipur.",
-   "visual": "golden-hour hero shot rising over the palace on the lake, title label"
+   "visual": "golden-hour hero shot rising over the palace on the lake, title label",
+   "say": "And that, my friend, is how you design the Lake Palace in Oo-dye-poor."
   },
   {
    "text": "Follow, and Gus picks the next building.",

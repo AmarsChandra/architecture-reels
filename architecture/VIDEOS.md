@@ -1,6 +1,6 @@
 # All videos
 
-521 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+522 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -26,6 +26,7 @@
 | [Amphibious houses at Maasbommel](videos/maasbommel-amphibious-houses.mp4) | Maasbommel (Gelderland), on the river Maas / Meuse | 2005 | 82 s | [source](buildings/maasbommel-amphibious-houses/) |
 | [Angkor Wat](videos/angkor-wat.mp4) | Siem Reap | c. 1113-1150 | 79 s | [source](buildings/angkor-wat/) |
 | [Anji Bridge (Zhaozhou Bridge)](videos/anji-bridge.mp4) | Zhao County, Hebei | 605 | 79 s | [source](buildings/anji-bridge/) |
+| [Aqua Tower](videos/aqua-tower-chicago.mp4) | Chicago (Lakeshore East), Illinois, USA | 2009 | 80 s | [source](buildings/aqua-tower-chicago/) |
 | [Aqueduct of Segovia](videos/segovia-aqueduct.mp4) | Segovia | late 1st or early 2nd century AD | 80 s | [source](buildings/segovia-aqueduct/) |
 | [Arecibo Telescope](videos/arecibo-telescope.mp4) | Arecibo, Puerto Rico | 1963 | 80 s | [source](buildings/arecibo-telescope/) |
 | [Ark Encounter](videos/ark-encounter.mp4) | Williamstown, Kentucky, USA | 2016 | 73 s | [source](buildings/ark-encounter/) |
