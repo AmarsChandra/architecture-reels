@@ -49,7 +49,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rT = rng(8);
     for (let n = 0; n < 80; n++) palm(kit, scene, [-420 + n * 5.2 + rT() * 2, 0, 80 + rT() * 12], 0.8 + rT() * 0.6, n + 3);
   for (let n = 0; n < 30; n++) palm(kit, scene, [60 + n * 9 + rT() * 3, 0, 80 + rT() * 12], 0.8 + rT() * 0.6, n + 90);
-  for (let x = -420; x < -30; x += 9) { kit.rod(scene, [x, 0, 74], [x, 4.5, 74], 0.12, 0x3a3f47); kit.box(scene, [0.9, 0.3, 0.5], 0xfff3c4, [x, 4.5, 74]); }
+  for (let x = -420; x < -30; x += 6) { kit.rod(scene, [x, 0, 74], [x, 4.5, 74], 0.12, 0x3a3f47); kit.box(scene, [0.9, 0.3, 0.5], 0xfff3c4, [x, 4.5, 74]); }
   const promCrowd = kit.crowd(scene, 70, [-420, 72, -40, 78], 0, 12);
   const cars = [];
   for (let n = 0; n < 16; n++) cars.push({ c: kit.car(scene, [0, 0.05, 97 + (n % 2) * 5], P.cars[n % P.cars.length], n % 2 ? Math.PI : 0), x0: n * 67, v: n % 2 ? -14 : 12 });
@@ -181,8 +181,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const bubOoh = kit.bubble(scene, 'Ooh!', [2.8, FY + 2.5, FZ + 0.9], 0.75); bubOoh.visible = false;
   const bubHey = kit.bubble(scene, 'Hey!', [-2.2, FY + 1.6, FZ + 0.7], 0.7); bubHey.visible = false;
   // tall ship that sails through the framed view (direction from the shot's mid camera through the frame)
-  const gagCam0 = V([2.4, 12.2, -13.8]), gagCam1 = V([-1.6, 12.0, -15.4]);
-  const gagMid = gagCam0.clone().lerp(gagCam1, 0.78), fC = V([0, FCY, FZ]);
+  const gagCamAt = u => { const a = lerp(-0.85, 0.5, u), r = lerp(7.6, 6.4, u); return V([Math.sin(a) * r, lerp(12.4, 12.1, u), FZ + Math.cos(a) * r]); };
+  const gagMid = gagCamAt(0.8), fC = V([0, FCY, FZ]);
   const rayD = fC.clone().sub(gagMid).normalize();
   const shipBase = gagMid.clone().addScaledVector(rayD, 210);
   const ship = sailboat(kit, scene, 34, 0x7a4a2e, 0xffffff); ship.visible = false;
@@ -190,7 +190,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- ending Gus ----------------
   const GF = V([7.5, 0.08, 21.0]);
-  const gusF = kit.pigeon(scene, 2.0); gusF.visible = false;
+  const gusF = kit.pigeon(scene, 2.2); gusF.visible = false;
   const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 1.0); bubNext.visible = false;
   let finalCam = null;
 
@@ -319,19 +319,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir
     // S0 hook: race along the palm promenade, then swing out to the headland
     .follow(0, (t, u) => {
-      const k = sm(0.62, 1, u), x = lerp(-330, -70, Math.min(1, u / 0.8)) + 30 * k;
-      const pos = [x, lerp(4.2, 16, k), lerp(76.5, 48, k)];
+      const k = sm(0.62, 1, u), x = lerp(-410, -70, Math.min(1, u / 0.8)) + 30 * k;
+      const pos = [x, lerp(3.4, 16, k), lerp(77.2, 48, k)];
       const look = [lerp(x + 40, 0, k), lerp(-2.5, 4, k), lerp(70, 0, k)];
       return { pos, look };
     }, 62)
     // S1 big box grows: swing round it from the bay
-    .follow(T0(1), orbitF([0, 0, 0], 66, 56, -2.3, -3.4, 2, 24, 8), 56)
+    .follow(T0(1), orbitF([0, 0, 0], 74, 62, -1.9, -3.7, 1, 22, 8), 58)
     // S2 from the square: a wall
     .follow(T0(2), (t, u) => ({ pos: [lerp(16, -10, u), 2.4, lerp(60, 56, u)], look: [lerp(6, -6, u), 7, 20] }), 56)
     // S3 squeeze into a stem
     .follow(T0(3), orbitF([0, 0, 0], 58, 20, 0.9, -0.5, 22, 6, 4), 54)
     // S4 tiny hut wobbles
-    .follow(T0(4), orbitF([0, 0, 0], 18, 13, 0.2, 1.7, 4, 9, 6), 54)
+    .follow(T0(4), orbitF([0, 0, 0], 17, 12.5, -0.2, 2.0, 4, 9, 6), 56)
     // S5-S6 the bowl blooms, then the 50 m rim
     .follow(T0(5), orbitF([0, 0, 0], 34, 76, -1.3, 0.9, 2, 22, 9, 11), 56)
     // S7 under the bowl, view slides out underneath
@@ -351,18 +351,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S12 roof lifts, look down into the gallery
     .follow(T0(12), orbitF([0, 0, 0], 40, 29, 0.2, 1.9, 48, 36, 9), 56)
     // S13 inside, looking out at the bay
-    .follow(T0(13), (t, u) => ({ pos: [lerp(8, -6, u), 12.2, lerp(-13, -17.5, u)], look: [lerp(-24, -60, u), lerp(9, 4, u), lerp(-70, -140, u)] }), 58)
+    .follow(T0(13), (t, u) => ({ pos: [lerp(11, -9, u), 12.2, lerp(-11.5, -17, u)], look: [lerp(-24, -60, u), lerp(9, 4, u), lerp(-70, -140, u)] }), 58)
     // S14-S15 Gus' masterpiece
-    .follow(T0(14), (t, u) => { const p = gagCam0.clone().lerp(gagCam1, u); return { pos: p.toArray(), look: [lerp(0.8, -0.3, u), lerp(11.4, 11.3, u), FZ] }; }, 50)
+    .follow(T0(14), (t, u) => ({ pos: gagCamAt(u).toArray(), look: [lerp(-0.8, 0.2, u), 11.35, FZ] }), 52)
     // S16 grand finale: rise alongside
-    .follow(T0(16), orbitF([0, 0, 0], 60, 48, 0.5, 1.6, 1, 28, 10), 56)
+    .follow(T0(16), orbitF([0, 0, 0], 58, 46, 0.1, 1.9, 1, 28, 10), 56)
     // S17 golden hero from the bay
-    .follow(T0(17), orbitF([0, 0, 0], 78, 64, -2.0, -2.75, 1, 10, 15, 16), 54)
+    .follow(T0(17), orbitF([0, 0, 0], 66, 54, -1.7, -3.0, 1, 12, 15, 16), 56)
     // S18 Gus by the pool, camera moves in alongside
     .follow(T0(18), finalCam = (t, u) => {
-      const a = lerp(0.95, 0.3, u), r = lerp(13.8, 12.8, u);
+      const a = lerp(1.15, 0.05, u), r = lerp(13.9, 12.7, u);
       const pos = [GF.x + Math.sin(a) * r, GF.y + lerp(3.0, 2.8, u), GF.z + Math.cos(a) * r];
-      return { pos, look: [GF.x, GF.y + 5.1, GF.z] };
+      return { pos, look: [GF.x, GF.y + 5.7, GF.z] };
     });
 
   const nums = [/^9$/, /^50/, /^98/, /^60/, /^1996/, /^16/].map(re => at(re)).filter(x => x != null);

@@ -1,6 +1,6 @@
 # All videos
 
-527 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+528 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -367,6 +367,7 @@
 | [Peterhof fountains (Lower Park water system)](videos/peterhof-fountains.mp4) | Saint Petersburg (Peterhof) | 1721 | 80 s | [source](buildings/peterhof-fountains/) |
 | [Petronas Towers](videos/petronas-towers.mp4) | Kuala Lumpur | 1998 | 80 s | [source](buildings/petronas-towers/) |
 | [Phaeno Science Center](videos/phaeno-science-center.mp4) | Wolfsburg | 2005 | 75 s | [source](buildings/phaeno-science-center/) |
+| [Phillips Exeter Academy Library (Class of 1945 Library)](videos/exeter-library.mp4) | Exeter, New Hampshire | 1971 | 81 s | [source](buildings/exeter-library/) |
 | [Piano House (Piano and Violin Building)](videos/piano-house.mp4) | Huainan, Anhui, China | 2007 | 64 s | [source](buildings/piano-house/) |
 | [Pickle Barrel House](videos/pickle-barrel-house.mp4) | Grand Marais, Michigan, USA | 1926 | 67 s | [source](buildings/pickle-barrel-house/) |
 | [Pigeon towers (dovecotes, borj-e kabutar) of Isfahan](videos/isfahan-pigeon-towers.mp4) | Isfahan | mostly Safavid era (c. 16th-17th century), with later towers | 80 s | [source](buildings/isfahan-pigeon-towers/) |

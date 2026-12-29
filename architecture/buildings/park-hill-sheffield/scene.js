@@ -30,11 +30,23 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // terrain: strip mesh, re-shaped when K changes
   const terrGeo = new THREE.PlaneGeometry(1600, 1000, 320, 2); terrGeo.rotateX(-Math.PI / 2);
-  const terrain = new THREE.Mesh(terrGeo, kit.mat(0x8fb86a)); terrain.receiveShadow = true; scene.add(terrain);
+  const grassTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const rr = rng(77);
+    g.fillStyle = '#8fb86a'; g.fillRect(0, 0, 256, 256);
+    for (let n = 0; n < 60; n++) { g.fillStyle = rr() < 0.5 ? 'rgba(70,110,50,0.35)' : 'rgba(190,215,140,0.35)'; g.beginPath(); g.arc(rr() * 256, rr() * 256, 10 + rr() * 30, 0, 7); g.fill(); }
+    for (let n = 0; n < 900; n++) { g.fillStyle = rr() < 0.5 ? 'rgba(50,90,40,0.6)' : 'rgba(220,235,170,0.5)'; g.fillRect(rr() * 256, rr() * 256, 2 + rr() * 3, 2 + rr() * 3); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1600 / 14, 1000 / 14); t.anisotropy = 4; return t; })();
+  const terrain = new THREE.Mesh(terrGeo, new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.95 })); terrain.receiveShadow = true; scene.add(terrain);
+  const inTerr = b => (b.x > -132 && b.x < 132 && b.z > -56 && b.z < 56 ? 1 : 0);
+  const bushL = []; { const rb = rng(12); for (let n = 0; n < 900; n++) { const x = -300 + rb() * 460, z = -260 + rb() * 520; if (Math.abs(z - 0) < 9 && x > -142 && x < 132) continue; if (Math.abs(z + 57) < 9 && x > -115 && x < 70) continue; bushL.push({ x, z, s: 0.6 + rb() * 1.3, c: rb() }); } }
+  bushL.sort((p, q) => (inTerr(p) - inTerr(q)));
+  const nOut = bushL.filter(b => !inTerr(b)).length;
+  const bushes = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), kit.mat(0xffffff), bushL.length); bushes.castShadow = true; bushes.receiveShadow = true; scene.add(bushes);
+  bushL.forEach((b, i) => bushes.setColorAt(i, col.set(b.c < 0.33 ? 0x5f9a48 : b.c < 0.66 ? 0x76ac55 : 0x4e8a42)));
   const tPos = terrGeo.attributes.position;
   let lastK = -1;
   const shapeTerrain = () => { if (Math.abs(K - lastK) < 1e-4) return; lastK = K;
-    for (let i = 0; i < tPos.count; i++) tPos.setY(i, G(tPos.getX(i)) - 0.02); tPos.needsUpdate = true; terrGeo.computeVertexNormals(); };
+    for (let i = 0; i < tPos.count; i++) tPos.setY(i, G(tPos.getX(i)) - 0.02); tPos.needsUpdate = true; terrGeo.computeVertexNormals();
+    bushL.forEach((b, i) => { _o.position.set(b.x, G(b.x) + 0.3 * b.s, b.z); _o.rotation.set(0, b.c * 6, 0); _o.scale.set(b.s * 1.2, b.s * 0.8, b.s); _o.updateMatrix(); bushes.setMatrixAt(i, _o.matrix); }); bushes.instanceMatrix.needsUpdate = true; bushes.instanceColor.needsUpdate = true; };
   shapeTerrain();
   // the city below (+x), road at the foot of the hill
   kit.box(scene, [900, 0.06, 1000], 0x9a9a94, [600, 0.0, 0]);
@@ -58,12 +70,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 70; n++) { const x = -150 + r0() * 290, z = n % 3 === 0 ? -40 - r0() * 6 : 22 + r0() * 140; if (z > 20 && z < 40 && x > 80 && x < 120) continue;
     const tr = kit.tree(scene, [x, 0, z], 1.6 + r0() * 1.2); hillTrees.push(tr); }
   for (let n = 0; n < 40; n++) { const x = -150 + r0() * 290, z = -75 - r0() * 120; hillTrees.push(kit.tree(scene, [x, 0, z], 1.6 + r0() * 1.2)); }
+  on(t => { bushes.count = t < T0(3) ? nOut : bushL.length; });
   on(() => { plateau.position.y = 27 * K; hillTrees.forEach(tr => (tr.position.y = G(tr.position.x))); });
 
   // ---------------- S0-S2: back-to-back terraces ----------------
   const terr = new THREE.Group(); scene.add(terr);
   const RZ = [-44, -22, 0, 22, 44], TX0 = -126, TX1 = 126, HWD = 5;
-  kit.box(terr, [270, 0.06, 120], 0x6f6a64, [0, 0.0, 0]);
+  { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const rr = rng(5);
+    g.fillStyle = '#4a4744'; g.fillRect(0, 0, 128, 128);
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const v = 105 + Math.floor(rr() * 40); g.fillStyle = `rgb(${v},${v - 4},${v - 9})`; g.fillRect(x * 16 + (y % 2) * 8 + 1, y * 16 + 1, 14, 14); }
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(270 / 2.4, 120 / 2.4); tx.anisotropy = 4;
+    kit.box(terr, [270, 0.06, 120], 0, [0, 0.0, 0], { material: new THREE.MeshStandardMaterial({ map: tx, roughness: 0.9 }) }); }
   { const bodies = [], roofs = [], chims = [], pots = [], doors = [], wins = [], steps = [], sills = [];
     const BR = [0x7a4a3a, 0x8a5440, 0x6e4636, 0x93604a, 0x7f5a48];
     RZ.forEach((zr, ri) => {
@@ -202,7 +219,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const L = []; for (let a = 0; a < 5; a++) for (let b = 0; b < 3; b++) L.push({ p: [-1.3 + a * 0.36, 0.75, -0.36 + b * 0.36], s: [1, 1, 1] });
     instGeo(float, new THREE.CylinderGeometry(0.08, 0.08, 0.34, 8), kit.mat(0xffffff), L, false); }
   const fWheels = []; for (const [dx, dz] of [[1.0, 0.55], [-1.1, 0.55], [1.0, -0.55], [-1.1, -0.55]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.14, 10), kit.mat(0x222222)); w.rotation.x = Math.PI / 2; w.position.set(dx, 0.22, dz); float.add(w); fWheels.push(w); }
-  const floatX = t => lerp(-26, -8, clamp((t - T0(5)) / D(5)));
+  const floatX = t => lerp(-32, -6, clamp((t - T0(5)) / D(5)));
 
   // weeds + plaque (decline)
   const weeds = new THREE.Group(); scene.add(weeds); weeds.visible = false;
@@ -411,25 +428,25 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir
     // S0-S1 hook: fast low run down a terrace street, then lift over the roofs
     .follow(0, (t) => {
-      if (t < T0(1)) { const u = t / T0(1), x = lerp(118, -12, u);
+      if (t < T0(1)) { const u = t / T0(1), x = lerp(132, -18, u);
         return { pos: [x, 1.9 + 0.25 * Math.sin(u * 20) + 1.2 * u, 13.6], look: [x - 11, 2.6, 7.2] }; }
-      const u = clamp((t - T0(1)) / D(1)), e = ease.inOut(u), x = lerp(-12, -40, u);
-      return { pos: [x, lerp(3.1, 21, e), lerp(13.6, 2, e)], look: [x - 16, lerp(2.6, 6, e), lerp(7.2, -26, e)] };
+      const u = clamp((t - T0(1)) / D(1)), e = ease.inOut(u), x = lerp(-18, -52, u);
+      return { pos: [x, lerp(3.4, 21, e), lerp(13.6, 2, e)], look: [x - 16, lerp(2.6, 6, e), lerp(7.2, -26, e)] };
     }, { fov: 62 })
     // S2 slab rises as the terraces sink
-    .add({ t0: T0(2), orbit: { center: [0, 0, 0], radius: 150, radius2: 120, height: 34, height2: 40, a0: 0.75, a1: 0.35, lookY: 18 }, push: 0, drift: 0, fov: 55 })
+    .add({ t0: T0(2), orbit: { center: [-10, 0, 0], radius: 92, radius2: 66, height: 22, height2: 34, a0: 1.15, a1: 0.25, lookY: 16 }, push: 0, drift: 0, fov: 55 })
     // S3 inside the corridor
-    .follow(T0(3), (t, u) => { const x = lerp(-22, 2, u); return { pos: [x, 1.65, -760 + 0.35 * Math.sin(u * 3)], look: [x + 9, 1.35, -760.2] }; }, { fov: 70 })
+    .follow(T0(3), (t, u) => { const x = lerp(-27, 7, u); return { pos: [x, 1.65, -760 + 0.35 * Math.sin(u * 3)], look: [x + 9, 1.35, -760.2] }; }, { fov: 70 })
     // S4 deck 4 opens: camera close along the facade
     .follow(T0(4), (t, u) => { const x = lerp(-40, -22, u); return { pos: [x, lerp(17, 14.4, u), lerp(24, 13, ease.inOut(u))], look: [x + 9, 13.2, 3] }; }, { fov: 55 })
     // S5 milk float on the deck, camera retreating ahead of it
-    .follow(T0(5), (t, u) => { const fx = floatX(t); return { pos: [fx + lerp(6.5, 5.0, u), 14.1, 3.6], look: [fx, 13.0, 2.9] }; }, { fov: 62 })
+    .follow(T0(5), (t, u) => { const fx = floatX(t); return { pos: [fx + lerp(10, 4.2, u), 14.1, 3.7], look: [fx, 13.0, 2.9] }; }, { fov: 62 })
     // S6-S7 all decks open, then two of three close
-    .follow(T0(6), (t) => { const u = clamp((t - T0(6)) / (T0(8) - T0(6))); return { pos: [lerp(30, -10, u), lerp(16, 24, u), lerp(52, 44, u)], look: [lerp(-15, -45, u), 18, 0] }; }, { fov: 55 })
+    .follow(T0(6), (t) => { const u = clamp((t - T0(6)) / (T0(8) - T0(6))); return { pos: [lerp(40, -30, u), lerp(16, 24, u), lerp(44, 36, u)], look: [lerp(-5, -60, u), 18, 0] }; }, { fov: 55 })
     // S8 aerial: second block rises, windows light up
-    .follow(T0(8), (t, u) => ({ pos: [lerp(80, 50, u), lerp(70, 62, u), lerp(110, 85, u)], look: [lerp(-30, -20, u), 14, -24] }), { fov: 55 })
+    .follow(T0(8), (t, u) => ({ pos: [lerp(70, 20, u), lerp(46, 40, u), lerp(68, 50, u)], look: [lerp(-25, -45, u), 14, -24] }), { fov: 55 })
     // S9-S10 the hill tilts in; level roof line
-    .follow(T0(9), (t) => { const u = clamp((t - T0(9)) / (T0(11) - T0(9))); return { pos: [lerp(162, 150, u), lerp(10, 22, u), lerp(62, 50, u)], look: [lerp(-20, -40, u), lerp(16, 24, u), 0] }; }, { fov: 55 })
+    .follow(T0(9), (t) => { const u = clamp((t - T0(9)) / (T0(11) - T0(9))); const x = lerp(150, 30, u); return { pos: [x, lerp(8, 30, u), lerp(34, 40, u)], look: [x - 45, lerp(16, 26, u), 0] }; }, { fov: 55 })
     // S11 glide down the facade from the top of the hill to the bottom
     .follow(T0(11), (t, u) => { const e = ease.inOut(u), x = lerp(-150, 105, u * 0.92 + e * 0.08); const g = Gk(x, 1); return { pos: [x, (g + ROOF) / 2 + 6, 52], look: [x + 8, (g + ROOF) / 2 + 1, 4] }; }, { fov: 58 })
     // S12 decks glow and meet the hill (from uphill)
@@ -441,11 +458,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S15 Gus on the deck
     .follow(T0(15), (t, u) => { const x = gusX(t); return { pos: [x + lerp(3.6, 3.0, u), GY + 1.35, 4.35], look: [x + 0.2, GY + 1.15, GZ - 0.2] }; }, { fov: 52 })
     // S16 decline: wide oblique from the foot of the hill
-    .follow(T0(16), (t, u) => ({ pos: [lerp(150, 132, u), lerp(26, 32, u), lerp(85, 66, u)], look: [lerp(40, 30, u), 22, 0] }), { fov: 55 })
+    .follow(T0(16), (t, u) => ({ pos: [lerp(125, 70, u), lerp(18, 26, u), lerp(30, 26, u)], look: [lerp(95, 40, u) - 30, 20, 0] }), { fov: 55 })
     // S17 renovation: medium front view
-    .follow(T0(17), (t, u) => ({ pos: [lerp(38, 8, u), lerp(24, 28, u), lerp(44, 38, u)], look: [lerp(14, -6, u), 24, 0] }), { fov: 58 })
+    .follow(T0(17), (t, u) => ({ pos: [lerp(50, -5, u), lerp(22, 28, u), lerp(32, 28, u)], look: [lerp(30, -20, u), 23, 0] }), { fov: 58 })
     // S18-S19 golden hour: low on the hillside, rising into a hero orbit
-    .follow(T0(18), (t) => { const u = clamp((t - T0(18)) / (T0(20) - T0(18))), e = ease.inOut(u); const a = lerp(0.95, 0.15, u), r = lerp(95, 230, e);
+    .follow(T0(18), (t) => { const u = clamp((t - T0(18)) / (T0(20) - T0(18))), e = ease.inOut(u); const a = lerp(1.15, -0.55, u), r = lerp(70, 175, e);
       return { pos: [Math.sin(a) * r, lerp(14, 70, e), 5 + Math.cos(a) * r], look: [lerp(10, -10, u), lerp(24, 18, u), lerp(0, -20, u)] }; }, { fov: 55 })
     // S20 Gus on the wall, camera gliding alongside
     .follow(T0(20), (t, u) => {

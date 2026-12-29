@@ -359,7 +359,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     rivets.visible = t >= T0(14); if (t >= T0(14) && t < T0(15) + 0.1) setRivets(t, tRiv); else if (t >= T0(15) && !rivets.userData.done) { setRivets(t, null); rivets.userData.done = true; }
     // new house storeys
     const houseOn = t >= T0(5);
-    storeys.forEach((g, k) => { const s = !houseOn ? 0 : prog(t, tSlide + k * 0.7, 1.3, ease.out); g.visible = houseOn; g.position.z = (1 - s) * 30; g.position.y = (1 - s) * 1.5 * Math.sin(s * Math.PI); });
+    storeys.forEach((g, k) => { const s = !houseOn ? 0 : prog(t, tSlide + k * 0.7, 1.3, ease.out); g.visible = houseOn; g.position.x = (1 - s) * 32; g.position.y = (1 - s) * 1.5 * Math.sin(s * Math.PI); });
     // clear glass (S5-S6) -> glass blocks (S7 on); front blocks hidden for the cutaway (S9-S14)
     const cut = t >= T0(9) && t < T0(15);
     const frontOn = t >= T0(7) && !cut, backOn = t >= T0(8);
