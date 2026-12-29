@@ -1,0 +1,113 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You must measure
+Dialogue: 0,0:00:00.50,0:00:01.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The stars better
+Dialogue: 0,0:00:01.24,0:00:02.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Than anyone alive
+Dialogue: 0,0:00:02.16,0:00:04.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In 1420 Samarkand
+Dialogue: 0,0:00:04.26,0:00:05.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Without a telescope
+Dialogue: 0,0:00:05.70,0:00:06.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:06.06,0:00:06.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:06.44,0:00:07.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a brass
+Dialogue: 0,0:00:07.20,0:00:08.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Quadrant small enough
+Dialogue: 0,0:00:08.12,0:00:09.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To hold
+Dialogue: 0,0:00:09.00,0:00:09.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.98,0:00:10.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On a tool
+Dialogue: 0,0:00:10.44,0:00:11.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That small
+Dialogue: 0,0:00:11.22,0:00:11.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A degree is
+Dialogue: 0,0:00:11.78,0:00:13.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Just millimetres wide
+Dialogue: 0,0:00:13.02,0:00:14.03,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:14.12,0:00:14.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bigger arc
+Dialogue: 0,0:00:14.64,0:00:15.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wider marks
+Dialogue: 0,0:00:15.40,0:00:16.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you give
+Dialogue: 0,0:00:16.00,0:00:16.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Yours a 40
+Dialogue: 0,0:00:16.76,0:00:17.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meter radius
+Dialogue: 0,0:00:17.78,0:00:18.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now each degree
+Dialogue: 0,0:00:18.46,0:00:19.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On the scale
+Dialogue: 0,0:00:19.04,0:00:20.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is about 70
+Dialogue: 0,0:00:20.14,0:00:21.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Centimeters long
+Dialogue: 0,0:00:21.12,0:00:21.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:21.62,0:00:22.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A free-standing arc
+Dialogue: 0,0:00:22.82,0:00:23.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That huge would
+Dialogue: 0,0:00:23.40,0:00:24.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sag and shift
+Dialogue: 0,0:00:24.54,0:00:25.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ruining every reading
+Dialogue: 0,0:00:25.86,0:00:26.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:26.72,0:00:27.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cut a trench
+Dialogue: 0,0:00:27.24,0:00:28.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}11 meters deep
+Dialogue: 0,0:00:28.22,0:00:28.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into a rocky
+Dialogue: 0,0:00:28.90,0:00:29.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hill
+Dialogue: 0,0:00:29.22,0:00:29.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And lay the
+Dialogue: 0,0:00:29.94,0:00:31.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Lower arc inside
+Dialogue: 0,0:00:31.12,0:00:31.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But the arc
+Dialogue: 0,0:00:31.48,0:00:32.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Must run exactly
+Dialogue: 0,0:00:32.44,0:00:33.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}North to south
+Dialogue: 0,0:00:33.20,0:00:34.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So each star
+Dialogue: 0,0:00:34.38,0:00:35.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crosses it at
+Dialogue: 0,0:00:35.04,0:00:35.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Its peak
+Dialogue: 0,0:00:35.80,0:00:36.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus offers his
+Dialogue: 0,0:00:36.38,0:00:37.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Built-in pigeon compass
+Dialogue: 0,0:00:37.50,0:00:38.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To line it
+Dialogue: 0,0:00:38.08,0:00:38.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up
+Dialogue: 0,0:00:38.50,0:00:39.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But it only
+Dialogue: 0,0:00:39.12,0:00:40.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ever points home
+Dialogue: 0,0:00:40.18,0:00:40.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then you line
+Dialogue: 0,0:00:40.58,0:00:41.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The curve with
+Dialogue: 0,0:00:41.22,0:00:42.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Marble walls 51
+Dialogue: 0,0:00:42.46,0:00:43.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Centimeters apart
+Dialogue: 0,0:00:43.38,0:00:44.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And carve in
+Dialogue: 0,0:00:44.44,0:00:45.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every degree
+Dialogue: 0,0:00:45.34,0:00:45.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:45.78,0:00:46.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:46.46,0:00:47.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}On top
+Dialogue: 0,0:00:47.14,0:00:47.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wrap it in
+Dialogue: 0,0:00:47.60,0:00:48.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A round building
+Dialogue: 0,0:00:48.70,0:00:49.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Three storeys high
+Dialogue: 0,0:00:49.56,0:00:50.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And 46 meters
+Dialogue: 0,0:00:50.52,0:00:51.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Across
+Dialogue: 0,0:00:51.20,0:00:51.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:00:51.70,0:00:52.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:00:52.36,0:00:52.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You clock the
+Dialogue: 0,0:00:52.94,0:00:53.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Year at 365
+Dialogue: 0,0:00:53.94,0:00:55.15,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Days
+Dialogue: 0,0:00:55.16,0:00:55.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Six hours
+Dialogue: 0,0:00:55.94,0:00:56.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}10 minutes
+Dialogue: 0,0:00:56.68,0:00:57.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Less than a
+Dialogue: 0,0:00:57.04,0:00:57.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Minute off
+Dialogue: 0,0:00:57.42,0:00:57.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And you chart
+Dialogue: 0,0:00:57.96,0:00:58.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About a thousand
+Dialogue: 0,0:00:58.60,0:00:59.53,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stars
+Dialogue: 0,0:00:59.58,0:01:00.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Nearly all measured
+Dialogue: 0,0:01:00.36,0:01:01.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fresh
+Dialogue: 0,0:01:01.14,0:01:01.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Not copied from
+Dialogue: 0,0:01:01.84,0:01:02.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Old books
+Dialogue: 0,0:01:02.56,0:01:03.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But over the
+Dialogue: 0,0:01:03.04,0:01:03.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Centuries the building
+Dialogue: 0,0:01:03.98,0:01:04.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crumbles away
+Dialogue: 0,0:01:04.78,0:01:05.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And even its
+Dialogue: 0,0:01:05.72,0:01:06.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Exact spot is
+Dialogue: 0,0:01:06.62,0:01:07.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Forgotten
+Dialogue: 0,0:01:07.22,0:01:08.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then in 1908
+Dialogue: 0,0:01:08.44,0:01:09.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}An archaeologist digs
+Dialogue: 0,0:01:09.56,0:01:10.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into the hill
+Dialogue: 0,0:01:10.14,0:01:11.35,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And hits marble
+Dialogue: 0,0:01:11.42,0:01:11.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The arc
+Dialogue: 0,0:01:11.88,0:01:12.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still in its
+Dialogue: 0,0:01:12.68,0:01:13.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trench
+Dialogue: 0,0:01:13.28,0:01:13.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:13.62,0:01:14.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:14.30,0:01:14.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:14.92,0:01:15.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Ulugh
+Dialogue: 0,0:01:15.78,0:01:16.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Beg Observatory in
+Dialogue: 0,0:01:16.98,0:01:17.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Samarkand
+Dialogue: 0,0:01:17.64,0:01:17.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:17.88,0:01:18.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:18.66,0:01:19.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

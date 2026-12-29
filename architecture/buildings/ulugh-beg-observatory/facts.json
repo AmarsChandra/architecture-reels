@@ -1,0 +1,28 @@
+{
+ "building": "Ulugh Beg Observatory",
+ "city": "Samarkand",
+ "architect": "built for the astronomer-ruler Ulugh Beg",
+ "year": 1429,
+ "facts": [
+  {"claim": "Observatory built in the 1420s (construction usually given as 1424-1429) on a hill outside Samarkand", "value": 1420, "source": "https://www.atlasobscura.com/places/ulugh-beg-observatory"},
+  {"claim": "Built in the fourteen twenties (1420s)", "value": 1420, "source": "https://arxiv.org/pdf/1804.08352"},
+  {"claim": "Main instrument: a giant meridian arc (the Fakhri sextant) with a radius of about 40 m (40.04 m; other estimates up to 40.2 m), the largest instrument of its type", "value": 40, "source": "https://mathshistory.st-andrews.ac.uk/DSB/Ulugh_Beg.pdf"},
+  {"claim": "On the arc, one degree corresponds to about 70 cm (70.2 cm; 0.698 m between notches)", "value": 70, "source": "https://mathshistory.st-andrews.ac.uk/DSB/Ulugh_Beg.pdf"},
+  {"claim": "Arc set in a trench about 2 m wide dug into the hill along the meridian (north-south line)", "source": "https://mathshistory.st-andrews.ac.uk/DSB/Ulugh_Beg.pdf"},
+  {"claim": "The lower part of the instrument lay in an 11-metre-deep underground pit", "value": 11, "source": "https://arxiv.org/pdf/1804.08352"},
+  {"claim": "Setting the arc into the solid rock of the hill made it completely stable, reducing errors from the small displacements common in movable instruments", "source": "https://web.astronomicalheritage.org/images/astronomicalheritage.org/thematic-study/ch10cs2.pdf"},
+  {"claim": "Surviving part: two parallel walls faced with marble, 51 cm apart", "value": 51, "source": "https://mathshistory.st-andrews.ac.uk/DSB/Ulugh_Beg.pdf"},
+  {"claim": "A meridian instrument measures each star's altitude as it crosses the north-south line at its highest point", "source": "https://www.astro.umd.edu/~jph/Ulughbek_and_his_Observatory.pdf"},
+  {"claim": "Round (cylindrical) three-storey building around the instrument, about 46 m in diameter and 30-33 m high", "value": 46, "source": "https://www.atlasobscura.com/places/ulugh-beg-observatory"},
+  {"claim": "Three storeys", "value": 3, "source": "https://archnet.org/sites/2465"},
+  {"claim": "Sidereal year measured as 365 d 6 h 10 min 8 s, an error of about +58 s (attribution discussed by Shchetnikov)", "value": 365, "source": "https://mathshistory.st-andrews.ac.uk/SH/ulugh_beg_sh.pdf"},
+  {"claim": "Year length: six hours", "value": 6, "source": "https://mathshistory.st-andrews.ac.uk/SH/ulugh_beg_sh.pdf"},
+  {"claim": "Year length: ten minutes", "value": 10, "source": "https://mathshistory.st-andrews.ac.uk/SH/ulugh_beg_sh.pdf"},
+  {"claim": "Error of 58 seconds = less than a minute", "value": 58, "derived": true, "source": "https://mathshistory.st-andrews.ac.uk/SH/ulugh_beg_sh.pdf"},
+  {"claim": "Star catalogue (Zij-i Sultani) of 1018 stars, re-observed rather than copied", "value": 1018, "source": "https://en.wikipedia.org/wiki/Zij-i_Sultani"},
+  {"claim": "Rounded: about a thousand stars", "value": 1000, "derived": true, "source": "https://en.wikipedia.org/wiki/Zij-i_Sultani"},
+  {"claim": "After the 15th century the observatory was destroyed and its exact location was unknown until 1908", "source": "https://www.atlasobscura.com/places/ulugh-beg-observatory"},
+  {"claim": "In 1908 the archaeologist V. L. Vyatkin found and excavated the underground part of the arc", "value": 1908, "source": "https://mathshistory.st-andrews.ac.uk/DSB/Ulugh_Beg.pdf"},
+  {"claim": "Derived: a hand-held quadrant of ~20 cm radius has only ~3.5 mm per degree ('just millimetres')", "derived": true, "source": "https://mathshistory.st-andrews.ac.uk/DSB/Ulugh_Beg.pdf"}
+ ]
+}

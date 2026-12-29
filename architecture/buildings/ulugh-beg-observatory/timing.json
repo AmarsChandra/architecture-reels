@@ -1,0 +1,107 @@
+{
+ "duration": 80.306,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.477,
+   "text": "You must measure the stars better than anyone alive, in fourteen twenties Samarkand, without a telescope."
+  },
+  {
+   "i": 1,
+   "t0": 5.597,
+   "t1": 8.755,
+   "text": "So you start simple, with a brass quadrant small enough to hold."
+  },
+  {
+   "i": 2,
+   "t0": 8.875,
+   "t1": 12.862,
+   "text": "Small problem. On a tool that small, a degree is just millimetres wide."
+  },
+  {
+   "i": 3,
+   "t0": 12.982,
+   "t1": 17.622,
+   "text": "Here's the twist. Bigger arc, wider marks, so you give yours a forty metre radius."
+  },
+  {
+   "i": 4,
+   "t0": 17.742,
+   "t1": 20.943,
+   "text": "Now each degree on the scale is about seventy centimetres long."
+  },
+  {
+   "i": 5,
+   "t0": 21.063,
+   "t1": 25.653,
+   "text": "Trouble is, a free-standing arc that huge would sag and shift, ruining every reading."
+  },
+  {
+   "i": 6,
+   "t0": 25.773,
+   "t1": 30.923,
+   "text": "Easy fix. Cut a trench eleven metres deep into a rocky hill, and lay the lower arc inside."
+  },
+  {
+   "i": 7,
+   "t0": 31.043,
+   "t1": 35.523,
+   "text": "But the arc must run exactly north to south, so each star crosses it at its peak."
+  },
+  {
+   "i": 8,
+   "t0": 35.643,
+   "t1": 40.037,
+   "text": "Gus offers his built-in pigeon compass to line it up, but it only ever points home."
+  },
+  {
+   "i": 9,
+   "t0": 40.157,
+   "t1": 45.168,
+   "text": "Then you line the curve with marble walls fifty one centimetres apart, and carve in every degree."
+  },
+  {
+   "i": 10,
+   "t0": 45.288,
+   "t1": 51.152,
+   "text": "Now the fun part. On top, wrap it in a round building, three storeys high and forty six metres across."
+  },
+  {
+   "i": 11,
+   "t0": 51.272,
+   "t1": 57.41,
+   "text": "For the grand finale, you clock the year at three hundred sixty five days, six hours, ten minutes, less than a minute off."
+  },
+  {
+   "i": 12,
+   "t0": 57.531,
+   "t1": 62.507,
+   "text": "And you chart about a thousand stars, nearly all measured fresh, not copied from old books."
+  },
+  {
+   "i": 13,
+   "t0": 62.627,
+   "t1": 67.088,
+   "text": "But over the centuries the building crumbles away, and even its exact spot is forgotten."
+  },
+  {
+   "i": 14,
+   "t0": 67.208,
+   "t1": 73.171,
+   "text": "Then in nineteen oh eight, an archaeologist digs into the hill and hits marble: the arc, still in its trench."
+  },
+  {
+   "i": 15,
+   "t0": 73.291,
+   "t1": 77.554,
+   "text": "And that, my friend, is how you design the Ulugh Beg Observatory in Samarkand."
+  },
+  {
+   "i": 16,
+   "t0": 77.674,
+   "t1": 79.486,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

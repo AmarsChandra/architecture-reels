@@ -1,6 +1,6 @@
 # All videos
 
-496 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+497 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -73,6 +73,7 @@
 | [Casa Batlló](videos/casa-batllo.mp4) | Barcelona, Spain | 1906 | 67 s | [source](buildings/casa-batllo/) |
 | [Casa da Música](videos/casa-da-musica.mp4) | Porto | 2005 | 79 s | [source](buildings/casa-da-musica/) |
 | [Casa do Penedo (Stone House)](videos/casa-do-penedo.mp4) | Fafe / Celorico de Basto, northern Portugal | 1974 | 65 s | [source](buildings/casa-do-penedo/) |
+| [Casa Malaparte (Villa Malaparte)](videos/casa-malaparte.mp4) | Capri, Italy (Punta Massullo, east coast of the island) | construction started 1937/1938, completed about 1942/1943 (sources differ) | 81 s | [source](buildings/casa-malaparte/) |
 | [Casa Milà (La Pedrera)](videos/casa-mila.mp4) | Barcelona, Spain | 1912 | 69 s | [source](buildings/casa-mila/) |
 | [Casa Terracota](videos/casa-terracota.mp4) | Villa de Leyva | 2012 | 82 s | [source](buildings/casa-terracota/) |
 | [Castel del Monte](videos/castel-del-monte.mp4) | Andria, Apulia, Italy | 1240 | 82 s | [source](buildings/castel-del-monte/) |

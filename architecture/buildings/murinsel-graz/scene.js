@@ -455,7 +455,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const a = lerp(0.75, 0.2, u), d = lerp(GD, GD - 0.3, u), c = gusEnd.position.clone().add(V3(0, 0.5, 0));
     const pos = V3(c.x + Math.cos(a) * d, c.y + GH, c.z + Math.sin(a) * d);
     const look = c.clone().add(V3(0, GL, 0));
-    if (DEBUG && Math.abs(t - 79.9) < 0.02) console.error('CAM', pos.toArray().map(v=>v.toFixed(1)), 'GUS', gusEnd.position.toArray().map(v=>v.toFixed(1)));
     return { pos: pos.toArray(), look: look.toArray() };
   });
 
