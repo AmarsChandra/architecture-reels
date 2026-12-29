@@ -3,19 +3,19 @@
  "title": "How Vennesla Library was designed",
  "sentences": [
   {
-   "text": "You get under two thousand square metres to give a small Norwegian town its library and meeting place.",
+   "text": "You get under two thousand square metres to give a small Norwegian town a library.",
    "visual": "fast low run down a snowy small-town street past houses, cars and people, to an empty plot on the town square; label VENNESLA, NORWAY"
   },
   {
-   "text": "So you start simple, with a plain box, a flat ceiling and rows of metal shelves.",
+   "text": "So you start simple: one plain box, with a flat ceiling inside.",
    "visual": "a grey box drops onto the plot; x-ray inside: flat ceiling, rows of metal shelves; label PLAIN BOX"
   },
   {
-   "text": "Small problem. Every job gets its own stuff: beams, a ceiling, ducts, lamps, shelves, chairs.",
+   "text": "Small problem. Every job gets its own stuff: beams, ceiling, ducts, lamps, shelves.",
    "visual": "layers stack in one by one inside a cut-away: beams, ceiling, ducts, lamps, shelves, chairs pile up"
   },
   {
-   "text": "It's cramped, cluttered, and feels like a warehouse.",
+   "text": "It's cramped, cluttered, and it feels like a big grey warehouse.",
    "visual": "close orbit: clutter everywhere, readers squeezed, bubble 'Cosy?' label WAREHOUSE"
   },
   {
@@ -23,7 +23,7 @@
    "visual": "clutter vanishes, one glowing curved rib spins up in the empty room; label ONE PIECE, EVERY JOB"
   },
   {
-   "text": "You bend layered, glued timber into a rib: roof beam on top, wall post below.",
+   "text": "You bend glued, layered timber into one rib: roof beam on top, wall below.",
    "visual": "strip of timber bends into a rib; labels ROOF and WALL"
   },
   {
@@ -31,11 +31,11 @@
    "visual": "x-ray of the rib: hollow box section, duct slides inside; label HOLLOW"
   },
   {
-   "text": "Repeat that twenty seven times, and the roof is done.",
+   "text": "Repeat that twenty seven times, side by side, and the roof is done.",
    "visual": "ribs pop in one after another along the hall, counter 27"
   },
   {
-   "text": "Trouble is, the room is wonky, so no two ribs can share a shape.",
+   "text": "Trouble is, the room is wonky, so no two ribs share a shape.",
    "visual": "ribs flex, every one a different curve, angled site edges; label ALL DIFFERENT"
   },
   {
@@ -43,15 +43,15 @@
    "visual": "factory: cutter head zips over plywood, pieces slide out and get trucked to site; label CUT BY COMPUTER"
   },
   {
-   "text": "Now the fun part. Down at floor level, the ribs swell out into bookshelves.",
+   "text": "Now the fun part. At floor level, the ribs swell into bookshelves.",
    "visual": "shelves grow out of rib bottoms, books fill them in a ripple; label SHELVES"
   },
   {
-   "text": "Some open into little reading nooks you can climb inside.",
+   "text": "Some open up into little reading nooks you can climb right inside.",
    "visual": "close: nooks open in ribs, kids climb in with books; label NOOKS"
   },
   {
-   "text": "Others hold the lights behind curved glass, and breathe fresh air out at your feet.",
+   "text": "Others hold the lamps, and breathe fresh air out gently at your feet.",
    "visual": "lamps glow along ribs, air puffs drift out at floor level; labels LIGHTS, FRESH AIR"
   },
   {
@@ -59,23 +59,23 @@
    "visual": "fly through the hall: no ceiling, no loose furniture, only ribs; label NO EXTRA CEILING"
   },
   {
-   "text": "Gus settles into a nook with a book about whales, glances up at the ribs, and slowly backs out.",
+   "text": "Gus settles into a nook with a whale book, glances up at the ribs, and slowly backs out.",
    "visual": "Gus in a nook reading a WHALES book, looks up at the arching ribs, '!' and he tiptoes out backwards"
   },
   {
-   "text": "From inside, it feels like the skeleton of a giant whale.",
+   "text": "From inside, it feels like standing in the skeleton of a giant whale.",
    "visual": "slow glide down the rib hall, whale skeleton silhouette ghosts over the ribs; label WHALE SKELETON"
   },
   {
-   "text": "But a whale is dark inside, so you glaze the ends and let daylight slide along the ribs.",
+   "text": "But whales are dark inside, so you glaze both ends and let daylight in.",
    "visual": "glass end wall forms; sunbeams sweep in along the ribs; label DAYLIGHT"
   },
   {
-   "text": "For the grand finale, a heat pump pulls warmth from the ground, earning Norway's top energy grade.",
+   "text": "For the grand finale, heat from the ground keeps it warm, for Norway's top energy grade.",
    "visual": "x-ray down: pipe into the ground glows, warm air rises into the hall; label ENERGY CLASS A"
   },
   {
-   "text": "It opened in two thousand eleven and was named Norway's wooden building of the year.",
+   "text": "It opened in two thousand eleven, and won Norway's wooden building of the year.",
    "visual": "golden hour, town square, people stream in; title VENNESLA LIBRARY, 2011"
   },
   {
@@ -85,7 +85,8 @@
   },
   {
    "text": "Follow, and Gus picks the next building.",
-   "visual": "Gus on the square bench by the glass end, facing camera, Next? bubble"
+   "visual": "Gus on the square bench by the glass end, facing camera, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
   }
  ]
 }

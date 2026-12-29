@@ -1,0 +1,120 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your job
+Dialogue: 0,0:00:00.84,0:00:01.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Build over a
+Dialogue: 0,0:00:01.36,0:00:02.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hundred fountains
+Dialogue: 0,0:00:02.14,0:00:03.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}By the sea
+Dialogue: 0,0:00:03.02,0:00:03.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With no pumps
+Dialogue: 0,0:00:03.70,0:00:04.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At all
+Dialogue: 0,0:00:04.30,0:00:04.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:04.66,0:00:05.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:05.46,0:00:06.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A palace on
+Dialogue: 0,0:00:06.06,0:00:06.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A 16 meter
+Dialogue: 0,0:00:06.76,0:00:07.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ridge
+Dialogue: 0,0:00:07.18,0:00:07.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With a garden
+Dialogue: 0,0:00:07.78,0:00:08.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}By the sea
+Dialogue: 0,0:00:08.74,0:00:09.73,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:09.74,0:00:10.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Jets only shoot
+Dialogue: 0,0:00:10.54,0:00:11.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up if something
+Dialogue: 0,0:00:11.10,0:00:11.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pushes the water
+Dialogue: 0,0:00:11.90,0:00:12.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And you have
+Dialogue: 0,0:00:12.52,0:00:13.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No pump
+Dialogue: 0,0:00:13.22,0:00:14.25,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:14.36,0:00:15.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water pushes itself
+Dialogue: 0,0:00:15.24,0:00:15.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}If it starts
+Dialogue: 0,0:00:15.86,0:00:16.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Higher than where
+Dialogue: 0,0:00:16.56,0:00:17.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It ends up
+Dialogue: 0,0:00:17.24,0:00:17.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you head
+Dialogue: 0,0:00:17.60,0:00:17.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inland
+Dialogue: 0,0:00:17.88,0:00:19.39,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About 20 kilometers
+Dialogue: 0,0:00:19.46,0:00:20.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To hills full
+Dialogue: 0,0:00:20.08,0:00:20.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of springs and
+Dialogue: 0,0:00:20.80,0:00:21.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ponds
+Dialogue: 0,0:00:21.40,0:00:21.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You dig a
+Dialogue: 0,0:00:21.76,0:00:22.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Canal sloping gently
+Dialogue: 0,0:00:22.86,0:00:23.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Downhill all the
+Dialogue: 0,0:00:23.76,0:00:24.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Way
+Dialogue: 0,0:00:24.34,0:00:25.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into ponds in
+Dialogue: 0,0:00:25.16,0:00:25.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The upper garden
+Dialogue: 0,0:00:25.96,0:00:26.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From there
+Dialogue: 0,0:00:26.46,0:00:27.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pipes drop the
+Dialogue: 0,0:00:27.16,0:00:27.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water down the
+Dialogue: 0,0:00:27.70,0:00:28.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ridge
+Dialogue: 0,0:00:28.22,0:00:28.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the fall
+Dialogue: 0,0:00:28.76,0:00:29.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Squeezes it harder
+Dialogue: 0,0:00:29.64,0:00:30.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:30.80,0:00:31.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A jet never
+Dialogue: 0,0:00:31.38,0:00:32.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Climbs higher than
+Dialogue: 0,0:00:32.22,0:00:32.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The pond that
+Dialogue: 0,0:00:32.74,0:00:33.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Feeds it
+Dialogue: 0,0:00:33.42,0:00:34.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So every metre
+Dialogue: 0,0:00:34.16,0:00:34.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Counts
+Dialogue: 0,0:00:34.90,0:00:35.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:35.36,0:00:35.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:35.96,0:00:36.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Right under the
+Dialogue: 0,0:00:36.58,0:00:36.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Palace
+Dialogue: 0,0:00:36.86,0:00:37.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You build a
+Dialogue: 0,0:00:37.52,0:00:38.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Giant staircase of
+Dialogue: 0,0:00:38.52,0:00:39.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water
+Dialogue: 0,0:00:39.10,0:00:40.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}64 fountains and
+Dialogue: 0,0:00:40.20,0:00:40.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Dozens of gilded
+Dialogue: 0,0:00:40.90,0:00:41.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Statues
+Dialogue: 0,0:00:41.80,0:00:42.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}All splashing at
+Dialogue: 0,0:00:42.62,0:00:43.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Once
+Dialogue: 0,0:00:43.14,0:00:43.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In the middle
+Dialogue: 0,0:00:43.78,0:00:44.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A golden strongman
+Dialogue: 0,0:00:44.70,0:00:45.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Opens a lion's
+Dialogue: 0,0:00:45.70,0:00:46.43,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Jaws
+Dialogue: 0,0:00:46.44,0:00:46.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And a jet
+Dialogue: 0,0:00:46.90,0:00:47.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Roars 20 meters
+Dialogue: 0,0:00:47.90,0:00:48.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}High
+Dialogue: 0,0:00:48.56,0:00:49.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus has been
+Dialogue: 0,0:00:49.00,0:00:50.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Refereeing the strongman
+Dialogue: 0,0:00:50.08,0:00:50.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the lion
+Dialogue: 0,0:00:50.64,0:00:51.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}All morning
+Dialogue: 0,0:00:51.50,0:00:52.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And finally calls
+Dialogue: 0,0:00:52.44,0:00:53.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It a draw
+Dialogue: 0,0:00:53.06,0:00:53.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But all that
+Dialogue: 0,0:00:53.52,0:00:54.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Water has to
+Dialogue: 0,0:00:54.18,0:00:54.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Go somewhere
+Dialogue: 0,0:00:54.88,0:00:55.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So it runs
+Dialogue: 0,0:00:55.56,0:00:56.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Down a straight
+Dialogue: 0,0:00:56.24,0:00:57.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Canal into the
+Dialogue: 0,0:00:57.06,0:00:57.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sea
+Dialogue: 0,0:00:57.24,0:00:58.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:58.40,0:00:59.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Winters here freeze
+Dialogue: 0,0:00:59.16,0:00:59.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Solid
+Dialogue: 0,0:00:59.84,0:01:00.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So the fountains
+Dialogue: 0,0:01:00.56,0:01:01.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Only play from
+Dialogue: 0,0:01:01.38,0:01:02.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Spring to autumn
+Dialogue: 0,0:01:02.38,0:01:02.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:02.78,0:01:03.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:03.50,0:01:04.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trick fountains
+Dialogue: 0,0:01:04.48,0:01:05.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Step on the
+Dialogue: 0,0:01:05.06,0:01:05.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wrong pebble
+Dialogue: 0,0:01:05.66,0:01:06.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And hidden jets
+Dialogue: 0,0:01:06.34,0:01:06.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Soak you
+Dialogue: 0,0:01:06.98,0:01:07.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The first fountains
+Dialogue: 0,0:01:07.80,0:01:09.55,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ran in 1721
+Dialogue: 0,0:01:09.58,0:01:10.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And they still
+Dialogue: 0,0:01:10.02,0:01:10.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Run on gravity
+Dialogue: 0,0:01:10.88,0:01:11.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Alone
+Dialogue: 0,0:01:11.42,0:01:11.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:11.76,0:01:12.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:12.42,0:01:13.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:13.08,0:01:14.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Peterhof
+Dialogue: 0,0:01:14.06,0:01:15.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fountains in Saint
+Dialogue: 0,0:01:15.30,0:01:15.83,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Petersburg
+Dialogue: 0,0:01:15.86,0:01:16.43,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:16.54,0:01:17.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:17.36,0:01:19.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

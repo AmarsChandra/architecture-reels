@@ -1,0 +1,80 @@
+{
+ "building": "Peterhof fountains (Lower Park water system)",
+ "city": "Saint Petersburg (Peterhof)",
+ "architect": "Water supply system laid out by engineer Vasily Tuvolkov",
+ "year": 1721,
+ "facts": [
+  {
+   "claim": "The fountains of the Lower Park run without pumps: water comes by gravity from the Ropsha heights through canals, ponds and locks; pumps have never been used to supply them",
+   "source": "https://en.peterhofmuseum.ru/"
+  },
+  {
+   "claim": "The elevation difference between the Upper Garden reservoirs and the fountains of the Lower Park creates the pressure that drives the fountains",
+   "source": "https://en.wikipedia.org/wiki/Peterhof_Palace"
+  },
+  {
+   "claim": "Water source: springs and ponds on the Ropsha heights, about 20 km (sources give 20-24 km) inland/south of Peterhof",
+   "value": 20,
+   "source": "https://www.ticketsofrussia.com/peterhof/fount/ ; https://russinfo.in/stpetersburg/peterhof/peterhof-parks/"
+  },
+  {
+   "claim": "The supply canal was dug in 1720-1721 under engineer Vasily Tuvolkov; water first reached the fountains in August 1721",
+   "value": 1721,
+   "source": "https://www.budowle.pl/building/peterhof-palace ; https://en.scientificrussia.ru/historical-events/20-avgusta-1721-goda-v-petergofe-pustili-fontany-2"
+  },
+  {
+   "claim": "Ponds in the Upper Garden act as storage / regulating reservoirs feeding the Lower Park fountains",
+   "source": "https://en.peterhofmuseum.ru/objects/peterhof/verhniy_sad"
+  },
+  {
+   "claim": "The Great Palace stands on the edge of a natural terrace about 16 m high above the Lower Park by the sea",
+   "value": 16,
+   "source": "https://buffaloah.com/a/virtual/russ/stpete/peter/grand/grand.html"
+  },
+  {
+   "claim": "The Lower Park has more than 150 fountains and 4 cascades",
+   "value": 150,
+   "source": "https://petersburg24.ru/eng/place/nizhnij-park-petergof ; https://en.peterhofmuseum.ru/"
+  },
+  {
+   "claim": "Spoken as 'more than a hundred fountains' (rounded down from more than 150)",
+   "value": 100,
+   "derived": true,
+   "source": "derived from the 150+ fountain count"
+  },
+  {
+   "claim": "The Grand Cascade below the palace has 64 fountains",
+   "value": 64,
+   "source": "https://en.wikipedia.org/wiki/Peterhof_Palace"
+  },
+  {
+   "claim": "The Grand Cascade is decorated with 225 sculptures in bronze, lead and marble, including 37 gilded bronze statues ('dozens of gilded statues')",
+   "source": "https://en.peterhofmuseum.ru/objects/peterhof/bolshoy_kaskad"
+  },
+  {
+   "claim": "The Samson fountain (a gilded strongman tearing open a lion's jaws) shoots the highest jet in Peterhof, about 20 m (sources give 20-21 m)",
+   "value": 20,
+   "source": "https://en.wikipedia.org/wiki/Peterhof_Palace ; https://guideforyou-russia.com/grand-cascade-samson-fountain-peterhof/"
+  },
+  {
+   "claim": "A jet fed by gravity can rise at most to the level of the water surface that feeds it (hydrostatic head; friction makes it lower)",
+   "source": "basic hydrostatics (Torricelli); https://en.wikipedia.org/wiki/Torricelli%27s_law"
+  },
+  {
+   "claim": "From the Grand Cascade, the water flows down the straight Sea Channel (about 400 m long) into the Gulf of Finland",
+   "source": "https://www.komoot.com/highlight/950059"
+  },
+  {
+   "claim": "Fountain season runs roughly from late April to mid-October; the fountains are switched off for the winter",
+   "source": "https://eng.peterhofmuseum.ru/news/2021/1089"
+  },
+  {
+   "claim": "Trick fountains (shutikhi) such as the Benches at Monplaisir spray visitors who step on certain hidden stones; the Benches date from 1723",
+   "source": "https://eng.peterhofmuseum.ru/objects/peterhof/fontan_shutiha_divanchiki"
+  },
+  {
+   "claim": "The Water Road trick fountain throws arches of jets across a path",
+   "source": "https://en.peterhofmuseum.ru/objects/peterhof/fontan_shutiha_vodyanaya_doroga"
+  }
+ ]
+}

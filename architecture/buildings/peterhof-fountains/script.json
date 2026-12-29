@@ -1,0 +1,80 @@
+{
+ "slug": "peterhof-fountains",
+ "title": "How the Peterhof fountains were designed",
+ "sentences": [
+  {
+   "text": "Your job: build over a hundred fountains by the sea, with no pumps at all.",
+   "visual": "fast low flight along a seaside garden full of dry fountain basins, statues and visitors, label 100+ FOUNTAINS / NO PUMPS"
+  },
+  {
+   "text": "So you start simple: a palace on a sixteen metre ridge, with a garden by the sea.",
+   "visual": "terrace rises out of the shore, palace pops on top, lower garden and shoreline, label 16 m"
+  },
+  {
+   "text": "Small problem. Jets only shoot up if something pushes the water, and you have no pump.",
+   "visual": "close on a dry fountain nozzle, it dribbles weakly, label NO PUMP?"
+  },
+  {
+   "text": "Here's the twist. Water pushes itself, if it starts higher than where it ends up.",
+   "visual": "simple U-tube diagram: high tank on the left, water drops and rises out of a jet on the right"
+  },
+  {
+   "text": "So you head inland, about twenty kilometres, to hills full of springs and ponds.",
+   "visual": "camera flies inland over forest to hills with springs and ponds, label 20 km"
+  },
+  {
+   "text": "You dig a canal sloping gently downhill all the way, into ponds in the upper garden.",
+   "visual": "canal line draws itself across the land toward the palace, water flowing, upper garden ponds fill"
+  },
+  {
+   "text": "From there, pipes drop the water down the ridge, and the fall squeezes it harder.",
+   "visual": "x-ray of the ridge: pipe from pond down to the lower garden, pressure arrows grow, label PRESSURE"
+  },
+  {
+   "text": "Trouble is, a jet never climbs higher than the pond that feeds it, so every metre counts.",
+   "visual": "side diagram: dashed line from the pond level across to the jet top, jet stops just under it"
+  },
+  {
+   "text": "Now the fun part. Right under the palace, you build a giant staircase of water.",
+   "visual": "Grand Cascade steps rise below the palace, water spills down each step"
+  },
+  {
+   "text": "Sixty four fountains and dozens of gilded statues, all splashing at once.",
+   "visual": "fly past gilded statues and jets on the cascade, label 64 FOUNTAINS"
+  },
+  {
+   "text": "In the middle, a golden strongman opens a lion's jaws, and a jet roars twenty metres high.",
+   "visual": "tilt up the central jet from the lion's mouth, label 20 m"
+  },
+  {
+   "text": "Gus has been refereeing the strongman and the lion all morning, and finally calls it a draw.",
+   "visual": "Gus with a whistle on the basin rim beside the strongman and lion, signals with his wings, label DRAW!"
+  },
+  {
+   "text": "But all that water has to go somewhere, so it runs down a straight canal into the sea.",
+   "visual": "camera chases the water along the straight sea canal to the gulf"
+  },
+  {
+   "text": "Trouble is, winters here freeze solid, so the fountains only play from spring to autumn.",
+   "visual": "snow sweeps the garden, jets drop and ice forms, then spring green returns and jets rise again"
+  },
+  {
+   "text": "For the grand finale, trick fountains: step on the wrong pebble, and hidden jets soak you.",
+   "visual": "visitor steps on a pebble path, jets arc over the path and spray them, label WRONG STONE!"
+  },
+  {
+   "text": "The first fountains ran in seventeen twenty one, and they still run on gravity alone.",
+   "visual": "wide flight over the whole garden with all jets running, label 1721 / GRAVITY ONLY"
+  },
+  {
+   "text": "And that, my friend, is how you design the Peterhof fountains in Saint Petersburg.",
+   "visual": "golden-hour hero shot rising over the cascade toward the palace, title label",
+   "say": "And that, my friend, is how you design the Peter-hoff fountains in Saint Petersburg."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the cascade rim facing camera, camera gliding alongside, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

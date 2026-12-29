@@ -1,6 +1,6 @@
 # All videos
 
-501 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+502 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -470,6 +470,7 @@
 | [Tunnel of Eupalinos](videos/tunnel-of-eupalinos.mp4) | Samos (Pythagoreio), Greece | c. 530 BC (mid-6th century BC) | 80 s | [source](buildings/tunnel-of-eupalinos/) |
 | [Turning Torso](videos/turning-torso.mp4) | Malmö | 2005 | 78 s | [source](buildings/turning-torso/) |
 | [The Twist](videos/the-twist-kistefos.mp4) | Jevnaker (Kistefos Sculpture Park), Norway |  | 81 s | [source](buildings/the-twist-kistefos/) |
+| [Ulugh Beg Observatory](videos/ulugh-beg-observatory.mp4) | Samarkand | 1429 | 79 s | [source](buildings/ulugh-beg-observatory/) |
 | [Umeda Sky Building](videos/umeda-sky-building.mp4) | Osaka |  | 79 s | [source](buildings/umeda-sky-building/) |
 | [Unisphere](videos/unisphere.mp4) | Queens, New York, USA | 1964 | 70 s | [source](buildings/unisphere/) |
 | [Unité d'Habitation (Cité Radieuse)](videos/unite-d-habitation.mp4) | Marseille, France | 1952 | 72 s | [source](buildings/unite-d-habitation/) |
