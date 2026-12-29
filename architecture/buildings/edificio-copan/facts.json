@@ -1,0 +1,23 @@
+{
+ "building": "Edificio Copan",
+ "city": "Sao Paulo (Centro, Republica), Brazil",
+ "architect": "Oscar Niemeyer",
+ "year": 1966,
+ "facts": [
+  {"claim": "The building is an undulating S-shaped slab in downtown Sao Paulo; its curve follows the irregular, curved site", "source": "https://en.wikipedia.org/wiki/Edif%C3%ADcio_Copan ; https://www.archdaily.com/909420/architecture-classics-copan-building-oscar-niemeyer"},
+  {"claim": "Construction began in 1952 and, after interruptions, was completed in 1966", "value": 1952, "source": "https://en.wikipedia.org/wiki/Edif%C3%ADcio_Copan ; https://www.gazetasp.com.br/cotidiano/memoria-copan-o-edificio-que-surgiu-como-um-presente-para-sao-paulo/1116939"},
+  {"claim": "Completed / inaugurated in 1966", "value": 1966, "source": "https://en.wikipedia.org/wiki/Edif%C3%ADcio_Copan ; https://www.skyscrapercenter.com/building/edificio-copan/13949"},
+  {"claim": "Height: sources give 115 m (CTBUH Skyscraper Center), 118.44 m (Wikipedia infobox) and 140 m (Sao Paulo state assembly); all exceed 100 m, so the script says 'more than a hundred metres'", "value": 100, "derived": true, "source": "https://www.skyscrapercenter.com/building/edificio-copan/13949 ; https://en.wikipedia.org/wiki/Edif%C3%ADcio_Copan ; https://www.al.sp.gov.br/noticia/?id=313140"},
+  {"claim": "Floors: sources give 32, 35 (CTBUH), 37, 38 and 42 storeys; all exceed 30, so the script says 'over thirty floors'", "value": 30, "derived": true, "source": "https://www.skyscrapercenter.com/building/edificio-copan/13949 ; https://en.wikipedia.org/wiki/Edif%C3%ADcio_Copan ; https://www.al.sp.gov.br/noticia/?id=313140"},
+  {"claim": "Horizontal concrete brise-soleils run along every floor of the curved facade, giving the striped look", "source": "https://www.archdaily.com/909420/architecture-classics-copan-building-oscar-niemeyer ; https://www.derstandard.at/story/1297821470012/architektur-keine-frage-der-klasse"},
+  {"claim": "The building is divided into six blocks", "value": 6, "source": "https://en.wikipedia.org/wiki/Edif%C3%ADcio_Copan ; https://www.canalrural.com.br/alem-do-agro/2026/12/16/um-predio-com-1-160-apartamentos-no-centro-da-maior-cidade-do-brasil-e-tao-grande-que-tem-cep-proprio/"},
+  {"claim": "1,160 apartments in total, ranging from small studios (kitchenettes) to large three-bedroom flats", "value": 1160, "source": "https://en.wikipedia.org/wiki/Edif%C3%ADcio_Copan ; https://www.canalrural.com.br/alem-do-agro/2026/12/16/um-predio-com-1-160-apartamentos-no-centro-da-maior-cidade-do-brasil-e-tao-grande-que-tem-cep-proprio/"},
+  {"claim": "Designed to house all classes under one roof: sprawling flats for the wealthy and tiny studios for working people", "source": "https://www.lonelyplanet.com/pois/1166916 ; https://www.derstandard.at/story/1297821470012/architektur-keine-frage-der-klasse"},
+  {"claim": "More than 5,000 residents (IBGE 2022 census; building administration)", "value": 5000, "source": "https://www.gazetasp.com.br/cotidiano/memoria-copan-o-edificio-que-surgiu-como-um-presente-para-sao-paulo/1116939 ; https://clickpetroleoegas.com.br/o-gigante-em-forma-de-s-com-1-160-apartamentos-que-tem-seu-proprio-cep-e-abriga-uma-cidade-de-5-000-moradores-em-sp-ctl01/"},
+  {"claim": "The building has its own postal code (CEP 01046-925)", "source": "https://www.canalrural.com.br/alem-do-agro/2026/12/16/um-predio-com-1-160-apartamentos-no-centro-da-maior-cidade-do-brasil-e-tao-grande-que-tem-cep-proprio/ ; https://en.wikipedia.org/wiki/Edif%C3%ADcio_Copan"},
+  {"claim": "A ground-level commercial gallery (shopping arcade) runs through the base, with about 70-80 shops (counts vary: 72, 70+, 82)", "source": "https://www.diariodolitoral.com.br/diario-mais/1-160-apartamentos-20-elevadores-e-35-andares-conheca-a-cidade-vertical-dentro-de-sp/ ; https://en.wikipedia.org/wiki/Edif%C3%ADcio_Copan"},
+  {"claim": "Gross floor area about 116,000-120,000 m2; often called the largest residential building in Latin America (not spoken)", "value": 116153, "source": "https://www.skyscrapercenter.com/building/edificio-copan/13949 ; https://comerciosaopaulo.com.br/?p=3028"},
+  {"claim": "The original plan also included a hotel, which was never built (not spoken)", "source": "https://www.al.sp.gov.br/noticia/?id=313140"},
+  {"claim": "Gag number: one selfie (not a fact claim)", "value": 1, "derived": true, "source": "script"}
+ ]
+}

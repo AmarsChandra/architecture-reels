@@ -49,6 +49,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (Math.abs(x - INN.x) < 30 && Math.abs(z - INN.z) < 30 && rP() < 0.6) continue;
     boulders.push({ p: [x, Math.max(-0.5, H(x, z)) + s * 0.2, z], s: [s * 1.3, s, s * 1.1], r: rP() * 6, c: [0x7a746b, 0x6b655d, 0x8c867c, 0x5e5953][n % 4] });
   }
+  for (let n = 0; n < 700; n++) {   // extra boulders along the hook run (east shore)
+    const x = 30 + rP() * 240, z = zs(x) - 5 + rP() * 8, s = 0.4 + rP() * 1.8;
+    boulders.push({ p: [x, Math.max(-0.5, H(x, z)) + s * 0.2, z], s: [s * 1.3, s, s * 1.1], r: rP() * 6, c: [0x7a746b, 0x6b655d, 0x8c867c, 0x5e5953, 0x7c8a4e][n % 5] });
+  }
   inst(scene, kit.mat(0xffffff, { flatShading: true }), boulders, ico);
   // moss + heath clumps all round the inn site
   const mossL = [];
@@ -60,7 +64,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // dense rocks + moss right under the inn footprint (seen from below in S6)
   { const ul = [];
-    for (let n = 0; n < 420; n++) { const x = INN.x + (rP() - 0.5) * 16, z = INN.z - 30 + rP() * 54; const y = H(x, z); const s = 0.25 + rP() * 0.9;
+    for (let n = 0; n < 420; n++) { const x = INN.x + (rP() - 0.5) * 16, z = INN.z - 30 + rP() * 54; const y = H(x, z); const s = 0.25 + rP() * 0.9; if (y < 0.2) continue;
       ul.push({ p: [x, Math.max(y, -0.4) + s * 0.15, z], s: [s * 1.4, s * (n % 3 ? 0.35 : 0.8), s], r: rP() * 6, c: [0x6f8a3e, 0x8a9a4a, 0x7a746b, 0x8c867c, 0xa08f4f, 0x9a5a4a, 0x5f7a3a][n % 7] }); }
     inst(scene, kit.mat(0xffffff, { flatShading: true }), ul, ico); }
   // wave caps + shore foam (animated)
@@ -148,7 +152,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const g = new THREE.Group(); scene.add(g);
     kit.box(g, [0.7, 0.22, 0.22], 0xffffff, [0, 0, 0], { center: true });
     const wl = kit.box(g, [0.3, 0.05, 1.0], 0xe6e9ec, [0, 0, 0.5], { center: true }), wr = kit.box(g, [0.3, 0.05, 1.0], 0xe6e9ec, [0, 0, -0.5], { center: true });
-    g.scale.setScalar(1.4); gulls.push({ g, wl, wr, n, c: n < 8 ? V3(-118, 12, zs(-118) + 4) : V3(10, 26, 10), r: 10 + (n % 4) * 5 });
+    g.scale.setScalar(1.4); gulls.push({ g, wl, wr, n, c: n < 8 ? V3(-118, 12, zs(-118) + 4) : V3(10, 44, 10), r: 10 + (n % 4) * 5 });
   }
   on(t => gulls.forEach(q => { const a = t * (0.45 + (q.n % 3) * 0.1) + q.n * 0.8; q.g.position.set(q.c.x + Math.cos(a) * q.r, q.c.y + Math.sin(a * 2) * 2, q.c.z + Math.sin(a) * q.r); q.g.rotation.y = -a; const f = Math.sin(t * 9 + q.n) * 0.5; q.wl.rotation.x = f; q.wr.rotation.x = -f; q.wl.position.y = 0.2 * f; q.wr.position.y = 0.2 * f; }));
 
@@ -253,7 +257,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   gable(kit, scene, [WS.x, WS.y - 0.5, WS.z], [16, 5.5, 10], 0x5f7f96, 0x2b2b2b);
   kit.box(scene, [6, 4, 0.1], 0x2a211a, [WS.x - 2, WS.y - 0.5, WS.z + 5.02]);
   const yardY = WS.y;
-  kit.box(scene, [44, 0.3, 18], 0xa99a7e, [WS.x + 14, yardY - 0.25, WS.z + 12]);
+  kit.box(scene, [44, 3.05, 18], 0xa99a7e, [WS.x + 14, yardY - 3, WS.z + 12]);
   const benches = [], saws = [], makers = [];
   for (let n = 0; n < 3; n++) {
     const bx = WS.x - 6 + n * 6, bz = WS.z + 9;
@@ -421,7 +425,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (snow.visible) { snowL.forEach((s, i) => { const y = ((s.y - t * 6) % 40 + 40) % 40, x = ((s.x + t * 14 + 60) % 120) - 60; setInst(snow, i, [x, y, s.z + Math.sin(t * 2 + s.ph)], [0.18, 0.18, 0.18]); }); snow.instanceMatrix.needsUpdate = true; }
     // S11 rain, tank, sun, stoves
     const s11 = t >= T0(11) && t < T0(12);
-    tankG.visible = t >= T0(11); pipe.visible = tankG.visible;
+    tankG.visible = t >= T0(11) && t < T0(12); pipe.visible = tankG.visible;
     tankWater.scale.y = 0.2 + 3.6 * (s11 ? prog(t, T0(11) + 0.4, 2.4) : 1); tankWater.position.y = tankWater.scale.y / 2 + 0.1;
     drops.forEach(d => { d.m.visible = s11; if (!s11) return; const u = ((t * 1.6 + d.ph) % 1); d.m.position.set(d.x, lerp(42, BY + 4 * SH + 0.6, u), d.z); });
     pipeDots.forEach((m, n) => { m.visible = s11; if (!s11) return; const u = ((t * 0.9 + n / 14) % 1); m.position.set(9, lerp(BY + 4 * SH, TK.y + 4.4, u), lerp(INN.z + WA / 2 + 0.4, 4, u)); });
@@ -431,7 +435,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // workshop chairs pop in
     chairs.forEach((c, n) => { const ta = at(wn.chairs, 13, 1.4) - 0.8 + n * 0.22; c.visible = t >= Math.min(ta, T0(12) + 1.2 + n * 0.3); if (c.visible) { const k = prog(t, Math.min(ta, T0(12) + 1.2 + n * 0.3), 0.35, ease.back); c.scale.setScalar(Math.max(0.01, k)); } });
     // coins S15
-    coins.forEach(c => { const ta = T0(15) + 0.4 + c.t0; c.m.visible = t >= ta && t < T0(16); if (!c.m.visible) return; const u = prog(t, ta, 1.6, ease.inOut); const a = V3(INN.x, BY + 4 * SH + 1, INN.z); c.m.position.lerpVectors(a, c.to, u); c.m.position.y += Math.sin(u * Math.PI) * 30; c.m.rotation.set(t * 5, 0, t * 3); if (u >= 1) c.m.visible = t < ta + 1.8; });
+    coins.forEach(c => { const ta = T0(15) + 0.4 + c.t0; c.m.visible = t >= ta && t < T0(16); if (!c.m.visible) return; const u = prog(t, ta, 1.6, ease.inOut); const a = V3(INN.x, BY + 4 * SH + 1, INN.z); c.m.position.lerpVectors(a, c.to, u); c.m.position.y += Math.sin(u * Math.PI) * 14; c.m.rotation.set(t * 5, 0, t * 3); if (u >= 1) c.m.visible = t < ta + 1.8; });
     // visitors walk up the path at golden hour
     visitors.forEach(v => { v.p.visible = t >= T0(16); if (!v.p.visible) return; const u = (t * 0.035 + v.ph) % 1; const x = lerp(70, 14, u), z = -32 - 6 * Math.sin(x * 0.03) + (v.ph * 10 % 2 > 1 ? 1 : -1); v.p.position.set(x, H(x, z) + Math.abs(Math.sin(t * 8 + v.ph * 20)) * 0.06, z); v.p.rotation.y = Math.PI; });
     // stilts glow in the gag
@@ -480,11 +484,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   const roofTop = BY + 4 * SH;
   dir
-    // S0 hook: low skim over the waves past an iceberg and the ferry, to the rocky shore
+    // S0 hook: fast low run along the boulder shore toward the empty site
     .follow(0, (t, u) => {
-      const z = lerp(235, 34, ease.inOut(u * 0.92 + 0.08 * u)), x = lerp(24, 8, u) + 2 * Math.sin(u * 5);
-      return { pos: [x, 3.4 + 0.35 * Math.sin(u * 19) + 4 * sm((u - 0.6) / 0.4), z], look: [x * 0.5, lerp(1.5, 4, u), z - 40] };
-    }, { fov: 52 })
+      const x = lerp(250, 34, u), z = zs(x) + lerp(4.5, 14, sm((u - 0.6) / 0.4));
+      return { pos: [x, 4.2 + 0.3 * Math.sin(u * 17) + 4 * sm((u - 0.7) / 0.3), z], look: [x - 15, lerp(0.8, 2.5, u), zs(x - 15) - lerp(4, 12, u)] };
+    }, { fov: 56 })
     // S1 the box slams down onto the shore
     .add({ t0: T0(1), orbit: { center: [0, 4, -12], radius: 62, radius2: 46, height: 10, height2: 7, a0: 0.55, a1: 0.15, lookY: 4 }, push: 0, drift: 0, fov: 50 })
     // S2 crawl along the foot of the box (cracks, flying rock), then up and over to the car park behind
@@ -499,7 +503,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       return { pos: [x, lerp(7, 2.6, sm(u * 1.3)), z], look: [x + 9, lerp(2.5, 1.6, u), zs(x + 9) + 4] };
     })
     // S5 stilts drill down: low orbit beside the hovering wing
-    .add({ t0: T0(5), orbit: { center: [INN.x, 2, INN.z + 4], radius: 46, radius2: 32, height: 3, height2: 6, a0: 1.25, a1: 0.75, lookY: 3 }, push: 0, drift: 0 })
+    .follow(T0(5), (t, u) => {
+      const z = lerp(30, -14, u);
+      return { pos: [INN.x + lerp(15, 11, u), lerp(3.2, 5.5, u), z], look: [INN.x, lerp(3.5, 4.5, u), z - 9] };
+    }, { fov: 56 })
     // S6 low crawl under the building between the stilt rows
     .follow(T0(6), (t, u) => {
       const z = lerp(26, -22, u), x = INN.x + 0.6 + Math.sin(u * 4) * 0.8;
@@ -527,8 +534,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     })
     // S12-S13 workshop yard: benches, chairs, then the quilts on the line
     .follow(T0(12), (t, u) => {
-      const x = lerp(WS.x - 12, LX0 + 18, ease.inOut(u));
-      return { pos: [x, yardY + lerp(3.0, 2.6, u), WS.z + 22 + 2 * Math.sin(u * 3)], look: [x + 4, yardY + lerp(1.4, 2.4, u), WS.z + 9] };
+      const x = lerp(WS.x - 16, LX0 + 20, u);
+      return { pos: [x, yardY + lerp(2.0, 2.4, u), WS.z + 17.6 - 2.5 * sm((u - 0.5) / 0.5)], look: [x + 5, yardY + lerp(1.0, 2.2, u), WS.z + lerp(10, 9, u)] };
     })
     // S14 Gus at the wheel on the prow, then swing out to show the inn going nowhere
     .follow(T0(14), (t, u) => {
@@ -542,7 +549,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       return { pos: [lerp(30, 120, u), lerp(34, 44, u), lerp(30, -10, u)], look: [lerp(20, 170, u), lerp(14, 4, u), lerp(-10, -110, u)] };
     })
     // S16-S17 golden hour: orbit the X from the sea, rising
-    .add({ t0: T0(16), orbit: { center: [INN.x, BY + 4, INN.z], radius: 80, radius2: 56, height: 8, height2: 20, a0: -0.75, a1: 0.65, lookY: 4 }, push: 0, drift: 0 })
+    .add({ t0: T0(16), orbit: { center: [INN.x, BY + 4, INN.z], radius: 44, radius2: 30, height: -2, height2: 7, a0: -1.0, a1: 1.0, lookY: 3 }, push: 0, drift: 0 })
     // S18 Gus on his rock in front of the stilts, camera gliding alongside
     .follow(T0(18), (t, u) => {
       const d = 30, a = finalAng(u), cy = GUSF.y + 0.75 * GSF;
