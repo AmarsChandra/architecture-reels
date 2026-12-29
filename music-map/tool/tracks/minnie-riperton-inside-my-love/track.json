@@ -1,0 +1,23 @@
+{
+  "title": "Inside My Love",
+  "artist": "Minnie Riperton",
+  "label": "Epic",
+  "year": "1975",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Silk curtains moving in a warm breeze.",
+  "deezer_url": "https://www.deezer.com/track/79383079",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2014-06-17",
+  "target": [
+    6728,
+    2126
+  ]
+}
