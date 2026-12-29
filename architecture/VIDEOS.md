@@ -1,6 +1,6 @@
 # All videos
 
-493 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+494 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -124,6 +124,7 @@
 | [Eastgate Centre](videos/eastgate-centre.mp4) | Harare |  | 79 s | [source](buildings/eastgate-centre/) |
 | [The Eden Project (Biomes)](videos/eden-project.mp4) | St Austell, Cornwall, UK | 2001 | 68 s | [source](buildings/eden-project/) |
 | [Eiffel Tower](videos/eiffel-tower.mp4) | Paris | 1889 | 80 s | [source](buildings/eiffel-tower/) |
+| [Einstein Tower (Einsteinturm)](videos/einstein-tower.mp4) | Potsdam, Germany (Telegrafenberg) | 1924 | 81 s | [source](buildings/einstein-tower/) |
 | [El Castillo (Temple of Kukulcan), Chichen Itza](videos/chichen-itza.mp4) | Chichen Itza, Yucatan, Mexico | final stage about 900-1000 AD | 77 s | [source](buildings/chichen-itza/) |
 | [El Penol stairway (Piedra del Penol / El Penon de Guatape)](videos/el-penol-stairway.mp4) | Guatape, Antioquia, Colombia | 1954 | 80 s | [source](buildings/el-penol-stairway/) |
 | [Elbphilharmonie](videos/elbphilharmonie.mp4) | Hamburg | 2017 | 80 s | [source](buildings/elbphilharmonie/) |

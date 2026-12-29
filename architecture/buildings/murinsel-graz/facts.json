@@ -1,0 +1,73 @@
+{
+ "building": "Murinsel (Mur Island)",
+ "city": "Graz, Austria (in the river Mur, between Lendkai and Kaiser-Franz-Josef-Kai)",
+ "architect": "Vito Acconci (New York artist; Acconci Studio)",
+ "year": 2003,
+ "facts": [
+  {
+   "claim": "An artificial floating 'island' in the middle of the river Mur in Graz, linking the two banks; designed by New York artist Vito Acconci for Graz's year as European Capital of Culture 2003",
+   "value": 2003,
+   "source": "https://en.wikipedia.org/wiki/Murinsel ; https://www.graztourismus.at/en/sightseeing-culture/sights/island-in-the-mur_shg_1470"
+  },
+  {
+   "claim": "Planned in 1999, built in 2002, opened at the start of the Capital of Culture year 2003",
+   "value": [1999, 2002, 2003],
+   "source": "https://structurae.net/en/structures/mur-island"
+  },
+  {
+   "claim": "Shaped like an opened sea shell; a lattice (reticular) steel construction about 47 m long (some tourism sources round to 50 m)",
+   "value": 47,
+   "unit": "m",
+   "source": "https://en.wikipedia.org/wiki/Murinsel ; https://de.wikipedia.org/wiki/Grazer_Murinsel ; https://austria-forum.org/af/Sparkling_Science/Aufsatzsammlung/Murinsel_Graz"
+  },
+  {
+   "claim": "About 20 m wide (most cited figure; one source gives 16.6-17 m)",
+   "value": 20,
+   "unit": "m",
+   "source": "https://www.stadt-graz.at/sehenswuerdigkeiten/murinsel-graz.html ; https://www.graztourismus.at/en/sightseeing-culture/sights/island-in-the-mur_shg_1470"
+  },
+  {
+   "claim": "A floating hollow body: draught (depth in the water) 60 cm; highest point about 6 m above the water",
+   "value": [60, 6],
+   "unit": "cm / m",
+   "source": "https://de.wikipedia.org/wiki/Grazer_Murinsel"
+  },
+  {
+   "claim": "Held by two steel cables fixed to a concrete pile upstream in the Mur",
+   "value": 2,
+   "source": "https://de.wikipedia.org/wiki/Grazer_Murinsel ; https://www.augustaust.com/grazmurinsel"
+  },
+  {
+   "claim": "Each cable has a capacity of 135 tonnes, about three times the force expected in a hundred-year flood",
+   "value": [135, 3, 100],
+   "unit": "t",
+   "source": "https://de.wikipedia.org/wiki/Grazer_Murinsel ; https://www.augustaust.com/grazmurinsel"
+  },
+  {
+   "claim": "Because it only floats on the surface, it rises and falls with the water level and is thus protected against flooding (it is closed to visitors during high water)",
+   "source": "https://www.graz-schlossberg.at/murinsel-graz/ ; https://www.augustaust.com/grazmurinsel"
+  },
+  {
+   "claim": "Two footbridges connect it to both banks (Lendkai and Kaiser-Franz-Josef-Kai) and additionally hold the structure in place",
+   "value": 2,
+   "source": "https://en.wikipedia.org/wiki/Murinsel ; https://www.graz.net/sehenswurdigkeiten/murinsel-graz/"
+  },
+  {
+   "claim": "One half is a covered dome housing a cafe; the other half is an open bowl used as an amphitheatre for about 350 people",
+   "value": 350,
+   "source": "https://de.wikipedia.org/wiki/Grazer_Murinsel ; https://en.wikipedia.org/wiki/Murinsel"
+  },
+  {
+   "claim": "The steel lattice twists between dome and bowl; under the twisted part there is a small children's playground",
+   "source": "https://en.wikipedia.org/wiki/Murinsel ; https://www.stadt-graz.at/sehenswuerdigkeiten/murinsel-graz.html"
+  },
+  {
+   "claim": "Cables and anchoring are inspected every year; the steel is checked regularly for rust",
+   "source": "https://www.meinbezirk.at/graz/c-lokales/warum-die-grazer-murinsel-jaehrlich-ein-pickerl-braucht_a9010146"
+  },
+  {
+   "claim": "The Mur is an Alpine river (rising in the Hohe Tauern) that runs fast through central Graz; flood water carries tree trunks against the hull",
+   "source": "https://en.wikipedia.org/wiki/Mur_(river) ; https://www.graz-schlossberg.at/murinsel-graz/"
+  }
+ ]
+}
