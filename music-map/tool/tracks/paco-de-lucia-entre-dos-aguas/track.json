@@ -1,0 +1,23 @@
+{
+  "title": "Entre Dos Aguas",
+  "artist": "Paco de Lucía",
+  "label": "Philips",
+  "year": "1973",
+  "genre": "Folk",
+  "country": "Spain",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Hot afternoon, the guitar racing the cicadas.",
+  "deezer_url": "https://www.deezer.com/track/3538865321",
+  "video_url": "",
+  "_deezer_genres": [
+    "Flamenco"
+  ],
+  "_deezer_release_date": "2005-01-17",
+  "target": [
+    5008,
+    461
+  ]
+}
