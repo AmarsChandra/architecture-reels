@@ -1,0 +1,55 @@
+{
+ "building": "Casa Malaparte (Villa Malaparte)",
+ "city": "Capri, Italy (Punta Massullo, east coast of the island)",
+ "architect": "Usually credited to Adalberto Libera; much of the built design was steered by the writer who owned it, with local builder Adolfo Amitrano",
+ "year": "construction started 1937/1938, completed about 1942/1943 (sources differ)",
+ "facts": [
+  {
+   "claim": "The house sits on a rocky promontory (Punta Massullo) on the east coast of Capri, about 32 metres above the sea, overlooking the Gulf of Salerno",
+   "value": 32,
+   "unit": "m",
+   "source": "https://en.wikipedia.org/wiki/Casa_Malaparte ; https://www.architecturelab.net/villa-malaparte-adalberto-libera/ ; https://archeyes.com/casa-malaparte-in-capri-adalberto-libera/"
+  },
+  {
+   "claim": "No road reaches it: access is by footpath across the island, or by boat on calm days followed by a climb of steps cut in the rock",
+   "source": "https://en.wikipedia.org/wiki/Casa_Malaparte ; https://www.architecturelab.net/villa-malaparte-adalberto-libera/"
+  },
+  {
+   "claim": "Built in the late 1930s and finished in the early 1940s (start 1937 or 1938, completion 1942 or 1943 depending on source)",
+   "value": [1938, 1940, 1942],
+   "source": "https://archeyes.com/casa-malaparte-in-capri-adalberto-libera/ ; https://en.wikiarquitectura.com/building/malaparte-house/ ; https://www.archweb.com/en/architetture/villa-malaparte-a-capri/"
+  },
+  {
+   "claim": "A long, low, rectangular two-storey box (narrow plan) lying along the rock; exact length differs between sources, so no figure is spoken",
+   "source": "https://www.thearticle.com/malapartes-fantastic-folly ; https://archeyes.com/casa-malaparte-in-capri-adalberto-libera/"
+  },
+  {
+   "claim": "The exterior masonry is tinted a strong Pompeian red",
+   "source": "https://archeyes.com/casa-malaparte-in-capri-adalberto-libera/ ; https://www.archiweb.cz/en/b/casa-malaparte"
+  },
+  {
+   "claim": "The roof is a wide inverted-pyramid (trapezoidal) staircase that rises from the narrow landward end and widens as it climbs to the flat roof terrace (step count differs between sources: 32 or 33, so not spoken)",
+   "source": "https://archeyes.com/casa-malaparte-in-capri-adalberto-libera/ ; https://www.artforum.com/print/199706/curzio-malaparte-casa-malaparte-1938-32800 ; https://www.archiweb.cz/en/b/casa-malaparte"
+  },
+  {
+   "claim": "The flat roof terrace has no railings",
+   "source": "https://www.pressreader.com/uk/elle-decoration-uk/20210501/282093459516882 ; https://themodernhouse.com/journal/house-of-the-week-casa-malaparte-capri"
+  },
+  {
+   "claim": "The only object on the roof is a free-standing curved white wall, like a sail, acting as a windbreak and screen; it is about eight feet high at its tallest and declines until it merges with the roof",
+   "source": "https://www.artforum.com/print/199706/curzio-malaparte-casa-malaparte-1938-32800 ; https://archeyes.com/casa-malaparte-in-capri-adalberto-libera/"
+  },
+  {
+   "claim": "A cistern was dug into the rock to collect rainwater",
+   "source": "https://www.pressreader.com/uk/elle-decoration-uk/20210501/282093459516882"
+  },
+  {
+   "claim": "Large windows in the living room have wooden frames like picture frames, so the views of sea and rocks read like paintings",
+   "source": "https://architectuul.com/architecture/casa-malaparte ; https://jemolo.com/en/selected-works/7-casa-malaparte"
+  },
+  {
+   "claim": "The fireplace has a back of fire-resistant glass, so the sea is seen through the flames",
+   "source": "https://www.wielaretsarchitects.com/en/academia/theory/casa_come_me ; https://aroundus.com/p/8127933-casa-malaparte"
+  }
+ ]
+}
