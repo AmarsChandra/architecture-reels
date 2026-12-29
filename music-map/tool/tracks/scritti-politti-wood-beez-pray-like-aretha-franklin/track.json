@@ -1,0 +1,23 @@
+{
+  "title": "Wood Beez (Pray Like Aretha Franklin)",
+  "artist": "Scritti Politti",
+  "label": "Virgin",
+  "year": "1984",
+  "genre": "Synth-pop",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2361206495",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2011-02-25",
+  "target": [
+    45,
+    1532
+  ]
+}
