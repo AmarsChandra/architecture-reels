@@ -1,106 +1,106 @@
 {
- "duration": 80.306,
+ "duration": 79.314,
  "sentences": [
   {
    "i": 0,
    "t0": 0.0,
-   "t1": 5.477,
-   "text": "You must measure the stars better than anyone alive, in fourteen twenties Samarkand, without a telescope."
+   "t1": 5.502,
+   "text": "You must measure the stars better than anyone alive, in fifteenth-century Samarkand, without a telescope."
   },
   {
    "i": 1,
-   "t0": 5.597,
-   "t1": 8.755,
+   "t0": 5.622,
+   "t1": 8.781,
    "text": "So you start simple, with a brass quadrant small enough to hold."
   },
   {
    "i": 2,
-   "t0": 8.875,
-   "t1": 12.862,
+   "t0": 8.901,
+   "t1": 12.888,
    "text": "Small problem. On a tool that small, a degree is just millimetres wide."
   },
   {
    "i": 3,
-   "t0": 12.982,
-   "t1": 17.622,
+   "t0": 13.008,
+   "t1": 17.648,
    "text": "Here's the twist. Bigger arc, wider marks, so you give yours a forty metre radius."
   },
   {
    "i": 4,
-   "t0": 17.742,
-   "t1": 20.943,
+   "t0": 17.768,
+   "t1": 20.969,
    "text": "Now each degree on the scale is about seventy centimetres long."
   },
   {
    "i": 5,
-   "t0": 21.063,
-   "t1": 25.653,
-   "text": "Trouble is, a free-standing arc that huge would sag and shift, ruining every reading."
+   "t0": 21.089,
+   "t1": 24.978,
+   "text": "Trouble is, a free-standing arc that huge would sag and ruin every reading."
   },
   {
    "i": 6,
-   "t0": 25.773,
-   "t1": 30.923,
+   "t0": 25.098,
+   "t1": 30.249,
    "text": "Easy fix. Cut a trench eleven metres deep into a rocky hill, and lay the lower arc inside."
   },
   {
    "i": 7,
-   "t0": 31.043,
-   "t1": 35.523,
+   "t0": 30.369,
+   "t1": 34.848,
    "text": "But the arc must run exactly north to south, so each star crosses it at its peak."
   },
   {
    "i": 8,
-   "t0": 35.643,
-   "t1": 40.037,
+   "t0": 34.968,
+   "t1": 39.362,
    "text": "Gus offers his built-in pigeon compass to line it up, but it only ever points home."
   },
   {
    "i": 9,
-   "t0": 40.157,
-   "t1": 45.168,
-   "text": "Then you line the curve with marble walls fifty one centimetres apart, and carve in every degree."
+   "t0": 39.482,
+   "t1": 44.338,
+   "text": "Then line the curve with marble walls fifty one centimetres apart, and carve every degree."
   },
   {
    "i": 10,
-   "t0": 45.288,
-   "t1": 51.152,
-   "text": "Now the fun part. On top, wrap it in a round building, three storeys high and forty six metres across."
+   "t0": 44.458,
+   "t1": 50.248,
+   "text": "Now the fun part. On top, wrap it in a round building three storeys high, forty six metres across."
   },
   {
    "i": 11,
-   "t0": 51.272,
-   "t1": 57.41,
-   "text": "For the grand finale, you clock the year at three hundred sixty five days, six hours, ten minutes, less than a minute off."
+   "t0": 50.368,
+   "t1": 56.52,
+   "text": "For the grand finale, you clock the year at three hundred sixty five days, six hours, ten minutes, under a minute off."
   },
   {
    "i": 12,
-   "t0": 57.531,
-   "t1": 62.507,
-   "text": "And you chart about a thousand stars, nearly all measured fresh, not copied from old books."
+   "t0": 56.64,
+   "t1": 60.941,
+   "text": "And you chart about a thousand stars, measured fresh, not copied from old books."
   },
   {
    "i": 13,
-   "t0": 62.627,
-   "t1": 67.088,
-   "text": "But over the centuries the building crumbles away, and even its exact spot is forgotten."
+   "t0": 61.061,
+   "t1": 64.899,
+   "text": "Over the centuries the building crumbles away, and even its spot is forgotten."
   },
   {
    "i": 14,
-   "t0": 67.208,
-   "t1": 73.171,
-   "text": "Then in nineteen oh eight, an archaeologist digs into the hill and hits marble: the arc, still in its trench."
+   "t0": 65.019,
+   "t1": 70.662,
+   "text": "In nineteen oh eight, an archaeologist digs into the hill and hits marble: the arc, still in its trench."
   },
   {
    "i": 15,
-   "t0": 73.291,
-   "t1": 77.554,
+   "t0": 70.782,
+   "t1": 75.045,
    "text": "And that, my friend, is how you design the Ulugh Beg Observatory in Samarkand."
   },
   {
    "i": 16,
-   "t0": 77.674,
-   "t1": 79.486,
+   "t0": 75.165,
+   "t1": 78.494,
    "text": "Follow, and Gus picks the next building."
   }
  ]

@@ -3,7 +3,7 @@
  "title": "How the Ulugh Beg Observatory was designed",
  "sentences": [
   {
-   "text": "You must measure the stars better than anyone alive, in fourteen twenties Samarkand, without a telescope.",
+   "text": "You must measure the stars better than anyone alive, in fifteenth-century Samarkand, without a telescope.",
    "visual": "fast low chase through a busy Samarkand street, traffic, people, blue domes, rushing up a hill to an empty hilltop under the sky"
   },
   {
@@ -23,7 +23,7 @@
    "visual": "close tracking along the giant scale, tick marks sliding past, person beside a degree mark, label 70 cm"
   },
   {
-   "text": "Trouble is, a free-standing arc that huge would sag and shift, ruining every reading.",
+   "text": "Trouble is, a free-standing arc that huge would sag and ruin every reading.",
    "visual": "giant arc standing on the hilltop wobbles and sags, warning label"
   },
   {
@@ -39,27 +39,27 @@
    "visual": "Gus on the trench rim, head swings like a needle and locks onto a pigeon loft on a rooftop, label HOME"
   },
   {
-   "text": "Then you line the curve with marble walls fifty one centimetres apart, and carve in every degree.",
+   "text": "Then line the curve with marble walls fifty one centimetres apart, and carve every degree.",
    "visual": "marble slabs slot into the trench walls, chisel carving marks, label 51 cm"
   },
   {
-   "text": "Now the fun part. On top, wrap it in a round building, three storeys high and forty six metres across.",
+   "text": "Now the fun part. On top, wrap it in a round building three storeys high, forty six metres across.",
    "visual": "round three-storey building rises ring by ring around the arc, label 46 m"
   },
   {
-   "text": "For the grand finale, you clock the year at three hundred sixty five days, six hours, ten minutes, less than a minute off.",
+   "text": "For the grand finale, you clock the year at three hundred sixty five days, six hours, ten minutes, under a minute off.",
    "visual": "calendar counter spins up to 365 d 6 h 10 min, sun sweeping across the sky"
   },
   {
-   "text": "And you chart about a thousand stars, nearly all measured fresh, not copied from old books.",
+   "text": "And you chart about a thousand stars, measured fresh, not copied from old books.",
    "visual": "night-tinted sky fills with stars popping in, counter to 1000"
   },
   {
-   "text": "But over the centuries the building crumbles away, and even its exact spot is forgotten.",
+   "text": "Over the centuries the building crumbles away, and even its spot is forgotten.",
    "visual": "building walls sink and crumble, dust, grass covers the hill"
   },
   {
-   "text": "Then in nineteen oh eight, an archaeologist digs into the hill and hits marble: the arc, still in its trench.",
+   "text": "In nineteen oh eight, an archaeologist digs into the hill and hits marble: the arc, still in its trench.",
    "visual": "archaeologist digging, soil drops away to reveal the marble arc in the trench, label 1908"
   },
   {
@@ -70,7 +70,7 @@
   {
    "text": "Follow, and Gus picks the next building.",
    "visual": "Gus on the trench rim facing camera, camera moving alongside, Next? bubble",
-   "say": "Follow... and Gus picks the next building."
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
   }
  ]
 }

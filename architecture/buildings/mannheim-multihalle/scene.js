@@ -264,6 +264,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let r = 0; r < 8; r++) for (let c = 0; c < 14; c++) stackLaths.push({ p: [0, 0.45 + r * 0.16, -1.05 + c * 0.16], s: [8.6 + (c * 7 + r * 3) % 5 * 0.1, 0.14, 0.14], c: [0xc99d62, 0xd4a970, 0xbf9257][(r + c) % 3] });
   inst(stack, kit.mat(0xffffff), stackLaths);
   const slideLath = kit.box(stack, [8.8, 0.14, 0.14], 0xdcb47a, [0, 0, 0], { center: true });
+  const carriers = [0, 1, 2].map(n => { const m = kit.person(scene, [0, 0, 0]); const l = kit.box(m, [5, 0.14, 0.14], 0xdcb47a, [0, 1.45, 0.3], { center: true }); return m; });
+  on(t => carriers.forEach((m, n) => { m.visible = inS(t, 7); const x = STK.x - 14 + ((t - T0(7)) * 3.2 + n * 6) % 22; m.position.set(x, Math.abs(Math.sin(t * 8 + n)) * 0.08, STK.z + 2.3 + n % 2 * 0.8); }));
   const stackDim = [kit.box(scene, [0.03, 0.03, 0.03], 0xffd23a, [0, 0, 0], { center: true, emissive: 0xffb000, emissiveIntensity: 0.7 })];
 
   // ======================= towers + forklifts (S9-S11) =======================
@@ -536,11 +538,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [x, 1.3 + u * 1.6 + Math.sin(t * 5) * 0.08, z], look: [x * 0.4 - 1, 0.9 + u * 2.2, z - 22] };
   });
   // S1 rise over the park: lake, tents, city
-  dir.follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(40, -10, k), lerp(6, 58, k), lerp(14, -50, k)], look: [lerp(150, 150, k), lerp(6, 0, k), lerp(110, 125, k)] }; });
+  dir.follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(92, 182, k), lerp(4, 26, k), lerp(52, 36, k)], look: [lerp(140, 168, k), lerp(4, 0, k), lerp(105, 150, k)] }; });
   // S2-S3 box slams down; orbit close past the frowning visitors
   dir.follow(T0(2), (t, u) => {
-    const k = clamp((t - T0(2)) / (T1(3) - T0(2))), a = lerp(0.35, -0.45, ease.cruise(k)), d = lerp(70, 50, k);
-    return { pos: [Math.sin(a) * d, lerp(9, 5, k), Math.cos(a) * d], look: [0, lerp(8, 6, k), 0] };
+    const k = clamp((t - T0(2)) / (T1(3) - T0(2)));
+    if (t < T0(3)) { const q = ease.cruise((t - T0(2)) / D(2)); return { pos: [lerp(-40, -20, q), lerp(1.4, 3.6, q), lerp(66, 46, q)], look: [lerp(-12, 0, q), lerp(5, 6, q), lerp(20, 10, q)] }; }
+    const q = ease.cruise((t - T0(3)) / (T1(3) - T0(3)));
+    return { pos: [lerp(-26, 30, q), 3.2, 22.5], look: [lerp(-14, 42, q), 4, lerp(30, 34, q)] };
   });
   // S4 under the frame: the chain net drops and sags
   dir.follow(T0(4), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(30, 22, k), lerp(3, 5, k), lerp(-58, -48, k)], look: [lerp(0, 4, k), lerp(20, 14, k), lerp(-10, -4, k)] }; });
@@ -552,11 +556,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { pos: [lerp(8, 50, q), lerp(6, 26, q), lerp(-10, 62, q)], look: [lerp(2, 0, q), lerp(9, 8, q), lerp(1, 0, q)] };
   });
   // S7 dolly along the lath stack; one lath slides out
-  dir.follow(T0(7), (t, u) => { const k = ease.cruise(u); return { pos: [STK.x + lerp(-5.5, 1.5, k), lerp(2.6, 2.1, k), STK.z + lerp(4.2, 3.0, k)], look: [STK.x + lerp(-1, 4.5, k), 1.4, STK.z] }; });
+  dir.follow(T0(7), (t, u) => { const k = ease.cruise(u); return { pos: [STK.x + lerp(-9.5, -1.5, k), lerp(1.5, 2.5, k), STK.z + lerp(0.6, 3.8, k)], look: [STK.x + lerp(-4.4, 3.5, k), 1.2, STK.z] }; });
   // S8 low glide over the flat grid being laid, workers bolting
   dir.follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-22, 6, k), lerp(3.2, 4.5, k), lerp(36, 30, k)], look: [lerp(-12, 10, k), 0, lerp(24, 18, k)] }; });
   // S9 towers on forklifts push it up; low orbit
-  dir.add({ t0: T0(9), orbit: { center: [0, 0, 0], radius: 62, radius2: 52, height: 5, height2: 12, a0: 0.25, a1: 1.05, lookY: 6 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(9), orbit: { center: [0, 0, 0], radius: 46, radius2: 38, height: 4, height2: 10, a0: 0.15, a1: 1.45, lookY: 6 }, push: 0, drift: 0 });
   // S10 close on the highlighted cells as squares shear into diamonds
   dir.follow(T0(10), (t, u) => { const k = ease.cruise(u); const c = nodes[nodeAt(-4, 22)]; return { pos: [c.fx + lerp(-8, 6, k), lerp(9, 14, k), c.fz + lerp(16, 13, k)], look: [c.fx, c.h * lerp(0.6, 1, k), c.fz] }; });
   // S11 close on the joints, bolts flash, towers drop away
