@@ -1,0 +1,92 @@
+{
+ "slug": "stuttgart-city-library",
+ "title": "How Stuttgart City Library was designed",
+ "sentences": [
+  {
+   "text": "You get one empty square in Stuttgart, and half a million books that need a home.",
+   "visual": "fast low run over a busy Stuttgart street with trams, cars and people to an empty paved square; stacks of books pile up; label STUTTGART"
+  },
+  {
+   "text": "So you start the usual way: a glass box stuffed with shelves.",
+   "visual": "a clear glass box slams down; shelves pile in floor after floor; label GLASS BOX"
+  },
+  {
+   "text": "Small problem. Hard sunlight pours in and fades every book spine.",
+   "visual": "sunbeams stab through the glass; book spines fade grey; label FADED"
+  },
+  {
+   "text": "Here's the twist. You pick the plainest shape there is, a simple cube.",
+   "visual": "glass box collapses into a crisp grey cube that spins in; label JUST A CUBE"
+  },
+  {
+   "text": "Forty metres tall, forty four wide, nine floors up and two below.",
+   "visual": "camera rises up the cube face; floor lines tick up; labels 40 m, 9 + 2 FLOORS"
+  },
+  {
+   "text": "You skin it in glass blocks, so daylight arrives soft and milky.",
+   "visual": "glass blocks tile across the face in a wave; soft glow inside; label GLASS BLOCKS"
+  },
+  {
+   "text": "Then you cut a strict grid of square windows, the same on all four sides.",
+   "visual": "square windows punch out in rows; cube turns to show identical sides; label STRICT GRID"
+  },
+  {
+   "text": "Behind them sits a second glass wall, with a walkway in between.",
+   "visual": "cutaway corner: inner glass wall slides in, people stroll the gap; label DOUBLE SKIN"
+  },
+  {
+   "text": "At night, that gap lights up, and the whole cube glows deep blue.",
+   "visual": "sky goes dark; the cube glows blue over the square; label GLOWS BLUE"
+  },
+  {
+   "text": "Trouble is, a big box full of shelves soon feels like a warehouse.",
+   "visual": "inside, endless shelving rows, readers shuffle; label WAREHOUSE?"
+  },
+  {
+   "text": "But right at the core, you build a room with absolutely nothing in it.",
+   "visual": "shelves part, a white empty cube room forms in the middle; label EMPTY ROOM"
+  },
+  {
+   "text": "The heart: four storeys tall, fourteen metres each way, lit from a skylight.",
+   "visual": "inside the white heart looking up to a square skylight; labels THE HEART, 14 m"
+  },
+  {
+   "text": "No shelves, no signs, just white walls, a tiny pool and silence.",
+   "visual": "slow glide down to a small square water feature rippling on the white floor; label SILENCE"
+  },
+  {
+   "text": "Now the fun part. Above it, the book floors step outward like an upside down pyramid.",
+   "visual": "five white galleries step out one by one above the heart, a funnel; label UPSIDE-DOWN PYRAMID"
+  },
+  {
+   "text": "Five levels of galleries, linked by stairs that zigzag up the white hall.",
+   "visual": "camera climbs as staircases zigzag up between galleries; label 5 LEVELS"
+  },
+  {
+   "text": "Walls, floors and shelves are all white, so the only colour is the books.",
+   "visual": "everything white, colourful book spines pop on all shelves; label ONLY COLOUR"
+  },
+  {
+   "text": "Gus sorts a shelf into a perfect rainbow. Someone borrows the red one, and down go the rest.",
+   "visual": "Gus pushes books on a low shelf into rainbow order, proud; a reader lifts the red one away; the rest topple like dominoes; bubble 'My rainbow!'"
+  },
+  {
+   "text": "For the grand finale, the roof becomes a terrace with the whole city below.",
+   "visual": "camera rises out of the funnel to the roof terrace; people at the parapet; city and hills around; label ROOF TERRACE"
+  },
+  {
+   "text": "It opened in two thousand eleven, designed by Eun Young Yi.",
+   "visual": "golden hour, people stream across the square into the cube; title OPENED 2011",
+   "say": "It opened in two thousand eleven, designed by Eun Young Yee."
+  },
+  {
+   "text": "And that, my friend, is how you design Stuttgart City Library in Stuttgart.",
+   "visual": "golden-hour orbit of the glass-block cube; title STUTTGART CITY LIBRARY"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a stone bench on the square in front of the cube, facing camera, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

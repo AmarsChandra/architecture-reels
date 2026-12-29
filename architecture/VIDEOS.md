@@ -1,6 +1,6 @@
 # All videos
 
-512 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+513 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -125,6 +125,7 @@
 | [Eads Bridge](videos/eads-bridge.mp4) | St. Louis | 1874 | 81 s | [source](buildings/eads-bridge/) |
 | [Eastgate Centre](videos/eastgate-centre.mp4) | Harare |  | 79 s | [source](buildings/eastgate-centre/) |
 | [The Eden Project (Biomes)](videos/eden-project.mp4) | St Austell, Cornwall, UK | 2001 | 68 s | [source](buildings/eden-project/) |
+| [Edificio Copan](videos/edificio-copan.mp4) | Sao Paulo (Centro, Republica), Brazil | 1966 | 79 s | [source](buildings/edificio-copan/) |
 | [Eiffel Tower](videos/eiffel-tower.mp4) | Paris | 1889 | 80 s | [source](buildings/eiffel-tower/) |
 | [Einstein Tower (Einsteinturm)](videos/einstein-tower.mp4) | Potsdam, Germany (Telegrafenberg) | 1924 | 81 s | [source](buildings/einstein-tower/) |
 | [El Castillo (Temple of Kukulcan), Chichen Itza](videos/chichen-itza.mp4) | Chichen Itza, Yucatan, Mexico | final stage about 900-1000 AD | 77 s | [source](buildings/chichen-itza/) |

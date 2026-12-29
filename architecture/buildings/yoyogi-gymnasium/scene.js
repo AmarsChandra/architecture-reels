@@ -224,6 +224,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- people walking in, workers, cranes ----------------
   const crowdIn = []; for (let k = 0; k < 36; k++) crowdIn.push(walker(kit, scene, k));
+  const passers = []; for (let k = 0; k < 16; k++) passers.push(walker(kit, scene, k + 3));
   const workers = []; for (let k = 0; k < 8; k++) { const w = walker(kit, scene, k, 0xff9a3c); const hat = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6, 0, TAU, 0, Math.PI / 2), kit.mat(0xf2c14e)); hat.position.y = 1.74; w.userData.body.add(hat); workers.push(w); }
   const cranes = [kit.crane(scene, [-24, 74], 58, 52), kit.crane(scene, [26, -74], 58, 52)];
   // judges, podium
@@ -365,6 +366,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     halves.forEach(h => { let n = h.nFans; if (IN(t, 17, 18)) { const rows = NR * prog(t, T0(17) + 0.1, seatT - T0(17) + 1.2, ease.linear); const r0 = Math.floor(rows); n = r0 >= NR ? h.nFans : h.rowStart[r0] + Math.floor((h.rowStart[r0 + 1] - h.rowStart[r0]) * (rows - r0)); } h.bodies.count = n; h.heads.count = n; });
 
     // ---- people streaming into the two openings (S12, S18)
+    { const on = IN(t, 9, 10) || t >= T0(19), C = IN(t, 9, 10) ? V3(112, 0, 52) : GP, bg = IN(t, 9, 10) ? V3(-0.8, 0, -0.6) : V3(-0.84, 0, -0.54), pp = V3(-bg.z, 0, bg.x);
+      passers.forEach((p, k) => { p.visible = on; if (!on) return; const dir = k % 2 ? 1 : -1, off = (((t * 1.35 + k * 3.7) % 26) - 13) * dir, dist = 4.5 + k * 1.1;
+        p.position.set(C.x + bg.x * dist + pp.x * off, 0, C.z + bg.z * dist + pp.z * off); p.rotation.y = Math.atan2(-pp.z * dir, pp.x * dir); p.userData.walk(t, true, 8); }); }
     crowdIn.forEach((p, k) => { const on12 = IN(t, 12, 13) || t >= T0(18); p.visible = on12; if (!on12) return; const side = k % 2 ? 1 : -1, f = ((t * 0.045 + k * 0.137) % 1);
       const A = V3(side * 125, 0, -side * 45), Bp = V3(side * 58, 0, -side * 5); const P = A.clone().lerp(Bp, f); P.z += Math.sin(k * 2.1) * 4; P.x += Math.cos(k * 1.7) * 3;
       p.position.copy(P); p.rotation.y = Math.atan2(-(Bp.z - A.z), Bp.x - A.x); p.userData.walk(t, true); });
@@ -462,11 +466,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const span = (i, j) => T0(j) - T0(i);
   const orb = (cx, cy, cz, a, r, y, ly) => ({ pos: [cx + Math.sin(a) * r, y, cz + Math.cos(a) * r], look: [cx, ly, cz] });
   // S0 hook: fast skim along a lane rope past swimmers, toward the diving tower
-  dir.follow(0, (t, u) => { const x = lerp(-28, 22, u), z = -PW / 2 + 3 * PW / 8 + 0.7; return { pos: [x, 0.95 + Math.sin(t * 3) * 0.1, z], look: [x + 9, lerp(0.6, 6, ease.inOut(u)), z + lerp(0.6, 2.5, u)] }; });
+  dir.follow(0, (t, u) => { const x = lerp(-27, 31, u), z = -PW / 2 + 3 * PW / 8 + 0.42 + Math.sin(t * 2.3) * 0.12; return { pos: [x, 0.72 + Math.sin(t * 3.4) * 0.12, z], look: [x + 8, lerp(0.45, 6, ease.in(u)), z + lerp(0.9, 2.5, u) + Math.sin(t * 1.7) * 0.5] }; });
   // S1 columns rise, slab drops: orbit from above the stands
   dir.follow(T0(1), (t, u) => { const k = ease.cruise(u); return orb(-4, 0, 0, lerp(2.2, 1.5, k), lerp(50, 42, k), lerp(12, 17, k), lerp(6, 10, k)); });
   // S2-S3 seat height in the stands: columns slide across the view; then slab lifts
-  dir.follow(T0(2), (t, u) => { const k = ease.cruise(clamp((t - T0(2)) / span(2, 4))); return { pos: [lerp(-14, 6, k), lerp(9.5, 10.5, k), 34], look: [lerp(20, 30, k), lerp(5, 22, ease.inOut(k)), 2] }; });
+  dir.follow(T0(2), (t, u) => { const k = ease.cruise(clamp((t - T0(2)) / span(2, 4))); return { pos: [lerp(-24, 12, k), lerp(5.5, 8, k), 30], look: [lerp(14, 34, k), lerp(5, 22, ease.inOut(k)), 2] }; });
   // S4 masts rise: low at the base of the +x mast, rising to show both
   dir.follow(T0(4), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(84, 112, k), lerp(3, 30, k), lerp(20, 42, k)], look: [lerp(63, -12, k), lerp(14, 22, k), 0] }; });
   // S5-S6 at the mast top as cables unreel, then pull back to see the lean
@@ -476,7 +480,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S8 the roof skin drapes down
   dir.follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(34, 8, k), lerp(48, 40, k), lerp(70, 64, k)], look: [lerp(10, -4, k), lerp(18, 14, k), 12] }; });
   // S9 eaves: low behind the pavilion, roof profile beyond
-  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(120, 116, k), lerp(4, 6, k), lerp(68, 58, k)], look: [lerp(70, 50, k), lerp(14, 18, k), lerp(16, 10, k)] }; });
+  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(130, 113, k), lerp(3.5, 6, k), lerp(74, 61, k)], look: [lerp(76, 50, k), lerp(13, 18, k), lerp(18, 8, k)] }; });
   // S10 inside, looking up at the skylight
   dir.follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-24, 8, k), lerp(3, 7, k), lerp(14, 10, k)], look: [lerp(-8, 22, k), lerp(20, 24, k), 0] }; });
   // S11-S12 top view: halves slide apart, then drop into a high orbit
@@ -495,7 +499,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S18 golden reveal orbit
   dir.follow(T0(18), (t, u) => { const k = ease.cruise(u); return orb(0, 0, 0, lerp(0.35, 1.05, k), lerp(150, 125, k), lerp(26, 40, k), 14); });
   // S19 Gus on the bollard; camera moves toward and around him (never away)
-  const FIN_A0 = 1.25, FIN_A1 = 0.7, FIN_E = 0.12;
+  const FIN_A0 = 1.55, FIN_A1 = 0.45, FIN_E = 0.12;
   dir.follow(T0(19), (t, u) => {
     const G = GP.clone(); G.y += 0.36;
     const k = ease.linear(u), d = lerp(2.85, 2.55, k), a = lerp(FIN_A0, FIN_A1, k);
