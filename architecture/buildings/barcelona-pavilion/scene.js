@@ -69,8 +69,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   winTex.wrapS = winTex.wrapT = THREE.RepeatWrapping;
 
   // ---------------- the fairground ----------------
-  flat(4000, 4000, 0, -0.02, 0, kit.mat(0xd8ccb2));
-  flat(420, 30, 0, 0.0, 31, kit.mat(0xcbbd9f));                                   // the avenue
+  const groundTex = canvasTex(64, 64, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#d2c8b4'; g.fillRect(0, 0, w, 3); g.fillRect(0, 0, 3, h); g.fillStyle = '#ece6da'; g.fillRect(34, 34, 30, 30); });
+  groundTex.repeat.set(1000, 1000);
+  flat(4000, 4000, 0, -0.02, 0, M({ map: groundTex, color: 0xd8ccb2, roughness: 0.9 }));
+  const paveTex = canvasTex(64, 64, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#d4d4d4'; g.fillRect(0, 0, 32, 32); g.fillRect(32, 32, 32, 32); g.fillStyle = '#aaaaaa'; g.fillRect(0, 0, w, 2); g.fillRect(0, 0, 2, h); g.fillRect(0, 31, w, 2); g.fillRect(31, 0, 2, h); });
+  paveTex.repeat.set(140, 10);
+  flat(420, 30, 0, 0.0, 31, M({ map: paveTex, color: 0xf2e6d0, roughness: 0.85 }));   // the avenue
   { const L = []; for (let x = -210; x < 210; x += 3) for (const z of [17, 45]) L.push({ p: [x, 0.03, z], s: [2.6, 0.05, 1.2] }); instBoxes(scene, kit.mat(0xb7a88c), L, false); }
   const gravel = flat(60, 26, 0, 0.01, 0, kit.mat(0xc2b49a));                    // the empty plot
   { const L = []; for (const [x, z] of [[-28, -11], [28, -11], [-28, 11], [28, 11]]) L.push({ p: [x, 0.5, z], s: [0.15, 1, 0.15] });
@@ -468,13 +472,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const camDirF = t => { const a = finalA(t); return [Math.sin(a), Math.cos(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 
-  const hookP = new THREE.CatmullRomCurve3([V3(132, 30, 30), V3(100, 12, 31), V3(62, 4.6, 29), V3(28, 4.2, 25), V3(10, 6.5, 22), V3(2, 8, 20)]);
-  const hookL = new THREE.CatmullRomCurve3([V3(100, 8, 31), V3(64, 3, 31), V3(30, 2.5, 28), V3(6, 1.5, 14), V3(0, 1, 2), V3(0, 0.5, 0)]);
+  const hookP = new THREE.CatmullRomCurve3([V3(150, 2.4, 27.6), V3(105, 2.2, 27.6), V3(60, 2.4, 27.2), V3(28, 3.4, 24), V3(9, 6.5, 19.5), V3(2, 8.5, 18.5)]);
+  const hookL = new THREE.CatmullRomCurve3([V3(125, 0.6, 28.4), V3(80, 0.6, 28.4), V3(36, 1, 27), V3(6, 1.5, 14), V3(0, 1, 2), V3(0, 0.5, 0)]);
   const glideP = new THREE.CatmullRomCurve3([V3(-20, 15, 26), V3(-12, 10, 20), V3(-3, 4.2, 14), V3(-0.3, 2.9, 9.5), V3(-0.25, 2.8, 5.5), V3(1.5, 2.8, 2.2), V3(6, 2.9, 2.3)]);
   const glideL = new THREE.CatmullRomCurve3([V3(5, 2, 0), V3(5, 2, 0), V3(-0.25, 2.4, 4), V3(-0.25, 2.5, 0), V3(3, 2.5, -2), V3(10, 2.6, 0), V3(16, 2.6, 2)]);
 
-  const dir = withFollow(new Director(camera, { push: 0.1, drift: 0.16 }));
-  dir.post.push((t, cam) => { cam.rotateY(0.004 * Math.sin(t * 4.7) + 0.0025 * Math.sin(t * 11.3)); cam.rotateX(0.0035 * Math.sin(t * 5.9 + 1)); cam.updateMatrixWorld(); });
+  const dir = withFollow(new Director(camera, { push: 0.14, drift: 0.24 }));
+  dir.post.push((t, cam) => { if (t < T0(1)) cam.rotateZ(0.09 * Math.sin(t * 1.9)); cam.rotateY(0.004 * Math.sin(t * 4.7) + 0.0025 * Math.sin(t * 11.3)); cam.rotateX(0.0035 * Math.sin(t * 5.9 + 1)); cam.updateMatrixWorld(); });
   dir.post.push((t, cam) => hud.forEach(h => {
     const vis = t >= h.a && t < h.b;
     if (!vis) { h.s.visible = false; return; }
@@ -483,9 +487,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const P = v => [v.x, v.y, v.z];
   dir
     // S0 hook: swoop down the fair avenue over fountains and crowds to the empty plot
-    .follow(0, (t, u) => { const k = clamp(u * 0.9 + 0.1 * u * u); return { pos: P(hookP.getPoint(k)), look: P(hookL.getPoint(Math.min(1, k + 0.03))) }; }, { fov: 66 })
+    .follow(0, (t, u) => { const k = clamp(u * 1.02 - 0.02 * u * u); return { pos: P(hookP.getPoint(k)), look: P(hookL.getPoint(Math.min(1, k + 0.03))) }; }, { fov: 66 })
     // S1 the closed hall pops up, doors slam
-    .follow(T0(1), (t, u) => { const a = lerp(-0.7, -0.2, u); return { pos: [Math.sin(a) * 36, lerp(7, 9, u), Math.cos(a) * 36], look: [0, lerp(4, 4.5, u), 0] }; }, { fov: 62 })
+    .follow(T0(1), (t, u) => { const a = lerp(-1.0, 0.25, u); return { pos: [Math.sin(a) * 27, lerp(3, 7, u), 4 + Math.cos(a) * 24], look: [0, lerp(3.5, 4.5, u), 0] }; }, { fov: 64 })
     // S2-S3 roof off: down into the empty hall, then the walls fall open
     .follow(T0(2), (t, u) => { const k = clamp((t - T0(2)) / (T0(4) - T0(2))), e = ease.cruise(k); return { pos: [lerp(-16, 8, e), lerp(12, 17, e), lerp(14, 26, e)], look: [lerp(-4, 2, e), lerp(1, 2, e), 0] }; }, { fov: 64 })
     // S4 platform, roof hovering, columns shoot up
@@ -503,15 +507,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S11 low along the filling pool
     .follow(T0(11), (t, u) => ({ pos: [lerp(-4, -19, u), lerp(5.2, 6.4, u), lerp(12.5, 12, u)], look: [lerp(-10, -17, u), PY - 1.2, 3] }), { fov: 62 })
     // S12 round the marble wall into the small court, statue rises
-    .follow(T0(12), (t, u) => ({ pos: [lerp(19.2, 23.6, u), lerp(PY + 2.6, PY + 2.2, u), lerp(1.6, -1.6, u)], look: [lerp(23, 25.4, u), PY + 1.0, -7.4] }), { fov: 58 })
+    .follow(T0(12), (t, u) => ({ pos: [lerp(19.0, 25.8, u), lerp(PY + 3.0, PY + 1.8, u), lerp(2.0, -2.6, u)], look: [lerp(22.5, 25.4, u), PY + lerp(0.6, 1.3, u), -7.4] }), { fov: 58 })
     // S13 Gus and the ribbon
-    .follow(T0(13), (t, u) => ({ pos: [lerp(5.6, 4.0, u), lerp(PY + 2.4, PY + 2.1, u), lerp(12.2, 10.8, u)], look: [lerp(-1.0, -2.6, u), PY + 0.9, 6.2] }), { fov: 60 })
+    .follow(T0(13), (t, u) => ({ pos: [lerp(6.6, 2.6, u), lerp(PY + 2.6, PY + 2.0, u), lerp(12.4, 10.6, u)], look: [lerp(-0.6, -2.8, u), PY + 0.9, 6.2] }), { fov: 60 })
     // S14-S15 high orbit: the pavilion is taken apart, photos flutter down in black and white
     .follow(T0(14), (t, u) => { const k = clamp((t - T0(14)) / (T0(16) - T0(14))), e = ease.cruise(k); const a = lerp(0.65, -0.1, e), r = lerp(50, 24, e); return { pos: [Math.sin(a) * r, lerp(30, 14, e), Math.cos(a) * r], look: [0, lerp(8, 0, e), 0] }; }, { fov: 62 })
     // S16 colour returns, everything flies back
-    .follow(T0(16), (t, u) => ({ pos: [lerp(26, 10, u), lerp(10, 5, u), lerp(28, 20, u)], look: [lerp(4, 4, u), lerp(4, 2.6, u), 0] }), { fov: 62 })
+    .follow(T0(16), (t, u) => ({ pos: [lerp(30, 6, u), lerp(12, 4.5, u), lerp(26, 16, u)], look: [lerp(6, 2, u), lerp(4, 2.4, u), 0] }), { fov: 62 })
     // S17 golden hour reveal across the pool
-    .follow(T0(17), (t, u) => ({ pos: [lerp(-25, -15, u), lerp(7.5, 8.5, u), lerp(17, 15.5, u)], look: [lerp(-2, 3, u), lerp(0.6, 0.8, u), 0] }), { fov: 62 })
+    .follow(T0(17), (t, u) => ({ pos: [lerp(-27, -9, u), lerp(8.5, 6, u), lerp(16, 14, u)], look: [lerp(-6, 4, u), lerp(0.6, 1.2, u), 0] }), { fov: 62 })
     // S18 Gus on the terrace, camera gliding toward him
     .follow(T0(18), (t, u) => {
       const d = lerp(11.4, 10.7, clamp((t - T0(18)) / (END - T0(18)))), cy = GUSF.y + 0.6 * GSF;

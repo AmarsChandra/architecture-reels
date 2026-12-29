@@ -1,0 +1,91 @@
+{
+ "slug": "park-hill-sheffield",
+ "title": "How Park Hill was designed",
+ "sentences": [
+  {
+   "text": "Your brief: rehouse a Sheffield hillside in one big block, without losing its street life.",
+   "visual": "fast low run down a cobbled terrace street with washing lines, kids and neighbours on doorsteps; label SHEFFIELD"
+  },
+  {
+   "text": "Right now, families live in cramped back to back terraces, chatting on the doorstep.",
+   "visual": "camera skims the slate roofs and chimneys of the back-to-back rows; neighbours chat on doorsteps; label BACK TO BACKS"
+  },
+  {
+   "text": "So you start the usual way: a tall slab with a dark corridor on every floor.",
+   "visual": "the terraces sink away, a plain tall slab rises in their place; label CORRIDORS"
+  },
+  {
+   "text": "Small problem. Nobody chats in a corridor, so neighbours become strangers.",
+   "visual": "inside a dim corridor, people walk past each other and doors slam one by one; label STRANGERS"
+  },
+  {
+   "text": "Here's the twist. You pull the corridor outside and make it a street in the sky.",
+   "visual": "a slice of facade slides back, opening a wide deck along the front with doors and people; label STREET IN THE SKY"
+  },
+  {
+   "text": "Each deck is ten feet wide, enough for a milk float to hum along.",
+   "visual": "camera alongside a little milk float gliding down the deck past doors and kids; label 10 FT WIDE"
+  },
+  {
+   "text": "Trouble is, a street on every single floor eats a huge chunk of the building.",
+   "visual": "decks open on every floor, the block looks hollow; label TOO MUCH DECK"
+  },
+  {
+   "text": "Easy fix. Decks run every third floor, serving homes above and below.",
+   "visual": "two of every three decks close up again; label EVERY 3RD FLOOR"
+  },
+  {
+   "text": "Stack it up, and you fit nine hundred and ninety five homes.",
+   "visual": "the block stretches out long and windows light up in a wave; label 995 HOMES"
+  },
+  {
+   "text": "But the site is a steep hillside, sloping down toward the city.",
+   "visual": "the ground tilts up under the block into a steep hill; label STEEP HILL"
+  },
+  {
+   "text": "Now the fun part. You keep the roof perfectly level, and let the hill do the rest.",
+   "visual": "a glowing level line runs along the roof while the ground rises under the far end; label LEVEL ROOF"
+  },
+  {
+   "text": "So the block grows from four storeys at the top to thirteen at the bottom.",
+   "visual": "camera glides down the slope along the facade; labels 4 STOREYS then 13 STOREYS"
+  },
+  {
+   "text": "Which means almost every deck runs straight out onto the hillside somewhere.",
+   "visual": "the decks glow one by one and each meets the ground somewhere uphill; label DECKS MEET GROUND"
+  },
+  {
+   "text": "Stroll out your front door, keep walking, and you're on the grass.",
+   "visual": "follow a resident walking along a deck until it ends on the hillside, onto the grass; label NO STAIRS"
+  },
+  {
+   "text": "Each deck takes an old street's name, and old neighbours move in side by side.",
+   "visual": "street name boards pop up along a deck, neighbours wave from doorways; label OLD STREET NAMES"
+  },
+  {
+   "text": "Gus knocks to borrow one cup of sugar. Word spreads down the deck, and every door hands him another.",
+   "visual": "Gus at a door on the deck; doors open one after another and each neighbour stacks another cup on him until he wobbles under a tower; bubble 'I said ONE!'"
+  },
+  {
+   "text": "Later it slid into decline, until it was listed as worth keeping.",
+   "visual": "colours drain to grey, boarded windows, weeds; a plaque pops up; label LISTED"
+  },
+  {
+   "text": "For the grand finale, it's stripped to the concrete frame and filled with bright panels.",
+   "visual": "old brick panels fly out leaving the bare frame, then bright red, orange, yellow and green panels slot in; label NEW COLOURS"
+  },
+  {
+   "text": "Park Hill opened in nineteen sixty one, and its sky streets still hug the hill.",
+   "visual": "golden hour, people stroll the decks, camera rises along the bright facade; title OPENED 1961"
+  },
+  {
+   "text": "And that, my friend, is how you design Park Hill in Sheffield.",
+   "visual": "golden-hour orbit of the whole block on its hill above the city; title PARK HILL"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a low wall on the hillside in front of the coloured block, facing camera, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

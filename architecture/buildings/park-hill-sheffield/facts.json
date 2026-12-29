@@ -1,0 +1,22 @@
+{
+ "building": "Park Hill",
+ "city": "Sheffield",
+ "country": "England",
+ "architect": "Jack Lynn and Ivor Smith (city architect's department)",
+ "year": 1961,
+ "facts": [
+  {"claim": "Built 1957-1961 on a cleared hillside of back-to-back terraced streets above Sheffield city centre; completed/opened 1961", "value": 1961, "source": "https://historicengland.org.uk/listing/the-list/list-entry/1246881"},
+  {"claim": "995 flats and maisonettes (one source gives 996)", "value": 995, "source": "https://historicengland.org.uk/services-skills/education/educational-images/council-housing-park-hill-sheffield-4588"},
+  {"claim": "Access decks ('streets in the sky') on every third floor, serving maisonettes on and above the deck and one-storey flats set below", "value": 3, "source": "https://historicengland.org.uk/listing/the-list/list-entry/1246881"},
+  {"claim": "Deck access roadways about 10 feet (3.0 m) wide", "value": 10, "source": "https://www.archdaily.com/791939/ad-classics-park-hill-estate-sheffield-jack-lynn-ivor-smith"},
+  {"claim": "Decks were wide enough for milk floats to drive along them", "source": "https://www.dezeen.com/2014/09/10/brutalist-buildings-park-hill-jack-lynn-ivor-smith/"},
+  {"claim": "Steeply sloping site (gradient about 1 in 10); a constant roof level was kept, so block heights range from four storeys to thirteen storeys", "value": 13, "source": "https://historicengland.org.uk/listing/the-list/list-entry/1246881"},
+  {"claim": "Lowest height of the blocks: four storeys at the top of the slope", "value": 4, "source": "https://historicengland.org.uk/listing/the-list/list-entry/1246881"},
+  {"claim": "All decks save the uppermost reach ground level at some point of the scheme", "source": "https://historicengland.org.uk/listing/the-list/list-entry/1246881"},
+  {"claim": "Decks were named after the old streets they replaced, and families were rehoused next to their former neighbours", "source": "https://www.dezeen.com/2014/09/10/brutalist-buildings-park-hill-jack-lynn-ivor-smith/"},
+  {"claim": "Exposed concrete frame with brick infill panels in four colours, darker at the lower floors and lighter toward the roof", "value": 4, "source": "https://www.archdaily.com/791939/ad-classics-park-hill-estate-sheffield-jack-lynn-ivor-smith"},
+  {"claim": "The estate declined over later decades; it was Grade II* listed in 1998 (not spoken)", "value": 1998, "source": "https://www.sheffield.gov.uk/sites/default/files/docs/libraries-and-archives/archives-and-local-studies/research/Park_Hill_and_Hyde_Park_Study_Guide_v_1-12.pdf"},
+  {"claim": "Renovation (first phase finished in the 2010s) stripped the blocks to the concrete frame and replaced the brick infill and timber windows with brightly coloured anodised aluminium panels and large areas of glazing", "source": "https://architizer.com/projects/park-hill/"},
+  {"claim": "Later phases kept the original brick infill", "source": "https://www.dezeen.com/2022/12/15/mikhail-riches-park-hill-estate-sheffield/"}
+ ]
+}
