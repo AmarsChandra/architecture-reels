@@ -1,0 +1,23 @@
+{
+  "title": "Heaven Must Be Missing an Angel",
+  "artist": "Tavares",
+  "label": "Capitol",
+  "year": "1976",
+  "genre": "Disco",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/71473389",
+  "video_url": "",
+  "_deezer_genres": [
+    "Dance"
+  ],
+  "_deezer_release_date": "1994-01-01",
+  "target": [
+    3458,
+    3117
+  ]
+}
