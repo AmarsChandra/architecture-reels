@@ -33,6 +33,9 @@ config.json ──► timeline ──► chart (notes) ──► soundtrack.wav 
 4. **Frames**: per-level gradient background with spikes, a speaker that pulses on the beat, drifting crystal shards, translucent lanes, falling notes and hold tails, hit particles, feet that curl, a combo pop, level dots, banners with a flash, and the CTA.
 5. **Encoding**: H.264 CRF 19 + AAC 192k, 1080×1920, 30 fps, faststart.
 
+### Road style (`"style": "road"`, `road.py`)
+A second renderer that uses the same timeline, chart and audio. It draws a perspective road (horizon y=640, hit line y=1290, depth d → scale 1/(1+d)) and moves each note toward the hit line at a speed set by its level's `lead_time` (× 2.1 horizon-to-hit). Each level gets a scenery zone. Pass `"zones": ["frost", "neon", ...]` to choose them yourself; otherwise they are picked by seed, calm zones first and an intense one last, with Christmas songs starting in Frostbite Pines. Optional fields: `header_title`, `header_sub`, `counter_word` (default `CURLS`). `factory.py render --style road NAME` re-skins an existing config into `videos/<body>-road/` without changing the config.
+
 ## 3. Making a new reel
 
 ```bash

@@ -898,12 +898,25 @@ def main():
     print(f"duration {total:.1f}s  notes {len(notes)}  levels "
           + ", ".join(f"{60 / s['spb']:.0f}bpm@{s['start']:.1f}s" for s in segs))
     init_args = (cfg, segs, intro, notes, outro_start, total)
+    frame_fn = render_frame
+    if cfg.get("style") == "road":                     # perspective-highway look (road.py)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import road
+        road.bind(sys.modules[__name__])
+        frame_fn = road.render_frame
+        _init = init_worker
+        def init_road(*a):
+            _init(*a)
+            road.init(*a)
+        init_worker_fn = init_road
+    else:
+        init_worker_fn = init_worker
 
     if args.preview:
-        init_worker(*init_args)
+        init_worker_fn(*init_args)
         for s in args.preview.split(","):
             fi = int(float(s) * cfg["fps"])
-            Image.frombytes("RGB", (W, H), render_frame(fi)).save(out.replace(".mp4", f"_{float(s):05.1f}s.png"))
+            Image.frombytes("RGB", (W, H), frame_fn(fi)).save(out.replace(".mp4", f"_{float(s):05.1f}s.png"))
         print("previews written next to", out)
         return
 
@@ -922,9 +935,9 @@ def main():
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{cfg['width']}x{cfg['height']}", "-r", str(cfg["fps"]), "-i", "-",
         "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-    init_worker(*init_args)
+    init_worker_fn(*init_args)
     for i in range(nframes):
-        ff.stdin.write(render_frame(i))
+        ff.stdin.write(frame_fn(i))
         if i % 300 == 0:
             print(f"  frame {i}/{nframes}", flush=True)
     ff.stdin.close()

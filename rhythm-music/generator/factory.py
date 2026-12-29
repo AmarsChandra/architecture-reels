@@ -167,10 +167,15 @@ def fetch_audio(spec):
     return wav
 
 
-def render(name):
+def render(name, style=None):
     cfg_path = os.path.join(CONFIGS, name + ".json")
     cfg = json.load(open(cfg_path))
-    out = video_path(name)
+    out = video_path(name, style)
+    if style:                                   # re-skin an existing config without touching it
+        cfg["style"] = style
+        os.makedirs(AUDIO_CACHE, exist_ok=True)
+        cfg_path = os.path.join(AUDIO_CACHE, f"{name}.{style}.json")
+        json.dump(cfg, open(cfg_path, "w"))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     cmd = [sys.executable, os.path.join(HERE, "generate.py"), cfg_path, "-o", out]
     audio = cfg.get("song", {}).get("audio")
@@ -188,9 +193,11 @@ def render(name):
     print(f"done {name}  ({mb:.0f} MB)")
 
 
-def video_path(name):
+def video_path(name, style=None):
     cfg = json.load(open(os.path.join(CONFIGS, name + ".json")))
-    return os.path.join(VIDEOS, cfg.get("body", "feet"), name + ".mp4")
+    style = style or cfg.get("style")
+    folder = cfg.get("body", "feet") + (f"-{style}" if style and style != "classic" else "")
+    return os.path.join(VIDEOS, folder, name + ".mp4")
 
 
 def all_configs():
@@ -198,11 +205,12 @@ def all_configs():
 
 
 def cmd_render(a):
-    names = a.names or [n for n in all_configs() if not os.path.exists(video_path(n))]
+    names = a.names or [n for n in all_configs() if not os.path.exists(video_path(n, a.style))
+                        and (not a.style or json.load(open(os.path.join(CONFIGS, n + ".json"))).get("body", "feet") == "feet")]
     if not names:
         print("nothing to render: every config has a video")
     for n in names:
-        render(n)
+        render(n, a.style)
 
 
 def cmd_list(a):
@@ -232,7 +240,9 @@ def main():
     p.add_argument("--skin", default=None); p.add_argument("--force", action="store_true")
     p.set_defaults(fn=cmd_pd)
     r = sub.add_parser("render", help="render configs that have no video yet (or the named ones)")
-    r.add_argument("names", nargs="*"); r.set_defaults(fn=cmd_render)
+    r.add_argument("names", nargs="*")
+    r.add_argument("--style", default=None, help="road: re-render in the perspective-road look into videos/<body>-road/")
+    r.set_defaults(fn=cmd_render)
     l = sub.add_parser("list"); l.set_defaults(fn=cmd_list)
     a = ap.parse_args()
     a.fn(a)

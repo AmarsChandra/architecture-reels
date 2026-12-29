@@ -10,7 +10,8 @@ Feet is the main format: new videos are foot videos unless decided otherwise.
 
 ```
 videos/
-  feet/     29 videos  <- the main series
+  feet-road/  29 videos  <- the same 29 foot videos in the "road" style (newest look)
+  feet/     29 videos  <- the main series (classic falling-lanes look)
   cheeks/   12 videos  (paused)
   eyes/      1 video   (paused)
   butt/      2 videos  (dropped)
@@ -26,6 +27,8 @@ videos/
 | Licensed songs, add the official sound when posting (see the `.sound.txt`) | `song-last-christmas-feet`, `song-all-i-want-for-christmas-is-you-feet`, `song-gonna-make-you-sweat-feet` |
 
 For the public-domain videos, every falling note is a melody note (pitch up = right lane, down = left) and the tempo rises each level. Carol of the Bells is Leontovych's "Shchedryk" (1916); Auld Lang Syne is for New Year's Eve.
+
+**Road style (`videos/feet-road/`)**: the same 29 foot videos, with the same notes and audio, re-skinned. The notes ride a 3D road toward the feet, and the scenery changes every level. There are 11 zones: Buttercup Hills, Palm Beach, Maple Road, Frostbite Pines, Dune Drift, Neon District, Crystal Cavern, Gumdrop Lane, Magma Mile, Zero Gravity and Storm Summit. Calm zones come first and an intense zone closes level 5, where the feet catch fire. The header shows the song, a progress bar with a tick at each level, the level name with a difficulty rating, and the zone name followed by a joke line ("MY TOES HURT", "CALL A DOCTOR"). A "CURLS" counter sits between the feet. The intro asks viewers to comment their score, and the end card shows the total ("142 CURLS / HOW MANY DID YOU HIT?"). The perspective-road layout comes from reference reels; the art, zones and names are original. The code is in `generator/road.py`.
 
 Every video is about 60 s, 1080×1920 (9:16), 30 fps, H.264 + AAC. New videos come without caption files; older ones still have a `.caption.txt`.
 
@@ -75,6 +78,7 @@ python3 factory.py song "Song Title" "Artist" 120 --body cheeks --theme candy --
 # 2. render every config that has no video yet (about 40 s each) into videos/<body>/
 python3 factory.py render
 
+python3 factory.py render --style road   # road-style versions of every foot video, into videos/feet-road/
 python3 factory.py list                  # which configs have videos
 python3 factory.py render NAME           # re-render one, e.g. after nudging its bpm
 ```
