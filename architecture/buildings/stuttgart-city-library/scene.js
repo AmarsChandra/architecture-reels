@@ -527,7 +527,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S0 hook: fast low run along the tram street, then swing up over the square to the book piles
     .follow(0, (t, u) => {
       const k = clamp(u / 0.62), r = clamp((u - 0.62) / 0.38);
-      const x0 = lerp(225, 95, k), x = lerp(x0, 10, ease.inOut(r)), y = 2.0 + 0.3 * Math.sin(u * 23) + 16 * ease.inOut(r), z = lerp(STZ - 4.4, 46, ease.inOut(r));
+      const x0 = lerp(225, 95, k), x = lerp(x0, 10, ease.inOut(r)), y = 2.0 + 0.3 * Math.sin(u * 23) + 16 * ease.inOut(r), z = lerp(STZ - 1.0, 46, ease.inOut(r));
       return { pos: [x, y, z], look: [lerp(x0 - 7, 0, ease.inOut(r)), lerp(2.6, 1, ease.inOut(r)), lerp(STZ - 12, -2, ease.inOut(r))] };
     })
     // S1 glass box slams down and fills
@@ -537,7 +537,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S3 the cube spins in
     .add({ t0: T0(3), orbit: { center: [0, 0, 0], radius: 72, radius2: 58, height: 8, height2: 20, a0: 1.5, a1: -0.1, lookY: 17 }, push: 0, drift: 0 })
     // S4 rise up the face
-    .follow(T0(4), (t, u) => { const a = lerp(-0.5, 1.5, u), r = lerp(66, 56, u); return { pos: [Math.sin(a) * r, lerp(2.5, 26, ease.inOut(u)), Math.cos(a) * r], look: [0, lerp(14, 22, ease.inOut(u)), 0] }; })
+    .follow(T0(4), (t, u) => { const a = lerp(-0.7, 1.9, u), r = lerp(50, 42, u); return { pos: [Math.sin(a) * r, lerp(2, 24, ease.inOut(u)), Math.cos(a) * r], look: [0, lerp(13, 24, ease.inOut(u)), 0] }; })
     // S5 close sweep across the tiling glass blocks
     .follow(T0(5), (t, u) => { const x = lerp(-26, 14, u); return { pos: [x, lerp(6, 16, u), 34], look: [x + 4, lerp(10, 18, u), 0] }; })
     // S6 orbit: windows punch out, all sides the same
