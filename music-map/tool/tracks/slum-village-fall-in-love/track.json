@@ -1,0 +1,23 @@
+{
+  "title": "Fall In Love",
+  "artist": "Slum Village",
+  "label": "GoodVibe",
+  "year": "2000",
+  "genre": "Hip Hop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3267681",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rap/Hip Hop"
+  ],
+  "_deezer_release_date": "2002-08-01",
+  "target": [
+    2208,
+    2138
+  ]
+}
