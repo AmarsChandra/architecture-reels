@@ -1,6 +1,6 @@
 # All videos
 
-532 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+533 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -238,6 +238,7 @@
 | [Kandovan rock-cone village (karan cliff dwellings)](videos/kandovan-rock-homes.mp4) | Kandovan, near Tabriz (Osku County) | said to be inhabited for about 700 years (sources vary) | 78 s | [source](buildings/kandovan-rock-homes/) |
 | [Kansai International Airport](videos/kansai-airport.mp4) | Osaka | 1994 | 79 s | [source](buildings/kansai-airport/) |
 | [Kariba Dam](videos/kariba-dam.mp4) | Kariba Gorge, Zambezi River (Zambia / Zimbabwe border) | 1959 | 81 s | [source](buildings/kariba-dam/) |
+| [Kawazu-Nanadaru Loop Bridge](videos/kawazu-loop-bridge.mp4) | Kawazu, Shizuoka Prefecture (Izu Peninsula), Japan | 1981 | 79 s | [source](buildings/kawazu-loop-bridge/) |
 | [The Kelpies](videos/the-kelpies.mp4) | Falkirk (The Helix park, beside the Forth and Clyde Canal), Scotland | 2013 | 80 s | [source](buildings/the-kelpies/) |
 | [Khaju Bridge](videos/khaju-bridge.mp4) | Isfahan |  | 80 s | [source](buildings/khaju-bridge/) |
 | [Kimbell Art Museum](videos/kimbell-art-museum.mp4) | Fort Worth, Texas, USA |  | 80 s | [source](buildings/kimbell-art-museum/) |
