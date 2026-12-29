@@ -1,0 +1,85 @@
+{
+ "slug": "giethoorn",
+ "title": "How Giethoorn was designed",
+ "sentences": [
+  {
+   "text": "Your job: build a farming village with no streets at all, just water, boats and bridges.",
+   "visual": "fast low skim down a canal under arched footbridges, punters gliding past, thatched farms either side"
+  },
+  {
+   "text": "So you start simple, with one muddy road and a row of farmhouses.",
+   "visual": "flat green bog, a dirt road draws itself, farmhouses pop up in a line, a cart rolls in"
+  },
+  {
+   "text": "Small problem. This land is soggy peat, so your cart sinks to its axles.",
+   "visual": "close on the cart wheels sinking into black peat, horse struggling, bubbles"
+  },
+  {
+   "text": "But that peat is also fuel, because once it dries, it burns like firewood.",
+   "visual": "peat block lifts out, dries pale, drops into a hearth and flames up"
+  },
+  {
+   "text": "So you cut it out in blocks, and stack them on narrow strips to dry.",
+   "visual": "spades cut, bricks fly onto long thin strips, rows of stacked peat build up"
+  },
+  {
+   "text": "Here's the twist. Every hole you dig fills straight up with water.",
+   "visual": "cutaway: freshly dug pits flood with groundwater one after another"
+  },
+  {
+   "text": "The peat is only about a metre deep, so the holes become shallow ponds.",
+   "visual": "side cutaway with a person for scale, peat layer over sand, label 1 m"
+  },
+  {
+   "text": "Trouble is, the drying strips are thin, so storms in seventeen seventy six washed them away.",
+   "visual": "storm waves chew the thin strips, they crumble, ponds merge into a lake, label 1776"
+  },
+  {
+   "text": "Easy fix. Stop fighting the water, and turn the leftover ditches into your streets.",
+   "visual": "aerial: the road dissolves, the ditch grid fills blue and becomes a canal network"
+  },
+  {
+   "text": "Every farm gets its own little island, and a flat boat called a punter.",
+   "visual": "islands rise from the channels, a farmhouse lands on each, punters slide to every bank"
+  },
+  {
+   "text": "You push it along with a pole, and it carries peat, hay, and even the cows.",
+   "visual": "chase a punter: farmer poling, hay stack, then a cow standing in the next boat"
+  },
+  {
+   "text": "To store all that hay, the farm grows tall, under a steep roof of reed thatch.",
+   "visual": "farmhouse stretches upward, steep thatch roof layers drop on, hay fills the loft"
+  },
+  {
+   "text": "But islands need neighbours, so you add arched footbridges, high enough for loaded boats.",
+   "visual": "arched bridges swing into place, a hay boat ducks underneath with room to spare"
+  },
+  {
+   "text": "Now the fun part. Build more than a hundred bridges, and nobody needs a car.",
+   "visual": "rapid montage of bridges popping across canals, counter 100+, a car stops at the village edge"
+  },
+  {
+   "text": "Gus paddles a wooden clog down the canal, and a cow in a boat overtakes him.",
+   "say": "Gus paddles a wooden clog down the canal, and a cow, in a boat, overtakes him.",
+   "visual": "Gus rowing a clog with a feather, a punter with a calm cow glides past, he stares"
+  },
+  {
+   "text": "For the grand finale, the engines go quiet, and electric whisper boats glide by.",
+   "visual": "golden hour, silent boats slide under bridges past thatched farms and gardens"
+  },
+  {
+   "text": "The name? Settlers dug up goat horns in the peat, and named the place goat horn.",
+   "visual": "spade turns up goat horns, sign Geytenhoren morphs to GIETHOORN, title reveal"
+  },
+  {
+   "text": "And that, my friend, is how you design Giethoorn in the Netherlands.",
+   "say": "And that, my friend, is how you design Ghee-torn in the Netherlands.",
+   "visual": "golden hero crane over the village, title GIETHOORN"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on a bridge railing facing camera, Next? bubble"
+  }
+ ]
+}

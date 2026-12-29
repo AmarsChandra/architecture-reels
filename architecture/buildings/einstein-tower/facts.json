@@ -1,0 +1,63 @@
+{
+ "building": "Einstein Tower (Einsteinturm)",
+ "city": "Potsdam, Germany (Telegrafenberg)",
+ "architect": "Erich Mendelsohn (telescope conceived by astronomer Erwin Finlay Freundlich)",
+ "year": 1924,
+ "facts": [
+  {
+   "claim": "Built as a solar observatory to test the gravitational redshift of solar spectral lines predicted by Einstein's general theory of relativity (the Sun's gravity should shift its spectral lines slightly toward red)",
+   "source": "https://www.aip.de/en/institute/locations/einstein-tower/100-years-einstein-tower/ ; https://arxiv.org/pdf/1609.06949"
+  },
+  {
+   "claim": "Tower height about 20 m",
+   "value": 20,
+   "unit": "m",
+   "source": "https://structurae.net/en/structures/einstein-tower"
+  },
+  {
+   "claim": "Built 1919/1920 to 1921/1922; observations began and the observatory became operational in 1924",
+   "value": 1924,
+   "source": "https://www.aip.de/en/institute/locations/einstein-tower/100-years-einstein-tower/ ; https://en.wikipedia.org/wiki/Einstein_Tower"
+  },
+  {
+   "claim": "A coelostat in the rotating dome (4.5 m diameter) uses two flat mirrors to catch sunlight and send it vertically down into the tower to the lens objective",
+   "value": 2,
+   "source": "https://en.wikipedia.org/wiki/Einstein_Tower ; https://arxiv.org/pdf/1609.06949"
+  },
+  {
+   "claim": "Telescope objective lens of 60 cm aperture (sixty centimetres) and 14.5 m focal length",
+   "value": 60,
+   "unit": "cm",
+   "source": "https://en.wikipedia.org/wiki/Einstein_Tower ; https://www.aip.de/en/institute/locations/einstein-tower/"
+  },
+  {
+   "claim": "The telescope stands in an inner wooden tower on its own foundation with no contact with the outer shell, so wind and footsteps cannot shake it; wood also limits thermal focus drift",
+   "source": "https://www.aip.de/en/institute/locations/einstein-tower/ ; https://arxiv.org/pdf/1609.06949"
+  },
+  {
+   "claim": "In the basement a further swivelling mirror turns the beam horizontally into the spectrograph laboratory, partially below ground under an earth mound, insulated and temperature-stabilised; there the sunlight is split into its spectral colours",
+   "source": "https://www.getty.edu/foundation/pdfs/kim/leibniz_institut_fur_astrophysik.pdf ; https://www.aip.de/en/institute/locations/einstein-tower/ ; https://en.wikipedia.org/wiki/Einstein_Tower"
+  },
+  {
+   "claim": "Results of the redshift measurements were inconclusive at the time (solar convection not understood)",
+   "source": "https://arxiv.org/pdf/1609.06949 ; https://mathshistory.st-andrews.ac.uk/BEA/freundlich_bea.pdf"
+  },
+  {
+   "claim": "Mendelsohn's sculptural design was meant for reinforced concrete, but the curved profiles proved extremely hard to build because of the complex formwork, and concrete was in short supply; most above-ground walls were built in brick covered with render, with concrete only in parts (basement, lab, entrance, stairs, top below the dome)",
+   "source": "https://c20society.org.uk/botm/einstein-tower-potsdam/ ; https://en.wikipedia.org/wiki/Einstein_Tower"
+  },
+  {
+   "claim": "The mixed brick, concrete and render construction and uneven wall thickness cause recurring cracking and damp, so the tower needs repeated repairs",
+   "source": "https://www.einsteinturm.com/en/restoration ; https://www.getty.edu/foundation/pdfs/kim/leibniz_institut_fur_astrophysik.pdf"
+  },
+  {
+   "claim": "Restorations in 1997-1999 and 2021-2023; reopened fully working in September 2023",
+   "value": [1999, 2023],
+   "source": "https://wuestenrot-stiftung.de/wp-content/uploads/2023/10/02_Pressemappe_Einsteinturm_Potsdam.pdf ; https://einsteinturm.com/en/renewed-restoration"
+  },
+  {
+   "claim": "The Sun moves across the sky during the day, so a coelostat's mirrors turn to track it and keep the beam fixed",
+   "source": "https://en.wikipedia.org/wiki/Einstein_Tower"
+  }
+ ]
+}

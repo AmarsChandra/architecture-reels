@@ -1,0 +1,125 @@
+{
+ "duration": 80.528,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.28,
+   "text": "Your brief: a tower that catches sunlight, to test a prediction by Albert Einstein."
+  },
+  {
+   "i": 1,
+   "t0": 4.4,
+   "t1": 7.749,
+   "text": "He says the Sun's huge gravity should stretch its light toward red."
+  },
+  {
+   "i": 2,
+   "t0": 7.869,
+   "t1": 11.381,
+   "text": "So you start simple, with a telescope on a tall pole, aimed at the Sun."
+  },
+  {
+   "i": 3,
+   "t0": 11.501,
+   "t1": 15.56,
+   "text": "Small problem. The Sun keeps moving, and the telescope wobbles in the wind."
+  },
+  {
+   "i": 4,
+   "t0": 15.68,
+   "t1": 19.312,
+   "text": "Easy fix. A turning dome on top, where two mirrors follow the Sun."
+  },
+  {
+   "i": 5,
+   "t0": 19.432,
+   "t1": 23.362,
+   "text": "They bounce the beam straight down the tower, through a lens sixty centimetres wide."
+  },
+  {
+   "i": 6,
+   "t0": 23.482,
+   "t1": 26.669,
+   "text": "Here's the twist. The telescope never touches the building at all."
+  },
+  {
+   "i": 7,
+   "t0": 26.789,
+   "t1": 30.44,
+   "text": "It stands in a wooden tower inside the tower, so footsteps can't shake it."
+  },
+  {
+   "i": 8,
+   "t0": 30.56,
+   "t1": 34.759,
+   "text": "Trouble is, warm air makes the image shimmer, so the lab hides under a mound."
+  },
+  {
+   "i": 9,
+   "t0": 34.879,
+   "t1": 39.156,
+   "text": "There, a mirror turns the beam sideways, and a spectrograph splits it into colours."
+  },
+  {
+   "i": 10,
+   "t0": 39.276,
+   "t1": 42.506,
+   "text": "You hunt for dark lines in that rainbow, sliding toward red."
+  },
+  {
+   "i": 11,
+   "t0": 42.626,
+   "t1": 46.95,
+   "text": "Now the fun part. Erich Mendelsohn shapes the shell like it was squeezed out of a tube."
+  },
+  {
+   "i": 12,
+   "t0": 47.07,
+   "t1": 50.361,
+   "text": "He wants it poured in concrete, as one smooth, flowing sculpture."
+  },
+  {
+   "i": 13,
+   "t0": 50.481,
+   "t1": 54.319,
+   "text": "But those curves need impossible wooden moulds, and concrete is scarce."
+  },
+  {
+   "i": 14,
+   "t0": 54.439,
+   "t1": 58.34,
+   "text": "So most walls go up in plain brick, plastered smooth to look like concrete."
+  },
+  {
+   "i": 15,
+   "t0": 58.46,
+   "t1": 63.809,
+   "text": "Mixed materials crack and let in damp, so repairs end in nineteen ninety nine and twenty twenty three."
+  },
+  {
+   "i": 16,
+   "t0": 63.929,
+   "t1": 68.437,
+   "text": "Gus hops along the rainbow trying on every colour, then decides grey suits him best."
+  },
+  {
+   "i": 17,
+   "t0": 68.557,
+   "t1": 72.601,
+   "text": "For the grand finale, sunlight first pours down the shaft in nineteen twenty four."
+  },
+  {
+   "i": 18,
+   "t0": 72.721,
+   "t1": 76.26,
+   "text": "And that, my friend, is how you design the Einstein Tower in Potsdam."
+  },
+  {
+   "i": 19,
+   "t0": 76.38,
+   "t1": 79.708,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

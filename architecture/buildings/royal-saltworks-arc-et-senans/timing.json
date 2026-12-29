@@ -1,5 +1,5 @@
 {
- "duration": 80.706,
+ "duration": 80.424,
  "sentences": [
   {
    "i": 0,
@@ -76,25 +76,25 @@
   {
    "i": 12,
    "t0": 58.508,
-   "t1": 64.426,
-   "text": "Gus borrows a powdered wig to play director, but it swallows him, so a wig on pink feet patrols the arc."
+   "t1": 64.144,
+   "text": "Gus offers to help the coopers roll a barrel, and ends up running on top of it, all the way round the curve."
   },
   {
    "i": 13,
-   "t0": 64.546,
-   "t1": 72.282,
+   "t0": 64.264,
+   "t1": 72.0,
    "text": "For the grand finale, brine flows for over a hundred years, until eighteen ninety five, and in nineteen eighty two it becomes World Heritage."
   },
   {
    "i": 14,
-   "t0": 72.402,
-   "t1": 76.438,
+   "t0": 72.12,
+   "t1": 76.156,
    "text": "And that, my friend, is how you design the Royal Saltworks in Arc-et-Senans."
   },
   {
    "i": 15,
-   "t0": 76.558,
-   "t1": 79.886,
+   "t0": 76.276,
+   "t1": 79.604,
    "text": "Follow, and Gus picks the next building."
   }
  ]

@@ -16,8 +16,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const arcPt = (a, r = R, y = 0) => V(Math.cos(a) * r, y, Math.sin(a) * r);
 
   // ======================= land, forest, village =======================
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(5000, 5000), kit.mat(0x8fbf62, { roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-  const lawn = L.arcSlab(scene, 0, R - DEP / 2 - 1, 0, Math.PI, 0.02, 0.05, kit.mat(0xa6cf78, { roughness: 1 }), 48); lawn.castShadow = false;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(5000, 5000), L.tmat('grass', 625, 625)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const lawn = L.arcSlab(scene, 0, R - DEP / 2 - 1, 0, Math.PI, 0.02, 0.05, L.tmat('lawn', 0.125, 0.125), 48); lawn.castShadow = false;
   // the wooden brine pipe route (from the far spring to the east end of the right boiling hall)
   const pipeCurve = new THREE.CatmullRomCurve3([V(1150, 0.7, 330), V(900, 0.7, 180), V(650, 0.7, 230), V(420, 0.7, 90), V(260, 0.7, 30), V(160, 0.7, 4), V(103, 0.7, 0)]);
   const pipePts = pipeCurve.getSpacedPoints(200);
@@ -41,16 +41,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const g = new THREE.ConeGeometry(3.6, 11, 6); g.translate(0, 8, 0); L.inst(scene, g, kit.mat(0x3f7a44), cones); }
   { const g = new THREE.CylinderGeometry(0.35, 0.5, 4, 5); g.translate(0, 2, 0); L.inst(scene, g, kit.mat(P.trunk), trunks, false); }
   // roads
-  kit.box(scene, [14, 0.06, 1200], 0xcdb98f, [0, 0.01, R + 610]).castShadow = false;
-  kit.box(scene, [600, 0.06, 12], 0xcdb98f, [-400, 0.01, -40]).castShadow = false;
+  kit.box(scene, [14, 0.06, 1200], 0, [0, 0.01, R + 610], { material: L.tmat('gravel', 3, 250) }).castShadow = false;
+  kit.box(scene, [600, 0.06, 12], 0, [-400, 0.01, -40], { material: L.tmat('gravel', 125, 3) }).castShadow = false;
   // village (stone houses, tiled roofs)
-  const vr = rng(19);
+  const vr = rng(19), villStone = L.tmat('stone', 2.5, 3), villRoof = L.tmat('roof', 0.33, 0.33);
   for (let n = 0; n < 60; n++) {
     const x = VIL.x0 + vr() * (VIL.x1 - VIL.x0), z = VIL.z0 + vr() * (VIL.z1 - VIL.z0); if (Math.abs(x) < 14) continue;
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = Math.floor(vr() * 4) * Math.PI / 2 + (vr() - 0.5) * 0.2; scene.add(g);
     const w = 8 + vr() * 5, d = 7 + vr() * 3, h = 5 + vr() * 3;
-    kit.box(g, [w, h, d], [0xeadfc8, 0xe2d3b5, 0xf0e8d8][n % 3], [0, 0, 0]);
-    L.prism(g, w + 0.8, 3.5, d + 0.8, [0xb5654a, 0xa85a40, 0x9c5a46][n % 3], [0, h, 0], kit).rotation.y = Math.PI / 2;
+    kit.box(g, [w, h, d], 0, [0, 0, 0], { material: villStone });
+    L.prism(g, w + 0.8, 3.5, d + 0.8, 0, [0, h, 0], kit, villRoof).rotation.y = Math.PI / 2;
   }
   const villagers = kit.crowd(scene, 14, [-60, 260, 60, 390], 0, 5);
 
@@ -66,8 +66,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   ARC.forEach(([c]) => { const a = c * Math.PI / 180; for (const da of [-0.035, 0, 0.035]) { const p = arcPt(a + da, R - DEP / 2 - 0.05); const d = kit.box(works, [1.6, 2.8, 0.2], 0x5a3d26, [p.x, 0, p.z]); d.rotation.y = -(a + da) + Math.PI / 2; } });
   // gate building with the grotto
   const gate = new THREE.Group(); gate.position.set(0, 0, R); works.add(gate);
-  kit.box(gate, [32, 9, 16], 0xeadfc8, [0, 0, 0]);
-  L.prism(gate, 17, 6, 33, 0x8a5a44, [0, 9, 0], kit).rotation.y = Math.PI / 2;
+  kit.box(gate, [32, 9, 16], 0, [0, 0, 0], { material: L.tmat('stone', 8, 4.5) });
+  L.prism(gate, 17, 6, 33, 0, [0, 9, 0], kit, L.tmat('roof', 0.33, 0.33)).rotation.y = Math.PI / 2;
   const recess = kit.box(gate, [8, 7.5, 0.4], 0x5b5246, [0, 0, 8.05]);
   const rocks = []; { const r = rng(5); const rk = (x, y, s) => { const m = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), kit.mat([0xb9ad97, 0xa59a86, 0xc8bda8][rocks.length % 3], { roughness: 1 })); m.position.set(x, y, 8.4 + r() * 0.5); m.rotation.set(r() * 3, r() * 3, r() * 3); m.castShadow = true; gate.add(m); rocks.push(m); };
     for (let k = 0; k <= 16; k++) { const a = Math.PI * k / 16; rk(Math.cos(a) * 4.9, 4.2 + Math.sin(a) * 4.0, 0.7 + r() * 0.35); }
@@ -88,10 +88,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(entab, [32, 1.6, 6], 0xeee4d0, [0, 8, 11]); L.prism(entab, 32, 3.6, 6, 0xe8dcc4, [0, 9.6, 11], kit);
   // director's house: banded columns, pediment, belvedere, steps
   const dirH = new THREE.Group(); works.add(dirH);
-  kit.box(dirH, [32, 15, 22], 0xf0e6d2, [0, 0, 0]);
+  kit.box(dirH, [32, 15, 22], 0, [0, 0, 0], { material: L.tmat('stone', 8, 7.5) });
   kit.box(dirH, [32.4, 0.9, 22.4], 0xd8ccb2, [0, 15, 0]);
   for (let k = 0; k < 2; k++) for (let j = 0; j < 6; j++) kit.box(dirH, [2, 3, 0.2], 0x3d4650, [-12.5 + j * 5, 3 + k * 6.5, -11.05]);
-  L.prism(dirH, 33, 6, 23, 0x8a5a44, [0, 15.9, 0], kit).rotation.y = Math.PI / 2;
+  L.prism(dirH, 33, 6, 23, 0, [0, 15.9, 0], kit, L.tmat('roof', 0.33, 0.33)).rotation.y = Math.PI / 2;
   kit.box(dirH, [6, 4, 6], 0xf0e6d2, [0, 20, 0]); L.prism(dirH, 7, 2.2, 7, 0x7a4c3a, [0, 24, 0], kit);
   kit.box(dirH, [24, 0.5, 11.5], 0xd9cfbb, [0, 0, 16.75]); kit.box(dirH, [24, 0.5, 9], 0xd9cfbb, [0, 0.5, 15.5]); kit.box(dirH, [24, 0.5, 6.5], 0xd9cfbb, [0, 1.0, 14.25]);
   for (const x of [-10, -6, -2, 2, 6, 10]) L.bandedColumn(kit, dirH, [x, 1.5, 15.6], 12, 0.75);
@@ -100,14 +100,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let j = 0; j < 3; j++) kit.box(dirH, [2.2, 4.5, 0.2], 0x3d4650, [-6 + j * 6, 1.5, 11.05]);
   // boiling halls (bernes) flanking the house, with roof vents
   const halls = [-1, 1].map(s => { const g = new THREE.Group(); works.add(g);
-    kit.box(g, [80, 10, 26], 0xeadfc8, [0, 0, 0]);
+    kit.box(g, [80, 10, 26], 0, [0, 0, 0], { material: L.tmat('stone', 20, 5) });
     const band = kit.box(g, [80.2, 1.6, 26.2], 0x3d4650, [0, 4, 0]); g.userData.band = band;
-    L.prism(g, 28, 12, 82, 0x8a5a44, [0, 10, 0], kit).rotation.y = Math.PI / 2;
+    L.prism(g, 28, 12, 82, 0, [0, 10, 0], kit, L.tmat('roof', 0.33, 0.33)).rotation.y = Math.PI / 2;
     for (let k = 0; k < 4; k++) kit.box(g, [3, 3, 3], 0x7a4c3a, [-30 + k * 20, 20.5, 0]);
     for (let k = 0; k < 5; k++) kit.box(g, [3.4, 5, 0.3], 0x5a3d26, [-32 + k * 16, 0, 13.05]);
     return g; });
   // radial paths
-  ARC.concat([[90, 0]]).forEach(([c]) => { const a = c * Math.PI / 180, len = R - DEP / 2 - 14; const m = kit.box(works, [len, 0.05, 4], 0xdcccaa, [Math.cos(a) * (14 + len / 2), 0.04, Math.sin(a) * (14 + len / 2)]); m.rotation.y = -a; m.castShadow = false; });
+  ARC.concat([[90, 0]]).forEach(([c]) => { const a = c * Math.PI / 180, len = R - DEP / 2 - 14; const m = kit.box(works, [len, 0.05, 4], 0,  [Math.cos(a) * (14 + len / 2), 0.04, Math.sin(a) * (14 + len / 2)], { material: L.tmat('gravel', len / 4, 1) }); m.rotation.y = -a; m.castShadow = false; });
   // barrels by the coopers
   const barrels = []; for (let k = 0; k < 14; k++) { const a = (143 + (k - 7) * 0.9) * Math.PI / 180, p = arcPt(a, R - DEP / 2 - 3 - (k % 2) * 1.3); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.45, 1.1, 10), kit.mat(0x8a6040)); b.position.set(p.x, 0.55, p.z); b.castShadow = true; works.add(b); barrels.push(b); }
   // workers walking the radial paths
@@ -130,7 +130,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---- naive version: a long shed and scattered huts ----
   const shed = new THREE.Group(); scene.add(shed);
-  kit.box(shed, [90, 8, 20], 0xb08a62, [0, 0, 0]); L.prism(shed, 22, 7, 92, 0x7a5a3c, [0, 8, 0], kit).rotation.y = Math.PI / 2;
+  kit.box(shed, [90, 8, 20], 0, [0, 0, 0], { material: L.tmat('wood', 3, 1) }); L.prism(shed, 22, 7, 92, 0x7a5a3c, [0, 8, 0], kit).rotation.y = Math.PI / 2;
   for (let k = 0; k < 3; k++) kit.box(shed, [2.5, 6, 2.5], 0x6a5a4a, [-30 + k * 30, 13, 0]);
   const hr = rng(31), huts = [];
   for (let n = 0; n < 18; n++) { let a = hr() * Math.PI * 2, r = 26 + hr() * 42; if (Math.sin(a) < -0.2 && Math.abs(Math.cos(a) * r) < 55) a = -a; const h = L.hut(kit, scene, [0xb08a62, 0xa47e58, 0xbb9670][n % 3]); h.userData.home = V(Math.cos(a) * r, 0, 60 + Math.sin(a) * r * 0.8); h.userData.rot = hr() * 6; huts.push(h); }
@@ -167,25 +167,30 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const ghostWall = L.arcSlab(ghost2, R + 14, R + 15.2, Math.PI, Math.PI * 2, 0, 4, gm2, 40);
   const cityRings = []; { const r = rng(4); for (const [rad, n] of [[255, 44], [330, 58]]) for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, m = kit.box(ghost2, [16, 10 + r() * 8, 14], 0, [Math.cos(a) * rad, 0, Math.sin(a) * rad], { material: gm2 }); m.rotation.y = -a; m.userData.a = a; m.userData.r = rad; cityRings.push(m); } }
 
-  // Gus and the wig
+  // Gus and the coopers' barrel
   const gus = kit.pigeon(scene, 1.0); gus.visible = false; const GS = 1.0;
-  const wig = L.wig(kit, scene); wig.visible = false;
+  const BR = 0.75, BRR = R - 22;                          // barrel radius, path radius
+  const barrel = new THREE.Group(); scene.add(barrel);
+  { const body = new THREE.Mesh(new THREE.CylinderGeometry(BR, BR, 1.5, 14), L.tmat('wood', 2, 1)); body.rotation.x = Math.PI / 2; body.castShadow = true; barrel.add(body);
+    for (const z of [-0.6, 0, 0.6]) { const h = new THREE.Mesh(new THREE.TorusGeometry(BR + 0.02, 0.05, 6, 20), kit.mat(0x3a3a3a)); h.position.z = z; barrel.add(h); }
+    const lid = new THREE.Mesh(new THREE.CircleGeometry(BR * 0.9, 14), kit.mat(0x6a4a30)); lid.position.z = 0.76; barrel.add(lid); }
+  barrel.visible = false;
 
   // ---- labels ----
   const lbl = (txt, h = 4, o = {}) => kit.label(scene, txt, [0, 0, 0], h, o);
   const lHere = lbl('SALT FACTORY HERE?', 6.5), l21 = lbl('SALT WATER: 21 km AWAY', 6.5);
   const lBoil = lbl('BOIL THE BRINE', 3.2), lPlanA = lbl('PLAN A', 18);
   const qs = [0, 1, 2].map(() => lbl('?', 7, { color: '#ff3b2e', stroke: '#ffffff' }));
-  const l370 = lbl('370 m', 40), dimRod = kit.rod(scene, [-R, 2, -26], [R, 2, -26], 1.2, 0xffffff);
+  const l370 = lbl('370 m', 62), dimRod = kit.rod(scene, [-R, 2, -26], [R, 2, -26], 1.2, 0xffffff);
   const lSees = lbl('SEES EVERY DOOR', 18);
   const sight = ARC.concat([[90, 0]]).map(([c]) => { const p = arcPt(c * Math.PI / 180, R - DEP / 2 - 1, 3); return kit.rod(scene, [0, 13, 14], p.toArray(), 0.5, 0xffd23f, { emissive: 0xffb300 }); });
-  const lHall = lbl('BOILING HALL', 12), lFace = lbl('DOORS FACE THE MIDDLE', 8);
+  const lHall = lbl('BOILING HALLS', 4.2), lFace = lbl('DOORS FACE THE MIDDLE', 3.4);
   const lPipe = lbl('21 km OF WOODEN PIPE', 12);
   const lFuel = lbl('FUEL: THE FOREST', 5);
   const lGrotto = lbl('A CAVE FOR A GATE', 2.6);
   const year = L.liveLabel(scene, [0, 0, 0], 40, { maxChars: 5 });
   const lNever = lbl('NEVER BUILT', 70);
-  const sir = kit.bubble(scene, 'Sir?', [0, 0, 0], 1.3), boss = kit.bubble(scene, 'Boss?', [0, 0, 0], 1.3);
+  const sir = kit.bubble(scene, 'Whoa!', [0, 0, 0], 1.3), boss = kit.bubble(scene, 'Our barrel!', [0, 0, 0], 1.3);
   const year2 = L.liveLabel(scene, [0, 0, 0], 12, { maxChars: 5 }), lWH = lbl('WORLD HERITAGE', 8);
   const title = lbl('ROYAL SALTWORKS', 40), sub = lbl('Arc-et-Senans · France · C.-N. Ledoux', 19);
   const next = kit.bubble(scene, 'Next?', [0, 0, 0], 1.15);
@@ -198,6 +203,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // pipe front position (S7) as a function of time
   const pipeK = t => (t < T0(7) ? 0 : clamp((t - T0(7) - 0.1) / (D(7) * 0.92)));
   const tLand = T0(2) + 0.6, tWig = T0(12) + 1.3;
+  // barrel path angle (radians) through S12: pushed slowly, then rolling fast clockwise round the curve
+  const tHop = T0(12) + 1.3, tRoll = T0(12) + 1.7;
+  const barA = t => { const a0 = 152 * Math.PI / 180; if (t < tRoll) return a0 - 0.012 * clamp((t - T0(12)) / (tRoll - T0(12))) ; const u = t - tRoll; return a0 - 0.012 - (0.06 * u + 0.055 * u * u); };
   const PERCH = V(2.2, 0.5, 21.4);
 
   // ======================= timeline =======================
@@ -266,17 +274,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       cityRings.forEach((m, i) => { const s = prog(t, T0(11) + 1.4 + (m.userData.r > 300 ? 0.6 : 0) + (i % 12) * 0.04, 0.5, ease.back); m.scale.set(1, Math.max(0.01, s), 1); });
       gm2.opacity = 0.5 - 0.25 * prog(t, T0(12) - 0.8, 0.8); }
 
-    // ---- Gus: wig gag (S12), then the finale (S14-S15) ----
-    gus.visible = false; wig.visible = false; gus.rotation.set(0, 0, 0); gus.scale.setScalar(GS);
+    // ---- Gus: barrel gag (S12), then the finale (S14-S15) ----
+    gus.visible = false; barrel.visible = inS(t, 12); gus.rotation.set(0, 0, 0); gus.scale.setScalar(GS);
     if (inS(t, 12)) {
-      gus.visible = true; wig.visible = t > tWig - 0.7;
-      const tWalk = tWig + 0.9, wk = Math.max(0, t - tWalk);
-      const z = 21.3 + (t < tWalk ? 0 : wk * 2.6), x = 2.0 + Math.sin(wk * 3) * 0.25;
-      const hop = t < tWig - 0.2 ? Math.abs(Math.sin((t - T0(12)) * 7)) * 0.25 : 0;
-      gus.position.set(x, 0.5 + (z > 22.5 ? -0.5 : 0) + hop, z);
-      gus.rotation.y = t < tWig ? -Math.PI / 2 + 0.9 : -Math.PI / 2; gus.rotation.z = t > tWalk ? Math.sin(wk * 9) * 0.12 : 0;
-      gus.userData.flap(t, t > tWig - 0.1 && t < tWig + 0.5);
-      if (wig.visible) { const fall = clamp((t - (tWig - 0.7)) / 0.7), y = lerp(9, 0, fall * fall); wig.position.set(gus.position.x + 0.3, gus.position.y + 1.95 + y + (t > tWig ? Math.abs(Math.sin((t - tWig) * 10)) * 0.25 * Math.exp(-(t - tWig) * 4) : 0), gus.position.z); wig.rotation.set(gus.rotation.z, gus.rotation.y + Math.PI / 2, 0); wig.rotation.order = 'YXZ'; wig.rotation.y = -Math.PI / 2 + Math.PI / 2 + Math.sin(wk * 9) * 0.1; }
+      gus.visible = true;
+      const a = barA(t), bp = arcPt(a, BRR, BR), tang = V(Math.sin(a), 0, -Math.cos(a)), dist = (152 * Math.PI / 180 - a) * BRR;
+      barrel.position.copy(bp); barrel.rotation.order = 'YXZ'; barrel.rotation.set(0, -Math.atan2(tang.z, tang.x), -dist / BR);
+      gus.rotation.y = -Math.atan2(tang.z, tang.x);
+      if (t < tHop) { const gp = bp.clone().addScaledVector(tang, -(BR + 0.8)); gus.position.set(gp.x, Math.abs(Math.sin((t - T0(12)) * 8)) * 0.08, gp.z); gus.rotation.z = -0.25; }
+      else if (t < tRoll) { const k = (t - tHop) / (tRoll - tHop), gp = bp.clone().addScaledVector(tang, -(BR + 0.8) * (1 - k)); gus.position.set(gp.x, lerp(0, 2 * BR, k) + Math.sin(k * Math.PI) * 0.9, gp.z); gus.userData.flap(t, true); }
+      else { gus.position.set(bp.x, BR * 2 - 0.05 + Math.abs(Math.sin(t * 16)) * 0.12, bp.z); gus.rotation.z = Math.sin(t * 16) * 0.18; gus.rotation.x = Math.sin(t * 5) * 0.15; gus.userData.flap(t, Math.sin(t * 2.5) > 0.3); }
+      if (t < tHop) gus.userData.flap(t, false);
     }
     if (t >= T0(14) + 1.0) {
       gus.visible = true;
@@ -296,15 +304,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     show(l370, t, T0(4) + 2.6, T0(5)); place(l370, 0, 75, -26);
     dimRod.visible = inS(t, 4) && t > T0(4) + 2.4; if (dimRod.visible) kit.growRod(dimRod, prog(t, T0(4) + 2.4, 0.7, ease.out));
     sight.forEach((r, k) => { r.visible = inS(t, 5) && t > T0(5) + 1.5 + k * 0.15; if (r.visible) kit.growRod(r, prog(t, T0(5) + 1.5 + k * 0.15, 0.5, ease.out)); });
-    show(lSees, t, T0(5) + 2.4, T0(6)); place(lSees, 0, 46, 10);
-    show(lHall, t, T0(6) + 0.9, T0(6) + 2.4); place(lHall, 62, 36, 0);
-    show(lFace, t, T0(6) + 2.6, T0(7)); { const a = camAngle6(t) + 0.3, p = arcPt(a, R - 8, 17); place(lFace, p.x, p.y, p.z); }
+    show(lSees, t, T0(5) + 2.4, T0(6)); place(lSees, 0, 36, 10);
+    show(lHall, t, T0(6) + 0.9, T0(6) + 2.4); 
+    show(lFace, t, T0(6) + 2.6, T0(7)); for (const o of [lHall, lFace]) if (o.visible) { const c = cam6(t), pp = V(...c.pos), f = V(...c.look).sub(pp).normalize(); o.position.copy(pp).addScaledVector(f, 40).add(V(0, 12, 0)); }
     show(lPipe, t, T0(7) + 0.8, T0(8)); if (lPipe.visible) { const p = pipeCurve.getPointAt(Math.max(0.001, pipeK(t) * 0.999)); place(lPipe, p.x - 26, 24, p.z - 4); }
     show(lFuel, t, T0(8) + 1.0, T0(9)); if (lFuel.visible) { const c = carts[1].position; place(lFuel, c.x + 3, 7.5, c.z); }
     show(lGrotto, t, T0(9) + 2.6, T0(10)); place(lGrotto, 0, 11.6, R + 8);
     year.visible = inS(t, 10); if (year.visible) { pop(year, t, T0(10) + 0.1); year.userData.set(String(1775 + Math.min(4, Math.floor(prog(t, T0(10) + 0.2, D(10) * 0.75, ease.linear) * 4.999)))); place(year, 0, 95, 60); }
     show(lNever, t, T0(11) + 2.3, T0(12)); place(lNever, 0, 200, -120);
-    show(sir, t, tWig + 1.6, tWig + 3.2); show(boss, t, tWig + 2.4, T0(13));
+    show(sir, t, tRoll + 0.6, tRoll + 2.0); show(boss, t, tRoll + 2.3, T0(13));
     year2.visible = inS(t, 13); if (year2.visible) { pop(year2, t, T0(13) + 0.3); const yk = prog(t, T0(13) + 0.3, D(13) * 0.45, ease.out); const tw = at(/^1982|^nineteen$/i, T0(13) + D(13) * 0.5) ?? T0(13) + D(13) * 0.72; year2.userData.set(t >= tw ? '1982' : String(Math.round(1780 + yk * 115))); }
     show(lWH, t, (at(/^1982|^nineteen$/i, T0(13) + D(13) * 0.5) ?? T0(13) + D(13) * 0.72) + 0.4, T0(14));
     show(title, t, T0(14) + 0.5, T0(15)); show(sub, t, T0(14) + 1.0, T0(15));
@@ -314,22 +322,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
   // labels that follow moving things (after the main update so positions are current)
   on(t => {
-    if (sir.visible) { place(sir, -3.0, 2.4, 25); }
-    if (boss.visible) { place(boss, -3.6, 2.4, 29); }
-    if (year2.visible) { place(year2, 103, 30, 8); }
+    if (sir.visible) { place(sir, gus.position.x, 3.6, gus.position.z); }
+    if (boss.visible) { const p = gagFolk[0].position; place(boss, p.x, 3.0, p.z); }
+    if (year2.visible) { place(year2, 103, 37, 8); }
     if (lWH.visible) { place(lWH, 103, 21, 8); }
   });
-  // workers along the gag path, turning toward the wig
-  const gagFolk = [[-3.0, 0, 25], [-3.6, 0, 29], [-2.6, 0, 33]].map(p => kit.person(scene, p));
-  on(t => gagFolk.forEach((p, n) => { p.visible = inS(t, 12); if (!p.visible) return; const dx = gus.position.x - p.position.x, dz = gus.position.z - p.position.z; p.rotation.y = Math.atan2(dx, dz); p.rotation.x = t > tWig + 1.4 + n * 0.5 ? 0.35 * prog(t, tWig + 1.4 + n * 0.5, 0.4) : 0; }));
+  // workers along the barrel's path, turning to watch
+  const gagFolk = [154, 146, 138, 130, 122, 114, 106].map((d, n) => kit.person(scene, arcPt(d * Math.PI / 180, BRR + (n % 2 ? 4.5 : 7)).toArray()));
+  on(t => gagFolk.forEach((p, n) => { p.visible = inS(t, 12); if (!p.visible) return; const dx = gus.position.x - p.position.x, dz = gus.position.z - p.position.z; p.rotation.y = Math.atan2(dx, dz); p.rotation.z = Math.hypot(dx, dz) < 8 ? 0.12 * Math.sin(t * 8) : 0; }));
 
   // final shot geometry, shared by the camera and the "Next?" bubble
   function finalCam(t) {
     const u = clamp((t - T0(15)) / (END - T0(15))), p = PERCH.clone().add(V(0, 0.7 * GS, 0));
-    const d = lerp(8.9, 8.3, u), a = -0.45 + 0.75 * u;
+    const d = lerp(9.5, 8.9, u), a = -0.7 + 1.1 * u;
     const pos = V(p.x + Math.sin(a) * d, p.y + 0.3 * d, p.z + Math.cos(a) * d);
     const v = p.clone().sub(pos).normalize(), right = v.clone().cross(V(0, 1, 0)).normalize();
-    const w = v.clone().applyAxisAngle(right, Math.atan(0.54 * Math.tan(THREE.MathUtils.degToRad(25))));
+    const w = v.clone().applyAxisAngle(right, Math.atan(0.66 * Math.tan(THREE.MathUtils.degToRad(25))));
     return { pos: pos.toArray(), look: pos.clone().add(w.multiplyScalar(10)).toArray(), right };
   }
   // S6 camera angle along the arc
@@ -351,42 +359,43 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1: close orbit round the boiling pan
   dir.follow(T0(1), (t, u) => { const pp = pan.position, a = lerp(0.35, -0.55, u); return { pos: [pp.x + Math.sin(a) * 15, pp.y + lerp(8.5, 6.0, u), pp.z + Math.cos(a) * 15], look: [pp.x, pp.y + 3.2, pp.z] }; });
   // S2: shed slams down
-  dir.follow(T0(2), (t, u) => ({ pos: [lerp(95, 70, u), lerp(30, 38, u), lerp(160, 140, u)], look: [0, 4, 55] }));
+  dir.follow(T0(2), (t, u) => ({ pos: [Math.sin(lerp(0.75, -0.2, u)) * lerp(105, 80, u), lerp(26, 34, u), 50 + Math.cos(lerp(0.75, -0.2, u)) * lerp(105, 80, u)], look: [0, 4, 52] }));
   // S3: low among the huts, sneaking figures
-  dir.follow(T0(3), (t, u) => { return { pos: [lerp(-24, 20, u), lerp(15, 12, u), lerp(138, 128, u)], look: [lerp(-4, 4, u), 0, 62] }; });
+  dir.follow(T0(3), (t, u) => { return { pos: [lerp(-55, 45, u), 7, 112], look: [lerp(-25, 22, u), 1.5, 62] }; });
   // S4: huts fly to the semicircle, aerial
-  dir.follow(T0(4), (t, u) => { const a = lerp(-0.25, 0.25, u); return { pos: [Math.sin(a) * 420, lerp(250, 300, u), 60 + Math.cos(a) * 420], look: [0, 0, 40] }; });
+  dir.follow(T0(4), (t, u) => { const a = lerp(-0.75, 0.55, u); return { pos: [Math.sin(a) * lerp(300, 340, u), lerp(190, 240, u), 60 + Math.cos(a) * lerp(300, 340, u)], look: [0, 0, 50] }; });
   // S5: director's house rises; low by the steps, then up for the sight lines
-  dir.follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(30, -20, k), lerp(6, 70, k), lerp(55, 140, k)], look: [0, lerp(10, 4, k), lerp(10, 60, k)] }; });
+  dir.follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(38, -30, k), lerp(5, 62, k), lerp(48, 125, k)], look: [0, lerp(10, 4, k), lerp(10, 55, k)] }; });
   // S6: halls slide in, then track along the curved homes
-  dir.follow(T0(6), (t, u) => { const m = ease.inOut(u); const p = V(80, 11, 48).lerp(arcPt(1.0, R - 24, 6), m), lk = V(58, 8, 0).lerp(arcPt(1.3, R - 8, 4), m); return { pos: p.toArray(), look: lk.toArray() }; });
+  dir.follow(T0(6), (t, u) => cam6(t));
+  function cam6(t) { const m = ease.inOut(clamp((t - T0(6)) / D(6))); const p = V(80, 11, 48).lerp(arcPt(1.0, R - 24, 6), m), lk = V(58, 8, 0).lerp(arcPt(1.3, R - 8, 4), m); return { pos: p.toArray(), look: lk.toArray() }; }
   // S7: chase the growing pipe through the forest ride
   dir.follow(T0(7), (t, u) => { const k = pipeK(t), f = pipeCurve.getPointAt(Math.max(0.001, k * 0.999)), b = pipeCurve.getPointAt(Math.max(0.0, k * 0.999 - 0.035)); const back = b.clone().sub(f).setY(0).normalize();
     const pos = f.clone().addScaledVector(back, 26).add(V(0, 9, 0)); pos.x += 4; return { pos: pos.toArray(), look: [f.x, 1.5, f.z] }; });
   // S8: alongside the log carts
-  dir.follow(T0(8), (t, u) => { const c = carts[1].position; return { pos: [c.x + lerp(-4, 9, u), 3.2, -40 + 10], look: [c.x + 2, 2.2, -40] }; });
+  dir.follow(T0(8), (t, u) => { const c = carts[1].position; return { pos: [c.x + lerp(-16, 22, u), 3.0, -40 + 9], look: [c.x + lerp(-4, 10, u), 2.2, -40] }; });
   // S9: the grotto gate, pushing in between the columns
-  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(16, 2.5, k), lerp(6, 4.2, k), R + lerp(44, 19.5, k)], look: [lerp(2, 0, k), 4.2, R + 8] }; });
+  dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(22, 2.5, k), lerp(7, 4.2, k), R + lerp(38, 19.5, k)], look: [lerp(3, 0, k), 4.2, R + 8] }; });
   // S10: time-lapse build, orbit
-  dir.follow(T0(10), (t, u) => { const a = lerp(0.9, 0.2, u); return { pos: [Math.sin(a) * 330, 170, 40 + Math.cos(a) * 330], look: [0, 0, 60] }; });
+  dir.follow(T0(10), (t, u) => { const a = lerp(1.2, -0.1, u); return { pos: [Math.sin(a) * 250, 115, 60 + Math.cos(a) * 250], look: [0, 0, 60] }; });
   // S11: crane up to see the full circle and the ideal city
   dir.follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(60, 0, k), lerp(140, 430, k), lerp(330, 230, k)], look: [0, 0, lerp(80, -10, k)] }; });
-  // S12: Gus and the wig, low on the director's steps
-  dir.follow(T0(12), (t, u) => { const g = gus.position; return { pos: [g.x + 6.0 - u * 1.0, 2.3, g.z + 3.4], look: [g.x - 0.6, 1.3, g.z + 0.2] }; });
+  // S12: tracking alongside the rolling barrel
+  dir.follow(T0(12), (t, u) => { const a = barA(t), cp = arcPt(a + lerp(0.035, 0.02, u), BRR - 7, 2.6), lk = arcPt(a - 0.008, BRR, 1.4); return { pos: cp.toArray(), look: lk.toArray() }; });
   // S13: low orbit round the right boiling hall, pipe and steam
-  dir.follow(T0(13), (t, u) => { const a = lerp(0.15, 0.95, u); return { pos: [103 + Math.cos(a) * 52, lerp(14, 22, u), Math.sin(a) * 52], look: [92, 12, 0] }; });
+  dir.follow(T0(13), (t, u) => { const a = lerp(-0.2, 1.4, u); return { pos: [103 + Math.cos(a) * 44, lerp(10, 20, u), Math.sin(a) * 44], look: [92, 10, 0] }; });
   // S14: golden reveal sweep
-  dir.add({ t0: T0(14), from: { pos: [210, 120, 420], look: [0, 10, 70] }, to: { pos: [90, 90, 330], look: [0, 12, 60] }, ease: ease.linear, push: 0, drift: 0.18 });
+  dir.add({ t0: T0(14), from: { pos: [250, 110, 430], look: [0, 10, 70] }, to: { pos: [40, 70, 300], look: [0, 12, 60] }, ease: ease.linear, push: 0, drift: 0.3 });
   dir.follow(T0(15), (t, u) => { const c = finalCam(t); return { pos: c.pos, look: c.look }; });
 
   // punches on punchlines and numbers
-  dir.punch([at(/^21|^twenty/i, 2.5), T0(3) + 1.2, at(/^370|^three$/i, T0(4)), T0(5) + 1.6, at(/^21|^twenty/i, T0(7)), T0(8) + 1.0, T0(9) + 2.4, at(/^1775|^seventeen$/i, T0(10)), T0(11) + 2.3, tWig + 0.05, at(/^100|^hundred/i, T0(13)), at(/^1895|^eighteen$/i, T0(13)), at(/^1982|^nineteen$/i, T0(13) + D(13) * 0.5), T0(14) + 0.5]
+  dir.punch([at(/^21|^twenty/i, 2.5), T0(3) + 1.2, at(/^370|^three$/i, T0(4)), T0(5) + 1.6, at(/^21|^twenty/i, T0(7)), T0(8) + 1.0, T0(9) + 2.4, at(/^1775|^seventeen$/i, T0(10)), T0(11) + 2.3, tRoll + 0.1, at(/^100|^hundred/i, T0(13)), at(/^1895|^eighteen$/i, T0(13)), at(/^1982|^nineteen$/i, T0(13) + D(13) * 0.5), T0(14) + 0.5]
     .filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // sound cues
   dir.cutTimes().forEach(t => t > 0.1 && sfx.push({ t: t - 0.12, type: 'whoosh' }));
-  [0.9, 3.3, T0(1) + 0.6, T0(2) + 1.2, T0(3) + 0.9, T0(4) + 2.6, T0(5) + 2.4, T0(6) + 0.9, T0(6) + 2.6, T0(7) + 0.8, T0(8) + 1.0, T0(9) + 2.6, T0(10) + 0.1, T0(11) + 2.3, tWig + 1.6, tWig + 2.4, T0(13) + 0.3, T0(14) + 0.5, T0(14) + 1.0, T0(15) + 0.5].forEach(t => sfx.push({ t, type: 'pop' }));
-  [tLand, T0(5) + 1.2, T0(6) + 1.2, tWig].forEach(t => sfx.push({ t, type: 'thud' }));
+  [0.9, 3.3, T0(1) + 0.6, T0(2) + 1.2, T0(3) + 0.9, T0(4) + 2.6, T0(5) + 2.4, T0(6) + 0.9, T0(6) + 2.6, T0(7) + 0.8, T0(8) + 1.0, T0(9) + 2.6, T0(10) + 0.1, T0(11) + 2.3, tRoll + 0.6, tRoll + 2.3, T0(13) + 0.3, T0(14) + 0.5, T0(14) + 1.0, T0(15) + 0.5].forEach(t => sfx.push({ t, type: 'pop' }));
+  [tLand, T0(5) + 1.2, T0(6) + 1.2, tRoll].forEach(t => sfx.push({ t, type: 'thud' }));
   sfx.push({ t: T0(4) + 2.4, type: 'ding' }, { t: T0(14) + 0.5, type: 'ding' });
 
   // labels draw on top of geometry

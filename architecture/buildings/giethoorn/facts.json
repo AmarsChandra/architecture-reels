@@ -1,0 +1,70 @@
+{
+ "building": "Giethoorn canal village",
+ "city": "Giethoorn, Overijssel, Netherlands",
+ "architect": "Built over centuries by its own peat-cutting farming families",
+ "year": null,
+ "facts": [
+  {
+   "claim": "The old centre of Giethoorn has no roads: canals serve as streets, homes sit on small islands, and cars are not allowed in the village centre (parking outside)",
+   "source": "https://www.worldatlas.com/articles/did-you-know-that-the-village-of-giethoorn-the-netherlands-has-no-roads.html ; https://www.nationalgeographic.com/travel/article/visit-giethoorn-quaint-village-without-cars"
+  },
+  {
+   "claim": "The land is peat bog in what is now National Park Weerribben-Wieden; inhabitants lived from peat extraction combined with livestock, reed cutting and fishing",
+   "source": "https://en.visitweerribbenwieden.com/weerribben-wieden/giethoorn---the-water-villages/ ; https://www.ermakvagus.com/Europe/Holland/giet.html"
+  },
+  {
+   "claim": "Peat (turf) was a household fuel in the Netherlands from the Middle Ages, where firewood was scarce; it was dried and burned",
+   "source": "https://www.lowtechmagazine.com/2011/09/peat-and-coal-fossil-fuels-in-pre-industrial-times.html ; https://paulbuddehistory.com/wp-content/uploads/2024/03/The-history-of-peat-turf.pdf"
+  },
+  {
+   "claim": "Cut peat was laid out to dry on narrow strips of land (legakkers) left between the diggings; the diggings filled with water (petgaten)",
+   "source": "https://thelifeofmara.blogspot.com/2020/10/a-voyage-through-nature.html ; https://www.rug.nl/research/kenniscentrum-landschap/voor-studenten/masterscripties/ma_1464205_as_reeskamp.pdf"
+  },
+  {
+   "claim": "The lakes in Giethoorn were formed by peat digging; they are shallow, at most about 1 metre, because the peat layer over firm sand was no thicker than that",
+   "value": 1,
+   "unit": "metre",
+   "source": "https://www.ermakvagus.com/Europe/Holland/giet.html ; https://nl.wikipedia.org/wiki/Giethoorn"
+  },
+  {
+   "claim": "Storm floods in 1775 and 1776 (and 1825) broke through the narrow peat strips between the diggings, creating larger lakes such as the Bovenwijde",
+   "value": 1776,
+   "source": "https://nl.wikipedia.org/wiki/Giethoorn ; https://www.ermakvagus.com/Europe/Holland/giet.html"
+  },
+  {
+   "claim": "Canals and ditches were dug (by hand) to carry the peat away by boat; they became the village's waterways",
+   "source": "https://en.wikipedia.org/wiki/Giethoorn ; https://www.ermakvagus.com/Europe/Holland/giet.html"
+  },
+  {
+   "claim": "Farmhouses were built on small peat islands with roofs of local reed thatch; farms were made tall so more harvest could be stored, and have no gates because all transport was by water",
+   "source": "https://www.viamichelin.ie/maps/tourist-attractions/poi/giethoorn-8355-b983ea57028a ; https://en.visitweerribbenwieden.com/weerribben-wieden/giethoorn---the-water-villages/"
+  },
+  {
+   "claim": "The Gieterse punter is a flat-bottomed boat pushed with a long pole, used for all kinds of transport; agricultural products and cattle were carried by boat",
+   "source": "https://en.wikipedia.org/wiki/Giethoorn ; https://filmdatabase.eyefilm.nl/en/collection/film-history/film/giethoorn-2 ; https://en.wikivoyage.org/wiki/Giethoorn"
+  },
+  {
+   "claim": "Islands are linked by wooden footbridges, built high enough to clear the flat-bottomed boats underneath",
+   "source": "https://en.visitweerribbenwieden.com/weerribben-wieden/giethoorn---the-water-villages/ ; https://www.smithsonianmag.com/travel/giethoorn-venice-netherlands-giethoorn-180961974/"
+  },
+  {
+   "claim": "Bridge counts vary by source (Wikipedia/Wikivoyage 176, others 150-180, Atlas Obscura 'more than 100'); script says 'more than a hundred', the lowest common figure",
+   "value": 100,
+   "source": "https://en.wikipedia.org/wiki/Giethoorn ; https://atlasobscura.com/places/giethoorn ; https://en.wikivoyage.org/wiki/Giethoorn"
+  },
+  {
+   "claim": "Today most boats are electric 'whisper boats' (fluisterboten) with silent motors; noisy engines are discouraged/forbidden on the canals",
+   "source": "https://www.nationalgeographic.com/travel/article/visit-giethoorn-quaint-village-without-cars ; https://www.smithsonianmag.com/travel/giethoorn-venice-netherlands-giethoorn-180961974/"
+  },
+  {
+   "claim": "Name legend: settlers (around 1230) found masses of wild goat horns in the ground, thought to be from goats drowned in the St. Elizabeth flood of 1170, and called the place Geytenhoren ('goat horns'), later Giethoorn. Presented as a story, not documented history",
+   "value": 1170,
+   "source": "https://www.nationalgeographic.com/travel/article/visit-giethoorn-quaint-village-without-cars ; https://www.amusingplanet.com/2012/01/giethoorn-village-with-no-roads.html ; https://www.grunge.com/973019/why-you-should-never-expect-to-see-any-cars-in-the-center-of-the-dutch-village-of-giethoorn"
+  },
+  {
+   "claim": "Peat extraction around Giethoorn ended in 1950",
+   "value": 1950,
+   "source": "https://www.ermakvagus.com/Europe/Holland/giet.html"
+  }
+ ]
+}
