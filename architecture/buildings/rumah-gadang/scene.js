@@ -80,6 +80,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 4200; n++) {
     const a = rP() * Math.PI * 2, r = Math.sqrt(rP()) * 29.5, x = Math.cos(a) * r, z = 2 + Math.sin(a) * r;
     const big = rP() < 0.15;
+    if (Math.hypot(x - 2.0, z - 8.2) < 1.6) continue;
     pebL.push({ p: [x, 0.03, z], s: big ? [0.3 + rP() * 0.25, 0.1, 0.25 + rP() * 0.2] : [0.1 + rP() * 0.12, 0.05, 0.08 + rP() * 0.12], r: rP() * 3, c: [0x9c845e, 0xe3d2ac, 0x8a7350, 0xb59c72, 0x6f8f45][Math.floor(rP() * 5)] });
   }
   inst(scene, kit.mat(0xffffff, { flatShading: true }), pebL, ico, false);
@@ -87,7 +88,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 160; n++) { const a = rP() * Math.PI * 2, r = 27 + rP() * 10, x = Math.cos(a) * r, z = 2 + Math.sin(a) * r; if (z > -2) continue; const sc = 0.8 + rP() * 1.4; shrubL.push({ p: [x, sc * 0.6, z], s: [sc * 1.3, sc, sc * 1.2], r: rP() * 3, c: [0x4f8a3a, 0x3f7a30, 0x6a9e48][Math.floor(rP() * 3)] }); }
   inst(scene, kit.mat(0xffffff, { flatShading: true }), shrubL, ico);
   const chickens = [];
-  for (let n = 0; n < 9; n++) { const g = new THREE.Group(); scene.add(g); kit.box(g, [0.4, 0.3, 0.25], n % 3 ? 0xf2ead8 : 0xa0522d, [0, 0.12, 0]); kit.box(g, [0.15, 0.18, 0.15], 0xe8402f, [0.22, 0.38, 0]); chickens.push({ g, a: rP() * 6.28, r: 6 + rP() * 9, v: (rP() > 0.5 ? 1 : -1) * (0.15 + rP() * 0.15), ph: rP() * 6 }); }
+  for (let n = 0; n < 9; n++) { const g = new THREE.Group(); scene.add(g); kit.box(g, [0.4, 0.3, 0.25], n % 3 ? 0xf2ead8 : 0xa0522d, [0, 0.12, 0]); kit.box(g, [0.15, 0.18, 0.15], 0xe8402f, [0.22, 0.38, 0]); chickens.push({ g, a: rP() * 6.28, r: 9 + rP() * 7, v: (rP() > 0.5 ? 1 : -1) * (0.15 + rP() * 0.15), ph: rP() * 6 }); }
   on(t => chickens.forEach(c => { const a = c.a + c.v * t, x = Math.cos(a) * c.r, z = 3 + Math.sin(a) * c.r * 0.7; c.g.position.set(x, Math.abs(Math.sin(t * 9 + c.ph)) * 0.05, z); c.g.rotation.set(0, -a - Math.sign(c.v) * Math.PI / 2, Math.max(0, Math.sin(t * 3 + c.ph)) * 0.6); }));
   // clouds
   const clouds = [], rCl = rng(15);
@@ -535,16 +536,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S0-S1 hook: skim low and fast over the paddies, weaving past farmers, rise to the marked plot; then whip round the new hut
   dir.follow(0, (t, u) => {
     if (t < T0(1)) {
-      const k = clamp(t / T0(1)), z = lerp(190, 20, 0.85 * k + 0.15 * ease.out(k)), rise = sm((k - 0.68) / 0.32);
-      const wx = Math.sin(t * 2.4) * 2.6 * (1 - rise);
-      return { pos: [wx, 0.95 + rise * 7.5 + Math.sin(t * 7) * 0.1, z], look: [wx + Math.sin(t * 2.4 + 1.2) * 3.5 * (1 - rise), lerp(0.7, 1.2, rise), lerp(z - 14, 0, rise)] };
+      const k = clamp(t / T0(1)), z = lerp(245, 20, 0.88 * k + 0.12 * ease.out(k)), rise = sm((k - 0.7) / 0.3);
+      const wx = Math.sin(t * 3.3) * 2.8 * (1 - rise);
+      return { pos: [wx, 0.8 + rise * 7.5 + Math.sin(t * 8) * 0.12, z], look: [wx + Math.sin(t * 3.3 + 1.2) * 4.5 * (1 - rise), lerp(-1.6, 1.2, rise), lerp(z - 12, 0, rise)] };
     }
     const k = ease.cruise(clamp((t - T0(1)) / D(1))), a = lerp(1.3, -0.7, k), R = lerp(9.5, 7.5, k);
     return { pos: [Math.sin(a) * R, lerp(4.2, 2.2, k), 0.5 + Math.cos(a) * R], look: [0, 1.2, 0.5] };
   });
   // S2-S3 soggy hut with visitors (low sweep), then the house rises on posts (pull up and round)
   dir.follow(T0(2), (t, u) => {
-    if (t < T0(3)) { const k = ease.cruise(clamp((t - T0(2)) / D(2))), a = lerp(1.5, 0.1, k), R = lerp(10, 8); return { pos: [Math.sin(a) * lerp(10, 8, k), lerp(2.2, 1.6, k), 2 + Math.cos(a) * lerp(10, 8, k)], look: [lerp(1.5, 0, k), 0.7, 2.5] }; }
+    if (t < T0(3)) { const k = ease.cruise(clamp((t - T0(2)) / D(2))), a = lerp(1.9, -0.3, k); return { pos: [Math.sin(a) * lerp(10, 8, k), lerp(2.2, 1.6, k), 2 + Math.cos(a) * lerp(10, 8, k)], look: [lerp(1.5, 0, k), 0.7, 2.5] }; }
     const k = ease.cruise(clamp((t - T0(3)) / D(3))), a = lerp(1.1, -0.9, k), R = lerp(16, 21, k);
     return { pos: [Math.sin(a) * R, lerp(1.4, 5, k), Math.cos(a) * R], look: [0, lerp(1.5, 3.4, k), 0] };
   });
@@ -553,9 +554,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S5 lift + stones slide in: low sweep round the front corner
   dir.follow(T0(5), (t, u) => { const k = ease.cruise(u), a = lerp(1.4, 0.1, k), R = lerp(12, 11, k); return { pos: [Math.sin(a) * R, lerp(1.3, 2.2, k), Math.cos(a) * R], look: [0, 1.5, 0] }; });
   // S6 sway: arc across the front, the whole house rocking on its stones
-  dir.add({ t0: T0(6), orbit: { center: [0, 0, 0], radius: 17, radius2: 14, height: 2.6, height2: 5, a0: -1.5, a1: 0.4, lookY: 3.2 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(6), orbit: { center: [0, 0, 0], radius: 16, radius2: 13, height: 2.6, height2: 5, a0: -1.9, a1: 0.8, lookY: 3.2 }, push: 0, drift: 0 });
   // S7 joint close-up: circle the post as the beam slides in and the peg is knocked home
-  dir.follow(T0(7), (t, u) => { const k = ease.cruise(u), a = lerp(1.25, -0.2, k), R = lerp(4.4, 3.4, k); return { pos: [JP.x + Math.sin(a) * R, lerp(3.4, 2.7, k), JP.z + Math.cos(a) * R], look: [JP.x + 0.2, 2.2, JP.z] }; });
+  dir.follow(T0(7), (t, u) => { const k = ease.cruise(u), a = lerp(1.8, -0.9, k), R = lerp(4.0, 3.1, k); return { pos: [JP.x + Math.sin(a) * R, lerp(3.4, 2.7, k), JP.z + Math.cos(a) * R], look: [JP.x + 0.2, 2.2, JP.z] }; });
   // S8 rain on the roof: elevated sweep
   dir.follow(T0(8), (t, u) => { const k = ease.cruise(u), a = lerp(1.2, -0.5, k), R = lerp(19, 16, k); return { pos: [Math.sin(a) * R, lerp(10, 8, k), Math.cos(a) * R], look: [0, houseTop() + 3, 0] }; });
   // S9 thatch: skim fast along the front slope
@@ -564,19 +565,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(10), (t, u) => { const k = ease.cruise(u), a = lerp(-0.25, -1.45, k), R = lerp(17, 15, k); return { pos: [-6 + Math.sin(a) * R, lerp(1.6, 3.4, k), Math.cos(a) * R], look: [-7, houseTop() + lerp(4.5, 6.5, k), 0] }; });
   // S11-S12 front stairs and the family, then glide past the ghosted wall to the rooms
   dir.follow(T0(11), (t, u) => {
-    if (t < T0(12)) { const k = ease.cruise(clamp((t - T0(11)) / D(11))), a = lerp(0.9, 0.0, k); return { pos: [Math.sin(a) * 7.5, houseTop() + lerp(0.4, 1.4, k), 4 + Math.cos(a) * 7.5], look: [0, houseTop() + 0.4, 4.6] }; }
+    if (t < T0(12)) { const k = ease.cruise(clamp((t - T0(11)) / D(11))), a = lerp(1.4, -0.6, k); return { pos: [Math.sin(a) * 7.5, houseTop() + lerp(0.4, 1.4, k), 4 + Math.cos(a) * 7.5], look: [0, houseTop() + 0.4, 4.6] }; }
     const k = ease.cruise(clamp((t - T0(12)) / D(12))); return { pos: [lerp(-6, 5, k), houseTop() + 1.9, 10.5], look: [lerp(-3.5, 3.5, k), houseTop() + 1.3, -WD / 2] };
   });
-  // S13-S14 the house grows: low, sweeping arc across the front
-  dir.add({ t0: T0(13), orbit: { center: [0, 3, 0], radius: 30, radius2: 25, height: 3.5, height2: 3.0, a0: 1.15, a1: -1.0, lookY: 2.6 }, push: 0, drift: 0 });
+  // S13 the house grows: low, sweeping arc across the front
+  dir.add({ t0: T0(13), orbit: { center: [0, 3, 0], radius: 30, radius2: 26, height: 3.2, height2: 3.0, a0: 1.25, a1: -0.45, lookY: 2.6 }, push: 0, drift: 0 });
+  // S14 room count: fast dolly along the ghosted front, rooms lighting up 5, 7, 9
+  dir.follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-13, 13, k), houseTop() + 1.5, 14], look: [lerp(-9, 9, k), houseTop() + 1.2, -WD / 2] }; });
   // S15 Gus gag: side-on tracking, arcing a little, rising with the buffalo
   dir.follow(T0(15), (t, u) => {
     const g = gus.position;
-    const k = ease.cruise(u), a = lerp(1.9, 1.15, k), R = lerp(4.6, 3.9, k);
-    return { pos: [Math.sin(a) * R, 0.9 + g.y * 0.8, g.z + Math.cos(a) * R], look: [0, 0.6 + g.y * 0.9, g.z - 1.2] };
+    const k = ease.cruise(u), a = lerp(1.8, 1.25, k), R = lerp(4.6, 4.0, k);
+    return { pos: [Math.sin(a) * R, 0.9 + g.y * 0.8, g.z + Math.cos(a) * R], look: [0, 0.6 + g.y * 0.9, g.z - 1.0] };
   });
   // S16 barns pop up out front: sweep across the yard
-  dir.follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(-0.8, 0.7, k), R = lerp(17, 15, k); return { pos: [Math.sin(a) * R, lerp(3.2, 4.2, k), 8 + Math.cos(a) * R], look: [0, 3.2, 7] }; });
+  dir.follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(-1.2, 1.1, k), R = lerp(15, 12.5, k); return { pos: [Math.sin(a) * R, lerp(3.2, 4.2, k), 8 + Math.cos(a) * R], look: [0, 3.2, 7] }; });
   // S17 golden hero orbit with the neighbours
   dir.add({ t0: T0(17), orbit: { center: [0, 4, 0], radius: 38, radius2: 30, height: 9, height2: 6, a0: 1.6, a1: -0.3, lookY: 3 }, push: 0, drift: 0 });
   // S18 rise over the horns with the title
@@ -584,7 +587,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S19 Gus in front of the stairs, camera glides alongside
   const GD = 5.8, GH = 0.85, GL = 1.4;
   dir.follow(T0(19), (t, u) => {
-    const a = lerp(0.95, 0.2, u), d = lerp(GD, GD - 0.3, u), c = GEND.clone().add(V3(0, 0.4, 0));
+    const a = lerp(1.25, 0.1, u), d = lerp(GD, GD - 0.3, u), c = GEND.clone().add(V3(0, 0.4, 0));
     const pos = V3(c.x + Math.sin(a) * d, c.y + GH, c.z + Math.cos(a) * d);
     const look = c.clone().add(V3(0, GL, 0));
     return { pos: pos.toArray(), look: look.toArray() };

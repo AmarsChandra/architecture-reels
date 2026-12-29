@@ -82,6 +82,32 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   pigeonLoft(kit, scene, [LOFT.x, 7.4, LOFT.z], -0.4);
   const loftBirds = [0, 1, 2].map(k => { const b = kit.pigeon(scene, 0.5); b.position.set(LOFT.x - 1.5 + k * 1.4, 11.6, LOFT.z + 0.4); return b; });
 
+  // ---------------- hilltop paving, slope rocks, clouds (texture for motion) ----------------
+  { const pv = [], sl = [], rp = rng(44), Rp = 49;
+    const seg = (x0, x1, z, along) => { if (x1 - x0 > 0.3) pv.push(along ? { p: [(x0 + x1) / 2, HH + 0.03, z], s: [x1 - x0, 0.03, 0.13] } : { p: [z, HH + 0.03, (x0 + x1) / 2], s: [0.13, 0.03, x1 - x0] }); };
+    for (let v = -Rp + 1.25; v < Rp; v += 2.5) {
+      const hw = Math.sqrt(Math.max(0, Rp * Rp - v * v));
+      // lines of constant z (run along x), split around the trench
+      const z = BZ + v;
+      if (z > TZN - 0.2 && z < TZS + 0.2) { seg(-hw, -TW - 0.1, z, true); seg(TW + 0.1, hw, z, true); } else seg(-hw, hw, z, true);
+      // lines of constant x (run along z), skipped inside the trench strip
+      if (Math.abs(v) > TW + 0.1) seg(BZ - hw, BZ + hw, v, false);
+      else { seg(BZ - hw, TZN - 0.1, v, false); seg(TZS + 0.1, BZ + hw, v, false); }
+    }
+    instBoxes(scene, kit.mat(0xb9a074), pv, false);
+    for (let k = 0; k < 700; k++) { const a = rp() * Math.PI * 2, r = Math.sqrt(rp()) * (Rp - 2), x = Math.round(Math.sin(a) * r / 2.5) * 2.5, z = BZ + Math.round(Math.cos(a) * r / 2.5) * 2.5 + 1.25; if (Math.abs(x) < 3 && z > TZN - 1 && z < TZS + 1) continue; sl.push({ p: [x + 1.25, HH + 0.02, z], s: [2.3, 0.02, 2.3], c: rp() }); }
+    instBoxes(scene, kit.mat(0xe8d6ae), sl.filter(o => o.c < 0.5), false); instBoxes(scene, kit.mat(0xcdb68a), sl.filter(o => o.c >= 0.5), false);
+    const rocks = [], shrubs = [];
+    for (let k = 0; k < 520; k++) { const a = rp() * Math.PI * 2, r = 53 + rp() * 60, x = Math.sin(a) * r, z = BZ + Math.cos(a) * r; (rp() < 0.55 ? rocks : shrubs).push({ p: [x, hillH(x, z) + 0.2, z], s: [0.8 + rp() * 1.6, 0.5 + rp() * 0.9, 0.8 + rp() * 1.6], r: rp() * 6 }); }
+    instGeo(scene, new THREE.IcosahedronGeometry(0.8, 0), kit.mat(0xa8957a), rocks);
+    instGeo(scene, new THREE.IcosahedronGeometry(0.9, 0), kit.mat(0x7f9f4e), shrubs);
+  }
+  const clouds = new THREE.Group(); scene.add(clouds);
+  { const rcl = rng(9), cm = kit.mat(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.25 }), cg = new THREE.IcosahedronGeometry(1, 1);
+    for (let k = 0; k < 34; k++) { const g = new THREE.Group(); g.position.set(-500 + rcl() * 1000, 95 + rcl() * 80, -500 + rcl() * 1000); clouds.add(g);
+      for (let j = 0; j < 4 + Math.floor(rcl() * 3); j++) { const m = new THREE.Mesh(cg, cm); m.position.set((j - 2) * 9 + rcl() * 4, rcl() * 4, rcl() * 8); m.scale.set(9 + rcl() * 6, 5 + rcl() * 3, 7 + rcl() * 4); g.add(m); } } }
+  on(t => { clouds.position.x = t * 4; clouds.visible = !(t >= T0(12) - 0.1 && t < T0(13) + 0.3); });
+
   // ---------------- hilltop people ----------------
   const hillPeople = [];
   for (let n = 0; n < 10; n++) { const p = local(kit, scene, [0, 0, 0], CLOTH[(n + 3) % 8]); hat(kit, p, 0xffffff); hillPeople.push({ p, a0: n * 0.63, r: 28 + (n % 4) * 4.5, v: (n % 2 ? 1 : -1) * 0.03 }); }
@@ -225,7 +251,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const head = headPivot(gus);
   const GUS8 = V3(3.1, HH, 3.2);
   const needle = kit.rod(scene, [0, 0, 0], [1, 0, 0], 0.12, 0, { material: kit.mat(0xff4a2e, { unique: true, emissive: 0xff2a00, emissiveIntensity: 0.6 }) });
-  const PLINTH = V3(7, HH, 27);
+  const PLINTH = V3(-7, HH, 27);
   kit.box(scene, [2.6, 1.0, 2.6], 0xcdb48c, [PLINTH.x, HH, PLINTH.z]); kit.box(scene, [2.9, 0.18, 2.9], 0xf2e6cc, [PLINTH.x, HH + 1.0, PLINTH.z]);
   const GUSF = V3(PLINTH.x, HH + 1.18, PLINTH.z), GSF = 2.0;
 
@@ -405,6 +431,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera, { push: 0.12, drift: 0.18 }));
+  dir.post.push((t, cam) => { cam.rotateY(0.004 * Math.sin(t * 4.7) + 0.0025 * Math.sin(t * 11.3)); cam.rotateX(0.0035 * Math.sin(t * 5.9 + 1)); cam.updateMatrixWorld(); });
   dir.post.push((t, cam) => hud.forEach(h => {
     const on = t >= h.a && t < h.b;
     if (!on) { h.s.visible = false; return; }
@@ -420,59 +447,68 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const look = [lerp(0.5, 0, r), lerp(2.6, HH + 2, ease.inOut(r)), lerp(z - 40, 20, ease.inOut(r))];
       return { pos: [x, y, z], look };
     })
-    // S1 the hand-held brass quadrant, close orbit
+    // S1 the hand-held brass quadrant, fast close orbit over the paving
     .follow(T0(1), (t, u) => {
-      const a = lerp(-2.3, -1.0, u), r = lerp(1.25, 0.85, u), c = HAND.clone().add(V3(0, -0.2, -0.12));
-      return { pos: [c.x + Math.sin(a) * r * 0.9 - 0.1, c.y + 0.25 - 0.1 * u, c.z + Math.cos(a) * r], look: c.toArray() };
+      const a = lerp(-2.2, -0.85, u), r = lerp(1.1, 0.8, u), c = HAND.clone().add(V3(0, -0.2, -0.12));
+      return { pos: [c.x + Math.sin(a) * r, c.y + 0.5 - 0.15 * u, c.z + Math.cos(a) * r], look: c.toArray() };
     })
-    // S2 macro along the crammed scale
+    // S2 macro: swing around the crammed scale
     .follow(T0(2), (t, u) => {
-      const a = DEG(lerp(8, 40, u)); arcG.updateMatrixWorld(true);
-      const p = arcG.localToWorld(arcLocal(a, R - 2)), c = arcG.localToWorld(V3(14, 0, 0).add(arcLocal(a - DEG(6), R - 9)));
-      return { pos: c.toArray(), look: arcG.localToWorld(arcLocal(a + DEG(4), R)).toArray() };
+      const a = DEG(lerp(6, 48, u)); arcG.updateMatrixWorld(true);
+      const p = arcG.localToWorld(arcLocal(a, R)), w = lerp(0.7, 2.3, u);
+      return { pos: [p.x + Math.sin(w) * 0.24, p.y + 0.13, p.z + Math.cos(w) * 0.24], look: p.toArray() };
     })
-    // S3 it grows: camera backs away as the arc balloons
+    // S3 it grows: camera swings back as the arc balloons
     .follow(T0(3), (t, u) => {
       const st = arcState(t), c = st.pos.clone().add(arcLocal(DEG(28), R * 0.75).multiplyScalar(st.sc));
-      const dist = 1.6 * R * st.sc + 0.9, a = 1.1 + 0.6 * u;
-      return { pos: [c.x + Math.sin(a) * dist, c.y + 0.35 * dist + 0.3, c.z + Math.cos(a) * dist], look: c.toArray() };
+      const dist = 1.5 * R * st.sc + 0.8, a = 0.4 + 1.7 * u;
+      return { pos: [c.x + Math.sin(a) * dist, c.y + 0.4 * dist + 0.3, c.z + Math.cos(a) * dist], look: c.toArray() };
     })
     // S4 track along the giant scale, ticks sliding past
     .follow(T0(4), (t, u) => {
-      const a = DEG(lerp(4, 24, u)), p = RAISED.clone().add(arcLocal(a, R)), l = RAISED.clone().add(arcLocal(a + DEG(5), R));
+      const a = DEG(lerp(4, 26, u)), p = RAISED.clone().add(arcLocal(a, R)), l = RAISED.clone().add(arcLocal(a + DEG(5), R));
       return { pos: [p.x + 2.4, p.y + 1.6, p.z + 1.2], look: [l.x, l.y - 0.2, l.z] };
     })
-    // S5 the free-standing arc sags and shifts
-    .add({ t0: T0(5), from: { pos: [22, HH + 4, 24], look: [0, HH + 8, -4] }, to: { pos: [15, HH + 9, 13], look: [0, HH + 8, -6] }, push: 0.05, drift: 0.25 })
+    // S5 the free-standing arc sags and shifts: orbit around it
+    .add({ t0: T0(5), orbit: { center: [0, HH + 6, -4], radius: 24, radius2: 16, height: 1, height2: 8, a0: 0.35, a1: 1.7, lookY: 2 }, push: 0, drift: 0 })
     // S6 dig the trench, sink the arc
-    .add({ t0: T0(6), from: { pos: [11, HH + 26, 26], look: [0, HH - 4, -1] }, to: { pos: [7, HH + 17, 17], look: [0, HH - 6, -3] }, push: 0.04, drift: 0.3 })
-    // S7 the meridian line and a star peaking over it
-    .add({ t0: T0(7), from: { pos: [14, HH + 3, 30], look: [0, HH + 26, -40] }, to: { pos: [9, HH + 6, 17], look: [0, HH + 34, -50] }, push: 0.04, drift: 0.22 })
-    // S8 Gus and his "compass"
-    .follow(T0(8), (t, u) => {
-      const a = lerp(0.05, 0.32, u), d = lerp(8.2, 6.8, u);
-      return { pos: [GUS8.x + 1.2 + Math.sin(a) * d, HH + 2.3, GUS8.z + Math.cos(a) * d], look: [GUS8.x + 6, HH + 0.9, GUS8.z - 5] };
+    .add({ t0: T0(6), orbit: { center: [0, HH - 3, 0], radius: 22, radius2: 14, height: 25, height2: 17, a0: 0.15, a1: 1.25, lookY: 0 }, push: 0, drift: 0 })
+    // S7 run along the meridian line while a star peaks over it
+    .follow(T0(7), (t, u) => {
+      const z = lerp(44, 2, u), y = HH + 2.0 + 1.5 * u;
+      return { pos: [2.6 - 0.6 * u, y, z], look: [0, y + 24, z - 46] };
     })
-    // S9 marble lining and carved degrees, low over the trench
-    .add({ t0: T0(9), from: { pos: [3.6, HH + 3.4, 15], look: [0, HH - 5, 3] }, to: { pos: [3.0, HH + 2.6, 5], look: [0, HH - 3, -7] }, ease: ease.linear, push: 0.04, drift: 0.12 })
+    // S8 Gus and his "compass": orbit round him with the loft in view
+    .follow(T0(8), (t, u) => {
+      const a = lerp(-0.55, 0.3, u), d = lerp(7.6, 6.0, u), c = GUS8.clone().add(V3(0.6, 0, 0));
+      return { pos: [c.x + Math.sin(a) * d, HH + 2.4, c.z + Math.cos(a) * d], look: [GUS8.x + 2.6, HH + 0.9, GUS8.z - 1.6] };
+    })
+    // S9 marble lining and carved degrees: fast dolly low over the trench
+    .follow(T0(9), (t, u) => {
+      const z = lerp(17, -9, u);
+      return { pos: [3.3 - 0.6 * u, HH + 2.8, z], look: [0, trenchFloor(z - 7) + 0.5, z - 9] };
+    })
     // S10 the round building rises ring by ring
-    .add({ t0: T0(10), orbit: { center: [0, HH, BZ], radius: 80, radius2: 60, height: 44, height2: 30, a0: 0.55, a1: 1.45, lookY: 10 }, push: 0, drift: 0 })
-    // S11 inside: the sun's spot slides down the marble scale
-    .add({ t0: T0(11), from: { pos: [6, HH + 25, 9], look: [0, HH - 2, -9] }, to: { pos: [3.5, HH + 19, 2], look: [0, HH - 4, -14] }, push: 0.04, drift: 0.3 })
+    .add({ t0: T0(10), orbit: { center: [0, HH, BZ], radius: 72, radius2: 52, height: 42, height2: 26, a0: 0.25, a1: 1.75, lookY: 10 }, push: 0, drift: 0 })
+    // S11 inside: chase the sun's spot down the marble scale
+    .follow(T0(11), (t, u) => {
+      const k = ease.inOut(u), sp2 = spot.position;
+      return { pos: [lerp(6, -4, k), HH + lerp(22, 14, k), lerp(11, -13, k)], look: [sp2.x, sp2.y, sp2.z] };
+    })
     // S12 night: stars fill the sky above the drum
-    .add({ t0: T0(12), orbit: { center: [0, HH, BZ], radius: 64, radius2: 50, height: 3, height2: 7, a0: 2.3, a1: 3.0, lookY: 26 }, push: 0, drift: 0 })
+    .add({ t0: T0(12), orbit: { center: [0, HH, BZ], radius: 60, radius2: 44, height: 3, height2: 8, a0: 2.0, a1: 3.3, lookY: 26 }, push: 0, drift: 0 })
     // S13 it crumbles and grass takes the hill
-    .add({ t0: T0(13), orbit: { center: [0, HH, BZ], radius: 74, radius2: 58, height: 34, height2: 24, a0: 3.7, a1: 4.4, lookY: 6 }, push: 0, drift: 0 })
+    .add({ t0: T0(13), orbit: { center: [0, HH, BZ], radius: 70, radius2: 52, height: 34, height2: 22, a0: 3.5, a1: 4.8, lookY: 6 }, push: 0, drift: 0 })
     // S14 the archaeologist digs it out
     .follow(T0(14), (t, u) => {
-      const z = lerp(TZS - 0.5, TZS - 1.45 * 4.5, u);
-      return { pos: [4.6 - 0.8 * u, HH + 6.5 - 1.0 * u, z + 5.5], look: [0, HH - 5, z - 3] };
+      const z = lerp(TZS - 0.5, TZS - 1.45 * 4.5, u), a = lerp(0.15, 1.15, u), c = V3(1.2, HH, z - 1.5);
+      return { pos: [c.x + Math.sin(a) * 7.5, HH + 6.0 - 1.2 * u, c.z + Math.cos(a) * 7.5], look: [0.4, HH - 3.5, z - 2.5] };
     })
-    // S15 golden hour hero: crane up from the city to the hill
-    .add({ t0: T0(15), from: { pos: [50, HH - 1, 82], look: [0, HH + 12, BZ] }, to: { pos: [36, HH + 18, 58], look: [0, HH + 14, BZ] }, ease: ease.linear, push: 0, drift: 0.1 })
+    // S15 golden hour hero: crane up from the slope to the hill
+    .add({ t0: T0(15), from: { pos: [56, HH - 4, 86], look: [0, HH + 12, BZ] }, to: { pos: [30, HH + 22, 52], look: [0, HH + 14, BZ] }, ease: ease.linear, push: 0, drift: 0.35 })
     // S16 Gus on his plinth, camera gliding alongside
     .follow(T0(16), (t, u) => {
-      const d = lerp(24.5, 23.5, u), a = lerp(-0.42, -0.2, u), cy = GUSF.y + 0.75 * GSF;
+      const d = 24, a = lerp(-0.62, -0.02, u), cy = GUSF.y + 0.75 * GSF;
       return { pos: [GUSF.x + Math.sin(a) * d, cy + 0.163 * d, GUSF.z + Math.cos(a) * d], look: [GUSF.x, cy + 0.163 * d, GUSF.z] };
     }, { fov: 34 });
   // fovs for follow shots

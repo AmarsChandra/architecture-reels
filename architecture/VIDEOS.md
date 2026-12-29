@@ -1,6 +1,6 @@
 # All videos
 
-498 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+499 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -433,6 +433,7 @@
 | [Svalbard Global Seed Vault](videos/svalbard-seed-vault.mp4) | Longyearbyen | 2008 | 80 s | [source](buildings/svalbard-seed-vault/) |
 | [Sydney Harbour Bridge](videos/sydney-harbour-bridge.mp4) | Sydney | 1932 | 78 s | [source](buildings/sydney-harbour-bridge/) |
 | [Sydney Opera House](videos/sydney-opera-house.mp4) | Sydney | 1973 | 80 s | [source](buildings/sydney-opera-house/) |
+| [São Paulo Museum of Art](videos/sao-paulo-museum-of-art.mp4) | São Paulo | 1968 | 82 s | [source](buildings/sao-paulo-museum-of-art/) |
 | [Tacoma Narrows Bridge](videos/tacoma-narrows-bridge.mp4) | Tacoma | 1940 | 78 s | [source](buildings/tacoma-narrows-bridge/) |
 | [Taipei 101](videos/taipei-101.mp4) | Taipei | 2004 | 78 s | [source](buildings/taipei-101/) |
 | [Taipei Performing Arts Center](videos/taipei-performing-arts-center.mp4) | Taipei | 2022 | 79 s | [source](buildings/taipei-performing-arts-center/) |

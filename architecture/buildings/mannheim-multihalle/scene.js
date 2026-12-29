@@ -583,9 +583,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.add({ t0: T0(18), orbit: { center: [-16, 0, 4], radius: 120, radius2: 92, height: 20, height2: 38, a0: 0.55, a1: -0.35, lookY: 8 }, push: 0, drift: 0 });
   // S19 Gus on the lawn in front of the hall, camera glides alongside
   dir.follow(T0(19), (t, u) => {
-    const a = lerp(1.15, 2.1, u), d = lerp(9.3, 8.9, u), c = GEND.clone().add(V3(0, 0.6, 0));
-    const pos = V3(c.x + Math.cos(a) * d, c.y + 1.8, c.z + Math.sin(a) * d);
-    const look = c.clone().add(V3(0, 1.9, 0));
+    const F = 0.86, a = lerp(1.15, 2.1, u), d = lerp(9.3, 8.9, u) * F, c = GEND.clone().add(V3(0, 0.6, 0));
+    const pos = V3(c.x + Math.cos(a) * d, c.y + 1.8 * F, c.z + Math.sin(a) * d);
+    const look = c.clone().add(V3(0, 1.9 * F + 0.2, 0));
     return { pos: pos.toArray(), look: look.toArray() };
   });
 
