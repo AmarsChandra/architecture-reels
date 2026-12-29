@@ -1,0 +1,67 @@
+{
+ "building": "Multihalle Mannheim (timber gridshell, multi-purpose hall of the 1975 Federal Garden Show)",
+ "city": "Mannheim (Herzogenriedpark), Germany",
+ "architect": "Carlfried Mutschler and Joachim Langner with Frei Otto; structural engineering by Ove Arup & Partners (Edmund Happold, Ian Liddell)",
+ "year": 1975,
+ "facts": [
+  {
+   "claim": "Built 1970-1975 as a temporary multi-purpose hall for the Bundesgartenschau (Federal Garden Show) held in Mannheim in 1975",
+   "value": 1975,
+   "source": "https://journals.ub.uni-heidelberg.de/index.php/nbdpfbw/article/view/71972/65367; https://structurae.net/structures/multipurpose-hall-and-restaurant-of-the-federal-garden-exhibition"
+  },
+  {
+   "claim": "The form was found with a hanging model (wire/chain net) from Frei Otto's Warmbronn atelier, 1973; the hanging net simulated the meshes of the later timber lattice; inverted, it gives a shell working in compression",
+   "source": "https://journals.ub.uni-heidelberg.de/index.php/nbdpfbw/article/view/71973/65368; https://structurae.net/de/bauwerke/multihalle; https://www.fastepp.com/wp-content/uploads/Mannheim-Multihalle-Gridshell.pdf"
+  },
+  {
+   "claim": "Laths of about 5 x 5 cm (50 x 50 mm), mostly western hemlock",
+   "value": 5,
+   "source": "https://www.ingenieur.de/technik/fachbereiche/bau/72-km-holz-keine-stuetze-die-geniale-konstruktion-der-multihalle-mannheim/; https://www.fastepp.com/wp-content/uploads/Mannheim-Multihalle-Gridshell.pdf; https://www.proholz.at/en/holzbauten/architektur/multihalle-mannheim"
+  },
+  {
+   "claim": "Grid module 50 x 50 cm (laths at 500 mm centres); laths connected at the nodes with 8 mm bolts",
+   "value": 50,
+   "source": "https://www.ingenieur.de/technik/fachbereiche/bau/72-km-holz-keine-stuetze-die-geniale-konstruktion-der-multihalle-mannheim/; https://shura.shu.ac.uk/23434/1/1387.pdf"
+  },
+  {
+   "claim": "The lath grid was assembled flat on the ground and pushed up from below with scaffolding towers raised by fork-lift trucks; the square meshes deformed (sheared) into rhombuses as it took the shape; the bolts were then tightened and the edges fixed so the shell carries itself",
+   "source": "https://journals.ub.uni-heidelberg.de/index.php/nbdpfbw/article/view/71973/65368; https://fr.slideshare.net/whysodumbdotcom/understanding-gridshell-structures-mannheim-multihalle-case-study; https://www.fastepp.com/wp-content/uploads/Mannheim-Multihalle-Gridshell.pdf"
+  },
+  {
+   "claim": "Thin laths bend easily (that flexibility is what lets the flat grid take a curved shape); several laths broke during the raising",
+   "source": "https://shura.shu.ac.uk/23434/1/1387.pdf; https://mediatum.ub.tum.de/doc/1468896/document.pdf"
+  },
+  {
+   "claim": "Load test on 30 January 1975: 205 dustbins filled with water (about 90 kg each, 18.45 t total) hung from the grid; maximum vertical deflection 78 mm",
+   "value": 205,
+   "source": "https://digibus.ub.uni-stuttgart.de/viewer/fullscreen/1693555504835_IL10/348/LOG_0169/; https://journals.ub.uni-heidelberg.de/index.php/nbdpfbw/article/view/71973/65368"
+  },
+  {
+   "claim": "Spoken: 'it dips just seventy-eight millimetres' (max deflection in the bin load test)",
+   "value": 78,
+   "source": "https://digibus.ub.uni-stuttgart.de/viewer/fullscreen/1693555504835_IL10/348/LOG_0169/"
+  },
+  {
+   "claim": "Covered with a translucent PVC-coated membrane that lets about 30 percent of daylight through; membrane area about 9,500 m2",
+   "source": "https://www.proholz.at/en/holzbauten/architektur/multihalle-mannheim; https://structurae.net/structures/multipurpose-hall-and-restaurant-of-the-federal-garden-exhibition"
+  },
+  {
+   "claim": "About 72 km of wooden laths",
+   "value": 72,
+   "source": "https://www.ingenieur.de/technik/fachbereiche/bau/72-km-holz-keine-stuetze-die-geniale-konstruktion-der-multihalle-mannheim/"
+  },
+  {
+   "claim": "Covers (spans over) about 7,400 m2 of floor; roof area about 9,500 m2",
+   "value": 7400,
+   "source": "https://www.ingenieur.de/technik/fachbereiche/bau/72-km-holz-keine-stuetze-die-geniale-konstruktion-der-multihalle-mannheim/"
+  },
+  {
+   "claim": "Free spans up to about 85 m (Structurae lists 60 m as max span of the main dome), height about 20 m; described as the largest free-spanning timber gridshell in the world",
+   "source": "https://www.proholz.at/en/holzbauten/architektur/multihalle-mannheim; https://structurae.net/structures/multipurpose-hall-and-restaurant-of-the-federal-garden-exhibition; https://ted.europa.eu/en/notice/563429-2023/pdf"
+  },
+  {
+   "claim": "Planned as temporary; in 2016 the city council considered demolition, which drew worldwide protest; in July 2019 the council voted to restore it, with federal funding; restoration is ongoing",
+   "source": "https://www.db-bauzeitung.de/wp-content/uploads/F/a/Fachartikel_Testflaechen-Multihalle-Mannheim.pdf; https://www.wochenblatt-reporter.de/mannheim/c-lokales/mannheim-erhaelt-foerderung-fuer-multihalle_a134164; https://www.fastepp.com/news/2022/11/fast-epp-commissioned-with-additional-service-phases-for-the-refurbishment-of-the-multihalle-mannheim"
+  }
+ ]
+}

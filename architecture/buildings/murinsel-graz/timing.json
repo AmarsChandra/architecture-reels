@@ -1,5 +1,5 @@
 {
- "duration": 87.292,
+ "duration": 80.04,
  "sentences": [
   {
    "i": 0,
@@ -10,115 +10,109 @@
   {
    "i": 1,
    "t0": 4.593,
-   "t1": 9.215,
-   "text": "It must link both banks, in time for Graz's year as European Capital of Culture."
+   "t1": 8.021,
+   "text": "It must link both banks, in time for Graz's big culture year."
   },
   {
    "i": 2,
-   "t0": 9.335,
-   "t1": 13.539,
-   "text": "So you start simple, and drop a solid concrete island straight onto the riverbed."
+   "t0": 8.141,
+   "t1": 11.862,
+   "text": "So you start simple: a solid concrete island, dumped on the riverbed."
   },
   {
    "i": 3,
-   "t0": 13.659,
-   "t1": 17.709,
+   "t0": 11.982,
+   "t1": 16.031,
    "text": "Small problem. That block dams the river, and the next flood spills into town."
   },
   {
    "i": 4,
-   "t0": 17.828,
-   "t1": 21.286,
+   "t0": 16.151,
+   "t1": 19.608,
    "text": "Easy fix. Your island won't sit on the bottom at all. It floats."
   },
   {
    "i": 5,
-   "t0": 21.406,
-   "t1": 26.899,
-   "text": "One hollow steel hull, forty seven metres long and twenty metres wide, shaped like an opened shell."
+   "t0": 19.728,
+   "t1": 24.442,
+   "text": "One hollow steel hull, forty seven metres long, twenty wide, shaped like an opened shell."
   },
   {
    "i": 6,
-   "t0": 27.019,
-   "t1": 30.368,
+   "t0": 24.562,
+   "t1": 27.911,
    "text": "It sits just sixty centimetres deep, perfect for a shallow river."
   },
   {
    "i": 7,
-   "t0": 30.488,
-   "t1": 34.307,
+   "t0": 28.031,
+   "t1": 31.85,
    "text": "Trouble is, anything floating in fast water wants to sail off downstream."
   },
   {
    "i": 8,
-   "t0": 34.427,
-   "t1": 39.092,
-   "text": "So two steel cables tie it to one concrete pile upstream, like a boat on a leash."
+   "t0": 31.97,
+   "t1": 35.741,
+   "text": "So two steel cables tie it to a concrete pile upstream, like a leash."
   },
   {
    "i": 9,
-   "t0": 39.212,
-   "t1": 44.054,
-   "text": "Each cable holds one hundred thirty five tonnes, triple the pull of a hundred year flood."
+   "t0": 35.861,
+   "t1": 40.308,
+   "text": "Each cable holds one hundred thirty five tonnes, triple a hundred year flood's pull."
   },
   {
    "i": 10,
-   "t0": 44.174,
-   "t1": 47.785,
+   "t0": 40.428,
+   "t1": 44.039,
    "text": "Here's the twist. When the river rises, your island simply rises with it."
   },
   {
    "i": 11,
-   "t0": 47.905,
-   "t1": 52.121,
-   "text": "Two footbridges, one to each bank, bring people out and hold the shell steady."
+   "t0": 44.159,
+   "t1": 48.013,
+   "text": "Two footbridges, one to each bank, bring people out and hold it steady."
   },
   {
    "i": 12,
-   "t0": 52.241,
-   "t1": 56.388,
+   "t0": 48.133,
+   "t1": 52.28,
    "text": "Now the fun part. One half closes into a glassy dome, with a cafe inside."
   },
   {
    "i": 13,
-   "t0": 56.508,
-   "t1": 61.668,
-   "text": "The other half opens into a bowl, an outdoor amphitheatre for about three hundred fifty people."
+   "t0": 52.4,
+   "t1": 56.434,
+   "text": "The other half opens into an amphitheatre bowl for about three hundred fifty."
   },
   {
    "i": 14,
-   "t0": 61.788,
-   "t1": 66.181,
-   "text": "But the lattice roof doesn't stop. It twists over the middle, flowing from dome to bowl."
+   "t0": 56.554,
+   "t1": 60.779,
+   "text": "But the lattice roof keeps going, twisting from dome to bowl over a kids' playground."
   },
   {
    "i": 15,
-   "t0": 66.301,
-   "t1": 69.273,
-   "text": "And tucked under that twist, there's even a playground for kids."
+   "t0": 60.899,
+   "t1": 66.688,
+   "text": "Gus packs a suitcase and a snorkel for his island getaway, then spots his usual bench across the water."
   },
   {
    "i": 16,
-   "t0": 69.393,
-   "t1": 75.355,
-   "text": "Gus packs a suitcase and a snorkel for his island getaway, then spots his usual bench, right across the water."
+   "t0": 66.808,
+   "t1": 72.38,
+   "text": "For the grand finale: it opened in two thousand three, the work of New York artist Vito Acconci."
   },
   {
    "i": 17,
-   "t0": 75.475,
-   "t1": 81.201,
-   "text": "For the grand finale, it opened in two thousand three, dreamed up by New York artist Vito Acconci."
-  },
-  {
-   "i": 18,
-   "t0": 81.321,
-   "t1": 84.594,
+   "t0": 72.5,
+   "t1": 75.772,
    "text": "And that, my friend, is how you design the Murinsel in Graz."
   },
   {
-   "i": 19,
-   "t0": 84.714,
-   "t1": 86.472,
+   "i": 18,
+   "t0": 75.892,
+   "t1": 79.22,
    "text": "Follow, and Gus picks the next building."
   }
  ]

@@ -95,7 +95,7 @@ export function terrain(parent, [x0, z0, x1, z1], res, Hf, colorFn) {
     const ys = [q.getY(i), q.getY(i + 1), q.getY(i + 2)];
     const cx = (q.getX(i) + q.getX(i + 1) + q.getX(i + 2)) / 3 + ox, cz = (q.getZ(i) + q.getZ(i + 1) + q.getZ(i + 2)) / 3 + oz;
     colorFn(c, (ys[0] + ys[1] + ys[2]) / 3, (Math.max(...ys) - Math.min(...ys)) / res, cx, cz);
-    const hsh = Math.abs(Math.sin(i * 12.9898 + 78.233) * 43758.5453) % 1; c.multiplyScalar(0.84 + hsh * 0.26);
+    const hsh = Math.abs(Math.sin(i * 12.9898 + 78.233) * 43758.5453) % 1, steep = (Math.max(...ys) - Math.min(...ys)) / res > 1.1; c.multiplyScalar(steep ? 0.62 + hsh * 0.55 : 0.84 + hsh * 0.26);
     for (let k = 0; k < 3; k++) col.push(c.r, c.g, c.b);
   }
   ng.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); ng.computeVertexNormals();

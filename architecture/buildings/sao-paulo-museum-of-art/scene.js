@@ -94,6 +94,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const walkers = []; { const r = seeded(9);           // sidewalk crowd facing the plot (S1, S3)
     for (let k = 0; k < 16; k++) { const g = person(scene, [-30 + k * 4 + r() * 2, 0, 28.6 + r() * 1.6], CLOTH[(k + 3) % 8]); walkers.push({ g, x: g.position.x, ph: r() * 6 }); } }
 
+  const hookPeds = []; { const r = seeded(19);           // pedestrians on the sidewalk the hook camera races along
+    for (let k = 0; k < 34; k++) { const x = 30 + k * 3.6 + r() * 2; const g = person(scene, [x, 0, 28.3 + r() * 1.6], CLOTH[k % 8]); hookPeds.push({ g, x, v: (r() < 0.5 ? -1 : 1) * (1 + r()), ph: r() * 6 }); } }
   // ---------------- naive solid block (S2-S5) ----------------
   const blockGeo = new THREE.BoxGeometry(2 * BX, 1, 2 * BZ); blockGeo.translate(0, -0.5, 0);
   const blockMat = kit.mat(0xffffff, { unique: true }); blockMat.map = pavingTexture(9); blockMat.map.repeat.set(70 / 6, 22 / 6);
@@ -196,7 +198,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cones = [-2.3, 2.3].map(z => { const m = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.8, 10), kit.mat(0xf07f2b)); m.position.set(GZx + 0.6, 0.4, z); m.castShadow = true; scene.add(m); m.visible = false; return m; });
   const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(0.33, 1), kit.mat(0xf2e6c8, { roughness: 0.6 })); ball.castShadow = true; scene.add(ball); ball.visible = false;
   { const dots = new THREE.Mesh(new THREE.IcosahedronGeometry(0.335, 0), kit.mat(0x2b4a6f, { roughness: 0.6 })); dots.scale.set(1, 1, 1); dots.material.wireframe = true; ball.add(dots); }
-  const kids = [0, 1, 2].map(k => person(scene, [kick.x - (k ? 2 + k * 1.5 : 0), 0, kick.z + (k ? (k === 1 ? -2.5 : 3) : 0)], CLOTH[(k + 2) % 8], 0.66));
+  const kids = [0, 1, 2].map(k => person(scene, [kick.x - (k ? 2 + k * 1.5 : 0), 0, kick.z + (k ? (k === 1 ? -2.5 : 3) : 0)], CLOTH[(k + 2) % 8], k ? 0.7 : 0.85));
   kids.forEach(k => { k.rotation.y = 0; k.visible = false; });
   const tKick = T0(15) + 0.45, tDive = at(/^div/i, T0(15) + 1.2, T0(15) + 2.1), tPast = at(/^past/i, T0(15) + 2.5, T0(15) + 4.2);
 
@@ -247,6 +249,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // traffic
     cars.forEach(o => { const L = 700; let x = ((o.x0 + o.v * t + 350) % L + L) % L - 350; o.c.position.set(x, 0, o.z); });
     valleyCars.forEach(o => { const L = 1200; let x = ((o.x0 + o.v * t + 600) % L + L) % L - 600; o.c.position.set(x, -36, o.z); o.c.rotation.y = o.v > 0 ? 0 : Math.PI; });
+    hookPeds.forEach(p => { p.g.visible = t < T0(1); p.g.position.x = p.x + p.v * t; p.g.rotation.y = p.v > 0 ? Math.PI / 2 : -Math.PI / 2; p.g.position.y = Math.abs(Math.sin(t * 7 + p.ph)) * 0.06; });
     viewers.forEach(v => { v.g.rotation.z = Math.sin(t * 1.3 + v.ph) * 0.04; v.g.visible = t < T0(11); });
     walkers.forEach(w => { w.g.position.x = w.x + Math.sin(t * 0.6 + w.ph) * 1.2; w.g.rotation.y = Math.PI + Math.sin(t * 0.8 + w.ph) * 0.3; w.g.visible = t < T0(11); });
 
@@ -301,7 +304,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     crowd.forEach(c => { const vis = t >= c.tA; c.g.visible = vis; if (!vis) return;
       const k = prog(t, c.tA, 0.4, ease.back);
       let x = c.x0 + Math.sin(t * 0.25 + c.ph) * 6 * c.vx, z = c.z0 + Math.cos(t * 0.3 + c.ph) * 2.5 * c.vz;
-      if (t >= T0(15) - 0.1 && t < T0(16) && z < 6) z = 7 + Math.abs(c.vz) * 6 + Math.abs(z) * 0.3;   // keep the pitch clear
+      if (t >= T0(15) - 0.1 && t < T0(16) && z < 9) z = 10 + Math.abs(c.vz) * 6 + Math.abs(z) * 0.3;   // keep the pitch clear
       c.g.position.set(x, Math.abs(Math.sin(t * 6 + c.ph)) * 0.08, z); c.g.scale.setScalar(Math.max(0.01, k)); c.g.rotation.y = Math.atan2(c.vx, c.vz) + Math.sin(t + c.ph) * 0.4; });
 
     // S15 gag: kick, dramatic dive the wrong way, slow roll past
@@ -311,13 +314,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       kids[0].rotation.z = t < tKick ? -0.25 * prog(t, T0(15), 0.4) : -0.25 + 0.6 * prog(t, tKick, 0.2, ease.out) * (1 - prog(t, tKick + 0.4, 0.5));
       kids.forEach((k, n) => { if (n) k.rotation.y = Math.PI / 2 * 0; k.position.y = (t > tPast + 0.1 ? Math.abs(Math.sin(t * 9 + n)) * 0.5 : 0); });
       const u = clamp((t - tKick) / Math.max(1.5, tPast + 0.7 - tKick)), ue = 1 - Math.pow(1 - u, 1.6);
-      const bx = lerp(kick.x + 0.6, GZx + 2.4, ue), bz = lerp(kick.z, 1.35, ue);
+      const bx = lerp(kick.x + 0.6, GZx + 2.4, ue), bz = lerp(kick.z, -1.35, ue);
       ball.position.set(t < tKick ? kick.x + 0.6 : bx, 0.33, t < tKick ? kick.z : bz); ball.rotation.z = -(bx - kick.x) / 0.33;
       gus.visible = true; gus.scale.setScalar(1.1);
       const dv = prog(t, tDive, 0.55, ease.out), air = Math.sin(clamp((t - tDive) / 0.55) * Math.PI);
       const ready = t < tDive ? Math.abs(Math.sin(t * 7)) * 0.12 : 0;           // bouncing on his toes
-      gus.position.set(GZx, ready + air * 1.3 + dv * 0.25, lerp(0, -2.1, dv));
-      gus.rotation.set(lerp(0, -1.35, dv), Math.PI + Math.sin(t * 3) * 0.15 * (t < tDive), 0);
+      gus.position.set(GZx, ready + air * 1.3 + dv * 0.25, lerp(0, 2.1, dv));
+      gus.rotation.set(lerp(0, 1.35, dv), Math.PI + Math.sin(t * 3) * 0.15 * (t < tDive), 0);
       gus.userData.flap(t, t >= tDive - 0.1 && t < tDive + 0.6 || (t > tPast + 0.3 && t < tPast + 0.8));
     }
 
@@ -334,15 +337,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera));
-  const tLook = 2.6;
+  const tLook = 3.0;
   dir
     // S0 hook: fast low chase down Avenida Paulista along the curb, trees and traffic whipping past; swing to the open lookout
-    .follow(0, (t, u) => { const x = 128 - 21 * t, k = ease.inOut(clamp((t - tLook) / 1.8));
+    .follow(0, (t, u) => { const x = 140 - 27 * t, k = ease.inOut(clamp((t - tLook) / 1.8));
       return { pos: [x, lerp(2.0, 4.5, k) + Math.sin(t * 3) * 0.1, lerp(31.6, 31.0, k)], look: [lerp(x - 22, 0, k), lerp(2.2, 0, k), lerp(32.5, -30, k)] }; })
     // S1 crane up over the empty lookout: people at the railing, valley and downtown beyond
-    .follow(T0(1), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-14, 10, k), lerp(3, 26, k), lerp(22, 30, k)], look: [lerp(-6, 4, k), lerp(1, -12, k), lerp(-24, -90, k)] }; })
+    .follow(T0(1), (t, u) => { const k = ease.inOut(u), x = lerp(-44, -6, ease.cruise(u)); return { pos: [x, lerp(1.9, 7, k * k), -20.6 + k * 4], look: [x + 9, lerp(0.8, -10, k), lerp(-40, -110, k)] }; })
     // S2 solid block rises
-    .add({ t0: T0(2), orbit: { center: [0, 8, 0], radius: 70, radius2: 60, height: 14, height2: 20, a0: 0.75, a1: 0.35, lookY: 2 }, push: 0, drift: 0 })
+    .add({ t0: T0(2), orbit: { center: [0, 9, 0], radius: 52, radius2: 44, height: 6, height2: 16, a0: 1.05, a1: 0.25, lookY: 2 }, push: 0, drift: 0 })
     // S3 behind the sidewalk crowd: a blank wall where the view was
     .follow(T0(3), (t, u) => { const x = lerp(-18, -4, u); return { pos: [x, 3.2, 32.4], look: [x + 3, -1.5, 0] }; })
     // S4 lift: low across the plaza, the valley reappears under the rising block
@@ -350,7 +353,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S5 slalom through the forest of columns
     .follow(T0(5), (t, u) => { const x = lerp(-44, -6, u); return { pos: [x, 3.0, 6.6 + Math.sin(u * 5) * 0.8], look: [x + 14, 4.5, -2] }; })
     // S6 four pillars rise at the ends
-    .add({ t0: T0(6), orbit: { center: [0, 9, 0], radius: 62, radius2: 56, height: 8, height2: 14, a0: -0.55, a1: -0.15, lookY: 2 }, push: 0, drift: 0 })
+    .follow(T0(6), (t, u) => { const k = ease.inOut(u), x = lerp(-62, -26, ease.cruise(u)); return { pos: [x, lerp(2.5, 7, k), 30 - u * 3], look: [lerp(-42, -8, k), lerp(9, 12, k), lerp(10, 2, k)] }; })
     // S7 beams slide across, the box hangs below
     .follow(T0(7), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-62, -40, k), lerp(30, 20, k), lerp(46, 52, k)], look: [lerp(-14, 4, k), lerp(17, 14, k), 0] }; })
     // S8 low run along the empty span, 74 m
@@ -360,13 +363,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S11 through the crowd under the box
     .follow(T0(11), (t, u) => { const x = lerp(-40, 4, u); return { pos: [x, 2.2, 13 - u * 3], look: [x + 12, 3.2, -2] }; })
     // S12 inside the top-floor gallery, partitions sinking
-    .follow(T0(12), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-34, -27, k), lerp(GF + 3.6, GF + 2.0, k), lerp(12.5, 6, k)], look: [lerp(-10, 0, k), GF + 1.6, lerp(-6, 0, k)] }; })
+    .follow(T0(12), (t, u) => { const x = lerp(-34, 2, ease.in(u)); return { pos: [x, GF + 2.0 + Math.sin(u * 3) * 0.2, 11.8], look: [x + 12, GF + 1.3, -5] }; })
     // S13 glass easels pop up while we glide between them
     .follow(T0(13), (t, u) => { const x = lerp(-30, 8, u); return { pos: [x, GF + 1.9, -12 + u * 2], look: [x + 9, GF + 1.5, 2] }; })
     // S14 orbit around the hero easel: front, then the label on the back
     .add({ t0: T0(14), orbit: { center: [EK.x, GF + 1.5, EK.z], radius: 3.6, radius2: 2.9, height: 0.4, height2: 0.25, a0: Math.PI / 2 + 0.5, a1: -Math.PI / 2 - 0.35, lookY: 0 }, push: 0, drift: 0, ease: ease.inOut })
     // S15 Gus in goal: side tracking with the ball
-    .follow(T0(15), (t, u) => { const k = ease.inOut(clamp((t - tKick + 0.1) / 1.0)); return { pos: [lerp(GZx - 6.5, GZx - 4.6, u), lerp(1.7, 1.45, u), lerp(-6.6, -5.4, u)], look: [lerp(kick.x + 1, GZx + 0.3, k), lerp(0.9, 0.95, k), lerp(kick.z, 0.4, k)] }; })
+    .follow(T0(15), (t, u) => { const k = ease.inOut(clamp((t - tKick + 0.1) / 1.2)); return { pos: [lerp(GZx - 9.5, GZx - 4.2, ease.cruise(u)), lerp(1.9, 1.5, u), lerp(-8.5, -5.0, u)], look: [lerp(kick.x + 1, GZx + 0.3, k), lerp(0.9, 0.95, k), lerp(kick.z, 0.6, k)] }; })
     // S16 golden finale: crane from a pillar foot up and out as the red runs along the beams
     .follow(T0(16), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(52, 72, k), lerp(4, 30, k), lerp(30, 62, k)], look: [lerp(30, 4, k), lerp(14, 14, k), lerp(8, 0, k)] }; })
     // S17-S18 reveal from the avenue, settling beside Gus on the plaza

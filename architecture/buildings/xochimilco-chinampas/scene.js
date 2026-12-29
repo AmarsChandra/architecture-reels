@@ -307,7 +307,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       else {
         const cyc = Math.max(0.5, (wFive != null ? Math.max(wFive + 0.9, T1(13) - 0.3) : T1(13) - 0.3) - T0(13)) / 5, u = (t - T0(13)) / cyc, ph = u - Math.floor(u);
         setCrops((k, x) => { const w = clamp(ph * 1.6 - (x + 22) / 44 * 0.45); return u >= 5 ? 1 : Math.max(0.02, w < 0.75 ? w / 0.75 : 1 - (w - 0.75) * 4 * 0.98); });
-        hv.userData.set(u >= 5 ? 'UP TO 5 HARVESTS / YEAR' : `HARVEST ${Math.min(5, Math.floor(u) + 1)} OF 5`);
+        hv.userData.set(u >= 5 ? '5 HARVESTS / YR' : `HARVEST ${Math.min(5, Math.floor(u) + 1)} OF 5`);
       }
     }
     patches.forEach((p, n) => { p.visible = t >= T0(12) + 0.9 + n * 0.45 && t < T0(14); });
