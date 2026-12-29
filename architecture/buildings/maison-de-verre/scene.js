@@ -240,6 +240,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const mkTiles = (zf, back) => { const list = []; for (let y = 0; y < TOPY; y += 1) for (let x = -HW; x < HW; x += 1) { if (!back && x >= -10 && x < -8 && y < 3) continue; list.push({ x: x + 0.5, y: y + 0.5, z: zf + (back ? -0.05 : 0.05), d: (x + HW) / (2 * HW) * 0.6 + (y / TOPY) * 0.4 }); }
     const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.97, 0.97, 0.16), blockM, list.length); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; scene.add(m); occ.push(m); return { m, list, back }; };
   const tilesF = mkTiles(ZF, false), tilesB = mkTiles(ZB, true);
+  const backF = kit.box(scene, [HW * 2, TOPY, 0.06], 0, [0, 0, ZF - 0.12], { material: kit.mat(0xdfe6ea) }), backB = kit.box(scene, [HW * 2, TOPY, 0.06], 0, [0, 0, ZB + 0.12], { material: kit.mat(0xdfe6ea) });
   const doorF = kit.box(scene, [2, 3, 0.12], 0, [-9, 0, ZF + 0.05], { material: steelM });
   const setTiles = (T, t, t0, span) => { T.list.forEach((o, i) => { const k = t0 == null ? 1 : prog(t, t0 + o.d * span, 0.4, ease.out); _o.position.set(o.x, o.y, o.z); _o.rotation.set(0, (1 - k) * Math.PI / 2 + (T.back ? Math.PI : 0), 0); _o.scale.setScalar(Math.max(0.001, k)); _o.updateMatrix(); T.m.setMatrixAt(i, _o.matrix); }); T.m.instanceMatrix.needsUpdate = true; };
   // neighbours peering into the courtyard (S6)
@@ -362,7 +363,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // clear glass (S5-S6) -> glass blocks (S7 on); front blocks hidden for the cutaway (S9-S14)
     const cut = t >= T0(9) && t < T0(15);
     const frontOn = t >= T0(7) && !cut, backOn = t >= T0(8);
-    tilesF.m.visible = frontOn; tilesB.m.visible = backOn; doorF.visible = frontOn && t > tFlipF + 0.6;
+    tilesF.m.visible = frontOn; tilesB.m.visible = backOn; backF.visible = frontOn && t > tFlipF + 2; backB.visible = backOn && t >= T0(9); doorF.visible = frontOn && t > tFlipF + 0.6;
     if (frontOn && t < T0(8) + 0.1) setTiles(tilesF, t, tFlipF, 1.6); else if (frontOn && !tilesF.done) { setTiles(tilesF, t, null); tilesF.done = true; }
     if (t >= T0(8) && t < T0(9) + 0.1) setTiles(tilesB, t, tFlipB, 1.4); else if (backOn && !tilesB.done) { setTiles(tilesB, t, null); tilesB.done = true; }
     clears.forEach((m, i) => { const isFront = i % 2 === 0; m.visible = houseOn && (isFront ? t < tFlipF + 1.8 : t < tFlipB + 1.4); });
@@ -423,7 +424,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gus.position.copy(GUSF).add(V3(1.5 * (1 - land), 3 * (1 - land), 0));
       gus.userData.flap(t, land < 0.98);
       if (land >= 0.98) fold();
-      gus.rotation.y = finalFace(t) + 0.8;
+      gus.rotation.y = finalFace(t) + 0.95;
       head.rotation.y = -0.3 + 0.2 * Math.sin(t * 2.2);
       gus.position.y += Math.abs(Math.sin(t * 3.1)) * 0.04 * (land >= 0.98);
     }
@@ -461,7 +462,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S5 the new house slides in, storey by storey
     .follow(T0(5), (t, u) => ({ pos: [lerp(-8, -3, u), lerp(9, 6.5, u), lerp(24, 17, u)], look: [0, lerp(6, 5, u), -10] }), { fov: 62 })
     // S6 nosy neighbours: glide up the courtyard between them
-    .follow(T0(6), (t, u) => ({ pos: [lerp(6, -3, u), lerp(5, 9, u), lerp(24, 13, u)], look: [lerp(-4, 2, u), lerp(7, 6, u), -8] }), { fov: 64 })
+    .follow(T0(6), (t, u) => ({ pos: [lerp(-8.5, -3, u), lerp(5, 9, u), lerp(24, 13, u)], look: [lerp(-6, 0, u), lerp(7, 6, u), -8] }), { fov: 64 })
     // S7 glass blocks flip in across the front: track along the facade
     .follow(T0(7), (t, u) => ({ pos: [lerp(-8, 6, u), lerp(2.5, 8, u), lerp(5, 3, u)], look: [lerp(-4, 3, u), lerp(4, 7, u), ZF] }), { fov: 58 })
     // S8 two glowing walls: up and over the roof into the garden
@@ -469,9 +470,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S9-S10 dollhouse cutaway, then push into the clinic toward the pivoting screen
     .follow(T0(9), (t, u) => { const k = clamp((t - T0(9)) / (T1(10) - T0(9))), e = ease.inOut(k); return { pos: [lerp(-2, 1.5, e), lerp(7, 1.9, e), lerp(14, -4.5, e)], look: [lerp(0, 6.4, e), lerp(6, 1.9, e), lerp(-12, -11.5, e)] }; }, { fov: 64 })
     // S11-S12 inside the salon: screens slide and swing, cupboards spin
-    .follow(T0(11), (t, u) => { const k = clamp((t - T0(11)) / (T1(12) - T0(11))); return { pos: [lerp(-9.5, 7, k), lerp(6.6, 6.0, k), lerp(-7.2, -8.0, k)], look: [lerp(-3, 4, k), lerp(5.8, 6.0, k), lerp(-14, -14.5, k)] }; }, { fov: 66 })
+    .follow(T0(11), (t, u) => { const k = clamp((t - T0(11)) / (T1(12) - T0(11))); const e = ease.cruise(k); return { pos: [lerp(-10, 8.5, e), 6.2 + 0.5 * Math.sin(k * 7), lerp(-7.0, -9.6, e)], look: [lerp(-4, 3, e), lerp(5.6, 6.2, k), lerp(-14.5, -15, k)] }; }, { fov: 66 })
     // S13 under the ship's stair as it folds into the ceiling
-    .follow(T0(13), (t, u) => { const a = lerp(0.9, -0.2, u); return { pos: [-8 + Math.sin(a) * 5.2, lerp(5.4, 6.2, u), -14.5 + Math.cos(a) * 5.2], look: [-8, 7.0, -15.6] }; }, { fov: 66 })
+    .follow(T0(13), (t, u) => { const a = lerp(1.3, -0.5, u); return { pos: [-8 + Math.sin(a) * 4.2, lerp(5.0, 6.4, u), -14.5 + Math.cos(a) * 4.2], look: [-8, 7.0, -15.6] }; }, { fov: 66 })
     // S14 low over the studded rubber floor to a riveted column, tilting up
     .follow(T0(14), (t, u) => ({ pos: [lerp(-10.5, -4.8, u), lerp(0.35, 1.0, u), lerp(-8.6, -10.6, u)], look: [-3.8, lerp(0.3, 4.5, ease.inOut(u)), -12.8] }), { fov: 62 })
     // S15 Gus and the jigsaw in the courtyard
@@ -482,7 +483,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(17), (t, u) => ({ pos: [lerp(-8, -3, u), lerp(1.8, 5.5, u), lerp(24, 17, u)], look: [lerp(-1, 0, u), lerp(9, 10, u), ZF] }), { fov: 62 })
     // S18 Gus in the courtyard, camera gliding toward him
     .follow(T0(18), (t, u) => {
-      const d = lerp(12.6, 11.8, clamp((t - T0(18)) / (END - T0(18)))), cy = GUSF.y + 0.6 * GSF;
+      const d = lerp(11.8, 11.2, clamp((t - T0(18)) / (END - T0(18)))), cy = GUSF.y + 0.6 * GSF;
       const [dx, dz] = camDirF(t);
       return { pos: [GUSF.x + dx * d, cy + 0.2 * d, GUSF.z + dz * d], look: [GUSF.x, cy + 0.2 * d, GUSF.z] };
     }, { fov: 34 });
@@ -495,7 +496,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   sfx.push({ t: tCrumble + 0.5, type: 'thud' }, { t: tRemove + 0.3, type: 'thud' }, { t: tCol + 0.4, type: 'thud' }, { t: tSlide + 1.2, type: 'thud' }, { t: tFlipF + 1.0, type: 'ding' }, { t: tNight + 0.3, type: 'ding' }, { t: tDone + 0.7, type: 'ding' });
 
   scene.updateMatrixWorld(true);
-  { const [dx, dz] = camDirF(END); if (!kit.isClear(occ, [GUSF.x + dx * 12, GUSF.y + 3.3, GUSF.z + dz * 12], [GUSF.x, GUSF.y + 1, GUSF.z], 1.0)) console.error('maison-de-verre: blocked final view'); }
+  { const [dx, dz] = camDirF(END); if (!kit.isClear(occ, [GUSF.x + dx * 11.2, GUSF.y + 3.3, GUSF.z + dz * 12], [GUSF.x, GUSF.y + 1, GUSF.z], 1.0)) console.error('maison-de-verre: blocked final view'); }
 
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };

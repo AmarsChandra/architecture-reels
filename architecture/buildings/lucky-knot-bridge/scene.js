@@ -25,7 +25,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- ground: water, banks, terraces ----------------
   const ground = new THREE.Group(); scene.add(ground);
-  const sea = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), kit.mat(P.water, { roughness: 0.3, metalness: 0.1 }));
+  let cloudMat = null;
+  // canvas textures: streaky water, speckled grass and paving (give the camera something to move against)
+  const texOf = (base, dots, n, wmin, wmax, hgt, seed) => {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+    const r = rng(seed); for (let i = 0; i < n; i++) { g.fillStyle = dots[i % dots.length]; const w = wmin + r() * (wmax - wmin); g.fillRect(r() * 256, r() * 256, w, hgt * (0.6 + r() * 0.8)); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+  };
+  const waterTex = texOf('#6fb3d2', ['#9fd2ea', '#5b9fc2', '#c4e6f4', '#4f93b6'], 260, 10, 34, 3, 11); waterTex.repeat.set(6000 / 30, 6000 / 30);
+  const grassTex = texOf('#93c66e', ['#7fb35a', '#a8d681', '#6fa24c', '#b7df8f'], 420, 6, 14, 6, 12);
+  const paveTex = texOf('#e3d9c6', ['#cfc3ac', '#f1e9da', '#c2b59c'], 300, 10, 22, 10, 13);
+  const parkTex = texOf('#86bd63', ['#6fa24c', '#9bcf76', '#5f9444', '#b0da87'], 420, 6, 14, 6, 14);
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshStandardMaterial({ color: 0xffffff, map: waterTex, roughness: 0.3, metalness: 0.1 }));
+  on(t => { waterTex.offset.set(0, (t * 0.2) % 1); });
+  const topPlane = (x0, x1, z0, z1, y, tex, cell) => { const tx = tex.clone(); tx.needsUpdate = true; tx.repeat.set((x1 - x0) / cell, (z1 - z0) / cell); const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.95 })); m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, y + 0.03, (z0 + z1) / 2); m.receiveShadow = true; scene.add(m); return m; };
   sea.rotation.x = -Math.PI / 2; sea.receiveShadow = true; scene.add(sea);
   const stone = kit.mat(0xb9b2a5), grass = kit.mat(0x93c66e), pave = kit.mat(0xe3d9c6), park = kit.mat(0x86bd63);
   const land = (x0, x1, z0, z1, top, m = grass) => { const b = kit.box(ground, [x1 - x0, top + 3, z1 - z0], 0, [(x0 + x1) / 2, -3, (z0 + z1) / 2], { material: m }); return b; };
@@ -35,9 +48,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   land(-80, -RIVER_HW, 8, Z1, 2);                    // strip in front of terrace
   land(RIVER_HW, 2600, -15, Z1, 4.5);                // east low promenade
   land(RIVER_HW, 2600, Z0, -15, 10, pave);           // east road plateau
+  topPlane(-RIVER_HW - 8, -RIVER_HW, Z0, Z1, 2.06, paveTex, 3.5); topPlane(RIVER_HW, RIVER_HW + 8, -15, Z1, 4.56, paveTex, 3.5);
+  topPlane(-1400, -RIVER_HW, Z0, 8, 2, grassTex, 14); topPlane(-1400, -80, 8, 1400, 10, parkTex, 14); topPlane(-80, -RIVER_HW, 8, 1400, 2, grassTex, 14);
+  topPlane(RIVER_HW, 1400, -15, 1400, 4.5, grassTex, 14); topPlane(RIVER_HW, 1400, Z0, -15, 10, paveTex, 10);
+  // clouds
+  { const r = rng(77), cm = kit.mat(0xffffff, { unique: true, emissive: 0xffffff, emissiveIntensity: 0.25 }); cloudMat = cm; const cg = new THREE.Group(); scene.add(cg);
+    for (let n = 0; n < 70; n++) { const x = (r() - 0.5) * 1600, z = (r() - 0.5) * 1600, y = 110 + r() * 120; for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(14 + r() * 14, 0), cm); m.position.set(x + (k - 1.5) * 18, y + r() * 8, z + (r() - 0.5) * 14); m.scale.y = 0.55; cg.add(m); } }
+    on(t => { cg.position.x = t * 4; }); }
   // promenade paving strips at the water's edge
-  kit.box(ground, [8, 0.1, Z1 - Z0], 0, [-RIVER_HW - 4, 2, (Z0 + Z1) / 2], { material: pave });
-  kit.box(ground, [8, 0.1, Z1 + 15], 0, [RIVER_HW + 4, 4.5, (Z1 - 15) / 2], { material: pave });
   // terrace / plateau retaining walls (stone faces)
   kit.box(ground, [1.2, 8, Z1 - 8], 0, [-80.6, 2, (Z1 + 8) / 2], { material: stone });
   kit.box(ground, [2600, 5.5, 1.2], 0, [1300 + RIVER_HW, 4.5, -15.6], { material: stone });
@@ -248,8 +266,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const ticks = [-92.5, 92.5].map(x => { const m = kit.rod(scene, [x, 27, 0], [x, 33, 0], 0.4, 0, { material: dimMat }); m.visible = false; return m; });
 
   // ---------------- sky: day / night / golden ----------------
-  const nightTex = (() => { const c = document.createElement('canvas'); c.width = 2; c.height = 512; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#0f1633'); gr.addColorStop(0.6, '#2a2f5c'); gr.addColorStop(1, '#4a3d6a'); g.fillStyle = gr; g.fillRect(0, 0, 2, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-  const nightFog = new THREE.Color('#2a2f5c');
+  const nightTex = (() => { const c = document.createElement('canvas'); c.width = 2; c.height = 512; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#1c2a5e'); gr.addColorStop(0.6, '#3f4a8a'); gr.addColorStop(1, '#7a5f96'); g.fillStyle = gr; g.fillRect(0, 0, 2, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const nightFog = new THREE.Color('#3f4a8a');
   const NIGHT0 = T0(16), NIGHT1 = T0(17);
   let lastSky = null;
 
@@ -263,7 +281,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t < b + 2.4) return { u: uAtX(SA, 10), mode: 'see' };
     return { u: lerp(uAtX(SA, 10), uAtX(SA, 4), prog(t, b + 2.4, 0.6)), mode: 'flee' };
   };
-  const catU = t => lerp(uAtX(SA, 30), uAtX(SA, 14), prog(t, T0(15) + 1.2, D(15) - 1.0, ease.linear));
+  const catU = t => lerp(uAtX(SA, 21), uAtX(SA, 13.5), prog(t, T0(15) + 1.2, D(15) - 1.0, ease.linear));
 
   on(t => {
     // ---- sky ----
@@ -271,10 +289,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const gk = t >= NIGHT1 ? prog(t, T0(18) - 0.6, 1.6) : 0;
     if (night > 0.5) {
       if (lastSky !== 'night') { scene.background = nightTex; lastSky = 'night'; }
-      scene.fog.color.copy(nightFog); hemi.intensity = 0.55; sun.intensity = 0.5;
+      scene.fog.color.copy(nightFog); hemi.intensity = 0.8; sun.intensity = 0.7; sea.material.color.setHex(0x5a6a9a); cloudMat.color.setHex(0x6a7298); cloudMat.emissiveIntensity = 0.05;
     } else {
       if (lastSky === 'night') { scene.background = nightTex.clone(); setGolden(gk > 0.5 ? gk - 0.01 : gk + 0.01); }
-      lastSky = 'day'; setGolden(gk); sun.intensity = 2.6 - 1.6 * night;
+      lastSky = 'day'; setGolden(gk); sea.material.color.setHex(0xffffff); cloudMat.color.setHex(0xffffff); cloudMat.emissiveIntensity = 0.25; sun.intensity = 2.6 - 1.6 * night;
       if (gk < 0.001) hemi.intensity = 1.5;
     }
     const focus = [0, 5, 0];
@@ -331,7 +349,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const u = ((w.u0 + w.v * (t - T0(7)) * (t >= T0(17) ? 1.6 : 1)) % 1 + 1) % 1;
       let show = t >= T0(7) + 1.5 && u > 0.04 && u < 0.96 && u < gK;
       if (gagZone && w.st === SA && u > 0.3 && u < 0.7) show = false;
-      if (t >= T0(19) - 0.1 && w.st === SA && Math.abs(u - uGF) < 0.12) show = false;
+      if (t >= T0(19) - 0.1 && w.st === SA && Math.abs(u - uGF) < 0.045) show = false;
       if (t >= T0(10) && t < T0(11) && w.st === SA) show = show && Math.abs(u - uAtX(SA, -53)) > 0.06;
       w.p.visible = show; if (!show) return;
       placeOn(w.p, w.st, u, w.lat, Math.abs(Math.sin(t * 7 + n)) * 0.1); if (w.v < 0) w.p.rotation.y += Math.PI;
@@ -393,7 +411,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       p.led.visible = ledOn && night > 0.3 || (ledOn && t >= NIGHT1 && t < T0(18));
       if (!p.led.visible) return;
       const L = p.led.userData.list, c = new THREE.Color();
-      L.forEach((o, i) => { const h = ((o.u * 3 - (t - NIGHT0) * 0.6 + n * 0.33) % 1 + 1) % 1; c.setHSL(h, 0.9, 0.6); p.led.setColorAt(i, c); });
+      L.forEach((o, i) => { const h = ((o.u * 5 - (t - NIGHT0) * 1.4 + n * 0.33) % 1 + 1) % 1; c.setHSL(h, 0.9, 0.6); p.led.setColorAt(i, c); });
       p.led.instanceColor.needsUpdate = true;
     });
     refl.forEach((r, n) => { r.m.visible = night > 0.5; if (!r.m.visible) return; const u = uAtX(r.st, r.x), q = fr(r.st, u).p; r.m.position.set(r.x, 0.06, q.z + 2 * Math.sin(t * 2 + n)); r.m.material.color.setHSL(((u * 3 - (t - NIGHT0) * 0.6) % 1 + 1) % 1, 0.9, 0.6); r.m.material.opacity = 0.35 + 0.25 * Math.sin(t * 5 + n); });
@@ -416,49 +434,50 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const dir = withFollow(new Director(camera, { push: 0.1, drift: 0.16 }));
+  const dir = withFollow(new Director(camera, { push: 0.2, drift: 0.5 }));
   const dp = (st, u, lat, h) => deckPt(st, u, lat, h).toArray();
   // S0 hook: racing low along the west promenade past lamps and trees, then swinging out over the river
   dir.follow(0, (t, u) => {
-    const z = lerp(150, 6, ease.out(u) * 0.55 + 0.45 * u), x = -RIVER_HW - 3.2 + 14 * sm(0.62, 1, u), y = 4.2 + 5 * sm(0.55, 1, u);
+    const z = lerp(290, 4, ease.out(u) * 0.3 + 0.7 * u), x = -RIVER_HW - 2.6 + 16 * sm(0.62, 1, u) + 0.4 * Math.sin(t * 3), y = 3.4 + 6 * sm(0.55, 1, u);
     const lk = sm(0.5, 1, u);
-    return { pos: [x, y, z], look: [lerp(-RIVER_HW - 2, 40, lk), lerp(3.6, 4, lk), lerp(z - 40, -10, lk)] };
-  }, 62);
+    return { pos: [x, y, z], look: [lerp(-RIVER_HW - 1.5, 40, lk), lerp(1.6, 4, lk), lerp(z - 26, -10, lk)] };
+  }, 64);
+  const orbitF = (c, r0, r1, a0, a1, h0, h1, lookY = 0) => (t, u) => { const a = lerp(a0, a1, u), r = lerp(r0, r1, u); return { pos: [c[0] + Math.sin(a) * r, c[1] + lerp(h0, h1, u), c[2] + Math.cos(a) * r], look: [c[0], c[1] + lookY, c[2]] }; };
   dir
-    // S1 naive beam: side view across the water, people trudge
-    .add({ t0: T0(1), from: { pos: [-16, 15, 18], look: [-2, 2.5, 0] }, to: { pos: [8, 13, 14], look: [4, 3, 0] }, push: 0.05, drift: 0.2, fov: 54 })
+    // S1 naive beam: swing around it, people trudge
+    .follow(T0(1), orbitF([0, 4, 0], 24, 19, -1.0, 0.15, 9, 7), 56)
     // S2-S3 rise up the west side past bank, park terrace; stairs grow
-    .follow(T0(2), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-40, -26, k), lerp(5, 30, k), lerp(42, 52, k)], look: [lerp(-72, -20, k), lerp(6, 5, k), lerp(2, -4, k)] }; }, 60)
-    .follow(T0(3), (t, u) => { const a = lerp(-0.6, 0.4, u); return { pos: [62 + Math.sin(a) * 26, 14 - 3 * u, -10 + Math.cos(a) * 26], look: [62, 7, -8] }; }, 56)
+    .follow(T0(2), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-48, -22, k), lerp(4, 36, k), lerp(34, 42, k)], look: [lerp(-84, -8, k), lerp(4, 6, k), lerp(4, -6, k)] }; }, 60)
+    .follow(T0(3), orbitF([62, 7, -8], 23, 19, -0.9, 0.6, 8, 5), 56)
     // S4-S5 routes over the river, then the noodle tangle
-    .add({ t0: T0(4), orbit: { center: [0, 6, 0], radius: 52, radius2: 40, height: 46, height2: 30, a0: 0.5, a1: -0.4, lookY: 4 }, push: 0, drift: 0 })
+    .follow(T0(4), orbitF([0, 6, 0], 46, 32, 1.1, -1.0, 34, 18, -2), 58)
     // S6 the knot ornament, close
-    .follow(T0(6), (t, u) => { const a = lerp(-0.5, 0.4, u); return { pos: [-10 + Math.sin(a) * 24, 18 + 4 * u, 30 + Math.cos(a) * 24], look: [-10, 19, 30] }; }, 52)
+    .follow(T0(6), orbitF([-10, 19, 30], 21, 18, -0.9, 0.9, 1, 4), 52)
     // S7 strands grow, wide view rising
-    .add({ t0: T0(7), from: { pos: [-50, 12, 70], look: [0, 9, 0] }, to: { pos: [6, 28, 78], look: [0, 9, 0] }, push: 0.08, drift: 0.2, fov: 58 })
+    .add({ t0: T0(7), from: { pos: [-46, 10, 56], look: [0, 9, 0] }, to: { pos: [14, 30, 62], look: [0, 9, 0] }, push: 0.1, drift: 0.6, fov: 58 })
     // S8 close along strand C's truss
     .follow(T0(8), (t, u) => { const uu = lerp(0.18, 0.36, u); return { pos: dp(SC, uu, 6.2, 2.2), look: dp(SC, uu + 0.05, 0, 0.8) }; }, 60)
     // S9 the two walkers, tracked from beside the river
-    .follow(T0(9), (t, u) => { const x = lerp(-62, -10, u); return { pos: [x - 4, 15, 36], look: [x + 14, 9, 0] }; }, 56)
+    .follow(T0(9), (t, u) => { const x = lerp(-72, 0, u); return { pos: [x - 4, 13, 30], look: [x + 14, 8, 0] }; }, 56)
     // S10 orbit the Moebius band
-    .follow(T0(10), (t, u) => { const a = lerp(0.2, 1.4, u), c = bandG.position; return { pos: [c.x + Math.sin(a) * 19, c.y + 4, c.z + Math.cos(a) * 19], look: [c.x, c.y - 1, c.z] }; }, 54)
+    .follow(T0(10), (t, u) => { const a = lerp(0.0, 2.0, u), c = bandG.position; return { pos: [c.x + Math.sin(a) * 17, c.y + 4, c.z + Math.cos(a) * 17], look: [c.x, c.y - 1, c.z] }; }, 54)
     // S11 along strand A toward the crossing where C passes overhead, looking up at its underside
     .follow(T0(11), (t, u) => { const ux = uAtX(SA, lerp(-76, -50, u)); return { pos: dp(SA, ux, 0.6, 1.7), look: dp(SC, uAtX(SC, lerp(-56, -44, u)), 0, -1.0) }; }, 64)
     // S12 tilt up from the water to the high loop
-    .follow(T0(12), (t, u) => { const k = ease.inOut(u); return { pos: [peak.x + 28, lerp(3, 20, k), peak.z + 38], look: [peak.x, lerp(6, 22, k), peak.z] }; }, 60)
+    .follow(T0(12), (t, u) => { const k = ease.inOut(u), a = lerp(-0.3, 0.3, u); return { pos: [peak.x + 47 * Math.sin(0.6 + a), lerp(3, 20, k), peak.z + 47 * Math.cos(0.6 + a)], look: [peak.x, lerp(6, 22, k), peak.z] }; }, 60)
     // S13 fly along the whole knot
-    .follow(T0(13), (t, u) => ({ pos: [lerp(-110, 50, u), 36, 96], look: [lerp(-40, 30, u), 10, 0] }), 60)
-    // S14 Gus steps onto the runway: low, alongside
-    .follow(T0(14), (t, u) => { const ph = gusPhase(t), f = fr(SA, ph.u); const c = deckPt(SA, ph.u, 0, 0.8); const back = f.T.clone().multiplyScalar(lerp(-5.0, -4.0, u)), side = f.S.clone().multiplyScalar(lerp(0.5, 0.2, u)); return { pos: c.clone().add(back).add(side).add(new THREE.Vector3(0, 1.5, 0)).toArray(), look: c.clone().addScaledVector(f.T, 2).toArray() }; }, 56)
-    // S15 cat arrives: from ahead, Gus in the foreground
-    .follow(T0(15), (t, u) => { const uu = uAtX(SA, 10), f = fr(SA, uu), c = deckPt(SA, uu, 0, 0.8); const pos = c.clone().addScaledVector(f.T, -3 + 2 * u).addScaledVector(f.S, -6.5).add(new THREE.Vector3(0, 3.6, 0)); return { pos: pos.toArray(), look: c.clone().addScaledVector(f.T, 2.5).toArray() }; }, 58)
-    // S16 night: low over the water toward the lit knot
-    .add({ t0: T0(16), from: { pos: [-24, 4, 62], look: [0, 10, 0] }, to: { pos: [16, 6, 46], look: [0, 12, 0] }, push: 0.05, drift: 0.25, fov: 60 })
+    .follow(T0(13), (t, u) => ({ pos: [lerp(-100, 60, u), 26, 70], look: [lerp(-50, 40, u), 9, 0] }), 62)
+    // S14 Gus steps onto the runway: low, behind him, swaying side to side
+    .follow(T0(14), (t, u) => { const ph = gusPhase(t), f = fr(SA, ph.u); const c = deckPt(SA, ph.u, 0, 0.9); return { pos: c.clone().addScaledVector(f.T, lerp(7.5, 4.6, Math.sqrt(u))).addScaledVector(f.S, lerp(-0.9, 0.9, u)).add(new THREE.Vector3(0, 1.0, 0)).toArray(), look: c.toArray() }; }, 56)
+    // S15 cat arrives: from beside the deck, high enough to clear the parapet
+    .follow(T0(15), (t, u) => { const gu = gusPhase(Math.min(t, T0(15) + 2.4)).u, f = fr(SA, gu), c = deckPt(SA, gu, 0, 0.9); return { pos: c.clone().addScaledVector(f.T, lerp(-5.2, -3.8, u)).addScaledVector(f.S, lerp(1.0, 0.4, u)).add(new THREE.Vector3(0, 1.5, 0)).toArray(), look: c.clone().addScaledVector(f.T, 4).toArray() }; }, 56)
+    // S16 night: swing low over the water toward the lit knot
+    .follow(T0(16), orbitF([0, 10, 0], 52, 40, -0.8, 0.55, -5, 0), 60)
     // S17-S18 crowds then golden hero
-    .follow(T0(17), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(60, -40, k), lerp(14, 28, k), lerp(40, 82, k)], look: [lerp(30, 0, k), lerp(8, 12, k), 0] }; }, 58)
-    // S19 Gus on strand A, camera eases toward him
+    .follow(T0(17), (t, u) => { const k = 0.3 * ease.inOut(u) + 0.7 * u; return { pos: [lerp(72, -56, k), lerp(10, 28, k), lerp(34, 80, k)], look: [lerp(30, 0, k), lerp(8, 12, k), 0] }; }, 58)
+    // S19 Gus on strand A, camera arcs in toward him
     .follow(T0(19), (t, u) => {
-      const a = lerp(-0.14, 0.04, u), r = lerp(6.4, 6.0, u);
+      const a = lerp(-0.45, 0.32, u), r = lerp(6.3, 5.6, u);
       const out = GFf.T.clone().multiplyScalar(Math.cos(a)).addScaledVector(GFf.S, Math.sin(a));
       const pos = GF.clone().addScaledVector(out, r).add(new THREE.Vector3(0, 2.35, 0));
       return { pos: pos.toArray(), look: [GF.x, GF.y + 2.75, GF.z] };

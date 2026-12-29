@@ -79,7 +79,7 @@ export function trussMembers(st, material, step = 2.2, hgt = 1.35) {
 export function ledStrip(st, step = 1.4) {
   const n = Math.floor(st.len / step), list = [];
   for (let i = 0; i < n; i++) for (const sd of [-1, 1]) list.push({ p: onDeck(st, i / n, sd * (st.w / 2 + 0.05), 1.42), u: i / n });
-  const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.34, 0.34, 0.34), new THREE.MeshBasicMaterial({ color: 0xffffff }), list.length);
+  const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), new THREE.MeshBasicMaterial({ color: 0xffffff }), list.length);
   const d = new THREE.Object3D();
   list.forEach((o, i) => { d.position.copy(o.p); d.updateMatrix(); m.setMatrixAt(i, d.matrix); m.setColorAt(i, new THREE.Color(0xffffff)); });
   m.userData.list = list; m.castShadow = false; m.frustumCulled = false;

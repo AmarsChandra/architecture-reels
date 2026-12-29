@@ -1,6 +1,6 @@
 # All videos
 
-523 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+524 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -448,6 +448,7 @@
 | [Stuttgart City Library (Stadtbibliothek am Mailaender Platz)](videos/stuttgart-city-library.mp4) | Stuttgart | 2011 | 81 s | [source](buildings/stuttgart-city-library/) |
 | [Su Nuraxi di Barumini](videos/su-nuraxi.mp4) | Barumini, Sardinia, Italy | c. 1500 BC (central tower; some sources say 17th century BC) | 81 s | [source](buildings/su-nuraxi/) |
 | [Suez Canal](videos/suez-canal.mp4) | Egypt | 1869 | 81 s | [source](buildings/suez-canal/) |
+| [Sunniberg Bridge](videos/sunniberg-bridge.mp4) | Klosters | 2005 | 80 s | [source](buildings/sunniberg-bridge/) |
 | [Sutong Bridge (Sutong Yangtze River Bridge)](videos/sutong-bridge.mp4) | Across the lower Yangtze between Nantong and Changshu (Suzhou), Jiangsu, China | 2008 | 79 s | [source](buildings/sutong-bridge/) |
 | [Svalbard Global Seed Vault](videos/svalbard-seed-vault.mp4) | Longyearbyen | 2008 | 80 s | [source](buildings/svalbard-seed-vault/) |
 | [Sydney Harbour Bridge](videos/sydney-harbour-bridge.mp4) | Sydney | 1932 | 78 s | [source](buildings/sydney-harbour-bridge/) |
