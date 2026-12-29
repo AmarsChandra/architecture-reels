@@ -144,8 +144,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     const panes = [];
     if (!F.noPane) for (const h of F.holes) {
-      const piv = new THREE.Group(); piv.position.set(h[1], 0, 0); inner.add(piv);
-      const geo = rectGeo(h, H), m = new THREE.Mesh(geo, mm); m.position.x = -h[1]; piv.add(m); addFilm(m, geo); panes.push(piv);
+      const piv = new THREE.Group(); piv.position.set(h[0], 0, 0); inner.add(piv);
+      const geo = rectGeo(h, H), m = new THREE.Mesh(geo, mm); m.position.x = -h[0]; piv.add(m); addFilm(m, geo); panes.push(piv);
       // thin aluminium sash around each opening
       for (const [a, b] of [[[h[0], h[2]], [h[1], h[2]]], [[h[0], h[3]], [h[1], h[3]]], [[h[0], h[2]], [h[0], h[3]]], [[h[1], h[2]], [h[1], h[3]]]]) kit.rod(fL, [a[0], a[1], H + 0.01], [b[0], b[1], H + 0.01], 0.025, 0, { material: alu });
     }
@@ -210,7 +210,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- life ----------------
   const hiker = folk(kit, scene, 0xd8743a, 3, { hat: 0x2a5a8a }); kit.box(hiker.userData.body, [0.3, 0.5, 0.4], 0x4a5a3a, [-0.33, 0.85, 0]);
   const herd = [0, 1, 2].map(k => reindeer(kit, scene, k * 1.3));
-  const flock = [0, 1, 2, 3, 4, 5, 6].map(k => ({ b: (() => { const b = smallBird(kit, scene, k % 2 ? 0x4a3f36 : 0x3b3f4a); b.scale.setScalar(1.9); return b; })(), o: V3((k % 3) * -0.9 - (k > 3 ? 0.6 : 0), ((k * 37) % 5) * 0.25 - 0.5, (k % 4) * 0.7 - 1.0), ph: k * 1.3 }));
+  const flock = [0, 1, 2, 3, 4, 5, 6].map(k => ({ b: (() => { const b = smallBird(kit, scene, k % 2 ? 0x4a3f36 : 0x3b3f4a); b.scale.setScalar(1.4); return b; })(), o: V3((k % 3) * -0.9 - (k > 3 ? 0.6 : 0), ((k * 37) % 5) * 0.25 - 0.5, (k % 4) * 0.7 - 1.0), ph: k * 1.3 }));
 
   // ---------------- Gus ----------------
   const GS = 0.5;
@@ -286,7 +286,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const d = PB.clone().sub(PA).normalize(), n = V3(-d.z, 0, d.x);
       const hp = PA.clone().lerp(PB, 0.55).addScaledVector(d, -t * 1.3).addScaledVector(n, 0.9);
       hiker.position.copy(hp); hiker.rotation.y = Math.atan2(d.z, -d.x); hiker.userData.walk(t, true, 6.5);
-      herd.forEach((r, k) => { r.position.set(-16 + k * 1.8 - t * 1.6 * 0, 0, -18 + k * 1.6 + t * 1.9); r.rotation.y = -Math.PI / 2 + 0.25; r.userData.walk(t, 1); });
+      herd.forEach((r, k) => { r.position.set(-22 + k * 2.3 + t * 1.2, 0, -10.8 + k * 0.9); r.rotation.y = 0.1; r.userData.walk(t, 1); });
     }
 
     // ---- naive clearing ----
@@ -342,7 +342,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     films.forEach(f => { f.material = useZ ? zebraMat : filmMat; f.visible = (useZ ? zOp : fOp) > 0.01; });
     // window opens (S13)
     const wOpen = IN(t, 13) ? prog(t, opensT - 0.15, 0.5, ease.out) : 0;
-    facePZ.panes[0].rotation.y = wOpen * 1.25;
+    facePZ.panes[0].rotation.y = -wOpen * 1.25;
     guestWin.visible = IN(t, 13) && wOpen > 0.3;
     if (guestWin.visible) { guestWin.userData.body.rotation.z = -0.3 * wOpen; guestWin.userData.wave(t, 1); guestWin.position.z = 1.45 + 0.25 * wOpen; }
     // ---- interior (S14-S15) ----
@@ -369,10 +369,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     flock.forEach(({ b, o, ph }) => {
       b.visible = fl; if (!fl) return;
       const tau = t - T0(10), sw = Math.max(0, tau - (lamT - T0(10) + 0.3));
-      let x = -13.5 + 1.1 * Math.min(tau, lamT - T0(10) + 0.3), y = 7.4, z = 0.8;
-      x += 2.0 * Math.sin(Math.min(sw, 1.6) / 1.6 * Math.PI / 2); y += 1.3 * sw * sw; z -= 2.2 * sw;
+      let x = -9.8 + 0.65 * Math.min(tau, lamT - T0(10) + 0.3), y = 7.4, z = 0.8;
+      x += 1.2 * Math.sin(Math.min(sw, 1.6) / 1.6 * Math.PI / 2); y += 1.3 * sw * sw; z -= 2.2 * sw;
       b.position.set(x + o.x, y + o.y + Math.sin(t * 3 + ph) * 0.12, z + o.z);
-      const head = Math.atan2(sw > 0 ? 2.2 : 0, 1.1); b.rotation.set(0, head, sw > 0 ? 0.35 : 0); b.userData.flap(t, ph);
+      const head = Math.atan2(sw > 0 ? 2.2 : 0, 0.8); b.rotation.set(0, head, sw > 0 ? 0.35 : 0); b.userData.flap(t, ph);
     });
 
     // ---- Gus ----
@@ -482,15 +482,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S9 vanishing orbit
   dir.follow(T0(9), (t, u) => { const k = ease.cruise(u); return orb(V3(0, 0, 0), lerp(0.3, 1.1, k), lerp(12, 10, k), lerp(4.6, 7.4, k), CY); });
   // S10-S11 birds approach from the west, film appears, they swerve
-  dir.follow(T0(10), (t, u) => { const k = ease.cruise(clamp((t - T0(10)) / span(10, 12))); return { pos: [lerp(-9.5, -7.0, k), lerp(8.0, 8.8, k), lerp(10.0, 9.0, k)], look: [lerp(-5.0, -3.2, k), lerp(7.6, 8.4, k), 0.8] }; });
+  dir.follow(T0(10), (t, u) => { const k = ease.cruise(clamp((t - T0(10)) / span(10, 12))); return { pos: [lerp(-7.0, -4.6, k), lerp(7.9, 8.8, k), lerp(8.0, 8.6, k)], look: [lerp(-9.0, -2.4, ease.smooth(Math.min(1, k * 1.6))), lerp(7.5, 8.3, k), 0.8] }; });
   // S12 over Gus's shoulder at the striped cube
-  dir.follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(2.6, 1.9, k), lerp(7.9, 7.5, k), lerp(8.2, 7.2, k)], look: [lerp(0.6, 0.8, k), 7.0, lerp(2.6, 3.4, k)] }; });
+  dir.follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(3.3, 1.7, k), lerp(8.3, 7.5, k), lerp(8.4, 6.6, k)], look: [lerp(0.5, 0.8, k), 7.0, lerp(2.4, 3.2, k)] }; });
   // S13 side view: Gus, window, guest
-  dir.follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(6.2, 5.3, k), lerp(7.5, 7.7, k), lerp(4.1, 3.7, k)], look: [0.9, 7.0, lerp(3.5, 3.3, k)] }; });
+  dir.follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(5.8, 5.0, k), lerp(7.5, 7.7, k), lerp(6.8, 6.2, k)], look: [0.9, 7.0, lerp(3.3, 3.2, k)] }; });
   // S14 cutaway from the front
   dir.follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(3.6, 1.2, k), lerp(8.6, 9.6, k), lerp(9.5, 8.2, k)], look: [0, lerp(6.6, 7.6, k), 0] }; });
   // S15 inside, turning around the trunk
-  dir.follow(T0(15), (t, u) => { const k = ease.cruise(u), p = V3(lerp(1.1, 0.8, k), lerp(6.6, 6.8, k), lerp(1.3, 0.9, k)), l = V3(-0.8, 7.1, -2).lerp(V3(-2, 7.1, -0.4), k); return { pos: p.toArray(), look: l.toArray() }; });
+  dir.follow(T0(15), (t, u) => { const k = ease.cruise(u), p = V3(lerp(-0.3, -0.5, k), lerp(6.65, 6.85, k), lerp(1.5, 1.4, k)), l = V3(-2, 7.1, -0.4).lerp(V3(-0.8, 7.1, -2), k); return { pos: p.toArray(), look: l.toArray() }; });
   dir.shots[dir.shots.length - 1].fov = 78;
   // S16 rope bridge unrolls, guests cross
   dir.follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(7.8, 5.6, k), lerp(6.4, 6.9, k), lerp(7.2, 5.6, k)], look: [lerp(5.8, 4.2, k), 5.6, 1.1] }; });

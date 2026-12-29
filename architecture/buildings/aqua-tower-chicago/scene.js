@@ -266,7 +266,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const p = local(kit, piv, [0, 0, 0], CLOTH[k], 1.0); kit.box(p, [0.12, 0.6, 0.12], 0x161616, [0, 1.68, 0]); kit.box(p, [0.5, 0.12, 0.12], 0x161616, [0.18, 0.75, 0]);
     YOGA.push({ piv, ph: k * 1.7 }); }
   const yogaGroup = YOGA.map(y => y.piv);
-  const strollers = []; for (let k = 0; k < 4; k++) { const p = local(kit, park, [0, 0, 0], CLOTH[(k * 3 + 1) % CLOTH.length], 1.0); p.visible = false; strollers.push({ p, x0: -14 + k * 8, v: k % 2 ? 1.3 : -1.1, z: 13.6 + (k % 2) * 1.1 }); }
+  const strollers = []; for (let k = 0; k < 8; k++) { const p = local(kit, park, [0, 0, 0], CLOTH[(k * 3 + 1) % CLOTH.length], 1.0); p.visible = false; strollers.push({ p, x0: k % 2 ? -15 + k * 1.2 : 7 + k * 1.2, v: k % 2 ? 1.6 : -1.4, z: 13.6 + (k % 3) * 0.9 }); }
 
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 1); gus.visible = false;
@@ -409,7 +409,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     joggers.forEach(o => { const v = t >= T0(13) + 1.2 && t < T0(15); o.p.visible = v; if (!v) return; const a = o.a0 + t * o.v; const [x, z] = trackR(a); o.p.position.set(x, 0.3 + Math.abs(Math.sin(t * 9 + o.a0)) * 0.12, z); o.p.rotation.y = -a; });
     YOGA.forEach((y, k) => { y.piv.visible = t >= T0(13) + 1.0 && t < T0(15); y.piv.rotation.z = t >= T0(14) ? yogaWob(k, t) : 0.03 * Math.sin(t * 2 + k); y.piv.rotation.x = t >= T0(14) ? 0.08 * Math.sin(t * 2.3 + y.ph) : 0; });
     peeps.forEach(o => { o.p.rotation.z = 0.25 * Math.sin(t * 6 + o.ph); });
-    strollers.forEach(o => { const v = t >= T0(17) - 0.05; o.p.visible = v; if (!v) return; const x = ((o.x0 + (t - T0(17)) * o.v + 18) % 36 + 36) % 36 - 18; o.p.position.set(x, 0.25 + Math.abs(Math.sin(t * 6 + o.x0)) * 0.06, o.z); o.p.rotation.y = o.v > 0 ? Math.PI / 2 : -Math.PI / 2; });
+    strollers.forEach(o => { const v = t >= T0(17) - 0.05; o.p.visible = v; if (!v) return; const lo = o.x0 < 2 ? -12.5 : 6, span = 10.5, q = ((o.x0 - lo + (t - T0(17)) * o.v) % (2 * span) + 2 * span) % (2 * span), x = lo + (q < span ? q : 2 * span - q), dirv = (q < span ? 1 : -1) * Math.sign(o.v); o.p.position.set(x, 0.25 + Math.abs(Math.sin(t * 6 + o.x0)) * 0.06, o.z); o.p.rotation.y = dirv > 0 ? Math.PI / 2 : -Math.PI / 2; });
     // streets
     walkers.forEach(o => { const s = ((o.s0 + t * o.v + 400) % 800 + 800) % 800 - 400; const b = Math.abs(Math.sin(t * 6 + o.ph)) * 0.06; if (o.along) { o.p.position.set(s, b, o.c); o.p.rotation.y = o.v > 0 ? Math.PI / 2 : -Math.PI / 2; } else { o.p.position.set(o.c, b, s); o.p.rotation.y = o.v > 0 ? 0 : Math.PI; } });
     cars.forEach(o => { const s = ((o.s0 + t * o.v + 400) % 800 + 800) % 800 - 400; if (o.along) { o.c.position.set(s, 0, o.c0); o.c.rotation.y = o.v > 0 ? 0 : Math.PI; } else { o.c.position.set(o.c0, 0, s); o.c.rotation.y = o.v > 0 ? -Math.PI / 2 : Math.PI / 2; } o.c.visible = true; });
@@ -446,7 +446,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const finalA = t => lerp(0.75, 0.05, clamp((t - T0(17)) / (END - T0(17))));
+  const finalA = t => lerp(1.15, 0.0, clamp((t - T0(17)) / (END - T0(17))));
   const camDirF = t => { const a = finalA(t); return [Math.sin(a), Math.cos(a)]; };   // camera sits south (+z) of Gus, swinging slightly
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 
@@ -469,9 +469,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S3 balconies stretch, view lines shoot out between towers
     .follow(T0(3), (t, u) => { const a = lerp(0.45, 1.05, u), r = lerp(80, 66, u); return { pos: [Math.sin(a) * r, lerp(128, 140, u), Math.cos(a) * r], look: [20, 132, 0] }; }, { fov: 56 })
     // S4 floors get their own outlines, bottom to top: the camera rises with the wave
-    .follow(T0(4), (t, u) => { const y = yAt(lerp(10, 70, ease.inOut(u))); return { pos: [lerp(-40, 30, u), y + 10, 78], look: [0, y + 4, 4] }; }, { fov: 56 })
+    .follow(T0(4), (t, u) => { const y = lerp(80, 165, u); return { pos: [lerp(-30, 20, u), y + 6, 125], look: [0, y, 4] }; }, { fov: 56 })
     // S5 climb close along the rippling face
-    .follow(T0(5), (t, u) => { const y = lerp(60, 170, ease.inOut(u)); return { pos: [38, y, 42], look: [-4, y + 16, 6] }; }, { fov: 58 })
+    .follow(T0(5), (t, u) => { const y = lerp(90, 135, u); return { pos: [lerp(62, 52, u), y, lerp(70, 62, u)], look: [-2, y + 18, 6] }; }, { fov: 58 })
     // S6+S7 hot sun, then shade: low, looking up the south face toward the sun side
     .follow(T0(6), (t, u) => ({ pos: [lerp(-30, 26, u), lerp(40, 90, u), lerp(56, 46, u)], look: [0, lerp(110, 140, u), 8] }), { fov: 60 })
     // S8 wind from the west hits the face and scatters
@@ -494,7 +494,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(16), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(30, 50, k), lerp(40, 200, k), lerp(70, 140, k)], look: [0, lerp(80, 170, k), 0] }; }, { fov: 56 })
     // S17 Gus on the green roof, camera gliding toward him
     .follow(T0(17), (t, u) => {
-      const d = lerp(11.4, 11.0, clamp((t - T0(17)) / (END - T0(17)))), cy = GUSF.y + 0.6 * GSF;
+      const d = lerp(12.2, 11.0, clamp((t - T0(17)) / (END - T0(17)))), cy = GUSF.y + 0.6 * GSF;
       const [dx, dz] = camDirF(t);
       return { pos: [GUSF.x + dx * d, cy + 0.217 * d, GUSF.z + dz * d], look: [GUSF.x, cy + 0.217 * d, GUSF.z] };
     }, { fov: 34 });

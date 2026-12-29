@@ -4,20 +4,81 @@
  "architect": "Two architects from Stockholm (firm not named in the reel)",
  "year": 2010,
  "facts": [
-  {"claim": "The Mirrorcube is a 4 x 4 x 4 metre box clad in mirrored glass: a lightweight aluminium structure hung around a tree trunk", "value": 4, "unit": "m", "source": "https://divisare.com/projects/215057-tham-videgard-peter-lundstrom-ake-e-son-lindman-the-mirrorcube"},
-  {"claim": "Same 4x4x4 m dimensions and description (lightweight aluminium structure hung around a tree trunk, mirrored glass reflecting surroundings and sky)", "value": 4, "unit": "m", "source": "https://archilovers.com/projects/39283/the-mirrorcube.html"},
-  {"claim": "The cube straddles the trunk of a single living pine (Dwell: 13 ft by 13 ft Mirrorcube straddling the trunk of a pine)", "source": "https://www.dwell.com/collection/northern-lights-5-high-latitude-houses-we-love-dd7eb31d/6133496492280537088"},
-  {"claim": "The cube is fixed to the trunk by adjustable clamps and stayed with cables", "source": "https://inspiration.detail.de/tree-hotel-in-harads-107058.html?lang=en"},
-  {"claim": "The cube was mounted on a single tree without biting into or injuring its host tree", "source": "https://www.shonquismoreno.com/_files/ugd/27c72e_6d2a0ab53711481cbda272d4d36e3424.pdf"},
-  {"claim": "The mirrored exterior reflects the surroundings and the sky, creating a camouflaged refuge that nearly disappears", "source": "https://www.designboom.com/architecture/treehotel"},
-  {"claim": "To prevent bird collisions, a film visible only to birds is laminated into the glass panes (described as infrared film by Treehotel/press, as transparent ultraviolet colour by Architizer); the script says only 'a film birds can see but people can't'", "source": "https://architizer.com/projects/tree-hotel/"},
-  {"claim": "Infrared film only visible to birds laminated into the glass (press report)", "source": "https://www.designboom.com/architecture/treehotel"},
-  {"claim": "Interior entirely made of plywood; windows give a 360 degree view of the surroundings", "source": "https://www.designboom.com/architecture/treehotel"},
-  {"claim": "Accommodates two people, with a double bed, bathroom, living room and roof terrace", "value": 2, "source": "https://www.dezeen.com/2011/01/12/tree-hotel-by-tham-videgard-arkitekter/"},
-  {"claim": "Access to the cabin is by a rope bridge connected to the next tree", "source": "https://www.designboom.com/architecture/treehotel"},
-  {"claim": "The tree hotel, including the Mirrorcube, opened to the public in July 2010 (project 2008-2010)", "value": 2010, "source": "https://www.archdaily.com/103393/tree-hotel-tham-videgard-arkitekter"},
-  {"claim": "Designed by Bolle Tham and Martin Videgard, a Stockholm architecture practice (two architects from Stockholm)", "value": 2, "source": "https://archilovers.com/projects/39283/the-mirrorcube.html"},
-  {"claim": "Harads lies about 60 km south of the Arctic Circle", "value": 60, "unit": "km", "source": "https://www.dezeen.com/2011/01/12/tree-hotel-by-tham-videgard-arkitekter/"},
-  {"claim": "Height above ground NOT spoken: designboom gives 4-6 m for the tree rooms generally; no Mirrorcube-specific figure found", "source": "https://www.designboom.com/architecture/treehotel"}
+  {
+   "claim": "The Mirrorcube is a 4 x 4 x 4 metre box clad in mirrored glass: a lightweight aluminium structure hung around a tree trunk",
+   "value": 4,
+   "unit": "m",
+   "source": "https://divisare.com/projects/215057-tham-videgard-peter-lundstrom-ake-e-son-lindman-the-mirrorcube"
+  },
+  {
+   "claim": "Same 4x4x4 m dimensions and description (lightweight aluminium structure hung around a tree trunk, mirrored glass reflecting surroundings and sky)",
+   "value": 4,
+   "unit": "m",
+   "source": "https://archilovers.com/projects/39283/the-mirrorcube.html"
+  },
+  {
+   "claim": "The cube straddles the trunk of a single living pine (Dwell: 13 ft by 13 ft Mirrorcube straddling the trunk of a pine)",
+   "source": "https://www.dwell.com/collection/northern-lights-5-high-latitude-houses-we-love-dd7eb31d/6133496492280537088"
+  },
+  {
+   "claim": "The cube is fixed to the trunk by adjustable clamps and stayed with cables",
+   "source": "https://inspiration.detail.de/tree-hotel-in-harads-107058.html?lang=en"
+  },
+  {
+   "claim": "The cube was mounted on a single tree without biting into or injuring its host tree",
+   "source": "https://www.shonquismoreno.com/_files/ugd/27c72e_6d2a0ab53711481cbda272d4d36e3424.pdf",
+   "value": 1
+  },
+  {
+   "claim": "The mirrored exterior reflects the surroundings and the sky, creating a camouflaged refuge that nearly disappears",
+   "source": "https://www.designboom.com/architecture/treehotel"
+  },
+  {
+   "claim": "To prevent bird collisions, a film visible only to birds is laminated into the glass panes (described as infrared film by Treehotel/press, as transparent ultraviolet colour by Architizer); the script says only 'a film birds can see but people can't'",
+   "source": "https://architizer.com/projects/tree-hotel/"
+  },
+  {
+   "claim": "Infrared film only visible to birds laminated into the glass (press report)",
+   "source": "https://www.designboom.com/architecture/treehotel"
+  },
+  {
+   "claim": "Interior entirely made of plywood; windows give a 360 degree view of the surroundings",
+   "source": "https://www.designboom.com/architecture/treehotel"
+  },
+  {
+   "claim": "Accommodates two people, with a double bed, bathroom, living room and roof terrace",
+   "value": 2,
+   "source": "https://www.dezeen.com/2011/01/12/tree-hotel-by-tham-videgard-arkitekter/"
+  },
+  {
+   "claim": "Access to the cabin is by a rope bridge connected to the next tree",
+   "source": "https://www.designboom.com/architecture/treehotel"
+  },
+  {
+   "claim": "The tree hotel, including the Mirrorcube, opened to the public in July 2010 (project 2008-2010)",
+   "value": 2010,
+   "source": "https://www.archdaily.com/103393/tree-hotel-tham-videgard-arkitekter"
+  },
+  {
+   "claim": "Designed by Bolle Tham and Martin Videgard, a Stockholm architecture practice (two architects from Stockholm)",
+   "value": 2,
+   "source": "https://archilovers.com/projects/39283/the-mirrorcube.html"
+  },
+  {
+   "claim": "Harads lies about 60 km south of the Arctic Circle",
+   "value": 60,
+   "unit": "km",
+   "source": "https://www.dezeen.com/2011/01/12/tree-hotel-by-tham-videgard-arkitekter/"
+  },
+  {
+   "claim": "Height above ground NOT spoken: designboom gives 4-6 m for the tree rooms generally; no Mirrorcube-specific figure found",
+   "source": "https://www.designboom.com/architecture/treehotel"
+  },
+  {
+   "claim": "Naive version in the script (a hut on four stilts) is a hypothetical design, not a claim about the building",
+   "value": 4,
+   "derived": true,
+   "source": "script device"
+  }
  ]
 }

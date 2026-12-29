@@ -1,5 +1,5 @@
 {
- "duration": 89.232,
+ "duration": 80.493,
  "sentences": [
   {
    "i": 0,
@@ -16,103 +16,91 @@
   {
    "i": 2,
    "t0": 9.04,
-   "t1": 14.844,
-   "text": "Small problem: a long straight deck grows in summer and shrinks in winter, so it needs expansion joints."
+   "t1": 15.673,
+   "text": "Small problem: a long straight deck grows and shrinks with the seasons, so it needs leaky, clattering expansion joints."
   },
   {
    "i": 3,
-   "t0": 14.964,
-   "t1": 18.109,
-   "text": "And joints clatter under trucks, let meltwater in, and wear out."
-  },
-  {
-   "i": 4,
-   "t0": 18.229,
-   "t1": 23.348,
+   "t0": 15.793,
+   "t1": 20.913,
    "text": "Easy fix: bend the whole deck into a gentle curve, about five hundred metres in radius."
   },
   {
+   "i": 4,
+   "t0": 21.032,
+   "t1": 25.647,
+   "text": "Now, when it warms up, it just bows sideways, and both ends lock into the hillsides."
+  },
+  {
    "i": 5,
-   "t0": 23.468,
-   "t1": 29.213,
-   "text": "Now, when the concrete warms up, it just bows sideways, so both ends lock straight into the hillsides."
+   "t0": 25.767,
+   "t1": 30.616,
+   "text": "Trouble is, the longest span is one hundred and forty metres, too far for a thin deck."
   },
   {
    "i": 6,
-   "t0": 29.333,
-   "t1": 34.897,
-   "text": "Trouble is, the longest gap between piers is one hundred and forty metres, too far for a thin deck."
+   "t0": 30.736,
+   "t1": 37.04,
+   "text": "Here's the twist: skip tall towers, keep them about fifteen metres above the road, and splay them out like tuning forks."
   },
   {
    "i": 7,
-   "t0": 35.017,
-   "t1": 38.639,
-   "text": "Normal cable-stayed towers would loom high over the whole village."
+   "t0": 37.16,
+   "t1": 40.529,
+   "text": "Their cables hold both edges, so the deck stays a slim slab."
   },
   {
    "i": 8,
-   "t0": 38.759,
-   "t1": 44.811,
-   "text": "Here's the twist: keep the towers short, about fifteen metres above the road, and splay them outward like tuning forks."
-  },
-  {
-   "i": 9,
-   "t0": 44.931,
-   "t1": 48.842,
-   "text": "Their cables hold both edges of the curve, so the deck stays a slim slab."
-  },
-  {
-   "i": 10,
-   "t0": 48.962,
-   "t1": 52.493,
+   "t0": 40.649,
+   "t1": 44.18,
    "text": "Four forked piers carry it, up to sixty two metres above the river."
   },
   {
-   "i": 11,
-   "t0": 52.613,
-   "t1": 56.493,
+   "i": 9,
+   "t0": 44.3,
+   "t1": 48.18,
    "text": "But when the deck was finished in nineteen ninety eight, its tunnel was still being dug."
   },
   {
-   "i": 12,
-   "t0": 56.613,
-   "t1": 59.692,
+   "i": 10,
+   "t0": 48.3,
+   "t1": 51.379,
    "text": "So for seven years, it carried tunnel builders' trucks instead."
   },
   {
-   "i": 13,
-   "t0": 59.812,
-   "t1": 65.466,
+   "i": 11,
+   "t0": 51.499,
+   "t1": 57.153,
    "text": "Now the fun part: with no joints to bump over, the deck makes a perfect curling lane for Gus the pigeon."
   },
   {
-   "i": 14,
-   "t0": 65.586,
-   "t1": 69.386,
+   "i": 12,
+   "t0": 57.273,
+   "t1": 61.073,
    "text": "He sweeps so hard he overtakes his own stone, then has to wait for it."
   },
   {
-   "i": 15,
-   "t0": 69.506,
-   "t1": 75.678,
+   "i": 13,
+   "t0": 61.193,
+   "t1": 67.365,
    "text": "For the grand finale, in two thousand five, cars finally leave the village for a tunnel over four kilometres long."
   },
   {
-   "i": 16,
-   "t0": 75.798,
-   "t1": 81.119,
-   "text": "Christian Menn's bridge runs five hundred and twenty six metres, yet almost melts into the forest."
+   "i": 14,
+   "t0": 67.485,
+   "t1": 72.381,
+   "text": "Christian Menn's bridge runs five hundred and twenty six metres, yet melts into the forest."
   },
   {
-   "i": 17,
-   "t0": 81.239,
-   "t1": 84.963,
+   "i": 15,
+   "t0": 72.501,
+   "t1": 76.225,
    "text": "And that, my friend, is how you design the Sunniberg Bridge in Klosters."
   },
   {
-   "i": 18,
-   "t0": 85.083,
-   "t1": 88.412,
+   "i": 16,
+   "t0": 76.345,
+   "t1": 79.673,
    "text": "Follow, and Gus picks the next building."
   }
  ]

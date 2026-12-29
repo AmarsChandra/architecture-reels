@@ -11,35 +11,27 @@
    "visual": "tall plain piers shoot up, a straight deck slides across"
   },
   {
-   "text": "Small problem: a long straight deck grows in summer and shrinks in winter, so it needs expansion joints.",
-   "visual": "deck end creeps in and out at the abutment, joint gap opens and closes, sun/snow"
-  },
-  {
-   "text": "And joints clatter under trucks, let meltwater in, and wear out.",
-   "visual": "truck bangs over the joint, drips fall, joint plates shake"
+   "text": "Small problem: a long straight deck grows and shrinks with the seasons, so it needs leaky, clattering expansion joints.",
+   "visual": "deck end creeps in and out at the abutment, joint gap opens and closes, truck bangs over it, drips"
   },
   {
    "text": "Easy fix: bend the whole deck into a gentle curve, about five hundred metres in radius.",
    "visual": "top view, straight deck bends into a long arc, label R 500 m"
   },
   {
-   "text": "Now, when the concrete warms up, it just bows sideways, so both ends lock straight into the hillsides.",
+   "text": "Now, when it warms up, it just bows sideways, and both ends lock into the hillsides.",
    "visual": "curve bulges outward and back, ends lock into the slopes, NO JOINTS label"
   },
   {
-   "text": "Trouble is, the longest gap between piers is one hundred and forty metres, too far for a thin deck.",
+   "text": "Trouble is, the longest span is one hundred and forty metres, too far for a thin deck.",
    "visual": "fly under the long middle span, deck sags, label 140 m"
   },
   {
-   "text": "Normal cable-stayed towers would loom high over the whole village.",
-   "visual": "giant towers rise far above the village roofs"
+   "text": "Here's the twist: skip tall towers, keep them about fifteen metres above the road, and splay them out like tuning forks.",
+   "visual": "tall towers loom over village, then shrink and split into flared arms, label 15 m"
   },
   {
-   "text": "Here's the twist: keep the towers short, about fifteen metres above the road, and splay them outward like tuning forks.",
-   "visual": "giant towers shrink, split into two arms that flare out, label 15 m"
-  },
-  {
-   "text": "Their cables hold both edges of the curve, so the deck stays a slim slab.",
+   "text": "Their cables hold both edges, so the deck stays a slim slab.",
    "visual": "cable fans grow from the flared arms to both deck edges, deck slims down"
   },
   {
@@ -67,7 +59,7 @@
    "visual": "cars sweep over the bridge and into the tunnel portal, village street empties"
   },
   {
-   "text": "Christian Menn's bridge runs five hundred and twenty six metres, yet almost melts into the forest.",
+   "text": "Christian Menn's bridge runs five hundred and twenty six metres, yet melts into the forest.",
    "visual": "wide golden-hour aerial, bridge low among the trees"
   },
   {
