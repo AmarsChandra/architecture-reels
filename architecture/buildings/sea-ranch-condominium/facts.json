@@ -1,0 +1,64 @@
+{
+ "building": "Condominium One (Sea Ranch Condominium)",
+ "city": "The Sea Ranch, Sonoma County, California",
+ "architect": "Charles Moore, Donlyn Lyndon, William Turnbull Jr. and Richard Whitaker; landscape architect Lawrence Halprin",
+ "year": 1965,
+ "facts": [
+  {
+   "claim": "Designed 1963-1964 by Charles W. Moore, Donlyn Lyndon, William Turnbull Jr. and Richard Whitaker; completed in 1965 by builder Matthew Sylvia",
+   "value": 1965,
+   "source": "https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/05000731.pdf"
+  },
+  {
+   "claim": "An interlocked redwood cluster of 10 individual homes under one common roof sloping down to the sea",
+   "value": 10,
+   "source": "https://www.architecturalrecord.com/articles/3255-the-sea-ranch-at-fifty"
+  },
+  {
+   "claim": "Modular plan of 10 units, each 24 feet square, laid out around a courtyard sheltered from the wind",
+   "value": [10, 24],
+   "source": "https://www.architectmagazine.com/technology/past-progressives-sea-ranch-condominium-complex_o"
+  },
+  {
+   "claim": "Problem: strong prevailing ocean winds. Solution: shed roofs (sloping in one direction only, no intersecting gables, dormers or hips) without eaves or overhangs, angled to deflect the wind over the building",
+   "source": "https://www.charlesmoore.org/condominium-9"
+  },
+  {
+   "claim": "Joseph Esherick pointed to the cypress trees bending with the wind as a model for a workable roof line; roof angles were studied to deflect winds over the house and leave calm areas on the leeward side; wind-tunnel tests found the simple shed roof letting wind flow over roof and hedgerow worked best",
+   "source": "https://ehdd.com/?p=5114"
+  },
+  {
+   "claim": "Monterey cypress hedgerows were planted as windbreaks between grazing meadows, in rows perpendicular to the shore",
+   "source": "https://planning.org/planning/2015/mar/romancetoreality.htm"
+  },
+  {
+   "claim": "The design was inspired by barns and other farm buildings of the region; the site was formerly the Del Mar sheep ranch",
+   "source": "https://en.wikipedia.org/wiki/Condominium_1"
+  },
+  {
+   "claim": "Problem: a new building would stand out on the open headland. Solution: heavy timber frame wrapped in vertical redwood boards, left unpainted to weather like the old ranch barns (to grey)",
+   "source": "https://www.architecturalrecord.com/articles/3255-the-sea-ranch-at-fifty"
+  },
+  {
+   "claim": "Unpainted wood and muted stains became the norm at The Sea Ranch after Condominium One",
+   "source": "https://www.dwell.com/article/sea-ranch-architecture-7f30ea15"
+  },
+  {
+   "claim": "Lawrence Halprin's plan kept the existing native grasses and banned suburban-style lawns and non-native plants; shared meadows instead of lawns",
+   "source": "https://www.gardenista.com/posts/10-garden-ideas-to-steal-from-sea-ranch-in-northern-california/"
+  },
+  {
+   "claim": "Large windows set flush with the exterior walls, facing the ocean views",
+   "source": "https://sah-archipedia.org/buildings/CA-01-097-0049"
+  },
+  {
+   "claim": "Interiors use aedicules (four posts and a canopy) and small bay projections called saddlebags",
+   "source": "https://en.wikipedia.org/wiki/Condominium_1"
+  },
+  {
+   "claim": "Listed on the National Register of Historic Places in 2005",
+   "value": 2005,
+   "source": "https://npgallery.nps.gov/AssetDetail/NRIS/05000731"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # All videos
 
-484 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+487 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -9,6 +9,7 @@
 | [30 St Mary Axe (The Gherkin)](videos/the-gherkin.mp4) | London | 2004 | 80 s | [source](buildings/the-gherkin/) |
 | [56 Leonard Street](videos/56-leonard.mp4) | New York (Tribeca) | 2017 | 80 s | [source](buildings/56-leonard/) |
 | [8 House (8Tallet)](videos/8-house.mp4) | Copenhagen | 2010 | 79 s | [source](buildings/8-house/) |
+| [A former shipyard tower crane (crane no. 13) at the NDSM wharf, converted into a three-suite hotel. The hotel, its operator and all companies involved are deliberately not named in the reel.](videos/ndsm-shipyard-crane.mp4) | Amsterdam (Amsterdam-Noord, on the IJ river), Netherlands | crane built in the 1950s (sources give 1951, 1952 or 1954); idle from 1984; dismantled July 2013, restored, reopened as a hotel on 4 April 2014 | 81 s | [source](buildings/ndsm-shipyard-crane/) |
 | [Absolute Towers](videos/absolute-towers.mp4) | Mississauga | 2012 | 70 s | [source](buildings/absolute-towers/) |
 | [Abu Simbel temples relocation](videos/abu-simbel-relocation.mp4) | Abu Simbel, Egypt | 1968 | 80 s | [source](buildings/abu-simbel-relocation/) |
 | [Afsluitdijk (Enclosure Dam)](videos/afsluitdijk.mp4) | Netherlands (Den Oever, North Holland to Zurich, Friesland) | 1932 | 80 s | [source](buildings/afsluitdijk/) |
@@ -242,6 +243,7 @@
 | [Laguna Garzón Bridge](videos/laguna-garzon-bridge.mp4) | Laguna Garzón, between the departments of Maldonado and Rocha, Uruguay | 2015 | 82 s | [source](buildings/laguna-garzon-bridge/) |
 | [Lake Pontchartrain Causeway](videos/lake-pontchartrain-causeway.mp4) | Metairie to Mandeville, Louisiana (New Orleans area) | 1956 | 81 s | [source](buildings/lake-pontchartrain-causeway/) |
 | [Lakhta Center](videos/lakhta-center.mp4) | Saint Petersburg | 2019 | 79 s | [source](buildings/lakhta-center/) |
+| [Landschaftspark Duisburg-Nord (Duisburg-Nord Landscape Park)](videos/landschaftspark-duisburg.mp4) | Duisburg (Meiderich), North Rhine-Westphalia, Germany | ironworks closed 1985; first park areas opened 17 June 1994 | 83 s | [source](buildings/landschaftspark-duisburg/) |
 | [Landwasser Viaduct](videos/landwasser-viaduct.mp4) | Filisur | 1902 | 80 s | [source](buildings/landwasser-viaduct/) |
 | [Langkawi Sky Bridge](videos/langkawi-sky-bridge.mp4) | Langkawi (Kedah, Malaysia) | 2005 | 79 s | [source](buildings/langkawi-sky-bridge/) |
 | [The Leadenhall Building (122 Leadenhall Street, 'the Cheesegrater')](videos/leadenhall-building.mp4) | London | 2014 | 80 s | [source](buildings/leadenhall-building/) |
@@ -468,6 +470,7 @@
 | [Villa Savoye](videos/villa-savoye.mp4) | Poissy, near Paris, France | 1931 | 67 s | [source](buildings/villa-savoye/) |
 | [Villa Tugendhat](videos/villa-tugendhat.mp4) | Brno, Czech Republic | 1930 | 81 s | [source](buildings/villa-tugendhat/) |
 | [Vizcaya Bridge (Puente de Bizkaia / Puente Colgante)](videos/vizcaya-bridge.mp4) | Portugalete and Getxo, near Bilbao | 1893 | 79 s | [source](buildings/vizcaya-bridge/) |
+| [VM Houses (VM-husene)](videos/vm-houses.mp4) | Copenhagen (Ørestad) | 2005 | 81 s | [source](buildings/vm-houses/) |
 | [Waldspirale](videos/waldspirale.mp4) | Darmstadt | 2000 | 68 s | [source](buildings/waldspirale/) |
 | [Walt Disney Concert Hall](videos/walt-disney-concert-hall.mp4) | Los Angeles | 2003 | 80 s | [source](buildings/walt-disney-concert-hall/) |
 | [Washington Monument](videos/washington-monument.mp4) | Washington, D.C., USA | 1884 | 76 s | [source](buildings/washington-monument/) |

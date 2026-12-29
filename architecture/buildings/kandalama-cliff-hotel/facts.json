@@ -1,0 +1,21 @@
+{
+ "building": "Kandalama Cliff Hotel (the hotel at Kandalama)",
+ "city": "near Dambulla, Sri Lanka",
+ "architect": "Geoffrey Bawa",
+ "year": 1994,
+ "facts": [
+  {"claim": "Designed by Geoffrey Bawa; the hotel's own site says it was completed in 1994 and a Sri Lankan newspaper says it has been open since 1994 (Wikipedia's infobox gives 1995; Archnet gives construction 1992-1995)", "value": 1994, "source": "https://www.heritancehotels.com/kandalama/"},
+  {"claim": "Opened in 1994 (newspaper report)", "value": 1994, "source": "https://www.dailymirror.lk/travel-main/heritance-kandalama-more-things-to-relive/186-18866"},
+  {"claim": "The hotel has 152 rooms and is six storeys, on the shore of the Kandalama Reservoir, about 12 km from Dambulla", "value": [152, 6], "source": "https://en.wikipedia.org/wiki/Heritance_Kandalama"},
+  {"claim": "The client first intended to build next to the ancient rock fortress of Sigiriya; Bawa instead chose a site about eleven kilometres south-east of it, with distant views of the rock", "value": 11, "source": "https://archnet.org/sites/3041"},
+  {"claim": "The low building stretches for about a kilometre along the shore", "value": 1, "source": "https://guide.michelin.com/en/hotels-stays/dambulla/heritance-kandalama-6388"},
+  {"claim": "Its linear plan lets the hotel stretch about 1 km, built flush against a jungle-clad cliff face; only three trees were felled during construction (operator's blog)", "value": [1, 3], "source": "https://www.heritancehotels.com/blog/the-art-of-heritance-kandalama/"},
+  {"claim": "Parts of the rock are used to support the structure; natural rock is left visible inside a corridor; the entrance passes a slanting rock slab and huge boulders", "source": "https://archeyes.com/the-kandalama-hotel-geoffrey-bawas-architectural-masterpiece-in-sri-lanka/"},
+  {"claim": "The hotel is built on stilts / huge pillars so that water and animals can pass underneath unhampered; rain and spring water flow from the hillside to the lake", "source": "https://www.uniqhotels.com/heritance-kandalama-hotel"},
+  {"claim": "The roofs are flat and, like the open concrete facades, support a dense screen of foliage, so the building disappears into the surrounding jungle", "source": "https://c20society.org.uk/c20-holiday-stays/kandalama-hotel-near-dambulla-sri-lanka"},
+  {"claim": "The columns were designed for the growth of foliage that would in time blend the hotel with the jungle; the intent was that the hotel should not stand out", "source": "https://www.heritancehotels.com/blog/the-art-of-heritance-kandalama/"},
+  {"claim": "Open-air corridors, cross-ventilation and shaded surfaces cool the building; the vine-covered facade keeps rooms cool in the heat of the day", "source": "https://www.nzherald.co.nz/travel/sri-lanka-crown-jewels/3TQQY6JO34PDDBSVP5X65QXZV4"},
+  {"claim": "On approach the hotel is hardly visible, hidden behind foliage; from a distance it reads as an extension of the landscape", "source": "https://www.experiencetravelgroup.com/sri_lanka/hotel/the-kandalama"},
+  {"claim": "Rounded spoken values: about a kilometre long (1 km); eleven kilometres away (11 km)", "value": [1, 11], "derived": true, "source": "rounded from the facts above"}
+ ]
+}
