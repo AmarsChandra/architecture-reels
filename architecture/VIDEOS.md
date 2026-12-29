@@ -1,6 +1,6 @@
 # All videos
 
-518 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+519 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -326,6 +326,7 @@
 | [Nan Madol](videos/nan-madol.mp4) | Pohnpei, Federated States of Micronesia | megalithic construction c. 1200-1600 CE | 79 s | [source](buildings/nan-madol/) |
 | [National Centre for the Performing Arts ("The Egg")](videos/national-centre-performing-arts.mp4) | Beijing | 2007 | 80 s | [source](buildings/national-centre-performing-arts/) |
 | [Nautilus House](videos/nautilus-house.mp4) | Naucalpan, near Mexico City, Mexico | 2006 | 68 s | [source](buildings/nautilus-house/) |
+| [NEMO Science Museum](videos/nemo-science-museum.mp4) | Amsterdam, Netherlands | 1997 | 80 s | [source](buildings/nemo-science-museum/) |
 | [Neuschwanstein Castle](videos/neuschwanstein-castle.mp4) | Schwangau, Bavaria, Germany | 1869 | 76 s | [source](buildings/neuschwanstein-castle/) |
 | [Newgrange passage tomb](videos/newgrange.mp4) | Brú na Bóinne, Boyne Valley, County Meath, Ireland | -3200 | 81 s | [source](buildings/newgrange/) |
 | [Nijo Castle (Ninomaru Palace)](videos/nijo-castle.mp4) | Kyoto | 1603 | 80 s | [source](buildings/nijo-castle/) |
