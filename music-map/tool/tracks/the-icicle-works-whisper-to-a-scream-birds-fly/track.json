@@ -1,0 +1,23 @@
+{
+  "title": "Whisper to a Scream (Birds Fly)",
+  "artist": "The Icicle Works",
+  "label": "Beggars Banquet",
+  "year": "1983",
+  "genre": "New Wave",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/82516566",
+  "video_url": "",
+  "_deezer_genres": [
+    "Dance"
+  ],
+  "_deezer_release_date": "2006-04-18",
+  "target": [
+    2674,
+    3055
+  ]
+}
