@@ -365,7 +365,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const fold = () => wings.forEach(c => { c.rotation.x = 0.75 * c.userData.side; c.scale.set(1, 1, 0.5); });
   // the lumpy pet pellet + leash
   const petGeo = new THREE.SphereGeometry(0.075, 16, 12); { const p = petGeo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); const k = 1 + 0.22 * Math.sin(x * 40 + 1) * Math.cos(z * 35) - (y > 0.04 ? 0.18 : 0); p.setXYZ(i, x * k * 1.1, y * k * 0.85, z * k); } petGeo.computeVertexNormals(); }
-  const pet = new THREE.Mesh(petGeo, kit.mat(0x8f8782, { metalness: 0.5, roughness: 0.45 })); pet.castShadow = true; scene.add(pet); pet.visible = false;
+  const pet = new THREE.Mesh(petGeo, kit.mat(0xc4cad4, { metalness: 0.25, roughness: 0.35 })); pet.castShadow = true; scene.add(pet); pet.visible = false;
   const leash = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 1, 4).translate(0, 0.5, 0), kit.mat(0xe86a5c)); scene.add(leash); leash.visible = false;
   const bow = new THREE.Group(); pet.add(bow); bow.position.set(0, 0.07, 0);
   for (const s of [1, -1]) { const b = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.05, 6), kit.mat(0xe86a5c)); b.rotation.z = s * Math.PI / 2; b.position.x = s * 0.025; bow.add(b); }

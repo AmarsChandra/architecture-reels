@@ -177,6 +177,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const sg = [], r = rng(57);
     blocks.forEach(b => { for (let x = -24; x <= 24; x += 6) { if (r() < 0.25) continue; const c = [0xa8564a, 0x4f7a8f, 0xd9c9a0, 0x5f8a62, 0x8a5a6a][(r() * 5) | 0]; sg.push({ p: [b.bx + x, 4.6, b.bz + 3.35], s: [0.12, 2.2, 1.1], c }); sg.push({ p: [b.bx + x + 3, 4.6, b.bz + 78.65], s: [0.12, 2.2, 1.1], c: [0xa8564a, 0x4f7a8f, 0xd9c9a0, 0x5f8a62, 0x8a5a6a][(r() * 5) | 0] }); } });
     instBoxes(scene, new THREE.MeshStandardMaterial({ roughness: 0.8 }), sg); }
+  // overhead wires across the hook street
+  for (let x = -300; x < 20; x += 9) kit.rod(scene, [x, 6.6, -11.6], [x + 1.5, 6.9, 3.6], 0.035, 0x2f2f33);
   // ---------------- the hero block ----------------
   const plotMat = new THREE.MeshStandardMaterial({ color: 0xb59e7c, roughness: 1 });
   { const m = new THREE.Mesh(new THREE.PlaneGeometry(53, 67), plotMat); m.rotation.x = -PI / 2; m.position.set(0, 0.02, 45.5); m.receiveShadow = true; scene.add(m); }
@@ -277,7 +279,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hb = (dims, pos, mat = brickMat, tw = 2, th = 2) => { const m = new THREE.Mesh(uvBox(...dims, tw, th), mat); m.position.set(...pos); m.castShadow = m.receiveShadow = true; hero.add(m); return m; };
   const cut = [hb([0.15, 7, 8], [1.925, 3.5, 0]), hb([0.15, 6, 3.25], [1.925, 3, -5.625])];   // local +x = the main-lane side
   hb([0.15, 7, 8], [-1.925, 3.5, 0]); hb([4, 7, 0.15], [0, 3.5, 3.925]); hb([4, 7, 0.15], [0, 3.5, -3.925]);
-  const plaster = kit.mat(0xe8e0cf), floorWood = kit.mat(0xa07a52);
+  const plaster = new THREE.MeshStandardMaterial({ roughness: 0.95, map: canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#ebe2cf'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { g.fillStyle = 'rgba(150,115,80,0.22)'; g.fillRect(x, 0, 3, h); } for (let y = 8; y < h; y += 16) for (let x = 8; x < w; x += 16) { g.fillStyle = 'rgba(160,90,70,0.3)'; g.beginPath(); g.arc(x, y, 2.5, 0, 7); g.fill(); } }) });
+  const floorWood = new THREE.MeshStandardMaterial({ roughness: 0.9, map: canvasTex(128, 128, (g, w, h) => { const r = rnd(19); for (let y = 0; y < h; y += 16) { const v = (r() - 0.5) * 30; g.fillStyle = `rgb(${160 + v},${122 + v},${82 + v})`; g.fillRect(0, y, w, 16); g.fillStyle = 'rgba(60,40,20,0.4)'; g.fillRect(0, y, w, 2); g.fillRect((r() * w) | 0, y, 2, 16); } }) });
   hb([3.7, 0.15, 7.7], [0, 3.5, 0], floorWood); hb([3.7, 0.12, 7.7], [0, 6.94, 0], plaster);
   hb([0.15, 6, 3.25], [-1.925, 3, -5.625]); hb([4, 6, 0.15], [0, 3, -7.175]); hb([3.7, 0.15, 3.1], [0, 3.3, -5.6], floorWood); hb([4, 0.15, 3.25], [0, 5.95, -5.625], plaster);
   hb([3.7, 0.04, 7.7], [0, 0.02, 0], floorWood); hb([3.7, 0.04, 3.1], [0, 0.02, -5.6], kit.mat(0x8f8a80));
@@ -362,7 +365,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const walkers = [];
   const rW = rng(44);
   // street walkers (hook street, both sidewalks) and pavement crowd in front of the hero block
-  for (let n = 0; n < 96; n++) { const side = n % 2; const v = villager(kit, scene, [0, 0, 0], jackets[n % 8], n); walkers.push({ v, z: side ? 3.0 + rW() * 0.7 : -11.4 + rW() * 0.7, x0: -260 + rW() * 300, dir: rW() < 0.5 ? 1 : -1, sp: 1.1 + rW() * 0.5, L: 300, xa: -260 }); }
+  for (let n = 0; n < 150; n++) { const side = n % 2; const v = villager(kit, scene, [0, 0, 0], jackets[n % 8], n); walkers.push({ v, z: side ? 3.0 + rW() * 0.7 : -11.4 + rW() * 0.7, x0: -260 + rW() * 300, dir: rW() < 0.5 ? 1 : -1, sp: 1.1 + rW() * 0.5, L: 300, xa: -260 }); }
   for (let n = 0; n < 18; n++) { const v = villager(kit, scene, [0, 0, 0], jackets[(n + 3) % 8], n + 50); walkers.push({ v, z: 4.5 + rW() * 6, x0: -30 + rW() * 60, dir: rW() < 0.5 ? 1 : -1, sp: 1.2 + rW() * 0.6, L: 60, xa: -30, front: true }); }
   const bikes = [];
   for (let n = 0; n < 10; n++) {
@@ -370,7 +373,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (const dx of [-0.55, 0.55]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.04, 6, 16), kit.mat(0x222222)); w.position.set(dx, 0.35, 0); b.add(w); }
     kit.box(b, [1.1, 0.06, 0.06], 0x3a3f47, [0, 0.62, 0]); kit.box(b, [0.06, 0.5, 0.06], 0x3a3f47, [0.45, 0.4, 0]);
     const rider = villager(kit, b, [-0.1, 0.25, 0], jackets[(n + 5) % 8], n + 90); sit(rider, -0.2); rider.scale.setScalar(0.95);
-    bikes.push({ b, z: n % 2 ? 0.45 : -8.7, dir: n % 2 ? 1 : -1, x0: n * 31, v: 4.5 + (n % 3) });
+    bikes.push({ b, z: n % 2 ? -0.15 : -8.7, dir: n % 2 ? 1 : -1, x0: n * 31, v: 4.5 + (n % 3) });
   }
   const cars = [];
   for (let n = 0; n < 12; n++) { const w = n % 2 === 0; const c = kit.car(scene, [0, 0, w ? -1.6 : -6.4], [0x3a3f47, 0x6a5a48, 0xe9e4d8, 0x4f6a7a, 0x8a3a32, 0x2f4a3a][n % 6], w ? 0 : PI); cars.push({ c, w, x0: n * 52, v: 9 + (n % 3) * 1.5 }); }
@@ -413,6 +416,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const kids = []; for (let n = 0; n < 3; n++) { const v = villager(kit, life, [0, 0, 0], jackets[(n + 6) % 8], n + 70, { scale: 0.62 }); kids.push({ v, x: 9 + n * 5, z: n % 2 ? 29.3 : 27.3, ph: n }); }
   { const b = new THREE.Group(); b.position.set(14, 0, 29.65); life.add(b); for (const dx of [-0.55, 0.55]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.04, 6, 16), kit.mat(0x222222)); w.position.set(dx, 0.35, 0); b.add(w); } kit.box(b, [1.1, 0.06, 0.06], 0x3a3f47, [0, 0.62, 0]); }
 
+  // letters flying out of the typewriter while Gus pecks (S13)
+  const sparks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.05, 0.012), kit.mat(0x2a2a2e), 24); sparks.frustumCulled = false; hero.add(sparks);
+  // neighbours strolling far down the main lane (final shot background)
+  const strollers = []; for (let n = 0; n < 5; n++) { const v = villager(kit, scene, [0, 0, 0], jackets[(n + 1) % 8], n + 120); v.visible = false; strollers.push({ v, x: n % 2 ? 1.2 : -1.1, z0: 14 + n * 6.5, dir: n % 2 ? 1 : -1 }); }
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 1); gus.visible = false;
   const head = headPivot(gus);
@@ -576,12 +583,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       kids.forEach(o => { o.v.position.set(o.x + 1.2 * Math.sin(t * 1.6 + o.ph), Math.abs(Math.sin(t * 7 + o.ph)) * 0.25, o.z); o.v.rotation.y = Math.cos(t * 1.6 + o.ph) > 0 ? 0 : PI; o.v.userData.walk(t * 1.6, true); });
     }
 
+    sparks.visible = t >= wn.pecks - 0.2 && t < T1(SN.gag1);
+    if (sparks.visible) { for (let n = 0; n < 24; n++) { const a = ((t - wn.pecks) * 1.6 + n / 24) % 1; _o.position.set(0.15 + 0.5 * a * Math.sin(n * 2.3), 4.35 + a * 0.9 - a * a * 0.5, -6.6 + 0.5 * a * Math.cos(n * 1.7)); _o.rotation.set(n + t * 5, n * 2 + t * 4, 0); _o.scale.setScalar(1 - a * 0.6); _o.updateMatrix(); sparks.setMatrixAt(n, _o.matrix); } sparks.instanceMatrix.needsUpdate = true; }
+    strollers.forEach((o, n) => { o.v.visible = t >= T0(SN.follow) - 0.05; if (!o.v.visible) return; const z = 13 + ((((o.z0 - 13) + o.dir * 1.1 * (t - T0(SN.follow))) % 30) + 30) % 30; o.v.position.set(o.x, 0, z); o.v.rotation.y = o.dir > 0 ? -PI / 2 : PI / 2; o.v.userData.walk(t * 1.3 + n, true); });
     // ---- Gus ----
     let gOn = false;
     if (t >= T0(SN.gag1) && t < T0(SN.life)) {
       gOn = true; if (gus.parent !== hero) hero.add(gus); gus.scale.setScalar(GSC);
       const fl = prog(t, wn.hops - 0.3, 0.9, ease.inOut), flying = fl < 0.999;
-      const A = V3(2.6, 5.3, -4.5);
+      const A = V3(2.2, 5.7, -7.0);
       gus.position.copy(A.clone().lerp(GDESK, fl)); gus.position.y += Math.sin(PI * fl) * 0.35;
       if (t < wn.hops - 0.3) gus.position.copy(A);
       gus.visible = true;
@@ -606,7 +616,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const fA = t => lerp(0.10, 0.18, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));   // camera bearing from Gus (radians, from +z)
+  const fA = t => lerp(0.03, 0.2, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));   // camera bearing from Gus (radians, from +z)
   const camDirF = t => { const a = fA(t); return [Math.sin(a), Math.cos(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
   const cat = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal');
@@ -619,15 +629,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (!vis) { h.s.visible = false; return; }
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
-  const hookPos = cat([[-170, 2.7, -1.4], [-120, 2.8, -1.5], [-72, 3.4, -2.4], [-42, 9, -6], [-30, 26, -14], [-24, 36, -12]]);
-  const hookLook = cat([[-110, 2.6, -3.6], [-60, 3.0, -3.4], [-15, 4, 2], [-2, 3, 26], [2, 0, 40], [3, 0, 44]]);
+  const hookPos = cat([[-235, 2.1, 1.5], [-170, 2.1, 1.4], [-105, 2.2, 1.3], [-58, 2.7, 0.6], [-38, 10, -5], [-28, 28, -13], [-24, 36, -12]]);
+  const hookLook = cat([[-185, 2.3, 2.2], [-120, 2.4, 2.4], [-55, 2.6, 2.0], [-14, 3, 5], [-2, 3, 26], [2, 0, 40], [3, 0, 44]]);
   const gwPos = cat([[0, 46, -9], [0, 32, -9], [0, 14, -8.5], [0, 3.0, -6], [0, 2.3, 4], [0, 2.3, 17]]);
   const gwLook = cat([[0, 0, 36], [0, 0, 38], [0, 2, 30], [0, 2.4, 30], [0, 2.3, 34], [0, 2.3, 40]]);
   dir
     // S0 hook: fast low run along a packed street, then up over the rooftops to the tiny empty plot
-    .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 72 })
+    .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 80 })
     // S1 orbit the country courtyard home
-    .follow(T0(1), (t, u) => { const k = ease.cruise(u), a = lerp(-0.55, 0.35, k), R = lerp(46, 36, k); return { pos: [CC.x + Math.sin(a) * R, lerp(26, 15, k), CC.z + Math.cos(a) * R], look: [CC.x, 2, CC.z] }; }, { fov: 64 })
+    .follow(T0(1), (t, u) => { const k = ease.cruise(u), a = lerp(-1.0, 0.7, k), R = lerp(36, 27, k); return { pos: [CC.x + Math.sin(a) * R, lerp(17, 9, k), CC.z + Math.cos(a) * R], look: [CC.x, 2, CC.z] }; }, { fov: 66 })
     // S2 high over the city plot as the house drops in and swallows it
     .follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-46, -30, k), lerp(64, 50, k), lerp(-26, -14, k)], look: [lerp(0, 2, k), 0, lerp(42, 44, k)] }; }, { fov: 62 })
     // S3-S4 closer as it squeezes into a slice, then copies pop in
@@ -635,7 +645,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S5 drop from the sky into the tiny front courtyard
     .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(4.0, 4.3, k), lerp(15, 3.3, k), lerp(28.9, 31.3, k)], look: [lerp(4.4, 4.6, k), lerp(4, 2.2, k), lerp(33.6, 34.2, k)] }; }, { fov: 70 })
     // S6 outside the gate: the stone frame rises, the black doors swing shut
-    .follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(3.1, 5.4, k), lerp(1.4, 2.0, k), lerp(27.15, 27.35, k)], look: [lerp(4.3, 4.6, k), lerp(2.6, 2.3, k), 30.2] }; }, { fov: 66 })
+    .follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(1.6, 7.0, k), lerp(1.2, 2.3, k), lerp(27.2, 27.35, k)], look: [lerp(3.9, 5.0, k), lerp(2.7, 2.2, k), 30.2] }; }, { fov: 66 })
     // S7 on the pavement: front doors on the busy street, crowds and noise
     .follow(T0(7), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-12, 6, k), lerp(1.9, 2.6, k), lerp(1.4, 1.8, k)], look: [lerp(-4, 14, k), 2.4, 12.5] }; }, { fov: 66 })
     // S8 high oblique: the A rows hop up, spin round and land facing their neighbours
@@ -644,14 +654,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: gwPos.getPoint(k).toArray(), look: gwLook.getPoint(k).toArray() }; }, { fov: 66 })
     // S10 rise over the city as lane blocks spread and grow a storey
     .follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-60, -150, k), lerp(42, 120, k), lerp(-20, -110, k)], look: [lerp(-20, -40, k), 0, lerp(40, 60, k)] }; }, { fov: 62 })
-    // S11-S12 cutaway from the main lane: rooms filling with families, then the kitchen and the tingzijian
-    .follow(T0(11), (t, u) => {
-      const k = ease.cruise(u), lz = lerp(0.8, -5.4, ease.inOut(clamp((t - T0(11)) / (T0(12) + 1.0 - T0(11))))), ly = lerp(3.6, 4.4, k);
-      const P0 = H2W(lerp(6.4, 6.1, k), ly, lz), L0 = H2W(-1.2, ly - 0.2, lz);
-      return { pos: P0.toArray(), look: L0.toArray() };
-    }, { fov: 64 })
-    // S13-S14 close on the writer's desk: Gus pecks out a page, the writer reads it
-    .follow(T0(13), (t, u) => { const k = ease.cruise(u); const P0 = H2W(lerp(3.2, 2.85, k), lerp(4.85, 4.75, k), lerp(-5.1, -5.5, k)), L0 = H2W(-0.3, lerp(4.45, 4.5, k), lerp(-6.1, -6.0, k)); return { pos: P0.toArray(), look: L0.toArray() }; }, { fov: 50 })
+    // S11 cutaway from the main lane: crane up through the rooms as partitions and families arrive
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u), ly = lerp(1.7, 5.6, k), lz = lerp(1.6, -1.4, k); return { pos: H2W(lerp(6.3, 5.0, k), ly, lz).toArray(), look: H2W(-1.2, ly - 0.3, lz - 0.4).toArray() }; }, { fov: 64 })
+    // S12 the kitchen below, then rise to the tingzijian above it
+    .follow(T0(12), (t, u) => { const k = ease.cruise(u), ly = lerp(1.5, 4.9, k), lz = lerp(-4.2, -5.7, k); return { pos: H2W(lerp(6.0, 3.7, k), ly, lz).toArray(), look: H2W(-1.0, ly - 0.15, lz - 0.2).toArray() }; }, { fov: 62 })
+    // S13 close on the desk, sliding sideways as Gus flies in and pecks
+    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: H2W(lerp(3.3, 2.7, k), lerp(5.5, 4.75, k), lerp(-4.2, -6.4, k)).toArray(), look: H2W(-0.3, 4.4, lerp(-5.6, -6.3, k)).toArray() }; }, { fov: 52 })
+    // S14 swing the other way as the writer reads it
+    .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: H2W(lerp(2.9, 2.6, k), lerp(4.5, 5.2, k), lerp(-7.0, -5.0, k)).toArray(), look: H2W(-0.3, lerp(4.5, 4.6, k), lerp(-6.4, -6.0, k)).toArray() }; }, { fov: 54 })
     // S15 down the branch lane under the laundry poles
     .follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(3.8, 15, k), lerp(1.9, 2.3, k), LZ + 0.1 * Math.sin(u * 4)], look: [lerp(12, 24, k), lerp(3.0, 2.8, k), LZ] }; }, { fov: 68 })
     // S16 rise over the sea of lane roofs
@@ -660,7 +670,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(17), (t, u) => { const k = ease.cruise(u), a = lerp(-2.6, -1.7, k), R = lerp(82, 70, k); return { pos: [Math.sin(a) * R, lerp(48, 38, k), 40 + Math.cos(a) * R], look: [0, 3, 38] }; }, { fov: 60 })
     // S18 Gus in the main lane, the lane and gateway receding behind him; camera glides toward him
     .follow(T0(18), (t, u) => {
-      const d = lerp(8.4, 8.2, clamp((t - T0(18)) / (END - T0(18)))), cy = GEND.y + 0.6 + 0.174 * d + 0.25;
+      const d = lerp(8.6, 8.15, clamp((t - T0(18)) / (END - T0(18)))), cy = GEND.y + 0.6 + 0.174 * d + 0.25;
       const [dx, dz] = camDirF(t), n = Math.hypot(dx, dz);
       return { pos: [GEND.x + dx / n * d, cy, GEND.z + dz / n * d], look: [GEND.x, cy - 0.25, GEND.z] };
     }, { fov: 34 });

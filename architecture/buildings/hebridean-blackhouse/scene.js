@@ -87,7 +87,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const h = 0.18 + rT() * 0.35, k = rT();
     tuftL.push({ p: [x, h / 2, z], s: [0.35 + rT() * 0.3, h, 0.35 + rT() * 0.3], ry: rT() * 3, c: k < 0.25 ? 0x7d6a72 : k < 0.6 ? 0x76885a : k < 0.85 ? 0x8c9466 : 0x6f7d52 });
   }
+  // hook corridor: taller heather close to the flight line, plus a dry-stone dyke running alongside it
+  const HKP = [[-62, 46], [-46, 34], [-31, 22], [-19, 12], [-10, 3], [-4, -6]];
+  const hookDist = (x, z) => { let m = 1e9; for (let i = 0; i < HKP.length - 1; i++) { const [ax, az] = HKP[i], [bx, bz] = HKP[i + 1], dx = bx - ax, dz = bz - az, k = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)); m = Math.min(m, Math.hypot(x - ax - k * dx, z - az - k * dz)); } return m; };
+  for (let n = 0; n < 12000; n++) {
+    const i = Math.floor(rT() * (HKP.length - 2)), u = rT(), x = lerp(HKP[i][0], HKP[i + 1][0], u) + (rT() - 0.5) * 16, z = lerp(HKP[i][1], HKP[i + 1][1], u) + (rT() - 0.5) * 16;
+    const dd = hookDist(x, z); if ((dd > 1.7 && dd < 2.9) || heroZone(x, z, -2) || inBeds(x, z)) continue;
+    const h = dd < 1.3 ? 0.12 + rT() * 0.25 : 0.35 + rT() * 0.55, k = rT();
+    tuftL.push({ p: [x, h / 2, z], s: [0.4 + rT() * 0.3, h, 0.4 + rT() * 0.3], ry: rT() * 3, c: k < 0.35 ? 0x7d6a72 : k < 0.7 ? 0x76885a : 0x8c9466 });
+  }
   instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), tuftL, false, new THREE.ConeGeometry(0.5, 1, 5));
+  { const dykeMat = new THREE.MeshStandardMaterial({ map: stTex, color: 0xc2bcb0, roughness: 0.95 });
+    for (let i = 0; i < 4; i++) { const [ax, az] = HKP[i], [bx, bz] = HKP[i + 1], L = Math.hypot(bx - ax, bz - az), nx = (bz - az) / L, nz = -(bx - ax) / L, cx = (ax + bx) / 2 - nx * 2.3, cz = (az + bz) / 2 - nz * 2.3;
+      const m = new THREE.Mesh(boxUV(new THREE.BoxGeometry(L + 1.2, 1.1, 0.6).translate(0, 0.55, 0), 1.6), dykeMat); m.position.set(cx, 0, cz); m.rotation.y = -Math.atan2(bz - az, bx - ax); m.castShadow = m.receiveShadow = true; scene.add(m); } }
   for (let n = 0; n < 4000 && rockL.length < 420; n++) {
     const x = -110 + rT() * 170, z = BEACH_Z + 1 + rT() * 95;
     if (heroZone(x, z, 1) || inBeds(x, z, 1) || nearDyke(x, z)) continue;
@@ -129,7 +141,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     kit.box(g, [0.9, 0.55, 0.55], 0xeeeae0, [0, 0.28, 0]);
     for (const [dx, dz] of [[0.3, 0.18], [0.3, -0.18], [-0.3, 0.18], [-0.3, -0.18]]) kit.box(g, [0.1, 0.3, 0.1], 0x2a2a2a, [dx, 0, dz]);
     const hd = new THREE.Group(); hd.position.set(0.5, 0.6, 0); g.add(hd); kit.box(hd, [0.3, 0.26, 0.24], 0x2a2a2a, [0.12, -0.08, 0]);
-    const p = [[-30, 18], [-26, 21], [-33, 24], [-48, 30], [-44, 33], [20, 32], [24, 35], [30, 30], [-8, 34]][n];
+    const p = [[-30, 30], [-26, 33], [-36, 36], [-56, 26], [-60, 30], [20, 32], [24, 35], [30, 30], [-8, 34]][n];
     g.position.set(p[0], 0, p[1]); g.rotation.y = n * 1.7; sheep.push({ g, hd, ph: n });
   }
 
@@ -276,6 +288,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let k = 0; k < NST; k++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(RW, RW, 1.9, 12, 1, true, -0.9, 1.8), new THREE.MeshStandardMaterial({ map: thTex, color: 0x5a4632, roughness: 1, side: THREE.DoubleSide })); m.visible = false; m.castShadow = true; scene.add(m); strips.push(m); }
   const sprouts = [];
   { const rr = rng(71); for (let n = 0; n < 260; n++) sprouts.push({ p: [BEDS.x0 + 0.5 + rr() * (BEDS.x1 - BEDS.x0 - 1), 0.24, BEDS.z0 + 0.8 + Math.floor(rr() * 6) * 1.6 + (rr() - 0.5) * 0.7], s: [0.14, 0.3, 0.14], ry: rr() * 3, c: [0x6fa04a, 0x7fb055, 0x5e9440][n % 3] }); }
+  { const rb = rng(81), pb = []; for (let n = 0; n < 1500; n++) { const s = 0.06 + rb() * 0.22; pb.push({ p: [-30 + rb() * 50, s * 0.25, BEACH_Z - 0.5 - rb() * 7], s: [s * 1.3, s * 0.6, s], ry: rb() * 3, c: [0xa8a296, 0x8f8a80, 0xb9b3a6, 0x6e6a5e][n % 4] }); } instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), pb, false, new THREE.IcosahedronGeometry(0.5, 0)); }
   const sproutIM = instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), sprouts, false, new THREE.ConeGeometry(0.5, 1, 4).translate(0, 0.5, 0));
   const manure = [];
   for (let k = 0; k < NST; k++) { const m = kit.box(scene, [1.8, 0.05, 0.9], 0x4a3a2a, [0, 0, 0]); m.visible = false; manure.push(m); }
@@ -525,8 +538,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
   const cat = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal');
 
-  const dir = withFollow(new Director(camera, { push: 0.08, drift: 0.1 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.5 : 1, hk = t < T0(1) ? 1.6 : 1; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) { cam.rotateZ(0.1 * Math.sin(t * 2.6)); cam.rotateY(0.15 * Math.sin(t * 4.3)); cam.rotateX(0.05 * Math.sin(t * 4.1)); } cam.updateMatrixWorld(); });
+  const dir = withFollow(new Director(camera, { push: 0.12, drift: 0.16 }));
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.5 : 1, hk = t < T0(1) ? 2.2 : 1.3; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) { cam.rotateZ(0.1 * Math.sin(t * 2.6)); cam.rotateY(0.22 * Math.sin(t * 4.3)); cam.rotateX(0.05 * Math.sin(t * 4.1)); } cam.updateMatrixWorld(); });
   // wind streaks, rain, smoke, bugs, strips (need the camera for the hook streaks)
   dir.post.push((t, cam) => {
     // streak mode
@@ -541,7 +554,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (sm) streaks.forEach((o, n) => {
       const p = (o.ph + t * (sm === 'hook' ? 0.9 : 0.45) * o.v) % 1;
       let x, y, z, rx = 0, sc = Math.min(clamp(p / 0.08), clamp((1 - p) / 0.08));
-      if (sm === 'hook') { const c = cam.position; x = c.x + (o.a - 0.5) * 22; y = 0.3 + o.b * 3.2; z = c.z + lerp(-14, 14, p) + (o.c - 0.5) * 6; }
+      if (sm === 'hook') { const c = cam.position; x = c.x + (o.a - 0.5) * 22; y = 0.3 + o.b * 5.5; z = c.z + lerp(-14, 14, p) + (o.c - 0.5) * 6; }
       else if (sm === 'gaps') { x = -LI + o.a * 2 * LI; y = 0.25 + o.b * 1.4; z = lerp(-9, 9, p); }
       else if (sm === 'block') { x = (sectionOn(t) ? -LI : -LI) + o.a * (sectionOn(t) ? LI : 2 * LI); y = 0.2 + o.b * 1.4; z = lerp(-11, -(WI + WT) - 0.1, p); sc = Math.min(sc, clamp((1 - p) / 0.25)); }
       else if (sm === 'sail') { x = -LI + o.a * 2 * LI; const zz = lerp(-12, 0, p); const hw = RW * (1 - (Math.max(0, HI + 3.3 * (1 - Math.abs(zz) / RW)) - HI) / 3.3); y = HI + 0.2 + o.b * 3.0; const zs = -RW * (1 - (y - HI) / 3.3); z = Math.min(zz, zs - 0.05); sc = Math.min(sc, clamp((zs - zz) / 1.5 + 0.2)); }
@@ -620,13 +633,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
 
-  const hookPos = cat([[-62, 1.3, 46], [-46, 1.4, 34], [-31, 1.6, 22], [-19, 2.0, 12], [-10, 2.6, 3], [-4, 3.2, -6]]);
+  const hookPos = cat([[-62, 1.0, 46], [-46, 1.05, 34], [-31, 1.15, 22], [-19, 1.5, 12], [-10, 2.4, 3], [-4, 3.2, -6]]);
   const hookLook = cat([[-46, 1.2, 33], [-31, 1.4, 21], [-18, 1.4, 10], [-8, 1.3, -1], [2, 1.0, -12], [8, 0.6, -28]]);
   const ropePos = cat([[-7, 6.6, -6.5], [-2, 6.2, -6.0], [3, 5.8, -5.6]]);
   const lastPos = cat([[-15, 1.1, -7.5], [-6, 3.5, -11], [4, 7, -13], [12, 9.5, -10]]);
   dir
     // S0 hook: skim low over the windy moor toward the shore
-    .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 74 })
+    .follow(T0(0), (t, u) => { const k = ease.cruise(u), L = hookLook.getPoint(k); L.y -= 10 * (1 - ease.smooth(clamp((k - 0.35) / 0.4))); return { pos: hookPos.getPoint(k).toArray(), look: L.toArray() }; }, { fov: 74 })
     // S1 the thin stone ring + tall roof go up (orbit from the south-east)
     .follow(T0(1), (t, u) => { const k = ease.cruise(u), a = lerp(-0.95, -0.55, k), R = lerp(17, 14, k); return { pos: [Math.sin(a) * R, lerp(4.2, 3.4, k), -Math.cos(a) * R], look: [0, lerp(1.6, 2.2, k), 0] }; }, { fov: 62 })
     // S2 low by the wall: wind pours through, the gale takes the roof
@@ -638,7 +651,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S5-S6 head-on section: tall roof lands on the inner wall, rain runs into the core
     .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(7.2, 5.4, k), lerp(3.2, 2.5, k), lerp(1.2, -1.0, k)], look: [0, lerp(2.4, 1.7, k), 0] }; }, { fov: 66 })
     // S7-S8 outside, low from the south-west: the roof as a sail, then squashed low and round
-    .follow(T0(7), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-17, -10, k), lerp(1.3, 3.0, k), lerp(-12, -12.5, k)], look: [lerp(-2, 1, k), lerp(3.2, 2.0, k), 0] }; }, { fov: 62 })
+    .follow(T0(7), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-18, -5, k), lerp(1.2, 2.8, k), lerp(-11, -9.5, k)], look: [lerp(-2, 2, k), lerp(3.2, 2.0, k), 0] }; }, { fov: 62 })
     // S9 skim over the roof as ropes drape and stones drop
     .follow(T0(9), (t, u) => { const k = ease.cruise(u); const p = ropePos.getPoint(k); return { pos: p.toArray(), look: [p.x + 2.5, HI + 0.8, -0.5] }; }, { fov: 60 })
     // S10 from the beach: driftwood lifts out of the surf and flies to the frame
@@ -650,9 +663,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S13-S14 Gus toasts a marshmallow by the hearth
     .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [GG.x + lerp(1.0, 0.35, k), lerp(0.85, 0.7, k), lerp(-3.7, -3.0, k)], look: [GG.x + 0.5, lerp(0.38, 0.42, k), GG.z] }; }, { fov: 38 })
     // S15 thatch stripped and spread on the lazybeds (from the north-east)
-    .follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(11, 8, k), lerp(7.5, 6.8, k), lerp(16, 15, k)], look: [lerp(0, -1, k), 1.6, lerp(3.5, 6.5, k)] }; }, { fov: 64 })
+    .follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(12, 4, k), lerp(6, 4.5, k), lerp(15, 12.5, k)], look: [lerp(0, -2, k), lerp(1.6, 1.4, k), lerp(3.5, 7, k)] }; }, { fov: 64 })
     // S16 cutaway: cows walk into the byre end
-    .follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(8.5, 5.0, k), lerp(1.7, 1.4, k), lerp(-8.5, -6.4, k)], look: [lerp(5.5, 3.5, k), 0.8, 0] }; }, { fov: 60 })
+    .follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(10, 3.5, k), lerp(1.6, 1.2, k), lerp(-7.5, -5.2, k)], look: [lerp(6.5, 2.5, k), 0.8, 0] }; }, { fov: 60 })
     // S17 rise along the whole house
     .follow(T0(17), (t, u) => { const k = ease.cruise(u); return { pos: lastPos.getPoint(k).toArray(), look: [lerp(-6, 2, k), lerp(1.8, 2.0, k), 0] }; }, { fov: 62 })
     // S18 golden sweep over the village and the shore

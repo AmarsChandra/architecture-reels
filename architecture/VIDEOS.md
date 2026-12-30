@@ -1,6 +1,6 @@
 # All videos
 
-578 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+580 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -177,6 +177,7 @@
 | [Gate of the Orient (Gate to the East)](videos/gate-of-the-orient.mp4) | Suzhou, China | 2016 | 66 s | [source](buildings/gate-of-the-orient/) |
 | [Gateshead Millennium Bridge](videos/gateshead-millennium-bridge.mp4) | Newcastle-Gateshead | 2001 | 80 s | [source](buildings/gateshead-millennium-bridge/) |
 | [Gateway Arch](videos/gateway-arch.mp4) | St. Louis | 1965 | 77 s | [source](buildings/gateway-arch/) |
+| [Georgian country-estate ice house (generic typical example)](videos/georgian-ice-house.mp4) | Britain (country estates; a generic example built into a shaded bank by a lake) | building peaked in the 18th and 19th centuries (first formal British example 1619, Greenwich); not spoken | 81 s | [source](buildings/georgian-ice-house/) |
 | [Giethoorn canal village](videos/giethoorn.mp4) | Giethoorn, Overijssel, Netherlands |  | 79 s | [source](buildings/giethoorn/) |
 | [Gjirokaster stone houses (kule tower houses)](videos/gjirokaster-stone-houses.mp4) | Gjirokaster, Albania | 17th-19th century | 80 s | [source](buildings/gjirokaster-stone-houses/) |
 | [Glaumbær turf farmhouse (Icelandic turf house tradition)](videos/icelandic-turf-houses.mp4) | Glaumbær, Skagafjörður, North Iceland | Oldest parts mid-18th century (c. 1750); newest 1879; inhabited until 1947 | 81 s | [source](buildings/icelandic-turf-houses/) |
@@ -404,6 +405,7 @@
 | [Petronas Towers](videos/petronas-towers.mp4) | Kuala Lumpur | 1998 | 80 s | [source](buildings/petronas-towers/) |
 | [Phaeno Science Center](videos/phaeno-science-center.mp4) | Wolfsburg | 2005 | 75 s | [source](buildings/phaeno-science-center/) |
 | [Phillips Exeter Academy Library (Class of 1945 Library)](videos/exeter-library.mp4) | Exeter, New Hampshire | 1971 | 81 s | [source](buildings/exeter-library/) |
+| [Phoenix Shot Tower (also called the Baltimore Shot Tower / Old Shot Tower)](videos/phoenix-shot-tower.mp4) | Baltimore, Maryland, USA (Jonestown, East Fayette Street) | completed 1828 (cornerstone laid July 1828); shot production ended 1892 | 83 s | [source](buildings/phoenix-shot-tower/) |
 | [Piano House (Piano and Violin Building)](videos/piano-house.mp4) | Huainan, Anhui, China | 2007 | 64 s | [source](buildings/piano-house/) |
 | [Pickle Barrel House](videos/pickle-barrel-house.mp4) | Grand Marais, Michigan, USA | 1926 | 67 s | [source](buildings/pickle-barrel-house/) |
 | [Pigeon towers (dovecotes, borj-e kabutar) of Isfahan](videos/isfahan-pigeon-towers.mp4) | Isfahan | mostly Safavid era (c. 16th-17th century), with later towers | 80 s | [source](buildings/isfahan-pigeon-towers/) |
