@@ -210,7 +210,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // streak position at travel parameter p for a mode
   function streakPos(o, p, mode) {
     if (mode === 'hook') {
-      const x0 = -270 + o.r1 * 320, y0 = 3 + o.r2 * 60, z = zLin(p, -480, 60);
+      const x0 = -330 + o.r1 * 330, y0 = 2 + o.r2 * 40, z = zLin(p, -230, 40);
       const hw = HD + 7, b = sstep(-80, -32, z) * (1 - sstep(30, 80, z));
       const x = Math.abs(x0) < hw ? x0 + Math.sign(x0 || 1) * (hw - Math.abs(x0)) * b : x0;
       return V3(x, LY + y0, z);
@@ -375,7 +375,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     n58: wAt(/^fifty/i, 15, T0(15) + 2.2), typical: wAt(/^typical/i, 15, T1(15) - 0.6),
     n310: wAt(/^three/i, 16, T0(16) + 1.0), shaped: wAt(/^shaped/i, 16, T1(16) - 1.0),
   });
-  Hh(lbl('71 STOREYS', YEL), wn.n71 - 0.1, T0(1), 0, YA, 0.12);
+  Hh(lbl('71 STOREYS', YEL), Math.max(wn.n71 - 0.1, 2.1), T0(1), 0, YA, 0.12);
   Hh(lbl('WIND → POWER', BLU), wn.power0 - 0.3, T0(1), 0, YB, 0.11);
   Hh(lbl('PLAIN BOX?', WRM), wn.box - 0.2, T0(2), 0, YA, 0.12);
   Hh(lbl('ROOF TURBINE', WRM), wn.roof - 0.3, T0(2), 0, YB, 0.1);
@@ -514,7 +514,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
           const ts = G2 + 0.3 + (i / NB) * (T0(SN.zero) - G2 - 0.3) * 1.1, a = t - ts;
           if (a < 0 || a > 6) { bubIM.setMatrixAt(i, ZERO); return; }
           const r = 0.05 + Math.min(a, 0.5) * (0.35 + b.r3 * 0.6);
-          _o.position.set(R.x + (b.r1 - 0.5) * a * 1.6 + 0.25 * Math.sin(a * 3 + b.ph), R.y + (b.r2 - 0.35) * a * 1.6 + 0.2 * Math.sin(a * 2.2 + b.ph), R.z + a * b.v);
+          _o.position.set(R.x + (b.r1 - 0.85) * a * 1.7 + 0.25 * Math.sin(a * 3 + b.ph), R.y + (b.r2 - 0.35) * a * 1.6 + 0.2 * Math.sin(a * 2.2 + b.ph), R.z + a * b.v);
           _o.rotation.set(0, 0, 0); _o.scale.setScalar(r); _o.updateMatrix(); bubIM.setMatrixAt(i, _o.matrix);
         });
         bubIM.instanceMatrix.needsUpdate = true;
@@ -538,14 +538,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cat = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal');
 
   const dir = withFollow(new Director(camera, { push: 0.08, drift: 0.1 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.55 : 1, hk = t < T0(1) ? 1.6 : 1; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.09 * Math.sin(t * 1.6)); cam.updateMatrixWorld(); });
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.55 : 1, hk = t < T0(1) ? 1.6 : 1; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.07 * Math.sin(t * 3.0)); cam.updateMatrixWorld(); });
   dir.post.push((t, cam) => hud.forEach(h => {
     const vis = t >= h.a && t < h.b;
     if (!vis) { h.s.visible = false; return; }
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
-  const hookPos = cat([[-250, 3.5, -470], [-215, 4, -370], [-170, 6, -270], [-120, 12, -185], [-82, 30, -122], [-60, 58, -88]]);
-  const hookLook = cat([[-170, 8, -300], [-110, 25, -160], [-50, 55, -60], [-10, 110, 0], [0, 150, 0], [0, 175, 0]]);
+  const hookPos = cat([[-340, 3.0, -114.5], [-255, 3.4, -114.5], [-175, 4.5, -114], [-115, 13, -112], [-78, 34, -106], [-60, 58, -92]]);
+  const hookLook = cat([[-250, 3.6, -113], [-160, 6, -108], [-80, 14, -96], [-30, 60, -40], [0, 150, 0], [0, 175, 0]]);
   const fr = (y, k = 1) => zf(0, y, k);
   dir
     // S0 hook: skim the river toward the shore as the glass tower shoots up and the wind races past

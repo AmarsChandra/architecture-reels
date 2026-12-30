@@ -1,6 +1,6 @@
 # All videos
 
-568 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+569 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -231,6 +231,7 @@
 | [Humber Bridge](videos/humber-bridge.mp4) | Hessle and Barton-upon-Humber, near Hull, England | 1981 | 80 s | [source](buildings/humber-bridge/) |
 | [Hundertwasserhaus](videos/hundertwasserhaus.mp4) | Vienna, Austria | 1985 | 64 s | [source](buildings/hundertwasserhaus/) |
 | [Hwaseong Fortress](videos/hwaseong-fortress.mp4) | Suwon, South Korea | 1796 | 80 s | [source](buildings/hwaseong-fortress/) |
+| [Ice towers (artificial glaciers) of Ladakh](videos/ladakh-ice-towers.mp4) | Ladakh, a high cold desert in northern India | 2013 | 81 s | [source](buildings/ladakh-ice-towers/) |
 | [ICEHOTEL](videos/icehotel.mp4) | Jukkasjärvi, Swedish Lapland, Sweden | 1989 | 71 s | [source](buildings/icehotel/) |
 | [Initiation Well (Poço Iniciático), Quinta da Regaleira](videos/quinta-da-regaleira-well.mp4) | Sintra, Portugal | 1910 | 80 s | [source](buildings/quinta-da-regaleira-well/) |
 | [Inntel Hotel Amsterdam-Zaandam](videos/inntel-hotel-zaandam.mp4) | Zaandam, Netherlands | 2010 | 69 s | [source](buildings/inntel-hotel-zaandam/) |

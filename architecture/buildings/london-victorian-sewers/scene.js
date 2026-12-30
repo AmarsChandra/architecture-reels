@@ -41,10 +41,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const landMat = ghostMat(0xb9b0a0, cobT);
   const fillMat = ghostMat(0x8c8a86, null);
   const marshMat = new THREE.MeshStandardMaterial({ color: 0x8fae6a, roughness: 1 });
-  const soilMat = new THREE.MeshStandardMaterial({ color: 0x4e4034, roughness: 1 });
+  const soilMat = new THREE.MeshStandardMaterial({ color: 0x2e2620, roughness: 1 });
   const bT = brickTex(3); bT.repeat.set(140, 3);
-  const sewerMat = new THREE.MeshStandardMaterial({ map: bT, color: 0xd8b89a, roughness: 0.9, side: THREE.DoubleSide, emissive: 0x2a1a10, emissiveIntensity: 0.25 });
-  const drainMat = new THREE.MeshStandardMaterial({ map: brickTex(5, [150, 110, 85]), color: 0xbfa58c, roughness: 0.9 });
+  const sewerMat = new THREE.MeshStandardMaterial({ map: bT, color: 0xd8b89a, roughness: 0.9, side: THREE.DoubleSide, emissive: 0x6a3a20, emissiveIntensity: 0.6 });
+  const drainMat = new THREE.MeshStandardMaterial({ map: brickTex(5, [150, 110, 85]), color: 0xe8d2b4, roughness: 0.9, emissive: 0x4a3420, emissiveIntensity: 0.6 });
   const quayT = brickTex(8, [160, 140, 115], 10, 6); quayT.repeat.set(300, 1);
   const quayMat = new THREE.MeshStandardMaterial({ map: quayT, roughness: 0.9 });
   const grT = graniteTex(4); grT.repeat.set(60, 2);
@@ -56,7 +56,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pegMat = kit.mat(0xe0b77c);
   const glowMat = new THREE.MeshStandardMaterial({ color: 0x7ff0ff, emissive: 0x3ad8f0, emissiveIntensity: 1.2, roughness: 0.4, transparent: true, opacity: 1 });
   const flowMat = new THREE.MeshStandardMaterial({ color: 0x9ff6ff, emissive: 0x3ad8f0, emissiveIntensity: 1.3, roughness: 0.4 });
-  const murkMat = new THREE.MeshStandardMaterial({ color: 0x6b5a3c, roughness: 0.6, transparent: true, opacity: 0.85 });
+  const murkMat = new THREE.MeshStandardMaterial({ color: 0x3e3020, roughness: 0.6, transparent: true, opacity: 0.92 });
 
   // ---------------- river, land, quay walls ----------------
   const waterStrip = (x0, x1, z0, z1) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), waterMat); m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); m.receiveShadow = true; scene.add(m); return m; };
@@ -103,7 +103,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   instBoxes(scene, facMat, houses.map(o => ({ p: [o.x, LY + o.h / 2, o.z], s: [o.w, o.h, o.d], c: o.c })));
   const roofGeo = (() => {
     const A = [-0.5, 0, -0.5], B = [0.5, 0, -0.5], C = [0.5, 0, 0.5], Dd = [-0.5, 0, 0.5], E = [0, 1, -0.5], F = [0, 1, 0.5];
-    const tri = [Dd, A, E, Dd, E, F, B, C, F, B, F, E, Dd, C, F, ...[]].flat();
     const v = [...[Dd, A, E, Dd, E, F], ...[B, C, F, B, F, E], ...[Dd, C, F], ...[B, A, E]].flat();
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); return g;
   })();
@@ -126,6 +125,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const jib = kit.box(wharf, [0.35, 0.35, 6], 0x5a4632, [x + 2, LY + 6.4, RN + 3.5]); jib.rotation.x = 0.35;
   }
 
+  // moored barges along the north quay (hook stretch)
+  for (let x = -335; x < -160; x += 21) {
+    if (Math.abs(x - BR1) < 16) continue;
+    const g = new THREE.Group(); g.position.set(x, 0, -27.2); scene.add(g);
+    kit.box(g, [13, 1.7, 3.6], [0x3a2a20, 0x2a2622, 0x4a3426][Math.abs(x) % 3], [0, -0.5, 0]);
+    kit.box(g, [9, 1.1, 2.8], [0x6a5a48, 0x5a4a3a][Math.abs(x) % 2], [-0.5, 1.2, 0]);
+    kit.box(g, [0.25, 8, 0.25], 0x3a2a20, [4, 1.2, 0]);
+    occB.push([x - 7, -5, -29.2, x + 7, 10, -25.2, 0, 1e9]);
+  }
   // ---------------- bridges ----------------
   for (const bx of [BR1, BR2]) {
     meshBox(scene, uvBox(12, 1.6, 80, 6, 3), graniteMat, [bx, 6.4, 0], true);
@@ -227,17 +235,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const flyW = new THREE.Mesh(new THREE.TorusGeometry(2.0, 0.25, 6, 20), kit.mat(0x2f3a3f)); flyW.position.set(3.2, 2.6, 2.2); eng.add(flyW);
   occB.push([STA.x - 26, -20, STA.z - 3, STA.x - 14, LY + 10, STA.z + 7, 0, 1e9]);
   // riser shaft (ghost glass) with the water column, then the raised outfall sewer on its bank to the outfall
-  const riserMat = new THREE.MeshStandardMaterial({ color: 0xcfe7f0, roughness: 0.2, transparent: true, opacity: 0.35, depthWrite: false });
+  const riserMat = new THREE.MeshStandardMaterial({ color: 0xcfe7f0, roughness: 0.2, transparent: true, opacity: 0.5, depthWrite: false });
   const riser = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 16, 18, 1, true), riserMat); riser.position.set(RIS.x, 8, RIS.z); scene.add(riser);
   const col = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 1, 16), murkMat); col.geometry.translate(0, 0.5, 0); col.position.set(RIS.x, 0.5, RIS.z); scene.add(col);
   const bankMat = new THREE.MeshStandardMaterial({ color: 0x86a862, roughness: 1 });
-  meshBox(scene, new THREE.BoxGeometry(220, 10, 14), bankMat, [RIS.x + 110, LY + 5, RIS.z], true);
-  meshBox(scene, uvBox(220, 3, 6, 4, 2), new THREE.MeshStandardMaterial({ map: brickTex(17), color: 0xc9a080, roughness: 0.9 }), [RIS.x + 110, LY + 11.5, RIS.z], true);
-  occB.push([RIS.x - 2, -20, RIS.z - 8, RIS.x + 222, LY + 14, RIS.z + 8, 0, 1e9]);
+  meshBox(scene, new THREE.BoxGeometry(220, 6, 14), bankMat, [RIS.x + 114, LY + 3, RIS.z], true);
+  meshBox(scene, uvBox(220, 3, 6, 4, 2), new THREE.MeshStandardMaterial({ map: brickTex(17), color: 0xc9a080, roughness: 0.9 }), [RIS.x + 114, LY + 7.5, RIS.z], true);
+  occB.push([RIS.x - 2, -20, RIS.z - 8, RIS.x + 226, LY + 10, RIS.z + 8, 0, 1e9]);
   const OUTX = RIS.x + 220;
   meshBox(scene, uvBox(6, 3, 22, 4, 2), new THREE.MeshStandardMaterial({ map: brickTex(18), color: 0xc9a080 }), [OUTX - 3, LY + 1.5, -40], true);
   const outStream = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1, 1.2), streamMat); outStream.position.set(OUTX - 3, 2.6, RN + 0.6); scene.add(outStream);
-  const outFlow = { T: { curve: new THREE.CatmullRomCurve3([V3(RIS.x, LY + 13.6, RIS.z), V3(OUTX - 3, LY + 13.6, RIS.z), V3(OUTX - 3, LY + 4, -36), V3(OUTX - 3, LY + 3.4, -31)]), len: 250 } };
+  const outFlow = { T: { curve: new THREE.CatmullRomCurve3([V3(RIS.x + 4, LY + 9.6, RIS.z), V3(OUTX - 3, LY + 9.6, RIS.z), V3(OUTX - 3, LY + 4, -36), V3(OUTX - 3, LY + 3.4, -31)]), len: 250 } };
   outFlow.n = 26; outFlow.m = new THREE.InstancedMesh(chevGeo, flowMat, outFlow.n); outFlow.m.frustumCulled = false; scene.add(outFlow.m);
 
   // ---------------- the Embankment: wall, fill, sewer, railway, road, lamps, trees ----------------
@@ -322,7 +330,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 46; n++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 5.2), stinkMat.clone()); m.visible = false; scene.add(m); stinks.push({ m, x: -330 + rS() * 280, z: n % 2 ? -18 + rS() * 26 : -29 + rS() * 3, ph: rS(), sp: 0.35 + rS() * 0.2 }); }
   const blobs = [];
   const rB = rng(71);
-  for (let n = 0; n < 16; n++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 9), murkMat); m.rotation.x = -Math.PI / 2; m.scale.set(4 + rB() * 6, 2 + rB() * 3, 1); m.visible = false; scene.add(m); blobs.push({ m, x: 110 + rB() * 90, z: -22 + rB() * 44 }); }
+  for (let n = 0; n < 16; n++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 9), murkMat); m.rotation.x = -Math.PI / 2; m.scale.set(6 + rB() * 7, 3 + rB() * 4, 1); m.visible = false; scene.add(m); blobs.push({ m, x: 110 + rB() * 90, z: -22 + rB() * 44 }); }
   const boats = [];
   const sailMat = new THREE.MeshStandardMaterial({ color: 0xa8553a, roughness: 0.8, side: THREE.DoubleSide });
   for (let n = 0; n < 7; n++) {
@@ -419,7 +427,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const fl = (t >= wn.embk + 0.6 && t < T0(SN.gag1)) ? prog(t, wn.embk + 0.6, 0.6) : (t >= T0(SN.copes) && t < T0(SN.reveal)) ? 1 : 0;
     return { land, fl };
   };
-  const setGhost = (m, k) => { const op = lerp(1, 0.22, k); if (Math.abs(m.opacity - op) > 1e-3) { m.opacity = op; m.depthWrite = op > 0.99; m.needsUpdate = true; } };
+  const setGhost = (m, k) => { const op = lerp(1, 0.1, k); if (Math.abs(m.opacity - op) > 1e-3) { m.opacity = op; m.depthWrite = op > 0.99; m.needsUpdate = true; } };
   const interK = t => t < T0(SN.fix) ? 0 : t < T0(SN.dig) ? prog(t, T0(SN.fix) + 0.6, D(SN.fix) - 1.0, ease.inOut) : 1; // south one sliding in (S4)
   const digK = t => t < T0(SN.dig) ? 0 : prog(t, T0(SN.dig) + 0.1, D(SN.dig) - 0.3, ease.linear);           // north lines built (S5)
   const wallK = t => t < T0(SN.wall) ? 0 : prog(t, T0(SN.wall) + 0.05, 1.4, ease.out);
@@ -495,7 +503,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     chevs.forEach(c => setChevs(c, t, flowOn && (c.T !== NC || ncK(t) > 0.99) ? 1 : 0));
     setChevs(outFlow, t, t >= T0(SN.pump) && t < T0(SN.twist) ? 1.2 : 0, 0.6);
     const inTun = t >= T0(SN.slope) && t < T0(SN.pump);
-    chan.visible = inTun; tunLight.intensity = inTun ? 30 : 0;
+    chan.visible = inTun; tunLight.intensity = inTun ? 7 : 0;
     // pumping station: beam rocks, steam puffs, the column lifts
     beamPiv.rotation.z = 0.22 * Math.sin(t * 2.6); rod1.position.y = -4 + 0.9 * Math.sin(t * 2.6); flyW.rotation.z = t * 2.6;
     puffs.forEach((p, i) => { const u = (p.ph + t * 0.18) % 1; p.m.position.set(chimney.position.x + u * 14, chimney.position.y + 23 + u * 16, chimney.position.z + u * 5); p.m.scale.setScalar(1.5 + u * 5); p.m.visible = u > 0.03; });
@@ -581,7 +589,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const fA = t => lerp(1.2, 1.05, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
+  const fA = t => lerp(1.5, 0.95, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
   const camDirF = t => { const a = fA(t); return [Math.cos(a), Math.sin(a)]; };   // camera out over the river from Gus
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
   const cat = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal');
@@ -594,41 +602,41 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (!vis) { h.s.visible = false; return; }
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
-  const hookPos = cat([[-330, 2.2, -23.5], [-280, 2.6, -24], [-230, 3.0, -24.5], [-190, 3.6, -24], [-160, 4.6, -22]]);
-  const hookLook = cat([[-300, 2.6, -29], [-250, 3, -29], [-200, 3.4, -29.5], [-160, 4, -29.5], [-125, 5, -29]]);
-  const embPath = cat([[-30, 8.5, -6], [0, 12, -2], [30, 40, 10], [50, 130, 70], [40, 230, 130]]);
-  const embLook = cat([[-5, 3, -22], [20, 2.5, -24], [30, 0, -40], [10, 0, -60], [-10, 0, -70]]);
+  const hookPos = cat([[-345, 2.2, -22.2], [-295, 2.5, -22.4], [-245, 2.8, -22.6], [-195, 3.2, -22.3], [-150, 4.2, -21.5]]);
+  const hookLook = cat([[-322, 2.0, -28.5], [-272, 2.3, -29], [-222, 2.6, -29], [-172, 3.2, -29], [-128, 4.2, -28.5]]);
+  const embPath = cat([[-30, 14, -7], [0, 12, -2], [30, 40, 10], [50, 130, 70], [40, 230, 130]]);
+  const embLook = cat([[-5, 0, -23], [20, 2.5, -24], [30, 0, -40], [10, 0, -60], [-10, 0, -70]]);
   dir
     // S0 hook: skim the murky river along the north quay, under the first bridge, past pouring drains
-    .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 74 })
+    .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 80 })
     // S1 along the quay: people holding their noses, stink rising off the water
     .follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-150, -108, k), lerp(6.0, 7.5, k), lerp(-21, -23, k)], look: [lerp(-130, -92, k), lerp(5.0, 5.6, k), -31] }; }, { fov: 64 })
     // S2 over the river looking at the north bank as pipes telescope out toward the camera
     .follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-34, -8, k), lerp(9.5, 7.0, k), lerp(9, 2, k)], look: [lerp(-30, -10, k), 1, -22] }; }, { fov: 62 })
     // S3 high over the bridge: murky patches slosh back and forth with the tide
-    .follow(T0(3), (t, u) => { const k = ease.cruise(u), a = lerp(-0.5, 0.15, k); return { pos: [BR2 + Math.sin(a) * 52, lerp(30, 24, k), Math.cos(a) * 52 - 18], look: [BR2, 0, -2] }; }, { fov: 64 })
+    .follow(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(100, 128, k), lerp(16, 12, k), lerp(18, 8, k)], look: [BR2, 0, -2] }; }, { fov: 64 })
     // S4 south bank cut-away: the first intercepting sewer slides along across the old drain ends
-    .follow(T0(4), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-120, -40, k), lerp(20, 17, k), lerp(4, 10, k)], look: [lerp(-95, -10, k), 0.5, 40] }; }, { fov: 64 })
+    .follow(T0(4), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-110, -50, k), lerp(18, 15, k), lerp(24, 27, k)], look: [lerp(-90, -30, k), 0.5, 42] }; }, { fov: 64 })
     // S5-S6 high along the river: both banks' sewers are built, then everything flows east
-    .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-420, -210, k), lerp(60, 46, k), lerp(-8, 2, k)], look: [lerp(-300, -60, k), 0, -4] }; }, { fov: 66 })
+    .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-430, -255, k), lerp(17, 13, k), lerp(-11, -14, k)], look: [lerp(-398, -220, k), 0, -42] }; }, { fov: 66 })
     // S7 ride inside the north tunnel, downhill to the east
     .follow(T0(7), (t, u) => { const k = ease.cruise(u), x = lerp(-420, -350, k); return { pos: [x, sewY(x) + 0.25, -36 + 0.25 * Math.sin(t * 1.3)], look: [x + 12, sewY(x + 12) - 0.25, -36] }; }, { fov: 74 })
     // S8 the pumping station, the lift up the riser, along the raised outfall sewer
-    .follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(405, 540, k), lerp(13, 26, k), lerp(-20, -12, k)], look: [lerp(452, 620, k), lerp(9, 10, k), lerp(-58, -48, k)] }; }, { fov: 64 })
+    .follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(408, 452, k), lerp(22, 29, k), lerp(-22, -15, k)], look: [lerp(446, 482, k), lerp(6, 10, k), -64] }; }, { fov: 64 })
     // S9 the crowded north bank: wharves and warehouses right to the water; the new wall line appears
     .follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-95, -45, k), lerp(16, 11, k), lerp(-2, -6, k)], look: [lerp(-70, -20, k), 5, -34] }; }, { fov: 64 })
     // S10 low over the water alongside the rising wall; fill pours in, sewer appears inside
-    .follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-110, -55, k), lerp(5, 11, k), lerp(-5, -3, k)], look: [lerp(-80, -25, k), lerp(1.5, 1.0, k), -22] }; }, { fov: 62 })
+    .follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-110, -55, k), lerp(9, 13, k), lerp(-2, -1, k)], look: [lerp(-85, -30, k), 0, -21] }; }, { fov: 62 })
     // S11 the road, carriages and the railway tunnel with its train
-    .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-15, 25, k), lerp(13, 10, k), lerp(-3, -6, k)], look: [lerp(5, 45, k), 0.5, -24] }; }, { fov: 64 })
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-20, 15, k), lerp(18, 15, k), lerp(-6, -8, k)], look: [lerp(0, 35, k), 0, -24] }; }, { fov: 64 })
     // S12-S13 close on Gus on the parapet, slow arc
-    .follow(T0(12), (t, u) => { const k = ease.cruise(u), a = lerp(0.35, 1.25, k), Rr = lerp(2.9, 2.3, k); return { pos: [G1.x + Math.cos(a) * Rr, G1.y + lerp(0.9, 0.7, k), G1.z + Math.sin(a) * Rr], look: [G1.x, G1.y + 0.55, G1.z] }; }, { fov: 52 })
+    .follow(T0(12), (t, u) => { const k = ease.cruise(u), a = lerp(0.45, 1.75, k), Rr = lerp(3.0, 2.2, k); return { pos: [G1.x + Math.cos(a) * Rr, G1.y + lerp(1.3, 0.6, k), G1.z + Math.sin(a) * Rr], look: [G1.x, G1.y + 0.55, G1.z] }; }, { fov: 52 })
     // S14 in the construction pit, facing the tunnel end as it doubles
-    .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(PIT.x1 - 3, PIT.x1 - 9, k), lerp(1.6, 1.0, k), PZ + lerp(-3.5, 2.5, k)], look: [PIT.x0 + 13, PCY + 0.4, PZ] }; }, { fov: 66 })
+    .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(PIT.x1 - 4, PIT.x1 - 12, k), lerp(1.2, 0.0, k), PZ + lerp(-4, 3, k)], look: [PIT.x0 + 13, PCY + 0.6, PZ] }; }, { fov: 70 })
     // S15-S16 along the Embankment today (sewer flowing in the cut-away), then up over the whole city
     .follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: embPath.getPoint(k).toArray(), look: embLook.getPoint(k).toArray() }; }, { fov: 62 })
     // S17 golden hour sweep along the Embankment from the river
-    .follow(T0(17), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-140, -70, k), lerp(12, 9, k), lerp(9, 3, k)], look: [lerp(-95, -20, k), 5, -20] }; }, { fov: 60 })
+    .follow(T0(17), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-155, -50, k), lerp(12, 8, k), lerp(9, 3, k)], look: [lerp(-110, 0, k), 5, -20] }; }, { fov: 60 })
     // S18 Gus on the parapet, camera gliding toward him from over the river
     .follow(T0(18), (t, u) => {
       const d = lerp(8.75, 8.45, clamp((t - T0(18)) / (END - T0(18)))), cy = GF.y + 2.35;
