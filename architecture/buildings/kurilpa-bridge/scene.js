@@ -304,7 +304,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (const [dx, dz] of [[-1.4, -0.7], [1.4, -0.7], [-1.4, 0.7], [1.4, 0.7]]) kit.box(table, [0.12, TY - LY - 0.1, 0.12], 0x7a5e40, [TB.x + dx, LY, TB.z + dz]);
   for (const s of [-1, 1]) kit.box(table, [3.4, 0.08, 0.4], 0x9a7a55, [TB.x, LY + 0.42, TB.z + s * 1.35]);
   occB.push([TB.x - 1.9, -10, TB.z - 1.8, TB.x + 1.9, TY + 0.2, TB.z + 1.8, 0, 1e9]);
-  const MC = V3(TB.x - 0.55, TY, TB.z - 0.1), MR = 0.62, MH = 1.45;
+  const MC = V3(TB.x - 0.55, TY, TB.z - 0.35), MR = 0.62, MH = 1.45;
   const MP = prismPts(MC.x, TY, MC.z, MR, MH, 0.4);
   const strutM = new THREE.MeshStandardMaterial({ color: 0xe2523c, roughness: 0.5 });
   const mStruts = [0, 1, 2].map(i => mkRod(table, 0.045, strutM, true));
@@ -394,8 +394,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (on) {
       if (!saved) saved = { bg: scene.background, fog: scene.fog.color.clone(), hemi: hemi.intensity, sun: sun.intensity };
       scene.background = nightTex; scene.fog.color.set(0x1b2040); hemi.intensity = 0.32; sun.intensity = 0.15;
-      mastMats.forEach((m, i) => { m.emissive.setHSL(((t * 0.12 + i * 0.22) % 1), 0.85, 0.5); m.emissiveIntensity = 0.9; });
-      sparMat.emissive.setHSL((t * 0.12 + 0.6) % 1, 0.8, 0.5); sparMat.emissiveIntensity = 0.8;
+      mastMats.forEach((m, i) => { m.emissive.setHSL(((t * 0.45 + i * 0.22) % 1), 0.85, 0.5); m.emissiveIntensity = 0.9; });
+      sparMat.emissive.setHSL((t * 0.45 + 0.6) % 1, 0.8, 0.5); sparMat.emissiveIntensity = 0.8;
       panelMat.emissive.set(0xffc98a); panelMat.emissiveIntensity = 0.35;
       lightStripMat.emissive.set(0xfff0c0); lightStripMat.emissiveIntensity = 1.5;
       thinMat.emissive.set(0x5a4a80); cableMat.emissive.set(0x4a3a70);
@@ -411,7 +411,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const GG = T0(SN.gag1), GD = D(SN.gag1), G2 = T0(SN.gag2), G2D = D(SN.gag2);
   const canX = t => lerp(-62, -30, ease.cruise(clamp((t - T0(SN.canopy)) / (T0(SN.night) - T0(SN.canopy)))));
   const GF = V3(-22, DECK, 0.9);                          // Gus final spot on the deck
-  const gusHome = V3(TB.x - 0.5, TY, TB.z + 1.35);       // gag: Gus on the table, model to his -z side
+  const gusHome = V3(TB.x - 0.5, TY, TB.z + 0.6);       // gag: Gus on the table, model to his -z side
   let lastCab = '';
   on(t => {
     const gold = prog(t, T0(SN.reveal) - 0.3, 1.4);
@@ -593,7 +593,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }));
   const hookPos = cat([[-470, 70, -2], [-380, 46, 3], [-290, 26, -3], [-215, 14, 2], [-178, 9, 0]]);
   const hookLook = cat([[-380, 40, 0], [-290, 22, 0], [-200, 12, 0], [-140, 8, -10], [-60, 6, -20]]);
-  const fly14 = cat([[-210, 24, -34], [-120, 22, -36], [-20, 24, -38], [70, 30, -44], [130, 52, -80]]);
+  const fly14 = cat([[-165, 22, -32], [-100, 22, -36], [-20, 24, -38], [70, 30, -44], [130, 52, -80]]);
   const look14 = cat([[-150, 14, 0], [-60, 14, 0], [30, 14, 0], [100, 16, 0], [-10, 16, 0]]);
   dir
     // S0 hook: dive down the city street between towers toward the river
@@ -605,7 +605,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S3 climb up beside the growing tensegrity sculpture
     .follow(T0(3), (t, u) => { const a = lerp(-0.9, 0.3, u), R = lerp(8.5, 7, u), y = lerp(LY + 3, SC_TOP - 2, ease.cruise(u)); return { pos: [SC.x + Math.sin(a) * R, y, SC.z + Math.cos(a) * R], look: [SC.x, y + 1.5, SC.z] }; }, { fov: 60 })
     // S4-S5 orbit the straw-and-band model on the picnic table
-    .follow(T0(4), (t, u) => { const a = lerp(1.15, 2.6, u), R = lerp(3.0, 2.5, u); return { pos: [MC.x + Math.sin(a) * R, TY + lerp(1.05, 0.8, u), MC.z + Math.cos(a) * R], look: [MC.x, TY + 0.72, MC.z] }; }, { fov: 52 })
+    .follow(T0(4), (t, u) => { const a = lerp(1.0, 3.3, u), R = lerp(3.0, 2.4, u); return { pos: [MC.x + Math.sin(a) * R, TY + lerp(1.05, 0.8, u), MC.z + Math.cos(a) * R], look: [MC.x, TY + 0.72, MC.z] }; }, { fov: 52 })
     // S6 fly along the river side while the masts pop up, climbing at the end
     .follow(T0(6), (t, u) => { const k = ease.cruise(u), x = lerp(-175, 95, k); return { pos: [x, lerp(14, 34, k * k), lerp(-40, -36, k)], look: [x + 26, lerp(16, 26, k), 0] }; }, { fov: 64 })
     // S7 on the deck, looking up at the tallest mast as it tips
@@ -615,15 +615,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S9 slide past a floating spar, outboard
     .follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [sp.c.x + lerp(-6, 3, k), sp.c.y + lerp(1.6, 0.4, k), sp.c.z - lerp(6, 5, k) * (sp.side < 0 ? 1 : -1)], look: [sp.c.x + lerp(-1, 1, k), sp.c.y + 0.5, sp.c.z] }; }, { fov: 60 })
     // S10-S11 Gus and the model, low at table height
-    .follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [TB.x + lerp(4.4, 3.9, k), TY + lerp(0.8, 0.65, k), TB.z + lerp(1.0, 0.4, k)], look: [TB.x - 0.3, TY + 0.7, TB.z + 0.6] }; }, { fov: 50 })
+    .follow(T0(10), (t, u) => { const k = ease.cruise(u), a = lerp(1.25, 1.75, k), R = lerp(4.6, 3.7, k), c = V3(TB.x - 0.3, TY + 0.7, TB.z + 0.6); return { pos: [c.x + Math.sin(a) * R, TY + lerp(1.0, 1.2, k), c.z + Math.cos(a) * R], look: c.toArray() }; }, { fov: 50 })
+    // S11 swing round to the other side as the model springs back up
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u), a = lerp(2.0, 2.55, k), R = lerp(4.0, 3.2, k), c = V3(TB.x - 0.35, TY + 0.75, TB.z + 0.2); return { pos: [c.x + Math.sin(a) * R, TY + lerp(0.55, 0.8, k), c.z + Math.cos(a) * R], look: c.toArray() }; }, { fov: 50 })
     // S12 walk the deck as the shade panels drop in overhead
     .follow(T0(12), (t, u) => { const x = canX(t); return { pos: [x, DECK + 2.75, lerp(-0.4, 0.4, u)], look: [x + 20, DECK + 4.6, 0.5] }; }, { fov: 70 })
     // S13 night: arc around a cluster
-    .follow(T0(13), (t, u) => { const a = lerp(2.4, 3.3, u), R = lerp(42, 34, u); return { pos: [64 + Math.sin(a) * R, DECK + lerp(14, 8, u), -Math.cos(a) * R], look: [64, DECK + 9, 0] }; }, { fov: 64 })
+    .follow(T0(13), (t, u) => { const a = lerp(2.2, 3.6, u), R = lerp(30, 24, u); return { pos: [64 + Math.sin(a) * R, DECK + lerp(15, 6, u), -Math.cos(a) * R], look: [64, DECK + 10, 0] }; }, { fov: 66 })
     // S14 the long fly-along, then rise to the skyline
     .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: fly14.getPoint(k).toArray(), look: look14.getPoint(k).toArray() }; }, { fov: 62 })
     // S15 golden hour hero orbit around the city-side cluster
-    .follow(T0(15), (t, u) => { const a = lerp(0.6, 1.1, u), R = lerp(58, 48, u); return { pos: [-64 - Math.sin(a) * R, lerp(7, 15, u), -Math.cos(a) * R], look: [-80, DECK + 12, 0] }; }, { fov: 62 })
+    .follow(T0(15), (t, u) => { const a = lerp(0.55, 1.05, u), R = lerp(40, 32, u); return { pos: [-64 - Math.sin(a) * R, lerp(9, 17, u), -Math.cos(a) * R], look: [-72, DECK + 11, 0] }; }, { fov: 62 })
     // S16 Gus on the deck, camera gliding toward him
     .follow(T0(16), (t, u) => {
       const d = lerp(8.75, 8.45, clamp((t - T0(16)) / (END - T0(16)))), cy = GF.y + 2.35;

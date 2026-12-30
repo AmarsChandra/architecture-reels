@@ -1,0 +1,19 @@
+{
+ "building": "Tietgen Dormitory (Tietgenkollegiet)",
+ "city": "Copenhagen",
+ "year": 2006,
+ "facts": [
+  {"claim": "Student residence in the Orestad district of Copenhagen, Denmark; construction began 2005, completed 2006", "value": 2006, "source": "https://www.archdaily.com/474237/tietgen-dormitory-lundgaard-and-tranberg-architects"},
+  {"claim": "Circular (cylindrical) building of seven storeys around a round inner courtyard", "value": 7, "source": "https://en.wikipedia.org/wiki/Tietgenkollegiet"},
+  {"claim": "360 student rooms", "value": 360, "source": "https://lex.dk/Tietgenkollegiet"},
+  {"claim": "Rooms are arranged in groups of 12, each group sharing one kitchen", "value": 12, "source": "https://uniavisen.dk/en/dorms-disclosed-tietgenkollegiet/"},
+  {"claim": "Five sections on each of the six residential floors give 30 kitchens (and 30 common rooms open to all residents)", "value": 30, "source": "https://uniavisen.dk/en/dorms-disclosed-tietgenkollegiet/"},
+  {"claim": "Derived check: 30 kitchen groups x 12 rooms = 360 rooms", "value": 360, "derived": true, "source": "derived from the two facts above"},
+  {"claim": "Five vertical sections cut the ring and act as passages from the outside into the central courtyard", "value": 5, "source": "https://en.wikipedia.org/wiki/Tietgenkollegiet"},
+  {"claim": "Private rooms face outward to the surrounding city; kitchens and common rooms are on the inner side facing the courtyard", "source": "https://dac.dk/en/magazine/places/tietgenkollegiet-289"},
+  {"claim": "Shared kitchen/common rooms are staggered stacked boxes cantilevering into the courtyard by different amounts, giving a jagged inner facade", "source": "https://projects.arch.chalmers.se/wp-content/uploads/2022/02/ARK079_Group4_Tietgenkollegiet.pdf"},
+  {"claim": "The courtyard, around which all common areas are located, reinforces the idea of community", "source": "https://e-architect.com/copenhagen/lundgaard-tranberg-housing"},
+  {"claim": "Outer facade of tombac (a copper-coloured copper-zinc alloy) with oak and glass sliding screens", "source": "https://inspiration.detail.de/student-hall-of-residence-in-copenhagen-103608.html"},
+  {"claim": "Ground floor holds shared facilities including bicycle parking", "source": "https://old.designcurial.com/news/tietgen-residence-hall-by-lundgaard-tranberg-in-denmark/"}
+ ]
+}

@@ -1,6 +1,6 @@
 # All videos
 
-552 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+553 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -77,6 +77,7 @@
 | [Canal du Midi](videos/canal-du-midi.mp4) | southern France (Toulouse to the Étang de Thau) | 1681 | 79 s | [source](buildings/canal-du-midi/) |
 | [Canton Tower](videos/canton-tower.mp4) | Guangzhou | 2010 | 78 s | [source](buildings/canton-tower/) |
 | [Capital Gate](videos/capital-gate.mp4) | Abu Dhabi | 2011 | 76 s | [source](buildings/capital-gate/) |
+| [Caral (Sacred City of Caral-Supe)](videos/caral-peru.mp4) | Supe valley, Barranca province, Lima region, Peru | organised city from c. 2600 BC; valley settled by c. 3000 BC | 82 s | [source](buildings/caral-peru/) |
 | [Casa Batlló](videos/casa-batllo.mp4) | Barcelona, Spain | 1906 | 67 s | [source](buildings/casa-batllo/) |
 | [Casa da Música](videos/casa-da-musica.mp4) | Porto | 2005 | 79 s | [source](buildings/casa-da-musica/) |
 | [Casa do Penedo (Stone House)](videos/casa-do-penedo.mp4) | Fafe / Celorico de Basto, northern Portugal | 1974 | 65 s | [source](buildings/casa-do-penedo/) |

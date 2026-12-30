@@ -67,11 +67,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- the hill ----------------
   const PLAT = 52, HR = 200, HD = 25;
   const hillY = (x, z) => { const r = Math.hypot(x, z); if (r <= PLAT) return 0; if (r >= HR) return -HD; const u = (r - PLAT) / (HR - PLAT); return -HD * u * u * (3 - 2 * u); };
-  { const pts = []; for (let r = 0; r <= HR + 0.1; r += 4) pts.push(new THREE.Vector2(r, hillY(r, 0))); pts.push(new THREE.Vector2(HR + 30, -HD - 0.3));
+  { const pts = []; for (let r = 0; r <= HR + 0.1; r += 4) pts.push(new THREE.Vector2(r, hillY(r, 0))); pts.push(new THREE.Vector2(HR + 30, -HD - 0.3)); pts.reverse();
     const g = new THREE.LatheGeometry(pts, 96); const col = [], pa = g.attributes.position, hr = rng(4);
-    for (let i = 0; i < pa.count; i++) { const y = pa.getY(i), k = clamp(-y / HD), n = hr() * 0.08; col.push(0.48 + 0.1 * k + n, 0.66 + 0.04 * k + n, 0.32 + n * 0.5); }
+    for (let i = 0; i < pa.count; i++) { const y = pa.getY(i), k = clamp(-y / HD), n = hr() * 0.08; col.push(0.92 + 0.08 * k + n, 0.95 + n, 0.85 + n); }
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
-    const hill = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true })); hill.receiveShadow = true; scene.add(hill); }
+    { const uv = g.attributes.uv; for (let i = 0; i < pa.count; i++) uv.setXY(i, pa.getX(i) / 7, pa.getZ(i) / 7); }
+    const ht = grassTex(23, false); ht.repeat.set(1, 1);
+    const hill = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: ht, vertexColors: true, roughness: 1, flatShading: true })); hill.receiveShadow = true; scene.add(hill); }
   { const lt = grassTex(7); lt.repeat.set(14, 14);
     const lawn = new THREE.Mesh(new THREE.CircleGeometry(PLAT - 0.5, 64), new THREE.MeshStandardMaterial({ map: lt, roughness: 1 })); lawn.rotation.x = -Math.PI / 2; lawn.position.y = 0.03; lawn.receiveShadow = true; scene.add(lawn); }
   // farmland plain
@@ -94,12 +96,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     const m = new THREE.Mesh(g, gravelMat); m.receiveShadow = true; scene.add(m); }
   // vineyard rows on the south slope (run downhill along z; a clear aisle at x = 0 for the hook)
-  { const L = [], P = [], vr = rng(12);
+  { const L = [], P = [], SO = [], GR = [], vr = rng(12);
     for (let x = -37.5; x <= 37.5; x += 3) { if (Math.abs(x - ROADX) < 4.5) continue;
       for (let z = 58; z < 196; z += 2) { const y0 = hillY(x, z - 1), y1 = hillY(x, z + 1), y = (y0 + y1) / 2, sl = Math.atan2(y0 - y1, 2);
         L.push({ p: [x, y + 0.75, z], s: [0.55 + vr() * 0.2, 1.0 + vr() * 0.3, 2.05], rx: -sl, c: [0x6f9a3e, 0x7fa848, 0x5e8a36][Math.floor(vr() * 3)] });
-        if (Math.round(z) % 6 === 0) P.push({ p: [x, y + 0.7, z + 1], s: [0.12, 1.4, 0.12], c: 0x6b5236 }); } }
-    instBoxes(scene, kit.mat(0xffffff, { roughness: 1, flatShading: true }), L); instBoxes(scene, kit.mat(0xffffff), P, false); }
+        SO.push({ p: [x, y + 0.04, z], s: [1.5, 0.06, 2.05], rx: -sl, c: [0x8a6a48, 0x7a5a3a, 0x9a7a52][Math.floor(vr() * 3)] });
+        for (const q of [-1, 1]) if (vr() < 0.7) GR.push({ p: [x + q * 0.36, y + 0.35 + vr() * 0.5, z - 0.8 + vr() * 1.6], s: [0.22, 0.3, 0.22], c: [0x4a2a5a, 0x5a3468, 0x3a2248][Math.floor(vr() * 3)] });
+        if (Math.round(z) % 4 === 0) P.push({ p: [x, y + 0.75, z + 1], s: [0.14, 1.5, 0.14], c: 0x5b4226 }); } }
+    const vt = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = rng(5); g.fillStyle = '#dfe8cf'; g.fillRect(0, 0, 64, 64);
+      for (let k = 0; k < 90; k++) { const v = r(); g.fillStyle = v < 0.5 ? 'rgba(40,70,20,0.55)' : 'rgba(255,255,220,0.5)'; g.beginPath(); g.arc(r() * 64, r() * 64, 2 + r() * 4, 0, 7); g.fill(); }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    instBoxes(scene, new THREE.MeshStandardMaterial({ map: vt, roughness: 1, flatShading: true }), L); instBoxes(scene, kit.mat(0xffffff), P, false);
+    instBoxes(scene, kit.mat(0xffffff, { roughness: 1 }), SO, false); instBoxes(scene, kit.mat(0xffffff, { roughness: 0.6 }), GR, false); }
   // cypresses and round trees: plateau rim (between the porch axes, before and after the turn), roadside, plain
   const cypGeo = new THREE.ConeGeometry(1, 1, 7);
   const cypress = (x, z, h = 11, parent = scene) => { const m = new THREE.Mesh(cypGeo, cypMat); m.scale.set(h * 0.13, h, h * 0.13); m.position.set(x, hillY(x, z) + h / 2 - 0.3, z); m.castShadow = true; parent.add(m); return m; };
@@ -451,8 +459,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // =====================================================================
   dir = withFollow(new Director(camera));
   // S0 hook: rush up the vineyard aisle onto the empty hilltop
-  dir.follow(0, (t, u) => { const k = 0.45 * u + 0.55 * ease.out(u); const z = lerp(182, 30, k), y = hillY(0, z) + 1.3 + 7 * prog(u, 0.72, 0.28), x = 0.35 * Math.sin(t * 2.2);
-    const lz = z - 14; return { pos: [x, y, z], look: [-x, hillY(0, lz) + 1.0 + 2 * prog(u, 0.7, 0.3), lz] }; });
+  dir.follow(0, (t, u) => { const T1 = T0(1), tb = 3.05, zb = 200 - 48 * tb; const z = t < tb ? 200 - 48 * t : lerp(zb, 28, ease.out(clamp((t - tb) / (T1 - tb))) * 0.75 + 0.25 * clamp((t - tb) / (T1 - tb))), y = hillY(0, z) + 1.3 + 7 * prog(t, tb, T1 - tb), x = 0.35 * Math.sin(t * 2.2);
+    const lz = z - 10; return { pos: [x, y, z], look: [-x, hillY(0, lz) + 0.3 + 2.5 * prog(t, 3.2, 1.6), lz] }; });
   // S1 sweep along the rim: river (south) round to the city (north-west)
   dir.follow(T0(1), (t, u) => { const k = ease.inOut(u); const a = lerp(1.05, 3.6, k); const r = lerp(34, 42, u);
     const p = [Math.cos(a - 0.35) * r, 4.5 + 2 * u, Math.sin(a - 0.35) * r]; return { pos: p, look: [Math.cos(a) * 420, -30, Math.sin(a) * 420] }; });
