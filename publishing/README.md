@@ -2,7 +2,7 @@
 
 This publisher schedules existing finished videos from the four sections to four YouTube channels. It runs on GitHub's servers, so the laptop can be off after the videos have been pushed. No paid scheduling connector or running AI session is required.
 
-**Current status: prepared, not connected.** All four channels start disabled. No video can upload until its destination is configured, the channel is authorized, and the repository variable `YOUTUBE_PUBLISHING_ENABLED` is `true`.
+**Current status: first YouTube Studio batch scheduled; automatic GitHub uploads not connected yet.** Each of the architecture and music-map channels has three scheduled releases per day on December 31, 2026 and January 1–2, 2027, at 09:00, 14:00, and 19:00 America/New_York. These uploads will publish through YouTube even with the laptop off. All four channels remain disabled in the API publisher until OAuth authorization is installed and `YOUTUBE_PUBLISHING_ENABLED` is `true`. The Google account currently needs to accept the first-time Google Cloud terms before API setup can continue.
 
 Architecture captions are approved. Architecture videos go to [@GusArchitecture](https://www.youtube.com/@GusArchitecture), channel `UCyrj3OQavTQvvmLHX9r5HAg`. Music-map videos go to [@MusicMapFM](https://www.youtube.com/channel/UCb3aMCsyHU26-320pHs7lhg); its captions are approved too. Music-map titles use Artist — Song Title from track metadata, with captions kept as descriptions. Channel authorization is still needed before publishing.
 
@@ -79,6 +79,8 @@ When ready, change:
 This adds future queue slots; it does not alter videos already scheduled in YouTube. The timezone follows daylight saving automatically.
 
 ## State and interrupted uploads
+
+The initial batch is recorded in the state branch, including the two architecture videos that were already public. One globally blocked music clip (13th Floor Elevators — You're Gonna Miss Me) was held private and replaced in its December 31 14:00 slot by A Tribe Called Quest — Electric Relaxation. The a-ha clip is restricted in Belarus and Russia; Electric Relaxation is restricted in Russia. Other scheduled clips currently show no worldwide block.
 
 The separate `youtube-publishing-state` branch contains `publishing-state.json`, with video paths, source blob IDs, destination channel IDs, publication times, and YouTube video IDs. It contains no authorization data. The publisher creates that branch only during execution; preview never creates it.
 

@@ -17,7 +17,7 @@
       "token_env": "YOUTUBE_ARCHITECTURE_TOKEN",
       "video_prefix": "architecture/videos/",
       "category_id": "27",
-      "made_for_kids": null,
+      "made_for_kids": false,
       "default_description": "Architecture explained with Gus the pigeon. #architecture #engineering #Shorts",
       "channel_url": "https://www.youtube.com/@GusArchitecture",
       "title_source": "building",
@@ -31,7 +31,7 @@
       "token_env": "YOUTUBE_MUSIC_MAP_TOKEN",
       "video_prefix": "music-map/videos/",
       "category_id": "10",
-      "made_for_kids": null,
+      "made_for_kids": false,
       "default_description": "Discover music by navigating the music map. #musicdiscovery #Shorts",
       "channel_url": "https://www.youtube.com/channel/UCb3aMCsyHU26-320pHs7lhg",
       "title_source": "track"
