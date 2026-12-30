@@ -1,0 +1,23 @@
+{
+  "title": "My People",
+  "artist": "The Presets",
+  "label": "Modular",
+  "year": "2008",
+  "genre": "Synth-pop",
+  "country": "Australia",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4095908",
+  "video_url": "",
+  "_deezer_genres": [
+    "Dance"
+  ],
+  "_deezer_release_date": "2009-05-29",
+  "target": [
+    72,
+    1429
+  ]
+}
