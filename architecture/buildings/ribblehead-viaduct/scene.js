@@ -201,7 +201,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const z = r() * 40; for (const sg of [-1, 1]) if (r() < 0.6) list.push({ p: [sg * 29.97, y, z], s: [0.12, sz * 0.6, sz * (1 + r())], rx: (r() - 0.5) * 0.6, c }); } }
     inst(dio, kit.mat(0xffffff), list, boxG, false); }
   const shaftCol = [L_TURF, L_PEAT, L_CLAY].map(L => ({ L, m: layBox(-SHW, SHW, -SHD, 0, L) }));
-  const dioHeath = []; { const r = rng(8); for (let i = 0; i < 2400; i++) { const x = -160 + r() * 320, z = -160 + r() * 200; if (z > -1 && Math.abs(x) < 32) continue; if (z > -2 && z < 41 && Math.abs(x) < 31) continue; const s = 0.5 + r() * 0.9; dioHeath.push({ p: [x, 0.12 * s, z], s: [s * 1.1, s * 0.5, s], r: r() * 3, c: [0x6b4f5e, 0x5d6a3a, 0x8a7a4a][i % 3] }); } inst(dio, kit.mat(0xffffff), dioHeath, new THREE.IcosahedronGeometry(1, 0)); }
+  const dioHeath = []; { const r = rng(8); for (let i = 0; i < 5400; i++) { const x = i < 2400 ? -160 + r() * 320 : -45 + r() * 90, z = i < 2400 ? -160 + r() * 200 : -45 + r() * 44; if (z > -1 && Math.abs(x) < 32) continue; if (z > -2 && z < 41 && Math.abs(x) < 31) continue; const s = 0.5 + r() * 0.9; dioHeath.push({ p: [x, 0.12 * s, z], s: [s * 1.1, s * 0.5, s], r: r() * 3, c: [0x6b4f5e, 0x5d6a3a, 0x8a7a4a][i % 3] }); } inst(dio, kit.mat(0xffffff), dioHeath, new THREE.IcosahedronGeometry(1, 0)); }
   { const r = rng(2); const st = []; for (let i = 0; i < 60; i++) { const x = -29 + r() * 58, z = 1 + r() * 38; st.push({ p: [x, -13, z], s: [0.5 + r(), 0.3, 0.5 + r()], r: r() * 3, c: 0x7f7d76 }); } inst(dio, kit.mat(0xffffff), st, new THREE.DodecahedronGeometry(1, 0)); }
   // naive pier standing on the peat (S4)
   const naive = new THREE.Group(); naive.position.set(0, 0, -SHD / 2); dio.add(naive);
@@ -513,7 +513,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(3), (t, u) => ({ pos: clampCam([lerp(-12, -70, u), lerp(6, 48, u), lerp(30, 160, u)]), look: [lerp(-5, 0, u), lerp(18, 22, u), 0] }));
   // S4-S5: trench face; pier leans, then the shaft is dug to rock
   dir.follow(T0(4), (t, u) => {
-    if (t < T0(5)) { const k = (t - T0(4)) / D(4); return { pos: [DX + lerp(-17, 4, k), lerp(-1, 2, k), lerp(15, 11, k)], look: [DX + lerp(-4, 0, k), lerp(4, 3, k), lerp(-4, -2, k)] }; }
+    if (t < T0(5)) { const k = (t - T0(4)) / D(4); return { pos: [DX + lerp(-21, 4, k), lerp(-3, 2, k), lerp(12.5, 11, k)], look: [DX + lerp(-6, 0, k), lerp(2.2, 3, k), lerp(-4, -2, k)] }; }
     const k = (t - T0(5)) / D(5); return { pos: [DX + lerp(4, 13, k), lerp(2, -5, k), lerp(11, 13, k)], look: [DX + lerp(0, 2, k), lerp(3, -4.5, k), -2] }; });
   // S6: the pier climbs out of the shaft; camera tilts up with it
   dir.follow(T0(6), (t, u) => ({ pos: [DX + lerp(13, -11, u), lerp(-7, 7, u), lerp(14, 20, u)], look: [DX, lerp(-5, 7, u), -3] }));
