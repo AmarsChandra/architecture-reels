@@ -1,0 +1,25 @@
+{
+  "title": "Lay in a Shimmer",
+  "artist": "Pantha Du Prince",
+  "label": "Rough Trade",
+  "year": "2010",
+  "genre": "Downtempo",
+  "country": "Germany",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3864805331",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro",
+    "Dance",
+    "Disco"
+  ],
+  "_deezer_release_date": "2010-02-08",
+  "target": [
+    4596,
+    2399
+  ]
+}
