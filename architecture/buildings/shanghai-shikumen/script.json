@@ -1,0 +1,87 @@
+{
+ "slug": "shanghai-shikumen",
+ "title": "How Shanghai's shikumen lane houses were designed",
+ "sentences": [
+  {
+   "text": "Your brief: fit a courtyard house into a crowded port city with almost no land.",
+   "visual": "fast low run down a packed street past shops, people and bikes, swooping up over tight rooftops toward the harbour; NO LAND label"
+  },
+  {
+   "text": "So you start simple: a roomy country home, with rooms wrapped around a big yard.",
+   "visual": "a wide rural courtyard house pops up on green fields, rooms around a big yard; COUNTRY HOUSE label"
+  },
+  {
+   "text": "Small problem. City land is pricey, and this would swallow a whole block.",
+   "visual": "the big courtyard house drops into the empty city plot and fills it edge to edge; PRICEY LAND label"
+  },
+  {
+   "text": "Easy fix. Squeeze it into one slice, about four metres wide and two storeys tall.",
+   "visual": "the house squashes sideways into a thin two-storey unit; about 4 M WIDE and 2 STOREYS labels"
+  },
+  {
+   "text": "Then copy it side by side, row after row, like a Western terrace.",
+   "visual": "copies pop in shoulder to shoulder along the plot, then more rows; ROW AFTER ROW label"
+  },
+  {
+   "text": "But keep a tiny front courtyard, the tianjing, open to the sky.",
+   "say": "But keep a tiny front courtyard, the tee-en-jing, open to the sky.",
+   "visual": "camera drops into the small front yard of one unit, sunlight pours in, potted plant; TIANJING label"
+  },
+  {
+   "text": "Guarding it: a heavy black door in a stone frame. That's the shikumen, the stone gate.",
+   "say": "Guarding it: a heavy black door in a stone frame. That's the shir-koo-men, the stone gate.",
+   "visual": "stone gate frame rises around the black double doors, which swing shut; STONE GATE label"
+  },
+  {
+   "text": "Trouble is, doors on a busy street mean noise and strangers on your doorstep.",
+   "visual": "rows facing the outer street, traffic noise rings pulse, crowds stream past the doors; NOISE! label"
+  },
+  {
+   "text": "Here's the twist. Turn the rows to face each other across narrow branch lanes.",
+   "visual": "the rows slide and turn so fronts face each other across thin branch lanes; BRANCH LANES label"
+  },
+  {
+   "text": "Branch lanes feed one main lane, and its single arched gateway shuts out the noisy street.",
+   "visual": "main lane runs through the block, an arched gateway building rises on the street, camera glides through as noise rings shrink away; ONE GATEWAY then QUIET labels"
+  },
+  {
+   "text": "By the eighteen-sixties, lanes like this were spreading, and later ones rose to three storeys.",
+   "visual": "rising view as neighbouring blocks fill with lane houses, then rows grow a third storey; 1860s then 3 STOREYS labels"
+  },
+  {
+   "text": "Families split each house into rooms and rented out almost every corner.",
+   "visual": "cutaway of one house: partitions slide in, rooms fill with different families; MANY FAMILIES label"
+  },
+  {
+   "text": "Now the fun part. The tiny room above the kitchen, the tingzijian, went cheap to writers.",
+   "say": "Now the fun part. The tiny room above the kitchen, the ting-zuh-jee-en, went cheap to writers.",
+   "visual": "cutaway of the back: steaming kitchen below, tiny room above with a writer at a typewriter; TINGZIJIAN label"
+  },
+  {
+   "text": "Meanwhile, Gus hops onto a writer's desk and pecks out a whole page.",
+   "visual": "Gus lands on the desk and pecks the keys fast, the page rolls up"
+  },
+  {
+   "text": "The writer reads it, nods slowly, and puts it first in his novel.",
+   "visual": "writer holds the page, nods, slips it onto the top of his manuscript pile; bubble Chapter one!"
+  },
+  {
+   "text": "Tiny rooms turned the lanes into living rooms: laundry poles, cooking and chatter.",
+   "visual": "lane life: bamboo laundry poles overhead, neighbours on stools, little stoves steaming, kids playing; SHARED LIVING ROOM label"
+  },
+  {
+   "text": "For the grand finale: at their peak, reportedly about nine thousand lane neighbourhoods housed over half the city.",
+   "visual": "camera rises over a sea of lane-house roofs across the city; about 9,000 LANES and MORE THAN HALF labels"
+  },
+  {
+   "text": "And that, my friend, is how you design shikumen lane houses in Shanghai.",
+   "say": "And that, my friend, is how you design shir-koo-men lane houses in Shanghai.",
+   "visual": "golden hour sweep over the lane block and arched gateway, title SHIKUMEN LANE HOUSES"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus in the main lane, three-quarter view, lane and gateways receding behind, Next? bubble"
+  }
+ ]
+}
