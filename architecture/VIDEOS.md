@@ -1,6 +1,6 @@
 # All videos
 
-562 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+563 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -24,6 +24,7 @@
 | [Aldar Headquarters](videos/aldar-headquarters.mp4) | Abu Dhabi, UAE | 2010 | 65 s | [source](buildings/aldar-headquarters/) |
 | [Alhambra](videos/alhambra.mp4) | Granada | 1238 | 80 s | [source](buildings/alhambra/) |
 | [Amphibious houses at Maasbommel](videos/maasbommel-amphibious-houses.mp4) | Maasbommel (Gelderland), on the river Maas / Meuse | 2005 | 82 s | [source](buildings/maasbommel-amphibious-houses/) |
+| [Ancient Theatre of Epidaurus](videos/theatre-of-epidaurus.mp4) | Epidaurus, Argolis, Greece (west slope of Mount Kynortion) | late 4th century BC (c. 340-300 BC); upper tier added later | 84 s | [source](buildings/theatre-of-epidaurus/) |
 | [Angkor Wat](videos/angkor-wat.mp4) | Siem Reap | c. 1113-1150 | 79 s | [source](buildings/angkor-wat/) |
 | [Anji Bridge (Zhaozhou Bridge)](videos/anji-bridge.mp4) | Zhao County, Hebei | 605 | 79 s | [source](buildings/anji-bridge/) |
 | [Aqua Tower](videos/aqua-tower-chicago.mp4) | Chicago (Lakeshore East), Illinois, USA | 2009 | 80 s | [source](buildings/aqua-tower-chicago/) |

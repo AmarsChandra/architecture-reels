@@ -1,0 +1,19 @@
+{
+ "building": "VIA 57 West",
+ "city": "New York (Manhattan)",
+ "year": 2016,
+ "facts": [
+  {"claim": "Residential building at West 57th Street on the Hudson River waterfront in Manhattan, New York", "value": 57, "source": "https://www.archdaily.com/794950/via-57-west-big"},
+  {"claim": "709 residential units", "value": 709, "source": "https://archello.com/project/via-57-west"},
+  {"claim": "Peak at the north-east corner reaches 467 ft, about 142 m", "value": 142, "source": "https://www.langan.com/email-links/beneath-hyperbolic-paraboloid"},
+  {"claim": "Completed / opened in 2016", "value": 2016, "source": "https://www.architectmagazine.com/project-gallery/via-57-west-6589"},
+  {"claim": "Described as a 'courtscraper': a hybrid of the European perimeter (courtyard) block and the Manhattan high-rise, combining the compactness of a courtyard building with the views of a skyscraper", "source": "https://www.archdaily.com/794950/via-57-west-big"},
+  {"claim": "Three corners of the block are kept low and the north-east corner is lifted, i.e. one raised corner of four", "value": 3, "source": "https://www.architectmagazine.com/project-gallery/via-57-west-6589"},
+  {"claim": "Lifting the north-east corner keeps the views of the neighbouring tower behind it toward the Hudson River", "source": "https://www.archdaily.com/794950/via-57-west-big"},
+  {"claim": "Lowering the corners opens the courtyard toward the Hudson and brings low western sun deep into the block", "source": "https://www.architectmagazine.com/project-gallery/via-57-west-6589"},
+  {"claim": "The sloped south-west face is a hyperbolic paraboloid (a warped surface); architects and engineers also call the form a tetrahedron", "source": "https://hyperallergic.com/unlocking-the-mysteries-of-manhattans-new-pyramid"},
+  {"claim": "Terraces are carved into the sloped facade; apartments overlooking the courtyard have private balconies or terraces", "source": "https://www.architecturalrecord.com/articles/11860-via-57-west-by-bjarke-ingels-group"},
+  {"claim": "Central garden courtyard of about 22,000 sq ft, inspired by the classic Copenhagen courtyard oasis", "value": 22000, "source": "https://archello.com/project/via-57-west"},
+  {"claim": "From the riverfront it reads as a broad pyramid; from the street to the north-east the high corner reads as a slender spire", "source": "https://www.fieldcondition.com/blog/2015/3/27/w57"}
+ ]
+}
