@@ -43,24 +43,24 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- ground, garden, lane, hills ----------------
   const grassT = speckTex(11, '#93ad68', 2600, 0.085); grassT.repeat.set(500, 500);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshStandardMaterial({ map: grassT, roughness: 1 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000, 160, 160), new THREE.MeshStandardMaterial({ map: grassT, roughness: 1, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-  const soilT = speckTex(12, '#a8896a', 2000, 0.09); soilT.repeat.set(90, 3);
-  const bed = new THREE.Mesh(new THREE.PlaneGeometry(210, 5.5), new THREE.MeshStandardMaterial({ map: soilT, roughness: 1 }));
-  bed.rotation.x = -Math.PI / 2; bed.position.set(-65, 0.012, 2.0); bed.receiveShadow = true; scene.add(bed);
+  const soilT = speckTex(12, '#a8896a', 2000, 0.09); soilT.repeat.set(110, 3);
+  const bed = new THREE.Mesh(new THREE.PlaneGeometry(260, 5.5, 52, 1), new THREE.MeshStandardMaterial({ map: soilT, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
+  bed.rotation.x = -Math.PI / 2; bed.position.set(-95, 0.08, 2.0); bed.receiveShadow = true; scene.add(bed);
   const laneT = speckTex(13, '#bba98c', 900, 0.05); laneT.repeat.set(40, 1);
-  const lane = new THREE.Mesh(new THREE.PlaneGeometry(140, 4), new THREE.MeshStandardMaterial({ map: laneT, roughness: 1 }));
-  lane.rotation.x = -Math.PI / 2; lane.position.set(0, 0.014, -9); lane.receiveShadow = true; scene.add(lane);
+  const lane = new THREE.Mesh(new THREE.PlaneGeometry(140, 4, 28, 1), new THREE.MeshStandardMaterial({ map: laneT, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
+  lane.rotation.x = -Math.PI / 2; lane.position.set(0, 0.08, -9); lane.receiveShadow = true; scene.add(lane);
   // patchwork fields with hedgerows (wide shots)
   const fieldL = [], hedgeL = [];
   { const r = rng(17), cols = [0x9cb86a, 0xb8c27a, 0x88a85e, 0xc9b87a, 0xa4bf72, 0x7f9f58, 0xd2c48a];
     for (let i = -7; i <= 7; i++) for (let j = -7; j <= 6; j++) {
       const cx = i * 60, cz = j * 60 - 20;
       if (Math.abs(cx) < 125 && cz > -95 && cz < 75) continue;
-      fieldL.push({ p: [cx, 0.02, cz], s: [58, 0.04, 58], c: cols[Math.floor(r() * cols.length)] });
+      fieldL.push({ p: [cx, 0.06, cz], s: [58, 0.1, 58], c: cols[Math.floor(r() * cols.length)] });
       hedgeL.push({ p: [cx, 0.8, cz - 30], s: [60, 1.6, 1.4], c: 0x5d7f45 }, { p: [cx + 30, 0.8, cz], s: [1.4, 1.6, 60], c: 0x5d7f45 });
     } }
-  instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 1 }), fieldL, false);
+  instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }), fieldL, false);
   instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), hedgeL, false);
   const hillMat = new THREE.MeshStandardMaterial({ color: 0x86a06a, roughness: 1, flatShading: true });
   const rH = rng(91);
@@ -70,17 +70,24 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 60; n++) { const a = rTr() * Math.PI * 2, r = 110 + rTr() * 90; kit.tree(scene, [Math.cos(a) * r, 0, Math.sin(a) * r], 2.4 + rTr() * 1.5); }
   // grass tufts and flower bushes (close-up detail)
   { const r = rng(71), L = [];
-    for (let n = 0; n < 9000; n++) { const hk = n >= 5000, x = hk ? -170 + r() * 125 : -48 + r() * 98, z = hk ? 3.0 + r() * 6 : -12 + r() * 21; if (x > X0 - 1 && x < X1 + 1 && z > -1.2 && z < 3.0) continue; L.push({ p: [x, 0.1, z], s: [0.6 + r() * 0.8, 0.5 + r() * 1.0, 0.6 + r() * 0.8], ry: r() * 3, c: [0x7d9e52, 0x8fb05e, 0x6f9248, 0xa3bd6a][n % 4] }); }
+    for (let n = 0; n < 10500; n++) { const hk = n >= 5000, x = hk ? -220 + r() * 175 : -48 + r() * 98, z = hk ? 3.0 + r() * 6 : -12 + r() * 21; if (x > X0 - 1 && x < X1 + 1 && z > -1.2 && z < 3.0) continue; if (Math.abs(x - PX) < 3.6 && z > PZ - 1.4 && z < PZ + 3.6) continue; L.push({ p: [x, 0.1, z], s: [0.6 + r() * 0.8, 0.5 + r() * 1.0, 0.6 + r() * 0.8], ry: r() * 3, c: [0x7d9e52, 0x8fb05e, 0x6f9248, 0xa3bd6a][n % 4] }); }
     for (let n = 0; n < 2600; n++) { const x = EX1 + r() * (EX0 - EX1), z = EZ + 0.6 + r() * 8; L.push({ p: [x, 0.12, z], s: [0.6 + r() * 0.8, 0.5 + r() * 1.0, 0.6 + r() * 0.8], ry: r() * 3, c: [0x7d9e52, 0x8fb05e, 0x6f9248][n % 3] }); }
     instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), L, false, new THREE.ConeGeometry(0.1, 0.25, 4));
     const B = [], F = [];
-    for (let x = -170; x < X1; x += 1.1 + r() * 0.5) { const z = 4.6 + r() * 0.5, s = 0.35 + r() * 0.2; B.push({ p: [x, s * 0.7, z], s: [s, s * 0.8, s], c: r() > 0.5 ? 0x6a9a4a : 0x5f8f44 });
+    for (let x = -220; x < X1; x += 1.1 + r() * 0.5) { if (x > -56 && x < -40) continue; const z = 4.6 + r() * 0.5, s = 0.35 + r() * 0.2; B.push({ p: [x, s * 0.7, z], s: [s, s * 0.8, s], c: r() > 0.5 ? 0x6a9a4a : 0x5f8f44 });
       for (let k = 0; k < 5; k++) F.push({ p: [x + (r() - 0.5) * s * 1.4, s * (0.9 + r() * 0.6), z + (r() - 0.5) * s * 1.4], s: [0.09, 0.09, 0.09], c: [0xe86a9a, 0xf2e45a, 0xffffff, 0xb07ad8][k % 4] }); }
     instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), B, true, new THREE.IcosahedronGeometry(1, 0));
     instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 0.8 }), F, false, new THREE.IcosahedronGeometry(1, 0)); }
+  // tall dark poplars lining the hook run (close, high-contrast parallax)
+  { const r = rng(83), P = [], Tk = [];
+    for (let x = -36; x > -222; x -= 3.2 + r() * 1.2) { if (x > -64 && x < -32) continue; const h = 4.2 + r() * 1.6, z = 6.9 + r() * 0.5;
+      P.push({ p: [x, 1.3 + h / 2, z], s: [1.05 + r() * 0.3, h / 2, 1.05 + r() * 0.3], ry: r() * 3, c: [0x3c6630, 0x4f7f3a, 0x35592b, 0x5e8e44][P.length % 4] });
+      Tk.push({ p: [x, 0.8, z], s: [0.22, 1.6, 0.22], c: 0x5a4030 }); occT.push([x, z, 1.3, h + 1.5]); }
+    instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), P, true, new THREE.IcosahedronGeometry(1, 0));
+    instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 1 }), Tk, true); }
   // orchard south of the wall
   const orchard = [];
-  for (const z of [9, 13, 17, 21]) for (let x = (z === 9 ? -168 : -28); x <= 28; x += 4) { const s = 0.75 + rTr() * 0.2, tr = kit.tree(scene, [x + (z % 2) * 1.2, 0, z], s); orchard.push(tr); occT.push([x + (z % 2) * 1.2, z, 1.4 * s, 4 * s]); }
+  for (const z of [9, 13, 17, 21]) for (let x = (z === 9 ? -216 : -28); x <= 28; x += 4) { if (x > -60 && x < -36) continue; const s = 0.75 + rTr() * 0.2, tr = kit.tree(scene, [x + (z % 2) * 1.2, 0, z], s); orchard.push(tr); occT.push([x + (z % 2) * 1.2, z, 1.4 * s, 4 * s]); }
   // cottages north of the lane
   const roofMat = new THREE.MeshStandardMaterial({ color: 0xa8664e, roughness: 0.9, flatShading: true });
   const cottage = (parent, x, z, w = 7, d = 5, h = 3.4, c = 0xf1e6d2, ry = 0) => {
@@ -104,7 +111,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     panels.push({ piv, xc, p });
   }
   // extra panels west of the main wall, only for the hook rush (S0)
-  const HX0 = -168, hookPanels = [];
+  const HX0 = -218, hookPanels = [];
   for (let xc = X0 - PW / 2; xc > HX0; xc -= PW) {
     const piv = new THREE.Group(); piv.position.set(xc, 0, TH / 2); scene.add(piv);
     const m = new THREE.Mesh(boxUV(new THREE.BoxGeometry(PW, H, TH), 1.8, [xc, H / 2, 0]), panelMat); m.position.set(0, H / 2, -TH / 2); m.castShadow = m.receiveShadow = true; piv.add(m);
@@ -144,7 +151,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const g = new THREE.Group(); g.position.set(x, 0, -A + 1.35); scene.add(g);
     const tr = kit.tree(g, [0, 0, 0], 0.62);
     const fr = []; for (let n = 0; n < 9; n++) { const a = rF() * Math.PI * 2, e = (rF() - 0.2) * 1.0; const f = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshStandardMaterial({ color: 0x9bc24a, roughness: 0.6 })); f.position.set(Math.cos(a) * 0.82 * Math.cos(e), 1.5 + Math.sin(e) * 0.75, Math.sin(a) * 0.82 * Math.cos(e) + 0.15); g.add(f); fr.push(f); }
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(1.5, 32), glowM); disc.rotation.x = -Math.PI / 2; disc.position.set(0, 0.03, -0.3); g.add(disc);
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(1.5, 32), glowM); disc.rotation.x = -Math.PI / 2; disc.position.set(0, 0.13, -0.3); g.add(disc);
     pocketTrees.push({ g, fr, k, x });
   });
 
@@ -196,8 +203,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const easton = new THREE.Group(); scene.add(easton);
   const eRib = makeRibbon(ribMat, 1400, 1.8); easton.add(eRib);
   const eCop = makeRibbon(new THREE.MeshStandardMaterial({ color: 0xb06e55, roughness: 0.9, side: THREE.DoubleSide }), 1400, 1.8); easton.add(eCop);
-  const eLane = new THREE.Mesh(new THREE.PlaneGeometry(320, 5), new THREE.MeshStandardMaterial({ map: laneT, roughness: 1 })); eLane.rotation.x = -Math.PI / 2; eLane.position.set(0, 0.05, EZ - 4.5); easton.add(eLane);
-  const eGrass = new THREE.Mesh(new THREE.PlaneGeometry(320, 26), new THREE.MeshStandardMaterial({ map: grassT, roughness: 1 })); eGrass.rotation.x = -Math.PI / 2; eGrass.position.set(0, 0.045, EZ + 3); easton.add(eGrass);
+  const eLane = new THREE.Mesh(new THREE.PlaneGeometry(320, 5, 64, 1), new THREE.MeshStandardMaterial({ map: laneT, roughness: 1, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 })); eLane.rotation.x = -Math.PI / 2; eLane.position.set(0, 0.15, EZ - 4.5); easton.add(eLane);
+  const eGrass = new THREE.Mesh(new THREE.PlaneGeometry(320, 26, 64, 4), new THREE.MeshStandardMaterial({ map: grassT, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 })); eGrass.rotation.x = -Math.PI / 2; eGrass.position.set(0, 0.08, EZ + 3); easton.add(eGrass);
   for (let x = -140; x <= 140; x += 13) cottage(easton, x + (Math.abs(x) % 3), EZ - 12, 7, 5, 3.4, [0xf1e6d2, 0xe8d8bc, 0xf6efe2, 0xeadcc4][Math.abs(x / 13 | 0) % 4], Math.PI);
   for (let x = -145; x <= 145; x += 9) kit.tree(easton, [x, 0, EZ + 9 + (Math.abs(x) % 4)], 1.0 + (Math.abs(x) % 5) * 0.08);
   const eFolk = []; for (let n = 0; n < 6; n++) { const p = kit.person(easton, [0, 0, EZ - 4.5]); p.children[0].material = kit.mat([0x8a5a4a, 0x4f6f8f, 0x6f8a5a][n % 3]); eFolk.push(p); }
@@ -221,9 +228,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const mkIM = (geo, mat, n) => { const m = new THREE.InstancedMesh(geo, mat, n); m.frustumCulled = false; scene.add(m); return m; };
   const NWS = 90, windIM = mkIM(new THREE.BoxGeometry(0.05, 0.05, 1.8), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }), NWS);
   const rWs = rng(12), windP = []; for (let n = 0; n < NWS; n++) windP.push({ a: rWs(), b: rWs(), ph: rWs(), v: 0.8 + rWs() * 0.4 });
-  const NFB = 64 * 5, flyIM = mkIM(new THREE.BoxGeometry(0.23, 0.075, 0.11), new THREE.MeshStandardMaterial({ color: 0xc9805e, roughness: 0.95 }), NFB);
-  const rFb = rng(14), flyP = []; for (let n = 0; n < NFB; n++) flyP.push({ p: n % 64, a: rFb(), b: rFb(), c: rFb(), d: rFb() });
-  const NDU = 64 * 2, dustIM = mkIM(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xd9c8aa, transparent: true, opacity: 0.45, depthWrite: false }), NDU);
+  const NFB = 96 * 4, flyIM = mkIM(new THREE.BoxGeometry(0.23, 0.075, 0.11), new THREE.MeshStandardMaterial({ color: 0xc9805e, roughness: 0.95 }), NFB);
+  const rFb = rng(14), flyP = []; for (let n = 0; n < NFB; n++) flyP.push({ p: n % 96, a: rFb(), b: rFb(), c: rFb(), d: rFb() });
+  const NDU = 96 * 2, dustIM = mkIM(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xd9c8aa, transparent: true, opacity: 0.45, depthWrite: false }), NDU);
   const NSTM = 50, steamIM = mkIM(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false }), NSTM);
   const rSt = rng(9), steamP = []; for (let n = 0; n < NSTM; n++) steamP.push({ a: rSt(), b: rSt(), ph: rSt(), v: 0.7 + rSt() * 0.6 });
 
@@ -307,7 +314,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- timeline helpers ----------------
   const focusSun = (x, y, z, o = [90, 160, 120]) => { sun.target.position.set(x, y, z); sun.position.set(x + o[0], y + o[1], z + o[2]); sun.target.updateMatrixWorld(); };
   const FALL = 0.75;
-  const HV = 28, hookCam = t => 30 - HV * t, hookStartX = xc => (30 - 23 - xc) / HV, hookStart = p => hookStartX(panels[p].xc);
+  const HV = 32, hookCam = t => -24 - HV * t, hookStartX = xc => (-24 - 26 - xc) / HV, hookStart = p => hookStartX(panels[p].xc);
   const fallStartQ = q => q >= NA ? 1e9 : (curT < T0(SN.need) ? hookStartX(allP[q].xc) : (q < NP ? topStart(q) : 1e9));
   function topStart(p) { return wn.over - 0.25 + p * 0.075; }
   const fallAng = (t, st) => { const u = (t - st) / FALL; if (u <= 0) return 0; if (u < 1) return Math.PI / 2 * ease.in(u); const b = t - st - FALL; return Math.PI / 2 - 0.12 * Math.abs(Math.sin(b * 14)) * Math.exp(-b * 6); };
@@ -445,7 +452,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 
   const dir = withFollow(new Director(camera, { push: 0.17, drift: 0.28 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.7 : 1, hk = t < T0(1) ? 2.8 : 2.2; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.09 * Math.sin(t * 2.4)); cam.updateMatrixWorld(); });
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.7 : 1, hk = t < T0(1) ? 2.8 : 2.2; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.11 * Math.sin(t * 2.6)); cam.updateMatrixWorld(); });
 
   // particles (wind, flying bricks, dust, steam)
   dir.post.push((t, cam) => {
@@ -475,7 +482,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         _o.position.set(x, y, z); _o.rotation.set(dt * 9 * o.a, dt * 7 * o.b, dt * 5); _o.scale.setScalar(s); _o.updateMatrix(); flyIM.setMatrixAt(n, _o.matrix);
       });
       flyIM.instanceMatrix.needsUpdate = true;
-      for (let n = 0; n < NDU; n++) { const p = n % 64, k = (n / 64) | 0, dt = t - (fallStartQ(p) + FALL); const s = dt > 0 && dt < 1.4 ? (0.4 + 1.3 * Math.sqrt(dt / 1.4)) * (1 - Math.pow(dt / 1.4, 2)) : 0;
+      for (let n = 0; n < NDU; n++) { const p = n % 96, k = (n / 96) | 0, dt = t - (fallStartQ(p) + FALL); const s = dt > 0 && dt < 1.4 ? (0.4 + 1.3 * Math.sqrt(dt / 1.4)) * (1 - Math.pow(dt / 1.4, 2)) : 0;
         _o.position.set((p < NA ? allP[p].xc : 0) + (k - 0.5) * 1.4, 0.25 + dt * 0.4, H * (0.35 + 0.4 * k)); _o.rotation.set(0, 0, 0); _o.scale.setScalar(Math.max(0.001, s)); _o.updateMatrix(); dustIM.setMatrixAt(n, _o.matrix); }
       dustIM.instanceMatrix.needsUpdate = true;
     }
@@ -489,7 +496,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // drifting leaves (hook) and petals / golden motes (reveal + ending), placed relative to the camera
-  const NDB = 140, dbIM = mkIM(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ roughness: 0.8, flatShading: true }), NDB);
+  const NDB = 230, dbIM = mkIM(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ roughness: 0.8, flatShading: true }), NDB);
   const rDb = rng(19), dbP = []; for (let n = 0; n < NDB; n++) { dbP.push({ a: rDb(), b: rDb(), c: rDb(), ph: rDb(), v: 0.7 + rDb() * 0.6 }); dbIM.setColorAt(n, new THREE.Color([0x6f9e45, 0x8fbf4f, 0xa8805a, 0x5f8f44][n % 4])); }
   dbIM.instanceColor.needsUpdate = true;
   const _f2 = new THREE.Vector3(), _r2 = new THREE.Vector3(), _u2 = new THREE.Vector3(), cGold = [0xffe0a0, 0xffffff, 0xffb070, 0xf8c8d8].map(c => new THREE.Color(c)), cLeaf = [0x6f9e45, 0x8fbf4f, 0xa8805a, 0x5f8f44].map(c => new THREE.Color(c));
@@ -504,7 +511,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     dbP.forEach((o, n) => {
       const d = (fin ? 2.6 : 1.2) + o.a * (fin ? 6 : 7), half = d * 0.75, p = (o.ph + t * sp * o.v) % 1;
       const sx = lerp(-1.3, 1.3, p) * half, sy = ((o.b * 2 - 1) * 1.6 + 0.25 * Math.sin(t * 2 + n)) * half - (mode === 'leaf' ? 0 : p * 0.3 * half);
-      const s = (mode === 'leaf' ? 0.035 : 0.022) * (0.6 + o.c) * Math.min(1, p / 0.1, (1 - p) / 0.1) * (fin && Math.abs(sx) < 0.35 * half && sy < 0.2 * half && sy > -0.8 * half ? 0 : 1);
+      const s = (mode === 'leaf' ? 0.045 : 0.022) * (0.6 + o.c) * Math.min(1, p / 0.1, (1 - p) / 0.1) * (fin && Math.abs(sx) < 0.35 * half && sy < 0.2 * half && sy > -0.8 * half ? 0 : 1);
       _o.position.copy(cam.position).addScaledVector(_f2, d).addScaledVector(_r2, sx).addScaledVector(_u2, sy);
       _o.rotation.set(t * 3 * o.a + n, t * 2 * o.b, 0); _o.scale.set(s * 2.2, s * 0.5, s * 1.4); _o.updateMatrix(); dbIM.setMatrixAt(n, _o.matrix);
     });
@@ -567,7 +574,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const goldX = t => 30 - 12 * (t - T0(SN.reveal));
   dir
     // S0 hook: low rush along the straight wall as it collapses like dominoes
-    .follow(T0(0), (t, u) => { const x = hookX(t), k = ease.cruise(u); return { pos: [x, lerp(1.7, 2.0, k) + 0.12 * Math.sin(t * 3.1), 3.7 + 0.12 * Math.sin(t * 1.7)], look: [x - 6, lerp(-0.6, -0.2, k), 1.0] }; }, { fov: 76, push: 0, drift: 0.1 })
+    .follow(T0(0), (t, u) => { const x = hookX(t), k = ease.cruise(u); return { pos: [x, lerp(1.7, 2.0, k) + 0.12 * Math.sin(t * 3.1), 3.7 + 0.12 * Math.sin(t * 1.7)], look: [x - 6, lerp(-0.6, -0.2, k), 3.6] }; }, { fov: 78, push: 0, drift: 0.1 })
     // S1 the wall rises; wind lifts over it; the face warms
     .follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(9, 3, k), lerp(1.4, 3.4, k), lerp(6.5, 5.4, k)], look: [lerp(-2, -4, k), lerp(1.4, 1.9, k), -1] }; }, { fov: 66 })
     // S2 tease: the tarp-covered mystery wall, tape grows, brick pile shrinks

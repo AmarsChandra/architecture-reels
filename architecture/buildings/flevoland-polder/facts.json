@@ -1,0 +1,99 @@
+{
+ "building": "Flevopolder (the island of Flevoland: Eastern + Southern Flevoland polders)",
+ "city": "Flevoland, Netherlands",
+ "architect": "not named in narration (part of the Zuiderzee Works)",
+ "year": "Eastern Flevoland fell dry 1957 (officially 27 June 1957); Southern Flevoland fell dry 1968 (29 May 1968). Flevoland became the 12th province on 1 January 1986 (not spoken).",
+ "facts": [
+  {
+   "claim": "Problem: the Netherlands wanted more land; Flevopolder was made by enclosing part of the (former Zuiderzee) IJsselmeer with dikes and pumping it dry as part of the Zuiderzee Works; the dam (Afsluitdijk) already existed",
+   "source": "https://en.wikipedia.org/wiki/Flevopolder ; https://en.wikipedia.org/wiki/Zuiderzee_Works"
+  },
+  {
+   "claim": "Flevopolder area about 970 km2 (Guinness: 374.5 sq mi) - spoken as 'nine hundred and seventy square kilometres' and in the hook as 'almost a thousand square kilometres'",
+   "value": 970,
+   "source": "https://en.wikipedia.org/wiki/Flevopolder ; https://www.guinnessworldrecords.com/world-records/409245-largest-artificial-island"
+  },
+  {
+   "claim": "Hook rounding: 970 km2 is 'almost a thousand' (1000) square kilometres",
+   "value": 1000,
+   "derived": true,
+   "source": "derived from the 970 km2 figure above"
+  },
+  {
+   "claim": "Flevopolder is the world's largest artificial island (Guinness World Records; 'by some definitions' per Wikipedia)",
+   "source": "https://www.guinnessworldrecords.com/world-records/409245-largest-artificial-island ; https://en.wikipedia.org/wiki/Flevopolder"
+  },
+  {
+   "claim": "Method: dikes were built around the area first, then the water inside was pumped out by diesel and electric pumping stations",
+   "source": "https://en.wikipedia.org/wiki/Flevopolder ; https://en.wikipedia.org/wiki/H._J._Lovink_Pumping_Station"
+  },
+  {
+   "claim": "The polder lies about 5 m below sea level (Wikipedia Flevoland: about 5 m; a heritage PDF gives the polder bottom 5 to 6 m below sea level; the tourist board says about 4 m below NAP). Spoken as 'about five metres below the lake'",
+   "value": 5,
+   "source": "https://en.wikipedia.org/wiki/Flevoland ; https://assets.plaece.nl/kuma-visitflevoland/uploads/media/5c3852a497dc3/flevoland-van-kust-tot-kust-engels.pdf"
+  },
+  {
+   "claim": "Naive idea cost: raising ~970 km2 of seabed by ~5 m to reach sea level needs about 970e6 m2 x 5 m = 4.85 billion m3 of sand, spoken as 'almost five billion cubic metres'",
+   "value": 5,
+   "value_full": 4850000000,
+   "derived": true,
+   "source": "derived from the 970 km2 area and ~5 m depth above"
+  },
+  {
+   "claim": "4.85 billion m3 at about 10 m3 per dump-truck load is about 485 million loads, spoken as 'about five hundred million truckloads' (assumes a typical ~10 m3 tipper truck)",
+   "value": 500,
+   "value_full": 500000000,
+   "derived": true,
+   "source": "derived: 4.85e9 m3 / 10 m3"
+  },
+  {
+   "claim": "Three pumping stations (Wortman, Lovink, Colijn) pumped Eastern Flevoland dry in about nine months; Wortman started in November 1956 and Eastern Flevoland fell dry on 27 June 1957",
+   "value": 9,
+   "source": "https://www.visitflevoland.nl/en/locaties/2658551721/the-wortman-pumping-station ; https://www.wikiwand.com/nl/Gemaal_Wortman ; https://en.wikipedia.org/wiki/H._J._Lovink_Pumping_Station"
+  },
+  {
+   "claim": "Eastern Flevoland fell dry in 1957",
+   "value": 1957,
+   "source": "https://en.wikipedia.org/wiki/Flevopolder ; https://www.wikiwand.com/nl/Gemaal_Wortman"
+  },
+  {
+   "claim": "Southern Flevoland fell dry in 1968 (29 May 1968)",
+   "value": 1968,
+   "source": "https://en.wikipedia.org/wiki/Flevopolder ; https://en.wikipedia.org/wiki/Zuiderzee_Works"
+  },
+  {
+   "claim": "Problem: freshly drained polder soil is soft, wet unripened mud that must 'ripen' (dry, crack, firm up) before it can be farmed",
+   "source": "https://open.rijkswaterstaat.nl/@229854/simulation-model-for-physical-soil ; https://www.flevolandsgeheugen.nl/page/13349/the-wieringermeer-polder"
+  },
+  {
+   "claim": "Solution: as soon as Southern Flevoland was pumped dry in 1968, reed seed was sown from aircraft over the whole area; the reed helps draw water from the ground and suppresses weeds; reedbeds dominated the first years, then the land was made into farmland",
+   "source": "https://www.openbeelden.nl/media/80209/Zuidelijk_Flevoland_drooggevallen ; https://rm.coe.int/de-oostraardersplassen-nature-reserve-the-netherlands-application-/1680794d6c"
+  },
+  {
+   "claim": "Then roads, villages and new cities were planned; Almere's first homes date from 1976 (first residents in Almere Haven)",
+   "value": 1976,
+   "source": "https://en.wikipedia.org/wiki/Almere ; https://www.visitalmere.com/en/city-guide/history"
+  },
+  {
+   "claim": "Almere population 229,574 (CBS, 2025), spoken as 'about two hundred and thirty thousand'",
+   "value": 229574,
+   "source": "https://en.wikipedia.org/wiki/Almere ; https://www.citypopulation.de/en/netherlands/admin/flevoland/0034__almere"
+  },
+  {
+   "claim": "Rounded: about 230,000 people live in Almere",
+   "value": 230000,
+   "derived": true,
+   "source": "rounded from 229,574 above"
+  },
+  {
+   "claim": "Twist: the pumping stations still run today to keep the polder dry (Colijn still pumps water out; Wortman still drains the low section of Eastern and Southern Flevoland)",
+   "source": "https://www.wikiwand.com/nl/Gemaal_Wortman ; https://www.visitflevoland.nl/en/locaties/1505149279/colijn-pumping-station"
+  },
+  {
+   "claim": "Comparison: 970 km2 / 7,140 m2 per football pitch (105 x 68 m) = about 135,854 pitches, spoken as 'more than a hundred and thirty thousand football pitches'",
+   "value": 130000,
+   "derived": true,
+   "source": "derived from 970 km2 and the standard 105 x 68 m pitch"
+  }
+ ]
+}

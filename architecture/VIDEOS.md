@@ -1,6 +1,6 @@
 # All videos
 
-592 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+593 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -563,6 +563,7 @@
 | [Vehicle Assembly Building](videos/vehicle-assembly-building.mp4) | Kennedy Space Center, Merritt Island, Florida | 1966 | 79 s | [source](buildings/vehicle-assembly-building/) |
 | [Venice (the city on wooden piles)](videos/venice.mp4) | Venice | c. 5th-17th century | 78 s | [source](buildings/venice/) |
 | [Vennesla Library and Culture House](videos/vennesla-library.mp4) | Vennesla | 2011 | 81 s | [source](buildings/vennesla-library/) |
+| [Very Large Array (VLA) radio telescope](videos/very-large-array.mp4) | Plains of San Agustin, between Magdalena and Datil, about 80 km west of Socorro, New Mexico, USA | construction began 1973; formally dedicated October 1980; construction details completed January 1981 | 81 s | [source](buildings/very-large-array/) |
 | [Vessel](videos/the-vessel.mp4) | New York | 2019 | 80 s | [source](buildings/the-vessel/) |
 | [VIA 57 West](videos/via-57-west.mp4) | New York (Manhattan) | 2016 | 80 s | [source](buildings/via-57-west/) |
 | [Villa Girasole](videos/villa-girasole.mp4) | Marcellise (San Martino Buon Albergo), in the hills just east of Verona, Italy |  | 78 s | [source](buildings/villa-girasole/) |

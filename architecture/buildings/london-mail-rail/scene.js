@@ -285,13 +285,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   instBoxes(cut, lampMat, XS.filter((x, i) => i % 7 === 0 && !inSt(x)).map(x => ({ p: [x, yr(x) + 1.6, ZC - 0.75], s: [0.5, 0.12, 0.1] })), false);
   // the dig: clay band that hides the unbuilt tunnel, and the tunnelling shield
   const band = (() => { const sh = new THREE.Shape(); sh.moveTo(-60, -23.2); sh.lineTo(160, -23.2); sh.lineTo(160, -11.2); sh.lineTo(-60, -11.2); sh.closePath(); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), bandMat); m.position.z = ZC + 0.03; m.renderOrder = 1; cut.add(m); return m; })();
+  const backdrop = (() => { const sh = new THREE.Shape(); sh.moveTo(-60, -23.2); sh.lineTo(75, -23.2); sh.lineTo(75, -11.2); sh.lineTo(-60, -11.2); sh.closePath(); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshStandardMaterial({ map: strata, roughness: 1, color: 0x8a8070, side: THREE.DoubleSide })); m.position.z = ZC - 1.42; cut.add(m); return m; })();
   const shield = new THREE.Group(); cut.add(shield);
   { const cyl = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 2.2, 20, 1, false, Math.PI / 2, Math.PI), kit.mat(0x5d564c, { roughness: 0.7, metalness: 0.2 })); cyl.rotation.z = Math.PI / 2; shield.add(cyl);
     for (let k = 0; k < 6; k++) { const s = meshBox(shield, new THREE.BoxGeometry(0.3, 0.25, 0.25), kit.mat(0x4a4038), [1.2, Math.cos(k / 5 * Math.PI) * 1.3, -Math.sin(k / 5 * Math.PI) * 1.3]); s.castShadow = false; }
     const p = kit.person(shield, [-1.6, -0.85, -0.6], 0.95); p.children[0].material = kit.mat(0x6f5a46); }
-  const digX = t => lerp(-46, 12, prog(t, T0(SN.dig) + 0.6, T1(SN.dig) - T0(SN.dig) - 0.4, ease.linear));
+  const digX = t => lerp(-20, 18, prog(t, T0(SN.dig) + 0.6, T1(SN.dig) - T0(SN.dig) - 0.4, ease.linear));
   // stack of five buses for scale
-  const busStack = [0, 1, 2, 3, 4].map(k => { const b = mkBus(cut); b.position.set(-38, Y_MAIN + k * 4.4 + 0.05, ZC + 2.2); return b; });
+  const busStack = [0, 1, 2, 3, 4].map(k => { const b = mkBus(cut); b.position.set(-6, Y_MAIN + k * 4.4 + 0.05, ZC + 2.2); return b; });
 
   // ---------------- trains ----------------
   const CARL = 2.5;
@@ -521,9 +522,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     lampMat.emissive.set(gold > 0.5 ? 0xffc070 : 0xffe2a0);
 
     // dig clipping
-    if (si === SN.dig) { const xd = digX(t); digPlaneA.constant = -xd; digPlaneB.constant = xd; band.visible = true; shield.visible = true; shield.position.set(xd + 0.5, Y_MAIN + 0.85, ZC); }
-    else { digPlaneA.constant = 1e5; digPlaneB.constant = 1e5; band.visible = false; shield.visible = false; }
-    busStack.forEach((b, k) => { const a = wn.seventy - 0.4 + (4 - k) * 0.22; const kk = si === SN.dig ? ease.back(clamp((t - a) / 0.35)) : 0; b.visible = kk > 0.01; b.scale.setScalar(Math.max(0.01, kk)); });
+    if (si === SN.dig) { const xd = digX(t); digPlaneA.constant = -xd; digPlaneB.constant = xd; band.visible = true; shield.visible = true; backdrop.visible = true; shield.position.set(xd + 0.5, Y_MAIN + 0.85, ZC); }
+    else { digPlaneA.constant = 1e5; digPlaneB.constant = 1e5; band.visible = false; shield.visible = false; backdrop.visible = false; }
+    busStack.forEach((b, k) => { const a = T0(SN.dig) + 0.5 + (4 - k) * 0.4; const kk = si === SN.dig ? ease.back(clamp((t - a) / 0.35)) : 0; b.visible = kk > 0.01; b.scale.setScalar(Math.max(0.01, kk)); });
 
     // ---- street ----
     if (street.visible) {
@@ -692,7 +693,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S2-S3 the sorting office pours out vans, then up and over as everything locks
     .follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-41, -7, k), lerp(4.5, 26, ease.inOut(u)), lerp(5.6, 6.2, k)], look: [lerp(-30, -16, k), lerp(2.5, 0.5, k), lerp(-12, -3.8, k)] }; }, { fov: 66 })
     // S4 the dig: drop down the face past the bus stack to the shield
-    .follow(T0(4), (t, u) => { const xd = digX(t), k = ease.inOut(clamp(u * 1.35)); return { pos: [lerp(-24, xd - 7, k), lerp(-1, -19.2, k), ZC + lerp(19, 7.5, k)], look: [lerp(-30, xd + 1, k), lerp(-8, -20.3, k), ZC - 0.5] }; }, { fov: 66 })
+    .follow(T0(4), (t, u) => { const xd = digX(t), k = ease.inOut(clamp(u * 1.35)); const sw = prog(t, wn.buses + 0.1, 1.1); return { pos: [lerp(-22, xd - 6, ease.in(clamp(u * 1.15))), lerp(-4, -18.6, k), ZC + lerp(28, 9, ease.in(clamp(u)))], look: [lerp(-6, xd + 1, sw), lerp(-6, -20.3, k), ZC - 0.5] }; }, { fov: 66 })
     // S5 map: fly along the glowing route over the city
     .follow(T0(5), (t, u) => { const k = ease.cruise(u), hx = -300 + 600 * prog(t, T0(SN.links) + 0.2, T1(SN.links) - T0(SN.links) - 0.5, ease.inOut); const cx = lerp(-150, 150, ease.inOut(u)); void hx; return { pos: [cx - 30, lerp(100, 84, k), ZC + 40], look: [cx + 12, 0, ZC - 2] }; }, { fov: 62 })
     // S6 in the tunnel: backing away from a worker walking the track, width arrow
@@ -702,7 +703,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S8 ahead of the train, looking back at its empty front end
     .follow(T0(8), (t, u) => { const xf = trainX8(t); return T3(xf - lerp(4.6, 2.3, ease.inOut(u)), lerp(0.25, 0.05, u), -0.5, xf + 0.6, -0.3, 0.6); }, { fov: 70 })
     // S9 cutaway: alongside the powered sections
-    .follow(T0(9), (t, u) => { const x = pwrX(t); return { pos: [x - 4, Y_MAIN + 1.6, ZC + 4.6], look: [x + 2, Y_MAIN + 0.3, ZC - 0.6] }; }, { fov: 64 })
+    .follow(T0(9), (t, u) => { const x = pwrX(t); return { pos: [x - 4, yr(x - 4) + 2.4, ZC + 4.6], look: [x + 2, yr(x + 2) + 1.1, ZC - 0.6] }; }, { fov: 64 })
     // S10 inside the switch cabin
     .follow(T0(10), (t, u) => { const k = ease.cruise(u); return P3(lerp(-22.4, -24.3, k), PH + lerp(1.65, 1.7, k), lerp(3.1, 3.0, k), lerp(-25.6, -27.5, k), PH + lerp(1.2, 0.6, k), lerp(1.6, 0.4, k)); }, { fov: 74 })
     // S11-S12 Gus and the letter trolley
