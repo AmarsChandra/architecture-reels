@@ -1,6 +1,6 @@
 # All videos
 
-554 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+555 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -396,6 +396,7 @@
 | [Pigeon towers (dovecotes, borj-e kabutar) of Isfahan](videos/isfahan-pigeon-towers.mp4) | Isfahan | mostly Safavid era (c. 16th-17th century), with later towers | 80 s | [source](buildings/isfahan-pigeon-towers/) |
 | [Pilatus Railway (Pilatusbahn)](videos/pilatus-railway.mp4) | Alpnachstad to Pilatus Kulm, near Lucerne, Switzerland | 1889 | 81 s | [source](buildings/pilatus-railway/) |
 | [Pinnacle@Duxton](videos/pinnacle-duxton.mp4) | Singapore |  | 82 s | [source](buildings/pinnacle-duxton/) |
+| [Pixel Building](videos/pixel-building-melbourne.mp4) | Carlton, Melbourne, Australia | 2010 | 83 s | [source](buildings/pixel-building-melbourne/) |
 | [Plougastel Bridge](videos/plougastel-bridge.mp4) | over the Elorn estuary near Brest, Brittany, France | built 1926-1930; completed 9 October 1930 | 81 s | [source](buildings/plougastel-bridge/) |
 | [Pont du Gard](videos/pont-du-gard.mp4) | Vers-Pont-du-Gard, near Nîmes (southern France) | c. 40-60 AD (reign of Claudius; older dating c. 19 BC) | 80 s | [source](buildings/pont-du-gard/) |
 | [Pontcysyllte Aqueduct](videos/pontcysyllte-aqueduct.mp4) | Trevor / Froncysyllte, near Llangollen, North Wales | 1805 | 78 s | [source](buildings/pontcysyllte-aqueduct/) |

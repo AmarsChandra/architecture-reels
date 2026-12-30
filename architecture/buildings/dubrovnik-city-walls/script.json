@@ -3,7 +3,7 @@
  "title": "How the Dubrovnik city walls were designed",
  "sentences": [
   {
-   "text": "Your brief: wall in a city on a rocky point, open sea on one side, hills on the other.",
+   "text": "Your brief: wall in a city on a rocky point, sea on one side, hills on the other.",
    "visual": "hook: fast low skim over the waves toward a rocky headland, waves crashing on rocks, a little town of red roofs with no wall; boats, people on the shore; WALL IT IN label"
   },
   {
@@ -11,7 +11,7 @@
    "visual": "a uniform grey ring wall rises around the town, camera rising and orbiting"
   },
   {
-   "text": "Small problem: anyone coming over the hills can drag heavy cannons right up to the land side.",
+   "text": "Small problem: over the hills, heavy cannons can roll right up to the land side.",
    "visual": "camera on the hill slope looking down at the thin land wall, carts with cannons roll down toward it; LAND SIDE label"
   },
   {
@@ -19,15 +19,15 @@
    "visual": "camera low along the cliffs, waves breaking; CLIFFS = FREE DEFENCE"
   },
   {
-   "text": "Here's the twist: you build a different wall for each side.",
+   "text": "Here's the twist: you build a different wall for each side of the city.",
    "visual": "the ring splits: land half glows orange and swells, sea half glows blue and slims"
   },
   {
-   "text": "On the land side, the main wall is four to six metres thick, with sloping stone at its foot.",
+   "text": "On the land side, the wall is four to six metres thick, with a sloping foot.",
    "visual": "cut section through the land wall, thickness gauge grows, sloping scarp slides in; 4-6 M THICK"
   },
   {
-   "text": "On the sea side, above the cliffs, just one and a half to three metres does the job.",
+   "text": "On the sea side, above the cliffs, one and a half to three metres does the job.",
    "visual": "cut section through the slim sea wall on the cliff, waves below; 1.5-3 M"
   },
   {
@@ -35,8 +35,8 @@
    "visual": "camera climbs along the land wall to the high north-west corner; WEAK SPOT"
   },
   {
-   "text": "Easy fix: a giant round tower called Minčeta, with walls about six metres thick.",
-   "say": "Easy fix: a giant round tower called Min-cheh-tah, with walls about six metres thick.",
+   "text": "Easy fix: Minčeta, a round tower with walls about six metres thick.",
+   "say": "Easy fix: Min-cheh-tah, a round tower with walls about six metres thick.",
    "visual": "big round tower rises out of the corner, crown pops on; camera rising up its side; MINČETA, 6 M WALLS"
   },
   {
@@ -48,7 +48,7 @@
    "visual": "moat fills with water along the land wall, drawbridge swings up at the gate, walkers stop; MOAT"
   },
   {
-   "text": "At night, a chain is stretched across the old harbour, so no strange ship slips in.",
+   "text": "At night, a chain closes the old harbour, so no strange ship slips in.",
    "visual": "dusk tint over the little harbour, a chain rises from the water between fort and breakwater, a boat turns back; HARBOUR CHAIN"
   },
   {
@@ -60,15 +60,15 @@
    "visual": "a sea rock rises beside the city and a fort grows on top; camera climbs the rock; LOVRIJENAC, 37 M ROCK"
   },
   {
-   "text": "Facing the sea, its walls are almost twelve metres thick.",
+   "text": "Facing the open sea, its walls are almost twelve metres thick.",
    "visual": "fort cut open: massive seaward wall with gauge; 12 M"
   },
   {
-   "text": "But the wall facing the city is just sixty centimetres.",
+   "text": "But the wall facing back toward the city is just sixty centimetres.",
    "visual": "camera swings to the city side of the cut fort: a thin wall; 60 CM"
   },
   {
-   "text": "So this fort can never be turned against the city it protects.",
+   "text": "That way, this fort can never be turned against the very city it protects.",
    "visual": "arrows: from the sea they bounce off the thick wall; from the city side a dashed line shows the thin wall within reach; city tower looks across"
   },
   {
