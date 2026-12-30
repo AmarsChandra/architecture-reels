@@ -172,7 +172,8 @@
       "video_id": "CWOlTgQjTQA",
       "original_publish_at": "2026-12-31T19:00:00Z",
       "restriction": "Copyright claim: blocked globally",
-      "visibility": "private"
+      "visibility": "private",
+      "replaced_by": "music-map:music-map/videos/a-tribe-called-quest-electric-relaxation.mp4"
     },
     "music-map:music-map/videos/1986-omega-tribe-kimi-wa-1000.mp4": {
       "channel": "music-map",
@@ -283,8 +284,11 @@
       "publish_at": "2026-12-31T19:00:00Z",
       "local_time": "2026-12-31T14:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "B-FJYYaW_y8",
+      "restriction": "Unavailable in Russia",
+      "replacement_for": "music-map:music-map/videos/13th-floor-elevators-you-re-gonna-miss-me.mp4"
     }
   }
 }
