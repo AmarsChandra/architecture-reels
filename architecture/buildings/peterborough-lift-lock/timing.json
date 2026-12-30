@@ -1,0 +1,125 @@
+{
+ "duration": 84.115,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.681,
+   "text": "You need to lift boats almost twenty metres up a canal in Ontario, using only water."
+  },
+  {
+   "i": 1,
+   "t0": 4.801,
+   "t1": 7.826,
+   "text": "The obvious answer is a staircase of ordinary locks."
+  },
+  {
+   "i": 2,
+   "t0": 7.946,
+   "t1": 11.123,
+   "text": "Small problem, every step means filling, draining and waiting."
+  },
+  {
+   "i": 3,
+   "t0": 11.243,
+   "t1": 15.213,
+   "text": "Here's the twist: you build two giant tubs of water, and lift the tubs instead."
+  },
+  {
+   "i": 4,
+   "t0": 15.333,
+   "t1": 19.201,
+   "text": "Each tub is forty three metres long and weighs about fifteen hundred tonnes."
+  },
+  {
+   "i": 5,
+   "t0": 19.321,
+   "t1": 22.346,
+   "text": "Trouble is, shoving that up a cliff needs a monster engine."
+  },
+  {
+   "i": 6,
+   "t0": 22.466,
+   "t1": 26.91,
+   "text": "Easy fix: you never lift a tub on its own, you let the two tubs balance each other."
+  },
+  {
+   "i": 7,
+   "t0": 27.03,
+   "t1": 31.682,
+   "text": "Each tub sits on a steel ram two point three metres wide, in a cylinder full of water."
+  },
+  {
+   "i": 8,
+   "t0": 31.802,
+   "t1": 35.812,
+   "text": "The two cylinders share one pipe, so when one ram goes down, the other goes up."
+  },
+  {
+   "i": 9,
+   "t0": 35.932,
+   "t1": 39.994,
+   "text": "Now the fun part: the top tub stops thirty centimetres below the upper canal."
+  },
+  {
+   "i": 10,
+   "t0": 40.114,
+   "t1": 44.539,
+   "text": "Open its gate, and thirty more centimetres pour in, about a hundred and thirty tonnes."
+  },
+  {
+   "i": 11,
+   "t0": 44.659,
+   "t1": 48.561,
+   "text": "Open the valve in the pipe, and the heavier tub sinks, pushing the lighter one up."
+  },
+  {
+   "i": 12,
+   "t0": 48.681,
+   "t1": 51.744,
+   "text": "But won't a big, heavy boat throw off that careful balance?"
+  },
+  {
+   "i": 13,
+   "t0": 51.864,
+   "t1": 54.987,
+   "text": "No, a floating boat pushes out exactly its own weight in water."
+  },
+  {
+   "i": 14,
+   "t0": 55.107,
+   "t1": 60.441,
+   "text": "Those tubs look like bathtubs, so Gus drops in a rubber duck, and three ducklings follow it out the gate."
+  },
+  {
+   "i": 15,
+   "t0": 60.561,
+   "t1": 64.601,
+   "text": "The tubs swap places in about two minutes, with gravity doing all the lifting."
+  },
+  {
+   "i": 16,
+   "t0": 64.721,
+   "t1": 71.02,
+   "text": "For the grand finale, you pour it all in concrete, once called the biggest unreinforced concrete structure anywhere."
+  },
+  {
+   "i": 17,
+   "t0": 71.14,
+   "t1": 75.73,
+   "text": "It opened in nineteen oh four, and it's still the highest hydraulic boat lift in the world."
+  },
+  {
+   "i": 18,
+   "t0": 75.85,
+   "t1": 79.846,
+   "text": "And that, my friend, is how you design the Peterborough Lift Lock in Ontario."
+  },
+  {
+   "i": 19,
+   "t0": 79.966,
+   "t1": 83.295,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

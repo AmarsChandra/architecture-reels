@@ -1,0 +1,23 @@
+{
+ "building": "Peterborough Lift Lock (Lock 21, Trent-Severn Waterway)",
+ "city": "Peterborough, Ontario, Canada",
+ "architect": "not named in the narration",
+ "year": 1904,
+ "facts": [
+  {"claim": "The lift raises and lowers boats 19.8 m (65 ft) in a single lift", "value": 19.8, "source": "https://asme.org/about-asme/engineering-history/landmarks/205-peterborough-hydraulic-canal-lift-lock ; https://en.wikipedia.org/wiki/Peterborough_Lift_Lock"},
+  {"claim": "Spoken as 'almost twenty metres' (rounded from 19.8 m)", "value": 20, "derived": true, "source": "derived from the 19.8 m lift"},
+  {"claim": "Problem: a 19.8 m rise by conventional means needs a flight of several ordinary lock chambers, each with gates and a wait; the engineer instead advocated a hydraulic lift lock to overcome the 65 ft change in elevation", "source": "https://pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?id=486 ; https://en.wikipedia.org/wiki/Peterborough_Lift_Lock"},
+  {"claim": "Solution: two identical bathtub-like caissons (boat chambers); a vessel rises in one while one descends in the other, on a balance principle", "source": "https://ethw.org/ASME-Landmark:Peterborough_Hydraulic_%28Canal%29_Lift_Lock ; https://en.wikipedia.org/wiki/Peterborough_Lift_Lock"},
+  {"claim": "Each caisson is about 140 ft (43 m) long, 33 ft (10 m) wide and 7 ft (2.1 m) deep", "value": 43, "source": "https://en.wikipedia.org/wiki/Peterborough_Lift_Lock"},
+  {"claim": "A full caisson weighs about 1,700 short tons (about 1,540 tonnes; Trent University gives 1,542 t); spoken as 'about fifteen hundred tonnes'", "value": 1500, "derived": true, "source": "https://en.wikipedia.org/wiki/Peterborough_Lift_Lock ; https://digitalcollections.trentu.ca/exhibits/birdsall-rogers/zrptboll.htm"},
+  {"claim": "Each caisson rests on a single ram about 2.28 m (7.5 ft) in diameter (rounded to 2.3 m); the rams move in water-filled cylinders connected by a pipe with a valve in the centre", "value": 2.3, "source": "https://ethw.org/ASME-Landmark:Peterborough_Hydraulic_%28Canal%29_Lift_Lock ; https://structurae.net/en/structures/peterborough-lift-lock"},
+  {"claim": "Operation: the upper caisson stops 12 in (30 cm) below the upper reach; when its gate opens water flows in until levels equalise, giving it about 30 cm of extra water; that foot of water weighs about 144 short tons (about 130 tonnes), making the upper caisson heavier", "value": 30, "source": "https://en.wikipedia.org/wiki/Peterborough_Lift_Lock ; https://ethw.org/ASME-Landmark:Peterborough_Hydraulic_%28Canal%29_Lift_Lock"},
+  {"claim": "Spoken as 'about a hundred and thirty tonnes' (144 short tons = 130.6 t; also 43 m x 10 m x 0.3 m = 129 m3 of water)", "value": 130, "derived": true, "source": "derived from 144 short tons"},
+  {"claim": "When the valve between the cylinders opens, the heavier caisson descends and forces the other caisson up; no pumps or motors do the lifting, gravity does", "source": "https://en.wikipedia.org/wiki/Peterborough_Lift_Lock ; https://ethw.org/ASME-Landmark:Peterborough_Hydraulic_%28Canal%29_Lift_Lock"},
+  {"claim": "A floating boat displaces its own weight of water (Archimedes), so a caisson with boats weighs the same as one with only water; boats do not upset the balance", "source": "https://en.wikipedia.org/wiki/Peterborough_Lift_Lock ; https://en.wikipedia.org/wiki/Boat_lift"},
+  {"claim": "The vertical movement takes roughly 1.5 to 2.5 minutes (historic records ~1.5 min; other sources 'just over 2' and 'about 2.5 minutes'); spoken as 'about two minutes'. A full transfer averages about 10 minutes", "value": 2, "derived": true, "source": "https://digitalcollections.trentu.ca/exhibits/birdsall-rogers/zrptboll.htm ; https://commutercruiser.com/10-fun-facts-about-the-highest-lift-lock-in-the-world-peterborough-lift-lock/"},
+  {"claim": "When completed it was reputed to be the largest unreinforced concrete structure in the world, and the first lock built of concrete", "source": "https://pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?id=486 ; https://en.wikipedia.org/wiki/Peterborough_Lift_Lock"},
+  {"claim": "Built 1896-1904; officially opened 9 July 1904 and still in use", "value": 1904, "source": "https://ethw.org/ASME-Landmark:Peterborough_Hydraulic_%28Canal%29_Lift_Lock ; https://pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?id=486"},
+  {"claim": "It is the highest hydraulic lift lock (boat lift) in the world", "source": "https://pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?id=486 ; https://asme.org/about-asme/engineering-history/landmarks/205-peterborough-hydraulic-canal-lift-lock"}
+ ]
+}

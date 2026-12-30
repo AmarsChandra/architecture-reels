@@ -441,7 +441,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   dir = withFollow(new Director(camera));
   // S0 hook: race up the rapids of the natural chute, boulders flashing past
-  dir.follow(0, (t, u) => { const x = lerp(-38, 150, ease.inOut(u) * 0.55 + u * 0.45), y = gorgeY(x) + 3.2 + 5 * sm(0.6, 1, u);
+  dir.follow(0, (t, u) => { const x = lerp(-38, 112, ease.inOut(u) * 0.55 + u * 0.45), y = gorgeY(x) + 3.2 + 5 * sm(0.6, 1, u);
     return { pos: [x, y, GORGEZ + 3.5], look: [x + 30, gorgeY(x + 30) + 2.5 + 3 * u, GORGEZ - 1] }; });
   // S1-S2 the lock staircase over the hill, then blasting
   dir.add({ t0: T0(1), from: { pos: [-42, 9, LZ + 22], look: [90, 14, LZ] }, to: { pos: [-22, 14, LZ + 26], look: [110, 16, LZ] }, push: 0, drift: 0.15 })
@@ -472,7 +472,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17 golden: old carriage becomes the new one
   dir.follow(T0(17), (t, u) => { const x = lerp(30, 60, u); return { pos: [x, yR(x + 20) + 7, 24 - 4 * u], look: [x + 22, g(x + 22) + 1.5, 0] }; });
   // S18 hero
-  dir.add({ t0: T0(18), from: { pos: [24, 26, 32], look: [92, 22, -4] }, to: { pos: [66, 36, 26], look: [108, 23, -6] }, push: 0, drift: 0.12, ease: ease.linear });
+  dir.add({ t0: T0(18), orbit: { center: [95, 22, 0], radius: 44, radius2: 36, height: 17, height2: 13, a0: -0.35, a1: 0.55, lookY: 0 }, push: 0, drift: 0, ease: ease.linear });
   // S19 ending: slide alongside Gus
   dir.follow(T0(19), (t, u) => { const a = lerp(-2.0, -3.1, u), r = 5.8, fl = 0.3 * (1 - Math.cos((t - T0(19)) * 4.4)) / 2;
     return { pos: [EX + Math.sin(a) * r, EY + 1.0 + fl, EZ + Math.cos(a) * r], look: [EX, EY + 2.22 + fl, EZ] }; });

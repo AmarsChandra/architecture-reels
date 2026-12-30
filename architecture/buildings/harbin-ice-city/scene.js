@@ -19,9 +19,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- textures + materials ----------------
   const snowTex = canvasTex(256, 256, (g, w, h) => {
     g.fillStyle = '#dfe7f0'; g.fillRect(0, 0, w, h); const r = rng(3);
-    for (let k = 0; k < 900; k++) { const v = r(); g.fillStyle = v < 0.5 ? 'rgba(150,170,200,0.35)' : 'rgba(255,255,255,0.8)'; g.fillRect(r() * w, r() * h, 2 + r() * 4, 1 + r() * 2); }
+    for (let k = 0; k < 900; k++) { const v = r(); g.fillStyle = v < 0.5 ? 'rgba(120,140,180,0.5)' : 'rgba(255,255,255,0.9)'; g.fillRect(r() * w, r() * h, 3 + r() * 6, 2 + r() * 3); }
+    for (let k = 0; k < 60; k++) { g.fillStyle = 'rgba(110,130,170,0.35)'; g.beginPath(); g.ellipse(r() * w, r() * h, 6 + r() * 14, 3 + r() * 5, 0, 0, 7); g.fill(); }
     g.strokeStyle = 'rgba(120,140,180,0.6)'; g.lineWidth = 3;
-    for (let y = 12; y < h; y += 34) { g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 16) g.lineTo(x, y + Math.sin(x * 0.05 + y) * 7); g.stroke(); }
+    for (let y = 6; y < h; y += 20) { g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 16) g.lineTo(x, y + Math.sin(x * 0.05 + y) * 7); g.stroke(); }
   });
   snowTex.repeat.set(260, 128);
   const riverTex = canvasTex(256, 256, (g, w, h) => {
@@ -84,6 +85,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // far city across the river (lit windows at night)
   const cityM = new THREE.MeshStandardMaterial({ map: facadeTex, emissive: 0xffffff, emissiveMap: facadeGlow, emissiveIntensity: 0, roughness: 0.9 });
   { const L = [], r = rng(21); for (let x = -520; x < 520; x += 22) for (let z = -150; z > -440; z -= 26) { if (r() < 0.25 || Math.abs(x) < 16) continue; const h = 12 + Math.pow(r(), 2) * 34 + (-z - 150) * 0.08; L.push({ p: [x + r() * 4, h / 2, z - r() * 6], s: [12 + r() * 6, h, 12 + r() * 6], c: [0xffffff, 0xf2e2c8, 0xd8e4f2, 0xf0d0c0][(r() * 4) | 0] }); }
+    for (let z = -150; z > -345; z -= 13) for (const sx of [-1, 1]) { const w = 8 + r() * 4, h = 14 + r() * 24; L.push({ p: [sx * (9 + w / 2), h / 2, z - r() * 2], s: [w, h, 11 + r() * 2], c: [0xffffff, 0xf2e2c8, 0xd8e4f2, 0xf0d0c0][(r() * 4) | 0] }); }
     instBoxes(scene, cityM, L, false); }
 
   // ---------------- ice structures (instanced blocks per structure) ----------------
@@ -193,7 +195,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const JK = [0xd9483b, 0x2f6fb3, 0xf2b632, 0x3a8a5c, 0x7a4fb0, 0xe07a2e, 0x2b2f38];
   const HAT = [0xd9483b, 0x1d1a18, 0xf2f2f2, 0x2f6fb3];
   const vill = (p, i, parent = scene, scale = 1) => villager(kit, parent, p, JK[i % JK.length], i, { hair: HAT[i % HAT.length], scale });
-  const client = vill([3, 0, -14], 0, scene, 1.1); client.rotation.y = 2.0;
+  const client = vill([2, 0, -109], 0, scene, 1.1); client.rotation.y = 1.81;
   const visitors = []; for (let n = 0; n < 7; n++) visitors.push(vill([0, 0, 0], n + 2));
   // harvest crews
   const sawRigs = [], sawLines = [];
@@ -217,6 +219,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const haulers = [vill([0, 0, 0], 4), vill([0, 0, 0], 5)];
   const hooks = haulers.map(() => kit.rod(scene, [0, 0, 0], [0, 1, 0], 0.04, 0x333333));
   // trucks on the ice road
+  const cityCars = []; for (let n = 0; n < 10; n++) cityCars.push({ c: kit.car(scene, [0, 0, 0], [0xd9483b, 0x2f6fb3, 0xf2b632, 0xffffff, 0x3a3f47][n % 5], n % 2 ? -Math.PI / 2 : Math.PI / 2), x: n % 2 ? 4 : -4, z0: n * 19, v: n % 2 ? 14 : -12 });
   const trucks = [];
   for (let n = 0; n < 3; n++) {
     const g = new THREE.Group(); scene.add(g);
@@ -258,7 +261,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const GUSG = V3(-14.2, 0, 74.3), GUSF = V3(2, 0, 88), GSF = 1.0;
 
   // ---------------- snow ----------------
-  const flakes = particleCloud(scene, 520, ['#ffffff', '#e4f1ff', '#ffffff'], 5, new THREE.IcosahedronGeometry(0.5, 0), { opacity: 0.95 });
+  const flakes = particleCloud(scene, 800, ['#ffffff', '#e4f1ff', '#ffffff'], 5, new THREE.IcosahedronGeometry(0.5, 0), { opacity: 0.95 });
 
   // ---------------- overlays (HUD) ----------------
   const hud = [];
@@ -287,7 +290,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const tNight = wn.but9 + 0.1;                         // darkness falls on "but"
   const lightT = [wn.every, wn.every + 0.25, wn.every + 0.45, wn.every + 0.65, wn.every + 0.8, wn.every + 0.95, wn.every + 1.1];
   H(lbl('ONE WINTER', ICE), wn.one - 0.1, T0(1), 0, YA, 0.12);
-  H(kit.bubble(scene, 'Make it glow!', [0, 0, 0], 1), 2.9, T0(1), -0.2, 0.5, 0.12);
+  H(kit.bubble(scene, 'Make it glow!', [0, 0, 0], 1), 3.4, T0(1), -0.2, 0.5, 0.12);
   H(lbl('CONCRETE'), wn.concrete, T0(2), 0, YA, 0.12);
   H(lbl('BORING', ORG), wn.nobody, T0(3), 0, YA, 0.13);
   H(kit.bubble(scene, 'Meh.', [0, 0, 0], 1), wn.gray, T0(3), -0.1, 0.55, 0.12);
@@ -408,6 +411,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const hk = hooks[n], a = V3(h.position.x, 1.1, h.position.z - 0.3), b = V3(1.6 + (n ? 0.4 : -0.4), y + 0.3, z + 0.3);
         hk.position.copy(a); hk.quaternion.setFromUnitVectors(V3(0, 1, 0), b.clone().sub(a).normalize()); hk.scale.y = a.distanceTo(b); });
     }
+    cityCars.forEach(cc => { cc.c.visible = t < T0(1); cc.c.position.set(cc.x, 0, -340 + (((cc.z0 + cc.v * t) % 190) + 190) % 190); });
     trucks.forEach(tr => { const x = -160 + (((tr.x0 + tr.v * t) % 320) + 320) % 320; tr.g.position.set(x, 0, -78); });
 
     // ---- site workers + cranes (S8-S9, also S13 rebuild) ----
@@ -487,7 +491,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // ---- snow particles around the camera ----
     const snowAmt = t >= T0(13) && t < wn.next ? 0.4 : 1;
     const ahead = camRef.pos.clone().addScaledVector(camRef.dir, 7);
-    flakes.userData.update(t, ahead, 16, 0.075 * snowAmt, [0.5, -1.3, 0.2], 0.6);
+    flakes.userData.update(t, ahead, 16, 0.09 * snowAmt, [0.6, -1.6, 0.2], 0.6);
   });
 
   // ---------------- camera ----------------
@@ -496,47 +500,47 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 
   const dir = withFollow(new Director(camera, { push: 0.1, drift: 0.12 }));
-  dir.post.push((t, cam) => { cam.rotateY(0.007 * Math.sin(t * 4.7) + 0.004 * Math.sin(t * 11.3)); cam.rotateX(0.006 * Math.sin(t * 5.9 + 1)); cam.updateMatrixWorld();
+  dir.post.push((t, cam) => { cam.rotateY(0.009 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3)); cam.rotateX(0.008 * Math.sin(t * 5.9 + 1)); cam.updateMatrixWorld();
     camRef.pos.copy(cam.position); cam.getWorldDirection(camRef.dir); });
   dir.post.push((t, cam) => hud.forEach(h => {
     const vis = t >= h.a && t < h.b;
     if (!vis) { h.s.visible = false; return; }
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
-  const hookP = new THREE.CatmullRomCurve3([V3(-95, 3.2, -46), V3(-60, 3.0, -47), V3(-30, 2.9, -46), V3(-14, 2.8, -40), V3(-6, 2.4, -28), V3(0.8, 1.9, -18.6)]);
+  const hookP = new THREE.CatmullRomCurve3([V3(0, 5.5, -330), V3(0, 5.2, -250), V3(0, 4.6, -175), V3(0.4, 3.0, -134), V3(1.1, 1.8, -113.4)]);
   dir
     // S0 hook: skim low over the frozen river, across the bank, onto the empty plot
-    .follow(0, (t, u) => { const k = clamp(0.55 * u + 0.45 * ease.out(u)); const p = hookP.getPointAt(k); const q = hookP.getPointAt(Math.min(1, k + 0.06));
-      const lk = V3(q.x, q.y - 1.5, q.z).lerp(V3(3, 1.5, -14), clamp((k - 0.7) / 0.25)); return { pos: [p.x, p.y, p.z], look: [lk.x, lk.y, lk.z] }; }, { fov: 70 })
+    .follow(0, (t, u) => { const k = clamp(0.7 * u + 0.3 * ease.out(u)); const p = hookP.getPointAt(k); const q = hookP.getPointAt(Math.min(1, k + 0.06));
+      const lk = V3(q.x, q.y - 1.5, q.z).lerp(V3(2, 1.6, -109), clamp((k - 0.72) / 0.22)); return { pos: [p.x, p.y, p.z], look: [lk.x, lk.y, lk.z] }; }, { fov: 70 })
     // S1 orbit the rising concrete hall
-    .follow(T0(1), (t, u) => { const a = lerp(0.7, 0.1, u), R = lerp(44, 36, u); return { pos: [Math.sin(a) * R, lerp(6, 11, u), 45 + Math.cos(a) * R], look: [0, 4, 45] }; }, { fov: 60 })
+    .follow(T0(1), (t, u) => { const a = lerp(1.1, -0.35, u), R = lerp(34, 27, u); return { pos: [Math.sin(a) * R, lerp(4, 9, u), 45 + Math.cos(a) * R], look: [0, 4, 45] }; }, { fov: 60 })
     // S2 low among the bored passers-by
-    .follow(T0(2), (t, u) => ({ pos: [lerp(-14, -6, u), 1.7, lerp(66, 64, u)], look: [lerp(-2, 4, u), 3.5, 45] }), { fov: 62 })
+    .follow(T0(2), (t, u) => ({ pos: [lerp(-19, 1, u), 1.7, lerp(64.5, 63, u)], look: [lerp(-6, 8, u), 3.5, 45] }), { fov: 62 })
     // S3 the hall sinks; swoop over the bank to the frozen river
     .follow(T0(3), (t, u) => { const e = ease.inOut(u); return { pos: [lerp(10, -4, e), lerp(30, 5, e), lerp(10, -40, e)], look: [lerp(0, 2, e), 0, lerp(-45, -64, e)] }; }, { fov: 64 })
     // S4 saw crews: track alongside the blades
     .follow(T0(4), (t, u) => { const x = 7 + ((t * 1.6 + 9) % 13); return { pos: [x - 3.2, lerp(1.9, 1.5, u), -60.5], look: [x + 0.8, 0.3, -64.8] }; }, { fov: 64 })
     // S5 the block is hooked out of the water
-    .follow(T0(5), (t, u) => ({ pos: [lerp(6.5, 5.0, u), lerp(2.6, 2.0, u), lerp(-49, -50.5, u)], look: [lerp(1.2, 1.4, u), 0.4, lerp(-58, -55, u)] }), { fov: 62 })
+    .follow(T0(5), (t, u) => ({ pos: [lerp(9, 4.2, u), lerp(3.0, 1.8, u), lerp(-47.5, -51, u)], look: [lerp(0.6, 1.6, u), 0.4, lerp(-58, -55, u)] }), { fov: 62 })
     // S6 on top of the wall: cement crumbles
-    .follow(T0(6), (t, u) => ({ pos: [lerp(-10.2, -11.4, u), lerp(4.9, 4.3, u), lerp(75.5, 74.6, u)], look: [-14.4, 3.1, 72] }), { fov: 60 })
+    .follow(T0(6), (t, u) => { const a = lerp(0.75, -0.2, u), R = lerp(5.2, 4.0, u); return { pos: [-14.2 + Math.sin(a) * R, lerp(5.2, 4.4, u), 72 + Math.cos(a) * R], look: [-14.4, 3.1, 72] }; }, { fov: 60 })
     // S7 a block set, water poured, joint freezes
-    .follow(T0(7), (t, u) => ({ pos: [lerp(-17.6, -15.6, u), lerp(4.8, 4.3, u), lerp(75.6, 74.7, u)], look: [lerp(-13.4, -13.0, u), 3.4, 72] }), { fov: 60 })
+    .follow(T0(7), (t, u) => { const a = lerp(-0.85, 0.15, u), R = lerp(5.0, 3.8, u); return { pos: [-13.2 + Math.sin(a) * R, lerp(5.0, 4.2, u), 72 + Math.cos(a) * R], look: [lerp(-13.4, -13.0, u), 3.4, 72] }; }, { fov: 60 })
     // S8 the site: wide orbit while the towers rise
-    .follow(T0(8), (t, u) => { const a = lerp(0.75, -0.15, u), R = lerp(66, 54, u); return { pos: [Math.sin(a) * R, lerp(22, 15, u), 45 + Math.cos(a) * R], look: [0, 8, 45] }; }, { fov: 58 })
+    .follow(T0(8), (t, u) => { const a = lerp(1.05, -0.45, u), R = lerp(62, 50, u); return { pos: [Math.sin(a) * R, lerp(22, 15, u), 45 + Math.cos(a) * R], look: [0, 8, 45] }; }, { fov: 58 })
     // S9 low front: towers top out, then night falls
-    .follow(T0(9), (t, u) => ({ pos: [lerp(26, 10, u), lerp(4, 12, u), lerp(96, 92, u)], look: [lerp(4, 0, u), lerp(17, 13, u), 45] }), { fov: 62 })
+    .follow(T0(9), (t, u) => ({ pos: [lerp(34, -8, u), lerp(4, 12, u), lerp(94, 90, u)], look: [lerp(6, -2, u), lerp(17, 13, u), 45] }), { fov: 62 })
     // S10 a strip slid into a block, then rise as the towers light up
     .follow(T0(10), (t, u) => { const e = ease.inOut(clamp((t - (wn.strips + 0.9)) / (T1(10) - wn.strips - 0.9)));
       return { pos: [lerp(-17.4, -6, e) + 0.6 * (1 - e) * Math.sin(t * 0.8), lerp(2.0, 24, e), lerp(61.2, 122, e)], look: [lerp(-21.8, -2, e), lerp(1.3, 14, e), lerp(56, 45, e)] }; }, { fov: 60 })
     // S11 Gus at the orange wall
-    .follow(T0(11), (t, u) => ({ pos: [lerp(-10.4, -11.2, u), lerp(1.4, 1.1, u), lerp(76.4, 75.6, u)], look: [-14.3, 0.75, 73.6] }), { fov: 56 })
+    .follow(T0(11), (t, u) => { const a = lerp(1.25, 0.75, u), R = lerp(4.6, 3.4, u); return { pos: [-14.2 + Math.sin(a) * R, lerp(1.5, 1.1, u), 73.6 + Math.cos(a) * R], look: [-14.3, 0.75, 73.6] }; }, { fov: 56 })
     // S12 crowds streaming in under the gate, slide on the right
     .follow(T0(12), (t, u) => ({ pos: [lerp(9, 6, u), lerp(2.2, 3.4, u), lerp(100, 90, u)], look: [lerp(2, 4, u), 5, 62] }), { fov: 62 })
     // S13 spring melt, then winter rebuild: wide orbit
-    .follow(T0(13), (t, u) => { const a = lerp(-0.6, 0.35, u), R = lerp(96, 84, u); return { pos: [Math.sin(a) * R, lerp(28, 36, u), 45 + Math.cos(a) * R], look: [0, 8, 45] }; }, { fov: 58 })
+    .follow(T0(13), (t, u) => { const a = lerp(-0.95, 0.65, u), R = lerp(84, 70, u); return { pos: [Math.sin(a) * R, lerp(28, 36, u), 45 + Math.cos(a) * R], look: [0, 8, 45] }; }, { fov: 58 })
     // S14 reveal: crane up over the plaza at golden hour
-    .follow(T0(14), (t, u) => ({ pos: [lerp(32, 14, u), lerp(3, 11, u), lerp(108, 104, u)], look: [lerp(6, 0, u), lerp(11, 14, u), 45] }), { fov: 60 })
+    .follow(T0(14), (t, u) => ({ pos: [lerp(40, 8, u), lerp(3, 11, u), lerp(106, 100, u)], look: [lerp(8, 0, u), lerp(11, 14, u), 45] }), { fov: 60 })
     // S15 Gus on the plaza, camera gliding toward him
     .follow(T0(15), (t, u) => {
       const d = lerp(9.0, 8.5, clamp((t - T0(15)) / (END - T0(15)))), cy = 0.6 + 0.1957 * d;
