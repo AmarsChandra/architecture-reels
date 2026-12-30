@@ -1,0 +1,23 @@
+{
+  "title": "The Crane Wife 3",
+  "artist": "The Decemberists",
+  "label": "Capitol",
+  "year": "2006",
+  "genre": "Indie Pop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Paper cranes drifting over snowy fields.",
+  "deezer_url": "https://www.deezer.com/track/3251193",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2006-10-03",
+  "target": [
+    1535,
+    2999
+  ]
+}
