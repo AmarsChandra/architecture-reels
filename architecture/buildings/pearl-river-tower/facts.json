@@ -1,0 +1,79 @@
+{
+ "building": "Pearl River Tower",
+ "city": "Guangzhou, Guangdong, China (Zhujiang New Town)",
+ "architect": "not named in narration",
+ "year": "construction began 2006, topped out 2010; completion given as 2011 (Wikipedia) or 2013 (CTBUH, SkyscraperPage) - year not spoken",
+ "facts": [
+  {
+   "claim": "Office tower of 71 storeys above ground, about 309.6 m tall",
+   "value": 71,
+   "source": "https://www.skyscrapercenter.com/building/pearl-river-tower/454 ; https://en.wikipedia.org/wiki/Pearl_River_Tower ; https://www.som.com/projects/pearl-river-tower/"
+  },
+  {
+   "claim": "Architectural height 309.6 m",
+   "value": 309.6,
+   "source": "https://www.skyscrapercenter.com/building/pearl-river-tower/454 ; https://en.wikipedia.org/wiki/Pearl_River_Tower"
+  },
+  {
+   "claim": "Height spoken as 'three hundred and ten metres' (309.6 m rounded)",
+   "value": 310,
+   "derived": true,
+   "source": "rounded from 309.6 m above"
+  },
+  {
+   "claim": "Problem: a skyscraper uses a lot of energy; aim: a 'near zero energy' / net-zero supertall tower. Goal: zero net energy",
+   "value": 0,
+   "source": "https://www.architecturalrecord.com/articles/7971-pearl-river-tower ; https://www.aiany.org/news/energy-neutrality-proves-to-be-sponge-worthy/"
+  },
+  {
+   "claim": "Net zero was not achieved in the final building: technical and regulatory hurdles (e.g. regulators disallowed planned microturbines on-site generation) made the goal elusive",
+   "source": "https://www.architecturalrecord.com/articles/7971-pearl-river-tower ; https://www.aiany.org/news/energy-neutrality-proves-to-be-sponge-worthy/"
+  },
+  {
+   "claim": "Designers' estimate: the building cuts energy consumption by about 58% compared with a baseline/typical office tower (a design-stage figure, not measured)",
+   "value": 58,
+   "source": "https://www.aiany.org/news/energy-neutrality-proves-to-be-sponge-worthy/ ; https://www.scribd.com/document/513794001/453-case-study-pearl-river-tower-guangzhou-china"
+  },
+  {
+   "claim": "Problem: catching wind for power; solution: the tower is oriented to face the prevailing winds and its curved, sculpted facade funnels wind into openings at the mechanical floors",
+   "source": "https://www.som.com/projects/pearl-river-tower/ ; https://rwdi.com/en_ca/projects/pearl-river-tower/"
+  },
+  {
+   "claim": "Four openings in total, two on each of two mechanical floors (roughly one third and two thirds of the way up), each housing a vertical-axis wind turbine",
+   "value": 4,
+   "source": "https://rwdi.com/en_ca/projects/pearl-river-tower/ ; https://www.architecturalrecord.com/articles/7971-pearl-river-tower ; https://www.coxgomyl.com/project/pearl-river-tower-guangzhou/ ; https://www.sciencedirect.com/science/article/abs/pii/S0167610513000615"
+  },
+  {
+   "claim": "Two mechanical floors with wind openings",
+   "value": 2,
+   "source": "https://rwdi.com/en_ca/projects/pearl-river-tower/ ; https://www.architecturalrecord.com/articles/7971-pearl-river-tower"
+  },
+  {
+   "claim": "Wind engineers report typical wind of about 9 mph at turbine height being drawn through the openings at about 18 mph: roughly twice as fast (spoken as 'about twice as fast')",
+   "value": 18,
+   "source": "https://rwdi.com/en_ca/projects/pearl-river-tower/"
+  },
+  {
+   "claim": "Wind power rises with the cube of wind speed, so about double the speed gives about eight times the power; wind engineers put the turbines' generating potential at about eight times that of a stand-alone turbine",
+   "value": 8,
+   "derived": true,
+   "source": "https://rwdi.com/en_ca/projects/pearl-river-tower/ ; https://lbezone.hkust.edu.hk/rse/?p=24441"
+  },
+  {
+   "claim": "Facing the wind and letting it pass through the openings relieves structural burden from wind pressure (wind tunnel and CFD studies of wind loads)",
+   "source": "https://www.som.com/projects/pearl-river-tower/ ; https://www.sciencedirect.com/science/article/abs/pii/S0167610513000615"
+  },
+  {
+   "claim": "Photovoltaic cells are built into the exterior shading system / skin",
+   "source": "https://en.wikipedia.org/wiki/Pearl_River_Tower ; https://www.smithgill.com/work/pearl_river_tower/"
+  },
+  {
+   "claim": "Internally ventilated double-skin facades on the north and south elevations; triple glazing with blinds on east and west",
+   "source": "https://www.som.com/projects/pearl-river-tower/ ; https://facademap.cbe.berkeley.edu/building/pearl-river-tower/"
+  },
+  {
+   "claim": "Radiant chilled ceilings (chilled water in the ceilings) cool the offices",
+   "source": "https://www.aiany.org/news/energy-neutrality-proves-to-be-sponge-worthy/ ; http://sfathi-bcn6580.blogspot.com/2013/04/towards-zero-energy-pearl-river-tower.html"
+  }
+ ]
+}
