@@ -1,0 +1,24 @@
+{
+  "title": "Love That Girl",
+  "artist": "Raphael Saadiq",
+  "label": "Columbia",
+  "year": "2008",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Jukebox glowing in an empty diner.",
+  "deezer_url": "https://www.deezer.com/track/2103367",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop",
+    "R&B"
+  ],
+  "_deezer_release_date": "2008-09-16",
+  "target": [
+    6613,
+    2942
+  ]
+}
