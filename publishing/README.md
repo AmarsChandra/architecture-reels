@@ -4,6 +4,8 @@ This publisher schedules existing finished videos from the four sections to four
 
 **Current status: prepared, not connected.** All four channels start disabled. No video can upload until its destination is configured, the channel is authorized, and the repository variable `YOUTUBE_PUBLISHING_ENABLED` is `true`.
 
+Architecture captions are approved. Architecture videos go to [@GusArchitecture](https://www.youtube.com/@GusArchitecture), channel `UCyrj3OQavTQvvmLHX9r5HAg`. Music-map videos go to [@MusicMapFM](https://www.youtube.com/channel/UCb3aMCsyHU26-320pHs7lhg); its captions remain on hold. Channel authorization is still needed before publishing.
+
 ## Initial schedule
 
 - Three videos per channel each day at **09:00, 14:00, and 19:00 America/New_York**.
@@ -20,6 +22,8 @@ This publisher schedules existing finished videos from the four sections to four
 | `rhythm-music` | `rhythm-music/videos/feet-road/**/*.mp4` | `YOUTUBE_RHYTHM_MUSIC_TOKEN` |
 
 The rhythm queue uses the newest road style, avoiding a second upload of the classic variant. It skips any video whose stem has a `.sound.txt` anywhere in that section: those are guide tracks requiring a platform sound to be added manually. Road videos can reuse the matching classic video's caption. A missing caption uses the filename for the title and the channel's default description. Existing captions become descriptions, with their first line used for a title of at most 100 characters.
+
+**Architecture titles are the building name only.** With `title_source: "building"`, the publisher reads `architecture/buildings/<slug>/facts.json` and uses its `building` field, preserving spelling and accents and omitting parenthetical aliases. For example, `200-clarendon-boston.mp4` is titled **200 Clarendon Street**, and `56-leonard.mp4` is titled **56 Leonard Street**. The caption remains the description. A missing building name stops that upload instead of using caption text as a title; `building_title_overrides` handles the occasional metadata entry that describes a structure rather than naming it.
 
 ## Connect the channels
 

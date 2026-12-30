@@ -61,6 +61,8 @@ def validate_config(config):
     prefixes = []
     ids = set()
     for name, channel in config["channels"].items():
+        if channel.get("title_source", "caption") not in {"caption", "building"}:
+            raise PublishingError(f"{name}: title_source must be caption or building.")
         prefix = channel["video_prefix"]
         if prefix.startswith("/") or ".." in PurePosixPath(prefix).parts or not prefix.endswith("/"):
             raise PublishingError(f"{name}: invalid video_prefix.")
@@ -240,6 +242,22 @@ def plan(config, inventory, records, now):
             "posts": planned, "skipped": skipped}
 
 
+def building_title(github, commit, path, channel, inventory):
+    name = channel.get("building_title_overrides", {}).get(path.stem)
+    if name is None:
+        facts_path = str(PurePosixPath(path.parts[0]) / "buildings" / path.stem / "facts.json")
+        if facts_path not in inventory:
+            raise PublishingError(f"{path}: building metadata is missing; cannot choose a building-name title.")
+        name = json.loads(github.text(commit, facts_path)).get("building")
+    if not isinstance(name, str) or not name.strip():
+        raise PublishingError(f"{path}: building name is missing.")
+    # Keep the main name, omitting parenthetical aliases and editorial notes.
+    title = " ".join(name.split(" (", 1)[0].split())
+    if not title or len(title) > 100 or "<" in title or ">" in title:
+        raise PublishingError(f"{path}: set a concise building_title_overrides entry for this name.")
+    return title
+
+
 def metadata(github, commit, post, channel, inventory):
     path = PurePosixPath(post["path"])
     captions = [str(path.with_suffix(".caption.txt"))]
@@ -249,12 +267,14 @@ def metadata(github, commit, post, channel, inventory):
     description = caption or channel["default_description"]
     if len(description) > 5000 or "<" in description or ">" in description:
         raise PublishingError(f"{post['path']}: caption exceeds YouTube description constraints.")
-    # Prefer human-written captions; retain the full caption in the description.
-    first_line = description.splitlines()[0].split("#", 1)[0].strip()
-    title = first_line or path.stem.replace("-", " ").replace("_", " ").title()
-    if not caption:
-        title = path.stem.replace("-", " ").replace("_", " ").title()
-    title = title if len(title) <= 100 else title[:97].rstrip() + "..."
+    if channel.get("title_source") == "building":
+        title = building_title(github, commit, path, channel, inventory)
+    else:
+        first_line = description.splitlines()[0].split("#", 1)[0].strip()
+        title = first_line or path.stem.replace("-", " ").replace("_", " ").title()
+        if not caption:
+            title = path.stem.replace("-", " ").replace("_", " ").title()
+        title = title if len(title) <= 100 else title[:97].rstrip() + "..."
     status = {"privacyStatus": "private", "publishAt": post["publish_at"],
               "selfDeclaredMadeForKids": channel["made_for_kids"]}
     if type(channel.get("contains_synthetic_media")) is bool:

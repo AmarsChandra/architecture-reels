@@ -15,6 +15,8 @@ def config():
     data = json.loads(Path(p.__file__).with_name('channels.json').read_text())
     data['channels'] = {'architecture': data['channels']['architecture']}
     data['channels']['architecture'].update(enabled=True, channel_id='UC' + 'a' * 22, made_for_kids=False)
+    # Most scheduling/execution fixtures use synthetic clips without building metadata.
+    data['channels']['architecture']['title_source'] = 'caption'
     return data
 
 
@@ -108,6 +110,44 @@ class SchedulingTests(unittest.TestCase):
         batch = report['posts'][:data['max_uploads_per_run']]
         for name in data['channels']:
             self.assertEqual(sum(x['channel'] == name for x in batch), 3)
+
+
+class MetadataTests(unittest.TestCase):
+    def building_metadata(self, slug, building, caption='A corrected caption. #architecture'):
+        data = config()
+        channel = data['channels']['architecture']
+        channel['title_source'] = 'building'
+        path = f'architecture/videos/{slug}.mp4'
+        contents = {f'architecture/videos/{slug}.caption.txt': caption,
+                    f'architecture/buildings/{slug}/facts.json': json.dumps({'building': building})}
+        class Source:
+            def text(self, commit, file):
+                return contents[file]
+        return Source(), channel, contents, {'path': path, 'publish_at': '2027-01-01T14:00:00Z'}
+
+    def test_building_name_is_title_and_caption_remains_description(self):
+        source, channel, files, post = self.building_metadata(
+            '200-clarendon-boston', '200 Clarendon Street (formerly the John Hancock Tower)')
+        body = p.metadata(source, 'pinned-commit', post, channel, files)
+        self.assertEqual(body['snippet']['title'], '200 Clarendon Street')
+        self.assertEqual(body['snippet']['description'], 'A corrected caption. #architecture')
+
+    def test_building_name_preserves_accents_and_official_spelling(self):
+        source, channel, files, post = self.building_metadata('ait-benhaddou', 'Aït Benhaddou')
+        body = p.metadata(source, 'pinned-commit', post, channel, files)
+        self.assertEqual(body['snippet']['title'], 'Aït Benhaddou')
+
+    def test_missing_building_metadata_does_not_turn_caption_into_title(self):
+        source, channel, files, post = self.building_metadata('example', 'Example')
+        del files['architecture/buildings/example/facts.json']
+        with self.assertRaisesRegex(p.PublishingError, 'building metadata is missing'):
+            p.metadata(source, 'pinned-commit', post, channel, files)
+
+    def test_descriptive_metadata_can_use_a_concise_name_override(self):
+        source, channel, files, post = self.building_metadata('ndsm-shipyard-crane', 'A former shipyard tower crane')
+        channel['building_title_overrides'] = {'ndsm-shipyard-crane': 'NDSM Shipyard Crane'}
+        body = p.metadata(source, 'pinned-commit', post, channel, files)
+        self.assertEqual(body['snippet']['title'], 'NDSM Shipyard Crane')
 
 
 class FakeGitHub:
