@@ -1,0 +1,23 @@
+{
+  "title": "Waves",
+  "artist": "Joey Bada$$",
+  "label": "Cinematic",
+  "year": "2012",
+  "genre": "Hip Hop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/510409082",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rap/Hip Hop"
+  ],
+  "_deezer_release_date": "2018-06-12",
+  "target": [
+    2579,
+    2086
+  ]
+}
