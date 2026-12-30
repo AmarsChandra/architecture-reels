@@ -1,0 +1,23 @@
+{
+  "title": "Love Is Blue",
+  "artist": "Paul Mauriat",
+  "label": "Philips",
+  "year": "1967",
+  "genre": "Lounge",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Blue lights sweeping over a sleepy ballroom.",
+  "deezer_url": "https://www.deezer.com/track/5552300",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2010-03-15",
+  "target": [
+    5596,
+    1987
+  ]
+}
