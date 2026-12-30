@@ -260,6 +260,25 @@ class ExecutionTests(unittest.TestCase):
                 self.run_upload(FakeLedger())
         self.assertEqual(self.calls, [])
 
+    def test_full_queue_still_checks_channel_authorization(self):
+        self.report['posts'] = []
+        ledger = FakeLedger()
+        self.assertEqual(self.run_upload(ledger), [])
+        self.assertEqual(self.calls, ['authorize'])
+        self.assertEqual(ledger.snapshots, [])
+
+    def test_connection_check_does_not_require_publishing_to_be_enabled(self):
+        with patch.dict(os.environ, {'YOUTUBE_PUBLISHING_ENABLED': 'false'}):
+            services = p.connect_channels(self.data, self.service)
+        self.assertEqual(set(services), {'architecture'})
+        self.assertEqual(self.calls, ['authorize'])
+
+    def test_connection_check_requires_each_enabled_channel_secret(self):
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(p.PublishingError, 'YOUTUBE_ARCHITECTURE_TOKEN'):
+                p.connect_channels(self.data, self.service)
+        self.assertEqual(self.calls, [])
+
 
 if __name__ == '__main__':
     unittest.main()

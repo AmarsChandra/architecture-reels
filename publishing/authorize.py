@@ -15,6 +15,8 @@ def main():
     parser.add_argument("--client-secrets", type=Path, required=True)
     parser.add_argument("--channel-id", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--no-browser", action="store_true",
+                        help="Print the Google authorization URL instead of opening a browser")
     args = parser.parse_args()
     if not re.fullmatch(r"UC[A-Za-z0-9_-]{22}", args.channel_id):
         parser.error("--channel-id must be a YouTube channel ID, beginning UC, not a handle.")
@@ -25,7 +27,7 @@ def main():
         from googleapiclient.discovery import build
         flow = InstalledAppFlow.from_client_secrets_file(str(args.client_secrets), SCOPES)
         credentials = flow.run_local_server(host="localhost", port=0, prompt="consent",
-                                            access_type="offline")
+                                            access_type="offline", open_browser=not args.no_browser)
         youtube = build("youtube", "v3", credentials=credentials, cache_discovery=False)
         channels = youtube.channels().list(part="id,snippet", mine=True).execute().get("items", [])
         if len(channels) != 1 or channels[0]["id"] != args.channel_id:

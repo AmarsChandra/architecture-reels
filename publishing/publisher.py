@@ -343,6 +343,20 @@ class YouTube:
             raise PublishingError("YouTube rejected or failed the uploaded video.")
 
 
+def connect_channels(config, youtube_factory=YouTube):
+    services = {}
+    for name, channel in config["channels"].items():
+        if not channel["enabled"]:
+            continue
+        token = os.environ.get(channel["token_env"])
+        if not token:
+            raise PublishingError(f"{name}: missing channel authorization secret {channel['token_env']}.")
+        services[name] = youtube_factory(token, channel["channel_id"])
+    if not services:
+        raise PublishingError("No channels are enabled for connection verification.")
+    return services
+
+
 def execute(config, report, inventory, commit, github, ledger, youtube_factory=YouTube):
     if os.environ.get("YOUTUBE_PUBLISHING_ENABLED") != "true":
         raise PublishingError("Publishing is disabled. Set YOUTUBE_PUBLISHING_ENABLED=true after channel setup.")
@@ -352,14 +366,8 @@ def execute(config, report, inventory, commit, github, ledger, youtube_factory=Y
     if blocked:
         raise PublishingError("Resolve interrupted uploads before continuing: " + ", ".join(blocked))
     posts = [p for p in report["posts"] if p["enabled"]][:config["max_uploads_per_run"]]
-    services = {}
-    # Verify every destination before uploading the first video.
-    for name in sorted({p["channel"] for p in posts}):
-        channel = config["channels"][name]
-        token = os.environ.get(channel["token_env"])
-        if not token:
-            raise PublishingError(f"{name}: missing channel authorization secret.")
-        services[name] = youtube_factory(token, channel["channel_id"])
+    # Verify every enabled destination, including when the lookahead is already full.
+    services = connect_channels(config, youtube_factory)
     completed = []
     for post in posts:
         channel = config["channels"][post["channel"]]
@@ -409,11 +417,18 @@ def main():
     parser.add_argument("--config", type=Path, default=Path(__file__).with_name("channels.json"))
     parser.add_argument("--source-ref")
     parser.add_argument("--execute", action="store_true", help="Upload enabled channels; otherwise preview only")
+    parser.add_argument("--check-connections", action="store_true",
+                        help="Verify enabled channel credentials and IDs without uploading")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     try:
         config = json.loads(args.config.read_text())
         validate_config(config)
+        if args.check_connections:
+            for name in connect_channels(config):
+                print(f"Verified authorization: {name} ({config['channels'][name]['channel_id']})")
+            if not args.execute:
+                return 0
         github = GitHub(config["repository"], os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"))
         commit, inventory = github.inventory(args.source_ref or config["source_ref"])
         ledger = Ledger(github, config["state_branch"])

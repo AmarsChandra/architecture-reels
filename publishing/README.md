@@ -2,7 +2,7 @@
 
 This publisher schedules existing finished videos from the four sections to four YouTube channels. It runs on GitHub's servers, so the laptop can be off after the videos have been pushed. No paid scheduling connector or running AI session is required.
 
-**Current status: first YouTube Studio batch scheduled; automatic GitHub uploads not connected yet.** Each of the architecture and music-map channels has three scheduled releases per day on December 31, 2026 and January 1–2, 2027, at 09:00, 14:00, and 19:00 America/New_York. These uploads will publish through YouTube even with the laptop off. All four channels remain disabled in the API publisher until OAuth authorization is installed and `YOUTUBE_PUBLISHING_ENABLED` is `true`. The Google account currently needs to accept the first-time Google Cloud terms before API setup can continue.
+**Current status: first YouTube Studio batch scheduled; automatic GitHub uploads not connected yet.** Each of the architecture and music-map channels has three scheduled releases per day on December 31, 2026 and January 1–2, 2027, at 09:00, 14:00, and 19:00 America/New_York. These uploads will publish through YouTube even with the laptop off. Architecture and Music Map are enabled in channel configuration; the repository publishing switch remains off until their OAuth credentials are installed and verified. Music-samples and rhythm-music stay disabled. Google Cloud terms have been accepted; OAuth client creation and channel consent still need to be completed. Browser control is currently unavailable in this chat, so setup can continue when it is restored, or from a user-provided Desktop OAuth client JSON using the authorization helper.
 
 Architecture captions are approved. Architecture videos go to [@GusArchitecture](https://www.youtube.com/@GusArchitecture), channel `UCyrj3OQavTQvvmLHX9r5HAg`. Music-map videos go to [@MusicMapFM](https://www.youtube.com/channel/UCb3aMCsyHU26-320pHs7lhg); its captions are approved too. Music-map titles use Artist — Song Title from track metadata, with captions kept as descriptions. Channel authorization is still needed before publishing.
 
@@ -62,6 +62,8 @@ If the Google OAuth app is left in external **Testing** status, refresh tokens f
 python3 publishing/publisher.py --report publishing/plan.json
 python3 -m unittest discover -s publishing/tests -v
 ```
+
+Before activating, run `python3 publishing/publisher.py --check-connections` with both channel secrets available. This verifies the authorized channel IDs without uploading, even if the existing three-day queue is already full. `authorize.py --no-browser` prints a consent link for a manual browser flow if needed.
 
 Preview uses Python 3.10+ and the standard library. Uploading also needs the dependencies in `requirements.txt`. A `GH_TOKEN` or `GITHUB_TOKEN` increases the allowance for repository reads; execution requires a token with repository contents write access to save state. The supplied workflow uses its built-in `GITHUB_TOKEN`.
 
