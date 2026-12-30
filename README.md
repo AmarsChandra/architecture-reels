@@ -73,3 +73,76 @@ Official TikTok sounds are ~60 s excerpts of the studio master (`itemStruct.musi
 | `Mella - Tang (TikTok sound).mp3` | TikTok user "original sound", 64 s. **Song not confirmed**: only the hashtags #tang #mella; not found on Deezer/Apple |
 
 Full tracks for Santana, Bobby V, Jodeci (SoundCloud: 30 s preview only), Bryson Tiller, PinkPantheress, Jhené Aiko (SoundCloud: DRM) and Cuffem (no SoundCloud match) were not available.
+
+## Popular songs (Deezer "TikTok Hits World" / "Trending USA" first, then Top USA, the global chart, Rap Bangers, Viral Dance)
+
+### finneas/
+| File | What it is |
+|---|---|
+| `FINNEAS - My Moon My Man (preview).mp3` | 30 s Deezer store preview |
+
+### guns-n-roses/
+| File | What it is |
+|---|---|
+| `Guns N' Roses - Welcome To The Jungle (preview).mp3` | 30 s Deezer store preview |
+| `Guns N' Roses - Paradise City (preview).mp3` | 30 s Deezer store preview |
+
+### steve-lacy/
+| File | What it is |
+|---|---|
+| `Steve Lacy - the feeling (preview).mp3` | 30 s Deezer store preview |
+
+### journey/
+| File | What it is |
+|---|---|
+| `Journey - Don't Stop Believin' (preview).mp3` | 30 s Deezer store preview |
+
+### justice/
+| File | What it is |
+|---|---|
+| `Justice - Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI Original Score] (preview).mp3` | 30 s Deezer store preview |
+
+### outkast/
+| File | What it is |
+|---|---|
+| `OutKast - Hey Ya! (preview).mp3` | 30 s Deezer store preview |
+
+### jay-z/
+| File | What it is |
+|---|---|
+| `JAY-Z - 03' Bonnie & Clyde (preview).mp3` | 30 s Deezer store preview |
+
+### rihanna/
+| File | What it is |
+|---|---|
+| `Rihanna - Umbrella (preview).mp3` | 30 s Deezer store preview |
+
+### avril-lavigne/
+| File | What it is |
+|---|---|
+| `Avril Lavigne - I'm with You (preview).mp3` | 30 s Deezer store preview |
+
+### sienna-spiro/
+| File | What it is |
+|---|---|
+| `SIENNA SPIRO - The End Of The World (From Avengers Doomsday) (preview).mp3` | 30 s Deezer store preview |
+
+### tate-mcrae/
+| File | What it is |
+|---|---|
+| `Tate McRae - Housewife (preview).mp3` | 30 s Deezer store preview |
+
+### abba/
+| File | What it is |
+|---|---|
+| `ABBA - Gimme! Gimme! Gimme! (A Man After Midnight) (preview).mp3` | 30 s Deezer store preview |
+
+### olivia-dean/
+| File | What it is |
+|---|---|
+| `Olivia Dean - A Couple Minutes (preview).mp3` | 30 s Deezer store preview |
+
+### carly-rae-jepsen/
+| File | What it is |
+|---|---|
+| `Carly Rae Jepsen - Run Away With Me (preview).mp3` | 30 s Deezer store preview |
