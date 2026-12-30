@@ -1,0 +1,23 @@
+{
+  "title": "Lovin' It (feat. Joe Scudda)",
+  "artist": "Little Brother",
+  "label": "Atlantic",
+  "year": "2005",
+  "genre": "Hip Hop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/662666",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2005-09-12",
+  "target": [
+    2271,
+    2412
+  ]
+}
