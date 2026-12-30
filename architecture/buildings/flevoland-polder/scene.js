@@ -770,7 +770,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const fA = t => lerp(-0.85, -0.05, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
+  const fA = t => lerp(-1.05, 0.02, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
   const camDirF = t => { const a = fA(t); return [-Math.cos(a), Math.sin(a)]; };   // from Gus toward the camera (x, z)
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 

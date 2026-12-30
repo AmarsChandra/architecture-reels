@@ -64,7 +64,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     { top: '#cfe4f6', hor: '#f2f6f9', sun: 0xfff6e8, si: 2.6, hi: 1.5, hs: 0xffffff, hg: 0xc9bca5, el: 1.0 },
     { top: '#f3b98a', hor: '#ffe2b8', sun: 0xffb46b, si: 2.4, hi: 1.05, hs: 0xffeedd, hg: 0xc9a985, el: 0.42 },
     { top: '#4d5492', hor: '#f3a06e', sun: 0xff8a50, si: 1.3, hi: 0.85, hs: 0xc4b4e0, hg: 0x8a6f60, el: 0.14 },
-    { top: '#0f1c42', hor: '#34497c', sun: 0xa9bcff, si: 0.75, hi: 0.75, hs: 0x9fb2e6, hg: 0x45465a, el: 0.9 },
+    { top: '#14224c', hor: '#3c5388', sun: 0xb4c4ff, si: 1.0, hi: 1.0, hs: 0xa8bbec, hg: 0x55566a, el: 0.9 },
   ];
   const skyCache = new Map(), _c1 = new THREE.Color(), _c2 = new THREE.Color();
   const lerpHex = (a, b, k) => _c1.set(a).lerp(_c2.set(b), k).getHexString();
@@ -102,8 +102,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
 
   // ---------------- ground, farmland, field ----------------
-  const dustTex = canvasTex(256, 256, (g, w, h) => { const r = rnd(3); g.fillStyle = '#d3c3a1'; g.fillRect(0, 0, w, h); for (let n = 0; n < 900; n++) { g.fillStyle = r() > 0.5 ? 'rgba(150,125,90,0.10)' : 'rgba(255,245,225,0.12)'; g.fillRect(r() * w, r() * h, 2 + r() * 5, 2 + r() * 5); } });
-  dustTex.repeat.set(400, 400);
+  const dustDraw = base => (g, w, h) => { const r = rnd(3); g.fillStyle = base; g.fillRect(0, 0, w, h); for (let n = 0; n < 140; n++) { const x = r() * w, y = r() * h, rx = 8 + r() * 26, ry = 5 + r() * 16; g.fillStyle = r() > 0.5 ? 'rgba(130,105,70,0.20)' : 'rgba(255,248,230,0.22)'; for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { g.beginPath(); g.ellipse(x + dx, y + dy, rx, ry, r() * 3, 0, 6.3); g.fill(); } } for (let n = 0; n < 500; n++) { g.fillStyle = r() > 0.5 ? 'rgba(120,95,60,0.18)' : 'rgba(255,250,235,0.2)'; g.fillRect(r() * w, r() * h, 2 + r() * 4, 2 + r() * 4); } };
+  const dustTex = canvasTex(256, 256, dustDraw('#d3c3a1'));
+  dustTex.repeat.set(300, 300);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshStandardMaterial({ map: dustTex, roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; world.add(ground);
   {
@@ -116,7 +117,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     instBoxes(world, new THREE.MeshStandardMaterial({ roughness: 1 }), list, false);
   }
-  const fieldDisc = new THREE.Mesh(new THREE.CircleGeometry(830, 64), new THREE.MeshStandardMaterial({ color: 0xe2d6bc, roughness: 1 }));
+  const fdTex = canvasTex(256, 256, dustDraw('#e2d6bc')); fdTex.repeat.set(70, 70);
+  const fieldDisc = new THREE.Mesh(new THREE.CircleGeometry(830, 64), new THREE.MeshStandardMaterial({ map: fdTex, roughness: 1 }));
   fieldDisc.rotation.x = -Math.PI / 2; fieldDisc.position.y = 0.04; fieldDisc.receiveShadow = true; world.add(fieldDisc);
   // lanes (gravel tracks)
   const laneMat = new THREE.MeshStandardMaterial({ color: 0xc9b48c, roughness: 1 });
@@ -424,7 +426,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   const EH = HS[ENDI], eOut = V3(Math.cos(EH.a), 0, Math.sin(EH.a));
   const GF = { x: EH.x + eOut.x * 3.0, top: PH + 0.11, z: EH.z + eOut.z * 3.0 };
-  const fA = t => lerp(0.3, 0.14, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
+  const fA = t => lerp(0.4, 0.1, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
   const camDirF = t => { const a = EH.a + fA(t); return [Math.cos(a), Math.sin(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 
@@ -523,7 +525,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const c = creep(t);
         gagIdx.forEach((i, j) => {
           const s = (j % 2 ? 1 : -1) * (HS[i].ri === 8 ? 0.6 : 1);
-          let yaw = 0.3 * c * s, pitch = -0.18 * c * (j % 3 ? 1 : -1);
+          let yaw = 0.42 * c * s, pitch = -0.24 * c * (j % 3 ? 1 : -1);
           if (i === stragI && t > tW2) { const d = t - tW2; yaw += 0.28 * Math.sin(d * 17) * Math.exp(-d * 1.2); pitch += 0.12 * Math.sin(d * 13 + 1) * Math.exp(-d * 1.4); }
           extra.set(i, { yaw, pitch });
         });
@@ -648,9 +650,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- camera ----------------
   const dir = withFollow(new Director(camera, { push: 0.08, drift: 0.1 }));
   dir.post.push((t, cam) => {
-    const hk = t < T0(1) ? 2.6 : 1, end = t >= T0(SN.follow) ? 0.7 : 1;
+    const hk = t < T0(1) ? 4.4 : 1.9, end = t >= T0(SN.follow) ? 0.6 : 1;
     cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1)));
-    if (t < T0(1)) cam.rotateZ(0.15 * Math.sin(t * 3.1));
+    if (t < T0(1)) cam.rotateZ(0.26 * Math.sin(t * 4.6));
     if (inS(t, SN.freeze) && t > wn.freezes + 0.2 && t < wn.freezes + 0.6) cam.rotateZ(0.04 * Math.sin(t * 70));
     if (inS(t, SN.batt) && t > tTopple && t < tTopple + 0.6) cam.rotateZ(0.03 * Math.sin(t * 60));
     cam.updateMatrixWorld();
@@ -661,7 +663,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // aim the tank cutaways at the camera
     for (const T of [hotT, coldT]) if (T.cut.visible) { const a = Math.atan2(cam.position.x - T.T.x, cam.position.z - T.T.z); T.cut.rotation.y = a; }
     // flash
-    const fk = t >= tFlash - 0.05 && t < tFlash + 0.45 ? (t < tFlash ? (t - tFlash + 0.05) / 0.05 : 1 - (t - tFlash) / 0.45) : 0;
+    const fk = t >= tFlash - 0.03 && t < tFlash + 0.15 ? (t < tFlash ? (t - tFlash + 0.03) / 0.03 : 1 - (t - tFlash) / 0.15) : 0;
     flash.visible = fk > 0.01; if (flash.visible) { cam.getWorldDirection(_cd); flash.position.copy(cam.position).addScaledVector(_cd, 1); flash.quaternion.copy(cam.quaternion); flash.material.opacity = fk; }
     hud.forEach(h => { const vis = t >= h.a && t < h.b; if (!vis) { h.s.visible = false; return; } placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35))); });
   });
@@ -669,11 +671,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir
     // S0 hook: rush low up the south lane toward the blazing tower; flash; night, fast push from the east, town lights beyond
     .follow(T0(0), (t, u) => {
-      if (t < tFlash) { const k = t / tFlash, z = lerp(340, 215, k); return { pos: [lerp(30, 22, k) + 1.5 * Math.sin(t * 2), 14 + 0.5 * Math.sin(t * 3), z], look: [0, lerp(55, 70, k), 0] }; }
-      const k = clamp((t - tFlash) / (T0(1) - tFlash)); return { pos: [lerp(150, 95, k), lerp(34, 26, k), lerp(70, 44, k)], look: [lerp(-60, -90, k), lerp(40, 32, k), lerp(-10, -8, k)] };
+      if (t < tFlash) { const k = t / tFlash, z = lerp(430, 75, k); return { pos: [lerp(28, 20, k) + 1.5 * Math.sin(t * 2), 12.2 + 0.3 * Math.sin(t * 3), z], look: [0, lerp(16, 48, k), lerp(-20, -40, k)] }; }
+      const k = clamp((t - tFlash) / (T0(1) - tFlash)); return { pos: [lerp(270, 110, k), lerp(13.5, 13, k), lerp(46, 30, k)], look: [lerp(-40, -90, k), lerp(32, 26, k), lerp(-4, -8, k)] };
     }, { fov: 66, push: 0, drift: 0 })
     // S1 night: dive toward the hot tank, its shell opens to show the glow
-    .follow(T0(1), (t, u) => { const k = ease.cruise(u), a = lerp(-0.25, -0.75, k), R = lerp(62, 27, k); return { pos: [HT.x + Math.cos(a) * R, lerp(36, 15, k), HT.z + Math.sin(a) * R], look: [HT.x, lerp(6, 5, k), HT.z] }; }, { fov: 62, push: 0, drift: 0 })
+    .follow(T0(1), (t, u) => { const k = ease.cruise(u), a = lerp(0.6, -0.9, k), R = lerp(85, 25, k); return { pos: [HT.x + Math.cos(a) * R, lerp(20, 14, k), HT.z + Math.sin(a) * R], look: [HT.x, lerp(8, 5, k), HT.z] }; }, { fov: 62, push: 0, drift: 0 })
     // S2-S3 panel field: skim low between rows as they pop up, then rise to see the town go dark
     .follow(T0(2), (t, u) => {
       const k1 = clamp((t - T0(2)) / (T0(3) - T0(2))), k2 = clamp((t - T0(3)) / (T0(4) - T0(3)));
@@ -683,7 +685,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S4 battery mountain beside the town, then it slumps
     .follow(T0(4), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-872, -884, k), lerp(8, 13, k), lerp(298, 312, k)], look: [lerp(-936, -930, k), lerp(34, 26, k), lerp(205, 222, k)] }; }, { fov: 66, push: 0, drift: 0 })
     // S5-S6 rings pop out, camera spirals up; tower shoots up, mirrors tilt, beams
-    .follow(T0(5), (t, u) => { const k = ease.cruise(u), a = lerp(0.2, 1.75, k), R = lerp(175, 120, k); return { pos: [Math.cos(a) * R, lerp(16, 112, ease.inOut(u)), Math.sin(a) * R], look: [0, lerp(4, 115, ease.inOut(clamp(u * 1.3 - 0.15))), 0] }; }, { fov: 64, push: 0, drift: 0 })
+    .follow(T0(5), (t, u) => { const k = ease.cruise(u), a = lerp(0.2, 2.7, k), R = lerp(170, 105, k); return { pos: [Math.cos(a) * R, lerp(16, 112, ease.inOut(u)), Math.sin(a) * R], look: [0, lerp(4, 115, ease.inOut(clamp(u * 1.3 - 0.15))), 0] }; }, { fov: 64, push: 0, drift: 0 })
     // S7 the 40-storey block next to the tower, then pull up high over the pitch-stamped field
     .follow(T0(7), (t, u) => {
       const s = clamp((t - wn.field7 + 0.3) / (T1(7) - wn.field7 + 0.3));
@@ -691,20 +693,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = ease.inOut(s); return { pos: [lerp(30, 380, k), lerp(150, 980, k), lerp(72, 900, k)], look: [lerp(-12, 0, k), lerp(132, 0, k), lerp(12, -40, k)] };
     }, { fov: 64, push: 0, drift: 0 })
     // S8 orbit the receiver close
-    .follow(T0(8), (t, u) => { const k = ease.cruise(u), a = lerp(0.5, -0.35, k), R = lerp(30, 21, k); return { pos: [Math.cos(a) * R, lerp(124, 134, k), Math.sin(a) * R], look: [0, RCY, 0] }; }, { fov: 60, push: 0, drift: 0 })
+    .follow(T0(8), (t, u) => { const k = ease.cruise(u), a = lerp(0.6, -1.4, k), R = lerp(30, 18, k); return { pos: [Math.cos(a) * R, lerp(121, 137, k), Math.sin(a) * R], look: [0, RCY, 0] }; }, { fov: 60, push: 0, drift: 0 })
     // S9 dive down the hot pipe beside the glowing blob
     .follow(T0(9), (t, u) => { const b = pathPt(DOWN, blobU9(t)); return { pos: [b.x + 12.5, Math.max(28, b.y + 3.5), b.z + 9.5], look: [b.x + 1.5, b.y - 1.6, b.z + 1.0] }; }, { fov: 62, push: 0, drift: 0 })
     // S10 the hot tank in section: level rises, thermos cap drops on
-    .follow(T0(10), (t, u) => { const k = ease.cruise(u), a = lerp(-0.15, -0.95, k), R = lerp(34, 29, k); return { pos: [HT.x + Math.cos(a) * R, lerp(13, 22, k), HT.z + Math.sin(a) * R], look: [HT.x, lerp(6, 9, k), HT.z] }; }, { fov: 62, push: 0, drift: 0 })
+    .follow(T0(10), (t, u) => { const k = ease.cruise(u), a = lerp(0.1, -1.45, k), R = lerp(36, 26, k); return { pos: [HT.x + Math.cos(a) * R, lerp(13, 22, k), HT.z + Math.sin(a) * R], look: [HT.x, lerp(6, 9, k), HT.z] }; }, { fov: 62, push: 0, drift: 0 })
     // S11-S12 Gus vs the mirrors
     .follow(T0(11), (t, u) => {
-      const k = ease.cruise(u), d = lerp(0.82, 0.62, k);
-      const P = GG.clone().addScaledVector(uOut, -5.4 * d).addScaledVector(uTan, 4.2 * d); P.y = lerp(1.15, 0.95, k);
-      const L = GG.clone().addScaledVector(uOut, 3.5).addScaledVector(uTan, -0.4); L.y = lerp(2.5, 2.3, k);
+      const k = ease.cruise(u), d = lerp(5.4, 3.9, k), ph = lerp(0.95, -0.85, k);
+      const P = GG.clone().addScaledVector(uOut, -Math.cos(ph) * d).addScaledVector(uTan, Math.sin(ph) * d); P.y = lerp(1.2, 0.95, k);
+      const L = GG.clone().addScaledVector(uOut, 1.8); L.y = lerp(2.1, 1.9, k);
       return { pos: P.toArray(), look: L.toArray() };
     }, { fov: 64, push: 0, drift: 0 })
     // S13 night falls: orbit the tanks, the hot tank keeps glowing
-    .follow(T0(13), (t, u) => { const k = ease.cruise(u), a = lerp(-0.55, 0.35, k), R = lerp(52, 44, k); return { pos: [24 + Math.cos(a) * R, lerp(30, 20, k), -16 + Math.sin(a) * R], look: [HT.x - 4, 6, HT.z + 2] }; }, { fov: 62, push: 0, drift: 0 })
+    .follow(T0(13), (t, u) => { const k = ease.cruise(u), a = lerp(-0.95, 0.9, k), R = lerp(48, 38, k); return { pos: [24 + Math.cos(a) * R, lerp(26, 16, k), -16 + Math.sin(a) * R], look: [HT.x - 4, 6, HT.z + 2] }; }, { fov: 62, push: 0, drift: 0 })
     // S14 down into the turbine hall, then pull up and along the power line toward the town
     .follow(T0(14), (t, u) => {
       const s = clamp((t - wn.turbine - 0.4) / (T1(14) - wn.turbine - 0.4));
@@ -712,7 +714,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = ease.inOut(s); return { pos: [lerp(-27, -60, k), lerp(10.5, 52, k), lerp(0.5, 48, k)], look: [lerp(-31, -520, k), lerp(3.4, 6, k), lerp(HALL.z, -8, k)] };
     }, { fov: 64, push: 0, drift: 0 })
     // S15 dolly along the hot pipe as the salt crusts over and cracks
-    .follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(21, 6, k), lerp(3.6, 3.0, k), -29.6], look: [lerp(17, 3, k), 2, FRZ.z] }; }, { fov: 58, push: 0, drift: 0 })
+    .follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(23, 5, k), lerp(3.4, 2.9, k), -31.0], look: [lerp(16, 0, k), 2, FRZ.z] }; }, { fov: 58, push: 0, drift: 0 })
     // S16 the cold tank in section, then ride the blob back up the tower
     .follow(T0(16), (t, u) => {
       const s = clamp((t - T0(16) - 1.2) / (T1(16) - T0(16) - 1.2));
@@ -724,7 +726,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S17 the round-the-clock time-lapse: orbit the tower while day and night race past
     .follow(T0(17), (t, u) => { const k = ease.cruise(u), a = lerp(1.9, 3.0, k), R = lerp(300, 250, k); return { pos: [Math.cos(a) * R, lerp(105, 85, k), Math.sin(a) * R], look: [0, lerp(85, 95, k), 0] }; }, { fov: 64, push: 0, drift: 0 })
     // S18 golden: sweep up the south lane toward the glowing tower (echoes the hook)
-    .follow(T0(18), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-2, 1.5, k), lerp(8, 20, k), lerp(320, 190, k)], look: [0, lerp(100, 118, k), 0] }; }, { fov: 62, push: 0, drift: 0 })
+    .follow(T0(18), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-2, 1.5, k), lerp(8, 22, k), lerp(370, 150, k)], look: [0, lerp(100, 118, k), 0] }; }, { fov: 62, push: 0, drift: 0 })
     // S19 Gus on a stowed mirror, camera gliding toward and alongside him
     .follow(T0(19), (t, u) => {
       const d = lerp(8.75, 8.45, clamp((t - T0(19)) / (END - T0(19)))), cy = GF.top + 2.15;

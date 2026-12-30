@@ -339,7 +339,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const party = new THREE.Group(); scene.add(party);
   const dancers = [];
   { const r = rng(31), cols = [0xe86a5c, 0x4f8fd6, 0xf2c14e, 0x6cc3a0, 0x9b7fd1, 0xff9a5c, 0x3a3f47, 0xe86a9c];
-    const spots = [[9.5, 4.5], [10.2, 2.8], [10.5, 7.5], [13, 5], [8, 9.5], [13.5, 9], [11.5, 11.5], [8.8, 13]];
+    const spots = [[8.2, 3.9], [9.8, 5.4], [7.4, 6.4], [11.0, 3.6], [8.8, 7.8], [11.4, 6.8], [6.6, 8.6], [10.4, 9.2]];
     spots.forEach(([x, z], i) => { const p = kit.person(party, [x, 0, z]); p.children[0].material = kit.mat(cols[i]); const armL = meshBox(p, new THREE.BoxGeometry(0.12, 0.75, 0.12).translate(0, 0.35, 0), kit.mat(cols[i]), [0, 1.0, 0.27]); const armR = meshBox(p, new THREE.BoxGeometry(0.12, 0.75, 0.12).translate(0, 0.35, 0), kit.mat(cols[i]), [0, 1.0, -0.27]); dancers.push({ p, x, z, ph: r() * 6, armL, armR }); });
     // string lights on poles
     const poles = [[7, 2.5], [15, 4], [15, 12.5], [7, 15]];
@@ -429,7 +429,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   Hh(lbl('= 2 OLD BULBS', WRM), wn.bulbs - 0.15, T0(11), 0, YB, 0.11);
   Hh(lbl('15° AN HOUR', YEL), wn.n15 - 0.1, T0(12), 0, YA, 0.12);
   Hh(lbl('SAME PACE AS THE SUN', WRM), wn.pacing - 0.15, T0(12), 0, YB, 0.09);
-  Hh(kit.bubble(scene, 'Slow jam!', [0, 0, 0], 1), T1(13) - 1.15, T0(14), 0.1, -0.55, 0.12);
+  Hh(kit.bubble(scene, 'Slow jam!', [0, 0, 0], 1), T1(13) - 1.15, T0(14), 0.02, 0.42, 0.15);
   Hh(lbl('TRIPLE GLAZED', BLU), wn.glazed - 0.15, T0(15), 0, YA, 0.11);
   Hh(lbl('THICK INSULATION', ORG), wn.insul - 0.15, T0(15), 0, YB, 0.1);
   Hh(lbl('WINTER: GLASS TO SUN', BLU), wn.winter15 - 0.05, wn.summer15 - 0.1, 0, YA, 0.09);
@@ -461,6 +461,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const sunVec = t => { const { psi, el } = sunState(t); return V3(Math.cos(psi) * Math.cos(el), Math.sin(el), -Math.sin(psi) * Math.cos(el)); };
   // house rotation (glass faces local +X -> world (cos th, -sin th))
   const theta = t => {
+    if (t >= T0(SN.ring) && t < T0(SN.dial)) return PSI0 + 0.07 * t + 0.3 * (t - T0(SN.ring));
     if (t < T0(SN.dial)) return PSI0 - 2.9 * Math.exp(-1.25 * t) + 0.07 * t;
     if (t < T0(SN.gag1)) return sunState(t).psi;
     if (t < T0(SN.season)) return 0.07 * t - 4.5;
@@ -637,9 +638,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const scr = t >= wn.headph - 0.2 && t < T0(SN.gag2) + 1.0;
       wings.forEach(c => { c.scale.set(1, 1, 1); });
             const ws = wings.find(c => c.userData.side === 1), wo = wings.find(c => c.userData.side === -1);
-      if (scr) { const sp = t < T0(SN.gag2) ? 15 : 15 * (1 - prog(t, T0(SN.gag2), 1)); ws.rotation.set(-0.95, 0.5 * Math.sin(t * sp), 0); }
-      else { ws.rotation.set(0.75, 0, 0); ws.scale.set(1, 1, 0.5); }
-      wo.rotation.set(-0.75, 0, 0); wo.scale.set(1, 1, 0.5);
+      if (scr) { const sp = t < T0(SN.gag2) ? 15 : 15 * (1 - prog(t, T0(SN.gag2), 1)); wo.rotation.set(1.3, 0.55 * Math.sin(t * sp), 0); wo.scale.set(1, 1, 1.6); }
+      else { wo.rotation.set(-0.75, 0, 0); wo.scale.set(1, 1, 0.5); }
+      ws.rotation.set(0.75, 0, 0); ws.scale.set(1, 1, 0.5);
       head.rotation.set(0, t >= wn.slow ? -0.9 * prog(t, wn.slow, 0.5) : 0.15 * Math.sin(t * 3), t < wn.slow - 0.4 ? 0.45 + 0.15 * Math.sin(t * 14) : 0.3 + 0.15 * Math.sin(t * 1.4));
     } else if (t >= T0(SN.follow) - 0.01) {
       gV = true; phones.visible = false; gus.scale.setScalar(1);
@@ -678,7 +679,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S3 north side looking south: the sun races over, the near wall stays shady
     .follow(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(7.5, 2.5, k), lerp(2.2, 1.8, k), lerp(-14.5, -9.2, k)], look: [lerp(1, -1.5, k), lerp(8.5, 2.6, k), lerp(4, -4, k)] }; }, { fov: 72 })
     // S4-S5 glass cube slams down, then freezes and leaks heat
-    .follow(T0(4), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(17, 10.5, k), lerp(5, 4.2, k), lerp(14, 9.5, k)], look: [0, lerp(3.2, 3.6, k), 0] }; }, { fov: 64 })
+    .follow(T0(4), (t, u) => { const k = ease.cruise(u); return orbit(lerp(1.0, 0.15, k), lerp(20, 12, k), lerp(5.5, 4.0, k), lerp(3.2, 3.8, k)); }, { fov: 64 })
     // S6 the cube shatters; a ghost drum turns to follow the sun
     .follow(T0(6), (t, u) => { const k = ease.cruise(u); return orbit(SUNA + lerp(0.9, 2.2, k), lerp(17, 21, k), lerp(5, 11, k), 6); }, { fov: 66 })
     // S7 rise up the mast, stairs spiralling up inside the cut
@@ -686,13 +687,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S8 floors drop on, camera circling
     .follow(T0(8), (t, u) => { const k = ease.cruise(u); return orbit(SUNA - 0.6 + lerp(0, 0.9, k), lerp(19, 16, k), lerp(9, 7.5, k), 7.5); }, { fov: 66 })
     // S9-S10 cutaway of the base: ring, gear teeth, motor, then the bulbs
-    .follow(T0(9), (t, u) => { const k = ease.cruise(u), a = CUTA + lerp(-0.38, 0.38, k), r = lerp(8.4, 7.0, k); const [s, c] = ang(a); return { pos: [s * r, lerp(1.9, 1.5, k), c * r], look: [s * 1.6, lerp(2.4, 2.2, k), c * 1.6] }; }, { fov: 66, push: 0, drift: 0 })
+    .follow(T0(9), (t, u) => { const k = ease.cruise(u), a = CUTA + lerp(-0.62, 0.62, k), r = lerp(8.6, 6.6, k); const [s, c] = ang(a); return { pos: [s * r, lerp(2.4, 1.3, k), c * r], look: [s * 1.2, lerp(2.6, 2.2, k), c * 1.2] }; }, { fov: 66, push: 0, drift: 0 })
     // S11 the dial: pointer and sun sweep together
     .follow(T0(11), (t, u) => { const k = ease.cruise(u); return orbit(SUNA + 2.6 + lerp(0, 0.7, k), lerp(17, 14.5, k), lerp(25, 20, k), 0); }, { fov: 70 })
     // S12 Gus at the speaker stack scratching the rim
     .follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: [STK.x + lerp(3.9, 3.0, k), lerp(3.1, 3.3, k), STK.z + lerp(-2.9, -2.1, k)], look: [STK.x, lerp(2.9, 3.2, k), STK.z] }; }, { fov: 58, push: 0, drift: 0 })
     // S13 wide: the party in slow motion, Gus bobbing on his stack
-    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(14.2, 12.8, k), lerp(3.6, 3.2, k), lerp(-4.2, -2.6, k)], look: [lerp(8, 7.2, k), 2.2, lerp(5, 4, k)] }; }, { fov: 62, push: 0, drift: 0 })
+    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(14.2, 12.8, k), lerp(3.6, 3.2, k), lerp(-4.2, -2.6, k)], look: [lerp(7.2, 6.6, k), 1.5, lerp(3.6, 2.8, k)] }; }, { fov: 62, push: 0, drift: 0 })
     // S14 above the top floor: roof lifts, thin glass vs thick insulation
     .follow(T0(14), (t, u) => { const k = ease.cruise(u); const a = th0 => th0; return orbit(lerp(1.6, 2.3, k), lerp(12.5, 10.5, k), lerp(21, 19.5, k), 9.4); }, { fov: 62 })
     // S15 winter -> summer, wide orbit
