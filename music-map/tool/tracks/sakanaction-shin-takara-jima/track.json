@@ -1,0 +1,23 @@
+{
+  "title": "Shin Takara Jima",
+  "artist": "Sakanaction",
+  "label": "Victor",
+  "year": "2015",
+  "genre": "New Wave",
+  "country": "Japan",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2127562057",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2015-09-30",
+  "target": [
+    3003,
+    3585
+  ]
+}
