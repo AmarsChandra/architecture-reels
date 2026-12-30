@@ -1,0 +1,23 @@
+{
+  "title": "You! Me! Dancing!",
+  "artist": "Los Campesinos!",
+  "label": "Wichita",
+  "year": "2007",
+  "genre": "Indie Pop",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/564944042",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2018-10-12",
+  "target": [
+    1323,
+    3624
+  ]
+}
