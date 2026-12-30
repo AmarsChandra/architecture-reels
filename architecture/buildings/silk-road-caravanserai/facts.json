@@ -1,0 +1,66 @@
+{
+ "building": "Silk Road caravanserai (generic typical square roadside inn; real example for numbers: the large 13th-century Anatolian han near Aksaray, Turkey, not named in narration)",
+ "city": "Anatolia, Turkey (example); caravanserais stood along trade routes from the Balkans and Anatolia through Persia to Central Asia",
+ "architect": "none: a building type, not a single building; no patron or ruler named",
+ "year": "example han dated 1229 by its inscription (spoken 'twelve twenty-nine'); rebuilt after a fire in 1278 (not spoken)",
+ "facts": [
+  {
+   "claim": "Problem: caravans travelling and camping in open country were exposed to weather and thieves; caravanserais gave a safe, walled place to rest for people, animals and goods",
+   "source": "https://education.nationalgeographic.org/resource/caravanserai/ ; https://archive.aramcoworld.com/issue/201104/spine.of.the.silk.roads.htm"
+  },
+  {
+   "claim": "Solution: a square or rectangular enclosure with high, plain, windowless outer walls, entered through a single gate; the single gate made the whole complex defensible against theft",
+   "source": "https://amaranth.unm.edu/silk-road/essays/waystations-architecture/ ; https://web.mit.edu/4.611/www/L8.html ; https://archnet.org/sites/4017"
+  },
+  {
+   "claim": "One main gate, tall and wide enough for a fully loaded camel to pass through",
+   "value": 1,
+   "source": "https://amaranth.unm.edu/silk-road/essays/waystations-architecture/ (citing O. R. Constable, Housing the Stranger in the Mediterranean World) ; https://education.nationalgeographic.org/resource/caravanserai/"
+  },
+  {
+   "claim": "At night the main gate was secured from inside (with heavy chains in many accounts) and a porter kept watch just inside the gate",
+   "source": "https://education.nationalgeographic.org/resource/caravanserai/ ; https://archive.aramcoworld.com/issue/201104/spine.of.the.silk.roads.htm"
+  },
+  {
+   "claim": "Inside: a large open central courtyard, usually with a well, fountain or cistern for water",
+   "source": "https://education.nationalgeographic.org/resource/caravanserai/ ; https://en.wikipedia.org/wiki/Caravanserai ; https://storymaps.arcgis.com/stories/e2535e08ff3249e0851b5a80d8581658"
+  },
+  {
+   "claim": "Around the courtyard: rows of small vaulted rooms/alcoves (iwans) for travellers; storerooms for goods and stables for the animals inside the walls, often at ground level or along the side arcades; at the Aksaray han the stables were in the arcades on both sides of the courtyard",
+   "source": "https://amaranth.unm.edu/silk-road/essays/waystations-architecture/ ; https://archnet.org/sites/4017 ; https://en.wikipedia.org/wiki/Sultan_Han"
+  },
+  {
+   "claim": "In summer heat travellers slept on the flat roof (first-hand account of a caravanserai near Baghdad, Harper's Monthly; hedged as 'reportedly' in narration)",
+   "source": "Harper's New Monthly Magazine vol. 109 (1904), p. 580 ; https://kwx.liehendr.com/content/wikisource_en_all_maxi_2022-09/A/Page%3AHarper's_New_Monthly_Magazine_-_v109.djvu/580"
+  },
+  {
+   "claim": "Large Anatolian hans added a covered, vaulted winter hall; at the Aksaray han the hall is about 30 m wide by 40 m long, five aisles (not spoken)",
+   "source": "https://archnet.org/sites/4017 ; https://en.wikipedia.org/wiki/Sultan_Han"
+  },
+  {
+   "claim": "Caravanserais were spaced about a day's journey apart; in Iran typically 30 to 40 km in open landscapes such as deserts (National Geographic: about 32 to 40 km on the busiest routes)",
+   "value": 30,
+   "source": "https://en.wikipedia.org/wiki/Caravanserai ; https://education.nationalgeographic.org/resource/caravanserai/"
+  },
+  {
+   "claim": "Upper end of the typical spacing: 40 km",
+   "value": 40,
+   "source": "https://en.wikipedia.org/wiki/Caravanserai ; https://education.nationalgeographic.org/resource/caravanserai/"
+  },
+  {
+   "claim": "Twist: in many systems (Seljuk / Ottoman Anatolia, endowed caravanserais) travellers could stay free for up to three days, with food, lodging and security paid by the endowment; practice varied by region and era (hedged with 'reportedly')",
+   "value": 3,
+   "source": "https://turkeytravelplanner.com/architecture/SeljukCaravanserais.html ; https://wikiwand.com/en/articles/Han_(inn) ; https://muslimheritage.com/seljuk-caravanserai/"
+  },
+  {
+   "claim": "Example: the large han near Aksaray (Turkey) is dated 1229 by its inscription; spoken as 'twelve twenty-nine'",
+   "value": 1229,
+   "source": "https://archnet.org/sites/4017 ; https://en.wikipedia.org/wiki/Sultan_Han"
+  },
+  {
+   "claim": "The Aksaray han is the largest caravanserai in Turkey, enclosing about 4,900 square metres (some sources give 4,866 m2); spoken 'about forty-nine hundred square metres'",
+   "value": 4900,
+   "source": "https://archnet.org/sites/4017 ; https://en.wikipedia.org/wiki/Sultan_Han ; https://structurae.net/structures/sultan-han"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "slug": "silk-road-caravanserai",
+ "title": "How a Silk Road caravanserai was designed",
+ "sentences": [
+  {
+   "text": "Your brief: a desert hotel where camels, merchants and their silk all sleep safely.",
+   "visual": "fast low swoop along a camel caravan crossing rippled dunes at dusk-blue light, bales swaying; DESERT HOTEL label then CAMELS + SILK"
+  },
+  {
+   "text": "So you start simple: everybody just camps out in the open sand.",
+   "visual": "camels kneel in a loose ring, little tents pop up, a campfire flickers; CAMP OUT? label"
+  },
+  {
+   "text": "Small problem. Howling wind, freezing nights, and thieves who stroll right in.",
+   "visual": "sand streaks blow through the camp, tents flap, frost tint creeps in, shadowy figures sneak toward the bales; WIND / COLD / THIEVES labels"
+  },
+  {
+   "text": "Easy fix: build a big square box with tall, blank, windowless walls.",
+   "visual": "four high stone walls rise around the camp from the sand, corner towers pop up; BLANK WALLS label"
+  },
+  {
+   "text": "But camels need a way in, so add one gate, tall enough for a loaded camel.",
+   "visual": "a tall arched portal punches through one wall, a loaded camel walks through with room to spare; ONE GATE label"
+  },
+  {
+   "text": "At sunset, those heavy doors swing shut and get barred from the inside.",
+   "visual": "sky dims, the two big wooden doors swing closed, a beam drops across; thieves outside turn away; SHUT AT NIGHT label"
+  },
+  {
+   "text": "Inside, you leave a huge open courtyard, with a well right in the middle.",
+   "visual": "camera flies through the gate into the open courtyard, a round stone well pops up in the centre; COURTYARD + WELL labels"
+  },
+  {
+   "text": "Now wrap the courtyard in arches: a little vaulted room for every merchant.",
+   "visual": "a ring of pointed arches pops up around the courtyard one by one, rugs and lanterns appear inside; ROOM PER MERCHANT label"
+  },
+  {
+   "text": "Trouble is, the silk and spices are precious, and the camels need beds too.",
+   "visual": "bales and spice sacks pile up in the yard, camels wander about; VALUABLE CARGO label"
+  },
+  {
+   "text": "So goods get locked in storerooms, and camels get stables inside the walls.",
+   "visual": "bales slide into storerooms, camels file into a long side stable arcade; STORES + STABLES labels"
+  },
+  {
+   "text": "In summer heat, travellers reportedly climbed up and slept on the flat roof.",
+   "visual": "night with stars, little bedrolls on the flat roof, people lying under the sky; ROOFTOP BEDS label"
+  },
+  {
+   "text": "And for winter, the grandest ones add a covered hall of stone vaults.",
+   "visual": "a long vaulted hall rises at the back of the courtyard, snow flecks outside; WINTER HALL label"
+  },
+  {
+   "text": "Meanwhile, Gus spots a merchant's weighing scale and hops onto one pan.",
+   "visual": "Gus hops onto the brass pan of a big balance scale in the courtyard; his pan clunks down"
+  },
+  {
+   "text": "One bolt of silk, then five, then a whole bale, and his side still won't budge.",
+   "visual": "merchant stacks silk bolts on the other pan, then a whole bale; Gus's pan stays down; bubble Big-boned!"
+  },
+  {
+   "text": "Here's the twist. You build the next one a day's march away.",
+   "visual": "camera rises high above, the road stretches to the horizon, a second caravanserai pops up far away"
+  },
+  {
+   "text": "Roughly thirty to forty kilometres, so the road becomes a chain of safe beds.",
+   "visual": "more caravanserais pop up along the winding road toward the horizon; 30-40 KM label"
+  },
+  {
+   "text": "Now the fun part. The first three nights were reportedly free, which kept trade flowing.",
+   "visual": "back at the gate, caravans stream in and out along the chain; FREE x3 NIGHTS label, then MORE TRADE"
+  },
+  {
+   "text": "For the grand finale: Turkey's biggest, from twelve twenty-nine, covers about forty-nine hundred square metres.",
+   "visual": "high orbit over the full caravanserai, stone walls, vaulted hall; 1229 label then 4,900 M² label"
+  },
+  {
+   "text": "And that, my friend, is how you design a Silk Road caravanserai in Anatolia.",
+   "visual": "golden-hour orbit around the walls and gate with a caravan arriving; title SILK ROAD CARAVANSERAI"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the stone well rim in the courtyard, arcades in perspective behind, camera gliding toward him; Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

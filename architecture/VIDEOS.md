@@ -1,6 +1,6 @@
 # All videos
 
-577 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+578 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -166,6 +166,7 @@
 | [Fuji Television Headquarters (Fuji Broadcasting Center)](videos/fuji-tv-building.mp4) | Odaiba, Tokyo, Japan | 1996 | 69 s | [source](buildings/fuji-tv-building/) |
 | [Fujian tulou (Hakka earth buildings)](videos/fujian-tulou.mp4) | south-west Fujian province, China | 12th-20th century | 79 s | [source](buildings/fujian-tulou/) |
 | [Galaxy SOHO](videos/galaxy-soho.mp4) | Beijing | 2012 | 79 s | [source](buildings/galaxy-soho/) |
+| [Galician hórreo (raised granary); hero example: the hórreo of Carnota](videos/galician-horreo.mp4) | Galicia, north-west Spain; hero hórreo in Carnota (A Coruña), on the Costa da Morte | Carnota hórreo begun 1768 (some sources 1760), extended/finished 1783 | 81 s | [source](buildings/galician-horreo/) |
 | [Gando Primary School](videos/gando-primary-school.mp4) | Gando, Burkina Faso | 2001 | 80 s | [source](buildings/gando-primary-school/) |
 | [Ganter Bridge](videos/ganter-bridge.mp4) | Ried-Brig | 1980 | 79 s | [source](buildings/ganter-bridge/) |
 | [Ganvie stilt village](videos/ganvie-stilt-village.mp4) | Lake Nokoue, near Cotonou, Benin |  | 81 s | [source](buildings/ganvie-stilt-village/) |

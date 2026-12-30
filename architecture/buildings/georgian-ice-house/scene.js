@@ -274,8 +274,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const saw = new THREE.Group(); p.add(saw); saw.position.set(0.45, 0.9, 0); kit.box(saw, [0.06, 1.3, 0.35], null, [0, -0.9, 0], { material: sawMat }); kit.box(saw, [0.1, 0.12, 0.6], 0x6b4f36, [0, 0.35, 0]);
     workers.push({ p, saw, x, z, ph: n * 1.3 });
   });
-  const lakeBlocks = [], channels = []; { const r = rnd(13); crew.forEach(([x, z], n) => { for (let k = 0; k < 5; k++) { const b = kit.box(scene, [0.75, 0.5, 0.75], null, [x + Math.sign(x) * 1.4 + (k % 2) * 0.8 * Math.sign(x), LAKEY + Math.floor(k / 2) * 0.5, z + (r() - 0.5) * 0.6], { material: iceBlockMat }); b.rotation.y = r() * 0.4; lakeBlocks.push(b); } }); }
-  { const r = rnd(29); for (let z = -100; z < -24; z += 2.6) for (const sx of [-1, 1]) { if (r() < 0.25) continue; const x = sx * (2.3 + r() * 1.4), n = 1 + Math.floor(r() * 3); for (let k = 0; k < n; k++) { const b = kit.box(scene, [0.8, 0.5, 0.8], null, [x + (r() - 0.5) * 0.2, LAKEY + k * 0.5, z + (r() - 0.5) * 0.4], { material: iceBlockMat }); b.rotation.y = (r() - 0.5) * 0.5; lakeBlocks.push(b); } } }
+  const lakeBlocks = [], channels = [], lakeChunks = []; { const r = rnd(13); crew.forEach(([x, z], n) => { for (let k = 0; k < 5; k++) { const b = kit.box(scene, [0.75, 0.5, 0.75], null, [x + Math.sign(x) * 1.4 + (k % 2) * 0.8 * Math.sign(x), LAKEY + Math.floor(k / 2) * 0.5, z + (r() - 0.5) * 0.6], { material: iceBlockMat }); b.rotation.y = r() * 0.4; lakeBlocks.push(b); } }); }
+  { const r = rnd(29); for (let z = -262; z < -24; z += 2.6) for (const sx of [-1, 1]) { if (r() < 0.25) continue; const x = sx * (2.3 + r() * 1.4), n = 1 + Math.floor(r() * 3); for (let k = 0; k < n; k++) { const b = kit.box(scene, [0.8, 0.5, 0.8], null, [x + (r() - 0.5) * 0.2, LAKEY + k * 0.5, z + (r() - 0.5) * 0.4], { material: iceBlockMat }); b.rotation.y = (r() - 0.5) * 0.5; lakeBlocks.push(b); } } }
+  { const list = [], r = rnd(83); for (let n = 0; n < 2600; n++) { const z = -262 + r() * 242, x = (r() - 0.5) * 30; if (Math.abs(x) < 1.6 && z > -60) continue; const sz = 0.25 + r() * 0.6; list.push({ p: [x, LAKEY + sz * 0.25, z], s: [sz, sz * 0.5, sz * (0.7 + r() * 0.6)], ry: r() * 3, c: [0xe4f2f8, 0xcfe4ee, 0xf2f8fb, 0x9fbccc][n % 4] }); }
+    const im = instBoxes(scene, new THREE.MeshStandardMaterial({ roughness: 0.3 }), list); lakeChunks.push(im); }
+  { const r = rnd(84); for (let n = 0; n < 40; n++) { const z = -260 + n * 5.8, x = (n % 2 ? 1 : -1) * (3 + r() * 6); const c = kit.box(scene, [3 + r() * 4, 0.02, 0.35], 0x3f6f88, [x, LAKEY + 0.005, z]); c.rotation.y = (r() - 0.5) * 0.8; channels.push(c); } }
   const HC = V3(-16, LAKEY, -32);
   { const r = rnd(47);
     for (let k = 0; k < 9; k++) { const b = kit.box(scene, [0.8, 0.5, 0.8], null, [HC.x + (k % 3 - 1) * 0.82, LAKEY + Math.floor(k / 3) * 0.5 + 0, HC.z + (Math.floor(k / 3) % 2 ? 0.2 : -0.2) + (r() - 0.5) * 0.2], { material: iceBlockMat }); b.rotation.y = (r() - 0.5) * 0.3; lakeBlocks.push(b); }
@@ -358,7 +361,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     shade: wAt(/^shade/i, 11, T0(11) + 1.0), north: wAt(/^north/i, 11, T1(11) - 1.0),
     winter12: wAt(/^winter/i, 12, T0(12) + 1.0), lake12: wAt(/^lake/i, 12, T0(12) + 2.6), ram: wAt(/^ram/i, 12, T1(12) - 1.0),
     conducts: wAt(/^conduct/i, 13, T0(13) + 1.6), orch: wAt(/^orchestra/i, 13, T1(13) - 0.6),
-    faster: wAt(/^faster/i, 14, T0(14) + 0.2), once: wAt(/^once/i, 14, T1(14) - 0.3),
+    faster: wAt(/^faster/i, 14, T0(14) + 0.2), once: wAt(/^slam/i, 14, T1(14) - 1.4),
     year: wAt(/^year/i, 15, T0(15) + 2.4), two15: wAt(/^two/i, 15, T1(15) - 0.4),
     ships: wAt(/^ships/i, 16, T0(16) + 0.6), half: wAt(/^half/i, 16, T0(16) + 1.6), single: wAt(/^single/i, 16, T1(16) - 0.6),
     n1500: wAt(/^(fifteen|1)/i, 17, T0(17) + 1.6), england: wAt(/^england/i, 17, T1(17) - 0.8),
@@ -386,7 +389,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   Hh(lbl('WINTER HARVEST', BLU), wn.winter12 - 0.1, T0(13), 0, YA, 0.1);
   Hh(lbl('RAM IT DOWN', YEL), wn.ram - 0.2, T0(13), 0, YB2, 0.12);
   Hh(lbl('MAESTRO GUS', WRM), wn.orch - 0.4, T0(14), 0, YA, 0.11);
-  Hh(kit.bubble(scene, 'Fortissimo!', [0, 0, 0], 1), wn.once + 0.1, T0(15), -0.2, 0.62, 0.12);
+  Hh(kit.bubble(scene, 'Fortissimo!', [0, 0, 0], 1), wn.once + 0.1, T0(15), 0.12, 0.5, 0.12);
   Hh(lbl('≈ 1 YEAR', YEL), wn.year - 0.2, T0(16), 0, YA, 0.13);
   Hh(lbl('SOMETIMES 2', GRN), wn.two15 - 0.2, T0(16), 0, YB2, 0.11);
   Hh(lbl('ICE FROM ABROAD', BLU), wn.ships - 0.1, T0(17), 0, YA, 0.1);
@@ -431,7 +434,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const fr = lakeFrozen(t); lakeIce.visible = fr; lakeWater.visible = !fr;
     const lakeWork = t < T0(SN.shed) || inS(t, SN.harvest, SN.harvest);
     workers.forEach((o, i) => { o.p.visible = lakeWork; o.saw.position.y = 0.9 + 0.25 * Math.sin(t * 9 + o.ph); o.p.rotation.y = 0.4 * Math.sin(o.ph); o.p.children[1].position.y = 1.5 + 0.04 * Math.sin(t * 9 + o.ph); });
-    lakeBlocks.forEach(b => b.visible = lakeWork); channels.forEach(c => c.visible = lakeWork);
+    lakeBlocks.forEach(b => b.visible = lakeWork); channels.forEach(c => c.visible = lakeWork); lakeChunks.forEach(c => c.visible = lakeWork);
 
     // trees
     const grow = t < T0(SN.trees) ? 0 : prog(t, wn.shade - 0.6, 1.4, ease.out);
@@ -559,8 +562,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
   const cat = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal');
 
+  const cr = u => 0.55 * u + 0.45 * ease.cruise(u);
   const dir = withFollow(new Director(camera, { push: 0.08, drift: 0.1 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.55 : 1, hk = t < T0(1) ? 1.6 : 1; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.06 * Math.sin(t * 3.0)); cam.updateMatrixWorld(); });
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.55 : 1, hk = t < T0(1) ? 2.6 : 1; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.09 * Math.sin(t * 3.4)); if (t >= G2 && t < T0(SN.year)) { const sl = t - wn.once; cam.rotateX(sl > 0 && sl < 0.5 ? 0.05 * Math.sin(sl * 40) * (1 - sl * 2) : 0.012 * Math.sin(t * 18)); } cam.updateMatrixWorld(); });
   dir.post.push((t, cam) => hud.forEach(h => {
     const vis = t >= h.a && t < h.b;
     if (!vis) { h.s.visible = false; return; }
@@ -568,37 +572,37 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }));
   dir
     // S0 hook: skim the frozen lake past the ice cutters toward the wooded bank
-    .follow(T0(0), (t, u) => { const k = ease.cruise(u), a = lerp(0.2, 5.6, k), R = lerp(4.6, 3.8, k), y = lerp(2.6, 1.5, k); return { pos: [HC.x + Math.cos(a) * R, y, HC.z + Math.sin(a) * R], look: [HC.x + Math.cos(a + 2.1) * 6, y - 1.3, HC.z + Math.sin(a + 2.1) * 6] }; }, { fov: 72 })
+    .follow(T0(0), (t, u) => { const z = lerp(-245, -24, 1 - Math.pow(1 - u, 1.4)), x = 1.6 * Math.sin(u * 7) - 2.0 * u; return { pos: [x, 2.6 + 0.25 * Math.sin(u * 13) + 3.6 * Math.pow(u, 3), z], look: [x * 0.5 + 0.5 + 4.6 * Math.sin(u * 9.5) * (1 - 0.8 * u), lerp(-2.6, 1.8, Math.pow(u, 2.5)), z + 13] }; }, { fov: 58 })
     // S1-S2 around the wooden shed as the ice melts away
-    .follow(T0(1), (t, u) => { const k = ease.cruise(u), a = lerp(-1.5, 1.1, k), R = lerp(7.5, 5.0, k); return { pos: [SHX + Math.sin(a) * R, lerp(3.6, 2.2, k), SHZ - Math.cos(a) * R], look: [SHX, lerp(0.4, 0.2, k), SHZ] }; }, { fov: 64 })
+    .follow(T0(1), (t, u) => { const k = cr(u), a = lerp(-1.5, 1.1, k), R = lerp(7.5, 5.0, k); return { pos: [SHX + Math.sin(a) * R, lerp(3.6, 2.2, k), SHZ - Math.cos(a) * R], look: [SHX, lerp(0.4, 0.2, k), SHZ] }; }, { fov: 64 })
     // S3-S4 the bank slices open: down into the section as the egg chamber rises
-    .follow(T0(3), (t, u) => { const k = ease.cruise(u), a = lerp(-1.1, 0.25, k); return { pos: [lerp(14, 7.2, k) * Math.cos(a * 0.6) + 0.5, lerp(6.5, 0.2, k), lerp(-14, 0.5, k) + 2 * Math.sin(k * 3)], look: [0, lerp(0.5, -0.8, k), lerp(-3, 2, k)] }; }, { fov: 64 })
+    .follow(T0(3), (t, u) => { const k = cr(u), a = lerp(-1.1, 0.1, k); return { pos: [lerp(14, 8.0, k) * Math.cos(a * 0.6) + 0.5, lerp(6.5, 1.0, k), lerp(-14, -2.5, k) + 2 * Math.sin(k * 3)], look: [0, lerp(0.5, -0.8, k), lerp(-3, 0.5, k)] }; }, { fov: 64 })
+    // S4 close in the section as the courses rise
+    .follow(T0(4), (t, u) => { const k = cr(u); return { pos: [lerp(5.2, 4.2, k), lerp(-3.0, 0.6, k), lerp(-1.8, 5.2, k)], look: [0, lerp(-2.0, 0.2, k), lerp(1.4, 2.4, k)] }; }, { fov: 64 })
     // S5 cube vs sphere by the lake
-    .follow(T0(5), (t, u) => { const k = ease.cruise(u), a = lerp(-1.1, 1.0, k), R = lerp(6.4, 5.2, k); return { pos: [-18 + Math.sin(a) * R, lerp(3.8, 2.6, k), -8 - Math.cos(a) * R], look: [-18, 1.2, -8] }; }, { fov: 60 })
+    .follow(T0(5), (t, u) => { const k = cr(u), a = lerp(-1.1, 1.0, k), R = lerp(6.4, 5.2, k); return { pos: [-18 + Math.sin(a) * R, lerp(3.8, 2.6, k), -8 - Math.cos(a) * R], look: [-18, 1.2, -8] }; }, { fov: 60 })
     // S6 close along the wall section: double skin, earth on top
-    .follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(3.4, 5.4, k), lerp(-3.0, 3.4, k), lerp(7.6, 2.6, k)], look: [0, lerp(-2.0, 2.4, k), lerp(4.6, 1.6, k)] }; }, { fov: 62 })
-    // S7 down at the bottom: meltwater pools, then the drain
-    .follow(T0(7), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(3.4, 2.6, k), lerp(-2.0, -4.8, k), lerp(-1.6, 4.6, k)], look: [0, lerp(-3.4, -5.0, k), CZ] }; }, { fov: 62 })
+    .follow(T0(6), (t, u) => { const tp = wn.buried + 0.4, v = (t - T0(6)) / (T0(8) - T0(6)), sm = x => { x = clamp(x); return x * x * (3 - 2 * x); }; const y = t < tp ? lerp(-3.2, 3.2, sm((t - T0(6)) / (tp - T0(6)))) : lerp(3.2, -4.7, sm((t - tp) / (T0(8) - tp))); return { pos: [lerp(3.8, 2.7, v), y, lerp(7.4, 2.6, v) - 3.2 * Math.sin(v * Math.PI)], look: [0, Math.max(-5.0, y - 0.6), lerp(4.0, CZ, v)] }; }, { fov: 62 })
     // S8 at the entrance: the door opens and warm air rolls in
-    .follow(T0(8), (t, u) => { const k = ease.cruise(u), a = lerp(-1.0, 0.5, k), R = lerp(6.2, 4.2, k); return { pos: [3 + Math.sin(a) * R, lerp(2.8, 1.8, k), -8.9 - Math.cos(a) * R], look: [3, 1.0, -8.6] }; }, { fov: 60 })
+    .follow(T0(8), (t, u) => { const k = cr(u), a = lerp(-1.0, 0.5, k), R = lerp(6.2, 4.2, k); return { pos: [3 + Math.sin(a) * R, lerp(2.8, 1.8, k), -8.9 - Math.cos(a) * R], look: [3, 1.0, -8.6] }; }, { fov: 60 })
     // S9 x-ray from above: the bent passage, three doors shutting in turn
-    .follow(T0(9), (t, u) => { const k = ease.cruise(u), a = lerp(-1.1, 0.9, k); return { pos: [1.5 + Math.sin(a) * 6, lerp(14, 11.5, k), -3.5 - Math.cos(a) * 6], look: [1.6, 0.3, -3.4] }; }, { fov: 62 })
+    .follow(T0(9), (t, u) => { const k = cr(u), a = lerp(-1.1, 0.9, k); return { pos: [1.5 + Math.sin(a) * 6, lerp(14, 11.5, k), -3.5 - Math.cos(a) * 6], look: [1.6, 0.3, -3.4] }; }, { fov: 62 })
     // S10 back in the section: ice and straw layers drop in
-    .follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(4.6, 3.6, k), lerp(-3.6, 0.6, k), lerp(6.5, -1.5, k)], look: [0, lerp(-2.8, -1.2, k), CZ] }; }, { fov: 64 })
+    .follow(T0(10), (t, u) => { const k = cr(u); return { pos: [lerp(4.6, 3.6, k), lerp(-3.6, 0.6, k), lerp(6.5, -1.5, k)], look: [0, lerp(-2.8, -1.2, k), CZ] }; }, { fov: 64 })
     // S11 trees sprout over the bank; north-facing door in the shade
-    .follow(T0(11), (t, u) => { const k = ease.cruise(u), a = lerp(-0.7, 0.8, k), R = lerp(22, 17, k); return { pos: [2 + Math.sin(a) * R, lerp(10, 5.5, k), -3 - Math.cos(a) * R], look: [2, 1.5, -2] }; }, { fov: 62 })
+    .follow(T0(11), (t, u) => { const k = cr(u), a = lerp(-0.7, 0.8, k), R = lerp(22, 17, k); return { pos: [2 + Math.sin(a) * R, lerp(10, 5.5, k), -3 - Math.cos(a) * R], look: [2, 1.5, -2] }; }, { fov: 62 })
     // S12 winter: low along the ice cutters on the frozen lake
-    .follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(8.0, 7.0, k), lerp(2.6, 2.0, k), lerp(-90, -40, k)], look: [lerp(1, 0, k), 0.2, lerp(-80, -30, k)] }; }, { fov: 64 })
+    .follow(T0(12), (t, u) => { const k = cr(u); return { pos: [lerp(8.0, 7.0, k), lerp(2.6, 2.0, k), lerp(-90, -40, k)], look: [lerp(1, 0, k), 0.2, lerp(-80, -30, k)] }; }, { fov: 64 })
     // S13-S14 the gag: Gus conducting at the passage mouth, rammers behind
-    .follow(T0(13), (t, u) => { const k = ease.cruise(u), a = lerp(-0.75, 0.55, k), R = lerp(3.4, 2.7, k); return { pos: [0.25 + Math.cos(a) * R, lerp(1.4, 0.9, k), 0.2 + Math.sin(a) * R], look: [-0.1, 0.45, lerp(-0.1, 0.2, k)] }; }, { fov: 62 })
+    .follow(T0(13), (t, u) => { const k = u, a = lerp(-0.95, 0.75, k), R = lerp(3.6, 2.6, k); return { pos: [0.25 + Math.cos(a) * R, lerp(1.4, 0.8, k), 0.2 + Math.sin(a) * R], look: [-0.1, 0.45, lerp(-0.1, 0.2, k)] }; }, { fov: 62 })
     // S15 wide section + the seasons wheeling above
-    .follow(T0(15), (t, u) => { const k = ease.cruise(u), a = lerp(-0.7, 0.5, k), R = lerp(16, 13, k); return { pos: [Math.cos(a) * R + 2, lerp(4.5, 7.5, k), 1.5 + Math.sin(a) * R], look: [0, lerp(0.0, 1.5, k), 1.5] }; }, { fov: 60 })
+    .follow(T0(15), (t, u) => { const k = cr(u), a = lerp(-0.7, 0.5, k), R = lerp(16, 13, k); return { pos: [Math.cos(a) * R + 2, lerp(4.5, 7.5, k), 1.5 + Math.sin(a) * R], look: [0, lerp(0.0, 1.5, k), 1.5] }; }, { fov: 60 })
     // S16 alongside the ice ship on the lake
-    .follow(T0(16), (t, u) => { const k = ease.cruise(u), x = shipX(t), a = lerp(0.3, 1.5, k); return { pos: [x + Math.cos(a) * 15, lerp(3.0, 5.5, k), SHIPZ + Math.sin(a) * 15], look: [x, 3.0, SHIPZ] }; }, { fov: 62 })
+    .follow(T0(16), (t, u) => { const k = cr(u), x = shipX(t), a = lerp(0.3, 1.5, k); return { pos: [x + Math.cos(a) * 15, lerp(3.0, 5.5, k), SHIPZ + Math.sin(a) * 15], look: [x, 3.0, SHIPZ] }; }, { fov: 62 })
     // S17 rise high over the landscape dotted with ice-house mounds
-    .follow(T0(17), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(14, 40, k), lerp(5, 120, k), lerp(-16, -110, k)], look: [lerp(2, 0, k), 0, lerp(-2, 90, k)] }; }, { fov: 64 })
+    .follow(T0(17), (t, u) => { const k = cr(u); return { pos: [lerp(14, 40, k), lerp(5, 120, k), lerp(-16, -110, k)], look: [lerp(2, 0, k), 0, lerp(-2, 90, k)] }; }, { fov: 64 })
     // S18 golden-hour orbit: mound, doorway, lake
-    .follow(T0(18), (t, u) => { const k = ease.cruise(u), a = lerp(-1.1, 0.4, k), R = lerp(26, 20, k); return { pos: [2 + Math.sin(a) * R, lerp(9, 5.5, k), -2 - Math.cos(a) * R], look: [2, 1.8, -3] }; }, { fov: 58 })
+    .follow(T0(18), (t, u) => { const k = cr(u), a = lerp(-1.1, 0.4, k), R = lerp(26, 20, k); return { pos: [2 + Math.sin(a) * R, lerp(9, 5.5, k), -2 - Math.cos(a) * R], look: [2, 1.8, -3] }; }, { fov: 58 })
     // S19 Gus on his stone by the entrance, camera gliding toward him
     .follow(T0(19), (t, u) => {
       const d = lerp(8.75, 8.45, clamp((t - T0(19)) / (END - T0(19)))), cy = GFT.y + 2.35;

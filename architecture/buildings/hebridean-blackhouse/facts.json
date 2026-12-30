@@ -1,0 +1,62 @@
+{
+ "building": "Hebridean blackhouse (taigh-dubh)",
+ "city": "Isle of Lewis, Outer Hebrides, Scotland (preserved example: 42 Arnol)",
+ "architect": "vernacular, no architect",
+ "year": "traditional form; 42 Arnol built about 1885 and last lived in 1964",
+ "facts": [
+  {
+   "claim": "Problem: very few trees on Lewis; timber was scarce, so roof timbers were short, often driftwood (sometimes whale bone) and precious",
+   "source": "https://www.wikipedia.org/wiki/Blackhouse ; https://blog.historicenvironment.scot/2016/10/new-thatch-arnol-blackhouse/"
+  },
+  {
+   "claim": "Walls built as two unmortared dry-stone skins, an inner and an outer, with the gap packed with earth and/or peat; the earth core insulated and kept out draughts through the dry-stone skins",
+   "source": "https://canmore.org.uk/site/4259 ; https://www.wikipedia.org/wiki/Blackhouse ; https://intarch.ac.uk/journal/issue19/4/2.2.html"
+  },
+  {
+   "claim": "Wall thickness varies by house, roughly 1 to 2 m; recorded Lewis examples include walls about 1.3 m and about 1.5 m wide. Spoken as 'roughly one and a half metres thick'",
+   "value": 1.5,
+   "source": "https://hebrideanconnections.com/landmarks-and-archaeological-sites/33083 ; https://canmore.org.uk/site/3983 ; https://habitatio.epitesz.bme.hu/en/?p=4802"
+  },
+  {
+   "claim": "Roof timbers rest on / rise from the inner face of the wall, leaving a grassed ledge at the wall head (tobhta); water shed from the thatch fell on the wall head and core. It has long been argued the wall core was kept damp and that this insulated the house against wind and cold (disputed by some researchers, hence 'reportedly')",
+   "source": "https://intarch.ac.uk/journal/issue19/4/2.2.html ; https://direcleit.blogspot.com/2010/04/blackhouse-walls.html ; https://www.wikipedia.org/wiki/Blackhouse"
+  },
+  {
+   "claim": "Low, rounded (hipped) roofs, elaborately roped, developed to resist strong Atlantic winds; because the roof sits on the inner wall the thatch ends at the wall head with no overhang beyond the outer wall (derived from roof-on-inner-wall construction)",
+   "derived": true,
+   "source": "https://www.wikipedia.org/wiki/Blackhouse ; https://thatchinginfo.com/thatching-the-inner-outer-hebrides/"
+  },
+  {
+   "claim": "Thatch held down by ropes (of heather or straw) weighted with stones against strong winds",
+   "source": "https://artsandculture.google.com/story/life-in-the-black-house-arnol-isle-of-lewis/qQXxNvHzGfyRFg ; https://thatchinginfo.com/thatching-the-inner-outer-hebrides/"
+  },
+  {
+   "claim": "A peat fire burned in the centre of the floor with no chimney; the smoke found its way out through the thatch; it killed insects in the roof; peat fires are still burned daily at Arnol to keep the thatch in good condition and insects at bay",
+   "source": "https://www.historicenvironment.scot/visit/all/blackhouse-arnol/history-and-stories/ ; https://www.designingbuildings.co.uk/wiki/Blackhouse ; https://www.amusingplanet.com/2016/04/blackhouses-of-scotland.html"
+  },
+  {
+   "claim": "The soot-impregnated thatch was stripped and spread on the fields as fertiliser, then replaced; one source says this was done each year, while the conservation body notes full re-thatching about every ten years with yearly top-up work - hence 'reportedly'",
+   "source": "https://www.undiscoveredscotland.co.uk/lewis/blackhousemuseum ; https://blog.historicenvironment.scot/2016/10/new-thatch-arnol-blackhouse/ ; https://www.historicenvironment.scot/visit/all/blackhouse-arnol/history-and-stories/"
+  },
+  {
+   "claim": "People lived at one end and livestock (cattle) at the other under the same roof; the animals gave off heat from their bodies, helping warm the house",
+   "source": "https://www.slideshare.net/slideshow/blackhouse-vernacular-architecture/27457232 ; https://odt.co.nz/node/3090581 ; https://www.wikipedia.org/wiki/Blackhouse"
+  },
+  {
+   "claim": "42 Arnol: living area and byre measure about 18.5 m by 3.5 m internally (barn 13.5 m by 2 m)",
+   "value": 18.5,
+   "source": "https://intarch.ac.uk/journal/issue19/4/table7.html ; https://intarch.ac.uk/journal/issue19/4/app2pm.html"
+  },
+  {
+   "claim": "Spoken as 'nearly nineteen metres long' (18.5 m rounded up with 'nearly')",
+   "value": 19,
+   "derived": true,
+   "source": "rounded from 18.5 m above"
+  },
+  {
+   "claim": "42 Arnol was last lived in in 1964, one of the last of its type",
+   "value": 1964,
+   "source": "https://canmore.org.uk/site/4259 ; https://www.historicenvironment.scot/visit/all/blackhouse-arnol/history-and-stories/"
+  }
+ ]
+}
