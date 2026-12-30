@@ -1,0 +1,24 @@
+{
+  "title": "Make the Road By Walking",
+  "artist": "Menahan Street Band",
+  "label": "Dunham",
+  "year": "2008",
+  "genre": "Funk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Brooklyn rooftops glowing at sunset.",
+  "deezer_url": "https://www.deezer.com/track/779448902",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B",
+    "Latin Music"
+  ],
+  "_deezer_release_date": "2008-10-14",
+  "target": [
+    2749,
+    1026
+  ]
+}
