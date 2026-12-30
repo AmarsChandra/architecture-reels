@@ -1,0 +1,24 @@
+{
+  "title": "Archangel",
+  "artist": "Burial",
+  "label": "Hyperdub",
+  "year": "2007",
+  "genre": "Downtempo",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/80546728",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Electro"
+  ],
+  "_deezer_release_date": "2014-07-01",
+  "target": [
+    4149,
+    2313
+  ]
+}
