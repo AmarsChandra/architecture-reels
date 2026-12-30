@@ -1,0 +1,24 @@
+{
+  "title": "Eyesore",
+  "artist": "Women",
+  "label": "Flemish Eye",
+  "year": "2010",
+  "genre": "Post Punk",
+  "country": "Canada",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/73916215",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Rock"
+  ],
+  "_deezer_release_date": "2013-02-19",
+  "target": [
+    3569,
+    829
+  ]
+}
