@@ -1,5 +1,5 @@
 {
- "duration": 80.84,
+ "duration": 81.526,
  "sentences": [
   {
    "i": 0,
@@ -112,19 +112,19 @@
   {
    "i": 18,
    "t0": 67.653,
-   "t1": 72.738,
-   "text": "For the grand finale, in October twenty twenty, the gates rose for real, and Venice stayed dry."
+   "t1": 73.424,
+   "text": "For the grand finale, in October twenty twenty, the gates rose for real, and Venice stayed mostly dry."
   },
   {
    "i": 19,
-   "t0": 72.858,
-   "t1": 76.572,
+   "t0": 73.544,
+   "t1": 77.258,
    "text": "And that, my friend, is how you design the Venice MOSE barrier in Italy."
   },
   {
    "i": 20,
-   "t0": 76.692,
-   "t1": 80.02,
+   "t0": 77.378,
+   "t1": 80.706,
    "text": "Follow, and Gus picks the next building."
   }
  ]

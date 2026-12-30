@@ -173,7 +173,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cars = [];
   for (let n = 0; n < 14; n++) cars.push({ g: kit.car(scene, [0, LAND, 0], P.cars[n % P.cars.length]), z0: n * 120, v: n % 2 ? 14 : -14 });
   // inlet marker rings (S6)
-  const rings = INL.map(I => { const m = new THREE.Mesh(new THREE.TorusGeometry(70, 3, 8, 48), kit.mat(0xffd23a, { unique: true, emissive: 0xffb000, emissiveIntensity: 0.9, transparent: true })); m.rotation.x = Math.PI / 2; m.position.set(30, 4, I.zc); scene.add(m); return m; });
+  const rings = INL.map(I => { const m = new THREE.Mesh(new THREE.TorusGeometry(40, 1.6, 8, 48), kit.mat(0xffd23a, { unique: true, emissive: 0xffb000, emissiveIntensity: 0.9, transparent: true })); m.rotation.x = Math.PI / 2; m.position.set(30, 4, I.zc); scene.add(m); return m; });
 
   // ---------------- the old city ----------------
   const city = new THREE.Group(); scene.add(city);
@@ -363,6 +363,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     // camera (needed for screen-anchored labels and Gus facing)
     if (dir) dir.apply(t);
+    if (t >= T0(20)) {
+      camera.updateMatrixWorld(); const cf = new THREE.Vector3(), crt = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0); camera.getWorldDirection(cf);
+      gulls.slice(0, 4).forEach((G, n) => { const ph = ((t - T0(20)) / 1.6 + n * 0.27) % 1, lat = 9 - 18 * ph;
+        G.g.position.copy(camera.position).addScaledVector(cf, 7.5 + n * 0.8).addScaledVector(crt, lat).add(new THREE.Vector3(0, 1.5 + (n % 2) * 0.4, 0));
+        G.g.rotation.y = Math.atan2(crt.z, -crt.x); });
+    }
     rainFx.userData.update(t, camera.position, t < T0(2) ? 1 : t >= T0(14) && t < T0(16) ? prog(t, T0(14) + 0.3, 1) : 0);
     if (t >= T0(19)) {
       const landed = prog(t, T0(19) + 0.8, 2.2, ease.out) > 0.97;
@@ -409,7 +415,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S2 fly along the strip toward the first inlet as its wall rises
     .add({ t0: T0(2), from: { pos: [40, 30, -880], look: [30, 0, -520] }, to: { pos: [36, 27, -640], look: [30, 0, -520] }, ease: ease.linear, push: 0, drift: 0.3 })
     // S3-S4 skim along the queued ship toward the wall
-    .follow(T0(3), (t, u) => { const x = shipA.position.x; return { pos: [x + 70 - 140 * u, 11, 49], look: [x - 90, 4, 36] }; })
+    .follow(T0(3), (t, u) => { const x = shipA.position.x; return { pos: [x + 34 - 6 * u, 5 + 2 * u, 28 + 36 * u], look: [x - 10, 7, 40] }; })
     // S5 wall sinks, ships pass (low sweep over the lagoon side)
     .add({ t0: T0(5), from: { pos: [-60, 14, -78], look: [35, -2, -40] }, to: { pos: [-45, 12, 72], look: [35, -2, 40] }, ease: ease.linear, push: 0.1, drift: 0.4 })
     // S6 fast low sweep along the strip over the three inlets
@@ -433,9 +439,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S18 every row rises: fast track along the hero row, then on toward the far inlet
     .add({ t0: T0(18), from: { pos: [56, 16, -110], look: [30, 0, -50] }, to: { pos: [50, 14, 110], look: [30, 0, 170] }, ease: ease.linear, push: 0, drift: 0.3 })
     // S19 golden hero of the raised row, Gus flies in
-    .add({ t0: T0(19), from: { pos: [100, 30, -170], look: [30, 4, -40] }, to: { pos: [55, 16, -140], look: [30, 4, -70] }, ease: ease.linear, push: 0.15, drift: 0.5 })
+    .follow(T0(19), (t, u) => ({ pos: [34 + 4 * u, 16 - 2 * u, 60 - 120 * u], look: [30, 2, lerp(10, -95, u)] }))
     // S20 ending: arc alongside Gus, keeping distance
-    .follow(T0(20), (t, u) => { const g = gus.position, a = -0.6 + 1.1 * u, r = 14.6 - 0.8 * u, ox = -3.6 / 15.8, oz = -15.4 / 15.8;
+    .follow(T0(20), (t, u) => { const g = gus.position, a = -0.9 + 1.6 * u, r = 14.6 - 0.8 * u, ox = -3.6 / 15.8, oz = -15.4 / 15.8;
       const x = (ox * Math.cos(a) + oz * Math.sin(a)) * r, z = (-ox * Math.sin(a) + oz * Math.cos(a)) * r;
       return { pos: [g.x + x, g.y + 2.8, g.z + z], look: [g.x + 0.3, g.y + 5.4, g.z] }; });
 

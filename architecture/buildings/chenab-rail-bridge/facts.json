@@ -1,0 +1,82 @@
+{
+ "building": "Chenab Rail Bridge",
+ "city": "in the Himalayan foothills of northern India",
+ "architect": "not named (no people, companies or operators named in the reel)",
+ "year": "arch closed April 2021; deck completed 2022; opened to rail traffic June 2025",
+ "facts": [
+  {
+   "claim": "Steel arch railway bridge over the Chenab river gorge; described as the world's highest railway arch bridge",
+   "source": "https://en.wikipedia.org/wiki/Chenab_Rail_Bridge ; https://www.railway-technology.com/projects/chenab-bridge-jammu-kashmir/"
+  },
+  {
+   "claim": "Deck (rail formation) 359 m above the river bed",
+   "value": 359,
+   "source": "https://en.wikipedia.org/wiki/Chenab_Rail_Bridge ; https://www.railwaygazette.com/infrastructure/2021/04/15/worlds-highest-railway-bridge-takes-shape/ ; https://structurae.net/en/structures/chenab-river-bridge"
+  },
+  {
+   "claim": "Deck height exceeds the height of the famous wrought-iron tower in Paris (about 330 m) by roughly 30 m; reports say 'about 35 m taller'",
+   "value": 330,
+   "derived": true,
+   "source": "https://www.business-standard.com/india-news/india-built-world-s-tallest-rail-bridge-35-mt-more-than-eiffel-tower-cnn-123050200721_1.html"
+  },
+  {
+   "claim": "Main arch span 467 m (Railway Technology gives 469 m; Structurae gives 480 m as the arch length along the curve)",
+   "value": 467,
+   "source": "https://en.wikipedia.org/wiki/Chenab_Rail_Bridge ; https://www.railwaygazette.com/infrastructure/2021/04/15/worlds-highest-railway-bridge-takes-shape/"
+  },
+  {
+   "claim": "Total length 1,315 m",
+   "value": 1315,
+   "source": "https://en.wikipedia.org/wiki/Chenab_Rail_Bridge ; https://www.business-standard.com/india-news/pm-modi-inaugurates-chenab-anji-rail-bridges-usbrl-project-kashmir-125060600485_1.html"
+  },
+  {
+   "claim": "Designed for wind speeds of about 260 km/h (Railway Technology: up to 260 km/h; other sources say 266 km/h; spoken as 'about two hundred and sixty')",
+   "value": 260,
+   "source": "https://www.railway-technology.com/projects/chenab-bridge-jammu-kashmir/ ; https://www.slideshare.net/MuhammedNajeeb10/chenab-bridgepdf"
+  },
+  {
+   "claim": "Designed for the highest seismic forces expected at the site (seismic zone V) and strong earthquakes",
+   "source": "https://www.railway-technology.com/projects/chenab-bridge-jammu-kashmir/ ; https://en.wikipedia.org/wiki/Chenab_Rail_Bridge"
+  },
+  {
+   "claim": "Deep, steep-sided river gorge; tall piers down to the riverbed impractical, so a single long arch was chosen (design reasoning, not a quoted figure)",
+   "source": "https://wsp.com/-/media/insights/global/documents/wsp---chenab-bridge---connecting-the-arch-up-in-the-clou.pdf"
+  },
+  {
+   "claim": "Arch erected by the cantilever method from both banks; arch segments lifted into place by an overhead cable crane strung across the gorge between pylons on each side (main cable span about 915 m)",
+   "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=1709652 ; https://www.vce.at/en/projekte/chenab-bridge-cable-crane ; https://www.nbmcw.com/article-report/infrastructure-construction/project-management-arbitration/chenab-bridge-project-an-engineering-marvel.html"
+  },
+  {
+   "claim": "During erection each arch half was held by temporary stay cables until closure",
+   "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=1709652"
+  },
+  {
+   "claim": "The two arch halves were joined (arch closure) in April 2021",
+   "value": 2021,
+   "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=1709652 ; https://www.railwaygazette.com/infrastructure/2021/04/15/worlds-highest-railway-bridge-takes-shape/"
+  },
+  {
+   "claim": "Arch built as a steel truss whose chords are sealed steel boxes filled with concrete, to help control wind-induced forces and add stability",
+   "source": "https://en.wikipedia.org/wiki/Chenab_Rail_Bridge ; https://www.railway-technology.com/projects/chenab-bridge-jammu-kashmir/"
+  },
+  {
+   "claim": "Open truss (lattice) arch lets wind pass through rather than presenting a solid face (general structural reasoning)",
+   "source": "https://www.railway-technology.com/projects/chenab-bridge-jammu-kashmir/"
+  },
+  {
+   "claim": "Steel deck launched incrementally from both sides over piers standing on the arch and the approach",
+   "source": "https://www.railway-technology.com/projects/chenab-bridge-jammu-kashmir/ ; https://en.wikipedia.org/wiki/Chenab_Rail_Bridge"
+  },
+  {
+   "claim": "Opened to rail traffic in June 2025",
+   "value": 2025,
+   "source": "https://www.business-standard.com/india-news/pm-modi-inaugurates-chenab-anji-rail-bridges-usbrl-project-kashmir-125060600485_1.html ; https://www.tribuneindia.com/news/j-k/pm-modi-inaugurates-worlds-highest-railway-bridge-over-chenab-in-jk"
+  }
+ ],
+ "dropped": [
+  "Wind design speed: 260 km/h vs 266 km/h in different sources; spoken as 'about two hundred and sixty'",
+  "Arch span: 467 m (most sources) vs 469 m; 480 m is arch length along the curve",
+  "Paris tower comparison spoken without a number (330 m vs 324 m depending on antennas)",
+  "Political context, operators, officials and security features deliberately left out"
+ ]
+}
