@@ -1,0 +1,24 @@
+{
+  "title": "Feels Like I'm in Love",
+  "artist": "Kelly Marie",
+  "label": "Calibre",
+  "year": "1980",
+  "genre": "Disco",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/133282708",
+  "video_url": "",
+  "_deezer_genres": [
+    "Dance",
+    "Pop"
+  ],
+  "_deezer_release_date": "2016-09-27",
+  "target": [
+    3627,
+    2650
+  ]
+}
