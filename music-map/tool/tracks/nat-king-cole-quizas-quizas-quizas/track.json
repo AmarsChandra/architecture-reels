@@ -1,0 +1,23 @@
+{
+  "title": "Quizas, Quizas, Quizas",
+  "artist": "Nat King Cole",
+  "label": "Capitol",
+  "year": "1958",
+  "genre": "Lounge",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/128016337",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2016-03-24",
+  "target": [
+    5254,
+    1626
+  ]
+}
