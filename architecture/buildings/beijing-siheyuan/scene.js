@@ -92,7 +92,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       liteHouse(cz === 0 && i === 1 ? nearE : liteList, cx, cz, row.gateN, r);
     }
   }
-  const liteMats = { wall: brickM, roof: tileM, court: paveM, ridge: ridgeM, gate: redM };
+  const repTex = (tx, rx, ry) => { const c = tx.clone(); c.repeat.set(rx, ry); c.needsUpdate = true; return c; };
+  const liteMats = { wall: new THREE.MeshStandardMaterial({ map: repTex(brickTex, 7, 2), roughness: 0.95 }), roof: new THREE.MeshStandardMaterial({ map: repTex(tileTex, 16, 1), roughness: 0.8, side: THREE.DoubleSide }), court: new THREE.MeshStandardMaterial({ map: repTex(paveTex, 6, 6), roughness: 1 }), ridge: ridgeM, gate: redM };
   const liteGroup = new THREE.Group(), nearEGroup = new THREE.Group(); scene.add(liteGroup, nearEGroup);
   for (const [G, Lst] of [[liteGroup, liteList], [nearEGroup, nearE]]) for (const k of Object.keys(Lst)) {
     if (!Lst[k].length) continue;
@@ -441,6 +442,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       mom.userData.walk(t, false); mom.userData.arms.forEach((a, i) => a.rotation.z = 0.8 + 0.3 * Math.sin(t * 3 + i)); mom.rotation.y = Math.PI / 2 * 0.3;
       birds.forEach(b => { const a = t * 1.4 + b.ph; b.g.position.set(TREE.x + Math.cos(a) * b.r, b.h + 0.4 * Math.sin(t * 3 + b.ph), TREE.z + Math.sin(a) * b.r); b.g.rotation.y = -a - Math.PI / 2 + Math.PI; b.wgs.forEach((w, i) => w.rotation.x = (i ? 1 : -1) * Math.sin(t * 30 + b.ph) * 0.8); });
       fruit.forEach((f, i) => f.position.y += 0.002 * Math.sin(t * 2 + i));
+      if (t >= T0(19)) {   // ending: a kid runs along the veranda behind Gus, sparrows flit about
+        const v = kids[0], ph = (t - T0(19)) * 0.9, x = -1.2 + 3.6 * (0.5 - 0.5 * Math.cos(ph * Math.PI));
+        v.position.set(x, 0, -3.05); v.rotation.y = Math.sin(ph * Math.PI) > 0 ? 0 : Math.PI; v.userData.walk(t * 1.6, true);
+        birds.slice(0, 3).forEach((b, i) => { const a = t * 1.8 + i * 2.1; b.g.position.set(1.6 + 1.6 * Math.cos(a), 2.3 + 0.35 * Math.sin(t * 3.3 + i), -3.4 + 0.6 * Math.sin(a)); b.g.rotation.y = -a; });
+      }
     }
     // chess (S16): grandpa moves a piece, Gus scatters them, struts
     pieces.forEach((p, i) => {
@@ -501,10 +507,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (!vis) { h.s.visible = false; return; }
     placeHud(h.s, cam, h.sx, h.sy, h.frac, ease.back(clamp((t - h.a) / 0.35)));
   }));
-  const hookP = new THREE.CatmullRomCurve3([V3(-58, 1.5, 10.4), V3(-36, 1.5, 10.5), V3(-16, 1.7, 10.8), V3(-2, 2.2, 12.2), V3(8, 3.0, 12.8)]);
+  const hookP = new THREE.CatmullRomCurve3([V3(-22, 7.8, 46), V3(-20, 7.4, 32), V3(-17.5, 7.2, 19), V3(-15.5, 5.6, 13.6), V3(-12.5, 2.2, 11.6), V3(-6, 1.8, 11.4), V3(1, 2.0, 11.8), V3(7, 2.6, 12.4)]);
   dir
     // S0 hook: fast low run down the lane, swinging toward our wall
-    .follow(0, (t, u) => { const k = clamp(0.55 * u + 0.45 * ease.out(u)); const p = hookP.getPoint(k); return { pos: [p.x, p.y, p.z], look: [p.x + 7, lerp(1.5, 2.6, k), lerp(9.6, 8.0, k)] }; }, { fov: 70 })
+    .follow(0, (t, u) => { const k = clamp(0.75 * u + 0.25 * ease.out(u)); const p = hookP.getPointAt(k), q = hookP.getPointAt(Math.min(1, k + 0.12));
+      const lk = V3(q.x, q.y, q.z).add(V3(0, k < 0.4 ? -3.6 : 0, 0)); if (k > 0.55) lk.lerp(V3(p.x + 9, 2.0, 9.6), clamp((k - 0.55) / 0.2)); return { pos: [p.x, p.y, p.z], look: [lk.x, lk.y, lk.z] }; }, { fov: 70 })
     // S1 rise over the plot as the simple house pops up
     .follow(T0(1), (t, u) => { const a = lerp(1.0, -0.2, u), R = lerp(9.5, 7.2, u); return { pos: [Math.sin(a) * R, lerp(2.6, 4.2, u), Math.cos(a) * R], look: [0, lerp(1.4, 1.9, u), 0] }; }, { fov: 64 })
     // S2 close on the north windows: wind and grit blasting through
