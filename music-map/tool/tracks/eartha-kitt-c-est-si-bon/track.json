@@ -1,0 +1,23 @@
+{
+  "title": "C'est si bon",
+  "artist": "Eartha Kitt",
+  "label": "RCA Victor",
+  "year": "1953",
+  "genre": "Lounge",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/14896706",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "1992-07-09",
+  "target": [
+    5611,
+    2315
+  ]
+}
