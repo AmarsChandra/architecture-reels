@@ -1,0 +1,23 @@
+{
+  "title": "I Ran (So Far Away)",
+  "artist": "A Flock Of Seagulls",
+  "label": "Jive",
+  "year": "1982",
+  "genre": "New Wave",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3867264141",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2026-02-26",
+  "target": [
+    1775,
+    3321
+  ]
+}
