@@ -1,0 +1,24 @@
+{
+  "title": "Beautiful Blue Sky",
+  "artist": "Ought",
+  "label": "Constellation",
+  "year": "2015",
+  "genre": "Post Punk",
+  "country": "Canada",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/106044640",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Rock"
+  ],
+  "_deezer_release_date": "2015-09-18",
+  "target": [
+    3582,
+    1119
+  ]
+}
