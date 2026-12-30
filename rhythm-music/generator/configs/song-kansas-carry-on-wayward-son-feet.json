@@ -27,12 +27,12 @@
   "song": {
     "title": "Carry on Wayward Son",
     "artist": "Kansas",
-    "bpm": 66.3,
+    "bpm": 129.2,
     "offset": 0.0,
     "audio": {
       "branch": "audio-files",
       "path": "kansas/Kansas - Carry on Wayward Son (full).wav",
-      "start": 253.06
+      "start": 87.06
     }
   },
   "song_label": "KANSAS - CARRY ON WAYWARD SON",
@@ -41,8 +41,8 @@
     {
       "name": "LEVEL 1",
       "subtitle": "WARM UP",
-      "bpm": 66.3,
-      "bars": 3,
+      "bpm": 129.2,
+      "bars": 5,
       "difficulty": 0,
       "lead_time": 1.35,
       "bg_top": "#2b1157",
@@ -53,8 +53,8 @@
     {
       "name": "LEVEL 2",
       "subtitle": "GETTING HARDER",
-      "bpm": 66.3,
-      "bars": 3,
+      "bpm": 129.2,
+      "bars": 5,
       "difficulty": 1,
       "lead_time": 1.15,
       "bg_top": "#0c4450",
@@ -65,8 +65,8 @@
     {
       "name": "LEVEL 3",
       "subtitle": "TROLL MODE",
-      "bpm": 66.3,
-      "bars": 2,
+      "bpm": 129.2,
+      "bars": 5,
       "difficulty": 2,
       "lead_time": 1.0,
       "bg_top": "#561060",
@@ -77,8 +77,8 @@
     {
       "name": "LEVEL 4",
       "subtitle": "PANIC",
-      "bpm": 66.3,
-      "bars": 2,
+      "bpm": 129.2,
+      "bars": 5,
       "difficulty": 3,
       "lead_time": 0.88,
       "bg_top": "#6a3008",
@@ -89,8 +89,8 @@
     {
       "name": "LEVEL 5",
       "subtitle": "IMPOSSIBLE",
-      "bpm": 66.3,
-      "bars": 2,
+      "bpm": 129.2,
+      "bars": 4,
       "difficulty": 4,
       "lead_time": 0.78,
       "bg_top": "#6a0a16",

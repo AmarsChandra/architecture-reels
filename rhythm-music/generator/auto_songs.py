@@ -80,7 +80,7 @@ def tempo_candidates(wav, start, dur):
     on, y, sr = onset_times(wav, start, dur)
     t0 = float(np.atleast_1d(librosa.beat.beat_track(y=y, sr=sr)[0])[0])
     cands = []
-    for b in {t0, t0 / 2, t0 * 2, t0 * 2 / 3, t0 * 1.5}:
+    for b in {t0, t0 / 2, t0 * 2}:
         if 60 <= b <= 190:
             r = score_tempo(wav, start, dur, b, on)
             if r and all(abs(r["bpm"] - c["bpm"]) > 2 for c in cands):
@@ -97,7 +97,7 @@ def pick_start(wav, dur_total, want):
     rms = librosa.feature.rms(y=y, hop_length=1024)[0]
     fps = sr / 1024
     best, bs = 0.0, -1
-    for s in np.arange(max(8.0, dur_total * 0.12), dur_total - want - 2, 2.0):
+    for s in np.arange(max(8.0, dur_total * 0.12), max(10.0, min(dur_total * 0.55, dur_total - want - 2)), 2.0):
         v = rms[int(s * fps):int((s + want) * fps)].mean()
         if v > bs:
             best, bs = float(s), v

@@ -17,11 +17,11 @@
   "lanes": [
     {
       "name": "left",
-      "color": "#ff3d9a"
+      "color": "#ffa62b"
     },
     {
       "name": "right",
-      "color": "#7dff4f"
+      "color": "#2be4ff"
     }
   ],
   "song": {
@@ -32,7 +32,7 @@
     "audio": {
       "branch": "audio-files",
       "path": "jmsn/JMSN - Love Me (full).wav",
-      "start": 212.77
+      "start": 60.0
     }
   },
   "song_label": "JMSN - LOVE ME",
@@ -45,10 +45,10 @@
       "bars": 3,
       "difficulty": 0,
       "lead_time": 1.35,
-      "bg_top": "#2b1157",
-      "bg_bottom": "#0e0620",
-      "accent": "#7fe7ff",
-      "subtitle_color": "#7fe7ff"
+      "bg_top": "#123a6b",
+      "bg_bottom": "#050f20",
+      "accent": "#9fd8ff",
+      "subtitle_color": "#9fd8ff"
     },
     {
       "name": "LEVEL 2",
@@ -57,10 +57,10 @@
       "bars": 3,
       "difficulty": 1,
       "lead_time": 1.15,
-      "bg_top": "#0c4450",
-      "bg_bottom": "#04161b",
-      "accent": "#5effc8",
-      "subtitle_color": "#5effc8"
+      "bg_top": "#1f2f7a",
+      "bg_bottom": "#080b24",
+      "accent": "#b6a6ff",
+      "subtitle_color": "#b6a6ff"
     },
     {
       "name": "LEVEL 3",
@@ -69,10 +69,10 @@
       "bars": 3,
       "difficulty": 2,
       "lead_time": 1.0,
-      "bg_top": "#561060",
-      "bg_bottom": "#1a0420",
-      "accent": "#ff8af0",
-      "subtitle_color": "#ff8af0"
+      "bg_top": "#0b5a6e",
+      "bg_bottom": "#021820",
+      "accent": "#6ff5ff",
+      "subtitle_color": "#6ff5ff"
     },
     {
       "name": "LEVEL 4",
@@ -81,10 +81,10 @@
       "bars": 3,
       "difficulty": 3,
       "lead_time": 0.88,
-      "bg_top": "#6a3008",
-      "bg_bottom": "#1e0b02",
-      "accent": "#ffc14a",
-      "subtitle_color": "#ffc14a"
+      "bg_top": "#3d1a7a",
+      "bg_bottom": "#0e0522",
+      "accent": "#e59bff",
+      "subtitle_color": "#e59bff"
     },
     {
       "name": "LEVEL 5",
@@ -93,10 +93,10 @@
       "bars": 2,
       "difficulty": 4,
       "lead_time": 0.78,
-      "bg_top": "#6a0a16",
-      "bg_bottom": "#1c0205",
-      "accent": "#ffd34a",
-      "subtitle_color": "#ffd34a"
+      "bg_top": "#7a0f3d",
+      "bg_bottom": "#22030f",
+      "accent": "#ff9ec7",
+      "subtitle_color": "#ff9ec7"
     }
   ]
 }
