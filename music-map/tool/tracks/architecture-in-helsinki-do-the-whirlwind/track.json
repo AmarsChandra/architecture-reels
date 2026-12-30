@@ -1,0 +1,24 @@
+{
+  "title": "Do the Whirlwind",
+  "artist": "Architecture in Helsinki",
+  "label": "Bar/None",
+  "year": "2005",
+  "genre": "Indie Pop",
+  "country": "Australia",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1383538812",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Pop"
+  ],
+  "_deezer_release_date": "2005-04-05",
+  "target": [
+    933,
+    3093
+  ]
+}
