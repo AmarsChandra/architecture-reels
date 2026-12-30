@@ -54,7 +54,7 @@ def cmd_song(a):
     spb = 60.0 / a.bpm
     bar = 4 * spb
     # 5 levels, as close to the target length as whole bars allow
-    total_bars = max(10, round((a.length - 4 * spb) / bar))
+    total_bars = max(5, round((a.length - 4 * spb) / bar))
     base, extra = divmod(total_bars, 5)
     bars = [base + (1 if i < extra else 0) for i in range(5)]
     theme = THEMES[a.theme]
@@ -80,6 +80,7 @@ def cmd_song(a):
         song=dict(title=a.title, artist=a.artist, bpm=a.bpm, offset=0.0,
                   **({"audio": {"branch": a.branch, "path": a.audio, "start": a.start}} if a.audio else {})),
         **({"song_label": f"{a.artist.upper()} - {a.title.upper()}"} if a.audio else {}),
+        **({"style": a.style} if a.style else {}),
         levels=levels,
     )
     path = os.path.join(CONFIGS, name + ".json")
@@ -232,6 +233,7 @@ def main():
     s.add_argument("--name", default=None); s.add_argument("--force", action="store_true")
     s.add_argument("--audio", default=None, help="path of the track on the audio branch: puts the song in the video")
     s.add_argument("--branch", default="audio-files"); s.add_argument("--start", type=float, default=0.0)
+    s.add_argument("--style", default=None, help="road: perspective-road look (videos go to videos/<body>-road/)")
     s.set_defaults(fn=cmd_song)
     p = sub.add_parser("pd", help="config(s) for public-domain songs with built-in arrangement")
     p.add_argument("song", help="song id from pd_songs.py, or 'all'")
