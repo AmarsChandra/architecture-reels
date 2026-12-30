@@ -1,5 +1,5 @@
 {
- "duration": 80.235,
+ "duration": 80.489,
  "sentences": [
   {
    "i": 0,
@@ -106,19 +106,19 @@
   {
    "i": 17,
    "t0": 68.221,
-   "t1": 73.893,
-   "text": "Stack it all eight hundred and twenty one feet into the sky, and Tribeca gets its very own Jenga tower."
+   "t1": 74.147,
+   "text": "Stack it all eight hundred and twenty one feet into the sky, and Tribeca gets its very own wobbly block tower."
   },
   {
    "i": 18,
-   "t0": 74.013,
-   "t1": 77.536,
+   "t0": 74.267,
+   "t1": 77.791,
    "text": "And that, my friend, is how you design 56 Leonard in New York."
   },
   {
    "i": 19,
-   "t0": 77.656,
-   "t1": 79.415,
+   "t0": 77.911,
+   "t1": 79.669,
    "text": "Follow, and Gus picks the next building."
   }
  ]

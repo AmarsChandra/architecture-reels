@@ -1,0 +1,107 @@
+{
+ "duration": 80.617,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 6.173,
+   "text": "Your brief: build a radio telescope dish many kilometres wide, sharp enough to see fine detail in space."
+  },
+  {
+   "i": 1,
+   "t0": 6.293,
+   "t1": 9.857,
+   "text": "So you start simple: one giant dish, kilometres across the desert."
+  },
+  {
+   "i": 2,
+   "t0": 9.977,
+   "t1": 16.191,
+   "text": "Small problem. The biggest dishes that can steer are only about a hundred metres wide, so a giant one can't be built."
+  },
+  {
+   "i": 3,
+   "t0": 16.311,
+   "t1": 22.367,
+   "text": "Here's the twist. Build lots of medium dishes instead: twenty-seven of them, each twenty-five metres across."
+  },
+  {
+   "i": 4,
+   "t0": 22.487,
+   "t1": 26.281,
+   "text": "Then combine their signals, as if they were pieces of one enormous dish."
+  },
+  {
+   "i": 5,
+   "t0": 26.401,
+   "t1": 29.725,
+   "text": "But where do they go? In a giant Y, with three long arms."
+  },
+  {
+   "i": 6,
+   "t0": 29.845,
+   "t1": 36.383,
+   "text": "Now the fun part. The arms are railway tracks, and a huge transporter can lift a two hundred and thirty ton dish and move it."
+  },
+  {
+   "i": 7,
+   "t0": 36.503,
+   "t1": 40.424,
+   "text": "Spread the dishes wide for sharp detail, or huddle them close for a broad view."
+  },
+  {
+   "i": 8,
+   "t0": 40.544,
+   "t1": 44.251,
+   "text": "They switch between four different layouts, moving about every four months."
+  },
+  {
+   "i": 9,
+   "t0": 44.371,
+   "t1": 48.565,
+   "text": "Trouble is, radio noise from towns drowns out faint signals from space."
+  },
+  {
+   "i": 10,
+   "t0": 48.685,
+   "t1": 55.092,
+   "text": "Easy fix: a high, flat, remote plain, over two thousand metres up, ringed by mountains that block the noise."
+  },
+  {
+   "i": 11,
+   "t0": 55.212,
+   "t1": 58.373,
+   "text": "Meanwhile, Gus lands on a dish to whisper some gossip to his friend."
+  },
+  {
+   "i": 12,
+   "t0": 58.493,
+   "t1": 61.598,
+   "text": "Instantly, every dish nearby swings round to listen in on them."
+  },
+  {
+   "i": 13,
+   "t0": 61.718,
+   "t1": 68.898,
+   "text": "For the grand finale, it zooms like a camera lens, and at its widest it acts like one dish about thirty-six kilometres across."
+  },
+  {
+   "i": 14,
+   "t0": 69.018,
+   "t1": 72.312,
+   "text": "Dedicated in nineteen eighty, it's still out there listening today."
+  },
+  {
+   "i": 15,
+   "t0": 72.432,
+   "t1": 76.349,
+   "text": "And that, my friend, is how you design the Very Large Array in New Mexico."
+  },
+  {
+   "i": 16,
+   "t0": 76.469,
+   "t1": 79.797,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

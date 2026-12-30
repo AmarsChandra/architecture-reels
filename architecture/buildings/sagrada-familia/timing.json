@@ -1,5 +1,5 @@
 {
- "duration": 79.976,
+ "duration": 80.454,
  "sentences": [
   {
    "i": 0,
@@ -100,37 +100,37 @@
   {
    "i": 16,
    "t0": 53.374,
-   "t1": 59.068,
-   "text": "For the towers, you make stone panels threaded with steel cables, and crane them in like Lego, at half the weight."
+   "t1": 59.546,
+   "text": "For the towers, you make stone panels threaded with steel cables, and crane them in like toy bricks, at half the weight."
   },
   {
    "i": 17,
-   "t0": 59.188,
-   "t1": 62.695,
+   "t0": 59.666,
+   "t1": 63.173,
    "text": "Gus hitches a ride on one panel and refuses to get off at the top."
   },
   {
    "i": 18,
-   "t0": 62.815,
-   "t1": 68.228,
+   "t0": 63.293,
+   "t1": 68.706,
    "text": "For the grand finale, you add eighteen towers, the tallest one hundred seventy two and a half metres."
   },
   {
    "i": 19,
-   "t0": 68.348,
-   "t1": 73.27,
+   "t0": 68.826,
+   "t1": 73.748,
    "text": "That's just under the big hill by the harbour, because Gaud\u00ed didn't want his work to beat nature's."
   },
   {
    "i": 20,
-   "t0": 73.39,
-   "t1": 77.278,
+   "t0": 73.868,
+   "t1": 77.756,
    "text": "And that, my friend, is how you design the Sagrada Familia in Barcelona."
   },
   {
    "i": 21,
-   "t0": 77.398,
-   "t1": 79.156,
+   "t0": 77.876,
+   "t1": 79.634,
    "text": "Follow, and Gus picks the next building."
   }
  ]

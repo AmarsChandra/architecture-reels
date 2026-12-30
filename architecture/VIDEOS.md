@@ -1,6 +1,6 @@
 # All videos
 
-587 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+589 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -69,6 +69,7 @@
 | [The Borneo longhouse (e.g. Iban longhouses of Sarawak and West Kalimantan)](videos/borneo-longhouse.mp4) | Sarawak, Borneo |  | 84 s | [source](buildings/borneo-longhouse/) |
 | [Bosco Verticale (Vertical Forest)](videos/bosco-verticale.mp4) | Milan | 2014 | 81 s | [source](buildings/bosco-verticale/) |
 | [Bosjes Chapel](videos/bosjes-chapel.mp4) | Bosjes Farm, Witzenberg district, Western Cape, South Africa | 2016 | 77 s | [source](buildings/bosjes-chapel/) |
+| [Bottle ovens of Stoke-on-Trent](videos/stoke-bottle-ovens.mp4) | Stoke-on-Trent, Staffordshire, England (the Potteries) | bottle ovens built mainly in the 18th-19th centuries; coal firing ended after the Clean Air Act 1956 (last firing 1978) | 83 s | [source](buildings/stoke-bottle-ovens/) |
 | [Brooklyn Bridge](videos/brooklyn-bridge.mp4) | New York | 1883 | 80 s | [source](buildings/brooklyn-bridge/) |
 | [Brusio Spiral Viaduct (Bernina line)](videos/brusio-spiral-viaduct.mp4) | Brusio, Valposchiavo, Graubuenden, Switzerland | 1908 | 81 s | [source](buildings/brusio-spiral-viaduct/) |
 | [Bryggen (the old wharf of Bergen)](videos/bryggen.mp4) | Bergen | 1702 | 80 s | [source](buildings/bryggen/) |
@@ -258,6 +259,7 @@
 | [Kariba Dam](videos/kariba-dam.mp4) | Kariba Gorge, Zambezi River (Zambia / Zimbabwe border) | 1959 | 81 s | [source](buildings/kariba-dam/) |
 | [Kawazu-Nanadaru Loop Bridge](videos/kawazu-loop-bridge.mp4) | Kawazu, Shizuoka Prefecture (Izu Peninsula), Japan | 1981 | 79 s | [source](buildings/kawazu-loop-bridge/) |
 | [The Kelpies](videos/the-kelpies.mp4) | Falkirk (The Helix park, beside the Forth and Clyde Canal), Scotland | 2013 | 80 s | [source](buildings/the-kelpies/) |
+| [Kent oast house (generic typical example)](videos/kent-oast-house.mp4) | Kent, England (hop-growing south-east; no particular farm named) | kilns for hops from the 16th century; round kilns (roundels) from about 1800; square kilns back in fashion in the later 19th century | 81 s | [source](buildings/kent-oast-house/) |
 | [Keret House](videos/keret-house-warsaw.mp4) | Warsaw | 2012 | 82 s | [source](buildings/keret-house-warsaw/) |
 | [Khaju Bridge](videos/khaju-bridge.mp4) | Isfahan |  | 80 s | [source](buildings/khaju-bridge/) |
 | [Kimbell Art Museum](videos/kimbell-art-museum.mp4) | Fort Worth, Texas, USA |  | 80 s | [source](buildings/kimbell-art-museum/) |

@@ -599,6 +599,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     });
     if (shOn) shovIM.instanceMatrix.needsUpdate = true;
     // clock faces the camera
+    if (clock.visible && t >= T0(SN.kiln)) {
+      const fw = new THREE.Vector3(); cam.getWorldDirection(fw); const up = cam.up.clone();
+      clock.position.copy(cam.position).addScaledVector(fw, 7).addScaledVector(up, -1.2);
+      clock.traverse(o => { if (o.material) { o.material.depthTest = false; o.renderOrder = 10; } });
+    }
     if (clock.visible) clock.lookAt(cam.position);
   });
 

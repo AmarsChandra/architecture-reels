@@ -1,0 +1,85 @@
+{
+ "building": "Very Large Array (VLA) radio telescope",
+ "city": "Plains of San Agustin, between Magdalena and Datil, about 80 km west of Socorro, New Mexico, USA",
+ "architect": "not named in narration (no organisations named)",
+ "year": "construction began 1973; formally dedicated October 1980; construction details completed January 1981",
+ "facts": [
+  {
+   "claim": "Brief: a radio telescope's sharpness (resolution) grows with its size; the array's combined signals give the resolution of a single antenna up to 36 km across, i.e. a dish many kilometres wide",
+   "source": "https://public.nrao.edu/telescopes/vla/ ; https://www.newmexico.org/places-to-visit/regions/southwest/very-large-array/"
+  },
+  {
+   "claim": "The largest fully steerable single radio dishes are about 100 m across (Green Bank 100 x 110 m; Effelsberg 100 m); a single steerable dish kilometres wide has never been built",
+   "value": 100,
+   "source": "https://www.guinnessworldrecords.com/world-records/774619-largest-fully-steerable-radio-telescope ; https://www.mpifr-bonn.mpg.de/effelsberg/facts/technical_data"
+  },
+  {
+   "claim": "The array has 27 active antennas (plus 1 spare, 28 in total) that work together as a single instrument",
+   "value": 27,
+   "source": "https://public.nrao.edu/telescopes/vla/ ; https://nrao.edu/pr/2000/vla20/background/vlafacts"
+  },
+  {
+   "claim": "Each antenna is a 25 m (82 ft) diameter parabolic dish",
+   "value": 25,
+   "source": "https://public.nrao.edu/telescopes/vla/ ; https://public.nrao.edu/gallery/vla-antenna-on-transporter/"
+  },
+  {
+   "claim": "The data from the antennas are combined electronically (interferometry), so the array acts like pieces of one huge dish",
+   "source": "https://public.nrao.edu/telescopes/vla/ ; https://www.vla.nrao.edu/genpub/overview"
+  },
+  {
+   "claim": "The antennas are arranged in a Y shape with three arms (north, southwest, southeast)",
+   "value": 3,
+   "source": "https://public.nrao.edu/gallery/this-is-the-vla-wye/ ; https://www.vla.nrao.edu/genpub/configs"
+  },
+  {
+   "claim": "Each arm carries double railway tracks (two parallel sets of standard-gauge track, four rails); antennas sit on stations (pads) along the track",
+   "source": "https://public.nrao.edu/gallery/vla-transporter/ ; https://public.nrao.edu/gallery/vlas-miles-of-old-tracks/"
+  },
+  {
+   "claim": "A diesel-hydraulic antenna transporter (two exist, each about 90 tons) lifts a 230-ton antenna off its pad and carries it along the tracks; its wheel trucks rotate 90 degrees at track crossings",
+   "value": 230,
+   "source": "https://public.nrao.edu/gallery/vla-transporter/ ; https://public.nrao.edu/?p=1886 ; https://public.nrao.edu/gallery/vla-antenna-on-transporter/"
+  },
+  {
+   "claim": "Spreading the antennas out gives finer detail (higher resolution); bringing them close gives a broader view, sensitive to large-scale structure; this works like a camera's zoom lens",
+   "source": "https://public.nrao.edu/vla-configurations/ ; https://www.vla.nrao.edu/genpub/configs"
+  },
+  {
+   "claim": "Four main configurations (A, B, C, D); the array cycles through all four in about 16 months, i.e. a move about every 4 months",
+   "value": 4,
+   "source": "https://science.nrao.edu/facilities/vla/docs/manuals/oss2016A/intro/overview ; https://www.vla.nrao.edu/genpub/configs"
+  },
+  {
+   "claim": "Spoken 'about every four months' is derived: 16 months / 4 configurations",
+   "value": 4,
+   "derived": true,
+   "source": "https://science.nrao.edu/facilities/vla/docs/manuals/oss2016A/intro/overview"
+  },
+  {
+   "claim": "Maximum antenna separation in the A configuration is about 36 km (36.4 km); arms about 21 km each; the array then has the resolution of an antenna 36 km across",
+   "value": 36,
+   "source": "https://go.nrao.edu/vla-res ; https://public.nrao.edu/telescopes/vla/ ; https://www.vla.nrao.edu/genpub/configs"
+  },
+  {
+   "claim": "The site, the Plains of San Agustin, is a high flat plain at about 2,124 m (6,970 ft) elevation, ringed by mountains that act as a natural fortress keeping out much of the radio interference from cities; remote from towns",
+   "value": 2124,
+   "source": "https://public.nrao.edu/?p=2082 ; https://www.vla.nrao.edu/genpub/overview"
+  },
+  {
+   "claim": "Spoken 'over two thousand metres up' (rounded down from 2,124 m)",
+   "value": 2000,
+   "derived": true,
+   "source": "https://public.nrao.edu/?p=2082"
+  },
+  {
+   "claim": "Formally dedicated in October 1980 (construction began 1973; final details completed January 1981); still operating today",
+   "value": 1980,
+   "source": "https://www.vla.nrao.edu/genpub/overview ; https://www.nrao.edu/archives/items/show/3874 ; https://www.space.com/very-large-array.html"
+  },
+  {
+   "claim": "NOT spoken: total track length (sources give 'over 40 miles of double track' and 'over 80 miles' of track) and transporter weight",
+   "source": "https://public.nrao.edu/gallery/vlas-miles-of-old-tracks/"
+  }
+ ]
+}

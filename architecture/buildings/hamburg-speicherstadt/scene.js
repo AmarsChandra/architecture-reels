@@ -51,6 +51,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const paveMat = new THREE.MeshStandardMaterial({ map: paveTex(11), roughness: 0.95 });
   const secMat = new THREE.MeshStandardMaterial({ map: mudSectionTex(7), roughness: 1 });
   const wTex = waterTex(2); wTex.repeat.set(800 / 14, 18 / 14);
+  const wTexHook = canvasTex(256, 256, (g, w, h) => { const r = rnd(5); g.fillStyle = '#4a7a84'; g.fillRect(0, 0, w, h); for (let n = 0; n < 220; n++) { const x = r() * w, y = r() * h, l = 10 + r() * 30; g.strokeStyle = r() > 0.5 ? `rgba(215,238,240,${0.3 + r() * 0.3})` : `rgba(20,50,60,${0.3 + r() * 0.3})`; g.lineWidth = 2 + r() * 3; for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { g.beginPath(); g.moveTo(x + dx, y + dy); g.quadraticCurveTo(x + dx + l / 2, y + dy - 3, x + dx + l, y + dy); g.stroke(); } } });
+  wTexHook.repeat.set(800 / 8, 18 / 8);
   const waterMat = new THREE.MeshStandardMaterial({ map: wTex, color: 0xb4cccc, roughness: 0.55, metalness: 0.05 });
   const bedMat = kit.mat(0x5b4a3a);
   const oakMat = kit.mat(0xb7814a);
@@ -193,9 +195,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- naive brick boxes (S2-S3) ----------------
   const naive = [[-44, -18], [-12, 14], [20, 44]].map(([a, b], i) => {
-    const m = meshBox(world, uvBox(b - a, 16, 13, 4, 3.2).translate(0, 8, 0), plainBrick, [(a + b) / 2, G, 19]); m.visible = false; m.userData.i = i; return m;
+    const m = meshBox(world, uvBox(b - a, 16, 13, 4, 3.2).translate(0, 8, 0), brickMat, [(a + b) / 2, G, 19]); m.visible = false; m.userData.i = i; return m;
   });
-  const NS = 160, splash = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), kit.mat(0x6a5440), NS); splash.frustumCulled = false; world.add(splash);
+  const NS = 300, splash = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), kit.mat(0x6a5440), NS); splash.frustumCulled = false; world.add(splash);
   const rS = rng(44), spl = []; for (let n = 0; n < NS; n++) spl.push({ b: n % 3, r1: rS(), r2: rS(), r3: rS(), ph: rS() });
 
   // ---------------- piles in the cutaway section ----------------
@@ -264,7 +266,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     world.add(g); return g;
   };
   // hook barges (before the build), both sides of the camera lane
-  for (let i = 0; i < 15; i++) barges.push({ g: mkBarge(100 + i), c: 0, x0: -168 + i * 9.5, v: (i % 2 ? 0.6 : -0.5), z: i % 2 ? 4.1 : -4.1, ry: 0, pre: true });
+  for (let i = 0; i < 40; i++) barges.push({ g: mkBarge(100 + i), c: 0, x0: -222 + Math.floor(i / 2) * 9 + (i % 2) * 4.5, v: (i % 2 ? 0.6 : -0.5), z: i % 2 ? 3.2 : -3.2, ry: 0, pre: true });
   // canal traffic (always)
   [[0, -40, 0.7, -4.6], [0, 20, -0.5, -4.4], [70, -30, 0.6, 0], [70, 30, -0.5, -4], [-70, -10, 0.6, 0], [-70, 60, -0.6, 4]].forEach(([c, x0, v, z], i) => barges.push({ g: mkBarge(200 + i), c, x0, v, z, ry: 0 }));
   // moored barges along canal 0 north wall (hero gables + tide shot)
@@ -452,7 +454,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const cut = cutaway(t), ind = indoor(t), bt = built(t), yw = YW(t);
     world.visible = !ind; inside.visible = ind;
     if (cut) { sun.target.position.set(0, -4, 9); sun.position.set(70, 176, -150); sun.target.updateMatrixWorld(); } else if (ind) focusSun(5, IY, 0); else if (t >= T0(SN.follow)) focusSun(GF.x + 10, 2, GF.z); else if (t >= T0(SN.finale) && t < T0(SN.follow)) focusSun(0, 0, 0); else focusSun(10, 0, 10);
-    wTex.offset.set(t * 0.006, t * 0.01);
+    wTex.offset.set(t * 0.006, t * 0.01); waterMat.map = t < T0(1) ? wTexHook : wTex;
 
     // ground: mud before the build, cobbles after; the north wall becomes a mud section in the cutaways
     slabs.forEach(s => { s.mats[2] = bt ? paveMat : mudTopMat; });
@@ -565,7 +567,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const fA = t => lerp(0.30, 0.12, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
+  const fA = t => lerp(0.42, 0.08, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
   const camDirF = t => { const a = fA(t); return [-Math.cos(a), Math.sin(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
   const cat = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal');
@@ -581,11 +583,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }));
   dir
     // S0 hook: skim low down the canal between loaded barges
-    .follow(T0(0), (t, u) => { const x = lerp(-178, -62, u * 0.85 + 0.15 * ease.smooth(u)), y = 0.6 + 1.75 + 0.25 * Math.sin(t * 2.6), z = 1.0 * Math.sin(t * 2.1); return { pos: [x, y, z], look: [x + 22, 1.4 + 0.6 * u, -z * 0.6] }; }, { fov: 62 })
+    .follow(T0(0), (t, u) => { const x = lerp(-224, -56, u * 0.85 + 0.15 * ease.smooth(u)), y = 0.6 + 1.5 + 0.2 * Math.sin(t * 2.6), z = 0.45 * Math.sin(t * 2.1); return { pos: [x, y, z], look: [x + 18, 1.5 + 0.6 * u, 2.2 * Math.sin(t * 1.7)] }; }, { fov: 66 })
     // S1 alongside the van through the customs gate
     .follow(T0(1), (t, u) => { const k = ease.cruise(u), vx = vanX(t); return { pos: [lerp(-30, -5, k), G + 2.7, -19.4], look: [vx + 3.5, G + 1.7, -25.5] }; }, { fov: 64 })
     // S2-S3 brick boxes slam onto the mud bank, then sink
-    .follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-60, -24, k), lerp(14, 7.5, k), lerp(-5, -2, k)], look: [lerp(-14, 4, k), lerp(9, 4, k), 18] }; }, { fov: 66 })
+    .follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-62, -2, k), lerp(12, 5.5, k), lerp(2.5, 4.5, k)], look: [lerp(-46, 14, k), lerp(8, 3, k), 19] }; }, { fov: 66 })
     // S4 cutaway: rig on top, then down the section along the piles
     .follow(T0(4), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-5, 5, k), lerp(G + 8, -7, k), lerp(-1.5, 0.5, k)], look: [lerp(-0.5, 4, k), lerp(G + 5, -10, k), 9] }; }, { fov: 62, push: 0, drift: 0 })
     // S5 skim over the forest of pile heads
@@ -597,7 +599,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S8 street side -> over the roof -> water side
     .follow(T0(8), (t, u) => { const k = 0.15 * u + 0.85 * ease.inOut(u); const P = sidesPath.getPoint(k), L = sidesLook.getPoint(k); return { pos: P.toArray(), look: L.toArray() }; }, { fov: 64, push: 0, drift: 0 })
     // S9 along the wall at water level: the tide rises, barges slide in
-    .follow(T0(9), (t, u) => { const k = ease.cruise(u), yw = YW(t); return { pos: [lerp(-57, -40, k), yw + 2.7, lerp(0.8, 1.6, k)], look: [lerp(-34, -18, k), yw + 2.6, 8.5] }; }, { fov: 64 })
+    .follow(T0(9), (t, u) => { const k = ease.cruise(u), yw = YW(t); return { pos: [lerp(-60, -27, k), yw + 2.7, lerp(3.0, 4.2, k)], look: [lerp(-44, -10, k), yw + 2.8, 8.6] }; }, { fov: 64 })
     // S10 follow the hero sack up the gable
     .follow(T0(10), (t, u) => { const k = ease.cruise(u), p = hoistPos(hoists[0], t).pos; return { pos: [HG[0].x + lerp(7, 4.5, k), lerp(5.5, p.y + 1.5, ease.inOut(u)), lerp(-2.5, -1.2, k)], look: [p.x + 0.5, p.y + 0.6, p.z] }; }, { fov: 58, push: 0, drift: 0 })
     // S11 inside: dolly down the aisle between sacks and carpet rolls
@@ -605,11 +607,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S12-S13 Gus's crate tower
     .follow(T0(12), (t, u) => { const k = ease.cruise(u); const gx = gus.position.x; return { pos: [lerp(12.4, Math.min(12.9, gx + 0.4), k), IY + lerp(2.4, 1.55, k), lerp(5.6, 5.0, k)], look: [lerp(9.9, gx - 0.6, k), IY + lerp(1.9, 1.15, k), TW.z] }; }, { fov: 58, push: 0, drift: 0 })
     // S14-S15 twist: cutaway under the canal, warehouse on top, piles in the water
-    .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-20, -8, k), lerp(G + 1.5, -5, k), -4], look: [lerp(-12, 0, k), lerp(-1.0, -6.5, k), 9] }; }, { fov: 66, push: 0, drift: 0 })
+    .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-36, 12, k), lerp(G + 1.5, -5, k), -1.5], look: [lerp(-29, 19, k), lerp(-1.0, -6.5, k), 9] }; }, { fov: 66, push: 0, drift: 0 })
     // S16 high sweep over the whole district
     .follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(-0.75, -0.2, k), R = lerp(170, 140, k); return { pos: [Math.sin(a) * R, lerp(100, 80, k), -Math.cos(a) * R], look: [0, 6, 10] }; }, { fov: 60 })
     // S17 golden glide down the canal
-    .follow(T0(17), (t, u) => { const k = ease.cruise(u), x = lerp(-56, -18, k); return { pos: [x, lerp(9.5, 6.5, k), lerp(-1.5, 0.8, k)], look: [x + 40, 7.5, 0] }; }, { fov: 62 })
+    .follow(T0(17), (t, u) => { const k = ease.cruise(u), x = lerp(-58, -6, k); return { pos: [x, lerp(8.5, 5.2, k), lerp(-1.5, 1.2, k)], look: [x + 36, 7.0, 0.5 * Math.sin(t * 0.9)] }; }, { fov: 62 })
     // S18 Gus on the bridge parapet, camera gliding toward and alongside him over the canal
     .follow(T0(18), (t, u) => {
       const d = lerp(8.75, 8.45, clamp((t - T0(18)) / (END - T0(18)))), cy = GF.top + 2.15;
