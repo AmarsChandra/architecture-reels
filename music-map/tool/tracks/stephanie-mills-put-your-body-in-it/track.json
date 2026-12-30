@@ -1,0 +1,23 @@
+{
+  "title": "Put Your Body In It",
+  "artist": "Stephanie Mills",
+  "label": "20th Century",
+  "year": "1979",
+  "genre": "Disco",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2206567347",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2023-03-31",
+  "target": [
+    4015,
+    3368
+  ]
+}
