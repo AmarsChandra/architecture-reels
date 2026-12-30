@@ -1,0 +1,24 @@
+{
+  "title": "Love Comes Close",
+  "artist": "Cold Cave",
+  "label": "Matador",
+  "year": "2009",
+  "genre": "Synth-pop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/768638002",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro",
+    "Dance"
+  ],
+  "_deezer_release_date": "2019-11-05",
+  "target": [
+    796,
+    908
+  ]
+}
