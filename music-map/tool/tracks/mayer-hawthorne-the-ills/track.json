@@ -1,0 +1,23 @@
+{
+  "title": "The Ills",
+  "artist": "Mayer Hawthorne",
+  "label": "Stones Throw",
+  "year": "2009",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/446009182",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2009-09-08",
+  "target": [
+    6688,
+    3015
+  ]
+}
