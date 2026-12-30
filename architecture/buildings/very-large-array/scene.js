@@ -41,6 +41,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 40000; n++) { const r = 30 + Math.pow(rS(), 0.8) * 2600, a = rS() * 6.283; addBush(Math.cos(a) * r, Math.sin(a) * r, 0.5 + rS() * 1.2); }
   for (let n = 0; n < 6000; n++) { const r = 2600 + rS() * 3000, a = rS() * 6.283; addBush(Math.cos(a) * r, Math.sin(a) * r, 1 + rS() * 2); }
   for (let n = 0; n < 500; n++) addBush(GUSF.x - 40 + rS() * 80, GUSF.z - 90 + rS() * 110, 0.5 + rS() * 0.9);
+  // denser scrub where the camera flies low
+  { const s9 = (() => { const d = 40 + 192 + (2200 - 296) * 0.5625; return [Math.cos(Math.PI * 5 / 6) * d + 160, Math.sin(Math.PI * 5 / 6) * d + 50]; })();
+    for (const [cx, cz, R, N] of [[520, 1250, 300, 11000], [s9[0], s9[1], 260, 10000], [-260, 150, 420, 14000], [256, 148, 130, 5000], [0, -170, 230, 11000], [90, 260, 120, 3500]])
+      for (let n = 0; n < N; n++) { const r = R * Math.sqrt(rS()), a = rS() * 6.283; addBush(cx + Math.cos(a) * r, cz + Math.sin(a) * r, 0.4 + rS() * 0.9); } }
   {
     const im = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), bushes.length);
     const d = new THREE.Object3D(), c = new THREE.Color(), cols = [0x5f6b3a, 0x6b7444, 0x74703f, 0x58603a, 0x86804e];

@@ -241,7 +241,7 @@
 | [ICEHOTEL](videos/icehotel.mp4) | Jukkasjärvi, Swedish Lapland, Sweden | 1989 | 71 s | [source](buildings/icehotel/) |
 | [Initiation Well (Poço Iniciático), Quinta da Regaleira](videos/quinta-da-regaleira-well.mp4) | Sintra, Portugal | 1910 | 80 s | [source](buildings/quinta-da-regaleira-well/) |
 | [Inntel Hotel Amsterdam-Zaandam](videos/inntel-hotel-zaandam.mp4) | Zaandam, Netherlands | 2010 | 69 s | [source](buildings/inntel-hotel-zaandam/) |
-| [The Interlace](videos/the-interlace.mp4) | Singapore | 2013 | 78 s | [source](buildings/the-interlace/) |
+| [The Interlace](videos/the-interlace.mp4) | Singapore | 2013 | 79 s | [source](buildings/the-interlace/) |
 | [Inuit igloo (snow house)](videos/igloo.mp4) | the Arctic |  | 80 s | [source](buildings/igloo/) |
 | [The Iron Bridge](videos/iron-bridge.mp4) | Coalbrookdale / Ironbridge Gorge, Shropshire | 1779 | 78 s | [source](buildings/iron-bridge/) |
 | [Itaipu Dam](videos/itaipu-dam.mp4) | Foz do Iguaçu (Brazil) / Hernandarias (Paraguay), on the Paraná River | 1984 | 80 s | [source](buildings/itaipu-dam/) |

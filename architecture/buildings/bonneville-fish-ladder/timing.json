@@ -1,5 +1,5 @@
 {
- "duration": 83.19,
+ "duration": 83.265,
  "sentences": [
   {
    "i": 0,
@@ -112,13 +112,13 @@
   {
    "i": 18,
    "t0": 74.5,
-   "t1": 78.922,
+   "t1": 78.997,
    "text": "And that, my friend, is how you design the Bonneville fish ladder in the Columbia Gorge."
   },
   {
    "i": 19,
-   "t0": 79.042,
-   "t1": 82.37,
+   "t0": 79.117,
+   "t1": 82.445,
    "text": "Follow, and Gus picks the next building."
   }
  ]
