@@ -27,8 +27,9 @@
       "publish_at": "2026-12-31T14:00:00Z",
       "local_time": "2026-12-31T09:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "gTOxkJUrSrY"
     },
     "architecture:architecture/videos/56-leonard.mp4": {
       "channel": "architecture",
@@ -40,8 +41,9 @@
       "publish_at": "2026-12-31T19:00:00Z",
       "local_time": "2026-12-31T14:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "dZlzTF1IeIE"
     },
     "architecture:architecture/videos/8-house.mp4": {
       "channel": "architecture",
@@ -53,8 +55,9 @@
       "publish_at": "2027-01-01T00:00:00Z",
       "local_time": "2026-12-31T19:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "l2FcajWUnv8"
     },
     "architecture:architecture/videos/absolute-towers.mp4": {
       "channel": "architecture",
@@ -66,8 +69,9 @@
       "publish_at": "2027-01-01T14:00:00Z",
       "local_time": "2027-01-01T09:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "_P0Wv_GqRck"
     },
     "architecture:architecture/videos/abu-simbel-relocation.mp4": {
       "channel": "architecture",
@@ -79,8 +83,9 @@
       "publish_at": "2027-01-01T19:00:00Z",
       "local_time": "2027-01-01T14:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "Xc4VomrotKs"
     },
     "architecture:architecture/videos/afsluitdijk.mp4": {
       "channel": "architecture",
@@ -92,8 +97,9 @@
       "publish_at": "2027-01-02T00:00:00Z",
       "local_time": "2027-01-01T19:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "L6Jh-JpHtP8"
     },
     "architecture:architecture/videos/agora-garden-tower.mp4": {
       "channel": "architecture",
@@ -105,8 +111,9 @@
       "publish_at": "2027-01-02T14:00:00Z",
       "local_time": "2027-01-02T09:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "u3Um_mPgD-Y"
     },
     "architecture:architecture/videos/aiguille-du-midi.mp4": {
       "channel": "architecture",
@@ -118,8 +125,9 @@
       "publish_at": "2027-01-02T19:00:00Z",
       "local_time": "2027-01-02T14:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "MwaiAH1mEdU"
     },
     "architecture:architecture/videos/ain-dubai.mp4": {
       "channel": "architecture",
@@ -131,8 +139,9 @@
       "publish_at": "2027-01-03T00:00:00Z",
       "local_time": "2027-01-02T19:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "FvM4u91MfB0"
     },
     "music-map:music-map/videos/10cc-i-m-not-in-love.mp4": {
       "channel": "music-map",
@@ -144,8 +153,9 @@
       "publish_at": "2026-12-31T14:00:00Z",
       "local_time": "2026-12-31T09:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "kqvAdJ_TRug"
     },
     "music-map:music-map/videos/13th-floor-elevators-you-re-gonna-miss-me.mp4": {
       "channel": "music-map",
@@ -154,11 +164,15 @@
       "blob_sha": "43701b45b85dffc16bd98943dcb902ad05ef856d",
       "size": 12373701,
       "title": "13th Floor Elevators — You're Gonna Miss Me",
-      "publish_at": "2026-12-31T19:00:00Z",
+      "publish_at": null,
       "local_time": "2026-12-31T14:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "blocked",
+      "method": "youtube_studio",
+      "video_id": "CWOlTgQjTQA",
+      "original_publish_at": "2026-12-31T19:00:00Z",
+      "restriction": "Copyright claim: blocked globally",
+      "visibility": "private"
     },
     "music-map:music-map/videos/1986-omega-tribe-kimi-wa-1000.mp4": {
       "channel": "music-map",
@@ -170,8 +184,9 @@
       "publish_at": "2027-01-01T00:00:00Z",
       "local_time": "2026-12-31T19:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "o7KZPOk4Z8U"
     },
     "music-map:music-map/videos/a-flock-of-seagulls-i-ran-so-far-away.mp4": {
       "channel": "music-map",
@@ -183,8 +198,9 @@
       "publish_at": "2027-01-01T14:00:00Z",
       "local_time": "2027-01-01T09:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "UQSvfbpRZqI"
     },
     "music-map:music-map/videos/a-ha-the-sun-always-shines-on-t-v.mp4": {
       "channel": "music-map",
@@ -196,8 +212,10 @@
       "publish_at": "2027-01-01T19:00:00Z",
       "local_time": "2027-01-01T14:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "5c0WQ5QnIDE",
+      "restriction": "Unavailable in Belarus and Russia"
     },
     "music-map:music-map/videos/a-place-to-bury-strangers-to-fix-the-gash-in-your-head.mp4": {
       "channel": "music-map",
@@ -209,8 +227,9 @@
       "publish_at": "2027-01-02T00:00:00Z",
       "local_time": "2027-01-01T19:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "YKXroWqUA7M"
     },
     "music-map:music-map/videos/a-r-kane-a-love-from-outer-space.mp4": {
       "channel": "music-map",
@@ -222,8 +241,9 @@
       "publish_at": "2027-01-02T14:00:00Z",
       "local_time": "2027-01-02T09:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "DCF5TpDlUXs"
     },
     "music-map:music-map/videos/a-taste-of-honey-boogie-oogie-oogie.mp4": {
       "channel": "music-map",
@@ -235,8 +255,9 @@
       "publish_at": "2027-01-02T19:00:00Z",
       "local_time": "2027-01-02T14:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "9c-HoeqeiEY"
     },
     "music-map:music-map/videos/a-tribe-called-quest-can-i-kick-it.mp4": {
       "channel": "music-map",
@@ -248,8 +269,9 @@
       "publish_at": "2027-01-03T00:00:00Z",
       "local_time": "2027-01-02T19:00:00-05:00",
       "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
-      "status": "uploading",
-      "method": "youtube_studio"
+      "status": "scheduled",
+      "method": "youtube_studio",
+      "video_id": "FCMPlgvf6EU"
     }
   }
 }
