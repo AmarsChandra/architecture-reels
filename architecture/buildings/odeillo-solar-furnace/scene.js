@@ -370,7 +370,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       // converging light from the dish to the focus
       const fk = t < T0(1) ? 1 : t < T0(8) ? 0 : inS(t, 8) ? prog(t, wThrows + 0.6, 0.5) : 1;
       const conv = inS(t, 11) ? prog(t, T0(11) + 0.1, 1.2) : fk;
-      fan.visible = fk > 0.01 && !inS(t, 15) && !inS(t, 18); fanM.opacity = 0.08 * conv * (inS(t, 12) ? 1.6 : 1);
+      fan.visible = fk > 0.01 && !inS(t, 15) && !inS(t, 18); fanM.opacity = 0.08 * conv * (inS(t, 12) ? 0.6 : 1);
       convRays.forEach((r, k) => { const kk = inS(t, 11) ? prog(t, T0(11) + 0.1 + k * 0.05, 0.6) : (inS(t, 10, 12) || t < T0(1)) ? fk : 0; if (kk < 0.01 || inS(t, 15)) { r.visible = false; return; } aimRod(r, r.userData.A, F, kk); });
       const flare = inS(t, 12) ? 1 + 0.6 * prog(t, wMega - 0.2, 0.5) + 0.4 * prog(t, w3000 - 0.2, 0.4) : 1;
       const fs = fk * (inS(t, 15) ? 0.55 : 1) * (inS(t, 11) ? prog(t, T0(11) + 1.0, 0.6) : 1) * flare;
@@ -456,13 +456,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S9 side diagram: sun -> heliostat -> dish -> focus
   dir.add({ t0: T0(9), from: { pos: [66, 40, 72], look: [0, 22, 32] }, to: { pos: [58, 32, 52], look: [0, 21, 26] }, push: 0.04, drift: 0.1 });
   // S10 push along the dish face, tiles glinting
-  dir.follow(T0(10), (t, u) => { const x = lerp(-22, 20, u), y = lerp(30, 24, u); return { pos: [x, y, dishZ(x, y) + 5.5], look: [x + 9, y - 3, dishZ(x + 9, y - 3) - 0.5] }; });
+  dir.follow(T0(10), (t, u) => { const x = lerp(-14, 6, u), y = lerp(29, 25, u); return { pos: [x, y, dishZ(x, y) + 8], look: [x + 9, y - 3, dishZ(x + 9, y - 3) - 0.5] }; });
   // S11 from the dish out along the converging light to the focus
   dir.follow(T0(11), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-14, -6, k), lerp(28, 23, k), lerp(8, 11, k)], look: [lerp(-2, 0, k), lerp(22, 20, k), lerp(14, 18, k)] }; });
   // S12 close orbit on the white-hot spot
   dir.add({ t0: T0(12), orbit: { center: [0, 19.6, 18], radius: 8, radius2: 6.2, height: 2.5, height2: 1.6, a0: -2.3, a1: -1.5, lookY: 0.3 }, push: 0, drift: 0 });
   // S13 crane up from the village to the mountain view
-  dir.follow(T0(13), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-120, -150, u), lerp(4, 170, k), lerp(-40, 180, k)], look: [lerp(-90, 0, k), lerp(6, 10, k), lerp(-10, 30, k)] }; });
+  dir.follow(T0(13), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-120, -140, u), lerp(6, 120, k), lerp(-40, 140, k)], look: [lerp(-90, 0, k), lerp(6, 10, k), lerp(-10, 30, k)] }; });
   // S14 time-lapse: low among the heliostats, sun sweeping, panels tracking
   dir.follow(T0(14), (t, u) => { const x = lerp(-14, 10, u); return { pos: [x, TY(3) + 11 + 2 * u, TZ(3) + 11], look: [x + 6, TY(3) + 14 + 4 * u, TZ(3) - 30] }; });
   // S15 Gus gag on the balcony, seen from the dish side

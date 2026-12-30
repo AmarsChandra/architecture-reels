@@ -488,7 +488,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // boats
     boats.forEach(o => { o.b.position.set(-500 + (((o.x0 + o.v * t * 3) % 1000) + 1000) % 1000, 0, o.z); o.b.rotation.y = o.v > 0 ? 0 : Math.PI; });
     hookBoats[0].position.set(-40 + t * 4, 0, 104); hookBoats[0].rotation.y = 0;
-    hookBoats[1].position.set(30 - t * 6, 0, 112); hookBoats[1].rotation.y = Math.PI;
+    hookBoats[1].position.set(10 - t * 14, 0, 97); hookBoats[1].rotation.y = Math.PI;
     hookBoats.forEach(b => (b.visible = t < T0(4)));
     harbourBoats.forEach((b, n) => { b.position.y = 0.15 * Math.sin(t * 1.5 + n); b.rotation.z = 0.04 * Math.sin(t * 1.2 + n); });
     // foam
@@ -589,7 +589,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }));
   dir
     // S0 hook: skim low and fast along the cliff foot, rocks and surf rushing past, town above
-    .follow(0, (t, u) => { const x = lerp(-175, -15, u); return { pos: [x, lerp(5.5, 9, u), lerp(88, 86, u)], look: [x + 24, lerp(4, 8, u), 58] }; }, { fov: 70 })
+    .follow(0, (t, u) => { const x = lerp(-150, 35, u); return { pos: [x, lerp(4, 7.5, u), lerp(87, 86, u)], look: [x + 20, lerp(3.5, 7.5, u), 60] }; }, { fov: 70 })
     // S1 the even ring rises: swing round over the headland
     .follow(T0(1), (t, u) => { const a = lerp(0.55, -0.25, u), R = lerp(150, 128, u); return { pos: [Math.sin(a) * R, lerp(58, 44, u), 6 + Math.cos(a) * R], look: [0, 8, 0] }; }, { fov: 58 })
     // S2 from the hills: carts roll down toward the thin land wall
@@ -647,6 +647,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const blocked = (p, t) => {
     if (t >= T0(5) && t < T0(7)) { const lx = p.x - SX, lz = p.z - SZ; return Math.abs(lz) < 9 && lx > -66 && lx < 66 && p.y < 32 ? 'section' : null; }
     if (p.y < 0.8) return 'water';
+    for (const r of rockPts) if (Math.hypot(p.x - r.p[0], p.z - r.p[2]) < Math.max(r.s[0], r.s[2]) * 0.8 + 1 && p.y < r.p[1] + r.s[1] * 0.8 + 1) return 'rock';
     if (p.y < G(p.x, p.z) + 1.2) return 'terrain';
     for (const s of segs) { const T = 6.6; const dx = p.x - s.mx, dz = p.z - s.mz; const along = Math.abs(dx * Math.cos(s.ang) - dz * Math.sin(s.ang)); const across = dx * s.nx + dz * s.nz; if (along < s.len / 2 + 1 && across > -2.4 && across < T + 1 && p.y < s.top + 2.2) return 'wall'; }
     for (const tw of towers) if (Math.hypot(p.x - tw.x, p.z - tw.z) < tw.w * 0.75 + 1 && p.y < tw.y0 + tw.h + 2) return 'tower';
@@ -662,7 +663,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let t = 0.03; t < END; t += 0.1) { dir.apply(t); const why = blocked(camera.position, t); if (why && nb++ < 40) console.error(`dubrovnik: camera blocked (${why}) at t=${t.toFixed(2)} pos=${camera.position.toArray().map(v => v.toFixed(1)).join(',')}`); }
   console.error(`dubrovnik: ${segs.length} wall segs, ${towers.length} towers, ${houses.length} houses, camera blocked samples ${nb}; Gus perch ${GF.x.toFixed(1)},${GF.y.toFixed(1)},${GF.z.toFixed(1)}`);
 
-  const DBG = true;
+  const DBG = false;
   if (DBG) {
     const body = gus.children.find(c => c.isMesh && c.geometry.type === 'SphereGeometry' && c.geometry.parameters.radius === 0.5);
     const headM = head.children.find(c => c.isMesh && c.geometry.type === 'SphereGeometry');
