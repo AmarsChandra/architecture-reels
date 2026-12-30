@@ -1,0 +1,23 @@
+{
+  "title": "Overpowered",
+  "artist": "Róisín Murphy",
+  "label": "EMI",
+  "year": "2007",
+  "genre": "Disco",
+  "country": "Ireland",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3146203",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro"
+  ],
+  "_deezer_release_date": "2007-10-12",
+  "target": [
+    3216,
+    2870
+  ]
+}
