@@ -235,7 +235,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const qBase = quilt.geometry.attributes.position.array.slice();
   // heat (outside) and cool (inside) particles (S8)
   const heatFx = puffs(scene, 40, 0xffa24a, { opacity: 0.35 });
-  const coolFx = puffs(scene, 30, 0x9fd0ff, { opacity: 0.45, geo: new THREE.IcosahedronGeometry(0.2, 0) });
+  const coolFx = puffs(scene, 30, 0xcfeaff, { opacity: 0.8, geo: new THREE.IcosahedronGeometry(0.05, 0) });
   const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(14, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffe36a, fog: false })); sunDisc.position.set(-60, 120, -200); scene.add(sunDisc);
   const sunHalo = new THREE.Mesh(new THREE.SphereGeometry(24, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffb84a, fog: false, transparent: true, opacity: 0.35, depthWrite: false })); sunHalo.position.copy(sunDisc.position); scene.add(sunHalo);
   const heatPuffs = puffs(scene, 30, 0xff9a4a, { opacity: 0.5, geo: new THREE.IcosahedronGeometry(0.3, 1) });
@@ -262,7 +262,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const fetchLog = new THREE.Mesh(logGeo, logMat2); fetchLog.scale.set(2.9, 1, 1); fetchLog.castShadow = true; scene.add(fetchLog);
   const GZ = 2.4; // Gus spot (z) at the front of the breezeway
   const bubFetch = kit.bubble(scene, 'Fetch!', [0, 0, 0], 0.34); bubFetch.visible = false;
-  const bubClose = kit.bubble(scene, 'Close enough.', [0, 0, 0], 0.3); bubClose.visible = false;
+  const bubClose = kit.bubble(scene, 'Even better!', [0, 0, 0], 0.3); bubClose.visible = false;
   const dust = puffs(scene, 20, 0xc9b08a, { opacity: 0.7, geo: new THREE.IcosahedronGeometry(0.25, 0) });
 
   // ---------------- modern dogtrots (S16) on the farm edge ----------------
@@ -465,38 +465,38 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const ahead = p.clone().addScaledVector(dirv, 14);
     return { pos, look: [lerp(ahead.x, -3, sw), lerp(1.6, 1.2, sw), lerp(ahead.z, 2, sw)] }; }, 58);
   // S1 pen A stacks itself: close three-quarter, rising with the courses
-  dir.follow(T0(1), (t, u) => { const a = lerp(0.95, 0.45, u), r = lerp(11.5, 9.5, u); return { pos: [-4.5 + Math.sin(a) * r, lerp(1.4, 4.4, ease.inOut(u)), Math.cos(a) * r], look: [-4.5, lerp(0.9, 2.2, u), 0] }; }, 55);
+  dir.follow(T0(1), (t, u) => { const a = lerp(1.25, 0.15, u), r = lerp(10.5, 8.6, u); return { pos: [-4.5 + Math.sin(a) * r, lerp(1.3, 4.8, ease.inOut(u)), Math.cos(a) * r], look: [-4.5, lerp(0.9, 2.0, u), 0] }; }, 55);
   // S2 settler + ox drag the long log: low tracking from the front
-  dir.follow(T0(2), (t, u) => { const ox0 = lerp(-14, -3, u); return { pos: [ox0 + 0.2, 1.7, 17.0 - 0.8 * u], look: [ox0 - 1.6, 1.0, 9.8] }; }, 64);
+  dir.follow(T0(2), (t, u) => { const ox0 = lerp(-14, -3, u); return { pos: [ox0 + lerp(2.5, -3.5, u), lerp(1.4, 2.0, u), lerp(15.5, 15.0, u)], look: [ox0 - lerp(0.6, 2.8, u), 1.0, 9.8] }; }, 64);
   // S3 roof lifts: look down into the crowded room, arrow along the front wall
-  dir.follow(T0(3), (t, u) => ({ pos: [lerp(-2.2, -3.4, u), lerp(7.6, 6.8, u), lerp(8.4, 6.6, u)], look: [-4.5, 0.8, lerp(0.6, 0.0, u)] }), 58);
+  dir.follow(T0(3), (t, u) => { const a = lerp(0.75, -0.45, u), r = lerp(8.2, 7.4, u); return { pos: [-4.5 + Math.sin(a) * r, lerp(7.8, 6.6, u), Math.cos(a) * r], look: [-4.5, 0.8, 0.2] }; }, 58);
   // S4 pen B stacks beside: front three-quarter from the right, sliding left
-  dir.follow(T0(4), (t, u) => { const a = lerp(0.75, 0.25, u), r = lerp(15, 13, u); return { pos: [2.5 + Math.sin(a) * r, lerp(2.2, 3.4, u), Math.cos(a) * r], look: [lerp(3.5, 1.0, u), 1.4, 0] }; }, 55);
+  dir.follow(T0(4), (t, u) => { const a = lerp(1.05, -0.15, u), r = lerp(13.5, 11.5, u); return { pos: [2.5 + Math.sin(a) * r, lerp(1.8, 3.6, u), Math.cos(a) * r], look: [lerp(3.5, 1.0, u), 1.4, 0] }; }, 55);
   // S5 rain dash: low in front of the gap
-  dir.follow(T0(5), (t, u) => ({ pos: [lerp(-3.2, 2.4, u), 1.25, lerp(9.0, 8.2, u)], look: [lerp(-1.2, 1.6, u), 1.4, 3.0] }), 58);
+  dir.follow(T0(5), (t, u) => ({ pos: [lerp(-4.5, 4.0, u), 1.25, lerp(7.4, 6.6, u)], look: [lerp(-2.4, 2.6, u), 1.4, 3.0] }), 58);
   // S6 roofs swap: rise up front-left to see the long roof land
-  dir.follow(T0(6), (t, u) => { const a = lerp(-0.6, -0.2, u), r = lerp(17, 15, u); return { pos: [Math.sin(a) * r, lerp(3.0, 7.0, ease.inOut(u)), Math.cos(a) * r + 1], look: [0, lerp(2.6, 3.0, u), 0] }; }, 55);
+  dir.follow(T0(6), (t, u) => { const a = lerp(-1.0, 0.15, u), r = lerp(14, 12, u); return { pos: [Math.sin(a) * r, lerp(2.4, 7.0, ease.inOut(u)), Math.cos(a) * r + 1], look: [0, lerp(2.6, 3.0, u), 0] }; }, 55);
   // S7-S8 wind tunnel: dolly from the yard straight into the breezeway, ending inside looking out the back
-  dir.follow(T0(7), (t, u) => { const z = lerp(12, -0.6, ease.inOut(u)); return { pos: [0.15 * Math.sin(t * 0.8), lerp(1.9, 1.45, u), z], look: [0, 1.3, z - 8] }; }, 62);
+  dir.follow(T0(7), (t, u) => { const z = lerp(12, -1.2, u); return { pos: [0.45 * Math.sin(t * 1.3), lerp(2.0, 1.4, u), z], look: [0.6 * Math.sin(t * 1.3 + 0.8), 1.3, z - 8] }; }, 62);
   // S9 family in the breezeway: from the front-right corner, sliding across
-  dir.follow(T0(9), (t, u) => ({ pos: [lerp(2.8, -1.4, u), 1.9, lerp(6.2, 5.4, u)], look: [lerp(0.6, -0.4, u), 1.0, 0.2] }), 58);
+  dir.follow(T0(9), (t, u) => ({ pos: [lerp(3.8, -2.6, u), 1.8, lerp(5.0, 4.4, u)], look: [lerp(0.9, -0.9, u), 1.0, 0.2] }), 58);
   // S10 dogs trot in: low, beside them, ending on the two dogs lying in the breeze
   dir.follow(T0(10), (t, u) => ({ pos: [lerp(-2.6, -0.2, u), lerp(1.0, 0.85, u), lerp(10.0, 3.3, ease.inOut(u))], look: [lerp(0.5, 0.0, u), 0.45, lerp(6.0, -0.4, u)] }), 58);
   // S11-S12 gag: low behind and beside Gus, looking down the breezeway to the back yard
-  dir.follow(T0(11), (t, u) => { const k = (t - T0(11)) / (T1(12) - T0(11)); const swing = prog(t, ARR + 0.1, 0.9, ease.inOut);
-    return { pos: [lerp(1.0, 0.7, k) - 0.3 * swing, lerp(0.95, 0.85, k) + 0.1 * swing, lerp(GZ + 2.6, GZ + 2.1, k) - 0.3 * swing], look: [lerp(-0.1, 0.0, k) - 0.1 * swing, lerp(0.6, 0.45, k), lerp(GZ - 3, GZ - 2, k) + 0.9 * swing] }; }, 55);
+  dir.follow(T0(11), (t, u) => { const k = (t - T0(11)) / (T1(12) - T0(11)); const a = lerp(0.45, -0.6, ease.inOut(clamp(k * 1.9))) + lerp(0, 0.5, clamp((k - 0.55) / 0.45)); const r = lerp(2.5, 2.0, k);
+    return { pos: [Math.sin(a) * r, lerp(0.95, 0.8, k), GZ - 0.3 + Math.cos(a) * r], look: [0, 0.5, GZ - 1.6] }; }, 55);
   // S13 cutaway: dolly along the open front, fire side to bed side
-  dir.follow(T0(13), (t, u) => ({ pos: [lerp(-6.0, 4.6, ease.inOut(u)), 2.1, lerp(7.4, 6.8, u)], look: [lerp(-5.6, 4.6, ease.inOut(u)), 0.9, -0.6] }), 60);
+  dir.follow(T0(13), (t, u) => ({ pos: [lerp(-7.0, 5.6, u), lerp(2.4, 1.9, u), lerp(6.4, 5.6, u)], look: [lerp(-6.0, 5.0, u), 0.9, -0.6] }), 60);
   // S14 chimneys rise: wide from the front-left, rising
-  dir.follow(T0(14), (t, u) => { const a = lerp(-0.85, -0.55, u), r = lerp(21, 19, u); return { pos: [Math.sin(a) * r, lerp(2.0, 6.5, ease.inOut(u)), Math.cos(a) * r], look: [0, lerp(3.0, 3.8, u), 0] }; }, 55);
+  dir.follow(T0(14), (t, u) => { const a = lerp(-1.75, -0.7, ease.inOut(u)), r = lerp(4.2, 13, ease.inOut(u)); return { pos: [-8.05 + Math.sin(a) * r, lerp(1.6, 7.0, ease.inOut(u)), Math.cos(a) * r], look: [lerp(-8.05, -2.5, ease.inOut(u)), lerp(3.2, 3.8, u), 0] }; }, 55);
   // S15 enclosure: low front, pushing at the new hall door
-  dir.follow(T0(15), (t, u) => ({ pos: [lerp(3.6, 1.6, u), lerp(1.4, 1.8, u), lerp(9.5, 7.0, u)], look: [0, 1.5, P] }), 58);
+  dir.follow(T0(15), (t, u) => ({ pos: [lerp(5.0, -2.6, u), lerp(1.3, 1.9, u), lerp(7.6, 6.2, u)], look: [lerp(0.8, -0.4, u), 1.5, P] }), 58);
   // S16 finale: crane up and back over the farm as modern dogtrots pop up
   dir.follow(T0(16), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(8, 14, k), lerp(4, 38, k), lerp(14, 62, k)], look: [lerp(0, 0, k), lerp(2, 0, k), lerp(0, -8, k)] }; }, 62);
   // S17 hero orbit (golden)
-  dir.follow(T0(17), (t, u) => { const a = lerp(0.85, 0.15, u), r = lerp(15, 12.5, u); return { pos: [Math.sin(a) * r, lerp(3.4, 2.6, u), Math.cos(a) * r + 1], look: [0, lerp(3.0, 2.6, u), 0] }; }, 55);
+  dir.follow(T0(17), (t, u) => { const a = lerp(1.05, -0.15, u), r = lerp(15, 12.5, u); return { pos: [Math.sin(a) * r, lerp(3.4, 2.6, u), Math.cos(a) * r + 1], look: [0, lerp(3.0, 2.6, u), 0] }; }, 55);
   // S18 ending: low beside Gus in the yard, the breezeway (dogs) behind, sliding alongside
-  dir.follow(T0(18), (t, u) => { const a = lerp(0.55, 0.05, u), r = lerp(5.6, 5.3, u), fl = 0.08 * (1 - Math.cos((t - T0(18)) * 4.4)) / 2;
+  dir.follow(T0(18), (t, u) => { const a = lerp(0.8, -0.3, u), r = lerp(5.8, 5.25, u), fl = 0.08 * (1 - Math.cos((t - T0(18)) * 4.4)) / 2;
     return { pos: [EP.x + Math.sin(a) * r, 1.75 + fl, EP.z + Math.cos(a) * r], look: [EP.x, 2.22 + fl, EP.z - 0.8] }; }, 50);
   dir.punch([wSteamy, wLogs0, wEarly, wPen1, wHaul, wTwenty, wSqueezed, wSecond, wRain, wRoof, wTunnel, wCoolest, wName, wFetch, ARR + 0.4, wCooking, wChimney, wHall, wNew, T0(17) + 0.2].map(t => ({ t, amount: 6 })));
 

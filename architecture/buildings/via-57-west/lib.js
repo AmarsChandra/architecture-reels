@@ -88,7 +88,7 @@ export function winMat(base, win = 0x2d3e52, { FH = 3.2, BW = 1.6, rough = 0.6, 
             float fy = fract(vWP.y / ${FH.toFixed(3)}), fx = fract(hc / ${BW.toFixed(3)});
             float w = step(0.26, fy) * step(fy, 0.93) * step(${frame.toFixed(3)}, fx) * step(fx, ${(1 - frame).toFixed(3)});
             float rf = 0.85 + 0.3 * fract(sin(floor(hc / ${BW.toFixed(3)}) * 12.9898 + floor(vWP.y / ${FH.toFixed(3)}) * 78.233) * 43758.5453);
-            diffuseColor.rgb = mix(diffuseColor.rgb, uWin * rf, w);
+            diffuseColor.rgb = mix(diffuseColor.rgb, uWin * rf, w * 0.6);
           } }`);
   };
   m.customProgramCacheKey = () => 'win' + base + '_' + win + FH + BW + frame;

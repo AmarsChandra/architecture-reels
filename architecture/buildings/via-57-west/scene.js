@@ -328,7 +328,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---- Gus: gift wrap (S13-S14) and the ending (S18) ----
   const cornerSE = () => V3(BX + 1, papY(BX + 1, BZ + 1, 0, 0), BZ + 1);
-    const endA = t => lerp(Math.PI + 0.55, Math.PI + 0.35, clamp((t - T0(18)) / D(18)));
+    const endA = t => lerp(Math.PI + 0.8, Math.PI + 0.22, clamp((t - T0(18)) / D(18)));
   const endCam = t => { const u = clamp((t - T0(18)) / D(18)), a = endA(t), d = lerp(10.8, 10.1, u), cy = GUSF.y + 0.7 * GSF;
     return { pos: [GUSF.x + Math.sin(a) * d, cy + 1.6, GUSF.z + Math.cos(a) * d], look: [GUSF.x, cy + 0.2 * d - 0.07, GUSF.z] }; };
   on(t => {
@@ -376,7 +376,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pkY = () => HC.ne;
   dir
     // S0 hook: fast low run north along the riverside promenade, then flare toward the empty plot
-    .follow(0, (t, u) => { const z = 270 - 44 * t; return { pos: [PROM + 2.6 + 0.5 * Math.sin(t * 3), 1.9 + 5 * u * u, z], look: [lerp(PROM + 12, -10, ease.in(u)), lerp(2.4, 6, u), z - 24] }; }, { fov: 64 })
+    .follow(0, (t, u) => { const z = 285 - 50 * t; return { pos: [PROM + 2.6 + 0.5 * Math.sin(t * 3), 1.9 + 5 * u * u, z], look: [lerp(PROM + 12, -10, ease.in(u)), lerp(2.4, 6, u), z - 24] }; }, { fov: 64 })
     // S1 box tower rises: from the river side, low and rising
     .follow(T0(1), (t, u) => ({ pos: [lerp(-150, -136, u), lerp(16, 34, u), lerp(120, 106, u)], look: [0, lerp(35, 65, u), 0] }), { fov: 60 })
     // S2 from the neighbour tower, looking west past the wall
@@ -388,7 +388,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S5 the north-east corner gets pulled up: from the south-west, rising
     .follow(T0(5), (t, u) => ({ pos: polar(lerp(-0.8, -0.65, u), lerp(175, 185, u), lerp(35, 75, u)), look: [10, lerp(15, 60, u), -10] }), { fov: 58 })
     // S6 ride up beside the high corner
-    .follow(T0(6), (t, u) => { const y = lerp(40, 150, ease.inOut(u)); return { pos: [BX + 36 - 4 * u, y, -BZ - 34 + 3 * u], look: [BX - 6, y - 6 + 10 * u, -BZ + 6] }; }, { fov: 62 })
+    .follow(T0(6), (t, u) => { const y = lerp(55, 135, ease.inOut(u)); return { pos: [BX + 40 - 3 * u, y, -BZ - 38 + 2 * u], look: [BX - 6, y - 6 + 10 * u, -BZ + 6] }; }, { fov: 62 })
     // S7 high aerial: three low corners + one high
     .follow(T0(7), (t, u) => ({ pos: polar(lerp(-1.05, -0.7, u), 200, lerp(210, 190, u)), look: [0, 25, 0] }), { fov: 58 })
     // S8 from behind the neighbour tower, down the sight lines toward the river
@@ -402,7 +402,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S12 garden glide, looking up at the rising wings
     .follow(T0(12), (t, u) => ({ pos: [lerp(-17, -3, u), lerp(2.4, 3.2, u), lerp(11, 1, u)], look: [lerp(10, 30, u), lerp(16, 40, u), -BZ + 6] }), { fov: 64 })
     // S13 close on Gus at the floating paper corner, pulling back to reveal the gap
-    .follow(T0(13), (t, u) => { const c = cornerSE(), k = ease.inOut(u); return { pos: [c.x + lerp(9, 75, k), c.y + lerp(1, -25, k), c.z + lerp(7, 90, k)], look: [lerp(c.x, 10, k), lerp(c.y - 1, 60, k), lerp(c.z, 10, k)] }; }, { fov: 58 })
+    .follow(T0(13), (t, u) => { const c = cornerSE(), k = ease.inOut(u); return { pos: [c.x + lerp(9, 60, k), c.y + lerp(1, -20, k), c.z + lerp(7, 72, k)], look: [lerp(c.x, 10, k), lerp(c.y - 1, 60, k), lerp(c.z, 10, k)] }; }, { fov: 58 })
     // S14 at the peak: crumpled paper and the bow
     .follow(T0(14), (t, u) => { const k = prog(t, tCrumple, 1.6), y = papY(PEAK.x, PEAK.z, k, 0), cx = PEAK.x + lerp(4.4, 5.6, u), cz = PEAK.z + lerp(4.8, 6.0, u);
       return { pos: [cx, Math.max(y + lerp(2.6, 3.4, u), papY(cx, cz, k, 0) + 2.5), cz], look: [PEAK.x + 0.7, y + 2.0, PEAK.z - 0.7] }; }, { fov: 56 })

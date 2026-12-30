@@ -27,7 +27,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const r = rnd(77); g.fillStyle = '#d6d6d0'; g.fillRect(0, 0, w, h);
     for (let n = 0; n < 60; n++) { g.fillStyle = r() > 0.5 ? 'rgba(60,55,40,0.25)' : 'rgba(255,255,235,0.3)'; g.beginPath(); g.arc(r() * w, r() * h, 8 + r() * 22, 0, 7); g.fill(); }
     for (let n = 0; n < 1700; n++) {
-      const x = r() * w, y = r() * h, l = 5 + r() * 12; g.strokeStyle = r() > 0.5 ? `rgba(35,40,20,${0.28 + r() * 0.3})` : `rgba(255,255,225,${0.28 + r() * 0.3})`; g.lineWidth = 1.5 + r() * 2;
+      const x = r() * w, y = r() * h, l = 5 + r() * 12; g.strokeStyle = r() > 0.5 ? `rgba(35,40,20,${0.14 + r() * 0.16})` : `rgba(255,255,225,${0.14 + r() * 0.16})`; g.lineWidth = 1.5 + r() * 2;
       for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { g.beginPath(); g.moveTo(x + dx, y + dy); g.lineTo(x + dx + (r() - 0.5) * 6, y + dy - l); g.stroke(); }
     }
   });
