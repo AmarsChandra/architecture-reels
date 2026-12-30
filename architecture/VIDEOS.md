@@ -1,6 +1,6 @@
 # All videos
 
-567 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+568 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -130,6 +130,7 @@
 | [Dholavira](videos/dholavira.mp4) | Khadir Bet island, Great Rann of Kutch, Gujarat, India | c. 3000-1500 BCE (occupation span); mature city about 4,500 years ago | 81 s | [source](buildings/dholavira/) |
 | [Dog Bark Park Inn (Sweet Willy)](videos/dog-bark-park-inn.mp4) | Cottonwood, Idaho, USA | 2003 | 64 s | [source](buildings/dog-bark-park-inn/) |
 | [Dogon cliff villages of the Bandiagara Escarpment](videos/bandiagara-cliff-villages.mp4) | Bandiagara Escarpment, Mali | Tellem 11th-16th c.; Dogon from about the 14th-15th c. | 80 s | [source](buildings/bandiagara-cliff-villages/) |
+| [The dogtrot house (also breezeway, dog-run or possum-trot house; building type)](videos/dogtrot-house.mp4) | the American South (stylised Southern farmstead) | 1800 | 82 s | [source](buildings/dogtrot-house/) |
 | [Dom Luís I Bridge](videos/dom-luis-bridge-porto.mp4) | Porto | 1886 | 80 s | [source](buildings/dom-luis-bridge-porto/) |
 | [Dr Chau Chak Wing Building (UTS Business School)](videos/dr-chau-chak-wing-building.mp4) | Sydney, Australia | 2014 | 65 s | [source](buildings/dr-chau-chak-wing-building/) |
 | [Dragon Bridge (Cau Rong)](videos/dragon-bridge.mp4) | Da Nang, Vietnam | 2013 | 66 s | [source](buildings/dragon-bridge/) |

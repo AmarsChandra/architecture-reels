@@ -86,7 +86,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     blocks.push({ x: x + rC() * 8, z: z - rC() * 8, w: 16 + rC() * 12, d: 16 + rC() * 12, h });
   }
   const cityCols = [0xc9cdd1, 0xbfc6cc, 0xd6d0c4, 0xb8c2c8, 0xcfd4d6, 0xc4beb2];
-  instBoxes(scene, new THREE.MeshStandardMaterial({ roughness: 0.85 }), blocks.map((o, i) => ({ p: [o.x, LY + o.h / 2, o.z], s: [o.w, o.h, o.d], c: cityCols[i % 6] })));
+  const cityTex = canvasTex(64, 256, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); for (let y = 4; y < h; y += 10) for (let x = 3; x < w; x += 16) { g.fillStyle = 'rgba(40,60,80,0.2)'; g.fillRect(x, y, 11, 6); } });
+  instBoxes(scene, new THREE.MeshStandardMaterial({ map: cityTex, roughness: 0.85 }), blocks.map((o, i) => ({ p: [o.x, LY + o.h / 2, o.z], s: [o.w, o.h, o.d], c: cityCols[i % 6] })));
   // roof caps (slightly darker) for a little detail
   instBoxes(scene, new THREE.MeshStandardMaterial({ roughness: 0.9 }), blocks.filter((o, i) => i % 2 === 0).map((o, i) => ({ p: [o.x, LY + o.h + 1.2, o.z], s: [o.w * 0.5, 2.4, o.d * 0.5], c: 0x9aa2a8 })), false);
   blocks.forEach(o => occB.push([o.x - o.w / 2 - 1.5, -10, o.z - o.d / 2 - 1.5, o.x + o.w / 2 + 1.5, LY + o.h + 4, o.z + o.d / 2 + 1.5, 0, 1e9]));
@@ -209,7 +210,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // streak position at travel parameter p for a mode
   function streakPos(o, p, mode) {
     if (mode === 'hook') {
-      const x0 = -170 + o.r1 * 220, y0 = 4 + o.r2 * 70, z = zLin(p, -330, 60);
+      const x0 = -270 + o.r1 * 320, y0 = 3 + o.r2 * 60, z = zLin(p, -480, 60);
       const hw = HD + 7, b = sstep(-80, -32, z) * (1 - sstep(30, 80, z));
       const x = Math.abs(x0) < hw ? x0 + Math.sign(x0 || 1) * (hw - Math.abs(x0)) * b : x0;
       return V3(x, LY + y0, z);
@@ -409,7 +410,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const towerRotY = t => t < T0(SN.turn) ? Math.PI / 2 : Math.PI / 2 * (1 - prog(t, wn.turn - 0.3, 1.6, ease.inOut));
   const curveK = t => prog(t, wn.curve - 0.2, 2.0, ease.inOut);
   const holeK = t => prog(t, wn.four - 0.2, 1.4, ease.inOut);
-  const towerGrow = t => 0.04 + 0.96 * prog(t, 0.1, 3.4, ease.out);
+  const towerGrow = t => 0.04 + 0.96 * prog(t, 0.05, 2.8, ease.inOut);
   const leanK = t => (t >= T0(SN.load) && t < T0(SN.solar)) ? 0.04 * prog(t, wn.shoves - 0.5, 1.0, ease.inOut) * (1 - prog(t, wn.letting + 0.2, 1.4, ease.inOut)) : 0;
   const _rot = new THREE.Matrix4(), _sh = new THREE.Matrix4(), _sc = new THREE.Matrix4();
   const GG = T0(SN.gag1), G2 = T0(SN.gag2);
@@ -458,7 +459,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const mode = streakMode(t);
     streaks.forEach((o, n) => {
       if (!mode) { o.m.visible = false; return; }
-      const rate = mode === 'hook' ? 0.2 : mode === 'funnel' ? 0.16 : 0.18;
+      const rate = mode === 'hook' ? 0.24 : mode === 'funnel' ? 0.16 : 0.18;
       const p = (o.ph + t * rate * (0.85 + 0.3 * o.r3)) % 1;
       if (mode === 'hook' && t < 0.05) { o.m.visible = false; return; }
       let P = streakPos(o, p, mode), Q = streakPos(o, Math.min(0.999, p + 0.01), mode);
@@ -537,47 +538,47 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cat = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal');
 
   const dir = withFollow(new Director(camera, { push: 0.08, drift: 0.1 }));
-  dir.post.push((t, cam) => { cam.rotateY(0.007 * Math.sin(t * 4.7) + 0.003 * Math.sin(t * 11.3)); cam.rotateX(0.006 * Math.sin(t * 5.9 + 1)); cam.updateMatrixWorld(); });
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.55 : 1, hk = t < T0(1) ? 1.6 : 1; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.09 * Math.sin(t * 1.6)); cam.updateMatrixWorld(); });
   dir.post.push((t, cam) => hud.forEach(h => {
     const vis = t >= h.a && t < h.b;
     if (!vis) { h.s.visible = false; return; }
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
-  const hookPos = cat([[-175, 5, -330], [-150, 6, -265], [-120, 8, -200], [-92, 14, -150], [-70, 30, -112], [-58, 52, -90]]);
-  const hookLook = cat([[-120, 12, -200], [-80, 30, -120], [-40, 60, -50], [-10, 110, 0], [0, 150, 0], [0, 175, 0]]);
+  const hookPos = cat([[-250, 3.5, -470], [-215, 4, -370], [-170, 6, -270], [-120, 12, -185], [-82, 30, -122], [-60, 58, -88]]);
+  const hookLook = cat([[-170, 8, -300], [-110, 25, -160], [-50, 55, -60], [-10, 110, 0], [0, 150, 0], [0, 175, 0]]);
   const fr = (y, k = 1) => zf(0, y, k);
   dir
     // S0 hook: skim the river toward the shore as the glass tower shoots up and the wind races past
     .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 74 })
     // S1-S2 down from the rooftop turbine to the flat face the wind slams into
     .follow(T0(1), (t, u) => {
-      const k = ease.cruise(u), a = lerp(-0.9, -0.15, k), R = lerp(38, 95, k);
+      const k = ease.cruise(u), a = lerp(-1.3, 0.05, k), R = lerp(36, 90, k);
       return { pos: [Math.sin(a) * R + 8, lerp(334, 150, k), -Math.cos(a) * R - 20], look: [0, lerp(322, 165, k), lerp(0, -28, k)] };
     }, { fov: 64 })
     // S3-S4 high three-quarter: the tower turns to face the wind, then curves its front (ending side-on)
-    .follow(T0(3), (t, u) => { const k = ease.cruise(u), a = lerp(-0.75, -1.45, k), R = lerp(250, 230, k); return { pos: [Math.sin(a) * R, lerp(250, 180, k), -Math.cos(a) * R], look: [0, lerp(170, 160, k), 0] }; }, { fov: 62 })
+    .follow(T0(3), (t, u) => { const k = ease.cruise(u), a = lerp(-0.45, -1.6, k), R = lerp(215, 175, k); return { pos: [Math.sin(a) * R, lerp(260, 150, k), -Math.cos(a) * R], look: [0, lerp(190, 150, k), 0] }; }, { fov: 62 })
     // S5 front view rising as the openings punch through
-    .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(70, 30, k), lerp(70, 215, k), lerp(-150, -120, k)], look: [0, lerp(110, 200, k), 0] }; }, { fov: 62 })
+    .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(85, 25, k), lerp(55, 235, k), lerp(-130, -95, k)], look: [0, lerp(95, 215, k), 0] }; }, { fov: 62 })
     // S6 close by the lower east opening as the funnelled wind shoots in
-    .follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(62, 36, k), lerp(88, 101, k), lerp(-72, -34, k)], look: [14, 105, lerp(-12, -4, k)] }; }, { fov: 64 })
+    .follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(90, 33, k), lerp(70, 102, k), lerp(-100, -30, k)], look: [lerp(0, 14, k), lerp(125, 105, k), lerp(-12, -4, k)] }; }, { fov: 64 })
     // S7-S8 inside the opening beside the whirling turbine and the power bars
     .follow(T0(7), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(8.6, 9.2, k), lerp(101.2, 103.4, k), lerp(-8.5, 6.5, k)], look: [lerp(14.5, 17, k), lerp(105, 104, k), lerp(0.5, -2, k)] }; }, { fov: 70 })
     // S9 low and wide: wind load arrows push, the tower leans, then air slips through and it straightens
-    .follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(200, 230, k), lerp(25, 55, k), lerp(-175, -90, k)], look: [0, lerp(140, 160, k), 0] }; }, { fov: 64 })
+    .follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(150, 195, k), lerp(20, 70, k), lerp(-170, -60, k)], look: [0, lerp(130, 170, k), 0] }; }, { fov: 64 })
     // S10 climb close beside the front as the solar fins slide out
     .follow(T0(10), (t, u) => { const k = ease.cruise(u), y = lerp(28, 92, k); return { pos: [lerp(60, 50, k), y, lerp(-68, -58, k)], look: [-6, y + 14, fr(y + 14) - 2] }; }, { fov: 64 })
     // S11 inside an office: chilled ceilings
     .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-19, -9, k), OY + lerp(1.7, 1.5, k), lerp(9.5, 6.5, k)], look: [lerp(-4, 6, k), OY + lerp(3.0, 2.2, k), lerp(-2, -8, k)] }; }, { fov: 70 })
     // S12 low in the opening, backing away ahead of Gus as he waddles in with his wand
-    .follow(T0(12), (t, u) => { const g = gusPath(t); return { pos: [GO.x + 0.9 + 0.4 * u, GO.y + lerp(0.9, 1.25, u), g.z + lerp(3.6, 3.0, u)], look: [GO.x - 0.2, GO.y + 0.75, g.z - 1.5] }; }, { fov: 58, push: 0, drift: 0 })
+    .follow(T0(12), (t, u) => { const g = gusPath(t); return { pos: [GO.x + 1.1 + 0.3 * Math.sin(u * 5), GO.y + lerp(0.7, 1.5, u), g.z + lerp(3.9, 2.8, u)], look: [GO.x - 0.2 - 0.6 * Math.sin(u * 3), GO.y + lerp(0.6, 1.0, u), g.z - 1.5] }; }, { fov: 58, push: 0, drift: 0 })
     // S13 outside the back of the opening: the bubbles stream past the camera over the city
     .follow(T0(13), (t, u) => { const k = ease.cruise(u), g = gusPath(t); return { pos: [GO.x + lerp(1.2, 1.5, k), GO.y + lerp(1.1, 1.6, k), g.z + lerp(3.3, 4.6, k)], look: [GO.x - lerp(0.1, 0.5, k), GO.y + lerp(0.9, 1.1, k), g.z - 1.0] }; }, { fov: 64 })
     // S14-S15 low across the plaza: the gauge stops short of zero, then the energy bars
-    .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-40, 30, k), lerp(14, 24, k), lerp(-98, -112, k)], look: [lerp(-24, 8, k), lerp(19, 40, k), lerp(-62, -40, k)] }; }, { fov: 64 })
+    .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-46, 36, k), lerp(12, 26, k), lerp(-92, -112, k)], look: [lerp(-24, 12, k), lerp(19, 42, k), lerp(-62, -40, k)] }; }, { fov: 64 })
     // S16 rise up the finished tower to its curved crown
     .follow(T0(16), (t, u) => { const k = ease.cruise(u), y = lerp(15, 318, k); return { pos: [lerp(80, 66, k), y, lerp(-120, -110, k)], look: [0, lerp(70, 300, k), 0] }; }, { fov: 64 })
     // S17 golden hour sweep from over the river
-    .follow(T0(17), (t, u) => { const k = ease.cruise(u), a = lerp(-0.55, -0.05, k), R = lerp(470, 420, k); return { pos: [Math.sin(a) * R, lerp(70, 110, k), -Math.cos(a) * R], look: [0, 165, 0] }; }, { fov: 58 })
+    .follow(T0(17), (t, u) => { const k = ease.cruise(u), a = lerp(-0.75, 0.15, k), R = lerp(400, 330, k); return { pos: [Math.sin(a) * R, lerp(55, 120, k), -Math.cos(a) * R], look: [0, 165, 0] }; }, { fov: 58 })
     // S18 Gus on the bollard, camera gliding toward him from over the river
     .follow(T0(18), (t, u) => {
       const d = lerp(8.75, 8.45, clamp((t - T0(18)) / (END - T0(18)))), cy = GFT.y + 2.35;
