@@ -1,0 +1,23 @@
+{
+  "title": "Jazz Crimes",
+  "artist": "Joshua Redman",
+  "label": "Warner Bros.",
+  "year": "1996",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/6632205",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2009-02-18",
+  "target": [
+    6624,
+    1204
+  ]
+}
