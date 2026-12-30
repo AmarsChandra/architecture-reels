@@ -113,6 +113,20 @@ class SchedulingTests(unittest.TestCase):
 
 
 class MetadataTests(unittest.TestCase):
+    def test_track_title_uses_artist_then_song_and_preserves_caption(self):
+        channel = config()['channels']['architecture']
+        channel['title_source'] = 'track'
+        contents = {'music-map/videos/example.caption.txt': 'Approved music caption',
+                    'music-map/tool/tracks/example/track.json': json.dumps({
+                        'artist': '10cc', 'title': "I'm Not In Love"})}
+        class Source:
+            def text(self, commit, path):
+                return contents[path]
+        result = p.metadata(Source(), 'commit', {'path': 'music-map/videos/example.mp4',
+                            'publish_at': '2027-01-01T14:00:00Z'}, channel, contents)
+        self.assertEqual(result['snippet']['title'], "10cc — I'm Not In Love")
+        self.assertEqual(result['snippet']['description'], 'Approved music caption')
+
     def building_metadata(self, slug, building, caption='A corrected caption. #architecture'):
         data = config()
         channel = data['channels']['architecture']

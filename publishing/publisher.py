@@ -61,8 +61,8 @@ def validate_config(config):
     prefixes = []
     ids = set()
     for name, channel in config["channels"].items():
-        if channel.get("title_source", "caption") not in {"caption", "building"}:
-            raise PublishingError(f"{name}: title_source must be caption or building.")
+        if channel.get("title_source", "caption") not in {"caption", "building", "track"}:
+            raise PublishingError(f"{name}: title_source must be caption, building, or track.")
         prefix = channel["video_prefix"]
         if prefix.startswith("/") or ".." in PurePosixPath(prefix).parts or not prefix.endswith("/"):
             raise PublishingError(f"{name}: invalid video_prefix.")
@@ -258,6 +258,20 @@ def building_title(github, commit, path, channel, inventory):
     return title
 
 
+def track_title(github, commit, path, inventory):
+    track_path = str(PurePosixPath(path.parts[0]) / "tool" / "tracks" / path.stem / "track.json")
+    if track_path not in inventory:
+        raise PublishingError(f"{path}: track metadata is missing.")
+    track = json.loads(github.text(commit, track_path))
+    fields = [track.get("artist"), track.get("title")]
+    if any(not isinstance(value, str) or not value.strip() for value in fields):
+        raise PublishingError(f"{path}: artist or song title is missing.")
+    title = " — ".join(value.strip() for value in fields)
+    if len(title) > 100 or "<" in title or ">" in title:
+        raise PublishingError(f"{path}: track title exceeds YouTube title constraints.")
+    return title
+
+
 def metadata(github, commit, post, channel, inventory):
     path = PurePosixPath(post["path"])
     captions = [str(path.with_suffix(".caption.txt"))]
@@ -269,6 +283,8 @@ def metadata(github, commit, post, channel, inventory):
         raise PublishingError(f"{post['path']}: caption exceeds YouTube description constraints.")
     if channel.get("title_source") == "building":
         title = building_title(github, commit, path, channel, inventory)
+    elif channel.get("title_source") == "track":
+        title = track_title(github, commit, path, inventory)
     else:
         first_line = description.splitlines()[0].split("#", 1)[0].strip()
         title = first_line or path.stem.replace("-", " ").replace("_", " ").title()

@@ -4,7 +4,7 @@ This publisher schedules existing finished videos from the four sections to four
 
 **Current status: prepared, not connected.** All four channels start disabled. No video can upload until its destination is configured, the channel is authorized, and the repository variable `YOUTUBE_PUBLISHING_ENABLED` is `true`.
 
-Architecture captions are approved. Architecture videos go to [@GusArchitecture](https://www.youtube.com/@GusArchitecture), channel `UCyrj3OQavTQvvmLHX9r5HAg`. Music-map videos go to [@MusicMapFM](https://www.youtube.com/channel/UCb3aMCsyHU26-320pHs7lhg); its captions remain on hold. Channel authorization is still needed before publishing.
+Architecture captions are approved. Architecture videos go to [@GusArchitecture](https://www.youtube.com/@GusArchitecture), channel `UCyrj3OQavTQvvmLHX9r5HAg`. Music-map videos go to [@MusicMapFM](https://www.youtube.com/channel/UCb3aMCsyHU26-320pHs7lhg); its captions are approved too. Music-map titles use Artist — Song Title from track metadata, with captions kept as descriptions. Channel authorization is still needed before publishing.
 
 ## Initial schedule
 

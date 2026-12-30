@@ -33,7 +33,8 @@
       "category_id": "10",
       "made_for_kids": null,
       "default_description": "Discover music by navigating the music map. #musicdiscovery #Shorts",
-      "channel_url": "https://www.youtube.com/channel/UCb3aMCsyHU26-320pHs7lhg"
+      "channel_url": "https://www.youtube.com/channel/UCb3aMCsyHU26-320pHs7lhg",
+      "title_source": "track"
     },
     "music-samples": {
       "enabled": false,
