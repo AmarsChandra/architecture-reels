@@ -1,0 +1,23 @@
+{
+  "title": "Goddess on a Hiway",
+  "artist": "Mercury Rev",
+  "label": "V2",
+  "year": "1998",
+  "genre": "Psychedelic",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Fireflies over a Catskills highway.",
+  "deezer_url": "https://www.deezer.com/track/1021507952",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2011-05-16",
+  "target": [
+    1147,
+    2679
+  ]
+}
