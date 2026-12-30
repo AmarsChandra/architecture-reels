@@ -1,6 +1,6 @@
 # All videos
 
-585 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+586 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -293,6 +293,7 @@
 | [Leaning Tower of Pisa (Torre di Pisa, campanile of Pisa Cathedral)](videos/tower-of-pisa.mp4) | Pisa | 1173 | 75 s | [source](buildings/tower-of-pisa/) |
 | [Leeza SOHO](videos/leeza-soho.mp4) | Beijing | 2019 | 78 s | [source](buildings/leeza-soho/) |
 | [LEGO House](videos/lego-house.mp4) | Billund | 2017 | 80 s | [source](buildings/lego-house/) |
+| [Leça Tidal Pools (Piscina das Marés / Piscinas de Marés de Leça da Palmeira)](videos/leca-tidal-pools.mp4) | Leça da Palmeira, Matosinhos, near Porto, Portugal | opened 1966 (municipal page); design/construction from about 1960-61, works on the complex continued to about 1973 | 81 s | [source](buildings/leca-tidal-pools/) |
 | [Lighthouse of Alexandria (Pharos)](videos/pharos-alexandria.mp4) | Alexandria | 280 | 80 s | [source](buildings/pharos-alexandria/) |
 | [Little Island](videos/little-island-nyc.mp4) | New York (Hudson River, Manhattan) | 2021 | 78 s | [source](buildings/little-island-nyc/) |
 | [Living root bridges (Jingkieng Jri)](videos/living-root-bridges.mp4) | Meghalaya, India (East Khasi Hills, e.g. Nongriat near Sohra/Cherrapunji) |  | 79 s | [source](buildings/living-root-bridges/) |

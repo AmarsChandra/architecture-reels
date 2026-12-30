@@ -63,7 +63,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- ground, streets, town ----------------
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshStandardMaterial({ color: 0x8d8884, roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-  const cobTex = canvasTex(128, 128, (g, w, h) => { const r = rnd(41); g.fillStyle = 'rgb(128,120,112)'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) for (let x = (y / 16) % 2 ? -8 : 0; x < w; x += 16) { const v = 140 + r() * 10; g.fillStyle = `rgb(${v},${v - 8},${v - 16})`; g.fillRect(x + 1, y + 1, 14, 14); } });
+  const cobTex = canvasTex(128, 128, (g, w, h) => { const r = rnd(41); g.fillStyle = 'rgb(104,96,88)'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) for (let x = (y / 16) % 2 ? -8 : 0; x < w; x += 16) { const v = 136 + r() * 26; g.fillStyle = `rgb(${v},${v - 8},${v - 16})`; g.fillRect(x + 1, y + 1, 14, 14); } });
   cobTex.repeat.set(64, 56);
   const yardMat = new THREE.MeshStandardMaterial({ map: cobTex, color: 0xd8cfc2, roughness: 1 });
   meshBox(scene, new THREE.BoxGeometry(84, 0.1, 74), yardMat, [0, 0.05, 11], false);
@@ -554,14 +554,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- camera ----------------
   const TURN = -1.15;                                                 // ~66 deg turned from the lens
-  const fA = t => lerp(-1.78, -1.62, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
+  const fA = t => lerp(-1.92, -1.56, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
   const camDirF = t => { const a = fA(t); return [Math.cos(a), Math.sin(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
   var CAMD = 4.5, CAMH = 0.5, LOOKUP = 0.62;
   const pol = (a, r, y) => [Math.sin(a) * r, y, Math.cos(a) * r];
   const B = (x, y, z) => [BX.x + x, BX.y + y, BX.z + z];
   const dir = withFollow(new Director(camera, { push: 0.08, drift: 0.1 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.6 : 1, hk = t < T0(1) ? 2.6 : 1; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.1 * Math.sin(t * 3.1)); cam.updateMatrixWorld(); });
+  const shk = t => t < T0(1) ? 2.6 : t >= T0(SN.follow) ? 1.7 : inS(t, SN.hovel, SN.chimney) ? 4.6 : (inS(t, SN.saggar) || inS(t, SN.gag1) || inS(t, SN.oven) || inS(t, SN.reveal)) ? 4.2 : inS(t, SN.firing) ? 2.6 : 3.4;
+  dir.post.push((t, cam) => { const end = 1, hk = shk(t); cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.1 * Math.sin(t * 3.1)); cam.updateMatrixWorld(); });
   dir.post.push((t, cam) => hud.forEach(h => {
     const vis = t >= h.a && t < h.b;
     if (!vis) { h.s.visible = false; return; }
@@ -575,7 +576,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S2 low round the ring: scorched side, raw side, smoke smudging
     .follow(T0(2), (t, u) => { const k = ease.cruise(u), a = lerp(0.6, 2.2, k), R = lerp(1.25, 1.05, k); return { pos: B(Math.cos(a) * R, lerp(0.5, 0.42, k), Math.sin(a) * R), look: B(Math.cos(a + 2.4) * 0.35, 0.16, Math.sin(a + 2.4) * 0.35) }; }, { fov: 62 })
     // S3 the oven rises in rings, fire-mouths pop round the base
-    .follow(T0(3), (t, u) => { const k = ease.cruise(u), a = lerp(Math.PI - 0.75, Math.PI + 0.35, k), R = lerp(14, 10.5, k); return { pos: pol(a, R, lerp(8.5, 3.6, k)), look: [0, lerp(3.2, 2.0, k), 0] }; }, { fov: 60 })
+    .follow(T0(3), (t, u) => { const k = ease.cruise(u), a = lerp(Math.PI - 0.95, Math.PI + 0.65, k), R = lerp(13, 9.2, k); return { pos: pol(a, R, lerp(8.5, 3.2, k)), look: [0, lerp(3.2, 2.0, k), 0] }; }, { fov: 60 })
     // S4 cut-away: fires light one by one, flames climb the inner wall
     .follow(T0(4), (t, u) => { const k = ease.cruise(u), a = lerp(Math.PI + 0.6, Math.PI - 0.35, k), R = lerp(8.2, 6.4, k); return { pos: pol(a, R, lerp(4.6, 3.0, k)), look: [0, lerp(2.4, 2.0, k), 1.2] }; }, { fov: 64 })
     // S5 close on a plate on the oven floor: ash drifts down, then into the saggar
@@ -585,16 +586,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S7 the doorway bricked up course by course
     .follow(T0(7), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-2.0, 1.3, k), lerp(1.7, 1.25, k), lerp(-7.6, -6.3, k)], look: [lerp(-0.2, 0.15, k), 1.1, DOORZ] }; }, { fov: 58 })
     // S8 the hovel wraps up round the oven; pull back and rise
-    .follow(T0(8), (t, u) => { const k = ease.cruise(u), a = lerp(Math.PI + 0.5, Math.PI + 0.05, k), R = lerp(20, 33, k); return { pos: pol(a, R, lerp(5, 15, k)), look: [0, lerp(4, 10, k), 0] }; }, { fov: 64 })
+    .follow(T0(8), (t, u) => { const k = ease.cruise(u), a = lerp(Math.PI + 0.75, Math.PI - 0.35, k), R = lerp(15, 27, k); return { pos: pol(a, R, lerp(3.5, 14, k)), look: [0, lerp(4, 10, k), 0] }; }, { fov: 64 })
     // S9 double cut-away: air pulled in through the fires and up the neck
-    .follow(T0(9), (t, u) => { const k = ease.cruise(u), a = lerp(Math.PI - 0.35, Math.PI + 0.25, k), R = lerp(24, 21, k); return { pos: pol(a, R, lerp(7, 11, k)), look: [0, lerp(7.5, 10, k), 1.5] }; }, { fov: 64 })
+    .follow(T0(9), (t, u) => { const k = ease.cruise(u), a = lerp(Math.PI - 0.8, Math.PI + 0.7, k), R = lerp(20, 16.5, k); return { pos: pol(a, R, lerp(5, 11, k)), look: [0, lerp(6.5, 10, k), 1.5] }; }, { fov: 64 })
     // S10 firemen shovelling coal into the glowing mouths
     .follow(T0(10), (t, u) => { const k = ease.cruise(u), a = lerp(Math.PI - 1.05, Math.PI + 0.35, k), R = lerp(10.6, 9.4, k); return { pos: pol(a, R, lerp(2.6, 2.1, k)), look: [Math.sin(a) * 4.5, 1.1, Math.cos(a) * 4.5] }; }, { fov: 62 })
     // S11 at the door: glow fades, the clammins come down
     .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(2.4, -0.6, k), lerp(1.9, 1.4, k), lerp(-8.6, -7.0, k)], look: [0, 1.1, DOORZ] }; }, { fov: 58 })
     // S12-S13 the gag: low beside Gus at the open doorway
     .follow(T0(12), (t, u) => {
-      if (t < G2) { const k = prog(t, GG, D(SN.gag1), ease.linear); return { pos: [lerp(2.4, 1.9, k), lerp(0.8, 0.72, k), lerp(-7.3, -6.85, k)], look: [lerp(1.4, 0.5, k), 0.4, lerp(-5.6, -5.1, k)] }; }
+      if (t < G2) { const k = prog(t, GG, D(SN.gag1), ease.linear); return { pos: [lerp(3.5, 1.6, k), lerp(1.05, 0.72, k), lerp(-8.0, -6.95, k)], look: [lerp(1.6, 0.5, k), 0.4, lerp(-5.7, -5.1, k)] }; }
       const k = prog(t, G2, D(SN.gag2) + 0.12, ease.linear);
       return { pos: [lerp(1.85, 1.6, k), lerp(0.75, 0.68, k), lerp(-6.8, -6.55, k)], look: [lerp(0.45, 0.4, k), lerp(0.55, 0.45, k), -5.05] };
     }, { fov: 60, push: 0, drift: 0 })
@@ -603,7 +604,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S15-S16 high over the town: smoke clears, most ovens vanish
     .follow(T0(15), (t, u) => { const k = ease.cruise(u), a = lerp(Math.PI - 0.6, Math.PI + 0.5, k), R = lerp(160, 125, k); return { pos: pol(a, R, lerp(78, 58, k)), look: [0, 6, 20] }; }, { fov: 62 })
     // S17 golden hour orbit round the yard cluster
-    .follow(T0(17), (t, u) => { const k = ease.cruise(u), a = lerp(Math.PI + 0.75, Math.PI + 0.15, k), R = lerp(72, 60, k); return { pos: pol(a, R, lerp(24, 15, k)), look: [0, 9, 10] }; }, { fov: 58 })
+    .follow(T0(17), (t, u) => { const k = ease.cruise(u), a = lerp(Math.PI + 0.95, Math.PI - 0.05, k), R = lerp(70, 56, k); return { pos: pol(a, R, lerp(24, 15, k)), look: [0, 9, 10] }; }, { fov: 58 })
     // S18 Gus on the yard wall, the ovens behind; camera gliding toward him
     .follow(T0(18), (t, u) => {
       const d = lerp(CAMD + 0.15, CAMD - 0.25, clamp((t - T0(18)) / (END - T0(18)))), cy = GF.y + CAMH;
