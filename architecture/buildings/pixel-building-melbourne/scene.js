@@ -50,12 +50,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const reedM = kit.mat(0x6aa84f, { roughness: 0.9 });
   const PIX = [0xf2c230, 0xe8452c, 0xf07a1e, 0xe5458f, 0x2f9bd6, 0x37b34a, 0x55c6c0, 0x9b6fd1, 0xf2c230, 0xe5458f];
 
+  const canvasTex = (draw, rep) => { const c = document.createElement('canvas'); c.width = c.height = 256; draw(c.getContext('2d')); const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(rep, rep); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; return tx; };
+  const lawnTex = canvasTex(g => { const r = rng(71); for (let k = 0; k < 8; k++) { g.fillStyle = k % 2 ? '#93c86f' : '#a6d681'; g.fillRect(k * 32, 0, 32, 256); }
+    for (let n = 0; n < 900; n++) { g.fillStyle = r() > 0.5 ? 'rgba(70,120,50,0.5)' : 'rgba(220,240,170,0.5)'; g.fillRect(r() * 256, r() * 256, 2 + r() * 3, 2 + r() * 3); } }, 18);
+  const paveTex = canvasTex(g => { const r = rng(72); g.fillStyle = '#d6cbb6'; g.fillRect(0, 0, 256, 256); for (let y = 0; y < 256; y += 32) for (let x = 0; x < 256; x += 64) { g.fillStyle = ['#cfc3ac', '#ddd2bd', '#c8bca5', '#e2d8c4'][Math.floor(r() * 4)]; g.fillRect(x + ((y / 32) % 2) * 32 + 2, y + 2, 60, 28); } }, 6);
   // ---------------- ground, street, plaza ----------------
   { const g = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), kit.mat(0xcfc6b2, { roughness: 1 })); g.rotation.x = -Math.PI / 2; g.position.y = -0.02; g.receiveShadow = true; scene.add(g); }
   const flat = (w, d, x, z, m, y = 0.01) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); p.rotation.x = -Math.PI / 2; p.position.set(x, y, z); p.receiveShadow = true; scene.add(p); return p; };
   flat(900, STREETZ1 - STREETZ0, 0, (STREETZ0 + STREETZ1) / 2, roadM);
   flat(900, 3.2, 0, STREETZ0 - 1.6, paveM, 0.06); flat(900, 3.2, 0, STREETZ1 + 1.6, paveM, 0.06);
-  flat(30, 7.5, 0, 10.2, kit.mat(0xe2d7c0, { roughness: 0.95 }), 0.04);
+  flat(30, 7.5, 0, 10.2, new THREE.MeshStandardMaterial({ map: paveTex, roughness: 0.95 }), 0.04);
   { const lines = []; for (let x = -450; x < 450; x += 7) lines.push([x, 0.03, (STREETZ0 + STREETZ1) / 2, 3, 0.02, 0.18]); boxes(scene, lines, kit.mat(0xf2f0e8), false);
     const rails = []; for (const z of [22, 26]) for (const d of [-0.72, 0.72]) rails.push([0, 0.04, z + d, 900, 0.04, 0.1]); boxes(scene, rails, kit.mat(0x9aa0a6, { metalness: 0.5 }), false);
     const kerb = []; for (const z of [STREETZ0, STREETZ1]) kerb.push([0, 0.08, z, 900, 0.16, 0.3]); boxes(scene, kerb, concD, false); }
@@ -191,7 +195,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   kit.box(screenG, [7.4, 0.1, 0.1], 0, [-4.8, RT + 2.85, -HD + 0.62], { material: steelM });
   kit.box(screenG, [7.4, 0.06, 1.6], 0, [-4.8, RT + 0.03, -HD + 1.6], { material: kit.mat(0xb9b2a6) });
   // tripod camera for Gus's forecast
-  const tripod = new THREE.Group(); tripod.position.set(-2.4, RT, -2.0); tripod.rotation.y = 0.55; scene.add(tripod); tripod.visible = false;
+  const tripod = new THREE.Group(); tripod.position.set(-1.8, RT, -2.3); tripod.rotation.y = 0.55; scene.add(tripod); tripod.visible = false;
   { for (let k = 0; k < 3; k++) { const a = k * 2.09; kit.rod(tripod, [Math.cos(a) * 0.35, 0, Math.sin(a) * 0.35], [0, 1.15, 0], 0.025, 0x333333); }
     kit.box(tripod, [0.32, 0.26, 0.42], 0x2b2b2b, [0, 1.12, 0]); const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.22, 10), kit.mat(0x111111)); lens.rotation.x = Math.PI / 2; lens.position.set(0, 1.25, -0.3); tripod.add(lens); }
   const recLight = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), kit.mat(0xff3b30, { emissive: 0xff3b30, emissiveIntensity: 1.5 })); recLight.position.set(0.1, 1.42, 0); tripod.add(recLight);
@@ -205,7 +209,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- yard: rain tank, toilet jugs, digester, heater ----------------
   const yard = new THREE.Group(); scene.add(yard);
-  flat(13, 13, 18, 0.5, kit.mat(0xc9c2b4, { roughness: 0.95 }), 0.03);
+  { const yt = paveTex.clone(); yt.needsUpdate = true; yt.repeat.set(4, 4); flat(13, 13, 18, 0.5, new THREE.MeshStandardMaterial({ map: yt, roughness: 0.95 }), 0.03); }
   const TK = [15.6, -3.0], TKR = 1.8, TKH = 4.4;
   const tankShell = new THREE.Mesh(new THREE.CylinderGeometry(TKR, TKR, TKH, 22, 1, true), kit.mat(0xdfe8ee, { unique: true, transparent: true, opacity: 0.35 })); tankShell.position.set(TK[0], TKH / 2, TK[1]); tankShell.material.depthWrite = false; yard.add(tankShell);
   const tankRings = []; for (const y of [0.05, 1.5, 3.0, TKH]) { const r = new THREE.Mesh(new THREE.TorusGeometry(TKR + 0.02, 0.07, 6, 24), steelM); r.rotation.x = Math.PI / 2; r.position.set(TK[0], y, TK[1]); yard.add(r); tankRings.push(r); }
@@ -349,7 +353,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // park trees around the section model
     for (let n = 0; n < 110; n++) { const a = tr() * 6.28, d = 16 + tr() * 50; const x = DX + 10 + Math.cos(a) * d, z = Math.sin(a) * d; if (x < DX + 8 && Math.abs(z) < 30) continue; treeList.push([x, 0, z, 0.9 + tr() * 0.4]); } }
   // the section model sits in a small park
-  flat(140, 140, DX + 30, 0, kit.mat(0x9ccf7a, { roughness: 1 }), 0.02);
+  flat(140, 140, DX + 30, 0, new THREE.MeshStandardMaterial({ map: lawnTex, roughness: 1 }), 0.02);
+  { const fl = [], fr = rng(73); for (let n = 0; n < 700; n++) { const x = DX - 30 + fr() * 70, z = -35 + fr() * 70; if (x > DX - 5 && x < DX + 5 && z > -8 && z < 3) continue; fl.push([x, 0.15, z, 0.25, 0.3, 0.25]); } boxes(scene, fl, kit.mat(0xf2c230), false);
+    const fl2 = []; for (let n = 0; n < 500; n++) { const x = DX - 30 + fr() * 70, z = -35 + fr() * 70; if (x > DX - 5 && x < DX + 5 && z > -8 && z < 3) continue; fl2.push([x, 0.2, z, 0.12, 0.4, 0.12]); } boxes(scene, fl2, kit.mat(0x4f8a3d), false); }
 
   // ---------------- Gus (S15) on the roof, and the ending Gus ----------------
   const GZ = -HD + 2.0, GY = RT + 0.06;
@@ -553,13 +559,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S4 close track along the north fins
   F(T0(4), (t, u) => { const x = lerp(-6, 3, u); return { pos: [x, 6.0 + 1.5 * u, HD + 8.8], look: [x + 3.0, 6.6 + 1.0 * u, HD] }; }, 54);
   // S5 section model, summer
-  F(T0(5), (t, u) => { const a = lerp(-0.12, 0.3, u), R = lerp(14, 12, u); return { pos: [DX - R * Math.cos(a), 6.8 + 1.6 * u, 0.6 + R * Math.sin(a)], look: [DX, 8.2, 0.6] }; }, 58);
+  F(T0(5), (t, u) => { const a = lerp(-0.3, 0.5, u), R = lerp(13.5, 11.5, u); return { pos: [DX - R * Math.cos(a), 5.8 + 3.0 * u, 0.6 + R * Math.sin(a)], look: [DX, 8.2, 0.6] }; }, 58);
   // S6 section model, winter (lower angle, sun to the right)
-  F(T0(6), (t, u) => { const a = lerp(0.35, -0.15, u), R = lerp(13.5, 12.5, u); return { pos: [DX - R * Math.cos(a), 6.6 - 0.9 * u, 2.9 + R * Math.sin(a)], look: [DX, 6.2, 2.9] }; }, 62);
+  F(T0(6), (t, u) => { const a = lerp(0.95, 0.0, u), R = lerp(12, 10.5, u); return { pos: [DX - R * Math.cos(a), 6.6 - 2.2 * u, 2.4 + R * Math.sin(a)], look: [DX, 5.4, 2.4] }; }, 64);
   // S7 into the gloomy room
-  F(T0(7), (t, u) => { const a = lerp(-0.45, 0.05, u), R = lerp(10.5, 9.2, u); return { pos: [DX - R * Math.cos(a), 5.8 - 0.3 * u, -3.2 + R * Math.sin(a)], look: [DX, 5.0, -3.2] }; }, 54);
+  F(T0(7), (t, u) => { const a = lerp(-0.75, 0.2, u), R = lerp(10, 8.2, u); return { pos: [DX - R * Math.cos(a), 6.8 - 1.8 * u, -3.2 + R * Math.sin(a)], look: [DX, 5.0, -3.2] }; }, 54);
   // S8 daylight bounces in
-  F(T0(8), (t, u) => { const a = lerp(0.5, 0.0, u), R = lerp(12, 10.5, u); return { pos: [DX - R * Math.cos(a), 6.8 - 0.8 * u, -2.0 + R * Math.sin(a)], look: [DX, 5.4, -2.0] }; }, 56);
+  F(T0(8), (t, u) => { const a = lerp(0.75, -0.25, u), R = lerp(11.5, 9.5, u); return { pos: [DX - R * Math.cos(a), 7.6 - 2.2 * u, -2.0 + R * Math.sin(a)], look: [DX, 5.4, -2.0] }; }, 56);
   // S9 rise up the facade to the roof
   F(T0(9), (t, u) => { const k = 0.5 * u + 0.5 * ease.inOut(u), y = lerp(2.5, RT + 6.5, k); return { pos: [7 - 4 * u, y, HD + 11 - 1.5 * u], look: [0, y - 0.5 - 2 * k, 0] }; }, 54);
   // S10 turbines and solar
@@ -568,12 +574,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   F(T0(11), (t, u) => ({ pos: [-12.2 + 2.0 * u, RT + 7.0 - 1.0 * u, 11.5 - 2.5 * u], look: [-4.4, RT + 1.6, 0.6 - 0.8 * u] }), 54);
   // S12 tank, then S13 jugs (one shot)
   F(T0(12), (t, u) => { const k = sm(0.38, 0.62, u);
-    const p0 = [10.8 + 3.0 * u, 3.6 + 1.0 * u, 5.5 - 2.0 * u], p1 = [19.2 + 2.6 * u, 3.0, 1.4 - 0.8 * u]; const l0 = [TK[0], 2.0, TK[1] + 0.6], l1 = [21.4, 1.3, -3.4];
+    const p0 = [10.6 + 2.6 * u, 4.8 - 1.4 * u, 2.6 - 1.2 * u], p1 = [19.2 + 2.6 * u, 3.0, 1.4 - 0.8 * u]; const l0 = [TK[0], 2.0, TK[1] + 0.6], l1 = [21.4, 1.3, -3.4];
     const pos = p0.map((v, i) => lerp(v, p1[i], k) + (i === 1 ? 1.4 * Math.sin(k * Math.PI) : 0)), look = l0.map((v, i) => lerp(v, l1[i], k)); return { pos, look }; }, 54);
   // S14 digester and heater
   F(T0(14), (t, u) => ({ pos: [26.5 - 4 * u, 3.2 + 1.2 * u, 11 - 2.5 * u], look: [18.8 + 0.8 * u, 1.8, 4.0] }), 54);
   // S15 Gus on the roof in front of the boards
-  F(T0(15), (t, u) => { const cx = lerp(-6.4, -4.4, sm(0, 1, (t - wGreen + 0.6) / 1.2)), a = lerp(-0.3, 0.3, u), R = lerp(3.6, 3.3, u); return { pos: [cx + R * Math.sin(a), RT + 1.6, GZ + R * Math.cos(a)], look: [cx, RT + 1.0, GZ - 0.3] }; }, 52);
+  F(T0(15), (t, u) => { const cx = lerp(-6.4, -4.4, sm(0, 1, (t - wGreen + 0.6) / 1.2)), a = lerp(-0.45, 0.35, u), R = lerp(3.7, 3.2, u); return { pos: [cx + R * Math.sin(a), RT + 1.9 - 0.5 * u, GZ + R * Math.cos(a)], look: [cx, RT + 1.0, GZ - 0.3] }; }, 52);
   // S16-S17 golden: wide rising orbit
   F(T0(16), (t, u) => { const a = lerp(-0.95, -0.25, u), r = lerp(46, 33, u), h = lerp(6, 21, 0.5 * u + 0.5 * ease.inOut(u)); return { pos: [Math.sin(a) * r, h, Math.cos(a) * r], look: [0, 8 + 2 * u, 0] }; }, 52);
   // S18 hero with title
