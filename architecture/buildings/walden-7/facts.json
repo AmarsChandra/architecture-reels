@@ -1,0 +1,72 @@
+{
+ "building": "Walden 7",
+ "city": "Sant Just Desvern, near Barcelona, Spain",
+ "architect": "not named in narration (Ricardo Bofill Taller de Arquitectura)",
+ "year": 1975,
+ "facts": [
+  {
+   "claim": "Walden 7 is a housing complex in Sant Just Desvern, on the edge of Barcelona, with 446 residences",
+   "value": 446,
+   "source": "https://www.finnishdesignshop.com/design-stories/architecture/walden-7-reflects-ricardo-bofills-visions-for-a-better-urban-living ; https://www.archdaily.com/332142/ad-classics-walden-7-ricardo-bofill ; https://en.wikipedia.org/wiki/Walden_7"
+  },
+  {
+   "claim": "It was built beside a disused cement factory (which Bofill's studio converted into its own offices)",
+   "source": "https://en.wikipedia.org/wiki/Walden_7 ; https://www.archdaily.com/332142/ad-classics-walden-7-ricardo-bofill"
+  },
+  {
+   "claim": "Problem: conventional slab blocks with corridors; solution: a 'City in Space' / vertical city of towers, bridges, walkways and courtyards meant as a self-contained community",
+   "source": "https://www.bofill.com/projects/walden-7/ ; https://monocle.com/design/architecture/ricardo-bofill-walden-7-utopian-architecture/ ; https://architizer.com/projects/walden-7/"
+  },
+  {
+   "claim": "Flats are built from square modules of about 30 m2 (Wikipedia gives 28 m2), combined horizontally or vertically; spoken as 'about thirty square metres'",
+   "value": 30,
+   "source": "https://www.archdaily.com/332142/ad-classics-walden-7-ricardo-bofill ; https://en.wikipedia.org/wiki/Walden_7"
+  },
+  {
+   "claim": "Layouts range from a one-module studio to four-module apartments",
+   "value": 4,
+   "source": "https://en.wikipedia.org/wiki/Walden_7 ; https://www.archdaily.com/332142/ad-classics-walden-7-ricardo-bofill"
+  },
+  {
+   "claim": "The complex is composed of 18 towers, displaced from their base and arranged in a curve, linked to each other",
+   "value": 18,
+   "source": "https://www.finnishdesignshop.com/design-stories/architecture/walden-7-reflects-ricardo-bofills-visions-for-a-better-urban-living ; https://www.dwell.com/article/walden-7-ricardo-bofill-9acacdb6 ; https://www.bricsys.com/blog/walden-7"
+  },
+  {
+   "claim": "Problem: a deep block would be dark inside; solution: the cluster is hollowed out around interior courtyards open to the sky (count given as five or seven depending on source, so no number is spoken)",
+   "source": "https://www.archdaily.com/332142/ad-classics-walden-7-ricardo-bofill ; https://www.bofill.com/projects/walden-7/"
+  },
+  {
+   "claim": "A network of walkways, staircases, bridges and balconies runs through the courtyards at different levels, working as streets in the air",
+   "source": "https://monocle.com/design/architecture/ricardo-bofill-walden-7-utopian-architecture/ ; https://www.archdaily.com/332142/ad-classics-walden-7-ricardo-bofill"
+  },
+  {
+   "claim": "With few exceptions every apartment has views both toward the city and toward the inner courtyards",
+   "source": "https://www.archdaily.com/332142/ad-classics-walden-7-ricardo-bofill"
+  },
+  {
+   "claim": "Two rooftop swimming pools with views of Barcelona",
+   "value": 2,
+   "source": "https://www.archdaily.com/332142/ad-classics-walden-7-ricardo-bofill ; https://www.finnishdesignshop.com/design-stories/architecture/walden-7-reflects-ricardo-bofills-visions-for-a-better-urban-living"
+  },
+  {
+   "claim": "The exterior was originally covered in small red ceramic tiles; due to an adhesive problem, tiles started falling off soon after residents moved in",
+   "source": "https://www.atlasobscura.com/places/walden-7 ; https://en.ara.cat/sunday/walden-7-what-it-s-like-fifty-years-later_130_5329661.html"
+  },
+  {
+   "claim": "In 1995 a refurbishment removed the tiles and the facade was painted instead",
+   "value": 1995,
+   "source": "https://www.atlasobscura.com/places/walden-7 ; https://en.wikipedia.org/wiki/Walden_7"
+  },
+  {
+   "claim": "Completed / opened in 1975 (some sources give 1974-1975 for construction)",
+   "value": 1975,
+   "source": "https://en.wikipedia.org/wiki/Walden_7 ; https://www.bofill.com/projects/walden-7/"
+  },
+  {
+   "claim": "The name Walden 7 refers to B. F. Skinner's novel Walden Two",
+   "value": 7,
+   "source": "https://en.wikipedia.org/wiki/Walden_7"
+  }
+ ]
+}

@@ -43,7 +43,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const courtMat = new THREE.MeshStandardMaterial({ map: courtT, color: 0xf4efe4, roughness: 0.85 });
   const storeyMat = new THREE.MeshStandardMaterial({ map: storeyTex(3), roughness: 0.9 });
   const roofMat = kit.mat(0xcbb48e);
-  const darkStone = new THREE.MeshStandardMaterial({ map: stoneTex(21, [96, 82, 66], 5), roughness: 1 });
+  const darkStone = new THREE.MeshStandardMaterial({ map: stoneTex(21, [128, 108, 86], 5), roughness: 1 });
   const stoneMat = new THREE.MeshStandardMaterial({ map: stoneTex(5), roughness: 0.95 });
   const earthT = earthTex(13); earthT.repeat.set(8, 2);
   const earthMat = new THREE.MeshStandardMaterial({ map: earthT, roughness: 1 });
@@ -64,16 +64,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   // paths from the four entrances
   const PATHS = [{ ax: 'z', c: -3, from: 42, to: 700 }, { ax: 'z', c: 3, from: -42, to: -480 }, { ax: 'x', c: 3, from: -42, to: -700 }, { ax: 'x', c: 15, from: 42, to: 700 }];
-  PATHS.forEach(P => { const L = Math.abs(P.to - P.from), mid = (P.to + P.from) / 2;
+  PATHS.forEach((P, pi) => { if (pi === 0) return; const L = Math.abs(P.to - P.from), mid = (P.to + P.from) / 2;
     const m = kit.box(scene, P.ax === 'z' ? [4.5, 0.06, L] : [L, 0.06, 4.5], 0xcdb98e, P.ax === 'z' ? [P.c, 0, mid] : [mid, 0, P.c]); m.castShadow = false; });
   const nearPath = (x, z, d) => PATHS.some(P => { const along = P.ax === 'z' ? z : x, across = P.ax === 'z' ? x : z;
     return Math.abs(across - P.c) < d && along >= Math.min(P.from, P.to) - 2 && along <= Math.max(P.from, P.to) + 2; });
   // olive groves (instanced) + dry-stone terrace walls along the north path (the hook flies between them)
   const olives = [];
   const rO = rng(17);
-  { const segs = []; for (let z = 46; z < 420; z += 3.1) for (const s of [-1, 1]) segs.push({ p: [-3 + s * 3.0, 0.45 + (rO() - 0.5) * 0.1, z], s: [0.9, 0.9 + rO() * 0.25, 3.0], ry: (rO() - 0.5) * 0.04 });
+  { const segs = []; for (let z = 46; z < 420; z += 3.1) for (const s of [-1, 1]) segs.push({ p: [-3 + s * 2.75, 0.5 + (rO() - 0.5) * 0.1, z], s: [0.7, 1.0 + rO() * 0.3, 3.0], ry: (rO() - 0.5) * 0.04 });
     instBoxes(scene, stoneMat, segs, true); }
-  for (let z = 50; z < 420; z += 5.5) for (const s of [-1, 1]) olives.push({ x: -3 + s * (5.6 + rO() * 0.8), z: z + rO() * 2, s: 0.95 + rO() * 0.4, r: rO() * 6 });
+  for (let z = 50; z < 420; z += 4.2) for (const s of [-1, 1]) olives.push({ x: -3 + s * (4.4 + rO() * 0.6), z: z + rO() * 1.5, s: 1.3 + rO() * 0.4, r: rO() * 6 });
+  { const t = pavingTex(27); t.repeat.set(1.2, 380 / 3.5); const m = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 380, 1, 76), new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 })); m.rotation.x = -Math.PI / 2; m.position.set(-3, 0.15, 232); m.receiveShadow = true; scene.add(m); }
+  kit.box(scene, [4.6, 0.04, 40], 0xcdb98e, [-3, 0, 22]).castShadow = false;
   for (let x = -330; x <= 330; x += 8.5) for (let z = -300; z <= 420; z += 8.5) {
     const px = x + (rO() - 0.5) * 3, pz = z + (rO() - 0.5) * 3;
     if (Math.abs(px) < 62 && Math.abs(pz) < 62) continue;
@@ -411,8 +413,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const org = t >= T0(SN.dark) && t < T0(SN.court) ? O2 : t >= T0(SN.drains) && t < T0(SN.pipes) ? O9 : t >= T0(SN.pipes) && t < T0(SN.latrine) ? O10 : t >= T0(SN.latrine) && t < T0(SN.cols) ? O11 : V3(0, 0, 0);
     sun.position.set(120 + 120 * goldK + org.x, 200 - 140 * goldK, 140 + org.z); sun.target.position.copy(org); sun.target.updateMatrixWorld();
     const dark = t >= T0(SN.dark) && t < T0(SN.court);
-    hemi.intensity = (1.5 - 0.5 * goldK) * (dark ? 0.22 : 1); sun.intensity = dark ? 0.25 : 2.6;
-    lampL.intensity = dark ? 30 : 0;
+    hemi.intensity = (1.5 - 0.5 * goldK) * (dark ? 0.75 : 1); sun.intensity = dark ? 0.25 : 2.6;
+    lampL.intensity = dark ? 60 : 0;
     // palace
     posePalace(t);
     pal.position.set(0, 0, 0);
@@ -476,7 +478,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const pk = inWell ? prog(t, wn.rain - 0.2, 1.6, ease.out) : 0;
     puddle.visible = pk > 0.01; puddle.scale.setScalar(0.2 + 2.3 * pk);
     // S2 lamp walker
-    if (dark) { const x = lerp(-3.5, 1.5, (t - T0(SN.dark)) / D(SN.dark)); lampP.position.set(x, Math.abs(Math.sin(t * 7)) * 0.05, -0.4); lampP.rotation.y = 0; lampG.position.set(x + 0.35, 1.15 + 0.03 * Math.sin(t * 9), -0.15); lampGlow.position.copy(lampG.position); lampL.position.copy(lampG.position).add(O2); }
+    if (dark) { const x = lerp(-1.5, 4.5, (t - T0(SN.dark)) / D(SN.dark)); lampP.position.set(x, Math.abs(Math.sin(t * 7)) * 0.05, -0.4); lampP.rotation.y = 0; lampG.position.set(x + 0.35, 1.15 + 0.03 * Math.sin(t * 9), -0.15); lampGlow.position.copy(lampG.position); lampL.position.copy(lampG.position).add(O2); }
     // S9 drain set: rain in the light-well area, water to the hole, then along the channel
     if (t >= T0(SN.drains) && t < T0(SN.pipes)) {
       dRain.forEach((d, i) => { const y = 7 - ((d.ph * 7 + t * 14) % 7); _o.position.set(d.x, y, d.z); _o.rotation.set(0, 0, 0); _o.scale.set(1, 1, 1); _o.updateMatrix(); drainRain.setMatrixAt(i, _o.matrix); }); drainRain.instanceMatrix.needsUpdate = true;
@@ -535,7 +537,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   sfx.push({ t: tFlip + 0.65, type: 'thud' }, { t: tFlipG + 0.5, type: 'pop' }, { t: tBetter, type: 'ding' }, { t: tShake, type: 'thud' }, { t: tShake + 0.5, type: 'thud' }, { t: tRebuild + 0.9, type: 'ding' });
 
   // ---- Gus: headstand gag (S13) and ending (S17) ----
-  const endA = t => lerp(0.62, 0.4, clamp((t - T0(SN.follow)) / D(SN.follow)));
+  const endA = t => lerp(0.8, 0.3, clamp((t - T0(SN.follow)) / D(SN.follow)));
   on(t => {
     let vis = false; unfold(); head.rotation.set(0, 0, 0); gus.rotation.set(0, 0, 0); wingPivots.forEach(c => (c.rotation.x = 0.15 * c.userData.side));
     if (t >= T0(SN.gag) && t < T0(SN.concrete)) {
@@ -574,13 +576,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const polar = (a, r, y) => [Math.cos(a) * r, y, Math.sin(a) * r];
   dir
     // S0 hook: fast low run along the north path through the olive groves toward the empty hilltop
-    .follow(0, (t, u) => { const z = lerp(265, 78, Math.pow(u, 0.92)); return { pos: [-3 + 1.0 * Math.sin(u * 5), 2.3 + 1.6 * u * u + 0.12 * Math.sin(u * 14), z], look: [-3 + 2 * Math.sin(u * 4 + 0.6), 2.2 + 2.5 * u, z - 24] }; }, { fov: 72 })
+    .follow(0, (t, u) => { const z = lerp(275, 72, Math.pow(u, 0.95)); return { pos: [-3 + 0.9 * Math.sin(u * 6), 2.05 + 2.2 * u * u + 0.1 * Math.sin(u * 17), z], look: [-3 + 2.2 * Math.sin(u * 5 + 0.6), -1.2 + 4.5 * u * u, z - 13] }; }, { fov: 74 })
     // S1 the giant block rises
-    .follow(T0(1), (t, u) => ({ pos: [lerp(78, 58, u), lerp(16, 24, u), lerp(84, 64, u)], look: [0, lerp(2, 5, u), 0] }), { fov: 60 })
+    .follow(T0(1), (t, u) => { const a = lerp(0.95, 0.35, u); return { pos: polar(a, lerp(96, 80, u), lerp(14, 22, u)), look: [0, lerp(2, 5, u), 0] }; }, { fov: 60 })
     // S2 inside the dark block: corridor, a lamp walking ahead
-    .follow(T0(2), (t, u) => ({ pos: [O2.x + lerp(-9.5, -4.0, u), 1.6, O2.z + 0.55], look: [O2.x + lerp(2, 6, u), 1.3, O2.z - 0.3 + 0.4 * Math.sin(u * 3)] }), { fov: 68 })
+    .follow(T0(2), (t, u) => ({ pos: [O2.x + lerp(-12, -3.2, u), 1.5 + 0.1 * Math.sin(u * 9), O2.z + 0.6 * Math.sin(u * 4)], look: [O2.x + lerp(-6, 5, u), 1.3, O2.z + 2.6 * Math.sin(u * 5 + 1.2)] }), { fov: 70 })
     // S3 high oblique: the court sinks out of the block
-    .follow(T0(3), (t, u) => ({ pos: [lerp(38, 26, u), lerp(62, 52, u), lerp(66, 52, u)], look: [0, 0, lerp(4, 0, u)] }), { fov: 60 })
+    .follow(T0(3), (t, u) => { const a = lerp(0.55, 1.35, u); return { pos: polar(a, lerp(78, 62, u), lerp(62, 44, u)), look: [0, 0, 0] }; }, { fov: 60 })
     // S4-S5 aerial orbit: people walk in from all sides, then the wings stack up
     .follow(T0(4), (t, u) => { const a = lerp(0.35, 1.45, u); return { pos: polar(a, lerp(118, 92, u), lerp(74, 46, u)), look: [0, lerp(3, 7, u), 0] }; }, { fov: 60 })
     // S6 over the east wing as the light wells drop out
@@ -588,18 +590,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S7-S8 down inside light well A: daylight, air, then rain
     .follow(T0(7), (t, u) => { const k = ease.inOut(clamp((t - T0(7)) / (T0(9) - T0(7)))); return { pos: [LAx - 1.9 + 0.5 * k, lerp(20, 2.3, k), LAz - 1.9 + 0.4 * Math.sin(k * 3)], look: [LAx + 2.2, lerp(12, 0.6, k), LAz + 2.6 - 1.2 * k] }; }, { fov: 66 })
     // S9 drain section: track along the channel with the water
-    .follow(T0(9), (t, u) => ({ pos: [O9.x + lerp(-11, -1.5, u), O9.y + lerp(0.2, -0.4, u), O9.z + lerp(5.2, 4.6, u)], look: [O9.x + lerp(-7, 1.5, u), O9.y + lerp(-0.2, -0.7, u), O9.z - 2] }), { fov: 60 })
+    .follow(T0(9), (t, u) => ({ pos: [O9.x + lerp(-13, 1.5, u), O9.y + lerp(0.6, -0.6, u), O9.z + lerp(4.6, 3.8, u)], look: [O9.x + lerp(-8, 4.5, u), O9.y + lerp(-0.2, -0.7, u), O9.z - 2] }), { fov: 60 })
     // S10 pipes: track along as they slot together, then push in
-    .follow(T0(10), (t, u) => ({ pos: [O10.x + lerp(-2.8, 1.8, u), O10.y + PY + lerp(0.5, 0.25, u), O10.z + lerp(2.7, 1.9, u)], look: [O10.x + lerp(-1.6, 2.6, u), O10.y + PY - 0.1, O10.z + PZ] }), { fov: 56 })
+    .follow(T0(10), (t, u) => ({ pos: [O10.x + lerp(-3.8, 2.8, u), O10.y + PY + lerp(0.55, 0.2, u), O10.z + lerp(2.4, 1.6, u)], look: [O10.x + lerp(-2.4, 3.6, u), O10.y + PY - 0.1, O10.z + PZ] }), { fov: 56 })
     // S11 latrine nook: push in
-    .follow(T0(11), (t, u) => ({ pos: [O11.x + lerp(-1.8, -0.3, u), O11.y + lerp(2.1, 1.6, u), O11.z + lerp(3.6, 2.5, u)], look: [O11.x + lerp(-0.2, 0.4, u), O11.y + 0.5, O11.z - 0.9] }), { fov: 62 })
+    .follow(T0(11), (t, u) => ({ pos: [O11.x + lerp(-3.0, 1.2, u), O11.y + lerp(2.3, 1.5, u), O11.z + lerp(3.4, 2.2, u)], look: [O11.x + lerp(-0.6, 0.6, u), O11.y + 0.5, O11.z - 0.9] }), { fov: 62 })
     // S12 the red portico; a trunk flips into a column, camera slides along the row
-    .follow(T0(12), (t, u) => ({ pos: [lerp(-1.8, -3.0, u), lerp(2.3, 2.0, u), lerp(-6.5, 4.5, u)], look: [lerp(-7.6, -9.2, u), lerp(2.5, 1.9, u), lerp(-0.6, 1.2, u)] }), { fov: 60 })
+    .follow(T0(12), (t, u) => ({ pos: [lerp(-3.6, -4.4, u), lerp(2.5, 1.9, u), lerp(-10, 5.5, u)], look: [lerp(-8.0, -9.6, u), lerp(2.3, 1.9, u), lerp(-2.5, 1.5, u)] }), { fov: 62 })
     // S13 Gus and the column: low side view; then the camera rolls over to show his upside-down view
-    .follow(T0(13), (t, u) => { const rk = prog(t, tRoll, 0.8, ease.inOut);
-      return { pos: [lerp(-1.6, -2.4, u), lerp(1.5, 1.7, u), lerp(7.8, 6.6, u)], look: [lerp(-8.8, -8.2, u), 1.7, lerp(0.4, 0.8, u)], up: [Math.sin(Math.PI * rk) * 0.6, Math.cos(Math.PI * rk), 0] }; }, { fov: 58 })
+    .follow(T0(13), (t, u) => { const rk = prog(t, tRoll, 0.8, ease.inOut), a = lerp(-0.45, 1.15, u), r = lerp(4.8, 4.0, u);
+      return { pos: [GG.x + 1.0 + Math.cos(a) * r, lerp(1.3, 1.8, u), GG.z + Math.sin(a) * r], look: [GG.x - 1.0, 1.4, GG.z - 0.3], up: [Math.sin(Math.PI * rk) * 0.6, Math.cos(Math.PI * rk), 0] }; }, { fov: 58 })
     // S14 along the portico from the south: formwork lifts, grey columns, paint sweeps up
-    .follow(T0(14), (t, u) => ({ pos: [lerp(-5.2, -6.0, u), lerp(1.8, 2.6, u), lerp(-22.5, -14, u)], look: [-10.4, lerp(1.8, 2.2, u), lerp(-8, 6, u)] }), { fov: 60 })
+    .follow(T0(14), (t, u) => ({ pos: [lerp(-5.4, -5.9, u), lerp(1.7, 2.7, u), lerp(-22.5, -5, u)], look: [-10.4, lerp(1.8, 2.2, u), lerp(-10, 10, u)] }), { fov: 60 })
     // S15 aerial: first palace, the shake, rebuilt grander
     .follow(T0(15), (t, u) => { const a = lerp(2.3, 1.55, u); return { pos: polar(a, lerp(104, 88, u), lerp(60, 48, u)), look: [0, 4, 0] }; }, { fov: 60 })
     // S16 golden hero orbit

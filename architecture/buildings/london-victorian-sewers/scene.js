@@ -410,7 +410,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   Hh(lbl('RAILWAY BESIDE', BLU), wn.railway - 0.4, T0(12), 0, YB, 0.11);
   Hh(lbl('CLOTHES PEG: ON', WRM), wn.peg - 0.2, T0(13), 0, YA, 0.11);
   Hh(lbl('sniff...', GRN), wn.sniff - 0.2, wn.clips, 0, YA, 0.1);
-  Hh(kit.bubble(scene, 'Just in case.', [0, 0, 0], 1), wn.case13 - 0.6, T0(14), 0.0, 0.62, 0.12);
+  Hh(kit.bubble(scene, 'Still smells.', [0, 0, 0], 1), wn.case13 - 0.6, T0(14), 0.0, 0.62, 0.12);
   Hh(lbl('PIPES × 2', YEL), wn.doubled - 0.1, T0(15), 0, YA, 0.13);
   Hh(lbl('JUST IN CASE', WRM), wn.case14 - 0.5, T0(15), 0, YB, 0.1);
   Hh(lbl('STILL COPING', GRN), wn.copes - 0.4, T0(16), 0, YA, 0.12);
@@ -608,7 +608,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const embLook = cat([[-5, 0, -23], [20, 2.5, -24], [30, 0, -40], [10, 0, -60], [-10, 0, -70]]);
   dir
     // S0 hook: skim the murky river along the north quay, under the first bridge, past pouring drains
-    .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 80 })
+    .follow(T0(0), (t, u) => { const k = ease.cruise(u), x = lerp(-385, -110, k), y = lerp(2.0, 3.0, k); return { pos: [x, y, -22.6], look: [x + 9, y - 0.5, -31] }; }, { fov: 80 })
     // S1 along the quay: people holding their noses, stink rising off the water
     .follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-150, -108, k), lerp(6.0, 7.5, k), lerp(-21, -23, k)], look: [lerp(-130, -92, k), lerp(5.0, 5.6, k), -31] }; }, { fov: 64 })
     // S2 over the river looking at the north bank as pipes telescope out toward the camera

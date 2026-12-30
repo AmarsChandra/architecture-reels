@@ -1,6 +1,6 @@
 # All videos
 
-570 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+571 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -391,6 +391,7 @@
 | [Pantheon](videos/pantheon.mp4) | Rome | 126 | 77 s | [source](buildings/pantheon/) |
 | [Park Hill](videos/park-hill-sheffield.mp4) | Sheffield | 1961 | 84 s | [source](buildings/park-hill-sheffield/) |
 | [Parthenon](videos/parthenon.mp4) | Athens, Greece | -447 | 70 s | [source](buildings/parthenon/) |
+| [Pearl River Tower](videos/pearl-river-tower.mp4) | Guangzhou, Guangdong, China (Zhujiang New Town) | construction began 2006, topped out 2010; completion given as 2011 (Wikipedia) or 2013 (CTBUH, SkyscraperPage) - year not spoken | 80 s | [source](buildings/pearl-river-tower/) |
 | [Pena Palace (Palácio Nacional da Pena)](videos/pena-palace.mp4) | Sintra, Portugal | 1854 | 82 s | [source](buildings/pena-palace/) |
 | [Perlan](videos/perlan-reykjavik.mp4) | Reykjavik | 1991 | 80 s | [source](buildings/perlan-reykjavik/) |
 | [Persepolis](videos/persepolis.mp4) | near Shiraz, Iran | -518 | 80 s | [source](buildings/persepolis/) |
