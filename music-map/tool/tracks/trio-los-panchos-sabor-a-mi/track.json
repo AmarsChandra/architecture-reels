@@ -1,0 +1,21 @@
+{
+  "title": "Sabor a Mi",
+  "artist": "Trio Los Panchos",
+  "label": "Columbia",
+  "year": "1964",
+  "genre": "Lounge",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Candles flickering on a Mexico City terrace.",
+  "deezer_url": "https://www.deezer.com/track/96627534",
+  "video_url": "",
+  "_deezer_genres": [],
+  "_deezer_release_date": "2015-01-02",
+  "target": [
+    5873,
+    2126
+  ]
+}
