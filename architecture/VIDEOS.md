@@ -1,6 +1,6 @@
 # All videos
 
-546 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+547 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -294,6 +294,7 @@
 | [Lærdal Tunnel](videos/laerdal-tunnel.mp4) | Between Lærdal and Aurland, Vestland, Norway (E16, the main Oslo–Bergen road) | 2000 | 81 s | [source](buildings/laerdal-tunnel/) |
 | [Machu Picchu](videos/machu-picchu.mp4) | Peru (near Cusco) | 1450 | 79 s | [source](buildings/machu-picchu/) |
 | [Mackinac Bridge](videos/mackinac-bridge.mp4) | Straits of Mackinac, Michigan (Mackinaw City to St. Ignace) | 1957 | 81 s | [source](buildings/mackinac-bridge/) |
+| [Maeklong Railway Market](videos/maeklong-railway-market.mp4) | Samut Songkhram, Thailand | 1905 | 84 s | [source](buildings/maeklong-railway-market/) |
 | [Maeslantkering (Maeslant storm surge barrier)](videos/maeslantkering.mp4) | Rotterdam (Hoek van Holland) | 1997 | 78 s | [source](buildings/maeslantkering/) |
 | [Magdeburg Water Bridge](videos/magdeburg-water-bridge.mp4) | Magdeburg (Hohenwarthe), Germany | 2003 | 78 s | [source](buildings/magdeburg-water-bridge/) |
 | [MahaNakhon (King Power Mahanakhon)](videos/mahanakhon.mp4) | Bangkok | 2016 | 75 s | [source](buildings/mahanakhon/) |

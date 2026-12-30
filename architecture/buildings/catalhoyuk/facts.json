@@ -1,0 +1,73 @@
+{
+ "building": "Catalhoyuk (Çatalhöyük)",
+ "city": "Konya plain, Konya Province, Türkiye",
+ "architect": "none (Neolithic community)",
+ "year": "settled c. 7100 BC (UNESCO gives the East Mound levels as c. 7400-6200 BC)",
+ "facts": [
+  {
+   "claim": "Neolithic settlement on the Konya plain in central Türkiye, south-east of the city of Konya",
+   "source": "https://whc.unesco.org/en/list/1405 ; https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk"
+  },
+  {
+   "claim": "Lowest building layer dated to about 7100 BC; built more than 9,000 years ago (spoken as 'nine thousand years ago')",
+   "value": 9000,
+   "source": "https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk ; https://www.nationalgeographic.com/history/magazine/2019/03-04/early-agricultural-settlement-catalhoyuk-turkey/"
+  },
+  {
+   "claim": "Population estimates range from about 3,000-3,500 up to 8,000 (spoken as 'up to eight thousand people'); 'thousands' in the hook",
+   "value": 8000,
+   "source": "https://www.worldhistory.org/Catalhoyuk/ ; https://www.thecollector.com/why-did-catalhoyuk-have-no-streets"
+  },
+  {
+   "claim": "Houses of mud brick clustered back to back with no streets; access was through the roof",
+   "source": "https://whc.unesco.org/en/list/1405 ; https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk"
+  },
+  {
+   "claim": "Each house had its own walls, built up against the walls of the neighbouring houses",
+   "source": "https://catalhoyuk.ku.edu.tr/sites/default/files/Catalhoyuk-Guidebook-ENGLISH.pdf ; https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk"
+  },
+  {
+   "claim": "Rooftops served as the streets; people walked across the roofs",
+   "source": "https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk ; https://www.thecollector.com/why-did-catalhoyuk-have-no-streets"
+  },
+  {
+   "claim": "People entered through an opening in the roof and climbed down a ladder into the main room",
+   "source": "https://www.nationalgeographic.com/history/magazine/2019/03-04/early-agricultural-settlement-catalhoyuk-turkey/ ; https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk"
+  },
+  {
+   "claim": "Houses had no windows; the roof opening was the main ventilation, and the oven and hearth sat below it so smoke escaped through the entrance",
+   "source": "https://www.nationalgeographic.com/history/magazine/2019/03-04/early-agricultural-settlement-catalhoyuk-turkey/ ; https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk"
+  },
+  {
+   "claim": "Old houses had their upper walls knocked down, were filled in, and new houses were built on the old walls as foundations",
+   "source": "https://catalhoyuk.ku.edu.tr/sites/default/files/Catalhoyuk-Guidebook-ENGLISH.pdf ; https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk"
+  },
+  {
+   "claim": "Continual rebuilding raised the town into a mound (tell) up to about 20 m above the plain",
+   "value": 20,
+   "source": "https://whc.unesco.org/en/list/1405"
+  },
+  {
+   "claim": "The East Mound holds 18 levels of Neolithic occupation",
+   "value": 18,
+   "source": "https://whc.unesco.org/en/list/1405"
+  },
+  {
+   "claim": "Occupied for about 1,200 years (c. 7400-6200 BC per UNESCO; c. 7100-5900 BC per other sources); spoken as 'more than a thousand years'",
+   "value": 1000,
+   "derived": true,
+   "source": "https://whc.unesco.org/en/list/1405 ; https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk"
+  },
+  {
+   "claim": "Settlement mound about 13 hectares (sources give 12.8 ha / 32 acres to about 13.5 ha); spoken as 'about thirteen hectares'",
+   "value": 13,
+   "derived": true,
+   "source": "https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/catalhoyuk ; https://www.thecollector.com/why-did-catalhoyuk-have-no-streets"
+  },
+  {
+   "claim": "Inscribed as a UNESCO World Heritage Site in 2012 (not spoken)",
+   "value": 2012,
+   "source": "https://whc.unesco.org/en/list/1405"
+  }
+ ]
+}

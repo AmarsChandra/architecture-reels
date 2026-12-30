@@ -411,7 +411,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const hk = hooks[n], a = V3(h.position.x, 1.1, h.position.z - 0.3), b = V3(1.6 + (n ? 0.4 : -0.4), y + 0.3, z + 0.3);
         hk.position.copy(a); hk.quaternion.setFromUnitVectors(V3(0, 1, 0), b.clone().sub(a).normalize()); hk.scale.y = a.distanceTo(b); });
     }
-    cityCars.forEach(cc => { cc.c.visible = t < T0(1); cc.c.position.set(cc.x, 0, -340 + (((cc.z0 + cc.v * t) % 190) + 190) % 190); });
+    cityCars.forEach(cc => { cc.c.visible = t < T0(1); cc.c.position.set(cc.x, 0, -335 + (((cc.z0 + cc.v * t) % 165) + 165) % 165); });
     trucks.forEach(tr => { const x = -160 + (((tr.x0 + tr.v * t) % 320) + 320) % 320; tr.g.position.set(x, 0, -78); });
 
     // ---- site workers + cranes (S8-S9, also S13 rebuild) ----
@@ -510,7 +510,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hookP = new THREE.CatmullRomCurve3([V3(0, 5.5, -330), V3(0, 5.2, -250), V3(0, 4.6, -175), V3(0.4, 3.0, -134), V3(1.1, 1.8, -113.4)]);
   dir
     // S0 hook: skim low over the frozen river, across the bank, onto the empty plot
-    .follow(0, (t, u) => { const k = clamp(0.7 * u + 0.3 * ease.out(u)); const p = hookP.getPointAt(k); const q = hookP.getPointAt(Math.min(1, k + 0.06));
+    .follow(0, (t, u) => { const k = clamp(1 - Math.pow(1 - u, 1.8)); const p = hookP.getPointAt(k); const q = hookP.getPointAt(Math.min(1, k + 0.06));
       const lk = V3(q.x, q.y - 1.5, q.z).lerp(V3(2, 1.6, -109), clamp((k - 0.72) / 0.22)); return { pos: [p.x, p.y, p.z], look: [lk.x, lk.y, lk.z] }; }, { fov: 70 })
     // S1 orbit the rising concrete hall
     .follow(T0(1), (t, u) => { const a = lerp(1.1, -0.35, u), R = lerp(34, 27, u); return { pos: [Math.sin(a) * R, lerp(4, 9, u), 45 + Math.cos(a) * R], look: [0, 4, 45] }; }, { fov: 60 })
@@ -519,9 +519,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S3 the hall sinks; swoop over the bank to the frozen river
     .follow(T0(3), (t, u) => { const e = ease.inOut(u); return { pos: [lerp(10, -4, e), lerp(30, 5, e), lerp(10, -40, e)], look: [lerp(0, 2, e), 0, lerp(-45, -64, e)] }; }, { fov: 64 })
     // S4 saw crews: track alongside the blades
-    .follow(T0(4), (t, u) => { const x = 7 + ((t * 1.6 + 9) % 13); return { pos: [x - 3.2, lerp(1.9, 1.5, u), -60.5], look: [x + 0.8, 0.3, -64.8] }; }, { fov: 64 })
+    .follow(T0(4), (t, u) => { const x = 7 + ((t * 1.6 + 9) % 13); return { pos: [x - 1.6, lerp(1.9, 1.5, u), -60.5], look: [x + 2.2, 0.3, -64.8] }; }, { fov: 64 })
     // S5 the block is hooked out of the water
-    .follow(T0(5), (t, u) => ({ pos: [lerp(9, 4.2, u), lerp(3.0, 1.8, u), lerp(-47.5, -51, u)], look: [lerp(0.6, 1.6, u), 0.4, lerp(-58, -55, u)] }), { fov: 62 })
+    .follow(T0(5), (t, u) => ({ pos: [lerp(10, 5.8, u), lerp(3.0, 2.1, u), lerp(-47, -49.6, u)], look: [lerp(0.6, 1.6, u), 0.4, lerp(-58, -55, u)] }), { fov: 62 })
     // S6 on top of the wall: cement crumbles
     .follow(T0(6), (t, u) => { const a = lerp(0.75, -0.2, u), R = lerp(5.2, 4.0, u); return { pos: [-14.2 + Math.sin(a) * R, lerp(5.2, 4.4, u), 72 + Math.cos(a) * R], look: [-14.4, 3.1, 72] }; }, { fov: 60 })
     // S7 a block set, water poured, joint freezes
@@ -532,7 +532,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(9), (t, u) => ({ pos: [lerp(34, -8, u), lerp(4, 12, u), lerp(94, 90, u)], look: [lerp(6, -2, u), lerp(17, 13, u), 45] }), { fov: 62 })
     // S10 a strip slid into a block, then rise as the towers light up
     .follow(T0(10), (t, u) => { const e = ease.inOut(clamp((t - (wn.strips + 0.9)) / (T1(10) - wn.strips - 0.9)));
-      return { pos: [lerp(-17.4, -6, e) + 0.6 * (1 - e) * Math.sin(t * 0.8), lerp(2.0, 24, e), lerp(61.2, 122, e)], look: [lerp(-21.8, -2, e), lerp(1.3, 14, e), lerp(56, 45, e)] }; }, { fov: 60 })
+      return { pos: [lerp(-17.4, -6, e) + 0.6 * (1 - e) * Math.sin(t * 0.8), lerp(2.0, 18, e), lerp(61.2, 112, e)], look: [lerp(-21.8, -2, e), lerp(1.3, 13, e), lerp(56, 45, e)] }; }, { fov: 60 })
     // S11 Gus at the orange wall
     .follow(T0(11), (t, u) => { const a = lerp(1.25, 0.75, u), R = lerp(4.6, 3.4, u); return { pos: [-14.2 + Math.sin(a) * R, lerp(1.5, 1.1, u), 73.6 + Math.cos(a) * R], look: [-14.3, 0.75, 73.6] }; }, { fov: 56 })
     // S12 crowds streaming in under the gate, slide on the right
@@ -543,7 +543,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(14), (t, u) => ({ pos: [lerp(40, 8, u), lerp(3, 11, u), lerp(106, 100, u)], look: [lerp(8, 0, u), lerp(11, 14, u), 45] }), { fov: 60 })
     // S15 Gus on the plaza, camera gliding toward him
     .follow(T0(15), (t, u) => {
-      const d = lerp(9.0, 8.5, clamp((t - T0(15)) / (END - T0(15)))), cy = 0.6 + 0.1957 * d;
+      const d = lerp(8.4, 7.9, clamp((t - T0(15)) / (END - T0(15)))), cy = 0.6 + 0.1957 * d;
       const [dx, dz] = camDirF(t);
       return { pos: [GUSF.x + dx * d, cy, GUSF.z + dz * d], look: [GUSF.x, cy, GUSF.z] };
     }, { fov: 34 });
