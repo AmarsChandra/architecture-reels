@@ -1,0 +1,23 @@
+{
+  "title": "A Long Walk",
+  "artist": "Jill Scott",
+  "label": "Hidden Beach",
+  "year": "2000",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1761773177",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2009-08-07",
+  "target": [
+    6569,
+    3044
+  ]
+}
