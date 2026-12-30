@@ -1,6 +1,6 @@
 # All videos
 
-560 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+561 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -413,6 +413,7 @@
 | [Puzzling World (Leaning Tower of Wanaka)](videos/puzzling-world.mp4) | Wanaka, New Zealand | 1999 | 72 s | [source](buildings/puzzling-world/) |
 | [Qeswachaka Rope Bridge](videos/qeswachaka-bridge.mp4) | Canas province, Cusco region, Peru | Inca era, renewed every year | 81 s | [source](buildings/qeswachaka-bridge/) |
 | [Qinghai-Tibet Railway (permafrost engineering)](videos/qinghai-tibet-railway.mp4) | Tibetan Plateau (Golmud to Lhasa section) | 2006 | 78 s | [source](buildings/qinghai-tibet-railway/) |
+| [The Queenslander house (building type)](videos/queenslander-house.mp4) | Queensland, Australia (stylised Brisbane-style street) | 1840 | 84 s | [source](buildings/queenslander-house/) |
 | [Raffles City Chongqing](videos/raffles-city-chongqing.mp4) | Chongqing | 2019 | 78 s | [source](buildings/raffles-city-chongqing/) |
 | [Rainforest cableway, Cairns to Kuranda](videos/kuranda-rainforest-cableway.mp4) | Cairns (Smithfield) to Kuranda, Queensland, Australia | 1995 | 80 s | [source](buildings/kuranda-rainforest-cableway/) |
 | [The raising of Chicago](videos/raising-of-chicago.mp4) | Chicago, Illinois | 1856-1860s | 80 s | [source](buildings/raising-of-chicago/) |

@@ -1,0 +1,122 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your brief
+Dialogue: 0,0:00:00.84,0:00:01.62,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A landmark for
+Dialogue: 0,0:00:01.62,0:00:02.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A bare
+Dialogue: 0,0:00:02.34,0:00:03.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Windswept hilltop
+Dialogue: 0,0:00:03.20,0:00:04.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Above Burnley that
+Dialogue: 0,0:00:04.18,0:00:04.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Turns the wind
+Dialogue: 0,0:00:04.80,0:00:05.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Itself into music
+Dialogue: 0,0:00:05.98,0:00:06.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:06.36,0:00:07.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:07.06,0:00:07.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Plant one big
+Dialogue: 0,0:00:07.74,0:00:08.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Leafy tree on
+Dialogue: 0,0:00:08.46,0:00:09.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The very top
+Dialogue: 0,0:00:09.56,0:00:10.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:10.46,0:00:10.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Up here the
+Dialogue: 0,0:00:10.94,0:00:11.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wind just bends
+Dialogue: 0,0:00:11.60,0:00:12.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It sideways
+Dialogue: 0,0:00:12.16,0:00:12.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And all you
+Dialogue: 0,0:00:12.98,0:00:13.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Get is a
+Dialogue: 0,0:00:13.46,0:00:13.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Rustle
+Dialogue: 0,0:00:13.96,0:00:14.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:14.90,0:00:15.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You build your
+Dialogue: 0,0:00:15.42,0:00:15.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tree out of
+Dialogue: 0,0:00:15.90,0:00:17.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steel pipes instead
+Dialogue: 0,0:00:17.14,0:00:18.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Why pipes?
+Dialogue: 0,0:00:18.02,0:00:18.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Blow across the
+Dialogue: 0,0:00:18.76,0:00:19.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Top of an
+Dialogue: 0,0:00:19.20,0:00:19.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Empty bottle
+Dialogue: 0,0:00:19.84,0:00:20.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the air
+Dialogue: 0,0:00:20.56,0:00:21.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Inside starts to
+Dialogue: 0,0:00:21.64,0:00:22.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hum
+Dialogue: 0,0:00:22.04,0:00:22.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wind skimming across
+Dialogue: 0,0:00:22.94,0:00:23.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The open end
+Dialogue: 0,0:00:23.70,0:00:24.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of a pipe
+Dialogue: 0,0:00:24.16,0:00:25.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Does exactly the
+Dialogue: 0,0:00:25.30,0:00:26.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Same thing
+Dialogue: 0,0:00:26.04,0:00:26.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:26.82,0:00:27.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A single pipe
+Dialogue: 0,0:00:27.46,0:00:28.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Can only ever
+Dialogue: 0,0:00:28.12,0:00:29.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sing one lonely
+Dialogue: 0,0:00:29.00,0:00:29.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Note
+Dialogue: 0,0:00:29.24,0:00:30.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easy fix
+Dialogue: 0,0:00:30.22,0:00:30.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Cut the pipes
+Dialogue: 0,0:00:30.80,0:00:31.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To different lengths
+Dialogue: 0,0:00:31.58,0:00:32.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Because longer pipes
+Dialogue: 0,0:00:32.90,0:00:33.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Hum lower and
+Dialogue: 0,0:00:33.64,0:00:34.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shorter ones hum
+Dialogue: 0,0:00:34.42,0:00:34.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Higher
+Dialogue: 0,0:00:34.92,0:00:35.43,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But to fine
+Dialogue: 0,0:00:35.43,0:00:36.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tune them
+Dialogue: 0,0:00:36.26,0:00:36.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You cut narrow
+Dialogue: 0,0:00:36.96,0:00:37.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Slots into the
+Dialogue: 0,0:00:37.76,0:00:38.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Undersides of some
+Dialogue: 0,0:00:38.72,0:00:39.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pipes
+Dialogue: 0,0:00:39.32,0:00:39.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:39.80,0:00:40.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:40.40,0:00:41.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}You stack the
+Dialogue: 0,0:00:41.04,0:00:42.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pipes in rings
+Dialogue: 0,0:00:42.22,0:00:43.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Layer upon layer
+Dialogue: 0,0:00:43.20,0:00:43.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each ring twisted
+Dialogue: 0,0:00:43.96,0:00:44.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A little further
+Dialogue: 0,0:00:44.56,0:00:45.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Round
+Dialogue: 0,0:00:45.18,0:00:45.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}They spiral up
+Dialogue: 0,0:00:45.88,0:00:46.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into a tree
+Dialogue: 0,0:00:46.42,0:00:47.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shape that seems
+Dialogue: 0,0:00:47.36,0:00:48.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To lean right
+Dialogue: 0,0:00:48.14,0:00:49.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into the wind
+Dialogue: 0,0:00:49.02,0:00:49.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So whichever way
+Dialogue: 0,0:00:49.70,0:00:50.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The wind blows
+Dialogue: 0,0:00:50.68,0:00:51.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It always finds
+Dialogue: 0,0:00:51.74,0:00:52.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Open pipe ends
+Dialogue: 0,0:00:52.72,0:00:53.83,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Waiting to sing
+Dialogue: 0,0:00:53.86,0:00:54.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meanwhile
+Dialogue: 0,0:00:54.12,0:00:54.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One pipe lets
+Dialogue: 0,0:00:54.76,0:00:55.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Out a cheeky
+Dialogue: 0,0:00:55.52,0:00:56.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wolf whistle as
+Dialogue: 0,0:00:56.26,0:00:57.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus struts past
+Dialogue: 0,0:00:57.40,0:00:58.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So he strikes
+Dialogue: 0,0:00:58.12,0:00:58.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}His very best
+Dialogue: 0,0:00:58.90,0:00:59.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pose
+Dialogue: 0,0:00:59.52,0:00:59.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Then it whistles
+Dialogue: 0,0:00:59.96,0:01:00.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}At a passing
+Dialogue: 0,0:01:00.42,0:01:01.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sheep as well
+Dialogue: 0,0:01:01.18,0:01:02.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus stomps
+Dialogue: 0,0:01:02.20,0:01:02.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Off
+Dialogue: 0,0:01:02.68,0:01:03.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Deeply offended
+Dialogue: 0,0:01:03.64,0:01:04.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}In a breeze
+Dialogue: 0,0:01:04.34,0:01:04.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The tree moans
+Dialogue: 0,0:01:04.86,0:01:05.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A low
+Dialogue: 0,0:01:05.42,0:01:05.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Eerie chord
+Dialogue: 0,0:01:05.98,0:01:06.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And as the
+Dialogue: 0,0:01:06.76,0:01:07.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wind picks up
+Dialogue: 0,0:01:07.38,0:01:08.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The chord shifts
+Dialogue: 0,0:01:08.08,0:01:08.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And swells
+Dialogue: 0,0:01:08.94,0:01:09.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:09.36,0:01:10.33,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:10.52,0:01:11.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Galvanised against
+Dialogue: 0,0:01:11.20,0:01:11.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The rain
+Dialogue: 0,0:01:11.94,0:01:12.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}About three metres
+Dialogue: 0,0:01:12.60,0:01:13.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tall
+Dialogue: 0,0:01:13.16,0:01:13.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It has been
+Dialogue: 0,0:01:13.74,0:01:15.59,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Singing since 2006
+Dialogue: 0,0:01:15.64,0:01:15.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That
+Dialogue: 0,0:01:15.86,0:01:16.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:16.52,0:01:17.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:17.20,0:01:17.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design the Singing
+Dialogue: 0,0:01:17.94,0:01:18.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Ringing Tree in
+Dialogue: 0,0:01:18.74,0:01:19.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Burnley
+Dialogue: 0,0:01:19.46,0:01:19.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:19.90,0:01:20.94,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:20.94,0:01:22.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building
