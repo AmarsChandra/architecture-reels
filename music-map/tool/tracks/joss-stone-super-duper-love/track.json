@@ -1,0 +1,23 @@
+{
+  "title": "Super Duper Love",
+  "artist": "Joss Stone",
+  "label": "S-Curve",
+  "year": "2003",
+  "genre": "Soul",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3151639",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2003-10-07",
+  "target": [
+    6908,
+    2160
+  ]
+}
