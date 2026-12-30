@@ -1,0 +1,84 @@
+{
+ "slug": "mjostarnet",
+ "title": "How Mjøstårnet was designed",
+ "sentences": [
+  {
+   "text": "Your brief: an eighteen storey tower beside Norway's biggest lake, built from wood.",
+   "visual": "fast low swoop over the lake toward the shore town, timber columns shooting up out of the ground ahead; 18 STOREYS label"
+  },
+  {
+   "text": "So you start simple: stack wooden planks like a giant log cabin.",
+   "visual": "plank layers stack up crisscross into a tall log-cabin tower; LOG CABIN? label"
+  },
+  {
+   "text": "Small problem: thin planks would crush and buckle long before the top.",
+   "visual": "the log stack bows, lower planks squash, the top leans; CRUNCH! label"
+  },
+  {
+   "text": "Easy fix: glue thin boards together into giant beams called glulam.",
+   "visual": "dozens of thin boards fly together and press into one thick glued block; GLULAM label"
+  },
+  {
+   "text": "The biggest corner columns are almost one and a half metres deep.",
+   "visual": "camera climbs a huge corner column beside a worker for scale; 1.5 M DEEP dimension"
+  },
+  {
+   "text": "Trouble is, a skinny tower, just sixteen metres wide, gets shoved hard by wind.",
+   "visual": "column-and-beam frame rises; wind arrows push it and it racks sideways; 16 M WIDE label"
+  },
+  {
+   "text": "So you brace each facade with huge timber diagonals, making every side a stiff truss.",
+   "visual": "diagonals slide into the facades in a zigzag, the frame snaps upright; TRUSS label"
+  },
+  {
+   "text": "Lifts and stairs climb inside shafts of solid cross-laminated timber.",
+   "visual": "wooden core panels stack up storey by storey inside the frame, a lift car rides up; SOLID WOOD SHAFTS label"
+  },
+  {
+   "text": "Up to the eleventh floor, even the floors are made of solid timber.",
+   "visual": "timber floor cassettes drop in one after another up the frame; TIMBER FLOORS label"
+  },
+  {
+   "text": "Here's the twist: wood is so light that the top sways more than people like.",
+   "visual": "inside a top-floor room a glass of water sloshes as the tower gently sways; SWAY label"
+  },
+  {
+   "text": "So from the twelfth floor up, you pour heavy concrete slabs, and the extra weight calms the sway.",
+   "visual": "grey concrete slabs thud into the upper floors, the sway dies down, the water goes still; CONCRETE ON TOP label"
+  },
+  {
+   "text": "But wood burns, right? Thick glulam only chars outside, and that black crust shields the core.",
+   "visual": "cut-away column with flames; outer layer turns black, the pale core stays; CHAR LAYER label"
+  },
+  {
+   "text": "In a ninety minute furnace test, big columns kept holding their load.",
+   "visual": "column inside a glowing test furnace with a big weight on top, timer counting; 90 MIN label"
+  },
+  {
+   "text": "Meanwhile, Gus decides one corner column really needs a big hug.",
+   "visual": "Gus waddles up to a huge corner column at street level and spreads his wings"
+  },
+  {
+   "text": "He stretches wide, but his wings don't even cover one side.",
+   "visual": "Gus pressed flat against the wide column face, wings stretched, sliding along; bubble Need longer wings."
+  },
+  {
+   "text": "Now the fun part: the spruce and pine came from nearby forests, with the glulam factory just up the road.",
+   "visual": "timber truck drives out of the forest along the lakeshore road to the tower site"
+  },
+  {
+   "text": "For the grand finale: about eighty five metres, finished in two thousand and nineteen, and for a while the world's tallest timber building.",
+   "visual": "camera rises up the whole clad tower beside the lake to its timber roof crown; 85 M, 2019, WORLD'S TALLEST labels"
+  },
+  {
+   "text": "And that, my friend, is how you design Mjøstårnet in Brumunddal.",
+   "visual": "golden hour hero move around the tower by the lake, title MJØSTÅRNET",
+   "say": "And that, my friend, is how you design Myuss-torr-net in Broo-moond-dahl."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the lakeside promenade, three-quarter view, camera alongside, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

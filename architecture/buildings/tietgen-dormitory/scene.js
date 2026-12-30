@@ -259,9 +259,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   H(lbl('TIETGEN DORMITORY'), T0(16) + 0.2, END + 1, 0, 1.3, 0.075);
   H(lbl('COPENHAGEN', { color: '#ffe9c2' }), T0(16) + 0.5, END + 1, 0, 1.04, 0.075);
   H(lbl('Denmark · 2006', { color: '#ffe9c2' }), T0(16) + 0.9, T0(17), 0, 0.8, 0.06);
-  const bubNext = H(kit.bubble(scene, 'Next?', [0, 0, 0], 1), T0(17) + 0.6, END + 1, 0.2, -0.36, 0.085);
+  const bubNext = H(kit.bubble(scene, 'Next?', [0, 0, 0], 1), T0(17) + 0.6, END + 1, 0.42, -0.56, 0.085);
   const tSaw = Math.min(T1(13) - 1.3, T0(13) + 4.6);
-  H(kit.bubble(scene, 'Nobody saw that.', [0, 0, 0], 1), tSaw, T0(14), -0.05, -0.62, 0.075);
+  H(kit.bubble(scene, '...Encore?', [0, 0, 0], 1), tSaw, T0(14), -0.05, -0.62, 0.075);
 
   // ---------------- timeline ----------------
   const tRise = T0(1) + 0.3, tBend = (wn.bend ?? T0(3) + 1.0) - 0.2, tWedge = T0(5) + 0.3, tClose = T0(7) + 0.1;
@@ -361,7 +361,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (land < 0.98) gus.userData.flap(t, true); else fold();
       const a = endA(t);
       gus.rotation.y = a - Math.PI / 2 + 1.12;
-      head.rotation.y = -0.35 + 0.12 * Math.sin(t * 2.2);
+      head.rotation.y = 0.45 + 0.1 * Math.sin(t * 2.2);
       gus.position.y += Math.abs(Math.sin(t * 3.1)) * 0.03 * (land >= 0.98);
     }
     gus.visible = vis;
@@ -387,9 +387,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gBike = gapBikes[2];
   dir
     // S0 hook: fast low run along the south road under the metro, cyclists and trees
-    .follow(0, (t, u) => { const x = 190 - 210 * u + 40 * u * u; return { pos: [x, 3.6 + 1.2 * u + 0.15 * Math.sin(u * 12), -PZ - 9.2], look: [x - 9, 4.6, -PZ - 19] }; }, { fov: 66 })
+    .follow(0, (t, u) => { const x = 205 - 280 * u + 80 * u * u; return { pos: [x, 3.0 + 1.6 * u + 0.15 * Math.sin(u * 12), -PZ - 7.6], look: [x - 5.5, 4.6, -PZ - 19] }; }, { fov: 58 })
     // S1 the long slab rises on the plot
-    .follow(T0(1), (t, u) => { const x = lerp(95, -25, u); return { pos: [x, lerp(18, 26, u), -64], look: [x - 22, 9, -36] }; }, { fov: 62 })
+    .follow(T0(1), (t, u) => { const x = lerp(70, 10, u); return { pos: [x, lerp(20, 27, u), -68], look: [x - 24, 9, -36] }; }, { fov: 62 })
     // S2 inside the corridor
     .follow(T0(2), (t, u) => { const x = lerp(-27, 7, u); return { pos: [x, 1.65, -900 + 0.3 * Math.sin(u * 3)], look: [x + 9, 1.35, -900.2] }; }, { fov: 70 })
     // S3 high orbit while the slab bends into a ring
@@ -414,7 +414,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const y = rc > 30 && rc < 42.5 ? 1.9 : (rc >= 42.5 ? lerp(1.9, 4.5, clamp((rc - 42.5) / 25)) : lerp(1.9, 4, clamp((30 - rc) / 14)));
       return { pos: c(rc, y), look: c(rc - 12, 1.6) }; }, { fov: 66 })
     // S13 Gus dances, camera circles him low, then rises to show the lit kitchens
-    .follow(T0(13), (t, u) => { const a = a13(t), r = lerp(3.8, 9.5, ease.inOut(u)); return { pos: [Math.cos(a) * r, lerp(1.0, 3.6, ease.inOut(u)), Math.sin(a) * r], look: [0, lerp(0.9, 4.2, ease.inOut(u)), 0] }; }, { fov: 60 })
+    .follow(T0(13), (t, u) => { const a = a13(t), r = lerp(3.6, 7.2, ease.inOut(u)); return { pos: [Math.cos(a) * r, lerp(1.0, 3.6, ease.inOut(u)), Math.sin(a) * r], look: [0, lerp(0.9, 4.2, ease.inOut(u)), 0] }; }, { fov: 60 })
     // S14 outside: glide along the facade as it turns copper and oak screens slide
     .follow(T0(14), (t, u) => { const a = lerp(-0.9, -0.35, u); return { pos: polar(a, 55, lerp(9, 13, u)), look: polar(a + 0.5, 40, 11) }; }, { fov: 58 })
     // S15 golden hour: rise over the ring from the south-east

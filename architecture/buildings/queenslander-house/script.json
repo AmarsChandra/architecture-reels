@@ -1,0 +1,83 @@
+{
+ "slug": "queenslander-house",
+ "title": "How the Queenslander house was designed",
+ "sentences": [
+  {
+   "text": "Your brief: a family house for Queensland's heat, wild storms, floods and hungry termites.",
+   "visual": "hook: fast low rush down the street between rows of stumps under raised timber houses, palms and fences flicking past; label HEAT, STORMS, TERMITES"
+  },
+  {
+   "text": "It's the eighteen forties, so you start simple: a timber cottage sitting right on the ground.",
+   "visual": "plain timber cottage drops onto the empty lot at ground level; label 1840s"
+  },
+  {
+   "text": "Small problem: the air is hot and sticky, and the floor sits in the mud.",
+   "visual": "heat shimmer rises around the cottage, mud puddles spread at its base; label HOT + DAMP"
+  },
+  {
+   "text": "Easy fix: lift the whole house onto tall stumps, traditionally about two point eight metres.",
+   "visual": "house rises as stumps grow under it; dimension arrow and label 2.8 M"
+  },
+  {
+   "text": "Breezes now slide underneath to cool the floor, and floodwater can flow below the rooms.",
+   "visual": "wind streaks rush between the stumps; then water rises around the stumps, staying below the floor; label BREEZE, then FLOOD BELOW"
+  },
+  {
+   "text": "Trouble is, termites love timber, and they sneak up the stumps inside little mud tubes.",
+   "visual": "close on a stump: termites march up, a mud tube grows up the post; label TERMITES"
+  },
+  {
+   "text": "So every stump gets a metal ant cap, which forces their tunnels out into plain sight.",
+   "visual": "shiny metal caps pop onto every stump; termites stall at the cap edge in plain view; label ANT CAPS"
+  },
+  {
+   "text": "Gus helps out by nailing a tiny No Termites sign to a stump.",
+   "visual": "Gus under the house hammers a tiny NO TERMITES sign onto a stump, proud"
+  },
+  {
+   "text": "The owner thanks him with a big No Pigeons sign, right above it.",
+   "visual": "a big NO PIGEONS sign slams onto the stump above Gus's sign; Gus looks up; bubble Rude."
+  },
+  {
+   "text": "But the sun still bakes the walls, so you wrap the house in deep, shady verandahs.",
+   "visual": "verandah decks, posts and rails build round the house, shadows fall across the walls; label SHADE"
+  },
+  {
+   "text": "Then tropical downpours hammer down, so a steep corrugated iron roof sheds the water fast.",
+   "visual": "rain pours, roof grows steep with corrugated sheets, water streams off the eaves; label STEEP ROOF"
+  },
+  {
+   "text": "Inside, the walls are a single skin of timber boards, and the ceilings sit up high.",
+   "visual": "front wall slides away: thin board walls, tall rooms; labels SINGLE SKIN, HIGH CEILINGS"
+  },
+  {
+   "text": "Here's the twist: fretwork panels above the doors let hot air drift from room to room and out.",
+   "visual": "close on lacy fretwork over a door; warm glowing puffs rise through it and out a roof vent; label FRETWORK"
+  },
+  {
+   "text": "Now the fun part: a timber house this light, on stumps, can simply be moved.",
+   "visual": "jacks and beams slide under the house, stumps pop out; label LIGHT + LIFTABLE"
+  },
+  {
+   "text": "Crews jack it up, slide a truck underneath, and drive the whole house to a new street.",
+   "visual": "truck backs under, house rolls away down the street past neighbours; label HOUSE ON THE MOVE"
+  },
+  {
+   "text": "Or they jack it even higher and build brand new rooms underneath.",
+   "visual": "house rises higher on a new lot, a new lower storey builds itself below; label BUILT IN UNDER"
+  },
+  {
+   "text": "For the grand finale, from the eighteen forties to the nineteen forties, they filled whole streets.",
+   "visual": "crane up as Queenslanders pop up along the street and over the hills; label 1840s to 1940s"
+  },
+  {
+   "text": "And that, my friend, is how you design the Queenslander house in Queensland.",
+   "visual": "golden hour hero orbit around the house on its stumps, title QUEENSLANDER HOUSE"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on the front path by the stairs, stumps and verandah behind, camera alongside, Next? bubble"
+  }
+ ]
+}

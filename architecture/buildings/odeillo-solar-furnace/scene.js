@@ -35,7 +35,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wMega = wAt(/^(one|megawatt)/i, 12, 0.8), w3000 = wAt(/^(three|3)/i, 12, 2.6);
   const wPyr = wAt(/^(french|pyrenees)/i, 13, 2.2), w1500 = wAt(/^(fifteen|1)/i, 13, 3.2);
   const wDry = wAt(/^dry/i, 14, 0.8), w2500 = wAt(/^(two|2)/i, 14, 2.4);
-  const _dummy = 0;
   const wKernel = wAt(/^kernel/i, 15, 1.4), wHot = wAt(/^(hot|spot)/i, 15, 2.4), wRolls = wAt(/^rolls/i, 15, 3.2), wCar = wAt(/^car/i, 15, 4.6);
   const wFam = Math.max(wHot + 0.9, wRolls + 0.2);
   const w1970 = wAt(/^(nineteen|1970)/i, 16, 1.6), wHeat = wAt(/^(extreme|heat)/i, 16, 3.6);
@@ -445,7 +444,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(3), (t, u) => { const a = 1.35 - 0.55 * u, r = lerp(18, 15, u);
     return { pos: [SD.x + Math.sin(a) * r, lerp(6, 9, u), SD.z + Math.cos(a) * r], look: [SD.x + 1, 9 + 3 * u, SD.z + 2] }; });
   // S5 the giant dish rises: from the folk at its foot, crane up the face
-  dir.follow(T0(5), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-14, 10, u), lerp(1.8, 30, k), lerp(26, 44, k)], look: [lerp(-6, 0, u), lerp(4, 24, k), lerp(4, 0, u)] }; });
+  dir.follow(T0(5), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-12, 4, u), lerp(1.8, 22, k), lerp(28, 42, k)], look: [lerp(-6, 0, u), lerp(4, 24, k), lerp(4, 0, u)] }; });
   // S6 building rises behind: orbit around the side
   dir.add({ t0: T0(6), orbit: { center: [0, 18, 0], radius: 70, radius2: 58, height: 14, height2: 22, a0: 1.1, a1: 0.45, lookY: 2 }, push: 0, drift: 0 });
   // S7 rows of heliostats pop up: sweep up the slope
@@ -456,19 +455,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S9 side diagram: sun -> heliostat -> dish -> focus
   dir.add({ t0: T0(9), from: { pos: [66, 40, 72], look: [0, 22, 32] }, to: { pos: [58, 32, 52], look: [0, 21, 26] }, push: 0.04, drift: 0.1 });
   // S10 push along the dish face, tiles glinting
-  dir.follow(T0(10), (t, u) => { const x = lerp(-14, 6, u), y = lerp(29, 25, u); return { pos: [x, y, dishZ(x, y) + 8], look: [x + 9, y - 3, dishZ(x + 9, y - 3) - 0.5] }; });
+  dir.follow(T0(10), (t, u) => { const x = lerp(-10, 4, u), y = lerp(29, 25, u); return { pos: [x, y, dishZ(x, y) + 10], look: [x + 9, y - 3, dishZ(x + 9, y - 3) - 0.5] }; });
   // S11 from the dish out along the converging light to the focus
   dir.follow(T0(11), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-14, -6, k), lerp(28, 23, k), lerp(8, 11, k)], look: [lerp(-2, 0, k), lerp(22, 20, k), lerp(14, 18, k)] }; });
   // S12 close orbit on the white-hot spot
-  dir.add({ t0: T0(12), orbit: { center: [0, 19.6, 18], radius: 8, radius2: 6.2, height: 2.5, height2: 1.6, a0: -2.3, a1: -1.5, lookY: 0.3 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(12), orbit: { center: [0, 19.6, 18], radius: 8, radius2: 6.2, height: 2.5, height2: 1.6, a0: -2.15, a1: -1.7, lookY: 0.3 }, push: 0, drift: 0 });
   // S13 crane up from the village to the mountain view
-  dir.follow(T0(13), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-120, -140, u), lerp(6, 120, k), lerp(-40, 140, k)], look: [lerp(-90, 0, k), lerp(6, 10, k), lerp(-10, 30, k)] }; });
+  dir.follow(T0(13), (t, u) => { const k = ease.inOut(u); return { pos: [lerp(-120, -132, u), lerp(6, 90, k), lerp(-40, 100, k)], look: [lerp(-90, 0, k), lerp(6, 10, k), lerp(-10, 30, k)] }; });
   // S14 time-lapse: low among the heliostats, sun sweeping, panels tracking
   dir.follow(T0(14), (t, u) => { const x = lerp(-14, 10, u); return { pos: [x, TY(3) + 11 + 2 * u, TZ(3) + 11], look: [x + 6, TY(3) + 14 + 4 * u, TZ(3) - 30] }; });
   // S15 Gus gag on the balcony, seen from the dish side
   dir.follow(T0(15), (t, u) => { const a = lerp(-0.35, 0.12, u), r = lerp(6.0, 5.4, u), cx = lerp(-1.8, -0.4, u); return { pos: [cx + Math.sin(a) * r, 20.9 - 0.1 * u, 17.6 - Math.cos(a) * r], look: [cx, 20.7, 17.6] }; }, 64);
   // S16-S17 golden: low past the glowing sample, then out into the hero orbit
-  dir.follow(T0(16), (t, u) => { const k = ease.inOut(u); const a = lerp(-2.6, -0.25, Math.sqrt(k)), r = lerp(9, 125, k * k), h = lerp(21.5, 62, k);
+  dir.follow(T0(16), (t, u) => { const k = ease.inOut(u); const a = lerp(-2.1, -0.25, Math.sqrt(k)), r = lerp(12, 125, k * k), h = lerp(21.5, 62, k);
     return { pos: [Math.sin(a) * r, h, 18 + Math.cos(a) * r], look: [0, lerp(19.6, 20, k), lerp(18, 26, k)] }; });
   // S18 ending: alongside Gus in the courtyard, heliostat terraces behind him
   dir.follow(T0(18), (t, u) => { const a = lerp(-0.35, 0.3, u), r = lerp(6.0, 5.6, u), fl = 0.12 * Math.sin((t - T0(18)) * 2);
