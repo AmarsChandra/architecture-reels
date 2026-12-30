@@ -1,0 +1,23 @@
+{
+  "title": "Girl (feat. KAYTRANADA)",
+  "artist": "The Internet",
+  "label": "Odd Future",
+  "year": "2015",
+  "genre": "Chill",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/102659140",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2015-06-26",
+  "target": [
+    7347,
+    1740
+  ]
+}
