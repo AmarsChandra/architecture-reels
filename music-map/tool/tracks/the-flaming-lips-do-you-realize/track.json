@@ -1,0 +1,23 @@
+{
+  "title": "Do You Realize??",
+  "artist": "The Flaming Lips",
+  "label": "Warner Bros.",
+  "year": "2002",
+  "genre": "Psychedelic",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2657834",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2002-05-13",
+  "target": [
+    594,
+    3483
+  ]
+}
