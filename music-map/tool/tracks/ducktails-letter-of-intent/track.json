@@ -1,0 +1,23 @@
+{
+  "title": "Letter of Intent",
+  "artist": "Ducktails",
+  "label": "Domino",
+  "year": "2013",
+  "genre": "Dream Pop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/452868022",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2013-01-28",
+  "target": [
+    1496,
+    2601
+  ]
+}
