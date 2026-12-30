@@ -1,0 +1,23 @@
+{
+  "title": "Shake Your Groove Thing",
+  "artist": "Peaches & Herb",
+  "label": "Polydor",
+  "year": "1978",
+  "genre": "Disco",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/598046552",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2007-03-26",
+  "target": [
+    4019,
+    2866
+  ]
+}
