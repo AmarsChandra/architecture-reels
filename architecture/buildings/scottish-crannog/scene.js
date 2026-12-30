@@ -44,7 +44,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- materials ----------------
   const grassTex = speckTex(11, '#8a9c66', 1600, 0.05); grassTex.repeat.set(120, 120);
-  const mudTex = speckTex(12, '#6d5a44', 1500, 0.06, 128); mudTex.repeat.set(30, 8);
+  const mudTex = canvasTex(256, 256, (g, w, h) => { const r = rng(12); let y = 0; while (y < h) { const bh = 10 + r() * 26, v = 92 + Math.floor(r() * 26); g.fillStyle = `rgb(${v + 14},${v},${v - 18})`; g.fillRect(0, y, w, bh + 1); y += bh; } for (let n = 0; n < 160; n++) { const v = 130 + Math.floor(r() * 40); g.fillStyle = `rgb(${v},${v - 6},${v - 16})`; g.beginPath(); g.ellipse(r() * w, r() * h, 3 + r() * 8, 2 + r() * 5, r() * 3, 0, Math.PI * 2); g.fill(); } }); mudTex.repeat.set(1 / 6, 1 / 3);
   const thTex = thatchTex(3); thTex.repeat.set(10, 3);
   const thatchMat = new THREE.MeshStandardMaterial({ map: thTex, color: 0xc9a466, roughness: 0.95, side: THREE.DoubleSide });
   const wtTex = wattleTex(5); wtTex.repeat.set(14, 1);
@@ -236,7 +236,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- section faces (water + mud) ----------------
   const faceWaterMat = noClip(new THREE.MeshBasicMaterial({ color: 0x6f9db0, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide }));
-  const faceMudMat = noClip(new THREE.MeshStandardMaterial({ map: mudTex, color: 0xffffff, roughness: 1, side: THREE.DoubleSide }));
+  const faceMudMat = noClip(new THREE.MeshStandardMaterial({ map: mudTex, color: 0xd8c8b4, roughness: 1, side: THREE.DoubleSide }));
   const shapeG = pts => { const sh = new THREE.Shape(); sh.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach(p => sh.lineTo(p[0], p[1])); return new THREE.ShapeGeometry(sh); };
   const faceZ = new THREE.Group(); scene.add(faceZ);   // faces for the z-section (u = x)
   { const w = new THREE.Mesh(shapeG([[-200, -BED], [200, -BED], [200, 0], [-200, 0]]), faceWaterMat); w.renderOrder = 3; faceZ.add(w);
@@ -582,7 +582,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S3-S4 section through the loch: piles drop into the bed, then a tilt down one long pile
     .follow(T0(3), (t, u) => {
       if (t < T0(SN.long)) { const k = ease.cruise(prog(t, T0(3), T0(4) - T0(3), ease.linear)); return { pos: [lerp(-4.5, 2.5, k), lerp(-0.4, -1.8, k), lerp(7.5, 5.5, k)], look: [lerp(-2, 0.5, k), lerp(-1.2, -2.4, k), -2] }; }
-      const k = ease.cruise(prog(t, T0(4), T0(5) - T0(4), ease.linear)), x = LONGP.m.position.x; return { pos: [x + lerp(3.0, 1.2, k), lerp(1.8, -6.4, k), lerp(6.5, 4.8, k)], look: [x + 0.3, lerp(0.6, -7.6, k), 0.0] };
+      const k = ease.cruise(prog(t, T0(4), T0(5) - T0(4), ease.linear)), x = LONGP.m.position.x; return { pos: [x + lerp(4.2, 0.8, k), lerp(1.8, -6.4, k), lerp(7.5, 4.0, k)], look: [x + 0.3, lerp(0.6, -7.6, k), 0.0] };
     }, { fov: 58 })
     // S5 the stone-and-brush mound rises out of the water
     .follow(T0(5), (t, u) => { const k = ease.cruise(u), a = lerp(-0.5, 0.3, k); return { pos: [MD.x + Math.sin(a) * lerp(12, 9.5, k), lerp(3.4, 2.6, k), MD.z + Math.cos(a) * lerp(12, 9.5, k)], look: [MD.x, lerp(1.2, 0.8, k), MD.z] }; }, { fov: 62 })
@@ -591,17 +591,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S7 wattle wall rises, the thatched cone drops on
     .follow(T0(7), (t, u) => { const k = ease.cruise(u), a = lerp(-0.95, 0.45, k); return { pos: [Math.sin(a) * lerp(15, 12.5, k), lerp(2.6, 4.4, k), Math.cos(a) * lerp(15, 12.5, k)], look: [0, lerp(2.6, 4.6, k), 0] }; }, { fov: 66 })
     // S8 rise over the roof as the 15 m bar stretches across the front
-    .follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(7, -3, k), lerp(4.5, 15, k), lerp(24, 16, k)], look: [0, lerp(4, 3.0, k), 0] }; }, { fov: 64 })
+    .follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(9, -6, k), lerp(4.0, 14, k), lerp(20, 13, k)], look: [0, lerp(4, 3.0, k), 0] }; }, { fov: 64 })
     // S9 behind a villager on the shore, looking out at the house
-    .follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-6, 1.4, k), lerp(2.2, 2.6, k), lerp(SHORE + 7.0, SHORE + 4.0, k)], look: [lerp(-1.5, 0, k), 2.8, 0] }; }, { fov: 56 })
+    .follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-8.5, 2.0, k), lerp(2.2, 2.6, k), lerp(SHORE + 7.0, SHORE + 3.8, k)], look: [lerp(-1.5, 0, k), 2.8, 0] }; }, { fov: 56 })
     // S10 track along the walkway as it is laid out from the shore, then the lifting section
     .follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(3.4, 2.6, k), lerp(2.3, 2.9, k), lerp(30, 12.0, k)], look: [lerp(-0.5, -0.2, k), lerp(1.2, 1.6, k), lerp(20, 6, k)] }; }, { fov: 64 })
     // S11 x-section along the walkway line: stumps on the loch bed light up
-    .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(6.4, 5.2, k), lerp(-1.2, -2.1, k), lerp(27, 12, k)], look: [0, -BED + 0.5, lerp(24, 10, k)] }; }, { fov: 66 })
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(6.6, 4.4, k), lerp(-1.2, -2.1, k), lerp(27, 12, k)], look: [0, -BED + 0.5, lerp(24, 10, k)] }; }, { fov: 66 })
     // S12 cutaway of the house: family, cow, sheep, stores
-    .follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-3.6, 3.4, k), lerp(6.8, 5.8, k), lerp(5.4, 4.2, k)], look: [lerp(-1.2, 0.8, k), PY + 1.0, -6.0] }; }, { fov: 66 })
+    .follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-5, 5, k), lerp(6.8, 5.6, k), lerp(5.4, 4.2, k)], look: [lerp(-1.2, 0.8, k), PY + 1.0, -6.0] }; }, { fov: 66 })
     // S13 low by the water: a dugout glides past the piles, fish jump
-    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-7, 5.5, k), lerp(0.9, 1.3, k), lerp(-22.5, -21.5, k)], look: [lerp(-5, 4, k), 0.5, -15] }; }, { fov: 60 })
+    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-9, 7, k), lerp(0.9, 1.3, k), lerp(-21.6, -20.8, k)], look: [lerp(-6, 5, k), 0.5, -15] }; }, { fov: 60 })
     // S14-S15 Gus and the caber, side-on from the water
     .follow(T0(14), (t, u) => {
       if (t < T0(SN.gag2)) { const k = ease.cruise(prog(t, T0(14), T0(15) - T0(14), ease.linear)); return { pos: [lerp(2.9, 2.2, k), G1.y + lerp(0.6, 1.0, k), ZG + lerp(-0.9, 1.1, k)], look: [0, G1.y + lerp(0.45, 0.85, k), ZG + 0.45] }; }
@@ -615,10 +615,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S18 rise high over the shore: tree-covered islands pop up across the loch
     .follow(T0(18), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(10, 30, k), lerp(5.5, 42, k), lerp(33, 60, k)], look: [lerp(0, -10, k), 0, lerp(-10, -60, k)] }; }, { fov: 64 })
     // S19 golden orbit around the crannog
-    .follow(T0(19), (t, u) => { const k = ease.cruise(u), a = lerp(-0.45, 0.95, k); return { pos: [Math.sin(a) * lerp(18, 14, k), lerp(5.0, 3.9, k), Math.cos(a) * lerp(18, 14, k)], look: [0, lerp(4, 3.4, k), 0] }; }, { fov: 62 })
+    .follow(T0(19), (t, u) => { const k = ease.cruise(u), a = lerp(-0.5, 1.0, k); return { pos: [Math.sin(a) * lerp(15, 11.8, k), lerp(4.6, 3.8, k), Math.cos(a) * lerp(15, 11.8, k)], look: [0, lerp(4, 3.4, k), 0] }; }, { fov: 62 })
     // S20 Gus on the walkway, camera gliding alongside
     .follow(T0(20), (t, u) => {
-      const d = lerp(3.6, 3.3, clamp((t - T0(20)) / (END - T0(20)))), cy = GEND.y + 0.77;
+      const d = lerp(3.7, 3.25, clamp((t - T0(20)) / (END - T0(20)))), cy = GEND.y + 0.77;
       const [dx, dz] = camDirF(t);
       return { pos: [GEND.x + dx * d, cy, GEND.z + dz * d], look: [GEND.x, cy, GEND.z] };
     }, { fov: 34 });

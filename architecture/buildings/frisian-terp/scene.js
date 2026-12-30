@@ -591,7 +591,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   const hookPos = cat([[-82, 1.0, 100], [-72, 1.0, 60], [-60, 1.1, 20], [-50, 1.6, -20], [-40, 3.0, -66]]);
   const hookLook = cat([[-72, 0.9, 60], [-60, 0.9, 20], [-50, 0.8, -20], [-40, 0.6, -66], [-34, 0.2, -135]]);
-  const sweep = cat([[72, 4, 46], [46, 6, 28], [30, 14, 18], [12, 22, 10], [-1, 24, 5]]);
+  const sweep = cat([[78, 3, 50], [58, 3.6, 36], [42, 6, 24]]);
   dir
     // S0 hook: skim low over the marsh toward the sea
     .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(Math.min(1, k + 0.05)).toArray() }; }, { fov: 74 })
@@ -608,7 +608,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S8 behind the cows walking up lane 0 as the water rises
     .follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(50, 33, k), lerp(5.5, 8.5, k), lerp(-7, -6, k)], look: [lerp(30, 16, k), lerp(2.5, 5.5, k), lerp(0, 2, k)] }; }, { fov: 58 })
     // S9-S10 sweep over the salt flood, up to the pond on the crown
-    .follow(T0(9), (t, u) => { const k = ease.cruise(u), p = sweep.getPoint(k); return { pos: p.toArray(), look: [lerp(20, PX, k), lerp(2, 6.2, k), lerp(4, PZ, k)] }; }, { fov: 60 })
+    .follow(T0(9), (t, u) => { const k = ease.cruise(u), p = sweep.getPoint(k); return { pos: p.toArray(), look: [lerp(20, 4, k), lerp(2, 4, k), lerp(8, 0, k)] }; }, { fov: 60 })
+    // S10 on the crown: rain fills the pond
+    .follow(T0(10), (t, u) => { const k = ease.cruise(u), a = D2R(lerp(232, 218, k)), r = lerp(13, 10.5, k), y = curF ? curF(r) : 6; return { pos: [r * Math.cos(a), y + lerp(3.2, 2.4, k), r * Math.sin(a)], look: [PX, y + 0.2, PZ + 0.5] }; }, { fov: 60 })
     // S11-S12 Gus knits a scarf straight off a sheep
     .follow(T0(11), (t, u) => { const k = ease.cruise(u), y = curF ? curF(7.5) : 6; return { pos: [GG.x + lerp(0.6, 0.3, k), y + lerp(0.85, 0.8, k), GG.z + lerp(3.0, 2.75, k)], look: [GG.x - 0.6, y + 0.32, GG.z - 0.2] }; }, { fov: 44 })
     // S13 rise up the flank of the tallest terp
