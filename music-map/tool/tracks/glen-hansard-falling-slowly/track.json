@@ -1,0 +1,25 @@
+{
+  "title": "Falling Slowly",
+  "artist": "Glen Hansard",
+  "label": "Overcoat",
+  "year": "2006",
+  "genre": "Folk",
+  "country": "Ireland",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/15439785",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop",
+    "Films/Games",
+    "Film Scores"
+  ],
+  "_deezer_release_date": "2007-05-25",
+  "target": [
+    5446,
+    1748
+  ]
+}
