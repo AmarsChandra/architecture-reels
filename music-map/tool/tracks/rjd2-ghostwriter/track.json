@@ -1,0 +1,23 @@
+{
+  "title": "Ghostwriter",
+  "artist": "RJD2",
+  "label": "Definitive Jux",
+  "year": "2002",
+  "genre": "Downtempo",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4352945372",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rap/Hip Hop"
+  ],
+  "_deezer_release_date": "2009-11-03",
+  "target": [
+    3511,
+    1970
+  ]
+}
