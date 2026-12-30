@@ -314,7 +314,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 420; n++) { const y = (n / 420) * (KH - 0.1) + 0.1; rubL.push({ p: [(rr2() - 0.5) * 4.6, y, -0.2 - rr2() * 5.0], s: [0.3 + rr2() * 0.5, 0.2 + rr2() * 0.3, 0.3 + rr2() * 0.5], ry: rr2() * 3, rx: rr2() * 0.4, c: [0x9e7448, 0xb88d5e, 0x8a6a48, 0xc8a57a][n % 4] }); }
   const rubble = instBoxes(setC, kit.mat(0xffffff, { roughness: 1 }), rubL); rubble.count = 0;
   const rubFace = kit.box(setC, [HW - 2 * WT, KH, 0.05], 0, [0, 0, 0.0], { material: kit.mat(0x8a6a48, { roughness: 1 }) }); rubFace.visible = false;
-  const fallBits = puffs(setC, 50, 0xa07a50, { geo: new THREE.BoxGeometry(0.5, 0.35, 0.5) });
+  const fallBits = puffs(setC, 90, 0xa07a50, { geo: new THREE.BoxGeometry(0.5, 0.35, 0.5) });
   const dust = puffs(setC, 40, 0xcbb490, { opacity: 0.6 });
   // new house on top
   const nh = secHouse(0, setC, true, HH, KH); nh.g.visible = false;
@@ -391,7 +391,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   let dir = null;
   const tmpV = new THREE.Vector3();
   on(t => {
-    const si = S.findIndex((s, i) => t >= s.t0 && (!S[i + 1] || t < S[i + 1].t0));
+    if (dir) dir.apply(t);
     setA.visible = t < T0(4);
     town.visible = (t >= T0(4) && t < T0(6)) || (t >= T0(9) && t < T0(10)) || t >= T0(13);
     setC.visible = (t >= T0(6) && t < T0(9)) || (t >= T0(10) && t < T0(12));
@@ -561,11 +561,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // =====================================================================
   dir = withFollow(new Director(camera));
   // S0 hook: fast low skim along the drying-brick rows, workers crossing
-  dir.follow(0, (t, u) => { const x = SA - 34 + 42 * (0.55 * ease.out(u) + 0.45 * u), z = -31.5 + 1.0 * Math.sin(u * 3);
-    return { pos: [x, 0.95 + 0.7 * u, z], look: [x + 7, 0.1, z - 2.5 - 2 * u] }; });
+  dir.follow(0, (t, u) => { const x = SA - 36 + 50 * (0.6 * ease.out(u) + 0.4 * u), z = -31.5 + 1.2 * Math.sin(u * 3);
+    return { pos: [x, 0.8 + 0.7 * u, z], look: [x + 6, 0.05, z - 2.5 - 2 * u] }; });
   dir.add({ t0: T0(1), from: { pos: [SA - 28, 11, 46], look: [SA - 2, 0, 20] }, to: { pos: [SA + 4, 8, 44], look: [SA + 2, 1, 20] }, push: 0.1, drift: 0.25 })
     .add({ t0: T0(2), from: { pos: [SA + 30, 7, 20], look: [SA + 4, 1.5, 20] }, to: { pos: [SA + 24, 9, 29], look: [SA - 4, 1.0, 20] }, push: 0.08, drift: 0.2 })
-    .add({ t0: T0(3), from: { pos: [SA + 20, 8, 42], look: [SA, 0.5, 20] }, to: { pos: [SA + 14, 21, 50], look: [SA, 0, 20] }, push: 0.05, drift: 0.25 });
+    .add({ t0: T0(3), orbit: { center: [SA, 0, 20], radius: 26, radius2: 30, height: 7, height2: 16, a0: 1.0, a1: -0.4, lookY: 1 }, push: 0, drift: 0 });
   // S4 rooftop skim along a ring
   const R4 = 42;
   const ringY = (() => { let m = 0; for (let a = 0.6; a < 2.2; a += 0.01) m = Math.max(m, tTop(Math.cos(a) * R4, Math.sin(a) * R4, 2.2)); return m; })();
@@ -574,24 +574,24 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const y5 = Math.max(tTop(P5.x, P5.z, 4), P5.y + 1.5);
     dir.add({ t0: T0(5), orbit: { center: [P5.x, P5.y + 1.0, P5.z], radius: 6.5, radius2: 5.2, height: y5 - P5.y + 1.2, height2: y5 - P5.y + 0.6, a0: 0.6, a1: 1.4, lookY: 0.3 }, push: 0, drift: 0 }); }
   // S6-S8 cutaway
-  dir.add({ t0: T0(6), from: { pos: [SCx + 7, 6.5 + CY, 13], look: [SCx + 0.8, 2.0 + CY, -2] }, to: { pos: [SCx + 3.2, 3.8 + CY, 7.6], look: [SCx + 0.6, 1.4 + CY, -2] }, push: 0, drift: 0.2 })
-    .add({ t0: T0(7), from: { pos: [SCx - 5, 2.6 + CY, 8.5], look: [SCx - 0.3, 1.2 + CY, -2.6] }, to: { pos: [SCx - 1.5, 2.4 + CY, 5.2], look: [SCx, 1.3 + CY, -2.6] }, push: 0, drift: 0.15 })
+  dir.add({ t0: T0(6), from: { pos: [SCx + 10, 8 + CY, 15], look: [SCx + 0.8, 2.2 + CY, -2] }, to: { pos: [SCx + 2.4, 3.2 + CY, 6.2], look: [SCx + 0.6, 1.4 + CY, -2] }, push: 0, drift: 0.35 })
+    .add({ t0: T0(7), from: { pos: [SCx - 8, 3.6 + CY, 10], look: [SCx - 0.3, 1.2 + CY, -2.6] }, to: { pos: [SCx - 0.8, 2.2 + CY, 4.8], look: [SCx, 1.4 + CY, -2.6] }, push: 0, drift: 0.3 })
     .add({ t0: T0(8), from: { pos: [SCx + 4.2, 1.8 + CY, 6.2], look: [SCx + 1.1, 1.0 + CY, -2.4] }, to: { pos: [SCx + 3.8, 6.8 + CY, 7.4], look: [SCx + 1.1, 4.6 + CY, -2.0] }, push: 0, drift: 0.2 });
   // S9 gag at cell G (camera on the outer, lower side)
   { const cy = Math.max(tTop(G.x - 1, G.z + 7.5, 1.5), tTop(G.x + 1, G.z + 6, 1.5), G.roof + 1.2) + 0.9;
     dir.add({ t0: T0(9), from: { pos: [G.x - 1.2, cy + 0.2, G.z + 6.4], look: [G.x + 0.9, G.roof + 0.9, G.z + 0.2] }, to: { pos: [G.x + 0.9, cy + 0.4, G.z + 5.2], look: [G.x + 1.5, G.roof + 1.3, G.z + 0.2] }, push: 0, drift: 0.12 }); }
   // S10-S11 cutaway again
-  dir.add({ t0: T0(10), from: { pos: [SCx + 9, 5.5 + CY, 14], look: [SCx, 0.6 + CY, -2.6] }, to: { pos: [SCx + 4.5, 4.2 + CY, 9.5], look: [SCx, 0.8 + CY, -2.6] }, push: 0, drift: 0.2 })
-    .add({ t0: T0(11), from: { pos: [SCx - 7, 3.2 + CY, 11.5], look: [SCx, 2.2 + CY, -2.6] }, to: { pos: [SCx - 4, 8.5 + CY, 11], look: [SCx, 4.0 + CY, -2.6] }, push: 0, drift: 0.15 });
+  dir.add({ t0: T0(10), from: { pos: [SCx - 9, 7 + CY, 14], look: [SCx, 0.8 + CY, -2.6] }, to: { pos: [SCx + 3.5, 3.6 + CY, 7.2], look: [SCx, 0.8 + CY, -2.6] }, push: 0, drift: 0.3 })
+    .add({ t0: T0(11), from: { pos: [SCx + 8, 2.2 + CY, 9.5], look: [SCx, 2.2 + CY, -2.6] }, to: { pos: [SCx - 5, 9 + CY, 9.5], look: [SCx, 4.0 + CY, -2.6] }, push: 0, drift: 0.2 });
   // S12 mound section: crane up with the stack
-  dir.follow(T0(12), (t, u) => { const k = ease.inOut(u); return { pos: [SMx + 20 - 12 * u, 4 + 16 * k, SMz + 52 - 8 * u], look: [SMx + 2, 4 + 12 * k, SMz] }; });
+  dir.follow(T0(12), (t, u) => { const k = ease.inOut(u); return { pos: [SMx + 26 - 30 * u, 3 + 17 * k, SMz + 44 - 6 * u], look: [SMx + 2 - 4 * u, 4 + 12 * k, SMz] }; });
   // S13 golden sweep over the rooftops
   dir.add({ t0: T0(13), from: { pos: [-70, 34, 118], look: [-10, 14, 20] }, to: { pos: [55, 38, 112], look: [5, 16, 10] }, push: 0.12, drift: 0 })
     .add({ t0: T0(14), orbit: { center: [0, 6, 0], radius: 200, radius2: 175, height: 70, height2: 58, a0: -0.25, a1: 0.15, lookY: 12 }, push: 0, drift: 0 });
   // S15 ending: slide alongside Gus at constant distance (outer side)
   const EYc = EP.y;
-  dir.follow(T0(15), (t, u) => { const a = lerp(0.55, -0.25, u), r = lerp(5.6, 5.3, u), fl = 0.2 * (1 - Math.cos((t - T0(15)) * 4.4)) / 2;
-    return { pos: [EP.x + Math.sin(a) * r, EYc + 1.25 + fl, EP.z + Math.cos(a) * r], look: [EP.x, EYc + 2.05 + fl, EP.z] }; });
+  dir.follow(T0(15), (t, u) => { const a = lerp(0.95, -0.45, u), r = lerp(5.1, 4.85, u), fl = 0.2 * (1 - Math.cos((t - T0(15)) * 4.4)) / 2;
+    return { pos: [EP.x + Math.sin(a) * r, EYc + 1.25 + fl, EP.z + Math.cos(a) * r], look: [EP.x, EYc + 1.85 + fl, EP.z] }; });
   dir.punch([wNine, wEats, wStreets3, wRoofs4, wInside, wLadder, wOven, wFamily + 0.5, wKnock, wTop, w20, w18, w8000, w13, T0(14) + 0.3].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // sound cues

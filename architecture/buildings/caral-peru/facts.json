@@ -1,0 +1,63 @@
+{
+ "building": "Caral (Sacred City of Caral-Supe)",
+ "city": "Supe valley, Barranca province, Lima region, Peru",
+ "architect": "none (Caral-Supe community)",
+ "year": "organised city from c. 2600 BC; valley settled by c. 3000 BC",
+ "facts": [
+  {
+   "claim": "Caral lies in the Supe valley on the north-central coast of Peru, about 23 km inland from the Pacific, on a dry desert terrace above the valley floor",
+   "source": "https://whc.unesco.org/en/list/1269/ ; https://en.wikipedia.org/wiki/Caral"
+  },
+  {
+   "claim": "About 5,000 years old: Supe valley settlements occupied by c. 3000 BC and organised around Caral from c. 2600 BC; radiocarbon dates published in Science (2001) place the main building around 2600 BC (spoken as 'five thousand years ago', rounded)",
+   "value": 5000,
+   "derived": true,
+   "source": "https://whc.unesco.org/en/list/1269/ ; https://pubmed.ncbi.nlm.nih.gov/11326098/ ; https://www.imperial.ac.uk/emerging-structural-technologies/research/learning-from-the-past/"
+  },
+  {
+   "claim": "One of the oldest cities in the Americas",
+   "source": "https://whc.unesco.org/en/list/1269/ ; https://www.history.com/articles/caral-peru-norte-chico-oldest-civilization-western-hemisphere"
+  },
+  {
+   "claim": "The Peruvian coast sits over the subduction zone where the Nazca plate dives under the South American plate (two tectonic plates, spoken as 'two plates'); this is the main cause of the region's frequent earthquakes",
+   "value": 2,
+   "source": "https://en.wikipedia.org/wiki/Peru%E2%80%93Chile_Trench ; https://popular-archaeology.com/article/caral-americas-oldest-city/"
+  },
+  {
+   "claim": "Shicras: bags or nets woven from plant fibre (reeds such as junco and totora) and filled with loose stones of different sizes",
+   "source": "https://www.imperial.ac.uk/emerging-structural-technologies/research/learning-from-the-past/ ; https://www.history.com/articles/caral-peru-norte-chico-oldest-civilization-western-hemisphere"
+  },
+  {
+   "claim": "Shicras were used as fill and foundation inside the platforms, supporting the retaining walls of the largest pyramid",
+   "source": "https://www.history.com/articles/caral-peru-norte-chico-oldest-civilization-western-hemisphere ; https://www.imperial.ac.uk/emerging-structural-technologies/research/learning-from-the-past/"
+  },
+  {
+   "claim": "During shaking the stones inside the bags roll and shift, dissipating energy and reducing the forces and accelerations passed to the structure above (a low-tech base isolation); the fibre bag keeps the stones together",
+   "source": "https://www.imperial.ac.uk/emerging-structural-technologies/research/learning-from-the-past/ ; https://cris.pucp.edu.pe/en/publications/stone-bags-seismic-isolation-for-vernacular-earth-and-stone-const-2/"
+  },
+  {
+   "claim": "Shicra bags were small enough to be carried by a worker (one or two people); weights reported in different sources vary, so no figure is spoken",
+   "source": "https://roseannechambers.com/buildings-that-last/ ; https://popular-archaeology.com/article/caral-americas-oldest-city/"
+  },
+  {
+   "claim": "Platform mounds are terraced, stepped structures with stone retaining walls; a wide staircase rises from a sunken circular plaza at the foot of the largest pyramid up over its terraces to the top",
+   "source": "https://www.history.com/articles/caral-peru-norte-chico-oldest-civilization-western-hemisphere ; https://whc.unesco.org/en/list/1269/"
+  },
+  {
+   "claim": "The largest pyramid (Piramide Mayor) is about 28 m high per Wikipedia; History.com gives nearly 100 ft (about 30 m); measured from the north side it is about 29 m (19 m on the south plus 10 m). Spoken as 'almost thirty metres', rounded",
+   "value": 30,
+   "derived": true,
+   "source": "https://en.wikipedia.org/wiki/Caral ; https://www.history.com/articles/caral-peru-norte-chico-oldest-civilization-western-hemisphere"
+  },
+  {
+   "claim": "The site has six large pyramidal structures (platform mounds) plus smaller mounds, sunken circular plazas and residential areas",
+   "value": 6,
+   "source": "https://whc.unesco.org/en/list/1269/ ; https://whc.unesco.org/document/152221"
+  },
+  {
+   "claim": "The city's nuclear and peripheral areas cover about 66 hectares",
+   "value": 66,
+   "source": "https://whc.unesco.org/en/list/1269/ ; https://webarchive.unesco.org/web/20151224050807/http://whc.unesco.org/archive/advisory_body_evaluation/1269.pdf"
+  }
+ ]
+}

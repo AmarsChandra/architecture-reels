@@ -1,5 +1,5 @@
 {
- "duration": 79.721,
+ "duration": 80.519,
  "sentences": [
   {
    "i": 0,
@@ -76,43 +76,43 @@
   {
    "i": 12,
    "t0": 50.77,
-   "t1": 55.934,
-   "text": "Now the fun part: stone drains in the citadel catch every downpour and feed it into the tanks too."
+   "t1": 55.536,
+   "text": "Now the fun part: stone drains in the citadel catch every downpour and feed the tanks too."
   },
   {
    "i": 13,
-   "t0": 56.054,
-   "t1": 60.539,
+   "t0": 55.656,
+   "t1": 60.141,
    "text": "Add it all up, and about a third of the walled city is set aside just for storing water."
   },
   {
    "i": 14,
-   "t0": 60.659,
-   "t1": 65.896,
+   "t0": 60.261,
+   "t1": 65.499,
    "text": "Gus spots a lost little rain cloud drifting off toward the salt, and herds it back like a sheepdog."
   },
   {
    "i": 15,
-   "t0": 66.016,
-   "t1": 69.713,
+   "t0": 65.619,
+   "t1": 69.316,
    "text": "For the grand finale, a few short weeks of rain fill every tank to the brim."
   },
   {
    "i": 16,
-   "t0": 69.833,
-   "t1": 73.277,
-   "text": "Then the whole city lives off that stored water through the long dry year."
+   "t0": 69.436,
+   "t1": 72.504,
+   "text": "Then the city lives off that stored water through the long dry year."
   },
   {
    "i": 17,
-   "t0": 73.397,
-   "t1": 77.023,
+   "t0": 72.624,
+   "t1": 76.25,
    "text": "And that, my friend, is how you design Dholavira in the Rann of Kutch."
   },
   {
    "i": 18,
-   "t0": 77.143,
-   "t1": 78.901,
+   "t0": 76.37,
+   "t1": 79.699,
    "text": "Follow, and Gus picks the next building."
   }
  ]

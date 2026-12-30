@@ -1,6 +1,6 @@
 # All videos
 
-547 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+548 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -56,6 +56,7 @@
 | [Bell Rock Lighthouse](videos/bell-rock.mp4) | off Arbroath, Angus, Scotland | 1810 | 76 s | [source](buildings/bell-rock/) |
 | [Bibliotheca Alexandrina](videos/bibliotheca-alexandrina.mp4) | Alexandria | 2002 | 80 s | [source](buildings/bibliotheca-alexandrina/) |
 | [The Big Chicken](videos/big-chicken.mp4) | Marietta, Georgia, USA | 1963 | 66 s | [source](buildings/big-chicken/) |
+| [Big Chute Marine Railway](videos/big-chute-marine-railway.mp4) | Big Chute, on the Severn River section of the Trent-Severn Waterway, Ontario, Canada | first railway completed 1917; rebuilt 1923; current carriage opened 1978 | 80 s | [source](buildings/big-chute-marine-railway/) |
 | [The Big Duck](videos/big-duck.mp4) | Flanders, Long Island, New York | 1931 | 64 s | [source](buildings/big-duck/) |
 | [The Big Pineapple (former Sunshine Plantation)](videos/big-pineapple.mp4) | Woombye, Queensland, Australia | 1971 | 72 s | [source](buildings/big-pineapple/) |
 | [Binoculars Building (Chiat/Day Building)](videos/binoculars-building.mp4) | 340 Main Street, Venice, Los Angeles, California, USA | 1991 | 67 s | [source](buildings/binoculars-building/) |

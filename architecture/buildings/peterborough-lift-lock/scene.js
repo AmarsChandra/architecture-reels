@@ -124,7 +124,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wtex3 = wtex.clone(); wtex3.needsUpdate = true; wtex3.repeat.set(4.6, 3.6);
   const lid = new THREE.Mesh(new THREE.PlaneGeometry(2 * BX, 2 * CH), new THREE.MeshStandardMaterial({ map: wtex3, roughness: 0.35, metalness: 0.1 }));
   lid.rotation.x = -Math.PI / 2; lid.position.set(0, LOW, 0); scene.add(lid);
-  on(t => { wtex.offset.set(0.01 * Math.sin(t * 0.7), 0.02 * t); wtex2.offset.set(0.01 * Math.sin(t * 0.6), 0.02 * t); wtex3.offset.set(0.05 * Math.sin(t * 0.7), 0.1 * t); });
+  on(t => { wtex.offset.set(0.03 * Math.sin(t * 0.9), 0.05 * t); wtex2.offset.set(0.03 * Math.sin(t * 0.8), 0.05 * t); wtex3.offset.set(0.05 * Math.sin(t * 0.7), 0.1 * t); });
 
   // ---------------- canal gates (lower at x = -BX, upper at x = CLX) ----------------
   const gateM = kit.mat(0x2f4656, { roughness: 0.6, metalness: 0.3 });
@@ -161,7 +161,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const wt = wtex.clone(); wt.needsUpdate = true; wt.repeat.set(4.3, 1.0);
     const water = new THREE.Mesh(new THREE.PlaneGeometry(TL - 0.2, TW - 0.2), new THREE.MeshStandardMaterial({ map: wt, roughness: 0.3, metalness: 0.1 }));
     water.rotation.x = -Math.PI / 2; water.receiveShadow = true; g.add(water);
-    on(t => wt.offset.set(0.04 * Math.sin(t * 0.8 + z), 0.05 * t));
+    on(t => wt.offset.set(0.08 * Math.sin(t * 1.1 + z), 0.12 * t));
     return { g, gates, water, z, nm };
   };
   const tubA = tubMk(-TZ, 'A'), tubB = tubMk(TZ, 'B');
@@ -473,7 +473,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     }
     ducklings.forEach((d, n) => { d.visible = gOn && t >= tDrop - 0.4; if (!d.visible) return; const surf = yB + oB;
       const k = prog(t, wDuckl - 0.2 + n * 0.12, T0(15) - wDuckl + 0.1, ease.in);
-      const sx = 4 + n * 2.2, sz = TZ + 2.8 - n * 0.9;
+      const sx = GX + 3.5 + n * 1.5, sz = GZ + 2.6 + n * 0.9;
       const tx = rduck.position.x - 1.6 * (n + 1), tz = rduck.position.z + (n % 2 ? 0.4 : -0.4);
       let x = lerp(sx, tx, k), z = lerp(sz, tz, k);
       if (t < wDuckl - 0.2) { x = sx + Math.sin(t * 1.5 + n) * 0.6; z = sz; }
@@ -507,45 +507,45 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir = withFollow(new Director(camera));
   const tubY = (t, nm) => { const s = tubs(t); return nm === 'A' ? s.yA : s.yB; };
   // S0 hook: race low along the lower canal past boats and bank trees toward the cliff, tilt up
-  dir.follow(0, (t, u) => { const k = ease.inOut(u) * 0.5 + u * 0.5, x = lerp(-150, -46, k), y = 3.2 + 9 * sm(0.55, 1, u);
+  dir.follow(0, (t, u) => { const k = ease.inOut(u) * 0.5 + u * 0.5, x = lerp(-175, -46, k), y = 2.8 + 9 * sm(0.55, 1, u);
     return { pos: [x, y, 12.5], look: [x + 40, 3 + 16 * sm(0.4, 1, u), 2 - 4 * u] }; }, 56);
   // S1 staircase climbing to the cliff; S2 queue + clock
   dir.add({ t0: T0(1), from: { pos: [-150, 14, 42], look: [-50, 12, 0] }, to: { pos: [-128, 20, 46], look: [-30, 14, 0] }, push: 0, drift: 0.12 })
     .add({ t0: T0(2), from: { pos: [-72, 9, 26], look: [-50, 9, 0] }, to: { pos: [-56, 13, 28], look: [-34, 13, 0] }, push: 0, drift: 0.2 });
   // S3 tubs rise and towers pour
-  dir.add({ t0: T0(3), from: { pos: [-62, 10, 50], look: [0, 6, 0] }, to: { pos: [-50, 20, 42], look: [0, 12, 0] }, push: 0.05, drift: 0.2 });
+  dir.add({ t0: T0(3), from: { pos: [-44, 5, 34], look: [0, 6, 0] }, to: { pos: [-32, 19, 28], look: [0, 13, 0] }, push: 0.05, drift: 0.35 });
   // S4 track along tub A (top) at wall height
-  dir.follow(T0(4), (t, u) => { const x = lerp(-46, -18, u); return { pos: [x, TOP + 7, -TZ - 2.5], look: [x + 22, TOP + 0.5, -TZ] }; }, 54);
+  dir.follow(T0(4), (t, u) => { const x = lerp(-45, -21, u); return { pos: [x, TOP + 7, -TZ - 2.5], look: [x + 22, TOP + 0.5, -TZ] }; }, 54);
   // S5 engine ghost
-  dir.add({ t0: T0(5), from: { pos: [-38, 14, -62], look: [-4, 9, -30] }, to: { pos: [-30, 10, -56], look: [-2, 9, -28] }, push: 0, drift: 0.2 });
+  dir.add({ t0: T0(5), from: { pos: [-42, 7, -60], look: [-4, 9, -30] }, to: { pos: [-18, 15, -52], look: [-2, 10, -28] }, push: 0, drift: 0.2 });
   // S6 balance: swing between the tubs from the lower end
-  dir.follow(T0(6), (t, u) => ({ pos: [-64 + 8 * u, 13 + 2 * u, 15 - 12 * u], look: [-14, 11, 0] }), 50);
+  dir.follow(T0(6), (t, u) => ({ pos: [-62 + 12 * u, 12 + 4 * u, 18 - 18 * u], look: [-14, 11, 0] }), 50);
   // S7 cutaway: down the ram of tub A into its cylinder
   dir.follow(T0(7), (t, u) => ({ pos: [-20 + 4 * u, 15 - 2 * u, -36 + 2 * u], look: [0, lerp(6, -13, u), -TZ] }), 58);
   // S8 cutaway: the connecting pipe, both rams
-  dir.follow(T0(8), (t, u) => ({ pos: [-20 + 5 * u, 13, 37 - 2 * u], look: [0, -14 + 2 * u, 0] }), 62);
+  dir.follow(T0(8), (t, u) => ({ pos: [-21 + 11 * u, 15 - 4 * u, 38 - 4 * u], look: [0, -14 + 2 * u, 0] }), 62);
   // S9 the 30 cm step at the upper gate of tub A
-  dir.follow(T0(9), (t, u) => ({ pos: [HL - 10 + 3 * u, UP + 2.6 - 0.4 * u, -TZ + 2.2], look: [HL + 0.5, UP - 0.1, -TZ - 3.2] }), 50);
+  dir.follow(T0(9), (t, u) => ({ pos: [HL - 12 + 6 * u, UP + 3.0 - 0.8 * u, -TZ + 2.6 - 0.8 * u], look: [HL + 0.5, UP - 0.1, -TZ - 3.2] }), 50);
   // S10 gate drops, water pours in
-  dir.follow(T0(10), (t, u) => ({ pos: [HL - 10 + 4 * u, UP + 5.5 - u, -TZ - 10.5 + 2 * u], look: [HL, UP - 0.6, -TZ + 0.5] }), 52);
+  dir.follow(T0(10), (t, u) => ({ pos: [HL - 14 + 9 * u, UP + 6.5 - 2.5 * u, -TZ - 11 + 3 * u], look: [HL, UP - 0.6, -TZ + 0.5] }), 52);
   // S11 cutaway wide: valve turns, A sinks, B rises
-  dir.follow(T0(11), (t, u) => ({ pos: [-21 + 5 * u, 16, -42 + 2 * u], look: [0, lerp(-7, -3, u), 0] }), 66);
+  dir.follow(T0(11), (t, u) => ({ pos: [-21 + 12 * u, 17 - 3 * u, -42 + 4 * u], look: [0, lerp(-7, -3, u), 0] }), 64);
   // S12 behind the cruiser approaching tub A
   dir.follow(T0(12), (t, u) => { const x = cruX(t); return { pos: [x - 16, 5.0, -TZ - 9 + 2 * u], look: [x + 12, 1.5, -TZ + 1] }; }, 54);
   // S13 cruiser glides into the tub
-  dir.follow(T0(13), (t, u) => ({ pos: [-HL - 17 + 5 * u, 8.5, -TZ - 5 + 1.5 * u], look: [lerp(-12, 0, u), 0.5, -TZ] }), 52);
+  dir.follow(T0(13), (t, u) => ({ pos: [-HL - 17 + 3.5 * u, 8.5, -TZ - 5 + 1.0 * u], look: [lerp(-10, 0, u), 0.5, -TZ] }), 52);
   // S14 Gus on tub B's wall at the top
-  dir.follow(T0(14), (t, u) => { const yb = tubY(t, 'B') + 0.86; return { pos: [GX + 5 - 1.5 * u, yb + 2.1, GZ - 4.8 + 0.8 * u], look: [GX + 1.2 + 2.5 * u, yb + 0.2, GZ + 1.0] }; }, 54);
+  dir.follow(T0(14), (t, u) => { const yb = tubY(t, 'B') + 0.86; return { pos: [GX - 7 + 3.8 * u, yb + 3.4 - 0.4 * u, GZ + 6.8 - 0.6 * u], look: [GX + 0.5 + 3 * u, yb + 0.5, GZ + 1.0] }; }, 54);
   // S15 swap: wide from the lower canal
-  dir.add({ t0: T0(15), from: { pos: [-70, 14, 46], look: [0, 10, 0] }, to: { pos: [-58, 10, 34], look: [0, 10, 0] }, push: 0, drift: 0.18 });
+  dir.add({ t0: T0(15), from: { pos: [-52, 6, 34], look: [0, 10, 0] }, to: { pos: [-30, 22, 26], look: [0, 10, 0] }, push: 0, drift: 0.3 });
   // S16 concrete: rise close along the central tower face
-  dir.follow(T0(16), (t, u) => ({ pos: [-34 + 6 * u, lerp(6, 22, ease.inOut(u)), 34 - 6 * u], look: [0, lerp(6, 20, ease.inOut(u)), 0] }), 54);
+  dir.follow(T0(16), (t, u) => ({ pos: [-34 + 12 * u, lerp(4, 26, 0.5 * u + 0.5 * ease.inOut(u)), 34 - 10 * u], look: [0, lerp(6, 22, 0.5 * u + 0.5 * ease.inOut(u)), 0] }), 54);
   // S17 golden hero, rising
-  dir.add({ t0: T0(17), from: { pos: [-80, 6, -40], look: [0, 14, 0] }, to: { pos: [-64, 24, -46], look: [0, 18, 0] }, push: 0, drift: 0.15, ease: ease.linear });
+  dir.add({ t0: T0(17), from: { pos: [-52, 4, -32], look: [0, 14, 0] }, to: { pos: [-32, 28, -40], look: [0, 18, 0] }, push: 0, drift: 0.4, ease: ease.linear });
   // S18 hero with title
-  dir.add({ t0: T0(18), from: { pos: [-92, 20, 52], look: [0, 16, 0] }, to: { pos: [-70, 30, 40], look: [0, 18, 0] }, push: 0, drift: 0.12, ease: ease.linear });
+  dir.add({ t0: T0(18), from: { pos: [-74, 9, 46], look: [0, 15, 0] }, to: { pos: [-46, 26, 30], look: [0, 18, 0] }, push: 0, drift: 0.25, ease: ease.linear });
   // S19 ending: slide alongside Gus on the terrace
-  dir.follow(T0(19), (t, u) => { const a = lerp(2.0, 2.6, u), r = 5.8, fl = 0.3 * (1 - Math.cos((t - T0(19)) * 4.4)) / 2;
+  dir.follow(T0(19), (t, u) => { const a = lerp(1.75, 2.75, u), r = 5.8, fl = 0.3 * (1 - Math.cos((t - T0(19)) * 4.4)) / 2;
     return { pos: [EX + Math.sin(a) * r, EY + 1.0 + fl, EZ + Math.cos(a) * r], look: [EX, EY + 2.22 + fl, EZ] }; });
   dir.punch([w20, wLocks, wWait, wTubs, w43, w1500, wEngine, wBal, w23, wPipe, w30, w130, wValve, wBoat, wWeight, wDuckl, wMin, wConc, w1904, wHigh, T0(18) + 0.4].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
