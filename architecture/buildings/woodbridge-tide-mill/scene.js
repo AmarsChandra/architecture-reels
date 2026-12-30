@@ -656,7 +656,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (!m || capSet.has(m) || o.userData.noClip) return; m.clippingPlanes = [CUT]; m.clipShadows = true; });
   });
 
-  { scene.updateMatrixWorld(true); const bb = new THREE.Box3(); scene.children.forEach((o, i) => { if (o.isLight || o.isSprite) return; bb.setFromObject(o); if (bb.min.x < CX && bb.max.x > CX) console.error('SPAN', i, o.type, o.isInstancedMesh ? 'inst' : '', (o.geometry && o.geometry.type) || '', bb.min.toArray().map(v => v.toFixed(0)).join(','), bb.max.toArray().map(v => v.toFixed(0)).join(',')); }); }
+  const DBG = scene.children.slice(), NQ = DBG.length;
+  on(t => { const q = t > 25.7 && t < 25.85 ? 0 : t > 25.95 && t < 26.05 ? 1 : t > 26.2 && t < 26.4 ? 2 : t > 26.5 && t < 26.7 ? 3 : -1; if (q >= 0) DBG.forEach((o, i) => { if (!o.isLight && o !== caps && Math.floor(i * 4 / NQ) === q) o.visible = false; }); });
   // meshes lying wholly east of the cut are simply hidden in cut-away shots
   const eastOnly = []; { scene.updateMatrixWorld(true); const bb = new THREE.Box3(); scene.children.forEach(o => { if (o === caps || o.isSprite || o.isInstancedMesh || !o.isMesh) return; bb.setFromObject(o); if (bb.min.x > CX + 0.01) eastOnly.push(o); }); }
   on(t => { const c = cutMode(t); eastOnly.forEach(o => { if (c) { if (o.visible) { o.userData.cutHid = true; o.visible = false; } } else if (o.userData.cutHid) { o.userData.cutHid = false; o.visible = true; } }); });
