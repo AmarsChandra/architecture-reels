@@ -1,0 +1,23 @@
+{
+  "title": "The Nurse Who Loved Me",
+  "artist": "Failure",
+  "label": "Slash",
+  "year": "1996",
+  "genre": "Shoegaze",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/439882822",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "1992-01-01",
+  "target": [
+    5810,
+    2869
+  ]
+}
