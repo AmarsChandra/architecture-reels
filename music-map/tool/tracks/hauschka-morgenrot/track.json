@@ -1,0 +1,23 @@
+{
+  "title": "Morgenrot",
+  "artist": "Hauschka",
+  "label": "FatCat",
+  "year": "2008",
+  "genre": "Ambient",
+  "country": "Germany",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/854318702",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2008-09-22",
+  "target": [
+    1225,
+    1150
+  ]
+}
