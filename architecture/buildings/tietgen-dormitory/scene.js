@@ -177,7 +177,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // mounds + a few trees + benches in the courtyard
   const mounds = []; for (let n = 0; n < 7; n++) { const a = n / 7 * Math.PI * 2 + 0.35, r = 15 + (n % 2) * 4; if (Math.hypot(Math.cos(a) * r + 9.5, Math.sin(a) * r - 12.5) < 8) continue; mounds.push([Math.cos(a) * r, Math.sin(a) * r]); }
   mounds.forEach(([x, z], n) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 8), kit.mat(0x79a95a)); m.scale.set(4.5, 1.1, 3.4); m.position.set(x, -0.2, z); m.rotation.y = n; m.receiveShadow = true; yard.add(m); });
-  const yardTrees = mounds.filter((_, n) => n % 2 === 0).map(([x, z]) => kit.tree(yard, [x, 0.6, z], 1.6));
+  const yardTrees = mounds.filter(([x, z], n) => n % 2 === 0 && z > -6).map(([x, z]) => kit.tree(yard, [x, 0.6, z], 1.6));
   // ending bench (courtyard, near the north-east kitchens)
   const bench = new THREE.Group(); bench.position.copy(BENCH); yard.add(bench);
   kit.box(bench, [3.0, 0.12, 0.8], 0xb98a55, [0, 0.45, 0]); kit.box(bench, [0.15, 0.45, 0.7], 0x555b61, [-1.3, 0, 0]); kit.box(bench, [0.15, 0.45, 0.7], 0x555b61, [1.3, 0, 0]);
@@ -323,8 +323,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // courtyard life
     yardFolk.forEach((y, n) => { y.p.visible = t >= T0(4) && !(t >= T0(13) && t < T0(14)) && t < T0(17); const a = y.a + t * 0.05 * (n % 2 ? 1 : -1); y.p.position.set(Math.cos(a) * y.r, 0.05, Math.sin(a) * y.r); y.p.rotation.y = -a + (n % 2 ? 0 : Math.PI); });
     outFolk.forEach(o => { o.p.visible = t >= T0(1) && !(t >= T0(5) && t < T0(7)); const a = o.a0 + o.v * t; o.p.position.set(Math.cos(a) * o.r, 0.1 + Math.abs(Math.sin(t * 8 + o.a0 * 9)) * 0.05, Math.sin(a) * o.r); o.p.rotation.y = -a + (o.v > 0 ? 0 : Math.PI); });
-    gapBikes.forEach(gb => { const go = t >= tGap + 0.2 && t < T0(13); gb.b.visible = go || (t >= T0(14) && t < T0(17));
-      const r = go ? 68 - (t - tGap - 0.2 - gb.lag) * 6.2 : 60 - ((t * 5 + gb.lag * 20) % 50);
+    gapBikes.forEach(gb => { const go = t >= (gb === gapBikes[2] ? T0(12) : tGap + 0.2) && t < T0(13); gb.b.visible = go || (t >= T0(14) && t < T0(17));
+      const r = go ? (gb === gapBikes[2] ? 72 - (t - T0(12)) * 12 : 68 - (t - tGap - 0.2 - gb.lag) * 8) : 60 - ((t * 5 + gb.lag * 20) % 50);
       const rr = Math.max(7, r), th = gb.g.th;
       gb.b.position.set(rr * Math.sin(th), 0.07, -rr * Math.cos(th)); gb.b.userData.wheels.forEach(w => (w.rotation.z = t * 9)); });
   });
@@ -337,7 +337,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let k = 0; k < 9; k++) sfx.push({ t: T0(2) + 0.8 + k * 0.35, type: 'thud' });
 
   // ---- Gus: the secret dance (S13), and the ending (S17) ----
-  const GAGP = V3(0, 0.06, 0);
+  const GAGP = V3(0, 0.12, 0);
+  const a13 = t => lerp(-2.7, -0.6, clamp((t - T0(13)) / D(13)));
   on(t => {
     let vis = false; unfold(); head.rotation.set(0, 0, 0); gus.rotation.set(0, 0, 0);
     if (t >= T0(13) && t < T0(14)) {
@@ -347,11 +348,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const dancing = t >= tDance;
       const sx = dancing ? 0.55 * Math.sin((tt - tDance) * 5.2) : 0;
       gus.position.set(GAGP.x + sx, GAGP.y + (dancing ? Math.abs(Math.sin((tt - tDance) * 10.4)) * 0.28 : 0), GAGP.z);
-      gus.rotation.y = 1.1 + (dancing ? 0.35 * Math.sin((tt - tDance) * 5.2) : 0);
+      gus.rotation.y = -a13(tt) - 0.45 + (dancing ? 0.35 * Math.sin((tt - tDance) * 5.2) : 0);
       gus.rotation.z = dancing ? 0.18 * Math.sin((tt - tDance) * 10.4) : 0;
       // wings: alternate one wing up, then both up (jazz hands); fully folded when caught
       wingPivots.forEach(c => { c.rotation.x = freeze ? 0.75 * c.userData.side : (Math.sin((tt - tDance) * 5.2 + (c.userData.side > 0 ? 0 : Math.PI)) > 0 ? -1.1 : 0.2) * c.userData.side; });
-      if (freeze) { fold(); gus.rotation.y = 1.0; head.rotation.y = 0.3; gus.position.y = GAGP.y; }
+      if (freeze) { fold(); gus.rotation.y = -a13(t) - 0.3; head.rotation.y = 0.3; gus.position.y = GAGP.y; }
       else head.rotation.z = 0.25 * Math.sin((tt - tDance) * 10.4);
     } else if (t >= T0(17) - 0.01) {
       vis = true; gus.scale.setScalar(GSF);
@@ -378,7 +379,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     placeHud(h.s, cam, h.sx, h.sy, h.frac, ease.back(clamp((t - h.a) / 0.35)));
   }));
   const polar = (a, r, y) => [Math.cos(a) * r, y, Math.sin(a) * r];
-  const endA = t => lerp(0.95, 0.72, clamp((t - T0(17)) / D(17)));
+  const endA = t => lerp(1.05, 0.65, clamp((t - T0(17)) / D(17)));
   // S9 camera: inside a 4th-floor kitchen box on the far side, sliding out over the courtyard
   const b9 = KB[S9BOX], th9 = b9.s / Rm, p9 = n => [(Rm - n) * Math.sin(th9), 0, -(Rm - n) * Math.cos(th9)];
   // S12 gap the camera rides through
@@ -386,9 +387,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const gBike = gapBikes[2];
   dir
     // S0 hook: fast low run along the south road under the metro, cyclists and trees
-    .follow(0, (t, u) => { const x = lerp(175, 40, u); return { pos: [x, 4.6 + 1.6 * u + 0.2 * Math.sin(u * 12), -PZ - 10.2], look: [x - 22, 7.2 - 1.2 * u, -PZ - 18 + 6 * u] }; }, { fov: 66 })
+    .follow(0, (t, u) => { const x = 190 - 210 * u + 40 * u * u; return { pos: [x, 3.6 + 1.2 * u + 0.15 * Math.sin(u * 12), -PZ - 9.2], look: [x - 9, 4.6, -PZ - 19] }; }, { fov: 66 })
     // S1 the long slab rises on the plot
-    .follow(T0(1), (t, u) => ({ pos: [lerp(110, 70, u), lerp(34, 38, u), lerp(-122, -112, u)], look: [lerp(30, 0, u), 9, -36] }), { fov: 60 })
+    .follow(T0(1), (t, u) => { const x = lerp(95, -25, u); return { pos: [x, lerp(18, 26, u), -64], look: [x - 22, 9, -36] }; }, { fov: 62 })
     // S2 inside the corridor
     .follow(T0(2), (t, u) => { const x = lerp(-27, 7, u); return { pos: [x, 1.65, -900 + 0.3 * Math.sin(u * 3)], look: [x + 9, 1.35, -900.2] }; }, { fov: 70 })
     // S3 high orbit while the slab bends into a ring
@@ -396,25 +397,24 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S4 courtyard: rise up the inner wall
     .follow(T0(4), (t, u) => ({ pos: [lerp(-9, 6, u), lerp(2.0, 26, ease.inOut(u)), lerp(-6, -2, u)], look: [lerp(-2, 3, u), lerp(9, 16, u), -31] }), { fov: 60 })
     // S5-S6 cutaway: look at the cut face (plane x = 0, south side), slide from the rooms to the kitchens
-    .follow(T0(5), (t) => { const u = clamp((t - T0(5)) / (T0(7) - T0(5))); return { pos: [lerp(-24, -13, ease.out(u)), lerp(12.5, 10.5, u), lerp(-39, -31, ease.inOut(u))], look: [0, lerp(11.5, 10, u), lerp(-38, -32, ease.inOut(u))] }; }, { fov: 52 })
+    .follow(T0(5), (t) => { const u = clamp((t - T0(5)) / (T0(7) - T0(5))); return { pos: [lerp(-26, -12, ease.out(u)), lerp(21, 5, u), lerp(-41, -29, ease.inOut(u))], look: [0, lerp(17, 6, u), lerp(-39, -31, ease.inOut(u))] }; }, { fov: 52 })
     // S7 courtyard: the flat inner glass
     .follow(T0(7), (t, u) => ({ pos: [lerp(-12, 10, u), lerp(4, 6, u), lerp(-10, -14, u)], look: [lerp(-6, 5, u), 10, -31] }), { fov: 58 })
     // S8 boxes slide out: rising sweep in the courtyard
-    .follow(T0(8), (t, u) => { const a = lerp(-0.6, 0.35, u) + Math.PI / 2; return { pos: [Math.cos(a) * 10, lerp(5, 16, u), Math.sin(a) * 10], look: [Math.cos(a + Math.PI) * 26, 11, Math.sin(a + Math.PI) * 26] }; }, { fov: 60 })
+    .follow(T0(8), (t, u) => { const a = lerp(-1.1, 0.7, u) + Math.PI / 2; return { pos: [Math.cos(a) * 12, lerp(3, 19, u), Math.sin(a) * 12], look: [Math.cos(a + Math.PI) * 26, 11, Math.sin(a + Math.PI) * 26] }; }, { fov: 60 })
     // S9 from inside a kitchen box, out over the courtyard
-    .follow(T0(9), (t, u) => { const n = lerp(4 + Math.max(0.9, b9.d - 1.6), 4 + b9.d + 4, ease.inOut(u)), p = p9(n), q = p9(lerp(40, 55, u)); return { pos: [p[0], b9.f * FH + 1.65, p[2]], look: [q[0] + lerp(-6, 6, u), b9.f * FH + 0.6, q[2]] }; }, { fov: 64 })
+    .follow(T0(9), (t, u) => { const n = lerp(4 + Math.max(0.9, b9.d - 1.6), 4 + b9.d + 4, ease.inOut(u)), p = p9(n), q = p9(lerp(40, 55, u)); return { pos: [p[0] + lerp(-1.5, 1.5, u), b9.f * FH + lerp(1.9, 0.9, u), p[2]], look: [q[0] + lerp(-18, 16, u), b9.f * FH + lerp(2.5, -2, u), q[2]] }; }, { fov: 64 })
     // S10 aerial over the courtyard, kitchens light up
     .follow(T0(10), (t, u) => { const a = lerp(-2.2, -1.2, u); return { pos: [Math.cos(a) * 52, lerp(66, 52, u), Math.sin(a) * 52], look: [0, 6, 0] }; }, { fov: 60 })
     // S11 outside, street level, walking along the closed ring
     .follow(T0(11), (t, u) => { const a = lerp(2.2, 2.55, u); return { pos: polar(a, 52, lerp(2.2, 3.0, u)), look: polar(a + 0.45, 40, 7) }; }, { fov: 62 })
     // S12 ride through a gap behind a cyclist
     .follow(T0(12), (t, u) => { const th = G12.th, c = (r, y) => [r * Math.sin(th), y, -r * Math.cos(th)];
-      const br = Math.max(7, 68 - (t - tGap - 0.2 - gBike.lag) * 6.2);
-      const rc = t < tGap + 0.2 + gBike.lag ? 82 - (t - T0(12)) * 3 : br + 7.5;
+      const rc = 72 - (t - T0(12)) * 12 + 6.5;
       const y = rc > 30 && rc < 42.5 ? 1.9 : (rc >= 42.5 ? lerp(1.9, 4.5, clamp((rc - 42.5) / 25)) : lerp(1.9, 4, clamp((30 - rc) / 14)));
       return { pos: c(rc, y), look: c(rc - 12, 1.6) }; }, { fov: 66 })
     // S13 Gus dances, camera circles him low, then rises to show the lit kitchens
-    .follow(T0(13), (t, u) => { const a = lerp(-2.1, -1.0, u), r = lerp(4.2, 8.5, ease.inOut(u)); return { pos: [Math.cos(a) * r, lerp(1.0, 3.6, ease.inOut(u)), Math.sin(a) * r], look: [0, lerp(0.9, 4.2, ease.inOut(u)), 0] }; }, { fov: 60 })
+    .follow(T0(13), (t, u) => { const a = a13(t), r = lerp(3.8, 9.5, ease.inOut(u)); return { pos: [Math.cos(a) * r, lerp(1.0, 3.6, ease.inOut(u)), Math.sin(a) * r], look: [0, lerp(0.9, 4.2, ease.inOut(u)), 0] }; }, { fov: 60 })
     // S14 outside: glide along the facade as it turns copper and oak screens slide
     .follow(T0(14), (t, u) => { const a = lerp(-0.9, -0.35, u); return { pos: polar(a, 55, lerp(9, 13, u)), look: polar(a + 0.5, 40, 11) }; }, { fov: 58 })
     // S15 golden hour: rise over the ring from the south-east

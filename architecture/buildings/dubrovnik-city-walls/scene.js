@@ -233,6 +233,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       greenPts.push(cyp ? { p: [x, y + 4, z], s: [1.4, 9, 1.4], c: 0x3f6a3a } : { p: [x, y + 1, z], s: [2.6 + r() * 2, 2 + r() * 1.5, 2.6 + r() * 2], c: r() < 0.5 ? 0x5f8f45 : 0x6f9a50, ry: r() * 3 });
     }
   }
+  { const r = rnd(41); for (let z = -330; z < -70; z += 3.2) for (const sd of [-1, 1]) { if (r() < 0.25) continue; const x = roadX(z) + sd * (5 + r() * 4), y = G(x, z); const cyp = r() < 0.4; greenPts.push(cyp ? { p: [x, y + 3.5, z], s: [1.3, 8, 1.3], c: 0x3f6a3a } : { p: [x, y + 0.8, z], s: [2 + r() * 1.6, 1.6 + r(), 2 + r() * 1.6], c: r() < 0.5 ? 0x5f8f45 : 0x7a9a50, ry: r() * 3 }); } }
   function roadX(z) { return -66 + (-z - 60) * 0.55 + 18 * Math.sin((-z - 60) / 60); }
   instBoxes(scene, new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), greenPts, true, new THREE.IcosahedronGeometry(0.6, 0));
   // road down the hill to the gate
@@ -255,7 +256,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.55, 4.4, 10), kit.mat(0x3a3f47)); bar.rotation.x = Math.PI / 2 - 0.15; bar.position.set(0, 1.8, 0.4); bar.castShadow = true; g.add(bar);
     for (const [dx, dz] of [[1.45, 1.1], [-1.45, 1.1], [1.45, -1.1], [-1.45, -1.1]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.3, 10), kit.mat(0x5a3f28)); w.rotation.z = Math.PI / 2; w.position.set(dx, 0.75, dz); g.add(w); }
     const crew = [kit.person(g, [1.8, 0, -2.4]), kit.person(g, [-1.8, 0, -2.4])];
-    carts.push({ g, z0: -132 + n * 13 });
+    carts.push({ g, z0: -160 + n * 16 });
   }
   const cartAt = (c, t) => { const z = Math.min(-66, c.z0 + (t - T0(2)) * 5.5); const x = roadX(z); return [x, G(x, z) + 0.2, z]; };
 
@@ -588,19 +589,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }));
   dir
     // S0 hook: skim low and fast along the cliff foot, rocks and surf rushing past, town above
-    .follow(0, (t, u) => { const x = lerp(-150, -30, u); return { pos: [x, lerp(9, 12, u), lerp(94, 90, u)], look: [x + 34, lerp(4, 9, u), 52] }; }, { fov: 70 })
+    .follow(0, (t, u) => { const x = lerp(-175, -15, u); return { pos: [x, lerp(5.5, 9, u), lerp(88, 86, u)], look: [x + 24, lerp(4, 8, u), 58] }; }, { fov: 70 })
     // S1 the even ring rises: swing round over the headland
     .follow(T0(1), (t, u) => { const a = lerp(0.55, -0.25, u), R = lerp(150, 128, u); return { pos: [Math.sin(a) * R, lerp(58, 44, u), 6 + Math.cos(a) * R], look: [0, 8, 0] }; }, { fov: 58 })
     // S2 from the hills: carts roll down toward the thin land wall
-    .follow(T0(2), (t, u) => { const k = ease.cruise(u), z = lerp(-158, -118, k), x = roadX(z) + 10; return { pos: [x, G(x, z) + 7, z], look: [lerp(-50, -60, k), 10, -60] }; }, { fov: 60 })
+    .follow(T0(2), (t, u) => { const k = ease.cruise(u), z = lerp(-185, -100, k), x = roadX(z) + 4; return { pos: [x, G(x, z) + 4.5, z], look: [roadX(z + 40) - 4, G(roadX(z + 40), z + 40) + 3, z + 40] }; }, { fov: 60 })
     // S3 low along the sea cliffs, surf below the wall
-    .follow(T0(3), (t, u) => { const x = lerp(80, 20, u); return { pos: [x, lerp(3.5, 6, u), lerp(96, 90, u)], look: [x - 26, 12, 58] }; }, { fov: 64 })
+    .follow(T0(3), (t, u) => { const x = lerp(105, 5, u); return { pos: [x, lerp(4, 6.5, u), lerp(90, 87, u)], look: [x - 22, 11, 58] }; }, { fov: 64 })
     // S4 overhead: land side thickens (orange), sea side slims (blue)
     .follow(T0(4), (t, u) => { const a = lerp(2.75, 2.35, u), R = lerp(120, 106, u); return { pos: [Math.sin(a) * R, lerp(130, 116, u), 6 + Math.cos(a) * R], look: [0, 0, -6] }; }, { fov: 58 })
     // S5-S6 section diorama: land wall grows thick, then glide across to the slim sea wall
     .follow(T0(5), (t, u) => { const k = ease.inOut(clamp((t - T0(5) - D(5) + 0.6) / 1.4)); const x = lerp(-28, 50, k) + (1 - k) * lerp(4, -2, clamp((t - T0(5)) / D(5))) + k * lerp(0, 3, clamp((t - T0(6)) / D(6))); return { pos: [SX + x, 22 - 2 * k, SZ + lerp(46, 40, clamp((t - T0(5)) / (D(5) + D(6))))], look: [SX + x - 2 + 4 * k, 14, SZ] }; }, { fov: 56 })
     // S7 climb along the outside of the land wall toward the high corner
-    .follow(T0(7), (t, u) => { const k = ease.cruise(u), x = lerp(-10, -62, k), z = -68; return { pos: [x, G(x, z) + lerp(8, 14, k), z - 4], look: [M.x + 4, G(M.x, M.z) + 10, M.z] }; }, { fov: 60 })
+    .follow(T0(7), (t, u) => { const k = ease.cruise(u), x = lerp(0, -66, k), z = -84; return { pos: [x, G(x, z) + lerp(10, 20, k), z], look: [M.x + 4, G(M.x, M.z) + 10, M.z] }; }, { fov: 60 })
     // S8-S9 Minčeta rises; ride up its side, then out over the city from the crown
     .follow(T0(8), (t, u) => {
       const t9 = T0(9), q = clamp((t - T0(8)) / (t9 - T0(8))), r = clamp((t - t9) / D(9));
@@ -608,7 +609,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = ease.cruise(r); return { pos: [M.x + lerp(14, 34, k), MT + lerp(22, 18, k), M.z + lerp(10, 22, k)], look: [M.x + lerp(60, 110, k), MT - 14, M.z + lerp(40, 46, k)] };
     }, { fov: 60 })
     // S10 outside the land wall: moat fills, drawbridge rises
-    .follow(T0(10), (t, u) => { const k = ease.cruise(u), x = PG.mx + lerp(30, 12, k), z = PG.mz - PGT - lerp(26, 22, k); return { pos: [x, G(x, z) + lerp(7, 5.5, k), z], look: [PG.mx - 2, gateY + 3, PG.mz - PGT - 6] }; }, { fov: 60 })
+    .follow(T0(10), (t, u) => { const k = ease.cruise(u), x = PG.mx + lerp(48, 8, k), z = PG.mz - PGT - lerp(22, 17, k); return { pos: [x, G(x, z) + lerp(5.5, 4.5, k), z], look: [PG.mx - 2, gateY + 3, PG.mz - PGT - 6] }; }, { fov: 60 })
     // S11 the harbour at dusk: chain rises, a boat turns back
     .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(120, 132, k), lerp(9, 7, k), lerp(104, 92, k)], look: [lerp(134, 138, k), 2, 58] }; }, { fov: 60 })
     // S12 Gus skipping on the breakwater
@@ -677,6 +678,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       camera.fov = lf; camera.updateProjectionMatrix();
     }
   }
+  scene.traverse(o => { if (o.isInstancedMesh) o.frustumCulled = false; });
   scene.updateMatrixWorld(true);
   scene.traverse(o => { if (o.isSprite && o.renderOrder === 10) o.material.depthTest = false; });
   return { director: dir, update: t => updaters.forEach(f => f(t)), sfx };
