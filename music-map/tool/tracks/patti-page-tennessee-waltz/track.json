@@ -1,0 +1,23 @@
+{
+  "title": "Tennessee Waltz",
+  "artist": "Patti Page",
+  "label": "Mercury",
+  "year": "1950",
+  "genre": "Lounge",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "A slow dance in an empty ballroom.",
+  "deezer_url": "https://www.deezer.com/track/588233022",
+  "video_url": "",
+  "_deezer_genres": [
+    "Country"
+  ],
+  "_deezer_release_date": "2003-03-25",
+  "target": [
+    5550,
+    2153
+  ]
+}
