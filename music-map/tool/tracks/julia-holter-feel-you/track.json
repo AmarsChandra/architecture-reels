@@ -1,0 +1,23 @@
+{
+  "title": "Feel You",
+  "artist": "Julia Holter",
+  "label": "Domino",
+  "year": "2015",
+  "genre": "Experimental",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/107900974",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2015-10-02",
+  "target": [
+    4543,
+    1148
+  ]
+}
