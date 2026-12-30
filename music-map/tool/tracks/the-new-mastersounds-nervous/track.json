@@ -1,0 +1,24 @@
+{
+  "title": "Nervous",
+  "artist": "The New Mastersounds",
+  "label": "One Note",
+  "year": "2005",
+  "genre": "Funk",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/102146692",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B",
+    "Soul & Funk"
+  ],
+  "_deezer_release_date": "2003-02-24",
+  "target": [
+    2637,
+    1002
+  ]
+}
