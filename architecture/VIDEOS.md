@@ -1,6 +1,6 @@
 # All videos
 
-589 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+590 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -495,6 +495,7 @@
 | [SMART Tunnel (Stormwater Management and Road Tunnel)](videos/smart-tunnel-kuala-lumpur.mp4) | Kuala Lumpur | 2007 | 79 s | [source](buildings/smart-tunnel-kuala-lumpur/) |
 | [Solomon R. Guggenheim Museum](videos/guggenheim-new-york.mp4) | New York City, USA | 1959 | 77 s | [source](buildings/guggenheim-new-york/) |
 | [Space Needle](videos/space-needle.mp4) | Seattle | 1962 | 68 s | [source](buildings/space-needle/) |
+| [Speicherstadt (historic warehouse district)](videos/hamburg-speicherstadt.mp4) | Hamburg, Germany | built in phases from 1883/1885 to 1927 (Wikipedia gives 1883-1927, the city gives three phases 1885-1927); start year not spoken. Inscribed as UNESCO World Heritage 5 July 2015. | 81 s | [source](buildings/hamburg-speicherstadt/) |
 | [Sphere](videos/the-sphere.mp4) | Las Vegas | 2023 | 76 s | [source](buildings/the-sphere/) |
 | [Sphinx Observatory (Jungfraujoch research station, Sphinx elevator and Jungfrau Railway access)](videos/sphinx-observatory-jungfraujoch.mp4) | Jungfraujoch, Bernese Alps, Switzerland | 1937 | 79 s | [source](buildings/sphinx-observatory-jungfraujoch/) |
 | [St Paul's Cathedral](videos/st-pauls-cathedral.mp4) | London, England | 1710 | 77 s | [source](buildings/st-pauls-cathedral/) |

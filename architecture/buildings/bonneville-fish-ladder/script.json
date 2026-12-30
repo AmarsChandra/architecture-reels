@@ -1,0 +1,88 @@
+{
+ "slug": "bonneville-fish-ladder",
+ "title": "How the Bonneville fish ladder was designed",
+ "sentences": [
+  {
+   "text": "Your brief: dam a river, but still let the salmon swim upstream.",
+   "visual": "fast low rush up the river just above the water, salmon backs flashing as they surge upstream toward a looming concrete dam; LET THEM THROUGH label"
+  },
+  {
+   "text": "Every year, huge runs of salmon swim up the Columbia from the ocean to spawn.",
+   "visual": "close tracking alongside a school of salmon swimming upstream in the gorge, cliffs and trees sliding past; UPSTREAM TO SPAWN label"
+  },
+  {
+   "text": "Then in nineteen thirty-eight, the dam goes up: a concrete wall across the river.",
+   "visual": "dam blocks rise out of the river bed across the gorge, the water upstream climbs, fish bunch up below the wall; 1938 then WALL OF CONCRETE labels"
+  },
+  {
+   "text": "So you start simple: one steep chute from the dam top down to the river.",
+   "visual": "a steep concrete chute slides into place down the side of the dam, fast streaks race down it; STEEP CHUTE? label"
+  },
+  {
+   "text": "Small problem. The water races down so fast, the fish just get washed back.",
+   "visual": "close on the chute: salmon try to swim up, stall, and are tumbled back down into the river; TOO FAST label"
+  },
+  {
+   "text": "Easy fix: stretch the climb out into a long staircase of pools.",
+   "visual": "the chute vanishes and a long concrete staircase of pools pops in step by step from the dam down along the bank; STAIRCASE OF POOLS label"
+  },
+  {
+   "text": "Each pool sits about one foot higher than the last, with water spilling over between.",
+   "visual": "close side view of a few pools, a dimension bar shows one step, water spills over each weir; ≈ 1 FT PER STEP label"
+  },
+  {
+   "text": "A salmon rests in the calm water, then bursts over into the next pool.",
+   "visual": "low close shot at a weir: a salmon idles, then leaps over the spilling crest into the pool above; REST, THEN HOP label"
+  },
+  {
+   "text": "Step by step, the ladder climbs about sixty feet to the lake behind the dam.",
+   "visual": "camera rises along the whole staircase from the river up to the reservoir behind the dam, a rise bar grows; ≈ 60 FT UP label"
+  },
+  {
+   "text": "Trouble is, the little entrance is easy to miss beside the roaring spillway.",
+   "visual": "below the dam: white foam from the spillway, fish mill around the foam and swim past the small ladder entrance; EASY TO MISS label"
+  },
+  {
+   "text": "Here's the twist. Fish follow the strongest current, so extra attraction water pours out of the entrance.",
+   "visual": "a strong jet of white-blue water streams out of the ladder mouth; ATTRACTION WATER label"
+  },
+  {
+   "text": "Now the salmon find the doorway, turn around, and file straight into the ladder.",
+   "visual": "fish swing round toward the jet and stream into the entrance one after another; FOUND IT label"
+  },
+  {
+   "text": "But some fish won't jump, so the walls get underwater openings and slots to swim through.",
+   "visual": "underwater cutaway of a pool wall: a fish hesitates below the spilling crest, then a square opening and a vertical slot glow in the weir and fish glide through both; NO JUMP NEEDED, OPENING and SLOT labels"
+  },
+  {
+   "text": "Now the fun part. Near the top, the ladder passes a big viewing window.",
+   "visual": "a small counting room beside the ladder, glass wall into the pool, fish sliding past; VIEWING WINDOW label"
+  },
+  {
+   "text": "People sit there counting every fish that swims by, as they have since nineteen thirty-eight.",
+   "visual": "inside the room: a counter at a desk with a tally box, fish crossing the glass, a counter display ticks up; COUNTED SINCE 1938 label"
+  },
+  {
+   "text": "Meanwhile, Gus waits at the window too, holding a card that says Mister Salmon.",
+   "visual": "Gus hops onto the desk and holds up an arrivals card reading MR SALMON to the glass, like a driver at an airport"
+  },
+  {
+   "text": "Every fish in the pool stops dead and turns to look right at him.",
+   "visual": "all the salmon behind the glass swing round and face Gus at once; Gus leans back; bubble All of you?!"
+  },
+  {
+   "text": "For the grand finale: in a big year, well over a million salmon and steelhead climb it.",
+   "visual": "a long stream of fish flows up the whole staircase, the tally display races up; WELL OVER 1,000,000 label"
+  },
+  {
+   "text": "And that, my friend, is how you design the Bonneville fish ladder in the Columbia Gorge.",
+   "visual": "golden hour sweep along the stepped pools up to the dam and spillway in the gorge; title BONNEVILLE FISH LADDER",
+   "say": "And that, my friend, is how you design the Bonna-vil fish ladder in the Columbia Gorge."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the ladder wall, three-quarter view, the stepped pools climbing to the dam behind him in the golden gorge, camera gliding in; Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

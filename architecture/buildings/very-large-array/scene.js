@@ -374,7 +374,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const fA = t => lerp(1.78, 1.5, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
+  const fA = t => lerp(1.86, 1.46, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
   const camDirF = t => { const a = fA(t); return [Math.cos(a), Math.sin(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
   const cat = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal');
@@ -384,7 +384,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const a0 = (d, v, y) => [v, y, -d];   // arm 0 frame: d along the arm (-z), v sideways (+x)
 
   const dir = withFollow(new Director(camera, { push: 0.08, drift: 0.1 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.8 : 1, hk = t < T0(1) ? 2.6 : 1; cam.rotateY(end * hk * (0.016 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.013 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.22 * Math.sin(t * 4.2)); cam.updateMatrixWorld(); });
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.8 : 1, hk = t < T0(1) ? 2.6 : 1; cam.rotateY(end * hk * (0.02 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.016 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.22 * Math.sin(t * 4.2)); cam.updateMatrixWorld(); });
   dir.post.push((t, cam) => hud.forEach(h => {
     const vis = t >= h.a && t < h.b;
     if (!vis) { h.s.visible = false; return; }
@@ -398,29 +398,29 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S1 giant dish rises out of the plain
     .follow(T0(1), (t, u) => { const k = ease.cruise(u), a = lerp(0.9, -0.45, k), R = lerp(1300, 760, k); return { pos: [Math.sin(a) * R, lerp(400, 560, k), Math.cos(a) * R], look: [0, lerp(80, 30, k), lerp(0, -200, k)] }; }, { fov: 66 })
     // S2 a 100 m dish beside it; the giant cracks and sinks
-    .follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(660, 400, k), lerp(25, 140, k), lerp(1210, 1370, k)], look: [lerp(380, 160, k), lerp(55, 110, k), lerp(1100, 680, k)] }; }, { fov: 66 })
+    .follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(720, 380, k), lerp(8, 90, k), lerp(1200, 1360, k)], look: [lerp(380, 160, k), lerp(60, 100, k), lerp(1100, 680, k)] }; }, { fov: 66 })
     // S3 medium dishes pop up; orbit the first one
-    .follow(T0(3), (t, u) => { const k = ease.cruise(u), a = lerp(-0.5, 2.9, k), R = lerp(32, 48, k); return { pos: [90 + Math.sin(a) * R, lerp(7, 22, k), 260 + Math.cos(a) * R], look: [90, lerp(14, 11, k), 260] }; }, { fov: 66 })
+    .follow(T0(3), (t, u) => { const k = ease.cruise(u), a = lerp(-0.7, 3.3, k), R = lerp(30, 46, k); return { pos: [90 + Math.sin(a) * R, lerp(7, 22, k), 260 + Math.cos(a) * R], look: [90, lerp(14, 11, k), 260] }; }, { fov: 66 })
     // S4 signal lines to the centre + ghost dish
-    .follow(T0(4), (t, u) => { const k = ease.cruise(u), a = lerp(1.2, 0.35, k); return { pos: [Math.sin(a) * lerp(250, 330, k), lerp(30, 150, k), Math.cos(a) * lerp(250, 330, k)], look: [0, lerp(10, 60, k), 0] }; }, { fov: 66 })
+    .follow(T0(4), (t, u) => { const k = ease.cruise(u), a = lerp(1.35, 0.2, k); return { pos: [Math.sin(a) * lerp(240, 330, k), lerp(25, 150, k), Math.cos(a) * lerp(250, 330, k)], look: [0, lerp(10, 60, k), 0] }; }, { fov: 66 })
     // S5 dishes slide into a Y; tracks shoot out
     .follow(T0(5), (t, u) => { const k = ease.cruise(u), a = lerp(0.95, -0.6, k); return { pos: [Math.sin(a) * lerp(220, 300, k), lerp(200, 330, k), Math.cos(a) * lerp(220, 300, k)], look: [0, 0, -40] }; }, { fov: 64 })
     // S6 skim along the tracks to the transporter
     .follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: trU(lerp(-240, 22, k), lerp(-20, -30, k), lerp(3.5, 9, k)), look: trU(lerp(-40, 40, k), 0, lerp(7, 12, k)) }; }, { fov: 66 })
     // S7 spread out / huddle close, seen from high up
-    .follow(T0(7), (t, u) => { const k = ease.cruise(u), a = lerp(-0.6, 1.2, k); return { pos: [Math.sin(a) * 480, lerp(360, 560, k), Math.cos(a) * 480], look: [0, 0, -60] }; }, { fov: 70 })
+    .follow(T0(7), (t, u) => { const k = ease.cruise(u), a = lerp(-0.8, 1.5, k); return { pos: [Math.sin(a) * 460, lerp(320, 540, k), Math.cos(a) * 460], look: [0, 0, -60] }; }, { fov: 70 })
     // S8 along arm 0 as the dishes step out through four layouts
     .follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: a0(lerp(-40, 60, k), lerp(36, 20, k), lerp(34, 22, k)), look: a0(lerp(300, 1100, k), 0, 0) }; }, { fov: 62 })
     // S9 radio noise rolling in from a town
-    .follow(T0(9), (t, u) => { const k = ease.cruise(u), b = armPos(2, station(CFG.A, 6)); return { pos: [b.x + lerp(230, 35, k), lerp(10, 30, k), b.z + lerp(95, 4, k)], look: [b.x - 600, lerp(8, 30, k), b.z - 120] }; }, { fov: 64 })
+    .follow(T0(9), (t, u) => { const k = ease.cruise(u), b = armPos(2, station(CFG.A, 6)); return { pos: [b.x + lerp(300, 35, k), lerp(5, 26, k), b.z + lerp(120, 4, k)], look: [b.x - 600, lerp(4, 28, k), b.z - 120] }; }, { fov: 64 })
     // S10 mountains rise around the plain
-    .follow(T0(10), (t, u) => { const k = ease.cruise(u), A = ARM[2], d = lerp(70, 600, k), v = lerp(34, 30, k); return { pos: [A.x * d - A.z * v, lerp(12, 46, k), A.z * d + A.x * v], look: [A.x * 4200, lerp(90, 180, k), A.z * 4200 - 300] }; }, { fov: 66 })
+    .follow(T0(10), (t, u) => { const k = ease.cruise(u), A = ARM[2], d = lerp(40, 760, k), v = lerp(34, 30, k); return { pos: [A.x * d - A.z * v, lerp(6, 34, k), A.z * d + A.x * v], look: [A.x * 4200, lerp(60, 150, k), A.z * 4200 - 300] }; }, { fov: 66 })
     // S11 Gus lands on a dish rim beside his friend
-    .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: gU(lerp(12.5, 0.5, k), lerp(18.5, 14.2, k), lerp(9.2, 6.8, k)), look: [pigeonSpot.x, pigeonSpot.y + 1.0, pigeonSpot.z] }; }, { fov: 48, push: 0, drift: 0 })
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: gU(lerp(16, -1.5, k), lerp(17.5, 14.4, k), lerp(10, 6.6, k)), look: [pigeonSpot.x, pigeonSpot.y + 1.0, pigeonSpot.z] }; }, { fov: 48, push: 0, drift: 0 })
     // S12 every dish nearby swings round to listen
-    .follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: gU(lerp(3.0, 13, k), lerp(9.8, 18, k), lerp(6.6, 11, k)), look: gU(-60, lerp(3, 1, k), lerp(9, 12, k)) }; }, { fov: 66, push: 0, drift: 0 })
+    .follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: gU(lerp(2.5, 17, k), lerp(9.8, 21, k), lerp(6.4, 12, k)), look: gU(-60, lerp(3, 1, k), lerp(9, 12, k)) }; }, { fov: 66, push: 0, drift: 0 })
     // S13 zoom out: the Y stretches to its widest, 36 km ring
-    .follow(T0(13), (t, u) => { const k = ease.cruise(u), e = prog(u, 0.05, 0.75, ease.inOut), a = lerp(0.3, 2.6, k), R = lerp(450, 1600, e); return { pos: [Math.sin(a) * R, lerp(200, 5200, e), Math.cos(a) * R], look: [0, 0, 0] }; }, { fov: 64 })
+    .follow(T0(13), (t, u) => { const k = ease.cruise(u), e = prog(u, 0.05, 0.75, ease.inOut), a = lerp(0.1, 3.4, k), R = lerp(380, 1600, e); return { pos: [Math.sin(a) * R, lerp(150, 5200, e), Math.cos(a) * R], look: [0, 0, 0] }; }, { fov: 64 })
     // S14 low glide along a line of dishes tilting together
     .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: a0(lerp(50, 230, k), 28, lerp(5, 8, k)), look: a0(lerp(240, 400, k), 0, 22) }; }, { fov: 64 })
     // S15 golden hour sweep along the arm toward the mountains
