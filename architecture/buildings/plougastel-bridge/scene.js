@@ -253,6 +253,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       L.push([[(a / 6) % 2 ? x0 : x1, YD0, z], [(a / 6) % 2 ? x1 : x0, YD1 - 0.7, z], 0.4]);
     }
     beams(g, L, trussMat);
+    const BL = []; for (let a = 0.5; a < XE; a += 1.2) for (const z of [-5.72, 5.72]) BL.push([[s * a, YD1 + 0.08, z], [s * a, YD1 + 1.02, z], 0.4, 0.1]);
+    beams(g, BL, kit.mat(0x7d776b));
     // rails on lower level
     for (const z of [-0.75, 0.75]) kit.box(g, [XE, 0.2, 0.15], 0x8d949b, [s * XE / 2, YD0 + 0.1, z], { center: true });
     g.visible = false; return { g, s };
@@ -280,6 +282,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const bubSocks = kit.bubble(scene, 'My socks!', [0, 0, 0], 1.6); bubSocks.visible = false;
   const gusF = kit.pigeon(scene, 1.1); gusF.visible = false;
   const wingsF = gusF.children.filter(c => c.isGroup && c.userData.side);
+  const bobF = gusF.children.filter(c => c.isMesh && c.position.x > 0.4 && c.position.y > 0.8).map(m => ({ m, x0: m.position.x }));
   const bubNext = kit.bubble(scene, 'Next?', [0, 0, 0], 0.62); bubNext.visible = false;
   const EX = -140, EZ = 5.55, EY = YD1 + 1.1;
 
@@ -401,7 +404,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     deckHalves.forEach(h => { h.g.visible = t >= T0(17) - 0.2; if (h.g.visible) h.g.position.x = h.s * XE * 1.0 * (1 - prog(t, T0(17) - 0.2, 3.4, ease.inOut)); });
     const roadOn = t >= T0(17) + 3.2;
     cars.forEach(c => { c.c.visible = roadOn; if (!roadOn) return; const span = 2 * XE - 20, xx = -XE + 10 + ((c.x0 + 14 * (t - T0(17))) % span); c.c.position.set(c.dirn > 0 ? xx : -xx, YD1, c.dirn > 0 ? -2.4 : 2.4);
-      if (t >= T0(20) - 0.1 && Math.abs(c.c.position.x - EX) < 14) c.c.visible = false; });
+      if (t >= T0(20) - 0.1 && Math.abs(c.c.position.x - EX) < 30) c.c.visible = false; });
     trainG.visible = t >= T0(17) + 3.2 && t < T0(20); if (trainG.visible) trainG.position.set(-300 + (t - T0(17) - 3.2) * 26, YD0, 0);
 
     if (dir) dir.apply(t);
@@ -428,12 +431,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gusF.rotation.set(0, face - 1.12, 0);
       if (k < 0.97) { wingsF.forEach(wg => wg.scale.set(1, 1, 1)); gusF.userData.flap(t, true); }
       else { gusF.userData.flap(t, false); wingsF.forEach(wg => { wg.rotation.x = 0.75 * wg.userData.side; wg.scale.set(1, 1, 0.5); }); gusF.position.y += Math.abs(Math.sin(t * 3)) * 0.03; }
+      { const b = Math.max(0, Math.sin(t * 7)) * 0.14; bobF.forEach(o => (o.m.position.x = o.x0 + b)); }
     }
     bubNext.visible = false;
     if (t >= T0(20) + 0.35) { camera.updateMatrixWorld(); const cr = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0); bubNext.position.copy(gusF.position).addScaledVector(cr, 0.85).add(new THREE.Vector3(0, 0.95, 0)); kit.popScale(bubNext, prog(t, T0(20) + 0.35, 0.45, ease.back)); }
     for (const [s, a, b, nx, ny, h] of hudList) { if (t < a || t >= b) { s.visible = false; continue; } placeHud(camera, s, nx, ny, h, prog(t, a, 0.4, ease.back)); }
   });
 
+  const gulls = [];
+  for (let n = 0; n < 9; n++) { const g = new THREE.Group(); scene.add(g); const m = kit.mat(0xf4f4f0);
+    for (const sd of [-1, 1]) { const w = kit.box(g, [0.35, 0.04, 0.8], 0, [0, 0, sd * 0.4], { material: m, center: true }); w.userData.sd = sd; }
+    kit.box(g, [0.55, 0.16, 0.16], 0, [0, 0, 0], { material: m, center: true }); g.visible = false; gulls.push({ g, n }); }
+  on(t => gulls.forEach(({ g, n }) => { g.visible = t >= T0(20) - 0.1; if (!g.visible) return;
+    const tt = t - T0(20), x = EX + 40 - tt * (7 + (n % 3)) - n * 4, y = EY + 9 + (n % 4) * 1.6 + Math.sin(tt * 2 + n) * 0.5, z = EZ - 30 - (n % 3) * 8;
+    g.position.set(x, y, z); g.rotation.y = Math.PI; g.children.forEach(c => { if (c.userData.sd) c.rotation.x = c.userData.sd * Math.sin(tt * 9 + n) * 0.6; }); }));
   // ---------------- camera ----------------
   dir = withFollow(new Director(camera));
   // S0 hook: skim past the mooring posts and bobbing boats as the tide climbs the gauge
@@ -459,8 +470,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(18), from: { pos: [28, 6, 42], look: [100, 24, 0] }, to: { pos: [74, 9, 19], look: [140, 30, -10] }, push: 0, drift: 0.3 })
     .add({ t0: T0(19), from: { pos: [182, 15, 116], look: [40, 28, 0] }, to: { pos: [116, 28, 68], look: [10, 30, 0] }, push: 0, drift: 0.25 });
   // S20 ending: slide alongside Gus at constant distance, outside the parapet
-  dir.follow(T0(20), (t, u) => { const a = lerp(0.85, -0.6, u), r = lerp(6.3, 6.0, u);
-    return { pos: [EX + Math.sin(a) * r, EY + 1.0, EZ + Math.cos(a) * r], look: [EX, EY + 2.45, EZ] }; });
+  dir.follow(T0(20), (t, u) => { const a = lerp(0.9, -0.7, u), r = lerp(6.3, 6.0, u), fl = 0.32 * (1 - Math.cos((t - T0(20)) * 4.4)) / 2;
+    return { pos: [EX + Math.sin(a) * r, EY + 1.0 + fl, EZ + Math.cos(a) * r], look: [EX, EY + 2.45 + fl, EZ] }; });
   dir.punch([w7, T0(2), wTwice, w186, wRec, T0(5) + 1.2, wCent, T0(8), wTie, wHigh, wAway, wHeavy, wHollow, w888, w1930, T0(19) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // sound cues

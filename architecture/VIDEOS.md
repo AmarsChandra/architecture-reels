@@ -96,7 +96,7 @@
 | [Charles Bridge](videos/charles-bridge-prague.mp4) | Prague | 1357 | 79 s | [source](buildings/charles-bridge-prague/) |
 | [Chateau de Chambord](videos/chateau-de-chambord.mp4) | Chambord, Loire Valley (Loir-et-Cher), France | 1519 | 80 s | [source](buildings/chateau-de-chambord/) |
 | [Chemosphere (Malin House)](videos/chemosphere.mp4) | Los Angeles, California, USA | 1960 | 80 s | [source](buildings/chemosphere/) |
-| [Chenab Rail Bridge](videos/chenab-rail-bridge.mp4) | in the Himalayan foothills of northern India | arch closed April 2021; deck completed 2022; opened to rail traffic June 2025 | 81 s | [source](buildings/chenab-rail-bridge/) |
+| [Chenab Rail Bridge](videos/chenab-rail-bridge.mp4) | in the Himalayan foothills of northern India | arch closed April 2021; deck completed 2022; opened to rail traffic June 2025 | 80 s | [source](buildings/chenab-rail-bridge/) |
 | [Chesapeake Bay Bridge-Tunnel (Lucius J. Kellam Jr. Bridge-Tunnel)](videos/chesapeake-bay-bridge-tunnel.mp4) | Mouth of the Chesapeake Bay, Virginia (Virginia Beach to the Eastern Shore) | 1964 | 80 s | [source](buildings/chesapeake-bay-bridge-tunnel/) |
 | [Chichu Art Museum](videos/chichu-art-museum.mp4) | Naoshima island, Kagawa, Japan |  | 83 s | [source](buildings/chichu-art-museum/) |
 | [Chinampas of Xochimilco](videos/xochimilco-chinampas.mp4) | Xochimilco, Mexico City, Mexico |  | 80 s | [source](buildings/xochimilco-chinampas/) |

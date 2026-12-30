@@ -1,0 +1,72 @@
+{
+ "slug": "harbin-ice-city",
+ "title": "How Harbin's ice city is designed",
+ "sentences": [
+  {
+   "text": "You need to build a whole glowing city in northeast China, and it only has to last one winter.",
+   "visual": "snowy riverside city at dusk, empty frozen plot, client bubble"
+  },
+  {
+   "text": "So you start simple, with a plain concrete hall, like everyone else.",
+   "visual": "grey brick block rises on the plot"
+  },
+  {
+   "text": "Small problem. Nobody travels to the frozen north in January to stare at grey walls.",
+   "visual": "thud, frost on the grey block; visitors walk past yawning; grey block cracks"
+  },
+  {
+   "text": "Here's the twist. The best building material is right next door: the Songhua River, frozen solid.",
+   "say": "Here's the twist. The best building material is right next door: the Soong-hwah River, frozen solid.",
+   "visual": "whoosh to the river; fly low over the frozen river, label SONGHUA RIVER"
+  },
+  {
+   "text": "Once the ice is over forty centimetres thick, workers saw it into blocks about one point six metres long.",
+   "visual": "saws cut grid lines into the ice, label 1.6 m"
+  },
+  {
+   "text": "Each block weighs around seven hundred kilograms, so teams drag them out with hooks.",
+   "visual": "block hauled up a ramp, trucks loaded, label 700 kg"
+  },
+  {
+   "text": "Trouble is, cement won't set in this cold, so how do you glue ice?",
+   "visual": "mortar trowel on ice block, X"
+  },
+  {
+   "text": "Easy fix. You stack the blocks like bricks and pour water into the joints, and below minus twenty it freezes them together.",
+   "visual": "ding; close-up block laid, water poured, joint frosts white, label -20 C"
+  },
+  {
+   "text": "Around ten thousand workers turn two hundred thousand cubic metres of river ice into towers, arches and slides.",
+   "visual": "construction site timelapse, towers rise, labels 10,000 workers / 200,000 m3"
+  },
+  {
+   "text": "The whole city goes up in about three weeks, but winter nights here are long, and white ice vanishes in the dark.",
+   "visual": "calendar label 3 WEEKS, towers top out; sky goes dark, towers fade to grey"
+  },
+  {
+   "text": "Now the fun part. You hide strips of coloured light inside the walls, so every tower glows like a lantern.",
+   "visual": "whoosh; light strips slid into blocks, towers light up in colours"
+  },
+  {
+   "text": "Gus spreads his wings at a glowing orange wall like it's a fireplace, and gets nothing but a chill.",
+   "visual": "Gus warms wings at orange ice wall, shivers, bubble Fake fire!"
+  },
+  {
+   "text": "The festival has run since nineteen eighty-five, and this park since nineteen ninety-nine.",
+   "visual": "crowds stream in through ice gate, labels 1985 / 1999"
+  },
+  {
+   "text": "For the grand finale, every spring the city melts away, and next winter you build it all again.",
+   "visual": "towers melt and shrink, river refreezes, new blocks stacked"
+  },
+  {
+   "text": "And that, my friend, is how you design the Ice and Snow World in Harbin.",
+   "visual": "golden hour hero shot, title ICE CITY, sub Harbin"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on snow by glowing towers, Next? bubble"
+  }
+ ]
+}

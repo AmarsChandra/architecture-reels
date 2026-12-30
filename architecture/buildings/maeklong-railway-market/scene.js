@@ -283,7 +283,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const e = awnExt(st, t), c = closed(st.x, t);
       st.piv.visible = !st.umb && e > 0.001;
       st.ext.scale.set(1, 1, Math.max(0.001, e));
-      st.piv.rotation.x = st.s * lerp(-0.09, Math.PI / 2 - 0.05, c);
+      st.piv.rotation.x = st.s * (lerp(-0.09, Math.PI / 2 - 0.05, c) + (t >= T0(18) ? 0.035 * Math.sin(t * 2.6 + st.x * 0.7) : 0));
       if (st.umbG) { st.umbG.visible = t >= T0(5); const r = lerp(1.55, 0.22, c), can = st.umbG.userData.can; can.scale.set(r, lerp(1, 2.6, c), r); can.position.y = lerp(2.45, 2.15, c); st.umbG.scale.setScalar(st.umbG.visible ? Math.max(0.001, prog(t, T0(5) + 0.4 + (st.x + 60) * 0.02, 0.6, ease.back)) : 1); }
       const b = basketBack(st.x, t);
       st.basket.visible = t >= T0(5);
@@ -390,7 +390,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17: golden hour hero along the market
   dir.follow(T0(17), (t, u) => ({ pos: [lerp(-66, -54, u), lerp(14, 10, u), lerp(-3, 1, u)], look: [lerp(-14, -8, u), 2.5, 0] }));
   // S18: Gus on a crate between the rails; camera eases in alongside him
-  const finCam = (t, u) => { const a = lerp(-0.26, 0.04, u), d = lerp(5.7, 5.0, u), c = V3(GFIN.x, GFIN.y + 0.6, GFIN.z);
+  const finCam = (t, u) => { const a = lerp(-0.4, 0.12, ease.cruise(u)), d = lerp(5.7, 5.0, u), c = V3(GFIN.x, GFIN.y + 0.6, GFIN.z);
     return { pos: [c.x + Math.cos(a) * d, c.y + lerp(0.85, 0.65, u), c.z + Math.sin(a) * d], look: [c.x - 0.3, c.y + 1.62, c.z] }; };
   dir.follow(T0(18), finCam);
 
