@@ -1,0 +1,21 @@
+{
+  "title": "Magic Moments",
+  "artist": "Perry Como",
+  "label": "RCA Victor",
+  "year": "1958",
+  "genre": "Lounge",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/15737008",
+  "video_url": "",
+  "_deezer_genres": [],
+  "_deezer_release_date": "1993-10-25",
+  "target": [
+    5712,
+    1712
+  ]
+}
