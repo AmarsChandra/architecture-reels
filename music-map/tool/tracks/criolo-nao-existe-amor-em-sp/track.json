@@ -1,0 +1,23 @@
+{
+  "title": "Não Existe Amor em SP",
+  "artist": "Criolo",
+  "label": "Oloko",
+  "year": "2011",
+  "genre": "Samba",
+  "country": "Brazil",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2307921665",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rap/Hip Hop"
+  ],
+  "_deezer_release_date": "2011-12-09",
+  "target": [
+    7077,
+    2026
+  ]
+}
