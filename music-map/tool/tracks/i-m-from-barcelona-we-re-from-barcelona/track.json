@@ -1,0 +1,23 @@
+{
+  "title": "We're from Barcelona",
+  "artist": "I'm From Barcelona",
+  "label": "EMI",
+  "year": "2006",
+  "genre": "Indie Pop",
+  "country": "Sweden",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3116168",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2006-04-26",
+  "target": [
+    809,
+    2884
+  ]
+}
