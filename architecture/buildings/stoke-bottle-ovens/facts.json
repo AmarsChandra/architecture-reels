@@ -1,0 +1,94 @@
+{
+ "building": "Bottle ovens of Stoke-on-Trent",
+ "city": "Stoke-on-Trent, Staffordshire, England (the Potteries)",
+ "architect": "vernacular industrial type, no single designer",
+ "year": "bottle ovens built mainly in the 18th-19th centuries; coal firing ended after the Clean Air Act 1956 (last firing 1978)",
+ "facts": [
+  {
+   "claim": "Problem: firing pottery in the open gives uneven heat, and smoke/ash spoils the ware; solution: an enclosed round brick oven (kiln) fired from fire-mouths (firemouths) set around its base",
+   "source": "https://thepotteries.org/bottle_kiln/bottle_kiln_two.htm ; https://en.wikipedia.org/wiki/Bottle_oven"
+  },
+  {
+   "claim": "Ware was packed into fireclay boxes called saggars, protecting it from flames, smoke and ash",
+   "source": "https://en.wikipedia.org/wiki/Saggar ; https://thepotteries.org/jobs/saggar.htm"
+  },
+  {
+   "claim": "Saggars were stacked in vertical columns called bungs from the oven floor to the ceiling; a bung was typically 12 or 13 saggars high (spoken as 'about a dozen high')",
+   "value": 12,
+   "source": "https://en.wikipedia.org/wiki/Bottle_oven ; https://thepotteries.org/bottle_kiln/bottle_kiln_two.htm"
+  },
+  {
+   "claim": "The last bottle-oven firing (1978, an oven in Longton) had a setting of 1,174 saggars in one oven (spoken as 'over a thousand saggars')",
+   "value": 1174,
+   "source": "https://lbof1978.blogspot.com/p/saggars-used.html"
+  },
+  {
+   "claim": "Rounded: over a thousand saggars in one oven",
+   "value": 1000,
+   "derived": true,
+   "source": "rounded down from 1,174 above"
+  },
+  {
+   "claim": "Once the oven was full, the doorway (the clammins) was bricked up, leaving a spyhole so the firemen could watch test pieces (Buller's rings) during firing",
+   "source": "https://lbof1978.blogspot.com/p/glossary.html ; https://en.wikipedia.org/wiki/Bottle_oven"
+  },
+  {
+   "claim": "The oven (kiln) stands inside an outer bottle-shaped brick hovel, which acts as a chimney, creating the draught for the fires and carrying the smoke away, and shelters the oven and workers from the weather",
+   "source": "https://en.wikipedia.org/wiki/Bottle_oven ; https://re-form.org/middleportpottery/history-of-bottle-kiln-middleport-pottery"
+  },
+  {
+   "claim": "A biscuit (first) firing took about three days and a glost (glaze) firing about two days (spoken as 'two or three days')",
+   "value": 3,
+   "source": "https://bottleoven.blogspot.com/p/firing-bottle-oven.html ; https://en.wikipedia.org/wiki/Bottle_oven"
+  },
+  {
+   "claim": "Glost firing about two days; drawing (unloading) about 48 hours after firing ended, i.e. about two days of cooling",
+   "value": 2,
+   "source": "https://bottleoven.blogspot.com/p/firing-bottle-oven.html ; https://gladstonepotterymuseumstory.blogspot.com/p/how-was-glost-oven-fired-extracts-from.html"
+  },
+  {
+   "claim": "Cooling before drawing: about 48 hours",
+   "value": 48,
+   "source": "https://gladstonepotterymuseumstory.blogspot.com/p/how-was-glost-oven-fired-extracts-from.html"
+  },
+  {
+   "claim": "Biscuit firing peak temperature about 1,250 C (spoken as 'over twelve hundred degrees')",
+   "value": 1250,
+   "source": "https://thepotteries.org/how/richards/10.htm ; https://en.wikipedia.org/wiki/Bottle_oven"
+  },
+  {
+   "claim": "Rounded: over 1,200 degrees",
+   "value": 1200,
+   "derived": true,
+   "source": "rounded down from about 1,250 C above"
+  },
+  {
+   "claim": "The first firing of the ware is called the biscuit firing; the unglazed fired ware is called biscuit ware",
+   "source": "https://en.wikipedia.org/wiki/Bottle_oven ; https://bottleoven.blogspot.com/p/firing-bottle-oven.html"
+  },
+  {
+   "claim": "About fifteen tons of coal (another source: 14 tons) to fire one bottle oven once",
+   "value": 15,
+   "source": "https://en.wikipedia.org/wiki/Bottle_oven ; https://bottleoven.blogspot.com/p/firing-bottle-oven.html"
+  },
+  {
+   "claim": "It is estimated there were once up to about 2,000 bottle ovens in the city (2,000 coal-fired ovens before the 1939-45 war per a council history); estimates vary, so spoken with 'reportedly' and 'about'",
+   "value": 2000,
+   "source": "https://bottleoven.blogspot.com/p/how-many.html ; https://thepotteries.org/walks/burgess/7.htm ; https://en.wikipedia.org/wiki/Bottle_oven"
+  },
+  {
+   "claim": "The smoke from the bottle ovens made the Potteries' skies famously dark",
+   "source": "https://en.wikipedia.org/wiki/Bottle_oven ; https://www.amusingplanet.com/2017/11/the-potteries-of-staffordshire.html"
+  },
+  {
+   "claim": "The Clean Air Act 1956 led to the end of coal-fired bottle ovens (firings had to cease within about seven years)",
+   "value": 1956,
+   "source": "https://en.wikipedia.org/wiki/Bottle_oven ; https://bottleoven.blogspot.com/p/how-many.html"
+  },
+  {
+   "claim": "About 47 bottle ovens still stand complete in Stoke-on-Trent (3 more partial; other counts give 46 or about 50); all are listed (protected) buildings",
+   "value": 47,
+   "source": "https://bottleoven.blogspot.com/p/how-many.html ; https://thepotteries.org/walks/burgess/7.htm ; https://historicengland.org.uk/listing/the-list/list-entry/1291067"
+  }
+ ]
+}

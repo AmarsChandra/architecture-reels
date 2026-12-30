@@ -29,8 +29,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const LAYCOL = [0x8a8270, 0x4a3a2a, 0x9a8c6e, 0x54422e, 0x8c8068, 0x4e3e2c, 0x968a6c];
 
   // ---------------- materials ----------------
-  const gTex = speckTex(11, '#7f9a5c', 1600, 0.045); gTex.repeat.set(700, 700);
-  const moundTex = speckTex(12, '#86a061', 900, 0.045, 128);
+  // blotchy grass: soft light/dark patches give the eye (and the motion metric) something to track
+  const blotchTex = (seed, base, n = 70, a = 0.16, size = 256) => { const r = rng(seed); return canvasTex(size, size, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < n; i++) { const x = r() * w, y = r() * h, rr = (0.04 + r() * 0.12) * w, dark = r() > 0.5, al = a * (0.5 + r() * 0.5);
+      for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, rr); gr.addColorStop(0, dark ? `rgba(40,60,20,${al})` : `rgba(235,245,200,${al})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x + dx - rr, y + dy - rr, 2 * rr, 2 * rr); } }
+    for (let i = 0; i < 900; i++) { g.fillStyle = r() > 0.5 ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,255,0.07)'; g.fillRect(r() * w, r() * h, 2 + r() * 3, 2 + r() * 3); } }); };
+  const gTex = blotchTex(11, '#7f9a5c', 90, 0.32); gTex.repeat.set(900, 450);
+  const moundTex = blotchTex(12, '#86a061', 80, 0.3);
   const planeCut = new THREE.Plane(V3(0, 0, -1), 1e4);
   const moundMat = new THREE.MeshStandardMaterial({ map: moundTex, roughness: 1, clippingPlanes: [planeCut] });
   const nbMat = new THREE.MeshStandardMaterial({ map: moundTex, roughness: 1 });
@@ -41,7 +46,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wallMat2 = new THREE.MeshStandardMaterial({ map: speckTex(22, '#8c7a66', 700, 0.06, 128), roughness: 1 });
   const darkMat = new THREE.MeshStandardMaterial({ color: 0x3a2e24, roughness: 1 });
   const waterTex = (seed, base) => { const r = rng(seed); return canvasTex(256, 256, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h);
-    for (let n = 0; n < 110; n++) { const x = r() * w, y = r() * h, l = 20 + r() * 50; g.strokeStyle = r() > 0.5 ? `rgba(235,245,250,${0.10 + r() * 0.1})` : `rgba(40,80,100,${0.08 + r() * 0.08})`; g.lineWidth = 2 + r() * 3;
+    for (let n = 0; n < 110; n++) { const x = r() * w, y = r() * h, l = 20 + r() * 50; g.strokeStyle = r() > 0.5 ? `rgba(235,245,250,${0.16 + r() * 0.12})` : `rgba(40,80,100,${0.13 + r() * 0.1})`; g.lineWidth = 2 + r() * 3;
       for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { g.beginPath(); g.moveTo(x + dx, y + dy); g.quadraticCurveTo(x + dx + l / 2, y + dy - 5, x + dx + l, y + dy); g.stroke(); } } }); };
   const lTex = waterTex(3, '#7ea4b0'); lTex.repeat.set(120, 120);
   const floodMat = new THREE.MeshStandardMaterial({ map: lTex, color: 0xffffff, roughness: 0.75, metalness: 0.0 });
@@ -58,8 +63,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   sea.rotation.x = -Math.PI / 2; sea.position.set(0, 0.04, SEA_Z - 10 - 1500); sea.receiveShadow = true; scene.add(sea);
   const foam = kit.box(scene, [6000, 0.05, 1.6], 0xeef0ea, [0, 0.03, SEA_Z - 11]);
   // clouds
-  { const cm = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xdde6ee, emissiveIntensity: 0.35, flatShading: true, fog: false }); const r = rng(97);
-    for (let n = 0; n < 46; n++) { const a = r() * Math.PI * 2, d = 380 + r() * 700, g = new THREE.Group(); g.position.set(d * Math.cos(a), 90 + r() * 110, d * Math.sin(a)); scene.add(g);
+  { const cm = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xd6dee8, emissiveIntensity: 0.4, flatShading: true, fog: false }); const r = rng(97);
+    for (let n = 0; n < 120; n++) { const a = r() * Math.PI * 2, d = 230 + r() * 650, g = new THREE.Group(); g.position.set(d * Math.cos(a), 55 + r() * 100 + d * 0.06, d * Math.sin(a)); scene.add(g);
       const k = 3 + Math.floor(r() * 3); for (let i = 0; i < k; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), cm); m.scale.set(26 + r() * 22, 9 + r() * 6, 18 + r() * 12); m.position.set((i - k / 2) * 24 + r() * 8, r() * 6, r() * 10); g.add(m); } } }
   const CREEKS = [
     [[-70, SEA_Z - 6], [-62, -90], [-74, -60], [-58, -30], [-66, 0], [-50, 30], [-56, 60], [-44, 100]],
@@ -73,7 +78,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- marsh tufts (low contrast), sea lavender ----------------
   const GEND = V3(-3, 0, 60);                  // Gus at the end, on the flat at the foot of the mound
-  const HOOK = [[-82, 100], [-72, 60], [-60, 20], [-50, -20], [-40, -66]];
+  const HOOK = [[-92, 140], [-82, 100], [-72, 60], [-60, 20], [-50, -20], [-40, -66]];
   const hookDist = (x, z) => { let m = 1e9; for (let i = 0; i < HOOK.length - 1; i++) { const [ax, az] = HOOK[i], [bx, bz] = HOOK[i + 1], dx = bx - ax, dz = bz - az, k = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)); m = Math.min(m, Math.hypot(x - ax - k * dx, z - az - k * dz)); } return m; };
   const tuftL = [];
   const rT = rng(17);
@@ -104,7 +109,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { g, hd, fleece, bald };
   };
   const flock = [];
-  { const P = [[-34, 64], [-30, 70], [-38, 72], [-22, 34], [-12, 38], [-18, 28], [20, 70], [26, 74], [-50, 20], [-46, 14]];
+  { const P = [[-34, 64], [-30, 70], [-38, 72], [-22, 34], [-12, 38], [-18, 28], [20, 70], [26, 74], [-50, 20], [-46, 14], [-86, 128], [-95, 122], [-84, 117], [-79, 108], [-90, 112], [-77, 95], [-88, 96]];
     P.forEach(([x, z], n) => { const s = mkSheep(scene); s.g.scale.setScalar(1.5); s.g.position.set(x, 0, z); s.g.rotation.y = n * 1.9; flock.push({ ...s, ph: n }); }); }
   const mkCow = (parent, col) => {
     const g = new THREE.Group(); parent.add(g);
@@ -344,7 +349,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t < T0(SN.first)) return lerp(1.1, -0.4, prog(t, T0(SN.mound), 0.8));
     if (t < T0(SN.layers)) return lerp(-0.3, 0.2, prog(t, T0(SN.first) + 0.3, 2.0, ease.out));
     if (t < T0(SN.cattle)) return -1;
-    if (t < T0(SN.dikes)) return lerp(-0.3, 0.9, prog(t, T0(SN.cattle) + 0.3, 2.6, ease.inOut));
+    if (t < T0(SN.dikes)) return lerp(-0.3, 0.9, prog(t, T0(SN.cattle) + 1.2, 2.2, ease.inOut));
     if (t < T0(SN.dig)) return lerp(0.9, -0.4, prog(t, T0(SN.dikes) + 0.3, 1.8, ease.inOut));
     return -1;
   };
@@ -458,7 +463,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const ta = T0(SN.cattle) - 0.2 + n * 0.45, u = clamp((t - ta) / 3.0);
       c.g.visible = t >= T0(SN.cattle) - 0.3 && t < T0(SN.salt) && u < 0.98;
       if (!c.g.visible) return;
-      const r = lerp(37 + n * 2.5, 15.2, ease.inOut(clamp(u / 0.8))), side = (n % 2 ? 1 : -1) * 0.35;
+      const r = lerp(28 + n * 1.5, 15.2, ease.inOut(clamp(u / 0.8))), side = (n % 2 ? 1 : -1) * 0.35;
       let x = r, z = side;
       if (u > 0.8) { const v = (u - 0.8) / 0.2; x = 15.2; z = side + 4.0 * v; }
       c.g.position.set(x, groundH(x, z, t), z);
@@ -553,7 +558,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cat = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal');
 
   const dir = withFollow(new Director(camera, { push: 0.12, drift: 0.16 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.5 : 1, hk = t < T0(1) ? 2.2 : 1.3; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) { cam.rotateZ(0.1 * Math.sin(t * 2.6)); cam.rotateY(0.2 * Math.sin(t * 4.3)); cam.rotateX(0.05 * Math.sin(t * 4.1)); } cam.updateMatrixWorld(); });
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.5 : 1, hk = t < T0(1) ? 3.3 : 2.8; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) { cam.rotateX(-0.2); cam.rotateZ(0.14 * Math.sin(t * 2.6)); cam.rotateY(0.28 * Math.sin(t * 4.3)); cam.rotateX(0.05 * Math.sin(t * 4.1)); } if (t < T0(SN.follow)) { cam.rotateZ(0.035 * Math.sin(t * 1.9)); if (!(t >= T0(SN.gag1) && t < T0(SN.tall))) cam.rotateX(-0.1); } cam.updateMatrixWorld(); });
   // waves, sods, rain (need the camera)
   dir.post.push((t, cam) => {
     // wave crests: on the sea during the hook, on the flood otherwise
@@ -589,8 +594,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
 
-  const hookPos = cat([[-82, 1.0, 100], [-72, 1.0, 60], [-60, 1.1, 20], [-50, 1.6, -20], [-40, 3.0, -66]]);
-  const hookLook = cat([[-72, 0.9, 60], [-60, 0.9, 20], [-50, 0.8, -20], [-40, 0.6, -66], [-34, 0.2, -135]]);
+  const hookPos = cat([[-92, 0.9, 140], [-82, 0.9, 100], [-72, 1.0, 60], [-60, 1.1, 20], [-50, 1.6, -20], [-40, 3.0, -66]]);
+  const hookLook = cat([[-82, 0.8, 100], [-72, 0.9, 60], [-60, 0.9, 20], [-50, 0.8, -20], [-40, 0.6, -66], [-34, 0.2, -135]]);
   const sweep = cat([[78, 3, 50], [58, 3.6, 36], [42, 6, 24]]);
   dir
     // S0 hook: skim low over the marsh toward the sea
@@ -612,7 +617,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S10 on the crown: rain fills the pond
     .follow(T0(10), (t, u) => { const k = ease.cruise(u), a = D2R(lerp(232, 218, k)), r = lerp(13, 10.5, k), y = curF ? curF(r) : 6; return { pos: [r * Math.cos(a), y + lerp(3.2, 2.4, k), r * Math.sin(a)], look: [PX, y + 0.2, PZ + 0.5] }; }, { fov: 60 })
     // S11-S12 Gus knits a scarf straight off a sheep
-    .follow(T0(11), (t, u) => { const k = ease.cruise(u), y = curF ? curF(7.5) : 6; return { pos: [GG.x + lerp(0.6, 0.3, k), y + lerp(0.85, 0.8, k), GG.z + lerp(3.0, 2.75, k)], look: [GG.x - 0.6, y + 0.32, GG.z - 0.2] }; }, { fov: 44 })
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u), y = curF ? curF(7.5) : 6; return { pos: [GG.x + lerp(0.7, 0.4, k), y + lerp(0.75, 0.7, k), GG.z + lerp(3.2, 2.9, k)], look: [GG.x - 0.45, y + 0.3, GG.z - 0.15] }; }, { fov: 32 })
     // S13 rise up the flank of the tallest terp
     .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-20, -12, k), lerp(2.6, 15, k), lerp(-52, -40, k)], look: [lerp(-8, -3, k), lerp(3, 8, k), lerp(-26, -12, k)] }; }, { fov: 60 })
     // S14 along the dike as it grows

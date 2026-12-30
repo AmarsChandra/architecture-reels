@@ -1,0 +1,90 @@
+{
+ "building": "The High Line",
+ "city": "New York City, USA (Manhattan's West Side)",
+ "architect": "not named in narration",
+ "year": "freight viaduct opened 1934; last train 1980; park's first section opened 2009",
+ "facts": [
+  {
+   "claim": "Street-level freight tracks on Tenth and Eleventh Avenues made the street dangerous and chaotic; men on horseback rode ahead of the trains as a warning",
+   "source": "https://en.wikipedia.org/wiki/Death_Avenue ; https://www.thehighline.org/blog/2021/10/28/the-history-of-death-avenue-2/"
+  },
+  {
+   "claim": "The elevated freight viaduct (the original High Line) opened in 1934 to take freight trains off the street",
+   "value": 1934,
+   "source": "https://en.wikipedia.org/wiki/High_Line ; https://www.nycgovparks.org/parks/the-high-line/history ; https://www.hmdb.org/m.asp?m=313085"
+  },
+  {
+   "claim": "The viaduct ran through the middle of blocks and connected directly to factories and warehouses, so trains could unload inside buildings",
+   "source": "https://www.thehighline.org/blog/2017/11/01/from-frozen-turkeys-to-park-visitors-a-history-of-what-the-high-line-carried/ ; https://en.wikipedia.org/wiki/High_Line"
+  },
+  {
+   "claim": "The structure stands about 30 feet above the street",
+   "value": 30,
+   "source": "https://www.hmdb.org/m.asp?m=313085 ; https://www.landscapeperformance.org/case-study-briefs/high-line"
+  },
+  {
+   "claim": "Height spoken as 'nine metres' (30 ft = 9.1 m)",
+   "value": 9,
+   "derived": true,
+   "source": "converted from 30 ft above"
+  },
+  {
+   "claim": "Growth of interstate trucking took freight away from the line; the last train ran in 1980",
+   "value": 1980,
+   "source": "https://en.wikipedia.org/wiki/High_Line ; https://www.thehighline.org/blog/2017/11/01/from-frozen-turkeys-to-park-visitors-a-history-of-what-the-high-line-carried/"
+  },
+  {
+   "claim": "After the trains stopped, a self-seeded landscape of grasses, wildflowers and trees grew on the tracks",
+   "source": "https://www.asla.org/2010awards/173.html ; https://www.landscapeperformance.org/case-study-briefs/high-line"
+  },
+  {
+   "claim": "Property owners lobbied for demolition; in 1999 local residents formed a group to push for preservation and reuse as a park",
+   "source": "https://en.wikipedia.org/wiki/High_Line ; https://www.nycgovparks.org/parks/the-high-line/history"
+  },
+  {
+   "claim": "During construction the rails were removed, mapped and tagged; the steel structure was restored and some rails were reinstalled in the planting beds",
+   "source": "https://www.wallpaper.com/lifestyle/high-line-timeline-a-monograph-of-diller-scofidio-and-renfros-transformation ; https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/high-line-new-york ; https://archilovers.com/projects/136798/high-line-section-3.html"
+  },
+  {
+   "claim": "Paving is a modular system of precast concrete planks with open joints and tapered ends that comb into the planting beds, blending path and planting",
+   "source": "https://www.asla.org/2010awards/173.html ; https://www.architizer.com/projects/high-line"
+  },
+  {
+   "claim": "Planting was inspired by and builds on the existing self-sown landscape",
+   "source": "https://www.asla.org/2010awards/173.html"
+  },
+  {
+   "claim": "Plant diversity reported at about 500 species and cultivars (counts vary by year; the park's 2025 report cites more than 720)",
+   "value": 500,
+   "source": "https://www.landscapeperformance.org/case-study-briefs/high-line ; https://www.wildflower.org/magazine/native-plants/walking-the-rails ; https://files.thehighline.org/pdf/2025_Nature_in_the_City.pdf"
+  },
+  {
+   "claim": "Over Tenth Avenue a sunken overlook has stepped wooden seating facing a large window onto the avenue traffic",
+   "source": "https://en.wikipedia.org/wiki/High_Line ; https://www.6sqft.com/the-high-lines-10th-avenue-square-closed-through-august-for-repairs/"
+  },
+  {
+   "claim": "Wooden chaise lounges on the sundeck sit on reinstalled tracks and can roll a short way",
+   "source": "https://en.wikipedia.org/wiki/High_Line ; https://www.architecturalrecord.com/articles/8195-high-line ; https://fastcompany.com/1291893/visiting-high-line-amazing-new-park-opens-manhattan"
+  },
+  {
+   "claim": "The park is 1.45 miles (2.33 km) long",
+   "value": 2.33,
+   "source": "https://en.wikipedia.org/wiki/High_Line"
+  },
+  {
+   "claim": "Length spoken as 'about two point three kilometres' (2.33 km rounded)",
+   "value": 2.3,
+   "derived": true,
+   "source": "rounded from 2.33 km above"
+  },
+  {
+   "claim": "First section opened in 2009; millions of visitors a year (over 2 million in the first year, about 8 million a year by 2019)",
+   "value": 2009,
+   "source": "https://en.wikipedia.org/wiki/High_Line ; https://www.npr.org/2009/06/09/105143854/abandoned-rail-line-gets-new-life-as-nyc-park"
+  },
+  {
+   "claim": "The 'High Line effect': cities worldwide have built or planned elevated parks inspired by it",
+   "source": "https://en.wikipedia.org/wiki/Elevated_park ; https://www.planetizen.com/node/86033"
+  }
+ ]
+}

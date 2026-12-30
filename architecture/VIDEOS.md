@@ -1,6 +1,6 @@
 # All videos
 
-582 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+583 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -476,6 +476,7 @@
 | [Sharp Centre for Design](videos/sharp-centre-for-design.mp4) | Toronto | 2004 | 70 s | [source](buildings/sharp-centre-for-design/) |
 | [The Shed](videos/the-shed-nyc.mp4) | New York | 2019 | 81 s | [source](buildings/the-shed-nyc/) |
 | [Shell Service Station](videos/shell-service-station.mp4) | Winston-Salem, North Carolina, USA | 1930 | 72 s | [source](buildings/shell-service-station/) |
+| [Shikumen (stone-gate) lane houses in lilong / longtang neighbourhoods](videos/shanghai-shikumen.mp4) | Shanghai, China | early wooden terrace versions from the 1850s; shikumen spread from the 1860s; peak of building in the 1920s-30s (exact start year not spoken beyond 'by the eighteen-sixties') | 82 s | [source](buildings/shanghai-shikumen/) |
 | [Shukhov Radio Tower (Shabolovka Tower)](videos/shukhov-tower.mp4) | Moscow | 1922 | 77 s | [source](buildings/shukhov-tower/) |
 | [Shushtar Historical Hydraulic System](videos/shushtar-water-mills.mp4) | Shushtar, Khuzestan, Iran | 3rd century AD (main works, credited) | 80 s | [source](buildings/shushtar-water-mills/) |
 | [Sigiriya rock fortress](videos/sigiriya.mp4) | Sigiriya, Matale District, Sri Lanka | 477-495 AD | 80 s | [source](buildings/sigiriya/) |

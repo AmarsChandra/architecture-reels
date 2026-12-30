@@ -1,0 +1,87 @@
+{
+ "slug": "high-line-nyc",
+ "title": "How the High Line was designed",
+ "sentences": [
+  {
+   "text": "Your brief: turn an abandoned railway, nine metres above New York, into a park.",
+   "visual": "fast low swoop along a rusty overgrown steel viaduct between brick warehouses, wild grass whipping past; 9 M UP label"
+  },
+  {
+   "text": "Rewind. Freight trains once rolled down the middle of a busy avenue.",
+   "visual": "street level: a freight train crawls down the avenue between cars and walkers; STREET TRAINS label"
+  },
+  {
+   "text": "Small problem: it was dangerous and chaotic, so horse riders trotted ahead as a warning.",
+   "visual": "a rider on a horse trots ahead of the locomotive, cars swerve, people scatter; CHAOS label"
+  },
+  {
+   "text": "Easy fix: in nineteen thirty-four, a steel viaduct lifted the trains above the street.",
+   "visual": "steel columns and girders rise out of the street and the train lifts onto the deck; 1934 label"
+  },
+  {
+   "text": "It ran straight through warehouses, so trains unloaded inside the buildings.",
+   "visual": "camera follows a train into a warehouse loading bay, crates slide off into the building; INTO THE BUILDING label"
+  },
+  {
+   "text": "Trouble is, trucks took over the freight, and the last train ran in nineteen eighty.",
+   "visual": "trucks stream along the avenue below, the last train rolls away and fades; LAST TRAIN 1980 label"
+  },
+  {
+   "text": "Then it sat abandoned, and wild grasses and flowers seeded themselves on the tracks.",
+   "visual": "grass tufts and wildflowers pop up between the rusty rails along the deck; SELF-SOWN label"
+  },
+  {
+   "text": "Many wanted it torn down, but neighbours pushed hard to save it.",
+   "visual": "a wrecking-ball crane swings toward the viaduct, a crowd gathers below and the crane backs off; SAVE IT label"
+  },
+  {
+   "text": "Naive version: pave it flat and add potted trees, but that buries the wild meadow.",
+   "visual": "a plain grey slab floods the deck burying the meadow, identical potted trees drop in; PLAIN PATH? then MEADOW GONE labels"
+  },
+  {
+   "text": "Here's the twist. Strip it to bare steel, then lay the old rails back as decoration.",
+   "visual": "the deck peels away to bare girders, then the rails slide back into place; RAILS RETURN label"
+  },
+  {
+   "text": "For the walkway: long precast concrete planks with tapered, comb-like ends.",
+   "visual": "pale concrete planks drop in one by one, their ends tapering into teeth; COMB PLANKS label"
+  },
+  {
+   "text": "Those teeth mesh into the planting beds, so path and plants blend together.",
+   "visual": "close low view: grasses grow up between the plank teeth, path and meadow interlock; PATH + PLANTS label"
+  },
+  {
+   "text": "The planting copies that wild growth: about five hundred kinds of plants.",
+   "visual": "grasses, flowers and small trees sprout along the beds in soft waves; ~500 PLANT KINDS label"
+  },
+  {
+   "text": "Now the fun part: a sunken overlook with a giant window onto the traffic.",
+   "visual": "the deck steps down into wooden tiers facing a big glass frame over the avenue, traffic flowing below; SUNKEN OVERLOOK label"
+  },
+  {
+   "text": "Further along, wooden loungers roll on short stretches of the old rails.",
+   "visual": "wooden chaise loungers glide a little way along the reinstalled rails; ROLLING LOUNGERS label"
+  },
+  {
+   "text": "Meanwhile, Gus settles into the overlook with a tiny remote to change the channel.",
+   "visual": "Gus hops onto the wooden step facing the window, points a tiny remote at it and clicks"
+  },
+  {
+   "text": "Every click, it's the same show: traffic crawling up the avenue.",
+   "visual": "click, click: the window frame flashes but the same traffic crawls past; bubble Worst car chase ever."
+  },
+  {
+   "text": "For the grand finale: about two point three kilometres long, and copied worldwide.",
+   "visual": "camera rises along the whole green line snaking between buildings; ~2.3 KM label"
+  },
+  {
+   "text": "And that, my friend, is how you design the High Line in New York.",
+   "visual": "golden hour sweep along the planted walkway between generic buildings, title THE HIGH LINE"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus standing on a plank of the walkway, three-quarter view, walkway receding behind, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

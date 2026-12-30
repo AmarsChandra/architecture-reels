@@ -1,0 +1,84 @@
+{
+ "slug": "stoke-bottle-ovens",
+ "title": "How the bottle ovens of Stoke-on-Trent were designed",
+ "sentences": [
+  {
+   "text": "Your brief: fire thousands of plates at once, using nothing but coal.",
+   "visual": "fast low rush across a cobbled yard at a glowing ring of fire-mouths, a tower of plates spinning up out of it; THOUSANDS OF PLATES label"
+  },
+  {
+   "text": "So you start simple: stack the plates around a small open fire.",
+   "visual": "a little open coal fire on the ground with plates leaning around it, flames flickering; OPEN FIRE? label"
+  },
+  {
+   "text": "Small problem. One side scorches, the other stays raw, and smoke smudges the glaze.",
+   "visual": "plates near the fire glow orange, far ones stay pale, dark smudges spread over them as smoke curls; UNEVEN HEAT + SOOT labels"
+  },
+  {
+   "text": "Easy fix: build a round brick oven, with fire-mouths all around its base.",
+   "visual": "a round brick oven rises in rings, small arched fire-mouths pop out around the base; FIRE-MOUTHS label"
+  },
+  {
+   "text": "Coal burns in every mouth, and the flames heat the ware from all sides.",
+   "visual": "cut-away oven: fires light one by one around the base, flame tongues climb the inner wall; HEAT FROM ALL SIDES label"
+  },
+  {
+   "text": "Trouble is, ash still spoils the pots, so each piece goes into a lidded clay box, called a saggar.",
+   "visual": "ash flecks drift onto a bare plate; then plates slide into a round clay box and a lid drops on; ASH! then SAGGAR labels"
+  },
+  {
+   "text": "Saggars stack into columns about a dozen high, over a thousand in one oven.",
+   "visual": "saggars pop up into columns filling the oven floor, camera rises along them; 12 HIGH then 1,000+ SAGGARS labels"
+  },
+  {
+   "text": "Then you brick up the doorway, called the clammins, leaving one little spyhole.",
+   "visual": "bricks fill the oven doorway course by course, one gap stays open; CLAMMINS + SPYHOLE labels",
+   "say": "Then you brick up the doorway, called the clammins, leaving one little spy-hole."
+  },
+  {
+   "text": "Here's the twist. Around the oven, you build a giant bottle-shaped brick shell, called a hovel.",
+   "visual": "a tall bottle-shaped hovel wraps up around the oven, narrowing into a neck; HOVEL label"
+  },
+  {
+   "text": "It works like a chimney, pulling air up through the fires, and it shelters the workers.",
+   "visual": "cut-away: air arrows stream into the fire-mouths and spiral up out of the neck, workers shovel under its shelter; CHIMNEY DRAUGHT label"
+  },
+  {
+   "text": "Now the fun part. Firemen shovel coal for two or three days, past twelve hundred degrees.",
+   "visual": "firemen with shovels feed glowing fire-mouths, a thermometer bar climbs past 1,200; 1,200°C+ label"
+  },
+  {
+   "text": "Then it cools slowly, for about two more days, before anyone unpacks it.",
+   "visual": "glow fades from orange to dull red, a day clock spins, the clammins bricks come down; SLOW COOL label"
+  },
+  {
+   "text": "Meanwhile, Gus hears the first round is the biscuit firing, and waits with a napkin.",
+   "visual": "Gus at the kiln doorway with a napkin tucked under his beak, rocking eagerly"
+  },
+  {
+   "text": "Out comes a plain, unglazed plate, and Gus is not impressed.",
+   "visual": "a worker sets a pale plate before Gus, he turns it over twice; bubble That's no biscuit!"
+  },
+  {
+   "text": "But each firing burned about fifteen tons of coal, and with reportedly two thousand ovens, the sky went famously dark.",
+   "visual": "a coal heap grows, then the view rises over a field of bottle ovens whose smoke merges into a dark low sky; 15 TONS then ~2,000 OVENS labels"
+  },
+  {
+   "text": "For the grand finale: the Clean Air Act of nineteen fifty-six ended coal firing.",
+   "visual": "smoke plumes thin and vanish, the sky turns blue; CLEAN AIR ACT 1956 label"
+  },
+  {
+   "text": "Today, only about forty-seven still stand, and every one is protected.",
+   "visual": "camera glides past a few surviving bottle ovens in a yard; 47 LEFT, PROTECTED labels"
+  },
+  {
+   "text": "And that, my friend, is how you design a bottle oven in Stoke-on-Trent.",
+   "visual": "golden hour orbit around a cluster of bottle ovens in a works yard, title BOTTLE OVENS"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a low yard wall, three-quarter view, bottle ovens and golden sky behind, camera gliding in; Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}
