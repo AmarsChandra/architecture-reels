@@ -272,6 +272,19 @@
       "status": "scheduled",
       "method": "youtube_studio",
       "video_id": "FCMPlgvf6EU"
+    },
+    "music-map:music-map/videos/a-tribe-called-quest-electric-relaxation.mp4": {
+      "channel": "music-map",
+      "channel_id": "UCb3aMCsyHU26-320pHs7lhg",
+      "path": "music-map/videos/a-tribe-called-quest-electric-relaxation.mp4",
+      "blob_sha": "d1e3683f988f977757522fea1a52dbab102870b0",
+      "size": 14122385,
+      "title": "A Tribe Called Quest — Electric Relaxation",
+      "publish_at": "2026-12-31T19:00:00Z",
+      "local_time": "2026-12-31T14:00:00-05:00",
+      "source_commit": "2b412a8e782f84d59a74a8db95ef8199c1c172c0",
+      "status": "uploading",
+      "method": "youtube_studio"
     }
   }
 }
