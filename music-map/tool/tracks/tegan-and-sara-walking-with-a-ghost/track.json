@@ -1,0 +1,23 @@
+{
+  "title": "Walking with a Ghost",
+  "artist": "Tegan and Sara",
+  "label": "Vapor",
+  "year": "2004",
+  "genre": "Indie Pop",
+  "country": "Canada",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/791000",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2004-09-14",
+  "target": [
+    922,
+    2944
+  ]
+}
