@@ -1,0 +1,24 @@
+{
+ "building": "Pixel Building",
+ "city": "Carlton, Melbourne, Australia",
+ "architect": "not named in the narration",
+ "year": 2010,
+ "facts": [
+  {"claim": "A small office building on the former brewery site in Carlton, Melbourne, completed in 2010 (spoken as 'two thousand and ten')", "value": 2010, "source": "https://www.architectureanddesign.com.au/projects/office-retail/pixel ; https://architizer.com/projects/pixel/"},
+  {"claim": "Four storeys ('four storeys', 'a modest four-level building')", "value": 4, "source": "https://www.eco-business.com/news/pixel-building/ ; https://trellis.net/article/australias-carbon-neutral-pixel-building-greenest-down-under/"},
+  {"claim": "Problem: a small office on a tight site in a hot Australian summer; goal was Australia's first carbon-neutral office building, generating its own power on site", "source": "https://trellis.net/article/australias-carbon-neutral-pixel-building-greenest-down-under/ ; https://www.fmlink.com/pixel-by-grocon-is-the-first-carbon-neutral-office-building-in-australia/"},
+  {"claim": "Designed to be water balanced: with Melbourne's 1999-2009 average rainfall it is self-sustaining for water; it could disconnect from mains water for all amenity needs", "source": "https://www.integralgroup.com/projects/pixel-building/ ; https://www.eco-business.com/news/pixel-building/"},
+  {"claim": "Solution: a colourful facade of fixed shading panels ('pixels') cut from recycled aluminium, placed at different angles to minimise heat gain while allowing maximum daylight, shade, views and glare control; refined with 3D sun-shade modelling", "source": "https://www.indesignlive.com/projects/pixel-building-by-grocon ; https://www.architectureanddesign.com.au/projects/office-retail/pixel"},
+  {"claim": "General solar geometry used in the explanation: in Melbourne the summer sun is high and the winter sun low, so fixed shades over glazing block high summer sun and admit low winter sun", "source": "https://www.yourhome.gov.au/passive-design/shading"},
+  {"claim": "Designed for 100% daylight penetration into the office space, allowing screen work without blinds on the windows", "value": 100, "source": "https://www.eco-business.com/news/pixel-building/ ; https://www.indesignlive.com/projects/pixel-building-by-grocon"},
+  {"claim": "Three vertical-axis wind turbines on the roof (they rotate around an upright pole)", "value": 3, "source": "https://csrwire.com/press-release/new-wind-turbines-at-pixel-revealed/"},
+  {"claim": "Roof also carries photovoltaic (solar) panels", "source": "https://trellis.net/article/australias-carbon-neutral-pixel-building-greenest-down-under/ ; https://www.integralgroup.com/projects/pixel-building/"},
+  {"claim": "Roof planted with native grasses that collect and filter rainwater; rainwater is stored in tanks and treated to potable (drinking) water standard", "source": "https://www.eco-business.com/news/pixel-building/ ; https://www.slideshare.net/ArtiSingh45/hi-tech-105538381"},
+  {"claim": "Vacuum toilets use about one litre per flush versus six litres for a standard system", "value": 1, "source": "https://water360.com.au/?p=10470 ; https://trendsideas.com/stories/precious-water"},
+  {"claim": "Standard flush comparison: six litres", "value": 6, "source": "https://water360.com.au/?p=10470"},
+  {"claim": "An anaerobic digester extracts methane (gas) from toilet and kitchen waste, used to heat water for the building (sources vary: hot water system / showers)", "source": "https://www.eco-business.com/news/pixel-building/ ; https://trendsideas.com/stories/precious-water"},
+  {"claim": "Achieved the highest green-building rating score ever awarded in Australia at the time: a perfect 100 points plus 5 innovation points, 105 in total (spoken generically as 'a record green score of a hundred and five points'; rating system not named)", "value": 105, "source": "https://csrwire.com/press-release/pixel-gains-highest-green-star-score-ever/ ; https://architectureanddesign.com.au/news/industry-news/pixel-receives-the-highest-environmental-rating-in"},
+  {"claim": "Five bonus innovation points on top of the perfect 100", "value": 5, "source": "https://www.eco-business.com/news/pixel-building/"},
+  {"claim": "Floor area about 1,000-1,100 square metres (sources differ); not spoken", "source": "https://thefifthestate.com.au/articles/1872/ ; https://www.apartments.com.au/news/days-of-future-past-cub-site-carlton"}
+ ]
+}

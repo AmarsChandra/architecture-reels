@@ -493,7 +493,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       { const bb = Math.max(0, Math.sin(t * 7)) * 0.12; headParts.forEach(o => (o.m.position.x = o.x0 + bb)); }
     }
     bubNext.visible = false;
-    if (t >= T0(19) + 0.35) { camera.updateMatrixWorld(); const cr = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0); bubNext.position.copy(gusF.position).addScaledVector(cr, 0.85).add(new THREE.Vector3(0, 1.0, 0)); kit.popScale(bubNext, prog(t, T0(19) + 0.35, 0.45, ease.back)); }
+    if (t >= T0(19) + 0.35) { camera.updateMatrixWorld(); const cr = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0); bubNext.position.copy(gusF.position).addScaledVector(cr, 0.9).add(new THREE.Vector3(0, 0.8, 0)); kit.popScale(bubNext, prog(t, T0(19) + 0.35, 0.45, ease.back)); }
     birds.forEach(({ g: bg, n }) => { bg.visible = t >= T0(19) - 0.1; if (!bg.visible) return; const tt = t - T0(19); bg.position.set(EX - 40 + tt * 5 + n * 4, EY + 16 + (n % 3) * 2 + Math.sin(tt * 2 + n) * 0.4, EZ + 40 + n * 3); bg.rotation.y = -0.3; bg.children.forEach(c => { if (c.userData.sd) c.rotation.x = c.userData.sd * Math.sin(tt * 9 + n) * 0.6; }); });
 
     // HUD

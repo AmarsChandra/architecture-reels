@@ -164,7 +164,7 @@ export function fieldTex(seed = 7) {
 
 // ---------- stepped platform mound ----------
 // tiers: list of {w, d, h}; returns {group, tiers:[mesh], top}. Front (stair) faces +z.
-export function steppedMound(parent, { w, d, tiers = 5, h = 4, inset = 5, stoneMat, topMat, stairW = 0, stairMat }) {
+export function steppedMound(parent, { w, d, tiers = 5, h = 4, inset = 5, stoneMat, topMat, stairW = 0, stairMat, riserMat }) {
   const g = new THREE.Group(); parent.add(g);
   const meshes = []; let y = 0;
   for (let k = 0; k < tiers; k++) {
@@ -174,11 +174,10 @@ export function steppedMound(parent, { w, d, tiers = 5, h = 4, inset = 5, stoneM
     m.position.set(0, y + h / 2, 0); m.castShadow = m.receiveShadow = true; g.add(m); meshes.push(m); y += h;
   }
   const stairs = [];
-  if (stairW > 0) {   // a straight flight up the front, one step block per 0.5 m
-    const n = Math.round(y / 0.5);
-    const z0 = d / 2 + 2, z1 = d / 2 - inset * (meshes.length - 1) - 0.5;
-    for (let s = 0; s < n; s++) { const zz = z0 + (z1 - z0) * (s / n), hh = (s + 1) * 0.5;
-      const m = new THREE.Mesh(wgeo(stairW, hh, Math.abs(z1 - z0) / n + 0.05, 4), stairMat); m.position.set(0, hh / 2, zz); m.receiveShadow = true; m.castShadow = true; g.add(m); stairs.push(m); }
+  if (stairW > 0) {   // a straight flight up the front whose nosing line touches every terrace edge
+    const n = Math.round(y / 0.5), z0 = d / 2 + inset, run = 0.5 * inset / h;
+    for (let s = 0; s < n; s++) { const hh = (s + 1) * 0.5, zz = z0 - (s + 0.5) * run;
+      const m = new THREE.Mesh(wgeo(stairW, hh, run + 0.02, 4), [stairMat, stairMat, stairMat, stairMat, riserMat || stairMat, stairMat]); m.position.set(0, hh / 2, zz); m.receiveShadow = true; m.castShadow = true; g.add(m); stairs.push(m); }
   }
   g.userData = { meshes, stairs, height: y };
   return g;

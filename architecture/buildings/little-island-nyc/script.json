@@ -1,21 +1,71 @@
-{"slug":"little-island-nyc","title":"How Little Island was designed","sentences":[
- {"text":"Your brief: a new park on the Hudson River, right where an old pier rotted down to stumps.","visual":"fast low skim between rotten wooden stumps sticking out of the river, Manhattan skyline ahead, ferry passing"},
- {"text":"So you start simple, with a big flat slab of concrete bolted over the water like any other pier.","visual":"flat grey slab slams down over the stumps; plain, boring; people standing on it"},
- {"text":"Small problem: those old wooden stumps have become a protected home for fish.","visual":"slab gone; camera at water level among stumps, fish swimming between them; PROTECTED HABITAT label"},
- {"text":"Cover them with one giant slab, and the whole nursery underneath goes dark.","visual":"slab slides back over, shadow falls on stumps, fish scatter; label NO LIGHT"},
- {"text":"Here's the twist: instead of a slab, you plant a forest of giant concrete tulips.","visual":"one tulip pot rises from the water on its column, petals open"},
- {"text":"One hundred and thirty two pots, each one standing on its very own pile, right between the old stumps.","visual":"orbit: rows of pots pop up among the stumps; 132 POTS counter"},
- {"text":"Trouble is, the riverbed is soft mud, so every pile is driven down to rock, as much as two hundred feet below the water.","visual":"x-ray cutaway below the waterline: pile plunges through mud layers to rock; 200 FT label"},
- {"text":"Over two hundred and fifty concrete piles go in, and crews may only work in the river from May to November.","visual":"pile driver barge hammering piles, piles appear across the site; MAY TO NOV label"},
- {"text":"But you can't exactly pour a giant tulip in the middle of a river.","visual":"concrete mixer truck on the slab-less pier edge, pours into water; splash; label NOPE"},
- {"text":"Easy fix: you cast every pot in pieces, four to six concrete petals each, at a plant far upstream.","visual":"precast yard: petals lift and click together around a column head"},
- {"text":"Then barges float them down the Hudson, four pots at a time, and a floating crane sets each one on its pile.","visual":"barge with four pots sails, crane lifts a pot onto a pile"},
- {"text":"Now the fun part: you set every pot at a different height.","visual":"pots rise and sink to different levels, surface starts to undulate"},
- {"text":"They range from about fifteen to sixty two feet above the water, so the park rolls up and down like hills.","visual":"camera glides along the rolling top surface; 15 FT and 62 FT labels"},
- {"text":"You tip one corner up high, which also lets sunlight slip underneath to the fish below.","visual":"under the lifted corner, sun beams reach the water and stumps, fish glint"},
- {"text":"Fill the pots with soil, and you get lawns, trees, winding paths, and an amphitheatre with nearly seven hundred seats.","visual":"green lawns, trees pop up, paths, amphitheatre bowl with people sitting; 700 SEATS label"},
- {"text":"Meanwhile, Gus plays whack a mole with a fish that keeps popping up between the old stumps, and loses every single round.","visual":"Gus on a stump with a tiny foam mallet, fish pops up behind him, then elsewhere; bubble Rigged!"},
- {"text":"For the grand finale, the whole thing covers almost two and a half acres, and it opened in twenty twenty one.","visual":"aerial orbit of the full park on its pots; 2.4 ACRES and 2021 labels"},
- {"text":"And that, my friend, is how you design Little Island in New York City.","visual":"golden hour hero orbit, title LITTLE ISLAND"},
- {"text":"Follow, and Gus picks the next building.","visual":"Gus on the rim of a pot, three-quarter view, camera alongside, Next? bubble","say":"Follow! ... ... ... And Gus... ... picks... ... the next... ... building."}
-]}
+{
+ "slug": "little-island-nyc",
+ "title": "How Little Island was designed",
+ "sentences": [
+  {
+   "text": "Your brief: a new park on the Hudson River, where an old pier rotted down to stumps.",
+   "visual": "fast low skim between rotten wooden stumps sticking out of the river, Manhattan skyline ahead, ferry passing"
+  },
+  {
+   "text": "So you start simple: one big flat concrete slab over the water, like any other pier.",
+   "visual": "flat grey slab slams down over the stumps; plain, boring; people standing on it"
+  },
+  {
+   "text": "Small problem: those old stumps are a protected home for fish, and a giant slab would leave them in the dark.",
+   "visual": "camera at water level among stumps, fish swimming; PROTECTED HABITAT label; slab slides over and shadow falls, fish scatter; NO LIGHT label"
+  },
+  {
+   "text": "Here's the twist: instead of a slab, you plant a forest of giant concrete tulips.",
+   "visual": "one tulip pot rises from the water on its column, petals open"
+  },
+  {
+   "text": "One hundred and thirty two pots, each on its own pile, right between the old stumps.",
+   "visual": "orbit: rows of pots pop up among the stumps; 132 POTS counter"
+  },
+  {
+   "text": "Trouble is, the riverbed is soft mud, so each pile goes down to rock, up to two hundred feet deep.",
+   "visual": "x-ray cutaway below the waterline: pile plunges through mud layers to rock; 200 FT label"
+  },
+  {
+   "text": "Over two hundred and fifty piles, driven only from May to November.",
+   "visual": "pile driver barge hammering piles, piles appear across the site; MAY TO NOV label"
+  },
+  {
+   "text": "But you can't pour tulips in a river, so you cast each pot upstream from four to six concrete petals.",
+   "visual": "precast yard by the river: petals lift and click together around a column head"
+  },
+  {
+   "text": "Barges float them down the Hudson four at a time, and a floating crane sets each one on its pile.",
+   "visual": "barge with four pots sails, crane lifts a pot onto a pile"
+  },
+  {
+   "text": "Now the fun part: every pot sits at its own height, from about fifteen to sixty two feet above the water.",
+   "visual": "pots rise and sink to different levels, surface undulates; 15 FT and 62 FT labels"
+  },
+  {
+   "text": "So the park rolls like hills, and one corner tips up high to let sunlight reach the fish.",
+   "visual": "glide along the rolling surface, then under the lifted corner: sun beams on water and stumps, fish glint"
+  },
+  {
+   "text": "Fill the pots with soil for lawns, trees, and an amphitheatre with nearly seven hundred seats.",
+   "visual": "green lawns, trees pop up, paths, amphitheatre bowl with people sitting; 700 SEATS label"
+  },
+  {
+   "text": "Meanwhile, Gus plays whack a mole with a fish popping up between the stumps, and loses every round.",
+   "visual": "Gus on a stump with a tiny foam mallet, fish pops up behind him, then elsewhere; bubble Rigged!"
+  },
+  {
+   "text": "For the grand finale: almost two and a half acres of park, opened in twenty twenty one.",
+   "visual": "aerial orbit of the full park on its pots; 2.4 ACRES and 2021 labels"
+  },
+  {
+   "text": "And that, my friend, is how you design Little Island in New York City.",
+   "visual": "golden hour hero orbit, title LITTLE ISLAND"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the rim of a pot, three-quarter view, camera alongside, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}
