@@ -1,0 +1,23 @@
+{
+  "title": "State Of Mind",
+  "artist": "Raul Midón",
+  "label": "Manhattan",
+  "year": "2005",
+  "genre": "Soul",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3299835",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2005-06-07",
+  "target": [
+    7286,
+    1914
+  ]
+}
