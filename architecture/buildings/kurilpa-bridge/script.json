@@ -1,0 +1,86 @@
+{
+ "slug": "kurilpa-bridge",
+ "title": "How Kurilpa Bridge was designed",
+ "sentences": [
+  {
+   "text": "Your brief: a walking and cycling bridge over the Brisbane River that looks almost weightless.",
+   "visual": "fast low swoop along the river between leaning steel masts and cables, city towers ahead, ferry passing"
+  },
+  {
+   "text": "So you start simple: a fat concrete beam on chunky piers, like a highway overpass.",
+   "visual": "heavy grey beam slams down on thick piers across the river; cyclists on it; BORING? label"
+  },
+  {
+   "text": "Small problem: boats need a wide channel, so the middle span must stretch one hundred and twenty eight metres.",
+   "visual": "ferry pushes toward the middle pier; piers slide apart; 128 M span arrow"
+  },
+  {
+   "text": "Here's the twist: you borrow a sculptor's trick called tensegrity.",
+   "visual": "beam vanishes; floating sticks and lines draw themselves in the air; TENSEGRITY label",
+   "say": "Here's the twist: you borrow a sculptor's trick called ten-SEG-rity."
+  },
+  {
+   "text": "Picture a few sticks that can only push, and a few cables that can only pull.",
+   "visual": "demo model on a table on the riverbank: red PUSH arrows on sticks, blue PULL on cables"
+  },
+  {
+   "text": "Balance them right, and no stick touches another; they hang in a web of tight cables.",
+   "visual": "model sticks lift and settle into a floating prism, rubber bands snap tight; NO TOUCHING label"
+  },
+  {
+   "text": "Now scale it up: twenty steel masts leaning every which way, like a frozen cat's cradle.",
+   "visual": "masts pop up one by one along the bridge, leaning at all angles; 20 MASTS label"
+  },
+  {
+   "text": "The tallest of them stand roughly thirty metres high, and not one stands up straight.",
+   "visual": "vertical camera climb up the tallest mast; about 30 M label"
+  },
+  {
+   "text": "Trouble is, a mast leaning like that wants to topple into the river.",
+   "visual": "one mast wobbles and tips; WOBBLE label"
+  },
+  {
+   "text": "Easy fix: eighty main cables grab the deck, and two hundred and fifty two thinner ones tie it together.",
+   "visual": "cables draw from mast tips to deck, then thin web lines; 80 + 252 CABLES counter"
+  },
+  {
+   "text": "But the cleverest bits are sideways spars that float beyond the edges, touching only cables.",
+   "visual": "close on a horizontal spar hanging in the cable web beside the deck; FLOATING SPAR label"
+  },
+  {
+   "text": "Meanwhile, Gus pinches one straw from the demo model for his nest, and it all flops flat.",
+   "visual": "Gus at the riverside table tugs a straw out of the model, model collapses into a heap"
+  },
+  {
+   "text": "He jams it back, it springs up again, and he gazes skyward like nothing happened.",
+   "visual": "Gus pushes the straw back, model pops up; bubble Nobody saw that."
+  },
+  {
+   "text": "Now the fun part: a canopy of shade panels hovers over the deck on its own little sticks and cables.",
+   "visual": "canopy panels fly in and hang over the deck, shadows dapple walkers and cyclists; SHADE label"
+  },
+  {
+   "text": "After dark, LED lights wash the masts in colour, largely powered by eighty four solar panels.",
+   "visual": "night glow on masts, colours cycle; 84 SOLAR PANELS label",
+   "say": "After dark, L E D lights wash the masts in colour, largely powered by eighty four solar panels."
+  },
+  {
+   "text": "For the grand finale: about four hundred and seventy metres of bridge, opened in two thousand and nine.",
+   "visual": "long fly-along over the whole bridge, cyclists streaming; 470 M and 2009 labels"
+  },
+  {
+   "text": "It's billed as the world's largest tensegrity bridge, though only part is pure tensegrity.",
+   "visual": "rise up past masts to the city skyline; WORLD'S LARGEST label",
+   "say": "It's billed as the world's largest ten-SEG-rity bridge, though only part is pure ten-SEG-rity."
+  },
+  {
+   "text": "And that, my friend, is how you design Kurilpa Bridge in Brisbane.",
+   "visual": "golden hour hero move through masts, title KURILPA BRIDGE"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the deck rail, three-quarter view, camera alongside, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

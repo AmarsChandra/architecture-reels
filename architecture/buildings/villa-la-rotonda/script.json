@@ -1,0 +1,85 @@
+{
+ "slug": "villa-la-rotonda",
+ "title": "How Villa La Rotonda was designed",
+ "sentences": [
+  {
+   "text": "Your brief: build a hilltop house outside Vicenza, with great views in every direction.",
+   "say": "Your brief: build a hilltop house outside vee-CHEN-zah, with great views in every direction.",
+   "visual": "hook: fast low rush up the hillside between vines and cypresses onto the empty hilltop, view opens; label VIEWS ALL ROUND"
+  },
+  {
+   "text": "It's fifteen sixty seven, you're Palladio, and your hill overlooks a river, a city and farms.",
+   "visual": "orbit over the empty hilltop: river with a boat, the city, fields; label 1567"
+  },
+  {
+   "text": "So you start simple: a normal house, with one grand porch facing the road.",
+   "visual": "plain block house pops up with one columned porch facing the road; carts on the road"
+  },
+  {
+   "text": "Small problem: the best hills are behind it, and the back windows face a woodpile.",
+   "visual": "camera swings round to the back: plain wall, woodpile, hills beyond; label THE BACK"
+  },
+  {
+   "text": "Easy fix: give the back a porch too, so now it has two fronts.",
+   "visual": "back porch builds: stairs step by step, columns pop, pediment drops; label 2 FRONTS"
+  },
+  {
+   "text": "But the sides still miss out, so you add a third porch, then a fourth.",
+   "visual": "high orbit: side porches pop on one after the other; labels 3, 4"
+  },
+  {
+   "text": "Now it's a perfect square, with the same columned porch on all four sides.",
+   "visual": "crane up to a near top-down view: square plus four identical porches; label 4 IDENTICAL FRONTS"
+  },
+  {
+   "text": "Each porch gets six columns and a wide staircase, like a little temple front.",
+   "visual": "close dolly along the colonnade, columns light up one by one; label 6 COLUMNS"
+  },
+  {
+   "text": "Trouble is, with four fronts there's no back, so where do all the rooms meet?",
+   "visual": "roof lifts off, top view into the plan of rooms; question mark"
+  },
+  {
+   "text": "Here's the twist: in the middle you put a round hall, lit from a dome above.",
+   "visual": "round hall rises in the middle, dome lowers over it with light from above; label ROUND HALL"
+  },
+  {
+   "text": "Four passages run from the hall to the porches, so you see right through the house.",
+   "visual": "camera swoops down into the hall and flies out along a passage, through the porch columns to the hills"
+  },
+  {
+   "text": "But squared to the compass, one face sits in shadow almost all day.",
+   "visual": "sun sweeps east to west across the sky, the north face stays dark; compass arrow on lawn"
+  },
+  {
+   "text": "So you turn the square forty five degrees, corners to the compass, and every side gets sun.",
+   "visual": "house turns 45 degrees on the hilltop, sun sweeps again and each face lights in turn; label 45 deg"
+  },
+  {
+   "text": "Gus lays out a welcome mat, then spots three more staircases and waddles off for more mats.",
+   "visual": "Gus unrolls a WELCOME mat at the foot of the stairs, camera reveals the next staircase, bubble Three more?!, Gus waddles off"
+  },
+  {
+   "text": "Now the fun part: every porch frames its own view, near fields here, far hills there.",
+   "visual": "camera slides between porch columns looking out at fields, then at distant hills"
+  },
+  {
+   "text": "For the grand finale, a low dome crowns the hall, so it looks the same from every road.",
+   "visual": "golden light; crane up the drum to the low dome and lantern; label SAME FROM EVERY SIDE"
+  },
+  {
+   "text": "It became one of the most copied houses ever, with lookalikes all over the world.",
+   "visual": "wide: small porch-and-dome houses pop up on distant hills around the villa"
+  },
+  {
+   "text": "And that, my friend, is how you design Villa La Rotonda in Vicenza.",
+   "say": "And that, my friend, is how you design Villa La Roh-TON-dah in vee-CHEN-zah.",
+   "visual": "golden hour hero orbit over the villa on its hill, title VILLA LA ROTONDA"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on the lawn by the front steps, columns behind, camera slides alongside, Next? bubble"
+  }
+ ]
+}

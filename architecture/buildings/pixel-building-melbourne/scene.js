@@ -347,12 +347,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (let x = -180; x < 180; x += 9) { if (tr() > 0.85) continue; treeList.push([x + tr() * 2, 0.06, STREETZ1 + 2.2, 0.75 + tr() * 0.25]); }
     treeList.push([-13.5, 0.06, 11.5, 0.8], [13.8, 0.06, 12.4, 0.8], [27, 0.06, -9, 0.9], [-16, 0.06, -10, 0.9]);
     // park trees around the section model
-    for (let n = 0; n < 40; n++) { const a = tr() * 6.28, d = 22 + tr() * 50; const x = DX + 10 + Math.cos(a) * d, z = Math.sin(a) * d; if (x < DX + 8 && Math.abs(z) < 30) continue; treeList.push([x, 0, z, 0.9 + tr() * 0.4]); } }
+    for (let n = 0; n < 110; n++) { const a = tr() * 6.28, d = 16 + tr() * 50; const x = DX + 10 + Math.cos(a) * d, z = Math.sin(a) * d; if (x < DX + 8 && Math.abs(z) < 30) continue; treeList.push([x, 0, z, 0.9 + tr() * 0.4]); } }
   // the section model sits in a small park
   flat(140, 140, DX + 30, 0, kit.mat(0x9ccf7a, { roughness: 1 }), 0.02);
 
   // ---------------- Gus (S15) on the roof, and the ending Gus ----------------
   const GZ = -HD + 2.0, GY = RT + 0.06;
+  const gusHop = t => prog(t, wGreen - 0.45, 0.8, ease.inOut), gusX = t => lerp(-6.6, -4.2, gusHop(t));
   const gus = kit.pigeon(scene, 0.85); gus.visible = false;
   const gusWings = gus.children.filter(c => c.isGroup);
   const keyed = gus.children.filter(c => c.isGroup || (c.isMesh && ((c.geometry.type === 'SphereGeometry' && c.geometry.parameters.radius > 0.1) || c.geometry.type === 'BoxGeometry')));
@@ -483,8 +484,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     recLight.visible = Math.sin(t * 6) > 0;
     wSun.rotation.z = t * 0.6; wSun.position.y = RT + 2.3 + 0.08 * Math.sin(t * 2);
     if (gOn) {
-      const x0 = -6.6, x1 = -4.2, hop = prog(t, wGreen - 0.45, 0.8, ease.inOut);
-      const gx = lerp(x0, x1, hop), gy = GY + Math.sin(hop * Math.PI) * 0.55;
+      const hop = gusHop(t);
+      const gx = gusX(t), gy = GY + Math.sin(hop * Math.PI) * 0.55;
       const face = -Math.PI / 2 + (hop > 0 && hop < 1 ? 0.6 : 0.45) + 0.1 * Math.sin(t * 2);
       gus.position.set(gx, gy, GZ); gus.rotation.set(0, face, 0);
       // pointer waves at the little sun
@@ -550,15 +551,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S3 fins flip on: arc across the facade
   F(T0(3), (t, u) => { const a = lerp(-0.75, 0.05, ease.inOut(u) * 0.6 + u * 0.4), r = lerp(27, 22, u); return { pos: [Math.sin(a) * r, 4 + 6 * u, Math.cos(a) * r], look: [0, 7.5, 0] }; }, 54);
   // S4 close track along the north fins
-  F(T0(4), (t, u) => { const x = lerp(-11, 7, u); return { pos: [x, 6.0 + 2.0 * u, HD + 6.6], look: [x + 3.5, 6.6 + 1.2 * u, HD] }; }, 52);
+  F(T0(4), (t, u) => { const x = lerp(-6, 3, u); return { pos: [x, 6.0 + 1.5 * u, HD + 8.8], look: [x + 3.0, 6.6 + 1.0 * u, HD] }; }, 54);
   // S5 section model, summer
-  F(T0(5), (t, u) => ({ pos: [DX - 13.5 + 2 * u, 7.2 + 0.8 * u, 4.2 - 2.0 * u], look: [DX, 8.0 + 0.4 * u, 0.6] }), 58);
+  F(T0(5), (t, u) => { const a = lerp(-0.12, 0.3, u), R = lerp(14, 12, u); return { pos: [DX - R * Math.cos(a), 6.8 + 1.6 * u, 0.6 + R * Math.sin(a)], look: [DX, 8.2, 0.6] }; }, 58);
   // S6 section model, winter (lower angle, sun to the right)
-  F(T0(6), (t, u) => ({ pos: [DX - 13.5 + 1.5 * u, 6.0 + 0.4 * u, 0.0 + 2.5 * u], look: [DX, 6.2, 2.9] }), 62);
+  F(T0(6), (t, u) => { const a = lerp(0.35, -0.15, u), R = lerp(13.5, 12.5, u); return { pos: [DX - R * Math.cos(a), 6.6 - 0.9 * u, 2.9 + R * Math.sin(a)], look: [DX, 6.2, 2.9] }; }, 62);
   // S7 into the gloomy room
-  F(T0(7), (t, u) => ({ pos: [DX - 11 + 2 * u, 5.6 - 0.3 * u, -0.5 - 2.2 * u], look: [DX, 5.0, -3.0 - 0.4 * u] }), 52);
+  F(T0(7), (t, u) => { const a = lerp(-0.45, 0.05, u), R = lerp(10.5, 9.2, u); return { pos: [DX - R * Math.cos(a), 5.8 - 0.3 * u, -3.2 + R * Math.sin(a)], look: [DX, 5.0, -3.2] }; }, 54);
   // S8 daylight bounces in
-  F(T0(8), (t, u) => ({ pos: [DX - 13 + 2 * u, 6.4, 2.8 - 2.0 * u], look: [DX, 5.4, -2.0] }), 56);
+  F(T0(8), (t, u) => { const a = lerp(0.5, 0.0, u), R = lerp(12, 10.5, u); return { pos: [DX - R * Math.cos(a), 6.8 - 0.8 * u, -2.0 + R * Math.sin(a)], look: [DX, 5.4, -2.0] }; }, 56);
   // S9 rise up the facade to the roof
   F(T0(9), (t, u) => { const k = 0.5 * u + 0.5 * ease.inOut(u), y = lerp(2.5, RT + 6.5, k); return { pos: [7 - 4 * u, y, HD + 11 - 1.5 * u], look: [0, y - 0.5 - 2 * k, 0] }; }, 54);
   // S10 turbines and solar
@@ -567,12 +568,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   F(T0(11), (t, u) => ({ pos: [-12.2 + 2.0 * u, RT + 7.0 - 1.0 * u, 11.5 - 2.5 * u], look: [-4.4, RT + 1.6, 0.6 - 0.8 * u] }), 54);
   // S12 tank, then S13 jugs (one shot)
   F(T0(12), (t, u) => { const k = sm(0.38, 0.62, u);
-    const p0 = [11.8 + 1.4 * u, 3.6, 4.2 + 0.4 * u], p1 = [20.4 + 1.0 * u, 3.0, 1.0 - 0.3 * u]; const l0 = [TK[0], 2.0, TK[1] + 0.6], l1 = [21.4, 1.3, -3.4];
+    const p0 = [10.8 + 3.0 * u, 3.6 + 1.0 * u, 5.5 - 2.0 * u], p1 = [19.2 + 2.6 * u, 3.0, 1.4 - 0.8 * u]; const l0 = [TK[0], 2.0, TK[1] + 0.6], l1 = [21.4, 1.3, -3.4];
     const pos = p0.map((v, i) => lerp(v, p1[i], k) + (i === 1 ? 1.4 * Math.sin(k * Math.PI) : 0)), look = l0.map((v, i) => lerp(v, l1[i], k)); return { pos, look }; }, 54);
   // S14 digester and heater
-  F(T0(14), (t, u) => ({ pos: [25.5 - 2 * u, 3.4 + 0.6 * u, 10.5 - 1.2 * u], look: [18.8, 1.8, 4.0] }), 54);
+  F(T0(14), (t, u) => ({ pos: [26.5 - 4 * u, 3.2 + 1.2 * u, 11 - 2.5 * u], look: [18.8 + 0.8 * u, 1.8, 4.0] }), 54);
   // S15 Gus on the roof in front of the boards
-  F(T0(15), (t, u) => ({ pos: [-5.8 + 1.2 * u, RT + 1.75 - 0.1 * u, -1.0 - 0.5 * u], look: [-6.0 + 1.6 * u, RT + 1.0, GZ - 0.6] }), 52);
+  F(T0(15), (t, u) => { const cx = lerp(-6.4, -4.4, sm(0, 1, (t - wGreen + 0.6) / 1.2)), a = lerp(-0.3, 0.3, u), R = lerp(3.6, 3.3, u); return { pos: [cx + R * Math.sin(a), RT + 1.6, GZ + R * Math.cos(a)], look: [cx, RT + 1.0, GZ - 0.3] }; }, 52);
   // S16-S17 golden: wide rising orbit
   F(T0(16), (t, u) => { const a = lerp(-0.95, -0.25, u), r = lerp(46, 33, u), h = lerp(6, 21, 0.5 * u + 0.5 * ease.inOut(u)); return { pos: [Math.sin(a) * r, h, Math.cos(a) * r], look: [0, 8 + 2 * u, 0] }; }, 52);
   // S18 hero with title
