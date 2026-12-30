@@ -1,0 +1,21 @@
+{
+  "title": "Que Sera Sera",
+  "artist": "Doris Day",
+  "label": "Columbia",
+  "year": "1956",
+  "genre": "Lounge",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/10317163",
+  "video_url": "",
+  "_deezer_genres": [],
+  "_deezer_release_date": "2013-03-06",
+  "target": [
+    5626,
+    2156
+  ]
+}
