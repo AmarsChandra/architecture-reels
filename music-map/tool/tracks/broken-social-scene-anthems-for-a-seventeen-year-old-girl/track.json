@@ -1,0 +1,23 @@
+{
+  "title": "Anthems For A Seventeen Year-Old Girl",
+  "artist": "Broken Social Scene",
+  "label": "Arts & Crafts",
+  "year": "2002",
+  "genre": "Indie Pop",
+  "country": "Canada",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/425553892",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2003-06-03",
+  "target": [
+    903,
+    2792
+  ]
+}
