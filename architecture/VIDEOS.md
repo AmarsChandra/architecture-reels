@@ -1,6 +1,6 @@
 # All videos
 
-597 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+598 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -223,6 +223,7 @@
 | [Hearst Tower](videos/hearst-tower.mp4) | New York | 2006 | 79 s | [source](buildings/hearst-tower/) |
 | [Heart of School, Green School Bali](videos/green-school-bali.mp4) | Bali (Sibang Kaja, Badung), Indonesia | 2008 | 79 s | [source](buildings/green-school-bali/) |
 | [Hebridean blackhouse (taigh-dubh)](videos/hebridean-blackhouse.mp4) | Isle of Lewis, Outer Hebrides, Scotland (preserved example: 42 Arnol) | traditional form; 42 Arnol built about 1885 and last lived in 1964 | 83 s | [source](buildings/hebridean-blackhouse/) |
+| [Heliotrop (rotating solar house)](videos/freiburg-heliotrop.mp4) | Freiburg im Breisgau, Germany | completed 1994 (Baunetz Wissen gives October 1994) | 83 s | [source](buildings/freiburg-heliotrop/) |
 | [Helix Bridge](videos/helix-bridge-singapore.mp4) | Singapore | 2010 | 79 s | [source](buildings/helix-bridge-singapore/) |
 | [Hemeroscopium House](videos/hemeroscopium-house.mp4) | Las Rozas, Madrid, Spain | 2008 | 76 s | [source](buildings/hemeroscopium-house/) |
 | [Henderson Waves](videos/henderson-waves.mp4) | Singapore | 2008 | 79 s | [source](buildings/henderson-waves/) |
