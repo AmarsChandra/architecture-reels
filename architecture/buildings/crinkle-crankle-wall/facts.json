@@ -1,0 +1,69 @@
+{
+ "building": "Crinkle crankle wall (serpentine garden wall), a generic typical Suffolk example",
+ "city": "Suffolk, England (Easton named as the example believed to be the longest in England)",
+ "architect": "vernacular garden walling, no architect",
+ "year": "the name came into use for wavy walls in the 18th century; many surviving Suffolk examples date from the late 18th and 19th centuries",
+ "facts": [
+  {
+   "claim": "Walled gardens used tall brick walls to shelter fruit from wind; crinkle crankle walls were often laid east to west so one face points south to the sun, and the curved alcoves act as sun traps and windbreaks ('forcing walls') for tender fruit",
+   "source": "https://countrylife.co.uk/property/curious-questions-what-is-a-crinkle-crankle-wall-242562 ; https://en.wikipedia.org/wiki/Crinkle_crankle_wall"
+  },
+  {
+   "claim": "Brick walls store the day's warmth, which benefits early-flowering fruit trained against them",
+   "source": "https://www.amusingplanet.com/2019/10/the-crinkle-crankle-walls-of-suffolk.html ; https://en.wikipedia.org/wiki/Crinkle_crankle_wall"
+  },
+  {
+   "claim": "A straight freestanding wall of a single brick thickness (one wythe) is not stable on its own; straight garden walls generally need two wythes (one full brick, about 9 inches) and often buttresses",
+   "source": "https://science.howstuffworks.com/engineering/structural/crinkle-crankle-wall.htm ; https://en.wikipedia.org/wiki/Crinkle_crankle_wall ; https://www.upworthy.com/people-cant-believe-a-wavy-brick-wall-uses-fewer-bricks-than-a-straight-one-but-it-s-true"
+  },
+  {
+   "claim": "A double-thickness straight wall uses about twice the bricks per metre of a single-thickness wall (spoken as 'twice the bricks')",
+   "value": 2,
+   "derived": true,
+   "source": "derived: two wythes vs one wythe, https://science.howstuffworks.com/engineering/structural/crinkle-crankle-wall.htm"
+  },
+  {
+   "claim": "The alternating curves give the wall lateral stability, so a wall only one brick (one wythe, 'half a brick') thick can stand without buttresses, even in strong winds",
+   "source": "https://en.wikipedia.org/wiki/Crinkle_crankle_wall ; https://science.howstuffworks.com/engineering/structural/crinkle-crankle-wall.htm ; https://www.designingbuildings.co.uk/wiki/Crinkle_crankle_wall"
+  },
+  {
+   "claim": "Folded-paper analogy (explanatory, not a historical claim): corrugating a thin sheet makes it stiff enough to stand on edge, the same way the curves stiffen the thin wall",
+   "source": "https://science.howstuffworks.com/engineering/structural/crinkle-crankle-wall.htm"
+  },
+  {
+   "claim": "For a typical sine-wave layout the wavy wall is about 22% longer than a straight wall over the same distance; spoken as 'about a fifth longer'",
+   "value": 22,
+   "source": "https://www.johndcook.com/blog/2019/11/19/crinkle-crankle-calculus/ ; https://en.wikipedia.org/wiki/Crinkle_crankle_wall"
+  },
+  {
+   "claim": "22% rounded to 'about a fifth' (20%)",
+   "value": 20,
+   "derived": true,
+   "source": "derived from the 22% above"
+  },
+  {
+   "claim": "Being half as thick (one wythe vs two) while only about 22% longer, the wavy wall can use fewer bricks than a straight wall two bricks thick (1.22 x 0.5 = about 0.61 of the bricks in that model); the saving holds only against a double-thickness (or buttressed) straight wall, not a straight single-thickness wall. Spoken as 'half as thick' and 'fewer bricks' only; no percentage is spoken",
+   "value": 0.5,
+   "derived": true,
+   "source": "https://www.johndcook.com/blog/2019/11/19/crinkle-crankle-calculus/ ; https://en.wikipedia.org/wiki/Crinkle_crankle_wall ; https://science.howstuffworks.com/engineering/structural/crinkle-crankle-wall.htm"
+  },
+  {
+   "claim": "The term 'crinkle crankle' began to be applied to wavy walls in the 18th century and is said to come from Suffolk dialect; spoken as 'the eighteenth century'",
+   "value": 18,
+   "source": "https://en.wikipedia.org/wiki/Crinkle_crankle_wall ; https://www.history.org.uk/historian/resource/2534/out-and-about-looking-at-crinkle-crankle-walls"
+  },
+  {
+   "claim": "Suffolk reportedly has at least 100 crinkle crankle walls, about twice as many as the whole of the rest of the country; spoken as 'reportedly at least a hundred' and 'about twice as many'",
+   "value": 100,
+   "source": "https://en.wikipedia.org/wiki/Crinkle_crankle_wall"
+  },
+  {
+   "claim": "The wall at Easton, Suffolk is believed to be the longest existing example in England (its length is disputed between sources, so no length is spoken)",
+   "source": "https://en.wikipedia.org/wiki/Crinkle_crankle_wall ; https://www.history.org.uk/historian/resource/2534/out-and-about-looking-at-crinkle-crankle-walls"
+  },
+  {
+   "claim": "Not spoken: brick tax introduced 1784 is linked by some to the popularity of brick-saving walls; Historic England dates individual Suffolk walls variously from the late 18th century to the 1840s; Easton length figures conflict (2.5 miles in its prime vs 7.2 miles), so omitted",
+   "source": "https://countrylife.co.uk/property/curious-questions-what-is-a-crinkle-crankle-wall-242562 ; https://historicengland.org.uk/listing/the-list/list-entry/1471482 ; https://historicengland.org.uk/listing/the-list/list-entry/1488516 ; https://suffolk.camra.org.uk/place/96"
+  }
+ ]
+}

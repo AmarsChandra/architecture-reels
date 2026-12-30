@@ -4,7 +4,7 @@
  "sentences": [
   {
    "text": "Your brief: dam a river, but still let the salmon swim upstream.",
-   "visual": "fast low rush up the river just above the water, salmon backs flashing as they surge upstream toward a looming concrete dam; LET THEM THROUGH label"
+   "visual": "fast low rush up the river along a rocky, wooded bank, salmon leaping out of the water ahead; LET THE SALMON PASS label"
   },
   {
    "text": "Every year, huge runs of salmon swim up the Columbia from the ocean to spawn.",
@@ -28,11 +28,11 @@
   },
   {
    "text": "Each pool sits about one foot higher than the last, with water spilling over between.",
-   "visual": "close side view of a few pools, a dimension bar shows one step, water spills over each weir; ≈ 1 FT PER STEP label"
+   "visual": "above the upper flight: pools step up one by one, a yellow bar marks one step on the wall, water spills over each weir; ≈ 1 FT PER STEP label"
   },
   {
    "text": "A salmon rests in the calm water, then bursts over into the next pool.",
-   "visual": "low close shot at a weir: a salmon idles, then leaps over the spilling crest into the pool above; REST, THEN HOP label"
+   "visual": "camera in the lane above the water: a salmon idles in its pool, then leaps over the spilling weir toward camera; REST... then HOP! labels"
   },
   {
    "text": "Step by step, the ladder climbs about sixty feet to the lake behind the dam.",
@@ -76,7 +76,7 @@
   },
   {
    "text": "And that, my friend, is how you design the Bonneville fish ladder in the Columbia Gorge.",
-   "visual": "golden hour sweep along the stepped pools up to the dam and spillway in the gorge; title BONNEVILLE FISH LADDER",
+   "visual": "Gus on the ladder's river wall, three-quarter view, the stepped pools climbing to the dam behind him in the golden gorge, camera gliding alongside; Next? bubble",
    "say": "And that, my friend, is how you design the Bonna-vil fish ladder in the Columbia Gorge."
   },
   {

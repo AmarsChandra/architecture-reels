@@ -1,0 +1,124 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,50,&H00FFFFFF,&H00FFFFFF,&H70000000,&H64000000,-1,0,0,0,100,100,0.5,0,1,2.4,2.5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Your brief
+Dialogue: 0,0:00:00.86,0:00:01.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A long Suffolk
+Dialogue: 0,0:00:01.68,0:00:02.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Garden wall to
+Dialogue: 0,0:00:02.58,0:00:03.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Shelter fruit trees
+Dialogue: 0,0:00:03.54,0:00:04.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}With as few
+Dialogue: 0,0:00:04.36,0:00:05.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bricks as possible
+Dialogue: 0,0:00:05.52,0:00:06.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fruit needs a
+Dialogue: 0,0:00:06.02,0:00:06.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tall wall to
+Dialogue: 0,0:00:06.68,0:00:07.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Block cold winds
+Dialogue: 0,0:00:07.64,0:00:08.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And soak up
+Dialogue: 0,0:00:08.38,0:00:08.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The sun
+Dialogue: 0,0:00:08.98,0:00:09.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Oddly
+Dialogue: 0,0:00:09.22,0:00:09.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The winning design
+Dialogue: 0,0:00:09.88,0:00:10.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is longer
+Dialogue: 0,0:00:10.74,0:00:11.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Yet it uses
+Dialogue: 0,0:00:11.28,0:00:12.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fewer bricks
+Dialogue: 0,0:00:12.24,0:00:12.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So you start
+Dialogue: 0,0:00:12.70,0:00:13.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Simple
+Dialogue: 0,0:00:13.38,0:00:14.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}One straight wall
+Dialogue: 0,0:00:14.44,0:00:15.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Only a single
+Dialogue: 0,0:00:15.06,0:00:15.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Brick thick
+Dialogue: 0,0:00:15.88,0:00:16.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Small problem
+Dialogue: 0,0:00:16.92,0:00:17.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A wall that
+Dialogue: 0,0:00:17.52,0:00:18.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thin wobbles in
+Dialogue: 0,0:00:18.38,0:00:18.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The wind
+Dialogue: 0,0:00:18.82,0:00:19.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And then over
+Dialogue: 0,0:00:19.40,0:00:20.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It goes
+Dialogue: 0,0:00:20.14,0:00:21.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The usual fix
+Dialogue: 0,0:00:21.18,0:00:21.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A wall two
+Dialogue: 0,0:00:21.78,0:00:22.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Bricks thick
+Dialogue: 0,0:00:22.34,0:00:23.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Or chunky buttresses
+Dialogue: 0,0:00:23.56,0:00:24.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Trouble is
+Dialogue: 0,0:00:24.34,0:00:24.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}That's about twice
+Dialogue: 0,0:00:24.98,0:00:25.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The bricks
+Dialogue: 0,0:00:25.40,0:00:26.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And bricks cost
+Dialogue: 0,0:00:26.10,0:00:26.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Money
+Dialogue: 0,0:00:26.66,0:00:27.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Here's the twist
+Dialogue: 0,0:00:27.24,0:00:28.14,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Keep it one
+Dialogue: 0,0:00:28.14,0:00:28.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Brick thick
+Dialogue: 0,0:00:28.76,0:00:29.22,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But bend it
+Dialogue: 0,0:00:29.22,0:00:30.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Into waves
+Dialogue: 0,0:00:30.20,0:00:30.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fold a sheet
+Dialogue: 0,0:00:30.64,0:00:31.30,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of paper back
+Dialogue: 0,0:00:31.30,0:00:31.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And forth
+Dialogue: 0,0:00:31.76,0:00:32.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And it suddenly
+Dialogue: 0,0:00:32.68,0:00:33.34,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stands up on
+Dialogue: 0,0:00:33.34,0:00:34.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Its edge
+Dialogue: 0,0:00:34.06,0:00:34.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Each curve braces
+Dialogue: 0,0:00:34.86,0:00:35.44,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next
+Dialogue: 0,0:00:35.44,0:00:36.10,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So it stands
+Dialogue: 0,0:00:36.10,0:00:36.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Alone
+Dialogue: 0,0:00:36.82,0:00:37.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}No buttresses needed
+Dialogue: 0,0:00:37.86,0:00:38.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}But there's a
+Dialogue: 0,0:00:38.24,0:00:38.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Catch
+Dialogue: 0,0:00:38.96,0:00:39.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Pulled out straight
+Dialogue: 0,0:00:39.80,0:00:40.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's about a
+Dialogue: 0,0:00:40.18,0:00:40.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fifth longer
+Dialogue: 0,0:00:40.98,0:00:41.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Still
+Dialogue: 0,0:00:41.28,0:00:41.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}It's half as
+Dialogue: 0,0:00:41.72,0:00:42.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Thick as the
+Dialogue: 0,0:00:42.24,0:00:42.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Double wall
+Dialogue: 0,0:00:42.98,0:00:43.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So it can
+Dialogue: 0,0:00:43.50,0:00:44.26,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Use fewer bricks
+Dialogue: 0,0:00:44.26,0:00:45.11,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Overall
+Dialogue: 0,0:00:45.26,0:00:45.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Meanwhile
+Dialogue: 0,0:00:45.56,0:00:46.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Gus decides the
+Dialogue: 0,0:00:46.18,0:00:47.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wall looks crumpled
+Dialogue: 0,0:00:47.08,0:00:47.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And fetches a
+Dialogue: 0,0:00:47.98,0:00:48.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Tiny iron
+Dialogue: 0,0:00:48.72,0:00:49.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}He presses hard
+Dialogue: 0,0:00:49.66,0:00:50.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Steam puffs everywhere
+Dialogue: 0,0:00:50.60,0:00:51.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And the wall
+Dialogue: 0,0:00:51.54,0:00:52.56,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Stays exactly as
+Dialogue: 0,0:00:52.56,0:00:53.06,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Wavy
+Dialogue: 0,0:00:53.06,0:00:53.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Now the fun
+Dialogue: 0,0:00:53.54,0:00:53.86,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Part
+Dialogue: 0,0:00:53.86,0:00:54.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Run the wall
+Dialogue: 0,0:00:54.80,0:00:55.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}East to west
+Dialogue: 0,0:00:55.66,0:00:56.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}So one side
+Dialogue: 0,0:00:56.32,0:00:57.36,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Faces the sun
+Dialogue: 0,0:00:57.36,0:00:58.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Every curve becomes
+Dialogue: 0,0:00:58.12,0:00:58.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A sunny
+Dialogue: 0,0:00:58.74,0:00:59.92,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Sheltered pocket where
+Dialogue: 0,0:00:59.92,0:01:00.78,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Warm bricks help
+Dialogue: 0,0:01:00.78,0:01:01.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Fruit ripen
+Dialogue: 0,0:01:01.72,0:01:02.52,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Locals call these
+Dialogue: 0,0:01:02.52,0:01:04.07,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crinkle crankle walls
+Dialogue: 0,0:01:04.08,0:01:04.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}A name dating
+Dialogue: 0,0:01:04.72,0:01:05.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}From the 18th
+Dialogue: 0,0:01:05.88,0:01:06.02,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Century
+Dialogue: 0,0:01:06.02,0:01:06.46,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}For the grand
+Dialogue: 0,0:01:06.46,0:01:07.37,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Finale
+Dialogue: 0,0:01:07.56,0:01:08.20,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Suffolk reportedly
+Dialogue: 0,0:01:08.20,0:01:08.82,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Has at least
+Dialogue: 0,0:01:08.82,0:01:09.59,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}100
+Dialogue: 0,0:01:09.66,0:01:10.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Twice as many
+Dialogue: 0,0:01:10.32,0:01:10.84,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}As the rest
+Dialogue: 0,0:01:10.84,0:01:11.64,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of the country
+Dialogue: 0,0:01:11.64,0:01:12.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The one at
+Dialogue: 0,0:01:12.04,0:01:13.24,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Easton is believed
+Dialogue: 0,0:01:13.24,0:01:13.70,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}To be the
+Dialogue: 0,0:01:13.70,0:01:14.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Longest in all
+Dialogue: 0,0:01:14.40,0:01:14.98,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Of England
+Dialogue: 0,0:01:14.98,0:01:15.32,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And that
+Dialogue: 0,0:01:15.32,0:01:15.88,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}My friend
+Dialogue: 0,0:01:15.88,0:01:16.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Is how you
+Dialogue: 0,0:01:16.60,0:01:17.54,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Design a crinkle
+Dialogue: 0,0:01:17.54,0:01:18.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Crankle wall in
+Dialogue: 0,0:01:18.28,0:01:18.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Suffolk
+Dialogue: 0,0:01:18.90,0:01:19.38,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}Follow
+Dialogue: 0,0:01:19.38,0:01:20.42,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}And Gus picks
+Dialogue: 0,0:01:20.42,0:01:22.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}The next building

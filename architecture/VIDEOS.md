@@ -1,6 +1,6 @@
 # All videos
 
-590 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+591 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -460,6 +460,7 @@
 | [Saint Peter's Basilica](videos/saint-peters-basilica.mp4) | Vatican City, Rome | 1626 | 78 s | [source](buildings/saint-peters-basilica/) |
 | [Sainte-Chapelle](videos/sainte-chapelle.mp4) | Paris | 1248 | 79 s | [source](buildings/sainte-chapelle/) |
 | [Salginatobel Bridge](videos/salginatobel-bridge.mp4) | Schiers | 1930 | 80 s | [source](buildings/salginatobel-bridge/) |
+| [Salineras de Maras (Salt Mines / Salt Pans of Maras)](videos/maras-salt-pans.mp4) | Maras, Urubamba province, Cusco region, Sacred Valley, Peru | in use since pre-Inca times (often attributed to the Chanapata culture, about AD 200-900); still worked today | 82 s | [source](buildings/maras-salt-pans/) |
 | [Salk Institute](videos/salk-institute.mp4) | La Jolla (San Diego), California |  | 80 s | [source](buildings/salk-institute/) |
 | [Salt hotels of the Salar de Uyuni](videos/uyuni-salt-hotels.mp4) | Uyuni | 1993 | 83 s | [source](buildings/uyuni-salt-hotels/) |
 | [Santa Justa Lift](videos/santa-justa-lift.mp4) | Lisbon | 1902 | 72 s | [source](buildings/santa-justa-lift/) |

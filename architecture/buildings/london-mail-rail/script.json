@@ -1,0 +1,87 @@
+{
+ "slug": "london-mail-rail",
+ "title": "How London's underground mail railway was designed",
+ "sentences": [
+  {
+   "text": "Your brief: move millions of letters a day across London, without using a single street.",
+   "visual": "frame 1 mid-action: camera dives from a gridlocked street down through a cutaway of the ground to a little mail train racing through a lit tunnel; MILLIONS OF LETTERS label"
+  },
+  {
+   "text": "Trouble is, the streets are jammed solid with carts, buses and vans.",
+   "visual": "close tracking along gridlocked carts, horses, buses and mail vans inching forward; GRIDLOCK label"
+  },
+  {
+   "text": "So you start simple: just send out more and more mail vans.",
+   "visual": "a sorting office door opens and a stream of extra vans pours out; MORE VANS? label"
+  },
+  {
+   "text": "Small problem. More vans means total gridlock, and the real answer needs no drivers at all.",
+   "visual": "high view: vans pour into the junction and lock solid, a cart tips, letters spill; GRIDLOCK! label, then a quick flash of an empty little train cab; NO DRIVERS? label"
+  },
+  {
+   "text": "Easy fix. Dig a private railway seventy feet down, deeper than five double-decker buses stacked up.",
+   "visual": "cutaway: the camera drops past clay layers beside a stack of five buses to the tunnel far below; ABOUT 21 M DOWN and 5 BUSES labels"
+  },
+  {
+   "text": "It links sorting offices to main train stations, about six and a half miles long.",
+   "visual": "map-like sweep over the city with a glowing line underneath joining sorting offices and stations; 6.5 MILES label"
+  },
+  {
+   "text": "But this railway is tiny. The main tunnel is only about nine feet wide.",
+   "visual": "inside the round tunnel, a person and a car beside the tunnel section for scale, width arrow; ABOUT 2.7 M WIDE label"
+  },
+  {
+   "text": "The rails are just two feet apart, and the trains carry mail bags, not people.",
+   "visual": "low along the narrow-gauge twin tracks, a little train of mail-bag wagons rolls past; 2 FT GAUGE label"
+  },
+  {
+   "text": "Here's the twist. Not a single one of these trains has a driver.",
+   "visual": "close past the empty front of a train, no cab, no seat; NO DRIVER label"
+  },
+  {
+   "text": "They run on an electric rail, and only move where that rail is switched on.",
+   "visual": "rail sections light up one after another and the train follows the glowing section; POWER ON = GO label"
+  },
+  {
+   "text": "At each station, a switchman in a little cabin powers the track to send them off.",
+   "visual": "inside a switch cabin with a lever frame and lamp diagram, lever pulled, train leaves; SWITCH CABIN label"
+  },
+  {
+   "text": "Meanwhile, on the platform, Gus spots a trolley piled high with letters.",
+   "visual": "Gus on the station platform eyeing a big wicker trolley overflowing with letters"
+  },
+  {
+   "text": "He dives in, backstrokes across the top, and declares it all fan mail.",
+   "visual": "Gus dives into the letters, backstrokes across with letters fluttering; bubble Fan mail!"
+  },
+  {
+   "text": "Now the fun part. The stations sit higher up than the main tunnel.",
+   "visual": "side cutaway of the track profile: station humps above the deep main tunnel; STATIONS UP HIGH label"
+  },
+  {
+   "text": "Leaving, a train rolls downhill to speed up. Arriving, it climbs uphill and slows.",
+   "visual": "side cutaway: train rolls down the slope fast, then climbs into the next station and eases to a stop; DOWN = FAST / UP = SLOW labels"
+  },
+  {
+   "text": "For the grand finale: at its peak, it reportedly carried four million letters a day.",
+   "visual": "trains stream through the station, mail bags piling up, letters pouring into a growing heap; 4 MILLION A DAY and ABOUT 46 EVERY SECOND labels"
+  },
+  {
+   "text": "Trains ran nearly around the clock, from nineteen twenty seven to two thousand three.",
+   "visual": "a clock face spins over a fast-cycling station, lights on, trains in and out; 1927 and 2003 labels"
+  },
+  {
+   "text": "Today, part of the line carries happy visitors instead of letters.",
+   "visual": "a small open train with visitors glides through a warmly lit tunnel; NOW: VISITORS label"
+  },
+  {
+   "text": "And that, my friend, is how you design the underground mail railway in London.",
+   "visual": "golden-hour echo of the opening: camera glides down from the calm street through the cutaway to the little train in the warmly lit tunnel; title THE MAIL RAILWAY"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the platform edge in three-quarter view, little train and tunnel mouth behind, camera gliding toward him, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

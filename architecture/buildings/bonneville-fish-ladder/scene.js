@@ -66,9 +66,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const formT = formworkTex(21);
   const concMat = worldMat(formT, 4.8, { color: 0xd9d3c7 });
   const concDark = worldMat(formT, 4.8, { color: 0xa3a69d });
-  const waterT = softWaterTex(7, 0.15); waterT.repeat.set(60, 30);
+  const waterT = softWaterTex(7, 0.15); waterT.repeat.set(120, 32);
   const riverMat = new THREE.MeshStandardMaterial({ map: waterT, color: 0x6aa7bb, roughness: 0.35, metalness: 0.05, transparent: true, opacity: 0.74 });
-  const resT = softWaterTex(8, 0.14); resT.repeat.set(60, 30);
+  const resT = softWaterTex(8, 0.14); resT.repeat.set(120, 34);
   const resMat = new THREE.MeshStandardMaterial({ map: resT, color: 0x6aa7bb, roughness: 0.35, metalness: 0.05 });
   const poolT = softWaterTex(9, 0.15); poolT.repeat.set(1.2, 1.2);
   const poolMat = new THREE.MeshStandardMaterial({ map: poolT, color: 0x66aab4, roughness: 0.3, transparent: true, opacity: 0.6, depthWrite: false });
@@ -113,6 +113,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 22; n++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), n % 2 ? cliffMat : cliffMat2); m.scale.set(60 + rC() * 50, 70 + rC() * 80, 34 + rC() * 20); m.position.set(-700 + n * 66 + rC() * 20, -8, -205 - rC() * 30); scene.add(m);
     const cap = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), ridgeMat); cap.scale.set(m.scale.x * 0.8, m.scale.y * 0.25, m.scale.z * 0.8); cap.position.set(m.position.x, m.position.y + m.scale.y * 0.86, m.position.z - 6); scene.add(cap); }
   for (let n = 0; n < 20; n++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), n % 2 ? ridgeMat : ridgeMat2); m.scale.set(70 + rC() * 60, 50 + rC() * 70, 40 + rC() * 20); m.position.set(-700 + n * 72 + rC() * 20, -6, 175 + rC() * 40); scene.add(m); }
+  // clouds (soft low-poly puffs) drifting across the gorge sky
+  const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true, emissive: 0xffffff, emissiveIntensity: 0.25, fog: false });
+  const clouds = [], rCl = rng(77);
+  for (let n = 0; n < 34; n++) { const g = new THREE.Group(); const m = 3 + Math.floor(rCl() * 3); for (let k = 0; k < m; k++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), cloudMat); b.scale.set(9 + rCl() * 8, 5 + rCl() * 4, 7 + rCl() * 5); b.position.set((k - m / 2) * 9 + rCl() * 4, rCl() * 3, rCl() * 6); g.add(b); } g.position.set(-500 + rCl() * 1100, 85 + rCl() * 70, -330 + rCl() * 640); g.rotation.y = rCl() * 3; scene.add(g); clouds.push({ g, x0: g.position.x }); }
   // trees
   const rT = rng(5);
   const treeAt = (x, z, s, y = 1) => { kit.tree(scene, [x, y, z], s); occB.push([x - 1.4 * s, -1, z - 1.4 * s, x + 1.4 * s, y + 3.6 * s, z + 1.4 * s, null, 'tree']); };
@@ -408,6 +412,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     scene.fog.near = 260; scene.fog.far = 1300;
     if (t < T0(SN.dam)) focusSun(220, 0, 20); else focusSun(40, 0, 20, t >= T0(SN.reveal) ? [150, 90, 140] : [90, 160, 110]);
     // water textures drift slowly (low contrast)
+    clouds.forEach(o => { o.g.position.x = o.x0 + t * 1.5; });
     waterT.offset.set(-t * 0.02, 0); resT.offset.set(-t * 0.004, 0); poolT.offset.set(t * 0.05, t * 0.02);
     spillT.offset.set(0, t * 1.6); chuteT.offset.set(0, t * 3.2); damSpillT.offset.set(0, t * 1.1);
     // dam rises
@@ -619,7 +624,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S1 track alongside the school, the forested bank behind
     .follow(T0(1), (t, u) => { const k = c(u), x = lerp(225, 150, k); return { pos: [x, lerp(1.4, 2.0, k), 22], look: [x - 5, 0, 33] }; }, { fov: 62 })
     // S2 the dam rises across the gorge, the lake fills
-    .follow(T0(2), (t, u) => { const k = c(u); return { pos: [lerp(50, 27, k), lerp(6, 16, k), lerp(-78, -20, k)], look: [0, 9, lerp(-62, -26, k)] }; }, { fov: 66 })
+    .follow(T0(2), (t, u) => { const k = c(u), a = lerp(-0.95, 0.1, k), R = lerp(56, 42, k); return { pos: [Math.cos(a) * R, lerp(7, 16, k), -40 + Math.sin(a) * R], look: [0, lerp(7, 10, k), -40] }; }, { fov: 66 })
     // S3-S4 the steep chute appears, then close on fish being washed back
     .follow(T0(3), (t, u) => { const k = c(u); return { pos: [lerp(58, 36, k), lerp(15, 3.0, k), lerp(0, 29, k)], look: [lerp(15, 29, k), lerp(10, 2.0, k), 39] }; }, { fov: 64 })
     // S5 high over the bank: the staircase pops in pool by pool
@@ -631,7 +636,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S8 rise up the whole staircase to the lake behind the dam
     .follow(T0(8), (t, u) => { const k = c(u); return { pos: [lerp(46, 52, k), lerp(2.0, 36, k), lerp(26, -8, k)], look: [lerp(30, 12, k), lerp(4, 16, k), 42] }; }, { fov: 64 })
     // S9 over the dam toe: roaring spillway, tiny entrance
-    .follow(T0(9), (t, u) => { const k = c(u); return { pos: [lerp(104, 52, k), lerp(34, 20, k), lerp(-96, -40, k)], look: [lerp(24, 16, k), 0, lerp(-40, -10, k)] }; }, { fov: 66 })
+    .follow(T0(9), (t, u) => { const k = c(u), a = lerp(-1.05, -0.3, k), R = lerp(72, 48, k); return { pos: [20 + Math.cos(a) * R, lerp(36, 21, k), -30 + Math.sin(a) * R], look: [lerp(22, 16, k), 0, lerp(-32, -8, k)] }; }, { fov: 66 })
     // S10-S11 at the entrance: attraction water, fish turn and file in
     .follow(T0(10), (t, u) => { const k = c(u); return { pos: [lerp(62, 30, k), lerp(30, 14, k), lerp(8, 24, k)], look: [lerp(16, 15, k), 0, lerp(30, 32, k)] }; }, { fov: 62 })
     // S12 cutaway: openings and slots in the weir
@@ -646,7 +651,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S17 along the whole staircase, a stream of fish
     .follow(T0(17), (t, u) => { const k = c(u); return { pos: [lerp(140, 84, k), lerp(26, 36, k), lerp(22, 2, k)], look: [lerp(56, 38, k), 6, 42] }; }, { fov: 64 })
     // S18 golden sweep along the ladder to the dam
-    .follow(T0(18), (t, u) => { const k = c(u); return { pos: [lerp(124, 52, k), lerp(9, 21, k), lerp(26, 18, k)], look: [lerp(70, 14, k), lerp(8, 11, k), 40] }; }, { fov: 64 })
+    .follow(T0(18), (t, u) => { const k = c(u); return { pos: [lerp(124, 50, k), lerp(9, 21, k), lerp(26, 14, k)], look: [lerp(76, 10, k), lerp(8, 11, k), lerp(44, 34, k)] }; }, { fov: 64 })
     // S19 Gus on the ladder wall, camera gliding alongside
     .follow(T0(19), (t, u) => {
       const d = lerp(3.6, 3.3, clamp((t - T0(19)) / (END - T0(19)))), cy = GEND.y + 0.78;

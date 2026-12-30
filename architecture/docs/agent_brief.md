@@ -24,6 +24,14 @@ Create `buildings/SLUG/` with `facts.json`, `script.json`, `scene.js` (+ optiona
    - Write it originally, from your own research and angle. Do not copy or paraphrase any other creator's scripts.
    - Never use: "Being the clever one you are", "Congratulations", "you've just designed", "Timmy", "take it up a notch", "to top it all off", "no problem for you".
    - Write numbers as words. Must pass `python3 -I factory/tools/lint_script.py buildings/SLUG`.
+   - **Engagement (must do; the user asked for every reel to be captivating):**
+     - Frame 1 is already mid-action on the most striking image (a collapse, a giant reveal or something absurd), never a calm establishing shot. Sentence 1 states a concrete, near-impossible challenge, ideally with a number or a vivid constraint.
+     - Open a loop early: by sentence 2–4, tease the surprising twist without explaining it (vary the wording; no stock phrase), and pay it off later.
+     - The naive version must visibly fail on screen: it topples, floods, cracks or overflows. Every problem beat raises the stakes.
+     - Re-hook at least every 2 sentences with a visual surprise: a transformation, cutaway, pop-in, scale jump or reveal. Never two calm shots in a row and no talking over empty landscape.
+     - Turn big numbers into visual scale comparisons with familiar things (buses, people, football pitches) so they land.
+     - Put the Gus gag at about 50–65% of the runtime, where viewers tend to drop off, and make the payoff a clear visual punchline.
+     - The final golden shot should visually echo the opening image so the loop feels seamless.
 3. **Voice and captions**: `cd /home/user/reels-factory && HF_HUB_OFFLINE=1 python3 -I factory/tools/voice.py buildings/SLUG am_michael 1.25 && python3 -I factory/tools/captions.py buildings/SLUG`
 4. **Scene** (`scene.js`): same signature as the examples, `export default async function build({ THREE, kit, anim, style, stage, timing, words })` returning `{ director, update, sfx }`.
    - Build it procedurally with real context: the city, people, vehicles.

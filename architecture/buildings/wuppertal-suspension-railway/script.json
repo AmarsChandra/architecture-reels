@@ -1,0 +1,84 @@
+{
+ "slug": "wuppertal-suspension-railway",
+ "title": "How Wuppertal's Suspension Railway was designed",
+ "sentences": [
+  {
+   "text": "Your brief: fit a railway into a valley town so narrow that every flat metre is taken.",
+   "visual": "frame 1 mid-action: low over the river, a hanging train swoops overhead between steel legs (flash-forward); NO ROOM label"
+  },
+  {
+   "text": "Streets, factories and houses fill the valley floor, so the answer ends up dangling in mid-air.",
+   "visual": "fast low skim down a packed back lane, rising to reveal the crowded valley, chimneys smoking; NO FLAT LAND + DANGLING? labels"
+  },
+  {
+   "text": "So you start simple: a normal railway, up on a viaduct over the streets.",
+   "visual": "a wide stone viaduct slams down across the valley floor with a train on top; VIADUCT? label"
+  },
+  {
+   "text": "Small problem. A viaduct that wide would flatten a whole row of houses.",
+   "visual": "the viaduct footprint glows red over a row of houses, the houses squash flat; TOO WIDE label"
+  },
+  {
+   "text": "But one long, empty strip runs right through town: the river.",
+   "visual": "viaduct vanishes, camera rises and follows the river ribbon snaking down the valley; THE RIVER label"
+  },
+  {
+   "text": "Easy fix. Build over the water itself, on A-shaped steel legs straddling the river.",
+   "visual": "A-shaped steel legs pop up one after another along the river, feet on both banks; A-FRAMES label"
+  },
+  {
+   "text": "Twelve metres up, about four storeys high, with the river flowing freely underneath.",
+   "visual": "low along the water under the legs, a ghost four-storey house rises beside a leg for scale; 12 M = 4 STOREYS label"
+  },
+  {
+   "text": "Here's the twist. Instead of running on top of the rail, your trains hang underneath it.",
+   "visual": "a car drops from above the girder, flips below and hangs from it; HANG IT! label"
+  },
+  {
+   "text": "Just a single steel rail, with the wheels on top and the car dangling below.",
+   "visual": "close on the bogie: wheels rolling on the single rail, hanger arm down to the car roof; ONE RAIL label"
+  },
+  {
+   "text": "Trouble is, the river bends, and on a curve the hanging car gets pushed outward.",
+   "visual": "front view of the car approaching a bend, it starts to tilt; CURVE label"
+  },
+  {
+   "text": "But that's the beauty of it: it swings out like a pendulum and banks into the bend.",
+   "visual": "car swings outward on the curve, a pendulum arc drawn behind; BANKS ITSELF label"
+  },
+  {
+   "text": "Meanwhile, Gus inspects the steel with a tiny hammer, tapping every rivet.",
+   "visual": "Gus on a lattice beam with a tiny hammer, tapping rivets one after another, sparks of ping"
+  },
+  {
+   "text": "Ping, ping, ping. Then one rivet pokes out little eyes. It's a snail.",
+   "visual": "the last rivet grows eye stalks, a snail glares at Gus; bubble Not a rivet!"
+  },
+  {
+   "text": "Now the fun part. The frame zig-zags with the river for about ten kilometres.",
+   "visual": "high fly-along over the long frame snaking with the river, cars gliding; 10 KM OVER WATER label"
+  },
+  {
+   "text": "Then, for the last stretch, it leaves the water and runs above a street.",
+   "visual": "frame leaves the river and straddles a street with traffic underneath; OVER THE STREET label"
+  },
+  {
+   "text": "For the grand finale: it opened in nineteen oh one, about thirteen kilometres long, with twenty stations.",
+   "visual": "sweep along the line, station roofs pop along it; 1901, 13 KM, 20 STATIONS labels"
+  },
+  {
+   "text": "And every weekday, it still carries about eighty thousand people, a packed stadium's worth.",
+   "visual": "a stadium pops up in the valley and fills with a crowd, the hanging train glides past; ~80,000 A WEEKDAY + = 1 FULL STADIUM labels"
+  },
+  {
+   "text": "And that, my friend, is how you design the Suspension Railway in Wuppertal.",
+   "visual": "golden hour, same low river shot as the opening: the hanging train glides overhead between the steel legs; title SUSPENSION RAILWAY",
+   "say": "And that, my friend, is how you design the Suspension Railway in Vupper-tahl."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a riverside railing post, three-quarter view, the hanging train gliding behind him over the river, camera moving toward him, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "duration": 80.878,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 4.655,
+   "text": "Your brief: fit a railway into a valley town so narrow that every flat metre is taken."
+  },
+  {
+   "i": 1,
+   "t0": 4.775,
+   "t1": 9.643,
+   "text": "Streets, factories and houses fill the valley floor, so the answer ends up dangling in mid-air."
+  },
+  {
+   "i": 2,
+   "t0": 9.763,
+   "t1": 13.694,
+   "text": "So you start simple: a normal railway, up on a viaduct over the streets."
+  },
+  {
+   "i": 3,
+   "t0": 13.814,
+   "t1": 17.775,
+   "text": "Small problem. A viaduct that wide would flatten a whole row of houses."
+  },
+  {
+   "i": 4,
+   "t0": 17.895,
+   "t1": 20.978,
+   "text": "But one long, empty strip runs right through town: the river."
+  },
+  {
+   "i": 5,
+   "t0": 21.098,
+   "t1": 25.67,
+   "text": "Easy fix. Build over the water itself, on A-shaped steel legs straddling the river."
+  },
+  {
+   "i": 6,
+   "t0": 25.79,
+   "t1": 30.113,
+   "text": "Twelve metres up, about four storeys high, with the river flowing freely underneath."
+  },
+  {
+   "i": 7,
+   "t0": 30.233,
+   "t1": 34.422,
+   "text": "Here's the twist. Instead of running on top of the rail, your trains hang underneath it."
+  },
+  {
+   "i": 8,
+   "t0": 34.542,
+   "t1": 38.587,
+   "text": "Just a single steel rail, with the wheels on top and the car dangling below."
+  },
+  {
+   "i": 9,
+   "t0": 38.707,
+   "t1": 42.709,
+   "text": "Trouble is, the river bends, and on a curve the hanging car gets pushed outward."
+  },
+  {
+   "i": 10,
+   "t0": 42.829,
+   "t1": 46.728,
+   "text": "But that's the beauty of it: it swings out like a pendulum and banks into the bend."
+  },
+  {
+   "i": 11,
+   "t0": 46.848,
+   "t1": 50.515,
+   "text": "Meanwhile, Gus inspects the steel with a tiny hammer, tapping every rivet."
+  },
+  {
+   "i": 12,
+   "t0": 50.635,
+   "t1": 54.422,
+   "text": "Ping, ping, ping. Then one rivet pokes out little eyes. It's a snail."
+  },
+  {
+   "i": 13,
+   "t0": 54.542,
+   "t1": 58.784,
+   "text": "Now the fun part. The frame zig-zags with the river for about ten kilometres."
+  },
+  {
+   "i": 14,
+   "t0": 58.904,
+   "t1": 62.054,
+   "text": "Then, for the last stretch, it leaves the water and runs above a street."
+  },
+  {
+   "i": 15,
+   "t0": 62.174,
+   "t1": 68.107,
+   "text": "For the grand finale: it opened in nineteen oh one, about thirteen kilometres long, with twenty stations."
+  },
+  {
+   "i": 16,
+   "t0": 68.227,
+   "t1": 72.653,
+   "text": "And every weekday, it still carries about eighty thousand people, a packed stadium's worth."
+  },
+  {
+   "i": 17,
+   "t0": 72.773,
+   "t1": 76.61,
+   "text": "And that, my friend, is how you design the Suspension Railway in Wuppertal."
+  },
+  {
+   "i": 18,
+   "t0": 76.73,
+   "t1": 80.058,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

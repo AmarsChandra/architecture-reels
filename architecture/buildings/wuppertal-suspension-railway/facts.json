@@ -1,0 +1,81 @@
+{
+ "building": "Wuppertal Suspension Railway (Schwebebahn), a hanging monorail over the river Wupper",
+ "city": "Wuppertal, Germany",
+ "architect": "not named in narration",
+ "year": "opened 1 March 1901 (first section); elevated track and stations built 1897-1903",
+ "facts": [
+  {
+   "claim": "Problem: the towns of the narrow Wupper valley were crowded; for reasons of space no extensive tram network could be built, and an underground railway was ruled out because the valley floor is very hard rock",
+   "source": "https://www.goethe.de/prj/ger/en/wow/umw/27237122.html ; https://www.goethe.de/ins/in/en/kul/soc/det/27237122/27237122.html"
+  },
+  {
+   "claim": "Solution: the line is built above the river Wupper itself for most of its route, on a steel frame of supports and bridgework (structurae: 486 pillars and bridgework sections; about 19,200 tonnes of steel in frame and stations)",
+   "source": "https://structurae.net/en/structures/wuppertal-suspension-railway ; https://www.goethe.de/prj/ger/en/wow/umw/27237122.html"
+  },
+  {
+   "claim": "The track runs about 12 metres above the river Wupper between Oberbarmen and Sonnborner Strasse (spoken as 'about twelve metres up')",
+   "value": 12,
+   "source": "https://structurae.net/fr/ouvrages/wuppertaler-schwebebahn ; https://urbanrail.net/eu/de/w/wuppertal.htm ; https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn"
+  },
+  {
+   "claim": "The river section (Oberbarmen to Sonnborner Strasse) is about 10 km long; the remaining 3.3 km (Sonnborner Strasse to Vohwinkel) runs about 8 m above a street (spoken as 'about ten kilometres')",
+   "value": 10,
+   "source": "https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn ; https://structurae.net/fr/ouvrages/wuppertaler-schwebebahn"
+  },
+  {
+   "claim": "Single-rail suspended railway: the cars hang beneath one steel rail, with the wheels running on top of the rail (originally 'Single-Rail Hanging Railway, System of Eugen Langen'); the oldest electric elevated railway with hanging cars in the world",
+   "source": "https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn ; https://www.smithsonianmag.com/travel/when-germany-built-a-flying-train-125-years-ago-a-city-coalesced-beneath-it-it-has-moved-royalty-commuters-and-touristsand-one-elephantever-since-180989072/"
+  },
+  {
+   "claim": "The hanging cars are free to swing sideways and swing outward on curves like a pendulum (modern sources: up to about 15 degrees; an early test report: about 25 degrees); passengers are warned the carriage sways. Angle not spoken.",
+   "source": "https://monorails.org/tMspages/Wuprtal.html ; https://www.nycsubway.org/wiki/Wuppertal,_Germany ; https://www.goethe.de/prj/ger/en/wow/umw/27237122.html"
+  },
+  {
+   "claim": "The steel frame and track are riveted steel girders (sea-green painted steel girders)",
+   "source": "https://www.goethe.de/prj/ger/en/wow/umw/27237122.html ; https://structurae.net/en/structures/wuppertal-suspension-railway"
+  },
+  {
+   "claim": "Opened (began operation) on 1 March 1901 (spoken as 'nineteen oh one')",
+   "value": 1901,
+   "source": "https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn ; https://structurae.net/en/structures/wuppertal-suspension-railway"
+  },
+  {
+   "claim": "Total route length 13.3 km (spoken as 'about thirteen kilometres')",
+   "value": 13.3,
+   "source": "https://structurae.net/en/structures/wuppertal-suspension-railway ; https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn"
+  },
+  {
+   "claim": "Rounded route length spoken: about 13 km",
+   "value": 13,
+   "derived": true,
+   "source": "rounded from 13.3 km"
+  },
+  {
+   "claim": "20 stations",
+   "value": 20,
+   "source": "https://structurae.net/en/structures/wuppertal-suspension-railway ; https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn"
+  },
+  {
+   "claim": "Carries about 80,000 passengers per weekday (Wikipedia text; infobox 82,000 daily; other sources 72,000-85,000) - spoken as 'about eighty thousand people on a weekday'",
+   "value": 80000,
+   "source": "https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn ; https://monorails.org/tMspages/Wuprtal.html ; https://structurae.net/fr/ouvrages/wuppertaler-schwebebahn"
+  },
+  {
+   "claim": "Still in daily service today, more than 120 years after opening",
+   "source": "https://www.smithsonianmag.com/travel/when-germany-built-a-flying-train-125-years-ago-a-city-coalesced-beneath-it-it-has-moved-royalty-commuters-and-touristsand-one-elephantever-since-180989072/"
+  },
+  {
+   "claim": "12 m is roughly the height of a four-storey building (about 3 m per storey) - spoken as 'about four storeys high'",
+   "value": 4,
+   "derived": true,
+   "source": "derived: 12 m / ~3 m per storey"
+  },
+  {
+   "claim": "About 80,000 riders per weekday is roughly a packed large football stadium (Germany's largest club stadiums hold about 75,000-81,000)",
+   "value": 80000,
+   "derived": true,
+   "source": "https://en.wikipedia.org/wiki/List_of_football_stadiums_in_Germany"
+  }
+ ],
+ "notes": "The 1950 circus-elephant story was left out: sources say the elephant had minor injuries (not unhurt) and some passengers were hurt in the panic, which conflicts with the content limits. Snail/rivet gag is fiction (Gus)."
+}
