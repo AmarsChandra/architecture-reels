@@ -1,0 +1,23 @@
+{
+  "title": "Here's To Life",
+  "artist": "Shirley Horn",
+  "label": "Verve",
+  "year": "1992",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2307325",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "1992-04-21",
+  "target": [
+    6605,
+    1497
+  ]
+}
