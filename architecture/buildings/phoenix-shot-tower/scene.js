@@ -94,7 +94,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // street trees
   const treeList = [];
   { const rT = rng(17);
-    for (const c of SZs) for (let x = -300; x < 300; x += 13) for (const sd of [-6.3, 6.3]) { const z = c + sd, xx = x + rT() * 3; if (rT() < 0.3 || Math.abs(xx - SXs.reduce((m, q) => Math.abs(q - xx) < Math.abs(m - xx) ? q : m, 1e9)) < 8) continue; if (xx > -40 && xx < 40 && c === -22) continue; treeList.push({ x: xx, z, h: 5 + rT() * 2 }); }
+    for (const c of SZs) for (let x = -300; x < 300; x += 13) for (const sd of [-6.3, 6.3]) { const z = c + sd, xx = x + rT() * 3; if (rT() < 0.3 || Math.abs(xx - SXs.reduce((m, q) => Math.abs(q - xx) < Math.abs(m - xx) ? q : m, 1e9)) < 8) continue; if (c === -22 && (sd > 0 || (xx > -40 && xx < 40))) continue; treeList.push({ x: xx, z, h: 5 + rT() * 2 }); }
   }
   {
     const trM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.22, 1, 5).translate(0, 0.5, 0), kit.mat(0x6b4f36), treeList.length);
@@ -107,6 +107,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     });
     [trM, crM].forEach(m => { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; if (m.instanceColor) m.instanceColor.needsUpdate = true; scene.add(m); });
   }
+  // street lamps along Fayette Street (west of the tower)
+  { const lp = []; for (let x = -320; x < -30; x += 11) { if (SXs.some(q => Math.abs(q - x) < 7)) continue; for (const z of [-16.0, -28.0]) { lp.push({ p: [x, 2.3, z], s: [0.14, 4.6, 0.14] }); lp.push({ p: [x, 4.55, z + (z > -22 ? -0.45 : 0.45)], s: [0.16, 0.12, 1.0] }); } }
+    instBoxes(scene, kit.mat(0x2f3338), lp, true); }
   // cars and walkers
   const cars = [];
   for (let n = 0; n < 26; n++) {
@@ -300,6 +303,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // bench
   kit.box(room, [2.6, 0.08, 0.9], 0x9a7450, [0, 0.86, 0.6]);
   for (const [x, z] of [[-1.2, 0.25], [1.2, 0.25], [-1.2, 0.95], [1.2, 0.95]]) kit.box(room, [0.08, 0.86, 0.08], 0x6e5040, [x, 0, z]);
+  // a small brick furnace at the left with a flickering fire
+  meshBox(room, new THREE.BoxGeometry(0.9, 1.1, 0.8), roomWall, [-1.75, 0.55, 0.95], true);
+  kit.box(room, [0.5, 0.42, 0.05], 0x2a1a14, [-1.75, 0.2, 0.53]);
+  const fire = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.36), new THREE.MeshBasicMaterial({ color: 0xff8a2a })); fire.position.set(-1.75, 0.4, 0.5); room.add(fire);
+  const flames = []; for (let k = 0; k < 5; k++) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.22, 6), new THREE.MeshBasicMaterial({ color: k % 2 ? 0xffd060 : 0xff6a20 })); f.position.set(-1.92 + k * 0.085, 0.32, 0.47); room.add(f); flames.push(f); }
   // shelf with jars
   kit.box(room, [1.8, 0.05, 0.3], 0x7a5a3c, [0.9, 1.75, 1.35]);
   for (let k = 0; k < 6; k++) kit.box(room, [0.14, 0.22 + (k % 3) * 0.05, 0.14], [0x6a7a8a, 0xb08a62, 0x8a9a7a][k % 3], [0.2 + k * 0.27, 1.775, 1.35]);
@@ -587,6 +595,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       for (let i = 0; i < 40; i++) { if (i < nDone) { const p = slot(i); _o.position.copy(p); _o.scale.setScalar(1); } else _o.scale.setScalar(0); _o.rotation.set(0, 0, 0); _o.updateMatrix(); roomPel.setMatrixAt(i, _o.matrix); }
       roomPel.instanceMatrix.needsUpdate = true;
       handM.rotation.z = -t * 5.5; handH.rotation.z = -t * 0.45;
+      flames.forEach((f, k) => { const q = 0.7 + 0.5 * Math.abs(Math.sin(t * (9 + k * 2.3) + k)); f.scale.set(1, q, 1); f.position.y = 0.3 + 0.11 * q; }); fire.material.color.setHSL(0.07 + 0.02 * Math.sin(t * 13), 1, 0.55 + 0.08 * Math.sin(t * 17));
       hero.rotation.set(0.35, t * 1.3, 0.2);
     }
 
@@ -628,26 +637,26 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- camera ----------------
   const GSE = 0.5, TURN = 1.13;
-  const fA = t => lerp(-2.26, -2.16, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));   // direction Gus -> camera (x,z), facing away from the tower
+  const fA = t => lerp(-2.42, -2.1, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));   // direction Gus -> camera (x,z), facing away from the tower
   const camDirF = t => { const a = fA(t); return [Math.cos(a), Math.sin(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
   const cat = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal');
 
   const dir = withFollow(new Director(camera, { push: 0.08, drift: 0.1 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.5 : 1, hk = t < T0(1) ? 1.6 : 1; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.06 * Math.sin(t * 3.0)); cam.updateMatrixWorld(); });
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.8 : 1, hk = t < T0(1) ? 2.5 : inS(t, SN.mould, SN.slow) ? 1.8 : 1; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.09 * Math.sin(t * 3.4)); cam.updateMatrixWorld(); });
   dir.post.push((t, cam) => hud.forEach(h => {
     const vis = t >= h.a && t < h.b;
     if (!vis) { h.s.visible = false; return; }
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
-  const hookPos = cat([[-175, 3.6, -22], [-110, 4.2, -22.5], [-62, 7, -24], [-36, 18, -34], [-24, 32, -46]]);
-  const hookLook = cat([[-120, 4, -22], [-50, 8, -20], [-10, 20, -8], [0, 34, 0], [0, 38, 0]]);
-  const roomPos = cat([[-0.8, 1.72, -0.62], [-0.35, 1.66, -0.5], [0.1, 1.6, -0.48], [0.4, 1.55, -0.5]]);
-  const roomLook = cat([[-0.4, 0.95, 0.55], [-0.05, 0.98, 0.6], [0.45, 1.08, 0.65], [0.65, 1.15, 0.7]]);
+  const hookPos = cat([[-290, 3.0, -17.9], [-190, 3.0, -17.9], [-100, 3.2, -18.0], [-62, 5.5, -20], [-40, 16, -32], [-24, 32, -46]]);
+  const hookLook = cat([[-200, 3.4, -18], [-110, 3.8, -18], [-40, 8, -16], [-8, 26, -4], [0, 38, 0]]);
+  const roomPos = cat([[-1.35, 1.6, -0.35], [-0.6, 1.66, -0.5], [0.1, 1.6, -0.48], [0.75, 1.5, -0.4]]);
+  const roomLook = cat([[-1.0, 0.95, 0.75], [-0.25, 0.95, 0.6], [0.45, 1.08, 0.65], [0.85, 1.15, 0.7]]);
   const B3 = (p) => [p.x + BX.x, p.y + BX.y, p.z + BX.z];
   dir
     // S0 hook: race low down the street of rowhouses; the cut-away tower shoots up with glowing drops inside
-    .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 74 })
+    .follow(T0(0), (t, u) => { const k = 0.8 * u + 0.2 * ease.inOut(u); return { pos: hookPos.getPointAt(k).toArray(), look: hookLook.getPointAt(k).toArray() }; }, { fov: 74 })
     // S1-S2 the workshop bench: mould, tray filling one by one, the clock, the seam
     .follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: B3(roomPos.getPoint(k)), look: B3(roomLook.getPoint(k)) }; }, { fov: 64 })
     // S3 the empty site: a column of droplets falls from a sieve in the sky; rise alongside
@@ -689,7 +698,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(18), (t, u) => { const k = ease.cruise(u), a = lerp(-2.6, -1.5, k), R = lerp(105, 88, k); return { pos: [Math.cos(a) * R, lerp(18, 34, k), Math.sin(a) * R], look: [0, 36, 0] }; }, { fov: 58 })
     // S19 Gus on the corner wall, the tower tapering behind him; camera gliding toward him
     .follow(T0(19), (t, u) => {
-      const d = lerp(CAMD, CAMD - 0.12, clamp((t - T0(19)) / (END - T0(19)))), cy = GFT.y + CAMH;
+      const d = lerp(CAMD + 0.1, CAMD - 0.3, clamp((t - T0(19)) / (END - T0(19)))), cy = GFT.y + CAMH;
       const [dx, dz] = camDirF(t);
       return { pos: [GFT.x + dx * d, cy, GFT.z + dz * d], look: [GFT.x, cy + LOOKUP, GFT.z] };
     }, { fov: 34, push: 0, drift: 0 });

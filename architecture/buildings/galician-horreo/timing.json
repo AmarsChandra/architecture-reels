@@ -1,5 +1,5 @@
 {
- "duration": 80.645,
+ "duration": 80.625,
  "sentences": [
   {
    "i": 0,
@@ -112,13 +112,13 @@
   {
    "i": 18,
    "t0": 72.491,
-   "t1": 76.377,
-   "text": "And that, my friend, is how you design the Galician h\u00f3rreo in Carnota."
+   "t1": 76.356,
+   "text": "And that, my friend, is how you design the Galician granary in Carnota."
   },
   {
    "i": 19,
-   "t0": 76.497,
-   "t1": 79.825,
+   "t0": 76.476,
+   "t1": 79.805,
    "text": "Follow, and Gus picks the next building."
   }
  ]

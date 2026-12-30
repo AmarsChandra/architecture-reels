@@ -1,6 +1,6 @@
 # All videos
 
-575 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+576 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -568,6 +568,7 @@
 | [Willis Tower (formerly Sears Tower)](videos/willis-tower.mp4) | Chicago | 1973 | 81 s | [source](buildings/willis-tower/) |
 | [Winchester Mystery House](videos/winchester-mystery-house.mp4) | San Jose, California, USA | 1886 | 72 s | [source](buildings/winchester-mystery-house/) |
 | [Windcatchers of Yazd](videos/yazd-windcatchers.mp4) | Yazd, Iran | 2017 | 80 s | [source](buildings/yazd-windcatchers/) |
+| [Woodbridge Tide Mill](videos/woodbridge-tide-mill.mp4) | Woodbridge, Suffolk, England (on the tidal River Deben) | current building 1793; mill recorded on the site by 1170 | 80 s | [source](buildings/woodbridge-tide-mill/) |
 | [Xanadu House (Kissimmee)](videos/xanadu-house.mp4) | Kissimmee, Florida, USA | 1983 | 71 s | [source](buildings/xanadu-house/) |
 | [Yakutsk (city on stilts over permafrost)](videos/yakutsk-permafrost.mp4) | Yakutsk | 1960 | 80 s | [source](buildings/yakutsk-permafrost/) |
 | [Yaodong cave homes](videos/yaodong-cave-homes.mp4) | Loess Plateau, China |  | 81 s | [source](buildings/yaodong-cave-homes/) |
