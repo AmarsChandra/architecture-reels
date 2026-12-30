@@ -1,0 +1,23 @@
+{
+  "title": "Polyrhythm",
+  "artist": "Perfume",
+  "label": "Tokuma Japan",
+  "year": "2007",
+  "genre": "Synth-pop",
+  "country": "Japan",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Neon trains looping through a midnight city.",
+  "deezer_url": "https://www.deezer.com/track/67954721",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro"
+  ],
+  "_deezer_release_date": "2008-01-01",
+  "target": [
+    364,
+    1407
+  ]
+}
