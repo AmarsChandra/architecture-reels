@@ -1,0 +1,88 @@
+{
+ "building": "Scottish crannog (Iron Age loch dwelling); example: Oakbank crannog, Loch Tay",
+ "city": "Loch Tay, Perthshire, Scotland",
+ "architect": "unknown Iron Age builders; no organisation named in narration",
+ "year": "Oakbank radiocarbon-dated to the Early Iron Age, construction probably c. 520-465 BC (about 2,500 years ago); crannogs were built and reused from the Neolithic to the 17th/early 18th century",
+ "facts": [
+  {
+   "claim": "A crannog is a partly or wholly artificial island, usually in a loch, carrying a dwelling; built in Scotland, Ireland and Wales",
+   "source": "https://en.wikipedia.org/wiki/Crannog ; https://cambridge.org/core/services/aop-cambridge-core/content/view/73C9073C0C7433B9B8CADC82EA811865/S0003598X00045737a.pdf/crannogs_a_diminishing_resource_a_survey_of_the_crannogs_of_southwest_scotland_and_excavations_at_buiston_crannog.pdf"
+  },
+  {
+   "claim": "Problem: building on open water. Solution 1: free-standing timber pile structures driven into the loch bed carrying a platform (Oakbank is described as a freestanding timber framework supporting a platform)",
+   "source": "https://canmore.org.uk/site/25024 ; https://scarf.scot/regional/pkarf/perth-and-kinross-archaeological-research-framework-case-studies/oakbank-crannog-an-iron-age-loch-dwelling-on-loch-tay/"
+  },
+  {
+   "claim": "Solution 2: mounds of stone, brushwood, peat and timber dumped on the loch bed, sometimes revetted with timber piles; all-stone crannogs common where timber was scarce (Outer Hebrides)",
+   "source": "https://cambridge.org/core/services/aop-cambridge-core/content/view/73C9073C0C7433B9B8CADC82EA811865/S0003598X00045737a.pdf ; https://en.wikipedia.org/wiki/Crannog ; https://www.smithsonianmag.com/smart-news/this-island-in-scotland-is-actually-a-man-made-mini-landmass-resting-on-a-wooden-platform-new-discovery-shows-180988674/"
+  },
+  {
+   "claim": "In the modern experimental rebuild on Loch Tay (based on Oakbank), builders drove timber piles 7 to 9 metres long by hand into the loch bed, in several metres of water (spoken: 'seven to nine metres')",
+   "value": 7,
+   "source": "https://crannog.co.uk/blog/dalerb-blogs/building-a-crannog/ ; https://www.timeshighereducation.com/node/8979"
+  },
+  {
+   "claim": "Upper end of the pile length range: 9 m",
+   "value": 9,
+   "source": "https://crannog.co.uk/blog/dalerb-blogs/building-a-crannog/"
+  },
+  {
+   "claim": "The original Oakbank crannog used mainly alder, oak and elm timbers; the rebuild used alder and oak with a similar pile layout",
+   "source": "https://crannog.co.uk/blog/dalerb-blogs/building-a-crannog/"
+  },
+  {
+   "claim": "Oakbank: a platform carrying a roundhouse about 15 m in diameter with a walkway surround and a gangway to the shore (spoken: 'about fifteen metres across')",
+   "value": 15,
+   "source": "https://scarf.scot/regional/pkarf/perth-and-kinross-archaeological-research-framework-case-studies/oakbank-crannog-an-iron-age-loch-dwelling-on-loch-tay/ ; https://www.timeshighereducation.com/node/8979"
+  },
+  {
+   "claim": "Round house with a conical thatched roof (the rebuild used reeds for thatch); house walls of wattle / woven branches (low-poly depiction)",
+   "source": "https://crannog.co.uk/blog/dalerb-blogs/building-a-crannog/ ; https://www.worldhistory.org/image/3050/crannog-loch-tay-scotland/"
+  },
+  {
+   "claim": "Oakbank was reached by a walkway/gangway to the shore; about forty oak stumps mark the remains of that walkway (spoken: 'about forty oak stumps')",
+   "value": 40,
+   "source": "https://www.timeshighereducation.com/node/8979 ; https://canmore.org.uk/event/1088985"
+  },
+  {
+   "claim": "Why live on a crannog: suggested reasons include safety (boltholes in times of danger), status symbols with limited access, inherited places of power; spoken hedged as 'probably'",
+   "source": "https://archaeology.org/issues/november-december-2019/digs-discoveries/trenches-scotland-crannogs/ ; https://www.heritagedaily.com/2020/03/crannogs-timber-and-stone-riddles-wrapped-in-water/98753 ; https://en.wikipedia.org/wiki/Crannog"
+  },
+  {
+   "claim": "Animals and stores were kept close: Oakbank floor deposits held mixed hay and animal dung interpreted as fodder layers, plus cereal processing waste",
+   "source": "https://scarf.scot/regional/pkarf/9-palaeoenvironment-and-science/9-4-archaeobotany/9-4-5-iron-age/ ; https://scarf.scot/regional/pkarf/5-iron-age/5-5-material-culture/5-5-1-everyday-life/5-5-1-4-organic-material/"
+  },
+  {
+   "claim": "Waterlogged deposits preserved organics: timbers, wooden plate, dish and paddle, twisted hazel withies, cereals, hazelnuts and wild berries (cloudberry) at Oakbank",
+   "source": "https://canmore.org.uk/site/25024 ; https://www.cambridge.org/core/journals/antiquity/article/unusual-food-plants-from-oakbank-crannog-loch-tay-scottish-highlands-cloudberry-opium-poppy-and-spelt-wheat/6FB84EC042660B91B05E5C39FC2A807A"
+  },
+  {
+   "claim": "A wooden dish about 2,500 years old from a Loch Tay crannog held traces of dairy fat, reported as perhaps butter (spoken hedged: 'reportedly ... probably butter')",
+   "value": 2500,
+   "source": "https://archaeology.org/news/2020/07/20/200721-iron-age-butter/"
+  },
+  {
+   "claim": "Oakbank radiocarbon dates: construction likely 520-465 BC; calibrated range 820-500 BC, i.e. about 2,500 years ago (spoken: 'about two thousand five hundred years')",
+   "value": 2500,
+   "derived": true,
+   "source": "https://cambridge.org/core/journals/radiocarbon/article/radiocarbon-dating-of-the-crannogs-of-loch-tay-perthshire-scotland/5A5CC588B8848F746B079C90E88A68A6 ; https://canmore.org.uk/site/25024"
+  },
+  {
+   "claim": "Scotland has hundreds of crannogs: about 350-500 depending on definition (389 officially listed), up to about 600 known or possible; spoken only as 'hundreds'",
+   "source": "https://en.wikipedia.org/wiki/Crannog ; https://eprints.whiterose.ac.uk/175119/7/ojoa.12225.pdf ; https://archaeology.co.uk/articles/rethinking-scottish-crannogs.htm"
+  },
+  {
+   "claim": "Loch Tay has 18 known crannogs; today they appear as tree-covered islands or remain hidden as submerged stony mounds",
+   "value": 18,
+   "source": "https://journals.uair.arizona.edu/index.php/radiocarbon/article/viewFile/2963/2722 ; https://thecourier.co.uk/fp/lifestyle/outdoors/2234374/crannog-cruise-loch-tay"
+  },
+  {
+   "claim": "Crannogs in Scotland were used and reused into the medieval and post-medieval periods, documented into the 17th/early 18th century (spoken: 'centuries later')",
+   "source": "https://en.wikipedia.org/wiki/Crannog ; https://eprints.nottingham.ac.uk/13829/1/575153.pdf"
+  },
+  {
+   "claim": "Some Scottish crannogs are even older: Neolithic examples over 5,000 years old (not spoken; reason the twist is hedged 'many')",
+   "source": "https://www.smithsonianmag.com/smart-news/this-island-in-scotland-is-actually-a-man-made-mini-landmass-resting-on-a-wooden-platform-new-discovery-shows-180988674/"
+  }
+ ]
+}

@@ -178,7 +178,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     blocks.forEach(b => { for (let x = -24; x <= 24; x += 6) { if (r() < 0.25) continue; const c = [0xa8564a, 0x4f7a8f, 0xd9c9a0, 0x5f8a62, 0x8a5a6a][(r() * 5) | 0]; sg.push({ p: [b.bx + x, 4.6, b.bz + 3.35], s: [0.12, 2.2, 1.1], c }); sg.push({ p: [b.bx + x + 3, 4.6, b.bz + 78.65], s: [0.12, 2.2, 1.1], c: [0xa8564a, 0x4f7a8f, 0xd9c9a0, 0x5f8a62, 0x8a5a6a][(r() * 5) | 0] }); } });
     instBoxes(scene, new THREE.MeshStandardMaterial({ roughness: 0.8 }), sg); }
   // overhead wires across the hook street
-  for (let x = -300; x < 20; x += 9) kit.rod(scene, [x, 6.6, -11.6], [x + 1.5, 6.9, 3.6], 0.035, 0x2f2f33);
+  for (let x = -300; x < -45; x += 9) kit.rod(scene, [x, 6.6, -11.6], [x + 1.5, 6.9, 3.6], 0.035, 0x2f2f33);
   // ---------------- the hero block ----------------
   const plotMat = new THREE.MeshStandardMaterial({ color: 0xb59e7c, roughness: 1 });
   { const m = new THREE.Mesh(new THREE.PlaneGeometry(53, 67), plotMat); m.rotation.x = -PI / 2; m.position.set(0, 0.02, 45.5); m.receiveShadow = true; scene.add(m); }
@@ -419,7 +419,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // letters flying out of the typewriter while Gus pecks (S13)
   const sparks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.05, 0.012), kit.mat(0x2a2a2e), 24); sparks.frustumCulled = false; hero.add(sparks);
   // neighbours strolling far down the main lane (final shot background)
-  const strollers = []; for (let n = 0; n < 5; n++) { const v = villager(kit, scene, [0, 0, 0], jackets[(n + 1) % 8], n + 120); v.visible = false; strollers.push({ v, x: n % 2 ? 1.2 : -1.1, z0: 14 + n * 6.5, dir: n % 2 ? 1 : -1 }); }
+  const strollers = []; for (let n = 0; n < 8; n++) { const v = villager(kit, scene, [0, 0, 0], jackets[(n + 1) % 8], n + 120); v.visible = false; strollers.push({ v, x: [1.2, -1.1, 0.4, -0.5][n % 4], z0: 14 + n * 4.1, dir: n % 2 ? 1 : -1 }); }
   // ---------------- Gus ----------------
   const gus = kit.pigeon(scene, 1); gus.visible = false;
   const head = headPivot(gus);
@@ -585,7 +585,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
     sparks.visible = t >= wn.pecks - 0.2 && t < T1(SN.gag1);
     if (sparks.visible) { for (let n = 0; n < 24; n++) { const a = ((t - wn.pecks) * 1.6 + n / 24) % 1; _o.position.set(0.15 + 0.5 * a * Math.sin(n * 2.3), 4.35 + a * 0.9 - a * a * 0.5, -6.6 + 0.5 * a * Math.cos(n * 1.7)); _o.rotation.set(n + t * 5, n * 2 + t * 4, 0); _o.scale.setScalar(1 - a * 0.6); _o.updateMatrix(); sparks.setMatrixAt(n, _o.matrix); } sparks.instanceMatrix.needsUpdate = true; }
-    strollers.forEach((o, n) => { o.v.visible = t >= T0(SN.follow) - 0.05; if (!o.v.visible) return; const z = 13 + ((((o.z0 - 13) + o.dir * 1.1 * (t - T0(SN.follow))) % 30) + 30) % 30; o.v.position.set(o.x, 0, z); o.v.rotation.y = o.dir > 0 ? -PI / 2 : PI / 2; o.v.userData.walk(t * 1.3 + n, true); });
+    strollers.forEach((o, n) => { o.v.visible = t >= T0(SN.follow) - 0.05; if (!o.v.visible) return; const z = 13 + ((((o.z0 - 13) + o.dir * 1.5 * (t - T0(SN.follow))) % 30) + 30) % 30; o.v.position.set(o.x, 0, z); o.v.rotation.y = o.dir > 0 ? -PI / 2 : PI / 2; o.v.userData.walk(t * 1.3 + n, true); });
     // ---- Gus ----
     let gOn = false;
     if (t >= T0(SN.gag1) && t < T0(SN.life)) {

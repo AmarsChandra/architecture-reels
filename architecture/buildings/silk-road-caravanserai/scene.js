@@ -135,8 +135,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const zc = (HALL.z0 + HALL.z1) / 2, L = HALL.z1 - HALL.z0;
     sbox(hall, 2 * HALL.x, HALL.h, WT, 0, 0, HALL.z0 + WT / 2); sbox(hall, WT, HALL.h, L, -HALL.x + WT / 2, 0, zc); sbox(hall, WT, HALL.h, L, HALL.x - WT / 2, 0, zc);
     kit.box(hall, [2 * HALL.x, 0.5, L], null, [0, HALL.h - 0.5, zc], { material: roofMat });
-    const vault = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, L - 0.4, 14, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).rotateY(Math.PI / 2), stoneMat(4, 4)); vault.scale.y = 0.6; vault.position.set(0, HALL.h, zc); vault.castShadow = true; hall.add(vault);
-    for (const s of [-1, 1]) { const v2 = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, L - 0.4, 10, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).rotateY(Math.PI / 2), stoneMat(3, 3)); v2.scale.y = 0.6; v2.position.set(s * 8.6, HALL.h, zc); v2.castShadow = true; hall.add(v2); }
+    const vault = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 2 * HALL.x - 0.4, 14, 1, false, 0, Math.PI).rotateZ(Math.PI / 2), stoneMat(4, 4)); vault.scale.y = 0.6; vault.position.set(0, HALL.h, zc); vault.castShadow = true; hall.add(vault);
+    for (const s of [-1, 1]) { const v2 = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.0, 2 * HALL.x - 0.4, 10, 1, false, 0, Math.PI).rotateZ(Math.PI / 2), stoneMat(3, 3)); v2.scale.y = 0.6; v2.position.set(0, HALL.h, zc + s * 7.4); v2.castShadow = true; hall.add(v2); }
     for (const [x, z] of [[-HALL.x, HALL.z0], [HALL.x, HALL.z0]]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 2.0, HALL.h + 1, 8), towerMat); c.position.set(x, (HALL.h + 1) / 2, z); c.castShadow = true; hall.add(c); }
     for (const s of [-1, 1]) for (const z of [-26, -34]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.35, HALL.h, 8), towerMat); c.position.set(s * (HALL.x + 0.2), HALL.h / 2, z); hall.add(c); } }
   hall.scale.y = 0.001; hall.visible = false;
@@ -393,7 +393,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       yardPeople.forEach(o => { o.m.position.set(o.x + 0.4 * Math.sin(t * 0.8 + o.i), 0.04 * Math.abs(Math.sin(t * 6 + o.i)), o.z + 0.4 * Math.cos(t * 0.7 + o.i)); o.m.rotation.y = t * 0.5 + o.i; });
     }
     roofBeds.visible = inS(t, SN.roof);
-    endCamel.visible = t >= T0(SN.follow); if (endCamel.visible) { const u = t - T0(SN.follow); endCamel.position.set(-17 + u * 1.6, 0, -11 + u * 0.3); endCamel.rotation.y = -0.18; endCamel.userData.walk(t); endCamel.userData.neck.rotation.z = 0.08 * Math.sin(t * 4.2); }
+    endCamel.visible = t >= T0(SN.follow); if (endCamel.visible) { const u = t - T0(SN.follow); endCamel.position.set(-11.5 + u * 1.6, 0, -11 + u * 0.3); endCamel.rotation.y = -0.18; endCamel.userData.walk(t); endCamel.userData.neck.rotation.z = 0.08 * Math.sin(t * 4.2); }
     // scale + gag
     const scaleOn = inS(t, SN.gag1, SN.gag2);
     scale.visible = scaleOn; scaleMerch.visible = scaleOn;
@@ -438,13 +438,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const fA = t => lerp(1.05, 1.4, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));   // camera bearing from Gus (radians, from +x toward +z)
+  const fA = t => lerp(0.72, 0.98, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));   // camera bearing from Gus (radians, from +x toward +z)
   const camDirF = t => { const a = fA(t); return [Math.cos(a), Math.sin(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 
   const cr = u => 0.55 * u + 0.45 * ease.cruise(u);
   const dir = withFollow(new Director(camera, { push: 0.08, drift: 0.1 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.5 : 1, hk = t < T0(1) ? 2.4 : 1; cam.rotateY(end * hk * (0.02 * Math.sin(t * 4.7) + 0.008 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.016 * Math.sin(t * 5.9 + 1) + 0.005 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.1 * Math.sin(t * 3.6)); const bd = t - wn.budge; if (bd > 0 && bd < 0.5) cam.rotateX(0.04 * Math.sin(bd * 40) * (1 - bd * 2)); cam.updateMatrixWorld(); });
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.5 : 1, hk = t < T0(1) ? 4.4 : 1; cam.rotateY(end * hk * (0.02 * Math.sin(t * 4.7) + 0.008 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.016 * Math.sin(t * 5.9 + 1) + 0.005 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.13 * Math.sin(t * 5.0)); const bd = t - wn.budge; if (bd > 0 && bd < 0.5) cam.rotateX(0.04 * Math.sin(bd * 40) * (1 - bd * 2)); cam.updateMatrixWorld(); });
   dir.post.push((t, cam) => hud.forEach(h => {
     const vis = t >= h.a && t < h.b;
     if (!vis) { h.s.visible = false; return; }
@@ -453,7 +453,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rp = s => roadPt(s);
   dir
     // S0 hook: fast low pass along the caravan walking toward the camera's start
-    .follow(T0(0), (t, u) => { const s0 = 95 - t * 2.4; const sc = lerp(s0 - 12, s0 + 40, 1 - Math.pow(1 - u, 1.3)); const p = rp(sc), q = rp(sc + 7); return { pos: [p.x + lerp(2.5, 2.2, u), lerp(1.15, 1.9, u) + 0.25 * Math.sin(u * 13), p.z], look: [q.x - 1.0 + 2.4 * Math.sin(u * 8.5), lerp(2.8, 2.2, u), q.z + lerp(5, 3, u)] }; }, { fov: 64 })
+    .follow(T0(0), (t, u) => { const s0 = 95 - t * 2.4; const sc = lerp(s0 - 5, s0 + 42, 1 - Math.pow(1 - u, 1.15)); const p = rp(sc), q = rp(sc + 7); return { pos: [p.x + lerp(2.2, 2.1, u), lerp(1.15, 1.9, u) + 0.25 * Math.sin(u * 13), p.z], look: [q.x - 1.0 + 3.0 * Math.sin(u * 9.5), lerp(2.8, 2.2, u), q.z + lerp(5, 3, u)] }; }, { fov: 64 })
     // S1 camp: orbit as tents pop up
     .follow(T0(1), (t, u) => { const k = cr(u), a = lerp(-0.6, 0.7, k), R = lerp(15, 11.5, k); return { pos: [Math.sin(a) * R, lerp(5.5, 3.6, k), Math.cos(a) * R], look: [0, 0.8, 0] }; }, { fov: 60 })
     // S2 low among the tents: wind, frost, thieves creeping in

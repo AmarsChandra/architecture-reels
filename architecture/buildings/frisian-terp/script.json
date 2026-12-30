@@ -1,0 +1,93 @@
+{
+ "slug": "frisian-terp",
+ "title": "How a Frisian terp was designed",
+ "sentences": [
+  {
+   "text": "Your brief: farm the rich salt marsh of the northern Netherlands, where storm tides flood the land.",
+   "visual": "fast low skim over the green marsh and creeks toward the grey sea, tide streaming in; FERTILE MARSH + STORM TIDES labels"
+  },
+  {
+   "text": "So you start simple: a farmhouse right on the flat, open marsh.",
+   "visual": "a long thatched farmhouse pops up on the flat ground; ON THE FLAT label"
+  },
+  {
+   "text": "Small problem. The next storm tide rolls in and floods the house.",
+   "visual": "water sheet rises across the marsh, swallowing the walls to the door frames; FLOODED label"
+  },
+  {
+   "text": "Easy fix. Pile up a low mound of clay and sods, and build on top.",
+   "visual": "sod blocks stack into a low mound, the house lifts onto it; CLAY + SODS label"
+  },
+  {
+   "text": "The first, about two and a half thousand years ago, sat roughly a metre above the floods.",
+   "visual": "storm water rises around the mound and stops just below the house; a height bar; 2,500 YEARS AGO + ≈ 1 M labels"
+  },
+  {
+   "text": "Trouble is, floods keep rising, so each generation adds a layer of dung and rubbish.",
+   "visual": "cutaway of the mound: coloured layers stack up one after another, the house lifting with each; LAYER ON LAYER label"
+  },
+  {
+   "text": "Neighbouring mounds then merge into one big village mound: a terp.",
+   "visual": "three farm mounds swell and merge into one broad round mound; VILLAGE TERP label"
+  },
+  {
+   "text": "Houses ring the top and step down the slopes, lanes running out like spokes.",
+   "visual": "top-down orbit: houses pop up in rings around the crown, radial lanes draw outward; RADIAL LANES label"
+  },
+  {
+   "text": "But the cattle? They live under your roof, so the herd stays high and dry.",
+   "visual": "cows walk up a lane into a byre end of a house as the floodwater rises around the mound; COWS INSIDE label"
+  },
+  {
+   "text": "Here's the twist. You're surrounded by seawater, and none of it is drinkable.",
+   "visual": "camera sweeps over the flooded marsh; SALT WATER label"
+  },
+  {
+   "text": "So the top gets a pond that catches rainwater for people and animals.",
+   "visual": "rain falls, a pond on the crown fills up and glints blue; FRESH WATER POND label"
+  },
+  {
+   "text": "Meanwhile, Gus waits out the storm knitting a scarf, with wool straight off a sheep.",
+   "visual": "Gus on the crown with two needles, a strand of wool running from a fluffy sheep to his knitting"
+  },
+  {
+   "text": "The scarf gets longer and longer, until the sheep is completely bald.",
+   "visual": "scarf piles up beside Gus, the sheep's fleece shrinks to nothing, it shivers; bubble Just one more row!"
+  },
+  {
+   "text": "Now the fun part. The tallest, at Hogebeintum, is about eight point eight metres.",
+   "visual": "camera rises up the steep flank of a tall terp to its crown; ≈ 8.8 M label",
+   "say": "Now the fun part. The tallest, at Hoh-guh-bine-tum, is about eight point eight metres."
+  },
+  {
+   "text": "Around the year twelve hundred, dikes arrived, and new mounds stopped.",
+   "visual": "a long dike grows along the coast, holding the sea back from the marsh; DIKES ≈ 1200 label"
+  },
+  {
+   "text": "For the grand finale, from the eighteen hundreds, many terps were dug away as fertiliser.",
+   "visual": "carts haul soil off a terp, its flank shrinking into a steep cut; TERP DIGGING + FERTILISER labels"
+  },
+  {
+   "text": "The mound was literally made of muck, and farmers bought it back.",
+   "visual": "carts roll out to fields, soil spreads, crops sprout; BOUGHT BACK label"
+  },
+  {
+   "text": "Digging also turned up countless finds, some spanning over a thousand years.",
+   "visual": "pots, combs and bones pop out of the cut face and glow; 1,000+ YEARS OF FINDS label"
+  },
+  {
+   "text": "About twelve hundred terps are recorded in Friesland and Groningen.",
+   "visual": "pull up high: dozens of mounds dot the green land; ≈ 1,200 TERPS label"
+  },
+  {
+   "text": "And that, my friend, is how you design a Frisian terp in Hogebeintum.",
+   "visual": "golden-hour orbit around the round village terp with its little central building; title FRISIAN TERP",
+   "say": "And that, my friend, is how you design a Frisian terp in Hoh-guh-bine-tum."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the terp slope, three-quarter view, the village mound and distant water behind; Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

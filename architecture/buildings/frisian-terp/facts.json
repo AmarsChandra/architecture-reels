@@ -1,0 +1,96 @@
+{
+ "building": "Frisian terp (wierde), artificial dwelling mound; example Hogebeintum (Hegebeintum)",
+ "city": "Hogebeintum (Hegebeintum), Friesland, northern Netherlands",
+ "architect": "none (vernacular, built up over generations)",
+ "year": "first mounds around 500 BC (about 2,500 years ago); new mound-building ended with dikes from around AD 1200",
+ "facts": [
+  {
+   "claim": "Terps are artificial dwelling mounds on the North Sea salt marshes, built to give safe ground during storm surges, high tides and floods",
+   "source": "https://en.wikipedia.org/wiki/Terp"
+  },
+  {
+   "claim": "Salt marshes were fertile farmland but regularly flooded; terps let settlers live in a regularly flooded area",
+   "source": "https://eos.org/articles/historic-solutions-to-sea-level-rise-may-help-modern-communities"
+  },
+  {
+   "claim": "The first terps date to about 500 BC; the oldest Dutch dwelling mounds are around 2,500 years old",
+   "value": 2500,
+   "source": "https://en.wikipedia.org/wiki/Terp ; https://www.wur.nl/en/news/many-more-dwelling-mounds-netherlands-previously-thought"
+  },
+  {
+   "claim": "Spoken as 'two and a half thousand years ago' (around 500 BC)",
+   "value": 2.5,
+   "derived": true,
+   "source": "derived from the 2,500-year figure above"
+  },
+  {
+   "claim": "Early terps were built for a single home and were modest: only about 0.4 to 1 metre above the likely highest flood levels (spoken as 'roughly a metre')",
+   "value": 1,
+   "source": "https://eos.org/articles/historic-solutions-to-sea-level-rise-may-help-modern-communities"
+  },
+  {
+   "claim": "The earliest mounds were built from salt-marsh turf (sods) and clay; they were gradually raised and extended with layers of sods, dung and trash",
+   "source": "https://link.springer.com/10.1007/978-3-319-09819-7_25 ; https://www.cambridge.org/core/product/5DE8ECCBF92239453E708D7A0C469073/core-reader"
+  },
+  {
+   "claim": "As flood threats grew, mounds were raised and widened; individual terps grew together into raised surfaces several metres high (village terps)",
+   "source": "https://eos.org/articles/historic-solutions-to-sea-level-rise-may-help-modern-communities"
+  },
+  {
+   "claim": "Hogebeintum is a terp village with a near perfect radial structure (houses around the top, lanes radiating out)",
+   "source": "https://en.wikipedia.org/wiki/Hegebeintum"
+  },
+  {
+   "claim": "Farmhouses on terps were byre-dwellings: people and cattle under one roof (e.g. excavated houses at the Ezinge wierde)",
+   "source": "https://en.wikipedia.org/wiki/Byre-dwelling ; https://www.rug.nl/news/2014/06/0617ezinge"
+  },
+  {
+   "claim": "A freshwater pond (dobbe), fed by rainwater, was often found in the centre of a wierde; dobbe ponds caught rainwater for livestock in the salt-affected landscape",
+   "source": "https://dbnl.org/tekst/sten009monu04_01/sten009monu04_01_0006.php ; https://frisiacoasttrail.blog/2024/09/29/between-leffinge-and-misthusum-understanding-the-basics-of-terps/"
+  },
+  {
+   "claim": "Hogebeintum (Hegebeintum) terp is about 8.8 m high, often called the highest terp in the Netherlands (at least the highest in Friesland)",
+   "value": 8.8,
+   "source": "https://en.wikipedia.org/wiki/Hegebeintum ; https://dbnl.org/tekst/berg229noor01_01/berg229noor01_01_0014.php"
+  },
+  {
+   "claim": "Hogebeintum has a small church on top of the terp (shown as a plain generic building, not named in narration)",
+   "source": "https://en.wikipedia.org/wiki/Hegebeintum"
+  },
+  {
+   "claim": "With dike building, which started around 1200, people stopped building new mounds (some sources put the first dikes earlier, ~AD 1000; spoken as 'from around the year twelve hundred')",
+   "value": 1200,
+   "source": "https://terpenenwierdenland.nl/terpen-and-wierden-land/frequently-asked-questions.html ; https://en.wikipedia.org/wiki/Terp"
+  },
+  {
+   "claim": "During the 19th and early 20th century many terps were (partly) dug away because the terp soil, manure and household waste, was sold/used as fertiliser for sandy and peaty soils (spoken as 'the eighteen and nineteen hundreds')",
+   "value": 1800,
+   "source": "https://rug.nl/research/groningen-institute-of-archaeology/research/research-groups/settlement-development-of-frisian-terp-sites-eia-lma?lang=en ; https://core.ac.uk/download/519015281.pdf"
+  },
+  {
+   "claim": "Terp digging era spans the eighteen hundreds and nineteen hundreds (Hogebeintum itself partly dug 1896-1905)",
+   "value": 1900,
+   "source": "https://en.wikipedia.org/wiki/Hegebeintum ; https://rug.nl/research/groningen-institute-of-archaeology/research/research-groups/settlement-development-of-frisian-terp-sites-eia-lma?lang=en"
+  },
+  {
+   "claim": "'Farmers bought it back': the mound soil was largely manure and household waste, and was sold to farmers as fertiliser (cheeky phrasing of the fertiliser trade)",
+   "derived": true,
+   "source": "https://rug.nl/research/groningen-institute-of-archaeology/research/research-groups/settlement-development-of-frisian-terp-sites-eia-lma?lang=en"
+  },
+  {
+   "claim": "Terp digging turned up numerous objects, frequently spanning over a thousand years for each individual terp",
+   "value": 1000,
+   "source": "https://rug.nl/research/groningen-institute-of-archaeology/research/research-groups/settlement-development-of-frisian-terp-sites-eia-lma?lang=en"
+  },
+  {
+   "claim": "Some 1,200 terps are recorded in Friesland and Groningen (955 in Friesland and 235 in Groningen per Terpen- en Wierdenland)",
+   "value": 1200,
+   "source": "https://en.wikipedia.org/wiki/Terp ; https://terpenenwierdenland.nl/terpen-and-wierden-land/frequently-asked-questions.html"
+  },
+  {
+   "claim": "Terp habitation was a successful way of life for more than 1,500 years (not spoken)",
+   "value": 1500,
+   "source": "https://eos.org/articles/historic-solutions-to-sea-level-rise-may-help-modern-communities"
+  }
+ ]
+}
