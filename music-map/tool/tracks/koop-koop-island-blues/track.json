@@ -1,0 +1,23 @@
+{
+  "title": "Koop Island Blues",
+  "artist": "Koop",
+  "label": "Compost",
+  "year": "2006",
+  "genre": "Downtempo",
+  "country": "Sweden",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/14616729",
+  "video_url": "",
+  "_deezer_genres": [
+    "Dance"
+  ],
+  "_deezer_release_date": "2007-06-05",
+  "target": [
+    4376,
+    2260
+  ]
+}
