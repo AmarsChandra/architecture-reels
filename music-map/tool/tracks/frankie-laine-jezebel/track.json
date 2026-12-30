@@ -1,0 +1,24 @@
+{
+  "title": "Jezebel",
+  "artist": "Frankie Laine",
+  "label": "Columbia",
+  "year": "1951",
+  "genre": "Lounge",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4269639742",
+  "video_url": "",
+  "_deezer_genres": [
+    "Country",
+    "Pop"
+  ],
+  "_deezer_release_date": "2023-01-01",
+  "target": [
+    5691,
+    1870
+  ]
+}
