@@ -1,6 +1,6 @@
 # All videos
 
-553 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+554 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -284,6 +284,7 @@
 | [Leeza SOHO](videos/leeza-soho.mp4) | Beijing | 2019 | 78 s | [source](buildings/leeza-soho/) |
 | [LEGO House](videos/lego-house.mp4) | Billund | 2017 | 80 s | [source](buildings/lego-house/) |
 | [Lighthouse of Alexandria (Pharos)](videos/pharos-alexandria.mp4) | Alexandria | 280 | 80 s | [source](buildings/pharos-alexandria/) |
+| [Little Island](videos/little-island-nyc.mp4) | New York (Hudson River, Manhattan) | 2021 | 78 s | [source](buildings/little-island-nyc/) |
 | [Living root bridges (Jingkieng Jri)](videos/living-root-bridges.mp4) | Meghalaya, India (East Khasi Hills, e.g. Nongriat near Sohra/Cherrapunji) |  | 79 s | [source](buildings/living-root-bridges/) |
 | [Lloyd's Building](videos/lloyds-building.mp4) | London | 1986 | 79 s | [source](buildings/lloyds-building/) |
 | [London Eye](videos/london-eye.mp4) | London | 2000 | 80 s | [source](buildings/london-eye/) |

@@ -1,0 +1,84 @@
+{
+ "slug": "odeillo-solar-furnace",
+ "title": "How the Odeillo Solar Furnace was designed",
+ "sentences": [
+  {
+   "text": "Your brief: build a furnace hotter than lava that burns no fuel, only sunlight.",
+   "visual": "fast low skim over a sunny Pyrenean hillside, rows of flat mirrors flashing past, glowing hot spot ahead; HOTTER THAN LAVA label"
+  },
+  {
+   "text": "So you start simple: a giant magnifying glass, pointed straight up at the sky.",
+   "visual": "huge lens on a frame rises over the meadow, sun dot below it"
+  },
+  {
+   "text": "Small problem: a lens that big would sag under its own weight, so you use a mirror.",
+   "visual": "lens droops and sags in the middle, SAG label; it vanishes"
+  },
+  {
+   "text": "A curved mirror dish bounces every ray inward to one spot.",
+   "visual": "dish appears; yellow parallel rays hit it and converge to one point; FOCUS label"
+  },
+  {
+   "text": "Trouble is, the sun moves all day, so the dish must swivel to follow it.",
+   "visual": "sun arcs across the sky, the dish creaks round to follow, rays drift off the point"
+  },
+  {
+   "text": "But it's fifty four metres wide and eight storeys tall, far too big to swivel.",
+   "visual": "the giant parabola rises on the building face beside tiny people and a car; 54 m and 8 STOREYS labels"
+  },
+  {
+   "text": "Here's the twist: you keep the giant mirror still and bolt it to the face of a building.",
+   "visual": "8-storey building slides up behind the parabola, mirror locks on; FIXED label"
+  },
+  {
+   "text": "Then you fill the slope in front with sixty three flat mirrors on motors.",
+   "visual": "terraced slope, heliostats pop up row by row; 63 HELIOSTATS label"
+  },
+  {
+   "text": "Each one tilts to follow the sun and throws its light into the big dish.",
+   "visual": "close on a heliostat tilting, beam shoots across to the dish"
+  },
+  {
+   "text": "Flat mirrors do the tracking, the curved one does the focusing: two jobs, two stages.",
+   "visual": "side view: sun to heliostat to dish to focus, beams light up in sequence; TRACK and FOCUS labels"
+  },
+  {
+   "text": "Now the fun part: the dish is made of thousands of small mirrors, all aimed at one point.",
+   "visual": "push along the dish face, tiles glint one after another"
+  },
+  {
+   "text": "All that light meets in a tower eighteen metres away, in a circle about eighty centimetres wide.",
+   "visual": "beams converge into the focal tower opening; glowing spot; 80 cm label"
+  },
+  {
+   "text": "That's about one megawatt of sunlight, enough to blast past three thousand degrees.",
+   "visual": "spot flares white hot, sparks; 1 MW and 3,000 C labels"
+  },
+  {
+   "text": "So where do you build it? High in the French Pyrenees, about fifteen hundred metres up.",
+   "visual": "crane up the mountain, village and pines below; 1,500 m label"
+  },
+  {
+   "text": "The air is thin, dry and clean, with over two thousand five hundred sunny hours a year.",
+   "visual": "clear blue sky, sun sweeping, cloud shadows passing; 2,500 HOURS label"
+  },
+  {
+   "text": "Meanwhile, Gus slides one corn kernel into the hot spot, and out rolls a popcorn the size of a car.",
+   "visual": "Gus at the focal tower pushes a kernel on a tray into the glow; POP; a car-sized popcorn rolls out past a parked car; bubble Family size."
+  },
+  {
+   "text": "For the grand finale: since nineteen seventy, it has tested materials against extreme heat.",
+   "visual": "golden hour; samples glowing at the focus; 1970 label"
+  },
+  {
+   "text": "And that, my friend, is how you design the Odeillo Solar Furnace in the French Pyrenees.",
+   "visual": "golden hero orbit of the mirror building and heliostat field, title ODEILLO SOLAR FURNACE",
+   "say": "And that, my friend, is how you design the Oh-day-yo Solar Furnace in the French Pyrenees."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the terrace among heliostats, three-quarter view, camera alongside, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}
