@@ -201,11 +201,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const z = r() * 40; for (const sg of [-1, 1]) if (r() < 0.6) list.push({ p: [sg * 29.97, y, z], s: [0.12, sz * 0.6, sz * (1 + r())], rx: (r() - 0.5) * 0.6, c }); } }
     inst(dio, kit.mat(0xffffff), list, boxG, false); }
   const shaftCol = [L_TURF, L_PEAT, L_CLAY].map(L => ({ L, m: layBox(-SHW, SHW, -SHD, 0, L) }));
-  const dioHeath = []; { const r = rng(8); for (let i = 0; i < 5400; i++) { const x = i < 2400 ? -160 + r() * 320 : -45 + r() * 90, z = i < 2400 ? -160 + r() * 200 : -45 + r() * 44; if (z > -1 && Math.abs(x) < 32) continue; if (z > -2 && z < 41 && Math.abs(x) < 31) continue; const s = 0.5 + r() * 0.9; dioHeath.push({ p: [x, 0.12 * s, z], s: [s * 1.1, s * 0.5, s], r: r() * 3, c: [0x6b4f5e, 0x5d6a3a, 0x8a7a4a][i % 3] }); } inst(dio, kit.mat(0xffffff), dioHeath, new THREE.IcosahedronGeometry(1, 0)); }
+  const dioHeath = []; { const r = rng(8); for (let i = 0; i < 9400; i++) { const x = i < 2400 ? -160 + r() * 320 : -45 + r() * 90, z = i < 2400 ? -160 + r() * 200 : -45 + r() * 44; if (z > -1 && Math.abs(x) < 32) continue; if (z > -2 && z < 41 && Math.abs(x) < 31) continue; const s = 0.5 + r() * 0.9; dioHeath.push({ p: [x, 0.12 * s, z], s: [s * 1.1, s * 0.5, s], r: r() * 3, c: [0x6b4f5e, 0x5d6a3a, 0x8a7a4a][i % 3] }); } inst(dio, kit.mat(0xffffff), dioHeath, new THREE.IcosahedronGeometry(1, 0)); }
   { const r = rng(2); const st = []; for (let i = 0; i < 60; i++) { const x = -29 + r() * 58, z = 1 + r() * 38; st.push({ p: [x, -13, z], s: [0.5 + r(), 0.3, 0.5 + r()], r: r() * 3, c: 0x7f7d76 }); } inst(dio, kit.mat(0xffffff), st, new THREE.DodecahedronGeometry(1, 0)); }
   // naive pier standing on the peat (S4)
   const naive = new THREE.Group(); naive.position.set(0, 0, -SHD / 2); dio.add(naive);
-  kit.box(naive, [4, 14, SHD - 0.3], 0, [0, 0, 0], { material: stoneM }); kit.box(naive, [4.6, 0.6, SHD], 0, [0, 14, 0], { material: capM });
+  kit.box(naive, [4, 9, SHD - 0.3], 0, [0, 0, 0], { material: stoneM }); kit.box(naive, [4.6, 0.6, SHD], 0, [0, 9, 0], { material: capM });
   // dig crew, tripod + bucket (S5)
   const digCrew = [0, 1, 2].map(k => { const g = new THREE.Group(); dio.add(g); kit.person(g, [0, 0, 0], 1.0); const arm = new THREE.Group(); arm.position.set(0.25, 1.25, 0); g.add(arm); kit.rod(arm, [0, 0, 0], [0.9, 0.5, 0], 0.06, 0x5a4030); kit.box(arm, [0.5, 0.12, 0.12], 0x666666, [0.9, 0.5, 0]); return { g, arm, x: -1.8 + k * 1.8, z: -SHD / 2 + (k - 1) * 1.6 }; });
   const tripod = new THREE.Group(); tripod.position.set(0, 0, -SHD / 2); dio.add(tripod);
@@ -513,8 +513,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(3), (t, u) => ({ pos: clampCam([lerp(-12, -70, u), lerp(6, 48, u), lerp(30, 160, u)]), look: [lerp(-5, 0, u), lerp(18, 22, u), 0] }));
   // S4-S5: trench face; pier leans, then the shaft is dug to rock
   dir.follow(T0(4), (t, u) => {
-    if (t < T0(5)) { const k = (t - T0(4)) / D(4); return { pos: [DX + lerp(-21, 4, k), lerp(-3, 2, k), lerp(12.5, 11, k)], look: [DX + lerp(-6, 0, k), lerp(2.2, 3, k), lerp(-4, -2, k)] }; }
-    const k = (t - T0(5)) / D(5); return { pos: [DX + lerp(4, 13, k), lerp(2, -5, k), lerp(11, 13, k)], look: [DX + lerp(0, 2, k), lerp(3, -4.5, k), -2] }; });
+    const orb = a => [DX + Math.sin(a) * 13, 0, -4 + Math.cos(a) * 13];
+    if (t < T0(5)) { const k = (t - T0(4)) / D(4), p = orb(lerp(-1.0, 0.5, k)); return { pos: [p[0], lerp(9, 7, k), p[2]], look: [DX, 1, -3] }; }
+    const k = ease.cruise((t - T0(5)) / D(5)), p = orb(0.5); return { pos: [lerp(p[0], DX + 13, k), lerp(7, -5, k), lerp(p[2], 13, k)], look: [DX + lerp(0, 2, k), lerp(1, -4.5, k), lerp(-3, -2, k)] }; });
   // S6: the pier climbs out of the shaft; camera tilts up with it
   dir.follow(T0(6), (t, u) => ({ pos: [DX + lerp(13, -11, u), lerp(-7, 7, u), lerp(14, 20, u)], look: [DX, lerp(-5, 7, u), -3] }));
   // S7: under the arch being bricked over its centring
@@ -527,7 +528,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S11: alongside the freight train in the wind
   dir.follow(T0(11), (t, u) => { const xf = -150 + 14 * (t - T0(11)); return { pos: [xf - 74 + 8 * u, lerp(44, 40, u), lerp(22, 26, u)], look: [xf - 64, DECK + 1.5, 6] }; });
   // S12: Gus flaps up the king pier face; crown lands
-  dir.follow(T0(12), (t, u) => { const up = prog(t, T0(12) + 0.05, 1.3, ease.out); return { pos: [GKING.x + lerp(-4.0, -1.8, u), lerp(H(GKING.x, 10) + 3, GKING.y + 1.5, up), GKING.z + lerp(8.0, 4.6, u)], look: [GKING.x, lerp(H(GKING.x, 10) + 1.5, GKING.y + 1.0, up), GKING.z] }; });
+  dir.follow(T0(12), (t, u) => { const up = prog(t, T0(12) + 0.05, 1.3, ease.out); return { pos: [GKING.x + lerp(-6.0, 2.6, u), lerp(H(GKING.x, 10) + 3, GKING.y + 1.5, up), GKING.z + lerp(8.0, 4.6, u)], look: [GKING.x, lerp(H(GKING.x, 10) + 1.5, GKING.y + 1.0, up), GKING.z] }; });
   // S13: over Gus's shoulder down to his "subjects"
   dir.follow(T0(13), (t, u) => { const k = smooth(T0(13) + 0.15, wBow - 0.05, t);
     const pa = [GKING.x + 3.5, GKING.y + 1.6, GKING.z + 6.5], pb = [lerp(6, 2, u), 5.5, lerp(46, 41, u)];

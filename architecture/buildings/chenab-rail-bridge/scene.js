@@ -23,7 +23,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const w467 = at(/^(four|467)/i, T0(5)) ?? T0(5) + 3.2;
   const w2021 = at(/^(twenty|2021)/i, T0(11)) ?? T0(11) + 3.4;
   const w260 = at(/^(two|260)/i, T0(12)) ?? T0(12) + 2.2;
-  const w1315 = at(/^(one|1315|1,315)/i, T0(16) + 2) ?? T0(16) + 3.6;
+  const w1315 = at(/^(over|thirteen|13|1300|1,300)/i, T0(16) + 2) ?? T0(16) + 3.6;
   const w2025 = at(/^(twenty|2025)/i, T0(18)) ?? T0(18) + 2.4;
   const wQuake = at(/^earthquake/i, T0(4)) ?? T0(4) + 2.8;
   const wConc = at(/^concrete/i, T0(14)) ?? T0(14) + 4.2;

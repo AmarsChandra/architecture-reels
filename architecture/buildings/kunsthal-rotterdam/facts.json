@@ -1,0 +1,23 @@
+{
+ "building": "Kunsthal",
+ "city": "Rotterdam",
+ "architect": "not named in narration",
+ "year": 1992,
+ "facts": [
+  {"claim": "The Kunsthal opened in 1992 (officially opened 1 November 1992)", "value": 1992, "source": "https://www.kunsthal.nl/en/about-kunsthal/building/history-kunsthal/"},
+  {"claim": "Officially opened on 1 November 1992 in the Museumpark, Rotterdam", "value": 1992, "source": "https://en.wikipedia.org/wiki/Kunsthal"},
+  {"claim": "The Kunsthal has no permanent collection; it shows temporary exhibitions", "source": "https://en.wikipedia.org/wiki/Kunsthal"},
+  {"claim": "The site lies between the Maasboulevard/Westzeedijk, a road on top of a dike, and the lower Museumpark", "source": "https://www.archweb.com/en/-civilians-architectures/art-gallery/"},
+  {"claim": "The building is a square crossed by two routes: an east-west road parallel to the Maasboulevard, and a public north-south ramp continuing the axis of the Museumpark", "source": "https://www.architecturelab.net/kunsthal-oma/"},
+  {"claim": "At the bottom of the dike embankment a service road traverses the building", "source": "https://www.archweb.com/en/-civilians-architectures/art-gallery/"},
+  {"claim": "A height difference of six metres between Westzeedijk and Museumpark is bridged by a public pedestrian ramp that slices through the building (another source gives five metres; narration says 'about six')", "value": 6, "source": "https://archeyes.com/kunsthal-rotterdam-by-oma-a-study-in-spatial-complexity/"},
+  {"claim": "The ramp alongside the display hall is a public route from Westzeedijk to the Museumpark", "source": "https://www.kunsthal.nl/en/plan-your-visit/exhibitions/kunsthal-insideout-boris-acket/"},
+  {"claim": "The brief demanded three major exhibition spaces, usable jointly or separately, plus an auditorium and an independently accessible restaurant; the built design has three large exhibition halls and two smaller galleries (the venue today counts seven exhibition spaces)", "value": 3, "source": "https://www.oma.com/projects/kunsthal"},
+  {"claim": "Circulation is a continuous spiral/loop of ramps and sloping floor planes linking the halls", "source": "https://www.oma.com/projects/kunsthal"},
+  {"claim": "The Kunsthal describes a spiral-shaped route tying the building's areas together; the auditorium hall slopes upward and seats over 300", "source": "https://www.kunsthal.nl/en/plan-your-visit/at-the-kunsthal/auditorium"},
+  {"claim": "A second ramp runs parallel and in reverse and holds the auditorium, with the restaurant beneath it", "source": "https://archilovers.com/projects/122145/de-kunsthal.html"},
+  {"claim": "The main entrance lies on the public ramp, where the ramps meet at the central point of the building", "source": "https://www.archdaily.com/102825/ad-classics-kunsthal-oma"},
+  {"claim": "About 3,300 m2 of exhibition space", "value": 3300, "source": "https://en.wikipedia.org/wiki/Kunsthal"},
+  {"claim": "Director: 'We are able to organise circa 25 exhibitions every year' (other sources: over twenty a year)", "value": 25, "source": "https://issuu.com/scanmagazine/docs/discoverbenelux_14_feb_2015/47"}
+ ]
+}

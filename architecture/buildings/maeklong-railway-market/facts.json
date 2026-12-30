@@ -1,0 +1,80 @@
+{
+ "building": "Maeklong Railway Market",
+ "city": "Samut Songkhram, Thailand",
+ "architect": "No single designer; an everyday vendor arrangement on a working line",
+ "year": 1905,
+ "facts": [
+  {
+   "claim": "Market stalls sit directly on and beside the working Maeklong line next to Maeklong station; nicknamed the 'umbrella pulldown market' because vendors pull down/fold their awnings and umbrellas for each train",
+   "source": "https://www.atlasobscura.com/places/maeklong-railway-market"
+  },
+  {
+   "claim": "Maeklong station opened on 10 June 1905 on the Ban Laem-Maeklong line; spoken as 'nineteen oh five'",
+   "value": 1905,
+   "source": "https://en.wikipedia.org/wiki/Maeklong_railway_station"
+  },
+  {
+   "claim": "When the line was built at the turn of the 20th century, local sellers simply carried on holding their market on the same spot",
+   "source": "https://www.euronews.com/2019/04/02/watch-the-thai-market-that-has-a-train-line-running-through-it"
+  },
+  {
+   "claim": "Over a century since 1905 (2026 - 1905 = 121 years); spoken as 'over a century later'",
+   "value": 100,
+   "derived": true,
+   "source": "https://en.wikipedia.org/wiki/Maeklong_railway_station"
+  },
+  {
+   "claim": "Four trains a day arrive at Mae Klong from Ban Laem and four depart (2015 timetable: departures 6.20, 9.00, 11.30, 15.00). Other sources quote six or seven passes; schedules change",
+   "value": 4,
+   "source": "https://deeparrival.com/insights/food-culture/thailand-maeklong-railway-market-train-umbrella-market/"
+  },
+  {
+   "claim": "Four departure times from Mae Klong in the timetable",
+   "value": 4,
+   "source": "https://www.bangkokpost.com/thailand/general/918553/folding-umbrella-market-trains-return-to-service"
+  },
+  {
+   "claim": "4 arrivals + 4 departures = about 8 passes through the market a day (sources range 6 to 8; spoken as eight)",
+   "value": 8,
+   "derived": true,
+   "source": "https://deeparrival.com/insights/food-culture/thailand-maeklong-railway-market-train-umbrella-market/"
+  },
+  {
+   "claim": "The market is laid out along about 100 metres of railway track",
+   "value": 100,
+   "source": "https://www.euronews.com/2019/04/02/watch-the-thai-market-that-has-a-train-line-running-through-it"
+  },
+  {
+   "claim": "Margin of almost eight inches (about 20 cm) between the train and the vendors; spoken as 'about twenty centimetres'",
+   "value": 20,
+   "derived": true,
+   "source": "https://tribune.com.pk/story/822736/talad-rom-hoop-trained-to-sell"
+  },
+  {
+   "claim": "Some goods are left on low trays on the ground and the train passes right over them; stalls clear the train by inches",
+   "source": "https://www.traveller.com.au/shopping-in-the-express-aisle-g414"
+  },
+  {
+   "claim": "Vendors pull back their awnings and baskets as a train approaches, then put everything back once it has passed",
+   "source": "https://www.odditycentral.com/pics/the-maeklong-railway-food-market-a-strange-wonder-of-thailand.html"
+  },
+  {
+   "claim": "A warning bell/announcement is sounded over the market's sound system as the train approaches, and the train slows down through the market",
+   "source": "https://thaiest.com/en/blog/maeklong-railway-market-talad-rom-hub"
+  },
+  {
+   "claim": "Average speed on the line is about 30 km/h (operating speed listed as 31 km/h); line-wide figure, the train goes slower still through the market",
+   "value": 30,
+   "source": "https://en.wikipedia.org/wiki/Maeklong_Railway"
+  },
+  {
+   "claim": "Trains are short diesel railcars",
+   "source": "https://www.traveller.com.au/shopping-in-the-express-aisle-g414"
+  }
+ ],
+ "dropped": [
+  "Exact time to clear the market (sources say 'three minutes' or 'seconds'): not spoken as a number",
+  "Speed inside the market itself: no reliable figure; only the line average is spoken",
+  "Market start year 1905/1984: conflicting; only the station opening year is used"
+ ]
+}
