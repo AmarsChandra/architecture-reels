@@ -56,7 +56,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const r = rng(17), cols = [0x9cb86a, 0xb8c27a, 0x88a85e, 0xc9b87a, 0xa4bf72, 0x7f9f58, 0xd2c48a];
     for (let i = -7; i <= 7; i++) for (let j = -7; j <= 6; j++) {
       const cx = i * 60, cz = j * 60 - 20;
-      if (Math.abs(cx) < 125 && cz > -95 && cz < 75) continue;
+      if (Math.abs(cx) < 125 && cz > -95 && cz < 75) continue; if (Math.abs(cz - EZ) < 45) continue;
       fieldL.push({ p: [cx, 0.06, cz], s: [58, 0.1, 58], c: cols[Math.floor(r() * cols.length)] });
       hedgeL.push({ p: [cx, 0.8, cz - 30], s: [60, 1.6, 1.4], c: 0x5d7f45 }, { p: [cx + 30, 0.8, cz], s: [1.4, 1.6, 60], c: 0x5d7f45 });
     } }
@@ -206,7 +206,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const eLane = new THREE.Mesh(new THREE.PlaneGeometry(320, 5, 64, 1), new THREE.MeshStandardMaterial({ map: laneT, roughness: 1, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 })); eLane.rotation.x = -Math.PI / 2; eLane.position.set(0, 0.15, EZ - 4.5); easton.add(eLane);
   const eGrass = new THREE.Mesh(new THREE.PlaneGeometry(320, 26, 64, 4), new THREE.MeshStandardMaterial({ map: grassT, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 })); eGrass.rotation.x = -Math.PI / 2; eGrass.position.set(0, 0.08, EZ + 3); easton.add(eGrass);
   for (let x = -140; x <= 140; x += 13) cottage(easton, x + (Math.abs(x) % 3), EZ - 12, 7, 5, 3.4, [0xf1e6d2, 0xe8d8bc, 0xf6efe2, 0xeadcc4][Math.abs(x / 13 | 0) % 4], Math.PI);
-  for (let x = -145; x <= 145; x += 9) kit.tree(easton, [x, 0, EZ + 9 + (Math.abs(x) % 4)], 1.0 + (Math.abs(x) % 5) * 0.08);
+  for (let x = -145; x <= 145; x += 9) kit.tree(easton, [x, 0, EZ + 15 + (Math.abs(x) % 4)], 1.0 + (Math.abs(x) % 5) * 0.08);
   const eFolk = []; for (let n = 0; n < 6; n++) { const p = kit.person(easton, [0, 0, EZ - 4.5]); p.children[0].material = kit.mat([0x8a5a4a, 0x4f6f8f, 0x6f8a5a][n % 3]); eFolk.push(p); }
   let eLen = -1;
   const setEaston = k => { if (Math.abs(k - eLen) < 1e-4) return; eLen = k; const xe = lerp(EX0, EX1, Math.max(0.01, k)); const pth = u => { const x = lerp(EX0, xe, u); return [x, EZ + zW(x)]; }; eRib.userData.update(pth, TH, H); eCop.userData.update(pth, TH + 0.06, 0.06, H); };
@@ -257,7 +257,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     wobbles: wAt(/^wobble/i, 4, T0(4) + 1.6), over: wAt(/^over/i, 4, T1(4) - 0.7),
     two5: wAt(/^(two|2)$/i, 5, T0(5) + 1.0), butt: wAt(/^buttress/i, 5, T1(5) - 0.9),
     twice: wAt(/^twice/i, 6, T0(6) + 1.2), money: wAt(/^money/i, 6, T1(6) - 0.4),
-    thick7: wAt(/^thick/i, 7, T0(7) + 1.9), waves: wAt(/^waves/i, 7, T1(7) - 0.6),
+    thick7: wAt(/^thick/i, 7, T0(7) + 1.9), bend: wAt(/^bend/i, 7, T1(7) - 1.2), waves: wAt(/^waves/i, 7, T1(7) - 0.6),
     back8: wAt(/^back/i, 8, T0(8) + 1.0), stands8: wAt(/^stands/i, 8, T1(8) - 1.2),
     braces: wAt(/^braces/i, 9, T0(9) + 0.6), butt9: wAt(/^buttress/i, 9, T1(9) - 0.9),
     straight10: wAt(/^straight/i, 10, T0(10) + 1.5), fifth: wAt(/^fifth/i, 10, T1(10) - 0.8),
@@ -289,7 +289,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   Hh(lbl('2 BRICKS THICK', WRM), wn.two5 - 0.1, T0(6), 0, YA, 0.12);
   Hh(lbl('+ BUTTRESSES', ORG), wn.butt - 0.1, T0(6), 0, YB, 0.11);
   Hh(lbl('≈ 2× THE BRICKS', YEL), wn.twice - 0.1, T0(7), 0, YA, 0.13);
-  Hh(lbl('BEND IT INTO WAVES', GRN), wn.waves - 0.2, T0(8), 0, YA, 0.11);
+  Hh(lbl('BEND IT INTO WAVES', GRN), wn.bend - 0.1, T0(8), 0, YA, 0.11);
   Hh(lbl('LIKE FOLDED PAPER', WRM), wn.back8 + 0.2, T0(9), 0, YA, 0.12);
   Hh(lbl('SELF-BRACING', GRN), wn.braces - 0.1, T0(10), 0, YA, 0.13);
   Hh(lbl('NO BUTTRESSES', WRM), wn.butt9 - 0.1, T0(10), 0, YB, 0.11);
@@ -333,7 +333,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const thickOn = t => between(t, T0(SN.fix), T0(SN.paper));
   const backK = t => t < T0(SN.twist) ? prog(t, T0(SN.fix) + 0.1, 0.7, ease.out) : 1 - prog(t, wn.thick7 - 0.6, 0.5, ease.in);
   const buttK = (t, k) => t < T0(SN.twist) ? prog(t, wn.butt - 0.3 + k * 0.04, 0.35, ease.back) : 1 - prog(t, wn.thick7 - 0.7 + k * 0.02, 0.4, ease.in);
-  const waveK = t => t < T0(SN.twist) ? 0 : prog(t, wn.waves - 0.45, 1.8, ease.inOut);
+  const waveK = t => t < T0(SN.twist) ? 0 : prog(t, wn.bend - 0.15, Math.max(1.2, T1(SN.twist) - wn.bend + 0.1), ease.inOut);
   const treeK = (t, k) => t < T0(SN.pocket) ? 0 : prog(t, wn.pocket - 0.8 + k * 0.12, 0.45, ease.back);
   const ripeK = t => t < T0(SN.pocket) ? 0 : prog(t, wn.ripen - 0.9, 1.6, ease.inOut);
   const pocketsOn = t => t >= T0(SN.pocket);

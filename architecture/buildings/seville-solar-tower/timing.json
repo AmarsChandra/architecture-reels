@@ -1,0 +1,125 @@
+{
+ "duration": 81.287,
+ "sentences": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 3.904,
+   "text": "Your brief: keep a solar power station running at midnight, with zero sun."
+  },
+  {
+   "i": 1,
+   "t0": 4.024,
+   "t1": 7.181,
+   "text": "The secret hides in a tank of something farmers spread on fields."
+  },
+  {
+   "i": 2,
+   "t0": 7.301,
+   "t1": 10.739,
+   "text": "So you start simple: a big field of solar panels, facing the sun."
+  },
+  {
+   "i": 3,
+   "t0": 10.859,
+   "t1": 14.522,
+   "text": "Small problem. At sunset the panels stop, and the town goes dark."
+  },
+  {
+   "i": 4,
+   "t0": 14.642,
+   "t1": 17.915,
+   "text": "Trouble is, batteries for one night would pile up into a mountain."
+  },
+  {
+   "i": 5,
+   "t0": 18.035,
+   "t1": 22.174,
+   "text": "Easy fix. A ring of about two thousand six hundred and fifty flat mirrors."
+  },
+  {
+   "i": 6,
+   "t0": 22.294,
+   "t1": 26.066,
+   "text": "Each tracks the sun, aiming at one tower a hundred and forty metres tall."
+  },
+  {
+   "i": 7,
+   "t0": 26.186,
+   "t1": 31.096,
+   "text": "About as tall as a forty storey building, over a field bigger than two hundred football pitches."
+  },
+  {
+   "i": 8,
+   "t0": 31.216,
+   "t1": 34.422,
+   "text": "Here's the twist. The light doesn't make electricity. It heats salt."
+  },
+  {
+   "i": 9,
+   "t0": 34.542,
+   "t1": 39.798,
+   "text": "Not table salt: a fertiliser mix, heated to about five hundred and sixty five degrees."
+  },
+  {
+   "i": 10,
+   "t0": 39.918,
+   "t1": 43.695,
+   "text": "It pours into a giant insulated tank, a thermos flask for sunshine."
+  },
+  {
+   "i": 11,
+   "t0": 43.815,
+   "t1": 46.825,
+   "text": "Meanwhile, Gus plays a sneaky game of statues with the mirrors."
+  },
+  {
+   "i": 12,
+   "t0": 46.945,
+   "t1": 50.708,
+   "text": "Every time he turns his back, they tilt. He whips round. Not a twitch."
+  },
+  {
+   "i": 13,
+   "t0": 50.828,
+   "t1": 54.44,
+   "text": "Now the fun part. The sun sets, but the salt stays hot for hours."
+  },
+  {
+   "i": 14,
+   "t0": 54.56,
+   "t1": 59.49,
+   "text": "It boils water into steam, spinning a turbine that powers about twenty five thousand homes."
+  },
+  {
+   "i": 15,
+   "t0": 59.61,
+   "t1": 63.776,
+   "text": "But if the salt drops below about two hundred and twenty degrees, it freezes solid."
+  },
+  {
+   "i": 16,
+   "t0": 63.896,
+   "t1": 68.434,
+   "text": "So used salt waits in a second tank at around two hundred and ninety, then climbs back up."
+  },
+  {
+   "i": 17,
+   "t0": 68.554,
+   "t1": 73.587,
+   "text": "For the grand finale: about fifteen hours with no sun, so in summer it runs round the clock."
+  },
+  {
+   "i": 18,
+   "t0": 73.707,
+   "t1": 77.019,
+   "text": "And that, my friend, is how you design a solar tower near Seville."
+  },
+  {
+   "i": 19,
+   "t0": 77.139,
+   "t1": 80.467,
+   "text": "Follow, and Gus picks the next building."
+  }
+ ]
+}

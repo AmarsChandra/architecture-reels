@@ -1,0 +1,83 @@
+{
+ "building": "Heliotrop (rotating solar house)",
+ "city": "Freiburg im Breisgau, Germany",
+ "architect": "Rolf Disch (not named in narration)",
+ "year": "completed 1994 (Baunetz Wissen gives October 1994)",
+ "facts": [
+  {
+   "claim": "Completed in 1994 in Freiburg as the architect's own experimental house and office",
+   "value": 1994,
+   "source": "https://www.baunetzwissen.de/solar/objekte/wohnen/baumhaus-heliotrop-in-freiburg-72736 ; https://structurae.net/de/bauwerke/solarhaus-heliotrop ; https://en.wikipedia.org/wiki/Heliotrope_(building)"
+  },
+  {
+   "claim": "Problem: the sun moves across the sky during the day; a fixed house leaves some sides in shade. Solution: the whole cylindrical house rotates to follow the sun",
+   "source": "https://visit.freiburg.de/en/heliotrope ; https://en.wikipedia.org/wiki/Heliotrope_(building) ; https://www.koreatimes.co.kr/world/20100831/rotating-solar-house-collect-more-energy"
+  },
+  {
+   "claim": "The rotating building weighs about one hundred tonnes (DB Bauzeitung; a resident on hejasolar: 'jenen Ring, auf den das Haus mit hundert Tonnen geschraubt ist')",
+   "value": 100,
+   "source": "https://www.db-bauzeitung.de/db-archiv/experimentalhaus-heliotrop-freiburg/ ; https://www.hejasolar.com/solartechnologien/das-solarhaus-heliotrop/"
+  },
+  {
+   "claim": "Comparison: 100 tonnes is about the weight of eight empty 12 m city buses (about 12 t each)",
+   "value": 8,
+   "derived": true,
+   "source": "derived: 100 t / ~12 t per standard 12 m city bus = ~8"
+  },
+  {
+   "claim": "The axis is a fixed central wooden column about 14 m tall (about 2.9 m diameter), a cylindrical stairwell with a spiral staircase that carries the building; the house turns around it",
+   "value": 14,
+   "source": "https://www.baunetzwissen.de/solar/objekte/wohnen/baumhaus-heliotrop-in-freiburg-72736 ; https://www.archilovers.com/projects/44203/heliotrop.html ; https://www.db-bauzeitung.de/db-archiv/experimentalhaus-heliotrop-freiburg/"
+  },
+  {
+   "claim": "The glulam timber house winds cylindrically around the central column; the base is a reinforced-concrete plinth storey holding the rotation mechanism",
+   "source": "https://www.baunetzwissen.de/solar/objekte/wohnen/baumhaus-heliotrop-in-freiburg-72736 ; https://www.haustechnikdialog.de/SHKwissen/349/Heliotrop-Haus"
+  },
+  {
+   "claim": "Rotation via a slewing ring (Drehkranz with Schwenklager) on which the house sits, driven by an electric motor",
+   "source": "https://www.haustechnikdialog.de/SHKwissen/349/Heliotrop-Haus ; https://www.hejasolar.com/solartechnologien/das-solarhaus-heliotrop/"
+  },
+  {
+   "claim": "The rotation motor has about 120 W and uses about 20 kWh of electricity per year (architects' figures, via German Wikipedia / Structurae)",
+   "value": 120,
+   "source": "https://de.wikipedia.org/wiki/Heliotrop_(Geb%C3%A4ude) ; https://structurae.net/de/bauwerke/solarhaus-heliotrop"
+  },
+  {
+   "claim": "Comparison: 120 W is about two old 60 W incandescent light bulbs",
+   "value": 2,
+   "derived": true,
+   "source": "derived: 120 W / 60 W = 2"
+  },
+  {
+   "claim": "Under normal conditions the building turns about 15 degrees per hour, following the sun (architect's project data); the total rotation range does not exceed about 400 degrees, so it turns back rather than spinning endlessly",
+   "value": 15,
+   "source": "https://www.archilovers.com/projects/44203/heliotrop.html ; https://de.wikipedia.org/wiki/Heliotrop_(Geb%C3%A4ude)"
+  },
+  {
+   "claim": "Comparison: the sun's daily circle is 360 degrees in 24 hours = 15 degrees per hour, so the house keeps pace with the sun",
+   "value": 15,
+   "derived": true,
+   "source": "derived: 360 / 24 = 15"
+  },
+  {
+   "claim": "One side is glazed with triple-pane windows (U about 0.5), the other side is heavily insulated (wall U about 0.12); the glazed side faces the sun in the heating season, and in summer the insulated back is turned toward the sun to shade the interior",
+   "source": "https://inhabitat.com/heliotrope-the-worlds-first-energy-positive-solar-home/ ; https://en.wikipedia.org/wiki/Heliotrope_(building) ; https://cleantechnica.com/2018/04/07/plusenergy-building-design-101-heliotrope-solar-settlement-sun-ship/"
+  },
+  {
+   "claim": "On the roof, a separate solar array of about 54 m2 of monocrystalline cells (6.6 kW) rotates independently on two axes to track the sun (English Wikipedia gives about 56 m2); two-axis tracking reportedly yields 30-40% more than a fixed array",
+   "value": 54,
+   "source": "https://www.archilovers.com/projects/44203/heliotrop.html ; https://greenbuildingadvisor.com/article/heliotrope-when-a-home-becomes-a-solar-hive ; https://en.wikipedia.org/wiki/Heliotrope_(building)"
+  },
+  {
+   "claim": "Comparison: 54 m2 is about four car parking spaces (about 12.5 m2 each)",
+   "value": 4,
+   "derived": true,
+   "source": "derived: 54 / 12.5 = 4.3"
+  },
+  {
+   "claim": "The house reportedly produces about five times the energy it consumes (sources range from 4 to 6 times); it is often described as the first energy-plus (PlusEnergy) house; described as the world's first energy-positive / PlusEnergy home (Inhabitat, Wikipedia: first house to be PlusEnergy certified). Spoken hedged as 'often called the world's first energy-plus house'",
+   "value": 5,
+   "source": "https://techcrunch.com/?p=210276 ; https://www.suforall.org/en/post/heliotrope-the-sustainable-house-that-generates-more-energy-than-it-consumes ; https://en.wikipedia.org/wiki/Heliotrope_(building) ; https://en.wikipedia.org/wiki/Energy-plus_building"
+  }
+ ]
+}

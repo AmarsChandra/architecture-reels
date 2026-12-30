@@ -1,0 +1,87 @@
+{
+ "slug": "seville-solar-tower",
+ "title": "How a solar tower near Seville makes power at midnight",
+ "sentences": [
+  {
+   "text": "Your brief: keep a solar power station running at midnight, with zero sun.",
+   "visual": "mid-action: low rush through a ring of mirrors toward a tower glowing white-hot, beams converging; hard flash to night, the same tower and town still lit; MIDNIGHT? label"
+  },
+  {
+   "text": "The secret hides in a tank of something farmers spread on fields.",
+   "visual": "night: camera dives toward a big round tank that pulses orange from inside, a farmer's tractor spreading fertiliser cut in; ??? label"
+  },
+  {
+   "text": "So you start simple: a big field of solar panels, facing the sun.",
+   "visual": "rows of blue panels pop up across a dusty field, the town behind; SOLAR PANELS label"
+  },
+  {
+   "text": "Small problem. At sunset the panels stop, and the town goes dark.",
+   "visual": "sky drops to dusk, panels turn black, town windows blink out street by street; 0 WATTS label"
+  },
+  {
+   "text": "Trouble is, batteries for one night would pile up into a mountain.",
+   "visual": "battery packs rain down and pile into a towering heap next to the town that wobbles and topples; A MOUNTAIN? label"
+  },
+  {
+   "text": "Easy fix. A ring of about two thousand six hundred and fifty flat mirrors.",
+   "visual": "ring after ring of flat mirrors pops out of the ground around a centre point, camera rising; 2,650 MIRRORS label"
+  },
+  {
+   "text": "Each tracks the sun, aiming at one tower a hundred and forty metres tall.",
+   "visual": "the tower shoots up from the centre, mirrors tilt in unison, beams light up the top; 140 M label"
+  },
+  {
+   "text": "About as tall as a forty storey building, over a field bigger than two hundred football pitches.",
+   "visual": "scale jump: a 40-storey block pops beside the tower, then a pull up over the field with football pitches stamped across it; 40 STOREYS and 200+ PITCHES labels"
+  },
+  {
+   "text": "Here's the twist. The light doesn't make electricity. It heats salt.",
+   "visual": "cutaway into the receiver at the top: pipes glow, pale salt flows in and turns glowing orange; HEATS SALT label"
+  },
+  {
+   "text": "Not table salt: a fertiliser mix, heated to about five hundred and sixty five degrees.",
+   "visual": "glowing salt rushes down a pipe; FERTILISER MIX and 565 °C labels"
+  },
+  {
+   "text": "It pours into a giant insulated tank, a thermos flask for sunshine.",
+   "visual": "cutaway of the hot tank: glowing salt pours in and the level rises, insulation layers; HOT TANK label"
+  },
+  {
+   "text": "Meanwhile, Gus plays a sneaky game of statues with the mirrors.",
+   "visual": "Gus stands on the dusty ground in front of rows of mirrors, back turned, mirrors behind him creep and tilt"
+  },
+  {
+   "text": "Every time he turns his back, they tilt. He whips round. Not a twitch.",
+   "visual": "Gus whips round, mirrors freeze mid-tilt; he turns away, they tilt again, he whips round; bubble I SAW that!"
+  },
+  {
+   "text": "Now the fun part. The sun sets, but the salt stays hot for hours.",
+   "visual": "sky rolls to night, the hot tank keeps glowing, the town lights stay on; STILL HOT label"
+  },
+  {
+   "text": "It boils water into steam, spinning a turbine that powers about twenty five thousand homes.",
+   "visual": "hot salt runs through a boiler, steam blasts out, a turbine spins fast, power lines light up the town; STEAM + TURBINE and 25,000 HOMES labels"
+  },
+  {
+   "text": "But if the salt drops below about two hundred and twenty degrees, it freezes solid.",
+   "visual": "a pipe section goes from glowing orange to grey crust, a crack; FREEZES AT 220 °C label"
+  },
+  {
+   "text": "So used salt waits in a second tank at around two hundred and ninety, then climbs back up.",
+   "visual": "the loop: cooler salt flows into a second tank, then is pumped back up the tower; COLD TANK 290 °C label"
+  },
+  {
+   "text": "For the grand finale: about fifteen hours with no sun, so in summer it runs round the clock.",
+   "visual": "night time-lapse: stars wheel, sun comes back up, the town never goes dark; 15 HOURS and 24/7 IN SUMMER labels"
+  },
+  {
+   "text": "And that, my friend, is how you design a solar tower near Seville.",
+   "visual": "golden hour sweep in toward the glowing tower over the mirror ring; title SOLAR TOWER, subtitle near Seville, Spain"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a mirror frame at dusk, three-quarter view, the glowing tower behind him, camera gliding toward him; Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}
