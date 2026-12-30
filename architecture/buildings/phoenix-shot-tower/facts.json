@@ -1,0 +1,90 @@
+{
+ "building": "Phoenix Shot Tower (also called the Baltimore Shot Tower / Old Shot Tower)",
+ "city": "Baltimore, Maryland, USA (Jonestown, East Fayette Street)",
+ "architect": "not named in narration",
+ "year": "completed 1828 (cornerstone laid July 1828); shot production ended 1892",
+ "facts": [
+  {
+   "claim": "Height about 234 ft 3 in (234.25 ft, about 71.4 m) per the 1969 National Register nomination; spoken as 'about two hundred and thirty-four feet'. Some sources (state marker, SAH Archipedia) give 215 ft instead, so the figure is hedged with 'about'",
+   "value": 234,
+   "source": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/69000373_text ; https://en.wikipedia.org/wiki/Phoenix_Shot_Tower ; https://apps.mht.maryland.gov/nr/NRDetail.aspx?NRID=80"
+  },
+  {
+   "claim": "Height in metres about 71.4 m (not spoken)",
+   "value": 71.4,
+   "source": "https://en.wikipedia.org/wiki/Phoenix_Shot_Tower"
+  },
+  {
+   "claim": "Completed in 1828",
+   "value": 1828,
+   "source": "https://en.wikipedia.org/wiki/Phoenix_Shot_Tower ; https://atlasobscura.com/places/phoenix-shot-tower ; https://explore.baltimoreheritage.org/items/show/200"
+  },
+  {
+   "claim": "When completed it was (reportedly) the tallest structure in the United States, and remained so until 1846 (Baltimore Heritage); spoken with 'reportedly' and 'about'",
+   "value": 1846,
+   "source": "https://explore.baltimoreheritage.org/items/show/200 ; https://en.wikipedia.org/wiki/Phoenix_Shot_Tower ; https://atlasobscura.com/places/phoenix-shot-tower"
+  },
+  {
+   "claim": "Built of roughly 1.1 million bricks; spoken as 'over a million bricks'",
+   "value": 1100000,
+   "source": "https://en.wikipedia.org/wiki/Phoenix_Shot_Tower ; https://archipediavm.upress.virginia.edu/buildings/MD-01-BC62"
+  },
+  {
+   "claim": "'Over a million' bricks (rounded down from about 1.1 million)",
+   "value": 1000000,
+   "derived": true,
+   "source": "rounded from 1.1 million above"
+  },
+  {
+   "claim": "Reportedly built without (external) scaffolding: the masons worked from the interior of the tower rather than the exterior",
+   "source": "https://en.wikipedia.org/wiki/Phoenix_Shot_Tower ; https://worddisk.com/wiki/Phoenix_Shot_Tower"
+  },
+  {
+   "claim": "Walls about 5.5 ft thick at the base narrowing to about 20 in (1 ft 8 in) at the top (NRHP nomination, Maryland Historical Trust); another source gives about 4.5 ft at the base and 21 in at the top. Spoken conservatively as 'over four feet thick at the base'",
+   "value": 5.5,
+   "source": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/69000373_text ; https://apps.mht.maryland.gov/nr/NRDetail.aspx?NRID=80 ; https://en.wikipedia.org/wiki/Phoenix_Shot_Tower"
+  },
+  {
+   "claim": "'Over four feet' thick at the base: lower bound satisfied by both the 4.5 ft and 5.5 ft figures",
+   "value": 4,
+   "derived": true,
+   "source": "derived from the wall thickness figures above"
+  },
+  {
+   "claim": "Tapering round tower: about 40 ft in diameter at the base, about 20 ft at the top (shown, not spoken)",
+   "value": 40,
+   "source": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/69000373_text"
+  },
+  {
+   "claim": "Process: molten lead was dropped from the top of the tower through a perforated metal plate or colander (a sieve), hole size chosen for the shot size",
+   "source": "https://en.wikipedia.org/wiki/Phoenix_Shot_Tower ; https://en.wikipedia.org/wiki/Shot_tower"
+  },
+  {
+   "claim": "While falling, surface tension pulls each droplet of molten lead into a sphere, and it solidifies as it falls; larger shot needs a longer fall to solidify, so tower height limits shot size",
+   "source": "https://en.wikipedia.org/wiki/Shot_tower ; https://mechanical-engineering.com/shot-tower/"
+  },
+  {
+   "claim": "The partly cooled balls land in a water-filled basin / quenching tank at the base, which finishes cooling them",
+   "source": "https://en.wikipedia.org/wiki/Shot_tower ; https://en.wikipedia.org/wiki/Phoenix_Shot_Tower"
+  },
+  {
+   "claim": "Roundness check: the shot is rolled down inclined planes; round shot rolls true while misshapen ('out of round') shot veers off to the side, is collected and remelted",
+   "source": "https://en.wikipedia.org/wiki/Shot_tower ; https://en.wikipedia.org/wiki/Shot_(pellet)"
+  },
+  {
+   "claim": "Shot was then sorted by size (sieves), polished and packed in twenty-five-pound sacks",
+   "value": 25,
+   "source": "https://en.wikipedia.org/wiki/Phoenix_Shot_Tower ; https://worddisk.com/wiki/Phoenix_Shot_Tower"
+  },
+  {
+   "claim": "Naive alternative: casting each ball in a mould is slow and leaves a seam (mould line / sprue) that must be trimmed; the shot-tower process (patented in England in 1782) replaced moulding for small shot",
+   "value": 1782,
+   "source": "https://en.wikipedia.org/wiki/Shot_tower ; https://en.wikipedia.org/wiki/Shot_(pellet)"
+  },
+  {
+   "claim": "Production at the tower stopped in 1892 (not spoken)",
+   "value": 1892,
+   "source": "https://en.wikipedia.org/wiki/Phoenix_Shot_Tower"
+  }
+ ]
+}

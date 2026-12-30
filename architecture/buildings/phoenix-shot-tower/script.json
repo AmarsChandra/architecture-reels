@@ -1,0 +1,89 @@
+{
+ "slug": "phoenix-shot-tower",
+ "title": "How the Phoenix Shot Tower was designed",
+ "sentences": [
+  {
+   "text": "Your brief: make perfectly round little lead pellets by the sackful, using one tall building.",
+   "say": "Your brief: make perfectly round little led pellets by the sackful, using one tall building.",
+   "visual": "fast low swoop up a street as glowing orange droplets streak down past the camera and a brick tower shoots up; ROUND PELLETS label"
+  },
+  {
+   "text": "So you start simple: cast each pellet one at a time, in a little mould.",
+   "visual": "workbench close-up: a hinged two-part mould closes, opens, one grey pellet pops out; ONE AT A TIME label"
+  },
+  {
+   "text": "Small problem. It's painfully slow, and every pellet comes out with a seam.",
+   "visual": "a tray fills one pellet at a time, a clock hand spins; close-up of a pellet with a raised ridge; SLOW + SEAM labels"
+  },
+  {
+   "text": "Here's the twist. You stop shaping the pellets, and let falling do the shaping.",
+   "visual": "the mould is swept away, a column of droplets falls through empty sky; LET IT FALL label"
+  },
+  {
+   "text": "Build a tall, hollow brick tower, and melt the lead right at the very top.",
+   "say": "Build a tall, hollow brick tower, and melt the led right at the very top.",
+   "visual": "brick rings stack up into a tapering tower; at the top a glowing pot of molten metal; HOLLOW TOWER label"
+  },
+  {
+   "text": "Then pour it through a sieve, like a colander, so it breaks into droplets.",
+   "visual": "inside the top: orange metal pours through a perforated pan and rains out as hundreds of glowing drops; SIEVE label"
+  },
+  {
+   "text": "As it falls, surface tension pulls each droplet into a perfect sphere.",
+   "visual": "macro: a wobbly blob tumbles and snaps into a sphere, arrows squeezing inward; SURFACE TENSION label"
+  },
+  {
+   "text": "And the long drop gives it time to cool and harden on the way down.",
+   "visual": "camera falls down the hollow shaft beside the droplets as they turn from orange to grey; COOLS AS IT FALLS label"
+  },
+  {
+   "text": "But it's still hot when it lands, so it splashes into a water tank at the bottom.",
+   "visual": "low in the tower base: droplets splash into a water tank, steam puffs; WATER TANK label"
+  },
+  {
+   "text": "Trouble is, a few still come out lumpy. Easy fix: roll every pellet down a sloping table.",
+   "visual": "a scoop lifts pellets from the tank, a few are dented blobs (LUMPY label); then they pour onto a tilted table and roll (ROLL TEST label)"
+  },
+  {
+   "text": "Round ones run straight; misshapen ones wobble off to be remelted.",
+   "visual": "straight lines of round pellets into a good bin, lumpy ones veer off the edge into a remelt bucket; ROUND / REMELT labels"
+  },
+  {
+   "text": "Then stacked sieves sort them by size, for twenty-five pound sacks.",
+   "visual": "a stack of shaking sieves separates sizes; little sacks fill and stand in a row; 25 LB SACKS label"
+  },
+  {
+   "text": "Meanwhile, Gus rescues one lumpy reject from the remelt bucket.",
+   "visual": "Gus hops onto the bucket rim, beaks out one lopsided pellet and sets it down gently"
+  },
+  {
+   "text": "He ties on a tiny leash and takes it for a walk, wobbling all the way.",
+   "visual": "Gus walks across the yard with the lumpy pellet on a string, it zigzags behind him; bubble I'm keeping him."
+  },
+  {
+   "text": "Now the fun part. Masons reportedly built it without outside scaffolding, working from inside.",
+   "visual": "cutaway: tiny masons on an interior platform lay a brick ring, the platform steps up, no scaffolding outside; NO SCAFFOLDING label"
+  },
+  {
+   "text": "Its walls are over four feet thick at the base, and it took over a million bricks.",
+   "visual": "section of the base wall shows its thickness, then bricks pour in to build the tower; 4+ FT WALLS and 1,000,000+ BRICKS labels"
+  },
+  {
+   "text": "Finished in eighteen twenty-eight, it was reportedly America's tallest structure until about eighteen forty-six.",
+   "visual": "tower rises above low 1800s rooftops, a height bar beside it; 1828 and TALLEST UNTIL ~1846 labels"
+  },
+  {
+   "text": "For the grand finale: about two hundred and thirty-four feet of tapering brick over the city.",
+   "visual": "camera rises the full height of the tapering brick tower to its corbelled top; ~234 FT label"
+  },
+  {
+   "text": "And that, my friend, is how you design the Phoenix Shot Tower in Baltimore.",
+   "visual": "golden hour orbit around the tower above the streets, title PHOENIX SHOT TOWER"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a low brick wall with his lumpy pet pellet, three-quarter view, tower tapering behind; Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

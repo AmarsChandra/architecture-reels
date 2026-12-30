@@ -342,7 +342,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- water levels ----------------
   const WR = t => {
-    if (t < T0(1)) return -1.4;
+    if (t < T0(1)) return lerp(-7.6, -5.2, prog(t, 0.2, D(0) - 0.4));
     if (t < T0(2)) return -3.5 + 2.6 * prog(t, T0(1) + 0.15, D(1) * 0.42) - 1.2 * prog(t, T0(1) + D(1) * 0.58, D(1) * 0.38);
     if (t < T0(5)) return -2.4;
     if (t < T0(6)) return -1.4;
@@ -355,6 +355,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return -3.0;
   };
   const WP = t => {
+    if (t < T0(1)) return WR(t);
     if (t < T0(5)) return PB;
     if (t < T0(6)) return lerp(PB, -1.4, prog(t, T0(5) + 0.9, 2.6, ease.inOut));
     if (t < T0(9)) return WR(t);
@@ -363,9 +364,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return PB;
   };
   const cutOn = t => t >= T0(SN.tunnels) && t < T0(SN.column);
-  const digTop = t => t < T0(SN.dig) ? G : lerp(G, PB, prog(t, wn.dig - 0.2, 3.0, ease.inOut));
-  const colK = t => t < T0(SN.column) ? 0 : prog(t, T0(SN.column) + 0.15, 1.7, ease.out);
-  const stepK = (k, t) => t < T0(SN.stairs) ? 0 : prog(t, T0(SN.stairs) + 0.25 + k * 0.075, 0.35, ease.back);
+  const digTop = t => t < T0(1) ? PB : t < T0(SN.dig) ? G : lerp(G, PB, prog(t, wn.dig - 0.2, 3.0, ease.inOut));
+  const colK = t => t < T0(1) ? 1 : t < T0(SN.column) ? 0 : prog(t, T0(SN.column) + 0.15, 1.7, ease.out);
+  const stepK = (k, t) => t < T0(1) ? 1 : t < T0(SN.stairs) ? 0 : prog(t, T0(SN.stairs) + 0.25 + k * 0.075, 0.35, ease.back);
   const pavK = t => t < T0(SN.finale) ? 0 : prog(t, T0(SN.finale) + 0.2, 1.8, ease.out);
   const roofK = t => t < T0(SN.finale) ? 0 : prog(t, wn.roof - 0.5, 1.4, ease.out);
   const cropK = t => {
@@ -403,7 +404,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const gold = prog(t, T0(SN.reveal) - 0.3, 1.4);
     setGolden(gold);
     scene.fog.near = 380; scene.fog.far = 2000;
-    rvTex.offset.set(t * 0.004, t * 0.01); pwTex.offset.set(t * 0.002, t * 0.003);
+    rvTex.offset.set(t * 0.012, t * 0.03); pwTex.offset.set(t * 0.006, t * 0.008);
     const fieldsOn = (t >= T0(1) && t < T0(2)) || (t >= T0(9) && t < T0(12));
     if (fieldsOn) focusSun(215, 0, 30); else focusSun(0, 0, -10);
     const cut = cutOn(t), wr = WR(t), wp = WP(t);
@@ -427,7 +428,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     chop.visible = chopShot;
     if (chopShot) {
       if (cut) { chop.position.set(-22, wr + 0.04, ZB - 22); setChop(t, 0.32); }
-      else { chop.position.set(POST.x, wr + 0.04, POST.z); setChop(t, t < T0(3) ? 0.18 : 0.18 + 0.42 * prog(t, T0(3) + 0.2, 1.2)); }
+      else { chop.position.set(POST.x, wr + 0.04, POST.z); setChop(t, t < T0(3) ? 0.3 : 0.18 + 0.42 * prog(t, T0(3) + 0.2, 1.2)); }
     }
     // fill / dig
     const dt = digTop(t); fill.visible = dt > PB + 0.01;
@@ -436,8 +437,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     dimRod.scale.y = Math.max(0.01, G - dt + 0.02);
     // column, beam, stairs
     const ck = colK(t); column.visible = colBase.visible = ck > 0.001; column.scale.y = Math.max(0.001, ck);
-    beam.visible = capital.visible = t >= T0(SN.column) && t > T0(SN.column) + 1.6;
-    if (beam.visible) { const bk = prog(t, T0(SN.column) + 1.6, 0.6, ease.out); beam.position.x = (1 - bk) * -9; }
+    beam.visible = capital.visible = t < T0(1) || t > T0(SN.column) + 1.6;
+    if (beam.visible && t > T0(1)) { const bk = prog(t, T0(SN.column) + 1.6, 0.6, ease.out); beam.position.x = (1 - bk) * -9; }
     steps.forEach(o => { const k = stepK(o.k, t); o.m.visible = k > 0.001; o.m.scale.set(1, Math.max(0.01, k), 1); });
     // post
     post.visible = t >= T0(SN.post) && t < T0(SN.dig);
@@ -514,7 +515,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const fA = t => lerp(1.16, 1.3, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
+  const fA = t => lerp(1.12, 1.36, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
   const camDirF = t => { const a = fA(t); return [Math.cos(a), Math.sin(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
   const cat = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal');
@@ -535,20 +536,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const v = gaugeV(t) + 0.008 * Math.sin(t * 13); needS.material.rotation = Math.PI / 2 - Math.PI * v;
     }
   });
-  const hookPos = cat([[-235, 1.2, -47], [-175, 1.0, -47], [-118, 1.4, -46], [-72, 4, -44], [-40, 13, -40], [-24, 22, -34]]);
-  const hookLook = cat([[-150, 3.6, -46], [-90, 4.2, -42], [-40, 5, -30], [-5, 5, -14], [5, 2, -2], [8, 0, 2]]);
   dir
     // S0 hook: skim the river between sailing boats toward the island tip
-    .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 76 })
+    .follow(T0(0), (t, u) => { const k = ease.cruise(u), a = lerp(1.6, 8.4, k), R = 2.8, y = lerp(2.7, -4.4, k); return { pos: [Math.cos(a) * R, y, Math.sin(a) * R], look: [Math.cos(a + 2.2) * 4.5, y - 1.8, Math.sin(a + 2.2) * 4.5] }; }, { fov: 74 })
     // S1 over the floodplain fields: water rises and falls, crops sprout
-    .follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(160, 200, k), lerp(17, 21, k), lerp(-24, -22, k)], look: [lerp(196, 222, k), -1.6, lerp(16, 26, k)] }; }, { fov: 64 })
+    .follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(150, 214, k), lerp(11, 15, k), lerp(-22, -18, k)], look: [lerp(190, 232, k), -1.6, lerp(14, 26, k)] }; }, { fov: 64 })
     // S2-S3 low by the marked post: approach, then circle close as the waves slosh
-    .follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(48, 55, k), lerp(-0.6, 0.2, k), lerp(-38, -33, k)], look: [POST.x, lerp(0.5, 1.0, k), POST.z] }; }, { fov: 60 })
+    .follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(42, 56, k), lerp(-0.9, 0.0, k), lerp(-40, -31.5, k)], look: [POST.x, lerp(0.5, 1.0, k), POST.z] }; }, { fov: 60 })
     .follow(T0(3), (t, u) => { const k = ease.cruise(u), a = lerp(-2.5, -1.2, k), R = lerp(7.5, 5.2, k); return { pos: [POST.x + Math.cos(a) * R, -1.2 + lerp(0.6, 1.3, k), POST.z + Math.sin(a) * R], look: [POST.x, -1.6, POST.z] }; }, { fov: 62 })
     // S4 looking down as the square pit sinks into the island
     .follow(T0(4), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(14, 7, k), lerp(17, 11, k), lerp(-15, -8, k)], look: [lerp(0, -0.5, k), lerp(-1, -5, k), lerp(0, 0.5, k)] }; }, { fov: 64 })
     // S5 cutaway: river, three tunnels, pit filling calm
-    .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(25, 20, k), lerp(0.6, -0.9, k), lerp(-17, -6, k)], look: [0, lerp(-5, -4.5, k), lerp(-10, -5, k)] }; }, { fov: 62, drift: 0, push: 0.05 })
+    .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(24, 19, k), lerp(0.9, -0.9, k), lerp(-21, -1, k)], look: [0, lerp(-5, -4.5, k), lerp(-12, -3, k)] }; }, { fov: 62, drift: 0, push: 0.05 })
     // S6 inside the pit, rising beside the column as it grows
     .follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(2.7, 2.2, k), lerp(-6.6, -0.6, k), lerp(-2.9, -2.6, k)], look: [0, lerp(-6.6, -1.1, k), 0] }; }, { fov: 66, drift: 0.25, push: 0.05 })
     // S7 spiral down past the stairs popping out of the walls
@@ -556,22 +555,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S8 close on the column as the flood water climbs the marks
     .follow(T0(8), (t, u) => { const y = WP(t); return { pos: [lerp(-2.0, -1.4, u), y + lerp(0.9, 0.7, u), lerp(-1.9, -1.2, u)], look: [0, y + 0.35, 0] }; }, { fov: 60, drift: 0.35, push: 0 })
     // S9-S11 the fields under the gauge
-    .follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(154, 176, k), lerp(4.5, 6.5, k), lerp(-22, -18, k)], look: [lerp(190, 206, k), lerp(0.5, 3.5, k), lerp(30, 40, k)] }; }, { fov: 66 })
-    .follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(218, 228, k), lerp(4, 6, k), lerp(24, 28, k)], look: [lerp(238, 236, k), 2.2, lerp(44, 44, k)] }; }, { fov: 64 })
-    .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(250, 196, k), lerp(8, 12, k), lerp(-26, -30, k)], look: [lerp(232, 210, k), lerp(0, 2, k), lerp(20, 26, k)] }; }, { fov: 64 })
+    .follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(150, 186, k), lerp(4.0, 6.5, k), lerp(-21, -16, k)], look: [lerp(186, 214, k), lerp(0.5, 3.5, k), lerp(28, 40, k)] }; }, { fov: 66 })
+    .follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(214, 230, k), lerp(3.6, 6, k), lerp(22, 29, k)], look: [lerp(240, 234, k), 2.2, 44] }; }, { fov: 64 })
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(262, 190, k), lerp(6, 10, k), lerp(-22, -26, k)], look: [lerp(236, 206, k), lerp(0, 2, k), lerp(18, 26, k)] }; }, { fov: 64 })
     // S12 low in the pit: Gus hops down to his step and skims the pebble
-    .follow(T0(12), (t, u) => { const k = ease.cruise(u), kk = prog(t, tFlick + 0.1, 1.6, ease.inOut); return { pos: [lerp(1.7, 0.6, kk) - 0.3 * k, lerp(-0.35, -0.55, k), lerp(-3.55, -3.4, kk)], look: [lerp(4.3, 0.2, kk), lerp(-0.55, -1.3, kk), lerp(-2.4, 0.0, kk)] }; }, { fov: 58, drift: 0, push: 0 })
+    .follow(T0(12), (t, u) => { const k = ease.cruise(u), kk = prog(t, tFlick + 0.1, 1.6, ease.inOut); return { pos: [lerp(1.9, 0.4, kk) - 0.6 * k, lerp(-0.2, -0.6, k), lerp(-3.6, -3.3, kk)], look: [lerp(4.3, 0.2, kk), lerp(-0.55, -1.3, kk), lerp(-2.4, 0.0, kk)] }; }, { fov: 58, drift: 0, push: 0 })
     // S13 on the river wall: the pebble pops out of the bank and skips off across the Nile
-    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(6.6, 5.4, k), lerp(2.7, 2.3, k), lerp(-15.2, -15.8, k)], look: [lerp(-4, -4.6, k), lerp(2.0, 1.6, k), lerp(-12.6, -13.4, k)] }; }, { fov: 58, drift: 0, push: 0 })
+    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(7.4, 4.8, k), lerp(2.9, 2.2, k), lerp(-15.0, -16.0, k)], look: [lerp(-4, -4.6, k), lerp(2.0, 1.6, k), lerp(-12.6, -13.4, k)] }; }, { fov: 58, drift: 0, push: 0 })
     // S14 from above: water drains, the tunnels are sealed
-    .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(6.5, 3.2, k), lerp(16, 8.5, k), lerp(-7.5, -3.6, k)], look: [lerp(0, -0.5, k), lerp(-6, -8, k), lerp(0, 0.5, k)] }; }, { fov: 64, drift: 0.15 })
+    .follow(T0(14), (t, u) => { const k = ease.cruise(u), a = lerp(-0.6, -1.9, k), R = lerp(10, 4.8, k); return { pos: [Math.cos(a) * R, lerp(16, 8.5, k), Math.sin(a) * R], look: [0, lerp(-6, -8, k), 0] }; }, { fov: 64, drift: 0.15 })
     // S15 the walls and pointed roof rise; climb to the tip
-    .follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-15, -10, k), lerp(5, 19, k), lerp(-24, -21, k)], look: [0, lerp(5, 14, k), 0] }; }, { fov: 64 })
+    .follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-17, -7, k), lerp(4.5, 20, k), lerp(-23, -20, k)], look: [0, lerp(5, 14, k), 0] }; }, { fov: 64 })
     // S16 golden hour sweep from over the river
-    .follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(-2.4, -1.3, k), R = lerp(34, 29, k); return { pos: [Math.cos(a) * R, lerp(7, 13, k), Math.sin(a) * R], look: [0, 8, 0] }; }, { fov: 60 })
+    .follow(T0(16), (t, u) => { const k = ease.cruise(u), a = lerp(-2.6, -1.1, k), R = lerp(33, 27, k); return { pos: [Math.cos(a) * R, lerp(7, 13, k), Math.sin(a) * R], look: [0, 8, 0] }; }, { fov: 60 })
     // S17 Gus on the river wall, camera gliding toward him
     .follow(T0(17), (t, u) => {
-      const d = lerp(8.75, 8.45, clamp((t - T0(17)) / (END - T0(17)))), cy = GF.y + 2.35;
+      const d = lerp(8.8, 8.3, clamp((t - T0(17)) / (END - T0(17)))), cy = GF.y + 2.35;
       const [dx, dz] = camDirF(t);
       return { pos: [GF.x + dx * d, cy, GF.z + dz * d], look: [GF.x, cy, GF.z] };
     }, { fov: 34, push: 0, drift: 0 });

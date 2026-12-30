@@ -129,7 +129,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }
   // timber quay face + mooring piles
   { const ft = canvasTex(128, 64, (g, w, h) => { const r = rnd(8); for (let x = 0; x < w; x += 16) { const v = 90 + r() * 50; g.fillStyle = `rgb(${v},${v * 0.8 | 0},${v * 0.6 | 0})`; g.fillRect(x, 0, 16, h); g.fillStyle = 'rgba(30,20,10,0.7)'; g.fillRect(x, 0, 2, h); } g.fillStyle = 'rgba(200,190,160,0.35)'; g.fillRect(0, 40, w, 6); }); ft.repeat.set(1500, 1);
-    meshBox(scene, new THREE.BoxGeometry(6000, QY + 2.2, 0.35), new THREE.MeshStandardMaterial({ map: ft, roughness: 0.9 }), [0, -2.0 + (QY + 2.2) / 2, QZ - 0.1]); }
+    const fm = new THREE.MeshStandardMaterial({ map: ft, roughness: 0.9 }); // split at the cut plane (a 6 km sliver clips badly edge-on)
+    meshBox(scene, new THREE.BoxGeometry(3000 + CX, QY + 2.2, 0.35), fm, [(-3000 + CX) / 2, -2.0 + (QY + 2.2) / 2, QZ - 0.1]); meshBox(scene, new THREE.BoxGeometry(3000 - CX - 0.05, QY + 2.2, 0.35), fm, [(3000 + CX + 0.05) / 2, -2.0 + (QY + 2.2) / 2, QZ - 0.1]); }
   const piles = []; for (let x = -400; x < 400; x += 3.2) if (!(x > GX0 - 1 && x < GX1 + 1) && !(x > RX0 - 1 && x < RX1 + 1)) piles.push({ p: [x, 0.0, QZ - 0.4], s: [0.35, 5.6, 0.35] });
   instBoxes(scene, darkWood, piles);
   // land around the pond, beyond it, and the grass cover over the future pond
@@ -613,7 +614,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S4-S5 over the pond: the sea gate swings open, water pours in, then it shuts
     .follow(T0(4), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-5, -15.5, k), lerp(7.0, 3.6, k), lerp(22, 14.2, k)], look: [lerp(-19, -20, k), lerp(0.6, 1.2, k), lerp(6, 8.5, k)] }; }, { fov: 64 })
     // S6-S7 cut-away along the mill race: river falls, pond stays full, the drop
-    .follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [CX + lerp(13, 12, k), lerp(2.8, 2.4, k), lerp(-11, 5, k)], look: [CX - 3, 2.5, lerp(-9, 6, k)] }; }, { fov: 64 })
+    .follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [CX + lerp(13, 12, k), lerp(3.3, 2.9, k), lerp(-11, 5, k)], look: [CX - 3, 2.5, lerp(-9, 6, k)] }; }, { fov: 64 })
     // S8 cut-away close: sluice lifts, water runs under the wheel
     .follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [CX + lerp(9, 7, k), lerp(2.4, 1.9, k), lerp(4, -2, k)], look: [WC.x, 2.0, lerp(2, -0.5, k)] }; }, { fov: 66 })
     // S9 inside: gears and millstones
@@ -656,8 +657,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (!m || capSet.has(m) || o.userData.noClip) return; m.clippingPlanes = [CUT]; m.clipShadows = true; });
   });
 
-  const DBG = scene.children.slice(), NQ = DBG.length;
-  on(t => { const q = t > 25.7 && t < 25.85 ? 0 : t > 25.95 && t < 26.05 ? 1 : t > 26.2 && t < 26.4 ? 2 : t > 26.5 && t < 26.7 ? 3 : -1; if (q >= 0) DBG.forEach((o, i) => { if (!o.isLight && o !== caps && Math.floor(i * 4 / NQ) === q) o.visible = false; }); });
   // meshes lying wholly east of the cut are simply hidden in cut-away shots
   const eastOnly = []; { scene.updateMatrixWorld(true); const bb = new THREE.Box3(); scene.children.forEach(o => { if (o === caps || o.isSprite || o.isInstancedMesh || !o.isMesh) return; bb.setFromObject(o); if (bb.min.x > CX + 0.01) eastOnly.push(o); }); }
   on(t => { const c = cutMode(t); eastOnly.forEach(o => { if (c) { if (o.visible) { o.userData.cutHid = true; o.visible = false; } } else if (o.userData.cutHid) { o.userData.cutHid = false; o.visible = true; } }); });

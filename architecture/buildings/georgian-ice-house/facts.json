@@ -1,0 +1,80 @@
+{
+ "building": "Georgian country-estate ice house (generic typical example)",
+ "city": "Britain (country estates; a generic example built into a shaded bank by a lake)",
+ "architect": "none: a building type, not a single building; no estate or owner named",
+ "year": "building peaked in the 18th and 19th centuries (first formal British example 1619, Greenwich); not spoken",
+ "facts": [
+  {
+   "claim": "Ice houses were underground structures for storing ice cut from ponds and lakes in winter, used in summer to keep food and drinks cool; they became obsolete with domestic refrigerators in the early 20th century",
+   "source": "https://historicengland.org.uk/listing/the-list/list-entry/1018854"
+  },
+  {
+   "claim": "Usually built near a lake or large pond on an estate; e.g. Manor Park West Malling icehouse a few metres north of a lake, Weston Park icehouse beside the pond its ice came from",
+   "source": "https://historicengland.org.uk/listing/the-list/list-entry/1393757 ; https://historicengland.org.uk/listing/the-list/list-entry/1020913 ; https://www.countrylife.co.uk/comment-opinion/the-ice-house-uncovered-20789"
+  },
+  {
+   "claim": "Typically brick-lined, domed or egg-shaped chambers with most of their volume underground, set into a slope or mound and covered with earth for insulation",
+   "source": "https://en.wikipedia.org/wiki/Ice_house_(building) ; https://historicengland.org.uk/listing/the-list/list-entry/1062433 ; https://www.greatbritishlife.co.uk/magazines/devon/25696691.ice-houses-devon-helped-keep-items-cool/"
+  },
+  {
+   "claim": "Egg-shaped chambers are typically about four to five metres across: Strelley Hall approx. 4 m diameter; Sutton Park max 4.2 m; Offley Place about 5 m; Malvern Hall 15 ft across (spoken: 'about four metres across')",
+   "value": 4,
+   "source": "https://historicengland.org.uk/listing/the-list/list-entry/1248330 ; https://historicengland.org.uk/listing/the-list/list-entry/1018854 ; https://historicengland.org.uk/listing/the-list/list-entry/1174934 ; https://historicengland.org.uk/listing/the-list/list-entry/1261865"
+  },
+  {
+   "claim": "Lower part sunk several metres into the ground (Sutton Park icehouse sunk 5.5 m); the ground a few metres down stays cool and steady compared with summer air (spoken without a number: 'a few metres down')",
+   "value": 5.5,
+   "source": "https://historicengland.org.uk/listing/the-list/list-entry/1018854"
+  },
+  {
+   "claim": "A sphere has the smallest surface area for a given volume, so a round/egg chamber exposes the least wall to heat gain per unit of ice stored (geometry; derived)",
+   "derived": true,
+   "source": "standard geometry (isoperimetric inequality)"
+  },
+  {
+   "claim": "Some chambers have a double skin of brick forming a cavity wall for insulation (Sutton Park, Woolverstone Park, Ashridge); walls described as thick; no reliable typical thickness found, so none spoken",
+   "source": "https://historicengland.org.uk/listing/the-list/list-entry/1018854 ; https://historicengland.org.uk/listing/the-list/list-entry/1020981"
+  },
+  {
+   "claim": "A drain at the base carries meltwater away; floors slope to a central drain (Holker Hall), drain for melt water at the base (High Elms); standing meltwater speeds melting",
+   "source": "https://historicengland.org.uk/listing/the-list/list-entry/1087141 ; https://en.wikipedia.org/wiki/Ice_house_(building)"
+  },
+  {
+   "claim": "Entrance passages had two or more doors to keep warm air out: Sezincote two doors; St Ibbs checks for two or more doors; Holker Hall outer door plus two inner doors (three); Le Court indications of three inner doors. Narrow, low passages kept the cool air in",
+   "value": 2,
+   "source": "https://historicengland.org.uk/listing/the-list/list-entry/1089508 ; https://historicengland.org.uk/listing/the-list/list-entry/1102540 ; https://historicengland.org.uk/listing/the-list/list-entry/1087141 ; https://historicengland.org.uk/listing/the-list/list-entry/1418469"
+  },
+  {
+   "claim": "Spoken 'two or three doors' (three at Holker Hall: outer door and two inner doors)",
+   "value": 3,
+   "source": "https://historicengland.org.uk/listing/the-list/list-entry/1087141"
+  },
+  {
+   "claim": "Ice was packed in layers with straw (sometimes sawdust or bracken) as insulation",
+   "source": "https://en.wikipedia.org/wiki/Ice_house_(building) ; https://www.subbrit.org.uk/sites/hole-park-ice-house/"
+  },
+  {
+   "claim": "Ice houses were built in shaded, naturally cool spots, sometimes into north-facing banks, with earth mounds surrounded by trees to keep off direct sun",
+   "source": "https://placesofinterestintheunitedkingdom.blogspot.com/2018/03/ice-houses-how-landed-gentry-kept.html ; https://www.ourwarwickshire.org.uk/?p=42942 ; https://www.countrylife.co.uk/comment-opinion/the-ice-house-uncovered-20789"
+  },
+  {
+   "claim": "Ice was cut in winter from shallow, shaded parts of the lake that froze solid, then broken and packed into the chamber",
+   "source": "https://www.countrylife.co.uk/comment-opinion/the-ice-house-uncovered-20789 ; https://historicengland.org.uk/listing/the-list/list-entry/1018854"
+  },
+  {
+   "claim": "Ice would last a whole year, sometimes up to two years if managed well (spoken with 'reportedly'); Loudon recommended a house hold two years' supply",
+   "value": 2,
+   "source": "https://www.greatbritishlife.co.uk/magazines/devon/25696691.ice-houses-devon-helped-keep-items-cool/ ; https://offthebeatentrackinsomerset.blogspot.com/2024/04/ice-houses.html"
+  },
+  {
+   "claim": "Imported natural ice: from the 1820s ships brought ice from abroad; in the peak year (1899) over half a million tons were landed in British ports (spoken 'over half a million tons in a single year')",
+   "value": 500000,
+   "source": "https://www.rmg.co.uk/stories/maritime-history/library-archive/ice-trade-cold-business ; https://researchonline.lse.ac.uk/id/eprint/22471"
+  },
+  {
+   "claim": "About 1,500 icehouses have been positively identified in England (Historic England scheduling description); around 3,000 were built across Britain (SPAB). Spoken: 'about fifteen hundred ... identified in England alone'",
+   "value": 1500,
+   "source": "https://historicengland.org.uk/listing/the-list/list-entry/1018854 ; https://spab.org.uk/node/3418"
+  }
+ ]
+}

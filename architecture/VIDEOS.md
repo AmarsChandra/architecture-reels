@@ -1,6 +1,6 @@
 # All videos
 
-574 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+575 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -555,6 +555,7 @@
 | [Villa Tugendhat](videos/villa-tugendhat.mp4) | Brno, Czech Republic | 1930 | 81 s | [source](buildings/villa-tugendhat/) |
 | [Vizcaya Bridge (Puente de Bizkaia / Puente Colgante)](videos/vizcaya-bridge.mp4) | Portugalete and Getxo, near Bilbao | 1893 | 79 s | [source](buildings/vizcaya-bridge/) |
 | [VM Houses (VM-husene)](videos/vm-houses.mp4) | Copenhagen (Ørestad) | 2005 | 81 s | [source](buildings/vm-houses/) |
+| [Walden 7](videos/walden-7.mp4) | Sant Just Desvern, near Barcelona, Spain | 1975 | 81 s | [source](buildings/walden-7/) |
 | [Waldspirale](videos/waldspirale.mp4) | Darmstadt | 2000 | 68 s | [source](buildings/waldspirale/) |
 | [Walls of Dubrovnik (city walls and forts of the Old Town)](videos/dubrovnik-city-walls.mp4) | Dubrovnik, Croatia | mainly 14th to 16th century, with later additions | 80 s | [source](buildings/dubrovnik-city-walls/) |
 | [Walt Disney Concert Hall](videos/walt-disney-concert-hall.mp4) | Los Angeles | 2003 | 80 s | [source](buildings/walt-disney-concert-hall/) |
