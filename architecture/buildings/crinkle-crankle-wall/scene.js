@@ -42,12 +42,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const thickMat = new THREE.MeshStandardMaterial({ map: brickT, color: 0xb87a60, roughness: 0.95 });
 
   // ---------------- ground, garden, lane, hills ----------------
-  const grassT = speckTex(11, '#93ad68', 1800, 0.05); grassT.repeat.set(500, 500);
+  const grassT = speckTex(11, '#93ad68', 2600, 0.085); grassT.repeat.set(500, 500);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshStandardMaterial({ map: grassT, roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-  const soilT = speckTex(12, '#a8896a', 1400, 0.06); soilT.repeat.set(30, 3);
-  const bed = new THREE.Mesh(new THREE.PlaneGeometry(70, 5.5), new THREE.MeshStandardMaterial({ map: soilT, roughness: 1 }));
-  bed.rotation.x = -Math.PI / 2; bed.position.set(0, 0.012, 2.0); bed.receiveShadow = true; scene.add(bed);
+  const soilT = speckTex(12, '#a8896a', 2000, 0.09); soilT.repeat.set(90, 3);
+  const bed = new THREE.Mesh(new THREE.PlaneGeometry(210, 5.5), new THREE.MeshStandardMaterial({ map: soilT, roughness: 1 }));
+  bed.rotation.x = -Math.PI / 2; bed.position.set(-65, 0.012, 2.0); bed.receiveShadow = true; scene.add(bed);
   const laneT = speckTex(13, '#bba98c', 900, 0.05); laneT.repeat.set(40, 1);
   const lane = new THREE.Mesh(new THREE.PlaneGeometry(140, 4), new THREE.MeshStandardMaterial({ map: laneT, roughness: 1 }));
   lane.rotation.x = -Math.PI / 2; lane.position.set(0, 0.014, -9); lane.receiveShadow = true; scene.add(lane);
@@ -56,7 +56,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const r = rng(17), cols = [0x9cb86a, 0xb8c27a, 0x88a85e, 0xc9b87a, 0xa4bf72, 0x7f9f58, 0xd2c48a];
     for (let i = -7; i <= 7; i++) for (let j = -7; j <= 6; j++) {
       const cx = i * 60, cz = j * 60 - 20;
-      if (Math.abs(cx) < 70 && Math.abs(cz + 20) < 50) continue;
+      if (Math.abs(cx) < 125 && cz > -95 && cz < 75) continue;
       fieldL.push({ p: [cx, 0.02, cz], s: [58, 0.04, 58], c: cols[Math.floor(r() * cols.length)] });
       hedgeL.push({ p: [cx, 0.8, cz - 30], s: [60, 1.6, 1.4], c: 0x5d7f45 }, { p: [cx + 30, 0.8, cz], s: [1.4, 1.6, 60], c: 0x5d7f45 });
     } }
@@ -68,9 +68,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const occT = [];                                                // tree trunks / crowns: [x, z, r, h]
   const rTr = rng(5);
   for (let n = 0; n < 60; n++) { const a = rTr() * Math.PI * 2, r = 110 + rTr() * 90; kit.tree(scene, [Math.cos(a) * r, 0, Math.sin(a) * r], 2.4 + rTr() * 1.5); }
+  // grass tufts and flower bushes (close-up detail)
+  { const r = rng(71), L = [];
+    for (let n = 0; n < 9000; n++) { const hk = n >= 5000, x = hk ? -170 + r() * 125 : -48 + r() * 98, z = hk ? 3.0 + r() * 6 : -12 + r() * 21; if (x > X0 - 1 && x < X1 + 1 && z > -1.2 && z < 3.0) continue; L.push({ p: [x, 0.1, z], s: [0.6 + r() * 0.8, 0.5 + r() * 1.0, 0.6 + r() * 0.8], ry: r() * 3, c: [0x7d9e52, 0x8fb05e, 0x6f9248, 0xa3bd6a][n % 4] }); }
+    for (let n = 0; n < 2600; n++) { const x = EX1 + r() * (EX0 - EX1), z = EZ + 0.6 + r() * 8; L.push({ p: [x, 0.12, z], s: [0.6 + r() * 0.8, 0.5 + r() * 1.0, 0.6 + r() * 0.8], ry: r() * 3, c: [0x7d9e52, 0x8fb05e, 0x6f9248][n % 3] }); }
+    instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), L, false, new THREE.ConeGeometry(0.1, 0.25, 4));
+    const B = [], F = [];
+    for (let x = -170; x < X1; x += 1.1 + r() * 0.5) { const z = 4.6 + r() * 0.5, s = 0.35 + r() * 0.2; B.push({ p: [x, s * 0.7, z], s: [s, s * 0.8, s], c: r() > 0.5 ? 0x6a9a4a : 0x5f8f44 });
+      for (let k = 0; k < 5; k++) F.push({ p: [x + (r() - 0.5) * s * 1.4, s * (0.9 + r() * 0.6), z + (r() - 0.5) * s * 1.4], s: [0.09, 0.09, 0.09], c: [0xe86a9a, 0xf2e45a, 0xffffff, 0xb07ad8][k % 4] }); }
+    instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), B, true, new THREE.IcosahedronGeometry(1, 0));
+    instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 0.8 }), F, false, new THREE.IcosahedronGeometry(1, 0)); }
   // orchard south of the wall
   const orchard = [];
-  for (const z of [9, 13, 17, 21]) for (let x = -28; x <= 28; x += 4) { const s = 0.75 + rTr() * 0.2, tr = kit.tree(scene, [x + (z % 2) * 1.2, 0, z], s); orchard.push(tr); occT.push([x + (z % 2) * 1.2, z, 1.4 * s, 4 * s]); }
+  for (const z of [9, 13, 17, 21]) for (let x = (z === 9 ? -168 : -28); x <= 28; x += 4) { const s = 0.75 + rTr() * 0.2, tr = kit.tree(scene, [x + (z % 2) * 1.2, 0, z], s); orchard.push(tr); occT.push([x + (z % 2) * 1.2, z, 1.4 * s, 4 * s]); }
   // cottages north of the lane
   const roofMat = new THREE.MeshStandardMaterial({ color: 0xa8664e, roughness: 0.9, flatShading: true });
   const cottage = (parent, x, z, w = 7, d = 5, h = 3.4, c = 0xf1e6d2, ry = 0) => {
@@ -93,6 +103,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const m = new THREE.Mesh(geo, panelMat); m.position.set(0, H / 2, -TH / 2); m.castShadow = m.receiveShadow = true; piv.add(m);
     panels.push({ piv, xc, p });
   }
+  // extra panels west of the main wall, only for the hook rush (S0)
+  const HX0 = -168, hookPanels = [];
+  for (let xc = X0 - PW / 2; xc > HX0; xc -= PW) {
+    const piv = new THREE.Group(); piv.position.set(xc, 0, TH / 2); scene.add(piv);
+    const m = new THREE.Mesh(boxUV(new THREE.BoxGeometry(PW, H, TH), 1.8, [xc, H / 2, 0]), panelMat); m.position.set(0, H / 2, -TH / 2); m.castShadow = m.receiveShadow = true; piv.add(m);
+    hookPanels.push({ piv, xc });
+  }
+  const allP = panels.concat(hookPanels), NA = allP.length;
   // top course of bricks popping in (S3), rides with its panel
   const NCB = 120, CBL = PW * NP / NCB;
   const courseIM = new THREE.InstancedMesh(new THREE.BoxGeometry(CBL * 0.93, 0.075, TH), new THREE.MeshStandardMaterial({ color: 0xcf9070, roughness: 0.95 }), NCB);
@@ -132,13 +150,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- teaser: a tarp-covered mystery wall ----------------
   const tease = new THREE.Group(); scene.add(tease);
-  const tarpMat = new THREE.MeshStandardMaterial({ map: speckTex(21, '#e2d8c0', 900, 0.06, 128), roughness: 1, side: THREE.DoubleSide, flatShading: true });
+  const tarpMat = new THREE.MeshStandardMaterial({ map: speckTex(21, '#c4ae86', 900, 0.08, 128), roughness: 1, side: THREE.DoubleSide, flatShading: true });
   const tarp = makeRibbon(tarpMat, 120, 2); tease.add(tarp);
   const tarpSkirt = makeRibbon(tarpMat, 120, 2); tease.add(tarpSkirt);
   const tapeT = new THREE.Mesh(new THREE.BoxGeometry(1, 0.05, 0.3), new THREE.MeshBasicMaterial({ color: 0xffd34a })); tease.add(tapeT);
-  const tStack = new THREE.Mesh(boxUV(new THREE.BoxGeometry(1.6, 1, 1.2).translate(0, 0.5, 0), 1.2), new THREE.MeshStandardMaterial({ map: brickT, color: BRICK, roughness: 0.95 })); tStack.position.set(TX + 11.5, 0, 2.4); tStack.castShadow = true; tease.add(tStack);
-  const tPerson = kit.person(tease, [TX + 10, 0, 3.6]); tPerson.children[0].material = kit.mat(0x4f6f8f);
-  const tPal = kit.box(tease, [1.8, 0.15, 1.4], 0x8a6a48, [TX + 11.5, 0, 2.4]);
+  const tStack = new THREE.Mesh(boxUV(new THREE.BoxGeometry(1.6, 1, 1.2).translate(0, 0.5, 0), 1.2), new THREE.MeshStandardMaterial({ map: brickT, color: BRICK, roughness: 0.95 })); tStack.position.set(TX + 11.8, 0, 3.2); tStack.castShadow = true; tease.add(tStack);
+  const tPerson = kit.person(tease, [TX + 10.2, 0, 4.6]); tPerson.children[0].material = kit.mat(0x4f6f8f);
+  const tPal = kit.box(tease, [1.8, 0.15, 1.4], 0x8a6a48, [TX + 11.8, 0, 3.2]);
 
   // ---------------- brick stacks with a person for scale (S6, S11) ----------------
   const stacks = new THREE.Group(); scene.add(stacks);
@@ -163,7 +181,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   let paperPhi = -1;
   const setPaper = phi => { if (Math.abs(phi - paperPhi) < 1e-4) return; paperPhi = phi; paper.userData.update(paperPath(phi), 0.025, PH); };
   setPaper(0);
-  const table = kit.box(scene, [7, 0.05, 4], 0xe8e2d2, [PX, 0, PZ + 0.4]);
+  const table = kit.box(scene, [6.4, 0.08, 4.2], 0x9a7a58, [PX, 0, PZ + 1.2]);
 
   // ---------------- Suffolk: a hundred walls pop up with pins (S17) ----------------
   const mini = makeRibbon(ribMat2, 60, 1.8);
@@ -203,9 +221,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const mkIM = (geo, mat, n) => { const m = new THREE.InstancedMesh(geo, mat, n); m.frustumCulled = false; scene.add(m); return m; };
   const NWS = 90, windIM = mkIM(new THREE.BoxGeometry(0.05, 0.05, 1.8), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }), NWS);
   const rWs = rng(12), windP = []; for (let n = 0; n < NWS; n++) windP.push({ a: rWs(), b: rWs(), ph: rWs(), v: 0.8 + rWs() * 0.4 });
-  const NFB = 22 * 9, flyIM = mkIM(new THREE.BoxGeometry(0.23, 0.075, 0.11), new THREE.MeshStandardMaterial({ color: 0xc9805e, roughness: 0.95 }), NFB);
-  const rFb = rng(14), flyP = []; for (let n = 0; n < NFB; n++) flyP.push({ p: n % NP, a: rFb(), b: rFb(), c: rFb(), d: rFb() });
-  const NDU = NP * 3, dustIM = mkIM(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xd9c8aa, transparent: true, opacity: 0.45, depthWrite: false }), NDU);
+  const NFB = 64 * 5, flyIM = mkIM(new THREE.BoxGeometry(0.23, 0.075, 0.11), new THREE.MeshStandardMaterial({ color: 0xc9805e, roughness: 0.95 }), NFB);
+  const rFb = rng(14), flyP = []; for (let n = 0; n < NFB; n++) flyP.push({ p: n % 64, a: rFb(), b: rFb(), c: rFb(), d: rFb() });
+  const NDU = 64 * 2, dustIM = mkIM(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xd9c8aa, transparent: true, opacity: 0.45, depthWrite: false }), NDU);
   const NSTM = 50, steamIM = mkIM(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false }), NSTM);
   const rSt = rng(9), steamP = []; for (let n = 0; n < NSTM; n++) steamP.push({ a: rSt(), b: rSt(), ph: rSt(), v: 0.7 + rSt() * 0.6 });
 
@@ -289,8 +307,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- timeline helpers ----------------
   const focusSun = (x, y, z, o = [90, 160, 120]) => { sun.target.position.set(x, y, z); sun.position.set(x + o[0], y + o[1], z + o[2]); sun.target.updateMatrixWorld(); };
   const FALL = 0.75;
-  const hookStart = p => (20 - panels[p].xc) / 11 - 0.35;
-  const topStart = p => wn.over - 0.25 + p * 0.075;
+  const HV = 28, hookCam = t => 30 - HV * t, hookStartX = xc => (30 - 23 - xc) / HV, hookStart = p => hookStartX(panels[p].xc);
+  const fallStartQ = q => q >= NA ? 1e9 : (curT < T0(SN.need) ? hookStartX(allP[q].xc) : (q < NP ? topStart(q) : 1e9));
+  function topStart(p) { return wn.over - 0.25 + p * 0.075; }
   const fallAng = (t, st) => { const u = (t - st) / FALL; if (u <= 0) return 0; if (u < 1) return Math.PI / 2 * ease.in(u); const b = t - st - FALL; return Math.PI / 2 - 0.12 * Math.abs(Math.sin(b * 14)) * Math.exp(-b * 6); };
   const panelAng = (p, t) => {
     if (t < T0(SN.need)) return fallAng(t, hookStart(p));
@@ -303,7 +322,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const currentFallStart = p => (curT < T0(SN.need) ? hookStart(p) : topStart(p));
   const panelsOn = t => t < T0(SN.twist);
   const riseK = t => prog(t, T0(SN.need) - 0.05, 1.5, ease.out);
-  const courseK = (t, i) => prog(t, T0(SN.naive) + 0.5 + (NCB - 1 - i) * 0.018, 0.3, ease.out);
+  const courseK = (t, i) => prog(t, T0(SN.naive) + 0.3 + (NCB - 1 - i) * 0.02, 0.3, ease.out);
   const thickOn = t => between(t, T0(SN.fix), T0(SN.paper));
   const backK = t => t < T0(SN.twist) ? prog(t, T0(SN.fix) + 0.1, 0.7, ease.out) : 1 - prog(t, wn.thick7 - 0.6, 0.5, ease.in);
   const buttK = (t, k) => t < T0(SN.twist) ? prog(t, wn.butt - 0.3 + k * 0.04, 0.35, ease.back) : 1 - prog(t, wn.thick7 - 0.7 + k * 0.02, 0.4, ease.in);
@@ -334,6 +353,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // ---- straight panels ----
     const pOn = panelsOn(t);
     panels.forEach(o => { o.piv.visible = pOn; o.piv.rotation.x = panelAng(o.p, t); });
+    hookPanels.forEach(o => { o.piv.visible = t < T0(SN.need); o.piv.rotation.x = fallAng(t, hookStartX(o.xc)); });
     planeY.constant = between(t, T0(SN.need), T0(SN.tease)) ? lerp(0.0, H + 0.1, riseK(t)) : 1e4;
     panelMat.emissiveIntensity = between(t, T0(SN.need), T0(SN.tease)) ? 0.32 * prog(t, wn.sun - 0.5, 0.8) : 0;
     // top course
@@ -395,7 +415,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const fallK = prog(t, T0(SN.paper) + 0.15, 0.75, ease.in), foldK = prog(t, wn.back8 - 0.1, 0.7, ease.inOut), upK = prog(t, wn.stands8 - 0.55, 0.55, ease.back);
       setPaper(0.95 * foldK);
       paperPiv.rotation.x = (Math.PI / 2 - 0.02) * fallK * (1 - upK) + (fallK >= 1 && upK <= 0 ? 0.03 * Math.abs(Math.sin((t - T0(SN.paper) - 0.9) * 12)) * Math.exp(-(t - T0(SN.paper) - 0.9) * 5) : 0) - (upK > 0.99 ? 0.012 * Math.sin(t * 8) : 0);
-      paperPiv.position.y = 0.03;
+      paperPiv.position.y = 0.1;
     }
 
     // ---- Easton ----
@@ -406,9 +426,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const pinsOn = between(t, T0(SN.finale), T0(SN.easton));
     miniIM.visible = pinIM.visible = stickIM.visible = pinsOn;
     if (pinsOn) { minis.forEach((o, n) => { const k = prog(t, wn.hundred - 1.6 + n * 0.022, 0.35, ease.back), s = Math.max(0.001, k);
-        _o.position.set(o.x, 0, o.z); _o.rotation.set(0, o.ry, 0); _o.scale.set(1, s, 1); _o.updateMatrix(); miniIM.setMatrixAt(n, _o.matrix);
-        _o.position.set(o.x, 0, o.z); _o.rotation.set(0, 0, 0); _o.scale.set(s, 16 * s, s); _o.updateMatrix(); stickIM.setMatrixAt(n, _o.matrix);
-        _o.position.set(o.x, 16 * s + 2.4, o.z); _o.scale.setScalar(3.2 * s); _o.updateMatrix(); pinIM.setMatrixAt(n, _o.matrix); });
+        _o.position.set(o.x, 0, o.z); _o.rotation.set(0, o.ry, 0); _o.scale.set(1.8, 1.8 * s, 1.8); _o.updateMatrix(); miniIM.setMatrixAt(n, _o.matrix);
+        _o.position.set(o.x, 0, o.z); _o.rotation.set(0, 0, 0); _o.scale.set(1.6 * s, 26 * s, 1.6 * s); _o.updateMatrix(); stickIM.setMatrixAt(n, _o.matrix);
+        _o.position.set(o.x, 26 * s + 4.5, o.z); _o.scale.setScalar(6 * s); _o.updateMatrix(); pinIM.setMatrixAt(n, _o.matrix); });
       miniIM.instanceMatrix.needsUpdate = pinIM.instanceMatrix.needsUpdate = stickIM.instanceMatrix.needsUpdate = true; }
 
     // ---- lane life ----
@@ -420,12 +440,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const fA = t => lerp(0.42, 0.30, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
+  const fA = t => lerp(0.52, 0.22, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
   const camDirF = t => { const a = fA(t); return [Math.cos(a), Math.sin(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 
-  const dir = withFollow(new Director(camera, { push: 0.12, drift: 0.16 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.35 : 1, hk = t < T0(1) ? 2.0 : 1.7; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.07 * Math.sin(t * 2.4)); cam.updateMatrixWorld(); });
+  const dir = withFollow(new Director(camera, { push: 0.17, drift: 0.28 }));
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.7 : 1, hk = t < T0(1) ? 2.8 : 2.2; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.09 * Math.sin(t * 2.4)); cam.updateMatrixWorld(); });
 
   // particles (wind, flying bricks, dust, steam)
   dir.post.push((t, cam) => {
@@ -440,7 +460,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         const p = (o.ph + t * 0.55 * o.v) % 1, x = cx + (o.a - 0.5) * (isPaper ? 9 : 26); let z = lerp(-9, 9, p), y = 0.3 + o.b * 2.6, rx = 0;
         const zw = isPaper ? PZ - 0.6 : (t >= T0(SN.brace) ? zW(x) : 0), top = isPaper ? PH : H;
         if ((wallUp || isPaper) && z > zw - 0.4 && y < top + 0.2) { const e = z - (zw - 0.4); y = top + 0.25 + y * 0.35 + e * 0.35; rx = -0.35; }
-        const sc = Math.min(1, p / 0.08, (1 - p) / 0.1);
+        const sc = Math.min(1, p / 0.08, (1 - p) / 0.1) * clamp((Math.hypot(x - cam.position.x, y - cam.position.y, z - cam.position.z) - 2.2) / 1.5);
         _o.position.set(x, y, z); _o.rotation.set(rx, 0, 0); _o.scale.set(1, 1, Math.max(0.01, sc)); _o.updateMatrix(); windIM.setMatrixAt(n, _o.matrix);
       });
       windIM.instanceMatrix.needsUpdate = true;
@@ -450,13 +470,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     flyIM.visible = dustIM.visible = fbOn;
     if (fbOn) {
       flyP.forEach((o, n) => {
-        const imp = currentFallStart(o.p) + FALL, dt = t - imp; let s = 0, x = 0, y = 0, z = 0;
-        if (dt > 0 && dt < 1.6) { s = 1; const vx = (o.a - 0.5) * 3, vy = 2.5 + o.b * 3.5, vz = 1.5 + o.c * 3.5; x = panels[o.p].xc + (o.d - 0.5) * PW + vx * dt; z = H + TH / 2 + vz * dt; y = Math.max(0.05, 0.2 + vy * dt - 4.9 * dt * dt); }
+        const imp = fallStartQ(o.p) + FALL, dt = t - imp; let s = 0, x = 0, y = 0, z = 0;
+        if (dt > 0 && dt < 1.6) { s = 1; const vx = (o.a - 0.5) * 3, vy = 2.5 + o.b * 3.5, vz = 1.5 + o.c * 3.5; x = (o.p < NA ? allP[o.p].xc : 0) + (o.d - 0.5) * PW + vx * dt; z = H + TH / 2 + vz * dt; y = Math.max(0.05, 0.2 + vy * dt - 4.9 * dt * dt); }
         _o.position.set(x, y, z); _o.rotation.set(dt * 9 * o.a, dt * 7 * o.b, dt * 5); _o.scale.setScalar(s); _o.updateMatrix(); flyIM.setMatrixAt(n, _o.matrix);
       });
       flyIM.instanceMatrix.needsUpdate = true;
-      for (let n = 0; n < NDU; n++) { const p = n % NP, k = (n / NP) | 0, dt = t - (currentFallStart(p) + FALL); const s = dt > 0 && dt < 1.4 ? (0.4 + 1.3 * Math.sqrt(dt / 1.4)) * (1 - Math.pow(dt / 1.4, 2)) : 0;
-        _o.position.set(panels[p].xc + (k - 1) * 1.0, 0.25 + dt * 0.4, H * (0.3 + 0.35 * k)); _o.rotation.set(0, 0, 0); _o.scale.setScalar(Math.max(0.001, s)); _o.updateMatrix(); dustIM.setMatrixAt(n, _o.matrix); }
+      for (let n = 0; n < NDU; n++) { const p = n % 64, k = (n / 64) | 0, dt = t - (fallStartQ(p) + FALL); const s = dt > 0 && dt < 1.4 ? (0.4 + 1.3 * Math.sqrt(dt / 1.4)) * (1 - Math.pow(dt / 1.4, 2)) : 0;
+        _o.position.set((p < NA ? allP[p].xc : 0) + (k - 0.5) * 1.4, 0.25 + dt * 0.4, H * (0.35 + 0.4 * k)); _o.rotation.set(0, 0, 0); _o.scale.setScalar(Math.max(0.001, s)); _o.updateMatrix(); dustIM.setMatrixAt(n, _o.matrix); }
       dustIM.instanceMatrix.needsUpdate = true;
     }
     // steam from the iron
@@ -466,6 +486,29 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       steamP.forEach((o, n) => { const p = (o.ph + t * 0.9 * o.v) % 1; const s = (0.05 + 0.14 * p) * burst * fade * Math.min(1, p / 0.1, (1 - p) / 0.2);
         _o.position.set(iron.position.x + (o.a - 0.5) * 0.4 + p * 0.3 * Math.sin(o.b * 6), iron.position.y + 0.05 + p * 0.9 * burst, iron.position.z + (o.b - 0.5) * 0.5 * (0.5 + p)); _o.rotation.set(0, 0, 0); _o.scale.setScalar(Math.max(0.001, s)); _o.updateMatrix(); steamIM.setMatrixAt(n, _o.matrix); });
       steamIM.instanceMatrix.needsUpdate = true; }
+  });
+
+  // drifting leaves (hook) and petals / golden motes (reveal + ending), placed relative to the camera
+  const NDB = 140, dbIM = mkIM(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ roughness: 0.8, flatShading: true }), NDB);
+  const rDb = rng(19), dbP = []; for (let n = 0; n < NDB; n++) { dbP.push({ a: rDb(), b: rDb(), c: rDb(), ph: rDb(), v: 0.7 + rDb() * 0.6 }); dbIM.setColorAt(n, new THREE.Color([0x6f9e45, 0x8fbf4f, 0xa8805a, 0x5f8f44][n % 4])); }
+  dbIM.instanceColor.needsUpdate = true;
+  const _f2 = new THREE.Vector3(), _r2 = new THREE.Vector3(), _u2 = new THREE.Vector3(), cGold = [0xffe0a0, 0xffffff, 0xffb070, 0xf8c8d8].map(c => new THREE.Color(c)), cLeaf = [0x6f9e45, 0x8fbf4f, 0xa8805a, 0x5f8f44].map(c => new THREE.Color(c));
+  let dbMode = '';
+  dir.post.push((t, cam) => {
+    const mode = t < T0(1) ? 'leaf' : (t >= T0(SN.reveal) ? 'gold' : '');
+    dbIM.visible = !!mode;
+    if (!mode) return;
+    if (mode !== dbMode) { dbMode = mode; dbP.forEach((o, n) => dbIM.setColorAt(n, (mode === 'gold' ? cGold : cLeaf)[n % 4])); dbIM.instanceColor.needsUpdate = true; }
+    cam.getWorldDirection(_f2); _r2.setFromMatrixColumn(cam.matrixWorld, 0); _u2.setFromMatrixColumn(cam.matrixWorld, 1);
+    const fin = t >= T0(SN.follow), sp = mode === 'leaf' ? 0.9 : (fin ? 0.22 : 0.45);
+    dbP.forEach((o, n) => {
+      const d = (fin ? 2.6 : 1.2) + o.a * (fin ? 6 : 7), half = d * 0.75, p = (o.ph + t * sp * o.v) % 1;
+      const sx = lerp(-1.3, 1.3, p) * half, sy = ((o.b * 2 - 1) * 1.6 + 0.25 * Math.sin(t * 2 + n)) * half - (mode === 'leaf' ? 0 : p * 0.3 * half);
+      const s = (mode === 'leaf' ? 0.035 : 0.022) * (0.6 + o.c) * Math.min(1, p / 0.1, (1 - p) / 0.1) * (fin && Math.abs(sx) < 0.35 * half && sy < 0.2 * half && sy > -0.8 * half ? 0 : 1);
+      _o.position.copy(cam.position).addScaledVector(_f2, d).addScaledVector(_r2, sx).addScaledVector(_u2, sy);
+      _o.rotation.set(t * 3 * o.a + n, t * 2 * o.b, 0); _o.scale.set(s * 2.2, s * 0.5, s * 1.4); _o.updateMatrix(); dbIM.setMatrixAt(n, _o.matrix);
+    });
+    dbIM.instanceMatrix.needsUpdate = true;
   });
 
   // ---- Gus (gag + ending) ----
@@ -498,7 +541,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         gus.rotation.set(0, hd, pressing ? -0.22 : 0.0);
         const ix = x + 0.55; iron.visible = true; iron.position.set(ix, H + 0.06 + (pressing ? 0.02 * Math.abs(Math.sin(t * 14)) : 0), zW(ix)); iron.rotation.set(0, tang(ix), pressing ? -0.04 : 0);
         wings.forEach(c => { c.rotation.set(0.75 * c.userData.side, 0, pressing ? -0.5 : 0); });
-        if (!pressing) { head.rotation.set(0.1, -0.9 + 0.15 * Math.sin(t * 2), -0.15); if (t > wn.wavy - 0.1) gus.scale.set(GS, GS * (1 + 0.05 * Math.sin((t - wn.wavy) * 10)), GS); gus.rotation.y = hd + lerp(0, 0.9, prog(t, wn.stays, 0.5)); }
+        if (!pressing) { head.rotation.set(0.1, -0.9 + 0.15 * Math.sin(t * 2), -0.15); if (t > wn.wavy - 0.1) gus.scale.set(GS, GS * (1 + 0.05 * Math.sin((t - wn.wavy) * 10)), GS); gus.rotation.y = hd - lerp(0, 0.9, prog(t, wn.stays, 0.5)); }
         else head.rotation.set(0, 0, -0.3);
       }
     } else if (t >= T0(SN.follow) - 0.01) {
@@ -520,44 +563,44 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
 
-  const hookX = t => lerp(23, 3, ease.cruise(clamp(t / T0(1))));
-  const goldX = t => lerp(23, 4, ease.cruise(clamp((t - T0(SN.reveal)) / (T0(SN.follow) - T0(SN.reveal)))));
+  const hookX = t => hookCam(t);
+  const goldX = t => 30 - 12 * (t - T0(SN.reveal));
   dir
     // S0 hook: low rush along the straight wall as it collapses like dominoes
-    .follow(T0(0), (t, u) => { const x = hookX(t), k = ease.cruise(u); return { pos: [x, lerp(1.3, 1.9, k), 4.3 + 0.2 * Math.sin(t * 1.7)], look: [x - 9, lerp(1.2, 0.9, k), 0.4] }; }, { fov: 72 })
+    .follow(T0(0), (t, u) => { const x = hookX(t), k = ease.cruise(u); return { pos: [x, lerp(1.7, 2.0, k) + 0.12 * Math.sin(t * 3.1), 3.7 + 0.12 * Math.sin(t * 1.7)], look: [x - 6, lerp(-0.6, -0.2, k), 1.0] }; }, { fov: 76, push: 0, drift: 0.1 })
     // S1 the wall rises; wind lifts over it; the face warms
     .follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(9, 3, k), lerp(1.4, 3.4, k), lerp(6.5, 5.4, k)], look: [lerp(-2, -4, k), lerp(1.4, 1.9, k), -1] }; }, { fov: 66 })
     // S2 tease: the tarp-covered mystery wall, tape grows, brick pile shrinks
-    .follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [TX + lerp(15, 7, k), lerp(2.0, 3.2, k), lerp(8.5, 7.0, k)], look: [TX + lerp(4, 2, k), 1.2, 0.5] }; }, { fov: 64 })
+    .follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [TX + lerp(14, 3, k), lerp(4.0, 5.4, k), lerp(7.6, 6.0, k)], look: [TX + lerp(3, -1, k), 0.9, 0] }; }, { fov: 64 })
     // S3-S4 end-on at the thin wall (course pops in), pulling back as it wobbles and topples
-    .follow(T0(3), (t, u) => { const a = prog(t, T0(3), T0(4) - T0(3) + 0.6, ease.inOut), k = ease.cruise(u); return { pos: [X1 + lerp(2.6, 6.5, a) + lerp(0, -1.5, k), lerp(2.1, 4.2, a), lerp(1.3, 7.8, a)], look: [X1 - lerp(3.0, 12, a), lerp(2.2, 1.0, a), lerp(0, 1.2, a)] }; }, { fov: 62 })
+    .follow(T0(3), (t, u) => { const a = prog(t, T0(3), T0(4) - T0(3) + 0.6, ease.inOut), k = ease.cruise(u); const b = lerp(-0.9, 0.9, prog(t, T0(3), T0(4) - T0(3), ease.inOut)); return { pos: [X1 + lerp(2.4, 6.5, a) + lerp(0, -1.5, k), lerp(2.6 + 0.8 * Math.sin(b), 4.2, a), lerp(2.2 * Math.sin(b), 7.8, a)], look: [X1 - lerp(2.5, 12, a), lerp(2.0, 1.0, a), lerp(0, 1.2, a)] }; }, { fov: 64 })
     // S5-S6 north side: back layer slides in, buttresses pop, then the brick pile doubles beside a person
-    .follow(T0(5), (t, u) => { const k = ease.cruise(u), a = prog(t, T0(SN.twice) - 0.3, 0.9, ease.inOut); return { pos: [lerp(lerp(20, 28, k), SX + 3.5, a), lerp(lerp(3.2, 2.4, k), 2.0, a), lerp(lerp(-6.5, -5.2, k), SZ + 5.6, a)], look: [lerp(lerp(12, 22, k), SX - 0.5, a), lerp(1.4, 1.5, a), lerp(-0.5, SZ, a)] }; }, { fov: 62 })
+    .follow(T0(5), (t, u) => { const k = ease.cruise(u), ax = prog(t, T0(SN.twice) - 0.45, 0.8, ease.inOut), az = prog(t, T0(SN.twice) - 0.1, 0.8, ease.inOut); return { pos: [lerp(lerp(20, 27, k), SX + 3.2, ax), lerp(lerp(3.2, 2.4, k), 2.1, ax), lerp(lerp(-6.5, -5.2, k), SZ + 4.6, az)], look: [lerp(lerp(12, 21, k), SX - 0.6, ax), lerp(1.4, 1.5, ax), lerp(-0.5, SZ, az)] }; }, { fov: 62 })
     // S7 high along the wall: buttresses vanish, the straight wall bends into waves
     .follow(T0(7), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(40, 33, k), lerp(6.5, 9.5, k), lerp(9, 7, k)], look: [lerp(14, 4, k), 0.6, 0] }; }, { fov: 60 })
     // S8 the giant paper falls flat, folds, stands
-    .follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [PX + lerp(3.5, -1.5, k), lerp(2.0, 3.0, k), PZ + lerp(8.5, 7.6, k)], look: [PX + lerp(0.6, -0.4, k), lerp(1.0, 1.5, k), PZ + 0.5] }; }, { fov: 64 })
+    .follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [PX + lerp(3.0, -1.5, k), lerp(2.2, 3.0, k), PZ + lerp(7.0, 6.2, k)], look: [PX + lerp(0.5, -0.3, k), lerp(1.1, 1.5, k), PZ + 0.6] }; }, { fov: 64 })
     // S9 low on the north side as the wind hits the wave and lifts over; a pulse runs along the top
-    .follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(10, 2, k), lerp(0.9, 2.2, k), lerp(-4.2, -3.6, k)], look: [lerp(2, -6, k), lerp(1.8, 1.6, k), 0] }; }, { fov: 64 })
+    .follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(10, 2, k), lerp(1.7, 2.6, k), lerp(-4.6, -4.0, k)], look: [lerp(3, -5, k), lerp(1.4, 1.3, k), 0.4] }; }, { fov: 64 })
     // S10 above the south side: red trace along the top, straight vs unrolled strips
     .follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-4, 4, k), lerp(8.5, 7.0, k), lerp(9.0, 8.0, k)], look: [lerp(-0.5, 2.0, k), 0.6, 1.4] }; }, { fov: 62 })
     // S11 the two brick stacks beside a person
-    .follow(T0(11), (t, u) => { const k = ease.cruise(u), a = lerp(-0.6, 0.45, k), R = lerp(6.6, 5.6, k); return { pos: [SX + Math.sin(a) * R, lerp(1.7, 2.6, k), SZ + Math.cos(a) * R], look: [SX, 1.4, SZ] }; }, { fov: 62 })
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u), a = lerp(-0.6, 0.45, k), R = lerp(5.4, 4.6, k); return { pos: [SX + Math.sin(a) * R, lerp(1.7, 2.6, k), SZ + Math.cos(a) * R], look: [SX, 1.3, SZ] }; }, { fov: 62 })
     // S12-S13 Gus on the wall top with the iron
-    .follow(T0(12), (t, u) => { const k = ease.cruise(u), gx = gagCam(t), a = lerp(0.35, -0.35, k), R = lerp(2.5, 2.2, k); return { pos: [gx + 0.4 + Math.sin(a) * R, H + lerp(0.85, 0.65, k), zW(gx) + Math.cos(a) * R], look: [gx + 0.35, H + 0.3, zW(gx)] }; }, { fov: 52 })
+    .follow(T0(12), (t, u) => { const k = ease.cruise(u), gx = gagCam(t), a = lerp(0.75, -0.7, k), R = lerp(2.3, 2.0, k); return { pos: [gx + 0.4 + Math.sin(a) * R, H + lerp(1.0, 0.6, k), zW(gx) + Math.cos(a) * R], look: [gx + 0.35, H + 0.3, zW(gx)] }; }, { fov: 52 })
     // S14-S15 from high at the west end: the sun sweeps round; then down to the south face as trees pop into the pockets
     .follow(T0(14), (t, u) => { const k = ease.cruise(u), a = prog(t, T0(SN.pocket) - 0.4, 1.4, ease.inOut); return { pos: [lerp(lerp(-44, -40, k), lerp(-27, -14, k), a), lerp(lerp(8, 10, k), 2.4, a), lerp(lerp(6, 9, k), 6.2, a)], look: [lerp(lerp(-10, -6, k), lerp(-21, -8, k), a), lerp(0.5, 1.5, a), lerp(1, 0, a)] }; }, { fov: 64 })
     // S16 along the lane, north side: the wall weathers
-    .follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(22, 8, k), lerp(1.4, 1.9, k), -6.2], look: [lerp(12, -4, k), 1.4, -0.5] }; }, { fov: 64 })
+    .follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(20, 6, k), lerp(1.6, 2.1, k), -3.4], look: [lerp(9, -6, k), 1.3, 0] }; }, { fov: 64 })
     // S17 pull up high over Suffolk: a hundred walls and pins pop up
     .follow(T0(17), (t, u) => { const k = ease.cruise(u), a = prog(t, T0(17), 2.2, ease.inOut); return { pos: [lerp(14, 40, a) + 10 * k, lerp(4, 190, a), lerp(10, 230, a)], look: [lerp(4, 0, a), 0, lerp(0, -170, a)] }; }, { fov: 64 })
     // S18 Easton: rush along the long wall by the village lane as it draws itself ahead
-    .follow(T0(18), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(135, 70, k), lerp(2.2, 3.2, k), EZ + 4.6], look: [lerp(118, 45, k), 1.4, EZ] }; }, { fov: 64 })
+    .follow(T0(18), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(135, 70, k), lerp(2.0, 3.0, k), EZ + 3.2], look: [lerp(120, 47, k), 1.3, EZ] }; }, { fov: 64 })
     // S19 golden echo of the opening: rush along the wave, trees in the pockets
-    .follow(T0(19), (t, u) => { const x = goldX(t), k = ease.cruise(u); return { pos: [x, lerp(1.4, 2.0, k), 4.3 + 0.2 * Math.sin(t * 1.7)], look: [x - 9, lerp(1.3, 1.1, k), 0.2] }; }, { fov: 70 })
+    .follow(T0(19), (t, u) => { const x = goldX(t), k = ease.cruise(u); return { pos: [x, lerp(1.7, 2.1, k) + 0.1 * Math.sin(t * 3.1), 3.7 + 0.12 * Math.sin(t * 1.7)], look: [x - 6, lerp(0.0, 0.3, k), 0.6] }; }, { fov: 74, push: 0, drift: 0.1 })
     // S20 Gus on the wall top, the wave receding behind him
     .follow(T0(20), (t, u) => {
-      const d = lerp(2.35, 2.15, clamp((t - T0(20)) / (END - T0(20)))), cy = GEND.y + 0.86;
+      const d = lerp(4.2, 3.95, clamp((t - T0(20)) / (END - T0(20)))), cy = GEND.y + 1.15;
       const [dx, dz] = camDirF(t);
       return { pos: [GEND.x + dx * d, cy, GEND.z + dz * d], look: [GEND.x, cy, GEND.z] };
     }, { fov: 34 });
@@ -574,7 +617,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const blocked = (p, t) => {
     if (p.y < 0.3) return 'ground';
     if (panelsOn(t) && p.x > X0 - 0.4 && p.x < X1 + 0.4 && p.y < H + 0.5 && Math.abs(p.z) < 0.5) return 'panel';
-    if (panelsOn(t) && t < T0(SN.need) && p.x > X0 && p.x < X1 && p.z < H + 0.6 && p.y < H + 0.4) return 'fallen-panel';
+    if (t < T0(SN.need) && p.x > HX0 && p.x < X1 && p.z < H + 0.6 && p.y < H + 0.4) return 'fallen-panel';
     if (thickOn(t) && p.x > X0 - 0.4 && p.x < X1 + 0.4 && p.y < H + 0.5 && p.z < 0.3 && p.z > -1.4) return 'thick';
     if (ribOn(t) && p.y < H + 0.5 && wallDist(p, zNow) < 0.6) return 'wave';
     if (tease.visible && Math.abs(p.x - TX) < 10 && Math.abs(p.z) < 2 && p.y < H + 0.8) return 'tarp';
@@ -583,6 +626,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (easton.visible && Math.abs(p.z - EZ) < 1.4 && p.y < H + 0.5 && p.x < EX0 + 1) return 'easton';
     for (const [x, z, r, h] of occT) if (p.y < h && Math.hypot(p.x - x, p.z - z) < r) return 'tree';
     for (const o of pocketTrees) if (o.g.visible && p.y < 3.2 && Math.hypot(p.x - o.g.position.x, p.z - o.g.position.z) < 1.1) return 'pocket-tree';
+    if (p.y < 1.2 && p.z > 3.9 && p.z < 5.8 && p.x > HX0 && p.x < X1) return 'bush';
     if (gus.visible && p.distanceTo(gus.position) < 0.6) return 'gus';
     return null;
   };

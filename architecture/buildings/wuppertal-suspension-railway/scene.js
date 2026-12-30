@@ -62,7 +62,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const STEEL = '#5b8f80';
   const steelMat = new THREE.MeshStandardMaterial({ color: 0x5b8f80, roughness: 0.6, metalness: 0.15 });
   const trussMat = new THREE.MeshStandardMaterial({ map: trussTex(STEEL), roughness: 0.6, metalness: 0.15 });
-  const railMat = kit.mat(0x46514f);
+  const railMat = kit.mat(0xa9b1b3, { roughness: 0.4, metalness: 0.3 });
   const wTex = riverTex(2);
   const waterMat = new THREE.MeshStandardMaterial({ map: wTex, color: 0xd2e2de, roughness: 0.5, metalness: 0.05 });
   const wallMat = new THREE.MeshStandardMaterial({ map: stoneTex(6), roughness: 0.95, side: THREE.DoubleSide });
@@ -122,8 +122,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const VIA = { x0: -330, x1: -140, z0: -56, z1: -40 };
   const STAD = { x: 196, z: -62, rx: 50, rz: 30, h: 20 };
   const inStad = (x, z) => ((x - STAD.x) / (STAD.rx + 4)) ** 2 + ((z - STAD.z) / (STAD.rz + 4)) ** 2 < 1;
-  const FACT = [[-400, 1], [-250, 1], [-55, 1], [60, -1], [175, 1], [-160, -1], [390, 1]].map(([x, s]) => ({ x, s, z: rz(x) + s * 31, w: 34, d: 16, h: 11 }));
-  const XF = 100;                                // Gus's final post
+  const FACT = [[-420, -1], [-110, -1], [-5, 1], [60, -1], [175, 1], [390, 1]].map(([x, s]) => ({ x, s, z: rz(x) + s * 31, w: 34, d: 16, h: 11 }));
+  const XF = 115;                                // Gus's final post
   const cols = [0xf0e6d2, 0xe5d6bd, 0xd9cdb8, 0xc9d3d6, 0xe8d0b0, 0xd8b9a0, 0xbfc7b4, 0xf2ece0];
   const roofCols = [0x4d5259, 0x5a5f66, 0x8f4f3c, 0x7a4636, 0x45494f];
   const paint = (g, c) => { const n = g.attributes.position.count, a = new Float32Array(n * 3), cc = new THREE.Color(c); for (let i = 0; i < n; i++) { a[i * 3] = cc.r; a[i * 3 + 1] = cc.g; a[i * 3 + 2] = cc.b; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g; };
@@ -222,7 +222,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   { const r = rng(55), pc = [0x6f8fb0, 0xd9a05a, 0x9a6fb0, 0x5f9a74, 0xc96a5a, 0x2f4f7f, 0x8a6a4a];
     const add = (zc, n, x0, x1, cnt) => { for (let i = 0; i < cnt; i++) { const p = kit.person(world, [0, G, 0]); p.children[0].material = kit.mat(pc[(peds.length) % pc.length]); peds.push({ p, zc, n: n + (r() - 0.5) * 1.2, x0, x1, s0: r(), d: r() > 0.5 ? 1 : -1, v: 1.1 + r() * 0.5, ph: r() * 6 }); } };
     add(LANE, -2.8, -470, LANEX1, 40); add(LANE, 2.8, -470, LANEX1, 40);
-    add(rz, 19.2, -300, 260, 70); add(rz, -19.2, -300, 260, 70); add(rz, 12.2, -300, 260, 40); add(rz, -12.2, -300, 260, 40);
+    add(rz, 19.2, -300, 70, 60); add(rz, -19.2, -300, 260, 70); add(rz, 12.2, -300, 60, 30); add(rz, -12.2, -300, 260, 40);
     add(base, 8, XS + 40, 470, 18); add(base, -8, XS + 40, 470, 18);
   }
   const pedPos = (o, t) => { const L = o.x1 - o.x0; return o.x0 + ((((o.s0 * L) + o.d * o.v * t) % L) + L) % L; };
@@ -239,8 +239,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (let i = 1; i <= 3; i++) kit.box(tr, [9, 2.8, 2.7], 0x7a5038, [-i * 9.6, 0, 0]);
     viaduct.userData.train = tr;
   }
-  const footprint = new THREE.Mesh(new THREE.BoxGeometry(VIA.x1 - VIA.x0 + 6, 0.4, VIA.z1 - VIA.z0 + 6), new THREE.MeshBasicMaterial({ color: 0xff3b2f, transparent: true, opacity: 0.45, depthWrite: false }));
-  footprint.position.set((VIA.x0 + VIA.x1) / 2, G + 0.4, (VIA.z0 + VIA.z1) / 2); world.add(footprint);
+  const footprint = new THREE.Mesh(new THREE.BoxGeometry(VIA.x1 - VIA.x0 + 6, 16, VIA.z1 - VIA.z0 + 6), new THREE.MeshBasicMaterial({ color: 0xff3b2f, transparent: true, opacity: 0.45, depthWrite: false }));
+  footprint.position.set((VIA.x0 + VIA.x1) / 2, G + 8, (VIA.z0 + VIA.z1) / 2); world.add(footprint);
   // dust puffs when the houses are flattened
   const DUST = 120, dust = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0xd8cfc0, roughness: 1 }), DUST); dust.frustumCulled = false; world.add(dust);
   const dR = rng(44), dustP = []; for (let i = 0; i < DUST; i++) dustP.push({ x: lerp(VIA.x0, VIA.x1, dR()), z: lerp(VIA.z0 - 4, VIA.z1 + 4, dR()), a: dR() * 6.28, s: dR() });
@@ -302,7 +302,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const n = V3(-d.z, 0, d.x).normalize();
       _o.quaternion.identity(); _o.rotation.set(0, yaw, 0);
       _o.position.copy(mid).addScaledVector(n, sg.inb * 0.25).setY((GB0 + GB1) / 2); _o.scale.set(len + 0.6, GB1 - GB0, 0.9); _o.updateMatrix(); girdIM.setMatrixAt(i, _o.matrix);
-      _o.position.copy(mid).setY(RY - 0.17); _o.scale.set(len + 0.4, 0.34, 0.32); _o.updateMatrix(); railIM.setMatrixAt(i, _o.matrix);
+      _o.position.copy(mid).setY(RY - 0.25); _o.scale.set(len + 0.4, 0.5, 0.36); _o.updateMatrix(); railIM.setMatrixAt(i, _o.matrix);
       _o.position.copy(mid).addScaledVector(n, sg.inb * 0.36).setY((RY - 0.2 + GB0) / 2); _o.scale.set(len + 0.4, GB0 - RY + 0.2, 0.08); _o.updateMatrix(); webIM.setMatrixAt(i, _o.matrix);
     });
     [legIM, beamIM, girdIM, railIM, webIM].forEach(m => { m.instanceMatrix.needsUpdate = true; });
@@ -323,8 +323,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const g = new THREE.Group(); g.rotation.order = 'YXZ'; world.add(g);
     const swingG = new THREE.Group(); g.add(swingG);
     for (const bx of [-3.6, 3.6]) {
-      for (const wx of [-0.55, 0.55]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.18, 12), wheelMat); w.rotation.x = Math.PI / 2; w.position.set(bx + wx, 0, 0); swingG.add(w); }
-      meshBox(swingG, new THREE.BoxGeometry(1.9, 0.25, 0.3), bogieMat, [bx, 0.5, 0]);
+      for (const wx of [-0.55, 0.55]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.18, 12), wheelMat); w.rotation.x = Math.PI / 2; w.position.set(bx + wx, 0, 0); g.add(w); }
+      meshBox(g, new THREE.BoxGeometry(1.9, 0.25, 0.3), bogieMat, [bx, 0.5, 0]);
     }
     const arm = new THREE.Group(); swingG.add(arm);
     for (const bx of [-3.6, 3.6]) {
@@ -344,7 +344,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const mkTrain = (j, dir, s0, v, hero = false) => { const t = { j, dir, s0, v, hero, secs: [mkSection(true), mkSection(false)] }; trains.push(t); return t; };
   const hero = mkTrain(0, 1, 0, 0, true);
   for (let n = 0; n < 5; n++) { mkTrain(0, 1, n * tracks[0].L / 5 + 40, 9); mkTrain(1, -1, n * tracks[1].L / 5 + 110, 9); }
-  const SH = { hook: sAtX(0, -8), s7: sAtX(0, 14), s8: sAtX(0, 18), s9: sAtX(0, -145), s18: sAtX(0, XF - 18) };
+  const SH = { hook: sAtX(0, -8), s7: sAtX(0, 31), s8: sAtX(0, 27), s9: sAtX(0, -125), s18: sAtX(0, XF - 18) };
   const _a = V3(0, 0, 0), _b = V3(0, 0, 0), _c1 = V3(0, 0, 0), _c2 = V3(0, 0, 0), _c3 = V3(0, 0, 0);
   const curvAt = (j, s) => { trackAt(j, s - 9, _c1); trackAt(j, s, _c2); trackAt(j, s + 9, _c3); const t1 = _c2.clone().sub(_c1).normalize(), t2 = _c3.clone().sub(_c2).normalize(); return t2.sub(t1).multiplyScalar(1 / 9); };
   const placeTrain = (tr, sHead, vel, rollGain = 1) => {
@@ -393,7 +393,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rivetIM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), kit.mat(0x4b7366, { roughness: 0.5 }), RIV.length * 3);
   { let i = 0; for (const n of RIV) for (const a of [-0.4, 0, 0.4]) { const p = beamPt(n).addScaledVector(LG.T, a); _o.position.copy(p); _o.rotation.set(0, 0, 0); _o.scale.set(1, 0.8, 1); _o.updateMatrix(); rivetIM.setMatrixAt(i++, _o.matrix); } }
   world.add(rivetIM);
-  const snail = new THREE.Group(); snail.position.copy(beamPt(SNN)); snail.rotation.y = Math.atan2(LG.N.z, -LG.N.x); world.add(snail);  // local +x points toward Gus (-N)
+  const snail = new THREE.Group(); snail.position.copy(beamPt(SNN)); snail.rotation.y = Math.atan2(LG.N.z, -LG.N.x); snail.scale.setScalar(1.6); world.add(snail);  // local +x points toward Gus (-N)
   const shell = meshBox(snail, new THREE.SphereGeometry(0.1, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), kit.mat(0x4b7366, { roughness: 0.5 }), [0, 0, 0]);
   const swirl = meshBox(snail, new THREE.TorusGeometry(0.06, 0.015, 6, 16), kit.mat(0x6b5a44), [0, 0.06, 0]); swirl.rotation.x = Math.PI / 2; swirl.visible = false;
   const sBody = meshBox(snail, new THREE.SphereGeometry(0.06, 10, 8), kit.mat(0xc9b38c), [0, 0.03, 0]); sBody.scale.set(1.8, 0.6, 0.9);
@@ -473,11 +473,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t < T0(1)) return SH.hook + 12 * t;
     if (t < T0(SN.rail)) return SH.s7;
     if (t < T0(SN.curve)) return SH.s8 + 2.5 * (t - T0(SN.rail));
-    if (t < T0(SN.gag1)) return SH.s9 + 8 * (t - T0(SN.curve));
-    if (t < T0(SN.follow)) return SH.hook + 12 * (t - T0(SN.reveal));
+    if (t < T0(SN.gag1)) return SH.s9 + 7 * (t - T0(SN.curve));
+    if (t < T0(SN.follow)) return SH.hook + 12 * (t - T0(SN.reveal) + 0.9);
     return SH.s18 + 9 * (t - T0(SN.follow));
   };
-  const heroVel = t => t < T0(1) ? 12 : t < T0(SN.rail) ? 0 : t < T0(SN.curve) ? 2.5 : t < T0(SN.gag1) ? 8 : t < T0(SN.follow) ? 12 : 9;
+  const heroVel = t => t < T0(1) ? 12 : t < T0(SN.rail) ? 0 : t < T0(SN.curve) ? 2.5 : t < T0(SN.gag1) ? 7 : t < T0(SN.follow) ? 12 : 9;
   const dropK = t => t < T0(SN.twist) ? 1 : prog(t, wn.hang - 0.7, 1.3, ease.inOut);
   const heroOn = t => t < T0(1) || (t >= T0(SN.twist) && t < T0(SN.gag1)) || t >= T0(SN.reveal);
   const ambientOn = t => t < T0(1) || t >= T0(SN.curve);
@@ -498,11 +498,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // naive viaduct + squash + dust
     const vOn = t >= T0(SN.naive) && t < T0(SN.river);
     viaduct.visible = vOn;
-    if (vOn) { viaduct.position.y = 40 * (1 - prog(t, wn.viaduct - 0.55, 0.5, ease.in)); viaduct.userData.train.position.x = lerp(VIA.x0 + 40, VIA.x1 - 6, prog(t, wn.viaduct, T1(SN.wide) - wn.viaduct, ease.linear)); }
+    if (vOn) { viaduct.position.y = lerp(50, 15, prog(t, wn.viaduct - 0.55, 0.5, ease.in)) - 15 * prog(t, wn.flatten - 0.15, 0.45, ease.in); viaduct.userData.train.position.x = lerp(VIA.x0 + 40, VIA.x1 - 6, prog(t, wn.viaduct, T1(SN.wide) - wn.viaduct, ease.linear)); }
     const sq = t >= T0(SN.wide) && t < T0(SN.river) ? prog(t, wn.flatten - 0.15, 0.45, ease.in) : 0;
     squashGrp.scale.y = t >= T0(SN.river) ? Math.max(0.05, ease.back(clamp((t - T0(SN.river) - 0.1) / 0.5))) : Math.max(0.05, 1 - 0.95 * sq);
-    footprint.visible = t >= wn.wide - 0.2 && t < T0(SN.river);
-    if (footprint.visible) footprint.material.opacity = 0.3 + 0.2 * Math.sin(t * 9);
+    footprint.visible = t >= wn.wide - 0.2 && t < wn.flatten + 0.2;
+    if (footprint.visible) footprint.material.opacity = 0.22 + 0.12 * Math.sin(t * 9);
     const dk = t - wn.flatten - 0.1, dOn = dk > 0 && t < T0(SN.river);
     dustP.forEach((d, i) => { if (!dOn) { dust.setMatrixAt(i, ZERO); return; } const u = clamp(dk / 1.6); _o.position.set(d.x + Math.cos(d.a) * u * 9, G + 1 + u * (3 + d.s * 5), d.z + Math.sin(d.a) * u * 6); _o.rotation.set(i, i, 0); _o.scale.setScalar((1.2 + d.s * 2) * (1 - u * 0.6)); _o.updateMatrix(); dust.setMatrixAt(i, _o.matrix); });
     dust.instanceMatrix.needsUpdate = true;
@@ -523,7 +523,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       if (!on_) return;
       placeTrain(tr, sH, vel, tr.hero && t >= T0(SN.curve) && t < T0(SN.gag1) ? 1.15 : 1);
       const k = tr.hero ? dropK(t) : 1;
-      tr.secs.forEach(g => { g.userData.swingG.position.set(0, lerp(4.6, 0, k), -3.2 * Math.sin(k * Math.PI)); g.userData.arm.visible = k > 0.85; });
+      tr.secs.forEach(g => { g.userData.swingG.position.set(0, lerp(7.0, 0, k), -3.6 * Math.sin(k * Math.PI)); g.userData.arm.visible = k > 0.85; });
     });
     arc.visible = plumb.visible = t >= T0(SN.swing) && t < T0(SN.gag1) && hero.secs[0].visible;
     if (arc.visible) {
@@ -603,7 +603,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S1 fast and low down a packed back lane, rising to show the crowded valley
     .follow(T0(1), (t, u) => { const x = lerp(-462, -330, u * 0.8 + 0.2 * ease.smooth(u)), y = G + 2.3 + 9 * ease.inOut(u) + 0.2 * Math.sin(t * 2.6); return { pos: [x, y, LANE(x) + 0.5 * Math.sin(t * 2.1)], look: [x + 18, G + 2.2 + 6 * u, LANE(x + 18) - 6 * u] }; }, { fov: 70 })
     // S2-S3 the naive viaduct drops in over the houses, then the row below gets flattened
-    .follow(T0(2), (t, u) => { const k = ease.cruise(u), x = lerp(-322, -236, k); return { pos: [x, lerp(30, 21, k), -10], look: [x + 30, lerp(9, 6, k), -48] }; }, { fov: 64 })
+    .follow(T0(2), (t, u) => { const k = ease.cruise(u), x = lerp(-318, -256, k); return { pos: [x, lerp(34, 27, k), -16], look: [x + 34, lerp(16, 9, k), -48] }; }, { fov: 64 })
     // S4 rise up and follow the free strip: the river
     .follow(T0(4), (t, u) => { const k = ease.cruise(u), x = lerp(-170, -120, k); return { pos: R(x, -3, lerp(9, 42, ease.inOut(u))), look: R(x + lerp(40, 90, k), 0, 1) }; }, { fov: 66, push: 0, drift: 0 })
     // S5 A-frame legs pop up along the river
@@ -613,7 +613,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S7 the twist: a car on top of the rail swings down and hangs underneath
     .follow(T0(7), (t, u) => { const k = ease.cruise(u), p = hp(); return { pos: B(p.x + lerp(-9, -3, k), 17, lerp(15.5, 12.5, k)), look: [p.x + 4, lerp(13.5, 11, ease.inOut(u)), base(p.x) - 2.4] }; }, { fov: 58, push: 0, drift: 0 })
     // S8 close on the bogie: wheels rolling on the single rail
-    .follow(T0(8), (t, u) => { const k = ease.cruise(u), p = hp(); return { pos: B(p.x + lerp(5.5, 1.0, k), -7.6, RY + 1.0), look: [p.x + 3.0, RY + 0.1, base(p.x) - 2.4] }; }, { fov: 52, push: 0, drift: 0 })
+    .follow(T0(8), (t, u) => { const k = ease.cruise(u), p = hp(); return { pos: B(p.x + lerp(6.5, 1.5, k), -8.2, RY + 0.35), look: [p.x + 3.0, RY + 0.05, base(p.x) - 2.4] }; }, { fov: 52, push: 0, drift: 0 })
     // S9-S10 face-on as the hanging car comes round the bend and swings out
     .follow(T0(9), (t, u) => { const k = ease.cruise(u), p = hp(), x = lerp(-63, -54, k); return { pos: B(x, 1.2, 6.2), look: [p.x + 4, lerp(10.5, 10.2, k), base(p.x + 4) - 1.4] }; }, { fov: 52, push: 0, drift: 0 })
     // S11-S12 Gus's rivet inspection on the cross beam (side-on, tracking him)
@@ -668,7 +668,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let t = 0.02; t < END; t += 0.05) {
     updaters.forEach(f => f(t)); dir.apply(t);
     const why = blocked(camera.position, t);
-    if ([16, 19.5].some(x => Math.abs(x - t) < 0.026)) console.error('DBG', t.toFixed(2), camera.position.toArray().map(v=>v.toFixed(1)).join(','), viaduct.visible, viaduct.position.y, JSON.stringify(wn));
     if (why) { nBlk++; if (nBlk < 60) console.error(`wuppertal: camera blocked (${why}) at t=${t.toFixed(2)} pos=${camera.position.toArray().map(v => v.toFixed(1)).join(',')}`); }
   }
   console.error(`wuppertal: camera check done, ${nBlk} blocked samples`);

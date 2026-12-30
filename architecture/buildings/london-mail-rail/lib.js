@@ -94,7 +94,8 @@ export function strataTex(seed = 3) {
     band(2.2, 6.5, '#c49a62');         // gravel
     band(6.5, 90, '#7f7a6e');          // clay
     // soft clay layering
-    for (let k = 0; k < 26; k++) { const y = 7 + k * 3.2 + r() * 1.5; g.fillStyle = k % 2 ? 'rgba(60,58,52,0.10)' : 'rgba(170,160,140,0.10)'; g.fillRect(0, Y(y), w, Y(1.2 + r())); }
+    for (let k = 0; k < 22; k++) { const y0 = 6.5 + k * 3.8; g.fillStyle = ['#8a8274', '#6f695e', '#7d7566', '#948a78'][k % 4]; g.beginPath(); g.moveTo(0, Y(y0)); for (let x = 0; x <= w; x += 32) g.lineTo(x, Y(y0 + 0.5 * Math.sin(x / w * 6.283 * 2 + k))); g.lineTo(w, Y(y0 + 4.2)); for (let x = w; x >= 0; x -= 32) g.lineTo(x, Y(y0 + 4.2 + 0.5 * Math.sin(x / w * 6.283 * 2 + k + 1))); g.closePath(); g.fill(); }
+    for (let n = 0; n < 160; n++) { const y = 8 + r() * 80, x = r() * w; g.fillStyle = r() > 0.5 ? 'rgba(40,36,32,0.55)' : 'rgba(235,228,210,0.6)'; g.beginPath(); g.ellipse(x, Y(y), 3 + r() * 7, 2 + r() * 4, r() * 3, 0, 6.3); g.fill(); }
     // pebbles in the gravel, specks in the clay
     for (let n = 0; n < 900; n++) { const y = 2.3 + r() * 4.1; g.fillStyle = r() > 0.5 ? 'rgba(120,90,50,0.45)' : 'rgba(235,205,160,0.45)'; g.beginPath(); g.ellipse(r() * w, Y(y), 2 + r() * 4, 1.5 + r() * 3, 0, 0, 6.3); g.fill(); }
     for (let n = 0; n < 1400; n++) { const y = 7 + r() * 82; g.fillStyle = r() > 0.5 ? 'rgba(60,56,50,0.18)' : 'rgba(190,180,160,0.16)'; g.fillRect(r() * w, Y(y), 2 + r() * 5, 2 + r() * 3); }
