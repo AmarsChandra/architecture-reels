@@ -1,0 +1,23 @@
+{
+  "title": "Young Folks",
+  "artist": "Peter Bjorn And John",
+  "label": "Wichita",
+  "year": "2006",
+  "genre": "Indie Pop",
+  "country": "Sweden",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4194903",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2006-01-01",
+  "target": [
+    1078,
+    2864
+  ]
+}
