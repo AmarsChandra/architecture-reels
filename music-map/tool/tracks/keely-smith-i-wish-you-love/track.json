@@ -1,0 +1,21 @@
+{
+  "title": "I Wish You Love",
+  "artist": "Keely Smith",
+  "label": "Capitol",
+  "year": "1957",
+  "genre": "Lounge",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Rain beading on a cocktail lounge window.",
+  "deezer_url": "https://www.deezer.com/track/449192482",
+  "video_url": "",
+  "_deezer_genres": [],
+  "_deezer_release_date": "2018-01-19",
+  "target": [
+    5665,
+    1791
+  ]
+}
