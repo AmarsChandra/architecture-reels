@@ -1,6 +1,6 @@
 # All videos
 
-598 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+599 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -348,6 +348,7 @@
 | [The Mirrorcube (tree room at a tree hotel in Swedish Lapland)](videos/mirrorcube-tree-room.mp4) | Harads, Swedish Lapland, Sweden | 2010 | 81 s | [source](buildings/mirrorcube-tree-room/) |
 | [Mjøstårnet](videos/mjostarnet.mp4) | Brumunddal, Norway (shore of lake Mjøsa, Ringsaker municipality) | 2019 | 81 s | [source](buildings/mjostarnet/) |
 | [Mohenjo-daro](videos/mohenjo-daro.mp4) | Indus Valley (Sindh, present-day Pakistan) | c. 2500 BCE | 80 s | [source](buildings/mohenjo-daro/) |
+| [Molten-salt solar power tower near Seville (commercial name not spoken)](videos/seville-solar-tower.mp4) | Fuentes de Andalucía, province of Seville, Spain | in operation since May 2011; first full 24-hour day of uninterrupted output reported in summer 2011 (July 2011 press release); official inauguration October 2011 | 81 s | [source](buildings/seville-solar-tower/) |
 | [Monemvasia](videos/monemvasia.mp4) | Laconia, Peloponnese, Greece | 583 | 81 s | [source](buildings/monemvasia/) |
 | [Mongolian ger (yurt)](videos/mongolian-ger.mp4) | Mongolia |  | 81 s | [source](buildings/mongolian-ger/) |
 | [Mont-Saint-Michel](videos/mont-saint-michel.mp4) | Normandy (Bay of Mont-Saint-Michel) | 1228 | 79 s | [source](buildings/mont-saint-michel/) |
