@@ -90,12 +90,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // reeds along the shore, trees on the land
   const reedL = [], treeTr = [], treeCr = [];
   const rR = rng(17);
-  const hookClear = (x, z) => z > 26.2 && z < 28.4 && x < -6;          // the hook flight corridor
+  const HKP = [[-80, 27.5], [-62, 27.6], [-46, 27.4], [-30, 27.1], [-17, 26.4], [-8, 24.6]];   // hook flight line (x, z)
+  const hookDist = (x, z) => { let m = 1e9; for (let i = 0; i < HKP.length - 1; i++) { const [ax, az] = HKP[i], [bx, bz] = HKP[i + 1], dx = bx - ax, dz = bz - az, k = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)); m = Math.min(m, Math.hypot(x - ax - k * dx, z - az - k * dz)); } return m; };
+  const hookClear = (x, z) => hookDist(x, z) < 0.55;
   for (let n = 0; n < 9000 && reedL.length < 4200; n++) {
     const x = -120 + rR() * 200, z = 24.5 + rR() * 7;
     if (Math.abs(x) < 3.2 || hookClear(x, z)) continue;
     const h = 0.9 + rR() * 1.1, k = rR();
-    reedL.push({ p: [x, bedY(z) < 0 ? h / 2 - 0.4 : bedY(z) + h / 2, z], s: [0.12, h + (bedY(z) < 0 ? 0.8 : 0), 0.12], ry: rR() * 3, rx: (rR() - 0.5) * 0.25, c: k < 0.4 ? 0x9a9a5a : k < 0.8 ? 0x8a9c5a : 0xb0a26a });
+    reedL.push({ p: [x, bedY(z) < 0 ? h / 2 - 0.4 : bedY(z) + h / 2, z], s: [0.12, h + (bedY(z) < 0 ? 0.8 : 0), 0.12], ry: rR() * 3, rx: (rR() - 0.5) * 0.25, c: k < 0.4 ? 0x5f7440 : k < 0.75 ? 0x8a9c5a : 0xc2b278 });
+  }
+  // extra-dense reeds hugging the hook flight line
+  for (let n = 0; n < 9000; n++) {
+    const i = Math.floor(rR() * (HKP.length - 1)), u = rR(), x = lerp(HKP[i][0], HKP[i + 1][0], u) + (rR() - 0.5) * 7, z = lerp(HKP[i][1], HKP[i + 1][1], u) + (rR() - 0.5) * 7;
+    const d = hookDist(x, z); if (d < 0.55 || d > 3.5 || Math.abs(x) < 3.2) continue;
+    const h = 1.0 + rR() * 1.3, k = rR();
+    reedL.push({ p: [x, h / 2 - 0.4, z], s: [0.13, h + 0.8, 0.13], ry: rR() * 3, rx: (rR() - 0.5) * 0.3, c: k < 0.4 ? 0x5f7440 : k < 0.75 ? 0x8a9c5a : 0xc2b278 });
   }
   instYXZ(scene, new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), reedL, false, new THREE.ConeGeometry(0.5, 1, 4));
   for (let n = 0; n < 2400 && treeCr.length < 520; n++) {
@@ -540,13 +549,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   });
 
   // ---------------- camera ----------------
-  const fA = t => lerp(1.04, 1.14, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
+  const fA = t => lerp(0.92, 1.24, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
   const camDirF = t => { const a = fA(t); return [Math.cos(a), Math.sin(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
   const cat = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal');
 
   const dir = withFollow(new Director(camera, { push: 0.12, drift: 0.16 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.5 : 1, hk = t < T0(1) ? 2.2 : 1.3; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) { cam.rotateZ(0.1 * Math.sin(t * 2.6)); cam.rotateY(0.2 * Math.sin(t * 4.3)); cam.rotateX(0.05 * Math.sin(t * 4.1)); } cam.updateMatrixWorld(); });
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.5 : 1, hk = t < T0(1) ? 2.2 : 1.3; const sh = t >= T0(SN.follow) ? 1 : 1.6; cam.rotateY(sh * end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(sh * end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) { cam.rotateZ(0.1 * Math.sin(t * 2.6)); cam.rotateY(0.2 * Math.sin(t * 4.3)); cam.rotateX(0.05 * Math.sin(t * 4.1)); } cam.updateMatrixWorld(); });
   // smoke + wind streaks
   dir.post.push((t, cam) => {
     const smOn = t >= T0(SN.size) && !today(t) && !(t >= T0(SN.twist) && t < T0(SN.many));
@@ -562,51 +571,51 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
 
-  const hookPos = cat([[-64, 1.0, 27.3], [-48, 1.1, 27.4], [-32, 1.2, 27.2], [-18, 1.5, 26.6], [-8, 2.2, 24.5]]);
-  const hookLook = cat([[-48, 1.0, 27.2], [-32, 1.0, 27.0], [-16, 1.1, 25.5], [-5, 1.0, 18], [0, 1.0, 2]]);
+  const hookPos = cat([[-80, 0.9, 27.5], [-62, 0.95, 27.6], [-46, 1.0, 27.4], [-30, 1.1, 27.1], [-17, 1.3, 26.4], [-8, 1.8, 24.6]]);
+  const hookLook = cat([[-62, 0.9, 27.6], [-46, 0.9, 27.4], [-30, 0.9, 27.1], [-17, 1.0, 26.2], [-6, 1.0, 21], [0, 1.0, 4]]);
   const dk1 = t => prog(t, wn.gust - 0.3, T0(SN.piles) - wn.gust + 0.3, ease.in);
   dir
     // S0 hook: skim through the reed bed along the shore, swing out to the open loch
     .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 72 })
     // S1-S2 the raft hut drops in, then the wind pushes it off (camera follows)
-    .follow(T0(1), (t, u) => { const k = ease.cruise(u), d = dk1(t), rx = lerp(0, -16, d), rz = lerp(0, -9, d), a = lerp(0.6, 1.5, k); return { pos: [rx + Math.sin(a) * lerp(8, 6.5, k), lerp(2.6, 1.8, k), rz + Math.cos(a) * lerp(8, 6.5, k)], look: [rx, 1.0, rz] }; }, { fov: 62 })
+    .follow(T0(1), (t, u) => { const k = ease.cruise(u), d = dk1(t), rx = lerp(0, -16, d), rz = lerp(0, -9, d), a = lerp(0.2, 2.3, k); return { pos: [rx + Math.sin(a) * lerp(6.8, 5.0, k), lerp(2.4, 1.4, k), rz + Math.cos(a) * lerp(6.8, 5.0, k)], look: [rx, 0.9, rz] }; }, { fov: 62 })
     // S3-S4 section through the loch: piles drop into the bed, then a tilt down one long pile
     .follow(T0(3), (t, u) => {
-      if (t < T0(SN.long)) { const k = ease.cruise(prog(t, T0(3), T0(4) - T0(3), ease.linear)); return { pos: [lerp(-2.5, 1, k), lerp(-0.6, -1.6, k), lerp(7.5, 6.0, k)], look: [lerp(-1, 0, k), lerp(-1.4, -2.4, k), -2] }; }
-      const k = ease.cruise(prog(t, T0(4), T0(5) - T0(4), ease.linear)), x = LONGP.m.position.x; return { pos: [x + 1.8, lerp(1.6, -6.2, k), 6.0], look: [x + 0.3, lerp(0.6, -7.6, k), 0.0] };
+      if (t < T0(SN.long)) { const k = ease.cruise(prog(t, T0(3), T0(4) - T0(3), ease.linear)); return { pos: [lerp(-4.5, 2.5, k), lerp(-0.4, -1.8, k), lerp(7.5, 5.5, k)], look: [lerp(-2, 0.5, k), lerp(-1.2, -2.4, k), -2] }; }
+      const k = ease.cruise(prog(t, T0(4), T0(5) - T0(4), ease.linear)), x = LONGP.m.position.x; return { pos: [x + lerp(3.0, 1.2, k), lerp(1.8, -6.4, k), lerp(6.5, 4.8, k)], look: [x + 0.3, lerp(0.6, -7.6, k), 0.0] };
     }, { fov: 58 })
     // S5 the stone-and-brush mound rises out of the water
     .follow(T0(5), (t, u) => { const k = ease.cruise(u), a = lerp(-0.5, 0.3, k); return { pos: [MD.x + Math.sin(a) * lerp(12, 9.5, k), lerp(3.4, 2.6, k), MD.z + Math.cos(a) * lerp(12, 9.5, k)], look: [MD.x, lerp(1.2, 0.8, k), MD.z] }; }, { fov: 62 })
     // S6 platform wedges slide across the pile tops
     .follow(T0(6), (t, u) => { const k = ease.cruise(u), a = lerp(0.9, 0.2, k); return { pos: [Math.sin(a) * lerp(15, 12.5, k), lerp(3.6, 4.6, k), Math.cos(a) * lerp(15, 12.5, k)], look: [0, PY - 0.5, 0] }; }, { fov: 64 })
     // S7 wattle wall rises, the thatched cone drops on
-    .follow(T0(7), (t, u) => { const k = ease.cruise(u), a = lerp(-0.6, 0.15, k); return { pos: [Math.sin(a) * lerp(17, 15, k), lerp(3.0, 4.2, k), Math.cos(a) * lerp(17, 15, k)], look: [0, lerp(2.6, 4.6, k), 0] }; }, { fov: 66 })
+    .follow(T0(7), (t, u) => { const k = ease.cruise(u), a = lerp(-0.95, 0.45, k); return { pos: [Math.sin(a) * lerp(15, 12.5, k), lerp(2.6, 4.4, k), Math.cos(a) * lerp(15, 12.5, k)], look: [0, lerp(2.6, 4.6, k), 0] }; }, { fov: 66 })
     // S8 rise over the roof as the 15 m bar stretches across the front
-    .follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(4, 1.5, k), lerp(6, 14, k), lerp(27, 24, k)], look: [0, lerp(4, 3.0, k), 0] }; }, { fov: 64 })
+    .follow(T0(8), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(7, -3, k), lerp(4.5, 15, k), lerp(24, 16, k)], look: [0, lerp(4, 3.0, k), 0] }; }, { fov: 64 })
     // S9 behind a villager on the shore, looking out at the house
-    .follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(2.6, 1.6, k), lerp(2.6, 2.8, k), lerp(SHORE + 7.5, SHORE + 5.5, k)], look: [lerp(0.5, 0, k), 2.8, 0] }; }, { fov: 56 })
+    .follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-6, 1.4, k), lerp(2.2, 2.6, k), lerp(SHORE + 7.0, SHORE + 4.0, k)], look: [lerp(-1.5, 0, k), 2.8, 0] }; }, { fov: 56 })
     // S10 track along the walkway as it is laid out from the shore, then the lifting section
-    .follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(3.4, 2.8, k), lerp(2.6, 3.0, k), lerp(29, 12.5, k)], look: [lerp(-0.5, -0.2, k), lerp(1.2, 1.6, k), lerp(20, 6, k)] }; }, { fov: 64 })
+    .follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(3.4, 2.6, k), lerp(2.3, 2.9, k), lerp(30, 12.0, k)], look: [lerp(-0.5, -0.2, k), lerp(1.2, 1.6, k), lerp(20, 6, k)] }; }, { fov: 64 })
     // S11 x-section along the walkway line: stumps on the loch bed light up
-    .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(6.6, 5.6, k), lerp(-1.4, -2.0, k), lerp(25, 15, k)], look: [0, -BED + 0.5, lerp(22, 12.5, k)] }; }, { fov: 66 })
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(6.4, 5.2, k), lerp(-1.2, -2.1, k), lerp(27, 12, k)], look: [0, -BED + 0.5, lerp(24, 10, k)] }; }, { fov: 66 })
     // S12 cutaway of the house: family, cow, sheep, stores
-    .follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-1.6, 1.5, k), lerp(6.8, 6.0, k), lerp(5.6, 4.4, k)], look: [lerp(-1.2, 0.8, k), PY + 1.0, -6.0] }; }, { fov: 66 })
+    .follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-3.6, 3.4, k), lerp(6.8, 5.8, k), lerp(5.4, 4.2, k)], look: [lerp(-1.2, 0.8, k), PY + 1.0, -6.0] }; }, { fov: 66 })
     // S13 low by the water: a dugout glides past the piles, fish jump
-    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-3.5, 3.0, k), lerp(1.0, 1.2, k), lerp(-22.5, -21.8, k)], look: [lerp(-3, 2.5, k), 0.5, -15] }; }, { fov: 60 })
+    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-7, 5.5, k), lerp(0.9, 1.3, k), lerp(-22.5, -21.5, k)], look: [lerp(-5, 4, k), 0.5, -15] }; }, { fov: 60 })
     // S14-S15 Gus and the caber, side-on from the water
     .follow(T0(14), (t, u) => {
-      if (t < T0(SN.gag2)) { const k = ease.cruise(prog(t, T0(14), T0(15) - T0(14), ease.linear)); return { pos: [lerp(2.7, 2.3, k), G1.y + lerp(0.7, 0.95, k), ZG + lerp(0.3, 0.8, k)], look: [0, G1.y + lerp(0.45, 0.85, k), ZG + 0.45] }; }
-      const k = ease.cruise(prog(t, T0(15), T0(16) - T0(15), ease.linear)); return { pos: [lerp(5.4, 4.8, k), G1.y + lerp(1.4, 1.0, k), ZG + lerp(1.1, 1.4, k)], look: [-0.3, G1.y + lerp(1.3, 0.6, k), ZG + 1.35] };
+      if (t < T0(SN.gag2)) { const k = ease.cruise(prog(t, T0(14), T0(15) - T0(14), ease.linear)); return { pos: [lerp(2.9, 2.2, k), G1.y + lerp(0.6, 1.0, k), ZG + lerp(-0.9, 1.1, k)], look: [0, G1.y + lerp(0.45, 0.85, k), ZG + 0.45] }; }
+      const k = ease.cruise(prog(t, T0(15), T0(16) - T0(15), ease.linear)); return { pos: [lerp(5.6, 4.6, k), G1.y + lerp(1.8, 0.9, k), ZG + lerp(0.2, 2.2, k)], look: [-0.3, G1.y + lerp(1.4, 0.6, k), ZG + lerp(1.0, 1.6, k)] };
     }, { fov: 56 })
     // S16-S17 section through the mud under the house: finds glow, a diver, the dish rises
     .follow(T0(16), (t, u) => {
-      if (t < T0(SN.dish)) { const k = ease.cruise(prog(t, T0(16), T0(17) - T0(16), ease.linear)); return { pos: [lerp(4, -1, k), lerp(-1.5, -3.0, k), ZC2 + lerp(11, 9, k)], look: [lerp(1, -1, k), lerp(-3.2, -4.4, k), ZC2] }; }
+      if (t < T0(SN.dish)) { const k = ease.cruise(prog(t, T0(16), T0(17) - T0(16), ease.linear)); return { pos: [lerp(6, -3.5, k), lerp(-1.3, -3.0, k), ZC2 + lerp(10.5, 8, k)], look: [lerp(1, -1, k), lerp(-3.2, -4.4, k), ZC2] }; }
       const k = ease.cruise(prog(t, T0(17), T0(18) - T0(17), ease.linear)); return { pos: [lerp(1.5, -0.6, k), lerp(-3.4, -1.4, k), ZC2 + lerp(6.0, 4.8, k)], look: [-0.6, lerp(-3.6, -1.6, k), ZC2] };
     }, { fov: 56 })
     // S18 rise high over the shore: tree-covered islands pop up across the loch
-    .follow(T0(18), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(14, 30, k), lerp(11, 42, k), lerp(34, 60, k)], look: [lerp(0, -10, k), 0, lerp(-10, -60, k)] }; }, { fov: 64 })
+    .follow(T0(18), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(10, 30, k), lerp(5.5, 42, k), lerp(33, 60, k)], look: [lerp(0, -10, k), 0, lerp(-10, -60, k)] }; }, { fov: 64 })
     // S19 golden orbit around the crannog
-    .follow(T0(19), (t, u) => { const k = ease.cruise(u), a = lerp(-0.2, 0.75, k); return { pos: [Math.sin(a) * lerp(24, 19, k), lerp(7, 5, k), Math.cos(a) * lerp(24, 19, k)], look: [0, lerp(4, 3.4, k), 0] }; }, { fov: 62 })
+    .follow(T0(19), (t, u) => { const k = ease.cruise(u), a = lerp(-0.45, 0.95, k); return { pos: [Math.sin(a) * lerp(18, 14, k), lerp(5.0, 3.9, k), Math.cos(a) * lerp(18, 14, k)], look: [0, lerp(4, 3.4, k), 0] }; }, { fov: 62 })
     // S20 Gus on the walkway, camera gliding alongside
     .follow(T0(20), (t, u) => {
       const d = lerp(3.6, 3.3, clamp((t - T0(20)) / (END - T0(20)))), cy = GEND.y + 0.77;

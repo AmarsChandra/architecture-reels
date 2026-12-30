@@ -4,7 +4,7 @@
 // salt water everywhere, a rain-fed pond on top, Gus knits a scarf straight off a sheep, the tallest (~8.8 m), dikes (~1200),
 // terp digging for fertiliser, finds in the cut face, ~1,200 terps, golden reveal, Gus at the foot of the mound.
 // One block per script sentence (T0(i) = start of sentence i).
-import { speckTex, lakeTex, instYXZ, withFollow, placeHud, headPivot, thatchTex, setRod, profile, moundMesh, ribbonGeo, sectionGeo, canvasTex } from './lib.js';
+import { speckTex, instYXZ, withFollow, placeHud, headPivot, thatchTex, setRod, profile, moundMesh, ribbonGeo, sectionGeo, canvasTex } from './lib.js';
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, setGolden, renderer } = stage;
@@ -20,13 +20,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const SN = { hook: 0, naive: 1, flood: 2, mound: 3, first: 4, layers: 5, merge: 6, rings: 7, cattle: 8, salt: 9, pond: 10, gag1: 11, gag2: 12, tall: 13, dikes: 14, dig: 15, muck: 16, finds: 17, count: 18, reveal: 19, follow: 20 };
 
   // ---------------- constants (metres) ----------------
-  const SEA_Z = -120, DIKE_Z = -86;
+  const SEA_Z = -120, DIKE_Z = -106;
   const GS = 0.4;
   const occ = [];                               // dynamic no-go boxes for the camera check
 
   // mound layer profiles [h, rt, rb] (inner first); the hero mound passes through them over time
   const LAY = [[1.2, 6, 12], [2.2, 7, 15], [3.2, 8, 17], [4.2, 9, 19], [6.0, 12, 30], [7.4, 13, 35], [8.8, 14, 40]];
-  const LAYCOL = [0x6f6a5c, 0x4e3e2e, 0x7a6a52, 0x5a4a38, 0x726650, 0x4a3c2c, 0x6a5e48];
+  const LAYCOL = [0x8a8270, 0x4a3a2a, 0x9a8c6e, 0x54422e, 0x8c8068, 0x4e3e2c, 0x968a6c];
 
   // ---------------- materials ----------------
   const gTex = speckTex(11, '#7f9a5c', 1600, 0.045); gTex.repeat.set(700, 700);
@@ -40,11 +40,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const wallMat = new THREE.MeshStandardMaterial({ map: speckTex(21, '#9a8268', 700, 0.06, 128), roughness: 1 });
   const wallMat2 = new THREE.MeshStandardMaterial({ map: speckTex(22, '#8c7a66', 700, 0.06, 128), roughness: 1 });
   const darkMat = new THREE.MeshStandardMaterial({ color: 0x3a2e24, roughness: 1 });
-  const lTex = lakeTex(3); lTex.repeat.set(120, 120);
-  const floodMat = new THREE.MeshStandardMaterial({ map: lTex, color: 0xa8bcc0, roughness: 0.4, metalness: 0.05 });
-  const seaMat = new THREE.MeshStandardMaterial({ map: lTex, color: 0xa0b8c0, roughness: 0.4, metalness: 0.05 });
-  const cTex = lakeTex(5); cTex.repeat.set(1, 6);
-  const creekMat = new THREE.MeshStandardMaterial({ map: cTex, color: 0xb0c4c8, roughness: 0.4, side: THREE.DoubleSide });
+  const waterTex = (seed, base) => { const r = rng(seed); return canvasTex(256, 256, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (let n = 0; n < 110; n++) { const x = r() * w, y = r() * h, l = 20 + r() * 50; g.strokeStyle = r() > 0.5 ? `rgba(235,245,250,${0.10 + r() * 0.1})` : `rgba(40,80,100,${0.08 + r() * 0.08})`; g.lineWidth = 2 + r() * 3;
+      for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { g.beginPath(); g.moveTo(x + dx, y + dy); g.quadraticCurveTo(x + dx + l / 2, y + dy - 5, x + dx + l, y + dy); g.stroke(); } } }); };
+  const lTex = waterTex(3, '#7ea4b0'); lTex.repeat.set(120, 120);
+  const floodMat = new THREE.MeshStandardMaterial({ map: lTex, color: 0xffffff, roughness: 0.75, metalness: 0.0 });
+  const seaMat = new THREE.MeshStandardMaterial({ map: lTex, color: 0xf0f6f8, roughness: 0.75, metalness: 0.0 });
+  const cTex = waterTex(5, '#86aab4'); cTex.repeat.set(1, 6);
+  const creekMat = new THREE.MeshStandardMaterial({ map: cTex, roughness: 0.7, side: THREE.DoubleSide });
 
   // ---------------- ground, mudflat, sea, creeks ----------------
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 3000), new THREE.MeshStandardMaterial({ map: gTex, roughness: 1 }));
@@ -54,6 +57,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(6000, 3000), seaMat);
   sea.rotation.x = -Math.PI / 2; sea.position.set(0, 0.04, SEA_Z - 10 - 1500); sea.receiveShadow = true; scene.add(sea);
   const foam = kit.box(scene, [6000, 0.05, 1.6], 0xeef0ea, [0, 0.03, SEA_Z - 11]);
+  // clouds
+  { const cm = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xdde6ee, emissiveIntensity: 0.35, flatShading: true, fog: false }); const r = rng(97);
+    for (let n = 0; n < 46; n++) { const a = r() * Math.PI * 2, d = 380 + r() * 700, g = new THREE.Group(); g.position.set(d * Math.cos(a), 90 + r() * 110, d * Math.sin(a)); scene.add(g);
+      const k = 3 + Math.floor(r() * 3); for (let i = 0; i < k; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), cm); m.scale.set(26 + r() * 22, 9 + r() * 6, 18 + r() * 12); m.position.set((i - k / 2) * 24 + r() * 8, r() * 6, r() * 10); g.add(m); } } }
   const CREEKS = [
     [[-70, SEA_Z - 6], [-62, -90], [-74, -60], [-58, -30], [-66, 0], [-50, 30], [-56, 60], [-44, 100]],
     [[-20, SEA_Z - 6], [-28, -95], [-14, -72], [-30, -55]],
@@ -65,19 +72,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const creekDist = (x, z) => { let m = 1e9; for (const P of CREEKS) for (let i = 0; i < P.length - 1; i++) { const [ax, az] = P[i], [bx, bz] = P[i + 1], dx = bx - ax, dz = bz - az, k = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)); m = Math.min(m, Math.hypot(x - ax - k * dx, z - az - k * dz)); } return m; };
 
   // ---------------- marsh tufts (low contrast), sea lavender ----------------
-  const GEND = V3(-3, 0, 47);                  // Gus at the end, on the flat at the foot of the mound
-  const HOOK = [[-40, 100], [-30, 60], [-18, 20], [-8, -20], [0, -62]];
+  const GEND = V3(-3, 0, 60);                  // Gus at the end, on the flat at the foot of the mound
+  const HOOK = [[-82, 100], [-72, 60], [-60, 20], [-50, -20], [-40, -66]];
   const hookDist = (x, z) => { let m = 1e9; for (let i = 0; i < HOOK.length - 1; i++) { const [ax, az] = HOOK[i], [bx, bz] = HOOK[i + 1], dx = bx - ax, dz = bz - az, k = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)); m = Math.min(m, Math.hypot(x - ax - k * dx, z - az - k * dz)); } return m; };
   const tuftL = [];
   const rT = rng(17);
-  for (let n = 0; n < 30000 && tuftL.length < 9000; n++) {
+  for (let n = 0; n < 60000 && tuftL.length < 16000; n++) {
     const near = n % 2 === 0;
     let x, z;
-    if (near) { const i = Math.floor(rT() * (HOOK.length - 1)), u = rT(); x = lerp(HOOK[i][0], HOOK[i + 1][0], u) + (rT() - 0.5) * 22; z = lerp(HOOK[i][1], HOOK[i + 1][1], u) + (rT() - 0.5) * 22; }
+    if (near) { const i = Math.floor(rT() * (HOOK.length - 1)), u = rT(); x = lerp(HOOK[i][0], HOOK[i + 1][0], u) + (rT() - 0.5) * 24; z = lerp(HOOK[i][1], HOOK[i + 1][1], u) + (rT() - 0.5) * 24; }
+    else if (n % 4 === 1) { const a = rT() * 6.283, d = 41 + rT() * 50; x = d * Math.cos(a); z = d * Math.sin(a); }
     else { x = -200 + rT() * 400; z = SEA_Z + 6 + rT() * 300; }
-    if (Math.hypot(x, z) < 44 || creekDist(x, z) < 3 || z < SEA_Z + 4 || Math.abs(z - DIKE_Z) < 12) continue;
+    if (Math.hypot(x, z) < 41 || creekDist(x, z) < 3 || z < SEA_Z + 4 || Math.abs(z - DIKE_Z) < 12) continue;
     if (Math.hypot(x - GEND.x, z - GEND.z) < 2.2) continue;
-    const hd = hookDist(x, z); if (hd < 1.6) continue;
+    const hd = hookDist(x, z); if (hd < 0.5) continue;
     const h = 0.18 + rT() * (hd < 8 ? 0.5 : 0.3), k = rT();
     tuftL.push({ p: [x, h / 2, z], s: [0.4 + rT() * 0.35, h, 0.4 + rT() * 0.35], ry: rT() * 3, c: k < 0.18 ? 0x9a86a8 : k < 0.55 ? 0x76905a : k < 0.85 ? 0x8a9c62 : 0x6d8452 });
   }
@@ -124,19 +132,19 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- hero mound ----------------
   const hero = moundMesh(moundMat, 44, 96); scene.add(hero); hero.visible = false;
   // single farmstead at the centre (naive house -> mound house)
-  const farm = makeHouse(scene, 10, 5, 3.0); farm.visible = false;
+  const farm = makeHouse(scene, 10, 5, 3.0); farm.visible = false; const FZ = -2.8;
   // neighbouring farm mounds (S6)
   const ringC = []; for (let k = 0; k < 8; k++) for (const s of [-1, 1]) ringC.push(THREE.MathUtils.degToRad(22.5 + k * 45 + s * 12));
   const NBA = [ringC[1], ringC[7], ringC[12]];   // angles of the three neighbours
-  const NBR = 25;
+  const NBR = 23;
   const nbs = NBA.map(a => { const m = moundMesh(nbMat, 18, 40); m.position.set(NBR * Math.cos(a), 0, NBR * Math.sin(a)); m.visible = false; scene.add(m); return m; });
   // ring houses
   const houses = [];
   const addRing = (r, angs, L, W, ring, alt) => angs.forEach((a, k) => { const g = makeHouse(scene, L, W, 2.4, alt ^ (k % 2 === 1)); g.visible = false; houses.push({ g, r, a, L, W, ring, k }); });
   const D2R = THREE.MathUtils.degToRad;
-  addRing(9.5, [22.5, 112.5, 292.5].map(D2R), 6.5, 4, 0, false);
-  addRing(17.5, [0, 1, 2, 3, 4, 5, 6, 7].map(k => D2R(22.5 + 45 * k)), 8, 4.5, 1, true);
-  addRing(25.5, ringC, 6.5, 4, 2, false);
+  addRing(9.5, [22.5, 67.5, 292.5, 337.5].map(D2R), 6, 4, 0, false);
+  addRing(16, [0, 1, 2, 3, 4, 5, 6, 7].map(k => D2R(22.5 + 45 * k)), 8, 4.5, 1, true);
+  addRing(23, ringC, 6.5, 4, 2, false);
   const nbHouse = NBA.map(a => houses.find(h => h.ring === 2 && Math.abs(h.a - a) < 1e-6));
   // pond (dobbe) on the crown
   const PA = D2R(202.5), PR = 8.6, PX = PR * Math.cos(PA), PZ = PR * Math.sin(PA);
@@ -161,7 +169,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const flood = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), floodMat); flood.rotation.x = -Math.PI / 2; flood.receiveShadow = true; scene.add(flood);
   const _o = new THREE.Object3D();
   const NWV = 140;
-  const waveIM = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.06, 0.25), new THREE.MeshBasicMaterial({ color: 0xf4f6f2, transparent: true, opacity: 0.8 }), NWV);
+  const waveIM = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.04, 0.16), new THREE.MeshBasicMaterial({ color: 0xf4f6f2, transparent: true, opacity: 0.45 }), NWV);
   waveIM.frustumCulled = false; scene.add(waveIM);
   const rW = rng(44), waves = []; for (let n = 0; n < NWV; n++) waves.push({ a: rW() * Math.PI * 2, r: rW(), x: rW(), ph: rW(), v: 0.7 + rW() * 0.6 });
 
@@ -254,7 +262,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const yarn = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 4).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: 0xf1ede2 })); yarn.userData.r = 1; scene.add(yarn);
   const gagSheep = mkSheep(scene); gagSheep.g.visible = false;
   // Gus gag spot on the crown (between the farmhouse and the pond), facing the camera side
-  const GG = V3(-7.2, 0, 1.6), GSH = V3(-8.6, 0, 3.0);
+  const GG = V3(-7.0, 0, 1.8), GSH = V3(-8.5, 0, 1.2), GROT = Math.atan2(0.6, -1.5);
 
   // ---------------- HUD overlays ----------------
   const hud = [];
@@ -301,7 +309,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   Hh(lbl('SALT WATER', BLU), wn.seawater - 0.1, T0(10), 0, YA, 0.13);
   Hh(lbl('UNDRINKABLE', ORG), wn.drink - 0.1, T0(10), 0, YB, 0.12);
   Hh(lbl('RAINWATER POND', BLU), wn.pond - 0.1, T0(11), 0, YA, 0.12);
-  Hh(kit.bubble(scene, 'Just one more row!', [0, 0, 0], 1), wn.bald - 0.1, T0(13), 0.05, YB + 0.05, 0.1);
+  Hh(kit.bubble(scene, 'Just one more row!', [0, 0, 0], 1), wn.bald - 0.1, T0(13), -0.1, YB + 0.05, 0.19);
   Hh(lbl('TALLEST: ≈ 8.8 M', YEL), wn.n88 - 0.1, T0(14), 0, YA, 0.12);
   Hh(lbl('DIKES ≈ 1200', GRN), wn.n1200 - 0.1, T0(15), 0, YA, 0.13);
   Hh(lbl('TERP DIGGING', ORG), wn.n1800 - 0.1, T0(16), 0, YA, 0.13);
@@ -313,8 +321,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   Hh(lbl('≈ 1,200 TERPS', YEL), wn.n1200b - 0.1, T0(19), 0, YA, 0.13);
   Hh(lbl('FRIESLAND + GRONINGEN', WRM), wn.groningen - 0.3, T0(19), 0, YB, 0.1);
   Hh(lbl('FRISIAN TERP'), T0(SN.reveal) + 0.3, END + 1, 0, 1.3, 0.1);
-  Hh(lbl('Dwelling mound · Hogebeintum, Netherlands', WRM), T0(SN.reveal) + 0.8, T0(SN.follow), 0, 0.88, 0.065);
-  Hh(kit.bubble(scene, 'Next?', [0, 0, 0], 1), T0(SN.follow) + 0.6, END + 1, 0.5, -0.4, 0.1);
+  Hh(lbl('Dwelling mound · Hogebeintum, Netherlands', WRM), T0(SN.reveal) + 0.8, T0(SN.follow), 0, 0.88, 0.075);
+  Hh(kit.bubble(scene, 'Next?', [0, 0, 0], 1), T0(SN.follow) + 0.6, END + 1, 0.45, -0.4, 0.12);
 
   // ---------------- timeline: hero profile, water, dig ----------------
   const lerpP = (A, B, k) => A.map((v, i) => lerp(v, B[i], k));
@@ -336,8 +344,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t < T0(SN.first)) return lerp(1.1, -0.4, prog(t, T0(SN.mound), 0.8));
     if (t < T0(SN.layers)) return lerp(-0.3, 0.2, prog(t, T0(SN.first) + 0.3, 2.0, ease.out));
     if (t < T0(SN.cattle)) return -1;
-    if (t < T0(SN.dikes)) return lerp(-0.3, 1.4, prog(t, T0(SN.cattle) + 0.3, 2.6, ease.inOut));
-    if (t < T0(SN.dig)) return lerp(1.4, -0.4, prog(t, wn.dikes, 2.2, ease.inOut));
+    if (t < T0(SN.dikes)) return lerp(-0.3, 0.9, prog(t, T0(SN.cattle) + 0.3, 2.6, ease.inOut));
+    if (t < T0(SN.dig)) return lerp(0.9, -0.4, prog(t, T0(SN.dikes) + 0.3, 1.8, ease.inOut));
     return -1;
   };
   const dikeK = t => { if (t < T0(SN.dikes)) return 0; if (t >= T0(SN.dig)) return 1; const xf = lerp(-150, 70, prog(t, T0(SN.dikes), T1(SN.dikes) - T0(SN.dikes) + 0.3, ease.linear)); return (xf + DL / 2) / DL; };
@@ -349,7 +357,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   let curF = null, curP = null;
   const groundH = (x, z, t) => {
     let h = 0;
-    if (curF && hero.visible) { const cut = digOn(t) && x > digC(t); if (!cut) h = curF(Math.hypot(x, z)); }
+    if (curF && hero.visible) { const cut = (digOn(t) && x > digC(t)) || (t >= T0(SN.layers) && t < T0(SN.merge) && z > 0); if (!cut) h = curF(Math.hypot(x, z)); }
     nbs.forEach((m, i) => { if (m.visible) h = Math.max(h, m.userData.f(Math.hypot(x - m.position.x, z - m.position.z))); });
     for (const o of farT) if (o.g.visible) h = Math.max(h, o.f(Math.hypot(x - o.x, z - o.z)) * o.g.scale.y);
     h = Math.max(h, dikeH(x, z, dikeK(t)));
@@ -398,7 +406,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (farm.visible) {
       const pk = ease.back(clamp((t - wn.farmhouse + 0.35) / 0.5));
       farm.scale.set(1, Math.max(0.01, pk), 1);
-      farm.position.set(0, footY(0, 0, Math.PI / 2, 10, 5, t), 0); farm.rotation.y = 0;
+      farm.position.set(0, footY(0, FZ, Math.PI / 2, 10, 5, t), FZ); farm.rotation.y = 0;
       if (dig && 5 > digC(t) - 2) farm.visible = false;
     }
     // ---- ring houses ----
@@ -450,9 +458,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const ta = T0(SN.cattle) - 0.2 + n * 0.45, u = clamp((t - ta) / 3.0);
       c.g.visible = t >= T0(SN.cattle) - 0.3 && t < T0(SN.salt) && u < 0.98;
       if (!c.g.visible) return;
-      const r = lerp(37 + n * 2.5, 16.5, ease.inOut(clamp(u / 0.8))), side = (n % 2 ? 1 : -1) * 0.35;
+      const r = lerp(37 + n * 2.5, 15.2, ease.inOut(clamp(u / 0.8))), side = (n % 2 ? 1 : -1) * 0.35;
       let x = r, z = side;
-      if (u > 0.8) { const v = (u - 0.8) / 0.2; x = 16.5 - 0.5 * v; z = side + 4.5 * v; }
+      if (u > 0.8) { const v = (u - 0.8) / 0.2; x = 15.2; z = side + 4.0 * v; }
       c.g.position.set(x, groundH(x, z, t), z);
       c.g.rotation.y = u > 0.8 ? -Math.PI / 2 : Math.PI;
       c.g.scale.setScalar(u > 0.9 ? Math.max(0.01, (0.98 - u) / 0.08) : 1);
@@ -504,14 +512,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (t >= T0(SN.gag1) && t < T0(SN.tall)) {
       gOn = true; fold(); knit.visible = true;
       const y = curF ? curF(Math.hypot(GG.x, GG.z)) : 0;
-      gus.position.set(GG.x, y + 0.01, GG.z); gus.rotation.set(0, Math.PI + 0.45, 0);
+      gus.position.set(GG.x, y + 0.01, GG.z); gus.rotation.set(0, GROT, 0);
       // knitting: needles click, scarf grows
       const kn = t >= wn.knit - 0.3;
       needles.forEach(p => { p.rotation.set(0, p.userData.s * (0.35 + (kn ? 0.25 * Math.sin(t * 16) : 0)), p.userData.s * 0.25); });
       const grow = prog(t, wn.knit - 0.3, T1(SN.gag2) - wn.knit, ease.linear);
       const nF = Math.floor(grow * NFOLD);
       scarfHang.scale.y = 0.75 * 0.999;
-      const fx = GG.x - 0.5 * Math.cos(0.45), fz = GG.z + 0.5 * Math.sin(0.45);
+      const fx = GG.x + 0.42 * Math.cos(GROT) + 0.25, fz = GG.z - 0.42 * Math.sin(GROT) + 0.3;
       folds.forEach((m, i) => { m.visible = i < nF; m.position.set(fx + 0.04 * Math.sin(i * 2.1), y + 0.015 + i * 0.032, fz + 0.05 * Math.cos(i * 1.7)); m.rotation.y = -0.35 + 0.18 * Math.sin(i * 1.3); });
       head.rotation.set(0, -0.15, -0.35 + (kn ? 0.06 * Math.sin(t * 16) : 0));
       // sheep: fleece shrinks as the scarf grows
@@ -519,7 +527,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       gagSheep.g.position.set(GSH.x, curF ? curF(Math.hypot(GSH.x, GSH.z)) : 0, GSH.z); gagSheep.g.scale.setScalar(1.25);
       const shrink = prog(t, T0(SN.gag2) + 0.2, wn.bald - T0(SN.gag2) - 0.2, ease.inOut);
       gagSheep.fleece.scale.setScalar(Math.max(0.01, 1 - shrink)); gagSheep.fleece.visible = shrink < 0.99;
-      gagSheep.g.rotation.set(0, -0.9 + (t > wn.bald ? 0.05 * Math.sin(t * 40) : 0), 0);
+      gagSheep.g.rotation.set(0, -0.4 + (t > wn.bald ? 0.05 * Math.sin(t * 40) : 0), 0);
       gagSheep.hd.rotation.set(0, t > wn.bald - 0.3 ? 0.6 : 0, t > wn.bald - 0.3 ? 0.15 : -0.3 + 0.2 * Math.sin(t * 1.3));
       // yarn from the fleece to the needles
       gus.updateMatrixWorld(true); gagSheep.g.updateMatrixWorld(true);
@@ -549,7 +557,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // waves, sods, rain (need the camera)
   dir.post.push((t, cam) => {
     // wave crests: on the sea during the hook, on the flood otherwise
-    const wm = t < T0(1) ? 'sea' : (wl > -0.2 ? 'flood' : null);
+    const wm = t < T0(1) || (t >= T0(SN.dikes) && t < T0(SN.dig)) ? 'sea' : (wl > -0.2 ? 'flood' : null);
     waveIM.visible = !!wm;
     if (wm) waves.forEach((o, n) => {
       const p = (o.ph + t * 0.25 * o.v) % 1; let x, y, z, ry;
@@ -581,9 +589,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
 
-  const hookPos = cat([[-40, 1.1, 100], [-30, 1.15, 60], [-18, 1.3, 20], [-8, 1.8, -20], [0, 3.0, -62]]);
-  const hookLook = cat([[-30, 1.0, 60], [-18, 1.0, 20], [-8, 0.9, -20], [0, 0.6, -62], [4, 0.2, -130]]);
-  const sweep = cat([[72, 4, 46], [44, 4.5, 26], [28, 10, 12], [12, 13, 2], [-2, 13, -6]]);
+  const hookPos = cat([[-82, 1.0, 100], [-72, 1.0, 60], [-60, 1.1, 20], [-50, 1.6, -20], [-40, 3.0, -66]]);
+  const hookLook = cat([[-72, 0.9, 60], [-60, 0.9, 20], [-50, 0.8, -20], [-40, 0.6, -66], [-34, 0.2, -135]]);
+  const sweep = cat([[72, 4, 46], [46, 6, 28], [30, 14, 18], [12, 22, 10], [-1, 24, 5]]);
   dir
     // S0 hook: skim low over the marsh toward the sea
     .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(Math.min(1, k + 0.05)).toArray() }; }, { fov: 74 })
@@ -592,7 +600,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S3-S4 sods pile into a low mound, the house rides up, then the water stops below it
     .follow(T0(3), (t, u) => { const k = ease.cruise(u), a = lerp(0.6, 1.05, k), R = lerp(26, 19, k); return { pos: [Math.cos(a) * R, lerp(8, 4.5, k), Math.sin(a) * R], look: [0, lerp(1.0, 1.4, k), 0] }; }, { fov: 60 })
     // S5 section: layer on layer
-    .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(5, -3, k), lerp(4.5, 6.5, k), lerp(27, 24, k)], look: [0, lerp(2.0, 3.2, k), 0] }; }, { fov: 62 })
+    .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(3, -2, k), lerp(2.0, 2.8, k), lerp(11.5, 9.5, k)], look: [0, lerp(1.1, 1.9, k), 0] }; }, { fov: 64 })
     // S6 high: neighbours merge into one village mound
     .follow(T0(6), (t, u) => { const k = ease.cruise(u), a = lerp(0.9, 1.25, k), R = lerp(62, 50, k); return { pos: [Math.cos(a) * R, lerp(30, 24, k), Math.sin(a) * R], look: [0, 2, 0] }; }, { fov: 62 })
     // S7 top-down orbit: rings of houses, radial lanes
@@ -602,15 +610,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S9-S10 sweep over the salt flood, up to the pond on the crown
     .follow(T0(9), (t, u) => { const k = ease.cruise(u), p = sweep.getPoint(k); return { pos: p.toArray(), look: [lerp(20, PX, k), lerp(2, 6.2, k), lerp(4, PZ, k)] }; }, { fov: 60 })
     // S11-S12 Gus knits a scarf straight off a sheep
-    .follow(T0(11), (t, u) => { const k = ease.cruise(u), y = curF ? curF(7.5) : 6; return { pos: [GG.x + lerp(1.1, 0.5, k), y + lerp(0.9, 0.75, k), GG.z + lerp(3.6, 3.0, k)], look: [GG.x - 0.45, y + 0.38, GG.z + 0.3] }; }, { fov: 44 })
+    .follow(T0(11), (t, u) => { const k = ease.cruise(u), y = curF ? curF(7.5) : 6; return { pos: [GG.x + lerp(0.6, 0.3, k), y + lerp(0.85, 0.8, k), GG.z + lerp(3.0, 2.75, k)], look: [GG.x - 0.6, y + 0.32, GG.z - 0.2] }; }, { fov: 44 })
     // S13 rise up the flank of the tallest terp
     .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-20, -12, k), lerp(2.6, 15, k), lerp(-52, -40, k)], look: [lerp(-8, -3, k), lerp(3, 8, k), lerp(-26, -12, k)] }; }, { fov: 60 })
     // S14 along the dike as it grows
-    .follow(T0(14), (t, u) => { const xf = -DL / 2 + DL * dikeK(t); return { pos: [xf - 22, lerp(7, 9, u), DIKE_Z + lerp(16, 12, u)], look: [xf + 4, 2.5, DIKE_Z - 2] }; }, { fov: 62 })
+    .follow(T0(14), (t, u) => { const xf = -DL / 2 + DL * dikeK(t); return { pos: [xf - 24, lerp(13, 11, u), DIKE_Z + lerp(34, 30, u)], look: [xf - 4, 1.5, DIKE_Z - 14] }; }, { fov: 62 })
     // S15 the cut face eats into the terp, carts haul the soil away
-    .follow(T0(15), (t, u) => { const k = ease.cruise(u), c = digC(t); return { pos: [c + lerp(26, 20, k), lerp(9, 7, k), lerp(26, 20, k)], look: [c, 3.5, 0] }; }, { fov: 60 })
+    .follow(T0(15), (t, u) => { const k = ease.cruise(u), c = digC(t); return { pos: [c + lerp(17, 13, k), lerp(7, 6, k), lerp(19, 15, k)], look: [c + 2, 3.0, 0] }; }, { fov: 60 })
     // S16 out to the fields: soil spread, crops sprout, coins change hands
-    .follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(70, 84, k), lerp(9, 7, k), lerp(44, 38, k)], look: [lerp(84, 92, k), 1, 0] }; }, { fov: 60 })
+    .follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(70, 82, k), lerp(7, 5.5, k), lerp(26, 20, k)], look: [lerp(80, 90, k), 1, lerp(2, -2, k)] }; }, { fov: 60 })
     // S17 close on the cut face: finds pop out
     .follow(T0(17), (t, u) => { const k = ease.cruise(u), c = digC(t); return { pos: [c + lerp(13, 9, k), lerp(4.5, 5.0, k), lerp(9, -4, k)], look: [c + 1, 3.6, lerp(2, -3, k)] }; }, { fov: 58 })
     // S18 pull up high: terps everywhere
@@ -619,7 +627,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .follow(T0(19), (t, u) => { const k = ease.cruise(u), a = lerp(0.2, 0.95, k), R = lerp(78, 66, k); return { pos: [Math.cos(a) * R, lerp(20, 15, k), Math.sin(a) * R], look: [0, 5, 0] }; }, { fov: 60 })
     // S20 Gus at the foot of the mound, camera gliding alongside
     .follow(T0(20), (t, u) => {
-      const d = lerp(3.65, 3.35, clamp((t - T0(20)) / (END - T0(20)))), cy = GEND.y + 0.94;
+      const d = lerp(3.65, 3.35, clamp((t - T0(20)) / (END - T0(20)))), cy = GEND.y + 0.83;
       const [dx, dz] = camDirF(t);
       return { pos: [GEND.x + dx * d, cy, GEND.z + dz * d], look: [GEND.x, cy, GEND.z] };
     }, { fov: 34 });
@@ -642,12 +650,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (const c of carts) if (c.g.visible && p.distanceTo(c.g.position) < 3.5) return 'cart';
     return null;
   };
-  let nBlk = 0;
+  let nBlk = 0; const blkR = [];
   for (let t = 0.02; t < END; t += 0.05) {
     updaters.forEach(f => f(t)); dir.apply(t); scene.updateMatrixWorld(true);
     const why = blocked(camera.position, t);
-    if (why) { nBlk++; if (nBlk < 40) console.error(`frisian-terp: camera blocked (${why}) at t=${t.toFixed(2)} pos=${camera.position.toArray().map(v => v.toFixed(1)).join(',')}`); }
+    if (why) { nBlk++; if (!blkR.length || t - blkR[blkR.length - 1].b > 0.11 || blkR[blkR.length - 1].why !== why) blkR.push({ a: t, b: t, why, p: camera.position.toArray().map(v => v.toFixed(1)).join(',') }); else blkR[blkR.length - 1].b = t; }
   }
+  blkR.forEach(r => console.error(`frisian-terp: camera blocked (${r.why}) t=${r.a.toFixed(2)}-${r.b.toFixed(2)} at ${r.p}`));
   console.error(`frisian-terp: camera check done, ${nBlk} blocked samples`);
   // Gus ending framing measure (portrait 9:16)
   {
