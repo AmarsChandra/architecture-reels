@@ -1,6 +1,6 @@
 # All videos
 
-583 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+584 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -461,6 +461,7 @@
 | [Sanzhi UFO houses](videos/sanzhi-ufo-houses.mp4) | Sanzhi, New Taipei, Taiwan | 1978 | 82 s | [source](buildings/sanzhi-ufo-houses/) |
 | [Sapporo Dome (now Daiwa House Premist Dome)](videos/sapporo-dome.mp4) | Sapporo, Hokkaido | 2001 | 77 s | [source](buildings/sapporo-dome/) |
 | [Sassi di Matera](videos/sassi-di-matera.mp4) | Matera, Basilicata (southern Italy) | Inhabited since prehistory; evacuated under Law 619 of 1952; restoration under Law 771 of 1986; UNESCO World Heritage Site 1993 (year shown on screen only, not spoken) | 77 s | [source](buildings/sassi-di-matera/) |
+| [Scottish crannog (Iron Age loch dwelling); example: Oakbank crannog, Loch Tay](videos/scottish-crannog.mp4) | Loch Tay, Perthshire, Scotland | Oakbank radiocarbon-dated to the Early Iron Age, construction probably c. 520-465 BC (about 2,500 years ago); crannogs were built and reused from the Neolithic to the 17th/early 18th century | 84 s | [source](buildings/scottish-crannog/) |
 | [Sea Organ](videos/zadar-sea-organ.mp4) | Zadar, Croatia |  | 81 s | [source](buildings/zadar-sea-organ/) |
 | [Seagram Building](videos/seagram-building.mp4) | New York | 1958 | 80 s | [source](buildings/seagram-building/) |
 | [Seattle Central Library](videos/seattle-central-library.mp4) | Seattle | 2004 | 79 s | [source](buildings/seattle-central-library/) |

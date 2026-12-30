@@ -446,13 +446,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const cSmooth = s => { let x = 0, z = 0; for (let k = -2; k <= 2; k++) { const p = cAt(s + k * 0.35); x += p[0]; z += p[1]; } return [x / 5, z / 5]; };
 
   const dir = withFollow(new Director(camera, { push: 0.08, drift: 0.1 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.8 : 1, hk = t < T0(1) ? 2.2 : 1, inside = t >= T0(SN.ramp) && t < T0(SN.out) ? 0.6 : 1; cam.rotateY(end * hk * inside * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * inside * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.16 * Math.sin(t * 4.2)); cam.updateMatrixWorld(); });
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.8 : 1, hk = t < T0(1) ? 2.8 : 1, inside = t >= T0(SN.ramp) && t < T0(SN.out) ? 0.6 : 1; cam.rotateY(end * hk * inside * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * inside * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.19 * Math.sin(t * 4.6)); cam.updateMatrixWorld(); });
   dir.post.push((t, cam) => hud.forEach(h => {
     const vis = t >= h.a && t < h.b;
     if (!vis) { h.s.visible = false; return; }
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
-  const hookPos = cat([[-225, 3.6, -46], [-165, 3.1, -44], [-110, 3.2, -45], [-66, 3.8, -43], [-34, 6.0, -41], [-8, 9.5, -36]]);
+  const hookPos = cat([[-232, 3.2, -46], [-168, 2.8, -44], [-110, 3.0, -45], [-66, 3.8, -43], [-34, 6.0, -41], [-8, 9.5, -36]]);
   const hookLook = cat([[-185, -1, -38], [-130, -1, -36], [-80, -0.5, -36], [-40, 0.5, -32], [-8, 2.5, -18], [8, 3, -6]]);
   const corrEnd = 31.5;
   const blkPath = cat([[-8, 8.6, 23.4], [28, 10, 22.8], [50, 13, 10], [58, 15, -16]]);
