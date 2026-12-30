@@ -1,0 +1,23 @@
+{
+  "title": "Guess Who I Saw Today",
+  "artist": "Nancy Wilson",
+  "label": "Capitol",
+  "year": "1960",
+  "genre": "Lounge",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/5848009",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2022-10-17",
+  "target": [
+    5248,
+    2054
+  ]
+}
