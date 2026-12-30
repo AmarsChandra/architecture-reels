@@ -1,0 +1,33 @@
+name: Check YouTube publisher
+
+on:
+  pull_request:
+    paths: ['publishing/**', '.github/workflows/youtube-*.yml']
+  push:
+    branches: ['codex/youtube-publishing', 'claude/reels-factory']
+    paths: ['publishing/**', '.github/workflows/youtube-*.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download publisher tests only
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          from urllib.request import urlopen
+          root = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ['GITHUB_SHA']}"
+          for name in ('publisher.py', 'channels.json', 'tests/test_publisher.py'):
+              path = Path('publishing') / name
+              path.parent.mkdir(parents=True, exist_ok=True)
+              with urlopen(f'{root}/{path}', timeout=90) as response:
+                  path.write_bytes(response.read())
+      - name: Test scheduling and interrupted-upload handling
+        run: python -m unittest discover -s publishing/tests -v
