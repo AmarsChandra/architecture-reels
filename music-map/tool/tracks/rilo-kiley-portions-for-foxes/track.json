@@ -1,0 +1,25 @@
+{
+  "title": "Portions for Foxes",
+  "artist": "Rilo Kiley",
+  "label": "Brute/Beaute",
+  "year": "2004",
+  "genre": "Indie Pop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/787972",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Rock",
+    "Indie Rock/Rock Pop"
+  ],
+  "_deezer_release_date": "2004-07-27",
+  "target": [
+    1317,
+    2700
+  ]
+}
