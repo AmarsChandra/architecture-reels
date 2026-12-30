@@ -1,6 +1,6 @@
 # All videos
 
-548 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+549 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -202,6 +202,7 @@
 | [Hanging Houses of Cuenca (Casas Colgadas)](videos/cuenca-hanging-houses.mp4) | Cuenca | 14th-15th century | 80 s | [source](buildings/cuenca-hanging-houses/) |
 | [Hanging Temple (Xuankong Temple)](videos/hanging-temple.mp4) | Hunyuan County, Datong, Shanxi | 491 | 74 s | [source](buildings/hanging-temple/) |
 | [Hanok houses with ondol floor heating](videos/hanok-ondol.mp4) | Korea |  | 81 s | [source](buildings/hanok-ondol/) |
+| [Harbin Ice and Snow World (ice city rebuilt every winter)](videos/harbin-ice-city.mp4) | Harbin | 1999 | 81 s | [source](buildings/harbin-ice-city/) |
 | [Harbin Opera House](videos/harbin-opera-house.mp4) | Harbin | 2015 | 74 s | [source](buildings/harbin-opera-house/) |
 | [Harpa Concert Hall and Conference Centre](videos/harpa-concert-hall.mp4) | Reykjavik, Iceland | 2011 | 81 s | [source](buildings/harpa-concert-hall/) |
 | [Harran beehive houses (domed houses of Harran)](videos/harran-beehive-houses.mp4) | Harran, Sanliurfa province, Turkey | existing examples are generally dated to roughly the last two to three centuries; the tradition is older (not spoken) | 80 s | [source](buildings/harran-beehive-houses/) |

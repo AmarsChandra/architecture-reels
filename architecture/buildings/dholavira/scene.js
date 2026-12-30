@@ -204,6 +204,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let n = 0; n < 200; n++) {                       // bigger outcrops, denser toward the west shore
     const a = Math.PI + (rR() - 0.5) * 2.4, r = 180 + rR() * (ISL - 190), x = Math.cos(a) * r, z = Math.sin(a) * r;
     if (Math.abs(Math.abs(z) - SZ) < 20) continue;
+    if (x < -360 && Math.abs(z - 18) < 34) continue;               // keep the S1 flight path clear
     const s = 2 + rR() * 5; rocks.push({ p: [x, s * 0.25, z], s: [s * (1 + rR()), s * (0.5 + rR() * 0.6), s * (1 + rR())], ry: rR() * 3, c: new THREE.Color().setHSL(0.07, 0.22, 0.38 + rR() * 0.14) });
   }
   instBoxes(scene, kit.mat(0xffffff, { unique: true }), rocks, true, new THREE.IcosahedronGeometry(0.7, 0));
@@ -402,7 +403,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const cvOn = t < T0(2);
     caravan.forEach((c, n) => { c.o.visible = cvOn; if (!cvOn) return; c.o.position.set(-800 + t * 2.0 + c.dx, SALT, 40.5 + (c.dz || 0)); c.o.userData.walk && c.o.userData.walk(t); });
     dustM.visible = t < T0(2);
-    if (dustM.visible) { const p = t < T0(1) ? V3(lerp(-890, -650, t / T0(1)), 0, 35) : V3(lerp(-590, -420, ease.cruise(clamp((t - T0(1)) / D(1)))), 0, 30); dustS.forEach(([a, b, c, sp], i) => { _o.position.set(p.x + 1.5 + (((a * 36 - t * 24 * sp) % 36) + 36) % 36, SALT + 0.15 + b * b * 4, p.z - 9 + c * 18); _o.rotation.set(0, 0, 0); _o.scale.set(1.5, 1, 1); _o.updateMatrix(); dustM.setMatrixAt(i, _o.matrix); }); dustM.instanceMatrix.needsUpdate = true; }
+    if (dustM.visible) { const p = t < T0(1) ? V3(lerp(-862, -680, t / T0(1)), 0, 35) : V3(lerp(-590, -420, ease.cruise(clamp((t - T0(1)) / D(1)))), 0, 30); dustS.forEach(([a, b, c, sp], i) => { _o.position.set(p.x + 1.5 + (((a * 36 - t * 24 * sp) % 36) + 36) % 36, SALT + 0.15 + b * b * 4, p.z - 9 + c * 18); _o.rotation.set(0, 0, 0); _o.scale.set(1.5, 1, 1); _o.updateMatrix(); dustM.setMatrixAt(i, _o.matrix); }); dustM.instanceMatrix.needsUpdate = true; }
     devils.forEach((g, n) => { g.visible = cvOn; g.rotation.y = t * (3 + n); g.position.x += 0; g.children.forEach((c, k) => (c.position.x = Math.sin(t * 2 + k + n) * 0.8)); });
 
     // S2-S3 the hero well
@@ -552,7 +553,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }));
   dir
     // S0 hook: skim low and fast over the cracked salt, past a caravan, toward the island
-    .follow(0, (t, u) => { const k = ease.linear(u), x = lerp(-890, -650, k); return { pos: [x, SALT + lerp(1.1, 2.6, k * k), 35 + 2.5 * Math.sin(u * 4)], look: [x + 22, SALT + lerp(-9, -1, k * k), lerp(41, 24, k)] }; }, { fov: 74 })
+    .follow(0, (t, u) => { const k = ease.linear(u), x = lerp(-862, -680, k); return { pos: [x, SALT + lerp(1.1, 2.6, k * k), 35 + 2.5 * Math.sin(u * 4)], look: [x + 22, SALT + lerp(-9, -1, k * k), lerp(41, 24, k)] }; }, { fov: 74 })
     // S1 rise over the island edge: bare rock and sand
     .follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-590, -420, k), lerp(3.2, 7, k), lerp(30, 4, k)], look: [lerp(-520, -330, k), lerp(-6, 0, k), lerp(20, -10, k)] }; }, { fov: 62 })
     // S2 houses and walls pop up around the well

@@ -394,7 +394,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     towerG.visible = t >= T0(3) + 0.2; towerParts.forEach(p => { p.g.scale.y = steps; });
     towerG.children.forEach(c => { if (!c.isGroup) c.visible = grow >= 0.999; });
     // cutaway fade
-    const cutK = Math.max(prog(t, T0(7), 0.6) * (t < T0(9) ? 1 : 0), t >= T0(11) && t < T0(12) ? prog(t, T0(11), 0.5) : 0);
+    const cutK = Math.max(prog(t, T0(7), 0.2) * (t < T0(9) ? 1 : 0), t >= T0(11) && t < T0(12) ? prog(t, T0(11), 0.2) : 0);
     cutTop.opacity = 1 - 0.85 * cutK; cutPit.opacity = 1 - 0.8 * cutK; cutTop.depthWrite = cutPit.depthWrite = cutK < 0.05;
     cylM.opacity = 1;
     towerMats.forEach(m => { m.opacity = 1 - 0.75 * cutK; m.depthWrite = cutK < 0.05; });

@@ -1,0 +1,76 @@
+{
+ "building": "Little Island",
+ "city": "New York (Hudson River, Manhattan)",
+ "architect": "not named in narration",
+ "year": 2021,
+ "facts": [
+  {
+   "claim": "Little Island replaces the deteriorated Pier 54 (and sits by Pier 56); its new concrete piles rise between leftover wood piles of the old piers",
+   "source": "https://www.arup.com/news/little-island-opens-unlocking-over-two-acres-of-public-park-and-performance-space-above-the-hudson-river/ ; https://en.wikipedia.org/wiki/Little_Island_at_Pier_55"
+  },
+  {
+   "claim": "The old timber piles were largely preserved as aquatic habitat and a protected breeding ground for fish; only piles that conflicted with new pile locations were extracted",
+   "source": "https://www.arup.com/news/little-island-opens-unlocking-over-two-acres-of-public-park-and-performance-space-above-the-hudson-river/ ; https://www.structuremag.org/article/the-little-island-pier/"
+  },
+  {
+   "claim": "The park is carried by 132 precast concrete 'tulip' pots, each on its own concrete pile",
+   "value": 132,
+   "source": "https://structurae.net/en/structures/little-island-atpier55 ; https://www.pci.org/ProjectProfile?ID=240730 ; https://www.arup.com/projects/little-island/"
+  },
+  {
+   "claim": "Each pot is made of 4 to 6 precast concrete 'petals' sitting on a central column head",
+   "value": [4, 6],
+   "source": "https://www.pci.org/ProjectProfile?ID=240730 ; https://www.arup.com/projects/little-island/"
+  },
+  {
+   "claim": "Piles are driven down to rock, as much as 200 feet below the water",
+   "value": 200,
+   "source": "https://www.arup.com/news/little-island-opens-unlocking-over-two-acres-of-public-park-and-performance-space-above-the-hudson-river/"
+  },
+  {
+   "claim": "Pile count: sources give 267 or 280 concrete piles (counting differs); spoken as 'over two hundred and fifty'",
+   "value": 250,
+   "derived": true,
+   "source": "https://www.kiewit.com/projects/little-island-at-pier55/ (267) ; https://structurae.net/en/structures/little-island-atpier55 (280) ; https://en.wikipedia.org/wiki/Little_Island_at_Pier_55"
+  },
+  {
+   "claim": "Environmental rules allow in-river construction on the Hudson only from May to November",
+   "source": "https://www.enr.com/articles/51343-petals-pots-and-pilings-produce-pier-park-hybrid-little-island"
+  },
+  {
+   "claim": "Pots were fabricated upstate, assembled, and floated down the Hudson by barge four at a time (about 130 miles), then set on the piles by a floating crane",
+   "value": 4,
+   "source": "https://www.constructionequipmentguide.com/uniquely-designed-park-arising-from-nycs-hudson-river/50085 ; https://www.pci.org/ProjectProfile?ID=240730"
+  },
+  {
+   "claim": "The pots sit at different heights, between 15 and 62 ft (4.6 to 18.9 m) above the mean water line, creating an undulating topography",
+   "value": [15, 62],
+   "source": "https://en.wikipedia.org/wiki/Little_Island_at_Pier_55 ; https://structurae.net/en/structures/little-island-atpier55 ; https://www.dezeen.com/?p=1653194"
+  },
+  {
+   "claim": "A corner of the pier was lifted to let sunlight reach the marine habitat below",
+   "source": "https://www.structuremag.org/article/the-little-island-pier/"
+  },
+  {
+   "claim": "Soil depth in the pots varies from 18 in to 6 ft; planted with hundreds of species of trees, shrubs, grasses and perennials",
+   "source": "https://www.structuremag.org/article/the-little-island-pier/ ; https://www.arup.com/news/little-island-opens-unlocking-over-two-acres-of-public-park-and-performance-space-above-the-hudson-river/"
+  },
+  {
+   "claim": "The park includes a 687-seat amphitheater; spoken as 'nearly seven hundred seats'",
+   "value": 700,
+   "derived": true,
+   "source": "https://www.frommers.com/slideshows/848466-what-to-know-about-little-island-nyc-s-pleasantly-psychedelic-floating-park- ; https://en.wikipedia.org/wiki/Little_Island_at_Pier_55 (687)"
+  },
+  {
+   "claim": "Park area 2.4 acres (0.97 ha); spoken as 'almost two and a half acres'",
+   "value": 2.5,
+   "derived": true,
+   "source": "https://structurae.net/en/structures/little-island-atpier55 ; https://abc7ny.com/little-island-nyc-hudson-river-park-pier-55-parks/10671827/"
+  },
+  {
+   "claim": "Opened to the public on May 21, 2021",
+   "value": 2021,
+   "source": "https://abc7ny.com/little-island-nyc-hudson-river-park-pier-55-parks/10671827/ ; https://www.timeout.com/newyork/news/nycs-new-floating-park-little-island-officially-opens-friday-052021"
+  }
+ ]
+}
