@@ -76,7 +76,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const g = new THREE.ExtrudeGeometry(sh, { depth: 900, bevelEnabled: false }); g.rotateY(-Math.PI / 2); g.translate(450, 0, 0);
     const m = new THREE.Mesh(g, dikeM); m.receiveShadow = true; m.castShadow = true; scene.add(m); occ.push(m); }
   flat(900, 18, 0, DK + 0.08, -39, asphM);                             // dike road z -48..-30
-  flat(900, 5, 0, DK + 0.08, -27.5, paveM);                            // dike pavement z -30..-25
+  flat(900, 5, 0, DK + 0.08, -27.5, tiled(concTex, 300, 1.7, { color: 0xe8e2d6 }));                            // dike pavement z -30..-25
   { const L = []; for (let x = -450; x < 450; x += 6) for (const z of [-34.5, -43.5]) L.push({ p: [x, DK + 0.1, z], s: [3, 0.03, 0.18] }); instBoxes(scene, kit.mat(0xf0eee6), L, false); }
   kit.box(scene, [900, 0.5, 0.8], 0, [0, DK, -39], { material: kit.mat(0xb8b4ac) });   // central reservation
   kit.water(scene, [900, 400], [0, 0.15, -286]);
@@ -115,7 +115,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   };
   const dikeCars = []; { const cc = [0x2f4f7a, 0xe8e2d4, 0x3a3f47, 0x7a8a95, 0xd9a441, 0x5a7a5a, 0x1e8a6a, 0xf2f2f2];
     const lanes = [[-33, 1], [-36.5, 1], [-41.5, -1], [-45, -1]];
-    for (let k = 0; k < 40; k++) { const [z, d] = lanes[k % 4]; const c = k % 7 === 3 ? truck(0xd9a441) : kit.car(scene, [0, 0, 0], cc[k % cc.length], 0); c.rotation.y = d > 0 ? 0 : Math.PI; dikeCars.push({ c, z, x0: -300 + k * 15 + (k % 4) * 4, v: d * (15 + (k % 5) * 2) }); } }
+    for (let k = 0; k < 72; k++) { const [z, d] = lanes[k % 4]; const c = k % 7 === 3 ? truck(0xd9a441) : kit.car(scene, [0, 0, 0], cc[k % cc.length], 0); c.rotation.y = d > 0 ? 0 : Math.PI; dikeCars.push({ c, z, x0: -300 + Math.floor(k / 4) * 33 + (k % 4) * 9, v: d * (16 + (k % 4) * 1.5) }); } }
   const roadVeh = []; [[0xf2f2f2, 1], [0x3f6e5a, -1], [0xd9a441, 1], [0x2f4f7a, -1]].forEach(([c, d], k) => {
     const o = k % 2 ? kit.car(scene, [0, 0, 0], c, 0) : truck(c); o.rotation.y = d > 0 ? 0 : Math.PI; roadVeh.push({ c: o, z: d > 0 ? -2.3 : -5.7, x0: -150 + k * 75, v: d * 11 }); });
   const truck0 = truck(0x2f6fb0); truck0.visible = false;                // the truck that meets the naive box
@@ -462,7 +462,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const orbitPos = (cx, cy, cz, r, a, h) => [cx + Math.sin(a) * r, cy + h, cz + Math.cos(a) * r];
   dir
     // S0 hook: fast along the dike traffic, then over the edge and down to the park
-    .follow(0, (t, u) => { const k = clamp(0.55 * u + 0.45 * ease.out(u)); return { pos: P(hookP.getPoint(k)), look: P(hookL.getPoint(Math.min(1, k + 0.03))) }; }, { fov: 66 })
+    .follow(0, (t, u) => { const k = clamp(0.5 * u + 0.5 * ease.out(u)); return { pos: P(hookP.getPoint(k)), look: P(hookL.getPoint(Math.min(1, k + 0.03))) }; }, { fov: 66 })
     // S1 the naive box drops onto the park
     .follow(T0(1), (t, u) => ({ pos: orbitPos(0, 0, 0, lerp(62, 46, u), lerp(-1.35, -0.35, u), lerp(9, 22, u)), look: [0, lerp(9, 6, u), 0] }), { fov: 62 })
     // S2-S3 the truck meets the box, the box lifts, the road runs through (from the north-west, park level)

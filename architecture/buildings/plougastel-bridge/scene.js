@@ -48,7 +48,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- world ----------------
   const ground = terrain(scene);
   const wc = document.createElement('canvas'); wc.width = wc.height = 512; { const g = wc.getContext('2d'), wr = rng(41); g.fillStyle = '#5e9fba'; g.fillRect(0, 0, 512, 512);
-    for (let n = 0; n < 900; n++) { const x = wr() * 512, y = wr() * 512, l = 14 + wr() * 46, h = 3 + wr() * 4, light = wr() > 0.45; g.fillStyle = light ? 'rgba(200,232,242,0.75)' : 'rgba(40,105,135,0.7)';
+    for (let n = 0; n < 900; n++) { const x = wr() * 512, y = wr() * 512, l = 14 + wr() * 46, h = 3 + wr() * 4, light = wr() > 0.45; g.fillStyle = light ? 'rgba(190,226,238,0.42)' : 'rgba(45,108,138,0.38)';
       for (const ox of [-512, 0, 512]) for (const oy of [-512, 0, 512]) g.fillRect(x + ox, y + oy, l, h); } }
   const wtex = new THREE.CanvasTexture(wc); wtex.wrapS = wtex.wrapT = THREE.RepeatWrapping; wtex.repeat.set(300, 300); wtex.colorSpace = THREE.SRGBColorSpace; wtex.anisotropy = 8;
   const water = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshStandardMaterial({ map: wtex, roughness: 0.35, metalness: 0.1 }));
@@ -425,7 +425,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const k = prog(t, T0(20) - 0.05, 0.45, ease.out);
       gusF.position.set(EX, EY + lerp(2.0, 0, k), EZ);
       const c = camera.position.clone().sub(gusF.position), face = Math.atan2(-c.z, c.x);
-      gusF.rotation.set(0, face + 1.12, 0);
+      gusF.rotation.set(0, face - 1.12, 0);
       if (k < 0.97) { wingsF.forEach(wg => wg.scale.set(1, 1, 1)); gusF.userData.flap(t, true); }
       else { gusF.userData.flap(t, false); wingsF.forEach(wg => { wg.rotation.x = 0.75 * wg.userData.side; wg.scale.set(1, 1, 0.5); }); gusF.position.y += Math.abs(Math.sin(t * 3)) * 0.03; }
     }
@@ -438,7 +438,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir = withFollow(new Director(camera));
   // S0 hook: skim past the mooring posts and bobbing boats as the tide climbs the gauge
   dir.follow(0, (t, u) => { const z = lerp(-172, -64, ease.out(u) * 0.3 + u * 0.7), x = postX(z) + 11;
-    return { pos: [x, 6.4 - 0.9 * u, z], look: [lerp(postX(z + 14) - 5, GXg, ease.inOut(clamp(u * 1.3 - 0.3))), lerp(1.2, 2.5, u), lerp(z + 14, GZ, ease.inOut(clamp(u * 1.3 - 0.3)))] }; });
+    return { pos: [x, 6.4 - 0.9 * u, z], look: [postX(z + 16) - 5, 1.8, z + 16] }; });
   dir.add({ t0: T0(1), from: { pos: [78, 8, 48], look: [-60, 22, 0] }, to: { pos: [34, 16, 27], look: [-95, 22, 0] }, push: 0, drift: 0.3 })
     .add({ t0: T0(2), orbit: { center: [-75, 0, 0], radius: 32, radius2: 24, height: 25, height2: 15, a0: 0.15, a1: 1.3, lookY: 0 }, push: 0, drift: 0 })
     .add({ t0: T0(4), from: { pos: [-52, 5, 30], look: [-140, 26, 0] }, to: { pos: [-155, 14, 50], look: [-220, 22, 0] }, push: 0, drift: 0.25, ease: ease.inOut })
@@ -459,7 +459,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     .add({ t0: T0(18), from: { pos: [28, 6, 42], look: [100, 24, 0] }, to: { pos: [74, 9, 19], look: [140, 30, -10] }, push: 0, drift: 0.3 })
     .add({ t0: T0(19), from: { pos: [182, 15, 116], look: [40, 28, 0] }, to: { pos: [116, 28, 68], look: [10, 30, 0] }, push: 0, drift: 0.25 });
   // S20 ending: slide alongside Gus at constant distance, outside the parapet
-  dir.follow(T0(20), (t, u) => { const a = lerp(0.75, -0.45, u), r = lerp(6.3, 6.0, u);
+  dir.follow(T0(20), (t, u) => { const a = lerp(0.85, -0.6, u), r = lerp(6.3, 6.0, u);
     return { pos: [EX + Math.sin(a) * r, EY + 1.0, EZ + Math.cos(a) * r], look: [EX, EY + 2.45, EZ] }; });
   dir.punch([w7, T0(2), wTwice, w186, wRec, T0(5) + 1.2, wCent, T0(8), wTie, wHigh, wAway, wHeavy, wHollow, w888, w1930, T0(19) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 

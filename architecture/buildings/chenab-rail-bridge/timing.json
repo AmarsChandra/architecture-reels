@@ -1,5 +1,5 @@
 {
- "duration": 80.889,
+ "duration": 80.088,
  "sentences": [
   {
    "i": 0,
@@ -100,31 +100,31 @@
   {
    "i": 16,
    "t0": 55.196,
-   "t1": 61.263,
-   "text": "You stand piers on the arch and slide the deck across from both sides, one thousand three hundred and fifteen metres long."
+   "t1": 60.462,
+   "text": "You stand piers on the arch and slide the deck across from both sides, over thirteen hundred metres long."
   },
   {
    "i": 17,
-   "t0": 61.383,
-   "t1": 66.222,
+   "t0": 60.582,
+   "t1": 65.421,
    "text": "Gus the pigeon checks the height with his own tape measure, and runs out of tape long before the river."
   },
   {
    "i": 18,
-   "t0": 66.342,
-   "t1": 70.892,
+   "t0": 65.541,
+   "t1": 70.091,
    "text": "For the grand finale, trains roll across in twenty twenty five, high above the river."
   },
   {
    "i": 19,
-   "t0": 71.012,
-   "t1": 76.621,
+   "t0": 70.211,
+   "t1": 75.82,
    "text": "And that, my friend, is how you design the Chenab Rail Bridge in the Himalayan foothills of northern India."
   },
   {
    "i": 20,
-   "t0": 76.741,
-   "t1": 80.069,
+   "t0": 75.94,
+   "t1": 79.268,
    "text": "Follow, and Gus picks the next building."
   }
  ]

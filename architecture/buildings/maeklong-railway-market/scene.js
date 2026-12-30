@@ -362,7 +362,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S1: tall naive stalls pop up along the rails
   dir.follow(T0(1), (t, u) => ({ pos: [lerp(-60, -52, u), lerp(4.8, 6.5, u), lerp(-3.2, 2.4, u)], look: [lerp(-28, -18, u), 1.6, 0] }));
   // S2: a railcar rolls up nose to nose with a tall stall
-  dir.follow(T0(2), (t, u) => ({ pos: [lerp(-33, -36, u), lerp(2.4, 3.6, u), lerp(4.6, 5.0, u)], look: [lerp(-46, -43, u), 2.0, 0] }));
+  dir.follow(T0(2), (t, u) => ({ pos: [lerp(-27, -37, ease.cruise(u)), lerp(1.8, 4.2, u), lerp(4.4, 5.0, u)], look: [lerp(-50, -43, u), 2.0, 0] }));
   // S3: trays slide in; low along the rails
   dir.follow(T0(3), (t, u) => ({ pos: [lerp(-24, -14, u), lerp(1.5, 2.2, u), lerp(-0.4, 0.3, u)], look: [lerp(-10, 4, u), 0.3, 0] }));
   // S4: low side view: the railcar body passes over the trays
@@ -376,13 +376,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S9: low on the rails, baskets slide back, train approaching
   dir.follow(T0(9), (t, u) => ({ pos: [lerp(-26, -21, u), lerp(1.0, 1.3, u), lerp(0.4, -0.3, u)], look: [lerp(-46, -50, u), 1.0, 0] }));
   // S10: above and beside the crawling railcar
-  dir.follow(T0(10), (t, u) => { const f = frontA(t); return { pos: [f - lerp(10, 5, u), lerp(7.0, 6.4, u), 4.5], look: [f - lerp(3, 1, u), 1.6, 0] }; });
+  dir.follow(T0(10), (t, u) => { const f = frontA(t); return { pos: [f - lerp(10, 5, u), lerp(8.4, 7.8, u), 3.0], look: [f - lerp(3, 1, u), 1.6, 0] }; });
   // S11: face to face with the railcar, backing away ahead of it
   dir.follow(T0(11), (t, u) => { const f = frontA(t); return { pos: [f + lerp(8.5, 6.8, u), lerp(2.0, 2.4, u), lerp(-0.5, 0.4, u)], look: [f, lerp(2.0, 1.8, u), 0] }; });
   // S12: behind the departing tail, the market snaps back open
   dir.follow(T0(12), (t, u) => { const tl = frontA(t) - TL; return { pos: [tl + lerp(2, 4, u), lerp(7.5, 6.8, u), lerp(-0.6, 0.6, u)], look: [tl - lerp(16, 14, u), 1.0, 0] }; });
   // S13-S14: Gus lies flat on the mango tray; vendor tags him
-  dir.follow(T0(13), (t, u) => { const k = (t - T0(13)) / (T0(15) - T0(13)); return { pos: [GT.x + lerp(3.2, 1.6, k), lerp(1.5, 1.15, k), lerp(-0.5, -0.9, k)], look: [GT.x - 0.1, 0.45, GT.z] }; });
+  dir.follow(T0(13), (t, u) => { const k = (t - T0(13)) / (T0(15) - T0(13)); return { pos: [GT.x + lerp(5.0, 1.5, ease.cruise(k)), lerp(2.1, 1.1, k), lerp(-0.1, -1.1, k)], look: [GT.x - 0.1 - 0.8 * (1 - k), 0.45 + 0.5 * (1 - k), GT.z] }; });
   // S15: from the station end, stalls bloom along the rails
   dir.follow(T0(15), (t, u) => ({ pos: [lerp(60, 50, u), lerp(9, 7.5, u), lerp(1.2, -0.8, u)], look: [lerp(30, 18, u), 1.5, 0] }));
   // S16: crane up over the awning roof as the train threads through
@@ -390,8 +390,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S17: golden hour hero along the market
   dir.follow(T0(17), (t, u) => ({ pos: [lerp(-66, -54, u), lerp(14, 10, u), lerp(-3, 1, u)], look: [lerp(-14, -8, u), 2.5, 0] }));
   // S18: Gus on a crate between the rails; camera eases in alongside him
-  const finCam = (t, u) => { const a = lerp(-0.13, -0.05, u), d = lerp(5.5, 5.2, u), c = V3(GFIN.x, GFIN.y + 0.6, GFIN.z);
-    return { pos: [c.x + Math.cos(a) * d, c.y + 0.7, c.z + Math.sin(a) * d], look: [c.x - 0.3, c.y + 1.62, c.z] }; };
+  const finCam = (t, u) => { const a = lerp(-0.26, 0.04, u), d = lerp(5.7, 5.0, u), c = V3(GFIN.x, GFIN.y + 0.6, GFIN.z);
+    return { pos: [c.x + Math.cos(a) * d, c.y + lerp(0.85, 0.65, u), c.z + Math.sin(a) * d], look: [c.x - 0.3, c.y + 1.62, c.z] }; };
   dir.follow(T0(18), finCam);
 
   dir.punch([wFour, wEight, wSpace, wLow, wShade, wExactly, wBell, wHundred, wTwenty, wThirty, wReopens, wTag, w1905, wEight2, T0(17) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
