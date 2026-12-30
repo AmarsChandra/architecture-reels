@@ -60,7 +60,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const edge = sstep(0, 160, 560 - Math.max(Math.abs(x), Math.abs(z)));
     const hb = z < 0 ? Math.min(-z * 0.42, 30 + (-z - 71) * 0.12) : 0;
     let h;
-    if (d < RO + 0.2) h = 0;
+    if (d < RO + 0.6) h = -0.25;
     else if (th <= HALF && d < RIM) h = Math.max(0, sSmooth(d) - 0.9) * (1 - sstep(HALF - 0.4, HALF - 0.12, th));
     else {
       const af = 1 - sstep(HALF - 0.02, HALF + 0.32, th);
@@ -123,8 +123,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const movers = [0, 1, 2, 3].map(k => { const c = kit.car(today, [0, 0, 0], [0xe86a5c, 0x4f8fd6, 0xffffff, 0xf2c14e][k], 0); c.userData = { x0: -300 + k * 170, v: k % 2 ? -9 : 9, z: 75 + (k % 2 ? -2 : 2) }; return c; });
 
   // ---------------- the orchestra (round floor) ----------------
-  const orch = new THREE.Mesh(new THREE.CircleGeometry(RO, 64), kit.mat(0xe2d2b0, { roughness: 1 })); orch.rotation.x = -Math.PI / 2; orch.position.y = 0.03; orch.receiveShadow = true; scene.add(orch);
-  const curb = new THREE.Mesh(new THREE.RingGeometry(RO - 0.45, RO, 72), kit.mat(0xf2ecdc)); curb.rotation.x = -Math.PI / 2; curb.position.y = 0.05; scene.add(curb);
+  const orch = new THREE.Mesh(new THREE.CircleGeometry(RO, 64), kit.mat(0xe2d2b0, { roughness: 1 })); orch.rotation.x = -Math.PI / 2; orch.position.y = 0.06; orch.receiveShadow = true; scene.add(orch);
+  const curb = new THREE.Mesh(new THREE.RingGeometry(RO - 0.45, RO, 72), kit.mat(0xf2ecdc)); curb.rotation.x = -Math.PI / 2; curb.position.y = 0.09; scene.add(curb);
   const altar = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.12, 20), kit.mat(0xd8ccb0)); altar.position.y = 0.06; scene.add(altar);
   const orchGlow = new THREE.Mesh(new THREE.RingGeometry(RO - 0.5, RO + 0.2, 72), new THREE.MeshBasicMaterial({ color: 0xffd84a, transparent: true, opacity: 0.85, depthWrite: false })); orchGlow.rotation.x = -Math.PI / 2; orchGlow.position.y = 0.1; scene.add(orchGlow);
   const diamRod = kit.rod(scene, [-RO, 0.25, 0], [RO, 0.25, 0], 0.12, 0xffd84a); diamRod.material = kit.mat(0xffd84a, { emissive: 0xffb400, emissiveIntensity: 0.7 });
@@ -324,7 +324,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const nb = builtRows(t);
     setCount(crowdA, rowsOn(t) ? cumA[nb] : 0);
     setCount(crowdB, Math.floor(B.length * fullK(t)));
-    standing.forEach((f, k) => { f.visible = inS(t, 2, 3) || (inS(t, 4) && t < T0(4) + 0.6); f.userData.walk(t + k, false);
+    standing.forEach((f, k) => { f.visible = inS(t, 2, 3) || (inS(t, 4) && t < T0(4) + 0.6); f.userData.walk(t + k, inS(t, 3) && k % 2 === 0, 5);
       f.position.y = inS(t, 4) ? 3 * prog(t, T0(4), 0.6, ease.in) : 0; f.userData.arms.forEach((a, i) => (a.rotation.z = inS(t, 3) ? 0.1 * Math.sin(t * 3 + k + i) : 0)); });
     // ---------- actors ----------
     actor.visible = !inS(t, 1) && t < T0(20);
@@ -425,14 +425,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const th = thHook + sway / d; const y = sSmooth(Math.max(d, 0)) + 2.5 + (d < 12 ? (12 - d) * 0.05 : 0);
     const dl = d - 15; return { pos: P(th, d, y), look: P(thHook - 0.05, dl, dl > R0 ? sSmooth(dl) + 0.4 : 1.2) }; }, 56);
   // S1 empty hillside: glide along the hill rim past the pines, looking into the empty hollow
-  dir.follow(T0(1), (t, u) => { const k = ease.cruise(u); const th = lerp(-1.95, -0.85, k), d = lerp(62.5, 60, k); const [x, , z] = P(th, d);
-    return { pos: [x, terrainH(x, z) + 9 - 1 * k, z], look: [lerp(-10, 0, k), 6, lerp(-6, -22, k)] }; }, 55);
+  dir.follow(T0(1), (t, u) => { const k = ease.cruise(u); const th = lerp(-0.75, -0.25, k), d = lerp(125, 72, k); const [x, , z] = P(th, d);
+    return { pos: [x, Math.max(terrainH(x, z), terrainH(...P(th, d - 6).filter((_, q) => q !== 1))) + 17.5, z], look: [lerp(-12, -4, k), lerp(2, 0, k), lerp(-14, -4, k)] }; }, 58);
   // S2-S3 naive field: from above, sink to eye level behind the standing crowd
   dir.follow(T0(2), (t, u) => { const k = ease.inOut(clamp((t - T0(2)) / (T0(3) + 0.5 - T0(2)))); const s = clamp((t - T0(3) - 0.5) / (T1(3) - T0(3) - 0.5));
-    const a = lerp(0.5, 0.05, k) - 0.15 * s, r = lerp(30, 11.6, k) - 1.1 * s;
+    const a = lerp(0.5, 0.05, k) - 0.55 * s, r = lerp(30, 11.6, k) - 1.1 * s;
     return { pos: [Math.sin(a) * r, lerp(15, 1.78, k), Math.cos(a) * r], look: [0, lerp(0, 1.55, k), lerp(-2, -3, k)] }; }, 52);
   // S4 rows rise out of the hollow
-  dir.add({ t0: T0(4), from: { pos: [-22, 9, 34], look: [0, 4, -22] }, to: { pos: [12, 14, 30], look: [0, 7, -24] }, push: 0.1, drift: 0 });
+  dir.add({ t0: T0(4), from: { pos: [-15, 6, 22], look: [0, 3, -18] }, to: { pos: [9, 10, 19], look: [0, 6, -20] }, push: 0.12, drift: 0 });
   // S5 sight lines from the side
   dir.add({ t0: T0(5), from: { pos: [-44, 26, 4], look: [-2, 6, -14] }, to: { pos: [-36, 22, 14], look: [0, 4, -10] }, push: 0.05, drift: 0 });
   // S6 from high in the bowl looking at the actor and the ghost rows behind him
@@ -467,7 +467,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
       const d = lerp(4.6, RIM - 1.2, kk) + 0.6 * clamp((t - tr - 2.4) / 6), y0 = lerp(1.3, 0, kk);
       const y = Math.max(sSmooth(d) + 2.6, 1.3) + y0 * 0 + (d < R0 ? 0 : 0);
       const lead = 0.5 * clamp((t - T0(16)) / (tr - T0(16)));
-      return { pos: P(thC + 0.02 * Math.sin(t), d, y), look: [lerp(0.55, 0.2, kk), lerp(0.2, 0.6, kk), lerp(-0.6 + lead * 0, 0, kk)] }; }, 52); }
+      return { pos: P(thC - 1.1 * (1 - lead / 0.5) * (1 - kk) + 0.02 * Math.sin(t), d - 0.6 * (1 - lead / 0.5) * (1 - kk), y), look: [lerp(0.55, 0.2, kk), lerp(0.2, 0.6, kk), lerp(-0.6 + lead * 0, 0, kk)] }; }, 52); }
   // S18 golden: crane up from the floor behind the actors, over the packed bowl
   dir.follow(T0(18), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-4, -9, k), lerp(2.2, 24, k), lerp(8.5, 30, k)], look: [0, lerp(3, 12, k), lerp(-12, -30, k)] }; }, 54);
   // S19 golden hero orbit

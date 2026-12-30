@@ -1,6 +1,6 @@
 # All videos
 
-558 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+559 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -360,6 +360,7 @@
 | [Niterói Contemporary Art Museum (MAC Niterói)](videos/niteroi-art-museum.mp4) | Niterói | 1996 | 81 s | [source](buildings/niteroi-art-museum/) |
 | [Notre-Dame de Paris](videos/notre-dame.mp4) | Paris | 1163 | 80 s | [source](buildings/notre-dame/) |
 | [Notre-Dame du Haut (Ronchamp Chapel)](videos/ronchamp-chapel.mp4) | Ronchamp, France | 1955 | 70 s | [source](buildings/ronchamp-chapel/) |
+| [Odeillo Solar Furnace (Megawatt Solar Furnace)](videos/odeillo-solar-furnace.mp4) | Font-Romeu-Odeillo-Via, French Pyrenees (Cerdanya) | 1970 | 83 s | [source](buildings/odeillo-solar-furnace/) |
 | [Off-grid tyre houses](videos/tyre-houses-taos.mp4) | Taos, New Mexico |  | 80 s | [source](buildings/tyre-houses-taos/) |
 | [Oia cave houses (yposkafa)](videos/oia-cave-houses.mp4) | Oia, Santorini (Thira), Greece |  | 78 s | [source](buildings/oia-cave-houses/) |
 | [Old Town of Ghadames](videos/ghadames-old-town.mp4) | Ghadames, Libya | 1986 | 80 s | [source](buildings/ghadames-old-town/) |

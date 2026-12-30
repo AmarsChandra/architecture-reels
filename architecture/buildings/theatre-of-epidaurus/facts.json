@@ -4,20 +4,76 @@
  "architect": "traditionally attributed to Polykleitos (the Younger); attribution debated, not spoken",
  "year": "late 4th century BC (c. 340-300 BC); upper tier added later",
  "facts": [
-  {"claim": "Built in the late 4th century BC (sources give c. 340-300 BC); the upper tier was a later (Hellenistic) addition", "source": "https://www.wikipedia.org/wiki/Epidaurus_Ancient_Theatre ; https://ancienttheatrearchive.com/theatre/epidaurus-modern-epidauros-argolis-greece"},
-  {"claim": "Late 4th century BC (~300 BC at the latest) is more than 2,300 years before 2026 (300 + 2026 = 2326)", "value": 2300, "derived": true, "source": "derived from the construction date"},
-  {"claim": "Seating cut into the natural slope of a hillside (Mount Kynortion)", "source": "https://whitman.edu/theatre/theatretour/epidaurus/commentary/epidaurus.commentary.htm"},
-  {"claim": "Capacity of about 14,000 spectators (estimates range c. 12,000-14,000+)", "value": 14000, "source": "https://www.wikipedia.org/wiki/Epidaurus_Ancient_Theatre ; https://www.smithsonianmag.com/smart-news/acoustics-ancient-greek-theaters-may-no-longer-be-so-great-180965360/"},
-  {"claim": "55 rows of seats in total", "value": 55, "source": "https://www.wikipedia.org/wiki/Epidaurus_Ancient_Theatre ; https://www.smithsonianmag.com/smart-news/acoustics-ancient-greek-theaters-may-no-longer-be-so-great-180965360/"},
-  {"claim": "Lower section (ima cavea) has 34 rows; the upper tier (summa cavea), separated by a walkway (diazoma), has 21 rows", "value": 34, "source": "https://www.wikipedia.org/wiki/Epidaurus_Ancient_Theatre ; https://ancienttheatrearchive.com/theatre/epidaurus-modern-epidauros-argolis-greece"},
-  {"claim": "Upper tier: 21 rows", "value": 21, "source": "https://www.wikipedia.org/wiki/Epidaurus_Ancient_Theatre"},
-  {"claim": "The auditorium (cavea) extends slightly more than a semicircle (more than 180 degrees) around the orchestra", "source": "https://www.thearchaeologist.org/blog/ancient-greek-theater-the-acoustics-of-the-theatre-of-epidaurus ; https://ancienttheatrearchive.com/theatre/epidaurus-modern-epidauros-argolis-greece"},
-  {"claim": "Circular orchestra about 20 m across (Wikipedia 20 m; Whitman/Bieber 67 ft = 20.4 m; one source gives 24.65 m, an outlier)", "value": 20, "source": "https://www.wikipedia.org/wiki/Epidaurus_Ancient_Theatre ; https://whitman.edu/theatre/theatretour/epidaurus/commentary/epidaurus.commentary.htm"},
-  {"claim": "The cavea is about 119-120 m across at its widest", "value": 120, "source": "https://ancienttheatrearchive.com/theatre/epidaurus-modern-epidauros-argolis-greece"},
-  {"claim": "2007 study (Declercq and Dekeyser, Journal of the Acoustical Society of America) suggested the corrugated limestone seat rows act as an acoustic filter: they suppress low frequencies such as crowd murmur and reflect higher frequencies of voices back to the audience. Presented as a hypothesis; a 2013 measurement study (Lokki et al.) disputes the low-frequency attenuation", "value": 2007, "source": "https://www.nature.com/news/2007/070319/full/news070319-16.html ; https://sciencedaily.com/releases/2007/04/070404162237.htm ; https://users.aalto.fi/~ktlokki/Publs/lokki_epidaurus_2013.pdf"},
-  {"claim": "In the 2007 simulations, frequencies up to about 500 Hz were held back and higher ones carried; the threshold is set mainly by the periodicity of the seat rows", "value": 500, "source": "https://phys.org/news94917247.html ; https://www.eurekalert.org/news-releases/527674"},
-  {"claim": "Guidebook claim that a dropped coin on stage is heard in the back row; 2017 measurements (Eindhoven, 264 microphone positions) found a coin barely audible from the back, while voices still reach the back rows", "source": "https://www.smithsonianmag.com/smart-news/acoustics-ancient-greek-theaters-may-no-longer-be-so-great-180965360/ ; https://atlasobscura.com/articles/epidaurus-acoustics-greek-theaters-study"},
-  {"claim": "The theatre is still used for performances of ancient drama today", "source": "https://www.wikipedia.org/wiki/Epidaurus_Ancient_Theatre"}
+  {
+   "claim": "Built in the late 4th century BC (sources give c. 340-300 BC); the upper tier was a later (Hellenistic) addition",
+   "source": "https://www.wikipedia.org/wiki/Epidaurus_Ancient_Theatre ; https://ancienttheatrearchive.com/theatre/epidaurus-modern-epidauros-argolis-greece"
+  },
+  {
+   "claim": "Late 4th century BC (~300 BC at the latest) is more than 2,300 years before 2026 (300 + 2026 = 2326)",
+   "value": 2300,
+   "derived": true,
+   "source": "derived from the construction date"
+  },
+  {
+   "claim": "Seating cut into the natural slope of a hillside (Mount Kynortion)",
+   "source": "https://whitman.edu/theatre/theatretour/epidaurus/commentary/epidaurus.commentary.htm"
+  },
+  {
+   "claim": "Capacity of about 14,000 spectators (estimates range c. 12,000-14,000+)",
+   "value": 14000,
+   "source": "https://www.wikipedia.org/wiki/Epidaurus_Ancient_Theatre ; https://www.smithsonianmag.com/smart-news/acoustics-ancient-greek-theaters-may-no-longer-be-so-great-180965360/"
+  },
+  {
+   "claim": "55 rows of seats in total",
+   "value": 55,
+   "source": "https://www.wikipedia.org/wiki/Epidaurus_Ancient_Theatre ; https://www.smithsonianmag.com/smart-news/acoustics-ancient-greek-theaters-may-no-longer-be-so-great-180965360/"
+  },
+  {
+   "claim": "Lower section (ima cavea) has 34 rows; the upper tier (summa cavea), separated by a walkway (diazoma), has 21 rows",
+   "value": 34,
+   "source": "https://www.wikipedia.org/wiki/Epidaurus_Ancient_Theatre ; https://ancienttheatrearchive.com/theatre/epidaurus-modern-epidauros-argolis-greece"
+  },
+  {
+   "claim": "Upper tier: 21 rows",
+   "value": 21,
+   "source": "https://www.wikipedia.org/wiki/Epidaurus_Ancient_Theatre"
+  },
+  {
+   "claim": "The auditorium (cavea) extends slightly more than a semicircle (more than 180 degrees) around the orchestra",
+   "source": "https://www.thearchaeologist.org/blog/ancient-greek-theater-the-acoustics-of-the-theatre-of-epidaurus ; https://ancienttheatrearchive.com/theatre/epidaurus-modern-epidauros-argolis-greece"
+  },
+  {
+   "claim": "Circular orchestra about 20 m across (Wikipedia 20 m; Whitman/Bieber 67 ft = 20.4 m; one source gives 24.65 m, an outlier)",
+   "value": 20,
+   "source": "https://www.wikipedia.org/wiki/Epidaurus_Ancient_Theatre ; https://whitman.edu/theatre/theatretour/epidaurus/commentary/epidaurus.commentary.htm"
+  },
+  {
+   "claim": "Sound from the actor reaches listeners both directly and as reflections off the hard orchestra floor and the seat rows (general acoustics of Greek theatres; measured in Epidaurus impulse responses). No number spoken.",
+   "source": "https://users.aalto.fi/~ktlokki/Publs/lokki_epidaurus_2013.pdf ; https://www.ioa.org.uk/system/files/proceedings/id_rees_aw_james_how_did_epidaurus_sound_when_it_was_full_drectional_measurement_of_impulse_response_for_an_improved_computer_model.pdf"
+  },
+  {
+   "claim": "The cavea is about 119-120 m across at its widest",
+   "value": 120,
+   "source": "https://ancienttheatrearchive.com/theatre/epidaurus-modern-epidauros-argolis-greece"
+  },
+  {
+   "claim": "2007 study (Declercq and Dekeyser, Journal of the Acoustical Society of America) suggested the corrugated limestone seat rows act as an acoustic filter: they suppress low frequencies such as crowd murmur and reflect higher frequencies of voices back to the audience. Presented as a hypothesis; a 2013 measurement study (Lokki et al.) disputes the low-frequency attenuation",
+   "value": 2007,
+   "source": "https://www.nature.com/news/2007/070319/full/news070319-16.html ; https://sciencedaily.com/releases/2007/04/070404162237.htm ; https://users.aalto.fi/~ktlokki/Publs/lokki_epidaurus_2013.pdf"
+  },
+  {
+   "claim": "In the 2007 simulations, frequencies up to about 500 Hz were held back and higher ones carried; the threshold is set mainly by the periodicity of the seat rows",
+   "value": 500,
+   "source": "https://phys.org/news94917247.html ; https://www.eurekalert.org/news-releases/527674"
+  },
+  {
+   "claim": "Guidebook claim that a dropped coin on stage is heard in the back row; 2017 measurements (Eindhoven, 264 microphone positions) found a coin barely audible from the back, while voices still reach the back rows",
+   "source": "https://www.smithsonianmag.com/smart-news/acoustics-ancient-greek-theaters-may-no-longer-be-so-great-180965360/ ; https://atlasobscura.com/articles/epidaurus-acoustics-greek-theaters-study"
+  },
+  {
+   "claim": "The theatre is still used for performances of ancient drama today",
+   "source": "https://www.wikipedia.org/wiki/Epidaurus_Ancient_Theatre"
+  }
  ],
  "dropped": "Rake angle (~26 deg) only from one informal source; claim that the upper tier is steeper only from a blog (shown visually, not spoken). Architect attribution disputed. Whisper/match claims contradicted by 2017 tests, not spoken."
 }

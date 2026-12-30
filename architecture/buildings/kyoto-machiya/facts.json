@@ -1,0 +1,60 @@
+{
+ "building": "Kyoto machiya (kyo-machiya), traditional wooden merchant townhouse",
+ "city": "Kyoto, Japan",
+ "architect": "vernacular type; no single architect",
+ "year": "type developed over centuries; classic form Edo period (1603-1868)",
+ "facts": [
+  {
+   "claim": "Typical machiya plots were only about 5.4 to 6 m wide at the street but about 20 m deep (some sources: 20 m or more, occasionally 30-40 m); spoken as 'about six metres' and 'twenty metres or more'",
+   "value": [6, 20],
+   "source": "https://en.wikipedia.org/wiki/Machiya ; https://openkyoto.com/kyoto-support/topic/kyoto-machiya-links-and-resources/ ; https://www.akiyajapan.com/articles/machiya-kyoto-townhouse-guide ; http://thekyotoproject.org/english/kyoto-machiya/"
+  },
+  {
+   "claim": "The long narrow form is nicknamed 'unagi no nedoko', the eel's bed",
+   "source": "https://kyoto-machiya-inn.com/machiya-kyoto-guide/all-about-machiya/unagi-no-nedoko-machiya-house-features ; https://muza-chan.net/japan/index.php/blog/machiya-the-eels-bed-houses"
+  },
+  {
+   "claim": "Commonly explained by Edo-period taxes assessed on the width of the street frontage (depth not counted); narration hedges with 'the story goes'",
+   "source": "https://www.akiyajapan.com/articles/machiya-kyoto-townhouse-guide ; https://kyoto-machiya-inn.com/machiya-kyoto-guide/all-about-machiya/unagi-no-nedoko-machiya-house-features ; https://muza-chan.net/japan/index.php/blog/machiya-the-eels-bed-houses"
+  },
+  {
+   "claim": "Machiya combined business and home: the shop (mise) faced the street at the front, living rooms lay behind",
+   "source": "https://www.nippon.com/en/guide-to-japan/gu900011/recognizing-design-features-in-kyoto%E2%80%99s-machiya-townhouses.html ; https://en.wikipedia.org/wiki/Machiya"
+  },
+  {
+   "claim": "In tightly packed townhouses, the small courtyard garden (tsuboniwa) brought light in and created passages for air to flow",
+   "source": "https://gov-online.go.jp/eng/publicity/book/hlj/html/202105/202105_06_en.html ; https://wikipedia.com/wiki/Tsuboniwa"
+  },
+  {
+   "claim": "Field measurements in townhouses with small courtyards found the tsuboniwa was the coolest space, and opening the sliding doors let its cooler air lower the temperature of adjacent living rooms",
+   "source": "https://www.jstage.jst.go.jp/article/jhesj/13/1/13_KJ00007030366/_article/-char/en"
+  },
+  {
+   "claim": "The toriniwa is a long, narrow earthen-floored passage running from the street entrance to the back of the house",
+   "source": "https://mdpi.com/1996-1073/15/5/1913 ; https://en.wikipedia.org/wiki/Machiya"
+  },
+  {
+   "claim": "The kitchen sits in the earthen passage under the hibukuro, a tall open space up to the roof that works like a chimney, letting smoke and heat escape and light in",
+   "source": "https://kyoto-machiya-inn.com/machiya-kyoto-guide/all-about-machiya/hibukuro-machiya-house-features"
+  },
+  {
+   "claim": "Wooden lattice (koshi) fronts let light and air through; the vertical slats make it hard to see in from outside but easy to see out from inside",
+   "source": "https://projects.mcah.columbia.edu/jaanus/record/koshimado ; https://www.nippon.com/articles/-/16823?page=2 ; https://www.japan-experience.com/all-about-japan/nara/museums-galleries/koshi-no-ie"
+  },
+  {
+   "claim": "Kyoto city survey (fiscal 2024) counted 34,580 kyo-machiya; earlier counts were 47,735 (2008-09) and 40,146 (2016); about 800 are still lost per year",
+   "value": [34580, 40146, 800],
+   "source": "https://kyomachiya.city.kyoto.lg.jp/en/about/ ; https://asianews.network/kyoto-city-government-expands-efforts-to-preserve-disappearing-kyo-machiya-traditional-townhouses/ ; https://japanpropertycentral.com/2017/05/2-2-traditional-machiya-houses-in-kyoto-are-demolished-each-day"
+  },
+  {
+   "claim": "34,580 spoken rounded as 'about thirty five thousand'",
+   "value": 35000,
+   "derived": true,
+   "source": "rounded from 34,580 (fiscal 2024 Kyoto city survey)"
+  },
+  {
+   "claim": "Gus gag: carrying sunshine in a jar to the back room, beaten by the courtyard doors sliding open (illustrative, not a claim)",
+   "source": "illustrative"
+  }
+ ]
+}
