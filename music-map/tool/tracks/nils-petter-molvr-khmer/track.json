@@ -1,0 +1,23 @@
+{
+  "title": "Khmer",
+  "artist": "Nils Petter Molvær",
+  "label": "ECM",
+  "year": "1997",
+  "genre": "Jazz",
+  "country": "Norway",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1114106",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "1997-10-01",
+  "target": [
+    6489,
+    1077
+  ]
+}
