@@ -1,0 +1,23 @@
+{
+  "title": "Heaven Is A Place On Earth",
+  "artist": "Belinda Carlisle",
+  "label": "MCA",
+  "year": "1987",
+  "genre": "New Wave",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/24968371",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1987-10-05",
+  "target": [
+    2110,
+    2468
+  ]
+}
