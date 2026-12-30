@@ -29,7 +29,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const AY = 15.3;               // array pivot height
   const PLOT = 22;               // fence square half size
   const GUSF = { x: 6, y: 1.3, z: PLOT };   // final perch (fence post top)
-  const STK = { x: 5.15, z: 1.6 };          // DJ speaker stack (under the overhang)
+  const STK = { x: 5.75, z: 1.75 };         // DJ speaker stack (just outside the drum edge)
 
   // ---------------- materials ----------------
   const plank = (seed, base, vertical = true) => { const r = rnd(seed); return canvasTex(256, 256, (g, w, h) => {
@@ -41,11 +41,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const mastMat = new THREE.MeshStandardMaterial({ map: mastTex, roughness: 0.85, side: THREE.DoubleSide });
   const glassTex = canvasTex(256, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#cfe6f5'); gr.addColorStop(0.5, '#8fbcdc'); gr.addColorStop(1, '#a9d0ea'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.moveTo(40, 0); g.lineTo(90, 0); g.lineTo(20, h); g.lineTo(-30, h); g.fill(); g.fillStyle = '#3a4650'; g.fillRect(0, 0, w, 10); g.fillRect(0, 0, 10, h); });
   glassTex.repeat.set(12, 1);
-  const glassMat = new THREE.MeshStandardMaterial({ map: glassTex, color: 0x6f9fc8, roughness: 0.12, metalness: 0.45, emissive: new THREE.Color(0xffe6a8), emissiveIntensity: 0, side: THREE.DoubleSide });
+  const glassMat = new THREE.MeshStandardMaterial({ map: glassTex, color: 0x4a7fb4, roughness: 0.18, metalness: 0.15, emissive: new THREE.Color(0xffe6a8), emissiveIntensity: 0, side: THREE.DoubleSide });
   const concreteTex = canvasTex(256, 256, (g, w, h) => { const r = rnd(4); g.fillStyle = '#cfcac0'; g.fillRect(0, 0, w, h); for (let n = 0; n < 1400; n++) { g.fillStyle = r() > 0.5 ? 'rgba(80,80,80,0.12)' : 'rgba(255,255,255,0.14)'; g.fillRect(r() * w, r() * h, 2 + r() * 4, 2 + r() * 4); } g.fillStyle = 'rgba(70,70,70,0.25)'; g.fillRect(0, 0, w, 3); g.fillRect(0, 0, 3, h); });
   concreteTex.repeat.set(6, 1);
   const concMat = new THREE.MeshStandardMaterial({ map: concreteTex, roughness: 0.95, side: THREE.DoubleSide });
-  const insulMat = kit.mat(0xf2c94c), skinMat = kit.mat(0x6b5a48), slabMat = kit.mat(0xd8c9a8), roofMat = kit.mat(0x7f8a72);
+  const insulMat = kit.mat(0xffd23f, { emissive: 0x8a6a00, emissiveIntensity: 0.35 }), skinMat = kit.mat(0x6b5a48), slabMat = kit.mat(0xd8c9a8), roofMat = kit.mat(0x7f8a72);
   const railMat = kit.mat(0x2f4a6e, { roughness: 0.4, metalness: 0.3, side: THREE.DoubleSide });
   const cellTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#20345a'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(200,220,255,0.55)'; g.lineWidth = 3; for (let x = 0; x <= w; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y <= h; y += 42) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(0, 0, w, h / 3); });
   cellTex.repeat.set(2, 2);
@@ -86,7 +86,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const trees = [];
   {
     const r = rng(21);
-    const spots = [[-17, -17], [-18, 14], [17, 17], [-12, -19], [18, 4], [-19, -3], [12, 18.5], [-6, -19]];
+    const spots = [[-17, -17], [-18, 14], [-12, -19], [18, 4], [-19, -3], [12, 18.5], [-6, -19]];
     for (const [x, z] of spots) trees.push({ x, z, s: 1.4 + r() * 0.5 });
     for (let x = -120; x <= 120; x += 13) for (const z of [27.4, 36]) if (r() > 0.3) trees.push({ x: x + r() * 4, z: z + r() * 0.6, s: 1.3 + r() * 0.6 });
     for (let k = 0; k < 18; k++) { const a = r() * Math.PI * 2, d = 40 + r() * 70; const x = Math.sin(a) * d, z = Math.cos(a) * d; if (z > 24 && z < 40) continue; trees.push({ x, z, s: 1.4 + r() * 0.8 }); }
@@ -140,7 +140,15 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const sunTex = canvasTex(256, 256, (g, w, h) => { const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,240,1)'); gr.addColorStop(0.28, 'rgba(255,240,170,1)'); gr.addColorStop(0.42, 'rgba(255,214,120,0.5)'); gr.addColorStop(1, 'rgba(255,200,100,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
   const sunDisc = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunTex, transparent: true, depthWrite: false, fog: false })); sunDisc.scale.set(150, 150, 1); scene.add(sunDisc);
   const beamMat = new THREE.MeshBasicMaterial({ color: 0xfff0b0, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
-  const beam = new THREE.Mesh(new THREE.CylinderGeometry(7, 3.5, 70, 20, 1, true).translate(0, 35, 0), beamMat); scene.add(beam);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(7, 3.5, 70, 20, 1, true).translate(0, 35, 0), beamMat);
+  // season coin for the tease: snowflake on one face, sun on the other, flipping
+  const coinFace = (draw, bg) => canvasTex(256, 256, (g, w, h) => { g.fillStyle = bg; g.beginPath(); g.arc(128, 128, 124, 0, 7); g.fill(); g.lineWidth = 10; g.strokeStyle = '#ffffff'; g.beginPath(); g.arc(128, 128, 112, 0, 7); g.stroke(); draw(g); });
+  const snowFace = coinFace(g => { g.strokeStyle = '#ffffff'; g.lineWidth = 12; g.lineCap = 'round'; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3, x = 128 + Math.cos(a) * 80, y = 128 + Math.sin(a) * 80; g.beginPath(); g.moveTo(128, 128); g.lineTo(x, y); g.stroke(); for (const s of [-1, 1]) { g.beginPath(); g.moveTo(128 + Math.cos(a) * 50, 128 + Math.sin(a) * 50); g.lineTo(128 + Math.cos(a) * 50 + Math.cos(a + s * 0.8) * 26, 128 + Math.sin(a) * 50 + Math.sin(a + s * 0.8) * 26); g.stroke(); } } }, '#3f8fd8');
+  const sunFace = coinFace(g => { g.fillStyle = '#fff3b0'; g.beginPath(); g.arc(128, 128, 44, 0, 7); g.fill(); g.strokeStyle = '#fff3b0'; g.lineWidth = 12; g.lineCap = 'round'; for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; g.beginPath(); g.moveTo(128 + Math.cos(a) * 62, 128 + Math.sin(a) * 62); g.lineTo(128 + Math.cos(a) * 92, 128 + Math.sin(a) * 92); g.stroke(); } }, '#f08a24');
+  const coin = new THREE.Group(); scene.add(coin);
+  { const a = new THREE.Mesh(new THREE.CircleGeometry(1.4, 32), new THREE.MeshBasicMaterial({ map: snowFace, transparent: true })); a.position.z = 0.03; coin.add(a);
+    const b = new THREE.Mesh(new THREE.CircleGeometry(1.4, 32), new THREE.MeshBasicMaterial({ map: sunFace, transparent: true })); b.rotation.y = Math.PI; b.position.z = -0.03; coin.add(b);
+    coin.add(new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.05, 32).rotateX(Math.PI / 2), kit.mat(0xffffff))); }
 
   // ---------------- the Heliotrop ----------------
   const helio = new THREE.Group(); scene.add(helio);
@@ -168,8 +176,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rot = new THREE.Group(); helio.add(rot);
   // slewing ring + gear teeth (rotate with the house)
   const ringG = new THREE.Group(); rot.add(ringG);
-  { const tor = new THREE.Mesh(new THREE.TorusGeometry(3.6, 0.24, 8, 40).rotateX(Math.PI / 2), steelMat); tor.position.y = PH + 0.22; tor.castShadow = true; ringG.add(tor);
-    const list = []; for (let k = 0; k < 60; k++) { const a = k / 60 * Math.PI * 2; list.push({ p: [Math.sin(a) * 3.25, PH + 0.2, Math.cos(a) * 3.25], s: [0.18, 0.32, 0.36], ry: a }); } instBoxes(ringG, kit.mat(0x5d636b, { metalness: 0.5 }), list); }
+  { const tor = new THREE.Mesh(new THREE.TorusGeometry(3.6, 0.32, 8, 40).rotateX(Math.PI / 2), steelMat); tor.position.y = PH + 0.22; tor.castShadow = true; ringG.add(tor);
+    const list = []; for (let k = 0; k < 60; k++) { const a = k / 60 * Math.PI * 2; list.push({ p: [Math.sin(a) * 3.25, PH + 0.2, Math.cos(a) * 3.25], s: [0.2, 0.4, 0.5], ry: a }); } instBoxes(ringG, kit.mat(0xd8a23a, { metalness: 0.5 }), list); }
   // motor + pinion (fixed, inside the plinth near the cut)
   const motor = new THREE.Group(); helio.add(motor);
   const MA = CUTA + 0.0, MR = 2.75;
@@ -315,7 +323,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     const fil = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.03, 6, 16), new THREE.MeshBasicMaterial({ color: 0xffb030 })); fil.position.y = 1.55; g.add(fil);
     return { g, glassB, s };
   });
-  const BULB = s => { const a = CUTA + 0.55 * s, d = 7.2; return [Math.sin(a) * d, 0, Math.cos(a) * d]; };
+  const BULB = s => { const a = CUTA + 0.62 * s, d = 2.7; return [Math.sin(a) * d, 0.06, Math.cos(a) * d]; };
 
   // ---------------- dial (S11) ----------------
   const dial = new THREE.Group(); scene.add(dial);
@@ -331,7 +339,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const party = new THREE.Group(); scene.add(party);
   const dancers = [];
   { const r = rng(31), cols = [0xe86a5c, 0x4f8fd6, 0xf2c14e, 0x6cc3a0, 0x9b7fd1, 0xff9a5c, 0x3a3f47, 0xe86a9c];
-    const spots = [[9.5, 4.5], [11.5, 1.2], [10.5, 7.5], [13, 5], [8, 9.5], [13.5, 9], [11.5, 11.5], [8.8, 13]];
+    const spots = [[9.5, 4.5], [10.2, 2.8], [10.5, 7.5], [13, 5], [8, 9.5], [13.5, 9], [11.5, 11.5], [8.8, 13]];
     spots.forEach(([x, z], i) => { const p = kit.person(party, [x, 0, z]); p.children[0].material = kit.mat(cols[i]); const armL = meshBox(p, new THREE.BoxGeometry(0.12, 0.75, 0.12).translate(0, 0.35, 0), kit.mat(cols[i]), [0, 1.0, 0.27]); const armR = meshBox(p, new THREE.BoxGeometry(0.12, 0.75, 0.12).translate(0, 0.35, 0), kit.mat(cols[i]), [0, 1.0, -0.27]); dancers.push({ p, x, z, ph: r() * 6, armL, armR }); });
     // string lights on poles
     const poles = [[7, 2.5], [15, 4], [15, 12.5], [7, 15]];
@@ -345,9 +353,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const djG = new THREE.Group(); scene.add(djG); djG.position.set(STK.x, 0, STK.z);
   { const spk = kit.mat(0x2b2f36), cone = kit.mat(0x5a6069);
     for (const y of [0, 1.0]) { meshBox(djG, new THREE.BoxGeometry(1.25, 1.0, 1.1), spk, [0, y, 0]); const c = meshBox(djG, new THREE.CylinderGeometry(0.34, 0.34, 0.05, 14).rotateZ(Math.PI / 2), cone, [0.64, y + 0.5, 0]); }
-    meshBox(djG, new THREE.BoxGeometry(0.8, 0.12, 1.4), kit.mat(0x9aa0a8), [0.95, 1.5, -1.25]);
-    meshBox(djG, new THREE.BoxGeometry(0.15, 1.5, 0.15), steelMat, [0.95, 0, -1.25]); }
-  const decks = [-1, 1].map(s => { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.04, 14), kit.mat(0x111111)); d.position.set(0.95, 1.6, -1.25 + 0.36 * s); djG.add(d); const lb = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.05, 0.03), kit.mat(0xff6b3d)); lb.position.set(0.12, 0.02, 0); d.add(lb); return d; });
+    meshBox(djG, new THREE.BoxGeometry(0.8, 0.12, 1.4), kit.mat(0x9aa0a8), [-0.3, 1.5, 1.5]);
+    meshBox(djG, new THREE.BoxGeometry(0.15, 1.5, 0.15), steelMat, [-0.3, 0, 1.5]); }
+  const decks = [-1, 1].map(s => { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.04, 14), kit.mat(0x111111)); d.position.set(-0.3, 1.6, 1.5 + 0.36 * s); djG.add(d); const lb = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.05, 0.03), kit.mat(0xff6b3d)); lb.position.set(0.12, 0.02, 0); d.add(lb); return d; });
   // music notes (drawn, not glyphs)
   const noteTex = canvasTex(128, 128, (g) => { g.fillStyle = '#ffffff'; g.strokeStyle = '#2a2a2a'; g.lineWidth = 8; g.beginPath(); g.ellipse(42, 96, 22, 16, -0.4, 0, 7); g.fill(); g.stroke(); g.fillRect(58, 20, 10, 78); g.strokeRect(58, 20, 10, 78); g.beginPath(); g.moveTo(68, 20); g.quadraticCurveTo(100, 34, 96, 64); g.lineTo(88, 62); g.quadraticCurveTo(90, 42, 68, 36); g.fill(); g.stroke(); });
   const notes = []; { const r = rng(41); for (let i = 0; i < 9; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: noteTex, transparent: true, depthWrite: false, color: [0xffd34a, 0x9fe0ff, 0xff9a5c][i % 3] })); s.scale.set(0.9, 0.9, 1); s.renderOrder = 5; scene.add(s); notes.push({ s, ph: r(), a: r() * 6, d: r() }); } }
@@ -436,6 +444,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   Hh(lbl('Freiburg, Germany', WRM), T0(19) + 0.8, T0(20), 0, 0.82, 0.075);
   Hh(kit.bubble(scene, 'Next?', [0, 0, 0], 1), T0(20) + 0.6, END + 1, 0.5, -0.44, 0.1);
 
+  // S2 camera (shared with the coin so it can face the lens)
+  const SUNA = Math.atan2(0.65, 0.76);   // world angle (x=sin,z=cos) of the default sun direction
+  function s2Cam(u) { const k = ease.cruise(u), a = SUNA + lerp(-0.55, 0.55, k), r = lerp(13.5, 12.5, k); return { pos: [Math.sin(a) * r, lerp(7.0, 10.0, k), Math.cos(a) * r], look: [Math.sin(a) * 2, lerp(8.8, 10.2, k), Math.cos(a) * 2] }; }
+
   // ---------------- state functions ----------------
   // sun: horizontal angle psi (direction (cos psi, -sin psi)), elevation el
   const PSI0 = -0.86;
@@ -473,7 +485,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const roofLift = t => t >= T0(SN.twist) && t < T0(SN.season) ? prog(t, T0(SN.twist) + 0.1, 1.0, ease.inOut) : 0;
   const slowMo = t => prog(t, wn.slow - 0.4, 0.6);
   const golden = t => prog(t, T0(SN.finale) - 0.3, 1.4);
-  const ROOFOFF = V3(-7.5, 5.5, 0);   // where the roof goes in house-local coords during the twist
 
   const gusFinal = () => GUSF;
   const tmpC = new THREE.Color(), d0 = new THREE.Object3D();
@@ -528,16 +539,20 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     roof.visible = roofVis; furn.visible = t >= T0(SN.twist) && t < T0(SN.season);
     const ry = t >= T0(SN.floors) && t < roofLand + 1 ? (1 - prog(t, roofLand - 0.5, 0.5, ease.in)) * 22 : 0;
     const rl = roofLift(t);
-    roof.position.set(ROOFOFF.x * rl, ROOFY + ry + ROOFOFF.y * rl, 0); roof.rotation.z = 0.5 * rl;
+    { const wa = 1.95 + Math.PI + 0.7, W = V3(Math.sin(wa) * 11 * rl, 0, Math.cos(wa) * 11 * rl).applyAxisAngle(V3(0, 1, 0), -th); roof.position.set(W.x, ROOFY + ry + 2.5 * rl, W.z); roof.rotation.set(0, 0, 0.35 * rl); }
     const arrOn = !(t >= T0(SN.mast) && t < roofLand - 0.3);
     arrYaw.visible = arrOn; arrPost.visible = arrOn; mastCap.visible = !mastBuild;
-    arrYaw.position.y = AY + ry;
+    arrYaw.position.y = AY + ry; arrYaw.scale.setScalar(Math.max(0.001, 1 - rl));
     { const { psi, el } = sunState(t); const tr = t >= T0(SN.array) && t < T0(SN.park) ? 1 : 0;
       arrYaw.rotation.y = psi - Math.PI / 2 + (tr ? 0.9 * Math.sin((t - T0(SN.array)) * 0.9) : 0.15 * Math.sin(t * 0.3));
       arrTilt.rotation.x = -(Math.PI / 2 - el) * 0.8 + (tr ? 0.35 * Math.sin((t - T0(SN.array)) * 1.3) : 0); }
     cellMat.emissiveIntensity = t >= T0(SN.array) && t < T0(SN.finale) ? 0.12 + 0.12 * Math.sin(t * 5) : 0;
     // pinion spins when the ring is shown
     pinion.rotation.y = -t * 2.6;
+
+    // ---- tease coin ----
+    coin.visible = t >= wn.trick - 0.2 && t < T0(SN.sun);
+    if (coin.visible) { const k = prog(t, wn.trick - 0.2, 0.4, ease.back), am = SUNA + 0.05; const u2 = clamp((t - T0(SN.tease)) / (T0(SN.sun) - T0(SN.tease))); const cp = s2Cam(u2), P = V3(...cp.pos), L = V3(...cp.look); coin.position.copy(P).addScaledVector(L.clone().sub(P).normalize(), 6.0).add(V3(0, 1.9, 0)); coin.lookAt(P); coin.rotateY(t < wn.winter2 - 0.1 ? 0 : Math.PI * Math.floor((t - wn.winter2 + 0.1) / 0.5) + Math.PI * ease.inOut(((t - wn.winter2 + 0.1) / 0.5) % 1)); coin.scale.setScalar(Math.max(0.001, k)); }
 
     // ---- ordinary house ----
     const pOn = t >= T0(SN.sun) && t < T0(SN.naive); plainH.visible = pOn;
@@ -581,7 +596,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (busG.visible) buses.forEach((b, i) => { const k = prog(t, busLand(i) - 0.4, 0.4, ease.in); b.m.position.set(BUSP.x, 1.5 + b.row * 3.02 + (1 - k) * 18, BUSP.z + (b.col ? 1.4 : -1.4)); b.m.rotation.y = Math.PI / 2 * 0 + (b.col ? 0.03 : -0.02) * (b.row % 2 ? 1 : -1); b.m.visible = t >= busLand(i) - 0.4; });
 
     // bulbs
-    bulbs.forEach((b, i) => { const on = t >= T0(SN.motor) && t < T0(SN.dial); b.g.visible = on; if (on) { const k = prog(t, wn.bulbs - 0.35 + i * 0.15, 0.4, ease.back); b.g.position.set(...BULB(b.s)); b.g.scale.setScalar(Math.max(0.001, k)); b.glassB.material.emissiveIntensity = k * (0.8 + 0.3 * Math.sin(t * 9 + i)); } });
+    bulbs.forEach((b, i) => { const on = t >= T0(SN.motor) && t < T0(SN.dial); b.g.visible = on; if (on) { const k = prog(t, wn.bulbs - 0.35 + i * 0.15, 0.4, ease.back); b.g.position.set(...BULB(b.s)); b.g.scale.setScalar(Math.max(0.001, 0.85 * k)); b.glassB.material.emissiveIntensity = k * (0.8 + 0.3 * Math.sin(t * 9 + i)); } });
 
     // dial
     const dOn = t >= T0(SN.dial) && t < T0(SN.gag1); dial.visible = dOn; pointer.visible = dOn; miniSun.visible = dOn;
@@ -615,16 +630,16 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (gagOn) {
       gV = true; phones.visible = true;
       const sm = slowMo(t);
-      gus.scale.setScalar(0.9);
+      gus.scale.setScalar(1.0);
       const bob = t < wn.slow - 0.4 ? Math.abs(Math.sin(t * 7)) * 0.08 : Math.abs(Math.sin(t * 1.2)) * 0.1;
       gus.position.set(STK.x, 2.0 + bob, STK.z - 0.05);
       gus.rotation.set(0, Math.PI * 0.62, 0);   // faces roughly -z, rim overhead
       const scr = t >= wn.headph - 0.2 && t < T0(SN.gag2) + 1.0;
       wings.forEach(c => { c.scale.set(1, 1, 1); });
-      const wa = wings.find(c => c.userData.side === -1), wb = wings.find(c => c.userData.side === 1);
-      if (scr) { const sp = t < T0(SN.gag2) ? 15 : 15 * (1 - prog(t, T0(SN.gag2), 1)); wa.rotation.set(-1.9 * wa.userData.side * -1, 0.6 * Math.sin(t * sp), 0); }
-      else wa.rotation.set(0.75 * wa.userData.side, 0, 0);
-      wb.rotation.set(0.75 * wb.userData.side, 0, 0); wb.scale.set(1, 1, 0.5); if (!scr) wa.scale.set(1, 1, 0.5);
+            const ws = wings.find(c => c.userData.side === 1), wo = wings.find(c => c.userData.side === -1);
+      if (scr) { const sp = t < T0(SN.gag2) ? 15 : 15 * (1 - prog(t, T0(SN.gag2), 1)); ws.rotation.set(-0.95, 0.5 * Math.sin(t * sp), 0); }
+      else { ws.rotation.set(0.75, 0, 0); ws.scale.set(1, 1, 0.5); }
+      wo.rotation.set(-0.75, 0, 0); wo.scale.set(1, 1, 0.5);
       head.rotation.set(0, t >= wn.slow ? -0.9 * prog(t, wn.slow, 0.5) : 0.15 * Math.sin(t * 3), t < wn.slow - 0.4 ? 0.45 + 0.15 * Math.sin(t * 14) : 0.3 + 0.15 * Math.sin(t * 1.4));
     } else if (t >= T0(SN.follow) - 0.01) {
       gV = true; phones.visible = false; gus.scale.setScalar(1);
@@ -644,7 +659,6 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const camDirF = t => { const a = fA(t); return [Math.sin(a), Math.cos(a)]; };     // (dx, dz)
   function finalFace(t) { const [dx, dz] = camDirF(t); const a = Math.atan2(-dz, dx); return a - 1.13; }   // turned ~65 deg away from the lens
   const ang = a => [Math.sin(a), Math.cos(a)];
-  const SUNA = Math.atan2(0.65, 0.76);   // world angle (x=sin,z=cos) of the default sun direction
 
   const dir = withFollow(new Director(camera, { push: 0.08, drift: 0.1 }));
   dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.6 : 1, hk = t < T0(1) ? 2.6 : 1; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.14 * Math.sin(t * 3.6)); cam.updateMatrixWorld(); });
@@ -660,7 +674,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S1 buses stack up beside the house
     .follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-4, -1, k), lerp(4, 9, k), lerp(19, 15.5, k)], look: [lerp(-12, -9, k), lerp(5, 7, k), 0] }; }, { fov: 64 })
     // S2 close skim along the glass, balconies sliding past
-    .follow(T0(2), (t, u) => { const k = ease.cruise(u), a = SUNA + lerp(-0.4, 0.75, k), r = 8.6; const [s, c] = ang(a); return { pos: [s * r, lerp(6.4, 10.6, k), c * r], look: [s * 3, lerp(8.5, 10.5, k), c * 3] }; }, { fov: 66 })
+    .follow(T0(2), (t, u) => s2Cam(u), { fov: 66 })
     // S3 north side looking south: the sun races over, the near wall stays shady
     .follow(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(7.5, 2.5, k), lerp(2.2, 1.8, k), lerp(-14.5, -9.2, k)], look: [lerp(1, -1.5, k), lerp(8.5, 2.6, k), lerp(4, -4, k)] }; }, { fov: 72 })
     // S4-S5 glass cube slams down, then freezes and leaks heat
@@ -672,17 +686,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S8 floors drop on, camera circling
     .follow(T0(8), (t, u) => { const k = ease.cruise(u); return orbit(SUNA - 0.6 + lerp(0, 0.9, k), lerp(19, 16, k), lerp(9, 7.5, k), 7.5); }, { fov: 66 })
     // S9-S10 cutaway of the base: ring, gear teeth, motor, then the bulbs
-    .follow(T0(9), (t, u) => { const k = ease.cruise(u), a = CUTA + lerp(-0.42, 0.42, k), r = lerp(10.5, 8.6, k); const [s, c] = ang(a); return { pos: [s * r, lerp(4.2, 2.7, k), c * r], look: [s * 2.4, lerp(2.6, 2.4, k), c * 2.4] }; }, { fov: 64, push: 0, drift: 0 })
+    .follow(T0(9), (t, u) => { const k = ease.cruise(u), a = CUTA + lerp(-0.38, 0.38, k), r = lerp(8.4, 7.0, k); const [s, c] = ang(a); return { pos: [s * r, lerp(1.9, 1.5, k), c * r], look: [s * 1.6, lerp(2.4, 2.2, k), c * 1.6] }; }, { fov: 66, push: 0, drift: 0 })
     // S11 the dial: pointer and sun sweep together
     .follow(T0(11), (t, u) => { const k = ease.cruise(u); return orbit(SUNA + 2.6 + lerp(0, 0.7, k), lerp(17, 14.5, k), lerp(25, 20, k), 0); }, { fov: 70 })
     // S12 Gus at the speaker stack scratching the rim
-    .follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(10.6, 9.6, k), lerp(2.9, 3.2, k), lerp(-2.8, -1.6, k)], look: [STK.x, lerp(2.9, 3.1, k), STK.z - 0.2] }; }, { fov: 56, push: 0, drift: 0 })
+    .follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: [STK.x + lerp(3.9, 3.0, k), lerp(3.1, 3.3, k), STK.z + lerp(-2.9, -2.1, k)], look: [STK.x, lerp(2.9, 3.2, k), STK.z] }; }, { fov: 58, push: 0, drift: 0 })
     // S13 wide: the party in slow motion, Gus bobbing on his stack
-    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(19.5, 17.5, k), lerp(4.6, 4.2, k), lerp(-6.5, -4.5, k)], look: [lerp(8, 7, k), 2.6, lerp(5, 3.5, k)] }; }, { fov: 62, push: 0, drift: 0 })
+    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(14.2, 12.8, k), lerp(3.6, 3.2, k), lerp(-4.2, -2.6, k)], look: [lerp(8, 7.2, k), 2.2, lerp(5, 4, k)] }; }, { fov: 62, push: 0, drift: 0 })
     // S14 above the top floor: roof lifts, thin glass vs thick insulation
     .follow(T0(14), (t, u) => { const k = ease.cruise(u); const a = th0 => th0; return orbit(lerp(1.6, 2.3, k), lerp(12.5, 10.5, k), lerp(21, 19.5, k), 9.4); }, { fov: 62 })
     // S15 winter -> summer, wide orbit
-    .follow(T0(15), (t, u) => { const k = ease.cruise(u); return orbit(SUNA + 1.9 + lerp(-0.3, 0.45, k), lerp(26, 23, k), lerp(7, 9, k), 7.5); }, { fov: 66 })
+    .follow(T0(15), (t, u) => { const k = ease.cruise(u); return orbit(SUNA + 1.9 + lerp(-0.3, 0.45, k), lerp(17.5, 15, k), lerp(4.5, 7.5, k), 8); }, { fov: 66 })
     // S16 up to the roof: the tracking array
     .follow(T0(16), (t, u) => { const k = ease.cruise(u); return orbit(SUNA + 0.6 + lerp(-0.5, 0.5, k), lerp(14, 12.5, k), lerp(12.5, 19, k), lerp(14, 15.5, k)); }, { fov: 64 })
     // S17 down to the parking pad and the energy bars

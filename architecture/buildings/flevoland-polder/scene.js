@@ -60,7 +60,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- phase functions ----------------
   // hook flash-forward amount: drains in S0, rewinds in S1
-  const hookK = t => t < T0(1) ? lerp(0.6, 1, prog(t, 0, 2.6, ease.inOut)) : t < T0(2) ? 1 - prog(t, T0(1) + 0.1, 1.9, ease.inOut) : 0;
+  const hookK = t => t < T0(1) ? lerp(0.8, 1, prog(t, 0, 2.2, ease.linear)) : t < T0(2) ? 1 - prog(t, T0(1) + 0.1, 1.9, ease.inOut) : 0;
   const WL = t => {
     if (t < T0(2)) return lerp(0, FL - 0.4, hookK(t));
     if (t < T0(SN.months)) return 0;
@@ -72,7 +72,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const mTex = mudTex(9); mTex.repeat.set(30, 30);
   const mudMat = new THREE.MeshStandardMaterial({ map: mTex, roughness: 0.6, metalness: 0.05 });
   const wTex = waterTex(2); wTex.repeat.set(200, 200);
-  const wTexHook = waterTex(5, '#3f86a6', 0.3); wTexHook.repeat.set(260, 260);
+  const wTexHook = waterTex(5, '#3f86a6', 0.42); wTexHook.repeat.set(320, 320);
   const waterMat = new THREE.MeshStandardMaterial({ map: wTex, color: 0xcfe2e6, roughness: 0.4, metalness: 0.08 });
   const gTex = grassTex(6); gTex.repeat.set(4, 1);
   const grassMat = new THREE.MeshStandardMaterial({ map: gTex, roughness: 0.95 });
@@ -173,7 +173,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     g.scale.setScalar(s); world.add(g); return g;
   };
   const boatDefs = [[26, 34, 0.5, 1.2], [50, 6, 2.1, 1], [6, 62, -0.7, 1], [64, 56, 1.2, 1], [-14, 22, 2.6, 0.9], [40, 84, -1.9, 1], [82, 30, 0.2, 1], [-36, 72, 1.0, 1],
-    [100.5, 92.5, 0.4, 1], [88.4, 105, 2.0, 1], [91, 83, 1.1, 1.1], [78.6, 95.6, 2.8, 1], [81.4, 73.8, 0.2, 1], [69, 86.4, 1.7, 1], [72, 64.5, 2.5, 1.1], [59.4, 77.2, 0.9, 1],
+    [127.3, 118.6, 1.3, 1], [114.7, 131.4, 0.3, 1], [46.9, 65.3, 2.2, 1], [53.3, 45.5, 1.0, 1], [100.5, 92.5, 0.4, 1], [88.4, 105, 2.0, 1], [91, 83, 1.1, 1.1], [78.6, 95.6, 2.8, 1], [81.4, 73.8, 0.2, 1], [69, 86.4, 1.7, 1], [72, 64.5, 2.5, 1.1], [59.4, 77.2, 0.9, 1],
     [34, -106, 0.6, 1.1], [18, -121, 2.2, 1], [56, -128, -0.9, 1], [-6, -112, 1.6, 1]];
   const boats = boatDefs.map(([x, z, ry, s], i) => ({ g: mkBoat(s, i % 3 === 1 ? kit.mat(0x4d7a3e) : hullMat), x, z, ry, s, tilt: (i % 2 ? 1 : -1) * (0.14 + (i % 3) * 0.05), ph: i * 0.9 }));
 
@@ -344,7 +344,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     return { m, line, x0, z0, x1, z1, len, i, alongX };
   });
   const roadK = (r, t) => {
-    if (t < T0(2)) return clamp((hookK(t) - 0.3) / 0.4);
+    if (t < T0(2)) return clamp((hookK(t) - 0.84) / 0.08);
     if (t < T0(SN.roads)) return 0;
     if (r.i === 1) return prog(t, T0(SN.roads) + 0.05, T0(SN.city) - T0(SN.roads) + 0.3, ease.linear);
     return prog(t, T0(SN.roads) + 0.15 + r.i * 0.22, 2.6, ease.inOut);
@@ -783,7 +783,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }));
   dir
     // S0 hook: low beside the boats as the sea drains, the city pops up behind
-    .follow(T0(0), (t, u) => { const k = 0.85 * u + 0.15 * ease.out(u), y = lerp(12, FL + 6.0, k); return { pos: [lerp(108, 40, k), y, lerp(112, 46, k)], look: [lerp(82, 20, k), lerp(FL, FL + 3.0, k), lerp(87, 26, k)] }; }, { fov: 66, push: 0, drift: 0 })
+    .follow(T0(0), (t, u) => { const k = 0.85 * u + 0.15 * ease.out(u), y = lerp(8.5, FL + 6.0, k); return { pos: [lerp(128, 40, k), y, lerp(132, 46, k)], look: [lerp(100, 20, k), lerp(FL, FL + 3.0, k), lerp(105, 26, k)] }; }, { fov: 66, push: 0, drift: 0 })
     // S1 rewind: close on the gauge as the water climbs back
     .follow(T0(1), (t, u) => { const k = ease.cruise(u), y = wlS(t); return { pos: [GA.x + lerp(7.5, 5.5, k), y + lerp(1.4, 2.0, k), GA.z + lerp(-1.5, -2.5, k)], look: [GA.x, y + 0.9, GA.z + 1] }; }, { fov: 60, push: 0, drift: 0 })
     // S2-S3 sand pile at the causeway end
