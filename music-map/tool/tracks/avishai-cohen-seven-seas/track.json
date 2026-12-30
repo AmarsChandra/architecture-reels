@@ -1,0 +1,23 @@
+{
+  "title": "Seven Seas",
+  "artist": "Avishai Cohen",
+  "label": "Blue Note",
+  "year": "2011",
+  "genre": "Jazz",
+  "country": "Israel",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/93749688",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2010-12-08",
+  "target": [
+    6821,
+    1312
+  ]
+}
