@@ -1,0 +1,25 @@
+{
+  "title": "Big Black Car",
+  "artist": "Gregory Alan Isakov",
+  "label": "Suitcase Town",
+  "year": "2009",
+  "genre": "Folk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/9592947",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Indie Pop",
+    "Folk"
+  ],
+  "_deezer_release_date": "2009-01-01",
+  "target": [
+    5157,
+    1417
+  ]
+}
