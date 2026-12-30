@@ -587,13 +587,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (!vis) { h.s.visible = false; return; }
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
-  const hookPos = cat([[-62, 9, 4.6], [-40, 5.5, 4.4], [-22, 3.2, 4.2], [-11, 2.4, 4.4], [-4, 6.5, 6.6]]);
+  const hookPos = cat([[-66, 5.5, 3.0], [-42, 4.0, 3.2], [-22, 3.2, 4.2], [-11, 2.4, 4.4], [-4, 6.5, 6.6]]);
   const hookLook = cat([[-40, 4, 3], [-20, 2.6, 3], [-6, 1.6, 1], [2, 1, -2], [0, 0, -8]]);
   dir
     // S0 hook: rush down the street, close past lattice fronts, rise over the empty plot
     .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 74 })
     // S1-S2 the wide house drops; dolly along its front as the tax bar and coins appear
-    .follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-12, 7, k), lerp(3.6, 2.3, k), 6.5], look: [lerp(-5, 3, k), lerp(2.0, 1.2, k), -1] }; }, { fov: 76 })
+    .follow(T0(1), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-12, 7, k), lerp(6.5, 2.6, k), 6.5], look: [lerp(-5, 3, k), lerp(1.2, 1.2, k), -2] }; }, { fov: 76 })
     // S3-S4 high three-quarter: squeeze and stretch, then the eel slithers back along the roof
     .follow(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(4, 1.5, k), lerp(25, 21, k), lerp(8.5, 5.5, k)], look: [0, 0, lerp(-7, -10, k)] }; }, { fov: 64 })
     // S5 inside the middle room, gloomy
@@ -614,9 +614,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S12 kitchen: from the passage behind the stove, tilt up the tall open roof
     .follow(T0(12), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(2.05, 2.1, k), lerp(1.4, 1.9, k), lerp(-10.3, -11.3, k)], look: [2.5, lerp(1.0, 6.2, k), lerp(-7.2, -6.5, k)] }; }, { fov: 76 })
     // S13 the courtyard: Gus scoops sunshine into his jar and hops off toward the passage
-    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-2.4, -1.9, k), lerp(1.6, 1.3, k), lerp(-8.9, -9.0, k)], look: [lerp(-0.3, 1.3, k), 0.6, lerp(-10.0, -10.8, k)] }; }, { fov: 66 })
+    .follow(T0(13), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-2.4, 0.0, k), lerp(2.3, 1.4, k), lerp(-8.85, -8.95, k)], look: [lerp(-0.3, 1.7, k), 0.55, lerp(-10.0, -10.7, k)] }; }, { fov: 68 })
     // S14 the back room: doors slide, light floods in, Gus arrives at the threshold
-    .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-1.7, -1.4, k), lerp(1.55, 1.35, k), lerp(-16.4, -15.6, k)], look: [lerp(0.2, 0.9, k), 1.55, -12.0] }; }, { fov: 70 })
+    .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-2.3, -0.9, k), lerp(1.9, 1.35, k), lerp(-16.5, -15.2, k)], look: [lerp(0.0, 0.9, k), 1.5, -12.0] }; }, { fov: 70 })
     // S15 close slide along the facade as the slats pop in
     .follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-4.5, 2.5, k), lerp(1.8, 1.4, k), lerp(2.6, 2.1, k)], look: [lerp(-2.0, 2.8, k), 1.4, 0] }; }, { fov: 66 })
     // S16 from inside the shop: looking out through the slats at the street
