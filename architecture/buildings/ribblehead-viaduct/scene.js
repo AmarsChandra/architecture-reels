@@ -3,7 +3,7 @@
 // 24 arches on 23 piers, rail level DECK = 32 m above the moor. King piers are piers 6, 12 and 18.
 // South is +z (the camera side for most shots). A cross-section "trench" diorama sits far away at DX.
 import { withFollow, placeHud, checkLabels, terrain, inst, setInst } from './lib.js';
-const LABELCHECK = false, CAMCHECK = true, ENDCHECK = true;
+const LABELCHECK = false, CAMCHECK = false, ENDCHECK = false;
 
 export default async function build({ THREE, kit, anim, style, stage, timing, words }) {
   const { scene, camera, sun, hemi, setGolden } = stage;
@@ -59,6 +59,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   for (let i = 0; i < 16000; i++) { const x = -600 + rB() * 1200, z = -500 + rB() * 1000; if (nearLine(x, z, 7)) continue; addHeath(x, z, 0.5 + rB() * 0.8); }
   // dense corridor for the hook run (x ~ -30..30, z 120..360) and the hero foreground
   for (let i = 0; i < 11000; i++) { const x = -45 + rB() * 90, z = 100 + rB() * 280; addHeath(x, z, 0.3 + rB() * 0.5); }
+  for (let i = 0; i < 4000; i++) { const x = -130 + rB() * 150, z = 38 + rB() * 26; addHeath(x, z, 0.3 + rB() * 0.5); }
   for (let i = 0; i < 2500; i++) { const x = 10 + rB() * 50, z = 46 + rB() * 30; addHeath(x, z, 0.3 + rB() * 0.45); }
   for (let i = 0; i < 7000; i++) { const x = -500 + rB() * 1000, z = -300 + rB() * 700; if (nearLine(x, z, 7)) continue; const y = H(x, z); rush.push({ p: [x, y + 0.45, z], s: [0.35, 0.9 + rB() * 0.6, 0.35], r: rB() * 3, c: rB() > 0.5 ? 0xa8a45a : 0x8f9a4e }); }
   for (let i = 0; i < 3000; i++) { const x = -40 + rB() * 80, z = 110 + rB() * 260; const y = H(x, z); rush.push({ p: [x, y + 0.45, z], s: [0.35, 0.9 + rB() * 0.6, 0.35], r: rB() * 3, c: rB() > 0.5 ? 0xa8a45a : 0x8f9a4e }); }
@@ -148,9 +149,18 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // ---------------- earth bank (S1-S2) ----------------
   const bank = new THREE.Group(); bank.position.set(X0, 0, 0); scene.add(bank);
-  { const s = new THREE.Shape(); s.moveTo(-34, -6); s.lineTo(34, -6); s.lineTo(4.6, 31.2); s.lineTo(-4.6, 31.2); s.lineTo(-34, -6);
-    const g = new THREE.ExtrudeGeometry(s, { depth: LV, bevelEnabled: false }); g.rotateY(Math.PI / 2); g.computeVertexNormals();
-    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x8b6b4a, roughness: 0.95, flatShading: true })); m.castShadow = m.receiveShadow = true; bank.add(m); }
+  { const s = new THREE.Shape(); s.moveTo(-34, -6); s.lineTo(34, -6);
+    for (let k = 1; k <= 14; k++) s.lineTo(lerp(34, 4.6, k / 14), lerp(-6, 31.2, k / 14));
+    s.lineTo(0, 31.4);
+    for (let k = 0; k <= 14; k++) s.lineTo(lerp(-4.6, -34, k / 14), lerp(31.2, -6, k / 14));
+    const g0 = new THREE.ExtrudeGeometry(s, { depth: LV, steps: 110, bevelEnabled: false }); g0.rotateY(Math.PI / 2);
+    const g = g0.toNonIndexed(), q = g.attributes.position;
+    const bump = (x, y, z) => Math.sin(x * 0.9 + z * 0.7) * 0.25 + Math.sin(x * 0.37 - y * 0.8 + z * 1.3) * 0.3;
+    for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), z = q.getZ(i); if (y > -5.9) q.setY(i, y + bump(x, y, z)); }
+    const col = [], c = new THREE.Color(), BR = [0x8b6b4a, 0x7a5c3e, 0x96754f, 0x6f5236, 0x9c8058, 0x7d8a4c];
+    for (let i = 0; i < q.count; i += 3) { const cx = (q.getX(i) + q.getX(i + 1) + q.getX(i + 2)) / 3, cy = (q.getY(i) + q.getY(i + 1) + q.getY(i + 2)) / 3; const h = Math.abs(Math.sin(cx * 12.9898 + cy * 78.233) * 43758.5453) % 1; c.setHex(BR[Math.min(5, Math.floor(h * (h > 0.93 ? 6 : 5)))]); for (let k = 0; k < 3; k++) col.push(c.r, c.g, c.b); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, flatShading: true })); m.castShadow = m.receiveShadow = true; bank.add(m); }
   const bankDeco = new THREE.Group(); scene.add(bankDeco);
   const halfW = y => 34 - (y + 6) * (34 - 4.6) / 37.2, slopeA = Math.atan2(37.2, 34 - 4.6);
   const bankItems = []; { const r = rng(12); for (let x = X0 + 2; x < -X0; x += 5) { for (let y = 2; y < 30; y += 3.2) for (const sg of [-1, 1]) if (r() < 0.75) bankItems.push({ p: [x + r() * 2, y, sg * (halfW(y) + 0.1)], s: [5 + r() * 4, 0.9, 0.7], rx: -sg * (Math.PI / 2 - slopeA), c: [0x5f452c, 0x6a4c30, 0x4f3a26][Math.floor(r() * 3)] });
@@ -183,6 +193,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   layBox(-30, 30, 0, 40, [-13, -40, 0x8f8d86]);                                                       // trench floor = top of the bedrock
   // the shaft column: peat + clay blocks that get dug away
   layBox(-SHW, SHW, -SHD, 0, L_ROCK);
+  { const r = rng(19), list = [], VAR = { [L_PEAT[2]]: [0x2e1f16, 0x5e4433, 0x3a2a1e], [L_CLAY[2]]: [0x9a7a50, 0xc9ab7c, 0x8a8478], [L_ROCK[2]]: [0x7f7d76, 0xb3b1aa, 0x8a8880], [L_TURF[2]]: [0x5d6a3a, 0x9aa65a] };
+    for (const L of LAY) { const y0 = L[0], y1 = Math.max(L[1], -13), cols = VAR[L[2]];
+      const n = Math.round((y0 - y1) * 36);
+      for (let k = 0; k < n; k++) { const y = y1 + r() * (y0 - y1), sz = 0.2 + r() * (L === L_ROCK ? 1.2 : 0.6), c = cols[Math.floor(r() * cols.length)];
+        const x = -30 + r() * 60; if (Math.abs(x) > SHW + 0.3) list.push({ p: [x, y, 0.03], s: [sz * (1 + r()), sz * 0.6, 0.12], rz: (r() - 0.5) * 0.6, c });
+        const z = r() * 40; for (const sg of [-1, 1]) if (r() < 0.6) list.push({ p: [sg * 29.97, y, z], s: [0.12, sz * 0.6, sz * (1 + r())], rx: (r() - 0.5) * 0.6, c }); } }
+    inst(dio, kit.mat(0xffffff), list, boxG, false); }
   const shaftCol = [L_TURF, L_PEAT, L_CLAY].map(L => ({ L, m: layBox(-SHW, SHW, -SHD, 0, L) }));
   const dioHeath = []; { const r = rng(8); for (let i = 0; i < 2400; i++) { const x = -160 + r() * 320, z = -160 + r() * 200; if (z > -1 && Math.abs(x) < 32) continue; if (z > -2 && z < 41 && Math.abs(x) < 31) continue; const s = 0.5 + r() * 0.9; dioHeath.push({ p: [x, 0.12 * s, z], s: [s * 1.1, s * 0.5, s], r: r() * 3, c: [0x6b4f5e, 0x5d6a3a, 0x8a7a4a][i % 3] }); } inst(dio, kit.mat(0xffffff), dioHeath, new THREE.IcosahedronGeometry(1, 0)); }
   { const r = rng(2); const st = []; for (let i = 0; i < 60; i++) { const x = -29 + r() * 58, z = 1 + r() * 38; st.push({ p: [x, -13, z], s: [0.5 + r(), 0.3, 0.5 + r()], r: r() * 3, c: 0x7f7d76 }); } inst(dio, kit.mat(0xffffff), st, new THREE.DodecahedronGeometry(1, 0)); }
@@ -362,7 +379,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     tippers.forEach((tp, k) => { tp.g.visible = t >= T0(1) && t < T0(3); tp.g.position.y = 0; const x = xf - 3 - k * 4.4; tp.g.position.set(Math.min(x, t < T0(2) ? 1e9 : X0 + 300 - k * 4.4), DTOP - 0.4 - 20 * sink, k % 2 ? 1.8 : -1.6); tp.bin.rotation.z = k === 0 ? 0.9 * Math.abs(Math.sin(t * 2.2)) : 0; });
     bankCrew.forEach((p, k) => { p.visible = bankOn; const x = (t < T0(2) ? xf : X0 + 260) - 8 - k * 5; p.position.set(x, DTOP - 0.4 - 20 * sink + Math.abs(Math.sin(t * 6 + k)) * 0.1, (k % 3 - 1) * 2.6); p.rotation.y = t * (k % 2 ? 1 : -1); });
     spill.forEach((m, k) => { m.visible = t >= T0(1) && t < T0(2); const ph = (t * 1.3 + k / 18) % 1; m.position.set(xf + 1 + ph * 3, DTOP - ph * ph * 28, (k % 5 - 2) * 1.6 + ph * (k % 3 - 1) * 6); m.rotation.set(t * 3 + k, t * 2, 0); });
-    bubs.forEach((b, k) => { const on2 = t >= T0(2) + 0.8 && t < T0(3); b.m.visible = on2; if (!on2) return; const ph = ((t - T0(2)) * 0.8 + k * 0.137) % 1; b.m.position.set(xFront(T0(2)) - 230 + b.x * 1.6, H(xFront(T0(2)) - 230 + b.x * 1.6, b.z) + 0.1 + ph * 0.3, b.z); b.m.scale.setScalar(0.2 + ph * 0.9); });
+    bubs.forEach((b, k) => { const on2 = t >= T0(2) + 0.8 && t < T0(3); b.m.visible = on2; if (!on2) return; const ph = ((t - T0(2)) * 0.8 + k * 0.137) % 1; const bx = -100 + ((b.x + 60) * 1.0); b.m.position.set(bx, H(bx, b.z) + 0.1 + ph * 0.3, b.z); b.m.scale.setScalar(0.2 + ph * 0.9); });
 
     // ---- viaduct visibility per beat ----
     const before = t < T0(3), inDio = t >= T0(4) && t < T0(7);
@@ -489,22 +506,24 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(0, (t, u) => { const z = 285 - 50 * t, k = smooth(0.55, 1, u); const x = -6 + Math.sin(t * 1.4) * 4 * (1 - k);
     return { pos: clampCam([x, lerp(2.2, 14, k) + H(x, z) * (1 - k), z], 1.8), look: [lerp(x * 0.5, 0, k), lerp(H(x, z - 30) + 1, 17, k), z - lerp(26, 60, k)] }; });
   // S1: side view tracking the bank front
-  dir.follow(T0(1), (t, u) => { const xf = xFront(t); return { pos: clampCam([Math.max(xf - 30, -168) + 8 * u, lerp(26, 22, u), lerp(66, 56, u)], 3), look: [xf - 4, 22, 0] }; });
+  dir.follow(T0(1), (t, u) => { const xf = xFront(t), cx = lerp(-172, -30, u); return { pos: clampCam([cx, lerp(22, 15, u), lerp(58, 50, u)], 3), look: [(cx + Math.min(xf, cx + 60)) / 2 + 10, 17, 0] }; });
   // S2: low along the bank flank as it sinks, bog bubbles in front
-  { const xb = xFront(T0(2)) - 230; dir.follow(T0(2), (t, u) => ({ pos: clampCam([xb - 50 + 36 * u, lerp(16, 10, u), lerp(96, 84, u)]), look: [xb - 10 + 26 * u, lerp(16, 8, u), 0] })); }
+  { const xb = xFront(T0(2)) - 230; dir.follow(T0(2), (t, u) => ({ pos: clampCam([lerp(-110, 0, u), lerp(5, 4, u), lerp(54, 50, u)], 3), look: [lerp(-80, 30, u), lerp(13, 9, u), 8] })); }
   // S3: arches pop out from the middle; camera rises and pulls back from under the line
-  dir.follow(T0(3), (t, u) => ({ pos: clampCam([lerp(-30, -60, u), lerp(8, 46, u), lerp(42, 150, u)]), look: [lerp(-5, 0, u), lerp(18, 22, u), 0] }));
+  dir.follow(T0(3), (t, u) => ({ pos: clampCam([lerp(-12, -70, u), lerp(6, 48, u), lerp(30, 160, u)]), look: [lerp(-5, 0, u), lerp(18, 22, u), 0] }));
   // S4-S5: trench face; pier leans, then the shaft is dug to rock
-  dir.follow(T0(4), (t, u) => { const tt = (t - T0(4)) / (T0(6) - T0(4)); return { pos: [DX + lerp(-10, 7, tt), lerp(1.5, -5, smooth(0.35, 1, tt)), lerp(26, 17, tt)], look: [DX, lerp(4, -4.5, smooth(0.3, 0.9, tt)), -2] }; });
+  dir.follow(T0(4), (t, u) => {
+    if (t < T0(5)) { const k = (t - T0(4)) / D(4); return { pos: [DX + lerp(-17, 4, k), lerp(-1, 2, k), lerp(15, 11, k)], look: [DX + lerp(-4, 0, k), lerp(4, 3, k), lerp(-4, -2, k)] }; }
+    const k = (t - T0(5)) / D(5); return { pos: [DX + lerp(4, 13, k), lerp(2, -5, k), lerp(11, 13, k)], look: [DX + lerp(0, 2, k), lerp(3, -4.5, k), -2] }; });
   // S6: the pier climbs out of the shaft; camera tilts up with it
-  dir.follow(T0(6), (t, u) => ({ pos: [DX + lerp(9, -7, u), lerp(-6, 7, u), lerp(17, 24, u)], look: [DX, lerp(-5, 7, u), -3] }));
+  dir.follow(T0(6), (t, u) => ({ pos: [DX + lerp(13, -11, u), lerp(-7, 7, u), lerp(14, 20, u)], look: [DX, lerp(-5, 7, u), -3] }));
   // S7: under the arch being bricked over its centring
-  dir.follow(T0(7), (t, u) => ({ pos: [cS.xc + lerp(-13, 7, u), lerp(11, 14, u), lerp(21, 17, u)], look: [cS.xc, lerp(26, 27, u), 0] }));
+  dir.follow(T0(7), (t, u) => ({ pos: [cS.xc + lerp(-18, 11, u), lerp(10, 15, u), lerp(20, 16, u)], look: [cS.xc, lerp(26, 27, u), 0] }));
   // S8: what-if chain reaction, tracking along the falling line
   const chainX = t => { const jF = 11 - clamp((t - tIfFell) / 0.3, 0, 11); return X0 + (jF + 0.5) * PITCH; };
-  dir.follow(T0(8), (t, u) => { const lx = Math.min(5 - 10 * u, chainX(t - 0.6) + 22); return { pos: clampCam([lx + 18, lerp(18, 24, u), lerp(105, 120, u)]), look: [lx, 16, 0] }; });
+  dir.follow(T0(8), (t, u) => { const lx = Math.min(5 - 10 * u, chainX(t - 0.6) + 22); return { pos: clampCam([lx + 14, lerp(12, 18, u), lerp(78, 92, u)]), look: [lx, 16, 0] }; });
   // S9-S10: king piers swell; then one set of six falls between two king piers
-  dir.follow(T0(9), (t, u) => { const tt = (t - T0(9)) / (T0(11) - T0(9)); return { pos: clampCam([lerp(10, -70, tt), lerp(14, 22, tt), lerp(96, 120, tt)]), look: [lerp(-15, -50, tt), lerp(18, 16, tt), 0] }; });
+  dir.follow(T0(9), (t, u) => { const tt = (t - T0(9)) / (T0(11) - T0(9)); return { pos: clampCam([lerp(25, -85, tt), lerp(10, 20, tt), lerp(80, 104, tt)]), look: [lerp(-10, -55, tt), lerp(18, 16, tt), 0] }; });
   // S11: alongside the freight train in the wind
   dir.follow(T0(11), (t, u) => { const xf = -150 + 14 * (t - T0(11)); return { pos: [xf - 74 + 8 * u, lerp(44, 40, u), lerp(22, 26, u)], look: [xf - 64, DECK + 1.5, 6] }; });
   // S12: Gus flaps up the king pier face; crown lands
@@ -519,11 +538,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // S15: low over the crowd gathering under the arches
   dir.follow(T0(15), (t, u) => ({ pos: clampCam([lerp(24, -16, u), lerp(5.5, 7.5, u), lerp(48, 40, u)], 4.5), look: [lerp(10, -8, u), 9, 6] }));
   // S16: repaired; passenger train crossing, wide orbit
-  dir.add({ t0: T0(16), orbit: { center: [-10, 0, 0], radius: 120, radius2: 100, height: 30, height2: 40, a0: 0.85, a1: 0.25, lookY: 22 }, push: 0, drift: 0 });
+  dir.add({ t0: T0(16), orbit: { center: [-10, 0, 0], radius: 100, radius2: 78, height: 22, height2: 34, a0: 0.95, a1: 0.1, lookY: 22 }, push: 0, drift: 0 });
   // S17: golden hour hero, low over the heather
-  dir.follow(T0(17), (t, u) => ({ pos: clampCam([lerp(70, 30, u), lerp(5, 11, u), lerp(190, 150, u)], 3), look: [lerp(-50, -30, u), lerp(24, 22, u), 0], fov: 55 }));
+  dir.follow(T0(17), (t, u) => ({ pos: clampCam([lerp(90, 20, u), lerp(4, 11, u), lerp(195, 150, u)], 3), look: [lerp(-50, -30, u), lerp(24, 22, u), 0], fov: 55 }));
   // S18: Gus on the parapet; camera eases in alongside him
-  const finCam = (t, u) => { const a = lerp(-0.62, -0.42, u), d = lerp(5.6, 5.15, u); const c = V3(GFIN.x, GFIN.y + 0.6, GFIN.z);
+  const finCam = (t, u) => { const a = lerp(-0.98, -0.36, u), d = lerp(5.55, 5.2, u); const c = V3(GFIN.x, GFIN.y + 0.6, GFIN.z);
     return { pos: [c.x + Math.sin(a) * d, c.y + 0.95, c.z + Math.cos(a) * d], look: [c.x + 0.2, c.y + 1.75, c.z - 0.2] }; };
   dir.follow(T0(18), finCam);
 

@@ -423,22 +423,31 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     for (const [s, a, b, nx, ny, h] of hudList) { if (t < a || t >= b) { s.visible = false; continue; } placeHud(camera, s, nx, ny, h, prog(t, a, 0.4, ease.back)); }
   });
   const EX = -60, EZ = 6.3;
+  // ending: a few swifts darting across the gorge behind Gus
+  const swifts = [];
+  for (let n = 0; n < 7; n++) { const g = new THREE.Group(); scene.add(g); const m = kit.mat(0x3a3f48);
+    for (const s of [-1, 1]) { const w = kit.box(g, [0.5, 0.06, 1.1], 0, [0, 0, s * 0.5], { material: m, center: true }); w.rotation.y = s * 0.5; }
+    kit.box(g, [0.7, 0.22, 0.22], 0, [0, 0, 0], { material: m, center: true }); g.visible = false; swifts.push({ g, n }); }
+  on(t => swifts.forEach(({ g, n }) => { g.visible = t >= T0(20) - 0.1; if (!g.visible) return;
+    const tt = t - T0(20) + n * 0.55, ph = (tt / 2.6) % 1, x = EX - 40 + 80 * ph + n * 3, z = EZ + 10 + (n % 4) * 5, y = DY + 6 + (n % 3) * 2 + Math.sin(tt * 3 + n) * 1.0;
+    g.position.set(x, y, z); g.scale.setScalar(2.2); g.rotation.y = 0; g.rotation.x = Math.sin(tt * 18 + n) * 0.4; }));
 
   // ---------------- camera ----------------
   dir = withFollow(new Director(camera));
   // S0 hook: skim the track to the cliff edge, then dive down the gorge wall
   dir.follow(0, (t, u) => {
-    if (t < 1.7) { const k = t / 1.7, x = lerp(-XE - 170, -XE - 10, k); return { pos: [x, 3.2 + 1.5 * k, 2.5], look: [x + 60, -1 - 12 * k, 0] }; }
-    const k = ease.out(clamp((t - 1.7) / (T0(1) - 1.7))), x = lerp(-XE - 10, -150, k), a = Math.abs(x);
+    if (t < 1.5) { const k = t / 1.5, x = lerp(-XE - 160, -XE - 10, k); return { pos: [x, Math.max(3.0 + 1.5 * k, height(x, 2.5) + 3.2), 2.5], look: [x + 60, -1 - 12 * k, 0] }; }
+    const k = ease.out(clamp((t - 1.5) / (T0(1) - 1.5))), x = lerp(-XE - 10, -150, k), a = Math.abs(x);
     return { pos: [x, Math.max(height(x, 12), lerp(6, FLOOR + 150, k)) + lerp(10, 26, k), lerp(2.5, 14, k)], look: [lerp(x + 120, 0, k), lerp(-40, -220, k), 0] };
   });
-  dir.add({ t0: T0(1), from: { pos: [-60, -210, 300], look: [30, -150, 20] }, to: { pos: [-90, -190, 250], look: [40, -140, 40] }, push: 0, drift: 0.1 })
+  dir.add({ t0: T0(1), from: { pos: [-40, -230, 320], look: [30, -150, 20] }, to: { pos: [-120, -180, 210], look: [40, -140, 40] }, push: 0, drift: 0.35 })
     .add({ t0: T0(2), from: { pos: [-150, 40, 360], look: [0, -170, 0] }, to: { pos: [-80, 0, 300], look: [0, -190, 0] }, push: 0, drift: 0.1 })
     .add({ t0: T0(3), from: { pos: [xc(80) + 4, FLOOR + 26, 80], look: [0, FLOOR + 30, 0] }, to: { pos: [xc(48) + 3, FLOOR + 30, 48], look: [-20, FLOOR + 60, 0] }, push: 0, drift: 0.25 })
-    .add({ t0: T0(5), from: { pos: [xc(560) + 50, -170, 560], look: [0, -80, 0] }, to: { pos: [xc(480) - 30, -175, 480], look: [0, -75, 0] }, push: 0, drift: 0.05 })
+    .add({ t0: T0(5), from: { pos: [xc(600) + 40, -230, 600], look: [0, -90, 0] }, to: { pos: [xc(420) - 30, -165, 420], look: [0, -70, 0] }, push: 0, drift: 0.15 })
     .add({ t0: T0(6), from: { pos: [-110, -60, 130], look: [-150, -110, 0] }, to: { pos: [-60, -110, 110], look: [-150, -140, 0] }, push: 0, drift: 0.15 })
     .add({ t0: T0(7), from: { pos: [xc(160) + 30, FLOOR + 40, 160], look: [0, -200, 0] }, to: { pos: [xc(110) + 20, -230, 110], look: [0, -230, 0] }, push: 0, drift: 0.2 })
-    .add({ t0: T0(8), from: { pos: [-330, -40, 160], look: [-XP, 60, 0] }, to: { pos: [-390, 10, 110], look: [-XP, 90, 0] }, push: 0, drift: 0.25 });
+    .add({ t0: T0(8), from: { pos: [-330, -40, 160], look: [-XP, 60, 0] }, to: { pos: [-390, 10, 110], look: [-XP, 90, 0] }, push: 0, drift: 0.25 })
+    .add({ t0: T0(9), orbit: { center: [-XP, pylons[0].yb + 40, 0], radius: 72, radius2: 55, height: 0, height2: 6, a0: 1.25, a1: -0.25, lookY: 30 }, push: 0, drift: 0 });
   // S10 follow the west trolley block down onto the arch tip
   dir.follow(T0(10), (t, u) => { const i = Math.min(NSEG - 1, Math.floor(nbAt(t))), x = -(XS - (i + 0.5) * L), y = yI(x); return { pos: [x + 40 - 10 * u, y + 26, 70 - 12 * u], look: [x - 5, y + 10, 0] }; });
   dir.add({ t0: T0(11), orbit: { center: [0, -30, 0], radius: 120, radius2: 80, height: 30, height2: 18, a0: 0.9, a1: 0.2, lookY: 0 }, push: 0, drift: 0 })
@@ -449,10 +458,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   dir.follow(T0(17), (t, u) => { const g = gusAt(t); return { pos: [g.x + 7 + 2 * u, g.y + 2.5, g.z + 9 + 3 * u], look: [g.x, g.y - 2.5 - 2 * u, g.z] }; });
   // S18 alongside the train
   dir.follow(T0(18), (t, u) => { const x = theTrain.position.x; return { pos: [x - 30 + 40 * u, 10 - 4 * u, 40], look: [x + 20, -6, 0] }; });
-  dir.add({ t0: T0(19), from: { pos: [160, -190, 520], look: [0, -100, 0] }, to: { pos: [60, -150, 430], look: [0, -90, 0] }, push: 0, drift: 0.12 });
+  dir.add({ t0: T0(19), from: { pos: [170, -200, 520], look: [0, -100, 0] }, to: { pos: [10, -130, 350], look: [0, -80, 0] }, push: 0, drift: 0.2 });
   // S20 ending: arc alongside Gus at constant distance
-  dir.follow(T0(20), (t, u) => { const a = lerp(0.55, -0.15, u), r = lerp(6.1, 5.8, u), gx = EX, gy = DY + 1.2, gz = EZ;
-    return { pos: [gx + Math.sin(a) * r, gy + 0.85, gz + Math.cos(a) * r], look: [gx, gy + 2.45, gz] }; });
+  dir.follow(T0(20), (t, u) => { const a = Math.PI + lerp(1.0, -0.8, u), r = lerp(6.1, 5.8, u), gx = EX, gy = DY + 1.2, gz = EZ;
+    return { pos: [gx + Math.sin(a) * r, gy + 1.0, gz + Math.cos(a) * r], look: [gx, gy + 2.45, gz] }; });
   dir.punch([w359, T0(3), wQuake, w467, T0(6), T0(8), w2021, w260, T0(13), wConc, T0(15), w1315, wRuns, w2025, T0(19) + 0.5].filter(x => x != null).map(t => ({ t, amount: 6 })));
 
   // sound cues

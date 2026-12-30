@@ -365,8 +365,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (dir) dir.apply(t);
     if (t >= T0(20)) {
       camera.updateMatrixWorld(); const cf = new THREE.Vector3(), crt = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0); camera.getWorldDirection(cf);
-      gulls.slice(0, 4).forEach((G, n) => { const ph = ((t - T0(20)) / 1.6 + n * 0.27) % 1, lat = 9 - 18 * ph;
-        G.g.position.copy(camera.position).addScaledVector(cf, 7.5 + n * 0.8).addScaledVector(crt, lat).add(new THREE.Vector3(0, 1.5 + (n % 2) * 0.4, 0));
+      gulls.slice(0, 4).forEach((G, n) => { const ph = ((t - T0(20)) / 1.6 + n * 0.27) % 1, lat = 26 - 52 * ph;
+        G.g.position.copy(camera.position).addScaledVector(cf, 24 + n * 3).addScaledVector(crt, lat).add(new THREE.Vector3(0, 4 + (n % 2) * 1.5, 0));
         G.g.rotation.y = Math.atan2(crt.z, -crt.x); });
     }
     rainFx.userData.update(t, camera.position, t < T0(2) ? 1 : t >= T0(14) && t < T0(16) ? prog(t, T0(14) + 0.3, 1) : 0);

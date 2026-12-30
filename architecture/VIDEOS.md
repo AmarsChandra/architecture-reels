@@ -1,6 +1,6 @@
 # All videos
 
-539 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+541 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -324,6 +324,7 @@
 | [Montreal Biosphere (US Pavilion, Expo 67)](videos/montreal-biosphere.mp4) | Montreal, Quebec, Canada | 1967 | 72 s | [source](buildings/montreal-biosphere/) |
 | [Moray (Muray), Inca circular agricultural terraces](videos/moray-terraces.mp4) | Maras district, Sacred Valley, Cusco region, Peru | Inca period (commonly placed in the 15th century; exact date uncertain) | 80 s | [source](buildings/moray-terraces/) |
 | [Morpheus Hotel (City of Dreams)](videos/morpheus-hotel.mp4) | Cotai, Macau | 2018 | 80 s | [source](buildings/morpheus-hotel/) |
+| [MOSE flood barrier](videos/venice-mose-barrier.mp4) | Venice | 2020 | 82 s | [source](buildings/venice-mose-barrier/) |
 | [Moses Bridge (Fort de Roovere)](videos/moses-bridge.mp4) | Halsteren, Bergen op Zoom |  | 80 s | [source](buildings/moses-bridge/) |
 | [Most SNP (UFO Bridge)](videos/ufo-bridge-bratislava.mp4) | Bratislava | 1972 | 78 s | [source](buildings/ufo-bridge-bratislava/) |
 | [Mountain Dwellings (Bjerget)](videos/mountain-dwellings.mp4) | Copenhagen (Ørestad) | 2008 | 78 s | [source](buildings/mountain-dwellings/) |
@@ -446,6 +447,7 @@
 | [Shukhov Radio Tower (Shabolovka Tower)](videos/shukhov-tower.mp4) | Moscow | 1922 | 77 s | [source](buildings/shukhov-tower/) |
 | [Shushtar Historical Hydraulic System](videos/shushtar-water-mills.mp4) | Shushtar, Khuzestan, Iran | 3rd century AD (main works, credited) | 80 s | [source](buildings/shushtar-water-mills/) |
 | [Sigiriya rock fortress](videos/sigiriya.mp4) | Sigiriya, Matale District, Sri Lanka | 477-495 AD | 80 s | [source](buildings/sigiriya/) |
+| [Siheyuan (traditional Beijing courtyard house)](videos/beijing-siheyuan.mp4) | Beijing |  | 84 s | [source](buildings/beijing-siheyuan/) |
 | [Skara Brae Neolithic village](videos/skara-brae.mp4) | Orkney, Scotland | c. 3180 BC | 81 s | [source](buildings/skara-brae/) |
 | [Sky Pool, Embassy Gardens](videos/sky-pool.mp4) | London | 2021 | 79 s | [source](buildings/sky-pool/) |
 | [Slauerhoff Bridge (Slauerhoffbrug)](videos/slauerhoff-bridge.mp4) | Leeuwarden, Netherlands | 2000 | 79 s | [source](buildings/slauerhoff-bridge/) |

@@ -1,0 +1,79 @@
+{
+ "building": "Plougastel Bridge",
+ "city": "over the Elorn estuary near Brest, Brittany, France",
+ "architect": "Eugene Freyssinet (not named in the narration)",
+ "year": "built 1926-1930; completed 9 October 1930",
+ "facts": [
+  {
+   "claim": "Reinforced-concrete arch bridge over the tidal Elorn estuary between Le Relecq-Kerhuon (Brest side) and Plougastel-Daoulas, Brittany",
+   "source": "https://en.wikipedia.org/wiki/Plougastel_Bridge ; https://structurae.net/en/structures/plougastel-bridge"
+  },
+  {
+   "claim": "Three arches",
+   "value": 3,
+   "source": "https://en.wikipedia.org/wiki/Plougastel_Bridge ; https://structurae.net/en/structures/plougastel-bridge"
+  },
+  {
+   "claim": "Each arch spans about 186 m (Structurae: 3 x 186.4 m; some sources give 180 m or 188 m; spoken as 'about one hundred and eighty six')",
+   "value": 186,
+   "source": "https://structurae.net/en/structures/plougastel-bridge ; https://www.ce.jhu.edu/perspectives/protected/ids/Index.php?location=Plougastel+Bridge ; https://en.wikipedia.org/wiki/Plougastel_Bridge"
+  },
+  {
+   "claim": "The 186 m span was a world record for a concrete arch at the time",
+   "source": "https://www.ce.jhu.edu/perspectives/protected/ids/Index.php?location=Plougastel+Bridge ; https://www.docomomo.pt/wp-content/uploads/2019/04/DocomomoJournal45_2011_PJartoux.pdf"
+  },
+  {
+   "claim": "Total length about 888 m (a local-history page gives about 900 m)",
+   "value": 888,
+   "source": "https://en.wikipedia.org/wiki/Plougastel_Bridge ; https://www.wikidata.org/wiki/Q328514"
+  },
+  {
+   "claim": "Construction began 1926 and was completed on 9 October 1930",
+   "value": 1930,
+   "source": "https://en.wikipedia.org/wiki/Plougastel_Bridge ; https://structurae.net/en/structures/plougastel-bridge"
+  },
+  {
+   "claim": "Tidal range at Brest reaches about 7 m at the biggest tides (a few metres at neaps); the Bay of Brest is a macrotidal, tide-dominated estuary system with semi-diurnal tides (two highs a day)",
+   "value": 7,
+   "derived": true,
+   "source": "https://tide-forecast.com/locations/Brest-France ; https://archimer.ifremer.fr/doc/00334/44492 ; https://www.bodc.ac.uk/resources/inventories/gloss_handbook/stations/242/"
+  },
+  {
+   "claim": "Semi-diurnal tide: the sea comes in and goes out twice a day",
+   "value": 2,
+   "derived": true,
+   "source": "https://www.bodc.ac.uk/resources/inventories/gloss_handbook/stations/242/ ; https://archimer.ifremer.fr/doc/00334/44492"
+  },
+  {
+   "claim": "A concrete arch needs temporary support (centring) until the concrete has hardened; building a separate timber centring for each of three 186 m arches in deep tidal water would have been enormous",
+   "source": "https://caminstech.upc.edu/sites/default/files/Procedure%20for%20the%20Construction%20of%20Large%20Concrete%20Arches.pdf ; https://efreyssinet-association.com/wp-content/uploads/P.-Xercavins-D.-Demarthe-K.-Shushkewich.pdf"
+  },
+  {
+   "claim": "Only one centring was built: a huge timber arch of the same span as the bridge arches, with a bottom tie (stay) across its feet",
+   "value": 1,
+   "source": "https://caminstech.upc.edu/sites/default/files/Procedure%20for%20the%20Construction%20of%20Large%20Concrete%20Arches.pdf"
+  },
+  {
+   "claim": "The timber centring was assembled on the riverbank, launched at high tide on two barges and installed for the first arch; the tide was used to bring it into exact position",
+   "value": 2,
+   "source": "https://efreyssinet-association.com/wp-content/uploads/P.-Xercavins-D.-Demarthe-K.-Shushkewich.pdf ; https://aspirebridge.com/resources/fib_Congress_Freyssinet_by_Shushkewich.pdf ; https://dynamic-rsnz.natlib.govt.nz/newspapers/WAITA19390413.2.100"
+  },
+  {
+   "claim": "After each arch was cast and hardened, the centring was lowered and floated on its barges into position for the second arch, then the third: one form used three times",
+   "value": 3,
+   "source": "https://efreyssinet-association.com/wp-content/uploads/P.-Xercavins-D.-Demarthe-K.-Shushkewich.pdf ; https://caminstech.upc.edu/sites/default/files/Procedure%20for%20the%20Construction%20of%20Large%20Concrete%20Arches.pdf ; https://www.docomomo.pt/wp-content/uploads/2019/04/DocomomoJournal45_2011_PJartoux.pdf"
+  },
+  {
+   "claim": "Arches are reinforced-concrete hollow boxes (hollow-box arch), lighter than solid arches",
+   "source": "https://www.ce.jhu.edu/perspectives/protected/ids/Index.php?location=Plougastel+Bridge ; https://structurae.net/en/structures/plougastel-bridge"
+  },
+  {
+   "claim": "Two-level deck: road on the upper level, a railway level below (sources note the rail line was planned; one paper says it was never completed, so the narration says 'room for trains')",
+   "source": "https://en.wikipedia.org/wiki/Plougastel_Bridge ; https://www.pci.org/Common/Uploaded%20files/PCI/Papers/2008/Eugene-Freyssinet%e2%80%93the-Origins-of-Prestressed-Concrete.pdf"
+  },
+  {
+   "claim": "Today the old bridge carries walkers, cyclists and light traffic; cars use a newer bridge beside it",
+   "source": "https://en.wikipedia.org/wiki/Plougastel_Bridge"
+  }
+ ]
+}
