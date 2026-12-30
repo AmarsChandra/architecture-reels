@@ -52,7 +52,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- ground, city paving, hills ----------------
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), groundMat); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.3; ground.receiveShadow = true; scene.add(ground);
   meshBox(scene, new THREE.BoxGeometry(300, 0.3, 260), paveMat, [0, -0.11, 0], false);
-  { const gT2 = groundTex(8); gT2.repeat.set(70, 70); meshBox(scene, new THREE.BoxGeometry(700, 0.3, 700), new THREE.MeshStandardMaterial({ map: gT2, roughness: 1 }), [N.x, -0.15, N.z], false); }
+  { const gT2 = canvasTex(256, 256, (g, w, h) => { const r = rnd(12); for (let y = 0; y < h; y += 16) { g.fillStyle = (y / 16) % 2 ? '#94a85a' : '#be955a'; g.fillRect(0, y, w, 16); } for (let n = 0; n < 900; n++) { g.fillStyle = r() > 0.5 ? 'rgba(70,90,40,0.35)' : 'rgba(230,210,150,0.3)'; g.fillRect(r() * w, r() * h, 2 + r() * 3, 2 + r() * 3); } }); gT2.repeat.set(110, 110); meshBox(scene, new THREE.BoxGeometry(700, 0.3, 700), new THREE.MeshStandardMaterial({ map: gT2, roughness: 1 }), [N.x, -0.15, N.z], false); }
   const hillMat = new THREE.MeshStandardMaterial({ color: 0x8a9a6a, roughness: 1, flatShading: true });
   const rH = rng(91);
   for (let n = 0; n < 26; n++) { const a = n / 26 * Math.PI * 2, R = 520 + rH() * 200; const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), hillMat); m.scale.set(160 + rH() * 140, 30 + rH() * 40, 120 + rH() * 80); m.position.set(Math.cos(a) * R, -6, Math.sin(a) * R); scene.add(m); }
@@ -91,7 +91,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     towers.push({ p: [N.x - 5.6, 5.5, N.z - RR], s: [4.2, 11, 4.2] }, { p: [N.x + 5.6, 5.5, N.z - RR], s: [4.2, 11, 4.2] });
     segs.push({ p: [N.x, 8, N.z - RR], s: [7.2, 3, 2.6] });
     instBoxes(ring, wallMat, segs); instBoxes(ring, wallMat, towers);
-    meshBox(ring, new THREE.BoxGeometry(8, 0.06, 340), roadMat, [N.x, 0.05, N.z - RR - 150], false);   // road to the gate
+    { const rt = paveTex(17); rt.repeat.set(1.6, 68); meshBox(ring, new THREE.BoxGeometry(8, 0.06, 340), new THREE.MeshStandardMaterial({ map: rt, roughness: 0.95 }), [N.x, 0.05, N.z - RR - 150], false); }   // road to the gate
     meshBox(ring, new THREE.BoxGeometry(8, 0.06, 80), roadMat, [N.x, 0.05, N.z - RR / 2], false);
   }
   // a small forum in the middle (so the empty city is not a blank field)
@@ -142,8 +142,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const hcData = [];
   for (let i = 0; i < NC; i++) {
     const row = Math.floor(i / 24), col = i % 24;
-    const qx = N.x - 20 + col * 1.75 + (rC() - 0.5) * 0.8, qz = N.z - RR - 5 - row * 1.6 + (rC() - 0.5) * 0.8;
-    hcData.push({ qx, qz, z0: qz - 2 - Math.pow(rC(), 1.4) * 75, v: 1.2 + rC() * 0.6, ph: rC() * 6 });
+    const qx = N.x - 14.4 + col * 1.25 + (rC() - 0.5) * 0.7, qz = N.z - RR - 5 - row * 1.5 + (rC() - 0.5) * 0.8;
+    hcData.push({ qx, qz, z0: qz - 2 - Math.pow(rC(), 1.15) * 120, v: 1.2 + rC() * 0.6, ph: rC() * 6 });
   }
   // two ox carts on the road
   const mkCart = (parent, col) => {
@@ -337,7 +337,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     addEdge(-16, -11.6, 16, -11.6, 0.8); addEdge(-16, 11.6, 16, 11.6, 0.8); addEdge(-15.6, -12, -15.6, 12, 0.8); addEdge(15.6, -12, 15.6, 12, 0.8);
     addEdge(-6, -4.4, 6, -4.4, 0.8); addEdge(-6, 4.4, 6, 4.4, 0.8); addEdge(-6.4, -4, -6.4, 4, 0.8); addEdge(6.4, -4, 6.4, 4, 0.8);
     instBoxes(rubble, brickMat, list);
-    const gp = []; for (let n = 0; n < 60; n++) gp.push({ p: [-40 + rr() * 80, -LH[0] - LH[1] * 0.6 + 0.06, -20.5 + rr() * 7.5], s: [0.6 + rr() * 2.2, 0.08, 0.5 + rr() * 1.4], c: [0x7f9a4a, 0x93a85a, 0x6f8a42][n % 3] });
+    const gp = []; for (let n = 0; n < 60; n++) gp.push({ p: [-40 + rr() * 80, -LH[0] - LH[1] * 0.6 + 0.06, -20.5 + rr() * 7.5], s: [0.4 + rr() * 1.1, 0.06, 0.3 + rr() * 0.7], c: [0x6f8a42, 0x7f9a4a, 0x5f7a3a][n % 3] });
     instBoxes(rubble, new THREE.MeshStandardMaterial({ roughness: 1 }), gp, false);
     // the roof of a ruin is open: cap the wing tops with grass-topped broken masonry
     WINGS.forEach(([x0, x1, z0, z1]) => kit.box(rubble, [x1 - x0 - 1.6, 0.12, z1 - z0 - 1.6], 0x8a9a5a, [(x0 + x1) / 2, 0.02, (z0 + z1) / 2]));
@@ -768,21 +768,21 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (!vis) { h.s.visible = false; return; }
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
-  const hookPos = cat([[4, 2.6, N.z - RR - 100], [2, 3.0, N.z - RR - 70], [1, 7, N.z - RR - 42], [0, 14, N.z - RR - 20], [0, 22, N.z - RR + 2]]);
-  const hookLook = cat([[0, 1.6, N.z - RR - 80], [0, 3, N.z - RR - 40], [0, 6, N.z - RR + 10], [0, 4, N.z - 10], [0, 1, N.z + 10]]);
+  const hookPos = cat([[5, 2.35, N.z - RR - 125], [2.5, 2.4, N.z - RR - 82], [1, 2.9, N.z - RR - 45], [0.5, 8, N.z - RR - 25], [0, 16, N.z - RR - 9], [0, 22, N.z - RR + 4]]);
+  const hookLook = cat([[0, 0.9, N.z - RR - 95], [0, 1.0, N.z - RR - 55], [0, 2.5, N.z - RR - 15], [0, 5, N.z - RR + 20], [0, 4, N.z - 5], [0, 1, N.z + 10]]);
   dir
     // S0 hook: skim low over the crowd on the road, rise over the gate into the empty city
-    .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 70 })
+    .follow(T0(0), (t, u) => { const k = 0.82 * u + 0.18 * u * u, w = (1 - clamp((u - 0.55) / 0.3)) * Math.sin(u * 9); const P = hookPos.getPoint(k), L = hookLook.getPoint(k), b = ease.inOut(clamp((u - 0.5) / 0.35)); return { pos: [P.x + 3.2 * w, P.y, P.z], look: [lerp(P.x - 4 * w, L.x, b), lerp(-1.2, L.y, b), lerp(P.z + 13, L.z, b)] }; }, { fov: 72 })
     // S1 orbit high as the houses pop in from the centre
-    .follow(T0(1), (t, u) => { const k = ease.cruise(u), a = lerp(-0.75, -0.2, k), R = lerp(128, 108, k), y = lerp(62, 74, k); return { pos: [N.x + Math.sin(a) * R, y, N.z - Math.cos(a) * R], look: [N.x, 0, N.z + 6] }; }, { fov: 66 })
+    .follow(T0(1), (t, u) => { const k = ease.cruise(u), a = lerp(-1.0, 0.15, k), R = lerp(98, 80, k), y = lerp(50, 44, k); return { pos: [N.x + Math.sin(a) * R, y, N.z - Math.cos(a) * R], look: [N.x, 0, N.z + 6] }; }, { fov: 66 })
     // S2 low outside the gate, over the waiting crowd
     .follow(T0(2), (t, u) => { const k = ease.cruise(u); return { pos: [N.x + lerp(-24, -15, k), lerp(4.2, 7.5, k), N.z - RR - lerp(36, 26, k)], look: [N.x + 4, lerp(6, 9, k), N.z - 20] }; }, { fov: 64 })
     // S3-S4 orbit the timber stack as it rises, wobbles and smokes
     .follow(T0(3), (t, u) => { const k = ease.cruise(u), a = lerp(-0.55, 0.35, k), R = lerp(40, 31, k); return { pos: [Math.sin(a) * R, lerp(5, 12, k), -Math.cos(a) * R], look: [0, lerp(8, 13, k), 0] }; }, { fov: 64 })
     // S5 close on the brick-faced concrete wall section, insula rising behind
-    .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-0.9, -2.3, k), lerp(3.3, 4.0, k), lerp(-22.0, -21.2, k)], look: [lerp(-5.2, -6.0, k), lerp(1.0, 1.6, k), DWZ] }; }, { fov: 58 })
+    .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(1.2, -0.4, k), lerp(4.2, 4.6, k), lerp(-23.4, -22.6, k)], look: [lerp(-5.2, -6.0, k), lerp(1.0, 1.6, k), DWZ] }; }, { fov: 58 })
     // S6 low in the piazza looking up as the block overshoots and snaps down to the cap
-    .follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-13.5, -10, k), lerp(1.8, 3.2, k), lerp(-44, -38, k)], look: [-4, lerp(12, 13, k), -10] }; }, { fov: 66 })
+    .follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-13, -8, k), lerp(1.8, 4.0, k), lerp(-31, -26, k)], look: [-3, lerp(11, 13, k), -10] }; }, { fov: 68 })
     // S7 dolly along the shopfronts as the shutters lift
     .follow(T0(7), (t, u) => { const k = ease.cruise(u), x = lerp(-15, 3, k); return { pos: [x, 1.85, -18.3], look: [x + 4.5, 2.5, -12] }; }, { fov: 62 })
     // S8 push into the hero shop and up to the mezzanine
@@ -790,7 +790,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S9 high above as the courtyard is hollowed out and the shutters open
     .follow(T0(9), (t, u) => { const k = ease.cruise(u), a = lerp(-0.45, 0.4, k), R = lerp(20, 15, k); return { pos: [Math.sin(a) * R, lerp(40, 33, k), -Math.cos(a) * R], look: [0, 3, 1] }; }, { fov: 66 })
     // S10 front of the cutaway, at the first floor
-    .follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(78.5, 80.5, k), lerp(7.6, 6.9, k), lerp(-53, -50.5, k)], look: [lerp(80, 80.4, k), 6.0, -40] }; }, { fov: 60 })
+    .follow(T0(10), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(76.6, 81.8, k), lerp(8.6, 6.5, k), lerp(-53, -49.2, k)], look: [lerp(79, 80.6, k), lerp(5.6, 6.2, k), -40] }; }, { fov: 60 })
     // S11-S12 rise with the water carrier, then across the shrinking rooms
     .follow(T0(11), (t, u) => { const k = ease.cruise(u), cy = carrierPos(Math.min(t, T1(SN.water))).y; const yE = carrierPos(T1(SN.water)).y + 1.9; const y = t < T1(SN.water) ? cy + 1.9 : lerp(yE, LB[4] + 2.6, ease.inOut(clamp((t - T1(SN.water)) / D(SN.cheap)))); const x = lerp(87.4, 81.5, ease.inOut(clamp((t - T0(SN.cheap) + 0.4) / (D(SN.cheap) + 0.2)))); return { pos: [x, y - 0.9, -52.8 + 1.0 * k], look: [x - 1.0, y - 1.0, -41] }; }, { fov: 62 })
     // S13 crane up from the basin along the rope to Gus at the top window

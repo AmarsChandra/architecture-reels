@@ -1,0 +1,87 @@
+{
+ "slug": "woodbridge-tide-mill",
+ "title": "How Woodbridge Tide Mill was designed",
+ "sentences": [
+  {
+   "text": "Your brief: run a flour mill in Suffolk with no wind and no stream. Only the sea.",
+   "visual": "fast low swoop up the estuary past bobbing boats and mudflats toward an empty quay; NO WIND / NO STREAM labels"
+  },
+  {
+   "text": "So you start simple: a waterwheel standing right in the river.",
+   "visual": "a bare paddle wheel on a timber frame pops up in the river current and spins; PLAIN WHEEL? label"
+  },
+  {
+   "text": "Small problem. The tide runs in, then out, and in between it just stops.",
+   "visual": "flow arrows sweep one way, slow, vanish; the wheel slows to a halt and creeps backwards; SLACK WATER label"
+  },
+  {
+   "text": "Here's the twist. You dig a big pond behind the mill, about seven acres of it.",
+   "visual": "the grass behind the quay sinks away into a wide empty basin; mill building pops up on the quay; 7 ACRES label"
+  },
+  {
+   "text": "As the tide rises, sea water pushes through a one-way gate and fills the pond.",
+   "visual": "river level rises, a wooden flap gate in the pond wall swings open, water pours in and the pond fills; RISING TIDE label"
+  },
+  {
+   "text": "When the tide turns, the pond pushes back and swings the gate shut by itself.",
+   "visual": "river begins to drop; the flap gate swings shut with a thud; GATE SHUTS label"
+  },
+  {
+   "text": "Now the river drains away, but your pond stays full, like a giant battery.",
+   "visual": "side cut-away: the river level falls to mudflats while the pond stays brim full; STORED WATER label"
+  },
+  {
+   "text": "Trouble is, a wheel needs a drop, so you wait until the river falls well below the pond.",
+   "visual": "cut-away with a height gauge between pond level and falling river level; the gap grows; THE DROP label"
+  },
+  {
+   "text": "Open the sluice, and the trapped water rushes under an oak wheel about five metres across.",
+   "visual": "sluice board lifts, water runs down the race under the big wooden wheel, which starts turning; 5 M WHEEL label"
+  },
+  {
+   "text": "The wheel turns the millstones, and you grind for about four hours per tide.",
+   "visual": "inside: gears and a pair of millstones spinning, flour sacks filling; 4 HOURS PER TIDE label"
+  },
+  {
+   "text": "But the tide comes back about fifty minutes later every single day.",
+   "visual": "a big tide dial on the quay wall, the high-tide marker creeping round; +50 MIN A DAY label"
+  },
+  {
+   "text": "So your hours drift round the clock, and the miller often grinds at night.",
+   "visual": "sky darkens to night, mill windows glow, the wheel turning under moonlight, lantern swinging; NIGHT SHIFT label"
+  },
+  {
+   "text": "Meanwhile, Gus takes a job as doorman at the sea gate, bowing in every wave.",
+   "visual": "Gus in a little doorman cap holds the flap gate with one wing, bowing as the tide pours in"
+  },
+  {
+   "text": "Then the gate swings shut on its own. Turns out it never needed him.",
+   "visual": "the gate closes on its own beside him, Gus stares at the hinge; bubble Replaced by a hinge?!"
+  },
+  {
+   "text": "Now the fun part. A mill has stood on this spot since at least eleven seventy.",
+   "visual": "timeline: ghost earlier mills flicker on the quay; SINCE 1170 label"
+  },
+  {
+   "text": "This building, the fourth on the site, went up in seventeen ninety-three.",
+   "visual": "the white weatherboarded mill with its tall mansard roof rises storey by storey; 1793 label"
+  },
+  {
+   "text": "Later the big pond became a marina, so a half-acre pond now feeds the wheel.",
+   "visual": "pontoons and yachts pop into the old pond, a new wall rings off a small pond beside the mill; MARINA / ½ ACRE POND labels"
+  },
+  {
+   "text": "For the grand finale: it's one of the very few tide mills still grinding flour today.",
+   "visual": "camera rises past the turning wheel up the white facade to the hoist gable; STILL GRINDING label"
+  },
+  {
+   "text": "And that, my friend, is how you design Woodbridge Tide Mill in Suffolk.",
+   "visual": "golden hour sweep over the estuary and quay, title WOODBRIDGE TIDE MILL"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a quay bollard, three-quarter view, camera gliding toward him with the mill behind; Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

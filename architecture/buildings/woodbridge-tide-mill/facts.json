@@ -1,0 +1,89 @@
+{
+ "building": "Woodbridge Tide Mill",
+ "city": "Woodbridge, Suffolk, England (on the tidal River Deben)",
+ "architect": "not named in narration",
+ "year": "current building 1793; mill recorded on the site by 1170",
+ "facts": [
+  {
+   "claim": "Problem: no wind or upland stream needed; the mill is powered by the tide of the tidal River Deben",
+   "source": "https://issuu.com/thebridgemarketing/docs/woodbridge_tide_mill_guide_-_2024 ; https://heritage.suffolk.gov.uk/Monument/MXS19633"
+  },
+  {
+   "claim": "Tides run in and out twice a day (two high and two low tides per lunar day on this coast); between them the flow goes slack",
+   "value": 2,
+   "source": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html"
+  },
+  {
+   "claim": "Solution: a large mill pond behind the mill stores tide water. The original mill pond was about 7 acres (Wikipedia) or 7.5 acres (museum guide); spoken as 'about seven acres'",
+   "value": 7,
+   "source": "https://en.wikipedia.org/wiki/Woodbridge_Tide_Mill ; https://issuu.com/thebridgemarketing/docs/woodbridge_tide_mill_guide_-_2024"
+  },
+  {
+   "claim": "Original mill pond 7.5 acres per the museum guide (not spoken; supports the 'about seven' hedge)",
+   "value": 7.5,
+   "source": "https://issuu.com/thebridgemarketing/docs/woodbridge_tide_mill_guide_-_2024"
+  },
+  {
+   "claim": "As the tide comes in, it enters the millpond through a one-way valve (gate); the trapped water is released under the wheel after the tide has fallen",
+   "source": "https://issuu.com/thebridgemarketing/docs/woodbridge_tide_mill_guide_-_2024"
+  },
+  {
+   "claim": "The miller waited until the tide had fallen below the mill race before he could start milling",
+   "source": "https://issuu.com/thebridgemarketing/docs/woodbridge_tide_mill_guide_-_2024"
+  },
+  {
+   "claim": "The waterwheel is an undershot wheel of English oak, about 5 m (18 ft) in diameter (new wheel fitted in the 2011-12 restoration). Spoken as 'about five metres across'",
+   "value": 5,
+   "source": "https://issuu.com/thebridgemarketing/docs/woodbridge_tide_mill_guide_-_2024 ; https://spab.org.uk/mills/visit-a-mill/17511"
+  },
+  {
+   "claim": "The wheel drives millstones (four pairs of millstones)",
+   "value": 4,
+   "source": "https://spab.org.uk/mills/visit-a-mill/17511"
+  },
+  {
+   "claim": "Milling time per tide: about four hours around half tide, then a wait of about eight hours (1951 documentary 'The Tide Miller'); the museum guide gives about two to two and a half hours either side of low tide. Spoken as 'about four hours per tide'",
+   "value": 4,
+   "source": "https://eafa.org.uk/work/?id=1669 ; https://issuu.com/thebridgemarketing/docs/woodbridge_tide_mill_guide_-_2024"
+  },
+  {
+   "claim": "Tides come about 50 minutes later each day (the lunar day is about 24 h 50 min)",
+   "value": 50,
+   "source": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html"
+  },
+  {
+   "claim": "The miller's hours of work were dictated by the tides, and night milling was common in the past",
+   "source": "https://woodbridgetidemill.org.uk/wp-content/uploads/sites/21/2020/01/80-Jan2020editopt.pdf"
+  },
+  {
+   "claim": "A mill has stood on the site by the River Deben since before 1170 (first record)",
+   "value": 1170,
+   "source": "https://issuu.com/thebridgemarketing/docs/woodbridge_tide_mill_guide_-_2024 ; https://en.wikipedia.org/wiki/Woodbridge_Tide_Mill"
+  },
+  {
+   "claim": "The current mill was built in 1793 and is the fourth mill on the site",
+   "value": 1793,
+   "source": "https://issuu.com/thebridgemarketing/docs/woodbridge_tide_mill_guide_-_2024 ; https://heritage.suffolk.gov.uk/Monument/MXS19633"
+  },
+  {
+   "claim": "Fourth mill on the site",
+   "value": 4,
+   "source": "https://issuu.com/thebridgemarketing/docs/woodbridge_tide_mill_guide_-_2024"
+  },
+  {
+   "claim": "The original mill pond became the town's marina (altered and in use as a marina by 1965); a smaller pond of roughly half an acre was built in the 1980s and now holds the water for the wheel",
+   "value": 0.5,
+   "source": "https://en.wikipedia.org/wiki/Woodbridge_Tide_Mill ; https://heritage.suffolk.gov.uk/Monument/MXS19633 ; https://issuu.com/thebridgemarketing/docs/woodbridge_tide_mill_guide_-_2024"
+  },
+  {
+   "claim": "Spoken 'half an acre' (0.5 acre)",
+   "value": 1,
+   "derived": true,
+   "source": "'half an acre' = 1/2; see entry above"
+  },
+  {
+   "claim": "Restored and re-opened in 2012 as a working mill; described as one of very few working tide mills in the UK regularly grinding wheat into wholemeal flour (sources differ between 'only' and 'second', so spoken as 'one of the very few')",
+   "source": "https://en.wikipedia.org/wiki/Woodbridge_Tide_Mill ; https://en.wikipedia.org/wiki/Tide_mill ; https://www.greatbritishlife.co.uk/magazines/suffolk/22611874.see-woodbridges-tide-mill-living-museum/"
+  }
+ ]
+}

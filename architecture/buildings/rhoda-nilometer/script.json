@@ -1,0 +1,81 @@
+{
+ "slug": "rhoda-nilometer",
+ "title": "How the Rhoda Nilometer was designed",
+ "sentences": [
+  {
+   "text": "Your brief: on an island in Cairo, measure the Nile so officials can predict the harvest.",
+   "visual": "fast low skim along the river between sailing boats toward a palm-lined island; MEASURE THE NILE label then HARVEST? label"
+  },
+  {
+   "text": "Before the river was controlled, one yearly flood decided whether anything grew.",
+   "visual": "river rises over flat fields beside the bank, then drops back and green crops sprout; YEARLY FLOOD label"
+  },
+  {
+   "text": "So you start simple: a marked post standing right out in the river.",
+   "visual": "a striped measuring post pops up out of the water near the bank; MARKED POST? label"
+  },
+  {
+   "text": "Small problem. The current and the waves make the water jump, so nobody can read it.",
+   "visual": "close on the post as waves slosh up and down its marks; CAN'T READ IT label"
+  },
+  {
+   "text": "Easy fix. Dig a square, stone-lined pit beside the river, reportedly about thirteen metres deep.",
+   "visual": "looking down, a square stone pit sinks into the island beside the river; ≈ 13 M DEEP label"
+  },
+  {
+   "text": "Then the clever bit: three tunnels let the river in, so the level inside matches it, but calm.",
+   "visual": "cutaway section: three tunnels at different heights glow, water flows from the choppy river into the pit and rises to the same level, flat and still; 3 TUNNELS + SAME LEVEL, CALM labels"
+  },
+  {
+   "text": "In the middle, you stand an eight-sided marble column, marked in nineteen cubits.",
+   "visual": "camera rises beside the octagonal column as cubit marks tick on; 19 CUBITS label"
+  },
+  {
+   "text": "Trouble is, the lowest marks sit far down, so stairs wind around the walls to reach every one.",
+   "visual": "steps pop out of the walls one after another, spiralling down the pit; camera follows them down; STAIRS label"
+  },
+  {
+   "text": "Now the fun part. At flood time, one reading on that column becomes a forecast.",
+   "visual": "close on the column as calm water climbs the marks; READING = FORECAST label"
+  },
+  {
+   "text": "Too low, and the fields stay dry, which means a year of bad harvests.",
+   "visual": "big gauge dial needle swings into the low zone, the fields behind stay brown and dry; TOO LOW label"
+  },
+  {
+   "text": "Too high, and the water spills over the fields and swamps the villages.",
+   "visual": "needle swings into the high zone, the river spreads over the fields and up the house walls; TOO HIGH label"
+  },
+  {
+   "text": "But around sixteen cubits is just right: a good harvest, and officials set the tax to match.",
+   "visual": "needle settles in the green zone, fields turn green with crops; ≈ 16 CUBITS = JUST RIGHT label, TAX SET label"
+  },
+  {
+   "text": "Meanwhile, Gus finds the calmest water in Cairo and skips a pebble across it.",
+   "visual": "Gus on a step low in the pit flicks a flat pebble; it skips across the still water with little ripple rings"
+  },
+  {
+   "text": "It circles the column, slips out through a tunnel, and keeps skipping across the whole Nile.",
+   "visual": "the pebble loops the column, ducks into a tunnel mouth, then pops out of the bank and skips on across the river past a sailing boat; Gus bubble Keep going!"
+  },
+  {
+   "text": "Here's the twist. Today the river is controlled upstream, so the tunnels are sealed and the pit stays dry.",
+   "visual": "looking down into the pit, the water drains away, stone plugs slide into the tunnel mouths; SEALED + DRY labels"
+  },
+  {
+   "text": "For the grand finale: a pointed roof over a pit first built around the year eight hundred and sixty-one.",
+   "visual": "walls and a pointed conical roof rise over the pit; camera climbs to the roof tip; ≈ AD 861 label",
+   "say": "For the grand finale: a pointed roof over a pit first built around the year eight hundred and sixty-one."
+  },
+  {
+   "text": "And that, my friend, is how you design the Rhoda Nilometer in Cairo.",
+   "visual": "golden hour sweep around the pavilion on the island tip, river and palms, title RHODA NILOMETER",
+   "say": "And that, my friend, is how you design the Roda Nye-lommeter in Cairo."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the river wall by the pavilion, three-quarter view, camera gliding toward him, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}
