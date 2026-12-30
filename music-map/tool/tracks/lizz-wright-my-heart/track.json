@@ -1,0 +1,23 @@
+{
+  "title": "My Heart",
+  "artist": "Lizz Wright",
+  "label": "Verve",
+  "year": "2003",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/912613",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2008-01-01",
+  "target": [
+    6612,
+    1046
+  ]
+}
