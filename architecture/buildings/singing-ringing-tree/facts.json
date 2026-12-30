@@ -1,0 +1,59 @@
+{
+ "building": "Singing Ringing Tree",
+ "city": "Burnley, Lancashire, England (Crown Point, on the Pennine hills above the town)",
+ "architect": "not named in narration",
+ "year": 2006,
+ "facts": [
+  {
+   "claim": "A wind-powered sound sculpture on a hilltop (Crown Point) in the Pennines overlooking Burnley, Lancashire",
+   "source": "https://en.wikipedia.org/wiki/Singing_Ringing_Tree_(sculpture) ; https://www.visitlancashire.com/business-directory/singing-ringing-tree-panopticon"
+  },
+  {
+   "claim": "Brief: one of a series of landmark sculptures (Panopticons) placed on hilltops around East Lancashire; spoken only generically as a landmark for a windy hilltop",
+   "source": "https://www.visitlancashire.com/business-directory/singing-ringing-tree-panopticon ; https://www.creativetourist.com/venue/panopticon"
+  },
+  {
+   "claim": "Made of stacked galvanised steel pipes; the form resembles a tree bent by the wind",
+   "source": "https://www.geograph.org.uk/photo/3346284 ; https://www.atlasobscura.com/places/singing-ringing-tree ; https://www.e-architect.com/england/singing-ringing-tree-burnley-lancashire"
+  },
+  {
+   "claim": "Sound principle: wind passing across the open end of a pipe makes the air column inside resonate, like blowing across the top of a bottle (aeolian / edge-tone resonance)",
+   "source": "https://classicfm.com/discover-music/eerie-aeolian-harp-singing-ringing-tree ; https://en.wikipedia.org/wiki/Singing_Ringing_Tree_(sculpture)"
+  },
+  {
+   "claim": "Pipes are cut to different lengths; pitch varies with pipe length (longer pipe = lower note)",
+   "source": "https://www.atlasobscura.com/places/singing-ringing-tree ; https://www.geograph.org.uk/photo/3346284"
+  },
+  {
+   "claim": "Pipes were tuned by cutting holes / narrow slits into the underside of selected pipes",
+   "source": "https://www.geograph.org.uk/photo/3346284 ; https://www.atlasobscura.com/places/singing-ringing-tree"
+  },
+  {
+   "claim": "Pipes are stacked in layers (rings); each layer is rotated relative to the one below, so the structure responds to wind from changing directions and spirals upward",
+   "source": "https://en.wikipedia.org/wiki/Singing_Ringing_Tree_(sculpture) ; https://interlude.hk/singing-in-the-wind-art/"
+  },
+  {
+   "claim": "As wind passes pipes of different lengths it plays shifting chords; the sound is described as an eerie, almost choral sound covering several octaves that changes with the wind",
+   "source": "https://en.wikipedia.org/wiki/Singing_Ringing_Tree_(sculpture) ; https://classicfm.com/discover-music/eerie-aeolian-harp-singing-ringing-tree"
+  },
+  {
+   "claim": "Galvanised steel chosen for durability on an exposed site",
+   "source": "https://www.newsteelconstruction.com/wp/ssda-2008-the-singing-ringing-tree-burnley/"
+  },
+  {
+   "claim": "Height about 3 m (Wikipedia, Geograph, Atlas Obscura). Note: one catalogue record lists about 4 m; spoken as 'about three metres'",
+   "value": 3,
+   "source": "https://en.wikipedia.com/wiki/Singing_Ringing_Tree,_Burnley ; https://www.geograph.org.uk/photo/3346284 ; https://www.atlasobscura.com/places/singing-ringing-tree"
+  },
+  {
+   "claim": "Completed and launched in December 2006 (launch 14 December 2006)",
+   "value": 2006,
+   "source": "https://en.wikipedia.com/wiki/Singing_Ringing_Tree,_Burnley ; https://recyclenation.com/2010/05/windpowered-singing-tree-sculpture-enchants-surroundings/"
+  },
+  {
+   "claim": "Won a RIBA National Award in 2007 (not spoken)",
+   "value": 2007,
+   "source": "https://www.bdonline.co.uk/tonkin-lius-tree-leads-award-list/3095345.article ; https://www.e-architect.com/awards/riba-awards-2007"
+  }
+ ]
+}

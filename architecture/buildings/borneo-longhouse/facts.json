@@ -1,0 +1,27 @@
+{
+ "building": "The Borneo longhouse (e.g. Iban longhouses of Sarawak and West Kalimantan)",
+ "city": "Sarawak, Borneo",
+ "architect": "Vernacular; built by the communities who live in them",
+ "year": null,
+ "facts": [
+  {"claim": "Longhouses are generally a single row of family apartments (bilik), built beside and parallel to a river, facing the water", "source": "https://press-files.anu.edu.au/downloads/press/p129191/pdf/ch0427.pdf"},
+  {"claim": "Raised on stilts/posts; in Borneo stilts lift the house above flood level near big rivers and protect against wild animals", "source": "https://ijeas.untan.ac.id/index.php/home/article/download/gapor_et_al_v2n1/20/689"},
+  {"claim": "The Sungai Utik Iban longhouse stands on stilts about two metres above the ground", "value": 2, "source": "https://www.kompas.id/baca/english/2018/08/18/a-full-life-in-the-longhouse"},
+  {"claim": "The ground level under a longhouse is not lived in; it is left as storage and shelter for domestic animals; cooling air circulates under the raised floor", "source": "https://en.wikipedia.org/wiki/Longhouse"},
+  {"claim": "Built of hardwood: belian (Borneo ironwood) is the preferred wood for the piles; bamboo, nibong and palm-leaf thatch (attap) are traditional materials", "source": "https://folklife-media.si.edu/docs/festival/program-book-articles/FESTBK1991_14.pdf"},
+  {"claim": "Older longhouse roofs were sloping thatched attap (palm-leaf thatch); some now zinc", "source": "https://collections.maa.cam.ac.uk/photographs/395183"},
+  {"claim": "The word bilik means both the family apartment and the family that lives in it; each bilik has its own door onto the gallery, and longhouse size is counted in doors", "source": "https://press-files.anu.edu.au/downloads/press/p129191/pdf/ch0427.pdf"},
+  {"claim": "The ruai is a covered communal gallery running the length of the house where people do craft work, socialise and meet; evening conversation there is a daily habit", "source": "https://habitatio.epitesz.bme.hu/en/portfolio/iban-longhouse/"},
+  {"claim": "The tanju is an open, uncovered platform where padi (rice) and clothes are dried", "source": "https://ehrafworldcultures.yale.edu/cultures/oc06/summary"},
+  {"claim": "A longhouse is entered by climbing a notched log ladder to the open platform", "source": "https://ehrafworldcultures.yale.edu/cultures/oc06/summary"},
+  {"claim": "In the past, access to the gallery was by removable notched logs, for security", "source": "https://press-files.anu.edu.au/downloads/press/p129191/pdf/ch0228.pdf"},
+  {"claim": "As families grow, longhouses can be extended by adding new compartments; a house might be lengthened over time", "source": "https://en.wikipedia.org/wiki/Longhouse"},
+  {"claim": "Sungai Utik longhouse (West Kalimantan, Iban) is about 214 m long, with 28 bilik doors", "value": 214, "source": "https://www.kompas.id/baca/english/2018/08/18/a-full-life-in-the-longhouse"},
+  {"claim": "Sungai Utik is 214 m long (second source)", "value": 214, "source": "https://www.goodnewsfromindonesia.id/2022/12/18/peran-rumah-panjang-penjaga-solidaritas-dan-keharmonisan-masyarakat-dayak"},
+  {"claim": "Spoken as 'more than two hundred metres' (214 m rounded down)", "value": 200, "derived": true, "source": "derived"},
+  {"claim": "A longhouse may hold as many as 80 families (about 500 residents) in a house about 300 m long", "value": 80, "source": "https://ehrafworldcultures.yale.edu/cultures/oc06/summary"},
+  {"claim": "Annah Rais (Bidayuh) longhouse has about 80 doors / 80 families", "value": 80, "source": "https://budayaw.com/?p=878"},
+  {"claim": "Many longhouses are still lived in; newer ones are often built of concrete with metal (zinc) roofs, but the ruai remains the heart of longhouse life", "source": "https://bernama.com/en/general/news.php?id=2650746"}
+ ],
+ "dropped": "Uma Ukit 93 doors (sources disagree: 93 vs 79 households) and any 'longest longhouse' record: not spoken. Pulling the ladder up specifically at night: unconfirmed, script only says it could be lifted away. Pigs/chickens by name under the house: not spoken (sources say domestic animals)."
+}

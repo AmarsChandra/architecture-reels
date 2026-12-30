@@ -1,6 +1,6 @@
 # All videos
 
-559 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+560 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -502,6 +502,7 @@
 | [Three Gorges Ship Lift](videos/three-gorges-ship-lift.mp4) | Yichang (Sandouping, Yiling District), Hubei, China | trial operation began September 2016 (not spoken) | 77 s | [source](buildings/three-gorges-ship-lift/) |
 | [Tianjin Binhai Library](videos/tianjin-binhai-library.mp4) | Tianjin | 2017 | 75 s | [source](buildings/tianjin-binhai-library/) |
 | [Tianzi Hotel](videos/tianzi-hotel.mp4) | Langfang (Yanjiao area), Hebei, China | 2000 | 74 s | [source](buildings/tianzi-hotel/) |
+| [Tietgen Dormitory (Tietgenkollegiet)](videos/tietgen-dormitory.mp4) | Copenhagen | 2006 | 81 s | [source](buildings/tietgen-dormitory/) |
 | [Tirpitz Museum](videos/tirpitz-museum.mp4) | Blåvand |  | 81 s | [source](buildings/tirpitz-museum/) |
 | [Tokyo Bay Aqua-Line (Trans-Tokyo Bay Highway)](videos/tokyo-bay-aqua-line.mp4) | Tokyo Bay, Japan (Kawasaki to Kisarazu) | 1997 | 80 s | [source](buildings/tokyo-bay-aqua-line/) |
 | [Tokyo Skytree](videos/tokyo-skytree.mp4) | Tokyo, Japan | 2012 | 70 s | [source](buildings/tokyo-skytree/) |
