@@ -1,0 +1,25 @@
+{
+  "title": "Que Sera",
+  "artist": "Wax Tailor",
+  "label": "Lab'oratoire",
+  "year": "2005",
+  "genre": "Downtempo",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1061437412",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro",
+    "Chill Out/Trip-Hop/Lounge",
+    "Dance"
+  ],
+  "_deezer_release_date": "2006-04-28",
+  "target": [
+    4587,
+    2458
+  ]
+}
