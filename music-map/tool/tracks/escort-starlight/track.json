@@ -1,0 +1,24 @@
+{
+  "title": "Starlight",
+  "artist": "Escort",
+  "label": "Escort",
+  "year": "2011",
+  "genre": "Funk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/64976833",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro",
+    "Disco"
+  ],
+  "_deezer_release_date": "2011-11-14",
+  "target": [
+    2840,
+    1268
+  ]
+}
