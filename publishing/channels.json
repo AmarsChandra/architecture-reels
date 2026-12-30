@@ -3,7 +3,11 @@
   "source_ref": "claude/reels-factory",
   "state_branch": "youtube-publishing-state",
   "timezone": "America/New_York",
-  "daily_slots": ["09:00", "14:00", "19:00"],
+  "daily_slots": [
+    "09:00",
+    "14:00",
+    "19:00"
+  ],
   "horizon_days": 3,
   "max_uploads_per_run": 12,
   "channels": {
@@ -14,16 +18,18 @@
       "video_prefix": "architecture/videos/",
       "category_id": "27",
       "made_for_kids": null,
-      "default_description": "Architecture explained with Gus the pigeon. #architecture #engineering #Shorts"
+      "default_description": "Architecture explained with Gus the pigeon. #architecture #engineering #Shorts",
+      "channel_url": "https://www.youtube.com/@GusArchitecture"
     },
     "music-map": {
       "enabled": false,
-      "channel_id": "",
+      "channel_id": "UCb3aMCsyHU26-320pHs7lhg",
       "token_env": "YOUTUBE_MUSIC_MAP_TOKEN",
       "video_prefix": "music-map/videos/",
       "category_id": "10",
       "made_for_kids": null,
-      "default_description": "Discover music by navigating the music map. #musicdiscovery #Shorts"
+      "default_description": "Discover music by navigating the music map. #musicdiscovery #Shorts",
+      "channel_url": "https://www.youtube.com/channel/UCb3aMCsyHU26-320pHs7lhg"
     },
     "music-samples": {
       "enabled": false,
