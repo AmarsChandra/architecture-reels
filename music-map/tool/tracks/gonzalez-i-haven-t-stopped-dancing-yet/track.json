@@ -1,0 +1,24 @@
+{
+  "title": "I Haven't Stopped Dancing Yet",
+  "artist": "Gonzalez",
+  "label": "Sidewalk",
+  "year": "1979",
+  "genre": "Disco",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1432336",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B",
+    "Soul & Funk"
+  ],
+  "_deezer_release_date": "2007-07-24",
+  "target": [
+    3992,
+    2348
+  ]
+}
