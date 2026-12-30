@@ -1,0 +1,23 @@
+{
+  "title": "Your Love",
+  "artist": "The Outfield",
+  "label": "Columbia",
+  "year": "1985",
+  "genre": "New Wave",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2141902597",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1994-11-28",
+  "target": [
+    2123,
+    2509
+  ]
+}
