@@ -22,7 +22,8 @@
       "channel_url": "https://www.youtube.com/@GusArchitecture",
       "title_source": "building",
       "building_title_overrides": {
-        "ndsm-shipyard-crane": "NDSM Shipyard Crane"
+        "ndsm-shipyard-crane": "NDSM Shipyard Crane",
+        "abu-simbel-relocation": "Abu Simbel Temples"
       }
     },
     "music-map": {
