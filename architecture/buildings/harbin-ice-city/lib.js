@@ -102,3 +102,4 @@ export function particleCloud(parent, n, colors, seed = 3, geo = new THREE.BoxGe
   };
   return m;
 }
+export function sit(v, dy = -0.38) { v.userData.legs.forEach(l => (l.rotation.z = Math.PI / 2)); v.userData.body.position.y = dy; }
