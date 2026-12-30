@@ -88,7 +88,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const pTex = calmWaterTex(9, '#6c9aa6'); pTex.repeat.set(22, 19);
   const pondMat = new THREE.MeshStandardMaterial({ map: pTex, color: 0xb8d0d2, roughness: 0.45, metalness: 0.08 });
   const smallWTex = calmWaterTex(12); smallWTex.repeat.set(1, 2);
-  const smallWMat = new THREE.MeshStandardMaterial({ map: smallWTex, color: 0xb8d0d2, roughness: 0.45, metalness: 0.08 });
+  const smallWMat = new THREE.MeshStandardMaterial({ map: smallWTex, color: 0xb8d0d2, roughness: 0.95, metalness: 0 });
   const mudTex = canvasTex(128, 128, (g, w, h) => { const r = rnd(21); g.fillStyle = '#8a7e68'; g.fillRect(0, 0, w, h); for (let n = 0; n < 300; n++) { g.fillStyle = r() > 0.5 ? 'rgba(60,50,40,0.12)' : 'rgba(200,190,170,0.10)'; g.fillRect(r() * w, r() * h, 3 + r() * 8, 1 + r() * 2); } });
   mudTex.repeat.set(300, 20);
   const mudMat = new THREE.MeshStandardMaterial({ map: mudTex, roughness: 0.95 });
@@ -282,6 +282,11 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     });
     [trM, crM].forEach(m => { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; if (m.instanceColor) m.instanceColor.needsUpdate = true; scene.add(m); });
   }
+  { // clouds
+    const rc = rng(303), list = [];
+    for (let n = 0; n < 46; n++) { const a = rc() * Math.PI * 2, R = 280 + rc() * 520, cx = Math.cos(a) * R, cz = Math.sin(a) * R, cy = 80 + rc() * 110, sz = 14 + rc() * 16;
+      for (let k = 0; k < 5; k++) list.push({ p: [cx + (k - 2) * sz * 0.9 + rc() * 6, cy + rc() * sz * 0.4, cz + rc() * 10], s: [sz * (0.8 + rc() * 0.6), sz * (0.5 + rc() * 0.3), sz * (0.7 + rc() * 0.4)], c: rc() > 0.4 ? 0xffffff : 0xe8eef4 }); }
+    const cm = instBoxes(scene, new THREE.MeshLambertMaterial({ fog: false, flatShading: true, emissive: 0x9aa8b8, emissiveIntensity: 0.35 }), list, false, new THREE.IcosahedronGeometry(1, 0)); cm.receiveShadow = false; }
   const hillMat = new THREE.MeshStandardMaterial({ color: 0x7f9c78, roughness: 1, flatShading: true });
   const rHl = rng(91);
   for (let n = 0; n < 12; n++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), hillMat); m.scale.set(300 + rHl() * 260, 50 + rHl() * 40, 160 + rHl() * 100); m.position.set(-2000 + n * 360, -10, -900 - rHl() * 200); scene.add(m); }
@@ -366,9 +371,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const nightSky = (() => { const c = document.createElement('canvas'); c.width = 2; c.height = 512; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#0d1630'); gr.addColorStop(0.6, '#2a3a62'); gr.addColorStop(1, '#3a4a72'); g.fillStyle = gr; g.fillRect(0, 0, 2, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
 
   // ---------------- flow particles ----------------
-  const NP = 160;
+  const NP = 300;
   const dashMat = new THREE.MeshBasicMaterial({ color: 0xeef8fa, transparent: true, opacity: 0.55, depthWrite: false });
-  const flowIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.04, 0.9), dashMat, NP); flowIM.frustumCulled = false; scene.add(flowIM);
+  const flowIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.04, 1.1), dashMat, NP); flowIM.frustumCulled = false; scene.add(flowIM);
   const rP = rng(61), parts = []; for (let i = 0; i < NP; i++) parts.push({ a: rP(), b: rP(), c: rP(), ph: rP() });
   const ZERO = new THREE.Matrix4().makeScale(0, 0, 0), _o = new THREE.Object3D();
 
@@ -590,14 +595,14 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
   const cat = pts => new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal');
   const dir = withFollow(new Director(camera, { push: 0.08, drift: 0.1 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.5 : 1.5, hk = t < T0(1) ? 1.9 : 1; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.09 * Math.sin(t * 3.4)); cam.updateMatrixWorld(); });
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.5 : 2.2, hk = t < T0(1) ? 1.9 : 1; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.09 * Math.sin(t * 3.4)); cam.updateMatrixWorld(); });
   dir.post.push((t, cam) => hud.forEach(h => {
     const vis = t >= h.a && t < h.b;
     if (!vis) { h.s.visible = false; return; }
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
-  const hookPos = cat([[-175, 2.0, -11.2], [-120, 2.0, -11.0], [-70, 2.2, -11.2], [-40, 3.2, -12.5], [-22, 6, -16], [-8, 9, -20]]);
-  const hookLook = cat([[-160, -0.6, -10], [-105, -0.6, -10], [-55, 0.2, -8], [-25, 1.5, -3], [-5, 2.2, 4], [5, 2.5, 14]]);
+  const hookPos = cat([[-175, 1.8, -9.9], [-120, 1.8, -9.9], [-58, 2.0, -10.2], [-34, 3.4, -12.5], [-22, 6, -16], [-8, 9, -20]]);
+  const hookLook = cat([[-162, -1.6, -7.6], [-107, -1.6, -7.6], [-57, -0.6, -7.4], [-25, 1.5, -3], [-5, 2.2, 4], [5, 2.5, 14]]);
   dir
     // S0 hook: skim low between the moored boats toward the empty quay
     .follow(T0(0), (t, u) => { const k = ease.cruise(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 74 })
@@ -651,6 +656,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (!m || capSet.has(m) || o.userData.noClip) return; m.clippingPlanes = [CUT]; m.clipShadows = true; });
   });
 
+  { scene.updateMatrixWorld(true); const bb = new THREE.Box3(); scene.children.forEach((o, i) => { if (o.isLight || o.isSprite) return; bb.setFromObject(o); if (bb.min.x < CX && bb.max.x > CX) console.error('SPAN', i, o.type, o.isInstancedMesh ? 'inst' : '', (o.geometry && o.geometry.type) || '', bb.min.toArray().map(v => v.toFixed(0)).join(','), bb.max.toArray().map(v => v.toFixed(0)).join(',')); }); }
+  // meshes lying wholly east of the cut are simply hidden in cut-away shots
+  const eastOnly = []; { scene.updateMatrixWorld(true); const bb = new THREE.Box3(); scene.children.forEach(o => { if (o === caps || o.isSprite || o.isInstancedMesh || !o.isMesh) return; bb.setFromObject(o); if (bb.min.x > CX + 0.01) eastOnly.push(o); }); }
+  on(t => { const c = cutMode(t); eastOnly.forEach(o => { if (c) { if (o.visible) { o.userData.cutHid = true; o.visible = false; } } else if (o.userData.cutHid) { o.userData.cutHid = false; o.visible = true; } }); });
   // ---------------- camera safety check ----------------
   const blocked = (p, t) => {
     const cut = cutMode(t);

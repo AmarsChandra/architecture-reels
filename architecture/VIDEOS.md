@@ -1,6 +1,6 @@
 # All videos
 
-572 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+574 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -379,6 +379,7 @@
 | [Oriental Pearl Tower](videos/oriental-pearl-tower.mp4) | Shanghai | 1994 | 73 s | [source](buildings/oriental-pearl-tower/) |
 | [Oslo Opera House](videos/oslo-opera-house.mp4) | Oslo, Norway | 2008 | 73 s | [source](buildings/oslo-opera-house/) |
 | [Painted houses of the Royal Court of Tiébélé](videos/tiebele-painted-houses.mp4) | Tiébélé, Burkina Faso | 16th century onward | 79 s | [source](buildings/tiebele-painted-houses/) |
+| [Palace of Knossos](videos/palace-of-knossos.mp4) | Knossos, near Heraklion, Crete, Greece | -1900 | 79 s | [source](buildings/palace-of-knossos/) |
 | [Palace of Versailles (fountains and the Machine de Marly)](videos/versailles.mp4) | Versailles (near Paris) | 1684 | 78 s | [source](buildings/versailles/) |
 | [Palace of Westminster](videos/palace-of-westminster.mp4) | London, United Kingdom | 1859 | 73 s | [source](buildings/palace-of-westminster/) |
 | [Palacio de Bellas Artes](videos/bellas-artes-sinking-palace.mp4) | Mexico City | 1934 | 80 s | [source](buildings/bellas-artes-sinking-palace/) |
@@ -435,6 +436,7 @@
 | [Robot Building (Bank of Asia headquarters, now UOB)](videos/robot-building.mp4) | Bangkok, Thailand | 1986 | 69 s | [source](buildings/robot-building/) |
 | [Rolex Learning Center](videos/rolex-learning-center.mp4) | Lausanne | 2010 | 80 s | [source](buildings/rolex-learning-center/) |
 | [The Rolling Bridge](videos/rolling-bridge.mp4) | London (Paddington Basin) | 2004 | 75 s | [source](buildings/rolling-bridge/) |
+| [Roman insula (apartment block), as preserved at Ostia: the Casa di Diana (House of Diana)](videos/roman-insula-ostia.mp4) | Ostia Antica, Rome's ancient port town at the mouth of the Tiber, Italy | Casa di Diana: 2nd century AD (Hadrianic or Antonine, c. 150 AD; dating debated) | 80 s | [source](buildings/roman-insula-ostia/) |
 | [Royal Albert Hall](videos/royal-albert-hall.mp4) | London, United Kingdom | 1871 | 71 s | [source](buildings/royal-albert-hall/) |
 | [Royal Crescent](videos/royal-crescent-bath.mp4) | Bath, England | 1774 | 79 s | [source](buildings/royal-crescent-bath/) |
 | [Royal Saltworks at Arc-et-Senans](videos/royal-saltworks-arc-et-senans.mp4) | Arc-et-Senans | 1779 | 80 s | [source](buildings/royal-saltworks-arc-et-senans/) |
