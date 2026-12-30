@@ -70,13 +70,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- city (instanced, low contrast) ----------------
   const blocks = [];
   const rC = rng(23);
-  const clear = (x, z) => (Math.abs(x) < 75 && z > -100 && z < 70);
+  const clear = (x, z) => (Math.abs(x) < 95 && z > -100 && z < 95);
   for (let x = -1100; x < 1100; x += 34) for (let z = -76; z < 1100; z += 34) {
     if (rC() > 0.78) continue;
     const cx = x + rC() * 8, cz = z + rC() * 8;
     if (clear(cx, cz)) continue;
-    const near = Math.hypot(cx, cz) < 300;
-    const h = 18 + Math.pow(rC(), 2.0) * (near ? 190 : 150) + (rC() < 0.05 ? 90 : 0);
+    const near = Math.hypot(cx, cz) < 450;
+    const h = 15 + Math.pow(rC(), 2.4) * (near ? 95 : 165) + (!near && rC() < 0.05 ? 70 : 0);
     const w = 16 + rC() * 12, d = 16 + rC() * 12;
     blocks.push({ x: cx, z: cz, w, d, h });
   }
@@ -192,7 +192,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     });
     finIM.instanceMatrix.needsUpdate = true;
   }
-  setFins(0);
+  setFins(0); let lastFinKey = 'none';
 
   // ---------------- wind streaks ----------------
   const streakMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, fog: false });
@@ -344,9 +344,10 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
 
   // bubbles
   const NB = 240;
-  const bubMat = new THREE.MeshStandardMaterial({ color: 0xdff6ff, transparent: true, opacity: 0.42, roughness: 0.05, metalness: 0.55, emissive: 0x2a3e52, depthWrite: false });
+  const bubMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, roughness: 0.05, metalness: 0.2, emissive: 0x6a7a8a, emissiveIntensity: 0.6, depthWrite: false });
   const bubIM = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), bubMat, NB); bubIM.frustumCulled = false; scene.add(bubIM); bubIM.visible = false;
-  const rBu = rng(31), bubs = []; for (let n = 0; n < NB; n++) bubs.push({ r1: rBu(), r2: rBu(), r3: rBu(), ph: rBu() * 6, v: 6 + rBu() * 5 });
+  const rBu = rng(31), bubs = []; for (let n = 0; n < NB; n++) bubs.push({ r1: rBu(), r2: rBu(), r3: rBu(), ph: rBu() * 6, v: 2.2 + rBu() * 2.6 });
+  { const c = new THREE.Color(); for (let n = 0; n < NB; n++) bubIM.setColorAt(n, c.set([0xbfefff, 0xffc8ef, 0xfff3b0, 0xc8ffd8, 0xd8c8ff][n % 5])); bubIM.instanceColor.needsUpdate = true; }
 
   // ---------------- HUD overlays ----------------
   const hud = [];
@@ -414,7 +415,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const GG = T0(SN.gag1), G2 = T0(SN.gag2);
   const gusPath = t => {                               // Gus in the opening during the gag (tower local = world, rot 0)
     const k = prog(t, GG + 0.1, D(SN.gag1) - 0.2, ease.inOut);
-    return V3(GO.x, GO.y, lerp(zf(GO.x, YI[0] - HO, 1) + 1.2, zb(GO.x, YI[0] - HO, 1) - 2.6, k));
+    return V3(GO.x, GO.y, lerp(zf(GO.x, YI[0] - HO, 1) + 1.2, 1.5, k));
   };
   on(t => {
     const gold = prog(t, T0(SN.reveal) - 0.3, 1.4);
@@ -444,7 +445,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     roofRotor.rotation.z = t < T0(SN.splat) ? t * 2.2 : T0(SN.splat) * 2.2 + (t - T0(SN.splat)) * 0.6;
     const tSpin = t < T0(SN.funnel) ? 1.5 : t < T0(SN.turbine) ? 1.5 + 2.5 * prog(t, T0(SN.funnel) + 1.5, 2.5) : 4.0;
     turbines.forEach((o, i) => { o.g.visible = hk > 0.3; o.rot.rotation.y = t * tSpin + i; });
-    if (t >= T0(SN.solar) - 0.1 && t < T0(SN.solar) + D(SN.solar) + 0.5) setFins(t);
+    { const fk = t < T0(SN.solar) ? 'none' : t < T0(SN.solar) + D(SN.solar) + 0.5 ? 'f' + t.toFixed(3) : 'all'; if (fk !== lastFinKey) { lastFinKey = fk; setFins(fk === 'all' ? 1e9 : t); } }
     finMat.emissiveIntensity = t >= T0(SN.solar) && t < T0(SN.office) ? 0.25 + 0.45 * Math.max(0, Math.sin(t * 5)) * prog(t, wn.solar - 0.3, 0.5) : 0.08;
     // power bars in the opening
     barGrp.visible = t >= T0(SN.power) - 0.05 && t < T0(SN.load);
@@ -512,7 +513,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
           const ts = G2 + 0.3 + (i / NB) * (T0(SN.zero) - G2 - 0.3) * 1.1, a = t - ts;
           if (a < 0 || a > 6) { bubIM.setMatrixAt(i, ZERO); return; }
           const r = 0.05 + Math.min(a, 0.5) * (0.35 + b.r3 * 0.6);
-          _o.position.set(R.x + (b.r1 - 0.5) * a * 3.2 + 0.25 * Math.sin(a * 3 + b.ph), R.y + (b.r2 - 0.35) * a * 1.6 + 0.2 * Math.sin(a * 2.2 + b.ph), R.z + a * b.v);
+          _o.position.set(R.x + (b.r1 - 0.5) * a * 1.6 + 0.25 * Math.sin(a * 3 + b.ph), R.y + (b.r2 - 0.35) * a * 1.6 + 0.2 * Math.sin(a * 2.2 + b.ph), R.z + a * b.v);
           _o.rotation.set(0, 0, 0); _o.scale.setScalar(r); _o.updateMatrix(); bubIM.setMatrixAt(i, _o.matrix);
         });
         bubIM.instanceMatrix.needsUpdate = true;
@@ -564,13 +565,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S9 low and wide: wind load arrows push, the tower leans, then air slips through and it straightens
     .follow(T0(9), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(200, 230, k), lerp(25, 55, k), lerp(-175, -90, k)], look: [0, lerp(140, 160, k), 0] }; }, { fov: 64 })
     // S10 climb close beside the front as the solar fins slide out
-    .follow(T0(10), (t, u) => { const k = ease.cruise(u), y = lerp(28, 92, k); return { pos: [lerp(46, 40, k), y, lerp(-52, -44, k)], look: [-6, y + 12, fr(y + 12) - 2] }; }, { fov: 64 })
+    .follow(T0(10), (t, u) => { const k = ease.cruise(u), y = lerp(28, 92, k); return { pos: [lerp(60, 50, k), y, lerp(-68, -58, k)], look: [-6, y + 14, fr(y + 14) - 2] }; }, { fov: 64 })
     // S11 inside an office: chilled ceilings
     .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-19, -9, k), OY + lerp(1.7, 1.5, k), lerp(9.5, 6.5, k)], look: [lerp(-4, 6, k), OY + lerp(3.0, 2.2, k), lerp(-2, -8, k)] }; }, { fov: 70 })
     // S12 low in the opening, backing away ahead of Gus as he waddles in with his wand
     .follow(T0(12), (t, u) => { const g = gusPath(t); return { pos: [GO.x + 0.9 + 0.4 * u, GO.y + lerp(0.9, 1.25, u), g.z + lerp(3.6, 3.0, u)], look: [GO.x - 0.2, GO.y + 0.75, g.z - 1.5] }; }, { fov: 58, push: 0, drift: 0 })
     // S13 outside the back of the opening: the bubbles stream past the camera over the city
-    .follow(T0(13), (t, u) => { const k = ease.cruise(u), g = gusPath(t); return { pos: [GO.x + lerp(3.2, 6.5, k), GO.y + lerp(0.4, -1.6, k), g.z + lerp(7.5, 12, k)], look: [GO.x + lerp(0.5, 1.5, k), GO.y + lerp(1.0, 1.4, k), g.z + lerp(0, 2.5, k)] }; }, { fov: 64 })
+    .follow(T0(13), (t, u) => { const k = ease.cruise(u), g = gusPath(t); return { pos: [GO.x + lerp(1.2, 1.5, k), GO.y + lerp(1.1, 1.6, k), g.z + lerp(3.3, 4.6, k)], look: [GO.x - lerp(0.1, 0.5, k), GO.y + lerp(0.9, 1.1, k), g.z - 1.0] }; }, { fov: 64 })
     // S14-S15 low across the plaza: the gauge stops short of zero, then the energy bars
     .follow(T0(14), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-40, 30, k), lerp(14, 24, k), lerp(-98, -112, k)], look: [lerp(-24, 8, k), lerp(19, 40, k), lerp(-62, -40, k)] }; }, { fov: 64 })
     // S16 rise up the finished tower to its curved crown

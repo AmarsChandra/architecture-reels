@@ -1,0 +1,75 @@
+{
+ "building": "London's Victorian sewer system and the Thames Embankment",
+ "city": "London, United Kingdom",
+ "architect": "Joseph Bazalgette (chief engineer, Metropolitan Board of Works); named once in narration as a historical person",
+ "year": 1875,
+ "facts": [
+  {
+   "claim": "Before the new system, London's sewers and drains emptied directly into the Thames; London was a city of millions",
+   "source": "https://londonmuseum.org.uk/collections/london-stories/great-stink-of-1858 ; https://londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/"
+  },
+  {
+   "claim": "In the hot summer (July and August) of 1858 the smell of untreated waste in the Thames became so bad the episode became known as the Great Stink",
+   "value": 1858,
+   "source": "https://en.wikipedia.org/wiki/Great_Stink ; https://londonmuseum.org.uk/collections/london-stories/great-stink-of-1858"
+  },
+  {
+   "claim": "Problem: the Thames is tidal, so waste discharged in London was carried back and forth past the city on each tide instead of clearing out to sea",
+   "source": "https://www.rmg.co.uk/stories/topics/pollution-river-thames-history ; https://en.wikipedia.org/wiki/London_sewer_system"
+  },
+  {
+   "claim": "Construction of the intercepting sewer system began in 1859",
+   "value": 1859,
+   "source": "https://en.wikipedia.org/wiki/London_sewer_system ; https://www.thameswater.co.uk/about-us/community/days-out/riverside-spaces/history-of-london-sewer-system"
+  },
+  {
+   "claim": "Solution: intercepting sewers running west-east roughly parallel to the river on both banks, catching the older sewers before they reached the Thames and carrying the flow east",
+   "source": "https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/london-sewer-system ; https://en.wikipedia.org/wiki/London_sewer_system"
+  },
+  {
+   "claim": "The system mostly flows by gravity eastwards; pumping stations (e.g. Chelsea, Deptford, Abbey Mills, Crossness) raise the flow where needed",
+   "source": "https://en.wikipedia.org/wiki/London_sewer_system ; https://www.thameswater.co.uk/media-library/zmohpsub/abbey-mills-information.pdf"
+  },
+  {
+   "claim": "At Abbey Mills the flows from the two northern low-level sewers are raised by some 40 feet (12 m) into the Northern Outfall Sewer",
+   "value": 40,
+   "source": "https://en.wikipedia.org/wiki/Northern_Outfall_Sewer ; https://en.wikipedia.org/wiki/London_sewer_system"
+  },
+  {
+   "claim": "The outfall sewers carried the flow to outfalls far downstream at Beckton (north bank) and Crossness (south bank)",
+   "source": "https://en.wikipedia.org/wiki/London_sewer_system ; https://en.wikipedia.org/wiki/Southern_Outfall_Sewer"
+  },
+  {
+   "claim": "Twist: on the north bank the low-level intercepting sewer was built inside the new Victoria Embankment, a river wall that reclaimed land from the Thames (22 acres is the commonly quoted figure, sources differ, not spoken), opened 13 July 1870",
+   "value": 1870,
+   "source": "https://en.wikipedia.org/wiki/Victoria_Embankment ; https://en.wikipedia.org/wiki/Thames_Embankment ; https://www.british-history.ac.uk/old-new-london/vol3/pp322-327"
+  },
+  {
+   "claim": "The Embankment carries a new road on top and an underground railway in a cut-and-cover tunnel alongside the sewer",
+   "source": "https://en.wikipedia.org/wiki/Thames_Embankment ; https://en.wikipedia.org/wiki/Victoria_Embankment"
+  },
+  {
+   "claim": "Bazalgette is widely reported to have doubled the pipe sizes he first calculated, allowing for the unforeseen ('We're only going to do this once and there's always the unforeseen'); presented in narration as 'is said to have'",
+   "source": "https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/london-sewer-system ; https://londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/"
+  },
+  {
+   "claim": "The oversizing is credited with letting much of the system still cope with a far larger population today",
+   "source": "https://www.thameswater.co.uk/about-us/community/days-out/riverside-spaces/history-of-london-sewer-system ; https://londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/"
+  },
+  {
+   "claim": "About 82 miles of main intercepting sewers",
+   "value": 82,
+   "source": "https://londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/ ; https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/london-sewer-system"
+  },
+  {
+   "claim": "About 1,100 miles of street sewers feeding the main sewers (spoken 'eleven hundred')",
+   "value": 1100,
+   "source": "https://londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/ ; https://en.wikipedia.org/wiki/London_sewer_system"
+  },
+  {
+   "claim": "The scheme was largely completed by 1875 (main intercepting sewers largely working by the mid-1860s; sources give 1859-1875 for the whole network)",
+   "value": 1875,
+   "source": "https://londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/ ; https://www.thameswater.co.uk/about-us/community/days-out/riverside-spaces/history-of-london-sewer-system"
+  }
+ ]
+}

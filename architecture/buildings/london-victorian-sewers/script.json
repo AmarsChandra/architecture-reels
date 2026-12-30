@@ -1,0 +1,84 @@
+{
+ "slug": "london-victorian-sewers",
+ "title": "How London's Victorian sewers were designed",
+ "sentences": [
+  {
+   "text": "Your brief: a city of millions empties its drains into its river, and you must stop the smell.",
+   "visual": "fast low swoop along the murky Thames between Victorian riverside buildings, old drain mouths pouring brown water; CITY OF MILLIONS label"
+  },
+  {
+   "text": "In the hot summer of eighteen fifty eight, the smell got a name: the Great Stink.",
+   "visual": "heat shimmer over the river, green wavy stink lines rise, walkers on the bank hold their noses; THE GREAT STINK 1858 label"
+  },
+  {
+   "text": "So you start simple: make the pipes longer and dump it further out.",
+   "visual": "drain pipes telescope out from the bank into mid-river; FURTHER OUT? label"
+  },
+  {
+   "text": "Small problem: the Thames is tidal, so the water sloshes it back past the city.",
+   "visual": "brown blobs drift upstream then back downstream past the same bridge; TIDE label with back-and-forth arrows"
+  },
+  {
+   "text": "Easy fix: from eighteen fifty nine, you stop old sewers reaching the river at all.",
+   "visual": "cutaway of the bank, a giant brick tunnel slides in across the ends of the old pipes; CATCH THEM FIRST label"
+  },
+  {
+   "text": "You dig huge brick tunnels along each bank, called intercepting sewers.",
+   "visual": "brick sewers build out along both banks, ring by ring; INTERCEPTING SEWERS label"
+  },
+  {
+   "text": "Every old drain now empties into them, and they carry it all east.",
+   "visual": "flow arrows race east inside the tunnels, the river turns blue; EAST label"
+  },
+  {
+   "text": "Trouble is, the flow needs a push, so the tunnels slope gently downhill.",
+   "visual": "long tunnel cutaway tilts slightly, flow speeds up downhill; GRAVITY label"
+  },
+  {
+   "text": "But London is flat, so pumping stations lift it, up to forty feet, toward outfalls far downstream.",
+   "visual": "steam pumping station with chimney, beam engine rocks, water lifts up a shaft, then flows on east to an outfall; 40 FT LIFT, OUTFALL labels"
+  },
+  {
+   "text": "Here's the twist: the north bank has no room to dig, so you build into the river.",
+   "visual": "camera over the crowded north bank, a new wall line extends out into the water; NO ROOM? label"
+  },
+  {
+   "text": "A new stone wall, the Embankment, wins land from the Thames, with the sewer inside.",
+   "visual": "granite river wall rises, fill pours behind it, the sewer tunnel sits inside; THE EMBANKMENT label"
+  },
+  {
+   "text": "On top goes a wide road, and beside it, an underground railway.",
+   "visual": "road with carriages appears on top, a train runs through the cut-and-cover tunnel beside the sewer; ROAD + RAILWAY + SEWER labels"
+  },
+  {
+   "text": "Meanwhile, Gus has worn a clothes peg on his beak since that smelly summer.",
+   "visual": "Gus on the new river wall with a wooden clothes peg on his beak, sniffing the air nervously"
+  },
+  {
+   "text": "He unclips it, takes one brave sniff, and clips it right back on. Just in case.",
+   "visual": "Gus unclips the peg, sniffs, eyes wide, clips it back on; bubble Just in case.",
+   "say": "He un-clips it, takes one brave sniff, and clips it right back on. Just in case."
+  },
+  {
+   "text": "Now the fun part: the engineer reportedly doubled every pipe size, just in case.",
+   "visual": "brick tunnel cross-section grows to double size with a worker inside for scale; x2 label"
+  },
+  {
+   "text": "That extra room is a big reason so much of it still copes today.",
+   "visual": "modern city lights above, the old brick tunnel below still flowing calmly; STILL WORKING label"
+  },
+  {
+   "text": "For the grand finale: eighty two miles of main sewers, fed by eleven hundred miles of street sewers.",
+   "visual": "camera rises over the whole city as glowing sewer lines spread under the streets; 82 MILES, 1,100 MILES labels"
+  },
+  {
+   "text": "And that, my friend, is how you design the Victorian sewers in London.",
+   "visual": "golden hour sweep along the Embankment wall and the river, title LONDON'S SEWERS"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on the Embankment parapet, three-quarter view, camera alongside, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

@@ -134,7 +134,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const rT = rng(17);
   const treeOk = (x, z) => !houses.some(o => Math.abs(o.x - x) < o.w / 2 + 3 && Math.abs(o.z - z) < o.d / 2 + 3) && Math.hypot(x - C.x, z - C.z) > 16 && Math.hypot(x - G.x, z - G.z) > 24 && Math.hypot(x - PD.x, z - PD.z) > 20 && Math.hypot(x - GF.x, z - GF.z) > 7 && Math.hypot(x - TC.x, z - TC.z) > 8 && Math.abs(x) > 3.5;
   for (let z = -160; z <= 320; z += 7) for (const s of [-1, 1]) { if (rT() < 0.3) continue; const x = sx(z) + s * (6.5 + rT() * 2.5); if (treeOk(x, z)) trees.push({ x, z, h: 11 + rT() * 6, pop: true }); }
-  for (const z of [-104, -66, -9, 47, 85, 123]) for (let x = -64; x < 4; x += 5.5) { if (rT() < 0.55) continue; if (treeOk(x, z)) trees.push({ x, z, h: 9 + rT() * 5, pop: rT() < 0.7 }); }
+  for (const z of [-104, -66, -9, 85, 123]) for (let x = -64; x < 4; x += 5.5) { if (rT() < 0.55) continue; if (treeOk(x, z)) trees.push({ x, z, h: 9 + rT() * 5, pop: rT() < 0.7 }); }
   for (let n = 0; n < 160; n++) { const x = 50 + rT() * 80, z = -90 + rT() * 200; if (treeOk(x, z)) trees.push({ x, z, h: 8 + rT() * 6, pop: rT() < 0.6 }); }
   const popGeo = new THREE.ConeGeometry(1, 1, 6); popGeo.translate(0, 0.5, 0);
   const wilGeo = new THREE.IcosahedronGeometry(1, 0);
@@ -172,8 +172,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     instBoxes(scene, new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), rocks, false, new THREE.IcosahedronGeometry(0.5, 0));
     instBoxes(scene, new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), shrubs, false, new THREE.DodecahedronGeometry(0.5, 0));
     const cl = [];
-    for (let n = 0; n < 34; n++) { const a = r() * Math.PI * 2, R = 500 + r() * 700; cl.push({ p: [Math.cos(a) * R, 230 + r() * 200, Math.sin(a) * R], s: [60 + r() * 90, 14 + r() * 12, 40 + r() * 50], ry: r() * 3 }); }
-    instBoxes(scene, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true, emissive: 0x303030 }), cl, false, new THREE.IcosahedronGeometry(0.5, 1));
+    for (let n = 0; n < 16; n++) { const a = r() * Math.PI * 2, R = 700 + r() * 600, cx = Math.cos(a) * R, cz = Math.sin(a) * R, cy = 420 + r() * 160; for (let q = 0; q < 4; q++) cl.push({ p: [cx + (q - 1.5) * 55 + r() * 20, cy + r() * 12, cz + r() * 30], s: [90 + r() * 60, 26 + r() * 16, 70 + r() * 40], ry: a }); }
+    instBoxes(scene, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true, emissive: 0xb8c4cc }), cl, false, new THREE.IcosahedronGeometry(0.5, 1));
   }
 
   // ---------------- people, a truck on the lane ----------------
@@ -640,12 +640,12 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (!vis) { h.s.visible = false; return; }
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
-  const hookPos = cat([[16, 1.6, 240], [17, 1.9, 160], [17, 2.6, 95], [13, 7, 42], [6, 20, 5]]);
-  const hookLook = cat([[17, 1.2, 170], [17, 2, 100], [12, 8, 20], [0, 45, -300], [-10, 90, -700]]);
+  const hookPos = cat([[12, 1.35, 330], [15, 1.5, 215], [17, 2.3, 110], [13, 7, 42], [6, 20, 5]]);
+  const hookLook = cat([[14, 0.9, 260], [17, 1.6, 120], [12, 8, 20], [0, 45, -300], [-10, 90, -700]]);
   const coneTopLook = t => C.y + Math.max(2, coneH(t) * 0.55);
   dir
     // S0 hook: skim low up the valley past walls and poplars, rising to the glacier at the valley head
-    .follow(T0(0), (t, u) => { const k = 0.8 * u + 0.2 * ease.smooth(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 74 })
+    .follow(T0(0), (t, u) => { const k = 0.9 * u + 0.1 * ease.smooth(u); return { pos: hookPos.getPoint(k).toArray(), look: hookLook.getPoint(k).toArray() }; }, { fov: 74 })
     // S1 low along the stream as it runs off down the valley
     .follow(T0(1), (t, u) => { const k = ease.cruise(u), z = lerp(-30, 40, k); return { pos: [sx(z) - 1.0, 2.4, z], look: [sx(z + 26), 0.8, z + 26] }; }, { fov: 66 })
     // S2 orbit the field as the water spreads and freezes
@@ -677,7 +677,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S12-S13 hockey: low beside Gus, then wide over the pond, then in on Gus
     .follow(T0(12), (t, u) => {
       const g2 = T0(13);
-      if (t < g2) { const k = ease.cruise(clamp((t - T0(12)) / (g2 - T0(12)))); return { pos: [gusPos.x + lerp(-1.5, 2.5, k), lerp(1.3, 1.8, k), gusPos.z + lerp(5.0, 5.5, k)], look: [gusPos.x + 1.5, 0.6, gusPos.z - 1] }; }
+      if (t < g2) { const k = ease.cruise(clamp((t - T0(12)) / (g2 - T0(12)))); return { pos: [gusPos.x + lerp(-4, 4, k), lerp(1.3, 1.8, k), gusPos.z + lerp(5.0, 5.5, k)], look: [gusPos.x + 1.5, 0.6, gusPos.z - 1] }; }
       const dEnd = wn.own - 0.45, k = prog(t, dEnd - 0.5, 0.9, ease.inOut), u2 = clamp((t - g2) / (T0(14) - g2));
       const P1 = V3(gusPos.x + 1.5, 3.0, gusPos.z + 6.5), L1 = V3(gusPos.x - 0.5, 0.4, gusPos.z - 1);
       const P2 = V3(lerp(-47.6, -47.9, u2), 2.5, lerp(-43.2, -43.9, u2)), L2 = V3(-51.0, 0.45, -51.6);
