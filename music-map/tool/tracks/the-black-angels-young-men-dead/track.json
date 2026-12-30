@@ -1,0 +1,23 @@
+{
+  "title": "Young Men Dead",
+  "artist": "The Black Angels",
+  "label": "Light in the Attic",
+  "year": "2006",
+  "genre": "Psychedelic",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3184919121",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2008-12-22",
+  "target": [
+    572,
+    3633
+  ]
+}
