@@ -1,0 +1,23 @@
+{
+  "title": "Odessa",
+  "artist": "Caribou",
+  "label": "City Slang",
+  "year": "2010",
+  "genre": "Downtempo",
+  "country": "Canada",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/371795901",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro"
+  ],
+  "_deezer_release_date": "2010-01-01",
+  "target": [
+    4897,
+    2092
+  ]
+}
