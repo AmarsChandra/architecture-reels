@@ -1,0 +1,23 @@
+{
+  "title": "Sapokanikan",
+  "artist": "Joanna Newsom",
+  "label": "Drag City",
+  "year": "2015",
+  "genre": "Folk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/477781802",
+  "video_url": "",
+  "_deezer_genres": [
+    "Folk"
+  ],
+  "_deezer_release_date": "2015-10-23",
+  "target": [
+    5970,
+    241
+  ]
+}
