@@ -1,0 +1,83 @@
+{
+ "slug": "dogtrot-house",
+ "title": "How the dogtrot house was designed",
+ "sentences": [
+  {
+   "text": "Your brief: a family home in the steamy South, built from nothing but logs.",
+   "visual": "hook: fast low rush through a pine forest, trunks whipping past, out into a sunny clearing; label HOT + HUMID, then LOGS ONLY"
+  },
+  {
+   "text": "It's the early eighteen hundreds, so you start with one log cabin, a single room called a pen.",
+   "visual": "logs stack themselves corner over corner into one square cabin with a roof; label 1800s, then ONE PEN"
+  },
+  {
+   "text": "Small problem: a wall is only as long as the logs you can haul.",
+   "visual": "a settler and an ox drag a long log; it tapers and sags; logs stack onto the walls; label LOG LENGTH"
+  },
+  {
+   "text": "So most pens end up around twenty feet across, and the family is squeezed.",
+   "visual": "dimension arrow along the wall, label 20 FT; cut-away roof shows the crowded room with family inside"
+  },
+  {
+   "text": "But you can't stretch the logs, so you build a second pen right next door.",
+   "visual": "second cabin stacks itself beside the first with a gap between them; label PEN TWO"
+  },
+  {
+   "text": "Trouble is, every trip between the cabins means a dash through the rain.",
+   "visual": "rain pours, a settler runs across the gap between the two cabins with a basket; label SOAKED"
+  },
+  {
+   "text": "Easy fix: stretch one long roof over both cabins, and leave the gap between them open.",
+   "visual": "the two separate roofs lift away and one continuous roof slides across both pens and the gap; label ONE ROOF"
+  },
+  {
+   "text": "Here's the twist: that roofed gap works like a wind tunnel, funnelling breezes straight through.",
+   "visual": "wind streaks squeeze into the breezeway and race through it, a hanging cloth flutters; label WIND TUNNEL"
+  },
+  {
+   "text": "On a sticky afternoon, the shady breezeway is the coolest spot on the farm.",
+   "visual": "sun beats down on the yard, breezeway stays in cool blue shade; label COOLEST SPOT"
+  },
+  {
+   "text": "So the family works, eats and even sleeps out there, like an open air living room.",
+   "visual": "family in the breezeway: churning, shelling into a bowl, a cot, a rocking chair; label OUTDOOR ROOM"
+  },
+  {
+   "text": "And the farm dogs flop down in it too, which is how it got its name: the dogtrot.",
+   "visual": "two friendly dogs trot in, wag and flop down in the breeze; label DOG TROT"
+  },
+  {
+   "text": "Gus tosses a tiny twig out the far end of the hallway and shouts, Fetch!",
+   "visual": "Gus in the breezeway flicks a tiny twig with his beak; it flies out of the far end; the dogs bound after it"
+  },
+  {
+   "text": "The dogs come trotting back, tails wagging, carrying a whole log between them.",
+   "visual": "both happy dogs trot back carrying a long log in their mouths, drop it at Gus's feet; bubble Close enough."
+  },
+  {
+   "text": "Now the fun part: cooking goes in one pen and sleeping in the other, so fire heat stays away from the beds.",
+   "visual": "cutaway: fire glows in the left pen hearth with pots and table, heat puffs; right pen gets beds and stays cool blue; labels KITCHEN then BEDS"
+  },
+  {
+   "text": "Each pen gets its own chimney, pushed right out to the far ends of the house.",
+   "visual": "stone chimneys rise at both outer gable ends, smoke curls; label CHIMNEYS AT THE ENDS"
+  },
+  {
+   "text": "Later, many families boarded up the breezeway ends, turning it into a central hall.",
+   "visual": "boards and a door close in both ends of the breezeway; label CENTRAL HALL"
+  },
+  {
+   "text": "For the grand finale, architects still borrow that open breezeway for new homes.",
+   "visual": "crane up: modern versions with an open middle pop up on the hills around the farm; label STILL BUILT"
+  },
+  {
+   "text": "And that, my friend, is how you design the dogtrot house in the American South.",
+   "visual": "golden hour hero orbit around the dogtrot with dogs in the breezeway, title DOGTROT HOUSE"
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building.",
+   "visual": "Gus on the yard in front of the breezeway, dogs lying behind, camera alongside, Next? bubble"
+  }
+ ]
+}

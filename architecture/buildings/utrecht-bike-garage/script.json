@@ -1,0 +1,84 @@
+{
+ "slug": "utrecht-bike-garage",
+ "title": "How Utrecht parks twelve thousand bikes",
+ "sentences": [
+  {
+   "text": "Your brief: park twelve thousand five hundred bikes at a busy station, without burying the square.",
+   "visual": "fast low swoop across a station square toward the station hall, bikes popping up everywhere; 12,500 BIKES label"
+  },
+  {
+   "text": "So you start simple: let everyone lock up wherever they like.",
+   "visual": "cyclists stop and lock bikes to railings, posts and trees around the square"
+  },
+  {
+   "text": "Small problem: bikes chain to every railing, and the square turns into a metal jungle.",
+   "visual": "the bike sea spreads across the whole square, walkers squeeze through; METAL JUNGLE label"
+  },
+  {
+   "text": "Easy fix: dig down, and put the whole bike park underneath the square, three storeys deep.",
+   "visual": "the square paving lifts away, three concrete decks slide in below; 3 LEVELS label"
+  },
+  {
+   "text": "Trouble is, nobody wants to climb off and drag a heavy bike down the stairs.",
+   "visual": "a cyclist bumps a bike down a long staircase, slowly; UGH label"
+  },
+  {
+   "text": "So the bike lanes just keep going: you ride straight in and roll down gentle ramps.",
+   "visual": "camera follows a cyclist along a pink lane down a gentle ramp into the garage; KEEP RIDING label"
+  },
+  {
+   "text": "The main lane runs right through the garage, so you never have to get off.",
+   "visual": "riders stream both ways on a through lane between racks; RIDE THROUGH label"
+  },
+  {
+   "text": "But even three floors fill up fast, so you stack the racks two high.",
+   "visual": "rows of racks get a second tier that pops up on top; 2 TIERS label"
+  },
+  {
+   "text": "The top rack slides out and tilts down, you roll your bike on, and push it back up.",
+   "visual": "close on an upper tray sliding out, tilting down, a bike rolled on, tray pushed back up"
+  },
+  {
+   "text": "Here's the twist: how do you find one empty slot among thousands of bikes?",
+   "visual": "camera flies along endless identical rows; ? label"
+  },
+  {
+   "text": "Over every row, a digital sign counts the free spaces, so you head straight for a gap.",
+   "visual": "green numbers above row ends, green and red lights over slots; FREE SPACES label"
+  },
+  {
+   "text": "Sensors watch each slot, so the count drops the moment someone parks.",
+   "visual": "a bike slides into a slot, its light flips green to red, the row number ticks down; SENSORS label"
+  },
+  {
+   "text": "Meanwhile, Gus pedals in on his tiny bike, hunting for a free green slot.",
+   "visual": "Gus rides a tiny bike down the lane under the rows, head turning to the lights"
+  },
+  {
+   "text": "He parks it in a full size rack, the counter drops by one, and he feels hugely important.",
+   "visual": "Gus slots his tiny bike, light flips red, counter ticks down, he puffs proudly; bubble I count!"
+  },
+  {
+   "text": "Now the fun part: park, walk up the stairs, and you're already inside the station hall.",
+   "visual": "riders park and walk up a wide stair that opens into the bright station hall; STRAIGHT TO TRAINS label"
+  },
+  {
+   "text": "The first twenty four hours are free, so daily commuters never think twice.",
+   "visual": "a commuter taps a card at a gate, the gate opens; FIRST 24 H FREE label"
+  },
+  {
+   "text": "For the grand finale: three floors, finished in two thousand and nineteen, the biggest bike park on Earth.",
+   "visual": "cutaway rise through all three levels to the clean square above; 3 FLOORS / 2019 / WORLD'S LARGEST labels"
+  },
+  {
+   "text": "And that, my friend, is how you design the Stationsplein bike garage in Utrecht.",
+   "visual": "golden hour over the clear square and station, cutaway garage glowing below; title",
+   "say": "And that, my friend, is how you design the Stah-shons-plain bike garage in Utrecht."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus next to his tiny bike on the square, three-quarter view, camera alongside, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

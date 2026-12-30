@@ -1,0 +1,61 @@
+{
+ "building": "Stationsplein bicycle parking (Fietsenstalling Stationsplein)",
+ "city": "Utrecht, Netherlands (under the Stationsplein square beside Utrecht Centraal station)",
+ "architect": "not named in narration",
+ "year": 2019,
+ "facts": [
+  {
+   "claim": "The bicycle parking under Stationsplein has 12,500 places (city figure; some outlets give 12,656 including about 480 spaces for cargo bikes and other large bikes). Spoken as 'twelve thousand five hundred'.",
+   "value": 12500,
+   "source": "https://www.utrecht.nl/city-of-utrecht/mobility/cycling/bicycle-parking/bicycle-parking-stationsplein/ ; https://nltimes.nl/2019/08/19/worlds-biggest-bike-garage-opens-utrecht-12500-parking-spaces ; https://www.dutchnews.nl/news/2019/08/utrecht-stations-bike-park-is-now-the-biggest-in-the-world/"
+  },
+  {
+   "claim": "The last part opened on 19 August 2019, completing the facility; the city calls it the world's largest bicycle parking",
+   "value": 2019,
+   "source": "https://utrecht.nl/city-of-utrecht/mobility/cycling/bicycle-parking/bicycle-parking-stationsplein/bicycle-parking-stationsplein-utrecht-largest-in-the-world ; https://www.utrecht.nl/fileadmin/uploads/documenten/wonen-en-leven/verkeer/fiets/fiets-stallen/stationspleinstalling/Persbericht-opening-Stationspleinstalling-EN-2019-08.pdf"
+  },
+  {
+   "claim": "First phase opened in August 2017 with about 6,000 spaces (not spoken)",
+   "value": 2017,
+   "source": "https://www.dezeen.com/2017/08/22/worlds-largest-bicycle-parking-garage-opens-utrecht-netherlands-architecture-news/"
+  },
+  {
+   "claim": "Problem: bikes parked everywhere on the station square; solution: the parking is built underground, beneath the Stationsplein square, over three levels/floors",
+   "value": 3,
+   "source": "https://www.dezeen.com/2019/09/12/worlds-biggest-bike-park-utrecht-central-station-ector-hoogstad-architecten/ ; https://www.railtech.com/?p=14123 ; https://www.cyclingweekly.com/news/latest-news/worlds-biggest-bike-parking-facility-opens-business-345720"
+  },
+  {
+   "claim": "Problem: walking a bike down stairs is slow; solution: cycle lanes continue inside and slope gently between the three levels; a cycle path runs through the whole garage in both directions (Moreelsepark to Smakkelaarsveld), the two directions separated by racks, so you don't have to get off",
+   "source": "https://www.railtech.com/?p=14123 ; https://www.dutchnews.nl/2019/08/utrecht-stations-bike-park-is-now-the-biggest-in-the-world ; https://metropolismag.com/projects/bicycle-garage-utrecht/"
+  },
+  {
+   "claim": "Problem: floor space; solution: two-tier (double-decker) racks, the Dutch standard, with an upper tier that pulls out and down (generic description of the rack type)",
+   "value": 2,
+   "source": "https://www.cyclingweekly.com/news/latest-news/worlds-biggest-bike-parking-facility-opens-business-345720 ; https://www.core77.com/posts/77456/Utrechts-New-Space-Efficient-Three-Level-Bicycle-Parking-Facility"
+  },
+  {
+   "claim": "Problem: finding a free spot among thousands; solution: a digital system with electronic signs at entrances and on each parking bay showing the number of free spaces (161 digital signs), fed by sensors that detect whether each space is free; counters give free spaces in top and bottom racks",
+   "value": 161,
+   "source": "https://nltimes.nl/node/43639 ; https://www.utrecht.nl/fileadmin/uploads/documenten/wonen-en-leven/verkeer/fiets/fiets-stallen/Bicycle-parking-follow-p-route-en_01.pdf ; https://www.dezeen.com/2019/09/12/worlds-biggest-bike-park-utrecht-central-station-ector-hoogstad-architecten/"
+  },
+  {
+   "claim": "Each space drops the count by one when taken (derived from per-space sensors)",
+   "value": 1,
+   "derived": true,
+   "source": "derived from the per-space sensor system above"
+  },
+  {
+   "claim": "Direct access from the parking to the station hall, platforms and buses; wide stairs connect to the square",
+   "source": "https://utrecht.nl/city-of-utrecht/mobility/cycling/bicycle-parking/bicycle-parking-stationsplein/bicycle-parking-stationsplein-utrecht-largest-in-the-world ; https://www.architizer.com/projects/the-worlds-biggest-bicycle-parking"
+  },
+  {
+   "claim": "Parking is free for the first 24 hours (check in and out with a public transport chip card); a small daily fee after that (1.25 euro per day in 2019; city now lists 1.35 per day in the station area)",
+   "value": 24,
+   "source": "https://www.utrecht.nl/wonen-en-leven/verkeer/fiets/fiets-stallen/ ; https://nltimes.nl/2019/08/19/worlds-biggest-bike-garage-opens-utrecht-12500-parking-spaces ; https://www.brusselstimes.com/64377/utrecht-opens-largest-bicycle-parking-facility-in-the-world-stationsplein-bicycle-parking"
+  },
+  {
+   "claim": "Open 24/7",
+   "source": "https://www.brusselstimes.com/64377/utrecht-opens-largest-bicycle-parking-facility-in-the-world-stationsplein-bicycle-parking"
+  }
+ ]
+}

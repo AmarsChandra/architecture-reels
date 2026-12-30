@@ -1,0 +1,23 @@
+{
+ "building": "The dogtrot house (also breezeway, dog-run or possum-trot house; building type)",
+ "city": "the American South (stylised Southern farmstead)",
+ "architect": "vernacular building type; no single architect",
+ "year": 1800,
+ "facts": [
+  {"claim": "A dogtrot house is two log cabins (pens) joined by an open breezeway, all under one common roof; also called breezeway, dog-run or possum-trot house", "source": "https://en.wikipedia.org/wiki/Dogtrot_house ; https://www.homelight.com/blog/buyer-what-is-a-dogtrot-house/"},
+  {"claim": "The form was common in the Southeastern United States in the 19th and early 20th centuries; Henry Glassie suggested it developed in the lower Tennessee Valley around 1825, though descriptions/examples go back to c.1788-1789", "value": 1825, "source": "https://gutenberg.org/cache/epub/61801/pg61801-images.html ; https://www.redfin.com/blog/dog-trot-house/"},
+  {"claim": "Narration 'the early eighteen hundreds' is a rounded framing of the 19th-century era above", "value": 1800, "derived": true, "source": "derived from the fact above"},
+  {"claim": "The basic unit of log building is the single pen (crib): one room enclosed by four log walls joined at the corners; houses were enlarged by adding another pen", "source": "https://www.fs.usda.gov/eng/pubs/pdfpubs/pdf15232802/Part12-Appendix_E-Pages-259-278.pdf ; https://www.uaex.uada.edu/environment-nature/musings-on-nature-blog/posts/nest-building.aspx"},
+  {"claim": "Log cabin size was limited by the timber that could be managed with manpower and horsepower and by log taper (longer logs taper more), so rooms stayed small", "source": "https://www.houzz.com/magazine/design-workshop-the-modern-dogtrot-stsetivw-vs~21985479 ; https://finehomebuilding.com/forum/the-inefficiencies-of-the-dogtrot-design"},
+  {"claim": "Typical single pens in Tennessee were roughly 20 by 18 feet; measured pens in Warren County, Tennessee usually about 20 by 20 feet; other sources give 16-18 ft by up to 24 ft", "value": 20, "source": "https://tennesseeencyclopedia.net/?p=1149 ; https://tngenweb.org/warrentn/wardog.htm"},
+  {"claim": "Breezeway width examples: Byrd homestead (Arkansas) second pen built 1850 to match the first, both under a common roof leaving an eight-foot open breezeway; Warren County, Tennessee dogtrots have about a 10-foot gap", "value": [8, 10], "source": "https://sah-archipedia.org/buildings/AR-01-GR5 ; https://tngenweb.org/warrentn/wardog.htm"},
+  {"claim": "The open breezeway, with open doors and windows, drew breezes through and was the coolest spot in the house before air conditioning; used as shaded living/working space", "source": "https://www.homelight.com/blog/buyer-what-is-a-dogtrot-house/ ; https://www.redfin.com/blog/dog-trot-house/"},
+  {"claim": "The name is commonly said to come from farm dogs sleeping in the cool breezeway in the heat of the day (origin not certain)", "source": "https://www.redfin.com/blog/dog-trot-house/ ; https://foxnews.com/real-estate/what-is-a-dogtrot-house-a-home-where-fido-can-roam-and-far-more.amp"},
+  {"claim": "The two pens were usually of equal size; cooking and dining typically in one, the other reserved for private living and sleeping", "source": "https://en.wikipedia.org/wiki/Dogtrot_house ; https://finehomebuilding.com/forum/the-inefficiencies-of-the-dogtrot-design"},
+  {"claim": "Chimneys / fireplaces typically sit at the outer gable ends of the pens, one at each end", "source": "https://en.wikipedia.org/wiki/Dogtrot_house ; https://www.homelight.com/blog/buyer-what-is-a-dogtrot-house/"},
+  {"claim": "Many breezeways were later enclosed (e.g. Sterne-Hoya House, Nacogdoches, Texas), turning the passage into a central hall", "source": "https://en.wikipedia.org/wiki/Dogtrot_house ; https://getd.libs.uga.edu/pdfs/owens_sheldon_b_200908_mhp.pdf"},
+  {"claim": "Contemporary architects revisit the dogtrot's open breezeway in modern homes as a climate-responsive idea", "source": "https://www.houzz.com/magazine/design-workshop-the-modern-dogtrot-stsetivw-vs~21985479 ; https://www.archdaily.com/1041195"},
+  {"claim": "Gus gag (fetch: twig thrown, dogs return with a log) is illustrative, not a claim", "source": "n/a"}
+ ],
+ "dropped": "Exact origin date (sources differ: c.1788 examples vs Glassie's c.1825); any explicit claim that the kitchen pen was placed to keep heat from the bedrooms (inferred from the split use, phrased loosely); breezeway width (8 vs 10 ft, not spoken); separate detached kitchens."
+}
