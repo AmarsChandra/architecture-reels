@@ -1,0 +1,23 @@
+{
+  "title": "We Close Our Eyes",
+  "artist": "Go West",
+  "label": "Chrysalis",
+  "year": "1985",
+  "genre": "New Wave",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1787398537",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2022-05-06",
+  "target": [
+    2354,
+    2638
+  ]
+}
