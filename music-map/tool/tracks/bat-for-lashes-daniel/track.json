@@ -1,0 +1,23 @@
+{
+  "title": "Daniel",
+  "artist": "Bat For Lashes",
+  "label": "Parlophone",
+  "year": "2009",
+  "genre": "Dream Pop",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Headlights glowing through a forest at night.",
+  "deezer_url": "https://www.deezer.com/track/3801441902",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2009-04-03",
+  "target": [
+    1340,
+    2537
+  ]
+}
