@@ -146,3 +146,106 @@ Full tracks for Santana, Bobby V, Jodeci (SoundCloud: 30 s preview only), Bryson
 | File | What it is |
 |---|---|
 | `Carly Rae Jepsen - Run Away With Me (preview).mp3` | 30 s Deezer store preview |
+
+### eminem/
+| File | What it is |
+|---|---|
+| `Eminem - Lose Yourself (preview).mp3` | 30 s Deezer store preview |
+
+### bebe-stockwell/
+| File | What it is |
+|---|---|
+| `Bebe Stockwell - Bad at Goodbyes (preview).mp3` | 30 s Deezer store preview |
+
+### michael-jackson/
+| File | What it is |
+|---|---|
+| `Michael Jackson - Don't Stop 'Til You Get Enough (preview).mp3` | 30 s Deezer store preview |
+
+### cher/
+| File | What it is |
+|---|---|
+| `Cher - Believe (preview).mp3` | 30 s Deezer store preview |
+
+### finn-askew/
+| File | What it is |
+|---|---|
+| `Finn Askew - Music All Over Her Body (preview).mp3` | 30 s Deezer store preview |
+
+### the-beatles/
+| File | What it is |
+|---|---|
+| `The Beatles - Here Comes The Sun (preview).mp3` | 30 s Deezer store preview |
+
+### jmsn/
+| File | What it is |
+|---|---|
+| `JMSN - Love Me (full).wav` | full track (SoundCloud upload by `JMSN`, 273 s, matches store length) |
+| `JMSN - Love Me (preview).mp3` | 30 s Deezer store preview |
+
+### foster-the-people/
+| File | What it is |
+|---|---|
+| `Foster The People - Pumped Up Kicks (preview).mp3` | 30 s Deezer store preview |
+
+### season-25/
+| File | What it is |
+|---|---|
+| `Season 25 - Shotta's. (full).wav` | full track (SoundCloud upload by `Season 25`, 143 s, matches store length) |
+| `Season 25 - Shotta's. (preview).mp3` | 30 s Deezer store preview |
+
+### nelly-furtado/
+| File | What it is |
+|---|---|
+| `Nelly Furtado - Promiscuous (preview).mp3` | 30 s Deezer store preview |
+
+### conan-gray/
+| File | What it is |
+|---|---|
+| `Conan Gray - Heather (preview).mp3` | 30 s Deezer store preview |
+
+### smash-mouth/
+| File | What it is |
+|---|---|
+| `Smash Mouth - All Star (preview).mp3` | 30 s Deezer store preview |
+
+### p-m-dawn/
+| File | What it is |
+|---|---|
+| `P.M. Dawn - Set Adrift On Memory Bliss (preview).mp3` | 30 s Deezer store preview |
+
+### tame-impala/
+| File | What it is |
+|---|---|
+| `Tame Impala - The Less I Know The Better (preview).mp3` | 30 s Deezer store preview |
+
+### jade/
+| File | What it is |
+|---|---|
+| `JADE - Angel Of My Dreams (preview).mp3` | 30 s Deezer store preview |
+
+### kansas/
+| File | What it is |
+|---|---|
+| `Kansas - Carry on Wayward Son (full).wav` | full track (SoundCloud upload by `Kansas Band`, 326 s, matches store length) |
+| `Kansas - Carry on Wayward Son (preview).mp3` | 30 s Deezer store preview |
+
+### studio-killers/
+| File | What it is |
+|---|---|
+| `Studio Killers - Jenny (I Wanna Ruin Our Friendship) (preview).mp3` | 30 s Deezer store preview |
+
+### boston/
+| File | What it is |
+|---|---|
+| `Boston - More Than a Feeling (preview).mp3` | 30 s Deezer store preview |
+
+### jt/
+| File | What it is |
+|---|---|
+| `JT - DOD (preview).mp3` | 30 s Deezer store preview |
+
+### daft-punk/
+| File | What it is |
+|---|---|
+| `Daft Punk - Get Lucky (feat. Pharrell Williams and Nile Rodgers) (preview).mp3` | 30 s Deezer store preview |
