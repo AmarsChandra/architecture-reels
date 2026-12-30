@@ -331,7 +331,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   Hh(lbl('STILL NO SEA', WRM), wn.still - 0.2, T0(12), 0, YA, 0.11);
   Hh(lbl('THERE IT IS!', YEL), wn.there - 0.1, T0(13), 0, YA, 0.12);
   Hh(lbl('BEEP BEEP', ORG), wn.traffic - 0.3, T0(15), 0, YA, 0.12);
-  Hh(kit.bubble(scene, 'Wrong channel!', [0, 0, 0], 1), wn.traffic + 0.4, T0(15), -0.3, 0.5, 0.12);
+  Hh(kit.bubble(scene, 'Rush hour?', [0, 0, 0], 1), wn.traffic + 0.4, T0(15), -0.3, 0.5, 0.12);
   Hh(lbl('OPENED 1966', YEL), wn.n1966 - 0.1, T0(16), 0, YA, 0.12);
   Hh(lbl('STILL MODERN', WRM), wn.modern - 0.2, T0(16), 0, YB, 0.1);
   Hh(lbl('NATIONAL MONUMENT', YEL), wn.monument - 0.4, T0(17), 0, YA, 0.1);
@@ -452,13 +452,13 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (!vis) { h.s.visible = false; return; }
     placeHud(h.s, cam, h.sx, h.sy, fit(h.s, h.frac), ease.back(clamp((t - h.a) / 0.35)));
   }));
-  const hookPos = cat([[-232, 3.2, -46], [-168, 2.8, -44], [-110, 3.0, -45], [-66, 3.8, -43], [-34, 6.0, -41], [-8, 9.5, -36]]);
+  const hookPos = cat([[-232, 3.2, -46], [-168, 2.8, -44], [-110, 3.4, -45], [-66, 3.8, -43], [-34, 6.0, -41], [-8, 9.5, -36]]);
   const hookLook = cat([[-185, -1, -38], [-130, -1, -36], [-80, -0.5, -36], [-40, 0.5, -32], [-8, 2.5, -18], [8, 3, -6]]);
   const corrEnd = 31.5;
   const blkPath = cat([[-8, 8.6, 23.4], [28, 10, 22.8], [50, 13, 10], [58, 15, -16]]);
   dir
     // S0 hook: skim low over the waves and reefs toward the rocky shore
-    .follow(T0(0), (t, u) => { const k = u < 0.62 ? u * 1.08 : 0.6696 + 0.3304 * ((x => 1.24 * x - 0.24 * x * x)((u - 0.62) / 0.38)), w = Math.sin(t * 2.3) * 3.2 * (1 - k * 0.7), P = hookPos.getPoint(k), L = hookLook.getPoint(k); return { pos: [P.x, P.y + w * 0.15, P.z + w * 0.6], look: [L.x, L.y, L.z - w * 1.4] }; }, { fov: 76 })
+    .follow(T0(0), (t, u) => { const k = u < 0.6 ? u * 1.28 : 0.768 + 0.232 * ((x => 2 * x - x * x)((u - 0.6) / 0.4)), w = Math.sin(t * 2.3) * 3.2 * (1 - k * 0.7), P = hookPos.getPoint(k), L = hookLook.getPoint(k); return { pos: [P.x, P.y + w * 0.15, P.z + w * 0.6], look: [L.x, L.y, L.z - w * 1.4] }; }, { fov: 58 })
     // S1-S2 the big box slams onto the beach, then waves batter its sea face
     .follow(T0(1), (t, u) => { const k = ease.cruise(u), a = lerp(-1.0, 0.45, k), R = lerp(50, 38, k); return { pos: [2 + Math.sin(a) * R, lerp(18, 5.5, k), -15 - Math.cos(a) * R], look: [2, lerp(3, 4.5, k), lerp(-10, -22, k)] }; }, { fov: 66 })
     // S3 the box sinks away; skim along the granite rocks

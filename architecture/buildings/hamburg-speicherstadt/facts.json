@@ -1,0 +1,77 @@
+{
+ "building": "Speicherstadt (historic warehouse district)",
+ "city": "Hamburg, Germany",
+ "architect": "not named in narration",
+ "year": "built in phases from 1883/1885 to 1927 (Wikipedia gives 1883-1927, the city gives three phases 1885-1927); start year not spoken. Inscribed as UNESCO World Heritage 5 July 2015.",
+ "facts": [
+  {
+   "claim": "Problem: a busy port needed to store imported goods such as coffee, tea, spices and later carpets; the district was built as a customs-free zone where goods could be stored without paying customs duties (free port from 1888)",
+   "source": "https://en.wikipedia.org/wiki/Speicherstadt ; https://www.deutschland.de/en/topic/culture/arts-architecture/hamburgs-old-warehouse-district ; https://artsandculture.google.com/exhibit/handel-in-der-speicherstadt/swLSbXi057aXJw ; https://marketing.hamburg.de/chronicle-speicherstadt.html"
+  },
+  {
+   "claim": "Problem: the district stands on soft, marshy river ground on islands in the Elbe; Solution: the warehouses stand on wooden (oak) piles",
+   "source": "https://en.wikipedia.org/wiki/Speicherstadt ; https://maps.adac.de/show/speicherstadt-kanzlershof"
+  },
+  {
+   "claim": "The Speicherstadt rests on approximately 3.5 million oak piles (city fact sheet; other sources say over 3 million) - spoken as 'about three and a half million', i.e. 3.5 million = 3500000",
+   "value": 3.5,
+   "value_full": 3500000,
+   "source": "https://marketing.hamburg.de/fact-sheet-unesco-world-heritage-speicherstadt-und-kontorhausdistrict-with-chilehaus.html ; https://www.historyhit.com/locations/speicherstadt-warehouse-complex/"
+  },
+  {
+   "claim": "Oak piles driven to a depth of up to 12 metres",
+   "value": 12,
+   "source": "https://marketing.hamburg.de/fact-sheet-unesco-world-heritage-speicherstadt-und-kontorhausdistrict-with-chilehaus.html"
+  },
+  {
+   "claim": "Red-brick neo-Gothic warehouses with gables, hatches and winch booms",
+   "source": "https://en.wikipedia.org/wiki/Speicherstadt ; https://artsandculture.google.com/story/fgVh1ThnWLq9KQ"
+  },
+  {
+   "claim": "Each storehouse has one side facing the water (barges) and the other facing the street (carts, later trucks)",
+   "value": 2,
+   "source": "https://artsandculture.google.com/story/fgVh1ThnWLq9KQ ; https://artsandculture.google.com/exhibit/handel-in-der-speicherstadt/swLSbXi057aXJw"
+  },
+  {
+   "claim": "Goods were transferred from ships to barges, brought along the canals, and pulled up by rope winches (hydraulic, powered from a central boiler house) from the boats directly to the hatches of the storage floors",
+   "source": "https://artsandculture.google.com/exhibit/handel-in-der-speicherstadt/swLSbXi057aXJw ; https://artsandculture.google.com/story/fgVh1ThnWLq9KQ"
+  },
+  {
+   "claim": "Hamburg is subject to the tides; mean tidal range at Hamburg St. Pauli about 3.66 m (port website) to 3.83-3.88 m (Hamburg Port Authority 2022/2023); a Google Arts & Culture page gives 3.5 m on average. Spoken as 'more than three and a half metres'",
+   "value": 3.5,
+   "derived": true,
+   "source": "https://www.hafen-hamburg.de/en/portofhamburg/tide/ ; https://www.hamburg-port-authority.de/fileadmin/user_upload/Gewaesserkundliche_Information_en_2022.pdf ; https://artsandculture.google.com/story/fgVh1ThnWLq9KQ"
+  },
+  {
+   "claim": "Tides at Hamburg are semi-diurnal: two high waters a day (spoken as 'twice a day')",
+   "value": 2,
+   "source": "https://www.hafen-hamburg.de/en/portofhamburg/tide/"
+  },
+  {
+   "claim": "Coffee, tea, spices and carpets were stored behind the warehouses' thick walls; carpets are sensitive to temperature fluctuations",
+   "source": "https://www.deutschland.de/en/topic/culture/arts-architecture/hamburgs-old-warehouse-district ; https://artsandculture.google.com/exhibit/handel-in-der-speicherstadt/swLSbXi057aXJw"
+  },
+  {
+   "claim": "Wooden piles fully surrounded by water last a very long time (anoxic conditions); soft-rot fungi attack them above the water/groundwater level, so a falling water level can damage them",
+   "source": "https://www.gu.se/en/news/a-small-lowering-of-the-groundwater-level-can-destroy-house-foundations ; https://www.structuremag.org/wp-content/uploads/2014/09/C-HistoricStructures-Vatovec-Dec071.pdf"
+  },
+  {
+   "claim": "In the Speicherstadt, a larger Elbe tidal range, ageing of the bearing piles and changes to the canal beds threaten stability; the canal beds are being raised to better protect the piles under the walls at low water, and water quality around the piles is monitored",
+   "source": "https://www.ramboll.com/projects/transport/quay-wall-refurbishment-hamburg-speicherstadt ; https://maps.adac.de/show/speicherstadt-kanzlershof ; https://www.macartney.com/about-us/news/macartney-manages-water-quality-monitoring-project-in-the-old-warehouse-city-of-hamburg/"
+  },
+  {
+   "claim": "Usable floor area of the Speicherstadt totals about 300,000 square metres (owner's figure; other sources give 260,000 m2 or 630,000 m2 depending on how it is measured) - spoken as 'about three hundred thousand square metres'",
+   "value": 300000,
+   "source": "https://hhla.de/en/company/subsidiaries/real-estate/speicherstadt/shaping-the-structural-transformation ; https://www.historyhit.com/locations/speicherstadt-warehouse-complex/"
+  },
+  {
+   "claim": "Described as the largest warehouse complex / largest coherent ensemble of storehouses in the world",
+   "source": "https://en.wikipedia.org/wiki/Speicherstadt ; https://www.deutschland.de/en/topic/culture/arts-architecture/hamburgs-old-warehouse-district"
+  },
+  {
+   "claim": "Inscribed on the UNESCO World Heritage List (with the Kontorhaus district) on 5 July 2015",
+   "value": 2015,
+   "source": "https://whc.unesco.org/en/list/1467 ; https://whc.unesco.org/en/decisions/6375"
+  }
+ ]
+}

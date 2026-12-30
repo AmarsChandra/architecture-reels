@@ -3,15 +3,15 @@
  "title": "How the Kent oast house was designed",
  "sentences": [
   {
-   "text": "Your brief: dry a whole harvest of soggy hops in Kent, fast, before it goes bad.",
+   "text": "Your brief: dry a whole harvest of soggy hops in Kent, before it goes bad.",
    "visual": "fast low rush down a row of hop poles and green bines toward a cart heaped with green cones; SOGGY HARVEST label"
   },
   {
-   "text": "Fresh hops are about eighty percent water, and piled in a heap, they soon spoil.",
+   "text": "Fresh hops are about eighty percent water, and piled up, they soon spoil.",
    "visual": "close on a heap of green cones, a water gauge fills to 80%, the heap darkens at the core; ~80% WATER label"
   },
   {
-   "text": "So you start simple: spread them across a big barn floor to air dry.",
+   "text": "So you start simple: spread them on a big barn floor to air dry.",
    "visual": "inside an open barn, cones scatter across the floor in a thin green carpet; AIR-DRY? label"
   },
   {
@@ -23,11 +23,11 @@
    "visual": "a round brick kiln rises in rings, a furnace glows at its base; FURNACE label"
   },
   {
-   "text": "High above, a slatted floor covered in horsehair cloth holds the hops, about thirty centimetres deep.",
+   "text": "Up top, a slatted floor with horsehair cloth holds the hops, about thirty centimetres deep.",
    "visual": "cutaway kiln: wooden slats slide in, a cloth unrolls over them, a green layer of hops pours on; SLATTED FLOOR then HORSEHAIR CLOTH labels"
   },
   {
-   "text": "Hot air climbs from the fire, straight up through the whole layer.",
+   "text": "Hot air climbs from the fire, straight up through the whole layer of hops.",
    "visual": "cutaway: orange heat ribbons rise from the furnace through the slats and the green layer; HOT AIR UP label"
   },
   {
@@ -35,23 +35,19 @@
    "visual": "thermometer beside the drying floor climbs and is held below a red line; UNDER ~70°C label"
   },
   {
-   "text": "Here's the twist. A tall cone roof works like a chimney, pulling the wet air up and out.",
+   "text": "Here's the twist. A tall cone roof works like a chimney, drawing the wet air out.",
    "visual": "conical roof caps the kiln, steam wisps race up inside the cone and out the top; LIKE A CHIMNEY label"
   },
   {
-   "text": "But rain pours in the open top, so you crown it with a white wooden cowl.",
+   "text": "But rain pours in the open top, so you add a white wooden cowl.",
    "visual": "rain streaks fall into the open top, then a white cowl drops onto the cone and the rain bounces off; WHITE COWL label"
   },
   {
-   "text": "A long vane swings it round, so its opening always faces away from the wind.",
-   "visual": "close on the cowl as wind streaks shift direction, the vane swings and the cowl turns its back to them; FACES DOWNWIND label"
+   "text": "A long vane swings it so the opening faces away from the wind, which helps suck damp air out.",
+   "visual": "close on the cowl as wind streaks shift direction, the vane swings the cowl's back to the wind, then steam wisps are pulled out of the mouth faster; FACES DOWNWIND then EXTRA DRAW labels"
   },
   {
-   "text": "Wind rushing past its mouth sucks even more damp air out.",
-   "visual": "wind streaks curl past the cowl mouth, steam wisps get pulled out faster; EXTRA DRAW label"
-  },
-  {
-   "text": "After about ten hours, the dry hops are shovelled into the barn next door to cool.",
+   "text": "After about ten hours, the dry hops go to the barn next door to cool.",
    "visual": "a day clock ticks, a worker shovels pale dry hops through a doorway onto the cooling floor of the barn; ~10 HOURS then COOLING FLOOR labels"
   },
   {
@@ -67,15 +63,15 @@
    "visual": "Gus sweeps his wings, stands up; an angel-shaped imprint is left in the heap; bubble Cone angel!"
   },
   {
-   "text": "Now the fun part. Round kilns took over around eighteen hundred, reportedly because people thought they worked better.",
+   "text": "Now the fun part. Round kilns took over around eighteen hundred, reportedly thought more efficient.",
    "visual": "square kilns morph into round ones along a farm row; ROUND, c.1800 label"
   },
   {
-   "text": "Later that century, builders swung back to square ones.",
+   "text": "Later that century, builders swung right back to square kilns.",
    "visual": "the round kilns morph back to square ones with pyramid roofs; BACK TO SQUARE label"
   },
   {
-   "text": "For the grand finale: machines do the drying now, and many oasts became homes, so people live in the drying tower.",
+   "text": "For the grand finale: today many oasts are homes, so people live inside the kiln.",
    "visual": "cutaway kiln turns into a home: windows pop in, a sofa and lamp appear on the old drying floor; NOW HOMES label"
   },
   {

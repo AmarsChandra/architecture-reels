@@ -1,0 +1,84 @@
+{
+ "slug": "hamburg-speicherstadt",
+ "title": "How Hamburg's Speicherstadt was designed",
+ "sentences": [
+  {
+   "text": "Your brief: a busy port needs somewhere to keep its coffee, tea, spices and carpets.",
+   "visual": "fast low swoop down a canal toward a busy harbour, ships and barges, crates sliding past; COFFEE TEA SPICES labels"
+  },
+  {
+   "text": "Goods stored here can wait, free of customs, until they're sold.",
+   "visual": "crates roll past a little customs booth and into a fenced storage zone; CUSTOMS-FREE label"
+  },
+  {
+   "text": "So you start simple: big brick warehouses, right on the riverbank.",
+   "visual": "plain brick blocks slam down on the muddy bank; BRICK BOXES? label"
+  },
+  {
+   "text": "Small problem. The ground is soft river mud, and heavy brick just sinks.",
+   "visual": "blocks sag and tilt into the brown mud; SOFT MUD label"
+  },
+  {
+   "text": "Easy fix. You drive oak piles deep into the mud, up to twelve metres down.",
+   "visual": "cutaway: a pile driver hammers oak piles down through the mud; UP TO 12 M label"
+  },
+  {
+   "text": "Not a few. Reportedly, about three and a half million of them.",
+   "visual": "camera sweeps over a forest of pile heads spreading to the horizon; 3.5 MILLION label"
+  },
+  {
+   "text": "Then red brick warehouses go on top, with pointy neo-Gothic gables.",
+   "visual": "red brick warehouses rise row by row on the piles, gables and turrets pop on; NEO-GOTHIC label"
+  },
+  {
+   "text": "But how do the goods get in? Each warehouse gets two faces.",
+   "visual": "camera rises over a warehouse, one face on a street, one on a canal; 2 FACES label"
+  },
+  {
+   "text": "A street side for trucks and carts, and a water side where barges float right up to the wall.",
+   "visual": "trucks roll along the street side, then barges glide up to the water side; STREET / WATER labels"
+  },
+  {
+   "text": "Trouble is, the river rises and falls more than three and a half metres, so barges come in at high water.",
+   "visual": "canal water rises up the brick wall, barges ride up and slide in under the loading doors; 3.5 M TIDE + HIGH WATER labels"
+  },
+  {
+   "text": "Now the fun part. A winch on every gable swings goods straight up from the barge into the loading doors.",
+   "visual": "close up, the winch hoists sacks from the barge up the facade into open loading doors; WINCH label"
+  },
+  {
+   "text": "Inside, thick walls and heavy floors keep the air cool and steady for tea and carpets.",
+   "visual": "inside a storage floor: sacks, carpet rolls, timber posts, calm light; COOL + STEADY label"
+  },
+  {
+   "text": "Meanwhile, Gus stacks tea crates for a very careful game of block tower.",
+   "visual": "Gus on a loading floor beside a tall wobbly tower of tea crates, sizing it up"
+  },
+  {
+   "text": "He tugs one crate out of the middle. The tower wobbles, and holds.",
+   "visual": "Gus pulls a crate out with his beak, the tower sways and settles; bubble Beat that!"
+  },
+  {
+   "text": "Here's the twist. Oak piles last for centuries, but only while they stay wet.",
+   "visual": "cutaway under the canal: dark wet oak piles in mud, water line above; KEEP THEM WET label"
+  },
+  {
+   "text": "Let the water drop too low and they rot, so the water levels are watched.",
+   "visual": "water line drops, pile tops turn pale, then the water returns and a gauge glows; WATCH THE WATER label"
+  },
+  {
+   "text": "For the grand finale: about three hundred thousand square metres of storage, World Heritage since twenty fifteen.",
+   "visual": "high sweep over the whole district of red warehouses and canals; 300,000 M2 and UNESCO 2015 labels"
+  },
+  {
+   "text": "And that, my friend, is how you design the Speicherstadt in Hamburg.",
+   "visual": "golden hour glide down the canal between warehouses toward a bridge; title SPEICHERSTADT",
+   "say": "And that, my friend, is how you design the Shpye-kher-shtaht in Hamburg."
+  },
+  {
+   "text": "Follow, and Gus picks the next building.",
+   "visual": "Gus on a canal-side bollard, three-quarter view, warehouses and a bridge behind, camera gliding toward him, Next? bubble",
+   "say": "Follow! ... ... ... And Gus... ... picks... ... the next... ... building."
+  }
+ ]
+}

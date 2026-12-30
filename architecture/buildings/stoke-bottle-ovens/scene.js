@@ -25,20 +25,22 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- materials ----------------
   const ovenY = new THREE.Plane(V3(0, -1, 0), 100), ovenZ = new THREE.Plane(V3(0, 0, 1), 1000);
   const hovY = new THREE.Plane(V3(0, -1, 0), 100), hovZ = new THREE.Plane(V3(0, 0, 1), 1000);
-  const brHov = brickTex(5, [170, 112, 92], 8, 8, 4); brHov.repeat.set(30, 10);
-  const brHovIn = brickTex(8, [128, 88, 74], 6, 8, 4); brHovIn.repeat.set(26, 9);
-  const brOven = brickTex(6, [176, 120, 96], 8, 8, 4); brOven.repeat.set(18, 4);
-  const brIn = brickTex(7, [150, 98, 80], 7, 8, 4); brIn.repeat.set(16, 3);
+  const brHov = brickTex(5, [170, 112, 92], 8, 8, 4); brHov.repeat.set(56, 22);
+  const brHovIn = brickTex(8, [128, 88, 74], 6, 8, 4); brHovIn.repeat.set(50, 20);
+  const brOven = brickTex(6, [176, 120, 96], 8, 8, 4); brOven.repeat.set(36, 11);
+  const brIn = brickTex(7, [150, 98, 80], 7, 8, 4); brIn.repeat.set(30, 9);
   const hovMat = new THREE.MeshStandardMaterial({ map: brHov, roughness: 0.95, side: DS, clippingPlanes: [hovY, hovZ], clipShadows: true });
   const hovInMat = new THREE.MeshStandardMaterial({ map: brHovIn, roughness: 0.95, side: DS, clippingPlanes: [hovY, hovZ], clipShadows: true });
   const hovCutMat = new THREE.MeshStandardMaterial({ color: 0xc49a82, roughness: 0.95, side: DS, clippingPlanes: [hovY], clipShadows: true });
   const ovenMat = new THREE.MeshStandardMaterial({ map: brOven, roughness: 0.95, side: DS, clippingPlanes: [ovenY, ovenZ], clipShadows: true });
   const ovenInMat = new THREE.MeshStandardMaterial({ map: brIn, roughness: 0.95, side: DS, emissive: 0xff6a20, emissiveMap: brIn, emissiveIntensity: 0, clippingPlanes: [ovenY, ovenZ], clipShadows: true });
   const ovenCutMat = new THREE.MeshStandardMaterial({ color: 0xd0a68c, roughness: 0.95, side: DS, clippingPlanes: [ovenY], clipShadows: true });
+  const brMouth = brickTex(6, [176, 120, 96], 8, 8, 4); brMouth.repeat.set(1.5, 1.6);
+  const mouthMat = new THREE.MeshStandardMaterial({ map: brMouth, roughness: 0.95, clippingPlanes: [ovenY, ovenZ], clipShadows: true });
   const darkMat = new THREE.MeshBasicMaterial({ color: 0x2a1e19, clippingPlanes: [ovenY, ovenZ] });
   const hovDoorMat = new THREE.MeshStandardMaterial({ color: 0x2e2420, roughness: 1, clippingPlanes: [hovY, hovZ] });
   const bandMat = new THREE.MeshStandardMaterial({ color: 0x4a4440, roughness: 0.7, metalness: 0.3, clippingPlanes: [hovY, hovZ] });
-  const fieldBrick = brickTex(9, [166, 112, 94], 7, 8, 4); fieldBrick.repeat.set(16, 8);
+  const fieldBrick = brickTex(9, [166, 112, 94], 7, 8, 4); fieldBrick.repeat.set(40, 16);
   const fieldMat = new THREE.MeshStandardMaterial({ map: fieldBrick, roughness: 0.95 });
   const sagMat = new THREE.MeshStandardMaterial({ color: 0xc9a487, roughness: 1, clippingPlanes: [ovenZ] });
   const plateMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 });
@@ -61,8 +63,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // ---------------- ground, streets, town ----------------
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshStandardMaterial({ color: 0x8d8884, roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-  const cobTex = canvasTex(128, 128, (g, w, h) => { const r = rnd(41); for (let y = 0; y < h; y += 16) for (let x = (y / 16) % 2 ? -8 : 0; x < w; x += 16) { const v = 150 + r() * 14; g.fillStyle = `rgb(${v},${v - 8},${v - 16})`; g.fillRect(x + 1, y + 1, 14, 14); } });
-  cobTex.repeat.set(40, 36);
+  const cobTex = canvasTex(128, 128, (g, w, h) => { const r = rnd(41); g.fillStyle = 'rgb(128,120,112)'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) for (let x = (y / 16) % 2 ? -8 : 0; x < w; x += 16) { const v = 140 + r() * 10; g.fillStyle = `rgb(${v},${v - 8},${v - 16})`; g.fillRect(x + 1, y + 1, 14, 14); } });
+  cobTex.repeat.set(64, 56);
   const yardMat = new THREE.MeshStandardMaterial({ map: cobTex, color: 0xd8cfc2, roughness: 1 });
   meshBox(scene, new THREE.BoxGeometry(84, 0.1, 74), yardMat, [0, 0.05, 11], false);
   const houseTex = canvasTex(128, 128, (g, w, h) => {
@@ -146,8 +148,8 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const mouths = [];
   for (let k = 0; k < NM; k++) {
     const a = mouthA(k), g = new THREE.Group(); g.position.set(Math.sin(a) * 4.45, 0, Math.cos(a) * 4.45); g.rotation.y = a; ovenG.add(g);
-    const b = shadowed(new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.25, 0.9), ovenMat)); b.position.y = 0.62; g.add(b);
-    const cap = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.9, 12, 1, false, -Math.PI / 2, Math.PI), ovenMat)); cap.rotation.x = Math.PI / 2; cap.rotation.z = 0; cap.position.set(0, 1.25, 0); g.add(cap);
+    const b = shadowed(new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.0, 0.9), mouthMat)); b.position.y = 0.62; g.add(b);
+    const cap = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.525, 0.525, 0.9, 12, 1, false, -Math.PI / 2, Math.PI), mouthMat)); cap.rotation.x = Math.PI / 2; cap.position.set(0, 1.0, 0); g.add(cap);
     const face = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshBasicMaterial({ color: 0x2a1e19, clippingPlanes: [ovenZ] })); face.position.set(0, 0.48, 0.46); g.add(face);
     mouths.push({ g, face, a });
   }
@@ -198,7 +200,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   // the demo plate + saggar (S5)
   const PL = V3(0.85, 0.12, 0.95), SG = V3(0.15, 0.12, 1.15);
   const plateGeo = new THREE.CylinderGeometry(0.13, 0.095, 0.022, 24);
-  const demoPlate = new THREE.Group(); scene.add(demoPlate);
+  const demoPlate = new THREE.Group(); demoPlate.scale.setScalar(1.6); scene.add(demoPlate);
   const dpm = shadowed(new THREE.Mesh(plateGeo, kit.mat(0xf3ecdc, { roughness: 0.3 }))); dpm.position.y = 0.011; demoPlate.add(dpm);
   { const rim = new THREE.Mesh(new THREE.TorusGeometry(0.118, 0.006, 4, 28), kit.mat(0x7f9bc0)); rim.rotation.x = Math.PI / 2; rim.position.y = 0.023; demoPlate.add(rim); }
   const NASH = 46, ashIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.014, 0.004, 0.014), kit.mat(0x4a4642), NASH); ashIM.frustumCulled = false; demoPlate.add(ashIM);
@@ -350,7 +352,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   Hh(lbl('ALL PROTECTED', GRN), wn.protected - 0.2, T0(17), 0, YB, 0.11);
   Hh(lbl('BOTTLE OVENS'), T0(17) + 0.3, END + 1, 0, 1.3, 0.1);
   Hh(lbl('Stoke-on-Trent, England', WRM), T0(17) + 0.8, T0(18), 0, 0.84, 0.075);
-  Hh(kit.bubble(scene, 'Next?', [0, 0, 0], 1), T0(18) + 0.6, END + 1, 0.5, -0.5, 0.1);
+  Hh(kit.bubble(scene, 'Next?', [0, 0, 0], 1), T0(18) + 0.6, END + 1, 0.45, -0.5, 0.13);
 
   // ---------------- state over time ----------------
   const ovenBuilt = t => t < T0(SN.oven) ? 0 : inS(t, SN.oven) ? OVH * prog(t, T0(SN.oven) + 0.1, wn.mouths - T0(SN.oven) - 0.3, ease.inOut) : OVH + 0.5;
@@ -409,7 +411,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     setField(t);
     setBigSmoke(t, dens);
     cars.forEach(c => { c.visible = t >= T0(SN.today); });
-    yardFolk.forEach(o => { const x = -30 + ((((o.x0 + 30 + o.v * t) % 60) + 60) % 60); o.p.position.set(x, 0.1 + Math.abs(Math.sin(t * 6 + o.ph)) * 0.05, o.z); o.p.rotation.y = o.v > 0 ? 0 : Math.PI; o.p.visible = !inS(t, SN.gag1, SN.gag2); });
+    yardFolk.forEach(o => { const x = -30 + ((((o.x0 + 30 + o.v * t) % 60) + 60) % 60); o.p.position.set(x, 0.1 + Math.abs(Math.sin(t * 6 + o.ph)) * 0.05, o.z); o.p.rotation.y = o.v > 0 ? 0 : Math.PI; o.p.visible = !inS(t, SN.gag1, SN.gag2) && !(t >= T0(SN.follow) && Math.abs(x - GF.x) < 9); });
 
     // ---- hero oven + hovel ----
     const ob = ovenBuilt(t), hb = hovBuilt(t);
@@ -487,9 +489,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
         ringIM.setColorAt(n, _c);
       }
       ringIM.instanceColor.needsUpdate = true;
-      for (let i = 0; i < NSP; i++) { const a = ((t * 0.32 + i / NSP) % 1); _o.position.set(a * 2.2 * (0.3 + wind) + Math.sin(i * 3.1 + t) * 0.25 * a, 0.35 + a * 2.6, Math.cos(i * 2.3) * 0.35 * a); _o.rotation.set(i, i, 0); _o.scale.setScalar(0.06 + a * 0.45); _o.updateMatrix(); smIM.setMatrixAt(i, _o.matrix); }
+      for (let i = 0; i < NSP; i++) { const a = ((t * 0.32 + i / NSP) % 1); _o.position.set(a * 2.2 * (0.3 + wind) + Math.sin(i * 3.1 + t) * 0.25 * a, 0.35 + a * 2.6, Math.cos(i * 2.3) * 0.35 * a); _o.rotation.set(i, i, 0); _o.scale.setScalar(0.04 + a * 0.26); _o.updateMatrix(); smIM.setMatrixAt(i, _o.matrix); }
       smIM.instanceMatrix.needsUpdate = true;
-      smIM.material.opacity = 0.35 + 0.3 * (inS(t, SN.problem) ? 1 : 0);
+      smIM.material.opacity = 0.28 + 0.2 * (inS(t, SN.problem) ? 1 : 0);
     }
     // ---- coal heap + barrow (S14) ----
     heap.visible = t >= T0(SN.coal) && t < T0(SN.act);
@@ -555,7 +557,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const fA = t => lerp(-1.78, -1.62, clamp((t - T0(SN.follow)) / (END - T0(SN.follow))));
   const camDirF = t => { const a = fA(t); return [Math.cos(a), Math.sin(a)]; };
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
-  var CAMD = 4.2, CAMH = 0.5, LOOKUP = 0.62;
+  var CAMD = 4.5, CAMH = 0.5, LOOKUP = 0.62;
   const pol = (a, r, y) => [Math.sin(a) * r, y, Math.cos(a) * r];
   const B = (x, y, z) => [BX.x + x, BX.y + y, BX.z + z];
   const dir = withFollow(new Director(camera, { push: 0.08, drift: 0.1 }));
@@ -577,7 +579,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S4 cut-away: fires light one by one, flames climb the inner wall
     .follow(T0(4), (t, u) => { const k = ease.cruise(u), a = lerp(Math.PI + 0.6, Math.PI - 0.35, k), R = lerp(8.2, 6.4, k); return { pos: pol(a, R, lerp(4.6, 3.0, k)), look: [0, lerp(2.4, 2.0, k), 1.2] }; }, { fov: 64 })
     // S5 close on a plate on the oven floor: ash drifts down, then into the saggar
-    .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(1.75, 1.05, k), lerp(0.85, 0.95, k), lerp(-0.25, -0.15, k)], look: [lerp(0.8, 0.35, k), 0.18, lerp(0.95, 1.08, k)] }; }, { fov: 58 })
+    .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(1.3, 0.75, k), lerp(0.62, 0.7, k), lerp(0.22, 0.2, k)], look: [lerp(0.75, 0.25, k), 0.2, lerp(1.0, 1.12, k)] }; }, { fov: 58 })
     // S6 the bungs pop up; rise along them
     .follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(2.6, 4.6, k), lerp(1.2, 6.2, k), lerp(-3.4, -5.6, k)], look: [lerp(0.6, 0, k), lerp(1.4, 2.6, k), 1.2] }; }, { fov: 62 })
     // S7 the doorway bricked up course by course
