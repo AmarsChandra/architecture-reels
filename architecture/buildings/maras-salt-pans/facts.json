@@ -1,0 +1,65 @@
+{
+ "building": "Salineras de Maras (Salt Mines / Salt Pans of Maras)",
+ "city": "Maras, Urubamba province, Cusco region, Sacred Valley, Peru",
+ "architect": "none: built and worked by local communities over centuries",
+ "year": "in use since pre-Inca times (often attributed to the Chanapata culture, about AD 200-900); still worked today",
+ "facts": [
+  {
+   "claim": "Salt is produced from a naturally salty spring (often named Qoripujio) that emerges from the hillside just above the pans; described as a warm/hot spring discharging a small stream of heavily salt-laden water",
+   "source": "https://en.wikipedia.org/wiki/Salt_Mines_of_Maras ; https://www.atlasobscura.com/places/salt-pans-of-maras ; https://mail.lacgeo.com/node/662"
+  },
+  {
+   "claim": "Altitude: sources give about 3,200 m to 3,380 m above sea level (Maras town about 3,300 m); spoken as 'more than three thousand metres up'",
+   "value": 3000,
+   "derived": true,
+   "source": "https://en.wikipedia.org/wiki/Maras,_Peru ; https://www.afar.com/places/salt-mines-maras-maras ; https://freewalkingtoursperu.com/en/blog/how-to-get-to-the-salineras-de-maras"
+  },
+  {
+   "claim": "Number of pools: estimates range from about 3,000 to about 4,500 (some sources say 2,000+ or 5,000); spoken hedged as 'reportedly over three thousand pools'",
+   "value": 3000,
+   "source": "https://commons.wikimedia.org/wiki/File:Salineras_de_Maras,_Maras,_Per%C3%BA,_2015-07-30,_DD_12.JPG ; https://listelist.com/maras-salt-mines-peru/ ; https://www.atlasobscura.com/places/salt-pans-of-maras"
+  },
+  {
+   "claim": "Problem: flowing brine never evaporates; solution: the hillside is terraced into small shallow ponds (around 5 square metres, most under 4 m2) separated by low walls",
+   "source": "https://commons.wikimedia.org/wiki/File:Salineras_de_Maras,_Maras,_Per%C3%BA,_2015-07-30,_DD_12.JPG ; https://www.amusingplanet.com/2013/04/pre-inca-salt-pools-at-maras-peru.html"
+  },
+  {
+   "claim": "Problem: one spring, many ponds; solution: the spring feeds a main channel that branches into a network of smaller channels supplying each pond",
+   "source": "https://en.wikipedia.org/wiki/Salt_Mines_of_Maras ; https://www.amusingplanet.com/2013/04/pre-inca-salt-pools-at-maras-peru.html"
+  },
+  {
+   "claim": "A keeper opens a notch in the pond wall to let brine in, then closes the feeder notch and lets the pond dry",
+   "source": "https://en.wikipedia.org/wiki/Salt_Mines_of_Maras ; https://www.kuriositas.com/2014/10/the-ancient-salt-ponds-of-maras-peru.html"
+  },
+  {
+   "claim": "Ponds are filled to a depth of about 5 cm (Wikipedia); spoken as 'about five centimetres deep'",
+   "value": 5,
+   "source": "https://en.wikipedia.org/wiki/Salt_Mines_of_Maras"
+  },
+  {
+   "claim": "Evaporation by sun and wind (no fuel); filling and drying is repeated and salt builds up over about a month; collection happens about once a month in the dry season (AP). Spoken as 'over about a month'",
+   "value": 1,
+   "source": "https://en.wikipedia.org/wiki/Salt_Mines_of_Maras ; https://www.lockhaven.com/uncategorized/2025/11/high-in-perus-andes-villagers-carry-out-centuries-old-work-of-collecting-salt/ ; https://commons.wikimedia.org/wiki/File:Salineras_de_Maras,_Maras,_Per%C3%BA,_2015-07-30,_DD_12.JPG"
+  },
+  {
+   "claim": "The salt is scraped/scooped up, bagged, and the pond is refilled",
+   "source": "https://www.lockhaven.com/uncategorized/2025/11/high-in-perus-andes-villagers-carry-out-centuries-old-work-of-collecting-salt/ ; https://en.wikipedia.org/wiki/Salt_Mines_of_Maras"
+  },
+  {
+   "claim": "Ponds are owned and worked by local families (around 400 families per Wikipedia; number NOT spoken), passed down through generations; a pond can only be sold to residents of the nearby communities",
+   "source": "https://en.wikipedia.org/wiki/Salt_Mines_of_Maras ; https://en.wikipedia.org/wiki/Maras,_Peru"
+  },
+  {
+   "claim": "Used since before the Inca (pre-Inca origin, commonly attributed to the Chanapata culture, AD 200-900)",
+   "source": "https://www.ancientpages.com/2016/09/14/astonishing-pre-inca-salt-ponds-of-maras-in-peru-were-created-by-the-chanapata-culture ; https://www.amusingplanet.com/2013/04/pre-inca-salt-pools-at-maras-peru.html"
+  },
+  {
+   "claim": "Seen from afar the ponds form a patchwork of white, cream, pink and brown squares on the hillside; salt layers can be white or pinkish",
+   "source": "https://en.wikipedia.org/wiki/Maras,_Peru ; https://www.nationalgeographic.com/photo-of-the-day/photo/mineral-pools-peru"
+  },
+  {
+   "claim": "NOT spoken: spring temperature and salinity (no reliable figure found)",
+   "source": "https://mail.lacgeo.com/node/662"
+  }
+ ]
+}

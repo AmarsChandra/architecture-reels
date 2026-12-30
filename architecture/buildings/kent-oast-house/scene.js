@@ -262,7 +262,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   const holeM = new THREE.Mesh(new THREE.CircleGeometry(0.42, 24), new THREE.MeshBasicMaterial({ color: 0x1a1612 })); holeM.rotation.x = -Math.PI / 2; holeM.position.set(PK.x, CF + 0.01, PK.z); barn.add(holeM);
   const heapG = new THREE.Group(); barn.add(heapG);
   const heap = new THREE.Mesh(boxUV(new THREE.BoxGeometry(HEAP.x1 - HEAP.x0, HEAP.h, HEAP.z1 - HEAP.z0).translate(0, HEAP.h / 2, 0), 1.2), heapMat); heap.position.set((HEAP.x0 + HEAP.x1) / 2, CF, (HEAP.z0 + HEAP.z1) / 2); heap.receiveShadow = true; heapG.add(heap);
-  const hcL = []; { const r = rng(61); for (let n = 0; n < 340; n++) { const x = HEAP.x0 + 0.1 + r() * (HEAP.x1 - HEAP.x0 - 0.2), z = HEAP.z0 + 0.1 + r() * (HEAP.z1 - HEAP.z0 - 0.2); if (Math.abs(x - GG.x) < 1.0 && Math.abs(z - GG.z) < 0.9) continue; hcL.push({ p: [x, CF + HEAP.h, z], s: [0.12, 0.18, 0.12], ry: r() * 3, c: r() > 0.5 ? 0xd8d49a : 0xc4c07e }); } }
+  const hcL = []; { const r = rng(61); for (let n = 0; n < 900; n++) { const x = HEAP.x0 + 0.1 + r() * (HEAP.x1 - HEAP.x0 - 0.2), z = HEAP.z0 + 0.1 + r() * (HEAP.z1 - HEAP.z0 - 0.2); if (Math.abs(x - GG.x) < 1.0 && Math.abs(z - GG.z) < 0.9) continue; hcL.push({ p: [x, CF + HEAP.h, z], s: [0.12, 0.18, 0.12], ry: r() * 3, c: r() > 0.5 ? 0xd8d49a : 0xc4c07e }); } }
   instYXZ(heapG, new THREE.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), hcL, false, coneGeo);
   // pocket (sack) hanging through the hole + press
   const sackG = new THREE.CylinderGeometry(0.34, 0.3, 2.0, 18); sackG.translate(0, -1.0, 0);
@@ -533,7 +533,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 
   const dir = withFollow(new Director(camera, { push: 0.12, drift: 0.16 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.4 : 1, hk = t < T0(1) ? 1.8 : 1.5; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) { cam.rotateZ(0.08 * Math.sin(t * 2.6)); } cam.updateMatrixWorld(); });
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.4 : 1, hk = t < T0(1) ? 1.8 : 1.9; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) { cam.rotateZ(0.08 * Math.sin(t * 2.6)); } cam.updateMatrixWorld(); });
   // particles
   dir.post.push((t, cam) => {
     const cut = kilnCut(t);
@@ -670,9 +670,9 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S3 rise over the barn: days tick by, more carts roll in
     .follow(T0(3), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-13, -9, k), lerp(4.5, 8.5, k), lerp(-19, -21, k)], look: [lerp(-20, -18, k), lerp(2.2, 3.4, k), NB.z] }; }, { fov: 62 })
     // S4 the brick kiln rises (cutaway), furnace lights
-    .follow(T0(4), (t, u) => { const k = ease.cruise(u), a = lerp(-1.1, 0.5, k), R = lerp(9.0, 6.8, k); return { pos: [Math.sin(a) * R, lerp(1.6, 5.0, k), -Math.cos(a) * R], look: [0, lerp(1.8, 3.4, k), 0.5] }; }, { fov: 62 })
+    .follow(T0(4), (t, u) => { const k = ease.cruise(u), a = lerp(-1.45, 0.75, k), R = lerp(7.2, 5.4, k); return { pos: [Math.sin(a) * R, lerp(1.2, 5.2, k), -Math.cos(a) * R], look: [0, lerp(1.6, 3.6, k), 0.5] }; }, { fov: 62 })
     // S5 at drying-floor level: slats slide in, cloth unrolls, hops pour on
-    .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-3.4, 2.4, k), lerp(DF + 1.5, DF + 0.8, k), lerp(-4.3, -3.6, k)], look: [lerp(-1.0, 0.8, k), DF + 0.1, 0.7] }; }, { fov: 60 })
+    .follow(T0(5), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-4.2, 3.2, k), lerp(DF + 1.9, DF + 0.7, k), lerp(-4.0, -3.4, k)], look: [lerp(-1.3, 1.0, k), DF + 0.1, 0.7] }; }, { fov: 60 })
     // S6 low, looking up: hot air climbs through the slats
     .follow(T0(6), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(2.8, -1.2, k), lerp(0.9, 3.4, k), lerp(-4.2, -3.6, k)], look: [lerp(0.4, -0.3, k), lerp(DF - 0.8, DF + 0.6, k), 0.8] }; }, { fov: 64 })
     // S7 the thermometer on the drying floor
@@ -686,17 +686,17 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     // S11 kiln + barn cutaway: hops dry, get shovelled across to the cooling floor
     .follow(T0(11), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(1.2, 6.8, k), lerp(5.8, 4.4, k), lerp(-8.8, -7.6, k)], look: [lerp(2.2, 6.4, k), lerp(3.4, 3.2, k), 0.5] }; }, { fov: 62 })
     // S12 ground floor of the barn: the pocket hangs through the floor and is pressed full
-    .follow(T0(12), (t, u) => { const k = ease.cruise(u); const a = lerp(-0.55, 0.35, k), R = lerp(3.9, 4.4, k); return { pos: [PK.x + Math.sin(a) * R, lerp(0.9, 4.4, k), PK.z - Math.cos(a) * R], look: [PK.x, lerp(1.3, 3.6, k), PK.z] }; }, { fov: 58 })
+    .follow(T0(12), (t, u) => { const k = ease.cruise(u); const a = lerp(-0.55, 0.75, k), R = lerp(3.5, 4.2, k); return { pos: [PK.x + Math.sin(a) * R, lerp(0.8, 4.8, k), PK.z - Math.cos(a) * R], look: [PK.x, lerp(1.2, 3.7, k), PK.z] }; }, { fov: 58 })
     // S13-S14 Gus on the cooling heap
-    .follow(T0(13), (t, u) => { const k = ease.cruise(u); const a = lerp(0.75, -0.55, k), R = lerp(3.3, 2.9, k), cx = lerp(10.4, 9.2, k); return { pos: [cx + Math.sin(a) * R, lerp(CF + 2.9, CF + 2.5, k), GG.z - Math.cos(a) * R], look: [cx, CF + 0.35, lerp(0.45, 0.2, k)] }; }, { fov: 50 })
+    .follow(T0(13), (t, u) => { const k = ease.cruise(u); const a = lerp(1.0, -0.85, k), R = lerp(3.0, 2.7, k), cx = lerp(10.4, 9.2, k); return { pos: [cx + Math.sin(a) * R, lerp(CF + 2.9, CF + 2.5, k), GG.z - Math.cos(a) * R], look: [cx, CF + 0.35, lerp(0.45, 0.2, k)] }; }, { fov: 50 })
     // S15 along the farm row: square kilns flip to round
     .follow(T0(15), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-42, -4, k), lerp(3.5, 7.0, k), ROWZ - lerp(12, 10, k)], look: [lerp(-30, -8, k), 5, ROWZ] }; }, { fov: 62 })
     // S16 low from the other end: back to square
-    .follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(7, -4, k), lerp(1.8, 4.2, k), ROWZ - lerp(8, 10, k)], look: [lerp(-10, -17, k), 5.5, ROWZ] }; }, { fov: 64 })
+    .follow(T0(16), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(8, -6, k), lerp(2.2, 5.0, k), ROWZ - lerp(11, 13, k)], look: [lerp(-10, -17, k), 5.5, ROWZ] }; }, { fov: 64 })
     // S17 cutaway: the drying floor becomes a living room
-    .follow(T0(17), (t, u) => { const k = ease.cruise(u); const a = lerp(-0.6, 0.5, k), R = lerp(6.0, 4.6, k); return { pos: [Math.sin(a) * R, lerp(DF + 2.4, DF + 1.3, k), 0.5 - Math.cos(a) * R], look: [lerp(-0.3, 0.3, k), DF + 0.8, 0.9] }; }, { fov: 60 })
+    .follow(T0(17), (t, u) => { const k = ease.cruise(u); const a = lerp(-0.7, 0.3, k), R = lerp(6.0, 4.6, k); return { pos: [Math.sin(a) * R, lerp(DF + 2.4, DF + 1.3, k), 0.5 - Math.cos(a) * R], look: [lerp(-0.3, 0.3, k), DF + 0.8, 0.9] }; }, { fov: 60 })
     // S18 golden sweep past the oast cluster and the hop garden
-    .follow(T0(18), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-15, 13, k), lerp(8.0, 5.0, k), lerp(-16, -15, k)], look: [lerp(0, 7, k), lerp(5, 4.5, k), lerp(2, 3, k)] }; }, { fov: 62 })
+    .follow(T0(18), (t, u) => { const k = ease.cruise(u); return { pos: [lerp(-11, 16, k), lerp(2.6, 6.5, k), lerp(-9.5, -10.5, k)], look: [lerp(-1, 10, k), lerp(4.6, 4.2, k), 2] }; }, { fov: 62 })
     // S19 Gus on the yard wall, camera gliding alongside
     .follow(T0(19), (t, u) => {
       const d = lerp(3.6, 3.3, clamp((t - T0(19)) / (END - T0(19)))), cy = GEND.y + 0.78;
@@ -716,7 +716,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     if (p.y < 0.3) return 'ground';
     for (const b of occB) { if (b[6] && !b[6]()) continue; if (p.x > b[0] && p.x < b[3] && p.y > b[1] && p.y < b[4] && p.z > b[2] && p.z < b[5] && (!b[8] || b[8](p))) return b[7] || 'box'; }
     if (hero.visible && Math.hypot(p.x, p.z) < KR + 0.4 && p.y < RA + 2.6) { if (!(kilnCut(t) && p.z < -0.3 && p.y < RA - 0.5)) return 'kiln'; }
-    if (barn.visible && p.x > BX0 - 0.3 && p.x < BX1 + 0.4 && Math.abs(p.z) < BZ + 0.5 && p.y < RIDGE + 0.4) { if (!(barnCut(t) && (p.z < -1.3 || (p.y > CF + 1.4 && p.y < EAVE)))) return 'barn'; if (Math.abs(p.y - CF) < 0.15 && p.z > -1.05) return 'floor'; }
+    if (barn.visible && p.x > BX0 - 0.3 && p.x < BX1 + 0.4 && Math.abs(p.z) < BZ + 0.5 && p.y < RIDGE + 0.4) { if (!(barnCut(t) && (p.z < -1.3 || (p.y > CF + 1.4 && p.y < EAVE + 1.0)))) return 'barn'; if (Math.abs(p.y - CF) < 0.15 && p.z > -1.05) return 'floor'; }
     for (const c of carts) if (c.g.visible) { const q = c.g.position; if (Math.abs(p.x - q.x) < 3.5 && Math.abs(p.z - q.z) < 3.5 && p.y < 2.2 && Math.hypot(p.x - q.x, p.z - q.z) < 2.0) return 'cart'; }
     if (gus.visible && p.distanceTo(gus.position) < 0.6) return 'gus';
     return null;

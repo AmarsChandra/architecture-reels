@@ -1,6 +1,6 @@
 # All videos
 
-586 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
+587 finished reels, A–Z. Click a name to open the video. Each one has a ready-to-post caption next to it in `videos/<name>.caption.txt`.
 
 | Building | Where | Year | Length | Files |
 |---|---|---|---|---|
@@ -223,6 +223,7 @@
 | [Hemeroscopium House](videos/hemeroscopium-house.mp4) | Las Rozas, Madrid, Spain | 2008 | 76 s | [source](buildings/hemeroscopium-house/) |
 | [Henderson Waves](videos/henderson-waves.mp4) | Singapore | 2008 | 79 s | [source](buildings/henderson-waves/) |
 | [Heydar Aliyev Center](videos/heydar-aliyev-center.mp4) | Baku | 2012 | 78 s | [source](buildings/heydar-aliyev-center/) |
+| [The High Line](videos/high-line-nyc.mp4) | New York City, USA (Manhattan's West Side) | freight viaduct opened 1934; last train 1980; park's first section opened 2009 | 82 s | [source](buildings/high-line-nyc/) |
 | [Himeji Castle](videos/himeji-castle.mp4) | Himeji, Japan | 1609 | 80 s | [source](buildings/himeji-castle/) |
 | [Hoern Bridge (Hoernbruecke)](videos/kiel-folding-bridge.mp4) | Kiel, Germany | 1997 | 79 s | [source](buildings/kiel-folding-bridge/) |
 | [Hong Kong International Airport at Chek Lap Kok](videos/chek-lap-kok-airport.mp4) | Hong Kong | 1998 | 80 s | [source](buildings/chek-lap-kok-airport/) |
