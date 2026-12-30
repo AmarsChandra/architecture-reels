@@ -173,7 +173,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
     g.scale.setScalar(s); world.add(g); return g;
   };
   const boatDefs = [[26, 34, 0.5, 1.2], [50, 6, 2.1, 1], [6, 62, -0.7, 1], [64, 56, 1.2, 1], [-14, 22, 2.6, 0.9], [40, 84, -1.9, 1], [82, 30, 0.2, 1], [-36, 72, 1.0, 1],
-    [127.3, 118.6, 1.3, 1], [114.7, 131.4, 0.3, 1], [46.9, 65.3, 2.2, 1], [53.3, 45.5, 1.0, 1], [100.5, 92.5, 0.4, 1], [88.4, 105, 2.0, 1], [91, 83, 1.1, 1.1], [78.6, 95.6, 2.8, 1], [81.4, 73.8, 0.2, 1], [69, 86.4, 1.7, 1], [72, 64.5, 2.5, 1.1], [59.4, 77.2, 0.9, 1],
+    [127.3, 118.6, 1.3, 1], [114.7, 131.4, 0.3, 1], [135, 127, 2.4, 1], [128, 144, 1.2, 1], [46.9, 65.3, 2.2, 1], [53.3, 45.5, 1.0, 1], [100.5, 92.5, 0.4, 1], [88.4, 105, 2.0, 1], [91, 83, 1.1, 1.1], [78.6, 95.6, 2.8, 1], [81.4, 73.8, 0.2, 1], [69, 86.4, 1.7, 1], [72, 64.5, 2.5, 1.1], [59.4, 77.2, 0.9, 1],
     [34, -106, 0.6, 1.1], [18, -121, 2.2, 1], [56, -128, -0.9, 1], [-6, -112, 1.6, 1]];
   const boats = boatDefs.map(([x, z, ry, s], i) => ({ g: mkBoat(s, i % 3 === 1 ? kit.mat(0x4d7a3e) : hullMat), x, z, ry, s, tilt: (i % 2 ? 1 : -1) * (0.14 + (i % 3) * 0.05), ph: i * 0.9 }));
 
@@ -775,7 +775,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   function finalFace(t) { const [dx, dz] = camDirF(t); return Math.atan2(-dz, dx); }
 
   const dir = withFollow(new Director(camera, { push: 0.08, drift: 0.1 }));
-  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.7 : 1, hk = t < T0(1) ? 3.2 : 1; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.16 * Math.sin(t * 5.3) + 0.05 * Math.sin(t * 13.7)); cam.updateMatrixWorld(); });
+  dir.post.push((t, cam) => { const end = t >= T0(SN.follow) ? 0.7 : 1, hk = t < T0(1) ? 3.2 : 1; cam.rotateY(end * hk * (0.012 * Math.sin(t * 4.7) + 0.005 * Math.sin(t * 11.3))); cam.rotateX(end * hk * (0.01 * Math.sin(t * 5.9 + 1) + 0.003 * Math.sin(t * 13.1))); if (t < T0(1)) cam.rotateZ(0.2 * Math.sin(t * 6.1) + 0.05 * Math.sin(t * 13.7)); cam.updateMatrixWorld(); });
   dir.post.push((t, cam) => hud.forEach(h => {
     const vis = t >= h.a && t < h.b;
     if (!vis) { h.s.visible = false; return; }
@@ -783,7 +783,7 @@ export default async function build({ THREE, kit, anim, style, stage, timing, wo
   }));
   dir
     // S0 hook: low beside the boats as the sea drains, the city pops up behind
-    .follow(T0(0), (t, u) => { const k = 0.85 * u + 0.15 * ease.out(u), y = lerp(8.5, FL + 6.0, k); return { pos: [lerp(128, 40, k), y, lerp(132, 46, k)], look: [lerp(100, 20, k), lerp(FL, FL + 3.0, k), lerp(105, 26, k)] }; }, { fov: 66, push: 0, drift: 0 })
+    .follow(T0(0), (t, u) => { const k = 0.85 * u + 0.15 * ease.out(u), y = lerp(8.0, FL + 5.2, k); return { pos: [lerp(146, 39, k), y, lerp(149, 45, k)], look: [lerp(124, 20, k), lerp(FL - 1, FL + 3.0, k), lerp(128, 26, k)] }; }, { fov: 66, push: 0, drift: 0 })
     // S1 rewind: close on the gauge as the water climbs back
     .follow(T0(1), (t, u) => { const k = ease.cruise(u), y = wlS(t); return { pos: [GA.x + lerp(7.5, 5.5, k), y + lerp(1.4, 2.0, k), GA.z + lerp(-1.5, -2.5, k)], look: [GA.x, y + 0.9, GA.z + 1] }; }, { fov: 60, push: 0, drift: 0 })
     // S2-S3 sand pile at the causeway end
