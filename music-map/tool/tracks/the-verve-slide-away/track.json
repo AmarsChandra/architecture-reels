@@ -1,0 +1,23 @@
+{
+  "title": "Slide Away",
+  "artist": "The Verve",
+  "label": "Hut",
+  "year": "1993",
+  "genre": "Shoegaze",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/131738880",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2016-09-09",
+  "target": [
+    5398,
+    3502
+  ]
+}
