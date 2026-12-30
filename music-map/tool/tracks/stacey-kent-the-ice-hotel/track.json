@@ -1,0 +1,23 @@
+{
+  "title": "The Ice Hotel",
+  "artist": "Stacey Kent",
+  "label": "Blue Note",
+  "year": "2007",
+  "genre": "Bossa Nova",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Frost blooming on a hotel window.",
+  "deezer_url": "https://www.deezer.com/track/1084614172",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2007-09-07",
+  "target": [
+    6048,
+    2081
+  ]
+}
