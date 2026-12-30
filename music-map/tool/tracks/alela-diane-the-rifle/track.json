@@ -1,0 +1,24 @@
+{
+  "title": "The Rifle",
+  "artist": "Alela Diane",
+  "label": "Holocene",
+  "year": "2006",
+  "genre": "Folk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/80200940",
+  "video_url": "",
+  "_deezer_genres": [
+    "Folk",
+    "Singer & Songwriter"
+  ],
+  "_deezer_release_date": "2006-10-24",
+  "target": [
+    6531,
+    882
+  ]
+}
