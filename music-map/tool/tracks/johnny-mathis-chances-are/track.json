@@ -1,0 +1,23 @@
+{
+  "title": "Chances Are",
+  "artist": "Johnny Mathis",
+  "label": "Columbia",
+  "year": "1957",
+  "genre": "Lounge",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Slow dance under paper lanterns.",
+  "deezer_url": "https://www.deezer.com/track/585831",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2004-04-09",
+  "target": [
+    5264,
+    1989
+  ]
+}
