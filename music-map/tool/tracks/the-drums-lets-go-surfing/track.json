@@ -1,0 +1,23 @@
+{
+  "title": "Lets Go Surfing",
+  "artist": "The Drums",
+  "label": "Moshi Moshi",
+  "year": "2009",
+  "genre": "Indie Pop",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Salt air through an open car window.",
+  "deezer_url": "https://www.deezer.com/track/6602986",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2010-01-01",
+  "target": [
+    1540,
+    3579
+  ]
+}
