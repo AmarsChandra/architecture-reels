@@ -1,0 +1,23 @@
+{
+  "title": "Jardin d'hiver",
+  "artist": "Henri Salvador",
+  "label": "Source",
+  "year": "2000",
+  "genre": "Lounge",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Snow falling on a Parisian winter garden.",
+  "deezer_url": "https://www.deezer.com/track/3129603",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2000-10-15",
+  "target": [
+    5411,
+    2005
+  ]
+}
