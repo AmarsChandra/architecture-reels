@@ -1,0 +1,23 @@
+{
+  "title": "Lost in My Mind",
+  "artist": "The Head And The Heart",
+  "label": "Sub Pop",
+  "year": "2011",
+  "genre": "Folk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3025976151",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2011-12-13",
+  "target": [
+    6548,
+    1007
+  ]
+}
