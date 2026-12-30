@@ -1,0 +1,23 @@
+{
+  "title": "Radio Ballet",
+  "artist": "Eluvium",
+  "label": "Temporary Residence",
+  "year": "2007",
+  "genre": "Ambient",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/62743417",
+  "video_url": "",
+  "_deezer_genres": [
+    "Classical"
+  ],
+  "_deezer_release_date": "2013-02-14",
+  "target": [
+    1406,
+    763
+  ]
+}
