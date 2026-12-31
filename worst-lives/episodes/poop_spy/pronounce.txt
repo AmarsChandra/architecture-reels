@@ -1,0 +1,2 @@
+# Per-episode pronunciation fixes
+Tarrare = tɑːɹˈɑːɹ     # French: ta-RAR
