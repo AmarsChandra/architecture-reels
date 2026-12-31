@@ -1,0 +1,23 @@
+{
+  "title": "Gbeti Madjro",
+  "artist": "Orchestre Poly-Rythmo de Cotonou",
+  "label": "Albarika Store",
+  "year": "1973",
+  "genre": "Afrobeat",
+  "country": "Benin",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4373785131",
+  "video_url": "",
+  "_deezer_genres": [
+    "African Music"
+  ],
+  "_deezer_release_date": "2008-03-17",
+  "target": [
+    3632,
+    2569
+  ]
+}
