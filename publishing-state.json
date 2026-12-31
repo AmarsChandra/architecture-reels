@@ -301,6 +301,18 @@
       "status": "scheduled",
       "title": "A Tribe Called Quest \u2014 Electric Relaxation",
       "video_id": "B-FJYYaW_y8"
+    },
+    "music-map:music-map/videos/aaron-neville-tell-it-like-it-is.mp4": {
+      "blob_sha": "78b746178c864a68498203142f3ed4025d329b9f",
+      "channel": "music-map",
+      "channel_id": "UCb3aMCsyHU26-320pHs7lhg",
+      "local_time": "2027-01-03T09:00:00-05:00",
+      "path": "music-map/videos/aaron-neville-tell-it-like-it-is.mp4",
+      "publish_at": "2027-01-03T14:00:00Z",
+      "size": 12525849,
+      "source_commit": "aec48c4661bd52c20d0343260c11cde0e718fcc1",
+      "status": "uploading",
+      "title": "Aaron Neville \u2014 Tell It Like It Is"
     }
   },
   "version": 1
