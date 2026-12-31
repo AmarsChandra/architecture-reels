@@ -125,6 +125,20 @@ Copy `episodes/tree_eater/storyboard.js` as a template. A shot looks like this:
 **Prompt for Claude (storyboard):**
 > Read WORKFLOW.md and episodes/tree_eater/storyboard.js, then write episodes/<name>/storyboard.js for this script. Use one shot per sentence or beat (~40 shots), with a new framing every 1.5–2.5 s. Put the weirdest image in the cold open. Every reveal gets a visual change, such as an expression switch, an fx, an overlay, or SFX. Use the location card on the place line, a counter for any number of days or years, poster text for the "one rule"-type line, and the search bar on the last line. Add new backgrounds, presets, or props in the engine if the setting needs them, in the same flat style. Then run `./make.sh <name> preview` and fix anything that looks wrong in the contact sheet.
 
+### Step 3b: Episode-specific art (keep it inside the episode)
+Several episodes can be in production at once, so **an episode never edits `engine/` or `pipeline/`**. Everything new goes in that episode's `storyboard.js`, which loads after the engine and can extend it:
+```js
+// new background
+BG.rome_street = (t, o = {}) => sky([[0,'#f6c27a'],[1,'#e88a4a']]) + ground(1500,'#c9a26b') + /* ... */ '';
+// new prop
+PROPS.vat = (x, y, s = 1) => g(ell(0,0,220,60,'#7a5230') + /* ... */ '', `translate(${x},${y}) scale(${s})`);
+// new hat / hair / outfit: wrap the global function, fall back to the original
+const _hat = hat;       hat = (o, r) => o.hat === 'laurel' ? /* svg */ '' : _hat(o, r);
+const _hairF = hairFront; hairFront = (o, r) => o.hair === 'wig' ? /* svg */ '' : _hairF(o, r);
+OUTFITS.aztec = { ...OUTFITS.tunic, robe: '#2f8f83' };   // see OUTFITS in characters.js for the fields
+```
+Use the helpers from `core.js` / `backgrounds.js` (`rect circ ell path stroke g grad rgrad sky sun ground cloud rays moon house lantern`) and keep the flat, bold, thick-outline look. If something truly can't be done from the storyboard, note it for a later shared engine change instead of editing the engine. Renders queue automatically (`make.sh` takes a lock), so several episodes can be built at once.
+
 ### Step 4: Preview, then build
 ```bash
 ./make.sh <name> preview    # ~30 s: voice + contact sheet → episodes/<name>/build/preview_sheet.jpg

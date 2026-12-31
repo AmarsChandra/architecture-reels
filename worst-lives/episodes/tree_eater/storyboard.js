@@ -27,8 +27,7 @@ window.STORY = {
   intro: {
     marquee: 'WORST LIVES',
     land: 'who you are$+0.5',          // wheel stops here
-    title: 'The Tree Eater-0.35',
-  musicFlavor: 'japan',   // generic | japan | china  (swaps lead instruments)     // cut to title card
+    title: 'The Tree Eater-0.35',   // cut to title card
     end: 'Bro',
     turns: 3.3,
     segments: [

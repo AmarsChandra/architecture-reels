@@ -25,5 +25,7 @@ print("preview ->",d+"/build/preview_sheet.jpg")
 PY
   exit 0
 fi
-(cd engine && node render.js "../$DIR" --fps "${FPS:-30}" --workers "${WORKERS:-4}")
+# Full renders use every core, so builds queue on a lock (safe to launch several episodes at once).
+echo "waiting for render slot..."
+( flock 9; echo "rendering $EP"; cd engine && node render.js "../$DIR" --fps "${FPS:-30}" --workers "${WORKERS:-4}" ) 9>/tmp/worstlives_render.lock
 python3 pipeline/mix.py "$DIR" 2>&1 | grep -v -i warn

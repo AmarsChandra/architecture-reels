@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<script src="../engine/core.js"></script><script src="../engine/characters.js"></script><script src="../engine/backgrounds.js"></script>
+<style>@font-face{font-family:Anton;src:url(../assets/fonts/Anton.ttf)}@font-face{font-family:Mont;src:url(../assets/fonts/Montserrat.ttf);font-weight:100 900}
+body{margin:0;background:#000}svg{display:block}</style></head><body><svg id="s" width="800" height="800" viewBox="0 0 800 800"></svg>
+<script>
+const V = new URLSearchParams(location.search).get('v') || 'a';
+const hero = { outfit: 'kimono', hair: 'topknot', robe: '#3f6fb5', belt: '#e4b33d', pattern: 'waves', expr: 'scared', t: 0.5, blink: false, sweat: true };
+function bg(){ return grad('bgp',[[0,'#6e0f18'],[1,'#22040a']]) + rect(0,0,800,800,'url(#bgp)') + rays(400,400,'#ff9a6a',20,.09,0,1200); }
+function banner(y, size=88){
+  return g(rect(-250,-62,500,124,'#2a0a0f','rx="22" stroke="#d9a441" stroke-width="8"') + rect(-234,-46,468,92,'#7a1420','rx="12"')
+   + [...Array(14)].map((_,i)=>circ(-222+i*34.2,-54,5.5,'#fff3b0')+circ(-222+i*34.2,54,5.5,'#fff3b0')).join('')
+   + `<text x="0" y="${size*.36}" text-anchor="middle" font-family="Anton" font-size="${size}" fill="#FFF1D2" letter-spacing="3">WORST LIVES</text>`, `translate(400,${y})`);
+}
+let s = '';
+if (V === 'a') { // big scared face on red sun + marquee banner
+  s += bg() + circ(400,360,270,'#e8452f') + circ(400,360,270,'#000','opacity=".06"');
+  s += g(head({ ...hero }), 'translate(400,350) scale(2.35)');
+  s += banner(640);
+} else if (V === 'b') { // face only, no text (cleanest at tiny sizes)
+  s += bg() + circ(400,400,300,'#e8452f');
+  s += g(head({ ...hero }), 'translate(400,420) scale(2.75)');
+} else if (V === 'c') { // tree eater mascot full-ish with log, marquee on top
+  s += bg() + circ(400,470,260,'#e8664a');
+  s += CharSvg({ outfit:'whiterobe', hair:'long', props:['sprout','log'], pose:'hold', expr:'scared', thin:.3, x:400, y:900, s:1.22, t:.5, blink:false, noBob:true, shadow:false });
+  s += banner(170, 80);
+}
+s += rgrad('vg',[[.62,'#000',0],[1,'#000',.55]]) + rect(0,0,800,800,'url(#vg)');
+document.getElementById('s').innerHTML = s;
+window.READY = true;
+</script></body></html>
