@@ -1,0 +1,4 @@
+# Per-episode pronunciation fixes
+Pompeii = pɑːmpˈeɪ        # pom-PAY
+Stephanus = stˈɛfənəs     # STEF-uh-nus
+Fullonica = fʊlˈɑːnɪkə    # full-ON-ih-ka
