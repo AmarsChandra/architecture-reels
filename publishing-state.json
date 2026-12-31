@@ -327,6 +327,18 @@
       "status": "scheduled",
       "title": "Aaron Neville \u2014 Tell It Like It Is",
       "video_id": "QkTvmuObfdw"
+    },
+    "music-map:music-map/videos/abc-the-look-of-love.mp4": {
+      "blob_sha": "e7893d1c2a50ed70fbb54d8d1753df2b24aac5fa",
+      "channel": "music-map",
+      "channel_id": "UCb3aMCsyHU26-320pHs7lhg",
+      "local_time": "2027-01-03T14:00:00-05:00",
+      "path": "music-map/videos/abc-the-look-of-love.mp4",
+      "publish_at": "2027-01-03T19:00:00Z",
+      "size": 13090888,
+      "source_commit": "aec48c4661bd52c20d0343260c11cde0e718fcc1",
+      "status": "uploading",
+      "title": "ABC \u2014 The Look Of Love"
     }
   },
   "version": 1
