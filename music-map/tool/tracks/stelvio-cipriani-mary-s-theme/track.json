@@ -1,0 +1,24 @@
+{
+  "title": "Mary's Theme",
+  "artist": "Stelvio Cipriani",
+  "label": "CAM",
+  "year": "1970",
+  "genre": "Lounge",
+  "country": "Italy",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4204658842",
+  "video_url": "",
+  "_deezer_genres": [
+    "Films/Games",
+    "Film Scores"
+  ],
+  "_deezer_release_date": "2012-05-31",
+  "target": [
+    5688,
+    1664
+  ]
+}
