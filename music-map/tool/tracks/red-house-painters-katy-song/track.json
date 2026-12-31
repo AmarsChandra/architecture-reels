@@ -1,0 +1,23 @@
+{
+  "title": "Katy Song",
+  "artist": "Red House Painters",
+  "label": "4AD",
+  "year": "1993",
+  "genre": "Folk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Grey fog rolling over the Golden Gate.",
+  "deezer_url": "https://www.deezer.com/track/66537379",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "1999-01-01",
+  "target": [
+    5056,
+    377
+  ]
+}
