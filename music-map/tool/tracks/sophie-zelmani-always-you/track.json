@@ -1,0 +1,23 @@
+{
+  "title": "Always You",
+  "artist": "Sophie Zelmani",
+  "label": "Columbia",
+  "year": "1995",
+  "genre": "Chill",
+  "country": "Sweden",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/15117235",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "1995-11-03",
+  "target": [
+    7138,
+    1933
+  ]
+}
