@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Build an episode end-to-end.
+#   ./make.sh <episode>            voice -> render -> mix -> episodes/<episode>/<episode>.mp4
+#   ./make.sh <episode> preview    voice + a contact sheet of stills (fast storyboard check)
+#   ./make.sh <episode> video      re-render + re-mix only (after storyboard edits; keeps the voice)
+#   TTS_ENGINE=elevenlabs ELEVENLABS_API_KEY=... ./make.sh <episode>   (premium voice)
+set -euo pipefail
+cd "$(dirname "$0")"
+EP="$1"; MODE="${2:-full}"; DIR="episodes/$EP"
+[ -f "$DIR/script.txt" ] || { echo "missing $DIR/script.txt"; exit 1; }
+if [ "$MODE" != "video" ]; then python3 pipeline/pronounce.py "$DIR" 2>&1 | grep -v -i warn; python3 pipeline/voice.py "$DIR" 2>&1 | grep -v -i warn; fi
+if [ "$MODE" = "preview" ]; then
+  DUR=$(python3 -c "import json;print(json.load(open('$DIR/build/words.json'))['duration'])")
+  TS=$(python3 -c "print(','.join(f'{t:.2f}' for t in [x*2.0+0.6 for x in range(int($DUR/2.0))]))")
+  rm -rf "$DIR/build/stills"; (cd engine && node render.js "../$DIR" --still "$TS")
+  ffmpeg -v error -y -pattern_type glob -i "$DIR/build/stills/t*.jpg" -vf "scale=216:-1,tile=10x5" -frames:v 1 "$DIR/build/preview_sheet.jpg" 2>/dev/null || true
+  python3 - "$DIR" <<'PY'
+import sys,glob,re,subprocess
+d=sys.argv[1]; fs=sorted(glob.glob(d+"/build/stills/t*.jpg"),key=lambda f:float(re.findall(r"t([\d.]+)\.jpg",f)[0]))
+inp=sum([["-i",f] for f in fs],[]); n=len(fs); cols=10
+lay="|".join(f"{(i%cols)*216}_{(i//cols)*384}" for i in range(n))
+flt="".join(f"[{i}]scale=216:-1[v{i}];" for i in range(n))+"".join(f"[v{i}]" for i in range(n))+f"xstack=inputs={n}:layout={lay}:fill=black"
+subprocess.run(["ffmpeg","-v","error","-y",*inp,"-filter_complex",flt,d+"/build/preview_sheet.jpg"],check=True)
+print("preview ->",d+"/build/preview_sheet.jpg")
+PY
+  exit 0
+fi
+(cd engine && node render.js "../$DIR" --fps "${FPS:-30}" --workers "${WORKERS:-4}")
+python3 pipeline/mix.py "$DIR" 2>&1 | grep -v -i warn

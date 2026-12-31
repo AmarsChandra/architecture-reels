@@ -1,0 +1,3 @@
+# Global pronunciation fixes (applies to every episode). See pipeline/pronounce.py for the format.
+samurai = sˈæmʊɹˌaɪ
+bury = bˈɛɹˌiː          # plain bˈɛɹi gets swallowed into "bear"

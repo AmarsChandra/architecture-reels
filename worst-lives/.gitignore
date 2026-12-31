@@ -1,0 +1,5 @@
+models/
+.venv-cb/
+episodes/*/build/
+__pycache__/
+node_modules/

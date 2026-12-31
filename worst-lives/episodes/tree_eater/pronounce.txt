@@ -1,0 +1,3 @@
+# Per-episode pronunciation fixes
+bows = bˈaʊz            # as in bowing down, not a bow tie
+Shinnyokai = ʃˈɪnjoʊkˌaɪ   # shin-nyo-kai

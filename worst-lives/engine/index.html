@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<script src="core.js"></script><script src="characters.js"></script><script src="backgrounds.js"></script>
+<script src="overlays.js"></script><script src="props.js"></script><script src="intro.js"></script><script src="engine.js"></script>
+<script>
+document.write('<style>' + OVERLAY_CSS + '</style>');
+const EP = new URLSearchParams(location.search).get('ep');
+document.write(`<script src="../episodes/${EP}/build/words.js"><\/script><script src="../episodes/${EP}/storyboard.js"><\/script>`);
+</script></head>
+<body><div id="stage"><div id="scene"></div><div id="ov"></div>
+<div id="grain" style="position:absolute;inset:0;mix-blend-mode:overlay;opacity:.16;pointer-events:none"></div>
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 48%,rgba(0,0,0,0) 55%,rgba(20,5,10,.5) 100%);pointer-events:none"></div>
+</div>
+<script>
+// paper-grain texture (deterministic)
+(function(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');const d=x.createImageData(512,512);const R=rng(42);
+for(let i=0;i<d.data.length;i+=4){const v=110+R()*36+(R()<.02?-40:0);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}x.putImageData(d,0,0);
+document.getElementById('grain').style.backgroundImage=`url(${c.toDataURL()})`;})();
+setup(window.STORY, window.WORDS_DATA);
+window.READY = true;
+</script></body></html>

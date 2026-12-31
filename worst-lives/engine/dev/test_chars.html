@@ -1,0 +1,9 @@
+<html><body style="margin:0;background:#c9a9d6"><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../core.js"></script><script src="../characters.js"></script><script>
+const P=PRESETS; let s='';
+const row=(list,y)=>list.forEach((o,i)=>{s+=CharSvg({x:140+i*270,y,s:.62,t:1,...o});});
+row([{...P.peasant,expr:'neutral'},{...P.samurai},{...P.oldmonk,expr:'happy'},{...P.monk,expr:'worried'}],560);
+row([{outfit:'whiterobe',hair:'long',props:['sprout','log'],pose:'hold',expr:'scared'},{...P.girl,expr:'happy'},{...P.mom,expr:'worried',pose:'cover'},{...P.peasant,props:['bucket'],expr:'shocked',poop:1}],1060);
+row([{outfit:'whiterobe',hair:'long',props:['sprout'],pose:'seated',thin:.8,expr:'sick'},{outfit:'goldrobe',hair:'long',hat:'mitre',pose:'seated',expr:'sleep',thin:1,props:['flower']},{...P.oldmonk,props:['bowl'],pose:'hold',expr:'smug'},{...P.king,expr:'sad'}],1560);
+document.getElementById('s').innerHTML=s;
+</script></body></html>
