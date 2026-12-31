@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Tainted Love",
+  "artist": "Soft Cell",
+  "year": 1981,
+  "bpm": 71.6,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "SOS",
+  "artist": "Rihanna",
+  "year": 2006,
+  "bpm": 137.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.9567,
+ "pitch_st": -1.0,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 71.60 -> 137.00 BPM",
+  "search": "best    speed 0.9567 (96%)  pitch -1.00 st  linked -0.77  -> varispeed   [mix vs song mixg]  score 0.571",
+  "controls": "control pitch 0: 0.286, speed 1.0, pitch 0: 0.283, pitch +1.0: 0.179, pitch -3.0: 0.222   margin +0.286"
+ },
+ "map": {
+  "sample_t0": 18.177,
+  "song_t0": 14.025
+ }
+}

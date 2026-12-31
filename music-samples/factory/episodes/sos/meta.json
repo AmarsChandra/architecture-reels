@@ -1,0 +1,18 @@
+{
+ "song": {
+  "title": "SOS",
+  "artist": "Rihanna",
+  "year": 2006,
+  "audio": "raw/song_deezer.mp3",
+  "cover": "raw/song_cover.jpg",
+  "color": "#c4512a"
+ },
+ "sample": {
+  "title": "Tainted Love",
+  "artist": "Soft Cell",
+  "year": 1981,
+  "audio": "raw/sample_deezer.mp3",
+  "cover": "raw/sample_cover.jpg",
+  "color": "#2f5f8f"
+ }
+}
