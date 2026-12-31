@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Shut Up and Drive",
+   "artist": "Rihanna",
+   "meta": "2007 · 133 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Blue Monday",
+   "artist": "New Order",
+   "meta": "1983 · 131 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 4.91,
+   "thumb": "sample",
+   "title": "Same speed",
+   "panels": [
+    {
+     "label": "NEW ORDER",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "131 BPM",
+     "playhead": false
+    },
+    {
+     "label": "NEW ORDER",
+     "tag": "SAME SPEED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "133 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "102%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "131 → 133"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 4.91,
+   "thumb": "sample",
+   "title": "Pitch it down",
+   "panels": [
+    {
+     "label": "NEW ORDER",
+     "tag": "SAME SPEED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "102%",
+     "playhead": false
+    },
+    {
+     "label": "NEW ORDER",
+     "tag": "AS RIHANNA USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "−1.3 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "102%"
+    ],
+    [
+     "PITCH",
+     "−1.3 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "NEW ORDER",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "RIHANNA",
+     "tag": "SHUT UP AND DRIVE",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     1.805,
+     1
+    ],
+    [
+     3.609,
+     0
+    ],
+    [
+     5.414,
+     1
+    ],
+    [
+     7.218,
+     0
+    ],
+    [
+     9.023,
+     1
+    ],
+    [
+     10.827,
+     0
+    ],
+    [
+     12.632,
+     1
+    ],
+    [
+     14.436,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "102% · −1.3 st",
+   "panels": [
+    {
+     "label": "NEW ORDER",
+     "tag": "BLUE MONDAY",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "131 BPM",
+     "playhead": false
+    },
+    {
+     "label": "RIHANNA",
+     "tag": "SHUT UP AND DRIVE",
+     "color": "song",
+     "peaks": "outro",
+     "range": "133 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "102%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "−1.3 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

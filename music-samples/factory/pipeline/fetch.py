@@ -28,18 +28,27 @@ def download(url, path):
 
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 
+HARMLESS = re.compile(r'\s*[\(\[-]\s*(album version|single version|original version|explicit( version)?|clean( version)?|'
+                      r'remaster(ed)?( \d{4})?( version)?|\d{4} remaster(ed)?|mono|stereo|feat\.?[^\)\]]*|with [^\)\]]*)\s*[\)\]]?', re.I)
+BAD = ('remix', 'mix', 'club', 'dub', 'rework', 'live', 'edit', 'cover', 'instrumental', 'karaoke', 'sped up', 'slowed',
+       'unreleased', 'version', 'demo', 'leak', 'extended', 'snippet', 'acapella', 'a cappella', 'reverb', 'flip', 'mashup',
+       'acoustic', 'medley', 'tribute', 'originally performed')
+
+def clean(title): return HARMLESS.sub('', title).strip()
+
 def match(want_artist, want_title, artist, title):
-    t = norm(title)
-    bad = any(w in title.lower() and w not in want_title.lower() for w in
-              ('remix', 'live', 'edit', 'cover', 'instrumental', 'karaoke', 'sped up', 'slowed', 'unreleased', 'version',
-               'demo', 'leak', 'extended', 'snippet', 'acapella', 'reverb', 'flip', 'mashup'))
-    return norm(want_artist) in norm(artist) and norm(want_title) in t and not bad
+    c = clean(title).lower()
+    bad = any(w in c and w not in want_title.lower() for w in BAD)
+    return norm(want_artist) in norm(artist) and norm(want_title) in norm(title) and not bad
+
+def rank(want_title, title):   # 0 = exact title after removing harmless tags, 1 = contains it
+    return 0 if norm(clean(title)) == norm(want_title) else 1
 
 def apple(artist, title, out, role, rep):
     hits = []
     for q in (f'{artist} {title}', title):                                  # artist+title, then title alone
         hits += get_json(f'https://itunes.apple.com/search?term={urllib.parse.quote(q)}&entity=song&limit=25')['results']
-    for r in hits:
+    for r in sorted(hits, key=lambda r: rank(title, r['trackName'])):
         if match(artist, title, r['artistName'], r['trackName']):
             download(r['previewUrl'], f'{out}/{role}_apple.m4a')
             download(r['artworkUrl100'].replace('100x100bb', '3000x3000bb'), f'{out}/{role}_cover.jpg')
@@ -50,12 +59,12 @@ def deezer(artist, title, out, role, rep):
     hits = []
     for q in (f'artist:"{artist}" track:"{title}"', f'{artist} {title}'):   # strict query, then plain
         hits += get_json(f'https://api.deezer.com/search?q={urllib.parse.quote(q)}&limit=10')['data']
-    for r in hits:
+    for r in sorted(hits, key=lambda r: rank(title, r['title'])):
         if match(artist, title, r['artist']['name'], r['title']):
             download(r['preview'], f'{out}/{role}_deezer.mp3')
             d = get_json(f'https://api.deezer.com/track/{r["id"]}')
             rep['deezer'] = {'title': r['title'], 'artist': r['artist']['name'], 'duration': r['duration'], 'isrc': d.get('isrc'),
-                             'bpm': d.get('bpm') or None, 'album': r['album']['title']}
+                             'bpm': d.get('bpm') or None, 'album': r['album']['title'], 'cover_xl': r['album'].get('cover_xl')}
             return
 
 def soundcloud(artist, title, out, role, rep):
@@ -96,6 +105,9 @@ if __name__ == '__main__':
             download(x['artwork'], f'{out}/{role}_cover_src')
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{out}/{role}_cover_src', f'{out}/{role}_cover.jpg'], check=True)
             os.remove(f'{out}/{role}_cover_src'); rep['cover'] = 'soundcloud:' + x['artwork']; break
+    cx = (rep.get('deezer') or {}).get('cover_xl') or ''
+    if not os.path.exists(f'{out}/{role}_cover.jpg') and cx.startswith('https://'):   # last fallback: Deezer album art (1000x1000)
+        download(cx, f'{out}/{role}_cover.jpg'); rep['cover'] = 'deezer:' + cx
     json.dump(rep, open(f'{out}/{role}_sources.json', 'w'), indent=1)
     sc = [x for x in rep.get('soundcloud', []) if x['result'] == 'ok']
     print(f"{role}: soundcloud={'FULL' if sc else 'no (' + ','.join(x['result'] for x in rep.get('soundcloud', [])) + ')'}"

@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Blue Monday",
+  "artist": "New Order",
+  "year": 1983,
+  "bpm": 130.5,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Shut Up and Drive",
+  "artist": "Rihanna",
+  "year": 2007,
+  "bpm": 133.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0192,
+ "pitch_st": -1.33,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 130.50 -> 133.00 BPM",
+  "search": "best    speed 1.0192 (102%)  pitch -1.33 st  linked +0.33  -> stretch+pitch   [mix vs song mixg]  score 0.651",
+  "controls": "control pitch 0: 0.467, pitch +0.7: 0.407, pitch -3.3: 0.463   margin +0.184"
+ },
+ "map": {
+  "sample_t0": 20.384,
+  "song_t0": 10.53
+ }
+}
