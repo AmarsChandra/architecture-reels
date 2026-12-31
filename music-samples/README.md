@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/teenage-fever.mp4` | Drake "Teenage Fever" ← Jennifer Lopez "If You Had My Love" | Map | 69% speed, −7 st; Deezer and Apple song previews agree |
 | `videos/hotline-bling.mp4` | Drake "Hotline Bling" ← Timmy Thomas "Why Can't We Live Together" | Map | 128% speed, +2.3 st set separately (margin +0.265) |
 | `videos/shut-up-and-drive.mp4` | Rihanna "Shut Up and Drive" ← New Order "Blue Monday" | Map | 102% speed, −1.3 st; checked on the 1983 original (Apple) and the '88 version (Deezer), both agree |
 | `videos/power.mp4` | Kanye West "POWER" ← King Crimson "21st Century Schizoid Man" | Map | 82% speed, +1.5 st set separately; Apple preview agrees (85%, +1.5 st) |
