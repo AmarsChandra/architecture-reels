@@ -1,0 +1,2 @@
+# Per-episode pronunciation fixes
+Laika = lˈaɪkə   # LIE-kuh (Russian Лайка)
