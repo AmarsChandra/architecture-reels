@@ -1,0 +1,23 @@
+{
+  "title": "La bambola",
+  "artist": "Patty Pravo",
+  "label": "ARC",
+  "year": "1968",
+  "genre": "Yé-yé",
+  "country": "Italy",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1021070",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2000-11-25",
+  "target": [
+    2112,
+    2253
+  ]
+}
