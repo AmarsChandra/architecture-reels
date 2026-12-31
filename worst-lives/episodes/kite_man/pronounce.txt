@@ -1,0 +1,4 @@
+# Per-episode pronunciation fixes
+Yuan = jˈuːɛn              # yoo-en (Mandarin yuan)
+Yuans = jˈuːɛnz
+Huangtou = hwˈɑŋtˌoʊ       # hwahng-toe
