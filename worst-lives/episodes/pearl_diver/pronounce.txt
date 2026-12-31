@@ -1,0 +1,5 @@
+# Per-episode pronunciation fixes
+Lucayan = luːkˈaɪən          # loo-KYE-an
+Lucayans = luːkˈaɪənz
+Cubagua = kuːbˈɑːɡwə         # koo-BAH-gwah
+Bahamas = bəhˈɑːməz
