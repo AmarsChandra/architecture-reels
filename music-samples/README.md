@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/crazy-in-love.mp4` | Beyoncé "Crazy In Love" ← The Chi-Lites "Are You My Woman" | Map | 88% speed, −1.8 st set separately (margin +0.198) |
 | `videos/emotionless.mp4` | Drake "Emotionless" ← Mariah Carey "Emotions" | Map | 75% speed, +1.2 st set separately; Deezer and Apple song previews agree |
 | `videos/teenage-fever.mp4` | Drake "Teenage Fever" ← Jennifer Lopez "If You Had My Love" | Map | 69% speed, −7 st; Deezer and Apple song previews agree |
 | `videos/hotline-bling.mp4` | Drake "Hotline Bling" ← Timmy Thomas "Why Can't We Live Together" | Map | 128% speed, +2.3 st set separately (margin +0.265) |

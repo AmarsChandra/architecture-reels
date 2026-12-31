@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Crazy In Love",
+   "artist": "Beyoncé",
+   "meta": "2003 · 99 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Are You My Woman",
+   "artist": "The Chi-Lites",
+   "meta": "1970 · 113 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 5.68,
+   "thumb": "sample",
+   "title": "Slow it down",
+   "panels": [
+    {
+     "label": "THE CHI-LITES",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "113 BPM",
+     "playhead": false
+    },
+    {
+     "label": "THE CHI-LITES",
+     "tag": "SLOWED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "99 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "88%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "113 → 99"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 5.68,
+   "thumb": "sample",
+   "title": "Pitch it down",
+   "panels": [
+    {
+     "label": "THE CHI-LITES",
+     "tag": "SLOWED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "88%",
+     "playhead": false
+    },
+    {
+     "label": "THE CHI-LITES",
+     "tag": "AS BEYONCÉ USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "−1.8 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "88%"
+    ],
+    [
+     "PITCH",
+     "−1.8 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "THE CHI-LITES",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "BEYONCÉ",
+     "tag": "CRAZY IN LOVE",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.417,
+     1
+    ],
+    [
+     4.834,
+     0
+    ],
+    [
+     7.251,
+     1
+    ],
+    [
+     9.668,
+     0
+    ],
+    [
+     12.085,
+     1
+    ],
+    [
+     14.502,
+     0
+    ],
+    [
+     16.918,
+     1
+    ],
+    [
+     19.335,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "88% · −1.8 st",
+   "panels": [
+    {
+     "label": "THE CHI-LITES",
+     "tag": "ARE YOU MY WOMAN",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "113 BPM",
+     "playhead": false
+    },
+    {
+     "label": "BEYONCÉ",
+     "tag": "CRAZY IN LOVE",
+     "color": "song",
+     "peaks": "outro",
+     "range": "99 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "88%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "−1.8 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

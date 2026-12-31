@@ -26,7 +26,8 @@ def download(url, path):
     with urllib.request.urlopen(url, timeout=60) as r, open(path, 'wb') as f:
         f.write(r.read())
 
-norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
+import unicodedata
+norm = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower())   # fold accents: JAŸ-Z -> jayz, Beyoncé -> beyonce
 
 HARMLESS = re.compile(r'\s*[\(\[-]\s*(album version|single version|original version|explicit( version)?|clean( version)?|'
                       r'remaster(ed)?( \d{4})?( version)?|\d{4} remaster(ed)?|mono|stereo|feat\.?[^\)\]]*|with [^\)\]]*)\s*[\)\]]?', re.I)
