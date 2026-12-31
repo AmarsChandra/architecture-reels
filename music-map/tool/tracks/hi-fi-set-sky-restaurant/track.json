@@ -1,0 +1,23 @@
+{
+  "title": "Sky Restaurant",
+  "artist": "Hi-Fi Set",
+  "label": "Express",
+  "year": "1975",
+  "genre": "City Pop",
+  "country": "Japan",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/929807892",
+  "video_url": "",
+  "_deezer_genres": [
+    "Asian Music"
+  ],
+  "_deezer_release_date": "2009-07-15",
+  "target": [
+    3231,
+    2029
+  ]
+}
