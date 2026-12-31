@@ -1,0 +1,23 @@
+{
+  "title": "Possessed",
+  "artist": "Eagulls",
+  "label": "Partisan",
+  "year": "2014",
+  "genre": "Post Punk",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/75380116",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2014-03-04",
+  "target": [
+    3526,
+    493
+  ]
+}
