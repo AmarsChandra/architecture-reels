@@ -1,0 +1,2 @@
+# Per-episode pronunciation fixes
+Rongelap = ɹˈɔŋəlˌæp     # RONG-uh-lap (not "ronj")

@@ -83,6 +83,8 @@ function setup(story, words) {
   }
   for (const ph of (S.captions?.skip || [])) { const i = findPhrase(ph, 0); for (let k = 0; k < ph.split(/\s+/).length; k++) capWords[i + k].nocap = true; }
   CHUNKS = buildCaptionChunks(capWords);
+  // captions that start before the title cut never spill onto the title card (Whisper can stretch "are..." across the pause)
+  if (typeof INTRO_T !== "undefined" && INTRO_T && isFinite(INTRO_T.title)) for (const c of CHUNKS) if (c.t0 < INTRO_T.title) c.t1 = Math.min(c.t1, INTRO_T.title - .05);
   window.DURATION = DUR;
   SHOTS.forEach(sh => { sh.autoCapY = pickCaptionY(sh); });
 }
