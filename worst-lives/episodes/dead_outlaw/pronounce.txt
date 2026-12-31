@@ -1,0 +1,2 @@
+# Per-episode pronunciation fixes
+McCurdy = məkˈɝdi        # mc-CUR-dee

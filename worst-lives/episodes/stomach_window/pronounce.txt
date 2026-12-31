@@ -1,0 +1,2 @@
+# Per-episode pronunciation fixes
+St = sˈeɪnt          # Alexis St. Martin -> "Saint Martin"
