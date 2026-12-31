@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Why Can't We Live Together",
+  "artist": "Timmy Thomas",
+  "year": 1972,
+  "bpm": 70.45,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Hotline Bling",
+  "artist": "Drake",
+  "year": 2015,
+  "bpm": 135.05,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.278,
+ "pitch_st": 2.33,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 70.45 -> 135.05 BPM",
+  "search": "best    speed 1.2780 (128%)  pitch +2.33 st  linked +4.25  -> stretch+pitch   [mix vs song music]  score 0.735",
+  "controls": "control pitch 0: 0.418, speed 1.0, pitch 0: 0.470, pitch +4.3: 0.404, pitch +0.3: 0.459   margin +0.265"
+ },
+ "map": {
+  "sample_t0": 0.0,
+  "song_t0": 9.114
+ }
+}
