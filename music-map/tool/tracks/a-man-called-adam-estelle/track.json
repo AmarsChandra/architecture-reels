@@ -1,0 +1,25 @@
+{
+  "title": "Estelle",
+  "artist": "A Man Called Adam",
+  "label": "Other",
+  "year": "1998",
+  "genre": "Balearic",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/90866275",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro",
+    "Techno/House",
+    "Dance"
+  ],
+  "_deezer_release_date": "2009-02-13",
+  "target": [
+    1017,
+    1350
+  ]
+}
