@@ -1,0 +1,23 @@
+{
+  "title": "Slow Motion",
+  "artist": "Akina Nakamori",
+  "label": "Warner Pioneer",
+  "year": "1982",
+  "genre": "Kayokyoku",
+  "country": "Japan",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3867786",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2006-06-21",
+  "target": [
+    7380,
+    739
+  ]
+}
