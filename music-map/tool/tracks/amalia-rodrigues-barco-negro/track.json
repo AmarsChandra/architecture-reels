@@ -1,0 +1,21 @@
+{
+  "title": "Barco Negro",
+  "artist": "Amália Rodrigues",
+  "label": "Columbia",
+  "year": "1955",
+  "genre": "Folk",
+  "country": "Portugal",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/110154660",
+  "video_url": "",
+  "_deezer_genres": [],
+  "_deezer_release_date": "2015-09-21",
+  "target": [
+    5190,
+    1492
+  ]
+}
