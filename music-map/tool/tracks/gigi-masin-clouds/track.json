@@ -1,0 +1,23 @@
+{
+  "title": "Clouds",
+  "artist": "Gigi Masin",
+  "label": "Arts and Leisure",
+  "year": "1986",
+  "genre": "Ambient",
+  "country": "Italy",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Clouds folding over a still lagoon.",
+  "deezer_url": "https://www.deezer.com/track/3973229161",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro"
+  ],
+  "_deezer_release_date": "2026-04-27",
+  "target": [
+    1157,
+    1122
+  ]
+}
