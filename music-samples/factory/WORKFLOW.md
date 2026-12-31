@@ -341,3 +341,15 @@ Lessons:
   side by side 8 s, in the song 6 s, recap 5.5 s, outro 4 s -> about 38-50 s. Older chop-map episodes (crush, stronger)
   use `pace.py --light` (intro / in the song / recap only). qc.sh's length window is now 38-60 s.
 - Pre-pacing timings are kept as episode_slow.json / clips_slow.json.
+
+## 13. Other artists batch (Rihanna, Drake, Beyoncé, JAY-Z ...): source lessons
+- fetch.py matcher: accents are folded before comparing (Deezer spells JAŸ-Z; Beyoncé), harmless tags like
+  "(Album Version)", "(Remastered)", "(feat. ...)" are stripped before the bad-word check (SOS's album version was being
+  rejected for "version" and a 7-min "Glam Club Mix" won), "mix/club/dub/acoustic/medley..." are now blocked, and an exact
+  title match is preferred. Deezer album art is the last cover fallback.
+- Watch for re-recordings: Deezer gave "Blue Monday '88" for Shut Up and Drive; re-checked on the 1983 original (Apple).
+- Use the official title (Rihanna's song is "Don't Stop the Music"); band names that start with "The" and end in s take
+  a bare apostrophe in captions (The Moments').
+- Held back as unverified even though the margin passed: Super Rich Kids (only Deezer previews, 59% contradicts the
+  tempo ratio of 90%), Anaconda (previews agree on ~102% speed but not on pitch: +0.5 vs +2.8 st).
+- Cross-check helper: scratchpad kanye/xcheck.sh <slug> <song file> <sample file>.
