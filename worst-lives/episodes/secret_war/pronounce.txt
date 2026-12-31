@@ -1,0 +1,3 @@
+# Per-episode pronunciation fixes
+BC = bˌiːsˈiː     # B.C.
+scaphism = skˈæfɪzəm   # SKAF-iz-um
