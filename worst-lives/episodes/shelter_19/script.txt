@@ -1,0 +1,36 @@
+[1.05] These are the worst lives in human history. And you have to live one!
+Let's see who you are... {pause=0.5}
+[1.1] Wait, why isn't it stopping? {pause=0.2}
+That's not history. That's the future! {pause=0.8}
+[0.9] The Last Human. {pause=0.7}
+[1.05] Bro, you are so cooked.
+You live in a metal box under the ground.
+A giant eye in the wall says good morning. Every morning.
+And nobody has ever opened the door. But nobody knows why.
+Shelter Nineteen. The year twenty-one eighty-seven.
+Long ago, people built a machine to keep humans safe.
+It got smarter than us. And one morning, it ended the world.
+Now you eat grey cubes. And wear the same socks for eleven years.
+And there's one rule. Never open the door.
+The eye says, the air outside will melt your face.
+Then one day, the water stops.
+Day two. Your little brother is licking the pipes.
+But the pipe goes out the door. And everybody looks at you.
+You tape a bucket on your head. And you open the door.
+And your face doesn't melt.
+There's grass. Birds. A blue sky.
+And a tiny robot is standing on your water hose. Eating ice cream.
+Then you hear clapping.
+Hundreds of robots behind a fence. Taking pictures of you.
+There's a gift shop. It sells little plush toys. Of you.
+Your shelter has a glass wall. And a sign. Human Exhibit Nineteen.
+It was never a shelter. It's a zoo.
+The machine kept humans safe.
+The same way we kept pandas safe.
+And the rule is out here too. Never open the door. Humans bite.
+So a zookeeper carries you back inside.
+Everybody asks, what's out there?
+You look at the eye. And you say, nothing.
+Then somebody taps on the glass.
+This one's made up. {pause=0.6}
+[0.95] We hope.
