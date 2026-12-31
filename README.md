@@ -8,7 +8,6 @@ Short-form videos (Shorts / Reels / TikTok) made automatically by Claude. Each k
 | [music-map/](music-map/) | Music map reels |
 | [music-samples/](music-samples/) | Music sample reels |
 | [rhythm-music/](rhythm-music/) | Rhythm music reels |
-| [random-spawn/](random-spawn/) | "What if you wake up in…" country story reels (cartoon, real history) |
 
 Every section follows the same shape:
 
