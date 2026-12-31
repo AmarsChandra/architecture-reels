@@ -1,0 +1,23 @@
+{
+  "title": "Shauri Yako",
+  "artist": "Orchestra Super Mazembe",
+  "label": "Polydor",
+  "year": "1982",
+  "genre": "Afrobeat",
+  "country": "Kenya",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/613098702",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rap/Hip Hop"
+  ],
+  "_deezer_release_date": "2009-01-05",
+  "target": [
+    3578,
+    2404
+  ]
+}
