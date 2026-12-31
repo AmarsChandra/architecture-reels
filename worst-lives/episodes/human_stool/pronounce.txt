@@ -1,0 +1,4 @@
+# Per-episode pronunciation fixes
+Shapur = ʃɑːpˈʊɹ          # shah-POOR
+Valerian = vəlˈɪɹiən      # vuh-LEER-ee-un
+Iran = ɪɹˈɑːn             # ih-RAHN
