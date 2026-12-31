@@ -13,6 +13,7 @@ import os, sys, json, shutil, subprocess, numpy as np, librosa
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scan import SR, HOP, cqt, prep, transform, slide
 
+poss = lambda n: n + ("'" if n.startswith('The ') and n.endswith('s') else "'s")   # The Moments' / Etta James's
 E = os.path.abspath(sys.argv[1]); M = json.load(open(f'{E}/meta.json')); fps = SR / HOP
 
 def sh(*a): subprocess.run(a, check=True)
@@ -174,7 +175,7 @@ ep = {'fps': 30, 'tracks': {w: {'title': M[w]['title'], 'artist': M[w]['artist']
 json.dump(ep, open(f'{E}/episode.json', 'w'), indent=1, ensure_ascii=False)
 speed_txt = '' if M.get('speed_unverified') else f"{pct}% speed" + (f" ({ts:.0f} → {tg:.0f} BPM)" if tempo_ok else '') + ', '
 open(f'{E}/caption.txt', 'w').write(
-    f"{M['song']['artist']}'s {M['song']['title']} is built on {M['sample']['artist']}'s {M['sample']['title']} 👀 "
+    f"{poss(M['song']['artist'])} {M['song']['title']} is built on {poss(M['sample']['artist'])} {M['sample']['title']} 👀 "
     + speed_txt + f"{st if not same_key else 'same key'}. Which beat should I take apart next? 👇\n\n"
     f"#{M['song']['artist'].replace(' ', '').lower()} #samplebreakdown #producer #beatmaking\n")
 subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pace.py'), E], check=True)   # house pacing (intro 4.5 s ...)

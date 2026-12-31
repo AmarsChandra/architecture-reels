@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "I Want You Back",
+  "artist": "The Jackson 5",
+  "year": 1969,
+  "bpm": 98.45,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Izzo (H.O.V.A.)",
+  "artist": "JAY-Z",
+  "year": 2001,
+  "bpm": 87.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.8837,
+ "pitch_st": -1.83,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 98.45 -> 87.00 BPM",
+  "search": "best    speed 0.8837 (88%)  pitch -1.83 st  linked -2.14  -> varispeed   [mix vs song mixg]  score 0.413",
+  "controls": "control pitch 0: 0.292, speed 1.0, pitch 0: 0.268, pitch +0.2: 0.292, pitch -3.8: 0.308   margin +0.105"
+ },
+ "map": {
+  "sample_t0": 0.0,
+  "song_t0": 18.088
+ }
+}
