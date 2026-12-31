@@ -1,0 +1,6 @@
+# Per-episode pronunciation fixes
+close = klˈoʊs            # near, not shut
+Basil = bˈæzəl            # Emperor Basil the Second: BAZ-il
+Tsar = zˈɑːɹ
+Kleidion = kliːdˈiːɒn     # klee-DEE-on
+Bulgar = bˈʌlɡɑːɹ         # BUL-gar
