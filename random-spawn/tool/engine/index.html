@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'EB Garamond';font-weight:700;src:url(node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-700-normal.woff2)}
+@font-face{font-family:'EB Garamond';font-weight:800;src:url(node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-800-normal.woff2)}
+@font-face{font-family:'Delius';src:url(node_modules/@fontsource/delius/files/delius-latin-400-normal.woff2)}
+html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#cap{position:absolute;left:60px;right:60px;top:1130px;text-align:center;font-family:'EB Garamond';font-weight:800;font-size:84px;line-height:1.05;color:#fff;
+ text-shadow:0 0 6px #000,0 0 14px #000,3px 4px 0 #000;-webkit-text-stroke:2px #000;paint-order:stroke fill}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<svg id="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="cap"></div><div id="flash"></div>
+<script src="node_modules/d3-array/dist/d3-array.min.js"></script>
+<script src="node_modules/d3-geo/dist/d3-geo.min.js"></script>
+<script src="node_modules/topojson-client/dist/topojson-client.min.js"></script>
+<script src="world.js"></script><script src="timeline.js"></script>
+<script src="lib.js"></script><script src="scenes.js"></script><script src="main.js"></script>
+</body></html>

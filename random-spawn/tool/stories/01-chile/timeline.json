@@ -1,0 +1,1707 @@
+{
+ "duration": 81.258,
+ "lines": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 1.585,
+   "words": [
+    {
+     "say": "Where",
+     "start": 0.0,
+     "end": 0.1,
+     "cap": ""
+    },
+    {
+     "say": "do",
+     "start": 0.1,
+     "end": 0.2,
+     "cap": ""
+    },
+    {
+     "say": "you",
+     "start": 0.2,
+     "end": 0.3,
+     "cap": ""
+    },
+    {
+     "say": "wake",
+     "start": 0.3,
+     "end": 0.52,
+     "cap": ""
+    },
+    {
+     "say": "up",
+     "start": 0.52,
+     "end": 0.72,
+     "cap": ""
+    },
+    {
+     "say": "this",
+     "start": 0.72,
+     "end": 0.96,
+     "cap": ""
+    },
+    {
+     "say": "time?",
+     "start": 0.96,
+     "end": 1.28,
+     "cap": ""
+    }
+   ],
+   "shots": [
+    {
+     "s": "globe"
+    }
+   ],
+   "say": "Where do you wake up this time?"
+  },
+  {
+   "i": 1,
+   "start": 3.885,
+   "end": 5.767,
+   "words": [
+    {
+     "say": "Chile,",
+     "start": 3.885,
+     "end": 4.205,
+     "cap": ""
+    },
+    {
+     "say": "nineteen",
+     "start": 3.885,
+     "end": 4.205,
+     "cap": ""
+    },
+    {
+     "say": "sixty-six.",
+     "start": 4.205,
+     "end": 5.005,
+     "cap": ""
+    }
+   ],
+   "shots": [
+    {
+     "s": "globeChile"
+    }
+   ],
+   "say": "Chile, nineteen sixty-six."
+  },
+  {
+   "i": 2,
+   "start": 6.117,
+   "end": 8.387,
+   "words": [
+    {
+     "say": "A",
+     "start": 6.117,
+     "end": 6.197,
+     "cap": "A"
+    },
+    {
+     "say": "little",
+     "start": 6.197,
+     "end": 6.357,
+     "cap": "little"
+    },
+    {
+     "say": "German",
+     "start": 6.357,
+     "end": 6.777,
+     "cap": "German"
+    },
+    {
+     "say": "village",
+     "start": 6.777,
+     "end": 7.237,
+     "cap": "village"
+    },
+    {
+     "say": "in",
+     "start": 7.237,
+     "end": 7.537,
+     "cap": "in"
+    },
+    {
+     "say": "the",
+     "start": 7.537,
+     "end": 7.637,
+     "cap": "the"
+    },
+    {
+     "say": "mountains.",
+     "start": 7.637,
+     "end": 7.917,
+     "cap": "mountains."
+    }
+   ],
+   "shots": [
+    {
+     "s": "village"
+    }
+   ],
+   "say": "A little German village in the mountains."
+  },
+  {
+   "i": 3,
+   "start": 8.607,
+   "end": 11.05,
+   "words": [
+    {
+     "say": "You're",
+     "start": 8.607,
+     "end": 8.767,
+     "cap": "You're"
+    },
+    {
+     "say": "seven,",
+     "start": 8.767,
+     "end": 9.067,
+     "cap": "7,"
+    },
+    {
+     "say": "and",
+     "start": 9.067,
+     "end": 9.427,
+     "cap": "and"
+    },
+    {
+     "say": "you've",
+     "start": 9.427,
+     "end": 9.627,
+     "cap": "you've"
+    },
+    {
+     "say": "never",
+     "start": 9.627,
+     "end": 9.887,
+     "cap": "never"
+    },
+    {
+     "say": "met",
+     "start": 9.887,
+     "end": 10.187,
+     "cap": "met"
+    },
+    {
+     "say": "your",
+     "start": 10.187,
+     "end": 10.327,
+     "cap": "your"
+    },
+    {
+     "say": "parents.",
+     "start": 10.327,
+     "end": 10.727,
+     "cap": "parents."
+    }
+   ],
+   "shots": [
+    {
+     "s": "kid7"
+    },
+    {
+     "s": "emptyParents",
+     "w": 4
+    }
+   ],
+   "say": "You're seven, and you've never met your parents."
+  },
+  {
+   "i": 4,
+   "start": 11.27,
+   "end": 14.386,
+   "words": [
+    {
+     "say": "They",
+     "start": 11.27,
+     "end": 11.37,
+     "cap": "They"
+    },
+    {
+     "say": "live",
+     "start": 11.37,
+     "end": 11.57,
+     "cap": "live"
+    },
+    {
+     "say": "here.",
+     "start": 11.57,
+     "end": 11.83,
+     "cap": "here."
+    },
+    {
+     "say": "Somewhere.",
+     "start": 11.83,
+     "end": 12.23,
+     "cap": "Somewhere."
+    },
+    {
+     "say": "Nobody",
+     "start": 12.65,
+     "end": 12.99,
+     "cap": "Nobody"
+    },
+    {
+     "say": "will",
+     "start": 12.99,
+     "end": 13.27,
+     "cap": "will"
+    },
+    {
+     "say": "tell",
+     "start": 13.27,
+     "end": 13.49,
+     "cap": "tell"
+    },
+    {
+     "say": "you",
+     "start": 13.49,
+     "end": 13.67,
+     "cap": "you"
+    },
+    {
+     "say": "which",
+     "start": 13.67,
+     "end": 13.87,
+     "cap": "which"
+    },
+    {
+     "say": "ones.",
+     "start": 13.87,
+     "end": 14.13,
+     "cap": "ones."
+    }
+   ],
+   "shots": [
+    {
+     "s": "crowd"
+    },
+    {
+     "s": "crowdQ",
+     "w": 4
+    }
+   ],
+   "say": "They live here. Somewhere. Nobody will tell you which ones."
+  },
+  {
+   "i": 5,
+   "start": 14.606,
+   "end": 17.187,
+   "words": [
+    {
+     "say": "Boys",
+     "start": 14.606,
+     "end": 14.806,
+     "cap": "Boys"
+    },
+    {
+     "say": "sleep",
+     "start": 14.806,
+     "end": 15.146,
+     "cap": "sleep"
+    },
+    {
+     "say": "in",
+     "start": 15.146,
+     "end": 15.366,
+     "cap": "in"
+    },
+    {
+     "say": "one",
+     "start": 15.366,
+     "end": 15.546,
+     "cap": "one"
+    },
+    {
+     "say": "house.",
+     "start": 15.546,
+     "end": 15.906,
+     "cap": "house."
+    },
+    {
+     "say": "Girls",
+     "start": 16.206,
+     "end": 16.446,
+     "cap": "Girls"
+    },
+    {
+     "say": "in",
+     "start": 16.446,
+     "end": 16.706,
+     "cap": "in"
+    },
+    {
+     "say": "another.",
+     "start": 16.706,
+     "end": 17.006,
+     "cap": "another."
+    }
+   ],
+   "shots": [
+    {
+     "s": "dorms"
+    }
+   ],
+   "say": "Boys sleep in one house. Girls in another."
+  },
+  {
+   "i": 6,
+   "start": 17.407,
+   "end": 21.009,
+   "words": [
+    {
+     "say": "Everyone",
+     "start": 17.407,
+     "end": 17.687,
+     "cap": "Everyone"
+    },
+    {
+     "say": "calls",
+     "start": 17.687,
+     "end": 18.067,
+     "cap": "calls"
+    },
+    {
+     "say": "the",
+     "start": 18.067,
+     "end": 18.307,
+     "cap": "the"
+    },
+    {
+     "say": "old",
+     "start": 18.307,
+     "end": 18.487,
+     "cap": "old"
+    },
+    {
+     "say": "man",
+     "start": 18.487,
+     "end": 18.767,
+     "cap": "man"
+    },
+    {
+     "say": "\"Uncle.\"",
+     "start": 18.767,
+     "end": 19.267,
+     "cap": "\"Uncle.\""
+    },
+    {
+     "say": "He",
+     "start": 19.647,
+     "end": 19.747,
+     "cap": "He"
+    },
+    {
+     "say": "has",
+     "start": 19.747,
+     "end": 19.887,
+     "cap": "has"
+    },
+    {
+     "say": "one",
+     "start": 19.887,
+     "end": 20.147,
+     "cap": "one"
+    },
+    {
+     "say": "glass",
+     "start": 20.147,
+     "end": 20.407,
+     "cap": "glass"
+    },
+    {
+     "say": "eye.",
+     "start": 20.407,
+     "end": 20.827,
+     "cap": "eye."
+    }
+   ],
+   "shots": [
+    {
+     "s": "uncle"
+    },
+    {
+     "s": "uncleEyeZoom",
+     "w": 6
+    }
+   ],
+   "say": "Everyone calls the old man \"Uncle.\" He has one glass eye."
+  },
+  {
+   "i": 7,
+   "start": 21.229,
+   "end": 22.47,
+   "words": [
+    {
+     "say": "It",
+     "start": 21.228,
+     "end": 21.348,
+     "cap": "It"
+    },
+    {
+     "say": "never",
+     "start": 21.348,
+     "end": 21.688,
+     "cap": "never"
+    },
+    {
+     "say": "blinks.",
+     "start": 21.688,
+     "end": 22.228,
+     "cap": "blinks."
+    }
+   ],
+   "shots": [
+    {
+     "s": "uncleBlink"
+    }
+   ],
+   "say": "It never blinks."
+  },
+  {
+   "i": 8,
+   "start": 23.07,
+   "end": 25.386,
+   "words": [
+    {
+     "say": "Some",
+     "start": 23.07,
+     "end": 23.25,
+     "cap": "Some"
+    },
+    {
+     "say": "nights,",
+     "start": 23.25,
+     "end": 23.57,
+     "cap": "nights,"
+    },
+    {
+     "say": "he",
+     "start": 23.57,
+     "end": 23.83,
+     "cap": "he"
+    },
+    {
+     "say": "calls",
+     "start": 23.83,
+     "end": 24.11,
+     "cap": "calls"
+    },
+    {
+     "say": "a",
+     "start": 24.11,
+     "end": 24.27,
+     "cap": "a"
+    },
+    {
+     "say": "boy",
+     "start": 24.27,
+     "end": 24.57,
+     "cap": "boy"
+    },
+    {
+     "say": "to",
+     "start": 24.57,
+     "end": 24.79,
+     "cap": "to"
+    },
+    {
+     "say": "his",
+     "start": 24.79,
+     "end": 24.93,
+     "cap": "his"
+    },
+    {
+     "say": "room.",
+     "start": 24.93,
+     "end": 25.19,
+     "cap": "room."
+    }
+   ],
+   "shots": [
+    {
+     "s": "corridor"
+    }
+   ],
+   "say": "Some nights, he calls a boy to his room."
+  },
+  {
+   "i": 9,
+   "start": 25.606,
+   "end": 27.105,
+   "words": [
+    {
+     "say": "Tonight,",
+     "start": 25.606,
+     "end": 25.886,
+     "cap": "Tonight,"
+    },
+    {
+     "say": "he",
+     "start": 25.886,
+     "end": 26.106,
+     "cap": "he"
+    },
+    {
+     "say": "points",
+     "start": 26.106,
+     "end": 26.426,
+     "cap": "points"
+    },
+    {
+     "say": "at",
+     "start": 26.426,
+     "end": 26.686,
+     "cap": "at"
+    },
+    {
+     "say": "you.",
+     "start": 26.686,
+     "end": 26.906,
+     "cap": "you."
+    }
+   ],
+   "shots": [
+    {
+     "s": "point"
+    },
+    {
+     "s": "kidScared",
+     "w": 3
+    }
+   ],
+   "say": "Tonight, he points at you."
+  },
+  {
+   "i": 10,
+   "start": 27.705,
+   "end": 30.986,
+   "words": [
+    {
+     "say": "You're",
+     "start": 27.705,
+     "end": 27.845,
+     "cap": "You're"
+    },
+    {
+     "say": "fifteen.",
+     "start": 27.845,
+     "end": 28.185,
+     "cap": "15."
+    },
+    {
+     "say": "You",
+     "start": 28.565,
+     "end": 28.665,
+     "cap": "You"
+    },
+    {
+     "say": "work",
+     "start": 28.665,
+     "end": 28.845,
+     "cap": "work"
+    },
+    {
+     "say": "in",
+     "start": 28.845,
+     "end": 28.985,
+     "cap": "in"
+    },
+    {
+     "say": "the",
+     "start": 28.985,
+     "end": 29.085,
+     "cap": "the"
+    },
+    {
+     "say": "fields",
+     "start": 29.085,
+     "end": 29.465,
+     "cap": "fields"
+    },
+    {
+     "say": "from",
+     "start": 29.465,
+     "end": 29.685,
+     "cap": "from"
+    },
+    {
+     "say": "sunrise",
+     "start": 29.685,
+     "end": 30.145,
+     "cap": "sunrise"
+    },
+    {
+     "say": "to",
+     "start": 30.145,
+     "end": 30.465,
+     "cap": "to"
+    },
+    {
+     "say": "dark.",
+     "start": 30.465,
+     "end": 30.765,
+     "cap": "dark."
+    }
+   ],
+   "shots": [
+    {
+     "s": "teen"
+    },
+    {
+     "s": "fields",
+     "w": 2
+    }
+   ],
+   "say": "You're fifteen. You work in the fields from sunrise to dark."
+  },
+  {
+   "i": 11,
+   "start": 31.206,
+   "end": 33.439,
+   "words": [
+    {
+     "say": "No",
+     "start": 31.206,
+     "end": 31.346,
+     "cap": "No"
+    },
+    {
+     "say": "school.",
+     "start": 31.346,
+     "end": 31.666,
+     "cap": "school."
+    },
+    {
+     "say": "No",
+     "start": 31.886,
+     "end": 31.986,
+     "cap": "No"
+    },
+    {
+     "say": "money.",
+     "start": 31.986,
+     "end": 32.306,
+     "cap": "money."
+    },
+    {
+     "say": "No",
+     "start": 32.546,
+     "end": 32.626,
+     "cap": "No"
+    },
+    {
+     "say": "birthdays.",
+     "start": 32.626,
+     "end": 33.026,
+     "cap": "birthdays."
+    }
+   ],
+   "shots": [
+    {
+     "s": "noSchool"
+    },
+    {
+     "s": "noMoney",
+     "w": 2
+    },
+    {
+     "s": "noBday",
+     "w": 4
+    }
+   ],
+   "say": "No school. No money. No birthdays."
+  },
+  {
+   "i": 12,
+   "start": 33.659,
+   "end": 37.537,
+   "words": [
+    {
+     "say": "There's",
+     "start": 33.659,
+     "end": 33.819,
+     "cap": "There's"
+    },
+    {
+     "say": "a",
+     "start": 33.819,
+     "end": 33.879,
+     "cap": "a"
+    },
+    {
+     "say": "fence",
+     "start": 33.879,
+     "end": 34.119,
+     "cap": "fence"
+    },
+    {
+     "say": "around",
+     "start": 34.119,
+     "end": 34.419,
+     "cap": "around"
+    },
+    {
+     "say": "everything.",
+     "start": 34.419,
+     "end": 34.939,
+     "cap": "everything."
+    },
+    {
+     "say": "Barbed",
+     "start": 35.299,
+     "end": 35.719,
+     "cap": "Barbed"
+    },
+    {
+     "say": "wire.",
+     "start": 35.719,
+     "end": 36.059,
+     "cap": "wire."
+    },
+    {
+     "say": "Dogs.",
+     "start": 36.339,
+     "end": 36.619,
+     "cap": "Dogs."
+    },
+    {
+     "say": "Cameras.",
+     "start": 36.859,
+     "end": 37.179,
+     "cap": "Cameras."
+    }
+   ],
+   "shots": [
+    {
+     "s": "fenceAerial"
+    },
+    {
+     "s": "wire",
+     "w": 5
+    },
+    {
+     "s": "dog",
+     "w": 7
+    },
+    {
+     "s": "cam",
+     "w": 8
+    }
+   ],
+   "say": "There's a fence around everything. Barbed wire. Dogs. Cameras."
+  },
+  {
+   "i": 13,
+   "start": 37.757,
+   "end": 40.785,
+   "words": [
+    {
+     "say": "One",
+     "start": 37.757,
+     "end": 37.897,
+     "cap": "One"
+    },
+    {
+     "say": "night,",
+     "start": 37.897,
+     "end": 38.137,
+     "cap": "night,"
+    },
+    {
+     "say": "trucks",
+     "start": 38.137,
+     "end": 38.397,
+     "cap": "trucks"
+    },
+    {
+     "say": "come.",
+     "start": 38.397,
+     "end": 38.797,
+     "cap": "come."
+    },
+    {
+     "say": "Men",
+     "start": 39.097,
+     "end": 39.257,
+     "cap": "Men"
+    },
+    {
+     "say": "with",
+     "start": 39.257,
+     "end": 39.437,
+     "cap": "with"
+    },
+    {
+     "say": "bags",
+     "start": 39.437,
+     "end": 39.817,
+     "cap": "bags"
+    },
+    {
+     "say": "over",
+     "start": 39.817,
+     "end": 40.037,
+     "cap": "over"
+    },
+    {
+     "say": "their",
+     "start": 40.037,
+     "end": 40.217,
+     "cap": "their"
+    },
+    {
+     "say": "heads.",
+     "start": 40.217,
+     "end": 40.477,
+     "cap": "heads."
+    }
+   ],
+   "shots": [
+    {
+     "s": "truck"
+    },
+    {
+     "s": "hooded",
+     "w": 4
+    }
+   ],
+   "say": "One night, trucks come. Men with bags over their heads."
+  },
+  {
+   "i": 14,
+   "start": 41.005,
+   "end": 43.011,
+   "words": [
+    {
+     "say": "You",
+     "start": 41.005,
+     "end": 41.105,
+     "cap": "You"
+    },
+    {
+     "say": "hear",
+     "start": 41.105,
+     "end": 41.285,
+     "cap": "hear"
+    },
+    {
+     "say": "screaming",
+     "start": 41.285,
+     "end": 41.785,
+     "cap": "screaming"
+    },
+    {
+     "say": "from",
+     "start": 41.785,
+     "end": 42.085,
+     "cap": "from"
+    },
+    {
+     "say": "under",
+     "start": 42.085,
+     "end": 42.285,
+     "cap": "under"
+    },
+    {
+     "say": "the",
+     "start": 42.285,
+     "end": 42.425,
+     "cap": "the"
+    },
+    {
+     "say": "ground.",
+     "start": 42.425,
+     "end": 42.685,
+     "cap": "ground."
+    }
+   ],
+   "shots": [
+    {
+     "s": "underground"
+    }
+   ],
+   "say": "You hear screaming from under the ground."
+  },
+  {
+   "i": 15,
+   "start": 43.23,
+   "end": 44.911,
+   "words": [
+    {
+     "say": "Uncle",
+     "start": 43.23,
+     "end": 43.43,
+     "cap": "Uncle"
+    },
+    {
+     "say": "says,",
+     "start": 43.43,
+     "end": 43.77,
+     "cap": "says,"
+    },
+    {
+     "say": "\"You",
+     "start": 43.77,
+     "end": 44.09,
+     "cap": "\"You"
+    },
+    {
+     "say": "heard",
+     "start": 44.09,
+     "end": 44.31,
+     "cap": "heard"
+    },
+    {
+     "say": "nothing.\"",
+     "start": 44.31,
+     "end": 44.55,
+     "cap": "nothing.\""
+    }
+   ],
+   "shots": [
+    {
+     "s": "uncleShh"
+    }
+   ],
+   "say": "Uncle says, \"You heard nothing.\""
+  },
+  {
+   "i": 16,
+   "start": 45.611,
+   "end": 47.036,
+   "words": [
+    {
+     "say": "You're",
+     "start": 45.611,
+     "end": 45.791,
+     "cap": "You're"
+    },
+    {
+     "say": "twenty-five",
+     "start": 45.791,
+     "end": 46.311,
+     "cap": "25"
+    },
+    {
+     "say": "now.",
+     "start": 46.311,
+     "end": 46.751,
+     "cap": "now."
+    }
+   ],
+   "shots": [
+    {
+     "s": "adult"
+    }
+   ],
+   "say": "You're twenty-five now."
+  },
+  {
+   "i": 17,
+   "start": 47.256,
+   "end": 50.582,
+   "words": [
+    {
+     "say": "For",
+     "start": 47.256,
+     "end": 47.336,
+     "cap": "For"
+    },
+    {
+     "say": "ten",
+     "start": 47.336,
+     "end": 47.596,
+     "cap": "10"
+    },
+    {
+     "say": "years,",
+     "start": 47.596,
+     "end": 47.916,
+     "cap": "years,"
+    },
+    {
+     "say": "the",
+     "start": 47.916,
+     "end": 48.156,
+     "cap": "the"
+    },
+    {
+     "say": "same",
+     "start": 48.156,
+     "end": 48.396,
+     "cap": "same"
+    },
+    {
+     "say": "woman",
+     "start": 48.396,
+     "end": 48.716,
+     "cap": "woman"
+    },
+    {
+     "say": "has",
+     "start": 48.716,
+     "end": 48.936,
+     "cap": "has"
+    },
+    {
+     "say": "worked",
+     "start": 48.936,
+     "end": 49.176,
+     "cap": "worked"
+    },
+    {
+     "say": "next",
+     "start": 49.176,
+     "end": 49.496,
+     "cap": "next"
+    },
+    {
+     "say": "to",
+     "start": 49.496,
+     "end": 49.716,
+     "cap": "to"
+    },
+    {
+     "say": "you",
+     "start": 49.716,
+     "end": 49.836,
+     "cap": "you"
+    },
+    {
+     "say": "in",
+     "start": 49.836,
+     "end": 49.956,
+     "cap": "in"
+    },
+    {
+     "say": "the",
+     "start": 49.956,
+     "end": 50.056,
+     "cap": "the"
+    },
+    {
+     "say": "kitchen.",
+     "start": 50.056,
+     "end": 50.276,
+     "cap": "kitchen."
+    }
+   ],
+   "shots": [
+    {
+     "s": "kitchen"
+    }
+   ],
+   "say": "For ten years, the same woman has worked next to you in the kitchen."
+  },
+  {
+   "i": 18,
+   "start": 50.802,
+   "end": 53.314,
+   "words": [
+    {
+     "say": "She",
+     "start": 50.802,
+     "end": 50.942,
+     "cap": "She"
+    },
+    {
+     "say": "never",
+     "start": 50.942,
+     "end": 51.142,
+     "cap": "never"
+    },
+    {
+     "say": "talks",
+     "start": 51.142,
+     "end": 51.482,
+     "cap": "talks"
+    },
+    {
+     "say": "to",
+     "start": 51.482,
+     "end": 51.742,
+     "cap": "to"
+    },
+    {
+     "say": "you.",
+     "start": 51.742,
+     "end": 51.942,
+     "cap": "you."
+    },
+    {
+     "say": "She's",
+     "start": 52.142,
+     "end": 52.342,
+     "cap": "She's"
+    },
+    {
+     "say": "not",
+     "start": 52.342,
+     "end": 52.522,
+     "cap": "not"
+    },
+    {
+     "say": "allowed",
+     "start": 52.522,
+     "end": 52.862,
+     "cap": "allowed"
+    },
+    {
+     "say": "to.",
+     "start": 52.862,
+     "end": 53.122,
+     "cap": "to."
+    }
+   ],
+   "shots": [
+    {
+     "s": "womanSide"
+    },
+    {
+     "s": "watcher",
+     "w": 5
+    }
+   ],
+   "say": "She never talks to you. She's not allowed to."
+  },
+  {
+   "i": 19,
+   "start": 53.534,
+   "end": 55.947,
+   "words": [
+    {
+     "say": "Then",
+     "start": 53.534,
+     "end": 53.634,
+     "cap": "Then"
+    },
+    {
+     "say": "one",
+     "start": 53.634,
+     "end": 53.854,
+     "cap": "one"
+    },
+    {
+     "say": "day,",
+     "start": 53.854,
+     "end": 54.154,
+     "cap": "day,"
+    },
+    {
+     "say": "she",
+     "start": 54.154,
+     "end": 54.374,
+     "cap": "she"
+    },
+    {
+     "say": "slips",
+     "start": 54.374,
+     "end": 54.634,
+     "cap": "slips"
+    },
+    {
+     "say": "something",
+     "start": 54.634,
+     "end": 55.014,
+     "cap": "something"
+    },
+    {
+     "say": "into",
+     "start": 55.014,
+     "end": 55.254,
+     "cap": "into"
+    },
+    {
+     "say": "your",
+     "start": 55.254,
+     "end": 55.394,
+     "cap": "your"
+    },
+    {
+     "say": "hand.",
+     "start": 55.394,
+     "end": 55.714,
+     "cap": "hand."
+    }
+   ],
+   "shots": [
+    {
+     "s": "hands"
+    }
+   ],
+   "say": "Then one day, she slips something into your hand."
+  },
+  {
+   "i": 20,
+   "start": 56.168,
+   "end": 57.815,
+   "words": [
+    {
+     "say": "A",
+     "start": 56.168,
+     "end": 56.248,
+     "cap": "A"
+    },
+    {
+     "say": "baby",
+     "start": 56.248,
+     "end": 56.508,
+     "cap": "baby"
+    },
+    {
+     "say": "photo.",
+     "start": 56.508,
+     "end": 57.028,
+     "cap": "photo."
+    },
+    {
+     "say": "Of",
+     "start": 57.028,
+     "end": 57.408,
+     "cap": "Of"
+    },
+    {
+     "say": "you.",
+     "start": 57.408,
+     "end": 57.628,
+     "cap": "you."
+    }
+   ],
+   "shots": [
+    {
+     "s": "photo"
+    }
+   ],
+   "say": "A baby photo. Of you."
+  },
+  {
+   "i": 21,
+   "start": 58.035,
+   "end": 60.285,
+   "words": [
+    {
+     "say": "And",
+     "start": 58.035,
+     "end": 58.115,
+     "cap": "And"
+    },
+    {
+     "say": "she",
+     "start": 58.115,
+     "end": 58.235,
+     "cap": "she"
+    },
+    {
+     "say": "whispers,",
+     "start": 58.235,
+     "end": 58.635,
+     "cap": "whispers,"
+    },
+    {
+     "say": "\"I'm",
+     "start": 58.855,
+     "end": 59.035,
+     "cap": "\"I'm"
+    },
+    {
+     "say": "sorry.",
+     "start": 59.035,
+     "end": 59.435,
+     "cap": "sorry."
+    },
+    {
+     "say": "I'm",
+     "start": 59.635,
+     "end": 59.775,
+     "cap": "I'm"
+    },
+    {
+     "say": "your",
+     "start": 59.775,
+     "end": 59.855,
+     "cap": "your"
+    },
+    {
+     "say": "mother.\"",
+     "start": 59.855,
+     "end": 60.075,
+     "cap": "mother.\""
+    }
+   ],
+   "shots": [
+    {
+     "s": "mother"
+    }
+   ],
+   "say": "And she whispers, \"I'm sorry. I'm your mother.\""
+  },
+  {
+   "i": 22,
+   "start": 61.185,
+   "end": 63.083,
+   "words": [
+    {
+     "say": "And",
+     "start": 61.185,
+     "end": 61.285,
+     "cap": "And"
+    },
+    {
+     "say": "the",
+     "start": 61.285,
+     "end": 61.365,
+     "cap": "the"
+    },
+    {
+     "say": "worst",
+     "start": 61.365,
+     "end": 61.585,
+     "cap": "worst"
+    },
+    {
+     "say": "part?",
+     "start": 61.585,
+     "end": 61.925,
+     "cap": "part?"
+    },
+    {
+     "say": "This",
+     "start": 62.185,
+     "end": 62.305,
+     "cap": "This"
+    },
+    {
+     "say": "is",
+     "start": 62.305,
+     "end": 62.505,
+     "cap": "is"
+    },
+    {
+     "say": "real.",
+     "start": 62.505,
+     "end": 62.825,
+     "cap": "real."
+    }
+   ],
+   "shots": [
+    {
+     "s": "worst"
+    },
+    {
+     "s": "realMap",
+     "w": 4
+    }
+   ],
+   "say": "And the worst part? This is real."
+  },
+  {
+   "i": 23,
+   "start": 63.303,
+   "end": 66.834,
+   "words": [
+    {
+     "say": "In",
+     "start": 63.303,
+     "end": 63.403,
+     "cap": "In"
+    },
+    {
+     "say": "Colonia",
+     "start": 63.403,
+     "end": 63.923,
+     "cap": "Colonia"
+    },
+    {
+     "say": "Dignidad,",
+     "start": 64.023,
+     "end": 64.543,
+     "cap": "Dignidad,"
+    },
+    {
+     "say": "children",
+     "start": 64.903,
+     "end": 65.163,
+     "cap": "children"
+    },
+    {
+     "say": "were",
+     "start": 65.163,
+     "end": 65.403,
+     "cap": "were"
+    },
+    {
+     "say": "taken",
+     "start": 65.403,
+     "end": 65.723,
+     "cap": "taken"
+    },
+    {
+     "say": "from",
+     "start": 65.723,
+     "end": 65.963,
+     "cap": "from"
+    },
+    {
+     "say": "their",
+     "start": 65.963,
+     "end": 66.123,
+     "cap": "their"
+    },
+    {
+     "say": "parents.",
+     "start": 66.123,
+     "end": 66.523,
+     "cap": "parents."
+    }
+   ],
+   "shots": [
+    {
+     "s": "separated"
+    }
+   ],
+   "say": "In Colonia Dignidad, children were taken from their parents."
+  },
+  {
+   "i": 24,
+   "start": 67.054,
+   "end": 71.292,
+   "words": [
+    {
+     "say": "Its",
+     "start": 67.054,
+     "end": 67.154,
+     "cap": "Its"
+    },
+    {
+     "say": "leader,",
+     "start": 67.154,
+     "end": 67.454,
+     "cap": "leader,"
+    },
+    {
+     "say": "Paul",
+     "start": 67.574,
+     "end": 67.814,
+     "cap": "Paul"
+    },
+    {
+     "say": "Schaefer,",
+     "start": 67.814,
+     "end": 68.334,
+     "cap": "Sch\u00e4fer,"
+    },
+    {
+     "say": "was",
+     "start": 68.674,
+     "end": 68.774,
+     "cap": "was"
+    },
+    {
+     "say": "convicted",
+     "start": 68.774,
+     "end": 69.234,
+     "cap": "convicted"
+    },
+    {
+     "say": "of",
+     "start": 69.234,
+     "end": 69.454,
+     "cap": "of"
+    },
+    {
+     "say": "abusing",
+     "start": 69.454,
+     "end": 69.934,
+     "cap": "abusing"
+    },
+    {
+     "say": "twenty-five",
+     "start": 69.934,
+     "end": 70.474,
+     "cap": "25"
+    },
+    {
+     "say": "children.",
+     "start": 70.474,
+     "end": 70.974,
+     "cap": "children."
+    }
+   ],
+   "shots": [
+    {
+     "s": "leader"
+    },
+    {
+     "s": "count25",
+     "w": 5
+    }
+   ],
+   "say": "Its leader, Paul Schaefer, was convicted of abusing twenty-five children."
+  },
+  {
+   "i": 25,
+   "start": 71.512,
+   "end": 74.941,
+   "words": [
+    {
+     "say": "Pinochet's",
+     "start": 71.512,
+     "end": 72.092,
+     "cap": "Pinochet's"
+    },
+    {
+     "say": "secret",
+     "start": 72.092,
+     "end": 72.392,
+     "cap": "secret"
+    },
+    {
+     "say": "police",
+     "start": 72.392,
+     "end": 72.852,
+     "cap": "police"
+    },
+    {
+     "say": "tortured",
+     "start": 72.852,
+     "end": 73.272,
+     "cap": "tortured"
+    },
+    {
+     "say": "prisoners",
+     "start": 73.272,
+     "end": 73.812,
+     "cap": "prisoners"
+    },
+    {
+     "say": "in",
+     "start": 73.812,
+     "end": 74.072,
+     "cap": "in"
+    },
+    {
+     "say": "its",
+     "start": 74.072,
+     "end": 74.212,
+     "cap": "its"
+    },
+    {
+     "say": "basements.",
+     "start": 74.212,
+     "end": 74.732,
+     "cap": "basements."
+    }
+   ],
+   "shots": [
+    {
+     "s": "basement"
+    }
+   ],
+   "say": "Pinochet's secret police tortured prisoners in its basements."
+  },
+  {
+   "i": 26,
+   "start": 75.161,
+   "end": 77.569,
+   "words": [
+    {
+     "say": "Today,",
+     "start": 75.161,
+     "end": 75.401,
+     "cap": "Today,"
+    },
+    {
+     "say": "it's",
+     "start": 75.401,
+     "end": 75.721,
+     "cap": "it's"
+    },
+    {
+     "say": "a",
+     "start": 75.721,
+     "end": 75.781,
+     "cap": "a"
+    },
+    {
+     "say": "hotel.",
+     "start": 75.781,
+     "end": 76.141,
+     "cap": "hotel."
+    },
+    {
+     "say": "You",
+     "start": 76.541,
+     "end": 76.621,
+     "cap": "You"
+    },
+    {
+     "say": "can",
+     "start": 76.621,
+     "end": 76.801,
+     "cap": "can"
+    },
+    {
+     "say": "book",
+     "start": 76.801,
+     "end": 76.981,
+     "cap": "book"
+    },
+    {
+     "say": "a",
+     "start": 76.981,
+     "end": 77.141,
+     "cap": "a"
+    },
+    {
+     "say": "room.",
+     "start": 77.141,
+     "end": 77.381,
+     "cap": "room."
+    }
+   ],
+   "shots": [
+    {
+     "s": "hotel"
+    },
+    {
+     "s": "booking",
+     "w": 4
+    }
+   ],
+   "say": "Today, it's a hotel. You can book a room."
+  },
+  {
+   "i": 27,
+   "start": 77.789,
+   "end": 79.658,
+   "words": [
+    {
+     "say": "Search:",
+     "start": 77.789,
+     "end": 78.069,
+     "cap": "Search"
+    },
+    {
+     "say": "Colonia",
+     "start": 78.069,
+     "end": 78.749,
+     "cap": "\"Colonia"
+    },
+    {
+     "say": "Dignidad.",
+     "start": 78.749,
+     "end": 79.429,
+     "cap": "Dignidad\""
+    }
+   ],
+   "shots": [
+    {
+     "s": "search"
+    }
+   ],
+   "say": "Search: Colonia Dignidad."
+  }
+ ]
+}
