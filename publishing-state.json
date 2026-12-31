@@ -353,6 +353,18 @@
       "status": "scheduled",
       "title": "ABC \u2014 The Look Of Love",
       "video_id": "O1sQgObeJ4w"
+    },
+    "music-map:music-map/videos/acid-house-kings-do-what-you-wanna-do.mp4": {
+      "blob_sha": "26d35ec6b23c1753e063a0b60e40f3b8d37fa0a4",
+      "channel": "music-map",
+      "channel_id": "UCb3aMCsyHU26-320pHs7lhg",
+      "local_time": "2027-01-03T19:00:00-05:00",
+      "path": "music-map/videos/acid-house-kings-do-what-you-wanna-do.mp4",
+      "publish_at": "2027-01-04T00:00:00Z",
+      "size": 13841292,
+      "source_commit": "aec48c4661bd52c20d0343260c11cde0e718fcc1",
+      "status": "uploading",
+      "title": "Acid House Kings \u2014 Do What You Wanna Do"
     }
   },
   "version": 1
