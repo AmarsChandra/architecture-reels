@@ -4,14 +4,14 @@
   "song": {
    "title": "Baklava",
    "artist": "fakemink",
-   "meta": "2024 \u00b7 98 BPM",
+   "meta": "2024 · 98 BPM",
    "cover": "img/song_cover.jpg",
    "color": "#c4512a"
   },
   "sample": {
    "title": "Losing You",
    "artist": "Camera Can't Lie",
-   "meta": "2007 \u00b7 82 BPM",
+   "meta": "2007 · 82 BPM",
    "cover": "img/sample_cover.jpg",
    "color": "#2f5f8f"
   }
@@ -21,21 +21,21 @@
    "type": "card",
    "track": "song",
    "audio": "intro",
-   "dur": 10.0,
+   "dur": 4.5,
    "step": "THE SONG"
   },
   {
    "type": "card",
    "track": "sample",
    "audio": "sample_src",
-   "dur": 7.5,
+   "dur": 5.0,
    "step": "THE SAMPLE"
   },
   {
    "theme": "sample",
    "step": "STEP 1",
    "audio": "stretch",
-   "dur": 6.3,
+   "dur": 4.2,
    "thumb": "sample",
    "title": "Speed it up",
    "panels": [
@@ -44,7 +44,7 @@
      "tag": "ORIGINAL",
      "color": "sample",
      "peaks": "sample_src",
-     "len": 7.5,
+     "len": 5.0,
      "range": "82 BPM",
      "playhead": false
     },
@@ -64,7 +64,7 @@
     ],
     [
      "TEMPO",
-     "82 \u2192 98"
+     "82 → 98"
     ]
    ],
    "fader": 0.3
@@ -73,7 +73,7 @@
    "theme": "sample",
    "step": "STEP 2",
    "audio": "proc",
-   "dur": 6.3,
+   "dur": 4.2,
    "thumb": "sample",
    "title": "Pitch it up",
    "panels": [
@@ -172,7 +172,7 @@
    "theme": "song",
    "step": "STEP 4",
    "audio": "drop",
-   "dur": 10.0,
+   "dur": 6.0,
    "thumb": "song",
    "title": "Then it drops",
    "panels": [
@@ -181,11 +181,11 @@
      "tag": "BAKLAVA",
      "color": "song",
      "peaks": "drop",
-     "range": "1:10\u20131:20",
+     "range": "1:12–1:18",
      "regions": [
       {
-       "a": 4.8,
-       "b": 10.0,
+       "a": 2.0,
+       "b": 6.0,
        "strong": true
       }
      ]
@@ -198,7 +198,7 @@
     ],
     [
      "PITCH",
-     "\u22124.2 st",
+     "−4.2 st",
      "song"
     ]
    ],
@@ -208,23 +208,23 @@
    "type": "card",
    "track": "song",
    "audio": "outro",
-   "dur": 10.0,
+   "dur": 6.0,
    "step": "IN THE SONG"
   },
   {
    "theme": "song",
    "step": "RECAP",
    "audio": "outro",
-   "dur": 9.0,
+   "dur": 5.5,
    "thumb": "sample",
-   "title": "119% \u00b7 +3.5 st",
+   "title": "119% · +3.5 st",
    "panels": [
     {
      "label": "CAMERA CAN'T LIE",
      "tag": "LOSING YOU",
      "color": "sample",
      "peaks": "sample_src",
-     "len": 7.5,
+     "len": 5.0,
      "range": "82 BPM",
      "playhead": false
     },

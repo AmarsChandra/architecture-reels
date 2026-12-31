@@ -22,7 +22,7 @@
    "type": "card",
    "track": "song",
    "audio": "intro",
-   "dur": 8.0,
+   "dur": 4.5,
    "step": "THE SONG",
    "note": "Kanye built this whole beat out of a French robot song. Here's exactly how.",
    "clock": {
@@ -304,7 +304,7 @@
    "type": "card",
    "track": "song",
    "audio": "hook",
-   "dur": 8.0,
+   "dur": 6.0,
    "step": "THE HOOK",
    "note": "Then the hook drops over the slowed robots: “that that don’t kill me…”",
    "clock": {
@@ -317,7 +317,7 @@
    "section": "",
    "step": "RECAP",
    "audio": "outro",
-   "dur": 8.0,
+   "dur": 5.5,
    "thumb": "sample",
    "title": "0.840× · −3 st",
    "sub": "One vocoder line, slowed down like a record. Nothing else changed.",

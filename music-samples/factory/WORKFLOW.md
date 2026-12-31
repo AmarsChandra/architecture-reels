@@ -330,3 +330,14 @@ Lessons:
 - Spaceship (half-speed vs 125% unresolved)
 
 **Half-speed ambiguity.** On loops, the CQT search can lock to half speed. auto.py now checks 2× and 0.5× when the pitch equals that speed's varispeed pitch. Trust the drum-stem tempo ratio only when it's backed by the spectral scores too.
+
+## 12. Sample Surgeon branding, record, pacing (Dec 31)
+- Name: **Sample Surgeon** (music map is a separate project). The outro wordmark says "Sample Surgeon"; the lines are
+  "Find the songs behind your songs" / "Follow for more!". Outro is a centred column with even 72 px gaps, biased upward
+  so TikTok's bottom UI doesn't cover the wordmark.
+- The globe is replaced by a flat spinning vinyl (`Record` in map.jsx): ink disc, groove rings, cover as the centre label
+  with a gold ring, clockwise at 33 1/3 rpm. On cards it slides out from behind the cover like a sleeve.
+- Pacing (`pipeline/pace.py`, run automatically at the end of auto.py): intro 4.5 s, sample card 5 s, stretch/proc 5/speed,
+  side by side 8 s, in the song 6 s, recap 5.5 s, outro 4 s -> about 38-50 s. Older chop-map episodes (crush, stronger)
+  use `pace.py --light` (intro / in the song / recap only). qc.sh's length window is now 38-60 s.
+- Pre-pacing timings are kept as episode_slow.json / clips_slow.json.

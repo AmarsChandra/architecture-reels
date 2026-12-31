@@ -177,4 +177,5 @@ open(f'{E}/caption.txt', 'w').write(
     f"{M['song']['artist']}'s {M['song']['title']} is built on {M['sample']['artist']}'s {M['sample']['title']} 👀 "
     + speed_txt + f"{st if not same_key else 'same key'}. Which beat should I take apart next? 👇\n\n"
     f"#{M['song']['artist'].replace(' ', '').lower()} #samplebreakdown #producer #beatmaking\n")
+subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pace.py'), E], check=True)   # house pacing (intro 4.5 s ...)
 print('wrote analysis.json, clips.json, episode.json, caption.txt')

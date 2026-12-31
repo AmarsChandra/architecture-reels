@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Young Millionaire",
+   "artist": "fakemink",
+   "meta": "2026 · 104 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Give In to Me",
+   "artist": "Michael Jackson",
+   "meta": "1991 · 87 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 10.0,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 7.5,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 6.27,
+   "thumb": "sample",
+   "title": "Speed it up",
+   "panels": [
+    {
+     "label": "MICHAEL JACKSON",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 7.5,
+     "range": "87 BPM",
+     "playhead": false
+    },
+    {
+     "label": "MICHAEL JACKSON",
+     "tag": "SPED UP",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "104 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "120%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "87 → 104"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 6.27,
+   "thumb": "sample",
+   "title": "Pitch it up",
+   "panels": [
+    {
+     "label": "MICHAEL JACKSON",
+     "tag": "SPED UP",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "120%",
+     "playhead": false
+    },
+    {
+     "label": "MICHAEL JACKSON",
+     "tag": "AS FAKEMINK USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+3.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "120%"
+    ],
+    [
+     "PITCH",
+     "+3.2 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "MICHAEL JACKSON",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "FAKEMINK",
+     "tag": "YOUNG MILLIONAIRE",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.307,
+     1
+    ],
+    [
+     4.613,
+     0
+    ],
+    [
+     6.92,
+     1
+    ],
+    [
+     9.226,
+     0
+    ],
+    [
+     11.533,
+     1
+    ],
+    [
+     13.84,
+     0
+    ],
+    [
+     16.146,
+     1
+    ],
+    [
+     18.453,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 10.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 9.0,
+   "thumb": "sample",
+   "title": "120% · +3.2 st",
+   "panels": [
+    {
+     "label": "MICHAEL JACKSON",
+     "tag": "GIVE IN TO ME",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 7.5,
+     "range": "87 BPM",
+     "playhead": false
+    },
+    {
+     "label": "FAKEMINK",
+     "tag": "YOUNG MILLIONAIRE",
+     "color": "song",
+     "peaks": "outro",
+     "range": "104 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "120%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "+3.2 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

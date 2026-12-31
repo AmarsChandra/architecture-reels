@@ -21,21 +21,21 @@
    "type": "card",
    "track": "song",
    "audio": "intro",
-   "dur": 10.0,
+   "dur": 4.5,
    "step": "THE SONG"
   },
   {
    "type": "card",
    "track": "sample",
    "audio": "sample_src",
-   "dur": 9.0,
+   "dur": 5.0,
    "step": "THE SAMPLE"
   },
   {
    "theme": "sample",
    "step": "STEP 1",
    "audio": "proc",
-   "dur": 9.0,
+   "dur": 5.0,
    "thumb": "sample",
    "title": "Pitch it down",
    "panels": [
@@ -68,7 +68,7 @@
    "theme": "song",
    "step": "STEP 2",
    "audio": "ab",
-   "dur": 10.0,
+   "dur": 8.0,
    "thumb": "song",
    "title": "Side by side",
    "panels": [
@@ -110,14 +110,14 @@
    "type": "card",
    "track": "song",
    "audio": "outro",
-   "dur": 10.0,
+   "dur": 6.0,
    "step": "IN THE SONG"
   },
   {
    "theme": "song",
    "step": "RECAP",
    "audio": "outro",
-   "dur": 9.0,
+   "dur": 5.5,
    "thumb": "sample",
    "title": "−7.0 st",
    "panels": [
@@ -126,7 +126,7 @@
      "tag": "SCHEMING",
      "color": "sample",
      "peaks": "sample_src",
-     "len": 9.0,
+     "len": 5.0,
      "range": "",
      "playhead": false
     },

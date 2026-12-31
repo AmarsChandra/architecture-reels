@@ -71,7 +71,7 @@ validation rules and lessons per episode.
 7. **QC:** `pipeline/qc.sh out/<slug>.mp4` checks format, a 55–75 s duration and −14 LUFS, and makes a contact sheet.
 
 Templates in `factory/renderer/src/`:
-- `map.jsx`: current house style. The music-map look (light grey, Arvo, white label boxes, gold covers, globe, outro), Forensic layout.
+- `map.jsx`: current house style, branded **Sample Surgeon**. Light grey, Arvo, white label boxes, gold covers, a spinning record, and a Sample Surgeon outro; Forensic layout with fast pacing (`pipeline/pace.py`, about 40–50 s).
 - `forensic.jsx`: previous house style. Warm paper palette, Instrument Serif/Sans + IBM Plex Mono, no gradients,
   one spacing scale, two waveform panels per step.
 - `card.jsx`: minimal single-card layout.

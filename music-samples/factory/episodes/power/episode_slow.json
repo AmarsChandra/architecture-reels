@@ -1,0 +1,224 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "POWER",
+   "artist": "Kanye West",
+   "meta": "2010",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "21st Century Schizoid Man",
+   "artist": "King Crimson",
+   "meta": "1969",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 10.0,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 7.5,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 9.12,
+   "thumb": "sample",
+   "title": "Slow it down",
+   "panels": [
+    {
+     "label": "KING CRIMSON",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 7.5,
+     "range": "",
+     "playhead": false
+    },
+    {
+     "label": "KING CRIMSON",
+     "tag": "SLOWED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": ""
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "82%",
+     "song"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 9.12,
+   "thumb": "sample",
+   "title": "Pitch it up",
+   "panels": [
+    {
+     "label": "KING CRIMSON",
+     "tag": "SLOWED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "82%",
+     "playhead": false
+    },
+    {
+     "label": "KING CRIMSON",
+     "tag": "AS KANYE WEST USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+1.5 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "82%"
+    ],
+    [
+     "PITCH",
+     "+1.5 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "KING CRIMSON",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "KANYE WEST",
+     "tag": "POWER",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     3.117,
+     1
+    ],
+    [
+     6.234,
+     0
+    ],
+    [
+     9.351,
+     1
+    ],
+    [
+     12.468,
+     0
+    ],
+    [
+     15.584,
+     1
+    ],
+    [
+     18.701,
+     0
+    ],
+    [
+     21.818,
+     1
+    ],
+    [
+     24.935,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 10.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 9.0,
+   "thumb": "sample",
+   "title": "82% · +1.5 st",
+   "panels": [
+    {
+     "label": "KING CRIMSON",
+     "tag": "21ST CENTURY SCHIZOID MAN",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 7.5,
+     "range": "",
+     "playhead": false
+    },
+    {
+     "label": "KANYE WEST",
+     "tag": "POWER",
+     "color": "song",
+     "peaks": "outro",
+     "range": ""
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "82%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "+1.5 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

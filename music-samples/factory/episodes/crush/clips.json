@@ -1,11 +1,61 @@
 [
- {"name":"intro","kind":"song","t0":0.0,"dur":8.0},
- {"name":"sample_src","kind":"sample","t0":0.0,"dur":7.5},
- {"name":"stretch","kind":"sample_stretch","t0":0.0,"dur":6.0},
- {"name":"proc","kind":"sample_proc","t0":0.0,"dur":6.5},
- {"name":"intro_full","kind":"song","t0":0.0,"dur":10.8},
- {"name":"rebuild","kind":"chop_rebuild","chops":"chops_intro.json","t0":0.0,"rebuild_for":5.3,"real_t0":0.0,"dur":10.6,"sample_stem":"stems/sample/vocals.wav","with_stem":"stems/song/other.wav"},
- {"name":"drop","kind":"song","t0":9.3,"dur":8.0},
- {"name":"outro","kind":"song","t0":40.0,"dur":8.0},
- {"name":"vis_sample_full","kind":"sample","t0":0.0,"dur":30.0}
+ {
+  "name": "intro",
+  "kind": "song",
+  "t0": 0.0,
+  "dur": 4.5
+ },
+ {
+  "name": "sample_src",
+  "kind": "sample",
+  "t0": 0.0,
+  "dur": 7.5
+ },
+ {
+  "name": "stretch",
+  "kind": "sample_stretch",
+  "t0": 0.0,
+  "dur": 6.0
+ },
+ {
+  "name": "proc",
+  "kind": "sample_proc",
+  "t0": 0.0,
+  "dur": 6.5
+ },
+ {
+  "name": "intro_full",
+  "kind": "song",
+  "t0": 0.0,
+  "dur": 10.8
+ },
+ {
+  "name": "rebuild",
+  "kind": "chop_rebuild",
+  "chops": "chops_intro.json",
+  "t0": 0.0,
+  "rebuild_for": 5.3,
+  "real_t0": 0.0,
+  "dur": 10.6,
+  "sample_stem": "stems/sample/vocals.wav",
+  "with_stem": "stems/song/other.wav"
+ },
+ {
+  "name": "drop",
+  "kind": "song",
+  "t0": 9.3,
+  "dur": 6.0
+ },
+ {
+  "name": "outro",
+  "kind": "song",
+  "t0": 40.0,
+  "dur": 5.5
+ },
+ {
+  "name": "vis_sample_full",
+  "kind": "sample",
+  "t0": 0.0,
+  "dur": 30.0
+ }
 ]

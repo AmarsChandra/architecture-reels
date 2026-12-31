@@ -102,6 +102,20 @@ const Globe = ({size, angle}) => (    // spinning map globe: a pixel world textu
     backgroundPositionX: `${-(angle / 360) * size * 2}px`, imageRendering: 'pixelated'}} />
 );
 
+const Record = ({size, angle, cover}) => {   // flat vinyl: ink disc, groove rings, cover as the centre label, spinning at 33 1/3 rpm
+  const rings = [0.94, 0.86, 0.78, 0.70, 0.62, 0.54];
+  return (
+    <div style={{position: 'relative', width: size, height: size, borderRadius: '50%', background: INK, border: `2px solid ${INK}`, transform: `rotate(${angle}deg)`}}>
+      {rings.map((r) => <div key={r} style={{position: 'absolute', left: size * (1 - r) / 2, top: size * (1 - r) / 2, width: size * r, height: size * r,
+        borderRadius: '50%', border: `${Math.max(1, size / 320)}px solid #3A3A3A`, boxSizing: 'border-box'}} />)}
+      <Img src={staticFile(cover)} style={{position: 'absolute', left: size * 0.31, top: size * 0.31, width: size * 0.38, height: size * 0.38,
+        borderRadius: '50%', objectFit: 'cover', border: `${Math.max(2, size / 140)}px solid ${GOLD}`, boxSizing: 'border-box'}} />
+      <div style={{position: 'absolute', left: size * 0.485, top: size * 0.485, width: size * 0.03, height: size * 0.03, borderRadius: '50%', background: BG}} />
+    </div>
+  );
+};
+const RPM = 200;   // degrees per second (33 1/3 rpm)
+
 const Card = ({s, ep, t, local, fps, peaks, colors, frame}) => {
   const tr = ep.tracks[s.track], c = colors[s.track];
   const p = spring({frame: local, fps, config: {damping: 18}});
@@ -116,7 +130,7 @@ const Card = ({s, ep, t, local, fps, peaks, colors, frame}) => {
       </div>
     </div>
     <div style={{position: 'relative', width: CW, height: 520}}>
-      <div style={{position: 'absolute', left: 120 + out * 330, top: 25}}><Globe size={470} angle={frame * 1.2} /></div>
+      <div style={{position: 'absolute', left: 60 + out * 360, top: 20}}><Record size={480} angle={frame * RPM / fps} cover={tr.cover} /></div>
       <Img src={staticFile(tr.cover)} style={{position: 'absolute', left: 0, top: 0, width: 520, height: 520, objectFit: 'cover', boxSizing: 'border-box',
         border: `5px solid ${GOLD}`, transform: `translateX(${(1 - p) * -40}px)`, opacity: p}} />
     </div>
@@ -124,21 +138,21 @@ const Card = ({s, ep, t, local, fps, peaks, colors, frame}) => {
   </>);
 };
 
-export const OUTRO_S = 4;   // music-map outro: highlighted lines, big globe, wordmark
-const Outro = ({local, fps}) => {
+export const OUTRO_S = 4;   // outro: highlighted lines, big spinning record, wordmark
+const Outro = ({local, fps, cover}) => {
   const g = spring({frame: local, fps, config: {damping: 14}});
   const l1 = spring({frame: local - 6, fps, config: {damping: 200}}), l2 = spring({frame: local - 12, fps, config: {damping: 200}});
   const w = spring({frame: local - 20, fps, config: {damping: 200}});
   const line = (txt, p) => <div style={{opacity: p, transform: `translateY(${(1 - p) * 14}px)`}}>
     <span style={{background: PAPER, padding: '4px 12px', fontFamily: ARVO, fontSize: 52, lineHeight: 1.65, color: INK}}>{txt}</span></div>;
   return (
-    <AbsoluteFill style={{background: BG}}>
-      <div style={{position: 'absolute', left: 75, top: 365, display: 'flex', flexDirection: 'column', gap: 20}}>
-        {line('Discover music by navigating', l1)}{line('Follow for more !', l2)}
+    <AbsoluteFill style={{background: BG, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 72, paddingBottom: 140}}>
+      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18}}>
+        {line('Find the songs behind your songs', l1)}{line('Follow for more!', l2)}
       </div>
-      <div style={{position: 'absolute', left: 540 - 345, top: 585, transform: `scale(${0.6 + 0.4 * g})`, opacity: Math.min(1, g * 1.5)}}>
-        <Globe size={690} angle={local * 1.5} /></div>
-      <div style={{position: 'absolute', top: 1320, width: 1080, textAlign: 'center', fontFamily: ARVO, fontWeight: 700, fontSize: 64, color: SOFT, opacity: w}}>music map</div>
+      <div style={{transform: `scale(${0.6 + 0.4 * g})`, opacity: Math.min(1, g * 1.5)}}>
+        <Record size={620} angle={local * RPM / fps} cover={cover} /></div>
+      <div style={{fontFamily: ARVO, fontWeight: 700, fontSize: 72, lineHeight: 1, color: SOFT, opacity: w}}>Sample Surgeon</div>
     </AbsoluteFill>
   );
 };
@@ -148,7 +162,7 @@ export const MapEpisode = ({ep, peaks}) => {
   const end = T.length ? T[T.length - 1].from + T[T.length - 1].n : 0;
   const outroAudio = <Sequence from={end} durationInFrames={OUTRO_S * fps}><Audio src={staticFile('clips/sample_src.wav')}
     volume={(f) => interpolate(f, [0, OUTRO_S * fps], [1, 0], {extrapolateRight: 'clamp'})} /></Sequence>;
-  if (frame >= end) return <><Outro local={frame - end} fps={fps} />{outroAudio}</>;
+  if (frame >= end) return <><Outro local={frame - end} fps={fps} cover={ep.tracks.song.cover} />{outroAudio}</>;
   let i = T.findIndex(x => frame >= x.from && frame < x.from + x.n); if (i < 0) i = T.length - 1;
   const {s, from} = T[i], local = frame - from, t = local / fps;
   const colors = {sample: GRASS, song: RED};

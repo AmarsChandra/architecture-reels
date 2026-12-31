@@ -3,25 +3,25 @@
   "name": "intro",
   "kind": "song",
   "t0": 11.45,
-  "dur": 10.0
+  "dur": 4.5
  },
  {
   "name": "sample_src",
   "kind": "sample",
   "t0": 18.87,
-  "dur": 7.5
+  "dur": 5.0
  },
  {
   "name": "stretch",
   "kind": "sample_stretch",
   "t0": 18.87,
-  "dur": 7.15
+  "dur": 4.77
  },
  {
   "name": "proc",
   "kind": "sample_vari",
   "t0": 18.87,
-  "dur": 7.15
+  "dur": 4.77
  },
  {
   "name": "ab",
@@ -34,6 +34,6 @@
   "name": "outro",
   "kind": "song",
   "t0": 19.88,
-  "dur": 10.0
+  "dur": 6.0
  }
 ]

@@ -22,7 +22,7 @@
    "type": "card",
    "track": "song",
    "audio": "intro",
-   "dur": 8.0,
+   "dur": 4.5,
    "step": "THE SONG"
   },
   {
@@ -313,14 +313,14 @@
    "type": "card",
    "track": "song",
    "audio": "drop",
-   "dur": 8.0,
+   "dur": 6.0,
    "step": "THE DROP"
   },
   {
    "theme": "song",
    "step": "RECAP",
    "audio": "outro",
-   "dur": 8.0,
+   "dur": 5.5,
    "thumb": "sample",
    "title": "129% · +4.7 st",
    "panels": [

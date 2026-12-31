@@ -1,0 +1,39 @@
+[
+ {
+  "name": "intro",
+  "kind": "song",
+  "t0": 0.0,
+  "dur": 10.0
+ },
+ {
+  "name": "sample_src",
+  "kind": "sample",
+  "t0": 15.0,
+  "dur": 9.0
+ },
+ {
+  "name": "stretch",
+  "kind": "sample_stretch",
+  "t0": 15.0,
+  "dur": 9.0
+ },
+ {
+  "name": "proc",
+  "kind": "sample_proc",
+  "t0": 15.0,
+  "dur": 9.0
+ },
+ {
+  "name": "ab",
+  "kind": "ab",
+  "t0": 15.0,
+  "dur": 10.0,
+  "seg": 2.595
+ },
+ {
+  "name": "outro",
+  "kind": "song",
+  "t0": 16.0,
+  "dur": 10.0
+ }
+]

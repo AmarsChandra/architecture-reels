@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Gone",
+   "artist": "Kanye West",
+   "meta": "2005 · 93 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "It's Too Late",
+   "artist": "Otis Redding",
+   "meta": "1965 · 118 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 10.0,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 7.5,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 9.58,
+   "thumb": "sample",
+   "title": "Slow it down",
+   "panels": [
+    {
+     "label": "OTIS REDDING",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 7.5,
+     "range": "118 BPM",
+     "playhead": false
+    },
+    {
+     "label": "OTIS REDDING",
+     "tag": "SLOWED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "93 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "78%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "118 → 93"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 9.58,
+   "thumb": "sample",
+   "title": "Same key",
+   "panels": [
+    {
+     "label": "OTIS REDDING",
+     "tag": "SLOWED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "78%",
+     "playhead": false
+    },
+    {
+     "label": "OTIS REDDING",
+     "tag": "AS KANYE WEST USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "−0.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "78%"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "OTIS REDDING",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "KANYE WEST",
+     "tag": "GONE",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.586,
+     1
+    ],
+    [
+     5.172,
+     0
+    ],
+    [
+     7.759,
+     1
+    ],
+    [
+     10.345,
+     0
+    ],
+    [
+     12.931,
+     1
+    ],
+    [
+     15.517,
+     0
+    ],
+    [
+     18.103,
+     1
+    ],
+    [
+     20.69,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 10.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 9.0,
+   "thumb": "sample",
+   "title": "78% · same key",
+   "panels": [
+    {
+     "label": "OTIS REDDING",
+     "tag": "IT'S TOO LATE",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 7.5,
+     "range": "118 BPM",
+     "playhead": false
+    },
+    {
+     "label": "KANYE WEST",
+     "tag": "GONE",
+     "color": "song",
+     "peaks": "outro",
+     "range": "93 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "78%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}
