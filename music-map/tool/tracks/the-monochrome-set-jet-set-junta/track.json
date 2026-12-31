@@ -1,0 +1,23 @@
+{
+  "title": "Jet Set Junta",
+  "artist": "The Monochrome Set",
+  "label": "Cherry Red",
+  "year": "1983",
+  "genre": "Post Punk",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1488735982",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "1979-01-01",
+  "target": [
+    3400,
+    1139
+  ]
+}
