@@ -1,0 +1,3 @@
+# Per-episode pronunciation fixes
+Yue = jwˈɛ                # Mandarin Yuè, "yweh"
+Goujian = ɡˌoʊdʒiˈɛn      # Gōu Jiàn, "go-jee-EN"
