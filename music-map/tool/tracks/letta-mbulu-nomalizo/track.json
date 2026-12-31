@@ -1,0 +1,23 @@
+{
+  "title": "Nomalizo",
+  "artist": "Letta Mbulu",
+  "label": "A&M",
+  "year": "1978",
+  "genre": "Soul",
+  "country": "South Africa",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/627796442",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2019-02-06",
+  "target": [
+    6381,
+    2457
+  ]
+}
