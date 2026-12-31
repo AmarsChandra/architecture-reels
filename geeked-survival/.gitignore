@@ -1,0 +1,8 @@
+output/*/renders/
+output/*/tts/
+output/*/mix.wav
+output/*/music_in.wav
+output/*.log
+__pycache__/
+assets/voices/*.onnx
+assets/voices/*.onnx.json

@@ -1,0 +1,101 @@
+# Geeked Survival — "you're so fried…" animated POV reels
+
+A local, fully scripted factory for 9:16 animated comedy shorts in the style of
+`@geeked.survival` / `@nicosfried`: clay-toy 3D characters, a deadpan second-person
+narrator, bouncy two-or-three-word captions, ~1–2.5 minutes.
+
+```
+story JSON  ─►  Piper TTS (one voice per character)
+            ─►  Blender (bpy) renders each shot as a clay-toy still (+ mouth-open variant)
+            ─►  compositor: push-ins / punch-ins / shake, mouth flaps, phone & poster cards, captions
+            ─►  music bed + mix  ─►  1080×1920 H.264 MP4 + .srt + post caption
+```
+
+Everything runs offline on CPU. No API keys.
+
+## Quick start
+
+```bash
+./setup.sh        # pip deps (bpy = Blender 5.x as a module, Python 3.13) + downloads Piper voices
+python3 pipeline/make_video.py stories/search_party.json --preview   # ~5 min, low-res check
+python3 pipeline/make_video.py stories/search_party.json             # ~20 min, final quality
+# -> output/search_party/search_party.mp4, .srt, post_caption.txt
+```
+
+Optional: `--music your_track.mp3 --music-db -20` to use a licensed track instead of the
+generated electro bed.
+
+Renders and voice lines are cached by content hash, so you can edit one line or one
+shot and re-run: only that piece is redone.
+
+## The batch workflow (how to make a bunch)
+
+1. **Pick premises.** Use `ideas.md` (a starter bank) or brainstorm more with the formula
+   in `STYLE_GUIDE.md`. A premise is one sentence: *"You're so f\*\*\*ing fried you
+   ___."* The ___ must be an escalating misunderstanding with a twist that loops back
+   to the protagonist.
+2. **Write the story JSON.** Give Claude `prompts/write_story.md` and the premise. It returns
+   a complete `stories/<slug>.json` (beats, shot list, cast, voices, post caption).
+   Aim for 25–40 shots and 70–150 seconds.
+3. **Preview.** `make_video.py stories/<slug>.json --preview`. Scrub the contact sheet
+   (`ffmpeg -i out.mp4 -vf "fps=1/3,scale=180:-1,tile=8x5" -frames:v 1 sheet.jpg`)
+   and check the QA list below.
+4. **Final render** without `--preview`. Several stories can run back-to-back:
+   `for s in stories/*.json; do python3 pipeline/make_video.py "$s"; done`
+5. **Post.** Use `output/<slug>/post_caption.txt`. Post 1–3 a day. Keep the same lead
+   character so the account builds a recurring guy.
+
+### QA checklist
+- The hook line lands in under 5 s and states the whole absurd premise.
+- No caption covers a face or card text. Captions show at most 3 words at a time.
+- Every dialogue line shows the speaker's face, and their mouth flaps.
+- The cut rate is about one shot per line (2–4 s per shot).
+- The ending is a callback or a deadpan reveal, with no outro.
+
+## Story JSON cheat-sheet
+
+```jsonc
+{
+  "voices": {"narrator": {"model": "en_US-ryan-medium", "speed": 1.12}, "kai": {...}},
+  "cast":   {"kai": {"skin": "tan", "top": "#2F8F83", "hair": "dreads", "eyes": "fried", "hood_up": true}},
+  "shots": [{
+    "set": "street" | "gas_station",              // add more in scene3d.SETS
+    "set_extras": {"flash_pools": [[x,y]], "bench": [x, y, with_can]},
+    "chars": {"kai": {"pos": [x,y], "rot": deg, "arms": "idle|hold|hold2|phone_ear|shrug|shout|point|run|hug",
+                      "props": ["can","cans2","flashlight","phone","bag","poster"],
+                      "eyes": "normal|fried|wide|closed", "brows": "angry|worried|flat",
+                      "mouth": "flat|smile|o", "look": [dx,dz], "head": [pitch,roll,yaw], "hood_up": bool}},
+    "cam":    {"target": "kai" | [x,y,z], "framing": "extreme_close|close|medium|wide|xwide|insert|low", "yaw": deg},
+    "motion": {"type": "push|pull|punch|hold", "amount": 0.07, "shake": bool, "pan_x": px},
+    "card":   {"type": "missing_poster|phone_missed|phone_map|phone_text", ...},
+    "lines":  [{"spk": "narrator", "text": "... *yellow words* ..."}]
+  }]
+}
+```
+Lines from a speaker who is in the shot get mouth flaps. Non-narrator lines are captioned in
+yellow with quote marks. `*word*` highlights narration words in yellow.
+
+Character options: `skin` (tan/light/brown/deep or hex), `top`, `pants`, `hair`
+(dreads/short/curly/bun), `hair_color`, `hat: "police"`, `outfit: "police"`, `mustache`,
+`glasses`, `scale`.
+
+## Files
+| path | what |
+|---|---|
+| `STYLE_GUIDE.md` | breakdown of the reference videos: structure, pacing, writing rules |
+| `ideas.md` | premise bank |
+| `prompts/write_story.md` | prompt that turns a premise into a story JSON |
+| `pipeline/scene3d.py` | Blender clay characters, sets, cameras |
+| `pipeline/tts.py` | Piper voices, loudness, pronunciation fixes |
+| `pipeline/compose.py` | cards, captions, camera motion |
+| `pipeline/music.py` | generated royalty-free electro bed |
+| `pipeline/make_video.py` | orchestrator |
+| `assets/voices/` | Piper voice models (from huggingface `rhasspy/piper-voices`) |
+
+## Upgrade path (higher fidelity)
+The reference accounts use real character animation and better voices. Swap in one stage at a time:
+- **Voice:** replace `tts.synth_line` with ElevenLabs or another expressive TTS. A raspy, deadpan
+  narrator voice is half the appeal.
+- **Motion:** feed each rendered still into an image-to-video model (Kling, Runway, Veo, etc.)
+  with a short action prompt, then let the compositor add captions over the clip.
+- **Sets:** add new set builders to `scene3d.SETS`, e.g. an airplane cabin, a classroom, a party or a fast-food counter.
