@@ -136,7 +136,7 @@ html,body{margin:0;background:#000;overflow:hidden}
 .poster{position:absolute;left:50%;text-align:center;font-family:Anton;line-height:.98;-webkit-text-stroke:13px #1d1210;paint-order:stroke fill;filter:drop-shadow(0 6px 0 rgba(0,0,0,.45));transform-origin:50% 30%;white-space:nowrap}
 .bubble{position:absolute;background:#fff;border-radius:42px;padding:26px 36px;font-family:Anton;font-size:64px;line-height:1.05;color:#222;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25);max-width:420px}
 .bubble .tail{position:absolute;left:50%;bottom:-38px;margin-left:-22px;border:22px solid transparent;border-top:40px solid #fff;border-bottom:0}
-.search{position:absolute;left:50%;display:flex;align-items:center;gap:18px;background:#fff;border-radius:70px;padding:16px 50px 16px 34px;min-width:560px;font-family:Anton;font-size:88px;color:#2b2b2b;box-shadow:0 10px 0 rgba(0,0,0,.3);transform-origin:50% 50%}
+.search{position:absolute;left:50%;display:flex;white-space:nowrap;align-items:center;gap:18px;background:#fff;border-radius:70px;padding:16px 50px 16px 34px;min-width:560px;font-family:Anton;font-size:88px;color:#2b2b2b;box-shadow:0 10px 0 rgba(0,0,0,.3);transform-origin:50% 50%}
 .ec-btn{position:absolute;left:50%;padding:34px 74px;border-radius:999px;font-family:Mont;font-weight:900;font-size:92px;color:#fff;letter-spacing:1px;white-space:nowrap;
   box-shadow:0 12px 0 rgba(0,0,0,.4), inset 0 -10px 0 rgba(0,0,0,.18);border:8px solid #fff}
 .ec-sub{position:absolute;left:50%;font-family:Anton;font-size:76px;color:#FFD21F;-webkit-text-stroke:11px #2a1a10;paint-order:stroke fill;white-space:nowrap;filter:drop-shadow(0 6px 0 rgba(0,0,0,.4))}
