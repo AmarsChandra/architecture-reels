@@ -139,6 +139,18 @@
       "title": "A\u00eft Benhaddou",
       "video_id": "7sU8Jx7Hfl0"
     },
+    "architecture:architecture/videos/akashi-kaikyo-bridge.mp4": {
+      "blob_sha": "93e08b439bb780d4167dde44850c59ce2fa9c090",
+      "channel": "architecture",
+      "channel_id": "UCyrj3OQavTQvvmLHX9r5HAg",
+      "local_time": "2027-01-03T14:00:00-05:00",
+      "path": "architecture/videos/akashi-kaikyo-bridge.mp4",
+      "publish_at": "2027-01-03T19:00:00Z",
+      "size": 33514606,
+      "source_commit": "aec48c4661bd52c20d0343260c11cde0e718fcc1",
+      "status": "uploading",
+      "title": "Akashi Kaikyo Bridge"
+    },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
       "channel": "architecture",
