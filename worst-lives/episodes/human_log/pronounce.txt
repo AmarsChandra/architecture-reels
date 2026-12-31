@@ -1,0 +1,2 @@
+# Per-episode pronunciation fixes
+# (review clean: Harbin /hˈɑːɹbɪn/, number = noun)
