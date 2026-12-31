@@ -1,0 +1,24 @@
+{
+  "title": "Baby Come Home",
+  "artist": "Mark Barrott",
+  "label": "International Feel",
+  "year": "2015",
+  "genre": "Balearic",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Waves breaking under a lilac sky.",
+  "deezer_url": "https://www.deezer.com/track/75392730",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro",
+    "Dance"
+  ],
+  "_deezer_release_date": "2014-06-02",
+  "target": [
+    839,
+    1217
+  ]
+}
