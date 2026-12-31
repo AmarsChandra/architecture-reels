@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Wanna Be Startin' Somethin'",
+  "artist": "Michael Jackson",
+  "year": 1983,
+  "bpm": 122.1,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Don't Stop the Music",
+  "artist": "Rihanna",
+  "year": 2007,
+  "bpm": 122.7,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0049,
+ "pitch_st": -1.5,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 122.10 -> 122.70 BPM",
+  "search": "best    speed 1.0049 (100%)  pitch -1.50 st  linked +0.08  -> stretch+pitch   [mix vs song music]  score 0.552",
+  "controls": "control pitch 0: 0.492, pitch +0.5: 0.461, pitch -3.5: 0.442   margin +0.060"
+ },
+ "map": {
+  "sample_t0": 17.083,
+  "song_t0": 0.081
+ }
+}

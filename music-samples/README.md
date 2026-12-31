@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/dont-stop-the-music.mp4` | Rihanna "Don't Stop the Music" ← Michael Jackson "Wanna Be Startin' Somethin'" | Map | Same speed, −1.5 st; all 26 pieces line up |
 | `videos/sos.mp4` | Rihanna "SOS" ← Soft Cell "Tainted Love" | Map | 96% speed, −1 st (plain varispeed), margin +0.286 |
 | `videos/crazy-in-love.mp4` | Beyoncé "Crazy In Love" ← The Chi-Lites "Are You My Woman" | Map | 88% speed, −1.8 st set separately (margin +0.198) |
 | `videos/emotionless.mp4` | Drake "Emotionless" ← Mariah Carey "Emotions" | Map | 75% speed, +1.2 st set separately; Deezer and Apple song previews agree |
