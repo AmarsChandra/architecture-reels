@@ -1,5 +1,5 @@
 {
- "duration": 81.258,
+ "duration": 81.649,
  "lines": [
   {
    "i": 0,
@@ -90,7 +90,7 @@
   {
    "i": 2,
    "start": 6.117,
-   "end": 8.387,
+   "end": 8.779,
    "words": [
     {
      "say": "A",
@@ -99,39 +99,45 @@
      "cap": "A"
     },
     {
-     "say": "little",
+     "say": "perfect",
      "start": 6.197,
-     "end": 6.357,
+     "end": 6.517,
+     "cap": "perfect"
+    },
+    {
+     "say": "little",
+     "start": 6.517,
+     "end": 6.857,
      "cap": "little"
     },
     {
-     "say": "German",
-     "start": 6.357,
-     "end": 6.777,
-     "cap": "German"
+     "say": "village,",
+     "start": 6.857,
+     "end": 7.317,
+     "cap": "village,"
     },
     {
-     "say": "village",
-     "start": 6.777,
-     "end": 7.237,
-     "cap": "village"
+     "say": "hidden",
+     "start": 7.317,
+     "end": 7.717,
+     "cap": "hidden"
     },
     {
      "say": "in",
-     "start": 7.237,
-     "end": 7.537,
+     "start": 7.717,
+     "end": 7.937,
      "cap": "in"
     },
     {
      "say": "the",
-     "start": 7.537,
-     "end": 7.637,
+     "start": 7.937,
+     "end": 8.037,
      "cap": "the"
     },
     {
      "say": "mountains.",
-     "start": 7.637,
-     "end": 7.917,
+     "start": 8.037,
+     "end": 8.337,
      "cap": "mountains."
     }
    ],
@@ -140,59 +146,59 @@
      "s": "village"
     }
    ],
-   "say": "A little German village in the mountains."
+   "say": "A perfect little village, hidden in the mountains."
   },
   {
    "i": 3,
-   "start": 8.607,
-   "end": 11.05,
+   "start": 8.999,
+   "end": 11.441,
    "words": [
     {
      "say": "You're",
-     "start": 8.607,
-     "end": 8.767,
+     "start": 8.999,
+     "end": 9.159,
      "cap": "You're"
     },
     {
      "say": "seven,",
-     "start": 8.767,
-     "end": 9.067,
+     "start": 9.159,
+     "end": 9.459,
      "cap": "7,"
     },
     {
      "say": "and",
-     "start": 9.067,
-     "end": 9.427,
+     "start": 9.459,
+     "end": 9.819,
      "cap": "and"
     },
     {
      "say": "you've",
-     "start": 9.427,
-     "end": 9.627,
+     "start": 9.819,
+     "end": 10.019,
      "cap": "you've"
     },
     {
      "say": "never",
-     "start": 9.627,
-     "end": 9.887,
+     "start": 10.019,
+     "end": 10.279,
      "cap": "never"
     },
     {
      "say": "met",
-     "start": 9.887,
-     "end": 10.187,
+     "start": 10.279,
+     "end": 10.579,
      "cap": "met"
     },
     {
      "say": "your",
-     "start": 10.187,
-     "end": 10.327,
+     "start": 10.579,
+     "end": 10.719,
      "cap": "your"
     },
     {
      "say": "parents.",
-     "start": 10.327,
-     "end": 10.727,
+     "start": 10.719,
+     "end": 11.119,
      "cap": "parents."
     }
    ],
@@ -209,67 +215,67 @@
   },
   {
    "i": 4,
-   "start": 11.27,
-   "end": 14.386,
+   "start": 11.661,
+   "end": 14.778,
    "words": [
     {
      "say": "They",
-     "start": 11.27,
-     "end": 11.37,
+     "start": 11.661,
+     "end": 11.761,
      "cap": "They"
     },
     {
      "say": "live",
-     "start": 11.37,
-     "end": 11.57,
+     "start": 11.761,
+     "end": 11.961,
      "cap": "live"
     },
     {
      "say": "here.",
-     "start": 11.57,
-     "end": 11.83,
+     "start": 11.961,
+     "end": 12.221,
      "cap": "here."
     },
     {
      "say": "Somewhere.",
-     "start": 11.83,
-     "end": 12.23,
+     "start": 12.221,
+     "end": 12.621,
      "cap": "Somewhere."
     },
     {
      "say": "Nobody",
-     "start": 12.65,
-     "end": 12.99,
+     "start": 13.041,
+     "end": 13.381,
      "cap": "Nobody"
     },
     {
      "say": "will",
-     "start": 12.99,
-     "end": 13.27,
+     "start": 13.381,
+     "end": 13.661,
      "cap": "will"
     },
     {
      "say": "tell",
-     "start": 13.27,
-     "end": 13.49,
+     "start": 13.661,
+     "end": 13.881,
      "cap": "tell"
     },
     {
      "say": "you",
-     "start": 13.49,
-     "end": 13.67,
+     "start": 13.881,
+     "end": 14.061,
      "cap": "you"
     },
     {
      "say": "which",
-     "start": 13.67,
-     "end": 13.87,
+     "start": 14.061,
+     "end": 14.261,
      "cap": "which"
     },
     {
      "say": "ones.",
-     "start": 13.87,
-     "end": 14.13,
+     "start": 14.261,
+     "end": 14.521,
      "cap": "ones."
     }
    ],
@@ -286,55 +292,55 @@
   },
   {
    "i": 5,
-   "start": 14.606,
-   "end": 17.187,
+   "start": 14.998,
+   "end": 17.578,
    "words": [
     {
      "say": "Boys",
-     "start": 14.606,
-     "end": 14.806,
+     "start": 14.998,
+     "end": 15.198,
      "cap": "Boys"
     },
     {
      "say": "sleep",
-     "start": 14.806,
-     "end": 15.146,
+     "start": 15.198,
+     "end": 15.538,
      "cap": "sleep"
     },
     {
      "say": "in",
-     "start": 15.146,
-     "end": 15.366,
+     "start": 15.538,
+     "end": 15.758,
      "cap": "in"
     },
     {
      "say": "one",
-     "start": 15.366,
-     "end": 15.546,
+     "start": 15.758,
+     "end": 15.938,
      "cap": "one"
     },
     {
      "say": "house.",
-     "start": 15.546,
-     "end": 15.906,
+     "start": 15.938,
+     "end": 16.298,
      "cap": "house."
     },
     {
      "say": "Girls",
-     "start": 16.206,
-     "end": 16.446,
+     "start": 16.598,
+     "end": 16.838,
      "cap": "Girls"
     },
     {
      "say": "in",
-     "start": 16.446,
-     "end": 16.706,
+     "start": 16.838,
+     "end": 17.098,
      "cap": "in"
     },
     {
      "say": "another.",
-     "start": 16.706,
-     "end": 17.006,
+     "start": 17.098,
+     "end": 17.398,
      "cap": "another."
     }
    ],
@@ -347,73 +353,73 @@
   },
   {
    "i": 6,
-   "start": 17.407,
-   "end": 21.009,
+   "start": 17.798,
+   "end": 21.4,
    "words": [
     {
      "say": "Everyone",
-     "start": 17.407,
-     "end": 17.687,
+     "start": 17.798,
+     "end": 18.078,
      "cap": "Everyone"
     },
     {
      "say": "calls",
-     "start": 17.687,
-     "end": 18.067,
+     "start": 18.078,
+     "end": 18.458,
      "cap": "calls"
     },
     {
      "say": "the",
-     "start": 18.067,
-     "end": 18.307,
+     "start": 18.458,
+     "end": 18.698,
      "cap": "the"
     },
     {
      "say": "old",
-     "start": 18.307,
-     "end": 18.487,
+     "start": 18.698,
+     "end": 18.878,
      "cap": "old"
     },
     {
      "say": "man",
-     "start": 18.487,
-     "end": 18.767,
+     "start": 18.878,
+     "end": 19.158,
      "cap": "man"
     },
     {
      "say": "\"Uncle.\"",
-     "start": 18.767,
-     "end": 19.267,
+     "start": 19.158,
+     "end": 19.658,
      "cap": "\"Uncle.\""
     },
     {
      "say": "He",
-     "start": 19.647,
-     "end": 19.747,
+     "start": 20.038,
+     "end": 20.138,
      "cap": "He"
     },
     {
      "say": "has",
-     "start": 19.747,
-     "end": 19.887,
+     "start": 20.138,
+     "end": 20.278,
      "cap": "has"
     },
     {
      "say": "one",
-     "start": 19.887,
-     "end": 20.147,
+     "start": 20.278,
+     "end": 20.538,
      "cap": "one"
     },
     {
      "say": "glass",
-     "start": 20.147,
-     "end": 20.407,
+     "start": 20.538,
+     "end": 20.798,
      "cap": "glass"
     },
     {
      "say": "eye.",
-     "start": 20.407,
-     "end": 20.827,
+     "start": 20.798,
+     "end": 21.218,
      "cap": "eye."
     }
    ],
@@ -430,25 +436,25 @@
   },
   {
    "i": 7,
-   "start": 21.229,
-   "end": 22.47,
+   "start": 21.62,
+   "end": 22.861,
    "words": [
     {
      "say": "It",
-     "start": 21.228,
-     "end": 21.348,
+     "start": 21.62,
+     "end": 21.74,
      "cap": "It"
     },
     {
      "say": "never",
-     "start": 21.348,
-     "end": 21.688,
+     "start": 21.74,
+     "end": 22.08,
      "cap": "never"
     },
     {
      "say": "blinks.",
-     "start": 21.688,
-     "end": 22.228,
+     "start": 22.08,
+     "end": 22.62,
      "cap": "blinks."
     }
    ],
@@ -461,61 +467,61 @@
   },
   {
    "i": 8,
-   "start": 23.07,
-   "end": 25.386,
+   "start": 23.461,
+   "end": 25.777,
    "words": [
     {
      "say": "Some",
-     "start": 23.07,
-     "end": 23.25,
+     "start": 23.461,
+     "end": 23.641,
      "cap": "Some"
     },
     {
      "say": "nights,",
-     "start": 23.25,
-     "end": 23.57,
+     "start": 23.641,
+     "end": 23.961,
      "cap": "nights,"
     },
     {
      "say": "he",
-     "start": 23.57,
-     "end": 23.83,
+     "start": 23.961,
+     "end": 24.221,
      "cap": "he"
     },
     {
      "say": "calls",
-     "start": 23.83,
-     "end": 24.11,
+     "start": 24.221,
+     "end": 24.501,
      "cap": "calls"
     },
     {
      "say": "a",
-     "start": 24.11,
-     "end": 24.27,
+     "start": 24.501,
+     "end": 24.661,
      "cap": "a"
     },
     {
      "say": "boy",
-     "start": 24.27,
-     "end": 24.57,
+     "start": 24.661,
+     "end": 24.961,
      "cap": "boy"
     },
     {
      "say": "to",
-     "start": 24.57,
-     "end": 24.79,
+     "start": 24.961,
+     "end": 25.181,
      "cap": "to"
     },
     {
      "say": "his",
-     "start": 24.79,
-     "end": 24.93,
+     "start": 25.181,
+     "end": 25.321,
      "cap": "his"
     },
     {
      "say": "room.",
-     "start": 24.93,
-     "end": 25.19,
+     "start": 25.321,
+     "end": 25.581,
      "cap": "room."
     }
    ],
@@ -528,37 +534,37 @@
   },
   {
    "i": 9,
-   "start": 25.606,
-   "end": 27.105,
+   "start": 25.997,
+   "end": 27.497,
    "words": [
     {
      "say": "Tonight,",
-     "start": 25.606,
-     "end": 25.886,
+     "start": 25.997,
+     "end": 26.277,
      "cap": "Tonight,"
     },
     {
      "say": "he",
-     "start": 25.886,
-     "end": 26.106,
+     "start": 26.277,
+     "end": 26.497,
      "cap": "he"
     },
     {
      "say": "points",
-     "start": 26.106,
-     "end": 26.426,
+     "start": 26.497,
+     "end": 26.817,
      "cap": "points"
     },
     {
      "say": "at",
-     "start": 26.426,
-     "end": 26.686,
+     "start": 26.817,
+     "end": 27.077,
      "cap": "at"
     },
     {
      "say": "you.",
-     "start": 26.686,
-     "end": 26.906,
+     "start": 27.077,
+     "end": 27.297,
      "cap": "you."
     }
    ],
@@ -575,73 +581,73 @@
   },
   {
    "i": 10,
-   "start": 27.705,
-   "end": 30.986,
+   "start": 28.097,
+   "end": 31.378,
    "words": [
     {
      "say": "You're",
-     "start": 27.705,
-     "end": 27.845,
+     "start": 28.097,
+     "end": 28.237,
      "cap": "You're"
     },
     {
      "say": "fifteen.",
-     "start": 27.845,
-     "end": 28.185,
+     "start": 28.237,
+     "end": 28.577,
      "cap": "15."
     },
     {
      "say": "You",
-     "start": 28.565,
-     "end": 28.665,
+     "start": 28.957,
+     "end": 29.057,
      "cap": "You"
     },
     {
      "say": "work",
-     "start": 28.665,
-     "end": 28.845,
+     "start": 29.057,
+     "end": 29.237,
      "cap": "work"
     },
     {
      "say": "in",
-     "start": 28.845,
-     "end": 28.985,
+     "start": 29.237,
+     "end": 29.377,
      "cap": "in"
     },
     {
      "say": "the",
-     "start": 28.985,
-     "end": 29.085,
+     "start": 29.377,
+     "end": 29.477,
      "cap": "the"
     },
     {
      "say": "fields",
-     "start": 29.085,
-     "end": 29.465,
+     "start": 29.477,
+     "end": 29.857,
      "cap": "fields"
     },
     {
      "say": "from",
-     "start": 29.465,
-     "end": 29.685,
+     "start": 29.857,
+     "end": 30.077,
      "cap": "from"
     },
     {
      "say": "sunrise",
-     "start": 29.685,
-     "end": 30.145,
+     "start": 30.077,
+     "end": 30.537,
      "cap": "sunrise"
     },
     {
      "say": "to",
-     "start": 30.145,
-     "end": 30.465,
+     "start": 30.537,
+     "end": 30.857,
      "cap": "to"
     },
     {
      "say": "dark.",
-     "start": 30.465,
-     "end": 30.765,
+     "start": 30.857,
+     "end": 31.157,
      "cap": "dark."
     }
    ],
@@ -658,43 +664,43 @@
   },
   {
    "i": 11,
-   "start": 31.206,
-   "end": 33.439,
+   "start": 31.598,
+   "end": 33.831,
    "words": [
     {
      "say": "No",
-     "start": 31.206,
-     "end": 31.346,
+     "start": 31.598,
+     "end": 31.738,
      "cap": "No"
     },
     {
      "say": "school.",
-     "start": 31.346,
-     "end": 31.666,
+     "start": 31.738,
+     "end": 32.058,
      "cap": "school."
     },
     {
      "say": "No",
-     "start": 31.886,
-     "end": 31.986,
+     "start": 32.278,
+     "end": 32.378,
      "cap": "No"
     },
     {
      "say": "money.",
-     "start": 31.986,
-     "end": 32.306,
+     "start": 32.378,
+     "end": 32.698,
      "cap": "money."
     },
     {
      "say": "No",
-     "start": 32.546,
-     "end": 32.626,
+     "start": 32.938,
+     "end": 33.018,
      "cap": "No"
     },
     {
      "say": "birthdays.",
-     "start": 32.626,
-     "end": 33.026,
+     "start": 33.018,
+     "end": 33.418,
      "cap": "birthdays."
     }
    ],
@@ -715,61 +721,61 @@
   },
   {
    "i": 12,
-   "start": 33.659,
-   "end": 37.537,
+   "start": 34.051,
+   "end": 37.928,
    "words": [
     {
      "say": "There's",
-     "start": 33.659,
-     "end": 33.819,
+     "start": 34.051,
+     "end": 34.211,
      "cap": "There's"
     },
     {
      "say": "a",
-     "start": 33.819,
-     "end": 33.879,
+     "start": 34.211,
+     "end": 34.271,
      "cap": "a"
     },
     {
      "say": "fence",
-     "start": 33.879,
-     "end": 34.119,
+     "start": 34.271,
+     "end": 34.511,
      "cap": "fence"
     },
     {
      "say": "around",
-     "start": 34.119,
-     "end": 34.419,
+     "start": 34.511,
+     "end": 34.811,
      "cap": "around"
     },
     {
      "say": "everything.",
-     "start": 34.419,
-     "end": 34.939,
+     "start": 34.811,
+     "end": 35.331,
      "cap": "everything."
     },
     {
      "say": "Barbed",
-     "start": 35.299,
-     "end": 35.719,
+     "start": 35.691,
+     "end": 36.111,
      "cap": "Barbed"
     },
     {
      "say": "wire.",
-     "start": 35.719,
-     "end": 36.059,
+     "start": 36.111,
+     "end": 36.451,
      "cap": "wire."
     },
     {
      "say": "Dogs.",
-     "start": 36.339,
-     "end": 36.619,
+     "start": 36.731,
+     "end": 37.011,
      "cap": "Dogs."
     },
     {
      "say": "Cameras.",
-     "start": 36.859,
-     "end": 37.179,
+     "start": 37.251,
+     "end": 37.571,
      "cap": "Cameras."
     }
    ],
@@ -794,67 +800,67 @@
   },
   {
    "i": 13,
-   "start": 37.757,
-   "end": 40.785,
+   "start": 38.148,
+   "end": 41.176,
    "words": [
     {
      "say": "One",
-     "start": 37.757,
-     "end": 37.897,
+     "start": 38.148,
+     "end": 38.288,
      "cap": "One"
     },
     {
      "say": "night,",
-     "start": 37.897,
-     "end": 38.137,
+     "start": 38.288,
+     "end": 38.528,
      "cap": "night,"
     },
     {
      "say": "trucks",
-     "start": 38.137,
-     "end": 38.397,
+     "start": 38.528,
+     "end": 38.788,
      "cap": "trucks"
     },
     {
      "say": "come.",
-     "start": 38.397,
-     "end": 38.797,
+     "start": 38.788,
+     "end": 39.188,
      "cap": "come."
     },
     {
      "say": "Men",
-     "start": 39.097,
-     "end": 39.257,
+     "start": 39.488,
+     "end": 39.648,
      "cap": "Men"
     },
     {
      "say": "with",
-     "start": 39.257,
-     "end": 39.437,
+     "start": 39.648,
+     "end": 39.828,
      "cap": "with"
     },
     {
      "say": "bags",
-     "start": 39.437,
-     "end": 39.817,
+     "start": 39.828,
+     "end": 40.208,
      "cap": "bags"
     },
     {
      "say": "over",
-     "start": 39.817,
-     "end": 40.037,
+     "start": 40.208,
+     "end": 40.428,
      "cap": "over"
     },
     {
      "say": "their",
-     "start": 40.037,
-     "end": 40.217,
+     "start": 40.428,
+     "end": 40.608,
      "cap": "their"
     },
     {
      "say": "heads.",
-     "start": 40.217,
-     "end": 40.477,
+     "start": 40.608,
+     "end": 40.868,
      "cap": "heads."
     }
    ],
@@ -871,49 +877,49 @@
   },
   {
    "i": 14,
-   "start": 41.005,
-   "end": 43.011,
+   "start": 41.396,
+   "end": 43.402,
    "words": [
     {
      "say": "You",
-     "start": 41.005,
-     "end": 41.105,
+     "start": 41.396,
+     "end": 41.496,
      "cap": "You"
     },
     {
      "say": "hear",
-     "start": 41.105,
-     "end": 41.285,
+     "start": 41.496,
+     "end": 41.676,
      "cap": "hear"
     },
     {
      "say": "screaming",
-     "start": 41.285,
-     "end": 41.785,
+     "start": 41.676,
+     "end": 42.176,
      "cap": "screaming"
     },
     {
      "say": "from",
-     "start": 41.785,
-     "end": 42.085,
+     "start": 42.176,
+     "end": 42.476,
      "cap": "from"
     },
     {
      "say": "under",
-     "start": 42.085,
-     "end": 42.285,
+     "start": 42.476,
+     "end": 42.676,
      "cap": "under"
     },
     {
      "say": "the",
-     "start": 42.285,
-     "end": 42.425,
+     "start": 42.676,
+     "end": 42.816,
      "cap": "the"
     },
     {
      "say": "ground.",
-     "start": 42.425,
-     "end": 42.685,
+     "start": 42.816,
+     "end": 43.076,
      "cap": "ground."
     }
    ],
@@ -926,37 +932,37 @@
   },
   {
    "i": 15,
-   "start": 43.23,
-   "end": 44.911,
+   "start": 43.622,
+   "end": 45.302,
    "words": [
     {
      "say": "Uncle",
-     "start": 43.23,
-     "end": 43.43,
+     "start": 43.622,
+     "end": 43.822,
      "cap": "Uncle"
     },
     {
      "say": "says,",
-     "start": 43.43,
-     "end": 43.77,
+     "start": 43.822,
+     "end": 44.162,
      "cap": "says,"
     },
     {
      "say": "\"You",
-     "start": 43.77,
-     "end": 44.09,
+     "start": 44.162,
+     "end": 44.482,
      "cap": "\"You"
     },
     {
      "say": "heard",
-     "start": 44.09,
-     "end": 44.31,
+     "start": 44.482,
+     "end": 44.702,
      "cap": "heard"
     },
     {
      "say": "nothing.\"",
-     "start": 44.31,
-     "end": 44.55,
+     "start": 44.702,
+     "end": 44.942,
      "cap": "nothing.\""
     }
    ],
@@ -969,25 +975,25 @@
   },
   {
    "i": 16,
-   "start": 45.611,
-   "end": 47.036,
+   "start": 46.002,
+   "end": 47.427,
    "words": [
     {
      "say": "You're",
-     "start": 45.611,
-     "end": 45.791,
+     "start": 46.002,
+     "end": 46.182,
      "cap": "You're"
     },
     {
      "say": "twenty-five",
-     "start": 45.791,
-     "end": 46.311,
+     "start": 46.182,
+     "end": 46.702,
      "cap": "25"
     },
     {
      "say": "now.",
-     "start": 46.311,
-     "end": 46.751,
+     "start": 46.702,
+     "end": 47.142,
      "cap": "now."
     }
    ],
@@ -1000,91 +1006,91 @@
   },
   {
    "i": 17,
-   "start": 47.256,
-   "end": 50.582,
+   "start": 47.647,
+   "end": 50.973,
    "words": [
     {
      "say": "For",
-     "start": 47.256,
-     "end": 47.336,
+     "start": 47.647,
+     "end": 47.727,
      "cap": "For"
     },
     {
      "say": "ten",
-     "start": 47.336,
-     "end": 47.596,
+     "start": 47.727,
+     "end": 47.987,
      "cap": "10"
     },
     {
      "say": "years,",
-     "start": 47.596,
-     "end": 47.916,
+     "start": 47.987,
+     "end": 48.307,
      "cap": "years,"
     },
     {
      "say": "the",
-     "start": 47.916,
-     "end": 48.156,
+     "start": 48.307,
+     "end": 48.547,
      "cap": "the"
     },
     {
      "say": "same",
-     "start": 48.156,
-     "end": 48.396,
+     "start": 48.547,
+     "end": 48.787,
      "cap": "same"
     },
     {
      "say": "woman",
-     "start": 48.396,
-     "end": 48.716,
+     "start": 48.787,
+     "end": 49.107,
      "cap": "woman"
     },
     {
      "say": "has",
-     "start": 48.716,
-     "end": 48.936,
+     "start": 49.107,
+     "end": 49.327,
      "cap": "has"
     },
     {
      "say": "worked",
-     "start": 48.936,
-     "end": 49.176,
+     "start": 49.327,
+     "end": 49.567,
      "cap": "worked"
     },
     {
      "say": "next",
-     "start": 49.176,
-     "end": 49.496,
+     "start": 49.567,
+     "end": 49.887,
      "cap": "next"
     },
     {
      "say": "to",
-     "start": 49.496,
-     "end": 49.716,
+     "start": 49.887,
+     "end": 50.107,
      "cap": "to"
     },
     {
      "say": "you",
-     "start": 49.716,
-     "end": 49.836,
+     "start": 50.107,
+     "end": 50.227,
      "cap": "you"
     },
     {
      "say": "in",
-     "start": 49.836,
-     "end": 49.956,
+     "start": 50.227,
+     "end": 50.347,
      "cap": "in"
     },
     {
      "say": "the",
-     "start": 49.956,
-     "end": 50.056,
+     "start": 50.347,
+     "end": 50.447,
      "cap": "the"
     },
     {
      "say": "kitchen.",
-     "start": 50.056,
-     "end": 50.276,
+     "start": 50.447,
+     "end": 50.667,
      "cap": "kitchen."
     }
    ],
@@ -1097,61 +1103,61 @@
   },
   {
    "i": 18,
-   "start": 50.802,
-   "end": 53.314,
+   "start": 51.193,
+   "end": 53.705,
    "words": [
     {
      "say": "She",
-     "start": 50.802,
-     "end": 50.942,
+     "start": 51.193,
+     "end": 51.333,
      "cap": "She"
     },
     {
      "say": "never",
-     "start": 50.942,
-     "end": 51.142,
+     "start": 51.333,
+     "end": 51.533,
      "cap": "never"
     },
     {
      "say": "talks",
-     "start": 51.142,
-     "end": 51.482,
+     "start": 51.533,
+     "end": 51.873,
      "cap": "talks"
     },
     {
      "say": "to",
-     "start": 51.482,
-     "end": 51.742,
+     "start": 51.873,
+     "end": 52.133,
      "cap": "to"
     },
     {
      "say": "you.",
-     "start": 51.742,
-     "end": 51.942,
+     "start": 52.133,
+     "end": 52.333,
      "cap": "you."
     },
     {
      "say": "She's",
-     "start": 52.142,
-     "end": 52.342,
+     "start": 52.533,
+     "end": 52.733,
      "cap": "She's"
     },
     {
      "say": "not",
-     "start": 52.342,
-     "end": 52.522,
+     "start": 52.733,
+     "end": 52.913,
      "cap": "not"
     },
     {
      "say": "allowed",
-     "start": 52.522,
-     "end": 52.862,
+     "start": 52.913,
+     "end": 53.253,
      "cap": "allowed"
     },
     {
      "say": "to.",
-     "start": 52.862,
-     "end": 53.122,
+     "start": 53.253,
+     "end": 53.513,
      "cap": "to."
     }
    ],
@@ -1168,61 +1174,61 @@
   },
   {
    "i": 19,
-   "start": 53.534,
-   "end": 55.947,
+   "start": 53.925,
+   "end": 56.339,
    "words": [
     {
      "say": "Then",
-     "start": 53.534,
-     "end": 53.634,
+     "start": 53.925,
+     "end": 54.025,
      "cap": "Then"
     },
     {
      "say": "one",
-     "start": 53.634,
-     "end": 53.854,
+     "start": 54.025,
+     "end": 54.245,
      "cap": "one"
     },
     {
      "say": "day,",
-     "start": 53.854,
-     "end": 54.154,
+     "start": 54.245,
+     "end": 54.545,
      "cap": "day,"
     },
     {
      "say": "she",
-     "start": 54.154,
-     "end": 54.374,
+     "start": 54.545,
+     "end": 54.765,
      "cap": "she"
     },
     {
      "say": "slips",
-     "start": 54.374,
-     "end": 54.634,
+     "start": 54.765,
+     "end": 55.025,
      "cap": "slips"
     },
     {
      "say": "something",
-     "start": 54.634,
-     "end": 55.014,
+     "start": 55.025,
+     "end": 55.405,
      "cap": "something"
     },
     {
      "say": "into",
-     "start": 55.014,
-     "end": 55.254,
+     "start": 55.405,
+     "end": 55.645,
      "cap": "into"
     },
     {
      "say": "your",
-     "start": 55.254,
-     "end": 55.394,
+     "start": 55.645,
+     "end": 55.785,
      "cap": "your"
     },
     {
      "say": "hand.",
-     "start": 55.394,
-     "end": 55.714,
+     "start": 55.785,
+     "end": 56.105,
      "cap": "hand."
     }
    ],
@@ -1235,37 +1241,37 @@
   },
   {
    "i": 20,
-   "start": 56.168,
-   "end": 57.815,
+   "start": 56.559,
+   "end": 58.206,
    "words": [
     {
      "say": "A",
-     "start": 56.168,
-     "end": 56.248,
+     "start": 56.559,
+     "end": 56.639,
      "cap": "A"
     },
     {
      "say": "baby",
-     "start": 56.248,
-     "end": 56.508,
+     "start": 56.639,
+     "end": 56.899,
      "cap": "baby"
     },
     {
      "say": "photo.",
-     "start": 56.508,
-     "end": 57.028,
+     "start": 56.899,
+     "end": 57.419,
      "cap": "photo."
     },
     {
      "say": "Of",
-     "start": 57.028,
-     "end": 57.408,
+     "start": 57.419,
+     "end": 57.799,
      "cap": "Of"
     },
     {
      "say": "you.",
-     "start": 57.408,
-     "end": 57.628,
+     "start": 57.799,
+     "end": 58.019,
      "cap": "you."
     }
    ],
@@ -1278,55 +1284,55 @@
   },
   {
    "i": 21,
-   "start": 58.035,
-   "end": 60.285,
+   "start": 58.426,
+   "end": 60.677,
    "words": [
     {
      "say": "And",
-     "start": 58.035,
-     "end": 58.115,
+     "start": 58.426,
+     "end": 58.506,
      "cap": "And"
     },
     {
      "say": "she",
-     "start": 58.115,
-     "end": 58.235,
+     "start": 58.506,
+     "end": 58.626,
      "cap": "she"
     },
     {
      "say": "whispers,",
-     "start": 58.235,
-     "end": 58.635,
+     "start": 58.626,
+     "end": 59.026,
      "cap": "whispers,"
     },
     {
      "say": "\"I'm",
-     "start": 58.855,
-     "end": 59.035,
+     "start": 59.246,
+     "end": 59.426,
      "cap": "\"I'm"
     },
     {
      "say": "sorry.",
-     "start": 59.035,
-     "end": 59.435,
+     "start": 59.426,
+     "end": 59.826,
      "cap": "sorry."
     },
     {
      "say": "I'm",
-     "start": 59.635,
-     "end": 59.775,
+     "start": 60.026,
+     "end": 60.166,
      "cap": "I'm"
     },
     {
      "say": "your",
-     "start": 59.775,
-     "end": 59.855,
+     "start": 60.166,
+     "end": 60.246,
      "cap": "your"
     },
     {
      "say": "mother.\"",
-     "start": 59.855,
-     "end": 60.075,
+     "start": 60.246,
+     "end": 60.466,
      "cap": "mother.\""
     }
    ],
@@ -1339,49 +1345,49 @@
   },
   {
    "i": 22,
-   "start": 61.185,
-   "end": 63.083,
+   "start": 61.577,
+   "end": 63.475,
    "words": [
     {
      "say": "And",
-     "start": 61.185,
-     "end": 61.285,
+     "start": 61.577,
+     "end": 61.677,
      "cap": "And"
     },
     {
      "say": "the",
-     "start": 61.285,
-     "end": 61.365,
+     "start": 61.677,
+     "end": 61.757,
      "cap": "the"
     },
     {
      "say": "worst",
-     "start": 61.365,
-     "end": 61.585,
+     "start": 61.757,
+     "end": 61.977,
      "cap": "worst"
     },
     {
      "say": "part?",
-     "start": 61.585,
-     "end": 61.925,
+     "start": 61.977,
+     "end": 62.317,
      "cap": "part?"
     },
     {
      "say": "This",
-     "start": 62.185,
-     "end": 62.305,
+     "start": 62.577,
+     "end": 62.697,
      "cap": "This"
     },
     {
      "say": "is",
-     "start": 62.305,
-     "end": 62.505,
+     "start": 62.697,
+     "end": 62.897,
      "cap": "is"
     },
     {
      "say": "real.",
-     "start": 62.505,
-     "end": 62.825,
+     "start": 62.897,
+     "end": 63.217,
      "cap": "real."
     }
    ],
@@ -1398,61 +1404,61 @@
   },
   {
    "i": 23,
-   "start": 63.303,
-   "end": 66.834,
+   "start": 63.695,
+   "end": 67.226,
    "words": [
     {
      "say": "In",
-     "start": 63.303,
-     "end": 63.403,
+     "start": 63.695,
+     "end": 63.795,
      "cap": "In"
     },
     {
      "say": "Colonia",
-     "start": 63.403,
-     "end": 63.923,
+     "start": 63.795,
+     "end": 64.315,
      "cap": "Colonia"
     },
     {
      "say": "Dignidad,",
-     "start": 64.023,
-     "end": 64.543,
+     "start": 64.415,
+     "end": 64.935,
      "cap": "Dignidad,"
     },
     {
      "say": "children",
-     "start": 64.903,
-     "end": 65.163,
+     "start": 65.295,
+     "end": 65.555,
      "cap": "children"
     },
     {
      "say": "were",
-     "start": 65.163,
-     "end": 65.403,
+     "start": 65.555,
+     "end": 65.795,
      "cap": "were"
     },
     {
      "say": "taken",
-     "start": 65.403,
-     "end": 65.723,
+     "start": 65.795,
+     "end": 66.115,
      "cap": "taken"
     },
     {
      "say": "from",
-     "start": 65.723,
-     "end": 65.963,
+     "start": 66.115,
+     "end": 66.355,
      "cap": "from"
     },
     {
      "say": "their",
-     "start": 65.963,
-     "end": 66.123,
+     "start": 66.355,
+     "end": 66.515,
      "cap": "their"
     },
     {
      "say": "parents.",
-     "start": 66.123,
-     "end": 66.523,
+     "start": 66.515,
+     "end": 66.915,
      "cap": "parents."
     }
    ],
@@ -1465,67 +1471,67 @@
   },
   {
    "i": 24,
-   "start": 67.054,
-   "end": 71.292,
+   "start": 67.446,
+   "end": 71.684,
    "words": [
     {
      "say": "Its",
-     "start": 67.054,
-     "end": 67.154,
+     "start": 67.446,
+     "end": 67.546,
      "cap": "Its"
     },
     {
      "say": "leader,",
-     "start": 67.154,
-     "end": 67.454,
+     "start": 67.546,
+     "end": 67.846,
      "cap": "leader,"
     },
     {
      "say": "Paul",
-     "start": 67.574,
-     "end": 67.814,
+     "start": 67.966,
+     "end": 68.206,
      "cap": "Paul"
     },
     {
      "say": "Schaefer,",
-     "start": 67.814,
-     "end": 68.334,
+     "start": 68.206,
+     "end": 68.726,
      "cap": "Sch\u00e4fer,"
     },
     {
      "say": "was",
-     "start": 68.674,
-     "end": 68.774,
+     "start": 69.066,
+     "end": 69.166,
      "cap": "was"
     },
     {
      "say": "convicted",
-     "start": 68.774,
-     "end": 69.234,
+     "start": 69.166,
+     "end": 69.626,
      "cap": "convicted"
     },
     {
      "say": "of",
-     "start": 69.234,
-     "end": 69.454,
+     "start": 69.626,
+     "end": 69.846,
      "cap": "of"
     },
     {
      "say": "abusing",
-     "start": 69.454,
-     "end": 69.934,
+     "start": 69.846,
+     "end": 70.326,
      "cap": "abusing"
     },
     {
      "say": "twenty-five",
-     "start": 69.934,
-     "end": 70.474,
+     "start": 70.326,
+     "end": 70.866,
      "cap": "25"
     },
     {
      "say": "children.",
-     "start": 70.474,
-     "end": 70.974,
+     "start": 70.866,
+     "end": 71.366,
      "cap": "children."
     }
    ],
@@ -1542,55 +1548,55 @@
   },
   {
    "i": 25,
-   "start": 71.512,
-   "end": 74.941,
+   "start": 71.904,
+   "end": 75.333,
    "words": [
     {
      "say": "Pinochet's",
-     "start": 71.512,
-     "end": 72.092,
+     "start": 71.904,
+     "end": 72.484,
      "cap": "Pinochet's"
     },
     {
      "say": "secret",
-     "start": 72.092,
-     "end": 72.392,
+     "start": 72.484,
+     "end": 72.784,
      "cap": "secret"
     },
     {
      "say": "police",
-     "start": 72.392,
-     "end": 72.852,
+     "start": 72.784,
+     "end": 73.244,
      "cap": "police"
     },
     {
      "say": "tortured",
-     "start": 72.852,
-     "end": 73.272,
+     "start": 73.244,
+     "end": 73.664,
      "cap": "tortured"
     },
     {
      "say": "prisoners",
-     "start": 73.272,
-     "end": 73.812,
+     "start": 73.664,
+     "end": 74.204,
      "cap": "prisoners"
     },
     {
      "say": "in",
-     "start": 73.812,
-     "end": 74.072,
+     "start": 74.204,
+     "end": 74.464,
      "cap": "in"
     },
     {
      "say": "its",
-     "start": 74.072,
-     "end": 74.212,
+     "start": 74.464,
+     "end": 74.604,
      "cap": "its"
     },
     {
      "say": "basements.",
-     "start": 74.212,
-     "end": 74.732,
+     "start": 74.604,
+     "end": 75.124,
      "cap": "basements."
     }
    ],
@@ -1603,61 +1609,61 @@
   },
   {
    "i": 26,
-   "start": 75.161,
-   "end": 77.569,
+   "start": 75.553,
+   "end": 77.961,
    "words": [
     {
      "say": "Today,",
-     "start": 75.161,
-     "end": 75.401,
+     "start": 75.553,
+     "end": 75.793,
      "cap": "Today,"
     },
     {
      "say": "it's",
-     "start": 75.401,
-     "end": 75.721,
+     "start": 75.793,
+     "end": 76.113,
      "cap": "it's"
     },
     {
      "say": "a",
-     "start": 75.721,
-     "end": 75.781,
+     "start": 76.113,
+     "end": 76.173,
      "cap": "a"
     },
     {
      "say": "hotel.",
-     "start": 75.781,
-     "end": 76.141,
+     "start": 76.173,
+     "end": 76.533,
      "cap": "hotel."
     },
     {
      "say": "You",
-     "start": 76.541,
-     "end": 76.621,
+     "start": 76.933,
+     "end": 77.013,
      "cap": "You"
     },
     {
      "say": "can",
-     "start": 76.621,
-     "end": 76.801,
+     "start": 77.013,
+     "end": 77.193,
      "cap": "can"
     },
     {
      "say": "book",
-     "start": 76.801,
-     "end": 76.981,
+     "start": 77.193,
+     "end": 77.373,
      "cap": "book"
     },
     {
      "say": "a",
-     "start": 76.981,
-     "end": 77.141,
+     "start": 77.373,
+     "end": 77.533,
      "cap": "a"
     },
     {
      "say": "room.",
-     "start": 77.141,
-     "end": 77.381,
+     "start": 77.533,
+     "end": 77.773,
      "cap": "room."
     }
    ],
@@ -1674,25 +1680,25 @@
   },
   {
    "i": 27,
-   "start": 77.789,
-   "end": 79.658,
+   "start": 78.181,
+   "end": 80.049,
    "words": [
     {
      "say": "Search:",
-     "start": 77.789,
-     "end": 78.069,
+     "start": 78.181,
+     "end": 78.461,
      "cap": "Search"
     },
     {
      "say": "Colonia",
-     "start": 78.069,
-     "end": 78.749,
+     "start": 78.461,
+     "end": 79.141,
      "cap": "\"Colonia"
     },
     {
      "say": "Dignidad.",
-     "start": 78.749,
-     "end": 79.429,
+     "start": 79.141,
+     "end": 79.821,
      "cap": "Dignidad\""
     }
    ],

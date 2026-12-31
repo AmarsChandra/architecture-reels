@@ -2,33 +2,304 @@
   "title": "What if you wake up in Chile 🇨🇱",
   "caption": "What if you wake up in Chile 🇨🇱 #geography #story #horror #horrortok",
   "lines": [
-    {"say": "Where do you wake up this time?", "cap": "", "gap": 2.3, "shots": [{"s": "globe"}]},
-    {"say": "Chile, nineteen sixty-six.", "cap": "", "gap": 0.35, "shots": [{"s": "globeChile"}]},
-    {"say": "A little German village in the mountains.", "shots": [{"s": "village"}]},
-    {"say": "You're seven, and you've never met your parents.", "cap": "You're 7, and you've never met your parents.", "shots": [{"s": "kid7"}, {"s": "emptyParents", "w": 4}]},
-    {"say": "They live here. Somewhere. Nobody will tell you which ones.", "shots": [{"s": "crowd"}, {"s": "crowdQ", "w": 4}]},
-    {"say": "Boys sleep in one house. Girls in another.", "shots": [{"s": "dorms"}]},
-    {"say": "Everyone calls the old man \"Uncle.\" He has one glass eye.", "shots": [{"s": "uncle"}, {"s": "uncleEyeZoom", "w": 6}]},
-    {"say": "It never blinks.", "gap": 0.6, "shots": [{"s": "uncleBlink"}]},
-    {"say": "Some nights, he calls a boy to his room.", "shots": [{"s": "corridor"}]},
-    {"say": "Tonight, he points at you.", "gap": 0.6, "shots": [{"s": "point"}, {"s": "kidScared", "w": 3}]},
-    {"say": "You're fifteen. You work in the fields from sunrise to dark.", "cap": "You're 15. You work in the fields from sunrise to dark.", "shots": [{"s": "teen"}, {"s": "fields", "w": 2}]},
-    {"say": "No school. No money. No birthdays.", "shots": [{"s": "noSchool"}, {"s": "noMoney", "w": 2}, {"s": "noBday", "w": 4}]},
-    {"say": "There's a fence around everything. Barbed wire. Dogs. Cameras.", "shots": [{"s": "fenceAerial"}, {"s": "wire", "w": 5}, {"s": "dog", "w": 7}, {"s": "cam", "w": 8}]},
-    {"say": "One night, trucks come. Men with bags over their heads.", "shots": [{"s": "truck"}, {"s": "hooded", "w": 4}]},
-    {"say": "You hear screaming from under the ground.", "shots": [{"s": "underground"}]},
-    {"say": "Uncle says, \"You heard nothing.\"", "gap": 0.7, "shots": [{"s": "uncleShh"}]},
-    {"say": "You're twenty-five now.", "cap": "You're 25 now.", "shots": [{"s": "adult"}]},
-    {"say": "For ten years, the same woman has worked next to you in the kitchen.", "cap": "For 10 years, the same woman has worked next to you in the kitchen.", "shots": [{"s": "kitchen"}]},
-    {"say": "She never talks to you. She's not allowed to.", "shots": [{"s": "womanSide"}, {"s": "watcher", "w": 5}]},
-    {"say": "Then one day, she slips something into your hand.", "shots": [{"s": "hands"}]},
-    {"say": "A baby photo. Of you.", "shots": [{"s": "photo"}]},
-    {"say": "And she whispers, \"I'm sorry. I'm your mother.\"", "gap": 0.9, "shots": [{"s": "mother"}]},
-    {"say": "And the worst part? This is real.", "shots": [{"s": "worst"}, {"s": "realMap", "w": 4}]},
-    {"say": "In Colonia Dignidad, children were taken from their parents.", "shots": [{"s": "separated"}]},
-    {"say": "Its leader, Paul Schaefer, was convicted of abusing twenty-five children.", "cap": "Its leader, Paul Schäfer, was convicted of abusing 25 children.", "shots": [{"s": "leader"}, {"s": "count25", "w": 5}]},
-    {"say": "Pinochet's secret police tortured prisoners in its basements.", "shots": [{"s": "basement"}]},
-    {"say": "Today, it's a hotel. You can book a room.", "shots": [{"s": "hotel"}, {"s": "booking", "w": 4}]},
-    {"say": "Search: Colonia Dignidad.", "cap": "Search \"Colonia Dignidad\"", "gap": 1.6, "shots": [{"s": "search"}]}
+    {
+      "say": "Where do you wake up this time?",
+      "cap": "",
+      "gap": 2.3,
+      "shots": [
+        {
+          "s": "globe"
+        }
+      ]
+    },
+    {
+      "say": "Chile, nineteen sixty-six.",
+      "cap": "",
+      "gap": 0.35,
+      "shots": [
+        {
+          "s": "globeChile"
+        }
+      ]
+    },
+    {
+      "say": "A perfect little village, hidden in the mountains.",
+      "shots": [
+        {
+          "s": "village"
+        }
+      ]
+    },
+    {
+      "say": "You're seven, and you've never met your parents.",
+      "cap": "You're 7, and you've never met your parents.",
+      "shots": [
+        {
+          "s": "kid7"
+        },
+        {
+          "s": "emptyParents",
+          "w": 4
+        }
+      ]
+    },
+    {
+      "say": "They live here. Somewhere. Nobody will tell you which ones.",
+      "shots": [
+        {
+          "s": "crowd"
+        },
+        {
+          "s": "crowdQ",
+          "w": 4
+        }
+      ]
+    },
+    {
+      "say": "Boys sleep in one house. Girls in another.",
+      "shots": [
+        {
+          "s": "dorms"
+        }
+      ]
+    },
+    {
+      "say": "Everyone calls the old man \"Uncle.\" He has one glass eye.",
+      "shots": [
+        {
+          "s": "uncle"
+        },
+        {
+          "s": "uncleEyeZoom",
+          "w": 6
+        }
+      ]
+    },
+    {
+      "say": "It never blinks.",
+      "gap": 0.6,
+      "shots": [
+        {
+          "s": "uncleBlink"
+        }
+      ]
+    },
+    {
+      "say": "Some nights, he calls a boy to his room.",
+      "shots": [
+        {
+          "s": "corridor"
+        }
+      ]
+    },
+    {
+      "say": "Tonight, he points at you.",
+      "gap": 0.6,
+      "shots": [
+        {
+          "s": "point"
+        },
+        {
+          "s": "kidScared",
+          "w": 3
+        }
+      ]
+    },
+    {
+      "say": "You're fifteen. You work in the fields from sunrise to dark.",
+      "cap": "You're 15. You work in the fields from sunrise to dark.",
+      "shots": [
+        {
+          "s": "teen"
+        },
+        {
+          "s": "fields",
+          "w": 2
+        }
+      ]
+    },
+    {
+      "say": "No school. No money. No birthdays.",
+      "shots": [
+        {
+          "s": "noSchool"
+        },
+        {
+          "s": "noMoney",
+          "w": 2
+        },
+        {
+          "s": "noBday",
+          "w": 4
+        }
+      ]
+    },
+    {
+      "say": "There's a fence around everything. Barbed wire. Dogs. Cameras.",
+      "shots": [
+        {
+          "s": "fenceAerial"
+        },
+        {
+          "s": "wire",
+          "w": 5
+        },
+        {
+          "s": "dog",
+          "w": 7
+        },
+        {
+          "s": "cam",
+          "w": 8
+        }
+      ]
+    },
+    {
+      "say": "One night, trucks come. Men with bags over their heads.",
+      "shots": [
+        {
+          "s": "truck"
+        },
+        {
+          "s": "hooded",
+          "w": 4
+        }
+      ]
+    },
+    {
+      "say": "You hear screaming from under the ground.",
+      "shots": [
+        {
+          "s": "underground"
+        }
+      ]
+    },
+    {
+      "say": "Uncle says, \"You heard nothing.\"",
+      "gap": 0.7,
+      "shots": [
+        {
+          "s": "uncleShh"
+        }
+      ]
+    },
+    {
+      "say": "You're twenty-five now.",
+      "cap": "You're 25 now.",
+      "shots": [
+        {
+          "s": "adult"
+        }
+      ]
+    },
+    {
+      "say": "For ten years, the same woman has worked next to you in the kitchen.",
+      "cap": "For 10 years, the same woman has worked next to you in the kitchen.",
+      "shots": [
+        {
+          "s": "kitchen"
+        }
+      ]
+    },
+    {
+      "say": "She never talks to you. She's not allowed to.",
+      "shots": [
+        {
+          "s": "womanSide"
+        },
+        {
+          "s": "watcher",
+          "w": 5
+        }
+      ]
+    },
+    {
+      "say": "Then one day, she slips something into your hand.",
+      "shots": [
+        {
+          "s": "hands"
+        }
+      ]
+    },
+    {
+      "say": "A baby photo. Of you.",
+      "shots": [
+        {
+          "s": "photo"
+        }
+      ]
+    },
+    {
+      "say": "And she whispers, \"I'm sorry. I'm your mother.\"",
+      "gap": 0.9,
+      "shots": [
+        {
+          "s": "mother"
+        }
+      ]
+    },
+    {
+      "say": "And the worst part? This is real.",
+      "shots": [
+        {
+          "s": "worst"
+        },
+        {
+          "s": "realMap",
+          "w": 4
+        }
+      ]
+    },
+    {
+      "say": "In Colonia Dignidad, children were taken from their parents.",
+      "shots": [
+        {
+          "s": "separated"
+        }
+      ]
+    },
+    {
+      "say": "Its leader, Paul Schaefer, was convicted of abusing twenty-five children.",
+      "cap": "Its leader, Paul Schäfer, was convicted of abusing 25 children.",
+      "shots": [
+        {
+          "s": "leader"
+        },
+        {
+          "s": "count25",
+          "w": 5
+        }
+      ]
+    },
+    {
+      "say": "Pinochet's secret police tortured prisoners in its basements.",
+      "shots": [
+        {
+          "s": "basement"
+        }
+      ]
+    },
+    {
+      "say": "Today, it's a hotel. You can book a room.",
+      "shots": [
+        {
+          "s": "hotel"
+        },
+        {
+          "s": "booking",
+          "w": 4
+        }
+      ]
+    },
+    {
+      "say": "Search: Colonia Dignidad.",
+      "cap": "Search \"Colonia Dignidad\"",
+      "gap": 1.6,
+      "shots": [
+        {
+          "s": "search"
+        }
+      ]
+    }
   ]
 }
