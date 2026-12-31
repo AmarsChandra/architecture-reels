@@ -32,8 +32,8 @@ function pin(x, y, s = 1) { // needle stuck in globe, tip at (x,y)
   return g(path('M -16 -330 L 16 -330 L 3 0 L -3 0 Z', '#efe6cf', { sw: 6 }) + path('M -60 -330 C -60 -390 60 -390 60 -330 Z', '#b8432e', { sw: 6 }) + rect(-64, -340, 128, 18, '#8f2f20', { rx: 8, sw: 5 }), `translate(${x},${y}) scale(${s})`);
 }
 function title(l1, l2, o = {}) {
-  let s = text(540, o.y || 400, l1, o.size || 78, '#f4f1ea', { stroke: '#000', sw: 10, op: o.op1 });
-  if (l2) s += text(540, (o.y || 400) + (o.gap || 95), l2, o.size2 || o.size || 78, '#f2a23a', { stroke: '#000', sw: 10, op: o.op2 });
+  let s = text(540, o.y || 350, l1, o.size || 78, '#f4f1ea', { stroke: '#000', sw: 10, op: o.op1 });
+  if (l2) s += text(540, (o.y || 350) + (o.gap || 95), l2, o.size2 || o.size || 78, '#f2a23a', { stroke: '#000', sw: 10, op: o.op2 });
   return s;
 }
 const villageBG = (o = {}) => {
@@ -67,18 +67,18 @@ const SCENES = {
     let s = full('#121a2c') + stars(140, 9, .9);
     const p = easeOut(u / d);
     const lam = lerp(71 + 540, 71, p), phi = lerp(-10, 30, p);
-    s += globeSVG([lam, phi], 380, { cy: 1080 });
-    s += pin(540, 1080, 1);
+    s += globeSVG([lam, phi], 400, { cy: 1120 });
+    s += pin(540, 1120 - 245 + Math.sin(u * 3) * 6, 1);
     s += title('Where do you wake up', 'this time?', { op1: clamp(u * 4), op2: clamp((u - .35) * 4) });
     return { svg: s, cam: { z0: 1, z1: 1.04 } };
   },
   globeChile(u, d) {
     const k = clamp(u / .35);
     let s = full(mixHex('#121a2c', '#140f0e', k)) + stars(140, 9, .9 * (1 - k * .7));
-    const sc = lerp(380, 470, easeOut(u / d));
-    s += globeSVG([71, 30 + 5 * easeOut(u / d)], sc, { cy: 1100, ocean: mixHex('#3e6d9e', '#2a2b33', k), land: mixHex('#cfc58c', '#77746e', k), rim: mixHex('#24365a', '#241a18', k), hi: k > .1 ? '#e8462c' : null, u, night: .5 });
-    s += pin(540, 1100, 1);
-    s += title('CHILE', '1966', { size: 120, size2: 80, gap: 105, y: 420, op2: clamp((u - .45) * 5) });
+    const sc = lerp(400, 470, easeOut(u / d));
+    s += globeSVG([71, 30 + 5 * easeOut(u / d)], sc, { cy: 1120, ocean: mixHex('#3e6d9e', '#2a2b33', k), land: mixHex('#cfc58c', '#77746e', k), rim: mixHex('#24365a', '#241a18', k), hi: k > .1 ? '#e8462c' : null, u, night: .5 });
+    s += pin(540, lerp(1120 - 245, 1120, Math.pow(clamp(u / .12), 2)), 1);
+    s += title('CHILE', '1966', { size: 120, size2: 80, gap: 105, y: 350, op2: clamp((u - .45) * 5) });
     return { svg: s, cam: { z0: 1.02, z1: 1.08 }, shake: pulse(u, .05, .3) * 10 };
   },
   village(u, d) {

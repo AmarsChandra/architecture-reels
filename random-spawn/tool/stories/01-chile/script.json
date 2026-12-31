@@ -175,13 +175,19 @@
       ]
     },
     {
-      "say": "Uncle says, \"You heard nothing.\"",
-      "gap": 0.7,
+      "say": "Uncle says,",
+      "gap": 0.12,
       "shots": [
         {
           "s": "uncleShh"
         }
       ]
+    },
+    {
+      "say": "You heard nothing.",
+      "fx": "whisper",
+      "gap": 0.8,
+      "shots": []
     },
     {
       "say": "You're twenty-five now.",
@@ -230,13 +236,19 @@
       ]
     },
     {
-      "say": "And she whispers, \"I'm sorry. I'm your mother.\"",
-      "gap": 0.9,
+      "say": "And she whispers,",
+      "gap": 0.15,
       "shots": [
         {
           "s": "mother"
         }
       ]
+    },
+    {
+      "say": "I'm sorry. I'm your mother.",
+      "fx": "whisper",
+      "gap": 1.0,
+      "shots": []
     },
     {
       "say": "And the worst part? This is real.",

@@ -85,10 +85,10 @@ music += dr / np.abs(dr).max() * .55
 # sparse eerie music-box melody in D minor (2 octaves up) every ~1.9s
 mel = [587.33, 698.46, 659.25, 440.0, 587.33, 523.25, 466.16, 440.0]
 t0, k = 5.5, 0
-while t0 < line(22)["start"] - 1:
+while t0 < S["worst"] - 1:
     place(music, pluck(mel[k % len(mel)], 3.0, .6), t0, .35); k += 1; t0 += 1.9 if k % 4 else 3.0
 # after "this is real": lower, darker pulses
-for tt in np.arange(line(22)["start"] + 1.2, line(26)["start"] - .2, 2.4):
+for tt in np.arange(S["worst"] + 1.2, S["hotel"] - .2, 2.4):
     place(music, pluck(146.83, 3, .3) + pluck(220, 3, .3) * .5, tt, .45)
 # ironic hotel music box in D major, bright
 for j, f in enumerate([587.33, 739.99, 880.0, 739.99, 587.33, 739.99, 880.0, 1174.66]):
@@ -123,7 +123,7 @@ for b in range(4): place(sfx, np.sin(2 * np.pi * 1800 * np.arange(int(.08 * SR))
 place(sfx, rumble(3.4), S["truck"], 1.0)
 place(sfx, rumble(4.0) * .8, S["underground"], 1.0)
 place(sfx, boom(2.0, 70, 30), S["uncleShh"] + .05, .6)
-for i in range(10): place(sfx, click() * .5, S["kitchen"] + (i + 1) * (line(17)["end"] - S["kitchen"]) * .75 / 11, .5)
+for i in range(10): place(sfx, click() * .5, S["kitchen"] + (i + 1) * (S["womanSide"] - .25 - S["kitchen"]) * .75 / 11, .5)
 place(sfx, whoosh(.9, 1500, 7000), S["hands"] + .3, .2)
 place(sfx, riser(1.8), S["worst"] - 1.8, .55)
 place(sfx, boom(3.5, 100, 28), S["worst"], 1.0)
