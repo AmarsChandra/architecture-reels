@@ -1,0 +1,24 @@
+{
+  "title": "Unbeschreiblich Weiblich",
+  "artist": "Nina Hagen",
+  "label": "CBS",
+  "year": "1978",
+  "genre": "Post Punk",
+  "country": "Germany",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3081799741",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop",
+    "Rock"
+  ],
+  "_deezer_release_date": "1978-08-31",
+  "target": [
+    3360,
+    706
+  ]
+}
