@@ -1,0 +1,25 @@
+{
+  "title": "Diamond Heart",
+  "artist": "Marissa Nadler",
+  "label": "Kemado",
+  "year": "2009",
+  "genre": "Folk",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Candle smoke drifting through an old chapel.",
+  "deezer_url": "https://www.deezer.com/track/801982382",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Rock",
+    "Indie Rock/Rock Pop"
+  ],
+  "_deezer_release_date": "2008-10-28",
+  "target": [
+    6494,
+    976
+  ]
+}
