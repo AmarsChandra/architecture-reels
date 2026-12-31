@@ -1,0 +1,24 @@
+{
+  "title": "Seven Golden Men",
+  "artist": "Armando Trovajoli",
+  "label": "CAM",
+  "year": "1965",
+  "genre": "Lounge",
+  "country": "Italy",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4204649382",
+  "video_url": "",
+  "_deezer_genres": [
+    "Films/Games",
+    "Film Scores"
+  ],
+  "_deezer_release_date": "2012-05-21",
+  "target": [
+    5571,
+    1947
+  ]
+}
