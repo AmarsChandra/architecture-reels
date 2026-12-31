@@ -1,0 +1,5 @@
+# Per-episode pronunciation fixes
+close = klˈoʊz              # close your eyes (verb)
+Hirrihigua = ˌɪɹiˈhiɡwə     # ee-ree-HEE-gwah
+Sevilla = səvˈiːjə          # seh-VEE-yah
+Juan = wˈɑːn                # wahn
