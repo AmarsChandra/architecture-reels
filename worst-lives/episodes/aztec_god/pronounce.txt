@@ -1,0 +1,4 @@
+# Per-episode pronunciation fixes
+Toxcatl = toʃkˈɑːtəl      # tosh-KAH-tl (Nahuatl)
+bowing = bˈaʊɪŋ           # bowing down, not a violin bow
+row = ɹˈoʊ                # rowing a boat
