@@ -1,0 +1,23 @@
+{
+  "title": "Batwanes Beek",
+  "artist": "Warda",
+  "label": "Sono Cairo",
+  "year": "1979",
+  "genre": "Soul",
+  "country": "Algeria",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/80713888",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2014-07-05",
+  "target": [
+    7320,
+    3264
+  ]
+}
