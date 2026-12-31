@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Story JSON -> finished 1080x1920 TikTok MP4.
+"""Story JSON -> finished 1080x1920 TikTok MP4 (animated).
 
 usage: python3 pipeline/make_video.py stories/<story>.json [--preview] [--music file.mp3] [--only-renders]
 
-Steps: 1) TTS every line  2) build timeline  3) render each shot's 3D still(s) with Blender
-       4) composite frames (motion, mouth flaps, cards, captions)  5) mix audio + encode.
-Renders and TTS are cached by content hash, so editing one line only redoes that line.
+Steps: 1) TTS every line  2) build timeline  3) render each shot as an animated image sequence
+       (Blender/Cycles, 15 fps "on twos"; mouths follow each speaker's audio)
+       4) composite at 30 fps (punch-ins / shake, phone & poster cards, captions)  5) mix + encode.
+Shot renders and TTS lines are cached by content hash; an interrupted render resumes where it stopped.
 """
-import argparse, hashlib, json, os, subprocess, sys, time
+import argparse, hashlib, json, math, os, subprocess, sys, time
 import numpy as np
 from PIL import Image
 
@@ -45,35 +46,61 @@ def build_timeline(story, clips):
     return lines, starts, ends, total
 
 
-def render_all(story, renders_dir, res, samples):
-    """Render every (shot, variant) still not already cached. Variants: base + mouth-open per speaker."""
-    import scene3d
+def speech_amps(shot, si, lines, start, n, rfps):
+    """Per render frame, 0..1 loudness of each on-screen character's own lines."""
+    amps = {}
+    for L in lines:
+        if L["shot"] != si or L["spk"] not in shot.get("chars", {}):
+            continue
+        x, sr = tts.read_wav(L["path"])
+        win = int(sr / rfps)
+        rms = np.array([np.sqrt(np.mean(x[i:i + win] ** 2)) for i in range(0, max(1, len(x) - win), win)] or [0])
+        ref = np.percentile(rms, 90) + 1e-6
+        a = amps.setdefault(L["spk"], [0.0] * n)
+        for k in range(n):
+            t = start + k / rfps - L["start"]
+            if 0 <= t < L["dur"]:
+                i = min(int(t * rfps), len(rms) - 1)
+                a[k] = float(min(1.0, max(0.0, (rms[i] / ref - 0.15) / 0.85)))
+    return amps
+
+
+def render_all(story, lines, starts, ends, renders_dir, res, samples, rfps):
+    import anim, scene3d
     os.makedirs(renders_dir, exist_ok=True)
     cast = story["cast"]
+    seqs, photos = {}, {}
+    total_frames = 0
     jobs = []
     for si, shot in enumerate(story["shots"]):
-        spec = {k: shot[k] for k in ("set", "set_extras", "chars", "cam", "props") if k in shot}
+        n = int(math.ceil((ends[si] - starts[si]) * rfps)) + 1
+        line_starts = [L["start"] - starts[si] for L in lines if L["shot"] == si]
+        amps = speech_amps(shot, si, lines, starts[si], n, rfps)
+        spec = {k: shot[k] for k in ("set", "set_extras", "chars", "cam", "props", "anim", "motion") if k in shot}
         involved = {shot["chars"][c].get("as", c) for c in shot.get("chars", {})}
-        key = h([spec, {c: cast[c] for c in involved}, res, samples])
-        variants = [None] + sorted({L["spk"] for L in shot["lines"] if L["spk"] in shot.get("chars", {})})
-        for v in variants:
-            jobs.append((si, v, spec, os.path.join(renders_dir, f"{key}_{v or 'base'}.png")))
+        key = h([spec, {c: cast[c] for c in involved}, res, samples, rfps, n,
+                 {k: [round(v, 2) for v in a] for k, a in amps.items()}, [round(x, 2) for x in line_starts]])
+        d = os.path.join(renders_dir, f"s{si:02d}_{key}")
+        seqs[si] = (d, n)
+        total_frames += n
+        jobs.append((si, shot, d, n, amps, line_starts))
         card = shot.get("card") or {}
         if card.get("photo"):
             p = card["photo"]
             pkey = h([p, {c: cast[c] for c in p.get("chars", {})}, res, samples])
-            jobs.append((si, "photo", p, os.path.join(renders_dir, f"{pkey}_photo.png")))
-    todo = [j for j in jobs if not os.path.exists(j[3])]
-    print(f"[render] {len(jobs)} stills, {len(todo)} to render", flush=True)
-    for n, (si, v, spec, path) in enumerate(todo, 1):
+            photos[si] = os.path.join(renders_dir, f"{pkey}_photo.png")
+    print(f"[render] {len(jobs)} shots, {total_frames} frames at {rfps} fps", flush=True)
+    for si, shot, d, n, amps, line_starts in jobs:
+        have = len([f for f in os.listdir(d) if f.startswith("f_")]) if os.path.isdir(d) else 0
+        if have >= n:
+            continue
         t = time.time()
-        scene3d.render_shot(spec, cast, path, mouth_open_for=(v if v not in (None, "photo") else None),
-                            res=res, samples=samples)
-        print(f"[render] {n}/{len(todo)} shot {si} {v or 'base'} {time.time() - t:.1f}s", flush=True)
-    out = {}
-    for si, v, spec, path in jobs:
-        out[(si, v)] = path
-    return out
+        anim.render_shot_anim(shot, cast, d, n, rfps, amps, line_starts, res=res, samples=samples, seed=si)
+        print(f"[render] shot {si + 1}/{len(jobs)} ({shot.get('id', '')}) {n} frames {time.time() - t:.0f}s", flush=True)
+    for si, path in photos.items():
+        if not os.path.exists(path):
+            scene3d.render_shot(story["shots"][si]["card"]["photo"], cast, path, res=(720, 1280), samples=16)
+    return seqs, photos
 
 
 def main():
@@ -89,15 +116,15 @@ def main():
     name = os.path.splitext(os.path.basename(a.story))[0]
     out_dir = os.path.join(ROOT, "output", name)
     os.makedirs(out_dir, exist_ok=True)
-    res, samples = ((360, 640), 8) if a.preview else ((720, 1280), 20)
+    res, samples, rfps = ((270, 480), 3, 8) if a.preview else ((540, 960), 6, 15)
 
     # 1) voices
     clips = tts.synth_story(story, os.path.join(out_dir, "tts"))
     lines, starts, ends, total = build_timeline(story, clips)
     print(f"[tts] {len(lines)} lines, {total:.1f}s total", flush=True)
 
-    # 2) renders
-    stills = render_all(story, os.path.join(out_dir, "renders"), res, samples)
+    # 2) animated renders
+    seqs, photos = render_all(story, lines, starts, ends, os.path.join(out_dir, "renders"), res, samples, rfps)
     if a.only_renders:
         return
 
@@ -122,12 +149,6 @@ def main():
     wav_path = os.path.join(out_dir, "mix.wav")
     tts.write_wav(wav_path, mix)
 
-    # per-frame speech envelope (for mouth flaps)
-    fps = compose.FPS
-    nframes = int(total * fps)
-    hop = sr // fps
-    env = np.array([np.sqrt(np.mean(speech[i * hop:(i + 1) * hop] ** 2)) for i in range(nframes)])
-
     # 4) captions
     events = []
     for L in lines:
@@ -141,32 +162,35 @@ def main():
     write_srt(events, os.path.join(out_dir, f"{name}.srt"))
 
     # 5) frames -> ffmpeg
-    cache = {}
-
-    def base(si, v):
-        k = (si, v)
-        if k not in cache:
-            p = stills.get(k) or stills[(si, None)]
-            im = Image.open(p).convert("RGB").resize((compose.W, compose.H), Image.LANCZOS)
-            card = story["shots"][si].get("card")
-            if card and v != "photo":
-                im = compose.dim_blur(im, 0.25, 6)
-            cache[k] = im
-        return cache[k]
-
     cards = {}
     for si, shot in enumerate(story["shots"]):
         if shot.get("card"):
             assets = {}
-            if (si, "photo") in stills:
-                assets["photo"] = Image.open(stills[(si, "photo")]).convert("RGB")
+            if si in photos:
+                assets["photo"] = Image.open(photos[si]).convert("RGB")
             cards[si] = compose.card_image(shot["card"], assets)
 
+    last = {"key": None, "img": None}
+
+    def base(si, k):
+        d, n = seqs[si]
+        k = min(max(k, 0), n - 1)
+        if last["key"] != (si, k):
+            im = Image.open(os.path.join(d, f"f_{k + 1:04d}.jpg")).convert("RGB")
+            im = im.resize((compose.W, compose.H), Image.LANCZOS)
+            if si in cards:
+                im = compose.dim_blur(im, 0.25, 6)
+            last["key"], last["img"] = (si, k), im
+        return last["img"]
+
+    fps = compose.FPS
+    nframes = int(total * fps)
     out_mp4 = os.path.join(out_dir, f"{name}.mp4")
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                            "-s", f"{compose.W}x{compose.H}", "-r", str(fps), "-i", "-", "-i", wav_path,
                            "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
-                           "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2", "-shortest", "-movflags", "+faststart", out_mp4],
+                           "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2", "-shortest",
+                           "-movflags", "+faststart", out_mp4],
                           stdin=subprocess.PIPE)
     t0 = time.time()
     si = 0
@@ -176,13 +200,11 @@ def main():
         while si + 1 < len(starts) and t >= starts[si + 1]:
             si += 1
         shot = story["shots"][si]
-        # who is talking right now?
-        cur = next((L for L in lines if L["start"] <= t < L["start"] + L["dur"]), None)
-        variant = None
-        if cur and cur["shot"] == si and cur["spk"] in shot.get("chars", {}) and env[f] > 0.035:
-            variant = cur["spk"]
-        im = compose.moving_frame(base(si, variant), t - starts[si], ends[si] - starts[si],
-                                  shot.get("motion", {})).convert("RGBA")
+        k = int((t - starts[si]) * rfps)
+        motion = dict(shot.get("motion", {}))
+        if motion.get("type") in (None, "push", "pull"):
+            motion["type"] = "hold"  # dolly/push now happens in 3D
+        im = compose.moving_frame(base(si, k), t - starts[si], ends[si] - starts[si], motion).convert("RGBA")
         if si in cards:
             compose.place_card(im, cards[si], t - starts[si], shot["card"])
         while ei + 1 < len(events) and t >= events[ei + 1]["start"]:

@@ -6,8 +6,10 @@ narrator, bouncy two-or-three-word captions, ~1–2.5 minutes.
 
 ```
 story JSON  ─►  Piper TTS (one voice per character)
-            ─►  Blender (bpy) renders each shot as a clay-toy still (+ mouth-open variant)
-            ─►  compositor: push-ins / punch-ins / shake, mouth flaps, phone & poster cards, captions
+            ─►  Blender (bpy) animates + renders every shot (rigged clay characters, 15 fps "on twos"):
+                walk/run cycles, gestures, blinks, head motion, lip-flap from each voice's loudness,
+                3D camera dollies / follows / orbits with handheld shake
+            ─►  compositor (30 fps): punch-ins / impact shake, phone & poster cards, captions
             ─►  music bed + mix  ─►  1080×1920 H.264 MP4 + .srt + post caption
 ```
 
@@ -17,8 +19,8 @@ Everything runs offline on CPU. No API keys.
 
 ```bash
 ./setup.sh        # pip deps (bpy = Blender 5.x as a module, Python 3.13) + downloads Piper voices
-python3 pipeline/make_video.py stories/search_party.json --preview   # ~5 min, low-res check
-python3 pipeline/make_video.py stories/search_party.json             # ~20 min, final quality
+python3 pipeline/make_video.py stories/search_party.json --preview   # ~15 min, low-res, 8 fps check
+python3 pipeline/make_video.py stories/search_party.json             # ~1 h on 4 CPU cores, final
 # -> output/search_party/search_party.mp4, .srt, post_caption.txt
 ```
 
@@ -66,12 +68,22 @@ shot and re-run: only that piece is redone.
                       "eyes": "normal|fried|wide|closed", "brows": "angry|worried|flat",
                       "mouth": "flat|smile|o", "look": [dx,dz], "head": [pitch,roll,yaw], "hood_up": bool}},
     "cam":    {"target": "kai" | [x,y,z], "framing": "extreme_close|close|medium|wide|xwide|insert|low", "yaw": deg},
-    "motion": {"type": "push|pull|punch|hold", "amount": 0.07, "shake": bool, "pan_x": px},
+    "anim":   [{"do": "walk|run", "who": "kai", "from": [x,y], "to": [x,y], "t": [0, "end-0.5"],
+                "face": "move|keep", "end_rot": deg},
+               {"do": "arms", "who": "kai", "pose": "shrug", "t": [0.2, 0.5]},
+               {"do": "turn|head|look|lean|hop|nod|shake_head|sweep|drink|hood_off", ...}],
+               // times: seconds from shot start, "L1" (= start of the shot's 2nd line), "L1+0.3", "end-0.5"
+    "cam":    {..., "move": {"dolly": 0.25, "truck": 1.0, "orbit": 10, "rise": 0.2,
+                             "follow": "kai", "to_target": [x,y,z], "handheld": 1.0}},
+    "motion": {"type": "punch|hold", "shake": bool},   // 2D impact accents on top of the 3D camera
     "card":   {"type": "missing_poster|phone_missed|phone_map|phone_text", ...},
     "lines":  [{"spk": "narrator", "text": "... *yellow words* ..."}]
   }]
 }
 ```
+Automatic on every character: breathing, sway, blinks, eye darts, head drift, talking nods and
+hand gestures. Mouths open with that speaker's audio volume. If a shot has no `cam.move`, the
+camera does a slow 3D push-in.
 Lines from a speaker who is in the shot get mouth flaps. Non-narrator lines are captioned in
 yellow with quote marks. `*word*` highlights narration words in yellow.
 
@@ -85,7 +97,8 @@ Character options: `skin` (tan/light/brown/deep or hex), `top`, `pants`, `hair`
 | `STYLE_GUIDE.md` | breakdown of the reference videos: structure, pacing, writing rules |
 | `ideas.md` | premise bank |
 | `prompts/write_story.md` | prompt that turns a premise into a story JSON |
-| `pipeline/scene3d.py` | Blender clay characters, sets, cameras |
+| `pipeline/scene3d.py` | Blender clay characters (rigged), sets, cameras |
+| `pipeline/anim.py` | per-frame animation: actions, gait, blinks, lip-flap, camera moves |
 | `pipeline/tts.py` | Piper voices, loudness, pronunciation fixes |
 | `pipeline/compose.py` | cards, captions, camera motion |
 | `pipeline/music.py` | generated royalty-free electro bed |
@@ -96,6 +109,7 @@ Character options: `skin` (tan/light/brown/deep or hex), `top`, `pants`, `hair`
 The reference accounts use real character animation and better voices. Swap in one stage at a time:
 - **Voice:** replace `tts.synth_line` with ElevenLabs or another expressive TTS. A raspy, deadpan
   narrator voice is half the appeal.
-- **Motion:** feed each rendered still into an image-to-video model (Kling, Runway, Veo, etc.)
-  with a short action prompt, then let the compositor add captions over the clip.
+- **Motion:** for richer acting (cloth, facial expressions, fluid hand motion), run a shot's
+  first frame through an image-to-video model (Kling, Runway, Veo) and drop the clip into the
+  shot's render folder.
 - **Sets:** add new set builders to `scene3d.SETS`, e.g. an airplane cabin, a classroom, a party or a fast-food counter.

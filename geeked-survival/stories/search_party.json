@@ -1,215 +1,2418 @@
 {
-  "title": "You're so fried you join a search party looking for yourself",
-  "post": {
-    "caption": "send this to your bro who would join his own search party 😭🔦 #geeked #fried #animation #pov #comedy"
+ "title": "You're so fried you join a search party looking for yourself",
+ "post": {
+  "caption": "send this to your bro who would join his own search party \ud83d\ude2d\ud83d\udd26 #geeked #fried #animation #pov #comedy"
+ },
+ "voices": {
+  "narrator": {
+   "model": "en_US-ryan-medium",
+   "speed": 1.12
   },
-  "voices": {
-    "narrator": {"model": "en_US-ryan-medium", "speed": 1.12},
-    "kai":      {"model": "en_US-joe-medium", "speed": 1.0},
-    "officer":  {"model": "en_US-hfc_male-medium", "speed": 1.05},
-    "mom":      {"model": "en_US-kristin-medium", "speed": 1.1}
+  "kai": {
+   "model": "en_US-joe-medium",
+   "speed": 1.0
   },
-  "cast": {
-    "kai":      {"skin": "tan", "top": "#2F8F83", "pants": "#3A3F5C", "hair": "dreads", "eyes": "fried", "hood_up": true},
-    "officer":  {"skin": "light", "top": "#3B3F8F", "pants": "#2B2F55", "hair": "short", "hat": "police", "outfit": "police", "mustache": true, "eyes": "normal", "brows": "flat"},
-    "mom":      {"skin": "brown", "top": "#E5679A", "pants": "#3A3F5C", "hair": "bun", "glasses": true, "eyes": "wide", "brows": "worried"},
-    "searcher": {"skin": "light", "top": "#E8A33D", "pants": "#4A4F6A", "hair": "curly", "hair_color": "#6B3A22", "eyes": "normal"},
-    "searcher2":{"skin": "deep", "top": "#8E5BD0", "pants": "#3A3F5C", "hair": "short", "eyes": "normal", "brows": "flat"}
+  "officer": {
+   "model": "en_US-hfc_male-medium",
+   "speed": 1.05
   },
-  "shots": [
-    {"id": "hook", "set": "street",
-     "chars": {"kai": {"pos": [0, 0], "arms": "hold", "props": ["flashlight"]}},
-     "cam": {"target": "kai", "framing": "close"}, "motion": {"type": "punch"},
-     "lines": [{"spk": "narrator", "text": "You're so fucking fried, you accidentally join a search party looking for *yourself.*"}]},
-
-    {"id": "gas", "set": "gas_station",
-     "chars": {"kai": {"pos": [0, 0], "arms": "hold2", "props": ["cans2"], "hood_up": true}},
-     "cam": {"target": [0, 0, 1.3], "framing": "medium", "yaw": -10},
-     "lines": [{"spk": "narrator", "text": "You just left the gas station with two iced teas and a bag of burritos,"}]},
-
-    {"id": "searchers", "set": "street", "set_extras": {"flash_pools": [[-2.2, -1.6], [0.6, -1.9], [2.6, -1.2]]},
-     "chars": {"searcher": {"pos": [-2.0, 0.3], "rot": 25, "arms": "hold", "props": ["flashlight"]},
-               "officer": {"pos": [0.4, 0.6], "rot": -10, "arms": "hold", "props": ["flashlight"]},
-               "searcher2": {"pos": [2.4, 0.2], "rot": -30, "arms": "hold", "props": ["flashlight"]}},
-     "cam": {"target": [0.2, 0, 1.3], "framing": "wide"},
-     "lines": [{"spk": "narrator", "text": "when you see a bunch of people walking around your neighborhood with *flashlights.*"}]},
-
-    {"id": "walk_over", "set": "street",
-     "chars": {"kai": {"pos": [-0.75, 0], "rot": 25, "props": ["can"], "arms": "hold"},
-               "officer": {"pos": [0.75, 0.2], "rot": -25, "arms": "hold", "props": ["flashlight"]}},
-     "cam": {"target": [0, 0, 1.45], "framing": "medium"},
-     "lines": [{"spk": "narrator", "text": "Your curious ass walks over and asks what's going on."}]},
-
-    {"id": "officer_six_hours", "set": "street",
-     "chars": {"officer": {"pos": [0, 0], "arms": "point", "look": [0.03, 0]}},
-     "cam": {"target": "officer", "framing": "close", "yaw": -12},
-     "lines": [{"spk": "officer", "text": "Some dude's been missing for *six hours.*"}]},
-
-    {"id": "cold_outside", "set": "street",
-     "chars": {"kai": {"pos": [0, 0], "arms": "shrug", "eyes": "wide", "mouth": "o"}},
-     "cam": {"target": "kai", "framing": "close", "yaw": 10}, "motion": {"type": "punch", "shake": true},
-     "lines": [{"spk": "kai", "text": "Six hours? It's cold as fuck outside!"}]},
-
-    {"id": "lock_in", "set": "street", "set_extras": {"flash_pools": [[0.3, -1.4]]},
-     "chars": {"kai": {"pos": [0, 0], "arms": "hold", "props": ["flashlight"], "brows": "angry"}},
-     "cam": {"target": [0, 0, 1.4], "framing": "medium", "yaw": -15},
-     "lines": [{"spk": "narrator", "text": "You grab a flashlight and immediately *lock in.*"}]},
-
-    {"id": "bushes", "set": "street", "set_extras": {"flash_pools": [[-2.8, 0.9]]},
-     "chars": {"kai": {"pos": [-2.4, 0.4], "rot": 40, "arms": "hold", "props": ["flashlight"], "head": [15, 0, 0], "look": [0, -0.04], "brows": "angry"}},
-     "cam": {"target": [-2.6, 0.6, 1.2], "framing": "wide", "yaw": 20},
-     "lines": [{"spk": "narrator", "text": "You're checking bushes, searching backyards, looking for clues like you're fucking *Batman.*"}]},
-
-    {"id": "bench_can", "set": "street", "set_extras": {"bench": [0, 1.4, true]},
-     "chars": {},
-     "cam": {"target": [0.35, 1.35, 0.85], "framing": "insert", "yaw": 8}, "motion": {"type": "push", "amount": 0.1},
-     "lines": [{"spk": "narrator", "text": "Eventually, you find a half-empty iced tea sitting on a bench."}]},
-
-    {"id": "remember", "set": "street",
-     "chars": {"kai": {"pos": [0, 0], "look": [0.05, 0.02], "head": [0, 0, 10]}},
-     "cam": {"target": "kai", "framing": "close"},
-     "lines": [{"spk": "narrator", "text": "You literally remember leaving that there earlier."}]},
-
-    {"id": "sip", "set": "street", "set_extras": {"bench": [0, 1.4, false]},
-     "chars": {"kai": {"pos": [0.2, 0.3], "arms": "phone_ear", "props": ["can"], "eyes": "closed"}},
-     "cam": {"target": [0.2, 0.3, 1.4], "framing": "medium", "yaw": 12},
-     "lines": [{"spk": "narrator", "text": "So you pick it up, take a sip, and *keep looking.*"}]},
-
-    {"id": "poster", "set": "street",
-     "chars": {"kai": {"pos": [0, 0]}},
-     "cam": {"target": "kai", "framing": "medium"},
-     "card": {"type": "missing_poster", "photo": {"set": "street", "chars": {"kai": {"pos": [0, 0]}}, "cam": {"target": "kai", "framing": "close"}}},
-     "lines": [{"spk": "narrator", "text": "Then somebody hands you a picture of the *missing dude.*"}]},
-
-    {"id": "stare", "set": "street",
-     "chars": {"kai": {"pos": [0, 0], "look": [0, -0.04]}},
-     "cam": {"target": "kai", "framing": "extreme_close"}, "motion": {"type": "push", "amount": 0.12},
-     "lines": [{"spk": "narrator", "text": "You stare at it for a solid ten seconds."}]},
-
-    {"id": "poster2", "set": "street",
-     "chars": {"kai": {"pos": [0, 0]}},
-     "cam": {"target": "kai", "framing": "medium"},
-     "card": {"type": "missing_poster", "scale": 1.15, "tilt": 3, "tilt_end": 1, "photo": {"set": "street", "chars": {"kai": {"pos": [0, 0]}}, "cam": {"target": "kai", "framing": "close"}}},
-     "lines": [{"spk": "narrator", "text": "You've *definitely* seen this motherfucker before."}]},
-
-    {"id": "cant_remember", "set": "street",
-     "chars": {"kai": {"pos": [0, 0], "look": [0.04, 0.05], "head": [-8, 6, 0]}},
-     "cam": {"target": "kai", "framing": "close", "yaw": -10},
-     "lines": [{"spk": "narrator", "text": "You just can't remember where."}]},
-
-    {"id": "ask_name", "set": "street",
-     "chars": {"kai": {"pos": [-0.75, 0], "rot": 25},
-               "officer": {"pos": [0.75, 0.2], "rot": -25, "props": ["poster"], "arms": "hold"}},
-     "cam": {"target": [0, 0, 1.45], "framing": "medium", "yaw": 8},
-     "lines": [{"spk": "narrator", "text": "You ask what his name is."}]},
-
-    {"id": "officer_name", "set": "street",
-     "chars": {"officer": {"pos": [0, 0], "look": [-0.03, 0]}},
-     "cam": {"target": "officer", "framing": "close", "yaw": -8},
-     "lines": [{"spk": "officer", "text": "Kai."}]},
-
-    {"id": "same_name", "set": "street",
-     "chars": {"kai": {"pos": [0, 0], "arms": "shrug", "mouth": "smile"}},
-     "cam": {"target": "kai", "framing": "close"}, "motion": {"type": "punch"},
-     "lines": [{"spk": "kai", "text": "That's crazy. Same name as me!"}]},
-
-    {"id": "connection", "set": "street",
-     "chars": {"kai": {"pos": [0, 0], "head": [0, -5, 0], "mouth": "flat"}},
-     "cam": {"target": "kai", "framing": "close", "yaw": 14},
-     "lines": [{"spk": "narrator", "text": "At this point, you're starting to feel a *personal connection* to the case."}]},
-
-    {"id": "call_mom", "set": "street",
-     "chars": {"kai": {"pos": [0, 0], "arms": "phone_ear", "props": ["phone"]}},
-     "cam": {"target": [0, 0, 1.45], "framing": "medium", "yaw": -12},
-     "lines": [{"spk": "narrator", "text": "You pull out your phone to call your mom, 'cause she knows everybody in the neighborhood."}]},
-
-    {"id": "missed_calls", "set": "street",
-     "chars": {"kai": {"pos": [0, 0]}},
-     "cam": {"target": "kai", "framing": "medium"},
-     "card": {"type": "phone_missed", "who": "MOM", "count": 47},
-     "lines": [{"spk": "narrator", "text": "*47 missed calls.*"}]},
-
-    {"id": "officer_yells", "set": "street",
-     "chars": {"officer": {"pos": [0, 0], "arms": "hold", "props": ["phone"], "eyes": "wide", "head": [12, 0, 0], "look": [0, -0.04]}},
-     "cam": {"target": [0, 0, 1.5], "framing": "medium", "yaw": 10},
-     "lines": [{"spk": "narrator", "text": "Before you can call her back, an officer yells,"}]},
-
-    {"id": "location", "set": "street",
-     "chars": {"officer": {"pos": [0, 0], "arms": "shout", "eyes": "wide"}},
-     "cam": {"target": "officer", "framing": "medium"},
-     "card": {"type": "phone_map", "label": "KAI", "dot": [330, 560]},
-     "lines": [{"spk": "officer", "text": "We got his *location!*"}]},
-
-    {"id": "tracked", "set": "street",
-     "chars": {"officer": {"pos": [0, 0], "arms": "hold", "props": ["phone"], "look": [0, -0.04], "head": [12, 0, 0]}},
-     "cam": {"target": "officer", "framing": "close", "yaw": -10},
-     "lines": [{"spk": "narrator", "text": "Apparently, they managed to track his phone."}]},
-
-    {"id": "running", "set": "street", "set_extras": {"flash_pools": [[-1.0, -1.4], [1.8, -1.6]]},
-     "chars": {"searcher": {"pos": [-2.2, 0.4], "rot": -60, "arms": "run"},
-               "officer": {"pos": [0.0, 0.2], "rot": -60, "arms": "run"},
-               "kai": {"pos": [2.0, -0.2], "rot": -60, "arms": "run"},
-               "searcher2": {"pos": [-0.9, 1.2], "rot": -60, "arms": "run"}},
-     "cam": {"target": [0, 0, 1.2], "framing": "wide"}, "motion": {"type": "push", "amount": 0.05, "pan_x": -60},
-     "lines": [{"spk": "narrator", "text": "Everybody starts running."},
-               {"spk": "narrator", "text": "You start running *too.*"}]},
-
-    {"id": "officer_stops", "set": "street",
-     "chars": {"officer": {"pos": [-0.6, 0], "rot": 0}, "kai": {"pos": [0.8, 0.5], "rot": -15}},
-     "cam": {"target": [-0.2, 0, 1.4], "framing": "medium", "yaw": -15},
-     "lines": [{"spk": "narrator", "text": "The officer stops."}]},
-
-    {"id": "you_stop", "set": "street",
-     "chars": {"kai": {"pos": [0, 0], "eyes": "fried"}},
-     "cam": {"target": "kai", "framing": "close"}, "motion": {"type": "punch"},
-     "lines": [{"spk": "narrator", "text": "*You stop.*"}]},
-
-    {"id": "backwards", "set": "street",
-     "chars": {"officer": {"pos": [-0.9, 0.4], "rot": 10}, "kai": {"pos": [0.9, 0.4], "rot": -10}},
-     "cam": {"target": [0, 0.4, 1.3], "framing": "wide"}, "motion": {"type": "pull", "amount": 0.08},
-     "lines": [{"spk": "narrator", "text": "He starts walking backwards."},
-               {"spk": "narrator", "text": "You start walking *backwards.*"}]},
-
-    {"id": "looks_down", "set": "street",
-     "chars": {"officer": {"pos": [0, 0], "arms": "hold", "props": ["phone"], "head": [18, 0, 0], "look": [0, -0.05]}},
-     "cam": {"target": "officer", "framing": "close", "yaw": 8},
-     "lines": [{"spk": "narrator", "text": "He looks down at his screen."}]},
-
-    {"id": "looks_at_you", "set": "street",
-     "chars": {"officer": {"pos": [0, 0], "look": [0, 0]}},
-     "cam": {"target": "officer", "framing": "close"}, "motion": {"type": "push", "amount": 0.12},
-     "lines": [{"spk": "narrator", "text": "Then he looks at you."}]},
-
-    {"id": "are_you_kai", "set": "street",
-     "chars": {"officer": {"pos": [0, 0], "eyes": "wide", "brows": "angry"}},
-     "cam": {"target": "officer", "framing": "extreme_close"}, "motion": {"type": "punch", "shake": true},
-     "lines": [{"spk": "officer", "text": "Are you fucking *Kai?*"}]},
-
-    {"id": "hood", "set": "street",
-     "chars": {"kai": {"pos": [0, 0], "arms": "shout", "head": [-6, 0, 0]}},
-     "cam": {"target": "kai", "framing": "close", "yaw": -8}, "motion": {"type": "push", "amount": 0.1},
-     "lines": [{"spk": "narrator", "text": "You slowly take off your hood."}]},
-
-    {"id": "yeah_why", "set": "street",
-     "chars": {"kai": {"pos": [0, 0], "hood_up": false}},
-     "cam": {"target": "kai", "framing": "close"},
-     "lines": [{"spk": "kai", "text": "Yeah... why?"}]},
-
-    {"id": "mom_arrives", "set": "street", "set_extras": {"flash_pools": [[0.2, -1.3]]},
-     "chars": {"kai": {"pos": [-0.55, 0], "hood_up": false, "rot": 20},
-               "mom": {"pos": [0.6, -0.1], "rot": -30, "arms": "hug", "eyes": "closed", "mouth": "o"}},
-     "cam": {"target": [0, 0, 1.3], "framing": "wide"}, "motion": {"type": "push", "amount": 0.08},
-     "lines": [{"spk": "narrator", "text": "Your mom comes sprinting out of nowhere, crying, hugging you,"},
-               {"spk": "narrator", "text": "asking where the fuck you've been for the past *six hours.*"}]},
-
-    {"id": "dead_eyes", "set": "street",
-     "chars": {"kai": {"pos": [0, 0], "hood_up": false}},
-     "cam": {"target": "kai", "framing": "extreme_close"}, "motion": {"type": "push", "amount": 0.1},
-     "lines": [{"spk": "narrator", "text": "You look her dead in the eyes."}]},
-
-    {"id": "punchline", "set": "street",
-     "chars": {"kai": {"pos": [0, 0], "hood_up": false, "arms": "shrug"}},
-     "cam": {"target": "kai", "framing": "close", "yaw": 6},
-     "lines": [{"spk": "kai", "text": "Mom, I've been out here looking for this motherfucker for like *forty minutes.*"}]}
-  ]
+  "mom": {
+   "model": "en_US-kristin-medium",
+   "speed": 1.1
+  }
+ },
+ "cast": {
+  "kai": {
+   "skin": "tan",
+   "top": "#2F8F83",
+   "pants": "#3A3F5C",
+   "hair": "dreads",
+   "eyes": "fried",
+   "hood_up": true
+  },
+  "officer": {
+   "skin": "light",
+   "top": "#3B3F8F",
+   "pants": "#2B2F55",
+   "hair": "short",
+   "hat": "police",
+   "outfit": "police",
+   "mustache": true,
+   "eyes": "normal",
+   "brows": "flat"
+  },
+  "mom": {
+   "skin": "brown",
+   "top": "#E5679A",
+   "pants": "#3A3F5C",
+   "hair": "bun",
+   "glasses": true,
+   "eyes": "wide",
+   "brows": "worried"
+  },
+  "searcher": {
+   "skin": "light",
+   "top": "#E8A33D",
+   "pants": "#4A4F6A",
+   "hair": "curly",
+   "hair_color": "#6B3A22",
+   "eyes": "normal"
+  },
+  "searcher2": {
+   "skin": "deep",
+   "top": "#8E5BD0",
+   "pants": "#3A3F5C",
+   "hair": "short",
+   "eyes": "normal",
+   "brows": "flat"
+  }
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      4.5
+     ],
+     "arms": "hold",
+     "props": [
+      "flashlight"
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0.2,
+     1.8
+    ],
+    "framing": "close",
+    "move": {
+     "dolly": 0.05
+    }
+   },
+   "motion": {
+    "type": "punch"
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You're so fucking fried, you accidentally join a search party looking for *yourself.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "kai",
+     "from": [
+      0,
+      4.5
+     ],
+     "to": [
+      0,
+      0.2
+     ],
+     "t": [
+      0,
+      "end-0.3"
+     ],
+     "face": "keep"
+    },
+    {
+     "do": "sweep",
+     "who": "kai",
+     "t": [
+      0,
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gas",
+   "set": "gas_station",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hold2",
+     "props": [
+      "cans2"
+     ],
+     "hood_up": true
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.3
+    ],
+    "framing": "medium",
+    "yaw": -10,
+    "move": {
+     "follow": "kai",
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You just left the gas station with two iced teas and a bag of burritos,"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "kai",
+     "from": [
+      -1.2,
+      1.6
+     ],
+     "to": [
+      0.2,
+      0
+     ],
+     "t": [
+      0,
+      "end-0.5"
+     ],
+     "end_rot": 0
+    }
+   ]
+  },
+  {
+   "id": "searchers",
+   "set": "street",
+   "set_extras": {
+    "flash_pools": [
+     [
+      -2.2,
+      -1.6
+     ],
+     [
+      0.6,
+      -1.9
+     ],
+     [
+      2.6,
+      -1.2
+     ]
+    ]
+   },
+   "chars": {
+    "searcher": {
+     "pos": [
+      -2.0,
+      0.3
+     ],
+     "rot": 25,
+     "arms": "hold",
+     "props": [
+      "flashlight"
+     ]
+    },
+    "officer": {
+     "pos": [
+      0.4,
+      0.6
+     ],
+     "rot": -10,
+     "arms": "hold",
+     "props": [
+      "flashlight"
+     ]
+    },
+    "searcher2": {
+     "pos": [
+      2.4,
+      0.2
+     ],
+     "rot": -30,
+     "arms": "hold",
+     "props": [
+      "flashlight"
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0.2,
+     0,
+     1.3
+    ],
+    "framing": "wide",
+    "move": {
+     "truck": 1.2,
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "when you see a bunch of people walking around your neighborhood with *flashlights.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "searcher",
+     "to": [
+      -0.4,
+      -0.6
+     ],
+     "t": [
+      0,
+      "end"
+     ]
+    },
+    {
+     "do": "sweep",
+     "who": "searcher",
+     "t": [
+      0,
+      "end"
+     ]
+    },
+    {
+     "do": "walk",
+     "who": "officer",
+     "to": [
+      1.4,
+      -0.2
+     ],
+     "t": [
+      0,
+      "end"
+     ]
+    },
+    {
+     "do": "sweep",
+     "who": "officer",
+     "t": [
+      0,
+      "end"
+     ]
+    },
+    {
+     "do": "walk",
+     "who": "searcher2",
+     "to": [
+      3.6,
+      -0.4
+     ],
+     "t": [
+      0,
+      "end"
+     ]
+    },
+    {
+     "do": "sweep",
+     "who": "searcher2",
+     "t": [
+      0,
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "walk_over",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      -0.75,
+      0
+     ],
+     "rot": 25,
+     "props": [
+      "can"
+     ],
+     "arms": "hold"
+    },
+    "officer": {
+     "pos": [
+      0.75,
+      0.2
+     ],
+     "rot": -25,
+     "arms": "hold",
+     "props": [
+      "flashlight"
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.45
+    ],
+    "framing": "medium",
+    "move": {
+     "truck": -0.6,
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Your curious ass walks over and asks what's going on."
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "kai",
+     "from": [
+      -3.2,
+      0.2
+     ],
+     "to": [
+      -0.75,
+      0
+     ],
+     "t": [
+      0,
+      "end-0.6"
+     ],
+     "end_rot": 25
+    },
+    {
+     "do": "turn",
+     "who": "officer",
+     "to": -40,
+     "t": [
+      "end-1.0",
+      "end-0.6"
+     ]
+    },
+    {
+     "do": "head",
+     "who": "officer",
+     "rot": [
+      0,
+      0,
+      -10
+     ],
+     "t": [
+      "end-1.0",
+      "end-0.6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "officer_six_hours",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "point",
+     "look": [
+      0.03,
+      0
+     ]
+    }
+   },
+   "cam": {
+    "target": "officer",
+    "framing": "close",
+    "yaw": -12,
+    "move": {
+     "dolly": 0.12,
+     "orbit": 6
+    }
+   },
+   "lines": [
+    {
+     "spk": "officer",
+     "text": "Some dude's been missing for *six hours.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "nod",
+     "who": "officer",
+     "t": [
+      0.2,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cold_outside",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "idle",
+     "eyes": "wide",
+     "mouth": "o"
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": 10,
+    "move": {
+     "dolly": 0.08
+    }
+   },
+   "motion": {
+    "type": "punch",
+    "shake": true
+   },
+   "lines": [
+    {
+     "spk": "kai",
+     "text": "Six hours? It's cold as fuck outside!"
+    }
+   ],
+   "anim": [
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "shrug",
+     "t": [
+      0,
+      0.3
+     ]
+    },
+    {
+     "do": "hop",
+     "who": "kai",
+     "t": [
+      0.05,
+      0.45
+     ]
+    },
+    {
+     "do": "shake_head",
+     "who": "kai",
+     "t": [
+      "end-1.4",
+      "end-0.3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lock_in",
+   "set": "street",
+   "set_extras": {
+    "flash_pools": [
+     [
+      0.3,
+      -1.4
+     ]
+    ]
+   },
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "idle",
+     "props": [
+      "flashlight"
+     ],
+     "brows": "angry"
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.4
+    ],
+    "framing": "medium",
+    "yaw": -15,
+    "move": {
+     "dolly": 0.45
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You grab a flashlight and immediately *lock in.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "hold",
+     "t": [
+      0.1,
+      0.5
+     ]
+    },
+    {
+     "do": "lean",
+     "who": "kai",
+     "deg": 8,
+     "t": [
+      0.5,
+      0.9
+     ]
+    },
+    {
+     "do": "sweep",
+     "who": "kai",
+     "t": [
+      1.0,
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bushes",
+   "set": "street",
+   "set_extras": {
+    "flash_pools": [
+     [
+      -2.8,
+      0.9
+     ]
+    ]
+   },
+   "chars": {
+    "kai": {
+     "pos": [
+      -2.4,
+      0.4
+     ],
+     "rot": 40,
+     "arms": "hold",
+     "props": [
+      "flashlight"
+     ],
+     "head": [
+      15,
+      0,
+      0
+     ],
+     "look": [
+      0,
+      -0.04
+     ],
+     "brows": "angry"
+    }
+   },
+   "cam": {
+    "target": [
+     -2.6,
+     0.6,
+     1.2
+    ],
+    "framing": "wide",
+    "yaw": 20,
+    "move": {
+     "follow": "kai",
+     "dolly": 0.05
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You're checking bushes, searching backyards, looking for clues like you're fucking *Batman.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "kai",
+     "from": [
+      -4.4,
+      0.6
+     ],
+     "to": [
+      -1.2,
+      0.6
+     ],
+     "t": [
+      0,
+      "end"
+     ]
+    },
+    {
+     "do": "sweep",
+     "who": "kai",
+     "t": [
+      0,
+      "end"
+     ]
+    },
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      15,
+      0,
+      30
+     ],
+     "t": [
+      0.6,
+      1.2
+     ]
+    },
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      15,
+      0,
+      -30
+     ],
+     "t": [
+      1.8,
+      2.4
+     ]
+    },
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      10,
+      0,
+      20
+     ],
+     "t": [
+      3.0,
+      3.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bench_can",
+   "set": "street",
+   "set_extras": {
+    "bench": [
+     0,
+     1.4,
+     true
+    ]
+   },
+   "chars": {},
+   "cam": {
+    "target": [
+     0.35,
+     1.35,
+     0.85
+    ],
+    "framing": "insert",
+    "yaw": 8,
+    "move": {
+     "dolly": 0.35,
+     "orbit": -12
+    }
+   },
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Eventually, you find a half-empty iced tea sitting on a bench."
+    }
+   ],
+   "anim": []
+  },
+  {
+   "id": "remember",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "look": [
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      10
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You literally remember leaving that there earlier."
+    }
+   ],
+   "anim": [
+    {
+     "do": "look",
+     "who": "kai",
+     "to": [
+      0.05,
+      0.0
+     ],
+     "t": [
+      0.2,
+      0.5
+     ]
+    },
+    {
+     "do": "look",
+     "who": "kai",
+     "to": [
+      -0.05,
+      0.0
+     ],
+     "t": [
+      1.2,
+      1.5
+     ]
+    },
+    {
+     "do": "look",
+     "who": "kai",
+     "to": [
+      0.0,
+      0.0
+     ],
+     "t": [
+      2.0,
+      2.3
+     ]
+    },
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      0,
+      6,
+      -10
+     ],
+     "t": [
+      1.2,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sip",
+   "set": "street",
+   "set_extras": {
+    "bench": [
+     0,
+     1.4,
+     false
+    ]
+   },
+   "chars": {
+    "kai": {
+     "pos": [
+      -1.6,
+      0.3
+     ],
+     "arms": "hold",
+     "props": [
+      "can"
+     ],
+     "eyes": "fried"
+    }
+   },
+   "cam": {
+    "target": [
+     0.2,
+     0.3,
+     1.4
+    ],
+    "framing": "medium",
+    "yaw": 12,
+    "move": {
+     "follow": "kai",
+     "dolly": 0.05
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "So you pick it up, take a sip, and *keep looking.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "kai",
+     "to": [
+      0.2,
+      0.4
+     ],
+     "t": [
+      0,
+      1.0
+     ],
+     "end_rot": 0
+    },
+    {
+     "do": "drink",
+     "who": "kai",
+     "t": [
+      1.1,
+      2.4
+     ]
+    },
+    {
+     "do": "walk",
+     "who": "kai",
+     "to": [
+      2.6,
+      0.2
+     ],
+     "t": [
+      2.5,
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poster",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "medium",
+    "move": {
+     "dolly": 0.08
+    }
+   },
+   "card": {
+    "type": "missing_poster",
+    "photo": {
+     "set": "street",
+     "chars": {
+      "kai": {
+       "pos": [
+        0,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "target": "kai",
+      "framing": "close"
+     }
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Then somebody hands you a picture of the *missing dude.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      14,
+      0,
+      0
+     ],
+     "t": [
+      0,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stare",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "look": [
+      0,
+      -0.04
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "extreme_close",
+    "move": {
+     "dolly": 0.3
+    }
+   },
+   "motion": {
+    "type": "push",
+    "amount": 0.12
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You stare at it for a solid ten seconds."
+    }
+   ],
+   "anim": [
+    {
+     "do": "look",
+     "who": "kai",
+     "to": [
+      0,
+      -0.05
+     ],
+     "t": [
+      0,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poster2",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "medium",
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "card": {
+    "type": "missing_poster",
+    "scale": 1.15,
+    "tilt": 3,
+    "tilt_end": 1,
+    "photo": {
+     "set": "street",
+     "chars": {
+      "kai": {
+       "pos": [
+        0,
+        0
+       ]
+      }
+     },
+     "cam": {
+      "target": "kai",
+      "framing": "close"
+     }
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You've *definitely* seen this motherfucker before."
+    }
+   ],
+   "anim": []
+  },
+  {
+   "id": "cant_remember",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "look": [
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": -10,
+    "move": {
+     "dolly": 0.1,
+     "orbit": -8
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You just can't remember where."
+    }
+   ],
+   "anim": [
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      -10,
+      8,
+      0
+     ],
+     "t": [
+      0,
+      0.6
+     ]
+    },
+    {
+     "do": "look",
+     "who": "kai",
+     "to": [
+      0.05,
+      0.05
+     ],
+     "t": [
+      0,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask_name",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      -0.75,
+      0
+     ],
+     "rot": 25
+    },
+    "officer": {
+     "pos": [
+      0.75,
+      0.2
+     ],
+     "rot": -25,
+     "props": [
+      "poster"
+     ],
+     "arms": "hold"
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.45
+    ],
+    "framing": "medium",
+    "yaw": 8,
+    "move": {
+     "orbit": 10,
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You ask what his name is."
+    }
+   ],
+   "anim": [
+    {
+     "do": "turn",
+     "who": "kai",
+     "to": 35,
+     "t": [
+      0,
+      0.4
+     ]
+    },
+    {
+     "do": "nod",
+     "who": "kai",
+     "t": [
+      0.4,
+      1.2
+     ]
+    },
+    {
+     "do": "head",
+     "who": "officer",
+     "rot": [
+      8,
+      0,
+      -12
+     ],
+     "t": [
+      0.6,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "officer_name",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      0,
+      0
+     ],
+     "look": [
+      -0.03,
+      0
+     ]
+    }
+   },
+   "cam": {
+    "target": "officer",
+    "framing": "close",
+    "yaw": -8,
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "officer",
+     "text": "Kai."
+    }
+   ],
+   "anim": [
+    {
+     "do": "nod",
+     "who": "officer",
+     "t": [
+      0,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "same_name",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "idle",
+     "mouth": "smile"
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "motion": {
+    "type": "punch"
+   },
+   "lines": [
+    {
+     "spk": "kai",
+     "text": "That's crazy. Same name as me!"
+    }
+   ],
+   "anim": [
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "shrug",
+     "t": [
+      0.1,
+      0.4
+     ]
+    },
+    {
+     "do": "hop",
+     "who": "kai",
+     "t": [
+      0.1,
+      0.5
+     ]
+    },
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "point",
+     "t": [
+      "end-1.0",
+      "end-0.7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "connection",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "head": [
+      0,
+      -5,
+      0
+     ],
+     "mouth": "flat"
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": 14,
+    "move": {
+     "dolly": 0.25,
+     "orbit": -10
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "At this point, you're starting to feel a *personal connection* to the case."
+    }
+   ],
+   "anim": [
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      5,
+      -8,
+      0
+     ],
+     "t": [
+      0,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "call_mom",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "idle",
+     "props": [
+      "phone"
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.45
+    ],
+    "framing": "medium",
+    "yaw": -12,
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You pull out your phone to call your mom, 'cause she knows everybody in the neighborhood."
+    }
+   ],
+   "anim": [
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "phone_ear",
+     "t": [
+      0.3,
+      0.9
+     ]
+    },
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      0,
+      -10,
+      0
+     ],
+     "t": [
+      0.6,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "missed_calls",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "medium",
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "card": {
+    "type": "phone_missed",
+    "who": "MOM",
+    "count": 47
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "*47 missed calls.*"
+    }
+   ],
+   "anim": []
+  },
+  {
+   "id": "officer_yells",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hold",
+     "props": [
+      "phone"
+     ],
+     "eyes": "wide",
+     "head": [
+      12,
+      0,
+      0
+     ],
+     "look": [
+      0,
+      -0.04
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.5
+    ],
+    "framing": "medium",
+    "yaw": 10,
+    "move": {
+     "dolly": 0.2
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Before you can call her back, an officer yells,"
+    }
+   ],
+   "anim": [
+    {
+     "do": "head",
+     "who": "officer",
+     "rot": [
+      -6,
+      0,
+      0
+     ],
+     "t": [
+      "end-0.8",
+      "end-0.5"
+     ]
+    },
+    {
+     "do": "look",
+     "who": "officer",
+     "to": [
+      0,
+      0
+     ],
+     "t": [
+      "end-0.8",
+      "end-0.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "location",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "shout",
+     "eyes": "wide"
+    }
+   },
+   "cam": {
+    "target": "officer",
+    "framing": "medium",
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "card": {
+    "type": "phone_map",
+    "label": "KAI",
+    "dot": [
+     330,
+     560
+    ]
+   },
+   "lines": [
+    {
+     "spk": "officer",
+     "text": "We got his *location!*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "hop",
+     "who": "officer",
+     "t": [
+      0,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tracked",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hold",
+     "props": [
+      "phone"
+     ],
+     "look": [
+      0,
+      -0.04
+     ],
+     "head": [
+      12,
+      0,
+      0
+     ]
+    }
+   },
+   "cam": {
+    "target": "officer",
+    "framing": "close",
+    "yaw": -10,
+    "move": {
+     "dolly": 0.12
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Apparently, they managed to track his phone."
+    }
+   ],
+   "anim": [
+    {
+     "do": "nod",
+     "who": "officer",
+     "t": [
+      0.3,
+      1.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "running",
+   "set": "street",
+   "set_extras": {
+    "flash_pools": [
+     [
+      -1.0,
+      -1.4
+     ],
+     [
+      1.8,
+      -1.6
+     ]
+    ]
+   },
+   "chars": {
+    "searcher": {
+     "pos": [
+      -2.2,
+      0.4
+     ],
+     "rot": -60,
+     "arms": "idle"
+    },
+    "officer": {
+     "pos": [
+      0.0,
+      0.2
+     ],
+     "rot": -60,
+     "arms": "idle"
+    },
+    "kai": {
+     "pos": [
+      2.0,
+      -0.2
+     ],
+     "rot": -60,
+     "arms": "idle"
+    },
+    "searcher2": {
+     "pos": [
+      -0.9,
+      1.2
+     ],
+     "rot": -60,
+     "arms": "idle"
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.2
+    ],
+    "framing": "wide",
+    "move": {
+     "truck": 2.5,
+     "handheld": 2.0
+    }
+   },
+   "motion": {
+    "type": "hold"
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Everybody starts running."
+    },
+    {
+     "spk": "narrator",
+     "text": "You start running *too.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "run",
+     "who": "searcher",
+     "from": [
+      -2.6,
+      0.4
+     ],
+     "to": [
+      4.5,
+      0.4
+     ],
+     "t": [
+      0,
+      "end"
+     ]
+    },
+    {
+     "do": "run",
+     "who": "officer",
+     "from": [
+      -1.6,
+      -0.2
+     ],
+     "to": [
+      5.6,
+      -0.2
+     ],
+     "t": [
+      0,
+      "end"
+     ]
+    },
+    {
+     "do": "run",
+     "who": "searcher2",
+     "from": [
+      -3.4,
+      1.2
+     ],
+     "to": [
+      3.8,
+      1.2
+     ],
+     "t": [
+      0,
+      "end"
+     ]
+    },
+    {
+     "do": "run",
+     "who": "kai",
+     "from": [
+      -6.0,
+      0.1
+     ],
+     "to": [
+      2.4,
+      0.1
+     ],
+     "t": [
+      "L1",
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "officer_stops",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      -0.6,
+      0
+     ],
+     "rot": 0
+    },
+    "kai": {
+     "pos": [
+      0.8,
+      0.5
+     ],
+     "rot": -15
+    }
+   },
+   "cam": {
+    "target": [
+     -0.1,
+     0.3,
+     1.4
+    ],
+    "framing": "medium",
+    "yaw": -20,
+    "move": {
+     "handheld": 1.5,
+     "dolly": 0.08
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "The officer stops."
+    }
+   ],
+   "anim": [
+    {
+     "do": "run",
+     "who": "officer",
+     "from": [
+      -2.6,
+      0
+     ],
+     "to": [
+      -0.6,
+      0
+     ],
+     "t": [
+      0,
+      "end-0.5"
+     ],
+     "end_rot": -10
+    },
+    {
+     "do": "run",
+     "who": "kai",
+     "from": [
+      -1.6,
+      1.4
+     ],
+     "to": [
+      0.9,
+      1.0
+     ],
+     "t": [
+      0.15,
+      "end"
+     ],
+     "end_rot": -15
+    }
+   ]
+  },
+  {
+   "id": "you_stop",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "eyes": "fried"
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "move": {
+     "handheld": 1.5
+    }
+   },
+   "motion": {
+    "type": "punch"
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "*You stop.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "run",
+     "who": "kai",
+     "from": [
+      -1.4,
+      0.4
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "t": [
+      0,
+      0.35
+     ],
+     "end_rot": 0
+    },
+    {
+     "do": "lean",
+     "who": "kai",
+     "deg": -6,
+     "t": [
+      0.35,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "backwards",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      -0.9,
+      0.4
+     ],
+     "rot": 10
+    },
+    "kai": {
+     "pos": [
+      0.9,
+      0.4
+     ],
+     "rot": -10
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0.4,
+     1.3
+    ],
+    "framing": "wide",
+    "move": {
+     "dolly": -0.05
+    }
+   },
+   "motion": {
+    "type": "pull",
+    "amount": 0.08
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "He starts walking backwards."
+    },
+    {
+     "spk": "narrator",
+     "text": "You start walking *backwards.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "officer",
+     "to": [
+      -0.9,
+      2.0
+     ],
+     "t": [
+      0.1,
+      "L1"
+     ],
+     "face": "keep"
+    },
+    {
+     "do": "walk",
+     "who": "kai",
+     "to": [
+      0.9,
+      2.0
+     ],
+     "t": [
+      "L1",
+      "end"
+     ],
+     "face": "keep"
+    }
+   ]
+  },
+  {
+   "id": "looks_down",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hold",
+     "props": [
+      "phone"
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "look": [
+      0,
+      -0.05
+     ]
+    }
+   },
+   "cam": {
+    "target": "officer",
+    "framing": "close",
+    "yaw": 8,
+    "dz": -0.15,
+    "move": {
+     "dolly": 0.08
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "He looks down at his screen."
+    }
+   ],
+   "anim": [
+    {
+     "do": "head",
+     "who": "officer",
+     "rot": [
+      22,
+      0,
+      0
+     ],
+     "t": [
+      0,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "looks_at_you",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      0,
+      0
+     ],
+     "look": [
+      0,
+      -0.05
+     ],
+     "head": [
+      20,
+      0,
+      0
+     ],
+     "arms": "hold",
+     "props": [
+      "phone"
+     ]
+    }
+   },
+   "cam": {
+    "target": "officer",
+    "framing": "close",
+    "move": {
+     "dolly": 0.3
+    }
+   },
+   "motion": {
+    "type": "push",
+    "amount": 0.12
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Then he looks at you."
+    }
+   ],
+   "anim": [
+    {
+     "do": "head",
+     "who": "officer",
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "t": [
+      0.2,
+      0.6
+     ]
+    },
+    {
+     "do": "look",
+     "who": "officer",
+     "to": [
+      0,
+      0
+     ],
+     "t": [
+      0.2,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "are_you_kai",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      0,
+      0
+     ],
+     "eyes": "wide",
+     "brows": "angry"
+    }
+   },
+   "cam": {
+    "target": "officer",
+    "framing": "close",
+    "move": {
+     "dolly": 0.18
+    }
+   },
+   "motion": {
+    "type": "punch",
+    "shake": true
+   },
+   "lines": [
+    {
+     "spk": "officer",
+     "text": "Are you fucking *Kai?*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "lean",
+     "who": "officer",
+     "deg": 6,
+     "t": [
+      0,
+      0.25
+     ]
+    },
+    {
+     "do": "arms",
+     "who": "officer",
+     "pose": "point",
+     "t": [
+      0,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hood",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "idle",
+     "head": [
+      -6,
+      0,
+      0
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": -8,
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You slowly take off your hood."
+    }
+   ],
+   "anim": [
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "hands_head",
+     "t": [
+      0,
+      0.6
+     ]
+    },
+    {
+     "do": "hood_off",
+     "who": "kai",
+     "t": [
+      0.7,
+      1.5
+     ]
+    },
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "idle",
+     "t": [
+      1.5,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yeah_why",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "hood_up": false
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "move": {
+     "dolly": 0.08
+    }
+   },
+   "lines": [
+    {
+     "spk": "kai",
+     "text": "Yeah... why?"
+    }
+   ],
+   "anim": [
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "shrug",
+     "t": [
+      0.4,
+      0.8
+     ]
+    },
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      0,
+      8,
+      0
+     ],
+     "t": [
+      0.3,
+      0.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mom_arrives",
+   "set": "street",
+   "set_extras": {
+    "flash_pools": [
+     [
+      0.2,
+      -1.3
+     ]
+    ]
+   },
+   "chars": {
+    "kai": {
+     "pos": [
+      -0.55,
+      0
+     ],
+     "hood_up": false,
+     "rot": 20
+    },
+    "mom": {
+     "pos": [
+      5.0,
+      -0.3
+     ],
+     "rot": -30,
+     "arms": "idle",
+     "eyes": "closed",
+     "mouth": "o"
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.3
+    ],
+    "framing": "wide",
+    "move": {
+     "dolly": 0.12,
+     "orbit": -6
+    }
+   },
+   "motion": {
+    "type": "push",
+    "amount": 0.08
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Your mom comes sprinting out of nowhere, crying, hugging you,"
+    },
+    {
+     "spk": "narrator",
+     "text": "asking where the fuck you've been for the past *six hours.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "run",
+     "who": "mom",
+     "to": [
+      0.55,
+      -0.1
+     ],
+     "t": [
+      0,
+      1.1
+     ],
+     "end_rot": -50
+    },
+    {
+     "do": "arms",
+     "who": "mom",
+     "pose": "hug",
+     "t": [
+      1.0,
+      1.3
+     ]
+    },
+    {
+     "do": "hop",
+     "who": "mom",
+     "t": [
+      1.3,
+      1.7
+     ]
+    },
+    {
+     "do": "shake_head",
+     "who": "mom",
+     "t": [
+      "L1",
+      "L1+1.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dead_eyes",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "hood_up": false
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "extreme_close",
+    "move": {
+     "dolly": 0.3,
+     "handheld": 0.4
+    }
+   },
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You look her dead in the eyes."
+    }
+   ],
+   "anim": [
+    {
+     "do": "look",
+     "who": "kai",
+     "to": [
+      0,
+      0
+     ],
+     "t": [
+      0,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "punchline",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "hood_up": false,
+     "arms": "idle"
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": 6,
+    "move": {
+     "dolly": 0.12
+    }
+   },
+   "lines": [
+    {
+     "spk": "kai",
+     "text": "Mom, I've been out here looking for this motherfucker for like *forty minutes.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "shrug",
+     "t": [
+      "end-1.8",
+      "end-1.4"
+     ]
+    },
+    {
+     "do": "shake_head",
+     "who": "kai",
+     "t": [
+      0.4,
+      1.4
+     ]
+    }
+   ]
+  }
+ ]
 }

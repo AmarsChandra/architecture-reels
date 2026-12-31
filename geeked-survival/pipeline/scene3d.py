@@ -129,118 +129,129 @@ def text3d(s, loc, size, mat, parent=None, rot=(math.pi / 2, 0, 0), extrude=0.02
 SKINS = {"tan": "#C8875A", "light": "#E8B48F", "brown": "#8A5232", "deep": "#5E3722"}
 
 
+ARM_PRESETS = {  # shoulder pivot rotations (deg) for L and R arms
+    "idle": {"L": (0, -12, 0), "R": (0, 12, 0)},
+    "hold": {"L": (0, -12, 0), "R": (-70, 10, 0)},      # right forearm forward with prop
+    "hold2": {"L": (-70, -10, 0), "R": (-70, 10, 0)},   # both hands forward
+    "phone_ear": {"L": (0, -12, 0), "R": (-150, 35, 0)},
+    "drink": {"L": (0, -12, 0), "R": (-140, 25, 0)},
+    "shrug": {"L": (0, -55, 0), "R": (0, 55, 0)},
+    "shout": {"L": (0, -70, 0), "R": (0, 70, 0)},
+    "point": {"L": (0, -12, 0), "R": (-85, 0, 0)},
+    "run": {"L": (-50, -15, 0), "R": (40, 15, 0)},
+    "hug": {"L": (-80, 40, 0), "R": (-80, -40, 0)},
+    "hands_head": {"L": (-150, -60, 0), "R": (-150, 60, 0)},
+    "wave": {"L": (0, -12, 0), "R": (-20, 150, 0)},
+}
+
+
 def build_character(spec, loc=(0, 0, 0), rot_deg=0, pose=None, mouth_open=False):
-    """spec: dict from the story's "cast" block; pose: per-shot overrides."""
+    """Builds a rigged clay character. Returns a dict of handles that anim.py moves:
+    root (feet), body (hips pivot), legs L/R, arms L/R (shoulder pivots), head, eye_look[2],
+    blink[2], mouth_open / mouth_closed groups, hood / dreads_back groups."""
     pose = dict(pose or {})
-    root = empty("char", loc, rot=(0, 0, math.radians(rot_deg)))
+    root = empty("char", (0, 0, 0))
     skin = clay("skin", hexrgb(SKINS.get(spec.get("skin", "tan"), spec.get("skin", "#C8875A"))), 0.5)
     top = clay("top", hexrgb(spec.get("top", "#2F8F83")), 0.7)
     pants = clay("pants", hexrgb(spec.get("pants", "#3A3F5C")), 0.7)
     shoe = clay("shoe", hexrgb("#F2F0EA"), 0.6)
     hairc = clay("hair", hexrgb(spec.get("hair_color", "#2A1A14")), 0.6)
     dark = clay("dark", hexrgb("#1B1414"), 0.4)
+    rig = {"root": root, "spec": spec}
 
-    # legs + shoes
-    for sx in (-1, 1):
-        cyl((0.17 * sx, 0, 0.32), 0.15, 0.5, pants, root)
-        sphere((0.17 * sx, -0.06, 0.07), (0.17, 0.24, 0.1), shoe, root)
-    # torso (hoodie) - rounded, slightly pear shaped
-    sphere((0, 0, 0.82), (0.46, 0.36, 0.42), top, root)
-    cyl((0, 0, 0.6), 0.42, 0.22, top, root, bevel=0.1)  # hem
-    # hoodie strings / police badge etc.
+    # legs: pivots at the hips, swing about X for walking
+    rig["legs"] = {}
+    for side, sx in (("L", 1), ("R", -1)):
+        lp = empty("leg" + side, (0.17 * sx, 0, 0.57), root)
+        cyl((0, 0, -0.25), 0.15, 0.5, pants, lp)
+        sphere((0, -0.06, -0.5), (0.17, 0.24, 0.1), shoe, lp)
+        rig["legs"][side] = lp
+
+    body = empty("body", (0, 0, 0.57), root)
+    rig["body"] = body
+    sphere((0, 0, 0.25), (0.46, 0.36, 0.42), top, body)
+    cyl((0, 0, 0.03), 0.42, 0.22, top, body, bevel=0.1)  # hem
     if spec.get("hoodie_strings", True) and spec.get("outfit") != "police":
         w = clay("string", hexrgb("#EDEDED"), 0.5)
         for sx in (-1, 1):
-            tube([(0.07 * sx, -0.33, 1.12), (0.08 * sx, -0.36, 0.95), (0.08 * sx, -0.35, 0.86)], 0.018, w, root)
+            tube([(0.07 * sx, -0.33, 0.55), (0.08 * sx, -0.36, 0.38), (0.08 * sx, -0.35, 0.29)], 0.018, w, body)
     if spec.get("outfit") == "police":
         badge = clay("badge", hexrgb("#F4F1E6"), 0.5)
-        box((0.17, -0.355, 0.95), (0.16, 0.03, 0.08), badge, root, bevel=0.01)
-        text3d("POLICE", (0.17, -0.375, 0.95), 0.032, dark, root, extrude=0.002)
-        box((0, -0.34, 0.68), (0.22, 0.04, 0.1), clay("belt", hexrgb("#4C2E7A")), root, bevel=0.02)
+        box((0.17, -0.355, 0.38), (0.16, 0.03, 0.08), badge, body, bevel=0.01)
+        text3d("POLICE", (0.17, -0.375, 0.38), 0.032, dark, body, extrude=0.002)
+        box((0, -0.34, 0.11), (0.22, 0.04, 0.1), clay("belt", hexrgb("#4C2E7A")), body, bevel=0.02)
 
-    # arms: pivot empties at shoulders; arm hangs along -Z of pivot
-    arms = {}
-    arm_pose = pose.get("arms", "idle")
-    presets = {
-        "idle": {"L": (0, -12, 0), "R": (0, 12, 0)},
-        "hold": {"L": (0, -12, 0), "R": (-70, 10, 0)},      # right forearm forward with prop
-        "hold2": {"L": (-70, -10, 0), "R": (-70, 10, 0)},   # both hands forward
-        "phone_ear": {"L": (0, -12, 0), "R": (-150, 35, 0)},
-        "shrug": {"L": (0, -55, 0), "R": (0, 55, 0)},
-        "shout": {"L": (0, -70, 0), "R": (0, 70, 0)},
-        "point": {"L": (0, -12, 0), "R": (-85, 0, 0)},
-        "run": {"L": (-50, -15, 0), "R": (40, 15, 0)},
-        "hug": {"L": (-80, 40, 0), "R": (-80, -40, 0)},
-    }
+    rig["arms"] = {}
     for side, sx in (("L", 1), ("R", -1)):
-        rx, ry, rz = presets.get(arm_pose, presets["idle"])[side]
-        piv = empty("arm" + side, (0.43 * sx, 0, 1.08), root,
-                    rot=(math.radians(rx), math.radians(ry), math.radians(rz)))
+        piv = empty("arm" + side, (0.43 * sx, 0, 0.51), body)
         tube([(0, 0, 0), (0.02 * sx, 0, -0.22), (0.03 * sx, 0, -0.42)], 0.1, top, piv)
         hand = sphere((0.03 * sx, 0, -0.5), 0.1, skin, piv)
-        arms[side] = (piv, hand)
+        rig["arms"][side] = (piv, hand)
 
-    # head group (can tilt / turn)
-    hp = pose.get("head", (0, 0, 0))  # pitch, roll, yaw (deg)
-    head = empty("head", (0, 0, 1.25), root, rot=tuple(math.radians(a) for a in hp))
+    head = empty("head", (0, 0, 0.68), body)
+    rig["head"] = head
     R = 0.58
     sphere((0, 0, 0.5), (R, R * 0.95, R * 0.98), skin, head)
     sphere((0, -0.56, 0.42), (0.085, 0.07, 0.07), skin, head)  # nose
     for sx in (-1, 1):
         sphere((0.57 * sx, 0, 0.47), (0.07, 0.05, 0.1), skin, head)  # ears
 
-    # eyes
     eyes = pose.get("eyes", spec.get("eyes", "normal"))  # normal | fried | wide | closed
-    look = pose.get("look", (0, 0))  # iris offset x, z
     white = clay("eyewhite", hexrgb("#FBF7F2") if eyes != "fried" else hexrgb("#F6D8D3"), 0.25)
     rim = clay("eyerim", hexrgb("#E0727A"), 0.5)
     iris = clay("iris", hexrgb(spec.get("iris", "#3B2418")), 0.2)
     shine = clay("shine", (1, 1, 1), 0.1, emit=2.0)
-    lidm = skin
+    rig["eye_look"], rig["blink"] = [], []
     for sx in (-1, 1):
         ex, ez = 0.21 * sx, 0.58
         if eyes == "fried":
             sphere((ex, -0.47, ez - 0.01), (0.175, 0.1, 0.15), rim, head)
         sphere((ex, -0.49, ez), (0.15, 0.09, 0.15 if eyes != "wide" else 0.17), white, head)
+        look = empty("look", (ex, 0, ez), head)
         if eyes != "closed":
-            sphere((ex + look[0], -0.565, ez - 0.02 + look[1]), (0.065, 0.03, 0.075), iris, head)
-            sphere((ex + look[0] + 0.025, -0.585, ez + 0.015 + look[1]), 0.018, shine, head)
-        if eyes in ("fried", "closed"):
-            # heavy upper lid covering half the eye -> sleepy / "fried" look
-            if eyes == "fried":
-                sphere((ex, -0.505, ez + 0.07), (0.165, 0.1, 0.12), lidm, head)
-            else:  # fully closed: lid covers the whole eye, with a lash line
-                sphere((ex, -0.5, ez), (0.165, 0.1, 0.165), lidm, head)
-                tube([(ex - 0.13, -0.6, ez - 0.01), (ex, -0.615, ez - 0.04), (ex + 0.13, -0.6, ez - 0.01)],
-                     0.014, dark, head)
-            if eyes == "fried":
-                tube([(ex - 0.15, -0.585, ez + 0.03), (ex, -0.61, ez + 0.01), (ex + 0.15, -0.585, ez + 0.03)],
-                     0.012, clay("lidline", hexrgb("#7A3B2A")), head)
+            sphere((0, -0.565, -0.02), (0.065, 0.03, 0.075), iris, look)
+            sphere((0.025, -0.585, 0.015), 0.018, shine, look)
+        rig["eye_look"].append(look)
+        if eyes == "fried":
+            sphere((ex, -0.505, ez + 0.07), (0.165, 0.1, 0.12), skin, head)
+            tube([(ex - 0.15, -0.585, ez + 0.03), (ex, -0.61, ez + 0.01), (ex + 0.15, -0.585, ez + 0.03)],
+                 0.012, clay("lidline", hexrgb("#7A3B2A")), head)
+        elif eyes == "closed":
+            sphere((ex, -0.5, ez), (0.165, 0.1, 0.165), skin, head)
+            tube([(ex - 0.13, -0.6, ez - 0.01), (ex, -0.615, ez - 0.04), (ex + 0.13, -0.6, ez - 0.01)],
+                 0.014, dark, head)
+        # blink lid: pivot at the top of the eye, scaled in Z from ~0 (open) to 1 (closed)
+        bl = empty("blink", (ex, -0.505, ez + 0.17), head)
+        sphere((0, 0, -0.17), (0.168, 0.1, 0.168), skin, bl)
+        bl.scale = (1, 1, 0.001)
+        rig["blink"].append(bl)
         brow = pose.get("brows", spec.get("brows"))
         if brow:
             tilt = {"angry": 0.06, "worried": -0.05, "flat": 0.0}.get(brow, 0)
             tube([(ex - 0.12 * sx, -0.52, ez + 0.22 + tilt), (ex + 0.1 * sx, -0.52, ez + 0.2 - tilt)],
                  0.035, hairc, head)
 
-    # mouth
+    # mouth: an "open" group scaled by speech volume, and the resting mouth shape
+    mo = empty("mouth_open", (0, -0.535, 0.2), head)
+    sphere((0, 0, 0), (0.075, 0.04, 0.06), clay("mouth", hexrgb("#4A1A1E"), 0.4), mo)
+    sphere((0, -0.01, -0.03), (0.045, 0.03, 0.022), clay("tongue", hexrgb("#E2747C"), 0.4), mo)
+    mo.scale = (1, 1, 0.001)
+    mc = empty("mouth_closed", (0, 0, 0), head)
     mood = pose.get("mouth", "flat")
-    if mouth_open:
-        sphere((0, -0.535, 0.2), (0.075, 0.04, 0.06), clay("mouth", hexrgb("#4A1A1E"), 0.4), head)
-        sphere((0, -0.545, 0.17), (0.045, 0.03, 0.022), clay("tongue", hexrgb("#E2747C"), 0.4), head)
+    if mood == "smile":
+        tube([(-0.09, -0.545, 0.22), (0, -0.565, 0.18), (0.09, -0.545, 0.22)], 0.016, dark, mc)
+    elif mood == "o":
+        sphere((0, -0.54, 0.2), (0.04, 0.03, 0.045), clay("mouth", hexrgb("#4A1A1E"), 0.4), mc)
     else:
-        if mood == "smile":
-            tube([(-0.09, -0.545, 0.22), (0, -0.565, 0.18), (0.09, -0.545, 0.22)], 0.016, dark, head)
-        elif mood == "o":
-            sphere((0, -0.54, 0.2), (0.04, 0.03, 0.045), clay("mouth", hexrgb("#4A1A1E"), 0.4), head)
-        else:
-            tube([(-0.06, -0.55, 0.2), (0, -0.555, 0.195), (0.06, -0.55, 0.2)], 0.015, dark, head)
+        tube([(-0.06, -0.55, 0.2), (0, -0.555, 0.195), (0.06, -0.55, 0.2)], 0.015, dark, mc)
+    rig["mouth_open"], rig["mouth_closed"] = mo, mc
+    if mouth_open:
+        mo.scale = (1, 1, 1)
+        mc.scale = (0.001,) * 3
 
-    # facial hair
     if spec.get("mustache"):
         for sx in (-1, 1):
             tube([(0.0, -0.585, 0.33), (0.09 * sx, -0.57, 0.31), (0.15 * sx, -0.54, 0.26)], 0.035, hairc, head)
-
-    # glasses
     if spec.get("glasses"):
         gm = clay("glasses", hexrgb("#2B2B2B"), 0.3)
         for sx in (-1, 1):
@@ -249,14 +260,15 @@ def build_character(spec, loc=(0, 0, 0), rot_deg=0, pose=None, mouth_open=False)
             _finish(bpy.context.object, gm, head)
         tube([(-0.07, -0.61, 0.6), (0.07, -0.61, 0.6)], 0.015, gm, head)
 
-    # hair / headwear
     hs = spec.get("hair", "short")
     hood_up = pose.get("hood_up", spec.get("hood_up", False))
-    if hood_up:
-        sphere((0, 0.25, 0.6), (0.7, 0.66, 0.74), top, head)  # shell behind the face
-        bpy.ops.mesh.primitive_torus_add(location=(0, -0.3, 0.56), rotation=(math.radians(80), 0, 0),
-                                         major_radius=0.58, minor_radius=0.09)
-        _finish(bpy.context.object, top, head)  # hood rim around the face
+    hood = empty("hood", (0, 0, 0), head)
+    sphere((0, 0.25, 0.6), (0.7, 0.66, 0.74), top, hood)  # shell behind the face
+    bpy.ops.mesh.primitive_torus_add(location=(0, -0.3, 0.56), rotation=(math.radians(80), 0, 0),
+                                     major_radius=0.58, minor_radius=0.09)
+    _finish(bpy.context.object, top, hood)  # rim around the face
+    dreads_back = empty("dreads_back", (0, 0, 0), head)
+    rig["hood"], rig["dreads_back"] = hood, dreads_back
     if hs == "dreads":
         sphere((0, 0.04, 0.66), (0.6, 0.58, 0.48), hairc, head)
         import random
@@ -276,9 +288,7 @@ def build_character(spec, loc=(0, 0, 0), rot_deg=0, pose=None, mouth_open=False)
                    (x0 * out, y0 * out - (0.05 if front else 0), z0 - 0.05),
                    (x0 * (out + 0.05), y0 * (out + 0.05) - (0.12 if front else 0), z0 - ln * 0.6),
                    (x0 * (out + 0.02), y0 * (out + 0.02) - (0.12 if front else 0), z0 - ln)]
-            if hood_up and not front:
-                continue
-            tube(pts, 0.06, hairc, head)
+            tube(pts, 0.06, hairc, head if front else dreads_back)
     elif hs == "bun":
         sphere((0, 0.04, 0.62), (0.61, 0.6, 0.5), hairc, head)
         sphere((0, 0.15, 1.1), 0.22, hairc, head)
@@ -300,11 +310,27 @@ def build_character(spec, loc=(0, 0, 0), rot_deg=0, pose=None, mouth_open=False)
         sphere((0, 0.02, 1.08), (0.66, 0.66, 0.16), navy, head)
         sphere((0, -0.45, 0.88), (0.42, 0.28, 0.05), clay("brim", hexrgb("#1D2550"), 0.4), head)
         sphere((0, -0.6, 1.02), 0.06, clay("gold", hexrgb("#E9B84A"), 0.3), head)
+    if hood_up:
+        dreads_back.scale = (0.001,) * 3
+    else:
+        hood.scale = (0.001,) * 3
 
-    # props in right hand
     for prop in pose.get("props", []):
-        _attach_prop(prop, arms["R"][1] if prop != "can_L" else arms["L"][1], root)
-    return root
+        _attach_prop(prop, rig["arms"]["R"][1] if prop != "can_L" else rig["arms"]["L"][1], root)
+
+    # static pose (anim.py overrides these per frame)
+    arm_pose = ARM_PRESETS.get(pose.get("arms", "idle"), ARM_PRESETS["idle"])
+    for side in ("L", "R"):
+        rig["arms"][side][0].rotation_euler = tuple(math.radians(a) for a in arm_pose[side])
+    head.rotation_euler = tuple(math.radians(a) for a in pose.get("head", (0, 0, 0)))
+    lk = pose.get("look", (0, 0))
+    for e in rig["eye_look"]:
+        e.location.x += lk[0]
+        e.location.z += lk[1]
+    root.location = loc
+    root.rotation_euler = (0, 0, math.radians(rot_deg))
+    rig["rest_look"] = [(e.location.x, e.location.z) for e in rig["eye_look"]]
+    return rig
 
 
 def _attach_prop(prop, hand, root):
@@ -490,8 +516,8 @@ def render_shot(shot, cast, out_path, mouth_open_for=None, res=(720, 1280), samp
         spec = dict(cast[inst.get("as", name)])
         x, y = inst.get("pos", (0, 0))
         s = spec.get("scale", 1.0)
-        ob = build_character(spec, (x, y, 0), inst.get("rot", 0), inst, mouth_open=(mouth_open_for == name))
-        ob.scale = (s, s, s)
+        rig = build_character(spec, (x, y, 0), inst.get("rot", 0), inst, mouth_open=(mouth_open_for == name))
+        rig["root"].scale = (s, s, s)
         positions[name] = (x, y, 1.85 * s)
     for p in shot.get("props", []):
         if p["type"] == "can":
