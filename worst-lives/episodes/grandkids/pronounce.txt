@@ -1,0 +1,4 @@
+# Per-episode pronunciation fixes
+bow = bˈaʊ              # bowing down, not a bow and arrow
+Guo = ɡwˈɔ              # gwaw
+Ziyi = zˌʌjˈiː          # zuh-yee
