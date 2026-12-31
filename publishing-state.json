@@ -311,8 +311,9 @@
       "publish_at": "2027-01-03T14:00:00Z",
       "size": 12525849,
       "source_commit": "aec48c4661bd52c20d0343260c11cde0e718fcc1",
-      "status": "uploading",
-      "title": "Aaron Neville \u2014 Tell It Like It Is"
+      "status": "uploaded",
+      "title": "Aaron Neville \u2014 Tell It Like It Is",
+      "video_id": "QkTvmuObfdw"
     }
   },
   "version": 1
