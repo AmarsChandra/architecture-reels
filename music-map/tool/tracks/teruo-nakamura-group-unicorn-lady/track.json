@@ -1,0 +1,23 @@
+{
+  "title": "Unicorn Lady",
+  "artist": "Teruo Nakamura Group",
+  "label": "Three Blind Mice",
+  "year": "1973",
+  "genre": "Jazz",
+  "country": "Japan",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4416508021",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "1973-09-26",
+  "target": [
+    6776,
+    948
+  ]
+}
