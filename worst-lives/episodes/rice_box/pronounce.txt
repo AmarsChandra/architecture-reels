@@ -1,0 +1,3 @@
+# Per-episode pronunciation fixes
+Sado = sˈɑːdoʊ          # sah-doh
+live = lˈɪv              # let my dad live (verb), not "live TV"
