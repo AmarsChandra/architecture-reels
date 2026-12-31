@@ -1,0 +1,23 @@
+{
+  "title": "Gole Yakh",
+  "artist": "Kourosh Yaghmaei",
+  "label": "Ahang-e Rooz",
+  "year": "1973",
+  "genre": "Psychedelic",
+  "country": "Iran",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4167564662",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2026-07-24",
+  "target": [
+    7735,
+    3617
+  ]
+}
