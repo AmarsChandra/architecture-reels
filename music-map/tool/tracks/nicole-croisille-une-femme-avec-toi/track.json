@@ -1,0 +1,23 @@
+{
+  "title": "Une femme avec toi",
+  "artist": "Nicole Croisille",
+  "label": "Disques Flarenasch",
+  "year": "1975",
+  "genre": "Yé-yé",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3869281561",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2013-08-05",
+  "target": [
+    1866,
+    1963
+  ]
+}
