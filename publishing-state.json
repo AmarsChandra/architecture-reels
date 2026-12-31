@@ -135,8 +135,9 @@
       "publish_at": "2027-01-03T14:00:00Z",
       "size": 29388582,
       "source_commit": "aec48c4661bd52c20d0343260c11cde0e718fcc1",
-      "status": "uploading",
-      "title": "A\u00eft Benhaddou"
+      "status": "uploaded",
+      "title": "A\u00eft Benhaddou",
+      "video_id": "7sU8Jx7Hfl0"
     },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
