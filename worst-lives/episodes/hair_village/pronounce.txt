@@ -1,0 +1,4 @@
+# Per-episode pronunciation fixes
+bows = bˈaʊz            # as in bowing down, not a bow tie
+tears = tˈɪɹz           # crying tears
+Meriah = mˈɛɹiə         # MEH-ree-ah (Kui word for the sacrificial victim)
