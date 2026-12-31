@@ -157,6 +157,14 @@ Single frames: `cd engine && node render.js ../episodes/<name> --still 12.5,30`.
 ### Step 6: Post
 Use the caption template from §1 and the first ~1.5 s hook image as the cover frame. Use 5 hashtags: `#history #darkhistory #worstlives #<country> #storytime`.
 
+### Automatic YouTube publishing
+
+Finished episodes are published to [@WorstLives](https://www.youtube.com/@WorstLives) (`UCBy3oc4xmhHz0lakcASXKEQ`) by the repository's existing GitHub Actions publisher. It reads this **`worst-lives` branch** daily and fills three release slots per day: **09:00, 14:00, and 19:00 America/New_York**. The laptop can be off. Publishing code, channel configuration, and the scheduled workflow remain on the default `claude/reels-factory` branch.
+
+For every finished `episodes/<episode>/<episode>.mp4`, also commit `episodes/<episode>/<episode>.caption.txt` to this branch. Put the YouTube title on the first line, a blank line next, then the post caption and five hashtags from the template above. The entire caption file is used as the description. For example, `episodes/tree_eater/tree_eater.caption.txt` starts with `The Tree Eater`.
+
+Only final MP4s matching their episode directory name are eligible. Intermediate renders, build outputs, and episodes without a post-caption file are skipped. Each run pins the branch commit before reading captions or video bytes. Upload IDs and publication times are appended to the existing `youtube-publishing-state` ledger, so branch advances and rerenders of the same episode do not repost it. Do not reset that history. Three daily posts require enough finished, captioned episodes; a short queue is not filled with duplicate uploads.
+
 ---
 
 ## 3. Voice options
