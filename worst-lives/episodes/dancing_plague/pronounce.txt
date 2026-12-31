@@ -1,0 +1,3 @@
+# Per-episode pronunciation fixes
+Troffea = tɹˈɑːfeɪə     # TROF-ay-uh
+Frau = fɹˈaʊ
