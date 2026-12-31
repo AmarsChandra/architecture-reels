@@ -1,0 +1,3 @@
+# Per-episode pronunciation fixes
+Malloy = məlˈɔɪ          # muh-LOY
+Durable = dˈʊɹəbəl
