@@ -1,0 +1,3 @@
+# Per-episode pronunciation fixes
+lives = lˈaɪvz          # worst lives (noun)
+Minimus = mˈɪnɪməs      # Lord Minimus
