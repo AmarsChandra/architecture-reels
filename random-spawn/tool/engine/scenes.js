@@ -38,9 +38,10 @@ function title(l1, l2, o = {}) {
 }
 const villageBG = (o = {}) => {
   const night = o.night || 0;
-  let s = skyGrad(mixHex('#a9bccb', '#0f1626', night), mixHex('#dfe4e2', '#2a3346', night));
+  let s = skyGrad(mixHex('#9fb9c6', '#0f1626', night), mixHex('#e4e8e2', '#2a3346', night));
+  if (night < .5) s += clouds(140, 6);
   if (night > .5) s += stars(70, 4, night);
-  s += mountains(900, { color: mixHex('#8b9198', '#2c3340', night), snow: mixHex('#f1f3f4', '#9aa3b0', night), h: 560, seed: 11 });
+  s += B(mountains(900, { color: mixHex('#8b9198', '#2c3340', night), snow: mixHex('#f1f3f4', '#9aa3b0', night), h: 560, seed: 11 }), 3);
   s += mountains(1050, { color: mixHex('#5f7a62', '#1b2a22', night), snow: mixHex('#e3e8e2', '#55625a', night), h: 280, n: 5, seed: 5 });
   s += rect(-300, 1150, W + 600, 900, mixHex('#6f8a52', '#1c2618', night), { stroke: false });
   s += path('M 420 2000 C 470 1600 560 1400 540 1150 L 600 1150 C 640 1400 700 1600 760 2000 Z', mixHex('#c2ad86', '#3a3428', night), { sw: 5 });
@@ -193,7 +194,7 @@ const SCENES = {
     return { svg: s, cam: { z0: 1.0, z1: 1.12, cy: 900 }, shake: 4 };
   },
   teen(u, d) {
-    let s = skyGrad('#e9b57a', '#f4dcaa') + circ(820, 520, 110, '#fff2c8', { stroke: false }) + glow(820, 520, 400, '#fff2c8', .5);
+    let s = skyGrad('#e0b07e', '#f0d9ad') + clouds(160, 5, '#fbe8cc', .7) + circ(820, 520, 110, '#fff2c8', { stroke: false }) + glow(820, 520, 400, '#fff2c8', .5);
     s += mountains(1000, { color: '#9a8a7a', snow: '#f5ebde', h: 400, seed: 21 }) + rect(-300, 1000, W + 600, 1000, '#9a8a4a', { stroke: false });
     s += teenP({ blink: blinkAt(u, [.9]) });
     return { svg: s, cam: { z0: 1.0, z1: 1.08, cy: 900 } };
@@ -243,7 +244,7 @@ const SCENES = {
     const r = rnd(4);
     for (let i = 0; i < 40; i++) s += circ(r() * W, r() * H, 30 + r() * 30, '#4b6038', { stroke: false });
     s += path('M 540 -200 C 500 500 620 900 540 2200', 'none', { stroke: '#b9a57e', sw: 50 });
-    for (const [x, y, rot] of [[330, 700, 8], [760, 760, -6], [300, 1100, -4], [790, 1180, 5], [520, 1450, 2], [350, 1500, 10], [740, 1520, -9]]) s += g(ell(8, 10, 92, 70, '#000', { stroke: false, op: .25 }) + rect(-80, -60, 160, 120, '#9a4030') + path('M -80 -60 L -35 0 L 35 0 L 80 -60 M -80 60 L -35 0 M 35 0 L 80 60', 'none', { sw: 5 }) + path('M -80 -60 L -35 0 L 35 0 L 80 -60 Z', '#b3503c', { sw: 5 }), `translate(${x},${y}) rotate(${rot})`);
+    for (const [x, y, rot] of [[330, 700, 8], [760, 760, -6], [300, 1100, -4], [790, 1180, 5], [520, 1450, 2], [350, 1500, 10], [740, 1520, -9]]) s += g(rect(-72, -52, 160, 120, '#000', { stroke: false, op: .25 }) + rect(-80, -60, 160, 60, '#8a5444', { sw: 6 }) + rect(-80, 0, 160, 60, '#5e382e', { sw: 6 }) + rect(30, -48, 22, 22, '#6a5a50', { sw: 4 }) + thin('M -64 -40 L 64 -40 M -64 -20 L 64 -20 M -64 20 L 64 20 M -64 40 L 64 40', '#000', 2.5, .3), `translate(${x},${y}) rotate(${rot})`);
     const per = 2 * (720 + 1250);
     const k = ease(u / Math.min(d, 1.6));
     s += `<rect x="180" y="480" width="720" height="1250" rx="60" fill="none" stroke="#1a1410" stroke-width="16" stroke-dasharray="${per * k} ${per}"/>`;
@@ -251,7 +252,7 @@ const SCENES = {
     return { svg: s, cam: { z0: 1.45, z1: 1.0 } };
   },
   wire(u, d) {
-    let s = skyGrad('#3a4458', '#7d8796') + mountains(1100, { color: '#4a5262', snow: '#c9ced6', h: 500, seed: 31 });
+    let s = skyGrad('#3a4458', '#7d8796') + clouds(200, 6, '#9aa4b2', .5) + mountains(1100, { color: '#4a5262', snow: '#c9ced6', h: 500, seed: 31 });
     s += rect(-300, 1100, W + 600, 900, '#2e3528', { stroke: false });
     const sway = Math.sin(u * 2) * 8;
     for (let k = 0; k < 4; k++) {
@@ -312,12 +313,12 @@ const SCENES = {
     return { svg: s, cam: { z0: 1.0, z1: 1.14, cy: 900 } };
   },
   adult(u, d) {
-    let s = tiles('#b7b2a2', '#9a9584');
+    let s = tiles() + tint('#000', .25) + spot(540, 700, 800, '#f0dcc0', .3);
     s += adultP({ blink: blinkAt(u, [.8]) });
     return { svg: s, cam: { z0: 1.0, z1: 1.06, cy: 900 } };
   },
   kitchen(u, d) {
-    let s = tiles('#b7b2a2', '#9a9584', -200, 1250) + rect(-300, 1250, W + 600, 900, '#6a5440', { stroke: false });
+    let s = tiles(undefined, undefined, -200, 1250) + tint('#000', .2) + rect(-300, 1250, W + 600, 900, '#6a5440', { stroke: false });
     s += rect(80, 260, 300, 260, '#2c3646', { sw: 10 }); for (let k = 1; k < 4; k++) s += `<line x1="${80 + k * 75}" y1="260" x2="${80 + k * 75}" y2="520" stroke="${INK}" stroke-width="10"/>`;
     // tally marks
     const n = Math.min(10, Math.floor(clamp(u / (d * .75)) * 10.99));
@@ -329,12 +330,12 @@ const SCENES = {
     return { svg: s, cam: { z0: 1.12, z1: 1.04, cy: 1000 } };
   },
   womanSide(u, d) {
-    let s = tiles('#aaa595', '#8e897a') + tint('#000', .15);
+    let s = tiles() + tint('#000', .25) + spot(540, 700, 800, '#f0dcc0', .3);
     s += womanP({ look: [-.9, .2], blink: blinkAt(u, [1.1]) });
     return { svg: s, cam: { z0: 1.05, z1: 1.12, cy: 900 } };
   },
   watcher(u, d) {
-    let s = tiles('#9a9585', '#7e796a') + tint('#000', .3);
+    let s = tiles() + tint('#000', .25) + spot(540, 700, 800, '#f0dcc0', .3);
     s += rect(560, 220, 420, 520, '#0e1016', { sw: 12 });
     s += `<defs><clipPath id="wclip"><rect x="560" y="220" width="420" height="520"/></clipPath></defs><g clip-path="url(#wclip)">${silhouette(770, 640, .9, '#000', { eyes: '#dfe8ee' })}</g>`;
     for (let k = 1; k < 3; k++) s += `<line x1="${560 + k * 140}" y1="220" x2="${560 + k * 140}" y2="740" stroke="${INK}" stroke-width="12"/>`;
@@ -416,7 +417,7 @@ const SCENES = {
     return { svg: s, cam: { z0: 1.0, z1: 1.1, cy: 1100 } };
   },
   hotel(u, d) {
-    let s = skyGrad('#6fb3e6', '#cfe8f6') + circ(880, 260, 90, '#fff4b8', { stroke: false }) + glow(880, 260, 300, '#fff4b8', .6);
+    let s = skyGrad('#7fb2d4', '#d6e8ee') + clouds(120, 6) + circ(880, 260, 90, '#fff4b8', { stroke: false }) + glow(880, 260, 300, '#fff4b8', .6);
     s += mountains(900, { color: '#8a9aa8', snow: '#fff', h: 520, seed: 11 }) + rect(-300, 1100, W + 600, 900, '#7ab04a', { stroke: false });
     s += house(540, 1420, 1.6, { wall: '#fff8e8', roof: '#c0452a', shutter: '#3a7a4a' });
     s += g(rect(-170, -50, 340, 100, '#2a5a3a', { rx: 14 }) + text(0, 22, 'HOTEL', 66, '#ffe9a8', { font: 'EB Garamond', weight: 700, ls: 6 }), 'translate(540,700)');

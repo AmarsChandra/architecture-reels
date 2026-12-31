@@ -106,7 +106,26 @@ music *= menv
 
 # ---------- SFX ----------
 sfx = np.zeros(N)
-place(sfx, whoosh(2.2, 200, 2500), 0.6, .7)
+# --- globe spin: prize-wheel ratchet locked to the globe's rotation + falling whir
+spin_d = S["globeChile"]
+def tick(f=2600):
+    n = int(.022 * SR); tt = np.arange(n) / SR
+    x = np.sin(2 * np.pi * f * tt) * np.exp(-tt / .004) + bp(noise(.022), 1500, 6000) * np.exp(-tt / .002) * .6
+    return x / np.abs(x).max()
+ang = lambda p: 540 * (1 - (1 - p) ** 3)   # same easing as the globe (degrees turned)
+nxt = 10.0
+for i in range(int(spin_d * 1000)):
+    p = i / (spin_d * 1000)
+    if ang(p) >= nxt:
+        vel = 3 * (1 - p) ** 2
+        place(sfx, tick(2200 + 900 * vel), i / 1000, .32); nxt += 10
+n = int(spin_d * SR); tt = np.arange(n) / SR; vel = 3 * (1 - tt / spin_d) ** 2 / 3
+whir = np.zeros(n); xn = noise(spin_d)
+for k in range(0, n, 2048):
+    fc = 250 + 1600 * vel[k]; seg = xn[max(0, k - 512):k + 2048]
+    y = bp(seg, fc * .7, fc * 1.3)[-(min(2048, n - k)):]; whir[k:k + len(y)] = y
+whir *= vel * np.minimum(1, tt / .25); whir /= np.abs(whir).max() + 1e-9
+place(sfx, whir, 0, .22)
 place(sfx, boom(3.0), S["globeChile"], 1.0)
 place(sfx, whoosh(.6, 400, 4000), S["village"] - .25, .35)
 for name in ["kid7", "uncle", "corridor", "teen", "adult", "realMap", "count25", "basement", "search"]:

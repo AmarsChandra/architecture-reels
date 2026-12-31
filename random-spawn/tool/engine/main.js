@@ -44,7 +44,7 @@ window.renderFrame = function (t, opts = {}) {
   const sx = r.shake ? (Math.sin(t * 61) + Math.sin(t * 37)) * r.shake * .5 : 0, sy = r.shake ? (Math.cos(t * 53) + Math.sin(t * 29)) * r.shake * .5 : 0;
   const tx = lerp(c.x0, c.x1, p) + sx, ty = lerp(c.y0, c.y1, p) + sy;
   const cam = `translate(${540 + tx},${960 + ty}) scale(${z * punch}) translate(${-c.cx},${-c.cy})`;
-  stage.innerHTML = `<g transform="${cam}">${r.svg}</g>` + vignette(.7) +
+  stage.innerHTML = `<defs><filter id="bb3" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter><filter id="bb5" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter><filter id="bb8" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="8"/></filter></defs><g transform="${cam}">${r.svg}</g>` + vignette(.82) +
     `<image href="${GRAIN}" x="${-(Math.floor(t * 30) * 37 % 256)}" y="${-(Math.floor(t * 30) * 91 % 256)}" width="1400" height="2200" preserveAspectRatio="none" opacity=".07" style="mix-blend-mode:overlay"/>`;
   const ch = opts.noCap ? null : CH.find(c => t >= c.start - 0.03 && t < c.until);
   cap.textContent = ch ? ch.text : '';
