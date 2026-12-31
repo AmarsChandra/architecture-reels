@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Emotions",
+  "artist": "Mariah Carey",
+  "year": 1991,
+  "bpm": 114.85,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Emotionless",
+  "artist": "Drake",
+  "year": 2018,
+  "bpm": 86.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.7488,
+ "pitch_st": 1.17,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 114.85 -> 86.00 BPM",
+  "search": "best    speed 0.7488 (75%)  pitch +1.17 st  linked -5.01  -> stretch+pitch   [mix vs song music]  score 0.402",
+  "controls": "control pitch 0: 0.277, speed 1.0, pitch 0: 0.244, pitch +3.2: 0.333, pitch -0.8: 0.323   margin +0.069"
+ },
+ "map": {
+  "sample_t0": 10.483,
+  "song_t0": 6.2
+ }
+}
