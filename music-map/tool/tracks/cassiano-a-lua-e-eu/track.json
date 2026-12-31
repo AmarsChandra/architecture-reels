@@ -1,0 +1,23 @@
+{
+  "title": "A Lua E Eu",
+  "artist": "Cassiano",
+  "label": "Polydor",
+  "year": "1976",
+  "genre": "Soul",
+  "country": "Brazil",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/16149137",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2010-02-26",
+  "target": [
+    6748,
+    3126
+  ]
+}
