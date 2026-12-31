@@ -152,6 +152,18 @@
       "title": "Akashi Kaikyo Bridge",
       "video_id": "cL7yG0tKXFM"
     },
+    "architecture:architecture/videos/al-bahr-towers.mp4": {
+      "blob_sha": "8322238fc59effe819abc09e0a923483612f79f3",
+      "channel": "architecture",
+      "channel_id": "UCyrj3OQavTQvvmLHX9r5HAg",
+      "local_time": "2027-01-03T19:00:00-05:00",
+      "path": "architecture/videos/al-bahr-towers.mp4",
+      "publish_at": "2027-01-04T00:00:00Z",
+      "size": 40159726,
+      "source_commit": "aec48c4661bd52c20d0343260c11cde0e718fcc1",
+      "status": "uploading",
+      "title": "Al Bahr Towers"
+    },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
       "channel": "architecture",
