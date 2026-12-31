@@ -1,0 +1,28 @@
+{
+  "title": "Looking from a Hilltop",
+  "artist": "Section 25",
+  "label": "Factory",
+  "year": "1984",
+  "genre": "Post Punk",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/10864244",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Indie Rock",
+    "Electro",
+    "Dance",
+    "Pop",
+    "Rock"
+  ],
+  "_deezer_release_date": "2000-02-28",
+  "target": [
+    3887,
+    582
+  ]
+}
