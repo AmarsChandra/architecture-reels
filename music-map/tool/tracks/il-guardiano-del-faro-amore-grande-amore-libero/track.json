@@ -1,0 +1,23 @@
+{
+  "title": "Amore Grande Amore Libero",
+  "artist": "Il Guardiano Del Faro",
+  "label": "RCA",
+  "year": "1975",
+  "genre": "Synth-pop",
+  "country": "Italy",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2141411487",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2023-02-08",
+  "target": [
+    210,
+    1309
+  ]
+}
