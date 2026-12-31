@@ -5,20 +5,32 @@
  },
  "voices": {
   "narrator": {
-   "model": "en_US-ryan-medium",
-   "speed": 1.12
+   "engine": "chatterbox",
+   "prompt": "narrator",
+   "exaggeration": 0.7,
+   "cfg": 0.35,
+   "tempo": 1.08
   },
   "kai": {
-   "model": "en_US-joe-medium",
-   "speed": 1.0
+   "engine": "chatterbox",
+   "prompt": "kai",
+   "exaggeration": 0.85,
+   "cfg": 0.4,
+   "tempo": 1.0
   },
   "officer": {
-   "model": "en_US-hfc_male-medium",
-   "speed": 1.05
+   "engine": "chatterbox",
+   "prompt": "officer",
+   "exaggeration": 0.8,
+   "cfg": 0.4,
+   "tempo": 1.02
   },
   "mom": {
-   "model": "en_US-kristin-medium",
-   "speed": 1.1
+   "engine": "chatterbox",
+   "prompt": "mom",
+   "exaggeration": 0.9,
+   "cfg": 0.4,
+   "tempo": 1.05
   }
  },
  "cast": {
@@ -28,18 +40,22 @@
    "pants": "#3A3F5C",
    "hair": "dreads",
    "eyes": "fried",
-   "hood_up": true
+   "hood_up": true,
+   "brows": "flat"
   },
   "officer": {
    "skin": "light",
-   "top": "#3B3F8F",
+   "top": "#3F4596",
    "pants": "#2B2F55",
    "hair": "short",
    "hat": "police",
    "outfit": "police",
    "mustache": true,
    "eyes": "normal",
-   "brows": "flat"
+   "brows": "flat",
+   "trim": "#7A4FC2",
+   "pocket": "#7A4FC2",
+   "lid": 0.07
   },
   "mom": {
    "skin": "brown",
@@ -479,7 +495,11 @@
    "lines": [
     {
      "spk": "kai",
-     "text": "Six hours? It's cold as fuck outside!"
+     "text": "Six hours? It's cold as fuck outside!",
+     "voice": {
+      "exaggeration": 1.1,
+      "cfg": 0.3
+     }
     }
    ],
    "anim": [
@@ -1215,7 +1235,7 @@
    "lines": [
     {
      "spk": "officer",
-     "text": "Kai."
+     "text": "His name's *Kai.*"
     }
    ],
    "anim": [

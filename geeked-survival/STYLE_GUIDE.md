@@ -42,6 +42,8 @@ Studied: `@geeked.survival` "14C" airplane video (2:33, 754K views, 133K likes) 
 - @nicosfried uses the same catchy electro track (a "Voyage Voyage" electro edit) very low on every video.
   The factory generates an original electro bed. Use a licensed track for posting.
 - Voices are close-mic'd, punchy and normalized, with no long pauses between lines.
+  Narrator ~4 words/s, casual young-male read; characters more exaggerated than the narrator.
+- Delivery spec of the references: 720x1280, 30 fps (every frame animated), H.264 + AAC 44.1 kHz.
 
 ## Post caption formula
 `<"bro …" or "send this to your bro who would …" line> 😭💀 #geeked #animation #pov #comedy`

@@ -5,22 +5,25 @@ A local, fully scripted factory for 9:16 animated comedy shorts in the style of
 narrator, bouncy two-or-three-word captions, ~1–2.5 minutes.
 
 ```
-story JSON  ─►  Piper TTS (one voice per character)
-            ─►  Blender (bpy) animates + renders every shot (rigged clay characters, 15 fps "on twos"):
+story JSON  ─►  Chatterbox TTS (expressive; one voice per character, Whisper-checked, auto re-takes)
+            ─►  Blender (bpy) animates + renders every shot (rigged clay characters, 720x1280 @ 30 fps,
+                matching the reference accounts' delivery spec):
                 walk/run cycles, gestures, blinks, head motion, lip-flap from each voice's loudness,
                 3D camera dollies / follows / orbits with handheld shake
             ─►  compositor (30 fps): punch-ins / impact shake, phone & poster cards, captions
             ─►  music bed + mix  ─►  1080×1920 H.264 MP4 + .srt + post caption
 ```
 
-Everything runs offline on CPU. No API keys.
+Everything runs offline on CPU. No API keys. Final render of an ~85 s video: ~25 min voiceover
++ ~4.5 h animation on 4 cores (everything is cached and resumable).
 
 ## Quick start
 
 ```bash
 ./setup.sh        # pip deps (bpy = Blender 5.x as a module, Python 3.13) + downloads Piper voices
-python3 pipeline/make_video.py stories/search_party.json --preview   # ~15 min, low-res, 8 fps check
-python3 pipeline/make_video.py stories/search_party.json             # ~1 h on 4 CPU cores, final
+python3 pipeline/make_video.py stories/search_party.json --only-tts  # voiceover first (~25 min) - listen!
+python3 pipeline/make_video.py stories/search_party.json --preview   # ~20 min, low-res 10 fps check
+python3 pipeline/make_video.py stories/search_party.json             # ~4.5 h, final
 # -> output/search_party/search_party.mp4, .srt, post_caption.txt
 ```
 
@@ -58,7 +61,9 @@ shot and re-run: only that piece is redone.
 
 ```jsonc
 {
-  "voices": {"narrator": {"model": "en_US-ryan-medium", "speed": 1.12}, "kai": {...}},
+  "voices": {"narrator": {"engine": "chatterbox", "prompt": "narrator", "exaggeration": 0.7,
+                           "cfg": 0.35, "tempo": 1.08}, "kai": {...}},
+  // per line: {"spk": "kai", "text": "...!", "voice": {"exaggeration": 1.1}} for shouts
   "cast":   {"kai": {"skin": "tan", "top": "#2F8F83", "hair": "dreads", "eyes": "fried", "hood_up": true}},
   "shots": [{
     "set": "street" | "gas_station",              // add more in scene3d.SETS
@@ -99,7 +104,9 @@ Character options: `skin` (tan/light/brown/deep or hex), `top`, `pants`, `hair`
 | `prompts/write_story.md` | prompt that turns a premise into a story JSON |
 | `pipeline/scene3d.py` | Blender clay characters (rigged), sets, cameras |
 | `pipeline/anim.py` | per-frame animation: actions, gait, blinks, lip-flap, camera moves |
-| `pipeline/tts.py` | Piper voices, loudness, pronunciation fixes |
+| `pipeline/tts.py` | voiceover: Chatterbox (default) or Piper; Whisper QC + automatic re-takes |
+| `pipeline/tts_chatterbox_worker.py` | Chatterbox generation (runs in `.venv-tts`) |
+| `pipeline/make_voice_prompts.py` | builds the synthetic voice-timbre prompts in `assets/voice_prompts/` |
 | `pipeline/compose.py` | cards, captions, camera motion |
 | `pipeline/music.py` | generated royalty-free electro bed |
 | `pipeline/make_video.py` | orchestrator |
@@ -107,8 +114,8 @@ Character options: `skin` (tan/light/brown/deep or hex), `top`, `pants`, `hair`
 
 ## Upgrade path (higher fidelity)
 The reference accounts use real character animation and better voices. Swap in one stage at a time:
-- **Voice:** replace `tts.synth_line` with ElevenLabs or another expressive TTS. A raspy, deadpan
-  narrator voice is half the appeal.
+- **Voice:** ElevenLabs is a drop-in alternative engine if you want an even more natural read.
+  Avoid one-word dialogue lines (Chatterbox can garble them); "His name's Kai." beats "Kai.".
 - **Motion:** for richer acting (cloth, facial expressions, fluid hand motion), run a shot's
   first frame through an image-to-video model (Kling, Runway, Veo) and drop the clip into the
   shot's render folder.

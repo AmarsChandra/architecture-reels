@@ -79,6 +79,7 @@ class Actor:
             self.darts.append((t, r.uniform(-0.03, 0.03), r.uniform(-0.015, 0.02)))
             t += r.uniform(0.9, 2.2)
         self.rest_look = rig["rest_look"]
+        self.brow_rest = [b.location.z for b in rig["brows"]]
         self._precompute_path()
 
     # path & gait: integrate position over time so gait phase follows distance travelled
@@ -270,13 +271,18 @@ class Actor:
             base_z = rz - inst.get("look", (0, 0))[1]
             e.location.x = base_x + lk[0] + dx
             e.location.z = base_z + lk[1] + dz
-        bl = 0.001
+        bl = 0.0
         for bt in self.blinks:
             d = t - bt
             if 0 <= d < 0.2:
                 bl = max(bl, 1 - abs(d - 0.08) / 0.12)
-        for b in rig["blink"]:
-            b.scale = (1, 1, max(0.001, min(1.0, bl)))
+        lid = self.value("lid", t, 0.0)  # + = sleepier / more closed, - = wider
+        for cut, lz in rig["lid_cut"]:
+            cut.location.z = lz - lid - bl * 0.45
+        # brows: lift with emphasis while talking, plus "brows" action (+ = raised)
+        braise = self.value("brows", t, 0.0) + 0.035 * talk
+        for b, z0 in zip(rig["brows"], self.brow_rest):
+            b.location.z = z0 + braise
 
         # ---- mouth
         if talk > 0.06:
@@ -295,6 +301,9 @@ class Actor:
             rig["hood"].scale = (1, 1 - 0.3 * k, sc)
             rig["hood"].location = (0, 0.35 * k, -0.2 * k)
             rig["dreads_back"].scale = (max(0.001, k),) * 3
+            rig["hood_down"].scale = (max(0.001, k),) * 3
+            rig["dreads_front"].scale = (max(0.001, k),) * 3
+            rig["fringe_hood"].scale = (max(0.001, 1 - k),) * 3
 
     def keyframe(self, f):
         rig = self.rig
@@ -306,7 +315,12 @@ class Actor:
             ob.keyframe_insert("scale", frame=f)
         for e in rig["eye_look"]:
             e.keyframe_insert("location", frame=f)
-        for ob in rig["blink"] + [rig["mouth_open"], rig["mouth_closed"], rig["dreads_back"]]:
+        for cut, _ in rig["lid_cut"]:
+            cut.keyframe_insert("location", frame=f)
+        for b in rig["brows"]:
+            b.keyframe_insert("location", frame=f)
+        for ob in [rig["mouth_open"], rig["mouth_closed"], rig["dreads_back"], rig["hood_down"],
+                   rig["dreads_front"], rig["fringe_hood"]]:
             ob.keyframe_insert("scale", frame=f)
         rig["hood"].keyframe_insert("scale", frame=f)
         rig["hood"].keyframe_insert("location", frame=f)
@@ -359,11 +373,17 @@ def render_shot_anim(shot, cast, out_dir, n_frames, fps, amps, line_starts, res=
     sc.cycles.device = "CPU"
     sc.cycles.samples = samples
     sc.cycles.use_denoising = True
-    sc.cycles.max_bounces = 3
+    c = sc.cycles  # lean light paths: clay toys need little bounce light, and it halves render time
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 3, 1, 1
+    c.transmission_bounces = c.transparent_max_bounces = c.volume_bounces = 0
+    c.caustics_reflective = c.caustics_refractive = False
+    c.use_adaptive_sampling, c.adaptive_threshold = True, 0.03
+    c.denoising_prefilter = "FAST"
     sc.render.use_persistent_data = True
     sc.render.resolution_x, sc.render.resolution_y = res
     sc.view_settings.view_transform = "AgX"
-    sc.view_settings.look = "AgX - Medium High Contrast"
+    sc.view_settings.look = "AgX - Base Contrast"
+    sc.view_settings.exposure = 0.35
     sc.render.image_settings.file_format = "JPEG"
     sc.render.image_settings.quality = 94
     sc.render.fps = fps
@@ -384,6 +404,8 @@ def render_shot_anim(shot, cast, out_dir, n_frames, fps, amps, line_starts, res=
             a["_target"] = list(a["rot"])
         elif a["do"] == "look":
             a["_target"] = list(a["to"])
+        elif a["do"] in ("lid", "brows"):
+            a["_target"] = a.get("to", 0.0)
         elif a["do"] == "lean":
             a["_target"] = a.get("deg", 12)
         actions.append(a)

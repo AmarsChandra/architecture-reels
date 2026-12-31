@@ -6,3 +6,5 @@ output/*.log
 __pycache__/
 assets/voices/*.onnx
 assets/voices/*.onnx.json
+assets/kokoro/
+.venv-tts/

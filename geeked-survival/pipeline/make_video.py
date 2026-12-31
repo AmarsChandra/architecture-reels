@@ -110,18 +110,22 @@ def main():
     ap.add_argument("--music", help="audio file to use as background bed instead of the generated one")
     ap.add_argument("--music-db", type=float, default=-21.0)
     ap.add_argument("--only-renders", action="store_true")
+    ap.add_argument("--only-tts", action="store_true", help="generate + QC the voiceover, then stop")
     a = ap.parse_args()
 
     story = json.load(open(a.story))
     name = os.path.splitext(os.path.basename(a.story))[0]
     out_dir = os.path.join(ROOT, "output", name)
     os.makedirs(out_dir, exist_ok=True)
-    res, samples, rfps = ((270, 480), 3, 8) if a.preview else ((540, 960), 6, 15)
+    # final matches the reference accounts: 720x1280 rendered at a true 30 fps (upscaled to 1080x1920)
+    res, samples, rfps = ((270, 480), 3, 10) if a.preview else ((720, 1280), 10, 30)
 
     # 1) voices
     clips = tts.synth_story(story, os.path.join(out_dir, "tts"))
     lines, starts, ends, total = build_timeline(story, clips)
     print(f"[tts] {len(lines)} lines, {total:.1f}s total", flush=True)
+    if a.only_tts:
+        return
 
     # 2) animated renders
     seqs, photos = render_all(story, lines, starts, ends, os.path.join(out_dir, "renders"), res, samples, rfps)

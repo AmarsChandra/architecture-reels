@@ -5,7 +5,7 @@ in your own licensed track with --music path/to/file when posting for real.
 """
 import numpy as np
 
-SR = 22050
+SR = 44100
 
 
 def _note(f, dur, sr=SR, kind="saw", amp=0.2, attack=0.01, release=0.15):
