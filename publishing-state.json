@@ -366,6 +366,19 @@
       "status": "scheduled",
       "title": "Acid House Kings \u2014 Do What You Wanna Do",
       "video_id": "cj0v3qCkHyc"
+    },
+    "worst-lives:worst-lives/episodes/aztec_god/aztec_god.mp4": {
+      "blob_sha": "e334861ef288278ae9e7aa8b9698c8382e932e31",
+      "channel": "worst-lives",
+      "channel_id": "UCBy3oc4xmhHz0lakcASXKEQ",
+      "local_time": "2027-01-01T09:00:00-05:00",
+      "path": "worst-lives/episodes/aztec_god/aztec_god.mp4",
+      "publish_at": "2027-01-01T14:00:00Z",
+      "size": 46577300,
+      "source_commit": "e15e3f817b7d4f79a5ce219b6bc3db0868ba2b98",
+      "source_ref": "worst-lives",
+      "status": "uploading",
+      "title": "The One-Year God"
     }
   },
   "version": 1
