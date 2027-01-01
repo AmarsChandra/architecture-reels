@@ -1,0 +1,23 @@
+{
+  "title": "One Inch Punch",
+  "artist": "Yin Yin",
+  "label": "Bongo Joe",
+  "year": "2019",
+  "genre": "Psychedelic",
+  "country": "Netherlands",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/803422062",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2019-10-18",
+  "target": [
+    720,
+    3388
+  ]
+}
