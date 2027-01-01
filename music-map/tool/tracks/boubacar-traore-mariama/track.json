@@ -1,0 +1,21 @@
+{
+  "title": "Mariama",
+  "artist": "Boubacar Traoré",
+  "label": "Stern's",
+  "year": "1990",
+  "genre": "Folk",
+  "country": "Mali",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Dust settling over a quiet riverbank.",
+  "deezer_url": "https://www.deezer.com/track/92724392",
+  "video_url": "",
+  "_deezer_genres": [],
+  "_deezer_release_date": "2015-01-26",
+  "target": [
+    5698,
+    1651
+  ]
+}
