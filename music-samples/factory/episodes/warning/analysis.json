@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Walk On By",
+  "artist": "Isaac Hayes",
+  "year": 1969,
+  "bpm": 69.7,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Warning",
+  "artist": "The Notorious B.I.G.",
+  "year": 1994,
+  "bpm": 85.95,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.6166,
+ "pitch_st": -7.83,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 69.70 -> 85.95 BPM",
+  "search": "best    speed 0.6166 (62%)  pitch -7.83 st  linked -8.37  -> stretch+pitch   [mix vs song music]  score 0.592",
+  "controls": "control pitch 0: 0.387, speed 1.0, pitch 0: 0.371, pitch -5.8: 0.486, pitch -9.8: 0.499   margin +0.093"
+ },
+ "map": {
+  "sample_t0": 9.866,
+  "song_t0": 0.29
+ }
+}

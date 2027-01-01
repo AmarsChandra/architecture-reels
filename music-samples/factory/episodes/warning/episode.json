@@ -1,0 +1,224 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Warning",
+   "artist": "The Notorious B.I.G.",
+   "meta": "1994",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Walk On By",
+   "artist": "Isaac Hayes",
+   "meta": "1969",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 8.11,
+   "thumb": "sample",
+   "title": "Slow it down",
+   "panels": [
+    {
+     "label": "ISAAC HAYES",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "",
+     "playhead": false
+    },
+    {
+     "label": "ISAAC HAYES",
+     "tag": "SLOWED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": ""
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "62%",
+     "song"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 8.11,
+   "thumb": "sample",
+   "title": "Pitch it down",
+   "panels": [
+    {
+     "label": "ISAAC HAYES",
+     "tag": "SLOWED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "62%",
+     "playhead": false
+    },
+    {
+     "label": "ISAAC HAYES",
+     "tag": "AS USED",
+     "color": "song",
+     "peaks": "proc",
+     "range": "−7.8 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "62%"
+    ],
+    [
+     "PITCH",
+     "−7.8 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "ISAAC HAYES",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "THE NOTORIOUS B.I.G.",
+     "tag": "WARNING",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.792,
+     1
+    ],
+    [
+     5.585,
+     0
+    ],
+    [
+     8.377,
+     1
+    ],
+    [
+     11.169,
+     0
+    ],
+    [
+     13.962,
+     1
+    ],
+    [
+     16.754,
+     0
+    ],
+    [
+     19.546,
+     1
+    ],
+    [
+     22.339,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "62% · −7.8 st",
+   "panels": [
+    {
+     "label": "ISAAC HAYES",
+     "tag": "WALK ON BY",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "",
+     "playhead": false
+    },
+    {
+     "label": "THE NOTORIOUS B.I.G.",
+     "tag": "WARNING",
+     "color": "song",
+     "peaks": "outro",
+     "range": ""
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "62%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "−7.8 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}
