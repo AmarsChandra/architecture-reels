@@ -1,0 +1,5 @@
+# Per-episode pronunciation fixes
+Godalming = ɡˈɑːdəlmɪŋ     # GOD-ul-ming
+Andre = ˈɑːndɹeɪ
+Andre's = ˈɑːndɹeɪz
+Toft = tˈɑːft

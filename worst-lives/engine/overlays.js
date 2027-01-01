@@ -2,7 +2,7 @@
 
 const CAP = { y: 1290, size: 84, maxWords: 3, maxChars: 17, yellow: '#FFD21F', red: '#FF2D4B', white: '#FFFFFF' };
 
-function cleanWord(w) { return w.replace(/[^A-Za-z0-9'’!?\-]/g, '').toUpperCase(); }
+function cleanWord(w) { return w.replace(/[^\p{L}\p{N}'’!?\-]/gu, '').toUpperCase(); }
 
 // Chunk words into caption groups (<= 3 words, break on punctuation).
 function buildCaptionChunks(words, opts = {}) {
