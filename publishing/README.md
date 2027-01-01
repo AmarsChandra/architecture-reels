@@ -1,6 +1,6 @@
 # YouTube publishing
 
-This publisher schedules existing finished videos from the four sections to four YouTube channels. It runs on GitHub's servers, so the laptop can be off after the videos have been pushed. No paid scheduling connector or running AI session is required.
+This publisher schedules existing finished videos from configured repository sections to their YouTube channels. It runs on GitHub's servers, so the laptop can be off after the videos have been pushed. No paid scheduling connector or running AI session is required.
 
 **Current status: automatic GitHub Actions uploads are active and verified (December 31, 2026).** Both enabled channels passed `publishing/publisher.py --check-connections` against their exact channel IDs. Their separate authorized-user credentials are installed in `YOUTUBE_ARCHITECTURE_TOKEN` and `YOUTUBE_MUSIC_MAP_TOKEN`, and the Actions variable `YOUTUBE_PUBLISHING_ENABLED` is `true`. The Google Cloud project is `architecture-reels-publisher`; its OAuth app is **In production** and uses a Desktop client with `youtube.upload` and `youtube.readonly`.
 
@@ -12,7 +12,7 @@ Architecture captions are approved. Architecture videos go to [@GusArchitecture]
 
 - Three videos per channel each day at **09:00, 14:00, and 19:00 America/New_York**.
 - The initial queue begins the following day. These are starting slots, not a claim about optimal audience times.
-- The planner looks three days ahead, and an execution uploads at most 12 videos across the four channels, ordered by publication time so each channel gets its first day before later days are filled.
+- The planner looks three days ahead, and an execution uploads at most 12 videos across the enabled channels, ordered by publication time so each channel gets its first day before later days are filled.
 - Pushes to the production branch and a daily 06:23 UTC workflow replenish the queue. YouTube stores the exact publication times, so a delayed GitHub run does not determine the release time of videos already scheduled.
 - The production/default branch is currently `claude/reels-factory`. Workflow triggers and `source_ref` must be updated together if that changes.
 
@@ -20,6 +20,7 @@ Architecture captions are approved. Architecture videos go to [@GusArchitecture]
 |---|---|---|
 | `architecture` | `architecture/videos/**/*.mp4` | `YOUTUBE_ARCHITECTURE_TOKEN` |
 | `music-map` | `music-map/videos/**/*.mp4` | `YOUTUBE_MUSIC_MAP_TOKEN` |
+| `worst-lives` (branch `worst-lives`) | `worst-lives/episodes/<episode>/<episode>.mp4` | `YOUTUBE_WORST_LIVES_TOKEN` |
 | `music-samples` | `music-samples/videos/**/*.mp4` | `YOUTUBE_MUSIC_SAMPLES_TOKEN` |
 | `rhythm-music` | `rhythm-music/videos/feet-road/**/*.mp4` | `YOUTUBE_RHYTHM_MUSIC_TOKEN` |
 
@@ -29,9 +30,19 @@ The rhythm queue uses the newest road style, avoiding a second upload of the cla
 
 The public [app information](https://amarschandra.github.io/architecture-reels/), [privacy policy](https://amarschandra.github.io/architecture-reels/privacy.html), and [terms](https://amarschandra.github.io/architecture-reels/terms.html) are served free by GitHub Pages from `/docs` on the separate `publisher-info` branch. That branch contains only these static information files; it is not an upload scheduler.
 
+## Worst Lives branch
+
+Worst Lives is mapped to [@WorstLives](https://www.youtube.com/@WorstLives), channel `UCBy3oc4xmhHz0lakcASXKEQ`, with its own `YOUTUBE_WORST_LIVES_TOKEN` credential. Its channel-level `source_ref: "worst-lives"` makes the existing publisher read videos and captions from that branch. Architecture and Music Map continue to read the production/default branch.
+
+The same daily GitHub Actions run scans the latest Worst Lives branch, pins its commit, and fills the three-day lookahead at **09:00, 14:00, and 19:00 America/New_York**. A push to the default branch also replenishes all channels; a push only to `worst-lives` is picked up by the daily scan. No additional scheduler or running laptop is needed. `--source-ref` pins the default source; an explicit channel source is pinned separately at the start of that run.
+
+Commit each final episode as `worst-lives/episodes/<episode>/<episode>.mp4` with a sibling `<episode>.caption.txt`. The caption's first line supplies the YouTube title, and its full contents supply the description. `video_layout: "episode"` excludes intermediate/build MP4s and differently named previews. `require_caption: true` skips episodes without captions and rejects empty captions before upload. The branch's `WORKFLOW.md` describes this publishing handoff.
+
+The source branch and exact source commit are retained in each new Worst Lives ledger record. The existing path/blob deduplication and interrupted-upload protections apply across branch advances. Three daily releases require enough finished, captioned episodes; no video is repeated to fill an empty queue.
+
 ## Connect the channels
 
-1. Create the four YouTube channels and map each folder to its actual channel ID (`UC…`, 24 characters). A handle or display name is not the channel ID.
+1. Create each YouTube channel and map each folder to its actual channel ID (`UC…`, 24 characters). A handle or display name is not the channel ID.
 2. Create a Google Cloud project, enable **YouTube Data API v3**, configure its OAuth consent screen, and create an **OAuth client ID → Desktop app**. Download the client JSON outside the repository. Keep it and all authorization files private.
 3. On a computer with a browser, install the libraries and authorize each destination separately:
 
@@ -67,7 +78,7 @@ python3 publishing/publisher.py --report publishing/plan.json
 python3 -m unittest discover -s publishing/tests -v
 ```
 
-Before activating, run `python3 publishing/publisher.py --check-connections` with both channel secrets available. This verifies the authorized channel IDs without uploading, even if the existing three-day queue is already full. `authorize.py --no-browser` prints a consent link for a manual browser flow if needed.
+Before activating, run `python3 publishing/publisher.py --check-connections` with all enabled channel secrets available. This verifies the authorized channel IDs without uploading, even if the existing three-day queue is already full. `authorize.py --no-browser` prints a consent link for a manual browser flow if needed.
 
 Preview uses Python 3.10+ and the standard library. Uploading also needs the dependencies in `requirements.txt`. A `GH_TOKEN` or `GITHUB_TOKEN` increases the allowance for repository reads; execution requires a token with repository contents write access to save state. The supplied workflow uses its built-in `GITHUB_TOKEN`.
 

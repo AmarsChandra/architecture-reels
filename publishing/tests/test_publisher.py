@@ -101,6 +101,8 @@ class SchedulingTests(unittest.TestCase):
 
     def test_all_four_channels_receive_first_day_slots_before_later_days(self):
         data = json.loads(Path(p.__file__).with_name('channels.json').read_text())
+        data['channels'] = {name: channel for name, channel in data['channels'].items()
+                            if not channel.get('source_ref')}
         files = {}
         for name, channel in data['channels'].items():
             for i in range(12):
@@ -181,6 +183,113 @@ class FakeLedger:
         if len(self.snapshots) + 1 == self.fail_on_save:
             raise p.PublishingError('state storage unavailable')
         self.snapshots.append(copy.deepcopy(self.records))
+
+
+class SourceBranchTests(unittest.TestCase):
+    def setUp(self):
+        self.data = config()
+        channel = json.loads(Path(p.__file__).with_name('channels.json').read_text())['channels']['worst-lives']
+        self.data['channels'] = {'worst-lives': channel}
+        self.path = 'worst-lives/episodes/tree_eater/tree_eater.mp4'
+        self.caption = self.path.removesuffix('.mp4') + '.caption.txt'
+        self.files = {self.path: {'path': self.path, 'sha': 'finished-blob', 'size': 4},
+                      self.caption: {'path': self.caption, 'sha': 'caption-blob', 'size': 4}}
+        self.sources = {'worst-lives': {'ref': 'worst-lives', 'commit': 'episode-commit',
+                                       'inventory': self.files}}
+
+    def test_branch_inventory_is_pinned_once_and_kept_separate(self):
+        calls = []
+        class GitHub:
+            def inventory(inner, ref):
+                calls.append(ref)
+                return 'episode-commit', self.files
+        self.data['channels']['another'] = copy.deepcopy(self.data['channels']['worst-lives'])
+        result = p.load_channel_sources(self.data, GitHub())
+        self.assertEqual(calls, ['worst-lives'])
+        self.assertEqual(result['worst-lives']['commit'], 'episode-commit')
+        self.assertIs(result['another']['inventory'], self.files)
+
+    def test_plan_uses_only_the_configured_branch(self):
+        wrong = {'worst-lives/episodes/wrong/wrong.mp4': {'path': 'wrong', 'sha': 'wrong', 'size': 4}}
+        post = p.plan(self.data, wrong, {}, NOW, self.sources)['posts'][0]
+        self.assertEqual(post['path'], self.path)
+        self.assertEqual(post['source_commit'], 'episode-commit')
+        self.assertEqual(post['source_ref'], 'worst-lives')
+        self.assertEqual(post['local_time'], '2026-12-31T09:00:00-05:00')
+
+    def test_missing_branch_snapshot_cannot_fall_back_to_default_branch(self):
+        with self.assertRaisesRegex(p.PublishingError, 'source branch has not been loaded'):
+            p.plan(self.data, self.files, {}, NOW)
+
+    def test_only_final_episodes_with_post_captions_are_eligible(self):
+        files = copy.deepcopy(self.files)
+        for path in ('worst-lives/episodes/tree_eater/build/video_silent.mp4',
+                     'worst-lives/episodes/tree_eater/preview.mp4',
+                     'worst-lives/episodes/unfinished/unfinished.mp4'):
+            files[path] = {'path': path, 'sha': path, 'size': 4}
+        videos, skipped = p.eligible_videos(self.data['channels']['worst-lives'], files)
+        self.assertEqual([x['path'] for x in videos], [self.path])
+        self.assertEqual(sorted(x['reason'] for x in skipped),
+                         ['missing_caption', 'not_final_episode', 'not_final_episode'])
+
+    def test_empty_required_caption_stops_metadata(self):
+        class Source:
+            def text(inner, commit, path):
+                return '  '
+        with self.assertRaisesRegex(p.PublishingError, 'nonempty post caption'):
+            p.metadata(Source(), 'episode-commit', {'path': self.path},
+                       self.data['channels']['worst-lives'], self.files)
+
+    def test_execution_uses_the_same_branch_for_metadata_media_and_ledger(self):
+        calls = []
+        class GitHub(FakeGitHub):
+            def text(inner, commit, path):
+                calls.append(('caption', commit, path))
+                return 'The Tree Eater\n\nPost caption #history'
+            def download(inner, commit, item, destination):
+                calls.append(('video', commit, item['path']))
+                super().download(commit, item, destination)
+        class Service:
+            def __init__(inner, token, channel_id):
+                pass
+            def upload(inner, file, body):
+                self.assertEqual(body['snippet']['title'], 'The Tree Eater')
+                self.assertEqual(body['snippet']['description'], 'The Tree Eater\n\nPost caption #history')
+                return 'episode-video-id'
+            def verify(inner, video_id, post):
+                pass
+        ledger = FakeLedger()
+        report = p.plan(self.data, {}, {}, NOW, self.sources)
+        with patch.dict(os.environ, {'YOUTUBE_PUBLISHING_ENABLED': 'true', 'YOUTUBE_WORST_LIVES_TOKEN': '{}'}):
+            p.execute(self.data, report, {}, 'default-commit', GitHub(), ledger,
+                      Service, sources=self.sources)
+        self.assertEqual(calls, [('caption', 'episode-commit', self.caption),
+                                 ('video', 'episode-commit', self.path)])
+        record = ledger.records['worst-lives:' + self.path]
+        self.assertEqual(record['source_commit'], 'episode-commit')
+        self.assertEqual(record['source_ref'], 'worst-lives')
+        self.assertEqual(record['video_id'], 'episode-video-id')
+        self.assertEqual(record['status'], 'scheduled')
+
+    def test_source_mismatch_stops_before_authorization_or_ledger_write(self):
+        report = p.plan(self.data, {}, {}, NOW, self.sources)
+        self.sources['worst-lives']['commit'] = 'different-commit'
+        ledger = FakeLedger()
+        def reject(*args):
+            self.fail('No channel should be authorized for a mismatched source snapshot')
+        with patch.dict(os.environ, {'YOUTUBE_PUBLISHING_ENABLED': 'true'}):
+            with self.assertRaisesRegex(p.PublishingError, 'snapshot does not match'):
+                p.execute(self.data, report, {}, 'default-commit', FakeGitHub(), ledger,
+                          reject, sources=self.sources)
+        self.assertEqual(ledger.records, {})
+
+    def test_branch_advance_does_not_repost_an_existing_episode(self):
+        post = p.plan(self.data, {}, {}, NOW, self.sources)['posts'][0]
+        records = {post['key']: {**post, 'status': 'scheduled', 'video_id': 'already-uploaded'}}
+        self.sources['worst-lives']['commit'] = 'new-branch-head'
+        self.files[self.path]['sha'] = 'rerendered-episode'
+        report = p.plan(self.data, {}, records, NOW, self.sources)
+        self.assertEqual(report['posts'], [])
 
 
 class ExecutionTests(unittest.TestCase):

@@ -37,6 +37,20 @@
       "channel_url": "https://www.youtube.com/channel/UCb3aMCsyHU26-320pHs7lhg",
       "title_source": "track"
     },
+    "worst-lives": {
+      "enabled": true,
+      "channel_id": "UCBy3oc4xmhHz0lakcASXKEQ",
+      "channel_url": "https://www.youtube.com/@WorstLives",
+      "token_env": "YOUTUBE_WORST_LIVES_TOKEN",
+      "source_ref": "worst-lives",
+      "video_prefix": "worst-lives/episodes/",
+      "video_layout": "episode",
+      "require_caption": true,
+      "title_source": "caption",
+      "category_id": "27",
+      "made_for_kids": false,
+      "default_description": "Animated stories from the worst lives in history. #history #darkhistory #worstlives"
+    },
     "music-samples": {
       "enabled": false,
       "channel_id": "",

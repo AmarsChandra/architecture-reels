@@ -61,6 +61,13 @@ def validate_config(config):
     prefixes = []
     ids = set()
     for name, channel in config["channels"].items():
+        if "source_ref" in channel and (not isinstance(channel["source_ref"], str)
+                                        or not channel["source_ref"].strip()):
+            raise PublishingError(f"{name}: source_ref must name a branch, tag, or commit.")
+        if channel.get("video_layout", "recursive") not in {"recursive", "episode"}:
+            raise PublishingError(f"{name}: video_layout must be recursive or episode.")
+        if type(channel.get("require_caption", False)) is not bool:
+            raise PublishingError(f"{name}: require_caption must be true or false.")
         if channel.get("title_source", "caption") not in {"caption", "building", "track"}:
             raise PublishingError(f"{name}: title_source must be caption, building, or track.")
         prefix = channel["video_prefix"]
@@ -178,6 +185,27 @@ class Ledger:
             self.file_sha = result["content"]["sha"]
 
 
+def load_channel_sources(config, github):
+    """Pin each explicitly configured channel branch once per run."""
+    snapshots, sources = {}, {}
+    for name, channel in config["channels"].items():
+        ref = channel.get("source_ref")
+        if not ref:
+            continue
+        if ref not in snapshots:
+            snapshots[ref] = github.inventory(ref)
+        commit, inventory = snapshots[ref]
+        sources[name] = {"ref": ref, "commit": commit, "inventory": inventory}
+    return sources
+
+
+def caption_paths(channel, path):
+    paths = [str(path.with_suffix(".caption.txt"))]
+    if channel.get("caption_fallback_prefix"):
+        paths.append(channel["caption_fallback_prefix"] + path.stem + ".caption.txt")
+    return paths
+
+
 def eligible_videos(channel, inventory):
     candidates, skipped = [], []
     section = channel["video_prefix"].split("/", 1)[0] + "/videos/"
@@ -185,6 +213,15 @@ def eligible_videos(channel, inventory):
                    for path in inventory if path.startswith(section) and path.endswith(".sound.txt")}
     for path, item in sorted(inventory.items()):
         if not path.startswith(channel["video_prefix"]) or not path.lower().endswith(".mp4"):
+            continue
+        if channel.get("video_layout") == "episode":
+            relative = PurePosixPath(path[len(channel["video_prefix"]):])
+            if len(relative.parts) != 2 or relative.stem != relative.parts[0]:
+                skipped.append({"path": path, "reason": "not_final_episode"})
+                continue
+        if channel.get("require_caption") and not any(
+                p in inventory for p in caption_paths(channel, PurePosixPath(path))):
+            skipped.append({"path": path, "reason": "missing_caption"})
             continue
         stem = PurePosixPath(path).stem
         # A .sound.txt marks a guide-track video requiring a platform sound.
@@ -196,17 +233,21 @@ def eligible_videos(channel, inventory):
     return candidates, skipped
 
 
-def plan(config, inventory, records, now):
+def plan(config, inventory, records, now, sources=None):
     validate_config(config)
     tz = ZoneInfo(config["timezone"])
     first_day = now.astimezone(tz).date() + timedelta(days=1)
     planned, summaries, skipped = [], {}, []
     for name, channel in config["channels"].items():
+        source = (sources or {}).get(name)
+        if channel.get("source_ref") and not source:
+            raise PublishingError(f"{name}: its configured source branch has not been loaded.")
+        channel_inventory = source["inventory"] if source else inventory
         previous = [r for r in records.values() if r["channel"] == name]
         if channel["enabled"] and any(r.get("channel_id") != channel["channel_id"] for r in previous):
             raise PublishingError(f"{name}: channel ID changed after previous uploads; review the ledger first.")
         blocked = [r for r in previous if r["status"] in UNCERTAIN]
-        candidates, omissions = eligible_videos(channel, inventory)
+        candidates, omissions = eligible_videos(channel, channel_inventory)
         skipped.extend(omissions)
         used_paths = {r["path"] for r in previous}
         used_blobs = {r.get("blob_sha") for r in previous}
@@ -218,7 +259,8 @@ def plan(config, inventory, records, now):
         remaining = list(unique.values())
         occupied = {stamp(parse_time(r["publish_at"])) for r in previous if r.get("publish_at")}
         summaries[name] = {"enabled": channel["enabled"], "eligible": len(candidates),
-                           "remaining": len(remaining), "blocked": bool(blocked)}
+                           "remaining": len(remaining), "blocked": bool(blocked),
+                           "source_ref": channel.get("source_ref", config["source_ref"])}
         if blocked:
             continue
         queue = iter(remaining)
@@ -237,6 +279,8 @@ def plan(config, inventory, records, now):
                                 "channel_id": channel["channel_id"], "path": video["path"],
                                 "blob_sha": video["sha"], "size": video["size"], "publish_at": when,
                                 "local_time": local.isoformat(), "enabled": channel["enabled"]})
+                if source:
+                    planned[-1].update(source_ref=source["ref"], source_commit=source["commit"])
     planned.sort(key=lambda row: (row["publish_at"], row["channel"]))
     return {"generated_at": stamp(now), "timezone": config["timezone"], "channels": summaries,
             "posts": planned, "skipped": skipped}
@@ -274,10 +318,10 @@ def track_title(github, commit, path, inventory):
 
 def metadata(github, commit, post, channel, inventory):
     path = PurePosixPath(post["path"])
-    captions = [str(path.with_suffix(".caption.txt"))]
-    if channel.get("caption_fallback_prefix"):
-        captions.append(channel["caption_fallback_prefix"] + path.stem + ".caption.txt")
+    captions = caption_paths(channel, path)
     caption = next((github.text(commit, p).strip() for p in captions if p in inventory), "")
+    if channel.get("require_caption") and not caption:
+        raise PublishingError(f"{post['path']}: a nonempty post caption is required.")
     description = caption or channel["default_description"]
     if len(description) > 5000 or "<" in description or ">" in description:
         raise PublishingError(f"{post['path']}: caption exceeds YouTube description constraints.")
@@ -357,7 +401,7 @@ def connect_channels(config, youtube_factory=YouTube):
     return services
 
 
-def execute(config, report, inventory, commit, github, ledger, youtube_factory=YouTube):
+def execute(config, report, inventory, commit, github, ledger, youtube_factory=YouTube, sources=None):
     if os.environ.get("YOUTUBE_PUBLISHING_ENABLED") != "true":
         raise PublishingError("Publishing is disabled. Set YOUTUBE_PUBLISHING_ENABLED=true after channel setup.")
     if not github.token:
@@ -366,17 +410,27 @@ def execute(config, report, inventory, commit, github, ledger, youtube_factory=Y
     if blocked:
         raise PublishingError("Resolve interrupted uploads before continuing: " + ", ".join(blocked))
     posts = [p for p in report["posts"] if p["enabled"]][:config["max_uploads_per_run"]]
+    selected_sources = {}
+    for post in posts:
+        channel = config["channels"][post["channel"]]
+        source = (sources or {}).get(post["channel"])
+        if channel.get("source_ref") and (not source or source["ref"] != channel["source_ref"]
+                or post.get("source_commit") != source["commit"]):
+            raise PublishingError(f"{post['channel']}: source snapshot does not match its planned upload.")
+        selected_sources[post["channel"]] = (
+            (source["commit"], source["inventory"]) if source else (commit, inventory))
     # Verify every enabled destination, including when the lookahead is already full.
     services = connect_channels(config, youtube_factory)
     completed = []
     for post in posts:
         channel = config["channels"][post["channel"]]
-        body = metadata(github, commit, post, channel, inventory)
+        source_commit, source_inventory = selected_sources[post["channel"]]
+        body = metadata(github, source_commit, post, channel, source_inventory)
         with tempfile.TemporaryDirectory(prefix="youtube-upload-") as directory:
             file = Path(directory) / "video.mp4"
-            github.download(commit, inventory[post["path"]], file)
+            github.download(source_commit, source_inventory[post["path"]], file)
             record = {k: v for k, v in post.items() if k not in {"key", "enabled"}}
-            record.update(status="uploading", source_commit=commit, title=body["snippet"]["title"])
+            record.update(status="uploading", source_commit=source_commit, title=body["snippet"]["title"])
             ledger.records[post["key"]] = record
             ledger.save()  # Must succeed BEFORE any call that can create a YouTube video.
             video_id = services[post["channel"]].upload(file, body)
@@ -397,10 +451,10 @@ def execute(config, report, inventory, commit, github, ledger, youtube_factory=Y
 
 def write_summary(report, completed, destination):
     lines = ["## YouTube publishing", "", f"Time zone: {report['timezone']}", "",
-             "| Folder | Eligible videos | Remaining | Connection |", "|---|---:|---:|---|"]
+             "| Folder | Source branch | Eligible videos | Remaining | Connection |", "|---|---|---:|---:|---|"]
     for name, data in report["channels"].items():
         status = "Needs reconciliation" if data["blocked"] else ("Enabled" if data["enabled"] else "Awaiting setup")
-        lines.append(f"| {name} | {data['eligible']} | {data['remaining']} | {status} |")
+        lines.append(f"| {name} | {data['source_ref']} | {data['eligible']} | {data['remaining']} | {status} |")
     lines += ["", f"Previewed posts: {len(report['posts'])}. Uploaded this run: {len(completed)}.",
               f"Skipped guide-track videos needing a platform sound: {len(report['skipped'])}.", ""]
     for item in completed:
@@ -431,11 +485,12 @@ def main():
                 return 0
         github = GitHub(config["repository"], os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"))
         commit, inventory = github.inventory(args.source_ref or config["source_ref"])
+        sources = load_channel_sources(config, github)
         ledger = Ledger(github, config["state_branch"])
-        report = plan(config, inventory, ledger.records, datetime.now(UTC))
+        report = plan(config, inventory, ledger.records, datetime.now(UTC), sources)
         if args.report:
             args.report.write_text(json.dumps(report, indent=2) + "\n")
-        completed = execute(config, report, inventory, commit, github, ledger) if args.execute else []
+        completed = execute(config, report, inventory, commit, github, ledger, sources=sources) if args.execute else []
         write_summary(report, completed, os.environ.get("GITHUB_STEP_SUMMARY"))
     except Exception as exc:
         # Google HTTP exceptions can embed request URLs or tokens. Keep logs concise.
