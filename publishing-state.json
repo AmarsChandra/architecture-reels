@@ -464,6 +464,19 @@
       "status": "scheduled",
       "title": "The Graveyard Guard",
       "video_id": "8FmuJwef0sc"
+    },
+    "worst-lives:worst-lives/episodes/guano_island/guano_island.mp4": {
+      "blob_sha": "4f53464e52b6870c7c031c96f11ccdb13e0c8905",
+      "channel": "worst-lives",
+      "channel_id": "UCBy3oc4xmhHz0lakcASXKEQ",
+      "local_time": "2027-01-03T14:00:00-05:00",
+      "path": "worst-lives/episodes/guano_island/guano_island.mp4",
+      "publish_at": "2027-01-03T19:00:00Z",
+      "size": 79746642,
+      "source_commit": "e15e3f817b7d4f79a5ce219b6bc3db0868ba2b98",
+      "source_ref": "worst-lives",
+      "status": "uploading",
+      "title": "The Poop Miner"
     }
   },
   "version": 1
