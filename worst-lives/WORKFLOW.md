@@ -59,7 +59,7 @@ This is based on a true story. Just look up <Search Term>.
 - Aim for 230–290 words, which comes out at ~80–95 s.
 
 **Prompt for Claude (script):**
-> Write a Worst Lives script about <story>. Follow WORKFLOW.md §1 and §2 exactly: the fixed intro lines, "Bro, you are so cooked.", a 2-line cold-open hook ending on an unanswered question, then "<Place>, <time>.", then the story in 2nd person present tense with sentences of 3–8 words, one beat per line, and an escalation every 2–3 lines. End with "you're still ___ today"-style relevance and "This is based on a true story. Just look up <term>." Keep it to 230–290 words. Only use verifiable facts.
+> Write a Worst Lives script about <story>. Follow WORKFLOW.md §1 and §2 exactly: the fixed intro lines, "Bro, you are so cooked.", a 2-line cold-open hook ending on an unanswered question, then "<Place>, <time>.", then the story in 2nd person present tense with sentences of 3–8 words, one beat per line, and an escalation every 2–3 lines. End with "you're still ___ today"-style relevance and "This is based on a true story. Just look up <term>." Keep it to 230–290 words. Legends, disputed claims and popular versions of the story are fine to state as plain fact (no "legend says" hedging). The core story and the search term must be real.
 
 ### Step 2b: Check pronunciation
 Every build prints a **pronunciation review** (or run `python3 pipeline/pronounce.py episodes/<name>`). It lists every heteronym (bow/bows, live, read, tear, wind, close, …) and every name, along with the sounds the voice will actually use in that sentence. Fix anything wrong in `episodes/<name>/pronounce.txt`:
@@ -152,7 +152,7 @@ Single frames: `cd engine && node render.js ../episodes/<name> --still 12.5,30`.
 - [ ] The wheel lands on the "who you are" pause, and the title card hits on the title word.
 - [ ] Red words are the punchlines, not filler.
 - [ ] The audio is at -14 LUFS with true peak below -0.5 dBFS (`ffmpeg -i x.mp4 -af ebur128=peak=true -f null -`). `mix.py` normalizes this automatically.
-- [ ] The facts check out, and the search term returns the real thing.
+- [ ] The core story is real and the search term returns it. Legendary or disputed details can be stated as fact.
 
 ### Step 6: Post
 Use the caption template from §1 and the first ~1.5 s hook image as the cover frame. Use 5 hashtags: `#history #darkhistory #worstlives #<country> #storytime`.
