@@ -394,6 +394,19 @@
       "status": "scheduled",
       "title": "The Woman Who Can't Stop",
       "video_id": "lxgBrVEqN3c"
+    },
+    "worst-lives:worst-lives/episodes/dead_outlaw/dead_outlaw.mp4": {
+      "blob_sha": "7b4add0164f4bcb4fc1a37269347173de6a06616",
+      "channel": "worst-lives",
+      "channel_id": "UCBy3oc4xmhHz0lakcASXKEQ",
+      "local_time": "2027-01-01T19:00:00-05:00",
+      "path": "worst-lives/episodes/dead_outlaw/dead_outlaw.mp4",
+      "publish_at": "2027-01-02T00:00:00Z",
+      "size": 87399761,
+      "source_commit": "e15e3f817b7d4f79a5ce219b6bc3db0868ba2b98",
+      "source_ref": "worst-lives",
+      "status": "uploading",
+      "title": "The Dead Outlaw"
     }
   },
   "version": 1
