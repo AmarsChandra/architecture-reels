@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "I Keep Forgettin'",
+  "artist": "Michael McDonald",
+  "year": 1982,
+  "bpm": 94.95,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Regulate",
+  "artist": "Warren G",
+  "year": 1994,
+  "bpm": 95.45,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0,
+ "pitch_st": 0.0,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 94.95 -> 95.45 BPM",
+  "search": "best    speed 1.0000 (100%)  pitch +0.00 st  linked +0.00  -> varispeed   [mix vs song mixg]  score 0.567",
+  "controls": "control pitch +2.0: 0.320, pitch -2.0: 0.316   margin +0.247"
+ },
+ "map": {
+  "sample_t0": 22.389,
+  "song_t0": 5.352
+ }
+}
