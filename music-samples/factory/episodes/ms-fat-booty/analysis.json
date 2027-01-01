@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "One Step Ahead",
+  "artist": "Aretha Franklin",
+  "year": 1965,
+  "bpm": 85.5,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Ms. Fat Booty",
+  "artist": "Mos Def",
+  "year": 1999,
+  "bpm": 90.45,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0579,
+ "pitch_st": 0.5,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 85.50 -> 90.45 BPM",
+  "search": "best    speed 1.0579 (106%)  pitch +0.50 st  linked +0.97  -> stretch+pitch   [mix vs song mixg]  score 0.456",
+  "controls": "control speed 1.0, pitch 0: 0.394, pitch +2.5: 0.244, pitch -1.5: 0.326   margin +0.062"
+ },
+ "map": {
+  "sample_t0": 14.811,
+  "song_t0": 4.969
+ }
+}

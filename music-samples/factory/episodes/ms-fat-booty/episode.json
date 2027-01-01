@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Ms. Fat Booty",
+   "artist": "Mos Def",
+   "meta": "1999 · 90 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "One Step Ahead",
+   "artist": "Aretha Franklin",
+   "meta": "1965 · 85 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 4.73,
+   "thumb": "sample",
+   "title": "Speed it up",
+   "panels": [
+    {
+     "label": "ARETHA FRANKLIN",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "85 BPM",
+     "playhead": false
+    },
+    {
+     "label": "ARETHA FRANKLIN",
+     "tag": "SPED UP",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "90 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "106%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "85 → 90"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 4.73,
+   "thumb": "sample",
+   "title": "Pitch it up",
+   "panels": [
+    {
+     "label": "ARETHA FRANKLIN",
+     "tag": "SPED UP",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "106%",
+     "playhead": false
+    },
+    {
+     "label": "ARETHA FRANKLIN",
+     "tag": "AS MOS DEF USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+0.5 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "106%"
+    ],
+    [
+     "PITCH",
+     "+0.5 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "ARETHA FRANKLIN",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "MOS DEF",
+     "tag": "MS. FAT BOOTY",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.653,
+     1
+    ],
+    [
+     5.307,
+     0
+    ],
+    [
+     7.96,
+     1
+    ],
+    [
+     10.614,
+     0
+    ],
+    [
+     13.267,
+     1
+    ],
+    [
+     15.92,
+     0
+    ],
+    [
+     18.574,
+     1
+    ],
+    [
+     21.227,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "106% · +0.5 st",
+   "panels": [
+    {
+     "label": "ARETHA FRANKLIN",
+     "tag": "ONE STEP AHEAD",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "85 BPM",
+     "playhead": false
+    },
+    {
+     "label": "MOS DEF",
+     "tag": "MS. FAT BOOTY",
+     "color": "song",
+     "peaks": "outro",
+     "range": "90 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "106%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "+0.5 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}
