@@ -165,6 +165,18 @@
       "title": "Al Bahr Towers",
       "video_id": "7Sw30Usvfhs"
     },
+    "architecture:architecture/videos/alcantara-bridge.mp4": {
+      "blob_sha": "b99171e323d1860839652b939323abf4da1063cd",
+      "channel": "architecture",
+      "channel_id": "UCyrj3OQavTQvvmLHX9r5HAg",
+      "local_time": "2027-01-04T09:00:00-05:00",
+      "path": "architecture/videos/alcantara-bridge.mp4",
+      "publish_at": "2027-01-04T14:00:00Z",
+      "size": 53520448,
+      "source_commit": "776fc9435e072c2b31772c815b57a4d8cb457b07",
+      "status": "uploading",
+      "title": "Alcantara Bridge"
+    },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
       "channel": "architecture",
