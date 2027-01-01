@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Straight Up",
+  "artist": "Paula Abdul",
+  "year": 1988,
+  "bpm": 95.9,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Work Out",
+  "artist": "J. Cole",
+  "year": 2011,
+  "bpm": 93.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0,
+ "pitch_st": 0.0,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 95.90 -> 93.00 BPM",
+  "search": "best    speed 1.0000 (100%)  pitch +0.00 st  linked +0.00  -> varispeed   [mix vs song mixg]  score 0.435",
+  "controls": "control pitch +2.0: 0.266, pitch -2.0: 0.349   margin +0.085"
+ },
+ "map": {
+  "sample_t0": 1.0,
+  "song_t0": 19.889
+ }
+}

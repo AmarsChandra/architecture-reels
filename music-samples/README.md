@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/work-out.mp4` | J. Cole "Work Out" ← Paula Abdul "Straight Up" | Map | Paula Abdul sample; margin 0.085, as-is; key check agrees |
 | `videos/gangstas-paradise.mp4` | Coolio "Gangsta's Paradise" ← Stevie Wonder "Pastime Paradise" | Map | Stevie Wonder sample; margin 0.159, ~as-is (+0.5 st) |
 | `videos/i.mp4` | Kendrick Lamar "i" ← The Isley Brothers "That Lady" | Map | Isley Brothers sample (the 2014 single); margin 0.168, as-is |
 | `videos/bitch-dont-kill-my-vibe.mp4` | Kendrick Lamar "Bitch, Don't Kill My Vibe" ← Boom Clap Bachelors "Tiden Flyver" | Map | Boom Clap Bachelors sample; margin 0.180, 87% (half the tempo ratio), +1.2 st |
