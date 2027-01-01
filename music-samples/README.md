@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/hot-in-herre.mp4` | Nelly "Hot in Herre" ← Chuck Brown "Bustin' Loose" | Map | Chuck Brown sample; margin 0.060, 97% (= tempo ratio), +1.2 st; key check agrees |
 | `videos/do-for-love.mp4` | 2Pac "Do For Love" ← Bobby Caldwell "What You Won't Do for Love" | Map | Bobby Caldwell sample; margin 0.135, 111% like a record (= tempo ratio) |
 | `videos/warning.mp4` | The Notorious B.I.G. "Warning" ← Isaac Hayes "Walk On By" | Map | Isaac Hayes sample; margin 0.093, 62% (half the tempo ratio), -7.8 st; key check agrees (primary keys) |
 | `videos/no-church-in-the-wild.mp4` | JAY-Z "No Church In The Wild" ← Phil Manzanera "K-Scope" | Map | Phil Manzanera sample; margin 0.131, 69% (= tempo ratio), +6 st; key check agrees |
