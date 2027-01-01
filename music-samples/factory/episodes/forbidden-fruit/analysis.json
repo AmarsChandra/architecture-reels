@@ -1,0 +1,29 @@
+{
+ "sample": {
+  "title": "Mystic Brew",
+  "artist": "Ronnie Foster",
+  "year": 1972,
+  "bpm": 113.55,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Forbidden Fruit",
+  "artist": "J. Cole",
+  "year": 2013,
+  "bpm": 109.95,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0,
+ "pitch_st": 0.0,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 113.55 -> 109.95 BPM",
+  "search": "best    speed 1.0000 (100%)  pitch +0.00 st  linked +0.00  -> varispeed   [mix vs song mixg]  score 0.518",
+  "controls": "control pitch +2.0: 0.333, pitch -2.0: 0.376   margin +0.142",
+  "fixed": "all 4 source pairs peak at ~100% / 0 st (0.506-0.556), >=0.11 above the +/-2 st controls"
+ },
+ "map": {
+  "sample_t0": 12.0,
+  "song_t0": 19.889
+ }
+}

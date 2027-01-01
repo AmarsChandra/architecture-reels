@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/forbidden-fruit.mp4` | J. Cole "Forbidden Fruit" ← Ronnie Foster "Mystic Brew" | Map | Same speed, same key: all 4 source pairs peak at no change, 0.11+ above the ±2 st checks |
 | `videos/fantasy.mp4` | Mariah Carey "Fantasy" ← Tom Tom Club "Genius of Love" | Map | 98% speed, same key; checked on the 1981 original (the Deezer match was a live album) |
 | `videos/got-til-its-gone.mp4` | Janet Jackson "Got 'Til It's Gone" ← Joni Mitchell "Big Yellow Taxi" | Map | 104% speed, +1.2 st set separately (margin +0.243) |
 | `videos/the-recipe.mp4` | Kendrick Lamar "The Recipe" ← Twin Sister "Meet the Frownies" | Map | 107% speed, +1.2 st (plain varispeed); tempo agrees |
