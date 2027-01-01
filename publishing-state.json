@@ -436,6 +436,19 @@
       "status": "scheduled",
       "title": "The Stolen Giant",
       "video_id": "FLAvOm_0Hms"
+    },
+    "worst-lives:worst-lives/episodes/grandkids/grandkids.mp4": {
+      "blob_sha": "6a8b19b1c931dd7583a5a3d309e3be86ac493c25",
+      "channel": "worst-lives",
+      "channel_id": "UCBy3oc4xmhHz0lakcASXKEQ",
+      "local_time": "2027-01-02T19:00:00-05:00",
+      "path": "worst-lives/episodes/grandkids/grandkids.mp4",
+      "publish_at": "2027-01-03T00:00:00Z",
+      "size": 87195398,
+      "source_commit": "e15e3f817b7d4f79a5ce219b6bc3db0868ba2b98",
+      "source_ref": "worst-lives",
+      "status": "uploading",
+      "title": "The Nodding Grandpa"
     }
   },
   "version": 1
