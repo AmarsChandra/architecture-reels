@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Memory Lane (Sittin' In Da Park)",
+   "artist": "Nas",
+   "meta": "1994 · 89 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "We're in Love",
+   "artist": "Reuben Wilson",
+   "meta": "1974 · 103 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 5.77,
+   "thumb": "sample",
+   "title": "Slow it down",
+   "panels": [
+    {
+     "label": "REUBEN WILSON",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "103 BPM",
+     "playhead": false
+    },
+    {
+     "label": "REUBEN WILSON",
+     "tag": "SLOWED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "89 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "87%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "103 → 89"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 5.77,
+   "thumb": "sample",
+   "title": "Pitch it down",
+   "panels": [
+    {
+     "label": "REUBEN WILSON",
+     "tag": "SLOWED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "87%",
+     "playhead": false
+    },
+    {
+     "label": "REUBEN WILSON",
+     "tag": "AS NAS USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "−1.8 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "87%"
+    ],
+    [
+     "PITCH",
+     "−1.8 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "REUBEN WILSON",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "NAS",
+     "tag": "MEMORY LANE (SITTIN' IN DA PARK)",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.682,
+     1
+    ],
+    [
+     5.363,
+     0
+    ],
+    [
+     8.045,
+     1
+    ],
+    [
+     10.726,
+     0
+    ],
+    [
+     13.408,
+     1
+    ],
+    [
+     16.089,
+     0
+    ],
+    [
+     18.771,
+     1
+    ],
+    [
+     21.453,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "87% · −1.8 st",
+   "panels": [
+    {
+     "label": "REUBEN WILSON",
+     "tag": "WE'RE IN LOVE",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "103 BPM",
+     "playhead": false
+    },
+    {
+     "label": "NAS",
+     "tag": "MEMORY LANE (SITTIN' IN DA PARK)",
+     "color": "song",
+     "peaks": "outro",
+     "range": "89 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "87%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "−1.8 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

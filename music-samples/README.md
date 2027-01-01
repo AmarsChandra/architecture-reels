@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/memory-lane.mp4` | Nas "Memory Lane (Sittin' In Da Park)" ← Reuben Wilson "We're in Love" | Map | Reuben Wilson sample; margin 0.075, 87% (= tempo ratio), -1.8 st; key check agrees |
 | `videos/everybody.mp4` | Nicki Minaj "Everybody" ← Junior Senior "Move Your Feet" | Map | Junior Senior sample; margin 0.113, 116% (= tempo ratio), pitch kept |
 | `videos/pink-friday-girls.mp4` | Nicki Minaj "Pink Friday Girls" ← Cyndi Lauper "Girls Just Want to Have Fun" | Map | Cyndi Lauper sample; margin 0.079, 105% (= tempo ratio), same key; key check agrees |
 | `videos/barbie-dreams.mp4` | Nicki Minaj "Barbie Dreams" ← The Notorious B.I.G. "Just Playing (Dreams)" | Map | Notorious B.I.G. sample; margin 0.275, as-is; key check agrees |

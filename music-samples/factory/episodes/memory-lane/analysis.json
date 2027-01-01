@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "We're in Love",
+  "artist": "Reuben Wilson",
+  "year": 1974,
+  "bpm": 103.4,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Memory Lane (Sittin' In Da Park)",
+  "artist": "Nas",
+  "year": 1994,
+  "bpm": 89.5,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.8656,
+ "pitch_st": -1.83,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 103.40 -> 89.50 BPM",
+  "search": "best    speed 0.8656 (87%)  pitch -1.83 st  linked -2.50  -> stretch+pitch   [mix vs song mixg]  score 0.447",
+  "controls": "control pitch 0: 0.372, speed 1.0, pitch 0: 0.352, pitch +0.2: 0.372, pitch -3.8: 0.360   margin +0.075"
+ },
+ "map": {
+  "sample_t0": 19.043,
+  "song_t0": 3.831
+ }
+}
