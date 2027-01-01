@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Half Mast",
+  "artist": "Empire of the Sun",
+  "year": 2008,
+  "bpm": 127.0,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "The Spins",
+  "artist": "Mac Miller",
+  "year": 2010,
+  "bpm": 127.05,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0,
+ "pitch_st": 0.0,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 127.00 -> 127.05 BPM",
+  "search": "best    speed 1.0000 (100%)  pitch +0.00 st  linked +0.00  -> varispeed   [mix vs song mixg]  score 0.801",
+  "controls": "control pitch +2.0: 0.290, pitch -2.0: 0.438   margin +0.363"
+ },
+ "map": {
+  "sample_t0": 0.0,
+  "song_t0": 19.889
+ }
+}

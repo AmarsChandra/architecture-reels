@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "The Spins",
+   "artist": "Mac Miller",
+   "meta": "2010 · 127 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Half Mast",
+   "artist": "Empire of the Sun",
+   "meta": "2008 · 127 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 5.0,
+   "thumb": "sample",
+   "title": "Same speed",
+   "panels": [
+    {
+     "label": "EMPIRE OF THE SUN",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "127 BPM",
+     "playhead": false
+    },
+    {
+     "label": "EMPIRE OF THE SUN",
+     "tag": "SAME SPEED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "127 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "127 → 127"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 5.0,
+   "thumb": "sample",
+   "title": "Same key",
+   "panels": [
+    {
+     "label": "EMPIRE OF THE SUN",
+     "tag": "SAME SPEED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "100%",
+     "playhead": false
+    },
+    {
+     "label": "EMPIRE OF THE SUN",
+     "tag": "AS USED",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+0.0 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "EMPIRE OF THE SUN",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "MAC MILLER",
+     "tag": "THE SPINS",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     1.889,
+     1
+    ],
+    [
+     3.778,
+     0
+    ],
+    [
+     5.667,
+     1
+    ],
+    [
+     7.556,
+     0
+    ],
+    [
+     9.445,
+     1
+    ],
+    [
+     11.334,
+     0
+    ],
+    [
+     13.223,
+     1
+    ],
+    [
+     15.112,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "100% · same key",
+   "panels": [
+    {
+     "label": "EMPIRE OF THE SUN",
+     "tag": "HALF MAST",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "127 BPM",
+     "playhead": false
+    },
+    {
+     "label": "MAC MILLER",
+     "tag": "THE SPINS",
+     "color": "song",
+     "peaks": "outro",
+     "range": "127 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

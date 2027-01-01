@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/the-spins.mp4` | Mac Miller "The Spins" ← Empire of the Sun "Half Mast" | Map | Empire of the Sun sample; margin 0.363, as-is |
 | `videos/kool-aid-frozen-pizza.mp4` | Mac Miller "Kool Aid & Frozen Pizza" ← Lord Finesse "Hip 2 da Game" | Map | Lord Finesse sample; margin 0.411, as-is |
 | `videos/red-ruby-da-sleeze.mp4` | Nicki Minaj "Red Ruby Da Sleeze" ← Lumidee "Never Leave You" | Map | Lumidee sample, Apple original; margin 0.090, speed matches tempo ratio |
 | `videos/truffle-butter.mp4` | Nicki Minaj "Truffle Butter" ← Maya Jane Coles "What They Say" | Map | 84% speed, −2.8 st (plain varispeed), match 0.919 |
