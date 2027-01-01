@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/your-love.mp4` | Nicki Minaj "Your Love" ← Annie Lennox "No More I Love You's" | Map | Re-analysed with the tempo-consistent search: 106% speed (= tempo ratio), +1.2 st, margin 0.127 |
 | `videos/the-light.mp4` | Common "The Light" ← Bobby Caldwell "Open Your Eyes" | Map | Bobby Caldwell sample; margin 0.299, speed = tempo ratio |
 | `videos/juicy.mp4` | The Notorious B.I.G. "Juicy" ← Mtume "Juicy Fruit" | Map | Mtume sample; margin 0.278, as-is; key check agrees |
 | `videos/hey-mama.mp4` | Kanye West "Hey Mama" ← Donal Leace "Today Won't Come Again" | Map | Re-analysed with the tempo-consistent search: 109% speed (= tempo ratio), -1.3 st, margin 0.141; key check agrees by tonic (F to E) |
