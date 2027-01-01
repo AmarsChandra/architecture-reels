@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "I Love You More and More",
+  "artist": "Tom Brock",
+  "year": 1974,
+  "bpm": 158.55,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Girls, Girls, Girls",
+  "artist": "JAY-Z",
+  "year": 2001,
+  "bpm": 82.9,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0457,
+ "pitch_st": 6.0,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 158.55 -> 82.90 BPM",
+  "search": "best    speed 1.0457 (105%)  pitch +6.00 st  linked +0.77  -> stretch+pitch   [mix vs song music]  score 0.421",
+  "controls": "control pitch 0: 0.176, speed 1.0, pitch 0: 0.172, pitch +8.0: 0.315, pitch +4.0: 0.285   margin +0.107"
+ },
+ "map": {
+  "sample_t0": 22.389,
+  "song_t0": 19.889
+ }
+}
