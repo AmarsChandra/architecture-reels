@@ -1,0 +1,23 @@
+{
+  "title": "Pas Contente",
+  "artist": "Vaudou Game",
+  "label": "Hot Casa",
+  "year": "2014",
+  "genre": "Afrobeat",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/477369062",
+  "video_url": "",
+  "_deezer_genres": [
+    "Soul & Funk"
+  ],
+  "_deezer_release_date": "2014-09-25",
+  "target": [
+    3812,
+    2648
+  ]
+}
