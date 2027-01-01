@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Today",
+  "artist": "Tom Scott",
+  "year": 1967,
+  "bpm": 108.55,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "They Reminisce Over You (T.R.O.Y.)",
+  "artist": "Pete Rock & C.L. Smooth",
+  "year": 1992,
+  "bpm": 101.8,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.9378,
+ "pitch_st": -1.33,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 108.55 -> 101.80 BPM",
+  "search": "best    speed 0.9378 (94%)  pitch -1.33 st  linked -1.11  -> varispeed   [mix vs song mixg]  score 0.613",
+  "controls": "control pitch 0: 0.367, speed 1.0, pitch 0: 0.345, pitch +0.7: 0.386, pitch -3.3: 0.379   margin +0.226"
+ },
+ "map": {
+  "sample_t0": 6.565,
+  "song_t0": 15.012
+ }
+}

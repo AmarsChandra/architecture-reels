@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/they-reminisce-over-you.mp4` | Pete Rock & C.L. Smooth "They Reminisce Over You (T.R.O.Y.)" ← Tom Scott "Today" | Map | Tom Scott sample; margin 0.226, 94% like a record (= tempo ratio) |
 | `videos/big-poppa.mp4` | The Notorious B.I.G. "Big Poppa" ← The Isley Brothers "Between the Sheets" | Map | Isley Brothers sample; margin 0.275, as-is; key check agrees |
 | `videos/power.mp4` | Kanye West "POWER" ← King Crimson "21st Century Schizoid Man" | Map | Re-analysed with the tempo-consistent search: 110% speed (2x tempo ratio), +1.5 st like a record (varispeed), margin 0.087 |
 | `videos/new-slaves.mp4` | Kanye West "New Slaves" ← Omega "Gyöngyhajú lány" | Map | Re-analysed with the tempo-consistent search: 109% speed (2x tempo ratio), -2.5 st, margin 0.070 |
