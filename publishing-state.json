@@ -459,8 +459,10 @@
       "publish_at": "2027-01-02T16:30:00Z",
       "size": 12370417,
       "source_commit": "74a2ca6383460f0e6365ea97bfb65554541624fa",
-      "status": "uploading",
-      "title": "Adriano Celentano \u2014 Prisencolinensinainciusol"
+      "status": "uploaded",
+      "title": "Adriano Celentano \u2014 Prisencolinensinainciusol",
+      "uploaded_at": "2027-01-01T13:55:35.364670Z",
+      "video_id": "AAyf2jmdO_U"
     },
     "worst-lives:worst-lives/episodes/aztec_god/aztec_god.mp4": {
       "blob_sha": "e334861ef288278ae9e7aa8b9698c8382e932e31",
