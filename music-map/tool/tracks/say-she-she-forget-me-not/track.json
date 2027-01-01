@@ -1,0 +1,23 @@
+{
+  "title": "Forget Me Not",
+  "artist": "Say She She",
+  "label": "Karma Chief",
+  "year": "2022",
+  "genre": "Disco",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1621078202",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2022-02-08",
+  "target": [
+    3255,
+    2072
+  ]
+}
