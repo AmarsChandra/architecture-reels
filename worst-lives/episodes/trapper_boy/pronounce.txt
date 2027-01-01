@@ -1,0 +1,2 @@
+# Per-episode pronunciation fixes
+# Reviewed: Huskar /hˈʌskɑːɹ/ (HUSS-kar) and Tuppence are already correct; no overrides needed.
