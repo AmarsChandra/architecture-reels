@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/duckworth.mp4` | Kendrick Lamar "DUCKWORTH." ← Ted Taylor "Be Ever Wonderful" | Map | Ted Taylor sample; margin 0.079, 62% (half the tempo ratio), -2.2 st; key check agrees |
 | `videos/gettin-jiggy-wit-it.mp4` | Will Smith "Gettin' Jiggy Wit It" ← Sister Sledge "He's the Greatest Dancer" | Map | Sister Sledge sample; margin 0.149, ~tempo ratio, -1 st; key check agrees |
 | `videos/regulate.mp4` | Warren G "Regulate" ← Michael McDonald "I Keep Forgettin'" | Map | Michael McDonald sample; margin 0.247, as-is; key check agrees |
 | `videos/ice-ice-baby.mp4` | Vanilla Ice "Ice Ice Baby" ← Queen "Under Pressure" | Map | Queen & David Bowie sample; original recording of the song (To the Extreme, Apple preview); margin 0.338, as-is |

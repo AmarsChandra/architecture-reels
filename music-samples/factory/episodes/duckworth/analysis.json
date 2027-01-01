@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Be Ever Wonderful",
+  "artist": "Ted Taylor",
+  "year": 1971,
+  "bpm": 71.75,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "DUCKWORTH.",
+  "artist": "Kendrick Lamar",
+  "year": 2017,
+  "bpm": 89.4,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.623,
+ "pitch_st": -2.17,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 71.75 -> 89.40 BPM",
+  "search": "best    speed 0.6230 (62%)  pitch -2.17 st  linked -8.19  -> stretch+pitch   [mix vs song mixg]  score 0.556",
+  "controls": "control pitch 0: 0.318, speed 1.0, pitch 0: 0.293, pitch -0.2: 0.291, pitch -4.2: 0.477   margin +0.079"
+ },
+ "map": {
+  "sample_t0": 9.345,
+  "song_t0": 15.882
+ }
+}

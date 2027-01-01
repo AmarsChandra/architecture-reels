@@ -1,0 +1,224 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "DUCKWORTH.",
+   "artist": "Kendrick Lamar",
+   "meta": "2017",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Be Ever Wonderful",
+   "artist": "Ted Taylor",
+   "meta": "1971",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 8.03,
+   "thumb": "sample",
+   "title": "Slow it down",
+   "panels": [
+    {
+     "label": "TED TAYLOR",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "",
+     "playhead": false
+    },
+    {
+     "label": "TED TAYLOR",
+     "tag": "SLOWED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": ""
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "62%",
+     "song"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 8.03,
+   "thumb": "sample",
+   "title": "Pitch it down",
+   "panels": [
+    {
+     "label": "TED TAYLOR",
+     "tag": "SLOWED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "62%",
+     "playhead": false
+    },
+    {
+     "label": "TED TAYLOR",
+     "tag": "AS USED",
+     "color": "song",
+     "peaks": "proc",
+     "range": "−2.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "62%"
+    ],
+    [
+     "PITCH",
+     "−2.2 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "TED TAYLOR",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "KENDRICK LAMAR",
+     "tag": "DUCKWORTH.",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.685,
+     1
+    ],
+    [
+     5.369,
+     0
+    ],
+    [
+     8.054,
+     1
+    ],
+    [
+     10.738,
+     0
+    ],
+    [
+     13.423,
+     1
+    ],
+    [
+     16.107,
+     0
+    ],
+    [
+     18.792,
+     1
+    ],
+    [
+     21.477,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "62% · −2.2 st",
+   "panels": [
+    {
+     "label": "TED TAYLOR",
+     "tag": "BE EVER WONDERFUL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "",
+     "playhead": false
+    },
+    {
+     "label": "KENDRICK LAMAR",
+     "tag": "DUCKWORTH.",
+     "color": "song",
+     "peaks": "outro",
+     "range": ""
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "62%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "−2.2 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}
