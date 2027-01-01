@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "I Have Nothing",
+  "artist": "Whitney Houston",
+  "year": 1992,
+  "bpm": 102.0,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Tuscan Leather",
+  "artist": "Drake",
+  "year": 2013,
+  "bpm": 80.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.7843,
+ "pitch_st": -4.33,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 102.00 -> 80.00 BPM",
+  "search": "best    speed 0.7843 (78%)  pitch -4.33 st  linked -4.21  -> varispeed   [vocals vs song vocals]  score 0.395",
+  "controls": "control pitch 0: 0.146, speed 1.0, pitch 0: 0.140, pitch -2.3: 0.304, pitch -6.3: 0.300   margin +0.090"
+ },
+ "map": {
+  "sample_t0": 4.706,
+  "song_t0": 19.889
+ }
+}

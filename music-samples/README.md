@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/tuscan-leather.mp4` | Drake "Tuscan Leather" ← Whitney Houston "I Have Nothing" | Map | 78% speed, −4.3 st (plain varispeed); tempo agrees |
 | `videos/empire-state-of-mind.mp4` | JAY-Z "Empire State Of Mind" ← The Moments "Love On A Two-Way Street" | Map | 122% speed, +3.5 st (varispeed); Deezer and Apple sample previews agree |
 | `videos/izzo.mp4` | JAY-Z "Izzo (H.O.V.A.)" ← The Jackson 5 "I Want You Back" | Map | 88% speed, −1.8 st (plain varispeed); tempo agrees |
 | `videos/dont-stop-the-music.mp4` | Rihanna "Don't Stop the Music" ← Michael Jackson "Wanna Be Startin' Somethin'" | Map | Same speed, −1.5 st; all 26 pieces line up |

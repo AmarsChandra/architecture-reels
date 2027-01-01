@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Tuscan Leather",
+   "artist": "Drake",
+   "meta": "2013 · 80 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "I Have Nothing",
+   "artist": "Whitney Houston",
+   "meta": "1992 · 102 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 6.37,
+   "thumb": "sample",
+   "title": "Slow it down",
+   "panels": [
+    {
+     "label": "WHITNEY HOUSTON",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "102 BPM",
+     "playhead": false
+    },
+    {
+     "label": "WHITNEY HOUSTON",
+     "tag": "SLOWED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "80 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "78%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "102 → 80"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 6.37,
+   "thumb": "sample",
+   "title": "Pitch it down",
+   "panels": [
+    {
+     "label": "WHITNEY HOUSTON",
+     "tag": "SLOWED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "78%",
+     "playhead": false
+    },
+    {
+     "label": "WHITNEY HOUSTON",
+     "tag": "AS DRAKE USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "−4.3 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "78%"
+    ],
+    [
+     "PITCH",
+     "−4.3 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "WHITNEY HOUSTON",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "DRAKE",
+     "tag": "TUSCAN LEATHER",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     3.0,
+     1
+    ],
+    [
+     6.0,
+     0
+    ],
+    [
+     9.0,
+     1
+    ],
+    [
+     12.0,
+     0
+    ],
+    [
+     15.0,
+     1
+    ],
+    [
+     18.0,
+     0
+    ],
+    [
+     21.0,
+     1
+    ],
+    [
+     24.0,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "78% · −4.3 st",
+   "panels": [
+    {
+     "label": "WHITNEY HOUSTON",
+     "tag": "I HAVE NOTHING",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "102 BPM",
+     "playhead": false
+    },
+    {
+     "label": "DRAKE",
+     "tag": "TUSCAN LEATHER",
+     "color": "song",
+     "peaks": "outro",
+     "range": "80 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "78%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "−4.3 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

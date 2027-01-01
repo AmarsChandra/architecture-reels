@@ -1,0 +1,18 @@
+{
+ "song": {
+  "title": "Tuscan Leather",
+  "artist": "Drake",
+  "year": 2013,
+  "audio": "raw/song_deezer.mp3",
+  "cover": "raw/song_cover.jpg",
+  "color": "#c4512a"
+ },
+ "sample": {
+  "title": "I Have Nothing",
+  "artist": "Whitney Houston",
+  "year": 1992,
+  "audio": "raw/sample_deezer.mp3",
+  "cover": "raw/sample_cover.jpg",
+  "color": "#2f5f8f"
+ }
+}
