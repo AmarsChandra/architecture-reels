@@ -278,8 +278,9 @@
       "publish_at": "2027-01-04T14:00:00Z",
       "size": 13905482,
       "source_commit": "776fc9435e072c2b31772c815b57a4d8cb457b07",
-      "status": "uploading",
-      "title": "A Man Called Adam \u2014 Estelle"
+      "status": "uploaded",
+      "title": "A Man Called Adam \u2014 Estelle",
+      "video_id": "Mg2rD4yJujU"
     },
     "music-map:music-map/videos/a-place-to-bury-strangers-to-fix-the-gash-in-your-head.mp4": {
       "blob_sha": "18b42c23a02add44d88b43f51a482184da57b9fc",
