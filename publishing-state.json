@@ -269,6 +269,18 @@
       "title": "a-ha \u2014 The Sun Always Shines on T.V.",
       "video_id": "5c0WQ5QnIDE"
     },
+    "music-map:music-map/videos/a-man-called-adam-estelle.mp4": {
+      "blob_sha": "1a0afcb8ba916c8763d1faacdcd859bde3d4f02c",
+      "channel": "music-map",
+      "channel_id": "UCb3aMCsyHU26-320pHs7lhg",
+      "local_time": "2027-01-04T09:00:00-05:00",
+      "path": "music-map/videos/a-man-called-adam-estelle.mp4",
+      "publish_at": "2027-01-04T14:00:00Z",
+      "size": 13905482,
+      "source_commit": "776fc9435e072c2b31772c815b57a4d8cb457b07",
+      "status": "uploading",
+      "title": "A Man Called Adam \u2014 Estelle"
+    },
     "music-map:music-map/videos/a-place-to-bury-strangers-to-fix-the-gash-in-your-head.mp4": {
       "blob_sha": "18b42c23a02add44d88b43f51a482184da57b9fc",
       "channel": "music-map",
