@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "That Lady",
+  "artist": "The Isley Brothers",
+  "year": 1973,
+  "bpm": 124.0,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "i",
+  "artist": "Kendrick Lamar",
+  "year": 2014,
+  "bpm": 121.95,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0,
+ "pitch_st": 0.0,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 124.00 -> 121.95 BPM",
+  "search": "best    speed 1.0000 (100%)  pitch +0.00 st  linked +0.00  -> varispeed   [mix vs song mixg]  score 0.509",
+  "controls": "control pitch +2.0: 0.243, pitch -2.0: 0.341   margin +0.168"
+ },
+ "map": {
+  "sample_t0": 16.0,
+  "song_t0": 19.889
+ }
+}
