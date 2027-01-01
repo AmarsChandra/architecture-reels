@@ -1,0 +1,4 @@
+# Per-episode pronunciation fixes
+Tsutomu = tsuːtˈoʊmuː          # tsu-TOH-moo
+Yamaguchi = jˌɑːməɡˈuːtʃi      # yah-mah-GOO-chee
+Nagasaki = nˌɑːɡəsˈɑːki        # nah-gah-SAH-kee
