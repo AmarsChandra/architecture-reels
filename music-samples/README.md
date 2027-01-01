@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/red-ruby-da-sleeze.mp4` | Nicki Minaj "Red Ruby Da Sleeze" ← Lumidee "Never Leave You" | Map | Lumidee sample, Apple original; margin 0.090, speed matches tempo ratio |
 | `videos/truffle-butter.mp4` | Nicki Minaj "Truffle Butter" ← Maya Jane Coles "What They Say" | Map | 84% speed, −2.8 st (plain varispeed), match 0.919 |
 | `videos/forbidden-fruit.mp4` | J. Cole "Forbidden Fruit" ← Ronnie Foster "Mystic Brew" | Map | Same speed, same key: all 4 source pairs peak at no change, 0.11+ above the ±2 st checks |
 | `videos/fantasy.mp4` | Mariah Carey "Fantasy" ← Tom Tom Club "Genius of Love" | Map | 98% speed, same key; checked on the 1981 original (the Deezer match was a live album) |

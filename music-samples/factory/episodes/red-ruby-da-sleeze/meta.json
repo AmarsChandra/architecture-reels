@@ -1,0 +1,18 @@
+{
+ "song": {
+  "title": "Red Ruby Da Sleeze",
+  "artist": "Nicki Minaj",
+  "year": 2023,
+  "audio": "raw/song_deezer.mp3",
+  "cover": "raw/song_cover.jpg",
+  "color": "#c4512a"
+ },
+ "sample": {
+  "title": "Never Leave You",
+  "artist": "Lumidee",
+  "year": 2003,
+  "audio": "raw/sample_apple.m4a",
+  "cover": "raw/sample_cover.jpg",
+  "color": "#2f5f8f"
+ }
+}

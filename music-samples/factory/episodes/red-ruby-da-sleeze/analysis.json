@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Never Leave You",
+  "artist": "Lumidee",
+  "year": 2003,
+  "bpm": 100.0,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Red Ruby Da Sleeze",
+  "artist": "Nicki Minaj",
+  "year": 2023,
+  "bpm": 98.5,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.9653,
+ "pitch_st": -1.83,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 100.00 -> 98.50 BPM",
+  "search": "best    speed 0.9653 (97%)  pitch -1.83 st  linked -0.61  -> stretch+pitch   [mix vs song mixg]  score 0.423",
+  "controls": "control pitch 0: 0.254, speed 1.0, pitch 0: 0.249, pitch +0.2: 0.254, pitch -3.8: 0.333   margin +0.090"
+ },
+ "map": {
+  "sample_t0": 9.653,
+  "song_t0": 3.17
+ }
+}

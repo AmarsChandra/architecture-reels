@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Red Ruby Da Sleeze",
+   "artist": "Nicki Minaj",
+   "meta": "2023 · 98 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Never Leave You",
+   "artist": "Lumidee",
+   "meta": "2003 · 100 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 5.18,
+   "thumb": "sample",
+   "title": "Slow it down",
+   "panels": [
+    {
+     "label": "LUMIDEE",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "100 BPM",
+     "playhead": false
+    },
+    {
+     "label": "LUMIDEE",
+     "tag": "SLOWED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "98 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "97%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "100 → 98"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 5.18,
+   "thumb": "sample",
+   "title": "Pitch it down",
+   "panels": [
+    {
+     "label": "LUMIDEE",
+     "tag": "SLOWED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "97%",
+     "playhead": false
+    },
+    {
+     "label": "LUMIDEE",
+     "tag": "AS NICKI MINAJ USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "−1.8 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "97%"
+    ],
+    [
+     "PITCH",
+     "−1.8 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "LUMIDEE",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "NICKI MINAJ",
+     "tag": "RED RUBY DA SLEEZE",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.437,
+     1
+    ],
+    [
+     4.873,
+     0
+    ],
+    [
+     7.31,
+     1
+    ],
+    [
+     9.746,
+     0
+    ],
+    [
+     12.183,
+     1
+    ],
+    [
+     14.619,
+     0
+    ],
+    [
+     17.056,
+     1
+    ],
+    [
+     19.492,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "97% · −1.8 st",
+   "panels": [
+    {
+     "label": "LUMIDEE",
+     "tag": "NEVER LEAVE YOU",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "100 BPM",
+     "playhead": false
+    },
+    {
+     "label": "NICKI MINAJ",
+     "tag": "RED RUBY DA SLEEZE",
+     "color": "song",
+     "peaks": "outro",
+     "range": "98 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "97%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "−1.8 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}
