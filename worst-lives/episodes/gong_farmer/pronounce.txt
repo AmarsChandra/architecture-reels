@@ -1,0 +1,2 @@
+# Per-episode pronunciation fixes
+# (review clean: lives/live/does/house correct in context; Gong, Farmer, London, Raker read normally)
