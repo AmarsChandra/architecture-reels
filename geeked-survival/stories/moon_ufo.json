@@ -1,0 +1,2013 @@
+{
+ "title": "You're so fried you call 911 to report a UFO",
+ "post": {
+  "caption": "bro really called 911 on the moon \ud83d\ude2d\ud83c\udf15\ud83d\udc80 #fried #geeked #animation #pov #comedy"
+ },
+ "voices": {
+  "narrator": {
+   "engine": "chatterbox",
+   "prompt": "narrator",
+   "exaggeration": 0.7,
+   "cfg": 0.35,
+   "tempo": 1.08
+  },
+  "kai": {
+   "engine": "chatterbox",
+   "prompt": "kai",
+   "exaggeration": 0.85,
+   "cfg": 0.4,
+   "tempo": 1.0
+  },
+  "officer": {
+   "engine": "chatterbox",
+   "prompt": "officer",
+   "exaggeration": 0.8,
+   "cfg": 0.4,
+   "tempo": 1.02
+  },
+  "dispatcher": {
+   "engine": "chatterbox",
+   "prompt": "girl",
+   "exaggeration": 0.85,
+   "cfg": 0.4,
+   "tempo": 1.04
+  },
+  "coworker": {
+   "engine": "chatterbox",
+   "prompt": "guy",
+   "exaggeration": 0.95,
+   "cfg": 0.35,
+   "tempo": 1.05
+  }
+ },
+ "cast": {
+  "kai": {
+   "skin": "tan",
+   "top": "#2F8F83",
+   "pants": "#3A3F5C",
+   "hair": "dreads",
+   "eyes": "fried",
+   "hood_up": true,
+   "brows": "flat"
+  },
+  "officer": {
+   "skin": "light",
+   "top": "#3F4596",
+   "pants": "#2B2F55",
+   "hair": "short",
+   "hat": "police",
+   "outfit": "police",
+   "mustache": true,
+   "eyes": "normal",
+   "brows": "flat",
+   "trim": "#7A4FC2",
+   "pocket": "#7A4FC2",
+   "lid": 0.07
+  },
+  "dispatcher": {
+   "skin": "brown",
+   "top": "#E8A33D",
+   "pants": "#3A3F5C",
+   "hair": "bun",
+   "glasses": true,
+   "headset": true,
+   "eyes": "normal",
+   "brows": "flat"
+  },
+  "coworker": {
+   "skin": "light",
+   "top": "#8E5BD0",
+   "pants": "#3A3F5C",
+   "hair": "short",
+   "hair_color": "#6B3A22",
+   "headset": true,
+   "eyes": "wide"
+  },
+  "coworker2": {
+   "skin": "deep",
+   "top": "#4FA37A",
+   "pants": "#3A3F5C",
+   "hair": "curly",
+   "headset": true,
+   "eyes": "normal",
+   "brows": "worried"
+  }
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "phone_ear",
+     "props": [
+      "phone"
+     ],
+     "head": [
+      -24,
+      0,
+      0
+     ],
+     "look": [
+      0,
+      0.05
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": -8,
+    "move": {
+     "dolly": 0.1,
+     "orbit": 8
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You're so fucking fried, you call 911 to report a *UFO.*"
+    }
+   ],
+   "anim": [],
+   "motion": {
+    "type": "punch"
+   }
+  },
+  {
+   "id": "gas",
+   "set": "gas_station",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hold2",
+     "props": [
+      "can_L",
+      "bag"
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.3
+    ],
+    "framing": "medium",
+    "yaw": -10,
+    "move": {
+     "follow": "kai",
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You just left the gas station with two honey buns and an *iced tea,*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "kai",
+     "from": [
+      -1.4,
+      1.6
+     ],
+     "to": [
+      0.2,
+      0
+     ],
+     "t": [
+      0,
+      "end-0.5"
+     ],
+     "end_rot": 0
+    }
+   ]
+  },
+  {
+   "id": "long_way",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      -3,
+      0
+     ],
+     "arms": "hold2",
+     "props": [
+      "can_L",
+      "bag"
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.3
+    ],
+    "framing": "wide",
+    "move": {
+     "truck": 1.6,
+     "dolly": 0.08
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "walking home the long way, 'cause the short way has a dog that *knows you.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "kai",
+     "from": [
+      -3.2,
+      -0.6
+     ],
+     "to": [
+      2.0,
+      -0.6
+     ],
+     "t": [
+      0,
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "freeze",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      -0.6
+     ],
+     "arms": "hold2",
+     "props": [
+      "can_L",
+      "bag"
+     ],
+     "eyes": "wide"
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "medium",
+    "move": {
+     "dolly": 0.15,
+     "handheld": 1.5
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Halfway down the block, you *freeze.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "kai",
+     "from": [
+      -1.6,
+      -0.6
+     ],
+     "to": [
+      0,
+      -0.6
+     ],
+     "t": [
+      0,
+      1.0
+     ],
+     "end_rot": 0
+    },
+    {
+     "do": "hop",
+     "who": "kai",
+     "t": [
+      1.05,
+      1.35
+     ]
+    }
+   ],
+   "motion": {
+    "type": "punch"
+   }
+  },
+  {
+   "id": "something",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hold2",
+     "props": [
+      "can_L",
+      "bag"
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": 10,
+    "dz": -0.1,
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "There's something in the sky."
+    }
+   ],
+   "anim": [
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      -26,
+      0,
+      4
+     ],
+     "t": [
+      0.2,
+      1.0
+     ]
+    },
+    {
+     "do": "look",
+     "who": "kai",
+     "to": [
+      0.01,
+      0.06
+     ],
+     "t": [
+      0.3,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moon1",
+   "set": "street",
+   "chars": {},
+   "cam": {
+    "target": [
+     -6,
+     30,
+     16
+    ],
+    "framing": "wide",
+    "move": {
+     "dolly": 0.2,
+     "rise": 0.3
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "It's big. It's white. It's *glowing.*"
+    }
+   ],
+   "anim": [],
+   "motion": {
+    "type": "hold"
+   }
+  },
+  {
+   "id": "not_moving",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hold2",
+     "props": [
+      "can_L",
+      "bag"
+     ],
+     "head": [
+      -24,
+      0,
+      0
+     ],
+     "look": [
+      0,
+      0.05
+     ],
+     "eyes": "wide"
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "extreme_close",
+    "move": {
+     "dolly": 0.25
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "And it's just *sitting there.* Watching you."
+    }
+   ],
+   "anim": [],
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   }
+  },
+  {
+   "id": "steps_left",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0.8,
+      -0.6
+     ],
+     "arms": "hold2",
+     "props": [
+      "can_L",
+      "bag"
+     ],
+     "head": [
+      -24,
+      0,
+      0
+     ],
+     "look": [
+      0,
+      0.05
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.2
+    ],
+    "framing": "wide",
+    "move": {
+     "dolly": 0.05
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You take three steps left."
+    },
+    {
+     "spk": "narrator",
+     "text": "It *follows you.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "kai",
+     "from": [
+      0.8,
+      -0.6
+     ],
+     "to": [
+      -0.6,
+      -0.6
+     ],
+     "t": [
+      0.1,
+      "L1"
+     ],
+     "face": "keep"
+    },
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      -26,
+      0,
+      -10
+     ],
+     "t": [
+      "L1",
+      "L1+0.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steps_right",
+   "set": "street",
+   "chars": {},
+   "cam": {
+    "target": [
+     -6,
+     30,
+     16
+    ],
+    "framing": "wide",
+    "move": {
+     "truck": 1.2,
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Three steps right."
+    },
+    {
+     "spk": "narrator",
+     "text": "It *follows you.*"
+    }
+   ],
+   "anim": [],
+   "motion": {
+    "type": "hold"
+   }
+  },
+  {
+   "id": "locked_on",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hold2",
+     "props": [
+      "can_L",
+      "bag"
+     ],
+     "eyes": "wide",
+     "look": [
+      0,
+      0.03
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "extreme_close",
+    "move": {
+     "dolly": 0.3,
+     "handheld": 0.6
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "That's when you know. It's *locked on.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "look",
+     "who": "kai",
+     "to": [
+      -0.05,
+      0
+     ],
+     "t": [
+      0.4,
+      0.6
+     ]
+    },
+    {
+     "do": "look",
+     "who": "kai",
+     "to": [
+      0.05,
+      0
+     ],
+     "t": [
+      1.1,
+      1.3
+     ]
+    },
+    {
+     "do": "look",
+     "who": "kai",
+     "to": [
+      0,
+      0.04
+     ],
+     "t": [
+      1.8,
+      2.0
+     ]
+    }
+   ],
+   "motion": {
+    "type": "push",
+    "amount": 0.12
+   }
+  },
+  {
+   "id": "dial",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "phone_ear",
+     "props": [
+      "phone"
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "medium",
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You drop the honey buns and call *911.*"
+    }
+   ],
+   "anim": [],
+   "card": {
+    "type": "phone_call",
+    "number": "911",
+    "status": "calling..."
+   }
+  },
+  {
+   "id": "emergency",
+   "set": "dispatch",
+   "chars": {
+    "dispatcher": {
+     "pos": [
+      0,
+      0
+     ]
+    }
+   },
+   "cam": {
+    "target": "dispatcher",
+    "framing": "close",
+    "yaw": -10,
+    "move": {
+     "dolly": 0.1,
+     "orbit": 6
+    }
+   },
+   "lines": [
+    {
+     "spk": "dispatcher",
+     "text": "911, what's your *emergency?*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "nod",
+     "who": "dispatcher",
+     "t": [
+      0.2,
+      1.0
+     ]
+    }
+   ],
+   "set_extras": {
+    "desks": [
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "report",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "phone_ear",
+     "props": [
+      "phone"
+     ],
+     "eyes": "wide",
+     "look": [
+      0.02,
+      0.03
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": 8,
+    "move": {
+     "dolly": 0.12,
+     "handheld": 0.8
+    }
+   },
+   "lines": [
+    {
+     "spk": "kai",
+     "text": "There's a UFO over my street. It's been following me since the *gas station.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      -18,
+      0,
+      8
+     ],
+     "t": [
+      "end-1.6",
+      "end-1.0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "describe",
+   "set": "dispatch",
+   "chars": {
+    "dispatcher": {
+     "pos": [
+      0,
+      0
+     ],
+     "look": [
+      0.03,
+      -0.02
+     ]
+    }
+   },
+   "cam": {
+    "target": "dispatcher",
+    "framing": "close",
+    "yaw": 12,
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "dispatcher",
+     "text": "Okay sir, stay calm. Describe the *object.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "look",
+     "who": "dispatcher",
+     "to": [
+      0,
+      0
+     ],
+     "t": [
+      0.8,
+      1.0
+     ]
+    }
+   ],
+   "set_extras": {
+    "desks": [
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "round_white",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "phone_ear",
+     "props": [
+      "phone"
+     ],
+     "head": [
+      -24,
+      0,
+      0
+     ],
+     "look": [
+      0,
+      0.05
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": -6,
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "kai",
+     "text": "It's round. It's white. It's kinda *glowing.*"
+    }
+   ],
+   "anim": [],
+   "motion": {
+    "type": "push",
+    "amount": 0.08
+   }
+  },
+  {
+   "id": "stops_typing",
+   "set": "dispatch",
+   "chars": {
+    "dispatcher": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hold",
+     "eyes": "wide"
+    }
+   },
+   "cam": {
+    "target": "dispatcher",
+    "framing": "medium",
+    "move": {
+     "dolly": 0.2
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "The dispatcher *stops typing.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "lean",
+     "who": "dispatcher",
+     "deg": 8,
+     "t": [
+      0.6,
+      1.2
+     ]
+    }
+   ],
+   "set_extras": {
+    "desks": [
+     0.0
+    ]
+   },
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   }
+  },
+  {
+   "id": "noise",
+   "set": "dispatch",
+   "chars": {
+    "dispatcher": {
+     "pos": [
+      0,
+      0
+     ],
+     "eyes": "wide",
+     "brows": "worried"
+    }
+   },
+   "cam": {
+    "target": "dispatcher",
+    "framing": "extreme_close",
+    "yaw": -6,
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "dispatcher",
+     "text": "Is it making any *noise?*"
+    }
+   ],
+   "anim": [],
+   "set_extras": {
+    "desks": [
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "scaring_me",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "phone_ear",
+     "props": [
+      "phone"
+     ],
+     "eyes": "wide"
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": 10,
+    "move": {
+     "dolly": 0.12
+    }
+   },
+   "lines": [
+    {
+     "spk": "kai",
+     "text": "No. That's what's *scaring me.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "shake_head",
+     "who": "kai",
+     "t": [
+      0.2,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eye_contact",
+   "set": "dispatch",
+   "chars": {
+    "dispatcher": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "point",
+     "eyes": "wide",
+     "brows": "worried"
+    }
+   },
+   "cam": {
+    "target": "dispatcher",
+    "framing": "close",
+    "move": {
+     "dolly": 0.12,
+     "orbit": -6
+    }
+   },
+   "lines": [
+    {
+     "spk": "dispatcher",
+     "text": "Sir, whatever you do, do *not* make eye contact."
+    }
+   ],
+   "anim": [
+    {
+     "do": "lean",
+     "who": "dispatcher",
+     "deg": 10,
+     "t": [
+      0,
+      0.5
+     ]
+    }
+   ],
+   "set_extras": {
+    "desks": [
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "immediately",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "phone_ear",
+     "props": [
+      "phone"
+     ],
+     "head": [
+      -24,
+      0,
+      0
+     ],
+     "look": [
+      0,
+      0.05
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "extreme_close",
+    "move": {
+     "dolly": 0.35,
+     "handheld": 0.4
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You immediately make *eye contact.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "look",
+     "who": "kai",
+     "to": [
+      0,
+      0.07
+     ],
+     "t": [
+      0.2,
+      0.35
+     ]
+    }
+   ],
+   "motion": {
+    "type": "push",
+    "amount": 0.12
+   }
+  },
+  {
+   "id": "speaker",
+   "set": "dispatch",
+   "chars": {
+    "coworker": {
+     "pos": [
+      -1.7,
+      0.1
+     ],
+     "rot": 25
+    },
+    "dispatcher": {
+     "pos": [
+      0,
+      0
+     ]
+    },
+    "coworker2": {
+     "pos": [
+      1.7,
+      0.1
+     ],
+     "rot": -25
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.6
+    ],
+    "framing": "wide",
+    "move": {
+     "dolly": 0.12,
+     "truck": -0.4
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Ten minutes later, she's got the whole night shift on *speakerphone.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "coworker",
+     "from": [
+      -4.0,
+      0.6
+     ],
+     "to": [
+      -1.7,
+      0.1
+     ],
+     "t": [
+      0,
+      "end-1.0"
+     ],
+     "end_rot": 25
+    },
+    {
+     "do": "walk",
+     "who": "coworker2",
+     "from": [
+      4.0,
+      0.6
+     ],
+     "to": [
+      1.7,
+      0.1
+     ],
+     "t": [
+      0.3,
+      "end-0.8"
+     ],
+     "end_rot": -25
+    }
+   ],
+   "set_extras": {
+    "desks": [
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "bigger",
+   "set": "dispatch",
+   "chars": {
+    "coworker": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "shout",
+     "eyes": "wide"
+    }
+   },
+   "cam": {
+    "target": "coworker",
+    "framing": "close",
+    "yaw": 8,
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "coworker",
+     "text": "Ask him if it's getting *bigger!*",
+     "voice": {
+      "exaggeration": 1.1,
+      "cfg": 0.3
+     }
+    }
+   ],
+   "anim": [
+    {
+     "do": "hop",
+     "who": "coworker",
+     "t": [
+      0,
+      0.35
+     ]
+    }
+   ],
+   "set_extras": {
+    "desks": [
+     0.0
+    ]
+   },
+   "motion": {
+    "type": "punch",
+    "shake": true
+   }
+  },
+  {
+   "id": "bigger_earlier",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "phone_ear",
+     "props": [
+      "phone"
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": -10,
+    "move": {
+     "dolly": 0.12
+    }
+   },
+   "lines": [
+    {
+     "spk": "kai",
+     "text": "Honestly? It was *bigger* earlier."
+    }
+   ],
+   "anim": [
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      0,
+      8,
+      0
+     ],
+     "t": [
+      0.3,
+      0.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gasp",
+   "set": "dispatch",
+   "chars": {
+    "coworker": {
+     "pos": [
+      -1.7,
+      0.1
+     ],
+     "rot": 25,
+     "eyes": "wide",
+     "mouth": "o"
+    },
+    "dispatcher": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hands_head",
+     "eyes": "wide",
+     "mouth": "o"
+    },
+    "coworker2": {
+     "pos": [
+      1.7,
+      0.1
+     ],
+     "rot": -25,
+     "eyes": "wide",
+     "mouth": "o"
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.6
+    ],
+    "framing": "wide",
+    "move": {
+     "dolly": 0.2
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "The whole room *gasps.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "hop",
+     "who": "coworker",
+     "t": [
+      0,
+      0.35
+     ]
+    },
+    {
+     "do": "hop",
+     "who": "dispatcher",
+     "t": [
+      0.05,
+      0.4
+     ]
+    },
+    {
+     "do": "hop",
+     "who": "coworker2",
+     "t": [
+      0.1,
+      0.45
+     ]
+    }
+   ],
+   "set_extras": {
+    "desks": [
+     0.0
+    ]
+   },
+   "motion": {
+    "type": "punch",
+    "shake": true
+   }
+  },
+  {
+   "id": "units",
+   "set": "dispatch",
+   "chars": {
+    "dispatcher": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "phone_ear",
+     "eyes": "wide"
+    }
+   },
+   "cam": {
+    "target": "dispatcher",
+    "framing": "close",
+    "yaw": -10,
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "dispatcher",
+     "text": "All units, we have a *code... something.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "look",
+     "who": "dispatcher",
+     "to": [
+      0.04,
+      0.02
+     ],
+     "t": [
+      0.8,
+      1.1
+     ]
+    }
+   ],
+   "set_extras": {
+    "desks": [
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "officer_arrives",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      -0.75,
+      0
+     ],
+     "rot": 25,
+     "arms": "phone_ear",
+     "props": [
+      "phone"
+     ]
+    },
+    "officer": {
+     "pos": [
+      0.75,
+      0.2
+     ],
+     "rot": -25,
+     "arms": "idle"
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.45
+    ],
+    "framing": "medium",
+    "move": {
+     "dolly": 0.1,
+     "truck": 0.4
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "An officer shows up out of breath and asks where it is."
+    }
+   ],
+   "anim": [
+    {
+     "do": "run",
+     "who": "officer",
+     "from": [
+      4.5,
+      -0.4
+     ],
+     "to": [
+      0.75,
+      0.2
+     ],
+     "t": [
+      0,
+      "end-1.2"
+     ],
+     "end_rot": -25
+    },
+    {
+     "do": "lean",
+     "who": "officer",
+     "deg": 14,
+     "t": [
+      "end-1.2",
+      "end-0.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "point",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "phone_ear",
+     "props": [
+      "phone"
+     ],
+     "head": [
+      -24,
+      0,
+      0
+     ],
+     "look": [
+      0,
+      0.05
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "medium",
+    "yaw": 14,
+    "move": {
+     "dolly": 0.12
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You just *point.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "point",
+     "t": [
+      0.1,
+      0.4
+     ]
+    }
+   ],
+   "motion": {
+    "type": "punch"
+   }
+  },
+  {
+   "id": "looks_up",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "idle"
+    }
+   },
+   "cam": {
+    "target": "officer",
+    "framing": "close",
+    "yaw": -8,
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "He looks up."
+    },
+    {
+     "spk": "narrator",
+     "text": "He looks at you."
+    },
+    {
+     "spk": "narrator",
+     "text": "He looks back up."
+    }
+   ],
+   "anim": [
+    {
+     "do": "head",
+     "who": "officer",
+     "rot": [
+      -26,
+      0,
+      0
+     ],
+     "t": [
+      0.1,
+      0.5
+     ]
+    },
+    {
+     "do": "look",
+     "who": "officer",
+     "to": [
+      0,
+      0.06
+     ],
+     "t": [
+      0.1,
+      0.3
+     ]
+    },
+    {
+     "do": "head",
+     "who": "officer",
+     "rot": [
+      0,
+      0,
+      -14
+     ],
+     "t": [
+      "L1",
+      "L1+0.35"
+     ]
+    },
+    {
+     "do": "look",
+     "who": "officer",
+     "to": [
+      -0.05,
+      0
+     ],
+     "t": [
+      "L1",
+      "L1+0.2"
+     ]
+    },
+    {
+     "do": "head",
+     "who": "officer",
+     "rot": [
+      -26,
+      0,
+      0
+     ],
+     "t": [
+      "L2",
+      "L2+0.4"
+     ]
+    },
+    {
+     "do": "look",
+     "who": "officer",
+     "to": [
+      0,
+      0.06
+     ],
+     "t": [
+      "L2",
+      "L2+0.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thats_moon",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "point"
+    }
+   },
+   "cam": {
+    "target": "officer",
+    "framing": "extreme_close",
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "officer",
+     "text": "Kid... that's the *moon.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "nod",
+     "who": "officer",
+     "t": [
+      "end-1.0",
+      "end-0.3"
+     ]
+    }
+   ],
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   }
+  },
+  {
+   "id": "silent",
+   "set": "dispatch",
+   "chars": {
+    "dispatcher": {
+     "pos": [
+      0,
+      0
+     ],
+     "eyes": "wide",
+     "mouth": "flat"
+    }
+   },
+   "cam": {
+    "target": "dispatcher",
+    "framing": "close",
+    "move": {
+     "dolly": 0.2
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "The line goes dead *silent.*"
+    }
+   ],
+   "anim": [],
+   "set_extras": {
+    "desks": [
+     0.0
+    ]
+   },
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   }
+  },
+  {
+   "id": "are_you_sure",
+   "set": "dispatch",
+   "chars": {
+    "dispatcher": {
+     "pos": [
+      0,
+      0
+     ],
+     "eyes": "wide",
+     "brows": "worried"
+    }
+   },
+   "cam": {
+    "target": "dispatcher",
+    "framing": "extreme_close",
+    "yaw": 8,
+    "move": {
+     "dolly": 0.12
+    }
+   },
+   "lines": [
+    {
+     "spk": "dispatcher",
+     "text": "Officer... are you *sure?*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "head",
+     "who": "dispatcher",
+     "rot": [
+      0,
+      -8,
+      0
+     ],
+     "t": [
+      0.2,
+      0.7
+     ]
+    }
+   ],
+   "set_extras": {
+    "desks": [
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "seen_moon",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "phone_ear"
+    }
+   },
+   "cam": {
+    "target": "officer",
+    "framing": "close",
+    "yaw": 10,
+    "move": {
+     "dolly": 0.12
+    }
+   },
+   "lines": [
+    {
+     "spk": "officer",
+     "text": "Ma'am, I've seen the moon *before.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "shake_head",
+     "who": "officer",
+     "t": [
+      0.3,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "following_me",
+   "set": "street",
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "shrug",
+     "props": [
+      "phone"
+     ],
+     "eyes": "wide"
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "kai",
+     "text": "Then why is it *following me?*",
+     "voice": {
+      "exaggeration": 1.1,
+      "cfg": 0.3
+     }
+    }
+   ],
+   "anim": [
+    {
+     "do": "hop",
+     "who": "kai",
+     "t": [
+      0,
+      0.35
+     ]
+    }
+   ],
+   "motion": {
+    "type": "punch",
+    "shake": true
+   }
+  },
+  {
+   "id": "officer_left",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      0,
+      -0.6
+     ],
+     "arms": "idle",
+     "head": [
+      -24,
+      0,
+      0
+     ],
+     "look": [
+      0,
+      0.05
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     -0.6,
+     1.3
+    ],
+    "framing": "wide",
+    "move": {
+     "dolly": 0.05
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "The officer takes three steps left."
+    },
+    {
+     "spk": "narrator",
+     "text": "He takes three steps right."
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "officer",
+     "from": [
+      0,
+      -0.6
+     ],
+     "to": [
+      -1.2,
+      -0.6
+     ],
+     "t": [
+      0.2,
+      "L1"
+     ],
+     "face": "keep"
+    },
+    {
+     "do": "walk",
+     "who": "officer",
+     "from": [
+      -1.2,
+      -0.6
+     ],
+     "to": [
+      0.4,
+      -0.6
+     ],
+     "t": [
+      "L1+0.2",
+      "end"
+     ],
+     "face": "keep"
+    }
+   ]
+  },
+  {
+   "id": "radio",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "idle",
+     "eyes": "wide"
+    }
+   },
+   "cam": {
+    "target": "officer",
+    "framing": "close",
+    "yaw": -10,
+    "move": {
+     "dolly": 0.2
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "He slowly gets back on the *radio.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "arms",
+     "who": "officer",
+     "pose": "phone_ear",
+     "t": [
+      0.6,
+      1.3
+     ]
+    },
+    {
+     "do": "head",
+     "who": "officer",
+     "rot": [
+      -10,
+      0,
+      -8
+     ],
+     "t": [
+      0.2,
+      0.8
+     ]
+    }
+   ],
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   }
+  },
+  {
+   "id": "backup",
+   "set": "street",
+   "chars": {
+    "officer": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "phone_ear",
+     "eyes": "wide",
+     "brows": "worried",
+     "head": [
+      -20,
+      0,
+      0
+     ],
+     "look": [
+      0,
+      0.06
+     ]
+    }
+   },
+   "cam": {
+    "target": "officer",
+    "framing": "extreme_close",
+    "move": {
+     "dolly": 0.2,
+     "handheld": 0.5
+    }
+   },
+   "lines": [
+    {
+     "spk": "officer",
+     "text": "Send *backup.*"
+    }
+   ],
+   "anim": [],
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   }
+  }
+ ]
+}

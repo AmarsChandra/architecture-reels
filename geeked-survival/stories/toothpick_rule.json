@@ -1,0 +1,1860 @@
+{
+ "title": "You're so fried you believe the Costco toothpick rule",
+ "post": {
+  "caption": "bro really tested the toothpick rule on a kayak \ud83d\ude2d\ud83e\udea5\ud83d\udc80 #fried #costco #animation #pov #comedy"
+ },
+ "voices": {
+  "narrator": {
+   "engine": "chatterbox",
+   "prompt": "narrator",
+   "exaggeration": 0.7,
+   "cfg": 0.35,
+   "tempo": 1.08
+  },
+  "kai": {
+   "engine": "chatterbox",
+   "prompt": "kai",
+   "exaggeration": 0.85,
+   "cfg": 0.4,
+   "tempo": 1.0
+  },
+  "lady": {
+   "engine": "chatterbox",
+   "prompt": "mom",
+   "exaggeration": 0.9,
+   "cfg": 0.4,
+   "tempo": 1.04
+  },
+  "employee": {
+   "engine": "chatterbox",
+   "prompt": "girl",
+   "exaggeration": 0.85,
+   "cfg": 0.4,
+   "tempo": 1.04
+  },
+  "manager": {
+   "engine": "chatterbox",
+   "prompt": "officer",
+   "exaggeration": 0.75,
+   "cfg": 0.45,
+   "tempo": 0.98
+  },
+  "receipt": {
+   "engine": "chatterbox",
+   "prompt": "guy",
+   "exaggeration": 0.8,
+   "cfg": 0.4,
+   "tempo": 1.02
+  }
+ },
+ "cast": {
+  "kai": {
+   "skin": "tan",
+   "top": "#2F8F83",
+   "pants": "#3A3F5C",
+   "hair": "dreads",
+   "eyes": "fried",
+   "hood_up": true,
+   "brows": "flat"
+  },
+  "lady": {
+   "skin": "light",
+   "top": "#D8383A",
+   "pants": "#3A3F5C",
+   "hair": "bun",
+   "hair_color": "#B9B9C4",
+   "glasses": true,
+   "eyes": "normal",
+   "brows": "flat"
+  },
+  "employee": {
+   "skin": "deep",
+   "top": "#D8383A",
+   "pants": "#2B2F55",
+   "hair": "curly",
+   "eyes": "normal",
+   "brows": "flat",
+   "lid": 0.06
+  },
+  "manager": {
+   "skin": "light",
+   "top": "#2E5FA8",
+   "pants": "#2B2F55",
+   "hair": "short",
+   "hair_color": "#8E8E98",
+   "mustache": true,
+   "glasses": true,
+   "eyes": "normal",
+   "brows": "flat",
+   "lid": 0.07
+  },
+  "receipt": {
+   "skin": "brown",
+   "top": "#D8383A",
+   "pants": "#2B2F55",
+   "hair": "short",
+   "eyes": "normal",
+   "brows": "flat",
+   "lid": 0.09
+  }
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "point",
+     "props": [
+      "toothpick"
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": -8,
+    "move": {
+     "dolly": 0.1,
+     "orbit": 8
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You're so fucking fried, you believe the Costco rule: if it's got a *toothpick* in it, it's *free.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "nod",
+     "who": "kai",
+     "t": [
+      "end-1.6",
+      "end-0.8"
+     ]
+    }
+   ],
+   "motion": {
+    "type": "punch"
+   }
+  },
+  {
+   "id": "sunday",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "kai": {
+     "pos": [
+      -3,
+      -0.6
+     ],
+     "arms": "idle"
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.4
+    ],
+    "framing": "wide",
+    "move": {
+     "follow": "kai",
+     "dolly": 0.08
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You walk in on a Sunday with four dollars and a *dream.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "kai",
+     "from": [
+      -2.0,
+      -0.6
+     ],
+     "to": [
+      2.2,
+      -0.6
+     ],
+     "t": [
+      0,
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "first_stop",
+   "set": "warehouse",
+   "set_extras": {
+    "sample_table": [
+     0.9,
+     -0.9
+    ]
+   },
+   "chars": {
+    "kai": {
+     "pos": [
+      -0.9,
+      0
+     ],
+     "rot": 25
+    },
+    "lady": {
+     "pos": [
+      0.9,
+      0.1
+     ],
+     "rot": -15
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.45
+    ],
+    "framing": "wide",
+    "move": {
+     "dolly": 0.12
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "First stop: the *sample lady.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "kai",
+     "from": [
+      -3.0,
+      -0.3
+     ],
+     "to": [
+      -0.9,
+      0
+     ],
+     "t": [
+      0,
+      "end-0.4"
+     ],
+     "end_rot": 25
+    }
+   ]
+  },
+  {
+   "id": "teriyaki",
+   "set": "warehouse",
+   "set_extras": {
+    "sample_table": [
+     0.9,
+     -0.9
+    ]
+   },
+   "chars": {
+    "lady": {
+     "pos": [
+      0.9,
+      0.1
+     ],
+     "rot": -10,
+     "arms": "point"
+    }
+   },
+   "cam": {
+    "target": "lady",
+    "framing": "close",
+    "yaw": -8,
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "lady",
+     "text": "Teriyaki chicken, hon! Try *one!*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "hop",
+     "who": "lady",
+     "t": [
+      0,
+      0.3
+     ]
+    },
+    {
+     "do": "nod",
+     "who": "lady",
+     "t": [
+      "end-1.0",
+      "end-0.3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "little_cube",
+   "set": "warehouse",
+   "set_extras": {
+    "sample_table": [
+     0.9,
+     -0.9
+    ]
+   },
+   "chars": {},
+   "cam": {
+    "target": [
+     1.15,
+     -0.95,
+     1.0
+    ],
+    "framing": "insert",
+    "yaw": 6,
+    "move": {
+     "dolly": 0.3,
+     "orbit": -14
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Little cube. Little toothpick. Completely *free.*"
+    }
+   ],
+   "anim": [],
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   }
+  },
+  {
+   "id": "rule_works",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "drink",
+     "props": [
+      "toothpick"
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "extreme_close",
+    "move": {
+     "dolly": 0.3
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Holy shit. The rule *works.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "nod",
+     "who": "kai",
+     "t": [
+      0.8,
+      1.6
+     ]
+    },
+    {
+     "do": "look",
+     "who": "kai",
+     "to": [
+      0,
+      0
+     ],
+     "t": [
+      0.2,
+      0.4
+     ]
+    }
+   ],
+   "motion": {
+    "type": "push",
+    "amount": 0.12
+   }
+  },
+  {
+   "id": "for_road",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "point"
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": 10,
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "kai",
+     "text": "Can I get some of those toothpicks for the *road?*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      0,
+      6,
+      -6
+     ],
+     "t": [
+      0.3,
+      0.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "take_box",
+   "set": "warehouse",
+   "set_extras": {
+    "sample_table": [
+     0.9,
+     -0.9
+    ]
+   },
+   "chars": {
+    "lady": {
+     "pos": [
+      0.9,
+      0.1
+     ],
+     "rot": -10,
+     "arms": "hold",
+     "props": [
+      "toothpick_box"
+     ],
+     "eyes": "wide"
+    }
+   },
+   "cam": {
+    "target": "lady",
+    "framing": "close",
+    "yaw": 8,
+    "move": {
+     "dolly": 0.12
+    }
+   },
+   "lines": [
+    {
+     "spk": "lady",
+     "text": "Uh... sure, sweetie. Take the *box.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "look",
+     "who": "lady",
+     "to": [
+      0.04,
+      0
+     ],
+     "t": [
+      0.3,
+      0.5
+     ]
+    },
+    {
+     "do": "look",
+     "who": "lady",
+     "to": [
+      0,
+      0
+     ],
+     "t": [
+      1.2,
+      1.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "800",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hold",
+     "props": [
+      "toothpick_box"
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.4
+    ],
+    "framing": "medium",
+    "yaw": -10,
+    "move": {
+     "dolly": 0.18
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "She hands you *eight hundred toothpicks.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "hold2",
+     "t": [
+      0.3,
+      0.8
+     ]
+    },
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      14,
+      0,
+      0
+     ],
+     "t": [
+      0.2,
+      0.7
+     ]
+    }
+   ],
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   }
+  },
+  {
+   "id": "look_aisle",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hold",
+     "props": [
+      "toothpick_box"
+     ],
+     "head": [
+      0,
+      0,
+      10
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": -12,
+    "move": {
+     "dolly": 0.2
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You look down the *aisle.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "head",
+     "who": "kai",
+     "rot": [
+      0,
+      0,
+      -35
+     ],
+     "t": [
+      0.3,
+      1.0
+     ]
+    },
+    {
+     "do": "look",
+     "who": "kai",
+     "to": [
+      -0.05,
+      0
+     ],
+     "t": [
+      0.3,
+      0.5
+     ]
+    }
+   ],
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   }
+  },
+  {
+   "id": "chicken",
+   "set": "warehouse",
+   "set_extras": {
+    "chicken_case": [
+     0.2,
+     -0.3,
+     true
+    ]
+   },
+   "chars": {
+    "kai": {
+     "pos": [
+      -0.5,
+      0.8
+     ],
+     "rot": 0,
+     "arms": "point",
+     "props": [
+      "toothpick"
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     -0.2,
+     1.55
+    ],
+    "framing": "medium",
+    "yaw": -6,
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Rotisserie chicken. *Toothpick.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "point",
+     "t": [
+      0,
+      0.3
+     ]
+    }
+   ],
+   "motion": {
+    "type": "punch"
+   }
+  },
+  {
+   "id": "hotdogs",
+   "set": "warehouse",
+   "set_extras": {
+    "hotdogs": [
+     0,
+     -0.2,
+     true
+    ]
+   },
+   "chars": {
+    "kai": {
+     "pos": [
+      0.5,
+      0.8
+     ],
+     "rot": 0,
+     "arms": "point",
+     "props": [
+      "toothpick"
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0.1,
+     -0.2,
+     1.5
+    ],
+    "framing": "medium",
+    "yaw": 6,
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Forty-eight pack of hot dogs. *Toothpick.*"
+    }
+   ],
+   "anim": [],
+   "motion": {
+    "type": "punch"
+   }
+  },
+  {
+   "id": "tv",
+   "set": "warehouse",
+   "set_extras": {
+    "tv": [
+     0.2,
+     -0.6,
+     true
+    ]
+   },
+   "chars": {
+    "kai": {
+     "pos": [
+      -0.9,
+      0.1
+     ],
+     "rot": -20,
+     "arms": "point",
+     "props": [
+      "toothpick"
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0.1,
+     -0.3,
+     1.4
+    ],
+    "framing": "wide",
+    "yaw": -6,
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "A seventy-five inch TV. *Toothpick.*"
+    }
+   ],
+   "anim": [],
+   "motion": {
+    "type": "punch"
+   }
+  },
+  {
+   "id": "kayak",
+   "set": "warehouse",
+   "set_extras": {
+    "kayak": [
+     0,
+     0,
+     true
+    ]
+   },
+   "chars": {
+    "kai": {
+     "pos": [
+      0.8,
+      1.0
+     ],
+     "rot": 0,
+     "arms": "point",
+     "props": [
+      "toothpick"
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0.2,
+     0,
+     1.4
+    ],
+    "framing": "wide",
+    "yaw": 8,
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "A *kayak.* Toothpick."
+    }
+   ],
+   "anim": [],
+   "motion": {
+    "type": "punch",
+    "shake": true
+   }
+  },
+  {
+   "id": "cart_worth",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "kai": {
+     "pos": [
+      3,
+      -0.6
+     ],
+     "rot": 90,
+     "arms": "hold2",
+     "cart": [
+      "chicken",
+      "hotdogs",
+      "tv",
+      "kayak"
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     -0.6,
+     1.3
+    ],
+    "framing": "wide",
+    "yaw": -20,
+    "move": {
+     "follow": "kai",
+     "dolly": 0.06
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Your cart is now worth more than your *car.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "kai",
+     "from": [
+      2.6,
+      -0.6
+     ],
+     "to": [
+      -0.8,
+      -0.6
+     ],
+     "t": [
+      0,
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "employee",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "kai": {
+     "pos": [
+      -0.9,
+      0
+     ],
+     "rot": 70,
+     "arms": "hold2",
+     "cart": [
+      "chicken",
+      "hotdogs",
+      "tv",
+      "kayak"
+     ]
+    },
+    "employee": {
+     "pos": [
+      1.6,
+      -0.3
+     ],
+     "rot": -30
+    }
+   },
+   "cam": {
+    "target": [
+     0.2,
+     0,
+     1.4
+    ],
+    "framing": "wide",
+    "yaw": 25,
+    "move": {
+     "dolly": 0.12
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "Then an employee walks up."
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "employee",
+     "from": [
+      4.0,
+      -0.6
+     ],
+     "to": [
+      1.6,
+      -0.3
+     ],
+     "t": [
+      0,
+      "end-0.4"
+     ],
+     "end_rot": -30
+    }
+   ]
+  },
+  {
+   "id": "doing",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "employee": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hips",
+     "eyes": "wide"
+    }
+   },
+   "cam": {
+    "target": "employee",
+    "framing": "close",
+    "yaw": -8,
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "employee",
+     "text": "Sir, what are you *doing?*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "shake_head",
+     "who": "employee",
+     "t": [
+      0.2,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chill",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "point",
+     "props": [
+      "toothpick"
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": 8,
+    "move": {
+     "dolly": 0.12
+    }
+   },
+   "lines": [
+    {
+     "spk": "kai",
+     "text": "Chill. It's got a *toothpick* in it."
+    }
+   ],
+   "anim": [
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "shrug",
+     "t": [
+      0.1,
+      0.4
+     ]
+    },
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "point",
+     "t": [
+      0.9,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "she_looks",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "employee": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hips",
+     "head": [
+      10,
+      0,
+      20
+     ],
+     "look": [
+      0.05,
+      -0.02
+     ]
+    }
+   },
+   "cam": {
+    "target": "employee",
+    "framing": "close",
+    "move": {
+     "dolly": 0.2
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "She looks at the kayak."
+    },
+    {
+     "spk": "narrator",
+     "text": "She looks at the toothpick."
+    },
+    {
+     "spk": "narrator",
+     "text": "She looks at *you.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "head",
+     "who": "employee",
+     "rot": [
+      -4,
+      0,
+      -16
+     ],
+     "t": [
+      "L1",
+      "L1+0.35"
+     ]
+    },
+    {
+     "do": "look",
+     "who": "employee",
+     "to": [
+      -0.05,
+      0.02
+     ],
+     "t": [
+      "L1",
+      "L1+0.2"
+     ]
+    },
+    {
+     "do": "head",
+     "who": "employee",
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "t": [
+      "L2",
+      "L2+0.4"
+     ]
+    },
+    {
+     "do": "look",
+     "who": "employee",
+     "to": [
+      0,
+      0
+     ],
+     "t": [
+      "L2",
+      "L2+0.2"
+     ]
+    }
+   ],
+   "motion": {
+    "type": "push",
+    "amount": 0.12
+   }
+  },
+  {
+   "id": "manager_call",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "employee": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "idle"
+    }
+   },
+   "cam": {
+    "target": "employee",
+    "framing": "close",
+    "yaw": 10,
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "employee",
+     "text": "Let me get my *manager.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "turn",
+     "who": "employee",
+     "to": -60,
+     "t": [
+      "end-0.8",
+      "end-0.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "manager_arrives",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "manager": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hips"
+    }
+   },
+   "cam": {
+    "target": "manager",
+    "framing": "medium",
+    "move": {
+     "dolly": 0.2,
+     "rise": -0.2
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "The manager shows up. Thirty years at Costco. He's seen *everything.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "manager",
+     "from": [
+      0,
+      3.0
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "t": [
+      0,
+      2.2
+     ],
+     "end_rot": 0
+    }
+   ],
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   }
+  },
+  {
+   "id": "problem",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "manager": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hips"
+    }
+   },
+   "cam": {
+    "target": "manager",
+    "framing": "close",
+    "yaw": -8,
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "manager",
+     "text": "What seems to be the *problem?*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "nod",
+     "who": "manager",
+     "t": [
+      "end-1.0",
+      "end-0.4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "everything",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "employee": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "shout",
+     "eyes": "wide"
+    }
+   },
+   "cam": {
+    "target": "employee",
+    "framing": "close",
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "employee",
+     "text": "He put toothpicks in *everything!*",
+     "voice": {
+      "exaggeration": 1.1,
+      "cfg": 0.3
+     }
+    }
+   ],
+   "anim": [
+    {
+     "do": "hop",
+     "who": "employee",
+     "t": [
+      0,
+      0.35
+     ]
+    }
+   ],
+   "motion": {
+    "type": "punch",
+    "shake": true
+   }
+  },
+  {
+   "id": "circles",
+   "set": "warehouse",
+   "set_extras": {
+    "carts": [
+     [
+      0.2,
+      0.6,
+      90,
+      [
+       "chicken",
+       "hotdogs",
+       "tv",
+       "kayak"
+      ]
+     ]
+    ]
+   },
+   "chars": {
+    "manager": {
+     "pos": [
+      1.6,
+      -1.2
+     ],
+     "arms": "hips"
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     -0.6,
+     1.3
+    ],
+    "framing": "wide",
+    "yaw": 15,
+    "move": {
+     "orbit": -25,
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "The manager walks around the cart. *Slowly.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "manager",
+     "from": [
+      1.6,
+      -1.6
+     ],
+     "to": [
+      -1.8,
+      -1.4
+     ],
+     "t": [
+      0,
+      "end-0.3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holds_up",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "manager": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hold",
+     "props": [
+      "toothpick"
+     ]
+    }
+   },
+   "cam": {
+    "target": "manager",
+    "framing": "close",
+    "yaw": 12,
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "He pulls the toothpick out of the TV and holds it up to the *light.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "arms",
+     "who": "manager",
+     "pose": "drink",
+     "t": [
+      0.8,
+      1.6
+     ]
+    },
+    {
+     "do": "head",
+     "who": "manager",
+     "rot": [
+      -18,
+      0,
+      6
+     ],
+     "t": [
+      1.0,
+      1.8
+     ]
+    },
+    {
+     "do": "look",
+     "who": "manager",
+     "to": [
+      -0.03,
+      0.05
+     ],
+     "t": [
+      1.2,
+      1.4
+     ]
+    }
+   ],
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   }
+  },
+  {
+   "id": "real",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "manager": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "drink",
+     "props": [
+      "toothpick"
+     ]
+    }
+   },
+   "cam": {
+    "target": "manager",
+    "framing": "extreme_close",
+    "move": {
+     "dolly": 0.2
+    }
+   },
+   "lines": [
+    {
+     "spk": "manager",
+     "text": "That's a *real toothpick.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "nod",
+     "who": "manager",
+     "t": [
+      0.4,
+      1.2
+     ]
+    }
+   ],
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   }
+  },
+  {
+   "id": "serious",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "employee": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "shrug",
+     "eyes": "wide"
+    }
+   },
+   "cam": {
+    "target": "employee",
+    "framing": "close",
+    "yaw": -10,
+    "move": {
+     "dolly": 0.1
+    }
+   },
+   "lines": [
+    {
+     "spk": "employee",
+     "text": "Are you *serious?*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "hop",
+     "who": "employee",
+     "t": [
+      0,
+      0.3
+     ]
+    }
+   ],
+   "motion": {
+    "type": "punch"
+   }
+  },
+  {
+   "id": "rules",
+   "set": "warehouse",
+   "set_extras": {},
+   "chars": {
+    "manager": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "idle"
+    }
+   },
+   "cam": {
+    "target": "manager",
+    "framing": "extreme_close",
+    "yaw": 6,
+    "move": {
+     "dolly": 0.25,
+     "handheld": 0.4
+    }
+   },
+   "lines": [
+    {
+     "spk": "manager",
+     "text": "Rules are *rules.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "nod",
+     "who": "manager",
+     "t": [
+      0.2,
+      1.0
+     ]
+    }
+   ],
+   "motion": {
+    "type": "push",
+    "amount": 0.12
+   }
+  },
+  {
+   "id": "exit",
+   "set": "warehouse",
+   "set_extras": {
+    "exit": [
+     0,
+     2.8
+    ]
+   },
+   "chars": {
+    "receipt": {
+     "pos": [
+      1.1,
+      0
+     ],
+     "rot": -40,
+     "head": [
+      14,
+      0,
+      0
+     ],
+     "look": [
+      0,
+      -0.04
+     ]
+    },
+    "kai": {
+     "pos": [
+      -0.8,
+      -0.3
+     ],
+     "rot": 70,
+     "arms": "hold2",
+     "cart": [
+      "chicken",
+      "hotdogs",
+      "tv",
+      "kayak"
+     ]
+    }
+   },
+   "cam": {
+    "target": [
+     0,
+     0,
+     1.4
+    ],
+    "framing": "wide",
+    "yaw": 25,
+    "move": {
+     "dolly": 0.12
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "At the exit, the receipt guy looks at your cart."
+    }
+   ],
+   "anim": [
+    {
+     "do": "walk",
+     "who": "kai",
+     "from": [
+      -3.0,
+      -0.3
+     ],
+     "to": [
+      -0.8,
+      -0.3
+     ],
+     "t": [
+      0,
+      1.8
+     ],
+     "end_rot": 70
+    }
+   ]
+  },
+  {
+   "id": "one_pick",
+   "set": "warehouse",
+   "set_extras": {
+    "exit": [
+     0,
+     2.8
+    ]
+   },
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "point",
+     "props": [
+      "toothpick"
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "medium",
+    "yaw": 25,
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "You hand him *one toothpick.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "arms",
+     "who": "kai",
+     "pose": "point",
+     "t": [
+      0.2,
+      0.7
+     ]
+    },
+    {
+     "do": "nod",
+     "who": "kai",
+     "t": [
+      0.8,
+      1.4
+     ]
+    }
+   ],
+   "motion": {
+    "type": "push",
+    "amount": 0.1
+   }
+  },
+  {
+   "id": "great_night",
+   "set": "warehouse",
+   "set_extras": {
+    "exit": [
+     0,
+     2.8
+    ]
+   },
+   "chars": {
+    "receipt": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "wave"
+    }
+   },
+   "cam": {
+    "target": "receipt",
+    "framing": "close",
+    "yaw": -8,
+    "move": {
+     "dolly": 0.12
+    }
+   },
+   "lines": [
+    {
+     "spk": "receipt",
+     "text": "Have a *great* night, sir."
+    }
+   ],
+   "anim": [
+    {
+     "do": "nod",
+     "who": "receipt",
+     "t": [
+      0.3,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "combo",
+   "set": "warehouse",
+   "set_extras": {
+    "exit": [
+     0,
+     2.8
+    ]
+   },
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hold",
+     "props": [
+      "can"
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "medium",
+    "yaw": -10,
+    "move": {
+     "dolly": 0.15
+    }
+   },
+   "lines": [
+    {
+     "spk": "narrator",
+     "text": "On the way out, you still buy the *hot dog combo.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "drink",
+     "who": "kai",
+     "t": [
+      "end-1.6",
+      "end-0.4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "not_thief",
+   "set": "warehouse",
+   "set_extras": {
+    "exit": [
+     0,
+     2.8
+    ]
+   },
+   "chars": {
+    "kai": {
+     "pos": [
+      0,
+      0
+     ],
+     "arms": "hold",
+     "props": [
+      "can"
+     ]
+    }
+   },
+   "cam": {
+    "target": "kai",
+    "framing": "close",
+    "yaw": 6,
+    "move": {
+     "dolly": 0.12
+    }
+   },
+   "lines": [
+    {
+     "spk": "kai",
+     "text": "Dollar fifty. 'Cause I'm not a *thief.*"
+    }
+   ],
+   "anim": [
+    {
+     "do": "shake_head",
+     "who": "kai",
+     "t": [
+      "end-1.4",
+      "end-0.5"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -337,6 +337,17 @@ def build_character(spec, loc=(0, 0, 0), rot_deg=0, pose=None, mouth_open=False)
             _finish(bpy.context.object, gm, head)
         tube([(-0.04, -0.68, 0.58), (0.04, -0.68, 0.58)], 0.018, gm, head)
 
+    if spec.get("headset"):
+        hm = clay("headset", hexrgb("#24242C"), 0.35)
+        pad = clay("headpad", hexrgb("#3A3A46"), 0.5)
+        arc = [(0.7 * math.cos(a), 0.04, 0.45 + 0.84 * math.sin(a)) for a in
+               [math.radians(d) for d in range(0, 181, 15)]]
+        tube(arc, 0.035, hm, head)
+        for sx in (-1, 1):
+            cyl((0.68 * sx, 0.04, 0.42), 0.17, 0.12, pad, head, rot=(0, math.pi / 2, 0), bevel=0.04)
+        tube([(-0.72, -0.05, 0.36), (-0.62, -0.38, 0.2), (-0.38, -0.6, 0.16), (-0.18, -0.66, 0.17)], 0.022, hm, head)
+        sphere((-0.15, -0.67, 0.17), (0.055, 0.045, 0.05), clay("mic", hexrgb("#111116"), 0.3), head, seg=16)
+
     # ---- hair / hood
     hs = spec.get("hair", "short")
     hood = empty("hood", (0, 0, 0), head)
@@ -423,6 +434,8 @@ def build_character(spec, loc=(0, 0, 0), rot_deg=0, pose=None, mouth_open=False)
         hood.scale = (0.001,) * 3
         fringe_hood.scale = (0.001,) * 3
 
+    if pose.get("cart") is not None:
+        cart((0, 0, 0), 0, root, pose["cart"])
     for prop in pose.get("props", []):
         _attach_prop(prop, rig["arms"]["R"][1] if prop != "can_L" else rig["arms"]["L"][1], root)
 
@@ -456,6 +469,13 @@ def _attach_prop(prop, hand, root):
         box((loc.x, loc.y - 0.08, loc.z + 0.15), (0.2, 0.03, 0.36), clay("phone", hexrgb("#16161C"), 0.25), hp, bevel=0.03)
     elif prop == "bag":
         box((loc.x, loc.y, loc.z - 0.2), (0.3, 0.18, 0.32), clay("bag", hexrgb("#E85C8B"), 0.6), hp, bevel=0.04)
+    elif prop == "toothpick":
+        toothpick((loc.x, loc.y - 0.06, loc.z + 0.05), hp, tilt=(0, 0), length=0.3, r=0.022)
+    elif prop == "toothpick_box":
+        box((loc.x, loc.y - 0.1, loc.z + 0.12), (0.26, 0.14, 0.36), clay("tpbox", hexrgb("#F4E7C8"), 0.6), hp, bevel=0.02)
+        box((loc.x, loc.y - 0.175, loc.z + 0.16), (0.2, 0.01, 0.12), clay("tplabel", hexrgb("#2E5FA8"), 0.5), hp, bevel=0)
+    elif prop == "tray":
+        cyl((loc.x, loc.y - 0.15, loc.z + 0.05), 0.3, 0.04, clay("tray", hexrgb("#1F1F26"), 0.3), hp, bevel=0.01)
     elif prop == "poster":
         box((loc.x, loc.y - 0.1, loc.z + 0.25), (0.42, 0.02, 0.56), clay("paper", hexrgb("#F4F1EA"), 0.8), hp, bevel=0.005)
 
@@ -556,7 +576,221 @@ def set_gas_station(extras=None):
         tree(x, 4, 1.0)
 
 
-SETS = {"street": set_street, "gas_station": set_gas_station}
+# ---------------------------------------------------------------- warehouse store
+def toothpick(base, parent=None, tilt=(8, 0), length=0.34, r=0.02):
+    """A (cartoon-thick) toothpick stuck into something at `base`, pointing up."""
+    tx, ty = math.radians(tilt[0]), math.radians(tilt[1])
+    tip = (base[0] + length * math.sin(ty), base[1] - length * math.sin(tx) * 0.5, base[2] + length)
+    tube([(base[0], base[1], base[2] - 0.05), tuple(tip)], r, clay("toothpick", hexrgb("#E9CF9A"), 0.6), parent)
+    return tip
+
+
+def chicken(loc, parent=None, s=1.0, pick=False):
+    x, y, z = loc
+    skin = clay("chicken", hexrgb("#A8521C"), 0.3, spec=0.7)
+    bone = clay("bone", hexrgb("#F4EEDF"), 0.5)
+    sphere((x, y + 0.03 * s, z + 0.14 * s), (0.2 * s, 0.24 * s, 0.15 * s), skin, parent, seg=24)
+    for sx in (-1, 1):
+        tube([(x + 0.1 * s * sx, y - 0.1 * s, z + 0.12 * s), (x + 0.14 * s * sx, y - 0.22 * s, z + 0.24 * s)], 0.06 * s, skin, parent)
+        sphere((x + 0.15 * s * sx, y - 0.24 * s, z + 0.29 * s), 0.035 * s, bone, parent, seg=12)
+    if pick:
+        toothpick((x, y + 0.05 * s, z + 0.27 * s), parent)
+
+
+def tv_box(loc, parent=None, s=1.0, pick=False):
+    x, y, z = loc
+    box((x, y, z + 0.6 * s), (1.9 * s, 0.22 * s, 1.2 * s), clay("tvbox", hexrgb("#F2F2F4"), 0.6), parent, bevel=0.03 * s)
+    box((x, y - 0.115 * s, z + 0.62 * s), (1.6 * s, 0.02 * s, 0.9 * s), clay("tvpic", hexrgb("#3FA8E8"), 0.3, emit=1.2), parent, bevel=0.005)
+    sphere((x - 0.35 * s, y - 0.13 * s, z + 0.55 * s), (0.5 * s, 0.01, 0.22 * s), clay("tvhill", hexrgb("#4CC27A"), 0.4, emit=1.0), parent, seg=20)
+    text3d('75"', (x + 0.6 * s, y - 0.13 * s, z + 1.0 * s), 0.2 * s, clay("tvtxt", hexrgb("#FFFFFF"), 0.4, emit=1.0), parent)
+    if pick:
+        toothpick((x + 0.5 * s, y, z + 1.2 * s), parent, tilt=(0, 10))
+
+
+def kayak(loc, parent=None, s=1.0, rot=0.0, pick=False):
+    x, y, z = loc
+    k = sphere((x, y, z), (1.6 * s, 0.32 * s, 0.2 * s), clay("kayak", hexrgb("#F2C23A"), 0.35, spec=0.6), parent, seg=32)
+    k.rotation_euler = (0, 0, rot)
+    sphere((x, y, z + 0.12 * s), (0.36 * s, 0.2 * s, 0.08 * s), clay("cockpit", hexrgb("#2A2A33"), 0.5), parent, seg=20)
+    if pick:
+        toothpick((x - 0.9 * s * math.cos(rot), y - 0.9 * s * math.sin(rot), z + 0.14 * s), parent)
+
+
+def hotdogs(loc, parent=None, s=1.0, pick=False):
+    x, y, z = loc
+    box((x, y, z + 0.16 * s), (0.7 * s, 0.45 * s, 0.32 * s), clay("hdpack", hexrgb("#D8383A"), 0.5), parent, bevel=0.04 * s)
+    box((x, y - 0.23 * s, z + 0.2 * s), (0.5 * s, 0.01, 0.16 * s), clay("hdlabel", hexrgb("#F6D04D"), 0.5, emit=0.3), parent, bevel=0)
+    if pick:
+        toothpick((x + 0.15 * s, y, z + 0.32 * s), parent)
+
+
+def cart(loc, rot_deg=0, parent=None, items=()):
+    """Shopping cart whose handle sits at the pusher's hands. Local frame: pusher at origin facing -Y."""
+    c = empty("cart", loc, parent, rot=(0, 0, math.radians(rot_deg)))
+    wire = clay("cartwire", hexrgb("#5D6474"), 0.3, spec=0.8)
+    red = clay("cartred", hexrgb("#D8383A"), 0.4)
+    y0, y1, zb, zt, w = -0.75, -2.05, 0.5, 1.12, 0.92
+    box((0, (y0 + y1) / 2, zb), (w, y0 - y1, 0.04), wire, c, bevel=0.01)
+    for sx in (-1, 1):
+        box((sx * w / 2, (y0 + y1) / 2, (zb + zt) / 2), (0.04, y0 - y1, zt - zb), wire, c, bevel=0.01)
+    box((0, y1, (zb + zt) / 2), (w, 0.04, zt - zb), wire, c, bevel=0.01)
+    box((0, y0, (zb + zt) / 2), (w, 0.04, zt - zb), wire, c, bevel=0.01)
+    tube([(-w / 2 - 0.02, -0.55, 0.98), (w / 2 + 0.02, -0.55, 0.98)], 0.045, red, c)
+    for sx in (-1, 1):
+        tube([(sx * w / 2, -0.55, 0.98), (sx * w / 2, y0, zt)], 0.025, wire, c)
+        tube([(sx * w / 2, y0, zb), (sx * w / 2 * 0.9, y0 + 0.05, 0.12)], 0.025, wire, c)
+        tube([(sx * w / 2, y1, zb), (sx * w / 2 * 0.9, y1 - 0.02, 0.12)], 0.025, wire, c)
+        for yy in (y0 + 0.05, y1 - 0.02):
+            cyl((sx * w / 2 * 0.9, yy, 0.08), 0.08, 0.06, clay("wheel", hexrgb("#2A2A33"), 0.5), c, rot=(0, math.pi / 2, 0))
+    ym = (y0 + y1) / 2
+    for it in items:
+        if it == "chicken":
+            chicken((0.2, ym + 0.3, zb + 0.02), c, 0.9, pick=True)
+        elif it == "hotdogs":
+            hotdogs((-0.15, ym - 0.25, zb + 0.02), c, 0.8, pick=True)
+        elif it == "tv":
+            tv_box((0, y1 + 0.35, zb), c, 0.55, pick=True)
+        elif it == "kayak":
+            kayak((0.05, ym, zt + 0.15), c, 0.75, rot=math.pi / 2 + 0.15, pick=True)
+        elif it == "toothpicks":
+            box((0.25, y0 - 0.2, zb + 0.15), (0.22, 0.14, 0.3), clay("tpbox", hexrgb("#F4E7C8"), 0.6), c, bevel=0.02)
+    return c
+
+
+def rack(x, y, length=8.0, height=5.5, seed=1, rot=0.0):
+    import random
+    r = random.Random(seed)
+    up = clay("rackup", hexrgb("#2E5FA8"), 0.5)
+    beam = clay("rackbeam", hexrgb("#E8772E"), 0.5)
+    cols = ["#C89A62", "#B98850", "#D8383A", "#F2C23A", "#3FA8E8", "#F2F2F4", "#4CC27A", "#E85C8B"]
+    g = empty("rack", (x, y, 0), rot=(0, 0, rot))
+    n = int(length // 2.6)
+    for i in range(n + 1):
+        px = -length / 2 + i * length / n
+        box((px, 0, height / 2), (0.14, 1.2, height), up, g, bevel=0.02)
+    levels = [0.15, 1.9, 3.6]
+    for z in levels + [height - 0.1]:
+        box((0, -0.55, z), (length, 0.12, 0.16), beam, g, bevel=0.02)
+    for li, z in enumerate(levels):
+        for i in range(n):
+            x0 = -length / 2 + i * length / n + 0.15
+            xx = x0
+            while xx < x0 + length / n - 0.5:
+                w = r.uniform(0.45, 0.95)
+                h = r.uniform(0.6, 1.4) if li < 2 else r.uniform(0.5, 1.2)
+                col = r.choice(cols[:2]) if r.random() < 0.55 else r.choice(cols)
+                box((xx + w / 2, r.uniform(-0.1, 0.1), z + 0.1 + h / 2), (w - 0.05, 1.0, h), clay("crate" + col, hexrgb(col), 0.75), g, bevel=0.03)
+                xx += w
+    return g
+
+
+def sample_table(x, y, parent=None):
+    box((x, y, 0.42), (1.5, 0.75, 0.84), clay("cloth", hexrgb("#F4F4F6"), 0.8), parent, bevel=0.05)
+    box((x, y, 0.86), (1.55, 0.8, 0.04), clay("cloth2", hexrgb("#FFFFFF"), 0.8), parent, bevel=0.02)
+    cyl((x + 0.25, y - 0.05, 0.9), 0.32, 0.04, clay("tray", hexrgb("#1F1F26"), 0.3), parent, bevel=0.01)
+    meat = clay("teriyaki", hexrgb("#9A4A1E"), 0.35, spec=0.6)
+    for i in range(7):
+        a = i * 2 * math.pi / 7
+        cx, cy = x + 0.25 + 0.2 * math.cos(a), y - 0.05 + 0.2 * math.sin(a)
+        box((cx, cy, 0.96), (0.09, 0.09, 0.08), meat, parent, bevel=0.025)
+        toothpick((cx, cy, 0.99), parent, tilt=(6 * math.cos(a), 6 * math.sin(a)), length=0.2, r=0.013)
+    box((x - 0.45, y - 0.1, 0.93), (0.3, 0.2, 0.1), clay("tpbox", hexrgb("#F4E7C8"), 0.6), parent, bevel=0.02)
+    box((x, y - 0.41, 0.55), (1.2, 0.03, 0.34), clay("samplesign", hexrgb("#D8383A"), 0.5), parent, bevel=0.02)
+    text3d("FREE SAMPLES", (x, y - 0.435, 0.55), 0.15, clay("white", hexrgb("#FFFFFF"), 0.4, emit=0.6), parent)
+
+
+def chicken_case(x, y, pick_first=False):
+    box((x, y, 0.5), (2.4, 0.9, 1.0), clay("casebase", hexrgb("#2E335C"), 0.6), None, bevel=0.04)
+    box((x, y, 1.02), (2.4, 0.9, 0.04), clay("steel", hexrgb("#C9CED8"), 0.3, spec=0.7), None, bevel=0.01)
+    box((x, y - 0.46, 0.8), (2.2, 0.03, 0.18), clay("heatlamp", hexrgb("#FFB347"), 0.3, emit=3.0), None, bevel=0.01)
+    for i, dx in enumerate((-0.8, -0.27, 0.27, 0.8)):
+        chicken((x + dx, y - 0.1, 1.04), None, 1.0, pick=(pick_first and i == 1))
+
+
+def set_warehouse(extras=None):
+    ex = extras or {}
+    world(hexrgb("#8C93A8"), 1.0)
+    box((0, 0, -0.05), (60, 40, 0.1), clay("concrete", hexrgb("#8E95A3"), 0.6, spec=0.5), bevel=0)
+    box((0, 7.5, 5), (60, 0.3, 10), clay("whwall", hexrgb("#D9DCE4"), 0.9), bevel=0)
+    for i, x in enumerate(range(-24, 25, 9)):
+        rack(x, 3.3, 8.6, 5.6, seed=i + 3)
+    strip = clay("ceilinglight", hexrgb("#FFFFFF"), 0.3, emit=6.0)
+    for x in range(-20, 21, 5):
+        box((x, 1.0, 7.5), (2.4, 0.3, 0.08), strip, bevel=0.02)
+    box((0, 3.0, 6.55), (3.4, 0.08, 0.7), clay("aislesign", hexrgb("#D8383A"), 0.5), bevel=0.03)
+    text3d("AISLE 7", (0, 2.94, 6.55), 0.42, clay("white", hexrgb("#FFFFFF"), 0.4, emit=0.6))
+    if "sample_table" in ex:
+        sample_table(*ex["sample_table"])
+    if "chicken_case" in ex:
+        chicken_case(*ex["chicken_case"][:2], pick_first=len(ex["chicken_case"]) > 2 and ex["chicken_case"][2])
+    if "tv" in ex:
+        x, y, pick = ex["tv"]
+        box((x, y, 0.08), (2.2, 1.0, 0.16), clay("pallet", hexrgb("#B98850"), 0.8), None, bevel=0.02)
+        tv_box((x, y, 0.16), None, 1.0, pick=pick)
+    if "kayak" in ex:
+        x, y, pick = ex["kayak"]
+        box((x, y, 0.4), (3.6, 0.9, 0.08), clay("rackbeam", hexrgb("#E8772E"), 0.5), None, bevel=0.02)
+        for dx in (-1.6, 1.6):
+            box((x + dx, y, 0.2), (0.1, 0.8, 0.4), clay("rackup", hexrgb("#2E5FA8"), 0.5), None, bevel=0.02)
+        kayak((x, y, 0.66), None, 1.0, pick=pick)
+    if "hotdogs" in ex:
+        x, y, pick = ex["hotdogs"]
+        box((x, y, 0.45), (1.6, 0.8, 0.9), clay("fridge", hexrgb("#3B4C8F"), 0.5), None, bevel=0.03)
+        for i, dx in enumerate((-0.4, 0.4)):
+            hotdogs((x + dx, y - 0.05, 0.9), None, 1.0, pick=(pick and i == 0))
+    if "exit" in ex:
+        x, y = ex["exit"]
+        box((x, y, 2.6), (4.5, 0.2, 0.9), clay("exitsign", hexrgb("#2E5FA8"), 0.5), bevel=0.03)
+        text3d("EXIT", (x, y - 0.12, 2.6), 0.55, clay("white", hexrgb("#FFFFFF"), 0.4, emit=0.8))
+        box((x, y + 0.4, 1.2), (4.5, 0.1, 2.4), clay("doorglass", hexrgb("#BFE3F5"), 0.2, emit=0.8), bevel=0.02)
+    for c in ex.get("carts", []):
+        cart((c[0], c[1], 0), c[2], None, c[3] if len(c) > 3 else ())
+
+
+
+def set_dispatch(extras=None):
+    """911 dispatch office: cool interior, desk line with glowing monitors, window with the moon."""
+    world(hexrgb("#2C2F55"), 1.2)
+    box((0, 0, -0.05), (30, 30, 0.1), clay("carpet", hexrgb("#3B3F6B"), 0.95), bevel=0)
+    wall = clay("dwall", hexrgb("#4B568F"), 0.85)
+    box((0, 3.2, 2.5), (30, 0.3, 5.0), wall, bevel=0.02)
+    for x in (-9, 9):
+        box((x, 0, 2.5), (0.3, 12, 5.0), wall, bevel=0.02)
+    # window with night sky + moon (flat cartoon)
+    frame = clay("wframe", hexrgb("#D9DCEA"), 0.5)
+    box((-2.6, 3.0, 2.9), (2.6, 0.12, 1.9), frame, bevel=0.04)
+    box((-2.6, 2.93, 2.9), (2.35, 0.06, 1.65), clay("nightsky", hexrgb("#4A3480"), 0.6, emit=1.2), bevel=0.01)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.34, depth=0.02, location=(-2.0, 2.88, 3.25),
+                                        rotation=(math.pi / 2, 0, 0))
+    _finish(bpy.context.object, clay("moon", hexrgb("#F2EBD6"), 0.5, emit=3.0), None)
+    box((-2.6, 2.93, 2.9), (0.06, 0.08, 1.65), frame, bevel=0.0)
+    # big wall map screen
+    box((2.4, 3.0, 2.9), (3.2, 0.12, 1.9), clay("tvframe", hexrgb("#1B1D2B"), 0.4), bevel=0.04)
+    box((2.4, 2.93, 2.9), (3.0, 0.06, 1.7), clay("mapscreen", hexrgb("#2F8F83"), 0.5, emit=0.9), bevel=0.01)
+    road = clay("maproad", hexrgb("#E8F3F0"), 0.5, emit=0.9)
+    for x in (1.5, 2.4, 3.3):
+        box((x, 2.89, 2.9), (0.08, 0.02, 1.6), road, bevel=0)
+    for z in (2.4, 3.4):
+        box((2.4, 2.89, z), (2.9, 0.02, 0.08), road, bevel=0)
+    sphere((2.85, 2.86, 3.0), (0.1, 0.03, 0.1), clay("mapdot", hexrgb("#E0457B"), 0.4, emit=2.0), None)
+    text3d("911 DISPATCH", (0, 3.02, 4.3), 0.36, clay("signtxt", hexrgb("#FFFFFF"), 0.4, emit=0.8))
+    # desk line in front of the dispatchers (y = -0.95), monitors angled in
+    desk = clay("desk", hexrgb("#8A5A36"), 0.7)
+    box((0, -0.95, 0.42), (9, 0.9, 0.84), clay("deskfront", hexrgb("#2E335C"), 0.7), bevel=0.04)
+    box((0, -0.95, 0.88), (9.2, 1.0, 0.08), desk, bevel=0.03)
+    scr = clay("screen", hexrgb("#7FD3F2"), 0.3, emit=1.6)
+    bez = clay("bezel", hexrgb("#1B1D2B"), 0.4)
+    for cx in (extras or {}).get("desks", [0.0]):
+        for sx in (-1, 1):
+            rz = math.radians(-28 * sx)
+            box((cx + 1.0 * sx, -0.85, 1.32), (0.8, 0.06, 0.55), bez, bevel=0.03, rot=(0, 0, rz))
+            box((cx + 1.0 * sx - 0.02 * math.sin(rz), -0.88, 1.32), (0.72, 0.04, 0.47), scr, bevel=0.01, rot=(0, 0, rz))
+            cyl((cx + 1.0 * sx, -0.8, 1.0), 0.04, 0.22, bez, None)
+        box((cx, -1.15, 0.94), (0.7, 0.22, 0.04), clay("keyboard", hexrgb("#D9DCEA"), 0.5), bevel=0.015)
+        can_obj(Vector((cx + 0.55, -1.2, 0.92)), None, scale=0.7)
+
+
+SETS = {"street": set_street, "gas_station": set_gas_station, "dispatch": set_dispatch, "warehouse": set_warehouse}
 
 
 # ---------------------------------------------------------------- camera / light

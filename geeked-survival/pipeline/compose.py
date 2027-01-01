@@ -49,7 +49,7 @@ def card_image(card, assets):
             d.rectangle((80, 190, 640, 806), outline=NAVY, width=8)
         centered(d, 360, 830, card.get("footer", "CALL 911"), font(64), (30, 30, 30))
         return im
-    if t in ("phone_missed", "phone_map", "phone_text"):
+    if t in ("phone_missed", "phone_map", "phone_text", "phone_call"):
         im = Image.new("RGBA", (640, 1200), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
         rrect(d, (0, 0, 639, 1199), 70, (18, 18, 24))
@@ -70,6 +70,17 @@ def card_image(card, assets):
             d.ellipse((cx - 62, cy - 62, cx + 62, cy + 62), fill=(255, 255, 255))
             d.ellipse((cx - 48, cy - 48, cx + 48, cy + 48), fill=PINK)
             centered(d, cx, cy - 150, card.get("label", "KAI"), font(70), (30, 40, 60))
+        elif t == "phone_call":
+            rrect(d, scr, 52, (24, 26, 40))
+            centered(d, 320, 150, card.get("status", "calling..."), font(50), (170, 176, 200))
+            centered(d, 320, 250, card.get("number", "911"), font(210), WHITE)
+            centered(d, 320, 520, card.get("label", "Emergency"), font(58), (225, 228, 240))
+            if card.get("timer"):
+                centered(d, 320, 610, card["timer"], font(58), TEAL)
+            for i, x in enumerate((170, 320, 470)):
+                d.ellipse((x - 62, 760 - 62, x + 62, 760 + 62), fill=(58, 62, 86))
+            d.ellipse((320 - 78, 1010 - 78, 320 + 78, 1010 + 78), fill=(232, 64, 76))
+            d.rounded_rectangle((320 - 48, 1000, 320 + 48, 1022), 10, fill=WHITE)
         else:  # phone_text: simple message bubble screen
             rrect(d, scr, 52, (245, 245, 250))
             centered(d, 320, 90, card.get("who", "MOM"), font(56), (30, 30, 40))
