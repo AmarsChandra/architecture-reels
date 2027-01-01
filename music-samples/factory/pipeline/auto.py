@@ -13,7 +13,7 @@ import os, sys, json, shutil, subprocess, numpy as np, librosa
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scan import SR, HOP, cqt, prep, transform, slide
 
-poss = lambda n: n + ("'" if n.startswith('The ') and n.endswith('s') else "'s")   # The Moments' / Etta James's
+poss = lambda n: n + ("'" if (n.startswith('The ') and n.endswith('s')) or n in ('Fugees', 'Beastie Boys', 'Black Eyed Peas', 'Digable Planets', 'Souls of Mischief') else "'s")   # The Moments' / Etta James's
 E = os.path.abspath(sys.argv[1]); M = json.load(open(f'{E}/meta.json')); fps = SR / HOP
 
 def sh(*a): subprocess.run(a, check=True)
