@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Got 'Til It's Gone",
+   "artist": "Janet Jackson",
+   "meta": "1997 · 90 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Big Yellow Taxi",
+   "artist": "Joni Mitchell",
+   "meta": "1970 · 86 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 4.8,
+   "thumb": "sample",
+   "title": "Speed it up",
+   "panels": [
+    {
+     "label": "JONI MITCHELL",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "86 BPM",
+     "playhead": false
+    },
+    {
+     "label": "JONI MITCHELL",
+     "tag": "SPED UP",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "90 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "104%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "86 → 90"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 4.8,
+   "thumb": "sample",
+   "title": "Pitch it up",
+   "panels": [
+    {
+     "label": "JONI MITCHELL",
+     "tag": "SPED UP",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "104%",
+     "playhead": false
+    },
+    {
+     "label": "JONI MITCHELL",
+     "tag": "AS USED",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+1.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "104%"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "JONI MITCHELL",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "JANET JACKSON",
+     "tag": "GOT 'TIL IT'S GONE",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.667,
+     1
+    ],
+    [
+     5.333,
+     0
+    ],
+    [
+     8.0,
+     1
+    ],
+    [
+     10.667,
+     0
+    ],
+    [
+     13.333,
+     1
+    ],
+    [
+     16.0,
+     0
+    ],
+    [
+     18.667,
+     1
+    ],
+    [
+     21.333,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "104% · +1.2 st",
+   "panels": [
+    {
+     "label": "JONI MITCHELL",
+     "tag": "BIG YELLOW TAXI",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "86 BPM",
+     "playhead": false
+    },
+    {
+     "label": "JANET JACKSON",
+     "tag": "GOT 'TIL IT'S GONE",
+     "color": "song",
+     "peaks": "outro",
+     "range": "90 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "104%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

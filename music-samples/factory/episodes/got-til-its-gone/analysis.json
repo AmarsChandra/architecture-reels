@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Big Yellow Taxi",
+  "artist": "Joni Mitchell",
+  "year": 1970,
+  "bpm": 86.35,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Got 'Til It's Gone",
+  "artist": "Janet Jackson",
+  "year": 1997,
+  "bpm": 90.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0423,
+ "pitch_st": 1.17,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 86.35 -> 90.00 BPM",
+  "search": "best    speed 1.0423 (104%)  pitch +1.17 st  linked +0.72  -> stretch+pitch   [vocals vs song vocals]  score 0.594",
+  "controls": "control pitch 0: 0.352, speed 1.0, pitch 0: 0.323, pitch +3.2: 0.216, pitch -0.8: 0.282   margin +0.243"
+ },
+ "map": {
+  "sample_t0": 0.0,
+  "song_t0": 19.889
+ }
+}
