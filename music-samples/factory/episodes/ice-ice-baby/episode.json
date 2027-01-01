@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Ice Ice Baby",
+   "artist": "Vanilla Ice",
+   "meta": "1990 · 116 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Under Pressure",
+   "artist": "Queen",
+   "meta": "1981 · 113 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 5.0,
+   "thumb": "sample",
+   "title": "Same speed",
+   "panels": [
+    {
+     "label": "QUEEN",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "113 BPM",
+     "playhead": false
+    },
+    {
+     "label": "QUEEN",
+     "tag": "SAME SPEED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "116 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "113 → 116"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 5.0,
+   "thumb": "sample",
+   "title": "Same key",
+   "panels": [
+    {
+     "label": "QUEEN",
+     "tag": "SAME SPEED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "100%",
+     "playhead": false
+    },
+    {
+     "label": "QUEEN",
+     "tag": "AS VANILLA ICE USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+0.0 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "QUEEN",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "VANILLA ICE",
+     "tag": "ICE ICE BABY",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.074,
+     1
+    ],
+    [
+     4.149,
+     0
+    ],
+    [
+     6.223,
+     1
+    ],
+    [
+     8.297,
+     0
+    ],
+    [
+     10.372,
+     1
+    ],
+    [
+     12.446,
+     0
+    ],
+    [
+     14.52,
+     1
+    ],
+    [
+     16.595,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "100% · same key",
+   "panels": [
+    {
+     "label": "QUEEN",
+     "tag": "UNDER PRESSURE",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "113 BPM",
+     "playhead": false
+    },
+    {
+     "label": "VANILLA ICE",
+     "tag": "ICE ICE BABY",
+     "color": "song",
+     "peaks": "outro",
+     "range": "116 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

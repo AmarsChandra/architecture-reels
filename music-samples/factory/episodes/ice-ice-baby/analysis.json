@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Under Pressure",
+  "artist": "Queen",
+  "year": 1981,
+  "bpm": 113.25,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Ice Ice Baby",
+  "artist": "Vanilla Ice",
+  "year": 1990,
+  "bpm": 115.7,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0,
+ "pitch_st": 0.0,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 113.25 -> 115.70 BPM",
+  "search": "best    speed 1.0000 (100%)  pitch +0.00 st  linked +0.00  -> varispeed   [mix vs song mixg]  score 0.630",
+  "controls": "control pitch +2.0: 0.275, pitch -2.0: 0.291   margin +0.338"
+ },
+ "map": {
+  "sample_t0": 22.389,
+  "song_t0": 19.876
+ }
+}

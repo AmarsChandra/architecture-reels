@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/ice-ice-baby.mp4` | Vanilla Ice "Ice Ice Baby" ← Queen "Under Pressure" | Map | Queen & David Bowie sample; original recording of the song (To the Extreme, Apple preview); margin 0.338, as-is |
 | `videos/u-cant-touch-this.mp4` | MC Hammer "U Can't Touch This" ← Rick James "Super Freak" | Map | Rick James sample; margin 0.287, ~as-is |
 | `videos/fear.mp4` | Kendrick Lamar "FEAR." ← The 24-Carat Black "Poverty's Paradise" | Map | 24-Carat Black sample; margin 0.082, 105% like a record (~ tempo ratio) |
 | `videos/wild-thoughts.mp4` | DJ Khaled "Wild Thoughts" ← Santana "Maria Maria" | Map | Santana sample; margin 0.186, same tempo, +3.2 st |
