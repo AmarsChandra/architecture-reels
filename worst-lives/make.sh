@@ -2,14 +2,15 @@
 # Build an episode end-to-end.
 #   ./make.sh <episode>            voice -> render -> mix -> episodes/<episode>/<episode>.mp4
 #   ./make.sh <episode> preview    voice + a contact sheet of stills (fast storyboard check)
+#   ./make.sh <episode> stills     contact sheet only, reusing the existing voice (after storyboard edits)
 #   ./make.sh <episode> video      re-render + re-mix only (after storyboard edits; keeps the voice)
 #   TTS_ENGINE=elevenlabs ELEVENLABS_API_KEY=... ./make.sh <episode>   (premium voice)
 set -euo pipefail
 cd "$(dirname "$0")"
 EP="$1"; MODE="${2:-full}"; DIR="episodes/$EP"
 [ -f "$DIR/script.txt" ] || { echo "missing $DIR/script.txt"; exit 1; }
-if [ "$MODE" != "video" ]; then python3 pipeline/pronounce.py "$DIR" 2>&1 | grep -v -i warn; python3 pipeline/voice.py "$DIR" 2>&1 | grep -v -i warn; fi
-if [ "$MODE" = "preview" ]; then
+if [ "$MODE" != "video" ] && [ "$MODE" != "stills" ]; then python3 pipeline/pronounce.py "$DIR" 2>&1 | grep -v -i warn; python3 pipeline/voice.py "$DIR" 2>&1 | grep -v -i warn; fi
+if [ "$MODE" = "preview" ] || [ "$MODE" = "stills" ]; then
   DUR=$(python3 -c "import json;print(json.load(open('$DIR/build/words.json'))['duration'])")
   TS=$(python3 -c "print(','.join(f'{t:.2f}' for t in [x*2.0+0.6 for x in range(int($DUR/2.0))]))")
   rm -rf "$DIR/build/stills"; (cd engine && node render.js "../$DIR" --still "$TS")
