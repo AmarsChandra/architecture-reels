@@ -174,8 +174,9 @@
       "publish_at": "2027-01-04T14:00:00Z",
       "size": 53520448,
       "source_commit": "776fc9435e072c2b31772c815b57a4d8cb457b07",
-      "status": "uploading",
-      "title": "Alcantara Bridge"
+      "status": "uploaded",
+      "title": "Alcantara Bridge",
+      "video_id": "_jdXKxKdrcA"
     },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
