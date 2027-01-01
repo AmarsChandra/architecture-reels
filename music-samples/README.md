@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/keep-ya-head-up.mp4` | 2Pac "Keep Ya Head Up" ← Zapp "Be Alright" | Map | Zapp sample; margin 0.153, 104% (= tempo ratio), +1.2 st |
 | `videos/ms-fat-booty.mp4` | Mos Def "Ms. Fat Booty" ← Aretha Franklin "One Step Ahead" | Map | Aretha Franklin sample; margin 0.062, 106% (= tempo ratio), +0.5 st |
 | `videos/hot-in-herre.mp4` | Nelly "Hot in Herre" ← Chuck Brown "Bustin' Loose" | Map | Chuck Brown sample; margin 0.060, 97% (= tempo ratio), +1.2 st; key check agrees |
 | `videos/do-for-love.mp4` | 2Pac "Do For Love" ← Bobby Caldwell "What You Won't Do for Love" | Map | Bobby Caldwell sample; margin 0.135, 111% like a record (= tempo ratio) |

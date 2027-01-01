@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Keep Ya Head Up",
+   "artist": "2Pac",
+   "meta": "1993 · 86 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Be Alright",
+   "artist": "Zapp",
+   "meta": "1980 · 83 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 4.79,
+   "thumb": "sample",
+   "title": "Speed it up",
+   "panels": [
+    {
+     "label": "ZAPP",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "83 BPM",
+     "playhead": false
+    },
+    {
+     "label": "ZAPP",
+     "tag": "SPED UP",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "86 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "104%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "83 → 86"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 4.79,
+   "thumb": "sample",
+   "title": "Pitch it up",
+   "panels": [
+    {
+     "label": "ZAPP",
+     "tag": "SPED UP",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "104%",
+     "playhead": false
+    },
+    {
+     "label": "ZAPP",
+     "tag": "AS 2PAC USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+1.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "104%"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "ZAPP",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "2PAC",
+     "tag": "KEEP YA HEAD UP",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.787,
+     1
+    ],
+    [
+     5.575,
+     0
+    ],
+    [
+     8.362,
+     1
+    ],
+    [
+     11.15,
+     0
+    ],
+    [
+     13.937,
+     1
+    ],
+    [
+     16.725,
+     0
+    ],
+    [
+     19.512,
+     1
+    ],
+    [
+     22.3,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "104% · +1.2 st",
+   "panels": [
+    {
+     "label": "ZAPP",
+     "tag": "BE ALRIGHT",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "83 BPM",
+     "playhead": false
+    },
+    {
+     "label": "2PAC",
+     "tag": "KEEP YA HEAD UP",
+     "color": "song",
+     "peaks": "outro",
+     "range": "86 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "104%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

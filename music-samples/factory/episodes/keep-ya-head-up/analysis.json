@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Be Alright",
+  "artist": "Zapp",
+  "year": 1980,
+  "bpm": 82.55,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Keep Ya Head Up",
+  "artist": "2Pac",
+  "year": 1993,
+  "bpm": 86.1,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.043,
+ "pitch_st": 1.17,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 82.55 -> 86.10 BPM",
+  "search": "best    speed 1.0430 (104%)  pitch +1.17 st  linked +0.73  -> stretch+pitch   [mix vs song mixg]  score 0.453",
+  "controls": "control pitch 0: 0.301, speed 1.0, pitch 0: 0.292, pitch +3.2: 0.200, pitch -0.8: 0.264   margin +0.153"
+ },
+ "map": {
+  "sample_t0": 1.043,
+  "song_t0": 8.928
+ }
+}
