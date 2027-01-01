@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Eye Know",
+   "artist": "De La Soul",
+   "meta": "1989 · 109 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Peg",
+   "artist": "Steely Dan",
+   "meta": "1977 · 117 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 5.35,
+   "thumb": "sample",
+   "title": "Slow it down",
+   "panels": [
+    {
+     "label": "STEELY DAN",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "117 BPM",
+     "playhead": false
+    },
+    {
+     "label": "STEELY DAN",
+     "tag": "SLOWED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "109 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "93%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "117 → 109"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 5.35,
+   "thumb": "sample",
+   "title": "Pitch it up",
+   "panels": [
+    {
+     "label": "STEELY DAN",
+     "tag": "SLOWED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "93%",
+     "playhead": false
+    },
+    {
+     "label": "STEELY DAN",
+     "tag": "AS DE LA SOUL USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+1.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "93%"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "STEELY DAN",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "DE LA SOUL",
+     "tag": "EYE KNOW",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.198,
+     1
+    ],
+    [
+     4.396,
+     0
+    ],
+    [
+     6.593,
+     1
+    ],
+    [
+     8.791,
+     0
+    ],
+    [
+     10.989,
+     1
+    ],
+    [
+     13.187,
+     0
+    ],
+    [
+     15.385,
+     1
+    ],
+    [
+     17.582,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "93% · +1.2 st",
+   "panels": [
+    {
+     "label": "STEELY DAN",
+     "tag": "PEG",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "117 BPM",
+     "playhead": false
+    },
+    {
+     "label": "DE LA SOUL",
+     "tag": "EYE KNOW",
+     "color": "song",
+     "peaks": "outro",
+     "range": "109 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "93%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

@@ -103,14 +103,14 @@ if __name__ == '__main__':
             fn(artist, title, out, role, rep)
         except Exception as e:
             rep[fn.__name__ + '_error'] = repr(e)
-    if not os.path.exists(f'{out}/{role}_cover.jpg'):       # cover fallback: SoundCloud artwork (served even for DRM tracks)
+    if not (os.path.exists(f'{out}/{role}_cover.jpg') and os.path.getsize(f'{out}/{role}_cover.jpg') > 1000):       # cover fallback: SoundCloud artwork (served even for DRM tracks)
         for x in rep.get('soundcloud', []):
             if not x.get('artwork'): continue
             download(x['artwork'], f'{out}/{role}_cover_src')
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{out}/{role}_cover_src', f'{out}/{role}_cover.jpg'], check=True)
             os.remove(f'{out}/{role}_cover_src'); rep['cover'] = 'soundcloud:' + x['artwork']; break
     cx = (rep.get('deezer') or {}).get('cover_xl') or ''
-    if not os.path.exists(f'{out}/{role}_cover.jpg') and cx.startswith('https://'):   # last fallback: Deezer album art (1000x1000)
+    if not (os.path.exists(f'{out}/{role}_cover.jpg') and os.path.getsize(f'{out}/{role}_cover.jpg') > 1000) and cx.startswith('https://'):   # last fallback: Deezer album art (1000x1000)
         download(cx, f'{out}/{role}_cover.jpg'); rep['cover'] = 'deezer:' + cx
     json.dump(rep, open(f'{out}/{role}_sources.json', 'w'), indent=1)
     sc = [x for x in rep.get('soundcloud', []) if x['result'] == 'ok']
