@@ -1,0 +1,18 @@
+{
+ "song": {
+  "title": "FEAR.",
+  "artist": "Kendrick Lamar",
+  "year": 2017,
+  "audio": "raw/song_deezer.mp3",
+  "cover": "raw/song_cover.jpg",
+  "color": "#c4512a"
+ },
+ "sample": {
+  "title": "Poverty's Paradise",
+  "artist": "The 24-Carat Black",
+  "year": 1973,
+  "audio": "raw/sample_deezer.mp3",
+  "cover": "raw/sample_cover.jpg",
+  "color": "#2f5f8f"
+ }
+}

@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/fear.mp4` | Kendrick Lamar "FEAR." ← The 24-Carat Black "Poverty's Paradise" | Map | 24-Carat Black sample; margin 0.082, 105% like a record (~ tempo ratio) |
 | `videos/wild-thoughts.mp4` | DJ Khaled "Wild Thoughts" ← Santana "Maria Maria" | Map | Santana sample; margin 0.186, same tempo, +3.2 st |
 | `videos/eye-know.mp4` | De La Soul "Eye Know" ← Steely Dan "Peg" | Map | Steely Dan sample; margin 0.141, 93% (= tempo ratio), +1.2 st; key check agrees |
 | `videos/california-love.mp4` | 2Pac "California Love" ← Joe Cocker "Woman to Woman" | Map | Joe Cocker sample (original version of the song); margin 0.109, speed = tempo ratio |

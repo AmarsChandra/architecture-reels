@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "FEAR.",
+   "artist": "Kendrick Lamar",
+   "meta": "2017 · 75 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Poverty's Paradise",
+   "artist": "The 24-Carat Black",
+   "meta": "1973 · 70 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 4.75,
+   "thumb": "sample",
+   "title": "Speed it up",
+   "panels": [
+    {
+     "label": "THE 24-CARAT BLACK",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "70 BPM",
+     "playhead": false
+    },
+    {
+     "label": "THE 24-CARAT BLACK",
+     "tag": "SPED UP",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "75 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "105%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "70 → 75"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 4.75,
+   "thumb": "sample",
+   "title": "Pitch it up",
+   "panels": [
+    {
+     "label": "THE 24-CARAT BLACK",
+     "tag": "SPED UP",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "105%",
+     "playhead": false
+    },
+    {
+     "label": "THE 24-CARAT BLACK",
+     "tag": "AS USED",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+1.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "105%"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "THE 24-CARAT BLACK",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "KENDRICK LAMAR",
+     "tag": "FEAR.",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     3.2,
+     1
+    ],
+    [
+     6.4,
+     0
+    ],
+    [
+     9.6,
+     1
+    ],
+    [
+     12.8,
+     0
+    ],
+    [
+     16.0,
+     1
+    ],
+    [
+     19.2,
+     0
+    ],
+    [
+     22.4,
+     1
+    ],
+    [
+     25.6,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "105% · +1.2 st",
+   "panels": [
+    {
+     "label": "THE 24-CARAT BLACK",
+     "tag": "POVERTY'S PARADISE",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "70 BPM",
+     "playhead": false
+    },
+    {
+     "label": "KENDRICK LAMAR",
+     "tag": "FEAR.",
+     "color": "song",
+     "peaks": "outro",
+     "range": "75 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "105%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}
