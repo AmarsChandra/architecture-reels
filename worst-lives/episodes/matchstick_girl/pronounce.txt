@@ -1,0 +1,4 @@
+# Per-episode pronunciation fixes
+Bow = bˈoʊ              # Bow, East London: rhymes with "go", not a bow-down
+phossy = fˈɑːsi          # phossy jaw: "FOSS-ee"
+matchgirls = mˈætʃɡɜːlz
