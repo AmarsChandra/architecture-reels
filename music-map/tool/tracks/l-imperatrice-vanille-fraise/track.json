@@ -1,0 +1,23 @@
+{
+  "title": "Vanille fraise",
+  "artist": "L'Impératrice",
+  "label": "Microqlima",
+  "year": "2018",
+  "genre": "Disco",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/144475792",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro"
+  ],
+  "_deezer_release_date": "2017-03-31",
+  "target": [
+    3902,
+    3387
+  ]
+}
