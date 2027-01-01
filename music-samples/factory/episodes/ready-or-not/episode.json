@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Ready Or Not",
+   "artist": "Fugees",
+   "meta": "1996 · 89 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Boadicea",
+   "artist": "Enya",
+   "meta": "1987 · 75 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 4.21,
+   "thumb": "sample",
+   "title": "Speed it up",
+   "panels": [
+    {
+     "label": "ENYA",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "75 BPM",
+     "playhead": false
+    },
+    {
+     "label": "ENYA",
+     "tag": "SPED UP",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "89 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "119%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "75 → 89"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 4.21,
+   "thumb": "sample",
+   "title": "Pitch it down",
+   "panels": [
+    {
+     "label": "ENYA",
+     "tag": "SPED UP",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "119%",
+     "playhead": false
+    },
+    {
+     "label": "ENYA",
+     "tag": "AS FUGEES USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "−2.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "119%"
+    ],
+    [
+     "PITCH",
+     "−2.2 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "ENYA",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "FUGEES",
+     "tag": "READY OR NOT",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.694,
+     1
+    ],
+    [
+     5.387,
+     0
+    ],
+    [
+     8.081,
+     1
+    ],
+    [
+     10.774,
+     0
+    ],
+    [
+     13.468,
+     1
+    ],
+    [
+     16.162,
+     0
+    ],
+    [
+     18.855,
+     1
+    ],
+    [
+     21.549,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "119% · −2.2 st",
+   "panels": [
+    {
+     "label": "ENYA",
+     "tag": "BOADICEA",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "75 BPM",
+     "playhead": false
+    },
+    {
+     "label": "FUGEES",
+     "tag": "READY OR NOT",
+     "color": "song",
+     "peaks": "outro",
+     "range": "89 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "119%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "−2.2 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

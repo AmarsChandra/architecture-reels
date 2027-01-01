@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Boadicea",
+  "artist": "Enya",
+  "year": 1987,
+  "bpm": 75.0,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Ready Or Not",
+  "artist": "Fugees",
+  "year": 1996,
+  "bpm": 89.1,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.188,
+ "pitch_st": -2.17,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 75.00 -> 89.10 BPM",
+  "search": "best    speed 1.1880 (119%)  pitch -2.17 st  linked +2.98  -> stretch+pitch   [mix vs song music]  score 0.750",
+  "controls": "control pitch 0: 0.291, speed 1.0, pitch 0: 0.298, pitch -0.2: 0.256, pitch -4.2: 0.266   margin +0.452"
+ },
+ "map": {
+  "sample_t0": 7.128,
+  "song_t0": 19.667
+ }
+}
