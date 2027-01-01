@@ -422,6 +422,19 @@
       "status": "scheduled",
       "title": "The Broke Emperor",
       "video_id": "ssVfb32HWaw"
+    },
+    "worst-lives:worst-lives/episodes/giant_soldier/giant_soldier.mp4": {
+      "blob_sha": "9f38ce362eb6ef7e68318f20e22a2103354fbc51",
+      "channel": "worst-lives",
+      "channel_id": "UCBy3oc4xmhHz0lakcASXKEQ",
+      "local_time": "2027-01-02T14:00:00-05:00",
+      "path": "worst-lives/episodes/giant_soldier/giant_soldier.mp4",
+      "publish_at": "2027-01-02T19:00:00Z",
+      "size": 82407256,
+      "source_commit": "e15e3f817b7d4f79a5ce219b6bc3db0868ba2b98",
+      "source_ref": "worst-lives",
+      "status": "uploading",
+      "title": "The Stolen Giant"
     }
   },
   "version": 1
