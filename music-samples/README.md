@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/poetic-justice.mp4` | Kendrick Lamar "Poetic Justice" ← Janet Jackson "Any Time, Any Place" | Map | 70% speed, +1.2 st set separately; tempo agrees at half-time |
 | `videos/take-care.mp4` | Drake "Take Care" ← Jamie xx & Gil Scott-Heron "I'll Take Care of U" | Map | Same speed, same key: Jamie xx's beat used almost untouched (match 0.968) |
 | `videos/tuscan-leather.mp4` | Drake "Tuscan Leather" ← Whitney Houston "I Have Nothing" | Map | 78% speed, −4.3 st (plain varispeed); tempo agrees |
 | `videos/empire-state-of-mind.mp4` | JAY-Z "Empire State Of Mind" ← The Moments "Love On A Two-Way Street" | Map | 122% speed, +3.5 st (varispeed); Deezer and Apple sample previews agree |
