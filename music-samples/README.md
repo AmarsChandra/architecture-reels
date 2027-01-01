@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/fantasy.mp4` | Mariah Carey "Fantasy" ← Tom Tom Club "Genius of Love" | Map | 98% speed, same key; checked on the 1981 original (the Deezer match was a live album) |
 | `videos/got-til-its-gone.mp4` | Janet Jackson "Got 'Til It's Gone" ← Joni Mitchell "Big Yellow Taxi" | Map | 104% speed, +1.2 st set separately (margin +0.243) |
 | `videos/the-recipe.mp4` | Kendrick Lamar "The Recipe" ← Twin Sister "Meet the Frownies" | Map | 107% speed, +1.2 st (plain varispeed); tempo agrees |
 | `videos/poetic-justice.mp4` | Kendrick Lamar "Poetic Justice" ← Janet Jackson "Any Time, Any Place" | Map | 70% speed, +1.2 st set separately; tempo agrees at half-time |

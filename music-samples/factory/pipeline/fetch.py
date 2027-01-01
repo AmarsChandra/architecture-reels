@@ -42,6 +42,9 @@ def match(want_artist, want_title, artist, title):
     bad = any(w in c and w not in want_title.lower() for w in BAD)
     return norm(want_artist) in norm(artist) and norm(want_title) in norm(title) and not bad
 
+def live_album(want_title, album):   # live albums carry studio titles (Tom Tom Club's 'Genius of Live')
+    return bool(re.search(r'\blive\b|in concert|unplugged', album or '', re.I)) and 'live' not in want_title.lower()
+
 def rank(want_title, title):   # 0 = exact title after removing harmless tags, 1 = contains it
     return 0 if norm(clean(title)) == norm(want_title) else 1
 
@@ -50,7 +53,7 @@ def apple(artist, title, out, role, rep):
     for q in (f'{artist} {title}', title):                                  # artist+title, then title alone
         hits += get_json(f'https://itunes.apple.com/search?term={urllib.parse.quote(q)}&entity=song&limit=25')['results']
     for r in sorted(hits, key=lambda r: rank(title, r['trackName'])):
-        if match(artist, title, r['artistName'], r['trackName']):
+        if match(artist, title, r['artistName'], r['trackName']) and not live_album(title, r.get('collectionName')):
             download(r['previewUrl'], f'{out}/{role}_apple.m4a')
             download(r['artworkUrl100'].replace('100x100bb', '3000x3000bb'), f'{out}/{role}_cover.jpg')
             rep['apple'] = {k: r.get(k) for k in ('trackName', 'artistName', 'collectionName', 'releaseDate', 'trackTimeMillis', 'previewUrl')}
@@ -61,7 +64,7 @@ def deezer(artist, title, out, role, rep):
     for q in (f'artist:"{artist}" track:"{title}"', f'{artist} {title}'):   # strict query, then plain
         hits += get_json(f'https://api.deezer.com/search?q={urllib.parse.quote(q)}&limit=10')['data']
     for r in sorted(hits, key=lambda r: rank(title, r['title'])):
-        if match(artist, title, r['artist']['name'], r['title']):
+        if match(artist, title, r['artist']['name'], r['title']) and not live_album(title, r['album']['title']):
             download(r['preview'], f'{out}/{role}_deezer.mp3')
             d = get_json(f'https://api.deezer.com/track/{r["id"]}')
             rep['deezer'] = {'title': r['title'], 'artist': r['artist']['name'], 'duration': r['duration'], 'isrc': d.get('isrc'),

@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Fantasy",
+   "artist": "Mariah Carey",
+   "meta": "1995 · 102 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Genius of Love",
+   "artist": "Tom Tom Club",
+   "meta": "1981 · 100 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 5.01,
+   "thumb": "sample",
+   "title": "Same speed",
+   "panels": [
+    {
+     "label": "TOM TOM CLUB",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "100 BPM",
+     "playhead": false
+    },
+    {
+     "label": "TOM TOM CLUB",
+     "tag": "SAME SPEED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "102 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "100 → 102"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 5.01,
+   "thumb": "sample",
+   "title": "Same key",
+   "panels": [
+    {
+     "label": "TOM TOM CLUB",
+     "tag": "SAME SPEED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "100%",
+     "playhead": false
+    },
+    {
+     "label": "TOM TOM CLUB",
+     "tag": "AS USED",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+0.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "TOM TOM CLUB",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "MARIAH CAREY",
+     "tag": "FANTASY",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.345,
+     1
+    ],
+    [
+     4.69,
+     0
+    ],
+    [
+     7.035,
+     1
+    ],
+    [
+     9.38,
+     0
+    ],
+    [
+     11.724,
+     1
+    ],
+    [
+     14.069,
+     0
+    ],
+    [
+     16.414,
+     1
+    ],
+    [
+     18.759,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "100% · same key",
+   "panels": [
+    {
+     "label": "TOM TOM CLUB",
+     "tag": "GENIUS OF LOVE",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "100 BPM",
+     "playhead": false
+    },
+    {
+     "label": "MARIAH CAREY",
+     "tag": "FANTASY",
+     "color": "song",
+     "peaks": "outro",
+     "range": "102 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}
