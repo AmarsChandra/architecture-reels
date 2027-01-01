@@ -1,0 +1,23 @@
+{
+  "title": "Trovoa",
+  "artist": "Maurício Pereira",
+  "label": "Independente",
+  "year": "2007",
+  "genre": "Samba",
+  "country": "Brazil",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/77390857",
+  "video_url": "",
+  "_deezer_genres": [
+    "Pop"
+  ],
+  "_deezer_release_date": "2013-11-08",
+  "target": [
+    7041,
+    1310
+  ]
+}
