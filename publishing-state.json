@@ -487,8 +487,10 @@
       "publish_at": "2027-01-03T02:30:00Z",
       "size": 14581382,
       "source_commit": "74a2ca6383460f0e6365ea97bfb65554541624fa",
-      "status": "uploading",
-      "title": "Ahmad Jamal \u2014 Poinciana"
+      "status": "uploaded",
+      "title": "Ahmad Jamal \u2014 Poinciana",
+      "uploaded_at": "2027-01-01T13:55:49.628699Z",
+      "video_id": "C-L3Z-3x57k"
     },
     "worst-lives:worst-lives/episodes/aztec_god/aztec_god.mp4": {
       "blob_sha": "e334861ef288278ae9e7aa8b9698c8382e932e31",
