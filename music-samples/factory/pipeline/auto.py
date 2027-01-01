@@ -88,6 +88,9 @@ if not FX:   # loops match at half/double speed too: if the pitch is exactly the
             sa = score(alt, P, KS, KG)
             print(f'octave-speed check: {alt:.4f} scores {sa:.3f} vs {S_best:.3f}')
             if sa >= S_best - 0.03: SP, S_best = alt, max(sa, S_best) if sa >= S_best else sa
+if not FX and abs(SP - 1) < 0.06 and abs(P) < 0.5:   # used as is: if no change scores as well as the best, say so
+    s10 = score(1.0, 0.0, KS, KG)
+    if s10 >= S_best - 0.01: print(f'as-is check: 1.0/0 st scores {s10:.3f} vs {S_best:.3f} -> same speed, same key'); SP, P, S_best = 1.0, 0.0, max(s10, S_best)
 linked = 12 * np.log2(SP)
 mode = 'varispeed' if abs(P - linked) < 0.35 else 'stretch+pitch'
 controls = {'pitch 0': score(SP, 0.0, KS, KG) if abs(P) > 0.5 else None,

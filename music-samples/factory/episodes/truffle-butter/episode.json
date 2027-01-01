@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Truffle Butter",
+   "artist": "Nicki Minaj",
+   "meta": "2014 · 105 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "What They Say",
+   "artist": "Maya Jane Coles",
+   "meta": "2010 · 125 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 5.95,
+   "thumb": "sample",
+   "title": "Slow it down",
+   "panels": [
+    {
+     "label": "MAYA JANE COLES",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "125 BPM",
+     "playhead": false
+    },
+    {
+     "label": "MAYA JANE COLES",
+     "tag": "SLOWED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "105 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "84%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "125 → 105"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 5.95,
+   "thumb": "sample",
+   "title": "Pitch it down",
+   "panels": [
+    {
+     "label": "MAYA JANE COLES",
+     "tag": "SLOWED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "84%",
+     "playhead": false
+    },
+    {
+     "label": "MAYA JANE COLES",
+     "tag": "AS USED",
+     "color": "song",
+     "peaks": "proc",
+     "range": "−2.8 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "84%"
+    ],
+    [
+     "PITCH",
+     "−2.8 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "MAYA JANE COLES",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "NICKI MINAJ",
+     "tag": "TRUFFLE BUTTER",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.285,
+     1
+    ],
+    [
+     4.569,
+     0
+    ],
+    [
+     6.854,
+     1
+    ],
+    [
+     9.139,
+     0
+    ],
+    [
+     11.423,
+     1
+    ],
+    [
+     13.708,
+     0
+    ],
+    [
+     15.992,
+     1
+    ],
+    [
+     18.277,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "84% · −2.8 st",
+   "panels": [
+    {
+     "label": "MAYA JANE COLES",
+     "tag": "WHAT THEY SAY",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "125 BPM",
+     "playhead": false
+    },
+    {
+     "label": "NICKI MINAJ",
+     "tag": "TRUFFLE BUTTER",
+     "color": "song",
+     "peaks": "outro",
+     "range": "105 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "84%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "−2.8 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}
