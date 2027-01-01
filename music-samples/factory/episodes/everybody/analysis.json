@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Move Your Feet",
+  "artist": "Junior Senior",
+  "year": 2002,
+  "bpm": 118.9,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Everybody",
+  "artist": "Nicki Minaj",
+  "year": 2023,
+  "bpm": 137.95,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.1602,
+ "pitch_st": 0.17,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 118.90 -> 137.95 BPM",
+  "search": "best    speed 1.1602 (116%)  pitch +0.17 st  linked +2.57  -> stretch+pitch   [vocals vs song vocals]  score 0.425",
+  "controls": "control speed 1.0, pitch 0: 0.312, pitch +2.2: 0.269, pitch -1.8: 0.241   margin +0.113"
+ },
+ "map": {
+  "sample_t0": 9.282,
+  "song_t0": 13.212
+ }
+}

@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Everybody",
+   "artist": "Nicki Minaj",
+   "meta": "2023 · 138 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Move Your Feet",
+   "artist": "Junior Senior",
+   "meta": "2002 · 119 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 4.31,
+   "thumb": "sample",
+   "title": "Speed it up",
+   "panels": [
+    {
+     "label": "JUNIOR SENIOR",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "119 BPM",
+     "playhead": false
+    },
+    {
+     "label": "JUNIOR SENIOR",
+     "tag": "SPED UP",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "138 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "116%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "119 → 138"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 4.31,
+   "thumb": "sample",
+   "title": "Same key",
+   "panels": [
+    {
+     "label": "JUNIOR SENIOR",
+     "tag": "SPED UP",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "116%",
+     "playhead": false
+    },
+    {
+     "label": "JUNIOR SENIOR",
+     "tag": "AS USED",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+0.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "116%"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "JUNIOR SENIOR",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "NICKI MINAJ",
+     "tag": "EVERYBODY",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     1.74,
+     1
+    ],
+    [
+     3.48,
+     0
+    ],
+    [
+     5.219,
+     1
+    ],
+    [
+     6.959,
+     0
+    ],
+    [
+     8.699,
+     1
+    ],
+    [
+     10.439,
+     0
+    ],
+    [
+     12.178,
+     1
+    ],
+    [
+     13.918,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "116% · same key",
+   "panels": [
+    {
+     "label": "JUNIOR SENIOR",
+     "tag": "MOVE YOUR FEET",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "119 BPM",
+     "playhead": false
+    },
+    {
+     "label": "NICKI MINAJ",
+     "tag": "EVERYBODY",
+     "color": "song",
+     "peaks": "outro",
+     "range": "138 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "116%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

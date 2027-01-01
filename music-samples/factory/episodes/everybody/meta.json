@@ -1,0 +1,18 @@
+{
+ "song": {
+  "title": "Everybody",
+  "artist": "Nicki Minaj",
+  "year": 2023,
+  "audio": "raw/song_deezer.mp3",
+  "cover": "raw/song_cover.jpg",
+  "color": "#c4512a"
+ },
+ "sample": {
+  "title": "Move Your Feet",
+  "artist": "Junior Senior",
+  "year": 2002,
+  "audio": "raw/sample_deezer.mp3",
+  "cover": "raw/sample_cover.jpg",
+  "color": "#2f5f8f"
+ }
+}
