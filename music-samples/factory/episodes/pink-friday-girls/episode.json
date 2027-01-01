@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Pink Friday Girls",
+   "artist": "Nicki Minaj",
+   "meta": "2023 · 127 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Girls Just Want to Have Fun",
+   "artist": "Cyndi Lauper",
+   "meta": "1983 · 120 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 4.74,
+   "thumb": "sample",
+   "title": "Speed it up",
+   "panels": [
+    {
+     "label": "CYNDI LAUPER",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "120 BPM",
+     "playhead": false
+    },
+    {
+     "label": "CYNDI LAUPER",
+     "tag": "SPED UP",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "127 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "105%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "120 → 127"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 4.74,
+   "thumb": "sample",
+   "title": "Same key",
+   "panels": [
+    {
+     "label": "CYNDI LAUPER",
+     "tag": "SPED UP",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "105%",
+     "playhead": false
+    },
+    {
+     "label": "CYNDI LAUPER",
+     "tag": "AS USED",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+0.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "105%"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "CYNDI LAUPER",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "NICKI MINAJ",
+     "tag": "PINK FRIDAY GIRLS",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     1.89,
+     1
+    ],
+    [
+     3.78,
+     0
+    ],
+    [
+     5.669,
+     1
+    ],
+    [
+     7.559,
+     0
+    ],
+    [
+     9.449,
+     1
+    ],
+    [
+     11.339,
+     0
+    ],
+    [
+     13.228,
+     1
+    ],
+    [
+     15.118,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "105% · same key",
+   "panels": [
+    {
+     "label": "CYNDI LAUPER",
+     "tag": "GIRLS JUST WANT TO HAVE FUN",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "120 BPM",
+     "playhead": false
+    },
+    {
+     "label": "NICKI MINAJ",
+     "tag": "PINK FRIDAY GIRLS",
+     "color": "song",
+     "peaks": "outro",
+     "range": "127 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "105%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

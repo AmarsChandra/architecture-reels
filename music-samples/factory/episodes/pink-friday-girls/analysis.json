@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Girls Just Want to Have Fun",
+  "artist": "Cyndi Lauper",
+  "year": 1983,
+  "bpm": 120.45,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Pink Friday Girls",
+  "artist": "Nicki Minaj",
+  "year": 2023,
+  "bpm": 127.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0544,
+ "pitch_st": 0.17,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 120.45 -> 127.00 BPM",
+  "search": "best    speed 1.0544 (105%)  pitch +0.17 st  linked +0.92  -> stretch+pitch   [mix vs song mixg]  score 0.597",
+  "controls": "control speed 1.0, pitch 0: 0.518, pitch +2.2: 0.234, pitch -1.8: 0.280   margin +0.079"
+ },
+ "map": {
+  "sample_t0": 2.109,
+  "song_t0": 4.365
+ }
+}
