@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<script src="../../../worst-lives/engine/core.js"></script><script src="../../../worst-lives/engine/characters.js"></script><script src="../../../worst-lives/engine/backgrounds.js"></script>
+<script src="../pieces.js"></script></head><body style="margin:0;background:#6a8"><div id="s"></div>
+<script>
+let s='';const types='PNBRQK';
+types.split('').forEach((p,i)=>{s+=CharSvg({piece:p,side:'w',x:90+i*180,y:620,s:.55,expr:['neutral','happy','scared','angry','smug','shocked'][i],t:1});
+s+=CharSvg({piece:p,side:'b',x:90+i*180,y:1050,s:.55,expr:['neutral','worried','shocked','angry','smug','sad'][i],t:1});});
+s+=CharSvg({piece:'Q',side:'b',x:300,y:1850,s:1.2,expr:'smug',pose:'hips',t:1});
+s+=CharSvg({piece:'N',side:'w',x:800,y:1850,s:1.2,expr:'angry',pose:'point',t:1});
+s+=CharSvg({outfit:'suit',hair:'short',beard:'chops',hat:'tophat',x:540,y:1500,s:.6,expr:'smug',t:1});
+document.getElementById('s').innerHTML='<svg width="1080" height="1920">'+s+'</svg>';
+</script></body></html>

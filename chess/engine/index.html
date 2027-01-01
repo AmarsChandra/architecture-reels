@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- Chess format engine page: the shared Worst Lives engine + chess modules. Episodes: ../episodes/<ep>/ -->
+<script src="../../worst-lives/engine/core.js"></script><script src="../../worst-lives/engine/characters.js"></script><script src="../../worst-lives/engine/backgrounds.js"></script>
+<script src="../../worst-lives/engine/overlays.js"></script><script src="../../worst-lives/engine/props.js"></script><script src="../../worst-lives/engine/intro.js"></script><script src="../../worst-lives/engine/engine.js"></script>
+<script src="chessrules.js"></script><script src="pieces.js"></script><script src="board.js"></script>
+<script>
+document.write('<style>' + OVERLAY_CSS.replace(/\.\.\/assets\//g, '../../worst-lives/assets/') + CHESS_CSS + '</style>');
+const EP = new URLSearchParams(location.search).get('ep');
+document.write(`<script src="../episodes/${EP}/build/words.js"><\/script><script src="../episodes/${EP}/storyboard.js"><\/script>`);
+</script></head>
+<body><div id="stage"><div id="scene"></div><div id="ov"></div>
+<div id="grain" style="position:absolute;inset:0;mix-blend-mode:overlay;opacity:.16;pointer-events:none"></div>
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 48%,rgba(0,0,0,0) 55%,rgba(20,5,10,.5) 100%);pointer-events:none"></div>
+</div>
+<script>
+(function(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');const d=x.createImageData(512,512);const R=rng(42);
+for(let i=0;i<d.data.length;i+=4){const v=110+R()*36+(R()<.02?-40:0);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}x.putImageData(d,0,0);
+document.getElementById('grain').style.backgroundImage=`url(${c.toDataURL()})`;})();
+setup(window.STORY, window.WORDS_DATA);
+window.READY = true;
+</script></body></html>

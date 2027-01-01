@@ -1,4 +1,5 @@
 // Parallel frame renderer: node render.js <episode_dir> [--fps 30] [--workers 4] [--from s --to s] [--out file] [--still t1,t2,..]
+// [--html page.html] renders with another engine page (e.g. chess/engine/index.html); episodes live in <page dir>/../episodes.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const fs = require('fs'), path = require('path');
@@ -7,7 +8,8 @@ const opt = k => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1]
 const FPS = +(opt('fps') || 30), WORKERS = +(opt('workers') || 4);
 const build = path.join(ep, 'build'); fs.mkdirSync(build, { recursive: true });
 fs.writeFileSync(path.join(build, 'words.js'), 'window.WORDS_DATA=' + fs.readFileSync(path.join(build, 'words.json'), 'utf8'));
-const url = 'file://' + path.join(__dirname, 'index.html') + '?ep=' + encodeURIComponent(path.relative(path.join(__dirname, '..', 'episodes'), ep));
+const HTML = opt('html') ? path.resolve(opt('html')) : path.join(__dirname, 'index.html');
+const url = 'file://' + HTML + '?ep=' + encodeURIComponent(path.relative(path.join(path.dirname(HTML), '..', 'episodes'), ep));
 
 async function open(browser) {
   const p = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
