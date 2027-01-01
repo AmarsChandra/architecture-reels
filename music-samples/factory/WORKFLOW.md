@@ -381,3 +381,7 @@ Lessons:
   is a 2008 re-recording (Ice Ice Baby was re-run on the original via the Apple preview); "StreetDance 2" (Apache).
   fetch.py now treats a cover under 1 KB as missing (an interrupted Apple download left an empty cover that broke the render).
 - **Captions.** poss() also leaves plural band names with a bare apostrophe (Fugees', Boom Clap Bachelors', Beastie Boys' ...).
+- **Paused at 84 published (Jan 1).** To resume: delete `kanye/STOP` and restart the runners (runner.sh: list5 forwards,
+  runner2.sh: list5 backwards, runner3.sh: list6, chain7.sh: fetch + run list7; all skip slugs already RENDERED/FAILED).
+  Left undone: about 15 from list5, about 17 from list6, all 33 of list7 (already downloaded). The Next Episode is rendered but held: margin
+  0.381, but the as-is speed is 4.4% off the tempo ratio (91.2 to 95.35 BPM); check the tempo before publishing.
