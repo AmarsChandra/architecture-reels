@@ -1,0 +1,23 @@
+{
+  "title": "Perro Viejo",
+  "artist": "Los Espiritus",
+  "label": "Los Espíritus",
+  "year": "2015",
+  "genre": "Psychedelic",
+  "country": "Argentina",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/678868762",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2015-07-01",
+  "target": [
+    958,
+    3135
+  ]
+}
