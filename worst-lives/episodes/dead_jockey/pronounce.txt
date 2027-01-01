@@ -1,0 +1,2 @@
+# Per-episode pronunciation fixes
+close = klˈoʊz   # eyes close (verb)
