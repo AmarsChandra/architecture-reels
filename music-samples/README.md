@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/no-church-in-the-wild.mp4` | JAY-Z "No Church In The Wild" ← Phil Manzanera "K-Scope" | Map | Phil Manzanera sample; margin 0.131, 69% (= tempo ratio), +6 st; key check agrees |
 | `videos/21-questions.mp4` | 50 Cent "21 Questions" ← Barry White "It's Only Love Doing Its Thing" | Map | Barry White sample; margin 0.106, as-is |
 | `videos/so-appalled.mp4` | Kanye West "So Appalled" ← Manfred Mann's Earth Band "You Are, I Am" | Map | Manfred Mann's Earth Band sample; margin 0.094, 111% (= tempo ratio), -4.3 st; key check agrees |
 | `videos/memory-lane.mp4` | Nas "Memory Lane (Sittin' In Da Park)" ← Reuben Wilson "We're in Love" | Map | Reuben Wilson sample; margin 0.075, 87% (= tempo ratio), -1.8 st; key check agrees |
