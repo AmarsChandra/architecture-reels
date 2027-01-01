@@ -187,8 +187,9 @@
       "publish_at": "2027-01-04T19:00:00Z",
       "size": 27420152,
       "source_commit": "776fc9435e072c2b31772c815b57a4d8cb457b07",
-      "status": "uploading",
-      "title": "Aldar Headquarters"
+      "status": "uploaded",
+      "title": "Aldar Headquarters",
+      "video_id": "z3N8G_vpQWM"
     },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
