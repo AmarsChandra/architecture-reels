@@ -407,6 +407,19 @@
       "title": "The One-Year God",
       "video_id": "_KNskU8LTCI"
     },
+    "worst-lives:worst-lives/episodes/beard_man/beard_man.mp4": {
+      "blob_sha": "3ffaca0b7f49c73c730b5ecc1420d9e6942735dc",
+      "channel": "worst-lives",
+      "channel_id": "UCBy3oc4xmhHz0lakcASXKEQ",
+      "local_time": "2027-01-04T09:00:00-05:00",
+      "path": "worst-lives/episodes/beard_man/beard_man.mp4",
+      "publish_at": "2027-01-04T14:00:00Z",
+      "size": 83224239,
+      "source_commit": "d785c0746968f74de3d74f3d099bead50bce5440",
+      "source_ref": "worst-lives",
+      "status": "uploading",
+      "title": "The Beard Man"
+    },
     "worst-lives:worst-lives/episodes/dancing_plague/dancing_plague.mp4": {
       "blob_sha": "7347f486dd2f8c1338002c79f6a31a2302145f43",
       "channel": "worst-lives",
