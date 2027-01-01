@@ -1,0 +1,2 @@
+# Per-episode pronunciation fixes
+Phineas = fˈɪniəs   # FIN-ee-us
