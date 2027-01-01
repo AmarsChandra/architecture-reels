@@ -1,0 +1,23 @@
+{
+  "title": "Every Single Thing",
+  "artist": "Homeshake",
+  "label": "Royal Mountain",
+  "year": "2017",
+  "genre": "Lounge",
+  "country": "Canada",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/4157648622",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative"
+  ],
+  "_deezer_release_date": "2017-02-03",
+  "target": [
+    5298,
+    2130
+  ]
+}
