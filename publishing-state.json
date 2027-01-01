@@ -178,6 +178,18 @@
       "title": "Alcantara Bridge",
       "video_id": "_jdXKxKdrcA"
     },
+    "architecture:architecture/videos/aldar-headquarters.mp4": {
+      "blob_sha": "46667c91745b51f5cdd6dcb701c91f0b7153635e",
+      "channel": "architecture",
+      "channel_id": "UCyrj3OQavTQvvmLHX9r5HAg",
+      "local_time": "2027-01-04T14:00:00-05:00",
+      "path": "architecture/videos/aldar-headquarters.mp4",
+      "publish_at": "2027-01-04T19:00:00Z",
+      "size": 27420152,
+      "source_commit": "776fc9435e072c2b31772c815b57a4d8cb457b07",
+      "status": "uploading",
+      "title": "Aldar Headquarters"
+    },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
       "channel": "architecture",
