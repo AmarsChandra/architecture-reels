@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Maria Maria",
+  "artist": "Santana",
+  "year": 1999,
+  "bpm": 97.95,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Wild Thoughts",
+  "artist": "DJ Khaled",
+  "year": 2017,
+  "bpm": 98.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0005,
+ "pitch_st": 3.17,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 97.95 -> 98.00 BPM",
+  "search": "best    speed 1.0005 (100%)  pitch +3.17 st  linked +0.01  -> stretch+pitch   [mix vs song mixg]  score 0.520",
+  "controls": "control pitch 0: 0.326, pitch +5.2: 0.284, pitch +1.2: 0.334   margin +0.186"
+ },
+ "map": {
+  "sample_t0": 11.005,
+  "song_t0": 0.987
+ }
+}
