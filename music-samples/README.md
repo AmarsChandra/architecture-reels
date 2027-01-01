@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/california-love.mp4` | 2Pac "California Love" ← Joe Cocker "Woman to Woman" | Map | Joe Cocker sample (original version of the song); margin 0.109, speed = tempo ratio |
 | `videos/get-it-together.mp4` | Drake "Get It Together" ← Black Coffee "Superman" | Map | Black Coffee sample; margin 0.289, as-is |
 | `videos/changes.mp4` | 2Pac "Changes" ← Bruce Hornsby "The Way It Is" | Map | Bruce Hornsby sample; margin 0.259, as-is; key check agrees |
 | `videos/electric-relaxation.mp4` | A Tribe Called Quest "Electric Relaxation" ← Ronnie Foster "Mystic Brew" | Map | Ronnie Foster sample; margin 0.079, 86% (= tempo ratio), -1.8 st |
