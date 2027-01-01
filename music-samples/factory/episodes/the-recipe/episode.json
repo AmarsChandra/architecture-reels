@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "The Recipe",
+   "artist": "Kendrick Lamar",
+   "meta": "2012 · 131 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Meet the Frownies",
+   "artist": "Twin Sister",
+   "meta": "2010 · 122 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 4.67,
+   "thumb": "sample",
+   "title": "Speed it up",
+   "panels": [
+    {
+     "label": "TWIN SISTER",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "122 BPM",
+     "playhead": false
+    },
+    {
+     "label": "TWIN SISTER",
+     "tag": "SPED UP",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "131 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "107%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "122 → 131"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 4.67,
+   "thumb": "sample",
+   "title": "Pitch it up",
+   "panels": [
+    {
+     "label": "TWIN SISTER",
+     "tag": "SPED UP",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "107%",
+     "playhead": false
+    },
+    {
+     "label": "TWIN SISTER",
+     "tag": "AS USED",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+1.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "107%"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "TWIN SISTER",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "KENDRICK LAMAR",
+     "tag": "THE RECIPE",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     1.832,
+     1
+    ],
+    [
+     3.664,
+     0
+    ],
+    [
+     5.496,
+     1
+    ],
+    [
+     7.328,
+     0
+    ],
+    [
+     9.16,
+     1
+    ],
+    [
+     10.992,
+     0
+    ],
+    [
+     12.824,
+     1
+    ],
+    [
+     14.656,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "107% · +1.2 st",
+   "panels": [
+    {
+     "label": "TWIN SISTER",
+     "tag": "MEET THE FROWNIES",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "122 BPM",
+     "playhead": false
+    },
+    {
+     "label": "KENDRICK LAMAR",
+     "tag": "THE RECIPE",
+     "color": "song",
+     "peaks": "outro",
+     "range": "131 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "107%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

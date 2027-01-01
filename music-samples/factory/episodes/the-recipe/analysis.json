@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Meet the Frownies",
+  "artist": "Twin Sister",
+  "year": 2010,
+  "bpm": 122.5,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "The Recipe",
+  "artist": "Kendrick Lamar",
+  "year": 2012,
+  "bpm": 131.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0694,
+ "pitch_st": 1.17,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 122.50 -> 131.00 BPM",
+  "search": "best    speed 1.0694 (107%)  pitch +1.17 st  linked +1.16  -> varispeed   [mix vs song music]  score 0.386",
+  "controls": "control pitch 0: 0.144, speed 1.0, pitch 0: 0.151, pitch +3.2: 0.168, pitch -0.8: 0.243   margin +0.143"
+ },
+ "map": {
+  "sample_t0": 5.347,
+  "song_t0": 4.47
+ }
+}

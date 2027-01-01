@@ -1,0 +1,18 @@
+{
+ "song": {
+  "title": "The Recipe",
+  "artist": "Kendrick Lamar",
+  "year": 2012,
+  "audio": "raw/song_deezer.mp3",
+  "cover": "raw/song_cover.jpg",
+  "color": "#c4512a"
+ },
+ "sample": {
+  "title": "Meet the Frownies",
+  "artist": "Twin Sister",
+  "year": 2010,
+  "audio": "raw/sample_deezer.mp3",
+  "cover": "raw/sample_cover.jpg",
+  "color": "#2f5f8f"
+ }
+}
