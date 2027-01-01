@@ -1,0 +1,21 @@
+{
+  "title": "Le temps est bon",
+  "artist": "Bon Entendeur",
+  "label": "Bon Entendeur",
+  "year": "2018",
+  "genre": "Balearic",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/532589062",
+  "video_url": "",
+  "_deezer_genres": [],
+  "_deezer_release_date": "2018-07-27",
+  "target": [
+    856,
+    1881
+  ]
+}
