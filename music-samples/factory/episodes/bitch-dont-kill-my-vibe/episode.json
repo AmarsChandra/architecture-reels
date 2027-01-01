@@ -1,0 +1,224 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Bitch, Don't Kill My Vibe",
+   "artist": "Kendrick Lamar",
+   "meta": "2012",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Tiden Flyver",
+   "artist": "Boom Clap Bachelors",
+   "meta": "2011",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 5.74,
+   "thumb": "sample",
+   "title": "Slow it down",
+   "panels": [
+    {
+     "label": "BOOM CLAP BACHELORS",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "",
+     "playhead": false
+    },
+    {
+     "label": "BOOM CLAP BACHELORS",
+     "tag": "SLOWED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": ""
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "87%",
+     "song"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 5.74,
+   "thumb": "sample",
+   "title": "Pitch it up",
+   "panels": [
+    {
+     "label": "BOOM CLAP BACHELORS",
+     "tag": "SLOWED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "87%",
+     "playhead": false
+    },
+    {
+     "label": "BOOM CLAP BACHELORS",
+     "tag": "AS USED",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+1.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "87%"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "BOOM CLAP BACHELORS",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "KENDRICK LAMAR",
+     "tag": "BITCH, DON'T KILL MY VIBE",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     1.791,
+     1
+    ],
+    [
+     3.582,
+     0
+    ],
+    [
+     5.373,
+     1
+    ],
+    [
+     7.164,
+     0
+    ],
+    [
+     8.955,
+     1
+    ],
+    [
+     10.746,
+     0
+    ],
+    [
+     12.537,
+     1
+    ],
+    [
+     14.328,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "87% · +1.2 st",
+   "panels": [
+    {
+     "label": "BOOM CLAP BACHELORS",
+     "tag": "TIDEN FLYVER",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "",
+     "playhead": false
+    },
+    {
+     "label": "KENDRICK LAMAR",
+     "tag": "BITCH, DON'T KILL MY VIBE",
+     "color": "song",
+     "peaks": "outro",
+     "range": ""
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "87%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}
