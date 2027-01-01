@@ -1,0 +1,224 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Gangsta's Paradise",
+   "artist": "Coolio",
+   "meta": "1995",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Pastime Paradise",
+   "artist": "Stevie Wonder",
+   "meta": "1976",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 4.95,
+   "thumb": "sample",
+   "title": "Same speed",
+   "panels": [
+    {
+     "label": "STEVIE WONDER",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "",
+     "playhead": false
+    },
+    {
+     "label": "STEVIE WONDER",
+     "tag": "SAME SPEED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": ""
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "101%",
+     "song"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 4.95,
+   "thumb": "sample",
+   "title": "Pitch it up",
+   "panels": [
+    {
+     "label": "STEVIE WONDER",
+     "tag": "SAME SPEED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "101%",
+     "playhead": false
+    },
+    {
+     "label": "STEVIE WONDER",
+     "tag": "AS COOLIO USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+0.5 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "101%"
+    ],
+    [
+     "PITCH",
+     "+0.5 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "STEVIE WONDER",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "COOLIO",
+     "tag": "GANGSTA'S PARADISE",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     3.002,
+     1
+    ],
+    [
+     6.004,
+     0
+    ],
+    [
+     9.006,
+     1
+    ],
+    [
+     12.008,
+     0
+    ],
+    [
+     15.009,
+     1
+    ],
+    [
+     18.011,
+     0
+    ],
+    [
+     21.013,
+     1
+    ],
+    [
+     24.015,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "101% · +0.5 st",
+   "panels": [
+    {
+     "label": "STEVIE WONDER",
+     "tag": "PASTIME PARADISE",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "",
+     "playhead": false
+    },
+    {
+     "label": "COOLIO",
+     "tag": "GANGSTA'S PARADISE",
+     "color": "song",
+     "peaks": "outro",
+     "range": ""
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "101%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "+0.5 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

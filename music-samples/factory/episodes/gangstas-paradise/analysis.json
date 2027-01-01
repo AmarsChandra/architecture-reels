@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Pastime Paradise",
+  "artist": "Stevie Wonder",
+  "year": 1976,
+  "bpm": 158.5,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Gangsta's Paradise",
+  "artist": "Coolio",
+  "year": 1995,
+  "bpm": 79.95,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0088,
+ "pitch_st": 0.5,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 158.50 -> 79.95 BPM",
+  "search": "best    speed 1.0088 (101%)  pitch +0.50 st  linked +0.15  -> varispeed   [vocals vs song vocals]  score 0.487",
+  "controls": "control pitch +2.5: 0.287, pitch -1.5: 0.328   margin +0.159"
+ },
+ "map": {
+  "sample_t0": 1.009,
+  "song_t0": 108.971
+ }
+}
