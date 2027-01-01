@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Kool Aid & Frozen Pizza",
+   "artist": "Mac Miller",
+   "meta": "2010 · 90 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Hip 2 da Game",
+   "artist": "Lord Finesse",
+   "meta": "1995 · 90 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 5.0,
+   "thumb": "sample",
+   "title": "Same speed",
+   "panels": [
+    {
+     "label": "LORD FINESSE",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "90 BPM",
+     "playhead": false
+    },
+    {
+     "label": "LORD FINESSE",
+     "tag": "SAME SPEED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "90 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "90 → 90"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 5.0,
+   "thumb": "sample",
+   "title": "Same key",
+   "panels": [
+    {
+     "label": "LORD FINESSE",
+     "tag": "SAME SPEED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "100%",
+     "playhead": false
+    },
+    {
+     "label": "LORD FINESSE",
+     "tag": "AS MAC MILLER USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+0.0 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "LORD FINESSE",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "MAC MILLER",
+     "tag": "KOOL AID & FROZEN PIZZA",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.668,
+     1
+    ],
+    [
+     5.336,
+     0
+    ],
+    [
+     8.004,
+     1
+    ],
+    [
+     10.673,
+     0
+    ],
+    [
+     13.341,
+     1
+    ],
+    [
+     16.009,
+     0
+    ],
+    [
+     18.677,
+     1
+    ],
+    [
+     21.345,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "100% · same key",
+   "panels": [
+    {
+     "label": "LORD FINESSE",
+     "tag": "HIP 2 DA GAME",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "90 BPM",
+     "playhead": false
+    },
+    {
+     "label": "MAC MILLER",
+     "tag": "KOOL AID & FROZEN PIZZA",
+     "color": "song",
+     "peaks": "outro",
+     "range": "90 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}
