@@ -1,0 +1,24 @@
+{
+  "title": "Say Something",
+  "artist": "Emma-Jean Thackray",
+  "label": "Movementt",
+  "year": "2021",
+  "genre": "Jazz",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1438272262",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro",
+    "Jazz"
+  ],
+  "_deezer_release_date": "2021-07-23",
+  "target": [
+    6904,
+    1104
+  ]
+}
