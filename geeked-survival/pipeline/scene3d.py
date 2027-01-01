@@ -539,6 +539,9 @@ def set_street(extras=None):
         for dx in (-0.5, 0, 0.5):
             sphere((x + dx, 1.6, 0.4), (0.6, 0.5, 0.55), clay("bush", hexrgb("#24675F"), 0.85), None, seg=20)
     sphere((-6, 30, 16), 1.6, clay("moon", hexrgb("#F2EBD6"), 0.5, emit=2.5), None)
+    crater = clay("crater", hexrgb("#D9CFB4"), 0.6, emit=1.6)
+    for cx, cz, cr in ((-0.5, 0.4, 0.38), (0.55, -0.3, 0.3), (0.1, -0.75, 0.2), (0.7, 0.6, 0.16), (-0.7, -0.5, 0.14)):
+        sphere((-6 + cx, 30 - 1.6 * math.sqrt(max(0.0, 1 - (cx * cx + cz * cz) / 2.56)) + 0.02, 16 + cz), (cr, 0.03, cr), crater, None, seg=20)
     for x, y in (extras or {}).get("flash_pools", []):
         bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.55, depth=0.01, location=(x, y, 0.05))
         ob = bpy.context.object
@@ -829,11 +832,14 @@ FRAMING = {  # distance, height offset relative to head, lens
 }
 
 
-def camera(target, framing="close", yaw_deg=0, height=None, side=0.0):
-    dist, dz, lens = FRAMING[framing]
+def camera(target, framing="close", yaw_deg=0, height=None, side=0.0, frm=None, lens=None):
+    dist, dz, lens0 = FRAMING[framing]
+    lens = lens or lens0
     t = Vector(target)
     yaw = math.radians(yaw_deg)
     pos = t + Vector((math.sin(yaw) * dist + side, -math.cos(yaw) * dist, dz + (height or 0) + 0.1))
+    if frm:
+        pos = Vector(frm)
     bpy.ops.object.camera_add(location=pos)
     cam = bpy.context.object
     cam.data.lens = lens
@@ -885,6 +891,7 @@ def render_shot(shot, cast, out_path, mouth_open_for=None, res=(720, 1280), samp
     else:
         target = (0, 0, 1.6)
     target = (target[0] + cam.get("dx", 0), target[1], target[2] + cam.get("dz", 0))
-    camera(target, cam.get("framing", "close"), cam.get("yaw", 0), cam.get("height"), cam.get("side", 0))
+    camera(target, cam.get("framing", "close"), cam.get("yaw", 0), cam.get("height"), cam.get("side", 0),
+           cam.get("from"), cam.get("lens"))
     sc.render.filepath = out_path
     bpy.ops.render.render(write_still=True)

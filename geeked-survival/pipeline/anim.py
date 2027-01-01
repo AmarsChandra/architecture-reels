@@ -357,6 +357,10 @@ def cam_pose(cam_spec, positions, t, dur, actors, shot_motion):
     pos = target + Vector((math.sin(yaw) * d, -math.cos(yaw) * d, dz + (cam_spec.get("height") or 0) + 0.1 + mv.get("rise", 0) * k))
     pos.x += mv.get("truck", 0) * k
     target.x += mv.get("truck", 0) * k * 0.6
+    if "from" in cam_spec:  # fixed camera position (e.g. street level looking up at the moon)
+        pos = Vector(cam_spec["from"]) + Vector((mv.get("truck", 0) * k, 0, mv.get("rise", 0) * k))
+        pos = pos.lerp(target, mv.get("dolly", 0) * k * 0.3)
+    lens = cam_spec.get("lens", lens)
     hh = mv.get("handheld", 1.0)
     pos += Vector((0.012 * hh * math.sin(t * 2.1) + 0.008 * hh * math.sin(t * 5.3),
                    0.0, 0.01 * hh * math.sin(t * 1.7 + 1) + 0.006 * hh * math.sin(t * 4.1)))
