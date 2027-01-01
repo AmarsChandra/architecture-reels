@@ -1,0 +1,23 @@
+{
+  "title": "Nem Kaldi",
+  "artist": "Derya Yıldırım & Grup Şimşek",
+  "label": "Bongo Joe",
+  "year": "2019",
+  "genre": "Psychedelic",
+  "country": "Germany",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/136323826",
+  "video_url": "",
+  "_deezer_genres": [
+    "Reggae"
+  ],
+  "_deezer_release_date": "2016-12-16",
+  "target": [
+    342,
+    3765
+  ]
+}
