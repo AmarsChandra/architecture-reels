@@ -64,7 +64,9 @@ def pieces(sp, p, ks, kg, dec=1):
 def score(sp, p, ks, kg, dec=1):
     v = sorted((x[0] for x in pieces(sp, p, ks, kg, dec)), reverse=True); return float(np.mean(v[:3])) if v else 0.0
 base = M.get('speed_hint') or tg / ts
-cands = sorted({round(base * k, 4) for k in (0.5, 2 / 3, 1, 1.5, 2) if 0.6 <= base * k <= 1.7})
+# speeds must agree with the measured tempo ratio (x0.5, x1, x2). The 2/3 and 3/2 factors were dropped: they kept winning
+# by hairline leads that no second source ever confirmed (see WORKFLOW.md, speed audit).
+cands = sorted({round(base * k, 4) for k in (0.5, 1, 2) if 0.6 <= base * k <= 1.7}) or [round(base, 4)]
 lo, hi = M.get('pitch_range', [-7, 7])
 FX = M.get('fixed')   # {speed, pitch, evidence, map:{sample_t0, song_t0}}: settings measured by hand; skips the search
 best = (-1,)

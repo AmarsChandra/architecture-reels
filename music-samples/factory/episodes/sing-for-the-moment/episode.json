@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Sing For The Moment",
+   "artist": "Eminem",
+   "meta": "2002 · 82 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Dream On",
+   "artist": "Aerosmith",
+   "meta": "1973 · 80 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 4.86,
+   "thumb": "sample",
+   "title": "Speed it up",
+   "panels": [
+    {
+     "label": "AEROSMITH",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "80 BPM",
+     "playhead": false
+    },
+    {
+     "label": "AEROSMITH",
+     "tag": "SPED UP",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "82 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "103%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "80 → 82"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 4.86,
+   "thumb": "sample",
+   "title": "Same key",
+   "panels": [
+    {
+     "label": "AEROSMITH",
+     "tag": "SPED UP",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "103%",
+     "playhead": false
+    },
+    {
+     "label": "AEROSMITH",
+     "tag": "AS EMINEM USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "−0.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "103%"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "AEROSMITH",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "EMINEM",
+     "tag": "SING FOR THE MOMENT",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.927,
+     1
+    ],
+    [
+     5.854,
+     0
+    ],
+    [
+     8.78,
+     1
+    ],
+    [
+     11.707,
+     0
+    ],
+    [
+     14.634,
+     1
+    ],
+    [
+     17.561,
+     0
+    ],
+    [
+     20.488,
+     1
+    ],
+    [
+     23.415,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "103% · same key",
+   "panels": [
+    {
+     "label": "AEROSMITH",
+     "tag": "DREAM ON",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "80 BPM",
+     "playhead": false
+    },
+    {
+     "label": "EMINEM",
+     "tag": "SING FOR THE MOMENT",
+     "color": "song",
+     "peaks": "outro",
+     "range": "82 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "103%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

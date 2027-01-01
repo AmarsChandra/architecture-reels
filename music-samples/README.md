@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/sing-for-the-moment.mp4` | Eminem "Sing For The Moment" ← Aerosmith "Dream On" | Map | Aerosmith sample, original recording; margin 0.166, speed = tempo ratio |
 | `videos/stan.mp4` | Eminem "Stan" ← Dido "Thank You" | Map | Dido sample; margin 0.124, as-is |
 | `videos/the-spins.mp4` | Mac Miller "The Spins" ← Empire of the Sun "Half Mast" | Map | Empire of the Sun sample; margin 0.363, as-is |
 | `videos/kool-aid-frozen-pizza.mp4` | Mac Miller "Kool Aid & Frozen Pizza" ← Lord Finesse "Hip 2 da Game" | Map | Lord Finesse sample; margin 0.411, as-is |
