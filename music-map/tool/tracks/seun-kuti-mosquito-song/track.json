@@ -1,0 +1,21 @@
+{
+  "title": "Mosquito Song",
+  "artist": "Seun Kuti",
+  "label": "Tôt ou Tard",
+  "year": "2008",
+  "genre": "Afrobeat",
+  "country": "Nigeria",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/605634142",
+  "video_url": "",
+  "_deezer_genres": [],
+  "_deezer_release_date": "2019-01-01",
+  "target": [
+    3710,
+    2561
+  ]
+}
