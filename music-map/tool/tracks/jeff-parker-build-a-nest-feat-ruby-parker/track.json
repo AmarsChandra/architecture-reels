@@ -1,0 +1,23 @@
+{
+  "title": "Build a Nest (feat. Ruby Parker)",
+  "artist": "Jeff Parker",
+  "label": "International Anthem",
+  "year": "2020",
+  "genre": "Jazz",
+  "country": "United States",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/857184922",
+  "video_url": "",
+  "_deezer_genres": [
+    "Jazz"
+  ],
+  "_deezer_release_date": "2020-01-24",
+  "target": [
+    6818,
+    1150
+  ]
+}
