@@ -1,0 +1,24 @@
+{
+  "title": "Dayvan Cowboy",
+  "artist": "Boards Of Canada",
+  "label": "Warp",
+  "year": "2005",
+  "genre": "Downtempo",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/29381041",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Electro"
+  ],
+  "_deezer_release_date": "2013-10-21",
+  "target": [
+    3876,
+    869
+  ]
+}
