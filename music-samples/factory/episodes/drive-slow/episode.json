@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Drive Slow",
+   "artist": "Kanye West",
+   "meta": "2005 · 88 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Wildflower",
+   "artist": "Hank Crawford",
+   "meta": "1978 · 89 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 5.07,
+   "thumb": "sample",
+   "title": "Same speed",
+   "panels": [
+    {
+     "label": "HANK CRAWFORD",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "89 BPM",
+     "playhead": false
+    },
+    {
+     "label": "HANK CRAWFORD",
+     "tag": "SAME SPEED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "88 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "98%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "89 → 88"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 5.07,
+   "thumb": "sample",
+   "title": "Pitch it up",
+   "panels": [
+    {
+     "label": "HANK CRAWFORD",
+     "tag": "SAME SPEED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "98%",
+     "playhead": false
+    },
+    {
+     "label": "HANK CRAWFORD",
+     "tag": "AS USED",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+1.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "98%"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "HANK CRAWFORD",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "KANYE WEST",
+     "tag": "DRIVE SLOW",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.73,
+     1
+    ],
+    [
+     5.461,
+     0
+    ],
+    [
+     8.191,
+     1
+    ],
+    [
+     10.922,
+     0
+    ],
+    [
+     13.652,
+     1
+    ],
+    [
+     16.382,
+     0
+    ],
+    [
+     19.113,
+     1
+    ],
+    [
+     21.843,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "98% · +1.2 st",
+   "panels": [
+    {
+     "label": "HANK CRAWFORD",
+     "tag": "WILDFLOWER",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "89 BPM",
+     "playhead": false
+    },
+    {
+     "label": "KANYE WEST",
+     "tag": "DRIVE SLOW",
+     "color": "song",
+     "peaks": "outro",
+     "range": "88 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "98%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

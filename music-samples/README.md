@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/drive-slow.mp4` | Kanye West "Drive Slow" ← Hank Crawford "Wildflower" | Map | Re-analysed with the tempo-consistent search: 98% speed (= tempo ratio), +1.2 st, margin 0.087; key check agrees (+1) |
 | `videos/dilemma.mp4` | Nelly "Dilemma" ← Patti LaBelle "Love, Need and Want You" | Map | Patti LaBelle sample; margin 0.146, speed = tempo ratio |
 | `videos/sing-for-the-moment.mp4` | Eminem "Sing For The Moment" ← Aerosmith "Dream On" | Map | Aerosmith sample, original recording; margin 0.166, speed = tempo ratio |
 | `videos/stan.mp4` | Eminem "Stan" ← Dido "Thank You" | Map | Dido sample; margin 0.124, as-is |
