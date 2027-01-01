@@ -492,6 +492,18 @@
       "uploaded_at": "2027-01-01T13:55:49.628699Z",
       "video_id": "C-L3Z-3x57k"
     },
+    "music-map:music-map/videos/air-all-i-need.mp4": {
+      "blob_sha": "5934b347fe60427c9eaa2fd5585049654c098022",
+      "channel": "music-map",
+      "channel_id": "UCb3aMCsyHU26-320pHs7lhg",
+      "local_time": "2027-01-03T07:00:00-05:00",
+      "path": "music-map/videos/air-all-i-need.mp4",
+      "publish_at": "2027-01-03T12:00:00Z",
+      "size": 12693299,
+      "source_commit": "74a2ca6383460f0e6365ea97bfb65554541624fa",
+      "status": "uploading",
+      "title": "Air \u2014 All I Need"
+    },
     "worst-lives:worst-lives/episodes/aztec_god/aztec_god.mp4": {
       "blob_sha": "e334861ef288278ae9e7aa8b9698c8382e932e31",
       "channel": "worst-lives",
