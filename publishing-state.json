@@ -417,8 +417,9 @@
       "size": 83224239,
       "source_commit": "d785c0746968f74de3d74f3d099bead50bce5440",
       "source_ref": "worst-lives",
-      "status": "uploading",
-      "title": "The Beard Man"
+      "status": "uploaded",
+      "title": "The Beard Man",
+      "video_id": "kzE8a303UAc"
     },
     "worst-lives:worst-lives/episodes/dancing_plague/dancing_plague.mp4": {
       "blob_sha": "7347f486dd2f8c1338002c79f6a31a2302145f43",
