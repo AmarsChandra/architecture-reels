@@ -1,0 +1,23 @@
+{
+  "title": "Agadez",
+  "artist": "Etran de L'AÏr",
+  "label": "Sahel Sounds",
+  "year": "2020",
+  "genre": "Psychedelic",
+  "country": "Niger",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/3264498221",
+  "video_url": "",
+  "_deezer_genres": [
+    "African Music"
+  ],
+  "_deezer_release_date": "2025-04-04",
+  "target": [
+    7490,
+    3002
+  ]
+}
