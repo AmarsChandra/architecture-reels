@@ -1,0 +1,3 @@
+# radium_girl pronunciation fixes
+use = jˈuːz          # verb: "the chemists use lead shields"
+lead = lˈɛd          # the metal, not "to lead"
