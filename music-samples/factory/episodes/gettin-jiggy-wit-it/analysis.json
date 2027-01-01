@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "He's the Greatest Dancer",
+  "artist": "Sister Sledge",
+  "year": 1979,
+  "bpm": 112.75,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Gettin' Jiggy Wit It",
+  "artist": "Will Smith",
+  "year": 1997,
+  "bpm": 107.85,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.9661,
+ "pitch_st": -1.0,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 112.75 -> 107.85 BPM",
+  "search": "best    speed 0.9661 (97%)  pitch -1.00 st  linked -0.60  -> stretch+pitch   [mix vs song mixg]  score 0.612",
+  "controls": "control pitch 0: 0.406, speed 1.0, pitch 0: 0.401, pitch +1.0: 0.363, pitch -3.0: 0.463   margin +0.149"
+ },
+ "map": {
+  "sample_t0": 22.389,
+  "song_t0": 19.4
+ }
+}
