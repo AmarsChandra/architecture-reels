@@ -28,24 +28,14 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 | `videos/sos.mp4` | Rihanna "SOS" ← Soft Cell "Tainted Love" | Map | 96% speed, −1 st (plain varispeed), margin +0.286 |
 | `videos/crazy-in-love.mp4` | Beyoncé "Crazy In Love" ← The Chi-Lites "Are You My Woman" | Map | 88% speed, −1.8 st set separately (margin +0.198) |
 | `videos/emotionless.mp4` | Drake "Emotionless" ← Mariah Carey "Emotions" | Map | 75% speed, +1.2 st set separately; Deezer and Apple song previews agree |
-| `videos/teenage-fever.mp4` | Drake "Teenage Fever" ← Jennifer Lopez "If You Had My Love" | Map | 69% speed, −7 st; Deezer and Apple song previews agree |
-| `videos/hotline-bling.mp4` | Drake "Hotline Bling" ← Timmy Thomas "Why Can't We Live Together" | Map | 128% speed, +2.3 st set separately (margin +0.265) |
 | `videos/shut-up-and-drive.mp4` | Rihanna "Shut Up and Drive" ← New Order "Blue Monday" | Map | 102% speed, −1.3 st; checked on the 1983 original (Apple) and the '88 version (Deezer), both agree |
-| `videos/power.mp4` | Kanye West "POWER" ← King Crimson "21st Century Schizoid Man" | Map | 82% speed, +1.5 st set separately; Apple preview agrees (85%, +1.5 st) |
 | `videos/good-morning.mp4` | Kanye West "Good Morning" ← Elton John "Someone Saved My Life Tonight" | Map | 66% speed, same key (time-stretched); Apple preview agrees |
 | `videos/school-spirit.mp4` | Kanye West "School Spirit" ← Aretha Franklin "Spirit in the Dark" | Map | 144% speed, +5 st set separately |
 | `videos/heard-em-say.mp4` | Kanye West "Heard 'Em Say" ← Natalie Cole "Someone That I Used to Love" | Map | 66% speed, −2.8 st set separately |
-| `videos/new-slaves.mp4` | Kanye West "New Slaves" ← Omega "Gyöngyhajú lány" | Map | 82% speed, −4 st set separately |
 | `videos/lost-in-the-world.mp4` | Kanye West "Lost in the World" ← Bon Iver "Woods" | Map | 82% speed, +2 st set separately (Bon Iver's voice slowed but raised) |
 | `videos/gone.mp4` | Kanye West "Gone" ← Otis Redding "It's Too Late" | Map | 78% speed, same key (time-stretched) |
 | `videos/champion.mp4` | Kanye West "Champion" ← Steely Dan "Kid Charlemagne" | Map | 105% speed, +0.8 st, slowed-record style (varispeed) |
-| `videos/i-wonder.mp4` | Kanye West "I Wonder" ← Labi Siffre "My Song" | Map | 101% speed, same key: the loop is used essentially as recorded |
-| `videos/addiction.mp4` | Kanye West "Addiction" ← Etta James "My Funny Valentine" | Map | 109% speed, +1.2 st set separately |
-| `videos/drive-slow.mp4` | Kanye West "Drive Slow" ← Hank Crawford "Wildflower" | Map | 66% speed, +1.2 st set separately |
-| `videos/diamonds.mp4` | Kanye West "Diamonds From Sierra Leone" ← Shirley Bassey "Diamonds Are Forever" | Map | 67% speed, −2.8 st set separately |
 | `videos/bound-2.mp4` | Kanye West "Bound 2" ← Ponderosa Twins Plus One "Bound" | Map | 107% speed, −1.5 st set separately |
-| `videos/hey-mama.mp4` | Kanye West "Hey Mama" ← Donal Leace "Today Won't Come Again" | Map | 73% speed, −1 st set separately |
-| `videos/blood-on-the-leaves.mp4` | Kanye West "Blood on the Leaves" ← Nina Simone "Strange Fruit" | Map | 72% speed, +3.2 st set separately (Nina's voice slowed but raised) |
 | `videos/devil-in-a-new-dress.mp4` | Kanye West "Devil in a New Dress" ← Smokey Robinson "Will You Love Me Tomorrow" | Map | 108% speed, +1.2 st, slowed-record style (varispeed) |
 | `videos/good-life.mp4` | Kanye West "Good Life" ← Michael Jackson "P.Y.T." | Map | 67% speed, −1 st set separately (corrected: an earlier version used a fan upload and said −5 st) |
 | `videos/touch-the-sky.mp4` | Kanye West "Touch the Sky" ← Curtis Mayfield "Move On Up" | Map | 77% speed, same key (time-stretched, not slowed like a record) |
