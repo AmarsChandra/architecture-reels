@@ -445,8 +445,10 @@
       "publish_at": "2027-01-02T12:00:00Z",
       "size": 11829488,
       "source_commit": "74a2ca6383460f0e6365ea97bfb65554541624fa",
-      "status": "uploading",
-      "title": "Adrianne Lenker \u2014 anything"
+      "status": "uploaded",
+      "title": "Adrianne Lenker \u2014 anything",
+      "uploaded_at": "2027-01-01T13:55:28.638487Z",
+      "video_id": "LAmjGCHlij4"
     },
     "worst-lives:worst-lives/episodes/aztec_god/aztec_god.mp4": {
       "blob_sha": "e334861ef288278ae9e7aa8b9698c8382e932e31",
