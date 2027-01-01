@@ -1,0 +1,24 @@
+{
+  "title": "The Barrel",
+  "artist": "Aldous Harding",
+  "label": "4AD",
+  "year": "2019",
+  "genre": "Folk",
+  "country": "New Zealand",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/667051332",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Singer & Songwriter"
+  ],
+  "_deezer_release_date": "2019-04-26",
+  "target": [
+    5737,
+    1918
+  ]
+}
