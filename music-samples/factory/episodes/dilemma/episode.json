@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Dilemma",
+   "artist": "Nelly",
+   "meta": "2002 · 84 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Love, Need and Want You",
+   "artist": "Patti LaBelle",
+   "meta": "1983 · 75 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 4.49,
+   "thumb": "sample",
+   "title": "Speed it up",
+   "panels": [
+    {
+     "label": "PATTI LABELLE",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "75 BPM",
+     "playhead": false
+    },
+    {
+     "label": "PATTI LABELLE",
+     "tag": "SPED UP",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "84 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "111%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "75 → 84"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 4.49,
+   "thumb": "sample",
+   "title": "Pitch it up",
+   "panels": [
+    {
+     "label": "PATTI LABELLE",
+     "tag": "SPED UP",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "111%",
+     "playhead": false
+    },
+    {
+     "label": "PATTI LABELLE",
+     "tag": "AS NELLY USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+1.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "111%"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "PATTI LABELLE",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "NELLY",
+     "tag": "DILEMMA",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.855,
+     1
+    ],
+    [
+     5.711,
+     0
+    ],
+    [
+     8.566,
+     1
+    ],
+    [
+     11.422,
+     0
+    ],
+    [
+     14.277,
+     1
+    ],
+    [
+     17.133,
+     0
+    ],
+    [
+     19.988,
+     1
+    ],
+    [
+     22.844,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "111% · +1.2 st",
+   "panels": [
+    {
+     "label": "PATTI LABELLE",
+     "tag": "LOVE, NEED AND WANT YOU",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "75 BPM",
+     "playhead": false
+    },
+    {
+     "label": "NELLY",
+     "tag": "DILEMMA",
+     "color": "song",
+     "peaks": "outro",
+     "range": "84 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "111%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "+1.2 st",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

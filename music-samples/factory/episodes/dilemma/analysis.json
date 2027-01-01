@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Love, Need and Want You",
+  "artist": "Patti LaBelle",
+  "year": 1983,
+  "bpm": 75.4,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Dilemma",
+  "artist": "Nelly",
+  "year": 2002,
+  "bpm": 84.05,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.1147,
+ "pitch_st": 1.17,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 75.40 -> 84.05 BPM",
+  "search": "best    speed 1.1147 (111%)  pitch +1.17 st  linked +1.88  -> stretch+pitch   [mix vs song music]  score 0.540",
+  "controls": "control pitch 0: 0.202, speed 1.0, pitch 0: 0.206, pitch +3.2: 0.313, pitch -0.8: 0.394   margin +0.146"
+ },
+ "map": {
+  "sample_t0": 20.065,
+  "song_t0": 11.923
+ }
+}
