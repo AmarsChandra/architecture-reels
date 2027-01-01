@@ -1,0 +1,5 @@
+# Per-episode pronunciation fixes
+Hans = hˈɑːns               # German: hahns
+Steininger = ʃtˈaɪnɪŋɚ      # SHTINE-ing-er
+Braunau = bɹˈaʊnaʊ          # BROWN-ow
+wind = wˈɪnd                # the breeze
