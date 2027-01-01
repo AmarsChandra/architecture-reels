@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Thank You",
+  "artist": "Dido",
+  "year": 1999,
+  "bpm": 80.0,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Stan",
+  "artist": "Eminem",
+  "year": 2000,
+  "bpm": 79.95,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0,
+ "pitch_st": 0.0,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 80.00 -> 79.95 BPM",
+  "search": "best    speed 1.0000 (100%)  pitch +0.00 st  linked +0.00  -> varispeed   [mix vs song mixg]  score 0.519",
+  "controls": "control pitch +2.0: 0.291, pitch -2.0: 0.395   margin +0.124"
+ },
+ "map": {
+  "sample_t0": 20.0,
+  "song_t0": 15.279
+ }
+}
