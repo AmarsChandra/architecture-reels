@@ -450,6 +450,18 @@
       "uploaded_at": "2027-01-01T13:55:28.638487Z",
       "video_id": "LAmjGCHlij4"
     },
+    "music-map:music-map/videos/adriano-celentano-prisencolinensinainciusol.mp4": {
+      "blob_sha": "324c3092362b79cde0f986b45a20c5bf2da9398d",
+      "channel": "music-map",
+      "channel_id": "UCb3aMCsyHU26-320pHs7lhg",
+      "local_time": "2027-01-02T11:30:00-05:00",
+      "path": "music-map/videos/adriano-celentano-prisencolinensinainciusol.mp4",
+      "publish_at": "2027-01-02T16:30:00Z",
+      "size": 12370417,
+      "source_commit": "74a2ca6383460f0e6365ea97bfb65554541624fa",
+      "status": "uploading",
+      "title": "Adriano Celentano \u2014 Prisencolinensinainciusol"
+    },
     "worst-lives:worst-lives/episodes/aztec_god/aztec_god.mp4": {
       "blob_sha": "e334861ef288278ae9e7aa8b9698c8382e932e31",
       "channel": "worst-lives",
