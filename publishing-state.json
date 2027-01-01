@@ -450,6 +450,19 @@
       "status": "scheduled",
       "title": "The Nodding Grandpa",
       "video_id": "nbWEtDpT3-Y"
+    },
+    "worst-lives:worst-lives/episodes/graveyard_guard/graveyard_guard.mp4": {
+      "blob_sha": "498ffe8481bb8b7d6f661e2701e4685f887a65cd",
+      "channel": "worst-lives",
+      "channel_id": "UCBy3oc4xmhHz0lakcASXKEQ",
+      "local_time": "2027-01-03T09:00:00-05:00",
+      "path": "worst-lives/episodes/graveyard_guard/graveyard_guard.mp4",
+      "publish_at": "2027-01-03T14:00:00Z",
+      "size": 89268903,
+      "source_commit": "e15e3f817b7d4f79a5ce219b6bc3db0868ba2b98",
+      "source_ref": "worst-lives",
+      "status": "uploading",
+      "title": "The Graveyard Guard"
     }
   },
   "version": 1
