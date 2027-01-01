@@ -353,3 +353,31 @@ Lessons:
 - Held back as unverified even though the margin passed: Super Rich Kids (only Deezer previews, 59% contradicts the
   tempo ratio of 90%), Anaconda (previews agree on ~102% speed but not on pitch: +0.5 vs +2.8 st).
 - Cross-check helper: scratchpad kanye/xcheck.sh <slug> <song file> <sample file>.
+
+## 14. Speed audit and the tempo-consistent search (Jan 1)
+- **What went wrong.** auto.py searched speeds of base × {0.5, 2/3, 1, 3/2, 2} (base = the drum-stem tempo ratio). The
+  CQT piece matcher pins the *pitch* well but barely separates *speeds*. 2/3 and 3/2 factors kept winning by hairline
+  leads (often under 0.01) that no second source confirmed. `pipeline/speedcheck.py <ep>` scores the best pitch at
+  every candidate speed and prints the gap between the chosen speed and the best other one. An audit of the 42
+  published episodes found 12 whose speed was not ×0.5/×1/×2 of the tempo ratio and did not clearly win.
+- **Policy now.**
+  1. auto.py only tries speeds that agree with the measured tempo ratio (×0.5, ×1, ×2). The 2/3 and 3/2 candidates are gone.
+  2. A published speed must be ×0.5/×1/×2 of the tempo ratio (review prints `FACTOR ... OK`). An exception needs
+     independent support, e.g. the pitch equalling that speed's varispeed pitch (Loser Monologue: 72% and −5.7 st,
+     12·log2 0.72 = −5.69).
+  3. Rubato samples (ballads, Strange Fruit, My Funny Valentine) have no reliable tempo. Be sceptical of their speed
+     even when the factor looks fine, and of any claim like "slowed to 68% but pitched up" that contradicts the known technique.
+- **Outcome of the audit.** 10 were taken off the branch (commit bfc04a63) and re-analysed with the new search (cached
+  stems, `kanye/rerun.sh`). Republished: Drive Slow, Blood on the Leaves, Addiction, Hey Mama, New Slaves, POWER. Still unverified:
+  Diamonds, Hotline Bling, I Wonder, Teenage Fever. Kept: Blow the Speaker (no speed claimed) and Loser Monologue (varispeed-consistent).
+- **Key check (second source for pitch).** `pipeline/keycheck.py <ep>` estimates each track's key from its full mix
+  (Krumhansl profiles on harmonic chroma) and compares the difference with the chosen pitch. It accepts a match on
+  either the relative-major or the tonic; runner-up keys give "agree-2nd". Song-side estimates are often weak (rap
+  vocals and drums: confidence 0.3–0.5), so the check is evidence, not a veto, except:
+  - when both estimates are confident (≥ 0.7) and still disagree: reject;
+  - **±5 / ±7 st claims** (a fourth or a fifth, the classic chroma confusion) need the *primary* keys to agree.
+    Rejected this way: Hung Up (Dm/Dm vs −5), Whatcha Say, Teenage Fever, Blue World.
+- **Sources.** Watch album names for re-recordings and soundtrack licences: "Vanilla Ice Is Back! – Hip Hop Classics"
+  is a 2008 re-recording (Ice Ice Baby was re-run on the original via the Apple preview); "StreetDance 2" (Apache).
+  fetch.py now treats a cover under 1 KB as missing (an interrupted Apple download left an empty cover that broke the render).
+- **Captions.** poss() also leaves plural band names with a bare apostrophe (Fugees', Boom Clap Bachelors', Beastie Boys' ...).

@@ -1,0 +1,18 @@
+{
+ "song": {
+  "title": "21 Questions",
+  "artist": "50 Cent",
+  "year": 2003,
+  "audio": "raw/song_deezer.mp3",
+  "cover": "raw/song_cover.jpg",
+  "color": "#c4512a"
+ },
+ "sample": {
+  "title": "It's Only Love Doing Its Thing",
+  "artist": "Barry White",
+  "year": 1978,
+  "audio": "raw/sample_deezer.mp3",
+  "cover": "raw/sample_cover.jpg",
+  "color": "#2f5f8f"
+ }
+}

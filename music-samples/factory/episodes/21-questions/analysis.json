@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "It's Only Love Doing Its Thing",
+  "artist": "Barry White",
+  "year": 1978,
+  "bpm": 90.3,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "21 Questions",
+  "artist": "50 Cent",
+  "year": 2003,
+  "bpm": 93.05,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0,
+ "pitch_st": 0.0,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 90.30 -> 93.05 BPM",
+  "search": "best    speed 1.0000 (100%)  pitch +0.00 st  linked +0.00  -> varispeed   [vocals vs song vocals]  score 0.342",
+  "controls": "control pitch +2.0: 0.224, pitch -2.0: 0.236   margin +0.106"
+ },
+ "map": {
+  "sample_t0": 22.0,
+  "song_t0": 11.529
+ }
+}
