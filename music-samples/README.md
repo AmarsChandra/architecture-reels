@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/hey-mama.mp4` | Kanye West "Hey Mama" ← Donal Leace "Today Won't Come Again" | Map | Re-analysed with the tempo-consistent search: 109% speed (= tempo ratio), -1.3 st, margin 0.141; key check agrees by tonic (F to E) |
 | `videos/addiction.mp4` | Kanye West "Addiction" ← Etta James "My Funny Valentine" | Map | Re-analysed with the tempo-consistent search: 82% speed (half the tempo ratio: the beat runs double-time), +1.2 st, margin 0.076 |
 | `videos/blood-on-the-leaves.mp4` | Kanye West "Blood on the Leaves" ← Nina Simone "Strange Fruit" | Map | Re-analysed with the tempo-consistent search: 108% speed (= tempo ratio), +3.2 st, margin 0.141; key check agrees (+3) |
 | `videos/drive-slow.mp4` | Kanye West "Drive Slow" ← Hank Crawford "Wildflower" | Map | Re-analysed with the tempo-consistent search: 98% speed (= tempo ratio), +1.2 st, margin 0.087; key check agrees (+1) |

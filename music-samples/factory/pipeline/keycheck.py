@@ -19,6 +19,7 @@ def rel(k, m): return k if m == 'maj' else (k + 3) % 12   # compare on the relat
 d = (rel(kg[0][1], kg[0][2]) - rel(ks[0][1], ks[0][2])) % 12
 dd = ((d - round(ch)) % 12)
 alt = any((rel(g[1], g[2]) - rel(a[1], a[2]) - round(ch)) % 12 == 0 for g in kg[:2] for a in ks[:2])
-ok = 'agree' if dd == 0 else ('agree-2nd' if alt else ('fifth/fourth' if dd in (5, 7) else 'DISAGREE'))
+tonic = any(abs(((g[1] - a[1] - ch + 6) % 12) - 6) <= 0.5 for g in kg[:1] for a in ks[:1])
+ok = 'agree' if dd == 0 or tonic else ('agree-2nd' if alt else ('fifth/fourth' if dd in (5, 7) else 'DISAGREE'))
 f = lambda s: f'{N[s[0][1]]}{"m" if s[0][2] == "min" else ""}({s[0][0]:.2f}, next {N[s[1][1]]}{"m" if s[1][2] == "min" else ""} {s[1][0]:.2f})'
 print(f'KEYCHECK {slug} song {f(kg)} sample {f(ks)} diff {d if d <= 6 else d - 12:+d} chosen {ch:+.2f} {ok}')
