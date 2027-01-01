@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Superman",
+  "artist": "Black Coffee",
+  "year": 2009,
+  "bpm": 123.95,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Get It Together",
+  "artist": "Drake",
+  "year": 2017,
+  "bpm": 123.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0,
+ "pitch_st": 0.0,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 123.95 -> 123.00 BPM",
+  "search": "best    speed 1.0000 (100%)  pitch +0.00 st  linked +0.00  -> varispeed   [mix vs song music]  score 0.772",
+  "controls": "control pitch +2.0: 0.440, pitch -2.0: 0.483   margin +0.289"
+ },
+ "map": {
+  "sample_t0": 22.389,
+  "song_t0": 16.823
+ }
+}
