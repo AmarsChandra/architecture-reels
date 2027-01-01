@@ -2,7 +2,7 @@
  {
   "name": "intro",
   "kind": "song",
-  "t0": 12.34,
+  "t0": 12.75,
   "dur": 4.5
  },
  {
@@ -15,13 +15,13 @@
   "name": "stretch",
   "kind": "sample_stretch",
   "t0": 0.0,
-  "dur": 6.93
+  "dur": 4.62
  },
  {
   "name": "proc",
   "kind": "sample_proc",
   "t0": 0.0,
-  "dur": 6.93
+  "dur": 4.62
  },
  {
   "name": "ab",
