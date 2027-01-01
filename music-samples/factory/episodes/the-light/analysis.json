@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Open Your Eyes",
+  "artist": "Bobby Caldwell",
+  "year": 1978,
+  "bpm": 95.6,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "The Light",
+  "artist": "Common",
+  "year": 2000,
+  "bpm": 97.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0146,
+ "pitch_st": 0.5,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 95.60 -> 97.00 BPM",
+  "search": "best    speed 1.0146 (101%)  pitch +0.50 st  linked +0.25  -> varispeed   [mix vs song mixg]  score 0.509",
+  "controls": "control pitch +2.5: 0.203, pitch -1.5: 0.210   margin +0.299"
+ },
+ "map": {
+  "sample_t0": 12.175,
+  "song_t0": 16.823
+ }
+}
