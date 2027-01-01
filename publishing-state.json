@@ -408,6 +408,19 @@
       "status": "scheduled",
       "title": "The Dead Outlaw",
       "video_id": "fWGIJoOhtCc"
+    },
+    "worst-lives:worst-lives/episodes/emperor_norton/emperor_norton.mp4": {
+      "blob_sha": "de804defddd3a3aaf68054c60742349b3a709e14",
+      "channel": "worst-lives",
+      "channel_id": "UCBy3oc4xmhHz0lakcASXKEQ",
+      "local_time": "2027-01-02T09:00:00-05:00",
+      "path": "worst-lives/episodes/emperor_norton/emperor_norton.mp4",
+      "publish_at": "2027-01-02T14:00:00Z",
+      "size": 86510397,
+      "source_commit": "e15e3f817b7d4f79a5ce219b6bc3db0868ba2b98",
+      "source_ref": "worst-lives",
+      "status": "uploading",
+      "title": "The Broke Emperor"
     }
   },
   "version": 1
