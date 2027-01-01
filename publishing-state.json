@@ -542,8 +542,10 @@
       "publish_at": "2027-01-03T16:30:00Z",
       "size": 12205282,
       "source_commit": "d0ac686e38085aecb39b6a51349924a3029ae6e4",
-      "status": "uploading",
-      "title": "Air \u2014 La femme d'argent"
+      "status": "uploaded",
+      "title": "Air \u2014 La femme d'argent",
+      "uploaded_at": "2027-01-01T21:23:08.029666Z",
+      "video_id": "cQI0Hj_yMO8"
     },
     "worst-lives:worst-lives/episodes/aztec_god/aztec_god.mp4": {
       "blob_sha": "e334861ef288278ae9e7aa8b9698c8382e932e31",
