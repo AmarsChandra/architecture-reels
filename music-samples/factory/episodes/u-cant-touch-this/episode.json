@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "U Can't Touch This",
+   "artist": "MC Hammer",
+   "meta": "1990 · 133 BPM",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Super Freak",
+   "artist": "Rick James",
+   "meta": "1981 · 132 BPM",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 4.9,
+   "thumb": "sample",
+   "title": "Speed it up",
+   "panels": [
+    {
+     "label": "RICK JAMES",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "132 BPM",
+     "playhead": false
+    },
+    {
+     "label": "RICK JAMES",
+     "tag": "SPED UP",
+     "color": "song",
+     "peaks": "stretch",
+     "range": "133 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "102%",
+     "song"
+    ],
+    [
+     "TEMPO",
+     "132 → 133"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 4.9,
+   "thumb": "sample",
+   "title": "Same key",
+   "panels": [
+    {
+     "label": "RICK JAMES",
+     "tag": "SPED UP",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "102%",
+     "playhead": false
+    },
+    {
+     "label": "RICK JAMES",
+     "tag": "AS MC HAMMER USES IT",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+0.2 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "102%"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "RICK JAMES",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "MC HAMMER",
+     "tag": "U CAN'T TOUCH THIS",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     1.799,
+     1
+    ],
+    [
+     3.598,
+     0
+    ],
+    [
+     5.397,
+     1
+    ],
+    [
+     7.196,
+     0
+    ],
+    [
+     8.996,
+     1
+    ],
+    [
+     10.795,
+     0
+    ],
+    [
+     12.594,
+     1
+    ],
+    [
+     14.393,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "102% · same key",
+   "panels": [
+    {
+     "label": "RICK JAMES",
+     "tag": "SUPER FREAK",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "132 BPM",
+     "playhead": false
+    },
+    {
+     "label": "MC HAMMER",
+     "tag": "U CAN'T TOUCH THIS",
+     "color": "song",
+     "peaks": "outro",
+     "range": "133 BPM"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "102%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Super Freak",
+  "artist": "Rick James",
+  "year": 1981,
+  "bpm": 132.05,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "U Can't Touch This",
+  "artist": "MC Hammer",
+  "year": 1990,
+  "bpm": 133.4,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0203,
+ "pitch_st": 0.17,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 132.05 -> 133.40 BPM",
+  "search": "best    speed 1.0203 (102%)  pitch +0.17 st  linked +0.35  -> varispeed   [mix vs song mixg]  score 0.626",
+  "controls": "control pitch +2.2: 0.259, pitch -1.8: 0.339   margin +0.287"
+ },
+ "map": {
+  "sample_t0": 22.389,
+  "song_t0": 14.373
+ }
+}
