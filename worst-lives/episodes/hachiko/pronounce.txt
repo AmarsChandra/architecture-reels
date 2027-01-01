@@ -1,0 +1,5 @@
+# Per-episode pronunciation fixes
+Hachi = hˈɑːtʃi          # HAH-chee
+Hachiko = hˈɑːtʃikˌoʊ    # HAH-chee-ko
+Ueno = uːˈeɪnoʊ          # oo-AY-no
+Shibuya = ʃˈiːbuːjɑː      # SHEE-boo-yah
