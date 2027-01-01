@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "In All My Wildest Dreams",
+  "artist": "Joe Sample",
+  "year": 1978,
+  "bpm": 74.85,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Dear Mama",
+  "artist": "2Pac",
+  "year": 1995,
+  "bpm": 84.1,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.1236,
+ "pitch_st": 2.33,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 74.85 -> 84.10 BPM",
+  "search": "best    speed 1.1236 (112%)  pitch +2.33 st  linked +2.02  -> varispeed   [mix vs song mixg]  score 0.540",
+  "controls": "control pitch 0: 0.287, speed 1.0, pitch 0: 0.281, pitch +4.3: 0.297, pitch +0.3: 0.292   margin +0.243"
+ },
+ "map": {
+  "sample_t0": 4.494,
+  "song_t0": 15.418
+ }
+}

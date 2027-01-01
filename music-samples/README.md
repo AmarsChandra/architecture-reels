@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/dear-mama.mp4` | 2Pac "Dear Mama" ← Joe Sample "In All My Wildest Dreams" | Map | Joe Sample sample; margin 0.243, 112% like a record (= tempo ratio) |
 | `videos/ready-or-not.mp4` | Fugees "Ready Or Not" ← Enya "Boadicea" | Map | Enya sample; margin 0.452, 119% (= tempo ratio), -2.2 st |
 | `videos/mo-money-mo-problems.mp4` | The Notorious B.I.G. "Mo Money Mo Problems" ← Diana Ross "I'm Coming Out" | Map | Diana Ross sample; margin 0.062, 94% like a record (~ tempo ratio) |
 | `videos/jungle.mp4` | Drake "Jungle" ← Gabriel Garzón-Montano "6 8" | Map | Gabriel Garzon-Montano sample; margin 0.089, 130% (2x tempo ratio), pitch kept |
