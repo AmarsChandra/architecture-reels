@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/barbie-dreams.mp4` | Nicki Minaj "Barbie Dreams" ← The Notorious B.I.G. "Just Playing (Dreams)" | Map | Notorious B.I.G. sample; margin 0.275, as-is; key check agrees |
 | `videos/feel-so-good.mp4` | Mase "Feel So Good" ← Kool & The Gang "Hollywood Swinging" | Map | Kool & The Gang sample; margin 0.179, 96% like a record (~ tempo ratio) |
 | `videos/work-out.mp4` | J. Cole "Work Out" ← Paula Abdul "Straight Up" | Map | Paula Abdul sample; margin 0.085, as-is; key check agrees |
 | `videos/gangstas-paradise.mp4` | Coolio "Gangsta's Paradise" ← Stevie Wonder "Pastime Paradise" | Map | Stevie Wonder sample; margin 0.159, ~as-is (+0.5 st) |

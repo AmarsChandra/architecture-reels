@@ -1,0 +1,224 @@
+{
+ "fps": 30,
+ "tracks": {
+  "song": {
+   "title": "Barbie Dreams",
+   "artist": "Nicki Minaj",
+   "meta": "2018",
+   "cover": "img/song_cover.jpg",
+   "color": "#c4512a"
+  },
+  "sample": {
+   "title": "Just Playing (Dreams)",
+   "artist": "The Notorious B.I.G.",
+   "meta": "1994",
+   "cover": "img/sample_cover.jpg",
+   "color": "#2f5f8f"
+  }
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "intro",
+   "dur": 4.5,
+   "step": "THE SONG"
+  },
+  {
+   "type": "card",
+   "track": "sample",
+   "audio": "sample_src",
+   "dur": 5.0,
+   "step": "THE SAMPLE"
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 1",
+   "audio": "stretch",
+   "dur": 5.0,
+   "thumb": "sample",
+   "title": "Same speed",
+   "panels": [
+    {
+     "label": "THE NOTORIOUS B.I.G.",
+     "tag": "ORIGINAL",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "",
+     "playhead": false
+    },
+    {
+     "label": "THE NOTORIOUS B.I.G.",
+     "tag": "SAME SPEED",
+     "color": "song",
+     "peaks": "stretch",
+     "range": ""
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%",
+     "song"
+    ]
+   ],
+   "fader": 0.3
+  },
+  {
+   "theme": "sample",
+   "step": "STEP 2",
+   "audio": "proc",
+   "dur": 5.0,
+   "thumb": "sample",
+   "title": "Same key",
+   "panels": [
+    {
+     "label": "THE NOTORIOUS B.I.G.",
+     "tag": "SAME SPEED",
+     "color": "sample",
+     "peaks": "stretch",
+     "range": "100%",
+     "playhead": false
+    },
+    {
+     "label": "THE NOTORIOUS B.I.G.",
+     "tag": "AS USED",
+     "color": "song",
+     "peaks": "proc",
+     "range": "+0.0 st"
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "fader": 0.6
+  },
+  {
+   "theme": "song",
+   "step": "STEP 3",
+   "audio": "ab",
+   "dur": 8.0,
+   "thumb": "song",
+   "title": "Side by side",
+   "panels": [
+    {
+     "label": "THE NOTORIOUS B.I.G.",
+     "tag": "PROCESSED",
+     "color": "sample",
+     "peaks": "proc",
+     "range": ""
+    },
+    {
+     "label": "NICKI MINAJ",
+     "tag": "BARBIE DREAMS",
+     "color": "song",
+     "peaks": "intro",
+     "range": ""
+    }
+   ],
+   "fader": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.727,
+     1
+    ],
+    [
+     5.455,
+     0
+    ],
+    [
+     8.182,
+     1
+    ],
+    [
+     10.909,
+     0
+    ],
+    [
+     13.636,
+     1
+    ],
+    [
+     16.364,
+     0
+    ],
+    [
+     19.091,
+     1
+    ],
+    [
+     21.818,
+     0
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "track": "song",
+   "audio": "outro",
+   "dur": 6.0,
+   "step": "IN THE SONG"
+  },
+  {
+   "theme": "song",
+   "step": "RECAP",
+   "audio": "outro",
+   "dur": 5.5,
+   "thumb": "sample",
+   "title": "100% · same key",
+   "panels": [
+    {
+     "label": "THE NOTORIOUS B.I.G.",
+     "tag": "JUST PLAYING (DREAMS)",
+     "color": "sample",
+     "peaks": "sample_src",
+     "len": 5.0,
+     "range": "",
+     "playhead": false
+    },
+    {
+     "label": "NICKI MINAJ",
+     "tag": "BARBIE DREAMS",
+     "color": "song",
+     "peaks": "outro",
+     "range": ""
+    }
+   ],
+   "stats": [
+    [
+     "SPEED",
+     "100%",
+     "song"
+    ],
+    [
+     "PITCH",
+     "same key",
+     "song"
+    ]
+   ],
+   "cta": "Which beat should I take apart next?",
+   "fader": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}
