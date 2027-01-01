@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "Hollywood Swinging",
+  "artist": "Kool & The Gang",
+  "year": 1974,
+  "bpm": 111.1,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Feel So Good",
+  "artist": "Mase",
+  "year": 1997,
+  "bpm": 105.1,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 0.9649,
+ "pitch_st": -0.67,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 111.10 -> 105.10 BPM",
+  "search": "best    speed 0.9649 (96%)  pitch -0.67 st  linked -0.62  -> varispeed   [mix vs song mixg]  score 0.648",
+  "controls": "control pitch 0: 0.469, speed 1.0, pitch 0: 0.463, pitch +1.3: 0.312, pitch -2.7: 0.396   margin +0.179"
+ },
+ "map": {
+  "sample_t0": 11.579,
+  "song_t0": 18.588
+ }
+}
