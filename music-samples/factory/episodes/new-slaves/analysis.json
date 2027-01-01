@@ -13,16 +13,16 @@
   "bpm": 74.85,
   "audio": "raw/song.wav"
  },
- "varispeed": 0.8201,
- "pitch_st": -4.0,
+ "varispeed": 1.0935,
+ "pitch_st": -2.5,
  "mode": "stretch+pitch",
  "evidence": {
   "tempo": "drum-stem comb fit 136.90 -> 74.85 BPM",
-  "search": "best    speed 0.8201 (82%)  pitch -4.00 st  linked -3.43  -> stretch+pitch   [mix vs song mixg]  score 0.507",
-  "controls": "control pitch 0: 0.344, speed 1.0, pitch 0: 0.317, pitch -2.0: 0.446, pitch -6.0: 0.351   margin +0.061"
+  "search": "best    speed 1.0935 (109%)  pitch -2.50 st  linked +1.55  -> stretch+pitch   [mix vs song mixg]  score 0.488",
+  "controls": "control pitch 0: 0.306, speed 1.0, pitch 0: 0.317, pitch -0.5: 0.363, pitch -4.5: 0.418   margin +0.070"
  },
  "map": {
-  "sample_t0": 9.841,
+  "sample_t0": 1.093,
   "song_t0": 19.889
  }
 }

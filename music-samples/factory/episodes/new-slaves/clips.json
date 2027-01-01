@@ -8,25 +8,25 @@
  {
   "name": "sample_src",
   "kind": "sample",
-  "t0": 9.84,
+  "t0": 1.09,
   "dur": 5.0
  },
  {
   "name": "stretch",
   "kind": "sample_stretch",
-  "t0": 9.84,
-  "dur": 6.1
+  "t0": 1.09,
+  "dur": 4.57
  },
  {
   "name": "proc",
   "kind": "sample_proc",
-  "t0": 9.84,
-  "dur": 6.1
+  "t0": 1.09,
+  "dur": 4.57
  },
  {
   "name": "ab",
   "kind": "ab",
-  "t0": 9.84,
+  "t0": 1.09,
   "dur": 8.0,
   "seg": 3.206
  },
