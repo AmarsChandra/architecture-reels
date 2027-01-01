@@ -217,8 +217,10 @@
       "publish_at": "2027-01-05T00:00:00Z",
       "size": 35382412,
       "source_commit": "74a2ca6383460f0e6365ea97bfb65554541624fa",
-      "status": "uploading",
-      "title": "Alhambra"
+      "status": "uploaded",
+      "title": "Alhambra",
+      "uploaded_at": "2027-01-01T13:56:02.470913Z",
+      "video_id": "MIJIV0Cfzys"
     },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
