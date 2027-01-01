@@ -1,0 +1,3 @@
+# Per-episode pronunciation fixes
+Boleyn = bʊlˈɪn        # bull-IN
+Norris = nˈɔɹɪs
