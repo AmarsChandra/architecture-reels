@@ -1,0 +1,18 @@
+{
+ "song": {
+  "title": "Take Care",
+  "artist": "Drake",
+  "year": 2011,
+  "audio": "raw/song_deezer.mp3",
+  "cover": "raw/song_cover.jpg",
+  "color": "#c4512a"
+ },
+ "sample": {
+  "title": "I'll Take Care of U",
+  "artist": "Gil Scott-Heron",
+  "year": 2011,
+  "audio": "raw/sample_deezer.mp3",
+  "cover": "raw/sample_cover.jpg",
+  "color": "#2f5f8f"
+ }
+}

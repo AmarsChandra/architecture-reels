@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "I'll Take Care of U",
+  "artist": "Gil Scott-Heron",
+  "year": 2011,
+  "bpm": 122.1,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Take Care",
+  "artist": "Drake",
+  "year": 2011,
+  "bpm": 122.1,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0,
+ "pitch_st": 0.17,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 122.10 -> 122.10 BPM",
+  "search": "best    speed 1.0000 (100%)  pitch +0.17 st  linked +0.00  -> varispeed   [mix vs song music]  score 0.968",
+  "controls": "control pitch +2.2: 0.346, pitch -1.8: 0.310   margin +0.623"
+ },
+ "map": {
+  "sample_t0": 22.389,
+  "song_t0": 0.104
+ }
+}
