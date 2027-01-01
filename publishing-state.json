@@ -478,6 +478,18 @@
       "uploaded_at": "2027-01-01T13:55:42.843604Z",
       "video_id": "60jTHI_WPaQ"
     },
+    "music-map:music-map/videos/ahmad-jamal-poinciana.mp4": {
+      "blob_sha": "a0ebd1d0975c294e3e3edf9062e57da0fc1dd7c3",
+      "channel": "music-map",
+      "channel_id": "UCb3aMCsyHU26-320pHs7lhg",
+      "local_time": "2027-01-02T21:30:00-05:00",
+      "path": "music-map/videos/ahmad-jamal-poinciana.mp4",
+      "publish_at": "2027-01-03T02:30:00Z",
+      "size": 14581382,
+      "source_commit": "74a2ca6383460f0e6365ea97bfb65554541624fa",
+      "status": "uploading",
+      "title": "Ahmad Jamal \u2014 Poinciana"
+    },
     "worst-lives:worst-lives/episodes/aztec_god/aztec_god.mp4": {
       "blob_sha": "e334861ef288278ae9e7aa8b9698c8382e932e31",
       "channel": "worst-lives",
