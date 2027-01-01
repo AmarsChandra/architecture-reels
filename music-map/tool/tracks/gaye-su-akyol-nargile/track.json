@@ -1,0 +1,23 @@
+{
+  "title": "Nargile",
+  "artist": "Gaye Su Akyol",
+  "label": "Glitterbeat",
+  "year": "2016",
+  "genre": "Psychedelic",
+  "country": "Turkey",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "Smoke curling under a velvet lamp.",
+  "deezer_url": "https://www.deezer.com/track/134583041",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2016-11-04",
+  "target": [
+    7477,
+    2860
+  ]
+}
