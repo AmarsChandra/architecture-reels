@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -103,6 +104,8 @@ class SchedulingTests(unittest.TestCase):
         data = json.loads(Path(p.__file__).with_name('channels.json').read_text())
         data['channels'] = {name: channel for name, channel in data['channels'].items()
                             if not channel.get('source_ref')}
+        data['max_uploads_per_run'] = 12
+        data['channels']['music-map'].pop('daily_slots', None)
         files = {}
         for name, channel in data['channels'].items():
             for i in range(12):
@@ -112,6 +115,36 @@ class SchedulingTests(unittest.TestCase):
         batch = report['posts'][:data['max_uploads_per_run']]
         for name in data['channels']:
             self.assertEqual(sum(x['channel'] == name for x in batch), 3)
+
+    def test_music_map_has_seven_slots_without_changing_other_channels(self):
+        data = json.loads(Path(p.__file__).with_name('channels.json').read_text())
+        data['channels'].pop('worst-lives')
+        files = {}
+        for name, channel in data['channels'].items():
+            for i in range(30):
+                path = channel['video_prefix'] + f'clip-{i:02}.mp4'
+                files[path] = {'path': path, 'sha': f'{name}-{i}', 'size': 4}
+        report = p.plan(data, files, {}, NOW)
+        self.assertEqual(sum(x['channel'] == 'music-map' for x in report['posts']), 21)
+        self.assertEqual(sum(x['channel'] == 'architecture' for x in report['posts']), 9)
+        first = next(x for x in report['posts'] if x['channel'] == 'music-map')
+        self.assertEqual(first['local_time'], '2026-12-31T07:00:00-05:00')
+        previous = {first['key']: {**first, 'status': 'scheduled', 'video_id': 'existing'}}
+        again = p.plan(data, files, previous, NOW)
+        music = [x for x in again['posts'] if x['channel'] == 'music-map']
+        self.assertEqual(len(music), 20)
+        self.assertNotIn(first['path'], [x['path'] for x in music])
+        self.assertNotIn(first['publish_at'], [x['publish_at'] for x in music])
+
+    def test_channel_slots_validate_and_follow_daylight_saving(self):
+        data = config()
+        data['channels']['architecture']['daily_slots'] = ['07:00', '21:30']
+        report = p.plan(data, inventory(), {}, datetime(2027, 3, 13, 12, tzinfo=timezone.utc))
+        self.assertEqual(report['posts'][0]['publish_at'], '2027-03-14T11:00:00Z')
+        for slots in ([], ['09:00', '09:00'], ['25:00']):
+            data['channels']['architecture']['daily_slots'] = slots
+            with self.assertRaises(p.PublishingError):
+                p.validate_config(data)
 
 
 class MetadataTests(unittest.TestCase):
@@ -177,6 +210,7 @@ class FakeGitHub:
 class FakeLedger:
     def __init__(self, fail_on_save=None):
         self.records = {}
+        self.data = {'version': 1, 'records': self.records}
         self.snapshots = []
         self.fail_on_save = fail_on_save
     def save(self):
@@ -325,6 +359,63 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(statuses, ['uploading', 'uploaded', 'scheduled'])
         self.assertEqual(self.calls, ['authorize', 'upload', 'verify'])
         self.assertEqual(next(iter(ledger.records.values()))['video_id'], 'video-id')
+        self.assertIn('uploaded_at', next(iter(ledger.records.values())))
+
+    def test_rolling_budget_uses_upload_time_and_deduplicates_seed_events(self):
+        ledger = FakeLedger()
+        self.data['max_uploads_per_channel_per_24h'] = 3
+        ledger.data['upload_events'] = [
+            {'channel': 'architecture', 'video_id': 'recent', 'uploaded_at': '2026-12-30T11:00:00Z'},
+            {'channel': 'architecture', 'video_id': 'old', 'uploaded_at': '2026-12-29T12:00:00Z'}]
+        ledger.records['recent'] = {'channel': 'architecture', 'video_id': 'recent',
+                                    'uploaded_at': '2026-12-30T11:00:00Z',
+                                    'publish_at': '2027-01-03T14:00:00Z'}
+        self.assertEqual(p.upload_budget(self.data, ledger, 'architecture', NOW), 2)
+        self.assertEqual(p.upload_budget(self.data, ledger, 'other', NOW), 3)
+        ledger.data['channel_cooldowns'] = {'architecture': {'until': '2026-12-31T12:00:00Z'}}
+        self.assertEqual(p.upload_budget(self.data, ledger, 'architecture', NOW), 0)
+        self.assertEqual(p.upload_budget(self.data, ledger, 'architecture',
+                                        datetime(2026, 12, 31, 12, tzinfo=timezone.utc)), 3)
+
+    def test_budget_exhaustion_skips_media_and_rechecks_authorization(self):
+        ledger = FakeLedger()
+        self.data['max_uploads_per_channel_per_24h'] = 1
+        ledger.data['upload_events'] = [{'channel': 'architecture', 'video_id': 'recent',
+                                        'uploaded_at': p.stamp(datetime.now(timezone.utc))}]
+        self.assertEqual(self.run_upload(ledger), [])
+        self.assertEqual(self.calls, ['authorize'])
+        self.assertEqual(ledger.snapshots, [])
+
+    def test_known_upload_limit_records_cooldown_without_ambiguous_intent(self):
+        class Limited(self.service):
+            def upload(self, file, body):
+                raise p.UploadLimitError('daily cap')
+        ledger = FakeLedger()
+        self.assertEqual(self.run_upload(ledger, Limited), [])
+        self.assertEqual(ledger.records, {})
+        self.assertEqual(ledger.data['deferred_uploads'][0]['reason'], 'uploadLimitExceeded')
+        self.assertIn('architecture', ledger.data['channel_cooldowns'])
+        self.assertFalse(p.plan(self.data, self.files, ledger.records, NOW)['channels']['architecture']['blocked'])
+
+    def test_only_explicit_rejection_before_session_creation_is_retryable(self):
+        error = SimpleNamespace(resp=SimpleNamespace(status=400),
+                                content=b'{"error":{"errors":[{"reason":"uploadLimitExceeded"}]}}')
+        self.assertTrue(p.rejected_upload_limit(error, None))
+        self.assertFalse(p.rejected_upload_limit(error, 'existing-session'))
+        error.resp.status = 403
+        self.assertFalse(p.rejected_upload_limit(error, None))
+        error.resp.status = 400
+        for content in (b'{"error":{"errors":[{"reason":"invalidTitle"}]}}', b'not-json'):
+            error.content = content
+            self.assertFalse(p.rejected_upload_limit(error, None))
+
+    def test_per_run_budget_cannot_be_exceeded_by_multiple_posts(self):
+        self.data['max_uploads_per_run'] = 20
+        self.data['max_uploads_per_channel_per_24h'] = 1
+        self.report['posts'] = self.report['posts'][:3]
+        ledger = FakeLedger()
+        self.assertEqual(len(self.run_upload(ledger)), 1)
+        self.assertEqual(self.calls.count('upload'), 1)
 
     def test_no_upload_if_initial_checkpoint_cannot_be_saved(self):
         with self.assertRaisesRegex(p.PublishingError, 'storage unavailable'):

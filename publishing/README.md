@@ -4,16 +4,17 @@ This publisher schedules existing finished videos from configured repository sec
 
 **Current status: automatic GitHub Actions uploads are active and verified for Architecture, Music Map, and Worst Lives (December 31, 2026).** All three enabled channels passed `publishing/publisher.py --check-connections` against their exact channel IDs. Their separate authorized-user credentials are installed in `YOUTUBE_ARCHITECTURE_TOKEN`, `YOUTUBE_MUSIC_MAP_TOKEN`, and `YOUTUBE_WORST_LIVES_TOKEN`, and the Actions variable `YOUTUBE_PUBLISHING_ENABLED` is `true`. The Google Cloud project is `architecture-reels-publisher`; its OAuth app is **In production** and uses a Desktop client with `youtube.upload` and `youtube.readonly`.
 
-The [first live publish run](https://github.com/AmarsChandra/architecture-reels/actions/runs/53036778846) succeeded and scheduled six new videos for January 3, 2027: three per channel at **09:00, 14:00, and 19:00 America/New_York**. A separate YouTube API readback verified all six processed videos, destination IDs, titles, matching caption descriptions, and publication times. None of these six had a regional restriction in that readback. All 21 pre-existing ledger records were preserved exactly; the ledger had 27 records after that activation. The original December 31–January 2 Studio schedule remains intact, including the blocked clip and its replacement. Music-samples and rhythm-music remain disabled. The cadence remains three releases per day per enabled channel.
+The [first live publish run](https://github.com/AmarsChandra/architecture-reels/actions/runs/53036778846) succeeded and scheduled six new videos for January 3, 2027: three per channel at **09:00, 14:00, and 19:00 America/New_York**. A separate YouTube API readback verified all six processed videos, destination IDs, titles, matching caption descriptions, and publication times. None of these six had a regional restriction in that readback. All 21 pre-existing ledger records were preserved exactly; the ledger had 27 records after that activation. The original December 31–January 2 Studio schedule remains intact, including the blocked clip and its replacement. Music-samples and rhythm-music remain disabled. These activation runs used the original three-release cadence; the current cadence is described below.
 
 Architecture captions are approved. Architecture videos go to [@GusArchitecture](https://www.youtube.com/@GusArchitecture), channel `UCyrj3OQavTQvvmLHX9r5HAg`. Music-map videos go to [@MusicMapFM](https://www.youtube.com/channel/UCb3aMCsyHU26-320pHs7lhg); its captions are approved too. Music-map titles use Artist — Song Title from track metadata, with captions kept as descriptions. Both destination authorizations have been verified.
 
-## Initial schedule
+## Current schedule
 
-- Three videos per channel each day at **09:00, 14:00, and 19:00 America/New_York**.
+- **Music Map: seven videos daily** at **07:00, 09:00, 11:30, 14:00, 16:30, 19:00, and 21:30 America/New_York**, starting January 2, 2027. Its channel-level `daily_slots` overrides the shared defaults.
+- **Architecture and Worst Lives: three videos daily** at **09:00, 14:00, and 19:00 America/New_York**. Existing scheduled videos retain their IDs and times.
 - The initial queue begins the following day. These are starting slots, not a claim about optimal audience times.
-- The planner looks three days ahead, and an execution uploads at most 12 videos across the enabled channels, ordered by publication time so each channel gets its first day before later days are filled.
-- Pushes to the production branch and a daily 06:23 UTC workflow replenish the queue. YouTube stores the exact publication times, so a delayed GitHub run does not determine the release time of videos already scheduled.
+- The planner looks three days ahead and uploads at most 20 videos per run, ordered by publication time. A rolling budget of 10 publisher uploads per channel in 24 hours limits the initial backfill; it does not change the release cadence. The lookahead fills gradually as capacity becomes available. This is a local conservative budget, not a claim about YouTube’s actual channel limit.
+- Pushes to the production branch and the existing workflow at minute 23 of every hour replenish the queue. Hourly checks allow deferred uploads to resume when the rolling budget permits. YouTube stores the exact publication times, so a delayed GitHub run does not determine the release time of videos already scheduled.
 - The production/default branch is currently `claude/reels-factory`. Workflow triggers and `source_ref` must be updated together if that changes.
 
 | Folder | Videos considered | Channel authorization secret |
@@ -36,7 +37,7 @@ The public [app information](https://amarschandra.github.io/architecture-reels/)
 
 Worst Lives is mapped to [@WorstLives](https://www.youtube.com/@WorstLives), channel `UCBy3oc4xmhHz0lakcASXKEQ`, with its own `YOUTUBE_WORST_LIVES_TOKEN` credential. Its channel-level `source_ref: "worst-lives"` makes the existing publisher read videos and captions from that branch. Architecture and Music Map continue to read the production/default branch.
 
-The same daily GitHub Actions run scans the latest Worst Lives branch, pins its commit, and fills the three-day lookahead at **09:00, 14:00, and 19:00 America/New_York**. A push to the default branch also replenishes all channels; a push only to `worst-lives` is picked up by the daily scan. No additional scheduler or running laptop is needed. `--source-ref` pins the default source; an explicit channel source is pinned separately at the start of that run.
+The same hourly GitHub Actions run scans the latest Worst Lives branch, pins its commit, and fills the three-day lookahead at **09:00, 14:00, and 19:00 America/New_York**. A push to the default branch also replenishes all channels; a push only to `worst-lives` is picked up by the next hourly scan. No additional scheduler or running laptop is needed. `--source-ref` pins the default source; an explicit channel source is pinned separately at the start of that run.
 
 Commit each final episode as `worst-lives/episodes/<episode>/<episode>.mp4` with a sibling `<episode>.caption.txt`. The caption's first line supplies the YouTube title, and its full contents supply the description. `video_layout: "episode"` excludes intermediate/build MP4s and differently named previews. `require_caption: true` skips episodes without captions and rejects empty captions before upload. The branch's `WORKFLOW.md` describes this publishing handoff.
 
@@ -69,7 +70,7 @@ The source branch and exact source commit are retained in each new Worst Lives l
 
 5. Edit `publishing/channels.json`: set each `channel_id`, explicitly choose its `made_for_kids` value, and set `enabled` to `true` for channels ready to launch. If applicable to that channel's content, add `contains_synthetic_media: true`; this is passed to YouTube's disclosure setting. Leave channels that are not ready disabled.
 6. Merge the publisher onto the default branch. In **Actions → Schedule YouTube videos → Run workflow**, choose **preview**. Check the channel mappings, queue counts, and local release times. Preview performs no YouTube writes and needs no channel tokens.
-7. Add the repository **Actions variable** `YOUTUBE_PUBLISHING_ENABLED=true`, then run the workflow with **publish**. It authorizes every destination before the first upload, uploads privately, sets the publication time, and verifies the settings returned by YouTube. Check the first batch in YouTube Studio. Thereafter pushes and the daily workflow run automatically.
+7. Add the repository **Actions variable** `YOUTUBE_PUBLISHING_ENABLED=true`, then run the workflow with **publish**. It authorizes every destination before the first upload, uploads privately, sets the publication time, and verifies the settings returned by YouTube. Check the first batch in YouTube Studio. Thereafter pushes and the hourly workflow run automatically.
 
 If the Google OAuth app is left in external **Testing** status, refresh tokens for these scopes can expire after seven days. Configure its production status appropriately for ongoing use and reauthorize if Google revokes or expires a token. A Google Cloud project and user consent are needed even though there is no paid scheduler.
 
@@ -86,16 +87,13 @@ Preview uses Python 3.10+ and the standard library. Uploading also needs the dep
 
 The workflow downloads only the publisher's small source files. The publisher lists GitHub's file tree and streams just the selected videos at a pinned commit, checking their blob IDs before upload. It never clones the full video backlog, fetches source songs, renders new media, or changes the generation tools.
 
-## Moving to five posts per day
+## Changing one channel’s cadence
 
-When ready, change:
+Set `daily_slots` inside that channel’s configuration. The shared top-level slots remain the default for other channels. Music Map currently has seven slots; Architecture and Worst Lives inherit three. Slot changes add future queue openings and preserve existing videos, times, and duplicate protection. America/New_York follows daylight saving automatically.
 
-```json
-"daily_slots": ["09:00", "11:30", "14:00", "16:30", "19:00"],
-"max_uploads_per_run": 20
-```
+The ledger stores each new API upload’s `uploaded_at` time, separate from its scheduled `publish_at`. `upload_events` seeds the rolling budget for older API uploads, without modifying their original records. YouTube publication timestamps can change when a private video becomes public, so they must not be used as upload times for rate limiting. Uploads made manually outside this publisher are not included in this local budget.
 
-This adds future queue slots; it does not alter videos already scheduled in YouTube. The timezone follows daylight saving automatically.
+If YouTube returns `uploadLimitExceeded` while rejecting creation of a new resumable session, the publisher records the rejected attempt in `deferred_uploads`, removes only that unaccepted intent, and saves a 24-hour channel cooldown. Other channels continue; the same hourly workflow retries after the cooldown. An error after a session has started remains ambiguous and retains the original blocking intent.
 
 ## State and interrupted uploads
 

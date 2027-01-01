@@ -9,7 +9,7 @@
     "19:00"
   ],
   "horizon_days": 3,
-  "max_uploads_per_run": 12,
+  "max_uploads_per_run": 20,
   "channels": {
     "architecture": {
       "enabled": true,
@@ -35,7 +35,16 @@
       "made_for_kids": false,
       "default_description": "Discover music by navigating the music map. #musicdiscovery #Shorts",
       "channel_url": "https://www.youtube.com/channel/UCb3aMCsyHU26-320pHs7lhg",
-      "title_source": "track"
+      "title_source": "track",
+      "daily_slots": [
+        "07:00",
+        "09:00",
+        "11:30",
+        "14:00",
+        "16:30",
+        "19:00",
+        "21:30"
+      ]
     },
     "worst-lives": {
       "enabled": true,
@@ -70,5 +79,6 @@
       "made_for_kids": null,
       "default_description": "Curl your toes on the beat. What level broke you? #rhythmgame #challenge #Shorts"
     }
-  }
+  },
+  "max_uploads_per_channel_per_24h": 10
 }

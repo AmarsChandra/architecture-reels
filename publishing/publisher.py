@@ -27,6 +27,22 @@ class PublishingError(Exception):
     pass
 
 
+class UploadLimitError(PublishingError):
+    """YouTube rejected a new session before accepting any video bytes."""
+    pass
+
+
+def rejected_upload_limit(error, session_uri):
+    if session_uri is not None or error.resp.status != 400:
+        return False
+    try:
+        reasons = {e.get("reason") for e in json.loads(error.content)
+                   .get("error", {}).get("errors", [])}
+    except (ValueError, TypeError, AttributeError):
+        return False
+    return reasons == {"uploadLimitExceeded"}
+
+
 class GitHubError(PublishingError):
     def __init__(self, status):
         super().__init__(f"GitHub request failed (HTTP {status}); no credentials logged.")
@@ -44,23 +60,30 @@ def parse_time(value):
     return result
 
 
-def validate_config(config):
-    ZoneInfo(config["timezone"])
-    if not re.fullmatch(r"[\w.-]+/[\w.-]+", config["repository"]):
-        raise PublishingError("Invalid repository name.")
-    slots = config["daily_slots"]
+def validate_slots(slots):
     if not slots or len(slots) != len(set(slots)):
         raise PublishingError("Daily slots must be nonempty and unique.")
     for slot in slots:
         if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", slot):
             raise PublishingError("Daily slots must use HH:MM, in local time.")
+
+
+def validate_config(config):
+    ZoneInfo(config["timezone"])
+    if not re.fullmatch(r"[\w.-]+/[\w.-]+", config["repository"]):
+        raise PublishingError("Invalid repository name.")
+    validate_slots(config["daily_slots"])
     if not 1 <= config["horizon_days"] <= 14:
         raise PublishingError("horizon_days must be between 1 and 14.")
     if not 1 <= config["max_uploads_per_run"] <= 100:
         raise PublishingError("max_uploads_per_run must be between 1 and 100.")
+    if not 1 <= config.get("max_uploads_per_channel_per_24h", 100) <= 100:
+        raise PublishingError("max_uploads_per_channel_per_24h must be between 1 and 100.")
     prefixes = []
     ids = set()
     for name, channel in config["channels"].items():
+        if "daily_slots" in channel:
+            validate_slots(channel["daily_slots"])
         if "source_ref" in channel and (not isinstance(channel["source_ref"], str)
                                         or not channel["source_ref"].strip()):
             raise PublishingError(f"{name}: source_ref must name a branch, tag, or commit.")
@@ -260,13 +283,14 @@ def plan(config, inventory, records, now, sources=None):
         occupied = {stamp(parse_time(r["publish_at"])) for r in previous if r.get("publish_at")}
         summaries[name] = {"enabled": channel["enabled"], "eligible": len(candidates),
                            "remaining": len(remaining), "blocked": bool(blocked),
+                           "daily_slots": channel.get("daily_slots", config["daily_slots"]),
                            "source_ref": channel.get("source_ref", config["source_ref"])}
         if blocked:
             continue
         queue = iter(remaining)
         for day_offset in range(config["horizon_days"]):
             day = first_day + timedelta(days=day_offset)
-            for slot in sorted(config["daily_slots"]):
+            for slot in sorted(channel.get("daily_slots", config["daily_slots"])):
                 hour, minute = map(int, slot.split(":"))
                 local = datetime(day.year, day.month, day.day, hour, minute, tzinfo=tz)
                 when = stamp(local)
@@ -360,13 +384,21 @@ class YouTube:
 
     def upload(self, file, body):
         from googleapiclient.http import MediaFileUpload
+        from googleapiclient.errors import HttpError
         media = MediaFileUpload(str(file), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
         request = self.api.videos().insert(part="snippet,status", body=body, media_body=media,
                                           notifySubscribers=False)
         response = None
         # Do not initiate a new insert automatically after an ambiguous failure.
         while response is None:
-            _, response = request.next_chunk(num_retries=0)
+            try:
+                _, response = request.next_chunk(num_retries=0)
+            except HttpError as exc:
+                # Only a definitive rejection of session creation is retryable.
+                # Never expose the HTTP exception, which may contain credentials.
+                if rejected_upload_limit(exc, request.resumable_uri):
+                    raise UploadLimitError("YouTube daily upload limit reached; channel deferred for 24 hours.") from None
+                raise
         if not response.get("id"):
             raise PublishingError("Upload returned no video ID; inspect YouTube Studio before retrying.")
         return response["id"]
@@ -401,6 +433,21 @@ def connect_channels(config, youtube_factory=YouTube):
     return services
 
 
+def upload_budget(config, ledger, name, now):
+    """Count publisher uploads, using upload time rather than publication time."""
+    cooldown = ledger.data.get("channel_cooldowns", {}).get(name, {})
+    if cooldown.get("until") and parse_time(cooldown["until"]) > now:
+        return 0
+    events = {event["video_id"]: event["uploaded_at"]
+              for event in ledger.data.get("upload_events", []) if event["channel"] == name}
+    for key, record in ledger.records.items():
+        if record["channel"] == name and record.get("uploaded_at"):
+            events[record.get("video_id", key)] = record["uploaded_at"]
+    cutoff = now - timedelta(hours=24)
+    recent = sum(parse_time(at) > cutoff for at in events.values())
+    return max(0, config.get("max_uploads_per_channel_per_24h", 100) - recent)
+
+
 def execute(config, report, inventory, commit, github, ledger, youtube_factory=YouTube, sources=None):
     if os.environ.get("YOUTUBE_PUBLISHING_ENABLED") != "true":
         raise PublishingError("Publishing is disabled. Set YOUTUBE_PUBLISHING_ENABLED=true after channel setup.")
@@ -409,7 +456,7 @@ def execute(config, report, inventory, commit, github, ledger, youtube_factory=Y
     blocked = [n for n, c in report["channels"].items() if c["enabled"] and c["blocked"]]
     if blocked:
         raise PublishingError("Resolve interrupted uploads before continuing: " + ", ".join(blocked))
-    posts = [p for p in report["posts"] if p["enabled"]][:config["max_uploads_per_run"]]
+    posts = [p for p in report["posts"] if p["enabled"]]
     selected_sources = {}
     for post in posts:
         channel = config["channels"][post["channel"]]
@@ -421,8 +468,18 @@ def execute(config, report, inventory, commit, github, ledger, youtube_factory=Y
             (source["commit"], source["inventory"]) if source else (commit, inventory))
     # Verify every enabled destination, including when the lookahead is already full.
     services = connect_channels(config, youtube_factory)
+    now = datetime.now(UTC)
+    budgets = {name: upload_budget(config, ledger, name, now) for name in services}
+    for name, budget in budgets.items():
+        report["channels"][name]["upload_budget"] = budget
+        if not budget:
+            print(f"Deferred {name}: rolling upload budget or YouTube cooldown; will recheck automatically.")
     completed = []
     for post in posts:
+        if len(completed) >= config["max_uploads_per_run"]:
+            break
+        if budgets[post["channel"]] <= 0:
+            continue
         channel = config["channels"][post["channel"]]
         source_commit, source_inventory = selected_sources[post["channel"]]
         body = metadata(github, source_commit, post, channel, source_inventory)
@@ -433,8 +490,23 @@ def execute(config, report, inventory, commit, github, ledger, youtube_factory=Y
             record.update(status="uploading", source_commit=source_commit, title=body["snippet"]["title"])
             ledger.records[post["key"]] = record
             ledger.save()  # Must succeed BEFORE any call that can create a YouTube video.
-            video_id = services[post["channel"]].upload(file, body)
-            record.update(video_id=video_id, status="uploaded")
+            try:
+                video_id = services[post["channel"]].upload(file, body)
+            except UploadLimitError:
+                # The upload session was explicitly rejected: no video exists.
+                ledger.data.setdefault("deferred_uploads", []).append({
+                    **record, "status": "not_uploaded", "reason": "uploadLimitExceeded",
+                    "checked_at": stamp(datetime.now(UTC))})
+                del ledger.records[post["key"]]
+                ledger.data.setdefault("channel_cooldowns", {})[post["channel"]] = {
+                    "until": stamp(datetime.now(UTC) + timedelta(hours=24)),
+                    "reason": "uploadLimitExceeded"}
+                ledger.save()
+                budgets[post["channel"]] = 0
+                print(f"Deferred {post['channel']}: YouTube daily upload limit; automatic retry after 24 hours.")
+                continue
+            record.update(video_id=video_id, status="uploaded", uploaded_at=stamp(datetime.now(UTC)))
+            budgets[post["channel"]] -= 1
             ledger.save()  # If verification fails, keep the ID and never create a replacement blindly.
             try:
                 services[post["channel"]].verify(video_id, post)
@@ -451,10 +523,13 @@ def execute(config, report, inventory, commit, github, ledger, youtube_factory=Y
 
 def write_summary(report, completed, destination):
     lines = ["## YouTube publishing", "", f"Time zone: {report['timezone']}", "",
-             "| Folder | Source branch | Eligible videos | Remaining | Connection |", "|---|---|---:|---:|---|"]
+             "| Folder | Source branch | Daily releases | Eligible videos | Remaining | Connection |", "|---|---|---:|---:|---:|---|"]
     for name, data in report["channels"].items():
         status = "Needs reconciliation" if data["blocked"] else ("Enabled" if data["enabled"] else "Awaiting setup")
-        lines.append(f"| {name} | {data['source_ref']} | {data['eligible']} | {data['remaining']} | {status} |")
+        lines.append(f"| {name} | {data['source_ref']} | {len(data['daily_slots'])} | {data['eligible']} | {data['remaining']} | {status} |")
+    for name, data in report["channels"].items():
+        if data["enabled"]:
+            lines.append(f"\n{name} local release times: {', '.join(data['daily_slots'])}.")
     lines += ["", f"Previewed posts: {len(report['posts'])}. Uploaded this run: {len(completed)}.",
               f"Skipped guide-track videos needing a platform sound: {len(report['skipped'])}.", ""]
     for item in completed:
