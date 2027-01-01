@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/so-appalled.mp4` | Kanye West "So Appalled" ← Manfred Mann's Earth Band "You Are, I Am" | Map | Manfred Mann's Earth Band sample; margin 0.094, 111% (= tempo ratio), -4.3 st; key check agrees |
 | `videos/memory-lane.mp4` | Nas "Memory Lane (Sittin' In Da Park)" ← Reuben Wilson "We're in Love" | Map | Reuben Wilson sample; margin 0.075, 87% (= tempo ratio), -1.8 st; key check agrees |
 | `videos/everybody.mp4` | Nicki Minaj "Everybody" ← Junior Senior "Move Your Feet" | Map | Junior Senior sample; margin 0.113, 116% (= tempo ratio), pitch kept |
 | `videos/pink-friday-girls.mp4` | Nicki Minaj "Pink Friday Girls" ← Cyndi Lauper "Girls Just Want to Have Fun" | Map | Cyndi Lauper sample; margin 0.079, 105% (= tempo ratio), same key; key check agrees |
