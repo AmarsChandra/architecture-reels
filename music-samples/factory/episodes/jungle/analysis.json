@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "6 8",
+  "artist": "Gabriel Garz\u00f3n-Montano",
+  "year": 2014,
+  "bpm": 153.45,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Jungle",
+  "artist": "Drake",
+  "year": 2015,
+  "bpm": 100.0,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.3034,
+ "pitch_st": 0.17,
+ "mode": "stretch+pitch",
+ "evidence": {
+  "tempo": "drum-stem comb fit 153.45 -> 100.00 BPM",
+  "search": "best    speed 1.3034 (130%)  pitch +0.17 st  linked +4.59  -> stretch+pitch   [mix vs song mixg]  score 0.769",
+  "controls": "control speed 1.0, pitch 0: 0.679, pitch +2.2: 0.386, pitch -1.8: 0.469   margin +0.089"
+ },
+ "map": {
+  "sample_t0": 228.095,
+  "song_t0": 19.889
+ }
+}
