@@ -1,0 +1,23 @@
+{
+  "title": "Movie",
+  "artist": "Tom Misch",
+  "label": "Beyond the Groove",
+  "year": "2018",
+  "genre": "Soul",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/1951194567",
+  "video_url": "",
+  "_deezer_genres": [
+    "R&B"
+  ],
+  "_deezer_release_date": "2018-04-06",
+  "target": [
+    7154,
+    3251
+  ]
+}
