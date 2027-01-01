@@ -380,6 +380,19 @@
       "status": "scheduled",
       "title": "The One-Year God",
       "video_id": "_KNskU8LTCI"
+    },
+    "worst-lives:worst-lives/episodes/dancing_plague/dancing_plague.mp4": {
+      "blob_sha": "7347f486dd2f8c1338002c79f6a31a2302145f43",
+      "channel": "worst-lives",
+      "channel_id": "UCBy3oc4xmhHz0lakcASXKEQ",
+      "local_time": "2027-01-01T14:00:00-05:00",
+      "path": "worst-lives/episodes/dancing_plague/dancing_plague.mp4",
+      "publish_at": "2027-01-01T19:00:00Z",
+      "size": 55037122,
+      "source_commit": "e15e3f817b7d4f79a5ce219b6bc3db0868ba2b98",
+      "source_ref": "worst-lives",
+      "status": "uploading",
+      "title": "The Woman Who Can't Stop"
     }
   },
   "version": 1
