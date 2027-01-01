@@ -1,0 +1,21 @@
+{
+  "title": "Ana",
+  "artist": "Vieux Farka Touré",
+  "label": "Six Degrees",
+  "year": "2009",
+  "genre": "Folk",
+  "country": "Mali",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/127723771",
+  "video_url": "",
+  "_deezer_genres": [],
+  "_deezer_release_date": "2007-02-13",
+  "target": [
+    6387,
+    1144
+  ]
+}
