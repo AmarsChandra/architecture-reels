@@ -473,8 +473,10 @@
       "publish_at": "2027-01-02T21:30:00Z",
       "size": 12471670,
       "source_commit": "74a2ca6383460f0e6365ea97bfb65554541624fa",
-      "status": "uploading",
-      "title": "Agnes Obel \u2014 Riverside"
+      "status": "uploaded",
+      "title": "Agnes Obel \u2014 Riverside",
+      "uploaded_at": "2027-01-01T13:55:42.843604Z",
+      "video_id": "60jTHI_WPaQ"
     },
     "worst-lives:worst-lives/episodes/aztec_god/aztec_god.mp4": {
       "blob_sha": "e334861ef288278ae9e7aa8b9698c8382e932e31",
