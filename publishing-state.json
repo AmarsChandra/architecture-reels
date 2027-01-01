@@ -208,6 +208,18 @@
       "title": "Aldar Headquarters",
       "video_id": "z3N8G_vpQWM"
     },
+    "architecture:architecture/videos/alhambra.mp4": {
+      "blob_sha": "fa2693124246daddbe1cb1b4a8e3b1e4e264f09b",
+      "channel": "architecture",
+      "channel_id": "UCyrj3OQavTQvvmLHX9r5HAg",
+      "local_time": "2027-01-04T19:00:00-05:00",
+      "path": "architecture/videos/alhambra.mp4",
+      "publish_at": "2027-01-05T00:00:00Z",
+      "size": 35382412,
+      "source_commit": "74a2ca6383460f0e6365ea97bfb65554541624fa",
+      "status": "uploading",
+      "title": "Alhambra"
+    },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
       "channel": "architecture",
