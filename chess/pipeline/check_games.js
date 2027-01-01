@@ -12,17 +12,18 @@ if (!m) { if (!quiet) console.log('no STORY.chess.games in storyboard'); process
 const games = vm.runInNewContext('(' + m[1] + ')', {});
 let bad = false;
 const log = console.log; console.log = (...a) => { if (String(a[0]).startsWith('WARN')) bad = true; log(...a); };
-for (const [name, pgn] of Object.entries(games)) {
-  let G; try { G = ChessGame(pgn); } catch (e) { log(`${name}: ${e.message}`); process.exit(1); }
-  const last = G.plies[G.plies.length - 1];
+for (const [name, spec] of Object.entries(games)) {
+  const pgn = typeof spec === 'object' ? spec.pgn || '' : spec, fen = typeof spec === 'object' ? spec.fen || '' : '';
+  let G; try { G = ChessGame(pgn, fen || undefined); } catch (e) { log(`${name}: ${e.message}`); process.exit(1); }
+  const last = G.plies[G.plies.length - 1] || { mate: false };
   let py = '';
   const r = spawnSync('python3', ['-c', `
 import sys
 try: import chess
 except ImportError: print("skip"); sys.exit()
-b=chess.Board()
+b=chess.Board(sys.argv[2]) if sys.argv[2] else chess.Board()
 for s in sys.argv[1].split(): b.push_san(s)
-print("mate" if b.is_checkmate() else "ok")`, G.plies.map(p => p.san).join(' ')], { encoding: 'utf8' });
+print("mate" if b.is_checkmate() else "ok")`, G.plies.map(p => p.san).join(' '), fen], { encoding: 'utf8' });
   py = (r.stdout || '').trim();
   if (r.status !== 0) { log(`${name}: python-chess rejected the game:\n${r.stderr}`); process.exit(1); }
   if (last.mate && py === 'ok') { log(`${name}: last move is marked # but python-chess says it is not mate`); process.exit(1); }

@@ -1,0 +1,9 @@
+[1.05] White to play, and checkmate in two moves. Only one move works.
+You have five seconds. {pause=5.3}
+Time's up! Did you see it?
+Queen b8, check! Just give the queen away.
+The knight has to take it.
+And rook d8. Checkmate.
+Paul Morphy played this in eighteen fifty eight, in a box at the Paris opera, against a duke and a count.
+During the show.
+Did you get it? Tell me in the comments.

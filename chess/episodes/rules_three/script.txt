@@ -1,0 +1,9 @@
+[1.05] Three chess rules that even good players get wrong.
+Number one. This pawn just jumped two squares, right past yours.
+You can still take it, as if it only moved one. It's called en passant.
+But only right now. Wait one move, and it's gone forever.
+Number two. Your rook is under attack. Can you still castle?
+Yes! The king can't castle out of check, or through check. But the rook doesn't care.
+Number three. Your clock hits zero. So you lose, right?
+Not if your opponent only has a king. They can't checkmate you, so it's a draw.
+Which one did you not know? Follow for more.

@@ -1,4 +1,4 @@
-# Chess Lives: video workflow
+# Chess videos: workflow (Chess Shorts + Chess Lives)
 
 **Chess Lives** is a 60–100 s vertical (1080×1920) chess format built on the Worst Lives pipeline. Each episode makes **you a chess piece** in a real, famous game, and the story follows what happens to that piece: *"These are the worst lives on a chessboard. And you have to live one!"* It uses the same art, voice, captions, wheel intro, title card, music, SFX, -14 LUFS master and subscribe end card as Worst Lives. On top of that it adds an animated chessboard whose moves come from real PGN, piece characters with faces, move arrows, square highlights, CHECK! / CHECKMATE stamps and a notation chip.
 
@@ -13,6 +13,34 @@ story idea ──► script.txt ──► pipeline/voice.py (Kokoro + per-line W
                                   │                                                                                          │
                                   └──► cues.json (+ a clack/capture cue for every animated move) ──► pipeline/mix.py ──► <ep>.mp4
 ```
+
+---
+
+## 0. Chess Shorts (the current format)
+
+**Chess Shorts** are straight chess videos, 30–50 s long, with no Worst Lives story. They keep the same art style, voice, captions, music, SFX and end card, but have **no wheel intro**. The series badge sits at the top for the whole video, and the first line is the hook. There are four series, with one example each:
+
+| Series | Badge | Example | Shape |
+|---|---|---|---|
+| Opening Traps | `OPENING TRAPS #n` ♞ | `episodes/trap_legal` (Légal's Mate) | Hook flash-forward to the mate → name the trap → play the moves from move 1 with arrows → the mistake → the mate → "how to avoid it" (an alternative line from the same game) → follow. |
+| Find the Move | `FIND THE MOVE #n` ♛ | `episodes/puzzle_opera` (Morphy, Opera 1858) | Position from a FEN → "White to play, mate in 2" → 5 s `countdown` overlay (ticks + buzzer are added automatically) → solution → the story behind it → "Did you get it?" |
+| Moves That Shocked | `MOVES THAT SHOCKED #n` ♚ | `episodes/shock_marshall` (Levitsky vs Marshall, 23...Qg3!!) | Hook on the move → place/time → why the move is crazy → each capture refuted in turn (one alternative game per refutation) → the legend → "look it up". |
+| Rules Nobody Knows | `RULES NOBODY KNOWS #n` ♜ | `episodes/rules_three` (en passant, castling past an attacked rook, flag-fall against a lone king) | Three numbered rules (`RULE #1` label), each with a small FEN position and a stamp → "which one did you not know?" |
+
+**Tools that Chess Shorts use:**
+- `games: { name: {fen:'…', pgn:'16.Qb8+ Nxb8 17.Rd8#'} }`: start from any position. Side to move and move numbers come from the FEN, and piece ids are the FEN squares. `pgn:''` gives a static position.
+- Alternative games: write each variation as its own game, either the full PGN on one line or a FEN plus moves. Drive it with `STORY.chess.tracks.<name>` and draw it with `B({game:'<name>'})`.
+- Track entries can be anchored after a phrase: `{at:{p:'Knight e2', after:'this pawn'}, ply:47}`.
+- `STORY.globalOverlays: [{type:'badge', text, num, icon, at, until}]` for the series pill (top 40 px). Keep posters and labels at y ≥ 185 so they clear it.
+- `{type:'countdown', from:5, at:'seconds$+0.15', y:285}` for the puzzle timer.
+- `endCard: {text:'FOLLOW', sub:'FOR A NEW TRAP EVERY DAY'}`.
+
+**Accuracy:** `./make.sh <ep> check` validates every game (including FEN games) with our rules *and* python-chess, and a final `#` must be real mate. For puzzles and "shocking move" refutations, also check with Stockfish (`apt-get install stockfish`, optional) that the claimed move is the only solution and that every refutation really wins. Rules claims must match the FIDE Laws of Chess, and history facts must match a reliable source. When a story is a legend (Marshall's gold coins), say so ("they say…").
+
+**Prompt for Claude (new short):**
+> Read chess/WORKFLOW.md §0 and the example episode for <series>. Make <series> #<n> about <topic>. Put the moves or position in `STORY.chess.games`, then run `./make.sh <ep> check` and verify the claims (Stockfish for puzzles and refutations, FIDE for rules). Write a 30–50 s script that opens with the hook, then the storyboard with the series badge, changing the framing every 1.5–2.5 s. Then run preview, inspect the contact sheet and fix problems, and finally do the full build.
+
+The original **Chess Lives** story format (below) still works. `greedy_queen` is its example.
 
 ---
 

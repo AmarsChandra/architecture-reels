@@ -239,8 +239,13 @@ window.cues = cues = function () {
       c.sfx.push({ t: k.t + .02, name: 'lift', gain_db: -10 });
       c.sfx.push({ t: k.t1 - .02, name: ply.cap ? 'capture' : 'clack', gain_db: ply.cap ? -2 : -4 });
     }
-    c.sfx.sort((a, b) => a.t - b.t);
   }
+  for (const sh of SHOTS) for (const o of sh.ovs) if (o.type === 'countdown') {
+    const n = o.from ?? 5;
+    for (let i = 0; i < n; i++) c.sfx.push({ t: o.t0 + i, name: 'tick', gain_db: i >= n - 2 ? 0 : -3 });
+    c.sfx.push({ t: o.t0 + n, name: 'boom', gain_db: -4 });
+  }
+  c.sfx.sort((a, b) => a.t - b.t);
   return c;
 };
 
@@ -359,7 +364,27 @@ OVERLAY.note = function (o, t) { // small notation card, e.g. {text:'3...Qh4+'}
   const s = popScale(t, o.t0, .3);
   return `<div class="note" style="top:${o.y ?? 190}px;left:${o.x ?? 540}px;transform:translateX(-50%) scale(${s});opacity:${op}">${o.text}</div>`;
 };
+OVERLAY.badge = function (o, t) { // series pill, e.g. {text:'OPENING TRAPS', num:'#1'} (use in STORY.globalOverlays)
+  if (t < o.t0 || t > o.t1) return '';
+  const s = popScale(t, o.t0, .35);
+  return `<div class="badge" style="top:${o.y ?? 40}px;transform:translateX(-50%) scale(${s.toFixed(3)})"><span class="bk">${o.icon || '♞'}</span>${o.text}${o.num ? `<span class="bn">${o.num}</span>` : ''}</div>`;
+};
+OVERLAY.countdown = function (o, t) { // {from: 5, y}: ring timer for puzzles (ticks + buzzer added to the SFX cues)
+  const n = o.from ?? 5, lt = t - o.t0;
+  if (lt < 0 || t > o.t1 + .3) return '';
+  const left = Math.max(0, n - lt), k = left / n, num = Math.ceil(left - 1e-6);
+  const col = left > n * .4 ? '#FFD21F' : '#FF2D4B';
+  const R = 96, C = 2 * Math.PI * R, beat = 1 + .12 * Math.max(0, 1 - (lt % 1) / .18);
+  const inner = left > 0 ? `<text x="0" y="40" text-anchor="middle" font-family="Anton" font-size="118" fill="#fff" stroke="#1d1210" stroke-width="12" paint-order="stroke">${num}</text>`
+    : `<text x="0" y="30" text-anchor="middle" font-family="Anton" font-size="74" fill="#FF2D4B" stroke="#fff" stroke-width="12" paint-order="stroke">TIME!</text>`;
+  return `<div style="position:absolute;left:50%;top:${o.y ?? 250}px;transform:translate(-50%,-50%) scale(${(popScale(t, o.t0, .3) * (left > 0 ? beat : 1.1)).toFixed(3)})">
+    <svg width="260" height="260" viewBox="-130 -130 260 260" style="overflow:visible;filter:drop-shadow(0 10px 0 rgba(0,0,0,.4))">
+    <circle r="${R + 16}" fill="#1d1210"/><circle r="${R}" fill="#3c2e3a"/>
+    <circle r="${R}" fill="none" stroke="${col}" stroke-width="22" stroke-dasharray="${(C * k).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)" stroke-linecap="round"/>${inner}</svg></div>`;
+};
 const CHESS_CSS = `
+.badge{position:absolute;left:50%;display:flex;align-items:center;gap:14px;white-space:nowrap;font-family:Anton;font-size:50px;letter-spacing:1px;color:#fff;background:#2a1a10;border:6px solid #FFD21F;border-radius:999px;padding:6px 30px 6px 18px;box-shadow:0 8px 0 rgba(0,0,0,.35);transform-origin:50% 50%}
+.badge .bk{font-size:46px;color:#FFD21F}.badge .bn{color:#FFD21F}
 .stamp{position:absolute;left:50%;font-family:Anton;line-height:1;white-space:nowrap;-webkit-text-stroke:16px #fff;paint-order:stroke fill;filter:drop-shadow(0 10px 0 rgba(0,0,0,.45));transform-origin:50% 50%}
 .note{position:absolute;font-family:Mont;font-weight:900;font-size:64px;color:#2a1a10;background:#f7e9cc;border:8px solid #2a1a10;border-radius:999px;padding:10px 40px;white-space:nowrap;box-shadow:0 10px 0 rgba(0,0,0,.35);transform-origin:50% 50%}
 `;

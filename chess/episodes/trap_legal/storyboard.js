@@ -1,0 +1,140 @@
+// OPENING TRAPS #1: Légal's Mate. Main line (Wikipedia, "Légal Trap"): 1.e4 e5 2.Nf3 d6 3.Bc4 Bg4 4.Nc3 g6? 5.Nxe5! Bxd1?? 6.Bxf7+ Ke7 7.Nd5#
+// Checked with python-chess + Stockfish: 6.Bxf7+ leaves exactly one legal reply (Ke7); the mate uses all three minor pieces;
+// the escape 5...dxe5 6.Qxg4 leaves Black only a pawn down.
+// Plies: 2 = 1...e5, 3 = 2.Nf3, 4 = 2...d6, 5 = 3.Bc4, 6 = 3...Bg4, 7 = 4.Nc3, 8 = 4...g6, 9 = 5.Nxe5, 10 = 5...Bxd1, 11 = 6.Bxf7+, 12 = 6...Ke7, 13 = 7.Nd5#
+// Piece ids = starting squares: d1 white queen, f1 white bishop, b1 / g1 white knights, c8 black bishop, e8 black king.
+
+const BD = { x: 540, y: 840, size: 940 };
+const B = (o = {}) => (t, lt, sh) => CB.board(t, sh, { ...BD, ...o });
+const camSq = (sq, z0, z1, dx = 0, dy = 0) => CB.cam(sq, z0, z1, BD, dx, dy);
+const blackWorried = (id, pc) => pc.c === 'b' ? (id === 'c8' ? 'smug' : 'worried') : 'happy';
+
+window.STORY = {
+  title: "Légal's Mate",
+  musicFlavor: 'generic',
+  tail: 1.0,
+  endCard: { text: 'FOLLOW', sub: 'FOR A NEW TRAP EVERY DAY', delay: .5, dur: 1.8, tapAt: .85 },
+  globalOverlays: [{ type: 'badge', text: 'OPENING TRAPS', num: '#1', at: 'This trap', until: 'every day$' }],
+  cast: {
+    wqueen: { piece: 'Q', side: 'w' }, wknight: { piece: 'N', side: 'w' }, wbishop: { piece: 'B', side: 'w' },
+    bbishop: { piece: 'B', side: 'b' }, bking: { piece: 'K', side: 'b' },
+  },
+  chess: {
+    game: 'legal',
+    games: {
+      legal: '1.e4 e5 2.Nf3 d6 3.Bc4 Bg4 4.Nc3 g6 5.Nxe5 Bxd1 6.Bxf7+ Ke7 7.Nd5# 1-0',
+      avoid: '1.e4 e5 2.Nf3 d6 3.Bc4 Bg4 4.Nc3 g6 5.Nxe5 dxe5 6.Qxg4',
+    },
+    track: [
+      { at: 'This trap', from: 12, ply: 12 },          // hook: the mating move, first
+      { at: 'checkmates', ply: 13 },
+      { at: 'King pawns', from: 0, ply: 2, step: .4 },
+      { at: 'knight f3', ply: 3 },
+      { at: 'Black plays d6', ply: 4 },
+      { at: 'Bishop c4', ply: 5 },
+      { at: 'pins', ply: 6 },
+      { at: 'Knight c3', ply: 7 },
+      { at: 'plays g6', ply: 8 },
+      { at: 'take the pawn', ply: 9 },
+      { at: 'The bishop takes', ply: 10 },
+      { at: 'Bishop takes f7', ply: 11 },
+      { at: 'The king has', ply: 12 },
+      { at: 'knight d5', ply: 13 },
+    ],
+    tracks: {
+      avoid: [
+        { at: "If you're black", from: 9, ply: 9 },
+        { at: 'Take the knight', ply: 10 },
+        { at: 'only down', ply: 11 },
+      ],
+    },
+  },
+  captions: { red: ['gives away your queen', 'move seven', "Légal's Mate", 'every day', 'pins', 'mistake', 'queen hanging', 'takes your queen', { p: 'Check', all: true }, 'Checkmate', 'whole army', 'never take the queen', 'down a pawn'] },
+
+  shots: [
+    // ---- HOOK: the mate first
+    { at: 'This trap', bg: 'table', music: 'mischief', capY: 1570,
+      cam: { s0: 1.0, s1: 1.06, oy: 840 },
+      back: B({ faces: blackWorried, arrows: [{ from: 'c3', to: 'd5', col: 'r', at: 0, until: 'checkmates' }] }),
+      overlays: [{ type: 'stamp', text: 'CHECKMATE', at: 'seven', size: 150, y: 330 }],
+      sfx: [{ at: 'seven', name: 'checkmate', gain: -4 }],
+    },
+    { at: "It's called", bg: 'chessworld', bgo: { mood: 'day', spot: { x: 540, y: 1760 } },
+      cam: { s0: 1.0, s1: 1.07, oy: 1300 },
+      actors: [
+        { id: 'wknight', x: 300, y: 1760, s: 1.05, expr: 'smug', pose: 'hips', z: 2, keys: [{ at: 'Mate', fx: 'hop', dur: .3 }] },
+        { id: 'wbishop', x: 560, y: 1800, s: 1.1, expr: 'happy', pose: 'armsUp', z: 3 },
+        { id: 'wknight', x: 820, y: 1760, s: 1.05, expr: 'smug', pose: 'hips', flip: true, z: 2, keys: [{ at: 'Mate', fx: 'hop', dur: .3 }] },
+      ],
+      overlays: [{ type: 'poster', lines: [["LÉGAL'S", 'w'], ['MATE', 'y']], at: "Légal's", y: 190 }],
+    },
+    { at: 'And people still', bg: 'chessworld', bgo: { mood: 'dusk' },
+      cam: { s0: 1.1, s1: 1.2, oy: 1250 },
+      actors: [{ id: 'bking', x: 540, y: 1790, s: 1.3, expr: 'worried', keys: [{ at: 'every day', expr: 'grimace', sweat: true }, { at: 'every day', fx: 'shake', dur: .4 }] }],
+      sfx: [{ at: 'every day', name: 'uhoh', gain: -6 }],
+    },
+    // ---- THE LINE
+    { at: 'King pawns first', bg: 'table', capY: 1570, trans: 'whip',
+      cam: { s0: 1.0, s1: 1.05, oy: 840 },
+      back: B({ arrows: [{ from: 'g1', to: 'f3', col: 'y', at: 'knight', until: 'Black plays' }] }),
+    },
+    { at: 'Bishop c4', bg: 'table', capY: 1570,
+      cam: { s0: 1.05, s1: 1.1, oy: 900 },
+      back: B({ faces: { c8: 'smug', g1: 'scared', d1: 'worried' }, arrows: [{ from: 'g4', to: 'd1', col: 'r', at: 'pins$' }], hl: [{ sq: 'f3', col: '#ff2d4b', at: 'knight' }, { sq: 'd1', col: '#ff2d4b', at: 'queen' }] }),
+      sfx: [{ at: 'pins', name: 'uhoh', gain: -8 }],
+    },
+    { at: 'Knight c3', bg: 'table', capY: 1570,
+      cam: { s0: 1.0, s1: 1.05, oy: 840 },
+      back: B({ hl: [{ sq: 'g6', col: '#ff2d4b', ring: true, at: 'g6' }] }),
+      overlays: [{ type: 'stamp', text: 'MISTAKE', at: 'mistake', size: 130, y: 330, col: '#FFD21F' }],
+      sfx: [{ at: 'mistake', name: 'pop', gain: -3 }],
+    },
+    { at: 'Now take the pawn', bg: 'table', capY: 1570,
+      cam: camSq('e4', 1.45, 1.55, 0, -60),
+      back: B({ faces: (id, pc) => id === 'd1' ? 'scared' : blackWorried(id, pc), arrows: [{ from: 'f3', to: 'e5', col: 'y', at: 'take', until: 'knight$' }], hl: [{ sq: 'd1', col: '#ff2d4b', at: 'Leave', pulse: true }] }),
+    },
+    { at: 'Leave your queen hanging', bg: 'chessworld', bgo: { mood: 'dusk' },
+      cam: { s0: 1.05, s1: 1.15, oy: 1300 },
+      actors: [
+        { id: 'bbishop', x: 820, y: 1600, s: .85, expr: 'smug', talk: true, z: 1 },
+        { id: 'wqueen', x: 430, y: 1800, s: 1.3, expr: 'scared', pose: 'cover', sweat: true, z: 5, keys: [{ at: 'hanging', fx: 'shiver', dur: 1, amp: 5 }] },
+      ],
+    },
+    { at: "Black can't resist", bg: 'table', capY: 1570,
+      cam: camSq('e2', 1.6, 1.7, 0, -60),
+      back: B({ faces: { c8: 'happy', d1: 'shocked' }, arrows: [{ from: 'g4', to: 'd1', col: 'r', at: 0, until: 'The bishop' }] }),
+      sfx: [{ at: 'queen', name: 'whoosh', gain: -6 }],
+    },
+    { at: 'Bishop takes f7', bg: 'table', capY: 1600,
+      cam: camSq('e6', 1.55, 1.65, 0, -40),
+      back: B({ faces: blackWorried, arrows: [{ from: 'c4', to: 'f7', col: 'r', at: 0, until: 'Check' }], hl: [{ sq: 'e7', col: '#ffd21f', ring: true, at: 'one square' }] }),
+      overlays: [{ type: 'stamp', text: 'CHECK!', at: 'Check', y: 330 }],
+      sfx: [{ at: 'Check', name: 'check', gain: -3 }],
+      shakes: [{ at: 'Check', amp: 10, dur: .3 }],
+    },
+    { at: 'And knight d5', bg: 'table', bgo: { glow: '#ff8a7a' }, capY: 1600,
+      cam: camSq('e6', 1.55, 1.7, 0, -40),
+      back: B({ faces: (id, pc) => pc.c === 'w' ? 'happy' : 'worried', arrows: [{ from: 'c3', to: 'd5', col: 'r', at: 0, until: 'Checkmate' }] }),
+      overlays: [{ type: 'stamp', text: 'CHECKMATE', at: 'Checkmate', size: 150, y: 330 }],
+      sfx: [{ at: 'Checkmate', name: 'checkmate', gain: -1 }],
+      shakes: [{ at: 'Checkmate', amp: 16, dur: .4 }],
+    },
+    { at: 'A bishop and two knights', bg: 'table', capY: 1570,
+      cam: { s0: 1.0, s1: 1.05, oy: 840 },
+      back: B({ faces: (id, pc) => pc.c === 'w' ? 'happy' : 'sad', notation: false, hl: [{ sq: 'f7', col: '#ffd21f', ring: true, at: 'bishop' }, { sq: 'e5', col: '#ffd21f', ring: true, at: 'two' }, { sq: 'd5', col: '#ffd21f', ring: true, at: 'knights' }],
+        dim: .55, focus: ['f1', 'g1', 'b1', 'e8'] }),
+      sfx: [{ at: 'bishop', name: 'pop', gain: -6 }, { at: 'two', name: 'pop', gain: -6 }, { at: 'knights', name: 'pop_hi', gain: -6 }],
+    },
+    // ---- HOW TO AVOID IT
+    { at: "If you're black", bg: 'table', music: 'wonder', capY: 1570,
+      cam: { s0: 1.0, s1: 1.05, oy: 840 },
+      back: B({ game: 'avoid', faces: (id, pc) => pc.c === 'b' ? 'smug' : undefined,
+        arrows: [{ from: 'g4', to: 'd1', col: 'r', at: 'never', until: 'Take the knight' }, { from: 'd6', to: 'e5', col: 'g', at: 'Take the knight', until: 'instead$' }] }),
+      overlays: [{ type: 'stamp', text: 'NO!', at: 'never', size: 150, y: 330, until: 'Take the knight' }, { type: 'note', text: '5...dxe5! 6.Qxg4', at: 'only down', y: 330 }],
+    },
+    { at: 'Follow for a new trap', bg: 'chessworld', bgo: { mood: 'day', spot: { x: 540, y: 1770 } },
+      cam: { s0: 1.0, s1: 1.06, oy: 1300 },
+      actors: [{ id: 'wknight', x: 540, y: 1790, s: 1.3, expr: 'happy', pose: 'wave', talk: true }],
+    },
+  ],
+};

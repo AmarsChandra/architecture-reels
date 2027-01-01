@@ -1,0 +1,12 @@
+[1.05] This trap gives away your queen, and checkmates on move seven.
+It's called Légal's Mate. And people still fall for it every day.
+King pawns first. Then knight f3. Black plays d6.
+Bishop c4. Black pins your knight to your queen.
+Knight c3. And black plays g6. That's the mistake.
+Now take the pawn with your knight. Yes. Leave your queen hanging.
+Black can't resist. The bishop takes your queen.
+Bishop takes f7. Check! The king has one square.
+And knight d5. Checkmate.
+A bishop and two knights, against the whole army.
+If you're black, never take the queen. Take the knight instead, and you're only down a pawn.
+Follow for a new trap every day.

@@ -44,13 +44,31 @@ function inCheck(b, c) {
   return Object.keys(b).some(s => b[s].c !== c && reaches(b, s, k, b[s].t, b[s].c));
 }
 
-function ChessGame(pgn) {
+// FEN (piece placement + side to move + move number) -> board with ids = starting squares
+function fenBoard(fen) {
+  const [place, side = 'w', , , , full = '1'] = fen.trim().split(/\s+/);
+  const b = {};
+  place.split('/').forEach((row, i) => {
+    let f = 0;
+    for (const ch of row) {
+      if (/\d/.test(ch)) { f += +ch; continue; }
+      const sq = sqName(f, 7 - i);
+      b[sq] = { t: ch.toUpperCase(), c: ch === ch.toUpperCase() ? 'w' : 'b', id: sq }; f++;
+    }
+  });
+  return { b, side, full: +full };
+}
+
+// ChessGame(pgn) from the start position, or ChessGame(pgn, fen) / ChessGame({pgn, fen}) from any position
+function ChessGame(pgn, fen) {
+  if (pgn && typeof pgn === 'object') { fen = pgn.fen; pgn = pgn.pgn || ''; }
+  const start = fen ? fenBoard(fen) : { b: startBoard(), side: 'w', full: 1 };
   const toks = pgn.replace(/\{[^}]*\}/g, ' ').replace(/\d+\.(\.\.)?/g, ' ').split(/\s+/)
     .filter(x => x && !/^(1-0|0-1|1\/2-1\/2|\*)$/.test(x));
-  let b = startBoard(), ep = null;
-  const boards = [b], plies = [];
+  let b = start.b, ep = null;
+  const boards = [b], plies = [], off = start.side === 'b' ? 1 : 0;
   toks.forEach((san, k) => {
-    const c = k % 2 ? 'b' : 'w', no = Math.floor(k / 2) + 1;
+    const c = (k + off) % 2 ? 'b' : 'w', no = start.full + Math.floor((k + off) / 2);
     const nb = { ...b };
     const clean = san.replace(/[+#!?]/g, '');
     const ply = { san, c, no, check: /[+#]/.test(san), mate: san.includes('#'), cap: null, rook: null, promo: null };
@@ -92,7 +110,7 @@ function ChessGame(pgn) {
     ply.check = chk;
     plies.push(ply); boards.push(nb); b = nb;
   });
-  return { plies, boards, pgn };
+  return { plies, boards, pgn, fen: fen || null };
 }
 
-if (typeof module !== 'undefined') module.exports = { ChessGame, startBoard, inCheck };
+if (typeof module !== 'undefined') module.exports = { ChessGame, startBoard, inCheck, fenBoard };
