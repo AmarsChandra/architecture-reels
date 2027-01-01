@@ -1,0 +1,25 @@
+{
+  "title": "Wildfires",
+  "artist": "Sault",
+  "label": "Forever Living Originals",
+  "year": "2020",
+  "genre": "Soul",
+  "country": "United Kingdom",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/993641082",
+  "video_url": "",
+  "_deezer_genres": [
+    "Alternative",
+    "Rock",
+    "Indie Rock/Rock Pop"
+  ],
+  "_deezer_release_date": "2020-06-19",
+  "target": [
+    7154,
+    2033
+  ]
+}
