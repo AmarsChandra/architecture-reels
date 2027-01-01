@@ -1,0 +1,18 @@
+{
+ "song": {
+  "title": "Changes",
+  "artist": "2Pac",
+  "year": 1998,
+  "audio": "raw/song_deezer.mp3",
+  "cover": "raw/song_cover.jpg",
+  "color": "#c4512a"
+ },
+ "sample": {
+  "title": "The Way It Is",
+  "artist": "Bruce Hornsby",
+  "year": 1986,
+  "audio": "raw/sample_deezer.mp3",
+  "cover": "raw/sample_cover.jpg",
+  "color": "#2f5f8f"
+ }
+}

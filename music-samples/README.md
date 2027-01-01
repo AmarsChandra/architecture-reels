@@ -8,6 +8,7 @@ rebuild that switches to the real record, then a recap. The numbers come from me
 
 | File | Song ← sample | Template | What it shows |
 |---|---|---|---|
+| `videos/changes.mp4` | 2Pac "Changes" ← Bruce Hornsby "The Way It Is" | Map | Bruce Hornsby sample; margin 0.259, as-is; key check agrees |
 | `videos/electric-relaxation.mp4` | A Tribe Called Quest "Electric Relaxation" ← Ronnie Foster "Mystic Brew" | Map | Ronnie Foster sample; margin 0.079, 86% (= tempo ratio), -1.8 st |
 | `videos/dear-mama.mp4` | 2Pac "Dear Mama" ← Joe Sample "In All My Wildest Dreams" | Map | Joe Sample sample; margin 0.243, 112% like a record (= tempo ratio) |
 | `videos/ready-or-not.mp4` | Fugees "Ready Or Not" ← Enya "Boadicea" | Map | Enya sample; margin 0.452, 119% (= tempo ratio), -2.2 st |

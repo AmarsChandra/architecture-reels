@@ -1,0 +1,28 @@
+{
+ "sample": {
+  "title": "The Way It Is",
+  "artist": "Bruce Hornsby",
+  "year": 1986,
+  "bpm": 111.05,
+  "audio": "raw/sample.wav"
+ },
+ "song": {
+  "title": "Changes",
+  "artist": "2Pac",
+  "year": 1998,
+  "bpm": 111.1,
+  "audio": "raw/song.wav"
+ },
+ "varispeed": 1.0,
+ "pitch_st": 0.0,
+ "mode": "varispeed",
+ "evidence": {
+  "tempo": "drum-stem comb fit 111.05 -> 111.10 BPM",
+  "search": "best    speed 1.0000 (100%)  pitch +0.00 st  linked +0.00  -> varispeed   [mix vs song mixg]  score 0.675",
+  "controls": "control pitch +2.0: 0.346, pitch -2.0: 0.416   margin +0.259"
+ },
+ "map": {
+  "sample_t0": 22.0,
+  "song_t0": 14.629
+ }
+}
