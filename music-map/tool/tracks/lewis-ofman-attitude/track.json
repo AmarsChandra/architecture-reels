@@ -1,0 +1,23 @@
+{
+  "title": "Attitude",
+  "artist": "Lewis OfMan",
+  "label": "Roche Musique",
+  "year": "2019",
+  "genre": "Indie Pop",
+  "country": "France",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/934473252",
+  "video_url": "",
+  "_deezer_genres": [
+    "Electro"
+  ],
+  "_deezer_release_date": "2020-04-23",
+  "target": [
+    1420,
+    2679
+  ]
+}
