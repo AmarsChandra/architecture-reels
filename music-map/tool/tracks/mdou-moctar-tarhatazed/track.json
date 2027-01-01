@@ -1,0 +1,23 @@
+{
+  "title": "Tarhatazed",
+  "artist": "Mdou Moctar",
+  "label": "Sahel Sounds",
+  "year": "2019",
+  "genre": "Psychedelic",
+  "country": "Niger",
+  "audio": "audio.mp3",
+  "audio_start": 0.0,
+  "cover": "cover.jpg",
+  "gems": null,
+  "blurb": "",
+  "deezer_url": "https://www.deezer.com/track/2464803635",
+  "video_url": "",
+  "_deezer_genres": [
+    "Rock"
+  ],
+  "_deezer_release_date": "2019-03-29",
+  "target": [
+    943,
+    3051
+  ]
+}
