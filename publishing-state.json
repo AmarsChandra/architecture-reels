@@ -343,8 +343,10 @@
       "publish_at": "2027-01-05T19:00:00Z",
       "size": 25768211,
       "source_commit": "2b369543949497de140825f4e2e4b715e05d0802",
-      "status": "uploading",
-      "title": "The Atlantis Condominium"
+      "status": "uploaded",
+      "title": "The Atlantis Condominium",
+      "uploaded_at": "2027-01-02T09:19:33.530625Z",
+      "video_id": "cIf7PFE0jpQ"
     },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
