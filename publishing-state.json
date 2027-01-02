@@ -236,6 +236,18 @@
       "uploaded_at": "2027-01-02T02:14:12.553971Z",
       "video_id": "6b99pTi6Doo"
     },
+    "architecture:architecture/videos/anji-bridge.mp4": {
+      "blob_sha": "25e83b1cea5c1e99ee21aa98121ab8e1c02f97a5",
+      "channel": "architecture",
+      "channel_id": "UCyrj3OQavTQvvmLHX9r5HAg",
+      "local_time": "2027-01-02T16:30:00-05:00",
+      "path": "architecture/videos/anji-bridge.mp4",
+      "publish_at": "2027-01-02T21:30:00Z",
+      "size": 25697724,
+      "source_commit": "2b369543949497de140825f4e2e4b715e05d0802",
+      "status": "uploading",
+      "title": "Anji Bridge"
+    },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
       "channel": "architecture",
