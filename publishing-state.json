@@ -673,6 +673,18 @@
       "uploaded_at": "2027-01-02T09:18:52.922552Z",
       "video_id": "Ob5ssECYfs8"
     },
+    "music-map:music-map/videos/akina-nakamori-slow-motion.mp4": {
+      "blob_sha": "159baf61777e5caa8bebf1532359c24e0c80ffa8",
+      "channel": "music-map",
+      "channel_id": "UCb3aMCsyHU26-320pHs7lhg",
+      "local_time": "2027-01-04T11:30:00-05:00",
+      "path": "music-map/videos/akina-nakamori-slow-motion.mp4",
+      "publish_at": "2027-01-04T16:30:00Z",
+      "size": 13216026,
+      "source_commit": "2b369543949497de140825f4e2e4b715e05d0802",
+      "status": "uploading",
+      "title": "Akina Nakamori \u2014 Slow Motion"
+    },
     "worst-lives:worst-lives/episodes/aztec_god/aztec_god.mp4": {
       "blob_sha": "e334861ef288278ae9e7aa8b9698c8382e932e31",
       "channel": "worst-lives",
