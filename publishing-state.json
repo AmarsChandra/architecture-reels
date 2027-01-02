@@ -329,8 +329,10 @@
       "publish_at": "2027-01-05T16:30:00Z",
       "size": 32149567,
       "source_commit": "2b369543949497de140825f4e2e4b715e05d0802",
-      "status": "uploading",
-      "title": "Atlantic Ocean Road"
+      "status": "uploaded",
+      "title": "Atlantic Ocean Road",
+      "uploaded_at": "2027-01-02T09:19:26.632263Z",
+      "video_id": "ggAs2oZKP-8"
     },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
