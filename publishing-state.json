@@ -883,8 +883,10 @@
       "size": 88201325,
       "source_commit": "d785c0746968f74de3d74f3d099bead50bce5440",
       "source_ref": "worst-lives",
-      "status": "uploading",
-      "title": "The Gong Farmer"
+      "status": "uploaded",
+      "title": "The Gong Farmer",
+      "uploaded_at": "2027-01-02T09:19:51.871133Z",
+      "video_id": "0aKO09G3jzc"
     },
     "worst-lives:worst-lives/episodes/grandkids/grandkids.mp4": {
       "blob_sha": "6a8b19b1c931dd7583a5a3d309e3be86ac493c25",
