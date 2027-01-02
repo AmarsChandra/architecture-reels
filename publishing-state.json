@@ -306,6 +306,18 @@
       "uploaded_at": "2027-01-02T02:14:56.362543Z",
       "video_id": "4PNHVajStAI"
     },
+    "architecture:architecture/videos/ark-nova.mp4": {
+      "blob_sha": "7654abcf592b3a8ec7edd400d109fd55f4be07ae",
+      "channel": "architecture",
+      "channel_id": "UCyrj3OQavTQvvmLHX9r5HAg",
+      "local_time": "2027-01-05T09:00:00-05:00",
+      "path": "architecture/videos/ark-nova.mp4",
+      "publish_at": "2027-01-05T14:00:00Z",
+      "size": 33872584,
+      "source_commit": "2b369543949497de140825f4e2e4b715e05d0802",
+      "status": "uploading",
+      "title": "Ark Nova"
+    },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
       "channel": "architecture",
