@@ -716,6 +716,19 @@
       "title": "The Woman Who Can't Stop",
       "video_id": "lxgBrVEqN3c"
     },
+    "worst-lives:worst-lives/episodes/dead_jockey/dead_jockey.mp4": {
+      "blob_sha": "28d010302c38cd24405ffbcf26b60d66b98b9fad",
+      "channel": "worst-lives",
+      "channel_id": "UCBy3oc4xmhHz0lakcASXKEQ",
+      "local_time": "2027-01-04T19:00:00-05:00",
+      "path": "worst-lives/episodes/dead_jockey/dead_jockey.mp4",
+      "publish_at": "2027-01-05T00:00:00Z",
+      "size": 91265628,
+      "source_commit": "d785c0746968f74de3d74f3d099bead50bce5440",
+      "source_ref": "worst-lives",
+      "status": "uploading",
+      "title": "The Dead Jockey"
+    },
     "worst-lives:worst-lives/episodes/dead_outlaw/dead_outlaw.mp4": {
       "blob_sha": "7b4add0164f4bcb4fc1a37269347173de6a06616",
       "channel": "worst-lives",
