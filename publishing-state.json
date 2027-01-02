@@ -264,6 +264,18 @@
       "uploaded_at": "2027-01-02T02:14:26.623158Z",
       "video_id": "2NG7yVzhTW4"
     },
+    "architecture:architecture/videos/arcosanti.mp4": {
+      "blob_sha": "0d775e105a8dba69e68851424e0a1ef6530fda07",
+      "channel": "architecture",
+      "channel_id": "UCyrj3OQavTQvvmLHX9r5HAg",
+      "local_time": "2027-01-03T16:30:00-05:00",
+      "path": "architecture/videos/arcosanti.mp4",
+      "publish_at": "2027-01-03T21:30:00Z",
+      "size": 97048123,
+      "source_commit": "2b369543949497de140825f4e2e4b715e05d0802",
+      "status": "uploading",
+      "title": "Arcosanti"
+    },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
       "channel": "architecture",
