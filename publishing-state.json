@@ -873,6 +873,19 @@
       "title": "The Stolen Giant",
       "video_id": "FLAvOm_0Hms"
     },
+    "worst-lives:worst-lives/episodes/gong_farmer/gong_farmer.mp4": {
+      "blob_sha": "ba3abc65ac8484797bfb39595bfe5d2b4bf82dee",
+      "channel": "worst-lives",
+      "channel_id": "UCBy3oc4xmhHz0lakcASXKEQ",
+      "local_time": "2027-01-05T19:00:00-05:00",
+      "path": "worst-lives/episodes/gong_farmer/gong_farmer.mp4",
+      "publish_at": "2027-01-06T00:00:00Z",
+      "size": 88201325,
+      "source_commit": "d785c0746968f74de3d74f3d099bead50bce5440",
+      "source_ref": "worst-lives",
+      "status": "uploading",
+      "title": "The Gong Farmer"
+    },
     "worst-lives:worst-lives/episodes/grandkids/grandkids.mp4": {
       "blob_sha": "6a8b19b1c931dd7583a5a3d309e3be86ac493c25",
       "channel": "worst-lives",
