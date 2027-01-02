@@ -15,6 +15,8 @@ import publisher as p
 def config():
     data = json.loads(Path(p.__file__).with_name('channels.json').read_text())
     data['channels'] = {'architecture': data['channels']['architecture']}
+    # Default-slot fixtures remain independent of the production channel override.
+    data['channels']['architecture'].pop('daily_slots', None)
     data['channels']['architecture'].update(enabled=True, channel_id='UC' + 'a' * 22, made_for_kids=False)
     # Most scheduling/execution fixtures use synthetic clips without building metadata.
     data['channels']['architecture']['title_source'] = 'caption'
@@ -106,6 +108,7 @@ class SchedulingTests(unittest.TestCase):
                             if not channel.get('source_ref')}
         data['max_uploads_per_run'] = 12
         data['channels']['music-map'].pop('daily_slots', None)
+        data['channels']['architecture'].pop('daily_slots', None)
         files = {}
         for name, channel in data['channels'].items():
             for i in range(12):
@@ -116,7 +119,7 @@ class SchedulingTests(unittest.TestCase):
         for name in data['channels']:
             self.assertEqual(sum(x['channel'] == name for x in batch), 3)
 
-    def test_music_map_has_seven_slots_without_changing_other_channels(self):
+    def test_music_map_and_architecture_use_separate_slot_overrides(self):
         data = json.loads(Path(p.__file__).with_name('channels.json').read_text())
         data['channels'].pop('worst-lives')
         files = {}
@@ -126,7 +129,7 @@ class SchedulingTests(unittest.TestCase):
                 files[path] = {'path': path, 'sha': f'{name}-{i}', 'size': 4}
         report = p.plan(data, files, {}, NOW)
         self.assertEqual(sum(x['channel'] == 'music-map' for x in report['posts']), 21)
-        self.assertEqual(sum(x['channel'] == 'architecture' for x in report['posts']), 9)
+        self.assertEqual(sum(x['channel'] == 'architecture' for x in report['posts']), 15)
         first = next(x for x in report['posts'] if x['channel'] == 'music-map')
         self.assertEqual(first['local_time'], '2026-12-31T07:00:00-05:00')
         previous = {first['key']: {**first, 'status': 'scheduled', 'video_id': 'existing'}}
