@@ -659,6 +659,18 @@
       "uploaded_at": "2027-01-01T21:23:19.573930Z",
       "video_id": "eZCpMlhGfDs"
     },
+    "music-map:music-map/videos/akina-nakamori-kazari-ja-nai-noyo-namida-wa.mp4": {
+      "blob_sha": "866178a3427406d2ec3f246b7bfc1d61c5f9d335",
+      "channel": "music-map",
+      "channel_id": "UCb3aMCsyHU26-320pHs7lhg",
+      "local_time": "2027-01-04T07:00:00-05:00",
+      "path": "music-map/videos/akina-nakamori-kazari-ja-nai-noyo-namida-wa.mp4",
+      "publish_at": "2027-01-04T12:00:00Z",
+      "size": 12983379,
+      "source_commit": "2b369543949497de140825f4e2e4b715e05d0802",
+      "status": "uploading",
+      "title": "Akina Nakamori \u2014 Kazari Ja Nai Noyo Namida Wa"
+    },
     "worst-lives:worst-lives/episodes/aztec_god/aztec_god.mp4": {
       "blob_sha": "e334861ef288278ae9e7aa8b9698c8382e932e31",
       "channel": "worst-lives",
