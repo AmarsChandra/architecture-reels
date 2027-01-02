@@ -726,8 +726,10 @@
       "size": 91265628,
       "source_commit": "d785c0746968f74de3d74f3d099bead50bce5440",
       "source_ref": "worst-lives",
-      "status": "uploading",
-      "title": "The Dead Jockey"
+      "status": "uploaded",
+      "title": "The Dead Jockey",
+      "uploaded_at": "2027-01-02T02:15:04.456640Z",
+      "video_id": "zhYzAXEppww"
     },
     "worst-lives:worst-lives/episodes/dead_outlaw/dead_outlaw.mp4": {
       "blob_sha": "7b4add0164f4bcb4fc1a37269347173de6a06616",
