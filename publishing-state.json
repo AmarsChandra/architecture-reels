@@ -797,8 +797,10 @@
       "size": 86243398,
       "source_commit": "d785c0746968f74de3d74f3d099bead50bce5440",
       "source_ref": "worst-lives",
-      "status": "uploading",
-      "title": "The Double Survivor"
+      "status": "uploaded",
+      "title": "The Double Survivor",
+      "uploaded_at": "2027-01-02T09:19:19.080686Z",
+      "video_id": "uHwIjExmwpk"
     },
     "worst-lives:worst-lives/episodes/emperor_norton/emperor_norton.mp4": {
       "blob_sha": "de804defddd3a3aaf68054c60742349b3a709e14",
