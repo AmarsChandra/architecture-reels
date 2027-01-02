@@ -245,8 +245,10 @@
       "publish_at": "2027-01-02T21:30:00Z",
       "size": 25697724,
       "source_commit": "2b369543949497de140825f4e2e4b715e05d0802",
-      "status": "uploading",
-      "title": "Anji Bridge"
+      "status": "uploaded",
+      "title": "Anji Bridge",
+      "uploaded_at": "2027-01-02T02:14:18.712086Z",
+      "video_id": "_OTkPG9tAyE"
     },
     "architecture:architecture/videos/atlantis-the-royal.mp4": {
       "blob_sha": "1d1562d00b47277893f7371ae98f12e5d9ce0c7e",
